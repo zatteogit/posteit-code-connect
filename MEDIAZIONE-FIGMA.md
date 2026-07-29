@@ -332,6 +332,24 @@ passaggio.
 | `Card/reactive/icon` | `Image type` | `Image Type` | allineato ai fratelli |
 | `.pattern/card/appointment/consultant` | `Image-type` | `Image Type` | allineato ai fratelli |
 | `.atoms/social-icons` | valore `x` | `twitter` | non mappato dal template, `undefined` a runtime |
+| `.atom/offer-box` | `discount-line1` | `discount-line-1` | incoerente col fratello `discount-line-2` nello stesso componente |
+| `abstract/default-12col`, `-6col` | `has-second-button` | `has second button` | gli altri quattro booleani dello stesso componente usano lo spazio |
+
+Le ultime due righe sono incoerenze **interne allo stesso componente**: difetti oggettivi a
+prescindere da quale convenzione la libreria sceglierà (vedi Decisioni, punto 6).
+
+### Una property che mancava
+
+`.atom/top-menu-action` dichiarava l'icona segnaposto `dettaglio/000a-placeholder-c` fissa,
+senza nessun modo di cambiarla — mentre nel kit le due azioni della fedbar usano icone
+**diverse**: `028a-help-m` per l'assistenza (riga 51) e `027a-account-circle-m` per l'area
+personale (riga 64). Non esisteva quindi "l'icona giusta" da sostituire, come A7 lasciava
+intendere: mancava proprio il modo di sceglierla.
+
+Aggiunta la property INSTANCE_SWAP `Icon Type` — il nome già in uso altrove nella libreria
+— legata su entrambe le varianti, con `base/028a-help-m` come default. Il template passa da
+`findConnectedInstance` su un id fisso, che si sarebbe rotto al primo scambio, a
+`getInstanceSwap('Icon Type')`.
 
 ### Istanze icona
 
@@ -463,9 +481,8 @@ eseguite:
   all'avviso: è l'errore.
 - **`.atom/pagination/control`** — nel kit i controlli sono i caratteri `«` e `»`, non
   icone. Sostituirli è un cambio di forma del componente.
-- **`.atom/top-menu-action`** — non ha nessuna property INSTANCE_SWAP, mentre nel kit la
-  fedbar ha due azioni con due icone diverse (`028a-help-m` e `027a-account-circle-m`).
-  Non esiste "quella corretta": prima va aggiunta la property, poi si fissa un default.
+- ~~**`.atom/top-menu-action`**~~ — **risolto**: aggiunta la property INSTANCE_SWAP
+  `Icon Type`, vedi sopra.
 - **`.building-blocks/list/item`, `icon=card`** — il kit usa `066a-credit-card-m`, che
   **non esiste nella libreria icone Figma** (verificate entrambe le pagine, Icone Web e
   Icone App) e non ha Code Connect nel repo. Va prima aggiunto alla libreria.

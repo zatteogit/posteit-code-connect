@@ -15,7 +15,7 @@ const hasBreadcrumb = instance.getBoolean('has breadcrumb')
 const hasSubtitle = instance.getBoolean('has subtitle')
 const hasBodyText = instance.getBoolean('has body text')
 const hasButton = instance.getBoolean('has button')
-const hasSecondButton = instance.getBoolean('has-second-button')
+const hasSecondButton = instance.getBoolean('has second button')
 
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: la sola differenza responsive è `hidden-sm hidden-xs`
@@ -74,7 +74,7 @@ const buttons = hasButton
 //    approfondimento.shtml non lo ha: il breadcrumb sparisce e basta
 //    (`hidden-sm hidden-xs`). Se il comportamento previsto è la sostituzione, va
 //    aggiunto al kit; se no, la dipendenza va tolta da Figma.
-// 3) `has-second-button` E `has button` SONO SLEGATI. In Figma si può avere il
+// 3) `has second button` E `has button` SONO SLEGATI. In Figma si può avere il
 //    secondo bottone senza il primo, che nel kit non ha senso — il
 //    `.btn-container` esiste solo se c'è almeno una CTA. Qui il secondo è emesso
 //    solo dentro il primo, ma il modello Figma andrebbe vincolato.

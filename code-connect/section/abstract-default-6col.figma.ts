@@ -13,7 +13,7 @@ const hasBreadcrumb = instance.getBoolean('has breadcrumb')
 const hasSubtitle = instance.getBoolean('has subtitle')
 const hasBodyText = instance.getBoolean('has body text')
 const hasButton = instance.getBoolean('has button')
-const hasSecondButton = instance.getBoolean('has-second-button')
+const hasSecondButton = instance.getBoolean('has second button')
 
 // ATTENZIONE — varianti breakpoint: vale la stessa nota di
 // abstract-default-12col.figma.ts. Tutti i valori sono mappati a stringa vuota,
@@ -65,7 +65,7 @@ const buttons = hasButton
 //    abstract-default-12col.figma.ts sono volutamente gemelli: non è una svista.
 // 2) Valgono anche qui i punti 1-4 di abstract-default-12col.figma.ts: tre
 //    dipendenze da librerie esterne (`breadcrumb/2`, `single-button/on-light`,
-//    `back-sm-xs`), `back-sm-xs` senza riscontro nel kit, `has-second-button`
+//    `back-sm-xs`), `back-sm-xs` senza riscontro nel kit, `has second button`
 //    slegata da `has button`, e nessun testo con una property.
 export default {
   example: figma.code`
