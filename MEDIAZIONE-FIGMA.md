@@ -257,6 +257,24 @@ varianti Figma erano `left`, `top`, `right`, `botton`. **`left` non era mappato 
 ed è il valore di *default* della property; mentre era mappato un `bottom` che in Figma non
 esisteva. Corretti entrambi i lati.
 
+### La scansione strutturale sistematica
+
+I tre set in errore e il modo pendente erano stati trovati per caso, partendo da un
+componente. Le stesse classi di difetto sono poi state cercate su **tutte e sei le page**:
+varianti duplicate, insiemi di property incoerenti fra varianti dello stesso set, varianti
+nascoste, set illeggibili, modi di variabile pendenti.
+
+Esito dopo le riparazioni: **le sei page sono pulite su tutte e cinque le classi.** Il
+difetto del modo pendente riguardava la sola page Section.
+
+Resta invece la fotografia di A3.2: **quindici componenti autonomi non hanno nessuna
+property**. Due di questi — `.atom/tab/line` e `progress-bar/divider` — è corretto che non
+ne abbiano, perché sono documentali. Gli altri tredici sono `Card/comparison/default`,
+`.building-blocks/media/trendy/subject`, `.building-blocks/media/detailed/image/wide`,
+`.pattern/card/news`, `.atom/divider/separator`, `.atom/pills-showcase/image/estesa`,
+`.atom/carousel-servizio/sm-xs`, `OTP-item`, `codice_OTP`, `progress-bar/blu-stimato-25%`,
+`progress-bar/blu-reale-extra`, `stepper` e `breadcrumbs`.
+
 ### Maiuscole incoerenti nei nomi di property
 
 Stessa property, nomi diversi da componente a componente: `breakpoint` contro `Breakpoint`
@@ -341,13 +359,65 @@ serie di modifiche.
 
 ## Decisioni aperte
 
-### 1. Il modo `dark` in `Theme`
+### 1. Il modo `dark` — ma prima va separata la collection `Theme`
 
-Aggiungere un secondo modo alla collection `Theme` e rilegare i componenti, contro tenere i
-quattro bottoni duplicati. È l'intervento con il rapporto valore/costo più alto della
-libreria: elimina quattro componenti, allinea Figma al modo in cui il CSS già ragiona, e
-apre la strada al tema scuro. È anche il più invasivo — 144 variabili semantiche a cui dare
-un valore per il nuovo modo.
+La conclusione della sezione sui quattro bottoni resta valida: il modo `dark` è
+l'intervento con il rapporto valore/costo più alto della libreria. Ma **`Theme` così com'è
+non può riceverlo**, e questo va detto prima di pianificare qualsiasi cosa.
+
+**`Theme` non è una collection di tema.** Delle 146 variabili, **105 sono colori e 41 sono
+numeri**:
+
+| Cosa | Quante | Dipende dal tema? |
+|---|---|---|
+| `semantic/spacing/*` (padding, margin, gap) | 20 | no |
+| `semantic/elevation/drop-shadow/*` (offset, blur, spread) | 12 | no |
+| `semantic/radius/*` | 4 | no |
+| `semantic/stroke/*` | 3 | no |
+| `semantic/size/card/media` | 1 | no |
+| colori | 105 | sì |
+
+Aggiungere un modo a una collection obbliga **ogni** sua variabile a dichiarare un valore
+per il nuovo modo. Farlo ora significherebbe duplicare 41 misure che non hanno nessuna
+ragione di differire fra chiaro e scuro — e creare la trappola classica: si cambia un
+padding in `light`, `dark` resta indietro, e nessuno se ne accorge finché non si guarda
+nella modalità giusta.
+
+**Secondo problema: uno strato che non aggiunge nulla.** I dodici `semantic/color/neutral/*`
+sono alias 1:1 a `primitive/color/gray/*`, `white/100` e `black/0`. Rinominano una
+primitiva senza attribuirle un significato: `neutral/30` non dice *a cosa serve* quel
+grigio, come farebbero `border/default` o `text/hint`. Vanno o riempiti di semantica o
+tolti, legando direttamente le primitive.
+
+**Ordine di lavorazione che ne discende:**
+
+1. Spostare le 41 variabili numeriche fuori da `Theme`, in una collection senza modi.
+   Attenzione: la Plugin API **non sa spostare una variabile fra collection** — vanno
+   ricreate e ribindate, quindi è una migrazione da pianificare, non un'operazione
+   meccanica.
+2. Decidere cosa fare dei dodici `neutral/*`.
+3. Solo allora aggiungere il modo `dark` ai ~93 colori rimasti.
+
+**Quanto del modo `dark` è già determinato dal disegno esistente.** Confrontando le tre
+coppie di bottoni layer per layer, la regola emerge da sola e non va inventata:
+
+| chiaro | scuro |
+|---|---|
+| `interaction/default/label/enabled` | `interaction/default/label/inverted` |
+| `interaction/default/icon/enabled` | `interaction/default/icon/inverted` |
+| `interaction/default/border/enabled` | `interaction/default/border/inverted` |
+| `interaction/default/background/enabled` | `interaction/default/background/inverted` |
+
+…e simmetricamente `inverted` → `enabled` sulle varianti `primary`. In scuro, insomma,
+`enabled` e `inverted` si scambiano.
+
+Il limite è che **`inverted` non è sistematico**: ce l'hanno la famiglia
+`interaction/default` (30 variabili) e altre quattro. Per `display`, `feedback`, `text`,
+`card`, `tile`, `table` e `accessibility` non esiste nessun token da cui dedurre il valore
+scuro — lì è una decisione di design, e nessuno può prenderla al posto del team.
+
+Quindi: circa un terzo del modo `dark` è già scritto nella libreria e si può ricavare
+meccanicamente; il resto va disegnato.
 
 ### 2. `.building-blocks/list/item` — la property `icon`, oltre la riparazione
 
