@@ -4,9 +4,11 @@ Documento di decisione per **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`).
 Complementare a [`MEDIAZIONE-FIGMA.md`](MEDIAZIONE-FIGMA.md), di cui corregge la
 raccomandazione sul modo `dark`.
 
-> **Stato: passi 0, 1 e 3 eseguiti.** Vedi [Cosa è già stato fatto](#cosa-è-già-stato-fatto)
-> in fondo. Il passo 3 ha fatto emergere una correzione importante al modello — servivano
-> **otto** token, non sei — descritta lì.
+> **Stato: passi 0, 1, 2, 3 e 4 eseguiti.** Vedi [Cosa è già stato fatto](#cosa-è-già-stato-fatto)
+> in fondo. Due passi hanno corretto il piano strada facendo: il 3 ha mostrato che servivano
+> **otto** token e non sei, e il 2 che il fondo opaco sui contenitori — la parte con un costo
+> visivo — **non serviva affatto**. Resta il passo 5, e il ritiro dei componenti `on-dark`,
+> che è l'unica parte distruttiva.
 
 ## Il criterio, corretto
 
@@ -20,8 +22,8 @@ cose che il taglio per tipo non dà.
 quel nodo consuma **direttamente** variabili di una collection multi-modo — non basta
 arrivarci per alias. Se la collection col modo resta piccola, la tendina appare **solo dove
 serve** — su un bottone, su una card, su una sezione — invece che su qualunque cosa abbia un
-padding. (Ha però una conseguenza che va gestita: vedi più sotto, i contenitori oggi non
-consumano nulla.)
+padding. (Aveva una conseguenza da gestire — i contenitori non consumavano nulla — risolta
+al passo 2 senza il fondo opaco che si temeva.)
 
 **La seconda è che il grosso non sono i numeri.** Anche la maggior parte dei 105 colori non
 cambia col tema: i colori di feedback, la rampa neutra, i colori delle illustrazioni, i
