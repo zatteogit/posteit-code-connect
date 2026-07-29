@@ -1,116 +1,172 @@
-# Passaggio di consegne — dal Code Connect al lavoro su Figma
+# Passaggio di consegne — dalla mediazione all'internalizzazione
 
-Documento di raccordo fra la sessione che ha mappato la libreria e quella che dovrà
-intervenire sul file Figma. **Una volta letto e assorbito, si può cancellare.**
+Documento di raccordo per chi riprende il lavoro sulla libreria Figma
+**UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`). Sostituisce il precedente, che
+riguardava il passaggio dal Code Connect al lavoro su Figma ed è stato assorbito.
 
-## Dove siamo
+---
 
-Il repo contiene **274 template Code Connect** che mappano la libreria Figma
-**UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`) sul kit HTML in
-`kit_posteit_current/`.
+## La regola che governa tutto
 
-| Page Figma | Componenti | Stato |
-|---|---|---|
-| Display | 51 | completa |
-| Section | 47 | completa |
-| Input | 23 | completa |
-| Feedback | 19 | completa |
-| Action | 14 | completa |
-| Navigation | 12 | completa |
-| Icone | 92 | completa |
-| Pagine | 16 su 31 | **fermata per scelta** — vedi sotto |
+> **Il kit HTML in `kit_posteit_current/` è la sorgente e non si tocca.** Ma non è la
+> misura di tutto: la libreria Figma porta esigenze che il kit non ha e non può avere —
+> l'impianto a token. Dove i due divergono, prima di correggere si stabilisce **chi ha
+> ragione**.
 
-Lavoro su branch `main-21h2rt`, PR #1 aperta verso `main`. Verifiche: `npx tsc --noEmit`
-pulito, `npx figma connect parse` 274 componenti senza errori, nessun `id` né `node-id`
-duplicato. Il repo non ha CI.
+E la regola operativa aggiunta in questa sessione:
 
-## I due documenti da leggere prima di toccare qualsiasi cosa
+> **Icone e illustrazioni restano librerie esterne. Tutto il resto deve essere interno.**
 
-1. **`DIVERGENZE-FIGMA.md`** — è il lavoro vero di questa fase. 156 template su 274 hanno
-   una sezione `DIVERGENZE FIGMA/CODICE`; il documento le raccoglie e le raggruppa per
-   *tipo di intervento* invece che per componente:
-   - **Parte A**, 16 categorie di cose da correggere in Figma
-   - **Parte B**, 34 voci da correggere nel kit HTML/CSS (squadra diversa)
-   - **Parte C**, l'ordine di lavorazione proposto
-   - **Parte D**, la page Pagine
+---
 
-2. **`code-connect/pagine/README.md`** — lo scheletro di pagina e la tabella di
-   composizione delle otto famiglie di pagina, più `page-shell.html` accanto.
+## I cinque documenti, in ordine di lettura
 
-## Decisioni già prese (da non rimettere in discussione)
+| Documento | A cosa serve |
+|---|---|
+| `DIVERGENZE-FIGMA.md` | L'inventario originale, scritto guardando Figma **dal codice**. Utile, ma con un assunto sbagliato — **non leggerlo da solo** |
+| `MEDIAZIONE-FIGMA.md` | Lo rilegge con tre verdetti — *errore*, *contratto*, *decisione* — e ne **ribalta tre voci** |
+| `PROPOSTA-TEMA.md` | La struttura delle collection. **Piano eseguito**, con le correzioni emerse strada facendo |
+| `INTERNALIZZAZIONE.md` | Cosa è ancora esterno, cosa esiste già internamente, e perché quasi nessuno scambio è meccanico |
+| `code-connect/pagine/README.md` | Lo scheletro di pagina e la composizione delle otto famiglie |
 
-- **Il kit è la source of truth.** Ogni template riproduce il markup di
-  `kit_posteit_current/` così com'è, con riferimento a file e riga. Nessuna classe
-  inventata. Le tre eccezioni — `card/codice-sicurezza`, `nav-PosteID` e in parte
-  `header/PosteID`, per cui il kit non ha nulla da riprodurre — emettono una
-  ricostruzione **marcata come non verificata** in testa al file.
-- **Le pagine non sono componenti.** In Figma diventano **frame nello stesso file**, non
-  componenti, e escono dal Code Connect. I sedici template scritti prima di questa
-  decisione restano come materiale d'analisi; le istruzioni per rimuoverli sono in
-  `code-connect/pagine/README.md`. Quello che va conservato è lo **scheletro**, che è la
-  parte davvero riusabile e che oggi non è modellata in nessun componente.
-- **Le divergenze si documentano, non si nascondono.** Dove una property Figma non ha
-  controparte nel CSS, il template la espone comunque in `metadata.props` e spiega nel
-  commento cosa andrebbe cambiato.
+---
 
-## Il vincolo tecnico che decide l'ordine di lavoro
+## Stato al passaggio di consegne
 
-**I template si legano a Figma tramite il `node-id`, non tramite il nome del componente.**
-L'intestazione di ogni file è:
+### Fatto e verificato
 
-```
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10712-139
-```
+| Ambito | Esito |
+|---|---|
+| Tre component set in stato di errore | riparati |
+| Modo `lg` pendente su 11 componenti | corretto e riverificato |
+| Quattro template che non producevano nulla | corretti |
+| Collection `Theme` / `Semantic` | create, otto token su tre modi |
+| Famiglia bottoni | 7 set su 7 migrati ai token di tema |
+| Primo piano su tutte le page | 856 layer migrati |
+| `.atom/button-group/chip/single` | internalizzato, 15 istanze |
+| Famiglia breadcrumb | internalizzata, 33 istanze, **5 componenti esterni eliminati** |
+| Verifiche codice | `tsc --noEmit` pulito, `figma connect parse` 274 componenti |
 
-Ne discendono tre conseguenze pratiche:
+### **Niente è stato pubblicato in Figma.**
 
-- **Rinominare un componente in Figma non rompe nulla.** Tutta la Parte A8 — refusi, spazi
-  in coda, nomi automatici, numeri di versione, breakpoint nel nome — si può fare senza
-  toccare una riga di questo repo. È il motivo per cui la Parte C la mette per prima.
-- **Eliminare un componente rompe il suo template** (e, cosa più seria, le istanze nei file
-  che consumano la libreria). Vale per le categorie A1, A2, A10.
-- **Ricreare un componente da zero gli dà un `node-id` nuovo**, quindi va aggiornato il
-  commento `url=` del template corrispondente. Preferire la modifica in loco.
+Tutte le modifiche sono salvate nel file ma **non raggiungono chi consuma la libreria**
+finché qualcuno non decide di pubblicare. È una decisione umana e va presa con
+consapevolezza: la sessione ha toccato token, componenti e istanze.
 
-## Cosa serve sapere sul lato Figma
+### Non fatto, di proposito
 
-- **MCP Figma autenticato** come `matteo.sgambato@posteitaliane.it`, seat Full sull'org
-  enterprise `POSTE ITALIANE SPA` (`organization::1379771590074476790`).
+- **Il ritiro dei componenti `on-dark`.** I sette set bottoni sono ora funzionalmente
+  equivalenti a coppie (`on-light` + modo `dark` = `on-dark`), ma i componenti duplicati
+  esistono ancora. Ritirarli è **l'unica operazione distruttiva** per chi consuma la
+  libreria, e va fatta dopo aver migrato le istanze nei file dei consumatori, come
+  operazione annunciata.
+- **Lo scambio della famiglia liste** — vedi sotto: il verso è opposto a quanto sembrava.
+
+---
+
+## Le quattro trappole tecniche, apprese sul campo
+
+Chi lavora sugli slot dentro le istanze le incontrerà tutte.
+
+1. **Scambio e modifica dello slot non stanno nella stessa chiamata.** Subito dopo
+   `swapComponent` i figli dello slot non sono materializzati: leggerli solleva
+   `Node ... not found`.
+2. **`componentProperties` non è leggibile sui figli di uno slot dentro un'istanza**, ma
+   `setProperties` **funziona**. Il dato che serve si legge da `getMainComponentAsync()`.
+3. **Rimuovere un figlio invalida i riferimenti ai fratelli.** Il bersaglio va identificato
+   *prima* e va rimosso **solo quello**: con un `catch` silenzioso attorno
+   all'identificazione si finisce per rimuovere il nodo sbagliato.
+4. **Scrivere su un figlio invalida gli id degli altri figli**, e fallisce **in silenzio**.
+   Catturare tutti gli id in anticipo e scriverli in sequenza lascia le voci successive col
+   valore di default. Va ri-risolto l'id **prima di ogni singola scrittura**.
+
+E una regola di metodo che ha pagato più di tutte:
+
+> **Confronta sempre l'esito atteso con quello reale, per numero.** Due difetti seri di
+> questa sessione sono stati trovati da un conteggio che non tornava — 32 binding migrati
+> contro 17 a parità di struttura, e dieci breadcrumb che dicevano "Foglia" invece di
+> "PosteDelivery Standard". Entrambi sembravano plausibili a occhio.
+
+---
+
+## Da dove ripartire
+
+### 1. Il bollino della lista — il prossimo passo naturale
+
+`.building-blocks/list/item` con `family=check` rende un **`✓` blu**. Il kit rende un
+**cerchio giallo `#eedc00` con sopra l'icona `010a-check-m`** (`core.css` 10833-10855). È
+il componente **interno** a essere sbagliato.
+
+Finché non si corregge, internalizzare le liste allontanerebbe la libreria dal codice invece
+di avvicinarla — e passerebbe per un successo, perché il conteggio dei residui andrebbe a
+zero.
+
+**È un intervento circoscritto, verificabile a schermo, con la sorgente che dice esattamente
+cosa fare.** Ma cambia la resa di un componente pubblicato: va deciso, non fatto di
+straforo. Dopo, le istanze (8 contenitori + 32 voci su Section, più quelle su Display) si
+scambiano col procedimento già collaudato sul breadcrumb.
+
+### 2. `single-button/on-light` — 81 istanze, ma prima una decisione
+
+L'esterno è **un** component set da 56 varianti; internamente le stesse cose sono **tre**
+componenti (`button/default`, `button/icon`, `button/text`). Lo scambio è un
+*instradamento*, non una sostituzione.
+
+**Va deciso prima** se l'interno debba restare diviso in tre o unificarsi come l'esterno —
+che su quell'asse è più sensato. Le property principali (`Label Text`, `Has Icon`,
+`Icon Type`) hanno già lo stesso nome, quindi gli override sopravvivono comunque.
+
+### 3. `button/href` — da costruire, e conviene farlo dopo
+
+102 varianti, con `style: button | link` e **`Color: On Light | On Dark`** — il tema
+modellato come variante, esattamente lo schema che la collection `Theme` sostituisce.
+Costruirlo **dopo** aver adottato i modi significa farne uno con la metà delle varianti.
+
+### 4. Le decisioni che restano al team
+
+- **`header/pubblica` non è raggiungibile dal tema**: i suoi colori vengono da
+  `color/interactive/background/light`, uno dei token di uno **schema di nome estraneo**
+  (`color/primary/90`, `color/interactive/…`) che arriva da un'altra libreria. Va risolto
+  prima, e ricade sotto la stessa regola dell'internalizzazione.
+- **Gli stati `hover`, `pressed`, `disabled` non hanno controparte invertita.** Oggi un
+  bottone su fondo scuro usa gli stessi colori di hover di uno su fondo chiaro. Non è un
+  difetto introdotto dalla migrazione — c'era già — ma ora è visibile.
+- **Le convenzioni di nome**: ~30 casi che non sono refusi ma scelte. Separatore spazio
+  contro trattino nei booleani (oggi lo spazio è maggioritario, quindi passare al trattino
+  *cambierebbe* la maggioranza), maiuscole della page Action, italiano/inglese misti.
+- **`button/text/on-white` e `on-light` vanno rinominati.** Non sono due contesti di
+  superficie: il primo ha l'etichetta blu, il secondo neutra. È **enfasi**, non tema — e i
+  nomi dicono il contrario. **Non vanno unificati.**
+- **Le varianti `secondary, disabled` dei set scuri** hanno riempimento bianco su pagina
+  scura: sembra un residuo copiato dai set chiari, ma correggerlo è un cambio di resa.
+- **`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`**: non è chiaro
+  se abbiano un equivalente interno o vadano costruiti.
+
+---
+
+## Cose da sapere prima di toccare Figma
+
+- **MCP Figma** autenticato come `matteo.sgambato@posteitaliane.it`, seat Full sull'org
+  enterprise `POSTE ITALIANE SPA`.
 - **Prima di ogni chiamata a `use_figma` va caricata la skill `/figma-use`** — è
-  obbligatorio, non opzionale.
-- **La libreria è pubblicata.** Ogni modifica si propaga a chi la consuma solo alla
-  pubblicazione, che è una decisione umana: non pubblicare senza chiederlo.
-- Molte voci della Parte A sono **decisioni di design, non operazioni meccaniche**:
-  unificare quattro bottoni in uno, decidere se `card/codice-sicurezza` si implementa nel
-  DLS o si rimuove, scegliere fra `link-lever` e chip per i filtri. Quelle vanno portate al
-  team, non eseguite d'ufficio.
+  obbligatorio.
+- **I template Code Connect si legano al `node-id`, non al nome.** Rinominare un componente
+  non rompe nulla; eliminarlo sì; ricrearlo da zero gli dà un id nuovo e va aggiornato il
+  commento `url=` del template.
+- **I nomi di property sono case-sensitive** e i template li leggono come stringhe:
+  rinominarli in Figma richiede di aggiornare i template **nello stesso passaggio**.
+- **Gli script `use_figma` sono atomici**: se uno fallisce, non viene applicato nulla. È
+  successo più volte in questa sessione ed è ciò che ha evitato danni.
 
-## Da dove partire, concretamente
+---
 
-La Parte C propone quindici passi. I primi cinque sono quelli che non richiedono decisioni
-di design e sbloccano il resto:
+## Il repo
 
-1. Correggere le istanze icona che puntano all'asset sbagliato (A7) — errori oggettivi.
-   Riallineare la numerazione delle social è prerequisito per il footer.
-2. Rinominare i due `square-controls/sm` omonimi (A8) — oggi indistinguibili nell'elenco
-   componenti.
-3. Correggere refusi, spazi in coda, nomi automatici e numeri di versione (A8) — costo
-   nullo, e i nomi malformati rendono i componenti non trovabili.
-4. Aggiungere la property per `caption-bottom` a `.atom/table/figcaption` (A3.4) — è
-   l'unico caso in cui un componente oggi **rende visibilmente sbagliato**.
-5. Aggiungere la property per il lato dell'immagine a
-   `.atom/pill-showcase/image/verticale` (A6) — la variante `right` del genitore è oggi
-   incompleta per la stessa ragione.
+Verifiche da rieseguire dopo ogni modifica ai template:
 
-## Le tre cose che meritano di arrivare al team prima delle altre
+```
+npx tsc --noEmit
+npx figma connect parse
+```
 
-- **Il flusso di acquisto è modellato a metà.** La barra carrello (`#content-cart` con
-  `navbar-content-carrello.html`) manca in tre punti diversi: `header/VOL-dispositive-preventivi`,
-  `abstract/VOL` e `template-Form - VOL`.
-- **Il toggle "Mostra dettaglio" dell'intestazione VOL è `visible-md visible-lg`.** Sotto
-  md il dettaglio dell'offerta non è raggiungibile in nessun modo: chi compra da mobile non
-  può vedere cosa sta comprando prima di procedere. È un buco di accessibilità in un flusso
-  di acquisto.
-- **Il "rinvia codice" accanto all'OTP non esiste.** Cercato su tutti gli `.html` e
-  `.shtml` con sei formulazioni diverse: zero risultati. Senza, se il codice non arriva
-  l'utente non ha via d'uscita.
+274 componenti attesi, nessun errore, nessun `node-id` duplicato.
