@@ -1,0 +1,137 @@
+# Pagine — scheletro e composizione
+
+Le pagine costruite servono: oltre ai singoli pezzi bisogna far vedere come si
+mettono insieme. Questo documento tiene la parte che in Figma non è disegnata da
+nessun componente — **lo scheletro** — e spiega come le famiglie di pagina si
+compongono.
+
+Lo scheletro pronto all'uso è in **[`page-shell.html`](./page-shell.html)**, con
+i commenti che dicono a cosa serve ogni pezzo.
+
+---
+
+## Lo scheletro
+
+```
+<body id="…" class="no-js">
+  <nav id="skiplink">          ← [NON IN FIGMA] tre link di salto
+  <header class="sticky">      ← header/pubblica | header/privata | header/VOL-…
+    <div class="sticky-wrap">
+    <div id="content-sites-menu">
+  <main id="accessibility-anchor" tabindex="-1">   ← [NON IN FIGMA] l'ancora
+    <div class="content" id="content-abstract">    ← abstract/* o hero/*
+    <div class="content" id="content-filter">      ← solo dove servono i filtri
+    <div class="content" id="content-main">        ← le sezioni
+  <aside>                      ← [NON IN FIGMA] pannelli offcanvas
+  <footer id="footer">         ← Footer | Footer-MiCo
+```
+
+### I tre pezzi che mancano in Figma
+
+Sono identici in tutte e trenta le pagine e non li disegna nessun componente,
+quindi vengono dimenticati a ogni implementazione.
+
+1. **Gli skip link.** Tre link nascosti in cima che permettono di saltare al
+   contenuto, all'assistenza e al footer. Sono la prima cosa che incontra chi
+   naviga da tastiera.
+2. **`<main id="accessibility-anchor" tabindex="-1">`.** È la destinazione del
+   primo skip link, e `tabindex="-1"` è ciò che rende il salto efficace: senza,
+   il focus non si sposta.
+3. **Gli `<aside>` con i pannelli offcanvas**, fuori dal `<main>`, prima del
+   footer. L'id `assistenza-side` è la destinazione del secondo skip link.
+
+Il modo giusto di risolverla è **un componente `layout/page-shell`** in Figma,
+con tre slot (intestazione, contenuto, footer), che se li porti dietro. È
+l'unica parte dello scheletro che sia davvero riusabile, e oggi è l'unica che
+manca. Appena esiste, mapparlo in Code Connect è questione di minuti.
+
+### Due regole di struttura che è facile sbagliare
+
+- **`.content` contiene `.content-wrap` contiene `.container`.** Lo sfondo lo
+  porta il `.content-wrap`, non il `.content`: una pagina con due fasce di
+  colore diverse è un `.content` con due `.content-wrap`.
+- **Intestazione e filtri sono due `.content` distinti.** In bacheca e conti la
+  ricerca e i filtri stanno in `#content-filter`, separato da
+  `#content-abstract`, perché il CSS li tratta diversamente. In Figma sono
+  disegnati come un blocco unico — vedi `abstract/myposte-bacheca`.
+
+---
+
+## Come si compongono le famiglie di pagina
+
+Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
+
+| Famiglia | Header | Intestazione | Corpo |
+|---|---|---|---|
+| Homepage | `header/pubblica` | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
+| Area clienti | `header/privata` | `abstract/my-poste` | caroselli orizzontali di card |
+| Profilo / bacheca / conti | `header/privata` | `abstract/profilo-PosteId`, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
+| Scheda prodotto | `header/pubblica` | `hero/scheda-prodotto/{base,elenco,boxed,tabella}` | sezioni prodotto, vantaggi, banner |
+| Ricerca | `header/pubblica` | `abstract/search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
+| Login | `header/VOL-…` (navbar ridotta) | `abstract/login` | blocchi modalità di accesso |
+| Moduli e flussi | `header/VOL-…` | `abstract/vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
+| Esito | `header/VOL-…` | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
+
+Due cose che il modello Figma sbaglia e che vale la pena correggere quando si
+ricostruiscono le pagine:
+
+- **`Login Template` dichiara `header/pubblica`**, ma nel kit il login usa la
+  navbar ridotta. È una scelta voluta: in un'autenticazione non si offre la
+  navigazione del sito.
+- **`template-myposte` dichiara `header/pubblica`**, ma l'area clienti usa
+  quella privata.
+
+---
+
+## Perché le pagine oggi non sono esempi utilizzabili
+
+I trenta template dichiarano in media 15-25 dipendenze, e la grande maggioranza
+sono componenti di **librerie esterne**: `pattern/*`, `main-header-DTO`,
+`Footer/privata/*`, `card/default/*`, `card/detailed/*`, `banner md`,
+`atoms/carousel-dots`, `hero/registrazione-prelogin/*`.
+
+Sono le stesse cose già mappate in questa libreria, prese da un altro file. Su
+`Homepage` compaiono **nello stesso elenco** `Footer` e `footer`,
+`banner-campagna` e `banner-campaign-alfa/left/lg`, `card/bg` insieme a
+`card/bg/lg/default` e `card/bg/lg/flush`.
+
+La conseguenza pratica: **chi copia da una pagina esempio porta a casa
+componenti che nella libreria non ci sono.** È il motivo per cui ricostruire le
+pagine con i componenti interni non è cosmesi — è ciò che le rende esempi.
+
+Un caso limite che dà la misura del problema: `template-Form - VOL` dichiara
+**sei** componenti per lo stesso accordion (`.atom/accordion-header/VOL/open/true`,
+`atoms/accordion-header/closed/lg`, `accordion/sm/open`, `accordion/sm/close`,
+`accordion/xs/open`, `accordion/xs/closed`), quando `Accordion/Default` più il
+suo item li coprono tutti con due property. E
+`input-field/special/phone-prefix-fixed/default/none/value` è un nome con sei
+livelli, tutti valori di variante appiattiti nel percorso: qui lo stesso campo
+sono due property.
+
+---
+
+## Stato del Code Connect su questa page
+
+Le pagine diventano **frame, non componenti**: escono quindi dal Code Connect,
+che mappa componenti riusabili.
+
+In questa cartella restano per ora 16 template di pagina, scritti prima di
+questa decisione. Sono validi finché in Figma le pagine sono ancora componenti;
+il giorno in cui diventano frame vanno rimossi, perché punterebbero a nodi che
+non sono più componenti:
+
+```
+git rm code-connect/pagine/template-*.figma.ts \
+       code-connect/pagine/homepage.figma.ts \
+       code-connect/pagine/login-template.figma.ts
+```
+
+Restano invece validi, e vanno tenuti:
+
+- **`page-shell.html`** — lo scheletro riusabile;
+- **questo documento** — la composizione;
+- **`atom-carousel-scroll.figma.ts`** — è un componente vero, non una pagina.
+
+Da spostare fuori da qui: **`template-modale`** è l'unico dei trenta che sia un
+componente riusabile e non una pagina. Va in Section o in Feedback, senza il
+prefisso `template-`.

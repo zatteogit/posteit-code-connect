@@ -6,9 +6,9 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 // Le quattro property TEXT sono legate alla variante:
-//   type=previous-offer  ->  discount-line1 / discount-line-2
+//   type=previous-offer  ->  discount-line-1 / discount-line-2
 //   type=offer           ->  offer / offer-detail
-const discountLine1 = instance.getString('discount-line1')
+const discountLine1 = instance.getString('discount-line-1')
 const discountLine2 = instance.getString('discount-line-2')
 const offer = instance.getString('offer')
 const offerDetail = instance.getString('offer-detail')

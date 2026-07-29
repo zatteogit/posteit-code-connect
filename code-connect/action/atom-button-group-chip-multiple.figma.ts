@@ -1,0 +1,81 @@
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14846
+// source=kit_posteit_current/pages/posteit-area/cerca/cerca-mappa-risultati.shtml
+// component=.atom/button-group/chip/multiple
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+const label = instance.getString('Label')
+
+// Come il gemello `single`, nel kit questo è lo `switch`/`lever` del DLS
+// (_forms.scss 1054-1150), non un "chip": nel kit la parola non esiste.
+// Selezione MULTIPLA -> <input type="checkbox">, come in
+// cerca-mappa-risultati.shtml righe 131-140.
+//
+// `.switch-right` sposta la spunta a DESTRA dell'etichetta
+// (`.switch.switch-right input[type="checkbox"]:checked+.lever`, _forms.scss
+// 1135-1145): è la forma usata nel kit, quindi la emetto.
+
+// `Selected` e `Checked` SONO LO STESSO STATO NEL CODICE — vedi DIVERGENZE
+// punto 1. Entrambe le varianti sono mappate; il markup usa il loro OR, perché
+// nel DOM esiste un solo attributo `checked` a rappresentarle.
+const selected = instance.getEnum('Selected', {
+  false: false,
+  true: true,
+})
+
+const checked = instance.getEnum('Checked', {
+  false: false,
+  true: true,
+})
+
+const isChecked = Boolean(selected) || Boolean(checked)
+
+// `State` non ha classi: hover è la pseudo-classe
+// `.switch input + span.lever:hover` (_forms.scss 1092-1098).
+const stateClass = instance.getEnum('State', {
+  enabled: '',
+  hover: '',
+})
+
+const hasIcon = instance.getBoolean('Has icon')
+const icon = hasIcon ? instance.getInstanceSwap('Leading Icon Type') : null
+let iconCode
+if (icon && icon.type === 'INSTANCE') {
+  iconCode = icon.executeTemplate().example
+}
+
+const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` : ''
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) `Selected` E `Checked` NON SONO SEPARABILI IN CODICE. In Figma sono due
+//    varianti booleane distinte (presumibilmente: fondo pieno contro spunta ✓),
+//    ma nel DLS discendono entrambe dallo stesso `input:checked`:
+//      - il fondo pieno da `.switch input:checked + span.lever` (riga 1100);
+//      - la spunta da `.switch input[type='checkbox']:checked + .lever:after`
+//        (riga 1122), un background-image di check bianco.
+//    Un checkbox selezionato mostra SEMPRE entrambe le cose: la combinazione
+//    Selected=true / Checked=false non è rappresentabile. Emetto `checked` se una
+//    delle due è vera e segnalo che le varianti vanno collassate in una sola.
+// 2) L'ICONA SPARISCE QUANDO IL CHIP È SELEZIONATO: `.switch
+//    input[type='checkbox']:checked + .lever .icon { display: none }`
+//    (_forms.scss 1147-1149). È il CSS che libera lo spazio per la spunta.
+//    In Figma la combinazione `Has icon=true` + `Checked=true` mostra invece
+//    entrambi: quella variante non è realizzabile. Emetto comunque l'icona —
+//    è nel markup, il CSS la nasconde — ma il disegno va corretto.
+// 3) `id` e `name` sono per-istanza e non hanno property in Figma: li emetto
+//    come segnaposto `chip-01`. Sui checkbox ogni opzione ha un `name` proprio
+//    (cerca-mappa-risultati.shtml usa `options-choose01`, `02`, `03`), quindi
+//    riuso lo stesso valore per entrambi. Serve una property TEXT `chip-id`.
+// 4) Nel kit il chip è un `<label>` che AVVOLGE l'input, con `for` che punta
+//    all'id dell'input stesso: ridondante ma è l'idioma del DLS.
+export default {
+  example: figma.code`<label class="relative switch switch-right" for="chip-01"><input type="checkbox" name="chip-01" id="chip-01"${
+    isChecked ? ' checked' : ''
+  }><span class="lever">${iconMarkup}${label}</span></label>`,
+  id: 'atom-button-group-chip-multiple',
+  metadata: {
+    nestable: true,
+    props: { selected, checked, state: stateClass },
+  },
+}

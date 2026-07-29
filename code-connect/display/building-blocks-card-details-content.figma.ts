@@ -21,13 +21,14 @@ const breakpoint = instance.getEnum('breakpoint', {
   lg: 'lg',
 })
 
-// "reccomended" (sic, refuso nel nome della property in Figma) nel kit
-// aggiunge la classe `panel-cards-recommended` sul <div class="panel"> più
-// esterno (cards-detailed-recommended-01.html riga 1), che è FUORI dallo
-// scope di questo building block (competenza del componente `card`, non
-// mappato in questo task). Qui non c'è quindi nessuna classe da emettere:
-// il valore è solo esposto in metadata.props per un futuro genitore.
-const recommended = instance.getEnum('reccomended', {
+// REFUSO NEL NOME — CORRETTO. La property si chiamava "reccomended"; è stata
+// rinominata "recommended" in Figma. Nel kit aggiunge la classe
+// `panel-cards-recommended` sul <div class="panel"> più esterno
+// (cards-detailed-recommended-01.html riga 1), che è FUORI dallo scope di
+// questo building block (competenza del componente `card`, non mappato in
+// questo task). Qui non c'è quindi nessuna classe da emettere: il valore è
+// solo esposto in metadata.props per un futuro genitore.
+const recommended = instance.getEnum('recommended', {
   no: false,
   yes: true,
 })

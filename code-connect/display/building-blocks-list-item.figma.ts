@@ -58,12 +58,19 @@ const tone = instance.getEnum('tone', {
 // (right-side-offcanvas-profilo.html righe 57, 63 e 69). Mappo quindi i tre
 // valori della variante ai nomi file corrispondenti, senza risolvere l'istanza
 // icona di Figma: emetterla come <svg> sarebbe markup inesistente nel kit.
-// Tutti e tre i valori sono mappati. Vedi DIVERGENZE punto 5.
+// Tutti i valori sono mappati. Vedi DIVERGENZE punto 5.
+//
+// `none` è il valore per le famiglie che un'icona non ce l'hanno. Esiste perché
+// Figma non ammette property condizionali: `icon` non può comparire solo quando
+// `family=icon`, e finché non compariva su tutte le varianti l'intero component
+// set era in stato di errore. Mappa a stringa vuota, e il `background-image` non
+// viene emesso.
 const ICONSET = '/assets-da/core/img/iconset'
 const iconFile = instance.getEnum('icon', {
   sim: '064a-sim-card-m',
   card: '066a-credit-card-m',
   shipping: '070a-local-shipping-2-m',
+  none: '',
 })
 
 // La famiglia `applfunction` contiene un bottone. Lo risolvo per id Code Connect
@@ -106,10 +113,11 @@ if (family === 'arrow') {
 //    `list-inline-basic`, `list-applfunction`) stanno sull'<ul>, mai sul <li>
 //    (_base-element.scss 3367, 3391, 3447, 3467, 3520, 3724 — tutti i selettori
 //    sono nella forma `.list-X li`). L'item da solo non può dichiarare la
-//    propria famiglia: la eredita dal contenitore. Serve un componente Figma
-//    `.building-blocks/list` che porti `family` (e `tone`), lasciando all'item
-//    solo label/meta. Finché non esiste, questo template emette la forma giusta
-//    del <li> ma il markup è valido SOLO dentro l'<ul> corretto.
+//    propria famiglia: la eredita dal contenitore, che è `List/Default`
+//    (list-default.figma.ts) e porta già `family` sull'<ul>. Poiché `family`
+//    esiste su ENTRAMBI, i due valori vanno tenuti allineati a mano: va tolta da
+//    qui, lasciando all'item solo label/meta e la forma del <li>. Fuori dall'<ul>
+//    corretto il markup emesso qui non ha resa.
 // 2) `state` non ha nessuna controparte nel markup, per tutti e quattro i valori:
 //    - `hover` è la pseudo-classe `.list-file li a:hover` / `.list-arrow li a:hover`
 //      (_base-element.scss 3749, 3548);

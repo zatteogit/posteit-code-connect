@@ -94,8 +94,9 @@ if (layout === 'fixed') {
 //    quello slot non è `button/icon/on-light`.
 // 5) La resa reale dipende dal contenitore `.panel.panel-tile`: quasi tutto il
 //    CSS è scritto come `.panel-tile .tile-row …` (_forms.scss 1009-1037).
-//    Questo template emette solo il `.tile-row`; manca in Figma un componente
-//    per il `panel-tile` che lo avvolge.
+//    Questo template emette solo il `.tile-row`; il `panel-tile` che lo avvolge è
+//    `Tile/Default` (tile-default.figma.ts). Anche `layout` è duplicata fra i
+//    due: va lasciata solo qui, dove decide davvero la struttura delle colonne.
 export default {
   example,
   id: 'building-blocks-tile-content',

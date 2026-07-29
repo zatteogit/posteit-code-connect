@@ -1,0 +1,706 @@
+# Divergenze fra la libreria Figma e il kit HTML
+
+Documento per il team design, ricavato dalla mappatura Code Connect di **274 template**
+sulla libreria **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`): 166 componenti sulle
+sei page di libreria (Display 51, Section 47, Input 23, Feedback 19, Action 14,
+Navigation 12), 92 icone e 16 template della page Pagine.
+
+Ogni voce nasce da un tentativo concreto di tradurre un componente Figma nel markup del
+kit (`kit_posteit_current/`). Dove la traduzione non è stata possibile — o è stata
+possibile solo a metà — il motivo è annotato nel template corrispondente, sotto
+l'intestazione `DIVERGENZE FIGMA/CODICE`. Questo documento raccoglie quelle note e le
+raggruppa per tipo di intervento.
+
+**Come leggerlo.** La Parte A elenca cosa va cambiato in Figma, la Parte B cosa va
+cambiato nel kit HTML/CSS. Sono due liste separate perché vanno a due squadre diverse.
+La Parte C propone un ordine di lavorazione. La Parte D riguarda la sola page Pagine,
+che ha uno statuto diverso dalle altre.
+
+> **Da leggere insieme a [`MEDIAZIONE-FIGMA.md`](MEDIAZIONE-FIGMA.md), non da solo.**
+> Questo documento guarda Figma *dal codice*, e con ciò assume che dove i due divergono sia
+> Figma a sbagliare — la Parte A si intitola infatti "Da correggere in Figma". L'assunto non
+> regge: la libreria ha un impianto a token (sei collection, tredici modi) che il kit non ha
+> e non può avere. `MEDIAZIONE-FIGMA.md` rilegge la Parte A voce per voce distinguendo
+> l'errore dal contratto, e **ribalta tre voci**: A1 (i componenti da non eliminare), il
+> breakpoint nei nomi in A8 (è il meccanismo dei token responsive, non rumore) e A3.2 (parte
+> dei testi è già legata alle Personas). Le voci ribaltate qui sotto sono lasciate com'erano
+> per non riscrivere la storia: la correzione sta nell'altro documento.
+
+Riferimenti come `card-bg-default.figma.ts` puntano ai file in `code-connect/`, dove
+ogni divergenza è argomentata con i numeri di riga del kit.
+
+---
+
+## Parte A — Da correggere in Figma
+
+### A1. Componenti che non producono markup (da eliminare o da segnare come documentali)
+
+Tre componenti Figma rappresentano decorazioni che nel CSS sono `::before` / `::after`.
+Nel DOM non esiste nessun elemento corrispondente: i template li mappano a stringa vuota,
+perché qualunque markup emesso raddoppierebbe la linea già disegnata dal CSS.
+
+| Componente | Cos'è davvero |
+|---|---|
+| `.atom/tab/line` | due pseudo-elementi distinti: il filetto grigio di `.default-nav-tabs-container::after` e l'indicatore blu di `.default-nav-tabs>li.active::after` |
+| `progress-bar/divider` | il `::before` del segmento `.progress-bar-extra` |
+| `.atom/accordion/indicator` | il `+`/`−` degli accordion è `content:` su `.accordion-toggle::after` |
+
+Averli come componenti indipendenti invita a posizionarli a mano nel disegno, mentre in
+codice compaiono (o non compaiono) da soli.
+
+**Un secondo gruppo ha lo stesso problema per un motivo diverso: lo genera slick a
+runtime.** Frecce, puntini e bottone di pausa dei caroselli non sono nel markup — il kit
+scrive solo contenitori vuoti (`campaign-slick-dots`, `campaign-arrows`) che il JS
+riempie. Componerli in pagina produce controlli doppi: i propri e quelli di slick.
+
+- `.atoms/carousel-arrows` — le frecce di slick sono `background-image` su
+  `<button class="slick-prev">` (`accessible-slick-theme.scss` 314-336)
+- `.atoms/carosusel-b-item` — il puntino, con la barretta di autoplay che si riempie con
+  continuità in 8 secondi: `empty`/`full` sono i due estremi di un'animazione, non due stati
+- il bottone di pausa di `.atoms/carousel-b` — l'icona è un **carattere Unicode** (`⏸`),
+  non il simbolo `057a-pause-m` dello sprite che il componente dichiara; e nel DOM slick
+  lo mette in cima allo slider, non dentro `.hero-h-scroll-controls`
+- `.atom/carousel-scroll` — stessa cosa per le frecce dello scroll orizzontale
+
+Va deciso caso per caso se il componente serve a **comporre** (e allora va tolto, perché
+non si compone) o a **documentare** uno stato generato (e allora va segnato come tale).
+
+→ `atom-tab-line.figma.ts`, `progress-bar-divider.figma.ts`,
+`atom-accordion-indicator.figma.ts`, `atoms-carousel-arrows.figma.ts`,
+`atoms-carosusel-b-item.figma.ts`, `atoms-carousel-b.figma.ts`,
+`atom-carousel-scroll.figma.ts`
+
+### A2. Componenti duplicati (da unificare)
+
+Coppie o gruppi di componenti che producono lo stesso markup, o che differiscono per
+qualcosa che dovrebbe essere una property.
+
+- **`button/*/on-white`, `/on-light`, `/on-dark`** — nel DLS il tema è un *contesto*:
+  `.mode-light` / `.mode-dark` stanno sulla sezione (`_base-element.scss` 2684-2760), mai
+  sul bottone. Quattro componenti producono markup identico. Vanno unificati in un solo
+  `button/text` e `button/default`, spostando la scelta del fondo su un componente di
+  sezione con variante `mode`.
+- **`.atom/user` (Section) e `progress-livello-profilo` (Feedback)** — lo stesso
+  `.navbar-object` con lo stesso cerchio di avanzamento e lo stesso nome utente.
+- **`codice-OTP` (Section) e `text-field/OTP` (Input)** — lo stesso blocco, in due page.
+  E i rispettivi atomi (`OTP-item` e `.atom/input/OTP`) sono a loro volta doppioni. Vanno
+  tenuti quelli di Input, che almeno modellano gli stati.
+- **`abstract/default-12col` e `/default-6col`** — identici a meno di `col-sm-12` contro
+  `col-sm-6`. E la larghezza è comunque una responsabilità della pagina che ospita
+  l'intestazione, non dell'intestazione.
+- **`.atom/pill-showcase/image/verticale` e `.atom/pills-showcase/image/estesa`** — un
+  solo `<picture>` con due `<source>`: l'art direction la fa il browser con una media
+  query, non la scelta di un componente diverso. (Da notare anche il singolare/plurale
+  incoerente fra i due nomi.)
+- **`Footer` e `Footer-MiCo`** — cambiano solo larghezza e ordine di due colonne, più il
+  blocco `.partnership-area`. Basterebbe una BOOLEAN `has-partnership`.
+- **`box-message/frame` e `box-message/head-my-poste`** — stesso `.box-frame`, stessa
+  tripletta picture-wrap / box-wrap / CTA. Differiscono per colore e icona: due property
+  che a `frame` mancano.
+- **`popover` e `popover-link`** — identici a meno del contenuto. Con uno slot
+  collasserebbero in uno.
+- **`.pattern/card/picture/mosaic` e `/mosaic-stretch`** — differiscono per due classi di
+  layout e per il componente immagine usato (uno interno, uno esterno).
+- **`square-controls/lg` e `/sm`** — `.square-control` non ha nessuna classe di taglia: la
+  dimensione la decide la colonna Bootstrap che lo contiene.
+- **`.building-blocks/table/row` e `/row-bordered`** — producono markup identico; esistono
+  solo perché `bordered` è modellato sia come variante della tabella sia come componente
+  riga.
+
+### A3. Property mancanti
+
+#### A3.1 — Slot al posto di elenchi fissi
+
+Il numero di figli è cablato nel disegno: non se ne possono aggiungere né togliere.
+`List/Default` ha già lo slot giusto ed è il modello da estendere.
+
+`tab/tab` (otto BOOLEAN `has tab 3` … `has tab 10`), `tab/alfabeto`, `toggle/group`,
+`button-group/chip`, `Box-Rack`, `pagination`, `breadcrumbs`, `slider`, `text-field/OTP`,
+`header/pubblica`, `Footer`, `Accordion/Default`, `carousel-servizi` (dieci voci),
+`banner-campagna` (n pannelli), `hero/scheda-prodotto/boxed` (tre pillole),
+`hero/scheda-prodotto/tabella` (quattro righe), `cosa-ti-serve`,
+`.atom/carousel-scroll`.
+
+Il caso peggiore è `text-field/OTP`: ogni casella emette lo stesso `id` segnaposto, perché
+l'atomo non sa in che posizione si trova. Il markup risultante ha otto elementi con lo
+stesso id — HTML non valido, che rompe il legame `label[for]`.
+
+#### A3.2 — Testi cablati nel disegno
+
+Componenti senza **nessuna** property di testo, quindi non utilizzabili così come sono:
+
+`Card/comparison/default`, `.pattern/card/news`, `.pattern/card/appointment/office`,
+`.pattern/card/appointment/consultant`, `stepper`, `breadcrumbs`, `.atom/tab/tab-item`,
+`.atom/breadcrumbs-item`, `.atom/pagination/item`, `abstract/default-12col` e `-6col`,
+`abstract/login`, `abstract/logo-PosteID-Prelogin`, `abstract/my-poste`,
+`abstract/myposte-bacheca`, `abstract/VOL`, `hero-homepage`,
+`hero/scheda-prodotto/*` (tutti e quattro), `head-pill`, `list`, `media-wizard`,
+`outcome`, `pill-showcase`, `carousel-servizi`, `cosa-ti-serve`, `.atoms/modal-header`,
+`.atom/carousel-servizio/sm-xs`, `footer` (colonne di link).
+
+Fa eccezione **`abstract/registrazione-prelogin`**, che le property TEXT ce le ha
+(`h1`, `subtitle`): è il modello da estendere agli altri dodici abstract. Il nome `h1`
+però descrive il tag e non il contenuto — meglio `title`.
+
+I casi più gravi sono quelli in cui il testo cablato è **informazione contrattuale**:
+il prezzo di `abstract/VOL` (l'intestazione di un flusso di acquisto), la nota legale
+sotto le pillole di `hero/scheda-prodotto/boxed` e di `hero-homepage`, la nota in piccolo
+di `pill-showcase`.
+
+#### A3.3 — Valori numerici resi come enum
+
+`progress-bar` (`step` a cinque valori fissi), `progress-bar-circle` (`state` a quattro
+quarti), `slider` (`value` = 0/50/100, e mancano del tutto `min`, `max`, `step`). Nel DOM
+sono numeri liberi: le varianti coprono solo alcuni casi.
+
+#### A3.4 — Altre property mancanti
+
+- `text-field/text-field` non ha il **tipo di campo**: nel kit lo stesso componente copre
+  `text`, `tel`, `number` e `password`, che cambiano la tastiera su mobile e la validazione.
+- `.atom/table/figcaption` non ha come dichiarare `caption-bottom`, la classe che fa tutto
+  il lavoro quando `Figure/Table` ha `placement=bottom`. Da dentro uno slot il genitore non
+  può riscrivere il markup del figlio: **oggi `placement=bottom` è visivamente rotto.**
+- `Figure/Table` non modella `figure-table-bordered`, che è la forma più comune nel kit
+  (3 occorrenze su 5).
+- `.atom/text-input/input-field/prefix` non ha uno stato disabilitato, quindi in un campo
+  disabilitato il prefisso resta acceso.
+- `button-group/default` non ha l'allineamento: `Card/comparison/default` ha bisogno di
+  `btn-container-center`, che il gruppo non sa emettere.
+- **Gli oggetti di barra non dichiarano se sono `<a>` o `<button>`.** Nel kit l'assistenza
+  è un `<button>` che apre un pannello, l'area personale un `<a href>` che naviga: stessa
+  forma, comportamenti opposti. Manca su `.atom/top-menu-action`, `.atom/main-menu-item`,
+  `.atom/top-menu-item` (dove `has-dropdown` fa da proxy implicito).
+- **Gli attributi che legano un oggetto al suo pannello sono per-istanza e non hanno
+  property**: `aria-controls`, `data-menu-pnl`, gli `id` che reggono `aria-labelledby`.
+  Senza, il bottone non apre nulla. Vale per `.atom/top-menu-item`,
+  `.atom/main-menu-item`, `.atom/user`.
+- Le **immagini sono cablate** ovunque: nessuna property per `src`, `srcset` o `alt` su
+  `.atom/pill-showcase/image/*`, `hero/scheda-prodotto/*`, `media-wizard`,
+  `abstract/logo-postepay-text` (che esiste **per** mostrare un logo),
+  `Footer-MiCo` (che esiste **per** mostrare il logo di un partner),
+  `.atom/carousel-servizio/sm-xs`.
+- `.atoms/social-icons` non ha property per l'`href`: su un link social l'URL è il
+  contenuto principale.
+- `outcome` non ha una VARIANT `state`: sa rappresentare solo il successo (vedi A10).
+- `head-pill` e `.atom/top-menu-action` hanno **istanze icona fisse** dove servirebbe una
+  property INSTANCE_SWAP.
+
+### A4. Property sul componente sbagliato
+
+La classe che governa la resa vive sul contenitore, la property sul figlio (o viceversa).
+
+| Property | Sta su | Dovrebbe stare su |
+|---|---|---|
+| `family`, `tone` | `.building-blocks/list/item` | `List/Default` (nel DLS `.list-*` è sull'`<ul>`) |
+| `presentation` | `.building-blocks/accordion/item` | `Accordion/Default` |
+| `expanded` | `Tile/Default` | dove sta anche il bottone che apre il collapse |
+| `feedback` | `.atom/input/OTP` | `text-field/OTP` (la classe `has-*` è sul gruppo) |
+| `state` (errore) | `toggle/element/checkbox-radio` | `toggle/single/checkbox-radio` (`has-error` è sul `.form-check`) |
+| `state` (disabled) | `toggle/element/switch` | `toggle/single/switch` (`toggles-disabled` è sul contenitore) |
+| `position` | `.atom/user` | il componente header (nel kit è sul `.navbar-wrap`) |
+| `responsive` | `button-group/default` | il singolo bottone (`btn-responsive` è sul `.btn`) |
+| `active` | `.atom/slider-item/track` | non esiste: il binario è unico |
+| `focus` | `.atom/pill-showcase/image/verticale` | `pill-showcase` (`mode-img-*` sta due livelli sopra) |
+| `bg color` | `media-wizard` | il `.main-pills` che lo avvolge |
+
+### A5. Property duplicate fra genitore e figlio
+
+Vanno tenute allineate a mano e nulla lo impone.
+
+- `presentation` — `Accordion/Default` e il suo item
+- `family` — `List/Default` e il suo item
+- `layout` — `Tile/Default` e `.building-blocks/tile/content`
+- `type` — `toggle/group`, `toggle/single/checkbox-radio` **e** `toggle/element/checkbox-radio`
+  (tre livelli; solo l'ultimo la usa davvero)
+- `state` — su tutta la catena dei toggle, con nomi diversi a ogni livello
+  (`enabled|disabled|enabled error` sull'atomo, `active|disabled|warning` sul singolo,
+  `default|disabled` sullo switch)
+
+### A6. Il valore non scende nel figlio
+
+Un template genitore non può iniettare classi o stili nell'output di un figlio. Dove la
+property sta sul genitore ma il markup che la esprime sta nel figlio, i due **non possono**
+restare allineati finché non si aggiunge la property all'atomo.
+
+- **`progress-bar` → `progress-bar/item`**: il genitore ha `step`, l'atomo emette sempre
+  `width: 25%`. Il valore non arriva mai nel markup.
+- **`text-field` → `.atom/text-input/input-field/prefix`**: lo stato disabilitato non
+  raggiunge il prefisso.
+- **`Figure/Table` → `.atom/table/figcaption`**: `placement=bottom` non può aggiungere
+  `caption-bottom`.
+- **`pill-showcase` → `.atom/pill-showcase/image/verticale`**: con
+  `picture-position=right` il genitore cambia la classe del blocco testo ma non quella
+  dell'immagine, che ha `picture-wrap-left` cablata. **La variante `right` è incompleta.**
+
+### A7. Istanze che puntano all'asset sbagliato
+
+- **`.atom/input/state`** contiene istanze dello sprite (`base/003a-error-m`,
+  `dettaglio/006a-success-m`, `dettaglio/009a-close-m`), ma nel kit lo stato del campo è un
+  `<img>` verso tre file autonomi (`input-state-error/warning/success.svg`). Due asset set
+  diversi. In più l'istanza per l'avviso è una **X di chiusura**, non un simbolo di avviso.
+- **`.atom/message/state`** punta alle varianti `b` (`003b`, `005b`) mentre il kit usa le
+  `a` (`003a`, `005a`), che sono le uniche presenti nell'include.
+- **`.atom/pagination/control`** dichiara due icone dello sprite; il kit usa i glifi `«` e `»`.
+- **`.atom/top-menu-action`** dichiara l'icona placeholder `000a-placeholder-c` invece di
+  `028a-help-m` / `027a-account-circle-m`.
+- **`.building-blocks/list/item`**: `icon=card` punta a una cornetta
+  (`dettaglio/038a-call-m`) e `icon=shipping` a un segnaposto
+  (`dettaglio/062a-my-location-m`).
+- **`.atoms/social-icons`**: le icone social esistono nello sprite (`503a`…`507a`) ma nella
+  libreria icone Figma gli id `501a`-`510a` sono categorie di prodotto. **La numerazione
+  delle due parti è disallineata.**
+- **`.atoms/carousel-b`** dichiara `dettaglio/057a-pause-m`, un id che nel kit compare solo
+  *dentro* lo sprite: nessun markup lo usa (l'icona reale è il carattere `⏸`).
+- **`head-pill`** dichiara `Icon/Hardware/065a-phone-iphone-m`, con un prefisso
+  (`Icon/Hardware/`) che non corrisponde ai `dettaglio/` e `base/` usati ovunque altrove.
+
+### A8. Nomi
+
+**Refusi** — `reccomended` con una `m` sola (`Card/detailed/bg`, `toggle/boxed-group`);
+`botton` per `bottom` (`popover`); `carosusel` per `carousel` (`.atoms/carosusel-b-item`,
+propagato anche nella dipendenza dichiarata da `.atoms/carousel-b`);
+`has-breacrumb-back` per `has-breadcrumb-back` (`abstract/logo-PosteID-Prelogin`);
+`template-template-form-esito` con il prefisso ripetuto; `template-cerca -cerca` con uno
+spazio prima del trattino e il nome ripetuto; `abstract/myposte-bacheca ` con **uno spazio
+in coda**, che rende il componente difficile da cercare; `file-upload_small` con
+l'underscore fuori convenzione.
+
+**Nomi duplicati** — due componenti diversi si chiamano entrambi `square-controls/sm`
+(nodi `2128:1645` e `2128:1661`). Differiscono per aspect ratio, che nel DLS ha già la
+classe `.ratio-2-1`: vanno rinominati per rapporto (`4-3` / `2-1`), non per taglia.
+
+**Nomi automatici** — `Property 1` su `popover`, `popover-link` e `template-form`: è il
+nome che Figma assegna a una variante senza nome. Su `carousel-servizi` il terzo valore di
+`breakpoint` si chiama letteralmente `breakpoint3`, segnaposto mai rinominato.
+
+**Numeri di versione nel nome** — nove dei trenta componenti della page Pagine portano un
+suffisso `-1.10` o `-1.11`, e i numeri divergono fra componenti che dovrebbero essere
+coerenti (`template-Form - VOL -1.10` contro `template-Form - Base -1.11`). È un
+versionamento manuale che rende i nomi instabili: la cronologia dei file Figma lo fa già.
+
+**Il contesto o il breakpoint nel nome** — dice *dove* si usa il componente, non *com'è
+fatto*, e quasi sempre è impreciso. `.atom/carousel-servizio/sm-xs` (nel kit la voce è la
+stessa a tutti i breakpoint: cambia solo `slidesToShow` lato JS), `head-pill` con
+`myposte-bacheca-lg` e `-sm`, `square-controls/lg`, `progress-bar/blu-stimato-25%`,
+`header/privata/xs`, `header/VOL-dispositive-preventivi/xs`, `tab/tab/xs`,
+`accordion-search-sm-xs-a/xs/close`, `list/bullet-link/lg-md-sm/5`, `lista-item-lg`.
+
+**Nomi fuorvianti** — `Box-Rack` emette la `<ul class="list-file">` che contiene le righe,
+mentre nel DLS `.box-rack` è la **riga**; `toggle/boxed-group` disegna una sola opzione, non
+un gruppo; `button/text/on-brand` non è un bottone testuale; `list/content` non dice che è
+una navigazione a tab; `list` (Section) è **una riga** di una tabella di caratteristiche e
+convive con `List/Default` e `list/content`, che sono tutt'altro;
+`hero/scheda-prodotto/tabella` non produce nessuna `<table>`;
+`abstract/logo-PosteID-Prelogin` non è un'intestazione ma un blocco di contenuto dentro la
+pagina di login; `.atoms/carousel-b` non dice di essere la barra controlli dell'hero;
+`Empty State - Ora sei pronto per migliorare_yellow` contiene una frase d'interfaccia e un
+colore; `Risparmia tempo Copy` porta il suffisso "Copy" di un duplicato mai rinominato;
+`form control component /small subtitle` ha uno spazio prima della barra e la parola
+"component" dentro il nome di un componente.
+
+**Lingua e convenzioni miste** — `has-prima` / `has-dopo` su `pagination` sono in italiano,
+e `dopo` non corrisponde a `last`; `versus` su `.atom/pagination/control` non è né italiano
+né inglese d'uso (meglio `direction`); `has-panel-RinnovoServizio-PosteID` mescola italiano,
+inglese e CamelCase; `tab state` con lo spazio; `Box-Rack` con maiuscole e trattino contro
+`box-rack-item` tutto minuscolo; `Breakpoint` maiuscolo su `login-template` contro
+`breakpoint` ovunque altrove; `has-breadcrumb`/`has-button` col trattino su
+`abstract/profilo-PosteId` contro `has breadcrumb`/`has button` con lo spazio sugli altri
+abstract; `.atoms/` e `.atom/` convivono come prefisso, così come
+`.atom/pill-showcase/…` al singolare e `.atom/pills-showcase/…` al plurale.
+
+### A9. Componenti nella page sbagliata
+
+- **`button/text/on-brand`** (Action) e **`progress-livello-profilo`** (Feedback) sono
+  oggetti della barra di navigazione: il loro CSS vive nel blocco navbar e vale solo dentro
+  `#content-navbar`. Vanno in Navigation o Section.
+- **`template-modale`** (Pagine) è l'unico componente vero di quella page: è un pannello
+  sovrapposto, riusabile. Va in Section o in Feedback, e il prefisso `template-` va tolto.
+- **`codice-OTP` e `OTP-item`** (Section) appartengono alla famiglia dei campi, che sta in
+  Input — dove esistono già i loro doppioni (vedi A2).
+
+### A10. Varianti disegnate ma mai implementate
+
+Non hanno nessuna classe nel DLS né occorrenze nel kit. Vanno implementate o rimosse.
+
+- `file-upload`: `success`, `error`
+- `file-upload_small`: `uploading`, `error`
+- `progress-bar/item`: le quattro varianti `+ gradient` (otto varianti Figma ne producono
+  quattro)
+- `box-rack-item`: `ko`
+- `toggle/single/checkbox-radio`: `warning`
+- `box-message/default/small`: `shadows` (la regola `box-shadow` è **commentata** nel DLS)
+- `.atom/list/content-item`: `icon-variant` (le voci del kit sono di solo testo)
+- `box-message/head-my-poste`: `has price info`
+- `head-pill`: `fill 1`, `fill 2`, `myposte-bacheca-lg`, `myposte-bacheca-sm` — quattro
+  varianti su cinque senza nessuna classe nel DLS; le mappo tutte su `box-cyan`, ma è una
+  scelta arbitraria da confermare. E `fill 1` / `fill 2` sono indistinguibili fra loro.
+- `header/PosteID`: `privata`, `funnel` (il kit ha una sola pagina PosteID)
+- `abstract/profilo-PosteId`: `has-illustration`, `has-panel-RinnovoServizio-PosteID` —
+  **non emettibili**: non c'è niente da emettere né in Figma né nel kit
+- `abstract/myposte-conti`: `has body text`, `has button` (l'intestazione dei conti ha solo
+  breadcrumb, titolo e meta)
+- `hero/scheda-prodotto/base`: `has price` (nel kit il prezzo compare su `elenco` e
+  `tabella`, non su `base`)
+- `outcome`: la CTA secondaria non esiste in nessuna pagina del kit
+
+### A11. Combinazioni non realizzabili
+
+Il disegno mostra stati che il CSS non può produrre insieme.
+
+- **`.atom/button-group/chip/multiple`**: `Selected` e `Checked` discendono entrambe da
+  `input:checked` — la combinazione `Selected=true` / `Checked=false` non esiste. E il CSS
+  **nasconde l'icona** quando il chip è selezionato (`_forms.scss` 1147), quindi
+  `Has icon=true` + `Checked=true` non è realizzabile.
+- **`.atom/button-group/chip/single`**: `Checked` ha un solo valore ed è inerte sui radio —
+  la spunta è un selettore `input[type='checkbox']:checked`.
+- **`slider`**: `state` ha `default` ed `enabled`, che producono lo stesso markup.
+- **`outcome`**: `has-cta-h` e `has-cta-v` producono lo **stesso** markup, perché nel DLS
+  non esiste nessuna classe che impili le CTA in verticale. E sono indipendenti: si possono
+  spegnere entrambe, lasciando una pagina di esito senza via d'uscita.
+- **`.atom/top-menu-item`**: con `has-dropdown=true` la property `active` non è emettibile,
+  perché il kit non mette mai `active` sul `<button>`.
+- **`abstract/myposte-conti`**: `breakpoint` ha due valori `xs` (`xs-1`, `xs-2`) fra i quali
+  nel markup non cambia nulla.
+
+**Varianti con un solo valore** — non sono varianti: `header/privata`.`state`,
+`header/VOL-dispositive-preventivi`.`state`, `list/content`.`state`,
+`abstract/myposte-bacheca`.`option` (che per di più non dice cosa governa),
+`nav-PosteID`.`user`, `template-form`.`Property 1`. Vanno completate o rimosse.
+
+### A12. Dipendenze da librerie esterne
+
+Non mappabili da questo file, quindi non risolvibili nei template. È la categoria più
+numerosa emersa dalla page Section, e la ragione per cui molti template di sezione
+emettono il markup del kit invece di comporre figli.
+
+| Esterno | Sostituire con |
+|---|---|
+| `link` (in `Card/bg/stretch`) | `button-group/default` — nel kit quella CTA è un bottone |
+| `list/container` (in `Card/comparison/default`, `Card/detailed/bg`, `abstract/VOL`, `hero/scheda-prodotto/elenco`) | `List/Default` |
+| `.atom/card-picture/image` (in `.pattern/card/picture/mosaic-stretch`) | `.building-blocks/media/picture/image` |
+| `button/href` (in tutti i `box-message/*`, `file-upload`, `hero-homepage`, `header/pubblica`, `codice-OTP`) | `button/default/on-light` o `button/text/on-white` |
+| `single-button/on-light` (in `text-field/search`, `abstract/default-*`, `abstract/logo-PosteID-Prelogin`, `abstract/myposte-bacheca`, `cosa-ti-serve`, `hero/scheda-prodotto/*`, `outcome`, `template-modale`) | `button/icon/on-light` o `button/default/on-light` |
+| `.atom/button-href-group` (in `banner-campagna`, `pill-showcase`) | `button-group/default` |
+| `breadcrumb`, `breadcrumb/2`, `breadcrumb/3` (in otto componenti) | `breadcrumbs` + `.atom/breadcrumbs-item` |
+| `CTA` (in `abstract/login`, `abstract/VOL`) | `button/text/on-white` o `button/default/on-light` |
+| `input-field/default`, `input-field/special/*` (nei template di form) | `text-field/text-field` |
+| `lista-box-item` (in `template-Form - Funnel Privacy`) | `toggle/group` + `toggle/single/checkbox-radio` |
+| `accordion-search-sm-xs-a/xs/close` | `.context-specific/accordion-header/search/*` |
+| `Link-switch` (in `abstract/myposte-conti`) | non esiste ancora: va estratto (vedi A14) |
+| `atoms/carousel-dots` | `.atoms/carosusel-b-item` |
+| `banner md`, `banner-campaign-alfa/left/lg` | `banner-campagna` |
+| `card/default/icon-center/default`, `appuntamento` | `Card/simple/*` |
+| `card-trendy/trendy/{lg,md,sm,xs}/dark` | `card/trendy/single` e `/stretch` (quattro componenti per un breakpoint: nel kit `.panel-cards-trendy` è uno solo con media query) |
+| `Dividers` (in `popover-link`, `template-cerca`) | nel DLS il separatore è un `border-top`, non un componente |
+| `Carta postepay` (in `abstract/logo-postepay-text`) | va rimosso: lì c'è un logo, non una carta |
+| `Risparmia tempo Copy` (in `media-wizard`) | un'istanza pulita o una property immagine |
+
+**Il caso limite è `template-Form - VOL`, che dichiara sei componenti esterni per lo stesso
+accordion** — `.atom/accordion-header/VOL/open/true`, `atoms/accordion-header/closed/lg`,
+`accordion/sm/open`, `accordion/sm/close`, `accordion/xs/open`, `accordion/xs/closed` —
+mentre `Accordion/Default` con `.building-blocks/accordion/item` li copre tutti con due
+property. Lo stesso schema spiega nomi come
+`input-field/special/phone-prefix-fixed/default/none/value`: **sei livelli di nome al posto
+di due property.** È il motivo per cui la libreria esterna ha così tanti componenti.
+
+Restano legittimamente esterni: `Poste Italiane`, `brand/logo/posteitaliane`, `tgposte`,
+`Badge-80x80/*`, `Carte/*`, `Profilo`, `card/dashboard`, `back-sm-xs`, i `pattern/myposte/*`
+e i `pattern/homepage/*`.
+
+### A13. Legami di accessibilità che attraversano due componenti
+
+L'`id` sta su un componente e l'attributo che lo referenzia sull'altro: nessuno dei due
+può emettere la coppia completa, quindi **il legame va ricucito a mano in integrazione**.
+
+- CTA e titolo nelle card (`aria-labelledby`) — `.pattern/card/news`, le due
+  `appointment/*`, `Card/call/default`
+- tabella e figcaption (`aria-describedby`) — `Figure/Table`
+- etichetta e barra (`aria-labelledby`) — `stepper`
+- toggle e legend del gruppo (`aria-labelledby` con due id) — `toggle/group`
+- oggetto di barra e pannello (`aria-controls` + `data-menu-pnl`) — tutti gli atomi della
+  navbar
+- modale: `.modal-backdrop`, focus trap e ritorno del focus non sono modellati (li gestisce
+  Bootstrap) — `template-modale`
+
+Caso a parte, più grave: **nessun gruppo di controlli dichiara il proprio `name`**, che è
+ciò che rende le opzioni mutuamente esclusive. Manca su `toggle/group`, `button-group/chip`
+e i `square-controls`: senza, due gruppi nella stessa pagina si interferiscono.
+
+### A14. Contenitori che non sono modellati (e senza cui il componente non ha resa)
+
+Emerso su tutta la page Section: il componente c'è, ma la classe che lo fa funzionare sta
+su un elemento che in Figma non esiste. Il template deve emetterlo, altrimenti il markup
+non ha alcuna resa — ma in Figma non c'è modo di configurarlo.
+
+| Contenitore mancante | Senza di lui |
+|---|---|
+| `.hero-h-scroll` + `.hero-h-scroll-controls` | `hero-homepage` non scorre e `.atoms/carousel-b` non ha dove stare |
+| `.main-pills.main-pills-showcase.mode-img-*.equalize-wrap` | `pill-showcase` non affianca i blocchi, l'immagine non ha ancoraggio, le altezze non si pareggiano |
+| `.advantage-specs` | le pillole di `hero/scheda-prodotto/boxed` non si dividono lo spazio (`flex: 1 1 0`) |
+| `#content-navbar` + `<header class="sticky">` + `.sticky-wrap` | quasi tutto il CSS degli oggetti di barra è scritto come `#content-navbar …` |
+| `.main-pills` con `bg-cyan` / `main-pills-xs-basic` | `media-wizard` non ha sfondo (la property `bg color` è sul componente sbagliato) |
+| `#content-cart` + `navbar-content-carrello.html` | il flusso di acquisto non mostra cosa si sta comprando — **manca in tre punti diversi** (`header/VOL-dispositive-preventivi`, `abstract/VOL`, `template-Form - VOL`) |
+| `#content-filter` con `ul.list-inline-basic` di `a.link-lever` | il selettore di conto e i filtri della bacheca sono ridisegnati a mano due volte invece di essere un componente |
+| `<form aria-label action>` | `abstract/search`: premere invio non fa nulla |
+
+**Le classi `equalize-*` sono un contratto di integrazione, non una property.**
+`equalize-group-1`, `equalize-wrap-11` e simili portano un numero che dipende da quanti
+gruppi ci sono *nella pagina*: nessun componente può conoscerlo. Compaiono su
+`carousel-servizi`, `pill-showcase`, `abstract/logo-PosteID-Prelogin`,
+`.atom/carousel-scroll`. Vanno documentate come tali.
+
+### A15. Componenti senza controparte nel kit
+
+Non c'è markup da riprodurre. I template che li mappano emettono una **ricostruzione non
+verificata**, ed è segnalato in testa a ciascuno.
+
+| Componente | Situazione |
+|---|---|
+| `card/codice-sicurezza` | nessun campo CVV in tutto il kit. Il template inventa `inputmode`, `maxlength`, `autocomplete="cc-csc"` — il minimo per un campo di quel tipo, ma da confermare |
+| `nav-PosteID` | nessun pannello PosteID nel kit |
+| `header/PosteID` | quello che esiste è una navbar generica coi lati svuotati, scritta a mano dentro la pagina invece che come include. E il CSS di PosteID è un `.css` locale alla pagina, non un SCSS del DLS: **è un prototipo one-off, non parte del design system** |
+| `cosa-ti-serve` | nessun include, nessuna classe, una sola occorrenza in una pagina d'esempio. Finché non è estratto nel kit, ogni istanza va ricomposta a mano |
+| `abstract/registrazione-prelogin` | il flusso di registrazione non ha una pagina nel kit |
+| lo stato vuoto della ricerca | le pagine di risultati mostrano sempre dei risultati: il messaggio "nessun risultato" non ha markup |
+| il "rinvia codice" accanto all'OTP | cercato su tutti gli `.html` e `.shtml` per "rinvia", "reinvia", "invia di nuovo", "nuovo codice", "cambia numero", "non hai ricevuto": **zero risultati.** È la cosa di cui un campo OTP ha più bisogno, perché senza non c'è via d'uscita se il codice non arriva |
+| l'illustrazione di esito negativo | in `/assets-da/app/generic/img/` c'è solo `form-esito-confirm.png` |
+
+Per ciascuno va deciso: **si implementa nel DLS** — e allora il template va riscritto sul
+markup vero — **o si rimuove da Figma.**
+
+### A16. Varianti di layout che il kit ha e Figma no
+
+- **`concept-a` / `concept-b`** — ogni hero di scheda prodotto esiste nel kit in due
+  impaginazioni, che si distinguono per una classe sul `.content` e cambiano posizione
+  dell'immagine, sfondo e trattamento del testo (`.content-bg.concept-b.mode-dark`,
+  `_base-element.scss` 546-552). In Figma non c'è nessuna variante: vale per tutti e
+  quattro gli hero.
+- **`.media-wrap` / `.media-wrap-small`** — 215px contro 130px: è l'unica differenza fra i
+  due include di `media-wizard`, e non è modellata.
+- **`modal-lg` e `modal-basic`** — larghezza estesa per le modali con form, e header senza
+  sfondo né bordo. Entrambe nel DLS, nessuna delle due in Figma.
+- **`table-bordered` / `-striped` / `-hover`** — cumulabili nel CSS, e il kit stesso usa la
+  combinazione; `Table/Default` le modella come enum a scelta singola.
+- **la variante mobile del footer** — sotto sm le colonne diventano un accordion, con
+  markup duplicato (vedi B2). Solo la forma a colonne è modellata.
+- **`tab/mobile`** — sotto sm il kit sostituisce davvero la barra tab con una `<select>`.
+  È un terzo componente, distinto sia da `tab/tab` sia da `tab/tab/xs`.
+- **la ricerca nella navbar pubblica** (`025a-search-m`) non compare fra le dipendenze di
+  `header/pubblica`, ma nel kit c'è.
+- **la bacheca notifiche** (`<span class="icon icon-alert">` con `082a-notifications-m`) non
+  è modellata in `header/privata`, che dichiara solo `.atom/top-menu-action` e `.atom/user`.
+- **il back-to-top** che chiude il footer non compare fra le dipendenze di `Footer`.
+- **il blocco suggerimenti** sotto la barra di ricerca esiste nel kit (oggi con `sr-only`) e
+  non è modellato.
+
+---
+
+## Parte B — Da correggere nel kit HTML/CSS
+
+Emerse leggendo il kit, non riguardano Figma.
+
+### B.1 — Bug di markup
+
+1. **`504a-Instagram-c` ha una maiuscola** — unico fra gli otto id della serie 500 dello
+   sprite. Gli id dei frammenti SVG sono case-sensitive: chi scrive la forma minuscola non
+   vede comparire l'icona.
+2. **Un `</span>` di troppo** in `cards-wizard-01.html` riga 24.
+3. **`</div>` disallineati** in `pills-campaign-alfa-00.html` (l'ultima riga accorpa due
+   `</div>` e ne manca uno di `.campaign-alfa`) e nell'include di `outcome` (righe 9-11,
+   `.box-editable-area` non chiuso correttamente rispetto alla `.col-sm-8`).
+4. **Attributo troncato**: `rol` invece di `role="group"` alla riga 423 dell'include OTP.
+5. **Il `src` del logo Milano Cortina contiene un ritorno a capo** dentro l'attributo.
+6. **`rel` usato come ancoraggio** nei tab verticali (`rel="#vtabs1"`): `rel` descrive la
+   relazione di un link, non punta a un elemento. L'idioma corretto è `data-target` o
+   `aria-controls`.
+
+### B.2 — Accessibilità
+
+7. **Il breadcrumb non è mai avvolto in `<nav aria-label>`** — in nessuna delle 38
+   occorrenze. Uno screen reader non ha modo di identificarlo né di saltarlo.
+8. **Il toggle "Mostra dettaglio" dell'intestazione VOL è `visible-md visible-lg`** —
+   sotto md il dettaglio dell'offerta non è raggiungibile in nessun modo: **un utente su
+   mobile non può vedere cosa sta comprando** prima di procedere all'acquisto.
+9. **Due `<h1>` nella stessa pagina** — `form-esito-01.shtml` ha un `<h1 class="sr-only">`
+   alla riga 33 e poi l'include `outcome` ne emette un secondo.
+10. **`alt` e `sr-only` dicono cose diverse** sullo stesso logo Postepay: l'immagine ha
+    `alt="Postepay"` e accanto c'è `<span class="sr-only">Postepay Lorem Ipsum</span>`.
+    Uno screen reader legge entrambi. O l'immagine è decorativa e il nome sta nello span,
+    o viceversa.
+11. **`aria-label="Close"` in inglese** sul bottone di chiusura della modale, mentre il
+    `<title>` dentro l'`<svg>` è "Chiudi": due nomi accessibili diversi sullo stesso
+    bottone, uno nella lingua sbagliata. Stessa cosa per i bottoni del footer della modale
+    ("Close", "Save changes").
+12. **Il bottone di chiusura precede il titolo nel DOM** della modale: chi naviga da
+    tastiera incontra "Chiudi" prima di sapere in che modale si trova.
+13. **`<span class="icon"><a>` nella barra social** — il contenitore decorativo avvolge
+    l'elemento interattivo: l'area cliccabile è solo il link interno, non il cerchio blu che
+    l'utente vede.
+14. **`target="_blank"` senza `rel="noopener"`** su tutti i link social e sul link al sito
+    olimpico.
+15. **Il cerchio di avanzamento non ha `role="progressbar"` né `aria-valuenow`** — a
+    differenza della barra lineare, la percentuale non è annunciata.
+16. **`tabindex="-1"` su uno `<span>`** nella paginazione: inerte, uno `<span>` non è
+    focalizzabile.
+17. **Il bottone "Chiudi" di un flusso dispositivo non chiede conferma** — è un `<a href>`
+    diretto alla home: l'utente perde i dati già compilati.
+
+### B.3 — Segnaposto e testi rimasti in produzione
+
+18. **Testo lorem visibile** — il sottotitolo della pagina di login ("Sed adescevit ut
+    MyPoste nunc aduviet ic ubisque registrato"), quello del blocco Postepay
+    ("Semplicemente il futuro. Lorem, ipsum dolor sit amet.").
+19. **Segnaposto negli attributi** — `title="lorem ipsum"` su tutte le pagine della
+    paginazione, `aria-label="Lorem ipsum"` sul suo `<nav>`, `alt="Lorem impsum"` (con
+    refuso) su `Card/call/default`, `title="lorem Chiudi"` in `navbar-content-app-flusso`.
+20. **"MyPoste" contro "My Poste"** — il breadcrumb del profilo scrive il nome senza spazio,
+    le altre due pagine dell'area con lo spazio.
+
+### B.4 — Duplicazioni e codice morto
+
+21. **Le colonne del footer sono duplicate** — sotto sm quella desktop viene nascosta con
+    `hidden-sm hidden-xs` e ne compare una seconda dentro un accordion, con le stesse voci
+    riscritte. È già oggi una fonte di disallineamento.
+22. **`navbar-content-app.html` e `navbar-content-app-flusso.html` sono la stessa navbar**
+    — differiscono per l'id, una parola nell'`aria-label`, un `title` con un segnaposto
+    dentro, e una classe di visibilità sull'etichetta "Chiudi".
+23. **Codice commentato lasciato accanto a quello attivo** — la versione con lo sprite
+    dell'icona CTA nel login (righe 47-53), il sottotitolo dell'hero
+    (`<span class="abstract-subtitle">`, righe 36-38), le classi
+    `animation-fadeInUp animation-delay-*` sui blocchi di testo dell'hero. In ogni caso la
+    struttura c'è ma è disattivata: va decisa e ripulita.
+24. **Il "Ciao" dell'area clienti è scritto due volte** nel markup — una per la forma su
+    due righe sopra sm, una per quella in linea sotto sm. È un cambio di layout fatto
+    duplicando testo invece che in CSS.
+25. **`list-file-pdf`, `-doc`, `-excel` sono visivamente identiche** — puntano tutte allo
+    stesso `background-image`. O si differenziano le icone, o si collassano in una classe.
+    In più `list-file-excel` è usata anche per i PDF.
+
+### B.5 — CSS e convenzioni
+
+26. **Classi senza nessuna regola CSS** — `box-advice`, `square-control-check`,
+    `applfunction`, `obj-label`, `panel-group-unique`, `.list-inline-basic li.active`,
+    `showcase-wrap`, `slick-scroll`, `input-group-otp`. Alcune sono hook JS legittimi,
+    altre sembrano residui: vanno distinte e documentate. Su `input-group-otp` il kit è
+    per di più incoerente con se stesso (alla riga 460 non la mette).
+27. **I colori delle progress bar sono stili inline** — cinque esadecimali ripetuti a mano
+    in tutto l'include, senza classi né variabili.
+28. **La percentuale di avanzamento è un `linear-gradient` scritto a mano** nel markup, con
+    il valore ripetuto due volte (nel gradiente e nel testo).
+29. **Le illustrazioni del carosello servizi sono `style="background-image: url(…)"`** su
+    ogni voce: non un elemento del DOM, non una classe. È un valore che il DLS dovrebbe
+    assorbire.
+30. **Il CSS dei tab aggancia i figli per posizione** (`> span:nth-child(1)` per l'icona,
+    `:nth-child(2)` per l'etichetta): aggiungere o riordinare uno `<span>` rompe il layout
+    senza che nessuna classe lo segnali. Stesso schema su `.navbar-object`.
+31. **Il filetto dell'ultima riga si toglie a mano** — nelle liste e nelle tabelle di
+    caratteristiche tutte le righe portano `border-*-bottom` tranne l'ultima. Si risolve
+    nel CSS con `:last-child` invece che nel markup.
+32. **`.lever` è sovraccarico** — la stessa classe disegna due controlli diversi (il binario
+    dell'interruttore e la pastiglia dei chip), distinti solo dal contenitore.
+33. **Il logo PosteID sta fra gli asset dell'applicazione di login**
+    (`/assets-da/app/login/img/`), non fra i loghi del core: se deve essere un componente
+    di libreria va spostato.
+34. **Alcune misure sono vincolate dal CSS ma non dichiarate** — l'immagine del banner
+    campagna è 520x360 su desktop e 743x360 su mobile con `width` fisso; le illustrazioni
+    di `cosa-ti-serve` e degli hero non hanno `width`/`height` nel markup. Chi fornisce gli
+    asset deve conoscere quelle misure.
+
+---
+
+## Parte C — Ordine di lavorazione suggerito
+
+**Prima** — sbloccano il Code Connect e non richiedono decisioni di design:
+
+1. Correggere le istanze icona che puntano all'asset sbagliato (A7): sono errori
+   oggettivi, e riallineare la numerazione delle social è prerequisito per il footer.
+2. Rinominare i due `square-controls/sm` (A8): oggi sono indistinguibili nell'elenco
+   componenti, non solo per il codice.
+3. Correggere refusi, spazi in coda, nomi automatici e numeri di versione (A8): costo
+   nullo, e i nomi malformati rendono i componenti non trovabili.
+4. Aggiungere la property per `caption-bottom` a `.atom/table/figcaption` (A3.4):
+   è l'unico caso in cui un componente oggi **rende visibilmente sbagliato**.
+5. Aggiungere la property per il lato dell'immagine a
+   `.atom/pill-showcase/image/verticale` (A6): la variante `right` del genitore è oggi
+   incompleta per la stessa ragione.
+
+**Poi** — richiedono una decisione, ma sono circoscritte:
+
+6. Decidere su ognuno dei componenti senza controparte nel kit (A15): implementare nel DLS
+   o rimuovere da Figma. Finché restano, i loro template emettono markup non verificato.
+7. Eliminare i componenti che non producono markup (A1), distinguendo i tre
+   pseudo-elementi dai quattro generati da slick.
+8. Decidere su ogni variante mai implementata (A10) e su ogni variante con un solo valore
+   (A11): implementare nel DLS o rimuovere.
+9. Aggiungere i testi mancanti ai componenti senza property (A3.2), partendo dai tre casi
+   in cui il testo cablato è informazione contrattuale: il prezzo di `abstract/VOL` e le
+   note legali degli hero.
+
+**Infine** — interventi strutturali, da pianificare:
+
+10. Introdurre gli slot al posto degli elenchi fissi (A3.1), partendo da `text-field/OTP`
+    che oggi produce HTML non valido.
+11. Sostituire le dipendenze esterne che hanno già un equivalente interno (A12). Da sola
+    questa voce elimina la maggior parte dei buchi nei template di sezione, e il caso
+    `template-Form - VOL` (sei componenti per un accordion) mostra quanto pesa.
+12. Unificare i componenti duplicati (A2), a cominciare dalla famiglia
+    `on-white`/`on-light`/`on-dark`, che da sola elimina quattro componenti.
+13. Modellare i contenitori mancanti (A14) — o quantomeno documentarli, insieme alle
+    `equalize-*`, come contratto di integrazione.
+14. Spostare le property sul componente giusto (A4) ed eliminare le duplicazioni (A5).
+15. Modellare i legami di accessibilità (A13), o quantomeno documentarli come contratto
+    di integrazione.
+
+---
+
+## Parte D — La page Pagine
+
+I trenta componenti della page **Pagine** non sono componenti: sono *composizioni*, cioè
+esempi di come si mettono insieme gli altri. Il kit li ha come pagine costruite
+(`kit_posteit_current/pages/`) proprio per questo — mostrare la struttura, non fornire un
+pezzo riusabile.
+
+**Decisione presa: in Figma diventano frame nello stesso file, non componenti.** Il Code
+Connect è un legame fra un componente e il codice che lo realizza; una pagina non ha un
+"codice che la realizza" da riusare, ha una struttura da leggere. Sedici template sono
+comunque stati scritti prima di questa decisione e restano nel repo come materiale
+d'analisi: le divergenze che hanno fatto emergere sono confluite nelle Parti A e B.
+Le istruzioni per rimuoverli sono in `code-connect/pagine/README.md`.
+
+Quello che va invece conservato è **lo scheletro**, che è la parte davvero riusabile e che
+oggi non è modellata in nessun componente:
+
+- `code-connect/pagine/page-shell.html` — l'ossatura estratta da `home.shtml`, con i tre
+  pezzi che in Figma non esistono marcati `[NON IN FIGMA]`
+- `code-connect/pagine/README.md` — il diagramma, le due regole di struttura che si
+  sbagliano più spesso e la tabella di composizione delle otto famiglie di pagina
+
+### D1. I tre pezzi che nessun componente Figma modella
+
+Sono in ogni pagina del kit e in nessun componente Figma. Senza, una pagina composta dalla
+libreria **non è navigabile da tastiera**:
+
+1. **Gli skip link** — `<nav id="skiplink">` con i tre salti a contenuto, assistenza e footer
+2. **`<main id="accessibility-anchor" tabindex="-1">`** — l'ancora di destinazione del primo
+   skip link
+3. **Gli `<aside>` offcanvas** — i pannelli laterali di assistenza e menu
+
+### D2. Problemi specifici dei template di pagina
+
+Confluiti nelle Parti A e B dove erano generali; questi restano propri della page.
+
+- **Tre template per lo stesso modulo** — `template-form`, `template-Form - Base -1.11` e
+  `template-Form - VOL -1.10` hanno dipendenze quasi identiche e nomi che non dicono quale
+  caso rappresentino. Vanno confrontati e ridotti.
+- **L'header dichiarato è spesso quello sbagliato** — `login-template` e `template-myposte`
+  dichiarano `header/pubblica`, ma il kit usa rispettivamente la navbar di flusso e quella
+  privata; `template-cerca-risultati-empty` non ne dichiara nessuno.
+  `template-Form - VOL` ne dichiara **due**, entrambi diversi da quello reale.
+- **Il prefisso `template-` è ridondante** su tutti e trenta: la page si chiama già "Pagine".
+- **`template-modale` non è una pagina** (vedi A9).
+- **`abstract/myposte-bacheca` comprende già i filtri**, che nel kit sono un `.content`
+  separato: il template di pagina non ha modo di mettere niente fra intestazione e filtri,
+  perché arrivano insieme dal figlio.
+- **`template-cerca-risultati` sembra sovrapporre tre pagine in una** — dichiara card
+  risultato che nel kit appartengono a `cerca-risultati-luoghi.shtml` e
+  `cerca-spedizioni.shtml`, mentre `cerca-risultati.shtml` usa una semplice `ul.list-arrow`.
