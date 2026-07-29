@@ -23,7 +23,9 @@ const spriteId = instance.getEnum('social-media', {
   twitter: '505a-twitter-c',
   youtube: '506a-youtube-c',
   linkedin: '507a-linkedin-c',
-  instagram: '504a-instagram-c',
+  // Maiuscola voluta: nello sprite il simbolo è `504a-Instagram-c` — vedi
+  // DIVERGENZE punto 2.
+  instagram: '504a-Instagram-c',
 })
 
 const socialName = instance.getEnum('social-media', {
@@ -45,11 +47,13 @@ const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 //    è disallineata. Non posso quindi risolvere istanze figlie ed emetto
 //    direttamente gli id dello sprite. Va riallineata la numerazione, o vanno
 //    aggiunte le icone social alla libreria Figma.
-// 2) `instagram` NON HA UN ID NELLO SPRITE. Il kit usa solo quattro social
-//    (facebook, twitter, youtube, linkedin): mappo `504a-instagram-c` per
-//    coerenza con la numerazione, ma quel simbolo nello sprite NON C'È e il
-//    riferimento non risolverebbe nulla. Va aggiunto allo sprite, o il valore va
-//    tolto da Figma.
+// 2) L'ID DI INSTAGRAM HA UNA MAIUSCOLA. Nello sprite il simbolo è
+//    `504a-Instagram-c`, unico fra gli otto id della serie 500 a non essere tutto
+//    minuscolo (gli altri sono `503a-facebook-c`, `505a-twitter-c`,
+//    `506a-youtube-c`, `507a-linkedin-c`). Gli id dei frammenti SVG sono
+//    case-sensitive, quindi `504a-instagram-c` non risolverebbe nulla: emetto la
+//    forma con la maiuscola, che è quella reale. Va normalizzato nello sprite —
+//    è il tipo di incoerenza che si scopre solo quando l'icona non compare.
 // 3) LA NIDIFICAZIONE NEL KIT È SBAGLIATA. `<span class="icon"><a>…</a></span>`
 //    mette il contenitore decorativo FUORI dall'elemento interattivo: l'area
 //    cliccabile è solo l'<a> interno, mentre il cerchio blu che l'utente vede è

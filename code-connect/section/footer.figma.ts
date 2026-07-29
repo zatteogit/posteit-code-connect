@@ -1,0 +1,164 @@
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2930-20443
+// source=kit_posteit_current/pages/posteit/home.shtml
+// component=Footer
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+// Il footer del sito. Nel kit è un `<footer id="footer">` che contiene DUE
+// blocchi `.content.content-footer` distinti (home.shtml righe 466-492):
+//   .content-footer-info  -> footer-content-info.html  (logo, social, colonne
+//                            di link; sotto sm le colonne diventano un accordion)
+//   .content-footer-extra -> footer-content-extra.html (logo sostenibilità,
+//                            copyright, preferenze cookie, back-to-top)
+// L'`id="footer"` non è decorativo: è la destinazione dello skip-link in cima
+// alla pagina (home.shtml riga 13).
+//
+// `area` sceglie in Figma quale porzione del footer si sta guardando — vedi
+// DIVERGENZE punto 1. Tutti i valori del set sono mappati: un valore non mappato
+// diventerebbe `undefined` a runtime.
+const area = instance.getEnum('area', {
+  info: 'info',
+  extra: 'extra',
+  main: 'main',
+})
+
+// ATTENZIONE — varianti breakpoint.
+// Il responsive del footer NON è solo CSS: sotto sm le colonne di link
+// scompaiono (`hidden-sm hidden-xs` sulla riga, footer-content-info.html riga
+// 67) e al loro posto compare un `.panel-group.panel-group-accordion` con le
+// stesse voci. Sono due markup diversi per lo stesso contenuto — vedi DIVERGENZE
+// punto 2. Tutti i valori sono comunque mappati a stringa vuota, perché la
+// scelta non è esprimibile con una classe.
+const breakpoint = instance.getEnum('breakpoint', {
+  lg: '',
+  md: '',
+  sm: '',
+  xs: '',
+})
+
+// Le icone social sono istanze figlie ripetute di `.atoms/social-icons`, già
+// mappato: le risolvo per id Code Connect — condividono il nome del layer,
+// quindi `findConnectedInstance` restituirebbe sempre la prima.
+// `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
+// interpolate, mai concatenate con `+` o `.join()`.
+const socials = instance.findConnectedInstances(
+  (node) => node.codeConnectId() === 'atoms-social-icons',
+)
+
+function socialAt(index: number) {
+  const social = socials[index]
+  if (social && social.type === 'INSTANCE') {
+    return social.executeTemplate().example
+  }
+  return ''
+}
+
+const s1 = socialAt(0)
+const s2 = socialAt(1)
+const s3 = socialAt(2)
+const s4 = socialAt(3)
+const s5 = socialAt(4)
+
+const LOGHI = '/assets-da/core/img/loghi'
+
+const infoBlock = figma.code`
+      <div class="content content-footer content-footer-info">
+        <div class="content-wrap">
+          <div class="container">
+            <h2 class="sr-only">Collegamenti e informazioni di Poste Italiane</h2>
+            <div class="row my-4 my-md-3">
+              <div class="col-md-2">
+                <div class="row mb-3 mb-sm-4 mb-md-0">
+                  <div class="col-sm-12 clearfix">
+                    <div class="text-xs-center text-md-left pull-sm-left pull-md-not wrap-logo pt-md-1 my-sm-2 my-md-3 me-sm-5 me-md-2">
+                      <img src="${LOGHI}/logo-poste-italiane-medium.png" srcset="${LOGHI}/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane" class="pull-sm-left pull-md-not img-responsive m-auto m-sm-0">
+                    </div>
+                    <div class="text-xs-center text-sm-left pull-sm-left pull-md-not social-bar-container">
+                      <ul class="social-bar pt-3 p-sm-0">${s1}${s2}${s3}${s4}${s5}</ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-10">
+                <div class="row hidden-sm hidden-xs mt-2">
+                  <div class="col-sm-4">
+                    <h3 class="h6 block">Titolo colonna</h3>
+                    <ul class="footer-column list-unstyled">
+                      <li><a title="Voce" href="#">Voce</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+
+const extraBlock = figma.code`
+      <div class="content content-footer content-footer-extra">
+        <div class="content-wrap">
+          <div class="container">
+            <div class="row my-4">
+              <div class="col-sm-4">
+                <div class="text-xs-center text-md-left clearfix">
+                  <a class="pull-sm-left" href="#" title="Sostenibilit&agrave;"><img loading="lazy" src="${LOGHI}/crescere-sostenibili.png" srcset="${LOGHI}/crescere-sostenibili@2x.png 2x" alt="Crescere Sostenibili"></a>
+                </div>
+              </div>
+              <div class="col-sm-8">
+                <div class="clearfix">
+                  <div class="base-footer mt-3 mt-sm-0">
+                    <div class="clearfix">
+                      <ul class="list-unstyled pull-sm-right">
+                        <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                        <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Preferenze Cookie">Preferenze Cookie</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+
+// `main` in Figma è il footer completo; `info` ed `extra` le due porzioni.
+const body =
+  area === 'extra' ? extraBlock : area === 'info' ? infoBlock : figma.code`${infoBlock}${extraBlock}`
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) `area` MESCOLA IL TUTTO CON LE PARTI. `info` ed `extra` sono le due metà del
+//    footer, `main` è il footer intero: non sono tre alternative sullo stesso
+//    piano. In più nel kit esiste un terzo include, `footer-content-main.html`,
+//    che è una VARIANTE RIDOTTA dell'info (solo logo e social, senza colonne di
+//    link) — quindi il nome `main` in Figma e il nome del file nel kit indicano
+//    due cose diverse. Da chiarire e rinominare.
+// 2) SOTTO sm LE COLONNE DIVENTANO UN ACCORDION. Il kit nasconde la riga di
+//    colonne con `hidden-sm hidden-xs` (footer-content-info.html riga 67) e ne
+//    mostra una seconda con un `.panel-group.panel-group-accordion` che contiene
+//    le stesse voci: è markup DUPLICATO, non una riorganizzazione CSS. Emetto la
+//    sola forma a colonne. La variante mobile andrebbe modellata — e nel kit
+//    andrebbe eliminata la duplicazione, che è già oggi una fonte di
+//    disallineamento fra le due liste.
+// 3) LE COLONNE DI LINK NON HANNO PROPERTY. Né i titoli, né le voci, né il numero
+//    di colonne: emetto una colonna segnaposto. È il contenuto principale del
+//    footer e serve uno slot.
+// 4) `dettaglio/019a-plus-m` è dichiarata fra le dipendenze: è l'indicatore
+//    dell'accordion mobile del punto 2. Non la risolvo perché quella forma non la
+//    emetto — e comunque nell'accordion del kit il segno è uno pseudo-elemento
+//    del toggle, non un'icona (vedi il punto 1 di
+//    building-blocks-accordion-item.figma.ts).
+// 5) `Poste Italiane` (il logo) viene da una LIBRERIA ESTERNA e non è
+//    risolvibile: emetto l'`<img>` del kit.
+// 6) IL BACK-TO-TOP NON È MODELLATO. Il kit chiude il footer con
+//    `<button class="btn btn-cta btn-primary back-to-top">`
+//    (footer-content-extra.html righe 23-27): non compare fra le dipendenze in
+//    Figma. Non lo emetto.
+export default {
+  example: figma.code`<footer id="footer">${body}</footer>`,
+  id: 'footer',
+  metadata: {
+    nestable: true,
+    props: { area, breakpoint },
+  },
+}
