@@ -63,12 +63,16 @@ const uploadField = figma.code`
     </div>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `uploading` ED `error` NON ESISTONO NEL KIT per questo componente. Non c'è
-//    nessuna classe di avanzamento o di errore su `.input-upload`, e il
-//    `progress-bar-circle` dichiarato fra le dipendenze in Figma non ha NESSUNA
-//    occorrenza nel kit — né nel CSS né nel markup: è un componente disegnato e
-//    mai implementato. Per questi due valori emetto il campo a riposo. Va deciso
-//    col team se implementarli nel DLS o toglierli da Figma.
+// 1) `uploading` ED `error` NON ESISTONO NEL KIT per questo componente: non c'è
+//    nessuna classe di avanzamento o di errore su `.input-upload`. Il
+//    `progress-bar-circle` dichiarato fra le dipendenze in Figma esiste nel DLS
+//    come `.circle-progress` (_base-element.scss 895-925, un conic-gradient
+//    pilotato dalle custom property `--p1` / `--p2`), ma è usato SOLO
+//    nell'avatar della navbar e della fedbar
+//    (navbar-content-default-logged.html righe 59-62): non è mai stato applicato
+//    al caricamento file. Per questi due valori emetto quindi il campo a riposo.
+//    Va deciso col team se comporre i due pezzi nel DLS o togliere gli stati da
+//    Figma.
 // 2) `success` È UN ALTRO COMPONENTE. Nel kit il file caricato non è uno stato
 //    del campo ma una riga separata (`ul.list-file > li > .box-rack.box-cyan`,
 //    righe 718-745) che compare SOTTO al campo, il quale resta disponibile per
