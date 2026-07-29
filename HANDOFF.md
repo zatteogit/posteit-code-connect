@@ -149,12 +149,41 @@ Agganciate anche le property scollegate: `icon=card` e `icon=shipping` avevano `
 `Meta` con `componentPropertyReferences` **vuoti**, cioè impostare `label` su un'istanza di
 quelle due varianti non faceva nulla. Ora tutti e 22 i testi del set sono agganciati.
 
-**Un token corretto che nessuno usa.** `component/list/item/indent` vale **24**, che è
-esattamente il `padding-left: 1.5rem` di `.list-check li`. Ma non è consumato da nessun
-nodo: il componente compone l'indentazione come `check-size` (16) + `gap` (12) = **28**.
-Sono 4px in più del kit, su ogni voce di ogni lista. Sistemarlo cambia la resa, quindi va
-deciso — e va deciso insieme al fatto che `gap` è unico per tutte e sette le famiglie,
-mentre nel kit ogni famiglia ha il suo padding.
+### Le indentazioni ora combaciano col kit, famiglia per famiglia
+
+Il criterio, dato da Matteo il 29 luglio 2026 ed esteso a tutto il lavoro: **ogni decisione
+ha come obiettivo la resa grafica identica a quella del kit.** Sotto questo criterio la
+divergenza di 4px sull'indentazione non era una cosa «da decidere» — era un difetto.
+
+**Perché divergeva.** Nel kit il marcatore è sempre un `::before` o un `background-image` in
+`position: absolute` a `left: 0`: **non occupa spazio**, e il testo è indentato dal
+`padding-left` del `<li>`. In Figma il marcatore è un fratello in auto-layout, che lo spazio
+lo occupa. Perché le due rese coincidano deve valere `gap = padding-left − larghezza
+marcatore`, e il kit dà valori **diversi per famiglia**:
+
+| famiglia | marcatore | testo a | gap | sorgente |
+|---|---|---|---|---|
+| check | 16 | 24 | **8** | `.list-check li` padding-left 1.5rem, `::before` 1rem |
+| arrow | 24 | 24 | **0** | `.list-arrow li` padding-left 1.5rem, `::before` 1.5rem |
+| file | 24 | 35 | **11** | `.list-file li a` padding 3px 0 3px 35px, background-size 24px |
+| icon | 24 | 35 | **11** | `.list-icon li` idem |
+
+Un token `gap` unico per tutte e sette le famiglie era quindi **esso stesso il difetto**: non
+esiste un valore giusto per tutte. È stato spezzato in `component/list/item/gap/check`,
+`/arrow`, `/media` (file e icon condividono la stessa regola CSS), più `/default` — il
+vecchio, rinominato — per le tre famiglie senza marcatore, dove il gap è inerte.
+
+Sono serviti due gradini nuovi al livello semantico e uno primitivo: `semantic/spacing/gap/none`
+→ `primitive/spacing/0`, e `semantic/spacing/gap/media` → `primitive/spacing/11-8` = **11**.
+Undici è fuori dalla scala tonda, ma è quello che il kit rende, e il nome segue la
+convenzione in ottavi già presente (`3-8` = 3, `5-4` = 10). Nessuna catena salta un tier.
+
+Verificato: tutte e 11 le varianti con marcatore hanno ora `marcatore + gap` uguale al
+`padding-left` del kit, e **zero** scostamenti di altezza sui 25 contenitori di Section e
+Display — la correzione non ha causato riflussi.
+
+Il `padding-y` era già corretto per famiglia (3 per file/icon via `compact-padding-y`, 4 per
+le altre).
 
 **Cosa resta sulle liste:**
 
