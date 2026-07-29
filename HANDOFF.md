@@ -91,20 +91,69 @@ E una regola di metodo che ha pagato più di tutte:
 
 ## Da dove ripartire
 
-### 1. Il bollino della lista — il prossimo passo naturale
+### 1. ~~Il bollino della lista~~ — fatto il 29 luglio 2026
 
-`.building-blocks/list/item` con `family=check` rende un **`✓` blu**. Il kit rende un
-**cerchio giallo `#eedc00` con sopra l'icona `010a-check-m`** (`core.css` 10833-10855). È
-il componente **interno** a essere sbagliato.
+`family=check` di `.building-blocks/list/item` rende ora il cerchio giallo `#eedc00` con
+sopra l'icona `010a-check-m`, come `core.css` 10847-10853. Il dettaglio delle due modifiche
+e delle verifiche è in `INTERNALIZZAZIONE.md`, sezione «La lista».
 
-Finché non si corregge, internalizzare le liste allontanerebbe la libreria dal codice invece
-di avvicinarla — e passerebbe per un successo, perché il conteggio dei residui andrebbe a
-zero.
+Due cose apprese lì che valgono oltre questo caso:
 
-**È un intervento circoscritto, verificabile a schermo, con la sorgente che dice esattamente
-cosa fare.** Ma cambia la resa di un componente pubblicato: va deciso, non fatto di
-straforo. Dopo, le istanze (8 contenitori + 32 voci su Section, più quelle su Display) si
-scambiano col procedimento già collaudato sul breadcrumb.
+- **Il difetto stava in un solo puntamento di variabile.** La catena
+  `component/` → `semantic/` → `primitive/` era già ben costruita: il semantico era
+  puntato al blu. Ripuntarlo ha sistemato tutti i nodi senza toccarne nessuno. Vale la pena
+  cercare *sempre* prima il puntamento sbagliato, e solo dopo il nodo sbagliato.
+- **La descrizione del difetto era imprecisa in un modo che contava.** Non era un «`✓` blu`»:
+  il glifo era già del colore giusto, era la superficie a essere azzurra. Il censimento l'ha
+  corretta in un passaggio; la descrizione a memoria avrebbe portato a cambiare la cosa
+  sbagliata.
+
+**Lo scambio è fatto.** Su Section restano zero istanze di `list/container` e zero di
+`.atom/list/item-container`: gli otto contenitori sono `List/Default` `family=check` con
+quattro voci, la quarta su `link=yes`. Tutti e 32 i testi identici a prima, e tutte e otto le
+altezze invariate.
+
+Lungo la strada è emerso un secondo prerequisito che nessuno aveva visto: la quarta voce di
+ogni contenitore è un **link**, e non lo modellava nessuno dei due componenti — era un
+override a mano con `#0047bb` scritto come letterale, mentre il token
+`component/list/label/link` esisteva già con quel valore esatto, mai consumato. Da lì l'asse
+`link=no|yes` su `.building-blocks/list/item`. Dettaglio in `INTERNALIZZAZIONE.md`.
+
+**Le cinque trappole di questo giro, tutte da rileggere prima di toccare slot o varianti:**
+
+1. `clone()` **perde i `componentPropertyReferences`** — la label clonata non è più pilotata
+   dalla property. Va riagganciata, e fuori da uno slot si può.
+2. Gli **`styledTextSegments` sono condivisi** fra i nodi che referenziano la stessa property
+   TEXT: sottolineare una variante sottolinea anche l'altra. Il `fill`, che sta sul nodo,
+   resta indipendente. La decorazione va portata da un **text style**.
+3. **Uno slot non può contenere un layer legato a una property**: `Cannot set component
+   property references on slot sublayer`. Slot e property TEXT si escludono.
+4. **Una scrittura per sottoalbero per chiamata.** Scrivere su un figlio invalida i fratelli,
+   e ri-risolverli nella stessa chiamata non basta. Batchare lo stesso indice su radici
+   diverse è la forma che funziona.
+5. **`stretchChildOnInsert` non vale per un `appendChild` da script** — il figlio entra a
+   larghezza fissa. Trovato da un'altezza che non tornava, invisibile a schermo.
+
+**Anche i 17 contenitori di Display sono scambiati**, con lo stesso zero-shift verificato.
+Lì erano nodi diretti dentro le Card, contenuto tutto segnaposto e nessun link; uno aveva
+`items-number=2` e la terza voce di default dello slot è stata rimossa.
+
+**Cosa resta sulle liste:**
+
+- **Pagine: 60 contenitori e 135 voci.** Il conteggio nel documento — 8 e 32 — copriva la
+  sola Section: il totale reale nel file è Section 8, Display 17, **Pagine 60**. È cinque
+  volte quanto fatto finora, su una page che per decisione deve diventare **frame** anziché
+  componenti. Lo scambio non sarebbe sprecato, ma va deciso se farlo prima o dopo.
+- **Quale dei due componenti ritirare.** L'orfano `604:4343` è quello **pubblicato**,
+  l'interno è `UNPUBLISHED`. Ritirare un pubblicato è l'unica operazione distruttiva per chi
+  consuma la libreria, e va annunciata.
+
+E un ritrovamento che apre una voce nuova: **`.atom/list/item-container` non è un componente
+esterno.** `604:4343` è locale (`remote: false`, key propria, `publishStatus: "CHANGED"`) ma
+ha `parent: null` e non sta su nessuna page — è un **main orfano**, pubblicato e assente
+dalla tela. Contiene il bollino già corretto. Quindi i due bollini erano due implementazioni
+locali della stessa cosa, non una interna e una esterna, e il caso va nella categoria
+«componenti duplicati». Da decidere quale dei due sopravvive.
 
 ### 2. `single-button/on-light` — 81 istanze, ma prima una decisione
 

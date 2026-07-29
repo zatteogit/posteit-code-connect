@@ -188,8 +188,19 @@ Confrontando la resa è emerso che i due bollini sono diversi:
 
 | | Bollino |
 |---|---|
-| `.atom/list/item-container` (esterno) | cerchio **giallo** con icona di spunta |
-| `.building-blocks/list/item` `family=check` (interno) | glifo **`✓` blu** |
+| `.atom/list/item-container` | cerchio **giallo** con icona di spunta |
+| `.building-blocks/list/item` `family=check` (interno) | cerchio **azzurro** con glifo di testo `✓` |
+
+*Rettifica del 29 luglio, dal censimento.* Due dettagli di questa riga erano imprecisi, e
+il secondo cambia la classificazione:
+
+- Il difetto non era un «`✓` blu». Il glifo era già `#1a1c1e`, cioè **il colore giusto**:
+  sbagliata era la **superficie**, `#dae2ff`. Il segno era anche un TEXT `✓` 13×20 dentro un
+  frame 16×16 con `clipsContent`, quindi ritagliato.
+- **`.atom/list/item-container` non è esterno.** `604:4343` ha `remote: false`, una key
+  locale e `publishStatus: "CHANGED"`, ma `parent: null` e non compare su nessuna page —
+  è un **main orfano**: pubblicato nella libreria, assente dalla tela. Va nella categoria
+  «componenti duplicati» della Parte A, non fra le dipendenze esterne.
 
 **Il kit dà ragione all'esterno.** `core.css` 10833-10855:
 
@@ -206,13 +217,226 @@ stesso schema del breadcrumb — il prerequisito viene prima dello scambio — m
 differenza importante: lì l'interno era **meglio modellato** e mancava solo di struttura;
 qui l'interno è **visivamente sbagliato rispetto alla sorgente**.
 
-**Prerequisito:** correggere `family=check` di `.building-blocks/list/item` perché renda il
-cerchio giallo con l'icona, come fa il CSS. Solo dopo lo scambio è un miglioramento.
+**Prerequisito: fatto il 29 luglio 2026.** `family=check` di `.building-blocks/list/item`
+rende ora il cerchio giallo con l'icona, come fa il CSS. Due modifiche, ciascuna verificata
+in una chiamata separata dalla scrittura:
+
+1. **Ripuntata `semantic/color/list/check-surface`** da `primitive/color/blue/90` (`#dae2ff`)
+   a `primitive/color/yellow/87` (`#eedc00`). La catena a tre livelli era già corretta —
+   `component/list/check-surface` → semantico → primitiva — quindi è bastato **un solo
+   puntamento**, senza toccare un nodo. Censito prima: il semantico è consumato da una sola
+   variabile, legata a 4 nodi, tutti su Display; zero su Section, Template e Pagine.
+2. **Sostituito il glifo con l'icona vera**: `Mark` (TEXT `✓`) → istanza di
+   `dettaglio/010a-check-m` con `isMask: true` più un rettangolo `Semantic color` legato a
+   `component/list/label/neutral`. È la convenzione che il set **già usa** nella famiglia
+   `icon` (`Indicator` → `Icon library mask` + `Semantic color`), non una nuova. Il vettore
+   risulta 10,09×7,31 a (2,95 / 4,34) contro 10,24×7,47 a (2,67 / 4) del bollino di
+   `.atom/list/item-container`: stessa icona, stessa scala.
+
+Il Code Connect **non cambia**: per `family=check` il template emette `<li>${label}</li>` e
+il bollino lo disegnano `::before`/`::after`, quindi come Figma lo disegni è indifferente al
+markup. Nessun `.figma.ts` da aggiornare.
+
+Una nota che abbassa il rischio di quanto sopra: `.building-blocks/list/item` risulta
+`UNPUBLISHED`, quindi la modifica **non raggiunge oggi nessun consumatore**. Il componente
+pubblicato dei due è l'altro, `.atom/list/item-container` (`CHANGED`).
 
 Da notare che l'interno ha comunque il modello migliore sul resto — sette famiglie
 (`check`, `arrow`, `file`, `bordered`, `icon`, `inline`, `applfunction`), uno slot e le
 property `label`/`meta` — contro un esterno che ha il numero di voci come variante e un solo
 `has-bullet`.
+
+### Un secondo prerequisito, emerso guardando il "prima" a schermo
+
+Lo scambio **non è ancora sicuro**: la quarta voce di tutti e otto i contenitori è un
+**link**, e nessuno dei due componenti lo modella.
+
+Il censimento strutturale non lo mostrava — le property dell'istanza dicono solo
+`has-bullet: true, size: md`. Lo mostra lo screenshot, e lo conferma `overrides`:
+
+```
+I2936:57517;604:4512;604:4211  overriddenFields: ["characters", "fills", "styledTextSegments"]
+  textDecoration: UNDERLINE
+  fill: #0047bb   <- letterale, boundVariables.color = null
+```
+
+La voce accanto, testo semplice, ha invece il fill **legato** a un token. Il link è quindi
+un ritocco a mano su una singola istanza, non una property: `.atom/list/item-container` non
+lo modella più di quanto lo modelli `.building-blocks/list/item`.
+
+**Il kit dice che è un caso reale, non un capriccio.** `.list-check li` contiene `<a>` in 5
+punti su 4 include, in due forme diverse:
+
+```html
+<li><a href="/demo/pagine/scheda.shtml#collapse05" title="…">Link a voce di accordion…</a></li>
+<li>Disponibile anche con <a href="#" title="…">Prova di consegna</a> e in <a href="#">Contrassegno</a></li>
+```
+
+voce-intera-link e link in linea nel testo. Il template emette `<li>${label}</li>`: nessuna
+delle due.
+
+**E il token esiste già, inutilizzato.** `component/list/label/link` →
+`semantic/color/interaction/default/label/enabled` → `primitive/color/blue/33` = **`#0047bb`**,
+cioè esattamente il letterale scritto a mano. Su Section: **0** nodi legati a quel token,
+**4** letterali `#0047bb`. Il componente interno aveva già previsto l'etichetta-link; non è
+mai stata collegata.
+
+Scambiare adesso perderebbe il link su otto istanze, e passerebbe per riuscito — è la stessa
+forma dell'errore "Foglia" del breadcrumb. **Prima va deciso come si modella un item-link.**
+
+### Lo slot è stato provato e riportato indietro: due ostacoli, uno insormontabile
+
+La strada scelta era «slot al posto di `label`», che è quella che la regola
+mode/slot/variant indica (la differenza è *cosa sta dentro il `<li>`*). Il pilota su
+`family=check` è stato fatto e poi **revertito**. Geometria riverificata dopo il revert:
+variante 32px, `List/Default` 96px, voci `[32,32,32]`, `label` riagganciata, zero slot
+residui.
+
+**1. Vincolo duro dell'API — uno slot e una property TEXT si escludono a vicenda.**
+
+```
+label.componentPropertyReferences = { characters: "label#10725:36" }
+→ Error: in set_componentPropertyReferences:
+  Cannot set component property references on slot sublayer
+```
+
+Spostare `Label` dentro lo slot gli fa **perdere** l'aggancio a `label#10725:36`, e
+riagganciarlo è vietato. Quindi lo slot non è additivo: costa la property `label` per intero.
+Conseguenze, entrambe reali:
+
+- il testo di ogni voce si modifica solo nell'albero dei livelli, non nel pannello property —
+  peggiora il caso semplice, che è la stragrande maggioranza;
+- `instance.getString('label')` nel template Code Connect smette di restituire qualcosa per
+  quella famiglia, quindi `building-blocks-list-item.figma.ts` va riscritto.
+
+Questo non era prevedibile al momento della scelta: `createSlot()` è documentato, il divieto
+sui sublayer no — non sta nell'indice di `figma-use` né in `slots.md`.
+
+**2. Regressione di geometria non risolta.** Con lo slot, `List/Default` `family=check`
+passava da 96 a **324px** e la prima voce da 32 a **108**, mentre i figli misurati sommavano
+32. Impostare gli `slotSettings` espliciti (`displayEmptyByDefault: false`, `minChildren: 1`,
+`stretchChildOnInsert: true`), copiati da quelli funzionanti di `Items` su `List/Default`,
+**non l'ha corretta**. Lo slot riserva spazio che non compare nell'altezza dei suoi figli.
+Non ho trovato la causa e non ho insistito.
+
+Da notare che `List/Default` usa uno slot **senza** problemi: lì lo slot contiene *istanze*
+ed è alto quanto loro. La differenza sembra essere lo slot come contenitore di **testo**
+dentro una riga bassa, ma è un'ipotesi, non una diagnosi.
+
+### Fatto: l'asse `link`, per la sola `family=check`
+
+Il set passa da 14 a **15** varianti — non 28. L'asse `link=no|yes` è **dichiarato su tutte**
+(Figma va in stato di errore se un asse non compare ovunque, come già successo con `icon`),
+ma la variante `yes` esiste solo dove il kit la giustifica.
+
+**Il campo è stato ristretto dalla sorgente, non a intuito.** `arrow`, `file` e
+`applfunction` emettono già un `<a>` o un bottone, quindi per loro l'asse è inerte. Delle
+restanti, cercando `<li><a` *dentro* le rispettive `<ul>`:
+
+| classe | file | voci-link |
+|---|---|---|
+| `list-check` | 24 | **2** |
+| `list-inline-basic` | 6 | 0 |
+| `list-icon` | 2 | 0 |
+| `list-bordered` | 1 | 0 |
+
+Una prima conta grossolana (`<a>` entro 6 righe da `list-inline-basic`) ne dava **13** e mi
+aveva quasi fatto costruire varianti per tre famiglie: quei link erano altrove nel file, non
+dentro quelle liste.
+
+Le due varianti `check` differiscono solo per ciò che devono: `deco NONE`/`UNDERLINE` e fill
+legato a `component/list/label/neutral` / `component/list/label/link`. Stesso font, stessa
+dimensione, `label#10725:36` agganciata a entrambe. Geometria invariata (32px; `List/Default`
+96px, voci `[32,32,32]`); una sola sottolineatura in tutto il set.
+
+**Due trappole incontrate, che valgono per chiunque tocchi varianti con property TEXT:**
+
+1. **`clone()` perde i `componentPropertyReferences`.** La label della variante clonata
+   tornava `refs: {}`: la property `label` non la pilotava più. Va riagganciata a mano dopo
+   il clone — e fuori da uno slot si può.
+2. **Gli `styledTextSegments` sono condivisi fra i nodi che referenziano la stessa property
+   TEXT.** `setRangeTextDecoration` sulla variante `yes` ha sottolineato **anche** quella
+   `no`, e il ripristino a `NONE` le ha ripulite entrambe. Il fill, che sta a livello di
+   nodo, resta invece indipendente. La decorazione va quindi portata da un **text style**,
+   che è anch'esso a livello di nodo: verificato con una prova reversibile prima di
+   costruire.
+
+Da qui il nuovo stile **`component (WIP)/list/list-item-link`**: identico a
+`body/medium/regular` — stesse sei variabili semantiche legate, nessun tier saltato — tranne
+`textDecoration: UNDERLINE`. Non ho usato `component (WIP)/link/*` perché sono tutti Semi
+Bold e nel kit il link dentro la lista non ingrassa.
+
+Il template `building-blocks-list-item.figma.ts` legge `link` ed emette
+`<li><a href="#" title="…">…</a></li>`. `tsc` e `figma connect parse` puliti, 274 componenti.
+
+**Resta il link in linea nel testo**, documentato come lacuna nota nel template: richiede
+uno slot, che l'API non combina con una property TEXT.
+
+### Fatto: lo scambio delle otto istanze
+
+Su Section restano **zero** istanze di `list/container` e **zero** di
+`.atom/list/item-container`. Gli otto contenitori sono ora `List/Default` `family=check` con
+quattro voci ciascuno, la quarta su `link=yes`. Testi verificati uno per uno contro quelli
+registrati prima dello scambio: tutti e 32 identici.
+
+**Zero-shift dimostrato per numero, non a occhio.** Altezza di ogni contenitore prima e dopo:
+
+| | 1140 | 940 | 720 | 336 | 461 | 264 | 372 | 336 |
+|---|---|---|---|---|---|---|---|---|
+| prima | 128 | 128 | 128 | 152 | 152 | 224 | 176 | 200 |
+| dopo | 128 | 128 | 128 | 152 | 152 | 224 | 176 | 200 |
+
+**Come è stato fatto, e perché non nel modo ovvio.** `swapComponent` preserva sizing e
+posizione nel genitore, quindi lo scambio è diretto. La ricomposizione dello slot no:
+
+- **Una sola scrittura per sottoalbero per chiamata.** Impostare l'etichetta della prima voce
+  invalida l'id della seconda, e ri-risolvere lo slot *nella stessa chiamata* non basta —
+  fallisce con `Node with id … not found`. Ri-derivare dalla radice stabile non aiuta: lo
+  stato letto dopo una scrittura, nella stessa chiamata, non è affidabile. La forma che
+  funziona è **batchare lo stesso indice su tutti e otto i contenitori**: sottoalberi diversi
+  non si invalidano a vicenda. Quattro chiamate invece di trentadue.
+- **La quarta voce va etichettata prima di entrare nello slot.** Creata come istanza della
+  variante `link=yes`, scritta mentre è ancora un nodo indipendente, e solo dopo spostata.
+- **`stretchChildOnInsert` non si applica a un `appendChild` da script.** Le quarte voci sono
+  entrate a 360px dentro contenitori larghi 264-1140, e il contenitore da 264 è passato da
+  224 a 200 perché il testo non andava più a capo. Il conteggio delle altezze l'ha rivelato;
+  a schermo, su un contenitore largo, sarebbe stato invisibile. Corretto con
+  `layoutSizingHorizontal = "FILL"` esplicito.
+
+### Fatto: anche i 17 contenitori di Display
+
+Su Display i contenitori sono **17**, tutti nodi diretti dentro le Card
+(`Card/detailed/bg` e `Card/comparison/default`, per breakpoint e `recommended`); le voci
+`.atom/list/item-container` erano tutte annidate dentro di essi, quindi sono sparite con lo
+scambio. Contenuto tutto segnaposto, nessun link. Sedici avevano 3 voci, uno
+(`389:2279`, `items-number=2`) ne aveva 2 — la terza voce di default dello slot è stata
+**rimossa**, e in un'istanza si può.
+
+Zero-shift verificato su tutte e 17: altezze, numero di voci, testi e larghezze identici al
+prima. Zero residui dei due componenti su Display.
+
+**Un difetto mio, che solo il confronto dei testi ha preso.** Nella chiamata per la terza
+etichetta avevo cambiato i valori della mappa da array a stringa lasciando l'indicizzazione
+`[IDX]`: ha scritto `"r"` — il terzo *carattere* — in tutti e 16 i contenitori. Le altezze
+scese da 168 a 144 su quattro di essi erano il sintomo. Verificare solo i conteggi non
+l'avrebbe visto; confrontare i testi sì.
+
+### Il conteggio del documento era parziale: Pagine ne ha 60
+
+Il censimento originale — «8 istanze di `list/container` e 32 voci, nessuna libera» — copriva
+la **sola page Section**. Il totale reale nel file:
+
+| page | `list/container` | `.atom/list/item-container` | stato |
+|---|---|---|---|
+| Section | 8 | 32 | **fatto** |
+| Display | 17 | 50 | **fatto** |
+| **Pagine** | **60** | **135** | da fare |
+| Action, Input, Feedback, Navigation | 0 | 0 | — |
+
+Pagine è cinque volte Section e Display messe insieme, ed è anche la page che per decisione
+(PR #1) non diventa Code Connect: i suoi elementi vanno resi **frame**. Lo scambio lì non è
+sprecato — un frame contiene comunque istanze — ma va deciso se farlo prima o dopo quella
+trasformazione.
 
 ## Ordine proposto
 

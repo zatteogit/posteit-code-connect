@@ -53,6 +53,23 @@ const tone = instance.getEnum('tone', {
   primary: 'primary',
 })
 
+// `link` dice se il <li> avvolge il proprio contenuto in un <a>. Nel kit è un
+// caso reale e documentato: `.list-check li` contiene una voce-link in
+// includes-da/object/pills-light-description.html (riga 6) e in
+// pages/posteit-area/form-generic/vol-01.shtml. Non è una property del CSS —
+// è la forma del markup, che il DLS lascia libera.
+//
+// Esiste solo per le famiglie che senza di essa emettono un <li> di solo testo:
+// `arrow`, `file` e `applfunction` producono già un <a> (o un bottone) per conto
+// loro, quindi lì l'asse è dichiarato ma inerte. Delle altre, solo `check` ha
+// riscontro nel kit — cercate `<li><a` dentro `list-bordered`, `list-inline-basic`
+// e `list-icon`: zero occorrenze. Per questo in Figma la variante `link=yes`
+// esiste per la sola `family=check`.
+const isLink = instance.getEnum('link', {
+  no: false,
+  yes: true,
+})
+
 // Nella famiglia `icon` il kit NON usa lo sprite <svg> ma un background-image
 // inline sul <li> che punta al singolo .svg dell'iconset
 // (right-side-offcanvas-profilo.html righe 57, 63 e 69). Mappo quindi i tre
@@ -94,8 +111,11 @@ const fileMeta = showMeta ? figma.code`<span class="block note fs-extrasmall">${
 const iconMeta = showMeta ? figma.code`<p class="form-control-static text-break">${meta}</p>` : ''
 
 // Default = check / bordered / inline: tutte e tre nel kit sono un <li> di solo
-// testo, la differenza la fa la classe dell'<ul>.
-let example = figma.code`<li>${label}</li>`
+// testo, la differenza la fa la classe dell'<ul>. Con `link=yes` il contenuto
+// viene avvolto in un <a>, che è la seconda forma che il kit usa per `list-check`.
+let example = isLink
+  ? figma.code`<li><a href="#" title="${label}">${label}</a></li>`
+  : figma.code`<li>${label}</li>`
 
 if (family === 'arrow') {
   example = figma.code`<li><a href="#" title="${label}">${label}</a></li>`
@@ -152,11 +172,17 @@ if (family === 'arrow') {
 //    non ha NESSUNA regola CSS nel DLS — è un hook di markup legacy. Inoltre in
 //    Figma il bottone è Type=secondary (`btn-secondary`) mentre nel kit è
 //    `btn btn-xs btn-default`: da allineare lato Figma.
+// 7) Il link in linea nel testo — `Disponibile anche con <a>Prova di consegna</a>
+//    e in <a>Contrassegno</a>` (pills-light-description.html riga 14) — NON è
+//    esprimibile. `link` copre la sola voce-intera-link. Per il link in linea
+//    servirebbe uno slot al posto di `label`, che però l'API non permette di
+//    combinare con una property TEXT: `Cannot set component property references
+//    on slot sublayer`. Lacuna nota, non dimenticanza.
 export default {
   example,
   id: 'building-blocks-list-item',
   metadata: {
     nestable: true,
-    props: { family, state: stateClass, tone, icon: iconFile },
+    props: { family, state: stateClass, tone, icon: iconFile, link: isLink },
   },
 }
