@@ -178,6 +178,42 @@ riscrivere inutilmente.
 Nota sul *getter*: `componentProperties` solleva errore sui figli di uno slot, ma
 `setProperties` **funziona**. Il livello della voce va letto da `getMainComponentAsync()`.
 
+### La lista — lo scambio va nel verso opposto a quanto sembrava
+
+Rilevate 8 istanze di `list/container` (4 in `abstract/vol`, 4 in
+`hero/scheda-prodotto/elenco`), ciascuna con 4 voci di contenuto reale, e 32
+`.atom/list/item-container` **tutte annidate** dentro quelle: nessuna libera.
+
+Confrontando la resa è emerso che i due bollini sono diversi:
+
+| | Bollino |
+|---|---|
+| `.atom/list/item-container` (esterno) | cerchio **giallo** con icona di spunta |
+| `.building-blocks/list/item` `family=check` (interno) | glifo **`✓` blu** |
+
+**Il kit dà ragione all'esterno.** `core.css` 10833-10855:
+
+```css
+.list-check li::before { background-color: #eedc00; border-radius: 1.5rem; }
+.list-check li::after  { background-image: url(".../010a-check-m.svg"); }
+```
+
+Cerchio giallo Poste, con sopra l'icona `010a-check-m`. È esattamente quello che rende il
+componente esterno, e **non** quello che rende l'interno.
+
+Scambiare adesso allontanerebbe quindi la libreria dal codice invece di avvicinarla. È lo
+stesso schema del breadcrumb — il prerequisito viene prima dello scambio — ma con una
+differenza importante: lì l'interno era **meglio modellato** e mancava solo di struttura;
+qui l'interno è **visivamente sbagliato rispetto alla sorgente**.
+
+**Prerequisito:** correggere `family=check` di `.building-blocks/list/item` perché renda il
+cerchio giallo con l'icona, come fa il CSS. Solo dopo lo scambio è un miglioramento.
+
+Da notare che l'interno ha comunque il modello migliore sul resto — sette famiglie
+(`check`, `arrow`, `file`, `bordered`, `icon`, `inline`, `applfunction`), uno slot e le
+property `label`/`meta` — contro un esterno che ha il numero di voci come variante e un solo
+`has-bullet`.
+
 ## Ordine proposto
 
 1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno
