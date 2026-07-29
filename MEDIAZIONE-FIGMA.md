@@ -1,0 +1,283 @@
+# Mediazione fra la libreria Figma e il kit HTML
+
+Documento di lavoro per la fase di intervento su **UI Library - Poste.it**
+(`h5vaYJomRGgEPKXR1LsfYu`). Rilegge `DIVERGENZE-FIGMA.md` alla luce di una cosa che quel
+documento non aveva guardato: **la libreria Figma ha un impianto a token che il kit HTML
+non ha**.
+
+## Perché serviva rileggerlo
+
+`DIVERGENZE-FIGMA.md` è nato da un lavoro di traduzione: 274 template Code Connect che
+portano i componenti Figma sul markup del kit. Guardare Figma *dal codice* è stato utile —
+ha trovato errori veri — ma ha imposto un assunto implicito: **dove i due divergono, è
+Figma a sbagliare**. La Parte A si intitola infatti "Da correggere in Figma".
+
+Quell'assunto non regge. Il codice è la sorgente e non si tocca, ma **non è la misura di
+tutto**: la libreria Figma porta esigenze d'uso che nel kit non esistono e non possono
+esistere, perché sono esigenze di uno strumento di progetto, non di un runtime. Trattarle
+come difetti significa smontare la parte della libreria che funziona meglio.
+
+Questo documento tiene ferme le due sorgenti e media. Dove la divergenza è un errore, resta
+un errore. Dove è il modo in cui Figma esprime una cosa che il CSS esprime altrimenti,
+smette di essere una voce da correggere e diventa **un contratto da documentare**.
+
+---
+
+## L'impianto a token, che il documento precedente non aveva visto
+
+La libreria ha sei collection di variabili e tredici modi:
+
+| Collection | Variabili | Modi | Cosa porta |
+|---|---|---|---|
+| **Primitives** | 131 | `Mode 1` | valori grezzi |
+| **Theme** | 146 | **`light` soltanto** | 144 semantiche di colore (`semantic/color/…`) |
+| **Breakpoint** | 234 | `xs` `sm` `md` `lg` | tipografia, griglia, elevazioni e misure per componente |
+| **Personas** | 399 | `Anna` `Salvatore` | **contenuto**: nomi, carte, preferiti — variabili STRING |
+| **Typography Variant** | 24 | `default` `pop` | alternative tipografiche |
+| **Utility** | 8 | `Mode 1` | fra cui `meta/document-version` |
+
+Da qui discendono tre letture che ribaltano altrettante voci della Parte A.
+
+### 1. I quattro bottoni non sono un duplicato: sono un modo mancante
+
+`button/default/on-light` e `button/default/on-dark`, stessa variante
+`Size=default, Type=secondary, State=enabled`:
+
+| | label legata a | risolve |
+|---|---|---|
+| `on-light` | `semantic/color/interaction/default/label/enabled` | blu `0,71,187` |
+| `on-dark` | `semantic/color/interaction/default/label/inverted` | bianco |
+
+Non differiscono per struttura. Differiscono per **quale variabile semantica è legata a
+mano**, perché la collection `Theme` ha **un solo modo, `light`**. Senza un modo `dark`,
+l'unico modo di mostrare un bottone su fondo scuro è duplicare il componente e ricablare le
+variabili.
+
+Il kit fa la stessa cosa in modo nativo: `.mode-light` / `.mode-dark` stanno **sulla
+sezione**, mai sul bottone (`_base-element.scss` 2684-2760). Le due strade coincidono. La
+correzione non è "unificare quattro componenti" come atto di pulizia: è **aggiungere il
+modo `dark` a `Theme`**, rilegare, e allora i quattro collassano da soli — e collassano
+*nello stesso posto* in cui il CSS mette la scelta.
+
+Costo aggiuntivo, oggi invisibile: `on-light` e `on-dark` hanno **id di property diversi**
+per le stesse property (`Has Icon#9214:0` contro `Has Icon#143:277`). Chi scambia un
+bottone con l'altro perde tutti gli override.
+
+### 2. Le varianti `breakpoint` non sono rumore nel nome: sono il meccanismo
+
+`DIVERGENZE-FIGMA.md` A8 metteva il breakpoint fra i "nomi che dicono *dove* si usa il
+componente, non *com'è fatto*". **È sbagliato, e va corretto.**
+
+Ogni variante di `Card/bg/default` fissa `explicitVariableModes` sulla collection
+Breakpoint:
+
+```
+breakpoint=lg  → Breakpoint: lg     (1135px)
+breakpoint=md  → Breakpoint: md      (940px)
+breakpoint=sm  → Breakpoint: sm      (720px)
+breakpoint=xs  → Breakpoint: xs      (719px)
+```
+
+La variante **è** il modo con cui il token responsive entra nel componente: l'equivalente
+esatto della media query, espresso con l'unico meccanismo che Figma ha. Toglierla
+significherebbe togliere il responsive dalla libreria.
+
+Resta però un problema vero, che nessuno aveva visto: `lg-col-8` e `md-col-8` fissano lo
+**stesso** modo di `lg` e `md` (616px contro 1135px, 458px contro 940px). La property
+`breakpoint` sta quindi confondendo **due assi diversi** — il viewport, che pilota i token,
+e lo span di colonna, che è un fatto di griglia. Vanno separati: `breakpoint` per il modo,
+una seconda property (`span`, o `columns`) per la larghezza.
+
+### 3. I testi non sono "cablati": alcuni sono già legati a un token di contenuto
+
+A3.2 elencava ventotto componenti "senza **nessuna** property di testo, quindi non
+utilizzabili così come sono". Ma `abstract/my-poste` lega davvero:
+
+| layer | variabile |
+|---|---|
+| `Name` | `personal/name-first` |
+| `Consultant Name` | `personal/name-full` |
+
+Le Personas sono 399 variabili STRING su due modi (`Anna`, `Salvatore`): cambiando modo
+cambia la persona rappresentata in tutta la libreria. È un impianto di **contenuto
+tokenizzato** che il kit non ha e non può avere, ed è più avanzato di una property TEXT.
+
+Quindi la voce va spaccata in tre, non trattata come una:
+
+- **contenuto di persona** (nomi, conti, carte) → si lega alle Personas, che esistono già;
+- **contenuto di prodotto** (titoli, testi commerciali) → serve la property TEXT;
+- **contenuto contrattuale** → è urgente, vedi sotto.
+
+---
+
+## Il criterio
+
+Ogni voce della Parte A riceve uno di tre verdetti:
+
+| | | |
+|---|---|---|
+| **E** | **errore** | oggettivamente sbagliato: si corregge in Figma |
+| **C** | **contratto** | Figma ha ragione: esprime con i suoi mezzi una cosa che il CSS esprime altrimenti. Non si tocca il componente, si documenta il legame verso il codice |
+| **D** | **decisione** | serve il team: è progetto, non manutenzione |
+
+---
+
+## Rilettura della Parte A
+
+| Voce | Verdetto | Perché |
+|---|---|---|
+| **A1** componenti che non producono markup | **C** | Il filetto di `.atom/tab/line`, il `+`/`−` dell'accordion, le frecce e i puntini dei caroselli **vanno disegnati**: senza, chi progetta non vede né può specificare lo stato. Che il CSS e slick li producano da soli non li rende superflui in Figma. Non vanno eliminati: vanno **marcati come non componibili** nella descrizione del componente. Il documento precedente proponeva l'eliminazione come esito preferito — è l'unica cosa da non fare |
+| **A2** componenti duplicati | **misto** | I quattro bottoni sono il modo `dark` mancante (**D**, vedi sopra). `codice-OTP`/`text-field/OTP`, `Footer`/`Footer-MiCo`, `popover`/`popover-link`, `box-message/frame`/`head-my-poste`, `mosaic`/`mosaic-stretch`, `table/row`/`row-bordered` sono duplicazioni vere (**E**). `pill-showcase` verticale/estesa è **C**: il browser sceglie con una media query, Figma deve mostrarle entrambe — ma come due varianti di un componente, non due componenti |
+| **A3.1** slot al posto di elenchi fissi | **E** | `List/Default` ha già lo slot: il modello esiste dentro la libreria stessa. `tab/tab` con otto BOOLEAN `has tab 3…10` è un aggiramento anteriore agli slot. Priorità a `text-field/OTP`, che oggi produce **HTML non valido** (otto elementi con lo stesso `id`) |
+| **A3.2** testi cablati | **misto** | Da spaccare in tre come sopra. **E urgente** dove il testo è informazione contrattuale: il prezzo di `abstract/vol` è `Price Integer` "29" + `Price Decimal` ",99€", cablati, in un'intestazione di flusso d'acquisto. Nota: sono **due** layer per ragioni tipografiche, quindi non basta una property `price` |
+| **A3.3** valori numerici resi come enum | **C** | Figma non ha numeri liberi nelle varianti. `progress-bar/step` a cinque valori non è un errore, è il massimo che lo strumento consente. Va documentato il contratto: il codice prende un numero, la libreria ne campiona alcuni |
+| **A3.4** altre property mancanti | **E** | `caption-bottom` su `.atom/table/figcaption` è il caso peggiore: `Figure/Table` con `placement=bottom` **rende visibilmente sbagliato** |
+| **A4** property sul componente sbagliato | **E** | Qui Figma e CSS concordano: la classe sta sul contenitore, e nemmeno in Figma un genitore può riscrivere il markup di un figlio |
+| **A5** property duplicate genitore/figlio | **E** | Con l'avvertenza che Figma non ha inoltro di property: una parte della duplicazione è forzata dallo strumento, e va tolta solo dove uno slot la rende inutile |
+| **A6** il valore non scende nel figlio | **E** | Errori veri, stessa causa in entrambe le sorgenti |
+| **A7** istanze che puntano all'asset sbagliato | **E** | Oggettivo. Il disallineamento fra la numerazione delle icone social nello sprite e quella in Figma è prerequisito per il footer |
+| **A8** nomi | **misto** | Refusi, spazi in coda, nomi automatici, lingua mista: **E**. Numeri di versione: **E**, e con una ragione in più — `Utility/meta/document-version` esiste già come token, quindi il suffisso `-1.10` nel nome duplica a mano una cosa già modellata. **Il breakpoint nel nome è C**, vedi sopra |
+| **A9** componenti nella page sbagliata | **D** | |
+| **A10** varianti disegnate ma mai implementate | **D** | Riquadratura: "mai implementate" non vuol dire "da eliminare". Con il codice come sorgente intoccabile, una variante che Figma ha e il kit no è quasi sempre **progetto in anticipo sul codice**, cioè backlog del kit — non scarto |
+| **A11** combinazioni non realizzabili | **D** | Stessa riquadratura di A10 |
+| **A12** dipendenze da librerie esterne | **D** | Il caso `template-Form - VOL` (sei componenti per un accordion che `Accordion/Default` copre con due property) resta il più costoso |
+| **A13** legami di accessibilità fra due componenti | **C** | `aria-controls`, `data-menu-pnl`, gli `id` che reggono `aria-labelledby` non sono modellabili in Figma. Vanno documentati come contratto d'integrazione, non inseguiti con property |
+| **A14** contenitori non modellati | **E** | `.hero-h-scroll`, `.main-pills-showcase`, `#content-navbar`, `#content-cart`. Il caso del carrello manca in tre punti: **il flusso d'acquisto è modellato a metà** |
+| **A15** componenti senza controparte nel kit | **D** | Riquadratura come A10: sono candidati per il kit, non da rimuovere da Figma. Il "rinvia codice" accanto all'OTP è la cosa di cui un campo OTP ha più bisogno |
+| **A16** varianti di layout che il kit ha e Figma no | **E** | |
+
+---
+
+## Trovato in questa sessione, non presente nel documento precedente
+
+### Tre component set erano in stato di errore
+
+`componentPropertyDefinitions` sollevava `Component set has existing errors`. **Finché un
+set è in errore, Figma non riporta le sue property**: parte della valutazione fatta su
+questi tre componenti era quindi al buio.
+
+| Component set | Causa | Stato |
+|---|---|---|
+| `abstract/vol` | variante **duplicata**: `breakpoint=xs, accordion=open` presente due volte | **riparato** |
+| `.building-blocks/tile/content` | `expanded` dichiarata solo sulle due varianti `layout=fixed`, assente su `fluid` e `selectable` | **riparato** |
+| `.building-blocks/list/item` | `icon` dichiarata solo sulle 3 varianti `family=icon`, assente sulle altre 11 | **riparato** |
+
+Sono due dei componenti su cui poggiano gli altri: `List/Default` consuma `list/item`,
+`Tile/Default` consuma `tile/content`.
+
+**Le property riemerse.** Riparati i set, Figma torna a riportare property che esistevano
+e che nessuno poteva leggere:
+
+| Component set | Property riemerse |
+|---|---|
+| `abstract/vol` | `has breadcrumb`, `has subtitle` |
+| `.building-blocks/list/item` | `label`, `meta`, `show-meta` |
+| `.building-blocks/tile/content` | `Leading`, `Fields`, `Actions` — tre **slot** |
+
+Dei tre template corrispondenti, due leggevano già le property giuste. Il terzo,
+`abstract-vol.figma.ts`, dichiarava in testa "il componente non ha NESSUNA property" e
+ignorava tutte e quattro: **era stato scritto al buio, sul set in errore.** Riscritto —
+`has breadcrumb` e `has subtitle` ora aprono e chiudono i rispettivi blocchi, `accordion`
+emette `collapse in nojs-block` con l'`aria-expanded` corrispondente, e il markup del
+prezzo recupera il blocco `.previous-offer` dello sconto che mancava.
+
+Un rilievo che emerge solo ora che il set è leggibile: **`accordion` esiste su tutti e
+quattro i breakpoint, `xs` compreso.** Il disegno prevede quindi il dettaglio dell'offerta
+aperto anche dove il codice non dà modo di aprirlo, perché il toggle "Mostra dettaglio" è
+`visible-md visible-lg`. Non è una divergenza di rendering: è il disegno che dice una cosa
+che il codice non permette, proprio nel punto in cui l'utente decide se comprare.
+
+### Tre nomi con spazio in coda, non uno
+
+`DIVERGENZE-FIGMA.md` segnalava `abstract/myposte-bacheca `. Erano tre: anche
+`abstract/login ` e `abstract/search `. Tutti e tre corretti.
+
+### Maiuscole incoerenti nei nomi di property
+
+Stessa property, nomi diversi da componente a componente: `breakpoint` contro `Breakpoint`
+(`Card/bg/stretch`), `mode` contro `Mode` (`Card/picture/default`), `heading` contro
+`Heading` (`Card/trendy/single`). Le property in Figma sono **case-sensitive**: sono
+property diverse, e per Code Connect vanno mappate una per una.
+
+---
+
+## Riparazioni applicate
+
+Modifiche salvate nel file Figma, **non pubblicate**: non si propagano a chi consuma la
+libreria finché qualcuno non decide di pubblicare.
+
+1. `abstract/vol` — rimossa la variante duplicata `breakpoint=xs, accordion=open`
+   (`2937:61099`). Era **nascosta** (`visible: false`), larga 414px contro i 360px di tutte
+   le altre `xs`, con 19 discendenti contro 41 e il prezzo spezzato in modo diverso dal
+   gemello: un residuo di una versione precedente. Il set torna a 8 varianti e non è più in
+   errore.
+2. `.building-blocks/list/item` — dichiarata `icon=none` sulle 11 varianti che non
+   dichiaravano `icon`. Nessuna variante rimossa, nessun contenuto perso.
+3. `.building-blocks/tile/content` — dichiarata `expanded=false` sulle due varianti
+   `layout=fluid` e `layout=selectable`.
+4. `abstract/login ` → `abstract/login`
+5. `abstract/search ` → `abstract/search`
+6. `abstract/myposte-bacheca ` → `abstract/myposte-bacheca`
+7. `.atoms/carosusel-b-item` → `.atoms/carousel-b-item`
+
+I rinomini di componente non toccano il Code Connect: i template si legano al `node-id`,
+non al nome. Lato repo sono stati aggiornati `atoms-carousel-b-item.figma.ts` (rinominato,
+con l'`id` Code Connect allineato), il riferimento in `atoms-carousel-b.figma.ts` e
+`abstract-vol.figma.ts`, riscritto sulle property riemerse.
+
+Verifiche dopo le modifiche: `npx tsc --noEmit` pulito, `npx figma connect parse` 274
+componenti senza errori.
+
+---
+
+## Decisioni aperte
+
+### 1. Il modo `dark` in `Theme`
+
+Aggiungere un secondo modo alla collection `Theme` e rilegare i componenti, contro tenere i
+quattro bottoni duplicati. È l'intervento con il rapporto valore/costo più alto della
+libreria: elimina quattro componenti, allinea Figma al modo in cui il CSS già ragiona, e
+apre la strada al tema scuro. È anche il più invasivo — 144 variabili semantiche a cui dare
+un valore per il nuovo modo.
+
+### 2. `.building-blocks/list/item` — la property `icon`, oltre la riparazione
+
+Figma non ha property condizionali: `icon` non può esistere solo quando `family=icon`. La
+riparazione applicata è la minima — `icon=none` sulle altre 11 varianti — perché non
+rimuove nulla e rimette subito il set in uno stato leggibile. Ha però un costo: `none`
+significa "non pertinente", e la matrice ammette ora combinazioni prive di senso come
+`family=check, icon=sim`.
+
+La forma corretta è **`icon` come INSTANCE_SWAP invece che come variante**. Tutte le
+varianti che mostrano un'icona la tengono già in un layer `Icon library mask`: legandogli
+una property di swap, l'asse esce dalla matrice, le tre varianti `family=icon` collassano
+in una, e si risolve anche A7 — `icon=card` punta oggi a una cornetta e `icon=shipping` a
+un segnaposto — perché l'icona la sceglie chi progetta invece di essere cablata.
+
+Costa di più e va deciso: elimina due varianti, quindi chi le sta usando in un file va
+migrato.
+
+### 3. `.building-blocks/tile/content` — la property `expanded`, oltre la riparazione
+
+`expanded` ha senso solo per `layout=fixed`, che è l'unico che collassa. La riparazione
+applicata è `expanded=false` sulle altre due varianti: rimette il set in stato leggibile,
+ma lascia intendere che `fluid` e `selectable` possano espandersi, cosa che non fanno. La
+forma corretta è `expanded` come property BOOLEAN invece che come variante.
+
+### 4. `breakpoint` che conflà viewport e span di colonna
+
+Separare `lg-col-8` / `md-col-8` in una seconda property, contro lasciarli dove sono.
+
+---
+
+## Cosa NON va fatto
+
+Raccolto qui perché il documento precedente lo proponeva e sarebbe un danno:
+
+- **Non eliminare i componenti di A1.** Vanno marcati come non componibili, non rimossi.
+- **Non togliere le varianti `breakpoint`.** Sono il meccanismo con cui i token responsive
+  entrano nel componente.
+- **Non rimuovere i componenti di A15 e le varianti di A10/A11** perché il kit non li ha:
+  sono candidati per il kit.
+- **Non pubblicare la libreria** senza una decisione esplicita: la pubblicazione è il
+  momento in cui tutto questo raggiunge chi la consuma.

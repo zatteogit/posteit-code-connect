@@ -34,12 +34,12 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// I puntini sono istanze figlie ripetute di `.atoms/carosusel-b-item`, già
+// I puntini sono istanze figlie ripetute di `.atoms/carousel-b-item`, già
 // mappato: le risolvo per id Code Connect. `executeTemplate()` torna
 // `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate con `+`
 // o `.join()`.
 const dots = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atoms-carosusel-b-item',
+  (node) => node.codeConnectId() === 'atoms-carousel-b-item',
 )
 
 function dotAt(index: number) {
