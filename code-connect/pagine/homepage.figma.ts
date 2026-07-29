@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La homepage pubblica. Vedi `_SKELETON.md` in questa cartella per lo scheletro
+// La homepage pubblica. Vedi `README.md` in questa cartella per lo scheletro
 // comune a tutte le pagine e per il motivo per cui quasi nessuna dipendenza è
 // risolvibile.
 //
@@ -66,7 +66,7 @@ const footer = child('footer')
 //    modellato — vedi il punto 1 di hero-homepage.figma.ts. Li emetto entrambi
 //    dentro `#content-abstract-hero`, che è dove il kit li mette.
 // 5) GLI SKIP LINK, `tabindex="-1"` SUL `<main>` E GLI `<aside>` OFFCANVAS non
-//    sono modellati in nessun componente — vedi `_SKELETON.md`. Li emetto perché
+//    sono modellati in nessun componente — vedi `README.md`. Li emetto perché
 //    senza, la pagina non è navigabile da tastiera.
 export default {
   example: figma.code`

@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Il modulo base. Vedi `_SKELETON.md` per lo scheletro comune.
+// Il modulo base. Vedi `README.md` per lo scheletro comune.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',

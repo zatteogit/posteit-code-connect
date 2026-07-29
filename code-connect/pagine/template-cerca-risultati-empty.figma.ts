@@ -6,7 +6,7 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 // La pagina dei risultati di ricerca quando non c'è nessun risultato. Vedi
-// `_SKELETON.md` per lo scheletro comune.
+// `README.md` per lo scheletro comune.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',

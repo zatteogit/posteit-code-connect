@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La home dell'area clienti. Vedi `_SKELETON.md` per lo scheletro comune e per
+// La home dell'area clienti. Vedi `README.md` per lo scheletro comune e per
 // il motivo per cui quasi nessuna dipendenza è risolvibile.
 //
 // Nel kit la pagina ha `#content-abstract` (saluto + box consulente) seguito da

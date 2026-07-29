@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La pagina di accesso. Vedi `_SKELETON.md` per lo scheletro comune.
+// La pagina di accesso. Vedi `README.md` per lo scheletro comune.
 //
 // Nel kit usa `navbar-content-app-flusso.html` — la navbar ridotta dei flussi —
 // non quella pubblica: login.shtml riga 25. Vedi DIVERGENZE punto 1.

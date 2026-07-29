@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Il passo privacy di un flusso. Vedi `_SKELETON.md` per lo scheletro comune.
+// Il passo privacy di un flusso. Vedi `README.md` per lo scheletro comune.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',

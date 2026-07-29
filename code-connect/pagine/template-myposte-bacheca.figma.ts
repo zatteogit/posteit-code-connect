@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La bacheca dei messaggi. Vedi `_SKELETON.md` per lo scheletro comune.
+// La bacheca dei messaggi. Vedi `README.md` per lo scheletro comune.
 //
 // Nel kit la pagina ha tre blocchi: `#content-abstract` (breadcrumb + titolo),
 // `#content-filter` (ricerca e filtri) e `#content-main` con l'elenco dei

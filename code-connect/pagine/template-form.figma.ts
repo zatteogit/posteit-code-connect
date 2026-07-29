@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Un modulo con stepper e messaggio. Vedi `_SKELETON.md` per lo scheletro
+// Un modulo con stepper e messaggio. Vedi `README.md` per lo scheletro
 // comune.
 //
 // `Property 1` è il nome automatico che Figma assegna a una variante senza nome

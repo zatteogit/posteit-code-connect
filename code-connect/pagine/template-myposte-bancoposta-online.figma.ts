@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La pagina conti di BancoPosta online. Vedi `_SKELETON.md` per lo scheletro
+// La pagina conti di BancoPosta online. Vedi `README.md` per lo scheletro
 // comune.
 //
 // Nel kit ha `#content-abstract` (breadcrumb, titolo, meta), `#content-filter`

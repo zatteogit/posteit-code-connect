@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La pagina di esito di un modulo. Vedi `_SKELETON.md` per lo scheletro comune.
+// La pagina di esito di un modulo. Vedi `README.md` per lo scheletro comune.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',

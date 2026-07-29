@@ -1,0 +1,145 @@
+<!--
+  SCHELETRO DI PAGINA — poste.it
+
+  Ossatura comune a tutte le pagine del kit, ricavata da
+  kit_posteit_current/pages/posteit/home.shtml (righe 1-493) e verificata su
+  tutte e trenta le pagine della page "Pagine" della libreria Figma.
+
+  Serve a due cose:
+    - dare una base da cui partire quando si costruisce una pagina nuova;
+    - rendere esplicito ciò che in Figma non è modellato da nessun componente.
+
+  I tre pezzi che nessun componente Figma disegna — e che quindi vengono
+  dimenticati ogni volta — sono contrassegnati qui sotto con [NON IN FIGMA].
+
+  Le sezioni <header>, il contenuto e <footer> arrivano dai componenti della
+  libreria: qui restano come segnaposto commentati.
+-->
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <title>Titolo della pagina</title>
+    <!--#include virtual="/includes-da/utilities/head-tag.html" -->
+  </head>
+
+  <!--
+    L'id del <body> identifica la pagina ed è usato dal CSS per gli scostamenti
+    per-pagina (es. #homepage). Le classi: `no-js` la toglie il JS all'avvio,
+    ed è ciò che permette di scrivere fallback per chi non ha JavaScript.
+  -->
+  <body id="nome-pagina" class="no-js">
+
+    <!--
+      [NON IN FIGMA] SKIP LINK.
+      Tre link nascosti finché non ricevono il focus: sono la prima cosa che
+      incontra chi naviga da tastiera, e permettono di saltare la barra di
+      navigazione. Il primo punta al <main>, che per questo ha tabindex="-1".
+      Senza di essi, arrivare al contenuto richiede di attraversare tutta
+      l'intestazione a ogni cambio di pagina.
+    -->
+    <nav id="skiplink" aria-label="Navigazione di pagina">
+      <ul>
+        <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto principale</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#assistenza-side">Passa all'help</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer di pagina</a></li>
+      </ul>
+    </nav>
+
+    <!--
+      INTESTAZIONE. Uno fra:
+        header/pubblica                     -> sito pubblico (fedbar + navbar)
+        header/privata                      -> area riservata
+        header/VOL-dispositive-preventivi   -> flussi e moduli (navbar ridotta)
+      `sticky` + `sticky-wrap` sono ciò che la tiene ancorata in alto allo
+      scroll: non sono modellate in Figma ma appartengono all'intestazione.
+    -->
+    <header class="sticky">
+      <div class="sticky-wrap">
+        <!-- componente header -->
+      </div>
+      <!--
+        Il menu dei siti, quando c'è, sta DENTRO <header> ma fuori da
+        .sticky-wrap: non scorre con la barra.
+      -->
+      <div class="content" id="content-sites-menu">
+        <div class="content-wrap">
+          <div class="container">
+            <!--#include virtual="/includes-da/navigation/left-side-offcanvas-sites.html" -->
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!--
+      [NON IN FIGMA] CONTENUTO PRINCIPALE.
+      `id="accessibility-anchor"` è la destinazione del primo skip link, e
+      `tabindex="-1"` è ciò che rende il salto efficace: senza, il focus non si
+      sposta e il link non fa nulla di utile.
+    -->
+    <main id="accessibility-anchor" tabindex="-1">
+
+      <!--
+        INTESTAZIONE DI PAGINA. Uno dei componenti `abstract/*` o `hero/*`.
+        L'id è `content-abstract` quasi ovunque; sulla homepage è
+        `content-abstract-hero` perché ospita il carosello.
+      -->
+      <div class="content display-pop" id="content-abstract">
+        <!-- componente abstract o hero -->
+      </div>
+
+      <!--
+        FILTRI, quando la pagina ne ha (bacheca, conti, ricerca).
+        È un .content SEPARATO dall'intestazione: id proprio, CSS proprio.
+      -->
+      <div class="content" id="content-filter">
+        <!-- ricerca e filtri -->
+      </div>
+
+      <!--
+        CORPO DELLA PAGINA. Un .content con dentro n .content-wrap, ciascuno
+        con il proprio .container: è il .content-wrap a portare lo sfondo, non
+        il .content. Le sezioni della libreria vanno qui dentro.
+      -->
+      <div class="content" id="content-main">
+        <div class="content-wrap">
+          <div class="container">
+            <!-- sezioni -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!--
+      [NON IN FIGMA] PANNELLI LATERALI (offcanvas).
+      Stanno FUORI dal <main>, prima del footer. Sono i pannelli che gli
+      oggetti della barra aprono: assistenza, profilo, bacheca. L'`aside` con
+      `aria-labelledby` è ciò che li rende identificabili; l'id
+      `assistenza-side` è la destinazione del secondo skip link.
+      Vanno inclusi solo quelli che l'intestazione della pagina può aprire.
+    -->
+    <aside aria-labelledby="side-help-title">
+      <div class="content content-sidebar-assistenza">
+        <div class="content-wrap">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-12">
+                <!--#include virtual="/includes-da/navigation/right-side-offcanvas.html" -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!--
+      FOOTER. Il componente `Footer` (o `Footer-MiCo`).
+      `id="footer"` è la destinazione del terzo skip link.
+    -->
+    <footer id="footer">
+      <!-- componente footer -->
+      <!--#include virtual="/includes-da/utilities/footer-tag.html" -->
+    </footer>
+
+  </body>
+</html>

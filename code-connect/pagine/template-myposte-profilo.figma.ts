@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// La pagina profilo dell'area clienti. Vedi `_SKELETON.md` per lo scheletro
+// La pagina profilo dell'area clienti. Vedi `README.md` per lo scheletro
 // comune e per il motivo per cui quasi nessuna dipendenza è risolvibile.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
@@ -38,7 +38,7 @@ const footer = child('footer')
 //    pagina: senza, il template emette solo l'ossatura.
 // 3) `pattern/myposte/profilo/head` SI SOVRAPPONE A `abstract/profilo-PosteId`.
 //    Entrambi disegnano l'intestazione del profilo, uno interno e uno esterno.
-//    Uno dei due va eliminato — vedi il punto 1 di _SKELETON.md.
+//    Uno dei due va eliminato — vedi README.md.
 // 4) NEL KIT LA PAGINA PROFILO HA UN'INTESTAZIONE MOLTO DECORATA
 //    (`concept-app mode-reverse content-pattern pattern-01 profile`), che
 //    `abstract/profilo-PosteId` emette cablata perché nessuna property la
