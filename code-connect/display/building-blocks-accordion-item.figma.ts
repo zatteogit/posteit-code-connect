@@ -83,7 +83,9 @@ const collapseClasses = ['panel-collapse', 'collapse', isOpen ? 'in' : '', 'nojs
 //    (`panel-group-accordion` vs `panel-group-pills`) sta sul CONTENITORE, che
 //    un template di item non può emettere. Per `standard` l'item non porta
 //    nessuna classe distintiva: le due varianti si distinguono solo dentro il
-//    giusto genitore. Servirebbe un componente Figma `accordion/group`.
+//    giusto genitore, che è `Accordion/Default` (accordion-default.figma.ts).
+//    Poiché `presentation` esiste su ENTRAMBI, i due valori vanno tenuti
+//    allineati a mano: va tolta da qui e lasciata solo sul gruppo.
 // 3) `disabled` esiste solo per `presentation=pills` (nel set non c'è la
 //    combinazione standard+disabled) e la classe `panel-pills-disabled`, pur
 //    presente nel CSS, NON è usata in nessuna pagina del kit: è codice morto o

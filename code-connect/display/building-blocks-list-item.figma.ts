@@ -106,10 +106,11 @@ if (family === 'arrow') {
 //    `list-inline-basic`, `list-applfunction`) stanno sull'<ul>, mai sul <li>
 //    (_base-element.scss 3367, 3391, 3447, 3467, 3520, 3724 — tutti i selettori
 //    sono nella forma `.list-X li`). L'item da solo non può dichiarare la
-//    propria famiglia: la eredita dal contenitore. Serve un componente Figma
-//    `.building-blocks/list` che porti `family` (e `tone`), lasciando all'item
-//    solo label/meta. Finché non esiste, questo template emette la forma giusta
-//    del <li> ma il markup è valido SOLO dentro l'<ul> corretto.
+//    propria famiglia: la eredita dal contenitore, che è `List/Default`
+//    (list-default.figma.ts) e porta già `family` sull'<ul>. Poiché `family`
+//    esiste su ENTRAMBI, i due valori vanno tenuti allineati a mano: va tolta da
+//    qui, lasciando all'item solo label/meta e la forma del <li>. Fuori dall'<ul>
+//    corretto il markup emesso qui non ha resa.
 // 2) `state` non ha nessuna controparte nel markup, per tutti e quattro i valori:
 //    - `hover` è la pseudo-classe `.list-file li a:hover` / `.list-arrow li a:hover`
 //      (_base-element.scss 3749, 3548);

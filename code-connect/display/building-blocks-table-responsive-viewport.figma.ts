@@ -39,15 +39,12 @@ const classes = ['table-wrap', 'table-responsive', overflowClass].filter(Boolean
 //    il div è sempre e solo `table-wrap table-responsive`. La variante `position`
 //    documenta quindi uno stato runtime, non una scelta d'autore: le emetto
 //    perché il modello Figma le espone, ma vanno lette come stato JS.
-// 2) Il componente `Table/Default` annidato nello slot non ha ancora un Code
-//    Connect: finché non ce l'ha, lo slot rende solo i discendenti collegati
-//    (.atom/table/caption e .building-blocks/table/row) e NON l'elemento
-//    <table class="table ..."> che li deve contenere. Va creato un template per
-//    `Table/Default` che emetta <table>, <thead>/<tbody>/<tfoot> e le classi
-//    `table-hover` / `table-bordered` / `table-striped`.
-// 3) Nel kit il viewport sta quasi sempre dentro <figure class="figure-table">
-//    (che porta figcaption e la variante `figure-table-bordered`): il modello
-//    Figma non ha un componente per quel wrapper.
+// 2) Nel kit il viewport sta quasi sempre dentro <figure class="figure-table">,
+//    che è il componente `Figure/Table` (figure-table.figma.ts). Attenzione però:
+//    lo slot `Table` di quel componente punta direttamente a `Table/Default` e
+//    non a questo viewport, quindi la nidificazione corretta
+//    (figure > table-wrap > table) va composta a mano — vedi DIVERGENZE punto 5
+//    di figure-table.figma.ts.
 export default {
   example: figma.code`<div class="${classes}">${table}</div>`,
   id: 'building-blocks-table-responsive-viewport',

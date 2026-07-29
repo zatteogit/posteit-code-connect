@@ -66,8 +66,10 @@ const classes = ['table', styleClass].filter(Boolean).join(' ')
 // 5) Questo componente NON include il wrapper scrollabile
 //    `<div class="table-wrap table-responsive">` (che è
 //    `.building-blocks/table/responsive-viewport`) né il
-//    `<figure class="figure-table">` con figcaption usato nelle pagine reali:
-//    per quest'ultimo non esiste alcun componente Figma.
+//    `<figure class="figure-table">` con figcaption (che è `Figure/Table`).
+//    Entrambi hanno un template, ma in Figma lo slot `Table` di `Figure/Table`
+//    punta a QUESTO componente saltando il viewport: la catena
+//    figure > table-wrap > table va composta a mano.
 export default {
   example: figma.code`<table class="${classes}">${caption}<tbody>${rows}</tbody></table>`,
   id: 'table-default',
