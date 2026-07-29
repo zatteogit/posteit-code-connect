@@ -20,12 +20,13 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// `reccomended` (typo presente in Figma — vedi DIVERGENZE punto 1) ha invece una
+// REFUSO NEL NOME — CORRETTO (vedi DIVERGENZE punto 1). La property si
+// chiamava `reccomended`; è stata rinominata `recommended` in Figma. Ha una
 // controparte reale: `.panel-cards.panel-cards-recommended` (_base-element.scss
 // 1810) aggiunge il bordo accento alla card, e nel kit è accompagnata dal tag
 // "Consigliato da Poste" dentro l'<h3> (cards-detailed-recommended-01.html
 // righe 1 e 6). Entrambi i valori del set sono mappati.
-const recommendedClass = instance.getEnum('reccomended', {
+const recommendedClass = instance.getEnum('recommended', {
   no: '',
   yes: 'panel-cards-recommended',
 })
@@ -58,7 +59,7 @@ const pictureBlock = mediaCode
 
 // Il tag "Consigliato da Poste" è l'istanza di `.atom/tag`, già mappata: la
 // riuso invece di riscrivere `<span class="tag fs-extrasmall">`. Compare solo
-// quando `reccomended=yes` (cards-detailed-recommended-01.html riga 6).
+// quando `recommended=yes` (cards-detailed-recommended-01.html riga 6).
 const tag = instance.findConnectedInstance('atom-tag')
 let tagCode
 if (recommendedClass && tag && tag.type === 'INSTANCE') {
@@ -123,10 +124,10 @@ const rootClasses = [
   .join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) La property si chiama `reccomended`: refuso, va rinominata `recommended`
-//    (la classe CSS è `panel-cards-recommended`, con due `m`). Rinominarla in
-//    Figma richiede di aggiornare la chiave anche qui.
-// 2) `reccomended=yes` è modellato in Figma con il SOLO tag nel titolo, ma nel
+// 1) REFUSO NEL NOME — CORRETTO. La property si chiamava `reccomended`; è
+//    stata rinominata `recommended` in Figma (la classe CSS è
+//    `panel-cards-recommended`, con due `m`).
+// 2) `recommended=yes` è modellato in Figma con il SOLO tag nel titolo, ma nel
 //    kit la card "consigliata" porta ANCHE `panel-cards-recommended` sulla root
 //    (cards-detailed-recommended-01.html riga 1), che è ciò che disegna il bordo
 //    accento. Le emetto entrambe. Attenzione però: quell'include del kit è una

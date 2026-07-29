@@ -25,7 +25,7 @@ const instance = figma.selectedInstance
 const breakpoint = instance.getEnum('breakpoint', {
   'md-lg': '',
   xs: '',
-  breakpoint3: '',
+  sm: '',
 })
 
 // Le voci sono istanze figlie ripetute di `.atom/carousel-servizio/sm-xs`, già
@@ -54,10 +54,11 @@ const services = Array.from({ length: 10 }, (_unused, index) => itemAt(index))
 //    "Operazioni veloci" nell'area riservata: senza, il gruppo di link non ha
 //    nome. Non è modellato in Figma. Lo emetto con un segnaposto, ma serve una
 //    property TEXT.
-// 2) `breakpoint` HA UN VALORE SENZA NOME. Il terzo valore si chiama
-//    letteralmente `breakpoint3`: è un segnaposto mai rinominato. E nessuno dei
-//    tre produce markup, perché la differenza è solo in `slidesToShow` lato JS.
-//    O si documenta la configurazione, o la variante va rimossa.
+// 2) VALORE SENZA NOME — CORRETTO. Il terzo valore di `breakpoint` si chiamava
+//    letteralmente `breakpoint3`, un segnaposto mai rinominato: è stato
+//    verificato che fissa il modo `sm` della collection Breakpoint ed è stato
+//    rinominato `sm` in Figma. Resta valido che nessuno dei tre valori produce
+//    markup, perché la differenza è solo in `slidesToShow` lato JS.
 // 3) IL NUMERO DI VOCI È FISSO NEL DISEGNO. Risolvo fino a dieci istanze, quante
 //    ne ha il kit; oltre, le successive NON vengono emesse. Serve una property
 //    SLOT.

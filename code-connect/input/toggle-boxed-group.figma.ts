@@ -20,13 +20,15 @@ const selected = instance.getEnum('selected', {
   true: true,
 })
 
-// `reccomended` (refuso presente in Figma — vedi DIVERGENZE punto 1) aggiunge il
-// tag accanto all'etichetta: nel kit `<span class="tag fs-extrasmall ms-2">Più
-// rapido</span>` DENTRO la <label> (riga 1010). Entrambi i valori sono mappati:
-// un valore non mappato diventerebbe `undefined` a runtime.
+// REFUSO NEL VALORE — CORRETTO (vedi DIVERGENZE punto 1). Il valore
+// dell'enum `type` si chiamava `reccomended`; è stato rinominato `recommended`
+// in Figma. Aggiunge il tag accanto all'etichetta: nel kit
+// `<span class="tag fs-extrasmall ms-2">Più rapido</span>` DENTRO la <label>
+// (riga 1010). Entrambi i valori sono mappati: un valore non mappato
+// diventerebbe `undefined` a runtime.
 const isRecommended = instance.getEnum('type', {
   default: false,
-  reccomended: true,
+  recommended: true,
 })
 
 // Il tag è un figlio già mappato: lo riuso invece di riscrivere lo <span>.
@@ -52,9 +54,9 @@ const acceptanceMarks = hasAcceptanceMarks
 const subtitleBlock = hasSubtitle ? figma.code`<div class="ms-5 ps-1">${subtitle}</div>` : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) La property si chiama `reccomended`: refuso, va scritto `recommended` (due
-//    `m`). Rinominarla in Figma richiede di aggiornare la chiave anche qui.
-//    Stesso refuso già segnalato su `Card/detailed/bg`.
+// 1) REFUSO NEL VALORE — CORRETTO. Il valore dell'enum `type` si chiamava
+//    `reccomended`; è stato rinominato `recommended` (due `m`) in Figma.
+//    Stesso refuso già corretto su `Card/detailed/bg` (property, non valore).
 // 2) MANCA L'ETICHETTA. Il componente ha una property TEXT per il SOTTOTITOLO ma
 //    non per il testo principale dell'opzione ("Paga ora", "Paga con una ricarica
 //    SIM"), che è la cosa che l'utente sceglie. Emetto un segnaposto. Serve una

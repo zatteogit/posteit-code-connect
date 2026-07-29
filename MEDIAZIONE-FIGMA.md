@@ -110,6 +110,50 @@ Quindi la voce va spaccata in tre, non trattata come una:
 
 ---
 
+## Il difetto che solo la lettura a token poteva trovare
+
+**Undici componenti della page Section si disegnavano in desktop con le misure del
+mobile.** Nessuno poteva accorgersene guardando il markup, perché il codice non c'entra:
+il difetto vive interamente nel livello token.
+
+Ogni variante `breakpoint=lg` di quegli undici componenti fissava il modo `4551:0` della
+collection Breakpoint. Quel modo **non esiste**: i modi sono `xs=218:1`, `sm=360:1`,
+`md=360:2`, `lg=360:3`. Un riferimento pendente non dà errore in Figma — ricade
+silenziosamente sul primo modo della collection, che è `xs`.
+
+Prova, con la variabile `component/feedback/message/max-width` che vale 607 in `xs`, 397 in
+`sm`, 615 in `md` e 620 in `lg`:
+
+| Variante | Modo fissato | Risolveva |
+|---|---|---|
+| `breakpoint=lg` | `4551:0`, inesistente | **607 — il valore di `xs`** |
+| `breakpoint=md` | `360:2` | 615 ✓ |
+| `breakpoint=sm` | `360:1` | 397 ✓ |
+| `breakpoint=xs` | `218:1` | 607 ✓ |
+
+I componenti colpiti sono quelli che aprono le pagine, cioè i più visibili della libreria:
+
+- tutti e quattro gli `hero/scheda-prodotto/*` (`base`, `elenco`, `boxed`, `tabella`)
+- `hero-homepage`
+- `abstract/default-12col`, `abstract/default-6col`, `abstract/search`,
+  `abstract/registrazione-prelogin`, `abstract/logo-PosteID-Prelogin`
+- `carousel-servizi` (la variante `md-lg`)
+
+**Corretto**: tutte e undici ripuntate sul modo `lg` reale, e riverificate — ora risolvono
+620. Le altre cinque page (Display, Input, Feedback, Navigation, Action) sono state
+scandite e sono pulite.
+
+Una nota sulla dodicesima: `carousel-servizi` ha la variante chiamata `md-lg`, che per nome
+copre due modi mentre Figma ne ammette uno solo. È stata puntata su `lg`, che è
+certamente meglio del `xs` su cui ricadeva, ma **quale dei due modi debba coprire è una
+domanda aperta**.
+
+Questo è il miglior argomento a favore della riquadratura di tutto il documento: un difetto
+di questa portata era invisibile finché si guardava Figma dal markup, perché nel markup non
+lascia traccia.
+
+---
+
 ## Il criterio
 
 Ogni voce della Parte A riceve uno di tre verdetti:
@@ -192,6 +236,27 @@ che il codice non permette, proprio nel punto in cui l'utente decide se comprare
 `DIVERGENZE-FIGMA.md` segnalava `abstract/myposte-bacheca `. Erano tre: anche
 `abstract/login ` e `abstract/search `. Tutti e tre corretti.
 
+### Una variante che rompe il Code Connect a runtime
+
+`.atoms/social-icons` aveva la variante `social-media=x`, mentre
+`atoms-social-icons.figma.ts` mappa `twitter` — e nello sprite del kit l'id è
+`505a-twitter-c`. Un valore non mappato diventa `undefined` a runtime: quella variante non
+produceva markup. Rinominata `twitter`.
+
+Sullo stesso componente A7 è **mal riportato**: lo classificava fra le "istanze che puntano
+all'asset sbagliato", ma non c'è nessuna istanza da sostituire — le cinque varianti sono
+vettori disegnati a mano. Il disallineamento denunciato è però reale e **peggiore** di come
+era descritto: nella libreria icone Figma le social **non esistono affatto**, e il range
+`501a`-`510a` è occupato due volte con semantiche diverse (`myposte/501a` = assicurazioni,
+`dettaglio/501a` = puntoposte).
+
+### Una mappatura enum incompleta, trovata correggendo un refuso
+
+`popover.figma.ts` mappava `top`, `right`, `bottom` e `botton`, cioè quattro chiavi — ma le
+varianti Figma erano `left`, `top`, `right`, `botton`. **`left` non era mappato affatto**,
+ed è il valore di *default* della property; mentre era mappato un `bottom` che in Figma non
+esisteva. Corretti entrambi i lati.
+
 ### Maiuscole incoerenti nei nomi di property
 
 Stessa property, nomi diversi da componente a componente: `breakpoint` contro `Breakpoint`
@@ -215,18 +280,62 @@ libreria finché qualcuno non decide di pubblicare.
    dichiaravano `icon`. Nessuna variante rimossa, nessun contenuto perso.
 3. `.building-blocks/tile/content` — dichiarata `expanded=false` sulle due varianti
    `layout=fluid` e `layout=selectable`.
-4. `abstract/login ` → `abstract/login`
-5. `abstract/search ` → `abstract/search`
-6. `abstract/myposte-bacheca ` → `abstract/myposte-bacheca`
-7. `.atoms/carosusel-b-item` → `.atoms/carousel-b-item`
+4. **Il modo `lg` pendente** — undici varianti ripuntate dal modo inesistente `4551:0` al
+   modo `lg` reale, e riverificate. Vedi la sezione dedicata sopra.
+
+### Nomi di componente
+
+5. `abstract/login ` → `abstract/login`
+6. `abstract/search ` → `abstract/search`
+7. `abstract/myposte-bacheca ` → `abstract/myposte-bacheca`
+8. `.atoms/carosusel-b-item` → `.atoms/carousel-b-item`
 
 I rinomini di componente non toccano il Code Connect: i template si legano al `node-id`,
-non al nome. Lato repo sono stati aggiornati `atoms-carousel-b-item.figma.ts` (rinominato,
-con l'`id` Code Connect allineato), il riferimento in `atoms-carousel-b.figma.ts` e
-`abstract-vol.figma.ts`, riscritto sulle property riemerse.
+non al nome.
 
-Verifiche dopo le modifiche: `npx tsc --noEmit` pulito, `npx figma connect parse` 274
-componenti senza errori.
+### Nomi di property e di valore
+
+Questi invece **toccano** il Code Connect, perché i template li leggono come stringhe e in
+Figma sono case-sensitive: ogni riga è stata applicata su entrambi i lati nello stesso
+passaggio.
+
+| Componente | Prima | Dopo | Perché |
+|---|---|---|---|
+| `Card/detailed/bg` | `reccomended` | `recommended` | refuso |
+| `.building-blocks/card/details-content` | `reccomended` | `recommended` | refuso |
+| `toggle/boxed-group` | valore `reccomended` | `recommended` | refuso |
+| `abstract/logo-PosteID-Prelogin` | `has-breacrumb-back` | `has-breadcrumb-back` | refuso |
+| `popover` | valore `botton` | `bottom` | refuso |
+| `popover`, `popover-link` | `Property 1` | `placement` | nome automatico di Figma |
+| `carousel-servizi` | valore `breakpoint3` | `sm` | segnaposto mai rinominato; verificato che fissa il modo `sm` |
+| `Card/bg/stretch` | `Breakpoint` | `breakpoint` | unico fuori riga contro ~65 |
+| `Card/picture/default` | `Mode` | `mode` | unico fuori riga |
+| `Card/trendy/single` | `Heading` | `heading` | unico fuori riga |
+| `Card/reactive/icon` | `Image type` | `Image Type` | allineato ai fratelli |
+| `.pattern/card/appointment/consultant` | `Image-type` | `Image Type` | allineato ai fratelli |
+| `.atoms/social-icons` | valore `x` | `twitter` | non mappato dal template, `undefined` a runtime |
+
+### Istanze icona
+
+| Componente | Prima | Dopo |
+|---|---|---|
+| `.atom/message/state` `state=error` | `dettaglio/003b-error-m` | `base/003a-error-m` |
+| `.atom/message/state` `state=info` | `dettaglio/005b-info-m` | `base/005a-info-m` |
+| `.building-blocks/list/item` `icon=shipping` | `dettaglio/062a-my-location-m` | `dettaglio/070a-local-shipping-2-m` |
+| `head-pill` (due istanze) | `Icon/Hardware/065a-phone-iphone-m` | `dettaglio/065a-phone-iphone-m` |
+
+### Descrizioni (la correzione mediata di A1)
+
+Marcati come **documentali, non componibili** invece di essere eliminati, con la ragione
+tecnica scritta nella descrizione che si legge nel pannello risorse:
+`.atoms/carousel-arrows`, `.atoms/carousel-b-item`, `.atoms/carousel-b`, `.atom/tab/line`,
+`progress-bar/divider`. `.atom/accordion/indicator` aveva già una descrizione scritta a
+mano, accurata: lasciata com'era.
+
+### Verifiche
+
+`npx tsc --noEmit` pulito, `npx figma connect parse` 274 componenti senza errori, dopo ogni
+serie di modifiche.
 
 ---
 
@@ -266,7 +375,56 @@ forma corretta è `expanded` come property BOOLEAN invece che come variante.
 
 ### 4. `breakpoint` che conflà viewport e span di colonna
 
-Separare `lg-col-8` / `md-col-8` in una seconda property, contro lasciarli dove sono.
+Separare `lg-col-8` / `md-col-8` in una seconda property, contro lasciarli dove sono. Si
+aggiunge qui `carousel-servizi`, la cui variante si chiama `md-lg` e per nome copre due
+modi mentre Figma ne ammette uno: va deciso quale dei due.
+
+### 5. Le icone che non si possono correggere senza una decisione
+
+Cinque voci di A7 non sono sostituzioni di asset, e vanno decise prima di poter essere
+eseguite:
+
+- **`.atom/input/state`** — il kit non usa lo sprite: usa tre file autonomi
+  (`input-state-error/warning/success.svg`), che sono badge a pillola 18×13, non icone
+  24×24. Nessun componente della libreria icone corrisponde: o si aggiungono tre
+  componenti, o si decide di portare il kit allo sprite. **Indipendentemente da quella
+  decisione, l'assegnazione attuale è sbagliata di suo**: `state=error` mostra una X di
+  chiusura e `state=warning` un cerchio d'errore. Da notare che A7 attribuisce la X
+  all'avviso: è l'errore.
+- **`.atom/pagination/control`** — nel kit i controlli sono i caratteri `«` e `»`, non
+  icone. Sostituirli è un cambio di forma del componente.
+- **`.atom/top-menu-action`** — non ha nessuna property INSTANCE_SWAP, mentre nel kit la
+  fedbar ha due azioni con due icone diverse (`028a-help-m` e `027a-account-circle-m`).
+  Non esiste "quella corretta": prima va aggiunta la property, poi si fissa un default.
+- **`.building-blocks/list/item`, `icon=card`** — il kit usa `066a-credit-card-m`, che
+  **non esiste nella libreria icone Figma** (verificate entrambe le pagine, Icone Web e
+  Icone App) e non ha Code Connect nel repo. Va prima aggiunto alla libreria.
+- **`.atoms/carousel-b`** — l'icona di pausa del kit non è un asset: è `content: "⏸"` di
+  un webfont del vendor, iniettato da slick. O si rimuove l'istanza da Figma, o si cambia
+  il kit — che però è la sorgente.
+
+Si aggiunge `head-pill`: il prefisso è stato corretto, ma nel kit quel componente **non ha
+nessuna icona**, quindi la property `has icon` non ha controparte. Se si decide che
+l'icona non deve esistere, la correzione giusta è rimuovere le istanze, non riallinearle.
+
+### 6. Le convenzioni di nome, che sono una scelta e non un errore
+
+Il censimento ha trovato una quarantina di nomi di property non uniformi. Quelli oggettivi
+sono già corretti (tabella sopra). I restanti sono **decisioni di convenzione**, e vanno
+prese una volta per tutta la libreria invece che caso per caso:
+
+- **Separatore nei booleani.** Oggi convivono `has subtitle` (12 componenti), `has
+  breadcrumb` (9) con lo spazio, e `has-second-button`, `has-breadcrumb` col trattino —
+  a volte **nello stesso componente**. La forma con lo spazio è oggi maggioritaria: va
+  deciso se è quella giusta o se si passa al trattino, non dato per scontato.
+- **Maiuscole sulla page Action.** `Label Text`, `Has Icon`, `Type`, `State`: la page è
+  internamente coerente, ma il resto della libreria usa minuscolo (`state` compare in 41
+  file). Uniformare tocca 11 template in un colpo solo — è fattibile, ma è una scelta di
+  convenzione, non la correzione di un refuso.
+- **Italiano e inglese misti.** `formato`, `valore`, `versus`, `has-prima`/`has-dopo`,
+  `blu` dentro enum che altrove usano `blue`.
+- **Sinonimi per lo stesso concetto.** `status` contro `state`, `selection` contro
+  `selected`, `close` contro `closed`, `Label` contro `Label Text`.
 
 ---
 

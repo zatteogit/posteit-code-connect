@@ -12,9 +12,10 @@ const instance = figma.selectedInstance
 // Le colonne sono `col-xs-12 col-sm-3` per il logo e `col-sm-9 col-xs-12` per il
 // resto, con `equalize-group` / `equalize-1` a pareggiare le altezze.
 //
-// `has-breacrumb-back` — refuso nel nome, vedi DIVERGENZE punto 3 — governa il
-// breadcrumb o il link "indietro" sopra il blocco.
-const hasBreadcrumbBack = instance.getBoolean('has-breacrumb-back')
+// REFUSO NEL NOME — CORRETTO (vedi DIVERGENZE punto 3). La property si
+// chiamava `has-breacrumb-back`; è stata rinominata `has-breadcrumb-back` in
+// Figma. Governa il breadcrumb o il link "indietro" sopra il blocco.
+const hasBreadcrumbBack = instance.getBoolean('has-breadcrumb-back')
 
 // ATTENZIONE — varianti breakpoint.
 // Sotto sm le due colonne si impilano e il testo si centra: sono classi già
@@ -53,9 +54,10 @@ const breadcrumbBlock = hasBreadcrumbBack
 //    `/assets-da/app/login/img/`, fra gli asset dell'applicazione di login. Se
 //    deve essere un componente di libreria va spostato — vedi anche il punto 4
 //    di header-posteid.figma.ts, dove il problema si ripresenta.
-// 3) IL NOME DELLA PROPERTY HA UN REFUSO: `has-breacrumb-back` invece di
-//    `has-breadcrumb-back`. Va corretto; e la property ne governa due cose
-//    diverse (il breadcrumb e il link indietro), che andrebbero separate.
+// 3) REFUSO NEL NOME — CORRETTO. La property si chiamava `has-breacrumb-back`
+//    invece di `has-breadcrumb-back`; è stata rinominata in Figma. Resta
+//    valido che governa due cose diverse (il breadcrumb e il link indietro),
+//    che andrebbero separate.
 // 4) NESSUN TESTO HA UNA PROPERTY: titolo, descrizione e label della CTA sono
 //    cablati. Emetto segnaposto.
 // 5) L'`alt` DEL LOGO È VUOTO NEL KIT (`alt=""`, riga 5), quindi il logo è

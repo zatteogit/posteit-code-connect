@@ -20,10 +20,13 @@ const mode = instance.getEnum('mode', {
 })
 const isBasic = mode === 'center-basic'
 
-// "Image type" è una property INSTANCE_SWAP: si risolve con getInstanceSwap,
-// mai con findInstance (che si romperebbe se l'istanza collegata cambiasse
-// nome) — vedi DIVERGENZE punto 1 per il disallineamento col markup reale.
-const image = instance.getInstanceSwap('Image type')
+// NOME DELLA PROPERTY — CORRETTO. Si chiamava "Image type" (t minuscola); è
+// stata rinominata "Image Type" in Figma, allineandola ai componenti fratelli
+// che usano già questa capitalizzazione. È una property INSTANCE_SWAP: si
+// risolve con getInstanceSwap, mai con findInstance (che si romperebbe se
+// l'istanza collegata cambiasse nome) — vedi DIVERGENZE punto 1 per il
+// disallineamento, ancora valido, col markup reale.
+const image = instance.getInstanceSwap('Image Type')
 let imageCode
 if (image && image.type === 'INSTANCE') {
   imageCode = image.executeTemplate().example
@@ -69,16 +72,18 @@ const classes = isBasic
   : ['panel', 'panel-cards', 'panel-cards-reactive', 'mode-center', 'mode-icon']
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) "Image type" punta al componente `Badge-80x80/Prodotti` (varianti Type=
-//    Gas/Luce/RTP/Telefonia/…): nel kit questa card usa invece sempre una
-//    semplice `<picture><img loading="lazy" src="…" class="img-responsive">
-//    </picture>` (icona statica, cards-reactive-07/08.html righe 3-7,
-//    cards-reactive-basic-01/02.html righe 3-7), mai un badge prodotto.
-//    Risolviamo comunque l'istanza dinamicamente (mai hardcoded): finché
-//    `Badge-80x80/Prodotti` non ha un proprio Code Connect, il runtime userà
-//    il suo fallback di default al posto dell'icona reale — da segnalare
-//    come gap. La property "Image type" andrebbe probabilmente sostituita
-//    con uno swap su un componente icona semplice, coerente col markup.
+// 1) "Image Type" (il nome è stato corretto in Figma, era "Image type" con la
+//    t minuscola — vedi sopra) punta al componente `Badge-80x80/Prodotti`
+//    (varianti Type= Gas/Luce/RTP/Telefonia/…): nel kit questa card usa invece
+//    sempre una semplice `<picture><img loading="lazy" src="…"
+//    class="img-responsive"></picture>` (icona statica, cards-reactive-07/08
+//    .html righe 3-7, cards-reactive-basic-01/02.html righe 3-7), mai un badge
+//    prodotto. Risolviamo comunque l'istanza dinamicamente (mai hardcoded):
+//    finché `Badge-80x80/Prodotti` non ha un proprio Code Connect, il runtime
+//    userà il suo fallback di default al posto dell'icona reale — da
+//    segnalare come gap. La property "Image Type" andrebbe probabilmente
+//    sostituita con uno swap su un componente icona semplice, coerente col
+//    markup.
 // 2) Nel kit l'heading sr-only e il CTA sono legati da un aria-labelledby
 //    reciproco su due id generati lato server via SSI
 //    (cards-reactive-07/08.html righe 12, 27-28). Il CTA qui arriva dal

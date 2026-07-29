@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-const heading = instance.getString('Heading')
+const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
 
 // "note" non ha alcuna controparte nelle card trendy del kit: nessuno dei tre
