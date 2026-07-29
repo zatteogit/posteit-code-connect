@@ -1,0 +1,130 @@
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3657-96423
+// source=kit_posteit_current/includes-da/object/content-hero-00.html
+// component=hero-homepage
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+// Il pannello dell'hero di homepage. Nel kit è UN ELEMENTO di un carosello
+// orizzontale: `.hero-h-scroll > .hero-h-scroll-element`, preceduto da
+// `.hero-h-scroll-controls` che contiene le frecce (content-hero-00.html righe
+// 1-26). Il pannello singolo è quello che questo componente disegna — vedi
+// DIVERGENZE punto 1.
+//
+// Ogni pannello porta il proprio sfondo come `background-image` inline sul
+// `.content-wrap`, insieme a `concept-b` e `mode-dark` (riga 25): è il gradiente
+// del prodotto in evidenza, quindi cambia a ogni pannello.
+const hasCta = instance.getBoolean('has-cta')
+const hasHeadPill = instance.getBoolean('has-head-pill')
+
+// ATTENZIONE — varianti breakpoint.
+// Il responsive è tutto nelle utility già presenti nel markup
+// (`flex flex-xs-column align-items-xs-stretch align-items-center` sulla riga,
+// `col-sm-7` / `col-sm-5` sulle due colonne). Il markup è lo stesso nei quattro
+// breakpoint: tutti i valori mappano a stringa vuota — mappati TUTTI, così
+// nessuno resta `undefined` — e la property resta esposta in metadata.props.
+const breakpoint = instance.getEnum('breakpoint', {
+  lg: '',
+  md: '',
+  sm: '',
+  xs: '',
+})
+
+// Le pillole sono istanze figlie ripetute di `head-pill`, già mappato: le
+// risolvo per id Code Connect — condividono il nome del layer, quindi
+// `findConnectedInstance` restituirebbe sempre la prima. `executeTemplate()`
+// torna `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate
+// con `+` o `.join()`.
+const pills = instance.findConnectedInstances((node) => node.codeConnectId() === 'head-pill')
+
+function pillAt(index: number) {
+  const pill = pills[index]
+  if (pill && pill.type === 'INSTANCE') {
+    return pill.executeTemplate().example
+  }
+  return ''
+}
+
+const pillsBlock = hasHeadPill
+  ? figma.code`<div class="col-sm-12 col-md-10 advantage-specs">${pillAt(0)}${pillAt(1)}${pillAt(2)}</div>`
+  : ''
+
+const ctaBlock = hasCta
+  ? figma.code`<div class="col-sm-12"><div class="btn-container text-xs-center text-sm-left mt-3"><a href="#" title="Acquista online" class="btn btn-responsive btn-primary">Acquista online</a></div></div>`
+  : ''
+
+const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg'
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) IL CAROSELLO CHE LO CONTIENE NON È MODELLATO. Nel kit i pannelli stanno
+//    dentro `.hero-h-scroll`, con `.hero-h-scroll-controls` e `.hero-arrows`
+//    sopra: senza quel contenitore il pannello non scorre e le frecce non
+//    esistono. In Figma `hero-homepage` è il singolo pannello e non c'è nessun
+//    componente per il carosello. Emetto il solo pannello e segnalo che manca il
+//    contenitore — è la stessa mancanza già vista per gli item di lista e di tab.
+// 2) IL TITOLO È UN `<h2 class="h1">`, NON UN `<h1>`. Nel kit il pannello usa
+//    `<h2>` con l'aspetto di un h1 (riga 35), perché in una homepage con più
+//    pannelli a rotazione non possono esserci più `<h1>`. È corretto, ma non è
+//    modellato in Figma né documentato: chi implementa dal disegno mette un
+//    `<h1>`.
+// 3) IL SOTTOTITOLO È COMMENTATO NEL KIT. `<span class="abstract-subtitle">` sta
+//    dentro un commento HTML (righe 36-38): la struttura c'è ma è disattivata.
+//    In Figma non c'è una property corrispondente. Da decidere se serve.
+// 4) NESSUN TESTO HA UNA PROPERTY: titolo, nota legale sotto le pillole, label
+//    della CTA. Emetto segnaposto. La nota è testo legale, quindi la più
+//    necessaria.
+// 5) LO SFONDO È CABLATO. Il gradiente è un `background-image` inline diverso per
+//    ogni pannello, senza property in Figma. Emetto quello del kit.
+// 6) L'ANIMAZIONE NON È MODELLATA. Il kit ha `.animation-area` con dieci `<span>`
+//    decorativi (righe 84-95) e classi `animation-fadeInUp animation-delay-*`
+//    lasciate come commenti sui blocchi di testo: sono l'ingresso animato dei
+//    contenuti. Non le emetto — sono commenti nel kit, quindi oggi inattive — ma
+//    vanno chiarite con chi mantiene il kit.
+// 7) `button/href` è dichiarato fra le dipendenze ma è di una LIBRERIA ESTERNA,
+//    senza Code Connect. Nel kit la CTA è
+//    `<a class="btn btn-responsive btn-primary">`, cioè `button/default/on-light`
+//    di questo file. Va sostituito.
+export default {
+  example: figma.code`
+    <div class="hero-h-scroll-element">
+      <div class="content-wrap concept-b content-bg mode-dark" style="background-image: url('${BG}');">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="container">
+                <div class="row flex flex-xs-column align-items-xs-stretch align-items-center">
+                  <div class="col-sm-7 abstract-wrap">
+                    <div class="block m-auto">
+                      <div class="abstract">
+                        <div class="abstract-heading">
+                          <h2 class="h1">Titolo del pannello</h2>
+                        </div>
+                      </div>
+                      <div class="abstract-advantage pt-2 pt-sm-3">
+                        <div class="row">
+                          ${pillsBlock}
+                          <div class="col-sm-12">
+                            <p class="fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2">Nota informativa sulle condizioni di servizio.</p>
+                          </div>
+                          ${ctaBlock}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-sm-5 abstract-wrap">
+                    <div class="picture-wrap"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,
+  id: 'hero-homepage',
+  metadata: {
+    nestable: true,
+    props: { breakpoint, hasCta, hasHeadPill },
+  },
+}
