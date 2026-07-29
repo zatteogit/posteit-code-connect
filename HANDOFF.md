@@ -185,6 +185,26 @@ Display — la correzione non ha causato riflussi.
 Il `padding-y` era già corretto per famiglia (3 per file/icon via `compact-padding-y`, 4 per
 le altre).
 
+### Creata l'icona che mancava, e resta un solo passo
+
+`dettaglio/066a-credit-card-m` non esisteva nella libreria icone `wh4cIS4loTocyflgpCl1ce`,
+pur essendo nello sprite e **usata in 3 file reali** del kit. Creata il 29 luglio 2026
+(`15094:151`) **dall'SVG del kit** con `createNodeFromSvg`, così la geometria non è
+ricopiata a mano: Vector 19,9×15,95 a (2, 4), esattamente i valori del file. Struttura
+verificata campo per campo contro le sorelle. Aggiunto anche il template Code Connect
+mancante — il repo passa a 93 icone.
+
+**Il ripuntamento di `icon=card` dipende ora solo dalla pubblicazione della libreria icone.**
+Verificato: `importComponentByKeyAsync` sulla key nuova risponde
+`Component with key ... not found` finché il componente resta `UNPUBLISHED`. Pubblicata la
+libreria, il fix è una riga.
+
+Chiusa anche la contabilità degli id dello sprite: dei 7 ancora senza template, 5 sono i
+social, bloccati da una **collisione** di numerazione (`503a`-`507a` sono facebook…linkedin
+nello sprite e `myposte/503a-conti`…`507a-posta-pacchi` in Figma — stessi numeri, altri
+significati), e 2 — `060a-pin-drop-m`, `500a-cap-c` — non sono una lacuna: compaiono solo in
+`sprite-viewer.html` e nessuna pagina li rende. Dettaglio in `DIVERGENZE-FIGMA.md` A7.
+
 **Cosa resta sulle liste:**
 
 - **Pagine: 60 contenitori e 135 voci.** Il conteggio nel documento — 8 e 32 — copriva la

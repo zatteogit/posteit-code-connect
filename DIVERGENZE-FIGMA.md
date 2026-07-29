@@ -250,16 +250,48 @@ restare allineati finché non si aggiunge la property all'atomo.
   *Ricensito il 29 luglio 2026.* **`icon=shipping` è già corretta**: punta a
   `dettaglio/070a-local-shipping-2-m`. Metà di questa voce non è più vera.
 
-  **`icon=card` non è ripuntabile: il bersaglio non esiste.** `066a-credit-card-m` è nello
-  sprite e nel kit come tre file (`066a-credit-card-m.svg`, `-neutral100`, `-primary33`), ma
-  **non c'è nella libreria icone Figma**: sulla page `🚧 WIP - Icone Web 🖥️` di
-  `wh4cIS4loTocyflgpCl1ce` la sequenza va da `dettaglio/065a-phone-iphone-m` a
-  `dettaglio/067a-redeem-m`, su 148 componenti. Non ha nemmeno un template Code Connect —
-  è uno dei 9 id dello sprite scoperti. **È una lacuna della libreria icone, non della
-  lista**, e va colmata là prima che questa voce si possa chiudere.
+  **`icon=card`: l'icona giusta non esisteva, ora esiste.** `066a-credit-card-m` era nello
+  sprite e nel kit come tre file (`066a-credit-card-m.svg`, `-neutral100`, `-primary33`) — e
+  **usata in 3 file reali** (`right-side-offcanvas-profilo.html`,
+  `pages/posteit-area/private/myposte/index.shtml`) — ma non nella libreria icone Figma: la
+  sequenza saltava da `dettaglio/065a-phone-iphone-m` a `dettaglio/067a-redeem-m`.
+
+  Creata il 29 luglio 2026 come `dettaglio/066a-credit-card-m` (`15094:151`, key
+  `8db44a00b02d9cdb6a3c50fa7457abfbfeea96ce`), costruita **dall'SVG del kit** con
+  `createNodeFromSvg`, quindi la geometria è quella del kit e non una ricostruzione: Vector
+  19,9×15,95 a (2, 4). Struttura verificata campo per campo contro le sorelle — COMPONENT
+  24×24, un solo `Vector`, fill legato a `VariableID:8434:737` (`🎨 Illu_Cross/Nero`),
+  constraints `SCALE`/`SCALE`, winding `NONZERO`. Aggiunto anche il template Code Connect
+  che mancava.
+
+  **Lo scambio resta bloccato su un solo passo: la pubblicazione.** Finché la libreria icone
+  non è pubblicata, il componente non è instanziabile da `UI Library - Poste.it` —
+  `importComponentByKeyAsync` risponde `Component with key ... not found`, verificato. Quindi
+  `icon=card` continua a mostrare `038a-call-m`. Pubblicata la libreria, il ripuntamento è
+  una riga.
 - **`.atoms/social-icons`**: le icone social esistono nello sprite (`503a`…`507a`) ma nella
   libreria icone Figma gli id `501a`-`510a` sono categorie di prodotto. **La numerazione
   delle due parti è disallineata.**
+
+  *Precisato il 29 luglio 2026.* Non è un disallineamento di posizione, è una **collisione
+  uno-a-uno**: gli stessi cinque numeri portano significati diversi nei due sistemi.
+
+  | id | sprite del kit | libreria icone Figma |
+  |---|---|---|
+  | `503a` | facebook | `myposte/503a-conti` |
+  | `504a` | Instagram | `myposte/504a-finanziamenti` |
+  | `505a` | twitter | `myposte/505a-investimenti` |
+  | `506a` | youtube | `myposte/506a-energia` |
+  | `507a` | linkedin | `myposte/507a-posta-pacchi` |
+
+  Una sola numerazione non può ospitare entrambi, quindi non è risolvibile aggiungendo
+  componenti: va deciso quale dei due sistemi rinumera. È il motivo per cui quei cinque id
+  restano senza template Code Connect.
+
+  Gli altri due id dello sprite scoperti — `060a-pin-drop-m` e `500a-cap-c` — **non sono
+  invece una lacuna**: cercati su tutti gli `.html` e `.shtml`, compaiono solo in
+  `sprite-viewer.html`, il catalogo dello sprite. Nessuna pagina li rende, quindi non c'è
+  resa da pareggiare e non serve crearli in Figma.
 - **`.atoms/carousel-b`** dichiara `dettaglio/057a-pause-m`, un id che nel kit compare solo
   *dentro* lo sprite: nessun markup lo usa (l'icona reale è il carattere `⏸`).
 - **`head-pill`** dichiara `Icon/Hardware/065a-phone-iphone-m`, con un prefisso
