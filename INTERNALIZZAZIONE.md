@@ -107,6 +107,31 @@ Una buona notizia sull'atomo: l'interno `.atom/breadcrumbs-item` usa
 `level: root | middle | last`, che dice la posizione semantica, mentre l'esterno
 `breadcrumb-items` usa `state: default | active`. Il modello interno è migliore, e va tenuto.
 
+#### Il prerequisito è stato costruito
+
+Due mancanze impedivano lo scambio, ed entrambe sono state colmate.
+
+**`breadcrumbs` ora ha uno slot.** Aggiunta la property `Items: SLOT` — la stessa forma che
+usa già `List/Default` — e le tre voci esistenti sono state spostate dentro. Il contenitore
+accetta ora un numero qualsiasi di voci invece di tre fisse. Resa e dimensioni invariate
+(247×24), verificato a schermo.
+
+**`.atom/breadcrumbs-item` ora ha un'etichetta.** L'atomo aveva la sola property `level`: i
+testi erano cablati per variante (`Home privati`, `Livello`, `Foglia`), quindi uno scambio
+avrebbe perso le etichette dei breadcrumb esterni. Aggiunta la property `label` di tipo TEXT,
+legata al layer etichetta di ciascuna delle tre varianti — `Home link`, `Level link`,
+`Leaf link` — lasciando fuori il separatore `/` e la freccia `→`, che sono decorazione e non
+contenuto.
+
+Effetto collaterale accettato: le anteprime delle tre varianti dell'atomo mostrano ora tutte
+il valore di default (`Voce`), perché una property TEXT ha un default solo. Le etichette
+realistiche sono state rimesse come override sulle istanze dentro `breadcrumbs`, che quindi
+continua a leggersi come prima.
+
+**Resta da fare:** lo scambio vero delle 34 istanze dei contenitori esterni
+(`breadcrumb/2` ×18, `breadcrumb` ×14, `breadcrumb/3` ×2), riportando per ciascuna il numero
+di voci e le etichette.
+
 ## Ordine proposto
 
 1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno
