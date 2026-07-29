@@ -72,6 +72,41 @@ va fatto quello interno.
 **Due componenti si chiamano `.atom/button-group/chip/single`**, uno esterno e uno interno
 (`9187:14833`). Chi progetta non ha modo di sapere quale sta usando.
 
+## Fatto
+
+### `.atom/button-group/chip/single` — i due omonimi, risolto
+
+I due componenti hanno **schema di property identico**: stessi nomi, stessi tipi, stessi
+valori di variante (`Has icon`, `Leading Icon Type`, `Label`, `State`, `Selected`,
+`Checked`). Sono lo stesso componente duplicato in due file.
+
+Le 15 istanze stavano tutte in `abstract/myposte-bacheca`, e i nomi delle varianti
+coincidevano esattamente, quindi lo scambio ha conservato tutti gli override — le etichette
+"Tutti", "Da fare", "Novità", "Avvisi", "Altro" sono intatte.
+
+**Delta accettato:** l'esterno misura 108×34, l'interno 102×36. Dopo lo scambio i chip sono
+leggermente più stretti e 2px più alti, e il contenuto sotto scorre di un paio di pixel.
+Verificato a schermo prima/dopo. Non è un regresso: l'interno è quello mantenuto.
+
+Restano **zero** istanze del chip esterno.
+
+### `breadcrumb` — non è uno scambio, è una costruzione
+
+Confrontati esterni e interno, lo scambio **non è possibile così com'è**:
+
+| | Item | Property |
+|---|---|---|
+| `breadcrumb/2` (esterno) | 2 fissi | nessuna |
+| `breadcrumb` (esterno) | `type: 2\|3\|4` | il numero come variante |
+| `breadcrumbs` (interno) | **3 fissi** | nessuna |
+
+Sostituire un breadcrumb da due voci con uno da tre non è una sostituzione. **Va prima dato
+uno slot all'interno**, come ha già `List/Default` con `Items: SLOT`.
+
+Una buona notizia sull'atomo: l'interno `.atom/breadcrumbs-item` usa
+`level: root | middle | last`, che dice la posizione semantica, mentre l'esterno
+`breadcrumb-items` usa `state: default | active`. Il modello interno è migliore, e va tenuto.
+
 ## Ordine proposto
 
 1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno
