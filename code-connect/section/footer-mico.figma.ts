@@ -17,16 +17,19 @@ const instance = figma.selectedInstance
 // (righe 232-236).
 //
 // `area` e `breakpoint` hanno gli stessi valori e gli stessi limiti del `Footer`
-// standard. Tutti i valori sono mappati: un valore non mappato diventerebbe
-// `undefined` a runtime.
+// standard, **compreso lo stesso difetto già corretto lì**: una versione
+// precedente mappava `info`/`extra`/`main`, che in Figma non esistono, quindi
+// `getEnum` restituiva `undefined` per qualunque variante. I valori reali sono
+// `pubblica` e `privata-dispositive-VOL-preventivatori`.
+// Tutti i valori sono mappati: un valore non mappato diventerebbe `undefined`
+// a runtime.
 const area = instance.getEnum('area', {
-  info: 'info',
-  extra: 'extra',
-  main: 'main',
+  pubblica: 'pubblica',
+  'privata-dispositive-VOL-preventivatori': 'privata',
 })
 
+// Come `Footer`, il set ha solo `xs`, `sm` e `md`: la variante `lg` non esiste.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
   md: '',
   sm: '',
   xs: '',

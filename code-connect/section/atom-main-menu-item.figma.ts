@@ -19,12 +19,11 @@ const label = instance.getString('label')
 // `icon-round-xs-trasparent` toglie la pastiglia gialla sotto sm, lasciando la
 // sola icona: è il motivo per cui il menu su mobile è un'icona nuda.
 //
-// `state` non ha controparte: hover e focus sono pseudo-classi. Tutti i valori
+// `state` non ha controparte: hover è una pseudo-classe. Tutti i valori
 // sono mappati a stringa vuota per non produrre `undefined` a runtime.
 const stateClass = instance.getEnum('state', {
   default: '',
   hover: '',
-  focus: '',
 })
 
 // L'icona hamburger è un'istanza dello sprite già mappata: la risolvo per id

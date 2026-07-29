@@ -16,6 +16,16 @@ cambiato nel kit HTML/CSS. Sono due liste separate perché vanno a due squadre d
 La Parte C propone un ordine di lavorazione. La Parte D riguarda la sola page Pagine,
 che ha uno statuto diverso dalle altre.
 
+> **Da leggere insieme a [`MEDIAZIONE-FIGMA.md`](MEDIAZIONE-FIGMA.md), non da solo.**
+> Questo documento guarda Figma *dal codice*, e con ciò assume che dove i due divergono sia
+> Figma a sbagliare — la Parte A si intitola infatti "Da correggere in Figma". L'assunto non
+> regge: la libreria ha un impianto a token (sei collection, tredici modi) che il kit non ha
+> e non può avere. `MEDIAZIONE-FIGMA.md` rilegge la Parte A voce per voce distinguendo
+> l'errore dal contratto, e **ribalta tre voci**: A1 (i componenti da non eliminare), il
+> breakpoint nei nomi in A8 (è il meccanismo dei token responsive, non rumore) e A3.2 (parte
+> dei testi è già legata alle Personas). Le voci ribaltate qui sotto sono lasciate com'erano
+> per non riscrivere la storia: la correzione sta nell'altro documento.
+
 Riferimenti come `card-bg-default.figma.ts` puntano ai file in `code-connect/`, dove
 ogni divergenza è argomentata con i numeri di riga del kit.
 

@@ -10,9 +10,11 @@ const instance = figma.selectedInstance
 // il JS di Bootstrap dagli attributi `data-*` sul trigger. Il CSS di riferimento
 // è `_base-element.scss` 2432-2457.
 //
-// `Property 1` ha UN SOLO valore (`left`) — vedi DIVERGENZE punto 2. È mappato:
-// un valore non mappato diventerebbe `undefined` a runtime.
-const placement = instance.getEnum('Property 1', {
+// NOME DELLA PROPERTY — CORRETTO. Si chiamava `Property 1` (nome automatico
+// di Figma); è stata rinominata `placement` in Figma. Resta valido che ha UN
+// SOLO valore (`left`) — vedi DIVERGENZE punto 2. È mappato: un valore non
+// mappato diventerebbe `undefined` a runtime.
+const placement = instance.getEnum('placement', {
   left: 'left',
 })
 
@@ -20,10 +22,10 @@ const placement = instance.getEnum('Property 1', {
 // 1) NON È UN COMPONENTE DIVERSO DA `popover`. L'unica differenza è il contenuto:
 //    una lista di link invece di un paragrafo. Con uno slot sul contenuto — che
 //    oggi non c'è su nessuno dei due — i due componenti collasserebbero in uno.
-// 2) `Property 1` HA UN SOLO VALORE. Una variante con un valore solo non è una
+// 2) `placement` HA UN SOLO VALORE. Una variante con un valore solo non è una
 //    variante: o si aggiungono le altre posizioni (il CSS le supporta tutte e
-//    quattro), o va rimossa. Anche qui il nome è quello automatico di Figma e va
-//    rinominato `placement`.
+//    quattro), o va rimossa. IL NOME — CORRETTO: si chiamava `Property 1`
+//    (nome automatico di Figma) ed è stato rinominato `placement`.
 // 3) I LINK NON HANNO PROPERTY. Nessun testo, nessun href, nessun numero di voci:
 //    emetto due link segnaposto. Serve uno slot, o almeno property TEXT.
 // 4) `Dividers` è dichiarato fra le dipendenze in Figma ma è un componente di una

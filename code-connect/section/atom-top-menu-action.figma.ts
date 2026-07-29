@@ -16,31 +16,32 @@ const label = instance.getString('label')
 // sr-md-only`: resta leggibile dagli screen reader ma non occupa spazio. È
 // l'idioma del kit e lo riproduco — vedi DIVERGENZE punto 2.
 //
-// `state` non ha controparte: hover e focus sono pseudo-classi. Tutti i valori
-// sono mappati a stringa vuota per non produrre `undefined` a runtime.
+// `state` non ha controparte: hover è una pseudo-classe. Entrambi i valori sono
+// mappati a stringa vuota per non produrre `undefined` a runtime.
 const stateClass = instance.getEnum('state', {
   default: '',
   hover: '',
-  focus: '',
 })
 
-// L'icona è una property INSTANCE_SWAP che in Figma punta al placeholder
-// `dettaglio/000a-placeholder-c`, già mappato: la risolvo per id Code Connect.
-// `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
-// `null`: per questo il controllo è su `type === 'INSTANCE'`.
-const icon = instance.findConnectedInstance('icon-000a-placeholder-c')
+// L'icona è ora una property INSTANCE_SWAP `Icon Type` — vedi DIVERGENZE punto
+// 1, corretto. Si risolve con `getInstanceSwap`, che funziona qualunque icona
+// venga scambiata dentro, mentre `findConnectedInstance` su un id fisso si
+// romperebbe al primo scambio.
+const icon = instance.getInstanceSwap('Icon Type')
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) L'ICONA È UN PLACEHOLDER. Il componente dichiara `dettaglio/000a-placeholder-c`,
-//    cioè il segnaposto dell'iconset, mentre nel kit le due azioni usano
-//    `028a-help-m` e `027a-account-circle-m`. Risolvo l'istanza mappata perché è
-//    quello che il componente dichiara, ma va sostituita con l'icona reale — o
-//    meglio, resa una property INSTANCE_SWAP configurabile, visto che le azioni
-//    della fedbar cambiano da un'area di sito all'altra.
+// 1) L'ICONA ERA UN PLACEHOLDER FISSO — CORRETTO. Il componente dichiarava
+//    `dettaglio/000a-placeholder-c`, il segnaposto dell'iconset, senza nessuna
+//    property per cambiarlo; nel kit invece le due azioni della fedbar usano
+//    icone diverse — `028a-help-m` per l'assistenza (riga 51) e
+//    `027a-account-circle-m` per l'area personale (riga 64). Non esisteva quindi
+//    "l'icona giusta" da sostituire: mancava proprio il modo di sceglierla.
+//    Aggiunta in Figma la property INSTANCE_SWAP `Icon Type`, legata su entrambe
+//    le varianti, con `base/028a-help-m` come default.
 // 2) `<a>` O `<button>`? Come per `.atom/top-menu-item`, nel kit l'assistenza è un
 //    `<button>` che apre un pannello (con `aria-controls`, `aria-expanded`,
 //    `aria-haspopup`, `data-menu-pnl`) mentre l'area personale è un `<a href>` che

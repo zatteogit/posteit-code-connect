@@ -12,21 +12,21 @@ const label = instance.getString('label')
 // (navbar-content-default-logged.html righe 56-66). È lo STESSO markup di
 // `progress-livello-profilo` della page Feedback — vedi DIVERGENZE punto 1.
 //
-// `position` decide da che parte sta l'oggetto nella barra: nel kit è la classe
-// `justify-content-start` / `justify-content-end` sul `.navbar-wrap` CONTENITORE
-// (navbar-content-default.html righe 8 e 29), non sull'oggetto. Da qui non è
-// emettibile — vedi DIVERGENZE punto 2. Entrambi i valori sono mappati a stringa
-// vuota per non produrre `undefined` a runtime.
+// `position` dice in QUALE BARRA sta l'oggetto: `top` è la barra federata,
+// `main` la navbar principale. Nel kit la differenza non è una classe
+// sull'oggetto ma la posizione nel DOM, dentro l'una o l'altra barra
+// (navbar-content-default.html righe 8 e 29) — vedi DIVERGENZE punto 2.
+// Entrambi i valori sono mappati a stringa vuota per non produrre `undefined`
+// a runtime.
 const positionClass = instance.getEnum('position', {
-  left: '',
-  right: '',
+  top: '',
+  main: '',
 })
 
-// `state` non ha controparte: hover e focus sono pseudo-classi.
+// `state` non ha controparte: hover è una pseudo-classe.
 const stateClass = instance.getEnum('state', {
   default: '',
   hover: '',
-  focus: '',
 })
 
 // Il cerchio di avanzamento è un figlio già mappato (`progress-bar-circle`,

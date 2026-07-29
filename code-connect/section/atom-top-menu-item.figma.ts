@@ -23,12 +23,11 @@ const isActive = instance.getEnum('active', {
   true: true,
 })
 
-// `state` non ha controparte: hover e focus sono pseudo-classi. Tutti i valori
+// `state` non ha controparte: hover è una pseudo-classe. Tutti i valori
 // sono mappati a stringa vuota per non produrre `undefined` a runtime.
 const stateClass = instance.getEnum('state', {
   default: '',
   hover: '',
-  focus: '',
 })
 
 // La freccia della tendina è un'istanza dello sprite già mappata: la risolvo per

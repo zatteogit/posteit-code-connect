@@ -17,9 +17,18 @@ const instance = figma.selectedInstance
 // `state` distingue in Figma l'header da sloggati e da loggati — vedi
 // DIVERGENZE punto 1. Entrambi i valori sono mappati: un valore non mappato
 // diventerebbe `undefined` a runtime.
+// `state` ha tre valori, ma NON sono tre stati dello stesso asse — vedi
+// DIVERGENZE punto 6. `logged-in` e `not-logged-in` dicono se l'utente è
+// autenticato; `scrolled` dice che l'header è nella forma compatta (52px contro
+// 96px), che è un'altra cosa e può capitare in entrambi i casi di
+// autenticazione. Mappo `scrolled` come non loggato perché è il caso che il kit
+// rende, ma la combinazione "compatto E loggato" oggi non è rappresentabile.
+// Tutti e tre i valori sono mappati: un valore non mappato diventerebbe
+// `undefined` a runtime.
 const isLogged = instance.getEnum('state', {
-  default: false,
-  logged: true,
+  'not-logged-in': false,
+  'logged-in': true,
+  scrolled: false,
 })
 
 // Le voci della barra federata sono istanze figlie ripetute di
@@ -94,9 +103,9 @@ const rightObject =
 // 1) `state` GOVERNA TROPPE COSE INSIEME. Nel kit fra sloggato e loggato cambiano
 //    l'include della navbar (navbar-content-default vs -default-logged), la voce
 //    a destra (link "Area personale" vs oggetto profilo con cerchio) e le azioni
-//    della fedbar. In Figma è un solo enum a due valori, quindi la differenza si
-//    legge solo guardando il disegno. Andrebbe reso esplicito con property
-//    separate, o documentato nella descrizione del componente.
+//    della fedbar. In Figma è un solo enum, quindi la differenza si legge solo
+//    guardando il disegno. Andrebbe resa esplicita con property separate, o
+//    documentata nella descrizione del componente.
 // 2) IL NUMERO DI VOCI È FISSO NEL DISEGNO. Non essendoci uno slot, risolvo fino
 //    a cinque voci di area e due azioni, quante ne ha il kit. Serve una property
 //    SLOT — è la stessa mancanza già segnalata su `tab/tab`, `pagination` e
@@ -113,6 +122,15 @@ const rightObject =
 // 5) `<header class="sticky">` e `.sticky-wrap` non sono modellati: sono ciò che
 //    tiene l'header ancorato in alto allo scroll. Li emetto perché appartengono
 //    all'header, non alla pagina.
+// 6) `state` MESCOLA DUE ASSI ORTOGONALI, e una versione precedente di questo
+//    template non se n'era accorta: mappava `default` e `logged`, valori che in
+//    Figma NON esistono, quindi `getEnum` restituiva `undefined` per qualunque
+//    variante. I valori reali sono `not-logged-in`, `logged-in` e `scrolled`.
+//    Ma `scrolled` non è un terzo stato di autenticazione: è l'header nella forma
+//    compatta (52px contro 96px), che può capitare sia da loggati sia da
+//    sloggati. Servono due property distinte — l'autenticazione e la forma —
+//    perché oggi la combinazione "compatto E loggato" non è rappresentabile,
+//    benché sia il caso più comune per chi usa l'area personale.
 export default {
   example: figma.code`
     <header class="sticky">

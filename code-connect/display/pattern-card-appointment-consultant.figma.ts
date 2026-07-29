@@ -11,7 +11,7 @@ const instance = figma.selectedInstance
 // vedi DIVERGENZE punto 2. Nel kit non è nemmeno un componente ma una semplice
 // `<img>` (cards-default-appuntamento-consulente.html riga 9). Ne leggo il nome
 // per esporlo in metadata.props ed emetto l'asset segnaposto del kit.
-const badge = instance.getInstanceSwap('Image-type')
+const badge = instance.getInstanceSwap('Image Type')
 const badgeName = badge && badge.type === 'INSTANCE' ? badge.name : ''
 
 // Gruppo bottoni riusato via id Code Connect. `button-group-default` emette già

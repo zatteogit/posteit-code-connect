@@ -8,16 +8,17 @@ const instance = figma.selectedInstance
 const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
 
-// ATTENZIONE: qui la variante si chiama `Mode` con la M maiuscola (su
-// `Card/simple/default` è `mode` minuscolo). Incoerenza di naming fra componenti
-// della stessa famiglia — vedi DIVERGENZE 4.
+// NOME DELLA PROPERTY — CORRETTO (vedi DIVERGENZE 4). La variante si
+// chiamava `Mode` con la M maiuscola (su `Card/simple/default` è `mode`
+// minuscolo); è stata rinominata `mode` in Figma, per coerenza col resto
+// della famiglia.
 //   default -> nessuna classe (cards-picture-01.html riga 1)
 //   center  -> `mode-center`: _base-element.scss 1975-1979
 //              (`.panel-cards-picture.mode-center:not(...stretch) .cards-text-heading /
 //              .cards-content / .btn-container { text-align: center }`),
 //              cards-picture-00.html riga 1.
 // Entrambi i valori dell'enum sono mappati.
-const modeClass = instance.getEnum('Mode', {
+const modeClass = instance.getEnum('mode', {
   default: '',
   center: 'mode-center',
 })
@@ -64,9 +65,10 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    cards-picture-center-01.html combina `mode-center` CON i wrapper -left/
 //    -right: è un terzo layout ("center affiancato") che in Figma non esiste
 //    come variante.
-// 4) NAMING DELLA VARIANTE. `Card/picture/default` usa `Mode`, `Card/simple/
-//    default` usa `mode`, `Card/picture/stretch` usa `breakpoint`: andrebbero
-//    uniformati per rendere le card intercambiabili.
+// 4) NAMING DELLA VARIANTE — CORRETTO. `Card/picture/default` usava `Mode`
+//    con la maiuscola mentre `Card/simple/default` usa `mode` e
+//    `Card/picture/stretch` usa `breakpoint`: è stata rinominata `mode`
+//    in Figma, uniformandola al resto della famiglia.
 // 5) `formato` DELL'IMMAGINE SENZA CONTROPARTE. Il figlio espone `formato`
 //    (qui solo `estesa`) ma nel kit `<img>` non ha classi modificatrici — vedi
 //    la nota in building-blocks-media-picture-image.figma.ts.

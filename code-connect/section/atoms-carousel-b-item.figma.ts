@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36222
 // source=kit_posteit_current/assets-da/vendor/accessible-slick/css/accessible-slick-theme.scss
-// component=.atoms/carosusel-b-item
+// component=.atoms/carousel-b-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -65,9 +65,10 @@ const progress =
 //    un'animazione, non due stati. E `none` si sovrappone a `state=default`,
 //    perché un puntino non attivo non ha barretta. Le due property vanno
 //    ripensate come una sola.
-// 3) IL NOME CONTIENE UN REFUSO: `carosusel` invece di `carousel`. E lo stesso
-//    refuso è nel nome della dipendenza dichiarata da `.atoms/carousel-b`
-//    (`carosusel-b-item/active/full/xs`), quindi è propagato. Da correggere.
+// 3) REFUSO NEL NOME — CORRETTO. Il componente si chiamava
+//    `.atoms/carosusel-b-item`, con `carosusel` invece di `carousel`; è stato
+//    rinominato in Figma. Il refuso resta però nei nomi delle varianti interne
+//    (`carosusel-b-item/active/full/xs`), da correggere insieme al resto.
 // 4) L'ETICHETTA DEL PUNTINO È IN INGLESE. Slick genera "Go to slide N" come
 //    testo per screen reader (slick.js riga 64): il kit passa una traduzione
 //    tramite `it_slick_translation`, ma il default resta inglese. Da verificare
@@ -76,7 +77,7 @@ export default {
   example: figma.code`<li${
     isActive ? ' class="slick-active"' : ''
   }><button type="button"><span class="slick-dot-icon" aria-hidden="true"></span>${progress}<span class="slick-sr-only">Vai al pannello 1</span></button></li>`,
-  id: 'atoms-carosusel-b-item',
+  id: 'atoms-carousel-b-item',
   metadata: {
     nestable: true,
     props: { active: isActive, completion, breakpoint },

@@ -7,14 +7,17 @@ const instance = figma.selectedInstance
 
 const heading = instance.getString('heading')
 
-// ATTENZIONE — varianti Breakpoint.
+// ATTENZIONE — varianti breakpoint.
+// NOME DELLA PROPERTY — CORRETTO. Si chiamava `Breakpoint` con la maiuscola,
+// unica in tutta la libreria dove le altre ~65 occorrenze usano `breakpoint`
+// minuscolo; è stata rinominata `breakpoint` in Figma.
 // Come sulle altre `panel-cards-bg`, il kit NON ha classi per breakpoint: il
 // comportamento responsive è tutto media query CSS sullo STESSO markup
 // (_base-element.scss 1888-1922 per lg, 6196-6218 per xs, 6810-6820 per sm,
 // 7164-7186 per md). Tutti e quattro i valori mappano quindi alla stessa
 // stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
 // resta esposta in metadata.props perché l'informazione di layout non si perda.
-const breakpoint = instance.getEnum('Breakpoint', {
+const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',
   sm: '',

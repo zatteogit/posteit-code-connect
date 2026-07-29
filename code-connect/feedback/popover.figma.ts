@@ -15,14 +15,19 @@ const instance = figma.selectedInstance
 // Emetto quindi la struttura che Bootstrap genera, che è l'unica forma in cui il
 // popover esiste nel DOM. Vedi DIVERGENZE punto 1.
 //
-// `Property 1` è la posizione. Il quarto valore è scritto `botton` — refuso, vedi
-// DIVERGENZE punto 2. Tutti e quattro i valori sono mappati: un valore non
-// mappato diventerebbe `undefined` a runtime.
-const placement = instance.getEnum('Property 1', {
+// La property è la posizione. Si chiamava `Property 1` — il nome automatico di
+// Figma — ed è stata rinominata `placement`; il valore `botton` era un refuso ed
+// è ora `bottom`. Vedi DIVERGENZE punto 2.
+//
+// Tutti e quattro i valori sono mappati: un valore non mappato diventerebbe
+// `undefined` a runtime. Prima della rinomina `left` — che è il valore di
+// DEFAULT della property — non era mappato affatto, mentre lo era un `bottom`
+// che in Figma non esisteva.
+const placement = instance.getEnum('placement', {
+  left: 'left',
   top: 'top',
   right: 'right',
   bottom: 'bottom',
-  botton: 'bottom',
 })
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
