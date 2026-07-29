@@ -128,9 +128,36 @@ il valore di default (`Voce`), perché una property TEXT ha un default solo. Le 
 realistiche sono state rimesse come override sulle istanze dentro `breadcrumbs`, che quindi
 continua a leggersi come prima.
 
-**Resta da fare:** lo scambio vero delle 34 istanze dei contenitori esterni
-(`breadcrumb/2` ×18, `breadcrumb` ×14, `breadcrumb/3` ×2), riportando per ciascuna il numero
-di voci e le etichette.
+#### `breadcrumb/2` — internalizzato, zero istanze esterne rimaste
+
+**17 istanze scambiate** su otto componenti (`abstract/vol` ×4, e a coppie
+`profilo-PosteId`, `default-6col`, `myposte-conti`, `myposte-bacheca`,
+`registrazione-prelogin`, `logo-PosteID-Prelogin`, più `default-12col`). Tutte rendono
+"/ Livello → Foglia", cioè il contenuto originale.
+
+Scoperto lavorandoci: **solo il contenitore era esterno.** I due figli di `breadcrumb/2`
+erano già istanze dell'atomo interno — il che ha anche prodotto una regressione temporanea,
+perché aggiungendo la property `label` all'atomo quelle istanze hanno cominciato a mostrare
+il default `Voce` al posto di `Livello`/`Foglia`. Lo scambio l'ha risolta.
+
+**Tre trappole tecniche, per chi rifarà il procedimento:**
+
+1. **Lo scambio e la modifica dello slot non stanno nella stessa chiamata.** Subito dopo
+   `swapComponent` i figli dello slot non sono ancora materializzati: leggerli solleva
+   `Node ... not found`. Servono due passaggi distinti.
+2. **`componentProperties` non è leggibile sui figli di uno slot dentro un'istanza.** Il
+   livello della voce va letto da `getMainComponentAsync()`, che invece funziona.
+3. **Rimuovere un figlio invalida i riferimenti ai fratelli.** Il bersaglio va identificato
+   *prima*, e va rimosso solo quello — con un `catch` silenzioso attorno
+   all'identificazione si finisce per rimuovere il nodo sbagliato.
+
+**Un dimensionamento da correggere sempre.** L'istanza scambiata eredita la larghezza fissa
+di quella vecchia e tronca il contenuto — "Foglia" diventava "Fog". Va rimessa a `FILL`
+quando il genitore è auto-layout.
+
+**Resta da fare:** `breadcrumb` ×14 e `breadcrumb/3` ×2, che a differenza di `breadcrumb/2`
+portano **etichette reali** ("Home privati / Pacchi / PosteDelivery Standard") e vanno quindi
+riportate voce per voce.
 
 ## Ordine proposto
 
