@@ -1,0 +1,107 @@
+# Internalizzare tutto ciò che non è icona o illustrazione
+
+Inventario e piano per **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`).
+
+**Regola:** icone e illustrazioni restano librerie esterne; **tutto il resto deve essere
+interno**. Questo documento dice quanto manca, cosa esiste già internamente, e perché non è
+un'operazione da script.
+
+## Quanto è grande
+
+Circa **540 istanze** provengono da componenti di interfaccia esterni, su **oltre 40
+component set distinti**.
+
+| Page | Istanze esterne (UI) | Set distinti |
+|---|---|---|
+| Section | ~372 | 34 |
+| Display | ~122 | 8 |
+| Feedback | 29 | 2 |
+| Input | 19 | 5 |
+| Navigation | **0** | 0 |
+| Action | 0 | 0 |
+
+Navigation e Action sono già interamente interne. Il problema è concentrato su **Section**,
+cioè sui componenti di pagina — che sono anche quelli che i consumatori usano di più.
+
+## I casi principali
+
+| Esterno | Istanze | Equivalente interno | Fattibilità dello scambio |
+|---|---|---|---|
+| `single-button/on-light` | 81 | `button/default` + `button/icon` + `button/text` | **non 1:1** |
+| `button/href` | 81 | — (manca) | **da costruire** |
+| `.atom/list/item-container` | 82 | `.building-blocks/list/item` | **non 1:1** |
+| famiglia breadcrumb (5 componenti) | 64 | `breadcrumbs` + `.atom/breadcrumbs-item` | struttura da verificare |
+| `list/container` | 25 | `List/Default` | **non 1:1** (slot) |
+| `.atom/button-href-group` | 16 | `button-group/default` | da verificare |
+| `CTA` | 16 | — | da chiarire cosa sia |
+| `.atom/button-group/chip/single` | 15 | omonimo interno (`9187:14833`) | **due componenti con lo stesso nome** |
+| `.atom/list/box-multi-item` | 15 | `Box-Rack` / `box-rack-item` | da verificare |
+
+## Perché non è un'operazione da script
+
+**`single-button/on-light` è meglio fattorizzato dell'equivalente interno.** L'esterno è
+*un* component set da 56 varianti con `Type: primary | secondary | text`,
+`Has Label: true | false` e `Icon Position: default | trailing`. Internamente le stesse cose
+sono **tre componenti separati**: `button/default` (solo primary/secondary),
+`button/icon` (l'equivalente di `Has Label=false`) e `button/text` (l'equivalente di
+`Type=text`, con `Margin` al posto di `Size=xs-no-margin`).
+
+Uno scambio quindi non è una sostituzione ma un **instradamento**: ogni istanza va portata
+su uno dei tre interni a seconda dei suoi valori di variante, e gli override vanno
+rimappati. Le property principali (`Label Text`, `Has Icon`, `Icon Type`) fortunatamente
+hanno lo stesso nome, quindi quelle sopravvivono.
+
+**`button/href` non ha equivalente interno e va costruito.** 102 varianti, con
+`style: button | link` — cioè copre sia i bottoni sia i link — e soprattutto
+**`Color: On Light | On Dark`**: è il tema modellato come variante, esattamente lo schema
+che la collection `Theme` sostituisce. Internalizzarlo *dopo* aver adottato i modi significa
+costruirne uno che di varianti ne ha la metà.
+
+**`list/container` è peggiore dell'interno, non migliore.** Ha `items-number: 2|3|4|5`,
+cioè il numero di figli cablato nella variante; `List/Default` ha `Items: SLOT`. Lo scambio
+è un miglioramento netto, ma il contenuto delle istanze va rimesso dentro lo slot: non è
+una sostituzione, è una ricomposizione.
+
+**Il breadcrumb esiste in cinque versioni esterne** — `breadcrumb/2`, `breadcrumb/3`,
+`breadcrumb`, `breadcrumb-items`, `breadcrumb-items-evolutivo` — per un totale di 64
+istanze, mentre internamente ce n'è uno solo. Da notare che `breadcrumb/2` e l'interno
+`breadcrumbs` **non hanno nessuna property**, né l'uno né l'altro: lo scambio è
+strutturalmente banale, ma nessuno dei due è parametrizzabile, quindi va prima deciso come
+va fatto quello interno.
+
+**Due componenti si chiamano `.atom/button-group/chip/single`**, uno esterno e uno interno
+(`9187:14833`). Chi progetta non ha modo di sapere quale sta usando.
+
+## Ordine proposto
+
+1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno
+   esiste. È il caso con il rapporto istanze/complessità migliore — ma va prima data una
+   struttura all'interno, che oggi non ha property.
+2. **`.atom/button-group/chip/single`.** Due omonimi: va risolto perché è una fonte di
+   errore silenzioso, indipendentemente dal resto.
+3. **`list/container` e `.atom/list/item-container`.** 107 istanze verso componenti interni
+   che esistono e sono meglio modellati. Ricomposizione dentro lo slot.
+4. **`single-button/on-light`.** 81 istanze da instradare su tre componenti interni. Va
+   fatto dopo aver deciso se l'interno debba restare diviso in tre o unificarsi come
+   l'esterno — che su quell'asse è più sensato.
+5. **`button/href`.** Da costruire internamente, e conviene farlo **dopo** l'adozione dei
+   modi: `Color: On Light | On Dark` sparisce, e il componente nasce con la metà delle
+   varianti.
+
+## Da chiarire prima di cominciare
+
+- **`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`**: non è chiaro
+  se abbiano un equivalente interno o vadano costruiti.
+- **I token dello schema estraneo** — `color/primary/90`,
+  `color/interactive/background/light` — seguono la stessa regola: se non sono di icone o
+  illustrazioni, vanno interni. È anche ciò che oggi rende `header/pubblica` irraggiungibile
+  dal tema.
+- **Cosa succede alle istanze esistenti nei file dei consumatori.** Internalizzare cambia
+  quale componente una libreria pubblica espone: va pianificato come migrazione annunciata,
+  non come sostituzione silenziosa.
+
+## Cosa resta legittimamente esterno
+
+Icone (`base/*`, `dettaglio/*`, `Icon/*`, e le forme `NNNa-nome-m`) e illustrazioni
+(`🎨 Illu_*`, `.Asset/*`, `Hero/*`, `Badge-80x80/*`, `Carte/*`, `Persone`, `generali/*`),
+più il brand book (`🎨 Brand/PosteItaliane/*`).
