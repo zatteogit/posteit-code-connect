@@ -497,3 +497,48 @@ tema può raggiungerle: non sono un'isola. Ma significa che la famiglia bottoni 
 passo 4 non è quella che le sezioni mostrano, e che nel file convivono **due insiemi di
 bottoni paralleli**. È la voce A12 di `DIVERGENZE-FIGMA.md` — le dipendenze da librerie
 esterne — vista dal lato dei token invece che da quello del markup.
+
+### Passo 5 — era già soddisfatto, e cosa resta davvero
+
+Il passo 5 era scritto come "spostare tutto il resto di `Theme` nella collection senza modi",
+con la nota che la Plugin API non sa spostare una variabile fra collection e che quindi
+sarebbe stata una migrazione pesante.
+
+**Non è servito.** Rinominando la collection esistente in `Semantic` invece di crearne una
+nuova e travasare, il resto è rimasto dov'era — in una collection che ora, per costruzione,
+non ha modi. La migrazione variabile-per-variabile che si temeva è stata evitata dalla scelta
+fatta al passo 1.
+
+Quello che resta davvero è **finire di migrare i binding**. Fatto il passaggio sicuro su
+tutte le page:
+
+| Page | Layer migrati |
+|---|---|
+| Section | 419 |
+| Display | 227 |
+| Feedback | 104 |
+| Input | 98 |
+| Navigation | 8 |
+
+**856 in totale**, tutti dal primo piano di pagina (`text/default` e la famiglia `neutral`)
+al token `semantic/color/text`. È il sottoinsieme che si può migrare in blocco senza
+giudizio, perché quel ruolo non dipende da cosa c'è sotto: è sempre il primo piano sulla
+superficie corrente.
+
+Adozione risultante:
+
+| Page | Binding sul tema | Vecchi token di contesto |
+|---|---|---|
+| Section | 561 | 1191 |
+| Display | 345 | 679 |
+| Action | 147 | 118 |
+
+**I binding rimasti non sono migrabili in blocco**, ed è la stessa ragione che ha reso
+delicata la famiglia bottoni: `icon/enabled`, `border/enabled`, `background/enabled` e i loro
+`inverted` vanno letti **in base a cosa c'è sotto l'elemento** — se poggia sulla superficie
+di pagina o sul riempimento di un controllo. Vanno fatti per famiglia di componenti, come si
+è fatto per i bottoni, verificando a schermo.
+
+Va inoltre tenuto presente che il conteggio dei "rimasti" è gonfiato: comprende i nodi
+**dentro le istanze**, che riflettono i binding del componente principale. Migrando un main
+si migrano tutte le sue istanze in un colpo solo.
