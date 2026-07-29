@@ -390,3 +390,62 @@ invece che sulla carta.
 migrare le istanze che oggi usano i componenti `on-dark` e infine ritirarli. Il ritiro è
 l'unica parte distruttiva per chi consuma la libreria e va fatta come operazione separata,
 annunciata.
+
+### Passo 4 completato — tutti e sette i set della famiglia bottoni
+
+| Set | Modo fissato | Binding migrati |
+|---|---|---|
+| `button/default/on-light` | `light` | 17 |
+| `button/default/on-dark` | `dark` | 16 |
+| `button/icon/on-light` | `light` | 14 |
+| `button/icon/on-dark` | `dark` | 22 |
+| `button/text/on-white` | `light` | 11 |
+| `button/text/on-light` | `light` | 24 |
+| `button/text/on-dark` | `dark` | 26 |
+| `button/text/on-brand` | `on-brand` | 9 |
+
+Verificato a schermo: ogni set, nel proprio modo, rende come prima.
+
+#### Due scoperte sui nomi
+
+**`button/text/on-white` e `on-light` non sono due contesti di superficie.** Il primo ha
+l'etichetta blu (`label/enabled`), il secondo neutra (`label/neutral`): è **enfasi**, non
+tema. I nomi suggeriscono il contrario, e chi li legge sceglie in base alla superficie
+quando invece deve scegliere in base all'importanza. Vanno rinominati — e soprattutto **non
+vanno unificati**: sono due componenti diversi che continueranno a esistere entrambi.
+
+**La famiglia `neutral` è il primo piano di pagina.** `label/neutral`, `icon/neutral` e
+`border/neutral` valgono tutti `#1a1c1e`, esattamente quanto `text/default`. Mappare
+`label/neutral` e `icon/neutral` su `semantic/color/text` è quindi neutro in chiaro e
+diventa *corretto* in scuro, dove oggi resterebbero grigio scuro su fondo nero. Per
+consentirlo gli scope di `semantic/color/text` sono stati allargati a `SHAPE_FILL`: il
+primo piano vale per testo e icone allo stesso modo.
+
+#### Un errore commesso e corretto, che vale la pena raccontare
+
+Passando da regole scritte a mano per il primo set a una regola generica per i successivi,
+ho migrato **anche le etichette degli stati `hover` e `pressed` dei set scuri**. Nei set
+scuri il primo piano sulla superficie (`inverted`) e quello sul riempimento coincidono
+entrambi in `label/inverted`, e la regola generica non li distingueva. Il risultato sarebbe
+stato corretto in `dark` e **blu su blu** se qualcuno avesse commutato quel componente in
+`light`.
+
+Se ne è accorto il conteggio: 32 binding migrati su `on-dark` contro i 17 dell'equivalente
+chiaro, a parità di struttura. Ventiquattro ripristinati.
+
+La lezione è la stessa del resto del lavoro: **la regola generica era plausibile e
+sbagliata**, e a scoprirlo non è stato un errore ma un numero che non tornava.
+
+#### Lasciato com'era, da decidere
+
+Le varianti `secondary, disabled` dei set **scuri** hanno il riempimento
+`background/inverted`, cioè **bianco su una pagina scura**. Sembra un residuo copiato dai
+set chiari. Non è stato toccato perché correggerlo non sarebbe una migrazione ma un cambio
+di resa: va guardato e deciso.
+
+#### Cosa resta del passo 4
+
+I sette set sono ora **funzionalmente equivalenti a coppie**: `on-light` con modo `dark` dà
+esattamente `on-dark`. Restano da migrare le istanze che usano i componenti `on-dark`, e poi
+ritirarli. **Il ritiro è l'unica parte distruttiva** per chi consuma la libreria e va fatto
+come operazione separata e annunciata.
