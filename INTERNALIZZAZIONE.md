@@ -155,9 +155,28 @@ il default `Voce` al posto di `Livello`/`Foglia`. Lo scambio l'ha risolta.
 di quella vecchia e tronca il contenuto — "Foglia" diventava "Fog". Va rimessa a `FILL`
 quando il genitore è auto-layout.
 
-**Resta da fare:** `breadcrumb` ×14 e `breadcrumb/3` ×2, che a differenza di `breadcrumb/2`
-portano **etichette reali** ("Home privati / Pacchi / PosteDelivery Standard") e vanno quindi
-riportate voce per voce.
+#### La famiglia breadcrumb è internalizzata: zero istanze esterne
+
+Scambiate anche le ultime 16 — `breadcrumb` ×14 e `breadcrumb/3` ×2 — riportando le
+etichette voce per voce. I dieci dentro i quattro `hero/scheda-prodotto/*` portavano
+**contenuto reale** e rendono di nuovo "Home privati / Pacchi → PosteDelivery Standard".
+
+**Cinque componenti esterni eliminati in un colpo**: `breadcrumb/2`, `breadcrumb/3`,
+`breadcrumb`, `breadcrumb-items`, `breadcrumb-items-evolutivo`. Oggi la page Section ha 34
+istanze di `breadcrumbs` interno e 70 dell'atomo, e **nessun breadcrumb esterno**.
+
+**Una quarta trappola, la più insidiosa.** Scrivere su un figlio dello slot invalida gli id
+degli *altri figli*. Catturare tutti gli id in anticipo e poi scriverli in sequenza fallisce
+dal secondo in poi — e fallisce **in silenzio**, lasciando le voci successive col valore di
+default. Nel primo tentativo dieci breadcrumb sono rimasti con "Foglia" al posto di
+"PosteDelivery Standard": l'errore era registrato ma il risultato sembrava plausibile.
+
+La forma corretta è ri-risolvere l'istanza **e** ricatturare l'id del figlio **prima di
+ogni singola scrittura**, e confrontare il valore attuale prima di scrivere per non
+riscrivere inutilmente.
+
+Nota sul *getter*: `componentProperties` solleva errore sui figli di uno slot, ma
+`setProperties` **funziona**. Il livello della voce va letto da `getMainComponentAsync()`.
 
 ## Ordine proposto
 
