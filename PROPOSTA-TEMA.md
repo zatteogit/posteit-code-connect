@@ -449,3 +449,49 @@ I sette set sono ora **funzionalmente equivalenti a coppie**: `on-light` con mod
 esattamente `on-dark`. Restano da migrare le istanze che usano i componenti `on-dark`, e poi
 ritirarli. **Il ritiro è l'unica parte distruttiva** per chi consuma la libreria e va fatto
 come operazione separata e annunciata.
+
+### Passo 2 — non serviva il fondo opaco
+
+Il passo 2 era "dare una superficie ai contenitori", con l'avvertenza che aveva un costo
+visivo: una radice senza fondo è trasparente, e renderla opaca cambia la resa dove la
+sezione è appoggiata su uno sfondo colorato.
+
+**Verificata la premessa, quel costo si può evitare.** La tendina si valuta sulla selezione
+e sul suo sottoalbero; quello che non conta è il consumo *per alias*. Bastava quindi che le
+sezioni consumassero un token di tema **da qualche parte al loro interno** — e il candidato
+naturale non è un fondo aggiunto, ma il primo piano che già hanno.
+
+Migrati **419 layer di testo su 31 componenti** della page Section, da
+`semantic/color/text/default` a `semantic/color/text`. Neutro in chiaro (`#1a1c1e` in
+entrambi i casi, verificato a schermo e per risoluzione), e in scuro diventa bianco.
+
+**Nessun modo è stato fissato sulle sezioni**, di proposito: una sezione deve *ereditare* il
+tema da dove viene collocata, non imporlo. È esattamente il comportamento di
+`.mode-light`/`.mode-dark`, che nel CSS stanno sul contenitore e scendono ai figli.
+
+Esito sul consumo diretto:
+
+| Componente | Binding di tema nel sottoalbero |
+|---|---|
+| `Footer` | 34 |
+| `pill-showcase` | 3 |
+| `abstract/default-12col` | 2 |
+| `hero/scheda-prodotto/base` | 2 |
+| `header/pubblica` | **0** |
+
+`header/pubblica` resta l'unico scoperto, e per una ragione che si incastra con un rilievo
+già noto: i suoi colori vengono da `color/interactive/background/light` e
+`feedback/background/accent` — il primo è uno dei token dello **schema di nome estraneo**.
+Finché quello non si risolve, l'header non è raggiungibile dal tema.
+
+### Il secondo insieme di bottoni
+
+Cercando perché i contenitori non consumassero nulla è emerso che **le sezioni non usano i
+bottoni della page Action**: usano `single-button/on-light`, un component set il cui main
+non sta su nessuna delle sei page di libreria. Lo stesso vale per `breadcrumb/2`.
+
+La buona notizia è che quelle istanze **legano variabili locali** (`Semantic`), quindi il
+tema può raggiungerle: non sono un'isola. Ma significa che la famiglia bottoni migrata al
+passo 4 non è quella che le sezioni mostrano, e che nel file convivono **due insiemi di
+bottoni paralleli**. È la voce A12 di `DIVERGENZE-FIGMA.md` — le dipendenze da librerie
+esterne — vista dal lato dei token invece che da quello del markup.
