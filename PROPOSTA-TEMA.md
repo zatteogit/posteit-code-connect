@@ -12,10 +12,12 @@ i 105 colori dall'altra. È un taglio sbagliato.
 Il taglio giusto è **per comportamento**: cosa cambia col tema e cosa no. Ne discendono due
 cose che il taglio per tipo non dà.
 
-**La prima è pratica.** In Figma la tendina per cambiare modo compare su un nodo solo se il
-suo sottoalbero consuma variabili da una collection multi-modo. Se la collection col modo
-resta piccola, la tendina appare **solo dove serve** — su un bottone, su una card, su una
-sezione — invece che su qualunque cosa abbia un padding.
+**La prima è pratica.** In Figma la tendina per cambiare modo compare su un nodo solo se
+quel nodo consuma **direttamente** variabili di una collection multi-modo — non basta
+arrivarci per alias. Se la collection col modo resta piccola, la tendina appare **solo dove
+serve** — su un bottone, su una card, su una sezione — invece che su qualunque cosa abbia un
+padding. (Ha però una conseguenza che va gestita: vedi più sotto, i contenitori oggi non
+consumano nulla.)
 
 **La seconda è che il grosso non sono i numeri.** Anche la maggior parte dei 105 colori non
 cambia col tema: i colori di feedback, la rampa neutra, i colori delle illustrazioni, i
@@ -168,13 +170,46 @@ ereditano la variazione di tema. Dopo la separazione vanno ripuntate una per una
 collection giusta; quelle che atterrano sui dodici token del tema diventano tema-dipendenti,
 che è l'esito voluto.
 
-### Una cosa da verificare a mano prima di impegnarsi
+### La tendina appare solo col consumo diretto — e questo ha una conseguenza
 
-Se la tendina del modo compaia anche quando un sottoalbero consuma la collection del tema
-**solo indirettamente**, tramite un alias da `Breakpoint`. È comportamento d'interfaccia, non
-interrogabile dall'API, e conta: se la tendina appare anche per consumo indiretto, con 290
-alias da `Breakpoint` finirebbe praticamente ovunque, e metà del beneficio pratico
-verrebbe meno.
+Confermato: la tendina del modo compare solo dove il consumo della collection è **diretto**,
+non attraverso un alias. È l'esito che si voleva — la tendina resta dove serve — ma ne
+discende un problema da risolvere prima, non dopo.
+
+Un componente che prende il colore *attraverso* un alias da `Breakpoint` **risolve comunque
+il modo del tema**, risalendo la catena degli antenati: se nessun antenato lo fissa, ricade
+sul modo di default della collection. Cioè dentro una sezione scura un token di componente
+si disegnerebbe in chiaro, senza che nulla lo segnali. È la stessa forma del modo `lg`
+pendente, e per le stesse ragioni non si vedrebbe.
+
+**Perché la contromisura funzioni, il modo va potuto impostare sul contenitore** — che è
+anche il punto in cui il CSS mette `.mode-light` / `.mode-dark`. Oggi però i contenitori non
+consumano niente:
+
+| Componente | La radice lega un token di tema? |
+|---|---|
+| `header/pubblica` | no — la radice non lega nulla |
+| `header/privata` | no |
+| `Footer` | no |
+| `abstract/default-12col` | no |
+| `hero/scheda-prodotto/base` | no |
+| `hero-homepage` | no |
+| `pill-showcase` | **sì** — `display/surface/default` |
+
+Sei contenitori su sette non legano né fondo né bordo sul frame radice. Con la tendina sul
+solo consumo diretto, **su quei sei il modo non sarebbe impostabile**.
+
+**Correzione proposta:** i componenti di sezione legano `surface` sulla propria radice, anche
+quando il valore è la superficie di pagina normale. È ciò che `.content` fa già nel CSS — la
+sezione un fondo ce l'ha, solo che di solito è bianco — e dà alla tendina l'ancora giusta.
+
+**Attenzione al costo visivo:** una radice senza fondo oggi è *trasparente*. Darle una
+superficie opaca cambia la resa dove la sezione è appoggiata su uno sfondo colorato, nei file
+che consumano la libreria. Va fatto guardando i casi, non in blocco.
+
+Nota di passaggio: `header/pubblica` lega `color/interactive/background/light`, uno dei token
+dello schema di nome estraneo segnalato più sotto — quindi il problema dei due schemi si
+presenta proprio al livello dei contenitori.
 
 ### Tre variabili cancellate, ancora in uso
 
@@ -209,16 +244,19 @@ Nessuno dei passi obbliga al successivo, e ognuno lascia il file in uno stato co
    I valori `light` si copiano dagli attuali `/enabled` e `/default`; i valori `dark` dagli
    attuali `/inverted`. **Nessun valore va inventato** — è la parte già scritta nella
    libreria.
-2. **Migrare un componente pilota**: `Card/trendy/stretch`, che il tema ce l'ha già come
+2. **Dare una superficie ai contenitori**, così la tendina compare dove il CSS mette
+   `.mode-*`: sei componenti di sezione su sette oggi non legano nulla sulla radice. Da
+   fare caso per caso, controllando dove la trasparenza attuale è voluta.
+3. **Migrare un componente pilota**: `Card/trendy/stretch`, che il tema ce l'ha già come
    property. Se dopo la migrazione la property `theme` si può togliere e sostituire con il
    modo sul nodo, il modello è verificato sul caso più difficile.
-3. **Migrare la famiglia bottoni**, e a quel punto unificare `on-light`/`on-dark`/`on-white`
+4. **Migrare la famiglia bottoni**, e a quel punto unificare `on-light`/`on-dark`/`on-white`
    in un solo `button/default` e un solo `button/text`. È il passo che ripaga di più: meno
    quattro componenti, e la fine del problema degli override persi.
-4. **Spostare tutto il resto** di `Theme` — gli altri colori e i 41 numeri — nella
+5. **Spostare tutto il resto** di `Theme` — gli altri colori e i 41 numeri — nella
    collection senza modi.
 
-**Nota tecnica sul passo 4:** la Plugin API **non sa spostare una variabile fra collection**.
+**Nota tecnica sul passo 5:** la Plugin API **non sa spostare una variabile fra collection**.
 Vanno ricreate e ribindate, quindi è una migrazione da pianificare, non un comando. Conviene
 farla per ultima, quando il perimetro della collection col tema è stabile.
 
