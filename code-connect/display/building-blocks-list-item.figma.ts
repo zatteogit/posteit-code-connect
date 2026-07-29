@@ -1,0 +1,154 @@
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10725-95
+// source=kit_posteit_current/includes-da/object/pills-light-genericform-list.html
+// component=.building-blocks/list/item
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+const label = instance.getString('label')
+const meta = instance.getString('meta')
+const showMeta = instance.getBoolean('show-meta')
+
+// `family` seleziona la famiglia di lista del DLS. Tutti e SETTE i valori del
+// set sono mappati: un valore non mappato diventerebbe `undefined` a runtime.
+// ATTENZIONE: nel kit la classe di famiglia sta sull'<ul>, non sul <li> — vedi
+// DIVERGENZE punto 1. Qui la uso solo per scegliere la FORMA del <li>, che è
+// l'unica cosa che cambia davvero nel markup dell'item:
+//   check        -> `.list-check li`        (_base-element.scss 3471): testo nudo,
+//                   spunta disegnata da ::before/::after.
+//   arrow        -> `.list-arrow li a`      (_base-element.scss 3544): link,
+//                   freccia da ::before.
+//   file         -> `.list-file li a`       (_base-element.scss 3738): link con
+//                   background-image, più il modificatore di tipo sul <li>.
+//   bordered     -> `.list-bordered li`     (_base-element.scss 3367): testo nudo,
+//                   il filetto è un border-top.
+//   icon         -> `.list-icon li`         (_base-element.scss 3405): il <li>
+//                   porta un background-image inline.
+//   inline       -> `.list-inline-basic li` (_base-element.scss 3429): testo nudo.
+//   applfunction -> `.list-applfunction li a` (_base-element.scss 3460): il <li>
+//                   contiene un bottone.
+const family = instance.getEnum('family', {
+  check: 'check',
+  arrow: 'arrow',
+  file: 'file',
+  bordered: 'bordered',
+  icon: 'icon',
+  inline: 'inline',
+  applfunction: 'applfunction',
+})
+
+// Nessuno dei quattro stati ha una classe sull'item — vedi DIVERGENZE punto 2.
+// Sono mappati tutti e quattro a stringa vuota per non produrre `undefined`.
+const stateClass = instance.getEnum('state', {
+  default: '',
+  hover: '',
+  first: '',
+  rest: '',
+})
+
+// `tone` distingue link colorati (primary) da link neri (neutral) ed è la classe
+// `list-black` — che però sta sull'<ul>. Vedi DIVERGENZE punto 3.
+const tone = instance.getEnum('tone', {
+  neutral: 'neutral',
+  primary: 'primary',
+})
+
+// Nella famiglia `icon` il kit NON usa lo sprite <svg> ma un background-image
+// inline sul <li> che punta al singolo .svg dell'iconset
+// (right-side-offcanvas-profilo.html righe 57, 63 e 69). Mappo quindi i tre
+// valori della variante ai nomi file corrispondenti, senza risolvere l'istanza
+// icona di Figma: emetterla come <svg> sarebbe markup inesistente nel kit.
+// Tutti e tre i valori sono mappati. Vedi DIVERGENZE punto 5.
+const ICONSET = '/assets-da/core/img/iconset'
+const iconFile = instance.getEnum('icon', {
+  sim: '064a-sim-card-m',
+  card: '066a-credit-card-m',
+  shipping: '070a-local-shipping-2-m',
+})
+
+// La famiglia `applfunction` contiene un bottone. Lo risolvo per id Code Connect
+// invece che per nome layer, così il template non si rompe se in Figma il layer
+// viene rinominato (in Figma si chiama "Scarica"). `findConnectedInstance`
+// torna un ErrorHandle truthy in caso di fallimento, non `null`: per questo il
+// controllo è su `type === 'INSTANCE'` e non sulla sola verità del valore.
+const button = instance.findConnectedInstance('button-default-on-light')
+let buttonCode
+if (button && button.type === 'INSTANCE') {
+  buttonCode = button.executeTemplate().example
+}
+
+// Il `meta` ha due rese diverse a seconda della famiglia:
+//   file -> <span class="block note fs-extrasmall"> dentro l'<a>
+//           (pills-light-genericform-list.html righe 20-21)
+//   icon -> <p class="form-control-static text-break"> dentro il .form-group
+//           (right-side-offcanvas-profilo.html riga 60)
+// Nelle altre famiglie il kit non ha nessun testo secondario.
+const fileMeta = showMeta ? figma.code`<span class="block note fs-extrasmall">${meta}</span>` : ''
+const iconMeta = showMeta ? figma.code`<p class="form-control-static text-break">${meta}</p>` : ''
+
+// Default = check / bordered / inline: tutte e tre nel kit sono un <li> di solo
+// testo, la differenza la fa la classe dell'<ul>.
+let example = figma.code`<li>${label}</li>`
+
+if (family === 'arrow') {
+  example = figma.code`<li><a href="#" title="${label}">${label}</a></li>`
+} else if (family === 'file') {
+  example = figma.code`<li class="list-file-pdf"><a href="#" title="${label}">${label}${fileMeta}</a></li>`
+} else if (family === 'icon') {
+  example = figma.code`<li style="background-image: url(${ICONSET}/${iconFile}.svg);"><div class="form-group p-0 m-0"><span class="label-like stable">${label}</span>${iconMeta}</div></li>`
+} else if (family === 'applfunction') {
+  example = figma.code`<li><span class="applfunction">${buttonCode}</span></li>`
+}
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) `family` NON è una property dell'item. Nel kit TUTTE le classi di famiglia
+//    (`list-check`, `list-arrow`, `list-file`, `list-bordered`, `list-icon`,
+//    `list-inline-basic`, `list-applfunction`) stanno sull'<ul>, mai sul <li>
+//    (_base-element.scss 3367, 3391, 3447, 3467, 3520, 3724 — tutti i selettori
+//    sono nella forma `.list-X li`). L'item da solo non può dichiarare la
+//    propria famiglia: la eredita dal contenitore. Serve un componente Figma
+//    `.building-blocks/list` che porti `family` (e `tone`), lasciando all'item
+//    solo label/meta. Finché non esiste, questo template emette la forma giusta
+//    del <li> ma il markup è valido SOLO dentro l'<ul> corretto.
+// 2) `state` non ha nessuna controparte nel markup, per tutti e quattro i valori:
+//    - `hover` è la pseudo-classe `.list-file li a:hover` / `.list-arrow li a:hover`
+//      (_base-element.scss 3749, 3548);
+//    - `first` / `rest` sono la posizione nella lista, resa da
+//      `.list-bordered li:first-child` (_base-element.scss 3376).
+//    Tutti mappati a stringa vuota: utili in Figma per documentare, inerti nel
+//    codice. La variante andrebbe eliminata o marcata come documentativa.
+// 3) `tone` non è esprimibile sull'item: nel kit il tono neutro è `list-black`
+//    sull'<ul> (`.list-file.list-black li a` — _base-element.scss 3755), che
+//    cambia anche l'icona di sfondo (076a-description-m.svg invece della
+//    variante -primary33). Anche questa property va spostata sul contenitore.
+//    Il valore resta esposto in metadata.props ma non produce markup.
+// 4) La famiglia `file` ha nel kit tre modificatori sul <li>
+//    (`list-file-pdf`, `list-file-doc`, `list-file-excel`) che in Figma non hanno
+//    property: emetto `list-file-pdf` come default. Da notare che oggi i tre
+//    modificatori sono VISIVAMENTE IDENTICI — puntano tutti allo stesso
+//    background-image `076a-description-m-primary33.svg` (_base-element.scss
+//    3767, 3783, 3799): o si differenziano le icone nel CSS, o si collassano in
+//    una sola classe. Servirebbe comunque una property `file-type` in Figma.
+// 5) Nella famiglia `icon` i tre valori della variante non corrispondono alle
+//    icone agganciate in Figma: `icon=card` punta a `dettaglio/038a-call-m` (una
+//    cornetta) e `icon=shipping` a `dettaglio/062a-my-location-m` (un segnaposto).
+//    Ho mappato sui file che il kit usa davvero e che corrispondono ai NOMI delle
+//    varianti (064a-sim-card-m, 066a-credit-card-m, 070a-local-shipping-2-m,
+//    right-side-offcanvas-profilo.html 57/63/69). Le istanze icona in Figma vanno
+//    corrette. In più la lista di icone disponibili è chiusa a tre valori: nel kit
+//    è un URL libero, quindi l'ideale sarebbe una property INSTANCE_SWAP.
+// 6) Nella famiglia `applfunction` il markup del kit avvolge il bottone in
+//    <span class="applfunction applfunction-download"> (cerca-spedizioni.shtml
+//    riga 252). Il modificatore (-print / -download / -share) non ha property in
+//    Figma, quindi emetto la sola classe base `applfunction`. Nota: `.applfunction`
+//    non ha NESSUNA regola CSS nel DLS — è un hook di markup legacy. Inoltre in
+//    Figma il bottone è Type=secondary (`btn-secondary`) mentre nel kit è
+//    `btn btn-xs btn-default`: da allineare lato Figma.
+export default {
+  example,
+  id: 'building-blocks-list-item',
+  metadata: {
+    nestable: true,
+    props: { family, state: stateClass, tone, icon: iconFile },
+  },
+}
