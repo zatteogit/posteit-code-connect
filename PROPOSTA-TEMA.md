@@ -4,6 +4,10 @@ Documento di decisione per **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`).
 Complementare a [`MEDIAZIONE-FIGMA.md`](MEDIAZIONE-FIGMA.md), di cui corregge la
 raccomandazione sul modo `dark`.
 
+> **Stato: passi 0, 1 e 3 eseguiti.** Vedi [Cosa è già stato fatto](#cosa-è-già-stato-fatto)
+> in fondo. Il passo 3 ha fatto emergere una correzione importante al modello — servivano
+> **otto** token, non sei — descritta lì.
+
 ## Il criterio, corretto
 
 `MEDIAZIONE-FIGMA.md` proponeva di separare `Theme` **per tipo**: i 41 numeri da una parte,
@@ -270,3 +274,85 @@ farla per ultima, quando il perimetro della collection col tema è stabile.
    la direzione degli alias resta da più modi verso meno modi.
 4. I token che vengono da fuori (`color/primary/90`,
    `color/interactive/background/light`): si assorbono o si sostituiscono?
+
+---
+
+## Cosa è già stato fatto
+
+### Passo 0 — le variabili cancellate, e una catena rotta due volte
+
+Ricreate le tre variabili cancellate in `Semantic` e ripuntati gli undici alias vivi.
+
+La verifica successiva ha però trovato un **secondo livello**: la variabile appena ricreata
+puntava a `primitive/color/gray/96`, che era **anch'essa orfana**. La catena era rotta due
+volte, e il primo giro di riparazione non l'avrebbe scoperto senza la riverifica.
+
+`gray/96` vale `#f3f3f3`, cioè **esattamente quanto `gray/95`**, che è viva: non è stata
+ricreata, l'alias è stato puntato su `gray/95`. Un duplicato in meno.
+
+Oggi l'unico alias che esce dalle collection locali è quello legittimo al brand book
+(`display/surface/brand` → `🎨 Brand/PosteItaliane/pantone-3965-c`).
+
+### Passo 1 — le due collection
+
+- La collection `Theme` esistente, 149 variabili, è stata rinominata **`Semantic`**: è
+  quella senza modi.
+- È stata creata una nuova collection **`Theme`** con tre modi: `light`, `dark`, `on-brand`.
+
+Il terzo modo non è stato inventato: `button/text/on-brand` — il componente che vive
+davvero su fondo brand — usa la famiglia `neutral` per il primo piano
+(`label/neutral`, `icon/neutral`) e `on-brand` per fondo e bordo. I valori sono presi da lì.
+
+### Il passo 3 ha corretto il modello: otto token, non sei
+
+Il pilota su `Card/trendy/stretch` ha funzionato — le due varianti legano ora lo stesso
+token `semantic/color/text` e il modo fa il resto — ma preparando la migrazione dei bottoni
+è emerso un problema che avrebbe rotto la libreria in silenzio.
+
+**`inverted` in questa libreria significa due cose diverse:**
+
+1. *"su superficie scura"* — contesto di tema: l'etichetta di una card scura;
+2. *"sul riempimento del controllo"* — contrasto locale **dentro** il tema chiaro:
+   l'etichetta bianca di un bottone primario blu.
+
+Mappare alla cieca tutti i `label/inverted` sul token di tema avrebbe reso, in modo `light`,
+l'etichetta del bottone primario **blu su blu**. La sostituzione cieca era la strada
+naturale, ed era sbagliata.
+
+Servono quindi due ruoli in più, anch'essi ricavati e non inventati — in scuro il bottone
+primario si inverte: fondo bianco, etichetta blu.
+
+| token | light | dark | on-brand |
+|---|---|---|---|
+| `semantic/color/surface` | `#ffffff` | `#000000` | `#eedc00` |
+| `semantic/color/text` | `#1a1c1e` | `#ffffff` | `#1a1c1e` |
+| `semantic/color/interaction/label` | `#0047bb` | `#ffffff` | `#1a1c1e` |
+| `semantic/color/interaction/icon` | `#0047bb` | `#ffffff` | `#1a1c1e` |
+| `semantic/color/interaction/border` | `#0047bb` | `#ffffff` | `#fff47e` |
+| `semantic/color/interaction/background` | `#0047bb` | `#ffffff` | `#fff47e` |
+| **`semantic/color/interaction/label-on-fill`** | `#ffffff` | `#0047bb` | `#1a1c1e` |
+| **`semantic/color/interaction/icon-on-fill`** | `#ffffff` | `#0047bb` | `#1a1c1e` |
+
+La simmetria fra `label` e `label-on-fill` — esattamente opposti fra chiaro e scuro — è la
+prova che il modello regge.
+
+**Regola che ne discende, da tenere presente in tutta la migrazione:** un token si sceglie
+in base a *su cosa poggia l'elemento*, non a *di che colore deve venire*. Un'etichetta su
+superficie di pagina usa `label`; la stessa etichetta dentro un bottone pieno usa
+`label-on-fill`. È la distinzione che oggi non esiste, ed è il motivo per cui `inverted` è
+ambiguo.
+
+### Cosa resta del pilota
+
+Su `Card/trendy/stretch` la property `theme` **non è ancora eliminabile**: continua a
+pilotare lo scambio dei bottoni annidati (`on-light` contro `on-dark`) e l'immagine di
+sfondo. Diventerà eliminabile dopo il passo 4. Il pilota conferma quindi anche l'ordine dei
+passi.
+
+### Una lacuna emersa, da decidere
+
+Gli stati `hover`, `pressed` e `disabled` **non hanno controparte invertita**: esistono
+`background/hover`, `label/hover`, `icon/hover`, ma non `hover/inverted`. Oggi quindi un
+bottone su fondo scuro usa gli stessi colori di hover di uno su fondo chiaro. Non è un
+difetto introdotto dalla migrazione — c'era già — ma la migrazione lo rende visibile, e
+prima o poi va deciso se gli stati debbano essere tema-dipendenti.
