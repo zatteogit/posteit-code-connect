@@ -463,9 +463,17 @@ serie di modifiche.
 
 ### 1. Il modo `dark` — ma prima va separata la collection `Theme`
 
-La conclusione della sezione sui quattro bottoni resta valida: il modo `dark` è
-l'intervento con il rapporto valore/costo più alto della libreria. Ma **`Theme` così com'è
-non può riceverlo**, e questo va detto prima di pianificare qualsiasi cosa.
+> **Questa voce è superata da [`PROPOSTA-TEMA.md`](PROPOSTA-TEMA.md), che va letto al suo
+> posto.** Il criterio di separazione proposto qui sotto — dividere `Theme` *per tipo*, i
+> numeri da una parte e i colori dall'altra — è sbagliato: il taglio giusto è *per
+> comportamento*, cioè cosa cambia col tema e cosa no. Anche la maggior parte dei 105 colori
+> non cambia col tema, e separare i soli numeri lascerebbe una collection multi-modo da ~105
+> variabili di cui una novantina identiche nei due modi.
+> Quel documento ricava dai componenti che oggi fanno il tema a mano il perimetro reale —
+> **dodici variabili, circa 3.800 binding, che collassano in sei** — e propone un percorso
+> in quattro passi.
+
+Quanto segue resta valido come diagnosi di cosa c'è dentro `Theme` oggi.
 
 **`Theme` non è una collection di tema.** Delle 146 variabili, **105 sono colori e 41 sono
 numeri**:
