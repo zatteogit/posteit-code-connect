@@ -356,3 +356,37 @@ Gli stati `hover`, `pressed` e `disabled` **non hanno controparte invertita**: e
 bottone su fondo scuro usa gli stessi colori di hover di uno su fondo chiaro. Non è un
 difetto introdotto dalla migrazione — c'era già — ma la migrazione lo rende visibile, e
 prima o poi va deciso se gli stati debbano essere tema-dipendenti.
+
+### Passo 4 iniziato — `button/default/on-light` migrato e verificato
+
+Primo componente della famiglia bottoni migrato: **17 binding cambiati, 46 lasciati com'erano
+con la ragione registrata**, e modo `light` fissato sulle sedici varianti.
+
+**La regola non è una sostituzione uno-a-uno.** Dipende da cosa c'è sotto l'elemento:
+
+| Situazione | Token di destinazione |
+|---|---|
+| fondo blu del primario (`background/enabled`) | `interaction/background`, e sopra `*-on-fill` |
+| `background/inverted` sul secondario | `surface` — non è un fondo invertito, è la superficie di pagina sotto un bottone senza riempimento |
+| bordo/icona/etichetta su superficie di pagina | `interaction/border` / `icon` / `label` |
+| stati `hover`, `pressed`, `disabled` | **niente** — il loro fondo non è tema-dipendente, e migrare l'etichetta la renderebbe blu su blu in scuro |
+
+**Verifica.** In modo `light` lo screenshot è identico alla baseline: la migrazione è
+visivamente neutra, come deve essere. Commutando il modo su `dark`:
+
+| | light | dark |
+|---|---|---|
+| secondario — bordo, icona, etichetta | `#0047bb` | `#ffffff` |
+| primario — fondo | `#0047bb` | `#ffffff` |
+| primario — etichetta e icona | `#ffffff` | `#0047bb` |
+
+Il primario si inverte: fondo bianco, etichetta blu. **È esattamente ciò che
+`button/default/on-dark` fa oggi come componente separato.** I due sono quindi
+dimostrabilmente intercambiabili, e l'unificazione della famiglia è validata sul caso reale
+invece che sulla carta.
+
+**Cosa manca per chiudere il passo 4:** migrare gli altri cinque set della famiglia
+(`button/default/on-dark`, `button/icon/on-light` e `on-dark`, `button/text/*`), poi
+migrare le istanze che oggi usano i componenti `on-dark` e infine ritirarli. Il ritiro è
+l'unica parte distruttiva per chi consuma la libreria e va fatta come operazione separata,
+annunciata.
