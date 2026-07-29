@@ -138,6 +138,24 @@ override a mano con `#0047bb` scritto come letterale, mentre il token
 Lì erano nodi diretti dentro le Card, contenuto tutto segnaposto e nessun link; uno aveva
 `items-number=2` e la terza voce di default dello slot è stata rimossa.
 
+**Ripulita anche la superficie a token della lista.** Tutti e 15 i token `*/list/*` erano su
+`ALL_SCOPES`, che li faceva comparire in ogni picker: ora sono scopati per tipo
+(`TEXT_FILL` per le etichette, `FRAME_FILL`/`SHAPE_FILL` per il bollino, `STROKE_COLOR` e
+`STROKE_FLOAT` per il filetto, `GAP`, `WIDTH_HEIGHT`, `FONT_SIZE`). Quattro hanno ora una
+descrizione con la riga di CSS che li giustifica. Altezze invariate su tutte e 15 le
+varianti e su tutti i contenitori.
+
+Agganciate anche le property scollegate: `icon=card` e `icon=shipping` avevano `Label` e
+`Meta` con `componentPropertyReferences` **vuoti**, cioè impostare `label` su un'istanza di
+quelle due varianti non faceva nulla. Ora tutti e 22 i testi del set sono agganciati.
+
+**Un token corretto che nessuno usa.** `component/list/item/indent` vale **24**, che è
+esattamente il `padding-left: 1.5rem` di `.list-check li`. Ma non è consumato da nessun
+nodo: il componente compone l'indentazione come `check-size` (16) + `gap` (12) = **28**.
+Sono 4px in più del kit, su ogni voce di ogni lista. Sistemarlo cambia la resa, quindi va
+deciso — e va deciso insieme al fatto che `gap` è unico per tutte e sette le famiglie,
+mentre nel kit ogni famiglia ha il suo padding.
+
 **Cosa resta sulle liste:**
 
 - **Pagine: 60 contenitori e 135 voci.** Il conteggio nel documento — 8 e 32 — copriva la

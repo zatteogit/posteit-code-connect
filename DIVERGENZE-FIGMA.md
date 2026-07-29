@@ -244,8 +244,19 @@ restare allineati finché non si aggiunge la property all'atomo.
 - **`.atom/top-menu-action`** dichiara l'icona placeholder `000a-placeholder-c` invece di
   `028a-help-m` / `027a-account-circle-m`.
 - **`.building-blocks/list/item`**: `icon=card` punta a una cornetta
-  (`dettaglio/038a-call-m`) e `icon=shipping` a un segnaposto
-  (`dettaglio/062a-my-location-m`).
+  (`dettaglio/038a-call-m`). ~~`icon=shipping` a un segnaposto
+  (`dettaglio/062a-my-location-m`)~~.
+
+  *Ricensito il 29 luglio 2026.* **`icon=shipping` è già corretta**: punta a
+  `dettaglio/070a-local-shipping-2-m`. Metà di questa voce non è più vera.
+
+  **`icon=card` non è ripuntabile: il bersaglio non esiste.** `066a-credit-card-m` è nello
+  sprite e nel kit come tre file (`066a-credit-card-m.svg`, `-neutral100`, `-primary33`), ma
+  **non c'è nella libreria icone Figma**: sulla page `🚧 WIP - Icone Web 🖥️` di
+  `wh4cIS4loTocyflgpCl1ce` la sequenza va da `dettaglio/065a-phone-iphone-m` a
+  `dettaglio/067a-redeem-m`, su 148 componenti. Non ha nemmeno un template Code Connect —
+  è uno dei 9 id dello sprite scoperti. **È una lacuna della libreria icone, non della
+  lista**, e va colmata là prima che questa voce si possa chiudere.
 - **`.atoms/social-icons`**: le icone social esistono nello sprite (`503a`…`507a`) ma nella
   libreria icone Figma gli id `501a`-`510a` sono categorie di prodotto. **La numerazione
   delle due parti è disallineata.**
