@@ -130,10 +130,80 @@ può rimandare.
 `semantic/color/…`: vengono da un'altra libreria. Da chiarire prima di consolidare, perché
 un token di tema che arriva da fuori non lo governa questa collection.
 
+## `Semantic` farà da alias a `Theme`? No
+
+La domanda decide la struttura, e il file ha già la risposta: **gli alias vanno sempre da
+più modi verso meno modi.**
+
+| Da | A | n. |
+|---|---|---|
+| `Breakpoint` (4 modi) | `Theme` (1) | **290** |
+| `Breakpoint` (4 modi) | `Typography Variant` (2) | 23 |
+| `Breakpoint` (4 modi) | `Primitives` (1) | 226 |
+| `Theme` (1 modo) | `Primitives` (1) | 143 |
+| `Typography Variant` (2 modi) | `Primitives` (1) | 22 |
+
+**Zero** variabili senza modi puntano a variabili con i modi. L'invariante è già rispettata,
+e va tenuta, per tre ragioni.
+
+**Invertirla creerebbe un difetto invisibile.** Una variabile in una collection senza modi
+che fa da alias a una con i modi cambia valore col modo del nodo che la consuma, pur
+dichiarando di non dipendere dal tema. È la stessa famiglia del modo `lg` pendente:
+comportamento che non si vede dove lo si cerca.
+
+**`Theme` e `Semantic` non sono due livelli, sono due fratelli.** Sono entrambe semantiche,
+divise per asse di variazione e non per altezza. Tutte e due fanno da alias a `Primitives`.
+
+**La regola generale, che la libreria già applica al responsive:**
+
+> Una variabile vive nella collection dell'**asse lungo cui varia**. Se varia lungo due
+> assi, vive in quella con più modi e fa da alias all'altra.
+
+`component/card/*`, `component/list/*`, `component/header/*` non stanno infatti in `Theme`:
+stanno in `Breakpoint`, perché variano col breakpoint, **e da lì fanno da alias a `Theme`
+per il colore**. Sono le 290 relazioni contate sopra.
+
+Conseguenza sulla migrazione: quelle 290 sono il meccanismo con cui i token di componente
+ereditano la variazione di tema. Dopo la separazione vanno ripuntate una per una alla
+collection giusta; quelle che atterrano sui dodici token del tema diventano tema-dipendenti,
+che è l'esito voluto.
+
+### Una cosa da verificare a mano prima di impegnarsi
+
+Se la tendina del modo compaia anche quando un sottoalbero consuma la collection del tema
+**solo indirettamente**, tramite un alias da `Breakpoint`. È comportamento d'interfaccia, non
+interrogabile dall'API, e conta: se la tendina appare anche per consumo indiretto, con 290
+alias da `Breakpoint` finirebbe praticamente ovunque, e metà del beneficio pratico
+verrebbe meno.
+
+### Tre variabili cancellate, ancora in uso
+
+Dodici alias puntano fuori dalle collection locali. Uno è legittimo — `display/surface/brand`
+punta al brand book (`🎨 Brand/PosteItaliane/pantone-3965-c`, remota). Gli altri **undici**
+puntano a tre variabili che dichiarano `variableCollectionId = Theme` ma **non sono elencate
+fra le sue variabili**: sono cancellate, e Figma le tiene risolvibili per non rompere gli
+alias.
+
+| Variabile cancellata | Chi la usa ancora |
+|---|---|
+| `semantic/elevation/drop-shadow/border-color/raised` | `elevation/raised/…` (4 modi), `elevation/resposive/…` (3 modi) |
+| `semantic/color/effect/drop-shadow/none` | `component/main/section/shadow` (modo `xs`) |
+| `semantic/color/effect/drop-shadow/raised` | `component/main/section/shadow` (modi `sm`, `md`, `lg`) |
+
+Oggi risolvono e non si rompe niente, ma non sono modificabili — nell'interfaccia non si
+trovano — e `Theme` contiene in realtà **149** variabili, non 146. Vanno ricreate come
+variabili vive e gli alias ripuntati **prima** della separazione: una migrazione che se le
+porta dietro le rende permanenti.
+
+Nota minore emersa di passaggio: `semantic/elevation/resposive/…` ha un refuso nel nome
+(`resposive` invece di `responsive`), ed è un token vivo.
+
 ## Percorso proposto, in quattro passi
 
 Nessuno dei passi obbliga al successivo, e ognuno lascia il file in uno stato coerente.
 
+0. **Ricreare le tre variabili cancellate** e ripuntarci gli undici alias, così non entrano
+   nella migrazione da fantasmi.
 1. **Creare la collection con i modi, vuota di conseguenze.** Sei variabili
    (`text`, `icon`, `border`, `background`, `label`, `surface`) con modi `light` e `dark`.
    I valori `light` si copiano dagli attuali `/enabled` e `/default`; i valori `dark` dagli
@@ -158,5 +228,7 @@ farla per ultima, quando il perimetro della collection col tema è stabile.
 2. Unificare `text/*` e `label/*` adesso o dopo?
 3. Come si chiama la collection col tema, e come si chiama quella senza. (Suggerimento:
    quella col tema tenga il nome `Theme`, che così diventa vero; l'altra `Semantic`.)
+   `Semantic` **non** farà da alias a `Theme` — vedi sopra: sono fratelli, non livelli, e
+   la direzione degli alias resta da più modi verso meno modi.
 4. I token che vengono da fuori (`color/primary/90`,
    `color/interactive/background/light`): si assorbono o si sostituiscono?
