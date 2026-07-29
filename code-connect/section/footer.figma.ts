@@ -14,13 +14,17 @@ const instance = figma.selectedInstance
 // L'`id="footer"` non è decorativo: è la destinazione dello skip-link in cima
 // alla pagina (home.shtml riga 13).
 //
-// `area` sceglie in Figma quale porzione del footer si sta guardando — vedi
-// DIVERGENZE punto 1. Tutti i valori del set sono mappati: un valore non mappato
-// diventerebbe `undefined` a runtime.
+// `area` dice per quale AREA DI SITO è il footer, e il kit conferma la
+// distinzione: `home.shtml` (pubblica) include `footer-content-info.html` +
+// `footer-content-extra.html`, mentre `vol-01.shtml` (dispositive) include
+// `footer-content-main.html` + `footer-content-extra.html`. E
+// `footer-content-main.html` non compare in NESSUNA pagina sotto
+// `pages/posteit/`, cioè in nessuna pagina pubblica.
+// Tutti i valori del set sono mappati: un valore non mappato diventerebbe
+// `undefined` a runtime.
 const area = instance.getEnum('area', {
-  info: 'info',
-  extra: 'extra',
-  main: 'main',
+  pubblica: 'pubblica',
+  'privata-dispositive-VOL-preventivatori': 'privata',
 })
 
 // ATTENZIONE — varianti breakpoint.
@@ -30,8 +34,9 @@ const area = instance.getEnum('area', {
 // stesse voci. Sono due markup diversi per lo stesso contenuto — vedi DIVERGENZE
 // punto 2. Tutti i valori sono comunque mappati a stringa vuota, perché la
 // scelta non è esprimibile con una classe.
+// Il set ha solo `xs`, `sm` e `md`: la variante `lg` NON esiste — vedi
+// DIVERGENZE punto 4.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
   md: '',
   sm: '',
   xs: '',
@@ -122,17 +127,58 @@ const extraBlock = figma.code`
         </div>
       </div>`
 
-// `main` in Figma è il footer completo; `info` ed `extra` le due porzioni.
+// Il footer dell'area privata: logo e barra social, SENZA le colonne di link
+// (footer-content-main.html, avvolto da `.content-footer-main` in vol-01.shtml
+// righe 312-321).
+const mainBlock = figma.code`
+      <div class="content content-footer content-footer-main">
+        <div class="content-wrap">
+          <div class="container">
+            <div class="row">
+              <div class="col-sm-12">
+                <h2 class="sr-only">Lorem ipsum footer titulum</h2>
+                <div class="row my-3 my-sm-4">
+                  <div class="col-sm-12">
+                    <div class="row">
+                      <div class="col-sm-12 clearfix">
+                        <div class="text-xs-center pull-sm-left wrap-logo mb-3 my-sm-2 me-sm-5">
+                          <img loading="eager" src="${LOGHI}/logo-poste-italiane-medium.png" srcset="${LOGHI}/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane" class="pull-sm-left">
+                        </div>
+                        <div class="text-xs-center text-sm-left pull-sm-left social-bar-container">
+                          <ul class="social-bar p-0">${s1}${s2}${s3}${s4}${s5}</ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+
+// Pubblica: colonne di link (info) + coda. Privata: solo logo e social (main) +
+// la stessa coda, che è l'unico pezzo comune alle due aree.
 const body =
-  area === 'extra' ? extraBlock : area === 'info' ? infoBlock : figma.code`${infoBlock}${extraBlock}`
+  area === 'privata'
+    ? figma.code`${mainBlock}${extraBlock}`
+    : figma.code`${infoBlock}${extraBlock}`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `area` MESCOLA IL TUTTO CON LE PARTI. `info` ed `extra` sono le due metà del
-//    footer, `main` è il footer intero: non sono tre alternative sullo stesso
-//    piano. In più nel kit esiste un terzo include, `footer-content-main.html`,
-//    che è una VARIANTE RIDOTTA dell'info (solo logo e social, senza colonne di
-//    link) — quindi il nome `main` in Figma e il nome del file nel kit indicano
-//    due cose diverse. Da chiarire e rinominare.
+// 1) `area` ERA MAPPATA SU VALORI CHE IN FIGMA NON ESISTONO — CORRETTO. Una
+//    versione precedente di questo template mappava `info`, `extra` e `main`,
+//    cioè i nomi dei tre include del kit, mentre in Figma i valori sono
+//    `pubblica` e `privata-dispositive-VOL-preventivatori`. Nessuno dei tre
+//    coincideva: `getEnum` restituiva `undefined` per QUALUNQUE variante, non
+//    solo per una.
+//    Verificato sul kit, la property Figma è più corretta di com'era la
+//    mappatura: `area` non sceglie una porzione del footer, sceglie l'area di
+//    sito, e le porzioni ne discendono. `footer-content-main.html` non compare in
+//    nessuna delle pagine sotto `pages/posteit/`, e compare in 15 pagine sotto
+//    `pages/posteit-area/`.
+//    Resta da rinominare il valore `privata-dispositive-VOL-preventivatori`, che
+//    è lungo e mescola tre cose; e `main` nel kit è un nome infelice per il
+//    footer ridotto dell'area privata.
 // 2) SOTTO sm LE COLONNE DIVENTANO UN ACCORDION. Il kit nasconde la riga di
 //    colonne con `hidden-sm hidden-xs` (footer-content-info.html riga 67) e ne
 //    mostra una seconda con un `.panel-group.panel-group-accordion` che contiene
@@ -154,6 +200,10 @@ const body =
 //    `<button class="btn btn-cta btn-primary back-to-top">`
 //    (footer-content-extra.html righe 23-27): non compare fra le dipendenze in
 //    Figma. Non lo emetto.
+// 7) IL BREAKPOINT `lg` NON ESISTE. Il set ha solo `xs`, `sm` e `md`: manca
+//    proprio la variante desktop, cioè quella in cui il footer si vede più
+//    spesso. Una versione precedente di questo template la mappava, ma era un
+//    valore fantasma. Da aggiungere in Figma.
 export default {
   example: figma.code`<footer id="footer">${body}</footer>`,
   id: 'footer',

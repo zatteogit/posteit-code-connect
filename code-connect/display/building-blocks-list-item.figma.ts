@@ -58,12 +58,19 @@ const tone = instance.getEnum('tone', {
 // (right-side-offcanvas-profilo.html righe 57, 63 e 69). Mappo quindi i tre
 // valori della variante ai nomi file corrispondenti, senza risolvere l'istanza
 // icona di Figma: emetterla come <svg> sarebbe markup inesistente nel kit.
-// Tutti e tre i valori sono mappati. Vedi DIVERGENZE punto 5.
+// Tutti i valori sono mappati. Vedi DIVERGENZE punto 5.
+//
+// `none` è il valore per le famiglie che un'icona non ce l'hanno. Esiste perché
+// Figma non ammette property condizionali: `icon` non può comparire solo quando
+// `family=icon`, e finché non compariva su tutte le varianti l'intero component
+// set era in stato di errore. Mappa a stringa vuota, e il `background-image` non
+// viene emesso.
 const ICONSET = '/assets-da/core/img/iconset'
 const iconFile = instance.getEnum('icon', {
   sim: '064a-sim-card-m',
   card: '066a-credit-card-m',
   shipping: '070a-local-shipping-2-m',
+  none: '',
 })
 
 // La famiglia `applfunction` contiene un bottone. Lo risolvo per id Code Connect

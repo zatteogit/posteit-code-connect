@@ -250,6 +250,61 @@ era descritto: nella libreria icone Figma le social **non esistono affatto**, e 
 `501a`-`510a` è occupato due volte con semantiche diverse (`myposte/501a` = assicurazioni,
 `dettaglio/501a` = puntoposte).
 
+### Quattro template che non producevano niente, per nessuna variante
+
+Il caso `social-icons` era stato trovato per caso. Cercata sistematicamente su tutti e 274
+i template, la stessa classe di difetto si è rivelata molto più diffusa: **238 chiamate
+`getEnum` incrociate per `node-id` con i valori reali delle property Figma**.
+
+Quattro sono **disgiunzioni totali** — mappatura e Figma non condividono *nessun* valore,
+quindi `getEnum` restituisce `undefined` per qualunque variante selezionata, non solo per
+una:
+
+| Template | Property | Valori in Figma | Valori mappati |
+|---|---|---|---|
+| `atom-user` | `position` | `top`, `main` | `left`, `right` |
+| `footer` | `area` | `pubblica`, `privata-dispositive-VOL-preventivatori` | `info`, `extra`, `main` |
+| `footer-mico` | `area` | idem | idem |
+| `header-pubblica` | `state` | `logged-in`, `not-logged-in`, `scrolled` | `default`, `logged` |
+
+Più un valore mancante (`icon=none` su `list/item`, introdotto dalla riparazione del set) e
+nove valori fantasma — mappati ma inesistenti in Figma. Tutti corretti; nessuna property
+risultava invece chiamata con un nome inesistente.
+
+I commenti di quei template dichiaravano tutti "tutti i valori sono mappati": riflettevano
+uno stato di Figma precedente, e nulla segnalava che non fosse più vero. **È il difetto più
+insidioso incontrato**, perché non produce errori — produce silenzio.
+
+### Il footer: la property Figma era più corretta del codice
+
+Il caso più istruttivo dei quattro. `area` era mappata su `info`/`extra`/`main`, cioè i nomi
+dei tre include del kit, come se scegliesse *una porzione* del footer. In Figma i valori
+sono `pubblica` e `privata-dispositive-VOL-preventivatori`, cioè l'**area di sito**.
+
+Verificato sul kit, ha ragione Figma, e la corrispondenza è esatta:
+
+| Area | Include |
+|---|---|
+| `home.shtml` (pubblica) | `footer-content-info` + `footer-content-extra` |
+| `vol-01.shtml` (dispositive) | `footer-content-main` + `footer-content-extra` |
+
+`footer-content-main.html` — logo e social senza colonne di link — compare in **zero**
+pagine sotto `pages/posteit/` e in 15 sotto `pages/posteit-area/`. La property Figma nomina
+la distinzione vera; le porzioni ne discendono. Il template è stato riscritto su questa
+base, aggiungendo il blocco dell'area privata che prima non emetteva affatto.
+
+Sui due footer emerge anche una lacuna: **il breakpoint `lg` non esiste**. Il set ha solo
+`xs`, `sm` e `md` — manca proprio la variante desktop, quella in cui il footer si vede più
+spesso.
+
+### `header/pubblica`: una property per due assi ortogonali
+
+`state` ha tre valori: `logged-in`, `not-logged-in` e `scrolled`. Ma `scrolled` non è un
+terzo stato di autenticazione — è l'header nella forma compatta, **52px contro 96px**, e può
+capitare sia da loggati sia da sloggati. Servono due property distinte: oggi la combinazione
+"compatto e loggato" non è rappresentabile, benché sia il caso più comune per chi usa l'area
+personale.
+
 ### Una mappatura enum incompleta, trovata correggendo un refuso
 
 `popover.figma.ts` mappava `top`, `right`, `bottom` e `botton`, cioè quattro chiavi — ma le
@@ -360,6 +415,25 @@ Aggiunta la property INSTANCE_SWAP `Icon Type` — il nome già in uso altrove n
 | `.building-blocks/list/item` `icon=shipping` | `dettaglio/062a-my-location-m` | `dettaglio/070a-local-shipping-2-m` |
 | `head-pill` (due istanze) | `Icon/Hardware/065a-phone-iphone-m` | `dettaglio/065a-phone-iphone-m` |
 
+### Il solo componente che rendeva visibilmente sbagliato
+
+`Figure/Table` con `placement=bottom` metteva la didascalia nel posto giusto nel DOM ma
+**senza fondo, filetto e padding**, perché la classe `caption-bottom` che fa tutto il lavoro
+sta sul figlio, e un genitore non può iniettare una classe nel markup di un figlio dentro
+uno slot.
+
+`.atom/table/figcaption` era un COMPONENT singolo; è stato convertito in un component set
+con la property `placement`. I valori di stile vengono dal CSS del kit (`core.css`
+11815-11840) e sono **legati ai token che già esistevano** — `semantic/color/neutral/97` per
+il fondo `#f5f5f7`, `/80` per il filetto `#c6c6c9` — invece che cablati. L'istanza dentro
+`Figure/Table` `placement=bottom` è stata puntata sulla variante corrispondente, e il
+risultato verificato a schermo.
+
+Due cose sono emerse strada facendo e sono annotate nel template: `Figure/Table` usa slot
+con `allowPreferredValuesOnly: true`, quindi il set di componenti inseribili è vincolato; e
+il padding di `caption-bottom` dipende da `figure-table-bordered`, che Figma non modella pur
+essendo la forma più comune nel kit.
+
 ### Descrizioni (la correzione mediata di A1)
 
 Marcati come **documentali, non componibili** invece di essere eliminati, con la ragione
@@ -367,6 +441,16 @@ tecnica scritta nella descrizione che si legge nel pannello risorse:
 `.atoms/carousel-arrows`, `.atoms/carousel-b-item`, `.atoms/carousel-b`, `.atom/tab/line`,
 `progress-bar/divider`. `.atom/accordion/indicator` aveva già una descrizione scritta a
 mano, accurata: lasciata com'era.
+
+Con lo stesso criterio sono stati scritti nella descrizione i **contratti di integrazione**
+di A13 e A14 — le cose che Figma non può modellare come property e che quindi vanno dette a
+chi progetta, invece di restare in un documento che nessuno apre mentre disegna:
+
+| Componente | Contratto scritto nella descrizione |
+|---|---|
+| `.atom/top-menu-item`, `.atom/main-menu-item`, `.atom/user` | `aria-controls`, `data-menu-pnl` e gli `id` che reggono `aria-labelledby` sono per-istanza: senza, il bottone non apre nulla |
+| `header/VOL-dispositive-preventivi` | la barra carrello `#content-cart` non esiste come componente: il flusso di acquisto è modellato a metà |
+| `abstract/vol` | idem, più il buco di accessibilità del toggle `visible-md visible-lg` e il prezzo cablato |
 
 ### Verifiche
 
