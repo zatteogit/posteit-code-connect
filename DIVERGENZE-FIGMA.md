@@ -157,9 +157,28 @@ sono numeri liberi: le varianti coprono solo alcuni casi.
 
 - `text-field/text-field` non ha il **tipo di campo**: nel kit lo stesso componente copre
   `text`, `tel`, `number` e `password`, che cambiano la tastiera su mobile e la validazione.
-- `.atom/table/figcaption` non ha come dichiarare `caption-bottom`, la classe che fa tutto
-  il lavoro quando `Figure/Table` ha `placement=bottom`. Da dentro uno slot il genitore non
-  può riscrivere il markup del figlio: **oggi `placement=bottom` è visivamente rotto.**
+- ~~`.atom/table/figcaption` non ha come dichiarare `caption-bottom`~~ — **RISOLTO**, e questa
+  voce era già stantia quando l'ho riletta il 29 luglio 2026. L'atomo è un component set con
+  la variante `placement=top|bottom`, e la variante `bottom` porta fondo `#f5f5f7`
+  (`VariableID:2641:3589`), filetto `#c6c6c9` (`/3583`), padding `16 24 16 24` e peso
+  Regular. `placement=bottom` **non è più visivamente rotto**.
+
+  Restava però un residuo, corretto il 30 luglio: `line-height`. Il kit dà
+  `1.375rem` = **22px** (`core.css` 11841), Figma ne aveva 24 — ereditati da
+  `semantic/typography/body/line-height/medium`, condiviso con tutto il corpo del testo. La
+  scala non aveva un gradino da 22 (salta da 20 a 24), quindi sono stati aggiunti
+  `primitive/typography/line-height/2-5` = 22 e
+  `semantic/typography/body/line-height/compact`. La variante `bottom` scende da 84 a 80px,
+  la `top` resta a 24 e a 52px.
+
+  Due note tecniche per chi ci torna: `boundVariables.lineHeight` è un **array** come
+  `letterSpacing`, quindi `setBoundVariable` vi si **accoda** invece di sostituire — va usato
+  `setRangeBoundVariable(0, len, "lineHeight", v)`, che rimpiazza il segmento e collassa
+  l'array (verificato: una binding, non due). E i quattro testi dell'atomo **non portano
+  nessun text style** (`textStyleId` vuoto): legano `fontSize`, `fontFamily`, `fontWeight`,
+  `lineHeight` e `letterSpacing` **per nodo**, cioè scavalcano il carrier che dovrebbe
+  governarli. Non l'ho cambiato perché riguarda l'intero componente e non la sola resa, ma è
+  la stessa classe di difetto dei token su `ALL_SCOPES`.
 - `Figure/Table` non modella `figure-table-bordered`, che è la forma più comune nel kit
   (3 occorrenze su 5).
 - `.atom/text-input/input-field/prefix` non ha uno stato disabilitato, quindi in un campo
@@ -661,8 +680,16 @@ Emerse leggendo il kit, non riguardano Figma.
    componenti, non solo per il codice.
 3. Correggere refusi, spazi in coda, nomi automatici e numeri di versione (A8): costo
    nullo, e i nomi malformati rendono i componenti non trovabili.
-4. Aggiungere la property per `caption-bottom` a `.atom/table/figcaption` (A3.4):
-   è l'unico caso in cui un componente oggi **rende visibilmente sbagliato**.
+4. ~~Aggiungere la property per `caption-bottom` a `.atom/table/figcaption`~~ — **fatto**, e
+   già prima che questa lista fosse riletta; il residuo di `line-height` è chiuso il 30
+   luglio 2026. Vedi A3.4. **Restano aperte due property della stessa famiglia, entrambe di
+   resa**: `figure-table-bordered` su `Figure/Table` (nel kit è la forma più comune, 3 su 5,
+   e decide se il caption in basso ha padding `16 24` col filetto visibile oppure `16 0` col
+   filetto trasparente — `core.css` 11829) e `figcaption-light` (fondo bianco invece di
+   `#f5f5f7`, che nel kit vale su **3 dei 4** caption in basso). Oggi Figma rende sempre il
+   caso bordato e mai quello light, mentre il Code Connect emette
+   `<figure class="figure-table">` senza `figure-table-bordered`: **la resa e il markup
+   emesso si contraddicono fra loro.**
 5. Aggiungere la property per il lato dell'immagine a
    `.atom/pill-showcase/image/verticale` (A6): la variante `right` del genitore è oggi
    incompleta per la stessa ragione.

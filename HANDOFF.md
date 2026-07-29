@@ -199,6 +199,31 @@ Verificato: `importComponentByKeyAsync` sulla key nuova risponde
 `Component with key ... not found` finché il componente resta `UNPUBLISHED`. Pubblicata la
 libreria, il fix è una riga.
 
+⚠ **La libreria icone è stata pubblicata il 30 luglio ma il componente nuovo non era
+incluso.** Le sorelle leggono `getPublishStatusAsync() === "CURRENT"`,
+`dettaglio/066a-credit-card-m` legge ancora `UNPUBLISHED`. Nel dialogo di pubblicazione i
+componenti **nuovi** vanno spuntati a parte: serve un secondo giro con quello selezionato.
+Finché non lo è, `icon=card` mostra la cornetta.
+
+### La didascalia in basso delle tabelle
+
+Il punto 4 della lista di priorità di `DIVERGENZE-FIGMA.md` era **già stato fatto** in una
+sessione precedente — il documento era la parte stantia, non la libreria. L'atomo
+`.atom/table/figcaption` è un component set con `placement=top|bottom` e la variante `bottom`
+porta già fondo, filetto e padding legati a token.
+
+Il residuo, chiuso il 30 luglio, era l'**interlinea**: il kit dà `1.375rem` = 22px, Figma ne
+aveva 24 ereditati dal `line-height/medium` condiviso con tutto il corpo. La scala non aveva
+un gradino da 22, quindi sono nati `primitive/typography/line-height/2-5` e
+`semantic/typography/body/line-height/compact`.
+
+**Restano aperte due property della stessa famiglia, entrambe di resa** — e sono la cosa più
+urgente qui, perché oggi la resa e il markup emesso si contraddicono: `figure-table-bordered`
+su `Figure/Table` (3 occorrenze su 5 nel kit; decide padding `16 24` col filetto oppure
+`16 0` senza) e `figcaption-light` (fondo bianco, vale su **3 dei 4** caption in basso del
+kit). Figma rende sempre il caso bordato e mai il light, mentre il template emette
+`<figure class="figure-table">` senza `figure-table-bordered`.
+
 Chiusa anche la contabilità degli id dello sprite: dei 7 ancora senza template, 5 sono i
 social, bloccati da una **collisione** di numerazione (`503a`-`507a` sono facebook…linkedin
 nello sprite e `myposte/503a-conti`…`507a-posta-pacchi` in Figma — stessi numeri, altri
