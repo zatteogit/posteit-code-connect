@@ -458,12 +458,12 @@ modificarli non raggiunge nessun consumatore.
 |---|---|---|---|---|
 | Pagine, diretti | 42 | — | 2 ciascuno | **fatto** |
 | ghost main `card/detailed/default/{lg,md,sm,xs}` | 4 | 13 | 3 ciascuno | **fatto** |
-| Pagine, diretti con link **in linea** | 3 | — | 2 ciascuno | da decidere |
-| ghost main `headers/scheda-prodotto/base/{sm,xs}` | 2 | 2 | 4 ciascuno | da decidere |
+| Pagine, diretti con link **in linea** | 3 | — | 2 ciascuno | **fatto** (secondo giro) |
+| ghost main `headers/scheda-prodotto/base/{sm,xs}` | 2 | 2 | 4 ciascuno | **fatto** (secondo giro) |
 
-Residuo su Pagine dopo il lavoro: `list/container` da 60 a **5**,
-`.atom/list/item-container` da 137 a **14** — che è esattamente 3×2 + 2×4, cioè le sole voci
-dei cinque contenitori lasciati indietro. `List/Default` da 18 a **73**.
+Residuo su Pagine a lavoro finito: `list/container` **0**, `.atom/list/item-container` **0**,
+`List/Default` a **80**. Con Section e Display già a zero, lo scambio è **completo su tutto
+il file**; restano i due vecchi componenti da ritirare, che è la decisione parcheggiata.
 
 **Zero-shift dimostrato su tutti e 46**, confrontando larghezza, altezza, altezza di ogni
 singola voce **e il testo di ogni voce** contro il baseline: 42/42 e poi 17/17 (i 4 main più
@@ -507,31 +507,51 @@ avanti il flag va impostato esplicitamente a `false` in ogni chiamata, lettura o
    contenitori nei ghost main — richiedono ricette diverse, e il censimento che le distingue
    è il prefisso `I…;…` nell'id.
 
-#### Perché cinque sono rimasti indietro
+#### Il secondo giro: i cinque rimasti, chiusi
 
-Non per difficoltà tecnica: per la decisione di modellazione che questo documento aveva già
-aperto e che non è stata presa.
+La modellazione del link è stata decisa leggendo il kit, che qui è chiaro
+(`a { color: #0047bb; }`, underline da contesto — `.panel-cards .cards-content` — o da
+hover), quindi non era una decisione da girare al team:
 
-- **I 3 con link in linea** (`3068:30939`, `3070:41475`, `3070:49228`) hanno una voce il cui
-  testo contiene un `<a>` dentro la frase — `segDec: ["NONE","UNDERLINE","NONE"]` e `fills`
-  `mixed`. Il componente interno modella l'altra cosa: `link=yes` colora **tutta**
-  l'etichetta. Riprodurre il link in linea richiede `setRange*` sull'etichetta, e §6 avverte
-  che gli `styledTextSegments` sono condivisi attraverso una property TEXT — quindi va
-  provato con una probe reversibile prima di costruirci sopra.
-- **I 2 ghost main `headers/scheda-prodotto/base/*`** hanno quattro voci, e la quarta è
-  «Link a voce di accordion in altra pagina»: una **voce-intera-link**, il secondo dei due
-  casi del kit. Oggi Figma la rende come testo neutro; `link=yes` la renderebbe come la rende
-  il kit. Ma servono quattro voci contro le tre di default dello slot, e in un ghost main non
-  si può né rimuovere né — presumibilmente — aggiungere.
+- **Link in linea** (`3068:30939`, `3070:41475`, `3070:49228`): scambio come gli altri 42,
+  poi il range «Cerca Spedizioni» (17–33) rifatto sull'istanza con
+  `setRangeTextDecoration(17,33,"UNDERLINE")` e `setRangeFills` con un paint **legato al
+  token** `component/list/label/link` via `setBoundVariableForPaint` — che risolve
+  esattamente il `#0047bb` che prima era un letterale scritto a mano. Il timore di §6 sugli
+  `styledTextSegments` condivisi non si applica: quello vale fra **varianti del main** che
+  condividono una property TEXT, non fra istanze, e infatti il file aveva già override di
+  range per-istanza. Sanata anche l'incoerenza: il quarto contenitore con lo stesso testo
+  (`3070:61831`) non aveva il link, ora ce l'ha — tre-su-quattro non era un contratto.
+- **Voce-intera-link** nei due `headers/scheda-prodotto/base/*`: quarta voce come istanza
+  della variante `link=yes` — che rende da sola underline + `#0047bb` legato al token —
+  appesa allo slot, etichetta scritta per via diretta.
 
-**Il kit dà la misura, e va letto con attenzione:** `a { color: #0047bb; }` **senza
-sottolineatura a riposo**. L'underline arriva solo da `:hover`/`:focus` o dai contesti
-`.main-pills`, `.box-advice`, `.panel-cards .cards-content a:not(.btn)`. Quindi la
-sottolineatura vista in Figma non è automaticamente corretta: dipende dal blocco del kit in
-cui quella lista si trova. E c'è una spia che dice che non è un contratto: **lo stesso testo
-«Monitoraggio con Cerca Spedizioni…» è sottolineato in tre contenitori e non nel quarto**
-(`3070:61831`, che per questo è stato scambiato con gli altri 42). Un'incoerenza del file, non
-una regola.
+**Zero-shift verificato su tutti**: geometrie identiche al baseline (88/88/112/184 per i
+link in linea, 152/200 per gli header, riflessi compresi) e censimento finale su Pagine a
+**zero** per entrambi i vecchi componenti.
+
+#### La trappola più costosa del giro: l'append che evapora
+
+Nei due header il primo tentativo è stato: istanza `link=yes` preparata da staccata,
+`appendChild` nello slot **del contenitore dentro il ghost main**. Ha riportato successo,
+la struttura risultava a 4 voci per più chiamate di seguito, **perfino nei riflessi** — e
+poi il figlio appeso **è sparito**, senza errore, lasciando lo slot a 3. Nel frattempo il
+nodo «presente» aveva id irrisolvibili (`get_characters: Node not found` su un id appena
+letto dall'albero). È la forma peggiore della classe «riesce e mente»: sopravvive anche a
+una verifica in chiamata separata, e la prende solo una **verifica ripetuta a distanza**.
+
+Altre due cose viste nello stesso giro:
+
+- `setProperties` su un'istanza **staccata** funziona, ma l'override **non sopravvive
+  all'ingresso in uno slot ereditato**: la voce entra e torna «Voce elenco». (In uno slot
+  già materializzato — i 42 — sopravvive.)
+- **La cura è togliere il ghost**: `page.appendChild(main)` ri-àncora un main con
+  `parent: null` alla tela, e da lì append, etichetta diretta e sizing si comportano come
+  nei casi normali, con persistenza ricontrollata a distanza di chiamate. I due main stanno
+  ora su Pagine in una sezione nominata
+  «.headers/scheda-prodotto — main ripristinati dalla tela (erano ghost)». I quattro
+  `card/detailed/default/*` restano ghost — lì non serviva struttura, solo testi diretti —
+  e riportarli sulla tela è in backlog.
 
 ## Ordine proposto
 

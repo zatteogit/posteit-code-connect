@@ -33,24 +33,24 @@ Se una delle quattro non regge, il capitolo non è chiuso.
   non bloccano il capitolo: si chiude il chiudibile e si dichiara il resto.
 - Il metodo operativo resta quello della skill `figma-code-sync`: censire → cambiare →
   ricensire → schermo.
+- **Dal capitolo 2 si lavora per agenti dove possibile**, con modello ed effort
+  commisurati al compito: censimenti e letture fan-out ad agenti economici, scritture
+  Figma e verifiche al livello alto. Le scritture sullo stesso file restano
+  **sequenziali** — due sessioni che scrivono le stesse cose si sovrascrivono (visto
+  succedere, ROADMAP «Nota operativa»).
 
 ---
 
 ## Capitoli
 
-### 1. Liste — chiudere ⬅ prossimo
+### 1. Liste — ✅ chiuso (2026-07-30)
 
-Restano 5 contenitori su 51 (vedi `INTERNALIZZAZIONE.md`, «Fatto: Pagine, 46 su 51»):
+51 nodi su 51, zero-shift verificato per numero e per schermo; censimento finale a zero
+su tutto il file. Link in linea → range col token `component/list/label/link`; voce
+intera → `link=yes`; i 2 ghost main `headers/scheda-prodotto/*` riportati sulla tela.
+Resta fuori dal capitolo solo il ritiro dei due vecchi componenti (Parcheggio n. 1).
 
-- 3 con **link in linea** nel testo (`3068:30939`, `3070:41475`, `3070:49228`);
-- 2 ghost main `headers/scheda-prodotto/base/{sm,xs}` con una **voce-intera-link**.
-
-Il kit è chiaro (`a { color: #0047bb }`, underline solo da contesto o hover), quindi la
-modellazione si decide qui, non al team: voce-intera-link → `link=yes`; link in linea →
-override di range sull'istanza col token `component/list/label/link`, documentato come
-limite del componente. Chiudere anche l'incoerenza dei tre-sottolineati-su-quattro.
-
-### 2. `button/href` — costruire coi modi
+### 2. `button/href` — costruire coi modi ⬅ prossimo
 
 102 varianti nell'esterno, con `Color: On Light | On Dark` modellato come variante.
 Costruito ora, con la collection `Theme` già adottata, nasce con metà delle varianti.
@@ -103,11 +103,12 @@ Non bloccano nessun capitolo; vanno decise fuori, e ognuna ha già la sua scheda
 
 Annotazioni raccolte lavorando, da fare a capitolo chiuso o mai:
 
-- Skill `figma-code-sync`: già aggiornata con le 4 trappole del capitolo liste; la
-  copia a livello utente non sa delle modifiche fatte qui (sincronizzare).
-- I 6 ghost main scoperti (4 `card/detailed/default/*`, 2 `headers/…`) non stanno su
-  nessuna page: decidere se riportarli sulla tela o ritirarli — collegato al
-  Parcheggio n. 1.
+- Skill `figma-code-sync`: aggiornata con le 5 trappole del capitolo liste (compresa
+  l'append che evapora nei ghost main); la copia a livello utente non sa delle
+  modifiche fatte qui (sincronizzare).
+- I 4 ghost main `card/detailed/default/*` restano ghost (i 2 `headers/…` sono stati
+  riportati sulla tela nel capitolo 1): decidere se riportare anche loro o ritirarli —
+  collegato al Parcheggio n. 1.
 - `060a-pin-drop-m` e `500a-cap-c`: nello sprite senza template, e non è una lacuna
   (nessuna pagina li rende).
 - Code Connect: 275 template pronti, mai pubblicati con `send_code_connect_mappings`

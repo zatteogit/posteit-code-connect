@@ -87,44 +87,38 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Icona `066a-credit-card-m` | creata dall'SVG del kit, pubblicata, agganciata |
 | Didascalia tabelle | 5 varianti, `bordered` + `surface`, a filo con la tabella |
 | Token `*/list/*` | scopati per tipo, via da `ALL_SCOPES` |
-| Scambio delle liste su **Pagine** | 46 contenitori su 51, zero-shift verificato su tutti |
+| Scambio delle liste su **Pagine** | **51 su 51, capitolo chiuso**: zero residui su tutto il file |
 | 4 ghost main `card/detailed/default/*` | scambiati alla sorgente, 13 riflessi sistemati con loro |
+| Link nelle liste | in linea: range col token `component/list/label/link`; voce intera: `link=yes` |
+| 2 ghost main `headers/scheda-prodotto/*` | **riportati sulla tela**, in sezione nominata su Pagine |
 
 ---
 
 ## 4. Da dove ripartire, in ordine
 
-### 4.1 — Pagine: fatto 46 su 51. Restano 5, e non per motivi tecnici
+### 4.1 — Pagine: **chiuso**. Lo scambio delle liste è completo su tutto il file
 
 I «60 contenitori» erano un conteggio di **istanze**, non di nodi da lavorare: 15 dei 60
-sono riflessi di appena **6 nodi sorgente** che vivono dentro altrettanti **ghost main**
-(`parent: null`, `UNPUBLISHED`, su nessuna page). Nodi distinti da lavorare: **51**.
-Fatti **46**, con zero-shift verificato su larghezza, altezza, altezza di ogni voce e
-**testo di ogni voce**. Su Pagine `list/container` è passato da 60 a **5** e
-`.atom/list/item-container` da 137 a **14**.
+erano riflessi di appena **6 nodi sorgente** dentro altrettanti **ghost main**
+(`parent: null`, `UNPUBLISHED`, su nessuna page). Nodi distinti: **51, tutti fatti**,
+zero-shift verificato su larghezza, altezza, altezza di ogni voce e **testo di ogni
+voce**. Censimento finale su Pagine: `list/container` **0**, `.atom/list/item-container`
+**0**, `List/Default` **80**. Con Section e Display già a zero, restano solo i **due
+vecchi componenti da ritirare** (decisione del team, §4.2).
 
-Che quei sei main non stiano su nessuna page **spiega anche perché le sessioni
-precedenti dichiaravano «zero residui» su Section e Display**: un censimento per page
-non può vedere un ghost main. Vale come correzione al metodo, non solo a un numero.
+Che quei sei main non stessero su nessuna page **spiega perché le sessioni precedenti
+dichiaravano «zero residui»**: un censimento per page non può vedere un ghost main.
 
-I cinque rimasti aspettano **una decisione di modellazione**, quella che
-`INTERNALIZZAZIONE.md` aveva già aperto sotto «Un secondo prerequisito»:
+La modellazione del link è stata decisa **leggendo il kit** (`a { color: #0047bb }`,
+underline da contesto o hover — quindi non era una decisione da team): link in linea come
+override di range sull'istanza col token `component/list/label/link`; voce-intera-link
+come variante `link=yes`. I due `headers/scheda-prodotto/base/{sm,xs}` sono stati
+**riportati sulla tela** (`page.appendChild(main)`) perché nello slot dentro un ghost
+main l'append **evapora in silenzio** — vedi trappola 11. Stanno su Pagine in una
+sezione nominata; i quattro `card/detailed/default/*` restano ghost (in backlog).
 
-- **3 contenitori con link *in linea* nel testo** (`3068:30939`, `3070:41475`,
-  `3070:49228`) — un `<a>` dentro la frase. Il componente interno modella l'altra cosa:
-  `link=yes` colora tutta l'etichetta.
-- **2 ghost main `headers/scheda-prodotto/base/{sm,xs}`** con quattro voci, la quarta
-  una **voce-intera-link**. Servono 4 voci contro le 3 di default dello slot, e in un
-  ghost main non si può rimuovere un figlio dello slot.
-
-**Il kit va letto prima di decidere:** `a { color: #0047bb; }` **senza sottolineatura a
-riposo** — l'underline viene solo da `:hover`/`:focus` o dai contesti `.main-pills`,
-`.box-advice`, `.panel-cards .cards-content`. E la sottolineatura in Figma non è coerente
-con se stessa: lo stesso testo è sottolineato in tre contenitori e non nel quarto.
-
-Resoconto completo, con le quattro trappole incontrate, in `INTERNALIZZAZIONE.md`,
-sezione «Fatto: Pagine, 46 contenitori su 51». Non improvvisare il resto: le ricette per
-un contenitore su page e per uno dentro un ghost main sono **diverse**.
+Resoconto completo in `INTERNALIZZAZIONE.md`, sezioni «Fatto: Pagine, 46 su 51» e «Il
+secondo giro».
 
 ### 4.2 — Quale dei due componenti lista ritirare
 
@@ -220,7 +214,7 @@ Tutte incontrate sul campo, tutte verificate. Il catalogo completo è in
 **«fallisce rumorosamente»** — distinzione che conta, perché le mitigazioni sono
 opposte.
 
-Le dieci che mordono più spesso — le ultime quattro raccolte sullo scambio delle liste
+Le undici che mordono più spesso — le ultime cinque raccolte sullo scambio delle liste
 di Pagine:
 
 1. **`clone()` perde i `componentPropertyReferences`.** Il layer clonato smette di
@@ -254,6 +248,14 @@ di Pagine:
    il censimento passa senza aver guardato niente.
 10. **Un guard sul *nome* dell'istanza non regge:** 9 contenitori su 14 si chiamavano
     «Items number 2» invece di `list/container`. Il criterio è l'identità del main.
+11. **L'`appendChild` in uno slot dentro un ghost main *evapora*.** Riporta successo,
+    il figlio si legge presente per più chiamate — riflessi compresi — e poi sparisce
+    senza errore. Una verifica in chiamata separata **non basta**: serve il ricontrollo
+    a distanza. La spia precoce sono id irrisolvibili sui nodi «presenti». La cura è
+    togliere il ghost: `page.appendChild(main)` ri-àncora il main alla tela e da lì
+    tutto si comporta normalmente. (E un override impostato su un'istanza staccata non
+    sopravvive all'ingresso in uno slot ereditato: etichettare **dopo** l'append, con
+    scrittura diretta di `characters`.)
 
 E due cose che non sono trappole ma limiti da conoscere:
 
