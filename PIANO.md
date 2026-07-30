@@ -569,6 +569,10 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato**: il kit ha un terzo passo per l'h1 in pop che in Figma non esiste | S | media | vedi `TIPOGRAFIA.md` §6 |
+| **17 nodi `Label` legano la tipografia per nodo** invece di indossare un text style | S | media | scavalcata del portatore; 6 su Section, 4 Input, 7 Feedback |
+| `component/abstract` è 4/4 costante in Figma ma il kit lo ridichiara **25 volte** dentro media query (`#content-abstract-hero h2`), e `panel-card` 2/2 contro **111** | M | alta | **bug latente**, non costante vero: i valori per modo non sono mai stati compilati. Ciclo Containment/Section |
+| Le famiglie senza alcuna regola responsive nel kit (`tag`, `modal`, `divider`, `accordion`, `pricing`, `data`) potrebbero uscire da `Breakpoint` | M | bassa | costanti veri: uscendo, spariscono le tendine dei modi che non fanno niente |
 | **Descrizioni**: scritte **202**, restano **707** | M | media | fatte: `Theme` 8 scritte a mano (ognuna porta una decisione), `spacing` 23, `radius` 4, `stroke` 3, `elevation` 12, `tech/*` 36, `.Primitives` 116 con la stessa guardia («esiste per essere referenziata, non consumata»). Restano: `Semantic` colori **100** — sono ruoli e meritano testo scritto a mano, non un template; `Breakpoint` `component/*` **183** → nei cicli di categoria, dove si legge il kit per quella famiglia; `.Personas` **399** → contenuto di prototipazione, valore basso; `Typography Variant` **24** |
 | ~~Foundations: 34 nodi TEXT senza text style~~ | — | — | **risolto di conseguenza**: quei nodi stavano nei board sostituiti. Verificato dopo il redesign: **893 nodi di testo, 0 senza style** |
 | `elevation/responsive` è un **campione vuoto**: l'ombra vale 0 nel modo `xs`, quindi in tavola non si vede niente | S | media | servono quattro campioni (uno per breakpoint) o uno con modo esplicito ed etichetta. La nota ora lo dichiara, ma la tavola resta muta |
