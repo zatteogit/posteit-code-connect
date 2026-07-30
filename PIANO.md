@@ -684,14 +684,16 @@ raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
   valore hanno ruolo *hover*, legarli a disabled mentirebbe nel nome) e legato.
   Spento+disabled resta com'è di proposito: il blocco kit è commentato.
   Differenza minore registrata: pomello acceso 18px contro i 20 del kit.
-- **Lo slider nel kit esiste** (`.form-range`, `core.css:6357-6454` — la nota
-  della tranche precedente era sbagliata) e il confronto dà una divergenza
-  strutturale: Figma ha **barra di progresso blu ed etichetta valore che il
-  kit non rende** (range nativo: track uniforme `#adb5bd` ~3px, thumb 24
-  `#0047bb`, disabled tutto `#adb5bd`), track `#c6c6c9` e thumb disabled
-  `#909194` sbagliati. **Piano di ristrutturazione** (prossima tranche):
-  rimuovere la barra attiva per variante, track → `#adb5bd` uniforme, thumb
-  disabled → `#adb5bd`, decidere l'etichetta valore leggendo il markup.
+- **Slider: due verdetti sbagliati in una tranche, poi i fatti.** Il kit HA lo
+  slider (`.form-range`, `core.css:6357-6513`) e HA sia la **barra attiva blu**
+  (`.form-range-track` `#0047bb` h6.4, `:6483-6489`, dimensionata dal JS
+  `utilita.js:974-979`) sia la **bolla del valore**
+  (`.form-range-rangeBubble` `#0047bb` 600, `:6471-6481`): il modello Figma
+  era giusto in impianto. I difetti veri erano solo i grigi e le altezze:
+  rail `#c6c6c9`→`#adb5bd` (`:6411`) e thumb disabled `#909194`→`#adb5bd`
+  (`:6498`) via nuovo `Component:form-range/muted` (valore Bootstrap fuori
+  rampa neutral), altezze barre 2→3.2 e 4→6.4. Verificato a schermo.
+  Lezione ripetuta tre volte oggi: **prima il markup e il JS, poi il verdetto.**
 - **Descrizioni complete**: +8 atom (23 totali sulla page), con le note di
   rinomina (`status`/`state`, «enabled error») e i difetti in programma.
 
