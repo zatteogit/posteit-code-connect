@@ -194,15 +194,17 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 - **`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`**: non è
   chiaro se abbiano un equivalente interno o vadano costruiti.
 
-### 4.7 — Debito noto, non urgente
+### 4.7 — Debito noto ~~, non urgente~~ — **risolto (capitolo 4 del PIANO)**
 
-- **La tipografia della didascalia tabelle scavalca il carrier.** I testi di
-  `.atom/table/figcaption` non portano **nessun text style**: legano `fontSize`,
-  `fontFamily`, `fontWeight`, `lineHeight` e `letterSpacing` **per nodo**. Stessa
-  classe di difetto dei token su `ALL_SCOPES`. Riguarda la struttura, non la resa.
-- **Contenitori che dipingono.** Oltre al guscio già sistemato, restano frame e slot
-  con `fills` bianchi dentro `Figure/Table`. Innocui su fondo bianco, ma è la stessa
-  specie di difetto.
+- ~~La tipografia della didascalia tabelle scavalca il carrier~~ **Fatto.** Le
+  legature per-nodo puntavano a token semantici vivi: creati tre text style che
+  legano **gli stessi token** (`component/table/caption`, `caption-body`,
+  `figcaption-bottom`) e vestiti sui 12 nodi sorgente; le istanze ereditano, la
+  modalità breakpoint è preservata per costruzione. Verificato: geometrie identiche,
+  12/12 con style.
+- ~~Contenitori che dipingono~~ **Fatto.** Ripuliti 11 fill bianchi non legati dai
+  gusci di `Figure/Table` e `Table/Default` (il kit li dichiara trasparenti),
+  compresi i due di `striped` e `hover` fuori dal censimento originale.
 - **`060a-pin-drop-m` e `500a-cap-c`** sono nello sprite senza template — e **non sono
   una lacuna**: nessuna pagina li rende, compaiono solo in `sprite-viewer.html`.
 

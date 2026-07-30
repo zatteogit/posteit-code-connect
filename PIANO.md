@@ -84,15 +84,22 @@ invariate; i remoti restanti stanno tutti dentro istanze brand/icone, dove la re
 li vuole. Render verificato contro la tabella del kit (fedbar `#f2f8ff` r.8206,
 navbar `#eedc00` r.8417).
 
-### 4. Debito strutturale visibile agli utenti ⬅ prossimo
+### 4. Debito strutturale visibile agli utenti — ✅ chiuso (2026-07-30)
 
-- La tipografia di `.atom/table/figcaption` scavalca il carrier (nessun text style,
-  cinque proprietà per nodo).
-- I contenitori che dipingono dentro `Figure/Table` (fill bianchi su frame e slot).
+Il censimento ha raffinato la diagnosi: le legature per-nodo non erano ad-hoc,
+puntavano a **token semantici di tipografia vivi** (Breakpoint,
+`semantic/typography/body/*`). Mancava solo il portatore. Creati **tre text style
+che legano gli stessi token** — `component/table/caption` (600, 16/24),
+`component/table/caption-body` (400, 16/24), `component/table/figcaption-bottom`
+(400, 16/22 = kit r.11838) — e vestiti sui 12 nodi sorgente (5 varianti figcaption
++ `.atom/table/caption`); le istanze in `Figure/Table` e `Table/Default` ereditano.
+Modalità per breakpoint preservata per costruzione (stessi token, portatore nuovo).
+Ripuliti **11 fill bianchi non legati** dai gusci (`Caption`, `Rows`, `Table`,
+`Figcaption` — il kit li dichiara trasparenti), scovando anche i due di striped e
+hover che il primo censimento non aveva elencato. Verifica: geometrie identiche su
+4 set, 12/12 con style, zero gusci residui, screenshot conforme.
 
-Non cambia la resa su fondo bianco, ma viola il punto 3 della definizione di fatto.
-
-### 5. Pagine → frame
+### 5. Pagine → frame ⬅ prossimo
 
 La decisione è già presa (PR #1): i 30 elementi della page Pagine sono composizioni e
 vanno resi frame. Capitolo grande, da fare per famiglie con la stessa disciplina
