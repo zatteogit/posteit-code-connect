@@ -141,8 +141,20 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
     modo Breakpoint. Conforme ai numeri del vendor CSS (bootstrap.css
     1584-1628).
 
-Estensioni 📐 (su set esistenti, senza rompere le istanze): tab verticali,
-hero carousel-double, breadcrumb trim, select-cyan.
+Estensioni 📐 (su set esistenti, senza rompere le istanze): hero
+carousel-double.
+- ~~tab verticali~~ ✅ **fatto (30/07)**: `.atom/tab/vertical-item`
+  (default/hover/active — pill radius 8, bullet «•» attivo, superfici
+  color/display/surface/light) + contenitore `tab/vertical` nella sezione
+  Tabs di Navigation. Nuovo stile **`body/medium/semibold`** (16/24/600,
+  il vero peso kit: body/medium/strong è Bold; component/object-related/
+  heading è identico → candidato consolidamento).
+- ~~breadcrumb trim~~ → ⏸️ **parcheggio**: `.breadcrumb-trim-a/-b`
+  (core.css 8934-8977) senza alcun uso in markup/JS del kit.
+- select-cyan → 🖥️ **lista renderer**: usato solo come faccia mobile di
+  infotabs (#EEF0FF, radius 4, select form-control dentro): l'interazione
+  wrapper+select richiede la ground truth visiva con Chromium prima di
+  modellare.
 - ~~hero-subtitle contestuale~~ ✅ **fatto (30/07)**: token
   `Responsive:component/abstract/hero-subtitle/{font-size 16·16·20·20,
   line-height 24·24·28·28}` + stile `component/abstract/hero-subtitle`
