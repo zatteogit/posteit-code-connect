@@ -95,15 +95,19 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    (glifo 24, testo a 30) su item e contenitore. Quirk documentati in
    descrizione: `.list-file-pdf a:hover` senza underline, pdf/doc stessa
    icona, tailback e arrow+bordered non modellati.
-2. ~~**Media object**~~ e 3. ~~**Media wizard**~~ ✅ **fatti (30/07)** — nuovo
-   set `Media/Default` su Containment (sezione «Media», riga alfabetica
-   ricomposta): family=object (icona 91×83 + h2 + paragrafo, gap 16/8),
-   family=wizard (corpo + bottone btn-xs primary «Accedi» + immagine in wrap
-   215), family=wizard-small (wrap 130, senza bottone — wizard-05). Testi
-   con stili heading/medium e body/medium/regular, fill su color/neutral/10,
-   proprietà TEXT title/body sul set, descrizione con mappa kit. Registrato:
-   heading/medium ha letter-spacing 0 mentre il kit h2 usa +0.16 (backlog
+2. ~~**Media object**~~ ✅ **fatto (30/07)** — set `Media/Default` su
+   Containment (sezione «Media», riga alfabetica ricomposta): family=object
+   (icona 91×83 + h2 + paragrafo, gap 16/8), stili heading/medium e
+   body/medium/regular, fill color/neutral/10, props TEXT title/body.
+   Registrato: heading/medium ha ls 0, il kit h2 usa +0.16 (backlog
    tipografia).
+3. ~~**Media wizard**~~ ✅ **già coperto** (scoperto nel censimento inverso):
+   esiste il set responsive `media-wizard` su Section (bg default/accent ×
+   breakpoint xs-lg, has-button, larghezze container reali) — le mie
+   varianti family=wizard/wizard-small create in giornata erano un
+   **duplicato a zero istanze: eliminate** (prima applicazione della regola
+   inversa). Da verificare in quel set la resa di wizard-05
+   (media-wrap-small 130).
 4. ~~**Embed video 16:9**~~ ✅ **fatto (30/07)** — `Embed/Video` su Containment
    (sezione «Embed»): 640×360 nero con play segnaposto; in descrizione la
    regola fluida del kit (padding-bottom 56.25%) e la copertura di
