@@ -675,10 +675,29 @@ raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
   legato sulle 3 varianti default. Riverifica: 4/4 valori = kit.
 - **Descrizioni**: 15 set principali con classe kit e `file:riga`.
 
-**Resta del ciclo:** confronto fine di toggle/switch e slider (il kit non ha
-regole slider in core.css: da capire il riferimento); variante mobile
-`select-cyan` non modellata (valutare se serve); descrizioni degli atom
-restanti; passo 5 con retrospettiva.
+**Terza tranche (30/07, notte fonda):**
+
+- **Toggle switch conforme al kit** (track 36×16 `#e2e2e6`→`#dae2ff`, pomello
+  bianco col meno / blu col check) con **un fix**: acceso+disabled era identico
+  ad acceso, il kit dice pomello `#4270e4` (`core.css:6052-6055`) → creato
+  `Component:toggle/knob-on-disabled` (letterale: i soli semantici a quel
+  valore hanno ruolo *hover*, legarli a disabled mentirebbe nel nome) e legato.
+  Spento+disabled resta com'è di proposito: il blocco kit è commentato.
+  Differenza minore registrata: pomello acceso 18px contro i 20 del kit.
+- **Lo slider nel kit esiste** (`.form-range`, `core.css:6357-6454` — la nota
+  della tranche precedente era sbagliata) e il confronto dà una divergenza
+  strutturale: Figma ha **barra di progresso blu ed etichetta valore che il
+  kit non rende** (range nativo: track uniforme `#adb5bd` ~3px, thumb 24
+  `#0047bb`, disabled tutto `#adb5bd`), track `#c6c6c9` e thumb disabled
+  `#909194` sbagliati. **Piano di ristrutturazione** (prossima tranche):
+  rimuovere la barra attiva per variante, track → `#adb5bd` uniforme, thumb
+  disabled → `#adb5bd`, decidere l'etichetta valore leggendo il markup.
+- **Descrizioni complete**: +8 atom (23 totali sulla page), con le note di
+  rinomina (`status`/`state`, «enabled error») e i difetti in programma.
+
+**Resta del ciclo:** ristrutturazione slider (piano sopra); variante mobile
+`select-cyan` (valutare modellazione con token Responsive opt-in); pomello
+toggle 18→20; passo 5 con retrospettiva.
 
 **In backlog (nuove):** incoerenze di naming fra set (`state` vs `status`,
 `active` vs `focused`, il valore con spazio `"enabled error"`) — rinomina da
