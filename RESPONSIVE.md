@@ -1,4 +1,4 @@
-# Cosa cambia ai breakpoint, e cosa no
+# Cosa cambia ai breakpoint e con la variante pop, e cosa no
 
 Questo documento tiene il confronto, famiglia per famiglia, fra **ciò che varia
 nel modello Figma** e **ciò che varia davvero nel kit**. Serve a tre cose:
@@ -180,6 +180,94 @@ Sono i primi ~50px di ciascun breakpoint. Una collection a quattro modi non può
 rappresentarli: `sm` è un valore solo, non un intervallo con un'eccezione in
 testa. Non è un difetto di Figma né del kit — è un limite del modello, e va
 saputo prima di promettere che la libreria descrive il responsive per intero.
+
+---
+
+## 4-ter. Il secondo asse: la variante pop
+
+Rilevata sul kit il **30/07/2026**. Sta tutta in un file solo,
+`assets-da/core/css/dls/_pop_theme.scss` — 31 occorrenze di `.display-pop`, 14
+blocchi di regole, e **nessun'altra occorrenza in tutto il kit** (nessun JS la
+tocca, nessun altro CSS la nomina). Nel markup compare **134 volte su 48 pagine**,
+quindi non è marginale: la usano home, tutte le `scheda-*`, brand, gamma, i form,
+cerca, assistenza, myposte.
+
+### Dove morde
+
+**Tutti e 14 i blocchi stanno dentro `@media (min-width: 1200px)`.** I blocchi per
+xs, sm e md nel file esistono ma sono **vuoti**. Quindi pop non ha alcun effetto
+sotto i 1200px — è la conferma misurata di [TIPOGRAFIA.md](TIPOGRAFIA.md) §2, ed è
+il motivo per cui in Figma solo il modo `lg` di `Responsive` aliasa
+`Typography Variant`.
+
+### La tabella default → pop
+
+Tutti i valori a ≥1200px, radice 16px.
+
+| Elemento | Proprietà | Senza pop | Con pop |
+|---|---|---|---|
+| `h1` · `.h1` · `.title-extralarge` | font-size | 2.25rem · **36px** | 3rem · **48px** |
+| ″ | line-height | 2.75rem · 44px | 3.5rem · 56px |
+| ″ | letter-spacing | 0.24px | 0.32px |
+| `h2` · `.title-medium` dentro card e pills | font-size | 1.5rem · **24px** | 1.75rem · **28px** |
+| ″ | line-height | 2.25rem · 36px | 2.625rem · 42px |
+| ″ | letter-spacing | 0.16px | 0.19px |
+| `.fs-large` | font-size | 1.25rem · **20px** | 1.5rem · **24px** |
+| ″ | line-height | 1.75rem · 28px | 2.25rem · 36px |
+| `.abstract-subtitle` | font-size | 1.25rem · **20px** | 1.5rem · **24px** |
+| ″ | line-height | 1.75rem · **28px** | 2.25rem · 36px |
+| `.abstract-advantage .list-check` | font-size | *nessuna base* → eredita **16px** | 1.125rem · **18px** |
+| ″ | line-height | 1.5rem · 24px | 1.625rem · 26px |
+| `.list-check li` (dentro pills e card detailed) | font-size | *nessuna base* → **16px** | 1.125rem · **18px** |
+| ″ | line-height | 1.5rem · 24px | 1.625rem · 26px |
+| `.box-editable-area p`, `.cards-content p` | font-size | *nessuna base* → **16px** | 1.125rem · **18px** |
+| ″ | line-height | *nessuna base* | 1.625rem · 26px |
+| `#homepage … .line-clamp:after` | **height** | 1rem · 16px | 1.125rem · 18px |
+| `#homepage … .line-clamp-1…5` | **max-height** | 24 · 48 · 72 · 96 · 120px | 27 · 54 · 81 · 108 · 135px |
+
+### Tre cose che smentiscono quello che davo per buono
+
+**1. Pop non è un asse solo tipografico.** Sei blocchi su 14 cambiano `height` e
+`max-height` — il sistema `.line-clamp` che tronca il testo delle card. Sono
+derivati dall'aumento del font, ma restano proprietà di layout, e in Figma non
+sono modellati. (Solo su `#homepage`: sulle altre 47 pagine quelle regole non
+agganciano nulla.)
+
+**2. Metà delle regole pop non ha un valore di base.** `.list-check`,
+`.box-editable-area p`, `.cards-content p` non hanno **nessuna** dichiarazione di
+`font-size` fuori da pop: girano sulla tipografia ereditata dal body (16px). Pop
+quindi non «ingrandisce un valore esistente» — in quei casi **è l'unico posto in
+cui quel valore viene scritto**. Modellarlo come `default → pop` è comodo ma dice
+una cosa che nel codice non c'è: il default è un'eredità, non una scelta.
+
+**3. Tre regole nel file di pop NON sono governate da `.display-pop`.** Stanno
+nello stesso `@media (min-width:1200px)` ma il selettore non contiene la classe,
+quindi **valgono per ogni pagina a ≥1200px**, pop o non pop:
+
+```scss
+_pop_theme.scss:18-22   .content-heading { font-size:1.75rem; line-height:2.625rem; letter-spacing:0.19px; }
+_pop_theme.scss:99-103  #content-abstract-hero h2.h1 { font-size:3rem; line-height:3.5rem; letter-spacing:0.32px; }
+_pop_theme.scss:104-106 .slick-prev, .slick-next { top:-53px; }
+```
+
+Questa è la più importante, perché **Figma le modella sull'asse sbagliato**:
+`Typography Variant:component/content-heading/*` dice 24 → 28 *in pop*, mentre il
+kit dà 28 a `lg` **a tutti**. È una variazione di **breakpoint**, non di variante.
+Vanno spostate su `Responsive`, modo `lg`. Stanno nel file di pop solo perché ci
+sono finite.
+
+### I disaccordi trovati incrociando con Figma
+
+| Token Figma | Figma dice | Il kit dice | |
+|---|---|---|---|
+| `component/content-heading/*` (in `Typography Variant`) | 24 → 28 in **pop** | 28 a **lg per tutti** | ⛔ asse sbagliato |
+| `component/abstract/advantage/font-size` | 18 → 18 (nessuna variazione) | 16 base → 18 pop | ⛔ il default è sbagliato |
+| `component/abstract/subtitle/line-height` | 30 → 36 | **28** → 36 | ⛔ default sbagliato |
+| `component/panel-card/heading/font-size` | 20 → 28 | la regola pop sugli `h2` delle card parte da **24** | ⚠ default da verificare |
+| `component/pricing/*` | 20 → 28, 30 → 42 | **nessuna regola pop sui `.price-*`** | ⚠ probabilmente inventato |
+| `list-item/line-height` | non modellato | 24 → 26 in pop | ⚠ manca |
+| `.line-clamp` height/max-height | non modellato | 5 valori che cambiano | ⚠ manca |
+| `variant/heading/*` (aliasano primitive) | da risolvere | h1 36 → 48, h2 24 → 28 | ⏸ verificare i valori risolti |
 
 ---
 

@@ -6,6 +6,17 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
 risparmiata, non un adempimento.
 
+> ## ⚠ Se riprendi ora, leggi prima questo
+>
+> Il **Ciclo 0** è arrivato al punto in cui l'architettura delle collection è
+> stata messa in discussione dal team, e la discussione è **aperta**: c'è una
+> decisione da prendere prima di scrivere altro. Sta in [§0](#0-la-decisione-aperta-larchitettura-delle-collection)
+> qui sotto, e il ragionamento completo con i numeri sta in
+> **[RESPONSIVE.md](RESPONSIVE.md) §4-bis**.
+>
+> Non spostare altri token fra collection finché quella decisione non è presa:
+> il lavoro andrebbe parzialmente disfatto.
+
 **Dal 30 luglio il lavoro è governato da `PIANO.md`**, riscritto in giornata: non
 più capitoli ma **cicli**. Prima le fondamenta portate a perfette (**Ciclo 0**,
 aperto), poi una categoria alla volta (Action per prima) sempre con lo stesso
@@ -15,6 +26,78 @@ retrospettiva della skill. Leggi prima quello; questo file resta il come e lo
 stato. Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo
 sullo stesso file. Attenzione: la conversione **Pagine → frame è interrotta a
 metà**, stato congelato in `PIANO.md`.
+
+---
+
+## 0. La decisione aperta: l'architettura delle collection
+
+**Stato al 30/07/2026, fine giornata.** Le fondamenta sono quasi a posto, ma il
+modo in cui i token di componente raggiungono i valori è in discussione, ed è la
+cosa da chiudere per prima.
+
+### Com'è oggi
+
+Otto collection: `.Primitives` (132) · `Semantic` (184) · `Responsive` (153, modi
+xs/sm/md/lg) · `Component` (28, un modo) · `Typography Variant` (24, modi
+default/pop) · `Theme` (8, light/dark) · `.Personas` (399) · `.Content` (1) ·
+`.Documentation` (17).
+
+`Component` è nata il 30/07 per togliere da `Responsive` i token costanti, che
+facevano comparire la tendina dei modi dove non c'era niente da scegliere (sul
+**77%** dei nodi di Containment). Ci sono finite sei famiglie interamente
+costanti: `tag`, `modal`, `list`, `panel-card`, `content-heading`, `area-heading`.
+
+### L'obiezione, che è fondata
+
+**21 dei 28 token in `Component` sono passaggi puri 1:1** verso un semantico —
+`tag/padding-x → spacing/padding/compact-inline`,
+`list/label/link → color/interaction/default/label/enabled`. Non aggiungono
+informazione, aggiungono un salto. Sono la stessa cosa che il 30/07 mattina è
+stata **cancellata** nell'elevazione (sei passaggi costanti verso `Semantic`), e
+ricreata il pomeriggio senza accorgersene.
+
+### Le due forme in campo
+
+**A — quella proposta dal team (più semplice).** I componenti consumano
+`Semantic` direttamente. Un semantico che varia al breakpoint **punta** a
+`Responsive`; uno che varia in pop punta a `Typography Variant`. `Component` si
+scioglie, o si riduce a ciò che nomina una decisione che il semantico non può
+nominare.
+
+```
+.Primitives → Semantic → nodi e componenti
+                 ├─→ Responsive           (varia al breakpoint)
+                 └─→ Typography Variant   (varia in pop)
+```
+
+**B — con lo strato di componente.** Come sopra, ma i nodi legano `Component`, che
+a sua volta sceglie l'asse. Cuscinetto: se domani il tag deve divergere dal
+semantico, si cambia un token invece di ripuntare N nodi.
+
+**Il meccanismo che rende possibili entrambe** — e che va saputo perché non è
+ovvio: **un token in una collection a un modo può puntare a uno a più modi**, e la
+variazione si risolve nel contesto del nodo che lo consuma. Lo dimostra
+`elevation/raised`, che rende correttamente su tutti i breakpoint pur legando
+token di `Semantic`. Il costo è che l'alias corre da **meno** modi a **più** modi,
+il contrario dell'invariante seguita finora: non si perde variazione (il token è
+un puntatore, la variazione vive a valle), ma si perde la possibilità di capire
+**dal nome** se qualcosa varia. Per questo la descrizione deve dirlo.
+
+**Argomento a favore di A che va pesato:** l'unico caso che sembrava giustificare
+lo strato è `tag/radius → radius/large`, dove `radius/large` (16px) è usato
+**soltanto** dal tag — senza lo strato, «il raggio grande» e «il raggio del tag»
+diventano la stessa cosa. Ma la lettura giusta è che **`radius/large` non è un
+semantico**: è un valore di componente travestito, ed è già nel backlog come tale.
+Sistemato quello, cade anche l'ultima ragione.
+
+**Cosa costa passare ad A:** ripuntare all'indietro ~200 sorgenti e sciogliere
+`Component`. La tecnica è collaudata (§ sotto, «i tre livelli»): si scrive **solo
+sulle sorgenti**, le istanze seguono, e per la tipografia si toccano gli **style**.
+Il lavoro vero non è quello — è portare in `Semantic` i ruoli tipografici che oggi
+vivono in `Responsive`, così che chi cerca «heading size medium» lo trovi sempre
+nello stesso posto.
+
+> **Da decidere prima di scrivere altro: A o B.**
 
 ---
 
@@ -56,6 +139,58 @@ La skill `figma-code-sync` è nel repo in **`.claude/skills/figma-code-sync/`** 
 carica da sola in una sessione che lavora qui. Contiene il metodo per esteso e un
 catalogo di trappole dell'API che sono costate ore: leggi almeno §1, §6 e
 `references/slots.md` prima di scrivere su Figma.
+
+### 2-bis. Ripuntare una variabile: i tre livelli, e i due sbagliati
+
+Costato mezza giornata il 30/07. Vale per qualsiasi spostamento di token, ed è la
+cosa che serve appena si tocca l'architettura di §0.
+
+Una variabile **non si sposta** fra collection: si crea la gemella, si ripuntano i
+consumatori, si cancella l'originale. Ripuntare al livello sbagliato **non
+fallisce con un errore — non fa niente e dice di averlo fatto.** Il sintomo è
+sempre lo stesso: un ciclo che non converge, con **lo stesso numero trovato a ogni
+giro**.
+
+| Livello | Quando | Come |
+|---|---|---|
+| **Nodo sorgente** | il caso normale | scrivi solo sui nodi il cui id **non contiene `;`** — il `;` marca un figlio d'istanza |
+| **Text style** | `fontSize`, `lineHeight`, `letterSpacing`, `fontName` | `style.setBoundVariable(...)`. Il nodo riporta solo ciò che lo style gli detta |
+| **Istanza** | quasi mai | scriverci sopra tenta un *override*; se il main sta su un'altra pagina non attacca nemmeno |
+
+**Le istanze si sistemano da sole.** Su Containment 549 legami vecchi su istanze
+sono andati a zero **senza toccarli**, appena sono stati ripuntati i main che
+stavano su *Data display*. Corollario: **una pagina che sembra sporca può essere
+pulita da un'altra pagina** — verifica dopo aver fatto tutte le sorgenti, non
+durante.
+
+E `figma.loadAllPagesAsync()` **non esiste** in `use_figma`: un censimento su tutto
+il file è sempre un fan-out, una chiamata per pagina, con la tabella dei nomi
+costruita dentro ogni script così nessun id viaggia a mano.
+
+---
+
+## 2-ter. I difetti aperti, in ordine di gravità
+
+Tutti misurati il 30/07/2026. Il dettaglio con i numeri sta in
+**[RESPONSIVE.md](RESPONSIVE.md)** §3 (breakpoint) e §4-ter (pop).
+
+| Difetto | Cosa | Priorità |
+|---|---|---|
+| **`content-heading` è sull'asse sbagliato** | Figma lo modella come variante **pop** (24 → 28); il kit lo cambia a **`lg` per tutte le pagine**, pop o no (`_pop_theme.scss:18-22`, regola *non* governata da `.display-pop`) | alta |
+| **`abstract` immobile** | 4 token costanti in Figma, **66** dichiarazioni responsive nel kit | alta |
+| **numerazione `neutral` divergente** | `#f0f0f3` è `$color_neutral_95` nel codice e `neutral/93` in Figma; `neutral/95` in Figma è `$border_default`, che neutral non è | alta |
+| **`abstract/advantage` default sbagliato** | Figma 18 → 18 (nessuna variazione); il kit fa 16 → 18 in pop | media |
+| **`abstract/subtitle` default sbagliato** | Figma 30 → 36; il kit 28 → 36 | media |
+| **`pricing` invertito** | Figma muove `line-height` a **lg**; il kit cambia i `.price-*` **solo a xs** e a sm/md/lg non tocca nulla | media |
+| **`pricing` in pop probabilmente inventato** | Figma dice 20 → 28; nel kit **non c'è nessuna regola pop** sui `.price-*` | media |
+| **pop non è solo tipografia** | 6 blocchi su 14 cambiano `height`/`max-height` (`.line-clamp`, solo su `#homepage`): non modellati | bassa |
+| **`list-item/line-height` manca** | il kit fa 24 → 26 in pop, Figma non lo modella | bassa |
+| **lo sconfinamento del separatore** | a xs il kit porta il separatore a filo viewport (`margin-left/right: -12px`): non modellato | bassa |
+| `modal/title/line-height` = **37** letterale | unico letterale rimasto in `Component`, senza gemello semantico | bassa |
+
+⚠ **`divider` NON è un difetto** — lo è stato scritto per errore e poi corretto. La
+regola nel `@media` *ripete gli stessi valori* della base: nominare le proprietà
+non basta, vanno letti i valori.
 
 ---
 
@@ -239,7 +374,7 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 |---|---|
 | **`PIANO.md`** | **il documento che governa**: capitoli, definizione di fatto, parcheggio decisioni, backlog |
 | **`TIPOGRAFIA.md`** | la tipografia per intero: la regola del portatore, i **due assi** (breakpoint × variante pop) e perché pop scatta solo a `lg`, dove vive ogni token, la corrispondenza col kit riga per riga, i 50 style, i difetti noti e la procedura di migrazione riusabile |
-| **`RESPONSIVE.md`** | **cosa cambia ai breakpoint e cosa no**, famiglia per famiglia: il modello Figma e il kit a confronto in una tabella sola. I disaccordi fra le due colonne **sono** i difetti — `abstract` immobile contro 66 regole, `divider` costante proprio sulle due proprietà che il kit muove, `pricing` che varia al breakpoint sbagliato. Contiene anche la regola per spostare i costanti fuori da `Responsive` e le tre soglie strette del kit che quattro modi non possono esprimere |
+| **`RESPONSIVE.md`** | **i due assi**: cosa cambia ai breakpoint (§2-§3) e cosa cambia con la variante **pop** (§4-ter), famiglia per famiglia, col modello Figma e il kit affiancati. I disaccordi fra le due colonne **sono** i difetti. Contiene anche l'architettura proposta (§4-bis), la procedura di spostamento coi tre livelli sbagliati (§6), le tre soglie strette del kit che quattro modi non possono esprimere (§4), e la tabella default→pop completa coi valori in px |
 | **questo file** | punto d'ingresso, stato e metodo |
 | `MEDIAZIONE-FIGMA.md` | i tre verdetti — *errore*, *contratto*, *decisione* — con cui leggere le divergenze |
 | `DIVERGENZE-FIGMA.md` | l'inventario per tipo di intervento. **Non leggerlo da solo**: è scritto guardando Figma *dal codice*, e `MEDIAZIONE` ne ribalta tre voci |
