@@ -622,8 +622,48 @@ un modo può pilotare un asse variante via STRING legata alla property
 visibilità deleted-still-bound.
 
 **Il ciclo Action è chiuso** sui suoi passi; restano in backlog le voci emerse
-(square-control, switch-round, geometria del check, ghost myposte) e nel
-Parcheggio le decisioni 9-10.
+(switch-round, geometria del check, ghost myposte) e nel Parcheggio le
+decisioni 9-10.
+
+## Ciclo Input ⬅ aperto (iniziato il 30/07, notte)
+
+**Censimenti**: tavola Input (22 set + 1 componente, 340 nodi TEXT, 0 senza
+style sui sorgenti) contro il contratto form del kit (`_forms.scss` →
+`core.css:4822-5911`: campi a sottolineatura `#909194` h40, focus bordo 2px
+`#0047bb` + outline `#E47701`, stati `#ba1b1b`/`#df7400`/`#006d36`, floating
+label, note corsive senza varianti di stato, checkbox/radio a pseudo-elementi
+senza hover, select con freccia SVG e variante mobile `select-cyan`, textarea
+raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
+
+**Fatto:**
+
+- **Il «doppione» `square-controls/sm` non era un doppione**: `2128:1661` è il
+  ratio **2:1** del kit (255×128) col nome del 4:3 → rinominato
+  `square-controls/ratio-2-1`. E la voce di backlog «square-control non
+  modellato» era **sbagliata**: i set esistono su Input coi binding giusti
+  (surface/evidence, bordo 1→2px `interaction/border/enabled`, raggio 8) e gli
+  stati corti corretti (il kit non ha hover né disabled). Ri-censire prima di
+  agire, sempre.
+- **L'unico letterale sorgente di `text-field`** (icona di stato error
+  `#ba1b1b` a mano) legato a `Semantic:color/feedback/icon/error`.
+- **Ordine della tavola**: la page non aveva sezioni (5 frame sciolti) →
+  avvolti in SECTION nominate al plurale, fila alfabetica a `y=0`
+  (`Selects · Sliders · Text inputs · Toggles · Uploads`), gutter 200,
+  margini 80 verificati non-negativi, screenshot ok.
+
+**Resta del ciclo:** confronto valore-per-valore delle famiglie principali
+(text-field, select, textarea, toggle/checkbox-radio — i binding campionati
+sono sani ma i valori risolti vanno verificati contro le tabelle del kit);
+vestire il Label del main `.atom/tag` (su Feedback) con un text style — chiude
+per eredità i 4 nodi di Input del backlog «17 Label»; il TEXT sciolto `25%`
+(`3665:27922`, style MIXED) nel frame upload; descrizioni dei 22 set; passo 5.
+
+**In backlog (nuove):** incoerenze di naming fra set (`state` vs `status`,
+`active` vs `focused`, il valore con spazio `"enabled error"`) — rinomina da
+fare **in passaggio coordinato coi template Code Connect** (le property sono
+stringhe nei template); ratio `3-7` e `16-9` del kit non modellati negli
+square-controls; il main remoto anonimo `style=outline, size=s` (6 istanze) da
+identificare.
 
 **Trovate nuove (in backlog):** la famiglia di **~20 ghost COMPONENT_SET**
 `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`,
@@ -779,7 +819,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~`button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050)~~ | — | — | **fatto (Ciclo Action)**: fill `Theme:surface` su href (4), `button/default/on-light` (1), `button/icon/on-light` (1) |
 | **~20 ghost COMPONENT_SET** `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`, `pattern/pagina-brand/*` (`parent: null`) | M | media | emersi assorbendo il singleton; stessa cura dei capitoli 1-3: `page.appendChild(main)` o ritiro — materiale da prototipo, probabilmente legato a Backup |
 | **Cercare altri binding a variabili `Theme` cancellate** (deleted-still-bound): `component/action/button/icon/disabled` ne era una | S | media | il censimento `bindingTargets` della skill li separa; girarlo sulle page vive |
-| **`.square-control` non è modellato in Figma**: tessere checkbox/radio del kit (`core.css:5586-5655`, rese da `ui-elements-form.shtml:113`) — fondo `#F2F8FF` 4:3, checked = bordo blu 2px, hover nessuno, ratio `2-1/3-7/16-9` | M | media | componente nuovo, ciclo Input o Action; contratto già censito per intero |
+| ~~**`.square-control` non è modellato in Figma**~~ | — | — | **voce sbagliata, corretta nel Ciclo Input**: `square-controls/{sm,lg,ratio-2-1}` esistono su Input coi binding conformi al contratto (`core.css:5586-5655`); il falso doppione di nome è stato rinominato. Restano non modellati solo i ratio `3-7` e `16-9` (S/bassa) |
 | Variante `switch-round` del kit (`core.css:5871-5875`) non modellata nelle chip | S | bassa | min-width 35px, padding 2, centrato |
 | Geometria del ✓ sul checkbox checked: testo a ~48px in Figma, 56 nel kit (`:5882-5897`) | S | bassa | 8px; sistemare col ripuntamento del padding (Parcheggio n. 11) |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
