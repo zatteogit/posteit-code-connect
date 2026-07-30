@@ -596,6 +596,17 @@ Figma è da individuare — forse Overlays — o da costruire); tooltip, toast,
 spinner e badge numerico **non esistono nel kit**: assenze verificate, non
 lacune Figma. 8 descrizioni scritte.
 
+## Ciclo Overlays ✅ (30/07, notte fonda)
+
+Page in ordine (2 sezioni `Modals · Popovers`). **Il popover c'era**: set con i
+4 placement + popover-link, conforme al kit (`#5d5e61`, testo bianco, freccia
+nel colore del corpo — `core.css:9811-9836`); la voce «da individuare» si
+chiude. Modale conforme (header `#eedc00` 16/24, titolo 26/37 già dal Ciclo 0,
+dialog raggio 8 con clip). Fatti: rinomina di convenzione
+`.atoms/modal-header` → `.atom/modal-header`; 4 descrizioni. In backlog:
+due scarti da 2px sui raggi (kit/Bootstrap 6 dove Figma ha 8, popover e fondo
+modale — S/bassa).
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
