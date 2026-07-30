@@ -607,6 +607,44 @@ dialog raggio 8 con clip). Fatti: rinomina di convenzione
 due scarti da 2px sui raggi (kit/Bootstrap 6 dove Figma ha 8, popover e fondo
 modale — S/bassa).
 
+## Ciclo Section ✅ primo giro completo (30/07-31/07, notte)
+
+**I tre difetti alti del file, chiusi:**
+- **`hero-heading`**: creati `Responsive:component/abstract/hero-heading/{font-size,line-height,letter-spacing}`
+  coi valori veri del kit — 28·28·36·48 / 36·36·44·56 / 0.24···0.32 — e
+  ripuntato lo style: i 2 binding sospesi non esistono più, e il lineHeight
+  mal-riparato pure. **Correzione storica**: la base era 36/44/0.24 (l'ID
+  batte la `.h1`), con un **buco di authoring del kit a md** (manca l'override
+  nel blocco 992-1199) riprodotto fedelmente e dichiarato nei token.
+- **`content-heading` sull'asse giusto**: da variante pop a
+  `Responsive:component/content-heading/*` (24···28 / 36···42 / 0.16···0.19,
+  a lg **per tutti** — `_pop_theme.scss:18-22` non è governata da
+  `.display-pop`); style e 3 campioni Foundations ripuntati, gemelli TV
+  cancellati a zero.
+- **I default sbagliati di abstract** in TV: advantage 18→16 e 26→24,
+  subtitle 30→28 (kit confermato).
+
+**Ordine della tavola**: 3 frame sciolti avvolti (`Applicative · Banner
+campagna · Pill showcase`), `carousel-servizi`→`Carousel servizi`, fila unica
+alfabetica di 10 sezioni a y=0 gutter 200.
+
+**Registrato per il prossimo giro (lavori nominati, non improvvisabili):**
+- **383 riferimenti a 53 variabili locali cancellate** (deleted-still-bound)
+  sui nodi di Section: `banner/campaign/*`, `pattern/form/input/*`,
+  `button/default/*`, `tech/container/inner-*`, `breadcrumb/gap`… Il
+  recupero è il progetto-fotocopia di `header/pubblica` (capitolo 3) ma
+  ×50: serve un giro dedicato con censimento per variabile → recupero nella
+  grammatica → ripuntamento → verifica.
+- **149 istanze su 15 ghost root**: la mappa completa del Parcheggio n. 6
+  con conteggi (`single-button/on-light` 72, `CTA` 16, `.atom/list/box-multi-item` 15,
+  `back-sm-xs` 13, `Link-switch` 8, `list/bullet-link` 6+2, `input-field/default` 4,
+  `card/dashboard` 4, `list/box-multi` 3, `list-link/item` 2, +4 singleton) —
+  materiale per la decisione di consolidamento del team.
+- 4 `Price Integer` senza style in `abstract/vol` → famiglia pricing (che ha
+  i suoi difetti aperti in 2-ter); hero-subtitle contestuale (16/16/20/20 per
+  breakpoint) non modellato; `.atoms/carousel-b*` e `.atoms/social-icons` col
+  prefisso anomalo (naming).
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
