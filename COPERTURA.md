@@ -52,7 +52,7 @@ larghezze soglia (767/768, 991/992, 1199/1200).
 | Popover/Tooltip | `.popover` | Overlays | ✅ | |
 | Hero | `content-hero-00` | Section | 🔧 | hero-heading responsive; hero-subtitle contestuale mancante (📐) |
 | Footer | footer/* (5 include) | Section | ✅ | |
-| Layout/page-shell | struttura pagina | — | 🏗️ | griglia Bootstrap 3, contenitori |
+| Layout/page-shell | struttura pagina | Foundations | ✅ | **già coperto**: board «Grid & layout» — container 744/964/1164 (Bootstrap kit custom, padding 12), 12 colonne gutter 24, guidato dal modo Breakpoint (verificato 30/07) |
 
 ## 2. Include mai censiti (esito ispezione markup + core.css + JS)
 
@@ -132,8 +132,14 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
 9. ~~**Button CTA**~~ ✅ **già coperto** — `button/href has-label=false`
    (icon-only 52×52 md / 36×36 xs) è esattamente `.btn-cta`; nessuna
    costruzione necessaria.
-10. **Drilldown menu** + **Offcanvas** ×4 (Navigation).
-11. **Layout/page-shell** — griglia e contenitori (Section / Foundations).
+10. **Drilldown menu** + **Offcanvas** ×4 (Navigation) — ⬅ **unico 🏗️
+    rimasto**: specifica di rendering in estrazione (markup+CSS+JS), poi
+    costruzione.
+11. ~~**Layout/page-shell**~~ ✅ **già coperto** — board «Grid & layout» su
+    Foundations: container 744/964/1164 (il Bootstrap del kit è custom:
+    padding 12, non 15), 12 colonne gutter 24 offset 12, misure lette dal
+    modo Breakpoint. Conforme ai numeri del vendor CSS (bootstrap.css
+    1584-1628).
 
 Estensioni 📐 (su set esistenti, senza rompere le istanze): tab verticali,
 hero carousel-double, square-control 3-7/16-9, switch-round, breadcrumb trim,
