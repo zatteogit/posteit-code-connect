@@ -165,6 +165,14 @@ the same script that uses them. A hand-copied node, style, collection, mode or
 variable id is a hypothesis, not a datum. Keep the first census; it is the only
 "before" you get.
 
+**A CSS-only census cannot condemn a widget as "invented".** Custom-looking
+parts (a progress fill, a value bubble, a chip) may be drawn by extra markup
+plus JS sizing rather than by the component's own CSS class — on one file the
+verdict "the kit doesn't render this" was wrong three times in one day, each
+time overturned by reading the include markup and the JS (`querySelector` on
+the widget's wrapper is the cheapest tell). Read markup and JS before the
+verdict, not after.
+
 **Treat a findings document as a hypothesis with a timestamp.** Re-census any entry
 before acting on it. On one file two of the top-priority items had already been
 fixed in an earlier session and the document had not been updated, and a third

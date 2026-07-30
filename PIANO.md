@@ -697,9 +697,18 @@ raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
 - **Descrizioni complete**: +8 atom (23 totali sulla page), con le note di
   rinomina (`status`/`state`, «enabled error») e i difetti in programma.
 
-**Resta del ciclo:** ristrutturazione slider (piano sopra); variante mobile
-`select-cyan` (valutare modellazione con token Responsive opt-in); pomello
-toggle 18→20; passo 5 con retrospettiva.
+**Chiusura (passo 5):** pomello del toggle acceso portato a 20 (kit
+`1.25rem` in entrambi gli stati); retrospettiva nella skill — aggiunta a §1 la
+regola «un censimento solo-CSS non può condannare un widget come inventato:
+markup e JS prima del verdetto», costata tre verdetti sbagliati in un giorno
+(chip, square-control, slider). **Il ciclo Input è chiuso.**
+
+**In backlog dal ciclo:** variante mobile `select-cyan` (opt-in, solo xs:
+fondo `#eef0ff` senza sottolineatura, `core.css:6706-6709`) — proposta:
+variante `cyan` sul set select col fondo legato a un token `Responsive`
+opt-in; costo M. Rinomine coordinate coi template CC (`status`/`state`,
+`focused`/`active`, «enabled error»). Bolla del valore: verificare a schermo
+la posizione sopra il thumb (kit `top:-100%`).
 
 **In backlog (nuove):** incoerenze di naming fra set (`state` vs `status`,
 `active` vs `focused`, il valore con spazio `"enabled error"`) — rinomina da
