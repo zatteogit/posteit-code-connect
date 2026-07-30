@@ -104,11 +104,26 @@ canvas origin: a 1120px-wide section came back as 7868px. On frames the PNG has 
 the API to the pixel every time. So the free second opinion is frame-only — for a
 section, verify the geometry structurally instead.
 
-⚠ **And a section's children carry ABSOLUTE page coordinates**, not coordinates relative
-to the section. Computing a margin as `section.width - child.x - child.width` yields
-nonsense (negative numbers that look like a broken layout) the moment the section is not
-at `x = 0`. Subtract the section's own `x` first. This one produced a false accusation
-against work that was correct — the check was wrong, not the layout.
+⚠ **A section child's `x`/`y` are RELATIVE to the section, on read *and* on write** —
+`absoluteBoundingBox` is the only absolute reading. So `section.width - child.x -
+child.width` is the correct margin, and if it comes out **negative the child really is
+outside its section**: the section renders as an empty coloured rectangle with the
+content sitting somewhere off to the side.
+
+**The instructive part is what I did with that number.** The census returned margins of
+`3560, -3400` across eight sections. Instead of believing it, I decided the coordinates
+must be absolute, "corrected" the formula by subtracting `section.x`, got a clean
+`80,80,80,80` on all four sides of all nine sections — and reported the layout as
+verified. It was broken, visibly, and a bird's-eye screenshot showed eight empty grey
+boxes. Two rules come out of it, and the second is the one that actually bites:
+
+- **A negative margin, a doubled coordinate, a count that is exactly 2× — these are
+  signals, not glitches.** Absurd output is the census working.
+- **Never repair a check until it agrees with a claim you want to be true.** I was
+  validating a subagent's "verified 80px on every side", and I edited my own instrument
+  until it confirmed that. If a measurement and a claim disagree, the next step is a
+  *third*, independent measurement — here, one screenshot of the whole page — not a
+  revision of the measurement that dissented.
 
 **And census the container, not only the component.** A component can match the
 code in every field and still render wrong, because the wrapper holding it repaints
