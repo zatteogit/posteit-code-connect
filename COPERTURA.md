@@ -104,9 +104,20 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    proprietà TEXT title/body sul set, descrizione con mappa kit. Registrato:
    heading/medium ha letter-spacing 0 mentre il kit h2 usa +0.16 (backlog
    tipografia).
-4. **Embed video 16:9** — frame responsive (Containment).
-5. **Social bar** — `social-bar` + `icon-round` (Data display).
-6. **Object related** — teaser correlato, con/senza heading (Containment).
+4. ~~**Embed video 16:9**~~ ✅ **fatto (30/07)** — `Embed/Video` su Containment
+   (sezione «Embed»): 640×360 nero con play segnaposto; in descrizione la
+   regola fluida del kit (padding-bottom 56.25%) e la copertura di
+   video-basic + video-youtube.
+5. ~~**Social bar**~~ ✅ **fatto (30/07)** — `Social bar/Default` su Data
+   display (sezione «Social bar»): testo + 4 cerchi blu 32px istanze di
+   `.atoms/social-icons` (Section), estesa con la variante
+   **social-media=mail** (glifo 083a-mail-m importato dalla library icone,
+   ricolorato bianco). Gap 6, padding verticale 10 — valori kit.
+6. ~~**Object related**~~ ✅ **fatto (30/07)** — set `Object related/Default`
+   su Containment (sezione «Object related»): heading=no (corpo linkato blu)
+   e heading=yes (titolo 16/24 semibold con nuovo stile
+   `component/object-related/heading` + corpo neutro), freccia 20px
+   ricolorata sul token enabled.
 7. **Box summary** — famiglia a 4 varianti: base, receipt, rack/grey,
    rack/cyan (Containment).
 8. **Campaign alfa** — banner sx/dx, statico/carosello (Section).
