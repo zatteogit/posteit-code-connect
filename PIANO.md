@@ -689,18 +689,18 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     oggi si paga due volte (verificato coi fix disabled/#fff). Vincolo dettato
     dal team: la soluzione non deve complicare l'uso di Figma (gerarchia di
     priorità in testa al documento).
-11. **Il gradino 20 della scala di spacing** (sostituisce il vecchio n. 11 sulle
-    chip, superato: la controparte è `.switch`/`.lever` e il modello Figma è
-    fedele). Il kit usa `1.25rem = 20px` come padding orizzontale dei bottoni
-    compatti (`.btn-xs`, `core.css:9953`) e degli switch (`:5848`); in Figma
-    **nessun token semantico né primitiva risolve a 20** e le due famiglie
-    legano `spacing/padding/md = 16`: resa sbagliata di 4px per lato, stessa
-    causa. Servirebbe un token nuovo, ma il nome è una decisione di scala
-    (ordinali già presi: md=16, lg=24; inserire in mezzo tocca la «collisione
-    di vocabolario» in backlog). **Proposta**: `Semantic:spacing/padding/pill-inline`
-    = 20 letterale (nessuna primitiva esiste; precedenti: `tier/header/padding`,
-    `modal/title/*`), descrizione che cita `core.css:9953` e `:5848`, consumato
-    da chip e wrap dei bottoni xs. Alla conferma, il ripuntamento è S.
+11. ~~**Il gradino 20 della scala di spacing**~~ — **approvato ed eseguito il
+    30/07 sera** (`pill-inline`, conferma del team in chat). Creato
+    `Semantic:spacing/padding/pill-inline` = 20 letterale (scope di `md`,
+    `$description` che cita `core.css:9953` e `:5848` e il perché del
+    letterale) e ripuntati i padding orizzontali: 8 varianti chip (da `md`=16),
+    16 varianti `Size=xs` di `button/default/on-light|on-dark` (da `md`=16), e
+    16 varianti xs con etichetta di `button/href` — che stavano a **24**, il
+    padding del bottone md: terzo valore per la stessa misura, ora una sola
+    fonte. 88 legami-sorgente verificati, screenshot corretti. Il vecchio testo
+    della voce resta in history; la questione di scala generale (ordinali
+    md/lg con un gradino in mezzo) resta nella «collisione di vocabolario» in
+    backlog.
 
 ## Backlog
 
