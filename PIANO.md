@@ -571,11 +571,24 @@ Grid & layout**. In backlog, ed è parte del Ciclo 0.
   pagina rende): sono **`.square-control`** — `<input type="checkbox|radio">`
   dentro una `<label>` vestita da bottone (`square-control-button` con icona e
   etichetta), rese da 6 include (`includes-da/object/pills-light-genericform-*.html`,
-  es. `-square-controls.html:102-109`). La corrispondenza con Figma torna per
-  costruzione: `chip/multiple` = checkbox, `chip/single` = radio, asse
-  `Selection: multiple|single`. Il confronto stato-per-stato col contratto CSS
-  di `.square-control` è in corso (censimento delegato); il giudizio su hover e
-  selected si dà **contro quel contratto**, non contro `.btn-filter`.
+  es. `-square-controls.html:102-109`). La corrispondenza **funzionale** con
+  Figma torna: `chip/multiple` = checkbox, `chip/single` = radio, asse
+  `Selection: multiple|single`. Ma il confronto stato-per-stato dice che **la
+  resa è un altro oggetto** (→ Parcheggio n. 11):
+
+  | | Figma `chip/*` | kit `.square-control` (`core.css:5586-5655`) |
+  |---|---|---|
+  | forma | pillola h 36, raggio 999, padding 2/16 | tessera min-height 100, aspect-ratio 4:3 (o `ratio-2-1/3-7/16-9`), raggio 8, padding 8 |
+  | base | bordo blu, testo/icona blu, nessun fondo | fondo `#F2F8FF`, bordo `1px #D8D8D8`, testo `#000`, icona 22px, label in basso |
+  | hover | fondo `background/hover` + testo inverted | **solo `cursor:pointer`, nessun cambio visivo** (`:5613-5615`) |
+  | selected/checked | fondo blu pieno, testo inverted | **solo bordo `2px #0047BB`** (`:5617-5624`), fondo e testo invariati |
+  | focus | (da verificare) | outline `#E47701` 3px (`:1387-1441`) |
+  | disabled / responsive | — | **non esistono** nel kit |
+
+  Nota di precisione sul markup: l'include è **uno** (`pills-light-genericform-square-controls.html`,
+  reso da `pages/ui-elements-form.shtml:113`), con 6 radio e 4 checkbox; la
+  classe `square-control-check` è usata per entrambi i tipi e il CSS non
+  distingue check da radio.
 
 **Resta del ciclo:** decidere le chip (sopra); passo 3 puntuale (verifica visiva
 a soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
@@ -667,6 +680,15 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     oggi si paga due volte (verificato coi fix disabled/#fff). Vincolo dettato
     dal team: la soluzione non deve complicare l'uso di Figma (gerarchia di
     priorità in testa al documento).
+11. **Le chip non sono nel kit: il kit ha `.square-control`.** Le chip Figma
+    (`button-group/chip` + 2 set `.atom`, pillole Material h 36 raggio 999,
+    selected blu pieno, hover pieno) non hanno controparte nel kit; l'unico
+    checkbox/radio-vestito-da-bottone del kit è `.square-control` (tessera
+    `#F2F8FF` 4:3, checked = solo bordo blu 2px, hover = niente — tabella nel
+    Ciclo Action). Per la priorità n. 1 (resa = kit) la strada fedele è
+    modellare `.square-control` e decidere il destino delle pillole: rifarle,
+    ritirarle, o tenerle dichiarate «fuori kit». `button-group/chip` è pubblico
+    → decisione del team.
 
 ## Backlog
 
