@@ -65,13 +65,26 @@ rebinding verificato per **uguaglianza del colore risolto** prima della scrittur
 verifica finale 72/72 + screenshot identico. L'asse `Color` è ora **funzionalmente
 ridondante**: il dimezzamento è distruttivo e sta nel Parcheggio n. 3.
 
-### 3. `header/pubblica` — internalizzare i token estranei ⬅ prossimo
+### 3. `header/pubblica` — ✅ chiuso (2026-07-30)
 
-I suoi colori vengono da uno schema di nome esterno (`color/primary/90`,
-`color/interactive/…`): non è icona né illustrazione, quindi per la regola va interno.
-È anche ciò che oggi lo rende irraggiungibile dal tema.
+La diagnosi del documento era imprecisa: lo «schema estraneo» erano **tre variabili
+locali cancellate ma ancora legate** (`color/interactive/background/light` #f2f8ff,
+`color/surface/brand/secondary` #0047bb, `menu-icon-bg` — quest'ultima **modale per
+breakpoint**: trasparente a xs, `#fff47e` altrove, kit-esatta). Irraggiungibili da
+ogni picker, non da rinominare: **recuperate** ricreandole nella grammatica del file
+— `semantic/color/display/surface/light` (alias `ice-blue/97`),
+`semantic/color/display/surface/brand-secondary` (alias brand book `pantone-2728-c`,
+come fa `display/surface/brand`), `component/header/menu-icon/bg` in Breakpoint coi
+valori per modo copiati verbatim. Sei ripuntamenti (due alla sorgente nei main
+`brand/logo/posteitaliane` e `.atom/main-menu-item`, più un override d'istanza
+scovato dal test id-figlio≠id-main), e una correzione kit-esatta: l'icona account da
+`Illu_Cross/Nero` #1a1a1a a `icon/neutral` **#1a1c1e** (core.css 8434). Censimento di
+chiusura: 0 deleted-still-bound, 0 remoti su nodi propri, 0 dangling; geometrie
+invariate; i remoti restanti stanno tutti dentro istanze brand/icone, dove la regola
+li vuole. Render verificato contro la tabella del kit (fedbar `#f2f8ff` r.8206,
+navbar `#eedc00` r.8417).
 
-### 4. Debito strutturale visibile agli utenti
+### 4. Debito strutturale visibile agli utenti ⬅ prossimo
 
 - La tipografia di `.atom/table/figcaption` scavalca il carrier (nessun text style,
   cinque proprietà per nodo).
@@ -129,5 +142,17 @@ Annotazioni raccolte lavorando, da fare a capitolo chiuso o mai:
   trasparente. Su tela bianca è invisibile, dentro le composizioni no: va valutato
   sulle 597 istanze prima di dipingerlo.
 - I 4 ghost main `card/detailed/default/*` restano ghost anche dopo il capitolo 2.
+- **La famiglia header ha altri ghost main**, censiti nel capitolo 3 e non toccati:
+  `main-header-DTO` (42 istanze), `header/privata/xs` (17),
+  `header/VOL-dispositive-preventivi/xs` (12), più due accordion-header. Stessa cura
+  del capitolo 1: `page.appendChild(main)`.
+- **Cercare altri usi delle tre variabili cancellate** fuori da `header/pubblica`:
+  il censimento del capitolo 3 copriva il solo set (i main `.atom/main-menu-item` e
+  `brand/logo/posteitaliane` sono stati corretti alla sorgente, quindi i loro
+  consumatori sono a posto ovunque; ma altri nodi del file potrebbero legare
+  direttamente gli id cancellati).
+- `header/pubblica`: il tema resta un asse aperto — il kit ha `.mode-dark` per la
+  navbar (testo `#fff`, righe 8430–8579) e l'header non ha modi; valutare in un
+  capitolo tema dedicato, non è internalizzazione.
 - Code Connect: 275 template pronti, mai pubblicati con `send_code_connect_mappings`
   (dipende dal Parcheggio n. 7).

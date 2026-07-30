@@ -169,9 +169,15 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 
 ### 4.6 — Le decisioni che restano al team
 
-- **`header/pubblica` non è raggiungibile dal tema**: i suoi colori vengono da uno
-  schema di nome estraneo (`color/primary/90`, `color/interactive/…`) che arriva da
-  un'altra libreria. Ricade sotto la regola dell'internalizzazione.
+- ~~**`header/pubblica` non è raggiungibile dal tema**~~ **Risolto (capitolo 3 del
+  PIANO).** La diagnosi era imprecisa: non era una libreria esterna ma **tre
+  variabili locali cancellate e ancora legate** (deleted-still-bound). Recuperate
+  nella grammatica del file (`semantic/color/display/surface/light`,
+  `…/surface/brand-secondary` → brand book, `component/header/menu-icon/bg` coi modi
+  breakpoint verbatim), sei ripuntamenti di cui due alla sorgente nei main e un
+  override d'istanza, più l'icona account portata al `#1a1c1e` del kit. Censimento
+  di chiusura pulito. Resta aperto — ma è un altro lavoro — il tema *dark*
+  dell'header, che il kit ha (`.mode-dark`, righe 8430–8579) e Figma no.
 - **Gli stati `hover`, `pressed`, `disabled` non hanno controparte invertita.** Un
   bottone su fondo scuro usa gli stessi colori di hover di uno su fondo chiaro. Non è
   un difetto introdotto dalla migrazione — c'era già — ma ora è visibile.
