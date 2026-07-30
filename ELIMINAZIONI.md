@@ -1,0 +1,72 @@
+# Censimento inverso Figma→kit — verdetti ed eliminazioni (30/07)
+
+Regola (direttiva utente): ciò che è sul Figma ma non ha ancoraggio nel kit
+si elimina. Verdetto «assente» valido solo dopo ricerca su core.css, CSS app,
+vendor, TUTTI i markup (include + pagine) e JS — e, lezione di questo giro,
+**anche sulle stringhe di contenuto visibile**, non solo sui nomi di classe.
+
+Recupero: tutti i nodi eliminati sono recuperabili dalla version history di
+Figma (eliminazioni del 30/07, sera).
+
+## Eliminati (7 set, tutti verificati senza ancora)
+
+| Set | id | Varianti | Uso al momento dell'eliminazione | Motivo |
+|---|---|---|---|---|
+| tab/mobile | 4117:43833 | state=close/open | 0 istanze | Il kit non ha tab→dropdown su mobile: ha scroll orizzontale (`.scroll-content-x`) o select (infotabs); `.horizontal-nav-tabs` esiste solo in start-script.js senza CSS né markup |
+| tab/alfabeto | 3619:89716 | 4 breakpoint | 0 istanze | Nessun indice A-Z in tutto il kit |
+| card/codice-sicurezza | 2760:5000 | 4 breakpoint | 0 istanze | Nessun CVV/codice sicurezza nel kit (la carta SVG mostra solo la scadenza) |
+| nav-posteID | 3666:89640 | 2 (md-lg / sm-xs, rapp-legale) | 0 istanze | Le pagine PosteID usano la navbar standard: nessuna nav dedicata |
+| header/PosteID | 3740:94828 | pubblica-PosteID / privata / funnel | 0 istanze | Come sopra: nessun header brandizzato PosteID nel kit |
+| abstract/profilo-PosteId | 3000:36060 | 4 breakpoint | 8 istanze, solo Backup | Nessuna testata profilo PosteID nel kit; Backup è dichiarata da rifare (le istanze restano orfane lì) |
+| abstract/logo-PosteID-Prelogin | 4503:3934 | 4 breakpoint | 0 istanze | Solo il logo Postepay ha ancora (`.h-brand-standard`, brand.shtml:62); nessun logo PosteID in testata |
+
+Consolidamento eseguito nello stesso giro: **Media/Default
+family=wizard/wizard-small** (creati in giornata, 0 istanze) eliminati perché
+duplicavano il set responsive `media-wizard` di Section (kit-ancorato,
+bg × breakpoint, has-button).
+
+## Salvati dal secondo controllo (l'agente li dava assenti)
+
+| Set | Verdetto corretto | Prova |
+|---|---|---|
+| main-header-DTO (59 varianti) | ANCORATO | È la testata gialla del kit (fedbar/navbar) sotto nome-progetto: ambiti pubblica/prodotto/privata/VOL/XOL/dispositive = i navbar-content-*.html. Da **consolidare** con header/pubblica, header/privata, header/VOL (v. registro sotto) |
+| box-message/head-my-poste | ANCORATO | «Il tuo consulente finanziario» + «Contatta» verbatim in `pages/posteit-area/private/myposte/index.shtml:70-77` |
+| .atoms/carousel-b (+item) | ANCORATO-VENDOR | Non è un carosello: è la barra indicatori slick (trattini + pillola attiva, stati completion) di hero/campaign. Nome infelice, da rinominare |
+
+## Correzioni di classificazione emerse
+
+- **stepper**: la resa di funnel-stepper è tutta in CORE (`.progress-multiple`
+  ecc.); la classe `.stepper` non ha CSS da nessuna parte (nemmeno myp.css —
+  la vecchia nota «app» era sbagliata). Il set Figma `stepper` è ancorato.
+- **file-upload**: ancorato — il kit lo chiama `.dragging-upload` /
+  `.input-upload` (core.css 6610-6668, genericform.html 577+).
+- **progress-bar/blu-stimato e blu-reale-extra**: ancorati
+  (`.progress-multiple`/`.progress-bar-extra`, genericform-bar.html:
+  «Consumo stimato/reale/extra»).
+- **popover-link**: ancorato (popover su `<a role="button">`,
+  pills-light-popover.html:43).
+
+## Registro consolidamenti (kit-ancorati ma doppi — prossimo giro)
+
+1. **Tre sistemi di liste**: `List/Default` (Data display, allineata oggi) ·
+   `list/content` + `.atom/list/content-item` (Navigation, 36 istanze vive) ·
+   `list` (Section, 12 istanze). Stessa ancora kit (.list-check/-arrow/
+   -tailback): vanno ripuntate su List/Default e sciolte.
+2. **Headers**: `main-header-DTO` (59 varianti) si sovrappone a
+   `header/pubblica` (Section), `header/privata`, `header/VOL-dispositive-
+   preventivi` e agli xs singoli. Una sola famiglia header, poi sciogliere.
+3. **Progress circolare doppio**: `progress-bar-circle` e
+   `progress-livello-profilo` hanno la stessa unica ancora
+   (`.circle-progress`, navbar-content-default-logged.html:57).
+4. **Level-range doppio**: `list/level/4/3` (1 istanza) duplica
+   `.building-blocks/level-range` + `.atom/level-range/value`.
+5. **`.legacy/accordion-header/search`** (child 203 istanze quasi tutte
+   Backup): ancora generica accordion, il prefisso .legacy dice già la
+   direzione — sciogliere su Accordion/Default al rifacimento di Backup.
+6. **Bottoni on-white/on-light/on-dark/on-brand**: il kit conosce solo
+   `.mode-dark` come contesto; le famiglie on-* sono costrutti Figma → dentro
+   la consolidazione bottoni già approvata in direzione (Parcheggio n. 10).
+   `button/text/on-white` ha 79 istanze vive su Containment: ripuntare, non
+   cancellare.
+7. **Naming**: `.atoms/carousel-b` → è la dot-bar slick; `head-pill` = testata
+   `.main-pills`; da rinominare in coordinamento coi template Code Connect.

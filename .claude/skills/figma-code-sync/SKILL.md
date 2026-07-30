@@ -30,6 +30,14 @@ Drift does not arrive through malice. It arrives through detaching, overriding
 and one-off fixes made under time pressure. Governance documents do not stop it;
 ratchets and censuses do — make the right way the path of least resistance.
 
+> **Regola dell'ancora (censimento inverso, 30/07)**: prima di condannare un
+> componente Figma come «inventato», cercare l'ancora nel kit anche nelle
+> **stringhe di contenuto visibile** (testi, label) e negli **equivalenti
+> semantici**, non solo nei nomi di classe — e in TUTTE le fonti: core.css,
+> CSS app, vendor, include, pagine, JS. Ha salvato `main-header-DTO` (è la
+> fedbar gialla sotto nome-progetto), `box-message/head-my-poste` (testo
+> verbatim in myposte/index.shtml) e `.atoms/carousel-b` (dot-bar slick).
+
 ## 1. Never edit blind: measure → change → re-measure
 
 The one practice that makes the rest work. Every change gets a number before and

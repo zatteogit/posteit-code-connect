@@ -686,6 +686,26 @@ identico da consolidare; nuovi `component/drilldown/heading` (22/30) e
 `component/object-related/heading`, `component/abstract/hero-subtitle`
 (responsive 16·16·20·20 / 24·24·28·28).
 
+## Censimento inverso Figma→kit ✅ primo giro (30/07, sera)
+
+Direttiva utente: la copertura vale nei due sensi — ciò che è sul Figma senza
+ancora nel kit **si elimina**. Esito completo in **`ELIMINAZIONI.md`**:
+- inventario di ~130 root su 8 pagine; ~32 sospetti verificati da agente su
+  tutte le fonti (core, app, vendor, markup, pagine, JS);
+- **7 set eliminati** (tab/mobile, tab/alfabeto, card/codice-sicurezza,
+  nav-posteID, header/PosteID, abstract/profilo-PosteId,
+  abstract/logo-PosteID-Prelogin) + 2 varianti Media duplicate del giorno;
+- **3 salvati dal secondo controllo** (main-header-DTO = fedbar sotto
+  nome-progetto; head-my-poste = banner consulente verbatim in
+  myposte/index.shtml; carousel-b = dot-bar slick) → regola dell'ancora
+  estesa nella skill: cercare anche stringhe di contenuto e equivalenti
+  semantici;
+- **registro consolidamenti** a 7 voci (tre sistemi di liste, famiglia
+  header, circle-progress doppio, level-range doppio, .legacy accordion,
+  bottoni on-* → Parcheggio 10, naming carousel-b/head-pill);
+- correzioni: stepper e media-wizard sono CORE (non app); file-upload si
+  chiama dragging-upload/input-upload.
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
