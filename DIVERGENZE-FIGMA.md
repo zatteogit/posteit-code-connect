@@ -157,9 +157,28 @@ sono numeri liberi: le varianti coprono solo alcuni casi.
 
 - `text-field/text-field` non ha il **tipo di campo**: nel kit lo stesso componente copre
   `text`, `tel`, `number` e `password`, che cambiano la tastiera su mobile e la validazione.
-- `.atom/table/figcaption` non ha come dichiarare `caption-bottom`, la classe che fa tutto
-  il lavoro quando `Figure/Table` ha `placement=bottom`. Da dentro uno slot il genitore non
-  può riscrivere il markup del figlio: **oggi `placement=bottom` è visivamente rotto.**
+- ~~`.atom/table/figcaption` non ha come dichiarare `caption-bottom`~~ — **RISOLTO**, e questa
+  voce era già stantia quando l'ho riletta il 29 luglio 2026. L'atomo è un component set con
+  la variante `placement=top|bottom`, e la variante `bottom` porta fondo `#f5f5f7`
+  (`VariableID:2641:3589`), filetto `#c6c6c9` (`/3583`), padding `16 24 16 24` e peso
+  Regular. `placement=bottom` **non è più visivamente rotto**.
+
+  Restava però un residuo, corretto il 30 luglio: `line-height`. Il kit dà
+  `1.375rem` = **22px** (`core.css` 11841), Figma ne aveva 24 — ereditati da
+  `semantic/typography/body/line-height/medium`, condiviso con tutto il corpo del testo. La
+  scala non aveva un gradino da 22 (salta da 20 a 24), quindi sono stati aggiunti
+  `primitive/typography/line-height/2-5` = 22 e
+  `semantic/typography/body/line-height/compact`. La variante `bottom` scende da 84 a 80px,
+  la `top` resta a 24 e a 52px.
+
+  Due note tecniche per chi ci torna: `boundVariables.lineHeight` è un **array** come
+  `letterSpacing`, quindi `setBoundVariable` vi si **accoda** invece di sostituire — va usato
+  `setRangeBoundVariable(0, len, "lineHeight", v)`, che rimpiazza il segmento e collassa
+  l'array (verificato: una binding, non due). E i quattro testi dell'atomo **non portano
+  nessun text style** (`textStyleId` vuoto): legano `fontSize`, `fontFamily`, `fontWeight`,
+  `lineHeight` e `letterSpacing` **per nodo**, cioè scavalcano il carrier che dovrebbe
+  governarli. Non l'ho cambiato perché riguarda l'intero componente e non la sola resa, ma è
+  la stessa classe di difetto dei token su `ALL_SCOPES`.
 - `Figure/Table` non modella `figure-table-bordered`, che è la forma più comune nel kit
   (3 occorrenze su 5).
 - `.atom/text-input/input-field/prefix` non ha uno stato disabilitato, quindi in un campo
@@ -244,11 +263,59 @@ restare allineati finché non si aggiunge la property all'atomo.
 - **`.atom/top-menu-action`** dichiara l'icona placeholder `000a-placeholder-c` invece di
   `028a-help-m` / `027a-account-circle-m`.
 - **`.building-blocks/list/item`**: `icon=card` punta a una cornetta
-  (`dettaglio/038a-call-m`) e `icon=shipping` a un segnaposto
-  (`dettaglio/062a-my-location-m`).
+  (`dettaglio/038a-call-m`). ~~`icon=shipping` a un segnaposto
+  (`dettaglio/062a-my-location-m`)~~.
+
+  *Ricensito il 29 luglio 2026.* **`icon=shipping` è già corretta**: punta a
+  `dettaglio/070a-local-shipping-2-m`. Metà di questa voce non è più vera.
+
+  **`icon=card`: l'icona giusta non esisteva, ora esiste.** `066a-credit-card-m` era nello
+  sprite e nel kit come tre file (`066a-credit-card-m.svg`, `-neutral100`, `-primary33`) — e
+  **usata in 3 file reali** (`right-side-offcanvas-profilo.html`,
+  `pages/posteit-area/private/myposte/index.shtml`) — ma non nella libreria icone Figma: la
+  sequenza saltava da `dettaglio/065a-phone-iphone-m` a `dettaglio/067a-redeem-m`.
+
+  Creata il 29 luglio 2026 come `dettaglio/066a-credit-card-m` (`15094:151`, key
+  `8db44a00b02d9cdb6a3c50fa7457abfbfeea96ce`), costruita **dall'SVG del kit** con
+  `createNodeFromSvg`, quindi la geometria è quella del kit e non una ricostruzione: Vector
+  19,9×15,95 a (2, 4). Struttura verificata campo per campo contro le sorelle — COMPONENT
+  24×24, un solo `Vector`, fill legato a `VariableID:8434:737` (`🎨 Illu_Cross/Nero`),
+  constraints `SCALE`/`SCALE`, winding `NONZERO`. Aggiunto anche il template Code Connect
+  che mancava.
+
+  **Pubblicata e agganciata il 30 luglio 2026: questa voce è CHIUSA.** `icon=card` punta ora
+  a `dettaglio/066a-credit-card-m`, e tutte e tre le varianti `family=icon` corrispondono
+  all'icona che il template dichiara (`sim`→`064a`, `card`→`066a`, `shipping`→`070a`).
+  Maschera, dimensione 24×24 e rettangolo del colore verificati dopo lo swap: invariati.
+
+  Una nota di processo che è costata un giro a vuoto: la prima pubblicazione della libreria
+  **non ha incluso il componente nuovo** — le sorelle leggevano `CURRENT` e lui
+  `UNPUBLISHED`. Nel dialogo di pubblicazione i componenti nuovi stanno in una sezione da
+  spuntare a parte. Verificare sempre con `getPublishStatusAsync()` prima di dare per fatto
+  un aggancio.
 - **`.atoms/social-icons`**: le icone social esistono nello sprite (`503a`…`507a`) ma nella
   libreria icone Figma gli id `501a`-`510a` sono categorie di prodotto. **La numerazione
   delle due parti è disallineata.**
+
+  *Precisato il 29 luglio 2026.* Non è un disallineamento di posizione, è una **collisione
+  uno-a-uno**: gli stessi cinque numeri portano significati diversi nei due sistemi.
+
+  | id | sprite del kit | libreria icone Figma |
+  |---|---|---|
+  | `503a` | facebook | `myposte/503a-conti` |
+  | `504a` | Instagram | `myposte/504a-finanziamenti` |
+  | `505a` | twitter | `myposte/505a-investimenti` |
+  | `506a` | youtube | `myposte/506a-energia` |
+  | `507a` | linkedin | `myposte/507a-posta-pacchi` |
+
+  Una sola numerazione non può ospitare entrambi, quindi non è risolvibile aggiungendo
+  componenti: va deciso quale dei due sistemi rinumera. È il motivo per cui quei cinque id
+  restano senza template Code Connect.
+
+  Gli altri due id dello sprite scoperti — `060a-pin-drop-m` e `500a-cap-c` — **non sono
+  invece una lacuna**: cercati su tutti gli `.html` e `.shtml`, compaiono solo in
+  `sprite-viewer.html`, il catalogo dello sprite. Nessuna pagina li rende, quindi non c'è
+  resa da pareggiare e non serve crearli in Figma.
 - **`.atoms/carousel-b`** dichiara `dettaglio/057a-pause-m`, un id che nel kit compare solo
   *dentro* lo sprite: nessun markup lo usa (l'icona reale è il carattere `⏸`).
 - **`head-pill`** dichiara `Icon/Hardware/065a-phone-iphone-m`, con un prefisso
@@ -618,8 +685,76 @@ Emerse leggendo il kit, non riguardano Figma.
    componenti, non solo per il codice.
 3. Correggere refusi, spazi in coda, nomi automatici e numeri di versione (A8): costo
    nullo, e i nomi malformati rendono i componenti non trovabili.
-4. Aggiungere la property per `caption-bottom` a `.atom/table/figcaption` (A3.4):
-   è l'unico caso in cui un componente oggi **rende visibilmente sbagliato**.
+4. ~~Aggiungere la property per `caption-bottom` a `.atom/table/figcaption`~~ — **fatto**, e
+   già prima che questa lista fosse riletta; il residuo di `line-height` è chiuso il 30
+   luglio 2026. Vedi A3.4. **Chiuse anche le due property della stessa famiglia**,
+   `figure-table-bordered` e `figcaption-light` — vedi sotto.
+
+4b. **`figure-table-bordered` e `figcaption-light` — fatto il 30 luglio 2026.**
+
+   Le combinazioni sono state contate nel kit invece che dedotte: dei 7 `<figcaption>` dentro
+   una `.figure-table`, ne esistono **5** distinte, e `plain+default` non compare mai.
+
+   | figure | sfondo | posizione | nel kit |
+   |---|---|---|---|
+   | plain | light | bottom | ×2 |
+   | plain | light | top | ×2 |
+   | bordered | default | bottom | ×1 |
+   | bordered | default | top | ×1 |
+   | bordered | light | bottom | ×1 |
+
+   `.atom/table/figcaption` passa quindi da 2 a **5** varianti, con gli assi `placement`,
+   `bordered` e `surface` dichiarati su tutte e realizzati solo nelle combinazioni che il kit
+   usa. `Figure/Table` prende una BOOLEAN `bordered` (default `true`, che è la maggioranza).
+
+   **Due errori di resa preesistenti, trovati dal confronto col CSS:** la variante in basso
+   aveva il filetto **solo in alto**, cioè l'esatto inverso del kit
+   (`border: 1px solid; border-top: 0` → sinistra, destra e basso); e la variante in alto non
+   aveva il `padding-bottom: 0.5rem` di `.figure-table .figcaption`. Corretti entrambi.
+
+   `figure-table-bordered` è una classe di **solo markup**: cercata in tutto il CSS non ha
+   regole proprie, agisce unicamente sul figcaption discendente. Per questo su `Figure/Table`
+   è una BOOLEAN che non cambia nulla visivamente.
+
+   **Il guscio duplicava la didascalia.** Segnalato da Matteo guardando la resa, e non visibile
+   in nessuno dei censimenti fatti sull'atomo: lo **slot `Figcaption`** dentro `Figure/Table`
+   `placement=bottom` portava lui stesso `padding 16/24`, fondo `#f5f5f7` e un filetto
+   **superiore** `#c6c6c9` — cioè esattamente ciò che l'atomo porta già, più il bordo nella
+   configurazione sbagliata. Conseguenze: padding applicato due volte (l'istanza finiva a
+   x=24, y=16 dentro un'area di contenuto da 752 mentre era larga 800, quindi sbordava
+   clippata), 36px di vuoto nello slot, e una riga grigia sopra la didascalia che il kit non
+   ha mai.
+
+   Spogliato: lo slot è ora un contenitore nudo e la didascalia porta da sola fondo e filetto.
+   La variante scende da 404 a **368** = 288 (tabella) + 80 (didascalia), che è la somma
+   esatta. Verificato che nessun nodo del sottoalbero, a parte la didascalia, disegni un
+   bordo.
+
+   **E dopo lo spoglio è rimasto un residuo, sempre segnalato da Matteo.** L'istanza restava a
+   `x=24` dentro uno slot con padding zero, quindi larga 800 ma disallineata dalla tabella e
+   clippata a destra: il `relativeTransform` conservava una traslazione `[[1,0,24],[0,1,0]]`
+   pur avendo `layoutPositioning: AUTO` e `layoutSizingHorizontal: FILL`, uno stato che
+   l'auto-layout non produce. Né rimettere `FILL` né **reinserire il figlio** l'hanno sciolta;
+   ha ceduto solo assegnando `x = 0` esplicitamente. Ora la didascalia è a filo con la
+   tabella: stessa x, stessa larghezza 800, variante 368px.
+
+   **Due lezioni di metodo, entrambe costate un giro.**
+
+   La prima: avevo censito l'atomo in ogni suo campo e dichiarato «combacia col kit», ma non
+   avevo guardato il **guscio che lo contiene**. Un componente giusto dentro un contenitore
+   che lo ristila rende sbagliato lo stesso.
+
+   La seconda: la misura via API diceva `captionLeft: 0, aligned: true` mentre lo **screenshot
+   del nodo tornava 776px invece di 800**. Due metodi indipendenti in disaccordo, e aveva
+   ragione il render. `absoluteBoundingBox` può restituire una posizione già riconciliata
+   mentre il `relativeTransform` è ancora sporco: **la larghezza del PNG restituito da
+   `get_screenshot` è il controllo incrociato più economico che ci sia**, e va usato quando
+   una geometria «risulta giusta» ma qualcosa non torna a occhio.
+
+   Nota API: `editComponentProperty` **rifiuta la `description` sulle property BOOLEAN**
+   (`Must pass in valid name, defaultValue, preferredValues, description, or slotSettings`,
+   anche passando `name` insieme). Le descrizioni funzionano sugli slot; per le booleane la
+   spiegazione sta nel commento del template.
 5. Aggiungere la property per il lato dell'immagine a
    `.atom/pill-showcase/image/verticale` (A6): la variante `right` del genitore è oggi
    incompleta per la stessa ragione.

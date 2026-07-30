@@ -23,6 +23,28 @@ const placementClass = instance.getEnum('placement', {
   bottom: ' caption-bottom',
 })
 
+// `figcaption-light` porta il fondo a bianco invece di `#f5f5f7`
+// (core.css 11850). Nel kit vale su 3 dei 4 caption in basso.
+const surfaceClass = instance.getEnum('surface', {
+  default: '',
+  light: ' figcaption-light',
+})
+
+// `bordered` NON emette nulla da qui: la classe `figure-table-bordered` sta sulla
+// <figure> genitore. Serve solo a scegliere la resa, perché il CSS del kit la fa
+// dipendere dall'antenato e in Figma un genitore non può ristilare il figlio di
+// uno slot:
+//   bordered  -> padding 16px 24px, filetto 1px su sinistra/destra/basso, mai in
+//                alto (core.css 11855: `border: 1px solid; border-top: 0`)
+//   non bord. -> padding 16px 0, nessun filetto (11829: border-top-color
+//                transparent)
+// Resta esposta in metadata.props e va tenuta allineata a mano con la BOOLEAN
+// omonima di `Figure/Table`, esattamente come `placement`.
+const bordered = instance.getEnum('bordered', {
+  no: false,
+  yes: true,
+})
+
 // DIVERGENZE FIGMA/CODICE.
 // 1) LA PROPERTY `placement` MANCAVA — AGGIUNTA. `Figure/Table` ha `placement`
 //    (`top`/`bottom`), ma un genitore non può iniettare una classe nel markup di
@@ -47,13 +69,15 @@ const placementClass = instance.getEnum('placement', {
 //    `figure-table-bordered`, che nel kit è la forma più comune (3 occorrenze su
 //    5): la variante riproduce quindi il caso bordato. Aggiungendo quella
 //    property in Figma servirà una seconda variante qui.
+// Ordine delle classi come nel kit: `figcaption figcaption-light caption-bottom`
+// (pills-light-genericform-table.html righe 510, 548, 591).
 export default {
-  example: figma.code`<figcaption class="figcaption${placementClass}"><strong>${title}</strong>${
+  example: figma.code`<figcaption class="figcaption${surfaceClass}${placementClass}"><strong>${title}</strong>${
     showDescription ? figma.code` <span>${description}</span>` : ''
   }</figcaption>`,
   id: 'atom-table-figcaption',
   metadata: {
     nestable: true,
-    props: { placement: placementClass },
+    props: { placement: placementClass, surface: surfaceClass, bordered },
   },
 }
