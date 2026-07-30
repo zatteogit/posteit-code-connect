@@ -501,6 +501,45 @@ in backlog naming.
   che come modi: valutare la migrazione al meccanismo dei modi — M, insieme
   alla rinomina property coordinata coi template.
 
+## Ciclo Display — Containment ⬅ aperto (30/07, notte fonda)
+
+**Censimenti**: tavola Containment (33 set + 8 componenti, 4 sezioni già a
+norma — era la page di riferimento del riordino) contro i contratti kit di
+card (98 blocchi-regola responsive misurati, non 112: numeri veri in
+`core.css:13150-14361` + print `:4772`), tile (`.panel-tile`: niente ombra né
+raggio, bordo `#E2E2E6`), accordion (**né hover né focus né disabled né
+responsive**: le «6 regole» storiche erano dei `.panel-group-pills`), tag
+(**raggio 16px confermato**, `core.css:10423` — il dubbio su `radius/large`
+si chiude: esiste ed è davvero solo-tag) e divider.
+
+**Verificato conforme senza toccare nulla:** cromatura card
+(`semantic/elevation/responsive/border-color` = `#e2e2e6` a xs / `#f3f3f3`
+a sm+, ombra nella composizione «responsive» piatta a xs — il contratto kit
+riga per riga); tile; accordion (`#c6c6c9`); 283 TEXT sorgente tutti con style.
+
+**Fix eseguiti e verificati:**
+- **Il divider legava `neutral/95` (`#f3f3f3`, il grigio-bordo)** dove il kit
+  dice `#f0f0f3` → rilegato a `color/neutral/93`. È la **prima vittima
+  misurata** del nodo «numerazione neutral divergente» (backlog alta): il
+  fix vale per il valore; la rinomina della rampa resta la decisione grossa.
+- **47 binding alla collection esterna `colors` (`🎨 Illu_Cross/Bianco`)** sui
+  badge illustrazione dentro `Card/simple/icon` → rilegati a
+  `Semantic:color/display/surface/default`, lo stesso token del fondo card.
+  **Zero binding esterni residui** sulla page.
+
+**Resta del ciclo (piano):** verifica per-modo dei 12/24 token card costanti
+contro le 199 dichiarazioni responsive censite; il giudizio sull'asse
+`disabled` dell'accordion (il kit non lo ha: invenzione o esigenza — mediazione);
+`card-content-p` vs `body/medium/regular` (fusione, domanda in backlog); i
+**9 main orfani** raggiungibili dalle istanze (fra cui un `button-group/default`
+e un `link` **doppi** rispetto ad Action — instradamento o ri-ancoraggio,
+insieme al Parcheggio n. 2); descrizioni; Data display (Lists/Tables) come
+seconda metà del ciclo; il tema «breakpoint come variante» (14 set su 19) da
+pesare come decisione architetturale. Trovate kit da registrare: 5 classi card
+usate nel markup senza CSS proprio, `.panel-cards-service` stilata in
+`myp.css`, hook JS orfano `.panel-cards-opacity`, refuso kit `cente` a
+`:13823`.
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
