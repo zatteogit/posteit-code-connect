@@ -87,21 +87,44 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Icona `066a-credit-card-m` | creata dall'SVG del kit, pubblicata, agganciata |
 | Didascalia tabelle | 5 varianti, `bordered` + `surface`, a filo con la tabella |
 | Token `*/list/*` | scopati per tipo, via da `ALL_SCOPES` |
+| Scambio delle liste su **Pagine** | 46 contenitori su 51, zero-shift verificato su tutti |
+| 4 ghost main `card/detailed/default/*` | scambiati alla sorgente, 13 riflessi sistemati con loro |
 
 ---
 
 ## 4. Da dove ripartire, in ordine
 
-### 4.1 — Pagine: 60 contenitori lista e 135 voci
+### 4.1 — Pagine: fatto 46 su 51. Restano 5, e non per motivi tecnici
 
-Il conteggio nei documenti (8 contenitori) copriva la **sola Section**. Il totale reale
-è Section 8 ✅, Display 17 ✅, **Pagine 60** ❌. È cinque volte quanto fatto finora, su
-una page che per decisione deve diventare **frame** anziché componenti: va deciso se
-scambiare prima o dopo quella trasformazione. Lo scambio non sarebbe sprecato — un
-frame contiene comunque istanze.
+I «60 contenitori» erano un conteggio di **istanze**, non di nodi da lavorare: 15 dei 60
+sono riflessi di appena **6 nodi sorgente** che vivono dentro altrettanti **ghost main**
+(`parent: null`, `UNPUBLISHED`, su nessuna page). Nodi distinti da lavorare: **51**.
+Fatti **46**, con zero-shift verificato su larghezza, altezza, altezza di ogni voce e
+**testo di ogni voce**. Su Pagine `list/container` è passato da 60 a **5** e
+`.atom/list/item-container` da 137 a **14**.
 
-Procedura collaudata in `INTERNALIZZAZIONE.md`, sezione «La lista». Non improvvisarla:
-le trappole sono specifiche.
+Che quei sei main non stiano su nessuna page **spiega anche perché le sessioni
+precedenti dichiaravano «zero residui» su Section e Display**: un censimento per page
+non può vedere un ghost main. Vale come correzione al metodo, non solo a un numero.
+
+I cinque rimasti aspettano **una decisione di modellazione**, quella che
+`INTERNALIZZAZIONE.md` aveva già aperto sotto «Un secondo prerequisito»:
+
+- **3 contenitori con link *in linea* nel testo** (`3068:30939`, `3070:41475`,
+  `3070:49228`) — un `<a>` dentro la frase. Il componente interno modella l'altra cosa:
+  `link=yes` colora tutta l'etichetta.
+- **2 ghost main `headers/scheda-prodotto/base/{sm,xs}`** con quattro voci, la quarta
+  una **voce-intera-link**. Servono 4 voci contro le 3 di default dello slot, e in un
+  ghost main non si può rimuovere un figlio dello slot.
+
+**Il kit va letto prima di decidere:** `a { color: #0047bb; }` **senza sottolineatura a
+riposo** — l'underline viene solo da `:hover`/`:focus` o dai contesti `.main-pills`,
+`.box-advice`, `.panel-cards .cards-content`. E la sottolineatura in Figma non è coerente
+con se stessa: lo stesso testo è sottolineato in tre contenitori e non nel quarto.
+
+Resoconto completo, con le quattro trappole incontrate, in `INTERNALIZZAZIONE.md`,
+sezione «Fatto: Pagine, 46 contenitori su 51». Non improvvisare il resto: le ricette per
+un contenitore su page e per uno dentro un ghost main sono **diverse**.
 
 ### 4.2 — Quale dei due componenti lista ritirare
 
@@ -197,7 +220,8 @@ Tutte incontrate sul campo, tutte verificate. Il catalogo completo è in
 **«fallisce rumorosamente»** — distinzione che conta, perché le mitigazioni sono
 opposte.
 
-Le sei che mordono più spesso:
+Le dieci che mordono più spesso — le ultime quattro raccolte sullo scambio delle liste
+di Pagine:
 
 1. **`clone()` perde i `componentPropertyReferences`.** Il layer clonato smette di
    rispondere alla property, in silenzio. Riagganciare a mano e verificare.
@@ -215,6 +239,21 @@ Le sei che mordono più spesso:
 6. **`absoluteBoundingBox` può essere in anticipo sul proprio `relativeTransform`.**
    La misura diceva «allineato», il render tornava 776 invece di 800. **La larghezza
    del PNG di `get_screenshot` è il controllo incrociato più economico che esista.**
+7. **Su uno slot ancora ereditato, `setProperties` è un override *esclusivo*:** un solo
+   figlio per volta lo tiene, e ogni chiamata azzera i fratelli riportando successo. Si
+   risolve materializzando lo slot (rimuovendo o aggiungendo un figlio) oppure — dove
+   la rimozione è vietata, cioè dentro un ghost main — pre-risolvendo gli id dei nodi
+   TEXT **prima di ogni scrittura** e assegnando `characters` direttamente.
+8. **`swapComponent` conserva il *modo* di sizing, non il *valore*.** Un contenitore
+   `FILL` mantiene la larghezza; uno `FIXED` prende quella del main di destinazione
+   (403 → 360, su 29 nodi). Registrare `layoutSizingHorizontal` nel baseline, non solo
+   la larghezza.
+9. **`skipInvisibleInstanceChildren` va impostato esplicitamente a `false` in ogni
+   chiamata.** Nel file esistono contenitori dentro antenati `visible: false`
+   (breakpoint non attivi): col flag sbagliato i loro figli si leggono come **zero**, e
+   il censimento passa senza aver guardato niente.
+10. **Un guard sul *nome* dell'istanza non regge:** 9 contenitori su 14 si chiamavano
+    «Items number 2» invece di `list/container`. Il criterio è l'identità del main.
 
 E due cose che non sono trappole ma limiti da conoscere:
 

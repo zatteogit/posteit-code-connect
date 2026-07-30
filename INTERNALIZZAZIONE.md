@@ -438,6 +438,101 @@ Pagine è cinque volte Section e Display messe insieme, ed è anche la page che 
 sprecato — un frame contiene comunque istanze — ma va deciso se farlo prima o dopo quella
 trasformazione.
 
+### Fatto: Pagine, 46 contenitori su 51. E «60» era un conteggio di riflessi
+
+Il numero 60 è giusto come conteggio di istanze, ma **non è il numero di nodi da lavorare**.
+Quindici dei sessanta hanno un id nella forma `I…;…`: non stanno su Pagine, sono il riflesso
+di nodi che vivono dentro altri main component. Si riducono a **6 nodi sorgente**. Il lavoro
+vero è quindi **45 contenitori diretti + 6 nei main = 51 nodi distinti**, e i 15 riflessi si
+sistemano da soli quando si sistema la sorgente — la regola «prima la sorgente, poi le
+istanze» applicata alla lettera.
+
+I sei main non stanno su nessuna page. Hanno `parent: null`: sono **ghost main**, componenti
+che Figma tiene vivi solo perché esistono istanze che li referenziano. È la stessa categoria
+di `.atom/list/item-container` (`604:4343`), e **spiega perché i censimenti per page delle
+sessioni precedenti dichiaravano zero residui**: quel residuo non è su una page, quindi un
+censimento per page non lo può vedere. Tutti e sei risultano `UNPUBLISHED`, quindi
+modificarli non raggiunge nessun consumatore.
+
+| gruppo | nodi | riflessi | voci | esito |
+|---|---|---|---|---|
+| Pagine, diretti | 42 | — | 2 ciascuno | **fatto** |
+| ghost main `card/detailed/default/{lg,md,sm,xs}` | 4 | 13 | 3 ciascuno | **fatto** |
+| Pagine, diretti con link **in linea** | 3 | — | 2 ciascuno | da decidere |
+| ghost main `headers/scheda-prodotto/base/{sm,xs}` | 2 | 2 | 4 ciascuno | da decidere |
+
+Residuo su Pagine dopo il lavoro: `list/container` da 60 a **5**,
+`.atom/list/item-container` da 137 a **14** — che è esattamente 3×2 + 2×4, cioè le sole voci
+dei cinque contenitori lasciati indietro. `List/Default` da 18 a **73**.
+
+**Zero-shift dimostrato su tutti e 46**, confrontando larghezza, altezza, altezza di ogni
+singola voce **e il testo di ogni voce** contro il baseline: 42/42 e poi 17/17 (i 4 main più
+i 13 riflessi) con zero differenze.
+
+Il conteggio del documento diceva 135 voci; il censimento ne ha trovate **137**. Il primo
+conteggio che ne trovava 128 era basso per un motivo che vale registrare:
+`skipInvisibleInstanceChildren` era `true` e scartava figli invisibili. Su questa page conta
+davvero — `3050:39143` vive dentro un antenato `visible: false` (un `Breakpoint=sm` non
+attivo), e a seconda dello stato del flag i suoi figli si leggono come **zero**. Da qui in
+avanti il flag va impostato esplicitamente a `false` in ogni chiamata, lettura o scrittura.
+
+#### Quattro cose che hanno morso, tutte verificate
+
+1. **`swapComponent` non preserva la larghezza di un figlio `FIXED`.** La nota della sessione
+   precedente («preserva sizing e posizione») valeva per i contenitori `FILL`, che infatti
+   hanno conservato la larghezza al millimetro. I 29 `FIXED` sono passati da **403 a 360**, la
+   larghezza propria del main di destinazione. Il *modo* si conserva, il *valore* no. Vanno
+   riportati a mano, e per farlo serve aver registrato `layoutSizingHorizontal` nel baseline —
+   che il mio primo censimento **non aveva**: l'ho recuperato leggendolo da un gemello intatto,
+   che è l'unico «prima» che resta dopo aver scritto.
+2. **Rinominare un'istanza rende inutile ogni guard sul nome.** Il primo lotto ha rifiutato 9
+   contenitori su 14 perché si chiamavano «Items number 2», «Items Number», «Items number» —
+   non `list/container`. È lo stesso motivo per cui il conteggio per nome non tornava. Il guard
+   giusto è l'identità del main (`mainComponent.parent.id === "263:4162"`), non il nome.
+3. **Su uno slot ereditato, `setProperties` è un override *esclusivo*.** Finché il contenuto
+   dello slot non è stato materializzato, un solo figlio per volta può portare un override:
+   ogni chiamata riporta successo e **azzera in silenzio i fratelli**. Tre chiamate per tre
+   etichette hanno lasciato corretta solo la terza; riscrivendo la prima è saltata la terza.
+   Il sintomo è aritmetico, non nel valore di ritorno — l'altezza del contenitore cala perché
+   le voci tornate al default non vanno più a capo. È il confronto dei **testi** ad averlo
+   preso, non quello dei conteggi.
+4. **Nei ghost main non si può rimuovere un figlio dello slot.**
+   `Error: in remove: Removing this node is not allowed` — mentre sui 42 contenitori
+   raggiungibili da una page la stessa rimozione funziona. Quindi la via d'uscita normale dal
+   punto 3 (materializzare lo slot rimuovendo un figlio) è chiusa proprio dove serve.
+
+   La via che funziona è **bypassare il sistema delle property**: pre-risolvere gli id dei
+   nodi TEXT **prima di qualunque scrittura**, poi assegnare `characters` direttamente. Così
+   i tre override si accumulano, al primo colpo. Le due popolazioni — contenitori su page e
+   contenitori nei ghost main — richiedono ricette diverse, e il censimento che le distingue
+   è il prefisso `I…;…` nell'id.
+
+#### Perché cinque sono rimasti indietro
+
+Non per difficoltà tecnica: per la decisione di modellazione che questo documento aveva già
+aperto e che non è stata presa.
+
+- **I 3 con link in linea** (`3068:30939`, `3070:41475`, `3070:49228`) hanno una voce il cui
+  testo contiene un `<a>` dentro la frase — `segDec: ["NONE","UNDERLINE","NONE"]` e `fills`
+  `mixed`. Il componente interno modella l'altra cosa: `link=yes` colora **tutta**
+  l'etichetta. Riprodurre il link in linea richiede `setRange*` sull'etichetta, e §6 avverte
+  che gli `styledTextSegments` sono condivisi attraverso una property TEXT — quindi va
+  provato con una probe reversibile prima di costruirci sopra.
+- **I 2 ghost main `headers/scheda-prodotto/base/*`** hanno quattro voci, e la quarta è
+  «Link a voce di accordion in altra pagina»: una **voce-intera-link**, il secondo dei due
+  casi del kit. Oggi Figma la rende come testo neutro; `link=yes` la renderebbe come la rende
+  il kit. Ma servono quattro voci contro le tre di default dello slot, e in un ghost main non
+  si può né rimuovere né — presumibilmente — aggiungere.
+
+**Il kit dà la misura, e va letto con attenzione:** `a { color: #0047bb; }` **senza
+sottolineatura a riposo**. L'underline arriva solo da `:hover`/`:focus` o dai contesti
+`.main-pills`, `.box-advice`, `.panel-cards .cards-content a:not(.btn)`. Quindi la
+sottolineatura vista in Figma non è automaticamente corretta: dipende dal blocco del kit in
+cui quella lista si trova. E c'è una spia che dice che non è un contratto: **lo stesso testo
+«Monitoraggio con Cerca Spedizioni…» è sottolineato in tre contenitori e non nel quarto**
+(`3070:61831`, che per questo è stato scambiato con gli altri 42). Un'incoerenza del file, non
+una regola.
+
 ## Ordine proposto
 
 1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno
