@@ -651,12 +651,34 @@ raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
   (`Selects · Sliders · Text inputs · Toggles · Uploads`), gutter 200,
   margini 80 verificati non-negativi, screenshot ok.
 
-**Resta del ciclo:** confronto valore-per-valore delle famiglie principali
-(text-field, select, textarea, toggle/checkbox-radio — i binding campionati
-sono sani ma i valori risolti vanno verificati contro le tabelle del kit);
-vestire il Label del main `.atom/tag` (su Feedback) con un text style — chiude
-per eredità i 4 nodi di Input del backlog «17 Label»; il TEXT sciolto `25%`
-(`3665:27922`, style MIXED) nel frame upload; descrizioni dei 22 set; passo 5.
+**Seconda tranche (30/07, notte):**
+
+- **Il backlog «17 Label» è chiuso con un solo style.** Creato
+  `component/tag/label` (body extrasmall + semibold, gli stessi token che i 7
+  Label dei main `.atom/tag` legavano per nodo — nessuno style esistente aveva
+  quella combinazione) e vestito sui 7 main su Feedback: i 4 di Input e i 6 di
+  Section seguono per eredità. Verificato: 4/4 su Input, zero scoperti nel set
+  `toggle/boxed-group`.
+- **Il TEXT «25%» non era un difetto**: due segmenti con due style legittimi
+  (`body/extrasmall/strong` + `regular`) — il MIXED era la somma, non una
+  scavalcata.
+- **Confronto valore-per-valore dei campi**: h40 ✓, active 2px `#0047bb` ✓,
+  error/warning/valid ✓, disabled tratteggiato ✓, textarea raggio 8 ✓ — e
+  **un solo scostamento, sistematico**: il bordo a riposo legava
+  `color/display/border/default` (`#e2e2e6`) dove il kit dice `#909194`
+  (`$color_neutral_60`, `core.css:5090`). Rebind su `Semantic:color/neutral/60`
+  (la grammatica già usata dai token delle liste): 14 stroke su text-field,
+  select, textarea, search e OTP. E le tessere square-control avevano lo
+  stesso token dove il kit ha `#D8D8D8` **hardcoded anche nel kit**: creato
+  `Component:square-control/border-default` = #D8D8D8 (la regola di
+  `modal/title`: decisione di componente che il semantico non può nominare) e
+  legato sulle 3 varianti default. Riverifica: 4/4 valori = kit.
+- **Descrizioni**: 15 set principali con classe kit e `file:riga`.
+
+**Resta del ciclo:** confronto fine di toggle/switch e slider (il kit non ha
+regole slider in core.css: da capire il riferimento); variante mobile
+`select-cyan` non modellata (valutare se serve); descrizioni degli atom
+restanti; passo 5 con retrospettiva.
 
 **In backlog (nuove):** incoerenze di naming fra set (`state` vs `status`,
 `active` vs `focused`, il valore con spazio `"enabled error"`) — rinomina da
