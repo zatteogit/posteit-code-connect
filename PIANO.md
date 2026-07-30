@@ -296,6 +296,37 @@ token di componente: `component/<famiglia>/[<elemento>/]<proprietà>`. Quella si
    alfabeticamente, perché non ha presenza negli Assets e quindi non c'è nessun ordine
    di pannello da rispecchiare.
 
+   **Color e Typography rifatti da zero.** Entrambi avevano lo stesso difetto, ed era
+   grave: **le etichette erano scritte a mano e non corrispondevano più ai token.** Il
+   board diceva `Primary-25`, `Secondary-87`, `Heading 1`, `Body xl`; nel file i token si
+   chiamano `color/blue/25` e gli style `heading/extralarge`. Chi leggeva quel
+   campionario e poi cercava nel picker **non trovava niente** — il caso limite di
+   «un campionario con valori scritti a mano è una bugia che aspetta di succedere».
+
+   `Color` ora ha, con ogni campione **legato** al token e i nomi veri:
+   - **Brand** (i tre colori istituzionali) e le **rampe primitive complete**, 46
+     campioni su 12 tinte, ordinate per luminosità;
+   - **Semantic — i ruoli**, 107 campioni raggruppati per scopo (text, display,
+     interaction, feedback, neutral, accessibility…), ognuno con la primitiva su cui
+     atterra: **è il livello che si consuma disegnando, e prima non c'era affatto**;
+   - **Theme — i tre modi affiancati**: tre colonne, ognuna un frame col modo impostato,
+     gli stessi otto ruoli che cambiano da soli. È la vista che dimostra il tema;
+   - **Contrasto**, WCAG AA per ogni coppia in ogni modo. Tutte e 12 passano
+     (`light` 17.09:1, `dark` 21:1, `on-brand` 12.10:1 su testo/superficie).
+
+   `Typography` ora ha 50 righe — heading, body, component — dove **il campione è
+   renderizzato dal text style vero**, non è un'immagine di come dovrebbe venire. E
+   segnala in blu **quali style cambiano dimensione col breakpoint**: era il
+   comportamento più importante del file e il vecchio board non lo mostrava.
+   Il board segnala anche i difetti: la riga rossa su `hero-heading` è il legame
+   rotto ancora aperto.
+
+   Un errore mio, corretto dal board stesso: la prima tabella di contrasto dava
+   `on-brand` come **fallito** perché il mio resolver non seguiva gli alias fuori dal
+   file, e la superficie brand arriva dal brand book. Un rosso falso manda a caccia di
+   un problema che non esiste: ora il resolver segue anche i remoti, e ciò che resta
+   irrisolvibile viene **dichiarato** invece di bocciato.
+
    **Sistemato anche quanto c'era già:** le tre sottosezioni di `Typography` si
    chiamavano `typography/global/headings|body|label` — con lo **slash**, che è il
    separatore di cartella e violava il criterio appena scritto: ora `Headings`, `Body`,
