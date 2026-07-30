@@ -54,9 +54,18 @@ argomento per lo strato-cuscinetto (`tag/radius → radius/large`) cade perché
 Non cancellati di proposito: codificano la variante pop misurata sul kit e
 serviranno ai cicli di categoria. In backlog.
 
-**Cosa resta della forma A** (lavoro dei cicli, non di oggi): portare in `Semantic`
-i ruoli tipografici che vivono in `Responsive` (gli 11 `semantic/typography/*`),
-così che chi cerca «heading size medium» lo trovi sempre nello stesso posto.
+**Il secondo pezzo della forma A — fatto anche questo (30/07, tarda sera):** gli
+11 ruoli tipografici che vivevano solo in `Responsive` ora esistono in `Semantic`
+(`typography/heading/size/{medium,large,extralarge}`, line-height e
+letter-spacing omologhi, `typography/body/{size,line-height}/large`) come **alias
+al gemello di `Responsive`**, ognuno con la `$description` che dichiara come varia
+— l'obbligo del meccanismo A. I **23 legami dei 14 text style** che puntavano ai
+gemelli sono stati ripuntati sui ruoli: ora ogni style lega `Semantic` (o
+`Typography Variant`/`Component` per il tier componente), e chi cerca «heading
+size medium» lo trova sempre in `Semantic`. Verificato: zero style residui sui
+gemelli, alias corretti su tutti e 11, i 44 ruoli preesistenti restano a un salto
+dalla primitiva. Chiuso di conseguenza anche il buco `body/size/large` che era in
+backlog. I gemelli in `Responsive` restano: sono il portatore dell'asse.
 
 Il resto di questa sezione è il resoconto della discussione com'era prima della
 decisione, e resta come documentazione del ragionamento.

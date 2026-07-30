@@ -81,7 +81,18 @@ Il criterio è quello generale del file: **una variabile vive nella collection d
 lungo cui varia**, e il prefisso di tier si scrive solo dove la collection non lo dichiara
 già.
 
-### 3.1 — `Semantic`, 44 token · nome `typography/*` · un modo
+> **Aggiornamento 30/07 sera (forma A):** `Semantic` contiene ora anche gli **11
+> ruoli che variano** — `typography/heading/{size,line-height,letter-spacing}/{medium,large,extralarge}`
+> e `typography/body/{size,line-height}/large` — come **alias al gemello di
+> `Responsive`**, ognuno con la `$description` che dichiara la variazione (dal
+> nome non si vede: è il costo documentato del meccanismo). I 23 legami dei 14
+> text style che puntavano ai gemelli sono stati ripuntati sui ruoli: **ogni
+> style lega ora `Semantic`** (o `Typography Variant`/`Component` per il tier
+> componente), e «heading size medium» si trova sempre in `Semantic`. I gemelli
+> in `Responsive` restano come portatori dell'asse. Chiuso così anche il buco
+> `body/size/large` segnalato in backlog. Totale tipografici in `Semantic`: 55.
+
+### 3.1 — `Semantic`, 44 token costanti · nome `typography/*` · un modo
 
 Costanti su **tutte e otto le celle**. Stanno qui e non in `Responsive` per una ragione
 che si vede a schermo: in `Responsive` ogni nodo che li consuma mostrerebbe la **tendina
@@ -140,6 +151,10 @@ tratta come passo.
 Variano lungo almeno un asse. Qui il prefisso `semantic/` **resta**, perché la collection
 dichiara l'**asse** e non il tier, e nella stessa collection convivono anche
 `component/*` e `tech/*`.
+
+> Dal 30/07 sera **nessuno style li lega direttamente**: sono consumati attraverso
+> i ruoli-puntatore di `Semantic` (nota in testa a §3). Restano qui come portatori
+> della variazione.
 
 | Token | default (xs·sm·md·lg) | pop (xs·sm·md·lg) |
 |---|---|---|

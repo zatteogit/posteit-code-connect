@@ -181,6 +181,15 @@ di istanza** già override-materializzate, e la riscrittura è andata a segno in
 **una passata** — le cinque passate storiche di Backup servono solo quando gli override
 non sono ancora materializzati.
 
+**Completato in tarda serata anche il secondo pezzo della forma A:** 11 ruoli
+`typography/*` creati in `Semantic` come alias ai gemelli di `Responsive` (con
+`$description` che dichiara la variazione), 23 legami di 14 text style ripuntati,
+zero residui. `Semantic` sale a 195. E la questione `on-brand` è chiusa: la
+collection ha **due** modi come il kit (`.mode-light` 180 · `.mode-dark` 308
+occorrenze); le board di Foundations dichiaravano «3 modi» e sono state corrette
+(tre TEXT su «Theme — i due modi» e «Le collection»). Se `on-brand` debba nascere
+— come tema o come variante di componente — è nel Parcheggio (n. 9).
+
 ### Fatto il 30/07
 
 **Scopatura.** 508 variabili scopate: 119 fuori Personas con regola per suffisso
@@ -213,14 +222,15 @@ era il valore *risolto* dal mio stesso resolver.
 
 ### Stato delle collection
 
-Misurato il 30/07 sera, dopo lo scioglimento di `Component` — **920 variabili**,
+Misurato il 30/07 sera, dopo lo scioglimento di `Component` e gli 11 ruoli
+tipografici — **931 variabili**,
 zero alias pendenti, zero deleted-still-bound, zero dangling sulle pagine
 ricontrollate:
 
 | Collection | Var | Modi | Ruolo |
 |---|---|---|---|
 | `.Primitives` | 132 | 1 | primitive, privata |
-| `Semantic` | 184 | 1 | semantica senza assi (44 tipografici inclusi) |
+| `Semantic` | 195 | 1 | semantica senza assi (55 tipografici inclusi: 44 costanti + 11 ruoli-puntatore verso `Responsive`) |
 | `Responsive` | 153 | xs/sm/md/lg | asse responsive |
 | `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
 | `.Content` | 1 | 1 | contenuto di prodotto (`copyright-year`, 129 binding nel Footer) |
@@ -580,6 +590,10 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
    board e container del file seguono il kit. Correggere i due token significa
    dichiarare che i modi valgono le soglie del kit — coerente col resto, ma va
    confermato prima di ricalibrare 231 variabili. Vedi Ciclo 0.
+9. **Il modo `on-brand` di `Theme`.** Non esiste né nel file né nel kit (che ha solo
+   `.mode-light`/`.mode-dark`); serviva l'idea per gli elementi appoggiati sul giallo
+   brand. Da decidere se nascere come terzo modo di tema o come variante di
+   componente — la vecchia scheda di Foundations lo dichiarava già aperto.
 
 ## Backlog
 
@@ -591,7 +605,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | **La numerazione `neutral` di Figma non è quella del kit**: `#f0f0f3` è `$color_neutral_95` nel codice e `neutral/93` in Figma; `neutral/95` è `$border_default`, che neutral non è | S | **alta** | Stesso nome, due colori. Figma ha infilato `$border_default` e `$color_base` nella rampa spostando tutto sopra `90` |
 | **1887 vettori d'icona legati al nero puro** (`color/neutral/0`), mentre il kit dipinge le icone `#1a1c1e` | M | media | Tutti opachi, nessuno nascosto. Domanda aperta: inchiostro segnaposto sovrascritto dall'istanza, o icone sistematicamente una tacca più scure? Serve leggere gli override — ciclo delle icone |
 | **5 semantiche battezzate su un componente**: `color/card/{dark,media,recommended}-surface`, `color/list/check-surface`, `color/table/overflow-indicator` | S | media | E `Responsive:component/card/*` le riespone con lo stesso nome: due strati che dicono «card». Tre hanno un ruolo vero (`display/surface/{dark,media,recommended}`), `table/overflow-indicator` è genuinamente di componente |
-| `typography/body/{letter-spacing,paragraph-spacing}/large` esistono ma `body/size/large` **no** | S | media | Due token per un ruolo «body large» che non ha una dimensione. O manca la taglia, o sono orfani: verificare su `.fs-*` |
+| ~~`typography/body/{letter-spacing,paragraph-spacing}/large` esistono ma `body/size/large` **no**~~ | — | — | **risolto il 30/07 sera**: `typography/body/{size,line-height}/large` ora esistono in `Semantic` come ruoli-puntatore verso `Responsive` (forma A) |
 | `.Primitives:color/orange/**focus**` e `color/white/**overlay-80/90**` sono nomi di ruolo dentro rampe primitive | S | bassa | Violazione di tier oggettiva. `overlay-*` andrebbe espresso come variante di alpha |
 | `radius/large` (16px) lo usa **solo** `component/tag/radius` | S | bassa | Il kit ha un raggio solo. Verificare al ciclo dei tag se quel 16px esiste davvero nel codice |
 | **I 6 `Responsive:semantic/elevation/raised/*` sono costanti su tutti e 4 i modi**: puri passaggi dei token di `Semantic`. L'effect style `elevation/raised` potrebbe legare direttamente `Semantic`, e quei 6 uscire da `Responsive` | S | media | 1247 consumatori sullo style, ma il rebinding è sullo **style**, non sui nodi. È la pulizia dei costanti applicata all'elevazione |
@@ -621,7 +635,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
 | ~~`component/list-item/size` in Typography Variant: unico orfano senza alias entrante~~ | — | — | **risolto**: rinominato `component/list-item/font-size` il 30/07, e dal 30/07 sera lo lega direttamente il text style `component/list/list-item` (forma A) |
 | **4 gemelli pop orfani in `Typography Variant`**: `component/{area-heading,panel-card/heading}/{font-size,line-height}` — con lo scioglimento di `Component` hanno perso l'unico alias entrante e nessun portatore li consuma | S | bassa | **non cancellare**: codificano la variante pop misurata sul kit (24→28, 36→42, 20→28, 30→42); i consumatori arriveranno coi cicli di categoria (Section per area-heading, Containment per panel-card) |
-| **Il modo `on-brand` di `Theme` non esiste nel file**: la collection ha `light/dark`, ma PIANO (contrasti Foundations: «on-brand 12.10:1») e la board Theme lo danno per esistente | S | media | capire se è stato rimosso o mai creato; se la board Foundations mostra tre colonne, la terza non sta misurando un modo |
+| ~~**Il modo `on-brand` di `Theme` non esiste nel file**~~ | — | — | **chiuso il 30/07 sera**: la collection ha 2 modi come il kit; le board di Foundations che dichiaravano «3 modi» sono state corrette. La scheda della collection ammetteva essa stessa che on-brand «non ha controparte nel codice». Se debba nascere → Parcheggio n. 9 |
 | `Responsive`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
 | ~~`.context-specific/` → `.legacy/`~~ | — | — | **fatto**: `.legacy/accordion-header/search/{child,parent}`, entrambi `UNPUBLISHED` (331 e 5 istanze — il rename non le tocca, seguono il main). Descrizione aggiunta che dice la cosa utile: fuori dal DLS, non usare per lavoro nuovo, per un accordion c'è `Accordion/Default`. La lane si chiama ora «Legacy — fuori dal DLS, non usare per lavoro nuovo». I 2 template Code Connect rinominati di conseguenza, `tsc` e `parse` puliti a 271 |
 | Ritiro dei 2 `.legacy/` | M | bassa | ha 331 istanze vive: va migrato prima, e annunciato. Non è urgente perché il prefisso ora dice già di non usarli |
