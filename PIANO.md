@@ -528,6 +528,45 @@ chiama «the template's own layout is a token layer» qui esiste. Manca la **doc
 Foundations ha solo Color palette e Typography. Mancano **Spacing, Elevation, Radius,
 Grid & layout**. In backlog, ed è parte del Ciclo 0.
 
+## Ciclo Action ⬅ aperto (iniziato il 30/07 sera)
+
+**Fatto, verificato per numero e per schermo:**
+
+- **Censimento doppio** (agenti read-only): tavola Action (15 set + 2 componenti,
+  4 sezioni) contro il contratto `.btn-*` del kit (`core.css:9931-10440`: stati
+  completi con disabled a 10341-10372, hover `#4270e4`, active `#00297a`, focus
+  solo outline `#E47701`; niente `.display-pop`; responsive quasi tutto
+  ripetizioni di valori — classi opt-in `.btn-*-responsive`, non media-driven).
+- **`button/href`: asse `state` completato con `disabled`** (kit 10341-10372):
+  +22 varianti (11 On Light + 11 On Dark), 102 → 124, clonate dalle `enabled`
+  con `componentPropertyReferences` riagganciati a mano (trappola 1) e ripittura
+  sulla convenzione di famiglia (`Semantic:color/interaction/default/*/disabled`;
+  fondo secondary: `Theme:surface` in light, `Theme:interaction/background` in
+  dark — il kit usa `!important`, quindi il bianco vince anche in dark).
+- **Fondo `#fff` del secondary enabled** (kit r. 10050): fill `Theme:surface`
+  aggiunto dove mancava — 4 varianti href On Light, 1 `button/default/on-light`,
+  1 `button/icon/on-light` (2 l'avevano già: il difetto era a macchia, ora
+  uniforme).
+- **Singleton `button href/secondary/button/xs/disabled/false/before` assorbito e
+  cancellato**: 77/77 istanze vere scambiate sulla variante nuova del set
+  (riflessi a zero da soli), comprese 73 dentro ghost main. Legava una variabile
+  **deleted-still-bound** della `Theme` locale (`component/action/button/icon/disabled`),
+  che con lo scambio perde l'ultimo consumatore noto.
+- **Ordine della tavola** (livello sezioni): rinomina `Button groups · Buttons ·
+  Href buttons · Links`, fila unica a `y=0`, gutter 200, ordine alfabetico.
+
+**Resta del ciclo:** passo 1 sulle altre famiglie della page (`link/default`,
+`button-group/*`, chip) contro il kit; passo 3 puntuale (verifica visiva a
+soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
+dentro le sezioni e descrizioni dei componenti; passo 5 con retrospettiva skill.
+
+**Trovate nuove (in backlog):** la famiglia di **~20 ghost COMPONENT_SET**
+`pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`,
+`pattern/pagina-brand/2+2card` (ospitavano 73 istanze del singleton); 3 istanze
+a 34px portate a 36 dallo swap (trappola 8, dentro ghost condannati);
+`button/text/on-brand` senza `disabled` — il kit non ha un contesto on-brand,
+legato al Parcheggio n. 9.
+
 ### Le categorie, in ordine (dopo il Ciclo 0)
 
 Action → Input → Navigation → Display → Feedback → Section → Template → Pagine.
@@ -646,8 +685,10 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | Manca la categoria `Overlays` (Popover è in Feedback, `template-modale` su Backup) | S | media | categoria standard in tutti i sistemi |
 | `Section` è un tier, non una funzione: intruso nella tassonomia funzionale | S | bassa | rinominare `Patterns`/`Blocks` o accettare |
 | Riprendere Pagine → frame: diagnosi degli 8, 24 set, 12 template CC restanti, `template-modale` | L | media | decisione già presa; stato congelato sopra |
-| `button/href`: varianti `disabled` mancanti (kit 10341–10372), riassorbire il singleton da 44 istanze | M | alta | non distruttivo |
-| `button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050) | M | media | valutare prima sulle 597 istanze |
+| ~~`button/href`: varianti `disabled` mancanti, riassorbire il singleton~~ | — | — | **fatto (Ciclo Action, 30/07 sera)**: +22 varianti disabled, singleton assorbito (77 istanze) e cancellato |
+| ~~`button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050)~~ | — | — | **fatto (Ciclo Action)**: fill `Theme:surface` su href (4), `button/default/on-light` (1), `button/icon/on-light` (1) |
+| **~20 ghost COMPONENT_SET** `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`, `pattern/pagina-brand/*` (`parent: null`) | M | media | emersi assorbendo il singleton; stessa cura dei capitoli 1-3: `page.appendChild(main)` o ritiro — materiale da prototipo, probabilmente legato a Backup |
+| **Cercare altri binding a variabili `Theme` cancellate** (deleted-still-bound): `component/action/button/icon/disabled` ne era una | S | media | il censimento `bindingTargets` della skill li separa; girarlo sulle page vive |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
 | Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
 | ~~Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo~~ | — | — | **fatto**: le due copie sono ora identiche, e la sincronizzazione va rifatta a ogni retrospettiva |

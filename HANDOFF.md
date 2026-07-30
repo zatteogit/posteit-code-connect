@@ -279,6 +279,7 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Pagine → frame (ex capitolo 5) | **interrotto a metà**: 5 set su 29 convertiti in 20 frame (pilota zero-diff; 8 frame con diff di soli conteggi da spiegare), gusci cancellati, frame su «Pagine di esempio» — stato e ripresa in `PIANO.md` |
 | Riordino (fase propedeutica) | page senza WIP (`Backup` = ex Pagine, «Pagine di esempio» nuova casa dei frame), 10 sezioni nominate, 4 randagi eliminati, `.Primitives` privata, page Template (vuota) eliminata — criterio in `PIANO.md` |
 | Scioglimento di `Component` (forma A, Ciclo 0) | 26 token cancellati dopo ripuntamento di 2 style, 425 legami-sorgente e override; collection ridotta a `modal/title/*` (26/37 letterali dal kit); zero dangling verificati — resoconto in §0 |
+| Ciclo Action, prima metà | `button/href`: +22 varianti `disabled` (kit 10341-10372), singleton assorbito (77 istanze) e cancellato; fondo `#fff` del secondary enabled uniformato su 3 set (kit r. 10050); tavola in fila `Button groups · Buttons · Href buttons · Links` — stato e restante in `PIANO.md` |
 
 ---
 
