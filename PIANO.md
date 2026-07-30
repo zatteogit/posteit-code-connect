@@ -296,7 +296,44 @@ token di componente: `component/<famiglia>/[<elemento>/]<proprietà>`. Quella si
    alfabeticamente, perché non ha presenza negli Assets e quindi non c'è nessun ordine
    di pannello da rispecchiare.
 
-### ⚠ La soglia dei breakpoint: Figma e il kit non dicono la stessa cosa
+   **Sistemato anche quanto c'era già:** le tre sottosezioni di `Typography` si
+   chiamavano `typography/global/headings|body|label` — con lo **slash**, che è il
+   separatore di cartella e violava il criterio appena scritto: ora `Headings`, `Body`,
+   `Label`. E dentro ognuna il frame si chiamava **`Global colors`**, copiato dalla
+   tavola dei colori: un campionario tipografico intitolato «colori globali» manda fuori
+   strada chi cerca. Ora `Headings — campionario` e simili.
+
+### Le soglie dei breakpoint: corrette (30/07)
+
+Il kit è **Bootstrap 3**: `xs <768 · sm 768–991 · md 992–1199 · lg ≥1200`. I due token
+di intervallo dichiaravano invece le soglie Bootstrap 4/5 (576/768/992). Corretti:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `tech/viewport/min-width` | **360** | 768 | 992 | 1200 |
+| `tech/viewport/max-width` | 767 | 991 | 1199 | 9999 |
+
+`xs` parte da **360 e non da 0**: è il **viewport minimo che il team supporta**, una
+decisione nostra e non una soglia del framework. Scritto nella descrizione del token,
+così non torna a sembrare un residuo.
+
+**Il censimento prima di scrivere era indispensabile:** quei due token hanno **1403
+binding sui nodi** (Backup 1070, Pagine di esempio 184, Section 144, Overlays 5), su
+`minWidth`/`maxWidth` delle varianti di breakpoint — sono il meccanismo con cui ogni
+variante è vincolata al proprio intervallo. Non era una modifica a due valori.
+
+E ha smontato la mia previsione: **buona parte delle board era già sulla griglia
+Bootstrap 3** (`sm @ 768` ×11, `md @ 998` ×10, `lg @ 1200` ×11 su Section) — erano i
+token a essere sfalsati, non le board. Su Section ~30 nodi su 106 hanno cambiato
+larghezza, e **non per clamp dal minimo** come avevo previsto: 24 sono *cresciuti*
+perché vincolati dal **massimo** (da 575 a 767, il nuovo tetto di `xs`). Le coppie
+modo/larghezza ora tornano tutte: `xs` a 360/414/767, `sm` a 768/991, `md` a
+992/998/1024/1199, `lg` a 1200/1281/1334.
+
+Da guardare nel passo responsive: un residuo `sm @ 767` e alcuni nodi senza modo
+esplicito (a 1025 e 1033) che ereditano il default della collection.
+
+### ⚠ Storia: come era prima della correzione
 
 Emerso costruendo `Grid & layout`, ed è la cosa più consequenziale trovata nel Ciclo 0
 perché tocca il **passo 3 di ogni ciclo futuro**.
@@ -491,6 +528,8 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| **Descrizioni**: scritte **202**, restano **707** | M | media | fatte: `Theme` 8 scritte a mano (ognuna porta una decisione), `spacing` 23, `radius` 4, `stroke` 3, `elevation` 12, `tech/*` 36, `.Primitives` 116 con la stessa guardia («esiste per essere referenziata, non consumata»). Restano: `Semantic` colori **100** — sono ruoli e meritano testo scritto a mano, non un template; `Breakpoint` `component/*` **183** → nei cicli di categoria, dove si legge il kit per quella famiglia; `.Personas` **399** → contenuto di prototipazione, valore basso; `Typography Variant` **24** |
+| Foundations: **34 nodi TEXT senza text style** (29 in `Color palette`, 5 in `Typography`) | S | media | non li ho ristilizzati alla cieca: uno stile applicato a occhio cambia la resa. Vanno verificati uno a uno contro il valore corrente, come per i binding rotti |
 | ~~2 text style senza binding delle celle tabella~~ | — | — | **cancellati**: il kit non dichiara tipografia sulle celle (`.table > … > th, td` r. 11860–11870 dà solo `line-height: 1.5rem`, il resto eredita da `body`: 16/400/Inter, r. 133–142). Legati correttamente sarebbero stati identici a `body/medium/regular` e `/strong`, che già esistono. 0 consumatori entrambi |
 | **`component/abstract/hero-heading`: 2 binding dangling residui** (`fontSize` 28, `letterSpacing` 0.19) — 16 consumatori | S | alta | nessun token vivo risolve a 28 e 0.19 **in tutti i modi** avendo il ruolo giusto: solo primitive (salto di tier) o token che variano. Serve la regola del kit per l'hero: probabilmente un `component/abstract/hero-heading/{font-size,letter-spacing}` in `Breakpoint` coi valori per modo. **Ciclo Section.** Il `lineHeight` (36) è già stato corretto su `heading/line-height/medium`, valore-esatto |
 | `component/card/card-content-p` **duplica `body/medium/regular`**: stessi valori risolti (16/24/0/400/Inter), 90 consumatori contro 1560 | M | media | uno style di componente che non aggiunge niente al semantico. Valutare la fusione nel **ciclo Containment**: è anche la domanda «il testo della card deve poter divergere da body?» |
