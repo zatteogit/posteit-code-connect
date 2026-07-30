@@ -87,11 +87,30 @@ reconciled, the transform was not. Hence:
 > 129 bindings on one of its variables and 117 on another. Query all three before the
 > word "unused" appears in a sentence, and name the carriers you covered.
 
+> **And the mirror, which is the one that ends in a delete: zero *node* bindings does
+> not mean unused — the component tier holds tokens alive.** Eleven semantic tokens
+> scanned to zero across every live page; six of them were aliased by component tokens
+> (`component/tag/padding-x`, `component/list/item/gap/media`, `component/tile/radius`)
+> and were load-bearing. Only five were really dead. A node census answers "does anything
+> *touch* this directly", never "is this used" — the whole point of a tier is that its
+> consumers reach it through the tier above. Run the alias graph and the node scan in the
+> same breath, and let the delete list be the **intersection** of the two zeros.
+
 > **Reparenting invalidates every earlier page-scoped census.** A three-page scan
 > reported zero leftovers just before a delete; the full thirteen-page scan found 24 —
 > on a page that had received a moved section earlier *in the same session*. After any
 > reparenting, re-run the census over the whole file: the "before" you are trusting
 > describes a layout that no longer exists.
+
+> **A rename is not finished until the boards that document the token agree — and they
+> print the name in a different form than you searched for.** After renaming
+> `radius/sm` → `radius/default`, a sweep for the string `radius/sm` came back clean and
+> the specimen board still read `sm — 8 px`: the labels print the **leaf**, not the path.
+> Deleting tokens is worse — the specimen rows survive as orphans bound to nothing, and
+> a card sized `FILL` keeps the height of its tallest sibling, so removing four of five
+> rows leaves a correct-but-empty 406px box. Search for the leaf, the path *and* the
+> value; then look at the board. Documentation that silently disagrees with the tokens
+> is worse than none, because it is the thing people read instead of the picker.
 
 **The cheapest independent method is the screenshot's own dimensions.** The PNG
 returned by `get_screenshot` comes back through the render pipeline, not the
@@ -456,6 +475,13 @@ read the message instead of varying the call at random.
 | **…but a slot child cannot be removed when the instance sits inside an unparented main** | `Error: in remove: Removing this node is not allowed`. The same `slot.children[i].remove()` that works on 42 instances reachable from a page fails on an instance nested in a **ghost main** (`parent: null` — a component Figma keeps alive only because instances reference it). So the usual escape from the mutually-exclusive-override trap above is closed exactly where you meet it, and the direct `characters` write is the only route left. Worth knowing before planning a mass edit: the two populations need different recipes, and the census that tells them apart is whether the container's id carries an `I…;…` prefix. |
 | **An `appendChild` into a slot inside a ghost main *evaporates*** | The worst member of this family, because it defeats the standard defence. The append reports success, the child reads back as present **across several subsequent calls, reflections included** — and then silently vanishes, leaving the slot as it was. While "present", its text nodes carry unresolvable ids (`get_characters: Node with id … not found` on an id just read from the tree), which is the one early tell. A single separate-call verification is NOT sufficient here; only a **repeated check some calls later** catches it. The fix is to remove the ghost condition itself: `page.appendChild(main)` re-anchors a `parent: null` component onto the canvas, and from then on append, direct text writes and sizing behave like the page-resident case, with persistence re-confirmed at a distance. (Related: `setProperties` set on a *detached* instance does not survive entry into an inherited slot — label it after the append, with a direct `characters` write.) |
 | Walking up with `.parent` | The getter **throws** on some nodes (`get_parent: Unknown node type`) rather than returning null — so `while (p && p.type !== "PAGE")` does not protect you, because it evaluates `p.parent` first. Wrap every hop in its own `try` and cap the depth. Hit on the first run against a real file. |
+
+**`figma.loadAllPagesAsync()` does not exist in `use_figma`** — it throws
+`"loadAllPagesAsync" is not a supported API`. There is no way to walk the whole file
+from one script: a whole-file node census is *always* a fan-out, one `use_figma` call
+per page, each setting `currentPage` once (§2 of `figma-use`). Build the lookup table
+inside each per-page script with `getLocalVariablesAsync()` and match **by name**, so
+no id has to be carried between calls by hand.
 
 ### 6c. What "one call" actually means
 
