@@ -555,9 +555,24 @@ Grid & layout**. In backlog, ed è parte del Ciclo 0.
 - **Ordine della tavola** (livello sezioni): rinomina `Button groups · Buttons ·
   Href buttons · Links`, fila unica a `y=0`, gutter 200, ordine alfabetico.
 
-**Resta del ciclo:** passo 1 sulle altre famiglie della page (`link/default`,
-`button-group/*`, chip) contro il kit; passo 3 puntuale (verifica visiva a
-soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
+**Passo 1 sulle altre famiglie (30/07, tarda sera):**
+
+- **`link/default` conforme al kit**: enabled `#0047bb` (`label/icon enabled`),
+  hover `label/hover` + `UNDERLINE` — combacia con `a{color:#0047bb}` e
+  `.btn-link:hover` (underline + `#4270e4`, `core.css:10332-10335`).
+- **Chip / button-group: il kit non dà una risposta piena.** Nessuna pagina del
+  kit rende chip, `.btn-filter`, `.btn-radio` o segmented control (147 HTML
+  grep-ati a zero); esistono solo i contratti CSS (`.btn-filter` `#eef0ff`/
+  `#0047bb`, hover solo testo `#4270e4`, `core.css:10024-10040`; `.btn-radio
+  .btn-default.active` `#0047bb` pieno raggio `2rem`, `core.css:6243-6248`) e il
+  toggle JS (`utilita.js:866`). Il modello Figma (unselected solo bordo,
+  selected blu pieno, **hover con fondo `background/hover` e testo inverted**)
+  non combacia con nessuna delle due regole: l'hover pieno è **probabilmente
+  inventato**, ma senza una resa di riferimento è materiale da backlog, non da
+  fix cieco.
+
+**Resta del ciclo:** decidere le chip (sopra); passo 3 puntuale (verifica visiva
+a soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
 dentro le sezioni e descrizioni dei componenti; passo 5 con retrospettiva skill.
 
 **Trovate nuove (in backlog):** la famiglia di **~20 ghost COMPONENT_SET**
