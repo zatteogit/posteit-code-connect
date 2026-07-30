@@ -59,8 +59,36 @@ examples.
 
 ## 3. Name for the Assets panel
 
-Figma derives Assets-panel folders from `/`; canvas position does not control the
-panel. Treat a rename and a canvas reflow as unrelated operations.
+**The panel's hierarchy is `page › outermost named container › the component's own
+`/` path`** — measured on a production file, and consistent with Figma's own wording
+(*"the organization of components mirrors the file's structure … `file > page >
+frame`"*). Three consequences that are easy to get backwards:
+
+- **A section or frame wrapping a family is a folder level.** So a container named
+  after the family it holds produces a redundant hop — `Cards › Card › bg` instead of
+  `Card › bg`. Name the container so it does *not* restate the component prefix: the
+  plural, or the name of the group of families it collects (`Tables & figures` over
+  `Table/*` plus `Figure/*`).
+- **A `/` in a *container* name creates phantom folders.** Documentation shells called
+  `Tier / Public components` split into `Tier › Public components`. Use a dash.
+- **Pages are listed alphanumerically, not in file order** (*"displays pages in
+  alphanumeric order, not the order they are listed in the original file"*). Page
+  order and separator pages govern the canvas and the page list only; in the panel the
+  order is the *name*. A numeric prefix is the only lever, and it costs readability —
+  decide it deliberately rather than discovering it.
+
+And the lever that actually keeps the panel clean is not naming but the private
+prefix: **`.`-prefixed components are absent from the panel entirely**, so a lane
+holding only `.atom/*` never appears there and exists for the canvas alone. Verified
+by exclusion — the two sections missing from a panel listing were exactly the two
+whose every component carried the dot.
+
+Do not add the word "component" to any of these levels: in a panel of components it
+discriminates nothing. It earns its place in *token* names (`component/table/*`),
+where it marks the tier.
+
+Canvas position does not control the panel. Treat a rename and a canvas reflow as
+unrelated operations.
 
 - Give every public family the same shape: `Card/...`, `Table/...`,
   `Accordion/...`. Do not mix flat public definitions with foldered families on

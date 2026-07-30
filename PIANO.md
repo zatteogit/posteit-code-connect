@@ -32,7 +32,18 @@ Prerequisito di tutto: **fondamenta perfette** (Ciclo 0). Poi, per ogni categori
    il file deve essere consultabile, non solo giusto.
 5. **Chiusura** — backlog aggiornato (costo e priorità sulle voci nuove),
    retrospettiva della skill: le trappole incontrate nel ciclo si annotano e, **se
-   serve**, la skill si aggiorna e si rifà l'handoff.
+   serve**, la skill si aggiorna e si rifà l'handoff. La skill sta in
+   `.claude/skills/figma-code-sync/` ed è una **copia** di quella a livello utente:
+   dopo ogni modifica **si sincronizzano** (`cp` in entrambe le direzioni no —
+   il repo è la sorgente), altrimenti divergono in silenzio.
+
+**Retrospettiva del riordino (30/07).** Cinque voci aggiunte alla skill: la gerarchia
+del pannello Assets e l'ordine alfanumerico delle page (`library-surface.md` §3); «zero
+riferimenti» è una claim sui portatori interrogati, e il reparenting invalida ogni
+censimento per page (§1); il censimento che risolve gli alias mente sul livello
+successivo, e il rilevatore di nomi-tautologici spara sui punti zero (§6a); la regola
+del prefisso di tier e la direzione degli alias quando si ricrea in un'altra collection
+(§5); e la ricetta **componente → frame**, che l'API non offre (§6d).
 
 → categoria successiva.
 
@@ -437,7 +448,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | `button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050) | M | media | valutare prima sulle 597 istanze |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
 | Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
-| Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo | S | bassa | sincronizzare |
+| ~~Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo~~ | — | — | **fatto**: le due copie sono ora identiche, e la sincronizzazione va rifatta a ogni retrospettiva |
 | 4 ghost main `card/detailed/default/*` | S | bassa | legato al Parcheggio n. 1 |
 | Tema dark dell'header (`.mode-dark`, kit 8430–8579) | L | bassa | è un lavoro di tema, non di internalizzazione |
 | Pubblicare i 275 template Code Connect | S | bassa | dipende dal Parcheggio n. 7 |

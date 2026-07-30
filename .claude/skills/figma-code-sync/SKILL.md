@@ -80,6 +80,19 @@ reconciled, the transform was not. Hence:
 > a binding inherited from a style, a box reconciled ahead of its transform — in
 > each case the field you read exists and is honest, and still is not what renders.
 
+> **"Zero references" is a claim about the carriers you queried.** Inbound references
+> live in *three* places — other variables (aliases), styles, and nodes — and a token
+> can have none of the first two and hundreds of the third. On one file a collection
+> reported zero inbound aliases and zero style bindings, and a node census then found
+> 129 bindings on one of its variables and 117 on another. Query all three before the
+> word "unused" appears in a sentence, and name the carriers you covered.
+
+> **Reparenting invalidates every earlier page-scoped census.** A three-page scan
+> reported zero leftovers just before a delete; the full thirteen-page scan found 24 —
+> on a page that had received a moved section earlier *in the same session*. After any
+> reparenting, re-run the census over the whole file: the "before" you are trusting
+> describes a layout that no longer exists.
+
 **The cheapest independent method is the screenshot's own dimensions.** The PNG
 returned by `get_screenshot` comes back through the render pipeline, not the
 geometry API, so its width and height are a second opinion for free: 776 against
@@ -315,6 +328,30 @@ headlines:
 - **Name for what it does, not what it is.** `color/brand/green` fails the moment
   the brand turns blue. Ordinal names (`radius/sm`, `space/2`) are primitives, not
   semantics — do not promote them for reading like design words.
+- **Write the tier in the name only where the collection does not already state it.**
+  A collection called `Semantic` full of `semantic/…` variables repeats itself exactly
+  the way a section called `Cards` full of `Card/…` components does in the Assets panel.
+  Strip it — and strip any group that discriminates nothing, such as a `color/` group in
+  a collection whose every variable is a COLOR. But **keep** the prefix where the
+  collection name states an **axis** rather than a tier: in a `Breakpoint` collection
+  holding semantic, component and contract tokens together, the prefix is the only place
+  the tier is recorded. The result looks like an inconsistency and is not — the same tier
+  reads `elevation/*` in one collection and `semantic/elevation/*` in another, because in
+  the first the collection says the tier and in the second it says the axis.
+- **A semantic token named after one component is a role failure, not a misplacement.**
+  The tempting fix is to move it to a component-tier collection; check first whether the
+  component token *already exists* pointing at it. On one file eleven such tokens turned
+  out to be the middle hop of a perfectly canonical `component → semantic → primitive`
+  chain, so there was nothing to move: the defect was that a role serving exactly one
+  component had been given semantic status. Rename it for the role, or collapse the hop —
+  and note that collapsing needs the code to say what the role *is*, so it belongs to
+  per-family work, not to a bulk migration.
+- **When you recreate variables in another collection, check the alias direction.**
+  Aliases must run from more modes to fewer. A token rehoused in a single-mode collection
+  cannot alias a four-mode one without inverting that: walk *down* to a single-mode
+  target, or — where every mode of the intermediate agrees — write the literal. Watch what
+  you land on: following the chain mechanically put one token straight onto a primitive,
+  reintroducing the tier skip the move existed to remove.
 - **Primitives are absolute; the theme lives in the semantic tier.** A primitive
   whose value changes per theme is the anti-pattern.
 - **Theme ≠ mode**, and they are orthogonal. **Figma mode limits are
@@ -373,6 +410,8 @@ result.
 | Clones land on top of their source | In a `COMPONENT_SET` with `layoutMode: "NONE"`, `appendChild(clone)` leaves the clone at the source's exact coordinates. Nothing errors and the census counts the right number of variants; a screenshot shows two where there are five. Lay them out explicitly and resize the set. |
 | `get_metadata` with no `nodeId` | Documented as listing "the top-level pages of the document". On a 14-page file it returned **one**. Get the page list from `use_figma` (`figma.root.children`) before fanning out, or the fan-out silently covers a fraction of the file — and a merged graph built on a fraction reports orphans that are not. |
 | **The user's selection is not readable** | `figma.currentPage` resets to the *first* page on every `use_figma` call, so `currentPage.selection` returns an empty array for a page the user is not on — a plausible "nothing selected" rather than an error. `get_metadata`'s documented "Currently selected nodes" block did not appear either. When someone says "look at the selected node", ask for a name or id instead of hunting. |
+| **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
+| **A "name restates its value" detector fires mostly on legitimate scale starts** | Hunting tautological primitives (`size/160` = 160) on a real collection returned 10 hits of which **9 were false**: `spacing/0`, `radius/0`, `opacity/0`, `letter-spacing/0` — an index 0 whose value is 0 is a scale start, not a defect. Exclude the zero point before reporting, or the one real finding drowns in noise you then have to defend. |
 
 ### 6b. Fails loudly — read the error, fix, retry
 
@@ -425,6 +464,41 @@ subtree.
 support X" from a skill's index. Slots are absent from `figma-use`'s SKILL.md yet
 fully documented in its own `component-patterns.md`. Open the reference, or grep
 `plugin-api-standalone.d.ts` — it is generated, so it cannot lag.
+
+### 6d. Turning a main component back into a frame
+
+There is **no inverse of `createComponentFromNode`**: frame→component exists,
+component→frame does not, and `detachInstance()` only exists on an instance. This comes
+up whenever a page or composition was built as a component and has to become a board.
+
+The tempting route — `createInstance()` then `detachInstance()` — is wrong twice over.
+It cannot carry a `minWidth`/`maxWidth` binding, because those are not overridable on an
+instance (§6a), and it replaces **every descendant with a copy**, putting nested paint
+overrides and explicit variable modes at risk on exactly the content you were trying to
+preserve.
+
+What works, verified zero-diff across 21 fields per variant on a real file:
+
+1. create a frame and copy the **container's own** properties — layout mode and axis
+   sizing, padding, gap, alignment, wrap, clips, radius, fills/strokes/effects, grids;
+2. set the **explicit variable modes while the frame is still empty**, so the mode write
+   never touches text and needs no font load (`setExplicitVariableModeForCollection` is
+   covered by the font-load rule);
+3. re-apply the bindings the container carried (`minWidth`, `maxWidth`, and the paint
+   bindings via `setBoundVariableForPaint`, which returns a **new** paint);
+4. **move the original children in** — `while (src.children.length) frame.appendChild(src.children[0])`,
+   always index 0, which is robust to the array shrinking;
+5. restore each child's `layoutSizingHorizontal/Vertical`, `layoutAlign`, `layoutGrow`
+   and `layoutPositioning` from values **recorded before the move** — `appendChild`
+   ignores `stretchChildOnInsert` (§6a), so children arrive at their own width;
+6. load every font in the subtree *first*, since `appendChild` on nodes with unloaded
+   fonts throws.
+
+Moving the originals rather than copying them is the whole point: only the container is
+new, so nothing inside can silently change, and the before/after signature has to match
+exactly. Stamp the recorded baseline onto the new frame with
+`setSharedPluginData` — then verification is self-checking and needs no hand-copied
+numbers between calls.
 
 ## 7. Breakpoints: two numbers, not one
 
