@@ -99,6 +99,17 @@ geometry API, so its width and height are a second opinion for free: 776 against
 an API-reported 800 is the whole finding. Use it whenever a geometry "verifies"
 but something looks off.
 
+⚠ **But only on a FRAME.** Asked for a **SECTION**, `get_screenshot` renders from the
+canvas origin: a 1120px-wide section came back as 7868px. On frames the PNG has matched
+the API to the pixel every time. So the free second opinion is frame-only — for a
+section, verify the geometry structurally instead.
+
+⚠ **And a section's children carry ABSOLUTE page coordinates**, not coordinates relative
+to the section. Computing a margin as `section.width - child.x - child.width` yields
+nonsense (negative numbers that look like a broken layout) the moment the section is not
+at `x = 0`. Subtract the section's own `x` first. This one produced a false accusation
+against work that was correct — the check was wrong, not the layout.
+
 **And census the container, not only the component.** A component can match the
 code in every field and still render wrong, because the wrapper holding it repaints
 it. One atom verified padding-by-padding sat inside a slot that carried *the same*
