@@ -43,7 +43,7 @@ Feedback): nodi `Label` dentro istanze senza alcuno style. Vanno vestiti con uno
 
 | Collection | Modi | Cosa governa |
 |---|---|---|
-| **`Breakpoint`** | `xs · sm · md · lg` | la larghezza del viewport |
+| **`Responsive`** | `xs · sm · md · lg` | la larghezza del viewport |
 | **`Typography Variant`** | `default · pop` | il registro tipografico «pop» |
 
 Sono **ortogonali**: ogni combinazione esiste, quindi lo spazio dei valori è una
@@ -58,7 +58,7 @@ occorrenze là dentro, **zero** fuori. Non è una scelta di Figma: è come è sc
 codice.
 
 E il modello Figma lo riproduce con precisione. Prendi
-`Breakpoint:semantic/typography/heading/size/large`:
+`Responsive:semantic/typography/heading/size/large`:
 
 | | xs | sm | md | lg |
 |---|---|---|---|---|
@@ -83,8 +83,8 @@ già.
 
 ### 3.1 — `Semantic`, 44 token · nome `typography/*` · un modo
 
-Costanti su **tutte e otto le celle**. Stanno qui e non in `Breakpoint` per una ragione
-che si vede a schermo: in `Breakpoint` ogni nodo che li consuma mostrerebbe la **tendina
+Costanti su **tutte e otto le celle**. Stanno qui e non in `Responsive` per una ragione
+che si vede a schermo: in `Responsive` ogni nodo che li consuma mostrerebbe la **tendina
 dei modi** senza che cambi nulla — una falsa affordance. Prima della migrazione era il
 caso di **1081 nodi su 1409 (77%)** sul solo Containment.
 
@@ -135,7 +135,7 @@ tratta come passo.
 > del footer. Probabile che il footer li abbia come letterale. Da verificare nel **ciclo
 > Section**.
 
-### 3.2 — `Breakpoint`, 11 token · nome `semantic/typography/*` · quattro modi
+### 3.2 — `Responsive`, 11 token · nome `semantic/typography/*` · quattro modi
 
 Variano lungo almeno un asse. Qui il prefisso `semantic/` **resta**, perché la collection
 dichiara l'**asse** e non il tier, e nella stessa collection convivono anche
@@ -159,12 +159,12 @@ Solo **due famiglie** variano già in `default`, e sono l'h1: `heading/{size,lin
 
 ### 3.3 — `Typography Variant`, 24 token · due modi
 
-È il portatore dell'asse pop, consumato **attraverso** `Breakpoint` (23 alias entranti).
+È il portatore dell'asse pop, consumato **attraverso** `Responsive` (23 alias entranti).
 Contiene sia token semantici sia di componente, quindi qui i prefissi di tier **restano**.
 
 **Rinominati il 30/07 in `variant/*`** (11 token): prima si chiamavano
 `semantic/typography/heading/size/large` — **esattamente** come i loro omonimi in
-`Breakpoint`. Strutturalmente serve che esistano entrambi (quello di `Breakpoint` aliasa
+`Responsive`. Strutturalmente serve che esistano entrambi (quello di `Responsive` aliasa
 questo, ma solo nel modo `lg`); nel picker però erano indistinguibili, e chi legava l'uno
 credendo di legare l'altro non aveva modo di accorgersene. Ora: `variant/heading/size/large`.
 
@@ -252,7 +252,7 @@ sono senza legami**.
 
 ## 7. Come è stata fatta la migrazione, e come si riverifica
 
-Il 30/07 i 44 token costanti sono passati da `Breakpoint` a `Semantic`.
+Il 30/07 i 44 token costanti sono passati da `Responsive` a `Semantic`.
 
 **Il cancello di accettazione era la matrice completa**, non il valore risolto: per tutti
 e 55 i token e per tutti e 50 gli style, le **otto celle** `4 breakpoint × 2 varianti`

@@ -249,7 +249,7 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 > ⚠ **Dal 30/07 i nomi dei token sono cambiati**: il prefisso di tier si scrive solo
 > dove la collection non lo dichiara già, quindi `semantic/` e `primitive/` sono
 > spariti dai nomi in `Semantic`, `Theme` e `.Primitives` (in `Theme` anche `color/`).
-> Restano in `Breakpoint` e `Typography Variant`, dove convivono tier diversi. La
+> Restano in `Responsive` e `Typography Variant`, dove convivono tier diversi. La
 > regola completa e la tabella di lettura sono in `PIANO.md`. I documenti storici
 > citano i nomi vecchi di proposito.
 

@@ -173,8 +173,8 @@ apposta: 12 boolean (gli scope non filtrano i picker booleani) e 45 primitive a
 scope vuoti (collection privata: non essere pickabili è l'esito voluto).
 
 **Token di servizio → collection privata.** Le 10 `component/documentation/tier/*`
-erano in `Semantic` e `Breakpoint` con `ALL_SCOPES`, cioè in ogni picker. Erano
-**puri alias** e le 8 in `Breakpoint` avevano **valore identico in tutti e 4 i modi**
+erano in `Semantic` e `Responsive` con `ALL_SCOPES`, cioè in ogni picker. Erano
+**puri alias** e le 8 in `Responsive` avevano **valore identico in tutti e 4 i modi**
 — non variavano lungo nessun asse. Ricreate in **`.Documentation`** (1 modo), con
 scope stretti e `$description`, facendo scendere gli alias su collection a modo
 singolo per non invertire l'invariante. **261 binding ripuntati** su Containment,
@@ -186,12 +186,12 @@ su 82.676 nodi**. Il salto di tier emerso su `tier/header/padding` (aliasava a
 residuo della rinomina di `Theme`: ora `default`. `Personas` → **`.Personas`**
 (contenuto di prototipazione, non design token). I 24 nomi di
 `Typography Variant` armonizzati: via il `-WIP` dai nomi di token, e aggiunto il
-segmento `typography/` che mancava — erano indistinguibili da quelli di `Breakpoint`.
+segmento `typography/` che mancava — erano indistinguibili da quelli di `Responsive`.
 
 **Una lettura sbagliata, corretta dal controllo:** avevo concluso che
 `Typography Variant` fosse una scala tipografica duplicata e morta. È **viva e
 composta correttamente**: 23 delle 24 variabili hanno un alias entrante da
-`Breakpoint`, quindi la catena è `Breakpoint (4 modi) → Typography Variant (2) →
+`Responsive`, quindi la catena è `Breakpoint (4 modi) → Typography Variant (2) →
 .Primitives`, dai più modi verso i meno. Quello che avevo preso per valore letterale
 era il valore *risolto* dal mio stesso resolver.
 
@@ -204,7 +204,7 @@ deleted-still-bound:
 |---|---|---|---|
 | `.Primitives` | 132 | 1 | primitive, privata |
 | `Semantic` | 145 | 1 | semantica senza assi |
-| `Breakpoint` | 231 | xs/sm/md/lg | asse responsive |
+| `Responsive` | 231 | xs/sm/md/lg | asse responsive |
 | `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
 | `.Content` | 1 | 1 | contenuto di prodotto (`copyright-year`, 129 binding nel Footer) |
 | `Typography Variant` | 24 | default/pop | asse tipografico «pop» |
@@ -231,7 +231,7 @@ il nome di un componente** —
 **esiste già al posto giusto**. La catena reale è
 
 ```
-Breakpoint:component/card/media-height → Semantic:size/card/media → .Primitives:size/160 = 160
+Responsive:component/card/media-height → Semantic:size/card/media → .Primitives:size/160 = 160
 ```
 
 cioè componente → semantico → primitiva, la scala canonica dei tre tier. Quelle 11 non
@@ -250,7 +250,7 @@ Stato per token, censito il 30/07:
 
 | | Riferimenti entranti |
 |---|---|
-| `size/card/media`, `color/card/{dark,media,recommended}-surface`, `color/tile/details-surface` | il rispettivo `component/*` in `Breakpoint` |
+| `size/card/media`, `color/card/{dark,media,recommended}-surface`, `color/tile/details-surface` | il rispettivo `component/*` in `Responsive` |
 | le 5 `elevation/drop-shadow/*/card`, `color/table/overflow-indicator` | **nessuno**, né da variabili né da style |
 
 ⚠ Gli effect style **non** legano le 5 di elevazione: l'avevo supposto, ed è falso.
@@ -416,7 +416,7 @@ decisione, che vuole il kit e il ciclo della categoria.
 Perfette vuol dire: passano i criteri della skill **e** combaciano col codice del
 kit. Il perimetro:
 
-- le **collection** (`Theme`, `Semantic`, `Breakpoint`, token di componente): tier
+- le **collection** (`Theme`, `Semantic`, `Responsive`, token di componente): tier
   senza salti, primitive private, scope stretti (mai `ALL_SCOPES`), `$description`
   ovunque, nessun deleted-still-bound, nessun alias a catena dove non è di disegno;
 - gli **style** (text, effect, grid) come portatori che **legano i token**, non li
@@ -457,13 +457,13 @@ Applicato il 30/07 — 292 rinomine, i binding sono per id quindi non si rompe n
 | `.Primitives` | `primitive/` **via** | la collection è il tier |
 | `Semantic` | `semantic/` **via** | idem |
 | `Theme` | `semantic/` e poi anche `color/` **via** | tutte e 8 sono COLOR: `color/` era degenere. Ora legge `surface`, `text`, `interaction/label-on-fill` |
-| `Breakpoint` | `semantic/` `component/` `tech/` **restano** | la collection dichiara l'**asse**, non il tier: qui il prefisso è l'unico posto dove il tier è registrato |
+| `Responsive` | `semantic/` `component/` `tech/` **restano** | la collection dichiara l'**asse**, non il tier: qui il prefisso è l'unico posto dove il tier è registrato |
 | `Typography Variant` | `semantic/` `component/` **restano** | idem, due tier convivono |
 | `.Documentation` | `tier/` **resta** | namespace che può acquisire fratelli (`cover/`, `specimen/`) |
 | `Semantic` | `color/` **resta** | discrimina davvero: 103 color contro elevation, spacing, radius, stroke, size |
 
 **Conseguenza che sembra un'incoerenza e non lo è:** i token di elevazione si chiamano
-`elevation/*` in `Semantic` e `semantic/elevation/*` in `Breakpoint`. Stesso tier, due
+`elevation/*` in `Semantic` e `semantic/elevation/*` in `Responsive`. Stesso tier, due
 scritture, perché nella prima la collection dichiara il tier e nella seconda dichiara
 l'asse.
 
@@ -471,7 +471,7 @@ l'asse.
 `PROPOSTA-TEMA.md`, `INTERNALIZZAZIONE.md`) citano i nomi **vecchi**: sono resoconti
 con una data e non vanno riscritti. Per leggerli: togli `semantic/` e `primitive/`
 dai nomi di token di `Semantic`, `Theme` e `.Primitives`; i `semantic/typography/*`,
-`semantic/elevation/*` e `semantic/layout/*` di `Breakpoint` sono invariati.
+`semantic/elevation/*` e `semantic/layout/*` di `Responsive` sono invariati.
 
 **`.context-specific/` non è un tier, è uno stato** («legacy, fuori DLS»): va rinominato
 `.legacy/` (2 componenti, `accordion-header/search/*`). In backlog.
@@ -569,11 +569,15 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| **I 6 `Responsive:semantic/elevation/raised/*` sono costanti su tutti e 4 i modi**: puri passaggi dei token di `Semantic`. L'effect style `elevation/raised` potrebbe legare direttamente `Semantic`, e quei 6 uscire da `Responsive` | S | media | 1247 consumatori sullo style, ma il rebinding è sullo **style**, non sui nodi. È la pulizia dei costanti applicata all'elevazione |
+| **`responsive` non è un livello, è una composizione** (piatto a `xs`, sollevato da `sm`): sta accanto a `flat` e `raised` che sono livelli veri | S | bassa | rinominarlo richiede di sapere a cosa serve — 25 consumatori. Ciclo della categoria che lo usa |
+| `component/main/pills/padding-bottom` (ex `gap 2`) vive solo su Backup, 6 legami | S | bassa | si ritira con la page. **Non** ripuntarlo su `component/main/gap`: a `xs` vale 4 contro 16 e cambierebbe la resa |
+| `.Personas`: **69 nomi contengono spazi** (`persona giuridica - rapp legale/…`) | S | bassa | contenuto di prototipazione, valore basso |
 | **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato**: il kit ha un terzo passo per l'h1 in pop che in Figma non esiste | S | media | vedi `TIPOGRAFIA.md` §6 |
 | **17 nodi `Label` legano la tipografia per nodo** invece di indossare un text style | S | media | scavalcata del portatore; 6 su Section, 4 Input, 7 Feedback |
 | `component/abstract` è 4/4 costante in Figma ma il kit lo ridichiara **25 volte** dentro media query (`#content-abstract-hero h2`), e `panel-card` 2/2 contro **111** | M | alta | **bug latente**, non costante vero: i valori per modo non sono mai stati compilati. Ciclo Containment/Section |
-| Le famiglie senza alcuna regola responsive nel kit (`tag`, `modal`, `divider`, `accordion`, `pricing`, `data`) potrebbero uscire da `Breakpoint` | M | bassa | costanti veri: uscendo, spariscono le tendine dei modi che non fanno niente |
-| **Descrizioni**: scritte **202**, restano **707** | M | media | fatte: `Theme` 8 scritte a mano (ognuna porta una decisione), `spacing` 23, `radius` 4, `stroke` 3, `elevation` 12, `tech/*` 36, `.Primitives` 116 con la stessa guardia («esiste per essere referenziata, non consumata»). Restano: `Semantic` colori **100** — sono ruoli e meritano testo scritto a mano, non un template; `Breakpoint` `component/*` **183** → nei cicli di categoria, dove si legge il kit per quella famiglia; `.Personas` **399** → contenuto di prototipazione, valore basso; `Typography Variant` **24** |
+| Le famiglie senza alcuna regola responsive nel kit (`tag`, `modal`, `divider`, `accordion`, `pricing`, `data`) potrebbero uscire da `Responsive` | M | bassa | costanti veri: uscendo, spariscono le tendine dei modi che non fanno niente |
+| **Descrizioni**: scritte **202**, restano **707** | M | media | fatte: `Theme` 8 scritte a mano (ognuna porta una decisione), `spacing` 23, `radius` 4, `stroke` 3, `elevation` 12, `tech/*` 36, `.Primitives` 116 con la stessa guardia («esiste per essere referenziata, non consumata»). Restano: `Semantic` colori **100** — sono ruoli e meritano testo scritto a mano, non un template; `Responsive` `component/*` **183** → nei cicli di categoria, dove si legge il kit per quella famiglia; `.Personas` **399** → contenuto di prototipazione, valore basso; `Typography Variant` **24** |
 | ~~Foundations: 34 nodi TEXT senza text style~~ | — | — | **risolto di conseguenza**: quei nodi stavano nei board sostituiti. Verificato dopo il redesign: **893 nodi di testo, 0 senza style** |
 | `elevation/responsive` è un **campione vuoto**: l'ombra vale 0 nel modo `xs`, quindi in tavola non si vede niente | S | media | servono quattro campioni (uno per breakpoint) o uno con modo esplicito ed etichetta. La nota ora lo dichiara, ma la tavola resta muta |
 | **Refuso in un token vivo**: l'effect style è `elevation/responsive` ma consuma `semantic/elevation/resposive/drop-shadow/*` — manca la `n` | S | media | è lo stesso difetto che questa page ha appena corretto, ripetuto un livello sotto. Rename sicuro: i binding sono per id |
@@ -581,7 +585,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | `spacing/gap/media` (11px) è **fuori tassonomia**: sta fra `sm` (8) e `md` (12) in una scala per il resto ordinale | S | bassa | il nome non dice né un ruolo né un posto nella scala |
 | `.Content` ha **una sola variabile**: non è una collection, è un token con una collection intorno | S | bassa | valutare se assorbirla altrove quando emergerà un secondo token di contenuto |
 | ~~2 text style senza binding delle celle tabella~~ | — | — | **cancellati**: il kit non dichiara tipografia sulle celle (`.table > … > th, td` r. 11860–11870 dà solo `line-height: 1.5rem`, il resto eredita da `body`: 16/400/Inter, r. 133–142). Legati correttamente sarebbero stati identici a `body/medium/regular` e `/strong`, che già esistono. 0 consumatori entrambi |
-| **`component/abstract/hero-heading`: 2 binding dangling residui** (`fontSize` 28, `letterSpacing` 0.19) — 16 consumatori | S | alta | nessun token vivo risolve a 28 e 0.19 **in tutti i modi** avendo il ruolo giusto: solo primitive (salto di tier) o token che variano. Serve la regola del kit per l'hero: probabilmente un `component/abstract/hero-heading/{font-size,letter-spacing}` in `Breakpoint` coi valori per modo. **Ciclo Section.** Il `lineHeight` (36) è già stato corretto su `heading/line-height/medium`, valore-esatto |
+| **`component/abstract/hero-heading`: 2 binding dangling residui** (`fontSize` 28, `letterSpacing` 0.19) — 16 consumatori | S | alta | nessun token vivo risolve a 28 e 0.19 **in tutti i modi** avendo il ruolo giusto: solo primitive (salto di tier) o token che variano. Serve la regola del kit per l'hero: probabilmente un `component/abstract/hero-heading/{font-size,letter-spacing}` in `Responsive` coi valori per modo. **Ciclo Section.** Il `lineHeight` (36) è già stato corretto su `heading/line-height/medium`, valore-esatto |
 | `component/card/card-content-p` **duplica `body/medium/regular`**: stessi valori risolti (16/24/0/400/Inter), 90 consumatori contro 1560 | M | media | uno style di componente che non aggiunge niente al semantico. Valutare la fusione nel **ciclo Containment**: è anche la domanda «il testo della card deve poter divergere da body?» |
 | ~~Scopatura: 535 `ALL_SCOPES`~~ | — | — | **fatto**: 508 scopate, 0 ambigui |
 | ~~10 variabili di servizio `component/documentation/tier/*`~~ | — | — | **fatto**: `.Documentation`, 261 binding ripuntati |
@@ -591,7 +595,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~`size/160`: primitiva tautologica~~ | — | — | **fatto**: catena a tre livelli collassata in un token, `component/card/media-height` = 160 letterale su tutti i modi |
 | `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
 | `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
-| `Breakpoint`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
+| `Responsive`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
 | ~~`.context-specific/` → `.legacy/`~~ | — | — | **fatto**: `.legacy/accordion-header/search/{child,parent}`, entrambi `UNPUBLISHED` (331 e 5 istanze — il rename non le tocca, seguono il main). Descrizione aggiunta che dice la cosa utile: fuori dal DLS, non usare per lavoro nuovo, per un accordion c'è `Accordion/Default`. La lane si chiama ora «Legacy — fuori dal DLS, non usare per lavoro nuovo». I 2 template Code Connect rinominati di conseguenza, `tsc` e `parse` puliti a 271 |
 | Ritiro dei 2 `.legacy/` | M | bassa | ha 331 istanze vive: va migrato prima, e annunciato. Non è urgente perché il prefisso ora dice già di non usarli |
 | `layout/page-shell` con tre slot: l'unico componente di tier template, oggi mancante | M | media | skip link, ancora `<main>`, `<aside>` offcanvas — `code-connect/pagine/README.md` |
