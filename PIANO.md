@@ -272,8 +272,19 @@ token di componente: `component/<famiglia>/[<elemento>/]<proprietà>`. Quella si
    `.Documentation`). Va spaccata, non spostata in blocco.
 2. **`component/list-item/size` in Typography Variant**: unico orfano senza alias
    entrante. Stessa cautela: verificare i nodi prima di cancellare.
-3. I 2 text style delle celle tabella e i 5 binding dangling (backlog, priorità alta).
+3. ~~I 2 text style delle celle tabella e i 5 binding dangling~~ — **fatto in parte:**
+   celle cancellate (duplicavano `body/medium/*`), 3 dangling su 5 riparati per
+   uguaglianza di valore risolto. Stato degli style: **50, zero senza binding, 2
+   dangling, zero che legano primitive direttamente.** I 2 residui stanno su
+   `hero-heading` e richiedono il kit — vedi backlog.
 4. Foundations: mancano Spacing, Elevation, Radius, Grid & layout.
+
+**Il criterio usato per riparare un binding rotto**, da riusare: si lega solo a un
+token che risolve **allo stesso valore in ogni modo** *e* ha il **ruolo giusto**. Se
+l'unico candidato esatto è una primitiva, non si lega: sarebbe un salto di tier
+travestito da riparazione. Se i candidati di ruolo giusto variano per modo, la
+riparazione **cambierebbe la resa** e allora non è più una riparazione ma una
+decisione, che vuole il kit e il ciclo della categoria.
 
 Perfette vuol dire: passano i criteri della skill **e** combaciano col codice del
 kit. Il perimetro:
@@ -426,8 +437,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
-| 2 text style senza binding: `component/table/cell/regular` e `/strong` a 18px/150% — il kit dice **16/400/24px** e **non ha celle in grassetto** (`th` si distingue col fondo `#f5f5f7`) | S | alta | il grassetto in cella esiste solo via utility `.fw-bold` (700) |
-| 5 binding di text style **DANGLING**: `component/abstract/hero-heading` (3) e `component/card/card-content-p` (2) — 16 e 90 consumatori | S | alta | ripuntare per uguaglianza di valore risolto; quale token sia *giusto* è lavoro del ciclo di categoria |
+| ~~2 text style senza binding delle celle tabella~~ | — | — | **cancellati**: il kit non dichiara tipografia sulle celle (`.table > … > th, td` r. 11860–11870 dà solo `line-height: 1.5rem`, il resto eredita da `body`: 16/400/Inter, r. 133–142). Legati correttamente sarebbero stati identici a `body/medium/regular` e `/strong`, che già esistono. 0 consumatori entrambi |
+| **`component/abstract/hero-heading`: 2 binding dangling residui** (`fontSize` 28, `letterSpacing` 0.19) — 16 consumatori | S | alta | nessun token vivo risolve a 28 e 0.19 **in tutti i modi** avendo il ruolo giusto: solo primitive (salto di tier) o token che variano. Serve la regola del kit per l'hero: probabilmente un `component/abstract/hero-heading/{font-size,letter-spacing}` in `Breakpoint` coi valori per modo. **Ciclo Section.** Il `lineHeight` (36) è già stato corretto su `heading/line-height/medium`, valore-esatto |
+| `component/card/card-content-p` **duplica `body/medium/regular`**: stessi valori risolti (16/24/0/400/Inter), 90 consumatori contro 1560 | M | media | uno style di componente che non aggiunge niente al semantico. Valutare la fusione nel **ciclo Containment**: è anche la domanda «il testo della card deve poter divergere da body?» |
 | ~~Scopatura: 535 `ALL_SCOPES`~~ | — | — | **fatto**: 508 scopate, 0 ambigui |
 | ~~10 variabili di servizio `component/documentation/tier/*`~~ | — | — | **fatto**: `.Documentation`, 261 binding ripuntati |
 | ~~`Utility` (8 var): spaccare fra prodotto e documentazione~~ | — | — | **fatto**: `Content` (1 var, `copyright-year`, 129 binding nel Footer) + 7 token in `.Documentation`; 114 binding ripuntati |
