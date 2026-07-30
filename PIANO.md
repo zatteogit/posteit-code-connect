@@ -460,6 +460,41 @@ kit. Il perimetro:
 Primo passo: censimento file-level delle collection e degli style, e il confronto
 coi token che il kit dichiara davvero in `core.css`.
 
+## Ciclo Navigation ✅ prima passata (30/07, notte fonda)
+
+**Censimenti**: page piccola (9 set + 3 componenti: tab, pagination,
+breadcrumbs, vertical nav) contro il contratto kit di header, breadcrumb,
+tab (`.default-nav-tabs`/`.vertical-nav-tabs`), pagination, drilldown,
+offcanvas e skip link. Su questa page **zero deleted-still-bound** su 1.597
+binding e nessuna scavalcata tipografica. Il `list/content` è la
+`.vertical-nav-tabs` del kit: al posto giusto.
+
+**Fix (kit-decisi, verificati a schermo):**
+- **Pagination fuori contratto** (`core.css:11461-11528`): default
+  `#1a1c1e`→`color/neutral/30` (#46474a), hover `#dae2ff`→pieno
+  `background/hover` con testo inverted, corrente → pieno
+  `background/enabled` con testo inverted (il pattern delle chip).
+- **Breadcrumb**: separatore «/» de-sottolineato (nel kit è un `::before`,
+  mai sottolineato); freccia «→» dal nero puro a **`Theme:text`**, lo stesso
+  token dei fratelli — che copre anche il breadcrumb dark del kit (`:8927-8931`).
+- **Vertical nav**: il testo hover restava `#1a1c1e`, il kit non lo cambia
+  (`:10635-10637`) → `label/enabled`.
+- **Tavola**: 4 sezioni (`Breadcrumbs · Content lists · Pagination · Tabs`),
+  fila alfabetica a `y=0`, gutter 200; **11 descrizioni** con classe kit e riga.
+
+**Resta / backlog:**
+- **La famiglia header non è sulla page**: i main sono i ghost noti
+  (`main-header-DTO`, `header/privata/xs`, `header/VOL…/xs`) — il
+  ri-ancoraggio con `page.appendChild(main)` va fatto raggiungendoli dalle
+  istanze sulle altre page, e la casa giusta è Navigation. Prossima tranche.
+- Stato `.pagination-disabled` delle frecce non modellato (`:11489-11498`) — S.
+- Varianti `trim` del breadcrumb (ellissi, `:8934-8976`) non modellate — S/bassa.
+- Drilldown e offcanvas: componenti Figma da individuare/verificare (il kit
+  ha contratti ricchi; su questa page non ci sono) — M.
+- L'asse `breakpoint` come **variante** su `tab/tab` e `tab/alfabeto` invece
+  che come modi: valutare la migrazione al meccanismo dei modi — M, insieme
+  alla rinomina property coordinata coi template.
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
