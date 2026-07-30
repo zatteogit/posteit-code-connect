@@ -549,9 +549,12 @@ riga per riga); tile; accordion (`#c6c6c9`); 283 TEXT sorgente tutti con style.
 
 **Resta del ciclo:** il giudizio sull'asse `disabled` dell'accordion (il kit
 non lo ha — mediazione); `card-content-p` vs `body/medium/regular` (fusione:
-resta parcheggiata, il kit rende identico e non decide); gli orfani restanti
-(`single-button` = Parcheggio n. 2; `.atom/card-picture/image`,
-`list/level/4/3` — piccoli, backlog); descrizioni dei 33 set; **Data display**
+resta parcheggiata, il kit rende identico e non decide); gli orfani restanti — chiusi
+nella stessa notte salvo uno: `.atom/card-picture/image` instradato sul gemello
+`.building-blocks/media/picture/image` (6/6 per formato, ghost cancellato a
+zero) e `list/level/4/3` ri-ancorato nella lane `Tier — Atoms`; resta **solo**
+`single-button/on-light` = Parcheggio n. 2; descrizioni delle famiglie
+principali fatte (11), restanti minori; **Data display**
 come seconda metà; il tema «breakpoint come variante» (14 set su 19) come
 decisione architetturale da pesare. Trovate kit registrate: 5 classi card nel
 markup senza CSS proprio, `.panel-cards-service` in `myp.css`, hook JS orfano
