@@ -6,6 +6,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
 risparmiata, non un adempimento.
 
+**Dal 30 luglio il lavoro è governato da `PIANO.md`**: capitoli chiusi uno alla
+volta, definizione di fatto in quattro punti, decisioni parcheggiate, backlog per
+tutto ciò che emerge fuori capitolo. Leggi prima quello per sapere **cosa** fare
+(prossimo capitolo: **5 — Pagine → frame**); questo file resta il come e lo stato.
+Dal capitolo 2 si lavora **per agenti dove possibile** (censimenti e letture del kit
+ad agenti economici, scritture Figma nel loop principale, mai in parallelo sullo
+stesso file).
+
 ---
 
 ## 1. Le due regole che governano ogni decisione
@@ -87,14 +95,24 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Icona `066a-credit-card-m` | creata dall'SVG del kit, pubblicata, agganciata |
 | Didascalia tabelle | 5 varianti, `bordered` + `surface`, a filo con la tabella |
 | Token `*/list/*` | scopati per tipo, via da `ALL_SCOPES` |
-| Scambio delle liste su **Pagine** | **51 su 51, capitolo chiuso**: zero residui su tutto il file |
+| Scambio delle liste su **Pagine** | **51 su 51, capitolo 1 chiuso**: zero residui su tutto il file |
 | 4 ghost main `card/detailed/default/*` | scambiati alla sorgente, 13 riflessi sistemati con loro |
 | Link nelle liste | in linea: range col token `component/list/label/link`; voce intera: `link=yes` |
 | 2 ghost main `headers/scheda-prodotto/*` | **riportati sulla tela**, in sezione nominata su Pagine |
+| `button/href` (capitolo 2) | ri-ancorato su Action coi fratelli; 72 paint `enabled` sui token `Theme`, modi espliciti su 102 varianti; asse `Color` ora ridondante |
+| `header/pubblica` (capitolo 3) | 3 variabili **deleted-still-bound** recuperate nella grammatica del file; 6 ripuntamenti (2 alla sorgente); icona account al `#1a1c1e` del kit |
+| Tipografia tabelle (capitolo 4) | 3 text style che **legano i token semantici** (`component/table/*`), 12 nodi vestiti, istanze ereditano |
+| Gusci di `Figure/Table` (capitolo 4) | 11 fill bianchi non legati rimossi (il kit li dichiara trasparenti) |
 
 ---
 
 ## 4. Da dove ripartire, in ordine
+
+> **L'ordine vero è in `PIANO.md`**: capitoli 1–4 chiusi il 30 luglio, il prossimo è
+> il **5 — Pagine → frame** (30 composizioni, la decisione è già presa in PR #1),
+> poi il **6 — verifica responsive per famiglia**. Le sottosezioni chiuse qui sotto
+> restano come resoconto; le aperte (4.2, 4.3, 4.5, 4.6) sono le **decisioni
+> parcheggiate** e non bloccano i capitoli.
 
 ### 4.1 — Pagine: **chiuso**. Lo scambio delle liste è completo su tutto il file
 
@@ -214,7 +232,8 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 
 | Documento | A cosa serve |
 |---|---|
-| **questo file** | punto d'ingresso, stato e prossimi passi |
+| **`PIANO.md`** | **il documento che governa**: capitoli, definizione di fatto, parcheggio decisioni, backlog |
+| **questo file** | punto d'ingresso, stato e metodo |
 | `MEDIAZIONE-FIGMA.md` | i tre verdetti — *errore*, *contratto*, *decisione* — con cui leggere le divergenze |
 | `DIVERGENZE-FIGMA.md` | l'inventario per tipo di intervento. **Non leggerlo da solo**: è scritto guardando Figma *dal codice*, e `MEDIAZIONE` ne ribalta tre voci |
 | `INTERNALIZZAZIONE.md` | cosa è ancora esterno, e la procedura di scambio collaudata |
