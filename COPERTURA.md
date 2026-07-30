@@ -118,8 +118,14 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    e heading=yes (titolo 16/24 semibold con nuovo stile
    `component/object-related/heading` + corpo neutro), freccia 20px
    ricolorata sul token enabled.
-7. **Box summary** — famiglia a 4 varianti: base, receipt, rack/grey,
-   rack/cyan (Containment).
+7. ~~**Box summary**~~ ✅ **fatto (30/07)** — set `Box summary/Default` su
+   Containment (sezione «Box summary») con
+   `.building-blocks/summary/field` (label 14/24 + valore 16/24, props TEXT).
+   family=default / rack-grey / rack-cyan (padding 24, radius 8, superfici
+   nuovo token `color/display/surface/grey` → neutral/93 e /light) /
+   receipt (bordo e hr tratteggiati neutral/60, righe prezzo, TOTALE, nota
+   12/18). Non modellati (in descrizione): icona visibility, griglia
+   col-sm-*.
 8. **Campaign alfa** — banner sx/dx, statico/carosello (Section).
 9. **Button CTA** — `.btn-cta` (Action).
 10. **Drilldown menu** + **Offcanvas** ×4 (Navigation).
