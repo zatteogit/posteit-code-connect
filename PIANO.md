@@ -554,9 +554,18 @@ nella stessa notte salvo uno: `.atom/card-picture/image` instradato sul gemello
 `.building-blocks/media/picture/image` (6/6 per formato, ghost cancellato a
 zero) e `list/level/4/3` ri-ancorato nella lane `Tier — Atoms`; resta **solo**
 `single-button/on-light` = Parcheggio n. 2; descrizioni delle famiglie
-principali fatte (11), restanti minori; **Data display**
-come seconda metà; il tema «breakpoint come variante» (14 set su 19) come
-decisione architetturale da pesare. Trovate kit registrate: 5 classi card nel
+principali fatte (11), restanti minori; il tema «breakpoint come variante»
+(14 set su 19) come decisione architetturale da pesare.
+
+**Data display (seconda metà, 30/07 notte fonda):** page già in ordine (2
+sezioni `Lists · Tables & figures` a y=0); liste e tabelle avevano già due
+capitoli di lavoro alle spalle. Eseguita la voce assegnata al ciclo:
+`Component:table/overflow-indicator` creato (#e47701 — si è rivelato
+l'arancio del focus: è l'affordance dell'indicatore di scorrimento, colore
+da tela), 4 stroke rilegati, la semantica battezzata male cancellata a zero.
+E le **tre card-surface rinominate per ruolo**
+(`color/display/surface/{dark,media,recommended}`): la voce «5 semantiche
+battezzate su componente» scende a 1 (`list/check-surface`, giro liste). Trovate kit registrate: 5 classi card nel
 markup senza CSS proprio, `.panel-cards-service` in `myp.css`, hook JS orfano
 `.panel-cards-opacity`, refuso `cente` a `:13823`.
 
@@ -925,7 +934,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | **Collisione di vocabolario**: `spacing/gap/sm` usa una lettera che nel kit significa *breakpoint*, in una collection i cui modi si chiamano `xs sm md lg` | M | media | Il kit riserva `xs/sm/md/lg` ai breakpoint e scrive le taglie per esteso. Ma i gradini vivi sono 7 e le parole disponibili 5: rinominare senza fondere non basta, e fondere **cambia la resa**. Evidenza nel censimento del 30/07 |
 | **La numerazione `neutral` di Figma non è quella del kit**: `#f0f0f3` è `$color_neutral_95` nel codice e `neutral/93` in Figma; `neutral/95` è `$border_default`, che neutral non è | S | **alta** | Stesso nome, due colori. Figma ha infilato `$border_default` e `$color_base` nella rampa spostando tutto sopra `90` |
 | **1887 vettori d'icona legati al nero puro** (`color/neutral/0`), mentre il kit dipinge le icone `#1a1c1e` | M | media | Tutti opachi, nessuno nascosto. Domanda aperta: inchiostro segnaposto sovrascritto dall'istanza, o icone sistematicamente una tacca più scure? Serve leggere gli override — ciclo delle icone |
-| **5 semantiche battezzate su un componente**: `color/card/{dark,media,recommended}-surface`, `color/list/check-surface`, `color/table/overflow-indicator` | S | media | E `Responsive:component/card/*` le riespone con lo stesso nome: due strati che dicono «card». Tre hanno un ruolo vero (`display/surface/{dark,media,recommended}`), `table/overflow-indicator` è genuinamente di componente |
+| ~~**5 semantiche battezzate su un componente**~~ | — | — | **4 su 5 chiuse nel ciclo Display**: le tre card-surface rinominate per ruolo (`color/display/surface/{dark,media,recommended}`, binding per id intatti) e `table/overflow-indicator` migrata in `Component` (4 stroke rilegati, semantica cancellata a zero). Resta `color/list/check-surface` (il giallo del bollino): ruolo da decidere col kit al giro delle liste |
 | ~~`typography/body/{letter-spacing,paragraph-spacing}/large` esistono ma `body/size/large` **no**~~ | — | — | **risolto il 30/07 sera**: `typography/body/{size,line-height}/large` ora esistono in `Semantic` come ruoli-puntatore verso `Responsive` (forma A) |
 | `.Primitives:color/orange/**focus**` e `color/white/**overlay-80/90**` sono nomi di ruolo dentro rampe primitive | S | bassa | Violazione di tier oggettiva. `overlay-*` andrebbe espresso come variante di alpha |
 | `radius/large` (16px) lo usa **solo** `component/tag/radius` | S | bassa | Il kit ha un raggio solo. Verificare al ciclo dei tag se quel 16px esiste davvero nel codice |
@@ -953,7 +962,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | Le **11 semantiche battezzate col nome di un componente**: rinominare per ruolo, o sciogliere l'hop. Per famiglia, col kit alla mano | M | media | **non** serve una collection `Component`: il token di componente esiste già. Vedi «un'ipotesi scartata» |
 | ~~Censimento nodo per le 6 senza riferimenti~~ | — | — | **fatto** su 13 page e oltre 84.000 nodi: le 5 `elevation/*/card` erano morte su tutti e tre i portatori → cancellate. `color/table/overflow-indicator` **era viva**: 8 binding sugli `strokes` delle varianti `position=*` di `.building-blocks/table/responsive-viewport` |
 | ~~`size/160`: primitiva tautologica~~ | — | — | **fatto**: catena a tre livelli collassata in un token, `component/card/media-height` = 160 letterale su tutti i modi |
-| `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
+| ~~`color/table/overflow-indicator` battezzata col nome di un componente~~ | — | — | **fatto (ciclo Display, Data display)**: creato `Component:table/overflow-indicator` (#e47701 — è l'arancio del focus: affordance dell'indicatore di scorrimento, colore da tela), 4 stroke rilegati sulle varianti `position=*`, semantica cancellata a zero riferimenti |
 | ~~`component/list-item/size` in Typography Variant: unico orfano senza alias entrante~~ | — | — | **risolto**: rinominato `component/list-item/font-size` il 30/07, e dal 30/07 sera lo lega direttamente il text style `component/list/list-item` (forma A) |
 | **4 gemelli pop orfani in `Typography Variant`**: `component/{area-heading,panel-card/heading}/{font-size,line-height}` — con lo scioglimento di `Component` hanno perso l'unico alias entrante e nessun portatore li consuma | S | bassa | **non cancellare**: codificano la variante pop misurata sul kit (24→28, 36→42, 20→28, 30→42); i consumatori arriveranno coi cicli di categoria (Section per area-heading, Containment per panel-card) |
 | ~~**Il modo `on-brand` di `Theme` non esiste nel file**~~ | — | — | **chiuso il 30/07 sera**: la collection ha 2 modi come il kit; le board di Foundations che dichiaravano «3 modi» sono state corrette. La scheda della collection ammetteva essa stessa che on-brand «non ha controparte nel codice». Se debba nascere → Parcheggio n. 9 |
