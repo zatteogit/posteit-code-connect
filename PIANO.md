@@ -566,29 +566,38 @@ Grid & layout**. In backlog, ed è parte del Ciclo 0.
 - **`link/default` conforme al kit**: enabled `#0047bb` (`label/icon enabled`),
   hover `label/hover` + `UNDERLINE` — combacia con `a{color:#0047bb}` e
   `.btn-link:hover` (underline + `#4270e4`, `core.css:10332-10335`).
-- **Chip / button-group: il primo verdetto era sbagliato, corretto dal team.**
-  Le chip del kit non sono `.btn-filter`/`.btn-radio` (che infatti nessuna
-  pagina rende): sono **`.square-control`** — `<input type="checkbox|radio">`
-  dentro una `<label>` vestita da bottone (`square-control-button` con icona e
-  etichetta), rese da 6 include (`includes-da/object/pills-light-genericform-*.html`,
-  es. `-square-controls.html:102-109`). La corrispondenza **funzionale** con
-  Figma torna: `chip/multiple` = checkbox, `chip/single` = radio, asse
-  `Selection: multiple|single`. Ma il confronto stato-per-stato dice che **la
-  resa è un altro oggetto** (→ Parcheggio n. 11):
+- **Chip / button-group: due verdetti sbagliati prima di quello giusto** (prima
+  `.btn-filter`, poi `.square-control` — entrambi corretti dal team). La
+  controparte vera è **`.switch`/`.lever`** — «Radio switch» (esclusiva) e
+  «Checkbox switch» (additiva), `label.switch > input + span.lever` in
+  `.container-switch` (`pills-light-genericform-otherelements.html:334` e
+  `:447`, pagina dei form). E il confronto stato-per-stato **promuove il
+  modello Figma**, che avevo dato per inventato:
 
-  | | Figma `chip/*` | kit `.square-control` (`core.css:5586-5655`) |
-  |---|---|---|
-  | forma | pillola h 36, raggio 999, padding 2/16 | tessera min-height 100, aspect-ratio 4:3 (o `ratio-2-1/3-7/16-9`), raggio 8, padding 8 |
-  | base | bordo blu, testo/icona blu, nessun fondo | fondo `#F2F8FF`, bordo `1px #D8D8D8`, testo `#000`, icona 22px, label in basso |
-  | hover | fondo `background/hover` + testo inverted | **solo `cursor:pointer`, nessun cambio visivo** (`:5613-5615`) |
-  | selected/checked | fondo blu pieno, testo inverted | **solo bordo `2px #0047BB`** (`:5617-5624`), fondo e testo invariati |
-  | focus | (da verificare) | outline `#E47701` 3px (`:1387-1441`) |
-  | disabled / responsive | — | **non esistono** nel kit |
+  | | Figma `chip/*` | kit `.switch input + span.lever` (`core.css:5844-5911`) | |
+  |---|---|---|---|
+  | base | pillola, fondo bianco, bordo/testo blu | `#fff`, bordo `1px #0047bb`, testo `#0047bb`, raggio `1.875rem`, font 14/600 | ✔ |
+  | hover | fondo `background/hover` + inverted | **pieno**: `#4270e4`, testo `#fff` (`:5856-5862`) | ✔ era giusto |
+  | selected | fondo `background/enabled` + inverted | **pieno**: `#0047bb`, testo `#fff` (`:5864-5869`) | ✔ |
+  | icona | 24, inverte su hover/selected | `1.5rem`, `fill #0047bb` → `#fff` (`:5833-5841`, `:5877-5880`) | ✔ |
+  | check | solo su `multiple` selected (swap a `006a-success`) | **solo su checkbox** checked: icona nascosta, ✓ iniettato (`:5886-5911`) | ✔ |
+  | stati | enabled/hover | **né disabled né responsive nel kit** | ✔ l'asse corto è giusto |
+  | padding-x | 16 (`spacing/padding/md`) | **20** (`0.125rem 1.25rem`, `:5848`) | ⛔ vedi sotto |
 
-  Nota di precisione sul markup: l'include è **uno** (`pills-light-genericform-square-controls.html`,
-  reso da `pages/ui-elements-form.shtml:113`), con 6 radio e 4 checkbox; la
-  classe `square-control-check` è usata per entrambi i tipi e il CSS non
-  distingue check da radio.
+  **Fix fatto**: nel set pubblico la riga `single` usava `006a-success` (il ✓)
+  come icona di **tutte** le chip — esempio fuorviante (il kit non inietta
+  check sul radio): swappata all'icona neutra della riga multiple, 5 istanze.
+
+  **Il difetto vero è di scala, non di chip: manca il gradino 20.** Nessun
+  token semantico di spacing risolve a 20, e infatti anche il **bottone xs**
+  lega `spacing/padding/md = 16` dove il kit dice `2px 20px` (`core.css:9953`,
+  identico allo switch). Due famiglie schiacciate a 16 dallo stesso buco →
+  Parcheggio n. 11 (il nome del gradino tocca la collisione di vocabolario
+  già in backlog).
+
+  Differenze minori registrate: geometria del ✓ sul checkbox checked (testo a
+  ~48px in Figma contro 56 del kit); variante kit `switch-round`
+  (`:5871-5875`) non modellata.
 
 **Resta del ciclo:** decidere le chip (sopra); passo 3 puntuale (verifica visiva
 a soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
@@ -680,15 +689,18 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     oggi si paga due volte (verificato coi fix disabled/#fff). Vincolo dettato
     dal team: la soluzione non deve complicare l'uso di Figma (gerarchia di
     priorità in testa al documento).
-11. **Le chip non sono nel kit: il kit ha `.square-control`.** Le chip Figma
-    (`button-group/chip` + 2 set `.atom`, pillole Material h 36 raggio 999,
-    selected blu pieno, hover pieno) non hanno controparte nel kit; l'unico
-    checkbox/radio-vestito-da-bottone del kit è `.square-control` (tessera
-    `#F2F8FF` 4:3, checked = solo bordo blu 2px, hover = niente — tabella nel
-    Ciclo Action). Per la priorità n. 1 (resa = kit) la strada fedele è
-    modellare `.square-control` e decidere il destino delle pillole: rifarle,
-    ritirarle, o tenerle dichiarate «fuori kit». `button-group/chip` è pubblico
-    → decisione del team.
+11. **Il gradino 20 della scala di spacing** (sostituisce il vecchio n. 11 sulle
+    chip, superato: la controparte è `.switch`/`.lever` e il modello Figma è
+    fedele). Il kit usa `1.25rem = 20px` come padding orizzontale dei bottoni
+    compatti (`.btn-xs`, `core.css:9953`) e degli switch (`:5848`); in Figma
+    **nessun token semantico né primitiva risolve a 20** e le due famiglie
+    legano `spacing/padding/md = 16`: resa sbagliata di 4px per lato, stessa
+    causa. Servirebbe un token nuovo, ma il nome è una decisione di scala
+    (ordinali già presi: md=16, lg=24; inserire in mezzo tocca la «collisione
+    di vocabolario» in backlog). **Proposta**: `Semantic:spacing/padding/pill-inline`
+    = 20 letterale (nessuna primitiva esiste; precedenti: `tier/header/padding`,
+    `modal/title/*`), descrizione che cita `core.css:9953` e `:5848`, consumato
+    da chip e wrap dei bottoni xs. Alla conferma, il ripuntamento è S.
 
 ## Backlog
 
@@ -745,6 +757,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~`button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050)~~ | — | — | **fatto (Ciclo Action)**: fill `Theme:surface` su href (4), `button/default/on-light` (1), `button/icon/on-light` (1) |
 | **~20 ghost COMPONENT_SET** `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`, `pattern/pagina-brand/*` (`parent: null`) | M | media | emersi assorbendo il singleton; stessa cura dei capitoli 1-3: `page.appendChild(main)` o ritiro — materiale da prototipo, probabilmente legato a Backup |
 | **Cercare altri binding a variabili `Theme` cancellate** (deleted-still-bound): `component/action/button/icon/disabled` ne era una | S | media | il censimento `bindingTargets` della skill li separa; girarlo sulle page vive |
+| **`.square-control` non è modellato in Figma**: tessere checkbox/radio del kit (`core.css:5586-5655`, rese da `ui-elements-form.shtml:113`) — fondo `#F2F8FF` 4:3, checked = bordo blu 2px, hover nessuno, ratio `2-1/3-7/16-9` | M | media | componente nuovo, ciclo Input o Action; contratto già censito per intero |
+| Variante `switch-round` del kit (`core.css:5871-5875`) non modellata nelle chip | S | bassa | min-width 35px, padding 2, centrato |
+| Geometria del ✓ sul checkbox checked: testo a ~48px in Figma, 56 nel kit (`:5882-5897`) | S | bassa | 8px; sistemare col ripuntamento del padding (Parcheggio n. 11) |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
 | Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
 | ~~Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo~~ | — | — | **fatto**: le due copie sono ora identiche, e la sincronizzazione va rifatta a ogni retrospettiva |
