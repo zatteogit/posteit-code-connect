@@ -18,6 +18,12 @@ tutto il resto — tokenizzazione, struttura, organizzazione — si **media** fr
 parallelismo Figma/codice e l'uso pratico di Figma. E siamo in **refactoring
 dichiarato**: si cancella ciò che va cancellato, pubblicato o no.
 
+**Gerarchia di priorità, dettata dal team il 30/07 (discussione bottoni href):**
+1. **l'aspetto grafico** (resa identica al kit);
+2. **la praticità d'uso della library** per chi disegna;
+3. il parallelismo col codice (Code Connect, markup) è **al servizio dei primi
+   due, non comanda**: non deve mai costare complicazione d'uso in Figma.
+
 ## Il ciclo, uguale per ogni categoria
 
 Prerequisito di tutto: **fondamenta perfette** (Ciclo 0). Poi, per ogni categoria:
@@ -560,16 +566,16 @@ Grid & layout**. In backlog, ed è parte del Ciclo 0.
 - **`link/default` conforme al kit**: enabled `#0047bb` (`label/icon enabled`),
   hover `label/hover` + `UNDERLINE` — combacia con `a{color:#0047bb}` e
   `.btn-link:hover` (underline + `#4270e4`, `core.css:10332-10335`).
-- **Chip / button-group: il kit non dà una risposta piena.** Nessuna pagina del
-  kit rende chip, `.btn-filter`, `.btn-radio` o segmented control (147 HTML
-  grep-ati a zero); esistono solo i contratti CSS (`.btn-filter` `#eef0ff`/
-  `#0047bb`, hover solo testo `#4270e4`, `core.css:10024-10040`; `.btn-radio
-  .btn-default.active` `#0047bb` pieno raggio `2rem`, `core.css:6243-6248`) e il
-  toggle JS (`utilita.js:866`). Il modello Figma (unselected solo bordo,
-  selected blu pieno, **hover con fondo `background/hover` e testo inverted**)
-  non combacia con nessuna delle due regole: l'hover pieno è **probabilmente
-  inventato**, ma senza una resa di riferimento è materiale da backlog, non da
-  fix cieco.
+- **Chip / button-group: il primo verdetto era sbagliato, corretto dal team.**
+  Le chip del kit non sono `.btn-filter`/`.btn-radio` (che infatti nessuna
+  pagina rende): sono **`.square-control`** — `<input type="checkbox|radio">`
+  dentro una `<label>` vestita da bottone (`square-control-button` con icona e
+  etichetta), rese da 6 include (`includes-da/object/pills-light-genericform-*.html`,
+  es. `-square-controls.html:102-109`). La corrispondenza con Figma torna per
+  costruzione: `chip/multiple` = checkbox, `chip/single` = radio, asse
+  `Selection: multiple|single`. Il confronto stato-per-stato col contratto CSS
+  di `.square-control` è in corso (censimento delegato); il giudizio su hover e
+  selected si dà **contro quel contratto**, non contro `.btn-filter`.
 
 **Resta del ciclo:** decidere le chip (sopra); passo 3 puntuale (verifica visiva
 a soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
@@ -648,6 +654,19 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
    `.mode-light`/`.mode-dark`); serviva l'idea per gli elementi appoggiati sul giallo
    brand. Da decidere se nascere come terzo modo di tema o come variante di
    componente — la vecchia scheda di Foundations lo dichiarava già aperto.
+10. **La consolidazione dei bottoni — direzione approvata dal team il 30/07,
+    esecuzione da pianificare.** Assorbe le voci 2 e 3 e il destino di
+    `button/href`: **un'unica famiglia Button** che assorbe gli assi unici
+    dell'href (link-look, taglia `lg`, icona dopo); la distinzione
+    `<button>`/`<a>` portata da una **property non visiva** letta dal template
+    Code Connect (Dev Mode resta giusto senza varianti grafiche doppie);
+    migrazione delle 597 istanze href e dei consumatori `on-dark`/`single-button`;
+    ritiro **annunciato** dei set ridondanti; una tavola di documentazione
+    «stesso aspetto, markup diverso». Nel kit `.button-href` non esiste: è
+    `.btn-*` su `<a>` — il parallelismo non giustifica il doppione, e ogni fix
+    oggi si paga due volte (verificato coi fix disabled/#fff). Vincolo dettato
+    dal team: la soluzione non deve complicare l'uso di Figma (gerarchia di
+    priorità in testa al documento).
 
 ## Backlog
 
