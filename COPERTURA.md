@@ -142,8 +142,16 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
     1584-1628).
 
 Estensioni 📐 (su set esistenti, senza rompere le istanze): tab verticali,
-hero carousel-double, square-control 3-7/16-9, breadcrumb trim, select-cyan,
-hero-subtitle contestuale.
+hero carousel-double, breadcrumb trim, select-cyan.
+- ~~hero-subtitle contestuale~~ ✅ **fatto (30/07)**: token
+  `Responsive:component/abstract/hero-subtitle/{font-size 16·16·20·20,
+  line-height 24·24·28·28}` + stile `component/abstract/hero-subtitle`
+  bound (pattern hero-heading). Verificato che component/abstract/subtitle
+  era già sano (bound alla variabile corretta 20/28).
+- ~~square-control 3-7/16-9~~ → ⏸️ **parcheggio**: come switch-round, le
+  classi `.ratio-3-7`/`.ratio-16-9` esistono in core.css (5649-5655) ma
+  nessun include le usa — solo `ratio-2-1` è esercitata (4 occorrenze in
+  genericform-square-controls, già modellata).
 - ~~pagination disabled~~ ✅ **fatto (30/07)**: `state=disabled` su
   `.atom/pagination/item` e nuovo asse state su `.atom/pagination/control`
   (back/forwards), testo e freccia su color/neutral/60 #909194 (core.css
