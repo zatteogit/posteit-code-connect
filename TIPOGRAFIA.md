@@ -104,7 +104,36 @@ Nessun prefisso `semantic/`: la collection dichiara già il tier.
 | titoli, peso | `heading/weight/{extrasmall 600, small 600, medium 700, large 700, extralarge 400}` |
 | pesi sciolti | `weight/{regular 400, semibold 600, bold 700}`, `letter-spacing-none` |
 
-Tutti aliasano una primitiva: la catena **primitiva → semantica → style** è intera.
+Tutti aliasano una primitiva: la catena **primitiva → semantica → style** è intera, e
+tutti e 44 hanno una `$description`.
+
+### Tre scelte di scala, decise il 30/07 e tenute di proposito
+
+Sembrano ridondanze e non lo sono. Se in futuro qualcuno le «pulisce», rileggere qui.
+
+**a) Due namespace paralleli per il peso.** `typography/weight/{regular,semibold,bold}`
+risolvono allo stesso valore delle primitive omonime, e convivono con
+`body/weight/*` e `heading/weight/*`. **Si tengono** perché sono il peso *sciolto*: lo
+usano i componenti che non appartengono a nessuna scala — bottoni, breadcrumb, link,
+etichette — dove legare il peso a un «passo medio» sarebbe falso. Sono 31 legami di
+style. Il passaggio in più è il punto in cui si potrà cambiare il peso dei componenti
+senza toccare la scala tipografica.
+
+**b) Cinque token valgono zero di tracking.** `body/letter-spacing/{medium,large,extralarge}`,
+`heading/letter-spacing/small`, `letter-spacing-none` — 35 legami. **Si tengono tutti**:
+il valore coincide, il ruolo no. Se il kit darà un tracking a un passo, si cambia solo
+quel token; collassati in uno, la stessa modifica sarebbe una migrazione.
+
+**c) `body/line-height/compact` (22) tiene un nome generico**, non `figcaption`. Il kit
+usa `1.375rem` in **due punti non parenti**: la didascalia sotto le tabelle (r. 11841) e i
+link della colonna del footer (r. 12588). Un nome di componente sarebbe una bugia sul
+secondo. Non è un passo della scala — sta fra small (20) e medium (24) e il kit non lo
+tratta come passo.
+
+> Gap emerso da (c): in Figma quel token è legato da **un solo** style
+> (`component/table/figcaption-bottom`), mentre nel kit i 22px valgono anche per i link
+> del footer. Probabile che il footer li abbia come letterale. Da verificare nel **ciclo
+> Section**.
 
 ### 3.2 — `Breakpoint`, 11 token · nome `semantic/typography/*` · quattro modi
 
