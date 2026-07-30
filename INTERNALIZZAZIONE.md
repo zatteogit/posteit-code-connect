@@ -438,6 +438,121 @@ Pagine è cinque volte Section e Display messe insieme, ed è anche la page che 
 sprecato — un frame contiene comunque istanze — ma va deciso se farlo prima o dopo quella
 trasformazione.
 
+### Fatto: Pagine, 46 contenitori su 51. E «60» era un conteggio di riflessi
+
+Il numero 60 è giusto come conteggio di istanze, ma **non è il numero di nodi da lavorare**.
+Quindici dei sessanta hanno un id nella forma `I…;…`: non stanno su Pagine, sono il riflesso
+di nodi che vivono dentro altri main component. Si riducono a **6 nodi sorgente**. Il lavoro
+vero è quindi **45 contenitori diretti + 6 nei main = 51 nodi distinti**, e i 15 riflessi si
+sistemano da soli quando si sistema la sorgente — la regola «prima la sorgente, poi le
+istanze» applicata alla lettera.
+
+I sei main non stanno su nessuna page. Hanno `parent: null`: sono **ghost main**, componenti
+che Figma tiene vivi solo perché esistono istanze che li referenziano. È la stessa categoria
+di `.atom/list/item-container` (`604:4343`), e **spiega perché i censimenti per page delle
+sessioni precedenti dichiaravano zero residui**: quel residuo non è su una page, quindi un
+censimento per page non lo può vedere. Tutti e sei risultano `UNPUBLISHED`, quindi
+modificarli non raggiunge nessun consumatore.
+
+| gruppo | nodi | riflessi | voci | esito |
+|---|---|---|---|---|
+| Pagine, diretti | 42 | — | 2 ciascuno | **fatto** |
+| ghost main `card/detailed/default/{lg,md,sm,xs}` | 4 | 13 | 3 ciascuno | **fatto** |
+| Pagine, diretti con link **in linea** | 3 | — | 2 ciascuno | **fatto** (secondo giro) |
+| ghost main `headers/scheda-prodotto/base/{sm,xs}` | 2 | 2 | 4 ciascuno | **fatto** (secondo giro) |
+
+Residuo su Pagine a lavoro finito: `list/container` **0**, `.atom/list/item-container` **0**,
+`List/Default` a **80**. Con Section e Display già a zero, lo scambio è **completo su tutto
+il file**; restano i due vecchi componenti da ritirare, che è la decisione parcheggiata.
+
+**Zero-shift dimostrato su tutti e 46**, confrontando larghezza, altezza, altezza di ogni
+singola voce **e il testo di ogni voce** contro il baseline: 42/42 e poi 17/17 (i 4 main più
+i 13 riflessi) con zero differenze.
+
+Il conteggio del documento diceva 135 voci; il censimento ne ha trovate **137**. Il primo
+conteggio che ne trovava 128 era basso per un motivo che vale registrare:
+`skipInvisibleInstanceChildren` era `true` e scartava figli invisibili. Su questa page conta
+davvero — `3050:39143` vive dentro un antenato `visible: false` (un `Breakpoint=sm` non
+attivo), e a seconda dello stato del flag i suoi figli si leggono come **zero**. Da qui in
+avanti il flag va impostato esplicitamente a `false` in ogni chiamata, lettura o scrittura.
+
+#### Quattro cose che hanno morso, tutte verificate
+
+1. **`swapComponent` non preserva la larghezza di un figlio `FIXED`.** La nota della sessione
+   precedente («preserva sizing e posizione») valeva per i contenitori `FILL`, che infatti
+   hanno conservato la larghezza al millimetro. I 29 `FIXED` sono passati da **403 a 360**, la
+   larghezza propria del main di destinazione. Il *modo* si conserva, il *valore* no. Vanno
+   riportati a mano, e per farlo serve aver registrato `layoutSizingHorizontal` nel baseline —
+   che il mio primo censimento **non aveva**: l'ho recuperato leggendolo da un gemello intatto,
+   che è l'unico «prima» che resta dopo aver scritto.
+2. **Rinominare un'istanza rende inutile ogni guard sul nome.** Il primo lotto ha rifiutato 9
+   contenitori su 14 perché si chiamavano «Items number 2», «Items Number», «Items number» —
+   non `list/container`. È lo stesso motivo per cui il conteggio per nome non tornava. Il guard
+   giusto è l'identità del main (`mainComponent.parent.id === "263:4162"`), non il nome.
+3. **Su uno slot ereditato, `setProperties` è un override *esclusivo*.** Finché il contenuto
+   dello slot non è stato materializzato, un solo figlio per volta può portare un override:
+   ogni chiamata riporta successo e **azzera in silenzio i fratelli**. Tre chiamate per tre
+   etichette hanno lasciato corretta solo la terza; riscrivendo la prima è saltata la terza.
+   Il sintomo è aritmetico, non nel valore di ritorno — l'altezza del contenitore cala perché
+   le voci tornate al default non vanno più a capo. È il confronto dei **testi** ad averlo
+   preso, non quello dei conteggi.
+4. **Nei ghost main non si può rimuovere un figlio dello slot.**
+   `Error: in remove: Removing this node is not allowed` — mentre sui 42 contenitori
+   raggiungibili da una page la stessa rimozione funziona. Quindi la via d'uscita normale dal
+   punto 3 (materializzare lo slot rimuovendo un figlio) è chiusa proprio dove serve.
+
+   La via che funziona è **bypassare il sistema delle property**: pre-risolvere gli id dei
+   nodi TEXT **prima di qualunque scrittura**, poi assegnare `characters` direttamente. Così
+   i tre override si accumulano, al primo colpo. Le due popolazioni — contenitori su page e
+   contenitori nei ghost main — richiedono ricette diverse, e il censimento che le distingue
+   è il prefisso `I…;…` nell'id.
+
+#### Il secondo giro: i cinque rimasti, chiusi
+
+La modellazione del link è stata decisa leggendo il kit, che qui è chiaro
+(`a { color: #0047bb; }`, underline da contesto — `.panel-cards .cards-content` — o da
+hover), quindi non era una decisione da girare al team:
+
+- **Link in linea** (`3068:30939`, `3070:41475`, `3070:49228`): scambio come gli altri 42,
+  poi il range «Cerca Spedizioni» (17–33) rifatto sull'istanza con
+  `setRangeTextDecoration(17,33,"UNDERLINE")` e `setRangeFills` con un paint **legato al
+  token** `component/list/label/link` via `setBoundVariableForPaint` — che risolve
+  esattamente il `#0047bb` che prima era un letterale scritto a mano. Il timore di §6 sugli
+  `styledTextSegments` condivisi non si applica: quello vale fra **varianti del main** che
+  condividono una property TEXT, non fra istanze, e infatti il file aveva già override di
+  range per-istanza. Sanata anche l'incoerenza: il quarto contenitore con lo stesso testo
+  (`3070:61831`) non aveva il link, ora ce l'ha — tre-su-quattro non era un contratto.
+- **Voce-intera-link** nei due `headers/scheda-prodotto/base/*`: quarta voce come istanza
+  della variante `link=yes` — che rende da sola underline + `#0047bb` legato al token —
+  appesa allo slot, etichetta scritta per via diretta.
+
+**Zero-shift verificato su tutti**: geometrie identiche al baseline (88/88/112/184 per i
+link in linea, 152/200 per gli header, riflessi compresi) e censimento finale su Pagine a
+**zero** per entrambi i vecchi componenti.
+
+#### La trappola più costosa del giro: l'append che evapora
+
+Nei due header il primo tentativo è stato: istanza `link=yes` preparata da staccata,
+`appendChild` nello slot **del contenitore dentro il ghost main**. Ha riportato successo,
+la struttura risultava a 4 voci per più chiamate di seguito, **perfino nei riflessi** — e
+poi il figlio appeso **è sparito**, senza errore, lasciando lo slot a 3. Nel frattempo il
+nodo «presente» aveva id irrisolvibili (`get_characters: Node not found` su un id appena
+letto dall'albero). È la forma peggiore della classe «riesce e mente»: sopravvive anche a
+una verifica in chiamata separata, e la prende solo una **verifica ripetuta a distanza**.
+
+Altre due cose viste nello stesso giro:
+
+- `setProperties` su un'istanza **staccata** funziona, ma l'override **non sopravvive
+  all'ingresso in uno slot ereditato**: la voce entra e torna «Voce elenco». (In uno slot
+  già materializzato — i 42 — sopravvive.)
+- **La cura è togliere il ghost**: `page.appendChild(main)` ri-àncora un main con
+  `parent: null` alla tela, e da lì append, etichetta diretta e sizing si comportano come
+  nei casi normali, con persistenza ricontrollata a distanza di chiamate. I due main stanno
+  ora su Pagine in una sezione nominata
+  «.headers/scheda-prodotto — main ripristinati dalla tela (erano ghost)». I quattro
+  `card/detailed/default/*` restano ghost — lì non serviva struttura, solo testi diretti —
+  e riportarli sulla tela è in backlog.
+
 ## Ordine proposto
 
 1. **La famiglia breadcrumb.** Cinque componenti esterni per un concetto solo, e l'interno

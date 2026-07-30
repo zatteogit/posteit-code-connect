@@ -6,6 +6,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
 risparmiata, non un adempimento.
 
+**Dal 30 luglio il lavoro è governato da `PIANO.md`**: capitoli chiusi uno alla
+volta, definizione di fatto in quattro punti, decisioni parcheggiate, backlog per
+tutto ciò che emerge fuori capitolo. Leggi prima quello per sapere **cosa** fare
+(prossimo capitolo: **5 — Pagine → frame**); questo file resta il come e lo stato.
+Dal capitolo 2 si lavora **per agenti dove possibile** (censimenti e letture del kit
+ad agenti economici, scritture Figma nel loop principale, mai in parallelo sullo
+stesso file).
+
 ---
 
 ## 1. Le due regole che governano ogni decisione
@@ -87,21 +95,48 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Icona `066a-credit-card-m` | creata dall'SVG del kit, pubblicata, agganciata |
 | Didascalia tabelle | 5 varianti, `bordered` + `surface`, a filo con la tabella |
 | Token `*/list/*` | scopati per tipo, via da `ALL_SCOPES` |
+| Scambio delle liste su **Pagine** | **51 su 51, capitolo 1 chiuso**: zero residui su tutto il file |
+| 4 ghost main `card/detailed/default/*` | scambiati alla sorgente, 13 riflessi sistemati con loro |
+| Link nelle liste | in linea: range col token `component/list/label/link`; voce intera: `link=yes` |
+| 2 ghost main `headers/scheda-prodotto/*` | **riportati sulla tela**, in sezione nominata su Pagine |
+| `button/href` (capitolo 2) | ri-ancorato su Action coi fratelli; 72 paint `enabled` sui token `Theme`, modi espliciti su 102 varianti; asse `Color` ora ridondante |
+| `header/pubblica` (capitolo 3) | 3 variabili **deleted-still-bound** recuperate nella grammatica del file; 6 ripuntamenti (2 alla sorgente); icona account al `#1a1c1e` del kit |
+| Tipografia tabelle (capitolo 4) | 3 text style che **legano i token semantici** (`component/table/*`), 12 nodi vestiti, istanze ereditano |
+| Gusci di `Figure/Table` (capitolo 4) | 11 fill bianchi non legati rimossi (il kit li dichiara trasparenti) |
 
 ---
 
 ## 4. Da dove ripartire, in ordine
 
-### 4.1 — Pagine: 60 contenitori lista e 135 voci
+> **L'ordine vero è in `PIANO.md`**: capitoli 1–4 chiusi il 30 luglio, il prossimo è
+> il **5 — Pagine → frame** (30 composizioni, la decisione è già presa in PR #1),
+> poi il **6 — verifica responsive per famiglia**. Le sottosezioni chiuse qui sotto
+> restano come resoconto; le aperte (4.2, 4.3, 4.5, 4.6) sono le **decisioni
+> parcheggiate** e non bloccano i capitoli.
 
-Il conteggio nei documenti (8 contenitori) copriva la **sola Section**. Il totale reale
-è Section 8 ✅, Display 17 ✅, **Pagine 60** ❌. È cinque volte quanto fatto finora, su
-una page che per decisione deve diventare **frame** anziché componenti: va deciso se
-scambiare prima o dopo quella trasformazione. Lo scambio non sarebbe sprecato — un
-frame contiene comunque istanze.
+### 4.1 — Pagine: **chiuso**. Lo scambio delle liste è completo su tutto il file
 
-Procedura collaudata in `INTERNALIZZAZIONE.md`, sezione «La lista». Non improvvisarla:
-le trappole sono specifiche.
+I «60 contenitori» erano un conteggio di **istanze**, non di nodi da lavorare: 15 dei 60
+erano riflessi di appena **6 nodi sorgente** dentro altrettanti **ghost main**
+(`parent: null`, `UNPUBLISHED`, su nessuna page). Nodi distinti: **51, tutti fatti**,
+zero-shift verificato su larghezza, altezza, altezza di ogni voce e **testo di ogni
+voce**. Censimento finale su Pagine: `list/container` **0**, `.atom/list/item-container`
+**0**, `List/Default` **80**. Con Section e Display già a zero, restano solo i **due
+vecchi componenti da ritirare** (decisione del team, §4.2).
+
+Che quei sei main non stessero su nessuna page **spiega perché le sessioni precedenti
+dichiaravano «zero residui»**: un censimento per page non può vedere un ghost main.
+
+La modellazione del link è stata decisa **leggendo il kit** (`a { color: #0047bb }`,
+underline da contesto o hover — quindi non era una decisione da team): link in linea come
+override di range sull'istanza col token `component/list/label/link`; voce-intera-link
+come variante `link=yes`. I due `headers/scheda-prodotto/base/{sm,xs}` sono stati
+**riportati sulla tela** (`page.appendChild(main)`) perché nello slot dentro un ghost
+main l'append **evapora in silenzio** — vedi trappola 11. Stanno su Pagine in una
+sezione nominata; i quattro `card/detailed/default/*` restano ghost (in backlog).
+
+Resoconto completo in `INTERNALIZZAZIONE.md`, sezioni «Fatto: Pagine, 46 su 51» e «Il
+secondo giro».
 
 ### 4.2 — Quale dei due componenti lista ritirare
 
@@ -123,12 +158,26 @@ quindi gli override sopravvivono comunque.
 Nota: il criterio «resa identica» **non** decide questo caso — tre componenti o uno
 rendono uguale. È una scelta di modellazione, quindi è del team.
 
-### 4.4 — `button/href`, da costruire dopo i modi
+### 4.4 — `button/href`: **portato al tema** (capitolo 2 del PIANO, chiuso)
 
-102 varianti, con `style: button | link` e **`Color: On Light | On Dark`** — il tema
-modellato come variante, esattamente lo schema che la collection `Theme` sostituisce.
-Costruirlo **dopo** aver adottato i modi significa farne uno con la metà delle
-varianti.
+La premessa del documento era sbagliata, e il ri-censimento l'ha corretta:
+`button/href` **non era da costruire** — esisteva già, locale, come **ghost main**
+`UNPUBLISHED` da 102 varianti con 597 istanze (550 Pagine, 47 Section). L'asse
+`Color: On Light | On Dark` usava i token Semantic `…/inverted`: il tema come token
+diversi anziché come modi.
+
+Fatto: ri-ancorato su Action (sezione «.button-href — main ripristinati dalla tela»),
+72 paint `enabled` sui token `Theme` con la convenzione della famiglia
+(`label`/`label-on-fill`, `icon`/`icon-on-fill`, `border`, `background`), modi
+espliciti su tutte le 102 varianti, hover/active su Semantic come negli altri set.
+Ogni rebinding verificato per uguaglianza di colore risolto; screenshot identico;
+i colori risolti combaciano col contratto del kit riga per riga (`#0047bb`, inversione
+dark, `#4270e4`/`#00297a` per gli stati).
+
+L'asse `Color` è ora **ridondante come nelle coppie on-light/on-dark**: il
+dimezzamento è distruttivo e ricade in §4.5. Due lacune trovate e messe in backlog:
+manca lo stato `disabled` (il singleton da 44 istanze è la spia) e il secondary
+On Light non ha il fondo `#fff` del kit.
 
 ### 4.5 — Il ritiro dei componenti `on-dark`
 
@@ -138,9 +187,15 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 
 ### 4.6 — Le decisioni che restano al team
 
-- **`header/pubblica` non è raggiungibile dal tema**: i suoi colori vengono da uno
-  schema di nome estraneo (`color/primary/90`, `color/interactive/…`) che arriva da
-  un'altra libreria. Ricade sotto la regola dell'internalizzazione.
+- ~~**`header/pubblica` non è raggiungibile dal tema**~~ **Risolto (capitolo 3 del
+  PIANO).** La diagnosi era imprecisa: non era una libreria esterna ma **tre
+  variabili locali cancellate e ancora legate** (deleted-still-bound). Recuperate
+  nella grammatica del file (`semantic/color/display/surface/light`,
+  `…/surface/brand-secondary` → brand book, `component/header/menu-icon/bg` coi modi
+  breakpoint verbatim), sei ripuntamenti di cui due alla sorgente nei main e un
+  override d'istanza, più l'icona account portata al `#1a1c1e` del kit. Censimento
+  di chiusura pulito. Resta aperto — ma è un altro lavoro — il tema *dark*
+  dell'header, che il kit ha (`.mode-dark`, righe 8430–8579) e Figma no.
 - **Gli stati `hover`, `pressed`, `disabled` non hanno controparte invertita.** Un
   bottone su fondo scuro usa gli stessi colori di hover di uno su fondo chiaro. Non è
   un difetto introdotto dalla migrazione — c'era già — ma ora è visibile.
@@ -157,15 +212,17 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 - **`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`**: non è
   chiaro se abbiano un equivalente interno o vadano costruiti.
 
-### 4.7 — Debito noto, non urgente
+### 4.7 — Debito noto ~~, non urgente~~ — **risolto (capitolo 4 del PIANO)**
 
-- **La tipografia della didascalia tabelle scavalca il carrier.** I testi di
-  `.atom/table/figcaption` non portano **nessun text style**: legano `fontSize`,
-  `fontFamily`, `fontWeight`, `lineHeight` e `letterSpacing` **per nodo**. Stessa
-  classe di difetto dei token su `ALL_SCOPES`. Riguarda la struttura, non la resa.
-- **Contenitori che dipingono.** Oltre al guscio già sistemato, restano frame e slot
-  con `fills` bianchi dentro `Figure/Table`. Innocui su fondo bianco, ma è la stessa
-  specie di difetto.
+- ~~La tipografia della didascalia tabelle scavalca il carrier~~ **Fatto.** Le
+  legature per-nodo puntavano a token semantici vivi: creati tre text style che
+  legano **gli stessi token** (`component/table/caption`, `caption-body`,
+  `figcaption-bottom`) e vestiti sui 12 nodi sorgente; le istanze ereditano, la
+  modalità breakpoint è preservata per costruzione. Verificato: geometrie identiche,
+  12/12 con style.
+- ~~Contenitori che dipingono~~ **Fatto.** Ripuliti 11 fill bianchi non legati dai
+  gusci di `Figure/Table` e `Table/Default` (il kit li dichiara trasparenti),
+  compresi i due di `striped` e `hover` fuori dal censimento originale.
 - **`060a-pin-drop-m` e `500a-cap-c`** sono nello sprite senza template — e **non sono
   una lacuna**: nessuna pagina li rende, compaiono solo in `sprite-viewer.html`.
 
@@ -175,7 +232,8 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 
 | Documento | A cosa serve |
 |---|---|
-| **questo file** | punto d'ingresso, stato e prossimi passi |
+| **`PIANO.md`** | **il documento che governa**: capitoli, definizione di fatto, parcheggio decisioni, backlog |
+| **questo file** | punto d'ingresso, stato e metodo |
 | `MEDIAZIONE-FIGMA.md` | i tre verdetti — *errore*, *contratto*, *decisione* — con cui leggere le divergenze |
 | `DIVERGENZE-FIGMA.md` | l'inventario per tipo di intervento. **Non leggerlo da solo**: è scritto guardando Figma *dal codice*, e `MEDIAZIONE` ne ribalta tre voci |
 | `INTERNALIZZAZIONE.md` | cosa è ancora esterno, e la procedura di scambio collaudata |
@@ -197,7 +255,8 @@ Tutte incontrate sul campo, tutte verificate. Il catalogo completo è in
 **«fallisce rumorosamente»** — distinzione che conta, perché le mitigazioni sono
 opposte.
 
-Le sei che mordono più spesso:
+Le undici che mordono più spesso — le ultime cinque raccolte sullo scambio delle liste
+di Pagine:
 
 1. **`clone()` perde i `componentPropertyReferences`.** Il layer clonato smette di
    rispondere alla property, in silenzio. Riagganciare a mano e verificare.
@@ -215,6 +274,29 @@ Le sei che mordono più spesso:
 6. **`absoluteBoundingBox` può essere in anticipo sul proprio `relativeTransform`.**
    La misura diceva «allineato», il render tornava 776 invece di 800. **La larghezza
    del PNG di `get_screenshot` è il controllo incrociato più economico che esista.**
+7. **Su uno slot ancora ereditato, `setProperties` è un override *esclusivo*:** un solo
+   figlio per volta lo tiene, e ogni chiamata azzera i fratelli riportando successo. Si
+   risolve materializzando lo slot (rimuovendo o aggiungendo un figlio) oppure — dove
+   la rimozione è vietata, cioè dentro un ghost main — pre-risolvendo gli id dei nodi
+   TEXT **prima di ogni scrittura** e assegnando `characters` direttamente.
+8. **`swapComponent` conserva il *modo* di sizing, non il *valore*.** Un contenitore
+   `FILL` mantiene la larghezza; uno `FIXED` prende quella del main di destinazione
+   (403 → 360, su 29 nodi). Registrare `layoutSizingHorizontal` nel baseline, non solo
+   la larghezza.
+9. **`skipInvisibleInstanceChildren` va impostato esplicitamente a `false` in ogni
+   chiamata.** Nel file esistono contenitori dentro antenati `visible: false`
+   (breakpoint non attivi): col flag sbagliato i loro figli si leggono come **zero**, e
+   il censimento passa senza aver guardato niente.
+10. **Un guard sul *nome* dell'istanza non regge:** 9 contenitori su 14 si chiamavano
+    «Items number 2» invece di `list/container`. Il criterio è l'identità del main.
+11. **L'`appendChild` in uno slot dentro un ghost main *evapora*.** Riporta successo,
+    il figlio si legge presente per più chiamate — riflessi compresi — e poi sparisce
+    senza errore. Una verifica in chiamata separata **non basta**: serve il ricontrollo
+    a distanza. La spia precoce sono id irrisolvibili sui nodi «presenti». La cura è
+    togliere il ghost: `page.appendChild(main)` ri-àncora il main alla tela e da lì
+    tutto si comporta normalmente. (E un override impostato su un'istanza staccata non
+    sopravvive all'ingresso in uno slot ereditato: etichettare **dopo** l'append, con
+    scrittura diretta di `characters`.)
 
 E due cose che non sono trappole ma limiti da conoscere:
 
