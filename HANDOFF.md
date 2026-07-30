@@ -280,6 +280,7 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Riordino (fase propedeutica) | page senza WIP (`Backup` = ex Pagine, «Pagine di esempio» nuova casa dei frame), 10 sezioni nominate, 4 randagi eliminati, `.Primitives` privata, page Template (vuota) eliminata — criterio in `PIANO.md` |
 | Scioglimento di `Component` (forma A, Ciclo 0) | 26 token cancellati dopo ripuntamento di 2 style, 425 legami-sorgente e override; collection ridotta a `modal/title/*` (26/37 letterali dal kit); zero dangling verificati — resoconto in §0 |
 | Ciclo Action, prima metà | `button/href`: +22 varianti `disabled` (kit 10341-10372), singleton assorbito (77 istanze) e cancellato; fondo `#fff` del secondary enabled uniformato su 3 set (kit r. 10050); tavola in fila `Button groups · Buttons · Href buttons · Links` — stato e restante in `PIANO.md` |
+| **Tutti i cicli di categoria (30-31/07, notte)** | Action, Input, Navigation, Display (Containment+Data display), Feedback, Overlays e Section **chiusi al primo giro completo**: ~20 difetti kit-decisi corretti, 7 token di componente nuovi (grammatica forma A), 12 ghost ri-ancorati o instradati a zero, ~60 descrizioni, tavole in fila su ogni page. Resoconti per ciclo in `PIANO.md`; i lavori grossi nominati (53 deleted-still-bound ×383 refs su Section, mappa ghost 15×149, Pagine→frame congelato) sono registrati con numeri |
 
 ---
 
