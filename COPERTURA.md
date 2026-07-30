@@ -1,0 +1,113 @@
+# Copertura kit → Figma
+
+Matrice di copertura del ciclo «dal kit al Figma»: per ogni famiglia del kit HTML
+(`kit_posteit_current/`) si registra se in Figma esiste un componente
+corrispondente, se è già conforme al kit, se è stato allineato in questa
+sessione, o se manca e va costruito.
+
+**Fonte di verità**: il kit renderizzato (core.css + markup `includes-da/` + JS
+`assets-da/core/js/`). Nessun import da screenshot o dal plugin Chrome di Figma:
+per la ground truth visiva si usa il rendering locale con Chromium alle
+larghezze soglia (767/768, 991/992, 1199/1200).
+
+**Legenda verdetti**
+- ✅ **conforme** — verificato nei cicli per categoria, nessuna deviazione residua
+- 🔧 **allineato** — deviazione trovata e corretta in questa sessione
+- 🏗️ **da costruire** — esiste nel kit, manca in Figma: si crea nella sezione giusta, agganciato a token/stili, con descrizione e template Code Connect
+- 📐 **da estendere** — il componente Figma esiste ma manca una variante/asse che il kit prevede
+- ⏸️ **parcheggio** — decisione rimandata al team (v. PIANO.md § Parcheggio)
+- 🧩 **composizione** — non serve un componente dedicato: è un assemblaggio di componenti già coperti (griglia + tipografia + bottoni)
+- 🚫 **escluso** — presente nei sorgenti del kit ma non è un componente da libreria (asset statico, codice commentato, CSS fuori da core)
+
+---
+
+## 1. Componenti base (verificati nei cicli per categoria)
+
+| Famiglia kit | Classi | Figma (pagina) | Verdetto | Note |
+|---|---|---|---|---|
+| Button | `.btn`, `.btn-primary/-secondary/-tertiary` | Action | 🔧 | disabled, secondary #fff, pill-inline; consolidamento href approvato (Parcheggio n. 10) |
+| Button CTA | `.btn-cta` | Action | 🏗️ | variante kit senza componente Figma |
+| Button filter (chips) | `.btn-filter` su checkbox/radio | Input | 🔧 | selezione additiva/esclusiva; chips = form control vestito da button |
+| Link | `.link`, varianti | Action | ✅ | |
+| Badge/Tag | `.badge`, tag | Data display | 🔧 | stile testo component/tag/label creato |
+| Checkbox/Radio | `.form-check` | Input | ✅ | |
+| Square control | `.square-control` | Input | 🔧 | border #D8D8D8; ratio 3-7/16-9 mancanti (📐) |
+| Switch/Toggle | `.switch`/`.lever` | Input | 🔧 | knob-on-disabled; switch-round mancante (📐) |
+| Slider | `.form-range` | Input | 🔧 | track/bubble da markup+JS (utilita.js) |
+| Campi testo | `.form-control` | Input | 🔧 | field borders |
+| Select | select custom | Input | 📐 | select-cyan mancante |
+| Autocomplete | `.autocomplete` | Input | vedi § 2 | |
+| Navbar/Header | header/* (10 include) | Navigation | ✅ | |
+| Breadcrumb | `.breadcrumb` | Navigation | 📐 | varianti trim mancanti |
+| Pagination | `.pagination` | Navigation | 🔧 | fills; stato disabled mancante (📐) |
+| Tab | `.nav-tabs` | Navigation | ✅ | |
+| Drilldown menu | `navigation/drilldown-menu.html` | — | 🏗️ | |
+| Offcanvas | `navigation/*-offcanvas*.html` (4) | — | 🏗️ | left sites, right default/bacheca/profilo |
+| Card (tutte le famiglie) | `.card*` (~70 include) | Containment | ✅/🔧 | censite nel ciclo Display |
+| Accordion | `.accordion` | Containment | ✅ | |
+| Table | `.table` | Data display | 🔧 | overflow-indicator #e47701 |
+| Divider | `.divider` | Data display | 🔧 | neutral/93 |
+| Alert/Message | `.box-message` | Feedback | 🔧 | tono info |
+| Modal | `.modal` | Overlays | 🔧 | title 26/37 |
+| Popover/Tooltip | `.popover` | Overlays | ✅ | |
+| Hero | `content-hero-00` | Section | 🔧 | hero-heading responsive; hero-subtitle contestuale mancante (📐) |
+| Footer | footer/* (5 include) | Section | ✅ | |
+| Layout/page-shell | struttura pagina | — | 🏗️ | griglia Bootstrap 3, contenitori |
+
+## 2. Include mai censiti (esito ispezione markup + core.css + JS)
+
+Ispezione condotta su markup e CSS reali (righe citate da core.css), secondo la
+regola della skill: mai condannare un widget senza aver letto markup e JS.
+
+| Include | Widget | Classi chiave (core.css) | Verdetto | Note |
+|---|---|---|---|---|
+| pills-light-usefull-link-01/02 | Lista «link utili» a freccia | `list-arrow` (L10873), `list-tailback` (L10863) | 🏗️ | -01 due colonne + tailback, -02 colonna singola |
+| pills-light-media-object-01 | Media object (icona + testo) | `media` (L9845), `list-arrow-large` (L10931) | 🏗️ | primitive riusata da wizard e altrove |
+| pills-light-wizard-01..05 | Blocchi CTA promo (icona + testo + bottone) | `media-wizard` (L9866), `box-editable-area` (L9641) | 🏗️ | -04/-05 sono il componente `media-wizard` vero; -01/-03 sono griglie icona+testo (🧩) |
+| pills-light-genericform-summary | Box riepilogo dati (4 varianti) | `box-summary` (L5659), `box-receipt` (L5722), `box-rack`, `label-like` (L4821) | 🏗️ | famiglia summary: base, receipt, rack/grey, rack/cyan |
+| pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | 🏗️ | pannello sx/dx, carosello sx/dx; controlli carosello non in core.css (slick) |
+| object-related-01..03 | Teaser «contenuto correlato» | `object-related-wrap` (L10995) | 🏗️ | -03 aggiunge heading link |
+| pills-light-infotabs | Tab verticali + select equivalente mobile | `vertical-nav-tabs` (L10562) | 📐 | estensione del set Tab (asse orientamento); la select mobile è già coperta |
+| content-hero-double-01 | Carosello hero doppia colonna | `carousel-double` (L8868) | 📐 | variante della famiglia hero (carousel Bootstrap, 50/50, indicatori) |
+| pills-light-content-social | Barra condivisione social + blocco articolo | `social-bar` (L11531), `icon-round` (L7811) | 🏗️ | il blocco articolo è 🧩 |
+| pills-light-description(-01/-02) | Blocco descrittivo con lista «check» | `list-check` (L10822) | 🏗️ | solo la lista check; il resto è 🧩 |
+| pills-light-content-video-basic/youtube | Embed video responsive 16:9 | `embed-responsive` (Bootstrap), `list-file` (L11062) | 🏗️ | frame embed 16:9 + lista file/pdf |
+| pills-light-autocomplete-example | Autocomplete accessibile (lib GOV.UK) | `autocomplete__*` (CSS inline nel file) | ⏸️ | libreria terza con CSS non in core.css: chiedere al team se è canone |
+| funnel-stepper | Barra avanzamento step funnel | `progress-multiple` (L6555, core); `.stepper` (myp.css, app) | ⏸️ | metà core metà app: chiedere al team se lo stepper è libreria |
+| pills-light-content-titlekind | Card bio (titolo + qualifica) | `kind` (L9555) | 🧩 | tipografia esistente |
+| pills-light-genericform-wizard-01 | media-wizard + form data/fascia oraria | `form-group-abs` (L4816) | 🧩 | composizione di media-wizard + campi form |
+| pills-light-genericform-esito | Schermata esito/conferma | — | 🧩 | testo + bottone standard |
+| cards-payment-00 | Illustrazione SVG carta di pagamento | `payment-card` (non stilata in alcun CSS) | 🚫 | asset statico, non componente |
+| sustainability | Overlay risparmio energetico | `overlay-sustainability-content` | 🚫 | intero contenuto commentato in HTML, non attivo |
+| pills-light-accordion-more copia | — | — | 🚫 | duplicato byte-identico di accordion-more: da rimuovere dal kit |
+
+## 3. Ordine di costruzione (🏗️, per dipendenza)
+
+Prima i primitivi riusati da altri, poi i composti che li consumano.
+
+1. **Liste stilate** — `list-arrow`, `list-arrow-large`, `list-tailback`,
+   `list-check`, `list-file` (Data display): primitive consumate da
+   usefull-link, media-object, description, video.
+2. **Media object** — `.media` (Containment): base per media-wizard.
+3. **Media wizard** — `.media-wizard` con e senza bottone (Containment).
+4. **Embed video 16:9** — frame responsive (Containment).
+5. **Social bar** — `social-bar` + `icon-round` (Data display).
+6. **Object related** — teaser correlato, con/senza heading (Containment).
+7. **Box summary** — famiglia a 4 varianti: base, receipt, rack/grey,
+   rack/cyan (Containment).
+8. **Campaign alfa** — banner sx/dx, statico/carosello (Section).
+9. **Button CTA** — `.btn-cta` (Action).
+10. **Drilldown menu** + **Offcanvas** ×4 (Navigation).
+11. **Layout/page-shell** — griglia e contenitori (Section / Foundations).
+
+Estensioni 📐 (su set esistenti, senza rompere le istanze): tab verticali,
+hero carousel-double, square-control 3-7/16-9, switch-round, breadcrumb trim,
+pagination disabled, select-cyan, hero-subtitle contestuale.
+
+Parcheggio ⏸️ da questa ricognizione: autocomplete GOV.UK, funnel-stepper
+(CSS in app, non in core).
+
+Regole per ogni costruzione: componente nella sezione giusta della pagina
+Figma corrispondente, agganciato a token Semantic e stili di testo, con
+descrizione e template Code Connect; verifica visiva col renderer Chromium
+locale alle soglie 767/768, 991/992, 1199/1200.

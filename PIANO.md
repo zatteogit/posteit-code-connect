@@ -645,6 +645,33 @@ alfabetica di 10 sezioni a y=0 gutter 200.
   breakpoint) non modellato; `.atoms/carousel-b*` e `.atoms/social-icons` col
   prefisso anomalo (naming).
 
+## Ciclo Copertura kit→Figma ⬅ aperto (30/07, notte — cambio di approccio)
+
+Direzione nuova, decisa dall'utente: si parte **dal kit** e si confronta col
+Figma — se c'è, si rende uguale al kit; se non c'è, si crea nella sezione
+giusta innestandolo nel sistema (token Semantic, stili, descrizione, Code
+Connect). Niente import di screenshot dal plugin Chrome (valori letterali,
+fuori grammatica): la ground truth visiva è il rendering locale del kit con
+Chromium alle soglie 767/768, 991/992, 1199/1200.
+
+**Fatto**: inventario completo degli include (~150 file) + ispezione
+markup/CSS/JS dei ~20 mai censiti (agent sonnet) → matrice di copertura in
+**`COPERTURA.md`**: verdetti conforme/allineato/da-costruire/da-estendere per
+ogni famiglia, ordine di costruzione per dipendenza (liste stilate → media
+object → media-wizard → embed video → social bar → object-related → box
+summary → campaign alfa → btn-cta → drilldown/offcanvas → page-shell), più
+estensioni 📐 sui set esistenti.
+
+**Scoperte della ricognizione**: `pills-light-accordion-more copia.html` è un
+duplicato byte-identico (da rimuovere dal kit); `sustainability.html` è
+interamente commentato (non attivo); `cards-payment-00` è un SVG statico non
+stilato da alcun CSS; l'autocomplete è libreria GOV.UK con CSS inline (⏸️
+team); `funnel-stepper` ha lo stepper in `myp.css` (app), non in core (⏸️ team).
+
+**Prossimo passo**: costruzione dei 🏗️ nell'ordine della matrice, un
+componente per volta col ciclo completo (token → componente → descrizione →
+Code Connect → verifica visiva Chromium).
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
