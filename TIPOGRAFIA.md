@@ -92,17 +92,17 @@ Nessun prefisso `semantic/`: la collection dichiara già il tier.
 
 | Gruppo | Token |
 |---|---|
-| famiglia | `typography/font-family/default` → Inter |
+| famiglia | `typography/font-family` → Inter |
 | corpo, dimensione | `body/size/{extrasmall 12, small 14, medium 16, extralarge 32}` |
 | corpo, interlinea | `body/line-height/{extrasmall 18, small 20, medium 24, extralarge 40, compact 22}` |
 | corpo, tracking | `body/letter-spacing/{extrasmall 0.6, small 0.3, medium 0, large 0, extralarge 0}` |
-| corpo, peso | `body/weight/{extrasmall,small,medium,large}/{regular 400, strong 700}` + `extralarge/regular` |
+| corpo, peso | `body/weight/{extrasmall,small,medium,large}/{regular 400, strong 700}` + `body/weight/extralarge` (400) |
 | corpo, paragrafo | `body/paragraph-spacing/{extrasmall…extralarge}` — tutti 8 |
 | titoli, dimensione | `heading/size/{extrasmall 16, small 20}` |
 | titoli, interlinea | `heading/line-height/{extrasmall 20, small 30}` |
 | titoli, tracking | `heading/letter-spacing/{extrasmall 0.17, small 0}` |
 | titoli, peso | `heading/weight/{extrasmall 600, small 600, medium 700, large 700, extralarge 400}` |
-| pesi sciolti | `weight/{regular 400, semibold 600, bold 700}`, `letter-spacing/none` |
+| pesi sciolti | `weight/{regular 400, semibold 600, bold 700}`, `letter-spacing-none` |
 
 Tutti aliasano una primitiva: la catena **primitiva → semantica → style** è intera.
 
@@ -131,10 +131,18 @@ Solo **due famiglie** variano già in `default`, e sono l'h1: `heading/{size,lin
 ### 3.3 — `Typography Variant`, 24 token · due modi
 
 È il portatore dell'asse pop, consumato **attraverso** `Breakpoint` (23 alias entranti).
-Contiene sia token semantici (`semantic/typography/*`, 11) sia di componente
-(`component/*`, 13), quindi qui i prefissi di tier **restano**.
+Contiene sia token semantici sia di componente, quindi qui i prefissi di tier **restano**.
 
-Un orfano noto: `component/list-item/size` (16 → 18) non ha alias entranti — in backlog.
+**Rinominati il 30/07 in `variant/*`** (11 token): prima si chiamavano
+`semantic/typography/heading/size/large` — **esattamente** come i loro omonimi in
+`Breakpoint`. Strutturalmente serve che esistano entrambi (quello di `Breakpoint` aliasa
+questo, ma solo nel modo `lg`); nel picker però erano indistinguibili, e chi legava l'uno
+credendo di legare l'altro non aveva modo di accorgersene. Ora: `variant/heading/size/large`.
+
+I 13 di componente usano `component/*/font-size`, non `*/size`: prima le due collection
+chiamavano lo stesso concetto in due modi diversi e il picker li metteva in posti diversi.
+
+Un orfano noto: `component/list-item/font-size` (16 → 18) non ha alias entranti — in backlog.
 
 ---
 
