@@ -142,8 +142,15 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
     1584-1628).
 
 Estensioni 📐 (su set esistenti, senza rompere le istanze): tab verticali,
-hero carousel-double, square-control 3-7/16-9, switch-round, breadcrumb trim,
-pagination disabled, select-cyan, hero-subtitle contestuale.
+hero carousel-double, square-control 3-7/16-9, breadcrumb trim, select-cyan,
+hero-subtitle contestuale.
+- ~~pagination disabled~~ ✅ **fatto (30/07)**: `state=disabled` su
+  `.atom/pagination/item` e nuovo asse state su `.atom/pagination/control`
+  (back/forwards), testo e freccia su color/neutral/60 #909194 (core.css
+  11489-11498).
+- ~~switch-round~~ → ⏸️ **parcheggio**: la classe esiste in core.css (5871)
+  ma nessun include la usa — niente markup, niente ground truth (regola
+  della skill: mai costruire da solo CSS).
 
 Parcheggio ⏸️ da questa ricognizione: autocomplete GOV.UK, funnel-stepper
 (CSS in app, non in core).
