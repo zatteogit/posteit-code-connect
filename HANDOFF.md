@@ -140,12 +140,26 @@ quindi gli override sopravvivono comunque.
 Nota: il criterio «resa identica» **non** decide questo caso — tre componenti o uno
 rendono uguale. È una scelta di modellazione, quindi è del team.
 
-### 4.4 — `button/href`, da costruire dopo i modi
+### 4.4 — `button/href`: **portato al tema** (capitolo 2 del PIANO, chiuso)
 
-102 varianti, con `style: button | link` e **`Color: On Light | On Dark`** — il tema
-modellato come variante, esattamente lo schema che la collection `Theme` sostituisce.
-Costruirlo **dopo** aver adottato i modi significa farne uno con la metà delle
-varianti.
+La premessa del documento era sbagliata, e il ri-censimento l'ha corretta:
+`button/href` **non era da costruire** — esisteva già, locale, come **ghost main**
+`UNPUBLISHED` da 102 varianti con 597 istanze (550 Pagine, 47 Section). L'asse
+`Color: On Light | On Dark` usava i token Semantic `…/inverted`: il tema come token
+diversi anziché come modi.
+
+Fatto: ri-ancorato su Action (sezione «.button-href — main ripristinati dalla tela»),
+72 paint `enabled` sui token `Theme` con la convenzione della famiglia
+(`label`/`label-on-fill`, `icon`/`icon-on-fill`, `border`, `background`), modi
+espliciti su tutte le 102 varianti, hover/active su Semantic come negli altri set.
+Ogni rebinding verificato per uguaglianza di colore risolto; screenshot identico;
+i colori risolti combaciano col contratto del kit riga per riga (`#0047bb`, inversione
+dark, `#4270e4`/`#00297a` per gli stati).
+
+L'asse `Color` è ora **ridondante come nelle coppie on-light/on-dark**: il
+dimezzamento è distruttivo e ricade in §4.5. Due lacune trovate e messe in backlog:
+manca lo stato `disabled` (il singleton da 44 istanze è la spia) e il secondary
+On Light non ha il fondo `#fff` del kit.
 
 ### 4.5 — Il ritiro dei componenti `on-dark`
 
