@@ -280,7 +280,53 @@ token di componente: `component/<famiglia>/[<elemento>/]<proprietà>`. Quella si
    uguaglianza di valore risolto. Stato degli style: **50, zero senza binding, 2
    dangling, zero che legano primitive direttamente.** I 2 residui stanno su
    `hero-heading` e richiedono il kit — vedi backlog.
-4. Foundations: mancano Spacing, Elevation, Radius, Grid & layout.
+4. ~~Foundations: mancano Spacing, Elevation, Radius, Grid & layout~~ — **fatto.**
+   Foundations è ora una fila di 7 sezioni in ordine di lettura: `Color palette (WIP) ·
+   Typography (WIP) · Spacing · Radius · Stroke · Elevation · Grid & layout`.
+   **Ogni campione lega il proprio token** — le barre di Spacing hanno `width` legata,
+   i quadrati di Radius i quattro raggi, le linee di Stroke lo `strokeTopWeight`,
+   Elevation applica gli effect style veri. Un campionario con numeri scritti a mano è
+   una bugia che aspetta di succedere; questo non può divergere.
+   `Grid & layout` va oltre: **un modo esplicito per breakpoint**, quindi le quattro
+   righe si misurano da sole, e l'etichetta `xs`/`sm`/`md`/`lg` non è scritta — viene da
+   `tech/breakpoint/infix` legato a `characters`. Limite dichiarato in nota sulla tavola:
+   le colonne di una layout grid sono un overlay **solo dell'editor** e non compaiono
+   negli export.
+   *Eccezione al criterio 5, deliberata:* Foundations è ordinata per **lettura** e non
+   alfabeticamente, perché non ha presenza negli Assets e quindi non c'è nessun ordine
+   di pannello da rispecchiare.
+
+### ⚠ La soglia dei breakpoint: Figma e il kit non dicono la stessa cosa
+
+Emerso costruendo `Grid & layout`, ed è la cosa più consequenziale trovata nel Ciclo 0
+perché tocca il **passo 3 di ogni ciclo futuro**.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| **kit** (`core.css`, media query) | `<768` | `768–991` | `992–1199` | `≥1200` |
+| **Figma** (`tech/viewport/min-width` / `max-width`) | `360–575` | `576–767` | `768–991` | `≥992` |
+
+**I nomi dei modi sono sfalsati di un passo.** Il `sm` di Figma (576–767) sta
+interamente dentro l'`xs` del kit; il `md` di Figma è l'`sm` del kit; il `lg` di Figma
+copre `md` e `lg` del kit. Il kit segue le soglie Bootstrap 3, questi due token le
+Bootstrap 4/5.
+
+E non è coerente nemmeno **dentro** il file: `tech/container/*` (390/744/964/1164) è
+derivato dai container del kit, e le board dei componenti sono disegnate a
+360/767/991/1200 — cioè a **soglia−1** delle soglie del kit. Quindi board e container
+seguono il kit; `tech/viewport/min-width|max-width` no.
+
+**Non esiste alcun token che porti le soglie vere del kit** (768/992/1200), che la skill
+§7 vuole come valore di contratto con scope vuoti.
+
+Fatto subito, perché sicuro e indipendente: le quattro soglie
+(`tech/viewport/{min,max}-width`, `tech/container/{min,max}-width`) hanno ora **scope
+vuoti** — sono contratti, non dimensioni, e non devono raggiungere un picker di
+larghezza. Gli scope non rompono i binding esistenti.
+
+**Non ho toccato i valori**, e non va fatto alla leggera: reinterpretare cosa
+significhino `sm` e `md` ricalibra una collection da 231 variabili e ogni verifica
+responsive futura. È una **decisione**, e sta nel Parcheggio.
 
 **Il criterio usato per riparare un binding rotto**, da riusare: si lega solo a un
 token che risolve **allo stesso valore in ogni modo** *e* ha il **ruolo giusto**. Se
@@ -433,6 +479,11 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
 6. `CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`: interno
    equivalente o da costruire.
 7. **Pubblicazione** della libreria (niente è pubblicato; decisione umana).
+8. **Cosa significano i modi `xs/sm/md/lg`.** `tech/viewport/min-width|max-width`
+   dichiarano 576/768/992 (Bootstrap 4/5); il kit usa 768/992/1200 (Bootstrap 3), e
+   board e container del file seguono il kit. Correggere i due token significa
+   dichiarare che i modi valgono le soglie del kit — coerente col resto, ma va
+   confermato prima di ricalibrare 231 variabili. Vedi Ciclo 0.
 
 ## Backlog
 
