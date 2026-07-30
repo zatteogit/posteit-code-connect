@@ -187,16 +187,19 @@ era il valore *risolto* dal mio stesso resolver.
 
 ### Stato delle collection
 
+Stato al termine del riordino — **957 variabili**, zero alias pendenti, zero
+deleted-still-bound:
+
 | Collection | Var | Modi | Ruolo |
 |---|---|---|---|
-| `.Primitives` | 133 | 1 | primitive, privata |
-| `Semantic` | 151 | 1 | semantica senza assi |
+| `.Primitives` | 132 | 1 | primitive, privata |
+| `Semantic` | 145 | 1 | semantica senza assi |
 | `Breakpoint` | 231 | xs/sm/md/lg | asse responsive |
 | `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
-| `Utility` | 8 | 1 | **da decidere** (sotto) |
+| `.Content` | 1 | 1 | contenuto di prodotto (`copyright-year`, 129 binding nel Footer) |
 | `Typography Variant` | 24 | default/pop | asse tipografico «pop» |
 | `Theme` | 8 | light/dark/on-brand | asse tema |
-| `.Documentation` | 10 | 1 | cromatura della documentazione, privata |
+| `.Documentation` | 17 | 1 | documentazione, privata: `tier/`, `section/`, `meta/` |
 
 ### Lo split component/semantic: perché non è fatto, e da dove partire
 
@@ -444,8 +447,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~10 variabili di servizio `component/documentation/tier/*`~~ | — | — | **fatto**: `.Documentation`, 261 binding ripuntati |
 | ~~`Utility` (8 var): spaccare fra prodotto e documentazione~~ | — | — | **fatto**: `Content` (1 var, `copyright-year`, 129 binding nel Footer) + 7 token in `.Documentation`; 114 binding ripuntati |
 | Le **11 semantiche battezzate col nome di un componente**: rinominare per ruolo, o sciogliere l'hop. Per famiglia, col kit alla mano | M | media | **non** serve una collection `Component`: il token di componente esiste già. Vedi «un'ipotesi scartata» |
-| Censimento a livello di **nodo** per le 6 senza riferimenti (5 `elevation/*/card` + `color/table/overflow-indicator`) prima di cancellarle | S | media | stessa cautela di `Utility` |
-| `size/160`: primitiva tautologica, unico membro di un gruppo che non è una scala | S | media | muore insieme a `size/card/media` |
+| ~~Censimento nodo per le 6 senza riferimenti~~ | — | — | **fatto** su 13 page e oltre 84.000 nodi: le 5 `elevation/*/card` erano morte su tutti e tre i portatori → cancellate. `color/table/overflow-indicator` **era viva**: 8 binding sugli `strokes` delle varianti `position=*` di `.building-blocks/table/responsive-viewport` |
+| ~~`size/160`: primitiva tautologica~~ | — | — | **fatto**: catena a tre livelli collassata in un token, `component/card/media-height` = 160 letterale su tutti i modi |
+| `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
 | `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
 | `Breakpoint`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
 | `.context-specific/` → `.legacy/`: è uno stato, non un tier (2 componenti) | S | bassa | vedi «I tre assi» |
