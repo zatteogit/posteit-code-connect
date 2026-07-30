@@ -90,30 +90,64 @@ poi `sm` (16), `md` (3), `lg` (2): `padding`, `min-height`, `background-size` e
 È il difetto più grande del file: la famiglia con più regole responsive del kit
 dopo `card` e `hero` è modellata come se fosse immobile.
 
-### 3.2 `divider` — costante esattamente sulle due proprietà che il kit cambia
+### 3.2 `divider` — **non è un difetto**, era un mio errore di lettura
 
-`divider/separator/border-width` e `divider/separator/padding-bottom`, entrambi
-costanti. E il kit, a `_forms.scss:1940-1948`, dentro `@media (max-width:767px)`:
+L'avevo dato per difetto perché la regola nel media query nomina esattamente le
+due proprietà che Figma modella. Ma nominarle non basta: bisogna leggere i
+**valori**.
 
+Base, `_forms.scss:24-28`:
+```scss
+fieldset.separator, hr.separator { border-bottom: 8px solid $color_neutral_95; padding-bottom: 8px; }
 ```
+Override a `max-width:767px`, `_forms.scss:1940-1948`:
+```scss
 .main-pills-basic.separator, .main-pills-xs-basic.separator {
-  border-bottom: …; padding-bottom: …; margin-left/right: …; padding-left/right: …;
+  border-bottom: 8px solid $color_neutral_95 !important;   /* identico */
+  padding-bottom: 8px !important;                          /* identico */
+  margin-left: -12px !important; margin-right: -12px !important;
+  padding-left: 12px !important; padding-right: 12px !important;
 }
 ```
 
-`border-bottom` e `padding-bottom` sono **le due sole proprietà che Figma
-modella**, e le modella immobili. Non è una famiglia da spostare: è una
-famiglia da correggere.
+`border-bottom` e `padding-bottom` **hanno lo stesso valore** sopra e sotto i
+768px: la regola li ripete solo per aggiungere `!important`. Quindi i due token
+Figma sono costanti a ragione, e la famiglia può uscire da `Responsive` come le
+altre sei.
 
-### 3.3 `pricing` — varia dove il codice non varia
+Due cose però restano vere. L'override è **scoped** a `.main-pills-basic` /
+`.main-pills-xs-basic`: un `hr.separator` semplice non è responsive per niente.
+E l'unica variazione reale — lo **sconfinamento orizzontale** di 12px a xs, che
+porta il separatore a filo del viewport — in Figma non è modellata affatto.
+Quello sì è un buco, ma è un altro buco.
 
-Figma fa variare `pricing/line-height` **a `lg`** (28 → 30). Il kit cambia
-`font-size` e `line-height` dei `.price-*` in 12 dichiarazioni a `max-width:767px`
-e `768-991px`, e **niente a md/lg** (`_base-element.scss:5963-5988`,
-`:6377`, `:6588`, `_forms.scss:2002-2040`).
+> **La lezione, che vale oltre questo caso:** una regola dentro un `@media` che
+> **ripete lo stesso valore** non è una regola responsive. Confrontare i nomi
+> delle proprietà produce falsi positivi; vanno confrontati i valori risolti.
 
-Il modello quindi si muove al breakpoint sbagliato: immobile dove il codice si
-muove, mobile dove il codice sta fermo.
+### 3.3 `pricing` — varia dove il codice non varia (confermato coi valori)
+
+Figma fa variare `pricing/line-height` **a `lg`** (28 → 30). Il kit invece
+cambia **solo a `xs`**, e a sm/md/lg non tocca niente:
+
+| Classe | xs | sm · md · lg (base) |
+|---|---|---|
+| `.price-detail .price-value` | 2.25rem / 36px | **2.5rem / 40px** |
+| `.price-currency` · `.price-supcurrency` · `.price-subcurrency` | 1.25rem / 20px | **1.5rem / 24px** |
+| `.price-subvalue` · `.price-supvalue` | 1.25rem / 20px | **1.5rem / 24px** |
+| `.offer-box.previous-offer` | 1rem / 16px | non dichiarato |
+
+(`_base-element.scss:5962-5988` per xs; le basi a `:4360-4434`. A md e lg non
+compare **nessun** selettore pricing.)
+
+Il modello è quindi invertito: immobile dove il codice si muove (xs), mobile
+dove il codice sta fermo (lg).
+
+E c'è un secondo contesto da non confondere: dentro `.abstract-cart`
+(`_forms.scss:1999-2040`) i `.price-*` sono forzati a 1.25rem/1.625rem **sia a
+xs sia a sm**, e a md/lg la regola sparisce del tutto — quindi il valore
+*risale* di colpo a 2.5rem. È una discontinuità del kit, non un errore di
+Figma, ma va saputa prima di modellare.
 
 ### 3.4 `card` — metà costante, e il kit ha 112 regole
 
@@ -146,6 +180,55 @@ Sono i primi ~50px di ciascun breakpoint. Una collection a quattro modi non può
 rappresentarli: `sm` è un valore solo, non un intervallo con un'eccezione in
 testa. Non è un difetto di Figma né del kit — è un limite del modello, e va
 saputo prima di promettere che la libreria descrive il responsive per intero.
+
+---
+
+## 4-bis. L'architettura verso cui andare
+
+Il meccanismo che scioglie il nodo: **un token in una collection a un modo può
+puntare a un token a più modi**, e la variazione si risolve nel contesto del
+nodo che lo consuma. È lo stesso meccanismo per cui l'effect style
+`elevation/raised` rende bene pur legando token di `Semantic`.
+
+Da qui discende una forma sola, che risolve tre problemi insieme:
+
+```
+.Primitives  →  Semantic  →  Component
+                    ↑            │
+                    │            ├─→ Semantic            (non varia)
+                    │            ├─→ Responsive          (varia al breakpoint)
+                    │            └─→ Typography Variant  (varia in pop)
+```
+
+- **`Component` (un modo) è la casa unica del tier component.** Non è un
+  doppione: è lo strato che dichiara *quale asse segue* quel componente.
+- **Nessuna famiglia si spezza.** `card` sta tutta in `Component`; i suoi token
+  costanti puntano a `Semantic`, i 12 che variano puntano dentro `Responsive`.
+  La regola «esce solo la famiglia intera» (§5) serviva solo finché lo
+  spostamento era fisico: con questo schema decade.
+- **La tendina dei modi compare esattamente dove serve**, perché Figma risolve
+  attraverso la catena: un token che punta in `Responsive` fa comparire la
+  scelta, uno che punta in `Semantic` no.
+- **La tipografia si centralizza** con la stessa mossa: `Semantic:typography/*`
+  tiene *tutti* i ruoli, e quelli che variano puntano al gemello in
+  `Responsive`. Chi cerca «heading size medium» lo trova sempre in `Semantic`,
+  senza dover sapere su quale asse capita di variare.
+
+**Il costo, che va detto:** l'alias corre da meno modi a più modi, il contrario
+dell'invariante che questo repo ha seguito finora. L'invariante serviva a
+impedire che una variabile *perdesse* variazione; qui non se ne perde, perché il
+token è un puntatore e la variazione vive a valle. Ciò che si perde è la
+possibilità di **capire dal nome** se qualcosa varia — e per questo la
+descrizione deve dirlo.
+
+**Stato al 30/07/2026:** fatto il primo pezzo, quello che era anche una
+correzione. Sei token di `Component` erano **letterali** e sono stati collegati
+ai gemelli in `Typography Variant`: la variante pop di `area-heading`,
+`content-heading` e `panel-card/heading` **non era mai stata cablata**, e ora lo
+è (24 → 28, 36 → 42, 20 → 28, 30 → 42). Con `list/item/font-size` collegato
+allo stesso modo — e il default riappoggiato su `Semantic:typography/body/size/medium`
+invece di ripetere il numero — gli orfani in `Typography Variant` sono **zero**.
+Resta un solo letterale in `Component`: `modal/title/line-height` = 37.
 
 ---
 
