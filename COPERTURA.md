@@ -95,8 +95,15 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    (glifo 24, testo a 30) su item e contenitore. Quirk documentati in
    descrizione: `.list-file-pdf a:hover` senza underline, pdf/doc stessa
    icona, tailback e arrow+bordered non modellati.
-2. **Media object** — `.media` (Containment): base per media-wizard.
-3. **Media wizard** — `.media-wizard` con e senza bottone (Containment).
+2. ~~**Media object**~~ e 3. ~~**Media wizard**~~ ✅ **fatti (30/07)** — nuovo
+   set `Media/Default` su Containment (sezione «Media», riga alfabetica
+   ricomposta): family=object (icona 91×83 + h2 + paragrafo, gap 16/8),
+   family=wizard (corpo + bottone btn-xs primary «Accedi» + immagine in wrap
+   215), family=wizard-small (wrap 130, senza bottone — wizard-05). Testi
+   con stili heading/medium e body/medium/regular, fill su color/neutral/10,
+   proprietà TEXT title/body sul set, descrizione con mappa kit. Registrato:
+   heading/medium ha letter-spacing 0 mentre il kit h2 usa +0.16 (backlog
+   tipografia).
 4. **Embed video 16:9** — frame responsive (Containment).
 5. **Social bar** — `social-bar` + `icon-round` (Data display).
 6. **Object related** — teaser correlato, con/senza heading (Containment).
