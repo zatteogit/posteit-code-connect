@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2711-35893
 // source=kit_posteit_current/pages/posteit-area/cerca/cerca-spedizioni.shtml
-// component=.context-specific/accordion-header/search/child
+// component=.legacy/accordion-header/search/child
 import figma from 'figma'
 
 const instance = figma.selectedInstance

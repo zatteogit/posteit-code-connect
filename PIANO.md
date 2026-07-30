@@ -84,9 +84,19 @@ Un ciclo è chiuso quando ciò che è stato prodotto:
      conteggi — **non conclusioni**. Il giudizio resta al loop principale, che è
      l'unico a conoscere il criterio (kit per la resa, mediazione per il resto).
      Un agente che conclude va ricontrollato, non creduto.
-  3. **Mai due agenti che scrivono sullo stesso file Figma**, e in generale mai
-     scritture Figma fuori dal loop principale: due sessioni che scrivono le
-     stesse cose si sovrascrivono (visto succedere).
+  3. **Mai due agenti che scrivono sullo stesso file Figma.** Il divieto è sulla
+     **concorrenza**, non sulla delega: **un solo** agente che scrive, mentre il loop
+     principale non scrive, è sicuro — ed è come è stato fatto il redesign di
+     Foundations. Due sessioni che scrivono le stesse cose si sovrascrivono (visto
+     succedere).
+  4. **Chi delega una scrittura Figma deve dare un cancello di accettazione
+     numerico.** Nel caso di Foundations: contare i nodi con `boundVariables` e i
+     paint con `boundVariables.color` prima e dopo, e pretendere che **non
+     diminuiscano**. Il rischio vero non è un layout brutto, è un redesign che
+     sostituisce un campione **legato** con un colore letterale: la presentazione
+     migliora e il campionario smette di essere affidabile, senza che nulla lo
+     segnali. Un vincolo del genere va scritto nel prompt in modo esplicito, con la
+     ragione, non dato per ovvio.
 
 ---
 
@@ -573,7 +583,8 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
 | `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
 | `Breakpoint`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
-| `.context-specific/` → `.legacy/`: è uno stato, non un tier (2 componenti) | S | bassa | vedi «I tre assi» |
+| ~~`.context-specific/` → `.legacy/`~~ | — | — | **fatto**: `.legacy/accordion-header/search/{child,parent}`, entrambi `UNPUBLISHED` (331 e 5 istanze — il rename non le tocca, seguono il main). Descrizione aggiunta che dice la cosa utile: fuori dal DLS, non usare per lavoro nuovo, per un accordion c'è `Accordion/Default`. La lane si chiama ora «Legacy — fuori dal DLS, non usare per lavoro nuovo». I 2 template Code Connect rinominati di conseguenza, `tsc` e `parse` puliti a 271 |
+| Ritiro dei 2 `.legacy/` | M | bassa | ha 331 istanze vive: va migrato prima, e annunciato. Non è urgente perché il prefisso ora dice già di non usarli |
 | `layout/page-shell` con tre slot: l'unico componente di tier template, oggi mancante | M | media | skip link, ancora `<main>`, `<aside>` offcanvas — `code-connect/pagine/README.md` |
 | Foundations: mancano i campionari Spacing, Elevation, Radius, Grid & layout | M | media | i token esistono già (`tech/grid/*`, `tech/container/*`) |
 | `elevation/pill (wip)`: WIP nel nome di uno style, contro il criterio 8 | S | bassa | promuovere o parcheggiare |
