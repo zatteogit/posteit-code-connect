@@ -476,6 +476,23 @@ read the message instead of varying the call at random.
 | **An `appendChild` into a slot inside a ghost main *evaporates*** | The worst member of this family, because it defeats the standard defence. The append reports success, the child reads back as present **across several subsequent calls, reflections included** — and then silently vanishes, leaving the slot as it was. While "present", its text nodes carry unresolvable ids (`get_characters: Node with id … not found` on an id just read from the tree), which is the one early tell. A single separate-call verification is NOT sufficient here; only a **repeated check some calls later** catches it. The fix is to remove the ghost condition itself: `page.appendChild(main)` re-anchors a `parent: null` component onto the canvas, and from then on append, direct text writes and sizing behave like the page-resident case, with persistence re-confirmed at a distance. (Related: `setProperties` set on a *detached* instance does not survive entry into an inherited slot — label it after the append, with a direct `characters` write.) |
 | Walking up with `.parent` | The getter **throws** on some nodes (`get_parent: Unknown node type`) rather than returning null — so `while (p && p.type !== "PAGE")` does not protect you, because it evaluates `p.parent` first. Wrap every hop in its own `try` and cap the depth. Hit on the first run against a real file. |
 
+Three facts from the field that soften or extend the table above:
+
+- **`swapComponent` on an instance nested inside a ghost main sticks.** The
+  evaporation trap is specific to `appendChild` into slots; a property write
+  like `swapComponent` landed 73/73 inside `parent: null` component sets, and
+  reflections followed to zero. Verified on a real file before deleting the
+  swapped-away main.
+- **`clone()` into a `COMPONENT_SET` with GRID layout auto-places the clone** —
+  the clones-land-on-top trap applies to `layoutMode: "NONE"` sets only.
+- **A mode can drive a variant axis**: a STRING variable whose per-mode values
+  match the axis options, bound with
+  `instance.setProperties({ Size: figma.variables.createVariableAlias(v) })`,
+  switches the variant by breakpoint without visibility-pair duplication. And
+  its sibling trap: responsive visibility can silently ride on **deleted**
+  BOOLEAN variables (deleted-still-bound §9) — they keep resolving, so nothing
+  looks wrong until a census asks for collection membership.
+
 **Repointing at the wrong level does not fail — it does nothing, and reports success.**
 The diagnostic is a loop that never converges: *the same count found every round*,
 every write reported applied. Two causes, both the carrier rule (§2) in disguise:

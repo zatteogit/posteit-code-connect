@@ -599,9 +599,31 @@ Grid & layout**. In backlog, ed è parte del Ciclo 0.
   ~48px in Figma contro 56 del kit); variante kit `switch-round`
   (`:5871-5875`) non modellata.
 
-**Resta del ciclo:** decidere le chip (sopra); passo 3 puntuale (verifica visiva
-a soglia−1/soglia — dal censimento kit la variazione reale è minima); lane fine
-dentro le sezioni e descrizioni dei componenti; passo 5 con retrospettiva skill.
+**Passo 3 — responsive (30/07, notte):** l'`.atom/button-href-group` era cablato
+bene ma su **due boolean cancellati** (`component/button/container/responsive-size-{xs,md}`,
+deleted-still-bound): ricreati in `Responsive` (true/true/false/false e inverso)
+con descrizione, 8 visibilità rilegate, zero morte. `button-group/default` aveva
+l'asse `responsive` **inerte** (varianti identiche) e la base a taglia xs dove il
+kit ha `.btn` = 52: base portata a `Size=default`, e in `responsive=true` la
+`Size` delle istanze è ora **pilotata dal driver STRING**
+`Responsive:component/button/group/responsive-size` (xs·xs·default·default — il
+meccanismo sanzionato, esisteva già coi valori giusti). Verificato con binding e
+screenshot.
+
+**Passo 2/4 — descrizioni e chiusura:** 15 set con `description` che cita classe
+kit e file:riga (incluse le note di Parcheggio sui casi ambigui: on-white/on-light,
+on-brand, on-dark, href).
+
+**Retrospettiva skill (passo 5):** tre fatti aggiunti a `SKILL.md` §6 —
+`swapComponent` attacca dentro i ghost main (la trappola dell'evaporazione è
+dell'`appendChild` negli slot); `clone()` in un set GRID si posiziona da solo;
+un modo può pilotare un asse variante via STRING legata alla property
+(`setProperties` + `createVariableAlias`), col gemello-trappola dei boolean di
+visibilità deleted-still-bound.
+
+**Il ciclo Action è chiuso** sui suoi passi; restano in backlog le voci emerse
+(square-control, switch-round, geometria del check, ghost myposte) e nel
+Parcheggio le decisioni 9-10.
 
 **Trovate nuove (in backlog):** la famiglia di **~20 ghost COMPONENT_SET**
 `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`,
