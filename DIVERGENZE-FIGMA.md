@@ -716,6 +716,24 @@ Emerse leggendo il kit, non riguardano Figma.
    regole proprie, agisce unicamente sul figcaption discendente. Per questo su `Figure/Table`
    è una BOOLEAN che non cambia nulla visivamente.
 
+   **Il guscio duplicava la didascalia.** Segnalato da Matteo guardando la resa, e non visibile
+   in nessuno dei censimenti fatti sull'atomo: lo **slot `Figcaption`** dentro `Figure/Table`
+   `placement=bottom` portava lui stesso `padding 16/24`, fondo `#f5f5f7` e un filetto
+   **superiore** `#c6c6c9` — cioè esattamente ciò che l'atomo porta già, più il bordo nella
+   configurazione sbagliata. Conseguenze: padding applicato due volte (l'istanza finiva a
+   x=24, y=16 dentro un'area di contenuto da 752 mentre era larga 800, quindi sbordava
+   clippata), 36px di vuoto nello slot, e una riga grigia sopra la didascalia che il kit non
+   ha mai.
+
+   Spogliato: lo slot è ora un contenitore nudo e la didascalia porta da sola fondo e filetto.
+   La variante scende da 404 a **368** = 288 (tabella) + 80 (didascalia), che è la somma
+   esatta. Verificato che nessun nodo del sottoalbero, a parte la didascalia, disegni un
+   bordo.
+
+   **La lezione di metodo:** avevo censito l'atomo in ogni suo campo e dichiarato «combacia col
+   kit», ma non avevo guardato il **guscio che lo contiene**. Un componente giusto dentro un
+   contenitore che lo ristila rende sbagliato lo stesso. Il censimento va esteso al genitore.
+
    Nota API: `editComponentProperty` **rifiuta la `description` sulle property BOOLEAN**
    (`Must pass in valid name, defaultValue, preferredValues, description, or slotSettings`,
    anche passando `name` insieme). Le descrizioni funzionano sugli slot; per le booleane la
