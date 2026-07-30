@@ -171,7 +171,13 @@ credendo di legare l'altro non aveva modo di accorgersene. Ora: `variant/heading
 I 13 di componente usano `component/*/font-size`, non `*/size`: prima le due collection
 chiamavano lo stesso concetto in due modi diversi e il picker li metteva in posti diversi.
 
-Un orfano noto: `component/list-item/font-size` (16 → 18) non ha alias entranti — in backlog.
+~~Un orfano noto: `component/list-item/font-size` (16 → 18) non ha alias entranti — in backlog.~~
+**Aggiornamento 30/07 sera:** con lo scioglimento di `Component` (forma A,
+`HANDOFF.md` §0) i token di componente qui dentro sono consumati **direttamente**
+dai portatori: `component/content-heading/*` e `component/list-item/font-size` dai
+text style omonimi, senza più l'hop in `Component`. Sono invece rimasti **senza
+alcun consumatore** i 4 gemelli `component/{area-heading,panel-card/heading}/*`:
+non cancellati perché codificano la variante pop misurata sul kit — in backlog.
 
 ---
 
@@ -244,7 +250,8 @@ sono senza legami**.
 2. **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato.** Il kit ha un terzo passo
    per l'h1 in pop che in Figma non esiste.
 3. **17 nodi `Label` legano la tipografia per nodo** invece di indossare uno style.
-4. **`component/list-item/size` in `Typography Variant` è orfano.**
+4. ~~**`component/list-item/size` in `Typography Variant` è orfano.**~~ Risolto il
+   30/07 sera: lo lega direttamente il text style `component/list/list-item`.
 5. **Refuso in un token vivo:** l'effect style `elevation/responsive` consuma
    `semantic/elevation/resposive/*` — manca la `n`.
 

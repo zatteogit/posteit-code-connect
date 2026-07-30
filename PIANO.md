@@ -165,6 +165,22 @@ categoria.
 
 ## Ciclo 0 — Fondamenta ⬅ aperto
 
+### Fatto il 30/07 sera — la decisione d'architettura, presa ed eseguita
+
+**Forma A** (quella proposta dal team): i componenti consumano `Semantic`
+direttamente; `Component` sciolta e ridotta a `modal/title/{font-size,line-height}`,
+letterali di proposito (26/37 dal kit, `core.css:9778` + Bootstrap). Ripuntati 2
+text style e 425 legami-sorgente/override (Data display 159, Feedback 56,
+Containment 203, Foundations 7); Input, Section, Backup e Overlays sono andati a
+zero da soli; 26 variabili cancellate a riferimenti zero su tutti e tre i
+portatori; zero dangling su 12.677 binding ricontrollati. Resoconto completo con
+la tabella dei numeri in `HANDOFF.md` §0.
+
+Nota di metodo, buona da riusare: su Containment i 144 legami stavano su **radici
+di istanza** già override-materializzate, e la riscrittura è andata a segno in
+**una passata** — le cinque passate storiche di Backup servono solo quando gli override
+non sono ancora materializzati.
+
 ### Fatto il 30/07
 
 **Scopatura.** 508 variabili scopate: 119 fuori Personas con regola per suffisso
@@ -197,19 +213,21 @@ era il valore *risolto* dal mio stesso resolver.
 
 ### Stato delle collection
 
-Stato al termine del riordino — **957 variabili**, zero alias pendenti, zero
-deleted-still-bound:
+Misurato il 30/07 sera, dopo lo scioglimento di `Component` — **920 variabili**,
+zero alias pendenti, zero deleted-still-bound, zero dangling sulle pagine
+ricontrollate:
 
 | Collection | Var | Modi | Ruolo |
 |---|---|---|---|
 | `.Primitives` | 132 | 1 | primitive, privata |
-| `Semantic` | 145 | 1 | semantica senza assi |
-| `Responsive` | 231 | xs/sm/md/lg | asse responsive |
+| `Semantic` | 184 | 1 | semantica senza assi (44 tipografici inclusi) |
+| `Responsive` | 153 | xs/sm/md/lg | asse responsive |
 | `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
 | `.Content` | 1 | 1 | contenuto di prodotto (`copyright-year`, 129 binding nel Footer) |
 | `Typography Variant` | 24 | default/pop | asse tipografico «pop» |
-| `Theme` | 8 | light/dark/on-brand | asse tema |
+| `Theme` | 8 | light/dark | asse tema — il terzo modo `on-brand` citato più sotto **non esiste nel file** (misurato 30/07 sera); in backlog |
 | `.Documentation` | 17 | 1 | documentazione, privata: `tier/`, `section/`, `meta/` |
+| `Component` | 2 | 1 | solo `modal/title/*`: la decisione di componente che il semantico non può nominare |
 
 ### Lo split component/semantic: perché non è fatto, e da dove partire
 
@@ -601,7 +619,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~Censimento nodo per le 6 senza riferimenti~~ | — | — | **fatto** su 13 page e oltre 84.000 nodi: le 5 `elevation/*/card` erano morte su tutti e tre i portatori → cancellate. `color/table/overflow-indicator` **era viva**: 8 binding sugli `strokes` delle varianti `position=*` di `.building-blocks/table/responsive-viewport` |
 | ~~`size/160`: primitiva tautologica~~ | — | — | **fatto**: catena a tre livelli collassata in un token, `component/card/media-height` = 160 letterale su tutti i modi |
 | `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
-| `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
+| ~~`component/list-item/size` in Typography Variant: unico orfano senza alias entrante~~ | — | — | **risolto**: rinominato `component/list-item/font-size` il 30/07, e dal 30/07 sera lo lega direttamente il text style `component/list/list-item` (forma A) |
+| **4 gemelli pop orfani in `Typography Variant`**: `component/{area-heading,panel-card/heading}/{font-size,line-height}` — con lo scioglimento di `Component` hanno perso l'unico alias entrante e nessun portatore li consuma | S | bassa | **non cancellare**: codificano la variante pop misurata sul kit (24→28, 36→42, 20→28, 30→42); i consumatori arriveranno coi cicli di categoria (Section per area-heading, Containment per panel-card) |
+| **Il modo `on-brand` di `Theme` non esiste nel file**: la collection ha `light/dark`, ma PIANO (contrasti Foundations: «on-brand 12.10:1») e la board Theme lo danno per esistente | S | media | capire se è stato rimosso o mai creato; se la board Foundations mostra tre colonne, la terza non sta misurando un modo |
 | `Responsive`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
 | ~~`.context-specific/` → `.legacy/`~~ | — | — | **fatto**: `.legacy/accordion-header/search/{child,parent}`, entrambi `UNPUBLISHED` (331 e 5 istanze — il rename non le tocca, seguono il main). Descrizione aggiunta che dice la cosa utile: fuori dal DLS, non usare per lavoro nuovo, per un accordion c'è `Accordion/Default`. La lane si chiama ora «Legacy — fuori dal DLS, non usare per lavoro nuovo». I 2 template Code Connect rinominati di conseguenza, `tsc` e `parse` puliti a 271 |
 | Ritiro dei 2 `.legacy/` | M | bassa | ha 331 istanze vive: va migrato prima, e annunciato. Non è urgente perché il prefisso ora dice già di non usarli |

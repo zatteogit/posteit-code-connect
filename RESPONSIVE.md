@@ -273,6 +273,14 @@ sono finite.
 
 ## 4-bis. L'architettura verso cui andare
 
+> **Superato il 30/07 sera.** La discussione si è chiusa nella direzione opposta
+> al diagramma qui sotto: **forma A** — i componenti consumano `Semantic`
+> direttamente, senza lo strato `Component`, che è stato sciolto e ridotto a
+> `modal/title/{font-size,line-height}` (letterali dal kit). Ragioni, numeri ed
+> esecuzione in `HANDOFF.md` §0. Questa sezione resta come resoconto del
+> ragionamento intermedio: il **meccanismo** che descrive (un token a un modo può
+> puntare a uno a più modi) resta vero e la forma A lo usa allo stesso modo.
+
 Il meccanismo che scioglie il nodo: **un token in una collection a un modo può
 puntare a un token a più modi**, e la variazione si risolve nel contesto del
 nodo che lo consuma. È lo stesso meccanismo per cui l'effect style
