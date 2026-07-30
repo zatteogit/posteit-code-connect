@@ -730,9 +730,26 @@ Emerse leggendo il kit, non riguardano Figma.
    esatta. Verificato che nessun nodo del sottoalbero, a parte la didascalia, disegni un
    bordo.
 
-   **La lezione di metodo:** avevo censito l'atomo in ogni suo campo e dichiarato «combacia col
-   kit», ma non avevo guardato il **guscio che lo contiene**. Un componente giusto dentro un
-   contenitore che lo ristila rende sbagliato lo stesso. Il censimento va esteso al genitore.
+   **E dopo lo spoglio è rimasto un residuo, sempre segnalato da Matteo.** L'istanza restava a
+   `x=24` dentro uno slot con padding zero, quindi larga 800 ma disallineata dalla tabella e
+   clippata a destra: il `relativeTransform` conservava una traslazione `[[1,0,24],[0,1,0]]`
+   pur avendo `layoutPositioning: AUTO` e `layoutSizingHorizontal: FILL`, uno stato che
+   l'auto-layout non produce. Né rimettere `FILL` né **reinserire il figlio** l'hanno sciolta;
+   ha ceduto solo assegnando `x = 0` esplicitamente. Ora la didascalia è a filo con la
+   tabella: stessa x, stessa larghezza 800, variante 368px.
+
+   **Due lezioni di metodo, entrambe costate un giro.**
+
+   La prima: avevo censito l'atomo in ogni suo campo e dichiarato «combacia col kit», ma non
+   avevo guardato il **guscio che lo contiene**. Un componente giusto dentro un contenitore
+   che lo ristila rende sbagliato lo stesso.
+
+   La seconda: la misura via API diceva `captionLeft: 0, aligned: true` mentre lo **screenshot
+   del nodo tornava 776px invece di 800**. Due metodi indipendenti in disaccordo, e aveva
+   ragione il render. `absoluteBoundingBox` può restituire una posizione già riconciliata
+   mentre il `relativeTransform` è ancora sporco: **la larghezza del PNG restituito da
+   `get_screenshot` è il controllo incrociato più economico che ci sia**, e va usato quando
+   una geometria «risulta giusta» ma qualcosa non torna a occhio.
 
    Nota API: `editComponentProperty` **rifiuta la `description` sulle property BOOLEAN**
    (`Must pass in valid name, defaultValue, preferredValues, description, or slotSettings`,
