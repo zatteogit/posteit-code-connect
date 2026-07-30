@@ -115,8 +115,9 @@ sono due property.
 Le pagine diventano **frame, non componenti**: escono quindi dal Code Connect,
 che mappa componenti riusabili.
 
-In questa cartella restano per ora 16 template di pagina, scritti prima di
-questa decisione. Sono validi finché in Figma le pagine sono ancora componenti;
+In questa cartella restano per ora 12 template di pagina, scritti prima di
+questa decisione (4 sono stati rimossi il 30/07/2026 insieme ai primi set
+convertiti in frame e cancellati). Sono validi finché in Figma le pagine sono ancora componenti;
 il giorno in cui diventano frame vanno rimossi, perché punterebbero a nodi che
 non sono più componenti:
 

@@ -1,19 +1,44 @@
 # Piano di lavoro
 
-Il documento che governa l'ordine. Si lavora **un capitolo alla volta**: si apre, si
-chiude secondo la definizione di fatto, si passa al successivo. Tutto ciò che emerge
-lavorando e non appartiene al capitolo aperto va in **Backlog**, non si fa al volo.
+Riscritto il 30 luglio 2026: il programma a capitoli lascia il posto a un
+**programma a cicli**. Prima le fondamenta, portate a perfette; poi le categorie
+di componenti, una alla volta, sempre con lo stesso ciclo. Tutto ciò che emerge
+lavorando e non appartiene al ciclo aperto va in **Backlog con costo e priorità**,
+non si fa al volo.
 
 ## L'obiettivo, in una riga
 
-Un file Figma **allineato graficamente al kit HTML** (`kit_posteit_current/`), che è ciò
-che alimenta il CMS in produzione: aspetto e comportamenti responsive si copiano da lì.
-Dove Figma può fare meglio del kit — l'impianto a token è l'esempio — lo si fa, ma la
-resa a schermo la detta il kit.
+Un file Figma **allineato graficamente al kit HTML** (`kit_posteit_current/`), che è
+ciò che alimenta il CMS in produzione: aspetto e comportamenti responsive si copiano
+da lì. Dove Figma può fare meglio del kit — l'impianto a token è l'esempio — lo si
+fa, ma la resa a schermo la detta il kit.
 
-## Definizione di fatto (per ogni capitolo)
+**La dottrina, precisata il 30/07:** il kit è verità per la **resa finale**; per
+tutto il resto — tokenizzazione, struttura, organizzazione — si **media** fra il
+parallelismo Figma/codice e l'uso pratico di Figma. E siamo in **refactoring
+dichiarato**: si cancella ciò che va cancellato, pubblicato o no.
 
-Un capitolo è chiuso quando ciò che è stato prodotto:
+## Il ciclo, uguale per ogni categoria
+
+Prerequisito di tutto: **fondamenta perfette** (Ciclo 0). Poi, per ogni categoria:
+
+1. **Componente per componente, contro il codice** — cosa sistemare, cosa togliere,
+   cosa aggiungere. Il kit decide.
+2. **Contro i criteri della skill** — token, tier, proprietà, descrizioni, slot,
+   naming, scoping: tutto ciò che `figma-code-sync` sa misurare.
+3. **Verifica visiva responsive contro il kit** — i modi contro le media query di
+   `core.css`, misurando a soglia−1 e soglia.
+4. **Ordine della tavola per la consultazione** — sezioni, lane, nomi negli Assets:
+   il file deve essere consultabile, non solo giusto.
+5. **Chiusura** — backlog aggiornato (costo e priorità sulle voci nuove),
+   retrospettiva della skill: le trappole incontrate nel ciclo si annotano e, **se
+   serve**, la skill si aggiorna e si rifà l'handoff.
+
+→ categoria successiva.
+
+## Definizione di fatto (immutata)
+
+Un ciclo è chiuso quando ciò che è stato prodotto:
 
 1. è **identico graficamente e nei comportamenti** a quello che c'è nel kit;
 2. è **ordinato** — si vede bene sulla tela, page e sezioni al posto giusto;
@@ -22,101 +47,357 @@ Un capitolo è chiuso quando ciò che è stato prodotto:
 4. la verifica è **per numero e per schermo**: censimento prima/dopo + screenshot
    contro il render del kit.
 
-Se una delle quattro non regge, il capitolo non è chiuso.
+## Regole d'ingaggio (immutate)
 
-## Regole d'ingaggio
+- **Niente deviazioni.** Ciò che emerge fuori ciclo va in Backlog, con costo e
+  priorità stimati nel momento in cui emerge.
+- **Le decisioni distruttive o senza risposta nel kit** vanno nel Parcheggio
+  decisioni, non bloccano il ciclo.
+- Il metodo operativo resta quello della skill `figma-code-sync`: censire →
+  cambiare → ricensire → schermo.
+- **Uso degli agenti, commisurato al compito** (deciso il 30/07):
 
-- **Niente deviazioni.** Se lavorando emerge un difetto fuori capitolo, si annota in
-  Backlog e si prosegue. Anche i miglioramenti alle skill si annotano e si fanno a
-  capitolo chiuso.
-- **Le decisioni distruttive o senza risposta nel kit** vanno nel Parcheggio decisioni,
-  non bloccano il capitolo: si chiude il chiudibile e si dichiara il resto.
-- Il metodo operativo resta quello della skill `figma-code-sync`: censire → cambiare →
-  ricensire → schermo.
-- **Dal capitolo 2 si lavora per agenti dove possibile**, con modello ed effort
-  commisurati al compito: censimenti e letture fan-out ad agenti economici, scritture
-  Figma e verifiche al livello alto. Le scritture sullo stesso file restano
-  **sequenziali** — due sessioni che scrivono le stesse cose si sovrascrivono (visto
-  succedere, ROADMAP «Nota operativa»).
+  | Lavoro | Chi | Modello |
+  |---|---|---|
+  | Letture del kit — valori, selettori, righe | agente `Explore` | `sonnet` |
+  | Censimenti Figma read-only, uno per page o collection | agenti in fan-out, **in un solo messaggio** | `sonnet` |
+  | Giudizi: chi ha ragione, quale token, quale scope, cosa togliere | **loop principale** | alto |
+  | **Scritture Figma** | **solo loop principale, sequenziali** | alto |
+
+  Tre regole che rendono la delega sicura:
+
+  1. **L'`Agent` tool non ha un parametro di effort**: l'effort si dosa
+     **scegliendo il modello e restringendo il prompt**. Un prompt che chiede
+     numeri costa poco; uno che chiede pareri costa e non serve.
+  2. **Gli agenti restituiscono dati verificabili** — valori, `file:riga`,
+     conteggi — **non conclusioni**. Il giudizio resta al loop principale, che è
+     l'unico a conoscere il criterio (kit per la resa, mediazione per il resto).
+     Un agente che conclude va ricontrollato, non creduto.
+  3. **Mai due agenti che scrivono sullo stesso file Figma**, e in generale mai
+     scritture Figma fuori dal loop principale: due sessioni che scrivono le
+     stesse cose si sovrascrivono (visto succedere).
 
 ---
 
-## Capitoli
+## Fase propedeutica — Riordino ✅ (2026-07-30)
 
-### 1. Liste — ✅ chiuso (2026-07-30)
+**Il criterio dell'ordine**, deciso qui e mantenuto a ogni ciclo (passo 4):
 
-51 nodi su 51, zero-shift verificato per numero e per schermo; censimento finale a zero
-su tutto il file. Link in linea → range col token `component/list/label/link`; voce
-intera → `link=yes`; i 2 ghost main `headers/scheda-prodotto/*` riportati sulla tela.
-Resta fuori dal capitolo solo il ritiro dei due vecchi componenti (Parcheggio n. 1).
+1. **Page = categoria**, non tier: il tier lo dicono i prefissi (`.atom/`, …) e le
+   lane dentro la page (Display ha già le lane per tier).
+2. **Tutto sta in una SECTION nominata** — mai materiale sciolto sulla tela.
+3. **Come funziona il pannello Assets** (misurato il 30/07, non dedotto):
+   `page › contenitore più esterno nominato › slash-path del nome componente`.
+   Conta il contenitore **più esterno** — la sezione — non ogni frame annidato.
+   Ne discendono tre regole:
+   - il nome della sezione **non deve ripetere** il prefisso dei componenti che
+     contiene, altrimenti si ottiene un livello ridondante (`Cards › Card › bg`,
+     non `Card › Card › bg`). Sezione al **plurale**, o nome del gruppo di
+     famiglie: `Cards`, `Lists`, `Tiles`, `Accordions`, `Tables & figures`;
+   - **niente slash nei nomi di sezione e di frame di documentazione**: lo slash è
+     il separatore di cartella e crea livelli fantasma. Trattino lungo al suo posto;
+   - **non usare la parola «component» negli Assets**: lì tutto è un componente,
+     quindi non discrimina. Nei nomi dei token invece serve (`component/table/*`),
+     perché marca il tier — e lì resta.
+4. **Pubblico prima, interno dopo.** La leva vera è il punto: i componenti
+   `.`-prefissati sono **invisibili nel pannello Assets**, quindi una lane di soli
+   `.atom/*` non compare mai lì e va tenuta solo per la tela (nome `.`-prefissato).
+5. **Ordine della tavola: fila unica.** Sezioni top-aligned a `y=0`, gutter fisso
+   **200**, famiglie pubbliche in ordine alfabetico e lane `.`-prefissate in coda —
+   così l'ordine sulla tela combacia con quello del pannello.
+6. **L'ordine del pannello Assets è alfanumerico, non quello del file.** Figma
+   *«displays pages in alphanumeric order, not the order they are listed in the
+   original file»*. Quindi i separatori `---` e l'ordine delle page governano la
+   **tela e la lista**, non il pannello: lì l'unica leva è **il nome**.
+7. **Materiale di servizio: non deve comparire dove si sceglie il materiale vero.**
+   Tre leve, perché le tre categorie di oggetti si nascondono in modi diversi:
+   - **componenti** → prefisso `.` (li rende invisibili in Assets e in
+     instance-swap): è la leva già in uso per `.atom/`, `.building-blocks/`…;
+   - **variabili** → il punto non funziona sui nomi: l'unica leva è **la
+     collection**, che va prefissata `.` (come `.Primitives`). I token di
+     documentazione vanno quindi in una collection dedicata, non mescolati ai veri;
+   - **style** → l'unica leva è il nome, in una cartella marcata.
+   Corollario: i campionari di Foundations restano **frame**, non componenti. Se
+   servisse renderli componenti, vanno `.`-prefissati.
+8. **Lo stato WIP si dichiara sulla sezione**, mai nel nome di page o style.
+9. **Niente frame-guscio**: SECTION per raggruppare, FRAME solo se disegna qualcosa.
+   Eccezione utile: i frame che raggruppano componenti **affini** vanno tenuti —
+   Figma fa risalire in cima all'instance-swap i componenti che stanno nello stesso
+   frame, quindi quei frame sono funzionali, non decorativi.
+10. **Grammatica degli style**: `heading/`, `body/` = tier semantico; `component/` =
+   tier componente.
 
-### 2. `button/href` — ✅ chiuso (2026-07-30)
+Eseguito: suffissi WIP tolti dalle page; struttura finale **Cover · Foundations ·
+--- · Action · Display · Feedback · Input · Navigation · --- · Section · Pagine di
+esempio · --- · Backup · sandbox**; 10 sezioni senza nome nominate dal contenuto;
+`Capcha`→`Captcha`; 4 randagi eliminati (2 TEXT «template-0», TEXT «1x»,
+rettangolo-immagine «image 10»); collection `Primitives`→**`.Primitives`**
+(privata); page «Template» (vuota) eliminata.
 
-Il censimento ha ribaltato la premessa: `button/href` **esisteva già, locale** — ghost
-main `UNPUBLISHED` da 102 varianti con 597 istanze consumatrici (550 Pagine, 47
-Section) — quindi niente da costruire: da **portare al tema**. Fatto con la stessa
-convenzione dei 7 set già migrati: ri-ancorato su Action in sezione nominata (coi
-fratelli `.atom/button-href-group` e il singleton `disabled`), 72 paint delle varianti
-`enabled` ripuntati sui token `Theme` (`label`/`label-on-fill`, `icon`/`icon-on-fill`,
-`border`, `background`), modi espliciti su tutte le 102 varianti (`On Light`→light,
-`On Dark`→dark), hover/active lasciati su Semantic perché theme-invarianti. Ogni
-rebinding verificato per **uguaglianza del colore risolto** prima della scrittura
-(il cancello ha respinto e fatto correggere due difetti del classificatore), poi
-verifica finale 72/72 + screenshot identico. L'asse `Color` è ora **funzionalmente
-ridondante**: il dimezzamento è distruttivo e sta nel Parcheggio n. 3.
+**Display è la page di riferimento dello schema** (fatta per intera): 7 sezioni in
+fila unica a `y=0` con gutter 200 — `Cards · Accordions · Lists · Tables & figures ·
+Tiles · .divider · .tag` — e 18 frame di documentazione con lo slash rinominati col
+trattino (`Tier / Public components` → `Tier — Public components`). Da replicare
+sulle altre page. La lane fine dentro ogni page (sectionare Input e Navigation, che
+non hanno sezioni, sciogliere i frame-guscio) si fa nel ciclo della rispettiva
+categoria.
 
-### 3. `header/pubblica` — ✅ chiuso (2026-07-30)
+## Ciclo 0 — Fondamenta ⬅ aperto
 
-La diagnosi del documento era imprecisa: lo «schema estraneo» erano **tre variabili
-locali cancellate ma ancora legate** (`color/interactive/background/light` #f2f8ff,
-`color/surface/brand/secondary` #0047bb, `menu-icon-bg` — quest'ultima **modale per
-breakpoint**: trasparente a xs, `#fff47e` altrove, kit-esatta). Irraggiungibili da
-ogni picker, non da rinominare: **recuperate** ricreandole nella grammatica del file
-— `semantic/color/display/surface/light` (alias `ice-blue/97`),
-`semantic/color/display/surface/brand-secondary` (alias brand book `pantone-2728-c`,
-come fa `display/surface/brand`), `component/header/menu-icon/bg` in Breakpoint coi
-valori per modo copiati verbatim. Sei ripuntamenti (due alla sorgente nei main
-`brand/logo/posteitaliane` e `.atom/main-menu-item`, più un override d'istanza
-scovato dal test id-figlio≠id-main), e una correzione kit-esatta: l'icona account da
-`Illu_Cross/Nero` #1a1a1a a `icon/neutral` **#1a1c1e** (core.css 8434). Censimento di
-chiusura: 0 deleted-still-bound, 0 remoti su nodi propri, 0 dangling; geometrie
-invariate; i remoti restanti stanno tutti dentro istanze brand/icone, dove la regola
-li vuole. Render verificato contro la tabella del kit (fedbar `#f2f8ff` r.8206,
-navbar `#eedc00` r.8417).
+### Fatto il 30/07
 
-### 4. Debito strutturale visibile agli utenti — ✅ chiuso (2026-07-30)
+**Scopatura.** 508 variabili scopate: 119 fuori Personas con regola per suffisso
+(**zero** casi ambigui residui) + 389 stringhe Personas a `TEXT_CONTENT`. Lasciate
+apposta: 12 boolean (gli scope non filtrano i picker booleani) e 45 primitive a
+scope vuoti (collection privata: non essere pickabili è l'esito voluto).
 
-Il censimento ha raffinato la diagnosi: le legature per-nodo non erano ad-hoc,
-puntavano a **token semantici di tipografia vivi** (Breakpoint,
-`semantic/typography/body/*`). Mancava solo il portatore. Creati **tre text style
-che legano gli stessi token** — `component/table/caption` (600, 16/24),
-`component/table/caption-body` (400, 16/24), `component/table/figcaption-bottom`
-(400, 16/22 = kit r.11838) — e vestiti sui 12 nodi sorgente (5 varianti figcaption
-+ `.atom/table/caption`); le istanze in `Figure/Table` e `Table/Default` ereditano.
-Modalità per breakpoint preservata per costruzione (stessi token, portatore nuovo).
-Ripuliti **11 fill bianchi non legati** dai gusci (`Caption`, `Rows`, `Table`,
-`Figcaption` — il kit li dichiara trasparenti), scovando anche i due di striped e
-hover che il primo censimento non aveva elencato. Verifica: geometrie identiche su
-4 set, 12/12 con style, zero gusci residui, screenshot conforme.
+**Token di servizio → collection privata.** Le 10 `component/documentation/tier/*`
+erano in `Semantic` e `Breakpoint` con `ALL_SCOPES`, cioè in ogni picker. Erano
+**puri alias** e le 8 in `Breakpoint` avevano **valore identico in tutti e 4 i modi**
+— non variavano lungo nessun asse. Ricreate in **`.Documentation`** (1 modo), con
+scope stretti e `$description`, facendo scendere gli alias su collection a modo
+singolo per non invertire l'invariante. **261 binding ripuntati** su Containment,
+Data display e Feedback; vecchie cancellate; **zero riferimenti residui verificati
+su 82.676 nodi**. Il salto di tier emerso su `tier/header/padding` (aliasava a
+`primitive/spacing/0`) è stato chiuso con un letterale.
 
-### 5. Pagine → frame ⬅ prossimo
+**Ordine nelle collection.** Il modo unico di `Semantic` si chiamava `light`,
+residuo della rinomina di `Theme`: ora `default`. `Personas` → **`.Personas`**
+(contenuto di prototipazione, non design token). I 24 nomi di
+`Typography Variant` armonizzati: via il `-WIP` dai nomi di token, e aggiunto il
+segmento `typography/` che mancava — erano indistinguibili da quelli di `Breakpoint`.
 
-La decisione è già presa (PR #1): i 30 elementi della page Pagine sono composizioni e
-vanno resi frame. Capitolo grande, da fare per famiglie con la stessa disciplina
-baseline → trasformazione → verifica.
+**Una lettura sbagliata, corretta dal controllo:** avevo concluso che
+`Typography Variant` fosse una scala tipografica duplicata e morta. È **viva e
+composta correttamente**: 23 delle 24 variabili hanno un alias entrante da
+`Breakpoint`, quindi la catena è `Breakpoint (4 modi) → Typography Variant (2) →
+.Primitives`, dai più modi verso i meno. Quello che avevo preso per valore letterale
+era il valore *risolto* dal mio stesso resolver.
 
-### 6. Verifica responsive per famiglia
+### Stato delle collection
 
-Confronto sistematico dei comportamenti ai breakpoint contro il kit (i modi `sm/md/lg`
-contro le media query di `core.css`), famiglia per famiglia, con misura a soglia−1 e
-soglia. Chiude l'obiettivo «comportamenti», non solo «aspetto».
+| Collection | Var | Modi | Ruolo |
+|---|---|---|---|
+| `.Primitives` | 133 | 1 | primitive, privata |
+| `Semantic` | 151 | 1 | semantica senza assi |
+| `Breakpoint` | 231 | xs/sm/md/lg | asse responsive |
+| `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
+| `Utility` | 8 | 1 | **da decidere** (sotto) |
+| `Typography Variant` | 24 | default/pop | asse tipografico «pop» |
+| `Theme` | 8 | light/dark/on-brand | asse tema |
+| `.Documentation` | 10 | 1 | cromatura della documentazione, privata |
+
+### Lo split component/semantic: perché non è fatto, e da dove partire
+
+Il tier dovrebbe stare nella **collection**, non nel nome. Non ci sta perché **una
+collection Figma ha un solo asse di modi**: con tre assi ortogonali (breakpoint, tema,
+variante tipografica) sono gli assi a costringere la divisione, e il tier è finito nel
+prefisso. Dividere per tier *dentro* l'asse (`Semantic · Breakpoint`,
+`Component · Breakpoint`, `Tech · Breakpoint`…) darebbe il contratto di tier
+misurabile per appartenenza invece che per parsing del nome — ma sono ~10 collection
+e **l'API non sposta variabili fra collection**: si ricrea e si ripunta, su migliaia
+di binding. Costo XL.
+
+**Un'ipotesi scartata dal censimento, che vale registrare.** Avevo proposto una
+collection `Component` a modo singolo per le **11 variabili di `Semantic` che portano
+il nome di un componente** —
+`elevation/drop-shadow/{offset-x,offset-y,blur,spread,color}/card`, `size/card/media`,
+`color/card/{dark,media,recommended}-surface`, `color/table/overflow-indicator`,
+`color/tile/details-surface`. **Sbagliato in premessa:** il token di componente
+**esiste già al posto giusto**. La catena reale è
+
+```
+Breakpoint:component/card/media-height → Semantic:size/card/media → .Primitives:size/160 = 160
+```
+
+cioè componente → semantico → primitiva, la scala canonica dei tre tier. Quelle 11 non
+sono token di componente senza casa: sono **hop intermedi nel tier semantico**, e non
+c'è niente da spostare.
+
+**Il difetto vero è di ruolo, non di collocazione.** La skill è esplicita: *«Do not
+create a semantic token for one component. Promote it to the semantic tier once three
+or more unrelated components need it.»* Qui ogni token serve **un solo** componente,
+quindi non dovrebbe essere semantico. Il rimedio è **rinominare per ruolo invece che
+per componente** (`color/card/dark-surface` → il ruolo che quel `blue/20` svolge
+davvero), e la scelta del ruolo richiede il kit: è lavoro dei cicli di categoria —
+Containment per card e tile, Data display per table — non di una migrazione a blocco.
+
+Stato per token, censito il 30/07:
+
+| | Riferimenti entranti |
+|---|---|
+| `size/card/media`, `color/card/{dark,media,recommended}-surface`, `color/tile/details-surface` | il rispettivo `component/*` in `Breakpoint` |
+| le 5 `elevation/drop-shadow/*/card`, `color/table/overflow-indicator` | **nessuno**, né da variabili né da style |
+
+⚠ Gli effect style **non** legano le 5 di elevazione: l'avevo supposto, ed è falso.
+E «zero riferimenti» copre variabili e style, **non i nodi**: prima di cancellarle
+serve un censimento a livello di nodo, come è servito per `Utility`.
+
+**Il caso esemplare da sciogliere:** `size/160` è una primitiva **tautologica** (vale
+160), **unico** membro del gruppo `size` e **unica** primitiva fuori dalla convenzione
+ordinale del resto della collection (61 ordinali sane: `spacing/1`=8, `spacing/2`=16,
+`typography/size/3`=16…), referenziata da una cosa sola. La forma giusta è **un token
+solo**: `component/card/media-height` = 160, e via sia `size/card/media` sia `size/160`.
+
+Nota sul falso positivo, per non ripetere l'errore: un rilevatore di «nome uguale al
+valore» segnala anche le nove `.../0` che valgono 0 (`spacing/0`, `radius/0`,
+`opacity/0`…). Non sono un difetto: un indice 0 che vale 0 è un inizio di scala
+legittimo. L'unico caso vero era `size/160`.
+
+**Sulla grammatica dei nomi**, per quando lo split si farà davvero: la skill, citando
+Nathan Curtis, dice che *«there is no universally correct order; internal consistency
+beats any particular choice. Pick one and enforce it.»* Il file ha già la sua, su 40
+token di componente: `component/<famiglia>/[<elemento>/]<proprietà>`. Quella si tiene.
+
+### Prossimo passo del Ciclo 0
+
+1. **`Utility` (8 var): censimento a livello di nodo, poi decidere.** Nessuna
+   variabile e nessuno style la referenzia — ma il controllo copriva solo
+   variabili e style, **non i nodi**, quindi «zero riferimenti» non vuol dire
+   «inutilizzata». Contiene due cose diverse: `meta/*` (3 stringhe: anno di
+   copyright, versione documento — `meta/copyright-year` è plausibilmente legata
+   nel Footer, quindi contenuto di prodotto) e `section/*` (5: raggio, spacing,
+   bordo, superfici — cromatura delle sezioni di documentazione, quindi
+   `.Documentation`). Va spaccata, non spostata in blocco.
+2. **`component/list-item/size` in Typography Variant**: unico orfano senza alias
+   entrante. Stessa cautela: verificare i nodi prima di cancellare.
+3. I 2 text style delle celle tabella e i 5 binding dangling (backlog, priorità alta).
+4. Foundations: mancano Spacing, Elevation, Radius, Grid & layout.
+
+Perfette vuol dire: passano i criteri della skill **e** combaciano col codice del
+kit. Il perimetro:
+
+- le **collection** (`Theme`, `Semantic`, `Breakpoint`, token di componente): tier
+  senza salti, primitive private, scope stretti (mai `ALL_SCOPES`), `$description`
+  ovunque, nessun deleted-still-bound, nessun alias a catena dove non è di disegno;
+- gli **style** (text, effect, grid) come portatori che **legano i token**, non li
+  scavalcano;
+- i **nomi**: per funzione, non per valore.
+
+Primo passo: censimento file-level delle collection e degli style, e il confronto
+coi token che il kit dichiara davvero in `core.css`.
+
+## I tre assi, e cosa porta ciascuno (deciso il 30/07)
+
+Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
+perché la skill lo dice e perché qui è già costato: **non confondere lo stato di
+pubblicazione col tier** — un pattern può essere pubblico, un atomo può essere privato.
+
+| Asse | Dove vive | Valori |
+|---|---|---|
+| **Funzione** — cosa fa | la **page** | Action · Containment · Data display · Feedback · Input · Navigation · Overlays · Section |
+| **Tier** — cosa può consumare | il **prefisso del nome** + la lane dentro la page | `.atom/` → `.building-blocks/` → `.pattern/` → pubblico (senza punto) |
+| **Visibilità** — chi lo deve trovare | il **punto** iniziale | col punto = invisibile negli Assets e in instance-swap |
+
+Regola che ne discende: **il punto dice «interno», la parola dopo dice il tier.** Oggi
+coincidono, e va bene; se domani un pattern dovesse diventare pubblico si toglie il
+punto e resta `pattern/`, senza rinominare la gerarchia.
+
+### Nomi dei token: scrivere il tier solo dove la collection non lo dice già
+
+Stessa logica dell'eco negli Assets (`Cards › Card`): se la collection si chiama
+`Semantic`, ogni variabile dentro chiamata `semantic/...` ripete l'ovvio.
+
+> **Il prefisso porta il tier solo dove la collection non lo dichiara. Un gruppo che
+> non discrimina niente va via.**
+
+Applicato il 30/07 — 292 rinomine, i binding sono per id quindi non si rompe nulla:
+
+| Collection | Prefisso | Perché |
+|---|---|---|
+| `.Primitives` | `primitive/` **via** | la collection è il tier |
+| `Semantic` | `semantic/` **via** | idem |
+| `Theme` | `semantic/` e poi anche `color/` **via** | tutte e 8 sono COLOR: `color/` era degenere. Ora legge `surface`, `text`, `interaction/label-on-fill` |
+| `Breakpoint` | `semantic/` `component/` `tech/` **restano** | la collection dichiara l'**asse**, non il tier: qui il prefisso è l'unico posto dove il tier è registrato |
+| `Typography Variant` | `semantic/` `component/` **restano** | idem, due tier convivono |
+| `.Documentation` | `tier/` **resta** | namespace che può acquisire fratelli (`cover/`, `specimen/`) |
+| `Semantic` | `color/` **resta** | discrimina davvero: 103 color contro elevation, spacing, radius, stroke, size |
+
+**Conseguenza che sembra un'incoerenza e non lo è:** i token di elevazione si chiamano
+`elevation/*` in `Semantic` e `semantic/elevation/*` in `Breakpoint`. Stesso tier, due
+scritture, perché nella prima la collection dichiara il tier e nella seconda dichiara
+l'asse.
+
+⚠ **I documenti storici** (`MEDIAZIONE-FIGMA.md`, `DIVERGENZE-FIGMA.md`,
+`PROPOSTA-TEMA.md`, `INTERNALIZZAZIONE.md`) citano i nomi **vecchi**: sono resoconti
+con una data e non vanno riscritti. Per leggerli: togli `semantic/` e `primitive/`
+dai nomi di token di `Semantic`, `Theme` e `.Primitives`; i `semantic/typography/*`,
+`semantic/elevation/*` e `semantic/layout/*` di `Breakpoint` sono invariati.
+
+**`.context-specific/` non è un tier, è uno stato** («legacy, fuori DLS»): va rinominato
+`.legacy/` (2 componenti, `accordion-header/search/*`). In backlog.
+
+### Composizione: Section, Template, Pagine
+
+- **`Section` resta una page funzionale a pieno titolo**, non un tier intruso: il CMS in
+  produzione **compone le pagine a partire dalle sezioni**, quindi «sezione» è
+  vocabolario del dominio, non gergo Figma. È la ragione per cui non la rinomino
+  `Patterns` — collide anche col prefisso `.pattern/`, che sta a livello di componente.
+- **Nessuna page `Template`.** Le pagine d'esempio sono **frame** in «Pagine di
+  esempio» (decisione PR #1: sono composizioni, non componenti, ed escono da Code
+  Connect). La page `Template`, vuota, è stata eliminata.
+- **Il vero componente di tier template manca**: `layout/page-shell` con tre slot
+  (intestazione, contenuto, footer), che si porti dietro i tre pezzi che nessun
+  componente disegna — skip link, `<main id="accessibility-anchor" tabindex="-1">`,
+  gli `<aside>` offcanvas. Lo dice `code-connect/pagine/README.md` ed è l'unica parte
+  dello scheletro davvero riusabile. In backlog.
+- **`Backup` è temporanea**: muore quando finisce la conversione delle 24 pagine.
+
+### Layout di pagina: già tokenizzato, non documentato
+
+Griglia, margini e container **sono già token** (`tech/grid/*`, `tech/container/*`, più i
+grid style `grid-container` e `grid-content` bindabili) — cioè il livello che la skill
+chiama «the template's own layout is a token layer» qui esiste. Manca la **documentazione**:
+Foundations ha solo Color palette e Typography. Mancano **Spacing, Elevation, Radius,
+Grid & layout**. In backlog, ed è parte del Ciclo 0.
+
+### Le categorie, in ordine (dopo il Ciclo 0)
+
+Action → Input → Navigation → Display → Feedback → Section → Template → Pagine.
+L'ordine si ridiscute a ogni chiusura. Pagine per ultima: il suo ciclo comprende la
+ripresa della conversione interrotta (sotto).
+
+---
+
+## Il vecchio programma: stato al momento del cambio
+
+- **Capitoli 1–4** — chiusi il 30/07, resoconti in `HANDOFF.md` §3–4.
+- **Capitolo 5 (Pagine → frame) — interrotto a metà, stato congelato:**
+  - La decisione, confermata dall'utente: convertire i 29 set in frame e
+    **cancellare i set**, compresi i 26 pubblicati (`CHANGED`).
+  - Fatto: **5 set su 29 → 20 frame**, per spostamento dei figli originali
+    (bindings `minWidth`/`maxWidth`/`fills`, modi breakpoint espliciti e override
+    preservati per costruzione — niente `createInstance`/`detachInstance`, che
+    avrebbe perso i binding min/max). Pilota `template-template-form-esito`
+    verificato **zero-diff** su 21 campi e a schermo; batch da 4 set
+    (`template-Form - Base`, `Recupera Credenziali`, `cerca -cerca`,
+    `Form - VOL`): 8 frame su 16 con **diff di soli conteggi**
+    (`nText`/`nAll`/`nInstance` in calo, un binding `width` sparito su 2) —
+    nessun contenuto perso (gusci a 0 figli, mosse = attese); la diagnosi non è
+    stata fatta (sospetto: nodi che dopo lo spostamento risolvono invisibili).
+  - Aggiornamento del riordino (stesso giorno): i **5 gusci svuotati sono stati
+    cancellati** (refactoring autorizzato); i 20 frame stanno sulla page
+    **«Pagine di esempio»** (`11039:77203`) — 16 con baseline in
+    `sharedPluginData("ch5", "baseline")` (+ `fromVariant`), i 4 del pilota ne
+    sono privi ma sono verificati zero-diff; la vecchia page coi 24 set restanti
+    si chiama **«Backup»** (`2141:5010`). I 4 template Code Connect dei set
+    cancellati sono stati rimossi dal repo (`tsc` e `parse` puliti, **271**).
+  - Alla ripresa restano: la diagnosi degli 8, i 24 set rimanenti (97 varianti),
+    la rimozione dei 12 template Code Connect di pagina restanti
+    (`code-connect/pagine/README.md`), lo spostamento di `template-modale` fuori
+    da Backup.
+- **Capitolo 6 (responsive)** — assorbito nel passo 3 del ciclo.
 
 ---
 
 ## Parcheggio decisioni (team / distruttive)
 
-Non bloccano nessun capitolo; vanno decise fuori, e ognuna ha già la sua scheda in
-`HANDOFF.md` §4:
+Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
+
+> **Nota 30/07:** l'autorizzazione al refactoring copre le **cancellazioni**, anche
+> di componenti pubblicati. Le voci qui sotto restano parcheggiate solo dove c'è un
+> vincolo tecnico d'ordine (migrare i consumatori prima di ritirare) o una scelta di
+> modellazione — non per mancanza di autorizzazione.
 
 1. Ritiro di `.atom/list/item-container` (main orfano **pubblicato**).
 2. Instradamento `single-button/on-light` (81 istanze): interno diviso in tre o
@@ -130,36 +411,34 @@ Non bloccano nessun capitolo; vanno decise fuori, e ognuna ha già la sua scheda
 
 ## Backlog
 
-Annotazioni raccolte lavorando, da fare a capitolo chiuso o mai:
+Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
-- Skill `figma-code-sync`: aggiornata con le 5 trappole del capitolo liste (compresa
-  l'append che evapora nei ghost main); la copia a livello utente non sa delle
-  modifiche fatte qui (sincronizzare).
-- I 4 ghost main `card/detailed/default/*` restano ghost (i 2 `headers/…` sono stati
-  riportati sulla tela nel capitolo 1): decidere se riportare anche loro o ritirarli —
-  collegato al Parcheggio n. 1.
-- `060a-pin-drop-m` e `500a-cap-c`: nello sprite senza template, e non è una lacuna
-  (nessuna pagina li rende).
-- **`button/href` non ha lo stato `disabled`**, che il kit definisce (core.css
-  10341–10372) — e la spia è il singleton `button href/secondary/button/xs/disabled/…`
-  con 44 istanze: qualcuno l'ha dovuto forcare. Aggiungere le varianti `disabled`
-  (non distruttivo) e riassorbire il singleton.
-- **`button/href` secondary On Light non ha il fondo `#fff`** che il kit dichiara
-  (10050) e che `button/default/on-light` binda a `Theme/surface`: oggi è
-  trasparente. Su tela bianca è invisibile, dentro le composizioni no: va valutato
-  sulle 597 istanze prima di dipingerlo.
-- I 4 ghost main `card/detailed/default/*` restano ghost anche dopo il capitolo 2.
-- **La famiglia header ha altri ghost main**, censiti nel capitolo 3 e non toccati:
-  `main-header-DTO` (42 istanze), `header/privata/xs` (17),
-  `header/VOL-dispositive-preventivi/xs` (12), più due accordion-header. Stessa cura
-  del capitolo 1: `page.appendChild(main)`.
-- **Cercare altri usi delle tre variabili cancellate** fuori da `header/pubblica`:
-  il censimento del capitolo 3 copriva il solo set (i main `.atom/main-menu-item` e
-  `brand/logo/posteitaliane` sono stati corretti alla sorgente, quindi i loro
-  consumatori sono a posto ovunque; ma altri nodi del file potrebbero legare
-  direttamente gli id cancellati).
-- `header/pubblica`: il tema resta un asse aperto — il kit ha `.mode-dark` per la
-  navbar (testo `#fff`, righe 8430–8579) e l'header non ha modi; valutare in un
-  capitolo tema dedicato, non è internalizzazione.
-- Code Connect: 275 template pronti, mai pubblicati con `send_code_connect_mappings`
-  (dipende dal Parcheggio n. 7).
+| Voce | Costo | Priorità | Note |
+|---|---|---|---|
+| 2 text style senza binding: `component/table/cell/regular` e `/strong` a 18px/150% — il kit dice **16/400/24px** e **non ha celle in grassetto** (`th` si distingue col fondo `#f5f5f7`) | S | alta | il grassetto in cella esiste solo via utility `.fw-bold` (700) |
+| 5 binding di text style **DANGLING**: `component/abstract/hero-heading` (3) e `component/card/card-content-p` (2) — 16 e 90 consumatori | S | alta | ripuntare per uguaglianza di valore risolto; quale token sia *giusto* è lavoro del ciclo di categoria |
+| ~~Scopatura: 535 `ALL_SCOPES`~~ | — | — | **fatto**: 508 scopate, 0 ambigui |
+| ~~10 variabili di servizio `component/documentation/tier/*`~~ | — | — | **fatto**: `.Documentation`, 261 binding ripuntati |
+| ~~`Utility` (8 var): spaccare fra prodotto e documentazione~~ | — | — | **fatto**: `Content` (1 var, `copyright-year`, 129 binding nel Footer) + 7 token in `.Documentation`; 114 binding ripuntati |
+| Le **11 semantiche battezzate col nome di un componente**: rinominare per ruolo, o sciogliere l'hop. Per famiglia, col kit alla mano | M | media | **non** serve una collection `Component`: il token di componente esiste già. Vedi «un'ipotesi scartata» |
+| Censimento a livello di **nodo** per le 6 senza riferimenti (5 `elevation/*/card` + `color/table/overflow-indicator`) prima di cancellarle | S | media | stessa cautela di `Utility` |
+| `size/160`: primitiva tautologica, unico membro di un gruppo che non è una scala | S | media | muore insieme a `size/card/media` |
+| `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
+| `Breakpoint`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
+| `.context-specific/` → `.legacy/`: è uno stato, non un tier (2 componenti) | S | bassa | vedi «I tre assi» |
+| `layout/page-shell` con tre slot: l'unico componente di tier template, oggi mancante | M | media | skip link, ancora `<main>`, `<aside>` offcanvas — `code-connect/pagine/README.md` |
+| Foundations: mancano i campionari Spacing, Elevation, Radius, Grid & layout | M | media | i token esistono già (`tech/grid/*`, `tech/container/*`) |
+| `elevation/pill (wip)`: WIP nel nome di uno style, contro il criterio 8 | S | bassa | promuovere o parcheggiare |
+| Categoria `Display` è un sacco: contenimento (Card, Tile, Accordion) + dati (Table, List) + stato (tag) | M | media | vedi valutazione tassonomia; `tag` starebbe in Feedback |
+| Manca la categoria `Overlays` (Popover è in Feedback, `template-modale` su Backup) | S | media | categoria standard in tutti i sistemi |
+| `Section` è un tier, non una funzione: intruso nella tassonomia funzionale | S | bassa | rinominare `Patterns`/`Blocks` o accettare |
+| Riprendere Pagine → frame: diagnosi degli 8, 24 set, 12 template CC restanti, `template-modale` | L | media | decisione già presa; stato congelato sopra |
+| `button/href`: varianti `disabled` mancanti (kit 10341–10372), riassorbire il singleton da 44 istanze | M | alta | non distruttivo |
+| `button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050) | M | media | valutare prima sulle 597 istanze |
+| Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
+| Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
+| Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo | S | bassa | sincronizzare |
+| 4 ghost main `card/detailed/default/*` | S | bassa | legato al Parcheggio n. 1 |
+| Tema dark dell'header (`.mode-dark`, kit 8430–8579) | L | bassa | è un lavoro di tema, non di internalizzazione |
+| Pubblicare i 275 template Code Connect | S | bassa | dipende dal Parcheggio n. 7 |
+| `060a-pin-drop-m` e `500a-cap-c` nello sprite senza template | — | — | non è una lacuna: nessuna pagina li rende |

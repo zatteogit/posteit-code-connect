@@ -54,7 +54,7 @@ const bordered = instance.getEnum('bordered', {
 //    componente rendeva visibilmente male.
 //    L'atomo era un COMPONENT singolo ed è stato convertito in un component set
 //    con la variante `placement`; i valori di stile sono presi dal CSS del kit e
-//    legati ai token che già esistevano (`semantic/color/neutral/97` per il
+//    legati ai token che già esistevano (`color/neutral/97` per il
 //    fondo, `/80` per il filetto). L'istanza dentro `Figure/Table`
 //    `placement=bottom` è stata puntata sulla variante corrispondente.
 // 2) LE DUE `placement` VANNO TENUTE ALLINEATE A MANO. Ora la property esiste sia

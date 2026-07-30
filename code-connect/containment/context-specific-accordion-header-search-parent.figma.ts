@@ -8,8 +8,8 @@ const instance = figma.selectedInstance
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 
 // Identificazione del costrutto nel kit.
-// Le variabili legate a questo componente sono `semantic/color/interaction/
-// default/surface/accent` = #eef0ff e `semantic/color/text/accent` = #0047bb,
+// Le variabili legate a questo componente sono `color/interaction/
+// default/surface/accent` = #eef0ff e `color/text/accent` = #0047bb,
 // cioè $color_primary_95 e $color_primary_33 (dls/_variables.scss 23 e 26).
 // L'unico selettore del DLS con quello sfondo e quel testo è `.btn-filter`
 // (_base-element.scss 2649-2658), che è anche `display:flex` +

@@ -6,8 +6,8 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 // Identificazione del costrutto nel kit.
-// Le variabili legate a questo componente sono `semantic/color/text/default`
-// = #1a1c1e e `semantic/color/neutral/80` = #c6c6c9, cioè $color_neutral_10 e
+// Le variabili legate a questo componente sono `color/text/default`
+// = #1a1c1e e `color/neutral/80` = #c6c6c9, cioè $color_neutral_10 e
 // $color_neutral_80 (dls/_variables.scss 11 e 15). È la coppia di
 // `.panel-group-accordion` (_base-element.scss 3304-3322): il `.panel` ha
 // `border-bottom: 1px solid $color_neutral_80` e il toggle ha

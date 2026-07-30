@@ -6,13 +6,15 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
 risparmiata, non un adempimento.
 
-**Dal 30 luglio il lavoro è governato da `PIANO.md`**: capitoli chiusi uno alla
-volta, definizione di fatto in quattro punti, decisioni parcheggiate, backlog per
-tutto ciò che emerge fuori capitolo. Leggi prima quello per sapere **cosa** fare
-(prossimo capitolo: **5 — Pagine → frame**); questo file resta il come e lo stato.
-Dal capitolo 2 si lavora **per agenti dove possibile** (censimenti e letture del kit
-ad agenti economici, scritture Figma nel loop principale, mai in parallelo sullo
-stesso file).
+**Dal 30 luglio il lavoro è governato da `PIANO.md`**, riscritto in giornata: non
+più capitoli ma **cicli**. Prima le fondamenta portate a perfette (**Ciclo 0**,
+aperto), poi una categoria alla volta (Action per prima) sempre con lo stesso
+ciclo: verifica contro il codice → contro i criteri della skill → responsive
+contro il kit → ordine della tavola → chiusura con backlog (costo e priorità) e
+retrospettiva della skill. Leggi prima quello; questo file resta il come e lo
+stato. Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo
+sullo stesso file. Attenzione: la conversione **Pagine → frame è interrotta a
+metà**, stato congelato in `PIANO.md`.
 
 ---
 
@@ -70,7 +72,8 @@ Unica eccezione: la **libreria icone** `wh4cIS4loTocyflgpCl1ce` è stata pubblic
 
 ### Code Connect
 
-**275 template**, `tsc --noEmit` e `figma connect parse` puliti. Le sei page di
+**271 template**, `tsc --noEmit` e `figma connect parse` puliti (4 rimossi il
+30/07 insieme ai primi set di pagina convertiti e cancellati). Le sei page di
 libreria sono complete (166/166 componenti), più 93 icone. I template **non sono mai
 stati pubblicati** con `send_code_connect_mappings`.
 
@@ -103,16 +106,18 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | `header/pubblica` (capitolo 3) | 3 variabili **deleted-still-bound** recuperate nella grammatica del file; 6 ripuntamenti (2 alla sorgente); icona account al `#1a1c1e` del kit |
 | Tipografia tabelle (capitolo 4) | 3 text style che **legano i token semantici** (`component/table/*`), 12 nodi vestiti, istanze ereditano |
 | Gusci di `Figure/Table` (capitolo 4) | 11 fill bianchi non legati rimossi (il kit li dichiara trasparenti) |
+| Pagine → frame (ex capitolo 5) | **interrotto a metà**: 5 set su 29 convertiti in 20 frame (pilota zero-diff; 8 frame con diff di soli conteggi da spiegare), gusci cancellati, frame su «Pagine di esempio» — stato e ripresa in `PIANO.md` |
+| Riordino (fase propedeutica) | page senza WIP (`Backup` = ex Pagine, «Pagine di esempio» nuova casa dei frame), 10 sezioni nominate, 4 randagi eliminati, `.Primitives` privata, page Template (vuota) eliminata — criterio in `PIANO.md` |
 
 ---
 
 ## 4. Da dove ripartire, in ordine
 
-> **L'ordine vero è in `PIANO.md`**: capitoli 1–4 chiusi il 30 luglio, il prossimo è
-> il **5 — Pagine → frame** (30 composizioni, la decisione è già presa in PR #1),
-> poi il **6 — verifica responsive per famiglia**. Le sottosezioni chiuse qui sotto
-> restano come resoconto; le aperte (4.2, 4.3, 4.5, 4.6) sono le **decisioni
-> parcheggiate** e non bloccano i capitoli.
+> **L'ordine vero è in `PIANO.md`** (programma a cicli: Fondamenta, poi le
+> categorie). I capitoli 1–4 sono chiusi; il 5 (Pagine → frame) è **interrotto a
+> metà** con stato congelato in `PIANO.md`; il 6 è assorbito nel passo 3 del
+> ciclo. Le sottosezioni chiuse qui sotto restano come resoconto; le aperte
+> (4.2, 4.3, 4.5, 4.6) sono le **decisioni parcheggiate**.
 
 ### 4.1 — Pagine: **chiuso**. Lo scambio delle liste è completo su tutto il file
 
@@ -240,6 +245,13 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 | `PROPOSTA-TEMA.md` | la struttura delle collection. Piano eseguito |
 | `code-connect/pagine/README.md` | lo scheletro di pagina e le otto famiglie |
 
+> ⚠ **Dal 30/07 i nomi dei token sono cambiati**: il prefisso di tier si scrive solo
+> dove la collection non lo dichiara già, quindi `semantic/` e `primitive/` sono
+> spariti dai nomi in `Semantic`, `Theme` e `.Primitives` (in `Theme` anche `color/`).
+> Restano in `Breakpoint` e `Typography Variant`, dove convivono tier diversi. La
+> regola completa e la tabella di lettura sono in `PIANO.md`. I documenti storici
+> citano i nomi vecchi di proposito.
+
 > ⚠ **Un documento di findings è un'ipotesi con una data.** Ri-censisci ogni voce prima
 > di agire. In queste sessioni due voci in cima alle priorità erano **già state
 > risolte** e il documento non era aggiornato, e una terza descriveva il difetto in
@@ -335,7 +347,7 @@ npx tsc --noEmit
 npx figma connect parse
 ```
 
-275 componenti attesi, nessun errore, nessun `node-id` duplicato.
+271 componenti attesi, nessun errore, nessun `node-id` duplicato.
 
 La skill `figma-code-sync` è versionata in `.claude/skills/figma-code-sync/`. È una
 **copia** di quella a livello utente: se la modifichi qui, l'originale non lo sa.
