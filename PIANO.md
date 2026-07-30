@@ -527,18 +527,35 @@ riga per riga); tile; accordion (`#c6c6c9`); 283 TEXT sorgente tutti con style.
   `Semantic:color/display/surface/default`, lo stesso token del fondo card.
   **Zero binding esterni residui** sulla page.
 
-**Resta del ciclo (piano):** verifica per-modo dei 12/24 token card costanti
-contro le 199 dichiarazioni responsive censite; il giudizio sull'asse
-`disabled` dell'accordion (il kit non lo ha: invenzione o esigenza — mediazione);
-`card-content-p` vs `body/medium/regular` (fusione, domanda in backlog); i
-**9 main orfani** raggiungibili dalle istanze (fra cui un `button-group/default`
-e un `link` **doppi** rispetto ad Action — instradamento o ri-ancoraggio,
-insieme al Parcheggio n. 2); descrizioni; Data display (Lists/Tables) come
-seconda metà del ciclo; il tema «breakpoint come variante» (14 set su 19) da
-pesare come decisione architetturale. Trovate kit da registrare: 5 classi card
-usate nel markup senza CSS proprio, `.panel-cards-service` stilata in
-`myp.css`, hook JS orfano `.panel-cards-opacity`, refuso kit `cente` a
-`:13823`.
+**Seconda tranche — i token card e i doppioni:**
+
+- **Verifica per-modo dei 24 `component/card/*`**: i variabili conformi sulle
+  ancore forti (`default/panel-padding` 16·24·24·24 = kit; misure
+  stretch/wizard da container), i costanti giusti (surface, radius 8,
+  border-width 1, dark/light-surface = trendy, media-height 160, text).
+  **Due token morti**: `card/border-color` (costante `#e2e2e6` — superato dal
+  `semantic/elevation/responsive/border-color` che varia giusto; zero
+  consumatori su Containment) e `card/padding` (gemello inerte di
+  `default/panel-padding`, che ha 277 legami + 4 alias). **Candidati al
+  ritiro** in backlog, col censimento file-wide obbligatorio prima (regola
+  `Utility`). Da riscontrare col kit: `call/number/font-size` 24 a lg e
+  `recommended-surface #f2f8ff` non trovano riga nel contratto censito.
+- **I doppioni fantasma instradati e cancellati**: le 34 istanze del
+  `button-group/default` ghost (9091:66824) e le 20 del `link` ghost
+  (9105:15130) scambiate sui set veri di Action (parità di property
+  verificata prima; l'asse `Size` del ghost link non aveva istanze);
+  entrambi i ghost **cancellati a riferimenti zero**; card campione a
+  schermo corretta coi bottoni standard.
+
+**Resta del ciclo:** il giudizio sull'asse `disabled` dell'accordion (il kit
+non lo ha — mediazione); `card-content-p` vs `body/medium/regular` (fusione:
+resta parcheggiata, il kit rende identico e non decide); gli orfani restanti
+(`single-button` = Parcheggio n. 2; `.atom/card-picture/image`,
+`list/level/4/3` — piccoli, backlog); descrizioni dei 33 set; **Data display**
+come seconda metà; il tema «breakpoint come variante» (14 set su 19) come
+decisione architetturale da pesare. Trovate kit registrate: 5 classi card nel
+markup senza CSS proprio, `.panel-cards-service` in `myp.css`, hook JS orfano
+`.panel-cards-opacity`, refuso `cente` a `:13823`.
 
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
