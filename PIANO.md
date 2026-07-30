@@ -482,11 +482,17 @@ binding e nessuna scavalcata tipografica. Il `list/content` è la
 - **Tavola**: 4 sezioni (`Breadcrumbs · Content lists · Pagination · Tabs`),
   fila alfabetica a `y=0`, gutter 200; **11 descrizioni** con classe kit e riga.
 
+**Ghost header ri-ancorati (stessa notte):** trovati dalle istanze su Pagine
+di esempio e Backup e riportati sulla tela con `page.appendChild` nella
+sezione **`Headers`** di Navigation: `main-header-DTO` (set, 42 istanze
+dirette), `header/privata/xs` (17), `header/VOL-dispositive-preventivi/xs`
+(12), più i 2 accordion-header. Verifica: 5/5 catene padre fino a
+`PAGE:Navigation`, istanze intatte. La voce di backlog «ghost famiglia
+header» è **chiusa**. Emersa un'anomalia di naming: `atoms/accordion-header/…`
+col prefisso `atoms/` (plurale, senza punto) contro la convenzione `.atom/` —
+in backlog naming.
+
 **Resta / backlog:**
-- **La famiglia header non è sulla page**: i main sono i ghost noti
-  (`main-header-DTO`, `header/privata/xs`, `header/VOL…/xs`) — il
-  ri-ancoraggio con `page.appendChild(main)` va fatto raggiungendoli dalle
-  istanze sulle altre page, e la casa giusta è Navigation. Prossima tranche.
 - Stato `.pagination-disabled` delle frecce non modellato (`:11489-11498`) — S.
 - Varianti `trim` del breadcrumb (ellissi, `:8934-8976`) non modellate — S/bassa.
 - Drilldown e offcanvas: componenti Figma da individuare/verificare (il kit
