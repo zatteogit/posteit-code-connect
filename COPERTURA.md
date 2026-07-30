@@ -61,8 +61,8 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 
 | Include | Widget | Classi chiave (core.css) | Verdetto | Note |
 |---|---|---|---|---|
-| pills-light-usefull-link-01/02 | Lista «link utili» a freccia | `list-arrow` (L10873), `list-tailback` (L10863) | 🏗️ | -01 due colonne + tailback, -02 colonna singola |
-| pills-light-media-object-01 | Media object (icona + testo) | `media` (L9845), `list-arrow-large` (L10931) | 🏗️ | primitive riusata da wizard e altrove |
+| pills-light-usefull-link-01/02 | Lista «link utili» a freccia | `list-arrow` (L10873), `list-tailback` (L10863) | 🧩 | coperta da `List/Default` family arrow/arrow-large (allineata 30/07); tailback = helper layout, non modellato |
+| pills-light-media-object-01 | Media object (icona + testo) | `media` (L9845), `list-arrow-large` (L10931) | 🏗️ | il `.media` manca; la lista è coperta da List family=arrow-large (creata 30/07) |
 | pills-light-wizard-01..05 | Blocchi CTA promo (icona + testo + bottone) | `media-wizard` (L9866), `box-editable-area` (L9641) | 🏗️ | -04/-05 sono il componente `media-wizard` vero; -01/-03 sono griglie icona+testo (🧩) |
 | pills-light-genericform-summary | Box riepilogo dati (4 varianti) | `box-summary` (L5659), `box-receipt` (L5722), `box-rack`, `label-like` (L4821) | 🏗️ | famiglia summary: base, receipt, rack/grey, rack/cyan |
 | pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | 🏗️ | pannello sx/dx, carosello sx/dx; controlli carosello non in core.css (slick) |
@@ -70,8 +70,8 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 | pills-light-infotabs | Tab verticali + select equivalente mobile | `vertical-nav-tabs` (L10562) | 📐 | estensione del set Tab (asse orientamento); la select mobile è già coperta |
 | content-hero-double-01 | Carosello hero doppia colonna | `carousel-double` (L8868) | 📐 | variante della famiglia hero (carousel Bootstrap, 50/50, indicatori) |
 | pills-light-content-social | Barra condivisione social + blocco articolo | `social-bar` (L11531), `icon-round` (L7811) | 🏗️ | il blocco articolo è 🧩 |
-| pills-light-description(-01/-02) | Blocco descrittivo con lista «check» | `list-check` (L10822) | 🏗️ | solo la lista check; il resto è 🧩 |
-| pills-light-content-video-basic/youtube | Embed video responsive 16:9 | `embed-responsive` (Bootstrap), `list-file` (L11062) | 🏗️ | frame embed 16:9 + lista file/pdf |
+| pills-light-description(-01/-02) | Blocco descrittivo con lista «check» | `list-check` (L10822) | 🧩 | lista coperta da `List/Default` family=check (verificata 30/07); il resto è composizione |
+| pills-light-content-video-basic/youtube | Embed video responsive 16:9 | `embed-responsive` (Bootstrap), `list-file` (L11062) | 🏗️ | frame embed 16:9 da creare; `List` family=file esiste (allineata 30/07) |
 | pills-light-autocomplete-example | Autocomplete accessibile (lib GOV.UK) | `autocomplete__*` (CSS inline nel file) | ⏸️ | libreria terza con CSS non in core.css: chiedere al team se è canone |
 | funnel-stepper | Barra avanzamento step funnel | `progress-multiple` (L6555, core); `.stepper` (myp.css, app) | ⏸️ | metà core metà app: chiedere al team se lo stepper è libreria |
 | pills-light-content-titlekind | Card bio (titolo + qualifica) | `kind` (L9555) | 🧩 | tipografia esistente |
@@ -85,9 +85,16 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 
 Prima i primitivi riusati da altri, poi i composti che li consumano.
 
-1. **Liste stilate** — `list-arrow`, `list-arrow-large`, `list-tailback`,
-   `list-check`, `list-file` (Data display): primitive consumate da
-   usefull-link, media-object, description, video.
+1. ~~**Liste stilate**~~ ✅ **fatto (30/07)** — scoperto che `List/Default`
+   (7 famiglie) e `.building-blocks/list/item` (15 varianti) esistevano già su
+   Data display. Allineati al kit: glifo arrow 16px (era 24, che è la taglia
+   *large*), hover arrow/file con underline (grammatica `a:hover` del kit),
+   hover file che resta blu enabled #0047BB, gap file 17.6 (1.1rem), ritmo
+   bordered 18.4/0 (1.15rem), underline spurio tolto da default e da
+   `link=yes` a riposo (10 override). Creata famiglia **arrow-large**
+   (glifo 24, testo a 30) su item e contenitore. Quirk documentati in
+   descrizione: `.list-file-pdf a:hover` senza underline, pdf/doc stessa
+   icona, tailback e arrow+bordered non modellati.
 2. **Media object** — `.media` (Containment): base per media-wizard.
 3. **Media wizard** — `.media-wizard` con e senza bottone (Containment).
 4. **Embed video 16:9** — frame responsive (Containment).
