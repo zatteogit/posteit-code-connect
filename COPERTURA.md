@@ -26,7 +26,7 @@ larghezze soglia (767/768, 991/992, 1199/1200).
 | Famiglia kit | Classi | Figma (pagina) | Verdetto | Note |
 |---|---|---|---|---|
 | Button | `.btn`, `.btn-primary/-secondary/-tertiary` | Action | 🔧 | disabled, secondary #fff, pill-inline; consolidamento href approvato (Parcheggio n. 10) |
-| Button CTA | `.btn-cta` | Action | 🏗️ | variante kit senza componente Figma |
+| Button CTA | `.btn-cta` | Action | ✅ | **già coperto**: è il bottone solo-icona = `button/href has-label=false` (md 52×52, xs 36×36, 3 type × 4 state, verificato 30/07) |
 | Button filter (chips) | `.btn-filter` su checkbox/radio | Input | 🔧 | selezione additiva/esclusiva; chips = form control vestito da button |
 | Link | `.link`, varianti | Action | ✅ | |
 | Badge/Tag | `.badge`, tag | Data display | 🔧 | stile testo component/tag/label creato |
@@ -65,7 +65,7 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 | pills-light-media-object-01 | Media object (icona + testo) | `media` (L9845), `list-arrow-large` (L10931) | 🏗️ | il `.media` manca; la lista è coperta da List family=arrow-large (creata 30/07) |
 | pills-light-wizard-01..05 | Blocchi CTA promo (icona + testo + bottone) | `media-wizard` (L9866), `box-editable-area` (L9641) | 🏗️ | -04/-05 sono il componente `media-wizard` vero; -01/-03 sono griglie icona+testo (🧩) |
 | pills-light-genericform-summary | Box riepilogo dati (4 varianti) | `box-summary` (L5659), `box-receipt` (L5722), `box-rack`, `label-like` (L4821) | 🏗️ | famiglia summary: base, receipt, rack/grey, rack/cyan |
-| pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | 🏗️ | pannello sx/dx, carosello sx/dx; controlli carosello non in core.css (slick) |
+| pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | ✅ | **esiste già**: set `banner-campagna` su Section, 8 varianti (left/right × xs/sm/md/lg); geometria lg verificata conforme (1140×362, picture 500/520, pad 24, #F2F8FF, radius 8, frecce carosello). Da sanare nel giro di recupero delle 53 variabili cancellate (`banner/campaign/*`) |
 | object-related-01..03 | Teaser «contenuto correlato» | `object-related-wrap` (L10995) | 🏗️ | -03 aggiunge heading link |
 | pills-light-infotabs | Tab verticali + select equivalente mobile | `vertical-nav-tabs` (L10562) | 📐 | estensione del set Tab (asse orientamento); la select mobile è già coperta |
 | content-hero-double-01 | Carosello hero doppia colonna | `carousel-double` (L8868) | 📐 | variante della famiglia hero (carousel Bootstrap, 50/50, indicatori) |
@@ -126,8 +126,12 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    receipt (bordo e hr tratteggiati neutral/60, righe prezzo, TOTALE, nota
    12/18). Non modellati (in descrizione): icona visibility, griglia
    col-sm-*.
-8. **Campaign alfa** — banner sx/dx, statico/carosello (Section).
-9. **Button CTA** — `.btn-cta` (Action).
+8. ~~**Campaign alfa**~~ ✅ **già esistente** — set `banner-campagna` su
+   Section (8 varianti responsive), geometria lg conforme al kit; resta il
+   recupero delle variabili cancellate (progetto registrato in PIANO).
+9. ~~**Button CTA**~~ ✅ **già coperto** — `button/href has-label=false`
+   (icon-only 52×52 md / 36×36 xs) è esattamente `.btn-cta`; nessuna
+   costruzione necessaria.
 10. **Drilldown menu** + **Offcanvas** ×4 (Navigation).
 11. **Layout/page-shell** — griglia e contenitori (Section / Foundations).
 
