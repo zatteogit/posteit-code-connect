@@ -682,14 +682,39 @@ Emerse leggendo il kit, non riguardano Figma.
    nullo, e i nomi malformati rendono i componenti non trovabili.
 4. ~~Aggiungere la property per `caption-bottom` a `.atom/table/figcaption`~~ — **fatto**, e
    già prima che questa lista fosse riletta; il residuo di `line-height` è chiuso il 30
-   luglio 2026. Vedi A3.4. **Restano aperte due property della stessa famiglia, entrambe di
-   resa**: `figure-table-bordered` su `Figure/Table` (nel kit è la forma più comune, 3 su 5,
-   e decide se il caption in basso ha padding `16 24` col filetto visibile oppure `16 0` col
-   filetto trasparente — `core.css` 11829) e `figcaption-light` (fondo bianco invece di
-   `#f5f5f7`, che nel kit vale su **3 dei 4** caption in basso). Oggi Figma rende sempre il
-   caso bordato e mai quello light, mentre il Code Connect emette
-   `<figure class="figure-table">` senza `figure-table-bordered`: **la resa e il markup
-   emesso si contraddicono fra loro.**
+   luglio 2026. Vedi A3.4. **Chiuse anche le due property della stessa famiglia**,
+   `figure-table-bordered` e `figcaption-light` — vedi sotto.
+
+4b. **`figure-table-bordered` e `figcaption-light` — fatto il 30 luglio 2026.**
+
+   Le combinazioni sono state contate nel kit invece che dedotte: dei 7 `<figcaption>` dentro
+   una `.figure-table`, ne esistono **5** distinte, e `plain+default` non compare mai.
+
+   | figure | sfondo | posizione | nel kit |
+   |---|---|---|---|
+   | plain | light | bottom | ×2 |
+   | plain | light | top | ×2 |
+   | bordered | default | bottom | ×1 |
+   | bordered | default | top | ×1 |
+   | bordered | light | bottom | ×1 |
+
+   `.atom/table/figcaption` passa quindi da 2 a **5** varianti, con gli assi `placement`,
+   `bordered` e `surface` dichiarati su tutte e realizzati solo nelle combinazioni che il kit
+   usa. `Figure/Table` prende una BOOLEAN `bordered` (default `true`, che è la maggioranza).
+
+   **Due errori di resa preesistenti, trovati dal confronto col CSS:** la variante in basso
+   aveva il filetto **solo in alto**, cioè l'esatto inverso del kit
+   (`border: 1px solid; border-top: 0` → sinistra, destra e basso); e la variante in alto non
+   aveva il `padding-bottom: 0.5rem` di `.figure-table .figcaption`. Corretti entrambi.
+
+   `figure-table-bordered` è una classe di **solo markup**: cercata in tutto il CSS non ha
+   regole proprie, agisce unicamente sul figcaption discendente. Per questo su `Figure/Table`
+   è una BOOLEAN che non cambia nulla visivamente.
+
+   Nota API: `editComponentProperty` **rifiuta la `description` sulle property BOOLEAN**
+   (`Must pass in valid name, defaultValue, preferredValues, description, or slotSettings`,
+   anche passando `name` insieme). Le descrizioni funzionano sugli slot; per le booleane la
+   spiegazione sta nel commento del template.
 5. Aggiungere la property per il lato dell'immagine a
    `.atom/pill-showcase/image/verticale` (A6): la variante `right` del genitore è oggi
    incompleta per la stessa ragione.

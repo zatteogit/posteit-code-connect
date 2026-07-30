@@ -217,12 +217,22 @@ aveva 24 ereditati dal `line-height/medium` condiviso con tutto il corpo. La sca
 un gradino da 22, quindi sono nati `primitive/typography/line-height/2-5` e
 `semantic/typography/body/line-height/compact`.
 
-**Restano aperte due property della stessa famiglia, entrambe di resa** — e sono la cosa più
-urgente qui, perché oggi la resa e il markup emesso si contraddicono: `figure-table-bordered`
-su `Figure/Table` (3 occorrenze su 5 nel kit; decide padding `16 24` col filetto oppure
-`16 0` senza) e `figcaption-light` (fondo bianco, vale su **3 dei 4** caption in basso del
-kit). Figma rende sempre il caso bordato e mai il light, mentre il template emette
-`<figure class="figure-table">` senza `figure-table-bordered`.
+**Chiuse anche `figure-table-bordered` e `figcaption-light`.** Le combinazioni sono state
+**contate** nel kit invece che dedotte: dei 7 `<figcaption>` dentro una `.figure-table` ne
+esistono 5 distinte, e `plain+default` non compare mai. L'atomo passa da 2 a **5** varianti,
+con gli assi `placement`, `bordered` e `surface` dichiarati su tutte e realizzati solo dove
+il kit li usa; `Figure/Table` prende una BOOLEAN `bordered` (default `true`, la maggioranza).
+
+Il confronto col CSS ha fatto emergere **due errori di resa preesistenti** che nessun
+documento segnalava: la variante in basso aveva il filetto **solo in alto**, l'esatto inverso
+del kit (che vuole sinistra, destra e basso e mai in alto), e la variante in alto non aveva
+il suo `padding-bottom: 0.5rem`. Corretti.
+
+Tre note tecniche nuove: `editComponentProperty` **rifiuta la `description` sulle property
+BOOLEAN** (funziona sugli slot); un peso di bordo maggiore di zero **senza paint** non
+disegna nulla, quindi un censimento che legge solo i pesi dà falsi positivi — vanno letti
+peso *e* presenza del paint; e le varianti clonate in un set con `layoutMode: NONE` atterrano
+**sopra** la sorgente, alle stesse coordinate, quindi vanno disposte a mano.
 
 Chiusa anche la contabilità degli id dello sprite: dei 7 ancora senza template, 5 sono i
 social, bloccati da una **collisione** di numerazione (`503a`-`507a` sono facebook…linkedin

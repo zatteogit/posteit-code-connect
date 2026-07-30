@@ -36,10 +36,19 @@ const placement = instance.getEnum('placement', {
   bottom: 'bottom',
 })
 
+// `figure-table-bordered` è una classe di SOLO MARKUP: cercata in tutto il CSS,
+// non ha nessuna regola propria (`core.css` 11748-11855). Il suo unico effetto è
+// sul figcaption discendente, dove decide `padding: 16px 24px` col filetto su tre
+// lati invece di `16px 0` senza filetto (11829 e 11855). Per questo in Figma è una
+// BOOLEAN e non produce alcuna differenza visiva sulla figure stessa.
+// Nel kit è la forma più comune — 3 occorrenze su 5 — da cui il default `true`.
+const bordered = instance.getBoolean('bordered')
+const figureClass = bordered ? 'figure-table figure-table-bordered' : 'figure-table'
+
 const example =
   placement === 'bottom'
-    ? figma.code`<figure class="figure-table">${table}${figcaption}</figure>`
-    : figma.code`<figure class="figure-table">${figcaption}${table}</figure>`
+    ? figma.code`<figure class="${figureClass}">${table}${figcaption}</figure>`
+    : figma.code`<figure class="${figureClass}">${figcaption}${table}</figure>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `placement=bottom` È INCOMPLETO E LO RESTERÀ finché non si tocca l'atomo.
@@ -81,6 +90,6 @@ export default {
   id: 'figure-table',
   metadata: {
     nestable: true,
-    props: { placement },
+    props: { placement, bordered },
   },
 }
