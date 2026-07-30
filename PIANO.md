@@ -569,6 +569,33 @@ battezzate su componente» scende a 1 (`list/check-surface`, giro liste). Trovat
 markup senza CSS proprio, `.panel-cards-service` in `myp.css`, hook JS orfano
 `.panel-cards-opacity`, refuso `cente` a `:13823`.
 
+## Ciclo Feedback ✅ (30/07, notte fonda)
+
+**La page più sana del file**: 3 sezioni già a norma (`Messages · Progress ·
+.tag`), zero ghost, zero dangling, zero testi senza style su 971 nodi.
+
+**Verificato conforme**: il **tag al 100%** (7 toni, fondi, testo `#1a1c1e`,
+raggio, altezza = `core.css:10421-10482`); la **progress** (track `#eef0ff`,
+barra `#eedc00`, resa a pillola = variante rounded; il kit non ha né toni né
+responsive); i toni warning/danger/success dei **box messaggio**.
+
+**Fix del tono info** (unica divergenza trovata): i fondi legavano
+`color/interaction/default/surface/accent` (`#eef0ff`) — ruolo interaction su
+superficie di feedback, valore non-kit. Corretto il **valore** di
+`color/feedback/surface/info-light` a `#f2f8ff` (kit `:11359-11367`; guardie:
+zero alias e zero consumatori preesistenti), 21 fondi box rilegati lì, e
+l'icona quadrata info su `color/feedback/surface/info` (`#dae2ff` — l'incoerenza
+**voluta** del kit, riprodotta e documentata). I 7 legami `accent` residui sono
+della progress, dove `#eef0ff` è giusto. Riverifica 2/2 + screenshot.
+
+**In backlog dal ciclo**: naming `error`/`danger` fra medium e large (il kit
+dice `box-danger`) e i refusi `blu`/`blue` negli assi della progress —
+entrambi in coordinata coi template CC; il **popover non sta su Feedback**
+(contratto kit censito: fondo `#5d5e61`, testo bianco, frame Bootstrap; il set
+Figma è da individuare — forse Overlays — o da costruire); tooltip, toast,
+spinner e badge numerico **non esistono nel kit**: assenze verificate, non
+lacune Figma. 8 descrizioni scritte.
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
