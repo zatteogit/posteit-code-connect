@@ -132,9 +132,25 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
 9. ~~**Button CTA**~~ ✅ **già coperto** — `button/href has-label=false`
    (icon-only 52×52 md / 36×36 xs) è esattamente `.btn-cta`; nessuna
    costruzione necessaria.
-10. **Drilldown menu** + **Offcanvas** ×4 (Navigation) — ⬅ **unico 🏗️
-    rimasto**: specifica di rendering in estrazione (markup+CSS+JS), poi
-    costruzione.
+10. ~~**Drilldown menu** + **Offcanvas**~~ ✅ **fatto (30/07)** — spec
+    completa in **SPEC-NAVIGATION.md** (righe core.css citate). Costruiti su
+    Navigation (sezioni «Drilldown» e «Offcanvas», fila alfabetizzata):
+    - `.building-blocks/drilldown/item` — 6 varianti (state × chevron):
+      chevron 008a-navigate-next → freccia 001b su hover/active, underline,
+      superfici light; stile `body/medium/semibold`.
+    - `.building-blocks/drilldown/separator` («Scopri l'offerta», linea #ccc).
+    - `drilldown/layer` — colonna lg 388 con h3 22/30 (nuovo stile
+      `component/drilldown/heading`) e voci; larghezze md/sm/xs in
+      descrizione.
+    - `Offcanvas/Default` — pannello 548 (padding 84/24/24/48, chiudi
+      009a-close-m a 36/22, titolo heading/large) con varianti
+      header=default | profilo (blocco fisso 220 #F2F8FF con pattern e
+      immagine segnaposto).
+    Restano di composizione (non componenti): i contenuti interni delle 4
+    varianti offcanvas e la composita drilldown a 3 layer — da assemblare in
+    «Pagine di esempio» con verifica renderer. Nota spec: il mostra/nascondi
+    di #content-menu non è nel JS del kit (script applicativo esterno) — da
+    chiedere al team.
 11. ~~**Layout/page-shell**~~ ✅ **già coperto** — board «Grid & layout» su
     Foundations: container 744/964/1164 (il Bootstrap del kit è custom:
     padding 12, non 15), 12 colonne gutter 24 offset 12, misure lette dal

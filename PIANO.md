@@ -668,9 +668,23 @@ interamente commentato (non attivo); `cards-payment-00` è un SVG statico non
 stilato da alcun CSS; l'autocomplete è libreria GOV.UK con CSS inline (⏸️
 team); `funnel-stepper` ha lo stepper in `myp.css` (app), non in core (⏸️ team).
 
-**Prossimo passo**: costruzione dei 🏗️ nell'ordine della matrice, un
-componente per volta col ciclo completo (token → componente → descrizione →
-Code Connect → verifica visiva Chromium).
+**Costruzione completata (30/07, stessa notte)** — tutti gli 11 punti
+dell'ordine chiusi: liste allineate + arrow-large; Media/Default; Embed/Video;
+Social bar (+ atomo mail); Object related; Box summary (+ token
+display/surface/grey); campaign-alfa e btn-cta **già coperti** (banner-campagna,
+has-label=false); drilldown + offcanvas costruiti da SPEC-NAVIGATION.md;
+page-shell **già coperto** (board Grid & layout). Estensioni: pagination
+disabled, hero-subtitle contestuale, tab verticali. In parcheggio per assenza
+di markup: switch-round, ratio-3-7/16-9, breadcrumb-trim, autocomplete GOV.UK,
+funnel-stepper. Lista renderer: select-cyan, composita drilldown 3-layer,
+contenuti offcanvas, hero carousel-double.
+
+**Backlog tipografia arricchito**: heading/medium ha letter-spacing 0 ma il
+kit h2 usa +0.16; nuovo `body/medium/semibold` (16/24/600 — il vero peso kit
+di fw-semibold/h4.fs-medium/tab verticali) con `component/object-related/heading`
+identico da consolidare; nuovi `component/drilldown/heading` (22/30) e
+`component/object-related/heading`, `component/abstract/hero-subtitle`
+(responsive 16·16·20·20 / 24·24·28·28).
 
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
