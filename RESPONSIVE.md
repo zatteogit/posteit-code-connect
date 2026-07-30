@@ -49,12 +49,12 @@ vendor, contati a parte).
 
 | Famiglia | Token Figma | Costanti | Kit | Breakpoint del kit | Verdetto |
 |---|---|---|---|---|---|
-| `tag` | 3 | **3/3** | 0 | — | ✅ esce |
-| `modal` | 2 | **2/2** | 0 | (solo vendor) | ✅ esce |
-| `list` | 17 | **17/17** | 2 | 1200+, solo in `.display-pop` | ✅ esce |
-| `panel-card` | 2 | **2/2** | 0 core | (1 in app myposte) | ✅ esce |
-| `content-heading` | 2 | **2/2** | 4 | xs, 1200+ | ✅ esce |
-| `area-heading` | 2 | **2/2** | 4 | xs | ✅ esce |
+| `tag` | 3 | **3/3** | 0 | — | ✅ **uscita** |
+| `modal` | 2 | **2/2** | 0 | (solo vendor) | ✅ **uscita** |
+| `list` | 17 | **17/17** | 2 | 1200+, solo in `.display-pop` | ✅ **uscita** |
+| `panel-card` | 2 | **2/2** | 0 core | (1 in app myposte) | ✅ **uscita** |
+| `content-heading` | 2 | **2/2** | 4 | xs, 1200+ | ✅ **uscita** |
+| `area-heading` | 2 | **2/2** | 4 | xs | ✅ **uscita** |
 | `table` | 6 | **6/6** | 1 | xs | ⏸ in sospeso |
 | `data` | 1 | **1/1** | — | — | ⏸ in sospeso |
 | `abstract` | 4 | **4/4** | **66** | xs·sm·md·lg | ⛔ **difetto** |
@@ -172,7 +172,46 @@ che le sue regole compaiono solo dentro `@media (min-width:1200px)`.
 
 ---
 
-## 6. Come rifare il censimento
+## 6. La migrazione, e i tre livelli sbagliati che ho provato prima di quello giusto
+
+Le 28 sono state spostate il 30/07/2026 in una collection nuova, **`Component`**
+(un modo solo, chiamato `valore`), col prefisso `component/` tolto dai nomi
+perché lo dice già la collection. `Responsive` è passata da 181 a 153 variabili.
+
+Una variabile non si sposta fra collection: si crea la gemella nella collection
+d'arrivo, si ripuntano i consumatori, si cancella l'originale. È il **ripuntare**
+la parte che si può sbagliare, e l'ho sbagliata due volte prima di azzeccarla.
+
+**Sbagliato — inseguire le istanze.** Il censimento sui nodi legge i legami
+*effettivi*, e su un figlio d'istanza il legame effettivo è quello **ereditato
+dal componente sorgente**. Scrivendoci sopra non si ripunta niente: si tenta un
+override, e su un'istanza il cui main sta su un'altra pagina non attacca
+nemmeno. Trenta passate, 510 scritture su un solo token, zero progressi.
+
+**Giusto — ripuntare solo le sorgenti.** Filtrare i nodi il cui id **non
+contiene `;`** (il `;` marca un figlio d'istanza) e scrivere solo su quelli. Le
+istanze seguono da sole: su Containment i 549 legami vecchi sulle istanze sono
+andati a zero senza toccarli, appena sono stati ripuntati i main che stavano su
+*Data display*. Una pagina che sembra sporca può essere pulita da un'altra
+pagina.
+
+**Ancora sbagliato — le tipografie.** Restavano `fontSize` e `lineHeight` su
+nodi TEXT, e lì il ripuntamento **riusciva e mentiva**: venti giri, «applicati»
+ogni volta, e alla lettura successiva gli stessi identici quattro legami. Il
+sintomo è inconfondibile — *stesso numero trovato a ogni giro* — e la causa è la
+regola del portatore: quei legami li porta un **text style**, il nodo riporta
+solo ciò che lo style gli detta. Cinque style ripuntati hanno chiuso tutto.
+
+> Prima di ripuntare qualcosa, chiedersi **chi lo porta**: uno style, un
+> componente sorgente, o davvero il nodo. Ripuntare al livello sbagliato non
+> fallisce con un errore — non fa niente, e dice di averlo fatto.
+
+Restano 4 legami su Backup (`list/label/link`, figli d'istanza): staccati alla
+cancellazione, mantengono il colore che avevano. Backup è destinata a sparire.
+
+---
+
+## 7. Come rifare il censimento
 
 **Lato Figma**, in una sola chiamata (nessun cambio di pagina): per ogni
 variabile di `Responsive` che comincia con `component/`, risolvere il valore in

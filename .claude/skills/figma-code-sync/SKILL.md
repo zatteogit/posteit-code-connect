@@ -476,6 +476,25 @@ read the message instead of varying the call at random.
 | **An `appendChild` into a slot inside a ghost main *evaporates*** | The worst member of this family, because it defeats the standard defence. The append reports success, the child reads back as present **across several subsequent calls, reflections included** — and then silently vanishes, leaving the slot as it was. While "present", its text nodes carry unresolvable ids (`get_characters: Node with id … not found` on an id just read from the tree), which is the one early tell. A single separate-call verification is NOT sufficient here; only a **repeated check some calls later** catches it. The fix is to remove the ghost condition itself: `page.appendChild(main)` re-anchors a `parent: null` component onto the canvas, and from then on append, direct text writes and sizing behave like the page-resident case, with persistence re-confirmed at a distance. (Related: `setProperties` set on a *detached* instance does not survive entry into an inherited slot — label it after the append, with a direct `characters` write.) |
 | Walking up with `.parent` | The getter **throws** on some nodes (`get_parent: Unknown node type`) rather than returning null — so `while (p && p.type !== "PAGE")` does not protect you, because it evaluates `p.parent` first. Wrap every hop in its own `try` and cap the depth. Hit on the first run against a real file. |
 
+**Repointing at the wrong level does not fail — it does nothing, and reports success.**
+The diagnostic is a loop that never converges: *the same count found every round*,
+every write reported applied. Two causes, both the carrier rule (§2) in disguise:
+
+- **Instance children.** A child's `boundVariables` reports what it *inherits* from
+  the source component. `setBoundVariable` there attempts an override, and on an
+  instance whose main lives on another page it does not even stick. Thirty rounds and
+  510 writes on one token moved nothing. Filter to nodes whose id contains **no `;`**
+  — that marks an instance child — and write only to those. The instances then fix
+  themselves: 549 stale instance bindings on one page went to zero untouched, once the
+  mains on a *different* page were repointed. A page that reads dirty may be cleaned
+  from elsewhere, so verify after the sources, not during.
+- **Text styles.** `fontSize`/`lineHeight` on a TEXT node are usually the style
+  talking. Twenty rounds reported "applied" and the same four bindings came back every
+  time; five `textStyle.setBoundVariable` calls ended it.
+
+Before repointing anything, ask **who carries it** — a style, a source component, or
+genuinely the node.
+
 **`figma.loadAllPagesAsync()` does not exist in `use_figma`** — it throws
 `"loadAllPagesAsync" is not a supported API`. There is no way to walk the whole file
 from one script: a whole-file node census is *always* a fan-out, one `use_figma` call
