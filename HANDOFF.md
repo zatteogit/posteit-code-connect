@@ -239,6 +239,7 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 |---|---|
 | **`PIANO.md`** | **il documento che governa**: capitoli, definizione di fatto, parcheggio decisioni, backlog |
 | **`TIPOGRAFIA.md`** | la tipografia per intero: la regola del portatore, i **due assi** (breakpoint × variante pop) e perché pop scatta solo a `lg`, dove vive ogni token, la corrispondenza col kit riga per riga, i 50 style, i difetti noti e la procedura di migrazione riusabile |
+| **`RESPONSIVE.md`** | **cosa cambia ai breakpoint e cosa no**, famiglia per famiglia: il modello Figma e il kit a confronto in una tabella sola. I disaccordi fra le due colonne **sono** i difetti — `abstract` immobile contro 66 regole, `divider` costante proprio sulle due proprietà che il kit muove, `pricing` che varia al breakpoint sbagliato. Contiene anche la regola per spostare i costanti fuori da `Responsive` e le tre soglie strette del kit che quattro modi non possono esprimere |
 | **questo file** | punto d'ingresso, stato e metodo |
 | `MEDIAZIONE-FIGMA.md` | i tre verdetti — *errore*, *contratto*, *decisione* — con cui leggere le divergenze |
 | `DIVERGENZE-FIGMA.md` | l'inventario per tipo di intervento. **Non leggerlo da solo**: è scritto guardando Figma *dal codice*, e `MEDIAZIONE` ne ribalta tre voci |

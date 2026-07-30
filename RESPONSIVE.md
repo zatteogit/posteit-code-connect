@@ -1,0 +1,195 @@
+# Cosa cambia ai breakpoint, e cosa no
+
+Questo documento tiene il confronto, famiglia per famiglia, fra **ciò che varia
+nel modello Figma** e **ciò che varia davvero nel kit**. Serve a tre cose:
+decidere quali token possono uscire dalla collection `Responsive`, trovare i
+difetti (che sono i disaccordi fra le due colonne), e non rifare il censimento
+ogni volta.
+
+Rilevato il **30/07/2026**. Ogni riga è un numero, non un'impressione: se una
+cifra qui non torna col file, ha ragione il file — e allora questo documento va
+rifatto, non aggiustato a mano.
+
+---
+
+## 1. I due censimenti, e perché servono entrambi
+
+**Lato Figma** — per ogni variabile in `Responsive` si risolve il valore in
+tutti e quattro i modi (`xs`, `sm`, `md`, `lg`), seguendo gli alias fino al
+fondo. Se i quattro valori risolti sono identici, il token è **costante**: sta
+in una collection a quattro modi senza usarli.
+
+Il perché conta: un token costante dentro `Responsive` fa comparire in Figma la
+tendina di scelta del modo su qualsiasi nodo lo tocchi, anche dove non c'è
+niente da scegliere. Su Containment quella tendina appariva sul **77%** dei
+nodi. È un'affordance falsa: promette una scelta che non esiste.
+
+**Lato kit** — per ogni famiglia si contano le dichiarazioni CSS che stanno
+**dentro un `@media`** e che hanno quella famiglia nel *selettore*, non solo
+nell'antenato. Distinzione fondamentale: `.abstract-advantage .list-check`
+dentro un media query è una regola della famiglia **list**, non di *abstract*,
+anche se il selettore comincia con `abstract`.
+
+**Nessuno dei due basta da solo.** Un token costante in Figma può essere:
+
+- un token che *giustamente* non varia (il kit non lo tocca ai breakpoint) →
+  può uscire da `Responsive`;
+- un token che *dovrebbe* variare e non varia → **è un difetto**, e spostarlo
+  fuori lo cementerebbe.
+
+Sono la stessa misura con due significati opposti. Il kit è ciò che distingue.
+
+---
+
+## 2. La tabella
+
+`costanti` = token della famiglia identici su tutti e quattro i modi.
+`kit` = dichiarazioni dentro `@media` che colpiscono la famiglia (esclusi i
+vendor, contati a parte).
+
+| Famiglia | Token Figma | Costanti | Kit | Breakpoint del kit | Verdetto |
+|---|---|---|---|---|---|
+| `tag` | 3 | **3/3** | 0 | — | ✅ esce |
+| `modal` | 2 | **2/2** | 0 | (solo vendor) | ✅ esce |
+| `list` | 17 | **17/17** | 2 | 1200+, solo in `.display-pop` | ✅ esce |
+| `panel-card` | 2 | **2/2** | 0 core | (1 in app myposte) | ✅ esce |
+| `content-heading` | 2 | **2/2** | 4 | xs, 1200+ | ✅ esce |
+| `area-heading` | 2 | **2/2** | 4 | xs | ✅ esce |
+| `table` | 6 | **6/6** | 1 | xs | ⏸ in sospeso |
+| `data` | 1 | **1/1** | — | — | ⏸ in sospeso |
+| `abstract` | 4 | **4/4** | **66** | xs·sm·md·lg | ⛔ **difetto** |
+| `divider` | 2 | **2/2** | 1 | xs | ⛔ **difetto** |
+| `pricing` | 6 | 5/6 | 12 | xs·sm | ⛔ **difetto** |
+| `card` | 24 | 12/24 | **112** | xs·sm·md·lg·print | ⚠ metà costante, da verificare |
+| `hero` | 2 | 0/2 | 44 | xs·sm·md·lg + 3 soglie strette | ✔ resta |
+| `header` | 14 | 0/14 | 17 | xs·sm·md | ✔ resta |
+| `main` | 10 | 0/10 | 6 | xs·sm·md·lg | ✔ resta |
+| `feedback` | 3 | 0/3 | 2 | xs·sm | ✔ resta |
+| `tile` | 10 | 7/10 | 4 | xs (+1 app) | ✔ resta |
+| `button/group` | 4 | 2/4 | 38 | xs·sm·md·lg | ✔ resta |
+| `accordion` | 10 | 9/10 | 6 | xs·sm | ✔ resta |
+| `breadcrumbs` | 1 | 0/1 | (vendor) | — | ✔ resta |
+| `form` | 1 | 0/1 | — | — | ✔ resta |
+
+---
+
+## 3. I difetti, in dettaglio
+
+Sono i disaccordi. Ognuno è una cosa che il codice fa e il modello non dice.
+
+### 3.1 `abstract` — il modello dice che non cambia nulla, il kit ha 66 regole
+
+Quattro token, tutti costanti: `abstract/advantage/{font-size,line-height}` e
+`abstract/subtitle/{font-size,line-height}`. Il kit cambia `#content-abstract`
+e i suoi discendenti in **66 dichiarazioni**, concentrate a `xs` (45 su 66) e
+poi `sm` (16), `md` (3), `lg` (2): `padding`, `min-height`, `background-size` e
+`-position`, `transform`, geometria degli pseudo-elementi, e sì anche
+`font-size` (`_base-element.scss:5816` porta `.abstract-advantage-list-item` a
+`1rem` sotto i 768px).
+
+È il difetto più grande del file: la famiglia con più regole responsive del kit
+dopo `card` e `hero` è modellata come se fosse immobile.
+
+### 3.2 `divider` — costante esattamente sulle due proprietà che il kit cambia
+
+`divider/separator/border-width` e `divider/separator/padding-bottom`, entrambi
+costanti. E il kit, a `_forms.scss:1940-1948`, dentro `@media (max-width:767px)`:
+
+```
+.main-pills-basic.separator, .main-pills-xs-basic.separator {
+  border-bottom: …; padding-bottom: …; margin-left/right: …; padding-left/right: …;
+}
+```
+
+`border-bottom` e `padding-bottom` sono **le due sole proprietà che Figma
+modella**, e le modella immobili. Non è una famiglia da spostare: è una
+famiglia da correggere.
+
+### 3.3 `pricing` — varia dove il codice non varia
+
+Figma fa variare `pricing/line-height` **a `lg`** (28 → 30). Il kit cambia
+`font-size` e `line-height` dei `.price-*` in 12 dichiarazioni a `max-width:767px`
+e `768-991px`, e **niente a md/lg** (`_base-element.scss:5963-5988`,
+`:6377`, `:6588`, `_forms.scss:2002-2040`).
+
+Il modello quindi si muove al breakpoint sbagliato: immobile dove il codice si
+muove, mobile dove il codice sta fermo.
+
+### 3.4 `card` — metà costante, e il kit ha 112 regole
+
+12 token su 24 sono costanti, mentre la famiglia è la più responsiva del kit
+(112 dichiarazioni su xs/sm/md/lg più una `@media print`). Non è
+automaticamente un difetto — molte proprietà di una card davvero non cambiano —
+ma con quel rapporto va verificato token per token, al ciclo di Containment.
+
+### 3.5 `table` — in sospeso
+
+6 token su 6 costanti. Il kit ha **una** regola (`_base-element.scss:6483`,
+`max-width:767px`: `.table-bordered caption` perde il bordo e ne prende uno
+sopra) e il vero comportamento responsive della tabella arriva dal vendor
+(`.table-responsive`, `overflow-x:auto` sotto i 768px) — che Figma non modella
+affatto, e forse non deve. Da decidere al ciclo di Data display.
+
+---
+
+## 4. Una cosa che il modello non può esprimere
+
+Il kit usa **tre soglie strette** che non corrispondono a nessuno dei quattro
+modi, tutte in `_campaign.scss` e tutte per nascondere le frecce del carosello
+hero:
+
+- `@media (min-width:768px) and (max-width:818px)`
+- `@media (min-width:992px) and (max-width:1042px)`
+- `@media (min-width:1200px) and (max-width:1250px)`
+
+Sono i primi ~50px di ciascun breakpoint. Una collection a quattro modi non può
+rappresentarli: `sm` è un valore solo, non un intervallo con un'eccezione in
+testa. Non è un difetto di Figma né del kit — è un limite del modello, e va
+saputo prima di promettere che la libreria descrive il responsive per intero.
+
+---
+
+## 5. La regola per spostare
+
+> **Esce solo una famiglia interamente costante.**
+
+Il costo di portare i costanti fuori da `Responsive` è che il tier component
+finisce in due collection. Con questa regola nessuna **famiglia** si spezza:
+chi cerca i token del tag li trova tutti in `Component`, chi cerca quelli
+dell'header li trova tutti in `Responsive`. Una famiglia con anche un solo
+token variabile resta **interamente** dov'è.
+
+Il secondo filtro è il kit: costante in Figma **e** zero regole responsive nel
+codice. Costante solo in Figma significa difetto (§3), e spostarlo lo
+renderebbe permanente.
+
+**Le regole `.display-pop` non contano** ai fini di questo filtro. Il kit ne ha
+diverse a `min-width:1200px` sotto `.display-pop` (su `list`, `content-heading`,
+`abstract`, `hero`, `card`), ma quella è la **variante pop**, che in Figma vive
+nella sua collection `Typography Variant` — un asse ortogonale ai breakpoint.
+Vedi [TIPOGRAFIA.md](TIPOGRAFIA.md) §2: pop morde solo a `lg`, ed è per questo
+che le sue regole compaiono solo dentro `@media (min-width:1200px)`.
+
+---
+
+## 6. Come rifare il censimento
+
+**Lato Figma**, in una sola chiamata (nessun cambio di pagina): per ogni
+variabile di `Responsive` che comincia con `component/`, risolvere il valore in
+ciascuno dei quattro modi seguendo gli alias — usando il modo di `Responsive`
+solo quando la variabile attraversata appartiene a `Responsive`, e il modo di
+default per le altre collection. Raggruppare per famiglia (il secondo segmento
+del nome) e contare quante sono costanti.
+
+**Lato kit**, la parte che è facile sbagliare: contare le dichiarazioni dentro
+`@media` **per selettore colpito**, non per presenza del testo nel blocco. Un
+grep ingenuo su `accordion` dentro i media query restituisce due falsi: in
+`_pop_theme.scss:63-75` `.panel-group-accordion` compare solo dentro un
+`:not(:has(…))`, cioè come *esclusione* — le proprietà si applicano a
+`.box-editable-area p`, non all'accordion.
+
+Attenzione anche ai nomi: le classi vere non sono sempre quelle che ci si
+aspetta. `.pricing` **non esiste** (sono `.price-*`, `.offer-box`,
+`.previous-offer`); `.panel-card` singolare **non esiste** (è
+`.cards-text-heading`); `#content-main` compare una volta sola e mai dentro un
+media query.
