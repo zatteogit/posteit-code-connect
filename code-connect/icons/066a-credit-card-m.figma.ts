@@ -15,10 +15,12 @@ import figma from 'figma'
 // `066a-credit-card-m.svg` con `createNodeFromSvg`, quindi la geometria è quella
 // del kit e non una ricostruzione: Vector 19,9×15,95 a (2, 4).
 //
-// Finché la libreria icone non viene pubblicata, il componente non è
-// instanziabile da `UI Library - Poste.it` (`importComponentByKeyAsync` risponde
-// `Component with key ... not found`), quindi `.building-blocks/list/item`
-// `icon=card` continua a mostrare `038a-call-m`.
+// Pubblicata il 30 luglio 2026 e agganciata: `.building-blocks/list/item`
+// `icon=card` punta ora qui invece che a `038a-call-m`, la cornetta.
+// Da sapere se si ricrea un'icona: finché il componente resta `UNPUBLISHED`,
+// `importComponentByKeyAsync` risponde `Component with key ... not found` dagli
+// altri file — e nel dialogo di pubblicazione i componenti NUOVI vanno spuntati
+// a parte, quindi una pubblicazione può riuscire senza includerli.
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 const ID = '066a-credit-card-m'
 

@@ -283,11 +283,16 @@ restare allineati finché non si aggiunge la property all'atomo.
   constraints `SCALE`/`SCALE`, winding `NONZERO`. Aggiunto anche il template Code Connect
   che mancava.
 
-  **Lo scambio resta bloccato su un solo passo: la pubblicazione.** Finché la libreria icone
-  non è pubblicata, il componente non è instanziabile da `UI Library - Poste.it` —
-  `importComponentByKeyAsync` risponde `Component with key ... not found`, verificato. Quindi
-  `icon=card` continua a mostrare `038a-call-m`. Pubblicata la libreria, il ripuntamento è
-  una riga.
+  **Pubblicata e agganciata il 30 luglio 2026: questa voce è CHIUSA.** `icon=card` punta ora
+  a `dettaglio/066a-credit-card-m`, e tutte e tre le varianti `family=icon` corrispondono
+  all'icona che il template dichiara (`sim`→`064a`, `card`→`066a`, `shipping`→`070a`).
+  Maschera, dimensione 24×24 e rettangolo del colore verificati dopo lo swap: invariati.
+
+  Una nota di processo che è costata un giro a vuoto: la prima pubblicazione della libreria
+  **non ha incluso il componente nuovo** — le sorelle leggevano `CURRENT` e lui
+  `UNPUBLISHED`. Nel dialogo di pubblicazione i componenti nuovi stanno in una sezione da
+  spuntare a parte. Verificare sempre con `getPublishStatusAsync()` prima di dare per fatto
+  un aggancio.
 - **`.atoms/social-icons`**: le icone social esistono nello sprite (`503a`…`507a`) ma nella
   libreria icone Figma gli id `501a`-`510a` sono categorie di prodotto. **La numerazione
   delle due parti è disallineata.**

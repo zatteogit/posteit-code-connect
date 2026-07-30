@@ -194,16 +194,17 @@ ricopiata a mano: Vector 19,9×15,95 a (2, 4), esattamente i valori del file. St
 verificata campo per campo contro le sorelle. Aggiunto anche il template Code Connect
 mancante — il repo passa a 93 icone.
 
-**Il ripuntamento di `icon=card` dipende ora solo dalla pubblicazione della libreria icone.**
-Verificato: `importComponentByKeyAsync` sulla key nuova risponde
-`Component with key ... not found` finché il componente resta `UNPUBLISHED`. Pubblicata la
-libreria, il fix è una riga.
+**Pubblicata e agganciata: `icon=card` punta ora alla carta di credito.** Tutte e tre le
+varianti `family=icon` corrispondono all'icona che il template dichiara — `sim`→`064a`,
+`card`→`066a`, `shipping`→`070a` — con maschera, dimensione e rettangolo del colore
+verificati invariati dopo lo swap.
 
-⚠ **La libreria icone è stata pubblicata il 30 luglio ma il componente nuovo non era
-incluso.** Le sorelle leggono `getPublishStatusAsync() === "CURRENT"`,
-`dettaglio/066a-credit-card-m` legge ancora `UNPUBLISHED`. Nel dialogo di pubblicazione i
-componenti **nuovi** vanno spuntati a parte: serve un secondo giro con quello selezionato.
-Finché non lo è, `icon=card` mostra la cornetta.
+**Due cose imparate sulla pubblicazione, che valgono per la prossima icona.** La prima
+pubblicazione **non ha incluso il componente nuovo**: le sorelle leggevano `CURRENT` e lui
+`UNPUBLISHED`, perché nel dialogo i componenti nuovi stanno in una sezione da spuntare a
+parte. E finché un componente è `UNPUBLISHED`, `importComponentByKeyAsync` risponde
+`Component with key ... not found` dagli altri file — quindi l'aggancio non è tentabile.
+Verificare sempre con `getPublishStatusAsync()` prima di dare per fatto un aggancio.
 
 ### La didascalia in basso delle tabelle
 
