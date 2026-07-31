@@ -230,3 +230,14 @@ Scoperta dal renderer: la testata dell'area privata del kit (myposte) è una
 **barra gialla singola** (← Vai a Poste.it · logo · Assistenza · campanella
 con badge · avatar+nome) — non fedbar+navbar: `header/privata` va rifatta
 così (riusando .atom/user, .atom/top-menu-action, badge). In corso.
+
+Aggiornamento quinto atto — **header/privata RIFATTA e provata**: barra
+gialla singola come da renderer (navbar-content-default-logged.html), con
+riuso pieno: `.atom/top-menu-action` (Assistenza, label pilotata da
+show-label-help F/F/F/T), `dettaglio/notifications_unread` (campanella con
+badge, importata dalla library icone), `.atom/user position=main`
+(avatar+nome, max-width kit 114/160), freccia 001a-arrow-back + «Vai a
+Poste.it» legato alla nuova `component/header/main/show-back` (xs: assente,
+logo a sinistra — foto 375). Altezza legata a container-height (52/64),
+logo a logo-height (20/25). Sonde xs e lg verificate contro le foto kit.
+header/VOL già conforme (variabili slim corrette in questo giro).
