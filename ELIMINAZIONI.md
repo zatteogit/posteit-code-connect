@@ -293,3 +293,50 @@ Sezione Headers ricomposta (3239×660): riga 1 pubblica (default+scrolled) ·
 VOL · VOL-xs; riga 2 privata; riga 3 atomi + campanella. Screenshot di
 verifica a scala 1 della sezione intera e dei singoli set, confrontati con
 kit_pub_1334/kit_priv_1334/login_1280: corrispondono.
+
+## Settimo atto (31/07): il CTA post-scroll esisteva, e le micrometrie dal DOM
+
+Richiamo dell'utente («nel kit c'è anche un esempio di cta nell'header dopo
+lo scroll; il bollino è diverso; il button menu è diverso; i padding sono
+diversi») — tutto fondato. Metodo cambiato: **misure dal DOM renderizzato**
+(Playwright + getComputedStyle/getBoundingClientRect sulle pagine demo
+vere), non più letture del CSS a occhio.
+
+1. **La barra CTA post-scroll**: quello che avevo liquidato come spazzatura
+   («Lorem Ipsum dolet + Link href») era la modellazione mal fatta di
+   `header-content-extra.html` — nelle pagine scheda/landing l'header ha una
+   `sticky-wrap` fissa col solo `#content-header-extra` (titolo prodotto +
+   btn-xs primary) che entra dopo `header+500px` di scroll (utilita.js
+   916-931). Ricreata come terza variante `state=scrolled-cta` di
+   header/pubblica: titolo 16/24 semibold + istanza di
+   `button/default/on-light Size=xs Type=primary` (14px, lh30, pad 2/20,
+   #0047BB — coincide col btn-xs misurato) senza icona. Misure kit: barra
+   h64 lg / h52 xs.
+2. **Button Menu**: il markup vero (`navbar-content-default.html`) dice
+   `icon-round-yellow icon-round-xs-trasparente` → cerchio **#FFF47E** da
+   sm, trasparente a xs. Il «bianco da sm» del quinto atto veniva da una
+   pagina demo sbagliata: le due `menu-icon-bg` ora puntano a
+   `yellow/95` (sm+) e `transparent` (xs). Anche la lente è #FFF47E ✓.
+3. **Bollino utente**: il kit (`navbar-content-default-logged.html`) è
+   `icon-round-white icon-circle-progress`: disco **bianco** 32, «P»
+   **#1A1C1E** 16/32 semibold (non blu), anello conic blu/33 0→270° in
+   senso orario + traccia **#DAC900** (contesto navbar; #E2E2E6 altrove),
+   spessore 4 inside — misurato campionando gli angoli dell'anello nel
+   render 4x. Sistemato l'atomo .atom/user in tutte e 4 le varianti: tolto
+   uno stroke nero non-kit dal disco, monogramma da blu a black/10,
+   creato il primitivo mancante `color/yellow/80` (#DAC900) per la traccia.
+   Trappola Figma scoperta: le ellissi ABSOLUTE dentro l'auto-layout
+   dichiaravano x/y=0 ma **renderizzavano 32px più in alto**
+   (absoluteRenderBounds ≠ proprietà); corrette col delta dai bounds reali.
+   Badge campanella: il kit è `background red` (#FF0000) 0.6rem bordo 1px
+   #EEDC00, right2/top6 — corretto (era #BA1B1B/10px/bordo2).
+4. **Padding**: il modello kit è container pad 12 + wrap margin −6 + bottone
+   pad 6 → primo cerchio a **12px dal container**. In Figma erano 12+8=20.
+   Ora: container 6 + atomo 6 (main-menu-item pad/gap 6, .atom/user pad 6
+   gap 12, privata root pad 24 nel frame 1200). Verificato contro il kit
+   renderizzato **a viewport 1200** (stessa larghezza delle board).
+
+Restano nel registro pixel-diff: logo 185 vs 194 di larghezza (asset brand
+con proporzioni diverse), lente a −12 dal bordo destro dove il kit sta a
+−16 (4px di origine ignota nel bottone search), larghezza CTA 164 vs 155
+(padding interni della famiglia bottoni condivisa).
