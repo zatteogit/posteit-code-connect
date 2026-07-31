@@ -1,4 +1,53 @@
-# Censimento inverso Figma→kit — verdetti ed eliminazioni (30/07)
+# Censimento inverso Figma→kit — verdetti ed eliminazioni (30-31/07)
+
+## Secondo giro (31/07): variabili e stili orfani
+
+Censimento d'uso globale su tutte le 13 pagine (nodi + effetti + stili +
+grafo alias completo): 568 variabili raggiunte su ~940. Verdetti sugli
+orfani con la regola dell'ancora:
+
+**Eliminate 32 variabili + 2 stili** (zero usi E superseded/non-kit):
+- Typography Variant (8): i vecchi assi component/{abstract-advantage,
+  area-heading, pricing, panel-card-heading} — soppiantati dai ruoli
+  Semantic/Responsive del ciclo Section, più raggiunti da nulla.
+- Semantic (4): typography/body/paragraph-spacing xs/small/large/xl — il
+  kit ha UN solo paragraph spacing (p margin-bottom 8 = medium, vivo).
+- Responsive (17): l'intera vecchia generazione card `component/card/*`
+  [10728:43-55] duplicata dai token card vivi, + i gemelli Responsive di
+  advantage/pricing soppiantati.
+- .Primitives (3): typography/weight extralight(200)/light(300)/medium(500)
+  — il kit usa solo 400/600/700.
+- Stili (2): `component/content-heading/medium` (24/36, vecchia
+  generazione pre-asse-breakpoint) e `component/list/list-item` (16/24,
+  residuo pre-List/Default).
+Guard che ha salvato il giro: il primo ricalcolo dava 21 orfani TV perché
+saltava la chiusura alias (gli stili legano i pointer Semantic che aliasano
+le TV) — abort atomico, rifatto con chiusura completa → 8 esatti.
+Spot-check post-taglio: 0 nuovi deleted-bound su Containment/Foundations.
+
+**Tenuti con motivazione** (orfani d'uso ma non di grammatica):
+- `.Personas` 393/399 inutilizzate — tooling di contenuto ancorato al kit
+  (Salvatore Fratoni è verbatim in genericform-summary.html); numeri
+  segnalati al team per il rifacimento Backup.
+- Scale primitive (opacity/spacing/radius/stroke/size ladder) e scala
+  griglia col-1..12: gradini di scale kit-ancorate, la completezza è parte
+  della grammatica. Nota: size/14-16 (52/56/60) non hanno riscontro
+  tipografico nel kit — candidati alla prossima potatura se restano
+  inusati.
+- `component/abstract/hero-subtitle` (stile): grammatica fresca del 31/07
+  in attesa di applicazione.
+- Gruppo header slim/menu-icon-bg e simili: dentro la consolidazione
+  header (voce 2 del registro).
+- `button/text/on-brand`: verificato ancorato — è il trigger menu della
+  navbar gialla (icon-round-yellow #FFF47E, core.css 7850); il contesto
+  «brand» del kit è la fedbar #EEDC00. Stati identici e collocazione da
+  rivedere nella consolidazione bottoni (Parcheggio 10).
+- Nota tipografia: component/list-item in pop usa 18 raw invece del
+  gradino primitivo (backlog).
+
+---
+
+## Primo giro (30/07): componenti
 
 Regola (direttiva utente): ciò che è sul Figma ma non ha ancoraggio nel kit
 si elimina. Verdetto «assente» valido solo dopo ricerca su core.css, CSS app,
