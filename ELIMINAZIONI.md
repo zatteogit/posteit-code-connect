@@ -48,10 +48,20 @@ bg × breakpoint, has-button).
 
 ## Registro consolidamenti (kit-ancorati ma doppi — prossimo giro)
 
-1. **Tre sistemi di liste**: `List/Default` (Data display, allineata oggi) ·
-   `list/content` + `.atom/list/content-item` (Navigation, 36 istanze vive) ·
-   `list` (Section, 12 istanze). Stessa ancora kit (.list-check/-arrow/
-   -tailback): vanno ripuntate su List/Default e sciolte.
+1. ~~Tre sistemi di liste~~ **RISOLTA il 31/07 senza ripuntamenti — la
+   premessa era sbagliata** (seconda vittoria della regola dell'ancora):
+   ispezionati, i tre «sistemi» sono tre widget kit **distinti**:
+   `List/Default` = liste testuali `.list-*`; `.atom/list/content-item` +
+   `list/content` = voce del **menu-navigazione offcansvas** (core.css
+   12374-12429, bullet + #F2F8FF = `.menu-item-active`); `list` (Section) =
+   **righe servizio/prezzo dell'hero scheda-prodotto** (pagine
+   scheda-concept elenco/tabella, righe stilizzate non-`<table>`).
+   Nessuna eliminazione: ancore vere documentate nelle descrizioni dei set;
+   resta solo il **rename coordinato** (→ `.atom/menu-navigazione/item`,
+   `hero/scheda-prodotto/riga`) nella voce naming (n. 7). Nota gemelli:
+   content-item e `.atom/tab/vertical-item` si assomigliano molto ma
+   modellano due widget kit diversi (menu-navigazione vs vertical-nav-tabs)
+   — entrambi legittimi, cross-reference in descrizione.
 2. **Headers**: `main-header-DTO` (59 varianti) si sovrappone a
    `header/pubblica` (Section), `header/privata`, `header/VOL-dispositive-
    preventivi` e agli xs singoli. Una sola famiglia header, poi sciogliere.
