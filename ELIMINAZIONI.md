@@ -508,6 +508,14 @@ Peso del cambio, censito prima: 388 istanze di `button/default/on-light`, 5 di
 `on-dark`, 35+5 delle chip. Le istanze seguono i main, quindi si sono corrette
 da sole; il ridisegno delle larghezze e' l'esito voluto, non un danno.
 
+**Controllo del rischio, fatto dopo.** Un'istanza che si restringe dentro un
+genitore NON auto-layout non riflowa e lascia un buco. Censite le istanze dei 24
+main corretti sulle tre pagine di composizione vive: **27 in tutto — Containment
+5, Section 18, Pagine di esempio 4 — e tutte e 27 con genitore auto-layout.**
+Zero da sistemare. Il numero e' molto piu' basso dei 388 temuti perche' la
+stragrande maggioranza delle istanze e' `Size=default`, che non e' stata
+toccata. Backup escluso per direttiva.
+
 Non toccata la famiglia `button/text/*`: li' il padding e' distribuito in modo
 diverso fra i tre `on-*` e l'asse `Margin` cambia le carte. Serve prima il
 contratto kit dei bottoni testuali. In backlog.
