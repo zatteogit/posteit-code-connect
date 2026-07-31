@@ -1,5 +1,31 @@
 # Censimento inverso Figma→kit — verdetti ed eliminazioni (30-31/07)
 
+## Terzo atto (31/07, sera): il caso pop — diagnosi e cura
+
+Segnalazione utente: «la tipografia pop non so dove sia andata a finire».
+Diagnosi con sonde in sandbox (default vs modo pop, valori risolti):
+1. **Il pop era rotto da prima dei tagli**: NESSUNO stile rispondeva al modo
+   pop, e i binding delle variabili dentro gli stili erano inerti (subtitle
+   risolveva il 30 congelato invece del 28 della variabile). Gli assi TV
+   eliminati erano orfani proprio per questo — ma erano la generazione
+   superseded; il guasto vero era a monte.
+2. **Cura in tre mosse, tutte verificate con sonda**:
+   - refresh dei binding di tutti gli stili (50 stili, 249 legami rifatti);
+   - correzione dei default dei gemelli TV extralarge (portavano ancora la
+     vecchia base sbagliata 36/44/0.24 — stessa malattia dell'hero-heading)
+     e del letter-spacing pop 0.30→0.32;
+   - ricablaggio dei pointer Semantic sui gemelli TV per i SOLI ruoli che
+     il kit dichiara pop (core.css 14383-14431): h1/extralarge → 48/56/0.32,
+     h2/medium → 28/42/0.19, fs-large → 24/36, subtitle → 24/36.
+3. **Tavola finale (sonda)**: extralarge 28/42→48/56 ✓, medium 24/36→28/42 ✓,
+   body-large 20/28→24/36 ✓, subtitle ✓, offer-value 24→28 ✓; heading/large
+   e body/medium correttamente fissi (il kit non li poppa). Sonde lasciate
+   in sandbox come tavola di verifica.
+4. Della generazione ripristinata al mattino è rimasta solo la coppia
+   `component/abstract/advantage/{font-size,line-height}` (16/24→18/26,
+   unica non coperta dai gemelli variant/*); area-heading/pricing/panel-card
+   ri-rimossi perché duplicati dei twins vivi.
+
 ## Secondo giro (31/07): variabili e stili orfani
 
 Censimento d'uso globale su tutte le 13 pagine (nodi + effetti + stili +
