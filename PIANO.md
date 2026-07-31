@@ -642,8 +642,22 @@ alfabetica di 10 sezioni a y=0 gutter 200.
   (`setBoundVariableForEffect`), ombra colore → `elevation/raised` (che è
   esattamente la 2/2/8/8 @5% del kit). Coda: 12 height dentro il **ghost
   CTA** — binding morto nel main, curato nel set (12 varianti). **Verifica
-  finale: 0 deleted-bound su Section.** Follow-up registrato: stesso
-  censimento sulle altre 10 pagine.
+  finale: 0 deleted-bound su Section.** E il follow-up è stato eseguito
+  nello stesso giro: **censimento e cura su tutte le altre pagine** —
+  Action, Data display, Overlays già a zero; curate Input (45: radius
+  message→`radius/default`, superfici d'epoca→ruoli feedback/display,
+  errore label per-range), Navigation (71: 20 testi orfani dei token
+  tipografici morti → stile `body/medium/regular`, icone/accordion/gap),
+  Containment (32: inner-min/max + nuova
+  `component/card/default/stretch-min-width` 312/471), Feedback (12),
+  Pagine di esempio (87 nodi: ombre banner, vecchia scala space/*→gap
+  semantici, `component/message/panel-padding` 16/24 ricreata,
+  `component/card/default/border-color` #E2E2E6/#F0F0F3 ricreata,
+  show-label-notify ricreata), Foundations (1). **Verifica finale: 0
+  deleted-bound su tutte le 10 pagine di libreria e composizione**
+  (Backup e sandbox esclusi per direttiva). Totale del progetto: ~35
+  variabili morte × ~560 riferimenti → 0, con 10 token ricreati nella
+  grammatica.
 - **149 istanze su 15 ghost root**: la mappa completa del Parcheggio n. 6
   con conteggi (`single-button/on-light` 72, `CTA` 16, `.atom/list/box-multi-item` 15,
   `back-sm-xs` 13, `Link-switch` 8, `list/bullet-link` 6+2, `input-field/default` 4,
