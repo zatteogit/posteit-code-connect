@@ -1,5 +1,40 @@
 # Censimento inverso Figma→kit — verdetti ed eliminazioni (30-31/07)
 
+## Quarto atto (31/07, notte): pulizia strutturale su direttiva
+
+«Header che non esistono, ombre illustrative, duplicati senza senso (href),
+sezioni difformi, componenti fuori categoria — si può fare di meglio.»
+
+1. **Ombra non-kit eliminata** da Offcanvas/Default (il kit separa il
+   pannello solo con #overlay); censimento ombre sul resto: pulito.
+2. **Ricategorizzazioni**: box-message/frame, Box-Rack, box-rack-item,
+   box-message/rack/custom da Feedback → Containment (nuova sezione
+   «Boxes», fila alfabetica ricomposta); box-message/head-my-poste
+   (banner consulente) da Feedback → Section/Applicative.
+3. **button/href SCIOLTO** (Parcheggio 10 eseguito): 124 varianti + 6 di
+   .atom/button-href-group eliminate con la sezione vetrina «Href buttons».
+   ~86 istanze vive ripuntate sulle famiglie moderne con mappa
+   style=link/type=default→text, has-label=false→icon(tertiary),
+   active→pressed, md→default; la taglia **lg non esiste nel kit** e non è
+   stata portata. Migrate per pagina: Section 27, Feedback 18, Containment
+   8, Input 9, PdE 4, Navigation 4, Overlays 2 + interni ghost. Backup
+   lasciato orfano per direttiva (576+158 istanze). Il parallelismo href è
+   documentato nelle descrizioni delle 7 famiglie (e nei template Code
+   Connect).
+4. **Tre ghost scoperti e ri-ancorati** durante la migrazione (la mappa dei
+   15 cresce): `media-wizard` bis (2781:4610, ora accanto all'ufficiale su
+   Section), `banner md` (2672:7326, in Banner campagna), `file-upload` bis
+   (2606:5641, in Input/Uploads) — tutti marcati «da consolidare».
+5. **Header**: `main-header-DTO` rinominato **`header/parti`** («DTO» era
+   nome-progetto senza riscontro kit). Accertata architettura doppia:
+   header/pubblica = composito per stato dagli atomi (12 istanze vive),
+   header/parti = famiglia parti per ambito×breakpoint×logged (4+4 vive).
+   La fusione in una sola famiglia è la voce 2 del registro (nota: il set
+   parti riporta «existing errors» interni da bonificare).
+6. **Sezioni normalizzate**: Feedback in fila (Messages · Progress · .tag),
+   Input compattata (ghost dentro Uploads), Action ricompattata dopo lo
+   scioglimento (Button groups · Buttons · Links).
+
 ## Terzo atto (31/07, sera): il caso pop — diagnosi e cura
 
 Segnalazione utente: «la tipografia pop non so dove sia andata a finire».
