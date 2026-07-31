@@ -37,7 +37,7 @@ larghezze soglia (767/768, 991/992, 1199/1200).
 | Campi testo | `.form-control` | Input | 🔧 | field borders |
 | Select | select custom | Input | 📐 | select-cyan mancante |
 | Autocomplete | `.autocomplete` | Input | vedi § 2 | |
-| Navbar/Header | header/* (10 include) | Navigation | ✅ | |
+| Navbar/Header | header/* (10 include) | Navigation | 🔧 | **un componente per ambito** (direttiva 31/07): `header/pubblica` (default+scrolled), `header/privata` (estratta dal composito), `header/VOL-dispositive-preventivi` (flussi). 🏗️ ambiti kit ancora da modellare: carrello, landing, iniziative, app/registrazione (navbar-content-*.html). Demolita la generazione parallela main-header-DTO (59 varianti) |
 | Breadcrumb | `.breadcrumb` | Navigation | 📐 | varianti trim mancanti |
 | Pagination | `.pagination` | Navigation | 🔧 | fills; stato disabled mancante (📐) |
 | Tab | `.nav-tabs` | Navigation | ✅ | |
