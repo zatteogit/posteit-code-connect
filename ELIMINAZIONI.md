@@ -519,3 +519,43 @@ toccata. Backup escluso per direttiva.
 Non toccata la famiglia `button/text/*`: li' il padding e' distribuito in modo
 diverso fra i tre `on-*` e l'asse `Margin` cambia le carte. Serve prima il
 contratto kit dei bottoni testuali. In backlog.
+
+### Coda del nono atto: i bottoni testuali, e un asse che era inerte
+
+Il backlog diceva «serve prima misurare il contratto kit dei bottoni testuali».
+Misurato, e ha spiegato un asse Figma che sembrava inventato:
+
+```
+.btn-xs.btn-default:not(.btn-cta)        { padding: 2px 0px; border-radius: 0.625rem }  core.css:9967
+.btn + .btn-xs.btn-default:not(.btn-cta) { padding: 2px 4px }                           core.css:9974
+```
+
+**L'asse `Margin` di Figma modella il selettore fratello adiacente**: `none` e'
+il bottone isolato (padding 0), `default` e' quello che ne segue un altro
+(4+4 = 8). Non era da correggere: era gia' giusto, e nessuno l'aveva scritto.
+
+Tre difetti veri, corretti:
+
+1. **Raggio 0 dove il kit dice 10** (`0.625rem`), su **36 varianti xs** dei tre
+   set. Si vede in hover, dove `.btn-default:hover` accende un bordo `#0047bb`
+   (`core.css:10220-10226`): senza raggio il bordo renderebbe uno spigolo vivo.
+   Creato `Component:button/text/radius-xs` = 10 (la scala semantica ha 8 e 16).
+2. **`on-light` non azzerava il padding con `Margin=none`** (8 invece di 0), a
+   differenza delle due gemelle: 8 varianti rilegate a `spacing/gap/none`.
+3. **Il wrap esterno di `on-light` era `FIXED`**, non `HUG`. Congelava la
+   larghezza a 82: dopo il fix del padding la variante restava a 84 invece di
+   scendere a 76, e l'asse `Margin` risultava **inerte** (76 contro 84 sulle
+   gemelle, 84 contro 84 qui). Portato a `HUG` su 12 varianti.
+
+Verifica finale sui tre set, tutte le taglie e i valori di `Margin`:
+**0 difformi** su padding, raggio e larghezza.
+
+**Trovata che i numeri non davano, e lo screenshot si', registrata in backlog:**
+in hover la taglia `default` accende il bordo `#0047bb` senza underline
+(= `.btn-default:hover`), la `xs` fa underline `#4270e4` con bordo bianco
+(= `a:hover`/`.btn-link`). Sono **due classi del kit dentro un set solo**,
+divise dall'asse `Size`. Il kit le ha davvero entrambe — `btn btn-default
+btn-link btn-xs` compare 23 volte ed e' il bottone testuale piu' diffuso — ma
+allora la xs dovrebbe portarne anche la tipografia: il kit la rende 16/24 peso
+600 senza bordo, Figma 14/30 con bordo 1px. E' modellazione, non resa: va al
+team.
