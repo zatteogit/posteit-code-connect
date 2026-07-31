@@ -384,3 +384,84 @@ prezzo) è dentro la stringa; qui lo porta un `itemSpacing` di 4 legato a
 - Anomalia di cascata su `.navbar-object`: `display:flex` dichiarato ma
   `display:block` effettivo sugli `<a>` (Bootstrap `.nav > li > a` vince). È ciò
   che produce l'asimmetria 12/16 di §5.2.
+
+---
+
+## 8. Il set `header` rifatto dall'utente — verifica e correzioni (31/07, sera)
+
+L'utente ha rifatto l'header come **set unico** `header` (`2889:15493`) con
+`area` (public/my/vol) × `logged-user` × `sticky-cta`, più il booleano
+`show-top-bar`. È un modello migliore di quello a famiglie separate: `landing`
+non è più un componente ma `area=public` con `show-top-bar=false`, e non ci sono
+più quattro alberi da tenere allineati a mano.
+
+### Le anteprime, prima di tutto
+
+Il set non aveva **nessun modo esplicito**, quindi rendeva al default della
+collection — che qui è `xs`. Tutte le regole sm/md/lg esistevano ma **non erano
+verificabili a schermo**.
+
+Costruita una corsia di anteprime dentro la sezione Headers: **4 colonne**
+(`xs 375 · sm 768 · md 992 · lg 1200`), ognuna con
+`setExplicitVariableModeForCollection` e le 5 varianti istanziate dentro —
+20 istanze. La sezione è cresciuta a 3595×1617.
+
+**Hanno pagato subito, e hanno corretto due diagnosi sbagliate.** Guardando la
+sola board a 767 avevo concluso che il contenuto fosse rientrato di 18px
+*ovunque*. Falso: a **375** il container è 375 e il cerchio Menu sta a **12**,
+identico al kit. Lo scarto esiste solo nella fascia **743–767**. E a sm/md/lg la
+catena era già giusta:
+
+| | container | logo | logo da sx | kit |
+|---|---|---|---|---|
+| sm 768 | 744 | 194 | 287 | ✔ tutti |
+| md 992 | 964 | 194 | 399 | ✔ tutti |
+| lg 1200 | 1164 | 194 | 503 | ✔ tutti |
+
+### Correzioni fatte
+
+| # | Cosa | Prima | Dopo | Prova dal kit |
+|---|---|---|---|---|
+| 1 | `component/header/main/show-search` | xs `false` | xs **`true`** | la lente c'è a 375 **e** a 767, su home e landing: cerchio `#FFF47E` 32×32 |
+| 2 | `component/header/top/show-actions` | xs `false` | xs **`true`** | la fedbar mostra Assistenza e Area personale a 375 e 767 (icone senza label: quelle le governano già `show-label-*`, false a xs) |
+| 3 | `tech/container/max-width` | xs `743` | xs **`767`** | sotto 768 Bootstrap non dà width al `.container`: è fluido e vale la viewport |
+| 4 | **nuovo** `component/header/main/show-left-group` | — | `false` xs · `true` sm+ | in `navbar-content-default-logged.html` il wrap di sinistra porta **`hidden-xs`**, e in `navbar-content-app.html` è commentato: a xs il brand diventa il primo elemento e va a sinistra |
+| 5 | titolo della barra CTA | HUG | **FILL + troncamento** | `.header-extra-wrap-left span` porta `.ellipsis` dentro un `col-xs-6`: tronca, non spinge il bottone |
+
+Il 4 risolve un difetto **visibile**: a 375 la variante `area=my` centrava il
+logo e «Posteitaliane» finiva sotto l'icona di aiuto. Ora il gruppo di sinistra
+sparisce a xs e il brand va a sinistra, come il kit.
+
+Verifica finale sulle 4 colonne: container 375/744/964/1164, logo a
+113/287/399/503, lente e azioni fedbar presenti a ogni breakpoint — tutti i
+valori uguali al kit misurato.
+
+### Resta aperto sul set
+
+- **Logo a 12 invece di 18 negli ambiti my e vol a xs** (6px). Nel kit la catena
+  è container-padding 12 → wrap `margin 0 -6px` → 6 → `.navbar-brand{margin:0 12px}`
+  → 18. Figma non ha né il wrap negativo né il margine del brand, e i due
+  quasi si annullano: restano 6px. Servirebbe uno spaziatore per-variante — non
+  vale un meccanismo, ma va saputo.
+- **Barra CTA a xs**: il kit nasconde il bottone desktop (`hidden-xs`) e mostra
+  `visible-xs btn-xs-expand` con etichetta **«Invia ora»**, espanso (359.5 a
+  767). Figma tiene «Invia il tuo Pacco» a larghezza contenuto. Servirebbe una
+  variante o un binding STRING sull'etichetta — quest'ultimo però toglierebbe la
+  property TEXT a chi disegna.
+- **Landing e public divergono a xs sull'icona Menu**: `navbar-content-default.html`
+  porta la classe extra `navbar-object-mainmenu`, che a xs (`core.css:12721`) fa
+  `width:auto; padding:.25rem 0` → icona **24**. Landing non ce l'ha → **32**.
+  Oggi `show-top-bar=false` dà 24 in entrambi i casi.
+- **Sei main sono diventati ghost** (`parent: null`): `header/landing`,
+  `header/privata`, `header/VOL-dispositive-preventivi` (+ xs e la sua
+  variante), `.atom/main-menu-item`, `.atom/top-menu-action`. E
+  `.building-blocks/header/notifications-alert` **non esiste più**.
+  `.atom/main-menu-item` ha istanze vive (64 binding censiti su 4 pagine): un
+  ghost main è la condizione che rende inaffidabili append e slot (SKILL §6b).
+- **La descrizione del set è obsoleta**: dice ancora «Testata dell'ambito
+  pubblico… un componente per ambito… ambiti ancora da modellare: carrello,
+  landing, iniziative, app/registrazione». Ora è multi-ambito e quegli ambiti
+  sono coperti.
+- Minori: `component/header/main/logo-height` xs = 20 contro 19.33 misurati;
+  `tech/container/min-width` xs = 336 dove il kit non ha minimo sotto 768;
+  monogramma del bollino «A», nel kit «P».

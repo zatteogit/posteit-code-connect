@@ -58,11 +58,16 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
 ## Nodi Figma chiave
 
-- `header/pubblica` set 2889:15493 (default 2901:4330, scrolled 3080:59109,
-  scrolled-cta 11423:80114) · `header/privata` 2901:4205 ·
-  `header/VOL` set 6127:14048 + xs 2920:16085 · **`header/landing` 11455:298**
-  (ambiti landing+iniziative, creato 31/07) — tutti con modo esplicito
-  **lg** e width a misura (1200); sezione Headers 11252:90884, 3239×960 (pagina
+- **`header` set 2889:15493** — rifatto dall'utente il 31/07 come famiglia unica:
+  `area` (public/my/vol) × `logged-user` × `sticky-cta` + booleano `show-top-bar`
+  (che copre l'ambito landing). 5 varianti; `header/pubblica`, `header/privata`,
+  `header/VOL`, `header/landing` sono ora **ghost** (parent null) e
+  `.building-blocks/header/notifications-alert` è cancellato.
+  **Il set NON ha modo esplicito**: rende al default della collection, cioè `xs`.
+  Per vedere gli altri breakpoint ci sono le **4 colonne di anteprima**
+  (`anteprima — xs 375 / sm 768 / md 992 / lg 1200`) dentro la sezione Headers,
+  ognuna con modo esplicito e le 5 varianti istanziate.
+  Sezione Headers 11252:90884, 3595×1617 (pagina
   Navigation). Atomi: .atom/top-menu-item 2904:6468, .atom/top-menu-action
   3018:15119, .atom/main-menu-item 3018:12446, .atom/user 3018:16861,
   bb notifications-alert 11405:252. Token: `color/yellow/80` #DAC900
@@ -70,6 +75,7 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   cancellazione del gemello) → transparent xs / yellow/95 sm+;
   `component/header/logo/width` 11441:38 (150 xs / 194 sm+);
   `Component:header/search/padding-right` 11445:298 = 10;
+  `component/header/main/show-left-group` 11508:1144 (false xs / true sm+);
   `header/cart-bar` set **11465:333** coi 4 token `Component:cart/*` e i 2 stili
   `component/cart/title{,-strong}` (16/20, 400 e 700).
 - Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto
