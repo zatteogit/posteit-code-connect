@@ -257,3 +257,39 @@ sonde e ritagliato alla testata. Differenze vere trovate e chiuse:
   xs=false è la resa pulita di quel difetto, documentata.
 Restano rifiniture da pixel-diff (margini container ±10, gap chevron,
 micro-dimensioni cerchi): prossimo giro col metodo ora rodato.
+
+## Sesto atto (31/07): quel che vedeva l'utente e io no
+
+Screenshot dell'utente alla mano (canvas reale, sezione Headers): tre cose
+sbagliate che le sonde in sandbox non potevano mostrare, perché il canvas
+non era mai stato auditato direttamente. Lezione incorporata: **il criterio
+di chiusura è lo screenshot della board vera, non della sonda**.
+
+1. **`state=scrolled` di header/pubblica era spazzatura** («Lorem Ipsum
+   dolet» + bottone blu squadrato ex `+ Link href`): variante mai aperta nei
+   giri precedenti. Verità kit trovata in core.css 8391-8412 + utilita.js
+   910-945: lo sticky è un puro `translateY` — a scroll-su mid-page resta
+   `sticky-mid` = translateY(-44px), cioè **sparisce la fedbar e resta la
+   sola navbar**; nessun design alternativo. Ricostruita così: contenuto
+   svuotato e navbar clonata da state=default (binding e istanze al seguito).
+2. **Presentazione canvas a xs**: i main rendono al modo default della
+   collection (xs = hamburger nudo, niente lente né azioni). Messo **modo
+   esplicito lg** su header/pubblica, privata e VOL; le righe interne
+   risolvono la larghezza a 1200 → varianti passate a hug (counterAxis AUTO
+   sui set verticali; su privata, orizzontale, l'asse giusto è primary — un
+   primo tentativo sbagliato le aveva schiacciato l'altezza, ripristinata
+   64 con height ri-legata a container-height). Frame dei set ridimensionati.
+   Nel farlo è saltata fuori la vera causa dell'«Assistenza/lente
+   invisibili»: a 767 di larghezza fissa il contenuto lg sbordava dai bounds
+   di export. Ora le board mostrano il kit a lg, identiche alle foto.
+3. **Campanella randagia**: `.building-blocks/header/notifications-alert`
+   era parcheggiata fuori layout; ora sta nella riga atomi della sezione.
+   Sistemati anche i due atomi accordion-header (usati solo dai template
+   VOL) che giacevano a y≈4200 dentro Headers: spostati nel Tier — Atoms di
+   Containment, con rinomina `atoms/…` → `.atom/accordion-header/closed/lg`.
+   Monogramma avatar allineato al kit (P di Pierferdinando, era A).
+
+Sezione Headers ricomposta (3239×660): riga 1 pubblica (default+scrolled) ·
+VOL · VOL-xs; riga 2 privata; riga 3 atomi + campanella. Screenshot di
+verifica a scala 1 della sezione intera e dei singoli set, confrontati con
+kit_pub_1334/kit_priv_1334/login_1280: corrispondono.
