@@ -1,0 +1,84 @@
+# Memoria operativa — UI Library Poste.it ⇄ kit
+
+Progetto: allineare la library Figma **UI Library - Poste.it**
+(fileKey `h5vaYJomRGgEPKXR1LsfYu`) al kit HTML in `kit_posteit_current/`
+(fonte di verità del rendering). Governo in `PIANO.md`; matrice di copertura
+in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
+`ELIMINAZIONI.md` (atti); metodo e trappole API nella skill
+`.claude/skills/figma-code-sync/SKILL.md` (caricarla sempre, più `figma-use`).
+
+## Regole non negoziabili (direttive utente)
+
+- **Bidirezionale**: se è nel kit e non in Figma si crea; se è in Figma e non
+  nel kit **si elimina** — ma prima la *regola dell'ancora* (SKILL §0): cercare
+  l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di
+  contenuto **e stati dinamici** (scroll/JS: gli stati sticky esistono solo
+  scrollando). La «spazzatura» può essere un pezzo vero del kit modellato male.
+- **Niente pubblicazione in Figma**: decisione umana, sempre.
+- Header distinti **per ambito** (pubblica / privata / VOL / …), riusando
+  atomi e building block esistenti (es. famiglia button, icon button).
+- Su lavori grossi usare agenti con modello/effort commisurati.
+
+## Metodo (imparato a caro prezzo, 31/07)
+
+1. **Verità = DOM renderizzato**, non lettura del CSS: `tools/ssi_inline.py`
+   → `http.server` nel kit → Playwright (`/opt/pw-browsers/.../chrome`,
+   `playwright-core` npm) → `getComputedStyle` + `getBoundingClientRect`
+   sulle **pagine di produzione** (gli include veri: `includes-da/header/…`),
+   non sulle demo ui-elements. Dettagli fini: screenshot d'elemento a
+   `deviceScaleFactor: 4` e campionamento pixel. Stati scrolled: simulare lo
+   scroll prima dello screenshot.
+2. **Criterio di chiusura**: screenshot **a scala 1 della board vera** sul
+   canvas, confrontato col kit renderizzato **alla stessa larghezza**
+   (es. viewport 1200 per board 1200). Le sonde in sandbox non bastano; i
+   main renderizzano al modo default della collection; aprire OGNI variante.
+3. Due passaggi (collect → apply con `getNodeByIdAsync` freschi), guardie che
+   risolvono i valori prima di scrivere, verifica in call separata. Se una
+   proprietà non converge (es. FILL che resta stretto): riclonare, non
+   insistere. `absoluteRenderBounds` è l'unico giudice del render.
+
+## Fatti kit misurati (header, non ri-derivare)
+
+- Breakpoint: xs<768, sm 768, md 992, lg 1200/1334. Container 1164 centrato,
+  pad 12; wrap margin 0 −6; bottoni pad 6 → primo cerchio a **12px** dal
+  container. Fedbar h44 `#F2F8FF` (item 16/26 semibold `#0047BB` attivo,
+  underline 3px raggio 8/8/0/0); navbar `#EEDC00` h52 xs / h64 sm+.
+- Menu: `icon-round-yellow` → cerchio **#FFF47E** 32 da sm, **trasparente a
+  xs**; svg 24 `#1A1C1E`; label 16/32 semibold, gap ~6.
+- Bollino utente (privata): `icon-round-white icon-circle-progress` → disco
+  **bianco** 32, «P» **#1A1C1E** 16/32 semibold, anello blu `#0047BB`
+  0→270° orario + traccia `#DAC900` su navbar (`#E2E2E6` altrove), spessore
+  4 inside. Campanella 24 con badge `red` #FF0000 0.6rem bordo 1px #EEDC00,
+  right 2 / top 6.
+- Sticky: puro `translateY` (core.css 8391-8412, utilita.js 910-945) —
+  scrolled = **solo navbar** (−44px). Nelle pagine scheda/landing c'è la
+  barra extra CTA (`header-content-extra`: titolo 16/24 + btn-xs primary
+  14/30 pad 2/20 raggio 30 `#0047BB`, h64 lg / h52 xs) che entra dopo
+  header+500px di scroll → variante `state=scrolled-cta` di header/pubblica.
+
+## Nodi Figma chiave
+
+- `header/pubblica` set 2889:15493 (default 2901:4330, scrolled 3080:59109,
+  scrolled-cta 11423:80114) · `header/privata` 2901:4205 ·
+  `header/VOL` set 6127:14048 + xs 2920:16085 — tutti con modo esplicito
+  **lg** e width a misura (1200); sezione Headers 11252:90884 (pagina
+  Navigation). Atomi: .atom/top-menu-item 2904:6468, .atom/top-menu-action
+  3018:15119, .atom/main-menu-item 3018:12446, .atom/user 3018:16861,
+  bb notifications-alert 11405:252. Token nuovi: `color/yellow/80` #DAC900
+  (11423:38); menu-icon-bg → transparent xs / yellow/95 sm+.
+- Sandbox (pagina «sandbox», 6650:2723): sonde header e pop — materiale di
+  lavoro, non user-facing.
+
+## Aperture note (v. PIANO.md / ELIMINAZIONI.md)
+
+4 ambiti header da modellare (carrello, landing, iniziative,
+app/registrazione); pixel-diff residui (logo 185 vs 194, lente −12 vs −16,
+CTA 164 vs 155); ghost da consolidare; bottoni on-*; rename Code Connect;
+rifacimento Backup; coppia duplicata menu-icon-bg da unificare.
+
+## PR e routine
+
+PR #5 su `claude/resume-tasks-skills-annotations-qtaqti`: check-in orario via
+`send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
+merge/close). File temporanei `__render_*.html` mai committati (gitignore);
+lo stop hook impone l'albero pulito.

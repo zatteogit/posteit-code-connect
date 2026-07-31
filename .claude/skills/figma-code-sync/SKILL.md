@@ -43,6 +43,39 @@ ratchets and censuses do — make the right way the path of least resistance.
 > dell'istanza funziona; le personalizzazioni dello slot si fanno a mano
 > nell'editor. Inoltre `swapComponent` rigenera gli id annidati: mai
 > riusare riferimenti pre-swap nella stessa call.
+>
+> **Addendum (31/07, costato una giornata): la «spazzatura» può essere un
+> elemento reale del kit modellato male.** Una variante con «Lorem Ipsum
+> dolet + bottone href» sembrava inventata ed era `header-content-extra`
+> (titolo + CTA che entra dopo 500px di scroll) costruita da qualcuno senza
+> ancora. Prima di demolire, cercare l'ancora anche negli **stati dinamici**:
+> gli stati sticky/scrolled/aperti esistono solo dopo scroll o JS — il grep
+> statico e lo screenshot a pagina ferma non li mostrano. Simulare lo scroll
+> (Playwright) prima del verdetto.
+
+## 0b. Ground truth is the rendered DOM, and the closure test is the real board
+
+Two rules born from a session in which the user caught, three times, differences
+the process had declared closed (31/07):
+
+- **Measure the kit from the rendered DOM, not from reading CSS.** Serve the demo
+  pages (resolve SSI includes first — `tools/ssi_inline.py` + `http.server`),
+  drive them with Playwright, and take `getComputedStyle` +
+  `getBoundingClientRect` on the **production markup** — the includes actually
+  referenced by real pages, not a ui-elements demo. One wrong page cost a wrong
+  colour twice: the Menu circle was declared white from a demo, while
+  `navbar-content-default.html` says `icon-round-yellow` = `#FFF47E`. For
+  sub-pixel truths (ring segment angles, badge geometry) sample the pixels of a
+  `deviceScaleFactor: 4` element screenshot. Scroll-dependent states need a real
+  scroll simulation before capture.
+- **«Identico al kit» is only claimable from a scale-1 screenshot of the actual
+  canvas board, at the same width as a kit render.** Render the kit at the
+  board's width (e.g. viewport 1200 for a 1200 board) and compare crops. Sandbox
+  probes with explicit modes verify bindings, **not** what the user sees: main
+  components render at the collection's default mode, and content wider than the
+  fixed variant frame is silently clipped out of the export (elements "missing"
+  that are really out of bounds). Open **every variant** of every set — the one
+  never opened is where the garbage lives.
 
 ## 1. Never edit blind: measure → change → re-measure
 
@@ -477,6 +510,10 @@ result.
 | Clones land on top of their source | In a `COMPONENT_SET` with `layoutMode: "NONE"`, `appendChild(clone)` leaves the clone at the source's exact coordinates. Nothing errors and the census counts the right number of variants; a screenshot shows two where there are five. Lay them out explicitly and resize the set. |
 | `get_metadata` with no `nodeId` | Documented as listing "the top-level pages of the document". On a 14-page file it returned **one**. Get the page list from `use_figma` (`figma.root.children`) before fanning out, or the fan-out silently covers a fraction of the file — and a merged graph built on a fraction reports orphans that are not. |
 | **The user's selection is not readable** | `figma.currentPage` resets to the *first* page on every `use_figma` call, so `currentPage.selection` returns an empty array for a page the user is not on — a plausible "nothing selected" rather than an error. `get_metadata`'s documented "Currently selected nodes" block did not appear either. When someone says "look at the selected node", ask for a name or id instead of hunting. |
+| **An ABSOLUTE-positioned child in auto-layout can render offset from its declared `x`/`y`** | Four ellipses read `y: 0` relative to their parent while `absoluteRenderBounds` (and the render) put them **32px higher** — each ring landed on the variant above, the first floated outside the set. Setting `y = 0` again read back as applied and changed nothing. The export was blamed on cache; three identical exports later the truth was in `absoluteRenderBounds`. **Fix by delta**: `child.y += parent.absoluteBoundingBox.y - child.absoluteBoundingBox.y`, then re-read the bounds. Repeated identical exports are evidence about the render, not about a stale cache — the export's own size is the tell (it matched the *old* bounds exactly). |
+| **`layoutSizingHorizontal = 'FILL'` on an instance can report `FILL` and keep the old width** | A cloned instance stuck at 286px inside a 478px auto-layout parent, read back `sizing=FILL`, and survived a re-apply and a `layoutGrow` copy from its working twin. Replacing it with a **fresh clone of the working original** resolved to 478 immediately. When a sizing write does not converge, stop tuning properties and re-clone. |
+| **Hugging a variant: the axis depends on the layout direction** | To make variant frames hug width-bound content, a VERTICAL component wants `counterAxisSizingMode = 'AUTO'` — but on a HORIZONTAL one that same property is the **height**, and setting it collapsed a 64px bar to 32 (restored by re-binding `height` to its token). Check `layoutMode` first; the property name does not name the axis. |
+| **Presentation-mode clipping mimics missing content** | With an explicit lg mode, rows bound to a width variable resolved 1200px inside variant frames fixed at 767: fedbar actions and the search circle simply were not in the export. Reads said `visible=true` and bindings were live — nothing was hidden, it was **out of bounds**. After `setExplicitVariableModeForCollection` on a main, resize/hug the variant frames and the set, or the board shows a truncated lie. |
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
 | **A "name restates its value" detector fires mostly on legitimate scale starts** | Hunting tautological primitives (`size/160` = 160) on a real collection returned 10 hits of which **9 were false**: `spacing/0`, `radius/0`, `opacity/0`, `letter-spacing/0` — an index 0 whose value is 0 is a scale start, not a defect. Exclude the zero point before reporting, or the one real finding drowns in noise you then have to defend. |
 
