@@ -433,3 +433,31 @@ variante mascherata del guasto del quinto atto.
 «Assistenza» spariva a md, dove il kit la mostra (lo span porta
 `sr-xs-only sr-sm-only`, quindi è nascosto a xs **e** sm e compare da md).
 Corretta a false·false·**true**·true, e descritta col riscontro.
+
+### Coda dell'ottavo atto: la barra carrello costruita
+
+Sbloccato il classificatore, chiuso anche il quarto ambito. **`header/cart-bar`**
+(set `11465:333`, asse `state=closed|open`, property `label` e `product`, modo
+lg esplicito sul set).
+
+Fondamenta prima del componente: 4 token `Component:cart/*` (raggio 10,
+padding-x 14, heading padding-y 6, line-height 20 — tutti letterali perché la
+scala semantica non ha quei gradini, e tutti con la misura nella descrizione) e
+2 stili `component/cart/title{,-strong}` con **5 binding ciascuno**. Tutto il
+resto lega token esistenti.
+
+Verificato valore per valore: pannello **1140 a 30** dal bordo, raggio
+**0/0/10/10**, padding pannello **0/14/0/14**, padding toggle **4/24/4/0**,
+glifo `+` 30 / `−` 40 in `layoutPositioning: ABSOLUTE` con vincoli MAX/MIN come
+il `::after` del kit, riga prezzi estesa fino a **651** in entrambi.
+
+Due rese del kit riprodotte **di proposito**: le voci prezzo che vanno in riga e
+si toccano (`ul.cart-prices` è flex senza direzione — probabile refuso del kit,
+segnalato) e il glifo assoluto invece che in flusso.
+
+**Trappola nuova, incontrata due volte:** un TEXT che hugga **tronca lo spazio
+finale**. Nel kit lo spazio fra «Stai acquistando:» e il `<strong>` — e fra voce
+e prezzo — sta dentro la stringa; in Figma sparisce. Rimesso come `itemSpacing`
+di 4 legato a `spacing/gap/xs`: 4px è la larghezza dello spazio a Inter 16.
+Il sintomo è una parola attaccata alla successiva, e si vede solo a schermo:
+nessun censimento numerico lo rileva.

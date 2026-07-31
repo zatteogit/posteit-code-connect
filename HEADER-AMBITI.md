@@ -263,17 +263,59 @@ board vera** contro il kit renderizzato alla stessa larghezza.
 | **`header/landing` creato** | COMPONENT `11455:298`, 1200×64, modo **lg esplicito** (fuori da un set il modo va rimesso a mano, o rende al default della collection, che qui è `xs`), descrizione col riscontro kit. Riusa gli atomi esistenti. Chiusura a scala 1 contro `landing.shtml` a 1200: **cerchi identici** (30–61, 1134–1165), label «Menu» a x30–110 contro 30–112, stessa y. |
 | **Tavola** | `header/landing` in fila con `header/privata`; sezione Headers riportata a 3239×728 con tutti i figli dentro i bordi (margine ≥ 40). |
 
+### La barra carrello, costruita
+
+`header/cart-bar` — COMPONENT_SET `11465:333`, asse `state = closed | open`,
+property `label` e `product` (TEXT), modo **lg** esplicito sul set.
+
+Fondamenta prima del componente, come vuole `figma-generate-library`:
+
+| Token / stile | Valore | Perché letterale |
+|---|---|---|
+| `Component:cart/radius-bottom` | 10 | la scala semantica ha 8 e 16, nessun gradino a 10 |
+| `Component:cart/panel-padding-x` | 14 | nessun gradino di spacing vale 14 |
+| `Component:cart/heading-padding-y` | 6 | idem |
+| `Component:cart/title/line-height` | 20 | l'ancora sovrascrive il 30 del `.panel-title` |
+| `component/cart/title` | Inter 16/20/400 | 5 binding: family, size, line-height, letter-spacing, weight |
+| `component/cart/title-strong` | Inter 16/20/**700** | il `<strong>` è bold, non semibold |
+
+Tutto il resto lega token esistenti: fondo → `color/interaction/default/background/enabled`,
+testo → `color/text/inverted`, padding container → `tech/grid/margin`,
+larghezza container → `tech/container/{min,max}-width`, toggle → `spacing/padding/{xs,lg}`,
+corpo → `spacing/padding/md`, gap → `spacing/gap/xs`, prezzi → stile `body/medium/regular`.
+
+Verifica contro il kit, valore per valore:
+
+| | kit | Figma |
+|---|---|---|
+| pannello `.cartbar-cart` | 1140, a 30 dal bordo | **1140, a 30** |
+| raggio | 0/0/10/10 | **0/0/10/10** |
+| padding pannello | 0/14/0/14 | **0/14/0/14** |
+| padding toggle | 4/24/4/0 | **4/24/4/0** |
+| glifo | `+` 30px / `−` 40px, box 19.56×12, top 6 right 0 | **`+` 30 / `−` 40, 20×12, ABSOLUTE top 6 right 0** |
+| altezza chiusa · aperta | 41 · 97 | **40 · 96** |
+| riga prezzi, estensione | 47–651 | **45–651** |
+
+L'1px di differenza sulle altezze è arrotondamento del kit (`.cartbar-cart` misura
+41 con un `.panel-heading` di 40); il componente hugga il contenuto invece di
+dichiarare un'altezza che il contenuto non riempie.
+
+Due cose riprodotte **di proposito**, non corrette:
+
+- `ul.cart-prices` è `display:flex` senza direzione, quindi le tre voci vanno in
+  riga e i testi si toccano. È la resa vera del kit ed è registrata come
+  probabile refuso da segnalare (§7).
+- il glifo `+`/`−` è un `::after` **absolute**, non un elemento in flusso: in
+  Figma è `layoutPositioning = "ABSOLUTE"` con vincoli `MAX/MIN`, così resta
+  ancorato a destra a qualunque larghezza.
+
+Trappola incontrata due volte: **Figma tronca lo spazio finale di un TEXT che
+hugga.** Nel kit lo spazio fra «Stai acquistando:» e il `<strong>` (e fra voce e
+prezzo) è dentro la stringa; qui lo porta un `itemSpacing` di 4 legato a
+`spacing/gap/xs` — 4px è la larghezza dello spazio a Inter 16.
+
 ### Non fatto, e perché
 
-- **La barra carrello non è stata costruita.** I suoi tre token sono creati e
-  documentati (`Component:cart/radius-bottom` = 10, `cart/panel-padding-x` = 14,
-  `cart/title/line-height` = 20), ma i **due stili di testo** che servono
-  (`component/cart/title` 16/20/400 e `component/cart/title-strong` 16/20/700 —
-  nessuno stile esistente ha quella combinazione) sono stati **rifiutati due
-  volte dal classificatore dei permessi**, e senza di essi il componente
-  scavalcherebbe il portatore tipografico. Tutte le misure per costruirla sono
-  in §4: manca solo l'esecuzione. I tre token restano, come i gemelli pop
-  orfani: codificano una misura del kit e il consumatore arriva dopo.
 - **L'ambito app non ha un componente proprio, di proposito.** L'unica
   differenza visiva da `header/VOL-dispositive-preventivi` è il breakpoint in cui
   compare «Chiudi» (md invece di sm). Alle larghezze a cui le board rendono

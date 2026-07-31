@@ -62,14 +62,16 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   scrolled-cta 11423:80114) · `header/privata` 2901:4205 ·
   `header/VOL` set 6127:14048 + xs 2920:16085 · **`header/landing` 11455:298**
   (ambiti landing+iniziative, creato 31/07) — tutti con modo esplicito
-  **lg** e width a misura (1200); sezione Headers 11252:90884, 3239×728 (pagina
+  **lg** e width a misura (1200); sezione Headers 11252:90884, 3239×960 (pagina
   Navigation). Atomi: .atom/top-menu-item 2904:6468, .atom/top-menu-action
   3018:15119, .atom/main-menu-item 3018:12446, .atom/user 3018:16861,
   bb notifications-alert 11405:252. Token: `color/yellow/80` #DAC900
   (11423:38); `component/header/menu-icon/bg` (11025:40, **unica** dopo la
   cancellazione del gemello) → transparent xs / yellow/95 sm+;
   `component/header/logo/width` 11441:38 (150 xs / 194 sm+);
-  `Component:header/search/padding-right` 11445:298 = 10.
+  `Component:header/search/padding-right` 11445:298 = 10;
+  `header/cart-bar` set **11465:333** coi 4 token `Component:cart/*` e i 2 stili
+  `component/cart/title{,-strong}` (16/20, 400 e 700).
 - Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto
   o clonato fuori da un set perde il modo e rende al **default della
   collection, che è `xs`** — rimetterlo sempre a mano.
@@ -86,14 +88,23 @@ byte-identici e `iniziative` non è incluso da nessuna pagina); l'ambito
 **app/registrazione** (è la famiglia VOL: differisce in 3 righe, una sola
 visiva).
 
-**Restano**: barra **carrello** (misure pronte in `HEADER-AMBITI.md` §4, token
-creati, mancano 2 stili di testo); render 1192 di `header/VOL`; ghost da
-consolidare; bottoni on-*; rename Code Connect; rifacimento Backup; conversione
-Pagine → frame interrotta a metà (5/29 set, congelata in PIANO.md cap. 5).
+Chiusa anche la **barra carrello**: `header/cart-bar` set 11465:333
+(`state=closed|open`), con 4 token `Component:cart/*` e 2 stili
+`component/cart/title{,-strong}` come fondamenta — **i 4 ambiti sono coperti.**
+
+**Restano**: variante **xs** della barra carrello (a xs il titolo va a capo,
+41 → 61); il padding di troppo della famiglia bottoni (backlog, alta); render
+1192 di `header/VOL`; ghost da consolidare; bottoni on-*; rename Code Connect;
+rifacimento Backup; conversione Pagine → frame interrotta a metà (5/29 set,
+congelata in PIANO.md cap. 5).
+
+**Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
+kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
+legato a `spacing/gap/xs` (4px = larghezza dello spazio a Inter 16).
 
 ## PR e routine
 
-PR #5 su `claude/resume-tasks-skills-annotations-qtaqti`: check-in orario via
+PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
