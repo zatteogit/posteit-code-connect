@@ -241,3 +241,19 @@ Poste.it» legato alla nuova `component/header/main/show-back` (xs: assente,
 logo a sinistra — foto 375). Altezza legata a container-height (52/64),
 logo a logo-height (20/25). Sonde xs e lg verificate contro le foto kit.
 header/VOL già conforme (variabili slim corrette in questo giro).
+
+Secondo passaggio header (confronto a scala 1, su segnalazione «vedo ancora
+parecchie differenze»): kit ri-renderizzato alle larghezze esatte delle
+sonde e ritagliato alla testata. Differenze vere trovate e chiuse:
+- campanella: il kit ha 082a-notifications + badge rosso #BA1B1B bordato
+  del giallo di fondo (.icon-alert) — creato
+  `.building-blocks/header/notifications-alert` (il notifications_unread
+  remoto aveva solo un puntino);
+- avatar: l'ellisse `progress` dell'atomo .atom/user esisteva ma era spenta
+  → accesa in tutte e 4 le varianti (arc 75%, stroke 3 su token enabled),
+  monogramma sul token enabled;
+- scoperto overflow nella demo kit: a 375-414 le icone destra della fedbar
+  sbordano dal viewport (a 414 se ne vede metà) — la scelta show-actions
+  xs=false è la resa pulita di quel difetto, documentata.
+Restano rifiniture da pixel-diff (margini container ±10, gap chevron,
+micro-dimensioni cerchi): prossimo giro col metodo ora rodato.
