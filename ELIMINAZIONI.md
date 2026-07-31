@@ -65,11 +65,17 @@ bg × breakpoint, has-button).
 2. **Headers**: `main-header-DTO` (59 varianti) si sovrappone a
    `header/pubblica` (Section), `header/privata`, `header/VOL-dispositive-
    preventivi` e agli xs singoli. Una sola famiglia header, poi sciogliere.
-3. **Progress circolare doppio**: `progress-bar-circle` e
-   `progress-livello-profilo` hanno la stessa unica ancora
-   (`.circle-progress`, navbar-content-default-logged.html:57).
-4. **Level-range doppio**: `list/level/4/3` (1 istanza) duplica
-   `.building-blocks/level-range` + `.atom/level-range/value`.
+3. ~~Progress circolare doppio~~ **RISOLTA il 31/07 senza interventi**: non è
+   un doppione ma atomo/molecola — `progress-livello-profilo` istanzia già
+   `progress-bar-circle` al suo interno; stessa ancora kit
+   (`.circle-progress`, navbar-content-default-logged.html:57). Relazione
+   documentata nelle descrizioni.
+4. ~~Level-range doppio~~ **RISOLTA il 31/07**: l'unica istanza di
+   `list/level/4/3` (singleton rotto, largo 8088px) ripuntata via
+   swapComponent su `.building-blocks/level-range`; singleton **eliminato**
+   (id 609:5448). Fatto API registrato in skill: il contenuto dello slot
+   nelle istanze è read-only via Plugin API (remove e setProperties sui
+   figli falliscono con id not-found) — personalizzazioni slot solo a mano.
 5. **`.legacy/accordion-header/search`** (child 203 istanze quasi tutte
    Backup): ancora generica accordion, il prefisso .legacy dice già la
    direzione — sciogliere su Accordion/Default al rifacimento di Backup.

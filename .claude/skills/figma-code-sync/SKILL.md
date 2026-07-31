@@ -37,6 +37,12 @@ ratchets and censuses do — make the right way the path of least resistance.
 > CSS app, vendor, include, pagine, JS. Ha salvato `main-header-DTO` (è la
 > fedbar gialla sotto nome-progetto), `box-message/head-my-poste` (testo
 > verbatim in myposte/index.shtml) e `.atoms/carousel-b` (dot-bar slick).
+> **Fatto API (31/07)**: il contenuto di uno SLOT dentro un'ISTANZA è
+> read-only via Plugin API — `remove()` e `setProperties()` sui figli
+> falliscono con «Node not found» (id main-side non risolvibile). Lo swap
+> dell'istanza funziona; le personalizzazioni dello slot si fanno a mano
+> nell'editor. Inoltre `swapComponent` rigenera gli id annidati: mai
+> riusare riferimenti pre-swap nella stessa call.
 
 ## 1. Never edit blind: measure → change → re-measure
 
