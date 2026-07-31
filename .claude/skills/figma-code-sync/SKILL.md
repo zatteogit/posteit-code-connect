@@ -320,6 +320,69 @@ agent that trusts the index concludes they do not exist. See
 [slots.md](references/slots.md) for the decision hierarchy, the constraints that
 do not enforce themselves, and the slot ⇄ `children` parity mapping.
 
+### One family with orthogonal axes, not N parallel families
+
+The rule above says which *mechanism* expresses a difference. This one says how
+to shape the component before you get there, and it is the one I got wrong on a
+real file — twice, in the same direction.
+
+**"A distinct component per context" is a statement about the axes, not about
+the component count.** Given a directive to model headers "distinct per area"
+(public / private / flows / landing), I built one component per area and kept
+them aligned by hand. The right shape was **one set** with an `area` axis
+(`public | my | vol`) × `logged-user` × a scroll state, plus a boolean for the
+top bar — and the fourth "area", landing, then needed **no component at all**:
+it is `area=public` with `show-top-bar=false`. Four families collapsed to five
+variants of one.
+
+Ask, in this order:
+
+1. **What are the independent questions?** Here: *what page is this* (area),
+   *who is looking* (logged), *what is the scroll state*. Three orthogonal
+   questions → three axes. Enumerating outcomes instead of factoring questions is
+   what produces parallel families.
+2. **Which differences are presence, not structure?** Those are booleans, and
+   most of them are per-mode. A whole "area" disappeared into `show-top-bar`.
+3. **Which are measurements?** Per-mode FLOAT — heights, logo width, container
+   width. Never a variant.
+4. **Which change with the breakpoint but are neither?** A **STRING variable
+   with one value per mode, bound to a component property** with
+   `setProperties({ Prop: figma.variables.createVariableAlias(v) })`. Works on
+   VARIANT properties (a mode picking a variant) *and* on TEXT ones — on one file
+   it swapped a CTA label that the code implements as two buttons, one `hidden-xs`
+   and one `visible-xs`. The property stays in the panel; the breakpoint supplies
+   the value.
+5. **Only what is left is a variant.** Structural difference, different children,
+   different layout.
+
+**The economics are the argument.** With N families every fix from the code side
+is paid N times — the same lesson as an `<a>`-vs-`<button>` duplicate family that
+had to be dissolved on the same file. With one family, a single
+`setValueForMode` fixed a missing element across five variants and four
+breakpoints at once.
+
+**Two traps that come with the shape:**
+
+- **A mode-driven component is invisible until you build the previews.** A set
+  with no explicit mode renders at the collection default — which may be the
+  *smallest* breakpoint — so every rule you wrote for the others is unverifiable
+  on canvas. Build a lane of instances, one wrapper frame per breakpoint with
+  `setExplicitVariableModeForCollection`, and read the component there. On the
+  file above those previews immediately falsified two of my own findings: a
+  "content is inset by 18px everywhere" that was true only in a 24px-wide band
+  near the breakpoint edge, and a set of sm/md/lg values I had assumed wrong that
+  were already correct.
+- **Rebuilding into one family orphans the old mains.** They become `parent:
+  null` ghosts — alive only because instances still point at them, and in that
+  state append and slot writes are unreliable (§6b). Re-anchor them onto the
+  canvas in a named lane with a description saying what supersedes them; delete
+  only after the instances are migrated.
+
+**And the distinction I actually missed:** the anchor rule (§0) tells you
+*whether* something exists in the code. It says nothing about *how many
+components* should represent it. I used "landing exists in the kit" to justify
+"landing is a component", which does not follow.
+
 ### The library surface is a separate contract
 
 Do not confuse **publish status** (Public / Internal) with the component tier

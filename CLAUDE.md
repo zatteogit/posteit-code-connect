@@ -15,9 +15,42 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   contenuto **e stati dinamici** (scroll/JS: gli stati sticky esistono solo
   scrollando). La «spazzatura» può essere un pezzo vero del kit modellato male.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
-- Header distinti **per ambito** (pubblica / privata / VOL / …), riusando
-  atomi e building block esistenti (es. famiglia button, icon button).
+- Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
+  «distinti per ambito» vuol dire **un asse `area`, non un componente per
+  ambito**: risolto dall'utente il 31/07 rifacendo l'header come famiglia unica.
+  Riusando atomi e building block esistenti (es. famiglia button, icon button).
 - Su lavori grossi usare agenti con modello/effort commisurati.
+
+## Come si costruisce un asset complesso (lezione del 31/07)
+
+Il modello giusto è **una famiglia sola con assi ortogonali**, non N famiglie
+parallele tenute allineate a mano. Nell'ordine, per ogni differenza:
+
+1. **domande indipendenti → assi variante**: `area` (public/my/vol) ×
+   `logged-user` × `sticky-cta`. Si fattorizzano le domande, non si enumerano
+   gli esiti;
+2. **presenza → booleano**, quasi sempre per modo: `show-top-bar` ha fatto
+   sparire un intero «ambito» (landing = public senza fedbar);
+3. **misure → FLOAT per modo**: altezze 52/64, logo 150/194, container;
+4. **cambia col breakpoint ma non è struttura → STRING per modo legata alla
+   property** con `setProperties({ Prop: createVariableAlias(v) })`. Vale sulle
+   VARIANT *e* sulle TEXT (etichetta CTA «Invia ora»/«Invia il tuo Pacco», che
+   nel kit sono due bottoni `hidden-xs`/`visible-xs`);
+5. **solo ciò che resta è variante**.
+
+L'argomento è economico: con N famiglie ogni fix dal kit si paga N volte (è la
+lezione di `button/href`, ripetuta). Con una famiglia, un solo
+`setValueForMode` ha rimesso la lente su 5 varianti e 4 breakpoint insieme.
+
+**Due trappole della forma**: un componente pilotato dai modi è **invisibile**
+finché non si costruiscono le anteprime (un frame per breakpoint con
+`setExplicitVariableModeForCollection`) — senza, rende al default della
+collection e tutte le regole degli altri breakpoint non si vedono; e rifare in
+famiglia unica lascia i vecchi main **ghost** (`parent: null`), da ri-ancorare
+con descrizione, non da cancellare finché hanno istanze.
+
+**La distinzione che mi era sfuggita**: la regola dell'ancora dice *se* una cosa
+esiste nel kit, non *quanti componenti* debbano rappresentarla.
 
 ## Metodo (imparato a caro prezzo, 31/07)
 
