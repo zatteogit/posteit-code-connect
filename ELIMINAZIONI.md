@@ -340,3 +340,96 @@ Restano nel registro pixel-diff: logo 185 vs 194 di larghezza (asset brand
 con proporzioni diverse), lente a −12 dal bordo destro dove il kit sta a
 −16 (4px di origine ignota nel bottone search), larghezza CTA 164 vs 155
 (padding interni della famiglia bottoni condivisa).
+
+## Ottavo atto (31/07): il gemello inerte, e i tre pixel-diff chiusi
+
+Ripresa del lavoro sulle aperture. Resoconto completo, con tutte le misure
+dal DOM e i numeri delle verifiche, in **`HEADER-AMBITI.md`**.
+
+### Eliminazione
+
+**`component/header/slim/menu-icon-bg`** (`VariableID:2993:2045`) cancellata.
+Prove raccolte prima, e **ricontate dallo script che cancella** invece di
+fidarsi del censimento:
+
+- **0 alias entranti** — scansione di tutte le 928 variabili locali, ogni modo;
+- **0 binding su style** — il file non ha stili paint locali (0 in assoluto);
+- **0 binding su nodi** su **tutte e 16 le pagine** (fan-out una call per
+  pagina, camminata di `boundVariables`);
+- valori per modo **identici** al gemello vivo, alias per alias
+  (`color/transparent/full/0` a xs, `color/yellow/95` a sm/md/lg).
+
+Il gemello vivo è `component/header/menu-icon/bg` (`11025:40`), con **64
+binding** — tutti sul frame `menu-icon` di `.atom/main-menu-item`, sparsi su
+Navigation (3), Pagine di esempio (9), Backup (48) e sandbox (4). Le due
+avevano descrizione **testualmente identica**, entrambe datate «corretto il
+31/07»: la correzione di valore era stata applicata due volte, su due
+variabili, invece che su una. Esito: **928 → 927** variabili, una sola
+`menu-icon` residua.
+
+Registrata anche una **descrizione che contraddiceva il proprio valore**:
+entrambe dicevano «cerchio BIANCO da sm in su» mentre il valore risolve
+`#FFF47E`. È il difetto che il piano chiama «un campionario con numeri scritti
+a mano è una bugia che aspetta di succedere», qui su una `$description`.
+Riscritte con i fatti misurati.
+
+### Un componente che NON è stato creato, e vale come un'eliminazione
+
+L'apertura diceva «4 ambiti header da modellare». Il censimento degli include
+ne ha tolti due:
+
+- **iniziative**: `navbar-content-iniziative.html` è **byte-identico** a
+  `navbar-content-landing.html` (stesso md5) e **nessun file del kit lo
+  include** — `iniziative/premium/premium.shtml` include *landing*. Un solo
+  componente copre i due ambiti; il file duplicato va tolto dal kit.
+- **app/registrazione**: `navbar-content-app.html` differisce da
+  `navbar-content-app-flusso.html` — già modellato come
+  `header/VOL-dispositive-preventivi` — in **3 righe**, di cui **una sola
+  visiva**: «Chiudi» compare da sm nel flusso VOL e da md nelle form-generic.
+  Alle larghezze a cui le board rendono sono **identici al pixel**: un secondo
+  set sarebbe un asse inerte, lo stesso difetto già corretto su
+  `button-group/default` e la stessa duplicazione appena sciolta con
+  `button/href`.
+
+È la regola dell'ancora applicata al contrario: **non inventare in Figma una
+distinzione che il kit non fa.**
+
+### Creato
+
+**`header/landing`** (`11455:298`), ambiti landing e iniziative: la sola navbar
+gialla Menu + logo + lente, dagli atomi esistenti. Chiusura a scala 1 contro
+`landing.shtml` a viewport 1200: cerchi **identici al pixel** (30–61 e
+1134–1165 in entrambe le immagini), label «Menu» a x30–110 contro 30–112,
+stessa y.
+
+Trappola incontrata e da ricordare: **il modo esplicito sta sul SET, non sulle
+varianti.** Un componente clonato fuori dal set perde il modo e rende al
+default della collection — che in questo file è **`xs`**, non `lg`. È la
+variante mascherata del guasto del quinto atto.
+
+### I tre pixel-diff, chiusi
+
+- **Logo 185 vs 194**: il kit dichiara `width:194px` su `.navbar-brand`
+  (`core.css:8495-8500`), che coincide con la dimensione intrinseca del PNG
+  (194×25); a xs diventa 150×19.33. Il marchio Figma ha un rapporto d'aspetto
+  diverso (7.40 contro 7.76), quindi allargarlo lo stirerebbe: creato
+  `Responsive:component/header/logo/width` (150/194/194/194) e inseriti **5 box
+  `navbar-brand`** con il logo centrato dentro, come fa il kit. Verifica: box
+  194, render 194, centro a **582** su container 1164 — la metà esatta.
+- **Lente −12 vs −16**: i 4px mancanti sono il **nodo di testo bianco** fra i
+  due span dentro l'`<a class="navbar-object">`, che rende `display:block`
+  perché la regola Bootstrap `.nav > li > a` batte `.navbar-object{display:flex}`.
+  Il bottone Menu a sinistra è un `<button>`, che quel selettore non prende:
+  resta flex, niente spazio, cerchio a 12. **L'asimmetria è del kit.** Creato
+  `Component:header/search/padding-right` = 10 con la catena scritta nella
+  descrizione, così nessuno la «aggiusta» a 6.
+- **CTA 164 vs 155**: non è un difetto dell'header. Il testo è giusto (114
+  contro 113.53); gli 8px sono un **secondo strato di padding** nel `wrap`
+  interno della famiglia bottoni, che vale per ogni bottone. In backlog, alta.
+
+### Bug trovato passando
+
+`component/header/slim/show-label-help` valeva **`md: false`**: la label
+«Assistenza» spariva a md, dove il kit la mostra (lo span porta
+`sr-xs-only sr-sm-only`, quindi è nascosto a xs **e** sm e compare da md).
+Corretta a false·false·**true**·true, e descritta col riscontro.

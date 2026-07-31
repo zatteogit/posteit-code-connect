@@ -35,3 +35,26 @@ inlinate (`__render_home.html`, `__render_myposte.html` da
 Output: `kitmeas/measures.json`, `kitmeas/details.json` + PNG di riscontro.
 Nota: gli script scrivono accanto a sé (`__dirname`) — eseguirli da una dir
 di lavoro, non da dentro il repo, per non sporcare l'albero.
+
+## Sonda su sottoalbero (`probe_subtree.js`)
+
+Aggiunta il 31/07 per misurare gli header degli ambiti non coperti
+(v. `HEADER-AMBITI.md`). Cammina un sottoalbero e per ogni elemento riporta
+`getBoundingClientRect` + gli stili calcolati che contano, a 375/768/992/1200.
+Serve quando non basta un pugno di selettori noti ma va ricostruita la
+**catena dei box** — è così che sono venuti fuori i 3.98px di spazio inline
+della lente e la centratura del logo per `max-width`.
+
+Due accorgimenti che hanno fatto la differenza:
+
+- **stati nascosti**: `#content-cart` e la fedbar di landing sono nel markup ma
+  su `div.content.hide`. Si toglie la classe nel browser e si misura: lo stato
+  esiste, il markup e il CSS sono quelli del kit. Stesso principio dello scroll
+  simulato per gli stati sticky.
+- **verificare i font**: il kit serve Inter da `assets-da/core/fonts/inter/`
+  via `@font-face`. Se il server non li serve, il browser ripiega su un
+  sans-serif e **ogni larghezza di testo misurata è sbagliata**.
+
+Una lettura statica del CSS non basta e può contraddire il render: su
+`bootstrap.css:1081` c'è `html{font-size:10px}`, ma il DOM dice **16px** su
+tutte le pagine. Il DOM decide.

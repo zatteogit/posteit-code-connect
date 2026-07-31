@@ -1,0 +1,306 @@
+# Gli ambiti header non coperti — misure dal DOM e verdetti (31/07)
+
+Chiude la voce «4 ambiti header da modellare (carrello, landing, iniziative,
+app/registrazione)» e i «pixel-diff residui» aperti in `CLAUDE.md`.
+
+Metodo: quello di `PIANO.md` — **verità = DOM renderizzato**. Pagine di
+produzione inlinate con `tools/ssi_inline.py`, servite su `:8077`, misurate con
+Playwright (`getComputedStyle` + `getBoundingClientRect`) a **375 · 768 · 992 ·
+1200 · 1334**. Niente valori dedotti leggendo il CSS: dove la lettura statica e
+il DOM hanno dato risposte diverse, **ha vinto il DOM** (§5).
+
+---
+
+## 1. I «4 ambiti» sono 2 componenti nuovi, 1 estensione e 1 non-cosa
+
+Il censimento delle pagine (`grep` degli include su tutto il kit) più il diff
+degli include cambia il conto prima ancora di disegnare:
+
+| Ambito | Cosa dice il kit | Cosa serve in Figma |
+|---|---|---|
+| **iniziative** | `navbar-content-iniziative.html` è **byte-identico** a `navbar-content-landing.html` (md5 `20873df9baed27114a2f8335d9e1acb8` per entrambi) e **nessun file del kit lo include** — `iniziative/premium/premium.shtml` include *landing*. | **Niente.** Un solo header copre landing e iniziative. Il file duplicato va segnalato al kit (§6). |
+| **landing** | navbar sola: Menu + logo + lente. Fedbar presente nel markup ma su `div.content.hide` → **altezza 0**. Header `sticky`. | **Nuovo**: `header/landing`. |
+| **app / registrazione** | `navbar-content-app.html` differisce da `navbar-content-app-flusso.html` (già modellato come `header/VOL-dispositive-preventivi`) in **3 righe**: id del `<nav>`, attributo `title`, e la label «Chiudi» che porta `sr-xs-only sr-sm-only` invece di `sr-xs-only`. | **Estensione** della famiglia esistente, non una famiglia nuova (§3). |
+| **carrello** | Non è una navbar: è `#content-cart`, una **barra blu** sotto la navbar, presente **solo** in `vol-01.shtml` e lì **nascosta** (`class="content hide"`). | **Nuovo**: barra carrello (§4). |
+
+> La riduzione da 4 a 2+1 non è una scorciatoia: è la **regola dell'ancora**
+> applicata al contrario. Creare `header/iniziative` significherebbe inventare
+> una distinzione che il kit non fa, e creare `header/app` accanto a
+> `header/VOL` ripeterebbe l'errore di `button/href` — due famiglie identiche in
+> cui ogni correzione si paga due volte.
+
+### Composizione degli header, per pagina (misurata)
+
+| Pagina | `<header>` | fedbar | navbar | extra CTA | cart |
+|---|---|---|---|---|---|
+| `posteit/home.shtml` | `.sticky` | `header-content-fedbar` **visibile** | `default` | — | — |
+| `landing/landing.shtml` | `.sticky` | presente ma `.hide` → **h0** | `landing` | `.sticky-wrap.hide` | — |
+| `iniziative/premium/premium.shtml` | `.sticky` | presente ma `.hide` → **h0** | `landing` | — | — |
+| `form-generic/form-{01,02,privacy,esito-01}` | **nessuna classe** | assente | `app` | — | — |
+| `form-generic/vol-01.shtml` | **nessuna classe** | assente | `app-flusso` | — | `#content-cart.hide` |
+| `login/login.shtml` | **nessuna classe** | assente | `app-flusso` | — | — |
+
+Conseguenza registrata dal JS (`utilita.js:908-948`, chiamata con il selettore
+letterale `'header.sticky .sticky-wrap'` in `start-script.js:99,489,521`): sulle
+**5 pagine form-generic e vol-01 lo sticky è un no-op totale** — nessuna classe
+`scrollDown`/`sticky-mid`, nessun `padding-top` sul body. Quegli header **non
+hanno stato scrolled**: non è una lacuna del modello Figma, è il kit.
+
+---
+
+## 2. `header/landing` — misure
+
+Navbar gialla `#EEDC00`, **h52 a xs · h64 da sm**. Container 1164 a lg
+(pad 12), `content-navbar-wrap` con margin `0 -6px`.
+
+| Elemento | xs (375) | sm (768) | md (992) | lg (1200) |
+|---|---|---|---|---|
+| `#content-navbar` altezza | 52 | 64 | 64 | 64 |
+| bottone Menu (`button#mn-ctrl.navbar-object`) | 44×44, pad 6 | 95.5×44, pad 6 | 95.5×44 | 95.5×44 |
+| cerchio Menu (`.icon-round-yellow.icon-round-xs-trasparent`) | 32×32 **trasparente** | 32×32 **#FFF47E** | idem | idem |
+| label «Menu» (`.sr-xs-only`) | **nascosta** (1×1) | 43.5×20, 16/32 **600**, ml 8 | idem | idem |
+| logo `img#logo` | **150×19.33** | **194×25** | 194×25 | 194×25 |
+| posizione logo | x18 (sinistra) | centrato | centrato | centrato |
+| lente (`a.navbar-object`) | 48×47, pad 6 | 48×47 | 48×47 | 48×47 |
+| cerchio lente (`.icon-round-yellow`) | 32×32 **#FFF47E** | 32×32 #FFF47E | idem | idem |
+| svg interni | 24×24, fill `#1A1C1E` | idem | idem | idem |
+
+Il `<nav>` non ha fondo proprio (`#content-navbar .navbar{background:transparent}`,
+`core.css:8444-8449`): il giallo è di `#content-navbar`.
+
+**Differenza da `header/pubblica`**: la fedbar non c'è (è nel markup ma
+`.hide`), e la riga azioni della navbar ha **solo** Menu e lente — niente
+«Assistenza», niente bollino utente.
+
+---
+
+## 3. `header/app` — misure, e perché è la famiglia VOL
+
+`navbar-content-app.html` vs `navbar-content-app-flusso.html`, diff completo:
+
+```
+4,5c4,5   <nav … id="nav-def-app">        →  id="nav-def-flux"
+30c30     title="Chiudi"                  →  title="lorem Chiudi"
+36c36     <span class="sr-xs-only sr-sm-only">Chiudi</span>
+                                          →  <span class="sr-xs-only">Chiudi</span>
+```
+
+Solo la terza riga ha un effetto visivo. Né `.navbar-flow` né `#nav-def-app` né
+`#nav-def-flux` hanno una sola regola CSS in tutto il kit (assenza verificata su
+core, min, myp, cerca, milano-cortina, bootstrap, bootstrap-theme, posteid).
+
+Misure (le stesse per app e app-flusso salvo la label «Chiudi»):
+
+| Elemento | xs (375) | sm (768) | md (992) | lg (1200) |
+|---|---|---|---|---|
+| `#content-navbar` | 52 | 64 | 64 | 64 |
+| logo | 150×19.33 a **x18** | 194×25 **centrato** | 194×25 centrato | 194×25 centrato |
+| Assistenza (`button.navbar-object`) | 44×44, pad **6/10** | 44×44 | 137.4×44 | 137.4×44 |
+| icona Assistenza | `span.icon` **24×24 senza cerchio**, svg `#028a-help-m`, fill `#1A1C1E` | idem | idem | idem |
+| label «Assistenza» (`.sr-xs-only.sr-sm-only`) | **nascosta** | **nascosta** | 85.4×20, 16/32 **600**, ml 8 | idem |
+| Chiudi (`a.navbar-object`) | 36×47, pad **6** | 36×47 | 93.9×47 | 93.9×47 |
+| icona Chiudi | 24×24 senza cerchio, svg `#009a-close-m` | idem | idem | idem |
+| label «Chiudi» — **app** | nascosta | **nascosta** | visibile | visibile |
+| label «Chiudi» — **app-flusso (VOL)** | nascosta | **visibile** | visibile | visibile |
+| margine fra i due `<li>` | 4+4 | idem | idem | idem |
+
+**La centratura del logo non è una regola di centratura**: emerge da
+`.navbar-wrap{max-width:calc((100% - 194px)/2)}` (`core.css:8451-8461`) sul wrap
+destro `w-100` più `justify-content:end` sul `.navbar-header`. Il wrap sinistro
+è commentato nel markup e il logo resta comunque al centro. In Figma si
+riproduce con una riga a tre celle: spaziatore FILL · logo HUG · gruppo azioni
+FILL allineato a destra.
+
+`.justify-content-sm-end` esiste **solo** in `@media (min-width:768px) and
+(max-width:991px)` (`core.css:2680-2682`): a md/lg la centratura viene dal
+`max-width` dei wrap, non dalla utility.
+
+---
+
+## 4. La barra carrello — misure
+
+`#content-cart` in `vol-01.shtml`, riga **sotto** la navbar. Nel kit parte
+`hide`; le misure sotto sono state prese togliendo la classe nel browser (stesso
+principio dello scroll simulato per gli stati sticky: lo stato esiste, il markup
+e il CSS sono quelli del kit).
+
+| | xs (375) | sm (768) | lg (1200) |
+|---|---|---|---|
+| `section.cart.cartbar-cart` | x12, **351**×61 | x24, **720**×41 | x30, **1140**×41 |
+| fondo | `#0047BB` | idem | idem |
+| raggio | **0 / 0 / 10 / 10** | idem | idem |
+| padding-x | **14** | 14 | 14 |
+| `.panel-heading` | padding-y **6** | idem | idem |
+| `a.accordion-toggle` | padding **4 / 24 / 4 / 0**, 16/20 | idem | idem |
+| testo | «Stai acquistando: » 16/20 **400** bianco + `<strong>` **700** | idem | idem |
+| altezza chiusa | **61** (il titolo va a capo) | **41** | **41** |
+| glifo del toggle (`::after`) | **«+»** 30px, box 19.56×12, absolute top 6 right 0, bianco | idem | idem |
+
+Stato **aperto** (lg): barra **97** di altezza; `::after` diventa **«−»** a
+40px (box 18.13×12); `.panel-body` padding-top 8 / bottom 16;
+`ul.cart-prices` è **`display:flex`** con margin-top 8 e h24 — le tre voci
+finiscono **in riga**, non incolonnate («Costo emissione carta € 100,00Canone
+annuo € 100,00…»). È la resa vera del kit, non un errore di misura: va
+riprodotta così e annotata.
+
+L'accordion è **Bootstrap 3 nativo** (nessun JS custom del kit); default
+**chiuso** (`.collapsed`, `aria-expanded=false`). `.nojs-block` è solo il
+fallback senza JS, rimosso a `document.ready`
+(`start-script.js:261-265`).
+
+---
+
+## 5. I tre pixel-diff residui: risolti
+
+Tutti e tre erano aperti in `CLAUDE.md`. Il DOM li chiude.
+
+### 5.1 Logo — 185 (Figma) contro 194 (kit)
+
+- `#content-navbar .navbar .navbar-brand { width: 194px }` — `core.css:8495-8500`.
+- Il PNG ha **dimensioni intrinseche 194×25** (`logo-poste-italiane.png`, IHDR),
+  con 2px di trasparenza per lato → **inchiostro 190×25**; l'`@2x` è 388×50 con
+  inchiostro pieno.
+- A **xs** (`@media max-width:767px`, `core.css:12786-12796`) la regola diventa
+  `width:auto` + `max-width:9.375rem` → **150×19.33** misurati.
+- Nessuna combinazione di regole produce 185 a nessun breakpoint.
+
+In Figma le istanze del logo sono **185×25** (main `Type=transparent bg`
+9390:4908) e **128.53×19** nella variante VOL xs. Il rapporto d'aspetto
+dell'artwork Figma (7.40) **non è** quello del kit (7.76): allargare l'istanza a
+194×25 stirerebbe il marchio.
+
+**Fix scelto**: riprodurre il **box**, non deformare l'artwork — un frame
+`navbar-brand` largo **194** (150 a xs) con l'istanza logo centrata dentro, come
+fa il kit (`a.navbar-brand` 194 con `img{margin:0 auto}`). La geometria
+orizzontale dell'header torna esatta; lo scarto residuo resta **dentro
+l'asset**, ed è una questione di brand book, non di layout. Registrato come
+tale.
+
+### 5.2 Lente — 12 (Figma) contro 16 (kit) dal bordo destro
+
+La lettura statica del CSS dà **12** (6 di `content-navbar-wrap` + 6 di padding
+dell'`<a>`) e non sa spiegare i 4 mancanti. Il DOM sì:
+
+```
+a.navbar-object   x1128.02  w47.98   (padding 6/6)
+  span.icon-round x1134.02  w32      → bordo destro 1166.02
+  span.obj-label  x1170     w0
+                            ^^^^ gapIconLabel = 3.98
+```
+
+I 4px sono il **nodo di testo bianco** fra `</span>` e `<span class="obj-label">`
+nel markup: l'`<a class="navbar-object">` calcola `display:block` — la regola
+Bootstrap `.nav > li > a{display:block}` (specificità 0,0,1,2) batte
+`.navbar-object{display:flex}` (0,0,1,0) — quindi i due span sono **inline** e lo
+spazio collassato del sorgente diventa un glifo largo 3.98px a Inter 16.
+
+Il bottone Menu a **sinistra** è un `<button>`, che quel selettore Bootstrap non
+prende: resta `display:flex`, niente spazio, cerchio a **12** dal bordo. **L'asimmetria
+12/16 è reale ed è del kit.**
+
+**Fix**: `paddingRight` 10 (6 + 4) sull'atomo della lente, con la ragione scritta
+nella descrizione — altrimenti qualcuno la «aggiusta» a 6 fra sei mesi.
+
+### 5.3 CTA post-scroll — 164 (Figma) contro 155.53 (kit)
+
+Kit, misurato su `landing.shtml` con la barra extra mostrata:
+
+```
+a.btn.btn-xs.btn-primary   155.53 × 36
+  padding 2 / 20         · border 1px #0047BB · radius 30
+  Inter 14 / 30 / 600    · bg #0047BB · testo #fff · letter-spacing normal
+  etichetta «Invia il tuo Pacco»   → testo = 155.53 − 40 − 2 = 113.53
+```
+
+Figma, istanza `button/default/on-light Size=xs Type=primary` (11423:80125):
+
+```
+164 × 36
+  wrap esterno   padding 2/20 (spacing/padding/pill-inline)  + stroke 1  → 162 + 2
+  wrap interno   padding 0/4  (spacing/padding/xs), gap 4              →  +8
+  testo                                                                 → 122 − 8 = 114
+```
+
+**Il testo è giusto** (114 contro 113.53, differenza di sub-pixel). Gli 8px di
+troppo sono un **secondo strato di padding** che il kit non ha, e che sta nel
+`wrap` interno della **famiglia bottoni condivisa** — non nella barra CTA.
+
+Non è quindi un difetto dell'header: è un difetto di `button/*` che si vede
+qui. Correggerlo sull'istanza nasconderebbe il problema sistematico. Va in
+backlog come voce della famiglia bottoni, con questi numeri
+(→ `PIANO.md`, Backlog).
+
+### 5.4 Nota di metodo: il root font-size
+
+La lettura statica trova `html{font-size:10px}` in
+`vendor/bootstrap/css/bootstrap.css:1081-1084` e ne deduce che ogni `rem` del kit
+valga 1/1.6 di quanto annotato (cerchio 20 invece di 32, bottone 8.75/18.75
+invece di 14/30). **Il DOM dice `html` e `body` = 16px** su tutte le pagine
+misurate, e il cerchio misura 32×32 con padding 4. La regola Bootstrap è
+sovrascritta più avanti nella cascata. I valori di `CLAUDE.md` restano validi.
+
+È la stessa lezione già in `SKILL.md` §0b, e vale la pena averla vista di nuovo:
+**una lettura del CSS non può contraddire una misura del DOM.**
+
+---
+
+## 6. Eseguito in Figma (31/07), con le verifiche
+
+Ogni scrittura è stata fatta dal loop principale, una alla volta, con la
+verifica in una **call separata** e la chiusura su **screenshot a scala 1 della
+board vera** contro il kit renderizzato alla stessa larghezza.
+
+| Intervento | Numeri |
+|---|---|
+| **Doppione `menu-icon-bg` eliminato** | `component/header/slim/menu-icon-bg` (2993:2045) cancellata dopo aver riverificato **0 alias entranti** e valori per modo identici al gemello. 928 → **927** variabili; resta la sola `component/header/menu-icon/bg` (64 binding). |
+| **Descrizioni corrette** | Entrambe dicevano «cerchio BIANCO da sm in su», in contraddizione col proprio valore (`yellow/95` = #FFF47E) e col DOM. Riscritte coi fatti misurati. |
+| **`component/header/logo/width`** creata in `Responsive` | 150 · 194 · 194 · 194, scope `WIDTH_HEIGHT`, `$description` con le due regole del kit e la ragione del box. |
+| **5 box `navbar-brand`** | Inseriti in pubblica `default` e `scrolled`, VOL `default`, VOL `xs`, `privata`; larghezza legata al token; logo centrato dentro, **non deformato**. Verifica: box 194, render 194, centro a **582** su un container di 1164 (= metà esatta). |
+| **`Component:header/search/padding-right` = 10** | Legata alle due voci lente (`3018:13013`, `11415:49`): 6 → **10**. `$description` con la catena della cascata Bootstrap che produce i 3.98px. |
+| **Geometria dopo i due fix** | cerchio Menu a **12** dal bordo container, cerchio lente a **16**: entrambi uguali al kit. |
+| **Chiusura a scala 1** | Board `header/pubblica state=default` (1200×108) contro `home.shtml` a viewport 1200: **cerchi identici al pixel** — (30–61) e (1134–1165) in entrambe le immagini. Logo: inchiostro 507–690 in Figma contro 505–694 nel kit → il box è giusto, i 6px residui sono **dentro l'artwork**. |
+| **Bug trovato e corretto** | `component/header/slim/show-label-help` valeva **`md: false`**: la label «Assistenza» spariva a md, dove il kit la mostra (`sr-xs-only sr-sm-only`). Ora false·false·**true**·true. `show-label-close` era già corretta. |
+| **`header/landing` creato** | COMPONENT `11455:298`, 1200×64, modo **lg esplicito** (fuori da un set il modo va rimesso a mano, o rende al default della collection, che qui è `xs`), descrizione col riscontro kit. Riusa gli atomi esistenti. Chiusura a scala 1 contro `landing.shtml` a 1200: **cerchi identici** (30–61, 1134–1165), label «Menu» a x30–110 contro 30–112, stessa y. |
+| **Tavola** | `header/landing` in fila con `header/privata`; sezione Headers riportata a 3239×728 con tutti i figli dentro i bordi (margine ≥ 40). |
+
+### Non fatto, e perché
+
+- **La barra carrello non è stata costruita.** I suoi tre token sono creati e
+  documentati (`Component:cart/radius-bottom` = 10, `cart/panel-padding-x` = 14,
+  `cart/title/line-height` = 20), ma i **due stili di testo** che servono
+  (`component/cart/title` 16/20/400 e `component/cart/title-strong` 16/20/700 —
+  nessuno stile esistente ha quella combinazione) sono stati **rifiutati due
+  volte dal classificatore dei permessi**, e senza di essi il componente
+  scavalcherebbe il portatore tipografico. Tutte le misure per costruirla sono
+  in §4: manca solo l'esecuzione. I tre token restano, come i gemelli pop
+  orfani: codificano una misura del kit e il consumatore arriva dopo.
+- **L'ambito app non ha un componente proprio, di proposito.** L'unica
+  differenza visiva da `header/VOL-dispositive-preventivi` è il breakpoint in cui
+  compare «Chiudi» (md invece di sm). Alle larghezze a cui le board rendono
+  (lg) i due sono **identici al pixel**: un secondo set sarebbe un asse inerte —
+  lo stesso difetto già corretto su `button-group/default` e la stessa
+  duplicazione appena sciolta con `button/href`. La divergenza è scritta nella
+  `$description` di `component/header/slim/show-label-close`. Se il team la vuole
+  selezionabile, la forma giusta è un asse `ambito` sul set (costo S, in backlog).
+- **`header/VOL state=default` rende 1192 contro un box di 1200.** Anomalia
+  **preesistente**: il `row` ha `absoluteBoundingBox` 1200 e
+  `absoluteRenderBounds` 1192, con `relativeTransform` identità. Non deriva dagli
+  interventi di oggi — il container è `minWidth = maxWidth = 1164`, quindi la
+  sostituzione del figlio logo non può toccarne la larghezza, e l'intervento
+  identico su `header/pubblica` rende 1200 pieni. La riconciliazione documentata
+  (FIXED → resize → FILL) **non converge**; per la regola della skill il rimedio
+  è riclonare, sproporzionato per 8px. In backlog con le prove.
+
+## 7. Trovate da segnalare al kit
+
+- `includes-da/header/navbar-content-iniziative.html` — duplicato byte-identico
+  di `navbar-content-landing.html`, **non incluso da nessuna pagina**. Da
+  rimuovere (stessa categoria di `pills-light-accordion-more copia.html`).
+- `#content-cart` è nel markup di `vol-01.shtml` ma con `class="content hide"` e
+  **nessun JS del kit la toglie**: la barra carrello non è raggiungibile nel kit
+  navigando. È l'unica incarnazione di `.cartbar-cart`/`.cart-prices`.
+- `ul.cart-prices` è `display:flex` senza `flex-direction:column`: le voci
+  prezzo si dispongono in riga e i testi si toccano. Probabile refuso del kit.
+- Anomalia di cascata su `.navbar-object`: `display:flex` dichiarato ma
+  `display:block` effettivo sugli `<a>` (Bootstrap `.nav > li > a` vince). È ciò
+  che produce l'asimmetria 12/16 di §5.2.

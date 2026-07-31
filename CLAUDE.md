@@ -60,21 +60,35 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
 - `header/pubblica` set 2889:15493 (default 2901:4330, scrolled 3080:59109,
   scrolled-cta 11423:80114) · `header/privata` 2901:4205 ·
-  `header/VOL` set 6127:14048 + xs 2920:16085 — tutti con modo esplicito
-  **lg** e width a misura (1200); sezione Headers 11252:90884 (pagina
+  `header/VOL` set 6127:14048 + xs 2920:16085 · **`header/landing` 11455:298**
+  (ambiti landing+iniziative, creato 31/07) — tutti con modo esplicito
+  **lg** e width a misura (1200); sezione Headers 11252:90884, 3239×728 (pagina
   Navigation). Atomi: .atom/top-menu-item 2904:6468, .atom/top-menu-action
   3018:15119, .atom/main-menu-item 3018:12446, .atom/user 3018:16861,
-  bb notifications-alert 11405:252. Token nuovi: `color/yellow/80` #DAC900
-  (11423:38); menu-icon-bg → transparent xs / yellow/95 sm+.
+  bb notifications-alert 11405:252. Token: `color/yellow/80` #DAC900
+  (11423:38); `component/header/menu-icon/bg` (11025:40, **unica** dopo la
+  cancellazione del gemello) → transparent xs / yellow/95 sm+;
+  `component/header/logo/width` 11441:38 (150 xs / 194 sm+);
+  `Component:header/search/padding-right` 11445:298 = 10.
+- Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto
+  o clonato fuori da un set perde il modo e rende al **default della
+  collection, che è `xs`** — rimetterlo sempre a mano.
 - Sandbox (pagina «sandbox», 6650:2723): sonde header e pop — materiale di
   lavoro, non user-facing.
 
-## Aperture note (v. PIANO.md / ELIMINAZIONI.md)
+## Aperture note (v. PIANO.md / HEADER-AMBITI.md / ELIMINAZIONI.md)
 
-4 ambiti header da modellare (carrello, landing, iniziative,
-app/registrazione); pixel-diff residui (logo 185 vs 194, lente −12 vs −16,
-CTA 164 vs 155); ghost da consolidare; bottoni on-*; rename Code Connect;
-rifacimento Backup; coppia duplicata menu-icon-bg da unificare; conversione
+**Chiusi il 31/07** (dettaglio e prove in `HEADER-AMBITI.md`): i 3 pixel-diff
+(logo → box 194/150 legato a token, lente → 16 col padding 10, CTA → il difetto
+è della famiglia bottoni, non dell'header); il doppione `menu-icon-bg`;
+gli ambiti **landing e iniziative** (un solo componente: gli include sono
+byte-identici e `iniziative` non è incluso da nessuna pagina); l'ambito
+**app/registrazione** (è la famiglia VOL: differisce in 3 righe, una sola
+visiva).
+
+**Restano**: barra **carrello** (misure pronte in `HEADER-AMBITI.md` §4, token
+creati, mancano 2 stili di testo); render 1192 di `header/VOL`; ghost da
+consolidare; bottoni on-*; rename Code Connect; rifacimento Backup; conversione
 Pagine → frame interrotta a metà (5/29 set, congelata in PIANO.md cap. 5).
 
 ## PR e routine
