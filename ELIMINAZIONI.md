@@ -202,3 +202,31 @@ bg × breakpoint, has-button).
    cancellare.
 7. **Naming**: `.atoms/carousel-b` → è la dot-bar slick; `head-pill` = testata
    `.main-pills`; da rinominare in coordinamento coi template Code Connect.
+
+## Quinto atto (31/07): header identici al kit, provati col renderer
+
+Ground truth nuova: **renderer Chromium locale** (inliner SSI + http.server +
+headless screenshot) su home.shtml, myposte/index.shtml, login.shtml a
+375/768/992/1280 — le foto sono in scratchpad e i numeri misurati al pixel
+(fedbar 44 #F2F8FF; navbar #EEDC00 alta 52 a xs e 64 da sm — il modello a
+modi aveva ragione e la lettura a occhio torto).
+
+`header/pubblica` era già governato dal modo Breakpoint di Responsive
+(show-collapsed/extended-nav, container-height 52/64, logo-height 20/25…).
+Correzioni per renderlo identico alle foto:
+- `show-label-help` md true→false (Assistenza è icon-only anche a 992,
+  label solo lg);
+- cerchio Menu **bianco** da sm (le due variabili menu-icon-bg dicevano
+  #FFF47E, che è solo della lente) e fill finalmente LEGATO alla variabile
+  (prima era statico: a xs il cerchio non spariva);
+- nuove `component/header/top/show-actions` (destra fedbar nascosta a xs) e
+  `component/header/main/show-search` (lente assente a xs), legate;
+- allineamento xs: SPACE_BETWEEN con un solo figlio visibile centra (fatto
+  Figma) → container MIN + layoutGrow su collapsed/extended.
+**Verifica: sonde istanziate ai 4 modi (414/768/1024/1334) fotografate e
+confrontate con le foto kit — identiche.**
+
+Scoperta dal renderer: la testata dell'area privata del kit (myposte) è una
+**barra gialla singola** (← Vai a Poste.it · logo · Assistenza · campanella
+con badge · avatar+nome) — non fedbar+navbar: `header/privata` va rifatta
+così (riusando .atom/user, .atom/top-menu-action, badge). In corso.
