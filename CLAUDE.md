@@ -76,6 +76,8 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   `component/header/logo/width` 11441:38 (150 xs / 194 sm+);
   `Component:header/search/padding-right` 11445:298 = 10;
   `component/header/main/show-left-group` 11508:1144 (false xs / true sm+);
+  `component/header/cta/label` 11512:1146 (STRING per-modo legata alla property
+  con `createVariableAlias` — stessa forma di `component/button/group/responsive-size`);
   `header/cart-bar` set **11465:333** coi 4 token `Component:cart/*` e i 2 stili
   `component/cart/title{,-strong}` (16/20, 400 e 700).
 - Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto

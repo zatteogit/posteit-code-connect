@@ -436,6 +436,42 @@ Verifica finale sulle 4 colonne: container 375/744/964/1164, logo a
 113/287/399/503, lente e azioni fedbar presenti a ogni breakpoint — tutti i
 valori uguali al kit misurato.
 
+### Seconda tranche: il driver STRING, i ghost, la descrizione
+
+**L'etichetta della CTA cambia per breakpoint.** Nel kit sono **due bottoni**:
+«Invia il tuo Pacco» con `hidden-xs` e «Invia ora» con `visible-xs btn-xs-expand`
+(`header-content-extra.html`) — a xs il primo è `display:none`. In Figma li
+unifica un **driver per modo**: una variabile STRING
+`Responsive:component/header/cta/label` (xs «Invia ora», sm+ «Invia il tuo
+Pacco», scope vuoti) legata alla component property con
+`setProperties({ "Label Text#120:0": figma.variables.createVariableAlias(v) })`.
+
+È la stessa forma che il file usava già per pilotare un **asse variante**:
+`component/button/group/responsive-size` (`xs·xs·default·default`) guida la
+property `Size` di `button-group/default`. Vale per le property VARIANT e,
+come qui, anche per le TEXT — la property resta nel pannello, ma il valore lo
+detta il breakpoint.
+
+Verifica sulle 4 colonne: «Invia ora» a xs (bottone 100), «Invia il tuo Pacco»
+da sm (**156**, contro i 155.53 del kit), e il bottone resta dentro la barra a
+ogni larghezza.
+
+**Sei main ri-ancorati.** `header/landing`, `header/privata`,
+`header/VOL-dispositive-preventivi` (+ xs), `.atom/main-menu-item`,
+`.atom/top-menu-action` erano tutti `parent: null` — vivi solo perché delle
+istanze li referenziano, e in quello stato append e slot non sono affidabili
+(SKILL §6b). Riportati sulla tela in coda alla sezione Headers, ognuno con una
+`description` che dice da cosa è superato e che va ritirato **dopo** la
+migrazione delle istanze. Non cancellati: `.atom/main-menu-item` da solo ha 64
+binding censiti su quattro pagine.
+
+**Descrizione del set riscritta**: quella vecchia descriveva ancora il modello a
+famiglie separate e dichiarava «ambiti ancora da modellare: carrello, landing,
+iniziative, app/registrazione». Ora dichiara gli assi, il fatto che
+`show-top-bar=false` copre landing, che iniziative non esiste come cosa
+distinta, che il set **non ha modo esplicito** e vanno usate le colonne di
+anteprima, e le tre divergenze note dal kit.
+
 ### Resta aperto sul set
 
 - **Logo a 12 invece di 18 negli ambiti my e vol a xs** (6px). Nel kit la catena
@@ -443,25 +479,16 @@ valori uguali al kit misurato.
   → 18. Figma non ha né il wrap negativo né il margine del brand, e i due
   quasi si annullano: restano 6px. Servirebbe uno spaziatore per-variante — non
   vale un meccanismo, ma va saputo.
-- **Barra CTA a xs**: il kit nasconde il bottone desktop (`hidden-xs`) e mostra
-  `visible-xs btn-xs-expand` con etichetta **«Invia ora»**, espanso (359.5 a
-  767). Figma tiene «Invia il tuo Pacco» a larghezza contenuto. Servirebbe una
-  variante o un binding STRING sull'etichetta — quest'ultimo però toglierebbe la
-  property TEXT a chi disegna.
+- **Barra CTA a xs — resta la larghezza.** L'etichetta è risolta col driver
+  STRING (sopra); l'**espansione** no: il kit a xs dà al bottone
+  `btn-xs-expand` (359.5 a 767) e `layoutSizingHorizontal` non è legabile a una
+  variabile. Servirebbe una variante o un'istanza diversa per xs.
 - **Landing e public divergono a xs sull'icona Menu**: `navbar-content-default.html`
   porta la classe extra `navbar-object-mainmenu`, che a xs (`core.css:12721`) fa
   `width:auto; padding:.25rem 0` → icona **24**. Landing non ce l'ha → **32**.
   Oggi `show-top-bar=false` dà 24 in entrambi i casi.
-- **Sei main sono diventati ghost** (`parent: null`): `header/landing`,
-  `header/privata`, `header/VOL-dispositive-preventivi` (+ xs e la sua
-  variante), `.atom/main-menu-item`, `.atom/top-menu-action`. E
-  `.building-blocks/header/notifications-alert` **non esiste più**.
-  `.atom/main-menu-item` ha istanze vive (64 binding censiti su 4 pagine): un
-  ghost main è la condizione che rende inaffidabili append e slot (SKILL §6b).
-- **La descrizione del set è obsoleta**: dice ancora «Testata dell'ambito
-  pubblico… un componente per ambito… ambiti ancora da modellare: carrello,
-  landing, iniziative, app/registrazione». Ora è multi-ambito e quegli ambiti
-  sono coperti.
+- **`.building-blocks/header/notifications-alert` non esiste più** (cancellato
+  nel rifacimento). Gli altri sei ghost sono stati ri-ancorati, v. sopra.
 - Minori: `component/header/main/logo-height` xs = 20 contro 19.33 misurati;
   `tech/container/min-width` xs = 336 dove il kit non ha minimo sotto 768;
   monogramma del bollino «A», nel kit «P».
