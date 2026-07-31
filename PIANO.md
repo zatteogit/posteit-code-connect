@@ -629,12 +629,21 @@ campagna · Pill showcase`), `carousel-servizi`→`Carousel servizi`, fila unica
 alfabetica di 10 sezioni a y=0 gutter 200.
 
 **Registrato per il prossimo giro (lavori nominati, non improvvisabili):**
-- **383 riferimenti a 53 variabili locali cancellate** (deleted-still-bound)
-  sui nodi di Section: `banner/campaign/*`, `pattern/form/input/*`,
-  `button/default/*`, `tech/container/inner-*`, `breadcrumb/gap`… Il
-  recupero è il progetto-fotocopia di `header/pubblica` (capitolo 3) ma
-  ×50: serve un giro dedicato con censimento per variabile → recupero nella
-  grammatica → ripuntamento → verifica.
+- ~~383 riferimenti a 53 variabili locali cancellate~~ ✅ **RECUPERO
+  COMPLETATO il 31/07**: al censimento fresco erano 21 variabili × 289
+  riferimenti (parte già guarita nei cicli). Ricreati 6 token nella
+  grammatica (Responsive `tech/container/inner-min/max-width` coi valori
+  originali per-modo 312·720·940·1140 / 719·720·940·1140,
+  `banner/campaign/elevation-blur/-spread` con la struttura alias originale
+  xs=0 sm+=8, Semantic `size/icon/default`=24, Component
+  `button/default/height-md`=50 con nota Parcheggio 10); 265 rebind
+  spacing/stroke/colori/booleani (guard sui valori risolti: la scala vera è
+  gap/xs=4, gap/lg=16, padding/xxs=2), 8 ombre banner ripuntate
+  (`setBoundVariableForEffect`), ombra colore → `elevation/raised` (che è
+  esattamente la 2/2/8/8 @5% del kit). Coda: 12 height dentro il **ghost
+  CTA** — binding morto nel main, curato nel set (12 varianti). **Verifica
+  finale: 0 deleted-bound su Section.** Follow-up registrato: stesso
+  censimento sulle altre 10 pagine.
 - **149 istanze su 15 ghost root**: la mappa completa del Parcheggio n. 6
   con conteggi (`single-button/on-light` 72, `CTA` 16, `.atom/list/box-multi-item` 15,
   `back-sm-xs` 13, `Link-switch` 8, `list/bullet-link` 6+2, `input-field/default` 4,
