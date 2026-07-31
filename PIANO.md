@@ -18,6 +18,12 @@ tutto il resto — tokenizzazione, struttura, organizzazione — si **media** fr
 parallelismo Figma/codice e l'uso pratico di Figma. E siamo in **refactoring
 dichiarato**: si cancella ciò che va cancellato, pubblicato o no.
 
+**Gerarchia di priorità, dettata dal team il 30/07 (discussione bottoni href):**
+1. **l'aspetto grafico** (resa identica al kit);
+2. **la praticità d'uso della library** per chi disegna;
+3. il parallelismo col codice (Code Connect, markup) è **al servizio dei primi
+   due, non comanda**: non deve mai costare complicazione d'uso in Figma.
+
 ## Il ciclo, uguale per ogni categoria
 
 Prerequisito di tutto: **fondamenta perfette** (Ciclo 0). Poi, per ogni categoria:
@@ -165,6 +171,31 @@ categoria.
 
 ## Ciclo 0 — Fondamenta ⬅ aperto
 
+### Fatto il 30/07 sera — la decisione d'architettura, presa ed eseguita
+
+**Forma A** (quella proposta dal team): i componenti consumano `Semantic`
+direttamente; `Component` sciolta e ridotta a `modal/title/{font-size,line-height}`,
+letterali di proposito (26/37 dal kit, `core.css:9778` + Bootstrap). Ripuntati 2
+text style e 425 legami-sorgente/override (Data display 159, Feedback 56,
+Containment 203, Foundations 7); Input, Section, Backup e Overlays sono andati a
+zero da soli; 26 variabili cancellate a riferimenti zero su tutti e tre i
+portatori; zero dangling su 12.677 binding ricontrollati. Resoconto completo con
+la tabella dei numeri in `HANDOFF.md` §0.
+
+Nota di metodo, buona da riusare: su Containment i 144 legami stavano su **radici
+di istanza** già override-materializzate, e la riscrittura è andata a segno in
+**una passata** — le cinque passate storiche di Backup servono solo quando gli override
+non sono ancora materializzati.
+
+**Completato in tarda serata anche il secondo pezzo della forma A:** 11 ruoli
+`typography/*` creati in `Semantic` come alias ai gemelli di `Responsive` (con
+`$description` che dichiara la variazione), 23 legami di 14 text style ripuntati,
+zero residui. `Semantic` sale a 195. E la questione `on-brand` è chiusa: la
+collection ha **due** modi come il kit (`.mode-light` 180 · `.mode-dark` 308
+occorrenze); le board di Foundations dichiaravano «3 modi» e sono state corrette
+(tre TEXT su «Theme — i due modi» e «Le collection»). Se `on-brand` debba nascere
+— come tema o come variante di componente — è nel Parcheggio (n. 9).
+
 ### Fatto il 30/07
 
 **Scopatura.** 508 variabili scopate: 119 fuori Personas con regola per suffisso
@@ -197,19 +228,22 @@ era il valore *risolto* dal mio stesso resolver.
 
 ### Stato delle collection
 
-Stato al termine del riordino — **957 variabili**, zero alias pendenti, zero
-deleted-still-bound:
+Misurato il 30/07 sera, dopo lo scioglimento di `Component` e gli 11 ruoli
+tipografici — **931 variabili**,
+zero alias pendenti, zero deleted-still-bound, zero dangling sulle pagine
+ricontrollate:
 
 | Collection | Var | Modi | Ruolo |
 |---|---|---|---|
 | `.Primitives` | 132 | 1 | primitive, privata |
-| `Semantic` | 145 | 1 | semantica senza assi |
-| `Responsive` | 231 | xs/sm/md/lg | asse responsive |
+| `Semantic` | 195 | 1 | semantica senza assi (55 tipografici inclusi: 44 costanti + 11 ruoli-puntatore verso `Responsive`) |
+| `Responsive` | 153 | xs/sm/md/lg | asse responsive |
 | `.Personas` | 399 | Anna/Salvatore | contenuto di prototipazione, privata |
 | `.Content` | 1 | 1 | contenuto di prodotto (`copyright-year`, 129 binding nel Footer) |
 | `Typography Variant` | 24 | default/pop | asse tipografico «pop» |
-| `Theme` | 8 | light/dark/on-brand | asse tema |
+| `Theme` | 8 | light/dark | asse tema — il terzo modo `on-brand` citato più sotto **non esiste nel file** (misurato 30/07 sera); in backlog |
 | `.Documentation` | 17 | 1 | documentazione, privata: `tier/`, `section/`, `meta/` |
+| `Component` | 2 | 1 | solo `modal/title/*`: la decisione di componente che il semantico non può nominare |
 
 ### Lo split component/semantic: perché non è fatto, e da dove partire
 
@@ -426,6 +460,275 @@ kit. Il perimetro:
 Primo passo: censimento file-level delle collection e degli style, e il confronto
 coi token che il kit dichiara davvero in `core.css`.
 
+## Ciclo Navigation ✅ prima passata (30/07, notte fonda)
+
+**Censimenti**: page piccola (9 set + 3 componenti: tab, pagination,
+breadcrumbs, vertical nav) contro il contratto kit di header, breadcrumb,
+tab (`.default-nav-tabs`/`.vertical-nav-tabs`), pagination, drilldown,
+offcanvas e skip link. Su questa page **zero deleted-still-bound** su 1.597
+binding e nessuna scavalcata tipografica. Il `list/content` è la
+`.vertical-nav-tabs` del kit: al posto giusto.
+
+**Fix (kit-decisi, verificati a schermo):**
+- **Pagination fuori contratto** (`core.css:11461-11528`): default
+  `#1a1c1e`→`color/neutral/30` (#46474a), hover `#dae2ff`→pieno
+  `background/hover` con testo inverted, corrente → pieno
+  `background/enabled` con testo inverted (il pattern delle chip).
+- **Breadcrumb**: separatore «/» de-sottolineato (nel kit è un `::before`,
+  mai sottolineato); freccia «→» dal nero puro a **`Theme:text`**, lo stesso
+  token dei fratelli — che copre anche il breadcrumb dark del kit (`:8927-8931`).
+- **Vertical nav**: il testo hover restava `#1a1c1e`, il kit non lo cambia
+  (`:10635-10637`) → `label/enabled`.
+- **Tavola**: 4 sezioni (`Breadcrumbs · Content lists · Pagination · Tabs`),
+  fila alfabetica a `y=0`, gutter 200; **11 descrizioni** con classe kit e riga.
+
+**Ghost header ri-ancorati (stessa notte):** trovati dalle istanze su Pagine
+di esempio e Backup e riportati sulla tela con `page.appendChild` nella
+sezione **`Headers`** di Navigation: `main-header-DTO` (set, 42 istanze
+dirette), `header/privata/xs` (17), `header/VOL-dispositive-preventivi/xs`
+(12), più i 2 accordion-header. Verifica: 5/5 catene padre fino a
+`PAGE:Navigation`, istanze intatte. La voce di backlog «ghost famiglia
+header» è **chiusa**. Emersa un'anomalia di naming: `atoms/accordion-header/…`
+col prefisso `atoms/` (plurale, senza punto) contro la convenzione `.atom/` —
+in backlog naming.
+
+**Resta / backlog:**
+- Stato `.pagination-disabled` delle frecce non modellato (`:11489-11498`) — S.
+- Varianti `trim` del breadcrumb (ellissi, `:8934-8976`) non modellate — S/bassa.
+- Drilldown e offcanvas: componenti Figma da individuare/verificare (il kit
+  ha contratti ricchi; su questa page non ci sono) — M.
+- L'asse `breakpoint` come **variante** su `tab/tab` e `tab/alfabeto` invece
+  che come modi: valutare la migrazione al meccanismo dei modi — M, insieme
+  alla rinomina property coordinata coi template.
+
+## Ciclo Display — Containment ⬅ aperto (30/07, notte fonda)
+
+**Censimenti**: tavola Containment (33 set + 8 componenti, 4 sezioni già a
+norma — era la page di riferimento del riordino) contro i contratti kit di
+card (98 blocchi-regola responsive misurati, non 112: numeri veri in
+`core.css:13150-14361` + print `:4772`), tile (`.panel-tile`: niente ombra né
+raggio, bordo `#E2E2E6`), accordion (**né hover né focus né disabled né
+responsive**: le «6 regole» storiche erano dei `.panel-group-pills`), tag
+(**raggio 16px confermato**, `core.css:10423` — il dubbio su `radius/large`
+si chiude: esiste ed è davvero solo-tag) e divider.
+
+**Verificato conforme senza toccare nulla:** cromatura card
+(`semantic/elevation/responsive/border-color` = `#e2e2e6` a xs / `#f3f3f3`
+a sm+, ombra nella composizione «responsive» piatta a xs — il contratto kit
+riga per riga); tile; accordion (`#c6c6c9`); 283 TEXT sorgente tutti con style.
+
+**Fix eseguiti e verificati:**
+- **Il divider legava `neutral/95` (`#f3f3f3`, il grigio-bordo)** dove il kit
+  dice `#f0f0f3` → rilegato a `color/neutral/93`. È la **prima vittima
+  misurata** del nodo «numerazione neutral divergente» (backlog alta): il
+  fix vale per il valore; la rinomina della rampa resta la decisione grossa.
+- **47 binding alla collection esterna `colors` (`🎨 Illu_Cross/Bianco`)** sui
+  badge illustrazione dentro `Card/simple/icon` → rilegati a
+  `Semantic:color/display/surface/default`, lo stesso token del fondo card.
+  **Zero binding esterni residui** sulla page.
+
+**Seconda tranche — i token card e i doppioni:**
+
+- **Verifica per-modo dei 24 `component/card/*`**: i variabili conformi sulle
+  ancore forti (`default/panel-padding` 16·24·24·24 = kit; misure
+  stretch/wizard da container), i costanti giusti (surface, radius 8,
+  border-width 1, dark/light-surface = trendy, media-height 160, text).
+  **Due token morti**: `card/border-color` (costante `#e2e2e6` — superato dal
+  `semantic/elevation/responsive/border-color` che varia giusto; zero
+  consumatori su Containment) e `card/padding` (gemello inerte di
+  `default/panel-padding`, che ha 277 legami + 4 alias). **Candidati al
+  ritiro** in backlog, col censimento file-wide obbligatorio prima (regola
+  `Utility`). Da riscontrare col kit: `call/number/font-size` 24 a lg e
+  `recommended-surface #f2f8ff` non trovano riga nel contratto censito.
+- **I doppioni fantasma instradati e cancellati**: le 34 istanze del
+  `button-group/default` ghost (9091:66824) e le 20 del `link` ghost
+  (9105:15130) scambiate sui set veri di Action (parità di property
+  verificata prima; l'asse `Size` del ghost link non aveva istanze);
+  entrambi i ghost **cancellati a riferimenti zero**; card campione a
+  schermo corretta coi bottoni standard.
+
+**Resta del ciclo:** il giudizio sull'asse `disabled` dell'accordion (il kit
+non lo ha — mediazione); `card-content-p` vs `body/medium/regular` (fusione:
+resta parcheggiata, il kit rende identico e non decide); gli orfani restanti — chiusi
+nella stessa notte salvo uno: `.atom/card-picture/image` instradato sul gemello
+`.building-blocks/media/picture/image` (6/6 per formato, ghost cancellato a
+zero) e `list/level/4/3` ri-ancorato nella lane `Tier — Atoms`; resta **solo**
+`single-button/on-light` = Parcheggio n. 2; descrizioni delle famiglie
+principali fatte (11), restanti minori; il tema «breakpoint come variante»
+(14 set su 19) come decisione architetturale da pesare.
+
+**Data display (seconda metà, 30/07 notte fonda):** page già in ordine (2
+sezioni `Lists · Tables & figures` a y=0); liste e tabelle avevano già due
+capitoli di lavoro alle spalle. Eseguita la voce assegnata al ciclo:
+`Component:table/overflow-indicator` creato (#e47701 — si è rivelato
+l'arancio del focus: è l'affordance dell'indicatore di scorrimento, colore
+da tela), 4 stroke rilegati, la semantica battezzata male cancellata a zero.
+E le **tre card-surface rinominate per ruolo**
+(`color/display/surface/{dark,media,recommended}`): la voce «5 semantiche
+battezzate su componente» scende a 1 (`list/check-surface`, giro liste). Trovate kit registrate: 5 classi card nel
+markup senza CSS proprio, `.panel-cards-service` in `myp.css`, hook JS orfano
+`.panel-cards-opacity`, refuso `cente` a `:13823`.
+
+## Ciclo Feedback ✅ (30/07, notte fonda)
+
+**La page più sana del file**: 3 sezioni già a norma (`Messages · Progress ·
+.tag`), zero ghost, zero dangling, zero testi senza style su 971 nodi.
+
+**Verificato conforme**: il **tag al 100%** (7 toni, fondi, testo `#1a1c1e`,
+raggio, altezza = `core.css:10421-10482`); la **progress** (track `#eef0ff`,
+barra `#eedc00`, resa a pillola = variante rounded; il kit non ha né toni né
+responsive); i toni warning/danger/success dei **box messaggio**.
+
+**Fix del tono info** (unica divergenza trovata): i fondi legavano
+`color/interaction/default/surface/accent` (`#eef0ff`) — ruolo interaction su
+superficie di feedback, valore non-kit. Corretto il **valore** di
+`color/feedback/surface/info-light` a `#f2f8ff` (kit `:11359-11367`; guardie:
+zero alias e zero consumatori preesistenti), 21 fondi box rilegati lì, e
+l'icona quadrata info su `color/feedback/surface/info` (`#dae2ff` — l'incoerenza
+**voluta** del kit, riprodotta e documentata). I 7 legami `accent` residui sono
+della progress, dove `#eef0ff` è giusto. Riverifica 2/2 + screenshot.
+
+**In backlog dal ciclo**: naming `error`/`danger` fra medium e large (il kit
+dice `box-danger`) e i refusi `blu`/`blue` negli assi della progress —
+entrambi in coordinata coi template CC; il **popover non sta su Feedback**
+(contratto kit censito: fondo `#5d5e61`, testo bianco, frame Bootstrap; il set
+Figma è da individuare — forse Overlays — o da costruire); tooltip, toast,
+spinner e badge numerico **non esistono nel kit**: assenze verificate, non
+lacune Figma. 8 descrizioni scritte.
+
+## Ciclo Overlays ✅ (30/07, notte fonda)
+
+Page in ordine (2 sezioni `Modals · Popovers`). **Il popover c'era**: set con i
+4 placement + popover-link, conforme al kit (`#5d5e61`, testo bianco, freccia
+nel colore del corpo — `core.css:9811-9836`); la voce «da individuare» si
+chiude. Modale conforme (header `#eedc00` 16/24, titolo 26/37 già dal Ciclo 0,
+dialog raggio 8 con clip). Fatti: rinomina di convenzione
+`.atoms/modal-header` → `.atom/modal-header`; 4 descrizioni. In backlog:
+due scarti da 2px sui raggi (kit/Bootstrap 6 dove Figma ha 8, popover e fondo
+modale — S/bassa).
+
+## Ciclo Section ✅ primo giro completo (30/07-31/07, notte)
+
+**I tre difetti alti del file, chiusi:**
+- **`hero-heading`**: creati `Responsive:component/abstract/hero-heading/{font-size,line-height,letter-spacing}`
+  coi valori veri del kit — 28·28·36·48 / 36·36·44·56 / 0.24···0.32 — e
+  ripuntato lo style: i 2 binding sospesi non esistono più, e il lineHeight
+  mal-riparato pure. **Correzione storica**: la base era 36/44/0.24 (l'ID
+  batte la `.h1`), con un **buco di authoring del kit a md** (manca l'override
+  nel blocco 992-1199) riprodotto fedelmente e dichiarato nei token.
+- **`content-heading` sull'asse giusto**: da variante pop a
+  `Responsive:component/content-heading/*` (24···28 / 36···42 / 0.16···0.19,
+  a lg **per tutti** — `_pop_theme.scss:18-22` non è governata da
+  `.display-pop`); style e 3 campioni Foundations ripuntati, gemelli TV
+  cancellati a zero.
+- **I default sbagliati di abstract** in TV: advantage 18→16 e 26→24,
+  subtitle 30→28 (kit confermato).
+
+**Ordine della tavola**: 3 frame sciolti avvolti (`Applicative · Banner
+campagna · Pill showcase`), `carousel-servizi`→`Carousel servizi`, fila unica
+alfabetica di 10 sezioni a y=0 gutter 200.
+
+**Registrato per il prossimo giro (lavori nominati, non improvvisabili):**
+- ~~383 riferimenti a 53 variabili locali cancellate~~ ✅ **RECUPERO
+  COMPLETATO il 31/07**: al censimento fresco erano 21 variabili × 289
+  riferimenti (parte già guarita nei cicli). Ricreati 6 token nella
+  grammatica (Responsive `tech/container/inner-min/max-width` coi valori
+  originali per-modo 312·720·940·1140 / 719·720·940·1140,
+  `banner/campaign/elevation-blur/-spread` con la struttura alias originale
+  xs=0 sm+=8, Semantic `size/icon/default`=24, Component
+  `button/default/height-md`=50 con nota Parcheggio 10); 265 rebind
+  spacing/stroke/colori/booleani (guard sui valori risolti: la scala vera è
+  gap/xs=4, gap/lg=16, padding/xxs=2), 8 ombre banner ripuntate
+  (`setBoundVariableForEffect`), ombra colore → `elevation/raised` (che è
+  esattamente la 2/2/8/8 @5% del kit). Coda: 12 height dentro il **ghost
+  CTA** — binding morto nel main, curato nel set (12 varianti). **Verifica
+  finale: 0 deleted-bound su Section.** E il follow-up è stato eseguito
+  nello stesso giro: **censimento e cura su tutte le altre pagine** —
+  Action, Data display, Overlays già a zero; curate Input (45: radius
+  message→`radius/default`, superfici d'epoca→ruoli feedback/display,
+  errore label per-range), Navigation (71: 20 testi orfani dei token
+  tipografici morti → stile `body/medium/regular`, icone/accordion/gap),
+  Containment (32: inner-min/max + nuova
+  `component/card/default/stretch-min-width` 312/471), Feedback (12),
+  Pagine di esempio (87 nodi: ombre banner, vecchia scala space/*→gap
+  semantici, `component/message/panel-padding` 16/24 ricreata,
+  `component/card/default/border-color` #E2E2E6/#F0F0F3 ricreata,
+  show-label-notify ricreata), Foundations (1). **Verifica finale: 0
+  deleted-bound su tutte le 10 pagine di libreria e composizione**
+  (Backup e sandbox esclusi per direttiva). Totale del progetto: ~35
+  variabili morte × ~560 riferimenti → 0, con 10 token ricreati nella
+  grammatica.
+- **149 istanze su 15 ghost root**: la mappa completa del Parcheggio n. 6
+  con conteggi (`single-button/on-light` 72, `CTA` 16, `.atom/list/box-multi-item` 15,
+  `back-sm-xs` 13, `Link-switch` 8, `list/bullet-link` 6+2, `input-field/default` 4,
+  `card/dashboard` 4, `list/box-multi` 3, `list-link/item` 2, +4 singleton) —
+  materiale per la decisione di consolidamento del team.
+- 4 `Price Integer` senza style in `abstract/vol` → famiglia pricing (che ha
+  i suoi difetti aperti in 2-ter); hero-subtitle contestuale (16/16/20/20 per
+  breakpoint) non modellato; `.atoms/carousel-b*` e `.atoms/social-icons` col
+  prefisso anomalo (naming).
+
+## Ciclo Copertura kit→Figma ⬅ aperto (30/07, notte — cambio di approccio)
+
+Direzione nuova, decisa dall'utente: si parte **dal kit** e si confronta col
+Figma — se c'è, si rende uguale al kit; se non c'è, si crea nella sezione
+giusta innestandolo nel sistema (token Semantic, stili, descrizione, Code
+Connect). Niente import di screenshot dal plugin Chrome (valori letterali,
+fuori grammatica): la ground truth visiva è il rendering locale del kit con
+Chromium alle soglie 767/768, 991/992, 1199/1200.
+
+**Fatto**: inventario completo degli include (~150 file) + ispezione
+markup/CSS/JS dei ~20 mai censiti (agent sonnet) → matrice di copertura in
+**`COPERTURA.md`**: verdetti conforme/allineato/da-costruire/da-estendere per
+ogni famiglia, ordine di costruzione per dipendenza (liste stilate → media
+object → media-wizard → embed video → social bar → object-related → box
+summary → campaign alfa → btn-cta → drilldown/offcanvas → page-shell), più
+estensioni 📐 sui set esistenti.
+
+**Scoperte della ricognizione**: `pills-light-accordion-more copia.html` è un
+duplicato byte-identico (da rimuovere dal kit); `sustainability.html` è
+interamente commentato (non attivo); `cards-payment-00` è un SVG statico non
+stilato da alcun CSS; l'autocomplete è libreria GOV.UK con CSS inline (⏸️
+team); `funnel-stepper` ha lo stepper in `myp.css` (app), non in core (⏸️ team).
+
+**Costruzione completata (30/07, stessa notte)** — tutti gli 11 punti
+dell'ordine chiusi: liste allineate + arrow-large; Media/Default; Embed/Video;
+Social bar (+ atomo mail); Object related; Box summary (+ token
+display/surface/grey); campaign-alfa e btn-cta **già coperti** (banner-campagna,
+has-label=false); drilldown + offcanvas costruiti da SPEC-NAVIGATION.md;
+page-shell **già coperto** (board Grid & layout). Estensioni: pagination
+disabled, hero-subtitle contestuale, tab verticali. In parcheggio per assenza
+di markup: switch-round, ratio-3-7/16-9, breadcrumb-trim, autocomplete GOV.UK,
+funnel-stepper. Lista renderer: select-cyan, composita drilldown 3-layer,
+contenuti offcanvas, hero carousel-double.
+
+**Backlog tipografia arricchito**: heading/medium ha letter-spacing 0 ma il
+kit h2 usa +0.16; nuovo `body/medium/semibold` (16/24/600 — il vero peso kit
+di fw-semibold/h4.fs-medium/tab verticali) con `component/object-related/heading`
+identico da consolidare; nuovi `component/drilldown/heading` (22/30) e
+`component/object-related/heading`, `component/abstract/hero-subtitle`
+(responsive 16·16·20·20 / 24·24·28·28).
+
+## Censimento inverso Figma→kit ✅ primo giro (30/07, sera)
+
+Direttiva utente: la copertura vale nei due sensi — ciò che è sul Figma senza
+ancora nel kit **si elimina**. Esito completo in **`ELIMINAZIONI.md`**:
+- inventario di ~130 root su 8 pagine; ~32 sospetti verificati da agente su
+  tutte le fonti (core, app, vendor, markup, pagine, JS);
+- **7 set eliminati** (tab/mobile, tab/alfabeto, card/codice-sicurezza,
+  nav-posteID, header/PosteID, abstract/profilo-PosteId,
+  abstract/logo-PosteID-Prelogin) + 2 varianti Media duplicate del giorno;
+- **3 salvati dal secondo controllo** (main-header-DTO = fedbar sotto
+  nome-progetto; head-my-poste = banner consulente verbatim in
+  myposte/index.shtml; carousel-b = dot-bar slick) → regola dell'ancora
+  estesa nella skill: cercare anche stringhe di contenuto e equivalenti
+  semantici;
+- **registro consolidamenti** a 7 voci (tre sistemi di liste, famiglia
+  header, circle-progress doppio, level-range doppio, .legacy accordion,
+  bottoni on-* → Parcheggio 10, naming carousel-b/head-pill);
+- correzioni: stepper e media-wizard sono CORE (non app); file-upload si
+  chiama dragging-upload/input-upload.
+
 ## I tre assi, e cosa porta ciascuno (deciso il 30/07)
 
 Il file confondeva tre informazioni diverse in un solo posto. Vanno tenute separate,
@@ -500,6 +803,196 @@ chiama «the template's own layout is a token layer» qui esiste. Manca la **doc
 Foundations ha solo Color palette e Typography. Mancano **Spacing, Elevation, Radius,
 Grid & layout**. In backlog, ed è parte del Ciclo 0.
 
+## Ciclo Action ⬅ aperto (iniziato il 30/07 sera)
+
+**Fatto, verificato per numero e per schermo:**
+
+- **Censimento doppio** (agenti read-only): tavola Action (15 set + 2 componenti,
+  4 sezioni) contro il contratto `.btn-*` del kit (`core.css:9931-10440`: stati
+  completi con disabled a 10341-10372, hover `#4270e4`, active `#00297a`, focus
+  solo outline `#E47701`; niente `.display-pop`; responsive quasi tutto
+  ripetizioni di valori — classi opt-in `.btn-*-responsive`, non media-driven).
+- **`button/href`: asse `state` completato con `disabled`** (kit 10341-10372):
+  +22 varianti (11 On Light + 11 On Dark), 102 → 124, clonate dalle `enabled`
+  con `componentPropertyReferences` riagganciati a mano (trappola 1) e ripittura
+  sulla convenzione di famiglia (`Semantic:color/interaction/default/*/disabled`;
+  fondo secondary: `Theme:surface` in light, `Theme:interaction/background` in
+  dark — il kit usa `!important`, quindi il bianco vince anche in dark).
+- **Fondo `#fff` del secondary enabled** (kit r. 10050): fill `Theme:surface`
+  aggiunto dove mancava — 4 varianti href On Light, 1 `button/default/on-light`,
+  1 `button/icon/on-light` (2 l'avevano già: il difetto era a macchia, ora
+  uniforme).
+- **Singleton `button href/secondary/button/xs/disabled/false/before` assorbito e
+  cancellato**: 77/77 istanze vere scambiate sulla variante nuova del set
+  (riflessi a zero da soli), comprese 73 dentro ghost main. Legava una variabile
+  **deleted-still-bound** della `Theme` locale (`component/action/button/icon/disabled`),
+  che con lo scambio perde l'ultimo consumatore noto.
+- **Ordine della tavola** (livello sezioni): rinomina `Button groups · Buttons ·
+  Href buttons · Links`, fila unica a `y=0`, gutter 200, ordine alfabetico.
+
+**Passo 1 sulle altre famiglie (30/07, tarda sera):**
+
+- **`link/default` conforme al kit**: enabled `#0047bb` (`label/icon enabled`),
+  hover `label/hover` + `UNDERLINE` — combacia con `a{color:#0047bb}` e
+  `.btn-link:hover` (underline + `#4270e4`, `core.css:10332-10335`).
+- **Chip / button-group: due verdetti sbagliati prima di quello giusto** (prima
+  `.btn-filter`, poi `.square-control` — entrambi corretti dal team). La
+  controparte vera è **`.switch`/`.lever`** — «Radio switch» (esclusiva) e
+  «Checkbox switch» (additiva), `label.switch > input + span.lever` in
+  `.container-switch` (`pills-light-genericform-otherelements.html:334` e
+  `:447`, pagina dei form). E il confronto stato-per-stato **promuove il
+  modello Figma**, che avevo dato per inventato:
+
+  | | Figma `chip/*` | kit `.switch input + span.lever` (`core.css:5844-5911`) | |
+  |---|---|---|---|
+  | base | pillola, fondo bianco, bordo/testo blu | `#fff`, bordo `1px #0047bb`, testo `#0047bb`, raggio `1.875rem`, font 14/600 | ✔ |
+  | hover | fondo `background/hover` + inverted | **pieno**: `#4270e4`, testo `#fff` (`:5856-5862`) | ✔ era giusto |
+  | selected | fondo `background/enabled` + inverted | **pieno**: `#0047bb`, testo `#fff` (`:5864-5869`) | ✔ |
+  | icona | 24, inverte su hover/selected | `1.5rem`, `fill #0047bb` → `#fff` (`:5833-5841`, `:5877-5880`) | ✔ |
+  | check | solo su `multiple` selected (swap a `006a-success`) | **solo su checkbox** checked: icona nascosta, ✓ iniettato (`:5886-5911`) | ✔ |
+  | stati | enabled/hover | **né disabled né responsive nel kit** | ✔ l'asse corto è giusto |
+  | padding-x | 16 (`spacing/padding/md`) | **20** (`0.125rem 1.25rem`, `:5848`) | ⛔ vedi sotto |
+
+  **Fix fatto**: nel set pubblico la riga `single` usava `006a-success` (il ✓)
+  come icona di **tutte** le chip — esempio fuorviante (il kit non inietta
+  check sul radio): swappata all'icona neutra della riga multiple, 5 istanze.
+
+  **Il difetto vero è di scala, non di chip: manca il gradino 20.** Nessun
+  token semantico di spacing risolve a 20, e infatti anche il **bottone xs**
+  lega `spacing/padding/md = 16` dove il kit dice `2px 20px` (`core.css:9953`,
+  identico allo switch). Due famiglie schiacciate a 16 dallo stesso buco →
+  Parcheggio n. 11 (il nome del gradino tocca la collisione di vocabolario
+  già in backlog).
+
+  Differenze minori registrate: geometria del ✓ sul checkbox checked (testo a
+  ~48px in Figma contro 56 del kit); variante kit `switch-round`
+  (`:5871-5875`) non modellata.
+
+**Passo 3 — responsive (30/07, notte):** l'`.atom/button-href-group` era cablato
+bene ma su **due boolean cancellati** (`component/button/container/responsive-size-{xs,md}`,
+deleted-still-bound): ricreati in `Responsive` (true/true/false/false e inverso)
+con descrizione, 8 visibilità rilegate, zero morte. `button-group/default` aveva
+l'asse `responsive` **inerte** (varianti identiche) e la base a taglia xs dove il
+kit ha `.btn` = 52: base portata a `Size=default`, e in `responsive=true` la
+`Size` delle istanze è ora **pilotata dal driver STRING**
+`Responsive:component/button/group/responsive-size` (xs·xs·default·default — il
+meccanismo sanzionato, esisteva già coi valori giusti). Verificato con binding e
+screenshot.
+
+**Passo 2/4 — descrizioni e chiusura:** 15 set con `description` che cita classe
+kit e file:riga (incluse le note di Parcheggio sui casi ambigui: on-white/on-light,
+on-brand, on-dark, href).
+
+**Retrospettiva skill (passo 5):** tre fatti aggiunti a `SKILL.md` §6 —
+`swapComponent` attacca dentro i ghost main (la trappola dell'evaporazione è
+dell'`appendChild` negli slot); `clone()` in un set GRID si posiziona da solo;
+un modo può pilotare un asse variante via STRING legata alla property
+(`setProperties` + `createVariableAlias`), col gemello-trappola dei boolean di
+visibilità deleted-still-bound.
+
+**Il ciclo Action è chiuso** sui suoi passi; restano in backlog le voci emerse
+(switch-round, geometria del check, ghost myposte) e nel Parcheggio le
+decisioni 9-10.
+
+## Ciclo Input ⬅ aperto (iniziato il 30/07, notte)
+
+**Censimenti**: tavola Input (22 set + 1 componente, 340 nodi TEXT, 0 senza
+style sui sorgenti) contro il contratto form del kit (`_forms.scss` →
+`core.css:4822-5911`: campi a sottolineatura `#909194` h40, focus bordo 2px
+`#0047bb` + outline `#E47701`, stati `#ba1b1b`/`#df7400`/`#006d36`, floating
+label, note corsive senza varianti di stato, checkbox/radio a pseudo-elementi
+senza hover, select con freccia SVG e variante mobile `select-cyan`, textarea
+raggio 8 e disabled tratteggiato su 4 lati; responsive: 3 regole vere).
+
+**Fatto:**
+
+- **Il «doppione» `square-controls/sm` non era un doppione**: `2128:1661` è il
+  ratio **2:1** del kit (255×128) col nome del 4:3 → rinominato
+  `square-controls/ratio-2-1`. E la voce di backlog «square-control non
+  modellato» era **sbagliata**: i set esistono su Input coi binding giusti
+  (surface/evidence, bordo 1→2px `interaction/border/enabled`, raggio 8) e gli
+  stati corti corretti (il kit non ha hover né disabled). Ri-censire prima di
+  agire, sempre.
+- **L'unico letterale sorgente di `text-field`** (icona di stato error
+  `#ba1b1b` a mano) legato a `Semantic:color/feedback/icon/error`.
+- **Ordine della tavola**: la page non aveva sezioni (5 frame sciolti) →
+  avvolti in SECTION nominate al plurale, fila alfabetica a `y=0`
+  (`Selects · Sliders · Text inputs · Toggles · Uploads`), gutter 200,
+  margini 80 verificati non-negativi, screenshot ok.
+
+**Seconda tranche (30/07, notte):**
+
+- **Il backlog «17 Label» è chiuso con un solo style.** Creato
+  `component/tag/label` (body extrasmall + semibold, gli stessi token che i 7
+  Label dei main `.atom/tag` legavano per nodo — nessuno style esistente aveva
+  quella combinazione) e vestito sui 7 main su Feedback: i 4 di Input e i 6 di
+  Section seguono per eredità. Verificato: 4/4 su Input, zero scoperti nel set
+  `toggle/boxed-group`.
+- **Il TEXT «25%» non era un difetto**: due segmenti con due style legittimi
+  (`body/extrasmall/strong` + `regular`) — il MIXED era la somma, non una
+  scavalcata.
+- **Confronto valore-per-valore dei campi**: h40 ✓, active 2px `#0047bb` ✓,
+  error/warning/valid ✓, disabled tratteggiato ✓, textarea raggio 8 ✓ — e
+  **un solo scostamento, sistematico**: il bordo a riposo legava
+  `color/display/border/default` (`#e2e2e6`) dove il kit dice `#909194`
+  (`$color_neutral_60`, `core.css:5090`). Rebind su `Semantic:color/neutral/60`
+  (la grammatica già usata dai token delle liste): 14 stroke su text-field,
+  select, textarea, search e OTP. E le tessere square-control avevano lo
+  stesso token dove il kit ha `#D8D8D8` **hardcoded anche nel kit**: creato
+  `Component:square-control/border-default` = #D8D8D8 (la regola di
+  `modal/title`: decisione di componente che il semantico non può nominare) e
+  legato sulle 3 varianti default. Riverifica: 4/4 valori = kit.
+- **Descrizioni**: 15 set principali con classe kit e `file:riga`.
+
+**Terza tranche (30/07, notte fonda):**
+
+- **Toggle switch conforme al kit** (track 36×16 `#e2e2e6`→`#dae2ff`, pomello
+  bianco col meno / blu col check) con **un fix**: acceso+disabled era identico
+  ad acceso, il kit dice pomello `#4270e4` (`core.css:6052-6055`) → creato
+  `Component:toggle/knob-on-disabled` (letterale: i soli semantici a quel
+  valore hanno ruolo *hover*, legarli a disabled mentirebbe nel nome) e legato.
+  Spento+disabled resta com'è di proposito: il blocco kit è commentato.
+  Differenza minore registrata: pomello acceso 18px contro i 20 del kit.
+- **Slider: due verdetti sbagliati in una tranche, poi i fatti.** Il kit HA lo
+  slider (`.form-range`, `core.css:6357-6513`) e HA sia la **barra attiva blu**
+  (`.form-range-track` `#0047bb` h6.4, `:6483-6489`, dimensionata dal JS
+  `utilita.js:974-979`) sia la **bolla del valore**
+  (`.form-range-rangeBubble` `#0047bb` 600, `:6471-6481`): il modello Figma
+  era giusto in impianto. I difetti veri erano solo i grigi e le altezze:
+  rail `#c6c6c9`→`#adb5bd` (`:6411`) e thumb disabled `#909194`→`#adb5bd`
+  (`:6498`) via nuovo `Component:form-range/muted` (valore Bootstrap fuori
+  rampa neutral), altezze barre 2→3.2 e 4→6.4. Verificato a schermo.
+  Lezione ripetuta tre volte oggi: **prima il markup e il JS, poi il verdetto.**
+- **Descrizioni complete**: +8 atom (23 totali sulla page), con le note di
+  rinomina (`status`/`state`, «enabled error») e i difetti in programma.
+
+**Chiusura (passo 5):** pomello del toggle acceso portato a 20 (kit
+`1.25rem` in entrambi gli stati); retrospettiva nella skill — aggiunta a §1 la
+regola «un censimento solo-CSS non può condannare un widget come inventato:
+markup e JS prima del verdetto», costata tre verdetti sbagliati in un giorno
+(chip, square-control, slider). **Il ciclo Input è chiuso.**
+
+**In backlog dal ciclo:** variante mobile `select-cyan` (opt-in, solo xs:
+fondo `#eef0ff` senza sottolineatura, `core.css:6706-6709`) — proposta:
+variante `cyan` sul set select col fondo legato a un token `Responsive`
+opt-in; costo M. Rinomine coordinate coi template CC (`status`/`state`,
+`focused`/`active`, «enabled error»). Bolla del valore: verificare a schermo
+la posizione sopra il thumb (kit `top:-100%`).
+
+**In backlog (nuove):** incoerenze di naming fra set (`state` vs `status`,
+`active` vs `focused`, il valore con spazio `"enabled error"`) — rinomina da
+fare **in passaggio coordinato coi template Code Connect** (le property sono
+stringhe nei template); ratio `3-7` e `16-9` del kit non modellati negli
+square-controls; il main remoto anonimo `style=outline, size=s` (6 istanze) da
+identificare.
+
+**Trovate nuove (in backlog):** la famiglia di **~20 ghost COMPONENT_SET**
+`pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`,
+`pattern/pagina-brand/2+2card` (ospitavano 73 istanze del singleton); 3 istanze
+a 34px portate a 36 dallo swap (trappola 8, dentro ghost condannati);
+`button/text/on-brand` senza `disabled` — il kit non ha un contesto on-brand,
+legato al Parcheggio n. 9.
+
 ### Le categorie, in ordine (dopo il Ciclo 0)
 
 Action → Input → Navigation → Display → Feedback → Section → Template → Pagine.
@@ -562,6 +1055,35 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
    board e container del file seguono il kit. Correggere i due token significa
    dichiarare che i modi valgono le soglie del kit — coerente col resto, ma va
    confermato prima di ricalibrare 231 variabili. Vedi Ciclo 0.
+9. **Il modo `on-brand` di `Theme`.** Non esiste né nel file né nel kit (che ha solo
+   `.mode-light`/`.mode-dark`); serviva l'idea per gli elementi appoggiati sul giallo
+   brand. Da decidere se nascere come terzo modo di tema o come variante di
+   componente — la vecchia scheda di Foundations lo dichiarava già aperto.
+10. **La consolidazione dei bottoni — direzione approvata dal team il 30/07,
+    esecuzione da pianificare.** Assorbe le voci 2 e 3 e il destino di
+    `button/href`: **un'unica famiglia Button** che assorbe gli assi unici
+    dell'href (link-look, taglia `lg`, icona dopo); la distinzione
+    `<button>`/`<a>` portata da una **property non visiva** letta dal template
+    Code Connect (Dev Mode resta giusto senza varianti grafiche doppie);
+    migrazione delle 597 istanze href e dei consumatori `on-dark`/`single-button`;
+    ritiro **annunciato** dei set ridondanti; una tavola di documentazione
+    «stesso aspetto, markup diverso». Nel kit `.button-href` non esiste: è
+    `.btn-*` su `<a>` — il parallelismo non giustifica il doppione, e ogni fix
+    oggi si paga due volte (verificato coi fix disabled/#fff). Vincolo dettato
+    dal team: la soluzione non deve complicare l'uso di Figma (gerarchia di
+    priorità in testa al documento).
+11. ~~**Il gradino 20 della scala di spacing**~~ — **approvato ed eseguito il
+    30/07 sera** (`pill-inline`, conferma del team in chat). Creato
+    `Semantic:spacing/padding/pill-inline` = 20 letterale (scope di `md`,
+    `$description` che cita `core.css:9953` e `:5848` e il perché del
+    letterale) e ripuntati i padding orizzontali: 8 varianti chip (da `md`=16),
+    16 varianti `Size=xs` di `button/default/on-light|on-dark` (da `md`=16), e
+    16 varianti xs con etichetta di `button/href` — che stavano a **24**, il
+    padding del bottone md: terzo valore per la stessa misura, ora una sola
+    fonte. 88 legami-sorgente verificati, screenshot corretti. Il vecchio testo
+    della voce resta in history; la questione di scala generale (ordinali
+    md/lg con un gradino in mezzo) resta nella «collisione di vocabolario» in
+    backlog.
 
 ## Backlog
 
@@ -572,8 +1094,8 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | **Collisione di vocabolario**: `spacing/gap/sm` usa una lettera che nel kit significa *breakpoint*, in una collection i cui modi si chiamano `xs sm md lg` | M | media | Il kit riserva `xs/sm/md/lg` ai breakpoint e scrive le taglie per esteso. Ma i gradini vivi sono 7 e le parole disponibili 5: rinominare senza fondere non basta, e fondere **cambia la resa**. Evidenza nel censimento del 30/07 |
 | **La numerazione `neutral` di Figma non è quella del kit**: `#f0f0f3` è `$color_neutral_95` nel codice e `neutral/93` in Figma; `neutral/95` è `$border_default`, che neutral non è | S | **alta** | Stesso nome, due colori. Figma ha infilato `$border_default` e `$color_base` nella rampa spostando tutto sopra `90` |
 | **1887 vettori d'icona legati al nero puro** (`color/neutral/0`), mentre il kit dipinge le icone `#1a1c1e` | M | media | Tutti opachi, nessuno nascosto. Domanda aperta: inchiostro segnaposto sovrascritto dall'istanza, o icone sistematicamente una tacca più scure? Serve leggere gli override — ciclo delle icone |
-| **5 semantiche battezzate su un componente**: `color/card/{dark,media,recommended}-surface`, `color/list/check-surface`, `color/table/overflow-indicator` | S | media | E `Responsive:component/card/*` le riespone con lo stesso nome: due strati che dicono «card». Tre hanno un ruolo vero (`display/surface/{dark,media,recommended}`), `table/overflow-indicator` è genuinamente di componente |
-| `typography/body/{letter-spacing,paragraph-spacing}/large` esistono ma `body/size/large` **no** | S | media | Due token per un ruolo «body large» che non ha una dimensione. O manca la taglia, o sono orfani: verificare su `.fs-*` |
+| ~~**5 semantiche battezzate su un componente**~~ | — | — | **4 su 5 chiuse nel ciclo Display**: le tre card-surface rinominate per ruolo (`color/display/surface/{dark,media,recommended}`, binding per id intatti) e `table/overflow-indicator` migrata in `Component` (4 stroke rilegati, semantica cancellata a zero). Resta `color/list/check-surface` (il giallo del bollino): ruolo da decidere col kit al giro delle liste |
+| ~~`typography/body/{letter-spacing,paragraph-spacing}/large` esistono ma `body/size/large` **no**~~ | — | — | **risolto il 30/07 sera**: `typography/body/{size,line-height}/large` ora esistono in `Semantic` come ruoli-puntatore verso `Responsive` (forma A) |
 | `.Primitives:color/orange/**focus**` e `color/white/**overlay-80/90**` sono nomi di ruolo dentro rampe primitive | S | bassa | Violazione di tier oggettiva. `overlay-*` andrebbe espresso come variante di alpha |
 | `radius/large` (16px) lo usa **solo** `component/tag/radius` | S | bassa | Il kit ha un raggio solo. Verificare al ciclo dei tag se quel 16px esiste davvero nel codice |
 | **I 6 `Responsive:semantic/elevation/raised/*` sono costanti su tutti e 4 i modi**: puri passaggi dei token di `Semantic`. L'effect style `elevation/raised` potrebbe legare direttamente `Semantic`, e quei 6 uscire da `Responsive` | S | media | 1247 consumatori sullo style, ma il rebinding è sullo **style**, non sui nodi. È la pulizia dei costanti applicata all'elevazione |
@@ -600,8 +1122,10 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | Le **11 semantiche battezzate col nome di un componente**: rinominare per ruolo, o sciogliere l'hop. Per famiglia, col kit alla mano | M | media | **non** serve una collection `Component`: il token di componente esiste già. Vedi «un'ipotesi scartata» |
 | ~~Censimento nodo per le 6 senza riferimenti~~ | — | — | **fatto** su 13 page e oltre 84.000 nodi: le 5 `elevation/*/card` erano morte su tutti e tre i portatori → cancellate. `color/table/overflow-indicator` **era viva**: 8 binding sugli `strokes` delle varianti `position=*` di `.building-blocks/table/responsive-viewport` |
 | ~~`size/160`: primitiva tautologica~~ | — | — | **fatto**: catena a tre livelli collassata in un token, `component/card/media-height` = 160 letterale su tutti i modi |
-| `color/table/overflow-indicator` è battezzata col nome di un componente ma è viva e legata sui nodi: esiste già `component/table/responsive-viewport/indicator-width`, manca l'`indicator-color` | S | media | **ciclo Data display**: creare il token di componente e spostarci gli 8 binding |
-| `component/list-item/size` in Typography Variant: unico orfano senza alias entrante | S | bassa | verificare i nodi prima di cancellare |
+| ~~`color/table/overflow-indicator` battezzata col nome di un componente~~ | — | — | **fatto (ciclo Display, Data display)**: creato `Component:table/overflow-indicator` (#e47701 — è l'arancio del focus: affordance dell'indicatore di scorrimento, colore da tela), 4 stroke rilegati sulle varianti `position=*`, semantica cancellata a zero riferimenti |
+| ~~`component/list-item/size` in Typography Variant: unico orfano senza alias entrante~~ | — | — | **risolto**: rinominato `component/list-item/font-size` il 30/07, e dal 30/07 sera lo lega direttamente il text style `component/list/list-item` (forma A) |
+| **4 gemelli pop orfani in `Typography Variant`**: `component/{area-heading,panel-card/heading}/{font-size,line-height}` — con lo scioglimento di `Component` hanno perso l'unico alias entrante e nessun portatore li consuma | S | bassa | **non cancellare**: codificano la variante pop misurata sul kit (24→28, 36→42, 20→28, 30→42); i consumatori arriveranno coi cicli di categoria (Section per area-heading, Containment per panel-card) |
+| ~~**Il modo `on-brand` di `Theme` non esiste nel file**~~ | — | — | **chiuso il 30/07 sera**: la collection ha 2 modi come il kit; le board di Foundations che dichiaravano «3 modi» sono state corrette. La scheda della collection ammetteva essa stessa che on-brand «non ha controparte nel codice». Se debba nascere → Parcheggio n. 9 |
 | `Responsive`: **120 variabili su 231 hanno valore identico in tutti e 4 i modi** — non variano lungo l'asse sotto cui sono archiviate, quindi starebbero in `Semantic` | L | media | migrazione ricrea-e-ripunta; stesso caso in `.Personas` (216 su 399 costanti) |
 | ~~`.context-specific/` → `.legacy/`~~ | — | — | **fatto**: `.legacy/accordion-header/search/{child,parent}`, entrambi `UNPUBLISHED` (331 e 5 istanze — il rename non le tocca, seguono il main). Descrizione aggiunta che dice la cosa utile: fuori dal DLS, non usare per lavoro nuovo, per un accordion c'è `Accordion/Default`. La lane si chiama ora «Legacy — fuori dal DLS, non usare per lavoro nuovo». I 2 template Code Connect rinominati di conseguenza, `tsc` e `parse` puliti a 271 |
 | Ritiro dei 2 `.legacy/` | M | bassa | ha 331 istanze vive: va migrato prima, e annunciato. Non è urgente perché il prefisso ora dice già di non usarli |
@@ -612,8 +1136,13 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | Manca la categoria `Overlays` (Popover è in Feedback, `template-modale` su Backup) | S | media | categoria standard in tutti i sistemi |
 | `Section` è un tier, non una funzione: intruso nella tassonomia funzionale | S | bassa | rinominare `Patterns`/`Blocks` o accettare |
 | Riprendere Pagine → frame: diagnosi degli 8, 24 set, 12 template CC restanti, `template-modale` | L | media | decisione già presa; stato congelato sopra |
-| `button/href`: varianti `disabled` mancanti (kit 10341–10372), riassorbire il singleton da 44 istanze | M | alta | non distruttivo |
-| `button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050) | M | media | valutare prima sulle 597 istanze |
+| ~~`button/href`: varianti `disabled` mancanti, riassorbire il singleton~~ | — | — | **fatto (Ciclo Action, 30/07 sera)**: +22 varianti disabled, singleton assorbito (77 istanze) e cancellato |
+| ~~`button/href` secondary On Light senza il fondo `#fff` del kit (r. 10050)~~ | — | — | **fatto (Ciclo Action)**: fill `Theme:surface` su href (4), `button/default/on-light` (1), `button/icon/on-light` (1) |
+| **~20 ghost COMPONENT_SET** `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`, `MyPoste-1.10/*`, `pattern/pagina-brand/*` (`parent: null`) | M | media | emersi assorbendo il singleton; stessa cura dei capitoli 1-3: `page.appendChild(main)` o ritiro — materiale da prototipo, probabilmente legato a Backup |
+| **Cercare altri binding a variabili `Theme` cancellate** (deleted-still-bound): `component/action/button/icon/disabled` ne era una | S | media | il censimento `bindingTargets` della skill li separa; girarlo sulle page vive |
+| ~~**`.square-control` non è modellato in Figma**~~ | — | — | **voce sbagliata, corretta nel Ciclo Input**: `square-controls/{sm,lg,ratio-2-1}` esistono su Input coi binding conformi al contratto (`core.css:5586-5655`); il falso doppione di nome è stato rinominato. Restano non modellati solo i ratio `3-7` e `16-9` (S/bassa) |
+| Variante `switch-round` del kit (`core.css:5871-5875`) non modellata nelle chip | S | bassa | min-width 35px, padding 2, centrato |
+| Geometria del ✓ sul checkbox checked: testo a ~48px in Figma, 56 nel kit (`:5882-5897`) | S | bassa | 8px; sistemare col ripuntamento del padding (Parcheggio n. 11) |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
 | Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
 | ~~Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo~~ | — | — | **fatto**: le due copie sono ora identiche, e la sincronizzazione va rifatta a ogni retrospettiva |

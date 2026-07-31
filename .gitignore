@@ -3,3 +3,4 @@ node_modules/
 
 # macOS
 .DS_Store
+kit_posteit_current/__render_*.html

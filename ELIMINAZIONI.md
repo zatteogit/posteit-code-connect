@@ -1,0 +1,342 @@
+# Censimento inverso Figma→kit — verdetti ed eliminazioni (30-31/07)
+
+## Quarto atto (31/07, notte): pulizia strutturale su direttiva
+
+«Header che non esistono, ombre illustrative, duplicati senza senso (href),
+sezioni difformi, componenti fuori categoria — si può fare di meglio.»
+
+1. **Ombra non-kit eliminata** da Offcanvas/Default (il kit separa il
+   pannello solo con #overlay); censimento ombre sul resto: pulito.
+2. **Ricategorizzazioni**: box-message/frame, Box-Rack, box-rack-item,
+   box-message/rack/custom da Feedback → Containment (nuova sezione
+   «Boxes», fila alfabetica ricomposta); box-message/head-my-poste
+   (banner consulente) da Feedback → Section/Applicative.
+3. **button/href SCIOLTO** (Parcheggio 10 eseguito): 124 varianti + 6 di
+   .atom/button-href-group eliminate con la sezione vetrina «Href buttons».
+   ~86 istanze vive ripuntate sulle famiglie moderne con mappa
+   style=link/type=default→text, has-label=false→icon(tertiary),
+   active→pressed, md→default; la taglia **lg non esiste nel kit** e non è
+   stata portata. Migrate per pagina: Section 27, Feedback 18, Containment
+   8, Input 9, PdE 4, Navigation 4, Overlays 2 + interni ghost. Backup
+   lasciato orfano per direttiva (576+158 istanze). Il parallelismo href è
+   documentato nelle descrizioni delle 7 famiglie (e nei template Code
+   Connect).
+4. **Tre ghost scoperti e ri-ancorati** durante la migrazione (la mappa dei
+   15 cresce): `media-wizard` bis (2781:4610, ora accanto all'ufficiale su
+   Section), `banner md` (2672:7326, in Banner campagna), `file-upload` bis
+   (2606:5641, in Input/Uploads) — tutti marcati «da consolidare».
+5. **Header: famiglia unica ESEGUITA** (registro voce 2 chiusa). Demoliti
+   `main-header-DTO` (59 varianti — nome-progetto senza riscontro kit,
+   errori interni di set), `header/privata` (lo stato logged-in del
+   composito la copre) e `header/privata/xs`. Le 4 istanze vive della
+   striscia federata su PdE erano **sovrapposte al pixel** alla row fedbar
+   del composito adiacente (y0/h44, entrambe visibili): rimosse senza
+   cambiare un pixel di rendering. Sopravvissuti: **`header/pubblica`**
+   (LA testata: fedbar+navbar per stato, dagli atomi) e
+   `header/VOL-dispositive-preventivi` (+xs) per i flussi
+   (navbar-content-app-flusso.html). Tutti traslocati con gli atomi
+   .atom/top-menu-*/user nella sezione Headers di Navigation. Su Backup
+   restano 38 istanze orfane della famiglia demolita (da rifare).
+6. **Sezioni normalizzate**: Feedback in fila (Messages · Progress · .tag),
+   Input compattata (ghost dentro Uploads), Action ricompattata dopo lo
+   scioglimento (Button groups · Buttons · Links).
+
+## Terzo atto (31/07, sera): il caso pop — diagnosi e cura
+
+Segnalazione utente: «la tipografia pop non so dove sia andata a finire».
+Diagnosi con sonde in sandbox (default vs modo pop, valori risolti):
+1. **Il pop era rotto da prima dei tagli**: NESSUNO stile rispondeva al modo
+   pop, e i binding delle variabili dentro gli stili erano inerti (subtitle
+   risolveva il 30 congelato invece del 28 della variabile). Gli assi TV
+   eliminati erano orfani proprio per questo — ma erano la generazione
+   superseded; il guasto vero era a monte.
+2. **Cura in tre mosse, tutte verificate con sonda**:
+   - refresh dei binding di tutti gli stili (50 stili, 249 legami rifatti);
+   - correzione dei default dei gemelli TV extralarge (portavano ancora la
+     vecchia base sbagliata 36/44/0.24 — stessa malattia dell'hero-heading)
+     e del letter-spacing pop 0.30→0.32;
+   - ricablaggio dei pointer Semantic sui gemelli TV per i SOLI ruoli che
+     il kit dichiara pop (core.css 14383-14431): h1/extralarge → 48/56/0.32,
+     h2/medium → 28/42/0.19, fs-large → 24/36, subtitle → 24/36.
+3. **Tavola finale (sonda)**: extralarge 28/42→48/56 ✓, medium 24/36→28/42 ✓,
+   body-large 20/28→24/36 ✓, subtitle ✓, offer-value 24→28 ✓; heading/large
+   e body/medium correttamente fissi (il kit non li poppa). Sonde lasciate
+   in sandbox come tavola di verifica.
+4. Della generazione ripristinata al mattino è rimasta solo la coppia
+   `component/abstract/advantage/{font-size,line-height}` (16/24→18/26,
+   unica non coperta dai gemelli variant/*); area-heading/pricing/panel-card
+   ri-rimossi perché duplicati dei twins vivi.
+
+## Secondo giro (31/07): variabili e stili orfani
+
+Censimento d'uso globale su tutte le 13 pagine (nodi + effetti + stili +
+grafo alias completo): 568 variabili raggiunte su ~940. Verdetti sugli
+orfani con la regola dell'ancora:
+
+**Eliminate 32 variabili + 2 stili** (zero usi E superseded/non-kit):
+- Typography Variant (8): i vecchi assi component/{abstract-advantage,
+  area-heading, pricing, panel-card-heading} — soppiantati dai ruoli
+  Semantic/Responsive del ciclo Section, più raggiunti da nulla.
+- Semantic (4): typography/body/paragraph-spacing xs/small/large/xl — il
+  kit ha UN solo paragraph spacing (p margin-bottom 8 = medium, vivo).
+- Responsive (17): l'intera vecchia generazione card `component/card/*`
+  [10728:43-55] duplicata dai token card vivi, + i gemelli Responsive di
+  advantage/pricing soppiantati.
+- .Primitives (3): typography/weight extralight(200)/light(300)/medium(500)
+  — il kit usa solo 400/600/700.
+- Stili (2): `component/content-heading/medium` (24/36, vecchia
+  generazione pre-asse-breakpoint) e `component/list/list-item` (16/24,
+  residuo pre-List/Default).
+Guard che ha salvato il giro: il primo ricalcolo dava 21 orfani TV perché
+saltava la chiusura alias (gli stili legano i pointer Semantic che aliasano
+le TV) — abort atomico, rifatto con chiusura completa → 8 esatti.
+Spot-check post-taglio: 0 nuovi deleted-bound su Containment/Foundations.
+
+**Tenuti con motivazione** (orfani d'uso ma non di grammatica):
+- `.Personas` 393/399 inutilizzate — tooling di contenuto ancorato al kit
+  (Salvatore Fratoni è verbatim in genericform-summary.html); numeri
+  segnalati al team per il rifacimento Backup.
+- Scale primitive (opacity/spacing/radius/stroke/size ladder) e scala
+  griglia col-1..12: gradini di scale kit-ancorate, la completezza è parte
+  della grammatica. Nota: size/14-16 (52/56/60) non hanno riscontro
+  tipografico nel kit — candidati alla prossima potatura se restano
+  inusati.
+- `component/abstract/hero-subtitle` (stile): grammatica fresca del 31/07
+  in attesa di applicazione.
+- Gruppo header slim/menu-icon-bg e simili: dentro la consolidazione
+  header (voce 2 del registro).
+- `button/text/on-brand`: verificato ancorato — è il trigger menu della
+  navbar gialla (icon-round-yellow #FFF47E, core.css 7850); il contesto
+  «brand» del kit è la fedbar #EEDC00. Stati identici e collocazione da
+  rivedere nella consolidazione bottoni (Parcheggio 10).
+- Nota tipografia: component/list-item in pop usa 18 raw invece del
+  gradino primitivo (backlog).
+
+---
+
+## Primo giro (30/07): componenti
+
+Regola (direttiva utente): ciò che è sul Figma ma non ha ancoraggio nel kit
+si elimina. Verdetto «assente» valido solo dopo ricerca su core.css, CSS app,
+vendor, TUTTI i markup (include + pagine) e JS — e, lezione di questo giro,
+**anche sulle stringhe di contenuto visibile**, non solo sui nomi di classe.
+
+Recupero: tutti i nodi eliminati sono recuperabili dalla version history di
+Figma (eliminazioni del 30/07, sera).
+
+## Eliminati (7 set, tutti verificati senza ancora)
+
+| Set | id | Varianti | Uso al momento dell'eliminazione | Motivo |
+|---|---|---|---|---|
+| tab/mobile | 4117:43833 | state=close/open | 0 istanze | Il kit non ha tab→dropdown su mobile: ha scroll orizzontale (`.scroll-content-x`) o select (infotabs); `.horizontal-nav-tabs` esiste solo in start-script.js senza CSS né markup |
+| tab/alfabeto | 3619:89716 | 4 breakpoint | 0 istanze | Nessun indice A-Z in tutto il kit |
+| card/codice-sicurezza | 2760:5000 | 4 breakpoint | 0 istanze | Nessun CVV/codice sicurezza nel kit (la carta SVG mostra solo la scadenza) |
+| nav-posteID | 3666:89640 | 2 (md-lg / sm-xs, rapp-legale) | 0 istanze | Le pagine PosteID usano la navbar standard: nessuna nav dedicata |
+| header/PosteID | 3740:94828 | pubblica-PosteID / privata / funnel | 0 istanze | Come sopra: nessun header brandizzato PosteID nel kit |
+| abstract/profilo-PosteId | 3000:36060 | 4 breakpoint | 8 istanze, solo Backup | Nessuna testata profilo PosteID nel kit; Backup è dichiarata da rifare (le istanze restano orfane lì) |
+| abstract/logo-PosteID-Prelogin | 4503:3934 | 4 breakpoint | 0 istanze | Solo il logo Postepay ha ancora (`.h-brand-standard`, brand.shtml:62); nessun logo PosteID in testata |
+
+Consolidamento eseguito nello stesso giro: **Media/Default
+family=wizard/wizard-small** (creati in giornata, 0 istanze) eliminati perché
+duplicavano il set responsive `media-wizard` di Section (kit-ancorato,
+bg × breakpoint, has-button).
+
+## Salvati dal secondo controllo (l'agente li dava assenti)
+
+| Set | Verdetto corretto | Prova |
+|---|---|---|
+| main-header-DTO (59 varianti) | ANCORATO | È la testata gialla del kit (fedbar/navbar) sotto nome-progetto: ambiti pubblica/prodotto/privata/VOL/XOL/dispositive = i navbar-content-*.html. Da **consolidare** con header/pubblica, header/privata, header/VOL (v. registro sotto) |
+| box-message/head-my-poste | ANCORATO | «Il tuo consulente finanziario» + «Contatta» verbatim in `pages/posteit-area/private/myposte/index.shtml:70-77` |
+| .atoms/carousel-b (+item) | ANCORATO-VENDOR | Non è un carosello: è la barra indicatori slick (trattini + pillola attiva, stati completion) di hero/campaign. Nome infelice, da rinominare |
+
+## Correzioni di classificazione emerse
+
+- **stepper**: la resa di funnel-stepper è tutta in CORE (`.progress-multiple`
+  ecc.); la classe `.stepper` non ha CSS da nessuna parte (nemmeno myp.css —
+  la vecchia nota «app» era sbagliata). Il set Figma `stepper` è ancorato.
+- **file-upload**: ancorato — il kit lo chiama `.dragging-upload` /
+  `.input-upload` (core.css 6610-6668, genericform.html 577+).
+- **progress-bar/blu-stimato e blu-reale-extra**: ancorati
+  (`.progress-multiple`/`.progress-bar-extra`, genericform-bar.html:
+  «Consumo stimato/reale/extra»).
+- **popover-link**: ancorato (popover su `<a role="button">`,
+  pills-light-popover.html:43).
+
+## Registro consolidamenti (kit-ancorati ma doppi — prossimo giro)
+
+1. ~~Tre sistemi di liste~~ **RISOLTA il 31/07 senza ripuntamenti — la
+   premessa era sbagliata** (seconda vittoria della regola dell'ancora):
+   ispezionati, i tre «sistemi» sono tre widget kit **distinti**:
+   `List/Default` = liste testuali `.list-*`; `.atom/list/content-item` +
+   `list/content` = voce del **menu-navigazione offcansvas** (core.css
+   12374-12429, bullet + #F2F8FF = `.menu-item-active`); `list` (Section) =
+   **righe servizio/prezzo dell'hero scheda-prodotto** (pagine
+   scheda-concept elenco/tabella, righe stilizzate non-`<table>`).
+   Nessuna eliminazione: ancore vere documentate nelle descrizioni dei set;
+   resta solo il **rename coordinato** (→ `.atom/menu-navigazione/item`,
+   `hero/scheda-prodotto/riga`) nella voce naming (n. 7). Nota gemelli:
+   content-item e `.atom/tab/vertical-item` si assomigliano molto ma
+   modellano due widget kit diversi (menu-navigazione vs vertical-nav-tabs)
+   — entrambi legittimi, cross-reference in descrizione.
+2. **Headers**: `main-header-DTO` (59 varianti) si sovrappone a
+   `header/pubblica` (Section), `header/privata`, `header/VOL-dispositive-
+   preventivi` e agli xs singoli. Una sola famiglia header, poi sciogliere.
+3. ~~Progress circolare doppio~~ **RISOLTA il 31/07 senza interventi**: non è
+   un doppione ma atomo/molecola — `progress-livello-profilo` istanzia già
+   `progress-bar-circle` al suo interno; stessa ancora kit
+   (`.circle-progress`, navbar-content-default-logged.html:57). Relazione
+   documentata nelle descrizioni.
+4. ~~Level-range doppio~~ **RISOLTA il 31/07**: l'unica istanza di
+   `list/level/4/3` (singleton rotto, largo 8088px) ripuntata via
+   swapComponent su `.building-blocks/level-range`; singleton **eliminato**
+   (id 609:5448). Fatto API registrato in skill: il contenuto dello slot
+   nelle istanze è read-only via Plugin API (remove e setProperties sui
+   figli falliscono con id not-found) — personalizzazioni slot solo a mano.
+5. **`.legacy/accordion-header/search`** (child 203 istanze quasi tutte
+   Backup): ancora generica accordion, il prefisso .legacy dice già la
+   direzione — sciogliere su Accordion/Default al rifacimento di Backup.
+6. **Bottoni on-white/on-light/on-dark/on-brand**: il kit conosce solo
+   `.mode-dark` come contesto; le famiglie on-* sono costrutti Figma → dentro
+   la consolidazione bottoni già approvata in direzione (Parcheggio n. 10).
+   `button/text/on-white` ha 79 istanze vive su Containment: ripuntare, non
+   cancellare.
+7. **Naming**: `.atoms/carousel-b` → è la dot-bar slick; `head-pill` = testata
+   `.main-pills`; da rinominare in coordinamento coi template Code Connect.
+
+## Quinto atto (31/07): header identici al kit, provati col renderer
+
+Ground truth nuova: **renderer Chromium locale** (inliner SSI + http.server +
+headless screenshot) su home.shtml, myposte/index.shtml, login.shtml a
+375/768/992/1280 — le foto sono in scratchpad e i numeri misurati al pixel
+(fedbar 44 #F2F8FF; navbar #EEDC00 alta 52 a xs e 64 da sm — il modello a
+modi aveva ragione e la lettura a occhio torto).
+
+`header/pubblica` era già governato dal modo Breakpoint di Responsive
+(show-collapsed/extended-nav, container-height 52/64, logo-height 20/25…).
+Correzioni per renderlo identico alle foto:
+- `show-label-help` md true→false (Assistenza è icon-only anche a 992,
+  label solo lg);
+- cerchio Menu **bianco** da sm (le due variabili menu-icon-bg dicevano
+  #FFF47E, che è solo della lente) e fill finalmente LEGATO alla variabile
+  (prima era statico: a xs il cerchio non spariva);
+- nuove `component/header/top/show-actions` (destra fedbar nascosta a xs) e
+  `component/header/main/show-search` (lente assente a xs), legate;
+- allineamento xs: SPACE_BETWEEN con un solo figlio visibile centra (fatto
+  Figma) → container MIN + layoutGrow su collapsed/extended.
+**Verifica: sonde istanziate ai 4 modi (414/768/1024/1334) fotografate e
+confrontate con le foto kit — identiche.**
+
+Scoperta dal renderer: la testata dell'area privata del kit (myposte) è una
+**barra gialla singola** (← Vai a Poste.it · logo · Assistenza · campanella
+con badge · avatar+nome) — non fedbar+navbar: `header/privata` va rifatta
+così (riusando .atom/user, .atom/top-menu-action, badge). In corso.
+
+Aggiornamento quinto atto — **header/privata RIFATTA e provata**: barra
+gialla singola come da renderer (navbar-content-default-logged.html), con
+riuso pieno: `.atom/top-menu-action` (Assistenza, label pilotata da
+show-label-help F/F/F/T), `dettaglio/notifications_unread` (campanella con
+badge, importata dalla library icone), `.atom/user position=main`
+(avatar+nome, max-width kit 114/160), freccia 001a-arrow-back + «Vai a
+Poste.it» legato alla nuova `component/header/main/show-back` (xs: assente,
+logo a sinistra — foto 375). Altezza legata a container-height (52/64),
+logo a logo-height (20/25). Sonde xs e lg verificate contro le foto kit.
+header/VOL già conforme (variabili slim corrette in questo giro).
+
+Secondo passaggio header (confronto a scala 1, su segnalazione «vedo ancora
+parecchie differenze»): kit ri-renderizzato alle larghezze esatte delle
+sonde e ritagliato alla testata. Differenze vere trovate e chiuse:
+- campanella: il kit ha 082a-notifications + badge rosso #BA1B1B bordato
+  del giallo di fondo (.icon-alert) — creato
+  `.building-blocks/header/notifications-alert` (il notifications_unread
+  remoto aveva solo un puntino);
+- avatar: l'ellisse `progress` dell'atomo .atom/user esisteva ma era spenta
+  → accesa in tutte e 4 le varianti (arc 75%, stroke 3 su token enabled),
+  monogramma sul token enabled;
+- scoperto overflow nella demo kit: a 375-414 le icone destra della fedbar
+  sbordano dal viewport (a 414 se ne vede metà) — la scelta show-actions
+  xs=false è la resa pulita di quel difetto, documentata.
+Restano rifiniture da pixel-diff (margini container ±10, gap chevron,
+micro-dimensioni cerchi): prossimo giro col metodo ora rodato.
+
+## Sesto atto (31/07): quel che vedeva l'utente e io no
+
+Screenshot dell'utente alla mano (canvas reale, sezione Headers): tre cose
+sbagliate che le sonde in sandbox non potevano mostrare, perché il canvas
+non era mai stato auditato direttamente. Lezione incorporata: **il criterio
+di chiusura è lo screenshot della board vera, non della sonda**.
+
+1. **`state=scrolled` di header/pubblica era spazzatura** («Lorem Ipsum
+   dolet» + bottone blu squadrato ex `+ Link href`): variante mai aperta nei
+   giri precedenti. Verità kit trovata in core.css 8391-8412 + utilita.js
+   910-945: lo sticky è un puro `translateY` — a scroll-su mid-page resta
+   `sticky-mid` = translateY(-44px), cioè **sparisce la fedbar e resta la
+   sola navbar**; nessun design alternativo. Ricostruita così: contenuto
+   svuotato e navbar clonata da state=default (binding e istanze al seguito).
+2. **Presentazione canvas a xs**: i main rendono al modo default della
+   collection (xs = hamburger nudo, niente lente né azioni). Messo **modo
+   esplicito lg** su header/pubblica, privata e VOL; le righe interne
+   risolvono la larghezza a 1200 → varianti passate a hug (counterAxis AUTO
+   sui set verticali; su privata, orizzontale, l'asse giusto è primary — un
+   primo tentativo sbagliato le aveva schiacciato l'altezza, ripristinata
+   64 con height ri-legata a container-height). Frame dei set ridimensionati.
+   Nel farlo è saltata fuori la vera causa dell'«Assistenza/lente
+   invisibili»: a 767 di larghezza fissa il contenuto lg sbordava dai bounds
+   di export. Ora le board mostrano il kit a lg, identiche alle foto.
+3. **Campanella randagia**: `.building-blocks/header/notifications-alert`
+   era parcheggiata fuori layout; ora sta nella riga atomi della sezione.
+   Sistemati anche i due atomi accordion-header (usati solo dai template
+   VOL) che giacevano a y≈4200 dentro Headers: spostati nel Tier — Atoms di
+   Containment, con rinomina `atoms/…` → `.atom/accordion-header/closed/lg`.
+   Monogramma avatar allineato al kit (P di Pierferdinando, era A).
+
+Sezione Headers ricomposta (3239×660): riga 1 pubblica (default+scrolled) ·
+VOL · VOL-xs; riga 2 privata; riga 3 atomi + campanella. Screenshot di
+verifica a scala 1 della sezione intera e dei singoli set, confrontati con
+kit_pub_1334/kit_priv_1334/login_1280: corrispondono.
+
+## Settimo atto (31/07): il CTA post-scroll esisteva, e le micrometrie dal DOM
+
+Richiamo dell'utente («nel kit c'è anche un esempio di cta nell'header dopo
+lo scroll; il bollino è diverso; il button menu è diverso; i padding sono
+diversi») — tutto fondato. Metodo cambiato: **misure dal DOM renderizzato**
+(Playwright + getComputedStyle/getBoundingClientRect sulle pagine demo
+vere), non più letture del CSS a occhio.
+
+1. **La barra CTA post-scroll**: quello che avevo liquidato come spazzatura
+   («Lorem Ipsum dolet + Link href») era la modellazione mal fatta di
+   `header-content-extra.html` — nelle pagine scheda/landing l'header ha una
+   `sticky-wrap` fissa col solo `#content-header-extra` (titolo prodotto +
+   btn-xs primary) che entra dopo `header+500px` di scroll (utilita.js
+   916-931). Ricreata come terza variante `state=scrolled-cta` di
+   header/pubblica: titolo 16/24 semibold + istanza di
+   `button/default/on-light Size=xs Type=primary` (14px, lh30, pad 2/20,
+   #0047BB — coincide col btn-xs misurato) senza icona. Misure kit: barra
+   h64 lg / h52 xs.
+2. **Button Menu**: il markup vero (`navbar-content-default.html`) dice
+   `icon-round-yellow icon-round-xs-trasparente` → cerchio **#FFF47E** da
+   sm, trasparente a xs. Il «bianco da sm» del quinto atto veniva da una
+   pagina demo sbagliata: le due `menu-icon-bg` ora puntano a
+   `yellow/95` (sm+) e `transparent` (xs). Anche la lente è #FFF47E ✓.
+3. **Bollino utente**: il kit (`navbar-content-default-logged.html`) è
+   `icon-round-white icon-circle-progress`: disco **bianco** 32, «P»
+   **#1A1C1E** 16/32 semibold (non blu), anello conic blu/33 0→270° in
+   senso orario + traccia **#DAC900** (contesto navbar; #E2E2E6 altrove),
+   spessore 4 inside — misurato campionando gli angoli dell'anello nel
+   render 4x. Sistemato l'atomo .atom/user in tutte e 4 le varianti: tolto
+   uno stroke nero non-kit dal disco, monogramma da blu a black/10,
+   creato il primitivo mancante `color/yellow/80` (#DAC900) per la traccia.
+   Trappola Figma scoperta: le ellissi ABSOLUTE dentro l'auto-layout
+   dichiaravano x/y=0 ma **renderizzavano 32px più in alto**
+   (absoluteRenderBounds ≠ proprietà); corrette col delta dai bounds reali.
+   Badge campanella: il kit è `background red` (#FF0000) 0.6rem bordo 1px
+   #EEDC00, right2/top6 — corretto (era #BA1B1B/10px/bordo2).
+4. **Padding**: il modello kit è container pad 12 + wrap margin −6 + bottone
+   pad 6 → primo cerchio a **12px dal container**. In Figma erano 12+8=20.
+   Ora: container 6 + atomo 6 (main-menu-item pad/gap 6, .atom/user pad 6
+   gap 12, privata root pad 24 nel frame 1200). Verificato contro il kit
+   renderizzato **a viewport 1200** (stessa larghezza delle board).
+
+Restano nel registro pixel-diff: logo 185 vs 194 di larghezza (asset brand
+con proporzioni diverse), lente a −12 dal bordo destro dove il kit sta a
+−16 (4px di origine ignota nel bottone search), larghezza CTA 164 vs 155
+(padding interni della famiglia bottoni condivisa).

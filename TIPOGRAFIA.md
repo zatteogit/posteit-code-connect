@@ -81,7 +81,18 @@ Il criterio è quello generale del file: **una variabile vive nella collection d
 lungo cui varia**, e il prefisso di tier si scrive solo dove la collection non lo dichiara
 già.
 
-### 3.1 — `Semantic`, 44 token · nome `typography/*` · un modo
+> **Aggiornamento 30/07 sera (forma A):** `Semantic` contiene ora anche gli **11
+> ruoli che variano** — `typography/heading/{size,line-height,letter-spacing}/{medium,large,extralarge}`
+> e `typography/body/{size,line-height}/large` — come **alias al gemello di
+> `Responsive`**, ognuno con la `$description` che dichiara la variazione (dal
+> nome non si vede: è il costo documentato del meccanismo). I 23 legami dei 14
+> text style che puntavano ai gemelli sono stati ripuntati sui ruoli: **ogni
+> style lega ora `Semantic`** (o `Typography Variant`/`Component` per il tier
+> componente), e «heading size medium» si trova sempre in `Semantic`. I gemelli
+> in `Responsive` restano come portatori dell'asse. Chiuso così anche il buco
+> `body/size/large` segnalato in backlog. Totale tipografici in `Semantic`: 55.
+
+### 3.1 — `Semantic`, 44 token costanti · nome `typography/*` · un modo
 
 Costanti su **tutte e otto le celle**. Stanno qui e non in `Responsive` per una ragione
 che si vede a schermo: in `Responsive` ogni nodo che li consuma mostrerebbe la **tendina
@@ -141,6 +152,10 @@ Variano lungo almeno un asse. Qui il prefisso `semantic/` **resta**, perché la 
 dichiara l'**asse** e non il tier, e nella stessa collection convivono anche
 `component/*` e `tech/*`.
 
+> Dal 30/07 sera **nessuno style li lega direttamente**: sono consumati attraverso
+> i ruoli-puntatore di `Semantic` (nota in testa a §3). Restano qui come portatori
+> della variazione.
+
 | Token | default (xs·sm·md·lg) | pop (xs·sm·md·lg) |
 |---|---|---|
 | `heading/size/large` | 28·28·36·36 | 28·28·36·**48** |
@@ -171,7 +186,13 @@ credendo di legare l'altro non aveva modo di accorgersene. Ora: `variant/heading
 I 13 di componente usano `component/*/font-size`, non `*/size`: prima le due collection
 chiamavano lo stesso concetto in due modi diversi e il picker li metteva in posti diversi.
 
-Un orfano noto: `component/list-item/font-size` (16 → 18) non ha alias entranti — in backlog.
+~~Un orfano noto: `component/list-item/font-size` (16 → 18) non ha alias entranti — in backlog.~~
+**Aggiornamento 30/07 sera:** con lo scioglimento di `Component` (forma A,
+`HANDOFF.md` §0) i token di componente qui dentro sono consumati **direttamente**
+dai portatori: `component/content-heading/*` e `component/list-item/font-size` dai
+text style omonimi, senza più l'hop in `Component`. Sono invece rimasti **senza
+alcun consumatore** i 4 gemelli `component/{area-heading,panel-card/heading}/*`:
+non cancellati perché codificano la variante pop misurata sul kit — in backlog.
 
 ---
 
@@ -244,7 +265,8 @@ sono senza legami**.
 2. **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato.** Il kit ha un terzo passo
    per l'h1 in pop che in Figma non esiste.
 3. **17 nodi `Label` legano la tipografia per nodo** invece di indossare uno style.
-4. **`component/list-item/size` in `Typography Variant` è orfano.**
+4. ~~**`component/list-item/size` in `Typography Variant` è orfano.**~~ Risolto il
+   30/07 sera: lo lega direttamente il text style `component/list/list-item`.
 5. **Refuso in un token vivo:** l'effect style `elevation/responsive` consuma
    `semantic/elevation/resposive/*` — manca la `n`.
 

@@ -8,14 +8,12 @@ risparmiata, non un adempimento.
 
 > ## ⚠ Se riprendi ora, leggi prima questo
 >
-> Il **Ciclo 0** è arrivato al punto in cui l'architettura delle collection è
-> stata messa in discussione dal team, e la discussione è **aperta**: c'è una
-> decisione da prendere prima di scrivere altro. Sta in [§0](#0-la-decisione-aperta-larchitettura-delle-collection)
-> qui sotto, e il ragionamento completo con i numeri sta in
-> **[RESPONSIVE.md](RESPONSIVE.md) §4-bis**.
->
-> Non spostare altri token fra collection finché quella decisione non è presa:
-> il lavoro andrebbe parzialmente disfatto.
+> La decisione sull'architettura delle collection è stata **presa ed eseguita
+> il 30/07 sera: forma A** — i componenti consumano `Semantic` direttamente,
+> `Component` si è sciolta nei bersagli reali ed è ridotta a
+> `modal/title/{font-size,line-height}`, l'unica decisione di componente senza
+> gemello semantico. Il resoconto con i numeri sta in [§0](#0-larchitettura-delle-collection-decisa-ed-eseguita-forma-a);
+> il lavoro che resta del Ciclo 0 è in `PIANO.md`.
 
 **Dal 30 luglio il lavoro è governato da `PIANO.md`**, riscritto in giornata: non
 più capitoli ma **cicli**. Prima le fondamenta portate a perfette (**Ciclo 0**,
@@ -29,13 +27,50 @@ metà**, stato congelato in `PIANO.md`.
 
 ---
 
-## 0. La decisione aperta: l'architettura delle collection
+## 0. L'architettura delle collection: decisa ed eseguita (forma A)
 
-**Stato al 30/07/2026, fine giornata.** Le fondamenta sono quasi a posto, ma il
-modo in cui i token di componente raggiungono i valori è in discussione, ed è la
-cosa da chiudere per prima.
+**Chiusa il 30/07/2026, sera.** Scelta la **forma A** — quella proposta dal team:
+i componenti consumano `Semantic` direttamente; ciò che varia al breakpoint vive
+in `Responsive`, ciò che varia in pop in `Typography Variant`. Le ragioni, tutte
+ri-censite prima di scrivere: dei 28 token di `Component`, **19** erano passaggi
+puri 1:1 verso `Semantic`, **7** verso `Typography Variant`, uno era un **salto di
+tier** verso `.Primitives` e uno un letterale; **zero alias entranti**; e l'unico
+argomento per lo strato-cuscinetto (`tag/radius → radius/large`) cade perché
+`radius/large` è un valore di componente travestito, già in backlog come tale.
 
-### Com'è oggi
+### Come è stata eseguita, coi numeri
+
+| Passo | Esito |
+|---|---|
+| Text style ripuntati | `component/content-heading/medium` (fontSize+lineHeight) e `component/list/list-item` (fontSize) legano ora **direttamente** i gemelli in `Typography Variant` |
+| Nodi sorgente ripuntati | Data display **159/159**, Feedback **56/56** (i 7 main del tag), Containment **203** (144 override reali sulle radici di 18 istanze tag + 59 su figli d'istanza — convergenza **in una passata**: gli override erano già materializzati), Foundations **7** (campioni tipografici → gemelli TV, `setRangeBoundVariable`) |
+| Seguiti da soli | Input, Section, Backup, Overlays: **zero residui senza toccarli** — compresi i 2.912 legami di Backup e gli 8 override dei link in linea su Section |
+| Cancellazione | **26 variabili** rimosse a riferimenti zero verificati su tutti e tre i portatori (variabili, style, nodi) |
+| Dangling dopo | **0** su 9.927 binding ricontrollati (Data display) e 2.750 (Feedback); screenshot dei main lista e tag corretti |
+| `Component` ora | **2 variabili**: `modal/title/font-size` = **26 letterale** (kit `core.css:9778`, `1.625rem`; prima aliasava `.Primitives:typography/size/7` = 26 — salto di tier chiuso a valore invariato) e `modal/title/line-height` = **37 letterale** (Bootstrap `.modal-title` 1.42857143 × 26). Entrambe con `$description` |
+
+**Effetto collaterale registrato:** i gemelli pop `Typography Variant:component/{area-heading,panel-card/heading}/*`
+(4 variabili) hanno perso l'unico alias entrante e oggi **non li consuma nessuno**.
+Non cancellati di proposito: codificano la variante pop misurata sul kit e
+serviranno ai cicli di categoria. In backlog.
+
+**Il secondo pezzo della forma A — fatto anche questo (30/07, tarda sera):** gli
+11 ruoli tipografici che vivevano solo in `Responsive` ora esistono in `Semantic`
+(`typography/heading/size/{medium,large,extralarge}`, line-height e
+letter-spacing omologhi, `typography/body/{size,line-height}/large`) come **alias
+al gemello di `Responsive`**, ognuno con la `$description` che dichiara come varia
+— l'obbligo del meccanismo A. I **23 legami dei 14 text style** che puntavano ai
+gemelli sono stati ripuntati sui ruoli: ora ogni style lega `Semantic` (o
+`Typography Variant`/`Component` per il tier componente), e chi cerca «heading
+size medium» lo trova sempre in `Semantic`. Verificato: zero style residui sui
+gemelli, alias corretti su tutti e 11, i 44 ruoli preesistenti restano a un salto
+dalla primitiva. Chiuso di conseguenza anche il buco `body/size/large` che era in
+backlog. I gemelli in `Responsive` restano: sono il portatore dell'asse.
+
+Il resto di questa sezione è il resoconto della discussione com'era prima della
+decisione, e resta come documentazione del ragionamento.
+
+### Com'era
 
 Otto collection: `.Primitives` (132) · `Semantic` (184) · `Responsive` (153, modi
 xs/sm/md/lg) · `Component` (28, un modo) · `Typography Variant` (24, modi
@@ -97,7 +132,7 @@ Il lavoro vero non è quello — è portare in `Semantic` i ruoli tipografici ch
 vivono in `Responsive`, così che chi cerca «heading size medium» lo trovi sempre
 nello stesso posto.
 
-> **Da decidere prima di scrivere altro: A o B.**
+> ~~**Da decidere prima di scrivere altro: A o B.**~~ **Deciso: A.** Vedi sopra.
 
 ---
 
@@ -186,7 +221,7 @@ Tutti misurati il 30/07/2026. Il dettaglio con i numeri sta in
 | **pop non è solo tipografia** | 6 blocchi su 14 cambiano `height`/`max-height` (`.line-clamp`, solo su `#homepage`): non modellati | bassa |
 | **`list-item/line-height` manca** | il kit fa 24 → 26 in pop, Figma non lo modella | bassa |
 | **lo sconfinamento del separatore** | a xs il kit porta il separatore a filo viewport (`margin-left/right: -12px`): non modellato | bassa |
-| `modal/title/line-height` = **37** letterale | unico letterale rimasto in `Component`, senza gemello semantico | bassa |
+| ~~`modal/title/line-height` = **37** letterale~~ | **non è più un difetto**: dal 30/07 sera `modal/title/{font-size,line-height}` sono letterali **di proposito** (26/37 dal kit), con `$description` che lo dice — l'unica decisione di componente senza gemello semantico | — |
 
 ⚠ **`divider` NON è un difetto** — lo è stato scritto per errore e poi corretto. La
 regola nel `@media` *ripete gli stessi valori* della base: nominare le proprietà
@@ -243,6 +278,9 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Gusci di `Figure/Table` (capitolo 4) | 11 fill bianchi non legati rimossi (il kit li dichiara trasparenti) |
 | Pagine → frame (ex capitolo 5) | **interrotto a metà**: 5 set su 29 convertiti in 20 frame (pilota zero-diff; 8 frame con diff di soli conteggi da spiegare), gusci cancellati, frame su «Pagine di esempio» — stato e ripresa in `PIANO.md` |
 | Riordino (fase propedeutica) | page senza WIP (`Backup` = ex Pagine, «Pagine di esempio» nuova casa dei frame), 10 sezioni nominate, 4 randagi eliminati, `.Primitives` privata, page Template (vuota) eliminata — criterio in `PIANO.md` |
+| Scioglimento di `Component` (forma A, Ciclo 0) | 26 token cancellati dopo ripuntamento di 2 style, 425 legami-sorgente e override; collection ridotta a `modal/title/*` (26/37 letterali dal kit); zero dangling verificati — resoconto in §0 |
+| Ciclo Action, prima metà | `button/href`: +22 varianti `disabled` (kit 10341-10372), singleton assorbito (77 istanze) e cancellato; fondo `#fff` del secondary enabled uniformato su 3 set (kit r. 10050); tavola in fila `Button groups · Buttons · Href buttons · Links` — stato e restante in `PIANO.md` |
+| **Tutti i cicli di categoria (30-31/07, notte)** | Action, Input, Navigation, Display (Containment+Data display), Feedback, Overlays e Section **chiusi al primo giro completo**: ~20 difetti kit-decisi corretti, 7 token di componente nuovi (grammatica forma A), 12 ghost ri-ancorati o instradati a zero, ~60 descrizioni, tavole in fila su ogni page. Resoconti per ciclo in `PIANO.md`; i lavori grossi nominati (53 deleted-still-bound ×383 refs su Section, mappa ghost 15×149, Pagine→frame congelato) sono registrati con numeri |
 
 ---
 
