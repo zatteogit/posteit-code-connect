@@ -559,3 +559,46 @@ btn-link btn-xs` compare 23 volte ed e' il bottone testuale piu' diffuso — ma
 allora la xs dovrebbe portarne anche la tipografia: il kit la rende 16/24 peso
 600 senza bordo, Figma 14/30 con bordo 1px. E' modellazione, non resa: va al
 team.
+
+## Decimo atto (31/07): «comanda il kit» sui bottoni testuali
+
+Direttiva dell'utente sulla questione che avevo mandato al team: **comanda il
+kit**. Applicata.
+
+La domanda era se l'asse `Size` di `button/text` potesse portare due classi
+diverse del kit. La risposta e' si', perche' **e' il kit ad averle entrambe**:
+`btn btn-default btn-link btn-xs` compare **23 volte** ed e' il bottone testuale
+piu' diffuso; la stessa cosa senza `btn-link` compare 3 volte. Il problema non
+era la convivenza: era che la `xs` **non corrispondeva a nessuna delle due**.
+
+Era un ibrido: tipografia e bordo di `.btn-default` (14/30, bordo 1px) con
+l'hover di `.btn-link` (underline #4270e4). Allineata a `.btn-link.btn-xs`, che
+il DOM rende **16/24 peso 600, bordo 0** — identico a 375 e a 1200, nessuna
+regola responsive.
+
+Eseguito:
+- **36 label ripuntate** su `component/link/md` (enabled, disabled) e
+  `component/link/md-hover` (hover, pressed). I due stili **esistevano gia'** coi
+  valori esatti — 16/24 Semi Bold, il secondo con l'underline — quindi nessuno
+  stile nuovo. Non toccato `component/button/label/xs` (14/30): ha **54
+  consumatori**, e per le chip e per `button/default` xs quei 14/30 sono giusti
+  (`.btn-xs` e `.switch` del kit).
+- **36 bordi bianchi rimossi.** Erano `#ffffff` 1px *visibili*: su fondo bianco
+  passavano inosservati, su `button/text/on-dark` disegnavano un rettangolo
+  bianco attorno a ogni bottone. Il kit dice `border: 0px`.
+- **4 wrap ancora `FIXED` portati a `HUG`** su `on-white` `Margin=default`:
+  stesso difetto gia' trovato su `on-light`, ma invisibile finche' il testo era
+  a 14 — con il testo a 16 la larghezza congelata e' venuta fuori (82 invece di
+  88). Un valore congelato mente solo quando qualcosa attorno cambia.
+
+Verifica finale: **0 difformi** su 24 varianti campione — 16/24, bordo 0,
+decorazione giusta per stato, raggio 10. Larghezze **80** con `Margin=none` e
+**88** con `Margin=default`, esattamente `icona 24 + gap 4 + label 52 [+ 8]`.
+Controllo: la taglia `default` resta **130** su tutti e tre i set.
+
+**Correzione a quanto scritto nel nono atto:** avevo motivato il raggio 10
+dicendo che «si vede in hover, dove `.btn-default:hover` accende il bordo». Vero
+per l'incarnazione senza `.btn-link`, non per quella che modelliamo, che il
+bordo non ce l'ha. Il raggio resta perche' `core.css:9967` lo dichiara per
+`.btn-xs.btn-default` a prescindere, ma nella famiglia com'e' modellata oggi non
+e' visibile.

@@ -261,11 +261,12 @@ Esito, con la variante `default` tenuta come controllo:
 | `.atom/button-group/chip/*` | 110 | **102** | idem xs |
 | CTA `header-content-extra` | 164 | **156** | **155.53** → resta 0.47, cioè il testo |
 
-Non toccata la famiglia `button/text/*`: lì il padding orizzontale è distribuito
-in modo diverso fra i tre `on-*` e l'asse `Margin` cambia le carte
-(`on-white` e `on-dark` azzerano il padding interno con `Margin=none`,
-`on-light` no). Serve prima il contratto kit dei bottoni testuali, che questa
-misura non copre. In backlog.
+La famiglia `button/text/*` è stata poi allineata anch'essa (v.
+`ELIMINAZIONI.md`, nono e decimo atto): l'asse `Margin` si è rivelato la
+modellazione del selettore fratello adiacente `.btn + .btn-xs.btn-default`
+(`core.css:9974`), quindi era già giusto; la taglia `xs` era invece un ibrido
+fra due classi del kit ed è stata portata su `.btn-link.btn-xs` — 16/24 peso
+600, bordo 0 — per direttiva «comanda il kit».
 
 ### 5.4 Nota di metodo: il root font-size
 
