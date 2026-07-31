@@ -224,11 +224,48 @@ Figma, istanza `button/default/on-light Size=xs Type=primary` (11423:80125):
 **Il testo è giusto** (114 contro 113.53, differenza di sub-pixel). Gli 8px di
 troppo sono un **secondo strato di padding** che il kit non ha, e che sta nel
 `wrap` interno della **famiglia bottoni condivisa** — non nella barra CTA.
+Correggerlo sull'istanza avrebbe nascosto il problema.
 
-Non è quindi un difetto dell'header: è un difetto di `button/*` che si vede
-qui. Correggerlo sull'istanza nasconderebbe il problema sistematico. Va in
-backlog come voce della famiglia bottoni, con questi numeri
-(→ `PIANO.md`, Backlog).
+**Risolto il 31/07, e la diagnosi iniziale era sbagliata.** Sembrava un difetto
+sistematico di tutta la famiglia; il censimento dice il contrario. Sommando i
+**due** wrap:
+
+| taglia | Figma outer + inner | totale | kit | |
+|---|---|---|---|---|
+| `default` | 16+16 &nbsp;+&nbsp; 8+8 | **48** | `.btn{padding:2px 24px}` = 48 | ✔ già giusto |
+| `xs` | 20+20 &nbsp;+&nbsp; 4+4 | **48** | `.btn-xs{padding:2px 20px}` = 40 | ⛔ +8 |
+
+Il difetto era **solo su `Size=xs`**. Su `default` i 48px sono corretti, solo
+distribuiti fra i due contenitori. Un fix «rimuovi il padding interno ovunque»
+avrebbe rotto la taglia default.
+
+Il contratto del kit, verificato su **74 bottoni renderizzati** in quattro
+pagine di produzione: per ogni bottone **senza icona** la larghezza è esattamente
+`2×padding + 2×bordo + testo`, con **delta 0.00** su tutte le taglie; con
+l'icona si aggiungono `icona 24 + gap 4` (caso decisivo: `pad 24 · bordo 1 ·
+icona 24 · gap 4 · testo 170.5` = **248.5** esatti). Nessun secondo strato.
+
+Eseguito: `paddingLeft`/`paddingRight` del `wrap` interno legati a
+`Semantic:spacing/gap/none` su **24 varianti** — le 8 `Size=xs` di
+`button/default/on-light`, le 8 di `on-dark`, le 4+4 di
+`.atom/button-group/chip/{single,multiple}` (che hanno lo stesso contratto,
+`.switch .lever` = `0.125rem 1.25rem`). Il `gap` di 4 fra icona e testo **resta**:
+è quello giusto, ed è l'`itemSpacing`, non il padding.
+
+Esito, con la variante `default` tenuta come controllo:
+
+| | prima | dopo | kit |
+|---|---|---|---|
+| `button/default/*` Size=xs | 124 | **116** | 40 + 2 + 24 + 4 + testo |
+| `button/default/*` Size=default *(controllo, non toccata)* | 130 | **130** | 48 + 2 + … ✔ |
+| `.atom/button-group/chip/*` | 110 | **102** | idem xs |
+| CTA `header-content-extra` | 164 | **156** | **155.53** → resta 0.47, cioè il testo |
+
+Non toccata la famiglia `button/text/*`: lì il padding orizzontale è distribuito
+in modo diverso fra i tre `on-*` e l'asse `Margin` cambia le carte
+(`on-white` e `on-dark` azzerano il padding interno con `Margin=none`,
+`on-light` no). Serve prima il contratto kit dei bottoni testuali, che questa
+misura non copre. In backlog.
 
 ### 5.4 Nota di metodo: il root font-size
 

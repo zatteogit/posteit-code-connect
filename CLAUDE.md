@@ -93,7 +93,7 @@ Chiusa anche la **barra carrello**: `header/cart-bar` set 11465:333
 `component/cart/title{,-strong}` come fondamenta — **i 4 ambiti sono coperti.**
 
 **Restano**: variante **xs** della barra carrello (a xs il titolo va a capo,
-41 → 61); il padding di troppo della famiglia bottoni (backlog, alta); render
+41 → 61); il contratto kit dei bottoni testuali (`button/text/*`); render
 1192 di `header/VOL`; ghost da consolidare; bottoni on-*; rename Code Connect;
 rifacimento Backup; conversione Pagine → frame interrotta a metà (5/29 set,
 congelata in PIANO.md cap. 5).

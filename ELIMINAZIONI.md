@@ -461,3 +461,53 @@ e prezzo — sta dentro la stringa; in Figma sparisce. Rimesso come `itemSpacing
 di 4 legato a `spacing/gap/xs`: 4px è la larghezza dello spazio a Inter 16.
 Il sintomo è una parola attaccata alla successiva, e si vede solo a schermo:
 nessun censimento numerico lo rileva.
+
+## Nono atto (31/07): il padding di troppo dei bottoni xs
+
+Il CTA dell'header a 164 contro i 155.53 del kit era il sintomo; la causa stava
+nella famiglia bottoni. **La prima diagnosi era sbagliata**, e il censimento
+l'ha corretta prima che diventasse un danno.
+
+Sembrava che ogni bottone Figma avesse uno strato di padding in piu'. Sommando
+i **due** wrap:
+
+| taglia | Figma outer + inner | totale | kit |
+|---|---|---|---|
+| `default` | 16+16 + 8+8 | **48** | `.btn{padding:2px 24px}` = 48 ✔ |
+| `xs` | 20+20 + 4+4 | **48** | `.btn-xs{padding:2px 20px}` = **40** ⛔ |
+
+Su `default` i 48px erano gia' giusti, solo distribuiti fra i due contenitori.
+Il difetto era **solo su `Size=xs`**: un fix «rimuovi il padding interno
+ovunque» avrebbe rotto la taglia default. E' il motivo per cui il giudizio resta
+al loop principale e l'agente porta numeri, non conclusioni.
+
+**Il contratto del kit, misurato su 74 bottoni renderizzati** in quattro pagine
+di produzione (myposte, cerca-spedizioni, posteid, form-01): per ogni bottone
+**senza icona** la larghezza e' esattamente `2×padding + 2×bordo + testo`, con
+**delta 0.00** su tutte le taglie. Con l'icona si aggiungono `icona 24 + gap 4`
+— caso decisivo: `pad 24 · bordo 1 · icona 24 · gap 4 · testo 170.5` = **248.5**
+esatti. Nessun secondo strato di padding esiste nel kit.
+
+Eseguito: `paddingLeft`/`paddingRight` del wrap interno legati a
+`Semantic:spacing/gap/none` su **24 varianti** — le 8 `Size=xs` di
+`button/default/on-light`, le 8 di `on-dark`, le 4+4 di
+`.atom/button-group/chip/{single,multiple}` (stesso contratto: `.switch .lever`
+= `0.125rem 1.25rem`). Il `gap` di 4 fra icona e testo **resta**: e' l'
+`itemSpacing`, ed e' quello giusto.
+
+Esito, con `Size=default` tenuta come controllo:
+
+| | prima | dopo | kit |
+|---|---|---|---|
+| `button/default/*` xs | 124 | **116** | 40+2+24+4+testo |
+| `button/default/*` default (controllo) | 130 | **130** | 48+2+… ✔ |
+| chip | 110 | **102** | idem xs |
+| CTA dell'header | 164 | **156** | **155.53** → resta 0.47, il testo |
+
+Peso del cambio, censito prima: 388 istanze di `button/default/on-light`, 5 di
+`on-dark`, 35+5 delle chip. Le istanze seguono i main, quindi si sono corrette
+da sole; il ridisegno delle larghezze e' l'esito voluto, non un danno.
+
+Non toccata la famiglia `button/text/*`: li' il padding e' distribuito in modo
+diverso fra i tre `on-*` e l'asse `Margin` cambia le carte. Serve prima il
+contratto kit dei bottoni testuali. In backlog.

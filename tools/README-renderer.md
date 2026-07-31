@@ -58,3 +58,17 @@ Due accorgimenti che hanno fatto la differenza:
 Una lettura statica del CSS non basta e può contraddire il render: su
 `bootstrap.css:1081` c'è `html{font-size:10px}`, ma il DOM dice **16px** su
 tutte le pagine. Il DOM decide.
+
+## Scomposizione dei bottoni (`probe_buttons.js`)
+
+Aggiunto il 31/07 (v. `ELIMINAZIONI.md`, nono atto). Misura **ogni** `.btn`
+renderizzato in un gruppo di pagine e ne scompone la larghezza in
+`padding + bordo + [icona + gap] + testo`. La larghezza del **solo testo** si
+prende con un `Range` sul nodo di testo: il bounding box del bottone comprende
+padding e icona, e sommare a occhio porta a diagnosi sbagliate.
+
+Serve quando un componente Figma e' piu' largo del kit e non si sa quale strato
+lo allarga. Su 74 bottoni ha dato la regola in una riga — senza icona la
+larghezza e' esattamente `2×padding + 2×bordo + testo`, delta 0.00 — e ha
+mostrato che il difetto sospettato «su tutta la famiglia» era in realta' solo
+sulla taglia `xs`.
