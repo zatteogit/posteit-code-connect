@@ -18,3 +18,20 @@ risolvere gli include. Flusso usato per la verifica degli header
 
 Le altezze si misurano al pixel dal PNG (v. sessione: fedbar 44,
 navbar 52 xs / 64 sm+).
+
+## Misure dal DOM (Playwright)
+
+`measure_kit.js` e `detail_probe.js` sono gli script della verifica 31/07
+(settimo atto di ELIMINAZIONI.md): misurano gli header del kit dal DOM
+renderizzato — `getComputedStyle` + `getBoundingClientRect` sulle pagine di
+produzione, screenshot d'elemento a scala 4x per i dettagli (anello del
+bollino, badge campanella).
+
+Prerequisiti: server del kit attivo su :8077 (v. sopra) con le pagine
+inlinate (`__render_home.html`, `__render_myposte.html` da
+`/pages/posteit-area/private/myposte/index.shtml`, `__render_scheda.html`);
+`npm i playwright-core` in una dir di lavoro; Chromium in
+`/opt/pw-browsers/chromium-1194/chrome-linux/chrome` (adattare il path).
+Output: `kitmeas/measures.json`, `kitmeas/details.json` + PNG di riscontro.
+Nota: gli script scrivono accanto a sé (`__dirname`) — eseguirli da una dir
+di lavoro, non da dentro il repo, per non sporcare l'albero.
