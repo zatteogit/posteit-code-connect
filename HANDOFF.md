@@ -3,27 +3,42 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
-risparmiata, non un adempimento.
-
-> ## ⚠ Se riprendi ora, leggi prima questo
+> ## ⚠ Stato al 31/07 sera — PR #5 MERGED in `main` (commit 6cf5802)
 >
-> La decisione sull'architettura delle collection è stata **presa ed eseguita
-> il 30/07 sera: forma A** — i componenti consumano `Semantic` direttamente,
-> `Component` si è sciolta nei bersagli reali ed è ridotta a
-> `modal/title/{font-size,line-height}`, l'unica decisione di componente senza
-> gemello semantico. Il resoconto con i numeri sta in [§0](#0-larchitettura-delle-collection-decisa-ed-eseguita-forma-a);
-> il lavoro che resta del Ciclo 0 è in `PIANO.md`.
+> **Parti da `CLAUDE.md`** (memoria operativa auto-caricata: direttive, metodo,
+> fatti kit misurati, nodi Figma chiave, aperture) e carica la skill
+> `figma-code-sync` + `figma-use` prima di qualunque scrittura. Questo file da
+> qui in giù è la **storia** delle decisioni (forma A, cicli, censimenti) e
+> resta valido come contesto, non come stato.
+>
+> **Chiuso e merged**: forma A eseguita (§0); tutti i cicli di categoria;
+> copertura bidirezionale kit↔Figma (`COPERTURA.md` 11/11 + censimento inverso
+> con eliminazioni provate in `ELIMINAZIONI.md`, 7 atti); deleted-bound a zero
+> su tutto il file; pulizia strutturale (href sciolto, header per ambito,
+> pop ripristinato); **header identici al kit** verificati col renderer locale
+> (`tools/ssi_inline.py` + Playwright, misure dal DOM) e chiusi a scala 1
+> sulla board vera: `header/pubblica` (default / scrolled / scrolled-cta),
+> `header/privata` (barra gialla singola), `header/VOL` — bollino utente,
+> button Menu, campanella e padding riportati ai valori misurati.
+>
+> **Aperture** (dettaglio in `PIANO.md` e in coda a `ELIMINAZIONI.md`):
+> 4 ambiti header da modellare (carrello, landing, iniziative,
+> app/registrazione); pixel-diff residui (logo 185 vs 194, lente −12 vs −16,
+> CTA 164 vs 155); ghost da consolidare; bottoni on-*; rename Code Connect;
+> rifacimento Backup; coppia duplicata `menu-icon-bg` da unificare; la
+> conversione **Pagine → frame resta interrotta a metà** (5 set su 29,
+> stato congelato in `PIANO.md` cap. 5, diagnosi degli 8 diff mai fatta).
+>
+> **Regole vive**: se non è nel kit si elimina (ma prima la regola dell'ancora,
+> stati dinamici compresi); niente pubblicazione in Figma senza decisione
+> umana; chiusura solo con screenshot a scala 1 della board vera contro il kit
+> renderizzato alla stessa larghezza; `__render_*.html` mai committati.
 
-**Dal 30 luglio il lavoro è governato da `PIANO.md`**, riscritto in giornata: non
-più capitoli ma **cicli**. Prima le fondamenta portate a perfette (**Ciclo 0**,
-aperto), poi una categoria alla volta (Action per prima) sempre con lo stesso
-ciclo: verifica contro il codice → contro i criteri della skill → responsive
-contro il kit → ordine della tavola → chiusura con backlog (costo e priorità) e
-retrospettiva della skill. Leggi prima quello; questo file resta il come e lo
-stato. Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo
-sullo stesso file. Attenzione: la conversione **Pagine → frame è interrotta a
-metà**, stato congelato in `PIANO.md`.
+**Dal 30 luglio il lavoro è governato da `PIANO.md`**: non più capitoli ma
+**cicli** — verifica contro il codice → criteri della skill → responsive contro
+il kit → ordine della tavola → chiusura con backlog e retrospettiva della skill.
+Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo sullo
+stesso file.
 
 ---
 

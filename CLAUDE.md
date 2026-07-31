@@ -74,7 +74,8 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 4 ambiti header da modellare (carrello, landing, iniziative,
 app/registrazione); pixel-diff residui (logo 185 vs 194, lente −12 vs −16,
 CTA 164 vs 155); ghost da consolidare; bottoni on-*; rename Code Connect;
-rifacimento Backup; coppia duplicata menu-icon-bg da unificare.
+rifacimento Backup; coppia duplicata menu-icon-bg da unificare; conversione
+Pagine → frame interrotta a metà (5/29 set, congelata in PIANO.md cap. 5).
 
 ## PR e routine
 
