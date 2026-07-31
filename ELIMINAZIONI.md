@@ -25,12 +25,18 @@ sezioni difformi, componenti fuori categoria — si può fare di meglio.»
    15 cresce): `media-wizard` bis (2781:4610, ora accanto all'ufficiale su
    Section), `banner md` (2672:7326, in Banner campagna), `file-upload` bis
    (2606:5641, in Input/Uploads) — tutti marcati «da consolidare».
-5. **Header**: `main-header-DTO` rinominato **`header/parti`** («DTO» era
-   nome-progetto senza riscontro kit). Accertata architettura doppia:
-   header/pubblica = composito per stato dagli atomi (12 istanze vive),
-   header/parti = famiglia parti per ambito×breakpoint×logged (4+4 vive).
-   La fusione in una sola famiglia è la voce 2 del registro (nota: il set
-   parti riporta «existing errors» interni da bonificare).
+5. **Header: famiglia unica ESEGUITA** (registro voce 2 chiusa). Demoliti
+   `main-header-DTO` (59 varianti — nome-progetto senza riscontro kit,
+   errori interni di set), `header/privata` (lo stato logged-in del
+   composito la copre) e `header/privata/xs`. Le 4 istanze vive della
+   striscia federata su PdE erano **sovrapposte al pixel** alla row fedbar
+   del composito adiacente (y0/h44, entrambe visibili): rimosse senza
+   cambiare un pixel di rendering. Sopravvissuti: **`header/pubblica`**
+   (LA testata: fedbar+navbar per stato, dagli atomi) e
+   `header/VOL-dispositive-preventivi` (+xs) per i flussi
+   (navbar-content-app-flusso.html). Tutti traslocati con gli atomi
+   .atom/top-menu-*/user nella sezione Headers di Navigation. Su Backup
+   restano 38 istanze orfane della famiglia demolita (da rifare).
 6. **Sezioni normalizzate**: Feedback in fila (Messages · Progress · .tag),
    Input compattata (ghost dentro Uploads), Action ricompattata dopo lo
    scioglimento (Button groups · Buttons · Links).
