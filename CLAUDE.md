@@ -20,6 +20,20 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   ambito**: risolto dall'utente il 31/07 rifacendo l'header come famiglia unica.
   Riusando atomi e building block esistenti (es. famiglia button, icon button).
 - Su lavori grossi usare agenti con modello/effort commisurati.
+- **Auto-layout finché è possibile.** Un frame posizionato in assoluto è
+  l'eccezione da giustificare, non il default: vale per i componenti *e* per i
+  contenitori di composizione. Chi non lo usa lascia un layout che non regge il
+  primo cambio di contenuto. Gli strati decorativi (sfondi, pattern, pulsanti
+  flottanti) stanno in `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore
+  auto-layout, non in un genitore senza layout.
+- **Ordine della tavola, sempre, dopo ogni scrittura** (passo 4 del ciclo, ed è
+  il passo che salto): se una scrittura cambia una dimensione, la fila sotto va
+  ricollocata. Cancello di accettazione: **zero sovrapposizioni fra fratelli e
+  niente fuori dai bordi della section**, misurato, non guardato.
+- **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
+  ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
+  correttamente** oppure **ripuntare le istanze a un componente vivo**
+  (`swapComponent`) e poi lasciarlo morire.
 
 ## Come si costruisce un asset complesso (lezione del 31/07)
 

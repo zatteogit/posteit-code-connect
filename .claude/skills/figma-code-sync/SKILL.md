@@ -374,9 +374,17 @@ breakpoints at once.
   were already correct.
 - **Rebuilding into one family orphans the old mains.** They become `parent:
   null` ghosts — alive only because instances still point at them, and in that
-  state append and slot writes are unreliable (§6b). Re-anchor them onto the
-  canvas in a named lane with a description saying what supersedes them; delete
-  only after the instances are migrated.
+  state append and slot writes are unreliable (§6b). **Do not re-anchor a ghost
+  onto the canvas to work on it.** `page.appendChild(main)` makes the writes
+  behave again, which is why it is tempting, and it is still the right *escape
+  hatch* when you must edit a ghost you intend to keep — but as a habit it
+  resurrects components that were removed on purpose, and they come back onto
+  the board as clutter nobody dares delete. The disposal order is the other way
+  round: **migrate the instances first** — `swapComponent` onto the live
+  component, which sticks even inside ghost mains (§6b) — and the ghost then
+  dies of having no references. If the old component is genuinely still needed,
+  **rebuild it properly** as a first-class component rather than reviving the
+  corpse.
 - **An explicit mode on the *main* pins every instance of it, everywhere.** The
   mirror image of the trap above, and worse, because it looks like diligence.
   `setExplicitVariableModeForCollection` on a component set does not merely
@@ -502,6 +510,49 @@ Close with an acceptance gate rather than a report: run the classifier before
 declaring a board done, and treat a non-empty raw-leaf list the way you would a
 failing test. → [template-composition.md](references/template-composition.md)
 
+### Auto-layout is the default; absolute positioning is the exception you justify
+
+Not a style preference — a correctness one. A frame with `layoutMode: "NONE"`
+holds its children at coordinates that were true for one content length, and
+nothing maintains them afterwards: the first real string, the first added row,
+the first token change leaves overlapping or floating children, silently. It is
+the same failure as a hand-written specimen label (§1), one level up.
+
+Convert rather than tolerate, and note that **an absolutely-positioned child is
+still fine — inside an auto-layout parent.** Floating close buttons, background
+plates and decorative pattern bands belong in `layoutPositioning: 'ABSOLUTE'`
+within a parent that lays out the *content*; they do not justify leaving the
+parent unlaid-out. On one panel the two variant roots were `NONE` with
+everything absolute; converting them meant one auto-layout column plus two
+absolute decorative layers, and the render was identical to the pixel.
+
+**Where two siblings need different insets, that is a missing container, not a
+reason to give up.** A full-bleed header above a body inset by 48/24 cannot be
+expressed with one padding, so the body gets a wrapper carrying its own padding.
+One extra node buys a layout that survives editing.
+
+### Tidy the board in the same breath as the write
+
+The step that gets skipped, every time, because the write "worked". **Any write
+that changes a size changes the layout around it**, and a canvas is not
+auto-layout: neighbours do not move out of the way. Setting four preview columns
+from a fixed height to `HUG` on one file grew them by ~200px each and pushed
+them straight through the row of components underneath — six overlapping pairs,
+invisible in every per-node census, obvious the moment a human looked at the
+board.
+
+> **Acceptance gate for a board, alongside the raw-leaf list: zero overlapping
+> sibling pairs, and nothing outside the section bounds.** Both are four lines of
+> arithmetic over `x/y/width/height` — compare every sibling pair for
+> intersection, then compare each child's extent against the parent's. Run it
+> after the write, not at the end of the session.
+
+Reflow deliberately when it fires: lay the rows out on a fixed grid (margin,
+gutter within a row, a larger gap between rows), place each row at the running
+`y`, and resize the section to the content. And if a lane holds things that are
+on their way out, **say so in a label on the canvas** — an unexplained row of
+superseded components reads as live material to everyone but its author.
+
 ## 5. Tokens — the short version
 
 Full detail in [token-architecture.md](references/token-architecture.md). The
@@ -601,6 +652,7 @@ result.
 | **The user's selection is not readable** | `figma.currentPage` resets to the *first* page on every `use_figma` call, so `currentPage.selection` returns an empty array for a page the user is not on — a plausible "nothing selected" rather than an error. `get_metadata`'s documented "Currently selected nodes" block did not appear either. When someone says "look at the selected node", ask for a name or id instead of hunting. |
 | **An ABSOLUTE-positioned child in auto-layout can render offset from its declared `x`/`y`** | Four ellipses read `y: 0` relative to their parent while `absoluteRenderBounds` (and the render) put them **32px higher** — each ring landed on the variant above, the first floated outside the set. Setting `y = 0` again read back as applied and changed nothing. The export was blamed on cache; three identical exports later the truth was in `absoluteRenderBounds`. **Fix by delta**: `child.y += parent.absoluteBoundingBox.y - child.absoluteBoundingBox.y`, then re-read the bounds. Repeated identical exports are evidence about the render, not about a stale cache — the export's own size is the tell (it matched the *old* bounds exactly). |
 | **`layoutSizingHorizontal = 'FILL'` on an instance can report `FILL` and keep the old width** | A cloned instance stuck at 286px inside a 478px auto-layout parent, read back `sizing=FILL`, and survived a re-apply and a `layoutGrow` copy from its working twin. Replacing it with a **fresh clone of the working original** resolved to 478 immediately. When a sizing write does not converge, stop tuning properties and re-clone. |
+| **`primaryAxisSizingMode = 'FIXED'` freezes the size the frame happens to have *at that instant*** | Converting `layoutMode: "NONE"` → auto-layout, the obvious order is layout mode, then sizing mode, then padding/gap/absolute children. It is wrong: the moment you set `FIXED`, the frame has already collapsed to its hugged content with **no padding yet and every child still in flow**, and that transient number is what gets frozen. A 720-tall panel came back **570** — exactly its 546px content plus the 24px close button that had not been made `ABSOLUTE` yet — and a second one froze at the hugged 790 instead of its fixed 720. Nothing errors; the frame simply is the wrong height, and if you only diff the children you will not see it. **Set padding, gap and `layoutPositioning: 'ABSOLUTE'` first, then restore the explicit size last with `resize()`** — which sets `FIXED` on its own anyway. Baseline the *parent* boxes too, not just the leaves: here every leaf was right and only the containers had moved. |
 | **Hugging a variant: the axis depends on the layout direction** | To make variant frames hug width-bound content, a VERTICAL component wants `counterAxisSizingMode = 'AUTO'` — but on a HORIZONTAL one that same property is the **height**, and setting it collapsed a 64px bar to 32 (restored by re-binding `height` to its token). Check `layoutMode` first; the property name does not name the axis. |
 | **Presentation-mode clipping mimics missing content** | With an explicit lg mode, rows bound to a width variable resolved 1200px inside variant frames fixed at 767: fedbar actions and the search circle simply were not in the export. Reads said `visible=true` and bindings were live — nothing was hidden, it was **out of bounds**. After `setExplicitVariableModeForCollection` on a main, resize/hug the variant frames and the set, or the board shows a truncated lie. |
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
