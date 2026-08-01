@@ -1242,3 +1242,78 @@ svista isolata, è **la classe di errore che questo compromesso lascia aperta**.
 E probabilmente è anche l'origine di 743 a xs: 743 è il *contenuto* alla cima della
 banda, cioè un numero **senza gutter** messo in un ruolo di **base**, che le richiede
 **con**. Lo stesso scambio, un piano più su.
+
+## Quindicesimo atto (01/08): la griglia ribasata, e la previsione che sottostimava
+
+Chiusa la decisione parcheggiata al n. 12 e con essa le tre voci che ne dipendevano.
+I criteri li ha dati l'utente — **fedeltà di resa rispetto al kit** e **praticità
+d'uso** — e per una volta puntano dalla stessa parte.
+
+### La decisione: base xs = 767 / 743
+
+- **Fedeltà.** A xs il `.container` è fluido: il kit non ha *un* numero. L'unico
+  valore **intrinseco al breakpoint** è il tetto della banda (767 esterno, 743 di
+  contenuto). 390 è una scelta di **dispositivo**, e ha già il suo token
+  (`tech/container/default-width`): metterlo anche nella griglia collasserebbe una
+  distinzione che il file fa apposta — «la banda xs arriva a 767» e «xs lo prototipiamo
+  a 390» sono due cose vere e diverse.
+- **Praticità.** 767 **alza** tutti i valori, quindi i clamp si allentano: nessun nodo
+  viene stretto. 390 li avrebbe abbassati di quasi metà, forzando a rimpicciolire
+  decine di varianti xs e a ridisegnare ogni board.
+
+A `sm` non c'era niente da decidere: 743 → **744**, che è Bootstrap.
+
+### L'esecuzione
+
+48 valori riscritti (24 token × 2 modi), con una guardia che aborta se i 24 token non
+partono **tutti** dalla base 743 a xs e sm, **e** se md/lg non combaciano già con 964 e
+1164 — cioè che rifiuta di lavorare se il file non è nello stato che la diagnosi
+descrive. Script atomico, quindi un abort non applica niente.
+
+Firma geometrica stivata con `setSharedPluginData` e riletta **in call separata** su
+**114 nodi** in tre page. **12 si sono mossi, tutti in crescita**, tutti verso il valore
+misurato:
+
+| dove | cosa | da → a |
+|---|---|---|
+| `Card/trendy/single` xs ×2, `Card/trendy/stretch` ×2 | `minWidth`/`maxWidth` su `content/col-12` | 719 → **743** |
+| `Card/trendy/single` sm ×2 | idem | 719 → **720** |
+| `boxes + button` + `tabella` (Section, xs) | `width` su `content/col-6` | 348 → **360** |
+| `container` (Section, sm) | `width` su `container/col-12` | 743 → **744** |
+| `content` (Section, sm) · `Column` (xs) · ghost `media-wizard` (sm) | clamp | +1 / +4 / +1 |
+
+Poi **19 board** riportate al clamp corretto — 15 su Containment, 4 su Section — e
+**6 clamp letterali sostituiti da legami** (`pill-showcase` ×2, `cosa-ti-serve`).
+Residuo 719 su Containment: **zero**.
+
+Cancello della tavola a **due livelli** dopo ogni scrittura: zero sovrapposizioni fra
+sezioni, zero fra fratelli, zero margini negativi, zero materiale sciolto. Nessuna
+sezione da rifilare: le altezze che si sono mosse (`banner-campagna` 619,4 → 631,
+`Card/detailed/bg-stretch` 579 → 555) sono **riflussi di contenuto** dentro board che
+non hanno cambiato posizione.
+
+### La lezione: una previsione sui soli legami diretti sottostima
+
+Prima di scrivere avevo censito l'impatto e predetto **9** nodi in movimento. Ne sono
+usciti **12**. I tre in più — `Card/trendy/stretch` ×2 e `Column` — non legano un token
+di griglia: legano `component/card/default/stretch-max-width`, che **è un alias** su
+`tech/grid/width/content/col-12`.
+
+> **Una previsione d'impatto che guarda i soli legami diretti non è una previsione: è
+> un limite inferiore.** Il raggio d'azione di un token è la chiusura transitiva dei
+> suoi alias entranti, e va calcolata *dentro* lo script di previsione, non ricordata.
+> L'errore è innocuo quando i valori salgono — qui la sorpresa è stata «tre nodi in più
+> sono cresciuti fino al valore giusto» — e sarebbe stato un danno con valori in
+> discesa: tre restringimenti non annunciati.
+
+Utile che l'errore sia caduto dal lato sicuro **per costruzione**, non per fortuna:
+la decisione di prendere 767 invece di 390 garantiva che ogni clamp si allentasse.
+**Quando si sceglie fra due valori ugualmente difendibili, sceglie quello i cui errori
+sono recuperabili.**
+
+### Il residuo, che è di natura diversa
+
+Su Section restano **20 nodi larghi 719** — `Accordion Search`, `Content`, `Row`, `List`
+dentro `Footer > Footer Container > Main Content Container`. **Non legano niente**: è
+una composizione con la larghezza digitata a mano quando 719 era la base. Non toccati:
+non è un componente, è una tavola, e va guardata dal ciclo che la possiede. In backlog.

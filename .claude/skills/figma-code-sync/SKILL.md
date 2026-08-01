@@ -95,6 +95,23 @@ after, so "it looks fine" is never the evidence.
    in one file, and every guard in it is there because it failed against a real
    file first.
 2. **Change** the smallest unit that propagates furthest (§2).
+
+> **Predict the blast radius before a mass token write — and predict it through the
+> alias graph, not the direct bindings.** A census of nodes bound *directly* to the
+> tokens you are about to change is a **lower bound**, not a prediction: on one file it
+> said 9 nodes would move and 12 did, the extra three reaching the token through a
+> component-tier alias. A token's reach is the transitive closure of its inbound
+> aliases, and that closure belongs *inside* the prediction script, not in your memory
+> of the file. Emit, per node, the field, the effective mode, the sizing mode and the
+> predicted effect (`grows` / `shrinks` / `none`) — a `maxWidth` that rises clamps
+> nothing, a `minWidth` that rises pushes, and only the sizing mode tells you which.
+>
+> **Then, where two defensible values exist, prefer the one whose errors are
+> recoverable.** Rebasing that grid upward meant every clamp loosened, so the
+> three unpredicted nodes merely grew to the correct width; the same
+> under-prediction with a downward rebase would have been three silent
+> shrinkages. Choosing the safe direction is worth more than trusting the
+> forecast, because the forecast is the thing that just failed.
 3. **Re-census** identically. The delta is the report.
 4. **Prove nothing broke** with a geometry signature
    ([verification.md](references/verification.md)), not a glance at a screenshot.

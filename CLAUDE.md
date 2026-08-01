@@ -266,13 +266,23 @@ riga = box del .container   |   box col-N = (N/12)×riga (CON gutter)   |   cont
 - I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**
   (`tech/container/default-width` xs = 390 perché su 390 si prototipa).
 
-Ne restano **due cose di natura diversa**: a `sm` la base vale 743 dove il vero è
-**744** — difetto oggettivo, e la prova è la forma dell'errore (con 744 tornano le
-colonne 1-6 e sbagliano le 7-12; con 743 tornano tutte, ed è la colonna xs copiata);
-a `xs` il kit **non ha un vero** (container fluido), quindi la base è una **scelta di
-prototipazione** fra 390 e 767 → **Parcheggio n. 12**, non un bug. Le descrizioni dei
-24 token, che dicevano «gutter inclusi» su *entrambe* le famiglie, sono state riscritte:
-era la descrizione, non il valore, il primo difetto.
+**Ribasata il 01/08** (atto 15): `sm` 743 → **744** (Bootstrap), `xs` 743 → **767**
+(Parcheggio 12, decisa sui criteri *fedeltà* + *praticità*). A xs il container è fluido,
+quindi l'unico numero **intrinseco al breakpoint** è il tetto della banda; 390 è una
+scelta di **dispositivo** e ha già il suo token — e 767 alza i valori, quindi i clamp
+si allentano invece di stringere. 48 valori con guardia, **114 nodi** riletti in call
+separata, **12 mossi, tutti in crescita**; poi 19 board riportate al clamp corretto e
+6 clamp letterali sostituiti da legami. Le descrizioni dei 24 token, che dicevano
+«gutter inclusi» su *entrambe* le famiglie, sono state riscritte: era la descrizione,
+non il valore, il primo difetto.
+
+> **Una previsione d'impatto sui soli legami diretti è un limite inferiore, non una
+> previsione.** Predetti 9 nodi, mossi 12: i tre in più arrivavano da un **alias**
+> (`stretch-max-width` → `content/col-12`). Il raggio d'azione di un token è la
+> chiusura transitiva degli alias entranti, e va calcolata *dentro* lo script di
+> previsione. Qui l'errore è caduto dal lato sicuro **per costruzione** — 767 fa
+> allentare ogni clamp: **fra due valori ugualmente difendibili, scegli quello i cui
+> errori sono recuperabili.**
 
 > **Contro-regola all'«indicizza per valore»**: quella dice *dove* sta un numero, non
 > *perché*. Una differenza costante fra due famiglie è tanto la firma di un errore
