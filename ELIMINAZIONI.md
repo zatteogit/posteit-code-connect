@@ -794,3 +794,69 @@ legami, non una misura diretta.
 è pinnata a `lg`. Il nome contiene `lg`, quindi il pin non contraddice il nome —
 ma quella variante dichiara di valere anche per md e sm, e a quei due modi rende
 comunque i valori di lg. Diverso dai quattro difetti, e da guardare al ciclo.
+
+### Seguito: la «collection non locale» era una `Theme` cancellata, e i pin erano 17
+
+La riga qui sopra diceva che il pin a collection non locale stava su
+`.atom/list/content-item`. **Era incompleto, e la correzione è la parte
+interessante.** Scandagliate anche Action, Data display, Input e Section per
+intero (non solo i primi 30 nodi): i componenti pinnati a
+`VariableCollectionId:120:8381` sono **17**, con **due modeId diversi**, e sono
+la famiglia su cui questo progetto ha lavorato di più:
+
+| page | componenti | modo |
+|---|---|---|
+| Action | 11 — `button/default/{on-light,on-dark}`, `button/icon/{on-light,on-dark}`, `button/text/{on-white,on-light,on-dark,on-brand}`, `button-group/{default,chip}`, `link/default` | `120:0` |
+| Section | 4 varianti `hero-homepage` + il ghost `banner md` | `158:1` / `120:0` |
+| Navigation | `.atom/list/content-item` | `120:0` |
+
+Data display e Input: **zero pin di qualunque tipo**.
+
+**Che cos'è `120:8381`.** `getVariableCollectionByIdAsync` la risolve: si chiama
+**`Theme`**, `remote: false`, **un solo modo `Value` = `120:0`**. Non compare in
+`getLocalVariableCollectionsAsync`. È una collection **cancellata che risolve
+ancora per id** — il deleted-still-bound un piano più su, a livello di
+*collection*. E ne esiste una **viva con lo stesso nome**, `10858:38`, coi modi
+`light`/`dark`, che quei componenti consumano davvero. Due `Theme`: una
+raggiungibile dal picker, una no. Stessa forma della collisione `neutral/95`
+chiusa il 01/08, un livello più su.
+
+Nota nella nota: le 4 varianti `hero-homepage` erano pinnate al modo **`158:1`**,
+che **non è** l'unico modo della collection morta. Modo inesistente **di** una
+collection cancellata.
+
+### La guardia che ha impedito l'errore
+
+Stavo per usare un argomento a priori — *una collection cancellata non ha
+variabili, quindi da lì non può risolvere niente* — e sarebbe stato **sbagliato**.
+Al posto suo, una guardia che risolve i valori **prima** di scrivere: enumera
+ogni legame del sottoalbero, conta quanti risolvono dalla collection morta, e
+`throw` se sono più di zero. Lo script è atomico, quindi un abort non applica
+niente.
+
+Ha fatto abortire il primo tentativo su Section: **`banner md (ghost
+ri-ancorato)` ha 2 legami che dalla collection morta risolvono davvero.** E sono
+due nomi già aperti nel backlog, che ora hanno un indirizzo:
+
+- **`banner/campaign/shadow`** — «l'unico morto non ricablato», parcheggiato
+  perché la catena diceva `raised` ma blur e spread valgono 0;
+- **`component/action/button/icon/enabled`** — quello che la **libreria icone
+  pubblicata** lega e che da questo file non è riparabile.
+
+Vivono entrambi **dentro la `Theme` cancellata**. Il pin `Theme=120:0` su quel
+ghost è ciò che sceglie il modo con cui vengono risolti: lì il pin **non è
+inerte**, ed è stato **lasciato**.
+
+### Esito
+
+**16 pin su 17 rimossi**, uno lasciato di proposito. Su tutti e 16, prima della
+scrittura, l'enumerazione dei legami: **246** su Action (11 componenti), **175**
+sulle 4 varianti `hero-homepage`, **9** su `.atom/list/content-item` — e
+**zero** che risolvano dalla collection morta, zero irrisolti.
+
+Verifica geometrica in call separata contro la firma stivata: **0 differenze**
+su 11 nodi (Action), 4 (Section), 1 (Navigation). Le varianti `hero-homepage`
+hanno **conservato** il loro pin legittimo su `Responsive` (lg·md·sm·xs
+coerenti col nome): tolto solo quello morto. Riscansione finale: residuo
+**zero** su Action e Navigation, e su Section il solo `banner md`, che è quello
+che doveva restare.
