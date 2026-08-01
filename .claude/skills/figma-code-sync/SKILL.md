@@ -30,6 +30,17 @@ Drift does not arrive through malice. It arrives through detaching, overriding
 and one-off fixes made under time pressure. Governance documents do not stop it;
 ratchets and censuses do — make the right way the path of least resistance.
 
+> **The design system's own showcase is an anchor source, and the one people forget.**
+> A kit that ships demo/gallery pages *names its components in prose* — section
+> headings, HTML comments, `title` attributes, sample copy. That naming is the system
+> declaring what it considers a component, and it matches the design file's vocabulary
+> far better than class names do. On one census four families sat on the "delete"
+> candidate list until the showcase was read: they were titled there in full
+> («Cards Comparison», «Cards Appuntamento consulente»). **A component named in the
+> showcase is anchored even when it has no dedicated CSS class** — the class may simply
+> be a modifier of a base one. Grep the showcase *before* writing "no anchor found";
+> it costs one search and it is the cheapest evidence in the whole method.
+>
 > **Regola dell'ancora (censimento inverso, 30/07)**: prima di condannare un
 > componente Figma come «inventato», cercare l'ancora nel kit anche nelle
 > **stringhe di contenuto visibile** (testi, label) e negli **equivalenti
@@ -77,6 +88,62 @@ the process had declared closed (31/07):
   that are really out of bounds). Open **every variant** of every set — the one
   never opened is where the garbage lives.
 
+## 0c. Censusing both sides: anchor strength, and the rules that under-report in silence
+
+A full kit ⇄ library census — inventory each side, join them, derive *add / remove
+/ fix* — is worth running once per system. It produced one finding that changed the
+whole plan (**the kit was covered; what was missing was documentation**) and four
+method lessons that generalise.
+
+**The description carrying the anchor is the prerequisite of the census, not
+hygiene.** A component whose `description` names its class and `core.css:line` joins
+mechanically; one that names nothing cannot be joined by any script and lands in
+"no match found" — indistinguishable from a component that really has no anchor.
+On one file 113 families out of 201 cited no kit class and 68 had no description at
+all, and more than half the "unmatched" rows had simply nothing to read.
+**The join is the metric**: rerun it after each batch of descriptions and count the
+rows that moved. Writing an anchor is not documentation work — it is what makes the
+system measurable.
+
+**Fourth axis: the strength of the anchor.** "The class exists in the CSS" is not
+the question. The question is *which markup renders it, and does any page include
+that markup*. Kits accumulate **dead includes** (present, included by nothing) and
+**demo-only includes** (rendered solely by the showcase). Classify every anchor as
+production / demo-only / dead before you call anything unanchored — on one file a
+whole family had been built from includes **no page includes**. The payoff is that
+the removal list stops being a guess: derived from anchor strength, *no family out
+of 199* turned out to be anchored exclusively to dead material, and the only real
+question left was what to do with the demo-only ones.
+
+> **A census rule that filters candidates by an assumption about their *shape*
+> under-reports in silence.** It happened twice in one session, in opposite
+> directions. (1) A breakpoint field was read by taking the **first token** of the
+> name, so `md-lg` was filed as `md` — fixed by a membership test, not a prefix
+> test. (2) A class extractor required **at least one hyphen**, so `.breadcrumb`,
+> `.progress`, `.lever`, `.toggles`, `.switch`, `.media`, `.table` and `.kind`
+> vanished, and six families were reported as "citing no kit class" when all six
+> were correct. Both failures reported a clean, plausible, smaller number — no
+> error, no warning. The reliable signal was structural (the leading `.` or the
+> `class="…"` attribute), never the word's shape.
+>
+> The countermeasure is cheap: before trusting a census count, **run the extractor
+> against a handful of rows whose answer you already know**. Any rule that drops
+> candidates should also report *what it dropped*.
+
+**A regex over a free-text note must be cross-checked against the structured data
+in the same row.** A classifier looked for "no markup uses it" in an agent's note
+and flagged `.atom/tag` as a dead class. The note was about two *tones*
+(`tag-recommended`, `tag-evidence`) having no markup — while the same row cited
+three production pages. Prose is evidence about one thing said loosely; the
+structured columns say what the row actually found. Where they disagree, the
+columns win, and the rule needs the conjunction: dead **only if** there is also no
+production markup.
+
+**State the limits of the census inside the census.** Ghost mains (`parent: null`)
+are **not reachable per page** — `findAllWithCriteria` does not see them — so a
+`ghost=no` column is not proof of anything, and saying so in the method section is
+what stops the next reader from treating it as one.
+
 ## 1. Never edit blind: measure → change → re-measure
 
 The one practice that makes the rest work. Every change gets a number before and
@@ -95,6 +162,23 @@ after, so "it looks fine" is never the evidence.
    in one file, and every guard in it is there because it failed against a real
    file first.
 2. **Change** the smallest unit that propagates furthest (§2).
+
+> **Predict the blast radius before a mass token write — and predict it through the
+> alias graph, not the direct bindings.** A census of nodes bound *directly* to the
+> tokens you are about to change is a **lower bound**, not a prediction: on one file it
+> said 9 nodes would move and 12 did, the extra three reaching the token through a
+> component-tier alias. A token's reach is the transitive closure of its inbound
+> aliases, and that closure belongs *inside* the prediction script, not in your memory
+> of the file. Emit, per node, the field, the effective mode, the sizing mode and the
+> predicted effect (`grows` / `shrinks` / `none`) — a `maxWidth` that rises clamps
+> nothing, a `minWidth` that rises pushes, and only the sizing mode tells you which.
+>
+> **Then, where two defensible values exist, prefer the one whose errors are
+> recoverable.** Rebasing that grid upward meant every clamp loosened, so the
+> three unpredicted nodes merely grew to the correct width; the same
+> under-prediction with a downward rebase would have been three silent
+> shrinkages. Choosing the safe direction is worth more than trusting the
+> forecast, because the forecast is the thing that just failed.
 3. **Re-census** identically. The delta is the report.
 4. **Prove nothing broke** with a geometry signature
    ([verification.md](references/verification.md)), not a glance at a screenshot.
@@ -115,6 +199,23 @@ success:
 
 > **If the census says it landed but it looks wrong, the census measured the
 > wrong thing.** Believe the eye, then go find what the check is not reading.
+
+> **And the third case: the census says it did *not* land, and the reason is that the
+> nodes are invisible.** Figma does not lay out what it does not render, so an invisible
+> node's declared `width`/`height` keeps its pre-change value indefinitely — a component
+> fix propagates to every visible consumer and to none of the hidden ones, and a
+> height census reports that as a partial failure. On one file a padding fix moved
+> 32 of 80 instances; the 48 "stuck" had an identical profile to the 32 (same sizing
+> mode, same binding, same resolved padding, same parent) and the arithmetic was
+> impossible — children 24 tall, padding 0, height 28. Re-applying the sizing mode
+> changed nothing, which is the tell that it is not a stale-layout bug: **there is
+> nothing to lay out.** The field that separated them was
+> `absoluteRenderBounds === null` while `absoluteBoundingBox` still reported a box.
+> Split any propagation census by *effective* visibility — the node **and every
+> ancestor** — before calling a fix incomplete, and confirm with a reversible probe:
+> reveal one, read the height (it corrects the instant it becomes visible), hide it
+> again. This is the twin of `skipInvisibleInstanceChildren` (§6a): there the flag
+> hides nodes from you, here it hands them to you with a stale number inside.
 
 Both failures on one file came from this direction, not from silent no-ops. A
 guard read stroke **weights** without asking whether a stroke paint existed —
@@ -229,6 +330,28 @@ the same script that uses them. A hand-copied node, style, collection, mode or
 variable id is a hypothesis, not a datum. Keep the first census; it is the only
 "before" you get.
 
+**When two component families could model the same element, the cascade picks one — the
+names do not.** Migrating instances off a dead component, the obvious target was the
+button family: the node was called *CTA*, it looked like a button, and the button family
+had just been verified against the code. It was the wrong family. The element carried
+four classes, and the last one (`.btn.btn-link`) **zeroed the padding and the radius**
+that the previous one (`.btn-xs.btn-default`) had just set, plus pinned an explicit
+height — and that padding/radius pair is precisely what distinguished the two candidate
+families in the design file. **Resolve the cascade to the effective value before
+choosing a target**, and let the property that differs between the candidates be the one
+you check first; a name, an appearance and even the file's own taxonomy can all point at
+the wrong one together.
+
+Two corollaries from the same migration:
+- **`swapComponent` preserves the sizing *mode*, so a fixed height survives the swap.**
+  Instances pinned to the old component's height stayed at it until
+  `layoutSizingVertical = 'HUG'` was set explicitly — the swap alone left every one of
+  them the wrong height, silently and plausibly.
+- **A dead component can be wrong on an *axis*, not just on a value.** Those instances
+  sat at `size=md` where the code says `.btn-xs`; the height token everyone was arguing
+  about could never have been right, because the variant underneath it was the wrong
+  one. Check which variant the code selects before debating what the variant measures.
+
 **A CSS-only census cannot condemn a widget as "invented".** Custom-looking
 parts (a progress fill, a value bubble, a chip) may be drawn by extra markup
 plus JS sizing rather than by the component's own CSS class — on one file the
@@ -236,6 +359,70 @@ verdict "the kit doesn't render this" was wrong three times in one day, each
 time overturned by reading the include markup and the JS (`querySelector` on
 the widget's wrapper is the cheapest tell). Read markup and JS before the
 verdict, not after.
+
+> **A diagnosis whose arithmetic checks out can still have the wrong locus — and then
+> the correction is smaller than the defect.** A token read 719 where the code gives
+> 743, and `719 = 743 − 24` named the mechanism exactly: a gutter pair subtracted
+> twice. What did not follow was "so fix that token". **Indexing by value instead of
+> by name** — asking *who else carries 719* — found 47 further bindings on a
+> neighbouring page, all pointing at a 24-variable grid family built on a base that
+> was one tier low at two of its four modes. One root cause, not two slips. The tell
+> that you are at the wrong level is a defect that looks isolated in a system where
+> nothing is: run the value index before writing the fix, not after.
+
+> **And its counterweight, which cost the same session a wrong verdict: the value index
+> tells you *where* a number lives, never *why*.** That grid family turned out to hold
+> two variables per column differing by a constant 24 — which reads exactly like a
+> systematic off-by-one-tier error, and was in fact **the design**: the pair is one
+> column measured *with* and *without* its gutter, and it exists because **Figma has no
+> negative margins**, so the CSS idiom (`.row{margin:0 -12}` + `.col{padding:0 12}`)
+> can only be expressed by carrying both measurements. Half the "defect" was the
+> mechanism working. **A constant difference between two token families is as much the
+> signature of a deliberate workaround as of a systematic mistake, and the two are
+> distinguished only by asking what the system was emulating.** Before calling a
+> regularity drift, look for the platform constraint that would produce it on purpose.
+>
+> **A tabulated grid family can only carry one base, and the composable measure is the
+> one *with* the gutter.** Because a nested row spans its parent column's *border box*
+> (the negative margins give the padding back), column widths **multiply**: a col-6
+> inside a col-10 is `(6/12)×(10/12)×base`. So the with-gutter number chains and the
+> without-gutter number is terminal — and a table indexed by column count covers the
+> first level of nesting and nothing below it. Two consequences worth stating in the
+> `$description` rather than leaving to be rediscovered: deeper nestings must be
+> *computed*, not looked up; and before binding any of these tokens you must check
+> **which container the column is a fraction of** — the ratio being right is no evidence
+> that the base is (§7).
+>
+> The reason it was mistakable is the finding that outranks it: **all 24 descriptions
+> came from a template that said "gutters included" on *both* families** — asserting the
+> same thing of two tokens whose entire difference is that. The rationale that made the
+> system legible was written nowhere, so the first defect to fix was not a value but the
+> documentation. A generated `$description` is a specimen label by another name (§1):
+> when a template flattens the distinction the tokens exist to carry, it does not merely
+> fail to help — it actively argues for the wrong fix.
+
+> **And the cheapest decisive evidence is a number that is *absent* from the rendered
+> DOM.** Measuring 13 widths × 2 production pages, the correct value appeared exactly
+> once (at the top of a fluid breakpoint band) and the suspect value appeared **never**.
+> A value that shows up once can be a coincidence; a value the code never renders at
+> any width is a verdict. Ask "where does this number occur" as well as "what should
+> this number be".
+
+> **Two variables can carry the same name in two different collections, and the picker
+> shows both.** On one file `button/default/height-md` existed in `Responsive` *and* in
+> `Component`, both resolving to the same wrong number — one bound by the component's
+> own variants, the other by per-instance overrides that merely repeated it. This is
+> the `neutral/95` collision and the two-`Theme` collision one level over, and it has
+> a specific consequence for censuses: **counting bindings by variable *name* merges
+> two populations that need different fixes.** Key every tally by id, print the
+> collection alongside the name, and treat a duplicated name as a finding in itself.
+
+> **Before calling something "N live bindings", check whether the main already binds
+> the same field.** Those 12 "bindings" were instance-level overrides restating a value
+> the source component supplied anyway — removing them was provably zero-render
+> (guard: abort unless `instance.height === main.height`), and the token went from
+> "live on 12 nodes" to retirable in one write. An override that agrees with its source
+> is invisible in every render and inflates every consumer count.
 
 **Treat a findings document as a hypothesis with a timestamp.** Re-census any entry
 before acting on it. On one file two of the top-priority items had already been
@@ -278,6 +465,33 @@ of extra rule at two breakpoints, invisible to a token census and to every
 per-property diff, because nothing was wrong with any single value. The fix is one
 level up: move the binding to the *parent* of the box that paints, so the space
 lands outside it.
+
+> **And the mirror image, which is how you delete something real: "the code doesn't have
+> this" is a claim about the property you queried.** A findings doc recorded, correctly,
+> that the element rendered `padding: 0` at every breakpoint, and concluded the design
+> file's 16px was invented. The rule said `padding: 0` on one line and
+> `margin-bottom: 16px` **two lines below** — the space was real, only the carrier was
+> wrong. Ask "how much space is there, and who carries it", never "how much padding does
+> it have". And note the corollary: if the box does **not** paint, modelling a margin as
+> the container's padding is *legitimate* — Figma has no margins, so that is the
+> standard workaround. It becomes a defect exactly when the box carries a fill, stroke
+> or shadow, because then the margin gets painted.
+>
+> **Fixing it takes two operations, and doing only the first makes the render worse.**
+> Zeroing the padding on a fixed-height frame whose child is `FILL` does not shrink the
+> box — it *stretches the content* into the freed space. On one component the box stayed
+> 470 and the content grew 454 → 470, so the painted gradient was unchanged and the
+> content was now 16px taller than the code's. The box has to shrink too. Re-measure the
+> box **and** its content after the write, not just the property you set.
+>
+> ⚠ **`resize()` applies constraints to absolutely-positioned children.** Shrinking that
+> frame by 16 moved two centre-constrained children by 8 — silently decentring them.
+> Baseline their coordinates before the resize and restore them against the *new* box.
+> The same geometry is also a free oracle: those children sat at a y that centred them
+> in a **454** box while the frame declared 470, so the absolute children already knew
+> the true box height. **When a container's declared size and its absolute children's
+> positions disagree, the children are usually right** — they were placed against what
+> someone actually saw.
 
 > **The tell is a relationship, not a number**: measure the painted box against its
 > container and check the difference against the code (here: bordered box 16px
@@ -444,6 +658,26 @@ breakpoints at once.
   pinned to `Responsive=lg`, or a component named `…/sm-xs` pinned to `lg`, are
   findings; `breakpoint=xs` pinned to `xs` is not. Counting produced a scary
   number and four real defects.
+
+  ⚠ **And census the mirror defect, which is the pin that is *missing*.** A variant
+  whose name declares `breakpoint=md` but carries no explicit mode resolves at the
+  **collection default** — often the smallest breakpoint — so a board labelled `md`
+  quietly renders `xs` values. The symptom is identical to a wrong pin and the cause is
+  the opposite, so a census that only inspects existing pins finds none of it. The check
+  is two lines: **parse the breakpoint out of the variant name and compare it with the
+  effective mode** (walking ancestors), and treat any disagreement as a defect by
+  definition — no knowledge of the correct value required. On one file this was 6 of 12
+  variants in two sets, and it had been mis-filed for weeks as "a hand-built composition
+  with widths typed in": the widths were *derived*, correctly, from clamps resolved at
+  the wrong mode.
+
+  **The tell was inside the set, not outside it.** Half the variants were pinned and
+  half were not — and an inconsistency between siblings is a stronger signal than any
+  absolute value, because spotting it needs no reference at all. Diff a set against
+  *itself* before diffing it against the code.
+
+  *(Related: with `min == max` the clamp beats an explicit width, so pinning the mode
+  moved even the `FIXED` frames — no conversion to `FILL` was needed.)*
 
   ⚠ **Then ask whether the pin does anything at all — most suspects are inert,
   and that turns a risky change into a provable one.** A pin only governs
@@ -665,6 +899,15 @@ headlines:
 - **A tier is only real if nothing skips it.** Count direct bindings from nodes
   to the primitive collection. Make primitives private (prefix the Figma
   collection with `.` or `_`), scope everything, never `ALL_SCOPES`.
+- **When a resolved value is wrong, ask whether the error is in the step or in the
+  choice of step.** On a shared scale the primitive is almost always innocent: a heading
+  resolved to `0.30` where the code says `0.32`, and the tempting fix — correct the
+  primitive — would have broken `body/letter-spacing/small`, which points at the same
+  step and is *right* at 0.30. The primitive carrying the correct value already existed
+  one rung along. The defect was the **alias selecting the wrong rung**, four levels up
+  the chain. This is the carrier rule applied to a scale instead of a node, and the
+  guard writes itself: assert the value of **both** primitives — the one you are leaving
+  and the one you are moving to — before the write.
 - **Name for what it does, not what it is.** `color/brand/green` fails the moment
   the brand turns blue. Ordinal names (`radius/sm`, `space/2`) are primitives, not
   semantics — do not promote them for reading like design words.
@@ -951,6 +1194,23 @@ its value: **two widths in one mode that disagree, on a property with no content
 in it, means that mode has no fixed value to model.** Model it as `FILL` and say so
 in the description; the per-mode numbers start at the first breakpoint that
 declares a width.
+
+**A decision taken for one token does not transfer to another just because both are
+fluid at the smallest breakpoint.** Having settled that a fluid `xs` needs a *declared*
+value and having picked the top of the band for the container grid, the obvious move is
+to reuse that rule everywhere. It breaks the moment the element does not follow the
+breakpoint: a card inside a panel that is viewport-wide at `xs` and **548px fixed** from
+`sm` up came out at 419 under the band-ceiling rule and 301 at `sm` — **wider on the
+phone than on the tablet**, an ordering the code never produces. The honest anchor there
+was the prototyping viewport, giving 199. **Before reusing a modelling decision, check
+that the monotonicity across modes still matches the code's**; a rule about the container
+band says nothing about a measure living inside a container that shrinks.
+
+**And a corollary about fixing bases: while an alias is wrong, improving what it points
+at makes the derived value worse.** Rebasing that grid moved this token's resolved `xs`
+value from 409 to 423 — further from the measured 190.75. Harmless only because nothing
+consumed it. When you correct a base, re-resolve everything downstream of it and check
+the *direction* of the change, not just that the base is now right.
 
 **And check what the fraction is a fraction *of*.** A token aliasing `col-8` of the
 page grid looked right because the markup really did say `col-sm-8` — but that row

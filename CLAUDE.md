@@ -9,6 +9,13 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
 ## Regole non negoziabili (direttive utente)
 
+- **Il criterio è sempre la fedeltà di resa rispetto al kit.** Quando una scelta mette
+  la fedeltà contro qualcos'altro — praticità d'uso, costo di migrazione, raggio
+  d'azione, numero di consumatori da verificare — **vince la fedeltà**. Il raggio
+  d'azione non è una ragione per non correggere: è una ragione per correggere **con la
+  firma geometrica e il cancello d'ordine**. La praticità resta un criterio solo dove
+  la fedeltà non discrimina (es. a xs il container è fluido e *nessun* numero per modo
+  è fedele: lì si sceglie con altri argomenti, e si dichiara che è una scelta).
 - **Bidirezionale**: se è nel kit e non in Figma si crea; se è in Figma e non
   nel kit **si elimina** — ma prima la *regola dell'ancora* (SKILL §0): cercare
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di
@@ -217,12 +224,121 @@ falso. E `skipInvisibleInstanceChildren` salta i figli invisibili **delle
 istanze, non dei componenti**: sul main leggi il figlio nascosto, sull'istanza no,
 e lo stesso indice ti dà due nodi diversi.
 
+**Le due voci «alta» chiuse il 01/08 — e nessuna delle due era il difetto descritto**
+(atto 14). Misura kit-side dal DOM, 2 pagine di produzione × 13 larghezze: `.container`
+**fluido a xs**, poi **744·964·1164** esterni → **720·940·1140** di contenuto; **743
+compare una volta sola** (contenuto a 767), **719 non compare mai**.
+
+- `tech/container/inner-{min,max}-width` corretti al solo modo xs: **312 → 336**,
+  **719 → 743**. Zero differenze di resa su 36 nodi (firma riletta in call separata):
+  si sono mossi solo i clamp. Ma la diagnosi del 31/07 («gutter pair sottratto due
+  volte») aveva **l'aritmetica giusta e il locus sbagliato**: 719 è il valore che porta
+  **tutta la famiglia `tech/grid/width/*` a xs**, perché quella famiglia poggia su una
+  **base sbagliata** — 743 a xs e a sm (colonna xs copiata) dove il vero è 767 e 744.
+  24 token, decine di legami: nuova voce **alta** in PIANO.
+- `button/default/height-md`: i 12 «legami» erano **override d'istanza che ripetevano
+  un valore già portato dal main**, e **esistono due variabili con lo stesso nome**
+  (`Responsive:356:1953` e `Component:11353:43`) — la collisione di vocabolario un
+  piano più su. Rimossi tutti e 12 con guardia «istanza == main»: 0 differenze, 0
+  residui. L'altezza vera è **24** (`.btn.btn-xs.btn-default.btn-link`, etichette
+  verbatim), e il difetto residuo ha cambiato indirizzo: è del **set `CTA`
+  (2870:9162), ghost con 57 varianti**, da migrare sulle famiglie bottoni del Ciclo
+  Action — non da ri-ancorare.
+
+**Regola che ne esce**: quando l'aritmetica di una diagnosi torna ma il difetto sembra
+piccolo, **indicizza per valore, non per nome** — cercare *chi altro* porta 719 ha
+trovato 47 legami e la vera causa. E **un numero che non compare mai nel DOM è una
+prova più forte di uno che compare**.
+
+## La griglia `tech`, dall'autore (01/08) — leggere prima di chiamarla difettosa
+
+Verificata su `bootstrap.css`: `border-box` globale (:1070), `.container` pad 12+12 e
+744/964/1164 da 768/992/1200 e **nessuna width sotto 768** (:1584-1604), `.row` margin
+`0 -12` (:1611), `.col` pad `0 12` (:1623-1628), larghezze in **percentuale della riga**.
+
+```
+riga = box del .container   |   box col-N = (N/12)×riga (CON gutter)   |   contenuto = box−24 (SENZA)
+```
+
+- Le due famiglie `tech/grid/width/{container,content}/col-N` sono **la stessa colonna
+  misurata due volte, con e senza gutter** — non due griglie. Esistono perché **Figma
+  non sa fare margini negativi**. **La costante 24 fra le due famiglie è il gutter**,
+  ed è voluta. È un compromesso, ed è quello giusto.
+- **Il limite del compromesso: una base sola.** In Bootstrap qualunque colonna si
+  ridivide in 12, e la riga annidata vale il **box** della colonna madre → **il box
+  (con gutter) è la misura *componibile*, si moltiplica; il contenuto è *terminale*.**
+  `col-6` dentro `col-10` a md fa 401,67 e **nella tabella non c'è**. Misurato:
+  `.container 964 → col-md-10 803,33 → riga annidata 803,33 → col-xs-12 803,33 →
+  contenuto 779,33`. Oltre il primo livello il numero **va calcolato, non cercato**.
+- I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**
+  (`tech/container/default-width` xs = 390 perché su 390 si prototipa).
+
+**Ribasata il 01/08** (atto 15): `sm` 743 → **744** (Bootstrap), `xs` 743 → **767**
+(Parcheggio 12, decisa sui criteri *fedeltà* + *praticità*). A xs il container è fluido,
+quindi l'unico numero **intrinseco al breakpoint** è il tetto della banda; 390 è una
+scelta di **dispositivo** e ha già il suo token — e 767 alza i valori, quindi i clamp
+si allentano invece di stringere. 48 valori con guardia, **114 nodi** riletti in call
+separata, **12 mossi, tutti in crescita**; poi 19 board riportate al clamp corretto e
+6 clamp letterali sostituiti da legami. Le descrizioni dei 24 token, che dicevano
+«gutter inclusi» su *entrambe* le famiglie, sono state riscritte: era la descrizione,
+non il valore, il primo difetto.
+
+> **Una previsione d'impatto sui soli legami diretti è un limite inferiore, non una
+> previsione.** Predetti 9 nodi, mossi 12: i tre in più arrivavano da un **alias**
+> (`stretch-max-width` → `content/col-12`). Il raggio d'azione di un token è la
+> chiusura transitiva degli alias entranti, e va calcolata *dentro* lo script di
+> previsione. Qui l'errore è caduto dal lato sicuro **per costruzione** — 767 fa
+> allentare ogni clamp: **fra due valori ugualmente difendibili, scegli quello i cui
+> errori sono recuperabili.**
+
+> **Contro-regola all'«indicizza per valore»**: quella dice *dove* sta un numero, non
+> *perché*. Una differenza costante fra due famiglie è tanto la firma di un errore
+> sistematico quanto quella di un **meccanismo deliberato**. Prima di chiamare deriva
+> una regolarità, **cerca il vincolo che la produrrebbe di proposito** — e se la
+> descrizione del token non lo dice, il difetto da correggere per primo è quella.
+
+**Ghost `CTA` migrato il 01/08** (atto 16): le 12 istanze vive su `link/default`,
+etichette verbatim, icona solo dove il markup ce l'ha, **50 → 28**, zero istanze ghost
+su page vive (80 restano su Backup, muore con quella). Il ghost sbagliava anche l'asse
+— `size=md` dove il kit dice `.btn-xs` — quindi nessun token d'altezza l'avrebbe salvato.
+
+> **La famiglia giusta la decide la cascata, non il nome.** «CTA» sembrava
+> `button/text/*`: sbagliato. `.btn.btn-link` (`core.css:10322`) **azzera** il
+> `padding: 2px 0` e il `border-radius: .625rem` che `.btn-xs.btn-default` (`:9967`)
+> aveva appena messo, e fissa `height: 1.5rem` — ed è proprio quel paio a distinguere
+> `button/text/*` (raggio 10, padding 2) da **`link/default`** (raggio 0, 16/24, gap 4).
+> Quando due classi modellano lo stesso elemento, guarda la regola in cui una vince.
+
+Ne esce una voce nuova: **`link/default` è 28 dove il kit rende 24** (padding 2+2 contro
+`padding:0`), legato a variabili e con consumatori in tutto il file.
+
 **Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
 esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
 legato a `spacing/gap/xs` (4px = larghezza dello spazio a Inter 16).
+
+## Censimento kit ⇄ Figma (01/08) — `CENSIMENTO.md`
+
+Fotografia completa dei due lati e loro differenza. **Il kit e' coperto: manca la
+documentazione, non i componenti.** 201 famiglie Figma, di cui **113 non citano nessuna
+classe del kit** e **68 non hanno descrizione**. Delle 88 «senza riscontro» nel join, 54
+non hanno niente da leggere — `banner-campagna` *e'* `campaign-alfa`, `hero-homepage`
+*e'* `#content-abstract-hero`.
+
+- **La descrizione con l'ancora (classe + `core.css:riga`) e' il prerequisito di ogni
+  censimento**, non igiene: e' cio' che rende il sistema misurabile. Il join si rifa' in
+  un secondo e ogni descrizione scritta bene sposta una riga da «senza riscontro» ad
+  «abbinata».
+- **Quarto asse scoperto: la forza dell'ancora.** Il kit ha **21 include morti** e **24
+  solo-demo**, e alcune famiglie Figma poggiano solo su quelli — `object-related` e'
+  stato costruito il 30/07 da include che **nessuna pagina include**.
+- **Limite del metodo, dichiarato**: i ghost **non sono rilevabili** per page
+  (`findAllWithCriteria` non vede `parent: null`), quindi `ghost=no` non e' una prova.
+- Difetti del kit da segnalare: `milano-cortina.shtml:49` include un file **inesistente**;
+  `segments-*` morta per ammissione del CSS stesso; `ctrl-btn-*` e' un **handler JS senza
+  bersaglio** (`utilita.js:866`).
 
 ## PR e routine
 

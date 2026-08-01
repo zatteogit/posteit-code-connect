@@ -262,8 +262,14 @@ sono senza legami**.
    token vivo risolve a 28 **in tutte le celle** avendo il ruolo giusto — gli unici
    candidati esatti sono primitive, e legarle sarebbe un salto di tier travestito da
    riparazione. Serve la regola del kit per l'hero. **Ciclo Section.**
-2. **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato.** Il kit ha un terzo passo
-   per l'h1 in pop che in Figma non esiste.
+2. ~~**`.display-pop h1` non è modellato.**~~ **Chiuso il 01/08 — la voce era sbagliata.**
+   Il terzo passo c'era: `heading/large` porta la scala dell'`h1` (28/42/0,19 a xs·sm →
+   36/44/0,24 da md → **48/56/0,32** in pop a lg) ed era giusta su quattro celle su cinque.
+   Il difetto erano **0,02px**: a `lg/pop` il letter-spacing valeva 0,30. Ripuntato l'**alias**
+   `variant/heading/letter-spacing/large` @pop sulla primitiva 0,32 che esisteva già — **non**
+   il valore, perché 0,30 è anche `typography/body/letter-spacing/small`, dove è corretto.
+   Matrice 4×2 riletta in call separata: zero differenze. Resta aperto invece
+   **`heading/extralarge`**, la cui scala non corrisponde a nessuna regola del kit.
 3. **17 nodi `Label` legano la tipografia per nodo** invece di indossare uno style.
 4. ~~**`component/list-item/size` in `Typography Variant` è orfano.**~~ Risolto il
    30/07 sera: lo lega direttamente il text style `component/list/list-item`.

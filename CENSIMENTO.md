@@ -1,0 +1,508 @@
+# Censimento kit ⇄ Figma (01/08)
+
+Censimento completo dei due lati e loro differenza, per sapere **cosa aggiungere,
+cosa togliere, cosa sistemare**.
+
+Sostituisce come fotografia `COPERTURA.md`, che resta valido come **storia** del ciclo
+di costruzione del 30/07 ma è una matrice per famiglia, non un inventario, e copriva il
+lato Figma su 8 page su 17.
+
+> **Questo documento è un'ipotesi con una data.** In questa sessione sono state
+> ribaltate **sette** voci scritte con la stessa cura (`.display-pop h1`, i 16px
+> dell'hero, i 719 del Footer, `height-md`, `min-width`, la base della griglia,
+> l'ancora del ghost `CTA`). Nessuna riga della lista «da togliere» va eseguita senza
+> ri-applicare la **regola dell'ancora**.
+
+---
+
+## 1. Metodo, e i suoi limiti dichiarati
+
+Due inventari indipendenti, entrambi in sola lettura, poi un join meccanico
+(`scratchpad/join.py`) che **propone** e non decide.
+
+**Chiavi di join, in ordine di forza**
+
+1. **classe del kit citata nella `description` Figma** — è la convenzione che il
+   progetto segue da giorni ed è il legame più affidabile: `campaign-alfa` ↔
+   `banner-campagna` non si aggancerebbe mai per somiglianza di nome. **70 abbinamenti**
+2. nome Figma normalizzato **uguale** a una classe — 14
+3. **contenimento** fra nome e classe — 29 (i più fragili, da rileggere a mano)
+
+### ⚠ La settima fonte, aggiunta dopo il primo giro: **lo showcase**
+
+Il kit ha pagine di vetrina che **nominano a parole** i componenti —
+`pages/ui-elements-{components,cards,form,applicative-components}.shtml` e `index.shtml`.
+Le loro intestazioni sono **il nome che il kit da' al componente**, ed e' una fonte che
+il primo giro del join **non guardava**.
+
+Non e' un dettaglio: **invalida parte della lista «da togliere»**. Quattro candidati
+sono nominati esplicitamente nello showcase.
+
+| titolo nello showcase | famiglia Figma | era classificata |
+|---|---|---|
+| «Cards Appuntamento consulente» | `.pattern/card/appointment/consultant` | candidata da togliere |
+| «Cards Comparison (Center mode)» | `Card/comparison/default` | candidata da togliere |
+| «Cards Bg (Config-01 - Stretch mode)» | `Card/bg/config-01-stretch` | candidata da togliere |
+| «Cosa ti serve per richiedere Postepay Digital» | `cosa-ti-serve` | candidata da togliere |
+
+Piu' «Pills Showcase - Vetrina (Left/Right)» per `pill-showcase` e «Banner di campagna
+(Left, Carousel)» per `banner-campagna`.
+
+> **Un componente nominato nello showcase e' ancorato, anche senza una classe CSS
+> dedicata.** Lo showcase e' la dichiarazione che il kit fa di se': cercarvi il nome
+> costa un grep e vale piu' di qualunque somiglianza fra identificatori. Da qui in poi
+> e' la **fonte 7** della regola dell'ancora, e va cercata **prima** di scrivere «non
+> trovata» — non solo negli `<h2>`, ma nei commenti HTML, negli attributi `title` e nelle
+> stringhe di contenuto.
+
+**Limiti, dichiarati perché cambiano la lettura dei numeri**
+
+- **I ghost non sono rilevabili con questo metodo.** Il flag `ghost=no` su tutte e 201
+  le righe **non è una prova di assenza**: il rilevamento gira dentro
+  `findAllWithCriteria` sulla page, che per costruzione non può trovare un nodo
+  `parent: null`. Per i ghost serve una passata diversa.
+- **258 id** sono citati come main da istanze vive ma non compaiono fra le 201 famiglie:
+  quasi certamente la **libreria icone pubblicata** (risolvibili per id, non enumerabili
+  da questo file). Coerente con la voce di backlog sui 32 legami morti che arrivano da lì.
+- Il conteggio istanze è **per page**, non di file: una famiglia «a zero istanze» può
+  essere consumata da una page non censita.
+- Il join è **sintattico**. Le 88 famiglie «senza riscontro» non sono componenti
+  inventati: v. §4, dove si vede che la causa dominante è un'altra.
+
+---
+
+## 2. Il kit, in numeri
+
+146 include · 73 famiglie CSS · 54 pagine.
+
+| | | |
+|---|---|---|
+| include **vivi** — inclusi da ≥1 pagina di produzione | **101** | |
+| include **solo-demo** — solo da `ui-elements-*` | **24** | ⚠ |
+| include **morti** — nessun `#include` li referenzia, né il JS | **21** | ⚠ |
+| famiglie CSS vive / morte / ambigue | 71 / 1 / 1 | |
+| pagine di produzione / demo | 50 / 4 | |
+
+### Il quarto asse: la forza dell'ancora
+
+Non tutte le ancore valgono uguale, e il progetto ha già una regola esplicita —
+*misurare sulle pagine di produzione, mai sulle demo*. Le famiglie Figma abbinate,
+classificate per **dove vive** la loro ancora:
+
+| ancora nel kit | famiglie Figma |
+|---|---|
+| solo include **vivi** | **46** |
+| vivi + solo-demo | 39 |
+| vivi + solo-demo + **morti** | 19 |
+| vivi + morti | 8 |
+| **solo-demo soltanto** | **1** |
+
+Le ultime righe non sono difetti automatici — un include morto può essere l'unico
+markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guardare**.
+
+### Difetti del kit da segnalare al team
+
+1. **`pages/posteit/milano-cortina.shtml:49`** include
+   `/includes-da/navigation/left-side-offcanvas.html`, che **non esiste** (esiste solo
+   `left-side-offcanvas-sites.html`). SSI lo ignora in silenzio: include rotto in una
+   pagina di produzione.
+2. **`segments-*`** (core.css:6276, 21 regole) è **morta per ammissione del CSS
+   stesso**: sta sotto il commento *«radio segmented control with old classes name (da
+   cancellare quando situazione stabile)»*.
+3. **`ctrl-btn-*`** (core.css:6065, 41 regole) è **ambigua**: nessun markup la usa, ma
+   `utilita.js:866` la cerca (`$('.radio-segmented-control-wrapper label.ctrl-btn')`) —
+   e nemmeno il contenitore esiste in un markup. **Un handler vivo senza bersaglio.**
+4. `includes-da/object/sustainability.html` è interamente dentro un commento HTML.
+5. `pills-light-accordion-more copia.html` è un duplicato byte-identico.
+6. `payment-card` non ha **nessuna** regola in `core.css` (solo SVG in `myp.css`, che è
+   app, non libreria).
+
+---
+
+## 3. Figma, in numeri
+
+201 famiglie (SET + componenti non-variante) su 9 page.
+
+| tier | famiglie | | | |
+|---|---|---|---|---|
+| pubblico | 139 | **senza descrizione** | **68** | su 201 |
+| `.atom/` | 34 | **senza citazione del kit** | **113** | su 201 |
+| `.building-blocks/` | 20 | **zero istanze** (per page) | **96** | su 201 |
+| `.pattern/` | 6 | | | |
+| `.legacy/` | 2 | | | |
+
+---
+
+## 4. Il risultato del join, e il titolo non è quello atteso
+
+| | |
+|---|---|
+| famiglie Figma **abbinate** a un'ancora del kit | **113** |
+| famiglie Figma **senza riscontro** | **88** |
+| include del kit **senza componente Figma** | **15** (quasi tutti falsi negativi, v. §5) |
+
+**Il kit è sostanzialmente coperto.** Non c'è un buco di copertura: c'è un **buco di
+documentazione**. Le 88 «senza riscontro» si spiegano quasi tutte così:
+
+| | famiglie |
+|---|---|
+| **senza descrizione** e zero istanze | **35** |
+| senza descrizione, ma con istanze | 19 |
+| con descrizione (che però non cita il kit) e con istanze | 20 |
+| con descrizione, zero istanze | 14 |
+
+**54 su 88 non hanno proprio una descrizione.** Il join non le trova perché non c'è
+niente da leggere, non perché il kit non le contenga: `banner-campagna` **è**
+`campaign-alfa`, `hero-homepage` **è** `#content-abstract-hero`, `Table/Default` **è**
+`.table`, `Embed/Video` **è** `embed-responsive`. Tutte e quattro risultano «senza
+riscontro» solo perché nessuno l'ha scritto.
+
+> **La conseguenza operativa è che la voce «707 descrizioni da scrivere» non è
+> igiene: è ciò che rende il sistema censibile.** Finché due terzi delle famiglie non
+> dichiarano la propria ancora, ogni censimento futuro ripartirà da zero e ogni verdetto
+> «non esiste nel kit» sarà indistinguibile da «non l'ha scritto nessuno».
+
+---
+
+## 5. DA AGGIUNGERE
+
+La lista dei 15 include senza componente si sgonfia quasi tutta alla lettura: **il
+matcher ha prodotto falsi negativi** perché quei componenti in Figma ci sono, con un
+nome che non somiglia alla classe e senza descrizione che la citi.
+
+| include | esito |
+|---|---|
+| `pills-light-content-video-basic` · `-youtube` | **falso negativo**: `Embed/Video` esiste (costruito il 30/07) |
+| `pills-light-popover` | **falso negativo**: Popover esiste su Overlays |
+| `pills-light-showcase-right` | **falso negativo**: `pill-showcase` esiste su Section |
+| `pills-light-content-titlekind` | 🧩 composizione (classe `kind` + tipografia) |
+| `cards-payment-00..03` (vive) · `04..06` (morte) | 🚫 asset statico: `payment-card` non ha CSS in core |
+| `pills-light-autocomplete-example` | ⏸️ parcheggio: libreria GOV.UK con CSS inline |
+| `utilities/head-tag` · `footer-tag` | 🚫 non sono componenti: `<head>` e script |
+
+### ⚠ Una lacuna vera, trovata dopo (fonte 8)
+
+**Nel kit esistono DUE controlli chiamati «stepper», e il secondo non è coperto da
+nessuna famiglia Figma**: `<ol class="steps steps-vertical">` — lista verticale di passi,
+`core.css:11900-11932`, resa da `pages/.../cerca-spedizioni.shtml`. È diverso dal
+`stepper` di Figma (che è `.progress.progress-multiple.progress-rounded`) e non ha
+controparte. **È l'unica voce «da aggiungere» che il censimento abbia prodotto.**
+
+L'ha trovata `stepper.figma.ts` — cioè il template Code Connect di un *altro* componente,
+che nominava il caso omonimo per distinguersene.
+
+**Per il resto, da aggiungere: niente di nuovo.** Restano aperte solo le voci già parcheggiate
+(autocomplete GOV.UK, funnel-stepper, switch-round, ratio-3-7/16-9, breadcrumb-trim,
+select-cyan, carousel-double) — tutte ferme per **assenza di markup** o per decisione del
+team, non per svista.
+
+---
+
+## 6. DA TOGLIERE — **candidati, non verdetti**
+
+> ⚠⚠ **Questa lista e' gia' stata smentita in parte.** Il primo giro non guardava lo
+> showcase (§1): **almeno quattro** dei candidati qui sotto sono nominati per esteso in
+> `pages/ui-elements-*.shtml`. La lista resta utile come *ordine di verifica*, non come
+> elenco di condanne — ed e' esattamente il motivo per cui non ne e' stata eseguita
+> nemmeno una riga.
+
+⚠ Ogni riga va verificata con la **regola dell'ancora** prima di toccarla: cercare in
+`core.css`, CSS app, vendor, **tutti** i markup, il JS, le **stringhe di contenuto
+visibile** e gli **stati dinamici** (sticky/scroll/aperto esistono solo dopo scroll o JS).
+Questo progetto ha già salvato tre componenti proprio all'ultimo controllo.
+
+### 6a. Priorità: zero istanze **e** nessuna descrizione (35)
+
+È l'intersezione che conta: niente che li consumi, e niente che dichiari perché
+esistano. Fra questi, i più netti:
+
+`Card/comparison/default` · `progress-bar/blu-reale-extra` · `progress-bar/blu-stimato-25%`
+· `codice_OTP` · `toggle/boxed-group` · `abstract/default-12col` · `abstract/default-6col`
+· `hero/scheda-prodotto/base` · `hero/scheda-prodotto/tabella` · `cosa-ti-serve` ·
+`pill-showcase` (0 istanze) · `Footer-MiCo` (0 istanze) · `.pattern/card/appointment/consultant`
+· `.pattern/card/appointment/office` · `.pattern/card/picture/mosaic-stretch` ·
+`Card/bg/config-01-stretch`
+
+I nomi con un **numero dentro** (`blu-stimato-25%`, `config-01`, `default-12col`) sono i
+più sospetti: un valore congelato in un nome è quasi sempre un esemplare, non un
+componente.
+
+### 6b. Doppioni da consolidare, non da cancellare
+
+- **`file-upload` × 3**: `file-upload` (0 ist.), `file-upload_small` (0 ist.) e
+  **`file-upload (ghost ri-ancorato — da consolidare…)`** (1 ist.) — il nome stesso
+  chiede la fusione.
+- **`.atom/pill-showcase/image/verticale`** vs **`.atom/pills-showcase/image/estesa`** —
+  **singolare e plurale nello stesso prefisso**: un refuso che spezza la famiglia in due.
+- `banner md (ghost ri-ancorato)` — 37 istanze: v. Parcheggio, e ricordare che lega le
+  due variabili della `Theme` cancellata.
+
+### 6c. Da NON toccare, benché non abbinati
+
+- **`.atom/*` e `.building-blocks/*`** (54 famiglie) modellano **sotto-parti** che nel
+  kit non hanno una classe propria (`top-menu-item`, `media/trendy/subject`). Legittimi:
+  serve la descrizione che dica di che pezzo sono parte, non la cancellazione.
+- **`on-dark` / `on-brand`**: il progetto ha già stabilito che le famiglie `on-*` sono
+  **costrutti Figma**, non classi del kit → Parcheggio 3 e 10.
+- **`.legacy/accordion-header/search/child` ha 191 istanze**: si migra, non si cancella.
+- **`stepper`** (12 istanze): ⏸️ il CSS sta in `myp.css` (app), non in core.
+
+---
+
+## 7. DA SISTEMARE
+
+In ordine di quanto sbloccano.
+
+1. **Scrivere l'ancora nelle descrizioni** — 68 famiglie non hanno descrizione, 113 non
+   citano il kit. Formato già in uso: classe + `core.css:riga`. **È il prerequisito di
+   ogni censimento futuro** (§4).
+2. **Ri-censire i ghost con un metodo che li veda** — la passata per page non può
+   trovarli. Sono ancora aperti ~20 `pattern/myposte/*` e il set `CTA` (80 istanze su
+   Backup).
+3. **I 21 include morti e i 24 solo-demo del kit**: decidere con voi se sono materiale
+   in disuso da rimuovere dal kit o casi che la libreria deve continuare a coprire.
+   `object-related-01/02/03` è il caso limite — **morti nel kit, ma il componente Figma
+   è stato costruito da lì il 30/07**.
+4. **I 6 difetti del kit** elencati in §2.
+5. **Rifacimento Backup**: 24 delle 88 famiglie senza riscontro stanno lì, e con quella
+   page se ne vanno da sole.
+
+---
+
+## 8. Riproducibilità
+
+```
+scratchpad/kit-inventario.tsv      146 include + 73 famiglie CSS + 54 pagine
+scratchpad/figma-inventario.tsv    201 famiglie, 13 colonne
+scratchpad/join.py                 python3 join.py
+scratchpad/join-abbinati.tsv       113
+scratchpad/join-solo-figma.tsv      88
+scratchpad/join-solo-kit.tsv        15
+```
+
+Il join si rifà in un secondo dopo ogni modifica alle descrizioni: **è il modo per
+misurare i progressi del punto 7.1** — ogni descrizione scritta bene sposta una riga da
+«senza riscontro» ad «abbinata».
+
+
+---
+
+## 9. Ancoraggio eseguito (01/08) — il buco di documentazione è chiuso
+
+Le 86 famiglie senza citazione (escluso Backup) sono state ancorate, in tre lotti
+paralleli. **Zero «non trovata».**
+
+| lotto | famiglie | certa | probabile | non trovata |
+|---|---|---|---|---|
+| Containment | 25 | 25 | — | — |
+| Section | 30 | 28 | 2 | — |
+| Navigation · Overlays · Feedback · Input · Action · Data display | 31 | 20 | 11 | — |
+
+### La misura, riletta da Figma
+
+| | prima | dopo |
+|---|---|---|
+| famiglie su page vive | 174 | 174 |
+| **senza descrizione** | **41** | **0** |
+| **senza citazione del kit** | **86** | **0** |
+
+Ogni famiglia dichiara ora classe, riga di `core.css`, markup che la rende, e — dove
+serve — nome nello showcase.
+
+### Due fonti che non avevo dato, e le hanno trovate gli agenti
+
+- **Fonte 7, lo showcase** (§1): decisiva per Containment, dove i titoli
+  `<h3 class="area-heading">` di `ui-elements-form.shtml` ancorano da soli
+  «Box frame (personalizzabili)», «Box rack (small-version)».
+- **Fonte 8, i file Code Connect del repo** — `code-connect/**/*.figma.ts` contengono
+  già citazioni riga-per-riga al kit, scritte da chi aveva il kit sotto mano. Sono la
+  fonte più vicina a una risposta pronta, **e vanno riverificate**: v. il difetto qui
+  sotto.
+
+### Difetti trovati mentre si ancorava
+
+1. **`abstract-search.figma.ts` è sbagliato**: dichiara `#content-abstract` /
+   `.abstract-heading`, ma `cerca.shtml` rende `#content-main` con un `<h2>`. Chiude
+   con una risposta la vecchia voce «`abstract/search` non ha ancora nel kit»: **l'ancora
+   c'è, è il template Code Connect a descriverla male.**
+2. **`stepper` non ha CSS proprio, da nessuna parte** — né in `core.css` né in `myp.css`.
+   L'indizio che avevo dato agli agenti («sta in myp.css») era sbagliato e uno di loro
+   l'ha verificato invece di fidarsi: il wrapper si appoggia solo a
+   `.progress.progress-multiple.progress-rounded`. Correzione del backlog.
+3. **`.atom/pills-showcase/image/estesa` non è un doppione** di
+   `.atom/pill-showcase/image/verticale`: è il **secondo `<source>` dello stesso
+   `<picture>`**. Il «singolare/plurale da consolidare» di §6b **cade**.
+4. **`.pattern/card/appointment/office` e `/consultant` condividono la stessa classe**
+   (`.panel-cards-default-up`): differiscono nel markup interno, non nel CSS.
+5. **`Box-Rack` è il checklist dei requisiti password** — i testi Figma sono verbatim
+   («Lunghezza da 8 a 16 caratteri»). Il nome generico nascondeva la funzione.
+6. **`Footer-MiCo`** si distingue per `.partnership-area`, definita in
+   `assets-da/custom/milano-cortina/css/milano-cortina.css:7` — **fuori da core**.
+
+### ⚠ E un difetto della misura, che è mio
+
+Il primo conteggio dava **6 famiglie ancora senza citazione**. Erano un artefatto:
+l'estrattore pretendeva **almeno un trattino** nel nome della classe, e le classi del
+kit senza trattino — `.breadcrumb`, `.progress`, `.lever`, `.toggles`, `.switch`,
+`.media`, `.table`, `.kind` — non potevano corrispondere. Lette a mano, tutte e sei
+citavano correttamente (`.toggles/.lever` core.css:5953-6055, `.breadcrumb` :8893-8931).
+
+> **È la seconda volta in questa sessione che una regola di censimento mia sottostima**
+> (la prima: il confronto nome-variante prendeva il *primo token* di `breakpoint=md-lg`).
+> Entrambe le volte l'artefatto somigliava a un risultato. Il segnale affidabile per una
+> classe non è la sua **forma** ma il suo **contesto** — il punto iniziale o
+> `class="…"` — e una regola che filtra i candidati per forma va mutation-testata prima
+> di crederle. Regex corretta e documentata in `join.py` e `riconta.py`.
+
+
+### Seguito: la passata Code Connect (fonte 8)
+
+Rilanciata sui lotti dopo la scoperta. Su Navigation/Overlays/Feedback/Input/Action/Data
+display, **28 famiglie su 31 avevano già un `.figma.ts` pre-verificato** — mancava solo
+per `drilldown/layer`. Tutte e 31 sono passate a confidenza **certa**.
+
+**La fonte ha corretto tre errori dell'agente**, non del kit — ed è il modo giusto di
+usarla: come secondo parere, non come sorgente da copiare.
+
+1. **`button/text/on-light` era stato ancorato a `.btn.btn-link`** (`core.css:10322`) —
+   che è l'ancora di **`link/default`**. La classe giusta è `.btn.btn-default`
+   (`:10057`). È **esattamente la confusione dell'atto 16**, in cui la cascata di
+   `.btn-link` fa scegliere la famiglia sbagliata: ci è caduto anche un secondo lettore,
+   il che conferma che non era una svista ma una trappola strutturale del CSS.
+2. `.atom/button-group/chip/multiple` citava una pagina che usa `<input type="radio">` —
+   cioè l'ancora di `chip/**single**`. Corretta con la pagina a checkbox.
+3. `toggle/single/switch` citava la sezione showcase «Checkbox switch», che usa
+   `.switch/.lever` (il pattern chip), invece di «Radio toggle», che usa `.toggles/.lever`
+   (il vero interruttore). Il template Code Connect avvisa esplicitamente della trappola.
+
+**Zero divergenze Code Connect ↔ kit** in questo lotto, a differenza di
+`abstract-search.figma.ts` del lotto Section.
+
+### Fonte 9: i sorgenti SCSS
+
+Emersa in coda: `assets-da/core/css/dls/**.scss` sono i **sorgenti** da cui `core.css` è
+generato, e non erano stati guardati nella prima passata. Utili quando una regola in
+`core.css` è compilata e la sua intenzione si legge meglio nel sorgente.
+
+
+### Bilancio finale dell'ancoraggio
+
+| lotto | famiglie | certa | probabile | non trovata |
+|---|---|---|---|---|
+| Containment | 25 | 20 | 5 | — |
+| Section | 30 | 28 | 2 | — |
+| Navigation · Overlays · Feedback · Input · Action · Data display | 31 | 31 | — | — |
+| **totale** | **86** | **79** | **7** | **0** |
+
+Le 5 `probabile` di Containment includono **due retrocessioni da `certa`**, decise
+dall'agente dopo la passata Code Connect. È il comportamento giusto: la confidenza è
+un'affermazione sull'evidenza, non sul lavoro fatto, e va **abbassata** quando
+l'evidenza si complica.
+
+### Tre difetti veri emersi dalla riverifica
+
+1. **`Box-Rack` è internamente incoerente — due ancore in un componente solo.** La
+   property TEXT ha come `defaultValue` il testo verbatim della **checklist requisiti
+   password** («Lunghezza da 8 a 16 caratteri», da
+   `pills-light-genericform-otherelements.html`, stato via pseudo-elemento e **senza
+   icone**), ma le sue istanze figlie sono davvero `.atom/input/state` →
+   `input-state-success.svg`, che appartiene alla **lista download documenti**
+   (`pills-light-genericform-list.html:110-116`, tag + icona + bottone «Scarica di
+   nuovo»). Verificate entrambe sul kit: **sono vere entrambe**, e il componente ne
+   mescola due. Non è stata scelta una lettura arbitraria: sono documentate tutte e due
+   e la confidenza è scesa a `probabile`.
+2. **`.legacy/accordion-header/search/parent` porta i colori di una classe morta.** I
+   fill legati sul nodo (`#eef0ff` / `#0047bb`) sono la coppia esatta di **`.btn-filter`**
+   (`core.css:10024`) — che nel kit è **codice morto**: zero markup reale, e l'unica
+   stringa simile (`.btn-filter-search`) è una classe diversa. Il pattern vivo con le
+   icone +/− sta su `.btn-link` / `.show-more` (`gamma.shtml:157-174`). Il componente ha
+   **191 istanze** sul figlio.
+3. **`.atom/level-range/value` aveva colori inventati** — `#0047bb` attivo e `#e2e2e6`
+   default, mai verificati sul CSS. Il kit non cambia **mai** il colore del testo:
+   `.active` aggiunge solo `font-weight:600` e un cerchio giallo `#eedc00` dietro il
+   numero via `::before`. Corretto.
+
+> Il terzo è la conferma che il rischio dichiarato all'inizio era reale, e che il modo di
+> contenerlo funziona: **la riverifica contro il kit ha trovato valori inventati che
+> nessun censimento di sola geometria avrebbe visto**, perché erano scritti in una
+> descrizione e non in un nodo.
+
+
+---
+
+## 10. La lista «da togliere», rifatta sulle ancore vere — e **quasi niente va tolto**
+
+La §6 era una lista di candidati dedotta da *assenza di descrizione*. Ora che ogni
+famiglia dichiara classe, riga e markup, la domanda si puo' fare bene: non «somiglia a
+una classe» ma **dove vive il markup che la rende**. `scratchpad/forza-ancora.py`.
+
+### Le 86 appena ancorate
+
+| esito | famiglie | |
+|---|---|---|
+| **viva** — markup in una pagina di produzione o in un include vivo | **54** | tenere |
+| **solo-demo** — markup solo in `ui-elements-*` / include solo-demo | **23** | ⚠ decisione |
+| **sotto-parte** — nessuna classe propria, modella un pezzo di un'altra | 6 | tenere |
+| **da leggere** — markup non riconducibile a un file singolo | 3 | |
+| **classe-morta** | **1** | candidato |
+| **ancorata solo a un include morto** | **0** | — |
+
+### Le altre 113 (dal join, per stato degli include abbinati)
+
+| | famiglie |
+|---|---|
+| solo include vivi | 46 |
+| vivi + solo-demo | 39 |
+| vivi + solo-demo + morti | 19 |
+| vivi + morti | 8 |
+| solo-demo soltanto | 1 |
+| **solo morti** | **0** |
+
+### La conclusione, che ribalta la §6
+
+> **Nessuna famiglia, su 199, e' ancorata esclusivamente a materiale morto.** Le 27 che
+> toccano un include morto ne toccano anche uno vivo. I 21 include morti del kit **non
+> sono la base di nessun componente Figma**: la preoccupazione con cui era partito il
+> censimento — «`object-related` e' stato costruito da include che nessuno include» — e'
+> vera sul kit e **innocua sulla libreria**, perche' quelle famiglie hanno anche
+> un'ancora viva.
+
+**Quindi non c'e' una lista «da togliere».** C'e' **una** decisione, e non e' una
+cancellazione:
+
+### L'unica vera domanda: le 24 famiglie solo-demo
+
+Sono la libreria che documenta il **catalogo dei form e delle vetrine** —
+`pills-light-genericform-*` e `ui-elements-*` — cioe' materiale che **nessuna pagina di
+produzione rende**. Fra queste: `Modal`, `popover`, `popover-link`, `breadcrumbs` (30
+istanze), `file-upload`, `square-controls/sm`, i due `progress-bar`, i quattro `toggle/*`,
+`box-message/frame`, `Box-Rack`, `codice_OTP`, `media-wizard`, `.pattern/card/wizard`.
+
+**Non sono un errore.** Un design system documenta anche cio' che il sito non usa oggi.
+Ma vanno **dichiarate**, perche' oggi sono indistinguibili dalle altre e il progetto ha
+una regola esplicita — *misurare sulle pagine di produzione, mai sulle demo* — che su
+queste **non e' applicabile**: non c'e' una pagina di produzione su cui misurarle.
+
+Le tre opzioni, da decidere col team:
+1. **tenerle e marcarle** (es. un prefisso o una nota in descrizione «solo vetrina»),
+   cosi' chi le usa sa che la ground truth e' una demo;
+2. **promuoverle**, se il team conferma che sono componenti veri in attesa di uso;
+3. **ritirarle** insieme agli include demo, se il kit vuole dismettere quel catalogo.
+
+### I due residui veri
+
+- **`.legacy/accordion-header/search/parent`** — unica `classe-morta`: i colori vengono
+  da `.btn-filter`, che nel kit non ha markup. 191 istanze sul figlio: **si migra**.
+- **`banner md (ghost ri-ancorato)`** e **`file-upload (ghost — da consolidare)`**:
+  duplicati dichiarati nel nome, da fondere con l'originale.
+
+### ⚠ Due difetti del classificatore, corretti
+
+1. `.atom/tag` era finito in `classe-morta` perche' la nota diceva «tag-recommended e
+   tag-evidence nel CSS ma nessun markup li usa» — parlava di **due toni**, non della
+   classe, e la stessa riga citava **tre pagine di produzione**. Corretto: `classe-morta`
+   solo se **non** c'e' markup di produzione. Una regex sul testo di una nota non basta,
+   va incrociata col dato.
+2. L'analisi copre le **86 appena ancorate**; le altre 113 sono classificate col join di
+   stamattina, che e' piu' grossolano (per classe, non per markup). Le conclusioni valgono
+   su entrambe solo perche' **entrambe danno zero** sul bucket che conta.

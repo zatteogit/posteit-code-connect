@@ -1,0 +1,31 @@
+page	nome	tipo	tier	varianti	assi	istanze_diretta	ha_descrizione	larghezze
+Section	.atom/carousel-servizio/sm-xs	COMPONENT	atom	1		18	no	96
+Section	carousel-servizi	SET	pubblico	3	breakpoint	1	no	1164 744 736
+Section	.atoms/carousel-b	SET	pubblico	2	breakpoint	0	si	323 163
+Section	abstract/my-poste	SET	pubblico	4	breakpoint	4	no	1200 998 768 360
+Section	abstract/default-12col	SET	pubblico	4	breakpoint	0	no	1200 998 768 360
+Section	abstract/default-6col	SET	pubblico	4	breakpoint	0	no	1200 998 768 360
+Section	abstract/myposte-conti	SET	pubblico	5	breakpoint	5	no	1200 992 768 360
+Section	abstract/login	SET	pubblico	4	breakpoint	4	no	1200 992 768 360
+Section	abstract/search	SET	pubblico	4	breakpoint	16	no	1200 998 768 360
+Section	abstract/myposte-bacheca	SET	pubblico	4	breakpoint option	4	no	1200 998 768 360
+Section	abstract/registrazione-prelogin	SET	pubblico	4	breakpoint	22	no	1334 1199 767
+Section	abstract/logo-Postepay+text	SET	pubblico	4	breakpoint	4	no	1200 992 768 360
+Section	hero/scheda-prodotto/base	SET	pubblico	4	breakpoint	0	no	1200 998 768 360
+Section	hero/scheda-prodotto/elenco	SET	pubblico	4	breakpoint	2	no	1200 992 768 360
+Section	hero/scheda-prodotto/boxed	SET	pubblico	4	breakpoint	0	no	1200 1024 768 414
+Section	hero/scheda-prodotto/tabella	SET	pubblico	4	breakpoint	0	no	1200 998 768 360
+Section	Footer	SET	pubblico	6	area breakpoint	101	no	1033 991 767 1027
+Section	Footer-MiCo	SET	pubblico	6	area breakpoint	0	no	1025 991 767
+Section	.atoms/social-icons	SET	pubblico	6	social-media	34	no	36
+Section	OTP-item	COMPONENT	pubblico	1		1	no	142
+Section	codice_OTP	COMPONENT	pubblico	1		0	no	222
+Section	outcome	SET	pubblico	4	breakpoint	4	no	770 642 616 336
+Section	pill-showcase	SET	pubblico	8	breakpoint picture-position	0	no	1140 940 720 743
+Section	.atom/pill-showcase/image/verticale	SET	atom	3	focus	5	no	278
+Section	.atom/pills-showcase/image/estesa	COMPONENT	atom	1		1	no	659
+Section	banner-campagna	SET	pubblico	8	position breakpoint	1	no	1140 940 720 743
+Section	banner md (ghost ri-ancorato)	SET	pubblico	5	position breakpoint	37	no	1138 964 744 336
+Section	cosa-ti-serve	SET	pubblico	4	breakpoint	0	no	1164 940 720 336
+Section	media-wizard	SET	pubblico	8	bg color breakpoint	0	no	1140 940 720 336
+Section	box-message/head-my-poste	SET	pubblico	2	breakpoint	4	no	461 378

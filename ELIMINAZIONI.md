@@ -1011,3 +1011,779 @@ costruzione, non solo per il wizard.
 
 Scoperta laterale: **`panel-cards-wizard` non ha nessuna regola CSS in tutto il
 kit** — è una classe-segnaposto, l'aspetto viene tutto da `panel-cards-basic`.
+
+## Quattordicesimo atto (01/08): la base della griglia, e il difetto che non erano due
+
+Le due voci di backlog in cima alle priorità — `tech/container/inner-{min,max}-width`
+sbagliate a xs e `button/default/height-md` = 50 senza ancora — sono chiuse. Ma la
+parte che conta non è la chiusura: è che **nessuna delle due era il difetto che il
+documento descriveva.**
+
+### La misura, prima di tutto
+
+Agente kit-side, DOM renderizzato, due pagine di produzione (`pages/posteit-area/login/login.shtml`
+e `pages/posteit/home.shtml`) × 13 larghezze (320·360·375·414·767·768·900·991·992·1100·1199·1200·1334).
+Report in `scratchpad/kit-misure-cta-container.md`.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.container` **esterno** | fluido = viewport | **744** | **964** | **1164** |
+| `.container` **contenuto** (−24 di padding) | fluido = viewport−24 | **720** | **940** | **1140** |
+
+Due numeri, e sono i due che decidono tutto:
+
+- **743 esiste** nel DOM reso **una volta sola**: è il contenuto a viewport 767, cioè
+  alla cima della banda xs. Non è una costante di sm.
+- **719 non compare mai.** In nessuna pagina, a nessuna larghezza.
+
+### Il difetto vero: la base della griglia è di un gradino più in basso
+
+`tech/container/inner-max-width` valeva 719 a xs. La diagnosi del 31/07 —
+«il gutter pair sottratto due volte» — aveva l'aritmetica giusta e **il locus
+sbagliato**: 719 non è un refuso di quel token, è **il valore che tutta la famiglia
+`tech/grid/width/*` porta a xs**, perché quella famiglia è costruita su una base
+sbagliata.
+
+Le 24 variabili `tech/grid/width/{container,content}/col-1..12` sono internamente
+**coerenti** (`content = container − 24` su ogni colonna, e ogni colonna è la frazione
+esatta della base, arrotondata). La base è:
+
+| modo | base in Figma | base vera | |
+|---|---|---|---|
+| xs | 743 | **767** (cima banda; ma è fluido: v. sotto) | ⛔ |
+| sm | 743 | **744** | ⛔ (ed è la colonna xs copiata) |
+| md | 964 | 964 | ✔ |
+| lg | 1164 | 1164 | ✔ |
+
+Verificato colonna per colonna: con base 743 tornano tutte e 12 (`743×7/12 = 433,4 → 433`,
+che è il valore in file; con base 744 verrebbe 434). Non è un arrotondamento, è la base.
+
+Da lì discende **tutto** il resto, come una sola causa e non come sviste indipendenti:
+
+| token | xs prima | xs vero | |
+|---|---|---|---|
+| `tech/grid/width/container/col-12` | 743 | 767 | box del col = row |
+| `tech/grid/width/content/col-12` | 719 | 743 | contenuto del col |
+| `tech/container/inner-max-width` | **719** | **743** | corretto oggi |
+| `tech/container/inner-min-width` | **312** | **336** | corretto oggi |
+| `tech/container/min-width` | 336 | 360 | è il *contenuto* in un token che dichiara l'*esterno* |
+| `tech/container/max-width` | 767 | 767 | ✔ giusto |
+
+312 e 719 non sono numeri inventati: sono **il gradino di griglia sotto** a 336 e 743.
+La firma è la stessa ovunque, ed è una sola.
+
+### Cosa è stato corretto, e perché la resa non si muove
+
+`inner-min-width` 312 → **336**, `inner-max-width` 719 → **743**, solo al modo xs, con
+guardia che aborta se i valori di partenza o quelli di sm/md/lg non sono esattamente
+quelli diagnosticati (lo script è atomico: un `throw` non applica niente).
+
+Firma geometrica stivata con `setSharedPluginData` e riletta **in call separata** su
+tutti i **36** nodi legati, Containment e Section: **zero differenze** su `width`,
+`height` e `absoluteRenderBounds`. Si sono mossi solo i clamp (`minWidth` 312→336,
+`maxWidth` 719→743), che è esattamente il cambiamento voluto — nessun nodo era
+appoggiato al limite, e nessuno è più stretto di 336.
+
+Ancora del kit per i due componenti che li consumano, trovata dall'agente e non
+presupposta: `banner-campagna` è **`.campaign-alfa`** (`core.css:6777` e `:7191`,
+commento «Banner Campagna Alfa»), incluso da `pages/posteit/home.shtml:298` e altre 5
+pagine; `media-wizard` è **`.media.media-wizard`** di `pills-light-wizard-05.html`,
+incluso da `assistenza-recupero-credenziali.shtml:127`. Entrambi rendono il
+**contenuto** del container (720·940·1140), non il suo box esterno — cioè legano il
+token giusto. E `media-wizard` **non** sta dentro un offcanvas a larghezza fissa,
+a differenza di `wizard/content-width`: la catena degli antenati è stata misurata fino
+a `body` e non c'è nessun contenitore a larghezza indipendente dal viewport.
+
+### `button/default/height-md`: erano due variabili con lo stesso nome
+
+Il backlog diceva «12 legami diretti su Section, i nodi `CTA` di `abstract/login`».
+Tre cose sbagliate in una riga.
+
+1. **Non è solo `abstract/login`**: 4 nodi stanno lì, gli altri **8** in `abstract/vol`
+   (4 breakpoint × accordion aperto/chiuso).
+2. **Esistono due variabili con lo stesso nome**, in due collection:
+   `Responsive:button/default/height-md` (`356:1953`, 50 su tutti e 4 i modi) e
+   `Component:button/default/height-md` (`11353:43`, 50), quella ricreata il 31/07.
+   È la collisione di vocabolario già vista con `neutral/95` e con le due `Theme`,
+   un piano più su: **il picker ne mostra due identiche**.
+3. **I 12 legami non erano legami, erano override d'istanza** che ripetevano un valore
+   che **il main porta già**: le varianti `style=link, size=md|lg` del set `CTA` legano
+   la variabile *di `Responsive`* sulla propria altezza. L'override in `Component` non
+   aggiungeva niente.
+
+Rimossi tutti e 12 (`setBoundVariable("height", null)`), con guardia che confronta
+l'altezza dell'istanza con quella del main **prima** di scrivere e aborta se
+differiscono — cioè che rende impossibile un cambio di resa. Verifica in call separata:
+**0 differenze geometriche, 0 legami residui** su Section; zero anche su Action e
+Pagine di esempio. `Component:button/default/height-md` ha ora **zero legami su page
+vive** (restano 8 su Backup, che è destinata a sparire): è ritirabile, e non è stata
+cancellata proprio per non fabbricare l'ennesimo deleted-still-bound.
+
+### L'altezza vera è 24, e il difetto residuo ha cambiato indirizzo
+
+Misurati i due elementi che le istanze rappresentano, sulle pagine di produzione:
+
+| | elemento kit | classe | altezza resa |
+|---|---|---|---|
+| `abstract/login` | «Cliente Business? Accedi qui» (`#content-abstract`) | `.btn.btn-xs.btn-default.btn-link` | **24** a tutte e 13 le larghezze |
+| `abstract/vol` | toggle «Mostra dettaglio» / «Nascondi dettaglio» | `.btn.btn-xs.btn-default.btn-link` | **24** in entrambe le varianti |
+
+Le etichette del kit sono **verbatim** quelle delle istanze Figma: l'ancora è certa.
+E il login **non ha nessun CTA primary dentro l'abstract** — l'«Accedi» vero sta in
+`#content-main`, fuori dal blocco.
+
+Quindi l'altezza vera è **24**, non 50 e nemmeno i **34** che il set `CTA` dà a
+`size=xs`. Il difetto residuo **non è del token**: è del set `CTA` (`2870:9162`),
+che è per giunta un **ghost main** (`parent: null`) con **57 varianti** e le sue
+uniche 12 istanze vive su Section. La cura è quella dei capitoli 1-3, nell'ordine
+giusto: **migrare le istanze** sulle famiglie bottoni rifatte nel Ciclo Action —
+già verificate contro il kit — e lasciare morire il ghost. Non ri-ancorarlo.
+
+### Cosa insegna, oltre ai numeri
+
+**Una diagnosi con l'aritmetica giusta può avere il locus sbagliato, e allora la
+correzione è più piccola del difetto.** «719 = 743 − 24» era vero; «quindi correggi
+quel token» non seguiva. Il modo per accorgersene è stato **indicizzare per valore**
+invece che per nome: cercare *chi altro* porta 719 ha trovato 47 legami su Containment
+a `tech/grid/width/content/col-12`, e da lì la base.
+
+E il corollario: **un numero che non compare mai nel DOM è una prova più forte di uno
+che compare.** 743 poteva essere un caso; 719 assente da 13 larghezze × 2 pagine è la
+condanna.
+
+### Rettifica, la sera stessa: il meccanismo era intenzionale, e a xs non c'è un vero
+
+L'autore della griglia ha chiarito il disegno, e una parte del verdetto qui sopra va
+corretta. **Il meccanismo delle due famiglie non è una deriva: è la soluzione.**
+
+- `tech/grid/width/container/col-N` e `.../content/col-N` sono la **stessa colonna
+  misurata due volte**, **con** e **senza gutter** — non due griglie. Esistono perché
+  **Figma non sa fare margini negativi**: nel CSS il gutter nasce da
+  `.row{margin:0 -12}` più `.col{padding:0 12}`, e senza margini negativi l'unico modo
+  di esprimerlo è tenere le due misure affiancate. La differenza costante di 24 che
+  avevo letto come «un gradino più in basso» **è il gutter**, ed è voluta.
+- I container **hanno le dimensioni di Bootstrap** (744 · 964 · 1164).
+- I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**:
+  `tech/container/default-width` a xs vale 390 perché su 390 si prototipa, non perché
+  il kit dichiari 390.
+
+**Cosa resta in piedi, e cosa no.**
+
+| verdetto di stamattina | dopo la rettifica |
+|---|---|
+| la famiglia è «coerente ma su base sbagliata» a xs e sm | ⚠ **metà**: a **sm** la base è 743 dove il vero è **744**, e lo smentisce `tech/container/default-width` nello stesso file — difetto oggettivo, resta |
+| «a xs il vero è 767» | ⛔ **sbagliato come formulazione.** A xs il container è **fluido**: il kit **non ha un vero**. Una base fissa a xs è una **scelta di prototipazione**, e 767 è solo una delle due candidate — l'altra è **390**, la viewport di default già in uso. Spostato in Parcheggio n. 12 |
+| `inner-{min,max}-width` xs = 336 / 743 | ✔ **regge**: sono gli estremi *misurati* del contenuto dentro la banda xs (viewport 360 e 767 meno 24), cioè un intervallo, non una base. La viewport di default 390 ci cade dentro |
+| `719` non compare mai nel DOM | ✔ regge, ed è ancora la ragione per cui le board disegnate a 719 vanno ridisegnate |
+
+**E il difetto che nessuno stava guardando: le descrizioni.** I 24 token portavano una
+descrizione **generata da un template** che diceva «gutter inclusi» **su entrambe le
+famiglie** — cioè affermava la stessa cosa di due token che differiscono esattamente
+per quello. La distinzione che rende comprensibile tutto l'impianto non era scritta da
+nessuna parte, ed è il motivo per cui l'ho letta come un errore. Riscritte tutte e 24
+(con/senza gutter, il perché del doppione, la base per breakpoint, lo stato di ciò che
+è ancora da decidere) più `tech/container/min-width`, che portava una descrizione
+**copiata** da `default-width` e non diceva cosa fosse il «min».
+
+> **La lezione, che è la controparte di quella di stamattina.** «Indicizza per valore,
+> non per nome» trova *dove* sta un numero; non dice *perché* ci sta. Una differenza
+> costante fra due famiglie di token è tanto la firma di un errore sistematico quanto
+> quella di **un meccanismo deliberato** — e le due si distinguono solo chiedendo
+> all'impianto cosa stava emulando. Qui la costante 24 era il gutter di Bootstrap
+> reso senza margini negativi. **Prima di chiamare deriva una regolarità, cerca il
+> vincolo che la produrrebbe di proposito**: se la descrizione del token non lo dice,
+> il difetto da correggere per primo è la descrizione.
+
+### Verifica su Bootstrap, e il limite del compromesso
+
+Rilettura richiesta prima di scrivere, fatta su
+`assets-da/vendor/bootstrap/css/bootstrap.css`: `box-sizing: border-box` globale
+(`:1070`), `.container` padding 12+12 con width 744/964/1164 da 768/992/1200 e
+**nessuna width sotto 768** (`:1584-1604`), `.row` margin `0 -12` (`:1611`), `.col-*`
+padding `0 12` (`:1623-1628`), larghezze delle colonne in **percentuale della riga**
+(`:1632-1667`). L'aritmetica esatta:
+
+```
+riga      = box del .container            (i -12 restituiscono i 24 del padding)
+box col-N = (N/12) × box del .container   ← CON gutter
+contenuto = box col-N − 24                ← SENZA gutter
+```
+
+**Il difetto a `sm` regge, e la prova migliore non è il col-12 ma la forma
+dell'errore.** Con base **744** tornano le colonne 1-6 e sbagliano le 7-12 (`col-7`
+434 contro 433, `col-12` 744 contro 743); con base **743** tornano tutte e dodici. Una
+base sbagliata si riconosce così: non da uno scarto isolato ma da uno scarto che
+**compare a metà scala**, dove l'arrotondamento smette di coprirlo. Il DOM misura
+744 a 768, 900 e 991.
+
+**E il limite che l'autore ha nominato, che è la parte più utile.** Le misure
+sottintendono la griglia del `.container` **di pagina**, ma in Bootstrap qualunque
+colonna si ridivide in 12: una riga annidata vale il **box** della colonna che la
+contiene, e da lì si ricomincia. Quindi:
+
+> **Il box (con gutter) è la misura componibile — si moltiplica; il contenuto (senza
+> gutter) è terminale.** `col-6` dentro `col-10` a md fa `(6/12)×(10/12)×964 = 401,67`,
+> e quel numero nella tabella **non c'è**.
+
+Verificato contro il DOM su `assistenza-recupero-credenziali.shtml` a md, e combacia
+alla seconda cifra:
+
+```
+.container 964 → .row 964 → .col-md-10 803,33 → .row annidata 803,33
+                → .col-xs-12 803,33 → contenuto 779,33
+```
+
+La famiglia porta **una base sola**: copre il primo livello (`container/col-10` a md =
+803, ed è proprio quello) e non i successivi. È anche la spiegazione strutturale del
+precedente già pagato — `component/card/wizard/content-width`, giusta di rapporto e
+sbagliata di base perché la riga viveva in un offcanvas largo 548 fisso: non era una
+svista isolata, è **la classe di errore che questo compromesso lascia aperta**.
+
+E probabilmente è anche l'origine di 743 a xs: 743 è il *contenuto* alla cima della
+banda, cioè un numero **senza gutter** messo in un ruolo di **base**, che le richiede
+**con**. Lo stesso scambio, un piano più su.
+
+## Quindicesimo atto (01/08): la griglia ribasata, e la previsione che sottostimava
+
+Chiusa la decisione parcheggiata al n. 12 e con essa le tre voci che ne dipendevano.
+I criteri li ha dati l'utente — **fedeltà di resa rispetto al kit** e **praticità
+d'uso** — e per una volta puntano dalla stessa parte.
+
+### La decisione: base xs = 767 / 743
+
+- **Fedeltà.** A xs il `.container` è fluido: il kit non ha *un* numero. L'unico
+  valore **intrinseco al breakpoint** è il tetto della banda (767 esterno, 743 di
+  contenuto). 390 è una scelta di **dispositivo**, e ha già il suo token
+  (`tech/container/default-width`): metterlo anche nella griglia collasserebbe una
+  distinzione che il file fa apposta — «la banda xs arriva a 767» e «xs lo prototipiamo
+  a 390» sono due cose vere e diverse.
+- **Praticità.** 767 **alza** tutti i valori, quindi i clamp si allentano: nessun nodo
+  viene stretto. 390 li avrebbe abbassati di quasi metà, forzando a rimpicciolire
+  decine di varianti xs e a ridisegnare ogni board.
+
+A `sm` non c'era niente da decidere: 743 → **744**, che è Bootstrap.
+
+### L'esecuzione
+
+48 valori riscritti (24 token × 2 modi), con una guardia che aborta se i 24 token non
+partono **tutti** dalla base 743 a xs e sm, **e** se md/lg non combaciano già con 964 e
+1164 — cioè che rifiuta di lavorare se il file non è nello stato che la diagnosi
+descrive. Script atomico, quindi un abort non applica niente.
+
+Firma geometrica stivata con `setSharedPluginData` e riletta **in call separata** su
+**114 nodi** in tre page. **12 si sono mossi, tutti in crescita**, tutti verso il valore
+misurato:
+
+| dove | cosa | da → a |
+|---|---|---|
+| `Card/trendy/single` xs ×2, `Card/trendy/stretch` ×2 | `minWidth`/`maxWidth` su `content/col-12` | 719 → **743** |
+| `Card/trendy/single` sm ×2 | idem | 719 → **720** |
+| `boxes + button` + `tabella` (Section, xs) | `width` su `content/col-6` | 348 → **360** |
+| `container` (Section, sm) | `width` su `container/col-12` | 743 → **744** |
+| `content` (Section, sm) · `Column` (xs) · ghost `media-wizard` (sm) | clamp | +1 / +4 / +1 |
+
+Poi **19 board** riportate al clamp corretto — 15 su Containment, 4 su Section — e
+**6 clamp letterali sostituiti da legami** (`pill-showcase` ×2, `cosa-ti-serve`).
+Residuo 719 su Containment: **zero**.
+
+Cancello della tavola a **due livelli** dopo ogni scrittura: zero sovrapposizioni fra
+sezioni, zero fra fratelli, zero margini negativi, zero materiale sciolto. Nessuna
+sezione da rifilare: le altezze che si sono mosse (`banner-campagna` 619,4 → 631,
+`Card/detailed/bg-stretch` 579 → 555) sono **riflussi di contenuto** dentro board che
+non hanno cambiato posizione.
+
+### La lezione: una previsione sui soli legami diretti sottostima
+
+Prima di scrivere avevo censito l'impatto e predetto **9** nodi in movimento. Ne sono
+usciti **12**. I tre in più — `Card/trendy/stretch` ×2 e `Column` — non legano un token
+di griglia: legano `component/card/default/stretch-max-width`, che **è un alias** su
+`tech/grid/width/content/col-12`.
+
+> **Una previsione d'impatto che guarda i soli legami diretti non è una previsione: è
+> un limite inferiore.** Il raggio d'azione di un token è la chiusura transitiva dei
+> suoi alias entranti, e va calcolata *dentro* lo script di previsione, non ricordata.
+> L'errore è innocuo quando i valori salgono — qui la sorpresa è stata «tre nodi in più
+> sono cresciuti fino al valore giusto» — e sarebbe stato un danno con valori in
+> discesa: tre restringimenti non annunciati.
+
+Utile che l'errore sia caduto dal lato sicuro **per costruzione**, non per fortuna:
+la decisione di prendere 767 invece di 390 garantiva che ogni clamp si allentasse.
+**Quando si sceglie fra due valori ugualmente difendibili, sceglie quello i cui errori
+sono recuperabili.**
+
+### Il residuo, che è di natura diversa
+
+Su Section restano **20 nodi larghi 719** — `Accordion Search`, `Content`, `Row`, `List`
+dentro `Footer > Footer Container > Main Content Container`. **Non legano niente**: è
+una composizione con la larghezza digitata a mano quando 719 era la base. Non toccati:
+non è un componente, è una tavola, e va guardata dal ciclo che la possiede. In backlog.
+
+## Sedicesimo atto (01/08): il ghost `CTA` migrato, e la famiglia giusta la decide la cascata
+
+Chiusa l'ultima voce **alta**. Le 12 istanze vive del set ghost `CTA` (`2870:9162`,
+`parent: null`, 57 varianti) sono state migrate su un componente vivo, e il ghost non
+ha più nessuna istanza su una page viva.
+
+### Trovare il bersaglio: non per nome, per cascata
+
+L'istinto era `button/text/on-light` — si chiama «CTA», è un bottone, la famiglia
+testuale esiste ed è stata verificata nel Ciclo Action. **Sarebbe stato sbagliato.**
+
+L'ancora nel kit è la stessa per entrambi gli ambiti, e le etichette Figma la
+confermano verbatim:
+
+| | markup | icona |
+|---|---|---|
+| `abstract/login` | `<a class="btn btn-xs btn-default btn-link" title="Cliente Business? Accedi qui">` | **sì**, un `<img>` `business-account.svg` dentro `<span class="icon me-1">` |
+| `abstract/vol` | `<button class="btn btn-xs btn-default btn-link" data-toggle="collapse">Mostra dettaglio</button>` | no |
+
+Quattro classi in cascata, e **l'ultima vince su quasi tutto** (`core.css:10322`):
+
+```css
+.btn.btn-link { padding: 0; font-size: 1rem; font-weight: 600;
+                line-height: 1.5rem; height: 1.5rem; border-radius: 0 !important; }
+```
+
+Quindi `.btn-link` **azzera** il `padding: 2px 0` e il `border-radius: 0.625rem` che
+`.btn-xs.btn-default:not(.btn-cta)` (`:9967`) aveva appena messo, e fissa l'altezza a
+**24**. Ed è proprio quel paio — padding e raggio — che distingue le due famiglie Figma:
+`button/text/*` modella `.btn-xs.btn-default` (raggio 10, padding 2), **`link/default`**
+modella `.btn.btn-link` (raggio 0, tipografia `component/link/md` 16/24, gap 4 =
+`.btn .icon{margin-right:.25rem}`, stati enabled/hover con `UNDERLINE`).
+
+> **Quando due classi modellano lo stesso elemento, la famiglia giusta la decide la
+> regola in cui una vince sull'altra, non la somiglianza dei nomi.** Il nome del nodo
+> («CTA»), il suo aspetto e persino la tassonomia Figma indicavano la famiglia
+> sbagliata; una riga di CSS ha ribaltato la scelta.
+
+### L'esecuzione
+
+Tre call separate, perché `swapComponent` rigenera gli id annidati e una scrittura per
+sottoalbero per chiamata è il limite (§6c della skill):
+
+1. **swap** — guardia che aborta se un nodo non è un'istanza del set ghost; label e
+   `has-icon` letti e stivati *prima*;
+2. **property + sizing** — `Label Text`, `Has Leading Icon`, `Has Trailing Icon`, e
+   `layoutSizingVertical = 'HUG'`, senza il quale l'istanza avrebbe **conservato i 50px**
+   della vecchia altezza fissa;
+3. **verifica**, in call separata.
+
+Esito: **12/12** puntano a `link/default`; etichette rese **verbatim**; l'`icon-wrap` è
+visibile sulle 4 di login e nascosto sulle 8 di VOL, esattamente come il markup;
+altezza **50 → 28** su tutte e dodici; larghezze invariate. Istanze ghost residue su
+Section: **zero**. Cancello della tavola a due livelli: pulito, nessuna sezione da
+rifilare.
+
+### Cosa resta, detto con precisione
+
+- Il ghost `CTA` **non è morto**: ha ancora **80 istanze su Backup** (e zero su sandbox
+  e Pagine di esempio). Muore con Backup, o con una migrazione esplicita di Backup —
+  non va ri-ancorato nel frattempo.
+- **`link/default` è 28 dove il kit rende 24.** Il padding verticale è `2+2` dove
+  `.btn.btn-link` dice `padding: 0; height: 1.5rem`. È su entrambe le varianti ed è
+  **legato a variabili**, quindi non è un letterale da cancellare. Non corretto qui:
+  muove ogni link del file e vuole il censimento dei consumatori. Nuova voce.
+- L'icona del kit è un **`<img>`** (`business-account.svg`), non un glifo dello sprite:
+  l'`Icon Type` delle 4 istanze di login è rimasto al default della famiglia
+  (`base/001b-arrow-forward-m`) e non è il disegno del kit. Registrato, non indovinato.
+- Nota che il ghost sbagliava anche l'**asse**, non solo l'altezza: le istanze erano
+  `size=md` dove il kit dice `.btn-xs`. Un token d'altezza corretto su quel componente
+  non avrebbe risolto niente.
+
+## Diciassettesimo atto (01/08): `link/default` a 24, e i 48 che «non si erano mossi»
+
+Direttiva dell'utente, ora regola permanente: **il criterio è sempre la fedeltà di resa
+rispetto al kit**, e il raggio d'azione non è una ragione per non correggere — è una
+ragione per correggere con la firma geometrica e il cancello d'ordine. Applicata subito
+alla voce che avevo appena parcheggiato proprio su quell'argomento.
+
+### La correzione
+
+`.btn.btn-link` (`core.css:10322`) dice `padding: 0; height: 1.5rem`. In Figma
+`link/default` aveva `paddingTop`/`paddingBottom` legati a `.Primitives:spacing/1-4` = 2,
+e rendeva **28**. Ripuntati su `.Primitives:spacing/0` — **lo stesso token che
+sinistra e destra già usavano sullo stesso nodo**, quindi la correzione estende una
+coerenza che c'era già invece di introdurre un carrier nuovo.
+
+Guardia prima della scrittura: aborta se i due padding non sono legati esattamente a
+`spacing/1-4`, se non valgono 2, se sinistra/destra non sono già su `spacing/0`, o se
+`spacing/0` non risolve 0 in **ogni** modo.
+
+Censimento dei consumatori su otto page: **92 istanze**, e solo due page le hanno —
+Containment 80, Section 12. Navigation, Feedback, Input, Overlays, Data display e
+Pagine di esempio: zero.
+
+Esito: **44 su 44 istanze visibili** passate da 28 a **24**, larghezze invariate, tavola
+pulita a due livelli su entrambe le page.
+
+### I 48 che sembravano non essersi mossi — e sono la trappola
+
+Il primo controllo diceva `28→24: 32` e `28→28: 48` su Containment. Profilo identico fra
+i due gruppi: tutti `HUG`, tutti con padding 0 già applicato, tutti legati a `spacing/0`,
+nessuno dentro un'istanza. Aritmeticamente impossibile: figli alti 24, padding 0,
+altezza 28.
+
+Il forzaggio (`FIXED` → `HUG`) **non ha cambiato niente**, il che escludeva il ricalcolo
+in ritardo. La risposta stava in un campo che il censimento delle altezze non guardava:
+
+> `absoluteRenderBounds: **null**` sul fermo, `24` sul mosso.
+
+**Figma non ricalcola il layout di ciò che non rende.** I 48 sono nodi **invisibili** —
+metà di coppie di visibilità — e la loro `height` dichiarata resta al valore
+pre-modifica a tempo indefinito. Separazione perfetta al controllo: 48 fermi = 48
+invisibili, 32 mossi = 32 visibili, zero eccezioni in entrambe le direzioni.
+
+Verificato con una **sonda reversibile** invece di dedurlo: reso visibile uno dei 48,
+la sua altezza è passata a **24** nello stesso istante; riletta in call separata come
+24; rimesso invisibile e sonda cancellata.
+
+> **Un censimento che conta le altezze dichiarate riporterà come «non cambiati» tutti i
+> sottoalberi invisibili.** La spia è `absoluteRenderBounds === null` mentre
+> `absoluteBoundingBox` un valore ce l'ha. Prima di chiamare fallita una propagazione,
+> **spezza il censimento per visibilità effettiva** — il nodo *e ogni antenato* — e
+> ricorda che forzare il sizing non serve, perché non c'è niente da impaginare.
+> È il gemello di `skipInvisibleInstanceChildren`: lì il flag ti nasconde i nodi, qui
+> te li mostra con dentro un numero vecchio.
+
+## Diciottesimo atto (01/08): i 16px dell'hero, che il kit ha davvero — ma fuori dal box
+
+La voce di backlog diceva: *«`hero-homepage` ha 16px di padding sotto che il kit non ha
+— `#content-abstract-hero` rende `padding: 0` a tutti e quattro i breakpoint»*. La
+misura era giusta e **la conclusione sbagliata**, e le due cose stanno a due righe di
+distanza nella stessa regola (`core.css:6944-6950`):
+
+```css
+#content-abstract-hero {
+  padding: 0;
+  margin-bottom: 16px;   /* ← */
+  position: relative;
+}
+```
+
+Il kit **ha** i 16px. Non come padding: come **margine**, cioè fuori dal border box. E la
+regola è **top-level**, senza media query — verificato tracciando l'annidamento `@media`
+riga per riga — quindi vale a **tutti e quattro** i breakpoint, non solo da sm in su.
+
+> **Prima di togliere un valore perché «il kit non ce l'ha», cerca se il kit ce l'ha
+> altrove.** Un censimento che legge `padding` risponde `0` in perfetta buona fede e
+> non vede il `margin-bottom` due righe sotto. La domanda giusta non è «quanto padding
+> ha», è «quanto spazio c'è, e chi lo porta».
+
+### Perché era comunque un difetto: la radice dipinge
+
+Se la radice non dipingesse niente, modellare un margine come padding del contenitore
+sarebbe **legittimo** — è lo stesso motivo per cui esistono le due famiglie di griglia:
+Figma non ha margini. Ma `hero-homepage` ha un **`GRADIENT_LINEAR`** sulla radice: quei
+16px venivano **disegnati col gradiente**, mentre nel kit sotto l'hero c'è il fondo
+pagina. Stessa classe di `component/card/detailed/advantage-margin` (atto 13): valore
+giusto, portatore sbagliato, e si vede solo dove il box **dipinge**.
+
+### Il primo passo da solo peggiorava la resa
+
+Ho messo `paddingBottom` a 0 e ho riletto: il box era **ancora 470** e il *contenuto*
+era passato da 454 a 470. La radice è a **altezza fissa** con il figlio `container` in
+**`FILL`**: togliere il padding non rimpicciolisce il box, **allarga il contenuto**. Il
+gradiente restava alto uguale e il carosello era 16px più alto del kit — peggio di prima.
+
+> **Togliere un padding da un frame ad altezza fissa con un figlio `FILL` non restringe
+> il box: allunga il contenuto.** Servono due operazioni, e farne una sola sposta il
+> difetto invece di chiuderlo. Il controllo che lo rivela non è il padding ma il
+> **rapporto** fra box e contenuto (§2 della skill: la spia è una relazione, non un
+> numero).
+
+Secondo passo: box `470 → 454` su lg, md, sm. xs era già corretto — `HUG` e padding 0,
+quindi il suo box è sempre stato il contenuto.
+
+### La conferma indipendente, che stava nella geometria
+
+I due `controls` (frecce del carosello) sono `ABSOLUTE` a **`y = 209`**. In un box da 470
+il centro sarebbe 235 e la freccia starebbe a 217; a 209 la freccia è centrata in un box
+da **454** (`(454−36)/2 = 209`). **La posizione degli assoluti conosceva già l'altezza
+vera del box** — erano stati piazzati per 454 mentre il frame ne dichiarava 470.
+
+E la trappola che ne segue: `resize()` **applica i vincoli ai figli assoluti**. Con il
+frame sceso di 16 e un vincolo di centratura, i controls sono scivolati da 209 a **201**
+(metà del delta), scentrandosi. Rimessi a 209 con la centratura ricalcolata sul box
+nuovo, e verificati: `|centro figlio − centro box| < 0,5` su tutti e sei.
+
+### Esito
+
+| variante | box | contenuto | render | controls |
+|---|---|---|---|---|
+| lg · md · sm | **454** | 454 | 454 | 209, centrati |
+| xs | 628 | 628 | 628 | — |
+
+Box = contenuto = render su tutte e quattro. Tavola pulita a due livelli. `hero-homepage`
+ha **zero istanze** su Section e Pagine di esempio, quindi lo spostamento non ha
+consumatori da aggiornare: i 16px sotto l'hero spettano ora alla **composizione di
+pagina**, ed è scritto nella descrizione del set.
+
+## Diciannovesimo atto (01/08): `wizard/content-width`, e due voci che il criterio separa
+
+Con la direttiva «sempre fedeltà di resa» le voci rimaste si ordinano da sole, e due
+che stavano vicine in backlog finiscono lontanissime.
+
+### `tech/container/min-width` a xs: declassata, non è un difetto di resa
+
+Il sospetto era che 336 fosse un valore di *contenuto* dentro un token che dichiara il
+box *esterno* — vero, ed è un difetto di **tier e vocabolario**. Ma il censimento dice
+che **non si vede**: dei consumatori a xs, 31 lo usano come `minWidth` su nodi `FILL`
+fra 336 e 767, e **nessuna board scende sotto 336**, quindi il pavimento è **inerte**.
+Restano 5 nodi che lo usano come `width` a 336 — e lì 336 è proprio quello che volevano,
+cioè il contenuto a viewport 360.
+
+Quindi il token è **sovraccarico** (pavimento di un intervallo *e* larghezza di board) e
+mal battezzato, ma oggi rende bene. Con il criterio della fedeltà, **scende di
+priorità**: la correzione è un ricablaggio per ruolo — chi vuole il contenuto va su
+`inner-min-width` (336), chi vuole l'esterno su un pavimento esterno (360) — e va fatta
+per consumatore, non con un cambio di valore globale.
+
+### `wizard/content-width`: il rapporto giusto sulla base sbagliata
+
+Questo invece rendeva sbagliato **fino a 475px**, ed è la voce con l'errore di resa più
+grande che restasse. Le classi del kit sono davvero `col-xs-7 col-sm-8`, ma quella riga
+vive nell'**offcanvas destro, largo 548 fisso** — non nel `.container` di pagina. Il
+token era un alias su `tech/grid/width/content/col-7|col-8`: **rapporto giusto, base
+sbagliata**.
+
+Misura dal DOM: **190,75 @375 · 213,5 @414 · 301,33 costante da 768 a 1334**.
+
+Due conseguenze di modellazione, entrambe scritte nella descrizione:
+
+- **da sm in su è una costante sola** (301,33), non tre valori: il pannello non cambia
+  larghezza col breakpoint, quindi tre numeri per modo dicevano una falsità in più;
+- **a xs non è modellabile per modo.** Ricostruito e verificato esatto su *due* larghezze
+  dentro lo stesso modo: il valore è `(viewport − 48) × 7/12` — `(375−48)×7/12 = 190,75`
+  e `(414−48)×7/12 = 213,5`, entrambi al centesimo. Il pannello a xs è largo quanto la
+  viewport e la riga annidata rende `viewport − 48`.
+
+Corretto a **199,5 · 301,33 · 301,33 · 301,33**, con guardia che aborta se i quattro modi
+non partono esattamente dagli alias diagnosticati. Consumatori: **zero** su Containment,
+Overlays, Section, Navigation e Backup, e **zero alias entranti** — quindi la correzione
+è a resa zero ed è puro dire-il-vero.
+
+### La regola che ne esce, e che corregge un'estensione sbagliata
+
+A xs il valore è fluido, come la base della griglia: bisogna **scegliere e dichiarare**.
+Ma qui **non** si è preso il tetto della banda (767 → `(767−48)×7/12 = 419,4`), che è la
+scelta fatta per `tech/grid/width/*`:
+
+> **419,4 sarebbe più grande del valore a sm (301,33)** — il pannello a sm si *restringe*
+> a 548, quindi il tetto della banda produce un artefatto: la card sarebbe più larga sul
+> telefono che sul tablet.
+
+Preso invece il calcolo alla **viewport di prototipazione 390** (`tech/container/default-width`
+@xs) = **199,5**, dichiarato come scelta.
+
+> **Il tetto della banda è la scelta giusta per la griglia del container, non per una
+> misura dentro un contenitore a larghezza fissa.** La regola «a xs prendi il numero
+> intrinseco al breakpoint» vale finché l'elemento *segue* il breakpoint; quando vive
+> dentro un contenitore che a sm si restringe, estenderla capovolge l'ordine dei valori.
+> Prima di riusare una decisione presa altrove, controlla che la monotonia fra i modi
+> resti quella del kit.
+
+### E una coda del ribasamento della griglia
+
+Il ribasamento dell'atto 15 aveva spostato il valore risolto di questo token a xs da
+**409 a 423**, cioè **più lontano** dal vero (190,75). Non un danno — nessuno lo consuma —
+ma la dimostrazione che **un alias sbagliato amplifica ogni correzione a monte**: finché
+la base è sbagliata, migliorare la base peggiora il derivato.
+
+## Ventesimo atto (01/08): l'`h1` in pop — il terzo passo c'era, mancavano 0,02px
+
+La voce diceva: *«`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato: il kit ha un
+terzo passo per l'h1 in pop che in Figma non esiste»*. **Sbagliata**: il terzo passo
+esiste, e la scala di Figma è giusta su quattro celle su cinque.
+
+### La scala vera, estratta col contesto `@media`
+
+Non letta a occhio: estratte tutte le regole il cui selettore contiene `h1`, `.h1` o
+`.title-extralarge`, tracciando l'annidamento `@media` riga per riga.
+
+| contesto | font-size | line-height | letter-spacing | riga |
+|---|---|---|---|---|
+| top-level (xs · sm) | 28 | 42 | **0,19** | `:290` |
+| `min-width:992` (md) | 36 | 44 | **0,24** | `:551` |
+| `min-width:1200` (lg) | 36 | 44 | **0,24** | `:575` |
+| `min-width:1200` + `.display-pop` | **48** | **56** | **0,32** | `:14383-14392` |
+
+Tre passi, e il terzo scatta solo a lg — coerente con la regola del progetto («pop
+scatta solo a `lg`»). Nota che `.title-extralarge` sta **nello stesso selettore** di
+`h1`: è l'aggancio che lega la famiglia.
+
+### Chi lo modella davvero
+
+| style Figma | xs·sm def | md·lg def | lg/pop | verdetto |
+|---|---|---|---|---|
+| **`heading/large`** | 28/42/0,19 ✔ | 36/44/0,24 ✔ | 48/56/**0,30** | è l'`h1`, con **un** difetto |
+| `heading/extralarge` | 28/42/0,19 su **tutti e quattro** | — (nessun passo md/lg) | 48/56/0,32 su **tutti e quattro** | non corrisponde a niente |
+
+Quindi il difetto era **0,02px di letter-spacing** in una cella su otto, non un passo
+mancante.
+
+### La correzione, e perché non andava fatta sul valore
+
+La catena è a quattro livelli:
+
+```
+typography/heading/letter-spacing/large   (Semantic)
+  → semantic/typography/heading/letter-spacing/large   (Responsive)
+      → @lg → variant/heading/letter-spacing/large     (Typography Variant)
+          → @pop → typography/letter-spacing/5 = 0,30  (.Primitives)
+```
+
+La tentazione è correggere la primitiva. **Sarebbe stato un danno**: `letter-spacing/5`
+= 0,30 è anche il valore di `typography/body/letter-spacing/small`, dove è giusto. E la
+primitiva con il valore del kit **esisteva già**: `typography/letter-spacing/6` = 0,32.
+
+Ripuntato quindi **l'alias**, non il valore, con guardia che verifica *entrambe* le
+primitive prima di scrivere (0,30 in partenza, 0,32 in arrivo).
+
+> **Quando un valore risolto è sbagliato, chiedi se lo sbaglio è nel gradino o nella
+> scelta del gradino.** In una scala condivisa la primitiva è quasi sempre innocente:
+> il difetto sta nell'alias che sceglie il gradino sbagliato, e correggere il valore
+> rompe tutti gli altri consumatori di quel gradino. È la regola del portatore (§2)
+> applicata a una scala invece che a un nodo.
+
+**Verifica** in call separata, matrice completa 4 breakpoint × 2 varianti contro le
+cinque celle che il kit dichiara: **zero differenze**. Le celle `xs/pop`, `sm/pop` e
+`md/pop` restano ai valori di default, che è giusto — la regola pop del kit vive dentro
+`min-width:1200`.
+
+### Voce nuova: `heading/extralarge` non modella niente
+
+Scala `28/42/0,19` a **tutti e quattro** i breakpoint in default e `48/56/0,32` a
+**tutti e quattro** in pop: manca il passo md/lg e la pop scatta ovunque, dove il kit la
+dà solo da 1200. In più `variant/heading/letter-spacing/extralarge` porta **letterali**
+(0,19 e 0,32) invece di alias sulle primitive — salto di tier.
+
+Consumatori su Section: **2**, contro i **68** di `heading/large`. Va deciso se
+`extralarge` sia un doppione da sciogliere o abbia un ruolo che nel kit non ho trovato:
+in backlog, col censimento dei consumatori su tutte le page.
+
+## Ventunesimo atto (01/08): i 719 del Footer non erano digitati a mano
+
+La voce diceva: *«20 nodi a 719 nella sezione `Footer`, composizione a mano: **nessun
+legame**, larghezza digitata quando quella era la base»*. **Sbagliata sulla causa**, e la
+causa vera è un difetto di classe diversa — e più grave.
+
+### Il 719 era un valore derivato, non un letterale
+
+I 20 nodi sono tutti figli `FILL` di un frame `Container` largo **743** con padding
+12+12: `743 − 24 = 719`. Nessuno aveva digitato niente. La domanda giusta era da dove
+venisse il **743**, e la risposta è nel `Container`: i suoi clamp erano
+`tech/container/min-width = 336` e `max-width = **767**` — cioè **i valori del modo xs**.
+
+### La causa: una variante che dichiara un breakpoint e ne rende un altro
+
+Confrontato, per ognuna delle 12 varianti dei due set `Footer` e `Footer-MiCo`, il
+breakpoint **dichiarato nel nome** con il modo **effettivo** risalendo la catena:
+
+| | dichiarato | effettivo | |
+|---|---|---|---|
+| `pubblica, breakpoint=md` (×2) | md | **xs** | ⛔ |
+| `pubblica, breakpoint=sm` (×2) | sm | **xs** | ⛔ |
+| `privata…, breakpoint=md` (×2) | md | **xs** | ⛔ |
+| `privata…, breakpoint=sm` · `=xs` | sm · xs | sm · xs | ✔ già pinnate |
+
+**Sei su dodici** non avevano alcun modo esplicito, quindi cadevano sul **default della
+collection, che è `xs`**. Una board che si chiama `breakpoint=md` mostrava i valori di
+xs — container agganciato al tetto 767 invece che a 964.
+
+> **È il gemello, per assenza, del «pin su un asse che non è il proprio».** La skill
+> registrava il pin *sbagliato*; qui il pin **manca**, e il sintomo è identico: una board
+> etichettata con un breakpoint che rende i valori di un altro. Il censimento che lo
+> trova è banale e non lo faceva nessuno: **estrai il breakpoint dal nome della variante
+> e confrontalo col modo effettivo**. Un disallineamento è un difetto per definizione.
+
+E la spia era **dentro lo stesso set**: le varianti `privata` sm e xs erano pinnate,
+quelle `pubblica` no. **Un'incoerenza interna a un set vale più di qualunque valore
+assoluto** — non serve sapere quale sia il numero giusto per vedere che due sorelle non
+si comportano allo stesso modo.
+
+### La correzione
+
+Pinnate le 6 varianti al proprio breakpoint — che è l'uso **sanzionato**
+(`setExplicitVariableModeForCollection` su una variante che *è* quel breakpoint), non il
+pin abusivo, e per giunta la convenzione che le sorelle già seguivano. Guardia: aborta se
+il nome non dichiara il breakpoint atteso o se un modo esplicito c'è già. Font del
+sottoalbero caricati prima, come vuole la regola.
+
+Esito, riletto in call separata:
+
+| variante | modo | container | contenuto |
+|---|---|---|---|
+| `pubblica md` ×2 | **md** | 743 → **964** | **940** |
+| `pubblica sm` ×2 | **sm** | 743 → **744** | **720** |
+| `privata md` ×2 | **md** | 735 → **964** | **940** |
+
+Cioè esattamente il `.container` del kit. **Residuo 719 nella sezione: zero.** Sezione
+invariata (2768×3486), zero sovrapposizioni, niente da rifilare.
+
+Nota tecnica: si sono mossi **anche i quattro `Container` `FIXED`**, perché con
+`min = max` il clamp vince sulla larghezza fissa. Non serviva convertirli a `FILL`.
+
+## Ventiduesimo atto (01/08): il censimento nome-variante ↔ modo, esteso a tutto il file
+
+Il controllo nato dall'atto 21, applicato a otto page. Costa due righe e non lo faceva
+nessuno.
+
+**Regola**: estrai il breakpoint dal nome (`breakpoint=…`) e confrontalo col modo
+effettivo risalendo la catena degli antenati. Per i nomi multi-breakpoint
+(`sm-md-lg`, `lg-md-sm`, `md-lg`) il criterio è **appartenenza**: il modo effettivo
+dev'essere *uno dei* dichiarati.
+
+| page | nodi che dichiarano un breakpoint | disallineati |
+|---|---|---|
+| Section | 129 | 8 → **7** reali |
+| Containment | 84 | **8** |
+| Feedback | 78 | **6** |
+| Overlays | 6 | **1** |
+| Navigation | 4 | **1** |
+| Action · Input · Pagine di esempio | 0 | — |
+
+**301 nodi, 23 difetti reali** — e un falso positivo che vale la pena raccontare.
+
+### Il falso positivo era del censimento, non del file
+
+`carousel-servizi / breakpoint=md-lg` risultava «dichiara md, rende lg». Ma il nome
+copre **entrambi**, ed è pinnata a `lg`: corretta. La prima versione del controllo
+prendeva il primo token del nome, e con `md-lg` sbagliava. **Un censimento che legge un
+nome deve leggerlo tutto**: il criterio giusto è l'appartenenza a un insieme, non
+l'uguaglianza al primo elemento.
+
+Corretta la regola, restano 23. E ne è uscita la convenzione del file per i nomi
+multipli: si pinna **al più grande dichiarato** (`lg-md-sm` → lg, `md-lg` → lg, e così
+`sm-md-lg` → lg), che è ciò che le varianti già corrette facevano.
+
+### Due forme dello stesso difetto
+
+- **Pin assente** (17 nodi): nessun antenato porta un modo, quindi la variante cade sul
+  **default della collection** = `xs`. Board `breakpoint=lg` che rendono xs.
+- **Pin di un antenato che sovrascrive** (6 nodi, tutti su Feedback): le sei varianti
+  `box-message/default/medium … breakpoint=sm` stavano dentro un frame di documentazione
+  chiamato **`Form - Message`** pinnato a `lg`. Nessuna di loro dichiarava niente, quindi
+  ereditavano lg dal contenitore. È il difetto documentato nella skill — un pin su un
+  asse che non è il proprio — ma visto **dal basso**: la vittima non è il nodo pinnato,
+  sono i suoi discendenti.
+
+Pinnate tutte e 23 al proprio breakpoint (uso sanzionato: una variante che *è* quel
+breakpoint), con guardia che aborta se il nome non lo dichiara o se un modo esplicito
+esiste già, e font del sottoalbero caricati prima.
+
+### Esito e limite dichiarato
+
+Verifica in call separata su ogni page: **23 su 23 al modo giusto, residui disallineati
+zero**, zero sovrapposizioni, niente da rifilare.
+
+Geometria delle radici: **21 su 23 invariate**; si sono mosse solo
+`abstract/my-poste breakpoint=lg` (238 → 228) e `abstract/registrazione-prelogin
+breakpoint=md` (240 → 254), che è il riflusso corretto.
+
+> **Limite di questo giro, dichiarato**: ho stivato il baseline delle sole **radici**,
+> non dei sottoalberi. Nell'atto 21 avevo misurato i `Container` interni e infatti si
+> erano mossi di 200px; qui non posso escludere movimenti interni che il cancello della
+> tavola non intercetta. Che 21 radici su 23 non si muovano è coerente con l'ipotesi che
+> molti di questi pin siano **inerti** — nessun token del sottoalbero varia fra i modi —
+> ma **è un'ipotesi, non una misura**. Il baseline giusto era la firma del sottoalbero,
+> e va preso prima, non dopo.

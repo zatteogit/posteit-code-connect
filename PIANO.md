@@ -685,7 +685,24 @@ alfabetica di 10 sezioni a y=0 gutter 200.
   breakpoint) non modellato; `.atoms/carousel-b*` e `.atoms/social-icons` col
   prefisso anomalo (naming).
 
-## Ciclo Copertura kit→Figma ⬅ aperto (30/07, notte — cambio di approccio)
+## Ciclo Copertura kit→Figma ⬅ aperto — **censimento completo rifatto il 01/08**
+
+> **Fotografia corrente: `CENSIMENTO.md`.** Due inventari completi e indipendenti
+> (146 include · 73 famiglie CSS · 54 pagine del kit; **201 famiglie** Figma su 9 page)
+> più il join meccanico in `scratchpad/join.py`. Quello che segue resta come **storia**
+> del ciclo di costruzione del 30/07: è una matrice per famiglia, non un inventario, e
+> copriva il lato Figma su 8 page su 17.
+>
+> **L'esito che conta**: il kit è sostanzialmente **coperto** — non c'è un buco di
+> copertura, c'è un **buco di documentazione**. Delle 201 famiglie, **113 non citano
+> nessuna classe del kit** e **68 non hanno proprio una descrizione**; delle 88 «senza
+> riscontro», 54 non hanno niente da leggere. `banner-campagna` *è* `campaign-alfa`,
+> `hero-homepage` *è* `#content-abstract-hero`: risultano scoperte solo perché nessuno
+> l'ha scritto. Finché è così, ogni censimento futuro riparte da zero e «non esiste nel
+> kit» è indistinguibile da «non l'ha scritto nessuno».
+
+### La ricognizione del 30/07 (storia)
+
 
 Direzione nuova, decisa dall'utente: si parte **dal kit** e si confronta col
 Figma — se c'è, si rende uguale al kit; se non c'è, si crea nella sezione
@@ -819,6 +836,88 @@ grid style `grid-container` e `grid-content` bindabili) — cioè il livello che
 chiama «the template's own layout is a token layer» qui esiste. Manca la **documentazione**:
 Foundations ha solo Color palette e Typography. Mancano **Spacing, Elevation, Radius,
 Grid & layout**. In backlog, ed è parte del Ciclo 0.
+
+### La griglia `tech`: come e perché è fatta così (dall'autore, 01/08 — verificata su Bootstrap)
+
+Regola d'interpretazione, non un'ipotesi: **prima di leggere un valore di
+`tech/grid/*` o `tech/container/*` come un difetto, si legge questo.**
+
+#### 1. Il meccanismo, e il vincolo che lo produce
+
+La famiglia **emula Bootstrap 3 dentro Figma, che non sa fare margini negativi.**
+Verificato riga per riga in `assets-da/vendor/bootstrap/css/bootstrap.css`:
+
+| fatto | dove |
+|---|---|
+| `box-sizing: border-box` globale | `:1070` |
+| `.container` padding 12+12, width **744 · 964 · 1164** da 768/992/1200, **nessuna width sotto 768** | `:1584-1604` |
+| `.row` margin `0 -12` | `:1611` |
+| `.col-*` padding `0 12` | `:1623-1628` |
+| le larghezze delle colonne sono **percentuali della riga** (`100%`, `50%`, `8.33333333%`) | `:1632-1667` |
+
+Ne segue l'aritmetica esatta, e sono due misure per la stessa colonna:
+
+```
+riga        = box del .container            (i -12 restituiscono i 24 del padding)
+box col-N   = (N/12) × box del .container   ← CON gutter
+contenuto   = box col-N − 24                ← SENZA gutter
+```
+
+| famiglia | cos'è | col-12 a lg |
+|---|---|---|
+| `tech/grid/width/`**`container`**`/col-N` | **con gutter** — il box della colonna | 1164 |
+| `tech/grid/width/`**`content`**`/col-N` | **senza gutter** — il contenuto visibile | 1140 |
+
+**È un compromesso, ed è quello giusto:** senza margini negativi le due misure non si
+ricavano l'una dall'altra dentro un frame, quindi vanno tenute entrambe. La costante 24
+fra le due famiglie **è il gutter**. *(I nomi suggeriscono due griglie diverse: è un
+limite del battesimo, non del meccanismo.)*
+
+#### 2. Il limite del compromesso: una base sola
+
+**In Bootstrap qualunque colonna si può ridividere in 12.** Una riga annidata vale il
+**box** della colonna che la contiene, e da lì si ricomincia. Perciò:
+
+> **il box (con gutter) è la misura *componibile* — si moltiplica; il contenuto (senza
+> gutter) è *terminale*.** `col-6` dentro `col-10` a md fa `(6/12)×(10/12)×964 = 401,67`,
+> e quel numero **nella tabella non c'è**.
+
+Misurato dal DOM su `assistenza-recupero-credenziali.shtml` a md, e combacia con
+l'aritmetica alla seconda cifra:
+
+```
+.container 964 → .row 964 → .col-md-10 803,33 → .row annidata 803,33
+                → .col-xs-12 803,33 → contenuto 779,33
+```
+
+La famiglia porta **una base sola**, quindi copre il primo livello di annidamento
+(`container/col-10` a md = 803, ed è proprio quello). Più a fondo il numero **va
+calcolato, non cercato qui.** Ed è anche il motivo per cui prima di legare uno di
+questi token bisogna verificare **di quale contenitore** la colonna sia davvero una
+frazione: precedente già pagato, `component/card/wizard/content-width`, giusta di
+rapporto e sbagliata di base perché la riga viveva in un offcanvas largo 548 fisso.
+
+#### 3. I viewport
+
+Seguono i breakpoint, ma **quelli di default sono di prototipazione**:
+`tech/container/default-width` (390 · 744 · 964 · 1164) a xs porta una larghezza scelta
+per prototipare in Figma, non una soglia che il kit dichiari. Da sm in su coincide col
+container Bootstrap perché lì il container *è* un numero fisso.
+
+#### 4. Cosa resta da correggere, e sono due cose di natura diversa
+
+La base è il box del `.container` del breakpoint. **Combacia su tutte e 12 le colonne a
+md (964) e lg (1164).**
+
+- **A `sm` è un difetto oggettivo, di 1px.** In file vale 743; il vero è **744**. La
+  prova non è il col-12 ma la *forma dell'errore*: con base 744 tornano le colonne 1-6 e
+  sbagliano le 7-12 (`col-7` 434 contro 433, `col-12` 744 contro 743); con base 743
+  tornano tutte e dodici. Ed è la **colonna xs copiata tale e quale**. Il DOM misura
+  **744** a 768, 900 e 991, e `tech/container/default-width` dice 744 nello stesso file.
+- **A `xs` non c'è un vero da trovare.** Il `.container` è fluido, quindi una base fissa
+  è una **scelta di prototipazione da dichiarare**, non un valore da dedurre. Oggi vale
+  743, che non è né la viewport di default (**390** → 366 senza gutter) né la cima della
+  banda (**767** → 743 senza gutter). **È una decisione: Parcheggio n. 12.**
 
 ## Ciclo Action ⬅ aperto (iniziato il 30/07 sera)
 
@@ -1101,6 +1200,16 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     della voce resta in history; la questione di scala generale (ordinali
     md/lg con un gradino in mezzo) resta nella «collisione di vocabolario» in
     backlog.
+12. ~~**La base della griglia a `xs`**~~ — **decisa ed eseguita il 01/08**: base
+    **767** (con gutter) / **743** (senza), cioè la cima della banda. Criteri dati
+    dall'utente: *fedeltà di resa* e *praticità d'uso*, e puntano dalla stessa parte.
+    **Fedeltà**: a xs il container è fluido, quindi l'unico numero *intrinseco al
+    breakpoint* è il tetto della banda; 390 è una scelta di dispositivo e ha già il suo
+    token (`tech/container/default-width`), e metterlo anche nella griglia collasserebbe
+    una distinzione che il file fa apposta. **Praticità**: 767 alza tutti i valori,
+    quindi i clamp si allentano e non stringono — 390 avrebbe forzato a rimpicciolire
+    decine di varianti xs. Eseguita insieme alla correzione di `sm` (743 → 744), perché
+    muovono gli stessi nodi. Atto 15.
 
 ## Backlog
 
@@ -1127,29 +1236,45 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | **`responsive` non è un livello, è una composizione** (piatto a `xs`, sollevato da `sm`): sta accanto a `flat` e `raised` che sono livelli veri | S | bassa | rinominarlo richiede di sapere a cosa serve — 25 consumatori. Ciclo della categoria che lo usa |
 | `component/main/pills/padding-bottom` (ex `gap 2`) vive solo su Backup, 6 legami | S | bassa | si ritira con la page. **Non** ripuntarlo su `component/main/gap`: a `xs` vale 4 contro 16 e cambierebbe la resa |
 | `.Personas`: **69 nomi contengono spazi** (`persona giuridica - rapp legale/…`) | S | bassa | contenuto di prototipazione, valore basso |
-| **`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato**: il kit ha un terzo passo per l'h1 in pop che in Figma non esiste | S | media | vedi `TIPOGRAFIA.md` §6 |
+| ~~**`.display-pop h1` non è modellato**~~ | — | — | **fatto il 01/08** (atto 20), e **la voce era sbagliata**: il terzo passo c'era. Estratta la scala vera col contesto `@media` — 28/42/0,19 top-level · 36/44/0,24 da md · **48/56/0,32** in `.display-pop` dentro `min-width:1200` — e `heading/large` la modella su **quattro celle su cinque**. Il difetto erano **0,02px**: letter-spacing a lg/pop valeva 0,30. Ripuntato l'**alias** (non il valore: 0,30 è anche `body/letter-spacing/small`, dove è giusto) sulla primitiva 0,32 **che esisteva già**. Matrice 4×2 riletta in call separata: **zero differenze** |
+| **`Box-Rack` mescola due ancore del kit** | S | media | la property TEXT ha come default il testo verbatim della **checklist requisiti password** (`pills-light-genericform-otherelements.html`, senza icone, stato via pseudo-elemento), ma le istanze figlie sono `.atom/input/state` → `input-state-success.svg`, che appartiene alla **lista download documenti** (`pills-light-genericform-list.html:110-116`). **Verificate entrambe sul kit: sono vere entrambe.** Va deciso quale delle due il componente debba modellare — o va spezzato in due |
+| **`.legacy/accordion-header/search/parent` porta i colori di una classe morta** | S | media | i fill legati (`#eef0ff`/`#0047bb`) sono la coppia di **`.btn-filter`** (`core.css:10024`), che nel kit e' **codice morto** — zero markup, e `.btn-filter-search` e' una classe diversa. Il pattern vivo con le icone +/− sta su `.btn-link`/`.show-more` (`gamma.shtml:157-174`). **191 istanze sul figlio**: si migra, non si cancella |
+| **DECISIONE: le 24 famiglie ancorate solo alle demo** | M | **alta** | ⚠ **e' l'unica vera domanda che il censimento produce sul «cosa togliere».** Documentano il catalogo `pills-light-genericform-*` / `ui-elements-*`, che **nessuna pagina di produzione rende**: `Modal`, `popover`, `breadcrumbs` (30 ist.), `file-upload`, `square-controls/sm`, i due `progress-bar`, i quattro `toggle/*`, `box-message/frame`, `Box-Rack`, `codice_OTP`, `media-wizard`, `.pattern/card/wizard`. Non sono un errore — un design system documenta anche cio' che il sito non usa — ma su di esse **la regola «misurare sulla produzione» non e' applicabile**, e oggi sono indistinguibili dalle altre. Tre opzioni: **marcarle** «solo vetrina», **promuoverle**, o **ritirarle** con gli include demo. V. `CENSIMENTO.md` §10 |
+| ~~**35 candidati da togliere**~~ | — | — | **la lista non esiste piu'** (01/08, `CENSIMENTO.md` §10). Rifatta sulle ancore vere: **nessuna famiglia su 199 e' ancorata esclusivamente a materiale morto**. I 21 include morti del kit non sono la base di nessun componente — le 27 famiglie che ne toccano uno toccano anche un include vivo. Restano due residui veri: `.legacy/…/search/parent` (colori da `.btn-filter`, classe morta, 191 istanze → si migra) e i due ghost dichiarati nel nome, da fondere |
+| **DA COSTRUIRE: il secondo «stepper» del kit** | S | media | `<ol class="steps steps-vertical">` — lista verticale di passi, `core.css:11900-11932`, resa da `cerca-spedizioni.shtml`. **Non ha nessuna controparte in Figma**, ed è diverso dallo `stepper` esistente (che è `.progress.progress-multiple.progress-rounded`). **È l'unica vera lacuna che il censimento del 01/08 abbia prodotto** — trovata da `stepper.figma.ts`, che nominava l'omonimo per distinguersene |
+| **`heading/extralarge` non modella niente nel kit** | S | media | scala `28/42/0,19` a **tutti e quattro** i breakpoint in default e `48/56/0,32` a **tutti e quattro** in pop: manca il passo md/lg e la pop scatta ovunque, dove il kit la dà solo da `min-width:1200`. In più `variant/heading/letter-spacing/extralarge` porta **letterali** invece di alias — salto di tier. **2 consumatori su Section** contro i **68** di `heading/large`. Da decidere se è un doppione da sciogliere, col censimento su tutte le page |
 | **17 nodi `Label` legano la tipografia per nodo** invece di indossare un text style | S | media | scavalcata del portatore; 6 su Section, 4 Input, 7 Feedback |
 | ~~`component/abstract` 4/4 costante~~ — **lato tipografia chiuso il 01/08** | — | — | La voce descriveva lo stato di prima: oggi i token abstract sono **11**, e `hero-heading`/`hero-subtitle` erano già responsive e corretti. Chiuso il difetto vero: `subtitle/line-height` valeva **30** a xs/sm/md dove il kit dà **28**, e soprattutto lo style legava `Typography Variant` **direttamente** — quindi pop mordeva a ogni breakpoint invece che solo a `lg`. Ripuntato sui gemelli `Responsive`: la catena ora risolve 20/28 in tutte le combinazioni tranne lg+pop (24/36), come il DOM. I 12 nodi non si sono mossi (indossavano lo style: letture ereditate, non override) |
 | ~~Il lato layout di `abstract`~~ — **chiuso il 01/08** | — | — | Mappati i rami del kit misurando il DOM invece di leggere il CSS: **il ramo piatto** (`content` senza `concept-*`) rende `24/16 · 40/32 · 40/40 · 40/40` e lo condividono **sette famiglie** — `default-12col`, `default-6col`, `myposte-conti`, `myposte-bacheca`, `login`, `registrazione-prelogin`, `logo-Postepay+text` (verificate su approfondimento, bacheca, conti, login, brand). **`concept-app mode-reverse`** (`my-poste`) tiene il fondo a **64** fisso. Creati `component/abstract/padding-{top,bottom}` e `component/abstract/concept-app/padding-bottom`, legati su **33 varianti**: zero difformità. Copertura del padding verticale della sezione dal 21% al **78%**. `abstract/vol` era già legato a `Semantic:spacing/padding/lg` |
 | **`abstract/search` non ha ancora nel kit** | S | media | 4 varianti, padding 80/80, e **nessuna delle sei pagine `posteit-area/cerca/` ha un `#content-abstract`**. Regola dell'ancora applicata su pagine e classi, non su JS e stati dinamici: prima di cancellarlo va guardato cosa disegna, potrebbe modellare un blocco che nel kit non è un abstract |
-| **`hero-homepage` ha 16px di padding sotto che il kit non ha** | S | bassa | `#content-abstract-hero` rende `padding: 0` a tutti e quattro i breakpoint (misurato sulla home il 01/08); Figma ha `0/16` a lg·md·sm e `0/0` a xs. Non azzerato alla cieca: è un carosello e quei 16 potrebbero compensare qualcosa nel montaggio |
+| ~~**`hero-homepage` ha 16px di padding sotto che il kit non ha**~~ | — | — | **fatto il 01/08** (atto 18), e **la voce era sbagliata**: il kit i 16px ce li ha, come `margin-bottom` su `#content-abstract-hero` (`core.css:6944-6950`), **top-level senza media query** quindi a tutti e quattro i breakpoint. Difetto vero: portatore sbagliato su una radice che **dipinge un gradiente**, quindi i 16 venivano disegnati. Due operazioni, non una: `paddingBottom → 0` **e** box `470 → 454` (da solo il primo passo allargava il contenuto, perché la radice e' FIXED col figlio FILL). Conferma indipendente: i `controls` assoluti stavano gia' a `y=209`, centro di un box da 454. Box = contenuto = render su tutte e quattro |
+| **`resize()` applica i vincoli ai figli ABSOLUTE** | — | — | trappola registrata: scendendo il frame di 16, i due `controls` con vincolo di centratura sono scivolati da 209 a 201 (meta' del delta). Baseline delle coordinate **prima** del resize e ripristino dopo |
 | **`.building-blocks/advantage` non emette nessuna classe `advantage-*`** | S | bassa | nome vago su un componente della card (`cards-detailed-recommended-01.html`), adiacente ai due `.building-blocks/advantage-detail-spec/*` rinominati il 01/08 che invece emettono davvero quella classe. Rinominare per ciò che emette |
 | **La scala di spacing non ha i gradini 40 e 80** | S | media | Si ferma a `spacing/padding/xl` = 32, ma il kit usa 40 per il padding di sezione quasi ovunque e 80 su `login`/`search`. Per questo i due token abstract nuovi sono letterali. Decidere se estendere la scala semantica o lasciare i valori di sezione al tier di componente |
 | ~~`panel-card` 2/2 costante contro 111 dichiarazioni~~ | — | — | **voce sbagliata su ogni punto, chiusa il 01/08.** (a) `.panel-card` **non esiste nel kit** — zero occorrenze; il wrapper della card è `cards-wrap panel-wrap`, e di quelle due solo `.panel-wrap` porta stile (`.cards-wrap` non è mai selezionata da nessun CSS: markup morto). (b) I token `panel-card` **non esistono più in Figma**, cancellati in una sessione precedente. (c) Il **111** era un conteggio per presenza del testo: contando per selettore colpito, `.panel-wrap` fa **30 regole / 66 dichiarazioni** e `.panel-cards` **4 / 9** — il grep ingenuo dava 47/103 e 101/206, cioè **97 falsi positivi** sul solo `.panel-cards`. (d) Il token che modella davvero quel padding, `component/card/default/panel-padding` = 16/24/24/24, **combacia col DOM** (misurato su ui-elements-cards). Documentato |
 | ~~4 gemelli pop orfani in `Typography Variant`~~ | — | — | **voce morta**: `component/{area-heading,panel-card/heading}/*` non esistono più in Figma (ri-censito il 01/08, zero occorrenze). Cancellati in una sessione precedente senza barrare la voce |
 | **La famiglia card verificata contro il kit — prima passata fatta il 01/08** | M | media | **Misurata dal DOM** su 14 pagine di produzione, 8 larghezze (due per breakpoint), con verifica del padding indipendente da `getComputedStyle`. Report in `scratchpad/kit-card-misure.md`, atto 11 in `ELIMINAZIONI.md`. Esiti: `default/panel-padding` (16/24) **confermato**; `default/border-color` era **sbagliato** e **rimosso** (v. sotto); `default/stretch-min-width` **senza ancora** (v. sotto). I token restano **12**. **Scoperti misurando**: (a) il padding della card **non è responsive, è per variante** — 16/24 vale per 10 combinazioni su 32 vive; `-basic`/`-wizard` 0, `-default-icon` 96/104/112 su un lato che dipende dal `mode-`, `-bg` 130-160 sotto e 180-280 a destra, **`-service` 16 fisso su tutti e 4 i modi** (caso che il piano non registrava); (b) **`gap` non esiste nella famiglia** — zero contenitori con `gap`, gli 8px sono margini dei figli: un `component/card/gap` non avrebbe ancora; (c) il raggio non cambia **mai** col breakpoint (8) ma cambia per variante (**12** su `-service`); (d) padding di heading/body/footer **0 ovunque**, unica eccezione `detailed-bg .panel-wrap-right .panel-body` (24 da sm); (e) **nessuna misura di media condivisa** dalla famiglia (195 · 150×186 · 291/304/298 · 200 · 64). **Seconda passata fatta il 01/08** (atto 13), i 10 residui misurati su `gamma`, `assistenza-chiamaci`, `home`, `brand`, `myposte`, nessuna demo: **3 reggono** (`advantage-padding-top`, `advantage-padding-bottom`, `call/number/has-border-left` — descrizioni scritte con la regola e il `file:riga`), **4 sbagliati e corretti**, **2 senza ancora**, **1 col valore giusto e la forma sbagliata**. Restano da decidere `detailed/padding-h` e `default/stretch-max-width` (senza ancora) e `wizard/content-width` (alias sbagliato), tutti e tre con la descrizione già riscritta su cosa è stato cercato e non trovato. Ciclo Containment |
 | **`advantage`: il difetto era strutturale, non di valore** | — | — | **fatto il 01/08.** `advantage-margin` aveva il valore giusto ma nel kit quegli 8px sono un **margine**, fuori dal box col filetto; in Figma erano padding del `row`, che **contiene** il `border` → a md/lg il filetto correva **16px più alto** del kit. Legame spostato sulla **radice della variante**, 9 varianti. Verificato con sonda a modo esplicito (costruita e misurata in call separate, poi smontata): colonna **122** / box col bordo **106** a md e lg, **scarto 16**; a xs e sm scarto 0. Inoltre `advantage-border-distance` a xs 24 → **0** e creato `advantage-has-border-left` (BOOLEAN false·true·true·true → `visible`), perché il solo fix di valore avrebbe lasciato un frame largo 0 **che disegna comunque 1px**. Stessa forma e stessa regola del kit di `call/number/has-border-left` |
-| **`wizard/content-width` non è una frazione del container** | S | media | la riga vive nell'**offcanvas largo 548 fisso**: misurato **190,75@375 · 213,5@414 · 301,33 da 768 a 1334**, scarti −28 / −194,67 / −341,33 / −474,67 contro la griglia vera. Da sm in su è **una costante sola**; a xs **non è un valore fisso** (190,75 vs 213,5 nello stesso modo) quindi non è modellabile per modo. **Regola generale che ne discende**: la griglia del kit a xs è **fluida**, quindi qualunque token che congeli `col-*` in un numero a xs è sbagliato per costruzione. Ciclo Section |
+| ~~**`wizard/content-width` non è una frazione del container**~~ | — | — | **fatto il 01/08** (atto 19): era la voce con l'errore di resa più grande rimasta (**fino a −475px**). Rapporto giusto (`col-xs-7 col-sm-8`), base sbagliata: la riga vive nell'**offcanvas largo 548 fisso**. Corretto a **199,5 · 301,33 · 301,33 · 301,33** — da sm in su è **una costante sola**; a xs il valore è `(viewport−48)×7/12`, verificato esatto su due larghezze dentro lo stesso modo, quindi non modellabile per modo: preso il calcolo alla viewport di prototipazione 390 e **dichiarato come scelta**. Zero consumatori e zero alias entranti → resa zero |
 | **Kit: `panel-cards-wizard` non ha nessuna regola CSS** | S | bassa | classe-segnaposto: l'aspetto viene tutto da `panel-cards-basic`. Segnalazione al kit |
 | ~~**6 token «recuperati il 31/07» mai confrontati col kit**~~ — **controllati tutti il 01/08: sette su sette sbagliati** | — | — | Misurati su **54 pagine di produzione × 8 larghezze** (atto 13). Nessuno reggeva intero. **La firma dell'errore vale più dei numeri**: `inner-min-width` a xs dà 312 dove il giusto è 336, `inner-max-width` dà 719 dove il giusto è 743 — cioè **336−24** e **743−24**, il gutter pair sottratto **due volte** in entrambi. Errore sistematico, non due sviste. E prima del numero, un errore di forma: **a xs il container del kit è fluido**, il contenuto vale `viewport−24`, quindi non è un valore per modo ma un FILL. Da sm in su 720·940·1140 **confermati**, con `min` = `max`. Restano aperte le tre voci sotto |
-| **`tech/container/inner-{min,max}-width`: da rimodellare a xs, non da ritoccare** | M | **alta** | Da sm in su reggono. A xs vanno tolti dai valori per modo: il container è FILL. **32 legami vivi su Section** (16+16, i banner `position=left/right` × breakpoint) + 14 su Backup, quindi il cambio ha un raggio d'azione vero e va fatto con firma geometrica e cancello di ordine, non di fretta a fine giro. Descrizioni già riscritte con la misura |
-| **`button/default/height-md` = 50 non esiste nel kit, ed è vivo su 12 nodi** | S | **alta** | **6.812 bottoni misurati** su 54 pagine × 8 larghezze: altezze rese 24·26·30·34·35·36·48·52, **zero fra 48,5 e 51,5**. Ma **12 legami diretti su Section** (i nodi `CTA` di `abstract/login`) + 8 su Backup: dodici bottoni vivi sono alti 50 dove il kit non ha nessun bottone a 50. Va deciso a quale altezza vera vanno, non solo ritirato il token. Ciclo Action / consolidazione bottoni |
+| ~~**`tech/container/inner-{min,max}-width`: da rimodellare a xs**~~ | — | — | **fatto il 01/08, e la diagnosi del 31/07 aveva il locus sbagliato**: 719 non era un refuso di questo token ma **il valore che tutta la famiglia `tech/grid/width/*` porta a xs**. Misurato dal DOM su 2 pagine di produzione × 13 larghezze: il `.container` è **fluido a xs**, poi 744/964/1164 esterni → 720/940/1140 di contenuto; **743 compare una volta sola** (contenuto a 767) e **719 non compare mai**. Corretti al solo modo xs: min 312 → **336**, max 719 → **743**. Firma geometrica riletta in call separata su **36 nodi** (Containment + Section): **zero differenze** su `width`, `height` e `absoluteRenderBounds` — si sono mossi solo i clamp. Atto 14 |
+| ~~**`button/default/height-md` = 50 non esiste nel kit**~~ | — | — | **fatto il 01/08, e la riga di backlog era sbagliata su tre punti.** (1) Non sono solo i `CTA` di `abstract/login`: 4 stanno lì, **8 in `abstract/vol`**. (2) **Esistono due variabili con lo stesso nome**: `Responsive:button/default/height-md` (356:1953) e `Component:button/default/height-md` (11353:43) — collisione di vocabolario, come `neutral/95` e le due `Theme`. (3) I 12 non erano legami ma **override d'istanza che ripetevano un valore già portato dal main** (le varianti `style=link` del set `CTA` legano quella di `Responsive`). Rimossi tutti e 12 con guardia «istanza == main», **0 differenze geometriche, 0 residui** su Section, Action, Pagine di esempio. Il token ha ora **zero legami su page vive** (8 su Backup): ritirabile, non cancellato per non fabbricare un deleted-still-bound. Atto 14 |
+| ~~**La base della griglia a sm e a xs**~~ — 24 token × 2 modi | — | — | **fatto il 01/08** (atto 15). `sm` 743 → **744** (difetto oggettivo, lo smentiva `tech/container/default-width` nello stesso file); `xs` 743 → **767** (Parcheggio n. 12, decisa sui criteri *fedeltà* + *praticità*). 48 valori riscritti con guardia che aborta se i 24 token non partono tutti dalla base 743 a xs/sm **e** se md/lg non combaciano già con 964/1164. Firma geometrica riletta in call separata su **114 nodi** in 3 page: **12 si sono mossi, tutti in crescita** e tutti verso il valore misurato. Cancello della tavola a due livelli: zero sovrapposizioni, zero margini negativi, zero materiale sciolto |
+| ~~**La base della griglia a xs è una decisione**~~ | — | — | **decisa ed eseguita**: 767/743. V. Parcheggio n. 12 per i criteri e atto 15 per le prove |
+| ~~**Le board disegnate a 719**~~ | — | — | **fatto il 01/08**: **19 board** riportate al clamp corretto (743 a xs, 720 a sm) — 15 su Containment (`Card/bg/*`, `Card/detailed/*`, `Card/call/default`, `.building-blocks/card/details-content`), 4 su Section (`banner-campagna` ×2, `pill-showcase` ×2). E **6 clamp letterali sostituiti da legami** su `pill-showcase` ×2 e `cosa-ti-serve`. Residuo 719 su Containment: **zero** |
+| ~~**20 nodi a 719 nella sezione `Footer`**~~ | — | — | **fatto il 01/08** (atto 21), e **la causa non era quella scritta**: il 719 non era digitato a mano, era il contenuto di un `Container` largo 743 con padding 12+12. Il 743 veniva dai clamp `tech/container/{min,max}-width` **risolti al modo xs** — perché **6 varianti su 12** dei set `Footer`/`Footer-MiCo` non avevano **nessun modo esplicito** e cadevano sul default della collection. Una board `breakpoint=md` rendeva xs. Pinnate al proprio breakpoint: container **964/940** a md e **744/720** a sm, cioè il `.container` del kit. Residuo 719: **zero** |
+| ~~**Censire le varianti nome-breakpoint vs modo effettivo**~~ | — | — | **fatto il 01/08** (atto 22) su 8 page: **301 nodi** che dichiarano un breakpoint, **23 disallineati**, tutti corretti. Due forme: **pin assente** (17, cadono sul default `xs`) e **pin di un antenato che sovrascrive** (6 su Feedback, dentro `Form - Message` pinnato a lg). Verifica: 23/23 al modo giusto, residui **zero**, tavole pulite. Il falso positivo (`breakpoint=md-lg`) era del censimento: un nome multiplo va letto **tutto** — criterio di appartenenza, non uguaglianza al primo token. Convenzione del file per i nomi multipli: si pinna al **più grande dichiarato** |
+| **Ripassare i 23 pin con la firma del sottoalbero** | S | media | limite dichiarato dell'atto 22: il baseline stivato era delle sole **radici** (21 su 23 invariate). Non è escluso un movimento interno che il cancello della tavola non intercetta. L'ipotesi è che molti pin siano **inerti** — nessun token del sottoalbero varia fra i modi — ma è un'ipotesi, non una misura |
+| ~~**Il set `CTA` (2870:9162), ghost con 57 varianti**~~ | — | — | **fatto il 01/08** (atto 16): le **12 istanze vive** migrate su `link/default` con `swapComponent`, etichette rese verbatim, icona presente solo dove il markup ce l'ha, altezza **50 → 28**, zero istanze ghost residue su page vive. La famiglia giusta l'ha decisa la **cascata**, non il nome: `.btn.btn-link` (`core.css:10322`) azzera il `padding` e il `border-radius` che `.btn-xs.btn-default` aveva appena messo — quindi `link/default`, non `button/text/*`. Il ghost **non è morto**: 80 istanze su Backup, muore con quella page |
+| ~~**`link/default` è 28 dove il kit rende 24**~~ | — | — | **fatto il 01/08** (atto 17), sotto la direttiva «sempre fedeltà di resa». `paddingTop`/`paddingBottom` ripuntati da `.Primitives:spacing/1-4` (2) a `.Primitives:spacing/0`, **lo stesso token che sinistra/destra già usavano sullo stesso nodo**. Guardia su legame, valore e risoluzione a 0 in ogni modo. Consumatori censiti su 8 page: **92 istanze**, solo Containment (80) e Section (12). **44/44 visibili** da 28 a **24**; le altre 48 sono **invisibili** e Figma non impagina ciò che non rende — verificato con sonda reversibile: resa visibile, una di esse è passata a 24 all'istante |
+| **L'`Icon Type` delle 4 istanze di login non è il disegno del kit** | S | bassa | nel kit l'icona è un **`<img>`** (`assets-da/app/login/img/business-account.svg`) dentro `<span class="icon me-1">`, non un glifo dello sprite. Dopo la migrazione le 4 istanze portano il default di famiglia (`base/001b-arrow-forward-m`). Da decidere se importare l'asset o accettare un segnaposto || **`tech/container/min-width` a xs: sovraccarico e mal battezzato — ma inerte sul render** | M | bassa | **declassata il 01/08** col criterio della fedeltà. Vale 336 (contenuto a viewport 360) dove il nome dice il box esterno: difetto di **tier**, non di resa. Censito: dei consumatori a xs, **31 lo usano come `minWidth` su nodi `FILL` fra 336 e 767 e nessuna board scende sotto 336** — pavimento **inerte**; altri **5 lo usano come `width`** a 336, ed è esattamente ciò che volevano. Il token fa due lavori diversi. La cura è un **ricablaggio per ruolo** (contenuto → `inner-min-width`, esterno → un pavimento esterno), per consumatore, non un cambio di valore globale |
 | **2 token recuperati sono orfani puri**: `component/message/panel-padding` e `component/header/slim/show-label-notify` | S | media | **zero legami su nodi, zero alias, zero style** su Feedback, Section, Navigation e Backup. Il primo era anche sbagliato (il kit dà **24 a tutti e quattro** i breakpoint, non 16 a xs): valore corretto il 01/08 così non mente mentre aspetta. Il secondo è **vero ma appeso al componente sbagliato** — nella testata di flusso non esistono né campanella né label, e dove la campanella c'è la label «Bacheca» è `sr-only` a tutti i breakpoint. Il ritiro richiede il censimento sulle **17 page**, non fatto |
 | **`component/card/default/stretch-min-width` (312/471) è viva ma senza ancora nel kit** | S | media | Nel kit **non esiste nessun `min-width` su `.panel-cards`** a nessun breakpoint: cercato in core.css (tutte le regole width/min/max sui selettori `panel-cards` e `stretch`), in `myp.css`, nel JS e nel DOM alle 8 larghezze. L'unica misura fissa delle stretched è `.picture-wrap` **150px**; le `min-height` le scrive **inline l'equalize JS**. 312 = `tech/container/inner-min-width` a xs; per il **471 nessuna origine**. Non cancellata: 4 componenti vivi su Containment la legano. Descrizione già riscritta per dire cosa è stato cercato e non trovato. Da decidere nel ciclo Containment: o è una necessità di layout Figma e va chiamata così, o si toglie |
 | **I 2 gemelli pop `component/abstract/advantage/{font-size,line-height}` sono orfani su tutti e tre i portatori** | S | bassa | zero alias entranti, zero style, **zero nodi** su 17 pagine. Ripristinati il 31/07 «da orfani» e mai ricablati. **Non cancellare**, stessa ragione dei 4 gemelli pop di prima: codificano la variante pop misurata sul kit (16→18, 24→26). I consumatori arrivano col ciclo della categoria |
 | Le famiglie senza alcuna regola responsive nel kit (`tag`, `modal`, `divider`, `accordion`, `pricing`, `data`) potrebbero uscire da `Responsive` | M | bassa | costanti veri: uscendo, spariscono le tendine dei modi che non fanno niente |
 | **Kit: quattro varianti card morte** | S | bassa | `panel-cards-picture-stretch` esiste **solo in CSS** (il markup vivo usa `panel-cards-picture` + `mode-*-stretch`); `panel-cards-opacity` sta in CSS e in `start-script.js` ma in nessun markup; `panel-cards-default-cp` e `cards-default-icon-00a2.html` sono include che **nessuna pagina include**; `bg-config-default` nudo solo nella demo. Segnalazione al kit, non lavoro Figma |
-| **Descrizioni**: scritte **202**, restano **707** | M | media | fatte: `Theme` 8 scritte a mano (ognuna porta una decisione), `spacing` 23, `radius` 4, `stroke` 3, `elevation` 12, `tech/*` 36, `.Primitives` 116 con la stessa guardia («esiste per essere referenziata, non consumata»). Restano: `Semantic` colori **100** — sono ruoli e meritano testo scritto a mano, non un template; `Responsive` `component/*` **183** → nei cicli di categoria, dove si legge il kit per quella famiglia; `.Personas` **399** → contenuto di prototipazione, valore basso; `Typography Variant` **24** |
+| **Descrizioni dei TOKEN**: scritte **202**, restano **707** | M | media | ⚠ voce ristretta ai **token/variabili**: le descrizioni dei **componenti** sono state chiuse il 01/08 (atto 23) — 174 famiglie su page vive, **0 senza descrizione, 0 senza citazione del kit**. Restano: `Semantic` colori **100** (sono ruoli, meritano testo a mano), `Responsive`, `.Personas` |
 | ~~Foundations: 34 nodi TEXT senza text style~~ | — | — | **risolto di conseguenza**: quei nodi stavano nei board sostituiti. Verificato dopo il redesign: **893 nodi di testo, 0 senza style** |
 | `elevation/responsive` è un **campione vuoto**: l'ombra vale 0 nel modo `xs`, quindi in tavola non si vede niente | S | media | servono quattro campioni (uno per breakpoint) o uno con modo esplicito ed etichetta. La nota ora lo dichiara, ma la tavola resta muta |
 | ~~**Refuso in un token vivo**: `semantic/elevation/resposive/*` senza la `n`~~ | — | — | **voce morta, verificata il 01/08**: le sei variabili si chiamano già `semantic/elevation/responsive/*`, scritte bene, e l'effect style le consuma con quel nome. Corretto in una sessione precedente senza aggiornare il backlog |

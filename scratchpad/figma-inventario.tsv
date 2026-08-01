@@ -1,0 +1,202 @@
+page	nome	tipo	tier	varianti	assi	istanze_diretta	istanze_annidate	ghost	ha_descrizione	larghezze	classi_citate	righe_citate
+Action	link/default	SET	pubblico	2	State	92	8	no	si	142	btn-link btn-xs btn-default btn-cta	core.css:10322 :10332 :9967
+Action	button-group/default	SET	pubblico	2	responsive	105	267	no	si	209	btn-container btn-responsive	
+Action	button-group/chip	SET	pubblico	2	Selection	0	0	no	si	570	pills-light-genericform-otherelements	:447
+Action	.atom/button-group/chip/multiple	SET	atom	4	State Selected Checked	5	0	no	si	102		core.css:5844-5911
+Action	.atom/button-group/chip/single	SET	atom	4	State Selected Checked	20	15	no	si	102		core.css:5844-5911
+Action	button/default/on-light	SET	pubblico	16	Size Type State	22	387	no	si	130 116	btn-primary btn-secondary btn-xs pill-inline	core.css:10341-10361
+Action	button/default/on-dark	SET	pubblico	16	Size Type State	0	5	no	si	130 116	on-dark mode-dark on-light	core.css:10069-10085
+Action	button/icon/on-light	SET	pubblico	24	Type Size State	7	45	no	si	52 30	icon-only	core.css:10374-10380
+Action	button/icon/on-dark	SET	pubblico	24	Type Size State	0	0	no	si	52 30	icon-only on-dark on-light	
+Action	button/text/on-white	SET	pubblico	16	Size Margin State Icon Position	2	366	no	si	130 80 88	btn-default on-white on-light	core.css:10057-10236
+Action	button/text/on-light	SET	pubblico	16	Size Margin State Icon Position	38	314	no	si	130 88 80		
+Action	button/text/on-dark	SET	pubblico	16	Size Margin State Icon Position	0	5	no	si	130 88 80	on-dark mode-dark btn-default	core.css:10081-10275
+Action	button/text/on-brand	SET	pubblico	3	State	4	164	no	si	92	on-brand	
+Containment	Accordion/Default	SET	pubblico	2	presentation	0	0	no	si	828	panel-group-accordion panel-group-pills	core.css:10664-10714
+Containment	.legacy/accordion-header/search/child	SET	legacy	2	state	191	12	no	si	876		
+Containment	.legacy/accordion-header/search/parent	SET	legacy	2	state	4	1	no	si	876		
+Containment	.building-blocks/accordion/item	SET	building-block	5	presentation state disabled	6	0	no	si	828		
+Containment	.atom/accordion/indicator	SET	atom	4	state disabled	5	6	no	si	24	accordion-toggle	
+Containment	.atom/accordion-header/VOL/open/true	COMPONENT	atom	1		2	0	no	no	972		
+Containment	.atom/accordion-header/closed/lg	COMPONENT	atom	1		2	0	no	no	944		
+Containment	Card/simple/default	SET	pubblico	2	mode	48	12	no	si	608	panel-cards elevazione-responsive	core.css:8999-9020
+Containment	Card/simple/icon	SET	pubblico	12	mode CTA-on-title Icon size	0	0	no	si	608	panel-cards-default-icon panel-wrap panel-cards	
+Containment	Card/bg/default	SET	pubblico	12	breakpoint img-position	0	0	no	si	1135 616 940 458 720 743	panel-cards-bg	core.css:9299-9330
+Containment	Card/bg/config-01	SET	pubblico	4	breakpoint	0	0	no	si	1135 940 720 743	config-01 panel-cards-bg bg-config-01 mode-stretch panel-wrap	
+Containment	Card/bg/stretch	SET	pubblico	4	breakpoint	0	0	no	si	752 619 471 743	panel-cards-bg bg-config-default mode-stretch panel-wrap	
+Containment	Card/bg/config-01-stretch	SET	pubblico	4	breakpoint	0	0	no	si	1135 940 720 743	config-01	
+Containment	Card/picture/default	SET	pubblico	2	mode	74	0	no	si	558	panel-cards-picture picture-wrap mode-center	core.css:9332-9388
+Containment	Card/picture/stretch	SET	pubblico	4	breakpoint	22	28	no	si	558 472	panel-cards-picture-stretch panel-cards	
+Containment	Card/reactive/default	SET	pubblico	3	mode cta-on-heading	0	0	no	si	523	panel-cards-reactive picture-wrap	core.css:9177-9222
+Containment	Card/reactive/icon	SET	pubblico	2	mode	0	0	no	si	523	panel-cards-reactive mode-icon panel-cards-basic	
+Containment	Card/detailed/bg	SET	pubblico	8	breakpoint recommended	0	0	no	si	1140 940 720 743	panel-cards-detailed-bg	core.css:9230-9296
+Containment	Card/detailed/bg-stretch	SET	pubblico	4	breakpoint	0	0	no	si	1140 940 720 743	panel-cards-detailed-bg	
+Containment	Card/trendy/single	SET	pubblico	8	breakpoint background-color	0	0	no	si	1140 940 720 743	panel-cards-trendy	core.css:9464-9505
+Containment	Card/trendy/stretch	SET	pubblico	2	theme	0	0	no	si	743	panel-cards-trendy mode-stretch	
+Containment	Card/call/default	SET	pubblico	4	breakpoint	16	0	no	si	1140 940 720 743	panel-cards-default-call	core.css:9456-9461
+Containment	Card/comparison/default	COMPONENT	pubblico	1		0	10	no	no	272		
+Containment	.building-blocks/card/details-content	SET	building-block	8	breakpoint recommended	6	0	no	si	1140 940 720 743		
+Containment	.building-blocks/media/trendy/subject	COMPONENT	building-block	1		10	10	no	si	520		
+Containment	.building-blocks/media/trendy/background	SET	building-block	2	theme	10	0	no	si	1140		
+Containment	.building-blocks/media/picture/image	SET	building-block	3	formato	14	138	no	si	150 461		
+Containment	.building-blocks/media/detailed/image/vertical	SET	building-block	3	focus	9	9	no	si	298		
+Containment	.building-blocks/media/detailed/image/wide	COMPONENT	building-block	1		3	4	no	si	655		
+Containment	.building-blocks/advantage	SET	building-block	9	type color	24	29	no	si	180		
+Containment	.building-blocks/level-range	COMPONENT	building-block	1		1	0	no	si	160	cards-detailed-levelrange-01	core.css:10954-10989
+Containment	.atom/offer-box	SET	atom	2	type	2	20	no	si	94	previous-offer	
+Containment	.atom/level-range/value	SET	atom	2	state	5	33	no	si	40 24		
+Containment	.pattern/card/wizard	SET	pattern	4	breakpoint	0	0	no	si	416		
+Containment	.pattern/card/picture/mosaic	SET	pattern	4	breakpoint	3	11	no	si	558 472		
+Containment	.pattern/card/picture/mosaic-stretch	SET	pattern	4	breakpoint	0	0	no	si	558 472		
+Containment	.pattern/card/news	COMPONENT	pattern	1		0	0	no	si	276		
+Containment	.pattern/card/appointment/office	COMPONENT	pattern	1		0	0	no	si	393		
+Containment	.pattern/card/appointment/consultant	COMPONENT	pattern	1		0	0	no	si	393		
+Containment	Tile/Default	SET	pubblico	4	layout expanded	0	0	no	si	828	panel-tile	core.css:5738-5816
+Containment	.building-blocks/tile/content	SET	building-block	4	layout expanded	4	0	no	si	780	tile-col	
+Containment	.building-blocks/tile/field	SET	building-block	2	emphasis	12	12	no	si	98 101	tile-col	
+Containment	.atom/divider/separator	COMPONENT	atom	1		0	0	no	si	800		core.css:4797-4807
+Containment	Media/Default	SET	pubblico	1	family	0	0	no	si	437	pills-light-media-object-01 media-left	core.css:9845-9862
+Containment	Embed/Video	COMPONENT	pubblico	1		0	0	no	si	640	embed-responsive embed-responsive-16by9 pills-light-content-video-basic	
+Containment	Object related/Default	SET	pubblico	2	heading	0	0	no	si	344	object-related arrow-forward	core.css:10995-11030
+Containment	Box summary/Default	SET	pubblico	4	family	0	0	no	si	318 366 360 420	box-summary pills-light-genericform-summary	core.css:5657-5749
+Containment	.building-blocks/summary/field	COMPONENT	building-block	1		9	0	no	si	71	label-like form-control-static box-summary	core.css:4821-4832
+Containment	box-message/frame	SET	pubblico	6	type breakpoint	3	9	no	no	1090 876 696 328		
+Containment	Box-Rack	SET	pubblico	5	breakpoint	0	0	no	no	1158 986 716 328 358		
+Containment	box-rack-item	SET	pubblico	3	state	30	0	no	no	301		
+Containment	box-message/rack/custom	SET	pubblico	2	breakpoint	6	19	no	no	1090 328		
+Data display	List/Default	SET	pubblico	8	family	72	33	no	si	360 520	list-bordered list-icon list-inline-basic list-applfunction list-check list-arrow list-file	
+Data display	.building-blocks/list/item	SET	building-block	15	family state tone link	24	273	no	si	360 93 142	list-check list-arrow list-file list-bordered list-icon list-inline-basic list-applfunction list-arrow-large	core.css:10821-11120
+Data display	Table/Default	SET	pubblico	4	style	6	0	no	si	800	multi-row	
+Data display	Figure/Table	SET	pubblico	2	placement	0	0	no	si	800		
+Data display	.building-blocks/table/row	SET	building-block	28	columns type state	12	24	no	si	800		
+Data display	.building-blocks/table/row-bordered	SET	building-block	24	columns type state	4	0	no	si	800	table-bordered	
+Data display	.building-blocks/table/responsive-viewport	SET	building-block	4	position	0	0	no	si	360	table-responsive	
+Data display	.atom/table/caption	COMPONENT	atom	1		4	6	no	si	800		
+Data display	.atom/table/figcaption	SET	atom	5	placement bordered surface	2	0	no	no	800		
+Data display	Social bar/Default	COMPONENT	pubblico	1		0	0	no	si	346	social-bar icon-round icon-round-blue pills-light-content-social	core.css:11529-11572
+Feedback	progress-bar	SET	pubblico	5	step	1	12	no	si	1025		core.css:6521-6603
+Feedback	progress-bar/blu-stimato-25%	COMPONENT	pubblico	1		0	0	no	no	1025		
+Feedback	progress-bar/blu-reale-extra	COMPONENT	pubblico	1		0	0	no	no	1025		
+Feedback	stepper	COMPONENT	pubblico	1		12	0	no	no	627		
+Feedback	progress-bar-circle	SET	pubblico	4	state	3	5	no	si	64	circle-progress icon-circle-progress conic-gradient navbar-content-default-logged	core.css:8352-8388
+Feedback	progress-livello-profilo	SET	pubblico	2	breakpoint	0	4	no	si	388	navbar-content-default-logged progress-bar-circle	
+Feedback	progress-bar/divider	COMPONENT	pubblico	1		1	0	no	si	1	progress-bar-extra	
+Feedback	progress-bar/item	SET	pubblico	8	color	10	13	no	si	40	inline-style pills-light-genericform-bar	
+Feedback	.atom/tag	SET	atom	7	tone	26	78	no	si	78		core.css:10421-10482
+Feedback	box-message/default/large	SET	pubblico	4	type	0	0	no	si	585	box-messages box-messages-large	core.css:11281-11397
+Feedback	box-message/default/medium	SET	pubblico	12	state breakpoint has-CTA	8	0	no	si	624	box-danger box-error	
+Feedback	.atom/message/state	SET	atom	4	state	0	0	no	si	20		core.css:11420-11454
+Feedback	box-message/default/small	SET	pubblico	64	state type shadows breakpoint	4	0	no	si	1090 876 696 328	box-messages-small	core.css:11400-11417
+Input	select	SET	pubblico	12	state feedback content	0	0	no	si	304	form-control expand-more	core.css:5104-5116
+Input	slider	SET	pubblico	4	state value	0	0	no	si	498	form-range	core.css:6357-6513
+Input	.atom/slider-items/label-container	COMPONENT	atom	1		2	3	no	si	24	form-range	core.css:6471-6481
+Input	.atom/slider-item/track	SET	atom	3	active state	8	0	no	si	268	form-range-track	core.css:6411 :6483-6489
+Input	.atom/slider-item	SET	atom	4	state valued	4	0	no	si	24		core.css:6389-6400 :6491-6502
+Input	text-field/text-field	SET	pubblico	16	state feedback content	0	0	no	si	351	form-control	core.css:5089-5094 :4980-4995 :5263-5270
+Input	text-field/OTP	SET	pubblico	6	status feedback	0	0	no	si	321	form-otp	core.css:5700-5705
+Input	text-field/search	SET	pubblico	2	state	16	22	no	si	277	form-searchbar form-control	core.css:5123-5137
+Input	text-area/text-area	SET	pubblico	15	state feedback content	0	0	no	si	327	form-control	core.css:5538-5542 :5272-5276
+Input	.atom/input/state	SET	atom	3	state	32	28	no	si	20	input-state	
+Input	.atom/input/OTP	SET	atom	10	status feedback content	48	0	no	si	32	form-otp	core.css:5700-5705
+Input	.atom/text-input/input-field/prefix	SET	atom	3	type	16	12	no	si	27 31 78	phone-choice	
+Input	toggle/group	SET	pubblico	2	type	0	0	no	si	278		
+Input	toggle/boxed-group	SET	pubblico	4	selected type	0	0	no	si	430		
+Input	toggle/single/switch	SET	pubblico	8	toggle-position state selected	0	0	no	si	280		core.css:5953-6055
+Input	toggle/single/checkbox-radio	SET	pubblico	12	type state selected	66	6	no	si	232	form-check	core.css:5339-5536
+Input	toggle/element/switch	SET	pubblico	4	selection state	8	0	no	si	36		:6052-6055
+Input	toggle/element/checkbox-radio	SET	pubblico	12	type selected state	13	143	no	si	16	form-check	core.css:5381-5531
+Input	square-controls/sm	SET	pubblico	2	state	0	0	no	si	168		core.css:5586-5655
+Input	square-controls/lg	SET	pubblico	2	state	0	0	no	si	261	square-control	
+Input	square-controls/ratio-2-1	SET	pubblico	2	state	0	0	no	si	255	square-control ratio-2-1	core.css:5645-5647
+Input	file-upload	SET	pubblico	5	state	0	0	no	si	532		
+Input	file-upload_small	SET	pubblico	4	state	0	0	no	si	360	file-upload	
+Input	file-upload (ghost ri-ancorato — da consolidare con file-upload 3665)	SET	pubblico	5	state	1	0	no	no	532		
+Navigation	breadcrumbs	COMPONENT	pubblico	1		30	32	no	si	247		
+Navigation	.atom/breadcrumbs-item	SET	atom	3	level	3	227	no	si	35 51 58		core.css:8893-8931
+Navigation	list/content	SET	pubblico	1	breakpoint	0	3	no	si	268	menu-navigazione menu-section left-side-offcanvas-sites	core.css:12370-12440
+Navigation	.atom/list/content-item	SET	atom	3	state	3	15	no	si	111	menu-navigazione menu-section left-side-offcanvas-sites	core.css:12374-12429
+Navigation	pagination	COMPONENT	pubblico	1		0	9	no	si	389		
+Navigation	.atom/pagination/control	SET	atom	4	versus state	2	18	no	si	32	pagination-disabled	core.css:11489-11498
+Navigation	.atom/pagination/item	SET	atom	4	state	7	63	no	si	32	pagination-wrap	core.css:11461-11528
+Navigation	tab/tab	SET	pubblico	3	breakpoint	12	4	no	si	1164 964 744	default-nav-tabs	core.css:10485-10559
+Navigation	.atom/tab/tab-item	SET	atom	2	tab state	30	210	no	si	96		
+Navigation	.atom/tab/line	COMPONENT	atom	1		3	21	no	si	1140	default-nav-tabs-container default-nav-tabs	
+Navigation	.atom/tab/vertical-item	SET	atom	3	state	4	0	no	si	151	vertical-nav-tabs pills-light-infotabs	core.css:10562-10650
+Navigation	tab/vertical	COMPONENT	pubblico	1		0	0	no	si	165	vertical-nav-tabs pills-light-infotabs	
+Navigation	.atom/top-menu-item	SET	atom	3	active state	10	380	no	si	66	per-istanza aria-controls data-menu-pnl	
+Navigation	.atom/user	SET	atom	2	position	2	8	no	si	127	per-istanza navbar-wrap	
+Navigation	header/cart-bar	SET	pubblico	2	state	8	0	no	si	767	navbar-content-carrello content-cart	
+Navigation	header	SET	pubblico	5	logged-user area sticky-cta	100	0	no	si	767	navbar-content-default navbar-content-default-logged navbar-content-app-flusso navbar-content-app show-top-bar navbar-content-landing	
+Navigation	.atom/main-menu-item	SET	atom	2	state	0	0	no	si	147		
+Navigation	.atom/top-menu-action	SET	atom	2	state	0	66	no	si	98 99		
+Navigation	Offcanvas/Default	SET	pubblico	2	header	0	0	no	si	548	side-offcanvas	core.css:11996-12119
+Navigation	.building-blocks/drilldown/item	SET	building-block	6	state chevron	4	0	no	si	364	drilldown-menu-content drilldown-section-obj	core.css:12273-12342
+Navigation	.building-blocks/drilldown/separator	COMPONENT	building-block	1		0	0	no	si	364	drilldown-section-separator	core.css:12200-12223
+Navigation	drilldown/layer	COMPONENT	pubblico	1		0	0	no	si	388		
+Overlays	popover	SET	pubblico	4	placement	0	0	no	si	153 144		core.css:9811-9836
+Overlays	popover-link	SET	pubblico	1	placement	0	0	no	si	352		
+Overlays	Modal	SET	pubblico	4	breakpoint	0	0	no	si	1200 767		core.css:9770-9776
+Overlays	.atom/modal-header	SET	atom	2	breakpoint	4	0	no	si	604	modal-header	core.css:9770-9784
+Section	.atom/carousel-servizio/sm-xs	COMPONENT	atom	1		18	58	no	no	96		
+Section	carousel-servizi	SET	pubblico	3	breakpoint	1	6	no	no	1164 744 736		
+Section	.atoms/carousel-b	SET	pubblico	2	breakpoint	0	0	no	si	323 163		
+Section	.atoms/carousel-b-item	SET	pubblico	8	state completion breakpoint	9	53	no	si	14 20 46	campaign-slick-dots	
+Section	.atoms/carousel-arrows	SET	pubblico	3	active	8	4	no	si	66	slick-prev slick-next accessible-slick-theme	
+Section	abstract/my-poste	SET	pubblico	4	breakpoint	4	0	no	no	1200 998 768 360		
+Section	abstract/default-12col	SET	pubblico	4	breakpoint	0	6	no	no	1200 998 768 360		
+Section	abstract/default-6col	SET	pubblico	4	breakpoint	0	11	no	no	1200 998 768 360		
+Section	abstract/myposte-conti	SET	pubblico	5	breakpoint	5	0	no	no	1200 992 768 360		
+Section	abstract/login	SET	pubblico	4	breakpoint	4	0	no	no	1200 992 768 360		
+Section	abstract/search	SET	pubblico	4	breakpoint	16	0	no	no	1200 998 768 360		
+Section	abstract/myposte-bacheca	SET	pubblico	4	breakpoint option	4	0	no	no	1200 998 768 360		
+Section	abstract/registrazione-prelogin	SET	pubblico	4	breakpoint	22	0	no	no	1334 1199 767		
+Section	abstract/vol	SET	pubblico	8	breakpoint accordion	4	0	no	si	1200 998 768 360	content-cart abstract-cart navbar-content-carrello	
+Section	abstract/logo-Postepay+text	SET	pubblico	4	breakpoint	4	0	no	no	1200 992 768 360		
+Section	.building-blocks/advantage-detail-spec/riga	SET	building-block	3	type	12	0	no	si	582	scheda-concept-a01-elenco a03-tabella	
+Section	.building-blocks/advantage-detail-spec/boxed	SET	building-block	5	type	24	81	no	si	122 158 180 133 110	advantage-detail-spec advantage-detail-spec-boxed	
+Section	hero/scheda-prodotto/base	SET	pubblico	4	breakpoint	0	0	no	no	1200 998 768 360		
+Section	hero/scheda-prodotto/elenco	SET	pubblico	4	breakpoint	2	0	no	no	1200 992 768 360		
+Section	hero/scheda-prodotto/boxed	SET	pubblico	4	breakpoint	0	0	no	no	1200 1024 768 414		
+Section	hero/scheda-prodotto/tabella	SET	pubblico	4	breakpoint	0	0	no	no	1200 998 768 360		
+Section	hero-homepage	SET	pubblico	4	breakpoint	1	5	no	si	1281 1199 991 360	content-abstract-hero milano-cortina	core.css:6944-6950
+Section	Footer	SET	pubblico	6	area breakpoint	101	0	no	no	1033 991 767 1027		
+Section	Footer-MiCo	SET	pubblico	6	area breakpoint	0	0	no	no	1025 991 767		
+Section	.atoms/social-icons	SET	pubblico	6	social-media	34	405	no	no	36		
+Section	OTP-item	COMPONENT	pubblico	1		1	0	no	no	142		
+Section	codice_OTP	COMPONENT	pubblico	1		0	0	no	no	222		
+Section	outcome	SET	pubblico	4	breakpoint	4	0	no	no	770 642 616 336		
+Section	pill-showcase	SET	pubblico	8	breakpoint picture-position	0	0	no	no	1140 940 720 743		
+Section	.atom/pill-showcase/image/verticale	SET	atom	3	focus	5	0	no	no	278		
+Section	.atom/pills-showcase/image/estesa	COMPONENT	atom	1		1	0	no	no	659		
+Section	banner-campagna	SET	pubblico	8	position breakpoint	1	0	no	no	1140 940 720 743		
+Section	banner md (ghost ri-ancorato)	SET	pubblico	5	position breakpoint	37	0	no	no	1138 964 744 336		
+Section	cosa-ti-serve	SET	pubblico	4	breakpoint	0	0	no	no	1164 940 720 336		
+Section	media-wizard	SET	pubblico	8	bg color breakpoint	0	0	no	no	1140 940 720 336		
+Section	box-message/head-my-poste	SET	pubblico	2	breakpoint	4	4	no	no	461 378		
+Backup	Homepage	SET	pubblico	4	breakpoint	0	0	no	no	575 992 768 360		
+Backup	template-myposte	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-myposte-profilo	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-myposte-bacheca	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-myposte-BancoPosta-online	SET	pubblico	5	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Gestione appuntamenti - Prendi appuntamento -1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Pagina Brand - 1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-hub - indice -1.10	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-hub - scheda -1.10	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	Login Template	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-scheda-prodotto-documentale	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-scheda-prodotto-glossario	SET	pubblico	4	breakpoint	0	0	no	no	575 992 768 360		
+Backup	template-Scheda prodotto - Approfndimento - 1.10	SET	pubblico	4	breakpoint	0	0	no	no	575 992 768 360		
+Backup	template-cerca-risultati	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Cerca - Risultati Empty -1.10	SET	pubblico	4	breakpoint	0	0	no	no	1334 992 768 360		
+Backup	template-Form - Funnel Privacy -1.11	SET	pubblico	4	breakpoint	0	0	no	no	1334 992 768 414		
+Backup	template-Assistenza - Home -1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Assistenza - Chiamaci -1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Servizi online - Spedisci online -1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-Servizi online - Paga online -1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	Template	SET	pubblico	4	Breakpoint	0	0	no	no	575 992 768 360		
+Backup	template-Scheda prodotto - Scheda prodotto - 1.10	SET	pubblico	4	Breakpoint	0	0	no	no	1200 992 768 360		
+Backup	template-landing e iniziative - landing - 1.10	SET	pubblico	4	breakpoint	0	0	no	no	1200 992 768 360		
+Backup	.atom/carousel-scroll	SET	atom	2	status	7	0	no	no	68		
+Backup	template-form	SET	pubblico	4	Property 1	0	0	no	no	1334 992 768 414		
+Backup	headers/scheda-prodotto/base/sm	COMPONENT	pubblico	1		1	0	no	no	768		
+Backup	headers/scheda-prodotto/base/xs	COMPONENT	pubblico	1		1	0	no	no	360		

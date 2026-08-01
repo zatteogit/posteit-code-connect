@@ -1,0 +1,26 @@
+page	nome	tipo	tier	varianti	assi	istanze_diretta	ha_descrizione	larghezze
+Containment	.legacy/accordion-header/search/child	SET	legacy	2	state	191	si	876
+Containment	.legacy/accordion-header/search/parent	SET	legacy	2	state	4	si	876
+Containment	.building-blocks/accordion/item	SET	building-block	5	presentation state disabled	6	si	828
+Containment	.atom/accordion-header/VOL/open/true	COMPONENT	atom	1		2	no	972
+Containment	.atom/accordion-header/closed/lg	COMPONENT	atom	1		2	no	944
+Containment	Card/comparison/default	COMPONENT	pubblico	1		0	no	272
+Containment	.building-blocks/card/details-content	SET	building-block	8	breakpoint recommended	6	si	1140 940 720 743
+Containment	.building-blocks/media/trendy/subject	COMPONENT	building-block	1		10	si	520
+Containment	.building-blocks/media/trendy/background	SET	building-block	2	theme	10	si	1140
+Containment	.building-blocks/media/picture/image	SET	building-block	3	formato	14	si	150 461
+Containment	.building-blocks/media/detailed/image/vertical	SET	building-block	3	focus	9	si	298
+Containment	.building-blocks/media/detailed/image/wide	COMPONENT	building-block	1		3	si	655
+Containment	.building-blocks/advantage	SET	building-block	9	type color	24	si	180
+Containment	.atom/level-range/value	SET	atom	2	state	5	si	40 24
+Containment	.pattern/card/wizard	SET	pattern	4	breakpoint	0	si	416
+Containment	.pattern/card/picture/mosaic	SET	pattern	4	breakpoint	3	si	558 472
+Containment	.pattern/card/picture/mosaic-stretch	SET	pattern	4	breakpoint	0	si	558 472
+Containment	.pattern/card/news	COMPONENT	pattern	1		0	si	276
+Containment	.pattern/card/appointment/office	COMPONENT	pattern	1		0	si	393
+Containment	.pattern/card/appointment/consultant	COMPONENT	pattern	1		0	si	393
+Containment	.atom/divider/separator	COMPONENT	atom	1		0	si	800
+Containment	box-message/frame	SET	pubblico	6	type breakpoint	3	no	1090 876 696 328
+Containment	Box-Rack	SET	pubblico	5	breakpoint	0	no	1158 986 716 328 358
+Containment	box-rack-item	SET	pubblico	3	state	30	no	301
+Containment	box-message/rack/custom	SET	pubblico	2	breakpoint	6	no	1090 328
