@@ -426,3 +426,83 @@ l'evidenza si complica.
 > contenerlo funziona: **la riverifica contro il kit ha trovato valori inventati che
 > nessun censimento di sola geometria avrebbe visto**, perché erano scritti in una
 > descrizione e non in un nodo.
+
+
+---
+
+## 10. La lista «da togliere», rifatta sulle ancore vere — e **quasi niente va tolto**
+
+La §6 era una lista di candidati dedotta da *assenza di descrizione*. Ora che ogni
+famiglia dichiara classe, riga e markup, la domanda si puo' fare bene: non «somiglia a
+una classe» ma **dove vive il markup che la rende**. `scratchpad/forza-ancora.py`.
+
+### Le 86 appena ancorate
+
+| esito | famiglie | |
+|---|---|---|
+| **viva** — markup in una pagina di produzione o in un include vivo | **54** | tenere |
+| **solo-demo** — markup solo in `ui-elements-*` / include solo-demo | **23** | ⚠ decisione |
+| **sotto-parte** — nessuna classe propria, modella un pezzo di un'altra | 6 | tenere |
+| **da leggere** — markup non riconducibile a un file singolo | 3 | |
+| **classe-morta** | **1** | candidato |
+| **ancorata solo a un include morto** | **0** | — |
+
+### Le altre 113 (dal join, per stato degli include abbinati)
+
+| | famiglie |
+|---|---|
+| solo include vivi | 46 |
+| vivi + solo-demo | 39 |
+| vivi + solo-demo + morti | 19 |
+| vivi + morti | 8 |
+| solo-demo soltanto | 1 |
+| **solo morti** | **0** |
+
+### La conclusione, che ribalta la §6
+
+> **Nessuna famiglia, su 199, e' ancorata esclusivamente a materiale morto.** Le 27 che
+> toccano un include morto ne toccano anche uno vivo. I 21 include morti del kit **non
+> sono la base di nessun componente Figma**: la preoccupazione con cui era partito il
+> censimento — «`object-related` e' stato costruito da include che nessuno include» — e'
+> vera sul kit e **innocua sulla libreria**, perche' quelle famiglie hanno anche
+> un'ancora viva.
+
+**Quindi non c'e' una lista «da togliere».** C'e' **una** decisione, e non e' una
+cancellazione:
+
+### L'unica vera domanda: le 24 famiglie solo-demo
+
+Sono la libreria che documenta il **catalogo dei form e delle vetrine** —
+`pills-light-genericform-*` e `ui-elements-*` — cioe' materiale che **nessuna pagina di
+produzione rende**. Fra queste: `Modal`, `popover`, `popover-link`, `breadcrumbs` (30
+istanze), `file-upload`, `square-controls/sm`, i due `progress-bar`, i quattro `toggle/*`,
+`box-message/frame`, `Box-Rack`, `codice_OTP`, `media-wizard`, `.pattern/card/wizard`.
+
+**Non sono un errore.** Un design system documenta anche cio' che il sito non usa oggi.
+Ma vanno **dichiarate**, perche' oggi sono indistinguibili dalle altre e il progetto ha
+una regola esplicita — *misurare sulle pagine di produzione, mai sulle demo* — che su
+queste **non e' applicabile**: non c'e' una pagina di produzione su cui misurarle.
+
+Le tre opzioni, da decidere col team:
+1. **tenerle e marcarle** (es. un prefisso o una nota in descrizione «solo vetrina»),
+   cosi' chi le usa sa che la ground truth e' una demo;
+2. **promuoverle**, se il team conferma che sono componenti veri in attesa di uso;
+3. **ritirarle** insieme agli include demo, se il kit vuole dismettere quel catalogo.
+
+### I due residui veri
+
+- **`.legacy/accordion-header/search/parent`** — unica `classe-morta`: i colori vengono
+  da `.btn-filter`, che nel kit non ha markup. 191 istanze sul figlio: **si migra**.
+- **`banner md (ghost ri-ancorato)`** e **`file-upload (ghost — da consolidare)`**:
+  duplicati dichiarati nel nome, da fondere con l'originale.
+
+### ⚠ Due difetti del classificatore, corretti
+
+1. `.atom/tag` era finito in `classe-morta` perche' la nota diceva «tag-recommended e
+   tag-evidence nel CSS ma nessun markup li usa» — parlava di **due toni**, non della
+   classe, e la stessa riga citava **tre pagine di produzione**. Corretto: `classe-morta`
+   solo se **non** c'e' markup di produzione. Una regex sul testo di una nota non basta,
+   va incrociata col dato.
+2. L'analisi copre le **86 appena ancorate**; le altre 113 sono classificate col join di
+   stamattina, che e' piu' grossolano (per classe, non per markup). Le conclusioni valgono
+   su entrambe solo perche' **entrambe danno zero** sul bucket che conta.
