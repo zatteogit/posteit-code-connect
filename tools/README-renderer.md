@@ -18,3 +18,57 @@ risolvere gli include. Flusso usato per la verifica degli header
 
 Le altezze si misurano al pixel dal PNG (v. sessione: fedbar 44,
 navbar 52 xs / 64 sm+).
+
+## Misure dal DOM (Playwright)
+
+`measure_kit.js` e `detail_probe.js` sono gli script della verifica 31/07
+(settimo atto di ELIMINAZIONI.md): misurano gli header del kit dal DOM
+renderizzato — `getComputedStyle` + `getBoundingClientRect` sulle pagine di
+produzione, screenshot d'elemento a scala 4x per i dettagli (anello del
+bollino, badge campanella).
+
+Prerequisiti: server del kit attivo su :8077 (v. sopra) con le pagine
+inlinate (`__render_home.html`, `__render_myposte.html` da
+`/pages/posteit-area/private/myposte/index.shtml`, `__render_scheda.html`);
+`npm i playwright-core` in una dir di lavoro; Chromium in
+`/opt/pw-browsers/chromium-1194/chrome-linux/chrome` (adattare il path).
+Output: `kitmeas/measures.json`, `kitmeas/details.json` + PNG di riscontro.
+Nota: gli script scrivono accanto a sé (`__dirname`) — eseguirli da una dir
+di lavoro, non da dentro il repo, per non sporcare l'albero.
+
+## Sonda su sottoalbero (`probe_subtree.js`)
+
+Aggiunta il 31/07 per misurare gli header degli ambiti non coperti
+(v. `HEADER-AMBITI.md`). Cammina un sottoalbero e per ogni elemento riporta
+`getBoundingClientRect` + gli stili calcolati che contano, a 375/768/992/1200.
+Serve quando non basta un pugno di selettori noti ma va ricostruita la
+**catena dei box** — è così che sono venuti fuori i 3.98px di spazio inline
+della lente e la centratura del logo per `max-width`.
+
+Due accorgimenti che hanno fatto la differenza:
+
+- **stati nascosti**: `#content-cart` e la fedbar di landing sono nel markup ma
+  su `div.content.hide`. Si toglie la classe nel browser e si misura: lo stato
+  esiste, il markup e il CSS sono quelli del kit. Stesso principio dello scroll
+  simulato per gli stati sticky.
+- **verificare i font**: il kit serve Inter da `assets-da/core/fonts/inter/`
+  via `@font-face`. Se il server non li serve, il browser ripiega su un
+  sans-serif e **ogni larghezza di testo misurata è sbagliata**.
+
+Una lettura statica del CSS non basta e può contraddire il render: su
+`bootstrap.css:1081` c'è `html{font-size:10px}`, ma il DOM dice **16px** su
+tutte le pagine. Il DOM decide.
+
+## Scomposizione dei bottoni (`probe_buttons.js`)
+
+Aggiunto il 31/07 (v. `ELIMINAZIONI.md`, nono atto). Misura **ogni** `.btn`
+renderizzato in un gruppo di pagine e ne scompone la larghezza in
+`padding + bordo + [icona + gap] + testo`. La larghezza del **solo testo** si
+prende con un `Range` sul nodo di testo: il bounding box del bottone comprende
+padding e icona, e sommare a occhio porta a diagnosi sbagliate.
+
+Serve quando un componente Figma e' piu' largo del kit e non si sa quale strato
+lo allarga. Su 74 bottoni ha dato la regola in una riga — senza icona la
+larghezza e' esattamente `2×padding + 2×bordo + testo`, delta 0.00 — e ha
+mostrato che il difetto sospettato «su tutta la famiglia» era in realta' solo
+sulla taglia `xs`.

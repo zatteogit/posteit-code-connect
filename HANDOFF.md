@@ -3,27 +3,72 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-Leggi questo file per intero prima di toccare qualcosa. È lungo mezz'ora di lavoro
-risparmiata, non un adempimento.
-
-> ## ⚠ Se riprendi ora, leggi prima questo
+> ## ⚠ Stato al 31/07 notte — PR #7
 >
-> La decisione sull'architettura delle collection è stata **presa ed eseguita
-> il 30/07 sera: forma A** — i componenti consumano `Semantic` direttamente,
-> `Component` si è sciolta nei bersagli reali ed è ridotta a
-> `modal/title/{font-size,line-height}`, l'unica decisione di componente senza
-> gemello semantico. Il resoconto con i numeri sta in [§0](#0-larchitettura-delle-collection-decisa-ed-eseguita-forma-a);
-> il lavoro che resta del Ciclo 0 è in `PIANO.md`.
+> **Parti da `CLAUDE.md`** (memoria operativa auto-caricata: direttive, come si
+> costruisce un asset complesso, metodo, fatti kit misurati, nodi Figma chiave,
+> aperture) e carica la skill `figma-code-sync` + `figma-use` prima di qualunque
+> scrittura — `figma-generate-library` in più se devi **costruire** un
+> componente. Questo file da qui in giù è la **storia** delle decisioni (forma A,
+> cicli, censimenti) e resta valido come contesto, non come stato.
+>
+> **Chiuso in questa sessione** (misure e prove in **`HEADER-AMBITI.md`**,
+> atti 8-10 in `ELIMINAZIONI.md`):
+>
+> - **I 4 ambiti header sono coperti.** Erano 2 componenti, 1 estensione e una
+>   non-cosa: `iniziative` è un include byte-identico a landing che nessuna
+>   pagina include; `app/registrazione` differisce da VOL in 3 righe, una sola
+>   visiva. Creati `header/landing` e `header/cart-bar` (poi il primo assorbito,
+>   vedi sotto).
+> - **I 3 pixel-diff a zero**: logo (box 194/150 legato a token, senza
+>   deformare il marchio), lente (16 dal bordo: i 4px sono un nodo di testo
+>   bianco, `.nav > li > a{display:block}` di Bootstrap batte
+>   `.navbar-object{display:flex}`), CTA (il difetto era della famiglia bottoni).
+> - **Bottoni**: la taglia `xs` aveva 8px di padding di troppo (`default` era già
+>   giusta: il difetto **non** era sistematico, il censimento l'ha corretto prima
+>   che diventasse un danno). E i testuali `xs` erano un ibrido fra `.btn-default`
+>   e `.btn-link`: allineati a `.btn-link.btn-xs` (16/24, bordo 0) per direttiva
+>   «comanda il kit».
+> - **L'header è stato rifatto dall'utente** come famiglia unica — `area` ×
+>   `logged-user` × `sticky-cta` + `show-top-bar` — ed è il modello giusto
+>   (retrospettiva in `SKILL.md`, sezione «One family with orthogonal axes»).
+>   Verificato contro il kit e corretto: lente e azioni fedbar accese a xs,
+>   container non più cappato a 743, nuovo `show-left-group` che a xs manda il
+>   logo a sinistra in `my`/`vol` (risolveva una **collisione visibile**), titolo
+>   CTA che tronca, etichetta CTA pilotata da una STRING per modo.
+> - **4 colonne di anteprima** (`anteprima — xs 375 / sm 768 / md 992 / lg 1200`)
+>   nella sezione Headers, con modo esplicito e le 5 varianti istanziate: senza
+>   di esse il set rende solo `xs` e le altre regole non si vedono. Hanno
+>   falsificato subito due diagnosi.
+> - **6 main ghost ri-ancorati** con descrizione di cosa li supera.
+>
+> **Restano** (dettaglio in `PIANO.md` Backlog e `HEADER-AMBITI.md` §8):
+> variante **xs** della barra carrello; espansione del bottone CTA a xs
+> (`btn-xs-expand`: il sizing non è legabile a una variabile); i 6px del logo in
+> `my`/`vol` a xs; icona Menu 24 vs 32 fra public e landing
+> (`navbar-object-mainmenu`); render 1192 di `header/VOL`; ritiro dei 6 ghost
+> dopo la migrazione delle istanze; bottoni on-*; rename Code Connect;
+> rifacimento Backup; conversione **Pagine → frame** ferma a 5 set su 29
+> (`PIANO.md` cap. 5).
+>
+> **Regole vive**: se non è nel kit si elimina (ma prima la regola dell'ancora,
+> stati dinamici compresi — e quella regola dice *se* una cosa esiste, non
+> *quanti componenti* la rappresentino); niente pubblicazione in Figma senza
+> decisione umana; chiusura solo con screenshot a scala 1 della board vera
+> contro il kit renderizzato alla stessa larghezza; `__render_*.html` mai
+> committati.
+>
+> **Strumenti**: `tools/ssi_inline.py` (risolve gli include SSI),
+> `tools/probe_subtree.js` (albero + stili di un
+> sottoalbero a più breakpoint), `tools/probe_buttons.js` (scompone la larghezza
+> di ogni bottone), `tools/measure_kit.js` e `tools/detail_probe.js`. Istruzioni
+> in `tools/README-renderer.md`.
 
-**Dal 30 luglio il lavoro è governato da `PIANO.md`**, riscritto in giornata: non
-più capitoli ma **cicli**. Prima le fondamenta portate a perfette (**Ciclo 0**,
-aperto), poi una categoria alla volta (Action per prima) sempre con lo stesso
-ciclo: verifica contro il codice → contro i criteri della skill → responsive
-contro il kit → ordine della tavola → chiusura con backlog (costo e priorità) e
-retrospettiva della skill. Leggi prima quello; questo file resta il come e lo
-stato. Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo
-sullo stesso file. Attenzione: la conversione **Pagine → frame è interrotta a
-metà**, stato congelato in `PIANO.md`.
+**Dal 30 luglio il lavoro è governato da `PIANO.md`**: non più capitoli ma
+**cicli** — verifica contro il codice → criteri della skill → responsive contro
+il kit → ordine della tavola → chiusura con backlog e retrospettiva della skill.
+Si lavora **per agenti dove possibile**, scritture Figma mai in parallelo sullo
+stesso file.
 
 ---
 

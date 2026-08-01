@@ -340,3 +340,265 @@ Restano nel registro pixel-diff: logo 185 vs 194 di larghezza (asset brand
 con proporzioni diverse), lente a −12 dal bordo destro dove il kit sta a
 −16 (4px di origine ignota nel bottone search), larghezza CTA 164 vs 155
 (padding interni della famiglia bottoni condivisa).
+
+## Ottavo atto (31/07): il gemello inerte, e i tre pixel-diff chiusi
+
+Ripresa del lavoro sulle aperture. Resoconto completo, con tutte le misure
+dal DOM e i numeri delle verifiche, in **`HEADER-AMBITI.md`**.
+
+### Eliminazione
+
+**`component/header/slim/menu-icon-bg`** (`VariableID:2993:2045`) cancellata.
+Prove raccolte prima, e **ricontate dallo script che cancella** invece di
+fidarsi del censimento:
+
+- **0 alias entranti** — scansione di tutte le 928 variabili locali, ogni modo;
+- **0 binding su style** — il file non ha stili paint locali (0 in assoluto);
+- **0 binding su nodi** su **tutte e 16 le pagine** (fan-out una call per
+  pagina, camminata di `boundVariables`);
+- valori per modo **identici** al gemello vivo, alias per alias
+  (`color/transparent/full/0` a xs, `color/yellow/95` a sm/md/lg).
+
+Il gemello vivo è `component/header/menu-icon/bg` (`11025:40`), con **64
+binding** — tutti sul frame `menu-icon` di `.atom/main-menu-item`, sparsi su
+Navigation (3), Pagine di esempio (9), Backup (48) e sandbox (4). Le due
+avevano descrizione **testualmente identica**, entrambe datate «corretto il
+31/07»: la correzione di valore era stata applicata due volte, su due
+variabili, invece che su una. Esito: **928 → 927** variabili, una sola
+`menu-icon` residua.
+
+Registrata anche una **descrizione che contraddiceva il proprio valore**:
+entrambe dicevano «cerchio BIANCO da sm in su» mentre il valore risolve
+`#FFF47E`. È il difetto che il piano chiama «un campionario con numeri scritti
+a mano è una bugia che aspetta di succedere», qui su una `$description`.
+Riscritte con i fatti misurati.
+
+### Un componente che NON è stato creato, e vale come un'eliminazione
+
+L'apertura diceva «4 ambiti header da modellare». Il censimento degli include
+ne ha tolti due:
+
+- **iniziative**: `navbar-content-iniziative.html` è **byte-identico** a
+  `navbar-content-landing.html` (stesso md5) e **nessun file del kit lo
+  include** — `iniziative/premium/premium.shtml` include *landing*. Un solo
+  componente copre i due ambiti; il file duplicato va tolto dal kit.
+- **app/registrazione**: `navbar-content-app.html` differisce da
+  `navbar-content-app-flusso.html` — già modellato come
+  `header/VOL-dispositive-preventivi` — in **3 righe**, di cui **una sola
+  visiva**: «Chiudi» compare da sm nel flusso VOL e da md nelle form-generic.
+  Alle larghezze a cui le board rendono sono **identici al pixel**: un secondo
+  set sarebbe un asse inerte, lo stesso difetto già corretto su
+  `button-group/default` e la stessa duplicazione appena sciolta con
+  `button/href`.
+
+È la regola dell'ancora applicata al contrario: **non inventare in Figma una
+distinzione che il kit non fa.**
+
+### Creato
+
+**`header/landing`** (`11455:298`), ambiti landing e iniziative: la sola navbar
+gialla Menu + logo + lente, dagli atomi esistenti. Chiusura a scala 1 contro
+`landing.shtml` a viewport 1200: cerchi **identici al pixel** (30–61 e
+1134–1165 in entrambe le immagini), label «Menu» a x30–110 contro 30–112,
+stessa y.
+
+Trappola incontrata e da ricordare: **il modo esplicito sta sul SET, non sulle
+varianti.** Un componente clonato fuori dal set perde il modo e rende al
+default della collection — che in questo file è **`xs`**, non `lg`. È la
+variante mascherata del guasto del quinto atto.
+
+### I tre pixel-diff, chiusi
+
+- **Logo 185 vs 194**: il kit dichiara `width:194px` su `.navbar-brand`
+  (`core.css:8495-8500`), che coincide con la dimensione intrinseca del PNG
+  (194×25); a xs diventa 150×19.33. Il marchio Figma ha un rapporto d'aspetto
+  diverso (7.40 contro 7.76), quindi allargarlo lo stirerebbe: creato
+  `Responsive:component/header/logo/width` (150/194/194/194) e inseriti **5 box
+  `navbar-brand`** con il logo centrato dentro, come fa il kit. Verifica: box
+  194, render 194, centro a **582** su container 1164 — la metà esatta.
+- **Lente −12 vs −16**: i 4px mancanti sono il **nodo di testo bianco** fra i
+  due span dentro l'`<a class="navbar-object">`, che rende `display:block`
+  perché la regola Bootstrap `.nav > li > a` batte `.navbar-object{display:flex}`.
+  Il bottone Menu a sinistra è un `<button>`, che quel selettore non prende:
+  resta flex, niente spazio, cerchio a 12. **L'asimmetria è del kit.** Creato
+  `Component:header/search/padding-right` = 10 con la catena scritta nella
+  descrizione, così nessuno la «aggiusta» a 6.
+- **CTA 164 vs 155**: non è un difetto dell'header. Il testo è giusto (114
+  contro 113.53); gli 8px sono un **secondo strato di padding** nel `wrap`
+  interno della famiglia bottoni, che vale per ogni bottone. In backlog, alta.
+
+### Bug trovato passando
+
+`component/header/slim/show-label-help` valeva **`md: false`**: la label
+«Assistenza» spariva a md, dove il kit la mostra (lo span porta
+`sr-xs-only sr-sm-only`, quindi è nascosto a xs **e** sm e compare da md).
+Corretta a false·false·**true**·true, e descritta col riscontro.
+
+### Coda dell'ottavo atto: la barra carrello costruita
+
+Sbloccato il classificatore, chiuso anche il quarto ambito. **`header/cart-bar`**
+(set `11465:333`, asse `state=closed|open`, property `label` e `product`, modo
+lg esplicito sul set).
+
+Fondamenta prima del componente: 4 token `Component:cart/*` (raggio 10,
+padding-x 14, heading padding-y 6, line-height 20 — tutti letterali perché la
+scala semantica non ha quei gradini, e tutti con la misura nella descrizione) e
+2 stili `component/cart/title{,-strong}` con **5 binding ciascuno**. Tutto il
+resto lega token esistenti.
+
+Verificato valore per valore: pannello **1140 a 30** dal bordo, raggio
+**0/0/10/10**, padding pannello **0/14/0/14**, padding toggle **4/24/4/0**,
+glifo `+` 30 / `−` 40 in `layoutPositioning: ABSOLUTE` con vincoli MAX/MIN come
+il `::after` del kit, riga prezzi estesa fino a **651** in entrambi.
+
+Due rese del kit riprodotte **di proposito**: le voci prezzo che vanno in riga e
+si toccano (`ul.cart-prices` è flex senza direzione — probabile refuso del kit,
+segnalato) e il glifo assoluto invece che in flusso.
+
+**Trappola nuova, incontrata due volte:** un TEXT che hugga **tronca lo spazio
+finale**. Nel kit lo spazio fra «Stai acquistando:» e il `<strong>` — e fra voce
+e prezzo — sta dentro la stringa; in Figma sparisce. Rimesso come `itemSpacing`
+di 4 legato a `spacing/gap/xs`: 4px è la larghezza dello spazio a Inter 16.
+Il sintomo è una parola attaccata alla successiva, e si vede solo a schermo:
+nessun censimento numerico lo rileva.
+
+## Nono atto (31/07): il padding di troppo dei bottoni xs
+
+Il CTA dell'header a 164 contro i 155.53 del kit era il sintomo; la causa stava
+nella famiglia bottoni. **La prima diagnosi era sbagliata**, e il censimento
+l'ha corretta prima che diventasse un danno.
+
+Sembrava che ogni bottone Figma avesse uno strato di padding in piu'. Sommando
+i **due** wrap:
+
+| taglia | Figma outer + inner | totale | kit |
+|---|---|---|---|
+| `default` | 16+16 + 8+8 | **48** | `.btn{padding:2px 24px}` = 48 ✔ |
+| `xs` | 20+20 + 4+4 | **48** | `.btn-xs{padding:2px 20px}` = **40** ⛔ |
+
+Su `default` i 48px erano gia' giusti, solo distribuiti fra i due contenitori.
+Il difetto era **solo su `Size=xs`**: un fix «rimuovi il padding interno
+ovunque» avrebbe rotto la taglia default. E' il motivo per cui il giudizio resta
+al loop principale e l'agente porta numeri, non conclusioni.
+
+**Il contratto del kit, misurato su 74 bottoni renderizzati** in quattro pagine
+di produzione (myposte, cerca-spedizioni, posteid, form-01): per ogni bottone
+**senza icona** la larghezza e' esattamente `2×padding + 2×bordo + testo`, con
+**delta 0.00** su tutte le taglie. Con l'icona si aggiungono `icona 24 + gap 4`
+— caso decisivo: `pad 24 · bordo 1 · icona 24 · gap 4 · testo 170.5` = **248.5**
+esatti. Nessun secondo strato di padding esiste nel kit.
+
+Eseguito: `paddingLeft`/`paddingRight` del wrap interno legati a
+`Semantic:spacing/gap/none` su **24 varianti** — le 8 `Size=xs` di
+`button/default/on-light`, le 8 di `on-dark`, le 4+4 di
+`.atom/button-group/chip/{single,multiple}` (stesso contratto: `.switch .lever`
+= `0.125rem 1.25rem`). Il `gap` di 4 fra icona e testo **resta**: e' l'
+`itemSpacing`, ed e' quello giusto.
+
+Esito, con `Size=default` tenuta come controllo:
+
+| | prima | dopo | kit |
+|---|---|---|---|
+| `button/default/*` xs | 124 | **116** | 40+2+24+4+testo |
+| `button/default/*` default (controllo) | 130 | **130** | 48+2+… ✔ |
+| chip | 110 | **102** | idem xs |
+| CTA dell'header | 164 | **156** | **155.53** → resta 0.47, il testo |
+
+Peso del cambio, censito prima: 388 istanze di `button/default/on-light`, 5 di
+`on-dark`, 35+5 delle chip. Le istanze seguono i main, quindi si sono corrette
+da sole; il ridisegno delle larghezze e' l'esito voluto, non un danno.
+
+**Controllo del rischio, fatto dopo.** Un'istanza che si restringe dentro un
+genitore NON auto-layout non riflowa e lascia un buco. Censite le istanze dei 24
+main corretti sulle tre pagine di composizione vive: **27 in tutto — Containment
+5, Section 18, Pagine di esempio 4 — e tutte e 27 con genitore auto-layout.**
+Zero da sistemare. Il numero e' molto piu' basso dei 388 temuti perche' la
+stragrande maggioranza delle istanze e' `Size=default`, che non e' stata
+toccata. Backup escluso per direttiva.
+
+Non toccata la famiglia `button/text/*`: li' il padding e' distribuito in modo
+diverso fra i tre `on-*` e l'asse `Margin` cambia le carte. Serve prima il
+contratto kit dei bottoni testuali. In backlog.
+
+### Coda del nono atto: i bottoni testuali, e un asse che era inerte
+
+Il backlog diceva «serve prima misurare il contratto kit dei bottoni testuali».
+Misurato, e ha spiegato un asse Figma che sembrava inventato:
+
+```
+.btn-xs.btn-default:not(.btn-cta)        { padding: 2px 0px; border-radius: 0.625rem }  core.css:9967
+.btn + .btn-xs.btn-default:not(.btn-cta) { padding: 2px 4px }                           core.css:9974
+```
+
+**L'asse `Margin` di Figma modella il selettore fratello adiacente**: `none` e'
+il bottone isolato (padding 0), `default` e' quello che ne segue un altro
+(4+4 = 8). Non era da correggere: era gia' giusto, e nessuno l'aveva scritto.
+
+Tre difetti veri, corretti:
+
+1. **Raggio 0 dove il kit dice 10** (`0.625rem`), su **36 varianti xs** dei tre
+   set. Si vede in hover, dove `.btn-default:hover` accende un bordo `#0047bb`
+   (`core.css:10220-10226`): senza raggio il bordo renderebbe uno spigolo vivo.
+   Creato `Component:button/text/radius-xs` = 10 (la scala semantica ha 8 e 16).
+2. **`on-light` non azzerava il padding con `Margin=none`** (8 invece di 0), a
+   differenza delle due gemelle: 8 varianti rilegate a `spacing/gap/none`.
+3. **Il wrap esterno di `on-light` era `FIXED`**, non `HUG`. Congelava la
+   larghezza a 82: dopo il fix del padding la variante restava a 84 invece di
+   scendere a 76, e l'asse `Margin` risultava **inerte** (76 contro 84 sulle
+   gemelle, 84 contro 84 qui). Portato a `HUG` su 12 varianti.
+
+Verifica finale sui tre set, tutte le taglie e i valori di `Margin`:
+**0 difformi** su padding, raggio e larghezza.
+
+**Trovata che i numeri non davano, e lo screenshot si', registrata in backlog:**
+in hover la taglia `default` accende il bordo `#0047bb` senza underline
+(= `.btn-default:hover`), la `xs` fa underline `#4270e4` con bordo bianco
+(= `a:hover`/`.btn-link`). Sono **due classi del kit dentro un set solo**,
+divise dall'asse `Size`. Il kit le ha davvero entrambe — `btn btn-default
+btn-link btn-xs` compare 23 volte ed e' il bottone testuale piu' diffuso — ma
+allora la xs dovrebbe portarne anche la tipografia: il kit la rende 16/24 peso
+600 senza bordo, Figma 14/30 con bordo 1px. E' modellazione, non resa: va al
+team.
+
+## Decimo atto (31/07): «comanda il kit» sui bottoni testuali
+
+Direttiva dell'utente sulla questione che avevo mandato al team: **comanda il
+kit**. Applicata.
+
+La domanda era se l'asse `Size` di `button/text` potesse portare due classi
+diverse del kit. La risposta e' si', perche' **e' il kit ad averle entrambe**:
+`btn btn-default btn-link btn-xs` compare **23 volte** ed e' il bottone testuale
+piu' diffuso; la stessa cosa senza `btn-link` compare 3 volte. Il problema non
+era la convivenza: era che la `xs` **non corrispondeva a nessuna delle due**.
+
+Era un ibrido: tipografia e bordo di `.btn-default` (14/30, bordo 1px) con
+l'hover di `.btn-link` (underline #4270e4). Allineata a `.btn-link.btn-xs`, che
+il DOM rende **16/24 peso 600, bordo 0** — identico a 375 e a 1200, nessuna
+regola responsive.
+
+Eseguito:
+- **36 label ripuntate** su `component/link/md` (enabled, disabled) e
+  `component/link/md-hover` (hover, pressed). I due stili **esistevano gia'** coi
+  valori esatti — 16/24 Semi Bold, il secondo con l'underline — quindi nessuno
+  stile nuovo. Non toccato `component/button/label/xs` (14/30): ha **54
+  consumatori**, e per le chip e per `button/default` xs quei 14/30 sono giusti
+  (`.btn-xs` e `.switch` del kit).
+- **36 bordi bianchi rimossi.** Erano `#ffffff` 1px *visibili*: su fondo bianco
+  passavano inosservati, su `button/text/on-dark` disegnavano un rettangolo
+  bianco attorno a ogni bottone. Il kit dice `border: 0px`.
+- **4 wrap ancora `FIXED` portati a `HUG`** su `on-white` `Margin=default`:
+  stesso difetto gia' trovato su `on-light`, ma invisibile finche' il testo era
+  a 14 — con il testo a 16 la larghezza congelata e' venuta fuori (82 invece di
+  88). Un valore congelato mente solo quando qualcosa attorno cambia.
+
+Verifica finale: **0 difformi** su 24 varianti campione — 16/24, bordo 0,
+decorazione giusta per stato, raggio 10. Larghezze **80** con `Margin=none` e
+**88** con `Margin=default`, esattamente `icona 24 + gap 4 + label 52 [+ 8]`.
+Controllo: la taglia `default` resta **130** su tutti e tre i set.
+
+**Correzione a quanto scritto nel nono atto:** avevo motivato il raggio 10
+dicendo che «si vede in hover, dove `.btn-default:hover` accende il bordo». Vero
+per l'incarnazione senza `.btn-link`, non per quella che modelliamo, che il
+bordo non ce l'ha. Il raggio resta perche' `core.css:9967` lo dichiara per
+`.btn-xs.btn-default` a prescindere, ma nella famiglia com'e' modellata oggi non
+e' visibile.

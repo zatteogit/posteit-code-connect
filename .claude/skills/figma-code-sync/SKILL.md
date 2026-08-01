@@ -320,6 +320,69 @@ agent that trusts the index concludes they do not exist. See
 [slots.md](references/slots.md) for the decision hierarchy, the constraints that
 do not enforce themselves, and the slot ⇄ `children` parity mapping.
 
+### One family with orthogonal axes, not N parallel families
+
+The rule above says which *mechanism* expresses a difference. This one says how
+to shape the component before you get there, and it is the one I got wrong on a
+real file — twice, in the same direction.
+
+**"A distinct component per context" is a statement about the axes, not about
+the component count.** Given a directive to model headers "distinct per area"
+(public / private / flows / landing), I built one component per area and kept
+them aligned by hand. The right shape was **one set** with an `area` axis
+(`public | my | vol`) × `logged-user` × a scroll state, plus a boolean for the
+top bar — and the fourth "area", landing, then needed **no component at all**:
+it is `area=public` with `show-top-bar=false`. Four families collapsed to five
+variants of one.
+
+Ask, in this order:
+
+1. **What are the independent questions?** Here: *what page is this* (area),
+   *who is looking* (logged), *what is the scroll state*. Three orthogonal
+   questions → three axes. Enumerating outcomes instead of factoring questions is
+   what produces parallel families.
+2. **Which differences are presence, not structure?** Those are booleans, and
+   most of them are per-mode. A whole "area" disappeared into `show-top-bar`.
+3. **Which are measurements?** Per-mode FLOAT — heights, logo width, container
+   width. Never a variant.
+4. **Which change with the breakpoint but are neither?** A **STRING variable
+   with one value per mode, bound to a component property** with
+   `setProperties({ Prop: figma.variables.createVariableAlias(v) })`. Works on
+   VARIANT properties (a mode picking a variant) *and* on TEXT ones — on one file
+   it swapped a CTA label that the code implements as two buttons, one `hidden-xs`
+   and one `visible-xs`. The property stays in the panel; the breakpoint supplies
+   the value.
+5. **Only what is left is a variant.** Structural difference, different children,
+   different layout.
+
+**The economics are the argument.** With N families every fix from the code side
+is paid N times — the same lesson as an `<a>`-vs-`<button>` duplicate family that
+had to be dissolved on the same file. With one family, a single
+`setValueForMode` fixed a missing element across five variants and four
+breakpoints at once.
+
+**Two traps that come with the shape:**
+
+- **A mode-driven component is invisible until you build the previews.** A set
+  with no explicit mode renders at the collection default — which may be the
+  *smallest* breakpoint — so every rule you wrote for the others is unverifiable
+  on canvas. Build a lane of instances, one wrapper frame per breakpoint with
+  `setExplicitVariableModeForCollection`, and read the component there. On the
+  file above those previews immediately falsified two of my own findings: a
+  "content is inset by 18px everywhere" that was true only in a 24px-wide band
+  near the breakpoint edge, and a set of sm/md/lg values I had assumed wrong that
+  were already correct.
+- **Rebuilding into one family orphans the old mains.** They become `parent:
+  null` ghosts — alive only because instances still point at them, and in that
+  state append and slot writes are unreliable (§6b). Re-anchor them onto the
+  canvas in a named lane with a description saying what supersedes them; delete
+  only after the instances are migrated.
+
+**And the distinction I actually missed:** the anchor rule (§0) tells you
+*whether* something exists in the code. It says nothing about *how many
+components* should represent it. I used "landing exists in the kit" to justify
+"landing is a component", which does not follow.
+
 ### The library surface is a separate contract
 
 Do not confuse **publish status** (Public / Internal) with the component tier
@@ -494,6 +557,7 @@ result.
 | **`stretchChildOnInsert` ignores a scripted `appendChild`** | True through the UI, not from `use_figma`: the child keeps its own width. Eight items entered 360px wide into containers of 264–1140px, and the only visible symptom was a single container losing 24px of height because its text stopped wrapping. Set `layoutSizingHorizontal` explicitly after every append. |
 | **`absoluteBoundingBox` can lead its own transform** | A node reported `x: 0` and "aligned" while its `relativeTransform` still held `[[1,0,24],[0,1,0]]` — the box was reconciled, the transform was not, and the render was the offset one. Neither re-asserting `FILL` nor re-appending the child cleared it; assigning `x = 0` did. **Cross-check with the screenshot's pixel dimensions** (§1), which come through the render pipeline: 776 against a reported 800 was the whole finding. |
 | **A text field bound on a node may be the style's binding** | A TEXT node reports the *effective* binding, so a node wearing a style that binds `fontSize` reports one too. A census that reads the node alone reported **1038 per-node bindings, none of them real**. Compare the node's binding id against the style's for the same field. |
+| **A hugging TEXT silently drops its trailing space** | `characters = "Stai acquistando: "` reads back with the space, and the node renders 4px narrower — the word touches the next sibling. Nothing in the API disagrees with you: `characters` is correct, the width is just wrong. It bites whenever a run of prose is split across sibling TEXT nodes to carry different styles (regular label + bold value), because in the HTML the space lives *inside* the string. Put it back as `itemSpacing` on the wrapper — **4px is the width of a space at Inter 16** — and bind it to the 4 step so it does not read as a magic number. The tell is visual only: no geometry census asks "is there a space here". |
 | **`instance.overrides` marks a binding repoint as `boundVariables`, outside the declared union** | Property names such as `paddingLeft`, `itemSpacing` and `fillStyleId` are valid `NodeChangeProperty` members and can appear in `overriddenFields` for value overrides. A variable-binding *repoint*, however, is emitted at runtime as `boundVariables`, not as the specific property. That runtime value is absent from the declared `NodeChangeProperty` union even though `overriddenFields` is typed with it, so an exhaustive switch compiles cleanly while silently dropping binding overrides. The obvious test — `overriddenFields.includes(field)` — therefore files variable repoints under *inherited*, a bucket nobody fixes because the correction is presumed to belong upstream. On one file `boundVariables` was the most frequent entry by a wide margin, and the naive classifier put several thousand readings under *inherited* while only a small residue truly belonged there. Cheap tell: resolve the instances' mains and ask whether they bind the field *at all* — a main with no binding cannot be what the child inherits. Exact test, which bypasses `overrides` entirely: an instance child's id is `I<instance>;<idInMain>`, so resolve the last segment with `getNodeByIdAsync` and compare the two bindings. In a spot-check, every sampled "inherited" candidate was actually an override. |
 | **`PERCENT` and a binding on `letterSpacing` are mutually exclusive** | Binding forces `PIXELS`; setting `PERCENT` afterwards removes the binding. Exact sibling of the bound-paint-cannot-carry-a-tint row: the value carrier and the unit fight, and the loser is silent. Decide the unit first, then bind. |
 | **`setProperties` on an *inherited* slot child is mutually exclusive across siblings** | Where the slot content is still inherited from the main — nothing appended, nothing removed — only **one** child can carry a property override at a time. Each `setProperties` call reports success and **silently discards the override on every sibling**. Three calls setting three labels left the third correct and the first two back at the component default; re-writing the first then wiped the third. The tell is arithmetic, not the return value: the container's height fell as the defaulted items stopped wrapping. Two things make it stick — either **materialise the slot content first** (removing or appending one child is enough; after that per-child overrides accumulate normally), or **bypass the property system**: pre-resolve the target TEXT node ids *before any write*, then assign `characters` directly. The direct-write form accumulated all three on the first try. |

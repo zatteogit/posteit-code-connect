@@ -15,9 +15,42 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   contenuto **e stati dinamici** (scroll/JS: gli stati sticky esistono solo
   scrollando). La «spazzatura» può essere un pezzo vero del kit modellato male.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
-- Header distinti **per ambito** (pubblica / privata / VOL / …), riusando
-  atomi e building block esistenti (es. famiglia button, icon button).
+- Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
+  «distinti per ambito» vuol dire **un asse `area`, non un componente per
+  ambito**: risolto dall'utente il 31/07 rifacendo l'header come famiglia unica.
+  Riusando atomi e building block esistenti (es. famiglia button, icon button).
 - Su lavori grossi usare agenti con modello/effort commisurati.
+
+## Come si costruisce un asset complesso (lezione del 31/07)
+
+Il modello giusto è **una famiglia sola con assi ortogonali**, non N famiglie
+parallele tenute allineate a mano. Nell'ordine, per ogni differenza:
+
+1. **domande indipendenti → assi variante**: `area` (public/my/vol) ×
+   `logged-user` × `sticky-cta`. Si fattorizzano le domande, non si enumerano
+   gli esiti;
+2. **presenza → booleano**, quasi sempre per modo: `show-top-bar` ha fatto
+   sparire un intero «ambito» (landing = public senza fedbar);
+3. **misure → FLOAT per modo**: altezze 52/64, logo 150/194, container;
+4. **cambia col breakpoint ma non è struttura → STRING per modo legata alla
+   property** con `setProperties({ Prop: createVariableAlias(v) })`. Vale sulle
+   VARIANT *e* sulle TEXT (etichetta CTA «Invia ora»/«Invia il tuo Pacco», che
+   nel kit sono due bottoni `hidden-xs`/`visible-xs`);
+5. **solo ciò che resta è variante**.
+
+L'argomento è economico: con N famiglie ogni fix dal kit si paga N volte (è la
+lezione di `button/href`, ripetuta). Con una famiglia, un solo
+`setValueForMode` ha rimesso la lente su 5 varianti e 4 breakpoint insieme.
+
+**Due trappole della forma**: un componente pilotato dai modi è **invisibile**
+finché non si costruiscono le anteprime (un frame per breakpoint con
+`setExplicitVariableModeForCollection`) — senza, rende al default della
+collection e tutte le regole degli altri breakpoint non si vedono; e rifare in
+famiglia unica lascia i vecchi main **ghost** (`parent: null`), da ri-ancorare
+con descrizione, non da cancellare finché hanno istanze.
+
+**La distinzione che mi era sfuggita**: la regola dell'ancora dice *se* una cosa
+esiste nel kit, non *quanti componenti* debbano rappresentarla.
 
 ## Metodo (imparato a caro prezzo, 31/07)
 
@@ -58,27 +91,61 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
 ## Nodi Figma chiave
 
-- `header/pubblica` set 2889:15493 (default 2901:4330, scrolled 3080:59109,
-  scrolled-cta 11423:80114) · `header/privata` 2901:4205 ·
-  `header/VOL` set 6127:14048 + xs 2920:16085 — tutti con modo esplicito
-  **lg** e width a misura (1200); sezione Headers 11252:90884 (pagina
+- **`header` set 2889:15493** — rifatto dall'utente il 31/07 come famiglia unica:
+  `area` (public/my/vol) × `logged-user` × `sticky-cta` + booleano `show-top-bar`
+  (che copre l'ambito landing). 5 varianti; `header/pubblica`, `header/privata`,
+  `header/VOL`, `header/landing` sono ora **ghost** (parent null) e
+  `.building-blocks/header/notifications-alert` è cancellato.
+  **Il set NON ha modo esplicito**: rende al default della collection, cioè `xs`.
+  Per vedere gli altri breakpoint ci sono le **4 colonne di anteprima**
+  (`anteprima — xs 375 / sm 768 / md 992 / lg 1200`) dentro la sezione Headers,
+  ognuna con modo esplicito e le 5 varianti istanziate.
+  Sezione Headers 11252:90884, 3595×1617 (pagina
   Navigation). Atomi: .atom/top-menu-item 2904:6468, .atom/top-menu-action
   3018:15119, .atom/main-menu-item 3018:12446, .atom/user 3018:16861,
-  bb notifications-alert 11405:252. Token nuovi: `color/yellow/80` #DAC900
-  (11423:38); menu-icon-bg → transparent xs / yellow/95 sm+.
+  bb notifications-alert 11405:252. Token: `color/yellow/80` #DAC900
+  (11423:38); `component/header/menu-icon/bg` (11025:40, **unica** dopo la
+  cancellazione del gemello) → transparent xs / yellow/95 sm+;
+  `component/header/logo/width` 11441:38 (150 xs / 194 sm+);
+  `Component:header/search/padding-right` 11445:298 = 10;
+  `component/header/main/show-left-group` 11508:1144 (false xs / true sm+);
+  `component/header/cta/label` 11512:1146 (STRING per-modo legata alla property
+  con `createVariableAlias` — stessa forma di `component/button/group/responsive-size`);
+  `header/cart-bar` set **11465:333** coi 4 token `Component:cart/*` e i 2 stili
+  `component/cart/title{,-strong}` (16/20, 400 e 700).
+- Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto
+  o clonato fuori da un set perde il modo e rende al **default della
+  collection, che è `xs`** — rimetterlo sempre a mano.
 - Sandbox (pagina «sandbox», 6650:2723): sonde header e pop — materiale di
   lavoro, non user-facing.
 
-## Aperture note (v. PIANO.md / ELIMINAZIONI.md)
+## Aperture note (v. PIANO.md / HEADER-AMBITI.md / ELIMINAZIONI.md)
 
-4 ambiti header da modellare (carrello, landing, iniziative,
-app/registrazione); pixel-diff residui (logo 185 vs 194, lente −12 vs −16,
-CTA 164 vs 155); ghost da consolidare; bottoni on-*; rename Code Connect;
-rifacimento Backup; coppia duplicata menu-icon-bg da unificare.
+**Chiusi il 31/07** (dettaglio e prove in `HEADER-AMBITI.md`): i 3 pixel-diff
+(logo → box 194/150 legato a token, lente → 16 col padding 10, CTA → il difetto
+è della famiglia bottoni, non dell'header); il doppione `menu-icon-bg`;
+gli ambiti **landing e iniziative** (un solo componente: gli include sono
+byte-identici e `iniziative` non è incluso da nessuna pagina); l'ambito
+**app/registrazione** (è la famiglia VOL: differisce in 3 righe, una sola
+visiva).
+
+Chiusa anche la **barra carrello**: `header/cart-bar` set 11465:333
+(`state=closed|open`), con 4 token `Component:cart/*` e 2 stili
+`component/cart/title{,-strong}` come fondamenta — **i 4 ambiti sono coperti.**
+
+**Restano**: variante **xs** della barra carrello (a xs il titolo va a capo,
+41 → 61); render
+1192 di `header/VOL`; ghost da consolidare; bottoni on-*; rename Code Connect;
+rifacimento Backup; conversione Pagine → frame interrotta a metà (5/29 set,
+congelata in PIANO.md cap. 5).
+
+**Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
+kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
+legato a `spacing/gap/xs` (4px = larghezza dello spazio a Inter 16).
 
 ## PR e routine
 
-PR #5 su `claude/resume-tasks-skills-annotations-qtaqti`: check-in orario via
+PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
