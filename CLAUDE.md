@@ -319,6 +319,27 @@ esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5)
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
 legato a `spacing/gap/xs` (4px = larghezza dello spazio a Inter 16).
 
+## Censimento kit ⇄ Figma (01/08) — `CENSIMENTO.md`
+
+Fotografia completa dei due lati e loro differenza. **Il kit e' coperto: manca la
+documentazione, non i componenti.** 201 famiglie Figma, di cui **113 non citano nessuna
+classe del kit** e **68 non hanno descrizione**. Delle 88 «senza riscontro» nel join, 54
+non hanno niente da leggere — `banner-campagna` *e'* `campaign-alfa`, `hero-homepage`
+*e'* `#content-abstract-hero`.
+
+- **La descrizione con l'ancora (classe + `core.css:riga`) e' il prerequisito di ogni
+  censimento**, non igiene: e' cio' che rende il sistema misurabile. Il join si rifa' in
+  un secondo e ogni descrizione scritta bene sposta una riga da «senza riscontro» ad
+  «abbinata».
+- **Quarto asse scoperto: la forza dell'ancora.** Il kit ha **21 include morti** e **24
+  solo-demo**, e alcune famiglie Figma poggiano solo su quelli — `object-related` e'
+  stato costruito il 30/07 da include che **nessuna pagina include**.
+- **Limite del metodo, dichiarato**: i ghost **non sono rilevabili** per page
+  (`findAllWithCriteria` non vede `parent: null`), quindi `ghost=no` non e' una prova.
+- Difetti del kit da segnalare: `milano-cortina.shtml:49` include un file **inesistente**;
+  `segments-*` morta per ammissione del CSS stesso; `ctrl-btn-*` e' un **handler JS senza
+  bersaglio** (`utilita.js:866`).
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

@@ -685,7 +685,24 @@ alfabetica di 10 sezioni a y=0 gutter 200.
   breakpoint) non modellato; `.atoms/carousel-b*` e `.atoms/social-icons` col
   prefisso anomalo (naming).
 
-## Ciclo Copertura kit→Figma ⬅ aperto (30/07, notte — cambio di approccio)
+## Ciclo Copertura kit→Figma ⬅ aperto — **censimento completo rifatto il 01/08**
+
+> **Fotografia corrente: `CENSIMENTO.md`.** Due inventari completi e indipendenti
+> (146 include · 73 famiglie CSS · 54 pagine del kit; **201 famiglie** Figma su 9 page)
+> più il join meccanico in `scratchpad/join.py`. Quello che segue resta come **storia**
+> del ciclo di costruzione del 30/07: è una matrice per famiglia, non un inventario, e
+> copriva il lato Figma su 8 page su 17.
+>
+> **L'esito che conta**: il kit è sostanzialmente **coperto** — non c'è un buco di
+> copertura, c'è un **buco di documentazione**. Delle 201 famiglie, **113 non citano
+> nessuna classe del kit** e **68 non hanno proprio una descrizione**; delle 88 «senza
+> riscontro», 54 non hanno niente da leggere. `banner-campagna` *è* `campaign-alfa`,
+> `hero-homepage` *è* `#content-abstract-hero`: risultano scoperte solo perché nessuno
+> l'ha scritto. Finché è così, ogni censimento futuro riparte da zero e «non esiste nel
+> kit» è indistinguibile da «non l'ha scritto nessuno».
+
+### La ricognizione del 30/07 (storia)
+
 
 Direzione nuova, decisa dall'utente: si parte **dal kit** e si confronta col
 Figma — se c'è, si rende uguale al kit; se non c'è, si crea nella sezione

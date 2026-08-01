@@ -1,0 +1,16 @@
+nome	percorso	stato	usato_da	classi
+cards-payment-00.html	includes-da/object/cards-payment-00.html	vivo	produzione:1	
+cards-payment-01.html	includes-da/object/cards-payment-01.html	vivo	produzione:1	
+cards-payment-02.html	includes-da/object/cards-payment-02.html	vivo	produzione:1	
+cards-payment-03.html	includes-da/object/cards-payment-03.html	vivo	produzione:1	
+cards-payment-04.html	includes-da/object/cards-payment-04.html	morto	nessuno	
+cards-payment-05.html	includes-da/object/cards-payment-05.html	morto	nessuno	
+cards-payment-06.html	includes-da/object/cards-payment-06.html	morto	nessuno	
+pills-light-autocomplete-example.html	includes-da/object/pills-light-autocomplete-example.html	solo-demo	solo-demo	
+pills-light-content-titlekind.html	includes-da/object/pills-light-content-titlekind.html	vivo	produzione:1	main-pills-wrap box-editable-area kind
+pills-light-content-video-basic.html	includes-da/object/pills-light-content-video-basic.html	vivo	produzione:1	main-pills-wrap box-editable-area list-file list-file-pdf
+pills-light-content-video-youtube.html	includes-da/object/pills-light-content-video-youtube.html	vivo	produzione:1	main-pills-wrap box-editable-area
+pills-light-popover.html	includes-da/object/pills-light-popover.html	solo-demo	solo-demo	main-pills-wrap box-editable-area area-heading btn btn-secondary
+pills-light-showcase-right.html	includes-da/object/pills-light-showcase-right.html	vivo	produzione:2	picture-wrap picture-wrap-right main-pills-wrap main-pills-wrap-left box-editable-area
+footer-tag.html	includes-da/utilities/footer-tag.html	vivo	produzione:50	
+head-tag.html	includes-da/utilities/head-tag.html	vivo	produzione:50	

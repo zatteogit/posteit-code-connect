@@ -1,0 +1,114 @@
+page	nome	tier	varianti	istanze_diretta	ghost	_classe	_come	_ancora	_file
+Action	link/default	pubblico	2	92	no	btn-link	citazione	solo-demo+vivo	includes-da/header/navbar-content-default-logged.html;includes-da/navigation/drilldown-menu.html;includes-da/navigation/right-side-offcanvas-bacheca.html
+Action	button-group/default	pubblico	2	105	no	btn-container	citazione	morto+solo-demo+vivo	includes-da/navigation/drilldown-menu.html;includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/navigation/right-side-offcanvas-profilo.html
+Action	button/default/on-light	pubblico	16	22	no	btn-primary	citazione	morto+solo-demo+vivo	includes-da/header/header-content-extra.html;includes-da/footer/footer-content-extra.html;includes-da/navigation/drilldown-menu.html
+Action	button/default/on-dark	pubblico	16	0	no	mode-dark	citazione	morto+vivo	includes-da/object/cards-trendy-01.html;includes-da/object/cards-trendy-03.html;includes-da/object/content-hero-00.html
+Action	button/icon/on-light	pubblico	24	7	no	caption-light	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform-table.html;assets-da/core/css/core.css
+Action	button/text/on-white	pubblico	16	2	no	btn-default	citazione	morto+solo-demo+vivo	includes-da/header/navbar-content-default-logged.html;includes-da/navigation/drilldown-menu.html;includes-da/navigation/left-side-offcanvas-sites.html
+Action	button/text/on-light	pubblico	16	38	no	caption-light	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform-table.html;assets-da/core/css/core.css
+Action	button/text/on-dark	pubblico	16	0	no	mode-dark	citazione	morto+vivo	includes-da/object/cards-trendy-01.html;includes-da/object/cards-trendy-03.html;includes-da/object/content-hero-00.html
+Containment	Accordion/Default	pubblico	2	0	no	panel-group-accordion	citazione	morto+solo-demo+vivo	includes-da/header/navbar-content-carrello.html;includes-da/footer/footer-content-info-milano-cortina.html;includes-da/footer/footer-content-info.html
+Containment	.atom/accordion/indicator	atom	4	5	no	accordion-toggle	citazione	morto+vivo	includes-da/header/navbar-content-carrello.html;includes-da/footer/footer-content-info-milano-cortina.html;includes-da/footer/footer-content-info.html
+Containment	Card/simple/default	pubblico	2	48	no	panel-cards	citazione	morto+solo-demo+vivo	includes-da/navigation/drilldown-menu.html;includes-da/navigation/right-side-offcanvas.html;includes-da/object/cards-bg-00.html
+Containment	Card/simple/icon	pubblico	12	0	no	panel-cards-default-icon	citazione	morto+solo-demo+vivo	includes-da/object/cards-default-icon-00a.html;includes-da/object/cards-default-icon-00a1.html;includes-da/object/cards-default-icon-00a2.html
+Containment	Card/bg/default	pubblico	12	0	no	panel-cards-bg	citazione	solo-demo+vivo	includes-da/object/cards-bg-00.html;includes-da/object/cards-bg-01.html;includes-da/object/cards-bg-02.html
+Containment	Card/bg/config-01	pubblico	4	0	no	panel-cards-bg	citazione	solo-demo+vivo	includes-da/object/cards-bg-00.html;includes-da/object/cards-bg-01.html;includes-da/object/cards-bg-02.html
+Containment	Card/bg/stretch	pubblico	4	0	no	panel-cards-bg	citazione	solo-demo+vivo	includes-da/object/cards-bg-00.html;includes-da/object/cards-bg-01.html;includes-da/object/cards-bg-02.html
+Containment	Card/picture/default	pubblico	2	74	no	panel-cards-picture	citazione	morto+solo-demo+vivo	includes-da/object/cards-comparison-01.html;includes-da/object/cards-picture-00.html;includes-da/object/cards-picture-01.html
+Containment	Card/picture/stretch	pubblico	4	22	no	panel-cards-picture-stretch	citazione	vivo	assets-da/core/css/core.css
+Containment	Card/reactive/default	pubblico	3	0	no	panel-cards-reactive	citazione	morto+solo-demo+vivo	includes-da/object/cards-reactive-01.html;includes-da/object/cards-reactive-02.html;includes-da/object/cards-reactive-03.html
+Containment	Card/reactive/icon	pubblico	2	0	no	panel-cards-reactive	citazione	morto+solo-demo+vivo	includes-da/object/cards-reactive-01.html;includes-da/object/cards-reactive-02.html;includes-da/object/cards-reactive-03.html
+Containment	Card/detailed/bg	pubblico	8	0	no	panel-cards-detailed-bg	citazione	vivo	includes-da/object/cards-detailed-bg-01.html;includes-da/object/cards-detailed-bg-02.html;includes-da/object/cards-detailed-bg-03.html
+Containment	Card/detailed/bg-stretch	pubblico	4	0	no	panel-cards-detailed-bg	citazione	vivo	includes-da/object/cards-detailed-bg-01.html;includes-da/object/cards-detailed-bg-02.html;includes-da/object/cards-detailed-bg-03.html
+Containment	Card/trendy/single	pubblico	8	0	no	panel-cards-trendy	citazione	vivo	includes-da/object/cards-trendy-01.html;includes-da/object/cards-trendy-02.html;includes-da/object/cards-trendy-03.html
+Containment	Card/trendy/stretch	pubblico	2	0	no	panel-cards-trendy	citazione	vivo	includes-da/object/cards-trendy-01.html;includes-da/object/cards-trendy-02.html;includes-da/object/cards-trendy-03.html
+Containment	Card/call/default	pubblico	4	16	no	panel-cards-default-call	citazione	vivo	includes-da/object/cards-default-call-01.html;includes-da/object/cards-default-call-02.html;assets-da/core/css/core.css
+Containment	.building-blocks/advantage	building-block	9	24	no	advantage-specs	contenimento	vivo	includes-da/object/cards-detailed-bg-03.html;includes-da/object/content-hero-00.html;assets-da/core/css/core.css
+Containment	.building-blocks/level-range	building-block	1	1	no	level-range	nome=classe	vivo	includes-da/object/cards-detailed-levelrange-01.html;assets-da/core/css/core.css
+Containment	.atom/offer-box	atom	2	2	no	previous-offer	citazione	vivo	includes-da/object/cards-comparison-01.html;includes-da/object/cards-detailed-recommended-01.html;assets-da/core/css/core.css
+Containment	.atom/level-range/value	atom	2	5	no	offer-value	contenimento	vivo	includes-da/object/cards-comparison-01.html;assets-da/core/css/core.css
+Containment	.pattern/card/wizard	pattern	4	0	no	wizard	nome=classe	vivo	assets-da/core/css/core.css
+Containment	.pattern/card/picture/mosaic	pattern	4	3	no	mosaic-content	contenimento	vivo	assets-da/core/css/core.css
+Containment	.pattern/card/news	pattern	1	0	no	news-date	contenimento	vivo	includes-da/object/cards-default-news.html;assets-da/core/css/core.css
+Containment	Tile/Default	pubblico	4	0	no	panel-tile	citazione	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/object/pills-light-genericform-tile.html;assets-da/core/css/core.css
+Containment	.building-blocks/tile/content	building-block	4	4	no	tile-col	citazione	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/object/pills-light-genericform-tile.html;assets-da/core/css/core.css
+Containment	.building-blocks/tile/field	building-block	2	12	no	tile-col	citazione	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/object/pills-light-genericform-tile.html;assets-da/core/css/core.css
+Containment	.atom/divider/separator	atom	1	0	no	separator	nome=classe	solo-demo	includes-da/object/pills-light-genericform-message.html;includes-da/object/pills-light-genericform-otherelements.html;includes-da/object/pills-light-genericform-summary.html
+Containment	Media/Default	pubblico	1	0	no	media-left	citazione	vivo	includes-da/object/pills-light-media-object-01.html;assets-da/core/css/core.css
+Containment	Object related/Default	pubblico	2	0	no	object-related	citazione	morto+vivo	includes-da/object/object-related-01.html;includes-da/object/object-related-02.html;includes-da/object/object-related-03.html
+Containment	Box summary/Default	pubblico	4	0	no	box-summary	citazione	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-profilo.html;includes-da/object/pills-light-genericform-summary.html;includes-da/object/pills-light-genericform-tile.html
+Containment	.building-blocks/summary/field	building-block	1	9	no	label-like	citazione	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-profilo.html;includes-da/object/pills-light-genericform-summary.html;includes-da/object/pills-light-genericform-tile.html
+Containment	box-message/frame	pubblico	6	3	no	box-frame	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Containment	Box-Rack	pubblico	5	0	no	box-rack	nome=classe	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/navigation/right-side-offcanvas-profilo.html;includes-da/object/pills-light-genericform-list.html
+Containment	box-rack-item	pubblico	3	30	no	box-rack	contenimento	solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/navigation/right-side-offcanvas-profilo.html;includes-da/object/pills-light-genericform-list.html
+Data display	List/Default	pubblico	8	72	no	list-bordered	citazione	vivo	includes-da/object/cards-default-01.html;assets-da/core/css/core.css
+Data display	.building-blocks/list/item	building-block	15	24	no	list-check	citazione	morto+vivo	includes-da/object/cards-comparison-01.html;includes-da/object/cards-detailed-01.html;includes-da/object/cards-detailed-bg-01.html
+Data display	Figure/Table	pubblico	2	0	no	table	nome=classe	vivo	assets-da/core/css/core.css
+Data display	.building-blocks/table/row	building-block	28	12	no	list-arrow	contenimento	morto+solo-demo+vivo	includes-da/footer/footer-for-business.html;includes-da/navigation/right-side-offcanvas.html;includes-da/object/cards-bg-00.html
+Data display	.building-blocks/table/row-bordered	building-block	24	4	no	table-bordered	citazione	vivo	assets-da/core/css/core.css
+Data display	.building-blocks/table/responsive-viewport	building-block	4	0	no	table-responsive	citazione	vivo	assets-da/core/css/core.css
+Data display	.atom/table/caption	atom	1	4	no	caption	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-table.html;assets-da/core/css/core.css
+Data display	.atom/table/figcaption	atom	5	2	no	figcaption	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-table.html;assets-da/core/css/core.css
+Data display	Social bar/Default	pubblico	1	0	no	social-bar	citazione	vivo	includes-da/footer/footer-content-info-milano-cortina.html;includes-da/footer/footer-content-info.html;includes-da/footer/footer-content-main.html
+Feedback	progress-bar	pubblico	5	1	no	progress-bar	nome=classe	solo-demo+vivo	includes-da/object/funnel-stepper.html;includes-da/object/pills-light-genericform-bar.html;assets-da/core/css/core.css
+Feedback	progress-bar-circle	pubblico	4	3	no	circle-progress	citazione	vivo	includes-da/header/header-content-fedbar-logged.html;includes-da/header/navbar-content-default-logged.html;assets-da/core/css/core.css
+Feedback	progress-bar/divider	pubblico	1	1	no	progress-bar-extra	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-bar.html;assets-da/core/css/core.css
+Feedback	.atom/tag	atom	7	26	no	tag-info	contenimento	morto+solo-demo+vivo	includes-da/object/cards-default-appuntamento-up.html;includes-da/object/cards-default-cp.html;includes-da/object/cards-default-up.html
+Feedback	box-message/default/large	pubblico	4	0	no	box-messages	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-message.html;assets-da/core/css/core.css
+Feedback	box-message/default/medium	pubblico	12	8	no	box-danger	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-message.html;assets-da/core/css/core.css
+Feedback	.atom/message/state	atom	4	0	no	object-state	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Feedback	box-message/default/small	pubblico	64	4	no	box-messages-small	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-message.html;assets-da/core/css/core.css
+Input	select	pubblico	12	0	no	form-control	citazione	morto+solo-demo+vivo	includes-da/object/forms-example-00.html;includes-da/object/forms-vol-example-00.html;includes-da/object/forms-vol-example-01.html
+Input	slider	pubblico	4	0	no	form-range	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	.atom/slider-items/label-container	atom	1	2	no	form-range	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	.atom/slider-item/track	atom	3	8	no	form-range-track	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	text-field/text-field	pubblico	16	0	no	form-control	citazione	morto+solo-demo+vivo	includes-da/object/forms-example-00.html;includes-da/object/forms-vol-example-00.html;includes-da/object/forms-vol-example-01.html
+Input	text-field/OTP	pubblico	6	0	no	form-otp	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform.html;assets-da/core/css/core.css
+Input	text-field/search	pubblico	2	16	no	form-searchbar	citazione	vivo	assets-da/core/css/core.css
+Input	text-area/text-area	pubblico	15	0	no	form-control	citazione	morto+solo-demo+vivo	includes-da/object/forms-example-00.html;includes-da/object/forms-vol-example-00.html;includes-da/object/forms-vol-example-01.html
+Input	.atom/input/state	atom	3	32	no	object-state	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	.atom/input/OTP	atom	10	48	no	form-otp	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform.html;assets-da/core/css/core.css
+Input	toggle/group	pubblico	2	0	no	panel-group	contenimento	morto+solo-demo+vivo	includes-da/header/navbar-content-carrello.html;includes-da/footer/footer-content-info-milano-cortina.html;includes-da/footer/footer-content-info.html
+Input	toggle/single/switch	pubblico	8	0	no	switch	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	toggle/single/checkbox-radio	pubblico	12	66	no	form-check	citazione	morto+solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/object/pills-light-genericform-tile.html;includes-da/object/pills-light-genericform.html
+Input	toggle/element/switch	pubblico	4	8	no	switch	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Input	toggle/element/checkbox-radio	pubblico	12	13	no	form-check	citazione	morto+solo-demo+vivo	includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/object/pills-light-genericform-tile.html;includes-da/object/pills-light-genericform.html
+Input	square-controls/sm	pubblico	2	0	no	sr-sm-only	contenimento	vivo	includes-da/header/header-content-fedbar-logged.html;includes-da/header/header-content-fedbar.html;includes-da/header/navbar-content-app-flusso.html
+Input	square-controls/lg	pubblico	2	0	no	square-control	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-square-controls.html;assets-da/core/css/core.css
+Input	square-controls/ratio-2-1	pubblico	2	0	no	square-control	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-square-controls.html;assets-da/core/css/core.css
+Navigation	breadcrumbs	pubblico	1	30	no	breadcrumb	contenimento	vivo	assets-da/core/css/core.css
+Navigation	.atom/breadcrumbs-item	atom	3	3	no	breadcrumb	contenimento	vivo	assets-da/core/css/core.css
+Navigation	list/content	pubblico	1	0	no	menu-navigazione	citazione	vivo	includes-da/navigation/left-side-offcanvas-sites.html;assets-da/core/css/core.css
+Navigation	.atom/list/content-item	atom	3	3	no	menu-navigazione	citazione	vivo	includes-da/navigation/left-side-offcanvas-sites.html;assets-da/core/css/core.css
+Navigation	pagination	pubblico	1	0	no	pagination	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Navigation	.atom/pagination/control	atom	4	2	no	pagination-disabled	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Navigation	.atom/pagination/item	atom	4	7	no	pagination-wrap	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-otherelements.html;assets-da/core/css/core.css
+Navigation	tab/tab	pubblico	3	12	no	default-nav-tabs	citazione	vivo	assets-da/core/css/core.css
+Navigation	.atom/tab/line	atom	1	3	no	default-nav-tabs-container	citazione	vivo	assets-da/core/css/core.css
+Navigation	.atom/tab/vertical-item	atom	3	4	no	vertical-nav-tabs	citazione	vivo	includes-da/object/pills-light-infotabs.html;assets-da/core/css/core.css
+Navigation	tab/vertical	pubblico	1	0	no	vertical-nav-tabs	citazione	vivo	includes-da/object/pills-light-infotabs.html;assets-da/core/css/core.css
+Navigation	.atom/user	atom	2	2	no	navbar-wrap	citazione	morto+vivo	includes-da/header/navbar-content-app-flusso.html;includes-da/header/navbar-content-app.html;includes-da/header/navbar-content-default-logged.html
+Navigation	header/cart-bar	pubblico	2	8	no	content-cart	citazione	vivo	assets-da/core/css/core.css
+Navigation	header	pubblico	5	100	no	navbar-header	contenimento	morto+vivo	includes-da/header/navbar-content-app-flusso.html;includes-da/header/navbar-content-app.html;includes-da/header/navbar-content-default-logged.html
+Navigation	Offcanvas/Default	pubblico	2	0	no	side-offcanvas	citazione	vivo	includes-da/navigation/left-side-offcanvas-sites.html;includes-da/navigation/right-side-offcanvas-bacheca.html;includes-da/navigation/right-side-offcanvas-profilo.html
+Navigation	.building-blocks/drilldown/item	building-block	6	4	no	drilldown-menu-content	citazione	vivo	includes-da/navigation/drilldown-menu.html;assets-da/core/css/core.css
+Navigation	.building-blocks/drilldown/separator	building-block	1	0	no	drilldown-section-separator	citazione	vivo	includes-da/navigation/drilldown-menu.html;assets-da/core/css/core.css
+Overlays	popover	pubblico	4	0	no	popover	nome=classe	vivo	assets-da/core/css/core.css
+Overlays	popover-link	pubblico	1	0	no	popover	contenimento	vivo	assets-da/core/css/core.css
+Overlays	Modal	pubblico	4	0	no	modal	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-modal.html;assets-da/core/css/core.css
+Overlays	.atom/modal-header	atom	2	4	no	modal-header	citazione	solo-demo+vivo	includes-da/object/pills-light-genericform-modal.html;assets-da/core/css/core.css
+Section	carousel-servizi	pubblico	3	1	no	carousel	contenimento	vivo	includes-da/object/content-hero-double-01.html;assets-da/core/css/core.css
+Section	.atoms/carousel-b	pubblico	2	0	no	carousel	contenimento	vivo	includes-da/object/content-hero-double-01.html;assets-da/core/css/core.css
+Section	.atoms/carousel-b-item	pubblico	8	9	no	carousel	contenimento	vivo	includes-da/object/content-hero-double-01.html;assets-da/core/css/core.css
+Section	.atoms/carousel-arrows	pubblico	3	8	no	slick-prev	citazione	vivo	assets-da/core/css/core.css
+Section	abstract/login	pubblico	4	4	no	login-content	contenimento	morto+vivo	includes-da/object/pills-light-login.html;assets-da/core/css/core.css
+Section	abstract/search	pubblico	4	16	no	form-searchbar	contenimento	vivo	assets-da/core/css/core.css
+Section	abstract/vol	pubblico	8	4	no	content-cart	citazione	vivo	assets-da/core/css/core.css
+Section	.building-blocks/advantage-detail-spec/boxed	building-block	5	24	no	advantage-detail-spec	citazione	vivo	includes-da/object/cards-detailed-01.html;includes-da/object/cards-detailed-bg-01.html;includes-da/object/cards-detailed-bg-02.html
+Section	hero/scheda-prodotto/boxed	pubblico	4	0	no	form-boxed	contenimento	solo-demo+vivo	includes-da/object/pills-light-genericform.html;assets-da/core/css/core.css
+Section	Footer	pubblico	6	101	no	base-footer	contenimento	vivo	includes-da/footer/footer-content-extra.html;assets-da/core/css/core.css
+Section	.atoms/social-icons	pubblico	6	34	no	icon	contenimento	morto+solo-demo+vivo	includes-da/header/header-content-fedbar-logged.html;includes-da/header/header-content-fedbar.html;includes-da/header/navbar-content-app-flusso.html
+Section	media-wizard	pubblico	8	0	no	media-wizard	nome=classe	solo-demo+vivo	includes-da/object/pills-light-genericform-wizard-01.html;includes-da/object/pills-light-wizard-04.html;includes-da/object/pills-light-wizard-05.html
+Backup	.atom/carousel-scroll	atom	2	7	no	carousel	contenimento	vivo	includes-da/object/content-hero-double-01.html;assets-da/core/css/core.css
+Backup	headers/scheda-prodotto/base/sm	pubblico	1	1	no	sr-sm-only	contenimento	vivo	includes-da/header/header-content-fedbar-logged.html;includes-da/header/header-content-fedbar.html;includes-da/header/navbar-content-app-flusso.html
+Backup	headers/scheda-prodotto/base/xs	pubblico	1	1	no	btn-xs	contenimento	morto+solo-demo+vivo	includes-da/header/header-content-extra.html;includes-da/header/navbar-content-default-logged.html;includes-da/navigation/drilldown-menu.html
