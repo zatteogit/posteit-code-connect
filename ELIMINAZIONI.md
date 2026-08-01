@@ -1517,3 +1517,74 @@ Box = contenuto = render su tutte e quattro. Tavola pulita a due livelli. `hero-
 ha **zero istanze** su Section e Pagine di esempio, quindi lo spostamento non ha
 consumatori da aggiornare: i 16px sotto l'hero spettano ora alla **composizione di
 pagina**, ed è scritto nella descrizione del set.
+
+## Diciannovesimo atto (01/08): `wizard/content-width`, e due voci che il criterio separa
+
+Con la direttiva «sempre fedeltà di resa» le voci rimaste si ordinano da sole, e due
+che stavano vicine in backlog finiscono lontanissime.
+
+### `tech/container/min-width` a xs: declassata, non è un difetto di resa
+
+Il sospetto era che 336 fosse un valore di *contenuto* dentro un token che dichiara il
+box *esterno* — vero, ed è un difetto di **tier e vocabolario**. Ma il censimento dice
+che **non si vede**: dei consumatori a xs, 31 lo usano come `minWidth` su nodi `FILL`
+fra 336 e 767, e **nessuna board scende sotto 336**, quindi il pavimento è **inerte**.
+Restano 5 nodi che lo usano come `width` a 336 — e lì 336 è proprio quello che volevano,
+cioè il contenuto a viewport 360.
+
+Quindi il token è **sovraccarico** (pavimento di un intervallo *e* larghezza di board) e
+mal battezzato, ma oggi rende bene. Con il criterio della fedeltà, **scende di
+priorità**: la correzione è un ricablaggio per ruolo — chi vuole il contenuto va su
+`inner-min-width` (336), chi vuole l'esterno su un pavimento esterno (360) — e va fatta
+per consumatore, non con un cambio di valore globale.
+
+### `wizard/content-width`: il rapporto giusto sulla base sbagliata
+
+Questo invece rendeva sbagliato **fino a 475px**, ed è la voce con l'errore di resa più
+grande che restasse. Le classi del kit sono davvero `col-xs-7 col-sm-8`, ma quella riga
+vive nell'**offcanvas destro, largo 548 fisso** — non nel `.container` di pagina. Il
+token era un alias su `tech/grid/width/content/col-7|col-8`: **rapporto giusto, base
+sbagliata**.
+
+Misura dal DOM: **190,75 @375 · 213,5 @414 · 301,33 costante da 768 a 1334**.
+
+Due conseguenze di modellazione, entrambe scritte nella descrizione:
+
+- **da sm in su è una costante sola** (301,33), non tre valori: il pannello non cambia
+  larghezza col breakpoint, quindi tre numeri per modo dicevano una falsità in più;
+- **a xs non è modellabile per modo.** Ricostruito e verificato esatto su *due* larghezze
+  dentro lo stesso modo: il valore è `(viewport − 48) × 7/12` — `(375−48)×7/12 = 190,75`
+  e `(414−48)×7/12 = 213,5`, entrambi al centesimo. Il pannello a xs è largo quanto la
+  viewport e la riga annidata rende `viewport − 48`.
+
+Corretto a **199,5 · 301,33 · 301,33 · 301,33**, con guardia che aborta se i quattro modi
+non partono esattamente dagli alias diagnosticati. Consumatori: **zero** su Containment,
+Overlays, Section, Navigation e Backup, e **zero alias entranti** — quindi la correzione
+è a resa zero ed è puro dire-il-vero.
+
+### La regola che ne esce, e che corregge un'estensione sbagliata
+
+A xs il valore è fluido, come la base della griglia: bisogna **scegliere e dichiarare**.
+Ma qui **non** si è preso il tetto della banda (767 → `(767−48)×7/12 = 419,4`), che è la
+scelta fatta per `tech/grid/width/*`:
+
+> **419,4 sarebbe più grande del valore a sm (301,33)** — il pannello a sm si *restringe*
+> a 548, quindi il tetto della banda produce un artefatto: la card sarebbe più larga sul
+> telefono che sul tablet.
+
+Preso invece il calcolo alla **viewport di prototipazione 390** (`tech/container/default-width`
+@xs) = **199,5**, dichiarato come scelta.
+
+> **Il tetto della banda è la scelta giusta per la griglia del container, non per una
+> misura dentro un contenitore a larghezza fissa.** La regola «a xs prendi il numero
+> intrinseco al breakpoint» vale finché l'elemento *segue* il breakpoint; quando vive
+> dentro un contenitore che a sm si restringe, estenderla capovolge l'ordine dei valori.
+> Prima di riusare una decisione presa altrove, controlla che la monotonia fra i modi
+> resti quella del kit.
+
+### E una coda del ribasamento della griglia
+
+Il ribasamento dell'atto 15 aveva spostato il valore risolto di questo token a xs da
+**409 a 423**, cioè **più lontano** dal vero (190,75). Non un danno — nessuno lo consuma —
+ma la dimostrazione che **un alias sbagliato amplifica ogni correzione a monte**: finché
+la base è sbagliata, migliorare la base peggiora il derivato.

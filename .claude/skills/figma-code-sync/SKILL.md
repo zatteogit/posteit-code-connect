@@ -1099,6 +1099,23 @@ in it, means that mode has no fixed value to model.** Model it as `FILL` and say
 in the description; the per-mode numbers start at the first breakpoint that
 declares a width.
 
+**A decision taken for one token does not transfer to another just because both are
+fluid at the smallest breakpoint.** Having settled that a fluid `xs` needs a *declared*
+value and having picked the top of the band for the container grid, the obvious move is
+to reuse that rule everywhere. It breaks the moment the element does not follow the
+breakpoint: a card inside a panel that is viewport-wide at `xs` and **548px fixed** from
+`sm` up came out at 419 under the band-ceiling rule and 301 at `sm` — **wider on the
+phone than on the tablet**, an ordering the code never produces. The honest anchor there
+was the prototyping viewport, giving 199. **Before reusing a modelling decision, check
+that the monotonicity across modes still matches the code's**; a rule about the container
+band says nothing about a measure living inside a container that shrinks.
+
+**And a corollary about fixing bases: while an alias is wrong, improving what it points
+at makes the derived value worse.** Rebasing that grid moved this token's resolved `xs`
+value from 409 to 423 — further from the measured 190.75. Harmless only because nothing
+consumed it. When you correct a base, re-resolve everything downstream of it and check
+the *direction* of the change, not just that the base is now right.
+
 **And check what the fraction is a fraction *of*.** A token aliasing `col-8` of the
 page grid looked right because the markup really did say `col-sm-8` — but that row
 lived inside a fixed-width off-canvas panel, not the page container, so the alias
