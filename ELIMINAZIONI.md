@@ -1722,3 +1722,68 @@ invariata (2768×3486), zero sovrapposizioni, niente da rifilare.
 
 Nota tecnica: si sono mossi **anche i quattro `Container` `FIXED`**, perché con
 `min = max` il clamp vince sulla larghezza fissa. Non serviva convertirli a `FILL`.
+
+## Ventiduesimo atto (01/08): il censimento nome-variante ↔ modo, esteso a tutto il file
+
+Il controllo nato dall'atto 21, applicato a otto page. Costa due righe e non lo faceva
+nessuno.
+
+**Regola**: estrai il breakpoint dal nome (`breakpoint=…`) e confrontalo col modo
+effettivo risalendo la catena degli antenati. Per i nomi multi-breakpoint
+(`sm-md-lg`, `lg-md-sm`, `md-lg`) il criterio è **appartenenza**: il modo effettivo
+dev'essere *uno dei* dichiarati.
+
+| page | nodi che dichiarano un breakpoint | disallineati |
+|---|---|---|
+| Section | 129 | 8 → **7** reali |
+| Containment | 84 | **8** |
+| Feedback | 78 | **6** |
+| Overlays | 6 | **1** |
+| Navigation | 4 | **1** |
+| Action · Input · Pagine di esempio | 0 | — |
+
+**301 nodi, 23 difetti reali** — e un falso positivo che vale la pena raccontare.
+
+### Il falso positivo era del censimento, non del file
+
+`carousel-servizi / breakpoint=md-lg` risultava «dichiara md, rende lg». Ma il nome
+copre **entrambi**, ed è pinnata a `lg`: corretta. La prima versione del controllo
+prendeva il primo token del nome, e con `md-lg` sbagliava. **Un censimento che legge un
+nome deve leggerlo tutto**: il criterio giusto è l'appartenenza a un insieme, non
+l'uguaglianza al primo elemento.
+
+Corretta la regola, restano 23. E ne è uscita la convenzione del file per i nomi
+multipli: si pinna **al più grande dichiarato** (`lg-md-sm` → lg, `md-lg` → lg, e così
+`sm-md-lg` → lg), che è ciò che le varianti già corrette facevano.
+
+### Due forme dello stesso difetto
+
+- **Pin assente** (17 nodi): nessun antenato porta un modo, quindi la variante cade sul
+  **default della collection** = `xs`. Board `breakpoint=lg` che rendono xs.
+- **Pin di un antenato che sovrascrive** (6 nodi, tutti su Feedback): le sei varianti
+  `box-message/default/medium … breakpoint=sm` stavano dentro un frame di documentazione
+  chiamato **`Form - Message`** pinnato a `lg`. Nessuna di loro dichiarava niente, quindi
+  ereditavano lg dal contenitore. È il difetto documentato nella skill — un pin su un
+  asse che non è il proprio — ma visto **dal basso**: la vittima non è il nodo pinnato,
+  sono i suoi discendenti.
+
+Pinnate tutte e 23 al proprio breakpoint (uso sanzionato: una variante che *è* quel
+breakpoint), con guardia che aborta se il nome non lo dichiara o se un modo esplicito
+esiste già, e font del sottoalbero caricati prima.
+
+### Esito e limite dichiarato
+
+Verifica in call separata su ogni page: **23 su 23 al modo giusto, residui disallineati
+zero**, zero sovrapposizioni, niente da rifilare.
+
+Geometria delle radici: **21 su 23 invariate**; si sono mosse solo
+`abstract/my-poste breakpoint=lg` (238 → 228) e `abstract/registrazione-prelogin
+breakpoint=md` (240 → 254), che è il riflusso corretto.
+
+> **Limite di questo giro, dichiarato**: ho stivato il baseline delle sole **radici**,
+> non dei sottoalberi. Nell'atto 21 avevo misurato i `Container` interni e infatti si
+> erano mossi di 200px; qui non posso escludere movimenti interni che il cancello della
+> tavola non intercetta. Che 21 radici su 23 non si muovano è coerente con l'ipotesi che
+> molti di questi pin siano **inerti** — nessun token del sottoalbero varia fra i modi —
+> ma **è un'ipotesi, non una misura**. Il baseline giusto era la firma del sottoalbero,
+> e va preso prima, non dopo.
