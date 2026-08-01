@@ -1660,3 +1660,65 @@ dà solo da 1200. In più `variant/heading/letter-spacing/extralarge` porta **le
 Consumatori su Section: **2**, contro i **68** di `heading/large`. Va deciso se
 `extralarge` sia un doppione da sciogliere o abbia un ruolo che nel kit non ho trovato:
 in backlog, col censimento dei consumatori su tutte le page.
+
+## Ventunesimo atto (01/08): i 719 del Footer non erano digitati a mano
+
+La voce diceva: *«20 nodi a 719 nella sezione `Footer`, composizione a mano: **nessun
+legame**, larghezza digitata quando quella era la base»*. **Sbagliata sulla causa**, e la
+causa vera è un difetto di classe diversa — e più grave.
+
+### Il 719 era un valore derivato, non un letterale
+
+I 20 nodi sono tutti figli `FILL` di un frame `Container` largo **743** con padding
+12+12: `743 − 24 = 719`. Nessuno aveva digitato niente. La domanda giusta era da dove
+venisse il **743**, e la risposta è nel `Container`: i suoi clamp erano
+`tech/container/min-width = 336` e `max-width = **767**` — cioè **i valori del modo xs**.
+
+### La causa: una variante che dichiara un breakpoint e ne rende un altro
+
+Confrontato, per ognuna delle 12 varianti dei due set `Footer` e `Footer-MiCo`, il
+breakpoint **dichiarato nel nome** con il modo **effettivo** risalendo la catena:
+
+| | dichiarato | effettivo | |
+|---|---|---|---|
+| `pubblica, breakpoint=md` (×2) | md | **xs** | ⛔ |
+| `pubblica, breakpoint=sm` (×2) | sm | **xs** | ⛔ |
+| `privata…, breakpoint=md` (×2) | md | **xs** | ⛔ |
+| `privata…, breakpoint=sm` · `=xs` | sm · xs | sm · xs | ✔ già pinnate |
+
+**Sei su dodici** non avevano alcun modo esplicito, quindi cadevano sul **default della
+collection, che è `xs`**. Una board che si chiama `breakpoint=md` mostrava i valori di
+xs — container agganciato al tetto 767 invece che a 964.
+
+> **È il gemello, per assenza, del «pin su un asse che non è il proprio».** La skill
+> registrava il pin *sbagliato*; qui il pin **manca**, e il sintomo è identico: una board
+> etichettata con un breakpoint che rende i valori di un altro. Il censimento che lo
+> trova è banale e non lo faceva nessuno: **estrai il breakpoint dal nome della variante
+> e confrontalo col modo effettivo**. Un disallineamento è un difetto per definizione.
+
+E la spia era **dentro lo stesso set**: le varianti `privata` sm e xs erano pinnate,
+quelle `pubblica` no. **Un'incoerenza interna a un set vale più di qualunque valore
+assoluto** — non serve sapere quale sia il numero giusto per vedere che due sorelle non
+si comportano allo stesso modo.
+
+### La correzione
+
+Pinnate le 6 varianti al proprio breakpoint — che è l'uso **sanzionato**
+(`setExplicitVariableModeForCollection` su una variante che *è* quel breakpoint), non il
+pin abusivo, e per giunta la convenzione che le sorelle già seguivano. Guardia: aborta se
+il nome non dichiara il breakpoint atteso o se un modo esplicito c'è già. Font del
+sottoalbero caricati prima, come vuole la regola.
+
+Esito, riletto in call separata:
+
+| variante | modo | container | contenuto |
+|---|---|---|---|
+| `pubblica md` ×2 | **md** | 743 → **964** | **940** |
+| `pubblica sm` ×2 | **sm** | 743 → **744** | **720** |
+| `privata md` ×2 | **md** | 735 → **964** | **940** |
+
+Cioè esattamente il `.container` del kit. **Residuo 719 nella sezione: zero.** Sezione
+invariata (2768×3486), zero sovrapposizioni, niente da rifilare.
+
+Nota tecnica: si sono mossi **anche i quattro `Container` `FIXED`**, perché con
+`min = max` il clamp vince sulla larghezza fissa. Non serviva convertirli a `FILL`.

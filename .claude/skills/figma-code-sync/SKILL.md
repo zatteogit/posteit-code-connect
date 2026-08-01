@@ -592,6 +592,26 @@ breakpoints at once.
   findings; `breakpoint=xs` pinned to `xs` is not. Counting produced a scary
   number and four real defects.
 
+  ⚠ **And census the mirror defect, which is the pin that is *missing*.** A variant
+  whose name declares `breakpoint=md` but carries no explicit mode resolves at the
+  **collection default** — often the smallest breakpoint — so a board labelled `md`
+  quietly renders `xs` values. The symptom is identical to a wrong pin and the cause is
+  the opposite, so a census that only inspects existing pins finds none of it. The check
+  is two lines: **parse the breakpoint out of the variant name and compare it with the
+  effective mode** (walking ancestors), and treat any disagreement as a defect by
+  definition — no knowledge of the correct value required. On one file this was 6 of 12
+  variants in two sets, and it had been mis-filed for weeks as "a hand-built composition
+  with widths typed in": the widths were *derived*, correctly, from clamps resolved at
+  the wrong mode.
+
+  **The tell was inside the set, not outside it.** Half the variants were pinned and
+  half were not — and an inconsistency between siblings is a stronger signal than any
+  absolute value, because spotting it needs no reference at all. Diff a set against
+  *itself* before diffing it against the code.
+
+  *(Related: with `min == max` the clamp beats an explicit width, so pinning the mode
+  moved even the `FIXED` frames — no conversion to `FILL` was needed.)*
+
   ⚠ **Then ask whether the pin does anything at all — most suspects are inert,
   and that turns a risky change into a provable one.** A pin only governs
   variables that *vary across the modes of the collection it pins*. So before
