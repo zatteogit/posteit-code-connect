@@ -3,7 +3,7 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 01/08 — leggi questo, poi `CLAUDE.md`
+> ## ⚠ Stato al 01/08, sera — leggi questo, poi `CLAUDE.md`
 >
 > **Prima di qualunque analisi: `git pull`.** Il lavoro gira anche in sessioni
 > cloud che committano su GitHub; il 01/08 il locale era **69 commit indietro** e
@@ -11,6 +11,65 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > Poi rileggi la skill **dal repo** e sincronizzala verso la copia utente (il
 > repo è la sorgente): era a 890 righe contro le 750 della copia che si carica
 > da sola.
+>
+> ### La lezione della sessione della sera: **ri-censisci prima di agire**
+>
+> Aperto il Ciclo Containment partendo dal «prossimo passo» dichiarato nel piano.
+> **Tre delle prime voci toccate erano già morte** — la collection `Utility` non
+> esiste più, `component/list-item/size` è stato rinominato, il refuso
+> `resposive` era già corretto. Il backlog invecchia più in fretta di quanto si
+> aggiorni: **una voce di backlog è un'ipotesi con una data**, e va rimisurata
+> prima di lavorarci.
+>
+> ### Chiuso la sera del 01/08 (atti 11-13 di `ELIMINAZIONI.md`)
+>
+> - **La famiglia card, misurata contro il kit** — 14 pagine di produzione ×
+>   8 larghezze (due per breakpoint), padding verificato anche con marcatori
+>   geometrici indipendenti da `getComputedStyle`. Il risultato che cambia la
+>   modellazione: **il padding della card non è responsive, è per variante**
+>   (16/24 vale per 10 combinazioni su 32 vive); **`gap` non esiste** nella
+>   famiglia; il raggio cambia per variante (8, **12** su `-service`) e mai col
+>   breakpoint. `component/card/default/border-color` era **sbagliato**
+>   (`#F0F0F3` contro `#F3F3F3`) e duplicava in letterale un impianto vivo:
+>   rimosso, i 3 legami ricablati **per ruolo** su `color/display/border/default`.
+> - **Sette token «recuperati il 31/07 coi valori originali»: sette sbagliati.**
+>   Misurati su **54 pagine × 8 larghezze**. La firma dell'errore vale più dei
+>   numeri: `inner-min-width` dà `336−24` e `inner-max-width` dà `743−24`, il
+>   gutter pair sottratto **due volte** in entrambi. `button/default/height-md`
+>   = 50 non esiste (**6.812 bottoni** misurati, zero fra 48,5 e 51,5) ma è vivo
+>   su 12 nodi.
+> - **Il difetto dell'`advantage` era strutturale, non di valore.** Gli 8px di
+>   `advantage-margin` nel kit sono un **margine**, fuori dal box col filetto;
+>   in Figma erano padding del `row`, che il `border` lo **contiene** → a md/lg
+>   il filetto correva **16px più alto** del kit. Legame spostato sulla radice
+>   della variante (9 varianti), verificato con sonda a modo esplicito: scarto
+>   **16** a md/lg, **0** a xs/sm. E creato `advantage-has-border-left`, perché
+>   il solo fix di valore (24 → 0) avrebbe lasciato un frame largo 0 **che
+>   disegna comunque 1px**.
+> - **Pin del modo: copertura completa** (mancavano 6 page). I difetti noti erano
+>   **inerti** — nessun token dei loro sottoalberi varia fra i modi — e sono stati
+>   tolti **a resa invariata**, con firma geometrica stivata e riletta in call
+>   separata: 0 differenze su 7 nodi e 18 istanze su 18.
+> - **La «collection non locale» era `Theme` cancellata, e i pin erano 17.**
+>   Non uno: tutta la famiglia `button/*`, `link/default`, `hero-homepage`.
+>   Ne esiste **una viva omonima**, che quei componenti consumano davvero.
+>   16 pin rimossi, 1 lasciato di proposito.
+>
+> ### Tre trappole da non ripetere
+>
+> 1. **Le variabili cancellate dentro una collection cancellata risolvono
+>    ancora.** Stavo per usare l'argomento a priori «collection morta ⇒ non
+>    risolve niente»: una **guardia che risolve i valori prima di scrivere** e
+>    aborta se ne trova l'ha smentito, e ha trovato dentro quella collection
+>    `banner/campaign/shadow` e `component/action/button/icon/enabled`, cioè le
+>    due voci di backlog aperte. **Hanno lo stesso indirizzo: vanno chiuse
+>    insieme.**
+> 2. **`skipInvisibleInstanceChildren` salta i figli invisibili delle *istanze*,
+>    non dei *componenti*.** Lo stesso indice dà due nodi diversi sul main e
+>    sull'istanza: mi ha fatto leggere un `content` credendo fosse un `border`.
+> 3. **La griglia del kit a xs è fluida.** Qualunque token che congeli `col-*`
+>    o una larghezza di container in un numero a xs è sbagliato **per
+>    costruzione**, non solo quando lo si usa male.
 >
 > ### Quattro direttive nuove, tutte in `CLAUDE.md` fra le regole non negoziabili
 >
@@ -42,16 +101,40 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   Color mentiva su **21 etichette**, di cui 17 da rinomine vecchie.
 > - **141 legami morti ricablati** sull'impianto vivo.
 >
-> ### Aperture che contano
+> ### Aperture che contano — da qui riparte chi prende in mano
 >
-> - **32 legami morti arrivano dalla libreria icone pubblicata** e **non sono
->   riparabili da questo file**: vanno corretti là e ripubblicati. È il motivo per
->   cui le passate precedenti dichiaravano «deleted-bound a zero» e ne
->   ricomparivano.
-> - `banner/campaign/shadow` (10 legami) parcheggiato: la catena dice `raised`,
->   blur e spread dicono piatto.
-> - **Le voci `alta` del backlog sono finite.** Ma il backlog invecchia in fretta:
->   in due giri ne sono cadute **sette** già morte. Ri-censisci prima di agire.
+> Tre voci sono tornate **`alta`**, tutte con la misura già in mano e il lavoro
+> Figma ancora da fare:
+>
+> 1. **`tech/container/inner-{min,max}-width`: da rimodellare a xs, non da
+>    ritoccare nel numero.** Da sm in su reggono (720·940·1140, `min` = `max`).
+>    A xs vanno **tolti dai valori per modo**, perché lì il container è un FILL.
+>    **32 legami vivi su Section** (i banner `position=left/right` × breakpoint)
+>    + 14 su Backup: raggio d'azione vero, va fatto con firma geometrica e
+>    cancello di ordine. **Non l'ho fatto di proposito**: non è un lavoro da
+>    coda di sessione.
+> 2. **`button/default/height-md` = 50 non esiste nel kit ma è vivo su 12 nodi**
+>    (`CTA` di `abstract/login`, + 8 su Backup). Non basta ritirare il token: va
+>    deciso a quale altezza vera vanno quei bottoni. Ciclo Action.
+> 3. **`banner/campaign/shadow` e `component/action/button/icon/enabled` hanno
+>    lo stesso indirizzo** — vivono entrambi nella `Theme` **cancellata**, e il
+>    pin su `banner md (ghost ri-ancorato)` è ciò che ne sceglie il modo. Le due
+>    voci erano in backlog separate: **vanno chiuse insieme.** La seconda resta
+>    non riparabile da questo file (arriva dalla libreria icone pubblicata: va
+>    corretta là e ripubblicata).
+>
+> Poi, a media: i 2 token recuperati **orfani puri**
+> (`component/message/panel-padding`, `component/header/slim/show-label-notify`)
+> — il ritiro richiede il censimento sulle **17 page**, non fatto; i 3 token card
+> **senza ancora o con l'alias sbagliato** (`detailed/padding-h`,
+> `default/stretch-{min,max}-width`, `wizard/content-width`), tutti con la
+> descrizione già riscritta su cosa è stato cercato e non trovato; e il **padding
+> per variante** della famiglia card, che è la conseguenza di modellazione della
+> misura e non è ancora stata tirata.
+>
+> **Il backlog invecchia più in fretta di quanto si aggiorni**: in tre giri ne
+> sono cadute **dieci** già morte. Ri-censisci prima di agire — è la prima cosa
+> che questa sessione ha imparato di nuovo, e la più cara.
 >
 > ---
 >
