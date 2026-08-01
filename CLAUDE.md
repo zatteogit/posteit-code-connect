@@ -190,10 +190,32 @@ Misurato: il padding della card **non è responsive, è per variante** (16/24 va
 per 10 combinazioni su 32); **`gap` non esiste** nella famiglia; il raggio cambia
 per variante (8, **12** su `-service`), mai col breakpoint.
 
-**Classe di difetto nuova, da tenere d'occhio**: i token **«recuperati il 31/07
-coi valori originali»** non sono mai stati confrontati col kit. Sono 6 ancora da
-controllare; il settimo, controllato, era **sbagliato e senza ancora**. Recuperare
-un cancellato ne ripristina i valori, non la loro verità.
+**Classe di difetto chiusa in giornata — e il conto è impietoso**: i token
+**«recuperati il 31/07 coi valori originali»** erano **sette, e sette erano
+sbagliati**. Recuperare un cancellato ne ripristina i valori, non la loro verità.
+La firma dell'errore vale più dei numeri: `inner-min-width` a xs dà 336−24 e
+`inner-max-width` dà 743−24 — il gutter pair sottratto **due volte** in entrambi,
+cioè un errore sistematico. E prima del numero, uno di forma: **a xs il container
+del kit è fluido**, quindi non è un valore per modo ma un FILL. Regola che ne
+discende e che vale oltre il container: **la griglia del kit a xs è fluida**, e
+qualunque token che congeli `col-*` in un numero a xs è sbagliato per costruzione.
+
+**Pin del modo: censimento completo, e due classi nuove.** Copertura estesa a
+tutte le page. I difetti noti erano **inerti** (nessun token del sottoalbero
+varia fra i modi) e sono stati tolti a resa invariata. Le classi nuove: pin a un
+**modo che non esiste** (3 su Backup) e pin a una **collection non locale** —
+che è `Theme` **cancellata ma ancora risolvibile per id**, con una `Theme` viva
+omonima accanto. Erano **17 componenti**, non uno, e sono la famiglia bottoni.
+Dentro quella collection morta vivono `banner/campaign/shadow` e
+`component/action/button/icon/enabled`, cioè le due voci di backlog aperte: hanno
+lo stesso indirizzo e vanno chiuse insieme.
+
+**Due trappole da ricordare.** Una guardia che risolve i valori **prima** di
+scrivere ha impedito un errore: le **variabili cancellate dentro una collection
+cancellata risolvono ancora**, quindi «collection morta ⇒ non risolve niente» è
+falso. E `skipInvisibleInstanceChildren` salta i figli invisibili **delle
+istanze, non dei componenti**: sul main leggi il figlio nascosto, sull'istanza no,
+e lo stesso indice ti dà due nodi diversi.
 
 **Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
 esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).

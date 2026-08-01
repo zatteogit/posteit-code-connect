@@ -860,3 +860,154 @@ hanno **conservato** il loro pin legittimo su `Responsive` (lg·md·sm·xs
 coerenti col nome): tolto solo quello morto. Riscansione finale: residuo
 **zero** su Action e Navigation, e su Section il solo `banner md`, che è quello
 che doveva restare.
+
+## Tredicesimo atto (01/08): sette token recuperati, sette sbagliati
+
+Seconda passata di misura kit-side, due agenti in parallelo (porte 8078 e 8079,
+prefissi distinti, kit pulito a fine corsa). Copertura: **5 pagine di produzione
+× 8 larghezze** per i 10 token card residui, **54 pagine di produzione × 8
+larghezze** (più rilievi a 320·360·767·991·1199) per i 5 token recuperati.
+Report in `scratchpad/kit-card-misure-2.md` e `kit-recuperati-misure.md`.
+
+### Il conto della passata di recupero del 31/07
+
+Il 31/07 le variabili **cancellate ma ancora legate** furono ricreate «coi
+valori originali», senza confrontarli col kit. Controllate tutte:
+
+| token | esito |
+|---|---|
+| `component/card/default/border-color` | **sbagliato** (atto 11) — rimosso |
+| `component/card/default/stretch-min-width` | **senza ancora** (atto 11) |
+| `tech/container/inner-min-width` | **sbagliato a xs**, regge da sm |
+| `tech/container/inner-max-width` | **sbagliato a xs**, regge da sm |
+| `component/message/panel-padding` | **sbagliato** (non è responsive) |
+| `component/header/slim/show-label-notify` | **senza ancora** |
+| `button/default/height-md` | **senza ancora** |
+
+**Sette su sette.** Nessuno reggeva intero. Recuperare un token cancellato ne
+ripristina i valori, non la loro verità.
+
+### La firma dell'errore, che vale più dei singoli numeri
+
+`inner-min-width` a xs vale 312 e `inner-max-width` vale 719. I valori giusti
+sono **336** (a viewport 360) e **743** (= 767−24). Cioè: **312 = 336−24** e
+**719 = 743−24**. In entrambi i casi il gutter pair è stato **sottratto due
+volte**. Non due errori indipendenti: un errore sistematico, e riconoscerlo
+vale più di correggere due numeri.
+
+E prima ancora del numero, un errore di forma: **a xs il container del kit è
+fluido** — nessuna `width` dichiarata, il contenuto vale `viewport − 24`. Non è
+un valore per modo, è un FILL. Da sm in su i tre valori 720 · 940 · 1140 sono
+**confermati**, con `min` = `max` perché il container ha larghezza fissa dentro
+tutto l'intervallo (verificato a 768·900·991, 992·1100·1199, 1200·1334).
+
+Curiosità che chiude il cerchio: **312 e 719 nel kit esistono davvero**, ma sono
+lo stesso elemento a due viewport diverse — la `.row` annidata nel pannello
+offcanvas (`margin: 0 24px`), che rende `viewport − 48`. Ancora reale,
+componente sbagliato.
+
+### `button/default/height-md` = 50: 6.812 bottoni, zero a 50
+
+Misurati **6.812 bottoni** su 54 pagine × 8 larghezze. Le altezze rese sono
+24·26·30·34·35·36·48·52 e **nessuna cade fra 48,5 e 51,5**. Il sospetto sulla
+provenienza — `.navbar-brand{height:50px}` di Bootstrap, l'unico elemento del
+kit che rende davvero 50, oppure il default Bootstrap letto senza l'override —
+resta un sospetto e non una misura.
+
+Ma **è vivo**: **12 legami diretti su Section** (i nodi `CTA` di
+`abstract/login`) più 8 su Backup. Quindi non è un token inerte: dodici bottoni
+vivi sono alti 50 dove il kit non ha nessun bottone a 50.
+
+### Due token recuperati sono orfani puri
+
+`component/message/panel-padding` e `component/header/slim/show-label-notify`:
+**zero legami su nodi, zero alias entranti, zero style**, su Feedback, Section,
+Navigation e Backup. Il primo è pure sbagliato nel valore (il kit dà **24 a
+tutti e quattro** i breakpoint, non 16 a xs). Corretto comunque il valore, così
+il token non mente mentre aspetta una decisione; il ritiro richiede il
+censimento sulle 17 page, non fatto.
+
+Su `show-label-notify` la misura dice qualcosa di più utile del sì/no: **nella
+testata di flusso non esistono né la campanella né la label**, e dove la
+campanella esiste (privata e fedbar privata) la label «Bacheca» è `sr-only`,
+cioè invisibile a **tutti e quattro** i breakpoint. Il token è vero, ma appeso
+al componente sbagliato. *Nota di vocabolario:* «slim» nel kit **non compare
+mai** — è vocabolario Figma, la classe è `navbar-flow`.
+
+---
+
+## I 10 token card residui: 3 reggono, 4 sbagliati, 2 senza ancora, 1 con riserva
+
+Misurati su `gamma.shtml`, `assistenza-chiamaci.shtml`, `home`, `brand`,
+`myposte`, **nessuna demo**. L'offcanvas destro è stato aperto togliendo
+`side-offcanvas-close` — è esattamente ciò che fa `utilita.js:586` — e le 3 card
+wizard si misurano.
+
+| token | verdetto |
+|---|---|
+| `detailed/advantage-padding-top` (16·16·4·4) | **REGGE** |
+| `detailed/advantage-padding-bottom` (0·0·4·4) | **REGGE** |
+| `call/number/has-border-left` | **REGGE** |
+| `detailed/advantage-margin` (0·0·8·8) | valore giusto, **forma sbagliata** |
+| `detailed/advantage-border-distance` | **sbagliato a xs**: 24 → **0** |
+| `call/number/padding-x` | **nome sbagliato**: nel kit è solo `padding-left` |
+| `call/number/font-size` | **sbagliato a lg**: 24 → **20** |
+| `wizard/content-width` | **alias sbagliato** |
+| `detailed/padding-h` | **senza ancora** |
+| `default/stretch-max-width` | **senza ancora** |
+
+### Il difetto strutturale, che un fix di valore non avrebbe visto
+
+`advantage-margin` ha il **valore** giusto ma nel kit quegli 8px sono un
+**margine** di `.advantage-detail-spec`, cioè **fuori** dal box che porta il
+filetto. In Figma erano `paddingTop`/`paddingBottom` del frame `row`, che
+**contiene** il `border`: a md e lg il filetto correva **16px più alto** del kit.
+
+Spostato il legame dal `row` alla **radice della variante**, su tutte e 9 le
+varianti. Verificato con una sonda a modo esplicito costruita e misurata in
+call separate, poi smontata:
+
+| modo | colonna | box col bordo | scarto |
+|---|---|---|---|
+| xs | 114 | 114 | 0 |
+| sm | 114 | 114 | 0 |
+| md | **122** | **106** | **16** |
+| lg | **122** | **106** | **16** |
+
+Esattamente il contratto del kit: a md/lg il box col bordo è 16px più corto
+della colonna, a xs/sm coincidono.
+
+### E il filetto che a xs non doveva esserci
+
+A xs il kit non ha **né** padding sinistro **né** bordo: `.ps-sm-4` e
+`.border-sm-left` partono da 768. Correggere il solo numero (24 → 0) avrebbe
+lasciato un frame largo 0 **che disegna comunque il suo filetto da 1px**.
+
+Creato `component/card/detailed/advantage-has-border-left` (BOOLEAN,
+false·true·true·true) legato a `visible` del frame `border`, sulla **stessa
+forma e la stessa regola del kit** di `component/card/call/number/has-border-left`
+(`.border-sm-left`, `core.css:2773`). Verificato: a xs il filetto sparisce e il
+contenuto va a tutta larghezza.
+
+*Trappola incontrata:* nella sonda il `border` a xs sembrava visibile e largo
+300. Non lo era: con `skipInvisibleInstanceChildren` attivo i figli invisibili
+**di un'istanza** vengono saltati, quindi `row.children[0]` era il `content`.
+Sul main la stessa lettura dà `visible: false`, perché quel flag salta i figli
+delle istanze, non quelli dei componenti.
+
+### `wizard/content-width`: il rapporto regge, il contenitore no
+
+Le classi sono davvero `col-xs-7 col-sm-8`, ma quella riga vive
+nell'**offcanvas largo 548 fisso**, non nel container 1164. Misurato: **190,75
+@375 · 213,5 @414 · 301,33 da 768 a 1334**. Scarti contro la griglia vera:
+−28 a xs, **−194,67 a sm, −341,33 a md, −474,67 a lg**.
+
+Due conseguenze per la modellazione: da sm in su è **una costante sola**
+(301,33, identica a sm/md/lg), e a xs **non è un valore fisso** (190,75 contro
+213,5 alle due larghezze dello **stesso** modo) — quindi a xs non è modellabile
+per modo. Regola generale che ne discende: **la griglia del kit a xs è fluida**,
+quindi qualunque token che congeli `col-*` in un numero a xs è sbagliato per
+costruzione, non solo per il wizard.
+
+Scoperta laterale: **`panel-cards-wizard` non ha nessuna regola CSS in tutto il
+kit** — è una classe-segnaposto, l'aspetto viene tutto da `panel-cards-basic`.
