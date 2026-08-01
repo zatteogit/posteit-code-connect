@@ -88,6 +88,62 @@ the process had declared closed (31/07):
   that are really out of bounds). Open **every variant** of every set — the one
   never opened is where the garbage lives.
 
+## 0c. Censusing both sides: anchor strength, and the rules that under-report in silence
+
+A full kit ⇄ library census — inventory each side, join them, derive *add / remove
+/ fix* — is worth running once per system. It produced one finding that changed the
+whole plan (**the kit was covered; what was missing was documentation**) and four
+method lessons that generalise.
+
+**The description carrying the anchor is the prerequisite of the census, not
+hygiene.** A component whose `description` names its class and `core.css:line` joins
+mechanically; one that names nothing cannot be joined by any script and lands in
+"no match found" — indistinguishable from a component that really has no anchor.
+On one file 113 families out of 201 cited no kit class and 68 had no description at
+all, and more than half the "unmatched" rows had simply nothing to read.
+**The join is the metric**: rerun it after each batch of descriptions and count the
+rows that moved. Writing an anchor is not documentation work — it is what makes the
+system measurable.
+
+**Fourth axis: the strength of the anchor.** "The class exists in the CSS" is not
+the question. The question is *which markup renders it, and does any page include
+that markup*. Kits accumulate **dead includes** (present, included by nothing) and
+**demo-only includes** (rendered solely by the showcase). Classify every anchor as
+production / demo-only / dead before you call anything unanchored — on one file a
+whole family had been built from includes **no page includes**. The payoff is that
+the removal list stops being a guess: derived from anchor strength, *no family out
+of 199* turned out to be anchored exclusively to dead material, and the only real
+question left was what to do with the demo-only ones.
+
+> **A census rule that filters candidates by an assumption about their *shape*
+> under-reports in silence.** It happened twice in one session, in opposite
+> directions. (1) A breakpoint field was read by taking the **first token** of the
+> name, so `md-lg` was filed as `md` — fixed by a membership test, not a prefix
+> test. (2) A class extractor required **at least one hyphen**, so `.breadcrumb`,
+> `.progress`, `.lever`, `.toggles`, `.switch`, `.media`, `.table` and `.kind`
+> vanished, and six families were reported as "citing no kit class" when all six
+> were correct. Both failures reported a clean, plausible, smaller number — no
+> error, no warning. The reliable signal was structural (the leading `.` or the
+> `class="…"` attribute), never the word's shape.
+>
+> The countermeasure is cheap: before trusting a census count, **run the extractor
+> against a handful of rows whose answer you already know**. Any rule that drops
+> candidates should also report *what it dropped*.
+
+**A regex over a free-text note must be cross-checked against the structured data
+in the same row.** A classifier looked for "no markup uses it" in an agent's note
+and flagged `.atom/tag` as a dead class. The note was about two *tones*
+(`tag-recommended`, `tag-evidence`) having no markup — while the same row cited
+three production pages. Prose is evidence about one thing said loosely; the
+structured columns say what the row actually found. Where they disagree, the
+columns win, and the rule needs the conjunction: dead **only if** there is also no
+production markup.
+
+**State the limits of the census inside the census.** Ghost mains (`parent: null`)
+are **not reachable per page** — `findAllWithCriteria` does not see them — so a
+`ghost=no` column is not proof of anything, and saying so in the method section is
+what stops the next reader from treating it as one.
+
 ## 1. Never edit blind: measure → change → re-measure
 
 The one practice that makes the rest work. Every change gets a number before and

@@ -3,7 +3,147 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 01/08, sera — leggi questo, poi `CLAUDE.md`
+> ## ⚠ Stato al 01/08, notte — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
+>
+> **Prima di qualunque analisi: `git pull`** (il lavoro gira anche in sessioni cloud),
+> poi carica la skill `figma-code-sync` **dal repo** e `figma-use`.
+>
+> ### La direttiva che governa tutto, e che è cambiata
+>
+> **«Vai sempre in fedeltà di resa vs kit.»** Non è una preferenza fra due criteri: la
+> fedeltà **vince sempre** su praticità, costo di migrazione, raggio d'azione, numero di
+> consumatori da verificare. Il raggio d'azione non è una ragione per non correggere — è
+> una ragione per correggere **con la firma geometrica e il cancello d'ordine**. La
+> praticità decide solo dove la fedeltà non discrimina (a xs il container è fluido:
+> *nessun* numero per modo è fedele, quindi lì si sceglie con altri argomenti e **si
+> dichiara che è una scelta**). Testo completo in `CLAUDE.md`, prima delle non negoziabili.
+>
+> ### La griglia `tech` — leggerla **prima** di chiamarla difettosa
+>
+> Spiegata dall'autore e verificata riga per riga su `bootstrap.css`. Non è un difetto,
+> è un compromesso, ed è quello giusto: le due famiglie
+> `tech/grid/width/{container,content}/col-N` sono **la stessa colonna misurata due
+> volte, con e senza gutter**, ed esistono perché **Figma non sa fare margini negativi**.
+> La costante 24 fra le due è il gutter, ed è voluta.
+>
+> ```
+> riga = box del .container | box col-N = (N/12)×riga (CON gutter) | contenuto = box−24
+> ```
+>
+> **Il limite del compromesso è una base sola**: in Bootstrap qualunque colonna si
+> ridivide in 12 e la riga annidata vale il **box** della madre, quindi il box è la
+> misura *componibile* e il contenuto è *terminale*. Oltre il primo livello il numero
+> **va calcolato, non cercato** (`col-6` dentro `col-10` a md = 401,67, e in tabella non c'è).
+> Ribasata il 01/08 (atto 15): `sm` 743 → **744**, `xs` 743 → **767**; 114 nodi riletti,
+> 12 mossi, **tutti in crescita** — fra due valori difendibili si sceglie quello i cui
+> errori sono recuperabili. I viewport di default (xs = 390) sono **di prototipazione**,
+> non breakpoint.
+>
+> ### Chiuso nella notte del 01/08 — atti 14-22 di `ELIMINAZIONI.md`
+>
+> Nove voci di backlog chiuse. **Sette avevano la causa scritta sbagliata**: i numeri
+> nei documenti erano quasi sempre giusti, la diagnosi quasi mai.
+>
+> - **atto 14** — le due voci «alta» chiuse, e *nessuna delle due era il difetto
+>   descritto*. `tech/container/inner-{min,max}-width` corretti al solo modo xs
+>   (312 → **336**, 719 → **743**), zero differenze di resa: la diagnosi del 31/07
+>   («gutter pair sottratto due volte») aveva **l'aritmetica giusta e il locus
+>   sbagliato**. `button/default/height-md`: i 12 «legami» erano **override d'istanza
+>   che ripetevano il valore del main**, e **due variabili portano lo stesso nome**.
+> - **atto 15** — la griglia ribasata (sopra). E la lezione che è costata la previsione:
+>   **una previsione sui soli legami diretti è un limite inferiore, non una previsione** —
+>   predetti 9 nodi, mossi 12, i tre in più arrivavano da un **alias**. Il raggio d'azione
+>   di un token è la chiusura transitiva degli alias entranti, e va calcolata *dentro*
+>   lo script di previsione.
+> - **atto 16** — ghost `CTA` (57 varianti) **migrato** su `link/default`: 12 istanze
+>   vive, etichette verbatim, 50 → 28. **La famiglia giusta la decide la cascata, non
+>   il nome**: `.btn.btn-link` azzera il padding e il raggio che `.btn-xs.btn-default`
+>   aveva appena messo — ed è proprio quel paio a separare `button/text/*` da `link/default`.
+> - **atto 17** — `link/default` portato a **24** (il kit dà `padding:0`), eseguito
+>   *subito dopo* la direttiva di fedeltà pur avendo consumatori in tutto il file.
+> - **atti 18-20** — l'hero (i 16px sono un **margine**, fuori dal box: il primo passo da
+>   solo peggiorava la resa); `wizard/content-width` (rapporto giusto su base sbagliata);
+>   l'`h1` in pop, che mancava di 0,02px e non andava corretto sul valore.
+> - **atti 21-22** — il 719 del Footer **non era digitato a mano**, era derivato da una
+>   variante che dichiara un breakpoint e ne rende un altro; poi il censimento
+>   nome-variante ↔ modo esteso a **tutto il file**, col falso positivo che era del
+>   censimento e non del file.
+>
+> ### Il censimento — `CENSIMENTO.md`, il deliverable di questa sessione
+>
+> Fotografia dei due lati e loro differenza: 146 include / 73 famiglie CSS / 54 pagine da
+> un lato, **201 famiglie Figma** dall'altro, unite da `scratchpad/join.py`. Il titolo
+> non è quello atteso: **il kit è coperto — mancava la documentazione, non i componenti.**
+>
+> - **Ancoraggio eseguito** (§9): 86 famiglie ancorate a mano da agenti, 79 `certa` +
+>   7 `probabile`, **zero non trovate**. Sulle 174 famiglie di page vive: **0 senza
+>   citazione, 0 senza descrizione** (erano 113 e 68).
+> - **La lista «da togliere» si è dissolta** (§10): derivata dalla *forza dell'ancora*,
+>   **nessuna famiglia su 199 è ancorata solo a materiale morto**. Le 27 che toccano un
+>   include morto toccano anche un vivo.
+> - **L'unica lacuna vera**: il **secondo «stepper»** — `<ol class="steps steps-vertical">`,
+>   `core.css:11900-11932`, reso da `cerca-spedizioni.shtml`. Trovato da
+>   `stepper.figma.ts`, cioè dal template Code Connect di un *altro* componente.
+> - **Quarto asse scoperto: la forza dell'ancora.** Il kit ha **21 include morti** e
+>   **24 solo-demo**, e alcune famiglie Figma poggiano solo su quelli.
+> - **Nove fonti d'ancora**, non sei: core.css · CSS app · vendor · tutti i markup · JS ·
+>   stringhe di contenuto · **showcase** · **Code Connect `.figma.ts`** · **sorgenti SCSS**.
+>   Lo showcase da solo ha invalidato quattro candidati alla rimozione.
+> - **Limite dichiarato**: i ghost **non sono rilevabili per page**, quindi `ghost=no`
+>   non è una prova.
+>
+> ### Aperture, in ordine
+>
+> 1. **Costruire il secondo stepper** (`steps steps-vertical`) — l'unica cosa che il
+>    censimento dice manchi davvero.
+> 2. **Chiudere le 7 ancore `probabile`** rimaste.
+> 3. **Tre difetti nuovi**: `Box-Rack` mescola **due ancore**;
+>    `.legacy/accordion-header/search/parent` prende i colori da `.btn-filter`, **classe
+>    morta**, con 191 istanze da migrare; verificare che `level-range` sia ora corretto
+>    (portava **colori inventati**, mai verificati contro il CSS).
+> 4. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
+>    marcare / promuovere / ritirare.
+> 5. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
+>    e di «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
+>
+> **Decisioni umane, non mie**: la **pubblicazione** della libreria (niente è pubblicato,
+> e questo blocca i 275 template Code Connect); il consolidamento dei bottoni
+> (Parcheggio 10, approvato e mai eseguito, 597 istanze `href`); la sorte dei 21 include
+> morti e 24 solo-demo del kit.
+>
+> ### Difetti **del kit** da segnalare a chi lo mantiene
+>
+> `milano-cortina.shtml:49` include un file **inesistente**; `segments-*` è morta per
+> ammissione del CSS stesso; `ctrl-btn-*` è un **handler JS senza bersaglio**
+> (`utilita.js:866`); `abstract-search.figma.ts` **è in disaccordo col kit** (dichiara
+> `#content-abstract`, ma `cerca.shtml` rende `#content-main` con un `<h2>`).
+>
+> ### Le lezioni di metodo che valgono oltre questo progetto
+>
+> 1. **Indicizza per valore, non per nome** — cercare *chi altro* porta 719 ha trovato
+>    47 legami e la causa vera. E **un numero che non compare mai nel DOM è una prova più
+>    forte di uno che compare**.
+> 2. **Contro-regola**: una regolarità (una differenza costante fra due famiglie) è tanto
+>    la firma di un errore quanto quella di un **meccanismo deliberato**. Prima di
+>    chiamarla deriva, **cerca il vincolo che la produrrebbe di proposito** — e se la
+>    descrizione del token non lo dice, il difetto da correggere per primo è **quella**.
+> 3. **Una regola di censimento che filtra per la *forma* dei candidati sottostima in
+>    silenzio.** È successo **due volte in una sessione**: un campo breakpoint letto col
+>    **primo token** (`md-lg` → `md`) e un estrattore di classi che pretendeva **almeno un
+>    trattino** (spariti `.breadcrumb`, `.progress`, `.lever`, `.toggles`…). Entrambi
+>    hanno restituito un numero pulito, plausibile e più piccolo, senza un errore. Prova
+>    l'estrattore su righe di cui **conosci già la risposta**, prima di fidarti del conto.
+> 4. **Una regex su una *nota* in prosa va incrociata coi dati strutturati della stessa
+>    riga.** `.atom/tag` è stato marcato «classe morta» da una nota che parlava di due
+>    **toni**, mentre la stessa riga citava tre pagine di produzione. Dove prosa e colonne
+>    litigano, vincono le colonne.
+> 5. **La descrizione con l'ancora (classe + `core.css:riga`) è il prerequisito del
+>    censimento, non igiene**: è ciò che rende il sistema misurabile. Il join si rifà in
+>    un secondo e **ogni descrizione scritta bene sposta una riga**.
+>
+> ---
+>
+> ## Stato al 01/08, sera
 >
 > **Prima di qualunque analisi: `git pull`.** Il lavoro gira anche in sessioni
 > cloud che committano su GitHub; il 01/08 il locale era **69 commit indietro** e
