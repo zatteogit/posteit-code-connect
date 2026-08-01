@@ -272,3 +272,73 @@ scratchpad/join-solo-kit.tsv        15
 Il join si rifà in un secondo dopo ogni modifica alle descrizioni: **è il modo per
 misurare i progressi del punto 7.1** — ogni descrizione scritta bene sposta una riga da
 «senza riscontro» ad «abbinata».
+
+
+---
+
+## 9. Ancoraggio eseguito (01/08) — il buco di documentazione è chiuso
+
+Le 86 famiglie senza citazione (escluso Backup) sono state ancorate, in tre lotti
+paralleli. **Zero «non trovata».**
+
+| lotto | famiglie | certa | probabile | non trovata |
+|---|---|---|---|---|
+| Containment | 25 | 25 | — | — |
+| Section | 30 | 28 | 2 | — |
+| Navigation · Overlays · Feedback · Input · Action · Data display | 31 | 20 | 11 | — |
+
+### La misura, riletta da Figma
+
+| | prima | dopo |
+|---|---|---|
+| famiglie su page vive | 174 | 174 |
+| **senza descrizione** | **41** | **0** |
+| **senza citazione del kit** | **86** | **0** |
+
+Ogni famiglia dichiara ora classe, riga di `core.css`, markup che la rende, e — dove
+serve — nome nello showcase.
+
+### Due fonti che non avevo dato, e le hanno trovate gli agenti
+
+- **Fonte 7, lo showcase** (§1): decisiva per Containment, dove i titoli
+  `<h3 class="area-heading">` di `ui-elements-form.shtml` ancorano da soli
+  «Box frame (personalizzabili)», «Box rack (small-version)».
+- **Fonte 8, i file Code Connect del repo** — `code-connect/**/*.figma.ts` contengono
+  già citazioni riga-per-riga al kit, scritte da chi aveva il kit sotto mano. Sono la
+  fonte più vicina a una risposta pronta, **e vanno riverificate**: v. il difetto qui
+  sotto.
+
+### Difetti trovati mentre si ancorava
+
+1. **`abstract-search.figma.ts` è sbagliato**: dichiara `#content-abstract` /
+   `.abstract-heading`, ma `cerca.shtml` rende `#content-main` con un `<h2>`. Chiude
+   con una risposta la vecchia voce «`abstract/search` non ha ancora nel kit»: **l'ancora
+   c'è, è il template Code Connect a descriverla male.**
+2. **`stepper` non ha CSS proprio, da nessuna parte** — né in `core.css` né in `myp.css`.
+   L'indizio che avevo dato agli agenti («sta in myp.css») era sbagliato e uno di loro
+   l'ha verificato invece di fidarsi: il wrapper si appoggia solo a
+   `.progress.progress-multiple.progress-rounded`. Correzione del backlog.
+3. **`.atom/pills-showcase/image/estesa` non è un doppione** di
+   `.atom/pill-showcase/image/verticale`: è il **secondo `<source>` dello stesso
+   `<picture>`**. Il «singolare/plurale da consolidare» di §6b **cade**.
+4. **`.pattern/card/appointment/office` e `/consultant` condividono la stessa classe**
+   (`.panel-cards-default-up`): differiscono nel markup interno, non nel CSS.
+5. **`Box-Rack` è il checklist dei requisiti password** — i testi Figma sono verbatim
+   («Lunghezza da 8 a 16 caratteri»). Il nome generico nascondeva la funzione.
+6. **`Footer-MiCo`** si distingue per `.partnership-area`, definita in
+   `assets-da/custom/milano-cortina/css/milano-cortina.css:7` — **fuori da core**.
+
+### ⚠ E un difetto della misura, che è mio
+
+Il primo conteggio dava **6 famiglie ancora senza citazione**. Erano un artefatto:
+l'estrattore pretendeva **almeno un trattino** nel nome della classe, e le classi del
+kit senza trattino — `.breadcrumb`, `.progress`, `.lever`, `.toggles`, `.switch`,
+`.media`, `.table`, `.kind` — non potevano corrispondere. Lette a mano, tutte e sei
+citavano correttamente (`.toggles/.lever` core.css:5953-6055, `.breadcrumb` :8893-8931).
+
+> **È la seconda volta in questa sessione che una regola di censimento mia sottostima**
+> (la prima: il confronto nome-variante prendeva il *primo token* di `breakpoint=md-lg`).
+> Entrambe le volte l'artefatto somigliava a un risultato. Il segnale affidabile per una
+> classe non è la sua **forma** ma il suo **contesto** — il punto iniziale o
+> `class="…"` — e una regola che filtra i candidati per forma va mutation-testata prima
+> di crederle. Regex corretta e documentata in `join.py` e `riconta.py`.

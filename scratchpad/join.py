@@ -10,6 +10,13 @@ Non decide: propone. I verdetti li mette una persona (o il coordinatore) applica
 la regola dell'ancora.
 """
 import csv, re, sys, json
+
+# --- classi del kit citate --------------------------------------------------
+# ⚠ La prima versione pretendeva ALMENO UN TRATTINO. Sottostimava in silenzio:
+# .breadcrumb, .progress, .lever, .toggles, .switch, .media, .table, .kind non ne
+# hanno. Il segnale affidabile e' il PUNTO iniziale o l'attributo class="...",
+# non la forma della parola.
+RE_CLASSE = re.compile(r'\.([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\b|class="([^"]+)"')
 from collections import defaultdict
 
 BASE = "/home/user/posteit-code-connect/scratchpad/"

@@ -12,6 +12,13 @@ Il senso: **il join e' la metrica**. Ogni descrizione scritta bene sposta una ri
 """
 import csv, re, sys
 
+# --- classi del kit citate --------------------------------------------------
+# ⚠ La prima versione pretendeva ALMENO UN TRATTINO. Sottostimava in silenzio:
+# .breadcrumb, .progress, .lever, .toggles, .switch, .media, .table, .kind non ne
+# hanno. Il segnale affidabile e' il PUNTO iniziale o l'attributo class="...",
+# non la forma della parola.
+RE_CLASSE = re.compile(r'\.([a-z][a-z0-9]*(?:-[a-z0-9]+)*)\b|class="([^"]+)"')
+
 BASE = "/home/user/posteit-code-connect/scratchpad/"
 
 # stessa estrazione usata nell'inventario: classi con almeno un trattino,
