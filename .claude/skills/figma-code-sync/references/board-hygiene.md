@@ -140,6 +140,53 @@ reader is not left guessing.
 
 ---
 
+## 4-bis. The half-empty showcase: what a recategorisation leaves behind
+
+The margin check in §2 measures the *bounding box* of a section's content, so it
+passes happily on a board that is visibly half empty — the content reaches all
+four edges, it just does not fill the middle. On one file a section measured
+6391 × 7492 with a **95% area coverage by its immediate child**, and read as
+half blank to anyone who opened it.
+
+The emptiness was two levels down: a showcase row of seven columns, of which
+**three contained nothing but a heading** — 1122px wide each, 36px tall, next to a
+sibling 7172px tall. They were the titles left behind when the components under
+them were **recategorised onto another page** months earlier. The move was even
+recorded in the project's own log; the headings were not part of the move.
+
+> **A container whose only child is a label is a container whose content went
+> somewhere else.** Look for it after any reorganisation that moves components
+> between pages or sections — that is the operation that creates them, and the
+> component census does not see them because they contain no components.
+
+Detector, and it has to be narrow:
+
+```js
+// una colonna di vetrina alta una frazione delle sorelle, e dentro solo testo
+for (const row of page.findAllWithCriteria({types:['FRAME']})) {
+  if (row.layoutMode !== 'HORIZONTAL' || row.children.length < 3) continue
+  const maxH = Math.max(...row.children.map(c => c.height))
+  for (const col of row.children)
+    if (col.height < maxH * 0.2 && col.children.length &&
+        col.children.every(g => g.type === 'TEXT')) report(col)
+}
+```
+
+⚠ **The obvious version of this detector is useless.** "Any frame wider than
+300px whose children are all TEXT" returned ~70 hits on one page, of which
+**every single one was a legitimate message body** — a text frame inside the
+component being showcased. The signal is not "contains only text", it is
+**"is a peer of tall siblings and is not"**. Without the height comparison you
+get a list nobody will read, and the three real ones drown in it.
+
+Two corollaries worth keeping:
+
+- **Area coverage is not an emptiness test.** "95% full" was true and useless,
+  because it measured the immediate child. Emptiness lives at the level where the
+  layout actually distributes space.
+- **Removing the three shrank the section from 6391 to 2905** — the fix is its
+  own proof, and it is the kind of number to quote in the report.
+
 ## 5. Things that belong to hygiene but are not measurements
 
 - **Auto-layout is the default.** A frame with `layoutMode: "NONE"` holds its
