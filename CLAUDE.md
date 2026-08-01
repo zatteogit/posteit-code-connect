@@ -26,10 +26,17 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   primo cambio di contenuto. Gli strati decorativi (sfondi, pattern, pulsanti
   flottanti) stanno in `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore
   auto-layout, non in un genitore senza layout.
-- **Ordine della tavola, sempre, dopo ogni scrittura** (passo 4 del ciclo, ed è
-  il passo che salto): se una scrittura cambia una dimensione, la fila sotto va
-  ricollocata. Cancello di accettazione: **zero sovrapposizioni fra fratelli e
-  niente fuori dai bordi della section**, misurato, non guardato.
+- **Ordine della tavola, sempre, prima di chiudere un giro** (passo 4 del ciclo,
+  ed è il passo che salto): se una scrittura cambia una dimensione, la fila sotto
+  va ricollocata. Il controllo è a **due livelli — dentro la section e sulla
+  page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
+  misurato e non guardato:
+  1. la page **parte da `(0,0)`**;
+  2. tutte le sezioni a `y=0`, fila unica, gutter **200**, ordine alfabetico
+     (eccezione dichiarata: Foundations va in ordine di **lettura**);
+  3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
+  4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
+     i livelli.
 - **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
   ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
   correttamente** oppure **ripuntare le istanze a un componente vivo**
@@ -155,9 +162,13 @@ nodo `panel` col bordo 1px trasparente) e **tolto il pin `Responsive=lg`** dal
 set, che faceva rendere lg ogni istanza ovunque. Delta zero su 24 confronti ai
 4 breakpoint; anteprime nelle 4 colonne della sezione Headers.
 
-**Restano**: render 1192 di `header/VOL`; ghost da consolidare; bottoni on-*;
-rename Code Connect; rifacimento Backup; conversione Pagine → frame interrotta a
-metà (5/29 set, congelata in PIANO.md cap. 5).
+**Vecchi header rimossi il 01/08**: sei main (`header/landing`, `header/privata`,
+`header/VOL-dispositive-preventivi` + `/xs`, `header/privata/xs`, `header/parti`),
+ghost compresi. Nessuna istanza stava su una page viva — 71 su Backup, 2 su
+sandbox, roba da rifare. Con loro se ne va anche il «render 1192 di header/VOL».
+
+**Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
+esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4

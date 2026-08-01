@@ -131,7 +131,13 @@ Un ciclo è chiuso quando ciò che è stato prodotto:
    `.atom/*` non compare mai lì e va tenuta solo per la tela (nome `.`-prefissato).
 5. **Ordine della tavola: fila unica.** Sezioni top-aligned a `y=0`, gutter fisso
    **200**, famiglie pubbliche in ordine alfabetico e lane `.`-prefissate in coda —
-   così l'ordine sulla tela combacia con quello del pannello.
+   così l'ordine sulla tela combacia con quello del pannello. **E la page parte da
+   `(0,0)`** (aggiunto 01/08 su direttiva: una page che comincia altrove si apre
+   sul vuoto). Il controllo va fatto a **due livelli**, dentro la section *e* sulla
+   page: è il secondo quello che si dimentica. Cancello misurato — origine `(0,0)`,
+   tutte a `y=0`, gutter costante, zero materiale sciolto al primo livello, zero
+   sovrapposizioni fra fratelli, niente fuori bordo. Verificato su tutte e 8 le
+   page di libreria il 01/08.
 6. **L'ordine del pannello Assets è alfanumerico, non quello del file.** Figma
    *«displays pages in alphanumeric order, not the order they are listed in the
    original file»*. Quindi i separatori `---` e l'ordine delle page governano la
@@ -1151,7 +1157,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~**`.square-control` non è modellato in Figma**~~ | — | — | **voce sbagliata, corretta nel Ciclo Input**: `square-controls/{sm,lg,ratio-2-1}` esistono su Input coi binding conformi al contratto (`core.css:5586-5655`); il falso doppione di nome è stato rinominato. Restano non modellati solo i ratio `3-7` e `16-9` (S/bassa) |
 | Variante `switch-round` del kit (`core.css:5871-5875`) non modellata nelle chip | S | bassa | min-width 35px, padding 2, centrato |
 | Geometria del ✓ sul checkbox checked: testo a ~48px in Figma, 56 nel kit (`:5882-5897`) | S | bassa | 8px; sistemare col ripuntamento del padding (Parcheggio n. 11) |
-| **Ritiro dei vecchi header: prima migrare le istanze, poi muoiono da soli** | M | **alta** | direttiva 01/08: **non riesumare i ghost**. Censiti: `header/landing` **0** istanze, `header/privata` **2** (sandbox), `header/VOL-dispositive-preventivi` **4** (Pagine di esempio), `header/VOL…/xs` **12** (Pagine di esempio 4 + Backup 8), `header/privata/xs` **17** (Backup, già ghost), `header/parti` **38** (Backup, già ghost). Ordine giusto: `swapComponent` verso il set `header` vivo (regge anche dentro i ghost main), poi il vecchio resta senza riferimenti. 55 delle 73 istanze stanno su Backup, che è destinata a sparire |
+| ~~Ritiro dei vecchi header~~ | — | — | **fatto il 01/08**: sei main rimossi (`header/landing`, `header/privata`, `header/VOL-dispositive-preventivi` + `/xs`, `header/privata/xs`, `header/parti`), ghost compresi. L'utente ha svuotato «Pagine di esempio», quindi al momento della rimozione **nessuna istanza stava su una page viva**: 71 su Backup e 2 su sandbox, materiale da rifare. `main-header-DTO` era già stato demolito il 31/07. Zero residui verificati su Navigation |
+| ~~Materiale sciolto su Containment~~ | — | — | **fatto**: `.building-blocks/summary/field` stava a `(15887, −80)`, fuori da tutto. Portato dentro la sezione «Box summary», che cresce a 1152 |
+| ~~Foundations non partiva da `(0,0)`~~ | — | — | **fatto**: origine `(0, 2392)` con `Color` e `Typography` su una seconda fila. Ora fila unica da `(0,0)`, gutter 200, **ordine di lettura** (legenda, Color, Typography, Spacing, Radius, Stroke, Elevation, Breakpoint, Grid & layout) — l'eccezione all'ordine alfabetico resta quella già dichiarata |
 | ~~`main-header-DTO` ghost~~ | — | — | non trovato in nessuna page: demolito il 31/07 col rifacimento della famiglia |
 | ~~Offcanvas senza auto-layout~~ | — | — | **fatto il 01/08**: le due varianti erano `layoutMode: NONE` con tutto in assoluto. Convertite a VERTICAL, con `side-offcanvas-body` nuovo a portare il rientro 48/24 che due fratelli non possono avere con un padding solo, e gli strati decorativi (sfondo profilo, banda pattern) in `ABSOLUTE`. Zero-shift su 18 nodi |
 | `.building-blocks/drilldown/separator` è ancora `layoutMode: NONE` | S | bassa | disegna solo una linea, ma per la direttiva auto-layout va guardato al ciclo Navigation |

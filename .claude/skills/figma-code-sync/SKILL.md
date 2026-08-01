@@ -547,6 +547,27 @@ board.
 > intersection, then compare each child's extent against the parent's. Run it
 > after the write, not at the end of the session.
 
+**Run the same gate one level up, on the page** — this is the half that gets
+forgotten, because the section you were editing looks fine from inside it. Four
+more checks, all arithmetic:
+
+1. the page **starts at `(0,0)`** — content drifting to negative or far-off
+   coordinates is invisible until someone opens the page and lands on emptiness;
+2. every section is on **one row at `y=0`** with a fixed gutter, in whatever
+   order the file has declared (alphabetical to mirror the Assets panel, or
+   reading order where a page has no Assets presence — state which, and why);
+3. **nothing loose at the top level**: every child is a SECTION. One stray
+   component sat at `x: 15887, y: -80` on a real page — off the edge of
+   everything, found by this check and by nothing else;
+4. no overlapping sections.
+
+The failure that motivates the page-level half: one section had been resized
+during the session and left *below* the row, at `y: 1169`, while its neighbours
+stayed at 0. Nothing overlapped, every per-node census passed, and the page was
+still visibly a mess. **"No overlaps" is not the same as "in order"** — check the
+alignment and the origin too, or you will keep shipping boards that are
+technically valid and unreadable.
+
 Reflow deliberately when it fires: lay the rows out on a fixed grid (margin,
 gutter within a row, a larger gap between rows), place each row at the running
 `y`, and resize the section to the content. And if a lane holds things that are
