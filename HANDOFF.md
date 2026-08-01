@@ -3,7 +3,59 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 31/07 notte — PR #7
+> ## ⚠ Stato al 01/08 — leggi questo, poi `CLAUDE.md`
+>
+> **Prima di qualunque analisi: `git pull`.** Il lavoro gira anche in sessioni
+> cloud che committano su GitHub; il 01/08 il locale era **69 commit indietro** e
+> i documenti descrivevano come «aperta» una decisione già presa ed eseguita.
+> Poi rileggi la skill **dal repo** e sincronizzala verso la copia utente (il
+> repo è la sorgente): era a 890 righe contro le 750 della copia che si carica
+> da sola.
+>
+> ### Quattro direttive nuove, tutte in `CLAUDE.md` fra le regole non negoziabili
+>
+> 1. **Auto-layout finché è possibile.** `layoutMode: NONE` è l'eccezione da
+>    giustificare; gli strati decorativi stanno in `ABSOLUTE` **dentro** un
+>    genitore auto-layout.
+> 2. **Ordine della tavola prima di chiudere un giro**, a **due livelli** —
+>    dentro la section *e* sulla page. La page parte da `(0,0)`, sezioni a
+>    `y=0`, gutter 200, margine interno **80**, sfondi uniformi, niente sezioni
+>    vuote, zero sovrapposizioni, niente fuori bordo. Procedura in
+>    `references/board-hygiene.md` della skill.
+> 3. **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
+>    migrare le istanze con `swapComponent` e lasciarlo morire.
+> 4. **Non riesumare token cancellati sporchi: ricablare sull'impianto vivo.**
+>
+> ### Chiuso il 01/08
+>
+> - **Barra carrello**: non serviva una variante xs — non esiste nessuna regola
+>   CSS per xs e a 414 il kit fa 41 come a 768. Reso col riflusso del testo.
+>   Delta zero su 24 confronti ai 4 breakpoint.
+> - **Pulizia delle tavole**: sei vecchi header rimossi (ghost compresi), 8 page
+>   rimesse in ordine, **sei sbordamenti** chiusi (−177 … −1), sei convenzioni di
+>   margine unificate a 80, due grigi a un valore di distanza uniformati,
+>   `Messages` liberata di tre titoli orfani (6391 → 2905).
+> - **Abstract**: mappati i **rami del kit** (il piatto è condiviso da 7 famiglie,
+>   `concept-app` ha il fondo a 64), 33 varianti legate a token nuovi, zero
+>   difformità. Copertura del padding verticale dal 21% al 78%.
+> - **Rampa neutral** rinumerata come il kit su entrambi gli strati; la tavola
+>   Color mentiva su **21 etichette**, di cui 17 da rinomine vecchie.
+> - **141 legami morti ricablati** sull'impianto vivo.
+>
+> ### Aperture che contano
+>
+> - **32 legami morti arrivano dalla libreria icone pubblicata** e **non sono
+>   riparabili da questo file**: vanno corretti là e ripubblicati. È il motivo per
+>   cui le passate precedenti dichiaravano «deleted-bound a zero» e ne
+>   ricomparivano.
+> - `banner/campaign/shadow` (10 legami) parcheggiato: la catena dice `raised`,
+>   blur e spread dicono piatto.
+> - **Le voci `alta` del backlog sono finite.** Ma il backlog invecchia in fretta:
+>   in due giri ne sono cadute **sette** già morte. Ri-censisci prima di agire.
+>
+> ---
+>
+> ## Stato al 31/07 notte — PR #7
 >
 > **Parti da `CLAUDE.md`** (memoria operativa auto-caricata: direttive, come si
 > costruisce un asset complesso, metodo, fatti kit misurati, nodi Figma chiave,
