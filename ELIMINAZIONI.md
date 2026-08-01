@@ -1787,3 +1787,173 @@ breakpoint=md` (240 → 254), che è il riflusso corretto.
 > molti di questi pin siano **inerti** — nessun token del sottoalbero varia fra i modi —
 > ma **è un'ipotesi, non una misura**. Il baseline giusto era la firma del sottoalbero,
 > e va preso prima, non dopo.
+
+---
+
+## Ventitreesimo atto (01/08): il secondo stepper, costruito
+
+L'unica lacuna vera che il censimento aveva trovato (`CENSIMENTO.md` §9): `<ol class="steps
+steps-vertical">`, la lista degli stati di una spedizione. Era stata trovata da
+`stepper.figma.ts`, cioè dal template Code Connect di un **altro** componente — che
+avvertiva di non confondere i due controlli omonimi.
+
+Ancora verificata prima di costruire: `core.css:11899-11990`, resa da
+`pages/posteit-area/cerca/cerca-spedizioni.shtml` (righe 168, 338, 507, 656, 825, tutte
+con la stessa stringa di classi). Pagina di produzione, non demo. E nessun ghost la
+modellava: le 24 istanze «Stepper» di Backup puntano tutte al main `2354:8649`, che è il
+wizard.
+
+### La misura prima del disegno, e la regola delle due larghezze
+
+Misurato dal DOM su **nove larghezze** (375, 414, 767, 768, 900, 992, 1100, 1200, 1440),
+con il `div.collapse` aperto. Esito: **tutti i computed identici**, comprese le larghezze
+intrinseche del testo. Non esiste **nessuna** media query che tocchi `.steps`.
+
+L'unica cosa che cambia è l'altezza del `li`, e cambia **dentro lo stesso breakpoint**: a
+375 il dettaglio «Fiumicino…» va su due righe, a 414 su una. È la regola delle due
+larghezze applicata al contrario di come la si usa di solito — qui non ha smentito una
+variante, ha impedito di inventarla.
+
+**`.steps-vertical` non ha nessuna regola CSS in tutto il kit** (core, bootstrap,
+bootstrap-theme, cerca, myposte, milano-cortina, slick ×3, posteid, più `.scss` e `.js`).
+È semantica pura: il verticale lo fa già `flex-direction: column`.
+
+### Cosa si vede e cosa no
+
+- Il pallino ha la **cifra nel markup e invisibile nel render**: `text-indent:-9999px` la
+  porta a x ≈ −4965 (misurata con un `Range`). Non è modellata, ed è la scelta giusta:
+  la fedeltà è di **resa**.
+- `.steps::before` dipinge un tratto blu a piena altezza che **non si vede mai**: i
+  `li::before` lo coprono al pixel. Provato campionando la colonna 8–12 sull'ultima voce:
+  #FFFFFF puro. Non modellato.
+- Il pallino `active` **lampeggia** (`@keyframes blink`, `core.css:923`) e al 50% diventa
+  bianco, cioè graficamente identico a `passed` — ma solo se non è il primo figlio.
+  Modellato lo stato a riposo, disco pieno blu, e scritto nella descrizione.
+- `li:last-child::before` **vince su `.passed`** e dipinge il tratto di **bianco**: non lo
+  nasconde. Per questo `ultimo` è un asse e non un booleano di visibilità — il kit dipinge
+  qualcosa, e su un fondo non bianco si vedrebbe.
+
+### Il difetto che ho trovato addosso a me stesso
+
+Il `margin-top: -2px` di `.step-desc` sembra una correzione ottica e basta. Fa **due**
+cose, e la prima l'avevo persa: **accorcia il contenuto di 2px**, il che si vede solo
+quando il testo va a capo e supera la `min-height: 70`. Le mie prime due voci lunghe
+erano alte **80 contro 78** del kit.
+
+Il censimento me l'ha detto — `contentH: 72` dove il kit dà 70 — e l'avevo letto senza
+capirlo, perché le *altezze delle voci* erano tutte 78 in una lettura sporca fatta nella
+stessa call della scrittura. **Una verifica che condivide la call con la scrittura non è
+una prova**: la stessa riga letta in una call pulita dava 72.
+
+Reso con **due meccanismi diversi**, perché il difetto era doppio: l'accorciamento con un
+`itemSpacing` di **−2** fra desc e detail (Figma i gap negativi li fa, i margini negativi
+no), la centratura ottica abbassando di 2 il pallino e il tratto. Risultato: **altezze
+identiche al kit per qualunque numero di righe** (78 sia a 1+1 sia a 1+2 righe) e rapporto
+pallino↔desc identico. Residuo dichiarato in descrizione: pallino, tratto e desc stanno
+2px più in basso rispetto al bordo superiore della voce — il **passo fra i pallini**, che
+è ciò che si vede in una lista, è identico.
+
+> **Un margine negativo in CSS non è mai solo posizione.** Sposta *e* accorcia, e i due
+> effetti si vedono in condizioni diverse: la posizione sempre, l'accorciamento solo
+> quando il contenuto supera la misura minima. Chi lo riproduce con un solo meccanismo ne
+> perde metà, e perde quella che si manifesta di rado — cioè quella che nessuno troverà.
+
+### Come è fatto
+
+`.atom/steps/item` (**11666:3035**), 6 varianti: `state = default | active | passed` ×
+`ultimo = true | false`. Due assi ortogonali, due domande indipendenti («in che stato è il
+passo» / «è l'ultimo»), non sei esiti enumerati. Property TEXT `desc` e `detail`.
+
+Auto-layout ovunque: la voce è una colonna con padding `0/0/8/40` (il `margin-left: 2.5rem`
+di `.step-content` è reso come padding del `li`, che non dipinge — quindi è legittimo),
+contenuto con `minHeight 70`, e **tratto e pallino in `layoutPositioning: 'ABSOLUTE'`
+dentro il genitore auto-layout**, non in un genitore senza layout. Il tratto ha
+`constraints.vertical = STRETCH` e sborda di 2px sotto: è così che la rotaia resta continua
+fra una voce e l'altra. Sulle tre varianti `ultimo=true` l'inset inferiore è 0, così
+`absoluteRenderBounds` non mente (600×468, uguale al box).
+
+Tutti i colori legati a token semantici: `color/neutral/80`,
+`color/interaction/default/{background,border}/enabled`, `color/display/surface/default`,
+`color/text/default`. Tipografia sugli **stili** `body/medium/strong` e
+`body/medium/regular`, non su binding per nodo. Nessun letterale.
+
+`steps` (**11668:221**) è il contenitore pubblico: colonna gap 0 con le sei voci
+dell'esempio del kit, testi verbatim.
+
+### Cancello
+
+Firma geometrica riletta in call separata: 6 varianti a 78, contenuto a 70, pallino
+20×20 con anello 4 inside (scansione pixel del kit: `6|4|12|4|6`), tratto 4 a x=8, tutti i
+fill legati e nessun letterale. Screenshot a scala 1 del componente vero confrontato col
+render del kit: coincidono, comprese le tre forme del pallino e l'assenza del tratto sotto
+l'ultima voce.
+
+Ordine della tavola, ai due livelli: la colonna della sezione Progress era **`FIXED` a 1756
+con il contenuto che ne usciva di 32** già da prima — messa ad `AUTO`; e `steps` era
+rimasto `FIXED` a 10 perché **`resize()` congela il modo**, con 468px di contenuto fuori
+dal box. Dopo: pagina a `(0,0)`, tre sezioni in fila a `y=0`, gutter 200, margini
+`80/80/80/80` su tutte e tre, zero sovrapposizioni, zero materiale sciolto, sfondi
+uniformi.
+
+Code Connect: `code-connect/feedback/steps.figma.ts` e `atom-steps-item.figma.ts`, con le
+quattro divergenze registrate (manca il numero del passo, manca il testo per screen
+reader, `ultimo` non ha controparte nel markup, la data non è separabile dal luogo).
+`figma connect parse` passa su tutti e 273 i documenti.
+
+---
+
+## Ventiquattresimo atto (01/08): `.btn-filter`, dove la diagnosi aveva ragione e i numeri no
+
+Indagine, non esecuzione: chiude con una **decisione umana**, non con una scrittura.
+
+`CENSIMENTO.md` §"Tre difetti veri" dava `.legacy/accordion-header/search/parent` come
+componente vivo coi colori di una classe morta, **con 191 istanze da migrare**. Riverificato
+punto per punto:
+
+1. **`.btn-filter` è morta — confermato** su tutte e nove le fonti. Esiste solo in
+   `core.css:10024` e `_base-element.scss:2649`. Zero markup, zero showcase, zero JS
+   (nessuno stato dinamico: `buttonToggle()` in `utilita.js:885-902` tocca `.btn-card`, non
+   questa). La prova decisiva è **per valore**: su 9 pagine di produzione × 2 larghezze × 2
+   stati, l'unico elemento che rende `#eef0ff` in tutto il kit è la pista di
+   `.progress.progress-rounded`. La coppia `#eef0ff`+`#0047bb` non compare **mai**. Il
+   token invece è sano (`$color_primary_95`, usato da `.progress`, `.segments`,
+   `.select-cyan`): non si tocca.
+2. **Le 191 istanze non sono del difetto.** Censite con due metodi indipendenti
+   (`ComponentNode.instances`, che **vede i ghost**, e `findAllWithCriteria` su tutte le 17
+   page, che non li vede): il *parent* ha **5** istanze, di cui **una sola su una page
+   viva**; le 191 sono le istanze del **figlio** su Backup, e il figlio è ancorato bene
+   (`.panel-group-accordion`) e non ha niente da migrare. Il costo vero del difetto è
+   **1 istanza, non 191**.
+3. **Il parent non è fedele nemmeno alla classe morta.** Iniettando `.btn-filter` nel DOM:
+   52 di altezza, padding 2/24, line-height 38, gap 4 — contro 48 / 12-16 / 20 / 8 del
+   componente Figma. Coincidono solo i due colori e il raggio. **Correggere i colori sul
+   posto lo renderebbe fedele a niente.**
+4. **La sua unica istanza viva non è né un filtro né un accordion.** Sta su Section, dentro
+   `abstract/myposte-conti` variante `breakpoint=xs-2` — **una variante su cinque**, che è
+   già di per sé un'incoerenza dentro il set — con testo sovrascritto «Conto BancoPosta
+   000393234» e icona swappata a un chevron. È un **selettore di conto**, che nel kit
+   (`conti.shtml`) è `a.link-lever`: pillole 253×31.27, raggio 30, 14/29, attiva
+   `#0047bb`/bianco, in scroll orizzontale. **E `.link-lever` non ha una famiglia Figma** —
+   le tre famiglie che citano `lever` modellano l'altro `lever` (`.switch`/`.toggles`).
+
+> **Un conteggio di istanze è una misura del *componente che hai interrogato*.** Le 191
+> erano vere e riguardavano il figlio, che sta bene; attribuite al padre facevano sembrare
+> «grosso» un difetto che costa una istanza. Prima di dimensionare un lavoro sul numero di
+> consumatori, chiedi **di chi** sono, e con un metodo che veda i ghost — `ComponentNode.instances`
+> li vede, `findAllWithCriteria` no, e la differenza fra i due conteggi è essa stessa un dato.
+
+**Raccomandazione: ritirare il parent, non ripararlo.** Tre istanze su Backup e una dentro
+un ghost muoiono da sole. L'unica viva richiede una decisione umana fra: (a) toglierla da
+`xs-2` — più fedele, costo 1, ma `xs-2` potrebbe essere una proposta voluta; (b) swap su
+`.atom/button-group/chip/single`, accettando lo scarto `<a>` vs `<input>`; (c) costruire
+`link/lever` ancorato a `core.css:5913`, che chiuderebbe anche un buco di copertura.
+
+Per il toggle +/− vivo un componente **esiste già**: `link/default` (`9187:15713`) combacia
+campo per campo col pattern misurato (`.btn.btn-xs.btn-default.btn-link.show-more`: hug
+116×24 chiuso / 101×24 aperto, invariante ai 4 breakpoint, padding `2px 0`, raggio 0,
+16/24 600, `#0047bb`, icona 24 con `margin-right 4` a sinistra) — lo stesso bersaglio
+dell'atto 16.
+
+**Difetti del kit trovati per strada**: `.link-lever` ha `padding: 0.125px 1.25rem` — `px`
+dove il gemello ha `rem`. E una verifica di servizio: la voce «`link/default` è 28 dove il
+kit rende 24», aperta dall'atto 16, risulta **già chiusa** dall'atto 17.

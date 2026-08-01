@@ -340,6 +340,55 @@ non hanno niente da leggere — `banner-campagna` *e'* `campaign-alfa`, `hero-ho
   `segments-*` morta per ammissione del CSS stesso; `ctrl-btn-*` e' un **handler JS senza
   bersaglio** (`utilita.js:866`).
 
+## Il secondo stepper, e cosa fa davvero un margine negativo (01/08, atto 23)
+
+`.steps` costruito: `.atom/steps/item` **11666:3035** (`state = default|active|passed` ×
+`ultimo`) + contenitore `steps` **11668:221**, sezione Progress di Feedback. Era l'unica
+lacuna vera del censimento. Fatti misurati dal DOM su **nove larghezze**, da non
+ri-derivare: **nessuna regola responsive** tocca `.steps`; **`.steps-vertical` non ha
+nessuna regola CSS** in tutto il kit (il verticale lo fa `flex-direction: column`);
+pallino 20×20 con anello **4 inside** (scansione pixel `6|4|12|4|6`), tratto **4 a x=8**,
+contenuto rientrato **40**, padding-bottom **8**, `min-height 70` → voce **78**; colori
+grigio `#C6C6C9` / blu `#0047BB`, e l'ultimo tratto è **bianco, non nascosto**
+(`li:last-child::before` vince su `.passed`) — per questo `ultimo` è un asse.
+
+> **Un margine negativo in CSS non è mai solo posizione: sposta *e* accorcia.** Il
+> `margin-top:-2px` di `.step-desc` centra otticamente la prima riga sul pallino **e**
+> toglie 2px al contenuto — e il secondo effetto si vede **solo** quando il testo va a
+> capo e supera la misura minima, cioè di rado, cioè quando non lo cerchi. Riprodotto con
+> due meccanismi diversi (`itemSpacing` −2 fra desc e detail; pallino e tratto abbassati
+> di 2), perché uno solo ne perde metà.
+
+Tre cose del kit che **esistono nel markup e non nel render**, quindi non si modellano:
+la cifra dentro il pallino (`text-indent:-9999px`, misurata a x≈−4965), il tratto blu di
+`.steps::before` (coperto al pixel dai `li::before`), il lampeggio del pallino `active`
+(`@keyframes blink`, `core.css:923` — al 50% è identico a `passed`).
+
+E due trappole ripescate a caro prezzo: **`resize()` congela il modo** (`steps` è rimasto
+`FIXED` a 10 con 468px di contenuto fuori dal box); e **una verifica che condivide la call
+con la scrittura non è una prova** — la stessa riga letta in una call pulita dava un
+numero diverso, ed era quella che mi ha fatto trovare il difetto dei 2px.
+
+## Il conteggio delle istanze è una misura del componente che hai interrogato (01/08, atto 24)
+
+`.btn-filter` è morta davvero — provato **per valore**: su 9 pagine × 2 larghezze × 2
+stati, l'unico elemento che rende `#eef0ff` in tutto il kit è la pista di
+`.progress.progress-rounded`, e la coppia `#eef0ff`+`#0047bb` non compare mai. Ma le
+«**191 istanze da migrare**» erano del **figlio**, su Backup, e il figlio è ancorato bene:
+il parent ne ha **5, una sola su una page viva**. Un difetto che sembrava grosso costa
+**una istanza**.
+
+> Prima di dimensionare un lavoro sul numero di consumatori, chiedi **di chi** sono — e
+> con un metodo che veda i ghost: `ComponentNode.instances` li vede,
+> `findAllWithCriteria` no, e **la differenza fra i due conteggi è essa stessa un dato**.
+
+E l'unica istanza viva non è quello che dice il nome: è un **selettore di conto**
+(`a.link-lever`, `conti.shtml`) dentro `abstract/myposte-conti`, su **una variante su
+cinque** — un'incoerenza dentro il set, che è il segnale più forte perché non richiede
+nessun riferimento esterno. Il parent **si ritira, non si ripara**: non è fedele nemmeno
+alla classe morta (52/2-24/38/4 contro 48/12-16/20/8). Ne esce un buco di copertura nuovo:
+**`.link-lever` non ha una famiglia Figma**.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

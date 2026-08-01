@@ -92,22 +92,42 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - **Limite dichiarato**: i ghost **non sono rilevabili per page**, quindi `ghost=no`
 >   non è una prova.
 >
+> ### Chiuso il 01/08, seconda tornata — atti 23-24
+>
+> - **Il secondo stepper è costruito** (atto 23), cioè l'unica lacuna che il censimento
+>   avesse trovato: `.atom/steps/item` **11666:3035** (`state = default|active|passed` ×
+>   `ultimo`) e il contenitore `steps` **11668:221**, sezione Progress di Feedback,
+>   accanto all'omonimo con cui non va confuso. Misurato dal DOM su **nove larghezze**:
+>   **nessuna regola responsive**, e `.steps-vertical` **non ha nessuna regola CSS** in
+>   tutto il kit. Template Code Connect per entrambi; `figma connect parse` passa su 273.
+>   La lezione: **un margine negativo in CSS non è mai solo posizione** — quello di
+>   `.step-desc` sposta *e* accorcia, e l'accorciamento si vede solo quando il testo va a
+>   capo. Reso con due meccanismi diversi (gap −2, pallino abbassato di 2), altezze
+>   identiche al kit a qualunque numero di righe.
+> - **`.btn-filter`: causa giusta, bersagli sbagliati** (atto 24, indagine). La classe è
+>   morta davvero — su 9 pagine × 2 larghezze × 2 stati la coppia `#eef0ff`+`#0047bb` non
+>   compare **mai**. Ma le **191 istanze sono del figlio, su Backup**, e il figlio sta
+>   bene: il parent ne ha **1 sola viva**, ed è un **selettore di conto** (`a.link-lever`)
+>   travestito, su una variante su cinque di `abstract/myposte-conti`. Il parent **si
+>   ritira, non si ripara**: non è fedele nemmeno alla classe morta.
+>
 > ### Aperture, in ordine
 >
-> 1. **Costruire il secondo stepper** (`steps steps-vertical`) — l'unica cosa che il
->    censimento dice manchi davvero.
-> 2. **Chiudere le 7 ancore `probabile`** rimaste.
-> 3. **Tre difetti nuovi**: `Box-Rack` mescola **due ancore**;
->    `.legacy/accordion-header/search/parent` prende i colori da `.btn-filter`, **classe
->    morta**, con 191 istanze da migrare; verificare che `level-range` sia ora corretto
->    (portava **colori inventati**, mai verificati contro il CSS).
-> 4. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
+> 1. **Decidere la sorte dell'unica istanza viva** di `.legacy/accordion-header/search/parent`
+>    (tre opzioni in `ELIMINAZIONI.md` atto 24), poi ritirare il set. **Decisione umana.**
+> 2. **Chiudere le 7 ancore `probabile`** rimaste — di cui 2 sono il conflitto `Box-Rack`
+>    e 1 è quella appena riverificata: restano decisioni, non ricerca.
+> 3. **`Box-Rack` mescola due ancore** (checklist password + lista download): sono vere
+>    entrambe, il componente ne va **separato in due**.
+> 4. Verificare che `level-range` sia ora corretto (portava **colori inventati**).
+> 5. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
 >    marcare / promuovere / ritirare.
-> 5. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
+> 6. **`.link-lever` non ha una famiglia Figma** — buco di copertura trovato dall'atto 24.
+> 7. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
 >    e di «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
 >
 > **Decisioni umane, non mie**: la **pubblicazione** della libreria (niente è pubblicato,
-> e questo blocca i 275 template Code Connect); il consolidamento dei bottoni
+> e questo blocca i 273 template Code Connect); il consolidamento dei bottoni
 > (Parcheggio 10, approvato e mai eseguito, 597 istanze `href`); la sorte dei 21 include
 > morti e 24 solo-demo del kit.
 >
@@ -116,7 +136,8 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > `milano-cortina.shtml:49` include un file **inesistente**; `segments-*` è morta per
 > ammissione del CSS stesso; `ctrl-btn-*` è un **handler JS senza bersaglio**
 > (`utilita.js:866`); `abstract-search.figma.ts` **è in disaccordo col kit** (dichiara
-> `#content-abstract`, ma `cerca.shtml` rende `#content-main` con un `<h2>`).
+> `#content-abstract`, ma `cerca.shtml` rende `#content-main` con un `<h2>`);
+> `.link-lever` ha `padding: 0.125px 1.25rem` — **`px` dove il gemello ha `rem`**.
 >
 > ### Le lezioni di metodo che valgono oltre questo progetto
 >
