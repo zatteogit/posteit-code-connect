@@ -1150,3 +1150,46 @@ a `tech/grid/width/content/col-12`, e da lì la base.
 E il corollario: **un numero che non compare mai nel DOM è una prova più forte di uno
 che compare.** 743 poteva essere un caso; 719 assente da 13 larghezze × 2 pagine è la
 condanna.
+
+### Rettifica, la sera stessa: il meccanismo era intenzionale, e a xs non c'è un vero
+
+L'autore della griglia ha chiarito il disegno, e una parte del verdetto qui sopra va
+corretta. **Il meccanismo delle due famiglie non è una deriva: è la soluzione.**
+
+- `tech/grid/width/container/col-N` e `.../content/col-N` sono la **stessa colonna
+  misurata due volte**, **con** e **senza gutter** — non due griglie. Esistono perché
+  **Figma non sa fare margini negativi**: nel CSS il gutter nasce da
+  `.row{margin:0 -12}` più `.col{padding:0 12}`, e senza margini negativi l'unico modo
+  di esprimerlo è tenere le due misure affiancate. La differenza costante di 24 che
+  avevo letto come «un gradino più in basso» **è il gutter**, ed è voluta.
+- I container **hanno le dimensioni di Bootstrap** (744 · 964 · 1164).
+- I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**:
+  `tech/container/default-width` a xs vale 390 perché su 390 si prototipa, non perché
+  il kit dichiari 390.
+
+**Cosa resta in piedi, e cosa no.**
+
+| verdetto di stamattina | dopo la rettifica |
+|---|---|
+| la famiglia è «coerente ma su base sbagliata» a xs e sm | ⚠ **metà**: a **sm** la base è 743 dove il vero è **744**, e lo smentisce `tech/container/default-width` nello stesso file — difetto oggettivo, resta |
+| «a xs il vero è 767» | ⛔ **sbagliato come formulazione.** A xs il container è **fluido**: il kit **non ha un vero**. Una base fissa a xs è una **scelta di prototipazione**, e 767 è solo una delle due candidate — l'altra è **390**, la viewport di default già in uso. Spostato in Parcheggio n. 12 |
+| `inner-{min,max}-width` xs = 336 / 743 | ✔ **regge**: sono gli estremi *misurati* del contenuto dentro la banda xs (viewport 360 e 767 meno 24), cioè un intervallo, non una base. La viewport di default 390 ci cade dentro |
+| `719` non compare mai nel DOM | ✔ regge, ed è ancora la ragione per cui le board disegnate a 719 vanno ridisegnate |
+
+**E il difetto che nessuno stava guardando: le descrizioni.** I 24 token portavano una
+descrizione **generata da un template** che diceva «gutter inclusi» **su entrambe le
+famiglie** — cioè affermava la stessa cosa di due token che differiscono esattamente
+per quello. La distinzione che rende comprensibile tutto l'impianto non era scritta da
+nessuna parte, ed è il motivo per cui l'ho letta come un errore. Riscritte tutte e 24
+(con/senza gutter, il perché del doppione, la base per breakpoint, lo stato di ciò che
+è ancora da decidere) più `tech/container/min-width`, che portava una descrizione
+**copiata** da `default-width` e non diceva cosa fosse il «min».
+
+> **La lezione, che è la controparte di quella di stamattina.** «Indicizza per valore,
+> non per nome» trova *dove* sta un numero; non dice *perché* ci sta. Una differenza
+> costante fra due famiglie di token è tanto la firma di un errore sistematico quanto
+> quella di **un meccanismo deliberato** — e le due si distinguono solo chiedendo
+> all'impianto cosa stava emulando. Qui la costante 24 era il gutter di Bootstrap
+> reso senza margini negativi. **Prima di chiamare deriva una regolarità, cerca il
+> vincolo che la produrrebbe di proposito**: se la descrizione del token non lo dice,
+> il difetto da correggere per primo è la descrizione.

@@ -243,6 +243,31 @@ piccolo, **indicizza per valore, non per nome** — cercare *chi altro* porta 71
 trovato 47 legami e la vera causa. E **un numero che non compare mai nel DOM è una
 prova più forte di uno che compare**.
 
+## La griglia `tech`, dall'autore (01/08) — leggere prima di chiamarla difettosa
+
+- Le due famiglie `tech/grid/width/{container,content}/col-N` sono **la stessa colonna
+  misurata due volte, con e senza gutter** — non due griglie. Esistono perché **Figma
+  non sa fare margini negativi**: il gutter del CSS nasce da `.row{margin:0 -12}` +
+  `.col{padding:0 12}`, e senza margini negativi si esprime solo tenendo le due misure.
+  **La costante 24 fra le due famiglie è il gutter, ed è voluta.**
+- I container hanno **le dimensioni di Bootstrap**: 744 · 964 · 1164 (box esterno,
+  padding 12/lato) → contenuto 720 · 940 · 1140. Sotto 768 **nessuna width**: fluido.
+- I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**
+  (`tech/container/default-width` xs = 390 perché su 390 si prototipa).
+
+Ne restano **due cose da fare, di natura diversa**: a `sm` la base vale 743 dove il
+vero è **744** — difetto oggettivo, lo smentisce `default-width` nello stesso file;
+a `xs` il kit **non ha un vero** (container fluido), quindi la base è una **scelta di
+prototipazione** fra 390 e 767 → **Parcheggio n. 12**, non un bug. Le descrizioni dei
+24 token, che dicevano «gutter inclusi» su *entrambe* le famiglie, sono state riscritte:
+era la descrizione, non il valore, il primo difetto.
+
+> **Contro-regola all'«indicizza per valore»**: quella dice *dove* sta un numero, non
+> *perché*. Una differenza costante fra due famiglie è tanto la firma di un errore
+> sistematico quanto quella di un **meccanismo deliberato**. Prima di chiamare deriva
+> una regolarità, **cerca il vincolo che la produrrebbe di proposito** — e se la
+> descrizione del token non lo dice, il difetto da correggere per primo è quella.
+
 **Restano**: la base della griglia a xs/sm e il ghost `CTA` (voci «alta» nuove);
 bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di esempio»
 (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).

@@ -247,6 +247,26 @@ verdict, not after.
 > that you are at the wrong level is a defect that looks isolated in a system where
 > nothing is: run the value index before writing the fix, not after.
 
+> **And its counterweight, which cost the same session a wrong verdict: the value index
+> tells you *where* a number lives, never *why*.** That grid family turned out to hold
+> two variables per column differing by a constant 24 — which reads exactly like a
+> systematic off-by-one-tier error, and was in fact **the design**: the pair is one
+> column measured *with* and *without* its gutter, and it exists because **Figma has no
+> negative margins**, so the CSS idiom (`.row{margin:0 -12}` + `.col{padding:0 12}`)
+> can only be expressed by carrying both measurements. Half the "defect" was the
+> mechanism working. **A constant difference between two token families is as much the
+> signature of a deliberate workaround as of a systematic mistake, and the two are
+> distinguished only by asking what the system was emulating.** Before calling a
+> regularity drift, look for the platform constraint that would produce it on purpose.
+>
+> The reason it was mistakable is the finding that outranks it: **all 24 descriptions
+> came from a template that said "gutters included" on *both* families** — asserting the
+> same thing of two tokens whose entire difference is that. The rationale that made the
+> system legible was written nowhere, so the first defect to fix was not a value but the
+> documentation. A generated `$description` is a specimen label by another name (§1):
+> when a template flattens the distinction the tokens exist to carry, it does not merely
+> fail to help — it actively argues for the wrong fix.
+
 > **And the cheapest decisive evidence is a number that is *absent* from the rendered
 > DOM.** Measuring 13 widths × 2 production pages, the correct value appeared exactly
 > once (at the top of a fluid breakpoint band) and the suspect value appeared **never**.
