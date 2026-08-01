@@ -393,6 +393,16 @@ breakpoints at once.
   was unpinned and worked while the cart-bar set was pinned and did not; the two
   sitting side by side is what exposed it.
 
+  ⚠ **Do not census this by counting pins — most of them are correct.** On the
+  same file 342 of 905 components carried an explicit mode, and the overwhelming
+  majority were legitimate: a variant named `breakpoint=lg` pinned to `lg`, or
+  `Theme=dark` on the `on-dark` half of a pair, *is* that mode — pinning is how
+  such a variant renders as itself. **The defect is a pin on an axis that is not
+  the component's own variant axis.** Compare the two: `state=closed|open`
+  pinned to `Responsive=lg`, or a component named `…/sm-xs` pinned to `lg`, are
+  findings; `breakpoint=xs` pinned to `xs` is not. Counting produced a scary
+  number and four real defects.
+
 **And the distinction I actually missed:** the anchor rule (§0) tells you
 *whether* something exists in the code. It says nothing about *how many
 components* should represent it. I used "landing exists in the kit" to justify
