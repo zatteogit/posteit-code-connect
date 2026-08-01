@@ -180,7 +180,18 @@ nome che non somiglia alla classe e senza descrizione che la citi.
 | `pills-light-autocomplete-example` | ⏸️ parcheggio: libreria GOV.UK con CSS inline |
 | `utilities/head-tag` · `footer-tag` | 🚫 non sono componenti: `<head>` e script |
 
-**Da aggiungere davvero: niente di nuovo.** Restano aperte solo le voci già parcheggiate
+### ⚠ Una lacuna vera, trovata dopo (fonte 8)
+
+**Nel kit esistono DUE controlli chiamati «stepper», e il secondo non è coperto da
+nessuna famiglia Figma**: `<ol class="steps steps-vertical">` — lista verticale di passi,
+`core.css:11900-11932`, resa da `pages/.../cerca-spedizioni.shtml`. È diverso dal
+`stepper` di Figma (che è `.progress.progress-multiple.progress-rounded`) e non ha
+controparte. **È l'unica voce «da aggiungere» che il censimento abbia prodotto.**
+
+L'ha trovata `stepper.figma.ts` — cioè il template Code Connect di un *altro* componente,
+che nominava il caso omonimo per distinguersene.
+
+**Per il resto, da aggiungere: niente di nuovo.** Restano aperte solo le voci già parcheggiate
 (autocomplete GOV.UK, funnel-stepper, switch-round, ratio-3-7/16-9, breadcrumb-trim,
 select-cyan, carousel-double) — tutte ferme per **assenza di markup** o per decisione del
 team, non per svista.
@@ -342,3 +353,33 @@ citavano correttamente (`.toggles/.lever` core.css:5953-6055, `.breadcrumb` :889
 > classe non è la sua **forma** ma il suo **contesto** — il punto iniziale o
 > `class="…"` — e una regola che filtra i candidati per forma va mutation-testata prima
 > di crederle. Regex corretta e documentata in `join.py` e `riconta.py`.
+
+
+### Seguito: la passata Code Connect (fonte 8)
+
+Rilanciata sui lotti dopo la scoperta. Su Navigation/Overlays/Feedback/Input/Action/Data
+display, **28 famiglie su 31 avevano già un `.figma.ts` pre-verificato** — mancava solo
+per `drilldown/layer`. Tutte e 31 sono passate a confidenza **certa**.
+
+**La fonte ha corretto tre errori dell'agente**, non del kit — ed è il modo giusto di
+usarla: come secondo parere, non come sorgente da copiare.
+
+1. **`button/text/on-light` era stato ancorato a `.btn.btn-link`** (`core.css:10322`) —
+   che è l'ancora di **`link/default`**. La classe giusta è `.btn.btn-default`
+   (`:10057`). È **esattamente la confusione dell'atto 16**, in cui la cascata di
+   `.btn-link` fa scegliere la famiglia sbagliata: ci è caduto anche un secondo lettore,
+   il che conferma che non era una svista ma una trappola strutturale del CSS.
+2. `.atom/button-group/chip/multiple` citava una pagina che usa `<input type="radio">` —
+   cioè l'ancora di `chip/**single**`. Corretta con la pagina a checkbox.
+3. `toggle/single/switch` citava la sezione showcase «Checkbox switch», che usa
+   `.switch/.lever` (il pattern chip), invece di «Radio toggle», che usa `.toggles/.lever`
+   (il vero interruttore). Il template Code Connect avvisa esplicitamente della trappola.
+
+**Zero divergenze Code Connect ↔ kit** in questo lotto, a differenza di
+`abstract-search.figma.ts` del lotto Section.
+
+### Fonte 9: i sorgenti SCSS
+
+Emersa in coda: `assets-da/core/css/dls/**.scss` sono i **sorgenti** da cui `core.css` è
+generato, e non erano stati guardati nella prima passata. Utili quando una regola in
+`core.css` è compilata e la sua intenzione si legge meglio nel sorgente.
