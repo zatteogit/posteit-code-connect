@@ -1,5 +1,10 @@
 import re, sys, os
-ROOT = "/home/user/posteit-code-connect/kit_posteit_current"
+# Il kit sta accanto a tools/ nel repo: ricavarlo dal file evita il path assoluto
+# di una macchina sola (era /home/user/... del cloud, rotto in locale).
+ROOT = os.environ.get(
+    "KIT_ROOT",
+    os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kit_posteit_current"),
+)
 def inline(path, depth=0):
     if depth > 10: return ""
     full = os.path.join(ROOT, path.lstrip("/"))

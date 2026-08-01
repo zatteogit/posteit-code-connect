@@ -133,11 +133,17 @@ Chiusa anche la **barra carrello**: `header/cart-bar` set 11465:333
 (`state=closed|open`), con 4 token `Component:cart/*` e 2 stili
 `component/cart/title{,-strong}` come fondamenta — **i 4 ambiti sono coperti.**
 
-**Restano**: variante **xs** della barra carrello (a xs il titolo va a capo,
-41 → 61); render
-1192 di `header/VOL`; ghost da consolidare; bottoni on-*; rename Code Connect;
-rifacimento Backup; conversione Pagine → frame interrotta a metà (5/29 set,
-congelata in PIANO.md cap. 5).
+**Barra carrello chiusa il 01/08** (`HEADER-AMBITI.md` §4-bis e §9): non serviva
+una variante xs — non esiste **nessuna** regola CSS per xs, e a 414 il kit fa 41
+come a 768. Il titolo va a capo **sotto ~401px** perché chiede 325.45px e ne ha
+`viewport − 76`. Reso col riflusso (`product` FILL+HEIGHT, `cart-prices` WRAP,
+nodo `panel` col bordo 1px trasparente) e **tolto il pin `Responsive=lg`** dal
+set, che faceva rendere lg ogni istanza ovunque. Delta zero su 24 confronti ai
+4 breakpoint; anteprime nelle 4 colonne della sezione Headers.
+
+**Restano**: render 1192 di `header/VOL`; ghost da consolidare; bottoni on-*;
+rename Code Connect; rifacimento Backup; conversione Pagine → frame interrotta a
+metà (5/29 set, congelata in PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4

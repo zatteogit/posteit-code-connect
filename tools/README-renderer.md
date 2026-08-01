@@ -59,6 +59,26 @@ Una lettura statica del CSS non basta e può contraddire il render: su
 `bootstrap.css:1081` c'è `html{font-size:10px}`, ma il DOM dice **16px** su
 tutte le pagine. Il DOM decide.
 
+## Dove va a capo il testo (`probe_cart.js`)
+
+Aggiunta il 01/08 per la barra carrello (v. `HEADER-AMBITI.md` §4-bis). Oltre ai
+box misura **le righe reali**: costruisce un `Range` su ogni singolo carattere e
+li raggruppa per `top`, quindi restituisce il testo di ciascuna riga e dove
+comincia il grassetto. È l'unico modo per sapere se il ritorno a capo cade *fra*
+due nodi o *dentro* uno — distinzione che decide come si modella in Figma.
+
+Serve ogni volta che un'altezza cambia con la larghezza e non si sa se è una
+regola del kit o solo testo che rifluisce. Sulla barra carrello ha smentito la
+voce di backlog «variante xs»: misurando anche **414** (stesso breakpoint di 375)
+il kit dà 41 come a 768, quindi nessuna regola per xs esiste.
+
+> **Misurare sempre due larghezze dentro lo stesso breakpoint.** Una sola misura
+> non distingue una regola di modo da un riflusso, e la differenza è fra un token
+> per modo e nessun token.
+
+Il binario di Chromium si cerca da solo (cache Playwright su macOS, `/opt` sul
+cloud); `PW_CHROME` lo forza, `KIT_URL` cambia la pagina.
+
 ## Scomposizione dei bottoni (`probe_buttons.js`)
 
 Aggiunto il 31/07 (v. `ELIMINAZIONI.md`, nono atto). Misura **ogni** `.btn`

@@ -377,6 +377,21 @@ breakpoints at once.
   state append and slot writes are unreliable (§6b). Re-anchor them onto the
   canvas in a named lane with a description saying what supersedes them; delete
   only after the instances are migrated.
+- **An explicit mode on the *main* pins every instance of it, everywhere.** The
+  mirror image of the trap above, and worse, because it looks like diligence.
+  `setExplicitVariableModeForCollection` on a component set does not merely
+  choose how the main previews on canvas: instances inherit it, so a responsive
+  component pinned to `lg` resolves its width tokens at `lg` inside a 375-wide
+  preview frame — the frame's own explicit mode loses. Nothing errors; the
+  instance reports `layoutSizingHorizontal: FILL` and keeps the main's width, so
+  it reads as the FILL-does-not-converge trap and you go re-cloning for nothing.
+  **The tell is a resolved-value comparison, not a sizing one:** read the
+  instance's `minWidth`/`maxWidth` against the same token in the frame's mode —
+  1200/9999 where the column is `xs` names the cause immediately. Keep mains
+  unpinned so instances follow context, and put the explicit mode on the
+  **preview wrappers** (or on the instances) instead. On one file the header set
+  was unpinned and worked while the cart-bar set was pinned and did not; the two
+  sitting side by side is what exposed it.
 
 **And the distinction I actually missed:** the anchor rule (§0) tells you
 *whether* something exists in the code. It says nothing about *how many
@@ -734,6 +749,40 @@ boundary: measure at threshold−1 and threshold.
 in Tailwind and Bootstrap but still `sm` in MUI; Bootstrap's `lg` is 992 while
 Tailwind's is 1024. Never name a board after a device. See
 [framework-map.md](references/framework-map.md).
+
+### A measurement at one width is not a breakpoint rule
+
+The cheapest way to invent a variant that the code does not have. A findings doc
+recorded, correctly, *"xs (375): height 61; sm (768): 41"* — and the next handoff
+turned it into the open task **"build the xs variant"**. Measuring a second width
+*inside the same breakpoint* killed it: at **414** the kit renders **41**, like
+768. There was no rule for `xs` at all — no `@media (max-width:767)` touched the
+component anywhere in the CSS. The 61 was text wrapping, because the title needs
+325.45px and gets `viewport − 76`, so it wraps below ~401px. Modelling that as a
+mode would have frozen 61 across the whole of `xs`, making 414 wrong forever.
+
+> **Before turning any measurement into a per-mode value, measure a second width
+> inside the same breakpoint.** Two widths that share a mode and disagree mean the
+> cause is content, not the breakpoint. Then find the real threshold by arithmetic
+> (available space vs. required space), and say it in the description — it will
+> not be a framework number.
+
+The sibling error is trusting the property names in a `@media` block; that one is
+in §1 (a rule that repeats the same values is not a responsive rule). Both come
+from reading the code's *shape* instead of its *values*, and both are caught by
+the same discipline: measure the effective result, at more than one point.
+
+**And a limit worth knowing before you promise "identical":** a run of inline
+text that changes style mid-sentence (`Stai acquistando: <strong>…</strong>`)
+cannot be split into two Figma TEXT nodes without losing something at the wrap.
+Two siblings with the second set `FILL` + `textAutoResize: 'HEIGHT'` reproduce the
+kit's **break point** exactly (the wrap falls inside the bold run) but indent the
+second line by the first node's width; `layoutWrap` on the row aligns the second
+line correctly but breaks *between* the two nodes, which is visibly further from
+the original. One TEXT node with a bold **range** is exact — and costs the second
+component property, plus a range that drifts whenever the string is edited. There
+is no option that keeps all three; pick one, measure what it costs, and write the
+residue down rather than letting the next reader find it.
 
 ## 8. Reflow: what to fix and what to leave
 

@@ -143,6 +143,44 @@ finiscono **in riga**, non incolonnate («Costo emissione carta € 100,00Canone
 annuo € 100,00…»). È la resa vera del kit, non un errore di misura: va
 riprodotta così e annotata.
 
+### 4-bis. Ri-misurato il 01/08: i 61px **non sono una regola di breakpoint**
+
+La riga «xs (375) → 61» qui sopra è una misura giusta a **una larghezza sola**, e
+letta come «variante xs» avrebbe cementato un modello falso. Sonda
+`probe_cart.js` (DOM, Inter verificato) su 375 · 414 · 767 · 768 · 992 · 1200:
+
+| viewport | 375 | **414** | 767 | 768 | 992 | 1200 |
+|---|---|---|---|---|---|---|
+| altezza chiusa | **61** | **41** | 41 | 41 | 41 | 41 |
+| altezza aperta | **165** | **145** | 97 | 97 | 97 | 97 |
+| righe del titolo | 2 | 1 | 1 | 1 | 1 | 1 |
+| righe dei prezzi | 3 | 3 | 1 | 1 | 1 | 1 |
+
+**414 e 375 stanno nello stesso breakpoint e si comportano in modo diverso.**
+Non esiste alcuna regola CSS per xs: `grep` di `@media (max-width:767)` /
+`(min-width:768)` su `core.css` non tocca `cart`, `cartbar`, `panel-title`,
+`accordion-toggle`, `panel-heading` o `panel-body`, e il sorgente
+`_base-element.scss:1164-1207` non ha media query annidate. I 61px sono solo il
+titolo che va a capo: il testo chiede **325.45px** e ne ha `viewport − 76`
+(24 container + 28 padding barra + 24 padding destro del toggle), quindi va a
+capo **sotto ~401px** — non «a xs».
+
+Due conseguenze che il modello Figma deve rispettare:
+
+- **la riga si spezza dentro lo `<strong>`**: riga 1 = «Stai acquistando:
+  Postepay Digital € » (277px), riga 2 = «10,00» (44.77). Andare a capo *fra*
+  etichetta e prodotto darebbe l'altezza giusta e il testo sbagliato;
+- **anche i prezzi vanno a capo**: `#content-cart .cartbar-cart ul` è
+  `display:flex; flex-wrap:wrap` (core.css:8621-8625) — a 375 e 414 le tre voci
+  si impilano (24px l'una), da 767 stanno in riga.
+
+E un difetto sistematico che spiegava un delta costante: `.panel` ha
+`border: 1px solid transparent` (bootstrap.css:5436) che
+`#content-cart .cartbar-cart .panel { border-bottom: none }` (core.css:8638)
+**annulla solo sotto**. Restano 1px sopra e 1px per lato, trasparenti ma reali:
+il kit è **41/97**, non 40/96, e il contenuto è 2px più stretto (toggle 321 a
+375, 690 a 768). È il px che mancava in Figma a ogni breakpoint.
+
 L'accordion è **Bootstrap 3 nativo** (nessun JS custom del kit); default
 **chiuso** (`.collapsed`, `aria-expanded=false`). `.nojs-block` è solo il
 fallback senza JS, rimosso a `document.ready`
@@ -492,3 +530,62 @@ anteprima, e le tre divergenze note dal kit.
 - Minori: `component/header/main/logo-height` xs = 20 contro 19.33 misurati;
   `tech/container/min-width` xs = 336 dove il kit non ha minimo sotto 768;
   monogramma del bollino «A», nel kit «P».
+
+## 9. La barra carrello riflette come il kit (01/08) — chiusa
+
+La voce «variante **xs** della barra carrello» era **mal posta**: non serve una
+variante, perché non c'è nessuna regola per xs (§4-bis). Serviva far **rifluire**
+il testo come fa il flusso inline del kit. Fatto, e verificato a delta zero.
+
+| Cosa | Prima | Dopo |
+|---|---|---|
+| `title-wrap` | `HUG`, non poteva stringersi | `FILL`, allineato in alto (`counterAxisAlignItems: MIN`) |
+| `label` | HUG | HUG (invariato: è l'inizio del run, non si stringe mai) |
+| `product` | `HUG` + `WIDTH_AND_HEIGHT` | **`FILL` + `HEIGHT`**: prende lo spazio restante e va a capo dentro di sé |
+| `cart-prices` | riga fissa | **`layoutWrap: WRAP`**, `counterAxisSpacing 0` — è il `flex-wrap:wrap` del kit |
+| `panel` | **non esisteva** | nodo nuovo col bordo 1px trasparente (`strokesIncludedInLayout: true`, top/left/right, bottom 0) |
+| modo del set | pinnato a `Responsive=lg` | **nessun pin**: le istanze seguono il contesto, come l'header |
+
+**Il pin era il difetto più grave dei sei**, e non era nella lista: con
+`Responsive=lg` esplicito sul set e sulle due varianti, **ogni** istanza
+risolveva `tech/viewport/min|max-width` a 1200/9999 in qualunque contenitore —
+quindi la barra rendeva lg dappertutto e le anteprime non potevano funzionare.
+L'header, che non ha pin, si comportava correttamente: è il confronto fra i due
+che l'ha rivelato.
+
+Le due varianti sono ora istanziate nelle **4 colonne di anteprima** della
+sezione Headers, ognuna col proprio modo esplicito.
+
+**Verifica** (istanze di anteprima contro `probe_cart.js`, delta su sei campi:
+altezza chiusa, altezza aperta, larghezza barra, larghezza toggle, righe del
+titolo, righe dei prezzi):
+
+| | xs 375 | sm 768 | md 992 | lg 1200 |
+|---|---|---|---|---|
+| chiusa | 61 = 61 | 41 = 41 | 41 = 41 | 41 = 41 |
+| aperta | 165 = 165 | 97 = 97 | 97 = 97 | 97 = 97 |
+| barra | 351 = 351 | 720 = 720 | 940 = 940 | 1140 = 1140 |
+| toggle | 321 = 321 | 690 = 690 | 910 = 910 | 1110 = 1110 |
+
+**Delta zero su tutti e 24 i confronti.** Le dimensioni del PNG di
+`get_screenshot` (375×165, 1200×97) confermano la geometria per via indipendente.
+
+### La differenza che resta, ed è di modello
+
+A xs il kit riporta «10,00» **a filo sinistro**; Figma lo **rientra** sotto
+«Postepay». Il kit è un unico run inline (`Stai acquistando: <strong>…</strong>`)
+e va a capo al margine; Figma sono due box affiancati, e la seconda riga del
+secondo box comincia dove comincia il box.
+
+Si vede **solo sotto ~401px** — cioè sulla board xs 375, non a 414.
+
+L'alternativa esatta è **un solo nodo TEXT** con il grassetto come *range*, ma
+costa le due property `label` e `product`: una property TEXT sola, e il range in
+grassetto che si sposta appena qualcuno cambia la stringa del prodotto. Fra un
+rientro di seconda riga a una larghezza e una property che mente a ogni modifica,
+tengo le property. **Scelta, non svista** — in backlog se il team la ribalta.
+
+Scartato anche `layoutWrap` su `title-wrap`: allineerebbe bene la seconda riga
+ma spezzerebbe *fra* etichetta e prodotto, dando «Stai acquistando:» / «Postepay
+Digital € 10,00» invece di «… Postepay Digital € » / «10,00» — la forma del
+blocco di testo sarebbe molto più lontana dal kit di quanto non sia il rientro.

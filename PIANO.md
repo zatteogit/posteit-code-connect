@@ -1152,6 +1152,9 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | Variante `switch-round` del kit (`core.css:5871-5875`) non modellata nelle chip | S | bassa | min-width 35px, padding 2, centrato |
 | Geometria del ✓ sul checkbox checked: testo a ~48px in Figma, 56 nel kit (`:5882-5897`) | S | bassa | 8px; sistemare col ripuntamento del padding (Parcheggio n. 11) |
 | Ghost main della famiglia header: `main-header-DTO` (42), `header/privata/xs` (17), `header/VOL…/xs` (12), 2 accordion-header | S | media | stessa cura del capitolo 1: `page.appendChild(main)` |
+| ~~Variante xs della barra carrello~~ | — | — | **voce mal posta, chiusa il 01/08**: non esiste nessuna regola CSS per xs e a 414 il kit fa 41 come a 768. Reso col riflusso del testo, non con una variante. `HEADER-AMBITI.md` §4-bis e §9 |
+| **Cercare altri set con modo esplicito sul main**: il pin `Responsive=lg` su `header/cart-bar` faceva rendere `lg` ogni sua istanza in qualunque contesto | S | **alta** | difetto silenzioso e generale, trovato solo perché l'header accanto non era pinnato. Censire `explicitVariableModes` su tutti i COMPONENT/COMPONENT_SET del file: un componente responsive pinnato non è verificabile e mente ovunque venga usato |
+| Il titolo della barra carrello rientra la seconda riga sotto ~401px (il kit la riporta a filo) | S | bassa | inerente al modello a due nodi TEXT; l'esattezza costa le property `label`/`product`. Scelta documentata in `HEADER-AMBITI.md` §9, da ribaltare solo se il team preferisce il nodo unico |
 | Cercare altri usi delle tre variabili cancellate fuori da `header/pubblica` | S | media | il censimento del cap. 3 copriva il solo set |
 | ~~Skill `figma-code-sync`: la copia a livello utente non sa delle modifiche del repo~~ | — | — | **fatto**: le due copie sono ora identiche, e la sincronizzazione va rifatta a ogni retrospettiva |
 | 4 ghost main `card/detailed/default/*` | S | bassa | legato al Parcheggio n. 1 |
