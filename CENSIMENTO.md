@@ -383,3 +383,46 @@ usarla: come secondo parere, non come sorgente da copiare.
 Emersa in coda: `assets-da/core/css/dls/**.scss` sono i **sorgenti** da cui `core.css` è
 generato, e non erano stati guardati nella prima passata. Utili quando una regola in
 `core.css` è compilata e la sua intenzione si legge meglio nel sorgente.
+
+
+### Bilancio finale dell'ancoraggio
+
+| lotto | famiglie | certa | probabile | non trovata |
+|---|---|---|---|---|
+| Containment | 25 | 20 | 5 | — |
+| Section | 30 | 28 | 2 | — |
+| Navigation · Overlays · Feedback · Input · Action · Data display | 31 | 31 | — | — |
+| **totale** | **86** | **79** | **7** | **0** |
+
+Le 5 `probabile` di Containment includono **due retrocessioni da `certa`**, decise
+dall'agente dopo la passata Code Connect. È il comportamento giusto: la confidenza è
+un'affermazione sull'evidenza, non sul lavoro fatto, e va **abbassata** quando
+l'evidenza si complica.
+
+### Tre difetti veri emersi dalla riverifica
+
+1. **`Box-Rack` è internamente incoerente — due ancore in un componente solo.** La
+   property TEXT ha come `defaultValue` il testo verbatim della **checklist requisiti
+   password** («Lunghezza da 8 a 16 caratteri», da
+   `pills-light-genericform-otherelements.html`, stato via pseudo-elemento e **senza
+   icone**), ma le sue istanze figlie sono davvero `.atom/input/state` →
+   `input-state-success.svg`, che appartiene alla **lista download documenti**
+   (`pills-light-genericform-list.html:110-116`, tag + icona + bottone «Scarica di
+   nuovo»). Verificate entrambe sul kit: **sono vere entrambe**, e il componente ne
+   mescola due. Non è stata scelta una lettura arbitraria: sono documentate tutte e due
+   e la confidenza è scesa a `probabile`.
+2. **`.legacy/accordion-header/search/parent` porta i colori di una classe morta.** I
+   fill legati sul nodo (`#eef0ff` / `#0047bb`) sono la coppia esatta di **`.btn-filter`**
+   (`core.css:10024`) — che nel kit è **codice morto**: zero markup reale, e l'unica
+   stringa simile (`.btn-filter-search`) è una classe diversa. Il pattern vivo con le
+   icone +/− sta su `.btn-link` / `.show-more` (`gamma.shtml:157-174`). Il componente ha
+   **191 istanze** sul figlio.
+3. **`.atom/level-range/value` aveva colori inventati** — `#0047bb` attivo e `#e2e2e6`
+   default, mai verificati sul CSS. Il kit non cambia **mai** il colore del testo:
+   `.active` aggiunge solo `font-weight:600` e un cerchio giallo `#eedc00` dietro il
+   numero via `::before`. Corretto.
+
+> Il terzo è la conferma che il rischio dichiarato all'inizio era reale, e che il modo di
+> contenerlo funziona: **la riverifica contro il kit ha trovato valori inventati che
+> nessun censimento di sola geometria avrebbe visto**, perché erano scritti in una
+> descrizione e non in un nodo.
