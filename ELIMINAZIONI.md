@@ -1444,3 +1444,76 @@ la sua altezza è passata a **24** nello stesso istante; riletta in call separat
 > ricorda che forzare il sizing non serve, perché non c'è niente da impaginare.
 > È il gemello di `skipInvisibleInstanceChildren`: lì il flag ti nasconde i nodi, qui
 > te li mostra con dentro un numero vecchio.
+
+## Diciottesimo atto (01/08): i 16px dell'hero, che il kit ha davvero — ma fuori dal box
+
+La voce di backlog diceva: *«`hero-homepage` ha 16px di padding sotto che il kit non ha
+— `#content-abstract-hero` rende `padding: 0` a tutti e quattro i breakpoint»*. La
+misura era giusta e **la conclusione sbagliata**, e le due cose stanno a due righe di
+distanza nella stessa regola (`core.css:6944-6950`):
+
+```css
+#content-abstract-hero {
+  padding: 0;
+  margin-bottom: 16px;   /* ← */
+  position: relative;
+}
+```
+
+Il kit **ha** i 16px. Non come padding: come **margine**, cioè fuori dal border box. E la
+regola è **top-level**, senza media query — verificato tracciando l'annidamento `@media`
+riga per riga — quindi vale a **tutti e quattro** i breakpoint, non solo da sm in su.
+
+> **Prima di togliere un valore perché «il kit non ce l'ha», cerca se il kit ce l'ha
+> altrove.** Un censimento che legge `padding` risponde `0` in perfetta buona fede e
+> non vede il `margin-bottom` due righe sotto. La domanda giusta non è «quanto padding
+> ha», è «quanto spazio c'è, e chi lo porta».
+
+### Perché era comunque un difetto: la radice dipinge
+
+Se la radice non dipingesse niente, modellare un margine come padding del contenitore
+sarebbe **legittimo** — è lo stesso motivo per cui esistono le due famiglie di griglia:
+Figma non ha margini. Ma `hero-homepage` ha un **`GRADIENT_LINEAR`** sulla radice: quei
+16px venivano **disegnati col gradiente**, mentre nel kit sotto l'hero c'è il fondo
+pagina. Stessa classe di `component/card/detailed/advantage-margin` (atto 13): valore
+giusto, portatore sbagliato, e si vede solo dove il box **dipinge**.
+
+### Il primo passo da solo peggiorava la resa
+
+Ho messo `paddingBottom` a 0 e ho riletto: il box era **ancora 470** e il *contenuto*
+era passato da 454 a 470. La radice è a **altezza fissa** con il figlio `container` in
+**`FILL`**: togliere il padding non rimpicciolisce il box, **allarga il contenuto**. Il
+gradiente restava alto uguale e il carosello era 16px più alto del kit — peggio di prima.
+
+> **Togliere un padding da un frame ad altezza fissa con un figlio `FILL` non restringe
+> il box: allunga il contenuto.** Servono due operazioni, e farne una sola sposta il
+> difetto invece di chiuderlo. Il controllo che lo rivela non è il padding ma il
+> **rapporto** fra box e contenuto (§2 della skill: la spia è una relazione, non un
+> numero).
+
+Secondo passo: box `470 → 454` su lg, md, sm. xs era già corretto — `HUG` e padding 0,
+quindi il suo box è sempre stato il contenuto.
+
+### La conferma indipendente, che stava nella geometria
+
+I due `controls` (frecce del carosello) sono `ABSOLUTE` a **`y = 209`**. In un box da 470
+il centro sarebbe 235 e la freccia starebbe a 217; a 209 la freccia è centrata in un box
+da **454** (`(454−36)/2 = 209`). **La posizione degli assoluti conosceva già l'altezza
+vera del box** — erano stati piazzati per 454 mentre il frame ne dichiarava 470.
+
+E la trappola che ne segue: `resize()` **applica i vincoli ai figli assoluti**. Con il
+frame sceso di 16 e un vincolo di centratura, i controls sono scivolati da 209 a **201**
+(metà del delta), scentrandosi. Rimessi a 209 con la centratura ricalcolata sul box
+nuovo, e verificati: `|centro figlio − centro box| < 0,5` su tutti e sei.
+
+### Esito
+
+| variante | box | contenuto | render | controls |
+|---|---|---|---|---|
+| lg · md · sm | **454** | 454 | 454 | 209, centrati |
+| xs | 628 | 628 | 628 | — |
+
+Box = contenuto = render su tutte e quattro. Tavola pulita a due livelli. `hero-homepage`
+ha **zero istanze** su Section e Pagine di esempio, quindi lo spostamento non ha
+consumatori da aggiornare: i 16px sotto l'hero spettano ora alla **composizione di
+pagina**, ed è scritto nella descrizione del set.

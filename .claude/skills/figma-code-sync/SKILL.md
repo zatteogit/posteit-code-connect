@@ -399,6 +399,33 @@ per-property diff, because nothing was wrong with any single value. The fix is o
 level up: move the binding to the *parent* of the box that paints, so the space
 lands outside it.
 
+> **And the mirror image, which is how you delete something real: "the code doesn't have
+> this" is a claim about the property you queried.** A findings doc recorded, correctly,
+> that the element rendered `padding: 0` at every breakpoint, and concluded the design
+> file's 16px was invented. The rule said `padding: 0` on one line and
+> `margin-bottom: 16px` **two lines below** — the space was real, only the carrier was
+> wrong. Ask "how much space is there, and who carries it", never "how much padding does
+> it have". And note the corollary: if the box does **not** paint, modelling a margin as
+> the container's padding is *legitimate* — Figma has no margins, so that is the
+> standard workaround. It becomes a defect exactly when the box carries a fill, stroke
+> or shadow, because then the margin gets painted.
+>
+> **Fixing it takes two operations, and doing only the first makes the render worse.**
+> Zeroing the padding on a fixed-height frame whose child is `FILL` does not shrink the
+> box — it *stretches the content* into the freed space. On one component the box stayed
+> 470 and the content grew 454 → 470, so the painted gradient was unchanged and the
+> content was now 16px taller than the code's. The box has to shrink too. Re-measure the
+> box **and** its content after the write, not just the property you set.
+>
+> ⚠ **`resize()` applies constraints to absolutely-positioned children.** Shrinking that
+> frame by 16 moved two centre-constrained children by 8 — silently decentring them.
+> Baseline their coordinates before the resize and restore them against the *new* box.
+> The same geometry is also a free oracle: those children sat at a y that centred them
+> in a **454** box while the frame declared 470, so the absolute children already knew
+> the true box height. **When a container's declared size and its absolute children's
+> positions disagree, the children are usually right** — they were placed against what
+> someone actually saw.
+
 > **The tell is a relationship, not a number**: measure the painted box against its
 > container and check the difference against the code (here: bordered box 16px
 > shorter than the column at md and lg, equal at xs and sm). Ratios and offsets
