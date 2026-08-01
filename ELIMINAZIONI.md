@@ -1011,3 +1011,142 @@ costruzione, non solo per il wizard.
 
 Scoperta laterale: **`panel-cards-wizard` non ha nessuna regola CSS in tutto il
 kit** — è una classe-segnaposto, l'aspetto viene tutto da `panel-cards-basic`.
+
+## Quattordicesimo atto (01/08): la base della griglia, e il difetto che non erano due
+
+Le due voci di backlog in cima alle priorità — `tech/container/inner-{min,max}-width`
+sbagliate a xs e `button/default/height-md` = 50 senza ancora — sono chiuse. Ma la
+parte che conta non è la chiusura: è che **nessuna delle due era il difetto che il
+documento descriveva.**
+
+### La misura, prima di tutto
+
+Agente kit-side, DOM renderizzato, due pagine di produzione (`pages/posteit-area/login/login.shtml`
+e `pages/posteit/home.shtml`) × 13 larghezze (320·360·375·414·767·768·900·991·992·1100·1199·1200·1334).
+Report in `scratchpad/kit-misure-cta-container.md`.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.container` **esterno** | fluido = viewport | **744** | **964** | **1164** |
+| `.container` **contenuto** (−24 di padding) | fluido = viewport−24 | **720** | **940** | **1140** |
+
+Due numeri, e sono i due che decidono tutto:
+
+- **743 esiste** nel DOM reso **una volta sola**: è il contenuto a viewport 767, cioè
+  alla cima della banda xs. Non è una costante di sm.
+- **719 non compare mai.** In nessuna pagina, a nessuna larghezza.
+
+### Il difetto vero: la base della griglia è di un gradino più in basso
+
+`tech/container/inner-max-width` valeva 719 a xs. La diagnosi del 31/07 —
+«il gutter pair sottratto due volte» — aveva l'aritmetica giusta e **il locus
+sbagliato**: 719 non è un refuso di quel token, è **il valore che tutta la famiglia
+`tech/grid/width/*` porta a xs**, perché quella famiglia è costruita su una base
+sbagliata.
+
+Le 24 variabili `tech/grid/width/{container,content}/col-1..12` sono internamente
+**coerenti** (`content = container − 24` su ogni colonna, e ogni colonna è la frazione
+esatta della base, arrotondata). La base è:
+
+| modo | base in Figma | base vera | |
+|---|---|---|---|
+| xs | 743 | **767** (cima banda; ma è fluido: v. sotto) | ⛔ |
+| sm | 743 | **744** | ⛔ (ed è la colonna xs copiata) |
+| md | 964 | 964 | ✔ |
+| lg | 1164 | 1164 | ✔ |
+
+Verificato colonna per colonna: con base 743 tornano tutte e 12 (`743×7/12 = 433,4 → 433`,
+che è il valore in file; con base 744 verrebbe 434). Non è un arrotondamento, è la base.
+
+Da lì discende **tutto** il resto, come una sola causa e non come sviste indipendenti:
+
+| token | xs prima | xs vero | |
+|---|---|---|---|
+| `tech/grid/width/container/col-12` | 743 | 767 | box del col = row |
+| `tech/grid/width/content/col-12` | 719 | 743 | contenuto del col |
+| `tech/container/inner-max-width` | **719** | **743** | corretto oggi |
+| `tech/container/inner-min-width` | **312** | **336** | corretto oggi |
+| `tech/container/min-width` | 336 | 360 | è il *contenuto* in un token che dichiara l'*esterno* |
+| `tech/container/max-width` | 767 | 767 | ✔ giusto |
+
+312 e 719 non sono numeri inventati: sono **il gradino di griglia sotto** a 336 e 743.
+La firma è la stessa ovunque, ed è una sola.
+
+### Cosa è stato corretto, e perché la resa non si muove
+
+`inner-min-width` 312 → **336**, `inner-max-width` 719 → **743**, solo al modo xs, con
+guardia che aborta se i valori di partenza o quelli di sm/md/lg non sono esattamente
+quelli diagnosticati (lo script è atomico: un `throw` non applica niente).
+
+Firma geometrica stivata con `setSharedPluginData` e riletta **in call separata** su
+tutti i **36** nodi legati, Containment e Section: **zero differenze** su `width`,
+`height` e `absoluteRenderBounds`. Si sono mossi solo i clamp (`minWidth` 312→336,
+`maxWidth` 719→743), che è esattamente il cambiamento voluto — nessun nodo era
+appoggiato al limite, e nessuno è più stretto di 336.
+
+Ancora del kit per i due componenti che li consumano, trovata dall'agente e non
+presupposta: `banner-campagna` è **`.campaign-alfa`** (`core.css:6777` e `:7191`,
+commento «Banner Campagna Alfa»), incluso da `pages/posteit/home.shtml:298` e altre 5
+pagine; `media-wizard` è **`.media.media-wizard`** di `pills-light-wizard-05.html`,
+incluso da `assistenza-recupero-credenziali.shtml:127`. Entrambi rendono il
+**contenuto** del container (720·940·1140), non il suo box esterno — cioè legano il
+token giusto. E `media-wizard` **non** sta dentro un offcanvas a larghezza fissa,
+a differenza di `wizard/content-width`: la catena degli antenati è stata misurata fino
+a `body` e non c'è nessun contenitore a larghezza indipendente dal viewport.
+
+### `button/default/height-md`: erano due variabili con lo stesso nome
+
+Il backlog diceva «12 legami diretti su Section, i nodi `CTA` di `abstract/login`».
+Tre cose sbagliate in una riga.
+
+1. **Non è solo `abstract/login`**: 4 nodi stanno lì, gli altri **8** in `abstract/vol`
+   (4 breakpoint × accordion aperto/chiuso).
+2. **Esistono due variabili con lo stesso nome**, in due collection:
+   `Responsive:button/default/height-md` (`356:1953`, 50 su tutti e 4 i modi) e
+   `Component:button/default/height-md` (`11353:43`, 50), quella ricreata il 31/07.
+   È la collisione di vocabolario già vista con `neutral/95` e con le due `Theme`,
+   un piano più su: **il picker ne mostra due identiche**.
+3. **I 12 legami non erano legami, erano override d'istanza** che ripetevano un valore
+   che **il main porta già**: le varianti `style=link, size=md|lg` del set `CTA` legano
+   la variabile *di `Responsive`* sulla propria altezza. L'override in `Component` non
+   aggiungeva niente.
+
+Rimossi tutti e 12 (`setBoundVariable("height", null)`), con guardia che confronta
+l'altezza dell'istanza con quella del main **prima** di scrivere e aborta se
+differiscono — cioè che rende impossibile un cambio di resa. Verifica in call separata:
+**0 differenze geometriche, 0 legami residui** su Section; zero anche su Action e
+Pagine di esempio. `Component:button/default/height-md` ha ora **zero legami su page
+vive** (restano 8 su Backup, che è destinata a sparire): è ritirabile, e non è stata
+cancellata proprio per non fabbricare l'ennesimo deleted-still-bound.
+
+### L'altezza vera è 24, e il difetto residuo ha cambiato indirizzo
+
+Misurati i due elementi che le istanze rappresentano, sulle pagine di produzione:
+
+| | elemento kit | classe | altezza resa |
+|---|---|---|---|
+| `abstract/login` | «Cliente Business? Accedi qui» (`#content-abstract`) | `.btn.btn-xs.btn-default.btn-link` | **24** a tutte e 13 le larghezze |
+| `abstract/vol` | toggle «Mostra dettaglio» / «Nascondi dettaglio» | `.btn.btn-xs.btn-default.btn-link` | **24** in entrambe le varianti |
+
+Le etichette del kit sono **verbatim** quelle delle istanze Figma: l'ancora è certa.
+E il login **non ha nessun CTA primary dentro l'abstract** — l'«Accedi» vero sta in
+`#content-main`, fuori dal blocco.
+
+Quindi l'altezza vera è **24**, non 50 e nemmeno i **34** che il set `CTA` dà a
+`size=xs`. Il difetto residuo **non è del token**: è del set `CTA` (`2870:9162`),
+che è per giunta un **ghost main** (`parent: null`) con **57 varianti** e le sue
+uniche 12 istanze vive su Section. La cura è quella dei capitoli 1-3, nell'ordine
+giusto: **migrare le istanze** sulle famiglie bottoni rifatte nel Ciclo Action —
+già verificate contro il kit — e lasciare morire il ghost. Non ri-ancorarlo.
+
+### Cosa insegna, oltre ai numeri
+
+**Una diagnosi con l'aritmetica giusta può avere il locus sbagliato, e allora la
+correzione è più piccola del difetto.** «719 = 743 − 24» era vero; «quindi correggi
+quel token» non seguiva. Il modo per accorgersene è stato **indicizzare per valore**
+invece che per nome: cercare *chi altro* porta 719 ha trovato 47 legami su Containment
+a `tech/grid/width/content/col-12`, e da lì la base.
+
+E il corollario: **un numero che non compare mai nel DOM è una prova più forte di uno
+che compare.** 743 poteva essere un caso; 719 assente da 13 larghezze × 2 pagine è la
+condanna.

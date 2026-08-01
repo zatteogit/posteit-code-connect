@@ -237,6 +237,39 @@ time overturned by reading the include markup and the JS (`querySelector` on
 the widget's wrapper is the cheapest tell). Read markup and JS before the
 verdict, not after.
 
+> **A diagnosis whose arithmetic checks out can still have the wrong locus — and then
+> the correction is smaller than the defect.** A token read 719 where the code gives
+> 743, and `719 = 743 − 24` named the mechanism exactly: a gutter pair subtracted
+> twice. What did not follow was "so fix that token". **Indexing by value instead of
+> by name** — asking *who else carries 719* — found 47 further bindings on a
+> neighbouring page, all pointing at a 24-variable grid family built on a base that
+> was one tier low at two of its four modes. One root cause, not two slips. The tell
+> that you are at the wrong level is a defect that looks isolated in a system where
+> nothing is: run the value index before writing the fix, not after.
+
+> **And the cheapest decisive evidence is a number that is *absent* from the rendered
+> DOM.** Measuring 13 widths × 2 production pages, the correct value appeared exactly
+> once (at the top of a fluid breakpoint band) and the suspect value appeared **never**.
+> A value that shows up once can be a coincidence; a value the code never renders at
+> any width is a verdict. Ask "where does this number occur" as well as "what should
+> this number be".
+
+> **Two variables can carry the same name in two different collections, and the picker
+> shows both.** On one file `button/default/height-md` existed in `Responsive` *and* in
+> `Component`, both resolving to the same wrong number — one bound by the component's
+> own variants, the other by per-instance overrides that merely repeated it. This is
+> the `neutral/95` collision and the two-`Theme` collision one level over, and it has
+> a specific consequence for censuses: **counting bindings by variable *name* merges
+> two populations that need different fixes.** Key every tally by id, print the
+> collection alongside the name, and treat a duplicated name as a finding in itself.
+
+> **Before calling something "N live bindings", check whether the main already binds
+> the same field.** Those 12 "bindings" were instance-level overrides restating a value
+> the source component supplied anyway — removing them was provably zero-render
+> (guard: abort unless `instance.height === main.height`), and the token went from
+> "live on 12 nodes" to retirable in one write. An override that agrees with its source
+> is invisible in every render and inflates every consumer count.
+
 **Treat a findings document as a hypothesis with a timestamp.** Re-census any entry
 before acting on it. On one file two of the top-priority items had already been
 fixed in an earlier session and the document had not been updated, and a third

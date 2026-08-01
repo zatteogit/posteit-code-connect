@@ -217,8 +217,35 @@ falso. E `skipInvisibleInstanceChildren` salta i figli invisibili **delle
 istanze, non dei componenti**: sul main leggi il figlio nascosto, sull'istanza no,
 e lo stesso indice ti dà due nodi diversi.
 
-**Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
-esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
+**Le due voci «alta» chiuse il 01/08 — e nessuna delle due era il difetto descritto**
+(atto 14). Misura kit-side dal DOM, 2 pagine di produzione × 13 larghezze: `.container`
+**fluido a xs**, poi **744·964·1164** esterni → **720·940·1140** di contenuto; **743
+compare una volta sola** (contenuto a 767), **719 non compare mai**.
+
+- `tech/container/inner-{min,max}-width` corretti al solo modo xs: **312 → 336**,
+  **719 → 743**. Zero differenze di resa su 36 nodi (firma riletta in call separata):
+  si sono mossi solo i clamp. Ma la diagnosi del 31/07 («gutter pair sottratto due
+  volte») aveva **l'aritmetica giusta e il locus sbagliato**: 719 è il valore che porta
+  **tutta la famiglia `tech/grid/width/*` a xs**, perché quella famiglia poggia su una
+  **base sbagliata** — 743 a xs e a sm (colonna xs copiata) dove il vero è 767 e 744.
+  24 token, decine di legami: nuova voce **alta** in PIANO.
+- `button/default/height-md`: i 12 «legami» erano **override d'istanza che ripetevano
+  un valore già portato dal main**, e **esistono due variabili con lo stesso nome**
+  (`Responsive:356:1953` e `Component:11353:43`) — la collisione di vocabolario un
+  piano più su. Rimossi tutti e 12 con guardia «istanza == main»: 0 differenze, 0
+  residui. L'altezza vera è **24** (`.btn.btn-xs.btn-default.btn-link`, etichette
+  verbatim), e il difetto residuo ha cambiato indirizzo: è del **set `CTA`
+  (2870:9162), ghost con 57 varianti**, da migrare sulle famiglie bottoni del Ciclo
+  Action — non da ri-ancorare.
+
+**Regola che ne esce**: quando l'aritmetica di una diagnosi torna ma il difetto sembra
+piccolo, **indicizza per valore, non per nome** — cercare *chi altro* porta 719 ha
+trovato 47 legami e la vera causa. E **un numero che non compare mai nel DOM è una
+prova più forte di uno che compare**.
+
+**Restano**: la base della griglia a xs/sm e il ghost `CTA` (voci «alta» nuove);
+bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di esempio»
+(svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
