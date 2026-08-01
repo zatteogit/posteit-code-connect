@@ -159,6 +159,23 @@ reconciled, the transform was not. Hence:
 > value; then look at the board. Documentation that silently disagrees with the tokens
 > is worse than none, because it is the thing people read instead of the picker.
 
+**Do not repair those labels by hand — derive them from the binding.** For every
+specimen group, read the variable actually bound to the swatch and write *its*
+name into the label; do the same for any "→ target" line by resolving the alias.
+The correction then re-runs after any future rename and re-aligns the board by
+itself, which a hand-edit never does.
+
+It also finds the lies you were not looking for. On one file that pass corrected
+**21 labels, of which only 4 came from the rename in progress**: eight swatches
+labelled `color/gray/10` while bound to `color/black/10`, three
+`color/card/*-surface` renamed to `display/surface/*` sessions earlier, and one
+token that had moved to another collection entirely. Every one had been read as
+truth by anyone consulting the board in the meantime.
+
+> **A specimen label is a cached copy of a name.** Treat it like any other cache:
+> never hand-edit it, regenerate it from the source — and expect the first
+> regeneration to reveal that it had been stale for a long time.
+
 **The cheapest independent method is the screenshot's own dimensions.** The PNG
 returned by `get_screenshot` comes back through the render pipeline, not the
 geometry API, so its width and height are a second opinion for free: 776 against
