@@ -602,3 +602,116 @@ per l'incarnazione senza `.btn-link`, non per quella che modelliamo, che il
 bordo non ce l'ha. Il raggio resta perche' `core.css:9967` lo dichiara per
 `.btn-xs.btn-default` a prescindere, ma nella famiglia com'e' modellata oggi non
 e' visibile.
+
+## Undicesimo atto (01/08): il bordo delle card, e i token risuscitati senza riscontro
+
+Ciclo Containment, primo passo: **verifica contro il codice** dei token
+`component/card/*`. Misura del kit affidata a un agente (report in
+`scratchpad/kit-card-misure.md`): 14 pagine di produzione + 1 demo dichiarata,
+Playwright su **8 larghezze — due per breakpoint**, font Inter verificato
+servito, 8 card rivelate da antenati `display:none`, e una **verifica
+indipendente del padding** con marcatori geometrici che non passa da
+`getComputedStyle` (872 confronti, 820 identici; i 52 scarti sono tutti e solo
+sul bottom, e sono margin-collapse o `min-height`).
+
+### Il difetto: un token risuscitato che duplicava in letterale un impianto vivo, sbagliando
+
+`Responsive:component/card/default/border-color` era **letterale per modo**:
+`#E2E2E6` a xs, **`#F0F0F3`** da sm. Il kit dice:
+
+- `.panel-cards { border: 1px solid #F3F3F3 }` (core.css, regola base);
+- `@media (max-width:767px){ .panel-cards:not(.panel-cards-basic){ border: 1px solid #e2e2e6 } }`.
+
+Quindi da sm il valore era sbagliato di un gradino della rampa — `neutral/95`
+invece di `neutral/96`. E non era solo un valore sbagliato: l'impianto vivo
+**esprime già la stessa cosa, correttamente e per alias**,
+`Responsive:semantic/elevation/responsive/border-color` → `elevation/flat`
+(#E2E2E6) a xs, `elevation/raised` (#F3F3F3) da sm.
+
+Il token portava in descrizione la sua provenienza: *«recuperata il 31/07 coi
+valori originali»*. È esattamente il caso su cui la skill mette in guardia — e
+la direttiva del 01/08 lo dice in una riga: **non riesumare token cancellati
+sporchi, ricablare sull'impianto vivo.**
+
+### Censimento: 17 pagine su 17, 83.477 nodi
+
+| token | Containment | Section | Pagine es. | Backup | resto |
+|---|---|---|---|---|---|
+| `component/card/default/border-color` | 0 | 0 | 0 | **3 nodi** | 0 |
+| `semantic/elevation/responsive/border-color` | 67 nodi | 0 | 8 | 188 | 0 |
+
+Nessun consumatore su **nessuna pagina viva**. I tre soli nodi sono frame
+`Accordion example` dentro `template-Form - VOL -1.10` (lg/md/sm) su Backup —
+**non sono nemmeno card**.
+
+### La cura, e perché non è stata un ricablaggio meccanico
+
+Bersaglio scelto **per ruolo, non per valore**: il kit dice
+`.panel-tile { border-color: #E2E2E6 !important }`, **costante, senza nessuna
+regola di breakpoint**. Per un accordion il bordo responsive della card sarebbe
+stato sbagliato quanto il token di partenza. Ricablati su
+`Semantic:color/display/border/default` (#E2E2E6 costante): il legame era
+sbagliato **due volte**, nel valore a sm+ e nel portatore.
+
+Verificato in call separata, sui **tre portatori**: alias entranti 0, style 0,
+nodi 0; i tre nodi risolvono `0.8863/0.8863/0.9020` = `#E2E2E6`. Poi cancellata
+la variabile, e la cancellazione confermata **sia** su
+`getLocalVariablesAsync()` **sia** su `collection.variableIds` — le due domande
+non sono la stessa.
+
+### Il filo che ne esce: 6 token recuperati senza riscontro sul kit
+
+Dei 41 token che citano il 31/07 in descrizione, la gran parte porta `[kit]` ed
+è misurata. **Sei** dicono invece «recuperata coi valori originali» e basta:
+`tech/container/inner-{min,max}-width`, `component/message/panel-padding`,
+`component/header/slim/show-label-notify`, `button/default/height-md`,
+`component/card/default/stretch-min-width` — più quella appena rimossa, che era
+**sbagliata**. Uno su sette controllati non reggeva: la passata di recupero del
+31/07 ha rimesso in circolo valori mai confrontati col codice.
+
+### `stretch-min-width`: viva, e senza ancora
+
+`component/card/default/stretch-min-width` (312 xs / 471 da sm) è legata a 4
+componenti vivi su Containment. Nel kit **non esiste nessun `min-width` su
+`.panel-cards`**, a nessun breakpoint: cercato in core.css (tutte le regole
+`width`/`min-width`/`max-width` sui selettori `panel-cards` e `stretch`), in
+`myp.css`, nel JS e nel DOM renderizzato alle 8 larghezze. L'unica misura fissa
+delle card stretched è `.picture-wrap` a **150px**; le `min-height` che si
+leggono dal DOM le scrive **inline l'equalize JS** e cambiano *dentro* lo stesso
+breakpoint. Il 312 coincide con `tech/container/inner-min-width` a xs; per il
+**471 nessuna origine trovata**.
+
+Non cancellata — è viva, e potrebbe essere una necessità di layout Figma
+anziché un fatto del kit. Ma la descrizione **affermava un fatto del kit che non
+esiste**, ed è stata riscritta per dire cosa è stato cercato e non trovato: una
+descrizione che mente è peggio di nessuna descrizione.
+
+### Il contratto misurato, che cambia la modellazione della famiglia
+
+- **Il padding della card non è un token responsive: è un token per variante,
+  che nel solo caso base è anche responsive.** 16/24 vale per **10 combinazioni
+  su 32** vive. Le altre 22 divergono per variante: `-basic`/`-wizard` **0** su
+  tutti i modi; `-default-icon` **96/104** (112 in `mode-large`) su un lato che
+  dipende dal `mode-`; `-bg bg-config-default` bottom **130-160**;
+  `-bg bg-config-01` right **180-280**; `-service` **16 fisso a tutti e quattro
+  i breakpoint**, cioè contraddice anche la regola responsive di base.
+  L'ipotesi registrata in `PIANO.md` è confermata **coi numeri**, e `-service`
+  è un caso che il piano non registrava.
+- **`gap` non esiste nella famiglia.** Zero contenitori con `gap` diverso da
+  `normal`, a nessun breakpoint: gli 8px fra heading e body sono `margin-bottom`
+  dei figli. Un `component/card/gap` non avrebbe ancora.
+- **Il raggio non cambia mai col breakpoint** (8), ma cambia per variante: **12**
+  su `-service`.
+- Padding di `.panel-heading`, `.panel-body`, `.panel-footer`: **0 ovunque**,
+  unica eccezione `detailed-bg .panel-wrap-right .panel-body` (`padding-left 24`
+  da sm).
+- Nessuna misura di media condivisa dalla famiglia: 195 · 150×186 · 291/304/298
+  · 200 · 64 sono cinque contratti diversi.
+
+### Varianti morte segnalate al kit (non lavoro Figma)
+
+`panel-cards-picture-stretch` esiste **solo in CSS** (il markup vivo usa
+`panel-cards-picture` + `mode-*-stretch`); `panel-cards-opacity` sta in CSS e in
+`start-script.js` ma in nessun markup; `panel-cards-default-cp` e
+`cards-default-icon-00a2.html` sono include che **nessuna pagina include**;
+`bg-config-default` nudo esiste solo nella demo `ui-elements-cards`.

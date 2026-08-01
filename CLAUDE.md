@@ -179,6 +179,22 @@ set, che faceva rendere lg ogni istanza ovunque. Delta zero su 24 confronti ai
 ghost compresi. Nessuna istanza stava su una page viva — 71 su Backup, 2 su
 sandbox, roba da rifare. Con loro se ne va anche il «render 1192 di header/VOL».
 
+**Ciclo Containment aperto il 01/08** (atto 11 di `ELIMINAZIONI.md`): famiglia
+card misurata dal DOM su 14 pagine × 8 larghezze. `component/card/default/border-color`
+**rimosso** — era letterale, sbagliato di un gradino da sm (`#F0F0F3` contro il
+`#F3F3F3` del kit) e duplicava `semantic/elevation/responsive/border-color`, che
+fa già la cosa giusta per alias. I 3 soli legami stavano su Backup, su frame
+`Accordion example`: ricablati per **ruolo** su `color/display/border/default`
+(il kit dà `.panel-tile` a `#E2E2E6` costante), non sul bordo responsive della card.
+Misurato: il padding della card **non è responsive, è per variante** (16/24 vale
+per 10 combinazioni su 32); **`gap` non esiste** nella famiglia; il raggio cambia
+per variante (8, **12** su `-service`), mai col breakpoint.
+
+**Classe di difetto nuova, da tenere d'occhio**: i token **«recuperati il 31/07
+coi valori originali»** non sono mai stati confrontati col kit. Sono 6 ancora da
+controllare; il settimo, controllato, era **sbagliato e senza ancora**. Recuperare
+un cancellato ne ripristina i valori, non la loro verità.
+
 **Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
 esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
 
