@@ -36,7 +36,19 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
      (eccezione dichiarata: Foundations va in ordine di **lettura**);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
-     i livelli.
+     i livelli;
+  5. **margine interno uniforme a 80** su tutti e quattro i lati (80 sta sulla
+     scala 8 del file, 100 no). La misura `[minY, w−maxX, h−maxY, minX]` è anche
+     il rilevatore di **sbordamenti**: un margine negativo *è* un componente che
+     esce dalla sezione;
+  6. **sfondi uniformi** — un fill mancante è sempre un difetto; due grigi a un
+     valore di distanza (`#eeeeee` vs `#ededed`) pure. Il grigio resta solo dove
+     porta informazione (componenti bianchi su fondo bianco);
+  7. **niente sezioni vuote.**
+
+  Procedura e ragioni per esteso: `references/board-hygiene.md` nella skill.
+  Normalizzare **prima** le sezioni e **poi** rifilare la riga: normalizzare
+  cambia le larghezze.
 - **Non riesumare i ghost.** Se un main è stato cancellato c'è un motivo:
   ri-ancorarlo alla tela per lavorarci è sbagliato. Se serve, **ricostruirlo
   correttamente** oppure **ripuntare le istanze a un componente vivo**

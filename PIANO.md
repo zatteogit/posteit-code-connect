@@ -136,8 +136,14 @@ Un ciclo è chiuso quando ciò che è stato prodotto:
    sul vuoto). Il controllo va fatto a **due livelli**, dentro la section *e* sulla
    page: è il secondo quello che si dimentica. Cancello misurato — origine `(0,0)`,
    tutte a `y=0`, gutter costante, zero materiale sciolto al primo livello, zero
-   sovrapposizioni fra fratelli, niente fuori bordo. Verificato su tutte e 8 le
-   page di libreria il 01/08.
+   sovrapposizioni fra fratelli, niente fuori bordo, **margine interno 80 su tutti
+   e quattro i lati**, **sfondi uniformi**, **nessuna sezione vuota**.
+   Il margine è **80** e non 100 perché sta sulla scala 8 del file. La misura
+   `[minY, w−maxX, h−maxY, minX]` è anche il rilevatore di sbordamenti: un margine
+   negativo *è* un componente che esce dalla sezione. Normalizzare le sezioni
+   **prima**, rifilare la riga **dopo** (normalizzare cambia le larghezze).
+   Procedura per esteso in `references/board-hygiene.md` della skill.
+   Eseguito e verificato su tutte e 8 le page di libreria il 01/08.
 6. **L'ordine del pannello Assets è alfanumerico, non quello del file.** Figma
    *«displays pages in alphanumeric order, not the order they are listed in the
    original file»*. Quindi i separatori `---` e l'ordine delle page governano la
@@ -1160,6 +1166,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~Ritiro dei vecchi header~~ | — | — | **fatto il 01/08**: sei main rimossi (`header/landing`, `header/privata`, `header/VOL-dispositive-preventivi` + `/xs`, `header/privata/xs`, `header/parti`), ghost compresi. L'utente ha svuotato «Pagine di esempio», quindi al momento della rimozione **nessuna istanza stava su una page viva**: 71 su Backup e 2 su sandbox, materiale da rifare. `main-header-DTO` era già stato demolito il 31/07. Zero residui verificati su Navigation |
 | ~~Materiale sciolto su Containment~~ | — | — | **fatto**: `.building-blocks/summary/field` stava a `(15887, −80)`, fuori da tutto. Portato dentro la sezione «Box summary», che cresce a 1152 |
 | ~~Foundations non partiva da `(0,0)`~~ | — | — | **fatto**: origine `(0, 2392)` con `Color` e `Typography` su una seconda fila. Ora fila unica da `(0,0)`, gutter 200, **ordine di lettura** (legenda, Color, Typography, Spacing, Radius, Stroke, Elevation, Breakpoint, Grid & layout) — l'eccezione all'ordine alfabetico resta quella già dichiarata |
+| ~~Uniformità di sfondi, margini e distanze~~ | — | — | **fatto il 01/08 su tutte e 8 le page.** Erano in uso **sei convenzioni di margine insieme** (0·40·64·80·100·120·160): normalizzate a **80**. Trovati e chiusi **6 sbordamenti** — `Footer` −177, `Come leggere questa tavola` −84, `Accordions` −40, `Pill showcase` −16, `Navigation - Poste.it` −9, `Abstract` −1: i due piccoli non si vedono a occhio ed erano comunque componenti fuori dalla sezione. Sfondi: `Footer` non aveva fill (→ bianco), e Foundations aveva **due grigi a un valore di distanza** (`#ededed` → `#eeeeee`). Sezione vuota `Header` su Section rimossa. Il grigio di `Cards` e `Accordions` **resta**: serve a far vedere componenti bianchi su fondo bianco, quindi porta informazione |
 | ~~`main-header-DTO` ghost~~ | — | — | non trovato in nessuna page: demolito il 31/07 col rifacimento della famiglia |
 | ~~Offcanvas senza auto-layout~~ | — | — | **fatto il 01/08**: le due varianti erano `layoutMode: NONE` con tutto in assoluto. Convertite a VERTICAL, con `side-offcanvas-body` nuovo a portare il rientro 48/24 che due fratelli non possono avere con un padding solo, e gli strati decorativi (sfondo profilo, banda pattern) in `ABSOLUTE`. Zero-shift su 18 nodi |
 | `.building-blocks/drilldown/separator` è ancora `layoutMode: NONE` | S | bassa | disegna solo una linea, ma per la direttiva auto-layout va guardato al ciclo Navigation |

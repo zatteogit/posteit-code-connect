@@ -568,6 +568,20 @@ still visibly a mess. **"No overlaps" is not the same as "in order"** — check 
 alignment and the origin too, or you will keep shipping boards that are
 technically valid and unreadable.
 
+**The single most useful measurement is a section's inner margin per side**,
+because it doubles as the overflow detector: an overflow *is* a negative margin.
+`[minY, width−maxX, height−maxY, minX]` over the children, in CSS order. All four
+equal → uniform; any negative → a component is hanging out of its section;
+different → the convention to normalise. Across 8 pages of one file it found six
+overflows (−177 … −1, the small ones invisible to the eye) and six margin
+conventions in simultaneous use. Normalising is one operation — shift so the
+minimum is the target, resize to content plus target — and it fixes both.
+
+→ **[board-hygiene.md](references/board-hygiene.md)** for the full ten-point
+gate, the normalise-then-reflow order, how to pick the margin from the file's own
+spacing scale, and the uniformity checks for backgrounds (including the two greys
+one step apart that nobody can see and every tool can).
+
 Reflow deliberately when it fires: lay the rows out on a fixed grid (margin,
 gutter within a row, a larger gap between rows), place each row at the running
 `y`, and resize the section to the content. And if a lane holds things that are
@@ -1005,6 +1019,7 @@ enforce them. Three things worth knowing from here:
 | [assets/dtcg-verify.mjs](assets/dtcg-verify.mjs) | The pipeline's CI gate. Diffs a DTCG export against the code's own token file (`.json` / `.scss` / `.css`) and separates the four divergence classes. Node, no dependencies |
 | [component-tiers.md](references/component-tiers.md) | The component ladder, the consume-only-downward rule, tier marking, bottom-up creation order, the dependency-graph census, parity with the code ladder |
 | [template-composition.md](references/template-composition.md) | The layout token tier, binding layout grids to variables, the assembly procedure that yields instances, why it fails, the acceptance gate |
+| **[board-hygiene.md](references/board-hygiene.md)** | **Run before declaring any round done.** The ten-point tidy gate at section *and* page level, the margin measurement that doubles as an overflow detector, normalise-then-reflow, uniform backgrounds, empty sections, and why none of it is cosmetic |
 | [framework-map.md](references/framework-map.md) | Where tokens live per framework (Tailwind v3/v4, Bootstrap, MUI, plain CSS, CSS-in-JS), the breakpoint cross-reference, and each one's characteristic friction with Figma |
 | [token-architecture.md](references/token-architecture.md) | Tiers, the naming taxonomy, theming, typography and motion semantics, text styles vs variables, Figma plan limits, DTCG conformance, governance |
 | [verification.md](references/verification.md) | Geometry-signature probes, before/after via stash, overflow and clipping detection, proving a zero-shift refactor. Pair it with the screenshot-dimension cross-check in §1 — the geometry API can agree with itself and still disagree with the render |
