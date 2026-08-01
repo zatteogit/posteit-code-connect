@@ -268,6 +268,23 @@ carrier before planning anything**: the fills census has always reported
 of text — which is precisely why misplaced typography work stays invisible.
 `figma-census.js` reports `textCarrier` for this.
 
+⚠ **The carrier question has a second half nobody asks: *which node*.** A value
+audit compares numbers and passes; it never asks whether the number is attached to
+the right node in the tree, and CSS has one distinction Figma has no word for —
+**margin is outside the border box, padding is inside it.** Model a margin as
+padding of the frame that carries the border and every number still matches the
+code while the border runs taller than it should. On one component that was 16px
+of extra rule at two breakpoints, invisible to a token census and to every
+per-property diff, because nothing was wrong with any single value. The fix is one
+level up: move the binding to the *parent* of the box that paints, so the space
+lands outside it.
+
+> **The tell is a relationship, not a number**: measure the painted box against its
+> container and check the difference against the code (here: bordered box 16px
+> shorter than the column at md and lg, equal at xs and sm). Ratios and offsets
+> between two nodes catch what a list of values cannot, and they are the only way
+> a "value right, structure wrong" defect ever surfaces.
+
 ⚠ **A per-node reading can be the carrier above showing through.** A TEXT node
 reports the *effective* binding, so a node wearing a style that binds `fontSize`
 reports a `fontSize` binding of its own. Counting those as per-node work gave
@@ -427,6 +444,38 @@ breakpoints at once.
   pinned to `Responsive=lg`, or a component named `…/sm-xs` pinned to `lg`, are
   findings; `breakpoint=xs` pinned to `xs` is not. Counting produced a scary
   number and four real defects.
+
+  ⚠ **Then ask whether the pin does anything at all — most suspects are inert,
+  and that turns a risky change into a provable one.** A pin only governs
+  variables that *vary across the modes of the collection it pins*. So before
+  touching one, enumerate every binding in the component's subtree, follow the
+  alias chains, and ask how many resolve to a token that differs between that
+  collection's modes. On one file the answer for all six suspects was **zero**
+  (7·7·7·7·6·9 bindings) — including a pair of legacy components the backlog had
+  flagged as "336 live instances: verify before unpinning". A pin that governs
+  no varying value **does nothing**, so removing it is a zero-render operation
+  rather than a change of appearance needing justification. Prove it anyway:
+  geometry signature before, stashed with `setSharedPluginData` so the check
+  isn't hand-copied numbers, re-read in a separate call.
+
+  **Two further classes the axis test does not catch**, both found only by
+  resolving the pin instead of reading it:
+
+  - **a pin to a mode that no longer exists** — the collection resolves, the
+    modeId is absent from `collection.modes`. It is the deleted-still-bound
+    pattern at the level of the *mode*, invisible in every picker;
+  - **a pin to a collection that is not local** — which may be a live remote
+    library, or a **deleted collection that still resolves by id** (§9). Resolve
+    it with `getVariableCollectionByIdAsync` and read `remote`: `remote: false`
+    plus absence from `getLocalVariableCollectionsAsync` means deleted, not
+    remote. On one file that pin sat on **17** components — the whole button and
+    link family — pointing at a dead `Theme` collection while a **live namesake**
+    supplied their actual colours.
+
+  Print the pin as `collectionName=modeName` and make the formatter say
+  `COLLECTION NOT LOCAL` / `MODE DOES NOT EXIST` instead of falling back to the
+  raw id. A census that prints `Theme=120:0` reads as fine; one that prints
+  `Theme=MODE DOES NOT EXIST 120:0` is a finding.
 
 **And the distinction I actually missed:** the anchor rule (§0) tells you
 *whether* something exists in the code. It says nothing about *how many
@@ -706,6 +755,8 @@ result.
 | **`layoutSizingHorizontal = 'FILL'` on an instance can report `FILL` and keep the old width** | A cloned instance stuck at 286px inside a 478px auto-layout parent, read back `sizing=FILL`, and survived a re-apply and a `layoutGrow` copy from its working twin. Replacing it with a **fresh clone of the working original** resolved to 478 immediately. When a sizing write does not converge, stop tuning properties and re-clone. |
 | **`primaryAxisSizingMode = 'FIXED'` freezes the size the frame happens to have *at that instant*** | Converting `layoutMode: "NONE"` → auto-layout, the obvious order is layout mode, then sizing mode, then padding/gap/absolute children. It is wrong: the moment you set `FIXED`, the frame has already collapsed to its hugged content with **no padding yet and every child still in flow**, and that transient number is what gets frozen. A 720-tall panel came back **570** — exactly its 546px content plus the 24px close button that had not been made `ABSOLUTE` yet — and a second one froze at the hugged 790 instead of its fixed 720. Nothing errors; the frame simply is the wrong height, and if you only diff the children you will not see it. **Set padding, gap and `layoutPositioning: 'ABSOLUTE'` first, then restore the explicit size last with `resize()`** — which sets `FIXED` on its own anyway. Baseline the *parent* boxes too, not just the leaves: here every leaf was right and only the containers had moved. |
 | **Hugging a variant: the axis depends on the layout direction** | To make variant frames hug width-bound content, a VERTICAL component wants `counterAxisSizingMode = 'AUTO'` — but on a HORIZONTAL one that same property is the **height**, and setting it collapsed a 64px bar to 32 (restored by re-binding `height` to its token). Check `layoutMode` first; the property name does not name the axis. |
+| **`skipInvisibleInstanceChildren` skips invisible children of INSTANCES, not of COMPONENTS** | The flag is documented as a performance switch and reads like one. It is also a *shape* switch, and only on one side: with it on, `row.children[0]` is the border on the main and the **content** on an instance of that same main, because the invisible border is skipped there and not here. Nothing errors; you read the wrong node under the right index and conclude a hidden element is visible and full-width. It bit a verification that had just correctly hidden a spacer by binding `visible` to a per-mode boolean. Check by name, not by index, whenever visibility is mode-driven — or turn the flag off for that read. |
+| **A frame resized to 0 still paints its stroke** | Correcting a spacer's width to `0` because the code has no inset there leaves the 1px border it carries drawing at the same place. The number is now right and the render is still wrong. **Presence is a boolean, not a zero** — bind `visible` to a per-mode BOOLEAN (§2) and fix the width as well, so the token is honest independently of visibility. The tell is that the code's rule governs *two* things at the same breakpoint (`.ps-sm-4` and `.border-sm-left` both start at the same width) while the model has only one knob. |
 | **Presentation-mode clipping mimics missing content** | With an explicit lg mode, rows bound to a width variable resolved 1200px inside variant frames fixed at 767: fedbar actions and the search circle simply were not in the export. Reads said `visible=true` and bindings were live — nothing was hidden, it was **out of bounds**. After `setExplicitVariableModeForCollection` on a main, resize/hug the variant frames and the set, or the board shows a truncated lie. |
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
 | **A "name restates its value" detector fires mostly on legitimate scale starts** | Hunting tautological primitives (`size/160` = 160) on a real collection returned 10 hits of which **9 were false**: `spacing/0`, `radius/0`, `opacity/0`, `letter-spacing/0` — an index 0 whose value is 0 is a scale start, not a defect. Exclude the zero point before reporting, or the one real finding drowns in noise you then have to defend. |
@@ -887,6 +938,28 @@ in §1 (a rule that repeats the same values is not a responsive rule). Both come
 from reading the code's *shape* instead of its *values*, and both are caught by
 the same discipline: measure the effective result, at more than one point.
 
+**The special case that generalises: at its smallest breakpoint a grid framework
+is usually fluid, so a per-mode number there is wrong by construction.** Bootstrap
+gives `.container` a width at `sm` and up and none below it; Tailwind's `container`
+behaves the same way. Below the first threshold the width *is* the viewport, so any
+token that freezes a container width — or a column fraction of one — into a single
+number at that mode is not merely inaccurate, it cannot be right: the two widths
+inside that one mode disagree with each other. On one file this explained three
+separate findings at once (two container tokens and a column-width alias), and the
+diagnosis is the same two-widths test as above, read for its *shape* rather than
+its value: **two widths in one mode that disagree, on a property with no content
+in it, means that mode has no fixed value to model.** Model it as `FILL` and say so
+in the description; the per-mode numbers start at the first breakpoint that
+declares a width.
+
+**And check what the fraction is a fraction *of*.** A token aliasing `col-8` of the
+page grid looked right because the markup really did say `col-sm-8` — but that row
+lived inside a fixed-width off-canvas panel, not the page container, so the alias
+was off by up to 475px at the widest mode. The ratio being correct is not evidence
+that the base is. Measure the rendered width and compare it against the grid you
+believe it belongs to; if they disagree, you have found the wrong parent, not a
+wrong number.
+
 **And a limit worth knowing before you promise "identical":** a run of inline
 text that changes style mid-sentence (`Stai acquistando: <strong>…</strong>`)
 cannot be split into two Figma TEXT nodes without losing something at the wrap.
@@ -959,6 +1032,51 @@ is the better default for a file mid-cleanup.
 > **Ask what the deletion was.** An accident, or a decision? Recover the first;
 > rebind the second. The tell is whether the live system has a token with the same
 > value **and** a defensible role — if it does, the dead one has nothing to add.
+
+**And when you do recover, the recovered values are not evidence — re-verify every
+one against the code.** This is the follow-up nobody schedules, and on one file it
+was catastrophic: a recovery pass restored seven tokens "with their original
+values", and a later audit against the rendered DOM found **seven of seven wrong**
+— two off by a value, two describing a rule the code does not have at all, one not
+responsive when the model said it was, and two whose only anchor sat on a different
+element entirely. Recovering a deleted token restores its numbers, not their truth:
+whatever was wrong when it was deleted is now wrong again, and it now carries a
+description asserting it as fact.
+
+> **Mark recovered tokens as unverified in `$description` at the moment you recover
+> them**, and treat that mark as a work queue. A recovered token that reads
+> `restored with the original values` is a claim about provenance dressed as a
+> claim about correctness — the two look identical six weeks later, and the second
+> is the one people act on.
+
+**Read the errors together before fixing them one by one.** Two of those tokens gave
+312 and 719 where the code gives 336 and 743 — that is `336 − 24` and `743 − 24`,
+the same gutter pair subtracted twice in both. One systematic mistake, not two
+independent slips, and knowing which it is tells you whether to check the other
+five. The pattern across a set of wrong values is worth more than any single
+correction.
+
+**A dead collection resolves too, and it can have a live namesake.** The
+deleted-still-bound pattern has a level above the variable: a *collection* absent
+from `getLocalVariableCollectionsAsync` can still be returned by
+`getVariableCollectionByIdAsync`, with `remote: false` — deleted, not remote — and
+the variables inside it still resolve for every node and every explicit mode
+pointing at it. So the tempting a-priori argument, *a deleted collection has no
+variables, therefore nothing can resolve through it*, is **false**; on one file it
+would have caused a bad write, and the thing that stopped it was a guard that
+resolved the values first (below). Worse, the file also held a **live collection
+with the same name**, so the picker showed one `Theme` and 17 components pinned to
+the other. Check membership with `collection.variableIds` *and* resolve the id —
+they answer different questions, and the second is the one that finds this.
+
+> **Make the destructive script prove its own precondition, then let it abort.**
+> `use_figma` is atomic, so a `throw` applies nothing: enumerate the bindings, count
+> the ones that resolve through the thing you are about to strip, and throw if the
+> count is not zero. This is strictly better than checking by hand first, because
+> the check and the write can never drift apart. On the run above it fired on
+> exactly one node of five and the other four went through unchanged — and the
+> node it saved turned out to be where two long-parked backlog items had been
+> living all along.
 
 Either way, do it **before** any large repointing pass, or you repoint the same
 nodes twice. And when rebinding, pick the target by *role*, not by value alone:
