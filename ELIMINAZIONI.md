@@ -1317,3 +1317,75 @@ Su Section restano **20 nodi larghi 719** — `Accordion Search`, `Content`, `Ro
 dentro `Footer > Footer Container > Main Content Container`. **Non legano niente**: è
 una composizione con la larghezza digitata a mano quando 719 era la base. Non toccati:
 non è un componente, è una tavola, e va guardata dal ciclo che la possiede. In backlog.
+
+## Sedicesimo atto (01/08): il ghost `CTA` migrato, e la famiglia giusta la decide la cascata
+
+Chiusa l'ultima voce **alta**. Le 12 istanze vive del set ghost `CTA` (`2870:9162`,
+`parent: null`, 57 varianti) sono state migrate su un componente vivo, e il ghost non
+ha più nessuna istanza su una page viva.
+
+### Trovare il bersaglio: non per nome, per cascata
+
+L'istinto era `button/text/on-light` — si chiama «CTA», è un bottone, la famiglia
+testuale esiste ed è stata verificata nel Ciclo Action. **Sarebbe stato sbagliato.**
+
+L'ancora nel kit è la stessa per entrambi gli ambiti, e le etichette Figma la
+confermano verbatim:
+
+| | markup | icona |
+|---|---|---|
+| `abstract/login` | `<a class="btn btn-xs btn-default btn-link" title="Cliente Business? Accedi qui">` | **sì**, un `<img>` `business-account.svg` dentro `<span class="icon me-1">` |
+| `abstract/vol` | `<button class="btn btn-xs btn-default btn-link" data-toggle="collapse">Mostra dettaglio</button>` | no |
+
+Quattro classi in cascata, e **l'ultima vince su quasi tutto** (`core.css:10322`):
+
+```css
+.btn.btn-link { padding: 0; font-size: 1rem; font-weight: 600;
+                line-height: 1.5rem; height: 1.5rem; border-radius: 0 !important; }
+```
+
+Quindi `.btn-link` **azzera** il `padding: 2px 0` e il `border-radius: 0.625rem` che
+`.btn-xs.btn-default:not(.btn-cta)` (`:9967`) aveva appena messo, e fissa l'altezza a
+**24**. Ed è proprio quel paio — padding e raggio — che distingue le due famiglie Figma:
+`button/text/*` modella `.btn-xs.btn-default` (raggio 10, padding 2), **`link/default`**
+modella `.btn.btn-link` (raggio 0, tipografia `component/link/md` 16/24, gap 4 =
+`.btn .icon{margin-right:.25rem}`, stati enabled/hover con `UNDERLINE`).
+
+> **Quando due classi modellano lo stesso elemento, la famiglia giusta la decide la
+> regola in cui una vince sull'altra, non la somiglianza dei nomi.** Il nome del nodo
+> («CTA»), il suo aspetto e persino la tassonomia Figma indicavano la famiglia
+> sbagliata; una riga di CSS ha ribaltato la scelta.
+
+### L'esecuzione
+
+Tre call separate, perché `swapComponent` rigenera gli id annidati e una scrittura per
+sottoalbero per chiamata è il limite (§6c della skill):
+
+1. **swap** — guardia che aborta se un nodo non è un'istanza del set ghost; label e
+   `has-icon` letti e stivati *prima*;
+2. **property + sizing** — `Label Text`, `Has Leading Icon`, `Has Trailing Icon`, e
+   `layoutSizingVertical = 'HUG'`, senza il quale l'istanza avrebbe **conservato i 50px**
+   della vecchia altezza fissa;
+3. **verifica**, in call separata.
+
+Esito: **12/12** puntano a `link/default`; etichette rese **verbatim**; l'`icon-wrap` è
+visibile sulle 4 di login e nascosto sulle 8 di VOL, esattamente come il markup;
+altezza **50 → 28** su tutte e dodici; larghezze invariate. Istanze ghost residue su
+Section: **zero**. Cancello della tavola a due livelli: pulito, nessuna sezione da
+rifilare.
+
+### Cosa resta, detto con precisione
+
+- Il ghost `CTA` **non è morto**: ha ancora **80 istanze su Backup** (e zero su sandbox
+  e Pagine di esempio). Muore con Backup, o con una migrazione esplicita di Backup —
+  non va ri-ancorato nel frattempo.
+- **`link/default` è 28 dove il kit rende 24.** Il padding verticale è `2+2` dove
+  `.btn.btn-link` dice `padding: 0; height: 1.5rem`. È su entrambe le varianti ed è
+  **legato a variabili**, quindi non è un letterale da cancellare. Non corretto qui:
+  muove ogni link del file e vuole il censimento dei consumatori. Nuova voce.
+- L'icona del kit è un **`<img>`** (`business-account.svg`), non un glifo dello sprite:
+  l'`Icon Type` delle 4 istanze di login è rimasto al default della famiglia
+  (`base/001b-arrow-forward-m`) e non è il disegno del kit. Registrato, non indovinato.
+- Nota che il ghost sbagliava anche l'**asse**, non solo l'altezza: le istanze erano
+  `size=md` dove il kit dice `.btn-xs`. Un token d'altezza corretto su quel componente
+  non avrebbe risolto niente.

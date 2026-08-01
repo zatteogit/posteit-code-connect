@@ -290,9 +290,23 @@ non il valore, il primo difetto.
 > una regolarità, **cerca il vincolo che la produrrebbe di proposito** — e se la
 > descrizione del token non lo dice, il difetto da correggere per primo è quella.
 
-**Restano**: la base della griglia a xs/sm e il ghost `CTA` (voci «alta» nuove);
-bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di esempio»
-(svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
+**Ghost `CTA` migrato il 01/08** (atto 16): le 12 istanze vive su `link/default`,
+etichette verbatim, icona solo dove il markup ce l'ha, **50 → 28**, zero istanze ghost
+su page vive (80 restano su Backup, muore con quella). Il ghost sbagliava anche l'asse
+— `size=md` dove il kit dice `.btn-xs` — quindi nessun token d'altezza l'avrebbe salvato.
+
+> **La famiglia giusta la decide la cascata, non il nome.** «CTA» sembrava
+> `button/text/*`: sbagliato. `.btn.btn-link` (`core.css:10322`) **azzera** il
+> `padding: 2px 0` e il `border-radius: .625rem` che `.btn-xs.btn-default` (`:9967`)
+> aveva appena messo, e fissa `height: 1.5rem` — ed è proprio quel paio a distinguere
+> `button/text/*` (raggio 10, padding 2) da **`link/default`** (raggio 0, 16/24, gap 4).
+> Quando due classi modellano lo stesso elemento, guarda la regola in cui una vince.
+
+Ne esce una voce nuova: **`link/default` è 28 dove il kit rende 24** (padding 2+2 contro
+`padding:0`), legato a variabili e con consumatori in tutto il file.
+
+**Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
+esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4

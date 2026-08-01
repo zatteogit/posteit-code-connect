@@ -246,6 +246,28 @@ the same script that uses them. A hand-copied node, style, collection, mode or
 variable id is a hypothesis, not a datum. Keep the first census; it is the only
 "before" you get.
 
+**When two component families could model the same element, the cascade picks one — the
+names do not.** Migrating instances off a dead component, the obvious target was the
+button family: the node was called *CTA*, it looked like a button, and the button family
+had just been verified against the code. It was the wrong family. The element carried
+four classes, and the last one (`.btn.btn-link`) **zeroed the padding and the radius**
+that the previous one (`.btn-xs.btn-default`) had just set, plus pinned an explicit
+height — and that padding/radius pair is precisely what distinguished the two candidate
+families in the design file. **Resolve the cascade to the effective value before
+choosing a target**, and let the property that differs between the candidates be the one
+you check first; a name, an appearance and even the file's own taxonomy can all point at
+the wrong one together.
+
+Two corollaries from the same migration:
+- **`swapComponent` preserves the sizing *mode*, so a fixed height survives the swap.**
+  Instances pinned to the old component's height stayed at it until
+  `layoutSizingVertical = 'HUG'` was set explicitly — the swap alone left every one of
+  them the wrong height, silently and plausibly.
+- **A dead component can be wrong on an *axis*, not just on a value.** Those instances
+  sat at `size=md` where the code says `.btn-xs`; the height token everyone was arguing
+  about could never have been right, because the variant underneath it was the wrong
+  one. Check which variant the code selects before debating what the variant measures.
+
 **A CSS-only census cannot condemn a widget as "invented".** Custom-looking
 parts (a progress fill, a value bubble, a chip) may be drawn by extra markup
 plus JS sizing rather than by the component's own CSS class — on one file the
