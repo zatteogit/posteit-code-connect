@@ -820,44 +820,87 @@ chiama «the template's own layout is a token layer» qui esiste. Manca la **doc
 Foundations ha solo Color palette e Typography. Mancano **Spacing, Elevation, Radius,
 Grid & layout**. In backlog, ed è parte del Ciclo 0.
 
-### La griglia `tech`: come e perché è fatta così (dall'autore, 01/08)
+### La griglia `tech`: come e perché è fatta così (dall'autore, 01/08 — verificata su Bootstrap)
 
 Regola d'interpretazione, non un'ipotesi: **prima di leggere un valore di
 `tech/grid/*` o `tech/container/*` come un difetto, si legge questo.**
 
-1. **La famiglia emula Bootstrap 3 dentro Figma, che non sa fare margini negativi.**
-   Nel CSS il gutter nasce da `.row{margin:0 -12}` più `.col{padding:0 12}`: una sola
-   griglia, un margine che rientra. Figma non ha margini negativi, quindi la stessa
-   cosa si esprime tenendo **due misure per ogni colonna**:
+#### 1. Il meccanismo, e il vincolo che lo produce
 
-   | famiglia | cos'è | col-12 a lg |
-   |---|---|---|
-   | `tech/grid/width/**container**/col-N` | **con gutter** — il box della colonna, compresi i 12+12 di padding | 1164 |
-   | `tech/grid/width/**content**/col-N` | **senza gutter** — il contenuto visibile, già tolti i 12+12 | 1140 |
+La famiglia **emula Bootstrap 3 dentro Figma, che non sa fare margini negativi.**
+Verificato riga per riga in `assets-da/vendor/bootstrap/css/bootstrap.css`:
 
-   Sono la stessa colonna misurata due volte, non due griglie diverse. La differenza
-   è sempre e solo 24. *(I nomi suggeriscono due griglie: è un limite del battesimo,
-   non del meccanismo.)*
+| fatto | dove |
+|---|---|
+| `box-sizing: border-box` globale | `:1070` |
+| `.container` padding 12+12, width **744 · 964 · 1164** da 768/992/1200, **nessuna width sotto 768** | `:1584-1604` |
+| `.row` margin `0 -12` | `:1611` |
+| `.col-*` padding `0 12` | `:1623-1628` |
+| le larghezze delle colonne sono **percentuali della riga** (`100%`, `50%`, `8.33333333%`) | `:1632-1667` |
 
-2. **I container hanno le dimensioni di Bootstrap.** `.container` = 744 · 964 · 1164
-   (box esterno, `border-box`, padding 12 per lato) → contenuto 720 · 940 · 1140. Sotto
-   768 Bootstrap **non dà nessuna width**: il container è fluido e vale la viewport.
+Ne segue l'aritmetica esatta, e sono due misure per la stessa colonna:
 
-3. **I viewport seguono i breakpoint; quelli *di default* sono di prototipazione.**
-   `tech/container/default-width` (390 · 744 · 964 · 1164) porta, a xs, una larghezza
-   scelta per prototipare in Figma — non una soglia che il kit dichiari. Da sm in su
-   coincide col container Bootstrap perché lì il container *è* un numero fisso.
+```
+riga        = box del .container            (i -12 restituiscono i 24 del padding)
+box col-N   = (N/12) × box del .container   ← CON gutter
+contenuto   = box col-N − 24                ← SENZA gutter
+```
 
-**Cosa ne discende, e che è la sola cosa da correggere.** La base della griglia è il
-container del breakpoint. È giusta a **md** (964) e **lg** (1164). A **sm** vale 743
-dove il kit — e `tech/container/default-width` nello stesso file — dicono **744**, e la
-colonna sm è la colonna xs copiata: difetto oggettivo, 1px, senza margini
-d'interpretazione. A **xs** vale 743, che non è né la viewport di default (390) né la
-cima della banda (767): lì il kit **non ha una risposta**, perché il container è
-fluido — quindi la base a xs è una **scelta di prototipazione da dichiarare**, non un
-valore da dedurre. Le due candidate coerenti col resto dell'impianto sono `390`
-(la viewport di default, con gutter → 366 senza) e `767` (la cima della banda, con
-gutter → 743 senza). **È una decisione, non una misura: v. Parcheggio.**
+| famiglia | cos'è | col-12 a lg |
+|---|---|---|
+| `tech/grid/width/`**`container`**`/col-N` | **con gutter** — il box della colonna | 1164 |
+| `tech/grid/width/`**`content`**`/col-N` | **senza gutter** — il contenuto visibile | 1140 |
+
+**È un compromesso, ed è quello giusto:** senza margini negativi le due misure non si
+ricavano l'una dall'altra dentro un frame, quindi vanno tenute entrambe. La costante 24
+fra le due famiglie **è il gutter**. *(I nomi suggeriscono due griglie diverse: è un
+limite del battesimo, non del meccanismo.)*
+
+#### 2. Il limite del compromesso: una base sola
+
+**In Bootstrap qualunque colonna si può ridividere in 12.** Una riga annidata vale il
+**box** della colonna che la contiene, e da lì si ricomincia. Perciò:
+
+> **il box (con gutter) è la misura *componibile* — si moltiplica; il contenuto (senza
+> gutter) è *terminale*.** `col-6` dentro `col-10` a md fa `(6/12)×(10/12)×964 = 401,67`,
+> e quel numero **nella tabella non c'è**.
+
+Misurato dal DOM su `assistenza-recupero-credenziali.shtml` a md, e combacia con
+l'aritmetica alla seconda cifra:
+
+```
+.container 964 → .row 964 → .col-md-10 803,33 → .row annidata 803,33
+                → .col-xs-12 803,33 → contenuto 779,33
+```
+
+La famiglia porta **una base sola**, quindi copre il primo livello di annidamento
+(`container/col-10` a md = 803, ed è proprio quello). Più a fondo il numero **va
+calcolato, non cercato qui.** Ed è anche il motivo per cui prima di legare uno di
+questi token bisogna verificare **di quale contenitore** la colonna sia davvero una
+frazione: precedente già pagato, `component/card/wizard/content-width`, giusta di
+rapporto e sbagliata di base perché la riga viveva in un offcanvas largo 548 fisso.
+
+#### 3. I viewport
+
+Seguono i breakpoint, ma **quelli di default sono di prototipazione**:
+`tech/container/default-width` (390 · 744 · 964 · 1164) a xs porta una larghezza scelta
+per prototipare in Figma, non una soglia che il kit dichiari. Da sm in su coincide col
+container Bootstrap perché lì il container *è* un numero fisso.
+
+#### 4. Cosa resta da correggere, e sono due cose di natura diversa
+
+La base è il box del `.container` del breakpoint. **Combacia su tutte e 12 le colonne a
+md (964) e lg (1164).**
+
+- **A `sm` è un difetto oggettivo, di 1px.** In file vale 743; il vero è **744**. La
+  prova non è il col-12 ma la *forma dell'errore*: con base 744 tornano le colonne 1-6 e
+  sbagliano le 7-12 (`col-7` 434 contro 433, `col-12` 744 contro 743); con base 743
+  tornano tutte e dodici. Ed è la **colonna xs copiata tale e quale**. Il DOM misura
+  **744** a 768, 900 e 991, e `tech/container/default-width` dice 744 nello stesso file.
+- **A `xs` non c'è un vero da trovare.** Il `.container` è fluido, quindi una base fissa
+  è una **scelta di prototipazione da dichiarare**, non un valore da dedurre. Oggi vale
+  743, che non è né la viewport di default (**390** → 366 senza gutter) né la cima della
+  banda (**767** → 743 senza gutter). **È una decisione: Parcheggio n. 12.**
 
 ## Ciclo Action ⬅ aperto (iniziato il 30/07 sera)
 
@@ -1196,7 +1239,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | ~~**6 token «recuperati il 31/07» mai confrontati col kit**~~ — **controllati tutti il 01/08: sette su sette sbagliati** | — | — | Misurati su **54 pagine di produzione × 8 larghezze** (atto 13). Nessuno reggeva intero. **La firma dell'errore vale più dei numeri**: `inner-min-width` a xs dà 312 dove il giusto è 336, `inner-max-width` dà 719 dove il giusto è 743 — cioè **336−24** e **743−24**, il gutter pair sottratto **due volte** in entrambi. Errore sistematico, non due sviste. E prima del numero, un errore di forma: **a xs il container del kit è fluido**, il contenuto vale `viewport−24`, quindi non è un valore per modo ma un FILL. Da sm in su 720·940·1140 **confermati**, con `min` = `max`. Restano aperte le tre voci sotto |
 | ~~**`tech/container/inner-{min,max}-width`: da rimodellare a xs**~~ | — | — | **fatto il 01/08, e la diagnosi del 31/07 aveva il locus sbagliato**: 719 non era un refuso di questo token ma **il valore che tutta la famiglia `tech/grid/width/*` porta a xs**. Misurato dal DOM su 2 pagine di produzione × 13 larghezze: il `.container` è **fluido a xs**, poi 744/964/1164 esterni → 720/940/1140 di contenuto; **743 compare una volta sola** (contenuto a 767) e **719 non compare mai**. Corretti al solo modo xs: min 312 → **336**, max 719 → **743**. Firma geometrica riletta in call separata su **36 nodi** (Containment + Section): **zero differenze** su `width`, `height` e `absoluteRenderBounds` — si sono mossi solo i clamp. Atto 14 |
 | ~~**`button/default/height-md` = 50 non esiste nel kit**~~ | — | — | **fatto il 01/08, e la riga di backlog era sbagliata su tre punti.** (1) Non sono solo i `CTA` di `abstract/login`: 4 stanno lì, **8 in `abstract/vol`**. (2) **Esistono due variabili con lo stesso nome**: `Responsive:button/default/height-md` (356:1953) e `Component:button/default/height-md` (11353:43) — collisione di vocabolario, come `neutral/95` e le due `Theme`. (3) I 12 non erano legami ma **override d'istanza che ripetevano un valore già portato dal main** (le varianti `style=link` del set `CTA` legano quella di `Responsive`). Rimossi tutti e 12 con guardia «istanza == main», **0 differenze geometriche, 0 residui** su Section, Action, Pagine di esempio. Il token ha ora **zero legami su page vive** (8 su Backup): ritirabile, non cancellato per non fabbricare un deleted-still-bound. Atto 14 |
-| **La base della griglia è sbagliata a sm (1px, oggettivo)** — 24 token | M | **alta** | ⚠ Leggere prima «La griglia `tech`: come e perché è fatta così»: le due famiglie sono **con/senza gutter**, non due griglie, e la doppia misura esiste perché **Figma non sa fare margini negativi**. La base è il container del breakpoint: giusta a md (964) e lg (1164); a **sm vale 743 dove il vero è 744**, e la colonna sm è **la colonna xs copiata**. Lo smentisce `tech/container/default-width` nello stesso file. Verificato colonna per colonna: `743×7/12 = 433,4 → 433`, che è il valore in file; con 744 verrebbe 434. Raggio d'azione: **47 legami** a `content/col-12` su Containment, 15 a `content/col-6`, più Section e Pagine di esempio — ma quasi tutti i nodi sono `FIXED`, quindi la resa dovrebbe restare invariata: da provare con firma geometrica |
+| **La base della griglia è sbagliata a sm (1px, oggettivo)** — 24 token | M | **alta** | ⚠ Leggere prima «La griglia `tech`: come e perché è fatta così»: le due famiglie sono **con/senza gutter**, non due griglie, e la doppia misura esiste perché **Figma non sa fare margini negativi**. La base è il box del `.container` del breakpoint: **combacia su tutte e 12 le colonne a md (964) e lg (1164)**; a **sm vale 743 dove il vero è 744**, e la colonna sm è **la colonna xs copiata**. La prova è la *forma* dell'errore: con base 744 tornano le colonne **1-6** e sbagliano le **7-12** (`col-7` 434 contro 433, `col-12` 744 contro 743), con base 743 tornano tutte e dodici. Il DOM misura **744** a 768·900·991, e `tech/container/default-width` dice 744 nello stesso file. Raggio d'azione: **47 legami** a `content/col-12` su Containment, 15 a `content/col-6`, più Section e Pagine di esempio — ma quasi tutti i nodi sono `FIXED`, quindi la resa dovrebbe restare invariata: da provare con firma geometrica |
 | **La base della griglia a xs è una decisione, non una misura** | M | media | A xs il `.container` di Bootstrap **non ha nessuna width**: è fluido. Quindi una base fissa a xs non è deducibile dal kit — è una **scelta di prototipazione da dichiarare**. Oggi vale **743**, che non è né la viewport di default (**390** → 366 senza gutter) né la cima della banda (**767** → 743 senza gutter). Le descrizioni dei 24 token lo dichiarano già. Da decidere insieme al punto sopra, non separatamente: **Parcheggio n. 12** |
 | **Le board disegnate a 719 restano da ridisegnare** | M | media | 719 non compare **mai** nel DOM reso (13 larghezze × 2 pagine): è la vecchia base xs materializzata come larghezza di board. Interessa `banner-campagna` ×2, `pill-showcase` ×2 (**letterale**, non legame), `Card/bg/default` ×2, `Card/bg/config-01`, `Card/call/default`. Segue la decisione sulla base xs, e richiede il cancello d'ordine (rifilare le sezioni dopo il ridisegno) |
 | **Il set `CTA` (2870:9162) è un ghost con 57 varianti, e le sue altezze non hanno ancora** | M | **alta** | `parent: null`, 12 istanze vive tutte su Section (`abstract/login`, `abstract/vol`). Nel kit quei due elementi sono **lo stesso bottone**, `.btn.btn-xs.btn-default.btn-link`, reso **24px** costanti a 13 larghezze — etichette verbatim («Cliente Business? Accedi qui», «Mostra dettaglio»/«Nascondi dettaglio»). Il set dà **50** a `size=md|lg` e **34** a `size=xs`: nessuna delle due è 24. Cura nell'ordine giusto (capitoli 1-3): **migrare le istanze** sulle famiglie bottoni rifatte nel Ciclo Action, già verificate contro il kit, e lasciare morire il ghost — **non** ri-ancorarlo. Nota: il login **non ha nessun CTA primary dentro l'abstract**, l'«Accedi» vero sta in `#content-main` |

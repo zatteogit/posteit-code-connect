@@ -259,6 +259,17 @@ verdict, not after.
 > distinguished only by asking what the system was emulating.** Before calling a
 > regularity drift, look for the platform constraint that would produce it on purpose.
 >
+> **A tabulated grid family can only carry one base, and the composable measure is the
+> one *with* the gutter.** Because a nested row spans its parent column's *border box*
+> (the negative margins give the padding back), column widths **multiply**: a col-6
+> inside a col-10 is `(6/12)×(10/12)×base`. So the with-gutter number chains and the
+> without-gutter number is terminal — and a table indexed by column count covers the
+> first level of nesting and nothing below it. Two consequences worth stating in the
+> `$description` rather than leaving to be rediscovered: deeper nestings must be
+> *computed*, not looked up; and before binding any of these tokens you must check
+> **which container the column is a fraction of** — the ratio being right is no evidence
+> that the base is (§7).
+>
 > The reason it was mistakable is the finding that outranks it: **all 24 descriptions
 > came from a template that said "gutters included" on *both* families** — asserting the
 > same thing of two tokens whose entire difference is that. The rationale that made the

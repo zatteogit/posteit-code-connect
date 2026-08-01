@@ -245,18 +245,30 @@ prova più forte di uno che compare**.
 
 ## La griglia `tech`, dall'autore (01/08) — leggere prima di chiamarla difettosa
 
+Verificata su `bootstrap.css`: `border-box` globale (:1070), `.container` pad 12+12 e
+744/964/1164 da 768/992/1200 e **nessuna width sotto 768** (:1584-1604), `.row` margin
+`0 -12` (:1611), `.col` pad `0 12` (:1623-1628), larghezze in **percentuale della riga**.
+
+```
+riga = box del .container   |   box col-N = (N/12)×riga (CON gutter)   |   contenuto = box−24 (SENZA)
+```
+
 - Le due famiglie `tech/grid/width/{container,content}/col-N` sono **la stessa colonna
   misurata due volte, con e senza gutter** — non due griglie. Esistono perché **Figma
-  non sa fare margini negativi**: il gutter del CSS nasce da `.row{margin:0 -12}` +
-  `.col{padding:0 12}`, e senza margini negativi si esprime solo tenendo le due misure.
-  **La costante 24 fra le due famiglie è il gutter, ed è voluta.**
-- I container hanno **le dimensioni di Bootstrap**: 744 · 964 · 1164 (box esterno,
-  padding 12/lato) → contenuto 720 · 940 · 1140. Sotto 768 **nessuna width**: fluido.
+  non sa fare margini negativi**. **La costante 24 fra le due famiglie è il gutter**,
+  ed è voluta. È un compromesso, ed è quello giusto.
+- **Il limite del compromesso: una base sola.** In Bootstrap qualunque colonna si
+  ridivide in 12, e la riga annidata vale il **box** della colonna madre → **il box
+  (con gutter) è la misura *componibile*, si moltiplica; il contenuto è *terminale*.**
+  `col-6` dentro `col-10` a md fa 401,67 e **nella tabella non c'è**. Misurato:
+  `.container 964 → col-md-10 803,33 → riga annidata 803,33 → col-xs-12 803,33 →
+  contenuto 779,33`. Oltre il primo livello il numero **va calcolato, non cercato**.
 - I viewport seguono i breakpoint, ma **quelli di default sono di prototipazione**
   (`tech/container/default-width` xs = 390 perché su 390 si prototipa).
 
-Ne restano **due cose da fare, di natura diversa**: a `sm` la base vale 743 dove il
-vero è **744** — difetto oggettivo, lo smentisce `default-width` nello stesso file;
+Ne restano **due cose di natura diversa**: a `sm` la base vale 743 dove il vero è
+**744** — difetto oggettivo, e la prova è la forma dell'errore (con 744 tornano le
+colonne 1-6 e sbagliano le 7-12; con 743 tornano tutte, ed è la colonna xs copiata);
 a `xs` il kit **non ha un vero** (container fluido), quindi la base è una **scelta di
 prototipazione** fra 390 e 767 → **Parcheggio n. 12**, non un bug. Le descrizioni dei
 24 token, che dicevano «gutter inclusi» su *entrambe* le famiglie, sono state riscritte:

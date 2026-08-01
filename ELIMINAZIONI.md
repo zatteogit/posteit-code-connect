@@ -1193,3 +1193,52 @@ nessuna parte, ed è il motivo per cui l'ho letta come un errore. Riscritte tutt
 > reso senza margini negativi. **Prima di chiamare deriva una regolarità, cerca il
 > vincolo che la produrrebbe di proposito**: se la descrizione del token non lo dice,
 > il difetto da correggere per primo è la descrizione.
+
+### Verifica su Bootstrap, e il limite del compromesso
+
+Rilettura richiesta prima di scrivere, fatta su
+`assets-da/vendor/bootstrap/css/bootstrap.css`: `box-sizing: border-box` globale
+(`:1070`), `.container` padding 12+12 con width 744/964/1164 da 768/992/1200 e
+**nessuna width sotto 768** (`:1584-1604`), `.row` margin `0 -12` (`:1611`), `.col-*`
+padding `0 12` (`:1623-1628`), larghezze delle colonne in **percentuale della riga**
+(`:1632-1667`). L'aritmetica esatta:
+
+```
+riga      = box del .container            (i -12 restituiscono i 24 del padding)
+box col-N = (N/12) × box del .container   ← CON gutter
+contenuto = box col-N − 24                ← SENZA gutter
+```
+
+**Il difetto a `sm` regge, e la prova migliore non è il col-12 ma la forma
+dell'errore.** Con base **744** tornano le colonne 1-6 e sbagliano le 7-12 (`col-7`
+434 contro 433, `col-12` 744 contro 743); con base **743** tornano tutte e dodici. Una
+base sbagliata si riconosce così: non da uno scarto isolato ma da uno scarto che
+**compare a metà scala**, dove l'arrotondamento smette di coprirlo. Il DOM misura
+744 a 768, 900 e 991.
+
+**E il limite che l'autore ha nominato, che è la parte più utile.** Le misure
+sottintendono la griglia del `.container` **di pagina**, ma in Bootstrap qualunque
+colonna si ridivide in 12: una riga annidata vale il **box** della colonna che la
+contiene, e da lì si ricomincia. Quindi:
+
+> **Il box (con gutter) è la misura componibile — si moltiplica; il contenuto (senza
+> gutter) è terminale.** `col-6` dentro `col-10` a md fa `(6/12)×(10/12)×964 = 401,67`,
+> e quel numero nella tabella **non c'è**.
+
+Verificato contro il DOM su `assistenza-recupero-credenziali.shtml` a md, e combacia
+alla seconda cifra:
+
+```
+.container 964 → .row 964 → .col-md-10 803,33 → .row annidata 803,33
+                → .col-xs-12 803,33 → contenuto 779,33
+```
+
+La famiglia porta **una base sola**: copre il primo livello (`container/col-10` a md =
+803, ed è proprio quello) e non i successivi. È anche la spiegazione strutturale del
+precedente già pagato — `component/card/wizard/content-width`, giusta di rapporto e
+sbagliata di base perché la riga viveva in un offcanvas largo 548 fisso: non era una
+svista isolata, è **la classe di errore che questo compromesso lascia aperta**.
+
+E probabilmente è anche l'origine di 743 a xs: 743 è il *contenuto* alla cima della
+banda, cioè un numero **senza gutter** messo in un ruolo di **base**, che le richiede
+**con**. Lo stesso scambio, un piano più su.
