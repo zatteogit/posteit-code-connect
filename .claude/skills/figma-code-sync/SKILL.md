@@ -30,6 +30,17 @@ Drift does not arrive through malice. It arrives through detaching, overriding
 and one-off fixes made under time pressure. Governance documents do not stop it;
 ratchets and censuses do — make the right way the path of least resistance.
 
+> **The design system's own showcase is an anchor source, and the one people forget.**
+> A kit that ships demo/gallery pages *names its components in prose* — section
+> headings, HTML comments, `title` attributes, sample copy. That naming is the system
+> declaring what it considers a component, and it matches the design file's vocabulary
+> far better than class names do. On one census four families sat on the "delete"
+> candidate list until the showcase was read: they were titled there in full
+> («Cards Comparison», «Cards Appuntamento consulente»). **A component named in the
+> showcase is anchored even when it has no dedicated CSS class** — the class may simply
+> be a modifier of a base one. Grep the showcase *before* writing "no anchor found";
+> it costs one search and it is the cheapest evidence in the whole method.
+>
 > **Regola dell'ancora (censimento inverso, 30/07)**: prima di condannare un
 > componente Figma come «inventato», cercare l'ancora nel kit anche nelle
 > **stringhe di contenuto visibile** (testi, label) e negli **equivalenti

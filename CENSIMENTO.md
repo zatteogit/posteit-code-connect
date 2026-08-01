@@ -28,6 +28,33 @@ Due inventari indipendenti, entrambi in sola lettura, poi un join meccanico
 2. nome Figma normalizzato **uguale** a una classe — 14
 3. **contenimento** fra nome e classe — 29 (i più fragili, da rileggere a mano)
 
+### ⚠ La settima fonte, aggiunta dopo il primo giro: **lo showcase**
+
+Il kit ha pagine di vetrina che **nominano a parole** i componenti —
+`pages/ui-elements-{components,cards,form,applicative-components}.shtml` e `index.shtml`.
+Le loro intestazioni sono **il nome che il kit da' al componente**, ed e' una fonte che
+il primo giro del join **non guardava**.
+
+Non e' un dettaglio: **invalida parte della lista «da togliere»**. Quattro candidati
+sono nominati esplicitamente nello showcase.
+
+| titolo nello showcase | famiglia Figma | era classificata |
+|---|---|---|
+| «Cards Appuntamento consulente» | `.pattern/card/appointment/consultant` | candidata da togliere |
+| «Cards Comparison (Center mode)» | `Card/comparison/default` | candidata da togliere |
+| «Cards Bg (Config-01 - Stretch mode)» | `Card/bg/config-01-stretch` | candidata da togliere |
+| «Cosa ti serve per richiedere Postepay Digital» | `cosa-ti-serve` | candidata da togliere |
+
+Piu' «Pills Showcase - Vetrina (Left/Right)» per `pill-showcase` e «Banner di campagna
+(Left, Carousel)» per `banner-campagna`.
+
+> **Un componente nominato nello showcase e' ancorato, anche senza una classe CSS
+> dedicata.** Lo showcase e' la dichiarazione che il kit fa di se': cercarvi il nome
+> costa un grep e vale piu' di qualunque somiglianza fra identificatori. Da qui in poi
+> e' la **fonte 7** della regola dell'ancora, e va cercata **prima** di scrivere «non
+> trovata» — non solo negli `<h2>`, ma nei commenti HTML, negli attributi `title` e nelle
+> stringhe di contenuto.
+
 **Limiti, dichiarati perché cambiano la lettura dei numeri**
 
 - **I ghost non sono rilevabili con questo metodo.** Il flag `ghost=no` su tutte e 201
@@ -161,6 +188,12 @@ team, non per svista.
 ---
 
 ## 6. DA TOGLIERE — **candidati, non verdetti**
+
+> ⚠⚠ **Questa lista e' gia' stata smentita in parte.** Il primo giro non guardava lo
+> showcase (§1): **almeno quattro** dei candidati qui sotto sono nominati per esteso in
+> `pages/ui-elements-*.shtml`. La lista resta utile come *ordine di verifica*, non come
+> elenco di condanne — ed e' esattamente il motivo per cui non ne e' stata eseguita
+> nemmeno una riga.
 
 ⚠ Ogni riga va verificata con la **regola dell'ancora** prima di toccarla: cercare in
 `core.css`, CSS app, vendor, **tutti** i markup, il JS, le **stringhe di contenuto
