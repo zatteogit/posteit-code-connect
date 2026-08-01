@@ -133,6 +133,23 @@ success:
 > **If the census says it landed but it looks wrong, the census measured the
 > wrong thing.** Believe the eye, then go find what the check is not reading.
 
+> **And the third case: the census says it did *not* land, and the reason is that the
+> nodes are invisible.** Figma does not lay out what it does not render, so an invisible
+> node's declared `width`/`height` keeps its pre-change value indefinitely — a component
+> fix propagates to every visible consumer and to none of the hidden ones, and a
+> height census reports that as a partial failure. On one file a padding fix moved
+> 32 of 80 instances; the 48 "stuck" had an identical profile to the 32 (same sizing
+> mode, same binding, same resolved padding, same parent) and the arithmetic was
+> impossible — children 24 tall, padding 0, height 28. Re-applying the sizing mode
+> changed nothing, which is the tell that it is not a stale-layout bug: **there is
+> nothing to lay out.** The field that separated them was
+> `absoluteRenderBounds === null` while `absoluteBoundingBox` still reported a box.
+> Split any propagation census by *effective* visibility — the node **and every
+> ancestor** — before calling a fix incomplete, and confirm with a reversible probe:
+> reveal one, read the height (it corrects the instant it becomes visible), hide it
+> again. This is the twin of `skipInvisibleInstanceChildren` (§6a): there the flag
+> hides nodes from you, here it hands them to you with a stale number inside.
+
 Both failures on one file came from this direction, not from silent no-ops. A
 guard read stroke **weights** without asking whether a stroke paint existed —
 weight 1 with no paint draws nothing, so it reported two borders that were not

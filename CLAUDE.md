@@ -9,6 +9,13 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
 ## Regole non negoziabili (direttive utente)
 
+- **Il criterio è sempre la fedeltà di resa rispetto al kit.** Quando una scelta mette
+  la fedeltà contro qualcos'altro — praticità d'uso, costo di migrazione, raggio
+  d'azione, numero di consumatori da verificare — **vince la fedeltà**. Il raggio
+  d'azione non è una ragione per non correggere: è una ragione per correggere **con la
+  firma geometrica e il cancello d'ordine**. La praticità resta un criterio solo dove
+  la fedeltà non discrimina (es. a xs il container è fluido e *nessun* numero per modo
+  è fedele: lì si sceglie con altri argomenti, e si dichiara che è una scelta).
 - **Bidirezionale**: se è nel kit e non in Figma si crea; se è in Figma e non
   nel kit **si elimina** — ma prima la *regola dell'ancora* (SKILL §0): cercare
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di

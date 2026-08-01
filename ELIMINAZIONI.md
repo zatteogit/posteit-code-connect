@@ -1389,3 +1389,58 @@ rifilare.
 - Nota che il ghost sbagliava anche l'**asse**, non solo l'altezza: le istanze erano
   `size=md` dove il kit dice `.btn-xs`. Un token d'altezza corretto su quel componente
   non avrebbe risolto niente.
+
+## Diciassettesimo atto (01/08): `link/default` a 24, e i 48 che «non si erano mossi»
+
+Direttiva dell'utente, ora regola permanente: **il criterio è sempre la fedeltà di resa
+rispetto al kit**, e il raggio d'azione non è una ragione per non correggere — è una
+ragione per correggere con la firma geometrica e il cancello d'ordine. Applicata subito
+alla voce che avevo appena parcheggiato proprio su quell'argomento.
+
+### La correzione
+
+`.btn.btn-link` (`core.css:10322`) dice `padding: 0; height: 1.5rem`. In Figma
+`link/default` aveva `paddingTop`/`paddingBottom` legati a `.Primitives:spacing/1-4` = 2,
+e rendeva **28**. Ripuntati su `.Primitives:spacing/0` — **lo stesso token che
+sinistra e destra già usavano sullo stesso nodo**, quindi la correzione estende una
+coerenza che c'era già invece di introdurre un carrier nuovo.
+
+Guardia prima della scrittura: aborta se i due padding non sono legati esattamente a
+`spacing/1-4`, se non valgono 2, se sinistra/destra non sono già su `spacing/0`, o se
+`spacing/0` non risolve 0 in **ogni** modo.
+
+Censimento dei consumatori su otto page: **92 istanze**, e solo due page le hanno —
+Containment 80, Section 12. Navigation, Feedback, Input, Overlays, Data display e
+Pagine di esempio: zero.
+
+Esito: **44 su 44 istanze visibili** passate da 28 a **24**, larghezze invariate, tavola
+pulita a due livelli su entrambe le page.
+
+### I 48 che sembravano non essersi mossi — e sono la trappola
+
+Il primo controllo diceva `28→24: 32` e `28→28: 48` su Containment. Profilo identico fra
+i due gruppi: tutti `HUG`, tutti con padding 0 già applicato, tutti legati a `spacing/0`,
+nessuno dentro un'istanza. Aritmeticamente impossibile: figli alti 24, padding 0,
+altezza 28.
+
+Il forzaggio (`FIXED` → `HUG`) **non ha cambiato niente**, il che escludeva il ricalcolo
+in ritardo. La risposta stava in un campo che il censimento delle altezze non guardava:
+
+> `absoluteRenderBounds: **null**` sul fermo, `24` sul mosso.
+
+**Figma non ricalcola il layout di ciò che non rende.** I 48 sono nodi **invisibili** —
+metà di coppie di visibilità — e la loro `height` dichiarata resta al valore
+pre-modifica a tempo indefinito. Separazione perfetta al controllo: 48 fermi = 48
+invisibili, 32 mossi = 32 visibili, zero eccezioni in entrambe le direzioni.
+
+Verificato con una **sonda reversibile** invece di dedurlo: reso visibile uno dei 48,
+la sua altezza è passata a **24** nello stesso istante; riletta in call separata come
+24; rimesso invisibile e sonda cancellata.
+
+> **Un censimento che conta le altezze dichiarate riporterà come «non cambiati» tutti i
+> sottoalberi invisibili.** La spia è `absoluteRenderBounds === null` mentre
+> `absoluteBoundingBox` un valore ce l'ha. Prima di chiamare fallita una propagazione,
+> **spezza il censimento per visibilità effettiva** — il nodo *e ogni antenato* — e
+> ricorda che forzare il sizing non serve, perché non c'è niente da impaginare.
+> È il gemello di `skipInvisibleInstanceChildren`: lì il flag ti nasconde i nodi, qui
+> te li mostra con dentro un numero vecchio.
