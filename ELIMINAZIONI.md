@@ -715,3 +715,82 @@ descrizione che mente è peggio di nessuna descrizione.
 `start-script.js` ma in nessun markup; `panel-cards-default-cp` e
 `cards-default-icon-00a2.html` sono include che **nessuna pagina include**;
 `bg-config-default` nudo esiste solo nella demo `ui-elements-cards`.
+
+## Dodicesimo atto (01/08): i pin del modo, censiti fino in fondo
+
+Il censimento dei pin del 01/08 mattina copriva **sei page su quattordici**
+(Action, Navigation, Containment, Data display, Input, Section) e lo dichiarava.
+Chiuso il buco: censite anche **Feedback, Overlays, Foundations, Pagine di
+esempio, Backup, sandbox**. Copertura ora **completa**.
+
+### Le sei page mancanti: nessun difetto nuovo della forma nota, due classi nuove
+
+| page | componenti | pin | esito |
+|---|---|---|---|
+| Feedback | 123 | 71 | tutti legittimi: `state=…, breakpoint=xs` pinnato a `xs` *è* quel modo |
+| Overlays | 15 | 4 | legittimi (`Modal / breakpoint=X` → X) |
+| Foundations | 0 | 0 | nessun componente |
+| Pagine di esempio | 0 | 0 | nessun componente |
+| sandbox | 0 | 0 | nessun componente |
+| Backup | 126 | 99 | quasi tutti legittimi, **3 anomalie** (sotto) |
+
+Conferma della regola già scritta nella skill: **contare i pin sovrastima**. La
+stragrande maggioranza è il modo con cui una variante rende come se stessa.
+
+### Classe nuova 1: pin a un modo che non esiste più
+
+Tre varianti su Backup — `Homepage / breakpoint=lg`,
+`template-scheda-prodotto-glossario / breakpoint=lg`,
+`template-Scheda prodotto - Approfndimento - 1.10 / breakpoint=lg` — sono
+pinnate a `Responsive` con modeId **`4551:0`**, che **fra i modi della
+collection non c'è**. La collection si risolve, il modo no: è il fratello,
+a livello di *modo*, del deleted-still-bound. Nessun picker lo mostra e niente
+sullo schermo sembra sbagliato. Su Backup, quindi si ritira con la page — ma la
+forma va cercata altrove.
+
+### Classe nuova 2: pin a una collection non locale
+
+`.atom/list/content-item` (Navigation, `590:5096`) è un COMPONENT_SET con assi
+`icon-variant · label · state` pinnato a
+`VariableCollectionId:120:8381`, modo `120:0` — **collection non risolta** da
+`getLocalVariableCollectionsAsync`. È il difetto canonico (pin su un asse che
+non è l'asse di varianti) **e** punta a qualcosa che da qui non si legge. Dà un
+locus preciso alla voce di backlog «alcuni set legano una collection non locale»:
+non è un legame, è un **pin**.
+
+### I difetti noti: erano tutti inerti, ed è stato dimostrato
+
+`.legacy/accordion-header/search/child` (varianti `state=closed|open` pinnate a
+**lg**), `/parent` (`state=close|open` pinnate a **sm** — e i due discordavano),
+`.atom/accordion-header/VOL/open/true` (pinnata a **xs**, nome senza
+breakpoint, **non era nella lista dei quattro**) e
+`.atom/carousel-servizio/sm-xs` (pinnata a **lg** mentre il nome dice `sm-xs`).
+
+Il backlog diceva «336 istanze vive: verificare prima di spinnare». Verificato,
+e la risposta è netta: **enumerati tutti i legami dei sei sottoalberi — 7·7·7·7·6·9 —
+nessuno risolve un token che vari fra i modi di `Responsive`**, seguendo anche
+le catene di alias. Un pin che non governa nessun valore variabile non fa
+niente: toglierlo è un'operazione a **resa invariata**, e non un cambio di resa
+da giustificare.
+
+Prova, non impressione: firma geometrica presa **prima**, stivata sul nodo con
+`setSharedPluginData` (così la verifica non passa da numeri ricopiati a mano),
+riletta **in una call separata** dopo la scrittura.
+
+- Containment, 7 nodi (4 varianti legacy + l'atomo VOL + i 2 set contenitori):
+  **0 differenze** su larghezza, altezza, bounding box e box di ogni figlio.
+- Section, `.atom/carousel-servizio/sm-xs`: main **identico** e **18 istanze su
+  18** identiche.
+
+`.atom/accordion-header/closed/lg` resta pinnata a `lg` **di proposito**: il nome
+dichiara il breakpoint, quindi il pin è il modo in cui rende come se stessa.
+
+**Limite dichiarato**: la prova geometrica copre i main su Containment e le 18
+istanze su Section. Le istanze dei due `.legacy/` sulle altre page non sono state
+misurate una per una — l'argomento che le copre è quello dell'enumerazione dei
+legami, non una misura diretta.
+
+**Nota, non difetto**: `progress-livello-profilo / breakpoint=lg-md-sm` (Feedback)
+è pinnata a `lg`. Il nome contiene `lg`, quindi il pin non contraddice il nome —
+ma quella variante dichiara di valere anche per md e sm, e a quei due modi rende
+comunque i valori di lg. Diverso dai quattro difetti, e da guardare al ciclo.
