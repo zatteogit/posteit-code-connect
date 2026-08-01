@@ -1,0 +1,32 @@
+page	nome	tipo	tier	varianti	assi	istanze_diretta	ha_descrizione	larghezze
+Action	.atom/button-group/chip/multiple	SET	atom	4	State Selected Checked	5	si	102
+Action	.atom/button-group/chip/single	SET	atom	4	State Selected Checked	20	si	102
+Action	button/text/on-light	SET	pubblico	16	Size Margin State Icon Position	38	si	130 88 80
+Data display	Figure/Table	SET	pubblico	2	placement	0	si	800
+Data display	.building-blocks/table/row	SET	building-block	28	columns type state	12	si	800
+Data display	.atom/table/caption	COMPONENT	atom	1		4	si	800
+Data display	.atom/table/figcaption	SET	atom	5	placement bordered surface	2	no	800
+Feedback	progress-bar	SET	pubblico	5	step	1	si	1025
+Feedback	progress-bar/blu-stimato-25%	COMPONENT	pubblico	1		0	no	1025
+Feedback	progress-bar/blu-reale-extra	COMPONENT	pubblico	1		0	no	1025
+Feedback	stepper	COMPONENT	pubblico	1		12	no	627
+Feedback	.atom/tag	SET	atom	7	tone	26	si	78
+Feedback	.atom/message/state	SET	atom	4	state	0	si	20
+Input	.atom/slider-item	SET	atom	4	state valued	4	si	24
+Input	toggle/group	SET	pubblico	2	type	0	si	278
+Input	toggle/boxed-group	SET	pubblico	4	selected type	0	si	430
+Input	toggle/single/switch	SET	pubblico	8	toggle-position state selected	0	si	280
+Input	toggle/element/switch	SET	pubblico	4	selection state	8	si	36
+Input	square-controls/sm	SET	pubblico	2	state	0	si	168
+Input	file-upload	SET	pubblico	5	state	0	si	532
+Input	file-upload (ghost ri-ancorato — da consolidare con file-upload 3665)	SET	pubblico	5	state	1	no	532
+Navigation	breadcrumbs	COMPONENT	pubblico	1		30	si	247
+Navigation	.atom/breadcrumbs-item	SET	atom	3	level	3	si	35 51 58
+Navigation	pagination	COMPONENT	pubblico	1		0	si	389
+Navigation	.atom/tab/tab-item	SET	atom	2	tab state	30	si	96
+Navigation	.atom/main-menu-item	SET	atom	2	state	0	si	147
+Navigation	.atom/top-menu-action	SET	atom	2	state	0	si	98 99
+Navigation	drilldown/layer	COMPONENT	pubblico	1		0	si	388
+Overlays	popover	SET	pubblico	4	placement	0	si	153 144
+Overlays	popover-link	SET	pubblico	1	placement	0	si	352
+Overlays	Modal	SET	pubblico	4	breakpoint	0	si	1200 767
