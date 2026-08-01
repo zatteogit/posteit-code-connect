@@ -944,9 +944,35 @@ nodes touch fixes nothing. Measured on a production library: **over a thousand l
 than a dozen deleted variables, spread across three layers** — one of them
 carrying the `letterSpacing` of several hundred text nodes.
 
-Recovering them is usually the right call rather than rebinding away, because they
-encode intent nothing else in the file expresses (control heights, state opacity).
-Do it **before** any large repointing pass, or you repoint the same nodes twice.
+**Recover or rebind — and the answer is not always recover.** Recovering is right
+when the dead token encodes intent the live system no longer expresses (control
+heights, state opacity): resurrecting it puts information back. It is *wrong* when
+the deletion was deliberate housekeeping and the live system already says the same
+thing better — then resurrecting re-imports the mess you cleaned up. On one file
+the dead set was exactly that: names from a superseded scheme, a whole stale
+`Theme` collection, and a token whose name **collided with a live one**
+(`neutral/95` meaning two different greys, one reachable from the picker and one
+not). Rebinding 141 bindings onto the live tokens was the right call, and the
+owner's instruction — *don't resurrect dirty things, rewire onto the new system* —
+is the better default for a file mid-cleanup.
+
+> **Ask what the deletion was.** An accident, or a decision? Recover the first;
+> rebind the second. The tell is whether the live system has a token with the same
+> value **and** a defensible role — if it does, the dead one has nothing to add.
+
+Either way, do it **before** any large repointing pass, or you repoint the same
+nodes twice. And when rebinding, pick the target by *role*, not by value alone:
+a value index will happily offer six candidates that resolve identically
+(`#1A1C1E` matched `neutral/10`, `text/default`, `feedback/label/warning`,
+`info/icon/default` and two more) and only one of them is what the node meant.
+
+⚠ **Some of them are not yours to fix.** A deleted-still-bound can arrive from a
+**published library**: on the same file the last stubborn bindings sat on `Vector`
+nodes inside icon instances whose main was **remote** — the icon library, published
+out of this very file, carries a binding to a variable that was later deleted here.
+No amount of work in the consuming file removes it, and every new icon instance
+brings it back. Before reporting a residue as failure, resolve the instance's main
+and check `remote`: the fix belongs in the other file, and saying so is the result.
 
 ## 10. Accessibility, on both sides
 
