@@ -1588,3 +1588,75 @@ Il ribasamento dell'atto 15 aveva spostato il valore risolto di questo token a x
 **409 a 423**, cioè **più lontano** dal vero (190,75). Non un danno — nessuno lo consuma —
 ma la dimostrazione che **un alias sbagliato amplifica ogni correzione a monte**: finché
 la base è sbagliata, migliorare la base peggiora il derivato.
+
+## Ventesimo atto (01/08): l'`h1` in pop — il terzo passo c'era, mancavano 0,02px
+
+La voce diceva: *«`.display-pop h1` (3rem/3.5rem/0.32px) non è modellato: il kit ha un
+terzo passo per l'h1 in pop che in Figma non esiste»*. **Sbagliata**: il terzo passo
+esiste, e la scala di Figma è giusta su quattro celle su cinque.
+
+### La scala vera, estratta col contesto `@media`
+
+Non letta a occhio: estratte tutte le regole il cui selettore contiene `h1`, `.h1` o
+`.title-extralarge`, tracciando l'annidamento `@media` riga per riga.
+
+| contesto | font-size | line-height | letter-spacing | riga |
+|---|---|---|---|---|
+| top-level (xs · sm) | 28 | 42 | **0,19** | `:290` |
+| `min-width:992` (md) | 36 | 44 | **0,24** | `:551` |
+| `min-width:1200` (lg) | 36 | 44 | **0,24** | `:575` |
+| `min-width:1200` + `.display-pop` | **48** | **56** | **0,32** | `:14383-14392` |
+
+Tre passi, e il terzo scatta solo a lg — coerente con la regola del progetto («pop
+scatta solo a `lg`»). Nota che `.title-extralarge` sta **nello stesso selettore** di
+`h1`: è l'aggancio che lega la famiglia.
+
+### Chi lo modella davvero
+
+| style Figma | xs·sm def | md·lg def | lg/pop | verdetto |
+|---|---|---|---|---|
+| **`heading/large`** | 28/42/0,19 ✔ | 36/44/0,24 ✔ | 48/56/**0,30** | è l'`h1`, con **un** difetto |
+| `heading/extralarge` | 28/42/0,19 su **tutti e quattro** | — (nessun passo md/lg) | 48/56/0,32 su **tutti e quattro** | non corrisponde a niente |
+
+Quindi il difetto era **0,02px di letter-spacing** in una cella su otto, non un passo
+mancante.
+
+### La correzione, e perché non andava fatta sul valore
+
+La catena è a quattro livelli:
+
+```
+typography/heading/letter-spacing/large   (Semantic)
+  → semantic/typography/heading/letter-spacing/large   (Responsive)
+      → @lg → variant/heading/letter-spacing/large     (Typography Variant)
+          → @pop → typography/letter-spacing/5 = 0,30  (.Primitives)
+```
+
+La tentazione è correggere la primitiva. **Sarebbe stato un danno**: `letter-spacing/5`
+= 0,30 è anche il valore di `typography/body/letter-spacing/small`, dove è giusto. E la
+primitiva con il valore del kit **esisteva già**: `typography/letter-spacing/6` = 0,32.
+
+Ripuntato quindi **l'alias**, non il valore, con guardia che verifica *entrambe* le
+primitive prima di scrivere (0,30 in partenza, 0,32 in arrivo).
+
+> **Quando un valore risolto è sbagliato, chiedi se lo sbaglio è nel gradino o nella
+> scelta del gradino.** In una scala condivisa la primitiva è quasi sempre innocente:
+> il difetto sta nell'alias che sceglie il gradino sbagliato, e correggere il valore
+> rompe tutti gli altri consumatori di quel gradino. È la regola del portatore (§2)
+> applicata a una scala invece che a un nodo.
+
+**Verifica** in call separata, matrice completa 4 breakpoint × 2 varianti contro le
+cinque celle che il kit dichiara: **zero differenze**. Le celle `xs/pop`, `sm/pop` e
+`md/pop` restano ai valori di default, che è giusto — la regola pop del kit vive dentro
+`min-width:1200`.
+
+### Voce nuova: `heading/extralarge` non modella niente
+
+Scala `28/42/0,19` a **tutti e quattro** i breakpoint in default e `48/56/0,32` a
+**tutti e quattro** in pop: manca il passo md/lg e la pop scatta ovunque, dove il kit la
+dà solo da 1200. In più `variant/heading/letter-spacing/extralarge` porta **letterali**
+(0,19 e 0,32) invece di alias sulle primitive — salto di tier.
+
+Consumatori su Section: **2**, contro i **68** di `heading/large`. Va deciso se
+`extralarge` sia un doppione da sciogliere o abbia un ruolo che nel kit non ho trovato:
+in backlog, col censimento dei consumatori su tutte le page.

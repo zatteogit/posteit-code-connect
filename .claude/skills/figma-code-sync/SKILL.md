@@ -812,6 +812,15 @@ headlines:
 - **A tier is only real if nothing skips it.** Count direct bindings from nodes
   to the primitive collection. Make primitives private (prefix the Figma
   collection with `.` or `_`), scope everything, never `ALL_SCOPES`.
+- **When a resolved value is wrong, ask whether the error is in the step or in the
+  choice of step.** On a shared scale the primitive is almost always innocent: a heading
+  resolved to `0.30` where the code says `0.32`, and the tempting fix — correct the
+  primitive — would have broken `body/letter-spacing/small`, which points at the same
+  step and is *right* at 0.30. The primitive carrying the correct value already existed
+  one rung along. The defect was the **alias selecting the wrong rung**, four levels up
+  the chain. This is the carrier rule applied to a scale instead of a node, and the
+  guard writes itself: assert the value of **both** primitives — the one you are leaving
+  and the one you are moving to — before the write.
 - **Name for what it does, not what it is.** `color/brand/green` fails the moment
   the brand turns blue. Ordinal names (`radius/sm`, `space/2`) are primitives, not
   semantics — do not promote them for reading like design words.
