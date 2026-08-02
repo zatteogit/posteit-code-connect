@@ -111,19 +111,32 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   travestito, su una variante su cinque di `abstract/myposte-conti`. Il parent **si
 >   ritira, non si ripara**: non è fedele nemmeno alla classe morta.
 >
+> ### Ritiro eseguito il 01/08 — atto 25
+>
+> `.legacy/accordion-header/search/parent` **ritirato**, autorizzato dall'utente. Il perimetro
+> si è allargato di un passo per un fatto emerso solo mettendo le mani sul nodo: `xs-1` e
+> `xs-2` di `abstract/myposte-conti` **non erano due breakpoint** ma due rese alternative
+> dello stesso selettore di conto — xs-1 le pillole (che il kit rende), xs-2 una barra piena
+> col chevron (che il kit non rende mai). Tolta l'istanza legacy, xs-2 restava senza il suo
+> unico contenuto: **eliminata la variante**, costo 1 istanza su Backup dentro un frame
+> chiamato `breakpoint=breakpoint5`; `xs-1` rinominata `xs`. Le 4 varianti superstiti hanno
+> **checksum identico**. Il set ritirato **non è cancellato: è ghost** con 5 istanze residue,
+> e muore con Backup.
+>
 > ### Aperture, in ordine
 >
-> 1. **Decidere la sorte dell'unica istanza viva** di `.legacy/accordion-header/search/parent`
->    (tre opzioni in `ELIMINAZIONI.md` atto 24), poi ritirare il set. **Decisione umana.**
-> 2. **Chiudere le 7 ancore `probabile`** rimaste — di cui 2 sono il conflitto `Box-Rack`
->    e 1 è quella appena riverificata: restano decisioni, non ricerca.
+> 1. **Costruire `link/lever`** — `.link-lever` non ha una famiglia Figma, e oggi la variante
+>    `xs` di `abstract/myposte-conti` disegna il selettore con `Link-switch`, di **libreria
+>    esterna**. Misure pronte nell'atto 25: pillola 253 × 31.27, raggio 30, 14/29.008 600,
+>    padding `0.125px 20px`, attiva `#0047bb` su bianco, in scroll orizzontale.
+> 2. **Chiudere le 6 ancore `probabile`** rimaste — di cui 2 sono il conflitto `Box-Rack`:
+>    restano decisioni, non ricerca.
 > 3. **`Box-Rack` mescola due ancore** (checklist password + lista download): sono vere
 >    entrambe, il componente ne va **separato in due**.
 > 4. Verificare che `level-range` sia ora corretto (portava **colori inventati**).
 > 5. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
 >    marcare / promuovere / ritirare.
-> 6. **`.link-lever` non ha una famiglia Figma** — buco di copertura trovato dall'atto 24.
-> 7. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
+> 6. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
 >    e di «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
 >
 > **Decisioni umane, non mie**: la **pubblicazione** della libreria (niente è pubblicato,

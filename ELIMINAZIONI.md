@@ -1957,3 +1957,90 @@ dell'atto 16.
 **Difetti del kit trovati per strada**: `.link-lever` ha `padding: 0.125px 1.25rem` — `px`
 dove il gemello ha `rem`. E una verifica di servizio: la voce «`link/default` è 28 dove il
 kit rende 24», aperta dall'atto 16, risulta **già chiusa** dall'atto 17.
+
+---
+
+## Venticinquesimo atto (01/08): il ritiro, e la variante che esisteva solo per ospitarlo
+
+Esecuzione dell'atto 24, autorizzata dall'utente. Ma il ritiro ha chiesto una decisione che
+l'indagine non aveva previsto, e che si è vista solo mettendo le mani sul nodo.
+
+### Il fatto che ha cambiato il perimetro
+
+Ritirare `.legacy/accordion-header/search/parent` richiedeva togliere la sua unica istanza
+viva, dentro `abstract/myposte-conti` variante `breakpoint=xs-2`. Diffando xs-1 e xs-2 — 17
+nodi contro 16 — è saltato fuori che **non erano due breakpoint: erano due rese alternative
+dello stesso selettore di conto.**
+
+- **xs-1**: due `Link-switch` da 260×34, etichette «Conto BancoPosta 000393234» e «…000968268»,
+  in una riga orizzontale larga 527 dentro un contenitore da 348 — cioè le pillole in scroll
+  orizzontale, che è **quello che il kit rende**;
+- **xs-2**: una barra piena 336×48 col nome del conto e un chevron — un menu a tendina, che il
+  kit **non rende a nessuna larghezza** (misurato a 360/375/768/1200: invariante, sempre le
+  pillole).
+
+Togliere solo l'istanza avrebbe lasciato xs-2 come duplicato di xs-1 privo del suo unico
+contenuto proprio: una variante senza ancora **e** senza motivo, che il prossimo lettore avrebbe
+usata credendola uno stato reale. Il perimetro giusto era la variante intera.
+
+> **Il costo di una rimozione non si legge sul nodo che rimuovi, ma su chi lo ospita.** La
+> domanda «quante istanze ha il componente da ritirare» aveva risposta 5, e sembrava tutto lì.
+> La domanda che contava era **perché quell'istanza sta lì**, e la risposta ha spostato il
+> lavoro da un componente legacy a una variante di un componente pubblico vivo.
+
+Il dato che ha reso la decisione facile: **xs-2 aveva una sola istanza, su Backup, dentro un
+frame chiamato `breakpoint=breakpoint5`** — che non è un breakpoint. Chi l'ha disegnata ha
+dovuto inventarsi una quinta colonna per mostrarla: l'incoerenza era già scritta nel nome.
+
+### Cosa è stato fatto
+
+1. **Eliminata la variante `breakpoint=xs-2`** di `abstract/myposte-conti` (4028:131786), con
+   guardia: aborta se dentro non c'è esattamente l'istanza legacy attesa, per id.
+2. **Rinominata `breakpoint=xs-1` → `breakpoint=xs`**: senza la gemella il suffisso non
+   discrimina più niente, e i breakpoint del kit sono quattro. Il set espone ora
+   `lg | md | sm | xs`.
+3. **Ritirato il set `.legacy/accordion-header/search/parent`** (2711:35821), con guardia che
+   **aborta se anche una sola istanza sta su una page viva** — controllo eseguito dallo script
+   stesso, non a mano, così non può divergere dalla scrittura.
+4. Rifilate le sezioni **Abstract** (−456) e **Footer** (−50) su Section, tornate a margine 80.
+5. Lato codice: cancellato `legacy-accordion-header-search-parent.figma.ts`; aggiornati
+   `abstract-myposte-conti.figma.ts` (enum a 4 valori, divergenza 2 chiusa, divergenza 5
+   ridotta a tre dipendenze esterne), i due template di pagina che lo risolvevano, e il
+   `.figma.ts` del figlio. `figma connect parse` passa su **272** documenti.
+
+### Verifica
+
+Firma geometrica (checksum sull'albero completo, nodi + box) delle 5 varianti **prima**,
+riletta **in call separata dopo**: le 4 superstiti **identiche al checksum** — `lg` 3005629043,
+`md` 3163487418, `sm` 1364353737, `xs` 1292316085 — nessuna si è mossa di un pixel. Cancello
+d'ordine su Containment e Section: origine `(0,0)`, fila unica, gutter 200, zero materiale
+sciolto, zero sovrapposizioni, margini 80 su tutte le sezioni tranne due preesistenti a 80,2 e
+80,4.
+
+### Due cose che il ritiro ha insegnato
+
+**Il set ritirato non è cancellato: è un ghost.** `getNodeByIdAsync` lo risolve ancora,
+`removed: false`, `parent: null`, **5 istanze residue** — 3 su Backup, 2 dentro main ghost. È
+esattamente il comportamento documentato: un main resta vivo finché qualcosa lo referenzia, e
+muore con Backup. Dirlo è diverso da dire «cancellato», e la differenza è verificabile.
+
+**Un `absoluteRenderBounds` nullo spiega un numero che non torna.** Il contenitore «Legacy —
+fuori dal DLS» risultava alto **100 con dentro un figlio da 172** e `primaryAxisSizingMode:
+AUTO`: tre valori che non possono essere veri insieme. Non era uno sbordamento e non era un
+layout da forzare — il frame ha **`visible: false`**, e Figma non impagina ciò che non
+renderizza, quindi la dimensione era ferma da quando la corsia è stata nascosta. La firma è
+`absoluteRenderBounds === null` mentre `absoluteBoundingBox` risponde ancora.
+
+> **Prima di «correggere» una geometria incoerente, chiedi se quel nodo renderizza.** Un numero
+> fermo dentro un sottoalbero invisibile non è un difetto: è il prezzo, documentato, di non
+> impaginare ciò che non si vede. L'ho forzato lo stesso — ora è coerente — ma la diagnosi
+> «sbordamento» era sbagliata, e sarebbe rimasta sbagliata anche a fix riuscito.
+
+### Cosa resta aperto, e non l'ho fatto
+
+**`.link-lever` non ha una famiglia Figma.** Oggi la variante `xs` disegna il selettore con
+istanze di `Link-switch`, che è di **libreria esterna**. Misure pronte per costruirla
+(invarianti a 360/375/768/1200): pillola **253 × 31.27**, raggio 30, `14px/29.008px 600`,
+padding `0.125px 20px`, attiva `#0047bb` su bianco / non attiva bianco con bordo 1px `#0047bb`,
+`white-space: nowrap`, dentro `.scroll-content-x`. È scritto nella divergenza 4 di
+`abstract-myposte-conti.figma.ts`.

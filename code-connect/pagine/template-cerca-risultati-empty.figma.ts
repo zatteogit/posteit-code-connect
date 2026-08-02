@@ -24,7 +24,11 @@ function child(id: string) {
 
 const abstract = child('abstract-search')
 const tabs = child('tab-tab')
-const accordionParent = child('context-specific-accordion-header-search-parent')
+// `.legacy/accordion-header/search/parent` è stato RITIRATO il 01/08 (atto 25):
+// portava i colori di `.btn-filter`, classe morta nel kit, e non era fedele
+// nemmeno a quella. Non c'è più niente da risolvere, quindi non emetto nulla al
+// suo posto: il toggle vero di questa pagina è `.btn.btn-link.show-more`.
+const accordionParent = ''
 const footer = child('footer')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

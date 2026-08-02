@@ -434,6 +434,14 @@ l'evidenza si complica.
    > `abstract/myposte-conti`, su **una variante su cinque**. Il parent non è fedele
    > nemmeno alla classe morta (52/2-24/38/4 contro 48/12-16/20/8): **va ritirato, non
    > riparato**. Restano tre opzioni per l'unica istanza viva — decisione umana.
+   >
+   > **RITIRATO il 01/08 (atto 25).** E il perimetro si è allargato di un passo: `xs-1` e
+   > `xs-2` non erano due breakpoint ma **due rese alternative dello stesso selettore di
+   > conto** — xs-1 le pillole (quello che il kit rende), xs-2 una barra piena col chevron
+   > che il kit non rende a nessuna larghezza. Tolta l'istanza, xs-2 restava senza il suo
+   > unico contenuto proprio: eliminata la variante intera (costo: **1 istanza, su Backup,
+   > dentro un frame chiamato `breakpoint=breakpoint5`**), rinominata `xs-1` → `xs`. Il set
+   > espone ora i 4 breakpoint del kit; le 4 varianti superstiti hanno checksum identico.
 3. **`.atom/level-range/value` aveva colori inventati** — `#0047bb` attivo e `#e2e2e6`
    default, mai verificati sul CSS. Il kit non cambia **mai** il colore del testo:
    `.active` aggiunge solo `font-weight:600` e un cerchio giallo `#eedc00` dietro il
@@ -512,8 +520,9 @@ Le tre opzioni, da decidere col team:
   da `.btn-filter`, che nel kit non ha markup. ~~191 istanze sul figlio: **si migra**.~~
   **Corretto il 01/08 (atto 24)**: le 191 sono del *figlio*, su Backup, e il figlio è
   ancorato bene. Il parent ha **1 sola istanza viva** e non è fedele nemmeno alla classe
-  morta: **si ritira**, e l'istanza viva (un selettore di conto travestito) chiede una
-  decisione umana fra tre opzioni.
+  morta: **si ritira**. **Ritirato il 01/08 (atto 25)**, insieme alla variante `xs-2` che
+  esisteva solo per ospitarlo. Resta ghost con 5 istanze fra Backup e main ghost: muore con
+  Backup. Buco di copertura che ne esce: **`.link-lever` non ha una famiglia Figma**.
 - **`banner md (ghost ri-ancorato)`** e **`file-upload (ghost — da consolidare)`**:
   duplicati dichiarati nel nome, da fondere con l'originale.
 

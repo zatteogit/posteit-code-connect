@@ -387,7 +387,28 @@ E l'unica istanza viva non è quello che dice il nome: è un **selettore di cont
 cinque** — un'incoerenza dentro il set, che è il segnale più forte perché non richiede
 nessun riferimento esterno. Il parent **si ritira, non si ripara**: non è fedele nemmeno
 alla classe morta (52/2-24/38/4 contro 48/12-16/20/8). Ne esce un buco di copertura nuovo:
-**`.link-lever` non ha una famiglia Figma**.
+**`.link-lever` non ha una famiglia Figma** (misure pronte nell'atto 25).
+
+## Il perimetro di una rimozione lo decide chi ospita, non chi rimuovi (01/08, atto 25)
+
+Ritiro eseguito. `xs-1` e `xs-2` di `abstract/myposte-conti` **non erano due breakpoint**:
+erano due rese alternative dello stesso selettore di conto — pillole (kit) contro barra piena
+col chevron (mai resa dal kit). Tolta l'istanza legacy, `xs-2` restava senza il suo unico
+contenuto proprio, quindi è andata via la variante intera; `xs-1` è tornata `xs`. Il set
+espone ora i 4 breakpoint del kit, e le 4 varianti superstiti hanno **checksum identico**.
+
+> La domanda «quante istanze ha il componente da ritirare» aveva risposta 5 e sembrava tutto
+> lì. Quella che contava era **perché quell'istanza sta lì**. E il costo si è letto sul nome
+> del contenitore: l'unica istanza di `xs-2` stava dentro un frame chiamato
+> **`breakpoint=breakpoint5`**, che non è un breakpoint — l'incoerenza era già scritta lì.
+
+**Due fatti da non ri-scoprire.** Un set ritirato con istanze residue **non è cancellato: è
+ghost** (`removed: false`, `parent: null`, 5 istanze) e muore con Backup — dirlo è diverso da
+dire «cancellato». E un `absoluteRenderBounds === null` spiega le geometrie che non tornano:
+il contenitore «Legacy» dava 100 con dentro un figlio da 172 e `AUTO` — tre valori
+incompatibili — perché ha `visible: false`, e **Figma non impagina ciò che non renderizza**.
+Non era uno sbordamento. Prima di correggere una geometria incoerente, chiedi se quel nodo
+renderizza.
 
 ## PR e routine
 

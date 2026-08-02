@@ -25,7 +25,11 @@ function child(id: string) {
 const header = child('header-pubblica')
 const abstract = child('abstract-search')
 const tabs = child('tab-tab')
-const accordionParent = child('context-specific-accordion-header-search-parent')
+// `.legacy/accordion-header/search/parent` è stato RITIRATO il 01/08 (atto 25):
+// portava i colori di `.btn-filter`, classe morta nel kit, e non era fedele
+// nemmeno a quella. Non c'è più niente da risolvere, quindi non emetto nulla al
+// suo posto: il toggle vero di questa pagina è `.btn.btn-link.show-more`.
+const accordionParent = ''
 const accordionChild = child('context-specific-accordion-header-search-child')
 const footer = child('footer')
 

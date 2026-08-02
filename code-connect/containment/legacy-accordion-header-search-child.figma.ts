@@ -51,9 +51,12 @@ const toggleClasses = ['accordion-toggle', isOpen ? '' : 'collapsed'].filter(Boo
 //    Le due varianti Figma producono quindi lo stesso markup a meno della classe
 //    `collapsed`. Lato Figma il +/- andrebbe modellato come decorazione, non
 //    come istanza di icona.
-//    Nota: questa è la differenza sostanziale con il gemello
-//    `.context-specific/accordion-header/search/parent`, che è invece un
-//    `.btn-filter` e le icone dello sprite le ha davvero.
+//    Nota: era questa la differenza sostanziale con il gemello
+//    `.legacy/accordion-header/search/parent` — un `.btn-filter`, con le icone
+//    dello sprite davvero presenti. Quel gemello è stato RITIRATO il 01/08
+//    (atto 25): `.btn-filter` è codice morto nel kit, provato per valore, e il
+//    componente non era fedele nemmeno a quella classe. Questo invece resta:
+//    `.panel-group-accordion .accordion-toggle` è viva.
 // 2) IL TITOLO NON È UNA PROPERTY: il componente espone solo `state`, il testo è
 //    un layer non collegato. Serve una property TEXT `label`.
 // 3) MANCA IL CONTENITORE. `.accordion-toggle` prende colore, padding e segno
