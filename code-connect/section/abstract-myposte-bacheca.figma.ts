@@ -39,29 +39,39 @@ if (searchField && searchField.type === 'INSTANCE') {
   searchFieldCode = searchField.executeTemplate().example
 }
 
-// I filtri sono istanze di `.atom/button-group/chip/single`, già mappato.
+// I filtri sono istanze di `link/lever`, mappato il 02/08.
+// Erano `.atom/button-group/chip/single`, cioè la classe SBAGLIATA: il kit qui
+// rende `a.link-lever` (bacheca.shtml:96-109), non `label.switch > span.lever`.
+// Le 15 istanze sono state migrate su `link/lever` il 02/08 (atto 27) — vedi
+// DIVERGENZE punto 2, ora chiuso.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
-const chips = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atom-button-group-chip-single',
+const levers = instance.findConnectedInstances(
+  (node) => node.codeConnectId() === 'link-lever',
 )
 
-function chipAt(index: number) {
-  const chip = chips[index]
-  if (chip && chip.type === 'INSTANCE') {
-    return chip.executeTemplate().example
+function leverAt(index: number) {
+  const lever = levers[index]
+  if (lever && lever.type === 'INSTANCE') {
+    return lever.executeTemplate().example
   }
   return ''
 }
 
+// Cinque filtri: Tutti · Da fare · Novità · Altro · Avvisi (bacheca.shtml:96-109).
+// Il contenitore è `.scroll-content-x > ul.list-inline-basic` dentro un
+// `col-sm-6`: misurato dal DOM il 02/08, `flex-wrap: nowrap` + `overflow-x:auto`
+// sull'`ul` — le pillole NON vanno a capo, scorrono (scroll attivo a 360/375/414
+// e anche a 768/900, perché qui la colonna dà solo 348 di luce). Gap effettivo
+// fra due pillole: 8 (`li` margin-left/right 4).
 const filterBlock =
-  searchFieldCode || chips.length
+  searchFieldCode || levers.length
     ? figma.code`
     <div class="content" id="content-filter">
       <div class="content-wrap">
         <div class="container">
           <div class="row">
-            <div class="col-sm-12">${searchFieldCode}<ul class="list-inline-basic mt-0"><li class="mb-2">${chipAt(0)}</li><li class="mb-2">${chipAt(1)}</li></ul></div>
+            <div class="col-sm-6">${searchFieldCode}<div class="scroll-content-x"><ul class="list-inline-basic"><li>${leverAt(0)}</li><li>${leverAt(1)}</li><li>${leverAt(2)}</li><li>${leverAt(3)}</li><li>${leverAt(4)}</li></ul></div></div>
           </div>
         </div>
       </div>
@@ -76,12 +86,25 @@ const filterBlock =
 //    emetto entrambe per fedeltà al disegno, ma vanno separate in due componenti
 //    — anche perché `#content-filter` esiste identico anche su `conti.shtml`,
 //    quindi è riusabile.
-// 2) NEL KIT I FILTRI NON SONO CHIP. Sono `<a class="link-lever">` dentro una
-//    `ul.list-inline-basic`, cioè link a pastiglia — non gli `switch`/`lever`
-//    con input nascosto dei chip (vedi le note in
-//    atom-button-group-chip-single.figma.ts). Risolvo comunque le istanze
-//    mappate, ma i due costrutti sono diversi: `link-lever` naviga, il chip
-//    seleziona. Va deciso quale dei due è quello giusto per un filtro.
+// 2) ~~NEL KIT I FILTRI NON SONO CHIP.~~ CHIUSA il 02/08 (atto 27). La
+//    divergenza era giusta e ora è risolta in Figma: costruita la famiglia
+//    `link/lever` (11696:282) sull'ancora vera — `a.link-lever`,
+//    core.css:5913-5951 — e migrate le 15 istanze di
+//    `.atom/button-group/chip/single` che disegnavano questa riga. Le due classi
+//    rendono quasi identiche (stessa larghezza, raggio, bordo, colori e icona)
+//    ma NON la stessa altezza: 31.265625 contro 35.015625, per un refuso di una
+//    lettera nel kit (`padding: 0.125px` qui, `0.125rem` là). Il chip resta la
+//    modellazione giusta del suo `label.switch > input + span.lever`, che qui
+//    non c'è.
+// 2-bis) L'`<li>` ATTIVO NON PORTA LA SUA CLASSE. Nel kit lo stato attivo sta su
+//    due nodi (`<li class="active">` e `<a class="link-lever active">`); il
+//    template emette solo il secondo, perché da qui non si legge la variante
+//    `State` delle istanze figlie. È inerte sul render (nessuna regola CSS del
+//    kit seleziona `.list-inline-basic li.active`), non sul comportamento:
+//    `scrollTabsCentered` (utilita.js:950-963) centra la pillola attiva.
+// 2-ter) LA VARIANTE `xs` NON HA LA RIGA DI FILTRI. Le altre tre l'hanno; il kit
+//    la rende a ogni larghezza (misurato a 360/375/414: c'è, e scorre). Buco di
+//    copertura aperto il 02/08.
 // 3) `option` HA UN SOLO VALORE (`close`), e per di più il nome non dice cosa
 //    governa: presumibilmente un accordion di filtri chiuso. Una variante con un
 //    valore solo non è una variante. Da rinominare e completare, o rimuovere.

@@ -41,11 +41,13 @@ const footer = child('footer')
 //    l'eccedenza. Il doppione va sciolto. Nota però che sotto sm il kit
 //    sostituisce davvero la barra con una `<select>`: quello è `tab/mobile`,
 //    ancora un altro componente — vedi il punto 3 di tab-tab.figma.ts.
-// 2) IL SELETTORE DEL CONTO NON È MODELLATO. Nel kit `#content-filter` contiene
-//    una `ul.list-inline-basic` di `a.link-lever`: in Figma la dipendenza
-//    dichiarata è `Link-switch`, di libreria esterna. È la stessa struttura dei
-//    filtri della bacheca, e come là andrebbe estratta in un componente
-//    riusabile invece di essere ridisegnata due volte.
+// 2) ~~IL SELETTORE DEL CONTO NON È MODELLATO.~~ CHIUSA il 02/08 (atto 27).
+//    Costruita la famiglia `link/lever` (11696:282) sull'ancora `a.link-lever`
+//    (core.css:5913-5951) e migrate su di essa sia le 8 istanze del selettore di
+//    conto sia le 15 dei filtri della bacheca: è davvero lo stesso componente,
+//    ed è ora uno solo. `Link-switch`, che qui era dichiarata «di libreria
+//    esterna», era in realtà un **ghost locale** (`remote: false`,
+//    `parent: null`, `UNPUBLISHED`): resta ghost a zero istanze vive.
 // 3) DUE `pattern/myposte/*` SONO ESTERNI (`conto-carte`,
 //    `bacheca-messages-list`), più `operazioni-veloci`: sono le sezioni che
 //    riempiono la pagina.

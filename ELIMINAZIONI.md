@@ -2121,3 +2121,251 @@ Tabs, preesistente). Lato codice: rimossi i tre template dei ritirati e neutrali
 riferimenti pendenti nei quattro `header-*.figma.ts` e nei due template di pagina, con la
 ragione scritta accanto invece di una risoluzione che sarebbe silenziosamente andata a vuoto.
 `figma connect parse` passa su **269** documenti.
+
+---
+
+## Ventisettesimo atto (02/08): `link/lever`, e due voci del registro smentite dalla misura
+
+L'unico buco di copertura lasciato aperto dall'atto 25 — «`.link-lever` non ha una famiglia
+Figma» — è chiuso. Ma il perimetro è risultato **tre volte** quello scritto, e per due ragioni
+diverse, entrambe emerse solo misurando.
+
+### Le due voci sbagliate, e come si sono viste
+
+**1. `Link-switch` non era di libreria esterna.** Lo dicevano l'atto 25, la divergenza 4 e la
+5 di `abstract-myposte-conti.figma.ts` e il punto 2 di
+`template-myposte-bancoposta-online.figma.ts`. Misurato: `remote: false`, `parent: null`,
+`publishStatus: UNPUBLISHED`. Era un **ghost locale** — solo la sua icona
+(`dettaglio/000a-placeholder-c`) è remota, ed è probabilmente da lì che l'errore è nato. La
+differenza conta perché cambia la decisione: una dipendenza esterna non si può correggere da
+questo file, un ghost locale sì.
+
+**2. Non lo usava «la variante xs»: lo usavano tutti e quattro i breakpoint**, due istanze
+ciascuno. E la riga di filtri di `abstract/myposte-bacheca` — che nessuna delle due voci
+nominava — era disegnata con **15 istanze di `.atom/button-group/chip/single`**, cioè di una
+famiglia ancorata a una classe diversa (`label.switch > input + span.lever`) mentre il kit lì
+rende `a.link-lever` (`bacheca.shtml:96-109`, etichette verbatim «Tutti / Da fare / Novità /
+Avvisi / Altro»). Otto più quindici: **23 istanze**, non otto.
+
+I due conteggi indipendenti concordano — `ComponentNode.instances` dà 20 per il chip,
+`findAllWithCriteria` dà 20 — quindi nessuna popolazione ghost nascosta: 5 istanze restano al
+chip dentro `button-group/chip`, che è casa sua, e 15 se ne vanno.
+
+### La misura che decide se sono una famiglia o due
+
+Misurato dal DOM su **5 pagine di produzione × 10 larghezze** (360·375·414·767·768·900·992·
+1100·1200·1400), font Inter verificato servito in due modi indipendenti:
+
+| | `.link-lever` | `.switch input + span.lever` |
+|---|---|---|
+| altezza | **31.265625** | **35.015625** |
+| padding | **0.125px** / 20px | **2px** / 20px |
+| larghezza | testo + 42 (**delta 0.0000 su 52 misure**) | testo + 42 (delta 0.0000) |
+| interlinea · corpo · peso | 29.008 · 14 · 600 | 29.008 · 14 · 600 |
+| bordo · raggio | 1px · 30px | 1px · 30px |
+| colori nei 3 stati | #0047BB/#FFF · #4270E4/#FFF · #0047BB/#FFF | identici |
+| icona · gap fra pillole | 24×24, margin 8 · **8.0000** | 24×24, margin 8 · **8.0000** |
+
+**Una differenza sola, e vale 3.75px.** I due blocchi CSS sono identici dichiarazione per
+dichiarazione tranne **un carattere**: `padding: 0.125rem` (`core.css:5848`) contro
+`0.125px` (`:5918`), e il refuso è nel sorgente — `dls/_forms.scss:1129` contro `:1156`.
+Restano **due famiglie**, perché la resa discrimina e perché solo la gemella ha lo stato
+checkbox-selezionato (+35.5 di larghezza e la spunta 24×24) che un `<a>` non può avere.
+
+**Nessuna regola responsive**, provato in due modi che concordano: un parsing a bilanciamento
+di graffe su *tutti* i blocchi `@media` di `core.css` non trova né `.link-lever` né
+`.scroll-content-x` né `.list-inline-basic` né `.container-switch`; e la firma misurata ha un
+solo valore distinto a tutte e dieci le larghezze. Un asse breakpoint sarebbe stato inventato.
+
+### Cosa è stato costruito
+
+`link/lever` **11696:282**, sezione Links della page Action, asse `State = enabled | hover |
+active` più `Label Text`, `Has icon`, `Icon Type`.
+
+**L'asse è uno solo, e non è una semplificazione.** `.link-lever:hover, .link-lever.active` e
+`.link-lever.active` hanno la stessa specificità e la seconda regola viene dopo: **active
+vince su hover**, misurato forzando `:hover` su una pillola attiva. Un secondo asse `Selected`
+avrebbe generato `Selected=true, State=hover`, che il kit non rende mai. Manca `pressed` di
+proposito: `:active` non ha nessuna regola.
+
+Quattro token nuovi in `Component` e uno stile di testo:
+`link/lever/padding-y` **0.125** (col refuso del kit scritto nella descrizione, e cosa fare se
+il kit lo corregge), `link/lever/line-height` **29.008**, `link/lever/icon-gap` **11.4688**
+(= 8 di margine + 3.4688 del glifo spazio del markup), `link/lever/icon-offset-y` **4.1875**
+(l'icona **non è centrata**: `vertical-align: middle` allinea alla x-height, non al box), e
+`component/link/lever/label` 14/29.008/600. Il raggio riusa `radius/full`, come tutta la
+famiglia bottoni: 999 e 30 clampano entrambi a metà altezza e rendono identici.
+
+`Has icon` è dichiarato **solo vetrina**: `.link-lever .icon` è reso unicamente da
+`pills-light-genericform-otherelements.html:632-670`, incluso solo da `ui-elements-form.shtml`.
+
+### Il difetto che nessun censimento di geometria avrebbe visto
+
+Dopo lo swap le 23 istanze rendevano **un rettangolo blu a spigolo vivo**. Il raggio era
+corretto (999, legato a `radius/full`, identico al main), la geometria era corretta, ogni
+lettura API tornava giusta. La causa: `swapComponent` **conserva gli override d'istanza**, e
+le vecchie istanze portavano un `fills` sulla **radice** — che nel vecchio componente era il
+nodo che dipingeva, e nel nuovo è un contenitore trasparente sopra il `wrap` arrotondato.
+
+> **Un override sopravvissuto a uno swap non è «un valore in più»: è un pezzo della
+> struttura vecchia che continua a disegnare sopra quella nuova.** È il gemello del già noto
+> «`swapComponent` conserva la modalità di sizing», ma peggiore, perché quello si vede in un
+> censimento di altezze e questo **no**: raggio, fill legato, box e bounds erano tutti
+> corretti sul nodo giusto. L'unica cosa che l'ha trovato è stato il **confronto pixel** col
+> kit — il criterio di chiusura del progetto, applicato per una volta prima di dichiarare
+> chiuso invece che dopo.
+
+`resetOverrides()` su tutte e 23 (poi rimesse le etichette in una call separata) ha trovato
+che **ognuna** portava `height+width+fillStyleId` e la maggior parte anche `fills`,
+`strokeStyleId`, `counterAxisSizingMode`, `primaryAxisAlignItems`.
+
+### Il gap del contenitore era responsive e non lo è
+
+`Account States` portava **24 · 24 · 16 · 8** ai quattro breakpoint, `radio-switch` **16 · 16
+· 8**: entrambi disegnati come se il gap variasse. Il kit dà **8 e basta** —
+`.list-inline-basic li` ha `margin-left` e `margin-right` 4 (`core.css:10788-10801`), nessuna
+regola `@media` lo tocca, e la misura sul DOM dà `8.0000` su 5 pagine × 10 larghezze.
+Corretto su tutti e sette i contenitori e legato a `spacing/gap/sm`. `radio-switch` è stato
+rinominato **`list-inline-basic`**: quel nome asseriva un'ancora sbagliata.
+
+### Verifica
+
+- **Firma geometrica**, riletta in call separata: 23 istanze su 23 a **31.25** di altezza
+  resa; larghezza = `etichetta + 42` su 22 su 23. L'unica eccezione è la seconda pillola
+  della variante `xs` di conti, che rende 89 invece di 253 perché è **tagliata dallo scroll
+  orizzontale** — che è ciò che fa il kit (`flex-wrap:nowrap` + `overflow-x:auto` sull'`ul`,
+  scroll attivo misurato a 360/375/414). Non è uno sbordamento, è il meccanismo.
+- **Confronto pixel a scala 1**, board vera contro kit renderizzato a 1200: le due file di
+  pillole hanno lo stesso profilo di run lungo la riga centrale e **lo stesso angolo**. Il
+  rientro del blu misurato a profondità 2 · 3 · 5 · 6 dal bordo superiore dà 8 · 6 · 4 · 3 su
+  entrambe, cioè lo stesso cerchio di raggio 15.63. Scarti residui dichiarati: altezza 31.25
+  contro 31.265625 (0.0156, Figma arrotonda a 29 un TEXT a interlinea 29.008) e riga totale
+  513 contro 514.078 (Figma tiene larghezze di testo intere).
+- **Cancello d'ordine** su Action e Section, ai due livelli. Su Action la sezione Links aveva
+  uno **sbordamento di −171.75** dopo l'aggiunta della corsia: chiuso, margini a 80/80/80/80,
+  fila unica, gutter 200, ordine alfabetico. Su Section rifilate **Abstract** (−287.25, mia),
+  **Carousel servizi** e **Banner campagna** (0.4 e 0.2, preesistenti).
+- Lato codice: `link-lever.figma.ts` nuovo; `abstract-myposte-conti` (divergenze 4, 4-bis e 5
+  riscritte, e ora **emette** il `#content-filter`), `abstract-myposte-bacheca` (divergenza 2
+  chiusa, più due nuove) e `template-myposte-bancoposta-online` (punto 2 chiuso).
+  `figma connect parse` passa su **270** documenti (erano 269); `tsc --noEmit` ha gli stessi
+  **10** errori preesistenti nei quattro `header-*`, zero nei file toccati.
+  *(Nota: «272» e «273» nei documenti erano numeri invecchiati — a HEAD erano 269.)*
+
+### Cosa resta aperto, e non l'ho fatto
+
+1. **La variante `xs` di `abstract/myposte-bacheca` non ha la riga di filtri.** Le altre tre
+   ce l'hanno; il kit la rende a ogni larghezza (misurato a 360/375/414: c'è, e scorre).
+2. **`.atom/button-group/chip/*` porta un'interlinea che il kit non rende mai.** Figma dà 30
+   e altezza 36; il kit dà **29.008** e **35.015625** su `.lever`, a tutte le larghezze di
+   tutte le pagine misurate. Il 30 arriva da `component/button/label/xs`, che è **condiviso
+   con la famiglia bottoni**: il chip ha bisogno di uno stile proprio, non di una modifica a
+   quello — `.btn-xs` è un'altra classe e va misurata a parte prima di toccarla.
+3. **L'`<li>` attivo non porta la sua classe** nei template: nel kit lo stato sta su due nodi
+   (`<li class="active">` e `<a class="link-lever active">`) e da un template padre non si
+   legge la variante `State` dei figli. Inerte sul render (nessuna regola CSS del kit
+   seleziona `.list-inline-basic li.active`), non sul comportamento: `scrollTabsCentered`
+   (`utilita.js:950-963`) centra la pillola attiva.
+
+### Difetti del kit emersi, da segnalare a chi lo mantiene
+
+- `.link-lever` ha `padding: 0.125px` dove il gemello ha `0.125rem` (sopra).
+- **Il fuoco da mouse cambia colore senza indicatore**: `:focus` non-visible porta testo e
+  bordo a `#4270E4` con `outline: transparent`. Arriva dalla regola generica
+  `a:hover, a:focus{color:#4270e4}` (`core.css:153-157`), non da `.link-lever`.
+- `#content-filter` **non ha nessuna regola CSS e nessun aggancio JS** in tutto il kit: è un
+  id che non modella niente.
+
+---
+
+## Ventottesimo atto (02/08): `Box-Rack` e `level-range` — indagine, **non eseguita**
+
+Due voci di apertura riverificate contro il kit renderizzato. **Nessuna delle due era il
+difetto descritto.** Qui ci sono le misure e la proposta; l'esecuzione è del prossimo giro.
+
+### A — `Box-Rack` NON mescola due ancore. La premessa era falsa, e basta una riga di CSS
+
+Il censimento (`CENSIMENTO.md` §«Tre difetti veri» punto 1) diceva che `Box-Rack` mescola la
+checklist requisiti password (stato via pseudo-elemento, «senza icone») e la lista download
+documenti (che usa `.atom/input/state` → `input-state-success.svg`). La premessa era che i due
+schemi usassero meccanismi diversi. Non è vero:
+
+```
+core.css:7981-7983
+.object-state.state-success::after { background-image: url(".../input-state-success.svg"); }
+```
+
+Misurato con `getComputedStyle(el, '::after')` su `.box-rack.box-small .object-state`, a 9
+larghezze: `content:" "`, **16×16**, `top 5.6px`, `background-size 16px`, e **lo stesso file
+SVG** che la lista download serve in un `<img>`. Lo pseudo-elemento non è «assenza di icona»:
+è la stessa icona consegnata da un altro meccanismo CSS. La presenza di `.atom/input/state`
+dentro `box-rack-item` è quindi **l'ancora giusta modellata bene**.
+
+> **La firma che chiude la questione sono i due fondi e il raggio**: `#F0F0F3` / `#EFF9EC` e
+> 8px, riprodotti al valore esatto e per legame semantico corretto. Nessuna delle due ancore
+> «contese» spiega `#F0F0F3` — la lista download è `box-cyan` **#F2F8FF**. Il componente è la
+> checklist, e lo dice il valore, non il nome.
+
+**Il conflitto c'è, ma sta fra il componente e il suo template**, non dentro il componente:
+`code-connect/feedback/box-rack{,-item}.figma.ts` dichiarano
+`source=pills-light-genericform-list.html` ed emettono `<ul class="list-file">` con tag e
+bottone «Scarica di nuovo» — cioè l'altra ancora. Il censimento ha letto le due fonti come se
+descrivessero lo stesso oggetto. **Il template è quello sbagliato.**
+
+**Consumatori**: `Box-Rack` **0 istanze**; `box-rack-item` **30**, tutte dentro `Box-Rack`. I
+due metodi di conteggio danno lo stesso numero → nessun ghost. Costo di qualunque intervento:
+**zero istanze esterne da migrare**.
+
+**Forza dell'ancora, dichiarata**: entrambi gli include sono **solo-demo** (solo
+`ui-elements-form.shtml` li include). La regola di progetto «misurare sulle pagine di
+produzione» **non è applicabile**: la ground truth è una vetrina, e va scritto in descrizione.
+
+**Sei difetti di fedeltà misurati** (contro la checklist): testo `body/extrasmall/regular`
+12/18 dove il kit dà `.fs-small` **14/20 ls 0.3** (e `body/small/regular` esiste già,
+tokenizzato); **stroke 1px #E2E2E6 che il kit non ha** (è di `.box-frame`, `core.css:11199` —
+carrier preso in prestito dalla classe sbagliata); padding effettivo 8/8/8/24 contro
+**10/14/10/14**; altezza fissa 38 contro 41/44 (e l'uguagliamento a sm+ è **JS**,
+`start-script.js:20-25`, quindi **non va modellato**); larghezze per breakpoint sbagliate a
+sm/md e **fisse a xs, che è sbagliato per costruzione** (a xs la griglia del kit è fluida);
+variante `breakpoint=all`, che non è un breakpoint e duplica `xs` alla larghezza di `lg` — la
+stessa incoerenza-di-nome di `breakpoint=breakpoint5` dell'atto 25.
+
+**Proposta**: non una separazione in due ma un **ri-ancoraggio + rinomina + sei correzioni**.
+`box-rack-item` → `.atom/password-requirement`, `Box-Rack` →
+`.building-blocks/password-requirements` (i nomi attuali collidono col blocco `.box-rack` del
+DLS, di cui esiste già `box-message/rack/custom` 2242:7701); togliere `breakpoint=all`;
+ripuntare i due template su `List/Default` `family=file` + `.building-blocks/list/item`
+`family=file`, **che è ciò che già emettono**. La seconda ancora **è già coperta** e non va
+costruita.
+
+Aperto di conseguenza: `.atom/input/state` rende 20×14 raggio 8 `#006D36` dove l'SVG del kit è
+18×13 raggio 6.5 `#047B42` — difetto **dell'atomo**, con 103 consumatori suoi, voce separata.
+E `.object-state.state-error` esiste nel CSS col suo SVG ma **nessun markup lo usa**: la
+regola dell'ancora non lo condanna, è una domanda al team.
+
+### B — `level-range`: la correzione dei colori è atterrata, ma era metà del difetto
+
+I «colori inventati» sono davvero spariti — **nessun fill blu in tutto il sottoalbero**, testo
+`#1A1C1E` in entrambe le varianti, cerchio `#EEDC00` solo su `active`, esattamente come il
+kit (`gamma.shtml`, produzione, misurato a 9 larghezze). Ma restano **quattro differenze, e
+nessuna era registrata**:
+
+| | Figma | kit | come misurata |
+|---|---|---|---|
+| diametro del cerchio | **24 × 24** | **26 × 26** | `::before` computed a 9 larghezze + scansione pixel a dsf 4 (104/4 = 26.0 su x e y) |
+| peso di `active` | **700** | **600** (`core.css:10968`) | `getStyledTextSegments` contro computed |
+| larghezza della voce attiva | **40** | **26.66** | il `::before` è **absolute** e passa sotto i padding; in Figma è **in flusso** e li spinge fuori |
+| asse breakpoint | assente | padding **3/3** e **5/5** sotto 768 (`core.css:13464-13470`) | due misure dentro ogni banda: il salto avviene una volta sola, a 768 → regola vera |
+
+> **La descrizione del componente contiene il numero giusto mentre il nodo disegna quello
+> sbagliato**: la `description` di 609:5107 dice testualmente «26x26px, border-radius 1rem».
+> Chi ha scritto la correzione **ha misurato il cerchio e non l'ha applicato** — si è fermato
+> al colore, che era la voce di backlog. È la trappola dell'etichetta-cache (§1 della skill) in
+> forma peggiore: qui la descrizione asserisce come fatto una geometria che il componente non ha.
+
+Il modo giusto di renderlo è un **ellisse 26×26 assoluto dietro il TEXT**, non un frame in
+flusso — la direttiva sugli strati decorativi. E il peso 600 **non si chiude sul nodo**: il
+carrier è uno stile, il bersaglio (`body/medium/semibold`) è l'**unico** dei sette stili
+`body/*` che non lega nessuna variabile, e il kit non ha un token `weight/*/semibold`. Chiuderlo
+richiede prima di decidere **se il semibold è un gradino della scala tipografica del sistema**:
+non è una decisione da agente.

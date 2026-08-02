@@ -407,6 +407,24 @@ l'evidenza si complica.
 
 ### Tre difetti veri emersi dalla riverifica
 
+> ## ⚠ Il punto 1 qui sotto è SMENTITO — riverificato il 02/08 (atto 28)
+>
+> **`Box-Rack` non mescola due ancore.** La premessa di questo paragrafo — «stato via
+> pseudo-elemento e **senza icone**» — è falsa: `core.css:7981-7983` dà a
+> `.object-state.state-success::after` un `background-image` che è **lo stesso file SVG**
+> (`input-state-success.svg`) che la lista download serve in un `<img>`. Misurato con
+> `getComputedStyle(el,'::after')` a 9 larghezze: `content:" "`, 16×16, `top 5.6px`,
+> `background-size 16px`. Lo pseudo-elemento non è assenza di icona: è la stessa icona
+> consegnata da un altro meccanismo. La presenza di `.atom/input/state` dentro
+> `box-rack-item` è quindi l'ancora **giusta**, non una estranea.
+>
+> La firma che chiude la questione sono i **valori**: `#F0F0F3` / `#EFF9EC` e raggio 8 sono
+> riprodotti esatti, e nessuna delle due ancore «contese» spiega `#F0F0F3` — la lista download
+> è `box-cyan` **#F2F8FF**. Il conflitto esiste ma sta **fra il componente e il suo template**
+> (`box-rack{,-item}.figma.ts` dichiarano `source=pills-light-genericform-list.html` ed
+> emettono la lista download): è il **template** a essere sbagliato. Consumatori esterni:
+> **zero**. Restano sei difetti di fedeltà e una proposta di rinomina, nell'atto 28.
+
 1. **`Box-Rack` è internamente incoerente — due ancore in un componente solo.** La
    property TEXT ha come `defaultValue` il testo verbatim della **checklist requisiti
    password** («Lunghezza da 8 a 16 caratteri», da
@@ -522,7 +540,13 @@ Le tre opzioni, da decidere col team:
   ancorato bene. Il parent ha **1 sola istanza viva** e non è fedele nemmeno alla classe
   morta: **si ritira**. **Ritirato il 01/08 (atto 25)**, insieme alla variante `xs-2` che
   esisteva solo per ospitarlo. Resta ghost con 5 istanze fra Backup e main ghost: muore con
-  Backup. Buco di copertura che ne esce: **`.link-lever` non ha una famiglia Figma**.
+  Backup. Buco di copertura che ne esce: ~~**`.link-lever` non ha una famiglia Figma**~~
+  **CHIUSO il 02/08 (atto 27)**: costruita `link/lever` **11696:282** e migrate **23** istanze
+  — 8 dal ghost `Link-switch` e **15 dal chip** in `abstract/myposte-bacheca`, che disegnava
+  con `label.switch > span.lever` una riga che il kit rende con `a.link-lever`. Due voci del
+  registro smentite dalla misura: `Link-switch` **non era di libreria esterna** (ghost
+  **locale**: `remote:false`, `parent:null`) e non lo usava «la variante xs» ma tutti e
+  quattro i breakpoint.
 - **`banner md (ghost ri-ancorato)`** e **`file-upload (ghost — da consolidare)`**:
   duplicati dichiarati nel nome, da fondere con l'originale.
 

@@ -312,8 +312,13 @@ su page vive (80 restano su Backup, muore con quella). Il ghost sbagliava anche 
 Ne esce una voce nuova: **`link/default` è 28 dove il kit rende 24** (padding 2+2 contro
 `padding:0`), legato a variabili e con consumatori in tutto il file.
 
-**Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
-esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
+**Restano**: eseguire l'atto 28 (`Box-Rack`, `level-range`); la riga di filtri mancante
+alla variante `xs` di `abstract/myposte-bacheca`; l'interlinea 30 di
+`.atom/button-group/chip/*`, che il kit non rende mai (serve uno stile proprio, non una
+modifica a `component/button/label/xs`, condiviso coi bottoni); `.atom/input/state` (20×14
+raggio 8 `#006D36` contro l'SVG 18×13 raggio 6.5 `#047B42`, 103 consumatori); bottoni on-*;
+rename Code Connect; rifacimento Backup e di «Pagine di esempio» (svuotata dall'utente);
+conversione Pagine → frame (PIANO.md cap. 5).
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
@@ -437,6 +442,52 @@ istanze vive», tutti a **zero** istanze vive.
 > la `Check Icon` (`010a-check-m`) dello step wizard completato, che la famiglia viva **non
 > ha**. L'ancora dice *quale* pezzo di kit modelli, non *quanto*. Ne esce un 📐: al building
 > block manca l'asse di validazione.
+
+## `link/lever`, e cosa sopravvive a uno swap (02/08, atti 27-28)
+
+`link/lever` **11696:282** (sezione Links di Action) chiude l'ultimo buco di copertura del
+censimento: `a.link-lever`, `core.css:5913-5951`, 5 pagine di produzione. Asse `State =
+enabled | hover | active` — **uno solo, e non è una semplificazione**: `.link-lever.active`
+e `.link-lever:hover` hanno la stessa specificità e la seconda regola viene dopo, quindi
+**active vince su hover** (misurato). Un asse `Selected` genererebbe una combinazione che il
+kit non rende mai. **23 istanze migrate**: 8 dal ghost `Link-switch` (in
+`abstract/myposte-conti`) e **15 dal chip** in `abstract/myposte-bacheca`, che disegnava con
+`label.switch > span.lever` una riga che il kit rende con `a.link-lever`.
+
+**Fatti kit misurati (non ri-derivare)**: altezza **31.265625** = 1+0.125+29.008+0.125+1;
+larghezza **testo + 42** (delta 0.0000 su 52 misure), **+74** con icona; padding `0.125px/20`;
+bordo 1; raggio 30 (= `radius/full`); 14/29.008 peso 600; **gap fra pillole 8.0000**
+(`.list-inline-basic li`, margin 4+4, nessuna regola `@media`); icona 24×24 a **+4.1875** dal
+contenuto (`vertical-align:middle` allinea alla x-height, non al box) con gap **11.4688** = 8
+di margine + 3.4688 del glifo spazio del markup. **Nessuna regola responsive**, provato per
+grep su tutti i blocchi `@media` *e* per misura a 10 larghezze. Token nuovi in `Component`:
+`link/lever/{padding-y,line-height,icon-gap,icon-offset-y}`; stile `component/link/lever/label`.
+
+> **Un override sopravvissuto a uno `swapComponent` non è «un valore in più»: è un pezzo
+> della struttura vecchia che continua a disegnare sopra quella nuova.** Dopo lo swap le 23
+> pillole rendevano un rettangolo blu a spigolo vivo, e **ogni lettura API era corretta** —
+> raggio 999 legato a `radius/full`, box e `absoluteRenderBounds` giusti. Il `fills` stava
+> sulla **radice**, che nel vecchio componente dipingeva e nel nuovo è trasparente. Gemello
+> del noto «lo swap conserva la modalità di sizing», ma peggiore: quello lo vede un censimento
+> di altezze, questo **no**. L'ha trovato il **confronto pixel col kit**, applicato prima di
+> dichiarare chiuso invece che dopo. Dopo ogni swap: `resetOverrides()`, poi riapplicare le
+> property in una call separata.
+
+> **Due classi che differiscono per un carattere di CSS restano due componenti se la resa
+> discrimina.** `.link-lever` e `.switch input + span.lever` hanno blocchi identici
+> dichiarazione per dichiarazione tranne `padding: 0.125px` contro `0.125rem` (refuso nel
+> sorgente, `dls/_forms.scss:1156` contro `:1129`): 3.75px di altezza. Tutto il resto —
+> larghezza, raggio, bordo, colori nei tre stati, icona, gap — è identico. Si modella **com'è
+> reso**, col refuso scritto nella descrizione del token e cosa fare se il kit lo corregge.
+
+**Atto 28 — indagine, non eseguita.** `Box-Rack` **non** mescola due ancore: la premessa
+(«stato via pseudo-elemento, senza icone») è falsa, `.object-state.state-success::after`
+serve **lo stesso SVG** della lista download (`core.css:7981-7983`). Il conflitto è **fra il
+componente e il suo template**, e il template è quello sbagliato; zero consumatori esterni.
+`level-range`: i colori inventati sono spariti davvero, ma restano cerchio 24 contro **26**,
+peso 700 contro **600**, voce attiva 40 contro **26.66** (il `::before` è absolute e passa
+sotto i padding) e un **asse breakpoint mancante**. E la descrizione del nodo **dice già
+26×26**: chi corresse i colori aveva misurato il cerchio e non l'ha applicato.
 
 ## PR e routine
 

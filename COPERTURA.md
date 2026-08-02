@@ -29,10 +29,11 @@ larghezze soglia (767/768, 991/992, 1199/1200).
 | Button CTA | `.btn-cta` | Action | ✅ | **già coperto**: è il bottone solo-icona = `button/href has-label=false` (md 52×52, xs 36×36, 3 type × 4 state, verificato 30/07) |
 | Button filter (chips) | `.btn-filter` su checkbox/radio | Input | 🔧 | selezione additiva/esclusiva; chips = form control vestito da button |
 | Link | `.link`, varianti | Action | ✅ | |
+| Link lever (pillola-filtro) | `a.link-lever` | Action | ✅ | **costruita il 02/08** (atto 27): `link/lever` 11696:282, `State = enabled\|hover\|active` + `Has icon` (**solo vetrina**). Misurata su 5 pagine di produzione × 10 larghezze: `testo + 42` × **31.265625**, gap fra pillole **8**, **nessuna regola responsive**. 23 istanze migrate. Gemella di `.switch/.lever`: blocchi CSS identici tranne `padding: 0.125px` contro `0.125rem` — 3.75px di altezza, refuso del kit |
 | Badge/Tag | `.badge`, tag | Data display | 🔧 | stile testo component/tag/label creato |
 | Checkbox/Radio | `.form-check` | Input | ✅ | |
 | Square control | `.square-control` | Input | 🔧 | border #D8D8D8; ratio 3-7/16-9 mancanti (📐) |
-| Switch/Toggle | `.switch`/`.lever` | Input | 🔧 | knob-on-disabled; switch-round mancante (📐) |
+| Switch/Toggle | `.switch`/`.lever` | Input | 🔧 | knob-on-disabled; switch-round mancante (📐); **interlinea 30 / altezza 36 che il kit non rende mai** — misurato 29.008 e 35.015625 su 7 pagine × 10 larghezze (atto 27). Il 30 arriva da `component/button/label/xs`, condiviso coi bottoni: serve uno stile proprio |
 | Slider | `.form-range` | Input | 🔧 | track/bubble da markup+JS (utilita.js) |
 | Campi testo | `.form-control` | Input | 🔧 | field borders |
 | Select | select custom | Input | 📐 | select-cyan mancante |

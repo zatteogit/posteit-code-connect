@@ -360,7 +360,20 @@ choosing a target**, and let the property that differs between the candidates be
 you check first; a name, an appearance and even the file's own taxonomy can all point at
 the wrong one together.
 
-Two corollaries from the same migration:
+Three corollaries from the same migration:
+- **An override that survives a swap is not "one extra value" — it is a piece of the old
+  structure still painting over the new one.** The sizing corollary below is the mild case;
+  the vicious one is a *paint*. On one migration 23 instances came out of `swapComponent`
+  rendering a hard-cornered blue rectangle, while **every API reading was correct**: the
+  radius was bound to the right token on the right node, the box and `absoluteRenderBounds`
+  matched the code, the fills census was clean. The old component painted on its **root**;
+  the new one paints on an inner wrapper and leaves the root transparent — so the inherited
+  root `fills` sat on top, square, hiding the rounded child. The tell is that the two
+  components put the same property on *different nodes*, which no per-property diff asks
+  about. Nothing but a **pixel comparison against the code** found it. So: after any mass
+  swap, `resetOverrides()` and re-apply the properties in a **separate call** — and capture
+  the property values *before* the reset, because they are overrides too. And run the pixel
+  comparison *before* declaring the migration done, not as a victory lap after.
 - **`swapComponent` preserves the sizing *mode*, so a fixed height survives the swap.**
   Instances pinned to the old component's height stayed at it until
   `layoutSizingVertical = 'HUG'` was set explicitly — the swap alone left every one of

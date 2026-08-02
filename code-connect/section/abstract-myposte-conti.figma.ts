@@ -70,6 +70,43 @@ const buttons = hasButton
   ? figma.code`<div class="btn-container clearfix mt-3"><a href="#" title="Azione" class="btn btn-responsive btn-primary">Azione</a></div>`
   : ''
 
+// Il selettore di conto, mappato dal 02/08 su `link/lever`. Nel kit è un
+// `.content#content-filter` FRATELLO di `#content-abstract` (conti.shtml:82-103),
+// non un suo figlio — in Figma i due sono disegnati come un blocco unico, come
+// su `abstract/myposte-bacheca`. Lo emetto per fedeltà al disegno.
+// `executeTemplate()` torna `ResultSection[]`: solo interpolazione, mai `+`.
+const levers = instance.findConnectedInstances(
+  (node) => node.codeConnectId() === 'link-lever',
+)
+
+function leverAt(index: number) {
+  const lever = levers[index]
+  if (lever && lever.type === 'INSTANCE') {
+    return lever.executeTemplate().example
+  }
+  return ''
+}
+
+// Le classi di spaziatura sull'`ul` sono quelle di conti/carte e non quelle di
+// bacheca: `mt-n1 pt-1 mx-n1 px-1` porta l'`ul` a padding 4/4/8/4 e margin
+// −4/−4/0/−4, contro 8/0/8/0 della forma base (misurato dal DOM il 02/08).
+const filterBlock = levers.length
+  ? figma.code`
+    <div class="content" id="content-filter">
+      <div class="content-wrap">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-12">
+              <div class="scroll-content-x">
+                <ul class="list-inline-basic mt-n1 pt-1 mx-n1 px-1"><li>${leverAt(0)}</li><li>${leverAt(1)}</li></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`
+  : ''
+
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `has subtitle` NON GOVERNA UN SOTTOTITOLO. Nel kit il blocco a destra è
 //    fatto di due metadati — il canale ("BancoPosta online - Internet Banking")
@@ -87,20 +124,27 @@ const buttons = hasButton
 //    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
 //    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
 //    casi, ma la combinazione non è validata.
-// 4) IL SELETTORE DI CONTO NON HA UNA FAMIGLIA. Subito dopo l'intestazione il
-//    kit ha un `#content-filter` con una `ul.list-inline-basic` di
-//    `a.link-lever` per scegliere il conto (conti.shtml righe 82-103): è la
-//    stessa struttura di `abstract/myposte-bacheca`, e come là andrebbe estratta
-//    in un componente riusabile invece di essere ridisegnata ogni volta.
-//    Misurato dal DOM (invariante a 360/375/768/1200): pillola 253 × 31.27,
-//    raggio 30, 14px/29.008px 600, padding `0.125px 20px`, attiva `#0047bb` su
-//    bianco, in scroll orizzontale — NON una barra piena a tutta larghezza.
-//    Oggi la variante `xs` lo disegna con istanze di `Link-switch`, che è di
-//    libreria esterna: **`.link-lever` non ha una famiglia Figma**, ed è la voce
-//    di copertura aperta da questo componente.
-// 5) TRE DIPENDENZE SU TRE SONO DI LIBRERIE ESTERNE: `breadcrumb/2`,
-//    `Link-switch` e `back-sm-xs`. Erano quattro: la quarta era
-//    `.legacy/accordion-header/search/parent`, ritirata il 01/08 (atto 25).
+// 4) ~~IL SELETTORE DI CONTO NON HA UNA FAMIGLIA.~~ CHIUSA il 02/08 (atto 27).
+//    Costruita `link/lever` (11696:282) sull'ancora `a.link-lever`
+//    (core.css:5913-5951) e migrate le 8 istanze — due per breakpoint — che
+//    disegnavano il selettore. Due cose che il registro diceva e che la misura
+//    ha smentito: `Link-switch` NON era di libreria esterna (`remote: false`,
+//    `parent: null`, `UNPUBLISHED` — era un **ghost locale**, e solo la sua
+//    icona era remota); e non lo usava «la variante xs» ma **tutti e quattro** i
+//    breakpoint. Misurato dal DOM il 02/08 su 5 pagine di produzione × 10
+//    larghezze: pillola larga `testo + 42` (delta 0.0000 su 52 misure) e alta
+//    31.265625, raggio 30, 14/29.008 peso 600, padding `0.125px 20px`, gap 8,
+//    in scroll orizzontale. Nessuna regola responsive in tutto il kit.
+// 4-bis) IL GAP DEL CONTENITORE ERA SBAGLIATO A TRE BREAKPOINT SU QUATTRO.
+//    `Account States` portava 24 · 24 · 16 · 8 (lg · md · sm · xs) come se
+//    fosse responsive. Il kit dà **8 e basta**: `.list-inline-basic li` ha
+//    margin-left e margin-right 4 (core.css:10788-10801), senza nessuna regola
+//    @media, e la misura sul DOM dà 8.0000 su 5 pagine × 10 larghezze. Corretto
+//    e legato a `spacing/gap/sm`.
+// 5) DUE DIPENDENZE SU DUE SONO DI LIBRERIE ESTERNE: `breadcrumb/2` e
+//    `back-sm-xs`. Erano quattro: `.legacy/accordion-header/search/parent` è
+//    stata ritirata il 01/08 (atto 25) e `Link-switch` sostituita da
+//    `link/lever` il 02/08 (atto 27) — quest'ultima non era comunque esterna.
 export default {
   example: figma.code`
     <div class="content display-pop" id="content-abstract">
@@ -121,6 +165,7 @@ export default {
         </div>
       </div>
     </div>
+    ${filterBlock}
   `,
   id: 'abstract-myposte-conti',
   metadata: {

@@ -3,7 +3,92 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 01/08, notte (atti 14-26) — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
+> ## ⚠ Stato al 02/08 (atti 27-28) — **leggi questo per primo**
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. La direttiva che governa tutto resta **«vai sempre in fedeltà di resa
+> vs kit»** (testo completo in `CLAUDE.md`).
+>
+> ### Chiuso: `link/lever` — l'ultimo buco di copertura del censimento
+>
+> `link/lever` **11696:282**, sezione Links di Action, `State = enabled | hover | active` +
+> `Label Text` / `Has icon` / `Icon Type`. Ancora: `a.link-lever`, `core.css:5913-5951`, 5
+> pagine di produzione. **23 istanze migrate**, `figma connect parse` a 270. Dettaglio e prove
+> nell'**atto 27** di `ELIMINAZIONI.md`.
+>
+> **Il perimetro era tre volte quello scritto, e per due ragioni diverse:**
+> 1. `Link-switch` **non era di libreria esterna** — `remote: false`, `parent: null`,
+>    `UNPUBLISHED`: un **ghost locale**. Lo dicevano l'atto 25 e tre template Code Connect.
+>    Solo la sua *icona* era remota, ed è probabilmente da lì che l'errore è nato.
+> 2. Non lo usava «la variante xs» ma **tutti e quattro i breakpoint** — e i filtri della
+>    bacheca, che nessuna voce nominava, erano **15 istanze del chip**, cioè di una famiglia
+>    ancorata a `label.switch > span.lever` mentre lì il kit rende `a.link-lever`.
+>
+> **Una famiglia o due? Lo decide una differenza da 3.75px.** I due blocchi CSS sono identici
+> dichiarazione per dichiarazione **tranne un carattere** — `padding: 0.125rem` contro
+> `0.125px`, refuso nel sorgente (`dls/_forms.scss:1129` contro `:1156`). Larghezza (`testo +
+> 42`, delta 0.0000 su 52 misure), raggio, bordo, colori nei tre stati, icona e gap fra
+> pillole (8.0000) sono **identici**. Restano due famiglie perché la resa discrimina, e perché
+> solo la gemella ha lo stato checkbox-selezionato che un `<a>` non può avere.
+>
+> ### La trappola nuova, e vale oltre questo progetto
+>
+> > **Un override sopravvissuto a uno `swapComponent` non è «un valore in più»: è un pezzo
+> > della struttura vecchia che continua a disegnare sopra quella nuova.** Dopo lo swap le 23
+> > pillole rendevano un **rettangolo blu a spigolo vivo** — e raggio, fill legato, box e
+> > `absoluteRenderBounds` tornavano tutti corretti sul nodo giusto. Il `fills` stava sulla
+> > **radice**, che nel vecchio componente dipingeva e nel nuovo è trasparente. È il gemello
+> > del noto «lo swap conserva la modalità di sizing», ma peggiore: quello si vede in un
+> > censimento di altezze, questo **no**. L'ha trovato solo il **confronto pixel col kit**,
+> > cioè il criterio di chiusura del progetto applicato *prima* di dichiarare chiuso.
+>
+> ### Indagine chiusa, esecuzione no — atto 28
+>
+> Due voci di apertura riverificate: **nessuna delle due era il difetto descritto.**
+> - **`Box-Rack` NON mescola due ancore.** La premessa («lo stato è uno pseudo-elemento, senza
+>   icone») è falsa: `.object-state.state-success::after` serve **lo stesso SVG** che la lista
+>   download mette in un `<img>` (`core.css:7981-7983`, misurato 16×16). Il conflitto sta **fra
+>   il componente e il suo template**, ed è il template a essere sbagliato. Consumatori esterni:
+>   **zero**. Restano 6 difetti di fedeltà misurati e una proposta di rinomina.
+> - **`level-range`: i colori sono a posto, ma erano metà del difetto.** Restano cerchio 24
+>   contro **26**, peso 700 contro **600**, voce attiva 40 contro **26.66** (il `::before` del
+>   kit è absolute e passa *sotto* i padding), e un **asse breakpoint mancante** (padding 3/3 e
+>   5/5 sotto 768). E la descrizione del nodo **dice già 26×26**: chi corresse i colori aveva
+>   misurato il cerchio e non l'ha applicato.
+>
+> ### Aperture, in ordine (aggiornate)
+>
+> 0. **`.building-blocks/accordion/item` manca dell'asse di validazione** (📐, invariata).
+> 1. **Eseguire l'atto 28**: le sei correzioni di `Box-Rack` + la rinomina; le quattro di
+>    `level-range`. Misure pronte, zero consumatori esterni per il primo.
+> 2. **La variante `xs` di `abstract/myposte-bacheca` non ha la riga di filtri** — le altre tre
+>    ce l'hanno e il kit la rende a ogni larghezza (misurato a 360/375/414).
+> 3. **`.atom/button-group/chip/*` rende 30 di interlinea e 36 di altezza, che il kit non dà
+>    mai** (29.008 e 35.015625 su `.lever`). Il 30 arriva da `component/button/label/xs`,
+>    **condiviso con la famiglia bottoni**: serve uno stile proprio al chip, non una modifica a
+>    quello — `.btn-xs` è un'altra classe e va misurata a parte.
+> 4. **`.atom/input/state`** rende 20×14 raggio 8 `#006D36` contro l'SVG 18×13 raggio 6.5
+>    `#047B42`. 103 consumatori.
+> 5. Le **24 famiglie solo-demo**: marcare / promuovere / ritirare (decisione del team).
+> 6. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup e di
+>    «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
+>
+> ### Difetti **del kit** trovati il 02/08
+>
+> `.link-lever` ha `padding: 0.125px` dove il gemello ha `0.125rem`; **il fuoco da mouse cambia
+> colore senza indicatore** (`:focus` non-visible porta testo e bordo a `#4270E4` con
+> `outline: transparent`, da `a:hover,a:focus{color:#4270e4}` — `core.css:153-157`);
+> `#content-filter` **non ha nessuna regola CSS né aggancio JS** in tutto il kit.
+>
+> ### ⚠ Due numeri dei documenti erano invecchiati
+>
+> «`figma connect parse` passa su 272 / 273» era falso: a HEAD erano **269**. E «`tsc --noEmit`
+> pulito» pure: ci sono **10 errori preesistenti** nei quattro `header-*.figma.ts`, dalla
+> rimozione dei sei header il 01/08. Verificati con `git stash`, non dedotti.
+>
+> ---
+>
+> ## Stato al 01/08, notte (atti 14-26)
 >
 > **Prima di qualunque analisi: `git pull`** (il lavoro gira anche in sessioni cloud),
 > poi carica la skill `figma-code-sync` **dal repo** e `figma-use`.
