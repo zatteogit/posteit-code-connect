@@ -40,9 +40,13 @@ const topItems = instance.findConnectedInstances(
   (node) => node.codeConnectId() === 'atom-top-menu-item',
 )
 
-const topActions = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atom-top-menu-action',
-)
+// NOTA — `.atom/top-menu-action` è stato RITIRATO il 01/08 (atto 26): non era più
+// consumato dal set `header` rifatto il 31/07 (che usa `.atom/top-menu-item` e
+// `.atom/user`) e non aveva nessuna istanza viva. La classe del kit
+// `.fedbar-object` resta viva: a modellarla è ora la famiglia `header`. Questo
+// template appartiene ai vecchi header, anch'essi ritirati, e rientra nella
+// passata di rename Code Connect ancora aperta (PIANO.md cap. 5).
+const topActions: never[] = []
 
 function topItemAt(index: number) {
   const item = topItems[index]
@@ -70,7 +74,10 @@ const action1 = topActionAt(0)
 const action2 = topActionAt(1)
 
 // Il bottone del menu principale e l'oggetto profilo sono figli già mappati.
-const mainMenu = instance.findConnectedInstance('atom-main-menu-item')
+// NOTA — `.atom/main-menu-item` è stato RITIRATO il 01/08 (atto 26), stessa
+// ragione: superato dal set `header` rifatto, zero istanze vive. La classe
+// `.navbar-object` resta viva ed è modellata dalla famiglia `header`.
+const mainMenu = null
 let mainMenuCode
 if (mainMenu && mainMenu.type === 'INSTANCE') {
   mainMenuCode = mainMenu.executeTemplate().example

@@ -30,7 +30,12 @@ const tabs = child('tab-tab')
 // nemmeno a quella. Non c'è più niente da risolvere, quindi non emetto nulla al
 // suo posto: il toggle vero di questa pagina è `.btn.btn-link.show-more`.
 const accordionParent = ''
-const accordionChild = child('context-specific-accordion-header-search-child')
+// Anche `.legacy/accordion-header/search/child` è stato RITIRATO il 01/08
+// (atto 26): `.building-blocks/accordion/item` cita la STESSA classe e le stesse
+// righe (`.panel-group-accordion .accordion-toggle`, core.css:10664-10708), quindi
+// era un doppione esatto — e non aveva nessuna istanza viva. Chi compone questa
+// pagina usa `Accordion/Default` con il suo item.
+const accordionChild = ''
 const footer = child('footer')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

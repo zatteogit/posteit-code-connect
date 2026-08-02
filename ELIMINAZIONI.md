@@ -2044,3 +2044,80 @@ istanze di `Link-switch`, che è di **libreria esterna**. Misure pronte per cost
 padding `0.125px 20px`, attiva `#0047bb` su bianco / non attiva bianco con bordo 1px `#0047bb`,
 `white-space: nowrap`, dentro `.scroll-content-x`. È scritto nella divergenza 4 di
 `abstract-myposte-conti.figma.ts`.
+
+---
+
+## Ventiseiesimo atto (01/08): Backup dichiarata inesistente, e cosa resta in piedi lo stesso
+
+L'utente ha deciso di cancellare la page **Backup** e ha chiesto di trattarla come se non
+ci fosse. Prima di approfittarne, una lettura sola — **non per salvare Backup, per sapere se
+qualcosa di vivo è parcheggiato lì dentro**: 27 main risiedono su Backup, con 11 istanze
+complessive, e **nessuno di loro ha un solo consumatore fuori da lì**. Cancellare la page non
+tocca niente di vivo.
+
+### La lista degli orfani non è una lista di cose da cancellare
+
+Censiti i main che, sparita Backup, resterebbero senza nessun consumatore: **35**. Ed è
+proprio qui che il numero inganna, perché in quell'elenco ci sono `pagination`, `select`,
+`Card/picture/default`, `tab/tab`, tutti gli `abstract/*`, `banner-campagna`, `outcome`.
+
+> **Un componente di libreria è *fatto* per avere zero istanze**: sono i consumatori a
+> piazzarlo, e in un file che documenta un design system i consumatori stanno nelle pagine di
+> esempio, non nella libreria. «Zero istanze» non è mai stato il motivo per cui quei
+> componenti esistono, quindi non può diventare il motivo per cui muoiono. Il criterio resta
+> **l'ancora nel kit**, e il censimento aveva già stabilito che nessuna famiglia su 199 è
+> ancorata esclusivamente a materiale morto.
+
+Quello che la morte di Backup smaschera davvero è un'altra cosa: i componenti tenuti in vita
+da **una ragione scritta che ora è falsa**. Sono tre, e lo dicono da sé nella descrizione.
+
+- **`.atom/main-menu-item`** — «Non più usato dal set `header` rifatto, **ma ha istanze vive
+  (64 binding di `component/header/menu-icon/bg` censiti su Navigation, Pagine di esempio,
+  Backup, sandbox)**». Misurate: **0 vive, 7 dentro ghost.**
+- **`.atom/top-menu-action`** — «Non più usato dal set `header` rifatto. **Verificare le
+  istanze prima di ritirarlo.**» Verificate: **0 vive, 17 dentro ghost.**
+- **`.legacy/accordion-header/search/child`** — «**Resta perché ha istanze vive**; il ritiro
+  va concordato e annunciato.» Misurate: **0 vive**, 191 su Backup, 140 dentro ghost.
+
+> **La prima è la lezione delle «191 istanze», di nuovo e in forma più pura: 64 *binding di
+> una variabile* non sono 64 *istanze di un componente*.** Sono due popolazioni diverse
+> contate con due strumenti diversi, e la frase che le equipara ha tenuto in vita un
+> componente per settimane. Quando una descrizione giustifica una decisione con un numero,
+> **chiedi di che cosa è il numero** prima di ereditarlo.
+
+Ritirati tutti e tre, con guardia che aborta se anche una sola istanza sta su una page viva —
+eseguita dallo script, non a mano. Rimossa anche la corsia «Legacy — fuori dal DLS», rimasta
+vuota: una corsia vuota è materiale che qualcuno riempirà per sbaglio.
+
+### I due che restano, e perché l'ancora da sola avrebbe sbagliato
+
+`.atom/accordion-header/VOL/open/true` e `.atom/accordion-header/closed/lg` sembravano il
+quarto e quinto caso: zero istanze vive, nomi con stato e breakpoint cablati dentro, e
+**un'ancora identica a quella della famiglia viva** — `.building-blocks/accordion/item` cita
+`presentation=pills -> .panel-group-pills .accordion-toggle (core.css:9682-9765)`, cioè la
+stessa classe, le stesse righe, lo stesso markup (`vol-01.shtml`). Per ancora, doppioni.
+
+Poi il confronto **strutturale**: i due atomi contengono una `Check Icon`
+(`dettaglio/010a-check-m`) — la spunta di validazione dello step wizard completato, che nel
+kit è `.icon-success`. Le tre varianti pills della famiglia viva contengono
+`Toggle / Label / Indicator / Icon library mask / Vector / Semantic color / Content`: **la
+spunta non c'è.**
+
+> **Stessa ancora non vuol dire stessa copertura.** L'ancora dice *quale pezzo di kit* un
+> componente modella; non dice *quanto* di quel pezzo. Due famiglie possono citare la
+> medesima riga di CSS e coprire stati diversi della stessa classe — e chi cancella sulla
+> base del solo confronto di ancore butta via l'unico modello di uno stato reale. Il
+> confronto che decide è quello dei figli, non quello delle descrizioni.
+
+Quindi **restano**, e ne esce una voce nuova: `.building-blocks/accordion/item` **manca
+dell'asse di validazione** dello step wizard (`.icon-success`). Non è una cancellazione, è un
+📐 da estendere.
+
+### Esito
+
+Cancello d'ordine su Navigation e Containment dopo i ritiri: origine `(0,0)`, fila unica,
+gutter 200, zero materiale sciolto, zero sovrapposizioni, margini 80 (unico scarto 79,93 su
+Tabs, preesistente). Lato codice: rimossi i tre template dei ritirati e neutralizzati i
+riferimenti pendenti nei quattro `header-*.figma.ts` e nei due template di pagina, con la
+ragione scritta accanto invece di una risoluzione che sarebbe silenziosamente andata a vuoto.
+`figma connect parse` passa su **269** documenti.

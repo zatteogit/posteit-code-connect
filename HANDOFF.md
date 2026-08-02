@@ -123,8 +123,22 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > **checksum identico**. Il set ritirato **non è cancellato: è ghost** con 5 istanze residue,
 > e muore con Backup.
 >
+> ### Backup dichiarata inesistente — atto 26
+>
+> L'utente cancella la page **Backup**: da qui in avanti non è un argomento per niente.
+> Verificato prima: **27 main ci risiedono, zero consumatori fuori da lì**. Ritirati i tre
+> componenti tenuti in vita da una ragione ora falsa (`.atom/main-menu-item`,
+> `.atom/top-menu-action`, `.legacy/accordion-header/search/child`: tutti «resta perché ha
+> istanze vive», tutti a zero istanze vive) e tolta la corsia «Legacy», rimasta vuota.
+> **La lista dei 35 orfani NON è una lista di cancellazioni**: un componente di libreria è
+> fatto per avere zero istanze, il criterio resta l'ancora nel kit.
+>
 > ### Aperture, in ordine
 >
+> 0. **`.building-blocks/accordion/item` manca dell'asse di validazione** (📐): i due atomi
+>    `.atom/accordion-header/VOL|closed` portano la spunta `010a-check-m` dello step wizard
+>    completato, che il building block non ha — per questo NON sono stati ritirati benché
+>    citino la stessa classe e le stesse righe.
 > 1. **Costruire `link/lever`** — `.link-lever` non ha una famiglia Figma, e oggi la variante
 >    `xs` di `abstract/myposte-conti` disegna il selettore con `Link-switch`, di **libreria
 >    esterna**. Misure pronte nell'atto 25: pillola 253 × 31.27, raggio 30, 14/29.008 600,

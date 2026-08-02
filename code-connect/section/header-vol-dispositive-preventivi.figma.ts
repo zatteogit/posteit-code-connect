@@ -24,9 +24,13 @@ const state = instance.getEnum('state', {
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
-const actions = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atom-top-menu-action',
-)
+// NOTA — `.atom/top-menu-action` è stato RITIRATO il 01/08 (atto 26): non era più
+// consumato dal set `header` rifatto il 31/07 (che usa `.atom/top-menu-item` e
+// `.atom/user`) e non aveva nessuna istanza viva. La classe del kit
+// `.fedbar-object` resta viva: a modellarla è ora la famiglia `header`. Questo
+// template appartiene ai vecchi header, anch'essi ritirati, e rientra nella
+// passata di rename Code Connect ancora aperta (PIANO.md cap. 5).
+const actions: never[] = []
 
 function actionAt(index: number) {
   const action = actions[index]

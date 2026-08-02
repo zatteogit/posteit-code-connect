@@ -410,6 +410,34 @@ incompatibili — perché ha `visible: false`, e **Figma non impagina ciò che n
 Non era uno sbordamento. Prima di correggere una geometria incoerente, chiedi se quel nodo
 renderizza.
 
+## Backup è dichiarata inesistente (01/08, atto 26)
+
+Decisione dell'utente: la page **Backup** si cancella, e va trattata come se non ci fosse.
+Verificato prima di approfittarne — **27 main risiedono su Backup e nessuno ha un consumatore
+fuori da lì**: cancellarla non tocca niente di vivo. Da qui in avanti Backup e sandbox non
+sono un argomento per non correggere, né per tenere in vita niente.
+
+**Ma la lista degli orfani non è una lista di cancellazioni.** Sparita Backup, 35 main
+restano senza consumatori — e dentro ci sono `pagination`, `select`, `Card/picture`, gli
+`abstract/*`. Un componente di libreria è *fatto* per avere zero istanze: il criterio resta
+**l'ancora nel kit**, mai il conteggio.
+
+Ritirati i tre tenuti in vita da **una ragione scritta ora falsa**: `.atom/main-menu-item`,
+`.atom/top-menu-action`, `.legacy/accordion-header/search/child` — tutti «resta perché ha
+istanze vive», tutti a **zero** istanze vive.
+
+> **64 binding di una variabile non sono 64 istanze di un componente.** È la lezione delle
+> «191 istanze» in forma più pura: due popolazioni diverse, contate con strumenti diversi, e
+> una frase che le equipara ha tenuto in vita un componente per settimane. Quando una
+> descrizione giustifica una decisione con un numero, chiedi **di che cosa** è il numero.
+
+> **Stessa ancora non vuol dire stessa copertura.** `.atom/accordion-header/VOL|closed`
+> sembravano doppioni di `.building-blocks/accordion/item` — stessa classe, stesse righe
+> (`core.css:9682-9765`), stesso markup. Il confronto **strutturale** li ha salvati: portano
+> la `Check Icon` (`010a-check-m`) dello step wizard completato, che la famiglia viva **non
+> ha**. L'ancora dice *quale* pezzo di kit modelli, non *quanto*. Ne esce un 📐: al building
+> block manca l'asse di validazione.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
