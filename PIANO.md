@@ -1262,6 +1262,43 @@ l'unico modo di accorgersene è provare l'estrattore su righe di cui si conosce 
 quante famiglie sono fedeli, quante no, e di quanto. Da lì si corregge in ordine di gravità
 invece che in ordine di scoperta.
 
+## Decisione del 02/08: `button/text` xs e `link/default` si fondono
+
+**Presa dall'utente**, messo davanti a una collisione che il censimento di fedeltà ha fatto
+emergere al primo lotto. Non era un difetto: era **il file che ha cambiato idea senza
+accorgersene**.
+
+- **31/07 (atto 10)**: decisione «comanda il kit» — `button/text` taglia `xs` allineata a
+  **`.btn-link.btn-xs`** (16/24, bordo 0), perché `btn btn-default btn-link btn-xs` compare
+  **23 volte** ed è il bottone testuale più diffuso del kit. 36 label ripuntate su
+  `component/link/md`.
+- **01/08 (atto 16)**: migrando il ghost `CTA` si stabilisce che **`.btn.btn-link` è
+  `link/default`**, perché azzera il `padding` e il raggio che `.btn-xs.btn-default` aveva
+  appena messo — ed è quel paio a separare le due famiglie. Scritto nella descrizione di
+  `link/default`, e mai riportato sull'altra sponda.
+- **02/08**: il pilota misura `button/text` xs a **16/24 e altezza 28** contro i **14/30 e 36**
+  di `.btn-xs.btn-default`, e a schermo la colonna `xs` rende **link sottolineati** invece che
+  pillole a raggio 10. Le due famiglie si sovrappongono.
+
+**Nessuna misura scioglieva il nodo**: il kit ha entrambe le classi e le rende entrambe
+correttamente. La domanda era *quale delle due `button/text/*` debba modellare* — una domanda
+di modellazione, già risposta una volta prima che la distinzione dell'atto 16 esistesse.
+**Decisione: fondere**, con un asse `Size`.
+
+> **Una decisione presa correttamente può essere invalidata da una decisione successiva presa
+> altrettanto correttamente, e nessuna delle due se ne accorge.** Il 31/07 e il 01/08 sono
+> entrambi difendibili sui loro atti; è la *coppia* a essere incoerente, e nessun censimento di
+> valori la vede — perché ogni singolo valore, dal suo lato, è quello che il documento dice.
+> Il segnale è arrivato solo quando qualcuno ha chiesto a due famiglie **la stessa domanda**.
+> Quando una decisione riassegna un'ancora, la voce da rileggere non è quella che stai
+> scrivendo: è **l'altra**, quella che quell'ancora ce l'aveva prima.
+
+**Stato**: progetto in corso (agente in sola lettura) → `scratchpad/fusione-button-text-link.md`.
+Esecuzione **dopo** la chiusura del censimento di fedeltà: otto agenti stanno leggendo il file
+e una fusione strutturale corromperebbe le loro misure. La domanda che il progetto deve
+sciogliere per prima è se l'asse `Size` della famiglia fusa sia **reale o inerte** — l'atto 10
+sostiene che `.btn-link` renda 16/24 identico a xs e a lg, e se è vero l'asse non serve.
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
