@@ -74,6 +74,7 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 | pills-light-content-video-basic/youtube | Embed video responsive 16:9 | `embed-responsive` (Bootstrap), `list-file` (L11062) | 🏗️ | frame embed 16:9 da creare; `List` family=file esiste (allineata 30/07) |
 | pills-light-autocomplete-example | Autocomplete accessibile (lib GOV.UK) | `autocomplete__*` (CSS inline nel file) | ⏸️ | libreria terza con CSS non in core.css: chiedere al team se è canone |
 | funnel-stepper | Barra avanzamento step funnel | `progress-multiple` (L6555, core); `.stepper` (myp.css, app) | ⏸️ | metà core metà app: chiedere al team se lo stepper è libreria |
+| cerca-spedizioni (stati spedizione) | Lista verticale dei passi con pallini e descrizioni — il **secondo** «stepper» del DLS | `.steps` (L11899-11990, core); `.steps-vertical` **senza regole** | 🔧 | **costruito il 01/08** (atto 23): `steps` 11668:221 + `.atom/steps/item` 11666:3035 (`state` × `ultimo`), pagina Feedback. Misurato dal DOM su 9 larghezze: **nessuna regola responsive**. Code Connect per entrambi |
 | pills-light-content-titlekind | Card bio (titolo + qualifica) | `kind` (L9555) | 🧩 | tipografia esistente |
 | pills-light-genericform-wizard-01 | media-wizard + form data/fascia oraria | `form-group-abs` (L4816) | 🧩 | composizione di media-wizard + campi form |
 | pills-light-genericform-esito | Schermata esito/conferma | — | 🧩 | testo + bottone standard |

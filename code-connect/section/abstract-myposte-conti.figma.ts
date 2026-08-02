@@ -16,16 +16,20 @@ const hasButton = instance.getBoolean('has button')
 
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: le differenze sono nelle colonne già presenti e in
-// `hidden-sm hidden-xs` sul breadcrumb. Tutti e cinque i valori mappano quindi a
-// stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
-// resta esposta in metadata.props. Sui due valori `xs-1` e `xs-2` vedi
-// DIVERGENZE punto 2.
+// `hidden-sm hidden-xs` sul breadcrumb. Tutti e quattro i valori mappano quindi
+// a stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la
+// property resta esposta in metadata.props.
+//
+// Erano cinque: `xs-1` e `xs-2` sono stati risolti il 01/08 (atto 25). Non erano
+// due stati del layout mobile ma **due rese alternative dello stesso selettore
+// di conto**: xs-1 le pillole, xs-2 una barra a tutta larghezza col chevron che
+// il kit non rende a nessuna larghezza (misurato a 360/375/768/1200, invariante).
+// xs-2 è stata eliminata e xs-1 rinominata `xs`.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   md: '',
   sm: '',
-  'xs-1': '',
-  'xs-2': '',
+  xs: '',
 })
 
 const breadcrumbBlock = hasBreadcrumb
@@ -73,23 +77,30 @@ const buttons = hasButton
 //    è un sottotitolo né per posizione né per funzione. La property va rinominata
 //    (`has-meta`) e servono due property TEXT per i due valori, che sono dati
 //    applicativi.
-// 2) `breakpoint` HA DUE VALORI `xs`. `xs-1` e `xs-2` distinguono presumibilmente
-//    due stati del layout mobile, ma nel markup non c'è nulla che cambi fra i
-//    due: nessuna classe, nessuna struttura diversa. Vanno chiariti o unificati.
+// 2) ~~`breakpoint` HA DUE VALORI `xs`.~~ CHIUSA il 01/08 (atto 25). Il markup
+//    non cambiava perché le due varianti non erano due breakpoint: erano due
+//    proposte di resa del selettore di conto. `xs-2` — barra piena col chevron,
+//    che il kit non rende mai — è stata eliminata insieme all'istanza di
+//    `.legacy/accordion-header/search/parent` che portava, e `xs-1` è tornata
+//    `xs`. Il set ha ora i 4 breakpoint del kit.
 // 3) `has body text` E `has button` NON HANNO RISCONTRO su questa pagina.
 //    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
 //    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
 //    casi, ma la combinazione non è validata.
-// 4) IL SELETTORE DI CONTO NON È MODELLATO. Subito dopo l'intestazione il kit ha
-//    un `#content-filter` con una `ul.list-inline-basic` di `a.link-lever` per
-//    scegliere il conto (conti.shtml righe 82-103): è la stessa struttura di
-//    `abstract/myposte-bacheca`, e come là andrebbe estratta in un componente
-//    riusabile invece di essere ridisegnata ogni volta.
-// 5) QUATTRO DIPENDENZE SU QUATTRO SONO DI LIBRERIE ESTERNE: `breadcrumb/2`,
-//    `Link-switch`, `back-sm-xs` e
-//    `.context-specific/accordion-header/search/parent` — quest'ultima però è un
-//    componente della page Display di QUESTO file, quindi la dipendenza esterna
-//    è probabilmente un'istanza duplicata da sostituire.
+// 4) IL SELETTORE DI CONTO NON HA UNA FAMIGLIA. Subito dopo l'intestazione il
+//    kit ha un `#content-filter` con una `ul.list-inline-basic` di
+//    `a.link-lever` per scegliere il conto (conti.shtml righe 82-103): è la
+//    stessa struttura di `abstract/myposte-bacheca`, e come là andrebbe estratta
+//    in un componente riusabile invece di essere ridisegnata ogni volta.
+//    Misurato dal DOM (invariante a 360/375/768/1200): pillola 253 × 31.27,
+//    raggio 30, 14px/29.008px 600, padding `0.125px 20px`, attiva `#0047bb` su
+//    bianco, in scroll orizzontale — NON una barra piena a tutta larghezza.
+//    Oggi la variante `xs` lo disegna con istanze di `Link-switch`, che è di
+//    libreria esterna: **`.link-lever` non ha una famiglia Figma**, ed è la voce
+//    di copertura aperta da questo componente.
+// 5) TRE DIPENDENZE SU TRE SONO DI LIBRERIE ESTERNE: `breadcrumb/2`,
+//    `Link-switch` e `back-sm-xs`. Erano quattro: la quarta era
+//    `.legacy/accordion-header/search/parent`, ritirata il 01/08 (atto 25).
 export default {
   example: figma.code`
     <div class="content display-pop" id="content-abstract">

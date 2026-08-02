@@ -64,6 +64,19 @@ ratchets and censuses do — make the right way the path of least resistance.
 > statico e lo screenshot a pagina ferma non li mostrano. Simulare lo scroll
 > (Playwright) prima del verdetto.
 
+> **The limit that decides deletions: the same anchor does not mean the same
+> coverage.** Two families can cite the identical class, the identical `core.css`
+> line range and the identical markup file, and still model *different states of
+> that class*. On one file two atoms looked like exact duplicates of a live
+> building block by every anchor field; the structural diff saved them — they
+> carried the validation tick of a completed wizard step (`.icon-success`) that
+> the live family has no axis for. **The anchor says which piece of the kit a
+> component models, never how much of it.** So the comparison that authorises a
+> deletion is between the two components' *children*, not between their
+> descriptions — and when the survivor turns out to be missing something, the
+> finding is not a deletion at all but a missing axis on the family you were
+> about to promote.
+
 ## 0b. Ground truth is the rendered DOM, and the closure test is the real board
 
 Two rules born from a session in which the user caught, three times, differences
@@ -214,7 +227,12 @@ success:
 > Split any propagation census by *effective* visibility — the node **and every
 > ancestor** — before calling a fix incomplete, and confirm with a reversible probe:
 > reveal one, read the height (it corrects the instant it becomes visible), hide it
-> again. This is the twin of `skipInvisibleInstanceChildren` (§6a): there the flag
+> again. The same signature also explains geometry that is internally *impossible* rather
+> than merely stale — a container reporting `AUTO` sizing, zero padding, one 172-tall child
+> and a height of 100: three values that cannot all be true, and are, because the frame is
+> hidden and nothing has laid it out since. **Before "fixing" an incoherent geometry, ask
+> whether that node renders at all**; diagnosing it as an overflow is wrong even if the
+> fix happens to land. This is the twin of `skipInvisibleInstanceChildren` (§6a): there the flag
 > hides nodes from you, here it hands them to you with a stale number inside.
 
 Both failures on one file came from this direction, not from silent no-ops. A
@@ -424,6 +442,17 @@ verdict, not after.
 > "live on 12 nodes" to retirable in one write. An override that agrees with its source
 > is invisible in every render and inflates every consumer count.
 
+> **When a description justifies a decision with a number, ask what the number is
+> *of*.** A component's own description read "still in use — 64 bindings of
+> `component/header/menu-icon/bg` counted on three pages", and it had kept the
+> component alive for weeks. Those were 64 bindings of a *variable*, not 64
+> instances of the *component*: measured, the component had zero live instances.
+> Two populations, two instruments, one sentence equating them. This is the same
+> shape as counting bindings by variable name across two collections (above) and
+> as attributing a child's instance count to its parent — and it is more dangerous
+> in prose, because a description is read as a conclusion, not as a measurement
+> anyone still has to reproduce.
+
 **Treat a findings document as a hypothesis with a timestamp.** Re-census any entry
 before acting on it. On one file two of the top-priority items had already been
 fixed in an earlier session and the document had not been updated, and a third
@@ -472,7 +501,17 @@ lands outside it.
 > file's 16px was invented. The rule said `padding: 0` on one line and
 > `margin-bottom: 16px` **two lines below** — the space was real, only the carrier was
 > wrong. Ask "how much space is there, and who carries it", never "how much padding does
-> it have". And note the corollary: if the box does **not** paint, modelling a margin as
+> it have".
+>
+> **And a negative margin is never only position: it shifts *and* it shortens.** A
+> `margin-top: -2px` on the first child of a block both lifts the text — often to centre
+> it optically against a sibling marker — and takes 2px off the block's height. The
+> second effect is invisible until the content exceeds the box's minimum size, i.e.
+> rarely, i.e. exactly when nobody is looking for it: on one component every single-line
+> case measured correct and only the wrapped ones were 2px too tall. Figma has negative
+> *gaps* but no negative margins, so reproducing it takes **two mechanisms, not one** —
+> a negative `itemSpacing` for the shortening and moving the marker for the centring.
+> Reproduce with one and you silently keep half the defect. And note the corollary: if the box does **not** paint, modelling a margin as
 > the container's padding is *legitimate* — Figma has no margins, so that is the
 > standard workaround. It becomes a defect exactly when the box carries a fill, stroke
 > or shadow, because then the margin gets painted.
@@ -1261,6 +1300,42 @@ so every parity finding there is name-matched, and the report has to say so.
 
 The one to run first is the override census. It turns "the design system feels
 rigid" into a list. → [component-parity.md](references/component-parity.md)
+
+### Retiring a component: whose consumers are they, and what does the count mean
+
+Three failures from one retirement, in the order they bite.
+
+**An instance count is a measure of the component you queried.** A backlog entry read
+"191 instances to migrate" and had been sized, planned and deferred on that number. The
+191 were the *child*'s, all on a page already scheduled for deletion; the parent had
+**five**, of which **one** on a live page. Before sizing work on a consumer count, ask
+whose consumers they are — and use a method that sees ghosts: `ComponentNode.instances`
+does, `findAllWithCriteria` does not, and **the difference between the two counts is
+itself a datum** (it tells you how much of the population is already dead).
+
+**"Orphaned once X dies" is not a delete list.** Deleting a page of legacy templates left
+35 mains with zero consumers — including the pagination, the select, the card family and
+every page-header component. A library component is *meant* to have zero instances: the
+consumers live in the product, not in the library. Zero instances was never why those
+components exist, so it cannot be why they die. The criterion stays the anchor in the
+code; the orphan list is only useful for spotting the components kept alive by **a stated
+reason that has since become false** ("keep — still has live instances"), which is a
+different and much shorter list.
+
+**And removing a main does not delete it.** `remove()` on a component set that still has
+instances anywhere — including inside ghost mains — leaves it resolvable by id with
+`removed: false` and `parent: null`: it is now a ghost, alive precisely because those
+instances reference it, and it dies when they do. Say "retired", not "deleted", and check
+`removed`/`parent` rather than assuming; the difference is the whole deleted-still-bound
+family, one tier up.
+
+> **The perimeter of a removal is set by the host, not by the thing removed.** The
+> question "how many instances does this component have" had an answer, and it was not the
+> one that mattered. The question that moved the work was **why is that instance there** —
+> and it turned out the variant hosting it existed *only* to host it, so removing the
+> instance alone would have left an anchorless duplicate variant behind. Deleting
+> something small can be correct and still leave the board worse, if you do not ask what
+> the container was for.
 
 **And the sibling of the detached instance: the deleted-but-still-bound
 variable.** A deleted variable keeps resolving by id for as long as something

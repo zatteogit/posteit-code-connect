@@ -340,6 +340,104 @@ non hanno niente da leggere — `banner-campagna` *e'* `campaign-alfa`, `hero-ho
   `segments-*` morta per ammissione del CSS stesso; `ctrl-btn-*` e' un **handler JS senza
   bersaglio** (`utilita.js:866`).
 
+## Il secondo stepper, e cosa fa davvero un margine negativo (01/08, atto 23)
+
+`.steps` costruito: `.atom/steps/item` **11666:3035** (`state = default|active|passed` ×
+`ultimo`) + contenitore `steps` **11668:221**, sezione Progress di Feedback. Era l'unica
+lacuna vera del censimento. Fatti misurati dal DOM su **nove larghezze**, da non
+ri-derivare: **nessuna regola responsive** tocca `.steps`; **`.steps-vertical` non ha
+nessuna regola CSS** in tutto il kit (il verticale lo fa `flex-direction: column`);
+pallino 20×20 con anello **4 inside** (scansione pixel `6|4|12|4|6`), tratto **4 a x=8**,
+contenuto rientrato **40**, padding-bottom **8**, `min-height 70` → voce **78**; colori
+grigio `#C6C6C9` / blu `#0047BB`, e l'ultimo tratto è **bianco, non nascosto**
+(`li:last-child::before` vince su `.passed`) — per questo `ultimo` è un asse.
+
+> **Un margine negativo in CSS non è mai solo posizione: sposta *e* accorcia.** Il
+> `margin-top:-2px` di `.step-desc` centra otticamente la prima riga sul pallino **e**
+> toglie 2px al contenuto — e il secondo effetto si vede **solo** quando il testo va a
+> capo e supera la misura minima, cioè di rado, cioè quando non lo cerchi. Riprodotto con
+> due meccanismi diversi (`itemSpacing` −2 fra desc e detail; pallino e tratto abbassati
+> di 2), perché uno solo ne perde metà.
+
+Tre cose del kit che **esistono nel markup e non nel render**, quindi non si modellano:
+la cifra dentro il pallino (`text-indent:-9999px`, misurata a x≈−4965), il tratto blu di
+`.steps::before` (coperto al pixel dai `li::before`), il lampeggio del pallino `active`
+(`@keyframes blink`, `core.css:923` — al 50% è identico a `passed`).
+
+E due trappole ripescate a caro prezzo: **`resize()` congela il modo** (`steps` è rimasto
+`FIXED` a 10 con 468px di contenuto fuori dal box); e **una verifica che condivide la call
+con la scrittura non è una prova** — la stessa riga letta in una call pulita dava un
+numero diverso, ed era quella che mi ha fatto trovare il difetto dei 2px.
+
+## Il conteggio delle istanze è una misura del componente che hai interrogato (01/08, atto 24)
+
+`.btn-filter` è morta davvero — provato **per valore**: su 9 pagine × 2 larghezze × 2
+stati, l'unico elemento che rende `#eef0ff` in tutto il kit è la pista di
+`.progress.progress-rounded`, e la coppia `#eef0ff`+`#0047bb` non compare mai. Ma le
+«**191 istanze da migrare**» erano del **figlio**, su Backup, e il figlio è ancorato bene:
+il parent ne ha **5, una sola su una page viva**. Un difetto che sembrava grosso costa
+**una istanza**.
+
+> Prima di dimensionare un lavoro sul numero di consumatori, chiedi **di chi** sono — e
+> con un metodo che veda i ghost: `ComponentNode.instances` li vede,
+> `findAllWithCriteria` no, e **la differenza fra i due conteggi è essa stessa un dato**.
+
+E l'unica istanza viva non è quello che dice il nome: è un **selettore di conto**
+(`a.link-lever`, `conti.shtml`) dentro `abstract/myposte-conti`, su **una variante su
+cinque** — un'incoerenza dentro il set, che è il segnale più forte perché non richiede
+nessun riferimento esterno. Il parent **si ritira, non si ripara**: non è fedele nemmeno
+alla classe morta (52/2-24/38/4 contro 48/12-16/20/8). Ne esce un buco di copertura nuovo:
+**`.link-lever` non ha una famiglia Figma** (misure pronte nell'atto 25).
+
+## Il perimetro di una rimozione lo decide chi ospita, non chi rimuovi (01/08, atto 25)
+
+Ritiro eseguito. `xs-1` e `xs-2` di `abstract/myposte-conti` **non erano due breakpoint**:
+erano due rese alternative dello stesso selettore di conto — pillole (kit) contro barra piena
+col chevron (mai resa dal kit). Tolta l'istanza legacy, `xs-2` restava senza il suo unico
+contenuto proprio, quindi è andata via la variante intera; `xs-1` è tornata `xs`. Il set
+espone ora i 4 breakpoint del kit, e le 4 varianti superstiti hanno **checksum identico**.
+
+> La domanda «quante istanze ha il componente da ritirare» aveva risposta 5 e sembrava tutto
+> lì. Quella che contava era **perché quell'istanza sta lì**. E il costo si è letto sul nome
+> del contenitore: l'unica istanza di `xs-2` stava dentro un frame chiamato
+> **`breakpoint=breakpoint5`**, che non è un breakpoint — l'incoerenza era già scritta lì.
+
+**Due fatti da non ri-scoprire.** Un set ritirato con istanze residue **non è cancellato: è
+ghost** (`removed: false`, `parent: null`, 5 istanze) e muore con Backup — dirlo è diverso da
+dire «cancellato». E un `absoluteRenderBounds === null` spiega le geometrie che non tornano:
+il contenitore «Legacy» dava 100 con dentro un figlio da 172 e `AUTO` — tre valori
+incompatibili — perché ha `visible: false`, e **Figma non impagina ciò che non renderizza**.
+Non era uno sbordamento. Prima di correggere una geometria incoerente, chiedi se quel nodo
+renderizza.
+
+## Backup è dichiarata inesistente (01/08, atto 26)
+
+Decisione dell'utente: la page **Backup** si cancella, e va trattata come se non ci fosse.
+Verificato prima di approfittarne — **27 main risiedono su Backup e nessuno ha un consumatore
+fuori da lì**: cancellarla non tocca niente di vivo. Da qui in avanti Backup e sandbox non
+sono un argomento per non correggere, né per tenere in vita niente.
+
+**Ma la lista degli orfani non è una lista di cancellazioni.** Sparita Backup, 35 main
+restano senza consumatori — e dentro ci sono `pagination`, `select`, `Card/picture`, gli
+`abstract/*`. Un componente di libreria è *fatto* per avere zero istanze: il criterio resta
+**l'ancora nel kit**, mai il conteggio.
+
+Ritirati i tre tenuti in vita da **una ragione scritta ora falsa**: `.atom/main-menu-item`,
+`.atom/top-menu-action`, `.legacy/accordion-header/search/child` — tutti «resta perché ha
+istanze vive», tutti a **zero** istanze vive.
+
+> **64 binding di una variabile non sono 64 istanze di un componente.** È la lezione delle
+> «191 istanze» in forma più pura: due popolazioni diverse, contate con strumenti diversi, e
+> una frase che le equipara ha tenuto in vita un componente per settimane. Quando una
+> descrizione giustifica una decisione con un numero, chiedi **di che cosa** è il numero.
+
+> **Stessa ancora non vuol dire stessa copertura.** `.atom/accordion-header/VOL|closed`
+> sembravano doppioni di `.building-blocks/accordion/item` — stessa classe, stesse righe
+> (`core.css:9682-9765`), stesso markup. Il confronto **strutturale** li ha salvati: portano
+> la `Check Icon` (`010a-check-m`) dello step wizard completato, che la famiglia viva **non
+> ha**. L'ancora dice *quale* pezzo di kit modelli, non *quanto*. Ne esce un 📐: al building
+> block manca l'asse di validazione.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

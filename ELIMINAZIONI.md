@@ -1787,3 +1787,337 @@ breakpoint=md` (240 → 254), che è il riflusso corretto.
 > molti di questi pin siano **inerti** — nessun token del sottoalbero varia fra i modi —
 > ma **è un'ipotesi, non una misura**. Il baseline giusto era la firma del sottoalbero,
 > e va preso prima, non dopo.
+
+---
+
+## Ventitreesimo atto (01/08): il secondo stepper, costruito
+
+L'unica lacuna vera che il censimento aveva trovato (`CENSIMENTO.md` §9): `<ol class="steps
+steps-vertical">`, la lista degli stati di una spedizione. Era stata trovata da
+`stepper.figma.ts`, cioè dal template Code Connect di un **altro** componente — che
+avvertiva di non confondere i due controlli omonimi.
+
+Ancora verificata prima di costruire: `core.css:11899-11990`, resa da
+`pages/posteit-area/cerca/cerca-spedizioni.shtml` (righe 168, 338, 507, 656, 825, tutte
+con la stessa stringa di classi). Pagina di produzione, non demo. E nessun ghost la
+modellava: le 24 istanze «Stepper» di Backup puntano tutte al main `2354:8649`, che è il
+wizard.
+
+### La misura prima del disegno, e la regola delle due larghezze
+
+Misurato dal DOM su **nove larghezze** (375, 414, 767, 768, 900, 992, 1100, 1200, 1440),
+con il `div.collapse` aperto. Esito: **tutti i computed identici**, comprese le larghezze
+intrinseche del testo. Non esiste **nessuna** media query che tocchi `.steps`.
+
+L'unica cosa che cambia è l'altezza del `li`, e cambia **dentro lo stesso breakpoint**: a
+375 il dettaglio «Fiumicino…» va su due righe, a 414 su una. È la regola delle due
+larghezze applicata al contrario di come la si usa di solito — qui non ha smentito una
+variante, ha impedito di inventarla.
+
+**`.steps-vertical` non ha nessuna regola CSS in tutto il kit** (core, bootstrap,
+bootstrap-theme, cerca, myposte, milano-cortina, slick ×3, posteid, più `.scss` e `.js`).
+È semantica pura: il verticale lo fa già `flex-direction: column`.
+
+### Cosa si vede e cosa no
+
+- Il pallino ha la **cifra nel markup e invisibile nel render**: `text-indent:-9999px` la
+  porta a x ≈ −4965 (misurata con un `Range`). Non è modellata, ed è la scelta giusta:
+  la fedeltà è di **resa**.
+- `.steps::before` dipinge un tratto blu a piena altezza che **non si vede mai**: i
+  `li::before` lo coprono al pixel. Provato campionando la colonna 8–12 sull'ultima voce:
+  #FFFFFF puro. Non modellato.
+- Il pallino `active` **lampeggia** (`@keyframes blink`, `core.css:923`) e al 50% diventa
+  bianco, cioè graficamente identico a `passed` — ma solo se non è il primo figlio.
+  Modellato lo stato a riposo, disco pieno blu, e scritto nella descrizione.
+- `li:last-child::before` **vince su `.passed`** e dipinge il tratto di **bianco**: non lo
+  nasconde. Per questo `ultimo` è un asse e non un booleano di visibilità — il kit dipinge
+  qualcosa, e su un fondo non bianco si vedrebbe.
+
+### Il difetto che ho trovato addosso a me stesso
+
+Il `margin-top: -2px` di `.step-desc` sembra una correzione ottica e basta. Fa **due**
+cose, e la prima l'avevo persa: **accorcia il contenuto di 2px**, il che si vede solo
+quando il testo va a capo e supera la `min-height: 70`. Le mie prime due voci lunghe
+erano alte **80 contro 78** del kit.
+
+Il censimento me l'ha detto — `contentH: 72` dove il kit dà 70 — e l'avevo letto senza
+capirlo, perché le *altezze delle voci* erano tutte 78 in una lettura sporca fatta nella
+stessa call della scrittura. **Una verifica che condivide la call con la scrittura non è
+una prova**: la stessa riga letta in una call pulita dava 72.
+
+Reso con **due meccanismi diversi**, perché il difetto era doppio: l'accorciamento con un
+`itemSpacing` di **−2** fra desc e detail (Figma i gap negativi li fa, i margini negativi
+no), la centratura ottica abbassando di 2 il pallino e il tratto. Risultato: **altezze
+identiche al kit per qualunque numero di righe** (78 sia a 1+1 sia a 1+2 righe) e rapporto
+pallino↔desc identico. Residuo dichiarato in descrizione: pallino, tratto e desc stanno
+2px più in basso rispetto al bordo superiore della voce — il **passo fra i pallini**, che
+è ciò che si vede in una lista, è identico.
+
+> **Un margine negativo in CSS non è mai solo posizione.** Sposta *e* accorcia, e i due
+> effetti si vedono in condizioni diverse: la posizione sempre, l'accorciamento solo
+> quando il contenuto supera la misura minima. Chi lo riproduce con un solo meccanismo ne
+> perde metà, e perde quella che si manifesta di rado — cioè quella che nessuno troverà.
+
+### Come è fatto
+
+`.atom/steps/item` (**11666:3035**), 6 varianti: `state = default | active | passed` ×
+`ultimo = true | false`. Due assi ortogonali, due domande indipendenti («in che stato è il
+passo» / «è l'ultimo»), non sei esiti enumerati. Property TEXT `desc` e `detail`.
+
+Auto-layout ovunque: la voce è una colonna con padding `0/0/8/40` (il `margin-left: 2.5rem`
+di `.step-content` è reso come padding del `li`, che non dipinge — quindi è legittimo),
+contenuto con `minHeight 70`, e **tratto e pallino in `layoutPositioning: 'ABSOLUTE'`
+dentro il genitore auto-layout**, non in un genitore senza layout. Il tratto ha
+`constraints.vertical = STRETCH` e sborda di 2px sotto: è così che la rotaia resta continua
+fra una voce e l'altra. Sulle tre varianti `ultimo=true` l'inset inferiore è 0, così
+`absoluteRenderBounds` non mente (600×468, uguale al box).
+
+Tutti i colori legati a token semantici: `color/neutral/80`,
+`color/interaction/default/{background,border}/enabled`, `color/display/surface/default`,
+`color/text/default`. Tipografia sugli **stili** `body/medium/strong` e
+`body/medium/regular`, non su binding per nodo. Nessun letterale.
+
+`steps` (**11668:221**) è il contenitore pubblico: colonna gap 0 con le sei voci
+dell'esempio del kit, testi verbatim.
+
+### Cancello
+
+Firma geometrica riletta in call separata: 6 varianti a 78, contenuto a 70, pallino
+20×20 con anello 4 inside (scansione pixel del kit: `6|4|12|4|6`), tratto 4 a x=8, tutti i
+fill legati e nessun letterale. Screenshot a scala 1 del componente vero confrontato col
+render del kit: coincidono, comprese le tre forme del pallino e l'assenza del tratto sotto
+l'ultima voce.
+
+Ordine della tavola, ai due livelli: la colonna della sezione Progress era **`FIXED` a 1756
+con il contenuto che ne usciva di 32** già da prima — messa ad `AUTO`; e `steps` era
+rimasto `FIXED` a 10 perché **`resize()` congela il modo**, con 468px di contenuto fuori
+dal box. Dopo: pagina a `(0,0)`, tre sezioni in fila a `y=0`, gutter 200, margini
+`80/80/80/80` su tutte e tre, zero sovrapposizioni, zero materiale sciolto, sfondi
+uniformi.
+
+Code Connect: `code-connect/feedback/steps.figma.ts` e `atom-steps-item.figma.ts`, con le
+quattro divergenze registrate (manca il numero del passo, manca il testo per screen
+reader, `ultimo` non ha controparte nel markup, la data non è separabile dal luogo).
+`figma connect parse` passa su tutti e 273 i documenti.
+
+---
+
+## Ventiquattresimo atto (01/08): `.btn-filter`, dove la diagnosi aveva ragione e i numeri no
+
+Indagine, non esecuzione: chiude con una **decisione umana**, non con una scrittura.
+
+`CENSIMENTO.md` §"Tre difetti veri" dava `.legacy/accordion-header/search/parent` come
+componente vivo coi colori di una classe morta, **con 191 istanze da migrare**. Riverificato
+punto per punto:
+
+1. **`.btn-filter` è morta — confermato** su tutte e nove le fonti. Esiste solo in
+   `core.css:10024` e `_base-element.scss:2649`. Zero markup, zero showcase, zero JS
+   (nessuno stato dinamico: `buttonToggle()` in `utilita.js:885-902` tocca `.btn-card`, non
+   questa). La prova decisiva è **per valore**: su 9 pagine di produzione × 2 larghezze × 2
+   stati, l'unico elemento che rende `#eef0ff` in tutto il kit è la pista di
+   `.progress.progress-rounded`. La coppia `#eef0ff`+`#0047bb` non compare **mai**. Il
+   token invece è sano (`$color_primary_95`, usato da `.progress`, `.segments`,
+   `.select-cyan`): non si tocca.
+2. **Le 191 istanze non sono del difetto.** Censite con due metodi indipendenti
+   (`ComponentNode.instances`, che **vede i ghost**, e `findAllWithCriteria` su tutte le 17
+   page, che non li vede): il *parent* ha **5** istanze, di cui **una sola su una page
+   viva**; le 191 sono le istanze del **figlio** su Backup, e il figlio è ancorato bene
+   (`.panel-group-accordion`) e non ha niente da migrare. Il costo vero del difetto è
+   **1 istanza, non 191**.
+3. **Il parent non è fedele nemmeno alla classe morta.** Iniettando `.btn-filter` nel DOM:
+   52 di altezza, padding 2/24, line-height 38, gap 4 — contro 48 / 12-16 / 20 / 8 del
+   componente Figma. Coincidono solo i due colori e il raggio. **Correggere i colori sul
+   posto lo renderebbe fedele a niente.**
+4. **La sua unica istanza viva non è né un filtro né un accordion.** Sta su Section, dentro
+   `abstract/myposte-conti` variante `breakpoint=xs-2` — **una variante su cinque**, che è
+   già di per sé un'incoerenza dentro il set — con testo sovrascritto «Conto BancoPosta
+   000393234» e icona swappata a un chevron. È un **selettore di conto**, che nel kit
+   (`conti.shtml`) è `a.link-lever`: pillole 253×31.27, raggio 30, 14/29, attiva
+   `#0047bb`/bianco, in scroll orizzontale. **E `.link-lever` non ha una famiglia Figma** —
+   le tre famiglie che citano `lever` modellano l'altro `lever` (`.switch`/`.toggles`).
+
+> **Un conteggio di istanze è una misura del *componente che hai interrogato*.** Le 191
+> erano vere e riguardavano il figlio, che sta bene; attribuite al padre facevano sembrare
+> «grosso» un difetto che costa una istanza. Prima di dimensionare un lavoro sul numero di
+> consumatori, chiedi **di chi** sono, e con un metodo che veda i ghost — `ComponentNode.instances`
+> li vede, `findAllWithCriteria` no, e la differenza fra i due conteggi è essa stessa un dato.
+
+**Raccomandazione: ritirare il parent, non ripararlo.** Tre istanze su Backup e una dentro
+un ghost muoiono da sole. L'unica viva richiede una decisione umana fra: (a) toglierla da
+`xs-2` — più fedele, costo 1, ma `xs-2` potrebbe essere una proposta voluta; (b) swap su
+`.atom/button-group/chip/single`, accettando lo scarto `<a>` vs `<input>`; (c) costruire
+`link/lever` ancorato a `core.css:5913`, che chiuderebbe anche un buco di copertura.
+
+Per il toggle +/− vivo un componente **esiste già**: `link/default` (`9187:15713`) combacia
+campo per campo col pattern misurato (`.btn.btn-xs.btn-default.btn-link.show-more`: hug
+116×24 chiuso / 101×24 aperto, invariante ai 4 breakpoint, padding `2px 0`, raggio 0,
+16/24 600, `#0047bb`, icona 24 con `margin-right 4` a sinistra) — lo stesso bersaglio
+dell'atto 16.
+
+**Difetti del kit trovati per strada**: `.link-lever` ha `padding: 0.125px 1.25rem` — `px`
+dove il gemello ha `rem`. E una verifica di servizio: la voce «`link/default` è 28 dove il
+kit rende 24», aperta dall'atto 16, risulta **già chiusa** dall'atto 17.
+
+---
+
+## Venticinquesimo atto (01/08): il ritiro, e la variante che esisteva solo per ospitarlo
+
+Esecuzione dell'atto 24, autorizzata dall'utente. Ma il ritiro ha chiesto una decisione che
+l'indagine non aveva previsto, e che si è vista solo mettendo le mani sul nodo.
+
+### Il fatto che ha cambiato il perimetro
+
+Ritirare `.legacy/accordion-header/search/parent` richiedeva togliere la sua unica istanza
+viva, dentro `abstract/myposte-conti` variante `breakpoint=xs-2`. Diffando xs-1 e xs-2 — 17
+nodi contro 16 — è saltato fuori che **non erano due breakpoint: erano due rese alternative
+dello stesso selettore di conto.**
+
+- **xs-1**: due `Link-switch` da 260×34, etichette «Conto BancoPosta 000393234» e «…000968268»,
+  in una riga orizzontale larga 527 dentro un contenitore da 348 — cioè le pillole in scroll
+  orizzontale, che è **quello che il kit rende**;
+- **xs-2**: una barra piena 336×48 col nome del conto e un chevron — un menu a tendina, che il
+  kit **non rende a nessuna larghezza** (misurato a 360/375/768/1200: invariante, sempre le
+  pillole).
+
+Togliere solo l'istanza avrebbe lasciato xs-2 come duplicato di xs-1 privo del suo unico
+contenuto proprio: una variante senza ancora **e** senza motivo, che il prossimo lettore avrebbe
+usata credendola uno stato reale. Il perimetro giusto era la variante intera.
+
+> **Il costo di una rimozione non si legge sul nodo che rimuovi, ma su chi lo ospita.** La
+> domanda «quante istanze ha il componente da ritirare» aveva risposta 5, e sembrava tutto lì.
+> La domanda che contava era **perché quell'istanza sta lì**, e la risposta ha spostato il
+> lavoro da un componente legacy a una variante di un componente pubblico vivo.
+
+Il dato che ha reso la decisione facile: **xs-2 aveva una sola istanza, su Backup, dentro un
+frame chiamato `breakpoint=breakpoint5`** — che non è un breakpoint. Chi l'ha disegnata ha
+dovuto inventarsi una quinta colonna per mostrarla: l'incoerenza era già scritta nel nome.
+
+### Cosa è stato fatto
+
+1. **Eliminata la variante `breakpoint=xs-2`** di `abstract/myposte-conti` (4028:131786), con
+   guardia: aborta se dentro non c'è esattamente l'istanza legacy attesa, per id.
+2. **Rinominata `breakpoint=xs-1` → `breakpoint=xs`**: senza la gemella il suffisso non
+   discrimina più niente, e i breakpoint del kit sono quattro. Il set espone ora
+   `lg | md | sm | xs`.
+3. **Ritirato il set `.legacy/accordion-header/search/parent`** (2711:35821), con guardia che
+   **aborta se anche una sola istanza sta su una page viva** — controllo eseguito dallo script
+   stesso, non a mano, così non può divergere dalla scrittura.
+4. Rifilate le sezioni **Abstract** (−456) e **Footer** (−50) su Section, tornate a margine 80.
+5. Lato codice: cancellato `legacy-accordion-header-search-parent.figma.ts`; aggiornati
+   `abstract-myposte-conti.figma.ts` (enum a 4 valori, divergenza 2 chiusa, divergenza 5
+   ridotta a tre dipendenze esterne), i due template di pagina che lo risolvevano, e il
+   `.figma.ts` del figlio. `figma connect parse` passa su **272** documenti.
+
+### Verifica
+
+Firma geometrica (checksum sull'albero completo, nodi + box) delle 5 varianti **prima**,
+riletta **in call separata dopo**: le 4 superstiti **identiche al checksum** — `lg` 3005629043,
+`md` 3163487418, `sm` 1364353737, `xs` 1292316085 — nessuna si è mossa di un pixel. Cancello
+d'ordine su Containment e Section: origine `(0,0)`, fila unica, gutter 200, zero materiale
+sciolto, zero sovrapposizioni, margini 80 su tutte le sezioni tranne due preesistenti a 80,2 e
+80,4.
+
+### Due cose che il ritiro ha insegnato
+
+**Il set ritirato non è cancellato: è un ghost.** `getNodeByIdAsync` lo risolve ancora,
+`removed: false`, `parent: null`, **5 istanze residue** — 3 su Backup, 2 dentro main ghost. È
+esattamente il comportamento documentato: un main resta vivo finché qualcosa lo referenzia, e
+muore con Backup. Dirlo è diverso da dire «cancellato», e la differenza è verificabile.
+
+**Un `absoluteRenderBounds` nullo spiega un numero che non torna.** Il contenitore «Legacy —
+fuori dal DLS» risultava alto **100 con dentro un figlio da 172** e `primaryAxisSizingMode:
+AUTO`: tre valori che non possono essere veri insieme. Non era uno sbordamento e non era un
+layout da forzare — il frame ha **`visible: false`**, e Figma non impagina ciò che non
+renderizza, quindi la dimensione era ferma da quando la corsia è stata nascosta. La firma è
+`absoluteRenderBounds === null` mentre `absoluteBoundingBox` risponde ancora.
+
+> **Prima di «correggere» una geometria incoerente, chiedi se quel nodo renderizza.** Un numero
+> fermo dentro un sottoalbero invisibile non è un difetto: è il prezzo, documentato, di non
+> impaginare ciò che non si vede. L'ho forzato lo stesso — ora è coerente — ma la diagnosi
+> «sbordamento» era sbagliata, e sarebbe rimasta sbagliata anche a fix riuscito.
+
+### Cosa resta aperto, e non l'ho fatto
+
+**`.link-lever` non ha una famiglia Figma.** Oggi la variante `xs` disegna il selettore con
+istanze di `Link-switch`, che è di **libreria esterna**. Misure pronte per costruirla
+(invarianti a 360/375/768/1200): pillola **253 × 31.27**, raggio 30, `14px/29.008px 600`,
+padding `0.125px 20px`, attiva `#0047bb` su bianco / non attiva bianco con bordo 1px `#0047bb`,
+`white-space: nowrap`, dentro `.scroll-content-x`. È scritto nella divergenza 4 di
+`abstract-myposte-conti.figma.ts`.
+
+---
+
+## Ventiseiesimo atto (01/08): Backup dichiarata inesistente, e cosa resta in piedi lo stesso
+
+L'utente ha deciso di cancellare la page **Backup** e ha chiesto di trattarla come se non
+ci fosse. Prima di approfittarne, una lettura sola — **non per salvare Backup, per sapere se
+qualcosa di vivo è parcheggiato lì dentro**: 27 main risiedono su Backup, con 11 istanze
+complessive, e **nessuno di loro ha un solo consumatore fuori da lì**. Cancellare la page non
+tocca niente di vivo.
+
+### La lista degli orfani non è una lista di cose da cancellare
+
+Censiti i main che, sparita Backup, resterebbero senza nessun consumatore: **35**. Ed è
+proprio qui che il numero inganna, perché in quell'elenco ci sono `pagination`, `select`,
+`Card/picture/default`, `tab/tab`, tutti gli `abstract/*`, `banner-campagna`, `outcome`.
+
+> **Un componente di libreria è *fatto* per avere zero istanze**: sono i consumatori a
+> piazzarlo, e in un file che documenta un design system i consumatori stanno nelle pagine di
+> esempio, non nella libreria. «Zero istanze» non è mai stato il motivo per cui quei
+> componenti esistono, quindi non può diventare il motivo per cui muoiono. Il criterio resta
+> **l'ancora nel kit**, e il censimento aveva già stabilito che nessuna famiglia su 199 è
+> ancorata esclusivamente a materiale morto.
+
+Quello che la morte di Backup smaschera davvero è un'altra cosa: i componenti tenuti in vita
+da **una ragione scritta che ora è falsa**. Sono tre, e lo dicono da sé nella descrizione.
+
+- **`.atom/main-menu-item`** — «Non più usato dal set `header` rifatto, **ma ha istanze vive
+  (64 binding di `component/header/menu-icon/bg` censiti su Navigation, Pagine di esempio,
+  Backup, sandbox)**». Misurate: **0 vive, 7 dentro ghost.**
+- **`.atom/top-menu-action`** — «Non più usato dal set `header` rifatto. **Verificare le
+  istanze prima di ritirarlo.**» Verificate: **0 vive, 17 dentro ghost.**
+- **`.legacy/accordion-header/search/child`** — «**Resta perché ha istanze vive**; il ritiro
+  va concordato e annunciato.» Misurate: **0 vive**, 191 su Backup, 140 dentro ghost.
+
+> **La prima è la lezione delle «191 istanze», di nuovo e in forma più pura: 64 *binding di
+> una variabile* non sono 64 *istanze di un componente*.** Sono due popolazioni diverse
+> contate con due strumenti diversi, e la frase che le equipara ha tenuto in vita un
+> componente per settimane. Quando una descrizione giustifica una decisione con un numero,
+> **chiedi di che cosa è il numero** prima di ereditarlo.
+
+Ritirati tutti e tre, con guardia che aborta se anche una sola istanza sta su una page viva —
+eseguita dallo script, non a mano. Rimossa anche la corsia «Legacy — fuori dal DLS», rimasta
+vuota: una corsia vuota è materiale che qualcuno riempirà per sbaglio.
+
+### I due che restano, e perché l'ancora da sola avrebbe sbagliato
+
+`.atom/accordion-header/VOL/open/true` e `.atom/accordion-header/closed/lg` sembravano il
+quarto e quinto caso: zero istanze vive, nomi con stato e breakpoint cablati dentro, e
+**un'ancora identica a quella della famiglia viva** — `.building-blocks/accordion/item` cita
+`presentation=pills -> .panel-group-pills .accordion-toggle (core.css:9682-9765)`, cioè la
+stessa classe, le stesse righe, lo stesso markup (`vol-01.shtml`). Per ancora, doppioni.
+
+Poi il confronto **strutturale**: i due atomi contengono una `Check Icon`
+(`dettaglio/010a-check-m`) — la spunta di validazione dello step wizard completato, che nel
+kit è `.icon-success`. Le tre varianti pills della famiglia viva contengono
+`Toggle / Label / Indicator / Icon library mask / Vector / Semantic color / Content`: **la
+spunta non c'è.**
+
+> **Stessa ancora non vuol dire stessa copertura.** L'ancora dice *quale pezzo di kit* un
+> componente modella; non dice *quanto* di quel pezzo. Due famiglie possono citare la
+> medesima riga di CSS e coprire stati diversi della stessa classe — e chi cancella sulla
+> base del solo confronto di ancore butta via l'unico modello di uno stato reale. Il
+> confronto che decide è quello dei figli, non quello delle descrizioni.
+
+Quindi **restano**, e ne esce una voce nuova: `.building-blocks/accordion/item` **manca
+dell'asse di validazione** dello step wizard (`.icon-success`). Non è una cancellazione, è un
+📐 da estendere.
+
+### Esito
+
+Cancello d'ordine su Navigation e Containment dopo i ritiri: origine `(0,0)`, fila unica,
+gutter 200, zero materiale sciolto, zero sovrapposizioni, margini 80 (unico scarto 79,93 su
+Tabs, preesistente). Lato codice: rimossi i tre template dei ritirati e neutralizzati i
+riferimenti pendenti nei quattro `header-*.figma.ts` e nei due template di pagina, con la
+ragione scritta accanto invece di una risoluzione che sarebbe silenziosamente andata a vuoto.
+`figma connect parse` passa su **269** documenti.

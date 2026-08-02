@@ -180,13 +180,19 @@ nome che non somiglia alla classe e senza descrizione che la citi.
 | `pills-light-autocomplete-example` | ⏸️ parcheggio: libreria GOV.UK con CSS inline |
 | `utilities/head-tag` · `footer-tag` | 🚫 non sono componenti: `<head>` e script |
 
-### ⚠ Una lacuna vera, trovata dopo (fonte 8)
+### ⚠ Una lacuna vera, trovata dopo (fonte 8) — **chiusa il 01/08**
 
-**Nel kit esistono DUE controlli chiamati «stepper», e il secondo non è coperto da
+**Nel kit esistono DUE controlli chiamati «stepper», e il secondo non era coperto da
 nessuna famiglia Figma**: `<ol class="steps steps-vertical">` — lista verticale di passi,
-`core.css:11900-11932`, resa da `pages/.../cerca-spedizioni.shtml`. È diverso dal
-`stepper` di Figma (che è `.progress.progress-multiple.progress-rounded`) e non ha
+`core.css:11899-11990`, resa da `pages/.../cerca-spedizioni.shtml`. È diverso dal
+`stepper` di Figma (che è `.progress.progress-multiple.progress-rounded`) e non aveva
 controparte. **È l'unica voce «da aggiungere» che il censimento abbia prodotto.**
+
+> **Costruito** (atto 23 di `ELIMINAZIONI.md`): `.atom/steps/item` **11666:3035**
+> (`state = default|active|passed` × `ultimo`) e il contenitore `steps` **11668:221**,
+> nella sezione Progress di Feedback, accanto all'omonimo con cui non va confuso. Misurato
+> dal DOM su nove larghezze: **nessuna regola responsive**, e `.steps-vertical` **non ha
+> nessuna regola CSS** in tutto il kit. Template Code Connect per entrambi.
 
 L'ha trovata `stepper.figma.ts` — cioè il template Code Connect di un *altro* componente,
 che nominava il caso omonimo per distinguersene.
@@ -417,6 +423,25 @@ l'evidenza si complica.
    stringa simile (`.btn-filter-search`) è una classe diversa. Il pattern vivo con le
    icone +/− sta su `.btn-link` / `.show-more` (`gamma.shtml:157-174`). Il componente ha
    **191 istanze** sul figlio.
+
+   > **Riverificato il 01/08 (atto 24): la causa è giusta, i due bersagli no.**
+   > `.btn-filter` è morta davvero — e la prova è per valore: su 9 pagine × 2 larghezze ×
+   > 2 stati l'unico elemento che rende `#eef0ff` in tutto il kit è la pista di
+   > `.progress.progress-rounded`; la coppia `#eef0ff`+`#0047bb` non compare mai. Ma le
+   > **191 istanze sono del figlio, su Backup**, e il figlio sta bene: il *parent* ha 5
+   > istanze, **una sola su una page viva**. E quell'unica non è né un filtro né un
+   > accordion: è un **selettore di conto** (`a.link-lever`, `conti.shtml`) dentro
+   > `abstract/myposte-conti`, su **una variante su cinque**. Il parent non è fedele
+   > nemmeno alla classe morta (52/2-24/38/4 contro 48/12-16/20/8): **va ritirato, non
+   > riparato**. Restano tre opzioni per l'unica istanza viva — decisione umana.
+   >
+   > **RITIRATO il 01/08 (atto 25).** E il perimetro si è allargato di un passo: `xs-1` e
+   > `xs-2` non erano due breakpoint ma **due rese alternative dello stesso selettore di
+   > conto** — xs-1 le pillole (quello che il kit rende), xs-2 una barra piena col chevron
+   > che il kit non rende a nessuna larghezza. Tolta l'istanza, xs-2 restava senza il suo
+   > unico contenuto proprio: eliminata la variante intera (costo: **1 istanza, su Backup,
+   > dentro un frame chiamato `breakpoint=breakpoint5`**), rinominata `xs-1` → `xs`. Il set
+   > espone ora i 4 breakpoint del kit; le 4 varianti superstiti hanno checksum identico.
 3. **`.atom/level-range/value` aveva colori inventati** — `#0047bb` attivo e `#e2e2e6`
    default, mai verificati sul CSS. Il kit non cambia **mai** il colore del testo:
    `.active` aggiunge solo `font-weight:600` e un cerchio giallo `#eedc00` dietro il
@@ -492,7 +517,12 @@ Le tre opzioni, da decidere col team:
 ### I due residui veri
 
 - **`.legacy/accordion-header/search/parent`** — unica `classe-morta`: i colori vengono
-  da `.btn-filter`, che nel kit non ha markup. 191 istanze sul figlio: **si migra**.
+  da `.btn-filter`, che nel kit non ha markup. ~~191 istanze sul figlio: **si migra**.~~
+  **Corretto il 01/08 (atto 24)**: le 191 sono del *figlio*, su Backup, e il figlio è
+  ancorato bene. Il parent ha **1 sola istanza viva** e non è fedele nemmeno alla classe
+  morta: **si ritira**. **Ritirato il 01/08 (atto 25)**, insieme alla variante `xs-2` che
+  esisteva solo per ospitarlo. Resta ghost con 5 istanze fra Backup e main ghost: muore con
+  Backup. Buco di copertura che ne esce: **`.link-lever` non ha una famiglia Figma**.
 - **`banner md (ghost ri-ancorato)`** e **`file-upload (ghost — da consolidare)`**:
   duplicati dichiarati nel nome, da fondere con l'originale.
 

@@ -3,7 +3,7 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 01/08, notte — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
+> ## ⚠ Stato al 01/08, notte (atti 14-26) — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
 >
 > **Prima di qualunque analisi: `git pull`** (il lavoro gira anche in sessioni cloud),
 > poi carica la skill `figma-code-sync` **dal repo** e `figma-use`.
@@ -92,22 +92,69 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - **Limite dichiarato**: i ghost **non sono rilevabili per page**, quindi `ghost=no`
 >   non è una prova.
 >
+> ### Chiuso il 01/08, seconda tornata — atti 23-24
+>
+> - **Il secondo stepper è costruito** (atto 23), cioè l'unica lacuna che il censimento
+>   avesse trovato: `.atom/steps/item` **11666:3035** (`state = default|active|passed` ×
+>   `ultimo`) e il contenitore `steps` **11668:221**, sezione Progress di Feedback,
+>   accanto all'omonimo con cui non va confuso. Misurato dal DOM su **nove larghezze**:
+>   **nessuna regola responsive**, e `.steps-vertical` **non ha nessuna regola CSS** in
+>   tutto il kit. Template Code Connect per entrambi; `figma connect parse` passa su 273.
+>   La lezione: **un margine negativo in CSS non è mai solo posizione** — quello di
+>   `.step-desc` sposta *e* accorcia, e l'accorciamento si vede solo quando il testo va a
+>   capo. Reso con due meccanismi diversi (gap −2, pallino abbassato di 2), altezze
+>   identiche al kit a qualunque numero di righe.
+> - **`.btn-filter`: causa giusta, bersagli sbagliati** (atto 24, indagine). La classe è
+>   morta davvero — su 9 pagine × 2 larghezze × 2 stati la coppia `#eef0ff`+`#0047bb` non
+>   compare **mai**. Ma le **191 istanze sono del figlio, su Backup**, e il figlio sta
+>   bene: il parent ne ha **1 sola viva**, ed è un **selettore di conto** (`a.link-lever`)
+>   travestito, su una variante su cinque di `abstract/myposte-conti`. Il parent **si
+>   ritira, non si ripara**: non è fedele nemmeno alla classe morta.
+>
+> ### Ritiro eseguito il 01/08 — atto 25
+>
+> `.legacy/accordion-header/search/parent` **ritirato**, autorizzato dall'utente. Il perimetro
+> si è allargato di un passo per un fatto emerso solo mettendo le mani sul nodo: `xs-1` e
+> `xs-2` di `abstract/myposte-conti` **non erano due breakpoint** ma due rese alternative
+> dello stesso selettore di conto — xs-1 le pillole (che il kit rende), xs-2 una barra piena
+> col chevron (che il kit non rende mai). Tolta l'istanza legacy, xs-2 restava senza il suo
+> unico contenuto: **eliminata la variante**, costo 1 istanza su Backup dentro un frame
+> chiamato `breakpoint=breakpoint5`; `xs-1` rinominata `xs`. Le 4 varianti superstiti hanno
+> **checksum identico**. Il set ritirato **non è cancellato: è ghost** con 5 istanze residue,
+> e muore con Backup.
+>
+> ### Backup dichiarata inesistente — atto 26
+>
+> L'utente cancella la page **Backup**: da qui in avanti non è un argomento per niente.
+> Verificato prima: **27 main ci risiedono, zero consumatori fuori da lì**. Ritirati i tre
+> componenti tenuti in vita da una ragione ora falsa (`.atom/main-menu-item`,
+> `.atom/top-menu-action`, `.legacy/accordion-header/search/child`: tutti «resta perché ha
+> istanze vive», tutti a zero istanze vive) e tolta la corsia «Legacy», rimasta vuota.
+> **La lista dei 35 orfani NON è una lista di cancellazioni**: un componente di libreria è
+> fatto per avere zero istanze, il criterio resta l'ancora nel kit.
+>
 > ### Aperture, in ordine
 >
-> 1. **Costruire il secondo stepper** (`steps steps-vertical`) — l'unica cosa che il
->    censimento dice manchi davvero.
-> 2. **Chiudere le 7 ancore `probabile`** rimaste.
-> 3. **Tre difetti nuovi**: `Box-Rack` mescola **due ancore**;
->    `.legacy/accordion-header/search/parent` prende i colori da `.btn-filter`, **classe
->    morta**, con 191 istanze da migrare; verificare che `level-range` sia ora corretto
->    (portava **colori inventati**, mai verificati contro il CSS).
-> 4. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
+> 0. **`.building-blocks/accordion/item` manca dell'asse di validazione** (📐): i due atomi
+>    `.atom/accordion-header/VOL|closed` portano la spunta `010a-check-m` dello step wizard
+>    completato, che il building block non ha — per questo NON sono stati ritirati benché
+>    citino la stessa classe e le stesse righe.
+> 1. **Costruire `link/lever`** — `.link-lever` non ha una famiglia Figma, e oggi la variante
+>    `xs` di `abstract/myposte-conti` disegna il selettore con `Link-switch`, di **libreria
+>    esterna**. Misure pronte nell'atto 25: pillola 253 × 31.27, raggio 30, 14/29.008 600,
+>    padding `0.125px 20px`, attiva `#0047bb` su bianco, in scroll orizzontale.
+> 2. **Chiudere le 6 ancore `probabile`** rimaste — di cui 2 sono il conflitto `Box-Rack`:
+>    restano decisioni, non ricerca.
+> 3. **`Box-Rack` mescola due ancore** (checklist password + lista download): sono vere
+>    entrambe, il componente ne va **separato in due**.
+> 4. Verificare che `level-range` sia ora corretto (portava **colori inventati**).
+> 5. **Le 24 famiglie solo-demo**: l'unica decisione che il censimento lascia aperta —
 >    marcare / promuovere / ritirare.
-> 5. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
+> 6. Restano dai giri precedenti: bottoni on-*; rename Code Connect; rifacimento Backup
 >    e di «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
 >
 > **Decisioni umane, non mie**: la **pubblicazione** della libreria (niente è pubblicato,
-> e questo blocca i 275 template Code Connect); il consolidamento dei bottoni
+> e questo blocca i 273 template Code Connect); il consolidamento dei bottoni
 > (Parcheggio 10, approvato e mai eseguito, 597 istanze `href`); la sorte dei 21 include
 > morti e 24 solo-demo del kit.
 >
@@ -116,7 +163,8 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > `milano-cortina.shtml:49` include un file **inesistente**; `segments-*` è morta per
 > ammissione del CSS stesso; `ctrl-btn-*` è un **handler JS senza bersaglio**
 > (`utilita.js:866`); `abstract-search.figma.ts` **è in disaccordo col kit** (dichiara
-> `#content-abstract`, ma `cerca.shtml` rende `#content-main` con un `<h2>`).
+> `#content-abstract`, ma `cerca.shtml` rende `#content-main` con un `<h2>`);
+> `.link-lever` ha `padding: 0.125px 1.25rem` — **`px` dove il gemello ha `rem`**.
 >
 > ### Le lezioni di metodo che valgono oltre questo progetto
 >
@@ -140,6 +188,34 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > 5. **La descrizione con l'ancora (classe + `core.css:riga`) è il prerequisito del
 >    censimento, non igiene**: è ciò che rende il sistema misurabile. Il join si rifà in
 >    un secondo e **ogni descrizione scritta bene sposta una riga**.
+> 6. **Un margine negativo non è mai solo posizione: sposta *e* accorcia**, e
+>    l'accorciamento si vede solo quando il contenuto supera la misura minima — cioè di
+>    rado, cioè quando non lo cerchi. Va riprodotto con **due meccanismi**, non uno.
+> 7. **Un conteggio di istanze è una misura del componente che hai interrogato.** Prima
+>    di dimensionare un lavoro sul numero di consumatori, chiedi **di chi** sono, con un
+>    metodo che veda i ghost (`ComponentNode.instances` sì, `findAllWithCriteria` no): la
+>    differenza fra i due conteggi è essa stessa un dato.
+> 8. **Quando una descrizione giustifica una decisione con un numero, chiedi di che cosa
+>    è il numero.** «64 binding di una variabile» non sono «64 istanze di un componente»,
+>    e quella frase ha tenuto in vita un componente per settimane. In prosa è più
+>    pericoloso, perché una descrizione si legge come una conclusione e non come una
+>    misura che qualcuno deve ancora rifare.
+> 9. **Stessa ancora non vuol dire stessa copertura.** Due famiglie possono citare la
+>    medesima classe e le medesime righe e coprire **stati diversi** di quella classe. Il
+>    confronto che autorizza una cancellazione è fra i **figli**, non fra le descrizioni —
+>    e se il superstite manca di qualcosa, il risultato non è una cancellazione ma un
+>    **asse mancante** sulla famiglia che stavi per promuovere.
+> 10. **«Orfano dopo che muore X» non è una lista di cancellazioni.** Un componente di
+>    libreria è *fatto* per avere zero istanze. Serve solo a isolare i componenti tenuti
+>    in vita da **una ragione dichiarata ora falsa**, che è una lista molto più corta.
+> 11. **Rimuovere un main non lo cancella**: con istanze residue resta risolvibile per id,
+>    `removed: false`, `parent: null` — è un ghost, e muore con loro. Si dice «ritirato»,
+>    non «cancellato», e si verifica invece di presumerlo.
+> 12. **Prima di «correggere» una geometria incoerente, chiedi se quel nodo renderizza.**
+>    `AUTO` + padding 0 + figlio da 172 + altezza 100 sono tre valori che non possono
+>    essere veri insieme, e lo sono perché il frame è nascosto: `absoluteRenderBounds ===
+>    null` mentre `absoluteBoundingBox` risponde ancora. Diagnosticarlo come sbordamento è
+>    sbagliato anche se il fix poi funziona.
 >
 > ---
 >
