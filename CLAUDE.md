@@ -16,6 +16,13 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   firma geometrica e il cancello d'ordine**. La praticità resta un criterio solo dove
   la fedeltà non discrimina (es. a xs il container è fluido e *nessun* numero per modo
   è fedele: lì si sceglie con altri argomenti, e si dichiara che è una scelta).
+- **Solo-demo non è un motivo per togliere (direttiva utente, 02/08).** «Ciò che non c'è
+  nel kit si elimina, punto. Ciò che c'è, **anche solo per demo**, si mette nella sezione
+  giusta.» Chiude l'unica decisione che il censimento lasciava aperta (le 24 famiglie
+  solo-vetrina): **restano tutte**, perché la loro ancora esiste — e il lavoro che ne
+  discende non è un ritiro ma una **collocazione**. Corollario di metodo: su quelle la regola
+  «misurare sulle pagine di produzione» non è applicabile, quindi la ground truth è una demo
+  e **va dichiarato in descrizione**, altrimenti sono indistinguibili dalle altre.
 - **Bidirezionale**: se è nel kit e non in Figma si crea; se è in Figma e non
   nel kit **si elimina** — ma prima la *regola dell'ancora* (SKILL §0): cercare
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di

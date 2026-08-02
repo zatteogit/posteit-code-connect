@@ -1211,6 +1211,57 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     decine di varianti xs. Eseguita insieme alla correzione di `sm` (743 → 744), perché
     muovono gli stessi nodi. Atto 15.
 
+## Censimento della fedeltà ⬅ aperto (02/08) — l'asse che non aveva un inventario
+
+Deciso dall'utente il 02/08, dopo la domanda giusta: «abbiamo tutto per fare il lavoro?».
+La risposta misurata era **sì su due assi su tre**.
+
+| asse | stato | strumento che lo dice |
+|---|---|---|
+| **aggiungere** ciò che manca | chiuso | censimento di copertura (01/08): due lacune vere, entrambe costruite (stepper atto 23, `link/lever` atto 27) |
+| **eliminare** ciò che è di troppo | chiuso, meno una decisione ora presa | forza dell'ancora: **nessuna famiglia su 199** è ancorata solo a materiale morto. Le 24 solo-demo **restano** (direttiva 02/08: se è nel kit, anche solo per demo, si tiene e si colloca) |
+| **correggere** ciò che è sbagliato | **nessun inventario** | — |
+
+**Il terzo asse non ha uno strumento, e questo è il difetto di processo.** Il censimento di
+copertura risponde *esiste*; quello di ancoraggio risponde *quale pezzo di kit modella*.
+Nessuno dei due risponde **rende come il kit**, che è la direttiva. Conseguenza misurabile:
+`COPERTURA.md` ha 49 famiglie con verdetto, di cui **10 ✅**, contro **173 famiglie vive**.
+
+> **Un backlog di difetti costruito per scoperta cresce quando qualcuno guarda, non quando
+> qualcosa è sbagliato.** La prova sta in una giornata sola: toccando di striscio due
+> famiglie sono uscite cinque voci nuove che nessun inventario aveva — l'interlinea del chip
+> mai resa dal kit, `.atom/input/state` (103 consumatori), i sei difetti di `Box-Rack`, i
+> quattro di `level-range`, la riga di filtri mancante a `bacheca` xs. Non è sfortuna: è
+> l'assenza dello strumento. Ed è lo stesso motivo per cui in tre giri sono cadute **dieci**
+> voci di backlog già morte.
+
+### Il disegno
+
+Fan-out di agenti in **sola lettura** — nessuna scrittura Figma in parallelo, e nessuno tocca
+`setCurrentPageAsync`, che farebbe correre gli agenti uno sull'altro. Un lotto per page (le
+due grosse spezzate): Action 14 · Containment 50 · Data display 10 · Feedback 15 · Input 24 ·
+Navigation 20 · Overlays 4 · Section 36.
+
+Per ogni famiglia: ancora e **forza dell'ancora** riverificate, misura del kit dal DOM a **due
+larghezze per breakpoint**, lettura di Figma, diff proprietà per proprietà. Si cercano anche i
+difetti che un confronto di valori non vede: **carrier sbagliato** (un margine reso come
+padding di un box che dipinge), **assi mancanti o inventati**, **varianti che dichiarano un
+breakpoint e ne rendono un altro**, **numeri congelati a xs** dove la griglia del kit è fluida.
+
+Output comune, un TSV per lotto (`scratchpad/fedelta-<page>.tsv`), una riga per differenza più
+una di verdetto per famiglia — `fedele | difforme | non-misurabile | senza-ancora` — con
+gravità, consumatori contati **coi due metodi** (`ComponentNode.instances` vede i ghost,
+`findAllWithCriteria` no) e *come* è stata presa ogni misura.
+
+**Si parte con un pilota su Action**, non con gli undici lotti insieme: serve a fissare il
+formato e a trovare i difetti del metodo prima di moltiplicarli. Un censimento che filtra per
+la *forma* dei candidati sottostima in silenzio — è già successo due volte su questo file — e
+l'unico modo di accorgersene è provare l'estrattore su righe di cui si conosce la risposta.
+
+**Il risultato atteso non è una lista di correzioni**: è il **numero** che oggi non abbiamo —
+quante famiglie sono fedeli, quante no, e di quanto. Da lì si corregge in ordine di gravità
+invece che in ordine di scoperta.
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
