@@ -82,9 +82,10 @@ qualcosa che dovrebbe essere una property.
   sezione con variante `mode`.
 - **`.atom/user` (Section) e `progress-livello-profilo` (Feedback)** — lo stesso
   `.navbar-object` con lo stesso cerchio di avanzamento e lo stesso nome utente.
-- **`codice-OTP` (Section) e `text-field/OTP` (Input)** — lo stesso blocco, in due page.
-  E i rispettivi atomi (`OTP-item` e `.atom/input/OTP`) sono a loro volta doppioni. Vanno
-  tenuti quelli di Input, che almeno modellano gli stati.
+- ~~`codice-OTP`/`OTP-item` duplicati della famiglia OTP Input~~ — **smentito dal
+  gate A-02 del 03/08/2026**. I due componenti Section rendono un CAPTCHA
+  immagine con azioni Ascolta/Riprova; i componenti Input rendono caselle OTP.
+  Sono contratti distinti e i vecchi Code Connect Section erano errati.
 - **`abstract/default-12col` e `/default-6col`** — identici a meno di `col-sm-12` contro
   `col-sm-6`. E la larghezza è comunque una responsabilità della pagina che ospita
   l'intestazione, non dell'intestazione.
@@ -114,12 +115,38 @@ qualcosa che dovrebbe essere una property.
 Il numero di figli è cablato nel disegno: non se ne possono aggiungere né togliere.
 `List/Default` ha già lo slot giusto ed è il modello da estendere.
 
-`tab/tab` (otto BOOLEAN `has tab 3` … `has tab 10`), `tab/alfabeto`, `toggle/group`,
+`toggle/group`,
 `button-group/chip`, `Box-Rack`, `pagination`, `breadcrumbs`, `slider`, `text-field/OTP`,
 `header/pubblica`, `Footer`, `Accordion/Default`, `carousel-servizi` (dieci voci),
 `banner-campagna` (n pannelli), `hero/scheda-prodotto/boxed` (tre pillole),
 `hero/scheda-prodotto/tabella` (quattro righe), `cosa-ti-serve`,
 `.atom/carousel-scroll`.
+
+**Checkpoint C-NAV-01 (03/08/2026).** Per i tab il census ha ristretto la
+correzione al solo main vivo `tab/tab`: `tab/alfabeto` e i suoi 8 consumer sono
+ghost. Il contratto candidato sostituisce gli otto booleani con `SLOT Items` e
+aggiunge `align=default|distributed`; prima della mutation è obbligatoria una
+probe isolata della condivisione dello slot fra varianti. La cardinalità reale
+del glossario è 25 item, non 26.
+
+La probe del 03/08 è passata: due varianti hanno condiviso una sola definition
+`SLOT Items` e un'istanza ha accettato il terzo figlio. Il materiale temporaneo
+è stato rimosso. `instance.getSlot` non appartiene al Plugin runtime (è un
+helper Code Connect): per i census usare il figlio diretto `type=SLOT`.
+
+Il candidato `11796:1734` applica ora il contratto: 8 varianti, un solo slot,
+10 item default e 25 distributed, senza i BOOLEAN. Il legacy resta intatto
+fino al gate a 26 item. Per neutralizzare i binding copiati la sola sequenza
+accettata dall'API è component sublayer → clear refs → slot.
+
+Gate di cardinalità superato: 25→26 item su xs, altezza e baseline invariate,
+overflow soltanto orizzontale e slot custom preservato al cambio `align`.
+
+**Risolto C-NAV-01.** Il nuovo main `tab/tab` `11796:1734` ha sostituito le due
+voci rimosse dall'elenco sopra: 8 varianti, un solo `SLOT Items`, zero BOOLEAN,
+10/25 item e gate a 26. Legacy e alfabeto restano ghost perché tutti i loro
+consumer sono ghost. Code Connect usa lo slot sul nuovo ID. Le property testuali
+e di aggancio di `.atom/tab/tab-item` restano una divergenza separata.
 
 Il caso peggiore è `text-field/OTP`: ogni casella emette lo stesso `id` segnaposto, perché
 l'atomo non sa in che posizione si trova. Il markup risultante ha otto elementi con lo
@@ -149,9 +176,12 @@ di `pill-showcase`.
 
 #### A3.3 — Valori numerici resi come enum
 
-`progress-bar` (`step` a cinque valori fissi), `progress-bar-circle` (`state` a quattro
-quarti), `slider` (`value` = 0/50/100, e mancano del tutto `min`, `max`, `step`). Nel DOM
+`progress-bar-circle` (`state` a quattro quarti), `slider` (`value` = 0/50/100,
+e mancano del tutto `min`, `max`, `step`). Nel DOM
 sono numeri liberi: le varianti coprono solo alcuni casi.
+
+`progress-bar` è stato risolto in B-04: il valore è TEXT sull'item e il parent
+modella soltanto il layout compositivo con SLOT.
 
 #### A3.4 — Altre property mancanti
 
@@ -241,8 +271,8 @@ Un template genitore non può iniettare classi o stili nell'output di un figlio.
 property sta sul genitore ma il markup che la esprime sta nel figlio, i due **non possono**
 restare allineati finché non si aggiunge la property all'atomo.
 
-- **`progress-bar` → `progress-bar/item`**: il genitore ha `step`, l'atomo emette sempre
-  `width: 25%`. Il valore non arriva mai nel markup.
+- ~~**`progress-bar` → `progress-bar/item`**~~ **Risolto B-04:** `value` e
+  `label` vivono sull'item; il parent emette lo SLOT senza fallback 25%.
 - **`text-field` → `.atom/text-input/input-field/prefix`**: lo stato disabilitato non
   raggiunge il prefisso.
 - **`Figure/Table` → `.atom/table/figcaption`**: `placement=bottom` non può aggiungere
@@ -348,7 +378,7 @@ versionamento manuale che rende i nomi instabili: la cronologia dei file Figma l
 **Il contesto o il breakpoint nel nome** — dice *dove* si usa il componente, non *com'è
 fatto*, e quasi sempre è impreciso. `.atom/carousel-servizio/sm-xs` (nel kit la voce è la
 stessa a tutti i breakpoint: cambia solo `slidesToShow` lato JS), `head-pill` con
-`myposte-bacheca-lg` e `-sm`, `square-controls/lg`, `progress-bar/blu-stimato-25%`,
+`myposte-bacheca-lg` e `-sm`, `square-controls/lg`,
 `header/privata/xs`, `header/VOL-dispositive-preventivi/xs`, `tab/tab/xs`,
 `accordion-search-sm-xs-a/xs/close`, `list/bullet-link/lg-md-sm/5`, `lista-item-lg`.
 
@@ -382,8 +412,9 @@ abstract; `.atoms/` e `.atom/` convivono come prefisso, così come
   `#content-navbar`. Vanno in Navigation o Section.
 - **`template-modale`** (Pagine) è l'unico componente vero di quella page: è un pannello
   sovrapposto, riusabile. Va in Section o in Feedback, e il prefisso `template-` va tolto.
-- **`codice-OTP` e `OTP-item`** (Section) appartengono alla famiglia dei campi, che sta in
-  Input — dove esistono già i loro doppioni (vedi A2).
+- **`codice-OTP` e `OTP-item`** (Section) sono un CAPTCHA storico, non un campo
+  OTP. Non vanno spostati in Input né assorbiti; una futura rinomina CAPTCHA
+  richiede prima una vera ancora DOM/accessibilità.
 
 ### A10. Varianti disegnate ma mai implementate
 
@@ -391,8 +422,8 @@ Non hanno nessuna classe nel DLS né occorrenze nel kit. Vanno implementate o ri
 
 - `file-upload`: `success`, `error`
 - `file-upload_small`: `uploading`, `error`
-- `progress-bar/item`: le quattro varianti `+ gradient` (otto varianti Figma ne producono
-  quattro)
+- ~~`progress-bar/item`: quattro varianti `+ gradient`~~ **Risolto B-04:** erano
+  i quattro stati `kind=extra` reali del kit, ora riclassificati e vincolati a 55 px.
 - `box-rack-item`: `ko`
 - `toggle/single/checkbox-radio`: `warning`
 - `box-message/default/small`: `shadows` (la regola `box-shadow` è **commentata** nel DLS)
@@ -507,7 +538,7 @@ non ha alcuna resa — ma in Figma non c'è modo di configurarlo.
 | `#content-navbar` + `<header class="sticky">` + `.sticky-wrap` | quasi tutto il CSS degli oggetti di barra è scritto come `#content-navbar …` |
 | `.main-pills` con `bg-cyan` / `main-pills-xs-basic` | `media-wizard` non ha sfondo (la property `bg color` è sul componente sbagliato) |
 | `#content-cart` + `navbar-content-carrello.html` | il flusso di acquisto non mostra cosa si sta comprando — **manca in tre punti diversi** (`header/VOL-dispositive-preventivi`, `abstract/VOL`, `template-Form - VOL`) |
-| `#content-filter` con `ul.list-inline-basic` di `a.link-lever` | il selettore di conto e i filtri della bacheca sono ridisegnati a mano due volte invece di essere un componente |
+| `#content-filter` con `ul.list-inline-basic` di `a.link-lever` | **Risolto lato libreria:** `link/lever` (`11696:282`) modella la pillola. Resta l'integrazione nelle composizioni che ancora usano `Link-switch` esterno. |
 | `<form aria-label action>` | `abstract/search`: premere invio non fa nulla |
 
 **Le classi `equalize-*` sono un contratto di integrazione, non una property.**

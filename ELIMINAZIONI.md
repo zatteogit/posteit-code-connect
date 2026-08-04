@@ -136,10 +136,43 @@ Figma (eliminazioni del 30/07, sera).
 | abstract/profilo-PosteId | 3000:36060 | 4 breakpoint | 8 istanze, solo Backup | Nessuna testata profilo PosteID nel kit; Backup è dichiarata da rifare (le istanze restano orfane lì) |
 | abstract/logo-PosteID-Prelogin | 4503:3934 | 4 breakpoint | 0 istanze | Solo il logo Postepay ha ancora (`.h-brand-standard`, brand.shtml:62); nessun logo PosteID in testata |
 
+**Rettifica `tab/alfabeto` — 03/08/2026.** La motivazione «nessun indice A-Z
+nel kit» è falsa: `glossario.shtml` usa realmente `.default-nav-tabs` per un
+indice di 25 lettere (`A–J`, `L–Z`). Il censimento fresco conferma però lo stato
+operativo del ritiro: il set `3619:89716` e tutti gli 8 consumer sono ghost
+`parent:null`, quindi non vanno ri-ancorati. La capability sarà modellata nel
+main vivo `tab/tab`; la riga storica sopra resta intatta come traccia della
+decisione originale e questa nota ne corregge la ragione.
+
+**Chiusura C-NAV-01 — 03/08/2026.** La capability è stata incorporata nel nuovo
+main live `tab/tab` (`11796:1734`) con `align=default|distributed`, quattro
+breakpoint e `SLOT Items`. Il vecchio `tab/tab` (`2447:3850`) è ora ghost con i
+suoi 18 consumer storici, tutti ghost; `tab/alfabeto` resta ghost con 8. Non è
+stato ri-ancorato o cancellato materiale storico, e non esistendo consumer vivi
+non sono stati eseguiti swap. Il template Code Connect alfabetico separato è
+stato rimosso a favore del main canonico.
+
 Consolidamento eseguito nello stesso giro: **Media/Default
 family=wizard/wizard-small** (creati in giornata, 0 istanze) eliminati perché
 duplicavano il set responsive `media-wizard` di Section (kit-ancorato,
 bg × breakpoint, has-button).
+
+**Audit C-NAV-04 — 03/08/2026.** `tab/mobile` è ancora risolvibile soltanto
+come ghost (`parent: null`), con zero istanze intrinseche e zero riferimenti
+sulla page Navigation. Non è stato ri-ancorato. Il relativo mapping Code
+Connect è stato rimosso perché puntava al node non visibile `4117:43833`; resta
+aperto il componente corretto da costruire in futuro: un wrapper della select
+nativa `.select-wrapper.select-cyan > select.self-select`, non il menu custom
+chiuso/aperto del ghost.
+
+**Consolidamento B-01 — 03/08/2026.** L'unica istanza del doppione ghost
+`file-upload` (`8827:39478`) è stata scambiata da `2606:5658` alla variante
+canonica `state=uploading` (`3665:27877`). Census: ghost 1→0, main vivo 0→1.
+Testo, geometria e binding sono invariati; l'override annidato del label
+`Annulla`, perso dal primo swap, è stato ripristinato sul token
+`VariableID:10858:40`. Gli screenshot prima/dopo sono byte-identici. La sezione
+Uploads della page Input è stata inoltre normalizzata a margine 80; tutte le
+cinque sezioni hanno gutter 200, zero overlap e nessun top-level loose.
 
 ## Salvati dal secondo controllo (l'agente li dava assenti)
 
@@ -2121,3 +2154,128 @@ Tabs, preesistente). Lato codice: rimossi i tre template dei ritirati e neutrali
 riferimenti pendenti nei quattro `header-*.figma.ts` e nei due template di pagina, con la
 ragione scritta accanto invece di una risoluzione che sarebbe silenziosamente andata a vuoto.
 `figma connect parse` passa su **269** documenti.
+
+---
+
+## Ventisettesimo atto (03/08): tre `square-controls`, un solo contratto — ma non due soli assi
+
+Il gate B-02 ha confermato la fusione e corretto il modello proposto dallo studio. `lg` e
+`sm` non sono taglie del componente: `.square-control` occupa il 100% della colonna e la
+misura appartiene alla griglia Bootstrap. Il rapporto è invece strutturale, perché il kit
+applica `.ratio-2-1` alla card. La lettura del markup ha aggiunto un terzo asse necessario:
+le tessere 4:3 sono radio (`selection=single`), mentre le 2:1 sono checkbox
+(`selection=multiple`).
+
+Creato il set canonico **`square-control` (`11753:16908`)** con quattro varianti, non otto:
+
+- `state=default|selected, ratio=4-3, selection=single`, 168×126;
+- `state=default|selected, ratio=2-1, selection=multiple`, 256×128.
+
+La matrice resta volutamente sparsa: il file non documenta `4-3/multiple` né
+`2-1/single`, quindi crearle sarebbe copertura inventata. I cloni conservano i binding
+tipografici e colore (`VariableID:11155:*`, `VariableID:10858:40`) e le istanze icona già
+usate dai sorgenti.
+
+Solo dopo il controllo strutturale e lo screenshot sono usciti dalla tree, tutti a zero
+consumatori, `square-controls/lg` (`2128:1637`), `square-controls/sm` (`2128:1645`) e
+`square-controls/ratio-2-1` (`2128:1661`). Come per `tab/mobile`, l'API continua a
+risolverne gli ID come ghost `parent:null`: non sono più nel canvas né nel container, ma
+non vengono dichiarati hard-deleted. Lo screenshot del set prima e dopo il ritiro è
+byte-identico (`sha256 204b16e0bfc5036ea4f58e64a66339072e63000d6f5b65ba786a6e3da006db40`).
+La page Input conserva cinque sezioni, zero nodi top-level sciolti e zero sovrapposizioni.
+I tre template Code Connect sono confluiti in `code-connect/input/square-control.figma.ts`:
+`state` emette `checked`, `selection` sceglie `radio|checkbox`, `ratio` emette soltanto
+l'override `.ratio-2-1`; l'ordine `input ~ .square-control-button` resta quello richiesto
+dal selettore CSS.
+
+---
+
+## Ventottesimo atto (03/08): `media-wizard` smette di possedere il proprio contenitore
+
+Il gate A-04 ha confermato che le otto varianti del vecchio `media-wizard` (`2743:32802`)
+modellavano due carrier DOM diversi. Titolo, testo, CTA e illustrazione appartengono a
+`.media.media-wizard`; sfondo, padding, bordo, ombra e comportamento xs appartengono invece
+a `.main-pills > .main-pills-wrap`. Anche le divergenze visive seguivano quel confine: la
+variante accent conservava bordo e ombra che `.main-pills-clear.bg-cyan` rimuove, mentre la
+default xs conservava una card che `.main-pills-xs-basic` rende trasparente.
+
+La migrazione separa quindi i proprietari senza duplicare il contenuto:
+
+- `media-wizard` (`11760:2736`) è content-only, con quattro varianti
+  `breakpoint=lg|md|sm|xs` e la property `has-button` preservata;
+- `main-pills` (`11765:3880`) ha otto varianti `tone=default|accent` × quattro breakpoint e
+  una property `SLOT Content`; le otto composizioni di default usano istanze del nuovo
+  `media-wizard`;
+- il set sorgente aveva zero consumatori ed è uscito dalla tree solo dopo il gate; l'API lo
+  risolve ancora come ghost `parent:null`.
+
+Il primo render ha fatto emergere due residui del monolite: gli slot avevano fill bianco e i
+main content conservavano `minWidth/maxWidth`, perciò non potevano rifluire dentro il padding
+del wrapper. Rimossi entrambi i vincoli, tutte le istanze coincidono con la larghezza dello
+slot; la xs accent rifluisce a 304×318 senza tagli e la xs default resta 336×294,
+trasparente come il CSS. La board `applicative` resta ordinata, senza overlap né loose node.
+
+Code Connect segue lo stesso confine: `main-pills.figma.ts` interpola `getSlot('Content')`
+nel wrapper e `media-wizard.figma.ts` emette soltanto il media object. Il parser passa senza
+introdurre API estranee al formato parserless del repository. Rimangono a backlog le property
+testuali e `image-size`, già divergenze dichiarate del contenuto e non responsabilità del
+wrapper.
+
+---
+
+## Ventinovesimo atto (03/08): due ritagli Figma tornano a essere un solo `<picture>`
+
+A-05 partiva da due componenti: `.atom/pill-showcase/image/verticale` (`8775:197794`) e
+`.atom/pills-showcase/image/estesa` (`8775:197797`). Nel DOM non sono due elementi: sono le
+source desktop e mobile dello stesso `<picture>`. Il gate ha però impedito un merge
+meccanico, perché i consumer reali erano otto carrier diversi: sei istanze dei due atomi e
+due frame raw, tutti annidati nelle varianti di `pill-showcase` (`645:11491`).
+
+Il controllo col kit ha trovato anche una divergenza più importante della duplicazione. Le
+varianti sinistre devono usare `pills-showcase-01a/01b`, le destre `02a/02b`; Figma usava
+invece l'asset 01 su entrambi i lati. Importati i due asset 02 originali e creato il set
+canonico **`.atom/pill-showcase/image` (`11777:62`)** con dodici varianti:
+
+- `asset=01|02` sceglie la coppia di immagini del lato;
+- `preview=desktop|mobile` sceglie soltanto il ritaglio mostrato in Figma;
+- `focus=top|center|bottom` governa il crop e viene esposto dall'istanza annidata al parent.
+
+Tutte le otto varianti del parent sono state ricablate: left → asset 01 e focus bottom,
+right → asset 02 e focus top; lg/md/sm → preview desktop, xs → mobile. I due frame raw di
+sm/right e xs/left sono diventati istanze come gli altri sei casi. Il render prima/dopo
+mantiene esattamente le dimensioni del set parent (1220×3446) e di ciascuna variante, ma
+corregge il contenuto destro e il focus previsto dal kit. L'atomo canonico ha otto consumer,
+zero carrier raw e la board Section non ha overlap.
+
+Solo dopo questi gate i due sorgenti a zero consumer sono usciti dalla tree; l'API li
+risolve come ghost `parent:null`. I due Code Connect legacy sono confluiti in
+`atom-pill-showcase-image.figma.ts`, che emette il solo `<picture>` con entrambe le source.
+Il parent ora possiede `picture-wrap-left|right`, il wrapper testo speculare e la classe
+`mode-img-*` letta dal focus annidato, eliminando gli hardcode precedenti. Il parser passa.
+
+---
+
+## Trentesimo atto (03/08): `outcome` torna ad avere una sola uscita configurabile
+
+Il set `outcome` (`2438:28389`) aveva quattro varianti di breakpoint e zero consumer, ma
+esponeva tre booleani CTA. `has-cta-h` e `has-cta-v` erano indipendenti; sul solo xs
+controllavano due gruppi diversi ed erano entrambi `true` per default. Il campione mostrava
+quindi due coppie di pulsanti una sotto l'altra, mentre Code Connect produceva lo stesso
+`p.btn-container.btn-container-center` per entrambi.
+
+Il gate source-first ha ristretto la correzione al contratto realmente pubblicato. L'include
+`pills-light-genericform-esito.html` contiene un solo carrier CTA orizzontale e il repository
+possiede soltanto l'illustrazione `form-esito-confirm`; non sono stati inventati né una nuova
+utility verticale né uno stato immagine negativo.
+
+`has-cta-h` è stata rinominata **`has-cta`** e collegata all'unico `Button Group` di tutte le
+varianti. Solo dopo il nuovo collegamento sono stati rimossi il gruppo verticale xs
+(`2758:34878`) e `has-cta-v`. `has-secondary-button` resta perché il carrier CSS supporta più
+azioni nello stesso contenitore.
+
+La verifica separata trova una sola CTA per variante, zero overlap e zero overflow. Le
+geometrie lg/md/sm restano 770×446, 642×470 e 616×470; xs rifluisce da 336×674 a 336×526.
+Una mutation probe temporanea con `has-cta=false` ha nascosto il gruppo su tutti e quattro i
+breakpoint e ridotto le altezze delle istanze; il frame di prova è stato poi rimosso e il
+censimento è tornato a zero consumer. Code Connect legge ora soltanto `has-cta`, oltre a
+`has-secondary-button` e `breakpoint`.

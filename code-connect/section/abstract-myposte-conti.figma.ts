@@ -87,19 +87,14 @@ const buttons = hasButton
 //    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
 //    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
 //    casi, ma la combinazione non è validata.
-// 4) IL SELETTORE DI CONTO NON HA UNA FAMIGLIA. Subito dopo l'intestazione il
-//    kit ha un `#content-filter` con una `ul.list-inline-basic` di
-//    `a.link-lever` per scegliere il conto (conti.shtml righe 82-103): è la
-//    stessa struttura di `abstract/myposte-bacheca`, e come là andrebbe estratta
-//    in un componente riusabile invece di essere ridisegnata ogni volta.
-//    Misurato dal DOM (invariante a 360/375/768/1200): pillola 253 × 31.27,
-//    raggio 30, 14px/29.008px 600, padding `0.125px 20px`, attiva `#0047bb` su
-//    bianco, in scroll orizzontale — NON una barra piena a tutta larghezza.
-//    Oggi la variante `xs` lo disegna con istanze di `Link-switch`, che è di
-//    libreria esterna: **`.link-lever` non ha una famiglia Figma**, ed è la voce
-//    di copertura aperta da questo componente.
-// 5) TRE DIPENDENZE SU TRE SONO DI LIBRERIE ESTERNE: `breadcrumb/2`,
-//    `Link-switch` e `back-sm-xs`. Erano quattro: la quarta era
+// 4) Il selettore di conto e' ora coperto da `link/lever` (11696:282), con
+//    gli stessi stati e misure di `a.link-lever`. Questo template si ferma
+//    deliberatamente a `#content-abstract` (conti.shtml righe 40-80): la lista
+//    sorella `#content-filter` resta una composizione di pagina, non markup
+//    dell'header.
+// 5) DUE DIPENDENZE SU DUE SONO DI LIBRERIE ESTERNE: `breadcrumb/2` e
+//    `back-sm-xs`. Erano tre: `Link-switch` e' sostituito da `link/lever`.
+//    Erano quattro: la quarta era
 //    `.legacy/accordion-header/search/parent`, ritirata il 01/08 (atto 25).
 export default {
   example: figma.code`

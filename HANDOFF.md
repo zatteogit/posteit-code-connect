@@ -678,6 +678,155 @@ composizioni, non componenti, e in Figma vanno resi frame. Vedi
 | Ciclo Action, prima metà | `button/href`: +22 varianti `disabled` (kit 10341-10372), singleton assorbito (77 istanze) e cancellato; fondo `#fff` del secondary enabled uniformato su 3 set (kit r. 10050); tavola in fila `Button groups · Buttons · Href buttons · Links` — stato e restante in `PIANO.md` |
 | **Tutti i cicli di categoria (30-31/07, notte)** | Action, Input, Navigation, Display (Containment+Data display), Feedback, Overlays e Section **chiusi al primo giro completo**: ~20 difetti kit-decisi corretti, 7 token di componente nuovi (grammatica forma A), 12 ghost ri-ancorati o instradati a zero, ~60 descrizioni, tavole in fila su ogni page. Resoconti per ciclo in `PIANO.md`; i lavori grossi nominati (53 deleted-still-bound ×383 refs su Section, mappa ghost 15×149, Pagine→frame congelato) sono registrati con numeri |
 
+### Checkpoint corrente — C-NAV-01 fase 0 (03/08/2026)
+
+Il lavoro attivo è il consolidamento `tab/alfabeto` → `tab/tab`. Il gate
+pre-scrittura è chiuso e non ha modificato Figma: `tab/alfabeto` e tutti i suoi
+8 consumer sono ghost; i 18 consumer di `tab/tab` sono anch'essi dentro alberi
+ghost, ma il sorgente `tab/tab` è vivo sulla page Navigation. Perciò non esiste
+una migrazione di istanze/pannelli su pagine vive.
+
+Contratto candidato: `tab/tab`, `align=default|distributed`, slot `Items`,
+breakpoint `lg|md|sm|xs` da confermare. La barra alfabetica contiene 25 item
+(`A–J`, `L–Z`). Prossima azione sicura: una probe temporanea dello slot
+condiviso fra varianti; non ri-ancorare né modificare i ghost. Evidenza e stato
+riproducibile sono in `scratchpad/studio-fusione.{md,tsv}` e `PIANO.md`.
+
+La probe è stata completata con esito positivo e autocancellata: una sola
+definition `SLOT Items` condivisa tra due varianti, slot istanziato 2→3 figli,
+zero residui. La prossima azione è quindi la mutation controllata del solo main
+`tab/tab`, preceduta da snapshot sufficiente al rollback. Nel Plugin runtime
+non usare `instance.getSlot`: risolvere il figlio diretto `type=SLOT`.
+
+È ora presente anche il candidato parallelo `11796:1734`, ancora nominato
+`tab/tab [candidate C-NAV-01]`; il legacy `2447:3850` è intatto. Il candidato
+ha 8 varianti, uno slot condiviso, 10/25 item e zero binding BOOLEAN. Screenshot
+in `work/c-nav-01/tab-tab-candidate.png`. Prossima azione: probe temporanea a 26
+item e, se passa, promozione atomica + aggiornamento Code Connect. Non lasciare
+entrambi i set pubblicati con lo stesso ruolo.
+
+Il gate a 26 item è passato: slot 25→26, viewport xs invariato 336×47.01,
+overflow orizzontale fino a x=1179 e contenuto preservato al cambio di variante.
+La probe è stata rimossa. Il candidato può essere promosso; il legacy va
+ritirato nella stessa mutation e poi verificato `parent:null`.
+
+**Chiusura C-NAV-01.** Promozione eseguita: `11796:1734` è l'unico main live
+`tab/tab`; `2447:3850` è ghost con 18 consumer ghost e `3619:89716` resta ghost
+con 8. Il main ha 8 varianti, uno slot condiviso e zero booleani. Code Connect
+locale punta al nuovo ID e `figma connect parse` passa; il mapping alfabetico
+separato è stato eliminato. Nessun probe residuo e ordine tavola
+`tab/tab → atoms`. Gli screenshot delle singole varianti sono validi; non usare
+l'export incompleto del set intero come rollback signal senza confrontarlo col
+census. Prossima ripresa: `C-NAV-03`; non estendere implicitamente il lotto alle
+property dell'atomo, che ha 140 consumer e richiede un gate autonomo.
+
+### Checkpoint corrente — C-NAV-03 fase 0 (03/08/2026)
+
+Il gate pre-scrittura è chiuso e non ha mutato Figma. Sorgente di rollback:
+`.atom/breadcrumbs-item` `2287:5564` (`level=root|middle|last`, TEXT `label`);
+parent `breadcrumbs` `6255:190657`, già componente con slot `Items`.
+
+Il contratto candidato è `label`, `href`, `title`, `current`, `trim`, `first`.
+`current` governa link vs current non-link; `trim` resta indipendente perché tre
+item middle reali non lo usano; `first` conserva la resa Figma dei
+pseudo-elementi posizionali senza mantenere l'enum `level`. Il parent continua
+a possedere `<ol>`, classi responsive e slot. Baseline: 38 breadcrumb/96 item;
+ricerca libreria negativa per alternative. Prossima azione: creare un set
+candidato parallelo, validarlo con matrice root-middle-current, quindi migrare
+solo consumer vivi verificati e aggiornare Code Connect. Non ritirare il legacy
+finché override `label`, resa `/`/`→` e semantica current non sono provati.
+
+**Checkpoint candidato/migrazione.** Il candidato `11805:1531` ha 8 varianti
+`current × first × trim`, property `label/href/title` e screenshot strutturalmente
+integro. La probe dati/variant è passata e si è autocancellata. I tre consumer
+del `SLOT Items` del parent sono ora `11807:45`, `11807:47`, `11807:51`, con
+ordine, label e geometrie invariati; nessun ghost è stato toccato. Il solo delta
+render è l'antialias del glifo `→` (57 pixel) a parità esatta di sublayer/style/
+token/transform. Code Connect locale punta al candidato, il parent usa lo slot
+senza limite e il parser passa. Il legacy è ancora live come rollback: prima di
+ritirarlo confermare census legacy=0 vivo / candidato=3.
+
+**Chiusura C-NAV-03.** Il main canonico è `11805:1531`, 8 varianti
+`current × first × trim`, TEXT `label/href/title`; il legacy `2287:5564` è
+ghost `parent:null` e ha zero riferimenti. Sono stati migrati tutti i 54 override
+SLOT legacy su 21 parent, per un totale finale di 84 riferimenti canonici in 30
+istanze fisiche di `breadcrumbs`; nessuna geometria è cambiata. Il consumer
+PosteDelivery `3055:34228` è byte-identico prima/dopo (SHA-256
+`2e1ec6bb79d35f0b1e30809bf9d1410b7649826fd2084c6fa6d3120f0a5183e6`).
+Zero candidate/probe residui; Code Connect locale aggiornato e parser valido.
+Prossima ripresa: `A-02` OTP, con gate obbligatorio su ID progressivi, label
+accessibili, cardinalità/slot e contatore tentativi.
+
+### Checkpoint A-02 — riclassificato, nessuna mutation Figma (03/08/2026)
+
+Il gate visuale ha mostrato che `OTP-item` `2403:17522` è un'immagine CAPTCHA e
+`codice_OTP` `2403:17525` è quella singola immagine con due azioni Ascolta/
+Riprova. Non sono equivalenti a `.atom/input/OTP` `5111:88023` e
+`text-field/OTP` `5105:87947`, che modellano otto caselle di testo con stati e
+feedback. A-02 è quindi un falso doppione: zero swap, zero ritiro, zero mutation
+Figma. I due Code Connect Section sono stati rimossi perché emettevano markup
+OTP errato per il CAPTCHA. Prossima ripresa: `B-04` progress-bar; gli ID/label/
+slot della vera famiglia OTP restano backlog distinto.
+
+### Checkpoint B-04 — fase 0 (03/08/2026)
+
+Nessuna mutation ancora applicata. Sorgenti: `progress-bar` `2393:14979`, item
+`2141:1711`, preset `2197:4936`/`2197:4937`, divider documentale `2141:4988`.
+Contratto candidato corretto dopo audit: item
+`tone=yellow|orange|blue-light|blue-dark`, `kind=standard|extra`, TEXT
+`value/label`; parent `layout=single|overlap|overlap-extra` con slot `Segments`.
+L'extra resta 55 px, ingloba la resa del divider e usa i gradient già presenti:
+sono stati reali del kit, non varianti spurie. Unico consumer del parent:
+`2354:8641`, 627×12, da preservare byte-identico. Prossima azione: candidate-first
+dell'item e probe delle property, senza ritirare alcun legacy.
+
+Fase 1 completata: item candidato `11820:284`, 8 varianti
+`tone × kind`, TEXT `value#11820:0` e `label#11820:9`. Probe property e geometria
+verde (55→40→55 con valori persistenti); screenshot SHA
+`cd9188732b167c633c78ae1ecd270d67d97678e13a780bed41296c5816262d38`.
+Legacy intatto. Riprendere dal parent candidato con SLOT `Segments`.
+
+Fase 2 completata: parent candidato `11822:290`, `layout=single|overlap|
+overlap-extra`, SLOT `Segments#11822:7`. Probe 1/2/3 e persistenza contenuto
+verdi; il resize conserva il rapporto legacy esatto. Screenshot preliminare SHA
+`dd71400aa4c337de9e8bd5498dbdd25bb07a9d0843ef1186b528bac6c694b052`.
+Prossima azione: swap controllato di `2354:8641` e confronto col baseline.
+
+Fase 3 completata: canonici promossi `progress-bar/item` `11820:284` e
+`progress-bar` `11822:290`; consumer `2354:8641` migrato. Il confronto corretto
+sul carrier `stepper` `2354:8649` è byte-identico, SHA
+`5c0dfbd54df2a1084304ec8c35ac4f389b05e3b75c3f8bfeee98a90a022720a8`.
+Legacy `2393:14979`, `2197:4936`, `2197:4937`, `2141:1711` sono ghost
+`parent:null`. Code Connect locale converge sui canonici e parse passa; remote
+map vuote/non pubblicate. Riprendere da `C-OVR-01`, ultimo lotto applicabile.
+
+Gate C-OVR-01: `popover` `2131:5104` e `popover-link` `3504:57788` sono entrambi
+a N=0, ma il secondo non ha una controparte link-list nel kit. Non costruire uno
+SLOT: il dismissible focus-trigger si chiude al focusout. Contratto approvato:
+clone candidate-first del campione overlay a 4 placement con property del trigger
+`content/title/trigger-label/dismissible`, Code Connect sul trigger Bootstrap e
+ritiro di `popover-link` dopo validazione.
+
+Fase 1 C-OVR-01 completata: candidato `11830:83`, quattro placement, property
+`content#11830:0`, `title#11830:5`, `trigger-label#11830:10`,
+`dismissible#11830:15`. Probe verde; export isolato legacy/candidato byte-identico
+SHA `331464ee77ff4526c1ac89cf6afe59b18dbd0f8e6455af4d633ec19653399548`.
+
+Fase 2 C-OVR-01 completata: promosso `popover` `11830:83` nel container
+`8836:150254`; legacy `2131:5104` e `popover-link` `3504:57788` sono ghost
+`parent:null`, con zero riferimenti e zero loose node. Code Connect ora emette il
+trigger Bootstrap e il mapping link-list è rimosso; parse passa. Export finale
+isolato byte-identico SHA
+`331464ee77ff4526c1ac89cf6afe59b18dbd0f8e6455af4d633ec19653399548`.
+
+Stato finale del programma: 10 interventi completati; `A-01` e `C-DAT-01`
+sospesi correttamente ai gate source-first; nessun lotto applicabile residuo.
+
+**Allineamento 04/08.** `link/lever` e' presente in Figma (`11696:282`): tre
+stati (`enabled|hover|active`), testo e icona opzionale, senza asse breakpoint.
+E' stato aggiunto il template Code Connect locale; la pubblicazione/remotizzazione
+resta soggetta alla decisione di pubblicazione della libreria.
+
 ---
 
 ## 4. Da dove ripartire, in ordine

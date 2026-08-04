@@ -19,14 +19,13 @@ import figma from 'figma'
 // io scrivessi sarebbe markup che nel kit non esiste, e in più raddoppierebbe il
 // trattino disegnato dal CSS.
 //
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL COMPONENTE VA RIMOSSO. Il divisore non è un pezzo componibile: è una
-//    decorazione che il CSS attacca al segmento extra. Averlo come componente
-//    indipendente invita a posizionarlo a mano in Figma, mentre in codice
-//    compare (o non compare) da solo. Va eliminato, e la sua presenza va
-//    documentata come parte di `progress-bar/blu-reale-extra`.
-// 2) Il componente non ha nessuna property, il che conferma il punto 1: non c'è
-//    niente da configurare perché non c'è niente da emettere.
+// CONTRATTO FIGMA/CODICE — componente documentale, non componibile.
+// Il divisore deve restare visibile in Figma per specificare la resa dello stato
+// extra, anche se nel DOM è un pseudo-elemento. Non va posato autonomamente in
+// una composizione: l'unica istanza live è già figlia di
+// `progress-bar/blu-reale-extra`. L'assenza di property è quindi corretta: non
+// c'è niente da configurare né da emettere. Decisione mediata e registrata in
+// MEDIAZIONE-FIGMA.md, sezione «Descrizioni (la correzione mediata di A1)».
 export default {
   example: figma.code``,
   id: 'progress-bar-divider',

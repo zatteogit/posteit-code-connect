@@ -16,11 +16,11 @@ const instance = figma.selectedInstance
 // e, sotto 768px, lo sfondo giallo (_forms.scss 7-10 e 1949-1952).
 const hasSecondaryButton = instance.getBoolean('has-secondary-button')
 
-// `has-cta-h` e `has-cta-v` sono la disposizione delle CTA, orizzontale o
-// verticale — vedi DIVERGENZE punto 2. Sono due BOOLEAN indipendenti, quindi si
-// possono attivare entrambe o nessuna.
-const hasCtaH = instance.getBoolean('has-cta-h')
-const hasCtaV = instance.getBoolean('has-cta-v')
+// Il kit pubblicato usa un solo carrier orizzontale (`btn-container-center`).
+// La vecchia coppia indipendente `has-cta-h` / `has-cta-v` permetteva a Figma
+// di mostrare due gruppi CTA contemporaneamente, pur producendo lo stesso DOM.
+// La presenza della CTA è ora governata da un solo boolean.
+const hasCta = instance.getBoolean('has-cta')
 
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: la sola differenza responsive è lo sfondo di
@@ -36,8 +36,6 @@ const breakpoint = instance.getEnum('breakpoint', {
 
 const ASSETS = '/assets-da/app/generic/img'
 
-const hasAnyCta = hasCtaH || hasCtaV
-
 const secondaryButton = hasSecondaryButton
   ? figma.code`<a href="#" title="Azione secondaria" class="btn btn-default">Azione secondaria</a>`
   : ''
@@ -46,7 +44,7 @@ const secondaryButton = hasSecondaryButton
 // (_base-element.scss 2524-2545), quindi la disposizione orizzontale non ha
 // bisogno di altro. Per quella verticale il DLS non ha una classe — vedi
 // DIVERGENZE punto 2.
-const ctaBlock = hasAnyCta
+const ctaBlock = hasCta
   ? figma.code`<p class="btn-container btn-container-center clearfix"><a href="#" title="Torna alla home" class="btn btn-primary">Torna alla home</a>${secondaryButton}</p>`
   : ''
 
@@ -56,13 +54,10 @@ const ctaBlock = hasAnyCta
 //    `btn-default`, nessun link secondario. `btn-container-center` la
 //    supporterebbe già, quindi il markup che emetto è plausibile — ma nessuna
 //    pagina lo mostra. Da validare col team.
-// 2) `has-cta-h` E `has-cta-v` NON SONO ESPRIMIBILI. Nel DLS non c'è nessuna
-//    classe che impili le CTA in verticale: `btn-container-center` le mette
-//    sempre in linea. Le due BOOLEAN producono quindi lo STESSO markup, e per di
-//    più sono indipendenti — si possono attivare entrambe, o nessuna, e in
-//    quest'ultimo caso la pagina di esito resta senza via d'uscita. Vanno
-//    sostituite da una VARIANT `cta-layout` e da una property che governi la
-//    presenza, e va aggiunta la classe verticale al DLS.
+// 2) IL LAYOUT CTA VERTICALE NON ESISTE NELL'INCLUDE. Figma lo rappresentava
+//    con un secondo gruppo visibile sul solo breakpoint xs, ma il mapping non
+//    poteva distinguerlo da quello orizzontale. Il contratto canonico segue il
+//    kit: un solo gruppo `btn-container-center`, governato da `has-cta`.
 // 3) NON ESISTE UN ESITO NEGATIVO. In tutta la cartella
 //    `/assets-da/app/generic/img/` c'è solo `form-esito-confirm.png`: nessuna
 //    illustrazione di errore o di operazione non riuscita. Un componente "esito"
@@ -113,6 +108,6 @@ export default {
   id: 'outcome',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasSecondaryButton, hasCtaH, hasCtaV },
+    props: { breakpoint, hasSecondaryButton, hasCta },
   },
 }

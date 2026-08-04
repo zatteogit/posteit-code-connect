@@ -175,6 +175,17 @@ La forma corretta è ri-risolvere l'istanza **e** ricatturare l'id del figlio **
 ogni singola scrittura**, e confrontare il valore attuale prima di scrivere per non
 riscrivere inutilmente.
 
+#### Rifattorizzazione C-NAV-03 — contratto posizionale eliminato
+
+Il successivo consolidamento del 03/08/2026 ha sostituito `level=root|middle|last`
+con il main `.atom/breadcrumbs-item` `11805:1531`: `current`, `first` e `trim`
+sono assi indipendenti, mentre `label`, `href` e `title` sono TEXT property. Sono
+stati migrati 84 riferimenti complessivi in 30 istanze fisiche di `breadcrumbs`,
+inclusi 54 override SLOT; il legacy `2287:5564` è ghost a zero riferimenti.
+Questa nota supera la precedente valutazione secondo cui `level` fosse il
+modello migliore: era utile per la posizione, ma mescolava semantica current,
+prefisso visuale e trim responsive.
+
 Nota sul *getter*: `componentProperties` solleva errore sui figli di uno slot, ma
 `setProperties` **funziona**. Il livello della voce va letto da `getMainComponentAsync()`.
 

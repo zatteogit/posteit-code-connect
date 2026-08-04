@@ -511,12 +511,164 @@ in backlog naming.
 
 **Resta / backlog:**
 - Stato `.pagination-disabled` delle frecce non modellato (`:11489-11498`) — S.
-- Varianti `trim` del breadcrumb (ellissi, `:8934-8976`) non modellate — S/bassa.
+- ~~Varianti `trim` del breadcrumb non modellate~~ — **chiuso da C-NAV-03**:
+  `trim` è asse indipendente sul main `11805:1531`, insieme a `current` e `first`.
 - Drilldown e offcanvas: componenti Figma da individuare/verificare (il kit
   ha contratti ricchi; su questa page non ci sono) — M.
 - L'asse `breakpoint` come **variante** su `tab/tab` e `tab/alfabeto` invece
   che come modi: valutare la migrazione al meccanismo dei modi — M, insieme
   alla rinomina property coordinata coi template.
+
+### Ripresa C-NAV-01 — gate fase 0 (03/08/2026)
+
+Il census completo corregge il backlog storico: `tab/alfabeto` non è un main
+vivo da migrare ma un ghost `parent:null`; anche tutti i suoi 8 consumer sono
+ghost. I 18 consumer di `tab/tab` sono a loro volta annidati in main ghost,
+mentre il set sorgente `tab/tab` resta pubblicato sulla page Navigation. Non
+vanno quindi eseguiti swap di istanze o interventi sui pannelli: non ci sono
+pagine vive interessate.
+
+La destinazione resta `tab/tab`, con `align=default|distributed` e slot
+`Items`; il valore `center` è stato scartato perché nel kit la differenza reale
+è `justify-content-between`. La cardinalità alfabetica verificata è 25
+(`A–J`, `L–Z`), non 26. Prima di mutare il main va superata una probe isolata:
+uno slot condiviso fra varianti deve conservarsi e accettare cardinalità
+arbitraria. Nessuna mutazione Figma è stata eseguita in questa fase.
+
+**Probe slot superata.** Due varianti temporanee con `createSlot()` sono
+confluite in una sola property `SLOT Items`; le istanze hanno conservato il nodo
+slot diretto e l'inserimento ha portato i figli 2→3. Il set temporaneo è stato
+rimosso e la page non ha residui. Nota d'API: `getSlot` è un helper dei template
+Code Connect, non un metodo disponibile sulle `INSTANCE` nel Plugin runtime;
+le verifiche Figma devono attraversare il figlio `type=SLOT`.
+
+**Candidato parallelo creato.** `11796:1734` convive temporaneamente col legacy
+intatto `2447:3850`. Ha 8 varianti (`lg|md|sm|xs × default|distributed`), un
+solo `SLOT Items`, zero booleani legacy, 10 item default e 25 alfabetici. Le
+larghezze sono 1164/964/744/336 e tutte le altezze 47.01. Screenshot e census
+confermano `SPACE_BETWEEN` solo su distributed/lg e overflow scrollabile sugli
+altri breakpoint. Prima della promozione resta la probe a 26 item; nessun
+consumer è stato scambiato.
+
+**Gate 26 item superato.** Su `xs/distributed` lo slot è passato 25→26 con una
+nuova istanza tab-item, mantenendo il componente 336×47.01 e la baseline a
+y=46; il 26° item termina a x=1179, quindi l'eccedenza è esclusivamente
+orizzontale. Il contenuto custom resta a 26 anche cambiando
+`distributed→default→distributed`. GO alla promozione del candidato.
+
+**C-NAV-01 chiuso.** `11796:1734` è ora l'unico `tab/tab` live: 8 varianti,
+un `SLOT Items`, zero BOOLEAN, 10 item default e 25 distributed. Il legacy
+`2447:3850` è ghost con 18 consumer tutti ghost; `tab/alfabeto` resta ghost con
+8. Nessuno swap di pagina o pannello. Code Connect locale converge sul nuovo ID
+e il parser passa; rimosso il template alfabetico separato. Gli export delle
+varianti default/lg e distributed/lg sono integri; l'export del set intero ha
+prodotto un'immagine incompleta in contrasto col census, quindi è registrato
+come limite del renderer. Restano fuori lotto `label`, `tab-id`, disabled e il
+legame ARIA/pannelli dell'atomo. Prossimo candidato: `C-NAV-03`.
+
+### Ripresa C-NAV-03 — gate fase 0 (03/08/2026)
+
+Il census code/Figma corregge la destinazione iniziale: `current` da solo non
+copre il contratto reale. Su 38 breadcrumb del kit (96 item), i 58 item
+navigabili condividono `li>a>span` e i 38 current usano
+`li.active[aria-current="page"]` senza link; però `trim` è indipendente
+(17 middle sì, 3 no), mentre `label`, `href` e `title` hanno valori distinti.
+
+Il contratto candidato dell'atomo è quindi `label`, `href`, `title`, `current`,
+`trim`, `first`. `first` non reintroduce il livello semantico: documenta la resa
+posizionale dei pseudo-elementi CSS (`/` sugli intermedi, `→` sul current), che
+lo slot del parent non può generare automaticamente. Il parent `breadcrumbs`
+`6255:190657` resta proprietario della lista ordinata, delle classi responsive
+e del già esistente `SLOT Items`; il set legacy `2287:5564` resta intatto come
+rollback durante la costruzione candidate-first. Ricerca nella libreria locale:
+nessuna terza destinazione breadcrumb. GO al candidato parallelo; nessun ritiro
+prima dei gate strutturale, visivo e di preservazione override.
+
+**Candidato e parent passati.** Creato `11805:1531` con 8 varianti
+`current × first × trim` e tre TEXT property `label/href/title`. La probe
+autocancellante conserva tutti i dati attraversando middle, current e root. I
+soli tre consumer vivi del parent `breadcrumbs` sono stati scambiati mantenendo
+ordine, label, dimensioni e parent 247×24; i ghost non sono stati toccati. Il
+delta PNG è limitato a 57 pixel del glifo `→`, mentre struttura, style, token e
+trasformazioni coincidono: gli export isolati sono integri. Code Connect usa il
+nuovo contratto e lo slot senza limite cinque; parser valido. Resta il census
+finale prima della promozione atomica e del ritiro legacy.
+
+**C-NAV-03 chiuso.** `11805:1531` è il solo main vivo: 8 varianti
+`current × first × trim`, property TEXT `label/href/title`, 84 riferimenti in
+30 parent fisici. Tutti i 54 override legacy sono stati migrati senza alcun
+delta geometrico; il consumer PosteDelivery `3055:34228` è byte-identico
+prima/dopo. Il legacy `2287:5564` è ghost `parent:null` a zero riferimenti;
+zero candidate/probe residui. Il parent conserva il suo `SLOT Items`; Code
+Connect dell'atomo e del parent è aggiornato e il parser passa. Prossimo lotto:
+`A-02` OTP.
+
+### Gate A-02 — falso doppione CAPTCHA/OTP (03/08/2026)
+
+Il confronto visuale Figma ha invalidato la premessa del lotto prima di ogni
+mutation. `OTP-item` `2403:17522` non è una casella: è un rettangolo con fill
+IMAGE che rende un CAPTCHA. `codice_OTP` `2403:17525` contiene una sola immagine
+più le azioni Ascolta e Riprova. La famiglia Input, invece, è il vero campo OTP:
+`.atom/input/OTP` ha 10 varianti e 48 consumer fisici; `text-field/OTP` ha 6
+varianti con otto caselle ciascuna.
+
+Verdetto: A-02 esce dagli interventi e diventa falso doppione. Zero modifiche
+Figma; nessun assorbimento o ritiro. Rimossi i due Code Connect Section perché
+generavano il DOM di otto input con ID duplicati per un componente CAPTCHA, in
+contrasto sia col disegno sia col kit. I miglioramenti `index/id`, value, legend,
+supporting text e slot restano backlog separato della vera famiglia OTP Input.
+Prossimo lotto: `B-04`.
+
+### Ripresa B-04 — gate fase 0 (03/08/2026)
+
+Il census conferma che `progress-bar` `2393:14979` ha un solo consumer fisico,
+nel stepper, mentre i due preset nominativi sono a zero. Il contratto del kit ha
+tre carrier: `single`, `multiple` sovrapposto ed `extra`, che riserva 60 px e
+sposta fuori barra un segmento fisso da 55 px; il divider resta il `::before`
+documentale del segmento extra.
+
+GO a due candidati in sequenza: item con `tone`, `kind=standard|extra`, `value`
+e `label`; i quattro gradient correnti sono stati extra reali da riclassificare,
+non da eliminare. Il parent usa `layout=single|overlap|overlap-extra` e slot
+`Segments`. Il valore semantico alimenta Code Connect; la width Figma standard è
+un override visuale documentato, mentre l'extra resta fisso a 55 px. Il legacy
+resta rollback fino alla prova dei tre layout e allo swap byte-identico del
+consumer `2354:8641`.
+
+Fase 1 chiusa: creato item candidato `11820:284`, matrice 4×2 completa. Il probe
+conferma width extra fissa 55 px, standard 40 px e persistenza di `value/label`
+nei cambi di variante. Legacy intatto; prossimo gate sul parent con slot.
+
+Fase 2 chiusa: parent candidato `11822:290`, tre layout e SLOT condiviso
+`Segments#11822:7`. Il contenuto custom sopravvive ai cambi di variante; i probe
+1/2/3 item e 1025→627 sono verdi. Il quarto item resta una violazione documentata
+perché lo slot Figma non impone cardinalità. Prossimo gate: swap consumer e diff.
+
+Fase 3 chiusa: `2354:8641` migrato al canonico, e il carrier `stepper`
+`2354:8649` è byte-identico (SHA `5c0dfb…720a8`). Promossi item `11820:284` e
+parent `11822:290`; parent/item legacy e i due preset sono ghost `parent:null`.
+Code Connect parse verde, mentre `tsc --noEmit` conserva solo errori preesistenti
+negli header Section e nessun errore B-04. Prossimo e ultimo lotto: `C-OVR-01`.
+
+Gate C-OVR-01 chiuso: la premessa “popover con lista di link” è falsa. Il kit
+ha un solo overlay Bootstrap runtime; `popover-link` non ha alcun consumer o
+controparte DOM. NO-GO allo SLOT interattivo. GO a un clone documentale del
+popover con property del trigger (`content/title/trigger-label/dismissible`) e
+al ritiro del falso modello `popover-link` dopo il probe.
+
+Fase 1 C-OVR-01 chiusa: candidato `11830:83`, quattro placement e property
+`content/title/trigger-label/dismissible`; `content` è collegato al testo. Probe
+verde ed export isolato byte-identico (SHA `331464…9548`). Prossimo gate su Code
+Connect trigger-first e ritiro dei due set legacy a N=0.
+
+Fase 2 C-OVR-01 chiusa: promosso `popover` `11830:83` nel container Overlays;
+legacy `2131:5104` e falso modello `3504:57788` ghost `parent:null`, zero
+riferimenti e zero loose node. Code Connect emette il trigger Bootstrap
+button/click oppure anchor/focus; mapping `popover-link` rimosso e parse verde.
+Export isolato byte-identico SHA `331464…9548`.
+
+**Programma di fusione esaurito:** 10 interventi completati, 2 gate source-first
+sospesi (`A-01`, `C-DAT-01`), nessun lotto applicabile rimanente.
 
 ## Ciclo Display — Containment ⬅ aperto (30/07, notte fonda)
 
@@ -1238,7 +1390,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 | `.Personas`: **69 nomi contengono spazi** (`persona giuridica - rapp legale/…`) | S | bassa | contenuto di prototipazione, valore basso |
 | ~~**`.display-pop h1` non è modellato**~~ | — | — | **fatto il 01/08** (atto 20), e **la voce era sbagliata**: il terzo passo c'era. Estratta la scala vera col contesto `@media` — 28/42/0,19 top-level · 36/44/0,24 da md · **48/56/0,32** in `.display-pop` dentro `min-width:1200` — e `heading/large` la modella su **quattro celle su cinque**. Il difetto erano **0,02px**: letter-spacing a lg/pop valeva 0,30. Ripuntato l'**alias** (non il valore: 0,30 è anche `body/letter-spacing/small`, dove è giusto) sulla primitiva 0,32 **che esisteva già**. Matrice 4×2 riletta in call separata: **zero differenze** |
 | **`Box-Rack` mescola due ancore del kit** | S | media | la property TEXT ha come default il testo verbatim della **checklist requisiti password** (`pills-light-genericform-otherelements.html`, senza icone, stato via pseudo-elemento), ma le istanze figlie sono `.atom/input/state` → `input-state-success.svg`, che appartiene alla **lista download documenti** (`pills-light-genericform-list.html:110-116`). **Verificate entrambe sul kit: sono vere entrambe.** Va deciso quale delle due il componente debba modellare — o va spezzato in due |
-| ~~**`.legacy/accordion-header/search/parent` porta i colori di una classe morta**~~ **CHIUSA 01/08 (atti 24-25)** | S | — | i fill legati (`#eef0ff`/`#0047bb`) sono la coppia di **`.btn-filter`** (`core.css:10024`), che nel kit e' **codice morto** — zero markup, e `.btn-filter-search` e' una classe diversa. Il pattern vivo con le icone +/− sta su `.btn-link`/`.show-more` (`gamma.shtml:157-174`). ~~**191 istanze sul figlio**: si migra, non si cancella~~ — **il numero era del figlio**, che sta bene: il parent aveva **5 istanze, 1 sola viva**. **Ritirato** (atto 25) insieme alla variante `xs-2` di `abstract/myposte-conti`, che esisteva solo per ospitarlo. Ne esce: **`.link-lever` non ha una famiglia Figma** |
+| ~~**`.legacy/accordion-header/search/parent` porta i colori di una classe morta**~~ **CHIUSA 01/08 (atti 24-25)** | S | — | i fill legati (`#eef0ff`/`#0047bb`) sono la coppia di **`.btn-filter`** (`core.css:10024`), che nel kit e' **codice morto** — zero markup, e `.btn-filter-search` e' una classe diversa. Il pattern vivo con le icone +/− sta su `.btn-link`/`.show-more` (`gamma.shtml:157-174`). ~~**191 istanze sul figlio**: si migra, non si cancella~~ — **il numero era del figlio**, che sta bene: il parent aveva **5 istanze, 1 sola viva**. **Ritirato** (atto 25) insieme alla variante `xs-2` di `abstract/myposte-conti`, che esisteva solo per ospitarlo. La lacuna emersa e' ora coperta da **`link/lever`** (`11696:282`); restano soltanto le sue sostituzioni nelle composizioni che usano ancora `Link-switch` esterno. |
 | **DECISIONE: le 24 famiglie ancorate solo alle demo** | M | **alta** | ⚠ **e' l'unica vera domanda che il censimento produce sul «cosa togliere».** Documentano il catalogo `pills-light-genericform-*` / `ui-elements-*`, che **nessuna pagina di produzione rende**: `Modal`, `popover`, `breadcrumbs` (30 ist.), `file-upload`, `square-controls/sm`, i due `progress-bar`, i quattro `toggle/*`, `box-message/frame`, `Box-Rack`, `codice_OTP`, `media-wizard`, `.pattern/card/wizard`. Non sono un errore — un design system documenta anche cio' che il sito non usa — ma su di esse **la regola «misurare sulla produzione» non e' applicabile**, e oggi sono indistinguibili dalle altre. Tre opzioni: **marcarle** «solo vetrina», **promuoverle**, o **ritirarle** con gli include demo. V. `CENSIMENTO.md` §10 |
 | ~~**35 candidati da togliere**~~ | — | — | **la lista non esiste piu'** (01/08, `CENSIMENTO.md` §10). Rifatta sulle ancore vere: **nessuna famiglia su 199 e' ancorata esclusivamente a materiale morto**. I 21 include morti del kit non sono la base di nessun componente — le 27 famiglie che ne toccano uno toccano anche un include vivo. Restava un residuo vero, `.legacy/…/search/parent`, **ritirato il 01/08** (atto 25: le 191 istanze erano del figlio, il parent ne aveva 1 viva), piu' i due ghost dichiarati nel nome, da fondere |
 | **DA COSTRUIRE: il secondo «stepper» del kit** | S | media | `<ol class="steps steps-vertical">` — lista verticale di passi, `core.css:11900-11932`, resa da `cerca-spedizioni.shtml`. **Non ha nessuna controparte in Figma**, ed è diverso dallo `stepper` esistente (che è `.progress.progress-multiple.progress-rounded`). **È l'unica vera lacuna che il censimento del 01/08 abbia prodotto** — trovata da `stepper.figma.ts`, che nominava l'omonimo per distinguersene |

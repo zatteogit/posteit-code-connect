@@ -78,10 +78,9 @@ const filterBlock =
 //    quindi è riusabile.
 // 2) NEL KIT I FILTRI NON SONO CHIP. Sono `<a class="link-lever">` dentro una
 //    `ul.list-inline-basic`, cioè link a pastiglia — non gli `switch`/`lever`
-//    con input nascosto dei chip (vedi le note in
-//    atom-button-group-chip-single.figma.ts). Risolvo comunque le istanze
-//    mappate, ma i due costrutti sono diversi: `link-lever` naviga, il chip
-//    seleziona. Va deciso quale dei due è quello giusto per un filtro.
+//    con input nascosto dei chip. La famiglia corretta `link/lever` (11696:282)
+//    ora esiste: resta da sostituire le istanze chip presenti in questa
+//    composizione, senza modellare i due costrutti come equivalenti.
 // 3) `option` HA UN SOLO VALORE (`close`), e per di più il nome non dice cosa
 //    governa: presumibilmente un accordion di filtri chiuso. Una variante con un
 //    valore solo non è una variante. Da rinominare e completare, o rimuovere.

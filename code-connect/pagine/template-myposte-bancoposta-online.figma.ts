@@ -39,13 +39,13 @@ const footer = child('footer')
 //    `tab/tab` è uno solo, con `breakpoint` come variante — e infatti nel kit la
 //    barra tab è la stessa a ogni breakpoint, con `scroll-content-x` a gestire
 //    l'eccedenza. Il doppione va sciolto. Nota però che sotto sm il kit
-//    sostituisce davvero la barra con una `<select>`: quello è `tab/mobile`,
-//    ancora un altro componente — vedi il punto 3 di tab-tab.figma.ts.
-// 2) IL SELETTORE DEL CONTO NON È MODELLATO. Nel kit `#content-filter` contiene
-//    una `ul.list-inline-basic` di `a.link-lever`: in Figma la dipendenza
-//    dichiarata è `Link-switch`, di libreria esterna. È la stessa struttura dei
-//    filtri della bacheca, e come là andrebbe estratta in un componente
-//    riusabile invece di essere ridisegnata due volte.
+//    sostituisce davvero la barra con una `<select>`: il vecchio `tab/mobile`
+//    è stato ritirato perché disegnava un menu custom. Il wrapper Figma della
+//    select nativa resta da costruire — vedi il punto 3 di tab-tab.figma.ts.
+// 2) Il selettore del conto e' coperto da `link/lever` (11696:282). Nel kit
+//    `#content-filter` contiene una `ul.list-inline-basic` di `a.link-lever`;
+//    resta da sostituire la dipendenza esterna `Link-switch` nella composizione
+//    di pagina, senza ridisegnare la pillola.
 // 3) DUE `pattern/myposte/*` SONO ESTERNI (`conto-carte`,
 //    `bacheca-messages-list`), più `operazioni-veloci`: sono le sezioni che
 //    riempiono la pagina.

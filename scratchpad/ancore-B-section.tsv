@@ -18,8 +18,8 @@ hero/scheda-prodotto/tabella	#content-abstract.concept-a / .abstract-advantage.a
 Footer	footer .content-footer / .content-footer-info	12564 / 12572	pages/posteit/home.shtml:466-492 (pubblica); pages/posteit-area/form-generic/vol-01.shtml (privata)	certa	il set ha solo xs/sm/md: la variante lg non esiste nel kit
 Footer-MiCo	footer .content-footer + .partnership-area	12564	includes-da/footer/footer-content-info-milano-cortina.html:4-5, 178-238	certa	.partnership-area in assets-da/custom/milano-cortina/css/milano-cortina.css:7, NON core
 .atoms/social-icons	.icon.icon-round.icon-round-blue / ul.social-bar	7858 / 11531	includes-da/footer/footer-content-main.html:14-22	certa	nidificazione a-dentro-span nel kit (non l'inverso)
-OTP-item	.form-otp .form-group .input-group input	5700	includes-da/object/pills-light-genericform.html:426-427	certa	duplica .atom/input/OTP (page Input, nodo 5111:88023)
-codice_OTP	.form-otp / .input-group-otp (hook)	5684	includes-da/object/pills-light-genericform.html:421-446	certa	legend "OTP" verbatim a riga 424; duplica text-field/OTP (page Input, nodo 5105:87947)
+OTP-item	-	-	-	assente	Gate A-02: asset IMAGE CAPTCHA, non input OTP; nessuna ancora nel kit corrente
+codice_OTP	-	-	-	assente	Gate A-02: CAPTCHA + Ascolta/Riprova; nessuna ancora nel kit corrente, non duplica text-field/OTP
 outcome	#content-outcome	4782	includes-da/object/pills-light-genericform-esito.html; pages/posteit-area/form-generic/form-esito-01.shtml:66-79	certa	solo esito positivo nel kit, nessuna illustrazione di errore in assets-da/app/generic/img/
 pill-showcase	.main-pills.main-pills-showcase	9568	includes-da/object/pills-light-showcase-left.html / -right.html	certa	Pills Showcase - Vetrina (Left)
 .atom/pill-showcase/image/verticale	.main-pills-showcase .picture-wrap	9599	includes-da/object/pills-light-showcase-left.html:1-7	certa	ritaglio verticale 310x650 desktop; .showcase-wrap senza regole proprie	Pills Showcase - Vetrina (Left)
