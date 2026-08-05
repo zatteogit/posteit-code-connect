@@ -4996,3 +4996,136 @@ I 200 legami di `tab/tab` **non sono ereditati**: il main del figlio non lega ni
 l'override cambierebbe la resa, e ripuntarlo è l'unica mossa a resa zero — ma resta la
 domanda vera, che non è di tier: **il main dice 24 dove 200 consumatori dicono 16, e il
 valore del kit non è stato misurato.** Voce nuova.
+
+---
+
+## Settantatreesimo atto (05/08, notte): i titoli spezzati per elemento, come dice il kit
+
+Misura kit-side su **50 pagine × 6 larghezze**, 14 604 letture, cascata chiesta al motore con
+`CSS.getMatchedStylesForNode` (`scratchpad/kit-misure-titoli.md`). Ha deciso una voce che sui
+token non era decidibile.
+
+### Quello che il kit dice, e che nessuno dei due stili diceva
+
+| | `.title-large` | `h1` / `.h1` / `.title-extralarge` |
+|---|---|---|
+| peso | **700** (`core.css:265-270`) | **600** (`core.css:259-263`) |
+| passo | **nessuno**: 28/42 a 375·414·768·992·1200·1334 | 28/42 → **36/44** da 992 → **48/56** a lg in `.display-pop` |
+| che cos'è | titolo di **pannello off-canvas**, 134 elementi su **tutte** e 50 le pagine | titolo di **pagina**, 87 elementi su 49 |
+
+Tre prove che non lasciano scampo:
+
+1. **Un testo 28px di peso 400 non esiste nel kit.** Sonda su `querySelectorAll('*')`, 300
+   scansioni complete: `28/400 → 0 firme`. I soli pesi a 28px sono 600 e 700. Il peso di
+   `heading/extralarge` non modella niente.
+2. **Il motore conferma che la costanza di `.title-large` è voluta**: alle stesse larghezze,
+   fra le regole che matchano non c'è **nessuna** `@media` che tocchi `font-size` — il
+   selettore è *escluso* dai due blocchi che portano l'`h1` a 36.
+3. **In nessuna larghezza il kit rende `extralarge` più piccolo di `large`.** L'inversione
+   non è una verità del kit.
+
+E un fatto che spiega perché la coppia era ingannevole: **`.title-extralarge` non compare mai
+nel markup**. Zero occorrenze in `pages/` e `includes-da/`: esiste solo come *alias di
+selettore* dell'`h1` dentro `core.css`. Il nome che dava il titolo allo stile Figma è un nome
+che il kit non usa.
+
+> Il blocco `@media (min-width:1200px)` che dichiara il corpo dell'`h1` **ripete** identico
+> quello di 992-1199. Il kit ha **un solo gradino, a 992**, non due — e chi legge la forma
+> della regola invece del valore reso ne conta due.
+
+### La scelta, e perché l'ha fatta l'utente
+
+Le opzioni erano tre e portavano a lavori diversi per un ordine di grandezza. Scelta:
+**spezzare per elemento**, cioè la sola in cui ogni stile ha dietro un elemento del kit.
+
+**L'ordine di esecuzione non era libero.** `heading/large` serviva **due** popolazioni — 62
+titoli di pagina su Section e 2 titoli di pannello su Navigation — quindi correggerne il peso
+*prima* di dare un carrier ai pannelli avrebbe portato i pannelli a 600, che è sbagliato per
+loro. Prima il carrier nuovo, poi lo spostamento, poi la correzione.
+
+1. **Creato `component/offcanvas/title`** — 28/42/700/0.19 costante, con tre token di
+   componente (`offcanvas/title/{font-size,line-height,letter-spacing}`). Letterali **di
+   proposito**, e la ragione sta nella descrizione: nel tier semantico **non esiste nessun
+   token costante a quei valori**, perché tutta la rampa dei titoli è per-modo. Verificato
+   risolvendo per modo, non assunto: gli unici costanti a 28 e 42 nel file sono un
+   `line-height` di body e niente.
+2. **Spostati i 2 titoli di pannello.** Delta `0.00` su larghezza e altezza, peso 700
+   conservato, zero residui di `heading/large` su Navigation.
+3. **Portato `typography/heading/weight/large` da bold a semibold.** Guardia: aborta se il
+   token non aliasa esattamente `bold`, se **un altro stile** lo lega, se **un alias** entra,
+   o se il pannello non è già stato spostato su un altro carrier.
+
+Verifica in call separata su Section: **62 su 62** ora rendono `Semi Bold`, e le misure sono
+quelle del kit — **30 nodi a 28/42** (xs·sm) e **32 a 36/44** (md·lg).
+
+Resta il ritiro di `heading/extralarge`: ha 4 consumatori reali (2 titoli di card a xs, 2
+«54%» dentro `file-upload`) e non si ripuntano al buio. Misura delle due ancore richiesta.
+
+> **Un nome sbagliato non si vede dai valori, si vede dai consumatori.** I due stili avevano
+> ciascuno un pezzo del torto: uno la rampa giusta col peso dell'altro, l'altro un peso che
+> non esiste. A dirlo non è stata la tabella dei token — che li mostrava semplicemente
+> diversi — ma la domanda *chi li indossa*: 62 titoli di pagina e 2 pannelli sotto lo stesso
+> stile sono due popolazioni con due elementi del kit, e nessuno stile può essere fedele a
+> entrambe.
+
+---
+
+## Settantaquattresimo atto (05/08, notte): il ritaglio tolto, e la quarta voce falsa
+
+### `link/default`: l'anello esce
+
+Il kit rende sui link un anello **`:focus-visible`** — `3px solid #E47701`, `outline-offset: 0`
+(`core.css:1417-1441`) — immediatamente fuori dalla scatola da 24. È esattamente la geometria
+già costruita in Figma: anello 148×30 su variante 142×24, cioè 3px per lato.
+
+Tolto `clipsContent` dalle due varianti, con una guardia che scrive la frase giusta:
+**«togliendo il ritaglio si rivela qualcosa di *visibile* oltre all'anello?»** — e che salta i
+nodi invisibili, perché un nodo invisibile non si rivela togliendo un ritaglio. Zero
+sbordamenti visibili, ritaglio via. `link/default` era l'unico set di Action a ritagliare: ora
+sono 68 anelli su 68 liberi.
+
+### E la voce sul raggio dei bottoni di testo era falsa
+
+«4 varianti su 16 hanno raggio 999 dove il kit dà 10». Misurate **5 131 letture** di `.btn`
+reso su 54 pagine: l'indice per valore dà **quattro valori soli — 30, 10, 4, 0**. Ma il 30 è
+*dichiarato*: su un bottone alto 52 il browser lo taglia a **26 = metà altezza**, cioè una
+pillola piena, misurata al pixel (l'arco tocca il fianco a y≈25,5). Ed è produzione:
+`btn btn-default btn-xs-expand` su tre pagine di form a **tutte** le larghezze, e
+`btn btn-default btn-responsive` su cinque pagine **da 992 in su** (soglia verificata a
+991/992).
+
+Quindi le 4 varianti a pillola sono **giuste**, e le 12 a raggio 10 pure: sono la taglia `xs`.
+La riga di backlog è la **quarta** voce falsa di questa ripresa.
+
+Tre cose trovate nella stessa misura, che nessuno cercava:
+
+- **Il 10px non è mai visibile.** `.btn-default` ha sfondo e bordo trasparenti e l'hover di
+  `.btn-xs.btn-default` li lascia trasparenti (`core.css:10277`): il raggio c'è e non lo vede
+  nessuno. Il 30 invece si vede, perché `.btn-default:hover` accende `1px #0047BB`.
+- **Il padding 2px di `.btn-link` non viene da dove dice la descrizione del componente.**
+  `.btn.btn-link` dichiara `padding: 0` (`core.css:10323`); i 2px arrivano da
+  `.btn-xs.btn-default:not(.btn-cta)` (`:9971`), che **vince per specificità** (0,3,0 contro
+  0,2,0). Il raggio 0 si salva solo perché è `!important`. L'altezza 24 è la scatola totale
+  (`border-box`), il contenuto è 20 — ed è per questo che il kit **taglia** il testo:
+  `scrollHeight` 26 contro `clientHeight` 24, e a 4× l'accento di «più» è mozzato.
+- **Il gap dell'icona non è simmetrico.** I 4px vengono da `margin-right: .25rem`
+  (`core.css:9998`) e valgono **solo se l'icona precede il testo**; se la segue, il gap
+  misurato è **0.00**. In Figma è un `itemSpacing` di 4, che vale da entrambe le parti: la
+  variante con icona in coda ha 4px che il kit non rende. Voce nuova.
+
+### La riga fantasma di `bacheca`, rimossa
+
+L'appendice di misura ha falsificato l'ipotesi «pezzo vero modellato male»: fra l'`h1` e la
+barra di ricerca il kit non rende **niente**, a nessuna delle cinque larghezze; il
+`#collapseExample` sta **dopo** la barra e dopo le pillole, è alto **0** a riposo, e lo apre la
+lente dentro la barra; gli sprite `019a-plus-m` renderizzati nella pagina sono **0**. Controllo
+positivo superato: la stessa funzione trova 37 elementi che cambiano con la larghezza altrove.
+
+Rimossa. Container 290 → 218, variante 330 → 258, set 2541,75 → 2469,75; il ghost resta con 2
+istanze, entrambe dentro altri ghost. Cancello di pagina su Section: 9 sezioni, tutte a `y=0`,
+tutti i gutter a 200, zero materiale sciolto.
+
+Ma il confronto ha trovato **di peggio, e va in una voce**: la variante xs non ha *una*
+anomalia, ne aveva tre. Mancano anche le **pillole** (`list-inline-basic`, che lg e sm hanno e
+md pure no) e il bottone **«Applica e cerca»**. E la riga fantasma occupava **esattamente lo
+slot** in cui sm e lg mettono le pillole: è l'ipotesi più economica su come ci sia finita.

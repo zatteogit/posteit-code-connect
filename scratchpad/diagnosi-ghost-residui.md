@@ -497,3 +497,164 @@ muore con `.backup`.
   strutturali (albero dei figli, misure dichiarate, fill risolti), non di resa.
 - **Il costo S/M è una stima di operazioni**, non di tempo: conta gli `swapComponent` e i
   ripristini di sizing prevedibili, non il lavoro di verifica che ciascuno richiede.
+
+---
+
+# Appendice — la riga xs di bacheca, misurata
+
+Aggiunta dopo la chiusura dei casi 6 e 7 (migrati, delta zero). Risponde al dubbio sul
+caso 5: la riga ghost in `abstract/myposte-bacheca` è **spuria** o è «un pezzo vero del kit
+modellato male»?
+
+**Metodo.** `python3 tools/ssi_inline.py /pages/posteit-area/private/myposte/bacheca.shtml
+__render_bacheca.html` → `python3 -m http.server 8077` dentro il kit → Playwright
+(`/opt/pw-browsers/chromium-1194/chrome-linux/chrome`, `playwright-core`) →
+`getBoundingClientRect` + `getComputedStyle` a **375 · 414 · 768 · 992 · 1200**.
+Ogni elemento è misurato **da solo** (nessun confronto fra fratelli). Nessun `catch`
+silenzioso: font non caricato, HTTP ≠ 200, selettore assente e alberi di lunghezza diversa
+**lanciano**. Controllo del font superato a tutte le larghezze
+(`body { font-family: Inter, sans-serif }`); zero `pageerror`.
+
+## 1. Che cosa rende il kit fra titolo/breadcrumb e barra di ricerca
+
+Flusso completo di `#content-abstract` + `#content-filter`, in ordine di documento, solo gli
+elementi con **visibilità effettiva** (elemento **e ogni antenato**):
+
+| ordine | elemento | 375 | 414 | 768 | 992 | 1200 |
+|---|---|---|---|---|---|---|
+| 1 | `ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b` (in `div.col-sm-7`) | 351×33 | 390×33 | 410×33 | 538×33 | 655×33 |
+| 2 | `h1` «Bacheca» (in `.abstract-wrap > .abstract > .abstract-heading`) | 351×42, 28/42 | 390×42 | 720×42 | 940×44, 36/44 | 1140×56, 48/56 |
+| 3 | `div.form-group.form-searchbar.pb-1.pb-sm-4` (in `div.col-sm-6`) | 351×64 | 390×64 | 348×84 | 458×84 | 558×84 |
+| 4 | `ul.list-inline-basic` dentro `div.scroll-content-x` (in `div.col-sm-6`) | 351×51,27 | 390×51,27 | 348×51,27 | 458×51,27 | 558×51,27 |
+| 5 | `div#collapseExample.collapse` | **display:none** | idem | idem | idem | idem |
+| 6 | `button.btn.btn-responsive.btn-primary` «Applica e cerca» | 174,05×36 | 174,05×36 | 174,05×36 | 196,91×52 | 196,91×52 |
+
+**Fra il punto 2 (`h1`) e il punto 3 (barra di ricerca) non c'è nulla, a nessuna delle cinque
+larghezze.** Misurato con un test esplicito sulla posizione nel documento
+(`compareDocumentPosition`, escludendo gli antenati della barra): la lista degli elementi
+interposti è **vuota a 375, 414, 768, 992 e 1200**. La prima colonna di `#content-filter` è
+la colonna della barra.
+
+Unica differenza di **impaginazione** fra xs e sm+: a xs le pillole si accodano sotto la
+barra (`pills.y − (searchbar.y + h) = **+8**`), da sm in poi stanno **accanto** nella seconda
+`col-sm-6` (delta −76, cioè sulla stessa riga). È un riflusso di griglia, non un elemento in
+più.
+
+## 2. Il `.collapse` `#collapseExample`
+
+| | 375 | 414 | 768 | 992 | 1200 |
+|---|---|---|---|---|---|
+| posizione nel flusso rispetto alla barra | **DOPO** | DOPO | DOPO | DOPO | DOPO |
+| genitore | `div.col-sm-12` (terza colonna della riga) | idem | idem | idem | idem |
+| a riposo | `display: none` | idem | idem | idem | idem |
+| **altezza da chiuso** | **0** | 0 | 0 | 0 | 0 |
+| aperto col click sul trigger | `display:block`, h **316**, y 298,27 | — | — | — | h **112**, y 349 |
+
+- **Non è in quel punto**: sta **dopo** la barra *e* dopo le pillole, in una terza colonna.
+- **Da chiuso non occupa niente**: `display:none`, box 0×0. Non è un accordion collassato
+  con un header visibile — non ha header affatto.
+- **Chi lo apre**: il bottone **dentro la barra di ricerca** —
+  `button.btn.btn-cta.btn-primary` 52×52, `data-toggle="collapse"
+  data-target="#collapseExample"` (`bacheca.shtml:80-88`), posizionato in assoluto a
+  `right:.25rem; top:.25rem` da `core.css:5140-5143`. `aria-expanded` passa da `false` a
+  `true` al click, a tutte le larghezze. **Il trigger è la lente, non una riga-header.**
+- Comportamento **identico a tutte e cinque le larghezze**: non è un meccanismo di xs.
+- *(Difetto del kit, marginale e da segnalare a parte: il bottone «Applica e cerca» sta in un
+  `div.col-sm-12` **fuori** da `#collapseExample` — `bacheca.shtml:165-177` — quindi rende
+  anche a pannello chiuso, a ogni larghezza.)*
+
+## 3. Esiste qualcosa che rende **solo** a xs, in quella posizione?
+
+**No — e il numero è zero, con controllo positivo.**
+
+- Diff di visibilità effettiva sui **82 elementi** di `#content-abstract` + `#content-filter`,
+  indicizzati per posizione e verificati allineati (stessa `sig` alle 5 larghezze):
+  **0 elementi cambiano visibilità con la larghezza.**
+- **Controllo positivo obbligatorio** (un «non esiste» ottenuto con uno strumento che non ha
+  attivato nulla non è una prova): la stessa identica funzione applicata a tutto `<main>` —
+  **239 elementi**, di cui **37 cambiano** visibilità con la larghezza. Lo strumento
+  discrimina. Discrimina anche più a fondo: ha classificato correttamente `display:none` su
+  `#collapseExample` e `box 0x0` sui `<title>` dentro gli `<svg>`.
+- Dei 37, quelli visibili a xs e non a sm+ sono **zero**: sono tutti `hidden-xs hidden-sm`
+  (visibili da md), `hidden-md hidden-lg` (visibili xs+sm) o `hide-xs` (la paginazione), e
+  **nessuno** sta in `#content-abstract` o `#content-filter` — stanno tutti nella lista
+  messaggi e nella paginazione, più in basso.
+
+## 4. Il controllo che decide: assomiglia a una riga-header alta 48?
+
+Il ghost disegna **336×48**, testo 16/20 a sinistra, sprite **`019a-plus-m`** 24 a destra.
+
+- **Sprite `019a-plus-m` renderizzati in tutta la pagina `bacheca.shtml`: `0`.** Cercati
+  scandendo ogni `<use>` e leggendo `xlink:href`/`href`. A 375 e a 1200. Zero.
+- Elementi alti fra **44 e 52** in `#content-abstract` + `#content-filter`, a 375:
+  `div.row` 375×50 (la riga del titolo), `button.btn-cta.btn-primary` **52×52** (la lente),
+  `div.scroll-content-x` / `ul.list-inline-basic` **51,27** (le pillole). A 1200 in più il
+  bottone «Applica e cerca» 196,91×52. **Nessuno è una riga a piena larghezza con testo a
+  sinistra e un `+` a destra**: sono un quadrato di 52, una striscia di pillole e due righe
+  di layout.
+
+**Verdetto: la riga è spuria.** Non è «spazzatura che è un pezzo vero modellato male»: non
+c'è nessun pezzo, in nessuno stato, statico o aperto, a nessuna delle cinque larghezze.
+
+## 5. Ma il confronto ha trovato un difetto più grande, e va in una voce
+
+Riletto il set `abstract/myposte-bacheca` **3988:100021** (sola lettura), figli del
+`container` per variante:
+
+| variante | figli del `container` (in ordine) |
+|---|---|
+| `breakpoint=lg, option=close` (3988:100022) | `Breadcrumb and Title` 1140×84 · **`list-inline-basic` 431×29** · `Search Container` 1140×384 · **`button/default/on-light` 197×52** |
+| `breakpoint=md, option=close` (3988:100027) | `Breadcrumb and Title` 940×129 · `Search Container` 940×384 · **`button/default/on-light` 197×52** |
+| `breakpoint=sm, option=close` (3988:100031) | `Breadcrumb and Title` 720×82 · **`list-inline-basic` 720×29** · `Search Container` 720×384 · **`button/default/on-light` 197×52** |
+| `breakpoint=xs, option=close` (3988:100035) | `Breadcrumb and Title` 336×74 · **`I:.legacy/accordion-header/search/parent` 336×48 → main ghost `accordion-search-sm-xs-a/xs/close` 2711:35846** (nodo **3993:99622**) · `Search Container` 336×120 |
+
+La variante xs non ha **una** anomalia, ne ha **tre**, e due sono per difetto:
+
+1. porta la riga ghost che il kit non rende (§4);
+2. **non ha `list-inline-basic`** — ma il kit rende le pillole **anche a xs**: `ul.list-inline-basic`
+   **351×51,27** a 375 e **390×51,27** a 414, dentro `div.scroll-content-x` (scorrimento
+   orizzontale: le `li` arrivano a x 450 in un contenitore largo 351), 8px sotto la barra
+   (`bacheca.shtml:93-115`, `.link-lever` core.css:5913-5951);
+3. **non ha il bottone «Applica e cerca»** — che il kit rende a xs a **174,05×36**
+   (`btn-responsive`, `bacheca.shtml:167`), contro i **196,91×52** di md/lg che le altre tre
+   varianti già portano a 197×52.
+
+E la riga ghost **occupa esattamente lo slot** in cui lg e sm mettono `list-inline-basic`.
+Non è una prova, ma è l'ipotesi più economica su come ci sia finita.
+
+## 6. Raccomandazione aggiornata per il caso 5
+
+- **Togliere** l'istanza **3993:99622** dalla variante `breakpoint=xs, option=close`
+  (3988:100035). Non migrare: migrarla su `.building-blocks/accordion/item` conserverebbe in
+  Figma un elemento che il kit non rende a nessuna larghezza. Costo **S**.
+- Il main ghost `accordion-search-sm-xs-a/xs/close` **2711:35846** resta poi con 2 sole
+  istanze, entrambe dentro i ghost `template-cerca-risultati` (2960:33163) e
+  `template-Cerca - Risultati Empty -1.10` (2966:37052): muore con loro, senza altro lavoro.
+- **Voce nuova, indipendente dal ghost**: `abstract/myposte-bacheca` `breakpoint=xs` è
+  **incompleta**. Misure pronte per modellarla, da non ri-derivare:
+  - pillole: `.scroll-content-x > ul.list-inline-basic`, **351×51,27** a 375 e **390×51,27**
+    a 414 (altezza costante 51,27 a tutte e cinque le larghezze), `li` alte 31,27, gap 8 dalla
+    barra, overflow orizzontale;
+  - «Applica e cerca»: **174,05×36** a xs e sm, **196,91×52** a md e lg — cioè
+    `button/default/on-light` `Size=xs`-equivalente a xs/sm e `Size=default` a md/lg;
+  - impaginazione: a xs le pillole **sotto** la barra (+8); da sm **accanto**, seconda
+    `col-sm-6`.
+
+## 7. Igiene
+
+File temporanei creati e **cancellati** a fine misura: `kit_posteit_current/__render_bacheca.html`
+(prefisso `__`, già in gitignore) e il server `http.server` su :8077, terminato. Gli script
+della sonda vivono nella scratchpad di sessione, fuori dall'albero del repo.
+
+## Limiti di questa appendice
+
+- Misurata **una sola pagina** (`bacheca.shtml`), che è però l'unica ancora dichiarata per
+  quella composizione.
+- Cinque larghezze, due dentro la banda xs (375 e 414) — la regola «due larghezze nello
+  stesso breakpoint» è rispettata solo per xs; per sm/md/lg c'è una misura sola, quindi non
+  distinguo una regola di modo da un riflusso in quelle bande.
+- Lo stato **aperto** del collapse è stato misurato a 375 e 1200, non a 414/768/992.
+- Non ho misurato la pagina `bacheca-messaggio.shtml`, né le pagine `cerca*` oltre alla
+  ricerca statica di `accordion` già fatta nel corpo della diagnosi.
+- La lettura del set Figma è di sola lettura e riporta le **dimensioni dichiarate**, non
+  `absoluteRenderBounds`.
