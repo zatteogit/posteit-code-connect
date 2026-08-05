@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=7618-101998
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11961-71
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-modal.html
-// component=.atoms/modal-header
+// component=.atom/modal-header
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -19,15 +19,10 @@ const instance = figma.selectedInstance
 // ATTENZIONE — il bottone di chiusura PRECEDE il titolo nel DOM. È l'ordine del
 // kit, invertito rispetto a Bootstrap 4/5 — vedi DIVERGENZE punto 2.
 //
-// ATTENZIONE — varianti breakpoint.
-// `.modal-header` non ha classi per breakpoint: la larghezza la decide
-// `.modal-dialog` (o `.modal-lg`), che sta più in alto. Entrambi i valori
-// mappano quindi a stringa vuota — mappati TUTTI, così nessuno resta
-// `undefined` — e la property resta esposta in metadata.props.
-const breakpoint = instance.getEnum('breakpoint', {
-  md: '',
-  xs: '',
-})
+// L'asse `breakpoint` è stato RIMOSSO il 05/08: misurato dal DOM a otto
+// larghezze, `.modal-header` è alto **70,14 a tutte** e non cambia di un pixel.
+// Le sue due varianti erano identiche fra loro, e la larghezza la decide
+// `.modal-dialog` (o `.modal-lg`), che sta più in alto.
 
 // L'icona di chiusura è un'istanza dello sprite già mappata: la risolvo per id
 // Code Connect invece di riscrivere l'<svg>. `findConnectedInstance` torna un
@@ -40,6 +35,14 @@ if (closeIcon && closeIcon.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 0) ~~L'asse `breakpoint`~~ RIMOSSO il 05/08: le due varianti erano identiche, e
+//    l'header non cambia di un pixel a nessuna delle otto larghezze misurate.
+//    Corretti nello stesso passaggio: la riga `border-bottom: 1px #E5E5E5` di
+//    Bootstrap, che il kit NON toglie e che fa parte dei 70,14 di altezza; il
+//    `line-height` del titolo, che è **37,1429** (i 26px del kit moltiplicati per
+//    l'1.42857143 di Bootstrap) e non 37; e la struttura, che non è un
+//    auto-layout a due colonne ma un titolo a piena larghezza sotto un
+//    `float: right`.
 // 1) MANCA IL TITOLO. Non c'è nessuna property TEXT per il `.modal-title`, che è
 //    l'unico contenuto dell'intestazione. Emetto un segnaposto. Serve una
 //    property `title`.
@@ -67,6 +70,6 @@ export default {
   id: 'atoms-modal-header',
   metadata: {
     nestable: true,
-    props: { breakpoint },
+    props: {},
   },
 }

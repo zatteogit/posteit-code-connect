@@ -28,7 +28,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   cancella**: il suo `success` è la riga `.box-rack.box-cyan` di `ul.list-file`, cioè la
 >   classe di **`list/file/item`**, a cui manca lo stato con l'azione «elimina». Misurare la
 >   riga, aggiungere l'asse, ripuntare, ritirare.
-> - **Restano nel perimetro**: `Modal`, `.pattern/card/wizard`, `.atom/slider-item`,
+> - **Modale chiusa** (05/08, atto 33, `scratchpad/kit-misure-modal.md`): undici correzioni.
+>   Il kit ha **tre forme** distinte dall'header, e `.modal-lg` **non è una forma** ma una
+>   larghezza con due soglie (600 fino a 991, 900 da 992). Le soglie sono **due, entrambe di
+>   Bootstrap**: 25 regole su 34 sono del vendor. L'asse `breakpoint` di `.atom/modal-header`
+>   è stato **ritirato**: le sue due varianti erano identiche fra loro.
+>   Aperture dichiarate: l'asse `size`, le forme `.modal-basic` (l'unica resa in produzione) e
+>   senza header.
+> - **Restano nel perimetro**: `.pattern/card/wizard`, `.atom/slider-item`,
 >   `.atom/table/caption`.
 >
 > ### Le tre lezioni del lotto toggle
@@ -60,6 +67,15 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > 3. **Un dato di censimento può essere sbagliato in tutte le colonne insieme.** Il terzo main
 >    upload era «5 varianti, 532, 1 istanza»: sono 4, 392 e **sei**. I ghost non sono
 >    rilevabili per page — quando una riga li riguarda va riletta dal main.
+>
+> ### La lezione del lotto modale
+>
+> **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché *sembra*
+> copertura: `.atom/modal-header` aveva due varianti `breakpoint` identiche fra loro. E
+> **la fedeltà non è la resa migliore, è la resa del kit**: l'header ha raggio 8 dentro un
+> riquadro con raggio 6 non ritagliato, quindi agli angoli alti c'è una falce bianca di 1,75px
+> che Figma nascondeva con `clipsContent`. Riprodurla è ciò che la rende visibile a chi può
+> correggerla.
 >
 > ### Trappole API nuove
 >

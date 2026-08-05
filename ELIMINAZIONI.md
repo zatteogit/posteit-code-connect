@@ -2529,3 +2529,94 @@ qui su un dato solo.
 
 Sezione `Uploads` rifilata (margine inferiore **686** → 80); page `Input` a norma su tutti i
 punti, riletta in call separata. `figma connect parse` esce 0 su **262** template.
+
+---
+
+## Trentatreesimo atto (05/08): la modale, e un asse che non esisteva
+
+Quarto lotto del ciclo di fedeltà demo. Misure in `scratchpad/kit-misure-modal.md` — quattro
+esemplari, otto larghezze, apertura vera con Bootstrap JS e transizione esaurita.
+
+### Quattro esemplari, tre forme, e `.modal-lg` non è una forma
+
+| esemplare | header | dove |
+|---|---|---|
+| `#myModal` base | **giallo `#EEDC00`** | demo |
+| `#myModalLarge` | giallo, **identico al pixel** | demo |
+| `#modal-up-01` `.modal-basic` | **trasparente**, niente footer | **produzione** |
+| `#loginModal` | **assente** | **produzione** |
+
+Base e large hanno **zero differenze** su tutte le proprietà calcolate salvo la `width`.
+Le forme vere sono tre, e le distingue **l'header**.
+
+### Le due soglie sono di Bootstrap, e sono due
+
+Censimento dal browser: **25 regole da Bootstrap, 9 dal kit, 0 da tutto il resto**. Il kit non
+ha **nessuna** regola responsive sulla modale. Cambiano solo due cose, a **768** e **992**:
+
+- la larghezza del dialog — **fluido a xs** (355@375 e 394@414, cioè `viewport − 20`), 600 da
+  768; `.modal-lg` resta **600 fino a 991** e diventa 900 solo da 992;
+- l'ombra del riquadro: `0 3px 9px` a xs, **`0 5px 15px` da 768**.
+
+**A 1200 non succede niente**, e header (**70,14**) e footer non si muovono di un pixel a
+nessuna delle otto larghezze.
+
+> **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché *sembra*
+> copertura. `.atom/modal-header` aveva due varianti `breakpoint` **identiche fra loro**: il
+> ritiro dell'asse non toglie niente alla libreria e toglie una domanda a chi la usa.
+
+### Le correzioni
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | `.atom/modal-header` con asse `breakpoint` a 2 valori identici | **nessun asse**: 70,14 a tutte le larghezze |
+| 2 | manca la riga sotto l'header | **1px `#E5E5E5`** di Bootstrap, che il kit **non toglie** — ed è dentro i 70,14 |
+| 3 | titolo `26/37` | **26 / 37,1429**: i 26px sono del kit, il line-height è **derivato** dal moltiplicatore 1.42857143 di Bootstrap |
+| 4 | header come auto-layout a due colonne | **titolo a piena larghezza** sotto un `float:right` — con un titolo lungo l'header cresce a 181,56 e il testo passa **sotto** l'icona |
+| 5 | dialog raggio 8 e `clipsContent` | riquadro **6** (Bootstrap) e header **8** (kit), **senza ritaglio** |
+| 6 | nessun bordo sul riquadro | **1px `rgba(0,0,0,0.2)`** — un nero in *alpha*, non un grigio pieno |
+| 7 | ombra unica `r8 y2 #1A1C1E` | **`0 3px 9px` a xs, `0 5px 15px` da 768**, nero al 50% |
+| 8 | cornice **bianca** al posto del backdrop | **`#000000` all'opacità 0.5** |
+| 9 | dialog 900 a tutte le larghezze | **fluido a xs**, **600** da 768 |
+| 10 | footer padding 24, gap 8 | padding **16/24** più gli 8 di `margin-bottom` del primo bottone, gap **5** |
+| 11 | body senza i margini dei figli | 24 sopra l'`h3`, 8 sotto ciascun blocco → **174** invece di 134 |
+
+> **Il difetto 5 è l'unico che rende il disegno più bello del kit, ed è comunque un difetto.**
+> Header con raggio 8 dentro un riquadro con raggio 6 non ritagliato: agli angoli alti si vede
+> una **falce bianca larga fino a 1,75px**, misurata riga per riga a 4x e assente sulle altre
+> due forme (controllo negativo). Figma la nascondeva con `clipsContent`. La fedeltà non è
+> «la resa migliore»: è la resa **del kit**, difetti compresi — e una volta riprodotta, il
+> difetto è visibile a chi può correggerlo.
+
+### Quel che il lotto non chiude, con le misure già pronte
+
+- **manca l'asse `size = default | lg`**: `.modal-lg` non è una forma ma una larghezza con due
+  soglie, e la banda **768-991**, in cui una `-lg` è larga **quanto una normale**, è la
+  divergenza più probabile e la meno visibile;
+- **mancano le altre due forme**: `.modal-basic` (header trasparente, niente `border-bottom`,
+  `padding-bottom` 8, altezza **56,27** — ed è **l'unica** resa da una pagina di produzione) e
+  la modale **senza header**;
+- **il footer misura 90 invece di 92** perché i bottoni della famiglia sono alti **50** e nel
+  kit sono **52**; e nel kit i due bottoni sono **disallineati di 4px** (Bootstrap azzera il
+  `margin-bottom` solo sul secondo). Sta sulla famiglia bottoni — Ciclo Action — insieme al
+  «Annulla» dell'atto 32: **due lotti diversi che indicano lo stesso difetto** sono un
+  argomento più forte di due misure dentro lo stesso.
+
+### Difetti **del kit** trovati misurando
+
+1. **Il blocco dello scorrimento non funziona, per due cause indipendenti**: `overlayOff()`
+   scrive `overflow: inherit` inline (`utilita.js:474-475`) **e** `html` ha
+   `overflow: overlay` (`core.css:644`). Tolta la prima e rimisurato nella stessa passata, la
+   pagina scorre ancora.
+2. **Il trigger del `loginModal` naviga invece di aprire**: è un `<button type="submit">`, e
+   Bootstrap fa `preventDefault` solo sugli `<a>`.
+3. **`#modal-up-01` non è apribile dalla sua pagina**: 1 `.modal` nel DOM e **0** trigger — i
+   trigger stanno in un include che nessuna pagina include.
+4. I due bottoni del footer disallineati di 4px (sopra).
+
+### Cancello
+
+Board `Overlays` riletta in call separata: due sezioni, margini **80/80/80/80** (`Popovers` ne
+aveva 201, `Modals` **−110,1**, cioè un componente fuori dai bordi), zero sovrapposizioni.
+`figma connect parse` esce 0 su **262** template, col template dell'header ripuntato sul nodo
+nuovo.

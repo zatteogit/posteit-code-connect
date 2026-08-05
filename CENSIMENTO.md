@@ -522,8 +522,9 @@ Figma, non ignorata perché il componente non compare su una pagina di produzion
 toggle** (`toggle/group`, `toggle/boxed-group`, `toggle/single/switch`, `toggle/element/switch`
 e le due sorelle checkbox-radio) chiusa lo stesso giorno — misure in
 `scratchpad/kit-misure-toggle.md`, atto 31 di `ELIMINAZIONI.md`. **Upload chiuso** lo stesso
-giorno (atto 32, `scratchpad/kit-misure-upload.md`). Restano `Modal`, `.pattern/card/wizard`,
-`.atom/slider-item`, `.atom/table/caption`.
+giorno (atto 32, `scratchpad/kit-misure-upload.md`) e **modale chiusa** (atto 33,
+`scratchpad/kit-misure-modal.md`). Restano `.pattern/card/wizard`, `.atom/slider-item`,
+`.atom/table/caption`.
 
 **Un dato del censimento era sbagliato in tutte e tre le colonne**: il terzo main upload era
 registrato come «file-upload (ghost ri-ancorato), 5 varianti, 532, 1 istanza». E' invece un
