@@ -174,8 +174,25 @@ const righe = []
 const problemiTavola = []
 for (const f of dump) {
   const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
-  for (const fam of d.famiglie) {
-    const a = fam.ancora
+  // Il dump arriva in RECORD POSIZIONALI con intestazione `campi`: vedi il
+  // commento in `dump_figma.js` — con gli oggetti, Containment sfondava il tetto
+  // di 20 kb della risposta di `use_figma` e andava ricucito a mano.
+  if (!d.campi) { console.error(`${f}: dump nel formato vecchio (senza \`campi\`) — rifallo con la versione corrente di dump_figma.js`); process.exit(2) }
+  const idx = Object.fromEntries(d.campi.map((c, i) => [c, i]))
+  for (const rec of d.famiglie) {
+    const fam = {
+      nome: rec[idx.nome], id: rec[idx.id],
+      tipo: rec[idx.tipo] === 'S' ? 'COMPONENT_SET' : 'COMPONENT',
+      ghost: Boolean(rec[idx.ghost]),
+      varianti: rec[idx.nVarianti],
+      legamiPrimitivi: rec[idx.legamiPrimitivi]
+    }
+    const a = {
+      sel: rec[idx.sel], pagina: rec[idx.pagina],
+      classi: (rec[idx.classi] || '').split(' ').filter(Boolean),
+      riferimenti: (rec[idx.riferimenti] || '').split(' ').filter(Boolean),
+      lunghezza: rec[idx.lunghezzaDescrizione]
+    }
     a.misurabile = Boolean(a.sel && a.pagina)
     const forza = forzaAncora(a.classi)
     const template = templatePerNodo.get(fam.id) || []
@@ -203,9 +220,16 @@ for (const f of dump) {
     if (s.vuota) { problemiTavola.push(`${d.page} › ${s.sezione}: sezione vuota`); continue }
     if (s.y !== 0) problemiTavola.push(`${d.page} › ${s.sezione}: fuori fila (y=${s.y})`)
     if (s.sovrapposti) problemiTavola.push(`${d.page} › ${s.sezione}: ${s.sovrapposti} coppie sovrapposte`)
+    // Tolleranza di 1px sul margine, e non è indulgenza: il contenuto ha
+    // larghezze frazionarie VERE — `link/lever` rende 29.25 perché il kit gli dà
+    // `line-height: 1.813rem` = 29.008 — quindi una sezione rifilata a numeri
+    // interi ha margini come 80.5. Pretendere l'uguaglianza esatta produrrebbe
+    // un rosso permanente e insopprimibile, che è il modo più rapido per
+    // insegnare a ignorare un cancello. Il margine NEGATIVO resta un difetto a
+    // qualunque frazione: lì non è arrotondamento, è contenuto fuori dai bordi.
     const neg = s.margini.filter(v => v < 0)
     if (neg.length) problemiTavola.push(`${d.page} › ${s.sezione}: margine negativo ${s.margini.join('/')} — qualcosa esce dalla sezione`)
-    else if (s.margini.some(v => v !== 80)) problemiTavola.push(`${d.page} › ${s.sezione}: margini ${s.margini.join('/')} invece di 80`)
+    else if (s.margini.some(v => Math.abs(v - 80) > 1)) problemiTavola.push(`${d.page} › ${s.sezione}: margini ${s.margini.join('/')} invece di 80`)
   }
   for (const g of d.tavola.gutter) if (g.valore !== 200) problemiTavola.push(`${d.page}: gutter ${g.valore} fra ${g.tra}`)
   for (const s of d.tavola.sciolto) problemiTavola.push(`${d.page}: materiale sciolto al primo livello — ${s}`)

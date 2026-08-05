@@ -105,23 +105,27 @@ for (const nodo of page.children.concat(page.findAllWithCriteria({ types: ['COMP
   // ce ne sono 8. Il test è la congiunzione.
   const ghost = nodo.parent === null && nodo.remote === false && nodo.removed === false;
 
-  famiglie.push({
-    nome: nodo.name,
-    id: nodo.id,
-    tipo: nodo.type,
-    ghost,
-    ancora: ancoraDi(nodo.description || ''),
-    // `componentPropertyDefinitions` si legge dal SET: su una variante lancia.
-    property: Object.keys(nodo.componentPropertyDefinitions || {}),
-    // Non l'elenco delle firme ma la loro IMPRONTA: serve a vedere che qualcosa
-    // si è mosso fra due esecuzioni, e l'elenco costerebbe la lettura di mezza
-    // page (le firme di Containment da sole sono decine di migliaia di caratteri).
-    // Quando l'impronta cambia senza che nessuno abbia scritto, è una domanda.
-    varianti: varianti.length,
-    impronta: (function (s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16); })(varianti.map(v => v.name + '→' + firma(v)).join('¶')),
-    nodiNelSottoalbero: nodi,
-    legamiPrimitivi: primitivi
-  });
+  const a = ancoraDi(nodo.description || '');
+  // RECORD POSIZIONALI, non oggetti. Non è micro-ottimizzazione: la risposta di
+  // `use_figma` ha un tetto di 20 kb per chiamata, e con gli oggetti Containment
+  // lo sfondava — il 58% del payload erano i NOMI DELLE CHIAVI, ripetuti 54
+  // volte. Chi lo ha eseguito ha dovuto spezzare la page in due chiamate e
+  // ricucirle a mano: un dump ricucito a mano non è più il risultato verbatim di
+  // una chiamata, e la riproducibilità è l'unica ragione per cui questo file
+  // esiste. L'intestazione `campi` rende il formato auto-descrittivo.
+  //
+  // `componentPropertyDefinitions` si legge dal SET: su una variante lancia.
+  // `impronta` è l'hash delle firme delle varianti, non il loro elenco: serve a
+  // vedere che qualcosa si è mosso fra due esecuzioni. Se cambia senza che
+  // nessuno abbia scritto, è una domanda.
+  famiglie.push([
+    nodo.name, nodo.id, nodo.type === 'COMPONENT_SET' ? 'S' : 'C', ghost ? 1 : 0,
+    a.sel, a.pagina, a.classi.join(' '), a.riferimenti.join(' '), a.lunghezza,
+    Object.keys(nodo.componentPropertyDefinitions || {}).length,
+    varianti.length,
+    (function (s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(16); })(varianti.map(v => v.name + '→' + firma(v)).join('¶')),
+    nodi, primitivi
+  ]);
 }
 
 // Igiene della tavola, ai due livelli. Il secondo è quello che si dimentica:
@@ -154,4 +158,9 @@ const tavola = sezioni.map(s => {
   };
 });
 
-return { page: page.name, pageId: page.id, famiglie, tavola: { sezioni: tavola, sciolto, gutter } };
+return {
+  page: page.name, pageId: page.id,
+  campi: ['nome', 'id', 'tipo', 'ghost', 'sel', 'pagina', 'classi', 'riferimenti', 'lunghezzaDescrizione', 'nProperty', 'nVarianti', 'impronta', 'nodi', 'legamiPrimitivi'],
+  famiglie,
+  tavola: { sezioni: tavola, sciolto, gutter }
+};
