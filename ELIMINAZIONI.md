@@ -3049,3 +3049,75 @@ quindi in Figma il padding inferiore è 17 con lo stroke `INSIDE`.
 `figma connect parse` esce 0 su **261** template, col template della caption ripuntato sul set
 nuovo e le sue quattro divergenze riscritte. Page `Data display` a norma, riverificata in call
 separata.
+
+---
+
+## Quarantunesimo atto (05/08): la card wizard non era demo, e l'ancora indicava la copia debole
+
+Ultima famiglia del perimetro. Misure in `scratchpad/kit-misure-residui.md` §1.
+
+### L'ancora storica era la copia che nessuno rende
+
+`cards-wizard-01.html` è incluso da **una sola pagina**: la demo. La copia vera sta **inline**
+in `includes-da/navigation/right-side-offcanvas.html:112,155,198` — le tre card del pannello
+Assistenza — inclusa da **~50 pagine di produzione**. E non è la stessa: la produzione porta
+**`.panel-cards-basic`**, che azzera fondo, bordo, ombra e padding.
+
+> **Una famiglia può avere due copie del suo markup, e l'ancora registrata essere quella
+> sbagliata.** Non «assente», non «debole»: *sbagliata di forma*, perché la copia citata rende
+> una variante che la produzione non usa. Il censimento l'aveva classificata «solo-demo» ed era
+> vero della riga citata e falso della famiglia. **La domanda che lo scopre non è "esiste il
+> markup" ma "quante copie ne esistono, e chi le include".**
+
+E `.panel-cards-wizard` ha **zero regole CSS** in tutti i fogli — controllo positivo nella
+stessa passata: `.panel-cards` ne ha **196**, `.panel-cards-picture` 44, `.panel-cards-basic`
+13. Non è un tipo di card: è un'etichetta su una `.panel-cards`.
+
+### Quattro correzioni di valore, e una di struttura
+
+| | Figma | il kit |
+|---|---|---|
+| fondo del guscio | **trasparente** | **#FFFFFF** |
+| padding | **0** | **24**, e **16** sotto 768 — e sta sul `.panel-wrap`, non sul guscio |
+| ombra | `r8 s8` senza offset | **`2px 2px 8px 8px rgba(0,0,0,.05)`**, assente a xs |
+| il pulsante | `button-group/default`, **120** di altezza | un `a.btn.btn-xs.btn-default.btn-link` alto **24** → `link/default` |
+
+Il bordo era già giusto e cambia col modo (`#E2E2E6` → `#F3F3F3` a 768): **si vede al pixel,
+ed è di un gradino solo**.
+
+### La matrice: due assi, e due varianti in meno
+
+`variant = default | basic` × `breakpoint = sm | xs`. **`md` e `lg` sono state rimosse**:
+dentro il box non cambia nulla fra sm, md e lg, perché la soglia 992 tocca **solo** il
+`margin-bottom` della card — che è un **margin**, e sta fuori dal componente. Tenerle sarebbe
+stata copertura inventata, cioè lo stesso difetto tolto all'header della modale.
+
+> **Il piano diceva «il padding della famiglia card non è responsive, è per variante»: è vero
+> a metà, e la metà mancante ribalta il modello.** Il padding **è responsive** (16/24 alla
+> soglia 767) **ed è anche per variante** (`basic` lo porta a 0 a ogni larghezza). La coppia
+> «16/24» del rilievo precedente era la coppia giusta **letta come se fosse un asse di
+> variante**: è un asse di **modo**, e la variante è un **terzo** valore. Una misura giusta
+> attribuita all'asse sbagliato produce un modello che sembra confermato dai numeri.
+
+`gap` non esiste in tutta la catena, confermato e misurato: gli 8 verticali sono **margin** dei
+figli, e i 4 fra icona ed etichetta del link sono lo **spazio inline** del markup.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template, con la `source` del template ripuntata sulla
+copia di produzione e l'asse `variant` che emette `panel-cards-basic`. Page `Containment` a
+norma, riverificata in call separata.
+
+---
+
+## Il perimetro demo è chiuso
+
+Nove lotti (atti 31-41): toggle, upload, modale, chiusura delle aperture, slot, incrocio
+disabilitato+errore, bottoni, riga del file caricato, ghost dei bottoni, slider, caption, card
+wizard. Delle 24 famiglie «solo-demo» del censimento, **due si sono rivelate di produzione**
+(la card wizard e `.modal-basic`), **una era un'ancora sbagliata** (lo slider), **una è
+confluita** in un'altra famiglia (`file-upload_small`) e **una non esisteva** (l'`<option>` del
+datalist).
+
+> Il numero «24 famiglie solo-demo» era la misura di ciò che il censimento **sapeva**, non di
+> ciò che il kit **rende**. Ogni lotto che l'ha toccato l'ha corretto.

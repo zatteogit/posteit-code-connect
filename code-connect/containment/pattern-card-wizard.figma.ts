@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=6283-102526
-// source=kit_posteit_current/includes-da/object/cards-wizard-01.html
+// source=kit_posteit_current/includes-da/navigation/right-side-offcanvas.html
 // component=.pattern/card/wizard
 import figma from 'figma'
 
@@ -13,15 +13,23 @@ const paragraph = instance.getString('p')
 // `.panel-footer` — vedi DIVERGENZE punto 2.
 const hasCtas = instance.getBoolean('has-CTAs')
 
-// ATTENZIONE — varianti breakpoint.
-// `.panel-cards-wizard` non ha classi per breakpoint: il responsive è tutto
-// nelle colonne Bootstrap già presenti nel markup (`col-xs-7 col-sm-8` per il
-// testo, `col-xs-5 col-sm-4` per l'illustrazione). Il markup è lo stesso nei
-// quattro breakpoint, quindi tutti i valori mappano a stringa vuota — mappati
-// TUTTI, così nessuno resta `undefined`.
+// La forma di PRODUZIONE è questa: `.panel-cards-basic` azzera fondo, bordo,
+// ombra e — soprattutto — il padding del `.panel-wrap`, a ogni larghezza
+// (core.css:9038-9050). L'asse è nato il 05/08, misurando: la copia che ~50
+// pagine rendono davvero la porta, quella della demo no.
+const variant = instance.getEnum('variant', {
+  default: '',
+  basic: 'panel-cards-basic',
+})
+
+// ATTENZIONE — varianti breakpoint, e sono DUE.
+// `.panel-cards-wizard` non ha classi per breakpoint: il responsive è tutto nelle
+// colonne Bootstrap del markup (`col-xs-7 col-sm-8` / `col-xs-5 col-sm-4`) e in
+// cinque proprietà che cambiano tutte alla stessa soglia, **767/768**. Dentro il
+// box non cambia nulla fra sm, md e lg: la soglia 992 tocca solo il
+// `margin-bottom` della card, che è un MARGIN e sta fuori dal componente — per
+// questo `md` e `lg` sono state rimosse il 05/08 invece di essere duplicate.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
   sm: '',
   xs: '',
 })
@@ -41,6 +49,18 @@ if (hasCtas && buttonGroup && buttonGroup.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 0) ⚠ L'ANCORA STORICA ERA LA COPIA DEBOLE. `cards-wizard-01.html` è incluso da
+//    **una sola pagina**, la demo `ui-elements-cards`. La copia vera è **inline**
+//    in `includes-da/navigation/right-side-offcanvas.html:112,155,198` — le tre
+//    card del pannello Assistenza — inclusa da **~50 pagine di produzione**. La
+//    `source` di questo template punta ora lì.
+//    E `.panel-cards-wizard` ha **zero regole CSS** in tutti i fogli (controllo
+//    positivo: `.panel-cards` ne ha 196): non è un tipo di card, è un'etichetta.
+//    Corretti nello stesso passaggio, tutti misurati: fondo **#FFFFFF** sul
+//    guscio, padding **24 (16 sotto 768)** sul `.panel-wrap` — non sul guscio —
+//    ombra `2px 2px 8px 8px rgba(0,0,0,.05)` assente a xs, bordo che passa da
+//    `#E2E2E6` a `#F3F3F3` alla stessa soglia, e il **link** al posto di un gruppo
+//    bottoni: nel kit è un `a.btn.btn-xs.btn-default.btn-link` alto **24**.
 // 1) L'illustrazione non ha property per `src`/`srcset`/`alt`: l'INSTANCE_SWAP
 //    sceglie l'asset in Figma ma il nome del componente non è un percorso.
 //    Emetto l'asset del kit (`ico-cloud-consulente`). L'`alt` nel kit ripete il
@@ -60,7 +80,7 @@ if (hasCtas && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    lo `<span class="icon">`): non lo riproduco. Da correggere nel kit.
 export default {
   example: figma.code`
-    <div class="panel panel-cards panel-cards-wizard">
+    <div class="${['panel', 'panel-cards', variant, 'panel-cards-wizard'].filter(Boolean).join(' ')}">
       <div class="panel-wrap">
         <div class="panel-heading">
           <h3 class="cards-text-heading">${heading}</h3>
@@ -89,6 +109,7 @@ export default {
   metadata: {
     nestable: true,
     props: {
+      variant,
       breakpoint,
       hasCtas,
       imageType: heroImageName,

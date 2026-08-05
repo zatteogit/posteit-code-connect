@@ -47,9 +47,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - **Tutte le aperture dichiarate sono chiuse** (atti 34-37): modale completa con slot,
 >   incrocio disabilitato+errore, altezze dei bottoni, e `file-upload_small` confluito in
 >   `list/file/item` con l'asse `action = download | downloaded | delete`.
-> - **Restano nel perimetro demo**: `.pattern/card/wizard`, `.atom/slider-item`,
->   `.atom/table/caption`. E un lotto nuovo, misurato: **61 istanze vive del ghost
->   `single-button/on-light`**, con la mappatura già in `PIANO.md`.
+> - **Il perimetro demo è CHIUSO** (atti 31-41). E il numero di partenza era sbagliato: delle
+>   24 famiglie «solo-demo», **due erano di produzione** (la card wizard, la cui ancora
+>   indicava la copia debole inclusa da una sola pagina invece di quella inline in
+>   `right-side-offcanvas.html` che ~50 pagine rendono; e `.modal-basic`), **una aveva
+>   l'ancora sbagliata** (lo slider: il censimento diceva `<option>` del `<datalist>`, che non
+>   renderizza; il componente modella il pomello), **una è confluita** in un'altra famiglia
+>   (`file-upload_small` → `list/file/item`) e **una non esisteva**.
+>   *Il numero «24» era la misura di ciò che il censimento sapeva, non di ciò che il kit rende.*
 >
 > ### Le tre lezioni del lotto toggle
 >
