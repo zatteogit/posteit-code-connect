@@ -6,110 +6,90 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > ## ⚠ Stato al 05/08 — **leggi questo per primo**
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
-> repo** e `figma-use`.
+> repo** e `figma-use`. Le misure di questa giornata sono nel repo e **non vanno ri-derivate**:
+> `scratchpad/kit-misure-{toggle,upload,modal,list-file,bottoni,residui}.md`.
 >
-> ### Il ciclo aperto: fedeltà delle famiglie solo-demo
+> ### Dove siamo
 >
-> Direttiva utente del 04/08: **tutto ciò che il kit rende, demo comprese, deve esistere in
-> Figma nella forma corretta**. Le 24 famiglie ancorate solo a `pills-light-genericform-*` /
-> `ui-elements-*` non sono più una domanda aperta con tre opzioni: sono il **perimetro di un
-> ciclo di fedeltà**, e le demo sono fonte di verità per il loro contratto.
+> **Il ciclo di fedeltà demo è chiuso** — nove lotti, atti 31-41 di `ELIMINAZIONI.md`. La
+> direttiva che lo governa resta in vigore e vale per qualunque lotto futuro: *tutto ciò che il
+> kit rende, demo comprese, deve esistere in Figma nella forma corretta*, e **la fedeltà vince
+> su praticità, costo di migrazione e raggio d'azione**.
 >
-> - **Box-Rack** separato nelle sue due ancore (05/08) — era il primo caso.
-> - **Famiglia toggle chiusa** (05/08, atto 31): sei set misurati dal DOM su **otto
->   larghezze**, sette correzioni di valore, un solo vocabolario sugli assi, `toggle/group`
->   ricostruito con `SLOT Items`. Misure in `scratchpad/kit-misure-toggle.md`.
-> - **Upload chiuso** (05/08, atto 32, `scratchpad/kit-misure-upload.md`): sei correzioni su
->   `file-upload`, `dropping` → `hover` (i due blocchi del kit sono identici al pixel),
->   `success`/`error` rimosse con prova per valore, gemello ghost consolidato a resa
->   invariata. **Il kit ha due sole classi di upload, e una delle due — `.input-upload` — non
->   è un upload: è il campo di testo.**
-> - **Aperta di conseguenza**: `file-upload_small` non ha un'ancora fedele, ma **non si
->   cancella**: il suo `success` è la riga `.box-rack.box-cyan` di `ul.list-file`, cioè la
->   classe di **`list/file/item`**, a cui manca lo stato con l'azione «elimina». Misurare la
->   riga, aggiungere l'asse, ripuntare, ritirare.
-> - **Modale chiusa** (05/08, atto 33, `scratchpad/kit-misure-modal.md`): undici correzioni.
->   Il kit ha **tre forme** distinte dall'header, e `.modal-lg` **non è una forma** ma una
->   larghezza con due soglie (600 fino a 991, 900 da 992). Le soglie sono **due, entrambe di
->   Bootstrap**: 25 regole su 34 sono del vendor. L'asse `breakpoint` di `.atom/modal-header`
->   è stato **ritirato**: le sue due varianti erano identiche fra loro.
->   **Aperture chiuse subito dopo** (atto 34): asse `form = default | lg | basic` con matrice
->   **sparsa** — `form=lg` solo a md e lg, perché sotto 992 una `.modal-lg` è larga quanto una
->   normale — più `show-header` e `kind` sull'header. La sparsità **è** il modo in cui la
->   matrice dice la regola. E, su osservazione dell'utente, **`SLOT Body` e `SLOT Actions`**:
->   una modale contiene di tutto, e nel kit `.modal-body`/`.modal-footer` non hanno nessun
->   contratto sul contenuto.
->   ⚠ **`createSlot()` su un component set crea una property per variante** (10 varianti →
->   16 slot omonimi nel pannello). Si unificano puntando ogni nodo `SLOT` alla stessa chiave
->   con `componentPropertyReferences = { slotContentId }`, come già fanno `tab/tab` e
->   `progress-bar`: **quando l'API non offre l'operazione, cercala in un componente del file
->   già costruito bene.**
-> - **Tutte le aperture dichiarate sono chiuse** (atti 34-37): modale completa con slot,
->   incrocio disabilitato+errore, altezze dei bottoni, e `file-upload_small` confluito in
->   `list/file/item` con l'asse `action = download | downloaded | delete`.
-> - **Il perimetro demo è CHIUSO** (atti 31-41). E il numero di partenza era sbagliato: delle
->   24 famiglie «solo-demo», **due erano di produzione** (la card wizard, la cui ancora
->   indicava la copia debole inclusa da una sola pagina invece di quella inline in
->   `right-side-offcanvas.html` che ~50 pagine rendono; e `.modal-basic`), **una aveva
->   l'ancora sbagliata** (lo slider: il censimento diceva `<option>` del `<datalist>`, che non
->   renderizza; il componente modella il pomello), **una è confluita** in un'altra famiglia
->   (`file-upload_small` → `list/file/item`) e **una non esisteva**.
->   *Il numero «24» era la misura di ciò che il censimento sapeva, non di ciò che il kit rende.*
+> Il perimetro di partenza — «24 famiglie solo-demo» — **si è dissolto misurandolo**: due erano
+> di **produzione** (la card wizard e `.modal-basic`), una aveva **l'ancora sbagliata** (lo
+> slider), una è **confluita** in un'altra famiglia (`file-upload_small` → `list/file/item`) e
+> una **non esisteva**. *Il numero era la misura di ciò che il censimento sapeva, non di ciò
+> che il kit rende.*
 >
-> ### Le tre lezioni del lotto toggle
+> ### Cosa fare adesso, in ordine
 >
-> 1. **Prima di cancellare, chiedi cosa renderizza.** La variante `warning` era in backlog
->    come «nessuna classe nel kit, da implementare o rimuovere». Guardando la resa era
->    **l'errore chiamato con un altro nome** — `#BA1B1B`, token `feedback/*/error`, e il kit
->    ha `.form-check.has-error`. Non una cancellazione: una rinomina. **Una lista costruita
->    sui nomi propone cancellazioni; la stessa lista costruita sulla resa propone rinomine.**
-> 2. **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una
->    prova.** `CSS.forcePseudoState` basta per `:focus` e non per `:hover`: senza un **caso
->    positivo di controllo** (la pillola, che l'hover ce l'ha) si sarebbe concluso che il kit
->    non ha hover da nessuna parte.
-> 3. **Una transizione fa misurare un fotogramma**, e i valori intermedi sono tutti
->    plausibili (`#E2E2E7` per `#E2E2E6`, `left −0,348` per `−1`). La firma è che gli stessi
->    numeri compaiono in colonne senza niente in comune — cioè subito dopo un cambio di stato.
+> 1. **La pubblicazione della libreria** è la decisione umana che blocca tutto il resto: niente
+>    è pubblicato, e questo tiene fermi i **261 template Code Connect**.
+> 2. **Restano in `PIANO.md`**: il consolidamento dei bottoni (Parcheggio 10, approvato e mai
+>    eseguito, 597 istanze `href`); i bottoni `on-*`; il rename Code Connect; il rifacimento di
+>    Backup e di «Pagine di esempio»; la conversione Pagine → frame (cap. 5).
+> 3. **Aperture dichiarate e misurate**, piccole: i token di *ruolo* del disabled
+>    (`interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**, non
+>    del bordo — o il token è sbagliato per la famiglia toggle, o ne manca uno); `.switch-round`
+>    e la sesta combinazione di caption che la demo non ha.
 >
-> ### Le tre lezioni del lotto upload
+> ### Le sette regole che questa giornata ha prodotto
 >
-> 1. **Il controllo positivo è ciò che rende una prova negativa una prova.** I tre colori di
->    stato compaiono su **213 elementi della stessa pagina** e **zero volte** nei sottoalberi
->    upload: è il 213 a dare valore allo zero. Vale anche per lo strumento — `page.hover()`
->    sul campo fallisce («`<label>` intercepts pointer events»), e senza un caso positivo nella
->    stessa passata quel fallimento si legge come «l'hover non esiste».
-> 2. **Una guardia dentro lo script ferma anche i tuoi errori di logica.** Il primo swap è
->    abortito perché controllavo `mainComponent.parent` per dire «è un ghost», ma
->    `mainComponent` è la **variante**: il ghost è il suo *set*. Una precondizione verificata a
->    mano prima non sbaglia mai insieme al codice; una scritta dentro sì, e lì si vede.
-> 3. **Un dato di censimento può essere sbagliato in tutte le colonne insieme.** Il terzo main
->    upload era «5 varianti, 532, 1 istanza»: sono 4, 392 e **sei**. I ghost non sono
->    rilevabili per page — quando una riga li riguarda va riletta dal main.
+> 1. **Prima di cancellare, chiedi cosa renderizza.** Una lista costruita sui **nomi** propone
+>    cancellazioni; la stessa costruita sulla **resa** propone rinomine — e sono conclusioni
+>    opposte sullo stesso dato. `warning` era l'errore chiamato con un altro nome.
+> 2. **Un override d'istanza è un muro fra la correzione e ciò che si vede.** «Fixa la sorgente
+>    e le istanze si sistemano» vale solo per i campi che le istanze **non** hanno sovrascritto.
+>    La verifica non è «il main ha il valore giusto» ma **«l'istanza coincide col suo main»**:
+>    un confronto fra due nodi, non la lettura di uno. Costò 12 istanze su 16 già «corrette».
+> 3. **Il controllo positivo è ciò che rende una prova negativa una prova.** I tre colori di
+>    stato compaiono su **213** elementi della pagina e **zero** volte nei sottoalberi upload:
+>    è il 213 a dare valore allo zero. Vale anche per lo strumento — `forcePseudoState` basta
+>    per `:focus` e non per `:hover`.
+> 4. **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché
+>    *sembra* copertura. E il suo opposto: **una matrice sparsa è il modo in cui il modello
+>    dice una regola del kit** (`form=lg` non esiste sotto 992 perché lì una `.modal-lg` è
+>    larga quanto una normale).
+> 5. **La fedeltà non è la resa migliore, è la resa del kit.** La falce bianca di 1,75px agli
+>    angoli della modale è un difetto del kit: riprodurla è ciò che la rende visibile a chi può
+>    correggerla. Figma la nascondeva con `clipsContent`.
+> 6. **Una misura giusta attribuita all'asse sbagliato** produce un modello che sembra
+>    confermato dai numeri. Il padding della card è responsive **e** per variante: la coppia
+>    «16/24» era giusta, ma era un asse di **modo** letto come asse di variante.
+> 7. **Uno swap non è mai «solo» uno swap quando cambia una dimensione.** +2px su 57 bottoni
+>    hanno fatto uscire una page dal cancello con sei difetti. Il lavoro vero è il riflusso, e
+>    **va calcolato, non aggiustato a occhio** (la prima correzione a occhio portò le
+>    sovrapposizioni da 1 a 2).
 >
-> ### La lezione del lotto modale
+> ### Trappole nuove, da non ripagare
 >
-> **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché *sembra*
-> copertura: `.atom/modal-header` aveva due varianti `breakpoint` identiche fra loro. E
-> **la fedeltà non è la resa migliore, è la resa del kit**: l'header ha raggio 8 dentro un
-> riquadro con raggio 6 non ritagliato, quindi agli angoli alti c'è una falce bianca di 1,75px
-> che Figma nascondeva con `clipsContent`. Riprodurla è ciò che la rende visibile a chi può
-> correggerla.
+> - **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`; e su un
+>   **component set** crea **una property per variante** (10 varianti → 16 slot omonimi). Si
+>   unificano puntando ogni nodo `SLOT` alla stessa chiave con
+>   `componentPropertyReferences = { slotContentId }`. Lo fanno già `tab/tab` e `progress-bar`:
+>   **quando l'API non offre l'operazione che ti serve, cercala in un componente del file già
+>   costruito bene** — è documentazione eseguibile.
+> - **`isMask: true`** spiega un rettangolo grigio che «dipinge» dentro un pomello blu: non
+>   dipinge. `absoluteRenderBounds === null` è la sua firma.
+> - **Un gitignore che elenca un prefisso esatto** è una guardia che vale solo per il nome che
+>   qualcuno ha usato la prima volta: un agente ha scritto `__renderL6_*` dove il pattern
+>   diceva `__render_*`, e 54 file sono finiti in un commit.
+> - **Una transizione fa misurare un fotogramma**, e i valori intermedi sono tutti plausibili.
+> - **Un'ancora sbagliata è più pericolosa di un'ancora mancante**: senza ancora una famiglia
+>   finisce in una lista da verificare, con l'ancora sbagliata è «a posto». E una famiglia può
+>   avere **due copie del markup**, con l'ancora registrata sulla copia debole: la domanda non
+>   è «esiste il markup» ma **«quante copie ne esistono, e chi le include»**.
 >
-> ### La lezione dell'atto 35, che vale su ogni lotto futuro
+> ### Difetti **del kit** trovati misurando, da segnalare a chi lo mantiene
 >
-> **Un override d'istanza è un muro fra la correzione e ciò che si vede.** L'atto 31 aveva
-> corretto la palette disabled sull'**atomo** e la verifica aveva riletto **l'atomo**: 12
-> istanze su 16 del genitore portavano un override e sono rimaste ai valori vecchi, in
-> silenzio. La verifica che serve non è «il main ha il valore giusto» ma **«l'istanza
-> coincide col suo main»** — un confronto fra due nodi, non la lettura di uno.
->
-> ### Trappole API nuove
->
-> **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`. E un rettangolo grigio
-> dentro il pomello dello switch non era spazzatura: era una **maschera** (`isMask: true`,
-> `absoluteRenderBounds: null`).
->
-> ---
+> Il blocco dello scorrimento della modale **non funziona**, per due cause indipendenti; il
+> trigger del `loginModal` **naviga invece di aprire**; `#modal-up-01` ha **zero** trigger nella
+> sua pagina; il checkbox disabilitato e selezionato ha un contrasto di **1,32:1**; due
+> `<datalist>` su tre non sono collegati per un refuso (`marcator0` / `marcatori0`); il secondo
+> `<li>` della lista caricata manca di `visible-xs`; e il checkbox in errore+disabilitato vince
+> per **ordine di sorgente**, quindi riordinando due blocchi del CSS cambierebbe resa mentre il
+> radio no.
 >
 > ## ⚠ Stato al 01/08, notte (atti 14-26) — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
 >
