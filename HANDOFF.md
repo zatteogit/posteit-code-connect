@@ -78,10 +78,15 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > - **Ritirare `heading/extralarge`**: 4 consumatori da ripuntare (2 titoli di card a xs, 2
 >   «54%» in `file-upload`), ancore in misura.
-> - **1 215 legami diretti a `.Primitives`** (`scratchpad/censimento-salti-di-tier.md`):
->   classe A 1 041, di cui **455 probabilmente da rimuovere** invece che ripuntare (override
->   che ripetono il main) e 200 che nascondono una domanda vera — **`tab/tab` ha il main a 24
->   e 200 consumatori a 16**, valore del kit non misurato.
+> - ~~**1 215 legami diretti a `.Primitives`**~~ → **fatto** (atti 76-77): **1 215 → 174**, di
+>   cui 53 non sono lavoro (49 campioni di Foundations, 4 su `.backup`). I **455** di
+>   Containment non erano override ma **letture ereditate**: ripuntare i 2 main di
+>   `link/default` le ha chiuse tutte. I **200** di `tab/tab` erano l'unico gruppo con una
+>   domanda di fedeltà dietro, e **il kit dice 20** — né i 24 del main né i 16 dei
+>   consumatori. **Restano 121, ed è una classe sola**: colori legati a `strokes`
+>   (`transparent/full/0` ×103, `blue/33` ×12, `yellow/80` ×6). Non è arretrato, è
+>   **vocabolario mancante**: serve battezzare il ruolo del *bordo trasparente*, che nel kit
+>   riserva lo spazio del bordo senza disegnarlo.
 > - **6 ghost restanti**, con la diagnosi già scritta: 2 da **ricostruire** (sono dipendenze
 >   vive), 2 da migrare, 1 muore con `.backup`.
 > - `abstract/myposte-bacheca` a xs: mancano **pillole** e **«Applica e cerca»** (misure
