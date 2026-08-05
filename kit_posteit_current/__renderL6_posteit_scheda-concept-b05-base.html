@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <title>Poste.it</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Linea guida grafica, esempi grafici, trasposizione della UI ">
+
+<!-- Stili slick -->
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/accessible-slick/css/slick.min.css">
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/accessible-slick/css/accessible-slick-theme.min.css">
+<!-- Stili base-->
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/bootstrap/css/bootstrap.min.css">
+<link type="text/css" rel="stylesheet" href="/assets-da/core/css/core.min.css">
+
+
+
+</head>
+
+
+<body class="no-js">
+    
+    <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
+        <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
+        principale</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#assistenza-side">Passa all'help</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer di pagina</a></li>
+    </ul></nav>
+  <header class="sticky">
+
+        <!-- Content Fedbar-->
+        <div class="content" id="content-fedbar">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="content-fedbar-wrap">
+  <div class="fedbar-wrap visible-md visible-lg">
+    <ul class="nav fedbar-nav">
+      <li>
+        <a class="pi-targetarea active" href="/pages/posteit/home.shtml" title="lorem Privati">
+          <span>Privati</span>
+        </a>
+      </li>
+      <li>
+        <button class="offcanvas-toggle pi-targetarea" type="button" aria-haspopup="true" data-menu-pnl="panel-default-sites" aria-controls="siti-navigazione" aria-expanded="false">Business<span class="icon mt-n1"><svg focusable="false"><title>espandi</title><use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use></svg></span></button>
+      </li>
+      <li>
+        <a class="pi-targetarea" href="/pages/posteit-area/iniziative/premium/premium.shtml" title="Ipsum Premium">
+          <span>Premium</span>
+        </a>
+      </li>
+      <li>
+        <a class="pi-targetarea" href="#" title="Eius Chi siamo">
+          <span>Chi siamo</span>
+        </a>
+      </li>
+      <li>
+        <!--
+        <a class="pi-targetarea" href="#" title="Nunc rerumque TG Poste">
+          <span>TG Poste</span>
+        </a>
+        -->
+        <a class="pi-targetarea" href="#" title="sepur eisdem TgPoste">
+          <img alt="TG Poste" src="/assets-da/core/img/loghi/logo-tg-poste@2x.png" srcset="/assets-da/core/img/loghi/logo-tg-poste@2x.png 2x" class="logo-tgposte">
+        </a>
+      </li>
+    </ul>
+  </div>
+  <div class="fedbar-wrap hidden-md hidden-lg">
+    <button class="offcanvas-toggle pi-targetarea" aria-label="Privati" type="button" aria-haspopup="true" aria-controls="siti-navigazione" aria-expanded="false" data-menu-pnl="panel-default-sites">Privati
+      <span class="icon mt-n1">
+        <svg focusable="false">
+          <title>lorem ipsum</title>
+          <use xlink:href="/assets-da/core/img/iconset/sprite.svg#007a-expand-more-m"></use>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class="fedbar-wrap">
+    <ul class="nav fedbar-nav">
+      <li>
+        <button class="fedbar-object offcanvas-toggle" aria-labelledby="label-assistenza-nav" aria-controls="assistenza-side" aria-expanded="false" aria-haspopup="true" data-menu-pnl="assistenza-default-panel">
+        <span class="icon">
+          <svg focusable="false">
+            <title>Help online</title>
+            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#028a-help-m"></use>
+          </svg>
+        </span>
+        <span class="obj-label">
+        <span id="label-assistenza-nav" class="sr-xs-only sr-sm-only sr-md-only">Assistenza</span></span>
+      </button>
+      </li>
+      <li>
+        <a href="/pages/posteit-area/login/login.shtml" class="fedbar-object"
+          title="Accedi alla tua area personale">
+          <span class="icon">
+            <svg focusable="false">
+              <title>Area personale</title>
+              <use xlink:href="/assets-da/core/img/iconset/sprite.svg#027a-account-circle-m"></use>
+            </svg>
+          </span><span class="obj-label"><span class="fedbar-object-login sr-xs-only">Area personale</span></span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Content Navbar-->
+        <div class="content" id="content-navbar">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="content-navbar-wrap">
+  <div class="row">
+    <div class="col-sm-12">
+      <nav class="navbar navbar-default" id="nav-def-pi"
+        aria-label="barra di navigazione: menu e ricerca del sito, assistenza">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header">
+          <div class="navbar-wrap w-100 justify-content-start">
+            <ul class="nav navbar-nav">
+              <li>
+                <button id="mn-ctrl" class="navbar-object offcanvas-toggle navbar-object-mainmenu" type="button" aria-haspopup="true"
+                  aria-controls="drilldown-menu" aria-expanded="false" aria-labelledby="label-menu-nav" data-menu-pnl="panel-default">
+                  <span class="icon icon-round icon-round-yellow icon-round-xs-trasparent">
+                    <svg focusable="false">
+                      <title>Menu di navigazione</title>
+                      <use xlink:href="/assets-da/core/img/iconset/sprite.svg#034a-menu-m"></use>
+                    </svg>
+                  </span>
+                  <span id="label-menu-nav" class="obj-label"><span class="sr-xs-only">Menu<span class="sr-only"> di navigazione</span></span></span>
+                </button>
+              </li>
+            </ul>
+          </div>
+          <div class="navbar-wrap">
+            <a class="navbar-brand" href="/" title="Torna a Poste.it">
+              <img id="logo" alt="Logo PosteItaliane" src="/assets-da/core/img/loghi/logo-poste-italiane.png"
+                srcset="/assets-da/core/img/loghi/logo-poste-italiane@2x.png 2x">
+            </a>
+          </div>
+          <div class="navbar-wrap w-100 justify-content-end">
+            <ul class="nav navbar-nav">
+              <li>
+                <a class="navbar-object" href="/pages/posteit-area/cerca/cerca.shtml" title="lorem Cerca nel sito">
+                  <span class="icon icon-round icon-round-yellow">
+                    <svg focusable="false">
+                      <title>Cerca nel sito</title>
+                      <use xlink:href="/assets-da/core/img/iconset/sprite.svg#025a-search-m"></use>
+                    </svg>
+                  </span>
+                  <span class="obj-label"><span class="sr-only">Cerca</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Sidebar Menu -->
+        <div class="content" id="content-sites-menu">
+            <div class="content-wrap">
+                <div class="container">
+                    <nav id="siti-navigazione" class="side-offcanvas left-side-offcanvas side-offcanvas-close menu-navigazione" aria-hidden="true" aria-label="Menu di navigazione siti poste lorem ipsum">
+
+    <button type="button" class="close close-side-offcanvas" aria-controls="siti-navigazione" data-menu-pnl="panel-default-sites">
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <title></title>
+                <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                    href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi il lorem ipsum navigazione siti poste</span>
+    </button>
+
+    <button class="btn btn-xs btn-default back-side-panel hide" aria-hidden="true" data-menu-back="panel-default-sites">
+        <span class="icon">
+            <svg focusable="false">
+                <title>Torna ai nostri siti</title>
+                <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001a-arrow-back-m" href="/assets-da/core/img/iconset/sprite.svg#001a-arrow-back-m"></use>
+            </svg>
+        </span>
+        I nostri siti</button>
+
+    <div class="side-offcanvas-content menu-content">
+        <div id="panel-default-sites" class="offcanvas-panel offcanvas-panel-show" data-menu-name="default" data-menu-lv="0" aria-describedby="offcanvas-panel-desc-00_sites">
+            <div class="side-offcanvas-content-wrap offcanvas-panel-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h2 class="title-large">I nostri siti</h2>
+                        <p id="offcanvas-panel-desc-00_sites" class="sr-only">Primo livello lorem ipsum del men&ugrave; di navigazione siti </p>
+                        <div class="side-offcanvas-obj">
+                            <div class="menu-section" id="side-off-obj-00_sites">
+                                <ul>
+                                    <li>
+                                        <span class="sr-only">Ti trovi nella sezione: </span>
+                                        <a href="#" title="Ipse ipsum lorem">Privati</a>
+                                    </li>
+                                    <li><a href="#" title="lorem ad ipsum sed aliquam">Premium</a></li>
+                                    <li class="menu-item-active">
+                                        <button data-menu-ctrl="panel-business" aria-controls="panel-business" title="voce di men&ugrave; attiva, lorem ipsum nunc sed aliquam">Business</button>
+                                    </li>
+                                    <li><a href="#" title="lorem ipsum nunc sed aliquam">Chi siamo</a></li>
+                                    <li><a href="#" title="lorem adispevit ipsum sed aliquam">TG Poste</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-business" class="offcanvas-panel offcanvas-panel-hide" aria-hidden="true" data-menu-name="business" data-menu-lv="1" aria-describedby="offcanvas-panel-desc-01_sites">
+            <div class="side-offcanvas-content-wrap offcanvas-panel-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h2 class="title-large">Business</h2>
+                        <p id="offcanvas-panel-desc-01_sites" class="sr-only">Secondo livello lorem ipsum del men&ugrave; di navigazione siti </p>
+                        <div class="side-offcanvas-obj">
+                            <div class="menu-section" id="side-off-obj-01_sites">
+                                <ul>
+                                    <li><a href="#" title="Occaecat pro e piccole ad Lorem consequat">Professionisti e piccole imprese</a></li>
+                                    <li><a href="#" title="Dolor medie e grandi proident reprehenderit">Medie e grandi imprese</a></li>
+                                    <li><a href="#" title="Laborum PA pariatur">Pubblica amministrazione</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+                </div>
+            </div>
+        </div>
+        <div class="sticky-wrap hide" aria-hidden="true">
+            <!-- Sidebar content-header-extra -->
+            <div class="content" id="content-header-extra">
+                <div class="content-wrap">
+                    <div class="container">
+                    <div class="row">
+    <div class="col-xs-12">
+        <div class="content-header-extra-wrap">
+            <div class="row">
+                <div class="col-xs-6">
+                    <div class="header-extra-wrap header-extra-wrap-left">
+                        <span class="fs-medium fw-semibold ellipsis">Poste Delivery Standard</span>
+                    </div>
+                </div>
+                <div class="col-xs-6">
+                    <div class="header-extra-wrap header-extra-wrap-right">
+                        <a href="#" title="Invia lorem Pacco" class="btn btn-xs btn-primary header-extra-object hidden-xs">Invia il tuo Pacco</a>
+                        <a href="#" title="Invia ipsum Pacco" class="btn btn-xs btn-primary header-extra-object visible-xs btn-xs-expand mx-0">Invia ora</a>
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="accessibility-anchor" tabindex="-1">
+        <div class="content display-pop concept-b mode-promo content-bg mode-light bg-color-custom-05 mb-2 mb-sm-5" id="content-abstract">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-7 hidden-sm hidden-xs">
+                            <ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">
+                                <li>
+                                    <a href="/pages/posteit/home.shtml" title="Home privati">
+                                        <span>Home privati</span>
+                                    </a>
+                                </li>
+                                <li><a href="#" title="Offerte voce e internet"><span data-trim="trim">Offerte voce e
+                                            internet</span></a></li>
+                                <li class="active" aria-current="page"><span>Creami Extra wow 50</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                    <div class="row flex flex-xs-column align-items-stretch">
+                        <div class="col-sm-7 col-lg-6 abstract-wrap">
+                            <div class="abstract">
+                                <div class="abstract-heading">
+                                    <h1>PosteMobile Creami WOW</h1>
+                                    <span class="abstract-subtitle">300 GIGA a 8,99&euro; - Chiamate e SMS a 18cent/min/SMS. Esclusiva online.</span>
+                                </div>
+                            </div>
+                            <div class="abstract-advantage">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                            <p class="fs-extrasmall text-xs-center text-sm-left mt-1 mt-sm-2">
+                                                Lorem ipsum dolor sit amet mea examine.
+                                            </p>
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <div class="btn-container text-xs-center text-sm-left mt-3">
+                                            <span class="block-xs">
+                                                <a href="#" title="lorem Acquista online"
+                                                    class="btn btn-responsive btn-primary">Acquista online</a>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5 col-lg-6 abstract-wrap">
+                            <div class="picture-wrap">
+                                <!-- animation area -->
+                                <!--
+                                    <div class="animation-area">
+                                        <div class="animation-objgroup animation-02-objgroup" aria-hidden="true">
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                            <span>&nbsp;</span>
+                                        </div>
+                                    </div>
+                                -->
+                                <!-- pattern area (max-size 940x470)-->
+                                <!--
+                                    <div class="picture-pattern pattern-02"></div>
+                                -->
+                                <!-- picture -->
+                                <picture>
+                                    <!--Req source-->
+                                    <source media="(min-width: 1200px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-01.webp" type="image/webp">
+                                    <source media="(min-width: 1200px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-01.png" type="image/png">
+                                    <!--Req source-->
+                                    <source media="(min-width: 768px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-01.webp" type="image/webp">
+                                    <source media="(min-width: 768px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-01.png" type="image/png">
+                                    <!--Req source-->
+                                    <source media="(max-width: 767px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-xs-01.webp" type="image/webp">
+                                    <source media="(max-width: 767px)" srcset="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-xs-01.jpg" type="image/jpeg">
+                                    <img loading="lazy" src="/assets-da/publisher/img/prodotto/generic/content-abstract-promo-01.png"
+                                        class="" alt="Lorem ipsum">
+                                </picture>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content display-pop content-multiwrap" id="content-main">
+            <div class="content-wrap content-bg bg-white">
+              <div class="container">
+                <div class="row">
+                  <div class="col-sm-12">
+                    <h2 class="content-heading text-left text-sm-center">L'offerta</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="content-wrap content-bg bg-white">
+              <div class="container">
+                <div class="row row-space row-fix">
+                  <div class="col-xs-12">
+                    <div class="row">
+                      <div class="col-sm-10 col-sm-push-1">
+                        <div class="main-pills main-pills-basic">
+                            <div class="main-pills-wrap">
+    <div class="box-editable-area">
+        <h3>Convenienza e velocit&agrave;</h3>
+        <p>Spedisci pacchi fino a 30 kg in tutta Italia e all'estero, a un prezzo conveniente e in modalit&agrave;
+            standard o espressa, da tutti gli uffici postali abilitati.
+            Per le spedizioni nazionali, sono disponibili carnet a partire da 5 spedizioni. </p>
+
+        <h3>Anche online</h3>
+        <p>Spedisci anche online, con ritiro a domicilio gratuito e senza stampare la Lettera di Vettura grazie a <a
+                href="#" title="Poste lorem Delivery ipsum Web">Poste Delivery Web</a> .
+            Inoltre con i <a href="#" title="servizi nunc Instant dixit">servizi Instant</a> di Poste Delivery Web puoi inviare un
+            pacco in poche ore all'interno delle citt&agrave; abilitate. </p>
+
+        <ul class="list-check">
+            <li>Maggiore efficacia della consegna grazie a due tentativi di recapito.</li>
+            <li>Giacenza gratuita di 15 gg presso l'ufficio postale indicato nell'avviso.</li>
+        </ul>
+        <h3>Restituzione gratuita e Monitoraggio</h3>
+        <ul class="list-check">
+            <li>Restituzione gratuita al mittente in caso di mancata consegna per rifiuto del destinatario,
+                indirizzo errato o mancato ritiro.</li>
+            <li>Monitoraggio con <a href="#" title="Cerca sed Spedizioni adescivit">Cerca Spedizioni</a>, tramite numero
+                verde, via sms e in Bacheca.</li>
+        </ul>
+    </div>
+</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content display-pop" >
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-10 col-md-push-1 col-structure">
+                                    <div id="main">
+                                        <!--
+                                        <div class="row">
+                                        <div class="col-sm-12">
+                                            <h2 class="content-heading">Lorem ipsum title</h2>
+                                        </div>
+                                        </div>
+                                        -->
+                                        <div class="row row-fix">
+                                            <div class="col-xs-12">
+                                              <!-- Pills wizard -->
+                                              <div class="main-pills">
+                                                <div class="main-pills-wrap">
+                                                  ...
+                                                </div>
+                                              </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <aside aria-labelledby="side-help-title">
+
+        <div id="assistenza-side" class="side-offcanvas right-side-offcanvas side-offcanvas-close" role="complementary" tabindex="-1" aria-hidden="true" aria-label="lorem ipsum area assistenza">
+    
+    <button type="button" class="close close-side-offcanvas" aria-controls="assistenza-side" data-menu-pnl="assistenza-default-panel">
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <title></title>
+                <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                    href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi la barra dell'assistenza</span>
+    </button>
+
+    <div class="side-offcanvas-content">
+        <div id="assistenza-default-panel" class="offcanvas-panel offcanvas-panel-show">
+            <div class="side-offcanvas-content-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h2 class="title-large" id="side-help-title">Assistenza</h2>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <div class="panel-group panel-group-unique panel-group-accordion"
+                                        id="sidebar-accordionunique-00">
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-01">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-01" aria-expanded="true"
+                                                        aria-controls="sidebar-collapse-01" title="lorem ipsum">Lorem ipsum
+                                                        voce 01</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-01" class="panel-collapse collapse in nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-01">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. 
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-02">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-02" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-02" title="lorem ipsum">Lorem ipsum
+                                                        voce 02</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-02" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-02">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-03">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-03" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-03" title="lorem ipsum">Lorem ipsum
+                                                        voce 03</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-03" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-03">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <ul class="list-arrow list-arrow-large fw-semibold">
+                                        <li><a title="lorem ipsum" href="#">Domande frequenti</a></li>
+                                        <li><a title="lorem ipsum" href="#">Video tutorial</a></li>
+                                        <li><a title="lorem ipsum" href="#">Recupero credenziali</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiedi aiuto all'assistente digitale</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Prover&agrave; a rispondere a tutte le tue domande,
+                                                                indicandoti la
+                                                                soluzione che stai cercando.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Chatta ora">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Chatta ora</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chatta ora</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-chatbot.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-chatbot@2x.png 2x"
+                                                            alt="Chatta ora">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Ti chiamiamo noi</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Inserisci i tuoi dati e verrai ricontattato dai nostri
+                                                                operatori
+                                                                quando preferisci.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Richiedi contatto">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Richiedi contatto</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Richiedi contatto</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-consulente.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-consulente@2x.png 2x"
+                                                            alt="Ti chiamiamo noi">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiamaci al numero verde</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>800.00.11.99 se vuoi assistenza sui servizi di Poste. Il
+                                                                numero
+                                                                &egrave; gratuito, attivo dalle ore 8:00 alle 20:00, dal
+                                                                luned&igrave; al sabato.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#" title="Chiama">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Chiama</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chiama</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-online.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-online@2x.png 2x"
+                                                            alt="Chiamaci">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    </aside>
+
+    <footer id="footer">
+        
+        <div class="content content-footer content-footer-info">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            
+<h2 class="sr-only">Lorem ipsum footer titulum</h2>
+<div class="row my-4 my-md-3">
+    <div class="col-md-2">
+        <div class="row mb-3 mb-sm-4 mb-md-0">
+            <div class="col-sm-12 clearfix">
+                <div class="text-xs-center text-md-left pull-sm-left pull-md-not wrap-logo pt-md-1 my-sm-2 my-md-3 me-sm-5 me-md-2">
+                    <img src="/assets-da/core/img/loghi/logo-poste-italiane-medium.png"
+                        srcset="/assets-da/core/img/loghi/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane"
+                        class="pull-sm-left pull-md-not img-responsive m-auto m-sm-0">
+                </div>
+                <div class="text-xs-center text-sm-left pull-sm-left pull-md-not social-bar-container">
+                    <ul class="social-bar pt-3 p-sm-0">
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale FaceBook, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Facebook, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#503a-facebook-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Facebook</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Twitter, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Twitter, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#505a-twitter-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Twitter</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Linkedin, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Linkedin, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#507a-linkedin-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Linkedin</span></a>
+                            </span>
+                        </li>
+
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Youtube, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Youtube, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#506a-youtube-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Youtube</span></a>
+                            </span>
+                        </li>
+                        
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Instagram, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Instagram, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#504a-Instagram-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Instagram</span></a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-10">
+        <div class="row hidden-sm hidden-xs mt-2">
+            <div class="col-sm-4">
+                <h3 class="h6 block">L'azienda</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">Chi siamo</a></li>
+                    <li><a title="" href="#">Sala stampa</a></li>
+                    <li><a title="" href="#">Forniture e gare immobiliari</a></li>
+                    <li><a title="" href="#">Trasparenza bancaria</a></li>
+                    <li><a title="" href="#">Rendiconto periodico</a></li>
+                    <li><a title="" href="#">Open banking - PSD2 Privacy</a></li>
+                    <li><a title="" href="#">Decisioni Arbitro Bancario Finanziario non adempiute</a></li>
+                    <li><a title="" href="#">Normativa fiscale</a></li>
+                    <li><a title="" href="#">Investimenti sostenibili (ESG)</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3 class="h6 block">Area personale</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">Accedi</a></li>
+                    <li><a title="" href="#">Registrati</a></li>
+                    <li><a title="" href="#">Recupera credenziali</a></li>
+                    <li><a title="" href="#">Sicurezza online</a></li>
+                </ul>
+                <h3 class="h6 block">Assistenza</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">Domande frequenti</a></li>
+                    <li><a title="" href="#">Chiamaci</a></li>
+                    <li><a title="" href="#">Entra in chat</a></li>
+                    <li><a title="" href="#">Scrivici</a></li>
+                    <li><a title="" href="#">Vieni in Poste</a></li>
+                </ul>
+            </div>
+            <div class="col-sm-4">
+                <h3 class="h6 block">Canali</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">Uffici Postali</a></li>
+                    <li><a title="" href="#">Servizi a domicilio</a></li>
+                </ul>
+                <h3 class="h6 block">Accessibilit&agrave;</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">Dichiarazione di accessibilit&agrave;</a></li>
+                </ul>
+                <h3 class="h6 block">Altri siti</h3>
+                <ul class="footer-column list-unstyled">
+                    <li><a title="" href="#">PosteMobile</a></li>
+                    <li><a title="" href="#">Poste Air Cargo</a></li>
+                    <li><a title="" href="#">Postel</a></li>
+                    <li><a title="" href="#">SDA</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="row visible-sm visible-xs">
+            <div class="col-sm-12">
+                <div class="panel-group panel-group-unique panel-group-accordion" id="accordion-footer-info">
+                    <div class="panel">
+                        <div class="panel-heading" id="headingFooter01">
+                            <div class="panel-title">
+                                <a class="accordion-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter01" aria-expanded="false" aria-controls="collapsefooter01" title="Lorem ipsum eiusdem sic">Lorem ipsum</a>
+                            </div>
+                        </div>
+                        <div id="collapsefooter01" class="panel-collapse collapse nojs-block" role="region" aria-labelledby="headingFooter01">
+                            <div class="panel-body">
+                                <ul class="footer-column list-unstyled">
+                                    <li><a title="" href="#">Lorem ipsum dolor mea</a></li>
+                                    <li><a title="" href="#">Italicus vesti</a></li>
+                                    <li><a title="" href="#">Ut modi dregatus</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading" id="headingFooter02">
+                            <div class="panel-title">
+                                <a class="accordion-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter02" aria-expanded="false" aria-controls="collapsefooter02" title="Area P
+                                personale">Area personale</a>
+                            </div>
+                        </div>
+                        <div id="collapsefooter02" class="panel-collapse collapse nojs-block" role="region" aria-labelledby="headingFooter02">
+                            <div class="panel-body">
+                                <ul class="footer-column list-unstyled">
+                                    <li><a title="" href="#">Accedi</a></li>
+                                    <li><a title="" href="#">Registrati</a></li>
+                                    <li><a title="" href="#">Recupera credenziali</a></li>
+                                    <li><a title="" href="#">Sicurezza online</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading" id="headingFooter03">
+                            <div class="panel-title">
+                                <a class="accordion-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter03" aria-expanded="false" aria-controls="collapsefooter03" title="Assistenza ipsum fecit nihil">Assistenza</a>
+                            </div>
+                        </div>
+                        <div id="collapsefooter03" class="panel-collapse collapse nojs-block" role="region" aria-labelledby="headingFooter03">
+                            <div class="panel-body">
+                                <ul class="footer-column list-unstyled">
+                                    <li><a title="" href="#">Domande frequenti</a></li>
+                                    <li><a title="" href="#">Chiamaci</a></li>
+                                    <li><a title="" href="#">Entra in chat</a></li>
+                                    <li><a title="" href="#">Scrivici</a></li>
+                                    <li><a title="" href="#">Vieni in Poste</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading" id="headingFooter04">
+                            <div class="panel-title">
+                                <a class="accordion-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter04" aria-expanded="false" aria-controls="collapsefooter04" title="Altri siti et egit sertunque">Altri siti</a>
+                            </div>
+                        </div>
+                        <div id="collapsefooter04" class="panel-collapse collapse nojs-block" role="region" aria-labelledby="headingFooter04">
+                            <div class="panel-body">
+                                <ul class="footer-column list-unstyled">
+                                    <li><a title="" href="#">PosteMobile</a></li>
+                                    <li><a title="" href="#">Poste Air Cargo</a></li>
+                                    <li><a title="" href="#">Postel</a></li>
+                                    <li><a title="" href="#">SDA</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-heading" id="headingFooter05">
+                            <div class="panel-title">
+                                <a class="accordion-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter05" aria-expanded="false" aria-controls="collapsefooter05" title="L'azienda adertit usque delihit">L'azienda</a>
+                            </div>
+                        </div>
+                        <div id="collapsefooter05" class="panel-collapse collapse nojs-block" role="region" aria-labelledby="headingFooter05">
+                            <div class="panel-body">
+                                <ul class="footer-column list-unstyled">
+                                    <li><a title="" href="#">Chi siamo</a></li>
+                                    <li><a title="" href="#">Sala stampa</a></li>
+                                    <li><a title="" href="#">Forniture e gare immobiliari</a></li>
+                                    <li><a title="" href="#">Trasparenza bancaria</a></li>
+                                    <li><a title="" href="#">Rendiconto periodico</a></li>
+                                    <li><a title="" href="#">Open banking - PSD2 Privacy</a></li>
+                                    <li><a title="" href="#">Decisioni Arbitro Bancario Finanziario non adempiute</a></li>
+                                    <li><a title="" href="#">Normativa fiscale</a></li>
+                                    <li><a title="" href="#">Investimenti sostenibili (ESG)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content content-footer content-footer-extra">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row my-4">
+    <div class="col-sm-4">
+        <div class="text-xs-center text-md-left clearfix">
+            <a class="pull-sm-left" href="#" title="Sostenibilit&agrave;">
+                <img loading="lazy" src="/assets-da/core/img/loghi/crescere-sostenibili.png" srcset="/assets-da/core/img/loghi/crescere-sostenibili@2x.png 2x" alt="Crescere Sostenibili">
+            </a> 
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="clearfix">
+            <div class="base-footer mt-3 mt-sm-0">
+                <div class="clearfix">
+                    <ul class="list-unstyled pull-sm-right">
+                        <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                        <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Lorem ipsum Cookie">Preferenze Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="btn btn-cta btn-primary back-to-top">
+    <span class="icon">
+        <svg focusable="false">
+            <title>Lorem ipsum nuncque su</title>
+            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#007b-expand-less-m"></use>
+        </svg>
+    </span>
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+<!-- jQuery -->
+<script src="/assets-da/vendor/jquery/jquery.min.js"></script>
+
+<!-- Tutti gli altri Js -->
+<script src="/assets-da/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+<!-- vendors di default -->
+
+<script src="/assets-da/vendor/accessible-slick/js/slick.min.js"></script>
+
+<!-- Script -->
+<script src="/assets-da/core/js/utilita.js"></script>
+<script src="/assets-da/core/js/poste-it.js"></script>
+<script src="/assets-da/core/js/start-script.js"></script>
+
+<!-- rimuovere dal template -->
+<script src="/data/js/kit.js"></script>
+
+        
+    </footer>
+
+    
+</body>
+
+</html>

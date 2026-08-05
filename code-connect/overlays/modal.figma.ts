@@ -33,15 +33,17 @@ const header = child('atoms-modal-header')
 //    da solo non è utilizzabile (vedi il suo punto 5): questo componente è il
 //    contenitore che gli mancava. Restano però fuori `.modal-body` e
 //    `.modal-footer`, che qui emetto cablati perché nessuna property li governa.
-// 3) MANCA LA VARIANTE `modal-lg`, e misurandola il 05/08 si è visto che non è
-//    una forma ma **una larghezza con due soglie**: `.modal-dialog` è fluido a xs
-//    (viewport − 20), 600 da 768; `.modal-lg` resta **600 fino a 991** e diventa
-//    900 solo da 992. Le varianti Figma modellano ora la modale **base**; serve
-//    una VARIANT `size = default | lg`, e la banda 768-991 in cui una `-lg` è
-//    larga quanto una normale è la divergenza più probabile e la meno visibile.
-// 4) MANCA LA VARIANTE `modal-basic`, che toglie sfondo e bordo all'header
-//    (_base-element.scss 2417-2423) — vedi il punto 4 di
-//    atoms-modal-header.figma.ts.
+// 3) ~~Manca la variante `modal-lg`~~ AGGIUNTA il 05/08 come valore dell'asse
+//    `form`, e la matrice è volutamente **sparsa**: `form=lg` esiste solo a `md`
+//    e `lg`, perché sotto 992 una `.modal-lg` è larga **quanto una normale**
+//    (600) e due varianti identiche alle sorelle sarebbero copertura inventata.
+//    È la banda 768-991, la divergenza più probabile e la meno visibile.
+// 4) ~~Manca la variante `modal-basic`~~ AGGIUNTA il 05/08 come terzo valore di
+//    `form`. Non è «l'header senza il giallo»: toglie il fondo E il
+//    `border-bottom`, porta il `padding-bottom` dell'header da 16 a 8 e quello
+//    del body da 16 a 8 (core.css:9800-9808), e nel kit non ha footer. È l'unica
+//    forma che una pagina di **produzione** renda davvero.
+// 4b) La modale **senza header** (login.shtml) è il BOOLEAN `show-header`.
 // 5) NESSUN TESTO HA UNA PROPERTY: né il contenuto del body né le label dei due
 //    bottoni del footer. Emetto segnaposto. E nel kit quei bottoni sono in
 //    inglese ("Close", "Save changes"): li emetto in italiano e segnalo la

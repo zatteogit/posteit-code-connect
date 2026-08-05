@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <title>Poste.it</title>
+    <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Linea guida grafica, esempi grafici, trasposizione della UI ">
+
+<!-- Stili slick -->
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/accessible-slick/css/slick.min.css">
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/accessible-slick/css/accessible-slick-theme.min.css">
+<!-- Stili base-->
+<link type="text/css" rel="stylesheet" href="/assets-da/vendor/bootstrap/css/bootstrap.min.css">
+<link type="text/css" rel="stylesheet" href="/assets-da/core/css/core.min.css">
+
+
+</head>
+
+<body>
+    <nav id="skiplink" aria-label="Navigazione di pagina"><ul>
+        <li><a tabindex="0" class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto
+        principale</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#assistenza-side">Passa all'help</a></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer di pagina</a></li>
+    </ul></nav>
+  <header>
+        <!-- Content Navbar-->
+        <div class="content" id="content-navbar">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="content-navbar-wrap">
+  <div class="row">
+    <div class="col-sm-12">
+      <nav class="navbar navbar-default navbar-flow" id="nav-def-app"
+        aria-label="barra di navigazione: menu e ricerca del sito, assistenza">
+        <!-- Brand and toggle get grouped for better mobile display -->
+        <div class="navbar-header justify-content-sm-end">
+          <!-- <div class="navbar-wrap w-100 justify-content-start hidden-xs">&nbsp;</div> -->
+          <div class="navbar-wrap">
+            <a class="navbar-brand" href="/" title="Torna a Poste.it">
+              <img id="logo" alt="Logo PosteItaliane" src="/assets-da/core/img/loghi/logo-poste-italiane.png"
+                srcset="/assets-da/core/img/loghi/logo-poste-italiane@2x.png 2x">
+            </a>
+          </div>
+          <div class="navbar-wrap w-100 justify-content-end">
+            <ul class="nav navbar-nav text-right">
+              <li>
+                <button class="navbar-object offcanvas-toggle" aria-label="assistenza" aria-controls="assistenza-side"
+                  aria-expanded="false" aria-haspopup="true" data-menu-pnl="assistenza-default-panel">
+                  <span class="icon">
+                    <svg focusable="false">
+                      <title>Help online</title>
+                      <use xlink:href="/assets-da/core/img/iconset/sprite.svg#028a-help-m"></use>
+                    </svg>
+                  </span>
+                  <span class="obj-label"><span class="sr-xs-only sr-sm-only">Assistenza</span></span>
+                </button>
+              </li>
+              <li>
+                <a class="navbar-object" href="/pages/posteit/home.shtml" title="Chiudi">
+                  <span class="icon">
+                    <svg focusable="false">
+                      <title>Chiudi</title>
+                      <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+                    </svg>
+                  </span><span class="obj-label"><span class="sr-xs-only sr-sm-only">Chiudi</span></span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="accessibility-anchor" tabindex="-1">
+
+        <h1 class="sr-only">Modulo di richiesta lorem ipsum - Condizioni di servizio e privacy</h1>
+        
+        <div class="content concept-app display-pop" id="content-abstract">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12 hidden-sm hidden-xs">
+                          <ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">
+                            <li>
+                              <a href="#" title="Home privati">
+                                <span>Home privati</span>
+                              </a>
+                            </li>
+                            <li class="active" aria-current="page"><span>Registrazione account Poste.it</span></li>
+                          </ol>
+                        </div>
+                      </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="abstract">
+                                <div class="abstract-heading">
+                                    <h1 class="clearfix">Registrazione account Poste.it</h1>
+                                    <!--
+                                    <span class="abstract-subtitle">Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.</span>
+                                    -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content-stepper">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row mt-sm-5">
+                        <div class="col-lg-10 col-lg-push-1">
+                            <div class="stepper">
+    <p id="labl-for-stepper" class="fs-small">Creazione account: <span class="fs-large fw-bold">1</span>&nbsp;di&nbsp;<span>5</span></p>
+    <div class="progress progress-multiple progress-rounded">
+        <div aria-labelledby="labl-for-stepper" id="progessbar-stepper" aria-label="Avanzamento del lorem ipsum dolor" class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100" style="width: 20%;">
+            Sei allo step Lorem ipsum sic
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content" id="content-main">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xs-12 col-lg-10 col-lg-push-1 col-structure">
+                            <div id="main">
+                                <form id="form-id060606">
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="main-pills main-pills-xs-basic mode-light separator">
+                                                <div class="main-pills-wrap">
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+
+                                                            <div class="row">
+                                                                <div class="col-sm-12">
+                                                                    <div class="box-editable-area mb-4">
+                                                                        <h2 class="area-heading mt-sm-0">Condizioni di servizio e privacy</h2>
+                                                                        <p>Leggi e accetta i consensi relativi alle condizioni generali di servizio e privacy</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <fieldset>
+                                                                <legend class="sr-only">Condizioni di servizio</legend>
+                                                                <div class="row">
+                                                                    <div class="col-sm-12">
+                                                                        <div class="box-rack box-cyan mt-2">
+                                                                            <div class="box-body">
+                                                                                <ul class="list-file list-black m-0">
+                                                                                    <li class="list-file-excel">
+                                                                                        <a href="#" title="Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane lorem ipsum genral dashboard conditions">Condizioni Generali del Servizio Bacheca e di accesso ai servizi online offerti dal Gruppo Poste Italiane.</a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-group m-0">
+                                                                            <div class="form-check" role="presentation">
+                                                                                <input id="checkbox-01" type="checkbox" checked="">
+                                                                                <label class="control-label" for="checkbox-01">Ho
+                                                                                    letto ed accettato le Condizioni Generali del
+                                                                                    Servizio Bacheca e di accesso ai servizi online
+                                                                                    offerti dal Gruppo Poste Italiane.</label>
+                                                                            </div>
+                                                                            <div class="form-check" role="presentation">
+                                                                                <input id="checkbox-02" type="checkbox" checked="">
+                                                                                <label class="control-label"
+                                                                                    for="checkbox-02">Costituisco clausole
+                                                                                    vessatorie contenute nel presente Contratto che
+                                                                                    il Cliente, all'atto dell'accettazione, deve
+                                                                                    specificatamente
+                                                                                    approvare ai sensi e per gli effetti degli art.
+                                                                                    1341 e 1342 del Codice Civile, i seguenti
+                                                                                    articoli: 5.1 e 5.2 (Diritti e
+                                                                                    responsabilit&agrave; di
+                                                                                    Poste); Art. 6.1, 6.4, 6.6, 6.7, 6.10, 6.11
+                                                                                    (Responsabilit&agrave; dell'utente. Manleve.
+                                                                                    Risolutiva espressa.); 8.1 (Cessione del
+                                                                                    Contratto) e
+                                                                                    12.1 (Disposizioni finali).</label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+
+                                                            <fieldset>
+                                                                <legend class="sr-only">Condizioni Generali del Servizio Ritiro Digitale</legend>
+                                                                <div class="row">
+                                                                    <div class="col-sm-12">
+                                                                        <div class="box-rack box-cyan mt-2">
+                                                                            <div class="box-body">
+                                                                                <ul class="list-file list-black m-0">
+                                                                                    <li class="list-file-excel">
+                                                                                        <a href="#" title="Condizioni Generali del Servizio Ritiro Digitale lorem ipsum general conditions">Condizioni Generali del Servizio Ritiro Digitale</a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-group m-0">
+                                                                            <div class="form-check" role="presentation">
+                                                                                <input id="checkbox-03" type="checkbox" checked="">
+                                                                                <label class="control-label"
+                                                                                    for="checkbox-03">Attivo il servizio gratuito
+                                                                                    Ritiro Digitale per ritirare comodamente online
+                                                                                    i miei invii in giacenza. Ho letto ed accettato
+                                                                                    le relative Condizioni Generali del
+                                                                                    servizio.3</label>
+                                                                            </div>
+                                                                            <div class="form-check" role="presentation">
+                                                                                <input id="checkbox-04" type="checkbox">
+                                                                                <label class="control-label" for="checkbox-04">Il
+                                                                                    richiedente accetta specificatamente, anche ai
+                                                                                    sensi e per gli effetti degli artt. 1341 e 13.42
+                                                                                    del C.C., le seguenti clausole : artt. 3.2e 3.6
+                                                                                    (Attivazione e modalit&agrave; di erogazione del
+                                                                                    servizio); artt. 5.6, 5.7 e 5.8 (Obblighi,
+                                                                                    divieti e responsabilit&agrave; del Cliente); art. 6.2,
+                                                                                    6.3, 6.4 (Obblighi e responsabilit&agrave; di
+                                                                                    Poste Italiane); artt. 8.2 e 8.3 (Sospensione
+                                                                                    del servizio); artt. 9.1, 9.2 (Modifiche); art.
+                                                                                    10.2 (Risoluzione) art. 11.1 (Foro Competente);
+                                                                                    art. 14.2 e 14.3 (Applicazione del decreto
+                                                                                    legislativo 206/2005 codice consumo e diritto
+                                                                                    di recesso dei contratti conclusi a
+                                                                                    distanza).</label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+
+                                                            <fieldset>
+                                                                <legend class="sr-only">Informativa sulla privacy</legend>
+                                                                <div class="row">
+                                                                    <div class="col-sm-12">
+                                                                        <div class="box-rack box-cyan mt-2">
+                                                                            <div class="box-body">
+                                                                                <ul class="list-file list-black m-0">
+                                                                                    <li class="list-file-excel">
+                                                                                        <a href="#" title="Informativa sulla privacy lorem ipsum private information">Informativa sulla privacy</a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-group m-0">
+                                                                            <div class="form-check" role="presentation">
+                                                                                <input id="checkbox-05" type="checkbox" checked="">
+                                                                                <label class="control-label" for="checkbox-05">Ho
+                                                                                    preso visione dell'informativa sulla
+                                                                                    privacy</label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="main-pills main-pills-xs-basic mode-light">
+                                                <div class="main-pills-wrap">
+                                                    <div class="row">
+                                                        <div class="col-sm-12">
+                                                            <div class="row">
+                                                                <div class="col-sm-12">
+                                                                    <div class="box-editable-area mb-4">
+                                                                        <h2 class="area-heading mt-sm-0">Trattamento dei dati personali</h2>
+                                                                        <p>Autorizzazione al trattamento dei dati personali per le finalit&agrave; di seguito indicate:</p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <fieldset>
+                                                                <legend class="sr-only">Condizioni legend dati peronali</legend>
+                                                                <div class="row">
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-relative form-inline">
+                                                                            <p>Attivit&agrave; di marketing, indagini di mercato e sondaggi di
+                                                                                qualit&agrave; relativi ai servizi di Poste Italiane S.p.A. o delle societ&agrave; del
+                                                                                Gruppo Poste Italiane</p>
+                                                                            <fieldset>
+                                                                                <legend id="labelradioa01" class="sr-only">Consenso comunicazioni marketing PI automatizzate/tradizionali su prodotti PI/Soc.Gruppo</legend>
+                                                                                <div class="form-group">
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa1" type="radio" id="radioinline01" checked aria-labelledby="labelradioa01ok labelradioa01"/>
+                                                                                        <label id="labelradioa01ok" class="control-label" for="radioinline01">Accetto</label>
+                                                                                    </div>
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa1" type="radio" id="radioinline02" aria-labelledby="labelradioa01ko labelradioa01"/>
+                                                                                        <label id="labelradioa01ko" class="control-label" for="radioinline02">Non accetto</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </fieldset>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-relative form-inline">
+                                                                            <p>Attivit&agrave; di marketing, indagini di mercato e sondaggi di qualit&agrave; relativi ai servizi di soggetti terzi non appartenenti del Gruppo Poste
+                                                                                Italiane</p>
+                                                                            <fieldset>
+                                                                                <legend id="labelradioa02" class="sr-only">Consenso comunicazioni mkt PI automatizzate/tradizionali su prodotti di Terzi</legend>
+                                                                                <div class="form-group">
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa2" type="radio" id="radioinline03" checked aria-labelledby="labelradioa02ok labelradioa02"/>
+                                                                                        <label id="labelradioa02ok" class="control-label" for="radioinline03">Accetto</label>
+                                                                                    </div>
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa2" type="radio" id="radioinline04" aria-labelledby="labelradioa02ko labelradioa02">
+                                                                                        <label id="labelradioa02ko" class="control-label" for="radioinline04">Non accetto</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </fieldset>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-relative form-inline">
+                                                                            <p>Attivit&agrave; di profilazione della clientela e previo lo specifico consenso di cui ai punti 1 e/o 2, marketing personalizzato, indagici di mercato
+                                                                                e sondaggi di qualit&agrave; personalizzati</p>
+                                                                            <fieldset>
+                                                                                <legend id="labelradioa03" class="sr-only">Consenso alla profilazione da parte di PI</legend>
+                                                                                <div class="form-group">
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa3" type="radio" id="radioinline05" checked aria-labelledby="labelradioa03ok labelradioa03"/>
+                                                                                        <label id="labelradioa03ok" class="control-label" for="radioinline05">Accetto</label>
+                                                                                    </div>
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa3" type="radio" id="radioinline06" aria-labelledby="labelradioa03ko labelradioa03"/>
+                                                                                        <label id="labelradioa03ko" class="control-label" for="radioinline06">Non accetto</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </fieldset>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-12">
+                                                                        <div class="form-relative form-inline">
+                                                                            <p>Per comunicare i dati di profilazione finalizzate al marketing alle societ&agrave; del Gruppo Poste Italiane in modo da migliorare i loro servizi,
+                                                                                nonch&eacute; previo specifico consenso rilasciato alle stesse, per effettuare marketing, indagici di mercato e sondaggi di qualit&agrave; personalizzati</p>
+                                                                            <fieldset>
+                                                                                <legend id="labelradioa04" class="sr-only">Consenso comunicazioni dati profilazione da PI a Soc.Gruppo</legend>
+                                                                                <div class="form-group">
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa4" type="radio" id="radioinline07" checked aria-labelledby="labelradioa04ok labelradioa04"/>
+                                                                                        <label id="labelradioa04ok" class="control-label" for="radioinline07">Accetto</label>
+                                                                                    </div>
+                                                                                    <div class="form-check">
+                                                                                        <input name="gruppoaa4" type="radio" id="radioinline08" aria-labelledby="labelradioa04ko labelradioa04"/>
+                                                                                        <label id="labelradioa04ko" class="control-label" for="radioinline08">Non accetto</label>
+                                                                                    </div>
+                                                                                </div>
+                                                                            </fieldset>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </fieldset>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12">
+                                            <div class="btn-container btn-container-xs-center btn-container-flow clearfix">
+                                                <button type="submit" form="form-id060606" formaction="#" class="btn btn-primary btn-xs-expand">Conferma i tuoi dati</button>
+                                                <button type="button" class="btn btn-secondary btn-xs-expand">Indietro</button>
+                                                <button type="button" class="btn btn-default btn-xs-expand">
+                                                    <span class="icon">
+                                                        <svg focusable="false">
+                                                            <title>Lorem ipsum</title>
+                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#047a-inventory-m" href="/assets-da/core/img/iconset/sprite.svg#047a-inventory-m"></use>
+                                                        </svg>
+                                                    </span>
+                                                    Salva e continua dopo
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <aside aria-labelledby="side-help-title">
+        <div id="assistenza-side" class="side-offcanvas right-side-offcanvas side-offcanvas-close" role="complementary" tabindex="-1" aria-hidden="true" aria-label="lorem ipsum area assistenza">
+    
+    <button type="button" class="close close-side-offcanvas" aria-controls="assistenza-side" data-menu-pnl="assistenza-default-panel">
+        <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <title></title>
+                <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"
+                    href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi la barra dell'assistenza</span>
+    </button>
+
+    <div class="side-offcanvas-content">
+        <div id="assistenza-default-panel" class="offcanvas-panel offcanvas-panel-show">
+            <div class="side-offcanvas-content-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h2 class="title-large" id="side-help-title">Assistenza</h2>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <div class="panel-group panel-group-unique panel-group-accordion"
+                                        id="sidebar-accordionunique-00">
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-01">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-01" aria-expanded="true"
+                                                        aria-controls="sidebar-collapse-01" title="lorem ipsum">Lorem ipsum
+                                                        voce 01</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-01" class="panel-collapse collapse in nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-01">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. 
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-02">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-02" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-02" title="lorem ipsum">Lorem ipsum
+                                                        voce 02</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-02" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-02">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="panel">
+                                            <div class="panel-heading" role="presentation" id="sidebar-heading-03">
+                                                <h3 class="panel-title">
+                                                    <a class="accordion-toggle collapsed" role="button"
+                                                        data-toggle="collapse" data-parent="#sidebar-accordionunique-00"
+                                                        href="#sidebar-collapse-03" aria-expanded="false"
+                                                        aria-controls="sidebar-collapse-03" title="lorem ipsum">Lorem ipsum
+                                                        voce 03</a>
+                                                </h3>
+                                            </div>
+                                            <div id="sidebar-collapse-03" class="panel-collapse collapse nojs-block"
+                                                role="region" aria-labelledby="sidebar-heading-03">
+                                                <div class="panel-body">
+                                                    Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus
+                                                    terry richardson ad squid. 3 wolf moon officia aute, non cupidatat
+                                                    skateboard dolor brunch. Food truck quinoa nesciunt laborum eiusmod.
+                                                    Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid
+                                                    single-origin coffee nulla assumenda shoreditch et. Nihil anim
+                                                    keffiyeh helvetica, craft beer labore wes anderson cred nesciunt
+                                                    sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings
+                                                    occaecat craft beer farm-to-table, raw denim aesthetic synth nesciunt
+                                                    you probably haven't heard of them accusamus labore sustainable VHS.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="main-pills main-pills-basic">
+                                <div class="main-pills-wrap">
+                                    <h3>Scopri di pi&ugrave;</h3>
+                                    <ul class="list-arrow list-arrow-large fw-semibold">
+                                        <li><a title="lorem ipsum" href="#">Domande frequenti</a></li>
+                                        <li><a title="lorem ipsum" href="#">Video tutorial</a></li>
+                                        <li><a title="lorem ipsum" href="#">Recupero credenziali</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiedi aiuto all'assistente digitale</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Prover&agrave; a rispondere a tutte le tue domande,
+                                                                indicandoti la
+                                                                soluzione che stai cercando.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Chatta ora">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Chatta ora</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chatta ora</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-chatbot.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-chatbot@2x.png 2x"
+                                                            alt="Chatta ora">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Ti chiamiamo noi</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>Inserisci i tuoi dati e verrai ricontattato dai nostri
+                                                                operatori
+                                                                quando preferisci.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#"
+                                                                    title="Richiedi contatto">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Richiedi contatto</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Richiedi contatto</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-consulente.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-consulente@2x.png 2x"
+                                                            alt="Ti chiamiamo noi">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="panel panel-cards panel-cards-basic panel-cards-wizard">
+                                <div class="panel-wrap">
+                                    <div class="panel-heading">
+                                        <h3 class="cards-text-heading">Chiamaci al numero verde</h3>
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="row">
+                                            <div class="col-xs-12">
+                                                <div class="row">
+                                                    <div class="col-xs-7 col-sm-8">
+                                                        <div class="cards-content">
+                                                            <p>800.00.11.99 se vuoi assistenza sui servizi di Poste. Il
+                                                                numero
+                                                                &egrave; gratuito, attivo dalle ore 8:00 alle 20:00, dal
+                                                                luned&igrave; al sabato.</p>
+                                                            <div class="btn-container clearfix">
+                                                                <a class="btn btn-xs btn-default btn-link" href="#" title="Chiama">
+                                                                    <span class="icon">
+                                                                        <svg focusable="false">
+                                                                            <title>Chiama</title>
+                                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                                            </use>
+                                                                        </svg>
+                                                                    </span>Chiama</a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="col-xs-5 col-sm-4">
+                                                        <img loading="lazy" class="img-responsive"
+                                                            src="/assets-da/core/img/ico/ico-cloud-online.png"
+                                                            srcset="/assets-da/core/img/ico/ico-cloud-online@2x.png 2x"
+                                                            alt="Chiamaci">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div id="menu-profilo" class="side-offcanvas right-side-offcanvas side-offcanvas-close" role="complementary" tabindex="-1" aria-hidden="true" aria-label="lorem ipsum menu profilo">
+    <button type="button" class="close close-side-offcanvas" aria-controls="menu-profilo" data-menu-pnl="panel-profilo-default">
+        <span aria-hidden="true" class="icon icon-round icon-round-white">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <title>Ipsum</title>
+                <use xlink:href="/assets-da/core/img/iconset/sprite.svg#009a-close-m"></use>
+            </svg>
+        </span>
+        <span class="sr-only">Chiudi lorem ipsum profilo</span>
+    </button>
+    <div class="side-offcanvas-content side-offcanvas-content-fixed" style="background-image: url(/assets-da/core/img/bg/bg-sidebar-profilo@2x.png);">
+        <div class="side-offcanvas-content-wrap">
+            <div class="row">
+                <div class="col-xs-9">
+                    <div class="side-offcanvas-obj side-offcanvas-obj-intro">
+                        <span class="fs-small mb-2">La tua area personale</span>
+                        <h2 class="title-large mb-2 mb-sm-3" id="side-profile-title">Pierferdinando</h2>
+                        <span class="block">Il tuo profilo &egrave; di</span>
+                        <span class="block mb-3"><strong>Livello Forte (95&percnt;)</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="side-offcanvas-content">
+        <div id="panel-profilo-default" class="offcanvas-panel offcanvas-panel-show">
+            <div class="side-offcanvas-content-wrap">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="side-offcanvas-obj">
+                            <p class="my-0">Gestisci le tue credenziali e i tuoi dati</p>
+                            <div class="btn-container clearfix">
+                                <a class="btn btn-xs btn-default btn-link" href="/pages/posteit-area/private/myposte/profilo.shtml" title="Visualizza il tuo profilo">Vedi il tuo profilo
+                                    <span class="icon">
+                                        <svg focusable="false">
+                                            <title>Lorem ipsum</title>
+                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                            </use>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="box-summary box-rack box-cyan">
+                                <div class="box-body">
+                                    <div class="row row-fix">
+                                        <div class="col-xs-12">
+                                            <div class="form-group">
+                                                <span class="label-like stable" id="id-off-profilo-01">Il tuo consulente finanziario</span>
+                                                <p class="form-control-static" aria-describedby="id-off-profilo-01"><strong>Roberta Bianchi</strong></p>
+                                            </div>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <ul class="list-icon mt-0">
+                                                <li style="background-image: url(/assets-da/core/img/iconset/064a-sim-card-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-02">Email</span>
+                                                        <p class="form-control-static text-break" aria-describedby="id-off-profilo-02">roberta.bianchi@posteitaliane.it</p>
+                                                    </div>
+                                                </li>
+                                                <li style="background-image: url(/assets-da/core/img/iconset/066a-credit-card-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-03">Telefono</span>
+                                                        <p class="form-control-static" aria-describedby="id-off-profilo-03">+39 12345678</p>
+                                                    </div>
+                                                </li>
+                                                <li style="background-image: url(/assets-da/core/img/iconset/070a-local-shipping-2-m.svg);">
+                                                    <div class="form-group p-0 m-0">
+                                                        <span class="label-like stable" id="id-off-profilo-04">Ufficio Postale</span>
+                                                        <p class="form-control-static" aria-describedby="id-off-profilo-04">Roma Uff. Poste Viale Europa 175</p>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-xs-12">
+                                            <div class="btn-container clearfix">
+                                                <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1">Prenota un appuntamento
+                                                    <span class="icon">
+                                                        <svg focusable="false">
+                                                            <title>Lorem ipsum</title>
+                                                            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"
+                                                                href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m">
+                                                            </use>
+                                                        </svg>
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="side-offcanvas-obj">
+                            <div class="btn-container clearfix">
+                                <a class="btn btn-xs btn-default btn-link" href="#" title="Lorem ipsum 1"><span class="icon">
+                                    <svg focusable="false">
+                                        <title>Lorem ipsum</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#035a-logout-m"
+                                            href="/assets-da/core/img/iconset/sprite.svg#035a-logout-m">
+                                        </use>
+                                    </svg>
+                                </span>Esci
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    </aside>
+
+    <footer id="footer">
+
+        <div class="content content-footer content-footer-main">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            
+<h2 class="sr-only">Lorem ipsum footer titulum</h2>
+<div class="row my-3 my-sm-4">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-12 clearfix">
+                <div class="text-xs-center pull-sm-left wrap-logo mb-3 my-sm-2 me-sm-5">
+                    <img loading="eager" src="/assets-da/core/img/loghi/logo-poste-italiane-medium.png"
+                        srcset="/assets-da/core/img/loghi/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane"
+                        class="pull-sm-left">
+                </div>
+                <div class="text-xs-center text-sm-left pull-sm-left social-bar-container">
+                    <ul class="social-bar p-0">
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale FaceBook, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Facebook, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#503a-facebook-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Facebook</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Twitter, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Twitter, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#505a-twitter-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Twitter</span></a>
+                            </span>
+                        </li>
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Linkedin, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Linkedin, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#507a-linkedin-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Linkedin</span></a>
+                            </span>
+                        </li>
+
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Youtube, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Youtube, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#506a-youtube-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Youtube</span></a>
+                            </span>
+                        </li>
+                        
+                        <li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale Instagram, in una nuova finestra del browser"
+                                    href="#" target="_blank">
+                                    <svg focusable="false">
+                                        <title>Instagram, link etserno si apre in una nuova finestra del browser</title>
+                                        <use xlink:href="/assets-da/core/img/iconset/sprite.svg#504a-Instagram-c"></use>
+                                    </svg>
+                                    <span class="sr-only">Instagram</span></a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content content-footer content-footer-extra">
+            <div class="content-wrap">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row my-4">
+    <div class="col-sm-4">
+        <div class="text-xs-center text-md-left clearfix">
+            <a class="pull-sm-left" href="#" title="Sostenibilit&agrave;">
+                <img loading="lazy" src="/assets-da/core/img/loghi/crescere-sostenibili.png" srcset="/assets-da/core/img/loghi/crescere-sostenibili@2x.png 2x" alt="Crescere Sostenibili">
+            </a> 
+        </div>
+    </div>
+    <div class="col-sm-8">
+        <div class="clearfix">
+            <div class="base-footer mt-3 mt-sm-0">
+                <div class="clearfix">
+                    <ul class="list-unstyled pull-sm-right">
+                        <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                        <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Lorem ipsum Cookie">Preferenze Cookie</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button class="btn btn-cta btn-primary back-to-top">
+    <span class="icon">
+        <svg focusable="false">
+            <title>Lorem ipsum nuncque su</title>
+            <use xlink:href="/assets-da/core/img/iconset/sprite.svg#007b-expand-less-m"></use>
+        </svg>
+    </span>
+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+<!-- jQuery -->
+<script src="/assets-da/vendor/jquery/jquery.min.js"></script>
+
+<!-- Tutti gli altri Js -->
+<script src="/assets-da/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+<!-- vendors di default -->
+
+<script src="/assets-da/vendor/accessible-slick/js/slick.min.js"></script>
+
+<!-- Script -->
+<script src="/assets-da/core/js/utilita.js"></script>
+<script src="/assets-da/core/js/poste-it.js"></script>
+<script src="/assets-da/core/js/start-script.js"></script>
+
+<!-- rimuovere dal template -->
+<script src="/data/js/kit.js"></script>
+
+        
+    </footer>
+
+
+</body>
+
+</html>

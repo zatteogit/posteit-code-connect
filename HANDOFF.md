@@ -33,8 +33,10 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   larghezza con due soglie (600 fino a 991, 900 da 992). Le soglie sono **due, entrambe di
 >   Bootstrap**: 25 regole su 34 sono del vendor. L'asse `breakpoint` di `.atom/modal-header`
 >   è stato **ritirato**: le sue due varianti erano identiche fra loro.
->   Aperture dichiarate: l'asse `size`, le forme `.modal-basic` (l'unica resa in produzione) e
->   senza header.
+>   **Aperture chiuse subito dopo** (atto 34): asse `form = default | lg | basic` con matrice
+>   **sparsa** — `form=lg` solo a md e lg, perché sotto 992 una `.modal-lg` è larga quanto una
+>   normale — più `show-header` e `kind` sull'header. La sparsità **è** il modo in cui la
+>   matrice dice la regola.
 > - **Restano nel perimetro**: `.pattern/card/wizard`, `.atom/slider-item`,
 >   `.atom/table/caption`.
 >

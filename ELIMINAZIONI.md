@@ -2620,3 +2620,55 @@ Board `Overlays` riletta in call separata: due sezioni, margini **80/80/80/80** 
 aveva 201, `Modals` **−110,1**, cioè un componente fuori dai bordi), zero sovrapposizioni.
 `figma connect parse` esce 0 su **262** template, col template dell'header ripuntato sul nodo
 nuovo.
+
+---
+
+## Trentaquattresimo atto (05/08): chiudere le aperture, e una che era già chiusa
+
+Direttiva dell'utente: **non lasciare cose aperte dietro**. Ripresa voce per voce di quanto
+dichiarato aperto negli atti 31-33.
+
+### La modale, completata
+
+- **`form = default | lg | basic`**, e la matrice è **volutamente sparsa**: 10 varianti, non
+  12. `form=lg` esiste solo a `md` e `lg`, perché **sotto 992 una `.modal-lg` è larga quanto
+  una normale** — crearla a xs e sm avrebbe prodotto due varianti identiche alle sorelle,
+  cioè esattamente il difetto che l'atto 33 aveva appena tolto dall'header. La sparsità
+  **è** il modo in cui la matrice dice la regola del kit.
+- **`form=basic`**: header trasparente senza `border-bottom` e con `padding-bottom` 8, body
+  con 8 invece di 16, **niente footer**, e il contenuto dell'header che non è un
+  `.modal-title` ma uno `span.kind.text-note` 16/24 `#5D5E61` — altezza **56** contro 70,14.
+  È l'unica forma che una pagina di **produzione** renda davvero.
+- **`show-header` BOOLEAN** per la modale di `login.shtml`, che non ha intestazione: col
+  booleano a `false` il raggio 6 in alto torna a essere quello del riquadro.
+- `.atom/modal-header` è tornato un set, ma su **l'asse che discrimina**: `kind = default |
+  basic`. Il confronto con l'atto 33 è il punto: lo stesso componente ha perso un asse che
+  non distingueva niente e ne ha guadagnato uno che distingue tre proprietà insieme.
+
+### L'etichetta del boxed: risolta togliendo, non aggiungendo
+
+La divergenza chiedeva «serve una property TEXT `label`». Il testo però **vive già** nel
+controllo annidato `toggle/single/checkbox-radio`, che ha la sua `value`: il template ora la
+legge da lì. Aggiungerne una seconda sul genitore avrebbe creato l'ennesima **property
+duplicata fra genitore e figlio** — la categoria A5 di `DIVERGENZE-FIGMA.md`, che questa
+sessione ha passato la giornata a ridurre.
+
+> **Una divergenza che chiede «serve una property» va letta due volte**: a volte la property
+> serve davvero, a volte esiste già un livello più sotto e ciò che manca è il collegamento.
+
+### La voce che era già chiusa
+
+`PIANO.md` diceva: «`link/lever` costruito; restano soltanto le sue sostituzioni nelle
+composizioni che usano ancora `Link-switch` esterno». Censite tutte le page: **23 istanze,
+tutte già sul `link/lever` locale** (`remote: false`), e **zero** istanze di un `Link-switch`
+esterno. Il lavoro era stato fatto e la voce non era stata aggiornata.
+
+> È la terza volta in due giorni che una voce di backlog descrive uno stato che non esiste
+> più (le prime due: la collection `Utility`, e i «191 consumatori» dell'atto 24). **Una voce
+> di backlog è un'ipotesi con una data, e il primo passo del lavoro è rimisurarla** — qui il
+> costo della rimisura è stato una call, e ha risparmiato un intervento inutile.
+
+### Cancello
+
+Board `Overlays` riletta in call separata: due sezioni, margini 80/80/80/80, zero
+sovrapposizioni. `figma connect parse` esce 0 su **262** template.

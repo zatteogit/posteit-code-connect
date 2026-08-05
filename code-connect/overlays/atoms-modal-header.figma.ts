@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11961-71
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11964-70
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-modal.html
 // component=.atom/modal-header
 import figma from 'figma'
@@ -23,6 +23,15 @@ const instance = figma.selectedInstance
 // larghezze, `.modal-header` è alto **70,14 a tutte** e non cambia di un pixel.
 // Le sue due varianti erano identiche fra loro, e la larghezza la decide
 // `.modal-dialog` (o `.modal-lg`), che sta più in alto.
+//
+// Al suo posto `kind`, che è la sola differenza vera fra le forme del kit:
+// `.modal-basic` (core.css:9800-9805) toglie il fondo giallo E il border-bottom
+// E porta il padding-bottom da 16 a 8, e il suo contenuto non è un
+// `.modal-title` ma uno `span.kind.text-note` — tre cose che viaggiano insieme.
+const kind = instance.getEnum('kind', {
+  default: '',
+  basic: 'modal-basic',
+})
 
 // L'icona di chiusura è un'istanza dello sprite già mappata: la risolvo per id
 // Code Connect invece di riscrivere l'<svg>. `findConnectedInstance` torna un
@@ -70,6 +79,6 @@ export default {
   id: 'atoms-modal-header',
   metadata: {
     nestable: true,
-    props: {},
+    props: { kind },
   },
 }

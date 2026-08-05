@@ -32,6 +32,14 @@ const isRecommended = instance.getEnum('type', {
 })
 
 // Il tag è un figlio già mappato: lo riuso invece di riscrivere lo <span>.
+// L'etichetta e' il `value` del controllo annidato: nel kit il testo sta DENTRO
+// la <label> del `.form-check`, che e' emessa dal figlio. Lo risolvo per id Code
+// Connect. `findConnectedInstance` torna un ErrorHandle truthy in caso di
+// fallimento, non `null`: per questo il controllo e' su `type === 'INSTANCE'`.
+const control = instance.findConnectedInstance('toggle-single-checkbox-radio')
+const label =
+  control && control.type === 'INSTANCE' ? control.getString('value') : 'Etichetta opzione'
+
 const tag = instance.findConnectedInstance('atom-tag')
 let tagCode
 if (isRecommended && tag && tag.type === 'INSTANCE') {
@@ -57,7 +65,12 @@ const subtitleBlock = hasSubtitle ? figma.code`<div class="ms-5 ps-1">${subtitle
 // 1) REFUSO NEL VALORE — CORRETTO. Il valore dell'enum `type` si chiamava
 //    `reccomended`; è stato rinominato `recommended` (due `m`) in Figma.
 //    Stesso refuso già corretto su `Card/detailed/bg` (property, non valore).
-// 2) MANCA L'ETICHETTA. Il componente ha una property TEXT per il SOTTOTITOLO ma
+// 2) ~~Manca l'etichetta~~ RISOLTA il 05/08 senza aggiungere una property: il
+//    testo principale vive nel controllo annidato `toggle/single/checkbox-radio`,
+//    che ha gia' la sua property TEXT `value`, e lo leggo da li'. Aggiungerne una
+//    seconda sul genitore avrebbe creato l'ennesima property duplicata fra
+//    genitore e figlio (`DIVERGENZE-FIGMA.md` A5), da tenere allineata a mano.
+// 2b) NOTA STORICA. Il componente ha una property TEXT per il SOTTOTITOLO ma
 //    non per il testo principale dell'opzione ("Paga ora", "Paga con una ricarica
 //    SIM"), che è la cosa che l'utente sceglie. Emetto un segnaposto. Serve una
 //    property TEXT `label`.
@@ -87,7 +100,7 @@ export default {
             <input name="boxed-group-01" type="radio" id="boxed-01"${
               selected ? ' checked' : ''
             } aria-labelledby="boxed-01-label boxed-group-01-legend">
-            <label id="boxed-01-label" class="control-label" for="boxed-01">Etichetta opzione${labelTag}</label>
+            <label id="boxed-01-label" class="control-label" for="boxed-01">${label}${labelTag}</label>
             ${acceptanceMarks}
             ${subtitleBlock}
           </div>
