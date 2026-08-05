@@ -4622,3 +4622,70 @@ nel template.
 
 Le altre due risposte confermano quel che era già stato fatto: `State=hover` resta com'è, spiegato nel
 template; e `advantage` **segue il kit**, cioè va spezzato in due — lavoro aperto, 75 istanze.
+
+---
+
+## Sessantottesimo atto (05/08): «seguiamo il kit», e il kit dice non spezzare
+
+Ultima delle quattro risposte. La voce proponeva di spezzare `.building-blocks/advantage` perché
+«copre due ancore», e la direttiva era **seguire il kit**. Seguito, l'esito è l'opposto della proposta.
+
+### Le due ancore non sono due contenitori
+
+Il markup, negli include che la descrizione stessa citava:
+
+```html
+<!-- cards-detailed-recommended-01.html:26 -->
+<div class="advantage-detail-spec pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left">
+  <p class="price-info fs-small">A partire da</p>
+  <p class="price-detail text-emphasis"><span class="price-value">9</span>…</p>
+
+<!-- cards-detailed-levelrange-01.html:26 -->
+<div class="advantage-detail-spec pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left">
+  <div class="level-detail">
+    <p class="level-spec">…</p><ul class="level-range"><li class="level-value">…</li></ul>
+```
+
+**Lo stesso div, le stesse classi, due contenuti alternativi.** `.price-info` e `.level-range` non sono
+due ancore del componente: sono ciò che il contenitore ospita. Un contenitore, un componente — e l'asse
+`type` **è** la forma fedele.
+
+> **Una descrizione che nomina i contenuti al posto del contenitore genera la proposta di spezzare il
+> contenitore.** La voce di backlog non era sbagliata per disattenzione: era la conclusione corretta
+> della premessa che la descrizione le forniva. Correggere la descrizione era il lavoro; la
+> ristrutturazione non serviva.
+
+Rinominato `.building-blocks/advantage-detail-spec/contenitore`, che lo mette accanto ai due fratelli
+`/riga` e `/boxed` — già intitolati alla classe vera — e riscritta la descrizione perché nomini il
+contenitore, con i contenuti come *varianti* e non come ancore.
+
+### L'`id` Code Connect non segue il nome
+
+`id: 'building-blocks-advantage'` è rimasto. Non è una dimenticanza: è referenziato da **tre** altri
+template (`hero-scheda-prodotto-elenco`, `building-blocks-card-details-content`, `card-detailed-bg`)
+via `findConnectedInstance` e `codeConnectId()`, e cambiarlo li romperebbe **in silenzio** —
+`findConnectedInstance` restituisce un ErrorHandle *truthy*, non un errore.
+
+> **Il nome descrive, l'id referenzia.** Il primo deve seguire il kit; il secondo deve seguire i suoi
+> consumatori. Rinominarli insieme «per coerenza» avrebbe rotto tre template per un guadagno estetico.
+
+### E una misura che ribalta il ritratto del componente
+
+Delle 75 istanze: **69 su `type=value`**, **6 su `value small`**, e **zero** su `level`, `word`,
+`word small`. Cioè la descrizione nominava come ancore **proprio le due varianti che nessuno usa**, e
+non nominava affatto quella che ne ha 69.
+
+Le varianti a zero istanze **restano**: l'ancora è viva e di produzione — `gamma.shtml` include il
+markup del level-range. Zero istanze non è un argomento per ritirare (§9), e qui non lo è di sicuro.
+
+### Nota sul gate: ha segnalato un difetto che era del dato, non del file
+
+`check_template_props` ha riportato `Focus Ring` come «letta ma non dichiarata». Vero rispetto al
+**dump**, che era di stamattina — prima che la property esistesse. Rigenerato interrogando i 256
+node-id citati dai template, e il controllo torna pulito su **163 confronti** (93 saltati perché di un
+altro fileKey: le icone).
+
+> **Un controllo che confronta il codice con una fotografia del file invecchia con la fotografia.**
+> Il gate ha fatto esattamente il suo mestiere — ha trovato una divergenza fra template e componente —
+> ma la divergenza era fra template e *dump*. Rigenerare il dump è parte dell'esecuzione del gate, non
+> un passo separato: finché non lo è, ogni scrittura di property produce un falso positivo al giro dopo.
