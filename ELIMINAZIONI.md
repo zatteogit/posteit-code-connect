@@ -3464,3 +3464,38 @@ rendono entrambe niente, ed è il comparatore a distinguerle, non Figma.
 
 > E un fatto utile per lo swap che verrà: il pin `Theme=dark` sta **sull'istanza**, non su un
 > antenato. Dopo `swapComponent` va ri-applicato lì, non sul contenitore.
+
+---
+
+## Quarantasettesimo atto (05/08): i due parametri a metà
+
+Le due lacune che il controllo dell'atto 45 aveva scoperto **lato codice** erano lacune di
+**disegno**: in entrambi i casi il nodo dell'icona c'era, e non era esposto.
+
+- **`text-field`**: `has-trailing-icon` accendeva un'icona che nessuna property poteva
+  scegliere. Aggiunta `Icon Type` (INSTANCE_SWAP) e agganciata a **tutte e 16** le varianti —
+  il nodo `Icon` era già presente in ognuna, identico. Ripristinata l'emissione dell'addon, che
+  senza icona risolta cadeva per intero.
+- **`.building-blocks/list/item`**: aggiunta `Icon Type` e agganciata alla **sola** variante
+  `family=icon`. Nelle altre il glifo non è contenuto ma **semantica della famiglia** — `check`
+  porta la spunta, `arrow` la freccia, `file` il documento — e renderlo scambiabile sarebbe
+  stato un parametro che invita a sbagliare. Figma non ha property condizionali: la property
+  compare su tutte le varianti e governa solo dove il disegno la usa, ed è la forma onesta.
+
+> **I valori del vecchio enum erano giusti; mancava solo la property.** Il template elencava
+> `sim`, `card`, `shipping` e il kit, misurato, usa esattamente `064a-sim-card-m`,
+> `066a-credit-card-m`, `070a-local-shipping-2-m` — quattro occorrenze ciascuno, in
+> `right-side-offcanvas-profilo.html` e nelle pagine `form-generic`. Chi aveva scritto quel
+> blocco aveva guardato il kit e non Figma.
+
+Due dettagli che valgono per la prossima volta:
+
+- **il default di un `INSTANCE_SWAP` è un `node id`, non una `key`.** Passando `main.key` l'API
+  risponde `Property value is incompatible with component property type`, che non lo dice. La
+  risposta stava in casa: leggere la stessa property su un componente già fatto bene
+  (`button/default/on-light` dichiara `defaultValue: "10528:15802"`) l'ha risolta in una lettura.
+- **il nome del file dell'icona si deriva dal legame.** Qui il kit non usa lo sprite ma un file
+  separato (`background-image: url(…/<nome>.svg)`), e il template ricava `<nome>` dal
+  `codeConnectId()` dell'istanza scambiata (`icon-<id>`) invece di riscriverlo: una rinomina
+  dell'icona non lascia dietro una stringa morta. È la regola delle etichette dei campioni,
+  applicata a un URL.

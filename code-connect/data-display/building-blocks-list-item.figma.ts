@@ -82,19 +82,36 @@ const isLink = instance.getEnum('link', {
 // `family=icon`, e finché non compariva su tutte le varianti l'intero component
 // set era in stato di errore. Mappa a stringa vuota, e il `background-image` non
 // viene emesso.
-// ⚠ LA PROPERTY `icon` NON ESISTE SUL COMPONENTE. Le property dichiarate sono
-// `label`, `meta`, `show-meta`, `family`, `state`, `tone`, `link`: nessuna
-// sceglie il glifo. Questo `getEnum` restituiva quindi `undefined` per ogni
-// istanza, e l'emissione finiva con `background-image: url(…/undefined.svg)` —
-// markup rotto, non markup incompleto. La nota qui sopra («esiste perché Figma
-// non ammette property condizionali») descriveva un'intenzione, non il
-// componente: o non è mai stata creata, o è stata tolta.
-// Trovata il 05/08 dal controllo `tools/check_template_props.mjs`.
-// Finché in Figma non c'è un parametro per il glifo, NON emetto uno sprite
-// inventato: meglio nessuna icona che l'icona sbagliata. La lacuna è di disegno
-// ed è registrata in PIANO.md e nelle DIVERGENZE qui sotto.
+// IL GLIFO ARRIVA DALLA PROPERTY, E IL NOME DEL FILE SI DERIVA DAL LEGAME.
+// Storia, perché la forma di questo blocco è la conclusione: fino al 05/08 qui
+// c'era un `getEnum('icon', …)` su una property che NON ESISTEVA — restituiva
+// `undefined` e l'emissione finiva con `background-image: url(…/undefined.svg)`,
+// markup rotto e non incompleto. Trovato dal controllo
+// `tools/check_template_props.mjs`.
+//
+// La property è stata aggiunta come INSTANCE_SWAP `Icon Type`, e agganciata
+// alla SOLA variante `family=icon`: nelle altre famiglie il glifo non è
+// contenuto ma semantica della famiglia (`check` porta il segno di spunta,
+// `arrow` la freccia, `file` il documento), e lasciarlo scambiare sarebbe stato
+// un parametro che invita a sbagliare.
+//
+// Il kit qui NON usa lo sprite: mette un `<li style="background-image:
+// url(/assets-da/core/img/iconset/<nome>.svg)">`, cioè un file separato il cui
+// nome coincide con l'id dell'icona. Misurato il 05/08: nel kit i glifi sono
+// TRE — `064a-sim-card-m`, `066a-credit-card-m`, `070a-local-shipping-2-m`,
+// quattro occorrenze ciascuno, in `right-side-offcanvas-profilo.html` e nelle
+// pagine `form-generic` — cioè esattamente i tre che il vecchio enum elencava:
+// i valori erano giusti, mancava la property.
+// Il nome si ricava dal `codeConnectId()` dell'istanza scambiata (`icon-<id>`)
+// invece di essere riscritto qui: così una rinomina dell'icona non lascia
+// dietro una stringa morta.
 const ICONSET = '/assets-da/core/img/iconset'
-const iconFile = ''
+const iconSwap = instance.getInstanceSwap('Icon Type')
+let iconFile = ''
+if (iconSwap && iconSwap.type === 'INSTANCE') {
+  const ccId = iconSwap.codeConnectId()
+  if (ccId && ccId.indexOf('icon-') === 0) iconFile = ccId.slice(5)
+}
 
 // La famiglia `applfunction` contiene un bottone. Lo risolvo per id Code Connect
 // invece che per nome layer, così il template non si rompe se in Figma il layer
