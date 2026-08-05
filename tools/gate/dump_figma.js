@@ -87,11 +87,22 @@ function ancoraDi(desc) {
 }
 
 const famiglie = [];
+// Il deduplicatore tiene un Set di id e NON ispeziona i record già scritti: quelli
+// sono array posizionali, e un `famiglie.some(f => f.id === nodo.id)` su un array
+// confronta `undefined` con un id — non trova mai niente e non fallisce mai.
+// È successo: convertendo il dump a record posizionali il predicato è rimasto
+// quello degli oggetti, i 4 componenti sciolti di Feedback (che stanno sia in
+// `page.children` sia nel risultato di `findAllWithCriteria`) sono stati contati
+// due volte, e il totale è passato da 171 a 175 famiglie senza che nessuno
+// avesse creato niente. L'ha trovato il cancello stesso, confrontando due
+// esecuzioni: è la ragione per cui un censimento va rieseguito, non riletto.
+const visti = new Set();
 for (const nodo of page.children.concat(page.findAllWithCriteria({ types: ['COMPONENT_SET', 'COMPONENT'] }))) {
   if (nodo.type !== 'COMPONENT_SET' && nodo.type !== 'COMPONENT') continue;
   // una variante non è una famiglia: la famiglia è il set che la contiene
   if (nodo.type === 'COMPONENT' && nodo.parent && nodo.parent.type === 'COMPONENT_SET') continue;
-  if (famiglie.some(f => f.id === nodo.id)) continue;
+  if (visti.has(nodo.id)) continue;
+  visti.add(nodo.id);
 
   const varianti = nodo.type === 'COMPONENT_SET' ? nodo.children : [nodo];
   let primitivi = 0, nodi = 0;

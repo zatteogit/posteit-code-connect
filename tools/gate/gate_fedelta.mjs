@@ -172,8 +172,16 @@ if (!dump.length) { console.error('Nessun dump in ' + relative(ROOT, DUMPS)); pr
 
 const righe = []
 const problemiTavola = []
+const eta = []
 for (const f of dump) {
   const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
+  // L'ETÀ DEL DUMP va detta. Un dump è una fotografia presa a un certo istante:
+  // se correggi il file Figma dopo averla presa, il cancello continua a
+  // riportare il difetto corretto — ed è successo al primo giro, con
+  // `Action › Button groups` segnalata come storta mezz'ora dopo che era stata
+  // raddrizzata. Il cancello non può saperlo da sé; può però dire quando ha
+  // guardato, e lasciare che sia chi legge a diffidare.
+  eta.push({ page: d.page, quando: statSync(join(DUMPS, f)).mtime })
   // Il dump arriva in RECORD POSIZIONALI con intestazione `campi`: vedi il
   // commento in `dump_figma.js` — con gli oggetti, Containment sfondava il tetto
   // di 20 kb della risposta di `use_figma` e andava ricucito a mano.
@@ -271,6 +279,10 @@ if (problemiTavola.length) {
 
 // La copertura del cancello: quello che NON guarda, detto ad alta voce.
 const misurabili = righe.filter(r => r.misurabile).length
+eta.sort((a, b) => a.quando - b.quando)
+const spread = (eta[eta.length - 1].quando - eta[0].quando) / 60000
+console.log(`\nETÀ DEI DUMP — il più vecchio ${eta[0].page}, il più recente ${eta[eta.length - 1].page}, ${Math.round(spread)} minuti di scarto`)
+if (spread > 30) console.log(`  ⚠ più di mezz'ora fra la prima e l'ultima fotografia: un difetto corretto dopo la sua fotografia viene ancora riportato, e uno introdotto dopo non si vede.`)
 console.log(`\nCOPERTURA DEL CANCELLO`)
 console.log(`  famiglie confrontabili con la resa del kit: ${misurabili}/${righe.length} (serve @ancora sel="…" pagina="…")`)
 console.log(`  NON coperto: la resa vera (geometria, colori, tipografia) di ${righe.length - misurabili} famiglie;`)

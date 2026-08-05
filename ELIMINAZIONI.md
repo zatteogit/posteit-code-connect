@@ -5479,3 +5479,95 @@ con loro. Section rifilata da 13 739 a **13 515**; cancello a due livelli pulito
 > `back-sm-xs` prometteva «esisto a sm e xs»; nel kit l'unico elemento simile esiste **da sm in
 > su**. Il nome ha retto per mesi perché nessuno l'ha letto come una previsione falsificabile —
 > ed è esattamente ciò che era.
+
+---
+
+## Ottantesimo atto (05/08, notte): il cancello gira, e i primi due difetti che trova sono suoi
+
+Scelta dell'utente: prima il cancello, poi la lista rossa. Costruito
+(`tools/gate/dump_figma.js` + `gate_fedelta.mjs`) ed eseguito.
+
+### Il verdetto di partenza
+
+**167 famiglie su 9 page — 0 verde, 151 giallo, 16 rosso.**
+
+Zero verde non vuol dire che sia tutto rotto: vuol dire che **nessuna famiglia porta
+un'ancora misurabile**, cioè che il cancello oggi non sa confrontare la resa di
+nessuna di esse col kit. È il punto di partenza onesto del ratchet, ed è il numero
+che deve salire. I 16 rossi sono quasi tutti la stessa cosa — 14 descrizioni **senza
+ancora** e 2 con un'ancora che nel kit **non si trova**: non difetti di resa, ma
+famiglie di cui il file non sa dire a che cosa corrispondano.
+
+### I due difetti che ha trovato in sé stesso
+
+**Il primo l'ha trovato chi lo ha eseguito.** Con record a oggetti la page
+`Containment` sfondava il tetto di **20 kb** della risposta di `use_figma`, e andava
+spezzata in due chiamate e ricucita a mano. Il 58% del payload erano i **nomi delle
+chiavi**, ripetuti 54 volte. Un dump ricucito a mano non è più il risultato verbatim
+di una chiamata — cioè non è più riproducibile, che è l'unica ragione per cui quello
+script esiste. Passato a record posizionali: `Containment` è scesa da 20 892 a
+**9 154** caratteri, e il gate ora **rifiuta** i dump nel formato vecchio invece di
+interpretarli.
+
+**Il secondo l'ha trovato il cancello stesso, confrontando due esecuzioni.** Fra la
+prima e la seconda, `Feedback` è passata da 17 a **21 famiglie** e quattro componenti
+comparivano **due volte** nella lista rossa, senza che nessuno avesse creato niente.
+Causa: convertendo il dump a record posizionali, il deduplicatore è rimasto quello
+degli oggetti — `famiglie.some(f => f.id === nodo.id)` su un **array** confronta
+`undefined` con un id, non trova mai niente e **non fallisce mai**. I nodi che stanno
+sia in `page.children` sia nel risultato di `findAllWithCriteria` — cioè esattamente
+i componenti sciolti al primo livello — venivano contati due volte.
+
+> **Un censimento va rieseguito, non riletto — e questa ne è la dimostrazione più
+> netta possibile.** Il difetto non era visibile *dentro* un'esecuzione: 175 famiglie
+> è un numero perfettamente plausibile. È diventato visibile solo mettendo due
+> fotografie una accanto all'altra. Un rapporto compilato a mano non ha questa
+> proprietà, per costruzione: non c'è nessuna seconda esecuzione con cui confrontarlo.
+
+### I difetti di tavola, trovati e chiusi
+
+`Action › Button groups` aveva il margine destro a **72,5** — sezione rifilata e fila
+rifluita a gutter 200 esatti (0 / 1098 / 2353), prima normalizzando e poi rifilando,
+perché normalizzare cambia le larghezze. `Feedback › Progress` era alta **132** di
+troppo. `Feedback › Messages` **5 336** di troppo, e non l'ho toccata subito: i
+quattro componenti sciolti stavano geometricamente dentro il suo rettangolo senza
+esserne figli, e rifilarla prima li avrebbe lasciati a metà fuori.
+
+Aggiunta una **tolleranza di 1px** sul margine, dichiarata nel codice: il contenuto ha
+larghezze frazionarie vere (`link/lever` rende 29,25 perché il kit gli dà
+`line-height: 29.008`), e pretendere l'uguaglianza esatta darebbe un rosso permanente
+e insopprimibile — il modo più rapido per insegnare a ignorare un cancello.
+
+E il gate ora dichiara l'**età dei dump**: una fotografia presa prima di una
+correzione continua a riportarla. È successo al primo giro, con `Button groups`
+segnalata storta mezz'ora dopo essere stata raddrizzata.
+
+### I quattro componenti sciolti: la misura dà una terza risposta
+
+Erano `state=danger|warning|success|info, breakpoint=xs`, 328 di larghezza, zero
+istanze, nessuna descrizione, e **strutturalmente identici** alle varianti `sm` di
+`box-message/default/large`. Delle due l'una: le sue `xs` mai unite, oppure avanzi.
+
+Misurato dal DOM (392 viewport da 320 a 1440): **il kit rende «large» sotto 768
+identico a come lo rende sopra** — stesso padding, stesso raggio, stesso bordo — e
+l'unica cosa che cambia è la larghezza, che è **quella del contenitore**
+(`box = genitore − 24` su tutti i 392 campioni). Il numero che chiude la questione:
+il box misura **328 a viewport 386** e **585 a viewport 643**, **entrambi dentro
+`xs`**. Non sono due breakpoint: sono la stessa retta campionata due volte a caso.
+
+Quindi né unire né lasciar stare: i quattro sono duplicati a una larghezza arbitraria
+di varianti che già esistono, e sono stati **rimossi** con una guardia che verifica
+zero istanze, nessuna descrizione, e **il fill uguale a quello della gemella nel set**
+— perché il fill è la firma dello stato. Poi `Messages` rifilata: 7 492 → **2 156**.
+
+Ma la conseguenza vera è più grande, e va in una voce: **l'asse `breakpoint` di quella
+famiglia è inerte.** Nessuna proprietà del box varia col breakpoint; a xs il
+contenitore è fluido, quindi la forma giusta è `FILL`, non una variante per
+larghezza. Vale per tutti e tre i set (`large`, `medium`, `small`).
+
+> **La firma che avevo scelto per riconoscere la famiglia non discriminava.** Avevo
+> indicato il padding `24/56/24/56` come «l'impronta più riconoscibile»: è di
+> `.box-messages` **base**, e vale identica su `medium`. Il discriminante misurato è
+> un altro — la croce a **22,59** dal bordo contro **19,39**, e `box-body margin-top`
+> 20 contro 0. **Un'impronta la si sceglie dopo aver verificato che separi**, non
+> perché è vistosa.
