@@ -2939,3 +2939,67 @@ mai trovato: è il cancello di pagina a trovarli, ed è il passo che si salta.
 
 `Section` e `Input` riverificate in call separata: page da (0,0), nove sezioni a `y=0`,
 gutter 200, margini **80/80/80/80** ovunque, zero sovrapposizioni, zero materiale sciolto.
+
+---
+
+## Trentanovesimo atto (05/08): lo slider, e un'ancora del censimento che indicava un elemento che non esiste
+
+Misure in `scratchpad/kit-misure-residui.md`, sezione 2.
+
+### L'ancora era sbagliata, e il componente era giusto
+
+Il censimento registrava `.atom/slider-item` come «`<option>` dentro `<datalist>` di
+`.form-range`». Misurato: quegli `<option>` **non renderizzano** — rect **0×0**, zero client
+rect, `checkVisibility()` **false**, e il `<datalist>` genitore è `display: none`. Con
+**controllo positivo nella stessa passata**: un `<option>` creato a runtime e appeso a un
+`<div>` misura **14,28 × 25**. Lo screenshot a 4x dell'intera area slider contiene **solo**
+`#FFFFFF`, `#ADB5BD` e `#0047BB`: nessun tick.
+
+E c'è un **secondo motivo indipendente**: due `<datalist>` su tre non sono nemmeno collegati
+— `list="marcator0"` contro `id="marcatori0"`, un refuso del kit alle righe 723 e 739 — quindi
+`input.list` è `null`.
+
+Ma il componente **non modella l'`<option>`**: modella il **pomello**, che renderizza ed è
+corretto (24×24 `#0047BB`). L'ancora sbagliata stava nel censimento, non nella libreria.
+
+> **Un'ancora sbagliata è più pericolosa di un'ancora mancante.** Una famiglia senza ancora
+> finisce in una lista di cose da verificare; una con l'ancora sbagliata è «a posto» e non
+> viene più guardata — e qui avrebbe portato al ritiro di un componente giusto, perché
+> l'elemento citato davvero non esiste. Il controllo che serviva era leggere la descrizione
+> del componente **accanto** alla riga del censimento: dicevano due cose diverse.
+
+### Tre correzioni sui valori
+
+| | Figma | il kit |
+|---|---|---|
+| traccia riempita | 6,4 | **6** |
+| traccia vuota | 3,2 | **4** |
+| traccia riempita da disabilitato | `#909194` | **resta `#0047BB`** — il kit non la grigia |
+| bolla del valore | 24×24, fondo **bianco** | **41,56 × 28**, fondo **trasparente**, a `top: −32` |
+
+Le due tracce **condividono il bordo alto, non il centro**: non sono concentriche. E il
+vettore dentro ciascuna sbordava dal proprio box (10,24 dentro 6,4): riportato alla misura
+del box, `absoluteRenderBounds` ora coincide con la geometria dichiarata.
+
+Niente varia col breakpoint: le uniche `@media` che toccano la famiglia sono `print` e
+`prefers-reduced-motion`.
+
+### Quel che resta dei tre residui, e non è più «demo»
+
+Le altre due misure hanno spostato entrambe le famiglie **fuori** dal perimetro demo:
+
+- **`.pattern/card/wizard` è di produzione.** L'ancora dichiarata (`cards-wizard-01.html`) è
+  inclusa da **una sola pagina**, la demo; la copia vera sta **inline** in
+  `includes-da/navigation/right-side-offcanvas.html`, inclusa da **~50 pagine di
+  produzione** — e le due copie **non sono uguali**: la produzione ha `panel-cards-basic`,
+  che azzera fondo, bordo, ombra e padding. In più `.panel-cards-wizard` ha **zero regole
+  CSS** in tutti i fogli (controllo positivo: `panel-cards` ne ha 196): non è un tipo di
+  card, è un'etichetta su una `.panel-cards`. Le forme sono **due**, non quattro breakpoint.
+- **`caption-bottom` esiste, è del kit e rende**: 6 regole in `core.min.css`, 8 nodi nel DOM,
+  provato col **toggle** della classe (le caption si scambiano posizione, padding, bordi e
+  altezza). La divergenza del template Code Connect va chiusa **dal lato Figma**, e le
+  caption sono **cinque**, non quattro, in **tre** forme, con due discriminanti ortogonali:
+  `caption-bottom` (posizione, padding, bordi) e `caption-light` (fondo).
+
+Entrambe restano da eseguire, con le misure pronte: sono lotti di modellazione, non
+correzioni di valore, e la sessione le consegna misurate.
