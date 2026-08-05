@@ -3626,3 +3626,55 @@ sorprese di fila non la do per scontata.
 
 `tsc` 0 errori; `parse` exit 0, **257** template, zero duplicati; `check_template_props` pulito;
 tavola Action riletta in call separata dopo ogni eliminazione.
+
+---
+
+## Cinquantesimo atto (05/08): i cinque modificatori, e due che non erano della famiglia
+
+Misurati tutti e cinque in isolamento (tabella in `scratchpad/kit-misure-tag-a-button.md`), e la
+misura ha smontato il lotto: non sono cinque cose dello stesso tipo.
+
+### Due sono relazioni col contenitore — e diventano property non visive
+
+`btn-ellipsis` (`max-width:100%` + troncamento) e `btn-xs-expand` (`width:100%` sotto 768) non
+descrivono il bottone: descrivono **quanto spazio prende nel contenitore**. In un contenitore da
+200px il bottone col testo lungo passa da **325,75** a **200**; `btn-xs-expand` vale 200 a 375 e
+86,42 a 1200.
+
+In Figma non si possono dire come varianti — **la sizing mode non si lega a un modo**, quindi
+«FILL solo sotto 768» non è esprimibile — e come varianti sarebbero comunque una promessa falsa,
+perché il pieno dipende dal contenitore. Aggiunte quindi a `button/default/on-light` come
+**property BOOLEAN non visive**, `Full Width At Xs` e `Truncate Label`, lette dal template: il
+comportamento lo dichiara chi compone (istanza a FILL), la property emette la classe. È la
+stessa forma di `Is Link`, e la ragione è la stessa — **una property che serve al codice non
+deve inventare un disegno.**
+
+### Uno è una taglia, uno è un modificatore di padding, e si distinguono da un dato
+
+- **`btn-xxs` è una taglia**: cambia padding **e** metriche del carattere (interlinea **20**
+  contro 30 di `xs`), altezza **26**. E soprattutto **da solo rende identico a `btn-xxs
+  btn-cta`**: non ha bisogno del modificatore, cioè è autosufficiente.
+- **`btn-cta` è un modificatore di padding**: 13,008 al posto di 24 a taglia piena, 2 con
+  `btn-xs`, più `margin-right: 0` sull'icona (`core.css:10011-10022`). È **ortogonale** a Size —
+  ed è esattamente perché è ortogonale che `button/icon` lo emette sempre.
+
+Nessuno dei due è stato costruito, e la ragione è dichiarata: `xxs` chiede un token semantico di
+interlinea **20** che oggi non c'è (l'unico 20 nel file è la primitiva `typography/line-height/2`,
+e legarla su un nodo sarebbe un salto di tier); `btn-cta` con etichetta chiede una decisione di
+modellazione, perché un booleano **non può cambiare un padding** e chiamarlo un valore di `Size`
+sarebbe un nome falso su un asse che oggi è onesto.
+
+### E uno non era della famiglia
+
+**`.btn-addon` non è un bottone**: `core.css:10305-10320` azzera fondo, padding, margini,
+`line-height` e il gap dell'icona — lo **smonta**. Nel kit è il trigger del popover dentro il
+campo (`<button class="btn btn-addon" data-toggle="popover">`,
+`pills-light-genericform.html:194,218,1085`), quindi è materia della famiglia **Input**: è
+l'addon in coda del `text-field` — quello a cui ho appena aggiunto `Icon Type` — che oggi il
+template emette come `<a href title>` invece che come quel `button`.
+
+> **Un elenco di modificatori con lo stesso prefisso sembra un lotto omogeneo e non lo è.** Di
+> cinque `.btn-*`: due erano rapporti col contenitore, uno una taglia, uno un modificatore
+> ortogonale, e uno apparteneva a un'altra famiglia. Il prefisso è una convenzione di scrittura
+> del CSS, non una tassonomia — e trattarlo come tale avrebbe prodotto cinque varianti dello
+> stesso tipo, tutte sbagliate in modo diverso.

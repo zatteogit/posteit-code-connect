@@ -145,3 +145,43 @@ E una precisazione su `.btn-filter-search`: zero regole in `core.css` ma **vive*
 
 Nessuno di questi modificatori è stato chiuso in questa sessione: sono lotti di modellazione
 con la misura già pronta.
+
+---
+
+## Addendum 05/08 — i cinque modificatori, misurati in isolamento
+
+Contenitore da 200px, etichetta «Invia» (e una lunga dove serve), viewport 375 e 1200.
+
+| caso | larghezza × altezza | padding | font / interlinea | note |
+|---|---|---|---|---|
+| `btn-primary` (base) | 86,42 × 52 | 2 / 24 | 16 / 46 | — |
+| base **+ icona** | 114,42 × 52 | 2 / 24 | 16 / 46 | icona `margin-right` **4** |
+| **`btn-cta`** + icona | 88,42 × 52 | 2 / **13,008** | 16 / 46 | icona `margin-right` **0** |
+| **`btn-cta`** | 64,42 × 52 | 2 / **13,008** | 16 / 46 | — |
+| `btn-xs` | 73,88 × 36 | 2 / 20 | 14 / 30 | — |
+| `btn-xs` + `btn-cta` | 37,88 × 36 | 2 / **2** | 14 / 30 | — |
+| **`btn-xxs`** | 37,88 × **26** | 2 / 2 | 14 / **20** | — |
+| `btn-xxs` + `btn-cta` | 37,88 × 26 | 2 / 2 | 14 / 20 | **identico a `btn-xxs` da solo** |
+| **`btn-ellipsis`** (testo lungo) | **200** × 52 | 2 / 24 | 16 / 46 | `max-width:100%`, tronca |
+| base (testo lungo) | **325,75** × 52 | 2 / 24 | 16 / 46 | esce dal contenitore |
+| **`btn-xs-expand`** | **200** a 375, 86,42 a 1200 | 2 / 24 | 16 / 46 | `width:100%` sotto 768 |
+
+Tre conclusioni che decidono il modello:
+
+1. **`btn-xxs` è una taglia autosufficiente**: da solo rende come `btn-xxs btn-cta`, quindi non
+   ha bisogno del modificatore. Cambia padding **e** font-metrics (interlinea 20 contro 30),
+   che è ciò che distingue una taglia da un modificatore di padding.
+2. **`btn-cta` è un modificatore di padding**, non una taglia: 13,008 al posto di 24 a taglia
+   piena, 2 con `btn-xs`, e azzera il `margin-right` dell'icona (`core.css:10011-10022`). È
+   **ortogonale** all'asse Size, ed è la ragione per cui `button/icon` lo emette sempre.
+3. **`btn-ellipsis` e `btn-xs-expand` non descrivono il bottone ma il suo rapporto col
+   contenitore** — `max-width:100%` e `width:100%`. In Figma è la composizione a dichiararlo
+   (istanza a FILL), quindi in libreria sono **property non visive** che servono a emettere la
+   classe, come `Is Link`.
+
+E uno che sposta la voce di famiglia: **`.btn-addon` non appartiene ai bottoni.** È
+`.btn.btn-addon` (`core.css:10305-10320`): azzera fondo, padding, margini, `line-height` e il
+gap dell'icona — cioè **smonta** il bottone. Nel kit è il trigger del popover dentro il campo
+(`<button class="btn btn-addon" type="button" data-toggle="popover">`,
+`pills-light-genericform.html:194,218,1085`), quindi è materia della famiglia **Input**: è
+l'addon in coda del `text-field`, che oggi il template emette come `<a href title>`.

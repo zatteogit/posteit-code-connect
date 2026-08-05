@@ -34,9 +34,32 @@ if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example
 }
 
+// DUE MODIFICATORI CHE AGISCONO SUL CONTENITORE, NON SUL BOTTONE — e per
+// questo sono property NON VISIVE, come `Is Link`, invece che assi variante.
+//
+// `btn-xs-expand` (`core.css:13477`, dentro `@media (max-width:767)`) mette
+// `width: 100%`: misurato a 375·414·600·767 il bottone vale **sempre il
+// contenitore**, e da 768 torna alla larghezza naturale. In Figma una variante
+// non può dire «FILL solo sotto 768» — la sizing mode non si lega a un modo —
+// quindi il pieno lo dichiara chi compone, mettendo l'istanza a FILL nelle
+// board xs, e questa property serve a **emettere la classe**.
+// Nel kit: 14 occorrenze di produzione, 13 delle quali su `button`.
+const fullWidthAtXs = instance.getBoolean('Full Width At Xs')
+
+// `btn-ellipsis` (`core.css:9990`) è `max-width: 100%` + `overflow: hidden` +
+// `text-overflow: ellipsis`. Misurato in un contenitore da 200px: senza la
+// classe il bottone esce a 325,75; con la classe si ferma a 200 e tronca.
+// Anche qui l'effetto è un rapporto col contenitore, e in Figma si ottiene
+// mettendo l'istanza a FILL e il TEXT a troncamento: la property emette la
+// classe. Nel kit: 7 occorrenze di produzione, tutte `btn-ellipsis btn-secondary`
+// su `assistenza-home.shtml`.
+const truncate = instance.getBoolean('Truncate Label')
+
 // Ordine classi allineato al markup del kit: btn, size, state, type
 // (es. "btn btn-xs btn-primary", "btn disabled btn-primary").
-const classes = ['btn', sizeClass, stateClass, typeClass].filter(Boolean).join(' ')
+const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-xs-expand' : '', truncate ? 'btn-ellipsis' : '']
+  .filter(Boolean)
+  .join(' ')
 
 // QUESTA FAMIGLIA COPRE ANCHE IL TEMA SCURO, dal 05/08: il gemello
 // `button/default/on-dark` è stato **ritirato** e le sue istanze migrate qui col
