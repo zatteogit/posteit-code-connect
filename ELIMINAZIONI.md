@@ -2279,3 +2279,845 @@ Una mutation probe temporanea con `has-cta=false` ha nascosto il gruppo su tutti
 breakpoint e ridotto le altezze delle istanze; il frame di prova è stato poi rimosso e il
 censimento è tornato a zero consumer. Code Connect legge ora soltanto `has-cta`, oltre a
 `has-secondary-button` e `breakpoint`.
+
+---
+
+## Trentunesimo atto (05/08): la famiglia toggle misurata dalla demo, e i quattro vocabolari
+
+Secondo lotto del **ciclo di fedeltà demo** aperto dalla direttiva del 04/08 (Box-Rack era
+il primo). Perimetro: le sei famiglie della catena toggle sulla page Input — `toggle/group`,
+`toggle/boxed-group`, `toggle/single/switch`, `toggle/single/checkbox-radio`,
+`toggle/element/switch`, `toggle/element/checkbox-radio` — di cui **quattro sono
+solo-demo**, cioè misurabili unicamente su `ui-elements-form.shtml`.
+
+### La misura, prima del disegno
+
+`scratchpad/kit-misure-toggle.md`: 31 esemplari × **otto larghezze** (375·414·768·900·992·
+1100·1200·1400), stati forzati via CDP **e** con mouse reale, scansione pixel a 4x per il
+sub-pixel. Fatti da non ri-derivare:
+
+- **il kit ha cinque forme, non tre**, e due condividono la classe `.lever` senza essere la
+  stessa cosa: nello switch `.lever` è la pista 36×16, nella pillola filtro è il corpo
+  intero della pastiglia. **Il discriminante è l'antenato, non la classe**;
+- **niente della famiglia varia col breakpoint.** L'unica regola di modo è di Bootstrap e
+  riguarda il contenitore (`.form-inline .control-label` a ≥768). Le altezze del `.box-rack`
+  che cambiano a xs sono **riflusso**, non regola: 375 = 414 e 768 = 900;
+- **hover e active non esistono** su radio, checkbox, boxed e switch; `grep ':hover'` su
+  tutti i CSS del kit dà **due sole righe**, entrambe della pillola;
+- il segno di radio e checkbox è **18×18 nella stessa posizione (5,0 / 7,1)**; pallino
+  Ø5,4 (= 18 × `scale(.3)`), spunta resa 10,5×7,75, raggio della casella **4**;
+- **lo spazio a sinistra del testo è il `padding-left: 36` del label**, non un gap: il testo
+  su due righe rientra di 36 invece di allinearsi al segno.
+
+### Le sette correzioni, e la firma dell'errore
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | raggio della casella checkbox **2,667** | **4** (`core.css:5468`) |
+| 2 | fondo **`#FFFFFF`** sul non selezionato | **trasparente** — invisibile su pagina bianca, **visibile dentro `.box-rack` selezionato** (`#F2F8FF`) |
+| 3 | disabled `#F0F0F3` / bordo `#E2E2E6` / segno `#E2E2E6` | **`#E2E2E6` / `#C6C6C9` / `#C6C6C9`** |
+| 4 | pallino **6** | **5,4** |
+| 5 | spunta **12×9** | **10,5×7,75** a (2,25 / 3,5) |
+| 6 | pomello «on» dello switch **22px** (stroke `OUTSIDE`) | **20** con `border-box` — e il gemello «off» era già a 20 |
+| 7 | `opacity: 0.30` sulle due varianti disabled dello switch | **non esiste** |
+
+> **Il difetto 3 non erano quattro sviste, era una sola.** Tutti e quattro i valori
+> sbagliati stanno **un gradino più chiaro** del kit sulla stessa rampa. La firma vale più
+> dei numeri: dice che la correzione è una, e dice dove cercarne altre.
+
+> **Il 6 l'ha trovato il set diffato contro se stesso.** Due pomelli identici per contratto,
+> uno con lo stroke fuori e uno dentro: 22 contro 20. **Un'incoerenza fra fratelli è un
+> segnale più forte di qualunque valore assoluto**, perché per vederla non serve nessun
+> riferimento esterno — e qui ha detto anche *quale* dei due era giusto, perché il CSS ha
+> `box-sizing: border-box` e uno solo dei due lo rispettava.
+
+> **Il 7 è il difetto che un CSS letto in fretta produce.** Le regole che spengono pista e
+> pomello **ci sono, e sono commentate** (`core.css:6040-6051`): resta solo
+> `[disabled]:checked + .lever:after → #4270E4`. Uno switch **spento e disabilitato è
+> pixel-identico a uno spento**. L'opacità 0,30 non è un valore sbagliato: è uno stato
+> inventato.
+
+### `warning` non era una variante inventata: era l'errore chiamato con un altro nome
+
+La voce in `PIANO.md` diceva «`toggle/single/checkbox-radio`: `warning` — nessuna classe nel
+DLS, da implementare o rimuovere». Guardando cosa **rende**, la variante istanziava
+`enabled error` dell'atomo e dipingeva `#BA1B1B` con i token `color/feedback/*/error`; e il
+kit ha `.form-check.has-error` (`core.css:5417-5424`, `5510-5517`). Non c'era niente da
+rimuovere: c'era da **rinominare**.
+
+> È la stessa forma dell'atto 24 e di Box-Rack: **prima di cancellare, chiedi cosa
+> renderizza.** Una lista di «varianti senza classe nel kit» costruita sui *nomi* propone
+> cancellazioni; la stessa lista costruita sulla *resa* propone rinomine — e le due
+> conclusioni sono opposte sullo stesso dato.
+
+Ne è uscito un vocabolario solo su tutta la catena — `state = enabled|disabled|error`,
+`selected = true|false` — dove prima c'erano **quattro nomi per due domande**
+(`enabled|disabled|enabled error`, `active|disabled|warning`, `default|disabled`, e
+`selected=true/false` contro `selected=on/off` contro `selection=on/off`). Le 25 rinomine
+non hanno rotto nessuna delle 12 + 8 istanze annidate, verificate in call separata.
+
+### Il bordo del boxed non sta sulla card
+
+`.box-wrap::before` è `width: 100%` **del padding-box di `.box-rack`** — l'unico antenato
+posizionato — non di `.box-wrap`: @1200 misura **1088×120** mentre `.box-wrap` è 1056×88.
+E su `.box-recommended` la card tiene un bordo **1px trasparente**, quindi lo strato è
+**inset di 1px** e il contenuto rientra di **17**, non di 16.
+
+Modellato com'è: un figlio assoluto `box-wrap::before` con `constraints: STRETCH`, e lo
+stroke tolto dal frame. Le quattro combinazioni ora sono quelle del kit — niente / blu 2px /
+giallo 1px / blu 2px — e **da selezionato il giallo sparisce**, perché la regola del checked
+(`:5564`) batte quella del recommended (`:5576`) per specificità benché venga prima nel file.
+
+> **Il contenitore di riferimento di un `::before` assoluto non è il genitore.** È il primo
+> antenato posizionato, e può essere due livelli sopra. I 32px che «non tornavano» erano
+> questo.
+
+Con lo stesso passaggio: la descrizione era legata a **`color/neutral/0` = `#000000`** dove
+tutto il kit usa `#1A1C1E`; i loghi di pagamento rientravano di **32** invece di 36, mentre
+nel kit stanno nello **stesso** `<div class="ms-5 ps-1">` della descrizione; e l'etichetta
+era regular dove `core.css:5580-5583` la vuole **600** — e nel boxed quella stessa regola è
+anche ciò che impedisce all'errore di arrossare il testo.
+
+### `toggle/group`: cinque righe fisse dove il kit ne ripete N
+
+Ricostruito come **componente unico** (`11951:1027`) con `SLOT Items`, property TEXT `label`
+e `group-name`, e **senza asse `type`**: un gruppo misto radio+checkbox non esiste, e il
+tipo lo scrive solo l'atomo. Il vecchio set (`5154:206384`, 2 varianti) è stato ritirato con
+guardia sui consumatori — zero, verificati e con l'abort dentro lo script. Passo fra due
+righe **38**, misurato: 28 di riga + 10 (4 di `margin-bottom` del label e **6 di discesa
+della riga inline**, che non è un valore da modellare ma va sommato).
+
+> **Il difetto si vedeva solo dal lato codice.** Il template Code Connect risolveva **quattro**
+> righe per id perché il disegno ne aveva cinque: la quinta non veniva emessa, e nessuna
+> verifica lato Figma poteva accorgersene. Le divergenze scritte nei template sono un
+> backlog vero — tre delle quattro voci di `toggle-group.figma.ts` si chiudono qui.
+
+### Due trappole nuove
+
+1. **`createSlot` è un metodo del `COMPONENT`, non del global `figma`.** `figma.createSlot`
+   non esiste e l'errore lo dice; la strada la trova solo l'ispezione del prototipo
+   (`compSlotish` sul nodo). Registrata nella skill.
+2. **Un rettangolo grigio dentro il pomello non era spazzatura: era una maschera.**
+   `isMask: true` e `absoluteRenderBounds: null` — che è anche la firma di ciò che non
+   renderizza. Il censimento lo dava come fill `#E2E2E6` visibile dentro un cerchio blu.
+
+E due dal lato misura, che valgono oltre questo lotto:
+
+3. **Una transizione fa misurare un fotogramma.** La prima passata dava `#E2E2E7` invece di
+   `#E2E2E6` e `left −0,348` invece di `−1`: valori intermedi, **tutti plausibili**. La
+   firma era che gli stessi numeri comparivano in colonne senza niente in comune — cioè in
+   ogni riga *subito dopo* un cambio di stato.
+4. **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova.**
+   `CSS.forcePseudoState` basta per `:focus` e **non** per `:hover`: avrebbe fatto concludere
+   che l'hover non esiste nemmeno sulla pillola, dove invece esiste. Serve un **caso positivo
+   di controllo** prima di fidarsi di un negativo.
+
+### Cancello
+
+Board `Input` verificata in call separata **dopo** le scritture: page da (0,0), cinque
+sezioni a `y=0`, gutter 200, margini **80/80/80/80** su tutte (la sezione `Toggles` ne aveva
+**1212** in basso, residuo del ritiro `square-controls` del 03/08), zero sovrapposizioni,
+zero materiale sciolto, sfondi uniformi. Screenshot a scala 1 del contenitore confrontato
+col contratto misurato. `figma connect parse` esce 0 su **262** template, i sei toggle
+registrati e `toggle/group` sul nodo nuovo.
+
+### Cosa resta aperto, dichiarato
+
+- **disabilitato + errore**: il kit lo rende (`.form-check.has-error` con l'input `disabled`),
+  la matrice Figma ha `state` come asse unico e non può esprimerlo. Servono due assi.
+- **`toggle/boxed-group` non ha la property dell'etichetta principale** (solo il sottotitolo):
+  il testo vive nell'istanza annidata, e il template emette un segnaposto.
+- **bordo e segno disabled** sono legati a `color/neutral/80` e non a un token di ruolo:
+  `interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**. O il
+  token di ruolo è sbagliato per questa famiglia, o ne manca uno.
+- **`.link-lever` e `.switch-round`** non hanno una famiglia Figma (misure pronte nel file).
+
+---
+
+## Trentaduesimo atto (05/08): l'upload, e il gemello che non era quello scritto
+
+Terzo lotto del ciclo di fedeltà demo. Misure in `scratchpad/kit-misure-upload.md` — 5
+esemplari × otto larghezze, hover col **mouse reale**, scansione pixel a 4x.
+
+### Il kit ha due classi di upload, e una delle due non è un upload
+
+`.dragging-upload` (`core.css:6640`) e `.input-upload` (`core.css:6610`). La seconda **non è
+un widget di caricamento**: è il **campo di testo** del kit (label flottante + `input-group`
++ addon `022a-folder-open-m`), alto 40, con quattro regole proprie di cui **tre senza resa
+visibile**. Non esiste nient'altro: la ricerca per nome sul CSS dà due sole classi.
+
+Struttura di `.dragging-upload`, e ogni strato porta **una cosa sola**: il wrapper porta i
+24 sopra (**margin**) e i 24 sotto (**padding**); `.dragging-upload-percentage` porta fondo
+`#F6F6F6`, **bordo 1px dello stesso colore** e raggio 6,4; `.dragging-upload-bordered` porta
+il tratteggio 2px. I due `.p-3` sono **due padding da 16 distinti**, non uno da 32.
+
+### Sei correzioni su `file-upload`
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | fondo `#F3F3F3` | **`#F6F6F6`**, e con un **bordo 1px dello stesso colore** — invisibile a riposo, ma è lo strato che cambia all'hover |
+| 2 | raggio **8** | **6,4** (`0.4rem`), su **entrambi** gli strati |
+| 3 | tratteggio **1,5** dash 7/6 | **2px**, dash **6/4** (periodo 10,00 misurato al 4x) |
+| 4 | un padding da 16 e un gap da 32 | **16 + 16**, e il ritmo interno viene dai margini dei `<p>` (8 fra loro **e sotto l'ultimo**) più i `.mt-4` da 24 |
+| 5 | i bottoni portano un'icona `+` | **nessuna icona**: «Carica» 114 → **86** contro gli **85,80** misurati |
+| 6 | `uploading` con banda `#DAE2FF` su `#F2F8FF` | **gradiente a due stop netti** `#EEF0FF`/`#F6F6F6` al 54% — e lo shorthand inline azzera anche il `background-color` |
+
+### `dropping` non era uno stato, e `success`/`error` non esistono
+
+I due blocchi «Trascina» e «Rilascia» del kit sono **identici al pixel** — diff zero su 13
+nodi × 40 proprietà, cambia una parola. Nel kit non esiste **nessun** handler drag&drop:
+zero `drag*`, `dropzone`, `dataTransfer` in tutto il codice. La variante è stata rinominata
+**`hover`**, che è l'unico stato d'interazione reso (`#EEF0FF` su fondo **e** bordo, più
+`cursor: grab`), e ridipinta: prima portava `#F2F8FF`, che il kit lì non usa.
+
+`success` ed `error` sono state **rimosse**, con la prova negativa più forte disponibile:
+scansione di `color`/`background`/quattro `border-*-color`/`fill`/`stroke`/`outline` su ogni
+nodo e pseudo dei sottoalberi upload cercando `#BA1B1B`, `#006D36`, `#DF7400` → **zero
+occorrenze**, mentre gli stessi tre colori compaiono su **213 elementi della stessa pagina**.
+
+> **Il controllo positivo è ciò che rende una prova negativa una prova.** Vale per i colori
+> (213 contro 0 sulla stessa pagina) e vale per lo strumento: `page.hover()` sul campo
+> **fallisce** con «`<label>` intercepts pointer events», e senza un caso positivo — il
+> `.btn` interno che passa `#0047BB → #4270E4` nella stessa passata — quel fallimento
+> sarebbe stato letto come «l'hover non esiste».
+
+### Il gemello ghost: il numero, il nome e la larghezza erano tutti sbagliati
+
+`CENSIMENTO.md` registrava un terzo main come *«file-upload (ghost ri-ancorato), 5 varianti,
+532, 1 istanza»*. È invece un gemello di **`file-upload_small`** — 4 varianti, 392 — e teneva
+**sei** istanze, cioè tutte quelle della board; il set vivo ne aveva **zero**.
+
+Il diff strutturale ha detto anche quale sopravvive: il vivo usa `button/icon/on-light` dove
+il ghost usa **`button/href`** (la famiglia in ritiro), e le icone del ghost portano ancora
+il rettangolo `Bounding box #D9D9D9` dell'export vecchio. Sei istanze scambiate, **zero
+differenze** su variante, box, sizing, render bounds e testi; ghost a **zero riferimenti**.
+
+> **La guardia ha fermato un mio errore, non un problema dei dati.** Il primo tentativo
+> controllava `mainComponent.parent !== null` per dire «punta a un ghost»: ma `mainComponent`
+> è la **variante**, e il ghost è il suo *set*. Lo script è abortito senza applicare niente.
+> È l'argomento per mettere la precondizione **dentro** lo script invece di verificarla a
+> mano prima: una precondizione scritta a mano non sbaglia mai insieme al codice.
+
+### E la scoperta che vale più delle correzioni: `file-upload_small` non ha un'ancora fedele
+
+Non rende **nessuna** delle due forme del kit — non il box da 311, non il campo da 40 — ed è
+invece una riga da 68 con disco grigio, titolo, sottotitolo e bottone icona. Le sue stringhe
+(«Carica il tuo documento», «info limiti peso / tipologia file», «Errore nel caricamento»,
+«24,5 MB») **non compaiono in nessun file del kit**.
+
+Ma non è una cancellazione, ed è di nuovo la lezione dell'atto 31 al livello della famiglia:
+lo stato `success` **è** qualcosa che il kit rende — la riga del file caricato,
+`<li class="list-file-excel"><div class="box-rack box-cyan">` dentro `<ul class="list-file">`
+(righe 718-760) — cioè **la stessa classe** della lista download già modellata da
+`list/file/item` (`2250:6299`). A quella famiglia manca però lo stato con l'azione
+«elimina»: `state = downloaded|ready` e basta.
+
+> **Il risultato non è una famiglia da togliere ma un asse mancante sulla famiglia che
+> stavi per promuovere** — la stessa forma che aveva salvato i due `.atom/accordion-header`
+> dal ritiro (atto 26). Da fare, nell'ordine: misurare la riga caricata dal DOM, aggiungere
+> lo stato a `list/file/item`, ripuntare le istanze, ritirare `file-upload_small`.
+
+### Un difetto che esce dal lotto
+
+Il bottone «Annulla» misura **53,06 × 36** nel kit (`.btn-xs.btn-default`: `padding: 2px 0`,
+raggio 10, line-height 30) e **87 × 28** in Figma. Non è di questo componente: è
+`button/text/on-light` con `Margin=none` a portarsi ~34px di padding orizzontale e
+un'altezza di 28. Va corretto **sulla famiglia**, nel Ciclo Action, con la sua misura — non
+qui su un dato solo.
+
+### Cancello
+
+Sezione `Uploads` rifilata (margine inferiore **686** → 80); page `Input` a norma su tutti i
+punti, riletta in call separata. `figma connect parse` esce 0 su **262** template.
+
+---
+
+## Trentatreesimo atto (05/08): la modale, e un asse che non esisteva
+
+Quarto lotto del ciclo di fedeltà demo. Misure in `scratchpad/kit-misure-modal.md` — quattro
+esemplari, otto larghezze, apertura vera con Bootstrap JS e transizione esaurita.
+
+### Quattro esemplari, tre forme, e `.modal-lg` non è una forma
+
+| esemplare | header | dove |
+|---|---|---|
+| `#myModal` base | **giallo `#EEDC00`** | demo |
+| `#myModalLarge` | giallo, **identico al pixel** | demo |
+| `#modal-up-01` `.modal-basic` | **trasparente**, niente footer | **produzione** |
+| `#loginModal` | **assente** | **produzione** |
+
+Base e large hanno **zero differenze** su tutte le proprietà calcolate salvo la `width`.
+Le forme vere sono tre, e le distingue **l'header**.
+
+### Le due soglie sono di Bootstrap, e sono due
+
+Censimento dal browser: **25 regole da Bootstrap, 9 dal kit, 0 da tutto il resto**. Il kit non
+ha **nessuna** regola responsive sulla modale. Cambiano solo due cose, a **768** e **992**:
+
+- la larghezza del dialog — **fluido a xs** (355@375 e 394@414, cioè `viewport − 20`), 600 da
+  768; `.modal-lg` resta **600 fino a 991** e diventa 900 solo da 992;
+- l'ombra del riquadro: `0 3px 9px` a xs, **`0 5px 15px` da 768**.
+
+**A 1200 non succede niente**, e header (**70,14**) e footer non si muovono di un pixel a
+nessuna delle otto larghezze.
+
+> **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché *sembra*
+> copertura. `.atom/modal-header` aveva due varianti `breakpoint` **identiche fra loro**: il
+> ritiro dell'asse non toglie niente alla libreria e toglie una domanda a chi la usa.
+
+### Le correzioni
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | `.atom/modal-header` con asse `breakpoint` a 2 valori identici | **nessun asse**: 70,14 a tutte le larghezze |
+| 2 | manca la riga sotto l'header | **1px `#E5E5E5`** di Bootstrap, che il kit **non toglie** — ed è dentro i 70,14 |
+| 3 | titolo `26/37` | **26 / 37,1429**: i 26px sono del kit, il line-height è **derivato** dal moltiplicatore 1.42857143 di Bootstrap |
+| 4 | header come auto-layout a due colonne | **titolo a piena larghezza** sotto un `float:right` — con un titolo lungo l'header cresce a 181,56 e il testo passa **sotto** l'icona |
+| 5 | dialog raggio 8 e `clipsContent` | riquadro **6** (Bootstrap) e header **8** (kit), **senza ritaglio** |
+| 6 | nessun bordo sul riquadro | **1px `rgba(0,0,0,0.2)`** — un nero in *alpha*, non un grigio pieno |
+| 7 | ombra unica `r8 y2 #1A1C1E` | **`0 3px 9px` a xs, `0 5px 15px` da 768**, nero al 50% |
+| 8 | cornice **bianca** al posto del backdrop | **`#000000` all'opacità 0.5** |
+| 9 | dialog 900 a tutte le larghezze | **fluido a xs**, **600** da 768 |
+| 10 | footer padding 24, gap 8 | padding **16/24** più gli 8 di `margin-bottom` del primo bottone, gap **5** |
+| 11 | body senza i margini dei figli | 24 sopra l'`h3`, 8 sotto ciascun blocco → **174** invece di 134 |
+
+> **Il difetto 5 è l'unico che rende il disegno più bello del kit, ed è comunque un difetto.**
+> Header con raggio 8 dentro un riquadro con raggio 6 non ritagliato: agli angoli alti si vede
+> una **falce bianca larga fino a 1,75px**, misurata riga per riga a 4x e assente sulle altre
+> due forme (controllo negativo). Figma la nascondeva con `clipsContent`. La fedeltà non è
+> «la resa migliore»: è la resa **del kit**, difetti compresi — e una volta riprodotta, il
+> difetto è visibile a chi può correggerlo.
+
+### Quel che il lotto non chiude, con le misure già pronte
+
+- **manca l'asse `size = default | lg`**: `.modal-lg` non è una forma ma una larghezza con due
+  soglie, e la banda **768-991**, in cui una `-lg` è larga **quanto una normale**, è la
+  divergenza più probabile e la meno visibile;
+- **mancano le altre due forme**: `.modal-basic` (header trasparente, niente `border-bottom`,
+  `padding-bottom` 8, altezza **56,27** — ed è **l'unica** resa da una pagina di produzione) e
+  la modale **senza header**;
+- **il footer misura 90 invece di 92** perché i bottoni della famiglia sono alti **50** e nel
+  kit sono **52**; e nel kit i due bottoni sono **disallineati di 4px** (Bootstrap azzera il
+  `margin-bottom` solo sul secondo). Sta sulla famiglia bottoni — Ciclo Action — insieme al
+  «Annulla» dell'atto 32: **due lotti diversi che indicano lo stesso difetto** sono un
+  argomento più forte di due misure dentro lo stesso.
+
+### Difetti **del kit** trovati misurando
+
+1. **Il blocco dello scorrimento non funziona, per due cause indipendenti**: `overlayOff()`
+   scrive `overflow: inherit` inline (`utilita.js:474-475`) **e** `html` ha
+   `overflow: overlay` (`core.css:644`). Tolta la prima e rimisurato nella stessa passata, la
+   pagina scorre ancora.
+2. **Il trigger del `loginModal` naviga invece di aprire**: è un `<button type="submit">`, e
+   Bootstrap fa `preventDefault` solo sugli `<a>`.
+3. **`#modal-up-01` non è apribile dalla sua pagina**: 1 `.modal` nel DOM e **0** trigger — i
+   trigger stanno in un include che nessuna pagina include.
+4. I due bottoni del footer disallineati di 4px (sopra).
+
+### Cancello
+
+Board `Overlays` riletta in call separata: due sezioni, margini **80/80/80/80** (`Popovers` ne
+aveva 201, `Modals` **−110,1**, cioè un componente fuori dai bordi), zero sovrapposizioni.
+`figma connect parse` esce 0 su **262** template, col template dell'header ripuntato sul nodo
+nuovo.
+
+---
+
+## Trentaquattresimo atto (05/08): chiudere le aperture, e una che era già chiusa
+
+Direttiva dell'utente: **non lasciare cose aperte dietro**. Ripresa voce per voce di quanto
+dichiarato aperto negli atti 31-33.
+
+### La modale, completata
+
+- **`form = default | lg | basic`**, e la matrice è **volutamente sparsa**: 10 varianti, non
+  12. `form=lg` esiste solo a `md` e `lg`, perché **sotto 992 una `.modal-lg` è larga quanto
+  una normale** — crearla a xs e sm avrebbe prodotto due varianti identiche alle sorelle,
+  cioè esattamente il difetto che l'atto 33 aveva appena tolto dall'header. La sparsità
+  **è** il modo in cui la matrice dice la regola del kit.
+- **`form=basic`**: header trasparente senza `border-bottom` e con `padding-bottom` 8, body
+  con 8 invece di 16, **niente footer**, e il contenuto dell'header che non è un
+  `.modal-title` ma uno `span.kind.text-note` 16/24 `#5D5E61` — altezza **56** contro 70,14.
+  È l'unica forma che una pagina di **produzione** renda davvero.
+- **`show-header` BOOLEAN** per la modale di `login.shtml`, che non ha intestazione: col
+  booleano a `false` il raggio 6 in alto torna a essere quello del riquadro.
+- `.atom/modal-header` è tornato un set, ma su **l'asse che discrimina**: `kind = default |
+  basic`. Il confronto con l'atto 33 è il punto: lo stesso componente ha perso un asse che
+  non distingueva niente e ne ha guadagnato uno che distingue tre proprietà insieme.
+
+### L'etichetta del boxed: risolta togliendo, non aggiungendo
+
+La divergenza chiedeva «serve una property TEXT `label`». Il testo però **vive già** nel
+controllo annidato `toggle/single/checkbox-radio`, che ha la sua `value`: il template ora la
+legge da lì. Aggiungerne una seconda sul genitore avrebbe creato l'ennesima **property
+duplicata fra genitore e figlio** — la categoria A5 di `DIVERGENZE-FIGMA.md`, che questa
+sessione ha passato la giornata a ridurre.
+
+> **Una divergenza che chiede «serve una property» va letta due volte**: a volte la property
+> serve davvero, a volte esiste già un livello più sotto e ciò che manca è il collegamento.
+
+### La voce che era già chiusa
+
+`PIANO.md` diceva: «`link/lever` costruito; restano soltanto le sue sostituzioni nelle
+composizioni che usano ancora `Link-switch` esterno». Censite tutte le page: **23 istanze,
+tutte già sul `link/lever` locale** (`remote: false`), e **zero** istanze di un `Link-switch`
+esterno. Il lavoro era stato fatto e la voce non era stata aggiornata.
+
+> È la terza volta in due giorni che una voce di backlog descrive uno stato che non esiste
+> più (le prime due: la collection `Utility`, e i «191 consumatori» dell'atto 24). **Una voce
+> di backlog è un'ipotesi con una data, e il primo passo del lavoro è rimisurarla** — qui il
+> costo della rimisura è stato una call, e ha risparmiato un intervento inutile.
+
+### Cancello
+
+Board `Overlays` riletta in call separata: due sezioni, margini 80/80/80/80, zero
+sovrapposizioni. `figma connect parse` esce 0 su **262** template.
+
+### Postilla all'atto 34: gli slot, e come si condividono su un set
+
+Osservazione dell'utente: **una modale può contenere di tutto**, quindi il corpo non è
+contenuto da disegnare ma contenuto da ospitare. Nel kit `.modal-body` e `.modal-footer` non
+hanno **nessun** contratto sul contenuto: la differenza è «cosa ci metti dentro», che è la
+definizione di uno **slot** e non di una property TEXT.
+
+Aggiunti `SLOT Body` (tutte e 10 le varianti) e `SLOT Actions` (le 6 che hanno un footer —
+`form=basic` nel kit non ce l'ha), col contenuto della demo come default. Più la property
+TEXT `title` sull'header, agganciata a **entrambe** le forme: su `kind=default` veste
+l'`<h2 class="modal-title">`, su `kind=basic` lo `span.kind.text-note`, che è il testo
+dell'intestazione in quella forma.
+
+> **`createSlot()` su un component set crea uno slot per variante, cioè una property per
+> variante.** Dieci varianti hanno prodotto **dieci** property `Body` e sei `Actions`: nel
+> pannello sarebbero sedici slot omonimi. Il set **non** ha `createSlot` fra i suoi membri, e
+> `editComponentProperty` rifiuta di rinominarle per farle collidere.
+>
+> Il meccanismo giusto l'ha detto il file stesso: `tab/tab` (8 varianti) e `progress-bar`
+> (3) hanno **una** property slot, e ogni nodo `SLOT` porta
+> `componentPropertyReferences = { slotContentId: 'Items#…' }` **con la stessa chiave**.
+> Si crea lo slot una volta, si ripuntano tutti gli altri nodi su quella chiave e si
+> cancellano le property rimaste orfane: 16 → **2**.
+>
+> **Quando l'API non offre l'operazione che ti serve, cercala nel file**: un componente già
+> costruito bene è documentazione eseguibile, e qui ha risposto in una call.
+
+Cancello della sonda, e non è la stessa cosa di leggere le property: istanza creata, un
+marcatore inserito nello slot, poi `default/lg` → `lg/md` → `basic/xs`. Il marcatore
+sopravvive a **entrambi** i cambi, `Actions` sparisce correttamente su `form=basic`, e la
+sonda è stata rimossa (zero residui). Property finali: `show-header`, `Body`, `Actions`,
+`form`, `breakpoint` — cinque, non diciannove.
+
+---
+
+## Trentacinquesimo atto (05/08): l'incrocio disabilitato+errore, e la correzione che non era arrivata
+
+Prima delle tre misure lanciate per chiudere le aperture (`scratchpad/kit-misure-list-file.md`).
+
+### La coppia, misurata su tutte e otto le combinazioni
+
+**Il segno segue il `disabled`, il testo segue l'`error`.** Bordo `#C6C6C9`, fondo `#E2E2E6`,
+pallino/spunta `#C6C6C9`, etichetta **`#BA1B1B`**, cursore `not-allowed`. Il segno è
+**pixel-identico** al disabled puro: istogramma a 4x, **zero** pixel di `#ba1b1b` nel segno
+contro 880 su 4363 nei controlli `error + enabled` della stessa passata.
+
+Da qui la forma: **due assi ortogonali**, `state = enabled|disabled` più un BOOLEAN `error`,
+e non una quarta voce di `state` — che sarebbe stato l'errore di «enabled error» un'altra
+volta. Sull'**atomo** la matrice resta **sparsa** a 12 varianti, perché `disabled + error`
+renderebbe identico a `disabled`; sul **singolo** diventa 16, perché lì l'etichetta cambia.
+
+> **A disabilitato il rosso perde, ma per due motivi diversi, e uno dei due è fragile.**
+> Sul radio vince per **specificità** (0,4,2 contro 0,3,2): vincerebbe anche a ordine
+> invertito. Sul checkbox è un **pareggio** (0,4,2 contro 0,4,2, perché `:not(:checked)`
+> porta la specificità del suo argomento) e a decidere è che il blocco `disabled` sta 18
+> righe più sotto. **Riordinando due blocchi del CSS, il checkbox in errore+disabled
+> diventerebbe rosso e il radio no.** Due elementi che il design tratta come gemelli
+> dipendono da due meccanismi diversi della cascata: è una fragilità del kit, non una scelta.
+
+### E la correzione dell'atto 31 che non era mai arrivata
+
+Verificando le quattro varianti nuove è saltato fuori che il segno rendeva ancora
+`#E2E2E6` di bordo invece di `#C6C6C9`. Censite tutte e 16 le istanze annidate:
+**12 su 16 portavano un override** — otto sul bordo dei disabled, quattro sul fondo bianco
+dei non selezionati. L'atto 31 aveva corretto **l'atomo**, e la verifica aveva letto
+**l'atomo**: il singolo era rimasto ai valori vecchi, in silenzio.
+
+> **Un override d'istanza è un muro fra la correzione e ciò che si vede.** La regola nota è
+> «fixa la sorgente, le istanze si sistemano da sole» — vale solo per i campi che le istanze
+> **non** hanno sovrascritto. La verifica che serviva non era «il main ha il valore giusto»
+> ma **«l'istanza coincide col suo main»**, che è un confronto fra due nodi e non la lettura
+> di uno. `resetOverrides()` sulle 16, e i difformi sono passati da 12 a **0**.
+
+### Difetti del kit trovati misurando
+
+- **checkbox disabilitato e selezionato**: spunta `#C6C6C9` su fondo `#E2E2E6`, contrasto
+  **1,32:1** — praticamente invisibile (`core.css:5519-5521`), e `.has-error` non tocca
+  affatto quel `::before`.
+- il secondo `<li>` della lista caricata (`:755`) **manca di `visible-xs`**, quindi da sm in
+  su rende «icona + parola» invece della sola icona: la riga canonica è la prima.
+
+### Cancello
+
+`figma connect parse` esce 0 su **262** template; sezione `Toggles` rifilata (era a **−48**
+di margine inferiore dopo le quattro varianti nuove); page `Input` a norma.
+
+---
+
+## Trentaseiesimo atto (05/08): i bottoni, dove due lotti indipendenti indicavano lo stesso punto
+
+Misure in `scratchpad/kit-misure-bottoni.md`: **54 pagine × 6 larghezze = 6.288 misure** su
+1.048 nodi `.btn`, più 1.670 bottoni per l'aritmetica delle larghezze e 353 misure di stato.
+
+### Le altezze vere, e da dove vengono
+
+| taglia | h | meccanismo |
+|---|---|---|
+| `.btn` default | **52** | `height: 3.25rem` esplicita — e coincide con `46+2+2+1+1` |
+| `.btn-xs` | **36** | `height: auto` → **dalla somma** `30+2+2+1+1` |
+| `.btn.btn-link` | **24** | esplicita, e la somma torna (padding 0) |
+| `.btn-xs.btn-cta` | **30** | dal contenuto: **l'icona 24 batte la line-height** |
+| `.btn-addon` | **26** | dal contenuto: icona 24 + due bordi |
+
+> **`.btn` è `inline-flex`, quindi la `line-height` è solo *uno* dei candidati all'altezza.**
+> È il motivo per cui `.btn-xs` e `.btn-responsive` danno entrambe 36 sul testo e **non sono
+> la stessa taglia**: su un bottone di sola icona la prima fa 30 e la seconda no.
+
+### Il verdetto sui due indizi, e sono la stessa cosa vista due volte
+
+- **50 contro 52**: mancano `1+1` di **bordo**. `.btn-default` ha il bordo *trasparente*, e
+  chi ha costruito il componente non l'ha visto — ma `.btn-primary` porta lo stesso bordo,
+  dello stesso colore del fondo.
+- **28 contro 36**: i 28 non sono un arrotondamento, sono **l'altezza naturale di `link`**
+  (`24+2+2`). Misurato dentro Figma: la label di `button/text` xs vestiva **16/24** — la
+  tipografia del link — dove `button/default` xs veste **14/30**, e mancava il bordo. È la
+  **stessa fusione dell'atto 16**, `.btn-xs.btn-default` con `.btn.btn-link`, vista stavolta
+  sull'altezza invece che sul raggio; e l'87 di larghezza contro 53,06 la conferma.
+
+Corrette **36 varianti** (i tre `button/text/*`): stile `component/button/label/xs` 14/30 e
+bordo 1px trasparente → **28 → 36**, e le altezze delle famiglie ora leggono
+`default → 52, xs → 36` come il kit. Raggio d'azione: 125 istanze.
+
+> **Il difetto aveva una firma, e la firma diceva la causa**: un'altezza che manca di
+> esattamente 2px su un bottone che ha un bordo trasparente non è un valore sbagliato, è un
+> bordo non visto. Cercare *quale somma* dà il numero sbagliato è più veloce che confrontare
+> il numero giusto.
+
+### E il bottone della modale non era di una libreria esterna
+
+Il template diceva «`single-button/on-light` è di una LIBRERIA ESTERNA, senza Code Connect».
+Misurato: `remote: false`, `parent: null` — è un **ghost locale**, con **609 istanze**, di cui
+**73 vive**. I 50px del footer venivano da lì.
+
+Migrati i **12 della modale** su `button/default/on-light` (`Type=text` → **secondary**, che
+è ciò che `.btn.btn-default` è davvero): footer **90 → 92**, bottoni a **52**, etichette
+conservate, larghezze 95 e 158 contro i 94,06 e 157,91 misurati.
+
+**Restano 61 istanze vive del ghost**, e la mappatura è già scritta: Section 35 `primary/default`,
+16 `secondary/default`, 4 `text/default`, 5 `primary/xs` (di cui 4 senza label → famiglia
+icona), Input 1. Non sono un residuo di questo lotto ma un lotto suo, perché ogni swap cambia
+la geometria di una composizione viva e va verificato lì.
+
+> **«È di una libreria esterna» è una diagnosi che chiude la questione, ed è quella da
+> ricontrollare per prima.** Bastava leggere `remote`. Una nota che assolve non viene
+> riletta da nessuno.
+
+### Cancello
+
+Board `Action`, `Overlays` e `Input` riverificate in call separata: tutte e tre a norma
+(`Button groups` rifilata, era a 116 di margine inferiore dopo la crescita delle varianti).
+
+---
+
+## Trentasettesimo atto (05/08): la riga del file caricato, e `file-upload_small` che confluisce
+
+Ultima delle aperture dichiarate. Misure in `scratchpad/kit-misure-list-file.md`.
+
+### L'asse non era uno «stato»: era l'azione
+
+Il kit rende **tre** azioni sulla stessa riga `.box-rack.box-cyan` dentro `ul.list-file`, e
+sono identiche in tutto tranne lo slot dell'azione: `download` (bottone «Scarica»),
+`downloaded` (tag d'esito + «Scarica di nuovo») e **`delete`**, la riga del file **caricato**,
+che ha un `<a>` con l'icona invece di un `<button>`. L'asse è stato rinominato
+`state` → **`action`** e ha ora tre valori.
+
+Le geometrie lo confermano, e sono la ragione per cui non è uno slot: **63,64 contro 68** a
+sm+, **88 contro 106** a xs — differenze che discendono dal contenuto (link 31,64 contro
+bottone 36) e che con l'altezza a HUG vengono da sé. Restano un asse e non uno slot perché il
+kit ne rende **esattamente tre**, non un numero arbitrario: è la contro-prova della modale,
+dove il corpo accetta qualunque cosa e lo slot è l'unica forma onesta.
+
+### Correggendo la riga nuova sono venute fuori due cose sulle vecchie
+
+- **il titolo è 16/24 con `padding: 3px 0`**, quindi il suo box è **30** e non 24 — e i 35 di
+  rientro sono per l'icona, che nel kit è un `background-image` e non un elemento;
+- **a xs il download stacca di 8** (`mt-2 mt-sm-0`, che sta **solo** sulla lista download) e
+  la riga caricata di **0**.
+
+Con le due correzioni tutte e sei le varianti coincidono col kit: **68 · 68 · 106 · 106 ·
+63,64 · 88**, zero difformi.
+
+### `file-upload_small` è confluito, e con lui due invenzioni
+
+Le cinque righe della corsia sono passate a `list/file/item action=delete`; il set è stato
+**ritirato** con la guardia a zero istanze. Con lui se ne vanno:
+
+- la riga **«uploading»**, che nel kit non esiste dentro `ul.list-file` — l'avanzamento sta
+  solo sulla forma grande dell'upload;
+- i **cinque separatori**: il kit non ha righe fra un `<li>` e l'altro. Il passo è **17,6**,
+  e non è la somma dei margini — `my-3` **collassa** col `margin-bottom` del `<li>`, quindi
+  metterlo come `itemSpacing` lo raddoppierebbe.
+
+> **Una riga di separazione è la decorazione che nessuno mette in discussione**, perché
+> «serve a leggere la lista». Nel kit non c'è, e il passo che sembra confermarla è un
+> **margin collapse**: due valori che si sovrappongono, non due che si sommano.
+
+### Il riflusso che il cancello ha reso obbligatorio
+
+Le due varianti nuove hanno allargato il set da 4 a 6, e il set ha invaso la colonna accanto:
+una sovrapposizione, poi due dopo il primo spostamento a occhio. Rimessa la colonna a destra
+di tutto e **ricollocata la fila delle nove sezioni** col gutter 200 — `Boxes` era passata da
+4.122 a 4.862 di larghezza.
+
+> È il passo 4 del ciclo, quello che si salta: **una scrittura che cambia una dimensione
+> cambia il layout intorno**, e la canvas non è un auto-layout. Qui la prima correzione a
+> occhio ha peggiorato le cose (1 sovrapposizione → 2): il riflusso va **calcolato**, non
+> aggiustato.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template — uno in meno, perché il template del
+componente ritirato è stato tolto. Board `Input`, `Containment`, `Action` e `Overlays` tutte
+a norma, riverificate in call separata.
+
+---
+
+## Trentottesimo atto (05/08): il ghost dei bottoni svuotato, e il costo che stava altrove
+
+Lotto aperto dall'atto 36: `single-button/on-light` (`7:1649`) è un **ghost locale** — non una
+libreria esterna, come diceva il template — con 609 istanze, di cui **57 vive** dopo la
+migrazione della modale.
+
+### La migrazione, in tre destinazioni
+
+Il ghost ha assi che le famiglie vive hanno **spezzato in tre componenti**, ed è la mappatura
+a dirlo: `Type = primary|secondary|text` × `Has Label` diventa
+
+| ghost | famiglia viva | n |
+|---|---|---|
+| `Type=primary\|secondary`, con etichetta | `button/default/on-light` | **52** |
+| `Type=text` | `button/text/on-light` | **4** |
+| `Has Label=false` | `button/icon/on-light` | **1** |
+
+Tutte e 57 migrate con l'etichetta riletta e riapplicata; **zero istanze vive residue** sul
+ghost, che ora vive solo dentro altri ghost (536) e muore con loro. Le altezze sono passate
+da **50 a 52**, cioè al valore misurato del kit.
+
+> **Una destinazione che non esiste non è un errore della migrazione: è una domanda sul
+> modello.** Quattro istanze `Type=text, Size=default` non trovavano
+> `Margin=none` — perché nella famiglia viva la taglia default esiste **solo** con
+> `Margin=default`, e il `Margin` modella il selettore fratello adiacente del kit
+> (`.btn + .btn-xs.btn-default`), che a taglia piena non si applica. Lo script ha abortito
+> quelle quattro invece di inventare, e la seconda passata le ha mandate sulla variante che
+> il kit ha davvero.
+
+### Il costo era nel riflusso, non nello swap
+
++2px per bottone su 57 bottoni dentro composizioni vive: la page `Section` è uscita dal
+cancello con **sei** difetti, di cui due grossi (`Applicative` a **−642** di margine
+inferiore, `Pill showcase` a **−573**) e una sovrapposizione in cui un frame cresciuto aveva
+**inglobato il vicino**. Normalizzate tutte e nove le sezioni, risolta la sovrapposizione e
+ricollocata la fila col gutter 200.
+
+Fra i difetti sanati ce n'erano di **preesistenti** — `Banner campagna` aveva margine
+sinistro **120** invece di 80 e **2.458** in basso — che nessuna misura di componente avrebbe
+mai trovato: è il cancello di pagina a trovarli, ed è il passo che si salta.
+
+> **Uno swap non è mai «solo» uno swap quando cambia una dimensione.** Il lavoro vero non è
+> il cambio di main: è il fatto che 57 nodi due pixel più alti spostano tutto ciò che sta
+> sotto, in composizioni che nessuno riapre. La verifica che conta non è sull'istanza, è
+> **sulla page**.
+
+### Cancello
+
+`Section` e `Input` riverificate in call separata: page da (0,0), nove sezioni a `y=0`,
+gutter 200, margini **80/80/80/80** ovunque, zero sovrapposizioni, zero materiale sciolto.
+
+---
+
+## Trentanovesimo atto (05/08): lo slider, e un'ancora del censimento che indicava un elemento che non esiste
+
+Misure in `scratchpad/kit-misure-residui.md`, sezione 2.
+
+### L'ancora era sbagliata, e il componente era giusto
+
+Il censimento registrava `.atom/slider-item` come «`<option>` dentro `<datalist>` di
+`.form-range`». Misurato: quegli `<option>` **non renderizzano** — rect **0×0**, zero client
+rect, `checkVisibility()` **false**, e il `<datalist>` genitore è `display: none`. Con
+**controllo positivo nella stessa passata**: un `<option>` creato a runtime e appeso a un
+`<div>` misura **14,28 × 25**. Lo screenshot a 4x dell'intera area slider contiene **solo**
+`#FFFFFF`, `#ADB5BD` e `#0047BB`: nessun tick.
+
+E c'è un **secondo motivo indipendente**: due `<datalist>` su tre non sono nemmeno collegati
+— `list="marcator0"` contro `id="marcatori0"`, un refuso del kit alle righe 723 e 739 — quindi
+`input.list` è `null`.
+
+Ma il componente **non modella l'`<option>`**: modella il **pomello**, che renderizza ed è
+corretto (24×24 `#0047BB`). L'ancora sbagliata stava nel censimento, non nella libreria.
+
+> **Un'ancora sbagliata è più pericolosa di un'ancora mancante.** Una famiglia senza ancora
+> finisce in una lista di cose da verificare; una con l'ancora sbagliata è «a posto» e non
+> viene più guardata — e qui avrebbe portato al ritiro di un componente giusto, perché
+> l'elemento citato davvero non esiste. Il controllo che serviva era leggere la descrizione
+> del componente **accanto** alla riga del censimento: dicevano due cose diverse.
+
+### Tre correzioni sui valori
+
+| | Figma | il kit |
+|---|---|---|
+| traccia riempita | 6,4 | **6** |
+| traccia vuota | 3,2 | **4** |
+| traccia riempita da disabilitato | `#909194` | **resta `#0047BB`** — il kit non la grigia |
+| bolla del valore | 24×24, fondo **bianco** | **41,56 × 28**, fondo **trasparente**, a `top: −32` |
+
+Le due tracce **condividono il bordo alto, non il centro**: non sono concentriche. E il
+vettore dentro ciascuna sbordava dal proprio box (10,24 dentro 6,4): riportato alla misura
+del box, `absoluteRenderBounds` ora coincide con la geometria dichiarata.
+
+Niente varia col breakpoint: le uniche `@media` che toccano la famiglia sono `print` e
+`prefers-reduced-motion`.
+
+### Quel che resta dei tre residui, e non è più «demo»
+
+Le altre due misure hanno spostato entrambe le famiglie **fuori** dal perimetro demo:
+
+- **`.pattern/card/wizard` è di produzione.** L'ancora dichiarata (`cards-wizard-01.html`) è
+  inclusa da **una sola pagina**, la demo; la copia vera sta **inline** in
+  `includes-da/navigation/right-side-offcanvas.html`, inclusa da **~50 pagine di
+  produzione** — e le due copie **non sono uguali**: la produzione ha `panel-cards-basic`,
+  che azzera fondo, bordo, ombra e padding. In più `.panel-cards-wizard` ha **zero regole
+  CSS** in tutti i fogli (controllo positivo: `panel-cards` ne ha 196): non è un tipo di
+  card, è un'etichetta su una `.panel-cards`. Le forme sono **due**, non quattro breakpoint.
+- **`caption-bottom` esiste, è del kit e rende**: 6 regole in `core.min.css`, 8 nodi nel DOM,
+  provato col **toggle** della classe (le caption si scambiano posizione, padding, bordi e
+  altezza). La divergenza del template Code Connect va chiusa **dal lato Figma**, e le
+  caption sono **cinque**, non quattro, in **tre** forme, con due discriminanti ortogonali:
+  `caption-bottom` (posizione, padding, bordi) e `caption-light` (fondo).
+
+Entrambe restano da eseguire, con le misure pronte: sono lotti di modellazione, non
+correzioni di valore, e la sessione le consegna misurate.
+
+---
+
+## Quarantesimo atto (05/08): la caption, e una divergenza sbagliata due volte
+
+`.atom/table/caption` non aveva **nessun asse**: era un componente unico, trasparente, con
+padding 0. Il template Code Connect diceva: «`caption-bottom` esiste nel kit come modificatore
+di posizione ma non ha una property corrispondente in Figma: non lo emetto».
+
+> **La nota era sbagliata due volte.** Non solo la property mancava: mancava anche la certezza
+> che la classe esistesse — «esiste nel kit» era scritto con l'aria di chi non l'ha verificato.
+> Misurato: **6 regole** in `core.min.css` (zero in Bootstrap), **8 nodi** nel DOM, e la prova
+> col **toggle** della classe — togliendola e rimettendola, le caption si scambiano posizione,
+> padding (16/24 ↔ 8/0), bordi (1px `#C6C6C9` ↔ nessuno) e altezza (**57 ↔ 40**).
+
+### Due assi ortogonali, e nessuno dei due è quello che sembra
+
+Il kit ha **cinque** occorrenze in **tre** forme, e i discriminanti sono due e indipendenti:
+`caption-bottom` governa **posizione, padding e bordi**; `caption-light` governa **il solo
+fondo**. La prova che sono ortogonali è la cella che nessuno guarda: **bottom senza `-light`
+rende `#F5F5F7`**, mentre **top senza `-light` rende trasparente** — perché il grigio lo mette
+`caption-bottom` e il bianco `caption-light`. Costruito `placement = top|bottom` ×
+`tone = default|light`, quattro varianti, altezze **40 · 40 · 57 · 57** a una riga.
+
+### Tre cose che il kit fa e che si modellerebbero male
+
+1. **La riga grigia fra tabella e didascalia bassa non è della caption.** Il suo `border-top`
+   misura **0**: la regola lo scrive due volte di fila (`:11819` e `:11820`) e poi lo azzera
+   una più specifica (`:11856`). È il `border-bottom` dell'**ultima cella** — e **a xs
+   sparisce**. Modellarla come bordo alto della didascalia sbaglia proprietario, e a xs
+   disegna una riga che il kit non disegna.
+2. **La classe `.caption` non porta niente.** Il selettore è `caption, .caption`, e il primo
+   termine copre già ogni `<caption>`: sonda sintetica nella stessa passata, un `<caption>`
+   nudo e uno con `class="caption"` danno misure identiche. La classe serve ai `<figcaption>`,
+   che non sono `caption` — ed è per quello che esiste.
+3. **Le due righe sono un solo `<caption>` con un `<br>`**: nessun gap fra loro. In Figma erano
+   due TEXT con `itemSpacing` 4.
+
+I 57 di altezza sono `16 + 24 + 16 + **1 di bordo**`: il bordo basso sta **dentro** il padding,
+quindi in Figma il padding inferiore è 17 con lo stroke `INSIDE`.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template, col template della caption ripuntato sul set
+nuovo e le sue quattro divergenze riscritte. Page `Data display` a norma, riverificata in call
+separata.
+
+---
+
+## Quarantunesimo atto (05/08): la card wizard non era demo, e l'ancora indicava la copia debole
+
+Ultima famiglia del perimetro. Misure in `scratchpad/kit-misure-residui.md` §1.
+
+### L'ancora storica era la copia che nessuno rende
+
+`cards-wizard-01.html` è incluso da **una sola pagina**: la demo. La copia vera sta **inline**
+in `includes-da/navigation/right-side-offcanvas.html:112,155,198` — le tre card del pannello
+Assistenza — inclusa da **~50 pagine di produzione**. E non è la stessa: la produzione porta
+**`.panel-cards-basic`**, che azzera fondo, bordo, ombra e padding.
+
+> **Una famiglia può avere due copie del suo markup, e l'ancora registrata essere quella
+> sbagliata.** Non «assente», non «debole»: *sbagliata di forma*, perché la copia citata rende
+> una variante che la produzione non usa. Il censimento l'aveva classificata «solo-demo» ed era
+> vero della riga citata e falso della famiglia. **La domanda che lo scopre non è "esiste il
+> markup" ma "quante copie ne esistono, e chi le include".**
+
+E `.panel-cards-wizard` ha **zero regole CSS** in tutti i fogli — controllo positivo nella
+stessa passata: `.panel-cards` ne ha **196**, `.panel-cards-picture` 44, `.panel-cards-basic`
+13. Non è un tipo di card: è un'etichetta su una `.panel-cards`.
+
+### Quattro correzioni di valore, e una di struttura
+
+| | Figma | il kit |
+|---|---|---|
+| fondo del guscio | **trasparente** | **#FFFFFF** |
+| padding | **0** | **24**, e **16** sotto 768 — e sta sul `.panel-wrap`, non sul guscio |
+| ombra | `r8 s8` senza offset | **`2px 2px 8px 8px rgba(0,0,0,.05)`**, assente a xs |
+| il pulsante | `button-group/default`, **120** di altezza | un `a.btn.btn-xs.btn-default.btn-link` alto **24** → `link/default` |
+
+Il bordo era già giusto e cambia col modo (`#E2E2E6` → `#F3F3F3` a 768): **si vede al pixel,
+ed è di un gradino solo**.
+
+### La matrice: due assi, e due varianti in meno
+
+`variant = default | basic` × `breakpoint = sm | xs`. **`md` e `lg` sono state rimosse**:
+dentro il box non cambia nulla fra sm, md e lg, perché la soglia 992 tocca **solo** il
+`margin-bottom` della card — che è un **margin**, e sta fuori dal componente. Tenerle sarebbe
+stata copertura inventata, cioè lo stesso difetto tolto all'header della modale.
+
+> **Il piano diceva «il padding della famiglia card non è responsive, è per variante»: è vero
+> a metà, e la metà mancante ribalta il modello.** Il padding **è responsive** (16/24 alla
+> soglia 767) **ed è anche per variante** (`basic` lo porta a 0 a ogni larghezza). La coppia
+> «16/24» del rilievo precedente era la coppia giusta **letta come se fosse un asse di
+> variante**: è un asse di **modo**, e la variante è un **terzo** valore. Una misura giusta
+> attribuita all'asse sbagliato produce un modello che sembra confermato dai numeri.
+
+`gap` non esiste in tutta la catena, confermato e misurato: gli 8 verticali sono **margin** dei
+figli, e i 4 fra icona ed etichetta del link sono lo **spazio inline** del markup.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template, con la `source` del template ripuntata sulla
+copia di produzione e l'asse `variant` che emette `panel-cards-basic`. Page `Containment` a
+norma, riverificata in call separata.
+
+---
+
+## Il perimetro demo è chiuso
+
+Nove lotti (atti 31-41): toggle, upload, modale, chiusura delle aperture, slot, incrocio
+disabilitato+errore, bottoni, riga del file caricato, ghost dei bottoni, slider, caption, card
+wizard. Delle 24 famiglie «solo-demo» del censimento, **due si sono rivelate di produzione**
+(la card wizard e `.modal-basic`), **una era un'ancora sbagliata** (lo slider), **una è
+confluita** in un'altra famiglia (`file-upload_small`) e **una non esisteva** (l'`<option>` del
+datalist).
+
+> Il numero «24 famiglie solo-demo» era la misura di ciò che il censimento **sapeva**, non di
+> ciò che il kit **rende**. Ogni lotto che l'ha toccato l'ha corretto.

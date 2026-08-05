@@ -548,7 +548,14 @@ bind → a real override. (§6)
 Getting the *level* right is worth more than any amount of scripting. All three
 rules below say the same thing: act at the smallest place that governs the most.
 
-**Source before instances.** Fix the component, not its instances. Instances
+**Source before instances.** Fix the component, not its instances.
+
+> ⚠ **And then verify the instance against its main, not the main against the code.** Fixing
+> a disabled palette on an atom propagated to *nothing*: 12 of the parent's 16 nested
+> instances carried an override on exactly those fields (stroke, fill) and silently kept the
+> old values. The fix was verified — on the atom — and the atom was right. The check that
+> catches this compares **two nodes** (`instance.fills` vs `mainComponent.fills`) instead of
+> reading one, and it costs the same call. `resetOverrides()` took the mismatches from 12 to 0. Instances
 inherit whatever they have not overridden, so the template pages often correct
 themselves for free. Measure them *after* the components are clean, or you will
 do the work twice.
@@ -1029,7 +1036,9 @@ result.
 | `FILL` on text in a tight parent | Squeezes it to one character per line. Constrain the container; let the text reflow. |
 | `resize()` on a VECTOR after `vectorPaths` | Stretches the geometry. Size the node first, then set paths. |
 | Slot constraints | `minChildren`/`maxChildren`/`allowPreferredValuesOnly` **never throw and never block an edit** — a violation is only reported in `slot.limitViolations`. Census them or they are decoration. |
+| **`createSlot()` on a variant creates a property per variant** | On a `COMPONENT_SET` there is no `createSlot`: you call it on each variant, and each call mints its **own** SLOT property. Ten variants produced **ten** `Body` properties and six `Actions` — sixteen identically-named slots in the panel — and `editComponentProperty` refuses to rename them into a collision. The shared form is what already-correct components in the same file use: **every `SLOT` node carries `componentPropertyReferences = { slotContentId: 'Items#…' }` pointing at ONE key**. Create the slot once, repoint the rest, delete the orphaned properties. When the API has no operation for what you need, **read a component in the file that already does it** — it is executable documentation, and it answers faster than the type definitions. |
 | `slot.clone()` | Returns a **`FrameNode`**, not a `SlotNode` — a slot only means something inside its parent component. Cloning a subtree silently loses its slot-ness. |
+| **`createSlot` is a method on the COMPONENT, not on `figma`** | `figma.createSlot()` throws `no such property 'createSlot' on the figma global object`, which reads like "slots cannot be created from a plugin" — and a prior session's note saying it had used `createSlot()` reads like a version regression. It is neither: the factory lives on the component (`component.createSlot()`), because a slot only exists inside one. The new slot lands as a **direct child of the component**, named `Slot`, with its property already declared; move it, rename it and fill it afterwards. When a creator is missing from the global, **walk the prototype chain of the node that would own the thing** (`Object.getOwnPropertyNames` up the chain) before concluding the API lacks it — `Object.keys(figma)` returns `[]`, so enumerating the global proves nothing. |
 | Clones land on top of their source | In a `COMPONENT_SET` with `layoutMode: "NONE"`, `appendChild(clone)` leaves the clone at the source's exact coordinates. Nothing errors and the census counts the right number of variants; a screenshot shows two where there are five. Lay them out explicitly and resize the set. |
 | `get_metadata` with no `nodeId` | Documented as listing "the top-level pages of the document". On a 14-page file it returned **one**. Get the page list from `use_figma` (`figma.root.children`) before fanning out, or the fan-out silently covers a fraction of the file — and a merged graph built on a fraction reports orphans that are not. |
 | **The user's selection is not readable** | `figma.currentPage` resets to the *first* page on every `use_figma` call, so `currentPage.selection` returns an empty array for a page the user is not on — a plausible "nothing selected" rather than an error. `get_metadata`'s documented "Currently selected nodes" block did not appear either. When someone says "look at the selected node", ask for a name or id instead of hunting. |

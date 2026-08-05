@@ -3,7 +3,10 @@ node_modules/
 
 # macOS
 .DS_Store
-kit_posteit_current/__render_*.html
+# Pagine del kit con gli SSI risolti, prodotte dalle sonde di misura: si
+# rigenerano. Il glob NON ha l'underscore dopo «render» di proposito — un agente
+# ha usato il prefisso `__renderL6_` e 54 file sono finiti in un commit.
+kit_posteit_current/__render*
 
 # Output delle misure (screenshot e artefatti Playwright): si rigenera,
 # stessa regola dei __render_*.html

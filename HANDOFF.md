@@ -3,6 +3,94 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
+> ## ⚠ Stato al 05/08 — **leggi questo per primo**
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. Le misure di questa giornata sono nel repo e **non vanno ri-derivate**:
+> `scratchpad/kit-misure-{toggle,upload,modal,list-file,bottoni,residui}.md`.
+>
+> ### Dove siamo
+>
+> **Il ciclo di fedeltà demo è chiuso** — nove lotti, atti 31-41 di `ELIMINAZIONI.md`. La
+> direttiva che lo governa resta in vigore e vale per qualunque lotto futuro: *tutto ciò che il
+> kit rende, demo comprese, deve esistere in Figma nella forma corretta*, e **la fedeltà vince
+> su praticità, costo di migrazione e raggio d'azione**.
+>
+> Il perimetro di partenza — «24 famiglie solo-demo» — **si è dissolto misurandolo**: due erano
+> di **produzione** (la card wizard e `.modal-basic`), una aveva **l'ancora sbagliata** (lo
+> slider), una è **confluita** in un'altra famiglia (`file-upload_small` → `list/file/item`) e
+> una **non esisteva**. *Il numero era la misura di ciò che il censimento sapeva, non di ciò
+> che il kit rende.*
+>
+> ### Cosa fare adesso, in ordine
+>
+> 1. **La pubblicazione della libreria** è la decisione umana che blocca tutto il resto: niente
+>    è pubblicato, e questo tiene fermi i **261 template Code Connect**.
+> 2. **Restano in `PIANO.md`**: il consolidamento dei bottoni (Parcheggio 10, approvato e mai
+>    eseguito, 597 istanze `href`); i bottoni `on-*`; il rename Code Connect; il rifacimento di
+>    Backup e di «Pagine di esempio»; la conversione Pagine → frame (cap. 5).
+> 3. **Aperture dichiarate e misurate**, piccole: i token di *ruolo* del disabled
+>    (`interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**, non
+>    del bordo — o il token è sbagliato per la famiglia toggle, o ne manca uno); `.switch-round`
+>    e la sesta combinazione di caption che la demo non ha.
+>
+> ### Le sette regole che questa giornata ha prodotto
+>
+> 1. **Prima di cancellare, chiedi cosa renderizza.** Una lista costruita sui **nomi** propone
+>    cancellazioni; la stessa costruita sulla **resa** propone rinomine — e sono conclusioni
+>    opposte sullo stesso dato. `warning` era l'errore chiamato con un altro nome.
+> 2. **Un override d'istanza è un muro fra la correzione e ciò che si vede.** «Fixa la sorgente
+>    e le istanze si sistemano» vale solo per i campi che le istanze **non** hanno sovrascritto.
+>    La verifica non è «il main ha il valore giusto» ma **«l'istanza coincide col suo main»**:
+>    un confronto fra due nodi, non la lettura di uno. Costò 12 istanze su 16 già «corrette».
+> 3. **Il controllo positivo è ciò che rende una prova negativa una prova.** I tre colori di
+>    stato compaiono su **213** elementi della pagina e **zero** volte nei sottoalberi upload:
+>    è il 213 a dare valore allo zero. Vale anche per lo strumento — `forcePseudoState` basta
+>    per `:focus` e non per `:hover`.
+> 4. **Un asse variante che non discrimina niente è peggio di un asse mancante**, perché
+>    *sembra* copertura. E il suo opposto: **una matrice sparsa è il modo in cui il modello
+>    dice una regola del kit** (`form=lg` non esiste sotto 992 perché lì una `.modal-lg` è
+>    larga quanto una normale).
+> 5. **La fedeltà non è la resa migliore, è la resa del kit.** La falce bianca di 1,75px agli
+>    angoli della modale è un difetto del kit: riprodurla è ciò che la rende visibile a chi può
+>    correggerla. Figma la nascondeva con `clipsContent`.
+> 6. **Una misura giusta attribuita all'asse sbagliato** produce un modello che sembra
+>    confermato dai numeri. Il padding della card è responsive **e** per variante: la coppia
+>    «16/24» era giusta, ma era un asse di **modo** letto come asse di variante.
+> 7. **Uno swap non è mai «solo» uno swap quando cambia una dimensione.** +2px su 57 bottoni
+>    hanno fatto uscire una page dal cancello con sei difetti. Il lavoro vero è il riflusso, e
+>    **va calcolato, non aggiustato a occhio** (la prima correzione a occhio portò le
+>    sovrapposizioni da 1 a 2).
+>
+> ### Trappole nuove, da non ripagare
+>
+> - **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`; e su un
+>   **component set** crea **una property per variante** (10 varianti → 16 slot omonimi). Si
+>   unificano puntando ogni nodo `SLOT` alla stessa chiave con
+>   `componentPropertyReferences = { slotContentId }`. Lo fanno già `tab/tab` e `progress-bar`:
+>   **quando l'API non offre l'operazione che ti serve, cercala in un componente del file già
+>   costruito bene** — è documentazione eseguibile.
+> - **`isMask: true`** spiega un rettangolo grigio che «dipinge» dentro un pomello blu: non
+>   dipinge. `absoluteRenderBounds === null` è la sua firma.
+> - **Un gitignore che elenca un prefisso esatto** è una guardia che vale solo per il nome che
+>   qualcuno ha usato la prima volta: un agente ha scritto `__renderL6_*` dove il pattern
+>   diceva `__render_*`, e 54 file sono finiti in un commit.
+> - **Una transizione fa misurare un fotogramma**, e i valori intermedi sono tutti plausibili.
+> - **Un'ancora sbagliata è più pericolosa di un'ancora mancante**: senza ancora una famiglia
+>   finisce in una lista da verificare, con l'ancora sbagliata è «a posto». E una famiglia può
+>   avere **due copie del markup**, con l'ancora registrata sulla copia debole: la domanda non
+>   è «esiste il markup» ma **«quante copie ne esistono, e chi le include»**.
+>
+> ### Difetti **del kit** trovati misurando, da segnalare a chi lo mantiene
+>
+> Il blocco dello scorrimento della modale **non funziona**, per due cause indipendenti; il
+> trigger del `loginModal` **naviga invece di aprire**; `#modal-up-01` ha **zero** trigger nella
+> sua pagina; il checkbox disabilitato e selezionato ha un contrasto di **1,32:1**; due
+> `<datalist>` su tre non sono collegati per un refuso (`marcator0` / `marcatori0`); il secondo
+> `<li>` della lista caricata manca di `visible-xs`; e il checkbox in errore+disabilitato vince
+> per **ordine di sorgente**, quindi riordinando due blocchi del CSS cambierebbe resa mentre il
+> radio no.
+>
 > ## ⚠ Stato al 01/08, notte (atti 14-26) — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
 >
 > **Prima di qualunque analisi: `git pull`** (il lavoro gira anche in sessioni cloud),

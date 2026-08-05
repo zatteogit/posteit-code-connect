@@ -438,6 +438,47 @@ istanze vive», tutti a **zero** istanze vive.
 > ha**. L'ancora dice *quale* pezzo di kit modelli, non *quanto*. Ne esce un 📐: al building
 > block manca l'asse di validazione.
 
+## Il ciclo demo, e cosa insegna misurare senza rete (05/08, atto 31)
+
+Direttiva del 04/08: **tutto ciò che il kit rende, demo comprese, va in Figma nella forma
+corretta.** Le 24 famiglie solo-demo sono un perimetro di lavoro, non una domanda aperta.
+Chiusi `Box-Rack` e la **famiglia toggle** (6 set, page Input); restano `Modal`,
+`file-upload`, `.pattern/card/wizard`, `.atom/slider-item`, `.atom/table/caption`.
+
+Fatti kit misurati (`scratchpad/kit-misure-toggle.md`, 31 esemplari × 8 larghezze —
+**non ri-derivare**): il kit ha **cinque** forme di toggle, e `.lever` ne indica due diverse
+(pista dello switch / corpo della pillola) — **il discriminante è l'antenato, non la classe**;
+**niente varia col breakpoint** (l'unica regola di modo è di Bootstrap e riguarda
+`.form-inline`); **hover e active non esistono** su radio, checkbox, boxed e switch; segno
+18×18 a (5,0/7,1), pallino Ø5,4, spunta 10,5×7,75, casella raggio 4; i 36px a sinistra del
+testo sono `padding-left` del **label**, quindi il testo a capo rientra; il passo di 38 fra
+due `.form-check` è 28 + 4 di margin + **6 di discesa della riga inline**.
+
+- **Prima di cancellare, chiedi cosa renderizza.** `warning` era in backlog come variante
+  senza classe «da implementare o rimuovere»: era **l'errore chiamato con un altro nome**.
+  Una lista costruita sui **nomi** propone cancellazioni, la stessa costruita sulla **resa**
+  propone rinomine — e sono conclusioni opposte sullo stesso dato.
+- **Quattro valori sbagliati tutti di un gradino sono un errore solo.** La palette disabled
+  (`#F0F0F3/#E2E2E6` contro `#E2E2E6/#C6C6C9`) era una correzione, non quattro.
+- **Un'incoerenza fra fratelli batte qualunque valore assoluto**: due pomelli identici per
+  contratto, uno stroke `OUTSIDE` (22px) e uno `INSIDE` (20) — e il `border-box` del CSS dice
+  anche quale dei due era giusto.
+- **Le regole commentate nel CSS descrivono stati che il kit non rende.** Lo switch spento e
+  disabilitato è **pixel-identico** a spento: l'`opacity: 0.30` di Figma era uno stato
+  inventato, non un valore sbagliato.
+- **Il contenitore di riferimento di un `::before` assoluto non è il genitore** ma il primo
+  antenato posizionato: il bordo del boxed è largo quanto il padding-box del `.box-rack`, e
+  su `.box-recommended` è inset di 1px perché la card tiene un bordo **trasparente**.
+- **Alcuni difetti si vedono solo dal lato codice**: `toggle/group` aveva cinque righe fisse
+  e il template ne risolveva quattro — la quinta non veniva emessa e nessuna verifica
+  Figma-side poteva accorgersene. **Le divergenze scritte nei template sono un backlog vero.**
+- Misura: **una transizione fa misurare un fotogramma** (valori intermedi tutti plausibili);
+  e **un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova**
+  (`forcePseudoState` basta per `:focus`, non per `:hover` — serve un caso positivo di
+  controllo).
+- API: **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`. E `isMask: true`
+  spiega un rettangolo grigio che «dipingeva» dentro un pomello blu: non dipinge.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

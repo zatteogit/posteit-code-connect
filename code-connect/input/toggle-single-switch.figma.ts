@@ -24,15 +24,15 @@ const togglePosition = instance.getEnum('toggle-position', {
 })
 
 const selected = instance.getEnum('selected', {
-  on: true,
-  off: false,
+  true: true,
+  false: false,
 })
 
 // `toggles-disabled` sul contenitore è ciò che grigia il binario
 // (_forms.scss 1283-1297); l'attributo `disabled` sull'input lo mette l'atomo.
 // Entrambi i valori sono mappati.
 const isDisabled = instance.getEnum('state', {
-  active: false,
+  enabled: false,
   disabled: true,
 })
 
@@ -59,10 +59,8 @@ const example =
 //    posizione dell'interruttore, i commenti del kit ("label DX" / "label SX")
 //    quella dell'etichetta. È la stessa cosa detta al contrario, e si presta a
 //    errori di lettura. Vale la pena allineare i nomi da una parte o dall'altra.
-// 2) `state` NON HA IL VALORE `default`. L'enum è `active|disabled`, dove
-//    "active" sta per "abilitato" — ma sull'atomo la stessa idea si chiama
-//    `default`, e su `toggle/single/checkbox-radio` di nuovo `active`. Tre
-//    componenti vicini, tre nomi diversi per lo stesso stato: da uniformare.
+// 2) ~~tre nomi diversi per lo stesso stato~~ CHIUSA il 05/08: tutta la catena
+//    toggle usa `state = enabled|disabled[|error]` e `selected = true|false`.
 // 3) Manca uno stato di errore, che invece esiste sul gemello checkbox-radio.
 //    Nel DLS non c'è `.toggles.has-error`, quindi la mancanza è coerente col
 //    codice — ma va confermato che un interruttore non debba mai segnalare un

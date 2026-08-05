@@ -6,9 +6,15 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 const text = instance.getString('Text')
-const state = instance.getEnum('state', {
-  ready: 'ready',
+// L'asse si chiama `action` dal 05/08, perché è l'azione a distinguere le tre
+// rese del kit, non uno «stato» della riga: `download` e `downloaded` variano il
+// bottone (e il tag d'esito), `delete` è la riga del file CARICATO
+// (pills-light-genericform.html:719-760), che ha un link con l'icona invece di un
+// bottone e una geometria di riga sua — 63,64 contro 68 a sm+, 88 contro 106 a xs.
+const action = instance.getEnum('action', {
+  download: 'download',
   downloaded: 'downloaded',
+  delete: 'delete',
 })
 
 // La differenza xs/sm è già espressa dalle utility Bootstrap sul markup.
@@ -18,16 +24,27 @@ const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
 })
 
-// Le azioni sono fisse nella forma del componente e il kit le rende come
-// `<button>` (non link). Le istanze Figma dei bottoni sono rappresentazione
-// visiva: non esiste una property che le esponga come slot/prop del markup.
-const actionCode = state === 'ready'
-  ? figma.code`<button class="btn btn-xs btn-primary m-0" aria-label="Scarica ${text}">Scarica</button>`
-  : figma.code`<button class="btn btn-xs btn-default m-0" aria-label="Scarica di nuovo ${text}">Scarica di nuovo</button>`
+// Le tre azioni sono fisse nella forma del componente: il kit ne rende esattamente
+// tre e non un numero arbitrario, quindi restano un asse e non uno slot. Il wrap
+// dell'azione porta `align-items-center mt-2 mt-sm-0` SOLO nella lista download —
+// misurato: 8px fra titolo e azione a xs lì, 0 ovunque sulla riga caricata.
+const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
+
+// La riga caricata non ha un bottone: ha un <a> con l'icona nascosta a xs e la
+// parola «elimina» al suo posto (`.hidden-xs` / `.visible-xs`), ed è una regola di
+// modo vera — misurato 767 ≠ 768, mentre 375 e 414 coincidono.
+const deleteCode = figma.code`<a href="#" title="Elimina il documento ${text}"><span class="icon hidden-xs"><svg focusable="false"><title>Elimina il documento</title><use xlink:href="${SPRITE}#036a-delete-m" href="${SPRITE}#036a-delete-m"></use></svg></span><span class="visible-xs fs-small fw-semibold">elimina</span></a>`
+
+const actionCode =
+  action === 'delete'
+    ? deleteCode
+    : action === 'download'
+      ? figma.code`<button class="btn btn-xs btn-primary m-0" aria-label="Scarica ${text}">Scarica</button>`
+      : figma.code`<button class="btn btn-xs btn-default m-0" aria-label="Scarica di nuovo ${text}">Scarica di nuovo</button>`
 
 // È l'unico esito previsto dall'include del kit (righe 111-117). L'asset è
 // intenzionalmente quello autonomo del kit, non l'icona dello sprite.
-const statusTag = state === 'downloaded'
+const statusTag = action === 'downloaded'
   ? figma.code`<span class="tag tag-success fs-extrasmall m-2 me-3"><span class="icon"><img src="/assets-da/app/generic/img/input-state-success.svg" alt="File scaricato correttamente"></span>File scaricato</span>`
   : ''
 
@@ -38,7 +55,9 @@ export default {
         <div class="box-wrap flex justify-content-sm-start flex-sm-grow-1">
           <div class="box-body"><a href="#" title="${text}">${text}</a></div>
         </div>
-        <div class="box-wrap flex justify-content-end align-items-center mt-2 mt-sm-0">
+        <div class="box-wrap flex justify-content-end${
+          action === 'delete' ? '' : ' align-items-center mt-2 mt-sm-0'
+        }">
           ${statusTag}${actionCode}
         </div>
       </div>
@@ -47,6 +66,6 @@ export default {
   id: 'list-file-item',
   metadata: {
     nestable: true,
-    props: { state, breakpoint },
+    props: { action, breakpoint },
   },
 }

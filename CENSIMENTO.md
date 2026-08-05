@@ -518,6 +518,26 @@ Per ciascuna si deve verificare il render della demo alle soglie responsive, gli
 stati realmente presenti e il mapping Code Connect; una divergenza va corretta in
 Figma, non ignorata perché il componente non compare su una pagina di produzione.
 
+**Avanzamento del ciclo.** `Box-Rack` separato nelle sue due ancore il 05/08; la **famiglia
+toggle** (`toggle/group`, `toggle/boxed-group`, `toggle/single/switch`, `toggle/element/switch`
+e le due sorelle checkbox-radio) chiusa lo stesso giorno — misure in
+`scratchpad/kit-misure-toggle.md`, atto 31 di `ELIMINAZIONI.md`. **Upload chiuso** lo stesso
+giorno (atto 32, `scratchpad/kit-misure-upload.md`) e **modale chiusa** (atto 33,
+`scratchpad/kit-misure-modal.md`). Restano `.pattern/card/wizard`, `.atom/slider-item`,
+`.atom/table/caption`.
+
+**Un dato del censimento era sbagliato in tutte e tre le colonne**: il terzo main upload era
+registrato come «file-upload (ghost ri-ancorato), 5 varianti, 532, 1 istanza». E' invece un
+gemello di `file-upload_small` — 4 varianti, 392 — e teneva **sei** istanze, tutte quelle
+della board, mentre il set vivo ne aveva zero. I ghost non sono rilevabili per page
+(limite gia' dichiarato in §11): quando una riga li riguarda, va riletta dal main, non dal
+censimento.
+
+Una cosa che il primo giro insegna sul metodo: **misurare su una demo non e' misurare peggio,
+e' misurare senza rete.** Sulla produzione una regola sbagliata la smentiscono dieci pagine;
+qui l'unico controllo e' misurare **due larghezze dentro lo stesso breakpoint** e forzare gli
+stati — e senza quello un riflusso di testo si travestiva da regola di modo.
+
 ### I due residui veri
 
 - **`.legacy/accordion-header/search/parent`** — unica `classe-morta`: i colori vengono

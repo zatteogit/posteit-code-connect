@@ -16,10 +16,10 @@ const instance = figma.selectedInstance
 // completamente diversi, selezionati dal contenitore — `.toggles label` qui,
 // `.switch` là. Vedi DIVERGENZE punto 3.
 
-// `selection` è l'attributo `checked`, non una classe.
-const selection = instance.getEnum('selection', {
-  on: true,
-  off: false,
+// `selected` è l'attributo `checked`, non una classe.
+const selected = instance.getEnum('selected', {
+  true: true,
+  false: false,
 })
 
 // `state=disabled` è DUE cose insieme nel kit: l'attributo `disabled`
@@ -27,7 +27,7 @@ const selection = instance.getEnum('selection', {
 // ciò che grigia il binario (_forms.scss 1283-1297). Qui posso emettere solo la
 // prima — vedi DIVERGENZE punto 1. Entrambi i valori sono mappati.
 const isDisabled = instance.getEnum('state', {
-  default: false,
+  enabled: false,
   disabled: true,
 })
 
@@ -37,7 +37,11 @@ const isDisabled = instance.getEnum('state', {
 //    può solo mettere l'attributo `disabled` sull'input. Senza la classe, il
 //    binario resta colorato. Espongo il valore in metadata.props e lo faccio
 //    leggere al genitore, ma è un ulteriore caso di property sul componente
-//    sbagliato.
+//    sbagliato. Misurato dal DOM il 05/08: la classe `toggles-disabled` NON
+//    grigia il binario — colora solo il testo (#E0E0E0, core.css:6036-6038), e
+//    le regole che spegnerebbero pista e pomello sono commentate
+//    (core.css:6040-6051). L'unica resa disabled è il pomello #4270E4 da
+//    acceso. Uno switch spento e disabilitato è identico a uno spento.
 // 2) `id` è per-istanza e non ha property in Figma: emetto un segnaposto. Serve
 //    perché il `for` della label del genitore possa puntarci — senza, cliccare
 //    l'etichetta non commuta l'interruttore.
@@ -48,12 +52,12 @@ const isDisabled = instance.getEnum('state', {
 //    sovrappongono solo perché i contenitori sono diversi. È fragile: da
 //    segnalare al team che mantiene il DLS, non a chi disegna in Figma.
 export default {
-  example: figma.code`<input type="checkbox" id="switch-01"${selection ? ' checked' : ''}${
+  example: figma.code`<input type="checkbox" id="switch-01"${selected ? ' checked' : ''}${
     isDisabled ? ' disabled' : ''
   }><span class="lever"></span>`,
   id: 'toggle-element-switch',
   metadata: {
     nestable: true,
-    props: { selection, disabled: isDisabled },
+    props: { selected, disabled: isDisabled },
   },
 }

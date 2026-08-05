@@ -22,30 +22,28 @@ const selected = instance.getEnum('selected', {
   true: true,
 })
 
-// `state` mescola due cose diverse — vedi DIVERGENZE punto 1:
+// `state` porta i tre stati che il kit rende davvero su questo segno:
 //   enabled / disabled -> l'attributo `disabled` sull'input;
-//   "enabled error"    -> la classe `has-error`, che però sta sul `.form-check`
+//   error              -> la classe `has-error`, che però sta sul `.form-check`
 //                         genitore (riga 891), non sull'input.
 // Tutti e tre i valori sono mappati.
 const isDisabled = instance.getEnum('state', {
   enabled: false,
   disabled: true,
-  'enabled error': false,
 })
 
-const hasError = instance.getEnum('state', {
-  enabled: false,
-  disabled: false,
-  'enabled error': true,
-})
+const hasError = instance.getBoolean('error')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `state` MESCOLA ABILITAZIONE E VALIDAZIONE in un unico enum, con un valore
-//    scritto con lo spazio ("enabled error") che è di fatto la coppia
-//    enabled + errore. Sono due assi indipendenti: nel kit esiste anche il
-//    checkbox disabilitato dentro un `.form-check.has-error`. Servono due
-//    property separate — una VARIANT `state` (enabled/disabled) e una BOOLEAN
-//    `error`.
+// 1) ~~`state` con il valore scritto con lo spazio ("enabled error")~~ CHIUSA il
+//    05/08: il valore è stato rinominato `error` e tutta la catena toggle usa
+//    ora un solo vocabolario. E il 05/08, misurata la coppia, gli assi sono
+//    diventati **due e ortogonali**: `state = enabled|disabled` più un BOOLEAN
+//    `error`. Sul SEGNO l'errore vale solo da abilitato — a disabilitato vince il
+//    grigio, per **specificità** sul radio (0,4,2 contro 0,3,2) e per **ordine di
+//    sorgente** sul checkbox, dove `:not(:checked)` porta la specificità del suo
+//    argomento e le due regole pareggiano. Per questo la matrice dell'atomo resta
+//    **sparsa**: `disabled + error` non esiste, perché renderebbe come `disabled`.
 // 2) L'ERRORE NON È ESPRIMIBILE QUI. `has-error` sta sul `.form-check`, che è
 //    emesso dal genitore `toggle/single/checkbox-radio`: un atomo che emette solo
 //    l'<input> non può dichiararlo. Espongo il valore in metadata.props e lo

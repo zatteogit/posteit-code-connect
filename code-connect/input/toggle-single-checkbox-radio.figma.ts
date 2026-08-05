@@ -21,21 +21,21 @@ const selected = instance.getEnum('selected', {
   true: true,
 })
 
-// `state` mescola di nuovo abilitazione e validazione — vedi DIVERGENZE punto 1.
-// `warning` in particolare non esiste su `.form-check` nel kit: le uniche
-// occorrenze sono `.form-check.has-error` (righe 891 e 895). Tutti e tre i
-// valori sono mappati.
+// `state` porta i tre stati misurati dal DOM il 05/08. Il valore che qui si
+// chiamava `warning` è sempre stato l'errore del kit — istanziava la variante
+// rossa dell'atomo e dipingeva #BA1B1B — ed è stato rinominato `error` in Figma.
+// Tutti e tre i valori sono mappati.
 const isDisabled = instance.getEnum('state', {
-  active: false,
+  enabled: false,
   disabled: true,
-  warning: false,
 })
 
-const feedbackClass = instance.getEnum('state', {
-  active: '',
-  disabled: '',
-  warning: 'has-warning',
-})
+// `error` è un asse a sé: il kit rende la coppia disabilitato+errore, e la rende
+// con il SEGNO grigio (vince il disabled) e l'ETICHETTA rossa. Il rosso del testo
+// non è una regola di `.form-check`: è `.has-error .control-label`
+// (core.css:5027 → 5035-5037), e arriva solo perché il <label> porta quella classe.
+const hasError = instance.getBoolean('error')
+const feedbackClass = hasError ? 'has-error' : ''
 
 // Il controllo è un figlio già mappato: lo risolvo per id Code Connect invece di
 // riscrivere l'<input>, così il template non si rompe se in Figma il layer viene
@@ -50,20 +50,23 @@ if (element && element.type === 'INSTANCE') {
 const classes = ['form-check', feedbackClass].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `state=warning` NON ESISTE NEL KIT su questo controllo. Il DLS definisce
-//    `.has-warning .form-control` (_forms.scss 215-219), cioè per i campi di
-//    testo, ma nessuna pagina usa `.form-check.has-warning`: sui radio/checkbox
-//    il kit ha solo `has-error`. Emetto la classe perché il modello Figma la
-//    espone e il CSS generico la accetterebbe, ma è da validare: se il team
-//    conferma che un avviso su un checkbox non è previsto, la variante va
-//    rimossa; altrimenti va aggiunta la regola al DLS.
-// 2) `state` MESCOLA DUE ASSI (attivo/disabilitato e stato di validazione) in un
-//    unico enum, e la stessa property esiste — con valori diversi — anche
-//    sull'atomo `toggle/element/checkbox-radio` (`enabled|disabled|enabled error`).
-//    Le due vanno allineate a mano e i nomi non coincidono. Servono due property
-//    separate, dichiarate una sola volta.
-// 3) `type` è duplicata fra questo componente e l'atomo. Va lasciata solo
-//    sull'atomo, che è quello che emette l'`<input type>`.
+// 1) ~~`state=warning` non esiste nel kit~~ CHIUSA il 05/08, e la voce diceva
+//    la cosa sbagliata: non era una variante inventata da togliere, era
+//    l'ERRORE chiamato con un altro nome. Istanziava già la variante rossa
+//    dell'atomo (#BA1B1B, `color/feedback/*/error`) e il kit ha
+//    `.form-check.has-error` (core.css:5417-5424, 5510-5517). Rinominata.
+// 2) ~~`state` con nomi diversi a ogni livello~~ CHIUSA il 05/08: `active` →
+//    `enabled` qui e sul singolo switch, `default` → `enabled` sull'atomo
+//    switch, `enabled error` → `error`, `on|off` → `true|false`. Un solo
+//    vocabolario su tutta la catena. ~~Resta aperto l'incrocio
+//    disabilitato+errore~~ **CHIUSO il 05/08**: misurate tutte e 8 le
+//    combinazioni, il segno segue il `disabled` (grigio, pixel-identico al
+//    disabled puro) e l'etichetta segue l'`error` (rossa). Sono due assi
+//    ortogonali, e le quattro varianti `disabled + error` sono state create.
+// 3) `type` esiste sia qui sia sull'atomo, ma NON è duplicazione di emissione:
+//    l'`<input type>` lo scrive solo l'atomo, e la property di questo
+//    componente serve a scegliere quale variante dell'atomo mostrare. È il
+//    modo normale in cui un genitore pilota un figlio.
 // 4) L'`id` della label e quello dell'input devono corrispondere (`for` /
 //    `aria-labelledby`) e sono per-istanza: emetto segnaposto coerenti fra i due
 //    template (`toggle-01` / `toggle-01-label`). Vanno sostituiti in
@@ -73,6 +76,6 @@ export default {
   id: 'toggle-single-checkbox-radio',
   metadata: {
     nestable: true,
-    props: { type, selected, disabled: isDisabled, feedback: feedbackClass },
+    props: { type, selected, disabled: isDisabled, error: hasError, feedback: feedbackClass },
   },
 }
