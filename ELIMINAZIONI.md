@@ -3869,3 +3869,73 @@ quindi bordo *più* outline chiedono un anello in `layoutPositioning: ABSOLUTE`,
 PIANO, non una rifinitura di fine giro. Con essa si chiude anche la variante `active` che manca a
 `text-field/search` e che i suoi due fratelli hanno: costruirne metà adesso e metà dopo è peggio
 che aspettare.
+
+---
+
+## Cinquantaquattresimo atto (05/08): l'anello di focus, il meccanismo scartato, e il difetto che si è fatto trovare da solo
+
+L'atto 53 aveva lasciato la voce «nessun componente modella l'anello di focus» dichiarando che il
+blocco era la **scelta del meccanismo**. Deciso e realizzato su Input.
+
+### La misura che decide il raggio
+
+Al pixel, scala 8, dopo che la transizione è finita: `bianco | blu 2 | arancione 3 | bianco`, senza
+spazio fra bordo e anello (`outline-offset: 0`), e l'anello gira su **tutti e quattro i lati** anche
+dove il bordo non c'è — perché l'`outline` circonda l'elemento, non i suoi bordi.
+
+E poi l'angolo, che è la misura che nessuna scansione *sul lato* può dare: su un campo a **raggio 0**
+l'angolo dell'outline è **perfettamente quadro**; su uno a **raggio 8** è un arco. Regola:
+`raggio anello = r > 0 ? r + 3 : 0`. Avevo scritto `r + 3` per tutti, che è giusto per la textarea e
+sbagliato di 3 su ogni campo squadrato — corretto prima di chiudere, ma solo perché ho misurato
+l'angolo invece di dedurlo.
+
+### Il meccanismo scartato, e perché è la parte utile
+
+Primo tentativo: `DROP_SHADOW` con `offset 0, radius 0, spread 3, showShadowBehindNode: false`. È
+l'idioma Figma per un outline, e **non ha reso niente**. Causa: quei cinque nodi hanno `fills: []`, e
+**un'ombra Figma è proiettata dai pixel dipinti, non dal box**.
+
+> **`absoluteRenderBounds` diceva di sì.** Le bounds erano cresciute di esattamente 6 in entrambe le
+> dimensioni — l'ombra entrava nel *calcolo del box* senza arrivare ai pixel — mentre la scansione
+> dell'export dava `bianco | blu 2 | bianco`, senza una traccia di arancione. Le render bounds sono
+> il giudice della **geometria**, non della **pittura**: qui hanno confermato una cosa che non
+> accadeva. Quando le due prove divergono, vince quella che guarda i colori.
+
+E la lezione di modellazione:
+
+> **Il meccanismo deve seguire la semantica, non l'apparenza.** Un `outline` CSS è una scatola
+> separata dal bordo e **indipendente dallo sfondo dell'elemento**; un'ombra dipende dal
+> riempimento. Sceglierla legava la resa dell'anello a una proprietà che con l'anello non c'entra —
+> ed è esattamente il modo in cui è fallita. La forma giusta è un frame `focus-ring` in
+> `layoutPositioning: ABSOLUTE`, `−3/−3`, `+6/+6`, stroke **3 INSIDE** (che cade su `[−3,0]` e
+> `[w,w+3]`, cioè subito fuori dal border-box), `STRETCH/STRETCH`, legato al token.
+
+Verifica: sporgenza `3/3/3/3` su tutte e cinque le varianti; l'export Figma dà `arancione 3 | bianco
+38 | blu 2 | arancione 3` al centro e un anello pieno da 46 ai lati. Tavola Input al cancello, zero
+sbordi dai component set.
+
+### Il difetto che si è fatto trovare da solo
+
+Il `DROP_SHADOW` non rendeva perché i campi non hanno fill — e questo, guardato bene, non era una
+circostanza dell'esperimento: era un **difetto di fedeltà**. Il kit dà `.form-control
+{ background-color: #fff }` in ogni stato tranne `disabled` (trasparente). In Figma **59 nodi campo
+su 59** avevano `fills: []`, e **nessun antenato** dipingeva al posto loro fino al component set.
+
+Legati i **51** non-disabled a `color/display/surface/default` — il token che `text-field/search`
+usava già per la stessa cosa — e lasciati gli **8** disabled senza fill. Geometria dei tre set
+invariata.
+
+> **Un difetto invisibile alla resa può farsi trovare solo da qualcos'altro che dipende da lui.**
+> Su tavola bianca nessun confronto visivo lo avrebbe mai mostrato, e nessun censimento dei colori lo
+> cercava: `fills: []` non è un valore sbagliato, è un'**assenza**, e le assenze non compaiono negli
+> indici per valore. È emerso come effetto collaterale di un tentativo fallito — il che è un
+> argomento pratico per **provare il meccanismo sul campo prima di dichiararlo**, invece di scegliere
+> quello che sulla carta sembra più elegante.
+
+### Cosa resta
+
+Le famiglie che **non hanno affatto un asse di fuoco** — bottoni (`State = enabled|hover|pressed|
+disabled`), toggle, `square-control` — dove il kit l'anello lo rende eccome. Aggiungerlo lì non è
+una rifinitura: è un asse in più moltiplicato per tutti gli altri, e va deciso a parte. Il
+meccanismo però adesso è fissato e ha un precedente funzionante, quindi la voce non è più bloccata
+da una domanda di forma ma da una di costo.

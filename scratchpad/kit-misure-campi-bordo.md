@@ -103,3 +103,88 @@ livello token e mai realizzata sui componenti.
 > Un token con zero legami non e' necessariamente morto: puo' essere una **promessa non mantenuta**.
 > La distinzione la fa il kit — se il kit rende quella cosa, il difetto e' che manca il consumatore,
 > non che avanza il token.
+
+---
+
+# L'anello di focus: geometria al pixel e meccanismo (05/08)
+
+## Misure
+
+Screenshot d'elemento a `deviceScaleFactor: 8`, scansione della colonna verticale al centro del campo,
+dopo 1000 ms dal `focus()` (transizione esaurita):
+
+```
+#FFFFFF x64 = 8 px   (interno del campo)
+#0047BB x16 = 2 px   (bordo)
+#E47701 x24 = 3 px   (anello)
+#FFFFFF x56 = 7 px   (pagina)
+```
+
+**Nessuno spazio fra bordo e anello**: `outline-offset: 0`. L'anello gira su tutti e quattro i lati
+anche dove il bordo non c'è (input e select disegnano solo in basso, l'anello sta anche a sinistra,
+destra e sopra) — perché l'`outline` circonda l'**elemento**, non i suoi bordi.
+
+## L'angolo, che decide il raggio
+
+Ritaglio 20x16 css dell'angolo in basso a sinistra, scala 8, mappato A=arancione B=blu:
+
+- **campo a raggio 0** (`input`, `select`): l'angolo è **perfettamente quadro**. Raggio anello **0**.
+- **campo a raggio 8** (`textarea`): l'angolo è un **arco**. Raggio anello **11** = `r + 3`.
+
+Regola: `raggio anello = r > 0 ? r + 3 : 0`. Scrivere `r + 3` sempre è sbagliato di 3 su ogni campo
+squadrato — il tipo di errore che nessuna misura *sul lato* può vedere.
+
+## Perché NON un DROP_SHADOW
+
+Il primo tentativo è stato un `DROP_SHADOW` con `offset 0, radius 0, spread 3,
+showShadowBehindNode: false`. Sulla carta è l'idioma Figma per un outline, e non ha reso **niente**.
+
+Causa: i cinque nodi campo hanno `fills: []`, e **un'ombra Figma è proiettata dai pixel dipinti, non
+dal box**. Un nodo che non dipinge non proietta.
+
+> **La cosa istruttiva è che `absoluteRenderBounds` diceva di sì.** Le bounds erano cresciute di
+> esattamente 6 in entrambe le dimensioni (351x40 -> 357x47), cioè l'ombra *entrava nel calcolo del
+> box* pur non arrivando ai pixel. Le bounds sono «l'unico giudice del render» per la geometria, e
+> qui hanno confermato una cosa che il render non faceva: la scansione dei pixel dell'export ha dato
+> `bianco | blu 2 | bianco`, senza una traccia di arancione. **Le due prove vanno usate insieme, e
+> quando divergono vince quella che guarda i colori.**
+
+E la lezione di modellazione, che è più generale del caso:
+
+> **Il meccanismo deve seguire la semantica, non l'apparenza.** Un `outline` CSS è una scatola
+> separata dal bordo e **indipendente dallo sfondo dell'elemento**; un'ombra Figma dipende dal
+> riempimento. Sceglierla significava legare la resa dell'anello a una proprietà che con l'anello
+> non c'entra — ed è esattamente il modo in cui è fallita.
+
+## Il meccanismo adottato
+
+Frame `focus-ring`, figlio del nodo che porta il bordo del campo:
+
+| proprietà | valore |
+|---|---|
+| `layoutPositioning` | `ABSOLUTE` (strato decorativo dentro un genitore auto-layout) |
+| `x`, `y` | `−3`, `−3` |
+| dimensione | `w + 6`, `h + 6` |
+| `strokeWeight` / `strokeAlign` | `3` / `INSIDE` — il tratto cade così su `[−3, 0]` e `[w, w+3]`, cioè **subito fuori** dal border-box |
+| `constraints` | `STRETCH` / `STRETCH` (segue il campo se cambia misura) |
+| `cornerRadius` | `r > 0 ? r + 3 : 0` |
+| `fills` | nessuno |
+| stroke | legato a `color/accessibility/border/focus` |
+
+Verifica: sporgenza `3/3/3/3` su tutti e quattro i lati in tutte e cinque le varianti, e la
+scansione dell'export Figma dà `arancione 3 | bianco 38 | blu 2 | arancione 3` al centro e un anello
+pieno da 46 ai lati — la stessa struttura del kit.
+
+## Il fill che mancava, e come si è fatto trovare
+
+`.form-control` ha `background-color: #fff` in ogni stato tranne `disabled`, dove è trasparente.
+In Figma **59 nodi campo su 59** avevano `fills: []`, e **nessun antenato** dipingeva al posto loro
+fino al component set. Su tavola bianca è invisibile; su una superficie colorata no.
+
+Legati i 51 non-disabled a `color/display/surface/default` (il token che `text-field/search` già
+usava per la stessa cosa), lasciati gli 8 disabled senza fill.
+
+> **Un difetto invisibile alla resa può farsi trovare solo da qualcos'altro che dipende da lui.**
+> Nessun confronto visivo su fondo bianco lo avrebbe mai mostrato, e nessun censimento dei colori lo
+> cercava — `fills: []` non è un valore sbagliato, è un'assenza. È emerso perché il `DROP_SHADOW`
+> non rendeva, cioè come **effetto collaterale di un tentativo fallito**.
