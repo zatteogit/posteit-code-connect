@@ -64,3 +64,42 @@ cambiamento»** finché non si è escluso che sia il fotogramma zero di una tran
 Nota minore ma costosa: `#001b` **non è un selettore CSS valido** (un id non può cominciare per cifra) —
 `DOM.querySelector` risponde `DOM Error while querying`, che si legge come un guasto del CDP. Usare
 `[id="001b"]`.
+
+---
+
+# La searchbar e l'anello di focus (05/08)
+
+Misurato su `__render_luoghi.html` (`.form-searchbar` di produzione) a **375 / 768 / 992 / 1200**:
+nessuna differenza fra le quattro larghezze.
+
+| | a riposo | a fuoco |
+|---|---|---|
+| `.form-searchbar .form-control` | box **1px solid `#909194`**, raggio **30**, h **60** | box **2px solid `#0047BB`** + `outline: 3px solid #E47701` |
+
+La regola `.form-searchbar .form-control:focus` (`core.css:5130`) e' **vuota**: il blu arriva dalla
+regola generica `.form-group:not(.has-error,.has-warning,.has-success) .form-control:focus`
+(`core.css:4949`). Quindi «regola vuota» non vuol dire «nessun cambiamento».
+
+Il bottone dentro la searchbar e' `.btn.btn-cta.btn-primary`, **52x52**, raggio 30, fondo `#0047BB`
+e **bordo 1px `#0047BB`** — il bordo c'e' ed e' dello stesso colore del fondo.
+`.form-searchbar .btn` (`core.css:5140`) aggiunge solo `position:absolute; right:.25rem; top:.25rem`.
+
+## L'anello di focus, che nessun componente Figma modella
+
+`outline: 3px solid #E47701`, `outline-offset: 0`, su **ogni** `.form-control` a fuoco.
+Misurato per due strade con controllo positivo — Tab da tastiera e `el.focus()` programmatico —
+con `:focus-visible` vero in entrambe: stesso risultato, quindi non e' un artefatto del modo in cui
+si e' dato il fuoco.
+
+Regola: `core.css:1380-1392` (`:focus:not(.focus-mouse)`), ripetuta a `:1428` per `:focus-visible`;
+`:1405` la spegne (`outline-color: transparent !important`) quando il fuoco **non** e' `focus-visible`,
+cioe' col mouse. Copre `.btn`, `.form-control`, checkbox e radio non-boxed, `.switch`, `.toggles`,
+`.box-rack` e `.square-control`: praticamente ogni famiglia interattiva del kit.
+
+In Figma il token `color/accessibility/border/focus` esiste, risolve ad `color/orange/focus` = `#E47701`,
+ed e' legato da **zero nodi** su Input, Action, Containment e Feedback. E' un'intenzione registrata nel
+livello token e mai realizzata sui componenti.
+
+> Un token con zero legami non e' necessariamente morto: puo' essere una **promessa non mantenuta**.
+> La distinzione la fa il kit — se il kit rende quella cosa, il difetto e' che manca il consumatore,
+> non che avanza il token.

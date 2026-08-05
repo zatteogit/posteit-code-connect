@@ -3814,3 +3814,58 @@ i fratelli erano coerenti **nel modo sbagliato**.
   varianti, `default` compresa, e il set non ha una variante di focus. Il kit dà
   `.form-searchbar .form-control { border: 1px solid #909194; border-radius: 1.875rem }` e una
   regola `:focus` **vuota** (`core.css:5130`). Da misurare su una pagina che renda la searchbar.
+
+---
+
+## Cinquantatreesimo atto (05/08): la riga che avevo appena scritto era già falsa
+
+Nell'atto 52 ho chiuso una voce di backlog falsa e, nella stessa passata, ne ho aperta un'altra:
+«`text-field/search`: anello blu anche a riposo — il nodo `wrap` porta uno stroke `#0047BB`
+`OUTSIDE` su entrambe le varianti». Misurata poche ore dopo, **anche quella era falsa**, e per una
+ragione che avrei dovuto riconoscere: **il nodo non è del componente che accusavo.**
+
+`wrap` non è il campo di ricerca. È il `wrap` interno delle due istanze annidate di
+`button/icon/on-light`, e lì il blu è **giusto**: il bottone della searchbar è
+`.btn.btn-cta.btn-primary`, che rende un bordo 1px `#0047BB` su fondo `#0047BB`. Il bordo proprio
+del campo è corretto — 1px `#909194` `INSIDE`, raggio pieno, h 60, identico a 375·768·992·1200.
+
+> È la forma d'errore delle «191 istanze» (atto 24) in un'altra veste: **ho attribuito al genitore
+> un nodo del figlio.** Là contavo le istanze del figlio credendole del parent; qui leggevo lo
+> stroke del figlio credendolo del parent. In entrambi i casi il censimento era corretto e
+> l'imputazione no, perché lo script appiattiva l'albero e stampava solo il nome del nodo.
+> Un censimento che cammina in profondità deve stampare **il percorso**, non il nome — e finché non
+> lo fa, ogni sua riga è un'affermazione su un componente che non ha ancora identificato.
+
+E la voce era sbagliata anche nel modo in cui usava il CSS. Diceva «la regola `:focus` della
+searchbar è **vuota** (`core.css:5130`), quindi il campo non cambia a fuoco». Misurato: cambia
+eccome — 2px `#0047BB` — perché il blu arriva dalla regola **generica**
+`.form-group:not(.has-*) .form-control:focus` (`:4949`). **Una regola vuota non è l'assenza di una
+regola**: è l'assenza di una *specializzazione*, e la cascata continua a valere.
+
+### Ma la misura che smontava la voce ne ha trovata una più grande
+
+Verificando il fuoco sono arrivato all'anello arancione: ogni `.form-control` a fuoco riceve
+**`outline: 3px solid #E47701`, offset 0**, oltre al bordo blu. Provato per due strade con
+controllo positivo — Tab da tastiera e `focus()` programmatico, `:focus-visible` vero in entrambe —
+perché un `outline` che compare solo con una delle due sarebbe stato un artefatto del metodo.
+
+In Figma nessuna variante `active` o `focused` lo modella. E il token **c'è**:
+`color/accessibility/border/focus` risolve a `color/orange/focus` = `#E47701`, esattamente il valore
+misurato, e ha **zero legami** su tutte e quattro le page dei componenti (Input, Action,
+Containment, Feedback).
+
+> **Un token con zero legami non è necessariamente morto: può essere una promessa non mantenuta.**
+> La regola del §9 dice che «zero istanze» non autorizza una cancellazione perché una libreria è
+> fatta per avere consumatori altrove. Qui il caso è più netto e va nella direzione opposta: il
+> consumatore dovrebbe stare **in questo stesso file**, il kit rende quella cosa su quasi ogni
+> famiglia interattiva (`core.css:1380-1440`: `.btn`, `.form-control`, checkbox, radio, `.switch`,
+> `.toggles`, `.box-rack`, `.square-control`), e il valore del token coincide al numero con la
+> misura. Non avanza un token: **manca il consumatore.** E la differenza fra le due letture è
+> l'unica cosa che decide se la voce di backlog dice «cancella» o «costruisci».
+
+Non l'ho costruito. Il meccanismo va deciso una volta per tutte — Figma ha un solo stroke per nodo,
+quindi bordo *più* outline chiedono un anello in `layoutPositioning: ABSOLUTE`, un effetto a raggio
+0 e spread 3, o un frame contenitore — e attraversa quasi tutte le famiglie: è una voce **alta** di
+PIANO, non una rifinitura di fine giro. Con essa si chiude anche la variante `active` che manca a
+`text-field/search` e che i suoi due fratelli hanno: costruirne metà adesso e metà dopo è peggio
+che aspettare.
