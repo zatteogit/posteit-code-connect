@@ -19,8 +19,17 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - **Famiglia toggle chiusa** (05/08, atto 31): sei set misurati dal DOM su **otto
 >   larghezze**, sette correzioni di valore, un solo vocabolario sugli assi, `toggle/group`
 >   ricostruito con `SLOT Items`. Misure in `scratchpad/kit-misure-toggle.md`.
-> - **Restano nel perimetro**: `Modal`, `file-upload` (più il ghost omonimo da consolidare),
->   `.pattern/card/wizard`, `.atom/slider-item`, `.atom/table/caption`.
+> - **Upload chiuso** (05/08, atto 32, `scratchpad/kit-misure-upload.md`): sei correzioni su
+>   `file-upload`, `dropping` → `hover` (i due blocchi del kit sono identici al pixel),
+>   `success`/`error` rimosse con prova per valore, gemello ghost consolidato a resa
+>   invariata. **Il kit ha due sole classi di upload, e una delle due — `.input-upload` — non
+>   è un upload: è il campo di testo.**
+> - **Aperta di conseguenza**: `file-upload_small` non ha un'ancora fedele, ma **non si
+>   cancella**: il suo `success` è la riga `.box-rack.box-cyan` di `ul.list-file`, cioè la
+>   classe di **`list/file/item`**, a cui manca lo stato con l'azione «elimina». Misurare la
+>   riga, aggiungere l'asse, ripuntare, ritirare.
+> - **Restano nel perimetro**: `Modal`, `.pattern/card/wizard`, `.atom/slider-item`,
+>   `.atom/table/caption`.
 >
 > ### Le tre lezioni del lotto toggle
 >
@@ -36,6 +45,21 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > 3. **Una transizione fa misurare un fotogramma**, e i valori intermedi sono tutti
 >    plausibili (`#E2E2E7` per `#E2E2E6`, `left −0,348` per `−1`). La firma è che gli stessi
 >    numeri compaiono in colonne senza niente in comune — cioè subito dopo un cambio di stato.
+>
+> ### Le tre lezioni del lotto upload
+>
+> 1. **Il controllo positivo è ciò che rende una prova negativa una prova.** I tre colori di
+>    stato compaiono su **213 elementi della stessa pagina** e **zero volte** nei sottoalberi
+>    upload: è il 213 a dare valore allo zero. Vale anche per lo strumento — `page.hover()`
+>    sul campo fallisce («`<label>` intercepts pointer events»), e senza un caso positivo nella
+>    stessa passata quel fallimento si legge come «l'hover non esiste».
+> 2. **Una guardia dentro lo script ferma anche i tuoi errori di logica.** Il primo swap è
+>    abortito perché controllavo `mainComponent.parent` per dire «è un ghost», ma
+>    `mainComponent` è la **variante**: il ghost è il suo *set*. Una precondizione verificata a
+>    mano prima non sbaglia mai insieme al codice; una scritta dentro sì, e lì si vede.
+> 3. **Un dato di censimento può essere sbagliato in tutte le colonne insieme.** Il terzo main
+>    upload era «5 varianti, 532, 1 istanza»: sono 4, 392 e **sei**. I ghost non sono
+>    rilevabili per page — quando una riga li riguarda va riletta dal main.
 >
 > ### Trappole API nuove
 >

@@ -2431,3 +2431,101 @@ registrati e `toggle/group` sul nodo nuovo.
   `interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**. O il
   token di ruolo è sbagliato per questa famiglia, o ne manca uno.
 - **`.link-lever` e `.switch-round`** non hanno una famiglia Figma (misure pronte nel file).
+
+---
+
+## Trentaduesimo atto (05/08): l'upload, e il gemello che non era quello scritto
+
+Terzo lotto del ciclo di fedeltà demo. Misure in `scratchpad/kit-misure-upload.md` — 5
+esemplari × otto larghezze, hover col **mouse reale**, scansione pixel a 4x.
+
+### Il kit ha due classi di upload, e una delle due non è un upload
+
+`.dragging-upload` (`core.css:6640`) e `.input-upload` (`core.css:6610`). La seconda **non è
+un widget di caricamento**: è il **campo di testo** del kit (label flottante + `input-group`
++ addon `022a-folder-open-m`), alto 40, con quattro regole proprie di cui **tre senza resa
+visibile**. Non esiste nient'altro: la ricerca per nome sul CSS dà due sole classi.
+
+Struttura di `.dragging-upload`, e ogni strato porta **una cosa sola**: il wrapper porta i
+24 sopra (**margin**) e i 24 sotto (**padding**); `.dragging-upload-percentage` porta fondo
+`#F6F6F6`, **bordo 1px dello stesso colore** e raggio 6,4; `.dragging-upload-bordered` porta
+il tratteggio 2px. I due `.p-3` sono **due padding da 16 distinti**, non uno da 32.
+
+### Sei correzioni su `file-upload`
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | fondo `#F3F3F3` | **`#F6F6F6`**, e con un **bordo 1px dello stesso colore** — invisibile a riposo, ma è lo strato che cambia all'hover |
+| 2 | raggio **8** | **6,4** (`0.4rem`), su **entrambi** gli strati |
+| 3 | tratteggio **1,5** dash 7/6 | **2px**, dash **6/4** (periodo 10,00 misurato al 4x) |
+| 4 | un padding da 16 e un gap da 32 | **16 + 16**, e il ritmo interno viene dai margini dei `<p>` (8 fra loro **e sotto l'ultimo**) più i `.mt-4` da 24 |
+| 5 | i bottoni portano un'icona `+` | **nessuna icona**: «Carica» 114 → **86** contro gli **85,80** misurati |
+| 6 | `uploading` con banda `#DAE2FF` su `#F2F8FF` | **gradiente a due stop netti** `#EEF0FF`/`#F6F6F6` al 54% — e lo shorthand inline azzera anche il `background-color` |
+
+### `dropping` non era uno stato, e `success`/`error` non esistono
+
+I due blocchi «Trascina» e «Rilascia» del kit sono **identici al pixel** — diff zero su 13
+nodi × 40 proprietà, cambia una parola. Nel kit non esiste **nessun** handler drag&drop:
+zero `drag*`, `dropzone`, `dataTransfer` in tutto il codice. La variante è stata rinominata
+**`hover`**, che è l'unico stato d'interazione reso (`#EEF0FF` su fondo **e** bordo, più
+`cursor: grab`), e ridipinta: prima portava `#F2F8FF`, che il kit lì non usa.
+
+`success` ed `error` sono state **rimosse**, con la prova negativa più forte disponibile:
+scansione di `color`/`background`/quattro `border-*-color`/`fill`/`stroke`/`outline` su ogni
+nodo e pseudo dei sottoalberi upload cercando `#BA1B1B`, `#006D36`, `#DF7400` → **zero
+occorrenze**, mentre gli stessi tre colori compaiono su **213 elementi della stessa pagina**.
+
+> **Il controllo positivo è ciò che rende una prova negativa una prova.** Vale per i colori
+> (213 contro 0 sulla stessa pagina) e vale per lo strumento: `page.hover()` sul campo
+> **fallisce** con «`<label>` intercepts pointer events», e senza un caso positivo — il
+> `.btn` interno che passa `#0047BB → #4270E4` nella stessa passata — quel fallimento
+> sarebbe stato letto come «l'hover non esiste».
+
+### Il gemello ghost: il numero, il nome e la larghezza erano tutti sbagliati
+
+`CENSIMENTO.md` registrava un terzo main come *«file-upload (ghost ri-ancorato), 5 varianti,
+532, 1 istanza»*. È invece un gemello di **`file-upload_small`** — 4 varianti, 392 — e teneva
+**sei** istanze, cioè tutte quelle della board; il set vivo ne aveva **zero**.
+
+Il diff strutturale ha detto anche quale sopravvive: il vivo usa `button/icon/on-light` dove
+il ghost usa **`button/href`** (la famiglia in ritiro), e le icone del ghost portano ancora
+il rettangolo `Bounding box #D9D9D9` dell'export vecchio. Sei istanze scambiate, **zero
+differenze** su variante, box, sizing, render bounds e testi; ghost a **zero riferimenti**.
+
+> **La guardia ha fermato un mio errore, non un problema dei dati.** Il primo tentativo
+> controllava `mainComponent.parent !== null` per dire «punta a un ghost»: ma `mainComponent`
+> è la **variante**, e il ghost è il suo *set*. Lo script è abortito senza applicare niente.
+> È l'argomento per mettere la precondizione **dentro** lo script invece di verificarla a
+> mano prima: una precondizione scritta a mano non sbaglia mai insieme al codice.
+
+### E la scoperta che vale più delle correzioni: `file-upload_small` non ha un'ancora fedele
+
+Non rende **nessuna** delle due forme del kit — non il box da 311, non il campo da 40 — ed è
+invece una riga da 68 con disco grigio, titolo, sottotitolo e bottone icona. Le sue stringhe
+(«Carica il tuo documento», «info limiti peso / tipologia file», «Errore nel caricamento»,
+«24,5 MB») **non compaiono in nessun file del kit**.
+
+Ma non è una cancellazione, ed è di nuovo la lezione dell'atto 31 al livello della famiglia:
+lo stato `success` **è** qualcosa che il kit rende — la riga del file caricato,
+`<li class="list-file-excel"><div class="box-rack box-cyan">` dentro `<ul class="list-file">`
+(righe 718-760) — cioè **la stessa classe** della lista download già modellata da
+`list/file/item` (`2250:6299`). A quella famiglia manca però lo stato con l'azione
+«elimina»: `state = downloaded|ready` e basta.
+
+> **Il risultato non è una famiglia da togliere ma un asse mancante sulla famiglia che
+> stavi per promuovere** — la stessa forma che aveva salvato i due `.atom/accordion-header`
+> dal ritiro (atto 26). Da fare, nell'ordine: misurare la riga caricata dal DOM, aggiungere
+> lo stato a `list/file/item`, ripuntare le istanze, ritirare `file-upload_small`.
+
+### Un difetto che esce dal lotto
+
+Il bottone «Annulla» misura **53,06 × 36** nel kit (`.btn-xs.btn-default`: `padding: 2px 0`,
+raggio 10, line-height 30) e **87 × 28** in Figma. Non è di questo componente: è
+`button/text/on-light` con `Margin=none` a portarsi ~34px di padding orizzontale e
+un'altezza di 28. Va corretto **sulla famiglia**, nel Ciclo Action, con la sua misura — non
+qui su un dato solo.
+
+### Cancello
+
+Sezione `Uploads` rifilata (margine inferiore **686** → 80); page `Input` a norma su tutti i
+punti, riletta in call separata. `figma connect parse` esce 0 su **262** template.

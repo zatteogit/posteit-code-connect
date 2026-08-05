@@ -63,6 +63,24 @@ const uploadField = figma.code`
     </div>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 0) ⚠ MISURATO IL 05/08: QUESTA FAMIGLIA NON RENDE NESSUNA DELLE DUE FORME DEL
+//    KIT. Le classi di upload sono esattamente due: `.dragging-upload`
+//    (core.css:6640, il box con trascinamento, alto 311 → è `file-upload`) e
+//    `.input-upload` (core.css:6610), che NON è un widget di upload ma il CAMPO
+//    DI TESTO del kit con l'addon cartella, alto 40. Il disegno Figma è invece
+//    una riga da 68 con disco grigio, titolo, sottotitolo e bottone icona: né
+//    l'una né l'altra. Le sue stringhe («Carica il tuo documento», «info limiti
+//    peso / tipologia file», «Errore nel caricamento», «24,5 MB») non compaiono
+//    in NESSUN file del kit.
+//    Dove va a finire: lo stato `success` è la riga del file caricato, che nel kit
+//    è `<li class="list-file-excel"><div class="box-rack box-cyan">` dentro
+//    `<ul class="list-file">` (righe 718-760) — la STESSA classe della lista
+//    download già modellata da `list/file/item` (2250:6299), a cui però manca lo
+//    stato con l'azione «elimina». Il risultato non è una cancellazione ma un
+//    ASSE MANCANTE su quella famiglia: misurare la riga caricata, aggiungere lo
+//    stato, ripuntare le istanze, ritirare questa.
+//    Consolidato il 05/08: le 6 istanze che puntavano al gemello ghost 2479:27129
+//    (che usava ancora `button/href`) sono state ripuntate qui, a resa invariata.
 // 1) `uploading` ED `error` NON ESISTONO NEL KIT per questo componente: non c'è
 //    nessuna classe di avanzamento o di errore su `.input-upload`. Il
 //    `progress-bar-circle` dichiarato fra le dipendenze in Figma esiste nel DLS
@@ -72,7 +90,13 @@ const uploadField = figma.code`
 //    (navbar-content-default-logged.html righe 59-62): non è mai stato applicato
 //    al caricamento file. Per questi due valori emetto quindi il campo a riposo.
 //    Va deciso col team se comporre i due pezzi nel DLS o togliere gli stati da
-//    Figma.
+//    Figma. Prova aggiunta il 05/08, per valore: i tre colori di stato del kit
+//    (#BA1B1B, #006D36, #DF7400) compaiono su 213 elementi della pagina e ZERO
+//    volte nei sottoalberi upload; e forzando `.has-error` sul `.form-group` la
+//    sottolineatura si spezza in DUE rossi (#BA1B1B sull'input, #A94442
+//    sull'addon, perché core.css:5012-5018 dà `border-width` ma non
+//    `border-color`) — cioè quello stato, su questa forma, nel kit non è mai
+//    stato guardato.
 // 2) `success` È UN ALTRO COMPONENTE. Nel kit il file caricato non è uno stato
 //    del campo ma una riga separata (`ul.list-file > li > .box-rack.box-cyan`,
 //    righe 718-745) che compare SOTTO al campo, il quale resta disponibile per

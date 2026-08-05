@@ -521,9 +521,16 @@ Figma, non ignorata perché il componente non compare su una pagina di produzion
 **Avanzamento del ciclo.** `Box-Rack` separato nelle sue due ancore il 05/08; la **famiglia
 toggle** (`toggle/group`, `toggle/boxed-group`, `toggle/single/switch`, `toggle/element/switch`
 e le due sorelle checkbox-radio) chiusa lo stesso giorno — misure in
-`scratchpad/kit-misure-toggle.md`, atto 31 di `ELIMINAZIONI.md`. Restano `Modal`,
-`file-upload` (piu' il ghost omonimo da consolidare), `.pattern/card/wizard`,
+`scratchpad/kit-misure-toggle.md`, atto 31 di `ELIMINAZIONI.md`. **Upload chiuso** lo stesso
+giorno (atto 32, `scratchpad/kit-misure-upload.md`). Restano `Modal`, `.pattern/card/wizard`,
 `.atom/slider-item`, `.atom/table/caption`.
+
+**Un dato del censimento era sbagliato in tutte e tre le colonne**: il terzo main upload era
+registrato come «file-upload (ghost ri-ancorato), 5 varianti, 532, 1 istanza». E' invece un
+gemello di `file-upload_small` — 4 varianti, 392 — e teneva **sei** istanze, tutte quelle
+della board, mentre il set vivo ne aveva zero. I ghost non sono rilevabili per page
+(limite gia' dichiarato in §11): quando una riga li riguarda, va riletta dal main, non dal
+censimento.
 
 Una cosa che il primo giro insegna sul metodo: **misurare su una demo non e' misurare peggio,
 e' misurare senza rete.** Sulla produzione una regola sbagliata la smentiscono dieci pagine;

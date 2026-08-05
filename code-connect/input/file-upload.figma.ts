@@ -12,24 +12,24 @@ const instance = figma.selectedInstance
 // gradiente di avanzamento e `.dragging-upload-bordered` disegna il bordo
 // tratteggiato (_forms.scss 1900-1930).
 //
-// Tutti e cinque i valori del set sono mappati: un valore non mappato
-// diventerebbe `undefined` a runtime. Due però non hanno controparte nel kit —
-// vedi DIVERGENZE punto 1.
+// I tre valori del set sono i tre che il kit rende davvero, misurati dal DOM il
+// 05/08: riposo, hover e caricamento in corso. `success` ed `error` sono stati
+// rimossi da Figma (v. DIVERGENZE punto 1), e `dropping` è diventato `hover`
+// (punto 6). Tutti e tre i valori sono mappati.
 const state = instance.getEnum('state', {
   default: 'default',
-  dropping: 'dropping',
+  hover: 'hover',
   uploading: 'uploading',
-  success: 'success',
-  error: 'error',
 })
 
 const ICO = '/assets-da/core/img/ico'
 
-// `default` e `dropping` hanno lo STESSO markup: cambia solo la frase, da
-// "Trascina qui il documento" (riga 583) a "Rilascia qui il documento"
-// (riga 617). Lo stato di trascinamento in corso lo disegna il CSS con
-// `.dragging-upload:hover` (_forms.scss 1928), che è una pseudo-classe.
-const invite = state === 'dropping' ? 'Rilascia qui il documento' : 'Trascina qui il documento'
+// I due blocchi del kit hanno lo STESSO markup e — misurato — la stessa resa al
+// pixel: cambia solo la frase, da "Trascina qui il documento" (riga 583) a
+// "Rilascia qui il documento" (riga 617). Non è uno stato: nel kit non esiste
+// nessun handler drag&drop e nessuna classe `.dragover`. L'unico stato
+// d'interazione reso è `:hover` (core.css:6658-6661), che NON cambia la frase.
+const invite = 'Trascina qui il documento'
 
 // L'`<input type="file">` è nascosto dal CSS (_forms.scss 1907-1910) e sta
 // DENTRO la <label> insieme al bottone: è la label a renderlo attivabile, ed è
@@ -62,14 +62,13 @@ const uploadingArea = figma.code`
 const isUploading = state === 'uploading'
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `success` ED `error` NON ESISTONO NEL KIT. L'include mostra tre stati soli —
-//    riposo, trascinamento e caricamento in corso — e il DLS non ha nessuna
-//    classe per l'esito (`.dragging-upload-success`, `.has-error` su
-//    `.dragging-upload`: nessuna occorrenza). Per questi due valori emetto quindi
-//    l'area a riposo: è l'unico markup esistente, e inventare classi sarebbe
-//    peggio. Va deciso col team: o si aggiungono gli stati al DLS, o si tolgono
-//    da Figma. Nel kit l'esito di un caricamento è mostrato ALTROVE, nella lista
-//    dei file caricati — vedi file-upload_small.figma.ts.
+// 1) ~~`success` ed `error` non esistono nel kit~~ CHIUSA il 05/08: **rimosse da
+//    Figma**. La prova è per valore, non per nome: scansione di color/background/
+//    border-*/fill/stroke/outline su ogni nodo e pseudo dei sottoalberi upload
+//    cercando #BA1B1B, #006D36 e #DF7400 → **zero occorrenze**, mentre gli stessi
+//    tre colori compaiono su **213 elementi della stessa pagina**. Nel kit l'esito
+//    di un caricamento è mostrato ALTROVE, nella `ul.list-file` fratella: è un
+//    altro componente da comporre, non una variante.
 // 2) LA PERCENTUALE È UNO STILE INLINE. Nel kit l'avanzamento è un
 //    `style="background: linear-gradient(90deg, #eef0ff 54%, #f6f6f6 54%)"`
 //    scritto a mano sul `.dragging-upload-percentage` (riga 631): due colori
@@ -86,6 +85,20 @@ const isUploading = state === 'uploading'
 //    `<button type="submit">` (riga 638), non da un link: il componente Figma è
 //    sbagliato e va sostituito con `button/default/on-light`, che un template ce
 //    l'ha.
+// 6) ~~`dropping`~~ RINOMINATA `hover` il 05/08. Il secondo blocco del kit è
+//    identico al primo al pixel (diff zero su 13 nodi × 40 proprietà): la parola
+//    "Rilascia" è copy, non stato. Lo stato reso è `:hover`, e cambia il fondo
+//    **e** il bordo 1px del `.dragging-upload-percentage` in #EEF0FF, più
+//    `cursor: grab`. Prima Figma dipingeva #F2F8FF, che il kit non usa qui.
+// 7) IL BOTTONE NON HA ICONA nel kit: `<button class="btn btn-xs btn-primary">
+//    Carica</button>` e `<button class="btn btn-xs btn-default">Annulla</button>`.
+//    In Figma erano entrambi con l'icona `+`; spenta il 05/08 — «Carica» è passato
+//    da 114 a 86 contro gli 85,80 misurati.
+// 8) IL BOTTONE «ANNULLA» È 87×28 IN FIGMA E **53,06×36** NEL KIT. Non è un
+//    difetto di questo componente: `button/text/on-light` con `Margin=none` porta
+//    ~34px di padding orizzontale e un'altezza di 28, mentre `.btn-xs.btn-default`
+//    dice `padding: 2px 0` e altezza 36 (line-height 30 + 2+2 + bordo 1+1). Va
+//    corretto nel Ciclo Action, sulla famiglia, non qui.
 // 5) MANCA L'ETICHETTA DEL CAMPO. L'unico nome accessibile è lo
 //    `<span class="sr-only">seleziona il file</span>`, cablato nel kit e senza
 //    property in Figma. Serve una property TEXT.
@@ -93,7 +106,7 @@ export default {
   example: figma.code`
     <div class="dragging-upload">
       <div class="dragging-upload-percentage p-3"${
-        isUploading ? ' style="background: linear-gradient(90deg, #eef0ff 54%, #f6f6f6 54%)"' : ''
+        isUploading ? ' style="background: linear-gradient(90deg, #eef0ff 54%, #f6f6f6  54%)"' : ''
       }>${isUploading ? uploadingArea : dropArea}
       </div>
     </div>

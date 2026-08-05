@@ -423,8 +423,15 @@ abstract; `.atoms/` e `.atom/` convivono come prefisso, così come
 
 Non hanno nessuna classe nel DLS né occorrenze nel kit. Vanno implementate o rimosse.
 
-- `file-upload`: `success`, `error`
-- `file-upload_small`: `uploading`, `error`
+- ~~`file-upload`: `success`, `error`~~ **RIMOSSE il 05/08 (atto 32)**, con prova per valore: i tre
+  colori di stato del kit compaiono su **213 elementi della stessa pagina** e **zero volte** nei
+  sottoalberi upload. Ciò che segue un caricamento riuscito è la `ul.list-file` fratella, cioè un
+  altro componente da comporre
+- `file-upload_small`: `uploading`, `error` — **e il problema è più grande della variante**: misurato
+  il 05/08, questa famiglia non rende **nessuna** delle due forme del kit (`.dragging-upload` alto 311
+  e `.input-upload`, che è il **campo di testo**, alto 40). Lo stato `success` è la riga
+  `.box-rack.box-cyan` dentro `ul.list-file`, cioè la stessa classe di **`list/file/item`**, a cui
+  manca lo stato con l'azione «elimina»: **asse mancante**, non cancellazione
 - ~~`progress-bar/item`: quattro varianti `+ gradient`~~ **Risolto B-04:** erano
   i quattro stati `kind=extra` reali del kit, ora riclassificati e vincolati a 55 px.
 - `box-rack-item`: `ko`
