@@ -4453,3 +4453,53 @@ La guardia dello script lo mette per iscritto: rifiuta di scrivere se il compone
 
 Nuova voce: **alla library manca il glifo `business-account`** — richiesta a chi la possiede, non lavoro
 su questo file.
+
+---
+
+## Sessantacinquesimo atto (05/08): la direttiva estesa alle illustrazioni, e la variante che mancava
+
+### La regola, e la sua verifica immediata
+
+L'utente estende la direttiva: **icone e illustrazioni si prendono sempre dalla library esterna**.
+Scritta in `CLAUDE.md` col corollario per gli script — *una guardia che scrive un'icona o
+un'illustrazione deve rifiutarsi se il componente scelto non è `remote`* — e poi **misurata sul file
+com'è adesso**, perché una regola nuova senza una misura è un'intenzione.
+
+Cercati tutti i main locali il cui nome cade nei namespace della library (`base/`, `dettaglio/`,
+`myposte/`, `pilastri/`, `Badge-`, `Carte/`, `Hero/`, `.Asset/`, `Loghi`, …): **zero**. La regola era
+già rispettata.
+
+I **122 nodi con fill IMMAGINE** non la violano: sono **fotografie** — immagini di card, hero,
+banner, media block — cioè contenuto, non asset di library. Quarantasette stanno su `.backup` e
+muoiono con lei.
+
+> **Una regola nuova va misurata sul presente prima di essere applicata al futuro.** Se il censimento
+> avesse trovato violazioni, la direttiva sarebbe stata anche un lavoro da fare; avendone trovate
+> zero, è un vincolo da mantenere — e sono due cose diverse da scrivere nel piano. La distinzione che
+> ha reso il censimento sensato è **fotografia ≠ illustrazione**: la prima è contenuto e sta bene in
+> un fill locale, la seconda è un asset di sistema e deve arrivare per istanza.
+
+### La variante `active` della searchbar
+
+Ultima delle sette voci basse che fosse una difformità vera. Il set esponeva `default | filled`
+mentre `select` e `text-field` esponevano `active`: incoerenza fra fratelli, e il kit lo rende.
+
+Costruita clonando `default`: bordo **2px `#0047BB`** legato a
+`color/interaction/default/border/enabled`, più il `focus-ring` 3px `#E47701` con sporgenza `3/3/3/3`,
+lo stesso meccanismo delle altre dodici famiglie.
+
+Due trappole gestite: il clone **perde i `componentPropertyReferences`** — registrati *prima* di
+clonare e riattaccati dopo, altrimenti la property `placeholder` avrebbe smesso di pilotare il testo
+senza che niente lo segnalasse; e il ritaglio, tolto solo dopo aver provato che nient'altro sborda.
+
+E il template ha avuto bisogno di una riga in più, che è la parte istruttiva:
+
+> La regola specifica della searchbar, `.form-searchbar .form-control:focus` (`core.css:5130`), è
+> **vuota** — e il campo a fuoco passa lo stesso a 2px blu, perché il colore arriva dalla regola
+> generica. **Una regola vuota non è l'assenza di una regola: è l'assenza di una specializzazione**, e
+> la cascata continua a valere. È l'errore che avevo commesso nell'atto 52 aprendo una voce falsa, e
+> ora sta scritto nel template dove serve.
+
+Nota sul controllo: `tools/check_template_props.mjs` **non avrebbe visto** un `active` non mappato,
+perché confronta le property *lette* con quelle *dichiarate* — e la property `state` c'era già. È il
+**valore** a mancare, ed è una classe di difetto che quel controllo non copre.

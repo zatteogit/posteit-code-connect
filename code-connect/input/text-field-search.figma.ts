@@ -9,11 +9,28 @@ const value = instance.getString('value')
 const placeholder = instance.getString('placeholder')
 
 // `state=filled` significa che il campo contiene un valore: non c'è nessuna
-// classe, cambia solo l'attributo `value` dell'input. Entrambi i valori del set
-// sono mappati: un valore non mappato diventerebbe `undefined` a runtime.
+// classe, cambia solo l'attributo `value` dell'input.
+//
+// `state=active` è il FUOCO, aggiunto al set il 05/08 perché il kit lo rende e
+// i due fratelli (`select`, `text-field`) ce l'avevano già. Come `filled` non
+// porta nessuna classe — è la pseudo-classe `:focus` — e per il markup si
+// comporta come `default`: campo vuoto.
+//
+// ⚠ Misurato dal DOM, e non era ovvio: la regola specifica della searchbar
+// `.form-searchbar .form-control:focus` (`core.css:5130`) è **vuota**, ma il
+// campo a fuoco passa comunque a `2px #0047BB` — il blu arriva dalla regola
+// generica `.form-group:not(.has-error,.has-warning,.has-success)
+// .form-control:focus` (`:4949`). Una regola vuota non è l'assenza di una
+// regola: è l'assenza di una *specializzazione*, e la cascata continua a valere.
+//
+// Tutti e tre i valori sono mappati: un valore non mappato diventerebbe
+// `undefined` a runtime, ed è la classe di difetto che
+// `tools/check_template_props.mjs` non vede (la property esiste, è il VALORE a
+// mancare).
 const isFilled = instance.getEnum('state', {
   default: false,
   filled: true,
+  active: false,
 })
 
 // Il bottone di ricerca è un figlio già mappato (`button/icon/on-light`): lo
