@@ -3,7 +3,96 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 05/08, **sera** (atti 44-68) — leggi questo per primo
+> ## ⚠ Stato al 05/08, **notte** (atti 69-74) — leggi questo per primo
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. Misure nuove nel repo, da **non** ri-derivare:
+> `scratchpad/kit-misure-titoli.md` (50 pagine × 6 larghezze, la rampa dei titoli),
+> `scratchpad/kit-misure-link-default.md` e `kit-misure-raggio-bottoni-testo.md` (5 131
+> letture di `.btn` reso), `scratchpad/diagnosi-ghost-residui.md`,
+> `scratchpad/censimento-salti-di-tier.md`.
+>
+> ### Il fatto della giornata: **quattro voci su cinque erano un'altra cosa**
+>
+> Non «false» come ieri — *un'altra cosa*. La riga descriveva un difetto reale con il
+> **locus sbagliato**, e chi l'avesse eseguita avrebbe lavorato nel posto sbagliato:
+>
+> | la voce diceva | era |
+> |---|---|
+> | «`link/default` è 28 dove il kit rende 24» | **già chiusa il 01/08**. Il difetto vivo è che PIANO la dà per barrata, HANDOFF per aperta, e una terza riga di PIANO la usa come **premessa corrente** |
+> | «l'anello resta ritagliato perché l'`icon-wrap` sporge di 2px» | la sporgenza è un **fantasma dell'invisibilità**: le 7 istanze con quell'icona **visibile** stanno a `dy=0` |
+> | «`extralarge` è più piccolo di `large`» | i due stili modellano **due elementi diversi**, e nessuno dei due era fedele: uno aveva la rampa giusta col peso dell'altro, l'altro un peso che il kit **non rende mai** |
+> | «4 varianti su 16 hanno raggio 999 dove il kit dà 10» | **il kit rende la pillola**: 30 dichiarato, tagliato a 26 = metà altezza, in produzione su 8 pagine |
+> | «la scala di spacing non ha i gradini 40 e 80» | le **primitive** ce li hanno. A fermarsi a 32 è il **tier semantico**: manca il ruolo, non il valore |
+>
+> **Ri-misura la voce prima di eseguirla** resta la regola più redditizia del progetto. E
+> quest'anno il corollario nuovo: **chiudere una voce non basta, bisogna andare a cercare
+> chi la citava come premessa.**
+>
+> ### Cosa è stato chiuso
+>
+> - **I titoli, spezzati per elemento** (decisione dell'utente, atto 73). `heading/large` è
+>   l'`h1`: peso portato a **600**, e i **62** titoli di pagina su Section ora rendono la
+>   rampa del kit (30 nodi 28/42, 32 nodi 36/44). `.title-large` ha finalmente un carrier
+>   suo: **`component/offcanvas/title`** 28/42/700 costante. L'ordine non era libero — prima
+>   il carrier, poi lo spostamento, poi il peso.
+> - **Il ritaglio di `link/default`**: 68 anelli su 68 ora liberi. Il kit rende
+>   `:focus-visible` `3px #E47701` con offset 0.
+> - **3 anelli su 68 col raggio sbagliato** (`button/text/on-brand`) e **96 legami** di
+>   `button/icon/on-light` ripuntati dalla primitiva al semantico, a resa zero.
+> - **I due stili che legavano una primitiva**: 2 scritture, **79 letture di nodo** sistemate
+>   senza toccare un nodo.
+> - **Due ghost migrati** con delta zero; **la riga fantasma di `bacheca` rimossa** dopo la
+>   misura che ha falsificato l'ipotesi «pezzo vero modellato male».
+> - **La tavola dell'elevazione**: quattro campioni per breakpoint, dove prima una nota
+>   spiegava perché non si vedeva niente.
+>
+> ### Le regole nuove
+>
+> 1. **Una voce barrata non protegge le righe che la citavano.** Il fatto smentito continua
+>    a circolare dentro le motivazioni di altre decisioni, dove nessuno lo rilegge.
+> 2. **Prima di confrontare una famiglia col kit, confrontala con sé stessa.** I 3 anelli
+>    sbagliati, il pin mancante, il pallino `01` rimasto sul ghost: tutti trovati così, e
+>    nessuno richiedeva un riferimento esterno.
+> 3. **Il numero grande e il numero da scrivere sono due numeri diversi.** 1 215 salti di
+>    tier → 846 nodi + 2 stili; e i 2 stili da soli ne cancellano 79. Chi non separa
+>    `bound` da `viaStyle` lavora sul numero sbagliato.
+> 4. **Un nome sbagliato non si vede dai valori, si vede dai consumatori.** 62 titoli di
+>    pagina e 2 pannelli sotto lo stesso stile sono due popolazioni: nessuno stile può essere
+>    fedele a entrambe.
+> 5. **Una scrittura di testo è una scrittura di dimensione**: il cancello d'ordine va
+>    rimisurato dopo l'**ultima** scrittura, qualunque cosa fosse.
+> 6. Trappole API nuove: `setSharedPluginData` rifiuta i trattini nel namespace;
+>    **`swapComponent` non restituisce il nodo**; `ComponentNode.instances` **dipende dalle
+>    page caricate** (6→13 nella stessa sessione) e **non esiste sui `COMPONENT_SET`**.
+>
+> ### Stato del ramo e dei cancelli
+>
+> Ramo `claude/resume-work-with-agents-31ywyj`, **PR #13**. `npx tsc --noEmit` → 0 errori;
+> `npx figma connect parse` → **256 template**. Cancello d'ordine verificato su Foundations
+> e Section (origine `0/0`, tutte le sezioni a `y=0`, gutter 200, zero materiale sciolto).
+> `kit_posteit_current` non toccato.
+> ⚠ **Niente è pubblicato in Figma.**
+>
+> ### Cosa resta aperto, in ordine di valore
+>
+> - **Ritirare `heading/extralarge`**: 4 consumatori da ripuntare (2 titoli di card a xs, 2
+>   «54%» in `file-upload`), ancore in misura.
+> - **1 215 legami diretti a `.Primitives`** (`scratchpad/censimento-salti-di-tier.md`):
+>   classe A 1 041, di cui **455 probabilmente da rimuovere** invece che ripuntare (override
+>   che ripetono il main) e 200 che nascondono una domanda vera — **`tab/tab` ha il main a 24
+>   e 200 consumatori a 16**, valore del kit non misurato.
+> - **6 ghost restanti**, con la diagnosi già scritta: 2 da **ricostruire** (sono dipendenze
+>   vive), 2 da migrare, 1 muore con `.backup`.
+> - `abstract/myposte-bacheca` a xs: mancano **pillole** e **«Applica e cerca»** (misure
+>   pronte); `.building-blocks/list/item` non ha gli assi `has-subtitle`/`has-icon`;
+>   `text-field/search` rende **due bottoni** dove il kit ne ha uno.
+> - Il gap dell'icona **in coda** di `link/default` non esiste nel kit.
+> - Dai giri precedenti: `card-content-p` (duplicazione confermata, **consumatori contati con
+>   tre numeri diversi**); rename Code Connect; rifacimento di Backup e «Pagine di esempio»;
+>   conversione Pagine → frame.
+>
+> ## ⚠ Stato al 05/08, **sera** (atti 44-68) — storia, superata dal blocco qui sopra
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`. Le misure della giornata sono nel repo e **non vanno ri-derivate**:
