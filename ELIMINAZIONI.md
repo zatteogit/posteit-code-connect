@@ -2886,3 +2886,56 @@ di tutto e **ricollocata la fila delle nove sezioni** col gutter 200 — `Boxes`
 `figma connect parse` esce 0 su **261** template — uno in meno, perché il template del
 componente ritirato è stato tolto. Board `Input`, `Containment`, `Action` e `Overlays` tutte
 a norma, riverificate in call separata.
+
+---
+
+## Trentottesimo atto (05/08): il ghost dei bottoni svuotato, e il costo che stava altrove
+
+Lotto aperto dall'atto 36: `single-button/on-light` (`7:1649`) è un **ghost locale** — non una
+libreria esterna, come diceva il template — con 609 istanze, di cui **57 vive** dopo la
+migrazione della modale.
+
+### La migrazione, in tre destinazioni
+
+Il ghost ha assi che le famiglie vive hanno **spezzato in tre componenti**, ed è la mappatura
+a dirlo: `Type = primary|secondary|text` × `Has Label` diventa
+
+| ghost | famiglia viva | n |
+|---|---|---|
+| `Type=primary\|secondary`, con etichetta | `button/default/on-light` | **52** |
+| `Type=text` | `button/text/on-light` | **4** |
+| `Has Label=false` | `button/icon/on-light` | **1** |
+
+Tutte e 57 migrate con l'etichetta riletta e riapplicata; **zero istanze vive residue** sul
+ghost, che ora vive solo dentro altri ghost (536) e muore con loro. Le altezze sono passate
+da **50 a 52**, cioè al valore misurato del kit.
+
+> **Una destinazione che non esiste non è un errore della migrazione: è una domanda sul
+> modello.** Quattro istanze `Type=text, Size=default` non trovavano
+> `Margin=none` — perché nella famiglia viva la taglia default esiste **solo** con
+> `Margin=default`, e il `Margin` modella il selettore fratello adiacente del kit
+> (`.btn + .btn-xs.btn-default`), che a taglia piena non si applica. Lo script ha abortito
+> quelle quattro invece di inventare, e la seconda passata le ha mandate sulla variante che
+> il kit ha davvero.
+
+### Il costo era nel riflusso, non nello swap
+
++2px per bottone su 57 bottoni dentro composizioni vive: la page `Section` è uscita dal
+cancello con **sei** difetti, di cui due grossi (`Applicative` a **−642** di margine
+inferiore, `Pill showcase` a **−573**) e una sovrapposizione in cui un frame cresciuto aveva
+**inglobato il vicino**. Normalizzate tutte e nove le sezioni, risolta la sovrapposizione e
+ricollocata la fila col gutter 200.
+
+Fra i difetti sanati ce n'erano di **preesistenti** — `Banner campagna` aveva margine
+sinistro **120** invece di 80 e **2.458** in basso — che nessuna misura di componente avrebbe
+mai trovato: è il cancello di pagina a trovarli, ed è il passo che si salta.
+
+> **Uno swap non è mai «solo» uno swap quando cambia una dimensione.** Il lavoro vero non è
+> il cambio di main: è il fatto che 57 nodi due pixel più alti spostano tutto ciò che sta
+> sotto, in composizioni che nessuno riapre. La verifica che conta non è sull'istanza, è
+> **sulla page**.
+
+### Cancello
+
+`Section` e `Input` riverificate in call separata: page da (0,0), nove sezioni a `y=0`,
+gutter 200, margini **80/80/80/80** ovunque, zero sovrapposizioni, zero materiale sciolto.
