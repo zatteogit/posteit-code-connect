@@ -4045,3 +4045,73 @@ sedici** ritagliava e quindici no.
 Tavole Action e Input al cancello dopo le scritture: origine `(0,0)`, sezioni a `y=0`, gutter 200,
 ordine alfabetico, zero sciolti, zero sovrapposizioni ai due livelli, margini `[80,80,80,80]`, sfondi
 uniformi.
+
+---
+
+## Cinquantottesimo atto (05/08): tre righe di tipografia, e in tutte e tre il carrier giusto esisteva già
+
+Aperto il gruppo delle medie dalla riga che ne bloccava altre due — «17 nodi `Label` legano la
+tipografia per nodo invece di indossare un text style». **Era falsa**, e le due che bloccava sono state
+corrette in mezz'ora perché il pezzo mancante, ogni volta, era già nel file.
+
+### La riga falsa
+
+Censite tutte e otto le page dei componenti confrontando **id per id** il legame del nodo con quello
+del suo stile: **1561 legami ereditati, zero nodi senza stile, un solo scostamento**. È esattamente il
+falso positivo contro cui mette in guardia la skill — un TEXT che indossa uno stile riporta il legame
+*dello stile*, e chi legge il nodo da solo conta migliaia di legami inesistenti.
+
+E l'unico scostamento **non era un override**: su `Modal title` il nodo legava `lineHeight`, e lo
+**stile non lo legava affatto**. Non era il nodo a scavalcare lo stile: era lo stile a non portare il
+campo, e il nodo a compensare.
+
+### Il token che sembrava vivo e non dipingeva niente
+
+Andando a legare lo stile, la guardia ha fermato tutto: il token `modal/title/line-height` vale **37**,
+il nodo rende **37,1429**. Il legame del nodo era **inerte** — lo stile portava il numero come
+letterale e vinceva, quindi il token sbagliato non si vedeva da nessuna parte.
+
+Quale dei due fosse giusto lo diceva una misura di un ciclo precedente, già in `scratchpad`:
+`h2.modal-title` rende **26 / 37,1429 / 700**, e il 37,1429 è **derivato** — `.modal-header
+.modal-title` cambia solo la `font-size` a 26 e lascia a Bootstrap il moltiplicatore `1.42857143`.
+Nella scala tipografica del kit il gradino 26/37,14 non esiste. Corretto il token al valore misurato,
+legato lo stile, resa **invariata**: 37,1429 prima e dopo.
+
+> **Un legame inerte è peggio di un legame assente**: dichiara un'intenzione, supera ogni censimento
+> «questo token è usato?», e non ha nessun effetto. Si trova solo confrontando il **valore risolto** con
+> il **valore reso** — che è la regola «misura il valore efficace, non quello dichiarato» applicata al
+> livello del carrier invece che a quello del nodo.
+
+### La pastiglia: numero giusto, causa muta, e uno stile condiviso da non toccare
+
+La riga diceva «alta 36 dove il kit dà 35,008» e indicava l'interlinea dell'etichetta. Il numero era
+giusto. Ma il 29,008 (`1.813rem`) **non appartiene a nessuna «chip»**: è di `.switch input +
+span.lever` e `.link-lever`, le due forme a pillola — e lo dice **il template stesso**, scritto in un
+giro precedente: «nel kit questo è lo switch/lever del DLS, non un chip: nel kit la parola non esiste».
+
+Il punto che rendeva la correzione pericolosa: le 12 etichette indossavano `component/button/label/xs`
+con interlinea 30, e **per i bottoni 30 è giusto** — misurato, `.btn-xs` dà `line-height: 30px` e
+altezza 36. Cambiare lo stile condiviso avrebbe corretto la pillola rompendo otto famiglie di bottoni.
+
+Ripuntate allo stile `component/link/lever/label`, che **esisteva già**, legato al token
+`link/lever/line-height` = 29,008, che **esisteva già**. Componente 36 → 35, etichetta 30 → 29.
+
+### E la sottolineatura, terza volta
+
+`component/button/label/xs-hover` esisteva, con `textDecoration: UNDERLINE`, e **non lo indossava
+nessuno**. Misurato col mouse vero e con controllo positivo: `.btn-xs.btn-default` in hover
+sottolinea, a taglia default **non cambia niente** — e le varianti default indossavano già
+`component/button/label/md` senza sottolineatura, cioè erano corrette. Ripuntate le sole 6 varianti
+`Size=xs, State=hover`.
+
+La trappola annunciata — gli `styledTextSegments` condivisi fra varianti che condividono la property
+TEXT — **non si è mai presentata**, perché la decorazione viaggia sullo *stile*, che è per nodo. La
+riga di backlog prescriveva un ostacolo che il modello giusto aggira.
+
+> **Tre righe, tre volte lo stesso ritratto: il carrier corretto era già nel file, senza consumatori.**
+> Come `color/accessibility/border/focus` due atti prima. Quando una voce di backlog dice «serve un X»,
+> la prima cosa da fare non è costruirlo: è **cercare se qualcuno l'ha già costruito e non l'ha
+> collegato**. In questo file la risposta è stata sì quattro volte su quattro.
+
+Tavola Action rifilata di nuovo: accorciando le pastiglie di 1px il margine inferiore della sezione era
+passato a 90. Normalizzata e rimessa in riga.
