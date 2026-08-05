@@ -3678,3 +3678,47 @@ template emette come `<a href title>` invece che come quel `button`.
 > ortogonale, e uno apparteneva a un'altra famiglia. Il prefisso è una convenzione di scrittura
 > del CSS, non una tassonomia — e trattarlo come tale avrebbe prodotto cinque varianti dello
 > stesso tipo, tutte sbagliate in modo diverso.
+
+---
+
+## Cinquantunesimo atto (05/08): la terza famiglia, e la terza volta che il duplicato aveva ragione
+
+`button/icon/on-dark` era l'ultima, e l'unica con **zero istanze**: sembrava una cancellazione
+libera. Il test l'ha smentita per la terza volta di fila — **7 varianti su 24 divergevano, e su
+tutte aveva ragione `on-dark`**.
+
+### Due classi, entrambe con la stessa firma
+
+- **Il fondo del secondary enabled** legava `background/inverted` (#FFFFFF) **a taglia piena** e
+  `surface` (#000000 a dark) **a taglia xs**: due token diversi per lo stesso stato della stessa
+  famiglia, ed entrambi sbagliati — il kit, misurato nella vetrina scura, rende **trasparente**.
+- **Il `secondary/xs` disabled** non aveva **alcun fondo**, dove la gemella a taglia piena ne ha
+  uno bianco. Anche qui: il kit da disabilitato rende bianco in entrambi i temi.
+
+> Tre difetti in una famiglia sola, e tutti e tre si vedono **senza guardare il kit**: due
+> varianti sorelle che legano token diversi per lo stesso stato, e una che non lega niente dove
+> l'altra lega. L'incoerenza fra fratelli non ha bisogno di un riferimento esterno per essere
+> un difetto — è la ragione per cui conviene diffare un set **contro se stesso** prima che
+> contro il codice.
+
+### E l'icona che non cambia mai
+
+Sul tertiary, `on-light` legava `icon/hover` e `icon/pressed`; misurato, **il fill dell'icona non
+cambia con lo stato** — resta `interaction/icon` (#0047BB a light, bianco a dark) in enabled,
+hover e pressed. Il bordo invece compare: #00297A a light, bianco a dark, cioè il token
+`interaction/border-pressed` creato per il text button.
+
+La misura del `:active` è stata fatta **forzando lo pseudo-stato via CDP**
+(`CSS.forcePseudoState`), con controllo positivo: il primary a light passa a #00297A. Ed è
+servito anche a scartare una passata precedente: nel giro con l'hover «vero» **a light nessun
+hover era scattato** — nemmeno sul primary, che invece cambia — quindi quelle letture erano
+nulle e sono state buttate.
+
+### Cancello
+
+Dopo le correzioni: **24 varianti su 24** identiche, e il ritiro è diventato una cancellazione
+senza migrazione (zero istanze). Con gli atti 48 e 49 fanno **tre set e 56 varianti** in meno,
+tre template rimossi, e il **Parcheggio 3 è chiuso**.
+
+`tsc` 0; `parse` exit 0, **256** template, zero duplicati; `check_template_props` pulito; tavola
+Action riletta in call separata.

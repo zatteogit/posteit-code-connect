@@ -1333,8 +1333,16 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
      e il pressed del text button **cambia col tema** (#00297A a light, bianco a dark), quindi
      ha avuto due token per modo. Dopo le correzioni: `on-white` risolto a dark coincide con
      `on-dark` su **16 varianti su 16**, e a light il pressed resta #00297A.
-   - **`button/icon/on-dark` resta**: zero istanze, ma la ridondanza **non è misurata** e
-     dopo tre sorprese di fila non la do per scontata.
+   - **`button/icon/on-dark` ritirato** (24 varianti, zero istanze) — ma **non era ridondante
+     nemmeno lui**: 7 varianti su 24 divergevano, e su tutte aveva ragione `on-dark`. Due
+     classi, entrambe con **incoerenza fra fratelli**: il fondo del secondary enabled legava
+     `background/inverted` a taglia piena e `surface` a xs (due token diversi per lo stesso
+     stato, ed entrambi sbagliati a dark — il kit rende **trasparente**); e il `secondary/xs`
+     **disabled** non aveva alcun fondo dove la gemella a taglia piena ha bianco. Più
+     l'icona del tertiary in hover/pressed, che nel kit **non cambia mai colore** —
+     `interaction/icon`, misurato col mouse vero e col `:active` forzato via CDP (controllo
+     positivo: il primary a light passa a #00297A). Dopo le correzioni: **24 su 24**, e il
+     ritiro è diventato una cancellazione senza migrazione.
 
     **Direzione approvata dal team il 30/07.** Assorbe le voci 2 e 3 e il destino di
     `button/href`: **un'unica famiglia Button** che assorbe gli assi unici
