@@ -427,11 +427,11 @@ Non hanno nessuna classe nel DLS né occorrenze nel kit. Vanno implementate o ri
   colori di stato del kit compaiono su **213 elementi della stessa pagina** e **zero volte** nei
   sottoalberi upload. Ciò che segue un caricamento riuscito è la `ul.list-file` fratella, cioè un
   altro componente da comporre
-- `file-upload_small`: `uploading`, `error` — **e il problema è più grande della variante**: misurato
+- ~~`file-upload_small`: `uploading`, `error`~~ **CHIUSA il 05/08 (atto 37): la famiglia è confluita in `list/file/item` ed è stata ritirata.** Il problema era più grande della variante: misurato
   il 05/08, questa famiglia non rende **nessuna** delle due forme del kit (`.dragging-upload` alto 311
   e `.input-upload`, che è il **campo di testo**, alto 40). Lo stato `success` è la riga
   `.box-rack.box-cyan` dentro `ul.list-file`, cioè la stessa classe di **`list/file/item`**, a cui
-  manca lo stato con l'azione «elimina»: **asse mancante**, non cancellazione
+  mancava lo stato con l'azione «elimina»: era un **asse mancante**, non una cancellazione — aggiunto `action=delete`, le 5 righe vive migrate, il set ritirato con la guardia a zero istanze
 - ~~`progress-bar/item`: quattro varianti `+ gradient`~~ **Risolto B-04:** erano
   i quattro stati `kind=extra` reali del kit, ora riclassificati e vincolati a 55 px.
 - `box-rack-item`: `ko`

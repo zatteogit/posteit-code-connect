@@ -44,8 +44,12 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   con `componentPropertyReferences = { slotContentId }`, come già fanno `tab/tab` e
 >   `progress-bar`: **quando l'API non offre l'operazione, cercala in un componente del file
 >   già costruito bene.**
-> - **Restano nel perimetro**: `.pattern/card/wizard`, `.atom/slider-item`,
->   `.atom/table/caption`.
+> - **Tutte le aperture dichiarate sono chiuse** (atti 34-37): modale completa con slot,
+>   incrocio disabilitato+errore, altezze dei bottoni, e `file-upload_small` confluito in
+>   `list/file/item` con l'asse `action = download | downloaded | delete`.
+> - **Restano nel perimetro demo**: `.pattern/card/wizard`, `.atom/slider-item`,
+>   `.atom/table/caption`. E un lotto nuovo, misurato: **61 istanze vive del ghost
+>   `single-button/on-light`**, con la mappatura già in `PIANO.md`.
 >
 > ### Le tre lezioni del lotto toggle
 >

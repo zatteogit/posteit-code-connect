@@ -2823,3 +2823,66 @@ la geometria di una composizione viva e va verificato lì.
 
 Board `Action`, `Overlays` e `Input` riverificate in call separata: tutte e tre a norma
 (`Button groups` rifilata, era a 116 di margine inferiore dopo la crescita delle varianti).
+
+---
+
+## Trentasettesimo atto (05/08): la riga del file caricato, e `file-upload_small` che confluisce
+
+Ultima delle aperture dichiarate. Misure in `scratchpad/kit-misure-list-file.md`.
+
+### L'asse non era uno «stato»: era l'azione
+
+Il kit rende **tre** azioni sulla stessa riga `.box-rack.box-cyan` dentro `ul.list-file`, e
+sono identiche in tutto tranne lo slot dell'azione: `download` (bottone «Scarica»),
+`downloaded` (tag d'esito + «Scarica di nuovo») e **`delete`**, la riga del file **caricato**,
+che ha un `<a>` con l'icona invece di un `<button>`. L'asse è stato rinominato
+`state` → **`action`** e ha ora tre valori.
+
+Le geometrie lo confermano, e sono la ragione per cui non è uno slot: **63,64 contro 68** a
+sm+, **88 contro 106** a xs — differenze che discendono dal contenuto (link 31,64 contro
+bottone 36) e che con l'altezza a HUG vengono da sé. Restano un asse e non uno slot perché il
+kit ne rende **esattamente tre**, non un numero arbitrario: è la contro-prova della modale,
+dove il corpo accetta qualunque cosa e lo slot è l'unica forma onesta.
+
+### Correggendo la riga nuova sono venute fuori due cose sulle vecchie
+
+- **il titolo è 16/24 con `padding: 3px 0`**, quindi il suo box è **30** e non 24 — e i 35 di
+  rientro sono per l'icona, che nel kit è un `background-image` e non un elemento;
+- **a xs il download stacca di 8** (`mt-2 mt-sm-0`, che sta **solo** sulla lista download) e
+  la riga caricata di **0**.
+
+Con le due correzioni tutte e sei le varianti coincidono col kit: **68 · 68 · 106 · 106 ·
+63,64 · 88**, zero difformi.
+
+### `file-upload_small` è confluito, e con lui due invenzioni
+
+Le cinque righe della corsia sono passate a `list/file/item action=delete`; il set è stato
+**ritirato** con la guardia a zero istanze. Con lui se ne vanno:
+
+- la riga **«uploading»**, che nel kit non esiste dentro `ul.list-file` — l'avanzamento sta
+  solo sulla forma grande dell'upload;
+- i **cinque separatori**: il kit non ha righe fra un `<li>` e l'altro. Il passo è **17,6**,
+  e non è la somma dei margini — `my-3` **collassa** col `margin-bottom` del `<li>`, quindi
+  metterlo come `itemSpacing` lo raddoppierebbe.
+
+> **Una riga di separazione è la decorazione che nessuno mette in discussione**, perché
+> «serve a leggere la lista». Nel kit non c'è, e il passo che sembra confermarla è un
+> **margin collapse**: due valori che si sovrappongono, non due che si sommano.
+
+### Il riflusso che il cancello ha reso obbligatorio
+
+Le due varianti nuove hanno allargato il set da 4 a 6, e il set ha invaso la colonna accanto:
+una sovrapposizione, poi due dopo il primo spostamento a occhio. Rimessa la colonna a destra
+di tutto e **ricollocata la fila delle nove sezioni** col gutter 200 — `Boxes` era passata da
+4.122 a 4.862 di larghezza.
+
+> È il passo 4 del ciclo, quello che si salta: **una scrittura che cambia una dimensione
+> cambia il layout intorno**, e la canvas non è un auto-layout. Qui la prima correzione a
+> occhio ha peggiorato le cose (1 sovrapposizione → 2): il riflusso va **calcolato**, non
+> aggiustato.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template — uno in meno, perché il template del
+componente ritirato è stato tolto. Board `Input`, `Containment`, `Action` e `Overlays` tutte
+a norma, riverificate in call separata.
