@@ -5265,3 +5265,70 @@ Chiuso invece l'ultimo gruppo di classe A sui colori: i **3 `fills`** del bollin
 `color/black/10` a `Semantic:color/text/default`, con `setBoundVariableForPaint` (che
 restituisce un paint **nuovo**, da riassegnare). Reso invariato — `#1a1c1e` prima e dopo — e
 con loro sono sparite le **14 letture** dei figli d'istanza.
+
+---
+
+## Settantasettesimo atto (05/08, notte): i tab, dove la risposta non era nessuna delle due
+
+L'ultimo gruppo dell'arretrato dei tier nascondeva una domanda di fedeltà, ed è l'unica cosa
+per cui valeva la pena misurare invece di ripuntare e basta: **il main dell'etichetta diceva
+24, i 100 figli d'istanza dicevano 16.**
+
+Il kit dice **20**. Né l'uno né l'altro.
+
+- **210 `<a>` misurati uno per uno** (4 pagine di produzione × 6 larghezze): tutti
+  `padding: 12px 20px`. Il `<li>` che li contiene ha padding **0** su 210 misure su 210,
+  quindi fra i due livelli non c'è ambiguità: i 20 stanno sull'`<a>`, che è il nodo che il
+  template chiama «etichetta».
+- **Chi mette il valore**, chiesto al motore e non dedotto: `.default-nav-tabs > li > a`
+  (`core.css:10530-10534`), specificità (0,1,3), che batte `.nav > li > a {padding:10px 15px}`
+  di Bootstrap. Nessuna media query la tocca, nessuno stato la cambia — `active` cambia solo
+  il peso 400→600.
+- **L'indice per valore chiude il caso**: su **828 rilevamenti**, 16 e 24 hanno **zero**
+  occorrenze come padding orizzontale in questa famiglia. Esistono altrove — 24 è il
+  `padding-bottom` della `<ul>` e il box dell'icona, 16 è il `margin-bottom` del contenitore
+  e il `font-size` — ed è esattamente il modo in cui un numero giusto finisce sul nodo
+  sbagliato.
+- Prova indipendente dalla lettura di `padding`, che è la parte che rende la misura
+  difendibile: `larghezza(a) − testo − (icona 24 + gap 4)` = **40,00 esatti** su ogni
+  linguetta, quattro etichette di lunghezza diversa.
+
+### La correzione, una sola per due difetti
+
+Creato **`Component:tab/label/padding-x` = 20** con l'ancora e la prova nella descrizione;
+legati i **due main** (che avevano 24 **letterale**, senza alcun legame) e ripuntati i **200
+override** dei figli. Un token solo chiude insieme la **fedeltà** (24 e 16 → 20) e l'ultimo
+**salto di tier** della page.
+
+Verificato in call separata: i due main da `[0,24,0,24]` a `[0,20,0,20]`, larghezza 96 → 88,
+**altezza del genitore invariata**; e **142 etichette** su Navigation rendono ora `20/20`,
+tutte legate al token — cioè i 100 che avevano l'override più i 42 che ereditavano.
+Cancello d'ordine: sette sezioni, margini `80/80/80/80` su tutte, zero sovrapposizioni,
+gutter 200, origine `0/0`.
+
+### Dove siamo, alla fine del giro
+
+| page | inizio | ora |
+|---|---:|---:|
+| Action | 50 | 11 |
+| Containment | 590 | 69 |
+| Section | 215 | 23 |
+| Navigation | 295 | **18** |
+| Feedback | 12 | 0 |
+| Foundations | 49 | 49 *(campioni: devono restare)* |
+| `.backup` | 4 | 4 *(page dichiarata inesistente)* |
+| **totale** | **1 215** | **174** |
+
+E i **121** che restano davvero sono **una classe sola**: colori legati a `strokes`
+(`color/transparent/full/0` ×103, `color/blue/33` ×12, `color/yellow/80` ×6). Non è un
+arretrato, è **una decisione**: nel tier semantico quei valori esistono solo come token
+d'**ombra** (`EFFECT_COLOR`), e `yellow/80` non ha proprio un semantico. Serve battezzare un
+ruolo per il bordo trasparente — che nel kit è il trucco con cui un elemento riserva lo spazio
+del bordo senza disegnarlo.
+
+> **Un gruppo che resiste al ripuntamento meccanico sta dicendo che manca un ruolo, non che il
+> lavoro è più difficile.** I 200 dei tab sembravano l'eccezione ostinata dell'arretrato ed
+> erano l'unico punto in cui il kit aveva qualcosa da dire; i 121 di adesso sembrano il
+> residuo dello stesso lavoro e sono invece una domanda di vocabolario. **La classe B di un
+> censimento non è «il resto»: è l'elenco delle cose per cui il sistema non ha ancora una
+> parola.**
