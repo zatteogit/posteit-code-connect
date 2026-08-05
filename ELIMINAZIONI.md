@@ -3993,3 +3993,55 @@ consumatore e ogni template, quindi resta scritto qui e in PIANO invece che nel 
 > non è un difetto di **resa**, mentre una combinazione che disegna ciò che il kit non disegna lo è.
 > Ma è una scelta fra due mali, non una soluzione, e la ragione per cui il silenzio è tollerabile qui
 > è che cade **esattamente** sulla combinazione che non deve essere usata.
+
+---
+
+## Cinquantasettesimo atto (05/08): le cinque famiglie toggle, e due guardie che avevano ragione a metà
+
+Chiuse le ultime cinque. **108 anelli su 12 famiglie**, firma unica, property `Focus Ring` a `false`
+ovunque. Il bersaglio è stato misurato famiglia per famiglia dal DOM, e **non è mai stato scontato**:
+
+| famiglia | dove atterra l'anello nel kit | scatola misurata |
+|---|---|---|
+| checkbox/radio non-boxed | il **`label`**, che copre **tutta la riga** (`padding-left: 36`) | 255×28, offset `0,0` dal `.form-check` |
+| switch (`.toggles .lever`) | la **sola pista** | 36×16, raggio 32 |
+| boxed | il **`::before` del `.box-wrap`**, non l'elemento | 1088×120, raggio 8 |
+| square-control | `.square-control-button`, tutto il controllo | 260×195, raggio 8 |
+
+Da cui una decisione dichiarata: **`toggle/element/checkbox-radio` non riceve l'anello.** È l'atomo
+che modella la sola casella, e nel kit il contorno sta sul `label` — mai sulla casella da sola. Metterlo
+lì avrebbe disegnato uno stato che non esiste.
+
+E una conferma della lezione del ciclo toggle: **`.lever` indica due cose diverse**, e il discriminante
+è l'antenato. Dentro `.switch` il `.lever` misura 148,8×35 — tutto il controllo, testo compreso; dentro
+`.toggles` misura 36×16 — solo la pista. La famiglia Figma `toggle/single/switch` modella la seconda,
+quindi l'anello va sulla pista e non sulla riga.
+
+### Le due guardie che hanno fermato lo script, e in che senso avevano ragione a metà
+
+**La prima**: `set.findOne(n => n.name === 'focus-ring')` come test di «l'ho già fatto» ha saltato
+`toggle/single/switch` e `toggle/boxed-group` — perché `findOne` **scende dentro le istanze annidate**,
+e quei due contengono istanze di famiglie a cui avevo appena messo l'anello *nella stessa passata*. Il
+test diceva «già presente» di un anello che era di qualcun altro.
+
+> **Un test di idempotenza che guarda il sottoalbero deve escludere ciò che il sottoalbero eredita.**
+> La discriminante c'è ed è gratuita: gli id dei figli d'istanza contengono `;`. Senza quella riga lo
+> script si dichiara completo mentre due famiglie su cinque non sono state toccate — e il fallimento è
+> **silenzioso e positivo**, cioè della specie peggiore.
+
+**La seconda**: la guardia «togliere il ritaglio non deve far comparire nient'altro» ha fermato
+`toggle/element/switch`, dove il `Handle` sporge di 2px sopra e sotto la pista. Ma quel pomello è **il
+disegno del kit** (20 su una pista da 16), e quella famiglia aveva **già** `clipsContent: false`: lo
+sbordamento era visibile prima e visibile dopo. La guardia era formulata male, non il file.
+
+> **La domanda giusta non è «qualcosa sborda» ma «spegnere il ritaglio rivelerebbe qualcosa che oggi è
+> nascosto».** Riformulata così — controllare *solo i nodi che oggi ritagliano davvero* — ha trovato 9
+> contenitori, li ha spenti tutti e non ha più fermato niente. Una guardia troppo severa costa quanto
+> una troppo permissiva: la prima ti blocca su un non-difetto, e la tentazione successiva è disattivarla.
+
+Nota di passaggio, un'altra incoerenza fra fratelli: in `toggle/single/checkbox-radio` **una variante su
+sedici** ritagliava e quindici no.
+
+Tavole Action e Input al cancello dopo le scritture: origine `(0,0)`, sezioni a `y=0`, gutter 200,
+ordine alfabetico, zero sciolti, zero sovrapposizioni ai due livelli, margini `[80,80,80,80]`, sfondi
+uniformi.
