@@ -3287,3 +3287,132 @@ ruolo su tutti e sei, colore risolto **invariato** — cambio a render zero.
 > `borderTopWidth: 0`, cioè un colore che non disegna niente; il bordo del campo è **solo in
 > basso**, e va deciso col ciclo Input se il modello Figma (stroke sull'intero box) sia la forma
 > giusta. Nuova voce di backlog, misurata.
+
+---
+
+## Quarantaquattresimo atto (05/08): i 19 template fantasma, e quello che non era fantasma era peggio
+
+Il censimento dell'atto 42 diceva «19 template su 168 puntano a set fantasma». Preso uno per
+uno, con la domanda giusta — **il kit rende ancora questa cosa?** — il gruppo si è diviso in
+quattro, e nessuna delle quattro parti era «cancellare il template».
+
+### `link/icon`: un componente vivo che nessuna page ospitava
+
+Unico dei 19 con **istanze vive: 3**, tutte dentro `.pattern/card/appointment/office` su
+Containment. E l'ancora è esatta: `cards-default-appuntamento-up.html:29,37,45` ha **tre**
+`<a href title><span class="icon icon-black"><svg>…</svg></span></a>`, anchor nudi senza
+nessuna classe `.btn`. Tre nel kit, tre in Figma.
+
+Non ha equivalente vivo — `button/icon` emette `.btn.btn-cta`, con padding, fondo e stati da
+bottone, e la descrizione stessa del componente diceva «non usare Button/Icon». Quindi
+**ri-ancorato** nella sezione Links di Action, con l'ancora scritta nella descrizione. Verificato
+in call separata: `parent` non è più `null`, 3 istanze, 3 vive. Sezioni normalizzate e fila
+rifilata dopo l'aggiunta.
+
+> Un ghost con istanze vive è il caso peggiore del catalogo: **invisibile a ogni censimento per
+> page** (`findAllWithCriteria` non vede `parent: null`) e però consumato da materiale vivo, che
+> quindi non si può correggere. Il conteggio `ComponentNode.instances` è l'unico strumento che
+> lo trova.
+
+### Due header superati: eliminati davvero
+
+`header/privata` e `header/VOL-dispositive-preventivi` avevano **0 istanze** e sono coperti
+dalla famiglia viva, che ha `area = public · my · vol` — la guardia dello script lo verifica
+prima di cancellare, leggendo `variantOptions`. Eliminati i due set e rimossi i due template.
+
+### E il template che non era fantasma era messo peggio di quelli che lo erano
+
+`section/header-pubblica.figma.ts` puntava a un nodo **vivo** (2889:15493) e per questo non era
+nella lista dei 19. Aperto: leggeva `getEnum('state', {…})` con i valori `not-logged-in |
+logged-in | scrolled`, cioè una property che sul componente **non esiste più** da quando la
+famiglia è stata rifatta con assi ortogonali (31/07). `getEnum` restituiva `undefined` per ogni
+variante, quindi l'oggetto profilo non veniva **mai** emesso e i tre ambiti non erano
+esprimibili. Il file dichiarava anche `component=header/pubblica`, nome di un set che non
+esiste.
+
+Riscritto contro gli assi veri — `area` (che decide `nav-def-pi` / `nav-def-logged` /
+`nav-def-flux`, e la classe `.navbar-flow`), `logged-user`, `sticky-cta` (che emette il blocco
+`#content-header-extra`) e il booleano `show-top-bar` (che toglie la fedbar: è l'ambito
+landing) — e rinominato in `header.figma.ts`, con i riferimenti aggiornati in
+`homepage.figma.ts`, `atom-top-menu-item`, `header-posteid`, `pagine/README.md` e
+`page-shell.html`.
+
+> **Un template può puntare al nodo giusto e leggere property che non esistono.** `parse` non lo
+> vede — controlla la forma del file, non l'accordo col componente. `tsc` nemmeno: i nomi di
+> property sono stringhe. Il censimento dei node-id, che cercava tutt'altro, ha reso visibile il
+> difetto solo perché mi ha portato ad aprire il file. **Serve un controllo che confronti le
+> property lette dai template con quelle dichiarate dai componenti**: è la prima voce di lavoro
+> uscita da questo atto, ed è automatizzabile.
+
+### I 16 che restano non sono una lista di cancellazioni
+
+`header/PosteID`, `nav-posteID`, `abstract/profilo-PosteId`, `abstract/logo-PosteID-Prelogin`,
+`card/codice-sicurezza`, `.atom/carousel-scroll` e le **10 pagine-template**. Tutti con **zero
+istanze vive**, e per questo sembravano cancellabili. Ma l'ancora, verificata una per una,
+**è viva nel kit**: `right-side-offcanvas-profilo.html` è incluso da **14** pagine di
+produzione, `navbar-content-default-logged.html` da 6, `navbar-content-app-flusso.html` da 2,
+`pills-light-posteid.html` e `posteid.shtml` da 1.
+
+Quindi la domanda non è «si cancella?» ma «chi lo modella adesso?», e per alcuni la risposta
+richiede una misura che non ho fatto. Un dato l'ho preso, ed è istruttivo: **`posteid.shtml` non
+include nessun header** — né `navbar-content-*` né la fedbar. Il componente `header/PosteID`
+modella quindi qualcosa che sta scritto inline in quella pagina, o che non c'è: prima di
+ricostruirlo o di cancellarlo va guardato cosa disegna.
+
+Le 10 pagine-template sono un caso a parte e già deciso altrove: `PIANO.md` cap. 5 stabilisce di
+convertire le Pagine in **frame**, e un frame non può portare una mappatura Code Connect. Si
+chiudono con quella conversione, non prima.
+
+---
+
+## Quarantacinquesimo atto (05/08): il controllo che mancava, e i due difetti che aveva lui
+
+L'atto 44 ha prodotto una voce di backlog «alta»: *nessuno strumento confronta le property
+**lette** dai template Code Connect con quelle **dichiarate** dai componenti*. È meccanica,
+quindi invece di lasciarla in lista è stata scritta: `tools/check_template_props.mjs` (lato
+repo) più `tools/dump_component_props.js` (lato Figma, perché il secondo termine del confronto
+sta là).
+
+### Prima esecuzione: 8 segnalazioni, 3 vere
+
+| passata | segnalazioni | cosa è cambiato |
+|---|---|---|
+| 1ª | **8** | l'estrattore leggeva anche i **commenti** |
+| 2ª | **7** | non distingueva il **ricevente** della chiamata |
+| 3ª | **3** | difetti veri |
+
+**Il primo falso positivo era `header.figma.ts`**, cioè il file appena riscritto: la sua nota
+racconta il difetto *citandolo* — «leggeva `getEnum('state', …)`» — e lo strumento leggeva la
+prosa come codice. **Il secondo è più insidioso**: `card-simple-icon` legge
+`link.getString('Label Text')` su un'**istanza figlia** risolta con `findConnectedInstance`, e
+quella property `link/default` ce l'ha eccome. Confrontare ogni lettura con le property del
+componente esterno inventa difetti su righe che, fuori contesto, sembrano sbagliate.
+
+> **Un controllo va provato su un caso che DEVE risultare pulito, non solo su uno che deve
+> fallire.** Entrambi i falsi positivi sono usciti mutando l'ingresso, non leggendo il codice
+> della guardia — e il primo l'ha prodotto proprio il file che l'aveva ispirata.
+
+### I tre difetti veri, tutti della stessa forma
+
+- **`.building-blocks/list/item` legge `icon`, che non esiste.** L'emissione finiva con
+  `background-image: url(…/undefined.svg)`: markup **rotto**, non incompleto. Il commento del
+  template spiegava perché la property dovesse esistere «su tutte le varianti» — descriveva
+  un'intenzione, non il componente.
+- **`text-field` legge `Icon Type`, che non esiste**, mentre `has-trailing-icon` esiste. Senza
+  icona risolta cadeva l'**intero** `.input-group-addon`: accendere il booleano non emetteva
+  niente. Un parametro a metà che sembra funzionare.
+- **`.atom/user` legge `state`, che non esiste.** Qui l'effetto era nullo — entrambi i valori
+  mappavano a stringa vuota — ma la lettura descriveva un componente immaginario.
+
+Lato codice tutti e tre non mentono più; le due lacune di **disegno** (il glifo della list-item,
+lo swap dell'icona in coda del campo) sono voci nuove di `PIANO.md`, da chiudere coi rispettivi
+cicli. Correggendo il primo ho reintrodotto per un momento il `never` dei segnaposto degli
+header, ed è la conferma che quella forma è una trappola ricorrente e non un caso isolato: un
+ramo `if` su una costante `null` non compila.
+
+### Cancello
+
+`tsc --noEmit` **0 errori**; `figma connect parse` exit 0, **259** template, zero `node-id`
+duplicati; `check_template_props` **nessuna property letta e non dichiarata** su 166 template
+confrontati, 5 letture su istanze figlie contate a parte e 93 template saltati perché di un
+altro fileKey — dichiarato nell'output, non nascosto.

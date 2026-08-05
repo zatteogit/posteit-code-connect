@@ -54,7 +54,7 @@ const userLink =
 // 1) NON C'È UN HEADER POSTEID NEL KIT. Quello che esiste è una navbar generica
 //    con i lati svuotati, scritta a mano dentro la pagina invece che come
 //    include: non è un componente riusabile. O si crea l'include nel DLS, o in
-//    Figma questo componente va ricondotto a una VARIANTE di `header/pubblica`
+//    Figma questo componente va ricondotto a una VARIANTE di `header` (ex `header/pubblica`)
 //    ("solo logo"), che è tutto ciò che il markup fa davvero.
 // 2) LA BARRA POSTEID NON È PARTE DELL'HEADER. Nel kit sta DENTRO il `<main>`,
 //    dopo `</header>`: è una barra di contesto di prodotto, non

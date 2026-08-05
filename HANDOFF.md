@@ -46,6 +46,11 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > 1. **La pubblicazione della libreria** è la decisione umana che blocca tutto il resto: niente
 >    è pubblicato, e questo tiene fermi i **261 template Code Connect**.
+> 1-bis. **Voce nuova e in cima, perché è un buco negli strumenti**: nessun controllo confronta
+>    le property **lette** dai template Code Connect con quelle **dichiarate** dai componenti.
+>    Il 05/08 il template della testata leggeva una property che non esiste dal 31/07, e né
+>    `parse` né `tsc` se ne accorgono. È meccanico da scrivere e va scritto.
+>
 > 2. **Restano in `PIANO.md`**: i bottoni `on-*` (Parcheggio 2 e 3 — **non** assorbiti dal 10,
 >    come la vecchia scheda diceva: i consumatori `on-dark` sono oggi **10 istanze**, tutte su
 >    Containment, quindi la migrazione è piccola e la domanda è di modellazione); il rename
@@ -1183,9 +1188,16 @@ E due cose che non sono trappole ma limiti da conoscere:
 Verifiche da rieseguire dopo ogni modifica ai template:
 
 ```
+npm install                 # senza node_modules il secondo comando non esiste
 npx tsc --noEmit
 npx figma connect parse
+node tools/check_template_props.mjs scratchpad/component-props.json
 ```
+
+Il terzo comando è nuovo del 05/08 e copre un buco che i primi due non vedono: confronta le
+property **lette** dai template con quelle **dichiarate** dai componenti. Il secondo termine
+del confronto sta in Figma, quindi va rigenerato con `tools/dump_component_props.js` (da
+incollare in `use_figma`) quando i componenti cambiano.
 
 **261** template attesi, nessun errore, nessun `node-id` duplicato. (Il «271» che stava qui
 non è mai stato verificato: `parse` ne conta 261, di cui 168 su questo file e 93 sulla libreria

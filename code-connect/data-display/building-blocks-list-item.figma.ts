@@ -82,13 +82,19 @@ const isLink = instance.getEnum('link', {
 // `family=icon`, e finché non compariva su tutte le varianti l'intero component
 // set era in stato di errore. Mappa a stringa vuota, e il `background-image` non
 // viene emesso.
+// ⚠ LA PROPERTY `icon` NON ESISTE SUL COMPONENTE. Le property dichiarate sono
+// `label`, `meta`, `show-meta`, `family`, `state`, `tone`, `link`: nessuna
+// sceglie il glifo. Questo `getEnum` restituiva quindi `undefined` per ogni
+// istanza, e l'emissione finiva con `background-image: url(…/undefined.svg)` —
+// markup rotto, non markup incompleto. La nota qui sopra («esiste perché Figma
+// non ammette property condizionali») descriveva un'intenzione, non il
+// componente: o non è mai stata creata, o è stata tolta.
+// Trovata il 05/08 dal controllo `tools/check_template_props.mjs`.
+// Finché in Figma non c'è un parametro per il glifo, NON emetto uno sprite
+// inventato: meglio nessuna icona che l'icona sbagliata. La lacuna è di disegno
+// ed è registrata in PIANO.md e nelle DIVERGENZE qui sotto.
 const ICONSET = '/assets-da/core/img/iconset'
-const iconFile = instance.getEnum('icon', {
-  sim: '064a-sim-card-m',
-  card: '066a-credit-card-m',
-  shipping: '070a-local-shipping-2-m',
-  none: '',
-})
+const iconFile = ''
 
 // La famiglia `applfunction` contiene un bottone. Lo risolvo per id Code Connect
 // invece che per nome layer, così il template non si rompe se in Figma il layer

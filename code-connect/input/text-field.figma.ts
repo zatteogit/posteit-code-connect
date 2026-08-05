@@ -68,16 +68,18 @@ if (hasPrefix && prefixAtom && prefixAtom.type === 'INSTANCE') {
 // dei dati extra (riga 194). L'icona stessa è un'istanza dello sprite, già
 // mappata: la risolvo e la avvolgo io nell'<a> e nell'addon, che appartengono al
 // campo e non all'icona. Vedi DIVERGENZE punto 3.
-const trailingIcon = hasTrailingIcon ? instance.getInstanceSwap('Icon Type') : null
-let trailingIconCode
-if (trailingIcon && trailingIcon.type === 'INSTANCE') {
-  trailingIconCode = trailingIcon.executeTemplate().example
-}
-const trailingAddon = trailingIconCode
-  ? figma.code`<div class="input-group-addon${
-      isDisabled ? ' input-group-addon-disabled' : ''
-    }"><a href="#" title="Apri"${isDisabled ? ' tabindex="-1"' : ''}><span class="icon">${trailingIconCode}</span></a></div>`
-  : ''
+// ⚠ `Icon Type` NON ESISTE su questo componente: le property dichiarate sono
+// `has-trailing-icon` (il booleano che accende l'icona) ma non l'INSTANCE_SWAP
+// che dice QUALE icona. `getInstanceSwap` restituiva `undefined`, quindi
+// `trailingIconCode` restava vuoto e con esso l'intero `.input-group-addon`:
+// accendere `has-trailing-icon` non emetteva niente. Trovato il 05/08 dal
+// controllo `tools/check_template_props.mjs`; la lacuna è di disegno — il
+// booleano senza lo swap è mezzo parametro — ed è registrata in PIANO.md.
+// Senza lo swap non c'è niente da risolvere: l'addon resta vuoto per
+// costruzione. Scritto come costante e non come ramo `if` su `null`, che
+// darebbe `never` e farebbe fallire `tsc` (stessa forma dei segnaposto degli
+// header, corretti nello stesso giorno).
+const trailingAddon = ''
 
 // Il campo dei centesimi è un secondo <input> dentro un addon dedicato
 // (`input-group-addon-decimals`, righe 262-266), con `maxlength="2"` e un

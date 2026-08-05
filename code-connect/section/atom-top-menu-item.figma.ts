@@ -59,7 +59,7 @@ const linkClasses = ['pi-targetarea', isActive ? 'active' : '', stateClass]
 //    class="logo-tgposte">` al posto dello `<span>`. Non è modellata come
 //    variante e non è emettibile da qui. In Figma esiste come componente
 //    separato (`tgposte`, di libreria esterna) fra le dipendenze di
-//    `header/pubblica`.
+//    `header` (la famiglia unica: ex `header/pubblica`, rinominata il 31/07).
 export default {
   example: hasDropdown
     ? figma.code`<li><button class="${linkClasses} offcanvas-toggle" type="button" aria-haspopup="true" aria-controls="siti-navigazione" aria-expanded="false" data-menu-pnl="panel-default-sites">${label}<span class="icon mt-n1">${chevronCode}</span></button></li>`
