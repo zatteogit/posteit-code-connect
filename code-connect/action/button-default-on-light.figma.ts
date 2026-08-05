@@ -79,6 +79,26 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 // vetrina scura e corretto con due token di ruolo. **Prima di eliminare un
 // duplicato, chiedi quale dei due è giusto.**
 
+// [Focus Ring] Property BOOLEAN (default false): accende l'anello di focus,
+// `outline: 3px solid #E47701` con offset 0 (`core.css:1380-1392`, ripetuta a
+// `:1428` per `:focus-visible`; `:1405` la spegne col mouse). Non emette nessuna
+// classe — `:focus` è una pseudo-classe — quindi si comporta come `hover` e
+// `pressed` nella mappa di `State`.
+//
+// ⚠ REGOLA DI COMPOSIZIONE, MISURATA: nel kit `:focus` su un bottone NON è solo
+// l'anello. `.btn-primary:hover` e `.btn-primary:focus` **condividono la stessa
+// dichiarazione** (`core.css:10126-10130`), quindi un bottone a fuoco rende i
+// colori dell'HOVER più l'anello: misurato dal DOM, `btn-primary` passa da
+// #0047BB a #4270E4 su fondo e bordo, `btn-secondary` diventa pieno #4270E4 con
+// etichetta bianca, `btn-link` aggiunge la sottolineatura. La combinazione fedele
+// è quindi **`State=hover` + `Focus Ring=true`**, non `State=enabled` + anello.
+// È anche la ragione per cui l'anello è un BOOLEANO e non un valore di `State`:
+// il fuoco è ortogonale a taglia, tipo e stato — compone perfino con `disabled`,
+// perché un `<a class="btn disabled">` resta focalizzabile (misurato: l'anello
+// compare anche su `.btn-cta.disabled`). Un asse variante avrebbe moltiplicato
+// Size × Type × State × Icon Position per dire una cosa sola.
+const focusRing = instance.getBoolean('Focus Ring')
+
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
 // false emette <button type="button">. Non e' un asse variante perche' non
 // cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
@@ -106,6 +126,6 @@ export default {
   id: 'button-default-on-light',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button' },
+    props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button', focus: focusRing },
   },
 }
