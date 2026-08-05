@@ -5332,3 +5332,100 @@ del bordo senza disegnarlo.
 > residuo dello stesso lavoro e sono invece una domanda di vocabolario. **La classe B di un
 > censimento non è «il resto»: è l'elenco delle cose per cui il sistema non ha ancora una
 > parola.**
+
+---
+
+## Settantottesimo atto (05/08, notte): la fedeltà decide i ghost, e il tier arriva a zero
+
+Direttiva applicata: **vince la fedeltà**. Su due dei quattro ghost residui questo ribalta la
+raccomandazione della diagnosi — che proponeva di *migrare* — perché migrare conserva un
+elemento che il kit non rende.
+
+### La tendina di suggerimenti: rimossa, non migrata
+
+`list/box-multi` modella una tendina di autocomplete sotto il campo di ricerca. Il contenitore
+(`.box-rack.box-cyan`) è produzione e reso fedelmente; **l'uso non esiste**: l'unico markup è
+un include la cui direttiva SSI è **malformata**
+(`< !-- #include … -- >`), e la prova è che la pagina renderizzata stampa la stringa
+**verbatim**. Per di più quel file è una demo GOV.UK, non design Poste.
+
+Tolte le **3 istanze** da `abstract/myposte-bacheca` (lg, md, sm), dopo aver verificato il
+perimetro: il `Search Container` che le ospita ha **due** figli, quindi non esiste solo per
+ospitarle. Riflusso misurato: i tre contenitori da **384 a 60**, cioè il solo campo di
+ricerca. La section `Abstract` è passata da 14 811 a **13 739** — e il cancello l'ha vista:
+margine inferiore **1152** prima della rifilatura.
+
+*(Nota trovata per strada: il set ha l'asse `option` con **un solo valore**, `close`. Un asse
+con un'opzione sola non è un asse — il valore `open` è morto con un ghost. Voce nuova.)*
+
+### I due atomi-icona: ricostruiti, perché sono dipendenze vive
+
+`.icon/link/document` e `.icon/link/arrow-forward` non erano materiale ritirato: sono
+**dipendenze vive** di famiglie vive, con ancora di produzione (`core.css:11103-11140` e
+`:10892/11005/12332`), e l'unico difetto era che i main non stavano su nessuna page.
+
+Ricostruiti su Containment come componenti di prima classe, **in auto-layout** (i ghost erano
+`layoutMode: NONE`), con una guardia che è la direttiva scritta in codice: *se il main
+dell'icona non è `remote`, rifiuta di scrivere*. L'icona resta un'**istanza di main remoto**
+della library esterna, con il colore come legame sul fill del `Vector` — la tecnica che il
+resto del file già usa.
+
+| ghost | istanze migrate | esito |
+|---|---:|---|
+| `.icon/link/document` | **6** dirette (le altre 7 erano il main che traspare) | delta 0, colore `#0047bb`, ghost a **0 istanze** |
+| `.icon/link/arrow-forward` | **10** override di scambio dentro `button/text/on-light` | delta 0, colore `#0047bb`, ghost a **0 istanze** |
+
+Cancello d'ordine su Containment dopo l'aggiunta: nove sezioni, margini `80/80/80/80`, zero
+sovrapposizioni, zero materiale sciolto.
+
+> **Perché due componenti e non una famiglia con un asse.** L'istinto — e la direttiva sugli
+> assi ortogonali — direbbe *un* atomo `.icon/link` con una property INSTANCE_SWAP per il
+> glifo. Non regge tecnicamente: il colore vive come **legame sul fill del `Vector`
+> dell'istanza corrente**, e uno swap del glifo porta un `Vector` nuovo, senza legame. La
+> property esiste ma romperebbe il colore a ogni uso. **Quando un asse costerebbe la
+> proprietà che l'asse deve preservare, l'asse è sbagliato** — ed è la ragione, non
+> l'abitudine, che va scritta nella descrizione.
+
+### Il bordo trasparente aveva un ruolo, e mancava solo il nome
+
+I 121 legami rimasti dall'atto 77 erano «classe B e C»: colori su `strokes` senza un semantico
+a cui puntare. Guardando **che cosa fanno** invece di che valore hanno, due dei tre gruppi
+hanno un ruolo evidente:
+
+- **`color/transparent/full/0` (103 legami)** è il bordo che `.btn-default` dichiara **per
+  riservare lo spazio senza disegnarlo**: a riposo `1px solid transparent`, in hover
+  `1px #0047BB` (`core.css:10220`). Senza, il bottone si sposterebbe di 1px entrando in hover.
+  Non è «nessun bordo», è **un bordo che non dipinge**, e merita un posto accanto a
+  `enabled`/`hover`/`pressed`. Creato `Semantic:color/interaction/default/border/transparent`.
+- **`color/blue/33` e `color/yellow/80` sul bollino utente (18)** non sono ruoli semantici ma
+  valori di **quel** componente: creati `Component:header/user/ring-color` (#0047BB, l'arco
+  0→270°) e `header/user/ring-track` (#DAC900, la traccia sulla navbar gialla), letterali come
+  gli altri colori di componente del file (`text-area/border-default`,
+  `square-control/border-default`).
+
+### E il conto finale
+
+| page | inizio | ora |
+|---|---:|---:|
+| Action | 50 | **0** |
+| Containment | 590 | **0** |
+| Section | 215 | **0** |
+| Navigation | 295 | **0** |
+| Feedback | 12 | **0** |
+| Data display · Input · Overlays | 0 | 0 |
+| Foundations | 49 | 49 *(campioni: **devono** legare la primitiva)* |
+| `.backup` | 4 | 4 *(page dichiarata inesistente)* |
+
+**Da 1 215 a 53, e tutti e 53 sono legittimi.** Il tier di mezzo, su questo file, adesso regge
+ovunque qualcuno lo guardi.
+
+Le ultime 13 scritture sono state di nuovo una cascata: ripuntare **10 nodi propri su Action**
+ha chiuso 69 letture su Containment e 23 su Section; i **4** superstiti erano override veri,
+annidati due livelli dentro `button-group/default`, e si sono chiusi uno per uno.
+
+> **Un gruppo «senza ruolo» va riletto guardando cosa fa l'elemento, non che valore ha.**
+> «Bianco con alfa 0 su uno stroke» non suggerisce nessun nome; «il bordo che tiene il posto
+> di quello che comparirà in hover» lo suggerisce da solo. La classe B di un censimento si
+> scioglie ponendo la domanda in termini di **comportamento**, e quasi sempre il nome che ne
+> esce esisteva già come concetto nel CSS — qui era letteralmente scritto,
+> `border: 1px solid transparent`.
