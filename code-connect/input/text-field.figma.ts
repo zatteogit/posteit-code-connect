@@ -68,6 +68,14 @@ if (hasPrefix && prefixAtom && prefixAtom.type === 'INSTANCE') {
 // dei dati extra (riga 194). L'icona stessa è un'istanza dello sprite, già
 // mappata: la risolvo e la avvolgo io nell'<a> e nell'addon, che appartengono al
 // campo e non all'icona. Vedi DIVERGENZE punto 3.
+// `Icon Type` è stata AGGIUNTA al componente il 05/08 e questa emissione è
+// tornata viva. Prima non esisteva: c'era il booleano `has-trailing-icon` che
+// accende l'icona ma non l'INSTANCE_SWAP che dice QUALE, quindi
+// `getInstanceSwap` restituiva `undefined`, `trailingIconCode` restava vuoto e
+// con esso l'INTERO `.input-group-addon` — accendere il booleano non emetteva
+// niente. Un parametro a metà che sembra funzionare, trovato dal controllo
+// `tools/check_template_props.mjs`. Il nodo `Icon` c'era già in tutte e 16 le
+// varianti, identico e non esposto: mancava solo la property.
 const trailingIcon = hasTrailingIcon ? instance.getInstanceSwap('Icon Type') : null
 let trailingIconCode
 if (trailingIcon && trailingIcon.type === 'INSTANCE') {

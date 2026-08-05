@@ -36,7 +36,7 @@ function child(id: string) {
   return ''
 }
 
-const header = child('header-pubblica')
+const header = child('header')
 const hero = child('hero-homepage')
 const heroControls = child('atoms-carousel-b')
 const services = child('carousel-servizi')
@@ -45,7 +45,7 @@ const footer = child('footer')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) VENTINOVE DIPENDENZE, LA MAGGIOR PARTE DA LIBRERIE ESTERNE. Di queste
-//    risolvo `header/pubblica`, `hero-homepage`, `carousel-servizi`,
+//    risolvo `header` (la famiglia unica, ex `header/pubblica`), `hero-homepage`, `carousel-servizi`,
 //    `banner-campagna`, `.atoms/carousel-b` e `Footer`. Tutte le altre —
 //    `pattern/hero/homepage`, `pattern/homepage/in-primo-piano/3-card`,
 //    `pattern/homepage/1-row-2-cards`, `pattern/homepage/notizie`,

@@ -33,11 +33,12 @@ const variant = instance.getEnum('variant', {
 // `.fedbar-object` resta viva: a modellarla è ora la famiglia `header`. Questo
 // template appartiene ai vecchi header, anch'essi ritirati, e rientra nella
 // passata di rename Code Connect ancora aperta (PIANO.md cap. 5).
-const action = null
-let actionCode
-if (action && action.type === 'INSTANCE') {
-  actionCode = action.executeTemplate().example
-}
+// L'array resta VUOTO PER COSTRUZIONE, quindi la funzione restituisce sempre
+// stringa vuota. Scritta cosi' e non come `never[]` + ramo `if`: indicizzare
+// un `never[]` da' `never`, e leggerne `.type` faceva fallire `tsc --noEmit`
+// con 10 errori su 4 template (rilevato il 05/08 — il gate diceva "nessun
+// errore" e non lo era piu').
+const actionCode = ''
 
 const POSTEID_LOGO = '/assets-da/app/login/img/posteID'
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
@@ -53,7 +54,7 @@ const userLink =
 // 1) NON C'È UN HEADER POSTEID NEL KIT. Quello che esiste è una navbar generica
 //    con i lati svuotati, scritta a mano dentro la pagina invece che come
 //    include: non è un componente riusabile. O si crea l'include nel DLS, o in
-//    Figma questo componente va ricondotto a una VARIANTE di `header/pubblica`
+//    Figma questo componente va ricondotto a una VARIANTE di `header` (ex `header/pubblica`)
 //    ("solo logo"), che è tutto ciò che il markup fa davvero.
 // 2) LA BARRA POSTEID NON È PARTE DELL'HEADER. Nel kit sta DENTRO il `<main>`,
 //    dopo `</header>`: è una barra di contesto di prodotto, non

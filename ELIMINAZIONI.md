@@ -3121,3 +3121,1571 @@ datalist).
 
 > Il numero «24 famiglie solo-demo» era la misura di ciò che il censimento **sapeva**, non di
 > ciò che il kit **rende**. Ogni lotto che l'ha toccato l'ha corretto.
+
+---
+
+## Quarantaduesimo atto (05/08): la metà mancante del Parcheggio 10, e un elenco di lavori già fatti
+
+La ripresa parte dalla lista d'ordine di `HANDOFF.md`: «restano il consolidamento dei bottoni
+(Parcheggio 10, **approvato e mai eseguito, 597 istanze href**), i bottoni `on-*`, il rename
+Code Connect…». La prima voce era **già eseguita da quattro giorni**, e sta scritta nell'atto 4
+di questo stesso file: `button/href` sciolto il 31/07, 124 varianti eliminate, ~86 istanze vive
+ripuntate. Verificato prima di approfittarne — censimento delle istanze per pagina su Section,
+Containment, Feedback, Input, Navigation, Overlays, Data display: **zero residui `href`** su
+tutte.
+
+> **Un documento di consegne invecchia più in fretta del file che descrive.** Le 597 istanze
+> erano vere il 30/07 e comprendevano 550 su «Pagine», una page poi svuotata: il numero su cui
+> la voce era stata dimensionata era **già sbagliato quando è stato scritto in cima alla
+> lista**. È la lezione delle «191 istanze» dell'atto 24, applicata questa volta non a un
+> componente ma a un piano di lavoro.
+
+### Quel che davvero mancava: il tag
+
+Del Parcheggio 10 era stata eseguita la parte distruttiva (sciogliere la famiglia doppia) e
+**non** quella costruttiva: «la distinzione `<button>`/`<a>` portata da una **property non
+visiva** letta dal template Code Connect». Gli otto template emettevano `<a href="#">` e basta,
+mentre il kit scrive **199 `<a>` e 73 `<button>`** con la stessa classe `.btn` nel markup di
+produzione — cioè un quarto delle occorrenze non era esprimibile.
+
+Misure complete in `scratchpad/kit-misure-tag-a-button.md`. In breve: **22 combinazioni di
+classe su 23 sono identiche** fra i due tag, a 375 · 768 · 992 · 1200, su 49 proprietà
+calcolate, con ogni elemento misurato **da solo** nel contenitore. L'unica differenza vera è
+`.btn-overlay`, che su `<button>` lascia passare il `buttonface` dell'user agent perché la
+classe non dichiara `background` — e nel kit quella classe sta solo su `<a>`.
+
+Quindi il meccanismo giusto è quello approvato: **property BOOLEAN non visiva**, non un asse
+variante. Aggiunta `Is Link` (default `true`, così l'emissione esistente non cambia) agli **8
+set** che emettono `.btn` — `button/default/on-{light,dark}`, `button/text/on-{white,light,dark}`,
+`button/icon/on-{light,dark}`, `link/default` — e letta dagli 8 template, che ora emettono
+`<a href>` oppure `<button type="button">`. Conteggi di produzione per famiglia scritti nel
+template e nella descrizione: default 88/22, text 50/15, icon 10/**14** (qui il `<button>` è la
+maggioranza), link 50/22. Varianti invariate (16·16·16·16·16·24·24·2), verifica in call
+separata, cancello della tavola su Action ripassato: origine (0,0), tre sezioni a `y=0`,
+gutter 200, margini 80/80/80/80, zero sovrapposizioni.
+
+> **La trappola era nell'esperimento, non nel kit — e cadeva esattamente dove contava.**
+> Confrontando `<a>` e `<button>` **affiancati**, due combinazioni su ventuno davano 8px di
+> padding in più al secondo. Sembrava la prova che il tag conta; era
+> `.btn + .btn-xs.btn-default:not(.btn-cta) { padding: 2px 4px }` (`core.css:9974`), che
+> colpisce il **fratello adiacente**. Il controllo che lo scopre costa una riga: invertire
+> l'ordine dei due elementi. La differenza segue la **posizione**, e in Figma è già modellata
+> dall'asse `Margin`. **Un confronto a due fratelli non isola nessuna variabile in un kit che
+> ha regole sui fratelli** — e la regola stava proprio sulla combinazione su cui l'esperimento
+> sbagliava, il che è il modo in cui questi errori sopravvivono.
+
+### Il gate diceva «nessun errore» e non lo era più
+
+`HANDOFF.md` §8 prescrive `npx tsc --noEmit` + `npx figma connect parse` con «nessun errore».
+`parse` era pulito; **`tsc` dava 10 errori**, tutti della stessa forma, su 4 template di
+testata. La causa: dopo il ritiro degli atomi `.atom/top-menu-action` e `.atom/main-menu-item`
+(atto 26) qualcuno aveva lasciato i segnaposto `const actions: never[] = []` e `const action =
+null`, e leggere `.type` da un `never` non compila. Riscritti come funzioni che restituiscono
+sempre stringa vuota, con la ragione accanto: **0 errori**, 261 template, zero `node-id`
+duplicati.
+
+Di passaggio, un difetto di emissione: in `header-pubblica` la variabile `mainMenuCode` non
+veniva **mai assegnata** e finiva interpolata nel markup come `undefined`. Ora è `''`.
+
+### E un censimento che non era mai stato fatto: i template puntano ancora a qualcosa?
+
+Risolti tutti i `node-id` dei 261 template. **149 dei 168 di questo file sono sani; 19 puntano
+a component set fantasma** (`parent: null`): le 4 testate vecchie (`header/privata`,
+`header/VOL-dispositive-preventivi`, `header/PosteID`, `nav-posteID`), le **9 pagine-template**
+(`Homepage`, `Login Template`, `template-myposte*`, `template-form*`, `template-cerca*`),
+più `card/codice-sicurezza`, `abstract/profilo-PosteId`, `abstract/logo-PosteID-Prelogin`,
+`.atom/carousel-scroll` e `link/icon`. Non sono stati toccati: alcuni chiedono una decisione di
+modellazione (il kit rende ancora una testata PosteID? allora manca la famiglia, non il
+template), e la voce «rename Code Connect» del piano ora ha una **lista misurata** invece di
+un'intenzione.
+
+> **Un id che non risolve può essere l'id di un altro file.** I 93 template delle icone sono
+> tornati tutti «NON RISOLVE», e la lettura ovvia era «93 template morti». Puntano al file
+> `wh4cIS4loTocyflgpCl1ce` (la libreria icone), non a questo: un censimento sui `node-id` deve
+> chiavare per **fileKey**, o inventa una catastrofe. E nella stessa passata l'errore gemello:
+> la prima esecuzione ha coperto **168 id su 261** perché l'elenco era stato troncato
+> copiandolo, e ha riportato un totale plausibile senza dire che mancava un terzo.
+
+---
+
+## Quarantatreesimo atto (05/08): le tre aperture piccole, e due difetti trovati misurandole
+
+Direttiva: «sistema tutto quello che c'è da sistemare, per ora non pubblichiamo». Le tre voci
+erano dichiarate dall'atto 31 e ferme da allora. Nessuna delle tre era come la descriveva la
+sua riga, e due hanno prodotto un difetto nuovo.
+
+### 1. Il bordo alto della caption: la regola c'è, ma vale per un solo `placement`
+
+`@media (max-width:767) { .table-bordered caption { border:none; border-top:1px solid #c6c6c9 } }`
+(`core.css:13562`). La regola è scritta per **ogni** caption, ma sulle `-bottom` perde per
+specificità contro `.table-bordered caption.caption-bottom { border-top: 0 }` (`:11854`, 0,2,1
+contro 0,1,1). Misurato dal DOM: `1px` a 375·414·600·767, **0** a 768·992·1200, e `0` su tutte
+le `-bottom` a ogni larghezza. Controllo positivo: una `<caption>` in tabella **non** bordata
+(`cerca-risultati-luoghi.shtml`) non ha la riga a nessuna larghezza.
+
+Sono **due condizioni in AND** e una sola `visible` non può portarle entrambe: property BOOLEAN
+`In bordered table` (default false) sul nodo `border-top`, e dentro di esso la riga con
+`visible` legata al per-modo `component/table/caption/show-top-border` (true solo a xs). La riga
+è `layoutPositioning: ABSOLUTE` col vincolo `STRETCH`, così sta sul bordo **fuori** dal padding
+come il border-box del CSS, e non sposta nulla: altezze 64/64/81/81 prima e dopo.
+
+Provato con sonda a modo esplicito, in call separata, coi tre casi: **xs + property accesa** →
+riga 800×1 `#C6C6C9`; **sm + property accesa** → `visible: false`, nessun render; **xs +
+property spenta** → gate invisibile. Sonde smontate.
+
+Trovato di passaggio: le due varianti `bottom` portavano lo stroke `#C6C6C9` **letterale**.
+Legate a `color/neutral/80`.
+
+### 2. `.switch-round`: un asse variante, e il clone che perde i riferimenti
+
+`core.css:5871-5875` — stessa pastiglia con `padding: .125rem` sui quattro lati invece di
+`.125rem 1.25rem`, `min-width: 2.19rem` (35.04), testo centrato. **Non è un modo**: misurata a
+375·414·600·767·768·992·1200 rende **35.03 × 35.02** identica, e nessuna `@media` la tocca. Nel
+kit la usa il selettore «quanti risultati» di `bpol/carte.shtml` e `bpol/conti.shtml` — 6
+occorrenze, **tutte `type="radio"`**, quindi la famiglia è `chip/single` e non `multiple`.
+
+Costruito l'asse `shape = default | round`: 4 → 8 varianti, padding-x ripuntato su
+`spacing/padding/xxs` (2, lo stesso token del padding verticale — nessun letterale), `minWidth`
+sul nuovo `Component:chip/round/min-width` = 35.04. Le 4 varianti round **non hanno il nodo
+icona**: nel kit quel contenuto è sempre un numero.
+
+Riconfermata la trappola: **`clone()` perde i `componentPropertyReferences`**. I quattro cloni
+avevano perso sia `Label` sia `Has icon`; l'etichetta è stata riagganciata a mano, l'icona è
+stata invece rimossa perché il kit non la rende in questa forma.
+
+E la conferma del passo 4 del ciclo: il set è cresciuto da 244 a 468 e la sezione
+`Button groups` è andata a margine inferiore **−144**. Normalizzate le tre sezioni e rifilata la
+fila (gutter 200, ordine alfabetico); riletto in call separata: origine (0,0), `y=0`, margini
+80/80/80/80, zero sovrapposizioni, zero materiale sciolto.
+
+> **Un difetto di famiglia trovato mentre se ne misurava una variante.** La pastiglia rende
+> **36** dove il kit dà **35.008** (= 1 + 2 + 29.008 + 2 + 1): il `lineHeight` dell'etichetta è
+> legato a `typography/heading/line-height/small` (30) contro il `line-height: 1.813rem` del
+> kit (`core.css:5850`). Non l'ho corretto, e la ragione è la regola del portatore: quella
+> etichetta è una delle «17 Label che legano la tipografia **per nodo** invece di indossare un
+> text style» già in backlog. Ritoccare il numero sposterebbe il difetto di un tier, non lo
+> toglierebbe. Registrato nella descrizione del set e nel template.
+
+### 3. Il token del disabled: non era sbagliato, ne mancava uno
+
+La voce diceva «o il token di ruolo è sbagliato per questa famiglia, o ne manca uno».
+**Ne mancava uno**, e la prova è una misura sul *bottone*: `.btn.btn-primary.disabled` e
+`.btn.btn-secondary.disabled` rendono `border-color` **#E2E2E6**, cioè esattamente il valore di
+`color/interaction/default/border/disabled`. Quel token è giusto dov'è. Il controllo invece
+rende **bordo e segno #C6C6C9 su fondo #E2E2E6**, e i toggle legavano `color/neutral/80`, che è
+un nome di **scala**, non di ruolo: stesso valore, nessuna intenzione registrata.
+
+Creati `color/interaction/control/{border,icon}/disabled` (alias di `color/neutral/80`, con la
+misura nella descrizione) e ripuntati i **6 legami sorgente** della famiglia toggle, con guardia
+che rifiuta di scrivere se il colore risolto non è `#C6C6C9`. Riletto in call separata: token di
+ruolo su tutti e sei, colore risolto **invariato** — cambio a render zero.
+
+> **E la stessa misura ha trovato un difetto di colore vero, in un'altra famiglia.** Restano 8
+> legami di `neutral/80` su Input (2 `select`, 6 `text-input`), e lì il kit **non** dà `#C6C6C9`:
+> il campo disabilitato ha `border-bottom: 2px #909194`. Non l'ho corretto perché la prima
+> lettura era falsa in modo istruttivo — `borderTopColor` diceva `#909194` con
+> `borderTopWidth: 0`, cioè un colore che non disegna niente; il bordo del campo è **solo in
+> basso**, e va deciso col ciclo Input se il modello Figma (stroke sull'intero box) sia la forma
+> giusta. Nuova voce di backlog, misurata.
+
+---
+
+## Quarantaquattresimo atto (05/08): i 19 template fantasma, e quello che non era fantasma era peggio
+
+Il censimento dell'atto 42 diceva «19 template su 168 puntano a set fantasma». Preso uno per
+uno, con la domanda giusta — **il kit rende ancora questa cosa?** — il gruppo si è diviso in
+quattro, e nessuna delle quattro parti era «cancellare il template».
+
+### `link/icon`: un componente vivo che nessuna page ospitava
+
+Unico dei 19 con **istanze vive: 3**, tutte dentro `.pattern/card/appointment/office` su
+Containment. E l'ancora è esatta: `cards-default-appuntamento-up.html:29,37,45` ha **tre**
+`<a href title><span class="icon icon-black"><svg>…</svg></span></a>`, anchor nudi senza
+nessuna classe `.btn`. Tre nel kit, tre in Figma.
+
+Non ha equivalente vivo — `button/icon` emette `.btn.btn-cta`, con padding, fondo e stati da
+bottone, e la descrizione stessa del componente diceva «non usare Button/Icon». Quindi
+**ri-ancorato** nella sezione Links di Action, con l'ancora scritta nella descrizione. Verificato
+in call separata: `parent` non è più `null`, 3 istanze, 3 vive. Sezioni normalizzate e fila
+rifilata dopo l'aggiunta.
+
+> Un ghost con istanze vive è il caso peggiore del catalogo: **invisibile a ogni censimento per
+> page** (`findAllWithCriteria` non vede `parent: null`) e però consumato da materiale vivo, che
+> quindi non si può correggere. Il conteggio `ComponentNode.instances` è l'unico strumento che
+> lo trova.
+
+### Due header superati: eliminati davvero
+
+`header/privata` e `header/VOL-dispositive-preventivi` avevano **0 istanze** e sono coperti
+dalla famiglia viva, che ha `area = public · my · vol` — la guardia dello script lo verifica
+prima di cancellare, leggendo `variantOptions`. Eliminati i due set e rimossi i due template.
+
+### E il template che non era fantasma era messo peggio di quelli che lo erano
+
+`section/header-pubblica.figma.ts` puntava a un nodo **vivo** (2889:15493) e per questo non era
+nella lista dei 19. Aperto: leggeva `getEnum('state', {…})` con i valori `not-logged-in |
+logged-in | scrolled`, cioè una property che sul componente **non esiste più** da quando la
+famiglia è stata rifatta con assi ortogonali (31/07). `getEnum` restituiva `undefined` per ogni
+variante, quindi l'oggetto profilo non veniva **mai** emesso e i tre ambiti non erano
+esprimibili. Il file dichiarava anche `component=header/pubblica`, nome di un set che non
+esiste.
+
+Riscritto contro gli assi veri — `area` (che decide `nav-def-pi` / `nav-def-logged` /
+`nav-def-flux`, e la classe `.navbar-flow`), `logged-user`, `sticky-cta` (che emette il blocco
+`#content-header-extra`) e il booleano `show-top-bar` (che toglie la fedbar: è l'ambito
+landing) — e rinominato in `header.figma.ts`, con i riferimenti aggiornati in
+`homepage.figma.ts`, `atom-top-menu-item`, `header-posteid`, `pagine/README.md` e
+`page-shell.html`.
+
+> **Un template può puntare al nodo giusto e leggere property che non esistono.** `parse` non lo
+> vede — controlla la forma del file, non l'accordo col componente. `tsc` nemmeno: i nomi di
+> property sono stringhe. Il censimento dei node-id, che cercava tutt'altro, ha reso visibile il
+> difetto solo perché mi ha portato ad aprire il file. **Serve un controllo che confronti le
+> property lette dai template con quelle dichiarate dai componenti**: è la prima voce di lavoro
+> uscita da questo atto, ed è automatizzabile.
+
+### I 16 che restano non sono una lista di cancellazioni
+
+`header/PosteID`, `nav-posteID`, `abstract/profilo-PosteId`, `abstract/logo-PosteID-Prelogin`,
+`card/codice-sicurezza`, `.atom/carousel-scroll` e le **10 pagine-template**. Tutti con **zero
+istanze vive**, e per questo sembravano cancellabili. Ma l'ancora, verificata una per una,
+**è viva nel kit**: `right-side-offcanvas-profilo.html` è incluso da **14** pagine di
+produzione, `navbar-content-default-logged.html` da 6, `navbar-content-app-flusso.html` da 2,
+`pills-light-posteid.html` e `posteid.shtml` da 1.
+
+Quindi la domanda non è «si cancella?» ma «chi lo modella adesso?», e per alcuni la risposta
+richiede una misura che non ho fatto. Un dato l'ho preso, ed è istruttivo: **`posteid.shtml` non
+include nessun header** — né `navbar-content-*` né la fedbar. Il componente `header/PosteID`
+modella quindi qualcosa che sta scritto inline in quella pagina, o che non c'è: prima di
+ricostruirlo o di cancellarlo va guardato cosa disegna.
+
+Le 10 pagine-template sono un caso a parte e già deciso altrove: `PIANO.md` cap. 5 stabilisce di
+convertire le Pagine in **frame**, e un frame non può portare una mappatura Code Connect. Si
+chiudono con quella conversione, non prima.
+
+---
+
+## Quarantacinquesimo atto (05/08): il controllo che mancava, e i due difetti che aveva lui
+
+L'atto 44 ha prodotto una voce di backlog «alta»: *nessuno strumento confronta le property
+**lette** dai template Code Connect con quelle **dichiarate** dai componenti*. È meccanica,
+quindi invece di lasciarla in lista è stata scritta: `tools/check_template_props.mjs` (lato
+repo) più `tools/dump_component_props.js` (lato Figma, perché il secondo termine del confronto
+sta là).
+
+### Prima esecuzione: 8 segnalazioni, 3 vere
+
+| passata | segnalazioni | cosa è cambiato |
+|---|---|---|
+| 1ª | **8** | l'estrattore leggeva anche i **commenti** |
+| 2ª | **7** | non distingueva il **ricevente** della chiamata |
+| 3ª | **3** | difetti veri |
+
+**Il primo falso positivo era `header.figma.ts`**, cioè il file appena riscritto: la sua nota
+racconta il difetto *citandolo* — «leggeva `getEnum('state', …)`» — e lo strumento leggeva la
+prosa come codice. **Il secondo è più insidioso**: `card-simple-icon` legge
+`link.getString('Label Text')` su un'**istanza figlia** risolta con `findConnectedInstance`, e
+quella property `link/default` ce l'ha eccome. Confrontare ogni lettura con le property del
+componente esterno inventa difetti su righe che, fuori contesto, sembrano sbagliate.
+
+> **Un controllo va provato su un caso che DEVE risultare pulito, non solo su uno che deve
+> fallire.** Entrambi i falsi positivi sono usciti mutando l'ingresso, non leggendo il codice
+> della guardia — e il primo l'ha prodotto proprio il file che l'aveva ispirata.
+
+### I tre difetti veri, tutti della stessa forma
+
+- **`.building-blocks/list/item` legge `icon`, che non esiste.** L'emissione finiva con
+  `background-image: url(…/undefined.svg)`: markup **rotto**, non incompleto. Il commento del
+  template spiegava perché la property dovesse esistere «su tutte le varianti» — descriveva
+  un'intenzione, non il componente.
+- **`text-field` legge `Icon Type`, che non esiste**, mentre `has-trailing-icon` esiste. Senza
+  icona risolta cadeva l'**intero** `.input-group-addon`: accendere il booleano non emetteva
+  niente. Un parametro a metà che sembra funzionare.
+- **`.atom/user` legge `state`, che non esiste.** Qui l'effetto era nullo — entrambi i valori
+  mappavano a stringa vuota — ma la lettura descriveva un componente immaginario.
+
+Lato codice tutti e tre non mentono più; le due lacune di **disegno** (il glifo della list-item,
+lo swap dell'icona in coda del campo) sono voci nuove di `PIANO.md`, da chiudere coi rispettivi
+cicli. Correggendo il primo ho reintrodotto per un momento il `never` dei segnaposto degli
+header, ed è la conferma che quella forma è una trappola ricorrente e non un caso isolato: un
+ramo `if` su una costante `null` non compila.
+
+### Cancello
+
+`tsc --noEmit` **0 errori**; `figma connect parse` exit 0, **259** template, zero `node-id`
+duplicati; `check_template_props` **nessuna property letta e non dichiarata** su 166 template
+confrontati, 5 letture su istanze figlie contate a parte e 93 template saltati perché di un
+altro fileKey — dichiarato nell'output, non nascosto.
+
+---
+
+## Quarantaseiesimo atto (05/08): il Parcheggio ri-censito, e una scheda che diceva l'opposto
+
+Direttiva: chiudere le voci del Parcheggio. Ri-censite prima di eseguirle — e tre su cinque
+erano decadute, una era **già chiusa da sé**, e quella che restava aveva la diagnosi rovesciata.
+
+### Tre voci decadute e una chiusa
+
+- **Voce 1** (`.atom/list/item-container`, «main orfano pubblicato») e **voce 6** (`CTA`,
+  `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`): **nessuno dei sei risiede
+  su una page viva**, cercati per nome su tutte e dieci le page non vuote. `CTA` in particolare
+  era stato migrato il 01/08 (atto 16). Limite dichiarato: `findAllWithCriteria` non vede i
+  ghost, quindi è un «non risiede», non un «non esiste» — ma in nessuno dei due casi resta
+  qualcosa da instradare a mano.
+- **Voce 2** (`single-button/on-light`, «81 istanze da instradare»): chiusa dall'atto 38, che
+  ha migrato le 57 istanze vive. Ri-misurato: **536 istanze, zero vive**. Il numero 81 non è
+  mai stato aggiornato dal giorno in cui è stato scritto.
+
+### La voce 3 diceva l'opposto di quel che si misura
+
+«Ritiro dei sette set `on-dark`, distruttivo, dopo migrazione dei consumatori»: sembrava una
+semplificazione da eseguire. Il test che la decide è uno solo — **risolvere `on-light` al modo
+`Theme=dark` e confrontarlo con `on-dark`, variante per variante**.
+
+**12 su 16 identiche. 4 diverse, tutte `secondary`, e su quelle aveva ragione `on-dark`.**
+
+`on-light` lega il fondo del secondary a `Theme:surface`, che a dark vale **#000000**. Misurato
+dal DOM sulla vetrina scura (`pills-dark-genericform-btn.html` dentro `.mode-dark`): il kit
+rende **trasparente** da enabled e **#FFFFFF** da disabled. Il nero non compare da nessuna
+parte.
+
+> **Ritirare la famiglia «ridondante» avrebbe sostituito una resa giusta con una sbagliata su 4
+> varianti.** La scheda parlava di migrare consumatori; il lavoro vero era una correzione a
+> monte, e finché non era fatta il ritiro non era una semplificazione ma una perdita. *Prima di
+> eliminare un duplicato, chiedi quale dei due è giusto* — la domanda non è «sono uguali?» ma
+> «dove differiscono, chi ha ragione?».
+
+Creati `Theme:interaction/background-secondary` (#FFFFFF light / trasparente dark) e
+`Semantic:color/interaction/default/background/secondary-disabled` (#FFFFFF **costante**, per
+questo non sta in `Theme`), e ripuntati i 4 nodi. **A light la resa non cambia di un pixel** —
+i due token coincidevano lì — e a dark `on-light` ora coincide con `on-dark` su tutte e 16 le
+varianti. Le 2 differenze residue del confronto sono «bianco alpha 0» contro «nessun fill»:
+rendono entrambe niente, ed è il comparatore a distinguerle, non Figma.
+
+> E un fatto utile per lo swap che verrà: il pin `Theme=dark` sta **sull'istanza**, non su un
+> antenato. Dopo `swapComponent` va ri-applicato lì, non sul contenitore.
+
+---
+
+## Quarantasettesimo atto (05/08): i due parametri a metà
+
+Le due lacune che il controllo dell'atto 45 aveva scoperto **lato codice** erano lacune di
+**disegno**: in entrambi i casi il nodo dell'icona c'era, e non era esposto.
+
+- **`text-field`**: `has-trailing-icon` accendeva un'icona che nessuna property poteva
+  scegliere. Aggiunta `Icon Type` (INSTANCE_SWAP) e agganciata a **tutte e 16** le varianti —
+  il nodo `Icon` era già presente in ognuna, identico. Ripristinata l'emissione dell'addon, che
+  senza icona risolta cadeva per intero.
+- **`.building-blocks/list/item`**: aggiunta `Icon Type` e agganciata alla **sola** variante
+  `family=icon`. Nelle altre il glifo non è contenuto ma **semantica della famiglia** — `check`
+  porta la spunta, `arrow` la freccia, `file` il documento — e renderlo scambiabile sarebbe
+  stato un parametro che invita a sbagliare. Figma non ha property condizionali: la property
+  compare su tutte le varianti e governa solo dove il disegno la usa, ed è la forma onesta.
+
+> **I valori del vecchio enum erano giusti; mancava solo la property.** Il template elencava
+> `sim`, `card`, `shipping` e il kit, misurato, usa esattamente `064a-sim-card-m`,
+> `066a-credit-card-m`, `070a-local-shipping-2-m` — quattro occorrenze ciascuno, in
+> `right-side-offcanvas-profilo.html` e nelle pagine `form-generic`. Chi aveva scritto quel
+> blocco aveva guardato il kit e non Figma.
+
+Due dettagli che valgono per la prossima volta:
+
+- **il default di un `INSTANCE_SWAP` è un `node id`, non una `key`.** Passando `main.key` l'API
+  risponde `Property value is incompatible with component property type`, che non lo dice. La
+  risposta stava in casa: leggere la stessa property su un componente già fatto bene
+  (`button/default/on-light` dichiara `defaultValue: "10528:15802"`) l'ha risolta in una lettura.
+- **il nome del file dell'icona si deriva dal legame.** Qui il kit non usa lo sprite ma un file
+  separato (`background-image: url(…/<nome>.svg)`), e il template ricava `<nome>` dal
+  `codeConnectId()` dell'istanza scambiata (`icon-<id>`) invece di riscriverlo: una rinomina
+  dell'icona non lascia dietro una stringa morta. È la regola delle etichette dei campioni,
+  applicata a un URL.
+
+---
+
+## Quarantottesimo atto (05/08): il ritiro eseguito a metà, e la metà mancante è la più istruttiva
+
+L'atto 46 aveva sbloccato il ritiro degli `on-dark` correggendo il fondo del secondary. Qui si
+esegue — e la parte che **non** si esegue vale più di quella che si esegue.
+
+### Prima, un controllo su me stesso
+
+L'atto 46 concludeva «le due famiglie ora coincidono a dark». Ma **coincidere fra loro non è
+coincidere col kit**: il criterio è il kit, e due modelli possono sbagliare insieme. Misurato
+dal DOM dentro `.mode-dark`, **col mouse vero**:
+
+| | enabled | hover |
+|---|---|---|
+| `.btn-primary` | #FFFFFF / #FFFFFF / testo #0047BB | #4270E4 / #4270E4 / #FFFFFF |
+| `.btn-secondary` | trasparente / #FFFFFF / #FFFFFF | #4270E4 / #4270E4 / #FFFFFF |
+| `.btn-default` | trasparente / trasparente / #FFFFFF | trasparente / **#FFFFFF** / **#FFFFFF** |
+
+Per primary e secondary l'hover a dark è lo stesso di light (#4270E4): la conclusione dell'atto
+46 **regge**. Per il text button no.
+
+### Eseguito: `button/default/on-dark` ritirato
+
+Le **5 istanze** migrate su `on-light` con `swapComponent`, ri-applicando il pin `Theme=dark`
+**sull'istanza** — è lì che stava, non su un antenato. Verificate in call separata: geometria
+identica (116×36), etichetta e icona intatte, e la resa **#FFFFFF / #FFFFFF / etichetta
+#0047BB**, cioè esattamente la misura del kit. Zero residui. Set eliminato (16 varianti) con
+guardia sulle istanze, template rimosso, e la nota sul contesto `.mode-dark` confluita nel
+template chiaro — che ora copre entrambi i temi. Sezioni normalizzate e fila rifilata.
+
+### Non eseguito, e la ragione è misurata
+
+`button/text/on-dark` **resta**. Il gemello chiaro non è quello che sembra: è
+`button/text/**on-white**`, perché lega lo **stesso token** dell'etichetta
+(`interaction/label`), mentre `on-light` usa `text`, che è la famiglia a etichetta neutra. Ma
+`on-white` risolto a dark coincide con `on-dark` solo su **10 varianti su 16**: sulle sei di
+hover e pressed dà `#4270E4` dove il kit dà **bianco**. Ritirarlo ora rifarebbe l'errore che
+l'atto 46 aveva appena evitato.
+
+> **Il conteggio complessivo era un'esca.** `on-light` coincideva con `on-dark` su 14 varianti
+> su 16 e `on-white` solo su 10: a contare le righe, il gemello sembrava `on-light`. Ma la
+> variante **in uso** coincide in entrambi, e a light le due divergono per **enfasi** — blu
+> contro neutro — che è esattamente la distinzione che i due nomi portano. La domanda giusta
+> non era «quale somiglia di più» ma «quale lega lo stesso ruolo».
+
+### E il difetto che ne esce, più grosso del ritiro
+
+Misurando l'hover **col mouse vero e con un controllo positivo** — la sottolineatura che il kit
+aggiunge, senza la quale un «non cambia» non prova niente — viene fuori che **il kit non cambia
+il colore in hover** né sul text button né sul link:
+
+- `.btn-default:hover` → resta #0047BB a light, **bianco** a dark, e aggiunge la sottolineatura;
+- `.btn.btn-link:hover` → resta **#0047BB**, non il `#4270E4` che il CSS dichiara alla riga
+  10332. Qualcosa lo sovrascrive, e la descrizione del componente in Figma asserisce il valore
+  del **CSS**, non quello reso.
+
+In Figma entrambe le famiglie legano `label/hover` = #4270E4: **hover inventato, in tutti e due
+i temi**. Nuova voce **alta** in `PIANO.md`, ed è il vero prerequisito del ritiro rimasto.
+
+> Il primo giro di questa misura, senza controllo positivo, aveva prodotto un «l'hover non
+> esiste» che sarebbe stato falso per metà: su un elemento l'hover non si era proprio attivato.
+> **Una prova negativa senza un caso positivo nella stessa passata non è una prova** — ed è la
+> terza volta che questa regola cambia una conclusione.
+
+---
+
+## Quarantanovesimo atto (05/08): l'hover inventato, il colore che non esiste, e il ritiro che arriva ultimo
+
+Il ritiro degli `on-dark` è finito, ma nessuno dei passi che l'hanno permesso era una
+migrazione: erano tre **difetti di valore** in fila, ognuno trovato mentre si verificava il
+precedente.
+
+### 1. L'hover, e un'incoerenza dentro la stessa famiglia
+
+Misurato col mouse vero e con **controllo positivo** (la sottolineatura che il kit aggiunge:
+senza quella, un «non cambia» non prova che l'hover si sia attivato), il kit **non cambia il
+colore in hover**: `.btn-default` resta #0047BB a light e **bianco** a dark; `.btn.btn-link`
+resta **#0047BB** — non il `#4270E4` che il CSS dichiara alla riga 10332. Qualcosa lo
+sovrascrive, e la descrizione del componente in Figma asseriva il valore del **CSS**, non
+quello reso.
+
+Ma la lettura variante per variante ha ristretto il difetto: `on-light` e `on-dark` legavano
+**già** il token giusto, e `on-white` lo legava su due varianti su quattro. Non era una
+famiglia sbagliata: era **un'incoerenza fra fratelli**, che si vede senza bisogno di alcun
+riferimento esterno. Ripuntate le tre letture sbagliate.
+
+### 2. Il colore che nel kit non esiste
+
+Verificando il `pressed` è saltato fuori il difetto più grosso della giornata. I tre token
+`interaction/default/{background,border,label}/pressed` aliasavano `color/blue/25` = **#03338F**
+— e quel valore compare **zero volte** in tutti i css e scss del kit. **#00297A** invece
+compare 5 volte in `core.css`, è dichiarato in `dls/_variables.scss`, ed è esattamente il colore
+degli `:active` di primary, secondary e default (`core.css:10210-10236`).
+
+> **L'errore non era nella primitiva ma nella scelta del gradino**: `color/blue/20` esisteva già
+> col valore giusto. Ripuntare i tre alias ha spostato **29 nodi in 4 famiglie**, e la guardia
+> ha asseritо *entrambi* i valori — quello che si lascia e quello su cui si va — prima di
+> scrivere.
+
+E la firma che l'ha trovato è quella già scritta nella skill: **un numero che il kit non rende
+mai è una prova più forte di uno che rende.**
+
+### 3. Il pressed del text button cambia col tema
+
+Ultimo residuo: a light il text button premuto è #00297A, a dark è **bianco**
+(`core.css:10268-10275`). Un token costante non può dirlo: creati
+`Theme:interaction/{label,border}-pressed` (#00297A / bianco) e ripuntate le 5 letture — due
+delle quali legavano perfino `label/hover` **su una variante pressed**, cioè lo stato sbagliato
+oltre al valore.
+
+### Il ritiro, finalmente
+
+`button/text/on-dark` ritirato (16 varianti), 5 istanze migrate su **`on-white`** — il gemello
+che lega lo stesso token dell'etichetta — col pin `Theme=dark` ri-applicato sull'istanza e
+verificato: etichetta **bianca**, geometria 84×36 invariata, zero residui. Con
+`button/default/on-dark` dell'atto 48 fanno **due set e 32 varianti** in meno, e i template
+corrispondenti rimossi.
+
+Resta `button/icon/on-dark`: zero istanze, ma **la ridondanza non è misurata** — e dopo tre
+sorprese di fila non la do per scontata.
+
+### Cancello
+
+`tsc` 0 errori; `parse` exit 0, **257** template, zero duplicati; `check_template_props` pulito;
+tavola Action riletta in call separata dopo ogni eliminazione.
+
+---
+
+## Cinquantesimo atto (05/08): i cinque modificatori, e due che non erano della famiglia
+
+Misurati tutti e cinque in isolamento (tabella in `scratchpad/kit-misure-tag-a-button.md`), e la
+misura ha smontato il lotto: non sono cinque cose dello stesso tipo.
+
+### Due sono relazioni col contenitore — e diventano property non visive
+
+`btn-ellipsis` (`max-width:100%` + troncamento) e `btn-xs-expand` (`width:100%` sotto 768) non
+descrivono il bottone: descrivono **quanto spazio prende nel contenitore**. In un contenitore da
+200px il bottone col testo lungo passa da **325,75** a **200**; `btn-xs-expand` vale 200 a 375 e
+86,42 a 1200.
+
+In Figma non si possono dire come varianti — **la sizing mode non si lega a un modo**, quindi
+«FILL solo sotto 768» non è esprimibile — e come varianti sarebbero comunque una promessa falsa,
+perché il pieno dipende dal contenitore. Aggiunte quindi a `button/default/on-light` come
+**property BOOLEAN non visive**, `Full Width At Xs` e `Truncate Label`, lette dal template: il
+comportamento lo dichiara chi compone (istanza a FILL), la property emette la classe. È la
+stessa forma di `Is Link`, e la ragione è la stessa — **una property che serve al codice non
+deve inventare un disegno.**
+
+### Uno è una taglia, uno è un modificatore di padding, e si distinguono da un dato
+
+- **`btn-xxs` è una taglia**: cambia padding **e** metriche del carattere (interlinea **20**
+  contro 30 di `xs`), altezza **26**. E soprattutto **da solo rende identico a `btn-xxs
+  btn-cta`**: non ha bisogno del modificatore, cioè è autosufficiente.
+- **`btn-cta` è un modificatore di padding**: 13,008 al posto di 24 a taglia piena, 2 con
+  `btn-xs`, più `margin-right: 0` sull'icona (`core.css:10011-10022`). È **ortogonale** a Size —
+  ed è esattamente perché è ortogonale che `button/icon` lo emette sempre.
+
+Nessuno dei due è stato costruito, e la ragione è dichiarata: `xxs` chiede un token semantico di
+interlinea **20** che oggi non c'è (l'unico 20 nel file è la primitiva `typography/line-height/2`,
+e legarla su un nodo sarebbe un salto di tier); `btn-cta` con etichetta chiede una decisione di
+modellazione, perché un booleano **non può cambiare un padding** e chiamarlo un valore di `Size`
+sarebbe un nome falso su un asse che oggi è onesto.
+
+### E uno non era della famiglia
+
+**`.btn-addon` non è un bottone**: `core.css:10305-10320` azzera fondo, padding, margini,
+`line-height` e il gap dell'icona — lo **smonta**. Nel kit è il trigger del popover dentro il
+campo (`<button class="btn btn-addon" data-toggle="popover">`,
+`pills-light-genericform.html:194,218,1085`), quindi è materia della famiglia **Input**: è
+l'addon in coda del `text-field` — quello a cui ho appena aggiunto `Icon Type` — che oggi il
+template emette come `<a href title>` invece che come quel `button`.
+
+> **Un elenco di modificatori con lo stesso prefisso sembra un lotto omogeneo e non lo è.** Di
+> cinque `.btn-*`: due erano rapporti col contenitore, uno una taglia, uno un modificatore
+> ortogonale, e uno apparteneva a un'altra famiglia. Il prefisso è una convenzione di scrittura
+> del CSS, non una tassonomia — e trattarlo come tale avrebbe prodotto cinque varianti dello
+> stesso tipo, tutte sbagliate in modo diverso.
+
+---
+
+## Cinquantunesimo atto (05/08): la terza famiglia, e la terza volta che il duplicato aveva ragione
+
+`button/icon/on-dark` era l'ultima, e l'unica con **zero istanze**: sembrava una cancellazione
+libera. Il test l'ha smentita per la terza volta di fila — **7 varianti su 24 divergevano, e su
+tutte aveva ragione `on-dark`**.
+
+### Due classi, entrambe con la stessa firma
+
+- **Il fondo del secondary enabled** legava `background/inverted` (#FFFFFF) **a taglia piena** e
+  `surface` (#000000 a dark) **a taglia xs**: due token diversi per lo stesso stato della stessa
+  famiglia, ed entrambi sbagliati — il kit, misurato nella vetrina scura, rende **trasparente**.
+- **Il `secondary/xs` disabled** non aveva **alcun fondo**, dove la gemella a taglia piena ne ha
+  uno bianco. Anche qui: il kit da disabilitato rende bianco in entrambi i temi.
+
+> Tre difetti in una famiglia sola, e tutti e tre si vedono **senza guardare il kit**: due
+> varianti sorelle che legano token diversi per lo stesso stato, e una che non lega niente dove
+> l'altra lega. L'incoerenza fra fratelli non ha bisogno di un riferimento esterno per essere
+> un difetto — è la ragione per cui conviene diffare un set **contro se stesso** prima che
+> contro il codice.
+
+### E l'icona che non cambia mai
+
+Sul tertiary, `on-light` legava `icon/hover` e `icon/pressed`; misurato, **il fill dell'icona non
+cambia con lo stato** — resta `interaction/icon` (#0047BB a light, bianco a dark) in enabled,
+hover e pressed. Il bordo invece compare: #00297A a light, bianco a dark, cioè il token
+`interaction/border-pressed` creato per il text button.
+
+La misura del `:active` è stata fatta **forzando lo pseudo-stato via CDP**
+(`CSS.forcePseudoState`), con controllo positivo: il primary a light passa a #00297A. Ed è
+servito anche a scartare una passata precedente: nel giro con l'hover «vero» **a light nessun
+hover era scattato** — nemmeno sul primary, che invece cambia — quindi quelle letture erano
+nulle e sono state buttate.
+
+### Cancello
+
+Dopo le correzioni: **24 varianti su 24** identiche, e il ritiro è diventato una cancellazione
+senza migrazione (zero istanze). Con gli atti 48 e 49 fanno **tre set e 56 varianti** in meno,
+tre template rimossi, e il **Parcheggio 3 è chiuso**.
+
+`tsc` 0; `parse` exit 0, **256** template, zero duplicati; `check_template_props` pulito; tavola
+Action riletta in call separata.
+
+---
+
+## Cinquantaduesimo atto (05/08): il bordo dei campi, e una voce di backlog falsa su entrambe le domande che poneva
+
+La voce diceva: «il bordo del campo disabilitato è legato al colore sbagliato — il kit dà
+`border-bottom: 2px #909194`, non `#C6C6C9`. Due domande insieme: il **colore** (sbagliato) e la
+**forma** (il kit disegna solo in basso, Figma mette lo stroke sull'intero box)».
+
+**Nessuna delle due era vera.** `#C6C6C9` è esattamente ciò che il kit rende sul disabilitato —
+`#909194` è il colore dello stato **abilitato**, cioè il difetto era il confronto fra due stati
+diversi. E la forma era già giusta: `select` e `text-field` portano `strokeBottomWeight` sul solo
+lato basso, non uno stroke sul box. La voce nasceva da una lettura corrotta di due mesi prima
+(`borderTopColor` su un bordo di larghezza 0, un colore che non disegna niente), e ri-misurare
+**tutti e quattro i lati con larghezza *e* stile *e* colore** l'ha smontata in una passata.
+
+Misure complete in `scratchpad/kit-misure-campi-bordo.md` (2 pagine × 4 larghezze × 6 stati ×
+3 famiglie, **nessuna variazione col breakpoint**). Il difetto vero era un terzo, e ce n'erano
+altri tre di fianco.
+
+### Quel che è stato corretto
+
+| | difetto | dove |
+|---|---|---|
+| 1 | **il tratteggio del disabilitato ha tre pattern diversi e nessuno è quello del kit** — `[6,6]` su `select`, `[4,4]` su `text-field` e `text-area`, contro il `[6,4]` misurato | 8 nodi, 6 varianti |
+| 2 | **il bordo a riposo della `text-area` è `#909194`** dove il kit rende **`#CCCCCC`** | 3 varianti |
+| 3 | **`select` in `warning` e `valid` disegna un bordo NERO** (`content` legato a `color/neutral/0`) e ci appoggia sopra una `LINE` «Active indicator» col colore giusto | 4 varianti |
+| 4 | **una variante di `text-field` ha i due `input` di colore diverso**: `valid, content=placeholder` porta `#006D36` sul campo e **`#DF7400`** sul campo centesimi | 1 nodo |
+
+Il 3 non è una ridondanza innocua: `content` è alto 28 e il suo stroke è `INSIDE` (occupa
+y 54–56), la `LINE` sta a y 56 con stroke `CENTER` 2 (occupa y 55–57). L'unione è una banda di
+**3px**, il cui pixel più alto è **nero**. Sciolto rimettendo il colore sul bordo del `content` —
+lo stesso meccanismo che `error` usava già — e cancellando le 4 `LINE`, con guardia che rifiuta
+di cancellare se il bordo colorato non è ancora al suo posto.
+
+Creato `text-area/border-default` = `#CCCCCC` nella collection `Component` (modo unico), letterale
+come `square-control/border-default`, con la cascata scritta nella descrizione. 43 varianti
+rilette in call separata: tutte allineate al kit, e in ogni variante di `text-field` i due `input`
+descrivono ora **una sola** riga di bordo. Tavola Input riletta: origine `(0,0)`, 5 sezioni a
+`y=0`, gutter 200, ordine alfabetico, zero sciolti, zero sovrapposizioni ai due livelli, margine
+`[80,80,80,80]` su tutte, sfondi uniformi.
+
+### Il fotogramma, di nuovo — e stavolta produceva una modifica, non un valore
+
+> **Una misura che coincide col valore di partenza non è una misura di «nessun cambiamento»**
+> finché non hai escluso che sia il fotogramma zero di una transizione.
+
+La prima lettura del focus dava `2px #909194`: **larghezza cambiata, colore no**. Conclusione
+apparente — *il kit tiene il colore a riposo e raddoppia solo lo spessore, quindi il blu di Figma è
+inventato* — e con essa una correzione su **5 varianti in 3 famiglie, nella direzione sbagliata**.
+`.form-control` ha una transizione su `border-color`: letture successive davano `rgb(111,128,157)`
+e `rgb(33,88,178)`, punti sulla retta `#909194 → #0047BB`.
+
+La trappola «una transizione fa misurare un fotogramma» era **già scritta** in `CLAUDE.md` dal
+ciclo toggle. Non è bastata, perché lì aveva prodotto un valore intermedio *visibilmente strano*,
+mentre qui produce il valore di partenza — che è la cosa più innocua che una misura possa
+restituire. La forma pericolosa di quella trappola non è il numero assurdo: è **il falso negativo**.
+
+Il controllo che l'ha chiusa non è un'attesa più lunga (che l'avrebbe risolta e basta): è aver
+**chiesto al motore quali regole matchano** — `CSS.getMatchedStylesForNode` via CDP — invece di
+dedurlo dalla specificità. Risposta in una riga, `border-color:#0047bb;border-width:2px`, e con
+essa anche la certezza che *quella* regola era l'unica in gioco. Dedurre la cascata a mano aveva
+già dato un risultato giusto per caso poche ore prima; qui avrebbe dato quello sbagliato.
+
+### E un difetto che il censimento non poteva vedere, perché non lo leggeva
+
+Il primo censimento dei bordi riportava peso, allineamento, colore e legame — non `dashPattern`.
+Con quei campi il disabilitato risultava **corretto ovunque**, e l'unica ragione per cui il
+tratteggio è emerso è che lo script di scrittura stampava il valore *precedente* di ogni campo che
+stava per toccare. Da lì i tre pattern divergenti.
+
+> **Un censimento riporta i campi che legge, e il suo silenzio su un campo non letto è
+> indistinguibile dal suo silenzio su un campo corretto.** Far stampare allo script di scrittura il
+> valore che sta sostituendo costa una riga e trasforma ogni modifica in un piccolo censimento
+> sulla proprietà giusta — quella che hai deciso essere rilevante nel momento in cui la scrivi.
+
+E il segnale che ha ordinato tutto è sempre lo stesso, tre volte in un atto solo: **l'incoerenza
+fra fratelli**. Tre pattern di tratteggio in tre famiglie che modellano lo stesso stato; `warning`
+e `valid` che disegnano il bordo con un meccanismo diverso da `error` dentro **lo stesso set**; due
+`input` della stessa variante con colori diversi. Nessuna delle tre ha richiesto un riferimento
+esterno per essere vista — e la quarta, il `#CCCCCC`, è l'unica che ha richiesto il kit, perché lì
+i fratelli erano coerenti **nel modo sbagliato**.
+
+### Resta aperto, misurato
+
+- **`text-area` chiama `focused` l'asse che `select` e `text-field` chiamano `active`.** Stesso
+  stato, stesso kit, due parole. È una rinomina che tocca ogni consumatore e il template Code
+  Connect: da fare, ma dichiarandola.
+- **`text-field/search`**: il nodo `wrap` porta un anello `#0047BB` `OUTSIDE` su **entrambe** le
+  varianti, `default` compresa, e il set non ha una variante di focus. Il kit dà
+  `.form-searchbar .form-control { border: 1px solid #909194; border-radius: 1.875rem }` e una
+  regola `:focus` **vuota** (`core.css:5130`). Da misurare su una pagina che renda la searchbar.
+
+---
+
+## Cinquantatreesimo atto (05/08): la riga che avevo appena scritto era già falsa
+
+Nell'atto 52 ho chiuso una voce di backlog falsa e, nella stessa passata, ne ho aperta un'altra:
+«`text-field/search`: anello blu anche a riposo — il nodo `wrap` porta uno stroke `#0047BB`
+`OUTSIDE` su entrambe le varianti». Misurata poche ore dopo, **anche quella era falsa**, e per una
+ragione che avrei dovuto riconoscere: **il nodo non è del componente che accusavo.**
+
+`wrap` non è il campo di ricerca. È il `wrap` interno delle due istanze annidate di
+`button/icon/on-light`, e lì il blu è **giusto**: il bottone della searchbar è
+`.btn.btn-cta.btn-primary`, che rende un bordo 1px `#0047BB` su fondo `#0047BB`. Il bordo proprio
+del campo è corretto — 1px `#909194` `INSIDE`, raggio pieno, h 60, identico a 375·768·992·1200.
+
+> È la forma d'errore delle «191 istanze» (atto 24) in un'altra veste: **ho attribuito al genitore
+> un nodo del figlio.** Là contavo le istanze del figlio credendole del parent; qui leggevo lo
+> stroke del figlio credendolo del parent. In entrambi i casi il censimento era corretto e
+> l'imputazione no, perché lo script appiattiva l'albero e stampava solo il nome del nodo.
+> Un censimento che cammina in profondità deve stampare **il percorso**, non il nome — e finché non
+> lo fa, ogni sua riga è un'affermazione su un componente che non ha ancora identificato.
+
+E la voce era sbagliata anche nel modo in cui usava il CSS. Diceva «la regola `:focus` della
+searchbar è **vuota** (`core.css:5130`), quindi il campo non cambia a fuoco». Misurato: cambia
+eccome — 2px `#0047BB` — perché il blu arriva dalla regola **generica**
+`.form-group:not(.has-*) .form-control:focus` (`:4949`). **Una regola vuota non è l'assenza di una
+regola**: è l'assenza di una *specializzazione*, e la cascata continua a valere.
+
+### Ma la misura che smontava la voce ne ha trovata una più grande
+
+Verificando il fuoco sono arrivato all'anello arancione: ogni `.form-control` a fuoco riceve
+**`outline: 3px solid #E47701`, offset 0**, oltre al bordo blu. Provato per due strade con
+controllo positivo — Tab da tastiera e `focus()` programmatico, `:focus-visible` vero in entrambe —
+perché un `outline` che compare solo con una delle due sarebbe stato un artefatto del metodo.
+
+In Figma nessuna variante `active` o `focused` lo modella. E il token **c'è**:
+`color/accessibility/border/focus` risolve a `color/orange/focus` = `#E47701`, esattamente il valore
+misurato, e ha **zero legami** su tutte e quattro le page dei componenti (Input, Action,
+Containment, Feedback).
+
+> **Un token con zero legami non è necessariamente morto: può essere una promessa non mantenuta.**
+> La regola del §9 dice che «zero istanze» non autorizza una cancellazione perché una libreria è
+> fatta per avere consumatori altrove. Qui il caso è più netto e va nella direzione opposta: il
+> consumatore dovrebbe stare **in questo stesso file**, il kit rende quella cosa su quasi ogni
+> famiglia interattiva (`core.css:1380-1440`: `.btn`, `.form-control`, checkbox, radio, `.switch`,
+> `.toggles`, `.box-rack`, `.square-control`), e il valore del token coincide al numero con la
+> misura. Non avanza un token: **manca il consumatore.** E la differenza fra le due letture è
+> l'unica cosa che decide se la voce di backlog dice «cancella» o «costruisci».
+
+Non l'ho costruito. Il meccanismo va deciso una volta per tutte — Figma ha un solo stroke per nodo,
+quindi bordo *più* outline chiedono un anello in `layoutPositioning: ABSOLUTE`, un effetto a raggio
+0 e spread 3, o un frame contenitore — e attraversa quasi tutte le famiglie: è una voce **alta** di
+PIANO, non una rifinitura di fine giro. Con essa si chiude anche la variante `active` che manca a
+`text-field/search` e che i suoi due fratelli hanno: costruirne metà adesso e metà dopo è peggio
+che aspettare.
+
+---
+
+## Cinquantaquattresimo atto (05/08): l'anello di focus, il meccanismo scartato, e il difetto che si è fatto trovare da solo
+
+L'atto 53 aveva lasciato la voce «nessun componente modella l'anello di focus» dichiarando che il
+blocco era la **scelta del meccanismo**. Deciso e realizzato su Input.
+
+### La misura che decide il raggio
+
+Al pixel, scala 8, dopo che la transizione è finita: `bianco | blu 2 | arancione 3 | bianco`, senza
+spazio fra bordo e anello (`outline-offset: 0`), e l'anello gira su **tutti e quattro i lati** anche
+dove il bordo non c'è — perché l'`outline` circonda l'elemento, non i suoi bordi.
+
+E poi l'angolo, che è la misura che nessuna scansione *sul lato* può dare: su un campo a **raggio 0**
+l'angolo dell'outline è **perfettamente quadro**; su uno a **raggio 8** è un arco. Regola:
+`raggio anello = r > 0 ? r + 3 : 0`. Avevo scritto `r + 3` per tutti, che è giusto per la textarea e
+sbagliato di 3 su ogni campo squadrato — corretto prima di chiudere, ma solo perché ho misurato
+l'angolo invece di dedurlo.
+
+### Il meccanismo scartato, e perché è la parte utile
+
+Primo tentativo: `DROP_SHADOW` con `offset 0, radius 0, spread 3, showShadowBehindNode: false`. È
+l'idioma Figma per un outline, e **non ha reso niente**. Causa: quei cinque nodi hanno `fills: []`, e
+**un'ombra Figma è proiettata dai pixel dipinti, non dal box**.
+
+> **`absoluteRenderBounds` diceva di sì.** Le bounds erano cresciute di esattamente 6 in entrambe le
+> dimensioni — l'ombra entrava nel *calcolo del box* senza arrivare ai pixel — mentre la scansione
+> dell'export dava `bianco | blu 2 | bianco`, senza una traccia di arancione. Le render bounds sono
+> il giudice della **geometria**, non della **pittura**: qui hanno confermato una cosa che non
+> accadeva. Quando le due prove divergono, vince quella che guarda i colori.
+
+E la lezione di modellazione:
+
+> **Il meccanismo deve seguire la semantica, non l'apparenza.** Un `outline` CSS è una scatola
+> separata dal bordo e **indipendente dallo sfondo dell'elemento**; un'ombra dipende dal
+> riempimento. Sceglierla legava la resa dell'anello a una proprietà che con l'anello non c'entra —
+> ed è esattamente il modo in cui è fallita. La forma giusta è un frame `focus-ring` in
+> `layoutPositioning: ABSOLUTE`, `−3/−3`, `+6/+6`, stroke **3 INSIDE** (che cade su `[−3,0]` e
+> `[w,w+3]`, cioè subito fuori dal border-box), `STRETCH/STRETCH`, legato al token.
+
+Verifica: sporgenza `3/3/3/3` su tutte e cinque le varianti; l'export Figma dà `arancione 3 | bianco
+38 | blu 2 | arancione 3` al centro e un anello pieno da 46 ai lati. Tavola Input al cancello, zero
+sbordi dai component set.
+
+### Il difetto che si è fatto trovare da solo
+
+Il `DROP_SHADOW` non rendeva perché i campi non hanno fill — e questo, guardato bene, non era una
+circostanza dell'esperimento: era un **difetto di fedeltà**. Il kit dà `.form-control
+{ background-color: #fff }` in ogni stato tranne `disabled` (trasparente). In Figma **59 nodi campo
+su 59** avevano `fills: []`, e **nessun antenato** dipingeva al posto loro fino al component set.
+
+Legati i **51** non-disabled a `color/display/surface/default` — il token che `text-field/search`
+usava già per la stessa cosa — e lasciati gli **8** disabled senza fill. Geometria dei tre set
+invariata.
+
+> **Un difetto invisibile alla resa può farsi trovare solo da qualcos'altro che dipende da lui.**
+> Su tavola bianca nessun confronto visivo lo avrebbe mai mostrato, e nessun censimento dei colori lo
+> cercava: `fills: []` non è un valore sbagliato, è un'**assenza**, e le assenze non compaiono negli
+> indici per valore. È emerso come effetto collaterale di un tentativo fallito — il che è un
+> argomento pratico per **provare il meccanismo sul campo prima di dichiararlo**, invece di scegliere
+> quello che sulla carta sembra più elegante.
+
+### Cosa resta
+
+Le famiglie che **non hanno affatto un asse di fuoco** — bottoni (`State = enabled|hover|pressed|
+disabled`), toggle, `square-control` — dove il kit l'anello lo rende eccome. Aggiungerlo lì non è
+una rifinitura: è un asse in più moltiplicato per tutti gli altri, e va deciso a parte. Il
+meccanismo però adesso è fissato e ha un precedente funzionante, quindi la voce non è più bloccata
+da una domanda di forma ma da una di costo.
+
+---
+
+## Cinquantaseiesimo atto (05/08): «ma quindi non andrebbero tolti i ring sulle varianti non hover?»
+
+Domanda dell'utente, subito dopo che avevo scritto io stesso che a fuoco il bottone rende i colori
+dell'hover. La conclusione sembra immediata — se il fuoco *è* l'hover, l'anello su `enabled` disegna
+una cosa che il kit non produce mai — e per **due famiglie su sette** è esattamente così. Per le
+altre cinque no, e il motivo è che avevo generalizzato da `btn-primary`.
+
+Misurato di nuovo, **una combinazione di classe per volta, ogni elemento da solo** in un contenitore
+pulito (la lezione dei fratelli, atto 42):
+
+| famiglia Figma | classe | a fuoco |
+|---|---|---|
+| `button/default/on-light` primary e secondary, entrambe le taglie | `.btn-primary` / `.btn-secondary` | **colori dell'hover** + anello |
+| `button/icon` primary e secondary | `.btn-cta.btn-primary` / `.btn-cta.btn-secondary` | **colori dell'hover** + anello |
+| `button/text/*` a `Size=xs` | `.btn-xs.btn-default` | **solo l'anello** |
+| `button/text/*` a `Size=default` | `.btn-default` | bordo **trasparente → #0047BB** |
+| `button/icon` `Type=tertiary`, entrambe le taglie | `.btn-cta.btn-default` | bordo **trasparente → #0047BB** |
+| `link/default` | `.btn-link` | **sottolineatura** (+ bordo a trasparente a xs) |
+| controllo: `disabled` primary e secondary | `.disabled` | **solo l'anello**, i colori disabled restano |
+
+Tolti quindi **8 anelli**: le sole `State=enabled` di primary e secondary nelle due famiglie dove il
+fuoco coincide con l'hover. Restano 72. Il controllo positivo su `disabled` è ciò che ha impedito di
+togliere anche quelli: un `<a class="btn disabled">` resta focalizzabile e conserva i suoi colori,
+quindi `disabled` + anello è una resa vera.
+
+> **Una regola misurata su un esemplare non è una regola della famiglia.** Avevo scritto «nel kit
+> `:focus` su un bottone rende i colori dell'hover» dopo averlo visto su `btn-primary`, e l'avevo
+> messo nel template come regola generale. Vale per due famiglie su sette. La domanda dell'utente
+> ha costretto a rimisurare *per famiglia*, e la tabella che ne esce dice tre cose diverse dove la
+> frase ne diceva una.
+
+### E la rimisura ha trovato una terza resa che non esiste in Figma
+
+Su `button/text/*` a taglia default e su `button/icon` `Type=tertiary`, il fuoco porta il bordo da
+**trasparente a #0047BB**: non è `enabled`, non è `hover`, e **nessuna variante Figma la rende**.
+L'anello da solo non basta a raccontarla. Nuova voce di PIANO: è un valore di `State` in più o una
+seconda proprietà, e va deciso.
+
+### La conseguenza scomoda, registrata e non eseguita
+
+Poiché sui bottoni pieni `:hover` e `:focus` condividono la dichiarazione, per disegnare un bottone
+a fuoco si sceglie `State=hover` + `Focus Ring=true`. **I pixel sono giusti e il nome mente sullo
+stato.** Il nome onesto sarebbe `hover-focus`; rinominare un valore di variante rompe ogni
+consumatore e ogni template, quindi resta scritto qui e in PIANO invece che nel file.
+
+> C'è anche un argomento contro la rimozione, e va detto perché non è debole: una property BOOLEAN il
+> cui nodo manca in alcune varianti **non fa niente, in silenzio** — la stessa classe di difetto dei
+> «due parametri a metà» dell'atto 47. Ha perso contro il criterio del progetto: una property inerte
+> non è un difetto di **resa**, mentre una combinazione che disegna ciò che il kit non disegna lo è.
+> Ma è una scelta fra due mali, non una soluzione, e la ragione per cui il silenzio è tollerabile qui
+> è che cade **esattamente** sulla combinazione che non deve essere usata.
+
+---
+
+## Cinquantasettesimo atto (05/08): le cinque famiglie toggle, e due guardie che avevano ragione a metà
+
+Chiuse le ultime cinque. **108 anelli su 12 famiglie**, firma unica, property `Focus Ring` a `false`
+ovunque. Il bersaglio è stato misurato famiglia per famiglia dal DOM, e **non è mai stato scontato**:
+
+| famiglia | dove atterra l'anello nel kit | scatola misurata |
+|---|---|---|
+| checkbox/radio non-boxed | il **`label`**, che copre **tutta la riga** (`padding-left: 36`) | 255×28, offset `0,0` dal `.form-check` |
+| switch (`.toggles .lever`) | la **sola pista** | 36×16, raggio 32 |
+| boxed | il **`::before` del `.box-wrap`**, non l'elemento | 1088×120, raggio 8 |
+| square-control | `.square-control-button`, tutto il controllo | 260×195, raggio 8 |
+
+Da cui una decisione dichiarata: **`toggle/element/checkbox-radio` non riceve l'anello.** È l'atomo
+che modella la sola casella, e nel kit il contorno sta sul `label` — mai sulla casella da sola. Metterlo
+lì avrebbe disegnato uno stato che non esiste.
+
+E una conferma della lezione del ciclo toggle: **`.lever` indica due cose diverse**, e il discriminante
+è l'antenato. Dentro `.switch` il `.lever` misura 148,8×35 — tutto il controllo, testo compreso; dentro
+`.toggles` misura 36×16 — solo la pista. La famiglia Figma `toggle/single/switch` modella la seconda,
+quindi l'anello va sulla pista e non sulla riga.
+
+### Le due guardie che hanno fermato lo script, e in che senso avevano ragione a metà
+
+**La prima**: `set.findOne(n => n.name === 'focus-ring')` come test di «l'ho già fatto» ha saltato
+`toggle/single/switch` e `toggle/boxed-group` — perché `findOne` **scende dentro le istanze annidate**,
+e quei due contengono istanze di famiglie a cui avevo appena messo l'anello *nella stessa passata*. Il
+test diceva «già presente» di un anello che era di qualcun altro.
+
+> **Un test di idempotenza che guarda il sottoalbero deve escludere ciò che il sottoalbero eredita.**
+> La discriminante c'è ed è gratuita: gli id dei figli d'istanza contengono `;`. Senza quella riga lo
+> script si dichiara completo mentre due famiglie su cinque non sono state toccate — e il fallimento è
+> **silenzioso e positivo**, cioè della specie peggiore.
+
+**La seconda**: la guardia «togliere il ritaglio non deve far comparire nient'altro» ha fermato
+`toggle/element/switch`, dove il `Handle` sporge di 2px sopra e sotto la pista. Ma quel pomello è **il
+disegno del kit** (20 su una pista da 16), e quella famiglia aveva **già** `clipsContent: false`: lo
+sbordamento era visibile prima e visibile dopo. La guardia era formulata male, non il file.
+
+> **La domanda giusta non è «qualcosa sborda» ma «spegnere il ritaglio rivelerebbe qualcosa che oggi è
+> nascosto».** Riformulata così — controllare *solo i nodi che oggi ritagliano davvero* — ha trovato 9
+> contenitori, li ha spenti tutti e non ha più fermato niente. Una guardia troppo severa costa quanto
+> una troppo permissiva: la prima ti blocca su un non-difetto, e la tentazione successiva è disattivarla.
+
+Nota di passaggio, un'altra incoerenza fra fratelli: in `toggle/single/checkbox-radio` **una variante su
+sedici** ritagliava e quindici no.
+
+Tavole Action e Input al cancello dopo le scritture: origine `(0,0)`, sezioni a `y=0`, gutter 200,
+ordine alfabetico, zero sciolti, zero sovrapposizioni ai due livelli, margini `[80,80,80,80]`, sfondi
+uniformi.
+
+---
+
+## Cinquantottesimo atto (05/08): tre righe di tipografia, e in tutte e tre il carrier giusto esisteva già
+
+Aperto il gruppo delle medie dalla riga che ne bloccava altre due — «17 nodi `Label` legano la
+tipografia per nodo invece di indossare un text style». **Era falsa**, e le due che bloccava sono state
+corrette in mezz'ora perché il pezzo mancante, ogni volta, era già nel file.
+
+### La riga falsa
+
+Censite tutte e otto le page dei componenti confrontando **id per id** il legame del nodo con quello
+del suo stile: **1561 legami ereditati, zero nodi senza stile, un solo scostamento**. È esattamente il
+falso positivo contro cui mette in guardia la skill — un TEXT che indossa uno stile riporta il legame
+*dello stile*, e chi legge il nodo da solo conta migliaia di legami inesistenti.
+
+E l'unico scostamento **non era un override**: su `Modal title` il nodo legava `lineHeight`, e lo
+**stile non lo legava affatto**. Non era il nodo a scavalcare lo stile: era lo stile a non portare il
+campo, e il nodo a compensare.
+
+### Il token che sembrava vivo e non dipingeva niente
+
+Andando a legare lo stile, la guardia ha fermato tutto: il token `modal/title/line-height` vale **37**,
+il nodo rende **37,1429**. Il legame del nodo era **inerte** — lo stile portava il numero come
+letterale e vinceva, quindi il token sbagliato non si vedeva da nessuna parte.
+
+Quale dei due fosse giusto lo diceva una misura di un ciclo precedente, già in `scratchpad`:
+`h2.modal-title` rende **26 / 37,1429 / 700**, e il 37,1429 è **derivato** — `.modal-header
+.modal-title` cambia solo la `font-size` a 26 e lascia a Bootstrap il moltiplicatore `1.42857143`.
+Nella scala tipografica del kit il gradino 26/37,14 non esiste. Corretto il token al valore misurato,
+legato lo stile, resa **invariata**: 37,1429 prima e dopo.
+
+> **Un legame inerte è peggio di un legame assente**: dichiara un'intenzione, supera ogni censimento
+> «questo token è usato?», e non ha nessun effetto. Si trova solo confrontando il **valore risolto** con
+> il **valore reso** — che è la regola «misura il valore efficace, non quello dichiarato» applicata al
+> livello del carrier invece che a quello del nodo.
+
+### La pastiglia: numero giusto, causa muta, e uno stile condiviso da non toccare
+
+La riga diceva «alta 36 dove il kit dà 35,008» e indicava l'interlinea dell'etichetta. Il numero era
+giusto. Ma il 29,008 (`1.813rem`) **non appartiene a nessuna «chip»**: è di `.switch input +
+span.lever` e `.link-lever`, le due forme a pillola — e lo dice **il template stesso**, scritto in un
+giro precedente: «nel kit questo è lo switch/lever del DLS, non un chip: nel kit la parola non esiste».
+
+Il punto che rendeva la correzione pericolosa: le 12 etichette indossavano `component/button/label/xs`
+con interlinea 30, e **per i bottoni 30 è giusto** — misurato, `.btn-xs` dà `line-height: 30px` e
+altezza 36. Cambiare lo stile condiviso avrebbe corretto la pillola rompendo otto famiglie di bottoni.
+
+Ripuntate allo stile `component/link/lever/label`, che **esisteva già**, legato al token
+`link/lever/line-height` = 29,008, che **esisteva già**. Componente 36 → 35, etichetta 30 → 29.
+
+### E la sottolineatura, terza volta
+
+`component/button/label/xs-hover` esisteva, con `textDecoration: UNDERLINE`, e **non lo indossava
+nessuno**. Misurato col mouse vero e con controllo positivo: `.btn-xs.btn-default` in hover
+sottolinea, a taglia default **non cambia niente** — e le varianti default indossavano già
+`component/button/label/md` senza sottolineatura, cioè erano corrette. Ripuntate le sole 6 varianti
+`Size=xs, State=hover`.
+
+La trappola annunciata — gli `styledTextSegments` condivisi fra varianti che condividono la property
+TEXT — **non si è mai presentata**, perché la decorazione viaggia sullo *stile*, che è per nodo. La
+riga di backlog prescriveva un ostacolo che il modello giusto aggira.
+
+> **Tre righe, tre volte lo stesso ritratto: il carrier corretto era già nel file, senza consumatori.**
+> Come `color/accessibility/border/focus` due atti prima. Quando una voce di backlog dice «serve un X»,
+> la prima cosa da fare non è costruirlo: è **cercare se qualcuno l'ha già costruito e non l'ha
+> collegato**. In questo file la risposta è stata sì quattro volte su quattro.
+
+Tavola Action rifilata di nuovo: accorciando le pastiglie di 1px il margine inferiore della sezione era
+passato a 90. Normalizzata e rimessa in riga.
+
+---
+
+## Cinquantanovesimo atto (05/08): lo stepper che c'era già, e un salto di anello che sembrava un difetto di valori
+
+Due righe medie, e di nuovo nessuna delle due era come la descriveva.
+
+### La quinta voce stantia
+
+«DA COSTRUIRE: il secondo stepper del kit — **non ha nessuna controparte in Figma**». Ce l'ha: è
+stato costruito il **01/08**, atto 23, e la riga non è mai stata aggiornata. `.atom/steps/item`
+**11666:3035** con 6 varianti e il contenitore `steps` **11668:221** stanno nella sezione Progress di
+Feedback. Quinta voce falsa o stantia in una sessione sola — e questa era classificata come «l'unica
+vera lacuna che il censimento abbia prodotto».
+
+### `heading/extralarge`: i valori erano giusti, la catena no
+
+La riga diceva «scala 28/42 a **tutti e quattro** i breakpoint in default e 48/56 a tutti e quattro in
+pop: manca il passo md/lg e la pop scatta ovunque». La resa descritta era esatta. La causa no.
+
+Il token in `Responsive` è costruito **correttamente**:
+
+```
+semantic/typography/heading/size/extralarge
+  xs -> typography/size/8      sm -> typography/size/8
+  md -> typography/size/10     lg -> variant/heading/size/extralarge
+```
+
+cioè: valori fissi fino a `md`, e **solo a `lg`** la parola passa alla variante tipografica — che è
+esattamente `@media (min-width: 1200px) { .display-pop .title-extralarge { font-size: 3rem } }`
+(`core.css:14378-14392`).
+
+Il difetto stava un anello più su: il token **`Semantic`** che lo stile consuma puntava **dritto alla
+variante**, saltando il gemello responsive. Con quel salto la variante pop vince a ogni breakpoint, ed
+è la resa che la riga descriveva.
+
+E la prova che si trattava di un difetto e non di una scelta era **dentro la stessa famiglia**:
+`typography/heading/size/large` puntava già al suo gemello responsive. Un fratello giusto e uno
+sbagliato, stessa forma, stesso file — usato come **controllo positivo dentro lo script**, che si
+rifiuta di scrivere se `large` non segue il modello atteso.
+
+Ripuntati i tre alias. Risolti gli 8 contesti (4 breakpoint × 2 varianti): 28 a `xs`/`sm`, 36 a `md`,
+e **48 solo a `lg` in pop**.
+
+> **Quando la resa descritta da una voce è esatta, la voce può ancora sbagliare tutto.** Qui i numeri
+> osservati erano giusti, il rimedio proposto («manca il passo md/lg», cioè *aggiungere valori*) era
+> l'opposto di quello necessario: i valori c'erano tutti, e bastava smettere di scavalcarli. Una
+> diagnosi che parte dalla resa e non risale la catena degli alias propone di riscrivere ciò che è già
+> corretto.
+
+### E la verifica ha aperto una domanda nuova
+
+Risolvendo i due token in tutti gli otto contesti per controllare la correzione, salta fuori che a
+`lg` in variante **default** `extralarge` vale **28** e `large` vale **36**: il gradino «extra» è più
+piccolo di quello sotto. Può essere una verità del kit — i due nomi modellano elementi diversi, non due
+gradini della stessa rampa — oppure un difetto. Si decide misurando **i due elementi**, non i due
+token, ed è una voce nuova.
+
+Rifilate le tavole toccate: Foundations (dove il campione tipografico si è mosso) e Navigation, che
+aveva due margini fuori standard da prima. **Foundations è stata normalizzata mantenendo l'ordine di
+lettura**, non risortata in alfabetico: è l'eccezione dichiarata del cancello, e risortarla sarebbe
+stato un danno fatto da uno script che credeva di far pulizia.
+
+> **Postilla, sull'errore che ha prodotto questo atto due volte.** La prima scrittura è finita in
+> `kit_posteit_current/ELIMINAZIONI.md` — un file nuovo **dentro l'albero del kit**, che è la fonte di
+> verità e non deve contenere niente di nostro — perché la directory di lavoro della shell era rimasta
+> nel kit da un comando precedente. E il commit che ne è seguito **descriveva modifiche che non
+> conteneva**: il messaggio parlava di due righe di PIANO che lo script, fallito con
+> `FileNotFoundError`, non aveva mai toccato. Due lezioni pratiche: **percorsi assoluti sempre**, e
+> **`git show --stat` prima di dichiarare fatto un commit** — il messaggio è una promessa, il diff è
+> il fatto.
+
+---
+
+## Sessantesimo atto (05/08): la sesta e la settima, e il conto va guardato in faccia
+
+Due righe medie, chiuse in dieci minuti, e nessuna delle due richiedeva lavoro.
+
+### `abstract/search`: la regola dell'ancora applicata con la chiave sbagliata
+
+La riga diceva «4 varianti, e **nessuna delle sei pagine `posteit-area/cerca/` ha un `#content-abstract`**;
+prima di cancellarlo va guardato cosa disegna». L'avvertenza era giusta e la conclusione implicita no.
+
+Guardato cosa disegna: il testo verbatim **«Cosa stai cercando?»** compare in **tre pagine di
+produzione** (`cerca.shtml:72`, `cerca-spedizioni.shtml:69`, `cerca-risultati.shtml:73`);
+`.form-searchbar` in **tredici**; il componente ha **19 istanze vive**. E la **descrizione del
+componente conteneva già tutto** — `#content-main` (`core.css:8201`), `.form-searchbar`
+(`core.css:5118`), markup a `cerca.shtml:60-92` — compreso l'avvertimento che quella pagina *non* usa
+`#content-abstract` come le altre famiglie `abstract/`.
+
+> **Cercare la convenzione del nome non è cercare l'ancora.** La riga ha verificato l'assenza di
+> `#content-abstract` — cioè che il componente non appartiene alla famiglia che il suo *prefisso*
+> promette — e l'ha registrata come «non ha ancora nel kit». Sono due domande diverse: la prima è di
+> tassonomia, la seconda di esistenza. Confonderle produce candidati alla cancellazione con
+> diciannove consumatori.
+
+Resta semmai la domanda di tassonomia, che è vera e minore: `abstract/*` promette una famiglia a cui
+questo componente non appartiene.
+
+### `Box-Rack`: la riga descriveva un componente che non c'è più
+
+«Mescola due ancore del kit… va deciso quale delle due modellare — o va spezzato in due.» Cercato su
+**tutte** le page: `Box-Rack` **non esiste**. Gli unici nodi `box-*` del file sono i quattro
+`box-wrap::before` dentro `toggle/boxed-group` — quelli su cui due atti fa ho appoggiato l'anello di
+focus. Il componente era stato chiuso nell'**atto 31**, col ciclo demo, e la riga è rimasta.
+
+### Il conto, che a questo punto è un dato sul metodo e non un aneddoto
+
+In questa sessione le voci di backlog risultate **false o stantie** sono **sette**:
+
+| voce | cosa diceva | cosa era |
+|---|---|---|
+| bordo del campo disabilitato | colore e forma sbagliati | **entrambi già giusti**; il difetto era il tratteggio |
+| anello blu di `text-field/search` | difetto del campo | nodo del **figlio**, e corretto |
+| hover dei text button | colore inventato, blocca un ritiro | **corretto due atti prima**, ritiro **già fatto** |
+| 17 Label per-nodo | scavalcata del portatore | **zero** nodi; 1561 legami ereditati |
+| secondo stepper | «l'unica vera lacuna del censimento» | **costruito il 01/08** |
+| `abstract/search` | senza ancora nel kit | **19 istanze**, ancora in 3 pagine |
+| `Box-Rack` | due ancore da dirimere | **componente inesistente** |
+
+Più una ottava che ho scritto **io** e che era falsa dopo tre ore. Il tasso non è un incidente: è
+strutturale, e ha una causa precisa. **Una riga di backlog è una misura con una data**, e in questo
+progetto le misure invecchiano più in fretta di quanto la lista si aggiorni — perché ogni ciclo tocca
+componenti che altre righe descrivono di sfuggita, e nessuno torna indietro a riscriverle.
+
+> La conseguenza operativa l'avevo già scritta in `CLAUDE.md` («ri-censisci la voce prima di
+> eseguirla») e continuavo a trattarla come prudenza. Non lo è: **ri-censire è il primo passo del
+> lavoro, non un controllo preliminare**, e va messo in conto nel tempo di ogni voce. Su sette righe,
+> ri-censire ha sostituito interamente il lavoro previsto — cinque non andavano fatte, e due andavano
+> fatte in un altro punto del file.
+
+---
+
+## Sessantunesimo atto (05/08): il censimento della salute delle variabili, e sei righe che cadono insieme
+
+Aperto il blocco «inventario e token» dal capo giusto: **un censimento solo, su tutte le page, di tutti i
+portatori**. Sei righe di PIANO parlavano dello stesso oggetto da sei angoli diversi — variabili
+cancellate ancora legate, la `Theme` morta, i 32 legami dalla libreria icone, le page non coperte, i
+pin a modi inesistenti, i set che legano una collection non locale — e una misura le ha risolte tutte.
+
+### I legami: puliti
+
+**461 id distinti, ~71 000 legami** su 13 page (`.backup` inclusa), contando `boundVariables` di ogni
+nodo **e** i legami sui singoli paint di `fills`/`strokes`.
+
+| classe | esito |
+|---|---|
+| variabili locali e membri di una collection | **408** |
+| **cancellate ma ancora legate** | **0** |
+| non risolvibili | **0** |
+| remote | 53, tutte da librerie **vive** (`document-template`, `illustration-colors`), quasi tutte su Cover |
+
+La famiglia di difetti che tre righe descrivevano — inclusi i «32 legami morti dalla libreria icone» —
+**non esiste più**. Non l'ho chiusa io: è caduta nei cicli precedenti, e nessuno è tornato a
+riscrivere le righe.
+
+### I pin: 42 difettosi su 837, e uno solo che contava
+
+Il pin di modo è un **carrier diverso** dal legame di variabile, e il censimento dei legami non lo
+vede. Guardato separatamente:
+
+- **41 pin alla `Theme` cancellata** (`VariableCollectionId:120:8381`), che risolve ancora per id ma
+  non è né locale né remota. Su Containment (`Panel Wrap`), Navigation (`row`), Section;
+- **1 pin a un modo `Responsive` che non esiste** (`4551:0`).
+
+Prima di toglierli, la domanda del metodo: **quel pin governa qualcosa?** Un pin agisce solo sulle
+variabili che *variano fra i modi della collection che pinna*. Risolta ogni variabile di ogni
+sottoalbero, seguendo gli alias: **17 pin su 18 sono inerti** — zero variabili governate su
+sottoalberi da 28 a 124 variabili. Rimossi con una guardia che **lancia** se anche uno solo governa
+qualcosa, quindi la prova sta dentro lo script e non nella mia memoria.
+
+### Il diciottesimo non era inerte, ed era dentro un componente che avevo appena assolto
+
+`abstract/search`, variante `breakpoint=lg`. Il `container` portava il pin a `4551:0` e governava
+**9 variabili**: il modo non esiste, quindi quelle nove risolvevano al **default della collection**,
+cioè `xs`. Una variante che si chiama `lg` e rende `xs`.
+
+La forma giusta l'ha suggerita il set stesso: la **variante** è già pinnata a `lg` correttamente, e i
+container di `md` e `xs` **non hanno pin affatto** — ereditano. Quello di `sm` ne aveva uno ridondante
+ma corretto. Quindi il pin del container non andava riparato: andava **tolto**, e con lui il gemello
+ridondante di `sm`.
+
+> **Ancora l'incoerenza fra fratelli come strumento primario.** Quattro varianti dello stesso set, tre
+> modi diversi di dichiarare il breakpoint: due senza pin, uno ridondante, uno rotto. Nessuna
+> conoscenza del kit serviva per vedere che qualcosa non tornava — bastava metterle in colonna.
+
+Verifica in call separata: **794 pin, zero difetti**. E la geometria di `abstract/search` adesso è
+*derivata* invece che azzeccata: `lg` 1164, `md` 964, `sm` 744, `xs` **fluido 336/767** — i valori del
+container ribasati nell'atto 15.
+
+> **Sei righe, una misura.** Le righe di backlog nascono una alla volta, ognuna dal ciclo che l'ha
+> incontrata, e descrivono lo stesso oggetto da angoli diversi senza sapere l'una dell'altra. Quando
+> se ne accumulano diverse sullo stesso *carrier* — qui: le variabili e i loro riferimenti — la mossa
+> non è lavorarle in fila: è **censire il carrier per intero una volta** e vedere quante ne restano.
+> Ne è restata zero.
+
+---
+
+## Sessantaduesimo atto (05/08): 56 ghost che erano 8, e la differenza è una riga di codice
+
+La riga diceva «~20 ghost COMPONENT_SET: `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`,
+`MyPoste-1.10/*`». Ri-censito risolvendo il main di **tutte le 1562 istanze di primo livello** su
+tutte le page: **nessuna di quelle famiglie compare**. Sono morte con le page che ospitavano le loro
+istanze, come previsto — e la riga non è stata aggiornata.
+
+### La prima lettura ne dava 56, ed era sbagliata in modo pericoloso
+
+Il primo censimento usava la definizione ovvia: *ghost = `parent === null`*. Ha restituito **56 nomi**,
+e dentro c'erano `base/001b-arrow-forward-m`, `dettaglio/019a-plus-m`, `Badge-80x80/*`, `Carte/*`,
+`Hero/*` — cioè le **icone** e le **illustrazioni**, che stanno in altri file.
+
+> **Un main remoto ha `parent: null` esattamente come un ghost locale.** Non ha genitore *in questo
+> documento* perché non appartiene a questo documento. La definizione va congiunta: `parent === null`
+> **AND** `remote === false`. Senza quella seconda condizione il censimento propone di «sistemare»
+> 48 componenti che non sono nostri — ed è la stessa forma dell'errore che il §9 della skill segnala
+> al contrario: là un difetto vero finiva archiviato sotto «remoto», qui roba remota finisce sotto
+> «difetto». La stessa ambiguità, letta nelle due direzioni.
+
+I ghost veri sono **8**.
+
+### L'unico inequivocabile, migrato
+
+`link/default/lg/enabled` — 7 istanze vive su Containment, dentro le `heading` delle card. È una
+vecchia variante per-taglia di una famiglia che oggi non ha l'asse taglia, ed è alta **34** dove il
+vivo rende **24**: e 24 è il valore del kit per `.btn-link` (`core.css:10322` fissa `height: 1.5rem`).
+
+Migrate tutte e sette con `swapComponent`, etichette conservate, sizing riaffermata esplicitamente
+dopo lo swap (la trappola nota: `swapComponent` conserva la *sizing mode*, non la corregge). Verifica
+in call separata: 7 su `State=enabled`, altezza **24**, **zero istanze residue** — il ghost muore di
+non avere più riferimenti, che è il modo giusto di farlo morire.
+
+Le card si sono accorciate di 10px, ed è una **correzione**, non un effetto collaterale.
+
+### E il cancello ha trovato la tavola Containment in disordine da prima
+
+Gutter **428** fra due sezioni invece di 200, sezioni non in ordine alfabetico, e `Object related`
+con margini **40** invece di 80. Normalizzata e rifilata.
+
+Poi il punto 6 del cancello, quello sugli sfondi, ha dato un esito che non mi aspettavo: il grigio
+c'era su `Accordions` e `Cards` — dove **porta informazione**, perché i componenti sono bianchi — e
+mancava su `Tiles` e `Object related`, che hanno **componenti bianchi su fondo bianco**, cioè
+esattamente il caso che la regola vuole grigio. Non era il grigio a essere di troppo: era il bianco.
+Copiato il paint **dalla sezione grigia esistente** invece di scrivere `#EEEEEE` a mano, per non
+introdurre un secondo grigio a un valore di distanza — che è il difetto che la regola nomina per primo.
+
+---
+
+## Sessantatreesimo atto (05/08): non era un nodo mancante, era una distanza
+
+Prima delle sette voci basse autorizzate. La riga diceva «geometria del ✓ sul checkbox checked: testo
+a ~48px in Figma, 56 nel kit». I numeri veri sono **48 → 55,5**, e la causa non è quella che il nome
+della riga suggerisce.
+
+Il kit, misurato dal DOM commutando lo stato sull'esemplare vero:
+
+| | padding sinistro | spunta | inizio del testo |
+|---|---|---|---|
+| pillola spenta | 20 | nessuna | 21 |
+| pillola spuntata | **55,5** (`calc(3.5rem - 0.5px)`) | `::after` **assoluto** 24×24 a `left 20, top 4` | 56,5 |
+
+e nel passaggio la regola `core.css:5909` **nasconde l'icona di testa**.
+
+Figma modella la stessa cosa in un altro modo — la spunta è l'**icona di testa scambiata**, in flusso —
+e i due modelli danno la stessa resa **purché il gap sia giusto**. Il gap era **4**, che porta
+l'etichetta a `20 + 24 + 4 = 48`. Portato a **11,5** sulle due varianti `Checked=true`: etichetta a
+**55,5**, e la pillola cresce di 7,5 — che è giusto, perché nel kit la pillola spuntata *è* più larga
+(214,41 contro 178,91 sull'esemplare misurato).
+
+> **Due modelli diversi possono essere entrambi corretti, e allora il difetto non sta nel modello ma
+> in un suo parametro.** La riga cercava un nodo (la spunta) e il numero (56); il difetto era una
+> distanza (4 invece di 11,5) dentro una struttura che non andava toccata. Chi legge «Figma 48, kit
+> 56» pensa a un padding da correggere; il padding era già giusto.
+
+### Due difetti del kit, trovati nella stessa misura
+
+- **`.link-lever` ha `padding: 0.125px`** dove il gemello scrive `0.125rem` (`core.css:5920` contro
+  `:5850`). Misurato: quella pillola è alta **31,27** contro **35,02**, a parità di tutto il resto.
+  Figma **riproduce fedelmente il refuso**, ed è la cosa giusta finché il kit non lo corregge.
+- **`.lever .icon` è una regola senza markup**: dimensiona un'icona dentro la pillola, e **nessun
+  `.lever` del kit ne contiene una** — né in produzione né nella vetrina, dove sono tutti testo nudo.
+  Stessa famiglia di `ctrl-btn-*`. Ne segue che il booleano `Has icon` della chip **modella uno stato
+  che il kit non rende**, e per questo ho corretto **solo** il gap della spunta: quello dell'icona
+  spenta non si vede mai.
+
+### E una riga che ho deciso di NON eseguire
+
+«`.building-blocks/advantage` non emette nessuna classe `advantage-*` — rinominare per ciò che
+emette.» La descrizione del componente **nomina già le sue ancore, e sono due, per variante**:
+`type=level` → `.level-range .level-value`, `type=word` → `.price-info`/`.price-detail`. Con **75
+istanze**, rinominarlo con una sola di quelle classi sarebbe *più* sbagliato del nome generico.
+
+> La domanda vera non è il nome: è se due ancore debbano stare nello stesso componente. È
+> letteralmente la domanda che poneva l'ex `Box-Rack` — e là si è chiusa **ritirando** il componente.
+> Una riga che propone una rinomina sta proponendo la soluzione a un problema diverso da quello che
+> ha trovato.
+
+---
+
+## Sessantaquattresimo atto (05/08): l'icona che la library non ha, e il kit che dice cosa voleva
+
+Direttiva dell'utente, registrata in `CLAUDE.md`: **le icone si prendono sempre dalla library esterna**,
+mai importando asset nel file di libreria. Cambia l'esito di una voce che ne proponeva due.
+
+La riga diceva: «l'`Icon Type` delle 4 istanze di login non è il disegno del kit — nel kit l'icona è un
+`<img>` (`business-account.svg`), non un glifo dello sprite. Da decidere se **importare l'asset** o
+accettare un segnaposto». Con la direttiva, la prima opzione esce dal tavolo.
+
+Cercata la valigetta fra le **146 icone web** della library: **non c'è**. Il più vicino per significato
+sarebbe `base/027a-account-circle-m` o `dettaglio/080a-person-m`, e sarebbe la scelta sbagliata.
+
+### Ma il kit dice cosa voleva, e lo dice in un commento
+
+`login.shtml:55`, sopra l'`<img>`:
+
+```html
+<!--svg focusable="false">
+    <use xlink:href="/assets-da/core/img/iconset/sprite.svg#000a-placeholder-c" ...>
+</svg -->
+<img src="/assets-da/app/login/img/business-account.svg" alt="business-account">
+```
+
+L'autore del kit voleva **il glifo dello sprite**, ha messo il placeholder come segnaposto, e poi ha
+ripiegato su un SVG one-off fuori dal sistema. `dettaglio/000a-placeholder-c` **esiste** nella library.
+
+Le 4 istanze ora portano quel glifo, **dalla library**, e con l'icona **di testa** — che è dove sta nel
+kit (`<span class="icon me-1">` prima del testo), mentre prima portavano una freccia **avanti**, cioè
+il default di famiglia rimasto lì dopo una migrazione.
+
+> **Un segnaposto che si dichiara tale è più onesto di un glifo plausibile.** `account-circle` sarebbe
+> sembrato giusto a chiunque apra la tavola, e avrebbe **nascosto** che alla library manca un'icona che
+> il kit rende. `000a-placeholder-c` la tiene visibile — e per questo la lacuna diventa una richiesta
+> alla library invece di un difetto sepolto in un file di design.
+
+La guardia dello script lo mette per iscritto: rifiuta di scrivere se il componente scelto non ha
+`remote: true`, cioè se non viene dalla library esterna.
+
+Nuova voce: **alla library manca il glifo `business-account`** — richiesta a chi la possiede, non lavoro
+su questo file.
+
+---
+
+## Sessantacinquesimo atto (05/08): la direttiva estesa alle illustrazioni, e la variante che mancava
+
+### La regola, e la sua verifica immediata
+
+L'utente estende la direttiva: **icone e illustrazioni si prendono sempre dalla library esterna**.
+Scritta in `CLAUDE.md` col corollario per gli script — *una guardia che scrive un'icona o
+un'illustrazione deve rifiutarsi se il componente scelto non è `remote`* — e poi **misurata sul file
+com'è adesso**, perché una regola nuova senza una misura è un'intenzione.
+
+Cercati tutti i main locali il cui nome cade nei namespace della library (`base/`, `dettaglio/`,
+`myposte/`, `pilastri/`, `Badge-`, `Carte/`, `Hero/`, `.Asset/`, `Loghi`, …): **zero**. La regola era
+già rispettata.
+
+I **122 nodi con fill IMMAGINE** non la violano: sono **fotografie** — immagini di card, hero,
+banner, media block — cioè contenuto, non asset di library. Quarantasette stanno su `.backup` e
+muoiono con lei.
+
+> **Una regola nuova va misurata sul presente prima di essere applicata al futuro.** Se il censimento
+> avesse trovato violazioni, la direttiva sarebbe stata anche un lavoro da fare; avendone trovate
+> zero, è un vincolo da mantenere — e sono due cose diverse da scrivere nel piano. La distinzione che
+> ha reso il censimento sensato è **fotografia ≠ illustrazione**: la prima è contenuto e sta bene in
+> un fill locale, la seconda è un asset di sistema e deve arrivare per istanza.
+
+### La variante `active` della searchbar
+
+Ultima delle sette voci basse che fosse una difformità vera. Il set esponeva `default | filled`
+mentre `select` e `text-field` esponevano `active`: incoerenza fra fratelli, e il kit lo rende.
+
+Costruita clonando `default`: bordo **2px `#0047BB`** legato a
+`color/interaction/default/border/enabled`, più il `focus-ring` 3px `#E47701` con sporgenza `3/3/3/3`,
+lo stesso meccanismo delle altre dodici famiglie.
+
+Due trappole gestite: il clone **perde i `componentPropertyReferences`** — registrati *prima* di
+clonare e riattaccati dopo, altrimenti la property `placeholder` avrebbe smesso di pilotare il testo
+senza che niente lo segnalasse; e il ritaglio, tolto solo dopo aver provato che nient'altro sborda.
+
+E il template ha avuto bisogno di una riga in più, che è la parte istruttiva:
+
+> La regola specifica della searchbar, `.form-searchbar .form-control:focus` (`core.css:5130`), è
+> **vuota** — e il campo a fuoco passa lo stesso a 2px blu, perché il colore arriva dalla regola
+> generica. **Una regola vuota non è l'assenza di una regola: è l'assenza di una specializzazione**, e
+> la cascata continua a valere. È l'errore che avevo commesso nell'atto 52 aprendo una voce falsa, e
+> ora sta scritto nel template dove serve.
+
+Nota sul controllo: `tools/check_template_props.mjs` **non avrebbe visto** un `active` non mappato,
+perché confronta le property *lette* con quelle *dichiarate* — e la property `state` c'era già. È il
+**valore** a mancare, ed è una classe di difetto che quel controllo non copre.
+
+---
+
+## Sessantaseiesimo atto (05/08): 956 su 956, e il conto della riga era di nuovo sbagliato
+
+La riga diceva «scritte **202**, restano **707**». Censito: i token senza descrizione erano **565**, e
+di quelli **399 erano `.Personas`** — stringhe di contenuto (nomi, indirizzi, PAN, orari degli uffici),
+non token di design. Il buco vero era **166**.
+
+> **Un numero di backlog che somma cose diverse fa sembrare impossibile un lavoro fattibile.** «707
+> descrizioni da scrivere» è una voce che si rimanda per settimane; «166 token di design più una
+> collection di contenuto da etichettare in blocco» è un pomeriggio. La differenza non è di stima: è
+> che il primo numero **mescola due popolazioni** che vogliono trattamenti diversi.
+
+### Le 87 semantiche di colore: derivare ciò che è derivabile, ancorare il resto
+
+Per ognuna: ruolo (fondo / superficie / bordo / etichetta / icona), **catena di alias risolta** e
+valore finale, ambiti. Tutto meccanico, tutto vero per costruzione — la stessa logica per cui le
+etichette dei campioni si **rigenerano dal legame** invece di essere scritte a mano.
+
+E dove questa sessione aveva misurato l'ancora, l'ancora è entrata nel token: dieci su ottantasette
+portano ora classe e riga di `core.css`. Due esempi di ciò che diventa impossibile sbagliare dopo:
+
+- `color/neutral/60` dice **«è il bordo a riposo dei campi, NON il colore del disabilitato: quello è
+  `neutral/80`»** — cioè esattamente la confusione che aveva prodotto una voce di backlog falsa
+  (atto 52);
+- `color/interaction/default/label/hover` dice **«attenzione: sul kit l'hover dei text button non
+  cambia colore»**, che è il difetto dell'atto 49 scritto dove chi sceglie il token lo legge.
+
+### Le 79 responsive: la descrizione che trova il difetto mentre lo descrive
+
+Per ognuna: valori **per modo**, catena, ambiti. E un controllo dentro il generatore: se i valori dei
+modi coincidono, la descrizione lo dichiara — *«non varia lungo l'asse della collection, candidato a
+scendere»*. Ne ha trovati **36 su 79**.
+
+> **Un generatore di descrizioni è anche un censimento, se gli si fa confrontare i valori invece di
+> stamparli.** Non ho cercato i token costanti: li ho trovati scrivendo le loro descrizioni, e adesso
+> ognuno lo dice da sé a chi lo apre. È la stessa idea dello script di scrittura che stampa il valore
+> precedente (atto 52), spostata dal momento della correzione a quello della documentazione.
+
+### Le 399 `.Personas`: etichettarle in blocco è la risposta giusta, non una scorciatoia
+
+Descrizione di gruppo per famiglia (pagamento, ufficio postale, anagrafica, lavoro, contatti), con i
+valori delle due persone (`Anna` / `Salvatore`) e, soprattutto, la frase che conta: **«non è un token
+di design»**. `.Personas` è una collection privata di contenuto, serve a riempire le anteprime con dati
+coerenti invece che con Lorem ipsum, non va consumata dai componenti di libreria, e **i suoi valori non
+hanno un'ancora nel kit** — perché il kit non prescrive quali dati mostrare.
+
+Scriverne 399 su misura sarebbe stato lavoro senza informazione: il fatto rilevante su ognuna è lo
+stesso, ed è quello che le distingue da tutte le altre 557.
+
+**Verifica in call separata: 956 token, 956 descrizioni, zero senza.**
+
+---
+
+## Sessantasettesimo atto (05/08): due domande all'utente, e su una avevo sbagliato la premessa
+
+Quattro domande poste, quattro risposte. Due chiudono senza lavoro, e per la ragione giusta.
+
+### Il tema dark dell'header: la condizione non si verifica
+
+Risposta: **«se viene usato nel kit, bisogna farlo»**. È la formulazione corretta della domanda, e
+sposta il peso su una misura invece che su una preferenza.
+
+Le regole citate dalla riga (`core.css:8430-8579`) sono su **`#content-navbar`** — la navbar
+*secondaria* di pagina, non l'header del sito. E `#content-navbar` non è **mai** scuro: zero
+occorrenze di `mode-dark` su quell'id in `pages/` e in `includes-da/`.
+
+Verificato sul DOM delle **tre pagine di produzione** che usano `.mode-dark`, con **controllo
+positivo** — la classe c'è (1-3 elementi per pagina) e fa effetto (fondo `#0047BB`, testo bianco),
+quindi un «non lo trovo» qui non è un artefatto:
+
+| | esito |
+|---|---|
+| `#content-navbar` è `.mode-dark`? | **no**, su tutte e tre |
+| `#content-navbar` è **dentro** un `.mode-dark`? | **no** |
+| `<header class="sticky">` è dentro un `.mode-dark`? | **no** |
+| `.navbar-object` dentro un `.mode-dark` | **0 su 2** per pagina |
+
+`#content-navbar.mode-dark` è quindi una famiglia di regole **senza bersaglio** — la terza trovata in
+questa sessione, dopo `ctrl-btn-*` (handler JS senza elemento) e `.lever .icon` (regola senza markup).
+Segnalazione al kit, non lavoro Figma.
+
+### La «terza resa»: la domanda poggiava su una mia premessa sbagliata
+
+Avevo chiesto come modellare una terza resa a fuoco — bordo da trasparente a `#0047BB` su
+`button/text/*` a taglia default e su `button/icon` `Type=tertiary` — «che non è né `enabled` né
+`hover`». L'utente ha scelto una property BOOLEAN, che sarebbe stata la forma giusta **se la premessa
+fosse stata vera**.
+
+Non lo era. Il censimento delle varianti Figma ha mostrato che `hover` di `tertiary` porta **già**
+`#0047BB`, e a quel punto il sospetto era ovvio: avevo confrontato il fuoco con `enabled` e **mai con
+`hover`**. Rimisurato mettendo i due stati a confronto sulle stesse classi, ogni elemento da solo:
+
+| classe | fuoco == hover ? |
+|---|---|
+| `.btn-default` (taglia default) | **sì** |
+| `.btn-cta.btn-default` (tertiary, entrambe le taglie) | **sì** |
+| `.btn-primary` (controllo) | **sì** |
+| `.btn-xs.btn-default` | **no** — l'hover **sottolinea**, il fuoco no |
+
+Quel bordo blu **è** la resa dell'hover, già modellata da anni. Niente property nuova; anzi, **meno**
+lavoro: tolto l'anello anche dalle 4 varianti `enabled` di quelle famiglie, per la stessa ragione per
+cui era stato tolto a primary e secondary.
+
+E resta un dettaglio che nessuna delle due letture aveva: su `button/text/*` a **`Size=xs`** il fuoco
+è davvero «enabled + anello», e **`hover` + anello sarebbe sbagliato** — aggiungerebbe una
+sottolineatura che il fuoco non ha. La regola di composizione **dipende dalla taglia**, ed è scritta
+nel template.
+
+> **Una domanda posta bene su una premessa sbagliata produce una decisione sbagliata, e la colpa non è
+> di chi risponde.** La premessa era mia, veniva da un confronto incompleto (fuoco contro `enabled`),
+> ed era già stata smentita da un dato che avevo sotto gli occhi: la variante `hover` di `tertiary`
+> nel censimento portava il colore che io attribuivo a una «terza resa». **Prima di chiedere, chiedi
+> se la domanda regge** — e quando il file contraddice la tua premessa mentre prepari la modifica,
+> fermati lì.
+
+Le altre due risposte confermano quel che era già stato fatto: `State=hover` resta com'è, spiegato nel
+template; e `advantage` **segue il kit**, cioè va spezzato in due — lavoro aperto, 75 istanze.
+
+---
+
+## Sessantottesimo atto (05/08): «seguiamo il kit», e il kit dice non spezzare
+
+Ultima delle quattro risposte. La voce proponeva di spezzare `.building-blocks/advantage` perché
+«copre due ancore», e la direttiva era **seguire il kit**. Seguito, l'esito è l'opposto della proposta.
+
+### Le due ancore non sono due contenitori
+
+Il markup, negli include che la descrizione stessa citava:
+
+```html
+<!-- cards-detailed-recommended-01.html:26 -->
+<div class="advantage-detail-spec pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left">
+  <p class="price-info fs-small">A partire da</p>
+  <p class="price-detail text-emphasis"><span class="price-value">9</span>…</p>
+
+<!-- cards-detailed-levelrange-01.html:26 -->
+<div class="advantage-detail-spec pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left">
+  <div class="level-detail">
+    <p class="level-spec">…</p><ul class="level-range"><li class="level-value">…</li></ul>
+```
+
+**Lo stesso div, le stesse classi, due contenuti alternativi.** `.price-info` e `.level-range` non sono
+due ancore del componente: sono ciò che il contenitore ospita. Un contenitore, un componente — e l'asse
+`type` **è** la forma fedele.
+
+> **Una descrizione che nomina i contenuti al posto del contenitore genera la proposta di spezzare il
+> contenitore.** La voce di backlog non era sbagliata per disattenzione: era la conclusione corretta
+> della premessa che la descrizione le forniva. Correggere la descrizione era il lavoro; la
+> ristrutturazione non serviva.
+
+Rinominato `.building-blocks/advantage-detail-spec/contenitore`, che lo mette accanto ai due fratelli
+`/riga` e `/boxed` — già intitolati alla classe vera — e riscritta la descrizione perché nomini il
+contenitore, con i contenuti come *varianti* e non come ancore.
+
+### L'`id` Code Connect non segue il nome
+
+`id: 'building-blocks-advantage'` è rimasto. Non è una dimenticanza: è referenziato da **tre** altri
+template (`hero-scheda-prodotto-elenco`, `building-blocks-card-details-content`, `card-detailed-bg`)
+via `findConnectedInstance` e `codeConnectId()`, e cambiarlo li romperebbe **in silenzio** —
+`findConnectedInstance` restituisce un ErrorHandle *truthy*, non un errore.
+
+> **Il nome descrive, l'id referenzia.** Il primo deve seguire il kit; il secondo deve seguire i suoi
+> consumatori. Rinominarli insieme «per coerenza» avrebbe rotto tre template per un guadagno estetico.
+
+### E una misura che ribalta il ritratto del componente
+
+Delle 75 istanze: **69 su `type=value`**, **6 su `value small`**, e **zero** su `level`, `word`,
+`word small`. Cioè la descrizione nominava come ancore **proprio le due varianti che nessuno usa**, e
+non nominava affatto quella che ne ha 69.
+
+Le varianti a zero istanze **restano**: l'ancora è viva e di produzione — `gamma.shtml` include il
+markup del level-range. Zero istanze non è un argomento per ritirare (§9), e qui non lo è di sicuro.
+
+### Nota sul gate: ha segnalato un difetto che era del dato, non del file
+
+`check_template_props` ha riportato `Focus Ring` come «letta ma non dichiarata». Vero rispetto al
+**dump**, che era di stamattina — prima che la property esistesse. Rigenerato interrogando i 256
+node-id citati dai template, e il controllo torna pulito su **163 confronti** (93 saltati perché di un
+altro fileKey: le icone).
+
+> **Un controllo che confronta il codice con una fotografia del file invecchia con la fotografia.**
+> Il gate ha fatto esattamente il suo mestiere — ha trovato una divergenza fra template e componente —
+> ma la divergenza era fra template e *dump*. Rigenerare il dump è parte dell'esecuzione del gate, non
+> un passo separato: finché non lo è, ogni scrittura di property produce un falso positivo al giro dopo.

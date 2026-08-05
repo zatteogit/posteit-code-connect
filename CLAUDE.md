@@ -21,6 +21,18 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di
   contenuto **e stati dinamici** (scroll/JS: gli stati sticky esistono solo
   scrollando). La «spazzatura» può essere un pezzo vero del kit modellato male.
+- **Icone E ILLUSTRAZIONI si prendono SEMPRE dalla library esterna**
+  (`wh4cIS4loTocyflgpCl1ce`), mai importando asset nel file di libreria. Là stanno sia le
+  icone (`Icone Web`, 146; `Icone App`) sia le illustrazioni (`Illustrazioni Web`,
+  `Illustrazioni APP`, `Illustrazioni Cross`, `Assets`, `Loghi`). In questo file devono
+  arrivare come **istanze di main remoti** (`remote: true`), mai ricostruite o incollate.
+  Se il kit usa qualcosa che la library non ha — succede: `business-account.svg` di
+  `login.shtml` è un `<img>` one-off fuori dallo sprite — la risposta non è importarlo ma
+  **segnalare il buco a chi possiede la library**, e nel frattempo usare un segnaposto
+  **che si dichiari tale** (`dettaglio/000a-placeholder-c`). Un glifo plausibile ma
+  sbagliato nasconde la lacuna; un segnaposto la tiene visibile. Corollario per gli script:
+  una guardia che scrive un'icona o un'illustrazione deve **rifiutarsi se il componente
+  scelto non è `remote`**.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
 - Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
   «distinti per ambito» vuol dire **un asse `area`, non un componente per
@@ -312,8 +324,37 @@ su page vive (80 restano su Backup, muore con quella). Il ghost sbagliava anche 
 Ne esce una voce nuova: **`link/default` è 28 dove il kit rende 24** (padding 2+2 contro
 `padding:0`), legato a variabili e con consumatori in tutto il file.
 
-**Restano**: bottoni on-*; rename Code Connect; rifacimento Backup e di «Pagine di
-esempio» (svuotata dall'utente); conversione Pagine → frame (PIANO.md cap. 5).
+**Restano**: bottoni on-* (10 istanze `on-dark` vive, tutte su Containment); rename Code
+Connect — che ora ha una lista: **19 template su 168 puntano a set fantasma**; rifacimento
+Backup e di «Pagine di esempio» (svuotata dall'utente); conversione Pagine → frame
+(PIANO.md cap. 5), che decide 9 di quei 19.
+
+## Il tag è una property, non un asse (05/08, atto 42)
+
+Il **Parcheggio 10 è chiuso**. La parte distruttiva era già stata fatta il 31/07 (`button/href`
+sciolto); mancava la costruttiva: `Is Link`, BOOLEAN **non visiva** (default `true`) sugli 8 set
+che emettono `.btn`, letta dagli 8 template Code Connect → `<a href>` oppure
+`<button type="button">`. Nel kit entrambi i tag sono di produzione (199 `<a>` / 73 `<button>`;
+su `btn-cta` il `<button>` è maggioranza). Misure in `scratchpad/kit-misure-tag-a-button.md`,
+da non ri-derivare: **22 combinazioni di classe su 23 identiche** fra i due tag a 375·768·992·1200
+su 49 proprietà; l'unica eccezione è `.btn-overlay`, che non dichiara `background` e quindi su
+`<button>` lascia passare il `buttonface` dell'UA — classe che nel kit sta solo su `<a>`.
+
+> **Un confronto fra due fratelli non isola niente in un kit che ha regole sui fratelli.**
+> Misurando `<a>` e `<button>` affiancati, due combinazioni su ventuno davano 8px di padding in
+> più al secondo: sembrava il tag, era `.btn + .btn-xs.btn-default:not(.btn-cta)`
+> (`core.css:9974`). Il controllo costa una riga — invertire l'ordine — e la differenza segue
+> la **posizione**. Misurare ogni elemento **da solo** è l'unica forma valida.
+
+> **Un documento di consegne invecchia più in fretta del file che descrive.** La voce in cima a
+> `HANDOFF.md` («approvato e mai eseguito, 597 istanze href») era falsa da quattro giorni, e il
+> numero comprendeva 550 istanze su una page poi svuotata. **Ri-censisci la voce prima di
+> eseguirla**, anche quando è la tua stessa lista.
+
+> **Un gate citato non è un gate eseguito.** `npx tsc --noEmit` dava 10 errori mentre l'HANDOFF
+> prometteva «nessun errore»; e un `node-id` che non risolve può essere semplicemente **di un
+> altro file** (le 93 icone stanno su `wh4cIS4loTocyflgpCl1ce`): un censimento sui node-id va
+> chiavato per **fileKey**.
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4

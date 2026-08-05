@@ -15,7 +15,7 @@ i commenti che dicono a cosa serve ogni pezzo.
 ```
 <body id="…" class="no-js">
   <nav id="skiplink">          ← [NON IN FIGMA] tre link di salto
-  <header class="sticky">      ← header/pubblica | header/privata | header/VOL-…
+  <header class="sticky">      ← header (area=public | my | vol)
     <div class="sticky-wrap">
     <div id="content-sites-menu">
   <main id="accessibility-anchor" tabindex="-1">   ← [NON IN FIGMA] l'ancora
@@ -63,22 +63,22 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 
 | Famiglia | Header | Intestazione | Corpo |
 |---|---|---|---|
-| Homepage | `header/pubblica` | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
-| Area clienti | `header/privata` | `abstract/my-poste` | caroselli orizzontali di card |
-| Profilo / bacheca / conti | `header/privata` | `abstract/profilo-PosteId`, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
-| Scheda prodotto | `header/pubblica` | `hero/scheda-prodotto/{base,elenco,boxed,tabella}` | sezioni prodotto, vantaggi, banner |
-| Ricerca | `header/pubblica` | `abstract/search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
-| Login | `header/VOL-…` (navbar ridotta) | `abstract/login` | blocchi modalità di accesso |
-| Moduli e flussi | `header/VOL-…` | `abstract/vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
-| Esito | `header/VOL-…` | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
+| Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
+| Area clienti | `header` (area=my) | `abstract/my-poste` | caroselli orizzontali di card |
+| Profilo / bacheca / conti | `header` (area=my) | `abstract/profilo-PosteId`, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
+| Scheda prodotto | `header` (area=public) | `hero/scheda-prodotto/{base,elenco,boxed,tabella}` | sezioni prodotto, vantaggi, banner |
+| Ricerca | `header` (area=public) | `abstract/search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
+| Login | `header` (area=vol, navbar ridotta) | `abstract/login` | blocchi modalità di accesso |
+| Moduli e flussi | `header` (area=vol) | `abstract/vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
+| Esito | `header` (area=vol) | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
 
 Due cose che il modello Figma sbaglia e che vale la pena correggere quando si
 ricostruiscono le pagine:
 
-- **`Login Template` dichiara `header/pubblica`**, ma nel kit il login usa la
+- **`Login Template` dichiara `header` con area=public**, ma nel kit il login usa la
   navbar ridotta. È una scelta voluta: in un'autenticazione non si offre la
   navigazione del sito.
-- **`template-myposte` dichiara `header/pubblica`**, ma l'area clienti usa
+- **`template-myposte` dichiara `header` con area=public**, ma l'area clienti usa
   quella privata.
 
 ---
@@ -136,3 +136,10 @@ Restano invece validi, e vanno tenuti:
 Da spostare fuori da qui: **`template-modale`** è l'unico dei trenta che sia un
 componente riusabile e non una pagina. Va in Section o in Feedback, senza il
 prefisso `template-`.
+
+> ⚠ **Nota del 05/08.** I nomi degli header in questo documento sono stati aggiornati alla
+> famiglia unica: dal 31/07 esiste **un solo set `header`** con gli assi `area` (public · my ·
+> vol) × `logged-user` × `sticky-cta` più il booleano `show-top-bar`, e i vecchi
+> `header/pubblica`, `header/privata`, `header/VOL-…` non esistono più. Le due osservazioni
+> qui sotto — «dichiara la testata pubblica ma il kit ne usa un'altra» — restano vere e ora
+> si esprimono come un valore sbagliato dell'asse `area`, non come un componente sbagliato.

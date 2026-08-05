@@ -1,7 +1,27 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=631-4648
 // source=kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
-// component=.building-blocks/advantage
+// component=.building-blocks/advantage-detail-spec/contenitore
 import figma from 'figma'
+
+// RINOMINATO il 05/08: il componente si chiamava `.building-blocks/advantage`,
+// nome vago da cui era nata una voce di backlog che proponeva di spezzarlo in
+// due perché «copre due ancore». Misurato il kit, le due ancore sono i due
+// CONTENUTI alternativi di **un solo contenitore**: `div.advantage-detail-spec`
+// (`col-xs-6 col-sm-4`, con `pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5
+// border-sm-left`) ospita o la forma prezzo — `p.price-info` + `p.price-detail`
+// con `.price-value`/`.price-supvalue`/`.price-currency` — oppure la forma
+// livello — `div.level-detail` + `ul.level-range > li.level-value`. Stesso div,
+// stesse classi, in `cards-detailed-recommended-01.html:26` e
+// `cards-detailed-levelrange-01.html:26`. Un contenitore, un componente:
+// l'asse `type` è la forma fedele, e spezzarlo sarebbe stato allontanarsi dal kit.
+//
+// ⚠ L'`id` Code Connect resta **`building-blocks-advantage`** anche dopo la
+// rinomina, e non è una svista: è referenziato da tre altri template
+// (`hero-scheda-prodotto-elenco`, `building-blocks-card-details-content`,
+// `card-detailed-bg`) via `findConnectedInstance` / `codeConnectId()`, e
+// cambiarlo li romperebbe **in silenzio** — `findConnectedInstance` torna un
+// ErrorHandle truthy, non un errore. Il nome Figma descrive, l'id **referenzia**:
+// il primo segue il kit, il secondo segue i suoi consumatori.
 
 const instance = figma.selectedInstance
 
