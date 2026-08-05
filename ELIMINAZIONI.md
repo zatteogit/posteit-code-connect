@@ -3564,3 +3564,65 @@ i temi**. Nuova voce **alta** in `PIANO.md`, ed è il vero prerequisito del riti
 > esiste» che sarebbe stato falso per metà: su un elemento l'hover non si era proprio attivato.
 > **Una prova negativa senza un caso positivo nella stessa passata non è una prova** — ed è la
 > terza volta che questa regola cambia una conclusione.
+
+---
+
+## Quarantanovesimo atto (05/08): l'hover inventato, il colore che non esiste, e il ritiro che arriva ultimo
+
+Il ritiro degli `on-dark` è finito, ma nessuno dei passi che l'hanno permesso era una
+migrazione: erano tre **difetti di valore** in fila, ognuno trovato mentre si verificava il
+precedente.
+
+### 1. L'hover, e un'incoerenza dentro la stessa famiglia
+
+Misurato col mouse vero e con **controllo positivo** (la sottolineatura che il kit aggiunge:
+senza quella, un «non cambia» non prova che l'hover si sia attivato), il kit **non cambia il
+colore in hover**: `.btn-default` resta #0047BB a light e **bianco** a dark; `.btn.btn-link`
+resta **#0047BB** — non il `#4270E4` che il CSS dichiara alla riga 10332. Qualcosa lo
+sovrascrive, e la descrizione del componente in Figma asseriva il valore del **CSS**, non
+quello reso.
+
+Ma la lettura variante per variante ha ristretto il difetto: `on-light` e `on-dark` legavano
+**già** il token giusto, e `on-white` lo legava su due varianti su quattro. Non era una
+famiglia sbagliata: era **un'incoerenza fra fratelli**, che si vede senza bisogno di alcun
+riferimento esterno. Ripuntate le tre letture sbagliate.
+
+### 2. Il colore che nel kit non esiste
+
+Verificando il `pressed` è saltato fuori il difetto più grosso della giornata. I tre token
+`interaction/default/{background,border,label}/pressed` aliasavano `color/blue/25` = **#03338F**
+— e quel valore compare **zero volte** in tutti i css e scss del kit. **#00297A** invece
+compare 5 volte in `core.css`, è dichiarato in `dls/_variables.scss`, ed è esattamente il colore
+degli `:active` di primary, secondary e default (`core.css:10210-10236`).
+
+> **L'errore non era nella primitiva ma nella scelta del gradino**: `color/blue/20` esisteva già
+> col valore giusto. Ripuntare i tre alias ha spostato **29 nodi in 4 famiglie**, e la guardia
+> ha asseritо *entrambi* i valori — quello che si lascia e quello su cui si va — prima di
+> scrivere.
+
+E la firma che l'ha trovato è quella già scritta nella skill: **un numero che il kit non rende
+mai è una prova più forte di uno che rende.**
+
+### 3. Il pressed del text button cambia col tema
+
+Ultimo residuo: a light il text button premuto è #00297A, a dark è **bianco**
+(`core.css:10268-10275`). Un token costante non può dirlo: creati
+`Theme:interaction/{label,border}-pressed` (#00297A / bianco) e ripuntate le 5 letture — due
+delle quali legavano perfino `label/hover` **su una variante pressed**, cioè lo stato sbagliato
+oltre al valore.
+
+### Il ritiro, finalmente
+
+`button/text/on-dark` ritirato (16 varianti), 5 istanze migrate su **`on-white`** — il gemello
+che lega lo stesso token dell'etichetta — col pin `Theme=dark` ri-applicato sull'istanza e
+verificato: etichetta **bianca**, geometria 84×36 invariata, zero residui. Con
+`button/default/on-dark` dell'atto 48 fanno **due set e 32 varianti** in meno, e i template
+corrispondenti rimossi.
+
+Resta `button/icon/on-dark`: zero istanze, ma **la ridondanza non è misurata** — e dopo tre
+sorprese di fila non la do per scontata.
+
+### Cancello
+
+`tsc` 0 errori; `parse` exit 0, **257** template, zero duplicati; `check_template_props` pulito;
+tavola Action riletta in call separata dopo ogni eliminazione.

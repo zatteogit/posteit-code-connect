@@ -1320,25 +1320,21 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
    chiamava «modellazione» è stata decisa lì, dagli assi. Ri-misurato il 05/08: il set è
    ghost con **536 istanze e ZERO vive**, tutte dentro altri ghost, e muore con loro.
    Il numero «81» non è mai stato aggiornato dal giorno in cui è stato scritto.
-3. **Ritiro dei set `on-dark`** — **eseguito a metà il 05/08, e la metà mancante ha una
-   ragione misurata.** La scheda lo chiamava «modellazione»; misurato, era prima un
-   **difetto** da correggere e poi un ritiro.
-   **FATTO — `button/default/on-dark` ritirato** (16 varianti). Prerequisito: `on-light`
-   legava il fondo del secondary a `Theme:surface`, che a dark vale **#000000**, un nero che
-   il kit non dipinge mai; corretto con `Theme:interaction/background-secondary` (#FFFFFF /
-   trasparente) e `Semantic:…/background/secondary-disabled` (#FFFFFF costante). Poi le **5
-   istanze** migrate su `on-light` col pin `Theme=dark` ri-applicato **sull'istanza** — è lì
-   che stava, non su un antenato — e verificate: #FFFFFF / #FFFFFF / etichetta #0047BB,
-   esattamente la misura del kit. Template `button-default-on-dark` rimosso, la nota sul
-   contesto `.mode-dark` è confluita in quello chiaro.
-   **NON FATTO — `button/text/on-dark` resta, e va tenuto.** Il gemello chiaro è
-   `button/text/**on-white**`, non `on-light`: legano lo **stesso token** per l'etichetta
-   (`interaction/label`), mentre `on-light` usa `text`, che è la famiglia a etichetta neutra.
-   Ma `on-white` risolto a dark coincide con `on-dark` solo su **10 varianti su 16**: sulle 6
-   di hover/pressed dà `#4270E4` dove il kit dà **bianco** (`core.css:10260-10275`, misurato
-   col mouse vero). Ritirare ora perderebbe la resa giusta — lo stesso errore evitato sul
-   secondary. Prima va chiuso il difetto qui sotto.
-   **NON VERIFICATO — `button/icon/on-dark`**: zero istanze, ma la ridondanza non è misurata.
+3. **Ritiro dei set `on-dark`** — **eseguito il 05/08 per i due set con consumatori**, e ogni
+   passo è stato preceduto da una correzione, non da una migrazione. La scheda lo chiamava
+   «modellazione»: era una catena di **difetti di valore**, e il ritiro è arrivato ultimo.
+   - **`button/default/on-dark` ritirato** (16 varianti, 5 istanze migrate). Prerequisito: il
+     fondo del secondary legava `Theme:surface` = **#000000** a dark, che il kit non dipinge
+     mai. Corretto con due token di ruolo.
+   - **`button/text/on-dark` ritirato** (16 varianti, 5 istanze migrate su
+     `button/text/**on-white**` — il gemello che lega lo **stesso** token dell'etichetta).
+     Prerequisiti, tutti misurati dal DOM: l'**hover era inventato** (Figma dava `#4270E4`, il
+     kit non cambia colore); il **`pressed` valeva un colore che il kit non ha** — vedi sotto;
+     e il pressed del text button **cambia col tema** (#00297A a light, bianco a dark), quindi
+     ha avuto due token per modo. Dopo le correzioni: `on-white` risolto a dark coincide con
+     `on-dark` su **16 varianti su 16**, e a light il pressed resta #00297A.
+   - **`button/icon/on-dark` resta**: zero istanze, ma la ridondanza **non è misurata** e
+     dopo tre sorprese di fila non la do per scontata.
 
     **Direzione approvata dal team il 30/07.** Assorbe le voci 2 e 3 e il destino di
     `button/href`: **un'unica famiglia Button** che assorbe gli assi unici
@@ -1381,6 +1377,8 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| ~~**L'hover dei text button e dei link è inventato**~~ | — | — | **CORRETTO il 05/08** (atto 49) insieme a un difetto più grosso trovato di fianco. L'hover: il kit **non cambia colore** — `.btn-default:hover` resta #0047BB a light e bianco a dark, `.btn.btn-link:hover` rende #0047BB e non il #4270E4 che il CSS dichiara alla riga 10332 (**il DOM decide**). Ripuntate le sole letture sbagliate: due varianti di `on-white` e l'hover di `link/default` — `on-light` e `on-dark` legavano già il token giusto, cioè **un'incoerenza fra fratelli dentro la stessa famiglia**, che è il segnale più forte. Resta aperto un dettaglio: il kit aggiunge la **sottolineatura** in hover anche al text button, e in Figma ce l'ha solo il link; portarla richiede un text style, perché gli `styledTextSegments` sono condivisi fra varianti che condividono la property TEXT |
+| ~~**Il colore `pressed` dei bottoni non esiste nel kit**~~ | — | — | **CORRETTO il 05/08** (atto 49), ed è la lezione «indicizza per valore» al suo punto più netto: i tre token `interaction/default/{background,border,label}/pressed` aliasavano `color/blue/25` = **#03338F**, valore che compare **zero volte** in tutti i css/scss del kit, mentre **#00297A** compare 5 volte in `core.css` ed è dichiarato in `dls/_variables.scss` — esattamente sugli `:active` di primary, secondary e default. L'errore non era nella primitiva ma nella **scelta del gradino**: `color/blue/20` esisteva già col valore giusto. Ripuntati i tre alias; **29 nodi** in 4 famiglie ora rendono #00297A |
 | **L'hover dei text button e dei link è inventato** | S | **alta** | **Misurato il 05/08 col mouse vero e con controllo positivo** (la sottolineatura che il kit aggiunge prova che l'hover si è attivato — senza quel controllo un «non cambia» non vale niente). Il kit: `.btn-default` in hover **non cambia colore** — resta #0047BB a light e **bianco** a dark, e aggiunge la sottolineatura; `.btn.btn-link` in hover rende **#0047BB**, non il `#4270E4` che il CSS dichiara alla riga 10332 (qualcosa lo sovrascrive: **il DOM decide**, e la descrizione del componente asserisce il valore del CSS). In Figma entrambe le famiglie legano `color/interaction/default/label/hover` = #4270E4: **hover inventato**, in tutti e due i temi. È anche ciò che blocca il ritiro di `button/text/on-dark` |
 | ~~**`.building-blocks/list/item` non ha un parametro per il glifo**~~ | — | — | **FATTO il 05/08** (atto 47): aggiunta la property INSTANCE_SWAP `Icon Type`, agganciata alla **sola** variante `family=icon` — nelle altre il glifo non è contenuto ma **semantica della famiglia** (`check` porta la spunta, `arrow` la freccia, `file` il documento), e renderlo scambiabile sarebbe stato un parametro che invita a sbagliare. Misurato: nel kit i glifi sono **tre** (`064a-sim-card-m`, `066a-credit-card-m`, `070a-local-shipping-2-m`, 4 occorrenze ciascuno) — esattamente quelli del vecchio enum: i valori erano giusti, mancava la property. Il template ora **deriva il nome del file dal `codeConnectId()`** dell'istanza scambiata invece di riscriverlo |
 | ~~**`text-field` ha il booleano dell'icona ma non lo swap**~~ | — | — | **FATTO il 05/08** (atto 47): aggiunta la property INSTANCE_SWAP `Icon Type` e agganciata a **tutte e 16** le varianti. Il nodo `Icon` c'era già ovunque, identico e non esposto: mancava solo il parametro. Ripristinata l'emissione dell'`.input-group-addon`, che senza icona risolta cadeva **per intero** — accendere `has-trailing-icon` non emetteva niente |
