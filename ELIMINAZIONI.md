@@ -2758,3 +2758,68 @@ dei non selezionati. L'atto 31 aveva corretto **l'atomo**, e la verifica aveva l
 
 `figma connect parse` esce 0 su **262** template; sezione `Toggles` rifilata (era a **−48**
 di margine inferiore dopo le quattro varianti nuove); page `Input` a norma.
+
+---
+
+## Trentaseiesimo atto (05/08): i bottoni, dove due lotti indipendenti indicavano lo stesso punto
+
+Misure in `scratchpad/kit-misure-bottoni.md`: **54 pagine × 6 larghezze = 6.288 misure** su
+1.048 nodi `.btn`, più 1.670 bottoni per l'aritmetica delle larghezze e 353 misure di stato.
+
+### Le altezze vere, e da dove vengono
+
+| taglia | h | meccanismo |
+|---|---|---|
+| `.btn` default | **52** | `height: 3.25rem` esplicita — e coincide con `46+2+2+1+1` |
+| `.btn-xs` | **36** | `height: auto` → **dalla somma** `30+2+2+1+1` |
+| `.btn.btn-link` | **24** | esplicita, e la somma torna (padding 0) |
+| `.btn-xs.btn-cta` | **30** | dal contenuto: **l'icona 24 batte la line-height** |
+| `.btn-addon` | **26** | dal contenuto: icona 24 + due bordi |
+
+> **`.btn` è `inline-flex`, quindi la `line-height` è solo *uno* dei candidati all'altezza.**
+> È il motivo per cui `.btn-xs` e `.btn-responsive` danno entrambe 36 sul testo e **non sono
+> la stessa taglia**: su un bottone di sola icona la prima fa 30 e la seconda no.
+
+### Il verdetto sui due indizi, e sono la stessa cosa vista due volte
+
+- **50 contro 52**: mancano `1+1` di **bordo**. `.btn-default` ha il bordo *trasparente*, e
+  chi ha costruito il componente non l'ha visto — ma `.btn-primary` porta lo stesso bordo,
+  dello stesso colore del fondo.
+- **28 contro 36**: i 28 non sono un arrotondamento, sono **l'altezza naturale di `link`**
+  (`24+2+2`). Misurato dentro Figma: la label di `button/text` xs vestiva **16/24** — la
+  tipografia del link — dove `button/default` xs veste **14/30**, e mancava il bordo. È la
+  **stessa fusione dell'atto 16**, `.btn-xs.btn-default` con `.btn.btn-link`, vista stavolta
+  sull'altezza invece che sul raggio; e l'87 di larghezza contro 53,06 la conferma.
+
+Corrette **36 varianti** (i tre `button/text/*`): stile `component/button/label/xs` 14/30 e
+bordo 1px trasparente → **28 → 36**, e le altezze delle famiglie ora leggono
+`default → 52, xs → 36` come il kit. Raggio d'azione: 125 istanze.
+
+> **Il difetto aveva una firma, e la firma diceva la causa**: un'altezza che manca di
+> esattamente 2px su un bottone che ha un bordo trasparente non è un valore sbagliato, è un
+> bordo non visto. Cercare *quale somma* dà il numero sbagliato è più veloce che confrontare
+> il numero giusto.
+
+### E il bottone della modale non era di una libreria esterna
+
+Il template diceva «`single-button/on-light` è di una LIBRERIA ESTERNA, senza Code Connect».
+Misurato: `remote: false`, `parent: null` — è un **ghost locale**, con **609 istanze**, di cui
+**73 vive**. I 50px del footer venivano da lì.
+
+Migrati i **12 della modale** su `button/default/on-light` (`Type=text` → **secondary**, che
+è ciò che `.btn.btn-default` è davvero): footer **90 → 92**, bottoni a **52**, etichette
+conservate, larghezze 95 e 158 contro i 94,06 e 157,91 misurati.
+
+**Restano 61 istanze vive del ghost**, e la mappatura è già scritta: Section 35 `primary/default`,
+16 `secondary/default`, 4 `text/default`, 5 `primary/xs` (di cui 4 senza label → famiglia
+icona), Input 1. Non sono un residuo di questo lotto ma un lotto suo, perché ogni swap cambia
+la geometria di una composizione viva e va verificato lì.
+
+> **«È di una libreria esterna» è una diagnosi che chiude la questione, ed è quella da
+> ricontrollare per prima.** Bastava leggere `remote`. Una nota che assolve non viene
+> riletta da nessuno.
+
+### Cancello
+
+Board `Action`, `Overlays` e `Input` riverificate in call separata: tutte e tre a norma
+(`Button groups` rifilata, era a 116 di margine inferiore dopo la crescita delle varianti).
