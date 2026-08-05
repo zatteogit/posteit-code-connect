@@ -33,6 +33,17 @@ const kind = instance.getEnum('kind', {
   basic: 'modal-basic',
 })
 
+const title = instance.getString('title')
+
+// Il contenuto dell'intestazione cambia con la forma: `.modal-title` è un <h2>
+// 26/37,14/700, mentre in `.modal-basic` il kit rende uno
+// `<span class="kind text-note mt-2 block">` 16/24/400 #5D5E61
+// (cerca-spedizioni.shtml). Non è lo stesso elemento con un colore diverso.
+const heading =
+  kind === 'modal-basic'
+    ? figma.code`<span class="kind text-note mt-2 block">${title}</span>`
+    : figma.code`<h2 class="modal-title" id="modal-01-label">${title}</h2>`
+
 // L'icona di chiusura è un'istanza dello sprite già mappata: la risolvo per id
 // Code Connect invece di riscrivere l'<svg>. `findConnectedInstance` torna un
 // ErrorHandle truthy in caso di fallimento, non `null`: per questo il controllo
@@ -52,9 +63,14 @@ if (closeIcon && closeIcon.type === 'INSTANCE') {
 //    l'1.42857143 di Bootstrap) e non 37; e la struttura, che non è un
 //    auto-layout a due colonne ma un titolo a piena larghezza sotto un
 //    `float: right`.
-// 1) MANCA IL TITOLO. Non c'è nessuna property TEXT per il `.modal-title`, che è
-//    l'unico contenuto dell'intestazione. Emetto un segnaposto. Serve una
-//    property `title`.
+// 1) ~~Manca il titolo~~ AGGIUNTA il 05/08 la property TEXT `title`, agganciata a
+//    entrambe le forme: su `kind=default` veste l'`<h2 class="modal-title">`, su
+//    `kind=basic` lo `span.kind.text-note`, che è il testo dell'intestazione in
+//    quella forma.
+// 1b) LA CLASSE `.modal-basic` NON STA QUI. Sta sul `.modal` radice, che è emesso
+//    dal genitore: questo atomo può cambiare il proprio contenuto (h2 → span) ma
+//    non può dichiarare la classe che ne produce la resa. `kind` viene quindi
+//    esposta in metadata.props e letta dal genitore.
 // 2) IL BOTTONE DI CHIUSURA PRECEDE IL TITOLO NEL DOM. Visivamente sta a destra,
 //    ma nell'ordine di lettura viene per primo: chi naviga da tastiera o con uno
 //    screen reader incontra "Chiudi" prima di sapere in che modale si trova. È
@@ -75,10 +91,10 @@ if (closeIcon && closeIcon.type === 'INSTANCE') {
 //    Bootstrap 5. Non è un problema oggi, ma è un vincolo di versione da tenere
 //    presente in un eventuale aggiornamento del kit.
 export default {
-  example: figma.code`<div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Chiudi"><span class="icon">${closeIconCode}</span></button><h2 class="modal-title" id="modal-01-label">Titolo della modale</h2></div>`,
+  example: figma.code`<div class="modal-header"><button type="button" class="close" data-dismiss="modal" aria-label="Chiudi"><span class="icon">${closeIconCode}</span></button>${heading}</div>`,
   id: 'atoms-modal-header',
   metadata: {
     nestable: true,
-    props: { kind },
+    props: { kind, title },
   },
 }

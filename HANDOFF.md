@@ -36,7 +36,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   **Aperture chiuse subito dopo** (atto 34): asse `form = default | lg | basic` con matrice
 >   **sparsa** — `form=lg` solo a md e lg, perché sotto 992 una `.modal-lg` è larga quanto una
 >   normale — più `show-header` e `kind` sull'header. La sparsità **è** il modo in cui la
->   matrice dice la regola.
+>   matrice dice la regola. E, su osservazione dell'utente, **`SLOT Body` e `SLOT Actions`**:
+>   una modale contiene di tutto, e nel kit `.modal-body`/`.modal-footer` non hanno nessun
+>   contratto sul contenuto.
+>   ⚠ **`createSlot()` su un component set crea una property per variante** (10 varianti →
+>   16 slot omonimi nel pannello). Si unificano puntando ogni nodo `SLOT` alla stessa chiave
+>   con `componentPropertyReferences = { slotContentId }`, come già fanno `tab/tab` e
+>   `progress-bar`: **quando l'API non offre l'operazione, cercala in un componente del file
+>   già costruito bene.**
 > - **Restano nel perimetro**: `.pattern/card/wizard`, `.atom/slider-item`,
 >   `.atom/table/caption`.
 >

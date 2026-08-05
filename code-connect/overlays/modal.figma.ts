@@ -44,10 +44,15 @@ const header = child('atoms-modal-header')
 //    del body da 16 a 8 (core.css:9800-9808), e nel kit non ha footer. È l'unica
 //    forma che una pagina di **produzione** renda davvero.
 // 4b) La modale **senza header** (login.shtml) è il BOOLEAN `show-header`.
-// 5) NESSUN TESTO HA UNA PROPERTY: né il contenuto del body né le label dei due
-//    bottoni del footer. Emetto segnaposto. E nel kit quei bottoni sono in
-//    inglese ("Close", "Save changes"): li emetto in italiano e segnalo la
-//    correzione al kit.
+// 5) ~~Nessun testo ha una property~~ RISOLTA il 05/08, e non con delle property
+//    TEXT ma con **due SLOT**: `Body` e `Actions`. Una modale può contenere
+//    qualunque cosa — nel kit `.modal-body` e `.modal-footer` non hanno nessun
+//    contratto sul contenuto — quindi la differenza è «cosa ci metti dentro»,
+//    che è la definizione di uno slot e non di una property. Il contenuto della
+//    demo (h3 + p, e i due bottoni) resta come default dello slot.
+//    Nota: nel kit quei bottoni sono in inglese ("Close", "Save changes"): li
+//    emetto in italiano e segnalo la correzione al kit.
+//    `form=basic` non ha `Actions`, perché nel kit quella forma non ha footer.
 // 6) `single-button/on-light` è dichiarato fra le dipendenze ma è di una LIBRERIA
 //    ESTERNA, senza Code Connect. Nel kit i bottoni del footer sono
 //    `btn btn-default` e `btn btn-primary`, cioè `button-group/default` di questo

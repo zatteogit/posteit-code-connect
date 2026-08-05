@@ -2672,3 +2672,36 @@ esterno. Il lavoro era stato fatto e la voce non era stata aggiornata.
 
 Board `Overlays` riletta in call separata: due sezioni, margini 80/80/80/80, zero
 sovrapposizioni. `figma connect parse` esce 0 su **262** template.
+
+### Postilla all'atto 34: gli slot, e come si condividono su un set
+
+Osservazione dell'utente: **una modale può contenere di tutto**, quindi il corpo non è
+contenuto da disegnare ma contenuto da ospitare. Nel kit `.modal-body` e `.modal-footer` non
+hanno **nessun** contratto sul contenuto: la differenza è «cosa ci metti dentro», che è la
+definizione di uno **slot** e non di una property TEXT.
+
+Aggiunti `SLOT Body` (tutte e 10 le varianti) e `SLOT Actions` (le 6 che hanno un footer —
+`form=basic` nel kit non ce l'ha), col contenuto della demo come default. Più la property
+TEXT `title` sull'header, agganciata a **entrambe** le forme: su `kind=default` veste
+l'`<h2 class="modal-title">`, su `kind=basic` lo `span.kind.text-note`, che è il testo
+dell'intestazione in quella forma.
+
+> **`createSlot()` su un component set crea uno slot per variante, cioè una property per
+> variante.** Dieci varianti hanno prodotto **dieci** property `Body` e sei `Actions`: nel
+> pannello sarebbero sedici slot omonimi. Il set **non** ha `createSlot` fra i suoi membri, e
+> `editComponentProperty` rifiuta di rinominarle per farle collidere.
+>
+> Il meccanismo giusto l'ha detto il file stesso: `tab/tab` (8 varianti) e `progress-bar`
+> (3) hanno **una** property slot, e ogni nodo `SLOT` porta
+> `componentPropertyReferences = { slotContentId: 'Items#…' }` **con la stessa chiave**.
+> Si crea lo slot una volta, si ripuntano tutti gli altri nodi su quella chiave e si
+> cancellano le property rimaste orfane: 16 → **2**.
+>
+> **Quando l'API non offre l'operazione che ti serve, cercala nel file**: un componente già
+> costruito bene è documentazione eseguibile, e qui ha risposto in una call.
+
+Cancello della sonda, e non è la stessa cosa di leggere le property: istanza creata, un
+marcatore inserito nello slot, poi `default/lg` → `lg/md` → `basic/xs`. Il marcatore
+sopravvive a **entrambi** i cambi, `Actions` sparisce correttamente su `form=basic`, e la
+sonda è stata rimossa (zero residui). Property finali: `show-header`, `Body`, `Actions`,
+`form`, `breakpoint` — cinque, non diciannove.
