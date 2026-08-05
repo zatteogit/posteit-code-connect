@@ -4689,3 +4689,127 @@ altro fileKey: le icone).
 > Il gate ha fatto esattamente il suo mestiere — ha trovato una divergenza fra template e componente —
 > ma la divergenza era fra template e *dump*. Rigenerare il dump è parte dell'esecuzione del gate, non
 > un passo separato: finché non lo è, ogni scrittura di property produce un falso positivo al giro dopo.
+
+---
+
+## Sessantanovesimo atto (05/08, notte): quattro voci ri-censite, e tre erano un'altra cosa
+
+Ripresa dei lavori. Prima di eseguire qualunque riga del backlog l'ho ri-misurata, che è la
+lezione più cara della giornata precedente (dieci voci su dieci false o stantie). Su cinque
+voci riprese, **tre descrivevano un difetto che il file non ha**, una lo descriveva nel posto
+sbagliato, e una era esatta.
+
+### 1. «`link/default` è 28 dove il kit rende 24» — chiusa il 01/08, aperta ancora oggi
+
+Censito il set `link/default` (`9187:15713`): le due varianti misurano **24**, i quattro
+padding sono legati a `.Primitives:spacing/0` e risolvono **0** in ogni modo. È esattamente
+la correzione dell'**atto 17**, che l'atto 23 aveva già verificato come chiusa.
+
+E qui il difetto non è che una riga sia rimasta aperta: è che **i documenti si contraddicono
+fra loro, e uno si contraddice da solo**. In PIANO la voce è barrata con la prova
+(riga 1463, «fatto il 01/08»). In HANDOFF, in cima, sotto «cosa resta aperto», è viva. E
+nello stesso PIANO, quattro righe più su, la voce sul ritaglio la **cita come premessa
+corrente** («togliere il ritaglio renderebbe visibile quel difetto»), cioè costruisce una
+decisione su un fatto che la riga sotto dichiara falso.
+
+> **Una voce barrata non protegge le righe che la citavano.** Chiudere una voce significa
+> anche andare a cercare chi la usava come premessa — altrimenti il fatto smentito continua a
+> circolare dentro le motivazioni di altre decisioni, dove nessuno lo rilegge. È la stessa
+> forma dell'etichetta-campione (§1 della skill): una copia di un dato che nessuno rigenera.
+
+### 2. «L'anello di `link/default` resta ritagliato perché l'`icon-wrap` sporge di 2px»
+
+La sporgenza esiste sul **main**: il secondo `icon-wrap` (icona in coda) sta a `dy=2` e
+sborda di 2px in basso. Ed è un fantasma. Quel nodo ha `visible: false` — è governato dalla
+property `Has Trailing Icon`, default `false` — e **Figma non impagina ciò che non
+renderizza**: la geometria dichiarata è quella di prima dell'ultimo cambio, indefinitamente.
+
+La prova non è un ragionamento ma un censimento dei consumatori: sulle **91** istanze di
+`link/default` su Containment, le **7 che hanno l'icona in coda visibile** stanno tutte a
+`dy=0`, sbordamento `0`, e rendono 24. La sporgenza si vede solo dove non c'è niente da
+vedere.
+
+Ne segue che la guardia che rifiutava di togliere `clipsContent` era **troppo stretta**: la
+domanda giusta non è «qualcosa sborda» ma «togliendo il ritaglio si rivelerebbe qualcosa che
+adesso è nascosto», e un nodo invisibile non si rivela togliendo un ritaglio.
+
+E il fratello lo conferma: su **68 anelli** delle sette famiglie di Action, `link/default` è
+**l'unico set con `clipsContent: true`** (2 varianti su 2). Gli altri 66 anelli stanno su
+varianti che non ritagliano.
+
+*(Le altre 47 istanze su Containment misurano ancora 28: sono gli invisibili dell'atto 17 —
+stessa causa, e si correggono da soli nell'istante in cui diventano visibili.)*
+
+### 3. Il difetto vero l'ha trovato il confronto fra fratelli: 3 anelli su 68
+
+Misurando gli anelli per costruire quel confronto, la geometria è risultata **uniforme su
+tutte e sette le famiglie**: anello 6px più grande della variante, inset `-3/-3`, spessore 3.
+Uniforme anche il raggio, con una regola sola — `raggio anello = wrap a pillola ? 999 :
+wrap + 3` — rispettata da **65 anelli su 68**.
+
+I tre che non la rispettano sono le tre varianti di **`button/text/on-brand`**: `wrap` a
+`Semantic:radius/full` (999) e anello a **0**, cioè un anello quadro attorno a una pillola.
+Corretti a 999 con guardia (aborta se il wrap non è a 999, se l'anello non è a 0, o se
+l'anello non è nascosto per default). Verificato in call separata.
+
+> Il difetto non era in nessun documento e non richiedeva **nessun riferimento esterno** per
+> essere visto: bastava mettere in fila i 68 fratelli. È il segnale che nella giornata
+> precedente ne ha trovati più di ogni altro, e vale la pena scriverlo come procedura:
+> **prima di confrontare una famiglia col kit, confrontala con sé stessa.**
+
+### 4. Un salto di tier trovato per strada, e chiuso a resa zero
+
+Nello stesso censimento: `button/icon/on-light` lega il raggio del `wrap` a
+**`.Primitives:radius/full`**, mentre le altre sei famiglie legano `Semantic:radius/full`. La
+primitiva porta nella sua stessa descrizione la frase «non legarla direttamente su un nodo».
+
+`Semantic:radius/full` **aliasa** quella primitiva in ogni modo, quindi il ripuntamento è a
+**resa zero** per costruzione. Guardia che risolve i valori prima di scrivere: aborta se la
+primitiva non vale 999, se il semantico non la aliasa in *ogni* modo, o se un legame punta a
+qualcosa di diverso dai due. Eseguito: **96 legami su 24 varianti** (4 angoli × 24).
+Verificato in call separata: 96 su `Semantic`, 0 sulla primitiva, raggi tutti a 999,
+geometrie invariate (`52x52/50x50` e `30x30/28x28`).
+
+La domanda vera che ne esce è quanto sia grande la classe: un censimento dei legami diretti a
+`.Primitives` su tutte le page è in corso.
+
+### 5. Le due voci che erano nel posto sbagliato
+
+**«A `lg` in variante default, `extralarge` (28) è più piccolo di `large` (36)»** — vero, ma
+la coppia di numeri non è il fatto interessante. Risolti i due stili in tutti e **otto** i
+contesti (4 breakpoint × 2 varianti tipografiche):
+
+| stile | xs | sm | md | lg | lg/pop |
+|---|---|---|---|---|---|
+| `heading/large` (700) | 28/42 | 28/42 | 36/44 | **36/44** | 48/56 |
+| `heading/extralarge` (400) | 28/42 | 28/42 | 36/44 | **28/42** | 48/56 |
+
+I due stili **coincidono ovunque tranne a `lg/default`**, e differiscono solo per il peso.
+Il difetto non è «uno è più piccolo dell'altro»: è che `extralarge` **scende** salendo di
+breakpoint — `28 → 28 → 36 → 28` — cosa che nessun altro stile del file fa. È un'incoerenza
+*interna alla sua stessa rampa*, quindi visibile senza il kit; ma **quale dei due numeri sia
+giusto lo decide il kit**, e la misura è in corso.
+
+**«La scala di spacing non ha i gradini 40 e 80»** — falsa come è scritta. `.Primitives` ha
+`spacing/5` = **40** e `spacing/8` = **80** (più 48, 64, 96, 112). Quello che si ferma a 32 è
+il **tier semantico**: `spacing/padding/xl` = 32 è l'ultimo gradino, e da lì in su non c'è
+niente. La riga va riscritta: non manca un valore, manca il **ruolo** — e il ruolo non si può
+battezzare finché non è decisa la collisione di vocabolario (`xxl` è già occupato da un gap di
+32), che è una voce aperta a sé.
+
+### 6. La voce esatta, e un numero che si contraddice da solo
+
+`component/card/card-content-p` **duplica davvero** `body/medium/regular`: risolti in tutti e
+otto i contesti, entrambi danno `16/24/400` e consumano **la stessa primitiva**
+(`typography/size/3`). La fusione resta una domanda del ciclo Containment («il testo della
+card deve poter divergere da body?»), non una correzione.
+
+Ma i consumatori sono contati tre volte con tre numeri: **67** in HANDOFF, **90 contro 1560**
+in PIANO. Nessuno dei tre è stato rimisurato oggi. Finché non lo è, la voce non è
+dimensionabile — ed è la stessa forma di difetto delle «191 istanze» dell'atto 24.
+
+### Cancelli
+
+`npx tsc --noEmit` → 0 errori. `npx figma connect parse` → **256 template**. Nessuna scrittura
+ha cambiato una dimensione, quindi la tavola non si è mossa e il cancello d'ordine non è stato
+rieseguito.
