@@ -3722,3 +3722,95 @@ tre template rimossi, e il **Parcheggio 3 è chiuso**.
 
 `tsc` 0; `parse` exit 0, **256** template, zero duplicati; `check_template_props` pulito; tavola
 Action riletta in call separata.
+
+---
+
+## Cinquantaduesimo atto (05/08): il bordo dei campi, e una voce di backlog falsa su entrambe le domande che poneva
+
+La voce diceva: «il bordo del campo disabilitato è legato al colore sbagliato — il kit dà
+`border-bottom: 2px #909194`, non `#C6C6C9`. Due domande insieme: il **colore** (sbagliato) e la
+**forma** (il kit disegna solo in basso, Figma mette lo stroke sull'intero box)».
+
+**Nessuna delle due era vera.** `#C6C6C9` è esattamente ciò che il kit rende sul disabilitato —
+`#909194` è il colore dello stato **abilitato**, cioè il difetto era il confronto fra due stati
+diversi. E la forma era già giusta: `select` e `text-field` portano `strokeBottomWeight` sul solo
+lato basso, non uno stroke sul box. La voce nasceva da una lettura corrotta di due mesi prima
+(`borderTopColor` su un bordo di larghezza 0, un colore che non disegna niente), e ri-misurare
+**tutti e quattro i lati con larghezza *e* stile *e* colore** l'ha smontata in una passata.
+
+Misure complete in `scratchpad/kit-misure-campi-bordo.md` (2 pagine × 4 larghezze × 6 stati ×
+3 famiglie, **nessuna variazione col breakpoint**). Il difetto vero era un terzo, e ce n'erano
+altri tre di fianco.
+
+### Quel che è stato corretto
+
+| | difetto | dove |
+|---|---|---|
+| 1 | **il tratteggio del disabilitato ha tre pattern diversi e nessuno è quello del kit** — `[6,6]` su `select`, `[4,4]` su `text-field` e `text-area`, contro il `[6,4]` misurato | 8 nodi, 6 varianti |
+| 2 | **il bordo a riposo della `text-area` è `#909194`** dove il kit rende **`#CCCCCC`** | 3 varianti |
+| 3 | **`select` in `warning` e `valid` disegna un bordo NERO** (`content` legato a `color/neutral/0`) e ci appoggia sopra una `LINE` «Active indicator» col colore giusto | 4 varianti |
+| 4 | **una variante di `text-field` ha i due `input` di colore diverso**: `valid, content=placeholder` porta `#006D36` sul campo e **`#DF7400`** sul campo centesimi | 1 nodo |
+
+Il 3 non è una ridondanza innocua: `content` è alto 28 e il suo stroke è `INSIDE` (occupa
+y 54–56), la `LINE` sta a y 56 con stroke `CENTER` 2 (occupa y 55–57). L'unione è una banda di
+**3px**, il cui pixel più alto è **nero**. Sciolto rimettendo il colore sul bordo del `content` —
+lo stesso meccanismo che `error` usava già — e cancellando le 4 `LINE`, con guardia che rifiuta
+di cancellare se il bordo colorato non è ancora al suo posto.
+
+Creato `text-area/border-default` = `#CCCCCC` nella collection `Component` (modo unico), letterale
+come `square-control/border-default`, con la cascata scritta nella descrizione. 43 varianti
+rilette in call separata: tutte allineate al kit, e in ogni variante di `text-field` i due `input`
+descrivono ora **una sola** riga di bordo. Tavola Input riletta: origine `(0,0)`, 5 sezioni a
+`y=0`, gutter 200, ordine alfabetico, zero sciolti, zero sovrapposizioni ai due livelli, margine
+`[80,80,80,80]` su tutte, sfondi uniformi.
+
+### Il fotogramma, di nuovo — e stavolta produceva una modifica, non un valore
+
+> **Una misura che coincide col valore di partenza non è una misura di «nessun cambiamento»**
+> finché non hai escluso che sia il fotogramma zero di una transizione.
+
+La prima lettura del focus dava `2px #909194`: **larghezza cambiata, colore no**. Conclusione
+apparente — *il kit tiene il colore a riposo e raddoppia solo lo spessore, quindi il blu di Figma è
+inventato* — e con essa una correzione su **5 varianti in 3 famiglie, nella direzione sbagliata**.
+`.form-control` ha una transizione su `border-color`: letture successive davano `rgb(111,128,157)`
+e `rgb(33,88,178)`, punti sulla retta `#909194 → #0047BB`.
+
+La trappola «una transizione fa misurare un fotogramma» era **già scritta** in `CLAUDE.md` dal
+ciclo toggle. Non è bastata, perché lì aveva prodotto un valore intermedio *visibilmente strano*,
+mentre qui produce il valore di partenza — che è la cosa più innocua che una misura possa
+restituire. La forma pericolosa di quella trappola non è il numero assurdo: è **il falso negativo**.
+
+Il controllo che l'ha chiusa non è un'attesa più lunga (che l'avrebbe risolta e basta): è aver
+**chiesto al motore quali regole matchano** — `CSS.getMatchedStylesForNode` via CDP — invece di
+dedurlo dalla specificità. Risposta in una riga, `border-color:#0047bb;border-width:2px`, e con
+essa anche la certezza che *quella* regola era l'unica in gioco. Dedurre la cascata a mano aveva
+già dato un risultato giusto per caso poche ore prima; qui avrebbe dato quello sbagliato.
+
+### E un difetto che il censimento non poteva vedere, perché non lo leggeva
+
+Il primo censimento dei bordi riportava peso, allineamento, colore e legame — non `dashPattern`.
+Con quei campi il disabilitato risultava **corretto ovunque**, e l'unica ragione per cui il
+tratteggio è emerso è che lo script di scrittura stampava il valore *precedente* di ogni campo che
+stava per toccare. Da lì i tre pattern divergenti.
+
+> **Un censimento riporta i campi che legge, e il suo silenzio su un campo non letto è
+> indistinguibile dal suo silenzio su un campo corretto.** Far stampare allo script di scrittura il
+> valore che sta sostituendo costa una riga e trasforma ogni modifica in un piccolo censimento
+> sulla proprietà giusta — quella che hai deciso essere rilevante nel momento in cui la scrivi.
+
+E il segnale che ha ordinato tutto è sempre lo stesso, tre volte in un atto solo: **l'incoerenza
+fra fratelli**. Tre pattern di tratteggio in tre famiglie che modellano lo stesso stato; `warning`
+e `valid` che disegnano il bordo con un meccanismo diverso da `error` dentro **lo stesso set**; due
+`input` della stessa variante con colori diversi. Nessuna delle tre ha richiesto un riferimento
+esterno per essere vista — e la quarta, il `#CCCCCC`, è l'unica che ha richiesto il kit, perché lì
+i fratelli erano coerenti **nel modo sbagliato**.
+
+### Resta aperto, misurato
+
+- **`text-area` chiama `focused` l'asse che `select` e `text-field` chiamano `active`.** Stesso
+  stato, stesso kit, due parole. È una rinomina che tocca ogni consumatore e il template Code
+  Connect: da fare, ma dichiarandola.
+- **`text-field/search`**: il nodo `wrap` porta un anello `#0047BB` `OUTSIDE` su **entrambe** le
+  varianti, `default` compresa, e il set non ha una variante di focus. Il kit dà
+  `.form-searchbar .form-control { border: 1px solid #909194; border-radius: 1.875rem }` e una
+  regola `:focus` **vuota** (`core.css:5130`). Da misurare su una pagina che renda la searchbar.
