@@ -423,3 +423,184 @@ Tutte in `kit_posteit_current/assets-da/core/css/core.css` salvo dove indicato.
    la lettura delle `@media` di `core.css` non ne mostra, ma la prova qui è la lettura,
    non la misura.
 8. **Questa misura non dice che cosa fare in Figma.** Dice che cosa rende il kit.
+
+---
+
+# Appendice — le due ancore di `heading/extralarge`
+
+Misura del **5 agosto 2026**, stesso metodo della parte principale (Playwright +
+`getComputedStyle` sulle pagine di produzione inlinate, cascata chiesta al motore con
+`CSS.getMatchedStylesForNode`, ogni elemento misurato **da solo**, sei larghezze).
+Serve a decidere su che cosa ripuntare i 4 consumatori reali di `heading/extralarge`
+(28·28·36·**28**, peso **400**).
+
+## A — il titolo «Creami EXTRA WOW 48»
+
+**La stringa esiste, ed esiste una volta sola.** `grep -rn "Creami"` su `pages/` e
+`includes-da/` dà 18 righe; l'unica con «Creami EXTRA WOW 48» è
+**`pages/posteit-area/form-generic/vol-01.shtml:65`**.
+
+```
+<div class="content content-cart concept-app display-pop" id="content-abstract">   (:45)
+  <div class="content-wrap"> … <div class="abstract-wrap col-sm-7">
+    <div class="abstract">
+      <div class="abstract-heading">                       ← il «Text Container»
+        <h1 class="clearfix">Creami EXTRA WOW 48</h1>      ← title      (:65)
+        <span class="fs-extrasmall">L'offerta è attivabile fino al 22/09/2028</span>   ← subtitle (:66)
+      </div>
+      <div class="btn-container mt-md-3">
+        <button class="btn btn-xs btn-default btn-link visible-md visible-lg"
+                data-toggle="collapse" data-target="#collapseExample" …>Mostra dettaglio</button>
+      </div>                                               ← l'accordion  (:68-71)
+```
+
+Il riscontro col nodo Figma è completo: `abstract-heading` è il *Text Container*, l'`h1`
+è il *title*, lo `span.fs-extrasmall` è il *subtitle*, e il `data-toggle="collapse"` di
+«Mostra dettaglio» è l'accordion.
+
+**Misura — `h1.clearfix`, `vol-01.shtml`, elemento da solo**
+
+| larghezza | corpo/interlinea/peso/tracking | colore | margin `t/b` |
+|---|---|---|---|
+| **375** | **20px / 28px / 600 / 0.19px** | `#1A1C1E` | 0 / 0 |
+| **414** | **20px / 28px / 600 / 0.19px** | `#1A1C1E` | 0 / 0 |
+| 768 | 28px / 42px / 600 / 0.19px | `#1A1C1E` | 0 / 8 |
+| 992 | 36px / 44px / 600 / 0.24px | `#1A1C1E` | 24 / 8 |
+| 1200 | 48px / 56px / 600 / 0.32px | `#1A1C1E` | 24 / 8 |
+| 1334 | 48px / 56px / 600 / 0.32px | `#1A1C1E` | 24 / 8 |
+
+Il salto a **20/28 sotto 768** viene da `.content-cart h1` (`core.css:6726-6730`, dentro
+`@media (max-width:767px)` a `:6677`), che riscrive **solo** `font-size`, `line-height` e
+`margin-bottom`: il peso resta 600 e il tracking resta **0.19px**, ereditati da
+`core.css:259-263` e `:292-299`. Il motore lo conferma: a 375 la lista delle regole che
+matchano contiene `h1,.h1,.title-extralarge{font-weight:600}`,
+`h1,.h1,.title-extralarge,.title-large{…letter-spacing:.19px}` e
+`.content-cart h1 @media (max-width:767px)`, e nient'altro sul corpo.
+
+**`.content-cart` esiste su una sola pagina di produzione in tutto il kit** (`vol-01.shtml`).
+
+**Il sottotitolo**, misurato da solo: `12px / 18px / 400 / 0.6px`, **costante** su tutte e
+sei le larghezze (`.fs-extrasmall`, `core.css:401-406`, `!important`).
+
+**A-bis — lo stesso titolo senza il carrello.** Per separare «titolo di scheda prodotto»
+da «titolo di scheda prodotto *dentro il carrello*» ho misurato l'elemento gemello su
+`pages/posteit/scheda-concept-a05-boxed.shtml:97` (`<h1>Creami EXTRA WOW 300</h1>` dentro
+lo stesso `div.abstract-heading`, senza `.content-cart`):
+
+| larghezza | corpo/interlinea/peso/tracking |
+|---|---|
+| 375 · 414 · 768 | **28px / 42px / 600 / 0.19px** |
+| 992 | 36px / 44px / 600 / 0.24px |
+| 1200 · 1334 | 48px / 56px / 600 / 0.32px |
+
+Il suo sottotitolo è `span.abstract-subtitle`: `20/28/400` fino a 992, **`24/36/400` da
+1200** (`core.css` `.abstract-subtitle` + la regola pop `:14410`).
+
+### Quale stile della libreria corrisponde
+
+| elemento | numeri misurati | stile che corrisponde |
+|---|---|---|
+| **A-bis** — `h1` di scheda prodotto (e **A da 768 in su**) | 28/42/600/0.19 → 36/44/600/0.24 → 48/56/600/0.32 | **`heading/large`**, esatto — cioè lo stile appena corretto a peso 600. È l'`h1`, e questa è la sua rampa |
+| **A a `xs` (375 e 414)** — `h1` dentro `.content-cart` | **20 / 28 / 600 / 0.19** | **nessuno.** `heading/small` è `20/**30**/600/**0**`: sbaglia interlinea *e* tracking. Nella rampa della parte principale questa combinazione è una **riga a sé**, con **un solo portatore in tutto il kit** |
+| sottotitolo di A | 12/18/400/0.6 costante | **`body/extrasmall/regular`**, esatto |
+| sottotitolo di A-bis (`.abstract-subtitle`) | 20/28/400 → 24/36/400 a lg | nessuno fra `heading/*` e `body/*` (nessuna dimensione 20 né 24 nella famiglia body). Potrebbe stare nel tier `component/*`, che non ho censito da questo lato |
+
+**In una riga**: `heading/extralarge` (28/42/**400**) **non corrisponde a nessuna delle due
+letture** — a `xs`, dove sta il consumatore, il kit rende **20/28/600**, e dal `sm` in su
+rende la rampa dell'`h1`. Se il componente Figma è il titolo di **scheda prodotto** →
+`heading/large`. Se è proprio il titolo di **vol-01 col carrello** → **serve un carrier
+nuovo**, esattamente come è servito per `.title-large`, perché 20/28/600/0.19 nel kit ha
+un portatore solo e nessuno stile lo copre.
+
+## B — il «54%» del file-upload
+
+**Il kit rende la percentuale in cifre. Sì, e la rende due volte.**
+`includes-da/object/pills-light-genericform.html:627-639`:
+
+```
+<div class="dragging-upload">
+  <div class="dragging-upload-percentage p-3"
+       style="background: linear-gradient(90deg, #eef0ff 54%, #f6f6f6  54%)">   ← la barra
+    <div class="dragging-upload-bordered p-3">
+      <p class="text-center h2">54%</p>                                          ← il numero
+      <p class="text-center">Caricamento di Documento.pdf <br>in corso ...</p>
+      <p class="text-center"><button class="btn btn-xs btn-default mt-4">Annulla</button></p>
+```
+
+Da notare: il **riempimento** della barra non è una regola CSS ma un
+`linear-gradient` **inline nel markup** — `.dragging-upload-percentage`
+(`core.css:6652-6656`) dichiara solo il fondo `#f6f6f6`, il bordo e il raggio `0.4rem`, e
+`:hover` porta il fondo a `#eef0ff` (`:6658-6661`). Il 54% è quindi scritto **due volte a
+mano** nella demo, nel testo e nella percentuale del gradiente.
+
+**Misura — `p.text-center.h2`, `ui-elements-form.shtml`, elemento da solo**
+
+| larghezza | corpo/interlinea/peso/tracking | colore | allineamento | margin `t/b` |
+|---|---|---|---|---|
+| 375 | **24px / 36px / 700 / 0.16px** | `#1A1C1E` | center | 24 / 8 |
+| 414 | 24px / 36px / 700 / 0.16px | `#1A1C1E` | center | 24 / 8 |
+| 768 | 24px / 36px / 700 / 0.16px | `#1A1C1E` | center | 24 / 8 |
+| 992 | 24px / 36px / 700 / 0.16px | `#1A1C1E` | center | 24 / 8 |
+| 1200 | 24px / 36px / 700 / 0.16px | `#1A1C1E` | center | 24 / 8 |
+| 1334 | 24px / 36px / 700 / 0.16px | `#1A1C1E` | center | 24 / 8 |
+
+**Costante su tutte e sei le larghezze.** Le regole che matchano (dal motore, a 375 e a
+1200) sono `h2,.h2,.title-large,.title-medium{font-weight:700}` (`core.css:265-270`) e
+`h2,.h2,.title-medium{1.5rem/2.25rem/.16px}` (`core.css:301-307`); nessuna regola `@media`
+di larghezza tocca il corpo — l'unica `@media` che matcha è
+`.main-pills h2 @media (max-width:767px){text-align:center}`, che riguarda
+l'allineamento e per giunta ripete quello che `.text-center` fa già.
+
+La riga di contorno «Caricamento di Documento.pdf in corso ...» rende **16/24/400**
+costante su tutte e sei le larghezze.
+
+### Quale stile della libreria corrisponde
+
+| elemento | numeri misurati | stile che corrisponde |
+|---|---|---|
+| **«54%»** | 24/36/700/0.16 su tutte e sei le larghezze | **`heading/medium`**, esatto in variante `default` (`heading/size/medium` 24 · `line-height/medium` 36 · `letter-spacing/medium` 0.16 · `weight/medium` 700) |
+| riga «Caricamento … in corso» | 16/24/400 costante | **`body/medium/regular`**, esatto |
+
+**Due avvertenze, ed è la seconda quella che conta.**
+
+1. L'elemento è un `.h2` **dentro `.main-pills`**. Se lo stesso markup finisse dentro un
+   blocco `.display-pop`, a `lg` il kit lo porterebbe a **28/42** (`core.css:14394-14402`,
+   che nomina proprio `.main-pills`). Su `ui-elements-form.shtml` **`display-pop` non
+   compare** (0 occorrenze, verificato), quindi la costante misurata è quella vera per
+   questa ancora — ma `heading/medium` in variante `pop` a `lg` vale 28/42 e non sarebbe
+   sbagliato: sarebbe l'altro contesto.
+2. **Forza dell'ancora: solo-demo.** `pills-light-genericform.html` è incluso da
+   **una sola pagina, `pages/ui-elements-form.shtml`**, che è la vetrina. Nessuna pagina
+   di produzione del kit rende un file-upload, e `.dragging-upload*` non compare altrove.
+   Per la direttiva del 04/08 («tutto ciò che il kit rende, demo comprese») l'ancora vale;
+   ma è un'ancora di vetrina, non di produzione, e va scritto nella descrizione.
+
+## Esito per `heading/extralarge`
+
+| ancora | il kit rende | `heading/extralarge` dice | corrispondenza |
+|---|---|---|---|
+| A · «Creami EXTRA WOW 48» a `xs` | 20/28/**600**/0.19 | 28/42/**400** | nessuna — sbagliati corpo, interlinea **e** peso |
+| A · lo stesso da `sm` in su | 28/42/600 → 36/44/600 → 48/56/600 | 28/28/36/28, peso 400 | è la rampa di **`heading/large`**, non di `extralarge` |
+| B · «54%» | 24/36/**700**/0.16, costante | 28/42/**400** | nessuna — è **`heading/medium`** |
+
+Nessuna delle due ancore rende `28/42` a peso `400`: **`heading/extralarge` continua a non
+modellare niente**, e la misura non gli trova un ruolo. B si ripunta su `heading/medium`
+senza costruire nulla; A si ripunta su `heading/large` **se** il componente è il titolo di
+scheda prodotto, e chiede invece un carrier nuovo se è il titolo del carrello di
+`vol-01.shtml`, perché a `xs` quel titolo rende 20/28/600/0.19 e in tutto il kit non c'è
+nessun altro elemento — né nessuno stile — con quei numeri.
+
+### Limiti di questa appendice
+
+- **Non ho confrontato i `component/*` della libreria.** Le corrispondenze qui sopra sono
+  cercate fra `heading/*` e `body/*`, cioè fra i valori che ho in tabella. I 35 stili
+  `component/*` del file Figma non li ho letti: se uno di essi porta 20/28/600/0.19 o
+  20/28/400, la conclusione «serve un carrier nuovo» va rivista.
+- **Non ho verificato quali siano i 4 consumatori** di `heading/extralarge` oltre ai due
+  che mi sono stati indicati; se gli altri due poggiano su elementi diversi, vanno
+  misurati a parte.
+- **Il «54%» è un valore scritto a mano nella demo**, in due posti (testo e gradiente
+  inline). Non esiste nel kit un meccanismo che lo calcoli: modellare l'avanzamento come
+  proprietà è una decisione di Figma, non un fatto del kit.
+- **Stati non simulati**: `:hover` sul drop-area cambia il fondo (`#eef0ff`), e non ho
+  misurato lo stato di trascinamento vero, che nel kit non ha markup proprio.

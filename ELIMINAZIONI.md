@@ -5129,3 +5129,59 @@ Ma il confronto ha trovato **di peggio, e va in una voce**: la variante xs non h
 anomalia, ne aveva tre. Mancano anche le **pillole** (`list-inline-basic`, che lg e sm hanno e
 md pure no) e il bottone **«Applica e cerca»**. E la riga fantasma occupava **esattamente lo
 slot** in cui sm e lg mettono le pillole: è l'ipotesi più economica su come ci sia finita.
+
+---
+
+## Settantacinquesimo atto (05/08, notte): le due ancore di `extralarge`, e una sonda che smentisce un piano
+
+### Il ritiro, quasi completo
+
+Misurate le due ancore dei consumatori di `heading/extralarge` (appendice in
+`scratchpad/kit-misure-titoli.md`):
+
+| consumatore | il kit rende | dove | esito |
+|---|---|---|---|
+| «54%» del `file-upload` (2 nodi, Input) | **24/36/700/0.16 costante** alle 6 larghezze — `p.text-center.h2`, `pills-light-genericform.html:631` | ancora **solo-vetrina** | ripuntati su **`heading/medium`**, corrispondenza esatta |
+| «Creami EXTRA WOW 48» (2 nodi, `abstract/vol` a xs) | **20/28/600/0.19** sotto 768 — `.content-cart h1`, `core.css:6726-6730` | `vol-01.shtml:65`, e `.content-cart` esiste su **una sola pagina** | creato **`component/abstract/cart-heading`**, spostati |
+
+Nessuna delle due rende 28/42 peso 400: `heading/extralarge` continua a non modellare niente.
+Restano su di lui **3 soli nodi**, tutti campioni della lavagna Typography — cioè il ritiro è
+ora un aggiornamento di tavola, non una migrazione.
+
+E il set che li ospita conferma la lettura dall'interno: le varianti **sm, md, lg** di
+`abstract/vol` portano già `heading/large`, e solo **xs** stava su `extralarge`. Il kit dice
+esattamente questo — sotto 768 il titolo del carrello scende a 20/28, sopra torna sulla rampa
+dell'`h1`.
+
+> **Il difetto trovato per strada**: a `lg` il kit rende quel titolo **48/56**, perché
+> `#content-abstract.content-cart` è dentro **`.display-pop`**; la variante lg di
+> `abstract/vol` rende 36/44, cioè il modo `default` di `Typography Variant`. Non è un valore
+> sbagliato, è un **modo non fissato** — la classe di difetto «pin mancante» della skill,
+> trovata su un componente che dichiara nel proprio contesto di essere pop. Voce nuova.
+
+### La sonda che ha smentito il piano del censimento
+
+Il censimento dei tier proponeva, per i **455** legami di Containment, «forse rimozioni invece
+che ripuntamenti»: sono override d'istanza che ripetono un valore già portato dal main, e
+l'atto 14 aveva chiuso un caso identico con `setBoundVariable(campo, null)`.
+
+Provato su **una** istanza, reversibile, con verifica in call separata:
+
+```
+prima:  paddingTop = 0, legato a .Primitives:spacing/0   (identico al main)
+dopo:   paddingTop = 0, legame = null                     ← NON eredita: congela un letterale
+```
+
+**Rimuovere il legame non ripristina l'ereditarietà.** Lascia il campo senza legame e con il
+valore congelato: si scambia un salto di tier con un numero magico, che è peggio. Sonda
+ripristinata.
+
+Quindi la classe A del censimento è **omogenea**: 846 nodi da ripuntare, nessuna scorciatoia.
+Eseguito il gruppo che sta a monte — i **4 `icon-wrap`** dei main di `link/default` su Action,
+da `.Primitives:typography/line-height/3` a `Semantic:typography/body/line-height/medium` —
+perché quei 4 nodi portano con sé **50 letture** su Containment.
+
+> **Un piano ereditato da un censimento va provato prima di essere eseguito, esattamente come
+> una voce di backlog.** Qui il piano era mio, veniva da un atto vero, e la differenza fra
+> «rimuovere» e «ripuntare» era 455 nodi lasciati con un letterale al posto di un token. Il
+> costo della prova: due call e una sonda su un nodo solo.
