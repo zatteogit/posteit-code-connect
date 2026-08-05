@@ -4359,3 +4359,54 @@ mancava su `Tiles` e `Object related`, che hanno **componenti bianchi su fondo b
 esattamente il caso che la regola vuole grigio. Non era il grigio a essere di troppo: era il bianco.
 Copiato il paint **dalla sezione grigia esistente** invece di scrivere `#EEEEEE` a mano, per non
 introdurre un secondo grigio a un valore di distanza — che è il difetto che la regola nomina per primo.
+
+---
+
+## Sessantatreesimo atto (05/08): non era un nodo mancante, era una distanza
+
+Prima delle sette voci basse autorizzate. La riga diceva «geometria del ✓ sul checkbox checked: testo
+a ~48px in Figma, 56 nel kit». I numeri veri sono **48 → 55,5**, e la causa non è quella che il nome
+della riga suggerisce.
+
+Il kit, misurato dal DOM commutando lo stato sull'esemplare vero:
+
+| | padding sinistro | spunta | inizio del testo |
+|---|---|---|---|
+| pillola spenta | 20 | nessuna | 21 |
+| pillola spuntata | **55,5** (`calc(3.5rem - 0.5px)`) | `::after` **assoluto** 24×24 a `left 20, top 4` | 56,5 |
+
+e nel passaggio la regola `core.css:5909` **nasconde l'icona di testa**.
+
+Figma modella la stessa cosa in un altro modo — la spunta è l'**icona di testa scambiata**, in flusso —
+e i due modelli danno la stessa resa **purché il gap sia giusto**. Il gap era **4**, che porta
+l'etichetta a `20 + 24 + 4 = 48`. Portato a **11,5** sulle due varianti `Checked=true`: etichetta a
+**55,5**, e la pillola cresce di 7,5 — che è giusto, perché nel kit la pillola spuntata *è* più larga
+(214,41 contro 178,91 sull'esemplare misurato).
+
+> **Due modelli diversi possono essere entrambi corretti, e allora il difetto non sta nel modello ma
+> in un suo parametro.** La riga cercava un nodo (la spunta) e il numero (56); il difetto era una
+> distanza (4 invece di 11,5) dentro una struttura che non andava toccata. Chi legge «Figma 48, kit
+> 56» pensa a un padding da correggere; il padding era già giusto.
+
+### Due difetti del kit, trovati nella stessa misura
+
+- **`.link-lever` ha `padding: 0.125px`** dove il gemello scrive `0.125rem` (`core.css:5920` contro
+  `:5850`). Misurato: quella pillola è alta **31,27** contro **35,02**, a parità di tutto il resto.
+  Figma **riproduce fedelmente il refuso**, ed è la cosa giusta finché il kit non lo corregge.
+- **`.lever .icon` è una regola senza markup**: dimensiona un'icona dentro la pillola, e **nessun
+  `.lever` del kit ne contiene una** — né in produzione né nella vetrina, dove sono tutti testo nudo.
+  Stessa famiglia di `ctrl-btn-*`. Ne segue che il booleano `Has icon` della chip **modella uno stato
+  che il kit non rende**, e per questo ho corretto **solo** il gap della spunta: quello dell'icona
+  spenta non si vede mai.
+
+### E una riga che ho deciso di NON eseguire
+
+«`.building-blocks/advantage` non emette nessuna classe `advantage-*` — rinominare per ciò che
+emette.» La descrizione del componente **nomina già le sue ancore, e sono due, per variante**:
+`type=level` → `.level-range .level-value`, `type=word` → `.price-info`/`.price-detail`. Con **75
+istanze**, rinominarlo con una sola di quelle classi sarebbe *più* sbagliato del nome generico.
+
+> La domanda vera non è il nome: è se due ancore debbano stare nello stesso componente. È
+> letteralmente la domanda che poneva l'ex `Box-Rack` — e là si è chiusa **ritirando** il componente.
+> Una riga che propone una rinomina sta proponendo la soluzione a un problema diverso da quello che
+> ha trovato.
