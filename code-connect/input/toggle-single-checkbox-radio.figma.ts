@@ -28,14 +28,14 @@ const selected = instance.getEnum('selected', {
 const isDisabled = instance.getEnum('state', {
   enabled: false,
   disabled: true,
-  error: false,
 })
 
-const feedbackClass = instance.getEnum('state', {
-  enabled: '',
-  disabled: '',
-  error: 'has-error',
-})
+// `error` è un asse a sé: il kit rende la coppia disabilitato+errore, e la rende
+// con il SEGNO grigio (vince il disabled) e l'ETICHETTA rossa. Il rosso del testo
+// non è una regola di `.form-check`: è `.has-error .control-label`
+// (core.css:5027 → 5035-5037), e arriva solo perché il <label> porta quella classe.
+const hasError = instance.getBoolean('error')
+const feedbackClass = hasError ? 'has-error' : ''
 
 // Il controllo è un figlio già mappato: lo risolvo per id Code Connect invece di
 // riscrivere l'<input>, così il template non si rompe se in Figma il layer viene
@@ -58,8 +58,11 @@ const classes = ['form-check', feedbackClass].filter(Boolean).join(' ')
 // 2) ~~`state` con nomi diversi a ogni livello~~ CHIUSA il 05/08: `active` →
 //    `enabled` qui e sul singolo switch, `default` → `enabled` sull'atomo
 //    switch, `enabled error` → `error`, `on|off` → `true|false`. Un solo
-//    vocabolario su tutta la catena. Resta aperto l'INCROCIO
-//    disabilitato+errore, che il kit rende e la matrice Figma non ha.
+//    vocabolario su tutta la catena. ~~Resta aperto l'incrocio
+//    disabilitato+errore~~ **CHIUSO il 05/08**: misurate tutte e 8 le
+//    combinazioni, il segno segue il `disabled` (grigio, pixel-identico al
+//    disabled puro) e l'etichetta segue l'`error` (rossa). Sono due assi
+//    ortogonali, e le quattro varianti `disabled + error` sono state create.
 // 3) `type` esiste sia qui sia sull'atomo, ma NON è duplicazione di emissione:
 //    l'`<input type>` lo scrive solo l'atomo, e la property di questo
 //    componente serve a scegliere quale variante dell'atomo mostrare. È il
@@ -73,6 +76,6 @@ export default {
   id: 'toggle-single-checkbox-radio',
   metadata: {
     nestable: true,
-    props: { type, selected, disabled: isDisabled, feedback: feedbackClass },
+    props: { type, selected, disabled: isDisabled, error: hasError, feedback: feedbackClass },
   },
 }

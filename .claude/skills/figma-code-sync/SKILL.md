@@ -548,7 +548,14 @@ bind → a real override. (§6)
 Getting the *level* right is worth more than any amount of scripting. All three
 rules below say the same thing: act at the smallest place that governs the most.
 
-**Source before instances.** Fix the component, not its instances. Instances
+**Source before instances.** Fix the component, not its instances.
+
+> ⚠ **And then verify the instance against its main, not the main against the code.** Fixing
+> a disabled palette on an atom propagated to *nothing*: 12 of the parent's 16 nested
+> instances carried an override on exactly those fields (stroke, fill) and silently kept the
+> old values. The fix was verified — on the atom — and the atom was right. The check that
+> catches this compares **two nodes** (`instance.fills` vs `mainComponent.fills`) instead of
+> reading one, and it costs the same call. `resetOverrides()` took the mismatches from 12 to 0. Instances
 inherit whatever they have not overridden, so the template pages often correct
 themselves for free. Measure them *after* the components are clean, or you will
 do the work twice.

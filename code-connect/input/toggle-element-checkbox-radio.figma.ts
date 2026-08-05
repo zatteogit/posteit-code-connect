@@ -30,22 +30,20 @@ const selected = instance.getEnum('selected', {
 const isDisabled = instance.getEnum('state', {
   enabled: false,
   disabled: true,
-  error: false,
 })
 
-const hasError = instance.getEnum('state', {
-  enabled: false,
-  disabled: false,
-  error: true,
-})
+const hasError = instance.getBoolean('error')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) ~~`state` con il valore scritto con lo spazio ("enabled error")~~ CHIUSA il
 //    05/08: il valore è stato rinominato `error` e tutta la catena toggle usa
-//    ora un solo vocabolario (`state = enabled|disabled|error`,
-//    `selected = true|false`). Resta fuori la coppia disabilitato+errore, che il
-//    kit rende (`.form-check.has-error` con l'input disabled) e che la matrice
-//    Figma non ha: sono due assi, e qui sono ancora uno.
+//    ora un solo vocabolario. E il 05/08, misurata la coppia, gli assi sono
+//    diventati **due e ortogonali**: `state = enabled|disabled` più un BOOLEAN
+//    `error`. Sul SEGNO l'errore vale solo da abilitato — a disabilitato vince il
+//    grigio, per **specificità** sul radio (0,4,2 contro 0,3,2) e per **ordine di
+//    sorgente** sul checkbox, dove `:not(:checked)` porta la specificità del suo
+//    argomento e le due regole pareggiano. Per questo la matrice dell'atomo resta
+//    **sparsa**: `disabled + error` non esiste, perché renderebbe come `disabled`.
 // 2) L'ERRORE NON È ESPRIMIBILE QUI. `has-error` sta sul `.form-check`, che è
 //    emesso dal genitore `toggle/single/checkbox-radio`: un atomo che emette solo
 //    l'<input> non può dichiararlo. Espongo il valore in metadata.props e lo

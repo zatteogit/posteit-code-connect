@@ -2705,3 +2705,56 @@ marcatore inserito nello slot, poi `default/lg` → `lg/md` → `basic/xs`. Il m
 sopravvive a **entrambi** i cambi, `Actions` sparisce correttamente su `form=basic`, e la
 sonda è stata rimossa (zero residui). Property finali: `show-header`, `Body`, `Actions`,
 `form`, `breakpoint` — cinque, non diciannove.
+
+---
+
+## Trentacinquesimo atto (05/08): l'incrocio disabilitato+errore, e la correzione che non era arrivata
+
+Prima delle tre misure lanciate per chiudere le aperture (`scratchpad/kit-misure-list-file.md`).
+
+### La coppia, misurata su tutte e otto le combinazioni
+
+**Il segno segue il `disabled`, il testo segue l'`error`.** Bordo `#C6C6C9`, fondo `#E2E2E6`,
+pallino/spunta `#C6C6C9`, etichetta **`#BA1B1B`**, cursore `not-allowed`. Il segno è
+**pixel-identico** al disabled puro: istogramma a 4x, **zero** pixel di `#ba1b1b` nel segno
+contro 880 su 4363 nei controlli `error + enabled` della stessa passata.
+
+Da qui la forma: **due assi ortogonali**, `state = enabled|disabled` più un BOOLEAN `error`,
+e non una quarta voce di `state` — che sarebbe stato l'errore di «enabled error» un'altra
+volta. Sull'**atomo** la matrice resta **sparsa** a 12 varianti, perché `disabled + error`
+renderebbe identico a `disabled`; sul **singolo** diventa 16, perché lì l'etichetta cambia.
+
+> **A disabilitato il rosso perde, ma per due motivi diversi, e uno dei due è fragile.**
+> Sul radio vince per **specificità** (0,4,2 contro 0,3,2): vincerebbe anche a ordine
+> invertito. Sul checkbox è un **pareggio** (0,4,2 contro 0,4,2, perché `:not(:checked)`
+> porta la specificità del suo argomento) e a decidere è che il blocco `disabled` sta 18
+> righe più sotto. **Riordinando due blocchi del CSS, il checkbox in errore+disabled
+> diventerebbe rosso e il radio no.** Due elementi che il design tratta come gemelli
+> dipendono da due meccanismi diversi della cascata: è una fragilità del kit, non una scelta.
+
+### E la correzione dell'atto 31 che non era mai arrivata
+
+Verificando le quattro varianti nuove è saltato fuori che il segno rendeva ancora
+`#E2E2E6` di bordo invece di `#C6C6C9`. Censite tutte e 16 le istanze annidate:
+**12 su 16 portavano un override** — otto sul bordo dei disabled, quattro sul fondo bianco
+dei non selezionati. L'atto 31 aveva corretto **l'atomo**, e la verifica aveva letto
+**l'atomo**: il singolo era rimasto ai valori vecchi, in silenzio.
+
+> **Un override d'istanza è un muro fra la correzione e ciò che si vede.** La regola nota è
+> «fixa la sorgente, le istanze si sistemano da sole» — vale solo per i campi che le istanze
+> **non** hanno sovrascritto. La verifica che serviva non era «il main ha il valore giusto»
+> ma **«l'istanza coincide col suo main»**, che è un confronto fra due nodi e non la lettura
+> di uno. `resetOverrides()` sulle 16, e i difformi sono passati da 12 a **0**.
+
+### Difetti del kit trovati misurando
+
+- **checkbox disabilitato e selezionato**: spunta `#C6C6C9` su fondo `#E2E2E6`, contrasto
+  **1,32:1** — praticamente invisibile (`core.css:5519-5521`), e `.has-error` non tocca
+  affatto quel `::before`.
+- il secondo `<li>` della lista caricata (`:755`) **manca di `visible-xs`**, quindi da sm in
+  su rende «icona + parola» invece della sola icona: la riga canonica è la prima.
+
+### Cancello
+
+`figma connect parse` esce 0 su **262** template; sezione `Toggles` rifilata (era a **−48**
+di margine inferiore dopo le quattro varianti nuove); page `Input` a norma.

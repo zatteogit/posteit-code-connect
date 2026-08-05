@@ -86,6 +86,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > che Figma nascondeva con `clipsContent`. Riprodurla è ciò che la rende visibile a chi può
 > correggerla.
 >
+> ### La lezione dell'atto 35, che vale su ogni lotto futuro
+>
+> **Un override d'istanza è un muro fra la correzione e ciò che si vede.** L'atto 31 aveva
+> corretto la palette disabled sull'**atomo** e la verifica aveva riletto **l'atomo**: 12
+> istanze su 16 del genitore portavano un override e sono rimaste ai valori vecchi, in
+> silenzio. La verifica che serve non è «il main ha il valore giusto» ma **«l'istanza
+> coincide col suo main»** — un confronto fra due nodi, non la lettura di uno.
+>
 > ### Trappole API nuove
 >
 > **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`. E un rettangolo grigio
