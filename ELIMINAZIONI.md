@@ -3416,3 +3416,51 @@ ramo `if` su una costante `null` non compila.
 duplicati; `check_template_props` **nessuna property letta e non dichiarata** su 166 template
 confrontati, 5 letture su istanze figlie contate a parte e 93 template saltati perché di un
 altro fileKey — dichiarato nell'output, non nascosto.
+
+---
+
+## Quarantaseiesimo atto (05/08): il Parcheggio ri-censito, e una scheda che diceva l'opposto
+
+Direttiva: chiudere le voci del Parcheggio. Ri-censite prima di eseguirle — e tre su cinque
+erano decadute, una era **già chiusa da sé**, e quella che restava aveva la diagnosi rovesciata.
+
+### Tre voci decadute e una chiusa
+
+- **Voce 1** (`.atom/list/item-container`, «main orfano pubblicato») e **voce 6** (`CTA`,
+  `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`): **nessuno dei sei risiede
+  su una page viva**, cercati per nome su tutte e dieci le page non vuote. `CTA` in particolare
+  era stato migrato il 01/08 (atto 16). Limite dichiarato: `findAllWithCriteria` non vede i
+  ghost, quindi è un «non risiede», non un «non esiste» — ma in nessuno dei due casi resta
+  qualcosa da instradare a mano.
+- **Voce 2** (`single-button/on-light`, «81 istanze da instradare»): chiusa dall'atto 38, che
+  ha migrato le 57 istanze vive. Ri-misurato: **536 istanze, zero vive**. Il numero 81 non è
+  mai stato aggiornato dal giorno in cui è stato scritto.
+
+### La voce 3 diceva l'opposto di quel che si misura
+
+«Ritiro dei sette set `on-dark`, distruttivo, dopo migrazione dei consumatori»: sembrava una
+semplificazione da eseguire. Il test che la decide è uno solo — **risolvere `on-light` al modo
+`Theme=dark` e confrontarlo con `on-dark`, variante per variante**.
+
+**12 su 16 identiche. 4 diverse, tutte `secondary`, e su quelle aveva ragione `on-dark`.**
+
+`on-light` lega il fondo del secondary a `Theme:surface`, che a dark vale **#000000**. Misurato
+dal DOM sulla vetrina scura (`pills-dark-genericform-btn.html` dentro `.mode-dark`): il kit
+rende **trasparente** da enabled e **#FFFFFF** da disabled. Il nero non compare da nessuna
+parte.
+
+> **Ritirare la famiglia «ridondante» avrebbe sostituito una resa giusta con una sbagliata su 4
+> varianti.** La scheda parlava di migrare consumatori; il lavoro vero era una correzione a
+> monte, e finché non era fatta il ritiro non era una semplificazione ma una perdita. *Prima di
+> eliminare un duplicato, chiedi quale dei due è giusto* — la domanda non è «sono uguali?» ma
+> «dove differiscono, chi ha ragione?».
+
+Creati `Theme:interaction/background-secondary` (#FFFFFF light / trasparente dark) e
+`Semantic:color/interaction/default/background/secondary-disabled` (#FFFFFF **costante**, per
+questo non sta in `Theme`), e ripuntati i 4 nodi. **A light la resa non cambia di un pixel** —
+i due token coincidevano lì — e a dark `on-light` ora coincide con `on-dark` su tutte e 16 le
+varianti. Le 2 differenze residue del confronto sono «bianco alpha 0» contro «nessun fill»:
+rendono entrambe niente, ed è il comparatore a distinguerle, non Figma.
+
+> E un fatto utile per lo swap che verrà: il pin `Theme=dark` sta **sull'istanza**, non su un
+> antenato. Dopo `swapComponent` va ri-applicato lì, non sul contenitore.

@@ -1309,14 +1309,47 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
 > vincolo tecnico d'ordine (migrare i consumatori prima di ritirare) o una scelta di
 > modellazione — non per mancanza di autorizzazione.
 
-1. Ritiro di `.atom/list/item-container` (main orfano **pubblicato**).
-2. Instradamento `single-button/on-light` (81 istanze): interno diviso in tre o
-   unificato — la resa non decide, è modellazione.
-3. Ritiro dei sette set `on-dark` (distruttivo, dopo migrazione dei consumatori).
+1. ~~Ritiro di `.atom/list/item-container`~~ — **decaduta il 05/08**: il componente
+   **non risiede su nessuna delle 10 page non vuote** (cercato per nome su tutte). O è
+   già stato cancellato, o è un ghost che muore con le sue istanze. ⚠ Limite dichiarato:
+   `findAllWithCriteria` non vede i `parent: null`, quindi questo è un «non risiede», non
+   un «non esiste» — ma in nessuno dei due casi resta qualcosa da ritirare a mano.
+2. ~~Instradamento `single-button/on-light` (81 istanze)~~ — **CHIUSA, e lo era già**:
+   l'atto 38 (05/08) ha migrato le **57 istanze vive** sulle tre famiglie moderne
+   (`button/default`, `button/text`, `button/icon`) — la mappatura che questa scheda
+   chiamava «modellazione» è stata decisa lì, dagli assi. Ri-misurato il 05/08: il set è
+   ghost con **536 istanze e ZERO vive**, tutte dentro altri ghost, e muore con loro.
+   Il numero «81» non è mai stato aggiornato dal giorno in cui è stato scritto.
+3. **Ritiro dei set `on-dark`** — **sbloccato il 05/08, non ancora eseguito.** La scheda lo
+   chiamava «modellazione»; misurato, era un **difetto**, e stava dalla parte opposta di dove
+   sembrava. Il test: risolvere `button/default/on-light` al modo `Theme=dark` e confrontarlo
+   variante per variante con `on-dark`. Esito: **12 varianti su 16 identiche**, 4 diverse — e
+   sulle 4 (tutte `secondary`) era **`on-dark` ad avere ragione**. La famiglia `on-light`
+   legava il fondo del secondary a `Theme:surface`, che a dark vale **#000000**: un nero che
+   il kit non dipinge mai. Misurato dal DOM sulla vetrina scura
+   (`pills-dark-genericform-btn.html` dentro `.mode-dark`): il secondary rende
+   **trasparente** da enabled e **#FFFFFF** da disabled (`core.css:10075-10079`).
+   **Corretto**: creati `Theme:interaction/background-secondary` (#FFFFFF light / trasparente
+   dark) e `Semantic:color/interaction/default/background/secondary-disabled` (#FFFFFF
+   costante, per questo NON sta in `Theme`), ripuntati i 4 nodi. A `light` la resa non cambia
+   di un pixel — i due token coincidevano lì — e a `dark` `on-light` ora coincide con
+   `on-dark` su **tutte e 16** le varianti (le 2 residue del confronto sono «bianco alpha 0»
+   contro «nessun fill»: rendono entrambe niente).
+   **Resta da fare**, ora meccanico: migrare le **10 istanze vive** (5 `button/default/on-dark`
+   + 5 `button/text/on-dark`, tutte su Containment dentro `trendy/single` e `trendy/stretch`)
+   ri-applicando il pin `Theme=dark`, che oggi sta **sull'istanza** e non su un antenato; poi
+   ritirare i set. ⚠ Una domanda aperta prima dello swap dei text button: il gemello chiaro di
+   `button/text/on-dark` va scelto fra `on-white` e `on-light`, che differiscono per **enfasi**
+   e non per superficie — serve la stessa misura fatta per la famiglia default.
 4. Collisione di numerazione delle icone social (`503a`–`507a`).
 5. Convenzioni di nome (~30 casi) e rinomina `button/text/on-white`/`on-light`.
-6. `CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`: interno
-   equivalente o da costruire.
+6. ~~`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`~~ —
+   **decaduta il 05/08**: nessuno dei cinque risiede su una page viva (cercati per nome
+   su tutte e 10). `CTA` in particolare è stato **migrato il 01/08** (atto 16): le 12
+   istanze vive sono passate a `link/default`, e il ghost è rimasto senza consumatori
+   vivi. Stesso limite sui ghost dichiarato alla voce 1. Se una di queste cinque cose
+   serve ancora, la domanda non è «instradare l'esistente» ma «il kit la rende?», e
+   allora è una voce di copertura come le altre.
 7. **Pubblicazione** della libreria (niente è pubblicato; decisione umana).
 8. ~~**Cosa significano i modi `xs/sm/md/lg`**~~ — **decaduta.** La correzione è
    stata fatta il 30/07 (sezione «Le soglie dei breakpoint») e ri-verificata il
