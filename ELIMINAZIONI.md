@@ -3003,3 +3003,49 @@ Le altre due misure hanno spostato entrambe le famiglie **fuori** dal perimetro 
 
 Entrambe restano da eseguire, con le misure pronte: sono lotti di modellazione, non
 correzioni di valore, e la sessione le consegna misurate.
+
+---
+
+## Quarantesimo atto (05/08): la caption, e una divergenza sbagliata due volte
+
+`.atom/table/caption` non aveva **nessun asse**: era un componente unico, trasparente, con
+padding 0. Il template Code Connect diceva: «`caption-bottom` esiste nel kit come modificatore
+di posizione ma non ha una property corrispondente in Figma: non lo emetto».
+
+> **La nota era sbagliata due volte.** Non solo la property mancava: mancava anche la certezza
+> che la classe esistesse — «esiste nel kit» era scritto con l'aria di chi non l'ha verificato.
+> Misurato: **6 regole** in `core.min.css` (zero in Bootstrap), **8 nodi** nel DOM, e la prova
+> col **toggle** della classe — togliendola e rimettendola, le caption si scambiano posizione,
+> padding (16/24 ↔ 8/0), bordi (1px `#C6C6C9` ↔ nessuno) e altezza (**57 ↔ 40**).
+
+### Due assi ortogonali, e nessuno dei due è quello che sembra
+
+Il kit ha **cinque** occorrenze in **tre** forme, e i discriminanti sono due e indipendenti:
+`caption-bottom` governa **posizione, padding e bordi**; `caption-light` governa **il solo
+fondo**. La prova che sono ortogonali è la cella che nessuno guarda: **bottom senza `-light`
+rende `#F5F5F7`**, mentre **top senza `-light` rende trasparente** — perché il grigio lo mette
+`caption-bottom` e il bianco `caption-light`. Costruito `placement = top|bottom` ×
+`tone = default|light`, quattro varianti, altezze **40 · 40 · 57 · 57** a una riga.
+
+### Tre cose che il kit fa e che si modellerebbero male
+
+1. **La riga grigia fra tabella e didascalia bassa non è della caption.** Il suo `border-top`
+   misura **0**: la regola lo scrive due volte di fila (`:11819` e `:11820`) e poi lo azzera
+   una più specifica (`:11856`). È il `border-bottom` dell'**ultima cella** — e **a xs
+   sparisce**. Modellarla come bordo alto della didascalia sbaglia proprietario, e a xs
+   disegna una riga che il kit non disegna.
+2. **La classe `.caption` non porta niente.** Il selettore è `caption, .caption`, e il primo
+   termine copre già ogni `<caption>`: sonda sintetica nella stessa passata, un `<caption>`
+   nudo e uno con `class="caption"` danno misure identiche. La classe serve ai `<figcaption>`,
+   che non sono `caption` — ed è per quello che esiste.
+3. **Le due righe sono un solo `<caption>` con un `<br>`**: nessun gap fra loro. In Figma erano
+   due TEXT con `itemSpacing` 4.
+
+I 57 di altezza sono `16 + 24 + 16 + **1 di bordo**`: il bordo basso sta **dentro** il padding,
+quindi in Figma il padding inferiore è 17 con lo stroke `INSIDE`.
+
+### Cancello
+
+`figma connect parse` esce 0 su **261** template, col template della caption ripuntato sul set
+nuovo e le sue quattro divergenze riscritte. Page `Data display` a norma, riverificata in call
+separata.
