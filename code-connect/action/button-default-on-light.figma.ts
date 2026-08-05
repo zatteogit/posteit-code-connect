@@ -99,15 +99,26 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 // **`disabled`** — quest'ultimo verificato con un controllo positivo, perché un
 // `<a class="btn disabled">` resta focalizzabile e conserva i colori disabled.
 //
-// Le altre famiglie si comportano DIVERSAMENTE, e per questo lì l'anello resta
-// anche su `enabled`:
-//   · `button/text/*` a `Size=xs` (`.btn-xs.btn-default`) → a fuoco cambia
-//     **solo** l'anello, quindi `enabled` + anello è esatto;
-//   · `button/text/*` a `Size=default` e `button/icon` `Type=tertiary` → il
-//     bordo passa da trasparente a #0047BB: una TERZA resa, che non è né
-//     `enabled` né `hover` e che oggi nessuna variante modella (voce di PIANO);
-//   · `link/*` (`.btn-link`) → a fuoco aggiunge la **sottolineatura**, che in
-//     Figma ha solo `link/default` e manca ai text button (voce di PIANO).
+// LA REGOLA VALE PIÙ LARGAMENTE DI QUANTO CREDESSI, e la correzione è
+// istruttiva. Avevo scritto qui che `button/text/*` a `Size=default` e
+// `button/icon` `Type=tertiary` avessero una «terza resa» a fuoco (bordo da
+// trasparente a #0047BB) diversa sia da `enabled` sia da `hover`. **Falso**:
+// avevo confrontato il fuoco con `enabled` e mai con `hover`. Rimisurato
+// confrontando i due stati sulle stesse classi, `fuoco == hover` anche lì —
+// quel bordo blu È la resa dell'hover, già modellata. Anche su quelle famiglie
+// l'anello è stato tolto da `State=enabled`.
+//
+// L'unica famiglia dove il fuoco NON è l'hover è `button/text/*` a `Size=xs`
+// (`.btn-xs.btn-default`): l'hover **sottolinea** e il fuoco no. Lì il fuoco è
+// davvero «enabled + anello», l'anello resta su `enabled`, e — attenzione —
+// `hover` + anello sarebbe **sbagliato**, perché aggiungerebbe una
+// sottolineatura che il fuoco non ha. La composizione giusta dipende dalla
+// taglia:
+//   · `Size=default` → **`State=hover` + `Focus Ring`**
+//   · `Size=xs`      → **`State=enabled` + `Focus Ring`**
+//
+// E `link/*` (`.btn-link`) a fuoco aggiunge la sottolineatura, che in Figma ha
+// solo `link/default`.
 //
 // L'anello è un BOOLEANO e non un valore di `State` perché il fuoco è ortogonale
 // a taglia, tipo e stato: un asse avrebbe moltiplicato

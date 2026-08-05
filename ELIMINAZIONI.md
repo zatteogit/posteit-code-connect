@@ -4555,3 +4555,70 @@ Scriverne 399 su misura sarebbe stato lavoro senza informazione: il fatto rileva
 stesso, ed è quello che le distingue da tutte le altre 557.
 
 **Verifica in call separata: 956 token, 956 descrizioni, zero senza.**
+
+---
+
+## Sessantasettesimo atto (05/08): due domande all'utente, e su una avevo sbagliato la premessa
+
+Quattro domande poste, quattro risposte. Due chiudono senza lavoro, e per la ragione giusta.
+
+### Il tema dark dell'header: la condizione non si verifica
+
+Risposta: **«se viene usato nel kit, bisogna farlo»**. È la formulazione corretta della domanda, e
+sposta il peso su una misura invece che su una preferenza.
+
+Le regole citate dalla riga (`core.css:8430-8579`) sono su **`#content-navbar`** — la navbar
+*secondaria* di pagina, non l'header del sito. E `#content-navbar` non è **mai** scuro: zero
+occorrenze di `mode-dark` su quell'id in `pages/` e in `includes-da/`.
+
+Verificato sul DOM delle **tre pagine di produzione** che usano `.mode-dark`, con **controllo
+positivo** — la classe c'è (1-3 elementi per pagina) e fa effetto (fondo `#0047BB`, testo bianco),
+quindi un «non lo trovo» qui non è un artefatto:
+
+| | esito |
+|---|---|
+| `#content-navbar` è `.mode-dark`? | **no**, su tutte e tre |
+| `#content-navbar` è **dentro** un `.mode-dark`? | **no** |
+| `<header class="sticky">` è dentro un `.mode-dark`? | **no** |
+| `.navbar-object` dentro un `.mode-dark` | **0 su 2** per pagina |
+
+`#content-navbar.mode-dark` è quindi una famiglia di regole **senza bersaglio** — la terza trovata in
+questa sessione, dopo `ctrl-btn-*` (handler JS senza elemento) e `.lever .icon` (regola senza markup).
+Segnalazione al kit, non lavoro Figma.
+
+### La «terza resa»: la domanda poggiava su una mia premessa sbagliata
+
+Avevo chiesto come modellare una terza resa a fuoco — bordo da trasparente a `#0047BB` su
+`button/text/*` a taglia default e su `button/icon` `Type=tertiary` — «che non è né `enabled` né
+`hover`». L'utente ha scelto una property BOOLEAN, che sarebbe stata la forma giusta **se la premessa
+fosse stata vera**.
+
+Non lo era. Il censimento delle varianti Figma ha mostrato che `hover` di `tertiary` porta **già**
+`#0047BB`, e a quel punto il sospetto era ovvio: avevo confrontato il fuoco con `enabled` e **mai con
+`hover`**. Rimisurato mettendo i due stati a confronto sulle stesse classi, ogni elemento da solo:
+
+| classe | fuoco == hover ? |
+|---|---|
+| `.btn-default` (taglia default) | **sì** |
+| `.btn-cta.btn-default` (tertiary, entrambe le taglie) | **sì** |
+| `.btn-primary` (controllo) | **sì** |
+| `.btn-xs.btn-default` | **no** — l'hover **sottolinea**, il fuoco no |
+
+Quel bordo blu **è** la resa dell'hover, già modellata da anni. Niente property nuova; anzi, **meno**
+lavoro: tolto l'anello anche dalle 4 varianti `enabled` di quelle famiglie, per la stessa ragione per
+cui era stato tolto a primary e secondary.
+
+E resta un dettaglio che nessuna delle due letture aveva: su `button/text/*` a **`Size=xs`** il fuoco
+è davvero «enabled + anello», e **`hover` + anello sarebbe sbagliato** — aggiungerebbe una
+sottolineatura che il fuoco non ha. La regola di composizione **dipende dalla taglia**, ed è scritta
+nel template.
+
+> **Una domanda posta bene su una premessa sbagliata produce una decisione sbagliata, e la colpa non è
+> di chi risponde.** La premessa era mia, veniva da un confronto incompleto (fuoco contro `enabled`),
+> ed era già stata smentita da un dato che avevo sotto gli occhi: la variante `hover` di `tertiary`
+> nel censimento portava il colore che io attribuivo a una «terza resa». **Prima di chiedere, chiedi
+> se la domanda regge** — e quando il file contraddice la tua premessa mentre prepari la modifica,
+> fermati lì.
+
+Le altre due risposte confermano quel che era già stato fatto: `State=hover` resta com'è, spiegato nel
+template; e `advantage` **segue il kit**, cioè va spezzato in due — lavoro aperto, 75 istanze.
