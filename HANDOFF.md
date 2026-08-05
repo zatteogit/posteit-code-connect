@@ -3,7 +3,115 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 05/08 — **leggi questo per primo**
+> ## ⚠ Stato al 05/08, **sera** (atti 44-68) — leggi questo per primo
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. Le misure della giornata sono nel repo e **non vanno ri-derivate**:
+> `scratchpad/kit-misure-*.md`, in particolare `kit-misure-campi-bordo.md`.
+>
+> ### Il fatto che vale più di ogni singola riga chiusa
+>
+> **Dieci voci di backlog su cui ho lavorato erano false o stantie, e due le avevo scritte
+> io** — una era già falsa nel momento in cui la scrivevo. Non «imprecise»: *false*, cioè
+> descrivevano un difetto che il file non ha. Il bordo dei campi disabilitati, l'anello blu
+> di `text-field/search`, l'hover inventato, le 17 Label, l'altezza dei chip, la
+> sottolineatura, lo stepper, `heading/extralarge`, `abstract/search`, `Box-Rack`.
+> **Ri-misura la voce prima di eseguirla**, sempre, e conta quanto ti costa il non farlo:
+> qui il conto è dieci righe.
+>
+> Corollario positivo, misurato **quattro volte** in una giornata: **il carrier giusto
+> spesso esiste già nel file, senza consumatori.** Prima di creare un token, uno stile o
+> una property, cerca se c'è già — la risposta è stata sì nel 4 casi su 4 in cui l'ho
+> chiesta.
+>
+> ### Cosa è stato chiuso
+>
+> - **L'anello di focus, su 12 famiglie** (108 anelli) più le 5 varianti dei campi Input.
+>   Non è un asse e non è «una variante per famiglia»: è una **property BOOLEAN
+>   `Focus Ring`, default `false`**, su ogni variante che può legittimamente mostrarlo —
+>   proposta dell'utente, migliore della mia. La regola di composizione sta nei template
+>   Code Connect: sui bottoni `:focus` e `:hover` **condividono la dichiarazione**, quindi
+>   la resa fedele è `State=hover` + `Focus Ring`, e l'anello **non esiste** su
+>   `State=enabled` (eccezione misurata: `button/text/*` a `Size=xs`, dove l'hover
+>   sottolinea e il fuoco no).
+> - **Tutta la famiglia del bordo dei campi Input**, la superficie bianca mancante (51
+>   nodi), la spunta del checkbox, la variante `active` di `text-field/search`, l'icona di
+>   login, tre righe di tipografia, il rename `advantage` (seguendo il kit).
+> - **L'inventario della salute delle variabili**: sei righe di backlog cadute in un solo
+>   censimento (Theme morta, pin di modo, deleted-still-bound, library icone).
+> - **956 descrizioni di token su 956.**
+> - **I ghost: erano 8, non 56** — v. sotto.
+>
+> ### Le regole nuove, e dove sono scritte
+>
+> Tutte riportate nella skill `figma-code-sync` (§0b, §0c, §2, §3, §6a, §9, §12):
+>
+> 1. **`parent === null` non identifica un ghost: anche un main *remoto* non ha parent.**
+>    Il test è `parent === null && remote === false`. Un censimento sbagliato dava **56
+>    ghost** dove ce ne sono **8**: gli altri 48 erano la library di icone che fa il suo
+>    mestiere. L'errore fabbrica un backlog di pulizia dal nulla, e costa un `&&`.
+> 2. **Una lettura uguale al valore di partenza non è la misura di «non cambia» finché non
+>    hai escluso il fotogramma zero di una transizione.** Il primo bordo a fuoco dava il
+>    colore a riposo, e ci avrei costruito sopra una correzione di 5 varianti nella
+>    direzione sbagliata. Rimedio strutturale: **chiedi al motore quali regole matchano**
+>    (CDP `CSS.getMatchedStylesForNode`) invece di dedurre la cascata.
+> 3. **Una regola vuota non è l'assenza di una regola, è l'assenza di una
+>    *specializzazione*** — il `:focus` della searchbar è vuoto e il campo diventa blu lo
+>    stesso, per la regola generica.
+> 4. **`absoluteRenderBounds` giudica la geometria, non la pittura.** Un'ombra su un nodo
+>    con `fills: []` non dipinge, e i bounds crescono lo stesso: quando la prova geometrica
+>    e quella a pixel divergono, vince quella che guarda i colori.
+> 5. **`findOne` per nome scende dentro le istanze annidate**, quindi una guardia di
+>    idempotenza salta famiglie in silenzio dichiarandole «già fatte». Il test giusto
+>    esclude gli id con `;`.
+> 6. **Una guardia troppo stretta costa quanto una troppo larga, e più in silenzio.**
+>    Scrivi prima la frase che vuoi verificare, poi controlla che il codice sia quella frase.
+> 7. **Il nome Figma descrive, l'id Code Connect referenzia.** Rinominare il componente per
+>    seguire il kit è giusto; rinominare l'`id` del template no — altri template lo
+>    risolvono per stringa e `findConnectedInstance` fallisce restituendo un ErrorHandle
+>    **truthy**.
+> 8. **Un controllo che confronta il codice con uno *snapshot* del file invecchia con lo
+>    snapshot**: rigenera il dump nello stesso commit della modifica Figma.
+> 9. **Un generatore di descrizioni è anche un censimento**, se gli fai *confrontare* i
+>    valori invece di stamparli.
+> 10. **Icone e illustrazioni si prendono sempre dalla library esterna** (direttiva
+>     dell'utente, ora in `CLAUDE.md`): devono arrivare come istanze di main `remote`, e una
+>     guardia che ne scrive una deve rifiutarsi se il componente scelto non lo è. Se la
+>     library non ha ciò che il kit rende, **il buco è il risultato**: segnaposto dichiarato,
+>     mai un glifo plausibile.
+>
+> ### Stato del ramo e dei cancelli
+>
+> Ramo `claude/riprendi-lavori-icpmiw`, PR #12. Cancelli verdi al momento della consegna:
+> `npx tsc --noEmit` → 0 errori; `npx figma connect parse` → exit 0, **256 template**, zero
+> `node-id` duplicati; `node tools/check_template_props.mjs <dump.json>` → pulito su 163
+> confronti, 5 letture su istanze figlie non confrontate, 93 template saltati perché il loro
+> `fileKey` è quello della library icone (`wh4cIS4loTocyflgpCl1ce`).
+> ⚠ **Il dump `component-props.json` non è nel repo**: si rigenera da Figma con
+> `tools/dump_component_props.js` dentro `use_figma`, ed è la ragione per cui questo è un
+> cancello **manuale** e non di CI. Rigenerarlo *prima* di ogni esecuzione del controllo —
+> un dump vecchio produce un falso positivo che sembra un difetto vero, completo di node-id
+> (è successo, il 05/08, sulla property `Focus Ring` appena creata).
+> Cancello d'ordine della tavola verificato su Action, Input, Containment,
+> Section, Foundations, Navigation. `git diff --name-only origin/main..HEAD --
+> kit_posteit_current` → **0 file**: il kit non è stato toccato.
+>
+> **⚠ Niente è pubblicato in Figma** — resta la decisione umana che blocca tutto il resto.
+>
+> ### Cosa resta aperto (dettaglio in `PIANO.md`)
+>
+> - `link/default`: anello **tagliato** dal clipping, e altezza **28** dove il kit rende 24.
+> - `button/text/on-{white,light}`: raggio 999 contro 10 su 4 varianti su 16.
+> - `heading/extralarge` (28) **più piccolo** di `large` (36) a lg/default.
+> - Sei ghost residui; `card-content-p` che duplica `body/medium/regular` (67 consumatori);
+>   la scala di spacing senza i passi 40 e 80; il titolo della cart-bar (compromesso già
+>   dichiarato).
+> - Dai giri precedenti: bottoni `on-*`; rename Code Connect; rifacimento di Backup e di
+>   «Pagine di esempio»; conversione Pagine → frame (`PIANO.md` cap. 5).
+> - **Difetti del kit da segnalare a chi lo mantiene**: `.link-lever` ha un refuso px/rem;
+>   la regola `.lever .icon` non ha markup; alla library manca il glifo `business-account`.
+>
+> ## ⚠ Stato al 05/08, mattina (atti 31-43) — storia, superata dal blocco qui sopra
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`. Le misure di questa giornata sono nel repo e **non vanno ri-derivate**:

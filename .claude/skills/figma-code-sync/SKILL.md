@@ -101,6 +101,39 @@ the process had declared closed (31/07):
   that are really out of bounds). Open **every variant** of every set — the one
   never opened is where the garbage lives.
 
+Four more, each of which produced a wrong conclusion before it produced a rule.
+
+> **A reading that equals the starting value is not a measurement of "no change"
+> until you have excluded that it is frame zero of a transition.** Focusing a field
+> and reading `border-color` immediately gave `#909194` — the resting colour — and the
+> honest interpretation was "focus does not change the border", which would have driven
+> a five-variant change in the wrong direction. The property carries a CSS
+> `transition`, and the intermediate values are all *plausible* colours
+> (`rgb(111,128,157)`, `rgb(33,88,178)` are points along `#909194 → #0047BB`), so
+> nothing in the output announces that you sampled mid-flight. Wait out the declared
+> duration, and prefer the reading that does not depend on time at all (below).
+>
+> **Ask the engine which rules match, instead of deducing the cascade.** CDP's
+> `CSS.getMatchedStylesForNode` returns the matched rules in cascade order, with the
+> pseudo-class ones, for the element you point at. It answers "why is this value what
+> it is" in one call, is immune to transitions and specificity arithmetic, and it is
+> how the previous trap gets closed rather than merely avoided. Attach with
+> `context.newCDPSession(page)`, resolve the node with `DOM.querySelector` — and note
+> that an id starting with a digit (`#001b`) is **not a valid selector**: the failure
+> comes back as a DOM error that reads like a CDP fault. Use `[id="001b"]`.
+>
+> **An empty rule is not the absence of a rule — it is the absence of a
+> *specialisation*.** A search field's own `:focus` rule was empty, and the field still
+> went blue on focus: the colour arrived from the generic `.form-group … :focus` rule
+> further up. Reading the specific selector and finding nothing in it is the shape of
+> evidence that most often gets mistaken for "the kit does not do this".
+>
+> **Measure every element alone, and let a failing probe fail loudly.** A comparison
+> between two siblings cannot isolate a property in a kit that has sibling rules
+> (`.btn + .btn-xs…`), and a probe wrapped in `.catch(() => {})` reported "0 cases",
+> which reads like *the page has no buttons* and actually meant *the server is down*.
+> Both defects produce a small, clean, plausible number.
+
 ## 0c. Censusing both sides: anchor strength, and the rules that under-report in silence
 
 A full kit ⇄ library census — inventory each side, join them, derive *add / remove
@@ -117,6 +150,18 @@ all, and more than half the "unmatched" rows had simply nothing to read.
 **The join is the metric**: rerun it after each batch of descriptions and count the
 rows that moved. Writing an anchor is not documentation work — it is what makes the
 system measurable.
+
+> **A description generator is also a census — if you make it compare values instead
+> of printing them.** Writing a description per token is a bulk chore with an obvious
+> shape: read the value, format a sentence, write it back. Change one line so it
+> *compares* the value against the role the name claims, and the same pass that
+> documents 956 tokens becomes the pass that finds the ones whose name and value
+> disagree. The cost is one conditional; the alternative is running two sweeps over
+> the same set and only ever running the boring one.
+>
+> And keep the count honest: a per-token description pass reports "N documented",
+> which is not the same as "N correct", and the backlog row that tracks it should say
+> which of the two it means.
 
 **Fourth axis: the strength of the anchor.** "The class exists in the CSS" is not
 the question. The question is *which markup renders it, and does any page include
@@ -156,6 +201,23 @@ production markup.
 are **not reachable per page** — `findAllWithCriteria` does not see them — so a
 `ghost=no` column is not proof of anything, and saying so in the method section is
 what stops the next reader from treating it as one.
+
+> ⚠ **And `parent === null` alone does not identify a ghost: a *remote* main has no
+> parent either.** Every component that arrives from a published library — every icon,
+> every illustration, every shared block — sits outside the document tree of the
+> consuming file, so it reports exactly the signature you are searching for. A census
+> that used `parent === null` as the test returned **56 ghosts**; the real count was
+> **8**, and the other 48 were the external icon library doing its job. The correct
+> test is the conjunction:
+>
+> ```js
+> const isGhost = n.parent === null && n.remote === false && n.removed === false
+> ```
+>
+> The failure mode is the expensive direction — it manufactures a large cleanup
+> backlog out of a healthy dependency — and it is one `&&`. Whenever a census keys on
+> a *structural* property (no parent, no consumers, no bindings), ask which
+> **legitimate** population shares that structure before reporting the count.
 
 ## 1. Never edit blind: measure → change → re-measure
 
@@ -649,6 +711,34 @@ Ask, in this order:
 5. **Only what is left is a variant.** Structural difference, different children,
    different layout.
 
+> **A decoration that is orthogonal to every axis is a boolean — and the cheapest
+> boolean is the one that is off by default.** A focus ring crosses size, type, state
+> and icon position: as an axis it multiplies the whole matrix to say one thing, and
+> as a per-family "one variant that shows it" it forces a choice about *which* variant
+> deserves it. Neither is necessary. A BOOLEAN property defaulting to `false` puts the
+> ring on **every** variant that can legitimately show it, costs nothing to anyone who
+> does not turn it on, and is read by one line of the Code Connect template. The
+> general form: **let the mechanism follow the semantics, not the appearance.** The
+> ring *looks* like a state, so `State` is the tempting home; it *behaves* as an
+> independent question, so it is a boolean.
+>
+> **Then ask on which variants that boolean would be a lie.** This is the half that
+> gets skipped, and a user's one-line challenge — *"shouldn't the rings come off the
+> non-hover variants, then?"* — is what surfaced it here. In the kit, `:focus` and
+> `:hover` **share a declaration** on this family, so a focused button renders the
+> hover colours *plus* the ring: the faithful combination is `State=hover` +
+> `Focus Ring`, and a ring sitting on `State=enabled` depicts a rendering the code
+> never produces. The composition rule is not derivable from the property list, so it
+> belongs in the template comment, next to where the property is read.
+>
+> ⚠ And the trap inside the trap: I first reported that three families had a *third*
+> rendering under focus, distinct from both enabled and hover. False — I had compared
+> focus against `enabled` and never against `hover`. **When you claim a state is
+> distinct, name the states you compared it with**, and make sure the list is
+> exhaustive; the omission is invisible in the write-up, and here it turned a
+> correction that removed work into a question I put to the user on a premise of my
+> own making.
+
 **The economics are the argument.** With N families every fix from the code side
 is paid N times — the same lesson as an `<a>`-vs-`<button>` duplicate family that
 had to be dissolved on the same file. With one family, a single
@@ -782,6 +872,22 @@ Before reorganising a library:
 - derive Button, Text Button, Link, Icon Button, Icon Link, states and icon
   colours from the CSS/component contract, not the HTML tag alone;
 - never invent a hover state or a breakpoint variant that the code does not own.
+
+> **Assets that belong to another library are consumed, never re-created — and the
+> script must be the thing that enforces it.** Icons and illustrations usually live in
+> their own published file; in the consuming library they must arrive as **instances of
+> remote mains** (`remote === true`), never pasted, redrawn or imported. The rule is
+> easy to state and easy to break by accident, because a hand-built vector looks right
+> on the board and only diverges at the next upstream release. Make it a precondition:
+> *a routine that writes an icon or an illustration aborts if the component it picked
+> is not `remote`.* One `&&`, and the class of defect is closed rather than policed.
+>
+> **And when the library genuinely lacks what the code renders, a placeholder that
+> announces itself beats a plausible substitute.** A kit page used a one-off `<img>`
+> outside the sprite; the tempting fix was the nearest similar glyph, which would have
+> looked correct and buried the gap forever. Use an explicit placeholder component and
+> report the gap to whoever owns the library — **the missing asset is the finding**,
+> and the only way it survives to be fixed is by staying visible.
 
 Run [assets/figma-library-census.js](assets/figma-library-census.js) before and
 after. It reports target mismatches, mixed flat/folder public APIs, exposed
@@ -1050,6 +1156,8 @@ result.
 | **A frame resized to 0 still paints its stroke** | Correcting a spacer's width to `0` because the code has no inset there leaves the 1px border it carries drawing at the same place. The number is now right and the render is still wrong. **Presence is a boolean, not a zero** — bind `visible` to a per-mode BOOLEAN (§2) and fix the width as well, so the token is honest independently of visibility. The tell is that the code's rule governs *two* things at the same breakpoint (`.ps-sm-4` and `.border-sm-left` both start at the same width) while the model has only one knob. |
 | **Presentation-mode clipping mimics missing content** | With an explicit lg mode, rows bound to a width variable resolved 1200px inside variant frames fixed at 767: fedbar actions and the search circle simply were not in the export. Reads said `visible=true` and bindings were live — nothing was hidden, it was **out of bounds**. After `setExplicitVariableModeForCollection` on a main, resize/hug the variant frames and the set, or the board shows a truncated lie. |
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
+| **`findOne`/`findAll` descend into nested instances, so an idempotency test hits the wrong subtree** | The natural guard before adding a decoration is `if (variant.findOne(n => n.name === 'focus-ring')) return  // already done`. It reports true for a ring that belongs to a **child instance** several levels down, so the families whose variants happen to contain such a child are skipped in silence — the script reports "already present" and nothing is written. Two families out of twelve were lost this way, and the run looked successful. An instance child's id carries the `I<instance>;<idInMain>` form, so the test that means what you intended is `findOne(n => n.name === 'focus-ring' && n.id.indexOf(';') === -1)`. Anything you search for by *name* needs this, because names repeat by design across a component tree. |
+| **A `DROP_SHADOW` on a node with `fills: []` renders nothing, while the geometry API says it did** | A shadow in Figma is cast by painted pixels, not by the box: an unpainted frame casts none. `absoluteRenderBounds` still grew by the blur radius, so the "is it there" probe answered yes and the pixels answered no. The general form is worth more than the row: **`absoluteRenderBounds` judges geometry, not paint** — when a geometric proof and a pixel proof disagree, the one that looks at colours wins. The fix here was to stop using the shadow at all and draw the ring as an `ABSOLUTE` child frame with a stroke, which is also what the CSS `outline` actually is. |
 | **A "name restates its value" detector fires mostly on legitimate scale starts** | Hunting tautological primitives (`size/160` = 160) on a real collection returned 10 hits of which **9 were false**: `spacing/0`, `radius/0`, `opacity/0`, `letter-spacing/0` — an index 0 whose value is 0 is a scale start, not a defect. Exclude the zero point before reporting, or the one real finding drowns in noise you then have to defend. |
 
 ### 6b. Fails loudly — read the error, fix, retry
@@ -1422,6 +1530,17 @@ they answer different questions, and the second is the one that finds this.
 > node it saved turned out to be where two long-parked backlog items had been
 > living all along.
 
+> **A guard that is too strict costs as much as one that is too permissive, and it
+> costs it more quietly.** The precondition above is only useful if it encodes the
+> question you actually mean. A clipping guard written as *"does any child overflow its
+> parent"* aborted on a family where a handle legitimately overflows by 2px and
+> clipping was **already off** — nothing was at risk, and the abort read as a real
+> finding. The question that mattered was narrower: *would turning clipping off
+> **reveal** something that is hidden right now* — which only concerns nodes that
+> currently clip. A guard states a hypothesis; write down the sentence first and check
+> that the code is that sentence, because a false abort sends you investigating the
+> file instead of the script.
+
 Either way, do it **before** any large repointing pass, or you repoint the same
 nodes twice. And when rebinding, pick the target by *role*, not by value alone:
 a value index will happily offer six candidates that resolve identically
@@ -1514,6 +1633,30 @@ enforce them. Three things worth knowing from here:
   variable list: the two answer different questions, and conflating them files a
   live finding under "remote library", where nobody reads it.
   `figma-census.js` reports these as `variableHealth.deletedStillBound`.
+- **Check the props the templates *read* against the props the components
+  *declare*.** Neither `figma connect parse` nor `tsc` compares the two: a template
+  that calls `getBoolean('Has Icon')` on a component which lost that property months
+  ago type-checks, parses and returns `undefined` at runtime. The check is mechanical
+  — dump `componentPropertyDefinitions` for every node id cited by a template, diff
+  against the property names each template reads — and it found a live defect the
+  first time it ran. Note its blind spot, which is one level down: it verifies that a
+  property *exists*, never that every **value** of an enum is mapped, and an unmapped
+  variant value is the same `undefined` with no diagnostic at all.
+- ⚠ **But a check that compares code against a snapshot of the design file ages with
+  the snapshot.** The dump above is a file, and the moment you add a property in
+  Figma the check starts reporting a false positive against your own new work — which
+  reads exactly like a real defect, complete with a node id. Regenerate the snapshot
+  **in the same commit** as any Figma property change, and make the check state the
+  date of the dump it is reading, or its first credible-looking failure will be spent
+  investigating the file.
+- **The Figma name describes; the Code Connect `id` references.** Renaming a
+  component to follow the code is right, and the reflex to rename its template `id`
+  to match is wrong: other templates resolve it by that string
+  (`findConnectedInstance('building-blocks-advantage')`), and
+  `findConnectedInstance` returns a **truthy ErrorHandle** on failure rather than
+  `null` — so the breakage renders as odd output, not as an error. Change the name,
+  keep the id, and say why in the file header. An identifier whose only job is to be
+  pointed at has no obligation to be descriptive.
 
 ## 13. Reference docs
 
