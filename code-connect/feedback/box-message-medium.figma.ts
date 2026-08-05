@@ -12,28 +12,28 @@ const instance = figma.selectedInstance
 // Tutti e quattro i valori sono mappati: un valore non mappato diventerebbe
 // `undefined` a runtime. Nel kit la classe dell'errore è `box-danger`.
 const stateClass = instance.getEnum('state', {
-  error: 'box-danger',
+  danger: 'box-danger',
   warning: 'box-warning',
   success: 'box-success',
   info: 'box-info',
 })
 
 const roundClass = instance.getEnum('state', {
-  error: 'icon-round-danger',
+  danger: 'icon-round-danger',
   warning: 'icon-round-warning',
   success: 'icon-round-success',
   info: 'icon-round-info',
 })
 
 const spriteId = instance.getEnum('state', {
-  error: '003a-error-m',
+  danger: '003a-error-m',
   warning: '004a-warning-m',
   success: '006a-success-m',
   info: '005a-info-m',
 })
 
 const iconTitle = instance.getEnum('state', {
-  error: 'Errore',
+  danger: 'Errore',
   warning: 'Attenzione',
   success: 'Operazione riuscita',
   info: 'Informazione',
@@ -59,10 +59,21 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
+// Contenuto effettivo della variante Figma: è letto dai layer, non sostituito
+// con segnaposto, così il mapping non perde né il messaggio né la label della CTA.
+const messageLayer = instance.findText('Message')
+const message = messageLayer && messageLayer.type === 'TEXT'
+  ? messageLayer.textContent
+  : ''
+const ctaLabelLayer = instance.findText('label')
+const ctaLabel = ctaLabelLayer && ctaLabelLayer.type === 'TEXT'
+  ? ctaLabelLayer.textContent
+  : ''
+
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 
 const ctaBlock = hasCta
-  ? figma.code`<div class="col-xs-12 col-sm-4 col-md-3 text-sm-right"><button class="btn btn-xs btn-primary mb-0 mt-3 mt-sm-0" type="button">Azione</button></div>`
+  ? figma.code`<div class="col-xs-12 col-sm-4 col-md-3 text-sm-right"><button class="btn btn-xs btn-primary mb-0 mt-3 mt-sm-0 mr-n5" type="button">${ctaLabel}</button></div>`
   : ''
 
 const dismissBtn = hasClosingBtn
@@ -70,23 +81,14 @@ const dismissBtn = hasClosingBtn
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `has-CTA` È UNA VARIANT, `has-closing-btn` UNA BOOLEAN. Due property che
-//    fanno la stessa cosa — mostrare o no un elemento — modellate in due modi
-//    diversi sullo stesso componente. Da uniformare a BOOLEAN. Lo stesso vale fra
-//    le tre taglie: `large` non ha nessuna delle due, `small` nemmeno.
-// 2) NESSUN TESTO HA UNA PROPERTY: né il messaggio né la label del bottone.
-//    Emetto segnaposto. Servono property TEXT.
-// 3) L'ICONA È FUORI DALLE COLONNE. Nel kit lo `<span class="icon icon-round">`
+// 1) L'ICONA È FUORI DALLE COLONNE. Nel kit lo `<span class="icon icon-round">`
 //    è figlio diretto della `.row`, senza un `col-*` che lo contenga (riga 170):
 //    è posizionato in assoluto dal CSS. Lo riproduco perché è il markup reale,
 //    ma è fragile e andrebbe sistemato nel DLS.
-// 4) `mr-n5` sul bottone del kit (righe 187 e 210) è un margine negativo che
-//    compensa il padding del box: non è modellato in Figma e sembra un
-//    aggiustamento a mano. Non lo emetto — va verificato se serve davvero.
-// 5) `button/href` è dichiarato fra le dipendenze ma è di una LIBRERIA ESTERNA,
+// 2) `button/href` è dichiarato fra le dipendenze ma è di una LIBRERIA ESTERNA,
 //    senza Code Connect. Nel kit la CTA è un `<button type="button">`, non un
 //    link: il componente Figma corretto è `button/default/on-light`.
-// 6) `box-advice` è un hook senza CSS: presente su questi box del kit ma inerte.
+// 3) `box-advice` è un hook senza CSS: presente su questi box del kit ma inerte.
 //    Non la emetto.
 export default {
   example: figma.code`
@@ -94,7 +96,7 @@ export default {
       <div class="box-body">
         <div class="row">
           <span class="icon icon-round ${roundClass} pt-2 mt-1"><svg focusable="false"><title>${iconTitle}</title><use xlink:href="${SPRITE}#${spriteId}" href="${SPRITE}#${spriteId}"></use></svg></span>
-          <div class="col-xs-12 col-sm-8 col-md-9 pt-2"><p>Testo del messaggio.</p></div>
+          <div class="col-xs-12 col-sm-8 col-md-9 pt-2"><p>${message}</p></div>
           ${ctaBlock}
         </div>
       </div>

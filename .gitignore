@@ -4,3 +4,7 @@ node_modules/
 # macOS
 .DS_Store
 kit_posteit_current/__render_*.html
+
+# Output delle misure (screenshot e artefatti Playwright): si rigenera,
+# stessa regola dei __render_*.html
+output/

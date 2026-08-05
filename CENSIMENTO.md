@@ -495,7 +495,13 @@ una classe» ma **dove vive il markup che la rende**. `scratchpad/forza-ancora.p
 **Quindi non c'e' una lista «da togliere».** C'e' **una** decisione, e non e' una
 cancellazione:
 
-### L'unica vera domanda: le 24 famiglie solo-demo
+### Direttiva successiva: le 24 famiglie solo-demo sono in scope
+
+Dal 04/08 la decisione è presa: **ogni cosa resa dal kit, demo comprese, deve
+esistere in Figma nella forma corretta**. Queste famiglie non sono candidate al
+ritiro, né semplicemente da marcare: le demo sono fonte di verità per il loro
+contratto visivo e comportamentale. La lista seguente è quindi il perimetro del
+ciclo di fedeltà demo, non una scelta di prodotto aperta.
 
 Sono la libreria che documenta il **catalogo dei form e delle vetrine** —
 `pills-light-genericform-*` e `ui-elements-*` — cioe' materiale che **nessuna pagina di
@@ -508,11 +514,9 @@ Ma vanno **dichiarate**, perche' oggi sono indistinguibili dalle altre e il prog
 una regola esplicita — *misurare sulle pagine di produzione, mai sulle demo* — che su
 queste **non e' applicabile**: non c'e' una pagina di produzione su cui misurarle.
 
-Le tre opzioni, da decidere col team:
-1. **tenerle e marcarle** (es. un prefisso o una nota in descrizione «solo vetrina»),
-   cosi' chi le usa sa che la ground truth e' una demo;
-2. **promuoverle**, se il team conferma che sono componenti veri in attesa di uso;
-3. **ritirarle** insieme agli include demo, se il kit vuole dismettere quel catalogo.
+Per ciascuna si deve verificare il render della demo alle soglie responsive, gli
+stati realmente presenti e il mapping Code Connect; una divergenza va corretta in
+Figma, non ignorata perché il componente non compare su una pagina di produzione.
 
 ### I due residui veri
 

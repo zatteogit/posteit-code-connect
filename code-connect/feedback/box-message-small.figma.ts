@@ -19,24 +19,6 @@ const stateClass = instance.getEnum('state', {
   info: 'box-info',
 })
 
-// `type` distingue in Figma un messaggio breve da uno lungo, ma nel kit i due
-// producono lo STESSO markup: cambia solo la lunghezza del testo dentro il <p>
-// (confronta le righe 322 e 337). Entrambi i valori sono mappati a stringa vuota
-// per non produrre `undefined`. Vedi DIVERGENZE punto 1.
-const typeClass = instance.getEnum('type', {
-  'Messaggio breve': '',
-  'Messaggio lungo': '',
-})
-
-// `shadows` non ha controparte: l'ombra su `.box-messages` è commentata nel DLS
-// (_base-element.scss 4086-4093, il blocco `box-shadow: $shadow_default` è dentro
-// un commento) e nessuna pagina del kit la attiva. Entrambi i valori mappano a
-// stringa vuota. Vedi DIVERGENZE punto 2.
-const shadowClass = instance.getEnum('shadows', {
-  true: '',
-  false: '',
-})
-
 // ATTENZIONE — varianti breakpoint.
 // `.box-messages-small` non ha classi per breakpoint: il box è a larghezza piena
 // e il testo va a capo da solo. Il markup è lo stesso nei quattro breakpoint,
@@ -49,44 +31,42 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// L'icona di stato è un figlio già mappato (`.atom/message/state`): la riuso
-// invece di riscrivere lo <span class="icon">. `findConnectedInstance` torna un
-// ErrorHandle truthy in caso di fallimento, non `null`: per questo il controllo
-// è su `type === 'INSTANCE'`.
-const stateAtom = instance.findConnectedInstance('atom-message-state')
-let stateIconCode
-if (stateAtom && stateAtom.type === 'INSTANCE') {
-  stateIconCode = stateAtom.executeTemplate().example
-}
+const roundClass = instance.getEnum('state', {
+  danger: 'icon-square-danger',
+  warning: 'icon-square-warning',
+  success: 'icon-square-success',
+  info: 'icon-square-info',
+})
+const spriteId = instance.getEnum('state', {
+  danger: '003a-error-m',
+  warning: '004a-warning-m',
+  success: '006a-success-m',
+  info: '005a-info-m',
+})
+const iconTitle = instance.getEnum('state', {
+  danger: 'Errore',
+  warning: 'Attenzione',
+  success: 'Operazione riuscita',
+  info: 'Informazione',
+})
+const messageLayer = instance.findText('Message')
+const message = messageLayer && messageLayer.type === 'TEXT'
+  ? messageLayer.textContent
+  : ''
+const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 
 // `box-advice` compare su una parte dei box del kit e non su altri (riga 314 sì,
 // riga 368 no) senza che si veda una differenza: non ha nessuna regola CSS
 // propria nel DLS. Non la emetto — vedi DIVERGENZE punto 3.
-const classes = ['box-messages', 'box-messages-small', stateClass, typeClass, shadowClass]
-  .filter(Boolean)
-  .join(' ')
+const classes = ['box-messages', 'box-messages-small', stateClass].join(' ')
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `type` (Messaggio breve / Messaggio lungo) NON È UNA PROPERTY DI DESIGN: è
-//    la lunghezza del testo. Nel kit i due casi hanno markup identico. Va rimossa
-//    e sostituita da una property TEXT per il contenuto, che oggi manca del tutto
-//    — vedi punto 4.
-// 2) `shadows` NON HA CONTROPARTE. La regola `box-shadow` su `.box-messages` è
-//    COMMENTATA nel DLS (_base-element.scss 4086-4093) e nessuna pagina del kit
-//    la usa. O si scommenta nel CSS, o la property va tolta da Figma.
-// 3) `box-advice` È UN HOOK MORTO: nessuna regola nel DLS, presente su alcuni box
-//    del kit e assente su altri identici. Non la emetto; andrebbe rimossa dal kit.
-// 4) MANCA IL TESTO. Non c'è nessuna property TEXT per il contenuto del
-//    messaggio, che è l'unica cosa che questo componente comunica. Emetto un
-//    segnaposto. Serve una property `message`.
-// 5) `fs-small pt-2` sul `.box-body` sono nel kit su tutti i box small (righe 315
-//    e 330) ma non sono modellate in Figma: le emetto come parte del componente,
-//    perché senza `fs-small` il testo esce della dimensione sbagliata.
+// Il layer `Message` non è ancora esposto come property TEXT, ma è letto
+// dinamicamente per non perdere il contenuto reale.
 export default {
-  example: figma.code`<div role="alert" class="${classes}"><div class="box-body fs-small pt-2">${stateIconCode}<p>Testo del messaggio.</p></div></div>`,
+  example: figma.code`<div role="alert" class="${classes}"><div class="box-body fs-small pt-2"><span class="icon icon-small-square ${roundClass} me-1"><svg focusable="false"><title>${iconTitle}</title><use xlink:href="${SPRITE}#${spriteId}" href="${SPRITE}#${spriteId}"></use></svg></span><p>${message}</p></div></div>`,
   id: 'box-message-small',
   metadata: {
     nestable: true,
-    props: { state: stateClass, breakpoint, type: typeClass, shadows: shadowClass },
+    props: { state: stateClass, breakpoint },
   },
 }
