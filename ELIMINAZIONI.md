@@ -3205,3 +3205,85 @@ un'intenzione.
 > chiavare per **fileKey**, o inventa una catastrofe. E nella stessa passata l'errore gemello:
 > la prima esecuzione ha coperto **168 id su 261** perché l'elenco era stato troncato
 > copiandolo, e ha riportato un totale plausibile senza dire che mancava un terzo.
+
+---
+
+## Quarantatreesimo atto (05/08): le tre aperture piccole, e due difetti trovati misurandole
+
+Direttiva: «sistema tutto quello che c'è da sistemare, per ora non pubblichiamo». Le tre voci
+erano dichiarate dall'atto 31 e ferme da allora. Nessuna delle tre era come la descriveva la
+sua riga, e due hanno prodotto un difetto nuovo.
+
+### 1. Il bordo alto della caption: la regola c'è, ma vale per un solo `placement`
+
+`@media (max-width:767) { .table-bordered caption { border:none; border-top:1px solid #c6c6c9 } }`
+(`core.css:13562`). La regola è scritta per **ogni** caption, ma sulle `-bottom` perde per
+specificità contro `.table-bordered caption.caption-bottom { border-top: 0 }` (`:11854`, 0,2,1
+contro 0,1,1). Misurato dal DOM: `1px` a 375·414·600·767, **0** a 768·992·1200, e `0` su tutte
+le `-bottom` a ogni larghezza. Controllo positivo: una `<caption>` in tabella **non** bordata
+(`cerca-risultati-luoghi.shtml`) non ha la riga a nessuna larghezza.
+
+Sono **due condizioni in AND** e una sola `visible` non può portarle entrambe: property BOOLEAN
+`In bordered table` (default false) sul nodo `border-top`, e dentro di esso la riga con
+`visible` legata al per-modo `component/table/caption/show-top-border` (true solo a xs). La riga
+è `layoutPositioning: ABSOLUTE` col vincolo `STRETCH`, così sta sul bordo **fuori** dal padding
+come il border-box del CSS, e non sposta nulla: altezze 64/64/81/81 prima e dopo.
+
+Provato con sonda a modo esplicito, in call separata, coi tre casi: **xs + property accesa** →
+riga 800×1 `#C6C6C9`; **sm + property accesa** → `visible: false`, nessun render; **xs +
+property spenta** → gate invisibile. Sonde smontate.
+
+Trovato di passaggio: le due varianti `bottom` portavano lo stroke `#C6C6C9` **letterale**.
+Legate a `color/neutral/80`.
+
+### 2. `.switch-round`: un asse variante, e il clone che perde i riferimenti
+
+`core.css:5871-5875` — stessa pastiglia con `padding: .125rem` sui quattro lati invece di
+`.125rem 1.25rem`, `min-width: 2.19rem` (35.04), testo centrato. **Non è un modo**: misurata a
+375·414·600·767·768·992·1200 rende **35.03 × 35.02** identica, e nessuna `@media` la tocca. Nel
+kit la usa il selettore «quanti risultati» di `bpol/carte.shtml` e `bpol/conti.shtml` — 6
+occorrenze, **tutte `type="radio"`**, quindi la famiglia è `chip/single` e non `multiple`.
+
+Costruito l'asse `shape = default | round`: 4 → 8 varianti, padding-x ripuntato su
+`spacing/padding/xxs` (2, lo stesso token del padding verticale — nessun letterale), `minWidth`
+sul nuovo `Component:chip/round/min-width` = 35.04. Le 4 varianti round **non hanno il nodo
+icona**: nel kit quel contenuto è sempre un numero.
+
+Riconfermata la trappola: **`clone()` perde i `componentPropertyReferences`**. I quattro cloni
+avevano perso sia `Label` sia `Has icon`; l'etichetta è stata riagganciata a mano, l'icona è
+stata invece rimossa perché il kit non la rende in questa forma.
+
+E la conferma del passo 4 del ciclo: il set è cresciuto da 244 a 468 e la sezione
+`Button groups` è andata a margine inferiore **−144**. Normalizzate le tre sezioni e rifilata la
+fila (gutter 200, ordine alfabetico); riletto in call separata: origine (0,0), `y=0`, margini
+80/80/80/80, zero sovrapposizioni, zero materiale sciolto.
+
+> **Un difetto di famiglia trovato mentre se ne misurava una variante.** La pastiglia rende
+> **36** dove il kit dà **35.008** (= 1 + 2 + 29.008 + 2 + 1): il `lineHeight` dell'etichetta è
+> legato a `typography/heading/line-height/small` (30) contro il `line-height: 1.813rem` del
+> kit (`core.css:5850`). Non l'ho corretto, e la ragione è la regola del portatore: quella
+> etichetta è una delle «17 Label che legano la tipografia **per nodo** invece di indossare un
+> text style» già in backlog. Ritoccare il numero sposterebbe il difetto di un tier, non lo
+> toglierebbe. Registrato nella descrizione del set e nel template.
+
+### 3. Il token del disabled: non era sbagliato, ne mancava uno
+
+La voce diceva «o il token di ruolo è sbagliato per questa famiglia, o ne manca uno».
+**Ne mancava uno**, e la prova è una misura sul *bottone*: `.btn.btn-primary.disabled` e
+`.btn.btn-secondary.disabled` rendono `border-color` **#E2E2E6**, cioè esattamente il valore di
+`color/interaction/default/border/disabled`. Quel token è giusto dov'è. Il controllo invece
+rende **bordo e segno #C6C6C9 su fondo #E2E2E6**, e i toggle legavano `color/neutral/80`, che è
+un nome di **scala**, non di ruolo: stesso valore, nessuna intenzione registrata.
+
+Creati `color/interaction/control/{border,icon}/disabled` (alias di `color/neutral/80`, con la
+misura nella descrizione) e ripuntati i **6 legami sorgente** della famiglia toggle, con guardia
+che rifiuta di scrivere se il colore risolto non è `#C6C6C9`. Riletto in call separata: token di
+ruolo su tutti e sei, colore risolto **invariato** — cambio a render zero.
+
+> **E la stessa misura ha trovato un difetto di colore vero, in un'altra famiglia.** Restano 8
+> legami di `neutral/80` su Input (2 `select`, 6 `text-input`), e lì il kit **non** dà `#C6C6C9`:
+> il campo disabilitato ha `border-bottom: 2px #909194`. Non l'ho corretto perché la prima
+> lettura era falsa in modo istruttivo — `borderTopColor` diceva `#909194` con
+> `borderTopWidth: 0`, cioè un colore che non disegna niente; il bordo del campo è **solo in
+> basso**, e va deciso col ciclo Input se il modello Figma (stroke sull'intero box) sia la forma
+> giusta. Nuova voce di backlog, misurata.

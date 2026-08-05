@@ -37,6 +37,23 @@ const stateClass = instance.getEnum('State', {
   hover: '',
 })
 
+// `shape` è la variante `.switch-round` del kit (`core.css:5871-5875`):
+//     .switch.switch-round input + span.lever {
+//       min-width: 2.19rem; padding: .125rem; text-align: center;
+//     }
+// cioè la stessa pastiglia con padding 2 sui quattro lati invece di `2px 20px`,
+// e una larghezza minima di 35.04. Costruita in Figma il 05/08 come asse
+// variante — non è un modo (nessuna regola responsive la tocca: misurata
+// 35.03 × 35.02 a 375·414·600·767·768·992·1200) e non è una presenza.
+// Nel kit la porta il selettore «quanti risultati» di `bpol/carte.shtml` e
+// `bpol/conti.shtml` (3 + 3 occorrenze, tutte `type="radio"`), e il contenuto
+// è SEMPRE un numero senza icona — per questo le varianti round non hanno il
+// nodo icona.
+const shapeClass = instance.getEnum('shape', {
+  default: '',
+  round: 'switch-round',
+})
+
 const hasIcon = instance.getBoolean('Has icon')
 const icon = hasIcon ? instance.getInstanceSwap('Leading Icon Type') : null
 let iconCode
@@ -66,13 +83,29 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // 4) `.relative` è una utility di posizionamento necessaria perché la spunta
 //    `:after` del gemello `multiple` sia posizionata: sui radio è inerte. La
 //    mantengo per uniformità col kit.
+// 5) LA PASTIGLIA È ALTA 36 IN FIGMA E 35.008 NEL KIT — difetto di famiglia,
+//    non della forma `round`, e vale per tutte le varianti. Il kit dà
+//    `line-height: 1.813rem` = 29.008 (`core.css:5850`) e il modello Figma lega
+//    il `lineHeight` dell'etichetta a `typography/heading/line-height/small`
+//    (30), da cui ~1px di troppo. La cura non è un ritocco del numero: questa
+//    etichetta è una delle «17 Label che legano la tipografia PER NODO invece
+//    di indossare un text style» già in backlog, ed è lì che va chiusa.
+//    Registrato misurando, il 05/08, con sonda smontata subito dopo.
+// 6) Nota di modellazione sullo stroke: il wrap ha `strokeAlign: OUTSIDE`, che
+//    dà il render giusto in larghezza (20 + testo + 20 + 1 + 1, come il
+//    border-box del kit) ma un box interno più stretto di 2. La convenzione del
+//    file per il border-box è invece «padding = padding CSS + bordo, stroke
+//    INSIDE» (la usa `.atom/table/caption`, che scrive padding 17 = 16 + 1).
+//    Uniformare è lavoro di famiglia, non di questa variante.
 export default {
-  example: figma.code`<label class="relative switch" for="chip-01"><input type="radio" name="chip-group" id="chip-01"${
+  example: figma.code`<label class="relative switch${
+    shapeClass ? ' ' + shapeClass : ''
+  }" for="chip-01"><input type="radio" name="chip-group" id="chip-01"${
     selected ? ' checked' : ''
   }><span class="lever">${iconMarkup}${label}</span></label>`,
   id: 'atom-button-group-chip-single',
   metadata: {
     nestable: true,
-    props: { selected, checked, state: stateClass },
+    props: { selected, checked, state: stateClass, shape: shapeClass },
   },
 }

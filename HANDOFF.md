@@ -53,10 +53,14 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >    fantasma**, e non è una lista di cancellazioni: per ciascuno va chiesto prima se il kit
 >    rende ancora quella cosa; il rifacimento di Backup e di «Pagine di esempio»; la
 >    conversione Pagine → frame (cap. 5), che decide 9 di quei 19.
-> 3. **Aperture dichiarate e misurate**, piccole: i token di *ruolo* del disabled
->    (`interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**, non
->    del bordo — o il token è sbagliato per la famiglia toggle, o ne manca uno); `.switch-round`
->    e la sesta combinazione di caption che la demo non ha.
+> 3. ~~**Aperture dichiarate e misurate**, piccole~~ — **tutte e tre chiuse il 05/08**
+>    (atto 43), e nessuna era come la descriveva la sua riga: il token di ruolo del disabled
+>    **non era sbagliato, ne mancava uno** (misurato: il bordo del bottone disabilitato *è*
+>    `#E2E2E6`, quello del controllo `#C6C6C9` → creati
+>    `color/interaction/control/{border,icon}/disabled`); `.switch-round` è un **asse
+>    variante**, non un modo (invariante a 7 larghezze); e la «sesta combinazione di caption»
+>    è la regola `@media (max-width:767)` sul `border-top`, che vale per un solo `placement`
+>    perché sulle `-bottom` perde per specificità.
 > 4. **Modificatori `.btn-*` senza famiglia**, misurati il 05/08 e non chiusi: `btn-xs-expand`
 >    (l'unica regola di modo vera — `width:100%` sotto 768, quindi **FILL**, non un numero),
 >    `btn-ellipsis`, `btn-cta` con etichetta, `btn-xxs`/`btn-addon` (solo demo, ma in perimetro
