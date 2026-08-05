@@ -4310,3 +4310,52 @@ container ribasati nell'atto 15.
 > se ne accumulano diverse sullo stesso *carrier* — qui: le variabili e i loro riferimenti — la mossa
 > non è lavorarle in fila: è **censire il carrier per intero una volta** e vedere quante ne restano.
 > Ne è restata zero.
+
+---
+
+## Sessantaduesimo atto (05/08): 56 ghost che erano 8, e la differenza è una riga di codice
+
+La riga diceva «~20 ghost COMPONENT_SET: `pattern/myposte/*`, `myposte/*`, `pattern/homepage/*`,
+`MyPoste-1.10/*`». Ri-censito risolvendo il main di **tutte le 1562 istanze di primo livello** su
+tutte le page: **nessuna di quelle famiglie compare**. Sono morte con le page che ospitavano le loro
+istanze, come previsto — e la riga non è stata aggiornata.
+
+### La prima lettura ne dava 56, ed era sbagliata in modo pericoloso
+
+Il primo censimento usava la definizione ovvia: *ghost = `parent === null`*. Ha restituito **56 nomi**,
+e dentro c'erano `base/001b-arrow-forward-m`, `dettaglio/019a-plus-m`, `Badge-80x80/*`, `Carte/*`,
+`Hero/*` — cioè le **icone** e le **illustrazioni**, che stanno in altri file.
+
+> **Un main remoto ha `parent: null` esattamente come un ghost locale.** Non ha genitore *in questo
+> documento* perché non appartiene a questo documento. La definizione va congiunta: `parent === null`
+> **AND** `remote === false`. Senza quella seconda condizione il censimento propone di «sistemare»
+> 48 componenti che non sono nostri — ed è la stessa forma dell'errore che il §9 della skill segnala
+> al contrario: là un difetto vero finiva archiviato sotto «remoto», qui roba remota finisce sotto
+> «difetto». La stessa ambiguità, letta nelle due direzioni.
+
+I ghost veri sono **8**.
+
+### L'unico inequivocabile, migrato
+
+`link/default/lg/enabled` — 7 istanze vive su Containment, dentro le `heading` delle card. È una
+vecchia variante per-taglia di una famiglia che oggi non ha l'asse taglia, ed è alta **34** dove il
+vivo rende **24**: e 24 è il valore del kit per `.btn-link` (`core.css:10322` fissa `height: 1.5rem`).
+
+Migrate tutte e sette con `swapComponent`, etichette conservate, sizing riaffermata esplicitamente
+dopo lo swap (la trappola nota: `swapComponent` conserva la *sizing mode*, non la corregge). Verifica
+in call separata: 7 su `State=enabled`, altezza **24**, **zero istanze residue** — il ghost muore di
+non avere più riferimenti, che è il modo giusto di farlo morire.
+
+Le card si sono accorciate di 10px, ed è una **correzione**, non un effetto collaterale.
+
+### E il cancello ha trovato la tavola Containment in disordine da prima
+
+Gutter **428** fra due sezioni invece di 200, sezioni non in ordine alfabetico, e `Object related`
+con margini **40** invece di 80. Normalizzata e rifilata.
+
+Poi il punto 6 del cancello, quello sugli sfondi, ha dato un esito che non mi aspettavo: il grigio
+c'era su `Accordions` e `Cards` — dove **porta informazione**, perché i componenti sono bianchi — e
+mancava su `Tiles` e `Object related`, che hanno **componenti bianchi su fondo bianco**, cioè
+esattamente il caso che la regola vuole grigio. Non era il grigio a essere di troppo: era il bianco.
+Copiato il paint **dalla sezione grigia esistente** invece di scrivere `#EEEEEE` a mano, per non
+introdurre un secondo grigio a un valore di distanza — che è il difetto che la regola nomina per primo.
