@@ -5429,3 +5429,53 @@ annidati due livelli dentro `button-group/default`, e si sono chiusi uno per uno
 > scioglie ponendo la domanda in termini di **comportamento**, e quasi sempre il nome che ne
 > esce esisteva già come concetto nel CSS — qui era letteralmente scritto,
 > `border: 1px solid transparent`.
+
+---
+
+## Settantanovesimo atto (05/08, notte): il tasto «indietro», e perché la misura serviva davvero
+
+Ultimo ghost con istanze vive. La diagnosi diceva «migrare su `link/default`»; la fedeltà
+diceva «togliere»; la misura ha detto **tutte e due, ma su composizioni diverse** — ed è la
+ragione per cui non l'ho eseguito a occhio.
+
+Misurate le quattro pagine di produzione corrispondenti, a 375·414·768·992·1200:
+
+| composizione | a xs e sm il kit rende | mossa |
+|---|---|---|
+| `abstract/myposte-bacheca` | **il breadcrumb intero a due voci** (`My Poste` / `Bacheca`), `ol` alto **33**, identico a md e lg | **sostituire** |
+| `abstract/myposte-conti` | **il breadcrumb intero a due voci** (`My Poste` / `Conti`), 33, a tutte e cinque le larghezze | **sostituire** |
+| `abstract/default-12col` | **niente**: il wrapper è `col-sm-7 hidden-sm hidden-xs`, la riga resta alta **0** | **togliere** |
+| `abstract/default-6col` | **niente**, stessa struttura | **togliere** |
+
+Eseguito: **4 rimosse** (i contenitori da 294/350 a 238/294, cioè 24 di riga più 32 di gap) e
+**4 sostituite** con `breadcrumbs` — lo stesso main che le varianti md e lg di quelle stesse
+composizioni già usavano, il che rende la sostituzione una **rimozione di incoerenza interna**
+prima ancora che una correzione di fedeltà.
+
+⚠ E la trappola si è ripresentata puntuale: `swapComponent` **conserva la sizing mode**, quindi
+i quattro breadcrumb sono atterrati `HUG` dove i fratelli sono `FILL`. Rimessa a mano, più il
+nome del layer (`Back Button` → `Breadcrumb`, perché lo stesso componente era chiamato in due
+modi in quattro composizioni).
+
+Il ghost resta con **12 istanze, tutte dentro 8 ghost main** — nessuna su una page viva: muore
+con loro. Section rifilata da 13 739 a **13 515**; cancello a due livelli pulito.
+
+### Tre fatti del kit che valgono oltre questo caso
+
+- **Il taglio non è il breakpoint, è l'ambito.** 33 breadcrumb su 38 sono `hidden-sm hidden-xs`;
+  i 5 che sopravvivono sotto md sono **le 5 pagine MyPoste**, che sono anche le uniche a non
+  usare mai `data-trim`. Chi guardasse solo i breakpoint concluderebbe «sotto md il breadcrumb
+  sparisce», che è falso per un quinto del kit.
+- **Le regole `-xs-trim-a` e `-sm-trim-a` non rendono mai**: ogni pagina che potrebbe attivarle
+  nasconde il breadcrumb sotto md. L'unico trim che si vede è `-md-trim-b`, e vive nella banda
+  992-1199. Sono regole vere, complete, e senza alcun rendering — la stessa famiglia di
+  `.btn-md` e `ctrl-btn-*`.
+- **Il link «indietro» non esiste**: zero nodi `001a-arrow-back-m` dentro `#content-abstract` su
+  8 pagine × 5 larghezze, zero occorrenze testuali. La sola freccia-più-etichetta del kit è
+  «Vai a Poste.it» nell'header loggato, ed è **`hidden-xs`** — cioè **polarità opposta** a un
+  componente che si chiama `back-sm-xs`.
+
+> **Un componente il cui nome dichiara i breakpoint in cui vive è un'ipotesi, non una misura.**
+> `back-sm-xs` prometteva «esisto a sm e xs»; nel kit l'unico elemento simile esiste **da sm in
+> su**. Il nome ha retto per mesi perché nessuno l'ha letto come una previsione falsificabile —
+> ed è esattamente ciò che era.

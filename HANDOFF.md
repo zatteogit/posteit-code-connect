@@ -87,8 +87,11 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   (`transparent/full/0` ×103, `blue/33` ×12, `yellow/80` ×6). Non è arretrato, è
 >   **vocabolario mancante**: serve battezzare il ruolo del *bordo trasparente*, che nel kit
 >   riserva lo spazio del bordo senza disegnarlo.
-> - **6 ghost restanti**, con la diagnosi già scritta: 2 da **ricostruire** (sono dipendenze
->   vive), 2 da migrare, 1 muore con `.backup`.
+> - ~~**6 ghost restanti**~~ → **chiusi tutti** (atti 78-79): **nessun ghost ha più istanze su
+>   page vive**. Ricostruiti i 2 che erano dipendenze vive; **tolti** i 2 il cui uso il kit non
+>   rende; `back-sm-xs` risolto **per composizione** dopo la misura — breadcrumb dove il kit lo
+>   rende intero (MyPoste), niente dove il kit non rende niente. Le istanze residue vivono
+>   tutte dentro altri ghost e muoiono con loro.
 > - `abstract/myposte-bacheca` a xs: mancano **pillole** e **«Applica e cerca»** (misure
 >   pronte); `.building-blocks/list/item` non ha gli assi `has-subtitle`/`has-icon`;
 >   `text-field/search` rende **due bottoni** dove il kit ne ha uno.
