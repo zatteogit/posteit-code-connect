@@ -3499,3 +3499,68 @@ Due dettagli che valgono per la prossima volta:
   `codeConnectId()` dell'istanza scambiata (`icon-<id>`) invece di riscriverlo: una rinomina
   dell'icona non lascia dietro una stringa morta. È la regola delle etichette dei campioni,
   applicata a un URL.
+
+---
+
+## Quarantottesimo atto (05/08): il ritiro eseguito a metà, e la metà mancante è la più istruttiva
+
+L'atto 46 aveva sbloccato il ritiro degli `on-dark` correggendo il fondo del secondary. Qui si
+esegue — e la parte che **non** si esegue vale più di quella che si esegue.
+
+### Prima, un controllo su me stesso
+
+L'atto 46 concludeva «le due famiglie ora coincidono a dark». Ma **coincidere fra loro non è
+coincidere col kit**: il criterio è il kit, e due modelli possono sbagliare insieme. Misurato
+dal DOM dentro `.mode-dark`, **col mouse vero**:
+
+| | enabled | hover |
+|---|---|---|
+| `.btn-primary` | #FFFFFF / #FFFFFF / testo #0047BB | #4270E4 / #4270E4 / #FFFFFF |
+| `.btn-secondary` | trasparente / #FFFFFF / #FFFFFF | #4270E4 / #4270E4 / #FFFFFF |
+| `.btn-default` | trasparente / trasparente / #FFFFFF | trasparente / **#FFFFFF** / **#FFFFFF** |
+
+Per primary e secondary l'hover a dark è lo stesso di light (#4270E4): la conclusione dell'atto
+46 **regge**. Per il text button no.
+
+### Eseguito: `button/default/on-dark` ritirato
+
+Le **5 istanze** migrate su `on-light` con `swapComponent`, ri-applicando il pin `Theme=dark`
+**sull'istanza** — è lì che stava, non su un antenato. Verificate in call separata: geometria
+identica (116×36), etichetta e icona intatte, e la resa **#FFFFFF / #FFFFFF / etichetta
+#0047BB**, cioè esattamente la misura del kit. Zero residui. Set eliminato (16 varianti) con
+guardia sulle istanze, template rimosso, e la nota sul contesto `.mode-dark` confluita nel
+template chiaro — che ora copre entrambi i temi. Sezioni normalizzate e fila rifilata.
+
+### Non eseguito, e la ragione è misurata
+
+`button/text/on-dark` **resta**. Il gemello chiaro non è quello che sembra: è
+`button/text/**on-white**`, perché lega lo **stesso token** dell'etichetta
+(`interaction/label`), mentre `on-light` usa `text`, che è la famiglia a etichetta neutra. Ma
+`on-white` risolto a dark coincide con `on-dark` solo su **10 varianti su 16**: sulle sei di
+hover e pressed dà `#4270E4` dove il kit dà **bianco**. Ritirarlo ora rifarebbe l'errore che
+l'atto 46 aveva appena evitato.
+
+> **Il conteggio complessivo era un'esca.** `on-light` coincideva con `on-dark` su 14 varianti
+> su 16 e `on-white` solo su 10: a contare le righe, il gemello sembrava `on-light`. Ma la
+> variante **in uso** coincide in entrambi, e a light le due divergono per **enfasi** — blu
+> contro neutro — che è esattamente la distinzione che i due nomi portano. La domanda giusta
+> non era «quale somiglia di più» ma «quale lega lo stesso ruolo».
+
+### E il difetto che ne esce, più grosso del ritiro
+
+Misurando l'hover **col mouse vero e con un controllo positivo** — la sottolineatura che il kit
+aggiunge, senza la quale un «non cambia» non prova niente — viene fuori che **il kit non cambia
+il colore in hover** né sul text button né sul link:
+
+- `.btn-default:hover` → resta #0047BB a light, **bianco** a dark, e aggiunge la sottolineatura;
+- `.btn.btn-link:hover` → resta **#0047BB**, non il `#4270E4` che il CSS dichiara alla riga
+  10332. Qualcosa lo sovrascrive, e la descrizione del componente in Figma asserisce il valore
+  del **CSS**, non quello reso.
+
+In Figma entrambe le famiglie legano `label/hover` = #4270E4: **hover inventato, in tutti e due
+i temi**. Nuova voce **alta** in `PIANO.md`, ed è il vero prerequisito del ritiro rimasto.
+
+> Il primo giro di questa misura, senza controllo positivo, aveva prodotto un «l'hover non
+> esiste» che sarebbe stato falso per metà: su un elemento l'hover non si era proprio attivato.
+> **Una prova negativa senza un caso positivo nella stessa passata non è una prova** — ed è la
+> terza volta che questa regola cambia una conclusione.

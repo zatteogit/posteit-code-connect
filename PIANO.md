@@ -1320,64 +1320,25 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
    chiamava «modellazione» è stata decisa lì, dagli assi. Ri-misurato il 05/08: il set è
    ghost con **536 istanze e ZERO vive**, tutte dentro altri ghost, e muore con loro.
    Il numero «81» non è mai stato aggiornato dal giorno in cui è stato scritto.
-3. **Ritiro dei set `on-dark`** — **sbloccato il 05/08, non ancora eseguito.** La scheda lo
-   chiamava «modellazione»; misurato, era un **difetto**, e stava dalla parte opposta di dove
-   sembrava. Il test: risolvere `button/default/on-light` al modo `Theme=dark` e confrontarlo
-   variante per variante con `on-dark`. Esito: **12 varianti su 16 identiche**, 4 diverse — e
-   sulle 4 (tutte `secondary`) era **`on-dark` ad avere ragione**. La famiglia `on-light`
-   legava il fondo del secondary a `Theme:surface`, che a dark vale **#000000**: un nero che
-   il kit non dipinge mai. Misurato dal DOM sulla vetrina scura
-   (`pills-dark-genericform-btn.html` dentro `.mode-dark`): il secondary rende
-   **trasparente** da enabled e **#FFFFFF** da disabled (`core.css:10075-10079`).
-   **Corretto**: creati `Theme:interaction/background-secondary` (#FFFFFF light / trasparente
-   dark) e `Semantic:color/interaction/default/background/secondary-disabled` (#FFFFFF
-   costante, per questo NON sta in `Theme`), ripuntati i 4 nodi. A `light` la resa non cambia
-   di un pixel — i due token coincidevano lì — e a `dark` `on-light` ora coincide con
-   `on-dark` su **tutte e 16** le varianti (le 2 residue del confronto sono «bianco alpha 0»
-   contro «nessun fill»: rendono entrambe niente).
-   **Resta da fare**, ora meccanico: migrare le **10 istanze vive** (5 `button/default/on-dark`
-   + 5 `button/text/on-dark`, tutte su Containment dentro `trendy/single` e `trendy/stretch`)
-   ri-applicando il pin `Theme=dark`, che oggi sta **sull'istanza** e non su un antenato; poi
-   ritirare i set. ⚠ Una domanda aperta prima dello swap dei text button: il gemello chiaro di
-   `button/text/on-dark` va scelto fra `on-white` e `on-light`, che differiscono per **enfasi**
-   e non per superficie — serve la stessa misura fatta per la famiglia default.
-4. Collisione di numerazione delle icone social (`503a`–`507a`).
-5. Convenzioni di nome (~30 casi) e rinomina `button/text/on-white`/`on-light`.
-6. ~~`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`~~ —
-   **decaduta il 05/08**: nessuno dei cinque risiede su una page viva (cercati per nome
-   su tutte e 10). `CTA` in particolare è stato **migrato il 01/08** (atto 16): le 12
-   istanze vive sono passate a `link/default`, e il ghost è rimasto senza consumatori
-   vivi. Stesso limite sui ghost dichiarato alla voce 1. Se una di queste cinque cose
-   serve ancora, la domanda non è «instradare l'esistente» ma «il kit la rende?», e
-   allora è una voce di copertura come le altre.
-7. **Pubblicazione** della libreria (niente è pubblicato; decisione umana).
-8. ~~**Cosa significano i modi `xs/sm/md/lg`**~~ — **decaduta.** La correzione è
-   stata fatta il 30/07 (sezione «Le soglie dei breakpoint») e ri-verificata il
-   01/08: `tech/viewport/min-width` vale **360/768/992/1200** e `max-width`
-   **767/991/1199/9999**, cioè la griglia Bootstrap 3 del kit. La scheda qui
-   descriveva lo stato *prima* della correzione.
-9. **Il modo `on-brand` di `Theme`.** Non esiste né nel file né nel kit (che ha solo
-   `.mode-light`/`.mode-dark`); serviva l'idea per gli elementi appoggiati sul giallo
-   brand. Da decidere se nascere come terzo modo di tema o come variante di
-   componente — la vecchia scheda di Foundations lo dichiarava già aperto.
-10. ~~**La consolidazione dei bottoni**~~ — **CHIUSA il 05/08** (atto 42), in due
-    tempi e con quattro giorni di scarto fra i due. La parte **distruttiva** era
-    già stata fatta il 31/07 (atto 4): `button/href` sciolto, 124 varianti + 6 di
-    `.atom/button-href-group` eliminate, ~86 istanze vive ripuntate sulle famiglie
-    moderne — riverificato il 05/08 su sette page, **zero residui href**. Mancava
-    la parte **costruttiva**, cioè proprio il punto della decisione: la property
-    non visiva. Aggiunta il 05/08 come BOOLEAN **`Is Link`** (default `true`) sugli
-    **8 set** che emettono `.btn`, e letta dagli 8 template Code Connect, che ora
-    emettono `<a href>` oppure `<button type="button">`. **Non è un asse variante**
-    perché la resa non cambia, e il 05/08 è misurato e non asserito: 22
-    combinazioni di classe su 23 identiche fra i due tag a 4 larghezze su 49
-    proprietà calcolate (`scratchpad/kit-misure-tag-a-button.md`). Nel kit di
-    produzione entrambi i tag sono reali in tutte e quattro le famiglie: 199 `<a>`
-    e 73 `<button>` complessivi. **Il vincolo del team è rispettato**: nessuna
-    variante grafica doppia, una sola casella in più nel pannello.
-    ⚠ Le voci 2 e 3 **non** sono assorbite come diceva questa scheda: restano
-    aperte (v. sotto), e i consumatori `on-dark` sono oggi **10 istanze**, tutte su
-    Containment. Testo storico della decisione:
+3. **Ritiro dei set `on-dark`** — **eseguito a metà il 05/08, e la metà mancante ha una
+   ragione misurata.** La scheda lo chiamava «modellazione»; misurato, era prima un
+   **difetto** da correggere e poi un ritiro.
+   **FATTO — `button/default/on-dark` ritirato** (16 varianti). Prerequisito: `on-light`
+   legava il fondo del secondary a `Theme:surface`, che a dark vale **#000000**, un nero che
+   il kit non dipinge mai; corretto con `Theme:interaction/background-secondary` (#FFFFFF /
+   trasparente) e `Semantic:…/background/secondary-disabled` (#FFFFFF costante). Poi le **5
+   istanze** migrate su `on-light` col pin `Theme=dark` ri-applicato **sull'istanza** — è lì
+   che stava, non su un antenato — e verificate: #FFFFFF / #FFFFFF / etichetta #0047BB,
+   esattamente la misura del kit. Template `button-default-on-dark` rimosso, la nota sul
+   contesto `.mode-dark` è confluita in quello chiaro.
+   **NON FATTO — `button/text/on-dark` resta, e va tenuto.** Il gemello chiaro è
+   `button/text/**on-white**`, non `on-light`: legano lo **stesso token** per l'etichetta
+   (`interaction/label`), mentre `on-light` usa `text`, che è la famiglia a etichetta neutra.
+   Ma `on-white` risolto a dark coincide con `on-dark` solo su **10 varianti su 16**: sulle 6
+   di hover/pressed dà `#4270E4` dove il kit dà **bianco** (`core.css:10260-10275`, misurato
+   col mouse vero). Ritirare ora perderebbe la resa giusta — lo stesso errore evitato sul
+   secondary. Prima va chiuso il difetto qui sotto.
+   **NON VERIFICATO — `button/icon/on-dark`**: zero istanze, ma la ridondanza non è misurata.
 
     **Direzione approvata dal team il 30/07.** Assorbe le voci 2 e 3 e il destino di
     `button/href`: **un'unica famiglia Button** che assorbe gli assi unici
@@ -1420,6 +1381,7 @@ Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| **L'hover dei text button e dei link è inventato** | S | **alta** | **Misurato il 05/08 col mouse vero e con controllo positivo** (la sottolineatura che il kit aggiunge prova che l'hover si è attivato — senza quel controllo un «non cambia» non vale niente). Il kit: `.btn-default` in hover **non cambia colore** — resta #0047BB a light e **bianco** a dark, e aggiunge la sottolineatura; `.btn.btn-link` in hover rende **#0047BB**, non il `#4270E4` che il CSS dichiara alla riga 10332 (qualcosa lo sovrascrive: **il DOM decide**, e la descrizione del componente asserisce il valore del CSS). In Figma entrambe le famiglie legano `color/interaction/default/label/hover` = #4270E4: **hover inventato**, in tutti e due i temi. È anche ciò che blocca il ritiro di `button/text/on-dark` |
 | ~~**`.building-blocks/list/item` non ha un parametro per il glifo**~~ | — | — | **FATTO il 05/08** (atto 47): aggiunta la property INSTANCE_SWAP `Icon Type`, agganciata alla **sola** variante `family=icon` — nelle altre il glifo non è contenuto ma **semantica della famiglia** (`check` porta la spunta, `arrow` la freccia, `file` il documento), e renderlo scambiabile sarebbe stato un parametro che invita a sbagliare. Misurato: nel kit i glifi sono **tre** (`064a-sim-card-m`, `066a-credit-card-m`, `070a-local-shipping-2-m`, 4 occorrenze ciascuno) — esattamente quelli del vecchio enum: i valori erano giusti, mancava la property. Il template ora **deriva il nome del file dal `codeConnectId()`** dell'istanza scambiata invece di riscriverlo |
 | ~~**`text-field` ha il booleano dell'icona ma non lo swap**~~ | — | — | **FATTO il 05/08** (atto 47): aggiunta la property INSTANCE_SWAP `Icon Type` e agganciata a **tutte e 16** le varianti. Il nodo `Icon` c'era già ovunque, identico e non esposto: mancava solo il parametro. Ripristinata l'emissione dell'`.input-group-addon`, che senza icona risolta cadeva **per intero** — accendere `has-trailing-icon` non emetteva niente |
 | **Input: il bordo del campo disabilitato è legato al colore sbagliato** | S | media | **Misurato il 05/08** (atto 43): restano **8 legami** di `color/neutral/80` su Input (2 `select`, 6 `text-input`) per lo stato disabled, ma il kit dà `border-bottom: 2px **#909194**`, non `#C6C6C9`. Due domande insieme: il **colore** (sbagliato) e la **forma** (il kit disegna il bordo **solo in basso**, il modello Figma lo mette come stroke sull'intero box). ⚠ La prima lettura è falsa in modo istruttivo: `borderTopColor` riporta `#909194` con `borderTopWidth: 0` — un colore che non disegna niente. Da chiudere col ciclo Input |

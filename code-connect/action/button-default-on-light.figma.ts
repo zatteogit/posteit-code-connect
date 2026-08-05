@@ -38,6 +38,24 @@ if (icon && icon.type === 'INSTANCE') {
 // (es. "btn btn-xs btn-primary", "btn disabled btn-primary").
 const classes = ['btn', sizeClass, stateClass, typeClass].filter(Boolean).join(' ')
 
+// QUESTA FAMIGLIA COPRE ANCHE IL TEMA SCURO, dal 05/08: il gemello
+// `button/default/on-dark` è stato **ritirato** e le sue istanze migrate qui col
+// modo `Theme=dark` sull'istanza. Non c'è niente da emettere di diverso, ed è il
+// punto: nel kit il tema scuro è un CONTESTO, non una variante del bottone. Le
+// regole sono tutte nella forma `.mode-dark .btn-*` (`core.css:10069-10085` per i
+// fondi, `:10121` per il fill degli svg, `:10260-10275` per hover e active), e
+// `.mode-dark` sta sulla SEZIONE che contiene il bottone — nel kit su
+// `.content-wrap`, `.content`, `.panel-cards-trendy`, `.main-pills` — mai sul
+// bottone stesso. Un wrapper `.mode-dark` per singolo bottone sarebbe markup che
+// non sta in nessuna pagina, quindi non lo invento: il tema lo dichiara il
+// contenitore, e in Figma lo dichiara il modo.
+//
+// Il ritiro è stato possibile solo dopo una correzione: `on-light` legava il
+// fondo del secondary a `Theme:surface`, che a dark vale #000000, mentre il kit
+// rende trasparente (enabled) e #FFFFFF (disabled). Misurato dal DOM sulla
+// vetrina scura e corretto con due token di ruolo. **Prima di eliminare un
+// duplicato, chiedi quale dei due è giusto.**
+
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
 // false emette <button type="button">. Non e' un asse variante perche' non
 // cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
