@@ -33,11 +33,12 @@ const variant = instance.getEnum('variant', {
 // `.fedbar-object` resta viva: a modellarla è ora la famiglia `header`. Questo
 // template appartiene ai vecchi header, anch'essi ritirati, e rientra nella
 // passata di rename Code Connect ancora aperta (PIANO.md cap. 5).
-const action = null
-let actionCode
-if (action && action.type === 'INSTANCE') {
-  actionCode = action.executeTemplate().example
-}
+// L'array resta VUOTO PER COSTRUZIONE, quindi la funzione restituisce sempre
+// stringa vuota. Scritta cosi' e non come `never[]` + ramo `if`: indicizzare
+// un `never[]` da' `never`, e leggerne `.type` faceva fallire `tsc --noEmit`
+// con 10 errori su 4 template (rilevato il 05/08 — il gate diceva "nessun
+// errore" e non lo era piu').
+const actionCode = ''
 
 const POSTEID_LOGO = '/assets-da/app/login/img/posteID'
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'

@@ -7,9 +7,29 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`. Le misure di questa giornata sono nel repo e **non vanno ri-derivate**:
-> `scratchpad/kit-misure-{toggle,upload,modal,list-file,bottoni,residui}.md`.
+> `scratchpad/kit-misure-{toggle,upload,modal,list-file,bottoni,residui,tag-a-button}.md`.
+>
+> ⚠ **E prima di eseguire una voce di questa lista, ri-censiscila.** Il 05/08 la voce in cima
+> — «consolidamento dei bottoni, approvato e **mai eseguito**, 597 istanze `href`» — era già
+> stata eseguita per metà il **31/07** (atto 4: `button/href` sciolto, 124 varianti
+> eliminate), e le 597 istanze comprendevano 550 su una page **poi svuotata**. Il numero su
+> cui la voce era dimensionata era sbagliato già quando è stato scritto qui. *Un documento di
+> consegne invecchia più in fretta del file che descrive.*
 >
 > ### Dove siamo
+>
+> **Il Parcheggio 10 è chiuso** (05/08, atto 42): la parte che mancava davvero era la property
+> **non visiva** `Is Link` — BOOLEAN, default `true`, sugli 8 set che emettono `.btn`, letta
+> dagli 8 template Code Connect, che ora emettono `<a href>` **oppure**
+> `<button type="button">`. Nel kit di produzione entrambi i tag sono reali (199 `<a>` / 73
+> `<button>`, e su `btn-cta` il `<button>` è la maggioranza), e che **non** sia un asse
+> variante è misurato: 22 combinazioni di classe su 23 identiche fra i due tag, a 4 larghezze,
+> su 49 proprietà calcolate.
+>
+> **Il gate del repo era rotto e diceva di no**: `npx tsc --noEmit` dava **10 errori** (4
+> template di testata, segnaposto `never[]` rimasti dal ritiro degli atomi dell'atto 26)
+> mentre §8 di questo documento prometteva «nessun errore». Ora sono **0**; `parse` resta a
+> 261 template, zero `node-id` duplicati.
 >
 > **Il ciclo di fedeltà demo è chiuso** — nove lotti, atti 31-41 di `ELIMINAZIONI.md`. La
 > direttiva che lo governa resta in vigore e vale per qualunque lotto futuro: *tutto ciò che il
@@ -26,13 +46,21 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > 1. **La pubblicazione della libreria** è la decisione umana che blocca tutto il resto: niente
 >    è pubblicato, e questo tiene fermi i **261 template Code Connect**.
-> 2. **Restano in `PIANO.md`**: il consolidamento dei bottoni (Parcheggio 10, approvato e mai
->    eseguito, 597 istanze `href`); i bottoni `on-*`; il rename Code Connect; il rifacimento di
->    Backup e di «Pagine di esempio»; la conversione Pagine → frame (cap. 5).
+> 2. **Restano in `PIANO.md`**: i bottoni `on-*` (Parcheggio 2 e 3 — **non** assorbiti dal 10,
+>    come la vecchia scheda diceva: i consumatori `on-dark` sono oggi **10 istanze**, tutte su
+>    Containment, quindi la migrazione è piccola e la domanda è di modellazione); il rename
+>    Code Connect, che ora ha una **lista misurata** — **19 template su 168 puntano a set
+>    fantasma**, e non è una lista di cancellazioni: per ciascuno va chiesto prima se il kit
+>    rende ancora quella cosa; il rifacimento di Backup e di «Pagine di esempio»; la
+>    conversione Pagine → frame (cap. 5), che decide 9 di quei 19.
 > 3. **Aperture dichiarate e misurate**, piccole: i token di *ruolo* del disabled
 >    (`interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**, non
 >    del bordo — o il token è sbagliato per la famiglia toggle, o ne manca uno); `.switch-round`
 >    e la sesta combinazione di caption che la demo non ha.
+> 4. **Modificatori `.btn-*` senza famiglia**, misurati il 05/08 e non chiusi: `btn-xs-expand`
+>    (l'unica regola di modo vera — `width:100%` sotto 768, quindi **FILL**, non un numero),
+>    `btn-ellipsis`, `btn-cta` con etichetta, `btn-xxs`/`btn-addon` (solo demo, ma in perimetro
+>    per la direttiva del 04/08).
 >
 > ### Le sette regole che questa giornata ha prodotto
 >
@@ -1155,7 +1183,14 @@ npx tsc --noEmit
 npx figma connect parse
 ```
 
-271 componenti attesi, nessun errore, nessun `node-id` duplicato.
+**261** template attesi, nessun errore, nessun `node-id` duplicato. (Il «271» che stava qui
+non è mai stato verificato: `parse` ne conta 261, di cui 168 su questo file e 93 sulla libreria
+icone `wh4cIS4loTocyflgpCl1ce`.)
+
+⚠ **Il gate va eseguito, non citato.** Il 05/08 `tsc` dava **10 errori** rimasti dal ritiro
+degli atomi del 01/08, mentre questa riga prometteva «nessun errore» da giorni. Serve anche
+`npm install` prima: senza `node_modules` la riga di `parse` fallisce con «could not determine
+executable to run», che si legge come un guasto e non come una dipendenza mancante.
 
 La skill `figma-code-sync` è versionata in `.claude/skills/figma-code-sync/`. È una
 **copia** di quella a livello utente: se la modifichi qui, l'originale non lo sa.

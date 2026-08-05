@@ -46,7 +46,11 @@ const topItems = instance.findConnectedInstances(
 // `.fedbar-object` resta viva: a modellarla è ora la famiglia `header`. Questo
 // template appartiene ai vecchi header, anch'essi ritirati, e rientra nella
 // passata di rename Code Connect ancora aperta (PIANO.md cap. 5).
-const topActions: never[] = []
+// L'array resta VUOTO PER COSTRUZIONE, quindi la funzione restituisce sempre
+// stringa vuota. Scritta cosi' e non come `never[]` + ramo `if`: indicizzare
+// un `never[]` da' `never`, e leggerne `.type` faceva fallire `tsc --noEmit`
+// con 10 errori su 4 template (rilevato il 05/08 — il gate diceva "nessun
+// errore" e non lo era piu').
 
 function topItemAt(index: number) {
   const item = topItems[index]
@@ -56,11 +60,7 @@ function topItemAt(index: number) {
   return ''
 }
 
-function topActionAt(index: number) {
-  const action = topActions[index]
-  if (action && action.type === 'INSTANCE') {
-    return action.executeTemplate().example
-  }
+function topActionAt(_index: number) {
   return ''
 }
 
@@ -77,11 +77,11 @@ const action2 = topActionAt(1)
 // NOTA — `.atom/main-menu-item` è stato RITIRATO il 01/08 (atto 26), stessa
 // ragione: superato dal set `header` rifatto, zero istanze vive. La classe
 // `.navbar-object` resta viva ed è modellata dalla famiglia `header`.
-const mainMenu = null
-let mainMenuCode
-if (mainMenu && mainMenu.type === 'INSTANCE') {
-  mainMenuCode = mainMenu.executeTemplate().example
-}
+// Stessa forma del segnaposto sopra: l'atomo è ritirato, quindi non c'è nessuna
+// istanza connessa e il markup del menu è sempre vuoto. Scritto come costante
+// perché il ramo `if` su un valore `null` fa fallire `tsc`; e perché la
+// variabile, non assegnata, veniva interpolata come `undefined` alla riga 174.
+const mainMenuCode = ''
 
 const user = instance.findConnectedInstance('atom-user')
 let userCode

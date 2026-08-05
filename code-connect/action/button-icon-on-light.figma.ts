@@ -37,11 +37,29 @@ const classes = ['btn', sizeClass, 'btn-cta', stateClass, typeClass].filter(Bool
 
 // Il nome accessibile arriva dal <title> dentro l'<svg> dello sprite, che è
 // responsabilità del template dell'icona: qui non va aggiunto un title fisso.
+// [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
+// false emette <button type="button">. Non e' un asse variante perche' non
+// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
+// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
+// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
+// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
+// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
+// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
+// latente, non uno stato reso.
+// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
+// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
+// gia' modellata dall'asse Margin.
+// Nel markup di PRODUZIONE del kit, per questa famiglia: 10 <a> / 14 <button>.
+const isLink = instance.getBoolean('Is Link')
+
 export default {
-  example: figma.code`<a class="${classes}" href="#"><span class="icon">${iconCode}</span></a>`,
+  example: isLink
+    ? figma.code`<a class="${classes}" href="#"><span class="icon">${iconCode}</span></a>`
+    : figma.code`<button type="button" class="${classes}"><span class="icon">${iconCode}</span></button>`,
   id: 'button-icon-on-light',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, type: typeClass, state: stateClass },
+    props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button' },
   },
 }

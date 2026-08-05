@@ -3121,3 +3121,87 @@ datalist).
 
 > Il numero «24 famiglie solo-demo» era la misura di ciò che il censimento **sapeva**, non di
 > ciò che il kit **rende**. Ogni lotto che l'ha toccato l'ha corretto.
+
+---
+
+## Quarantaduesimo atto (05/08): la metà mancante del Parcheggio 10, e un elenco di lavori già fatti
+
+La ripresa parte dalla lista d'ordine di `HANDOFF.md`: «restano il consolidamento dei bottoni
+(Parcheggio 10, **approvato e mai eseguito, 597 istanze href**), i bottoni `on-*`, il rename
+Code Connect…». La prima voce era **già eseguita da quattro giorni**, e sta scritta nell'atto 4
+di questo stesso file: `button/href` sciolto il 31/07, 124 varianti eliminate, ~86 istanze vive
+ripuntate. Verificato prima di approfittarne — censimento delle istanze per pagina su Section,
+Containment, Feedback, Input, Navigation, Overlays, Data display: **zero residui `href`** su
+tutte.
+
+> **Un documento di consegne invecchia più in fretta del file che descrive.** Le 597 istanze
+> erano vere il 30/07 e comprendevano 550 su «Pagine», una page poi svuotata: il numero su cui
+> la voce era stata dimensionata era **già sbagliato quando è stato scritto in cima alla
+> lista**. È la lezione delle «191 istanze» dell'atto 24, applicata questa volta non a un
+> componente ma a un piano di lavoro.
+
+### Quel che davvero mancava: il tag
+
+Del Parcheggio 10 era stata eseguita la parte distruttiva (sciogliere la famiglia doppia) e
+**non** quella costruttiva: «la distinzione `<button>`/`<a>` portata da una **property non
+visiva** letta dal template Code Connect». Gli otto template emettevano `<a href="#">` e basta,
+mentre il kit scrive **199 `<a>` e 73 `<button>`** con la stessa classe `.btn` nel markup di
+produzione — cioè un quarto delle occorrenze non era esprimibile.
+
+Misure complete in `scratchpad/kit-misure-tag-a-button.md`. In breve: **22 combinazioni di
+classe su 23 sono identiche** fra i due tag, a 375 · 768 · 992 · 1200, su 49 proprietà
+calcolate, con ogni elemento misurato **da solo** nel contenitore. L'unica differenza vera è
+`.btn-overlay`, che su `<button>` lascia passare il `buttonface` dell'user agent perché la
+classe non dichiara `background` — e nel kit quella classe sta solo su `<a>`.
+
+Quindi il meccanismo giusto è quello approvato: **property BOOLEAN non visiva**, non un asse
+variante. Aggiunta `Is Link` (default `true`, così l'emissione esistente non cambia) agli **8
+set** che emettono `.btn` — `button/default/on-{light,dark}`, `button/text/on-{white,light,dark}`,
+`button/icon/on-{light,dark}`, `link/default` — e letta dagli 8 template, che ora emettono
+`<a href>` oppure `<button type="button">`. Conteggi di produzione per famiglia scritti nel
+template e nella descrizione: default 88/22, text 50/15, icon 10/**14** (qui il `<button>` è la
+maggioranza), link 50/22. Varianti invariate (16·16·16·16·16·24·24·2), verifica in call
+separata, cancello della tavola su Action ripassato: origine (0,0), tre sezioni a `y=0`,
+gutter 200, margini 80/80/80/80, zero sovrapposizioni.
+
+> **La trappola era nell'esperimento, non nel kit — e cadeva esattamente dove contava.**
+> Confrontando `<a>` e `<button>` **affiancati**, due combinazioni su ventuno davano 8px di
+> padding in più al secondo. Sembrava la prova che il tag conta; era
+> `.btn + .btn-xs.btn-default:not(.btn-cta) { padding: 2px 4px }` (`core.css:9974`), che
+> colpisce il **fratello adiacente**. Il controllo che lo scopre costa una riga: invertire
+> l'ordine dei due elementi. La differenza segue la **posizione**, e in Figma è già modellata
+> dall'asse `Margin`. **Un confronto a due fratelli non isola nessuna variabile in un kit che
+> ha regole sui fratelli** — e la regola stava proprio sulla combinazione su cui l'esperimento
+> sbagliava, il che è il modo in cui questi errori sopravvivono.
+
+### Il gate diceva «nessun errore» e non lo era più
+
+`HANDOFF.md` §8 prescrive `npx tsc --noEmit` + `npx figma connect parse` con «nessun errore».
+`parse` era pulito; **`tsc` dava 10 errori**, tutti della stessa forma, su 4 template di
+testata. La causa: dopo il ritiro degli atomi `.atom/top-menu-action` e `.atom/main-menu-item`
+(atto 26) qualcuno aveva lasciato i segnaposto `const actions: never[] = []` e `const action =
+null`, e leggere `.type` da un `never` non compila. Riscritti come funzioni che restituiscono
+sempre stringa vuota, con la ragione accanto: **0 errori**, 261 template, zero `node-id`
+duplicati.
+
+Di passaggio, un difetto di emissione: in `header-pubblica` la variabile `mainMenuCode` non
+veniva **mai assegnata** e finiva interpolata nel markup come `undefined`. Ora è `''`.
+
+### E un censimento che non era mai stato fatto: i template puntano ancora a qualcosa?
+
+Risolti tutti i `node-id` dei 261 template. **149 dei 168 di questo file sono sani; 19 puntano
+a component set fantasma** (`parent: null`): le 4 testate vecchie (`header/privata`,
+`header/VOL-dispositive-preventivi`, `header/PosteID`, `nav-posteID`), le **9 pagine-template**
+(`Homepage`, `Login Template`, `template-myposte*`, `template-form*`, `template-cerca*`),
+più `card/codice-sicurezza`, `abstract/profilo-PosteId`, `abstract/logo-PosteID-Prelogin`,
+`.atom/carousel-scroll` e `link/icon`. Non sono stati toccati: alcuni chiedono una decisione di
+modellazione (il kit rende ancora una testata PosteID? allora manca la famiglia, non il
+template), e la voce «rename Code Connect» del piano ora ha una **lista misurata** invece di
+un'intenzione.
+
+> **Un id che non risolve può essere l'id di un altro file.** I 93 template delle icone sono
+> tornati tutti «NON RISOLVE», e la lettura ovvia era «93 template morti». Puntano al file
+> `wh4cIS4loTocyflgpCl1ce` (la libreria icone), non a questo: un censimento sui `node-id` deve
+> chiavare per **fileKey**, o inventa una catastrofe. E nella stessa passata l'errore gemello:
+> la prima esecuzione ha coperto **168 id su 261** perché l'elenco era stato troncato
+> copiandolo, e ha riportato un totale plausibile senza dire che mancava un terzo.

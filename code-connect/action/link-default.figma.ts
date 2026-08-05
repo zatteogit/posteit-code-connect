@@ -37,10 +37,30 @@ const classes = ['btn', 'btn-xs', 'btn-default', 'btn-link', stateClass]
   .filter(Boolean)
   .join(' ')
 
+// [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
+// false emette <button type="button">. Non e' un asse variante perche' non
+// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
+// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
+// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
+// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
+// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
+// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
+// latente, non uno stato reso.
+// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
+// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
+// gia' modellata dall'asse Margin.
+// Nel markup di PRODUZIONE del kit, per questa famiglia: 50 <a> / 22 <button>.
+const isLink = instance.getBoolean('Is Link')
+
 export default {
-  example: figma.code`<a class="${classes}" href="#" title="${label}">${
-    hasLeadingIcon ? iconMarkup : ''
-  }${label}${hasTrailingIcon ? iconMarkup : ''}</a>`,
+  example: isLink
+    ? figma.code`<a class="${classes}" href="#" title="${label}">${
+        hasLeadingIcon ? iconMarkup : ''
+      }${label}${hasTrailingIcon ? iconMarkup : ''}</a>`
+    : figma.code`<button type="button" class="${classes}" title="${label}">${
+        hasLeadingIcon ? iconMarkup : ''
+      }${label}${hasTrailingIcon ? iconMarkup : ''}</button>`,
   id: 'link-default',
-  metadata: { nestable: true },
+  metadata: { nestable: true, props: { element: isLink ? 'a' : 'button' } },
 }

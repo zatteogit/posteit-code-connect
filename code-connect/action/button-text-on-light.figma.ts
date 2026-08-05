@@ -65,13 +65,33 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
 //    componente sbagliato. Nel CSS il contesto è `.mode-light` / `.mode-dark`
 //    sulla sezione (11 occorrenze di `content-wrap … mode-light` nel kit),
 //    mai una classe sul bottone.
+// [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
+// false emette <button type="button">. Non e' un asse variante perche' non
+// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
+// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
+// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
+// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
+// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
+// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
+// latente, non uno stato reso.
+// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
+// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
+// gia' modellata dall'asse Margin.
+// Nel markup di PRODUZIONE del kit, per questa famiglia: 50 <a> / 15 <button>.
+const isLink = instance.getBoolean('Is Link')
+
 export default {
-  example: figma.code`<a class="${classes}" href="#" title="${label}">${
-    iconPosition === 'leading' ? iconMarkup : ''
-  }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`,
+  example: isLink
+    ? figma.code`<a class="${classes}" href="#" title="${label}">${
+        iconPosition === 'leading' ? iconMarkup : ''
+      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</a>`
+    : figma.code`<button type="button" class="${classes}" title="${label}">${
+        iconPosition === 'leading' ? iconMarkup : ''
+      }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
   id: 'button-text-on-light',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, state: stateClass, iconPosition, mode: 'light' },
+    props: { size: sizeClass, state: stateClass, iconPosition, mode: 'light', element: isLink ? 'a' : 'button' },
   },
 }
