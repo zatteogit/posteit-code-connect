@@ -4813,3 +4813,186 @@ dimensionabile — ed è la stessa forma di difetto delle «191 istanze» dell'a
 `npx tsc --noEmit` → 0 errori. `npx figma connect parse` → **256 template**. Nessuna scrittura
 ha cambiato una dimensione, quindi la tavola non si è mossa e il cancello d'ordine non è stato
 rieseguito.
+
+---
+
+## Settantesimo atto (05/08, notte): la tavola che dichiarava di non mostrare niente
+
+Voce aperta: «`elevation/responsive` è un campione vuoto — l'ombra vale 0 nel modo `xs`,
+quindi in tavola non si vede niente». Era esatta, e la tavola lo **ammetteva in una nota**:
+*«non è un errore di questa tavola, è che quello style ha senso solo dove un antenato fissa
+un breakpoint»*. Una nota che spiega perché un campione non funziona è una nota che
+descrive un campione che non funziona.
+
+Costruita la riga **«un campione per breakpoint»**: quattro contenitori, ciascuno con
+`setExplicitVariableModeForCollection(Responsive, modo)`, ciascuno con un clone dello stage
+e una didascalia `xs / sm / md / lg`. Il campione originale resta dov'è, perché documenta
+una cosa vera — come rende lo style al modo di default della collection — e la nota
+riscritta ora dice quella cosa invece di scusarsi.
+
+Verificato in call separata: le quattro anteprime risolvono ombre **diverse**, e la
+differenza si legge anche senza guardare i valori:
+
+| modo | raggio | spread | offset | alfa | render bounds del `sample` |
+|---|---|---|---|---|---|
+| xs | 0 | 0 | 0,0 | **0** | **132** (= il box) |
+| sm · md · lg | 8 | 8 | 2,2 | 0.05 | **164** (= box + ombra) |
+
+### Il cancello d'ordine ha morso, due volte, e la seconda è quella che si salta
+
+Aggiungere la riga ha portato il margine inferiore della section a **−308**: cioè il
+contenuto usciva dalla sezione, che è la definizione stessa di margine negativo. Rifilata a
+`contenuto + 80`. Poi ho riscritto la nota, la nota è **cresciuta di una riga**, e il
+margine è tornato sbagliato — **32** invece di 80. Rimisurato e rifilato di nuovo:
+1120×1150.
+
+> **Il riflusso cascata, e una scrittura di testo è una scrittura di dimensione.** Avevo
+> applicato il cancello *prima* di toccare il testo, che è esattamente l'ordine in cui non
+> serve a niente. La regola operativa non è «rifila alla fine»: è **rimisura dopo l'ultima
+> scrittura, qualunque cosa fosse** — e se la scrittura era testo, aspettati che sia lei a
+> muovere la scatola.
+
+Cancello di pagina su Foundations: origine `0/0`, zero materiale sciolto, tutte le sezioni
+a `y=0`, **tutti i gutter esattamente 200**, zero sovrapposizioni. Screenshot del frame a
+scala 1: la larghezza del PNG (960) combacia con l'API — il secondo parere gratuito.
+
+---
+
+## Settantunesimo atto (05/08, notte): i ghost erano otto, e il 93% del lavoro era già morto
+
+Diagnosi delegata, con l'ordine esplicito di **non scrivere**. Ha trovato più di quanto
+chiedevo.
+
+### Il conteggio dipendeva dallo strumento, di nuovo
+
+I ghost «residui» erano registrati come **6**. Sono **8**: `.icon/link/arrow-forward` (10
+istanze) e `.atom/list/box-multi-item` (15) erano invisibili al censimento del 05/08 perché
+non hanno **nessuna istanza di primo livello** — e per la stessa ragione
+`.icon/link/document` risultava 6 quando ne ha 13.
+
+E due fatti nuovi sullo strumento, che valgono oltre questo caso:
+
+- **`ComponentNode.instances` dipende dalle page caricate.** Letta due volte nella stessa
+  sessione, la stessa proprietà ha dato 6 → 13 e 0 → 10. Non è un numero, è un numero *a
+  quel punto del caricamento*.
+- **`instances` non esiste sui `COMPONENT_SET`.** Un censimento che itera set e chiede
+  `instances` non fallisce: restituisce `undefined`, che si somma a zero.
+
+Lo scarto fra `ComponentNode.instances` (vede i ghost) e `findAllWithCriteria` (non li
+vede) è **tutto in istanze dentro altri ghost**: `back-sm-xs` 8 vive contro 12 in 8 ghost;
+`carosusel-b-item` 1 contro 14. **Il 93% del lavoro presunto era già morto.**
+
+### Due migrazioni eseguite, delta zero
+
+| ghost | istanza viva | famiglia viva | esito |
+|---|---|---|---|
+| `carosusel-b-item/active/full/xs` | 1, il pallino `01` del carosello su Section | `.atoms/carousel-b-item` `state=active, completion=full, breakpoint=xs` | 20×10 → 20×10, **delta 0** |
+| `text-field/search/filled/option` | 1, dentro `abstract/myposte-bacheca` a lg | `text-field/search` `state=filled` | 1140×60 → 1140×60, **delta 0**, `FILL` conservato |
+
+Baseline stivata con `setSharedPluginData` **prima** dello swap e riletta in call separata:
+delta zero anche sui **genitori** (124×15 e 1140×384 invariati). Nessuno dei due ghost ha
+più istanze su page vive.
+
+Il segnale che ha reso ovvio il primo caso non veniva da fuori: nello stesso `wrap`, i
+pallini `02`-`05` puntavano **già** alla famiglia viva. Solo `01` era rimasto indietro.
+
+### Due trappole dell'API, pagate
+
+`setSharedPluginData` rifiuta un namespace con il trattino (`ghost-migrazione`) — errore
+chiaro, script atomico, nessun danno. E **`swapComponent` non restituisce il nodo**: il
+`const nuovo = istanza.swapComponent(target)` legge `undefined`, e la riga dopo fa cadere
+tutto lo script. Poiché è atomico, il primo tentativo non ha applicato niente: si scrive lo
+swap e si verifica **nella call dopo**, sull'id di partenza, che sopravvive allo swap.
+
+### Il terzo caso non è una migrazione, ed è la ragione per cui non l'ho eseguito
+
+`accordion-search-sm-xs-a/xs/close` ha un'ancora **morta** (il «mostra altro» di
+`cerca-risultati` è un bottone, non una riga di accordion) e la famiglia viva
+`.building-blocks/accordion/item` copre tutto ciò che porta. Ma la sua unica istanza viva
+sta in **una variante su quattro** di `abstract/myposte-bacheca` — solo `breakpoint=xs` —
+fra il titolo e la barra di ricerca, e le altre tre larghezze non hanno niente al suo posto.
+
+Un'incoerenza dentro il set dice due cose opposte con la stessa forza: *la riga è spuria*,
+oppure *il kit rende davvero qualcosa in più a xs e qualcuno l'ha modellato male*. È il
+caso che su questo file è già costato una giornata (`header-content-extra`, atto 5). Misura
+kit-side richiesta prima di toccare: **non si migra e non si toglie finché non si sa cosa
+rende `bacheca.shtml` in quel punto a 375**.
+
+### Quattro voci nuove, tutte trovate per strada
+
+- **`.building-blocks/list/item` non ha gli assi `has-subtitle`/`has-icon`** che il kit
+  rende (`bacheca.shtml:286`): scoperto confrontando le **strutture**, non le descrizioni.
+- **`text-field/search` rende due bottoni** dove `.form-searchbar` ne ha uno
+  (`core.css:5140` li mette entrambi a `right:.25rem`, cioè sovrapposti). Il difetto era
+  del ghost **e** della famiglia viva che l'ha sostituito.
+- Il file colora **lo stesso glifo remoto con due tecniche diverse**.
+- Un'ancora morta trovata **dal render e non dal grep**: l'autocomplete ha include e
+  pagina, ma la direttiva SSI è malformata (`&lt; !-- #include … -- &gt;`) e la pagina
+  renderizzata la stampa verbatim. Un grep sul markup la conta come viva.
+
+---
+
+## Settantaduesimo atto (05/08, notte): 1 215 salti di tier, e i due che ne cancellano 79
+
+Censimento delegato dei legami diretti a `.Primitives`, su tutte le page, con l'obbligo di
+separare le popolazioni. Esito: **1 215 legami**, 1 211 su page vive.
+
+Ma il numero che conta non è quello. Tre page — `Data display`, `Input`, `Overlays` —
+hanno **2 264 nodi con legami e zero salti di tier**: il tier di mezzo in questo file
+*regge*, quando qualcuno lo usa. I 1 211 non sono una condizione strutturale, sono un
+arretrato.
+
+### Le popolazioni, che chiedono azioni diverse
+
+| popolazione | legami | azione |
+|---|---:|---|
+| **A** — esiste un semantico che aliasa quella primitiva in **ogni** modo | 1 041 | ripuntare, **a resa zero per costruzione** |
+| **B** — stesso valore, ruolo non deducibile (`strokes` su `color/transparent/full/0`) | 115 | decisione, non correzione |
+| **C** — nessun semantico (`color/yellow/80`) | 6 | manca il ruolo nel tier di mezzo |
+| **S** — campioni della lavagna `Color` su Foundations | 49 | **non toccare**: un campione di una rampa primitiva *deve* legare la primitiva |
+
+Dei 1 041 di classe A, solo **846 nodi + 2 stili** sono da scrivere: 116 sono figli
+d'istanza che si correggono dal main. E 455 non sono nemmeno ripuntamenti: sono **override
+d'istanza che ripetono un valore già portato dal main `link/default`** — la forma dell'atto
+14, dove la correzione giusta era *rimuoverli*.
+
+### I due che ho eseguito, e perché proprio quelli
+
+Su **56 stili di testo, 0 di paint, 2 di effetto, 2 di griglia**, esattamente **due**
+legano una primitiva:
+
+| stile | campo | da | a | letture di nodo che ne discendono |
+|---|---|---|---|---:|
+| `component/link/lever/label` | `fontWeight` | `.Primitives:typography/weight/semibold` | `Semantic:` idem | 48 |
+| `grid-content` | `grids[0].offset` | `.Primitives:spacing/0` | `Semantic:spacing/gap/none` | 31 |
+
+Verificato in call separata: peso reso **invariato** («Semi Bold»), griglia invariata
+(offset 0, count 12, gutter 24) — e le **letture residue sulla primitiva su Navigation sono
+passate a 0**. Due scritture, 79 letture sistemate, nessun nodo toccato.
+
+> **Il carrier, non i nodi.** Un nodo TEXT riporta il legame *effettivo*, quindi 48 nodi
+> «legano una primitiva» senza che nessuno di loro abbia un legame proprio. Correggerli uno
+> per uno sarebbe stato lavoro vero, misurabile, e completamente inutile — e il censimento
+> lo dichiarava, distinguendo `bound` da `viaStyle`. **Il numero grande e il numero da
+> scrivere sono due numeri diversi**, e chi non li separa lavora sul primo.
+
+Il segnale, di nuovo, era interno: `component/link/lever/label` lega **Semantic per tutti
+gli altri quattro campi** e la primitiva solo sul peso; `grid-content` lega `spacing/0`
+mentre il gemello `grid-container` lega `Responsive:tech/grid/margin`. Nessun riferimento
+esterno serviva.
+
+### Due omonimie, e perché il censimento è chiavato per id
+
+`radius/full` e `typography/weight/semibold` esistono **sia** in `.Primitives` **sia** in
+`Semantic`, con lo stesso valore. Un conteggio per nome fonde due popolazioni che stanno a
+due tier diversi — ed è esattamente ciò che rende leggibile la correzione dell'atto 69:
+`button/icon/on-light` ora lega il semantico, `.atom/user` lega ancora la primitiva,
+**stesso nome, stesso valore, due tier**.
+
+### E una contraddizione col kit che il censimento ha scoperto senza cercarla
+
+I 200 legami di `tab/tab` **non sono ereditati**: il main del figlio non lega niente e vale
+**24**, i 200 figli d'istanza valgono **16** legati a `spacing/2`. Quindi rimuovere
+l'override cambierebbe la resa, e ripuntarlo è l'unica mossa a resa zero — ma resta la
+domanda vera, che non è di tier: **il main dice 24 dove 200 consumatori dicono 16, e il
+valore del kit non è stato misurato.** Voce nuova.
