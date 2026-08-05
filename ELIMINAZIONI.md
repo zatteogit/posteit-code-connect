@@ -4245,3 +4245,68 @@ componenti che altre righe descrivono di sfuggita, e nessuno torna indietro a ri
 > lavoro, non un controllo preliminare**, e va messo in conto nel tempo di ogni voce. Su sette righe,
 > ri-censire ha sostituito interamente il lavoro previsto — cinque non andavano fatte, e due andavano
 > fatte in un altro punto del file.
+
+---
+
+## Sessantunesimo atto (05/08): il censimento della salute delle variabili, e sei righe che cadono insieme
+
+Aperto il blocco «inventario e token» dal capo giusto: **un censimento solo, su tutte le page, di tutti i
+portatori**. Sei righe di PIANO parlavano dello stesso oggetto da sei angoli diversi — variabili
+cancellate ancora legate, la `Theme` morta, i 32 legami dalla libreria icone, le page non coperte, i
+pin a modi inesistenti, i set che legano una collection non locale — e una misura le ha risolte tutte.
+
+### I legami: puliti
+
+**461 id distinti, ~71 000 legami** su 13 page (`.backup` inclusa), contando `boundVariables` di ogni
+nodo **e** i legami sui singoli paint di `fills`/`strokes`.
+
+| classe | esito |
+|---|---|
+| variabili locali e membri di una collection | **408** |
+| **cancellate ma ancora legate** | **0** |
+| non risolvibili | **0** |
+| remote | 53, tutte da librerie **vive** (`document-template`, `illustration-colors`), quasi tutte su Cover |
+
+La famiglia di difetti che tre righe descrivevano — inclusi i «32 legami morti dalla libreria icone» —
+**non esiste più**. Non l'ho chiusa io: è caduta nei cicli precedenti, e nessuno è tornato a
+riscrivere le righe.
+
+### I pin: 42 difettosi su 837, e uno solo che contava
+
+Il pin di modo è un **carrier diverso** dal legame di variabile, e il censimento dei legami non lo
+vede. Guardato separatamente:
+
+- **41 pin alla `Theme` cancellata** (`VariableCollectionId:120:8381`), che risolve ancora per id ma
+  non è né locale né remota. Su Containment (`Panel Wrap`), Navigation (`row`), Section;
+- **1 pin a un modo `Responsive` che non esiste** (`4551:0`).
+
+Prima di toglierli, la domanda del metodo: **quel pin governa qualcosa?** Un pin agisce solo sulle
+variabili che *variano fra i modi della collection che pinna*. Risolta ogni variabile di ogni
+sottoalbero, seguendo gli alias: **17 pin su 18 sono inerti** — zero variabili governate su
+sottoalberi da 28 a 124 variabili. Rimossi con una guardia che **lancia** se anche uno solo governa
+qualcosa, quindi la prova sta dentro lo script e non nella mia memoria.
+
+### Il diciottesimo non era inerte, ed era dentro un componente che avevo appena assolto
+
+`abstract/search`, variante `breakpoint=lg`. Il `container` portava il pin a `4551:0` e governava
+**9 variabili**: il modo non esiste, quindi quelle nove risolvevano al **default della collection**,
+cioè `xs`. Una variante che si chiama `lg` e rende `xs`.
+
+La forma giusta l'ha suggerita il set stesso: la **variante** è già pinnata a `lg` correttamente, e i
+container di `md` e `xs` **non hanno pin affatto** — ereditano. Quello di `sm` ne aveva uno ridondante
+ma corretto. Quindi il pin del container non andava riparato: andava **tolto**, e con lui il gemello
+ridondante di `sm`.
+
+> **Ancora l'incoerenza fra fratelli come strumento primario.** Quattro varianti dello stesso set, tre
+> modi diversi di dichiarare il breakpoint: due senza pin, uno ridondante, uno rotto. Nessuna
+> conoscenza del kit serviva per vedere che qualcosa non tornava — bastava metterle in colonna.
+
+Verifica in call separata: **794 pin, zero difetti**. E la geometria di `abstract/search` adesso è
+*derivata* invece che azzeccata: `lg` 1164, `md` 964, `sm` 744, `xs` **fluido 336/767** — i valori del
+container ribasati nell'atto 15.
+
+> **Sei righe, una misura.** Le righe di backlog nascono una alla volta, ognuna dal ciclo che l'ha
+> incontrata, e descrivono lo stesso oggetto da angoli diversi senza sapere l'una dell'altra. Quando
+> se ne accumulano diverse sullo stesso *carrier* — qui: le variabili e i loro riferimenti — la mossa
+> non è lavorarle in fila: è **censire il carrier per intero una volta** e vedere quante ne restano.
+> Ne è restata zero.
