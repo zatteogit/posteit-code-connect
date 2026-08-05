@@ -4410,3 +4410,46 @@ istanze**, rinominarlo con una sola di quelle classi sarebbe *più* sbagliato de
 > letteralmente la domanda che poneva l'ex `Box-Rack` — e là si è chiusa **ritirando** il componente.
 > Una riga che propone una rinomina sta proponendo la soluzione a un problema diverso da quello che
 > ha trovato.
+
+---
+
+## Sessantaquattresimo atto (05/08): l'icona che la library non ha, e il kit che dice cosa voleva
+
+Direttiva dell'utente, registrata in `CLAUDE.md`: **le icone si prendono sempre dalla library esterna**,
+mai importando asset nel file di libreria. Cambia l'esito di una voce che ne proponeva due.
+
+La riga diceva: «l'`Icon Type` delle 4 istanze di login non è il disegno del kit — nel kit l'icona è un
+`<img>` (`business-account.svg`), non un glifo dello sprite. Da decidere se **importare l'asset** o
+accettare un segnaposto». Con la direttiva, la prima opzione esce dal tavolo.
+
+Cercata la valigetta fra le **146 icone web** della library: **non c'è**. Il più vicino per significato
+sarebbe `base/027a-account-circle-m` o `dettaglio/080a-person-m`, e sarebbe la scelta sbagliata.
+
+### Ma il kit dice cosa voleva, e lo dice in un commento
+
+`login.shtml:55`, sopra l'`<img>`:
+
+```html
+<!--svg focusable="false">
+    <use xlink:href="/assets-da/core/img/iconset/sprite.svg#000a-placeholder-c" ...>
+</svg -->
+<img src="/assets-da/app/login/img/business-account.svg" alt="business-account">
+```
+
+L'autore del kit voleva **il glifo dello sprite**, ha messo il placeholder come segnaposto, e poi ha
+ripiegato su un SVG one-off fuori dal sistema. `dettaglio/000a-placeholder-c` **esiste** nella library.
+
+Le 4 istanze ora portano quel glifo, **dalla library**, e con l'icona **di testa** — che è dove sta nel
+kit (`<span class="icon me-1">` prima del testo), mentre prima portavano una freccia **avanti**, cioè
+il default di famiglia rimasto lì dopo una migrazione.
+
+> **Un segnaposto che si dichiara tale è più onesto di un glifo plausibile.** `account-circle` sarebbe
+> sembrato giusto a chiunque apra la tavola, e avrebbe **nascosto** che alla library manca un'icona che
+> il kit rende. `000a-placeholder-c` la tiene visibile — e per questo la lacuna diventa una richiesta
+> alla library invece di un difetto sepolto in un file di design.
+
+La guardia dello script lo mette per iscritto: rifiuta di scrivere se il componente scelto non ha
+`remote: true`, cioè se non viene dalla library esterna.
+
+Nuova voce: **alla library manca il glifo `business-account`** — richiesta a chi la possiede, non lavoro
+su questo file.

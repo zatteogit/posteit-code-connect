@@ -21,6 +21,12 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di
   contenuto **e stati dinamici** (scroll/JS: gli stati sticky esistono solo
   scrollando). La «spazzatura» può essere un pezzo vero del kit modellato male.
+- **Le icone si prendono SEMPRE dalla library esterna** (`wh4cIS4loTocyflgpCl1ce`), mai
+  importando asset nel file di libreria. Se il kit usa un glifo che la library non ha —
+  succede: `business-account.svg` di `login.shtml` è un `<img>` one-off fuori dallo sprite —
+  la risposta non è importarlo ma **segnalare il buco a chi possiede la library**, e nel
+  frattempo usare un segnaposto **che si dichiari tale** (`dettaglio/000a-placeholder-c`).
+  Un glifo plausibile ma sbagliato nasconde la lacuna; un segnaposto la tiene visibile.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
 - Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
   «distinti per ambito» vuol dire **un asse `area`, non un componente per
