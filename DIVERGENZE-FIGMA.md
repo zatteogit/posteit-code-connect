@@ -259,11 +259,14 @@ Vanno tenute allineate a mano e nulla lo impone.
 - `presentation` — `Accordion/Default` e il suo item
 - `family` — `List/Default` e il suo item
 - `layout` — `Tile/Default` e `.building-blocks/tile/content`
-- `type` — `toggle/group`, `toggle/single/checkbox-radio` **e** `toggle/element/checkbox-radio`
-  (tre livelli; solo l'ultimo la usa davvero)
-- `state` — su tutta la catena dei toggle, con nomi diversi a ogni livello
-  (`enabled|disabled|enabled error` sull'atomo, `active|disabled|warning` sul singolo,
-  `default|disabled` sullo switch)
+- ~~`type` — `toggle/group`, `toggle/single/checkbox-radio` **e** `toggle/element/checkbox-radio`~~
+  **CHIUSA il 05/08**: l'asse e' stato tolto dal gruppo (ricostruito senza varianti). Resta su
+  singolo e atomo, ma non e' duplicazione di emissione: l'`<input type>` lo scrive solo l'atomo,
+  e la property del singolo serve a scegliere quale variante dell'atomo mostrare
+- ~~`state` — su tutta la catena dei toggle, con nomi diversi a ogni livello~~ **CHIUSA il
+  05/08 (atto 31)**: un solo vocabolario, `state = enabled|disabled|error` e
+  `selected = true|false`. Erano **quattro nomi per due domande**. Resta aperto l'incrocio
+  **disabilitato + errore**, che il kit rende e un asse solo non puo' esprimere
 
 ### A6. Il valore non scende nel figlio
 
@@ -425,7 +428,12 @@ Non hanno nessuna classe nel DLS né occorrenze nel kit. Vanno implementate o ri
 - ~~`progress-bar/item`: quattro varianti `+ gradient`~~ **Risolto B-04:** erano
   i quattro stati `kind=extra` reali del kit, ora riclassificati e vincolati a 55 px.
 - `box-rack-item`: `ko`
-- `toggle/single/checkbox-radio`: `warning`
+- ~~`toggle/single/checkbox-radio`: `warning`~~ **CHIUSA il 05/08 (atto 31) — e la voce diceva la
+  cosa sbagliata**: non era una variante senza classe da implementare o rimuovere, era **l'errore
+  chiamato con un altro nome**. Istanziava gia' `enabled error` dell'atomo e dipingeva `#BA1B1B`
+  coi token `color/feedback/*/error`, e il kit ha `.form-check.has-error` (`core.css:5417-5424`,
+  `5510-5517`). Rinominata `error`. Una lista costruita sui **nomi** propone cancellazioni; la
+  stessa lista costruita sulla **resa** propone rinomine.
 - `box-message/default/small`: `shadows` (la regola `box-shadow` è **commentata** nel DLS)
 - `.atom/list/content-item`: `icon-variant` (le voci del kit sono di solo testo)
 - `box-message/head-my-poste`: `has price info`
@@ -521,8 +529,9 @@ può emettere la coppia completa, quindi **il legame va ricucito a mano in integ
   Bootstrap) — `template-modale`
 
 Caso a parte, più grave: **nessun gruppo di controlli dichiara il proprio `name`**, che è
-ciò che rende le opzioni mutuamente esclusive. Manca su `toggle/group`, `button-group/chip`
-e i `square-controls`: senza, due gruppi nella stessa pagina si interferiscono.
+ciò che rende le opzioni mutuamente esclusive. ~~Manca su `toggle/group`~~ — **aggiunta il
+05/08**, property TEXT `group-name` — resta su `button-group/chip` e i `square-controls`:
+senza, due gruppi nella stessa pagina si interferiscono.
 
 ### A14. Contenitori che non sono modellati (e senza cui il componente non ha resa)
 

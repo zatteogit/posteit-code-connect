@@ -3,6 +3,48 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
+> ## ⚠ Stato al 05/08 — **leggi questo per primo**
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`.
+>
+> ### Il ciclo aperto: fedeltà delle famiglie solo-demo
+>
+> Direttiva utente del 04/08: **tutto ciò che il kit rende, demo comprese, deve esistere in
+> Figma nella forma corretta**. Le 24 famiglie ancorate solo a `pills-light-genericform-*` /
+> `ui-elements-*` non sono più una domanda aperta con tre opzioni: sono il **perimetro di un
+> ciclo di fedeltà**, e le demo sono fonte di verità per il loro contratto.
+>
+> - **Box-Rack** separato nelle sue due ancore (05/08) — era il primo caso.
+> - **Famiglia toggle chiusa** (05/08, atto 31): sei set misurati dal DOM su **otto
+>   larghezze**, sette correzioni di valore, un solo vocabolario sugli assi, `toggle/group`
+>   ricostruito con `SLOT Items`. Misure in `scratchpad/kit-misure-toggle.md`.
+> - **Restano nel perimetro**: `Modal`, `file-upload` (più il ghost omonimo da consolidare),
+>   `.pattern/card/wizard`, `.atom/slider-item`, `.atom/table/caption`.
+>
+> ### Le tre lezioni del lotto toggle
+>
+> 1. **Prima di cancellare, chiedi cosa renderizza.** La variante `warning` era in backlog
+>    come «nessuna classe nel kit, da implementare o rimuovere». Guardando la resa era
+>    **l'errore chiamato con un altro nome** — `#BA1B1B`, token `feedback/*/error`, e il kit
+>    ha `.form-check.has-error`. Non una cancellazione: una rinomina. **Una lista costruita
+>    sui nomi propone cancellazioni; la stessa lista costruita sulla resa propone rinomine.**
+> 2. **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una
+>    prova.** `CSS.forcePseudoState` basta per `:focus` e non per `:hover`: senza un **caso
+>    positivo di controllo** (la pillola, che l'hover ce l'ha) si sarebbe concluso che il kit
+>    non ha hover da nessuna parte.
+> 3. **Una transizione fa misurare un fotogramma**, e i valori intermedi sono tutti
+>    plausibili (`#E2E2E7` per `#E2E2E6`, `left −0,348` per `−1`). La firma è che gli stessi
+>    numeri compaiono in colonne senza niente in comune — cioè subito dopo un cambio di stato.
+>
+> ### Trappole API nuove
+>
+> **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`. E un rettangolo grigio
+> dentro il pomello dello switch non era spazzatura: era una **maschera** (`isMask: true`,
+> `absoluteRenderBounds: null`).
+>
+> ---
+>
 > ## ⚠ Stato al 01/08, notte (atti 14-26) — **leggi questo**, poi `CLAUDE.md`, poi il resto come storia
 >
 > **Prima di qualunque analisi: `git pull`** (il lavoro gira anche in sessioni cloud),

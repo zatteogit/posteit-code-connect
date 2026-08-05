@@ -2279,3 +2279,155 @@ Una mutation probe temporanea con `has-cta=false` ha nascosto il gruppo su tutti
 breakpoint e ridotto le altezze delle istanze; il frame di prova è stato poi rimosso e il
 censimento è tornato a zero consumer. Code Connect legge ora soltanto `has-cta`, oltre a
 `has-secondary-button` e `breakpoint`.
+
+---
+
+## Trentunesimo atto (05/08): la famiglia toggle misurata dalla demo, e i quattro vocabolari
+
+Secondo lotto del **ciclo di fedeltà demo** aperto dalla direttiva del 04/08 (Box-Rack era
+il primo). Perimetro: le sei famiglie della catena toggle sulla page Input — `toggle/group`,
+`toggle/boxed-group`, `toggle/single/switch`, `toggle/single/checkbox-radio`,
+`toggle/element/switch`, `toggle/element/checkbox-radio` — di cui **quattro sono
+solo-demo**, cioè misurabili unicamente su `ui-elements-form.shtml`.
+
+### La misura, prima del disegno
+
+`scratchpad/kit-misure-toggle.md`: 31 esemplari × **otto larghezze** (375·414·768·900·992·
+1100·1200·1400), stati forzati via CDP **e** con mouse reale, scansione pixel a 4x per il
+sub-pixel. Fatti da non ri-derivare:
+
+- **il kit ha cinque forme, non tre**, e due condividono la classe `.lever` senza essere la
+  stessa cosa: nello switch `.lever` è la pista 36×16, nella pillola filtro è il corpo
+  intero della pastiglia. **Il discriminante è l'antenato, non la classe**;
+- **niente della famiglia varia col breakpoint.** L'unica regola di modo è di Bootstrap e
+  riguarda il contenitore (`.form-inline .control-label` a ≥768). Le altezze del `.box-rack`
+  che cambiano a xs sono **riflusso**, non regola: 375 = 414 e 768 = 900;
+- **hover e active non esistono** su radio, checkbox, boxed e switch; `grep ':hover'` su
+  tutti i CSS del kit dà **due sole righe**, entrambe della pillola;
+- il segno di radio e checkbox è **18×18 nella stessa posizione (5,0 / 7,1)**; pallino
+  Ø5,4 (= 18 × `scale(.3)`), spunta resa 10,5×7,75, raggio della casella **4**;
+- **lo spazio a sinistra del testo è il `padding-left: 36` del label**, non un gap: il testo
+  su due righe rientra di 36 invece di allinearsi al segno.
+
+### Le sette correzioni, e la firma dell'errore
+
+| | difetto | il kit |
+|---|---|---|
+| 1 | raggio della casella checkbox **2,667** | **4** (`core.css:5468`) |
+| 2 | fondo **`#FFFFFF`** sul non selezionato | **trasparente** — invisibile su pagina bianca, **visibile dentro `.box-rack` selezionato** (`#F2F8FF`) |
+| 3 | disabled `#F0F0F3` / bordo `#E2E2E6` / segno `#E2E2E6` | **`#E2E2E6` / `#C6C6C9` / `#C6C6C9`** |
+| 4 | pallino **6** | **5,4** |
+| 5 | spunta **12×9** | **10,5×7,75** a (2,25 / 3,5) |
+| 6 | pomello «on» dello switch **22px** (stroke `OUTSIDE`) | **20** con `border-box` — e il gemello «off» era già a 20 |
+| 7 | `opacity: 0.30` sulle due varianti disabled dello switch | **non esiste** |
+
+> **Il difetto 3 non erano quattro sviste, era una sola.** Tutti e quattro i valori
+> sbagliati stanno **un gradino più chiaro** del kit sulla stessa rampa. La firma vale più
+> dei numeri: dice che la correzione è una, e dice dove cercarne altre.
+
+> **Il 6 l'ha trovato il set diffato contro se stesso.** Due pomelli identici per contratto,
+> uno con lo stroke fuori e uno dentro: 22 contro 20. **Un'incoerenza fra fratelli è un
+> segnale più forte di qualunque valore assoluto**, perché per vederla non serve nessun
+> riferimento esterno — e qui ha detto anche *quale* dei due era giusto, perché il CSS ha
+> `box-sizing: border-box` e uno solo dei due lo rispettava.
+
+> **Il 7 è il difetto che un CSS letto in fretta produce.** Le regole che spengono pista e
+> pomello **ci sono, e sono commentate** (`core.css:6040-6051`): resta solo
+> `[disabled]:checked + .lever:after → #4270E4`. Uno switch **spento e disabilitato è
+> pixel-identico a uno spento**. L'opacità 0,30 non è un valore sbagliato: è uno stato
+> inventato.
+
+### `warning` non era una variante inventata: era l'errore chiamato con un altro nome
+
+La voce in `PIANO.md` diceva «`toggle/single/checkbox-radio`: `warning` — nessuna classe nel
+DLS, da implementare o rimuovere». Guardando cosa **rende**, la variante istanziava
+`enabled error` dell'atomo e dipingeva `#BA1B1B` con i token `color/feedback/*/error`; e il
+kit ha `.form-check.has-error` (`core.css:5417-5424`, `5510-5517`). Non c'era niente da
+rimuovere: c'era da **rinominare**.
+
+> È la stessa forma dell'atto 24 e di Box-Rack: **prima di cancellare, chiedi cosa
+> renderizza.** Una lista di «varianti senza classe nel kit» costruita sui *nomi* propone
+> cancellazioni; la stessa lista costruita sulla *resa* propone rinomine — e le due
+> conclusioni sono opposte sullo stesso dato.
+
+Ne è uscito un vocabolario solo su tutta la catena — `state = enabled|disabled|error`,
+`selected = true|false` — dove prima c'erano **quattro nomi per due domande**
+(`enabled|disabled|enabled error`, `active|disabled|warning`, `default|disabled`, e
+`selected=true/false` contro `selected=on/off` contro `selection=on/off`). Le 25 rinomine
+non hanno rotto nessuna delle 12 + 8 istanze annidate, verificate in call separata.
+
+### Il bordo del boxed non sta sulla card
+
+`.box-wrap::before` è `width: 100%` **del padding-box di `.box-rack`** — l'unico antenato
+posizionato — non di `.box-wrap`: @1200 misura **1088×120** mentre `.box-wrap` è 1056×88.
+E su `.box-recommended` la card tiene un bordo **1px trasparente**, quindi lo strato è
+**inset di 1px** e il contenuto rientra di **17**, non di 16.
+
+Modellato com'è: un figlio assoluto `box-wrap::before` con `constraints: STRETCH`, e lo
+stroke tolto dal frame. Le quattro combinazioni ora sono quelle del kit — niente / blu 2px /
+giallo 1px / blu 2px — e **da selezionato il giallo sparisce**, perché la regola del checked
+(`:5564`) batte quella del recommended (`:5576`) per specificità benché venga prima nel file.
+
+> **Il contenitore di riferimento di un `::before` assoluto non è il genitore.** È il primo
+> antenato posizionato, e può essere due livelli sopra. I 32px che «non tornavano» erano
+> questo.
+
+Con lo stesso passaggio: la descrizione era legata a **`color/neutral/0` = `#000000`** dove
+tutto il kit usa `#1A1C1E`; i loghi di pagamento rientravano di **32** invece di 36, mentre
+nel kit stanno nello **stesso** `<div class="ms-5 ps-1">` della descrizione; e l'etichetta
+era regular dove `core.css:5580-5583` la vuole **600** — e nel boxed quella stessa regola è
+anche ciò che impedisce all'errore di arrossare il testo.
+
+### `toggle/group`: cinque righe fisse dove il kit ne ripete N
+
+Ricostruito come **componente unico** (`11951:1027`) con `SLOT Items`, property TEXT `label`
+e `group-name`, e **senza asse `type`**: un gruppo misto radio+checkbox non esiste, e il
+tipo lo scrive solo l'atomo. Il vecchio set (`5154:206384`, 2 varianti) è stato ritirato con
+guardia sui consumatori — zero, verificati e con l'abort dentro lo script. Passo fra due
+righe **38**, misurato: 28 di riga + 10 (4 di `margin-bottom` del label e **6 di discesa
+della riga inline**, che non è un valore da modellare ma va sommato).
+
+> **Il difetto si vedeva solo dal lato codice.** Il template Code Connect risolveva **quattro**
+> righe per id perché il disegno ne aveva cinque: la quinta non veniva emessa, e nessuna
+> verifica lato Figma poteva accorgersene. Le divergenze scritte nei template sono un
+> backlog vero — tre delle quattro voci di `toggle-group.figma.ts` si chiudono qui.
+
+### Due trappole nuove
+
+1. **`createSlot` è un metodo del `COMPONENT`, non del global `figma`.** `figma.createSlot`
+   non esiste e l'errore lo dice; la strada la trova solo l'ispezione del prototipo
+   (`compSlotish` sul nodo). Registrata nella skill.
+2. **Un rettangolo grigio dentro il pomello non era spazzatura: era una maschera.**
+   `isMask: true` e `absoluteRenderBounds: null` — che è anche la firma di ciò che non
+   renderizza. Il censimento lo dava come fill `#E2E2E6` visibile dentro un cerchio blu.
+
+E due dal lato misura, che valgono oltre questo lotto:
+
+3. **Una transizione fa misurare un fotogramma.** La prima passata dava `#E2E2E7` invece di
+   `#E2E2E6` e `left −0,348` invece di `−1`: valori intermedi, **tutti plausibili**. La
+   firma era che gli stessi numeri comparivano in colonne senza niente in comune — cioè in
+   ogni riga *subito dopo* un cambio di stato.
+4. **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova.**
+   `CSS.forcePseudoState` basta per `:focus` e **non** per `:hover`: avrebbe fatto concludere
+   che l'hover non esiste nemmeno sulla pillola, dove invece esiste. Serve un **caso positivo
+   di controllo** prima di fidarsi di un negativo.
+
+### Cancello
+
+Board `Input` verificata in call separata **dopo** le scritture: page da (0,0), cinque
+sezioni a `y=0`, gutter 200, margini **80/80/80/80** su tutte (la sezione `Toggles` ne aveva
+**1212** in basso, residuo del ritiro `square-controls` del 03/08), zero sovrapposizioni,
+zero materiale sciolto, sfondi uniformi. Screenshot a scala 1 del contenitore confrontato
+col contratto misurato. `figma connect parse` esce 0 su **262** template, i sei toggle
+registrati e `toggle/group` sul nodo nuovo.
+
+### Cosa resta aperto, dichiarato
+
+- **disabilitato + errore**: il kit lo rende (`.form-check.has-error` con l'input `disabled`),
+  la matrice Figma ha `state` come asse unico e non può esprimerlo. Servono due assi.
+- **`toggle/boxed-group` non ha la property dell'etichetta principale** (solo il sottotitolo):
+  il testo vive nell'istanza annidata, e il template emette un segnaposto.
+- **bordo e segno disabled** sono legati a `color/neutral/80` e non a un token di ruolo:
+  `interaction/default/border/disabled` vale `#E2E2E6`, cioè il colore del **fondo**. O il
+  token di ruolo è sbagliato per questa famiglia, o ne manca uno.
+- **`.link-lever` e `.switch-round`** non hanno una famiglia Figma (misure pronte nel file).

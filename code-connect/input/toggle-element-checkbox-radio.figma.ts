@@ -22,30 +22,30 @@ const selected = instance.getEnum('selected', {
   true: true,
 })
 
-// `state` mescola due cose diverse — vedi DIVERGENZE punto 1:
+// `state` porta i tre stati che il kit rende davvero su questo segno:
 //   enabled / disabled -> l'attributo `disabled` sull'input;
-//   "enabled error"    -> la classe `has-error`, che però sta sul `.form-check`
+//   error              -> la classe `has-error`, che però sta sul `.form-check`
 //                         genitore (riga 891), non sull'input.
 // Tutti e tre i valori sono mappati.
 const isDisabled = instance.getEnum('state', {
   enabled: false,
   disabled: true,
-  'enabled error': false,
+  error: false,
 })
 
 const hasError = instance.getEnum('state', {
   enabled: false,
   disabled: false,
-  'enabled error': true,
+  error: true,
 })
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `state` MESCOLA ABILITAZIONE E VALIDAZIONE in un unico enum, con un valore
-//    scritto con lo spazio ("enabled error") che è di fatto la coppia
-//    enabled + errore. Sono due assi indipendenti: nel kit esiste anche il
-//    checkbox disabilitato dentro un `.form-check.has-error`. Servono due
-//    property separate — una VARIANT `state` (enabled/disabled) e una BOOLEAN
-//    `error`.
+// 1) ~~`state` con il valore scritto con lo spazio ("enabled error")~~ CHIUSA il
+//    05/08: il valore è stato rinominato `error` e tutta la catena toggle usa
+//    ora un solo vocabolario (`state = enabled|disabled|error`,
+//    `selected = true|false`). Resta fuori la coppia disabilitato+errore, che il
+//    kit rende (`.form-check.has-error` con l'input disabled) e che la matrice
+//    Figma non ha: sono due assi, e qui sono ancora uno.
 // 2) L'ERRORE NON È ESPRIMIBILE QUI. `has-error` sta sul `.form-check`, che è
 //    emesso dal genitore `toggle/single/checkbox-radio`: un atomo che emette solo
 //    l'<input> non può dichiararlo. Espongo il valore in metadata.props e lo
