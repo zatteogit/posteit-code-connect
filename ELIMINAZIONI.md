@@ -4503,3 +4503,55 @@ E il template ha avuto bisogno di una riga in più, che è la parte istruttiva:
 Nota sul controllo: `tools/check_template_props.mjs` **non avrebbe visto** un `active` non mappato,
 perché confronta le property *lette* con quelle *dichiarate* — e la property `state` c'era già. È il
 **valore** a mancare, ed è una classe di difetto che quel controllo non copre.
+
+---
+
+## Sessantaseiesimo atto (05/08): 956 su 956, e il conto della riga era di nuovo sbagliato
+
+La riga diceva «scritte **202**, restano **707**». Censito: i token senza descrizione erano **565**, e
+di quelli **399 erano `.Personas`** — stringhe di contenuto (nomi, indirizzi, PAN, orari degli uffici),
+non token di design. Il buco vero era **166**.
+
+> **Un numero di backlog che somma cose diverse fa sembrare impossibile un lavoro fattibile.** «707
+> descrizioni da scrivere» è una voce che si rimanda per settimane; «166 token di design più una
+> collection di contenuto da etichettare in blocco» è un pomeriggio. La differenza non è di stima: è
+> che il primo numero **mescola due popolazioni** che vogliono trattamenti diversi.
+
+### Le 87 semantiche di colore: derivare ciò che è derivabile, ancorare il resto
+
+Per ognuna: ruolo (fondo / superficie / bordo / etichetta / icona), **catena di alias risolta** e
+valore finale, ambiti. Tutto meccanico, tutto vero per costruzione — la stessa logica per cui le
+etichette dei campioni si **rigenerano dal legame** invece di essere scritte a mano.
+
+E dove questa sessione aveva misurato l'ancora, l'ancora è entrata nel token: dieci su ottantasette
+portano ora classe e riga di `core.css`. Due esempi di ciò che diventa impossibile sbagliare dopo:
+
+- `color/neutral/60` dice **«è il bordo a riposo dei campi, NON il colore del disabilitato: quello è
+  `neutral/80`»** — cioè esattamente la confusione che aveva prodotto una voce di backlog falsa
+  (atto 52);
+- `color/interaction/default/label/hover` dice **«attenzione: sul kit l'hover dei text button non
+  cambia colore»**, che è il difetto dell'atto 49 scritto dove chi sceglie il token lo legge.
+
+### Le 79 responsive: la descrizione che trova il difetto mentre lo descrive
+
+Per ognuna: valori **per modo**, catena, ambiti. E un controllo dentro il generatore: se i valori dei
+modi coincidono, la descrizione lo dichiara — *«non varia lungo l'asse della collection, candidato a
+scendere»*. Ne ha trovati **36 su 79**.
+
+> **Un generatore di descrizioni è anche un censimento, se gli si fa confrontare i valori invece di
+> stamparli.** Non ho cercato i token costanti: li ho trovati scrivendo le loro descrizioni, e adesso
+> ognuno lo dice da sé a chi lo apre. È la stessa idea dello script di scrittura che stampa il valore
+> precedente (atto 52), spostata dal momento della correzione a quello della documentazione.
+
+### Le 399 `.Personas`: etichettarle in blocco è la risposta giusta, non una scorciatoia
+
+Descrizione di gruppo per famiglia (pagamento, ufficio postale, anagrafica, lavoro, contatti), con i
+valori delle due persone (`Anna` / `Salvatore`) e, soprattutto, la frase che conta: **«non è un token
+di design»**. `.Personas` è una collection privata di contenuto, serve a riempire le anteprime con dati
+coerenti invece che con Lorem ipsum, non va consumata dai componenti di libreria, e **i suoi valori non
+hanno un'ancora nel kit** — perché il kit non prescrive quali dati mostrare.
+
+Scriverne 399 su misura sarebbe stato lavoro senza informazione: il fatto rilevante su ognuna è lo
+stesso, ed è quello che le distingue da tutte le altre 557.
+
+**Verifica in call separata: 956 token, 956 descrizioni, zero senza.**
