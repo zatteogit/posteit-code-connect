@@ -85,17 +85,32 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 // classe — `:focus` è una pseudo-classe — quindi si comporta come `hover` e
 // `pressed` nella mappa di `State`.
 //
-// ⚠ REGOLA DI COMPOSIZIONE, MISURATA: nel kit `:focus` su un bottone NON è solo
-// l'anello. `.btn-primary:hover` e `.btn-primary:focus` **condividono la stessa
-// dichiarazione** (`core.css:10126-10130`), quindi un bottone a fuoco rende i
-// colori dell'HOVER più l'anello: misurato dal DOM, `btn-primary` passa da
-// #0047BB a #4270E4 su fondo e bordo, `btn-secondary` diventa pieno #4270E4 con
-// etichetta bianca, `btn-link` aggiunge la sottolineatura. La combinazione fedele
-// è quindi **`State=hover` + `Focus Ring=true`**, non `State=enabled` + anello.
-// È anche la ragione per cui l'anello è un BOOLEANO e non un valore di `State`:
-// il fuoco è ortogonale a taglia, tipo e stato — compone perfino con `disabled`,
-// perché un `<a class="btn disabled">` resta focalizzabile (misurato: l'anello
-// compare anche su `.btn-cta.disabled`). Un asse variante avrebbe moltiplicato
+// ⚠ REGOLA DI COMPOSIZIONE, MISURATA — E NON VALE PER TUTTE LE FAMIGLIE.
+// Su QUESTA famiglia (`.btn-primary` / `.btn-secondary`) `:focus` NON è solo
+// l'anello: `.btn-primary:hover` e `.btn-primary:focus` **condividono la stessa
+// dichiarazione** (`core.css:10126-10130`), quindi a fuoco il bottone rende i
+// colori dell'HOVER più l'anello — misurato ogni elemento da solo, `btn-primary`
+// passa da #0047BB a #4270E4 su fondo e bordo, `btn-secondary` diventa pieno
+// #4270E4 con etichetta bianca. La combinazione fedele è quindi
+// **`State=hover` + `Focus Ring=true`**.
+//
+// Per questo l'anello NON ESISTE sulle 4 varianti `State=enabled`: sarebbe una
+// resa che il kit non produce mai. Esiste invece su `hover`, `pressed` e
+// **`disabled`** — quest'ultimo verificato con un controllo positivo, perché un
+// `<a class="btn disabled">` resta focalizzabile e conserva i colori disabled.
+//
+// Le altre famiglie si comportano DIVERSAMENTE, e per questo lì l'anello resta
+// anche su `enabled`:
+//   · `button/text/*` a `Size=xs` (`.btn-xs.btn-default`) → a fuoco cambia
+//     **solo** l'anello, quindi `enabled` + anello è esatto;
+//   · `button/text/*` a `Size=default` e `button/icon` `Type=tertiary` → il
+//     bordo passa da trasparente a #0047BB: una TERZA resa, che non è né
+//     `enabled` né `hover` e che oggi nessuna variante modella (voce di PIANO);
+//   · `link/*` (`.btn-link`) → a fuoco aggiunge la **sottolineatura**, che in
+//     Figma ha solo `link/default` e manca ai text button (voce di PIANO).
+//
+// L'anello è un BOOLEANO e non un valore di `State` perché il fuoco è ortogonale
+// a taglia, tipo e stato: un asse avrebbe moltiplicato
 // Size × Type × State × Icon Position per dire una cosa sola.
 const focusRing = instance.getBoolean('Focus Ring')
 

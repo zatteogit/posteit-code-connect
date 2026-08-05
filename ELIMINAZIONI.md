@@ -3939,3 +3939,57 @@ disabled`), toggle, `square-control` — dove il kit l'anello lo rende eccome. A
 una rifinitura: è un asse in più moltiplicato per tutti gli altri, e va deciso a parte. Il
 meccanismo però adesso è fissato e ha un precedente funzionante, quindi la voce non è più bloccata
 da una domanda di forma ma da una di costo.
+
+---
+
+## Cinquantaseiesimo atto (05/08): «ma quindi non andrebbero tolti i ring sulle varianti non hover?»
+
+Domanda dell'utente, subito dopo che avevo scritto io stesso che a fuoco il bottone rende i colori
+dell'hover. La conclusione sembra immediata — se il fuoco *è* l'hover, l'anello su `enabled` disegna
+una cosa che il kit non produce mai — e per **due famiglie su sette** è esattamente così. Per le
+altre cinque no, e il motivo è che avevo generalizzato da `btn-primary`.
+
+Misurato di nuovo, **una combinazione di classe per volta, ogni elemento da solo** in un contenitore
+pulito (la lezione dei fratelli, atto 42):
+
+| famiglia Figma | classe | a fuoco |
+|---|---|---|
+| `button/default/on-light` primary e secondary, entrambe le taglie | `.btn-primary` / `.btn-secondary` | **colori dell'hover** + anello |
+| `button/icon` primary e secondary | `.btn-cta.btn-primary` / `.btn-cta.btn-secondary` | **colori dell'hover** + anello |
+| `button/text/*` a `Size=xs` | `.btn-xs.btn-default` | **solo l'anello** |
+| `button/text/*` a `Size=default` | `.btn-default` | bordo **trasparente → #0047BB** |
+| `button/icon` `Type=tertiary`, entrambe le taglie | `.btn-cta.btn-default` | bordo **trasparente → #0047BB** |
+| `link/default` | `.btn-link` | **sottolineatura** (+ bordo a trasparente a xs) |
+| controllo: `disabled` primary e secondary | `.disabled` | **solo l'anello**, i colori disabled restano |
+
+Tolti quindi **8 anelli**: le sole `State=enabled` di primary e secondary nelle due famiglie dove il
+fuoco coincide con l'hover. Restano 72. Il controllo positivo su `disabled` è ciò che ha impedito di
+togliere anche quelli: un `<a class="btn disabled">` resta focalizzabile e conserva i suoi colori,
+quindi `disabled` + anello è una resa vera.
+
+> **Una regola misurata su un esemplare non è una regola della famiglia.** Avevo scritto «nel kit
+> `:focus` su un bottone rende i colori dell'hover» dopo averlo visto su `btn-primary`, e l'avevo
+> messo nel template come regola generale. Vale per due famiglie su sette. La domanda dell'utente
+> ha costretto a rimisurare *per famiglia*, e la tabella che ne esce dice tre cose diverse dove la
+> frase ne diceva una.
+
+### E la rimisura ha trovato una terza resa che non esiste in Figma
+
+Su `button/text/*` a taglia default e su `button/icon` `Type=tertiary`, il fuoco porta il bordo da
+**trasparente a #0047BB**: non è `enabled`, non è `hover`, e **nessuna variante Figma la rende**.
+L'anello da solo non basta a raccontarla. Nuova voce di PIANO: è un valore di `State` in più o una
+seconda proprietà, e va deciso.
+
+### La conseguenza scomoda, registrata e non eseguita
+
+Poiché sui bottoni pieni `:hover` e `:focus` condividono la dichiarazione, per disegnare un bottone
+a fuoco si sceglie `State=hover` + `Focus Ring=true`. **I pixel sono giusti e il nome mente sullo
+stato.** Il nome onesto sarebbe `hover-focus`; rinominare un valore di variante rompe ogni
+consumatore e ogni template, quindi resta scritto qui e in PIANO invece che nel file.
+
+> C'è anche un argomento contro la rimozione, e va detto perché non è debole: una property BOOLEAN il
+> cui nodo manca in alcune varianti **non fa niente, in silenzio** — la stessa classe di difetto dei
+> «due parametri a metà» dell'atto 47. Ha perso contro il criterio del progetto: una property inerte
+> non è un difetto di **resa**, mentre una combinazione che disegna ciò che il kit non disegna lo è.
+> Ma è una scelta fra due mali, non una soluzione, e la ragione per cui il silenzio è tollerabile qui
+> è che cade **esattamente** sulla combinazione che non deve essere usata.
