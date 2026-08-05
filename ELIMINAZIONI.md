@@ -5185,3 +5185,83 @@ perché quei 4 nodi portano con sé **50 letture** su Containment.
 > una voce di backlog.** Qui il piano era mio, veniva da un atto vero, e la differenza fra
 > «rimuovere» e «ripuntare» era 455 nodi lasciati con un letterale al posto di un token. Il
 > costo della prova: due call e una sonda su un nodo solo.
+
+---
+
+## Settantaseiesimo atto (05/08, notte): 841 legami chiusi con 137 scritture
+
+Esecuzione dell'arretrato dei tier (atto 72). Una regola sola, applicata per page: ogni
+legame diretto a `.Primitives` va sul semantico **che aliasa esattamente quella primitiva in
+ogni modo** — e la guardia lo verifica seguendo la catena, per ogni modo del target, prima di
+scrivere una riga. Dieci regole, per primitiva **e per campo**, perché il ruolo lo decide il
+campo: `padding*` → un token di padding, `itemSpacing` → un token di gap.
+
+| page | prima | dopo | che cosa resta |
+|---|---:|---:|---|
+| Action | 50 | **11** | `color/transparent/full/0` su `strokes` (classe B) |
+| Containment | 590 | **69** | idem, tutti figli d'istanza dei main di Action |
+| Section | 215 | **23** | idem |
+| Navigation | 295 | **218** | 200 di `tab/tab` (misura in corso) + 18 colori (classi B/C) |
+| Feedback | 12 | **0** | — |
+| Foundations | 49 | **49** | campioni delle rampe: **devono** legare la primitiva |
+| `.backup` | 4 | **4** | page dichiarata inesistente |
+| **totale** | **1 215** | **374** | di cui **53 non sono lavoro** |
+
+**841 legami chiusi con 137 scritture**, più le 2 sugli stili dell'atto 72.
+
+### Il numero che non era quello che sembrava, per la terza volta in una giornata
+
+I **455** di Containment erano l'osso della voce: il censimento li dava per «legami propri,
+override d'istanza che ripetono il main», e l'atto 75 aveva appena provato che rimuoverli
+congela un letterale. Ho ripuntato **i due main di `link/default` su Action — 10 legami** — e
+sono passato a Containment aspettandomi 455 bersagli.
+
+Ne ho trovato **uno**.
+
+Non erano override: erano **letture ereditate**. Un'istanza riporta il legame *effettivo*,
+quindi 91 istanze di `link/default` «legano `spacing/0`» senza che nessuna di loro abbia un
+legame proprio. Il censimento le aveva classificate come proprie perché l'**id dell'istanza**
+non contiene `;` — ma la regola giusta non è «l'id ha un punto e virgola», è **«il main lega
+lo stesso campo»**.
+
+> **Tre volte in un giorno lo stesso errore, in tre forme diverse**: 48 letture di nodo che
+> erano un legame di stile; 455 «override» che erano ereditarietà; 1 215 legami che sono 137
+> scritture. Ogni volta il numero grande era vero, ogni volta il lavoro era un ordine di
+> grandezza più piccolo, e ogni volta la differenza stava in **chi porta il legame**.
+
+*(L'uno rimasto su Containment è mio: è il nodo della sonda dell'atto 75. Ripristinando il
+legame dopo la prova ho trasformato un campo ereditato in un **override vero**. Ripuntato col
+resto, e resta lì come override ridondante — la sonda non era gratis.)*
+
+### La verifica che diceva zero e non era zero
+
+Il ri-censimento dava **0** su Action, Containment e Section. Falso: `boundVariables.strokes`
+e `.fills` sono **array** di riferimenti, e la mia sonda leggeva `ref.id` su un array,
+ottenendo `undefined`. Zero per costruzione, su tutta una classe di legami.
+
+Rifatto contando anche gli array: Action 11, Containment 69, Section 23 — tutti
+`color/transparent/full/0` su `strokes`, cioè esattamente la **classe B** che il censimento
+aveva dichiarato non ripuntabile. Il numero non è cambiato per merito mio: era già lì, e la
+mia verifica non lo vedeva.
+
+> **Una verifica che restituisce esattamente lo zero che speravi va sospettata più delle
+> altre.** Qui il tell era gratis: il censimento di partenza *diceva* che quella classe
+> esisteva ed era ferma, e il mio zero la contraddiceva senza che io avessi fatto niente per
+> chiuderla. **Se un numero migliora più di quanto hai scritto, hai rotto lo strumento, non
+> il record.**
+
+### Che cosa resta, e perché non è la stessa cosa
+
+- **200 su `tab/tab`**: override **veri** (il main non lega niente e vale 24, i figli valgono
+  16). Sono l'unico gruppo che nasconde una domanda di fedeltà, ed è in misura.
+- **103 `color/transparent/full/0` su `strokes`**: classe B. Nel tier semantico gli unici
+  token con quel valore sono d'**ombra** (`EFFECT_COLOR`) e il campo è `strokes`: il ruolo non
+  è deducibile, serve deciderlo.
+- **18 colori del bollino utente** (`color/blue/33`, `color/yellow/80`): classi B e C —
+  `yellow/80` non ha **nessun** semantico, cioè manca il ruolo.
+- **49 campioni** su Foundations: restano, e restarci è la cosa giusta.
+
+Chiuso invece l'ultimo gruppo di classe A sui colori: i **3 `fills`** del bollino utente da
+`color/black/10` a `Semantic:color/text/default`, con `setBoundVariableForPaint` (che
+restituisce un paint **nuovo**, da riassegnare). Reso invariato — `#1a1c1e` prima e dopo — e
+con loro sono sparite le **14 letture** dei figli d'istanza.
