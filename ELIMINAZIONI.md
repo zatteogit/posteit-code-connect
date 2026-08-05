@@ -4186,3 +4186,62 @@ stato un danno fatto da uno script che credeva di far pulizia.
 > `FileNotFoundError`, non aveva mai toccato. Due lezioni pratiche: **percorsi assoluti sempre**, e
 > **`git show --stat` prima di dichiarare fatto un commit** — il messaggio è una promessa, il diff è
 > il fatto.
+
+---
+
+## Sessantesimo atto (05/08): la sesta e la settima, e il conto va guardato in faccia
+
+Due righe medie, chiuse in dieci minuti, e nessuna delle due richiedeva lavoro.
+
+### `abstract/search`: la regola dell'ancora applicata con la chiave sbagliata
+
+La riga diceva «4 varianti, e **nessuna delle sei pagine `posteit-area/cerca/` ha un `#content-abstract`**;
+prima di cancellarlo va guardato cosa disegna». L'avvertenza era giusta e la conclusione implicita no.
+
+Guardato cosa disegna: il testo verbatim **«Cosa stai cercando?»** compare in **tre pagine di
+produzione** (`cerca.shtml:72`, `cerca-spedizioni.shtml:69`, `cerca-risultati.shtml:73`);
+`.form-searchbar` in **tredici**; il componente ha **19 istanze vive**. E la **descrizione del
+componente conteneva già tutto** — `#content-main` (`core.css:8201`), `.form-searchbar`
+(`core.css:5118`), markup a `cerca.shtml:60-92` — compreso l'avvertimento che quella pagina *non* usa
+`#content-abstract` come le altre famiglie `abstract/`.
+
+> **Cercare la convenzione del nome non è cercare l'ancora.** La riga ha verificato l'assenza di
+> `#content-abstract` — cioè che il componente non appartiene alla famiglia che il suo *prefisso*
+> promette — e l'ha registrata come «non ha ancora nel kit». Sono due domande diverse: la prima è di
+> tassonomia, la seconda di esistenza. Confonderle produce candidati alla cancellazione con
+> diciannove consumatori.
+
+Resta semmai la domanda di tassonomia, che è vera e minore: `abstract/*` promette una famiglia a cui
+questo componente non appartiene.
+
+### `Box-Rack`: la riga descriveva un componente che non c'è più
+
+«Mescola due ancore del kit… va deciso quale delle due modellare — o va spezzato in due.» Cercato su
+**tutte** le page: `Box-Rack` **non esiste**. Gli unici nodi `box-*` del file sono i quattro
+`box-wrap::before` dentro `toggle/boxed-group` — quelli su cui due atti fa ho appoggiato l'anello di
+focus. Il componente era stato chiuso nell'**atto 31**, col ciclo demo, e la riga è rimasta.
+
+### Il conto, che a questo punto è un dato sul metodo e non un aneddoto
+
+In questa sessione le voci di backlog risultate **false o stantie** sono **sette**:
+
+| voce | cosa diceva | cosa era |
+|---|---|---|
+| bordo del campo disabilitato | colore e forma sbagliati | **entrambi già giusti**; il difetto era il tratteggio |
+| anello blu di `text-field/search` | difetto del campo | nodo del **figlio**, e corretto |
+| hover dei text button | colore inventato, blocca un ritiro | **corretto due atti prima**, ritiro **già fatto** |
+| 17 Label per-nodo | scavalcata del portatore | **zero** nodi; 1561 legami ereditati |
+| secondo stepper | «l'unica vera lacuna del censimento» | **costruito il 01/08** |
+| `abstract/search` | senza ancora nel kit | **19 istanze**, ancora in 3 pagine |
+| `Box-Rack` | due ancore da dirimere | **componente inesistente** |
+
+Più una ottava che ho scritto **io** e che era falsa dopo tre ore. Il tasso non è un incidente: è
+strutturale, e ha una causa precisa. **Una riga di backlog è una misura con una data**, e in questo
+progetto le misure invecchiano più in fretta di quanto la lista si aggiorni — perché ogni ciclo tocca
+componenti che altre righe descrivono di sfuggita, e nessuno torna indietro a riscriverle.
+
+> La conseguenza operativa l'avevo già scritta in `CLAUDE.md` («ri-censisci la voce prima di
+> eseguirla») e continuavo a trattarla come prudenza. Non lo è: **ri-censire è il primo passo del
+> lavoro, non un controllo preliminare**, e va messo in conto nel tempo di ogni voce. Su sette righe,
+> ri-censire ha sostituito interamente il lavoro previsto — cinque non andavano fatte, e due andavano
+> fatte in un altro punto del file.
