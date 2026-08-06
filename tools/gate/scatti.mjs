@@ -142,6 +142,12 @@ for (const [nome, per] of misure) {
     asseConAltezza: gruppiH.map(g => g.bande.join('-')),
     asseConScatola: gruppiB.map(g => g.bande.join('-')),
     classiDiValore: cl.map(g => g.join('+')),
+    // La contigua calcolata sulla STESSA firma delle classi di valore. Stamparne
+    // un'altra (`asse`, che è sempre senza scatola) accosterebbe due letture che
+    // non parlano dello stesso dato: su `.atoms/carousel-b-item` dava
+    // «contigua: xs-sm-md-lg» accanto a «classi: xs | sm+lg | md», cioè un
+    // gruppo contro tre, che è impossibile e fa sembrare rotto il confronto.
+    contiguaStessaFirma: co.map(g => g.bande.join('-')),
     nonContigua: cl.length !== co.length,
     fluida: fluida(per),
     scatole: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box.join('×') : '-').join('  '),
@@ -180,7 +186,7 @@ if (nonCont.length) {
   console.log(`  mobile-first, e allora la lettura contigua conta una variante di piu'.\n`)
   for (const r of nonCont) {
     console.log(`  ${r.nome}`)
-    console.log(`      contigua: ${r.asse.join(' | ').padEnd(24)} classi di valore: ${r.classiDiValore.join(' | ')}`)
+    console.log(`      contigua: ${r.contiguaStessaFirma.join(' | ').padEnd(24)} classi di valore: ${r.classiDiValore.join(' | ')}`)
   }
 }
 // ─────────────────────────────────────────────────────────────────────────────
@@ -282,7 +288,31 @@ for (const r of misurabili) {
   // La scatola cambia mentre le proprieta' no, e l'elemento non e' fluido: allora
   // l'asse porta l'unica cosa che quel componente ha da dire, e «di troppo» sarebbe
   // esattamente il verdetto sbagliato.
-  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint`])
+  // ⚠ QUANDO L'UNICA COSA CHE SI MUOVE È LA SCATOLA, IL VERDETTO È INSTABILE.
+  // La fluidità si decide su quattro campioni — «quattro larghezze diverse ⇒
+  // fluido» — ed è un'euristica, non una misura. Su un elemento la cui
+  // dimensione la scrive il JS in percentuale (una barra di avanzamento, un
+  // pallino di carosello a runtime) due bande possono ritrovarsi larghe uguali
+  // PER CASO: allora `fluida` diventa falsa, la scatola entra nella firma, e
+  // l'elemento risulta «cambiare col breakpoint» quando il suo CSS non cambia
+  // affatto. Misurato su `progress-bar/item`: due esecuzioni a poche ore di
+  // distanza hanno dato 20/20,75/27,61/28,33 e poi 20/20/23,08/22,72 — firma CSS
+  // identica alle quattro larghezze in entrambe, e verdetto opposto.
+  //
+  // Non è correggibile dentro una sola esecuzione: serve una seconda misura, e
+  // la regola è che una scatola che cambia FRA DUE ESECUZIONI non è una
+  // proprietà del breakpoint. Finché non c'è, si dichiara il sospetto invece di
+  // emettere un verdetto pulito — il costo di una variante creata per niente è
+  // più alto di quello di una riga di rapporto in più.
+  // «Solo la scatola» vuol dire: né le proprietà CSS né l'impaginazione dei
+  // discendenti discriminano. Se `riflusso` vede una forma diversa fra due
+  // bande, la prova è indipendente dalla scatola e il sospetto non si applica —
+  // marcarlo lo stesso metterebbe in dubbio famiglie come `Tile/Default`, che
+  // rifluisce per davvero (xs | sm | md-lg) e non ha niente di instabile.
+  const rifl = assiRiflusso.get(r.nome)
+  const soloScatola = kitCambia && r.asse.length === 1 && (!rifl || rifl.length <= 1)
+  const sospetto = soloScatola ? '  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura' : ''
+  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint${sospetto}`])
   else if (g.haAsse && !kitCambia && aPartizione(g.gruppi).length > 1) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
   else if (g.haAsse && kitCambia) {
     const figma = aPartizione(g.gruppi)

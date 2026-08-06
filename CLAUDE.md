@@ -551,6 +551,66 @@ rifluisce al settimo livello e ha 169 istanze vive**, ed era in cima ai «di tro
 ⚠ **I dump `scratchpad/gate/*.json` sono vecchi** per le 14 famiglie collassate e per
 l'ancora corretta: rifarli è il primo passo del prossimo giro.
 
+## Il dump che si tronca in silenzio (06/08, atto 100)
+
+Giro di manutenzione: dei tre difetti trovati, due erano negli strumenti e uno aveva già
+prodotto un verdetto sbagliato. **Non si è arrivati alla metà additiva** — la lista MANCA
+va riletta sui dump nuovi.
+
+- **`playwright-core` non era in `package.json`**: in un container fresco tutta la catena
+  di misura del kit muore prima di misurare. Aggiunto. *Uno strumento che non si rialza da
+  un clone pulito non è rieseguibile* — ed è la rieseguibilità l'unica cosa che il cancello
+  vende.
+- **`dump_geometria.js` sfonda i 20 kb su Containment e Section** e i due dump erano
+  rimasti a una sessione prima. Sette famiglie risultavano «non collassate» dall'atto 99:
+  interrogato il **file vivo**, tutte e quattordici avevano il numero atteso. Le sette
+  stanno tutte e sette sulle due page col dump vecchio — la partizione del difetto coincide
+  con quella dei dump riusciti. **Un dump vecchio è JSON valido**: si apre, risponde a
+  tutto, coi numeri di ieri, ed è indistinguibile da quello giusto finché non lo confronti
+  con la sorgente. Rimedio in codice: `PARTE = [quale, quante]` (taglio interlacciato,
+  `parte`/`parti`/`attesi` dentro il risultato) + `tools/gate/unisci_geometria.mjs`, che si
+  **rifiuta** se manca una parte o se il totale non torna. Spezzare la chiamata è
+  legittimo, **ricucire due risposte a mano no**: un taglio dichiarato si ricontrolla, un
+  copia-incolla no.
+- **Un censimento su una cartella che un agente sta scrivendo non è un censimento.** Due
+  letture dello stesso file a minuti di distanza hanno dato due numeri, e ci ho costruito
+  sopra una diagnosi sbagliata prima di quella giusta.
+- **`scatti.mjs` sapeva esprimere solo partizioni contigue**, e la ragione scritta in cima
+  («Bootstrap fa scattare le regole dal minore in su») vale per `bootstrap.css` e **non per
+  `core.css`**, che scrive quasi tutto in **bande chiuse** `(min-width … and max-width …)`.
+  Una banda chiusa non cascata: il puntino hero è `0.5rem` a sm (`core.css:7356`),
+  `0.375rem` a md (`:7394`), `0.5rem` a lg (`:7456`) → partizione **`xs | sm+lg | md`**, non
+  contigua. Ora lo strumento riporta anche le **classi di valore** e la sezione PARTIZIONI
+  NON CONTIGUE. Raggio d'azione onesto: **1 famiglia su 79** — il fenomeno è largo nel CSS,
+  l'effetto sull'elemento ancorato è piccolo, e vanno detti tutti e due.
+- **`.atoms/carousel-b-item`: ancora sbagliata**, `.slick-dots li` prendeva i puntini di
+  *tutti* i caroselli della home (17 a 375) e misurava il `<li>` mentre le regole stanno sul
+  `<button>`. Corretta in `#content-abstract-hero .slick-dots li button`. Aveva superato sia
+  `--proponi` sia `--discrimina`: quest'ultimo aveva annotato «10 resi, 2 firme» leggendolo
+  come *attivo/non-attivo*, ed erano **due caroselli**. *Un discriminatore che conta le
+  firme non distingue due stati di un componente da due componenti che condividono una
+  classe.*
+- **Dipendenza d'ordine da non ri-scoprire**: l'ancora vive nella descrizione Figma, ma
+  `misura_kit.mjs` la legge dai dump. La catena è
+  `descrizione → figma-<page>.json → misura_kit → scatti`, e cambiare la descrizione senza
+  rifare il dump di quella page non muove niente.
+- **La fluidità è un'euristica su quattro campioni.** `progress-bar/item` ha dato due
+  verdetti opposti in un giorno, stesso kit e stessa ancora: firma CSS identica alle
+  quattro larghezze, ma la larghezza la scrive il JS in percentuale e in un'esecuzione xs e
+  sm sono venute uguali **per caso** — la fluidità si spegne, la scatola entra nella firma,
+  e ne esce uno scatto che nel CSS non c'è. *Una scatola che cambia fra due esecuzioni non
+  è una proprietà del breakpoint.* `scatti.mjs` ora dichiara il sospetto (solo dove nemmeno
+  il riflusso discrimina): **2 su 20**.
+
+**Conto del giro**: MANCA 14 → **20**, DI TROPPO 4 → **2**, DIVERSO 14 → **5**. I due cali
+sono l'artefatto dei dump troncati che se ne va; la crescita di MANCA è sana — i dump
+freschi portano il kit da 66 a **83 famiglie misurabili**, perché nel frattempo erano state
+scritte le ancore. Pronte da costruire, due varianti `xs | sm-md-lg` ciascuna:
+`.atom/divider/separator`, `.atom/level-range/value`, e `Table/Default` **dopo** aver
+spiegato il bordo 0 a xs (`.table-bordered` dichiara 1px senza media query: o la sonda
+pesca un'altra tabella, o lo spegne un antenato — `CSS.getMatchedStylesForNode` prima di
+costruire).
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

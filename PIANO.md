@@ -1411,11 +1411,74 @@ crearne quattro dove il kit ne chiede due:
 contigue), `Card/bg/config-01-stretch` — quest'ultima **da rileggere dopo il nuovo dump**,
 perché con l'ancora corretta le sue 4 varianti risultano giuste.
 
-> ⚠ **Primo passo obbligato del prossimo giro: rifare i dump.**
-> `scratchpad/gate/figma-*.json` e `geometria-*.json` riportano i conteggi di varianti
-> **di prima** delle 14 famiglie collassate, e `misure-kit-*.json` è precedente alla
-> correzione dell'ancora di `Card/bg/config-01-stretch`. Senza, `scatti.mjs` riproporrà
-> come «di troppo» varianti che non esistono più.
+> ⚠ **Primo passo obbligato del prossimo giro: rifare i dump.** ✅ **fatto il 06/08**
+> (atto 100) — e rifacendoli sono usciti tre difetti degli strumenti, uno dei quali
+> aveva già prodotto un verdetto sbagliato. La metà additiva **non è stata aperta**:
+> l'elenco qui sopra è ancora quello vecchio e va riletto sui rapporti nuovi.
+
+### Stato dopo l'atto 100 (06/08) — leggere prima di eseguire l'elenco qui sopra
+
+**I dump sono freschi**, con un pezzo di strada in più: `dump_geometria.js` sfondava i
+20 kb su Containment e Section e i due dump erano rimasti indietro di una sessione,
+facendo risultare **sette famiglie come «non collassate» quando in Figma lo erano** (le
+sette stanno tutte e sette su quelle due page). Ora il taglio della chiamata è un
+parametro dichiarato — `PARTE = [quale, quante]` — e `tools/gate/unisci_geometria.mjs`
+fonde le parti **rifiutandosi** se ne manca una o se il totale non torna.
+
+**Due voci dell'elenco sono già cadute, e per ragioni opposte:**
+
+- **`progress-bar/item`: il kit NON scatta, e il verdetto dello strumento è instabile.**
+  La firma CSS — padding `0/10/0/10`, raggio 24, bordo 0, sfondo `#0047BB`, tipografia —
+  è **identica** alle quattro larghezze, e l'impaginazione dei discendenti è ferma. Si
+  muove solo la **larghezza**, che qui la scrive il JS in percentuale. Due esecuzioni a
+  poche ore di distanza hanno dato `20 · 20,75 · 27,61 · 28,33` e poi
+  `20 · 20 · 23,08 · 22,72`: nella prima le quattro larghezze sono distinte e la famiglia
+  risulta **fluida** (scatola esclusa, nessuno scatto, fuori dalla lista); nella seconda
+  xs e sm coincidono **per caso**, la scatola entra nella firma e la famiglia rientra in
+  MANCA con `xs-sm | md | lg`. **Stesso kit, stessa ancora, verdetto opposto.**
+  Non serve nessun asse: quella larghezza non è una proprietà del breakpoint.
+- **`breadcrumbs` resta, e la riga «kit `md | lg`» è giusta ma per un motivo che non è
+  quello scritto.** Fatti misurati, da non ri-derivare: il breadcrumb è dentro
+  `hidden-sm hidden-xs` in **34 usi su 39** — sotto md non rende affatto; le uniche 5
+  pagine che lo rendono a xs/sm sono le myposte, e **una sola** di quelle ha 3+ crumb
+  (`bacheca-messaggio.shtml`), cioè è l'**unico posto del kit** in cui la regola
+  `li + li:not(:last-child)` può accendersi sotto md. Le due rese sono davvero diverse —
+  `trim-a` sostituisce l'etichetta intermedia con `…` (`a:after`), `trim-b` la tronca a
+  `max-width:60px` — ma `trim-b` sta in `@media (min-width:992px) and (max-width:1199px)`,
+  **banda chiusa**, quindi a lg il troncamento sparisce: misurato, lo span intermedio fa
+  60px `inline-block` a 992 e 80,39px `inline` a 1200. Da qui il `md | lg`.
+  ⚠ E un difetto del kit da segnalare: `data-trim="trim"` **non è mai emesso** sulle
+  pagine dove il breadcrumb è visibile sotto md, quindi lì `trim-a` non nasconde niente e
+  il `…` si somma all'etichetta invece di sostituirla.
+
+**`.atoms/carousel-b-item` esce dalla lista «partizione diversa» con una diagnosi nuova**:
+l'ancora era sbagliata (`.slick-dots li` prendeva i puntini di *tutti* i caroselli della
+home e misurava il `<li>` invece del `<button>`). Corretta in
+`#content-abstract-hero .slick-dots li button`. La partizione vera è **`xs | sm+lg | md`**
+— tre varianti, e **non sono bande contigue**: `core.css` dichiara `0.5rem` a sm (`:7356`),
+`0.375rem` a md (`:7394`) e di nuovo `0.5rem` a lg (`:7456`), in tre bande chiuse.
+Questo **riabilita** i nomi di variante di `box-message/head-my-poste` (`md-xs`, `lg-sm`),
+che erano in elenco come sospetti proprio perché non contigui: la forma esiste nel kit.
+
+> **La fluidità si decide su quattro campioni, ed è un'euristica — non una misura.**
+> «Quattro larghezze diverse ⇒ elemento fluido ⇒ la scatola non conta» regge finché la
+> larghezza la decide il CSS. Dove la scrive il **JS in percentuale** — una barra di
+> avanzamento, i puntini di un carosello — due bande possono venire larghe uguali per
+> caso, la fluidità si spegne, la scatola entra nella firma e ne esce uno scatto che nel
+> CSS non c'è. Non è correggibile dentro una sola esecuzione: **una scatola che cambia
+> fra due esecuzioni non è una proprietà del breakpoint**, e per saperlo servono due
+> misure. Nel frattempo `scatti.mjs` marca il caso invece di emettere un verdetto
+> pulito — «solo la SCATOLA cambia, le proprietà CSS no» — ma **solo** quando nemmeno il
+> riflusso discrimina, altrimenti metterebbe in dubbio famiglie come `Tile/Default`, che
+> rifluisce davvero. Sospetti sulla lista attuale: **2 su 20** (`progress-bar/item`,
+> `.building-blocks/tile/content`); gli altri 18 hanno una prova che non è la scatola.
+
+> **Il kit non è mobile-first dove conta.** `bootstrap.css` usa solo `min-width`, ma
+> `core.css` scrive quasi tutte le sue regole responsive in **bande chiuse**
+> `(min-width … and max-width …)`. Una banda chiusa non cascata, quindi una proprietà può
+> tornare al valore base e produrre una partizione **non contigua**. `scatti.mjs` ora
+> riporta le **classi di valore** accanto alla partizione contigua e ha una sezione
+> dedicata. Raggio d'azione misurato, da non gonfiare: **1 famiglia su 79**.
 
 ## Backlog
 

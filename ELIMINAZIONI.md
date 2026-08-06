@@ -6810,3 +6810,192 @@ descriveva più un breakpoint — stessa correzione della barra carrello del 01/
 > è rifiutato invece di cancellare sei varianti sulla mia aritmetica. Una guardia che
 > ricalcola ciò che l'autore ha già contato non è ridondanza: è l'unico punto in cui un
 > errore di conteggio si ferma prima di diventare una cancellazione.
+
+## Centesimo atto (06/08): il dump che si tronca in silenzio, e la banda chiusa
+
+Giro di manutenzione del cancello, aperto per eseguire la **metà additiva** del ciclo
+precedente (le famiglie a cui l'asse `breakpoint` manca). Il primo passo obbligato era
+rifare i dump. Non si è arrivati alla metà additiva: rifacendo i dump sono venuti fuori
+tre difetti degli strumenti, e uno di essi aveva già prodotto un verdetto sbagliato.
+
+### Zero: la catena di misura non si rialzava da un clone pulito
+
+`playwright-core` non stava in `package.json` — nelle sessioni precedenti era stato
+installato a mano. In un container fresco `npm install` non lo porta e i quattro dump del
+kit muoiono con `ERR_MODULE_NOT_FOUND` **prima di misurare qualunque cosa**. Aggiunto a
+`devDependencies`.
+
+> Uno strumento che non si rialza da un clone pulito non è rieseguibile, ed è la
+> rieseguibilità l'unica cosa che questi file vendono. Il cancello esiste per **rigenerare**
+> il verdetto, non per rileggerlo: se la rigenerazione dipende da uno stato che nessuno ha
+> scritto, il verdetto è di nuovo un rapporto.
+
+### Uno: sette famiglie «non collassate» che erano collassate da giorni
+
+Rifatti i dump, `scatti.mjs` riportava `tab/tab` con quattro varianti di breakpoint,
+`Card/bg/stretch` con quattro, `media-wizard` con quattro — cioè **esattamente i conteggi
+di prima del collasso dell'atto 99**. La lettura ovvia era che il collasso non fosse mai
+atterrato. Interrogato **il file vivo** invece dei dump, le quattordici famiglie hanno dato
+tutte il numero atteso dopo il collasso: `tab/tab` 2, `Card/bg/stretch` 2, `media-wizard` 2,
+`pill-showcase` 6, i quattro `hero/scheda-prodotto/*` 3. Il collasso era atterrato.
+
+La causa: `dump_geometria.js` sfonda il tetto di **20 kb per risposta** su due page —
+Containment (27 famiglie ancorate) e Section (23). Ritentate due volte a testa, troncate
+due volte a testa, e i due dump sono rimasti quelli della sessione precedente. Le sette
+famiglie che risultavano non collassate stanno **tutte e sette** su quelle due page; le due
+che risultavano collassate — `tab/tab` su Navigation, `box-message/default/small` su
+Feedback — stanno sulle page il cui dump era fresco. La partizione del difetto coincide al
+100% con la partizione dei dump riusciti.
+
+> **Un dump vecchio è JSON valido.** Si apre, si legge, risponde a tutte le domande — con i
+> numeri di ieri. Non c'è nessuna forma di errore: è la modalità di guasto più silenziosa
+> di tutta la catena, perché l'artefatto rotto è *indistinguibile da quello giusto* finché
+> non lo confronti con la sorgente. La contromisura non è ricordarsi di guardare le date:
+> è che **lo strumento dichiari quanto avrebbe dovuto scrivere**, e che qualcuno lo
+> ricontrolli.
+
+E il corollario di metodo, che mi è costato una diagnosi sbagliata prima di quella giusta:
+avevo eseguito il censimento su una cartella **mentre un agente ci stava scrivendo dentro**,
+e due letture dello stesso file a pochi minuti di distanza hanno dato due numeri diversi.
+Un censimento su uno stato sotto scrittura concorrente non è un censimento. È la stessa
+regola del riparentamento che invalida ogni censimento per page, con l'aggravante che qui
+non c'è nemmeno un'operazione mia a segnare il confine.
+
+**Rimedio, in codice.** Il taglio della chiamata diventa un **parametro dichiarato** invece
+di un gesto: `PARTE = [quale, quante]` in `dump_geometria.js`, taglio interlacciato
+(`i % quante === quale-1`, così le famiglie grosse si distribuiscono invece di accumularsi
+in mezza page), e `parte`/`parti`/`attesi` scritti **dentro** il risultato. Le parti le
+fonde `tools/gate/unisci_geometria.mjs`, che **si rifiuta** se ne manca una, se i
+denominatori non coincidono, se lo schema `campi` differisce, se il totale fuso non fa il
+numero che le parti stesse dichiarano, o se due parti portano la stessa famiglia.
+
+> Ricucire due mezze risposte a mano era la scorciatoia disponibile, ed è precisamente ciò
+> che l'intestazione di `dump_figma.js` vieta da sempre. La differenza fra spezzare e
+> ricucire non è la fatica: è che **un taglio dichiarato si può ricontrollare e un
+> copia-incolla no**. Un fonditore che accetta un insieme incompleto sarebbe peggio di
+> niente — produrrebbe esattamente l'artefatto che ha causato il guasto, un file plausibile
+> con dentro meno di quel che dichiara. Le guardie sono state mutation-testate mentre le
+> scrivevo: parte mancante → errore, totale che non torna → errore, insieme completo →
+> fusione.
+
+### Due: la banda chiusa, e una partizione che non è fatta di bande contigue
+
+`scatti.mjs` costruisce la partizione confrontando ogni banda **con la precedente**, e può
+quindi produrre solo gruppi **contigui**. La ragione stava scritta in cima al file:
+«Bootstrap fa scattare le regole dal breakpoint minore in su, quindi la partizione naturale
+si scrive col trattino». Vale per `bootstrap.css`, che usa solo `min-width`. **Non vale per
+`core.css`**, che le sue regole responsive le scrive quasi tutte in **bande chiuse**:
+`(min-width:768px) and (max-width:991px)`, `(min-width:992px) and (max-width:1199px)`. Una
+banda chiusa non cascata — la proprietà torna al valore base appena la banda finisce.
+
+Il caso misurato è il puntino del carosello hero, e sta scritto nel CSS in tre blocchi
+separati: `core.css:7356` (768-991) `height: 0.5rem`, `:7394` (992-1199) `0.375rem`, `:7456`
+(da 1200) `0.5rem`. **sm e lg dichiarano lo stesso valore e md è l'eccezione in mezzo.** La
+partizione vera è `xs | sm+lg | md` — tre classi di valore, di cui una **non contigua** — e
+un raggruppamento che guarda solo la banda precedente emette quattro gruppi, cioè una
+variante di troppo.
+
+`scatti.mjs` ora riporta entrambe le letture e ha una sezione **PARTIZIONI NON CONTIGUE**.
+La contigua resta quella che il confronto con Figma usa, perché è il modello che una
+famiglia con `breakpoint=` sa esprimere; le classi di valore dicono quante varianti
+servirebbero davvero, e **la differenza fra i due numeri è essa stessa il risultato**.
+
+> L'atto 99 aveva già visto quel 46×6 a md e l'aveva chiamato «non-monotonia … è nel CSS».
+> Vederlo e saperlo scrivere sono due cose diverse: finché lo strumento sa esprimere solo
+> partizioni contigue, il fatto misurato non ha un posto dove atterrare e torna a
+> presentarsi come «i numeri sono sbagliati su entrambe le bande».
+
+Nota di misura, contro-intuitiva: sulle 79 famiglie misurate a tutte e quattro le larghezze
+la non-contiguità ne tocca **una sola**. Il fenomeno strutturale è largo — le bande chiuse
+sono la forma dominante in `core.css` — ma sull'elemento *ancorato* quasi nessuna famiglia
+lo esibisce. Il difetto dello strumento era reale e il suo raggio d'azione è piccolo:
+vanno detti tutti e due, perché dire solo il primo è allarmismo e dire solo il secondo è
+la ragione per cui non l'avrei corretto.
+
+### Tre: l'ancora prendeva cinque puntini su diciassette, e il `li` invece del `button`
+
+`.atoms/carousel-b-item` era ancorata a `sel=".slick-dots li"`. Senza lo scope
+`#content-abstract-hero` quel selettore prende i puntini di **tutti** i caroselli della home
+— 17 esemplari a 375, 13 a 768, 10 a 992 — invece dei 5 dell'hero; e senza `button` misura
+il `<li>` mentre **tutte** le regole che dimensionano il puntino stanno sul `<button>`. Da
+lì numeri che cambiavano fra due esecuzioni e che sembravano il fotogramma di
+un'animazione: erano due caroselli diversi, pescati in ordine diverso.
+
+Ancora corretta in `#content-abstract-hero .slick-dots li button`: 5 esemplari a tutte e
+quattro le larghezze, stabili su tre esecuzioni. Misura registrata nella descrizione —
+xs 16×13,19 (28 se `.slick-active`), sm 46×8, md 46×6, lg 46×8; padding 1/6, raggio 13,2,
+bordo 1 `#0047bb` identici alle quattro larghezze.
+
+> L'ancora aveva superato **entrambi** i cancelli dell'atto 82: `--proponi` (rende in
+> produzione) e `--discrimina` (prende una cosa sola). `--discrimina` aveva perfino
+> annotato «10 resi, 2 firme» e l'aveva letto come *attivo e non-attivo*: erano **due
+> caroselli**. Un discriminatore che conta le firme non sa distinguere «due stati dello
+> stesso componente» da «due componenti diversi che condividono una classe», e il numero
+> che produce è plausibile in entrambi i casi.
+
+E la dipendenza d'ordine che ne discende, che non era scritta da nessuna parte: l'ancora
+vive nella **descrizione Figma**, ma `misura_kit.mjs` la legge dai dump `figma-*.json`.
+Cambiare una descrizione e rimisurare **non fa niente** finché non si rifà il dump di
+quella page. Corretta l'ancora, rimisurato il kit, ottenuti gli stessi numeri di prima — e
+per un momento è sembrato che la correzione non fosse atterrata. La catena è
+`descrizione → figma-<page>.json → misura_kit → scatti`, e va percorsa tutta.
+
+### Quattro: la fluidità è un'euristica su quattro campioni
+
+Rifatti i dump e riletta la lista, `progress-bar/item` ha dato **due verdetti opposti in
+un giorno**, con lo stesso kit e la stessa ancora. La firma CSS è identica alle quattro
+larghezze — padding `0/10/0/10`, raggio 24, bordo 0, sfondo `#0047BB`, tipografia — e
+l'impaginazione dei discendenti è ferma. Si muove **solo la larghezza**, che su una barra
+di avanzamento la scrive il JS in percentuale:
+
+    esecuzione 1:  20 · 20,75 · 27,61 · 28,33   → quattro distinte → «fluida» → nessuno scatto
+    esecuzione 2:  20 · 20    · 23,08 · 22,72   → xs e sm uguali PER CASO → scatola nella
+                                                  firma → «il kit cambia (xs-sm | md | lg)»
+
+Il test di fluidità — *quattro larghezze diverse ⇒ elemento fluido ⇒ la scatola non entra
+nella firma* — è una regola su **quattro campioni**, e due campioni possono coincidere per
+ragioni che non hanno niente a che vedere col breakpoint.
+
+> **Un'euristica su quattro punti non è una misura, ed è instabile esattamente dove il
+> valore non lo decide il CSS.** L'atto 99 aveva scelto questa regola sapendola
+> approssimativa e argomentando che sbaglia «dal lato recuperabile» — tenendo una variante
+> invece di cancellarla. È vero, e non basta: qui il lato recuperabile produce comunque una
+> voce di backlog che chiede di **costruire** quattro varianti dove il CSS non ne chiede
+> nessuna, e costruire è più caro che non cancellare.
+
+Non si corregge dentro una sola esecuzione: **una scatola che cambia fra due esecuzioni non
+è una proprietà del breakpoint**, e per saperlo servono due misure. Finché il protocollo a
+due misure non c'è, `scatti.mjs` **dichiara il sospetto** invece di emettere un verdetto
+pulito — e lo dichiara solo quando *né* le proprietà CSS *né* il riflusso discriminano,
+perché marcare anche i casi con prova indipendente metterebbe in dubbio famiglie come
+`Tile/Default`, che rifluisce per davvero. Sulla lista attuale: **2 sospetti su 20**.
+
+### Il conto finale del giro
+
+Rapporti rigenerati su dump completamente freschi (`scratchpad/gate/{scatti,riflusso}.txt`):
+
+| | prima (dump vecchi) | dopo |
+|---|---|---|
+| MANCA | 14 | **20** |
+| DI TROPPO | 4 | **2** |
+| DIVERSO | 14 | **5** |
+
+**DI TROPPO e DIVERSO crollano perché erano in gran parte l'artefatto dei due dump
+troncati**: sparite `tab/tab` e `list/file/item` dai «di troppo», sparite le sette famiglie
+di Containment e Section dai «diversi». **MANCA cresce** per la ragione opposta e sana: i
+dump freschi portano 17 famiglie in più misurabili (66 → 83 nel dump del kit), perché nel
+frattempo erano state scritte le ancore.
+
+La metà additiva resta **aperta e ora leggibile**: 20 famiglie, di cui 18 con una prova che
+non è la scatola e 2 da confermare. Tre già istruite e pronte da costruire, tutte a due sole
+varianti `xs | sm-md-lg`: `Table/Default` (bordo 0 a xs, 1px `#C6C6C9` da sm),
+`.atom/divider/separator` (a xs padding `0/12/8/12`, raggio 8, bordo solo sotto 8px; da sm
+padding 0 e bordo 1 su quattro lati), `.atom/level-range/value` (padding `0/3` → `0/8`).
+
+> ⚠ `Table/Default` ha una verifica ancora da fare prima di costruirla: `.table-bordered`
+> dichiara `border: 1px solid #c6c6c9` **senza media query**, quindi il bordo 0 misurato a
+> xs non ha ancora una regola che lo spieghi. Le due ipotesi sono che a 375 la sonda peschi
+> una tabella diversa (è la stessa classe e lo stesso tag, ma `misura_kit` prende la
+> **prima resa**, ed è esattamente così che è nato il difetto di `.atoms/carousel-b-item`)
+> oppure che il bordo lo spenga una regola su un antenato. Va risolta con
+> `CSS.getMatchedStylesForNode` prima di trasformare la misura in una variante.

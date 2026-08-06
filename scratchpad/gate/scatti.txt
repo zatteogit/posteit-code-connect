@@ -1,17 +1,22 @@
 
-DOVE IL KIT CAMBIA — 64 famiglie misurate alle quattro larghezze
+DOVE IL KIT CAMBIA — 84 famiglie misurate alle quattro larghezze
 
   L'asse e' la partizione delle bande in cui le proprieta' del kit restano identiche.
   `xs | sm-md-lg` vuol dire: due varianti bastano, e la seconda copre tre bande.
 
-  xs-sm-md-lg                   36 famiglie
-  xs | sm-md-lg                 10 famiglie
+  xs-sm-md-lg                   49 famiglie
+  xs | sm-md-lg                 15 famiglie
+      Card/bg/default
+      .pattern/card/picture/mosaic
       .pattern/card/picture/mosaic-stretch
       Card/bg/stretch
       Card/comparison/default
+      Card/simple/default
+      Card/bg/config-01
       box-message/head-my-poste
-      Card/detailed/bg-stretch
+      Card/picture/default
       .atom/level-range/value
+      Card/detailed/bg-stretch
       box-message/rack/custom
       .atom/divider/separator
       Table/Default
@@ -25,14 +30,16 @@ DOVE IL KIT CAMBIA — 64 famiglie misurate alle quattro larghezze
       hero/scheda-prodotto/boxed
       hero/scheda-prodotto/tabella
   sm-md-lg                       3 famiglie
+      Card/simple/icon
       list/content
-      Card/bg/config-01-stretch
       pagination
-  xs | sm | md | lg              2 famiglie
+  xs | sm | md | lg              3 famiglie
       abstract/logo-Postepay+text
       abstract/my-poste
-  xs | sm-md | lg                2 famiglie
+      Embed/Video
+  xs | sm-md | lg                3 famiglie
       pill-showcase
+      Card/detailed/bg
       Card/call/default
   xs-sm | md-lg                  1 famiglie
       button-group/default
@@ -43,62 +50,67 @@ DOVE IL KIT CAMBIA — 64 famiglie misurate alle quattro larghezze
   xs-sm | md | lg                1 famiglie
       hero-homepage
 
-ASSE BREAKPOINT: FIGMA ⇄ KIT — 33 famiglie disallineate
+PARTIZIONI NON CONTIGUE — 1
 
-  MANCA  (14)
+  Il kit torna a un valore già visto dopo esserne uscito: le bande che
+  condividono un valore non si toccano. Succede dove core.css scrive la
+  regola in una BANDA CHIUSA (min-width … and max-width …) invece che
+  mobile-first, e allora la lettura contigua conta una variante di piu'.
+
+  .atoms/carousel-b-item
+      contigua: xs | sm | md | lg        classi di valore: xs | sm+lg | md
+
+ASSE BREAKPOINT: FIGMA ⇄ KIT — 27 famiglie disallineate
+
+  MANCA  (20)
+      Card/simple/icon                               il kit cambia (sm | md-lg) e la famiglia non ha un asse breakpoint
       .pattern/card/news                             il kit cambia (xs | sm | md | lg) e la famiglia non ha un asse breakpoint
       button-group/default                           il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
       Card/comparison/default                        il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
       button-group/chip                              il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      progress-bar/item                              il kit cambia (xs-sm-md | lg) e la famiglia non ha un asse breakpoint
+      progress-bar/item                              il kit cambia (xs-sm | md | lg) e la famiglia non ha un asse breakpoint  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
+      Card/simple/default                            il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      Card/picture/default                           il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
       .building-blocks/level-range                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
       .atom/level-range/value                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
       Tile/Default                                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      .building-blocks/tile/content                  il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+      .building-blocks/tile/content                  il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
       .atom/divider/separator                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      Embed/Video                                    il kit cambia (xs | sm | md | lg) e la famiglia non ha un asse breakpoint
+      .atoms/carousel-arrows                         il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+      slider                                         il kit cambia (xs-sm | md-lg) e la famiglia non ha un asse breakpoint
+      text-field/OTP                                 il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
       Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
       breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha un asse breakpoint
       .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      .atoms/carousel-arrows                         il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-  DI TROPPO  (4)
+  DI TROPPO  (2)
       list/content                                   1 varianti di breakpoint (lg-md-sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
-      list/file/item                                 2 varianti di breakpoint (xs, sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
-      tab/tab                                        4 varianti di breakpoint (xs, sm, md, lg) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
-      box-message/default/small                      4 varianti di breakpoint (xs, sm, md, lg) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
-  DIVERSO  (15)
-      .pattern/card/picture/mosaic-stretch           Figma xs, sm, lg → xs | sm-md | lg  ·  kit xs | sm | md-lg
+      box-message/default/large                      1 varianti di breakpoint (sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
+  DIVERSO  (5)
+      .pattern/card/picture/mosaic                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      .pattern/card/picture/mosaic-stretch           Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      carousel-servizi                               Figma xs, sm, md-lg → xs | sm | md-lg  ·  kit xs | sm | md | lg
       .atoms/carousel-b-item                         Figma xs, sm → xs | sm-md-lg  ·  kit xs | sm | md | lg
-      pill-showcase                                  Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md | lg   (1 in piu' per riga)
-      Card/bg/stretch                                Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
-      banner-campagna                                Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md | lg   (1 in piu' per riga)
-      Card/bg/config-01-stretch                      Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit sm | md | lg   (1 in piu' per riga)
       box-message/head-my-poste                      Figma md-xs, lg-sm → xs | sm-md-lg  ·  kit xs | sm | md | lg
-      Card/detailed/bg-stretch                       Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
-      abstract/myposte-conti                         Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      abstract/vol                                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      hero/scheda-prodotto/base                      Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      hero/scheda-prodotto/elenco                    Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      hero/scheda-prodotto/boxed                     Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      hero/scheda-prodotto/tabella                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
-      media-wizard                                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
 
   ⚠ «Il kit non cambia» vale sulle PROPRIETA' MISURATE dell'elemento ancorato:
     padding, raggio, bordo, colori, tipografia. Una famiglia puo' cambiare dentro
     — riflusso, posizione dell'immagine, colonne — senza che nessuna di queste si
     muova. "Di troppo" e' quindi una DOMANDA, non un verdetto.
 
-NON MISURABILI — 2
+NON MISURABILI — 3
 
   button/default/on-light                        elemento diverso fra le larghezze: lo scatto non e' misurabile
+  Card/bg/config-01-stretch                      elemento diverso fra le larghezze: lo scatto non e' misurabile
   .building-blocks/table/responsive-viewport     elemento diverso fra le larghezze: lo scatto non e' misurabile
 
   L'altezza e' tenuta FUORI dalla firma: su un contenitore segue il contenuto,
   e includerla farebbe risultare "cambiato" ogni riflusso di testo. Con l'altezza
   dentro, le partizioni sarebbero:
-      xs-sm-md-lg                  24
-      xs | sm | md | lg            14
-      xs | sm-md-lg                10
-      xs | sm | md-lg              8
+      xs-sm-md-lg                  34
+      xs | sm | md | lg            20
+      xs | sm | md-lg              11
+      xs | sm-md-lg                11
       sm-md-lg                     2
       xs | sm-md | lg              2
 

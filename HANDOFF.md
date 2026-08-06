@@ -3,7 +3,68 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 06/08, **fine giornata** (atto 99) — leggi questo per primo
+> ## ⚠ Stato al 06/08, **dopo l'atto 100** — leggi questo per primo
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`.
+>
+> ### I dump sono freschi, e rifarli ha trovato tre difetti degli strumenti
+>
+> Il giro doveva aprire la **metà additiva** (le famiglie a cui l'asse `breakpoint`
+> manca). Non ci è arrivato: il primo passo obbligato — rifare i dump — ne ha fatti
+> uscire tre, e uno aveva già prodotto un verdetto sbagliato. Dettaglio e prove
+> nell'**atto 100** di `ELIMINAZIONI.md`.
+>
+> 1. **`playwright-core` non era in `package.json`.** In un container fresco tutta la
+>    catena di misura del kit muore prima di misurare. Aggiunto a `devDependencies`.
+> 2. **`dump_geometria.js` sfondava i 20 kb su Containment e Section**, i due dump erano
+>    rimasti indietro di una sessione, e **sette famiglie risultavano «non collassate»
+>    quando in Figma erano collassate da giorni** — tutte e sette su quelle due page.
+>    Ora il taglio è un parametro dichiarato (`PARTE = [quale, quante]`, interlacciato) e
+>    `tools/gate/unisci_geometria.mjs` fonde le parti **rifiutandosi** se ne manca una o
+>    se il totale non torna. Con 3 parti a page nessun troncamento.
+> 3. **`scatti.mjs` sapeva esprimere solo partizioni contigue**, e `core.css` scrive quasi
+>    tutte le regole responsive in **bande chiuse** `(min-width … and max-width …)`, che
+>    non cascatano. Ora riporta anche le **classi di valore** e ha una sezione dedicata.
+>
+> ### Il conto, su rapporti rigenerati da capo
+>
+> | | prima | dopo |
+> |---|---|---|
+> | MANCA | 14 | **20** |
+> | DI TROPPO | 4 | **2** |
+> | DIVERSO | 14 | **5** |
+>
+> I due cali sono l'artefatto dei dump troncati che se ne va. La crescita di MANCA è
+> sana: il dump del kit passa da **66 a 83 famiglie misurabili** perché nel frattempo
+> erano state scritte le ancore.
+>
+> ### Da dove ripartire, in ordine
+>
+> 1. **Costruire i due assi già istruiti**, due varianti `xs | sm-md-lg` ciascuno:
+>    `.atom/divider/separator` (a xs padding `0/12/8/12`, raggio 8, bordo solo sotto 8px;
+>    da sm padding 0 e bordo 1 su quattro lati) e `.atom/level-range/value` (padding
+>    `0/3` → `0/8`, larghezza 13,44 → 23,44).
+> 2. **`Table/Default` solo dopo** aver spiegato il bordo 0 a xs: `.table-bordered`
+>    dichiara `border: 1px solid #c6c6c9` **senza media query**, quindi o la sonda pesca
+>    una tabella diversa a 375 (`misura_kit` prende la **prima resa** — è così che è nato
+>    il difetto di `.atoms/carousel-b-item`) o lo spegne un antenato. Si risolve con
+>    `CSS.getMatchedStylesForNode`, non a occhio.
+> 3. **I 2 sospetti** che `scatti.mjs` marca da sé (`progress-bar/item`,
+>    `.building-blocks/tile/content`): «solo la SCATOLA cambia, le proprietà CSS no».
+>    `progress-bar/item` è già smentito — non serve nessun asse.
+> 4. Le altre 15 di MANCA, e le 5 DIVERSO.
+>
+> ### Due cose da non ri-scoprire
+>
+> - **L'ancora vive nella descrizione Figma, ma `misura_kit.mjs` la legge dai dump.** La
+>   catena è `descrizione → figma-<page>.json → misura_kit → scatti`: cambiare la
+>   descrizione e rimisurare **non fa niente** finché non si rifà il dump di quella page.
+> - **Un censimento su una cartella che un agente sta scrivendo non è un censimento.** Due
+>   letture dello stesso file a minuti di distanza mi hanno dato due numeri, e ci ho
+>   costruito sopra una diagnosi sbagliata prima di quella giusta.
+>
+> ## Stato al 06/08, **fine giornata** (atto 99)
 >
 > **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`.
