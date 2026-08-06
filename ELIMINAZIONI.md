@@ -8399,3 +8399,35 @@ come uno stile del *contenuto*, perché il *contenitore* non c'era.
 > distinzione A/B) e costruire il Concept B senza accorgersi che la sua firma sul contenuto era
 > già lì, modellata male. La prova che sono la stessa cosa non è un ragionamento: è che il
 > **valore nero** compare in tutte e tre le fonti — b-boxed, carousel, e le varianti `fill`.
+
+---
+
+## Centoventiseiesimo (06/08): il boxed rifatto sull'asse giusto, e il censimento che lo autorizza
+
+Decisione dell'utente: **booleano sul valore**. Prima di scriverlo, il censimento di **tutte** le
+forme interne della pillola nel markup del kit — e ne sono uscite **due**, che differiscono per
+**una classe sola**:
+
+| forma | esemplari | dove |
+|---|---|---|
+| `fs-small fw-regular` + `fs-medium fw-bold` **`text-emphasis`** | **3** | `scheda-concept-a05-boxed` (Concept A) → valore **blu** |
+| le stesse due classi **senza** `text-emphasis` | **15** | `cards-detailed-bg-03`, `content-hero-00` (le 5 slide del carousel), `scheda-concept-b04-boxed` (Concept B) → valore **nero** |
+
+Diciotto esemplari, due forme, zero eccezioni. `valore-in-evidenza` è quindi **la firma del
+concept dell'intro che contiene la pillola**.
+
+Fatto: asse `valore-in-evidenza = True | False` sul set, clone di `stroke` col prezzo legato a
+`text`, **45 istanze ripuntate** con `swapComponent` (0 errori), `fill 1` e `fill 2` rimosse a
+zero istanze, e con loro la property rimasta orfana `has-small-text`. Il set passa da 5 varianti
+disomogenee a **4**, di cui due sono la stessa pillola nei due concept.
+
+> **Il censimento non serviva a decidere: serviva a sapere quanto della variante buttare.**
+> `fill 1` portava una cosa vera (il valore nero) e due inventate (fondo `#F2F8FF` con raggio 16,
+> `Call Icon`). `fill 2` portava anche i **pesi scambiati** — etichetta `16/24 Bold`, valore
+> `14/20 Regular` — e quella forma **non compare in nessuno dei 18 esemplari**. Senza contarli
+> avrei tenuto lo scambio «per prudenza», che è il modo in cui una libreria accumula varianti
+> che nessuno sa più giustificare.
+
+Resta aperto e dichiarato: `myposte-bacheca-lg` e `-sm` non appartengono a questa famiglia — nel
+kit sono `box-rack bg-cyan` con dentro `ul.list-file > li.list-file-excel`, cioè **Box-Rack +
+list/file/item**, entrambe già costruite. Da migrare con `swapComponent`, 7 istanze.
