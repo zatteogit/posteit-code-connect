@@ -12,7 +12,7 @@
    {
     "firma": "button.navbar-object.navbar-object-mainmenu.offcanvas-toggle",
     "n": 1,
-    "box": "95×44"
+    "box": "94×44"
    },
    {
     "firma": "a.navbar-object",
@@ -23,27 +23,140 @@
  },
  {
   "famiglia": ".atom/top-menu-item",
-  "sel": ".offcanvas-toggle",
+  "sel": ".pi-targetarea",
   "pagina": "/pages/posteit/approfondimento.shtml",
-  "resi": 3,
+  "resi": 5,
   "tag": [
+   "a",
    "button"
   ],
   "firme": [
    {
+    "firma": "a.pi-targetarea",
+    "n": 3,
+    "box": "92×38"
+   },
+   {
+    "firma": "a.active.pi-targetarea",
+    "n": 1,
+    "box": "73×38"
+   },
+   {
     "firma": "button.offcanvas-toggle.pi-targetarea",
     "n": 1,
-    "box": "118×38"
-   },
+    "box": "119×38"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/bg/config-01",
+  "sel": ".panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01:not(.mode-stretch)",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
    {
-    "firma": "button.fedbar-object.offcanvas-toggle",
+    "firma": "div.bg-config-01.cards-pattern.cards-pattern-01.mode-ctaset.panel.panel-cards.panel-cards-bg",
     "n": 1,
-    "box": "137×38"
-   },
+    "box": "1140×184"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/bg/default",
+  "sel": ".panel.panel-cards.panel-cards-bg.bg-config-default:not(.mode-stretch)",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
    {
-    "firma": "button.navbar-object.navbar-object-mainmenu.offcanvas-toggle",
+    "firma": "div.bg-config-default.mode-flush.panel.panel-cards.panel-cards-bg",
     "n": 1,
-    "box": "95×44"
+    "box": "655×168"
+   }
+  ]
+ },
+ {
+  "famiglia": ".pattern/card/picture/mosaic",
+  "sel": ".panel.panel-cards.panel-cards-picture:not(.mode-lg-stretch):not(.mode-md-stretch)",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.panel.panel-cards.panel-cards-picture",
+    "n": 1,
+    "box": "558×387"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/detailed/bg",
+  "sel": ".panel.panel-cards.panel-cards-detailed-bg.mode-img-top",
+  "pagina": "/pages/posteit/gamma.shtml",
+  "resi": 2,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.mode-img-top.panel.panel-cards.panel-cards-detailed-bg",
+    "n": 2,
+    "box": "1140×312"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/picture/default",
+  "sel": ".panel.panel-cards.panel-cards-picture:not(.panel-cards-comparison):not(.mode-center)",
+  "pagina": "/pages/posteit-area/iniziative/premium/premium.shtml",
+  "resi": 9,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.panel.panel-cards.panel-cards-picture",
+    "n": 9,
+    "box": "267×415"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/simple/default",
+  "sel": ".panel.panel-cards.panel-cards-default:not(.panel-cards-default-call):not(.panel-cards-default-icon):not(.panel-cards-default-up):not(.panel-cards-basic):not(.panel-cards-default-news)",
+  "pagina": "/pages/posteit-area/assistenza/assistenza-home.shtml",
+  "resi": 5,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.panel.panel-cards.panel-cards-default",
+    "n": 5,
+    "box": "364×510"
+   }
+  ]
+ },
+ {
+  "famiglia": "Card/simple/icon",
+  "sel": ".panel.panel-cards.panel-cards-default.panel-cards-default-icon",
+  "pagina": "/pages/posteit/brand.shtml",
+  "resi": 3,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.mode-sm-center.mode-xs-center.panel.panel-cards.panel-cards-default.panel-cards-default-icon",
+    "n": 3,
+    "box": "364×145"
    }
   ]
  },
@@ -280,6 +393,32 @@
     "firma": "div.input-group-addon",
     "n": 1,
     "box": "47×40"
+   }
+  ]
+ },
+ {
+  "famiglia": "toggle/group",
+  "sel": ".form-group:not(.form-group-abs):not(.form-searchbar)",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/conti.shtml",
+  "resi": 35,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.form-group",
+    "n": 29,
+    "box": "338×76"
+   },
+   {
+    "firma": "div.form-group.m-0.p-0",
+    "n": 3,
+    "box": "345×52"
+   },
+   {
+    "firma": "div.form-group.pb-0",
+    "n": 3,
+    "box": "91×34"
    }
   ]
  },

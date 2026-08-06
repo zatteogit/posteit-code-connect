@@ -320,7 +320,18 @@ if (process.argv.includes('--dai-template')) {
     // un selettore ed è comunque una classe per-variante, non della famiglia.
     const nomeClasse = c => /^[a-z][a-z0-9-]*$/.test(c)
     let classi = []
-    const arr = /const classes\s*=\s*\[([^\]]*)\]/.exec(t)
+    // ⚠ LA VARIABILE NON SI CHIAMA SEMPRE `classes`. `Card/simple/default` ha per
+    // radice `<div class="${panelClasses}">` e definisce
+    // `const panelClasses = ['panel', 'panel-cards', 'panel-cards-default', modeClass]`.
+    // Cercando il nome letterale `classes` l'estrattore non la vedeva, e la
+    // famiglia finiva fra i 26 "template muti" — che muti non erano: erano
+    // interrogati con la chiave sbagliata.
+    // Si legge quindi il nome DALLA RADICE e lo si risolve, invece di indovinarlo.
+    const es0 = t.search(/^\s*(?:let |const )?example\s*[:=]/m)
+    const clRadice = /class="([^"]*)"/.exec(es0 >= 0 ? t.slice(es0) : t)
+    const nomiVar = clRadice ? [...clRadice[1].matchAll(/\$\{([A-Za-z_$][\w$]*)\}/g)].map(m => m[1]) : []
+    const arr = nomiVar.map(n => new RegExp('const ' + n + '\\s*=\\s*\\[([^\\]]*)\\]').exec(t)).find(Boolean)
+      || /const classes\s*=\s*\[([^\]]*)\]/.exec(t)
     if (arr) {
       // I ternari sono modificatori OPZIONALI (`fullWidthAtXs ? 'btn-xs-expand' : ''`):
       // stanno nel template perché una property può accenderli, non perché la

@@ -132,7 +132,26 @@ for (const c of cand) {
   else if (cl.every(x => utility(x) || STATO.has(x))) motivo = `solo stati o utilita (${cl.join(', ')}): identifica una condizione, non un componente`
   else if (quante.get(c.sel) > 1 && !c.pagine) motivo = `stesso selettore di altre ${quante.get(c.sel) - 1} famiglie, e senza source non si sa dove vive`
   else if (collisioni.get(impronta(c)) > 1) motivo = `stesso selettore E stesse pagine di altre ${collisioni.get(impronta(c)) - 1} famiglie`
-  else if (sottoinsieme.has(c.famiglia)) motivo = `sottoinsieme di ${sottoinsieme.get(c.famiglia)}`
+  // ⚠ UN SOTTOINSIEME NON E' UNO SCARTO: E' LA VARIANTE BASE, E SI SCRIVE COL `:not()`.
+  // `Card/simple/default` emette `.panel.panel-cards.panel-cards-default`, che
+  // prende anche le card `-news`, `-call`, `-icon`. Non e' ambiguo il componente:
+  // e' incompleto il selettore. La forma giusta e' «la classe base senza i
+  // modificatori dei fratelli», ed e' la stessa gia' scritta a mano per
+  // `button/text/on-white` (`.btn.btn-default:not(.btn-cta):not(.btn-link)`).
+  // Si costruisce: per ogni sopra-insieme, si escludono le classi che aggiunge.
+  // Il risultato passa comunque da `--proponi` e `--discrimina`, che sono i
+  // giudici — qui si propone soltanto.
+  else if (sottoinsieme.has(c.famiglia)) {
+    const mie = new Set(cl)
+    const escludi = new Set()
+    for (const b of insiemi) {
+      if (b.c.famiglia === c.famiglia || !siIncontrano(c, b.c)) continue
+      if (![...mie].every(x => b.set.has(x))) continue
+      for (const x of b.set) if (!mie.has(x)) escludi.add(x)
+    }
+    if (escludi.size && escludi.size <= 6) c.sel = c.sel + [...escludi].map(x => `:not(.${x})`).join('')
+    else motivo = `sottoinsieme di ${sottoinsieme.get(c.famiglia)}` + (escludi.size ? ` e di altri: ${escludi.size} classi da escludere, troppe per un :not()` : '')
+  }
   if (motivo) scarti.push([c.famiglia, c.sel, motivo])
   else tenuti.push(c)
 }
@@ -141,6 +160,36 @@ for (const c of cand) {
 // restringere la ricerca invece di scegliere «quella che ne rende di più», che
 // su un selettore condiviso è il modo più veloce di dare a due famiglie la stessa
 // pagina. Vuota = nessun vincolo.
+// ⚠ IL `:not()` PUO' PRODURRE SELETTORI DIVERSI MA NON DISGIUNTI. Due fratelli
+// con la STESSA base — `Card/picture/default` e `.pattern/card/picture/mosaic`,
+// entrambi `.panel.panel-cards.panel-cards-picture` — ricevono le esclusioni di
+// sopra-insiemi diversi, e i due selettori che ne escono possono ancora prendere
+// lo stesso elemento. Li' a discriminare resta solo la PAGINA, e va detto: se
+// anche le pagine coincidono, non e' un'ancora, e' un doppione.
+const perBase = new Map()
+for (const c of tenuti) {
+  const base = classi(c.sel.replace(/:not\([^)]*\)/g, '')).sort().join('.')
+  if (!perBase.has(base)) perBase.set(base, [])
+  perBase.get(base).push(c)
+}
+const nonDisgiunti = []
+for (const [base, gruppo] of perBase) {
+  if (gruppo.length < 2) continue
+  for (let i = 0; i < gruppo.length; i++) for (let j = i + 1; j < gruppo.length; j++) {
+    const a = gruppo[i], b = gruppo[j]
+    const stessePagine = a.pagine && b.pagine && a.pagine.join(',') === b.pagine.join(',')
+    nonDisgiunti.push([a.famiglia, b.famiglia, base, stessePagine])
+  }
+}
+if (nonDisgiunti.length) {
+  console.log(`\n⚠ SELETTORI NON DISGIUNTI — ${nonDisgiunti.length} coppie con la stessa base\n`)
+  console.log(`  Il :not() li rende diversi ma non necessariamente disgiunti: a discriminare`)
+  console.log(`  resta la pagina. Dove anche quella coincide, non sono due ancore.\n`)
+  for (const [a, b, base, stesse] of nonDisgiunti) {
+    console.log(`  ${stesse ? '✗' : '·'} ${a}  ⇄  ${b}   base .${base}${stesse ? '   E LE STESSE PAGINE' : '   (pagine diverse: ok)'}`)
+  }
+}
+
 writeFileSync(join(DUMPS, 'vagliati.tsv'),
   tenuti.map(c => [c.famiglia, c.sel, c.pagine ? c.pagine.join(',') : ''].join('\t')).join('\n') + '\n')
 const perMotivo = new Map()

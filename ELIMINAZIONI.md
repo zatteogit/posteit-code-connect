@@ -6535,3 +6535,43 @@ Ne esce una conseguenza sull'ordine dei lavori che cambia una priorità: le **10
 senza ancora** non erano igiene del cancello — sono il **prerequisito** della decisione
 sull'API pubblica. Finché l'annidamento vede un terzo della libreria, la mappa
 pubblico/interno resta un'ipotesi con cinque esempi.
+
+## Novantacinquesimo atto (06/08): i template muti non erano muti
+
+Passo 2 del piano: le **26 famiglie il cui template non produce nessun selettore**. Due
+difetti dell'estrattore, e nessuno dei due era nei template.
+
+**Primo: la variabile non si chiama sempre `classes`.** `Card/simple/default` ha per
+radice `<div class="${panelClasses}">` e definisce
+`const panelClasses = ['panel', 'panel-cards', 'panel-cards-default', modeClass]`.
+L'estrattore cercava il nome **letterale** `classes`, quindi non la trovava. Ora legge il
+nome **dalla radice** e lo risolve — indovinare il nome di una variabile è la quarta forma
+dello stesso errore, dopo `indexOf('example')`, la `class=` interpolata e la proprietà
+abbreviata.
+
+**Secondo, ed è più interessante: un sottoinsieme non è uno scarto, è la variante base.**
+`Card/simple/default` emette `.panel.panel-cards.panel-cards-default`, che prende anche le
+card `-news`, `-call`, `-icon`, `-up`, `-basic`. Il vaglio lo scartava come «sottoinsieme
+di `.pattern/card/news`». Ma il componente non è ambiguo: è **incompleto il selettore**, e
+la forma giusta — già scritta a mano il 05/08 per `button/text/on-white`
+(`.btn.btn-default:not(.btn-cta):not(.btn-link)`) — è «la classe base senza i modificatori
+dei fratelli». Ora si costruisce da sé: per ogni sopra-insieme si escludono le classi che
+aggiunge.
+
+> **Una regola scritta a mano una volta è un caso; scritta due volte è un algoritmo che
+> non hai ancora scritto.** Il `:not()` di `button/text/on-white` stava lì dal 05/08 come
+> soluzione particolare. Riconoscerlo come *la* forma della variante base ha recuperato
+> sei famiglie in un colpo.
+
+**E il rischio dell'automatismo, trovato prima di scriverlo.** Il `:not()` può produrre
+selettori **diversi ma non disgiunti**: `Card/picture/default` e
+`.pattern/card/picture/mosaic` hanno la stessa base `.panel.panel-cards.panel-cards-picture`
+e ricevono le esclusioni di sopra-insiemi diversi, quindi possono ancora prendere lo
+stesso elemento. Il vaglio ora lo dice: quattro coppie con la stessa base, tutte e quattro
+su **pagine diverse** — lì a discriminare resta la pagina, e dove anche quella coincidesse
+non sarebbero due ancore ma un doppione.
+
+**Risultato del passo 2: 8 ancore nuove**, tutte di produzione — `Card/bg/config-01`,
+`Card/bg/default`, `Card/detailed/bg`, `Card/picture/default`, `Card/simple/default`,
+`Card/simple/icon`, `.pattern/card/picture/mosaic`, `toggle/group`. Quasi tutta la famiglia
+card, che era il buco più grosso del censimento.

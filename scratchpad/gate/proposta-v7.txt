@@ -1,0 +1,90 @@
+
+PROPOSTA DI ANCORE — 30 candidati, 54 pagine di produzione, larghezza 1200
+
+  ✓ button/text/on-brand
+      @ancora sel=".navbar-object" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 35 pagine lo rendono
+  ✗ .building-blocks/accordion/item
+      `.panel.pills.panel-pills` non RENDE su nessuna pagina di produzione
+  ✗ .building-blocks/media/trendy/background
+      `.panel-cards-trendy:not(.panel):not(.panel-cards):not(.panel-cards-clear):not(.mode-stretch)` non RENDE su nessuna pagina di produzione
+  ✓ Card/bg/config-01
+      @ancora sel=".panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01:not(.mode-stretch)" pagina="/pages/posteit-area/private/myposte/index.shtml"
+      1 resi su quella pagina; 1 pagine lo rendono
+  ✓ Card/bg/default
+      @ancora sel=".panel.panel-cards.panel-cards-bg.bg-config-default:not(.mode-stretch)" pagina="/pages/posteit/home.shtml"
+      1 resi su quella pagina; 2 pagine lo rendono
+  ✓ Card/detailed/bg
+      @ancora sel=".panel.panel-cards.panel-cards-detailed-bg.mode-img-top" pagina="/pages/posteit/gamma.shtml"
+      2 resi su quella pagina; 1 pagine lo rendono
+  ✓ Card/picture/default
+      @ancora sel=".panel.panel-cards.panel-cards-picture:not(.panel-cards-comparison):not(.mode-center)" pagina="/pages/posteit-area/iniziative/premium/premium.shtml"
+      9 resi su quella pagina; 4 pagine lo rendono
+  ✓ Card/simple/default
+      @ancora sel=".panel.panel-cards.panel-cards-default:not(.panel-cards-default-call):not(.panel-cards-default-icon):not(.panel-cards-default-up):not(.panel-cards-basic):not(.panel-cards-default-news)" pagina="/pages/posteit-area/assistenza/assistenza-home.shtml"
+      5 resi su quella pagina; 7 pagine lo rendono
+  ✓ Card/simple/icon
+      @ancora sel=".panel.panel-cards.panel-cards-default.panel-cards-default-icon" pagina="/pages/posteit/brand.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono
+  ✓ .pattern/card/picture/mosaic
+      @ancora sel=".panel.panel-cards.panel-cards-picture:not(.mode-lg-stretch):not(.mode-md-stretch)" pagina="/pages/posteit/home.shtml"
+      1 resi su quella pagina; 1 pagine lo rendono
+  ✓ .atom/table/caption
+      @ancora sel=".caption" pagina="/pages/ui-elements-form.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/table/figcaption
+      @ancora sel=".figcaption" pagina="/pages/ui-elements-form.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✓ box-message/default/large
+      @ancora sel=".box-messages.box-messages-large.mb-3" pagina="/pages/ui-elements-form.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ password/requirement
+      @ancora sel=".box-rack.box-small.m-0" pagina="/pages/ui-elements-form.shtml"
+      6 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/slider-item/track
+      @ancora sel=".form-range-track" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/text-input/input-field/prefix
+      @ancora sel=".input-group-addon" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      1 resi su quella pagina; 11 pagine lo rendono
+  ✓ file-upload
+      @ancora sel=".dragging-upload" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ slider
+      @ancora sel=".container-range-slider" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ square-control
+      @ancora sel=".square-control.square-control-check" pagina="/pages/ui-elements-form.shtml"
+      10 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ text-field/OTP
+      @ancora sel=".form-inline.form-otp" pagina="/pages/ui-elements-form.shtml"
+      2 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ toggle/element/checkbox-radio
+      `input#toggle-01` non RENDE su nessuna pagina di produzione
+  ✓ toggle/group
+      @ancora sel=".form-group:not(.form-group-abs):not(.form-searchbar)" pagina="/pages/posteit-area/private/myposte/bpol/conti.shtml"
+      35 resi su quella pagina; 22 pagine lo rendono
+  ✓ toggle/single/switch
+      @ancora sel=".toggles" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ .atom/modal-header
+      `.modal-header` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 3 sta nel DOM ma nascosto)
+  ✓ abstract/login
+      @ancora sel=".content" pagina="/pages/posteit-area/login/login.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono
+  ✓ abstract/search
+      @ancora sel=".content" pagina="/pages/posteit-area/cerca/cerca.shtml"
+      9 resi su quella pagina; 1 pagine lo rendono
+  ✓ .atom/top-menu-item
+      @ancora sel=".pi-targetarea" pagina="/pages/posteit/approfondimento.shtml"
+      5 resi su quella pagina; 36 pagine lo rendono
+  ✓ outcome
+      @ancora sel=".content" pagina="/pages/posteit-area/form-generic/form-esito-01.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono
+
+  24 ancore proposte, 6 senza riscontro in produzione.
+
