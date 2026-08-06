@@ -39,6 +39,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-flex",
    "altezzaInline": null,
@@ -88,6 +89,7 @@
     "rgba(0, 0, 0, 0)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-flex",
    "altezzaInline": null,
@@ -137,6 +139,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "flex",
    "altezzaInline": null,
@@ -186,6 +189,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -235,6 +239,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -284,6 +289,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -333,6 +339,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -382,6 +389,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -431,6 +439,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -480,6 +489,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -529,6 +539,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -578,6 +589,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -621,6 +633,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -664,6 +677,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -713,6 +727,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(0, 71, 187)",
+   "sfondoEffettivo": "rgb(0, 71, 187)",
    "gap": null,
    "display": "flex",
    "altezzaInline": null,
@@ -762,6 +777,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -811,6 +827,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -860,6 +877,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -903,6 +921,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -952,6 +971,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1001,6 +1021,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1050,6 +1071,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1099,6 +1121,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1148,6 +1171,7 @@
     "rgb(0, 71, 187)"
    ],
    "sfondo": "rgb(0, 71, 187)",
+   "sfondoEffettivo": "rgb(0, 71, 187)",
    "gap": null,
    "display": "flex",
    "altezzaInline": null,
@@ -1191,6 +1215,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1212,7 +1237,7 @@
    "tag": "div",
    "classi": "progress-bar",
    "box": [
-    20,
+    22.72,
     12
    ],
    "padding": [
@@ -1240,6 +1265,7 @@
     "rgba(0, 0, 0, 0)"
    ],
    "sfondo": "rgb(0, 71, 187)",
+   "sfondoEffettivo": "rgb(0, 71, 187)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1289,6 +1315,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": 188,
@@ -1338,6 +1365,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(242, 248, 255)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1387,6 +1415,7 @@
     "rgb(226, 226, 230)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "flex",
    "altezzaInline": null,
@@ -1436,6 +1465,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "flex",
    "altezzaInline": null,
@@ -1485,6 +1515,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1534,6 +1565,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1577,6 +1609,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -1620,6 +1653,7 @@
     "rgb(226, 226, 230)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1669,6 +1703,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1718,6 +1753,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(242, 248, 255)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": 16,
    "display": "flex",
    "altezzaInline": null,
@@ -1767,6 +1803,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1816,6 +1853,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1865,6 +1903,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1914,6 +1953,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -1963,6 +2003,7 @@
     "rgb(243, 243, 243)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2012,6 +2053,7 @@
     "rgb(186, 27, 27)"
    ],
    "sfondo": "rgb(255, 233, 229)",
+   "sfondoEffettivo": "rgb(255, 233, 229)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2061,6 +2103,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "list-item",
    "altezzaInline": null,
@@ -2110,6 +2153,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2159,6 +2203,7 @@
     "rgb(198, 198, 201)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "table",
    "altezzaInline": null,
@@ -2208,6 +2253,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2257,6 +2303,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2306,6 +2353,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2355,6 +2403,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(238, 220, 0)",
+   "sfondoEffettivo": "rgb(238, 220, 0)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2404,6 +2453,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(239, 249, 236)",
+   "sfondoEffettivo": "rgb(239, 249, 236)",
    "gap": null,
    "display": "inline-flex",
    "altezzaInline": null,
@@ -2453,6 +2503,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(239, 249, 236)",
+   "sfondoEffettivo": "rgb(239, 249, 236)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2496,6 +2547,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(255, 255, 255)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2545,6 +2597,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2594,6 +2647,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2643,6 +2697,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2692,6 +2747,7 @@
     "rgba(255, 255, 255, 0.5)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(0, 71, 187)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2741,6 +2797,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -2790,6 +2847,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2839,6 +2897,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(0, 71, 187)",
+   "sfondoEffettivo": "rgb(0, 71, 187)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -2888,6 +2947,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2937,6 +2997,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgb(242, 248, 255)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -2986,6 +3047,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -3035,6 +3097,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -3084,6 +3147,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -3133,6 +3197,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
@@ -3155,7 +3220,7 @@
    "classi": "media media-wizard",
    "box": [
     896,
-    78
+    76
    ],
    "padding": [
     0,
@@ -3182,6 +3247,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(242, 248, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,

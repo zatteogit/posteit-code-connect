@@ -103,6 +103,20 @@ const SONDA = (sel) => {
     bordo: lati.map(l => px(s['border' + l + 'Width'])),
     bordoColore: lati.map(l => s['border' + l + 'Color']),
     sfondo: s.backgroundColor,
+    // Lo sfondo EFFETTIVO: che colore si vede, li' dove l'elemento e'
+    // trasparente. Un frame Figma dipinto di bianco su una pagina bianca rende
+    // come un elemento trasparente, e chiamarlo difetto e' un falso — ma per
+    // dirlo bisogna sapere che cosa c'e' sotto, e "sotto" e' il primo antenato
+    // con un fondo non trasparente, non il genitore.
+    sfondoEffettivo: (() => {
+      let x = n
+      while (x) {
+        const c = getComputedStyle(x).backgroundColor
+        if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c
+        x = x.parentElement
+      }
+      return 'rgb(255, 255, 255)'
+    })(),
     gap: s.rowGap === 'normal' ? null : px(s.rowGap),
     display: s.display,
     altezzaInline: n.style.height ? px(n.style.height) : null,

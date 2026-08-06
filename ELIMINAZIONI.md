@@ -5962,3 +5962,73 @@ Limiti dichiarati: il confronto vale **a 1200 e non altrove** (il kit è respons
 famiglia Figma può modellare un altro breakpoint), e la tipografia confronta «il primo
 testo di Figma» con «il primo testo del kit», che possono ancora essere due nodi diversi —
 un occhiello contro un titolo.
+
+## Ottantaseiesimo atto (06/08): tre normalizzazioni ancora, e il primo difetto vero che si ripete
+
+Le 45 candidate lette una per una. Tre classi erano ancora dello strumento, e toglierle
+porta a **27** — ma la cosa che conta è che quel che resta è leggibile.
+
+**«Il primo testo» non è lo stesso testo nei due sistemi.** Su un *controllo* lo è: c'è
+un'etichetta sola e le due sonde la trovano entrambe. Su un *contenitore* no —
+`abstract/my-poste` dava 24/36/700 contro 48/56/600, cioè un occhiello contro l'`h1`
+della pagina: due misure giuste di due elementi diversi. La tipografia si confronta ora
+solo sotto la stessa soglia dell'altezza, e per la stessa ragione. La risposta piena
+sarebbe confrontare i due **insiemi completi** di stili, e richiede che entrambe le sonde
+li raccolgano: finché non lo fanno, dirlo è meglio che dedurlo.
+
+**Un fill che coincide col fondo su cui l'elemento sta non è una differenza di resa.**
+Ma per dirlo bisogna sapere che cosa c'è sotto, e «sotto» è il primo antenato con un fondo
+non trasparente, non il genitore. Misurato: il fondo pagina del kit è **`#FDFDFD`**, non
+bianco puro, mentre Figma dipinge `#FFFFFF`.
+
+> **Un delta di 2 su 255 non è uguaglianza.** Questo repo tratta già «due grigi a un
+> valore di distanza» come un difetto da nominare: assolverlo in silenzio sarebbe
+> costruire il verde falso da un'altra parte. Si conta a parte, **col delta scritto**,
+> perché è il delta a distinguere il refuso dalla scelta.
+
+E infatti il delta ha trovato subito qualcosa.
+
+### `#F0F0F3` è tornato
+
+`pill-showcase` ha il bordo **`rgb(240, 240, 243)`** dove il kit rende **`rgb(243, 243, 243)`**:
+delta 3. È **esattamente** il difetto chiuso il 01/08 (atto 11), quando
+`component/card/default/border-color` fu **rimosso** perché era letterale, sbagliato di un
+gradino da sm, e duplicava `semantic/elevation/responsive/border-color`. Il token è
+sparito; il valore no — è sopravvissuto in un'altra famiglia.
+
+> **Rimuovere un token non rimuove il numero che portava.** Chi lo aveva copiato a mano se
+> lo tiene, e il censimento per nome non lo vede: si trova solo misurando la resa. È la
+> regola «indicizza per valore, non per nome» applicata un piano più giù — dal file al
+> pixel.
+
+Accanto, tre famiglie portano `#E2E2E6` dove il kit dà `#F3F3F3` (delta 17) o **niente**:
+`Card/comparison/default`, `.pattern/card/news`, `box-message/rack/custom`. `#E2E2E6` è
+`color/display/border/default`, cioè proprio il ruolo su cui l'atto 11 ricablò i tre
+legami di Backup. Il bordo della famiglia card è **incoerente fra famiglie**, ed è la
+prima voce di lavoro che esce dal confronto.
+
+### Come si legge quel che resta
+
+Le 27 non sono 27 difetti. Si dividono in tre mucchi, e riconoscerli è il lavoro:
+
+- **Difetto dell'ancora** — il selettore punta a un altro elemento del kit.
+  `toggle/element/switch` è su `.lever`, che nel kit nomina **due cose** (la pista dello
+  switch e il corpo della pillola, col discriminante nell'antenato, atto 31): il confronto
+  mette la pillola alta 35 contro la pista alta 16. `.building-blocks/list/item` è su
+  `.block.note.fs-extrasmall`, che è una **nota** da 12px. `button-group/chip` è su
+  `label.switch`, che su `cerca-mappa` è un interruttore. `.atoms/carousel-b` è su un
+  elemento alto **1 pixel**.
+- **Difetto del componente** — piccolo e preciso, ed è quello che si cercava: i quattro
+  bordi qui sopra, `.atom/divider/separator` (raggio 0 e nessun bordo dove il kit dà 8 e
+  `#F3F3F3`), `Table/Default` (nessun bordo dove il kit dà `#C6C6C9`),
+  `.building-blocks/table/responsive-viewport` (bordo **arancione** `rgb(228,119,1)` dove
+  il kit non ne ha), `.atoms/social-icons` 36 contro 32, `.atoms/carousel-arrows` 25,2
+  contro 30.
+- **Annidamento diverso** — la famiglia Figma modella un livello più su o più giù
+  dell'elemento ancorato: `text-field/search` (il gruppo contro il campo),
+  `.atoms/carousel-b-item` (l'`li` non dipinto contro il pallino),
+  `.building-blocks/media/trendy/subject` (la foto come *fill* in Figma, come `<img>` nel
+  kit).
+
+Un bordo arancione in una libreria che non ne ha nessuno è il genere di cosa che questo
+ciclo esiste per trovare.

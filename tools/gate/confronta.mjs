@@ -75,6 +75,13 @@ const arr4 = a => (Array.isArray(a) ? a : [null, null, null, null])
 // `rgba(0,0,0,0)` e «nessun fill» sono la stessa cosa: trasparente.
 const trasparente = c => !c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent'
 const eqColore = (a, b) => (trasparente(a) && trasparente(b)) ? true : (!a || !b ? null : a === b)
+// Due colori a un gradino di distanza non sono uguali e non sono nemmeno un
+// difetto di resa: `#FDFDFD` (il fondo pagina del kit) e `#FFFFFF` (quello che
+// Figma dipinge) differiscono di 2 su 255 e nessun occhio li separa. Ma questo
+// repo tratta gia' «due grigi a un valore di distanza» come un difetto da
+// nominare, quindi non si ingoiano: si contano a parte, col loro delta.
+const canali = c => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? [+m[1], +m[2], +m[3]] : null }
+const deltaColore = (a, b) => { const x = canali(a), y = canali(b); return (x && y) ? Math.max(...x.map((v, i) => Math.abs(v - y[i]))) : null }
 
 const righe = []
 const perFamiglia = []
@@ -120,7 +127,7 @@ for (const [nome, g] of figma) {
     const bordoColF = usaScatola ? sc('bordoColore') : get('bordoColore')
     const tipo = get('tipo')
 
-    const diff = []
+    const diff = [], modello = []
     // ⚠ L'ALTEZZA DI UN CONTENITORE NON È CONFRONTABILE. Segue il contenuto, e il
     // contenuto dei due sistemi non è lo stesso: la card `Card/bg/stretch` in
     // Figma ha un titolo di prova, nel kit ne ha uno vero, e i 304 contro 454 che
@@ -143,14 +150,42 @@ for (const [nome, g] of figma) {
     const pillolaK = raggioDichK !== null && raggioDichK >= k.box[1] / 2
     const dr = (pillolaF && pillolaK) ? true : eqNum(raggioF, raggioK, 0.5)
     if (dr === false) diff.push(`raggio effettivo ${raggioF} vs kit ${raggioK}`)
+    // Un fill che COINCIDE COL FONDO su cui l'elemento sta non e' una differenza
+    // di resa: si vede lo stesso colore. `abstract/myposte-bacheca` dipinge
+    // bianco dove il kit e' trasparente sopra una pagina bianca — identici.
+    // Resta pero' una differenza di MODELLO, e va detta: un fill esplicito
+    // sopravvive a un cambio di fondo, la trasparenza no.
     const ds = eqColore(sfondoF, k.sfondo)
-    if (ds === false) diff.push(`sfondo ${sfondoF} vs kit ${k.sfondo}`)
+    const dFondo = deltaColore(sfondoF, k.sfondoEffettivo)
+    const sfondoCoincide = ds === false && trasparente(k.sfondo) && sfondoF && dFondo !== null && dFondo <= 3
+    if (ds === false && !sfondoCoincide) diff.push(`sfondo ${sfondoF} vs kit ${k.sfondo}`)
+    if (sfondoCoincide) modello.push(`sfondo ${sfondoF} opaco dove il kit e' trasparente sopra ${k.sfondoEffettivo}`
+      + (dFondo ? ` (delta ${dFondo}/255: invisibile, ma non e' lo stesso valore)` : '')
+      + `: stessa resa, ma il fill esplicito non segue un cambio di fondo`)
     const spessK = k.bordo[0]
     const bordoVisibileK = spessK > 0 && !trasparente(k.bordoColore[0])
     const bordoVisibileF = !!bordoColF && !trasparente(bordoColF)
     if (bordoVisibileF !== bordoVisibileK) diff.push(`bordo ${bordoVisibileF ? bordoColF : 'assente'} vs kit ${bordoVisibileK ? k.bordoColore[0] : 'assente'}`)
-    else if (bordoVisibileF && eqColore(bordoColF, k.bordoColore[0]) === false) diff.push(`colore bordo ${bordoColF} vs kit ${k.bordoColore[0]}`)
-    if (tipo && k.tipo) {
+    else if (bordoVisibileF && eqColore(bordoColF, k.bordoColore[0]) === false) {
+      const d = deltaColore(bordoColF, k.bordoColore[0])
+      // Un gradino di distanza su un bordo NON si assolve: e' la firma
+      // dell'errore chiuso il 01/08 (`#F0F0F3` contro `#F3F3F3`), che era un
+      // token letterale sbagliato e non un arrotondamento. Si segnala col delta,
+      // perche' il delta distingue il refuso dalla scelta.
+      diff.push(`colore bordo ${bordoColF} vs kit ${k.bordoColore[0]}${d !== null ? ` (delta ${d}/255)` : ''}`)
+    }
+    // ⚠ «IL PRIMO TESTO» NON È LO STESSO TESTO NEI DUE SISTEMI. Su un CONTROLLO
+    // lo è — c'è un'etichetta sola e le due sonde la trovano entrambe. Su un
+    // CONTENITORE no: la sonda Figma prende il primo nodo TEXT in ordine
+    // d'albero, quella del kit il primo nodo di testo in ordine di documento, e
+    // basta un occhiello sopra il titolo perché siano due cose diverse.
+    // `abstract/my-poste` dava 24/36/700 contro 48/56/600 — cioè un'etichetta
+    // contro l'`h1` della pagina, due misure giuste di due elementi diversi.
+    // Confrontare i due insiemi COMPLETI di stili sarebbe la risposta, e
+    // richiede che entrambe le sonde li raccolgano: finché non lo fanno, la
+    // tipografia si confronta solo dove il testo è uno solo. Stessa soglia
+    // dell'altezza, e per la stessa ragione.
+    if (tipo && k.tipo && confrontabileH) {
       if (eqNum(num(tipo[0]), k.tipo.size, 0.5) === false) diff.push(`font-size ${tipo[0]} vs kit ${k.tipo.size}`)
       const pesoF = { 'Regular': '400', 'Medium': '500', 'Semi Bold': '600', 'Bold': '700', 'Extra Bold': '800' }[tipo[1]] || tipo[1]
       if (String(pesoF) !== String(k.tipo.peso)) diff.push(`peso ${tipo[1]}(${pesoF}) vs kit ${k.tipo.peso}`)
@@ -159,7 +194,8 @@ for (const [nome, g] of figma) {
     }
     // Regola 5: il padding si segnala a parte, e solo se l'altezza torna.
     const padF = arr4(usaScatola ? sc('padding') : get('padding'))
-    const modello = []
+    if (!confrontabileH && tipo && k.tipo && (tipo[0] !== k.tipo.size))
+      modello.push(`tipografia ${tipo[0]}/${tipo[2]}/${tipo[1]} vs kit ${k.tipo.size}/${k.tipo.interlinea}/${k.tipo.peso} — contenitore, "primo testo" non e' lo stesso testo: non confrontabile`)
     if (!confrontabileH) modello.push(`altezza ${hFigmaCss} vs kit ${k.box[1]} — contenitore, l'altezza segue il contenuto: non confrontabile`)
     if (dh !== false && padF[0] !== null && (padF[0] !== k.padding[0] || padF[3] !== k.padding[3])) {
       modello.push(`padding ${padF.join('/')} vs kit ${k.padding.join('/')} (altezza uguale: differenza di modello, non di resa)`)

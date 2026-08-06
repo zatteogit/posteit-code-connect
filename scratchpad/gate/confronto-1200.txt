@@ -5,34 +5,17 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 1200
   l'elemento misurato nel kit (265 gruppi di varianti esaminati)
 
   senza differenze di resa   9
-  con differenze di resa     45
-  solo differenze di modello 12
+  con differenze di resa     27
+  solo differenze di modello 30
 
 DIFFERENZE DI RESA
 
   button-group/chip   `label.switch`  /pages/posteit-area/cerca/cerca-mappa.shtml
       variante piu' vicina: Selection=multiple  (su 2 gruppi, scatola a profondità 3)
         · altezza 51 vs kit 35.02
-  Accordion/Default   `.panel-group`  /pages/posteit-area/cerca/cerca-spedizioni.shtml
-      variante piu' vicina: presentation=standard  (su 2 gruppi, scatola a profondità 2)
-        · peso Bold(700) vs kit 600
-        · interlinea 24 vs kit 20
-  Card/bg/stretch   `.panel.panel-cards.panel-cards-bg.mode-stretch.bg-config-default`  /pages/posteit/scheda-default.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi, scatola a profondità 1)
-        · font-size 20 vs kit 24
-        · peso Semi Bold(600) vs kit 700
-        · interlinea 30 vs kit 36
-  Card/bg/config-01-stretch   `.panel.panel-cards.panel-cards-bg.mode-stretch.mode-ctaset.bg-config-01`  /pages/posteit-area/private/myposte/index.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi, scatola a profondità 1)
-        · interlinea 30 vs kit 28
-  Card/call/default   `.panel.panel-cards.panel-cards-default.panel-cards-default-call`  /pages/posteit-area/assistenza/assistenza-chiamaci.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi, scatola a profondità 1)
-        · font-size 20 vs kit 28
-        · peso Semi Bold(600) vs kit 700
-        · interlinea 30 vs kit 42
   Card/comparison/default   `.panel.panel-cards.panel-cards-picture.panel-cards-comparison.mode-center`  /pages/posteit/scheda-default.shtml
       variante piu' vicina: Card/comparison/default  (su 1 gruppi, scatola a profondità 1)
-        · colore bordo rgb(226, 226, 230) vs kit rgb(243, 243, 243)
+        · colore bordo rgb(226, 226, 230) vs kit rgb(243, 243, 243) (delta 17/255)
   .building-blocks/media/trendy/subject   `.cards-wrap.picture-wrap`  /pages/posteit/scheda-default.shtml
       variante piu' vicina: .building-blocks/media/trendy/subject  (su 1 gruppi, scatola a profondità 1)
         · raggio effettivo 0 vs kit 8
@@ -40,17 +23,6 @@ DIFFERENZE DI RESA
   .pattern/card/news   `.panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news`  /pages/posteit/brand.shtml
       variante piu' vicina: .pattern/card/news  (su 1 gruppi, scatola a profondità 1)
         · bordo rgb(226, 226, 230) vs kit assente
-  Tile/Default   `.panel.panel-tile`  /pages/posteit-area/private/myposte/bpol/carte.shtml
-      variante piu' vicina: layout=fluid, expanded=false  (su 3 gruppi)
-        · font-size 14 vs kit 16
-        · interlinea 20 vs kit 24
-  .building-blocks/tile/content   `.tile-col.tile-col-addon.align-content-start.align-content-md-center`  /pages/posteit-area/private/myposte/bacheca.shtml
-      variante piu' vicina: layout=fluid, expanded=false  (su 3 gruppi)
-        · font-size 14 vs kit 16
-        · interlinea 20 vs kit 24
-  .building-blocks/tile/field   `.tile-wrap`  /pages/posteit-area/private/myposte/bpol/carte.shtml
-      variante piu' vicina: emphasis=regular  (su 2 gruppi)
-        · interlinea 20 vs kit 24
   .atom/divider/separator   `.separator`  /pages/posteit-area/form-generic/form-01.shtml
       variante piu' vicina: .atom/divider/separator  (su 1 gruppi, scatola a profondità 1)
         · raggio effettivo 0 vs kit 8
@@ -58,17 +30,9 @@ DIFFERENZE DI RESA
   list/file/item   `.list-file-excel`  /pages/posteit-area/private/myposte/bacheca-messaggio.shtml
       variante piu' vicina: action=download, breakpoint=sm  (su 4 gruppi)
         · raggio effettivo 8 vs kit 0
-        · sfondo rgb(242, 248, 255) vs kit rgba(0, 0, 0, 0)
-        · colore testo rgb(0, 71, 187) vs kit rgb(26, 28, 30)
   box-message/rack/custom   `.box-rack.flex.flex-row.box-cyan.mb-3.gap-3`  /pages/posteit-area/private/myposte/bpol/carte.shtml
       variante piu' vicina: breakpoint=sm-md-lg  (su 2 gruppi)
         · bordo rgb(226, 226, 230) vs kit assente
-        · font-size 14 vs kit 16
-        · peso Regular(400) vs kit 700
-        · interlinea 20 vs kit 24
-  list/file   `.list-file`  /pages/posteit-area/private/myposte/bacheca.shtml
-      variante piu' vicina: list/file  (su 1 gruppi, scatola a profondità 2)
-        · colore testo rgb(0, 71, 187) vs kit rgb(26, 28, 30)
   .building-blocks/list/item   `.block.note.fs-extrasmall`  /pages/posteit-area/private/myposte/bacheca-messaggio.shtml
       variante piu' vicina: family=check, state=default, tone=neutral, link=no  (su 12 gruppi, scatola a profondità 1)
         · altezza 32 vs kit 18
@@ -77,30 +41,20 @@ DIFFERENZE DI RESA
   Table/Default   `.table`  /pages/posteit/approfondimento.shtml
       variante piu' vicina: style=default  (su 2 gruppi, scatola a profondità 2)
         · bordo assente vs kit rgb(198, 198, 201)
-        · peso Semi Bold(600) vs kit 700
   .building-blocks/table/responsive-viewport   `.table-wrap.table-responsive`  /pages/posteit/approfondimento.shtml
       variante piu' vicina: position=none  (su 4 gruppi)
         · bordo rgb(228, 119, 1) vs kit assente
-        · peso Semi Bold(600) vs kit 700
   progress-bar-circle   `.icon.icon-round.icon-round-white.icon-circle-progress`  /pages/posteit-area/appuntamenti/appuntamenti-home.shtml
       variante piu' vicina: state=25%  (su 2 gruppi)
         · altezza 64 vs kit 32
         · raggio effettivo 0 vs kit 16
-  box-message/default/medium   `.box-messages.box-messages-medium`  /pages/posteit-area/form-generic/form-01.shtml
-      variante piu' vicina: state=danger, breakpoint=xs, has-CTA=true  (su 12 gruppi, scatola a profondità 1)
-        · peso Regular(400) vs kit 700
   .atom/message/state   `.icon.icon-small-square.me-1`  /pages/posteit-area/iniziative/posteid/posteid.shtml
       variante piu' vicina: state=success small  (su 4 gruppi)
         · altezza 20 vs kit 32
         · raggio effettivo 4 vs kit 16
-  box-message/default/small   `.box-messages.box-messages-small`  /pages/posteit-area/iniziative/posteid/posteid.shtml
-      variante piu' vicina: state=danger, breakpoint=xs  (su 4 gruppi)
-        · font-size 16 vs kit 14
-        · interlinea 24 vs kit 20
   text-field/search   `.form-group.form-searchbar`  /pages/posteit/home.shtml
       variante piu' vicina: state=filled  (su 3 gruppi)
         · raggio effettivo 30 vs kit 0
-        · sfondo rgb(255, 255, 255) vs kit rgba(0, 0, 0, 0)
         · bordo rgb(144, 145, 148) vs kit assente
         · font-size 16 vs kit 14
   toggle/single/checkbox-radio   `.form-check`  /pages/posteit-area/form-generic/form-privacy.shtml
@@ -115,25 +69,15 @@ DIFFERENZE DI RESA
       variante piu' vicina: breadcrumbs  (su 1 gruppi, scatola a profondità 1)
         · altezza 24 vs kit 33
         · raggio effettivo 0 vs kit 4
-        · sfondo rgb(255, 255, 255) vs kit rgba(0, 0, 0, 0)
-  list/content   `.nav.nav-tabs.vertical-nav-tabs.vertical-nav-tabs-left`  /pages/posteit/brand.shtml
-      variante piu' vicina: breakpoint=lg-md-sm  (su 1 gruppi, scatola a profondità 2)
-        · interlinea 46 vs kit 24
   pagination   `.pagination-wrap`  /pages/posteit-area/private/myposte/bacheca.shtml
       variante piu' vicina: pagination  (su 1 gruppi, scatola a profondità 1)
         · altezza 32 vs kit 48.84
         · font-size 14 vs kit 16
         · interlinea 20 vs kit 22.86
         · colore testo rgb(26, 28, 30) vs kit rgb(70, 71, 74)
-  tab/tab   `.default-nav-tabs-container.scroll-content-x`  /pages/posteit/documentale.shtml
-      variante piu' vicina: breakpoint=lg, align=default  (su 5 gruppi, scatola a profondità 1)
-        · peso Semi Bold(600) vs kit 400
-        · interlinea 20 vs kit 22.86
   .atom/carousel-servizio/sm-xs   `.keybtn.keybtn-large`  /pages/posteit/brand.shtml
       variante piu' vicina: .atom/carousel-servizio/sm-xs  (su 1 gruppi, scatola a profondità 3)
         · raggio effettivo 84 vs kit 8
-        · interlinea 30 vs kit 20
-        · colore testo rgb(0, 0, 0) vs kit rgb(26, 28, 30)
   .atoms/carousel-b   `.hero-h-scroll-controls`  /pages/posteit/banner.shtml
       variante piu' vicina: breakpoint=sm  (su 2 gruppi, scatola a profondità 2)
         · altezza 24 vs kit 1
@@ -145,59 +89,26 @@ DIFFERENZE DI RESA
   .atoms/carousel-arrows   `.carousel-control-wrap`  /pages/posteit-area/hub-content/hub-scheda.shtml
       variante piu' vicina: active=next  (su 2 gruppi, scatola a profondità 1)
         · altezza 25.2 vs kit 30
-  abstract/my-poste   `.content.display-pop`  /pages/posteit-area/private/myposte/index.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi)
-        · font-size 24 vs kit 48
-        · peso Bold(700) vs kit 600
-        · interlinea 36 vs kit 56
-  abstract/myposte-bacheca   `.content.display-pop`  /pages/posteit-area/private/myposte/bacheca.shtml
-      variante piu' vicina: breakpoint=lg, option=close  (su 4 gruppi)
-        · sfondo rgb(255, 255, 255) vs kit rgba(0, 0, 0, 0)
-  abstract/logo-Postepay+text   `.content.display-pop`  /pages/posteit/brand.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi)
-        · sfondo rgb(255, 255, 255) vs kit rgba(0, 0, 0, 0)
-        · font-size 20 vs kit 48
-        · peso Regular(400) vs kit 600
-        · interlinea 28 vs kit 56
-        · colore testo rgb(70, 71, 74) vs kit rgb(26, 28, 30)
   .building-blocks/advantage-detail-spec/boxed   `.advantage-detail-spec.mb-3.mb-sm-2`  /pages/posteit/banner.shtml
       variante piu' vicina: type=stroke  (su 5 gruppi)
-        · colore bordo rgb(26, 28, 30) vs kit rgba(255, 255, 255, 0.5)
-        · colore testo rgb(26, 28, 30) vs kit rgb(255, 255, 255)
-  hero/scheda-prodotto/tabella   `.content.display-pop.concept-a`  /pages/posteit/scheda-concept-a03-tabella.shtml
-      variante piu' vicina: breakpoint=lg  (su 4 gruppi, scatola a profondità 3)
-        · font-size 48 vs kit 14
-        · interlinea 56 vs kit 24
+        · colore bordo rgb(26, 28, 30) vs kit rgba(255, 255, 255, 0.5) (delta 229/255)
   hero-homepage   `.hero-h-scroll-element`  /pages/posteit/banner.shtml
       variante piu' vicina: breakpoint=lg  (su 4 gruppi)
         · sfondo GRADIENT_LINEAR vs kit rgba(0, 0, 0, 0)
-  Footer   `footer#footer`  /pages/posteit/approfondimento.shtml
-      variante piu' vicina: area=pubblica, breakpoint=md  (su 6 gruppi, scatola a profondità 1)
-        · font-size 14 vs kit 24
-        · peso Semi Bold(600) vs kit 700
-        · interlinea 30 vs kit 36
-  Footer-MiCo   `.content.content-footer.content-footer-info`  /pages/posteit/approfondimento.shtml
-      variante piu' vicina: area=pubblica, breakpoint=md  (su 6 gruppi, scatola a profondità 1)
-        · font-size 14 vs kit 24
-        · peso Semi Bold(600) vs kit 700
-        · interlinea 30 vs kit 36
   .atoms/social-icons   `.icon.icon-round.icon-round-blue`  /pages/posteit-area/hub-content/hub-scheda.shtml
       variante piu' vicina: social-media=facebook  (su 4 gruppi)
         · altezza 36 vs kit 32
   pill-showcase   `.main-pills.main-pills-showcase.equalize-wrap.equalize-wrap-1`  /pages/posteit/brand.shtml
       variante piu' vicina: breakpoint=sm, picture-position=left  (su 4 gruppi)
-        · colore bordo rgb(240, 240, 243) vs kit rgb(243, 243, 243)
-        · peso Semi Bold(600) vs kit 700
+        · colore bordo rgb(240, 240, 243) vs kit rgb(243, 243, 243) (delta 3/255)
   banner-campagna   `.main-pills.main-pills-basic`  /pages/posteit/scheda-default.shtml
       variante piu' vicina: position=left, breakpoint=lg  (su 4 gruppi)
         · sfondo rgb(242, 248, 255) vs kit rgba(0, 0, 0, 0)
-        · font-size 24 vs kit 28
-        · interlinea 36 vs kit 42
   media-wizard   `.media.media-wizard`  /pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml
       variante piu' vicina: breakpoint=lg  (su 4 gruppi, scatola a profondità 4)
         · raggio effettivo 8 vs kit 0
 
-  (12 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
+  (30 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
 
   Il confronto vale a 1200px e non altrove: il kit è responsive e una
   famiglia Figma può modellare un breakpoint diverso da quello misurato.
