@@ -8361,3 +8361,41 @@ commenti sulle foto: l'inquadratura non è una scelta libera dove il documento l
 > quello che il grafico deve **produrre**: il kit le assume e non le dichiara, e nessuna sonda
 > le avrebbe mai viste. La regola resta valida con un confine dichiarato — dove il DOM
 > contraddice il documento, vince il DOM.
+
+---
+
+## Centoventicinquesimo (06/08): carousel ⇄ intro Concept B, e le due metà dello stesso buco
+
+L'utente: «occhio alla differenza fra il carousel della home e le intro concept b, dovrebbe
+essere spiegata (e comunque desumibile dal kit)». Lo è, e il discriminante è **su quale nodo
+sta la classe `concept-b`**.
+
+- **Intro di scheda**: `div.content.display-pop.concept-b…#content-abstract` › `div.content-wrap`
+  (plain). Il guscio ha padding `24/0/16/0` a xs e `40/0/40/0` da sm, sfondo `#EEF0FF`, e un
+  **`::after` alto 29**.
+- **Slide del carousel**: `div.hero-h-scroll-element` › `div.content-wrap.concept-b.content-bg`.
+  Nessun `.content`, padding `16/0/32/0` a ogni larghezza, sfondo pieno, **nessun `::after`**,
+  e cinque slide per include.
+
+Dentro, la composizione è identica. Le altezze quasi coincidono a md e lg (470 contro 470,19) e
+divergono a xs e sm: **è solo il padding del guscio a farlo.** Tabella completa in
+`ASSET-GRAFICI.md`.
+
+### E le due metà si sono chiuse a vicenda
+
+Cercando il discriminante ne è uscito un altro: **il valore in evidenza è una firma del
+concept.** In `scheda-concept-a05-boxed` il prezzo è `fs-medium fw-bold mb-0 **text-emphasis**`
+(blu, ×3); in `scheda-concept-b04-boxed` è `fs-medium fw-bold mb-0` (×3), e nel carousel lo
+stesso, ×9.
+
+Che è **esattamente** ciò che le varianti `fill 1` e `fill 2` di
+`.building-blocks/advantage-detail-spec/boxed` avevano il prezzo **nero** per rappresentare
+(atto 123). Le due voci aperte — «quattro varianti senza controparte» e «Concept B non ha
+famiglia» — sono **la stessa lacuna vista dai due lati**: qualcuno aveva modellato il Concept B
+come uno stile del *contenuto*, perché il *contenitore* non c'era.
+
+> **Due anomalie che si spiegano a vicenda non sono due voci di backlog.** Trattarle separate
+> avrebbe prodotto due lavori sbagliati: ritirare `fill 1|2` come inventate (perdendo la
+> distinzione A/B) e costruire il Concept B senza accorgersi che la sua firma sul contenuto era
+> già lì, modellata male. La prova che sono la stessa cosa non è un ragionamento: è che il
+> **valore nero** compare in tutte e tre le fonti — b-boxed, carousel, e le varianti `fill`.

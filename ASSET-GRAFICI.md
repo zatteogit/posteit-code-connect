@@ -105,3 +105,38 @@ Tutti in **webp @2x**, sRGB; i background di Concept B in **svg**.
    dichiara, l'inquadratura non è una scelta libera. È la risposta alle domande «questa foto può
    essere top, center o bottom?» e «se non cambi la foto, l'inquadramento sul focus non
    funziona».
+
+## Carousel della home ⇄ intro Concept B: la differenza, dal kit
+
+Il documento la dice in una riga — «il carousel mostra in sequenza paginata una serie di
+creatività realizzate nel **formato intro concept B**» — e il kit la conferma: è **lo stesso
+contenuto in due gusci diversi**, e il discriminante è **su quale nodo sta la classe
+`concept-b`**.
+
+| | intro di scheda prodotto | slide del carousel |
+|---|---|---|
+| markup | `div.content.display-pop.concept-b…#content-abstract` › `div.content-wrap` | `div.hero-h-scroll-element` › `div.content-wrap.concept-b.content-bg` |
+| `concept-b` sta su | **`.content`** | **`.content-wrap`** |
+| padding del guscio | `24/0/16/0` a xs, `40/0/40/0` da sm | `16/0/32/0` a ogni larghezza |
+| sfondo | `#EEF0FF` (o `bg-color-custom-*`) | pieno, `#0047BB` nell'esempio, o immagine inline |
+| `::after` | **sì, alto 29** | **no** |
+| colore testo | `#1A1C1E` (`mode-light`) | `#FFFFFF` (`mode-dark`) nell'esempio |
+| altezza resa | 572 / 370 / 470,19 / 469 | 628 / 405 / 470 / 470 |
+| ripetizione | uno per pagina, con `id="content-abstract"` | **cinque** per `content-hero-00.html`, dentro `.hero-h-scroll` |
+
+Dentro, la composizione è la stessa: `abstract-heading`, `abstract-advantage`,
+`advantage-detail-spec advantage-detail-spec-boxed`, CTA. Le altezze quasi coincidono a md e lg
+(470 contro 470,19) e divergono a xs e sm, ed è **solo** il padding del guscio a farlo.
+
+### Il valore in evidenza è una firma del concept
+
+| | classe del valore |
+|---|---|
+| `scheda-concept-a05-boxed` (Concept A) | `fs-medium fw-bold mb-0 **text-emphasis**` ×3 |
+| `scheda-concept-b04-boxed` (Concept B) | `fs-medium fw-bold mb-0` ×3 |
+| `content-hero-00.html` (carousel, Concept B) | `fs-medium fw-bold mb-0` ×9 |
+
+Cioè: **in Concept A il valore è blu, in Concept B no** — e il carousel segue il Concept B,
+come deve. È la stessa distinzione che in Figma qualcuno aveva provato a modellare con le
+varianti `fill 1` e `fill 2` di `.building-blocks/advantage-detail-spec/boxed`, che infatti
+hanno il prezzo nero: la distinzione era vera, il fondo azzurro con raggio 16 no.
