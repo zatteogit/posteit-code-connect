@@ -5788,3 +5788,80 @@ sottoinsiemi; 6 fatti di sole utilità) → `--proponi` **46 rendono in produzio
 **46 ancore scritte**, su 6 page: Containment 18, Section 12, Feedback 6, Navigation 4,
 Input 3, Data display 3. Nessuna sovrascrittura — la guardia salta chi ha già un `@ancora`
 e lo dichiara.
+
+## Ottantaquattresimo atto (06/08): l'ancora ha due campi, e ne stavo usando uno
+
+Il vaglio bocciava **trentuno famiglie** con «stesso selettore di altre N». Sette
+`abstract/*` emettono tutte `.content.display-pop`, quattro `hero/scheda-prodotto/*`
+tutte `.content.display-pop.concept-a`: per il selettore da solo sono indistinguibili.
+
+Ma l'ancora **non è un selettore, è una coppia**: `sel=` e `pagina=`. E il secondo campo
+era già nel repo, non da inventare — ogni template Code Connect dichiara `// source=`,
+cioè il file di markup che la famiglia modella, e la chiusura degli `#include` dice
+quali pagine di produzione lo tirano dentro. `abstract/my-poste` vive su
+`myposte/index.shtml`, `abstract/myposte-bacheca` su `bacheca.shtml`. Non erano ambigue:
+le stavo guardando con metà del discriminante.
+
+Le quattro `hero/scheda-prodotto/*` hanno ricevuto **quattro pagine diverse**, una
+ciascuna — `scheda-concept-a04-base`, `-a05-boxed`, `-a01-elenco`, `-a03-tabella` — e
+ognuna prende **1 elemento, 1 firma**. È la stessa prova a risposta nota di sempre: se il
+vincolo funzionasse per caso, quattro famiglie non atterrerebbero su quattro pagine giuste.
+
+> **Prima di dichiarare ambiguo un dato, verifica di averlo guardato tutto.** Trentuno
+> «collisioni» erano un campo non letto. E il vincolo va applicato *dentro* `--proponi`,
+> non dopo: senza, la regola «scegli la pagina che ne rende di più» dà a tutte e sette le
+> `abstract/*` la stessa pagina — cioè un'ancora che risolve, discrimina, e indica il
+> componente sbagliato.
+
+Stessa correzione sul test dei sottoinsiemi: `.content.display-pop` è sottoinsieme di
+`.content.display-pop.concept-a`, ma i due non si incontrano **su nessuna pagina**.
+
+### Il vicino travestito da variante
+
+Con la disambiguazione, `abstract/login` passava con `.content` — e su `login.shtml`
+`.content` prende tre scatole più il **piede della pagina**. Il criterio lo lasciava
+passare perché `content-footer` *sembra* un modificatore di `content` secondo la
+convenzione BEM-ish del kit. Non lo è: è un'altra famiglia, e sta scritta a chiare
+lettere nell'elenco stesso — `Footer-MiCo` → `.content.content-footer.content-footer-info`.
+
+Regola nuova: **se una classe in più compare nel selettore di qualcun altro, non è una
+variante, è il vicino.** L'elenco dei vicini sono i candidati del giro **più le ancore
+già scritte**, lette dai dump — senza queste ultime `abstract/login` passava lo stesso,
+perché `Footer-MiCo` era stato ancorato in una tornata precedente e non era nel TSV.
+
+> Su una radice dal nome generico, **la convenzione di nomenclatura mente**. `tag-success`
+> sotto `.tag` è una variante; `content-footer` sotto `.content` è un altro componente. La
+> convenzione non distingue i due casi, l'elenco dei fratelli sì.
+
+### Irrigidire un criterio obbliga a ricontrollare chi era già passato
+
+Le **56 ancore scritte** ripassate con la regola nuova: **3 bocciate**, e la ripartizione
+delle colpe è metà e metà.
+
+- **Regola sbagliata, due volte.** `pull-right` non era nella lista delle utility (sono i
+  float di **Bootstrap 3**, che questo kit usa ancora). E `<a>`/`<button>` venivano contati
+  come due tag: non lo sono, perché il 05/08 (atto 42) il kit è stato misurato su 49
+  proprietà a 4 larghezze e **22 combinazioni di classe su 23 rendono identiche** fra i due
+  tag — in Figma la scelta è la property `Is Link`, non una famiglia. Contarli separati
+  avrebbe bocciato l'ancora giusta di **ogni** famiglia di bottoni.
+- **Ancora sbagliata, una volta, e la sapevo.** `link/default` era su `.btn.btn-link`:
+  risolve, ma prende **29 elementi in 6 forme**. Il template dichiara
+  `.btn.btn-xs.btn-default.btn-link`, forma dominante nel kit (32 occorrenze contro 2) —
+  **3 resi, 1 firma, 1 tag**. Sostituita, non aggiunta: due `@ancora` nella stessa
+  descrizione sono un'ambiguità peggiore di quella che si vuole risolvere.
+
+**Un'eccezione dichiarata**: `button/default/on-light` resta segnalato per
+`header-extra-object` — 1 elemento su 33. Non è un difetto dell'ancora: quel bottone **è**
+un `.btn-primary`, messo nella barra CTA dell'header. Il criterio non può saperlo, e
+allargarlo per far sparire il segnale sarebbe peggio che lasciarlo scritto qui.
+
+### I numeri
+
+Vaglio: **27 tenuti** (erano 20 prima della disambiguazione per pagina, e 29 prima di
+scartare i selettori di solo stato — `.active` per `.atom/list/content-item`, `.sr-only`
+per `steps`: identificano una condizione, non un componente). `--proponi`: **16 rendono**;
+i 13 senza riscontro sono modale, slider, upload, OTP, `square-control`, `toggles`,
+`.atom/steps/item` — cioè, di nuovo e per un'altra strada, l'elenco solo-vetrina del
+censimento. `--discrimina`: **9 su 16**.
+
+**9 ancore scritte** (tutte su Section) più la sostituzione di `link/default`.

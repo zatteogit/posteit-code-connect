@@ -12,9 +12,9 @@
 // USO
 //   node tools/gate/vaglia.mjs scratchpad/gate/candidati-v2.tsv
 //     → scrive `scratchpad/gate/vagliati.tsv` (famiglia⇥selettore) e stampa gli scarti.
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { utility } from './utility.mjs'
+import { utility, STATO } from './utility.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const DUMPS = join(ROOT, 'scratchpad', 'gate')
@@ -42,24 +42,78 @@ for (const f of readdirSync(DUMPS)) {
 // supera `--proponi` — ma misurarlo vuol dire misurare un margine a caso.
 const classi = sel => sel.split('.').filter(Boolean)
 
-const cand = readFileSync(file, 'utf8').split('\n').map(r => r.trim()).filter(Boolean)
-  .map(r => { const [famiglia, sel] = r.split('\t'); return { famiglia, sel } })
+const cand = readFileSync(file, 'utf8').split('\n').map(r => r.split('\n')[0]).filter(Boolean)
+  .map(r => { const [famiglia, sel, source] = r.split('\t'); return { famiglia, sel: (sel || '').trim(), source: (source || '').trim() } })
   .filter(c => c.famiglia && c.sel)
 
-// Un selettore proposto da PIÙ famiglie non discrimina fra loro, per
-// definizione: due componenti Figma diversi che emettono la stessa radice sono
-// o un doppione o una gerarchia — in entrambi i casi la risposta non è
-// scriverlo due volte e far misurare a tutti e due lo stesso elemento.
+// ─────────────────────────────────────────────────────────────────────────────
+// DOVE VIVE UNA FAMIGLIA. Il `// source=` del template nomina il file di markup
+// che la famiglia modella; la chiusura degli `#include` dice quali pagine di
+// PRODUZIONE lo tirano dentro, direttamente o per catena. È il secondo campo
+// dell'ancora, e senza di esso trentuno famiglie sembrano ambigue quando non lo
+// sono. La direttiva SSI dev'essere nella forma esatta: il kit ne ha una scritta
+// `< !-- #include … -- >`, che il server stampa verbatim e non include niente.
+// ─────────────────────────────────────────────────────────────────────────────
+const KIT = join(ROOT, 'kit_posteit_current')
+const RE_INCLUDE = /<!--\s*#include\s+virtual="([^"]+)"\s*-->/g
+const cammina = (d, f) => readdirSync(d).flatMap(n => {
+  const p = join(d, n)
+  return statSync(p).isDirectory() ? cammina(p, f) : (f(n) ? [p] : [])
+})
+const pagine = cammina(join(KIT, 'pages'), n => n.endsWith('.shtml') && !n.startsWith('ui-elements') && !n.startsWith('__'))
+function chiusura(radice) {
+  const visti = new Set(), coda = [radice]
+  while (coda.length) {
+    const f = coda.pop()
+    if (visti.has(f) || !existsSync(f)) { visti.add(f); continue }
+    visti.add(f)
+    const testo = readFileSync(f, 'utf8')
+    let m; RE_INCLUDE.lastIndex = 0
+    while ((m = RE_INCLUDE.exec(testo)) !== null) {
+      const p = join(KIT, m[1].replace(/^\//, ''))
+      if (!visti.has(p)) coda.push(p)
+    }
+  }
+  return visti
+}
+const chiusure = new Map(pagine.map(p => [p, chiusura(p)]))
+const rel = p => '/' + p.slice(KIT.length + 1)
+function pagineDi(source) {
+  if (!source) return null
+  const abs = join(KIT, source.replace(/^kit_posteit_current\//, '').replace(/^\//, ''))
+  const out = pagine.filter(p => chiusure.get(p).has(abs)).map(rel)
+  return out.length ? out : null
+}
+for (const c of cand) c.pagine = pagineDi(c.source)
+
+// Un selettore proposto da PIÙ famiglie non discrimina fra loro DA SOLO. Ma
+// l'ancora è la coppia (selettore, pagina): se le famiglie che se lo contendono
+// vivono su pagine diverse, l'ambiguità si scioglie invece di bocciarle tutte.
+// Resta un difetto vero solo quando due famiglie hanno lo stesso selettore E lo
+// stesso insieme di pagine: lì o sono un doppione o sono una gerarchia, e in
+// nessuno dei due casi la risposta è farle misurare lo stesso elemento.
 const quante = new Map()
 for (const c of cand) quante.set(c.sel, (quante.get(c.sel) || 0) + 1)
+const impronta = c => c.sel + '||' + (c.pagine ? c.pagine.join(',') : '∅')
+const collisioni = new Map()
+for (const c of cand) collisioni.set(impronta(c), (collisioni.get(impronta(c)) || 0) + 1)
 
 // Un selettore che è SOTTOINSIEME di un altro prende anche gli elementi
 // dell'altro: `.panel.panel-cards` prende pure i `.panel.panel-cards.panel-cards-bg`.
 // Il più corto è quello che va guardato a mano, non il più lungo.
+//
+// Ma vale la stessa correzione del selettore condiviso, e per la stessa ragione:
+// prende anche gli elementi dell'altro **dove entrambi ci sono**. Se
+// `.content.display-pop` vive su `myposte/index` e `.content.display-pop.concept-a`
+// su `scheda-prodotto`, non si contendono niente. Senza questo vincolo il test
+// bocciava sette famiglie `abstract/*` per un annidamento che nel kit non si
+// verifica mai su una pagina sola.
 const insiemi = cand.map(c => ({ c, set: new Set(classi(c.sel)) }))
+const siIncontrano = (a, b) => !a.pagine || !b.pagine || a.pagine.some(p => b.pagine.includes(p))
 const sottoinsieme = new Map()
 for (const a of insiemi) for (const b of insiemi) {
   if (a.c.famiglia === b.c.famiglia || a.set.size >= b.set.size) continue
+  if (!siIncontrano(a.c, b.c)) continue
   if ([...a.set].every(x => b.set.has(x))) sottoinsieme.set(a.c.famiglia, b.c.famiglia)
 }
 
@@ -72,13 +126,23 @@ for (const c of cand) {
   else if (f.haAncora) motivo = `ha gia un'ancora: ${f.sel}`
   else if (!cl.length) motivo = 'selettore vuoto'
   else if (cl.every(utility)) motivo = `solo classi di utilita (${cl.join(', ')}): non identifica niente`
-  else if (quante.get(c.sel) > 1) motivo = `stesso selettore di altre ${quante.get(c.sel) - 1} famiglie`
+  // Uno STATO da solo è ancora meno di un'utilità: `.active` è il selettore
+  // proposto per `.atom/list/content-item` e prende ogni elemento attivo della
+  // pagina, di qualunque famiglia; `.sr-only` esiste apposta per non essere reso.
+  else if (cl.every(x => utility(x) || STATO.has(x))) motivo = `solo stati o utilita (${cl.join(', ')}): identifica una condizione, non un componente`
+  else if (quante.get(c.sel) > 1 && !c.pagine) motivo = `stesso selettore di altre ${quante.get(c.sel) - 1} famiglie, e senza source non si sa dove vive`
+  else if (collisioni.get(impronta(c)) > 1) motivo = `stesso selettore E stesse pagine di altre ${collisioni.get(impronta(c)) - 1} famiglie`
   else if (sottoinsieme.has(c.famiglia)) motivo = `sottoinsieme di ${sottoinsieme.get(c.famiglia)}`
   if (motivo) scarti.push([c.famiglia, c.sel, motivo])
   else tenuti.push(c)
 }
 
-writeFileSync(join(DUMPS, 'vagliati.tsv'), tenuti.map(c => c.famiglia + '\t' + c.sel).join('\n') + '\n')
+// Terza colonna: le pagine in cui la famiglia può stare. `--proponi` la usa per
+// restringere la ricerca invece di scegliere «quella che ne rende di più», che
+// su un selettore condiviso è il modo più veloce di dare a due famiglie la stessa
+// pagina. Vuota = nessun vincolo.
+writeFileSync(join(DUMPS, 'vagliati.tsv'),
+  tenuti.map(c => [c.famiglia, c.sel, c.pagine ? c.pagine.join(',') : ''].join('\t')).join('\n') + '\n')
 const perMotivo = new Map()
 for (const s of scarti) { const k = s[2].replace(/[:(].*$/, '').trim(); perMotivo.set(k, (perMotivo.get(k) || 0) + 1) }
 console.log(`\nVAGLIO — ${cand.length} candidati, ${inFigma.size} famiglie nei dump Figma\n`)

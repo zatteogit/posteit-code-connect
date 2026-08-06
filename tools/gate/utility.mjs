@@ -21,6 +21,8 @@ export const UTILITY = [
   /^(hidden|visible|hide|show)-(xs|sm|md|lg|xl)$/,
   /^border-.*-not$/,
   /^fs-/,                                            // fs-large, fs-extrasmall: è tipografia, non identità
+  /^(sr-only|visually-hidden)$/,                     // esiste per NON essere reso: non è mai l'ancora di niente
+  /^(pull-left|pull-right|center-block)$/,           // i float di Bootstrap 3, che questo kit usa ancora
 ]
 
 export const utility = c => UTILITY.some(r => r.test(c))

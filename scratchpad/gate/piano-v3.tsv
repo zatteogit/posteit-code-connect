@@ -1,0 +1,16 @@
+button/text/on-brand	.navbar-object	/pages/posteit/approfondimento.shtml
+steps	.sr-only	/pages/posteit-area/cerca/cerca-spedizioni.shtml
+.atom/list/content-item	.active	/pages/posteit/brand.shtml
+abstract/login	.content	/pages/posteit-area/login/login.shtml
+abstract/logo-Postepay+text	.content.display-pop	/pages/posteit/brand.shtml
+abstract/my-poste	.content.display-pop	/pages/posteit-area/private/myposte/index.shtml
+abstract/myposte-bacheca	.content.display-pop	/pages/posteit-area/private/myposte/bacheca.shtml
+abstract/myposte-conti	.content.display-pop	/pages/posteit-area/private/myposte/bpol/conti.shtml
+abstract/search	.content	/pages/posteit-area/cerca/cerca.shtml
+.atom/top-menu-item	.offcanvas-toggle	/pages/posteit/approfondimento.shtml
+banner-campagna	.main-pills.main-pills-basic	/pages/posteit/scheda-default.shtml
+hero/scheda-prodotto/base	.content.display-pop.concept-a	/pages/posteit/scheda-concept-a04-base.shtml
+hero/scheda-prodotto/boxed	.content.display-pop.concept-a	/pages/posteit/scheda-concept-a05-boxed.shtml
+hero/scheda-prodotto/elenco	.content.display-pop.concept-a	/pages/posteit/scheda-concept-a01-elenco.shtml
+hero/scheda-prodotto/tabella	.content.display-pop.concept-a	/pages/posteit/scheda-concept-a03-tabella.shtml
+outcome	.content	/pages/posteit-area/form-generic/form-esito-01.shtml

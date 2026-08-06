@@ -153,7 +153,20 @@ if (!modo) {
 // Un componente legittimamente ripetuto (13 `.form-check` in un form) dà molte
 // occorrenze ma UNA firma: la ripetizione non è il difetto, l'eterogeneità sì.
 // ─────────────────────────────────────────────────────────────────────────────
+// Le ancore gia' scritte, lette dai dump: servono come elenco dei vicini.
+function ancoreDaiDump() {
+  const out = []
+  for (const f of readdirSync(DUMPS)) {
+    if (!f.startsWith('figma-') || !f.endsWith('.json')) continue
+    const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
+    const iN = d.campi.indexOf('nome'), iS = d.campi.indexOf('sel'), iP = d.campi.indexOf('pagina')
+    for (const r of d.famiglie) if (r[iS]) out.push({ famiglia: r[iN], sel: r[iS], pagina: r[iP], page: d.page })
+  }
+  return out
+}
+
 if (modo === 'discrimina') {
+  const ancoreScritte = ancoreDaiDump()
   const file = process.argv[process.argv.indexOf('--discrimina') + 1]
   if (!file || !existsSync(file)) { console.error('--discrimina vuole un file TSV (famiglia⇥selettore⇥pagina)'); process.exit(2) }
   const cand = readFileSync(file, 'utf8').split('\n').map(r => r.trim()).filter(Boolean)
@@ -215,18 +228,45 @@ if (modo === 'discrimina') {
     // controllo guardava TUTTE le classi in più e bocciava nove ancore su
     // quarantasei, otto delle quali con una firma sola: un test che si accende
     // dove non c'è niente da distinguere non sta misurando ciò che dice.
+    // `modificatoreDi` legge la convenzione BEM-ish del kit — `tag-success` sotto
+    // `.tag` — ma su una radice dal nome generico la convenzione mente:
+    // `content-footer` sembra una variante di `.content` e invece è **un'altra
+    // famiglia**, che nell'elenco dei candidati sta scritta a chiare lettere
+    // (`Footer-MiCo` → `.content.content-footer.content-footer-info`). Se una
+    // classe in più compare nel selettore di QUALCUN ALTRO, non è una variante:
+    // è il vicino. Senza questo, `abstract/login` passava con `.content`, che su
+    // login.shtml prende tre scatole più il piede della pagina.
+    // L'elenco dei vicini sono i candidati di QUESTO giro **più le ancore già
+    // scritte**: `Footer-MiCo` è stato ancorato in una tornata precedente, non è
+    // nel TSV, e senza i dump `abstract/login` passava con `.content` — che su
+    // login.shtml prende tre scatole e il piede della pagina.
     const cs = c.sel.split('.').filter(Boolean)
+    const altrui = new Set()
+    const aggiungi = (nome, sel) => {
+      if (!sel || nome === c.famiglia) return
+      for (const k of sel.split(/[.\s>]+/).filter(Boolean)) if (!cs.includes(k)) altrui.add(k)
+    }
+    for (const x of cand) aggiungi(x.famiglia, x.sel)
+    for (const x of ancoreScritte) aggiungi(x.famiglia, x.sel)
     const inTutte = e.firme.length
       ? e.firme.map(f => new Set(f.firma.split('.').slice(1))).reduce((a, b) => new Set([...a].filter(x => b.has(x))))
       : new Set()
     const estranee = new Set()
     for (const f of e.firme) {
       for (const x of f.firma.split('.').slice(1)) {
-        if (!x || inTutte.has(x) || cs.includes(x) || utility(x) || STATO.has(x) || modificatoreDi(x, cs)) continue
+        if (!x || inTutte.has(x) || cs.includes(x) || utility(x) || STATO.has(x)) continue
+        if (modificatoreDi(x, cs) && !altrui.has(x)) continue
         estranee.add(x)
       }
     }
-    const buono = e.tag.length === 1 && estranee.size === 0
+    // `<a>` e `<button>` NON contano come due tag. Non è una concessione: il
+    // 05/08 (atto 42) il kit è stato misurato a 375·768·992·1200 su 49 proprietà,
+    // e **22 combinazioni di classe su 23 rendono identiche** fra i due tag —
+    // l'unica eccezione è `.btn-overlay`, che nel kit sta solo su `<a>`. In Figma
+    // la scelta è una property (`Is Link`), non una famiglia: contarli separati
+    // farebbe bocciare l'ancora giusta di ogni famiglia di bottoni.
+    const tagDistinti = new Set(e.tag.map(t => (t === 'a' || t === 'button') ? 'a/button' : t))
+    const buono = tagDistinti.size === 1 && estranee.size === 0
     if (buono) ok++; else dubbi++
     console.log(`  ${buono ? '✓' : '⚠'} ${c.famiglia}  \`${c.sel}\``)
     console.log(`      ${e.resi} resi · ${e.firme.length} firme · tag: ${e.tag.join(', ')}`
@@ -303,7 +343,16 @@ if (process.argv.includes('--dai-template')) {
     // `link/default` è lo `<span class="icon">`, e ne usciva `span.btn.btn-link`,
     // cioè un selettore che non trova niente. Le classi bastano a identificare la
     // famiglia; il tag, dove serve davvero, si aggiunge a mano dopo averlo visto.
-    righe.push([nome, classi.map(c => '.' + c).join('')].join('\t'))
+    // Terza colonna: il `// source=` del template, cioè il file di markup che la
+    // famiglia modella. Non serve al selettore — serve a DISAMBIGUARLO. Sette
+    // famiglie `abstract/*` emettono tutte `.content.display-pop`, e per il
+    // selettore da solo sono indistinguibili; ma ognuna sta in un include diverso,
+    // e la chiusura degli include dice quali pagine di produzione lo tirano dentro.
+    // L'ancora ha DUE campi, `sel` e `pagina`: buttare via la seconda metà del
+    // discriminante e poi dichiarare ambigue trentuno famiglie è un errore di
+    // strumento, non un fatto sul file.
+    const src = /^\/\/\s*source=(.+)$/m.exec(t)
+    righe.push([nome, classi.map(c => '.' + c).join(''), src ? src[1].trim() : ''].join('\t'))
   }
   console.log(righe.join('\n'))
   if (senza.length) {
@@ -317,8 +366,13 @@ if (process.argv.includes('--dai-template')) {
 if (modo === 'proponi') {
   const file = process.argv[process.argv.indexOf('--proponi') + 1]
   if (!file || !existsSync(file)) { console.error('--proponi vuole un file TSV esistente (famiglia⇥selettore)'); process.exit(2) }
+  // Terza colonna facoltativa: le pagine in cui la famiglia PUÒ stare, calcolate
+  // da `vaglia.mjs` sulla chiusura degli include del suo `// source=`. Senza il
+  // vincolo si sceglie «la pagina che ne rende di più», che su un selettore
+  // condiviso da sette `abstract/*` darebbe a tutte e sette la stessa pagina —
+  // cioè un'ancora che risolve, discrimina, e indica il componente sbagliato.
   const cand = readFileSync(file, 'utf8').split('\n').map(r => r.trim()).filter(Boolean)
-    .map(r => { const [famiglia, sel] = r.split('\t'); return { famiglia, sel } })
+    .map(r => { const [famiglia, sel, pagine] = r.split('\t'); return { famiglia, sel, pagine: pagine ? pagine.split(',').filter(Boolean) : null } })
     .filter(c => c.famiglia && c.sel)
   const pagine = pagineProduzione()
   const fatte = inlinea(pagine)
@@ -335,6 +389,13 @@ if (modo === 'proponi') {
         return { famiglia: c.famiglia, trovati: nodi.length, resi }
       }), cand)
       for (const x of r) if (x.errore || x.trovati) acc[x.famiglia].push({ pagina: f.sorgente, ...x })
+    }
+    // Il vincolo si applica DOPO aver raccolto: così il rapporto può dire che il
+    // selettore rende anche altrove, invece di far sparire il dato.
+    for (const c of cand) {
+      if (!c.pagine) continue
+      const dentro = acc[c.famiglia].filter(h => c.pagine.includes(h.pagina))
+      if (dentro.length) acc[c.famiglia] = dentro
     }
     return acc
   })
