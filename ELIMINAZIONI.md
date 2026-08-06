@@ -7481,3 +7481,60 @@ Riparato anche un residuo dello stesso guasto: `.atom/divider/separator` aveva *
 `pagina=`** sulla stessa riga `@ancora`, perché la rimozione della vecchia non aveva agganciato
 (era codificata quando ci ho provato). Il parser prende la prima, quindi funzionava — ma
 funzionava per fortuna.
+
+## Centottesimo (06/08): `.atoms/carousel-arrows` — quarta ancora sbagliata, e stavolta non la sostituisco
+
+Quarta famiglia «guardando», e il verdetto cade come le altre due: **nessun asse breakpoint.**
+
+L'ancora era `sel=".carousel-control-wrap"` — il contenitore dei controlli del carosello
+**Bootstrap**, che dentro ha `a.btn.btn-xs.btn-cta.btn-primary` con `data-slide="prev"`. Ma la
+descrizione del componente dice esplicitamente che documenta le frecce di **slick**
+(`.slick-prev` / `.slick-next`, generate a runtime dentro `.campaign-arrows`): due meccanismi
+diversi del kit, e l'ancora puntava all'altro.
+
+Il wrapper è largo **esattamente quanto il viewport** a ogni banda — 375 · 768 · 992 · 1200,
+altezza 30 costante, tutto il resto a zero. Da lì veniva «il kit cambia (`xs | sm | md-lg`)»:
+cambiava il viewport, non il componente.
+
+Misurato l'elemento vero: `.slick-prev` e `.slick-next` fanno **36×36, raggio 36, padding 0,
+nessun bordo — identici alle quattro larghezze**, nemmeno una proprietà si muove.
+
+### Perché non ho scritto un'ancora nuova
+
+Perché non so ancora dove rende la versione **canonica**, e ancorarla al primo elemento che
+risponde sarebbe ripetere esattamente l'errore appena corretto. Il contenitore
+`.campaign-arrows` è vuoto nel markup e slick dovrebbe riempirlo, ma su `landing.shtml`,
+`cerca.shtml` e `serv-online-spedizioni.shtml` **non rende nulla**. Le uniche frecce che
+rendono (una su `cerca.shtml`) sono stilate da `assets-da/app/cerca/css/cerca.css`
+(`.slick-scroll-filter .slick-prev`): una resa **d'app**, non quella del tema che il
+componente cita.
+
+> **Un'ancora sbagliata sostituita in fretta è peggio di un'ancora mancante**, perché la prima
+> si presenta come verificata. Le quattro di oggi sono state trovate solo *guardando* il
+> componente accanto alla resa; una quinta scritta a occhio le si aggiungerebbe senza che
+> nessuno la ricontrolli. Scritto invece `@ancora NON VERIFICATA` con dentro cosa è misurato,
+> cosa manca e come chiuderlo.
+
+Resta appesa una differenza da verificare quando l'ancora canonica esisterà: le frecce in
+Figma sono **25×25** (variante larga 66 = 25 + gap 16 + 25), la resa misurata su `cerca` dà
+cerchi da **36×36** con dentro un glifo da 25,19. Se 36 vale anche per il tema, il cerchio è
+sottodimensionato di 11px — ma è proprio il tipo di conclusione che oggi ha sbagliato quattro
+volte su quattro quando l'ancora non era quella giusta.
+
+### Il conto delle ancore
+
+Quattro famiglie guardate, **quattro ancore difettose**, e sono di tre specie:
+
+| famiglia | difetto |
+|---|---|
+| `.atom/divider/separator` | selettore che prende un `div` di pillole invece di `hr.separator` |
+| `.building-blocks/advantage-detail-spec/boxed` | utility di margine dentro il selettore (`mb-3.mb-sm-2`) |
+| `button-group/default` | idem (`mt-md-3`), più 37 esemplari sulla pagina |
+| `.atoms/carousel-arrows` | punta a un altro meccanismo del kit |
+
+> La causa comune è a monte: **i selettori sono stati estratti dai template Code Connect**, e i
+> template descrivono *l'istanza in una pagina* — con le sue utility, il suo wrapper, la sua
+> variante d'app — non *il componente*. Il cancello dell'atto 82 verificava che il selettore
+> **rendesse** (`--proponi`) e che prendesse **una cosa sola** (`--discrimina`); nessuno dei
+> due chiede se prende **la cosa giusta**, e non può, perché quella domanda ha bisogno di
+> sapere che cosa il componente vuole modellare. Sta scritto nella descrizione, in italiano.
