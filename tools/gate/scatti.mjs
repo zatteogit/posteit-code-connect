@@ -84,29 +84,65 @@ for (const [nome, per] of misure) {
   if (!stessoElemento(per)) { righe.push({ nome, nota: 'elemento diverso fra le larghezze: lo scatto non e\' misurabile' }); continue }
 
   // La partizione: bande consecutive con la stessa firma stanno insieme.
-  const gruppi = []
-  for (const b of presenti) {
-    const f = firma(per[b])
-    if (gruppi.length && gruppi[gruppi.length - 1].f === f) gruppi[gruppi.length - 1].bande.push(b)
-    else gruppi.push({ f, bande: [b] })
+  //
+  // ⚠ «CONSECUTIVE» È UN'IPOTESI SUL KIT, e su questo kit è falsa a tratti.
+  // Il commento in cima a questo file la dichiara — «Bootstrap fa scattare le
+  // regole dal breakpoint minore in su, quindi la partizione naturale si scrive
+  // col trattino» — e vale per `bootstrap.css`, che usa solo `min-width`. Non
+  // vale per `core.css`, che le sue regole responsive le scrive quasi tutte in
+  // BANDE CHIUSE: `(min-width:768px) and (max-width:991px)`, `(min-width:992px)
+  // and (max-width:1199px)`. Una banda chiusa non cascata: la proprietà torna al
+  // valore base appena la banda finisce, e la partizione che ne esce può NON
+  // essere fatta di bande contigue.
+  //
+  // Il caso misurato: `#content-abstract-hero .slick-dots li button` è alto
+  // 0.5rem in `(768,991)`, 0.375rem in `(992,1199)` e di nuovo 0.5rem da 1200
+  // (core.css:7356, :7394, :7456 — tre blocchi separati, sm e lg dichiarano lo
+  // STESSO valore). La partizione vera è `xs | sm+lg | md`, e un raggruppamento
+  // che confronta ogni banda solo con la PRECEDENTE non può scriverla: emette
+  // quattro gruppi e fa sembrare che servano quattro varianti.
+  //
+  // Si tengono entrambe le letture. La contigua resta quella che il confronto
+  // con Figma usa, perché è il modello che una famiglia con `breakpoint=` sa
+  // esprimere; le classi di valore dicono quante varianti servirebbero DAVVERO,
+  // e la differenza fra i due numeri è essa stessa il risultato.
+  const contigua = (fn) => {
+    const g = []
+    for (const b of presenti) {
+      const f = fn(per[b])
+      if (g.length && g[g.length - 1].f === f) g[g.length - 1].bande.push(b)
+      else g.push({ f, bande: [b] })
+    }
+    return g
   }
-  const gruppiH = []
-  for (const b of presenti) {
-    const f = firmaConAltezza(per[b])
-    if (gruppiH.length && gruppiH[gruppiH.length - 1].f === f) gruppiH[gruppiH.length - 1].bande.push(b)
-    else gruppiH.push({ f, bande: [b] })
+  // Le classi di valore: bande con la stessa firma stanno insieme anche se non
+  // si toccano. L'ordine è quello di prima apparizione, così `xs | sm+lg | md`
+  // si legge nell'ordine dei breakpoint.
+  const classi = (fn) => {
+    const m = new Map()
+    for (const b of presenti) {
+      const f = fn(per[b])
+      if (!m.has(f)) m.set(f, [])
+      m.get(f).push(b)
+    }
+    return [...m.values()]
   }
-  const gruppiB = []
-  for (const b of presenti) {
-    const f = firmaConScatola(per[b])
-    if (gruppiB.length && gruppiB[gruppiB.length - 1].f === f) gruppiB[gruppiB.length - 1].bande.push(b)
-    else gruppiB.push({ f, bande: [b] })
-  }
+  const gruppi = contigua(firma)
+  const gruppiH = contigua(firmaConAltezza)
+  const gruppiB = contigua(firmaConScatola)
+  // Quale firma governa questa famiglia è già deciso più sotto (la scatola entra
+  // solo se l'elemento non è fluido): la non-contiguità si misura sulla stessa.
+  const fn = fluida(per) ? firma : firmaConScatola
+  const cl = classi(fn)
+  const co = contigua(fn)
+
   righe.push({
     nome,
     asse: gruppi.map(g => g.bande.join('-')),
     asseConAltezza: gruppiH.map(g => g.bande.join('-')),
     asseConScatola: gruppiB.map(g => g.bande.join('-')),
+    classiDiValore: cl.map(g => g.join('+')),
+    nonContigua: cl.length !== co.length,
     fluida: fluida(per),
     scatole: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box.join('×') : '-').join('  '),
     larghezze: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box[0] : '-').join(' / '),
@@ -127,6 +163,25 @@ console.log(`  \`xs | sm-md-lg\` vuol dire: due varianti bastano, e la seconda c
 for (const [k, nomi] of [...perScatti].sort((a, b) => b[1].length - a[1].length)) {
   console.log(`  ${k.padEnd(28)} ${String(nomi.length).padStart(3)} famiglie`)
   if (k !== 'xs-sm-md-lg') for (const n of nomi) console.log(`      ${n}`)
+}
+
+// LE PARTIZIONI NON CONTIGUE, dette a parte perché chiedono un modello diverso.
+// Una famiglia con `breakpoint = xs | sm | md | lg` sa dire «quattro bande
+// diverse»; per dire «sm e lg uguali, md no» servono nomi di variante che
+// raggruppino bande non adiacenti — ed è esattamente la forma che ha
+// `box-message/head-my-poste`, le cui varianti si chiamano `md-xs` e `lg-sm` e
+// che era in elenco come sospetta proprio per quei nomi.
+const nonCont = misurabili.filter(r => r.nonContigua)
+if (nonCont.length) {
+  console.log(`\nPARTIZIONI NON CONTIGUE — ${nonCont.length}\n`)
+  console.log(`  Il kit torna a un valore già visto dopo esserne uscito: le bande che`)
+  console.log(`  condividono un valore non si toccano. Succede dove core.css scrive la`)
+  console.log(`  regola in una BANDA CHIUSA (min-width … and max-width …) invece che`)
+  console.log(`  mobile-first, e allora la lettura contigua conta una variante di piu'.\n`)
+  for (const r of nonCont) {
+    console.log(`  ${r.nome}`)
+    console.log(`      contigua: ${r.asse.join(' | ').padEnd(24)} classi di valore: ${r.classiDiValore.join(' | ')}`)
+  }
 }
 // ─────────────────────────────────────────────────────────────────────────────
 // IL CONFRONTO CON L'ASSE CHE FIGMA HA DAVVERO.
