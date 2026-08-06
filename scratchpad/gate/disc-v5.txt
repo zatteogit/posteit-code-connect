@@ -1,0 +1,63 @@
+
+DISCRIMINAZIONE — 16 ancore candidate, larghezza 1200
+
+  ⚠ button/text/on-brand  `.navbar-object`
+      2 resi · 2 firme · tag: button, a · estranee: offcanvas-toggle
+          1× button.navbar-object.navbar-object-mainmenu.offcanvas-toggle  (95×44)
+          1× a.navbar-object  (48×47)
+  ⚠ .atom/table/caption  `.caption`
+      5 resi · 4 firme · tag: caption · estranee: fw-regular
+          2× caption.caption.caption-bottom.caption-light  (1090×57)
+          1× caption.caption.caption-light  (1090×112)
+          1× caption.caption.caption-bottom.caption-light.fw-regular  (1090×57)
+          1× caption.caption.caption-bottom  (1090×57)
+  ⚠ .atom/table/figcaption  `.figcaption`
+      5 resi · 4 firme · tag: figcaption · estranee: caption-bottom, note
+          2× figcaption.caption-bottom.figcaption.figcaption-light  (1090×77)
+          1× figcaption.caption-bottom.figcaption  (1090×121)
+          1× figcaption.figcaption  (1090×104)
+          1× figcaption.caption-bottom.figcaption.figcaption-light.note  (1090×77)
+  ✓ box-message/default/large  `.box-messages.box-messages-large.mb-3`
+      4 resi · 4 firme · tag: div
+  ✓ password/requirement  `.box-rack.box-small.m-0`
+      6 resi · 2 firme · tag: div
+  ✓ .atom/slider-item/track  `.form-range-track`
+      3 resi · 1 firme · tag: div
+  ✓ .atom/text-input/input-field/prefix  `.input-group-addon`
+      1 resi · 1 firme · tag: div
+  ✓ file-upload  `.dragging-upload`
+      3 resi · 1 firme · tag: div
+  ✓ slider  `.container-range-slider`
+      3 resi · 2 firme · tag: div
+  ✓ square-control  `.square-control.square-control-check`
+      10 resi · 1 firme · tag: div
+  ✓ text-field/OTP  `.form-inline.form-otp`
+      2 resi · 1 firme · tag: div
+  ✓ toggle/single/switch  `.toggles`
+      3 resi · 2 firme · tag: div
+  ⚠ abstract/login  `.content`
+      4 resi · 2 firme · tag: div · estranee: content-footer
+          3× div.content  (1200×64)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ⚠ abstract/search  `.content`
+      9 resi · 6 firme · tag: div · estranee: display-pop, content-footer, content-footer-info
+          3× div.content  (1200×44)
+          2× div.content.display-pop  (1200×220)
+          1× div.content.mb-3.sr-only  (1×1)
+          1× div.content.content-sidebar-assistenza  (1164×1)
+          1× div.content.content-footer.content-footer-info  (1200×500)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ⚠ .atom/top-menu-item  `.offcanvas-toggle`
+      3 resi · 3 firme · tag: button · estranee: pi-targetarea, fedbar-object, navbar-object, navbar-object-mainmenu
+          1× button.offcanvas-toggle.pi-targetarea  (118×38)
+          1× button.fedbar-object.offcanvas-toggle  (137×38)
+          1× button.navbar-object.navbar-object-mainmenu.offcanvas-toggle  (95×44)
+  ⚠ outcome  `.content`
+      5 resi · 4 firme · tag: div · estranee: concept-app, display-pop, content-footer
+          2× div.content  (1200×64)
+          1× div.concept-app.content.display-pop.hidden-sm.hidden-xs  (1200×201)
+          1× div.content.content-footer.content-footer-main  (1200×80)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+
+  9 discriminanti, 7 da guardare a mano.
+

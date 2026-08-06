@@ -1,0 +1,16 @@
+button/text/on-brand	.navbar-object	/pages/posteit/approfondimento.shtml
+.atom/table/caption	.caption	/pages/ui-elements-form.shtml
+.atom/table/figcaption	.figcaption	/pages/ui-elements-form.shtml
+box-message/default/large	.box-messages.box-messages-large.mb-3	/pages/ui-elements-form.shtml
+password/requirement	.box-rack.box-small.m-0	/pages/ui-elements-form.shtml
+.atom/slider-item/track	.form-range-track	/pages/ui-elements-form.shtml
+.atom/text-input/input-field/prefix	.input-group-addon	/pages/posteit-area/cerca/cerca-spedizioni.shtml
+file-upload	.dragging-upload	/pages/ui-elements-form.shtml
+slider	.container-range-slider	/pages/ui-elements-form.shtml
+square-control	.square-control.square-control-check	/pages/ui-elements-form.shtml
+text-field/OTP	.form-inline.form-otp	/pages/ui-elements-form.shtml
+toggle/single/switch	.toggles	/pages/ui-elements-form.shtml
+abstract/login	.content	/pages/posteit-area/login/login.shtml
+abstract/search	.content	/pages/posteit-area/cerca/cerca.shtml
+.atom/top-menu-item	.offcanvas-toggle	/pages/posteit/approfondimento.shtml
+outcome	.content	/pages/posteit-area/form-generic/form-esito-01.shtml

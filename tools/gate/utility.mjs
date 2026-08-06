@@ -40,4 +40,16 @@ export const STATO = { has: c => RE_STATO.test(c) }
 // sotto `.tag`, `main-pills-wrap-right` sotto `.main-pills-wrap`. È la
 // convenzione BEM-ish del kit, ed è ciò che distingue una VARIANTE (che l'ancora
 // deve prendere) da un'ALTRA COSA (che non deve).
-export const modificatoreDi = (c, classiSel) => classiSel.some(b => c !== b && c.startsWith(b + '-'))
+// Il confronto e' sul RADICALE — il primo segmento prima del trattino — non sul
+// prefisso intero. Il kit nomina i modificatori sul radicale corto: `box-danger`
+// accanto a `box-messages`, `caption-bottom` accanto a `caption`. Chiedendo il
+// prefisso intero, `box-danger` risultava estraneo a `.box-messages` e quattro
+// famiglie di vetrina venivano bocciate per il loro stesso asse di varianti.
+//
+// Il rischio dell'allentamento e' reale — `content-footer` condivide il radicale
+// con `content` e NON e' una sua variante — ed e' tenuto dal veto dei vicini in
+// `--discrimina`: una classe che compare nel selettore di qualcun altro resta
+// estranea comunque. Le due regole vanno lette insieme; separate, la prima e'
+// troppo larga e la seconda troppo stretta.
+const radice = c => c.split('-')[0]
+export const modificatoreDi = (c, classiSel) => classiSel.some(b => c !== b && radice(c) === radice(b))

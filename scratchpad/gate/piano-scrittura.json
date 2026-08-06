@@ -1,67 +1,71 @@
 {
- "Section|8775:197490": [
+ "Feedback|8836:146135": [
   [
-   "2894:47135",
-   "abstract/logo-Postepay+text",
-   ".content.display-pop",
-   "/pages/posteit/brand.shtml",
-   "6 resi, 1 firme, tag div"
+   "2228:19467",
+   "box-message/default/large",
+   ".box-messages.box-messages-large.mb-3",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 4 resi, 4 firme, tag div"
+  ]
+ ],
+ "Containment|11060:11040": [
+  [
+   "11861:10755",
+   "password/requirement",
+   ".box-rack.box-small.m-0",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 6 resi, 2 firme, tag div"
+  ]
+ ],
+ "Input|8827:18725": [
+  [
+   "2276:11091",
+   ".atom/slider-item/track",
+   ".form-range-track",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 3 resi, 1 firme, tag div"
   ],
   [
-   "3447:63563",
-   "abstract/my-poste",
-   ".content.display-pop",
-   "/pages/posteit-area/private/myposte/index.shtml",
+   "8841:165767",
+   ".atom/text-input/input-field/prefix",
+   ".input-group-addon",
+   "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
    "1 resi, 1 firme, tag div"
   ],
   [
-   "3988:100021",
-   "abstract/myposte-bacheca",
-   ".content.display-pop",
-   "/pages/posteit-area/private/myposte/bacheca.shtml",
-   "1 resi, 1 firme, tag div"
+   "3665:27860",
+   "file-upload",
+   ".dragging-upload",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 3 resi, 1 firme, tag div"
   ],
   [
-   "4028:131786",
-   "abstract/myposte-conti",
-   ".content.display-pop",
-   "/pages/posteit-area/private/myposte/bpol/conti.shtml",
-   "1 resi, 1 firme, tag div"
+   "2276:11142",
+   "slider",
+   ".container-range-slider",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 3 resi, 2 firme, tag div"
   ],
   [
-   "3416:10480",
-   "banner-campagna",
-   ".main-pills.main-pills-basic",
-   "/pages/posteit/scheda-default.shtml",
-   "5 resi, 1 firme, tag div"
+   "11753:16908",
+   "square-control",
+   ".square-control.square-control-check",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 10 resi, 1 firme, tag div"
   ],
   [
-   "3055:34208",
-   "hero/scheda-prodotto/base",
-   ".content.display-pop.concept-a",
-   "/pages/posteit/scheda-concept-a04-base.shtml",
-   "1 resi, 1 firme, tag div"
+   "5105:87947",
+   "text-field/OTP",
+   ".form-inline.form-otp",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 2 resi, 1 firme, tag div"
   ],
   [
-   "3110:49492",
-   "hero/scheda-prodotto/boxed",
-   ".content.display-pop.concept-a",
-   "/pages/posteit/scheda-concept-a05-boxed.shtml",
-   "1 resi, 1 firme, tag div"
-  ],
-  [
-   "3132:46073",
-   "hero/scheda-prodotto/elenco",
-   ".content.display-pop.concept-a",
-   "/pages/posteit/scheda-concept-a01-elenco.shtml",
-   "1 resi, 1 firme, tag div"
-  ],
-  [
-   "3132:45698",
-   "hero/scheda-prodotto/tabella",
-   ".content.display-pop.concept-a",
-   "/pages/posteit/scheda-concept-a03-tabella.shtml",
-   "1 resi, 1 firme, tag div"
+   "2054:1600",
+   "toggle/single/switch",
+   ".toggles",
+   "/pages/ui-elements-form.shtml",
+   "ancora SOLO-VETRINA (il kit non la rende in nessuna pagina di produzione, e va detto): 3 resi, 2 firme, tag div"
   ]
  ]
 }

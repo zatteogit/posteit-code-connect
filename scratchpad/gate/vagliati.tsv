@@ -1,14 +1,19 @@
 button/text/on-brand	.navbar-object	/pages/posteit/approfondimento.shtml,/pages/posteit/banner.shtml,/pages/posteit/brand.shtml,/pages/posteit/documentale.shtml,/pages/posteit/gamma.shtml,/pages/posteit/glossario.shtml,/pages/posteit/home.shtml,/pages/posteit/menu.shtml,/pages/posteit/milano-cortina.shtml,/pages/posteit/scheda-concept-a01-elenco.shtml,/pages/posteit/scheda-concept-a02-elenco-np.shtml,/pages/posteit/scheda-concept-a03-tabella.shtml,/pages/posteit/scheda-concept-a04-base.shtml,/pages/posteit/scheda-concept-a05-boxed.shtml,/pages/posteit/scheda-concept-a06-promo.shtml,/pages/posteit/scheda-concept-b01-elenco.shtml,/pages/posteit/scheda-concept-b02-elenco-np.shtml,/pages/posteit/scheda-concept-b03-tabella.shtml,/pages/posteit/scheda-concept-b04-boxed.shtml,/pages/posteit/scheda-concept-b05-base.shtml,/pages/posteit/scheda-default.shtml,/pages/posteit-area/appuntamenti/appuntamenti-home.shtml,/pages/posteit-area/assistenza/assistenza-chiamaci.shtml,/pages/posteit-area/assistenza/assistenza-home.shtml,/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml,/pages/posteit-area/cerca/cerca-mappa-risultati.shtml,/pages/posteit-area/cerca/cerca-mappa.shtml,/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml,/pages/posteit-area/cerca/cerca-risultati.shtml,/pages/posteit-area/cerca/cerca-spedizioni.shtml,/pages/posteit-area/cerca/cerca.shtml,/pages/posteit-area/hub-content/hub-indice.shtml,/pages/posteit-area/hub-content/hub-scheda.shtml,/pages/posteit-area/serv-online/serv-online-pagamenti.shtml,/pages/posteit-area/serv-online/serv-online-spedizioni.shtml
+.building-blocks/accordion/item	div#heading-accordion-item-01	/pages/posteit/scheda-default.shtml,/pages/posteit-area/assistenza/assistenza-chiamaci.shtml,/pages/posteit-area/iniziative/premium/premium.shtml,/pages/posteit-area/landing/landing.shtml,/pages/posteit-area/serv-online/serv-online-pagamenti.shtml,/pages/posteit-area/serv-online/serv-online-spedizioni.shtml
 .atom/table/caption	.caption	
+.atom/table/figcaption	.figcaption	
 .atom/steps/item	.step-content	/pages/posteit-area/cerca/cerca-spedizioni.shtml
 box-message/default/large	.box-messages.box-messages-large.mb-3	
 password/requirement	.box-rack.box-small.m-0	
 .atom/slider-item/track	.form-range-track	
-.atom/text-input/input-field/prefix	.input-group-addon.input-group-addon-prefix	
+.atom/text-input/input-field/prefix	.input-group-addon	
 file-upload	.dragging-upload	
+select	select#select-01	
 slider	.container-range-slider	
 square-control	.square-control.square-control-check	
+text-area/text-area	textarea#text-area-01	
 text-field/OTP	.form-inline.form-otp	
+toggle/element/checkbox-radio	input#toggle-01	
 toggle/single/switch	.toggles	
 .atom/modal-header	.modal-header	
 Modal	.modal.fade	

@@ -62,6 +62,17 @@ function trovaChromium() {
   throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
 }
 
+// Le pagine di PRODUZIONE, e — con `--anche-vetrina` — anche quelle di vetrina.
+//
+// La distinzione resta, e conta: la forza dell'ancora e' diversa e il cancello la
+// riporta. Ma «non rende in produzione» non vuol dire «non va modellato»: la
+// direttiva del 04/08 dice che tutto cio' che il kit rende, demo comprese, va in
+// Figma nella forma corretta. Cercando solo in produzione, diciassette famiglie
+// — modale, slider, upload, OTP, select, textarea, square-control, i toggle, le
+// didascalie di tabella — restavano senza ancora non perche' non ne abbiano una,
+// ma perche' la si cercava dove non c'e'.
+const VETRINA = process.argv.includes('--anche-vetrina')
+const eVetrina = p => basename(p).startsWith('ui-elements')
 function pagineProduzione() {
   const out = []
   const cammina = d => {
@@ -69,7 +80,7 @@ function pagineProduzione() {
       if (n.startsWith('__')) continue
       const p = join(d, n)
       if (statSync(p).isDirectory()) cammina(p)
-      else if (n.endsWith('.shtml') && !basename(n).startsWith('ui-elements')) out.push(p)
+      else if (n.endsWith('.shtml') && (VETRINA || !eVetrina(n))) out.push(p)
     }
   }
   cammina(join(KIT, 'pages'))
@@ -420,7 +431,13 @@ if (modo === 'proponi') {
   console.log(`\nPROPOSTA DI ANCORE — ${cand.length} candidati, ${pagine.length} pagine di produzione, larghezza ${LARGHEZZA}\n`)
   let senza = 0
   for (const c of cand) {
-    const hit = risultati[c.famiglia].filter(h => !h.errore).sort((a, b) => b.resi - a.resi || b.trovati - a.trovati)
+    // A parita' di resa la PRODUZIONE vince sulla vetrina: un'ancora di
+    // produzione e' piu' forte, e sceglierla non e' una preferenza estetica —
+    // e' il grado di prova che il cancello riporta.
+    const hit = risultati[c.famiglia].filter(h => !h.errore).sort((a, b) => {
+      const va = eVetrina(a.pagina) ? 1 : 0, vb = eVetrina(b.pagina) ? 1 : 0
+      return va - vb || b.resi - a.resi || b.trovati - a.trovati
+    })
     const err = risultati[c.famiglia].find(h => h.errore)
     if (err) { console.log(`  ✗ ${c.famiglia}\n      selettore non valido: ${err.errore}`); senza++; continue }
     if (!hit.length || hit[0].resi === 0) {
@@ -431,7 +448,8 @@ if (modo === 'proponi') {
     }
     console.log(`  ✓ ${c.famiglia}`)
     console.log(`      @ancora sel="${c.sel}" pagina="${hit[0].pagina}"`)
-    console.log(`      ${hit[0].resi} resi su quella pagina; ${hit.length} pagine di produzione lo rendono`)
+    console.log(`      ${hit[0].resi} resi su quella pagina; ${hit.length} pagine lo rendono`
+      + (eVetrina(hit[0].pagina) ? '  ⚠ SOLO-VETRINA' : ''))
   }
   console.log(`\n  ${cand.length - senza} ancore proposte, ${senza} senza riscontro in produzione.\n`)
   process.exit(senza ? 1 : 0)

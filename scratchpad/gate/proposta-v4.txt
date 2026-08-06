@@ -1,0 +1,58 @@
+
+PROPOSTA DI ANCORE — 23 candidati, 50 pagine di produzione, larghezza 1200
+
+  ✓ button/text/on-brand
+      @ancora sel=".navbar-object" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 35 pagine di produzione lo rendono
+  ✗ .building-blocks/accordion/item
+      `div#heading-accordion-item-01` non RENDE su nessuna pagina di produzione
+  ✗ .atom/table/caption
+      `.caption` non RENDE su nessuna pagina di produzione
+  ✗ .atom/table/figcaption
+      `.figcaption` non RENDE su nessuna pagina di produzione
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✗ box-message/default/large
+      `.box-messages.box-messages-large.mb-3` non RENDE su nessuna pagina di produzione
+  ✗ password/requirement
+      `.box-rack.box-small.m-0` non RENDE su nessuna pagina di produzione
+  ✗ .atom/slider-item/track
+      `.form-range-track` non RENDE su nessuna pagina di produzione
+  ✓ .atom/text-input/input-field/prefix
+      @ancora sel=".input-group-addon" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      1 resi su quella pagina; 9 pagine di produzione lo rendono
+  ✗ file-upload
+      `.dragging-upload` non RENDE su nessuna pagina di produzione
+  ✗ select
+      `select#select-01` non RENDE su nessuna pagina di produzione
+  ✗ slider
+      `.container-range-slider` non RENDE su nessuna pagina di produzione
+  ✗ square-control
+      `.square-control.square-control-check` non RENDE su nessuna pagina di produzione
+  ✗ text-area/text-area
+      `textarea#text-area-01` non RENDE su nessuna pagina di produzione
+  ✗ text-field/OTP
+      `.form-inline.form-otp` non RENDE su nessuna pagina di produzione
+  ✗ toggle/element/checkbox-radio
+      `input#toggle-01` non RENDE su nessuna pagina di produzione
+  ✗ toggle/single/switch
+      `.toggles` non RENDE su nessuna pagina di produzione
+  ✗ .atom/modal-header
+      `.modal-header` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✓ abstract/login
+      @ancora sel=".content" pagina="/pages/posteit-area/login/login.shtml"
+      4 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/search
+      @ancora sel=".content" pagina="/pages/posteit-area/cerca/cerca.shtml"
+      9 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .atom/top-menu-item
+      @ancora sel=".offcanvas-toggle" pagina="/pages/posteit/approfondimento.shtml"
+      3 resi su quella pagina; 36 pagine di produzione lo rendono
+  ✓ outcome
+      @ancora sel=".content" pagina="/pages/posteit-area/form-generic/form-esito-01.shtml"
+      5 resi su quella pagina; 1 pagine di produzione lo rendono
+
+  6 ancore proposte, 17 senza riscontro in produzione.
+
