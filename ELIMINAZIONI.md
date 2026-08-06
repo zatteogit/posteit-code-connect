@@ -8141,3 +8141,37 @@ Il 403 «Invalid token» della REST è **intermittente**: stesso token, stesso e
 tentativo successivo. Diagnosticato da una lettura sola come «l'utente ha ruotato il token»,
 che era falso. La lettura ora ha un backoff, e la regola è quella di sempre — *una misura sola
 non è una misura*, nemmeno quando il messaggio d'errore sembra dire una cosa precisa.
+
+---
+
+## Centodiciannovesimo (06/08): i due segnaposto, sostituiti con istanze remote
+
+Due commenti («inserire immagine da library esterna illustrazioni», «illustrazione da library
+esterna — vale ovunque») su due rettangoli grigi `#D9D9D9`: il `media-object` di `Media/Default`
+e il frame che si chiamava letteralmente *«bg-sidebar-profilo (segnaposto, 210px right bottom
+12)»* in `Offcanvas/Default · header=profilo`.
+
+Il kit dice quali immagini sono, e le ha su disco:
+- `assets-da/core/img/ico/ico-generic-business.png`, **91×83** — un disco con una valigetta;
+- `assets-da/core/img/bg/bg-sidebar-profilo@2x.png`, 420×290, usata come `background-size: 210px`
+  e `background-position: right bottom 12px` (core.css 12077-12081) → resa **210×145**.
+
+Trovate in `UI Library - Illustrazioni, icone, brand` (`search_design_system` con
+`includeLibraryKeys`) e inserite come **istanze di main remoti**, con la guardia che rifiuta
+tutto ciò che non è `remote: true`: `Badge-80x80/Info/Consulente` (80×80, ed è la stessa
+valigetta) e `Impostazioni` (230×160, scalata **con `rescale`** — non `resize` — a 210×146).
+Il badge **non** è stirato a 91×83: resta alla sua misura e si centra nello slot, perché
+un'illustrazione deformata sarebbe un difetto nuovo al posto di quello vecchio.
+
+> **`x` e `y` di un figlio sono relative al genitore.** Dopo aver posizionato il segnaposto a
+> `(338, 62)` dentro il pannello, ho scritto `istanza.x = seg.x` — che mette l'istanza a 338
+> *dentro* un frame largo 210, cioè fuori dal box. Lo screenshot mostrava il pannello senza
+> illustrazione, e `absoluteRenderBounds` era `null`: il nodo era visibile, dichiarato, con la
+> misura giusta, e **non renderizzava**. La verifica che serviva non era rileggere le proprietà
+> ma **guardare**: le proprietà tornavano tutte.
+
+**Da decidere, dichiarato invece che deciso**: il disco del kit è **giallo con valigetta
+marrone**, quello della library è **azzurro con valigetta gialla**. È lo stesso soggetto in due
+colorway. Qui la fedeltà al kit e la regola «le illustrazioni vengono dalla library» tirano in
+direzioni opposte; ho seguito la regola — il PNG del kit sta in `/img/ico/` e non nel DS, ed è
+il commento stesso a chiedere la library — ma la differenza va vista, non subita.
