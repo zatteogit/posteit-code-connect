@@ -5,8 +5,67 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 1200
   l'elemento misurato nel kit (265 gruppi di varianti esaminati)
 
   senza differenze di resa   11
-  con differenze di resa     21
-  solo differenze di modello 34
+  con differenze di resa     20
+  solo differenze di modello 35
+
+  ⚠ I dump di geometria non portano `nFigli`: il controllo sull'auto-layout della radice e' SOSPESO.
+    Senza quel dato riporterebbe come difetto anche un frame vuoto e un anello con l'arco.
+    Rifai i dump con la versione corrente di tools/gate/dump_geometria.js.
+
+ELASTICITA' — 16 famiglie da guardare
+
+  .atom/level-range/value
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        state=active → FIXED
+        state=default → HUG
+  list/file/item
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/rack/custom
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/list/item
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        family=check, state=default, tone=neutral, link=no → FIXED
+        family=arrow, state=default, tone=primary, link=no → FIXED
+        family=arrow, state=hover, tone=primary, link=no → FIXED
+        family=file, state=default, tone=primary, link=no → FIXED
+        family=file, state=default, tone=neutral, link=no → FIXED
+        family=bordered, state=first, tone=neutral, link=no → FIXED
+        family=bordered, state=rest, tone=neutral, link=no → FIXED
+        family=inline, state=default, tone=neutral, link=no → HUG
+  Table/Default
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/table/responsive-viewport
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  progress-bar-circle
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .atom/tag
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/default/small
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  tab/tab
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  abstract/logo-Postepay+text
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/advantage-detail-spec/boxed
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  hero-homepage
+      varianti con comportamento orizzontale diverso: FILL, FIXED
+        breakpoint=lg → FILL
+        breakpoint=md → FILL
+        breakpoint=sm → FILL
+        breakpoint=xs → FIXED
+  Footer
+      varianti con comportamento orizzontale diverso: FIXED, FILL
+        area=pubblica, breakpoint=md → FIXED
+        area=pubblica, breakpoint=sm → FILL
+        area=pubblica, breakpoint=xs → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=md → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=sm → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=xs → FILL
+  .atoms/social-icons
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/head-my-poste
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
 
 DIFFERENZE DI RESA
 
@@ -41,10 +100,6 @@ DIFFERENZE DI RESA
       variante piu' vicina: state=25%  (su 2 gruppi)
         · altezza 64 vs kit 32
         · raggio effettivo 0 vs kit 16
-  .atom/message/state   `.icon.icon-small-square.me-1`  /pages/posteit-area/iniziative/posteid/posteid.shtml
-      variante piu' vicina: state=success small  (su 4 gruppi)
-        · altezza 20 vs kit 32
-        · raggio effettivo 4 vs kit 16
   box-message/default/small   `.box-messages.box-messages-small`  /pages/posteit-area/iniziative/posteid/posteid.shtml
       variante piu' vicina: state=danger, breakpoint=lg  (su 1 gruppi)
         · altezza 48 vs kit 53.59
@@ -91,7 +146,7 @@ DIFFERENZE DI RESA
       variante piu' vicina: breakpoint=lg  (su 1 gruppi, scatola a profondità 4)
         · raggio effettivo 8 vs kit 0
 
-  (34 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
+  (35 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
 
 SENZA LA VARIANTE DEL BREAKPOINT MISURATO
 

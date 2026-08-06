@@ -5,11 +5,15 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 375
   l'elemento misurato nel kit (258 gruppi di varianti esaminati)
 
   senza differenze di resa   10
-  con differenze di resa     17
-  solo differenze di modello 35
+  con differenze di resa     16
+  solo differenze di modello 36
   saltate                    4
 
-ELASTICITA' — 22 famiglie da guardare
+  ⚠ I dump di geometria non portano `nFigli`: il controllo sull'auto-layout della radice e' SOSPESO.
+    Senza quel dato riporterebbe come difetto anche un frame vuoto e un anello con l'arco.
+    Rifai i dump con la versione corrente di tools/gate/dump_geometria.js.
+
+ELASTICITA' — 16 famiglie da guardare
 
   .atom/level-range/value
       varianti con comportamento orizzontale diverso: FIXED, HUG
@@ -32,51 +36,15 @@ ELASTICITA' — 22 famiglie da guardare
   Table/Default
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .building-blocks/table/responsive-viewport
-      4/4 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
-        position=none
-        position=start
-        position=middle
-        position=end
-  .building-blocks/table/responsive-viewport
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   progress-bar-circle
-      2/2 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
-        state=25%
-        state=100%
-  progress-bar-circle
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
-  progress-bar/item
-      6/6 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
-        tone=yellow, kind=standard
-        tone=yellow, kind=extra
-        tone=orange, kind=standard
-        tone=orange, kind=extra
-        tone=blue-light, kind=standard
-        tone=blue-light, kind=extra
   .atom/tag
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
-  .atom/message/state
-      4/4 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
-        state=error small
-        state=warning small
-        state=success small
-        state=info small
-  .atom/message/state
-      varianti con comportamento orizzontale diverso: FIXED, FILL
-        state=error small → FIXED
-        state=warning small → FIXED
-        state=success small → FIXED
-        state=info small → FILL
   box-message/default/small
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   tab/tab
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
-  .atoms/carousel-b-item
-      4/6 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
-        state=default, completion=none, breakpoint=xs
-        state=hover, completion=none, breakpoint=xs
-        state=default, completion=none, breakpoint=sm
-        state=hover, completion=none, breakpoint=sm
   abstract/logo-Postepay+text
       il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .building-blocks/advantage-detail-spec/boxed
@@ -129,10 +97,6 @@ DIFFERENZE DI RESA
       variante piu' vicina: state=25%  (su 2 gruppi)
         · altezza 64 vs kit 32
         · raggio effettivo 0 vs kit 16
-  .atom/message/state   `.icon.icon-small-square.me-1`  /pages/posteit-area/iniziative/posteid/posteid.shtml
-      variante piu' vicina: state=success small  (su 4 gruppi)
-        · altezza 20 vs kit 32
-        · raggio effettivo 4 vs kit 16
   .atom/carousel-servizio/sm-xs   `.keybtn.keybtn-large`  /pages/posteit/brand.shtml
       variante piu' vicina: .atom/carousel-servizio/sm-xs  (su 1 gruppi, scatola a profondità 3)
         · raggio effettivo 84 vs kit 8
@@ -163,7 +127,7 @@ DIFFERENZE DI RESA
       variante piu' vicina: breakpoint=xs  (su 1 gruppi, scatola a profondità 4)
         · raggio effettivo 8 vs kit 0
 
-  (35 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
+  (36 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
 
 SALTATE
 
