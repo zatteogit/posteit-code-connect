@@ -8283,3 +8283,36 @@ sua decisione era giusta.
 > c'è niente da correggere. Due errori che si sono annullati — la guardia ha protetto il file
 > per la ragione sbagliata, e senza la seconda lettura avrei scritto in atto una spiegazione
 > falsa di un esito giusto.
+
+---
+
+## Centoventitreesimo (06/08): l'ancora delle quattro varianti, e trovarla cambia la domanda
+
+Decisione dell'utente: **cercare l'ancora prima di ritirare**. Trovata per tutte e quattro, e
+non è quella che il nome delle varianti suggeriva.
+
+**`fill 1` e `fill 2` non sono un box pieno del kit.** Il markup che mostrano è
+`cards-detailed-bg-03.html:39-46`, e usa la **stessa classe** di `stroke`
+(`advantage-detail-spec advantage-detail-spec-boxed`). L'unica differenza vera: lì il valore è
+`fs-medium fw-bold` **senza `text-emphasis`**, quindi nero invece che blu. Il kit distingue il
+**valore in evidenza dal valore normale** — un booleano sul prezzo — non un fondo azzurro con
+raggio 16, che per questo elemento non esiste.
+
+**`myposte-bacheca-lg` e `-sm` sono un doppione di due famiglie che il file ha già.** Mostrano
+una «Ricevuta» con icona documento su fondo azzurro; nel kit è
+`box-rack bg-cyan` che contiene `ul.list-file > li.list-file-excel`
+(`right-side-offcanvas-bacheca.html:129-134`, `bacheca.shtml:287` e `:373`; `.bg-cyan` è
+`#F2F8FF !important`, core.css:8032). Cioè **`Box-Rack` + `list/file/item`**, entrambe già
+costruite e ancorate.
+
+> **Trovare l'ancora non conferma né smentisce il sospetto: cambia la domanda.** «Sono
+> inventate?» avrebbe avuto risposta *sì* per il fondo azzurro e *no* per il contenuto, e
+> nessuna delle due sarebbe stata utile. Con l'ancora in mano le domande diventano due, e sono
+> di natura diversa: `fill 1|2` chiedono di **spostare una distinzione dal contenitore al
+> testo** (un booleano «prezzo in evidenza»), le due bacheca chiedono di **ripuntare le istanze
+> a famiglie esistenti**. Ritirare tutto in blocco, che era l'ipotesi di partenza, avrebbe perso
+> una distinzione vera insieme a un doppione.
+
+Istanze al 06/08: `fill 1` = 6, `fill 2` = 39, `myposte-bacheca-lg` = 6, `-sm` = 1 — la maggior
+parte **ghost**, le vive su una page di disegno (`posteID - dashboard`). Scritto nella
+descrizione del set; l'esecuzione è la prossima decisione.
