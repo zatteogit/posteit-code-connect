@@ -8253,3 +8253,33 @@ sfondo né raggio 16 per questo elemento — **non hanno controparte**. È la st
 scritta nel template Code Connect (punto 1), e ritirarle o riancorarle è una decisione, non una
 misura. Scritta nella descrizione del set perché la prossima persona non debba rifare la
 ricerca per scoprire che non c'è niente da trovare.
+
+---
+
+## Centoventiduesimo (06/08): «perché quadrati?» — 52 rettangoli dietro altrettante pillole
+
+Il commento cadeva sull'etichetta di un `button/default/on-light` in Abstract. La prima lettura
+è stata sbagliata e vale la pena dirlo, perché era pulita e plausibile: **il `cornerRadius`
+della radice di tutte le famiglie bottone è `0`**, e per un momento è sembrato che l'intera
+famiglia rendesse squadrata contro il raggio 30 del kit.
+
+> **Il raggio non sta dove sta il nome.** La radice del componente è un contenitore
+> trasparente; la pillola è il figlio `wrap`, con `cornerRadius: 999`. Leggere il raggio sulla
+> radice dà `0` per **tutte** le famiglie, ed è la misura giusta di un nodo che non è quello che
+> si vede. Prima di attribuire un valore a una famiglia, guarda **quale nodo dipinge**.
+
+Il difetto vero è a valle: **60 istanze** di `button/default/on-light` portavano un **fill sulla
+radice** — 44 blu, 16 bianche — mentre il main la lascia trasparente. Risultato: un rettangolo
+a spigoli vivi grande quanto l'istanza (168×52) dietro la pillola (166×50), che spunta agli
+angoli. È esattamente ciò che si vede, ed è esattamente ciò che il commento diceva.
+
+Tolti **52**. Gli altri **8** li ha fermati la guardia, e la sua ragione era sbagliata mentre la
+sua decisione era giusta.
+
+> **`skipInvisibleInstanceChildren` fa sembrare vuota un'istanza intera.** La guardia diceva
+> «nessun figlio dipinge» e concludeva che quel fill fosse l'unico colore del bottone: falso —
+> i figli c'erano e dipingevano, ma il flag li nascondeva. Rileggendo con il flag **spento**, le
+> otto istanze risultano `visible: false`: sono nascoste, quindi il loro fill è **inerte** e non
+> c'è niente da correggere. Due errori che si sono annullati — la guardia ha protetto il file
+> per la ragione sbagliata, e senza la seconda lettura avrei scritto in atto una spiegazione
+> falsa di un esito giusto.
