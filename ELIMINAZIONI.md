@@ -8316,3 +8316,48 @@ costruite e ancorate.
 Istanze al 06/08: `fill 1` = 6, `fill 2` = 39, `myposte-bacheca-lg` = 6, `-sm` = 1 — la maggior
 parte **ghost**, le vive su una page di disegno (`posteID - dashboard`). Scritto nella
 descrizione del set; l'esecuzione è la prossima decisione.
+
+---
+
+## Centoventiquattresimo (06/08): il PDF degli asset, e il buco di copertura che scopre
+
+L'utente ha passato **«POSTE.IT | LINEA GUIDA ASSET GRAFICI»** (COM/Digital Media, lug-26, 58
+pagine) dicendo «forse ti è più chiara la questione concept a b». Lo era: chiarisce una cosa
+che avevo misurato giusta e interpretato stretta. Specifiche estratte in `ASSET-GRAFICI.md`.
+
+**Il concept è una proprietà dell'INTRO, non dei blocchi sotto.** La mia misura — «nessuna
+regola `.concept-a`/`.concept-b` tocca `.advantage-detail-spec`» — era corretta e rispondeva a
+una domanda più piccola di quella posta. Il documento dice che i concept sono **tre forme
+dell'introduzione**, e il kit le implementa: `.concept-a` ha **44** regole CSS, `.concept-b`
+ne ha **45**.
+
+| | dove | asset | forma |
+|---|---|---|---|
+| Concept A | pagine prodotto e gamma | 1 | immagine in un «balloon»; cerchio celeste #F2F8FF **del componente, da non produrre** |
+| Concept A PROMO | idem | 2 | balloon su desktop; a **XS** immagine orizzontale con sagoma ellittica **applicata dal componente** |
+| Concept B | prodotti di maggiore rilevanza; home e landing **dentro il Banner Carousel** | 4 | multilayer, immagine ancorata al vertice **basso-sinistro** |
+
+**Il buco**: il kit ha **6 pagine concept-a** (`a01`…`a06-promo`) e **5 concept-b**
+(`b01`…`b05`); in Figma le quattro famiglie `hero/scheda-prodotto/*` sono ancorate **tutte** a
+`.content.display-pop.concept-a`. **Concept B e Concept A PROMO non hanno famiglia.** E non
+sono varianti di colore: misurato sul DOM, il concept B ha fondo `#EEF0FF`, un `::after` alto
+29, padding `24/0/16/0` a xs contro `40/0/40/0` da sm, e altezza **572 a xs contro 370 a sm**.
+
+> **Una misura corretta può rispondere alla domanda sbagliata.** «Nessuna regola concept tocca
+> questo elemento» è vero e chiude la questione *per quell'elemento*; il commento però
+> riguardava la **tavola**, dove i concept sono l'asse che manca un piano più su. Il pin dice
+> dove guarda l'occhio, non a quale livello dell'albero sta la causa — e quando la risposta è
+> «qui non c'è niente», vale la pena chiedersi se la cosa cercata stia *sopra*.
+
+Tre fatti che il documento aggiunge e che nessuna sonda avrebbe trovato, perché **non stanno nel
+DOM**: la **nomenclatura** dei file
+(`<nomeComponente>-<nomeAsset>-<descrizione>@<scala>.<estensione>`), le **dimensioni e le aree
+focus** di ogni asset di ogni card, e il fatto che l'**area focus** sia una porzione dichiarata
+dell'immagine — «sempre visualizzata, in qualsiasi breakpoint». Quest'ultimo risponde ai due
+commenti sulle foto: l'inquadratura non è una scelta libera dove il documento la dichiara.
+
+> **Non tutta la verità del kit è nel kit.** Il metodo di questo progetto dice «verità = DOM
+> renderizzato», ed è giusto per ciò che il browser rende. Le misure degli asset descrivono
+> quello che il grafico deve **produrre**: il kit le assume e non le dichiara, e nessuna sonda
+> le avrebbe mai viste. La regola resta valida con un confine dichiarato — dove il DOM
+> contraddice il documento, vince il DOM.
