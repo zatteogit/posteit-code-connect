@@ -1416,6 +1416,32 @@ perché con l'ancora corretta le sue 4 varianti risultano giuste.
 > aveva già prodotto un verdetto sbagliato. La metà additiva **non è stata aperta**:
 > l'elenco qui sopra è ancora quello vecchio e va riletto sui rapporti nuovi.
 
+### ⚠ Stato dopo gli atti 102-103 (06/08): la lista MANCA va riletta, non eseguita
+
+**«Metà additiva — famiglie a cui l'asse MANCA» è un nome che porta dentro l'assunzione
+sbagliata.** Lo strumento misura *dove il kit scatta*; con **quale carrier** la libreria
+risponde è una decisione separata, e la gerarchia dice *modo prima di slot prima di
+variante*. Le prime tre voci lavorate danno tre esiti diversi e **nessuna** voleva un asse
+variante:
+
+| famiglia | esito |
+|---|---|
+| `.atom/divider/separator` | **nessun asse**: l'ancora prendeva un `div` di pillole invece di `hr.separator`. Voce cancellata. |
+| `.atom/level-range/value` | asse reale, ma è un **valore** → due variabili per modo (`component/level-range/value/padding-x{,-active}`), non varianti. ✅ fatto |
+| `button-group/default` | **risponde già** ai modi con una STRING per modo legata alla property `Size`. Aggiungerle un asse la peggiorerebbe. |
+
+E il difetto di test che ne esce, che vale per tutte e venti:
+
+> **Il test MANCA misura la presenza di un asse *variante*, non la responsività.** Cerca fra
+> i nomi delle varianti una `breakpoint=…`. Una famiglia che risponde al breakpoint nel modo
+> corretto — variabili per modo, STRING legate alle property — è per quel test
+> indistinguibile da una che non risponde affatto, e il rimedio che l'etichetta suggerisce
+> la **peggiorerebbe**. La domanda giusta è «risponde al breakpoint?», non «ha un asse?».
+
+**Quindi l'ordine di lavoro non è l'elenco**: per ogni famiglia, prima *l'ancora regge?*
+(due su tre non reggevano), poi *risponde già ai modi?*, poi *il carrier giusto è un valore
+per modo o davvero una variante?*. Solo l'ultimo caso costruisce varianti.
+
 ### Stato dopo l'atto 100 (06/08) — leggere prima di eseguire l'elenco qui sopra
 
 **I dump sono freschi**, con un pezzo di strada in più: `dump_geometria.js` sfondava i

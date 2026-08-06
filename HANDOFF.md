@@ -39,12 +39,25 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > sana: il dump del kit passa da **66 a 83 famiglie misurabili** perché nel frattempo
 > erano state scritte le ancore.
 >
+> ### ⚠ Aggiornamento (atti 102-103): quei «due assi già istruiti» erano uno solo, e non era un asse
+>
+> - `.atom/divider/separator` → **nessun asse**. L'ancora `.separator` prendeva un `div`
+>   di pillole; il divisore vero è `hr.separator`, identico alle quattro larghezze e senza
+>   nessuna media query. Ancora corretta, voce cancellata dalla lista.
+> - `.atom/level-range/value` → asse reale (xs 3/5, sm+ 8/8) ma è un **valore**: risolto con
+>   due variabili per modo, non con varianti. ✅ fatto.
+> - `button-group/default` → **risponde già** ai modi (STRING per modo legata alla property
+>   `Size`). Aggiungerle un asse la peggiorerebbe.
+>
+> **Il test MANCA misura la presenza di un asse *variante*, non la responsività** — quindi
+> la lista va **riletta**, non eseguita. Per ogni famiglia, in quest'ordine: *l'ancora
+> regge?* (due su tre non reggevano) → *risponde già ai modi?* → *il carrier è un valore per
+> modo o davvero una variante?*. Solo l'ultimo caso costruisce varianti.
+>
 > ### Da dove ripartire, in ordine
 >
-> 1. **Costruire i due assi già istruiti**, due varianti `xs | sm-md-lg` ciascuno:
->    `.atom/divider/separator` (a xs padding `0/12/8/12`, raggio 8, bordo solo sotto 8px;
->    da sm padding 0 e bordo 1 su quattro lati) e `.atom/level-range/value` (padding
->    `0/3` → `0/8`, larghezza 13,44 → 23,44).
+> 1. Leggere `scratchpad/gate/risponde-ai-modi.txt`: dice quali delle 20 rispondono già ai
+>    modi e vanno tolte dalla lista senza toccarle.
 > 2. **`Table/Default` solo dopo** aver spiegato il bordo 0 a xs: `.table-bordered`
 >    dichiara `border: 1px solid #c6c6c9` **senza media query**, quindi o la sonda pesca
 >    una tabella diversa a 375 (`misura_kit` prende la **prima resa** — è così che è nato

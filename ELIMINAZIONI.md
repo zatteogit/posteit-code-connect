@@ -7199,3 +7199,49 @@ somiglia in tutto a un difetto di composizione.
   segnaposto, non il padding. Separata dal lavoro di questo atto.
 - `state=active` è `FIXED` a 40 mentre `state=default` è `HUG`: un'altra incoerenza fra
   fratelli, con il kit che li fa entrambi guidati dal contenuto (20,66 e 13,44 a xs).
+
+## Centotreesimo atto (06/08): il test MANCA non vede la responsività fatta bene
+
+Preso `button-group/default`, la voce in cima alla lista per raggio d'azione (22 genitori,
+90 istanze). **Non le manca niente.**
+
+Il set ha due varianti su un asse `responsive = false | true`, e la sua descrizione dice come
+risponde al breakpoint: con `Responsive:component/button/group/responsive-size`, una **STRING
+per modo legata alla property `Size`** delle istanze di bottone (xs sotto i 992, come
+`.btn-responsive`). È esattamente il meccanismo che l'atto 102 ha appena scelto per
+`.atom/level-range/value`, cioè quello **corretto** — modo prima di variante.
+
+Il test di `scatti.mjs` cerca fra i nomi delle varianti una `breakpoint=…`. Non la trova, e
+conclude «la famiglia non ha un asse breakpoint».
+
+> **Il test MANCA misura la presenza di un asse variante, non la responsività.** Una
+> famiglia che risponde al breakpoint nel modo giusto — variabili per modo, STRING legate
+> alle property — è indistinguibile, per quel test, da una che non risponde affatto. E il
+> rimedio che l'etichetta suggerisce (aggiungere l'asse) la **peggiorerebbe**: sostituirebbe
+> un meccanismo che si risolve da solo con varianti da tenere allineate a mano, su una
+> famiglia con 90 istanze.
+>
+> È la stessa forma dei difetti degli atti 100-102, al livello del *test* invece che
+> dell'ancora o del dato: la domanda posta non è la domanda che interessa. «Ha un asse
+> breakpoint?» è una proprietà della forma; «risponde al breakpoint?» è la proprietà che
+> conta, e le due divergono proprio sulle famiglie fatte bene.
+
+### E il kit, per la cronaca, non chiede comunque un asse breakpoint qui
+
+L'ancora `sel=".btn-container"` rende **37 esemplari** sulla pagina, e `misura_kit` prende il
+primo — che porta `mt-md-3`, una utility Bootstrap. Il «cambio» misurato (margine
+`0/0/8/0` → `0/0/0/0` → `16/0/0/0`) è in parte quella utility, non il componente. La sola
+regola responsive su `.btn-container` stesso è `margin-bottom: 8px` dentro
+`@media (max-width:767px)` — e un **margine sta fuori dal border box**, quindi in Figma
+appartiene al contenitore che impila, non al componente.
+
+Tutto il resto della responsività sta su **classi modificatrici**, e il kit ne ha la matrice
+completa: `left|right|center|flow` senza banda più `{xs,sm,md,lg}-{left,right,center,flow}`.
+Uso in produzione: `left` 140, `center` 74, `xs-center` 29, `right` 10, `sm-right`/`md-right`/
+`lg-right` 9 ciascuno (gli **stessi** 9 elementi che dicono «a destra da sm in su» con tre
+classi — la non-mobile-first di nuovo), `flow` 7, `xs-left` 6.
+
+Quindi l'allineamento è un **asse vero** (cambia il layout: float e text-align), e la sua
+variazione per banda è di nuovo una **STRING per modo legata alla property**, non un asse
+breakpoint. Il lavoro qui non è «aggiungere l'asse breakpoint» ma «aggiungere l'asse
+allineamento» — che è un'altra voce, e non stava nella lista.
