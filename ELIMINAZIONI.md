@@ -7431,3 +7431,53 @@ scorrimento arancione, `border-right: 2px solid #E47701` da
 `.table-responsive.table-overflow-end` — classe che il **JS aggiunge** quando la tabella
 straborda (`poste-it.js:613-628`). Si vede nello screenshot a 375. Da controllare se
 `.building-blocks/table/responsive-viewport` lo modella.
+
+## Centosettesimo (06/08): `advantage-detail-spec/boxed`, e la descrizione che si ri-codifica a ogni scrittura
+
+Terza famiglia «guardando». **Scatto reale, e per la terza volta l'ancora era sporca.**
+
+L'ancora era `sel=".advantage-detail-spec.mb-3.mb-sm-2"`, cioè con dentro due **utility di
+margine Bootstrap** — e `mb-3`/`mb-sm-2` cambiano col breakpoint (16 → 8). Il margine
+dell'istanza *su quella pagina* finiva così nella firma del componente come se fosse suo. È
+la stessa firma di `button-group/default` (`mt-md-3`): il generatore di ancore prende il
+selettore dal template Code Connect, e i template portano le utility.
+
+Tolte quelle, la misura è pulita e lo scatto resta: su 9 esemplari il **padding verticale**
+fa **4 a xs e 16 da sm**; l'orizzontale resta 4 ovunque; raggio 8, bordo, tipografia e altezza
+non cambiano. Confermato sulle dichiarazioni: base `padding: 1rem 0.25rem`
+(`core.css:11629-11645`), e `@media (max-width:767px){ .advantage-detail-spec-boxed{ padding:
+0.25rem } }` (`:13118`).
+
+È un **valore**, quindi `component/advantage-detail-spec/boxed/padding-y` (4 · 16 · 16 · 16)
+legato a `paddingTop`/`paddingBottom` — e **solo su `type=stroke`**, che è l'unica delle 5
+varianti a corrispondere all'elemento ancorato: la descrizione avverte già che le altre quattro
+(`fill 1`, `fill 2`, `myposte-bacheca-lg/sm`) non hanno una classe nel DLS. Ancora corretta in
+`.advantage-detail-spec-boxed`, che è anche più preciso di `.advantage-detail-spec` (quello
+prende pure il gemello `/riga`).
+
+### La trappola nuova, e me la sono fatta da solo
+
+Scritta la descrizione concatenando quella **grezza** letta da Figma, l'ancora si è rotta a
+metà: `sel` si estraeva e `pagina` no. Causa: **Figma memorizza le descrizioni con le entità
+HTML, e una lettura-modifica-scrittura ne aggiunge uno strato ogni volta.** Il `&quot;` che
+c'era diventa `&amp;quot;`; il decodificatore ne scioglie **uno solo** per passata (perché
+`&amp;` va sciolto per ultimo, e sciogliendolo ricrea l'entità sotto).
+
+> **Il difetto non annuncia sé stesso, e si rompe a metà.** Il `sel` che avevo appena scritto
+> in chiaro veniva codificato una volta ed era leggibile; il `pagina` che veniva dal testo
+> vecchio ne aveva due ed era muto. Un'ancora mezza viva è peggio di una morta: `--verifica`
+> la conta come presente.
+
+E la profondità non era due ma **tre**: la descrizione era già doppiamente codificata *prima*
+che la toccassi — le sessioni precedenti hanno fatto lo stesso read-modify-write. Quindi il
+problema è latente su qualunque descrizione già riscritta almeno una volta in questo file.
+
+**La regola, che vale per ogni scrittura futura**: *decodificare fino al punto fisso prima di
+modificare, e riscrivere sempre in chiaro.* Una passata sola non basta e non c'è modo di
+saperlo guardando il testo — si itera finché non cambia più, con un tetto, e si controlla che
+converga. Verificate le tre descrizioni toccate oggi: ora tutte a **codifica singola**.
+
+Riparato anche un residuo dello stesso guasto: `.atom/divider/separator` aveva **due
+`pagina=`** sulla stessa riga `@ancora`, perché la rimozione della vecchia non aveva agganciato
+(era codificata quando ci ho provato). Il parser prende la prima, quindi funzionava — ma
+funzionava per fortuna.
