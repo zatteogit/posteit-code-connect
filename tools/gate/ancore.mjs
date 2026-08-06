@@ -126,10 +126,75 @@ function pulisci(fatte) {
 // ─────────────────────────────────────────────────────────────────────────────
 const modo = process.argv.includes('--verifica') ? 'verifica'
   : (process.argv.includes('--cerca') ? 'cerca'
-  : (process.argv.includes('--proponi') ? 'proponi' : null))
+  : (process.argv.includes('--proponi') ? 'proponi'
+  : (process.argv.includes('--dai-template') ? 'dai-template' : null)))
 if (!modo) {
-  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<selettore>" | --proponi <file.tsv> [--larghezza=1200]')
+  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<sel>" | --proponi <file.tsv> | --dai-template [--larghezza=1200]')
   process.exit(2)
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// --dai-template: i selettori NON si indovinano, si estraggono
+//
+// I 256 template Code Connect sono la misura accumulata delle sessioni passate:
+// ciascuno dichiara `// component=`, il `node-id`, il file CSS sorgente e — quel
+// che conta qui — **le classi che il componente emette**. Per `link/default` il
+// template dice `['btn','btn-xs','btn-default','btn-link']` e annota pure che è
+// la forma dominante nel kit (32 occorrenze contro 2). Chi scrive l'ancora a
+// mano rifà, peggio, un lavoro già fatto.
+//
+// Si prendono solo le classi LETTERALI: le variabili (`sizeClass`, `stateClass`,
+// `typeClass`) sono per-variante, e un'ancora di famiglia deve identificare la
+// famiglia, non una sua variante.
+// ─────────────────────────────────────────────────────────────────────────────
+if (process.argv.includes('--dai-template')) {
+  const CC = join(ROOT, 'code-connect')
+  const file = []
+  const cammina = d => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) cammina(p); else if (n.endsWith('.figma.ts')) file.push(p) } }
+  cammina(CC)
+  const righe = [], senza = []
+  for (const f of file.sort()) {
+    const t = readFileSync(f, 'utf8')
+    const comp = /^\/\/\s*component=(.+)$/m.exec(t)
+    if (!comp) { senza.push([relative(ROOT, f), 'senza `// component=`']); continue }
+    const nome = comp[1].trim()
+    // Solo le stringhe che sono DAVVERO nomi di classe. Un `const classes` contiene
+    // anche ternari (`fullWidthAtXs ? 'btn-xs-expand' : ''`) e stringhe vuote: al
+    // primo tentativo ne è uscito `a.btn.btn-xs-expand., truncate ? . :`, che non è
+    // un selettore ed è comunque una classe per-variante, non della famiglia.
+    const nomeClasse = c => /^[a-z][a-z0-9-]*$/.test(c)
+    let classi = []
+    const arr = /const classes\s*=\s*\[([^\]]*)\]/.exec(t)
+    if (arr) {
+      // I ternari sono modificatori OPZIONALI (`fullWidthAtXs ? 'btn-xs-expand' : ''`):
+      // stanno nel template perché una property può accenderli, non perché la
+      // famiglia li abbia sempre. In un'ancora di famiglia sono rumore, e sono
+      // nomi di classe validi — quindi nessun filtro sulla forma li scarta.
+      const senzaTernari = arr[1].replace(/[A-Za-z_$][\w$]*\s*\?[^,]*:[^,]*/g, '')
+      classi = [...senzaTernari.matchAll(/'([^']*)'/g)].map(m => m[1]).filter(nomeClasse)
+    }
+    if (!classi.length) {
+      // ⚠ `indexOf('example')` trova PRIMA `icon.executeTemplate().example`, che sta
+      // nel corpo di quasi ogni template: da lì usciva `class="icon"` come ancora di
+      // tre famiglie diverse. La chiave dell'oggetto è `example:`, coi due punti.
+      const es = t.search(/^\s*example:/m)
+      const cl = /class="([^$"]+)"/.exec(es >= 0 ? t.slice(es) : t)
+      if (cl) classi = cl[1].split(/\s+/).filter(nomeClasse)
+    }
+    if (!classi.length) { senza.push([nome, 'nessuna classe letterale nel template']); continue }
+    // NIENTE tag. Il primo `<…` dopo `example` è spesso un figlio — su
+    // `link/default` è lo `<span class="icon">`, e ne usciva `span.btn.btn-link`,
+    // cioè un selettore che non trova niente. Le classi bastano a identificare la
+    // famiglia; il tag, dove serve davvero, si aggiunge a mano dopo averlo visto.
+    righe.push([nome, classi.map(c => '.' + c).join('')].join('\t'))
+  }
+  console.log(righe.join('\n'))
+  if (senza.length) {
+    console.error(`\n${senza.length} template senza classi estraibili (vanno guardati a mano):`)
+    for (const [a, b] of senza) console.error(`  ${a} — ${b}`)
+  }
+  console.error(`\n${righe.length} selettori estratti da ${file.length} template.`)
+  process.exit(0)
 }
 
 if (modo === 'proponi') {

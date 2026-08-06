@@ -5648,3 +5648,58 @@ lì dentro si rompe in silenzio. La decodifica va fatta prima di ogni parsing, e
 `node tools/gate/ancore.mjs --verifica` → **10 su 10 verificate, 0 rotte**. Il ratchet
 gira: da qui in avanti ogni ancora scritta sposta una famiglia da «non guardata» a
 «misurata», e il numero si vede senza doverlo chiedere a nessuno.
+
+---
+
+## Ottantaduesimo atto (05/08, notte): i template sapevano già, e la prova a risposta nota dice quanto
+
+Domanda dell'utente, mentre scrivevo le ancore a mano: **«ma i file di Code Connect non
+possono aiutarti in questo?»**. Sì, e sono una fonte migliore di quella che stavo
+usando. Ogni template dichiara `// component=`, il `node-id`, il file CSS sorgente **e
+le classi che il componente emette**. Per `link/default` dice
+`['btn','btn-xs','btn-default','btn-link']` e annota pure che è la forma dominante nel
+kit — 32 occorrenze contro 2. Io avevo scritto `.btn.btn-link`: risolve, ed è **meno
+preciso di quanto il repo già sapeva**.
+
+> **Prima di dedurre una cosa, chiedi se qualcuno l'ha già scritta.** I 256 template
+> sono la misura accumulata delle sessioni passate, per famiglia, verificata quando è
+> stata scritta. Ricavare l'ancora a mano non era lavoro in più: era lo stesso lavoro,
+> rifatto peggio e senza le note.
+
+### Ma un estrattore va misurato, non creduto
+
+Avevo dieci ancore scritte a mano e **verificate contro il kit renderizzato**: una
+prova a risposta nota già pronta. Il primo estrattore ne prendeva **4 su 10**, e
+sbagliava sempre allo stesso modo:
+
+- `t.indexOf('example')` trovava **prima** `icon.executeTemplate().example`, che sta
+  nel corpo di quasi ogni template: da lì usciva `class="icon"` come ancora di **tre
+  famiglie diverse**. La chiave dell'oggetto è `example:`, coi due punti;
+- i ternari (`fullWidthAtXs ? 'btn-xs-expand' : ''`) entravano nelle classi, perché
+  sono nomi di classe validi e nessun filtro sulla forma li scarta. Sono modificatori
+  **opzionali**: stanno nel template perché una property può accenderli, non perché la
+  famiglia li abbia sempre;
+- e il tag preso dal primo `<…` dopo `example` era quello di un **figlio** — su
+  `link/default` lo `<span class="icon">`, che produceva `span.btn.btn-link`, un
+  selettore che non trova niente.
+
+Corretti i tre, l'estrattore va a **7 su 10 usabili, 3 troppo generiche, 0 assurde**.
+E la debolezza che resta è **sistematica, non casuale**: dove la classe che distingue
+la famiglia vive in un `getEnum` (`{primary:'btn-primary', secondary:'btn-secondary'}`)
+invece che in un letterale, esce solo `.btn`. Quelle restano a mano — ed è la ragione
+per cui l'estrattore **propone** e non decide.
+
+### La catena, e i numeri
+
+`--dai-template` → **138 selettori** da 256 template · `--proponi` → **115 rendono in
+produzione**, con la pagina che ne rende di più già scritta in forma `@ancora` · poi la
+revisione, poi la scrittura, poi `--verifica`.
+
+I **23 senza riscontro** non sono errori: sono `select`, `slider`, `file-upload`,
+`text-field/OTP`, `square-control`, i toggle, `.atom/table/caption` — cioè quasi
+esattamente l'elenco che il censimento di fedeltà aveva marcato **solo-vetrina**. Lo
+strumento ci arriva da solo, per un'altra strada, e questo vale più della lista.
+
+Due sfumature che solo il rendering fa vedere: `select` (`.select-wrapper`) **sta nel
+DOM di 4 pagine di produzione e non rende**, e `.atom/steps/item` di una. Un'ancora
+presa dal markup le avrebbe chiamate produzione.
