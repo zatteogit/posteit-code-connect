@@ -192,6 +192,29 @@ const raffina = (a, b) => {
   return out
 }
 const ordina = a => a.slice().sort((x, y) => BANDE.findIndex(b => b[0] === x.split('-')[0]) - BANDE.findIndex(b => b[0] === y.split('-')[0]))
+
+// ⚠ UNA VARIANTE `md` COPRE md E lg — è la cascata di Bootstrap, ed è la
+// convenzione di denominazione scelta per questa libreria («nomi semplici +
+// cascata nel modo»). Confrontando le ETICHETTE, `Footer` con varianti
+// `xs | sm | md` risultava diverso dal kit `xs | sm | md-lg`: sono la stessa
+// cosa scritta in due modi, e la famiglia era GIÀ giusta. Il confronto si fa
+// sui TAGLI — dove comincia una variante nuova — non su come si chiamano.
+const aPartizione = valori => {
+  const idx = BANDE.map(([b]) => b)
+  // Ogni valore vale per la banda MINORE che nomina: `lg-md-sm` comincia a sm.
+  const inizi = [...new Set(valori.map(v => Math.min(...v.split('-')
+    .map(x => idx.indexOf(x)).filter(i => i >= 0))))].filter(i => i >= 0).sort((a, b) => a - b)
+  if (!inizi.length) return []
+  const out = []
+  for (let k = 0; k < inizi.length; k++) {
+    const fine = k + 1 < inizi.length ? inizi[k + 1] : idx.length
+    out.push(idx.slice(inizi[k], fine).join('-'))
+  }
+  // Se la prima variante non parte da xs, le bande sotto non sono coperte: si
+  // dichiara, invece di far finta che il primo gruppo cominci da xs.
+  if (inizi[0] > 0) out.unshift('(scoperto:' + idx.slice(0, inizi[0]).join('-') + ')')
+  return out
+}
 const disallineate = []
 for (const r of misurabili) {
   const g = geo.get(r.nome)
@@ -205,10 +228,13 @@ for (const r of misurabili) {
   // l'asse porta l'unica cosa che quel componente ha da dire, e «di troppo» sarebbe
   // esattamente il verdetto sbagliato.
   if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint`])
-  else if (g.haAsse && !kitCambia) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
-  else if (g.haAsse && kitCambia && ordina(g.gruppi).join(' | ') !== r.asseKit.join(' | ')) {
-    const troppe = g.gruppi.length - r.asseKit.length
-    disallineate.push([r.nome, 'DIVERSO', `Figma ${ordina(g.gruppi).join(' | ')}  ·  kit ${r.asseKit.join(' | ')}` + (troppe > 0 ? `   (${troppe} variante${troppe > 1 ? ' di troppo per riga' : ' di troppo per riga'})` : '')])
+  else if (g.haAsse && !kitCambia && aPartizione(g.gruppi).length > 1) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
+  else if (g.haAsse && kitCambia) {
+    const figma = aPartizione(g.gruppi)
+    if (figma.join(' | ') !== r.asseKit.join(' | ')) {
+      const troppe = figma.length - r.asseKit.length
+      disallineate.push([r.nome, 'DIVERSO', `Figma ${ordina(g.gruppi).join(', ')} → ${figma.join(' | ')}  ·  kit ${r.asseKit.join(' | ')}` + (troppe > 0 ? `   (${troppe} in piu' per riga)` : '')])
+    }
   }
 }
 if (disallineate.length) {

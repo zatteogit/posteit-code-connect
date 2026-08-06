@@ -6697,3 +6697,116 @@ funziona comunque — né `node.visible` né `resolveForConsumer(nodo)` si rival
 dopo un tick. Il salva-e-ripristina però ha funzionato (`explicitVariableModes` è tornato
 `{}` verificato in chiamata separata), quindi la tecnica resta disponibile per quando
 servirà davvero: sui componenti singoli e sui set non pinnati.
+
+## Novantanovesimo atto (06/08): meno varianti responsive, e il conto di quante misure servono per dirlo
+
+Direttiva: **«Bisogna seguire il kit: in Figma vanno create meno varianti responsive
+possibile.»** La lista da cui sono partito — le famiglie il cui asse `breakpoint` risultava
+inerte — era pronta dal giro precedente. **Era sbagliata, e la prima cosa fatta è stata
+smentirla.**
+
+### Il difetto: escludere una proprietà è cieco solo in un regime
+
+`scatti.mjs` teneva larghezza e altezza **fuori** dalla firma, con la ragione scritta nel
+file: su un contenitore la larghezza è quella del `.container`, cioè una proprietà della
+pagina e non del componente. Vero per una card, per una tabella, per un box messaggio.
+Falso per un **pallino di carosello**, dove la scatola *è* tutto il rendering:
+`.slick-dots li button` passa da 16×13,2 a 46×8 fra xs e sm (`core.css:7356`, e ancora 46×6
+a md — la non-monotonia sembrava un fotogramma di transizione e invece è nel CSS). Con la
+scatola fuori dalla firma, il kit «non cambiava mai» e `.atoms/carousel-b-item` stava fra
+gli assi da cancellare.
+
+> Escludere una proprietà dal confronto è sempre una scelta valida in un dominio e cieca in
+> un altro. Dichiararla non basta: va **ricontrollata sul caso**. Lo strumento scriveva
+> perfino `«Di troppo» è quindi una DOMANDA, non un verdetto` — e io l'avevo letta come
+> verdetto.
+
+Il discriminante non è il nome della famiglia ma la **larghezza misurata**: un elemento
+fluido ha quattro larghezze diverse alle quattro bande. La regola sbaglia su un fluido che
+per caso si ripete — e sbaglia **tenendo** una variante invece di cancellarla: l'errore cade
+dal lato recuperabile, che è il criterio con cui è stata scelta.
+
+### La metà che mancava: `riflusso.mjs`
+
+Una composizione cambia forma senza che una sola proprietà della radice si muova. Le colonne
+di un footer passano da quattro affiancate a una impilata e il `<footer>` resta largo quanto
+il container, alto quanto il contenuto, senza padding né bordi diversi. **`Footer` cambia
+impaginazione al SETTIMO livello di discendenza, e ha 169 istanze vive**: era in cima alla
+lista dei «di troppo».
+
+La profondità della sonda **è un parametro del risultato**: 2 livelli davano 1 famiglia su
+10 che rifluisce, 4 ne davano 2, 7 quattro, e da 7 a 12 la risposta non si muove più. Un
+«non cambia» ottenuto senza guardare dove il cambiamento vive non è una prova.
+
+### Tre difetti della sonda, tutti della stessa forma
+
+Ognuno è una lettura che discrimina in un regime ed è rumore nell'altro — cioè lo stesso
+errore di `scatti`, ripetuto un livello più sotto, tre volte:
+
+1. **la frazione cambia anche senza riflusso**, se il figlio ha larghezza intrinseca in un
+   genitore fluido (l'icona di `box-message` sta a 82% a xs e a 90% a lg senza che si sia
+   mosso niente): dichiarava riflusso su 4 famiglie su 6;
+2. **la larghezza assoluta cambia sempre**, se il figlio è fluido: proponeva **quattro**
+   varianti per `list/file/item`, cioè esattamente il verdetto che questo giro esiste per
+   evitare;
+3. un figlio fluido con **rientro costante** ha frazione che deriva piano — 0,96 · 0,98 ·
+   0,99 — né uguale né regola nuova.
+
+Regola che ne esce: due bande stanno insieme se la larghezza **assoluta** è uguale OPPURE la
+**frazione** è uguale OPPURE lo **scarto** genitore−figlio è uguale. Nessuna delle tre, da
+sola, distingue «regola nuova» da «stessa regola, contenitore diverso».
+
+### La cascata, e quattro famiglie che erano già giuste
+
+Il join Figma ⇄ kit confrontava le **etichette**. Ma una variante `md` copre md **e** lg —
+è la cascata di Bootstrap ed è la convenzione scelta per questa libreria. Confrontando i
+nomi, `Footer` con varianti `xs | sm | md` risultava diverso dal kit `xs | sm | md-lg`:
+sono la stessa cosa scritta in due modi. Il confronto si fa sui **tagli**, non sulle
+etichette — e così `Footer`, `Footer-MiCo`, `.atoms/carousel-b` e `box-message/default/medium`
+escono dalla lista dei disallineati: erano già corrette (19 → 15).
+
+### Il risultato di misura, che è la risposta alla direttiva
+
+83 famiglie ancorate, quattro larghezze, due misure indipendenti. **Il kit non chiede quasi
+mai quattro varianti**: 41 famiglie non rifluiscono affatto, e delle 42 che rifluiscono solo
+**sei** hanno bisogno di quattro bande distinte. La forma più frequente è `xs | sm-md-lg`
+(due varianti) seguita da `xs | sm | md-lg` (tre).
+
+### Eseguito: −38 varianti, zero istanze rotte
+
+| famiglia | prima | dopo | perché |
+|---|---|---|---|
+| `box-message/default/small` | 16 | 4 | pad 8/8/8/50,4 · raggio 8 · h **53,59 costante** · 1 riga: nulla si muove |
+| `tab/tab` | 8 | 2 | h 73,84 costante; l'unica differenza è il `margin-bottom` 8→16, che sta **fuori** dal componente |
+| `list/file/item` | 6 | 3 | fluido con rientro costante, nessun riflusso |
+| `Card/bg/stretch` · `Card/detailed/bg-stretch` · `media-wizard` | 4 | 2 | kit `xs \| sm-md-lg` |
+| `pill-showcase` · `banner-campagna` | 8 | 6 | kit `xs \| sm-md \| lg` |
+| `abstract/vol` | 8 | 6 | kit `xs \| sm \| md-lg` |
+| `abstract/myposte-conti` · i 4 `hero/scheda-prodotto/*` | 4 | 3 | kit `xs \| sm \| md-lg` |
+
+Le 8 istanze che stavano sulle varianti rimosse sono passate per `swapComponent` sull'erede
+con gli **stessi altri assi** (guardia: si rifiuta se un'orfana non ha erede). Verificato in
+chiamata pulita: **zero istanze orfane in tutto il file**.
+
+**I pin del modo restano** dove la variante ne aveva uno: una variante che dopo la fusione
+copre due bande continua a rendere alla propria, ed è ciò che la tiene leggibile sulla
+tavola. Sui tre set collassati a un asse solo il pin è stato **tolto**, perché lì non
+descriveva più un breakpoint — stessa correzione della barra carrello del 01/08.
+
+### Due cose trovate di rimbalzo, da non perdere
+
+- **`Card/bg/config-01-stretch` non è misurabile a xs, e non per un `hidden-xs`.** A xs il
+  kit **toglie `mode-ctaset` dalla lista di classi** (via JS): l'elemento è lo stesso nodo
+  DOM, ma l'ancora chiede quella classe e a 375 non trova niente. L'ancora è
+  **sovra-specificata** e va accorciata prima di poter giudicare l'asse. È un modo nuovo in
+  cui un'ancora può essere sbagliata: non punta alla cosa sbagliata, punta alla cosa giusta
+  **in uno stato solo**.
+- **`.atoms/carousel-b-item` ha l'asse giusto e i numeri sbagliati su entrambe le bande**:
+  Figma dà 14/20×10 a xs e 46×7 a sm, il kit 16/28×13,2 a xs e 46×**8** a sm (e 46×6 a md).
+  Nuova voce di backlog, separata dal ciclo degli assi.
+
+> **La guardia ha fermato una mia scrittura, ed è il pezzo che vale.** Su `tab/tab` avevo
+> scritto «attese 4 varianti da tenere»: erano 2 (lg × due valori di `align`). Lo script si
+> è rifiutato invece di cancellare sei varianti sulla mia aritmetica. Una guardia che
+> ricalcola ciò che l'autore ha già contato non è ridondanza: è l'unico punto in cui un
+> errore di conteggio si ferma prima di diventare una cancellazione.

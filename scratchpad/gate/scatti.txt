@@ -43,43 +43,44 @@ DOVE IL KIT CAMBIA — 64 famiglie misurate alle quattro larghezze
   xs-sm | md | lg                1 famiglie
       hero-homepage
 
-ASSE BREAKPOINT: FIGMA ⇄ KIT — 32 famiglie disallineate
+ASSE BREAKPOINT: FIGMA ⇄ KIT — 33 famiglie disallineate
 
-  MANCA  (6)
-      button-group/default                           il kit cambia (xs-sm | md-lg) e la famiglia non ha un asse breakpoint
-      Card/comparison/default                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+  MANCA  (14)
+      .pattern/card/news                             il kit cambia (xs | sm | md | lg) e la famiglia non ha un asse breakpoint
+      button-group/default                           il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+      Card/comparison/default                        il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+      button-group/chip                              il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      progress-bar/item                              il kit cambia (xs-sm-md | lg) e la famiglia non ha un asse breakpoint
+      .building-blocks/level-range                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
       .atom/level-range/value                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      Tile/Default                                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+      .building-blocks/tile/content                  il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
       .atom/divider/separator                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
       Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha un asse breakpoint
       .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-  DI TROPPO  (11)
-      .atoms/carousel-b-item                         2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
-      list/content                                   1 varianti di breakpoint (lg-md-sm) ma il kit non cambia mai sulle proprieta' misurate
-      Card/bg/config-01-stretch                      4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
-      box-message/default/medium                     2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
-      list/file/item                                 2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
-      tab/tab                                        4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
-      Footer                                         3 varianti di breakpoint (xs, sm, md) ma il kit non cambia mai sulle proprieta' misurate
-      Footer-MiCo                                    3 varianti di breakpoint (xs, sm, md) ma il kit non cambia mai sulle proprieta' misurate
-      box-message/default/small                      4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
-      .atoms/carousel-b                              2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
-      media-wizard                                   4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
+      .atoms/carousel-arrows                         il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
+  DI TROPPO  (4)
+      list/content                                   1 varianti di breakpoint (lg-md-sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
+      list/file/item                                 2 varianti di breakpoint (xs, sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
+      tab/tab                                        4 varianti di breakpoint (xs, sm, md, lg) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
+      box-message/default/small                      4 varianti di breakpoint (xs, sm, md, lg) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
   DIVERSO  (15)
-      .pattern/card/picture/mosaic-stretch           Figma xs | sm | lg  ·  kit xs | sm-md-lg
-      pill-showcase                                  Figma xs | sm | md | lg  ·  kit xs | sm-md | lg
-      Card/bg/stretch                                Figma xs | sm | md | lg  ·  kit xs | sm-md-lg
-      banner-campagna                                Figma xs | sm | md | lg  ·  kit xs-sm-md | lg
-      box-message/head-my-poste                      Figma md-xs | lg-sm  ·  kit xs | sm-md-lg
-      Card/detailed/bg-stretch                       Figma xs | sm | md | lg  ·  kit xs | sm-md-lg
-      Card/call/default                              Figma xs | sm | md | lg  ·  kit xs | sm-md | lg
-      abstract/myposte-bacheca                       Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      hero-homepage                                  Figma xs | sm | md | lg  ·  kit xs-sm | md | lg
-      abstract/myposte-conti                         Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      abstract/vol                                   Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      hero/scheda-prodotto/base                      Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      hero/scheda-prodotto/elenco                    Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      hero/scheda-prodotto/boxed                     Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
-      hero/scheda-prodotto/tabella                   Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      .pattern/card/picture/mosaic-stretch           Figma xs, sm, lg → xs | sm-md | lg  ·  kit xs | sm | md-lg
+      .atoms/carousel-b-item                         Figma xs, sm → xs | sm-md-lg  ·  kit xs | sm | md | lg
+      pill-showcase                                  Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md | lg   (1 in piu' per riga)
+      Card/bg/stretch                                Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
+      banner-campagna                                Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md | lg   (1 in piu' per riga)
+      Card/bg/config-01-stretch                      Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit sm | md | lg   (1 in piu' per riga)
+      box-message/head-my-poste                      Figma md-xs, lg-sm → xs | sm-md-lg  ·  kit xs | sm | md | lg
+      Card/detailed/bg-stretch                       Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
+      abstract/myposte-conti                         Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      abstract/vol                                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      hero/scheda-prodotto/base                      Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      hero/scheda-prodotto/elenco                    Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      hero/scheda-prodotto/boxed                     Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      hero/scheda-prodotto/tabella                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm | md-lg   (1 in piu' per riga)
+      media-wizard                                   Figma xs, sm, md, lg → xs | sm | md | lg  ·  kit xs | sm-md-lg   (2 in piu' per riga)
 
   ⚠ «Il kit non cambia» vale sulle PROPRIETA' MISURATE dell'elemento ancorato:
     padding, raggio, bordo, colori, tipografia. Una famiglia puo' cambiare dentro
