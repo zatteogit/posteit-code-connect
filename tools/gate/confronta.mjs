@@ -77,6 +77,7 @@ const trasparente = c => !c || c === 'rgba(0, 0, 0, 0)' || c === 'transparent'
 const eqColore = (a, b) => (trasparente(a) && trasparente(b)) ? true : (!a || !b ? null : a === b)
 
 const righe = []
+const perFamiglia = []
 for (const [nome, g] of figma) {
   const k = kit.get(nome)
   if (!k || k.errore) { righe.push({ nome, page: g.page, saltata: k ? k.errore : 'nessuna misura kit' }); continue }
@@ -88,8 +89,25 @@ for (const [nome, g] of figma) {
     const prof = get('profonditaDipinta')
     const sc = c => (scatola ? scatola[g.iS[c]] : null)
 
-    // Se esiste una scatola dipinta si guarda quella; altrimenti la radice.
-    const usaScatola = !!scatola
+    // ⚠ UNA SCATOLA DIPINTA PIÙ PICCOLA DELLA RADICE NON È LA SCATOLA: È DECORAZIONE.
+    // La ricerca in ampiezza del dump scende finché non trova un nodo con un
+    // fill o uno stroke — e su un componente che NON ha sfondo, come un link,
+    // il primo che trova è l'icona: `link/default` risultava avere una scatola
+    // blu alta 14,38 a profondità 3, e il confronto la metteva contro un `.btn`
+    // alto 24 e trasparente. Al primo giro 116 gruppi su 117 avevano
+    // «differenze», che è il numero con cui uno strumento rotto si annuncia.
+    //
+    // La scatola cercata è la STESSA scatola disegnata un livello sotto —
+    // `button/default/on-light` è un frame 130×52 vuoto con dentro `wrap`
+    // 128×50 — quindi deve occupare quasi tutta la radice. Se non lo fa, il
+    // componente semplicemente non ha una scatola dipinta, e il confronto va
+    // fatto sulla radice: «trasparente» è una risposta, non un buco.
+    const quasiTutta = scatola
+      && num(scatola[g.iS.w]) !== null && num(scatola[g.iS.h]) !== null
+      && num(get('w')) > 0 && num(get('h')) > 0
+      && num(scatola[g.iS.w]) >= num(get('w')) - 4
+      && num(scatola[g.iS.h]) >= num(get('h')) - 4
+    const usaScatola = !!quasiTutta
     const hF = num(usaScatola ? sc('h') : get('h'))
     const allineamento = usaScatola ? sc('bordoAllineamento') : get('bordoAllineamento')
     const spess = usaScatola ? num(sc('bordo')) : (Array.isArray(get('bordo')) ? get('bordo')[0] : null)
@@ -103,11 +121,27 @@ for (const [nome, g] of figma) {
     const tipo = get('tipo')
 
     const diff = []
-    // Regola 4: l'altezza si confronta solo dove il CSS la fissa o dove il kit
-    // la rende uguale in ogni istanza. Qui si usa il box reso, dichiarandolo.
-    const dh = eqNum(hFigmaCss, k.box[1], 1)
+    // ⚠ L'ALTEZZA DI UN CONTENITORE NON È CONFRONTABILE. Segue il contenuto, e il
+    // contenuto dei due sistemi non è lo stesso: la card `Card/bg/stretch` in
+    // Figma ha un titolo di prova, nel kit ne ha uno vero, e i 304 contro 454 che
+    // ne escono non dicono niente su nessuno dei due. Sono confrontabili solo i
+    // CONTROLLI, la cui altezza è una proprietà del componente e non del testo
+    // che ci hanno messo dentro — e in questo kit stanno tutti sotto i 64px
+    // (bottone default 52, header 52/64, input 60, chip 35, tag 24, link 24).
+    // Sopra quella soglia l'altezza si riporta come dato, non come differenza.
+    const ALTEZZA_CONTROLLO = 64
+    const confrontabileH = hFigmaCss !== null && hFigmaCss <= ALTEZZA_CONTROLLO && k.box[1] <= ALTEZZA_CONTROLLO
+    const dh = confrontabileH ? eqNum(hFigmaCss, k.box[1], 1) : null
     if (dh === false) diff.push(`altezza ${hFigmaCss} vs kit ${k.box[1]}`)
-    const dr = eqNum(raggioF, raggioK, 0.5)
+    // Due pillole non hanno un raggio diverso: hanno un'altezza diversa. Se
+    // entrambi i raggi DICHIARATI arrivano a metà altezza, la forma è la stessa
+    // e l'unico dato è l'altezza — che è già confrontata sopra. Riportare anche
+    // il raggio conterebbe due volte la stessa differenza.
+    const raggioDichF = num(arr4(usaScatola ? sc('raggio') : get('raggio'))[0])
+    const raggioDichK = num(k.raggio[0])
+    const pillolaF = raggioDichF !== null && hF !== null && raggioDichF >= hF / 2
+    const pillolaK = raggioDichK !== null && raggioDichK >= k.box[1] / 2
+    const dr = (pillolaF && pillolaK) ? true : eqNum(raggioF, raggioK, 0.5)
     if (dr === false) diff.push(`raggio effettivo ${raggioF} vs kit ${raggioK}`)
     const ds = eqColore(sfondoF, k.sfondo)
     if (ds === false) diff.push(`sfondo ${sfondoF} vs kit ${k.sfondo}`)
@@ -126,10 +160,31 @@ for (const [nome, g] of figma) {
     // Regola 5: il padding si segnala a parte, e solo se l'altezza torna.
     const padF = arr4(usaScatola ? sc('padding') : get('padding'))
     const modello = []
+    if (!confrontabileH) modello.push(`altezza ${hFigmaCss} vs kit ${k.box[1]} — contenitore, l'altezza segue il contenuto: non confrontabile`)
     if (dh !== false && padF[0] !== null && (padF[0] !== k.padding[0] || padF[3] !== k.padding[3])) {
       modello.push(`padding ${padF.join('/')} vs kit ${k.padding.join('/')} (altezza uguale: differenza di modello, non di resa)`)
     }
-    righe.push({ nome, page: g.page, variante: get('unNome'), n: gr[0], prof, diff, modello, sel: k.sel, pagina: k.pagina })
+    perFamiglia.push({ nome, page: g.page, variante: get('unNome'), n: gr[0], prof, diff, modello, sel: k.sel, pagina: k.pagina })
+  }
+  // ─────────────────────────────────────────────────────────────────────────
+  // SI CONFRONTA LA FAMIGLIA, NON OGNI VARIANTE.
+  //
+  // Il kit e' stato misurato in UN punto: un elemento, in uno stato, a una
+  // taglia. Una famiglia Figma copre invece tutto lo spazio delle varianti —
+  // default/xs, primary/secondary, enabled/hover/pressed/disabled. Mettere ogni
+  // variante contro quell'unico elemento fa "differire" `State=hover` perche' e'
+  // di un altro colore, che e' esattamente cio' che deve essere: al primo giro
+  // 107 gruppi su 117 risultavano difformi, e nessuno di quei 107 era un difetto.
+  //
+  // La domanda giusta e': **l'elemento misurato e' ritrovabile fra le varianti?**
+  // Se qualche variante lo riproduce, la famiglia copre quel punto del kit. Se
+  // NESSUNA lo riproduce, allora la differenza e' vera — e quella da mostrare e'
+  // la variante che ci va piu' vicino, perche' e' quella che qualcuno ha inteso
+  // come corrispondente.
+  const mie = perFamiglia.filter(r => r.nome === nome)
+  if (mie.length) {
+    const migliore = mie.slice().sort((a, b) => a.diff.length - b.diff.length || a.modello.length - b.modello.length)[0]
+    righe.push({ ...migliore, varianti: mie.length, alternative: mie.filter(r => r.diff.length === migliore.diff.length).length })
   }
 }
 
@@ -140,7 +195,8 @@ const pulite = righe.filter(r => r.diff && !r.diff.length && !r.modello.length)
 const saltate = righe.filter(r => r.saltata)
 
 console.log(`\nCONFRONTO FIGMA ⇄ KIT — larghezza ${LARGHEZZA}\n`)
-console.log(`  ${figma.size} famiglie con geometria, ${righe.length} gruppi di varianti confrontati\n`)
+console.log(`  ${figma.size} famiglie con geometria — per ognuna, la variante che meglio riproduce`)
+console.log(`  l'elemento misurato nel kit (${perFamiglia.length} gruppi di varianti esaminati)\n`)
 console.log(`  senza differenze di resa   ${pulite.length}`)
 console.log(`  con differenze di resa     ${conDiff.length}`)
 console.log(`  solo differenze di modello ${soloModello.length}`)
@@ -153,7 +209,7 @@ if (conDiff.length) {
   for (const [nome, rs] of perFam) {
     console.log(`  ${nome}   \`${rs[0].sel}\`  ${rs[0].pagina}`)
     for (const r of rs) {
-      console.log(`      ${r.variante}  (${r.n} varianti identiche${r.prof ? `, scatola a profondità ${r.prof}` : ''})`)
+      console.log(`      variante piu' vicina: ${r.variante}  (su ${r.varianti} gruppi${r.prof ? `, scatola a profondità ${r.prof}` : ''})`)
       for (const d of r.diff) console.log(`        · ${d}`)
     }
   }

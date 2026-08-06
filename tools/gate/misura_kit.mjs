@@ -44,7 +44,7 @@ const slug = p => '__gate_' + relative(join(KIT, 'pages'), p).replace(/[/\\]/g, 
 //   · raggio     → cornerRadius (quattro angoli, perché Figma li tiene separati);
 //   · sfondo     → il fill del frame;
 //   · bordo      → stroke: spessore, colore, e su quali lati;
-//   · altezza    → SOLO quando il CSS la fissa. Una card fluida alta 240 a 1200
+//   · altezza    → il box RESO. Va letta sapendo che una card fluida alta 240 a 1200
 //                  non dice niente su una card Figma alta 200: la larghezza è
 //                  imposta dal contenitore, e l'altezza discende dal contenuto.
 //   · tipografia della prima riga di testo → font-size/weight/line-height.
@@ -65,13 +65,34 @@ const SONDA = (sel) => {
   const s = getComputedStyle(n)
   const b = n.getBoundingClientRect()
   const px = v => Math.round(parseFloat(v) * 100) / 100 || 0
-  // L'altezza è fissata dal CSS solo se `height` non è `auto`. Il valore
-  // calcolato è sempre un numero: guardarlo senza questo test fa passare per
-  // vincolo ciò che è una conseguenza del contenuto.
-  const altezzaFissa = s.height !== 'auto' && (s.getPropertyValue('height') !== '' )
-    && !['auto', ''].includes((n.style.height || ''))
+  // ⚠ NON C'È MODO, da `getComputedStyle`, DI SAPERE SE L'ALTEZZA È DICHIARATA.
+  // Il valore calcolato è sempre un numero risolto e non dice mai `auto`: la
+  // prima versione di questa sonda credeva di distinguere «altezza fissata dal
+  // CSS» da «altezza conseguenza del contenuto» e in realtà guardava lo stile
+  // INLINE — su 66 famiglie ne trovava UNA, quella con un `style="height:188px"`.
+  // Un numero plausibile per la cosa sbagliata, che è il modo in cui una sonda
+  // rotta sopravvive. Saperlo davvero richiede CDP
+  // (`CSS.getMatchedStylesForNode`) e non serve al confronto, che usa l'altezza
+  // RESA: si registra quindi solo l'inline, col suo nome vero.
   const lati = ['Top', 'Right', 'Bottom', 'Left']
-  const testo = n.querySelector('p, span, a, h1, h2, h3, h4, li, td, div')
+  // ⚠ IL PRIMO ELEMENTO NON È IL PRIMO TESTO. `querySelector('p, span, …, div')`
+  // su una card restituisce il `div` di involucro, che non contiene testo
+  // proprio: `getComputedStyle` gli dà il font EREDITATO — 16/24/400, il default
+  // del body. Dall'altro lato la sonda Figma prende il primo nodo TEXT, cioè il
+  // TITOLO della card. Il confronto metteva quindi il titolo contro il default
+  // ereditato, e produceva `peso 600 vs kit 400` su quasi ogni famiglia: una
+  // differenza vera fra due misure di cose diverse.
+  // Si cerca il primo NODO DI TESTO non vuoto e se ne prende il genitore.
+  const cam = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, {
+    acceptNode: t => (t.nodeValue && t.nodeValue.trim().length > 1) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT,
+  })
+  let testo = null
+  while (cam.nextNode()) {
+    const e = cam.currentNode.parentElement
+    if (!e) continue
+    const r = e.getBoundingClientRect()
+    if (r.width > 0 && r.height > 0) { testo = e; break }
+  }
   const st = testo ? getComputedStyle(testo) : null
   return {
     tag: n.tagName.toLowerCase(),
@@ -84,7 +105,7 @@ const SONDA = (sel) => {
     sfondo: s.backgroundColor,
     gap: s.rowGap === 'normal' ? null : px(s.rowGap),
     display: s.display,
-    altezzaDaCss: altezzaFissa ? px(s.height) : null,
+    altezzaInline: n.style.height ? px(n.style.height) : null,
     tipo: st ? { sel: testo.tagName.toLowerCase(), size: px(st.fontSize), peso: st.fontWeight, interlinea: px(st.lineHeight), colore: st.color } : null,
   }
 }
