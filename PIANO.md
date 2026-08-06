@@ -1379,7 +1379,24 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     decine di varianti xs. Eseguita insieme alla correzione di `sm` (743 → 744), perché
     muovono gli stessi nodi. Atto 15.
 
-## Ciclo Assi responsive ⬅ metà chiusa (06/08, atto 99)
+## Ciclo Assi responsive ✅ chiuso (06/08, atti 99-111)
+
+**Chiuse tutte e due le metà.** Sottrattiva: −38 varianti su 14 famiglie (atto 99). Additiva:
+delle **20** famiglie in lista, **9** rispondevano già ai modi, **8** non hanno bisogno di
+nessun asse (misurate una per una, guardando), **2** risolte con variabili per modo
+(`breadcrumbs`, `advantage-detail-spec/boxed`), **1** aperta come decisione — `tile/content`,
+che chiede una *variante* perché a xs l'addon va `position: absolute` e Figma non sa pilotare
+`layoutPositioning` con un mode.
+
+> **Diciassette voci su venti erano rumore d'ancora.** Sei famiglie guardate a mano, sei ancore
+> difettose, di quattro specie: selettore che prende un altro elemento; utility responsive
+> dentro il selettore; livello sbagliato dell'albero; pagina che rende in un contesto d'app.
+> Causa unica: **i selettori vengono dai template Code Connect, e un template descrive
+> l'istanza in una pagina, non il componente.** Il prossimo lavoro di valore non è misurare di
+> più — è **rifare le ancore**, che è anche l'unica via per cui i rapporti tornino a dire
+> qualcosa.
+
+### Storia (atto 99)
 
 Direttiva: **«seguire il kit, creare meno varianti responsive possibile»**.
 

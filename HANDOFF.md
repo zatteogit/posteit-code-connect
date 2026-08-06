@@ -71,6 +71,26 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > conteggi di varianti (tornano) e al confronto col kit (guarda il default). Si vede solo
 > affiancando due varianti.
 >
+> ### ✅ Ciclo assi responsive CHIUSO (atti 99-111) — il seguito è un altro
+>
+> Delle 20 voci: 9 rispondevano già ai modi, **8 non avevano bisogno di nessun asse**, 2
+> risolte con variabili per modo, 1 aperta come decisione (`tile/content`, serve una variante:
+> a xs l'addon va `position: absolute`, e i mode non lo sanno esprimere).
+>
+> **Il lavoro che ne esce, ed è più grosso di quello appena chiuso: rifare le ancore.** Sei
+> famiglie guardate, sei ancore difettose. Non è sfortuna: i selettori sono stati estratti dai
+> template Code Connect, e un template descrive *l'istanza in una pagina* — con le sue utility,
+> il suo wrapper, il suo carosello — non il componente. Finché l'ancora è sbagliata ogni misura
+> sopra di essa è **precisa e senza valore**, ed è la precisione a renderla credibile.
+>
+> Due cose concrete da cui partire:
+> 1. `misura_kit.mjs` **non stampa le classi effettivamente rese**; `sonda_asse.mjs` sì, ed è
+>    così che ho visto `slick-initialized` comparire dove non doveva. Confrontare *chieste* vs
+>    *rese* rende visibile a colpo d'occhio un'intera specie di difetto.
+> 2. Prima di leggere una serie di numeri come uno scatto, **normalizzarla**: il
+>    `padding-bottom` di `Embed/Video` fa 178·377·410·504 ed è sempre il 56,25% della
+>    larghezza.
+>
 > ### Da dove ripartire, in ordine
 >
 > 0. ✅ `breadcrumbs` **chiuso** (atto 105): `component/breadcrumb/item/max-width`
