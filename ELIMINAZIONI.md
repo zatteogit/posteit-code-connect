@@ -7499,27 +7499,38 @@ cambiava il viewport, non il componente.
 Misurato l'elemento vero: `.slick-prev` e `.slick-next` fanno **36×36, raggio 36, padding 0,
 nessun bordo — identici alle quattro larghezze**, nemmeno una proprietà si muove.
 
-### Perché non ho scritto un'ancora nuova
+### L'ancora canonica, indicata dall'utente
 
-Perché non so ancora dove rende la versione **canonica**, e ancorarla al primo elemento che
-risponde sarebbe ripetere esattamente l'errore appena corretto. Il contenitore
-`.campaign-arrows` è vuoto nel markup e slick dovrebbe riempirlo, ma su `landing.shtml`,
-`cerca.shtml` e `serv-online-spedizioni.shtml` **non rende nulla**. Le uniche frecce che
-rendono (una su `cerca.shtml`) sono stilate da `assets-da/app/cerca/css/cerca.css`
-(`.slick-scroll-filter .slick-prev`): una resa **d'app**, non quella del tema che il
-componente cita.
+Non l'avevo scritta subito perché non trovavo dove rende la versione canonica: `.campaign-arrows`
+resta vuoto ovunque l'avessi cercato (`landing`, `cerca`, `serv-online-spedizioni`), e le uniche
+frecce che rendevano erano stilate da `assets-da/app/cerca/css/cerca.css` — una resa d'app.
+Avevo quindi scritto `@ancora NON VERIFICATA` invece di sostituirne una sbagliata con un'altra.
+
+Il posto giusto l'ha indicato l'utente: **`/pages/posteit/brand.shtml`**. E la ragione per cui
+non lo trovavo è che **slick non appende le frecce in `.campaign-arrows`**: le mette dentro
+`.campaign-alfa` stesso. L'ancora è `.campaign-alfa .slick-prev`, un esemplare a ogni banda.
+
+Misurato lì: **36×36, raggio 36, padding 0, margine 0, nessun bordo — identici a tutte e
+quattro le larghezze.** Nessun asse serve, e ora è provato sull'elemento giusto.
+
+### E il difetto che avevo annotato non esiste
+
+Avevo scritto che le frecce Figma sono 25×25 dove il kit rende 36, «sottodimensionate di 11px».
+**Falso.** Il `<button>` da 36×36 ha `sfondo: null` e `bordo: null`: è **trasparente**, è il
+bersaglio tattile. Il segno visibile è il `::before`, 25,19×25,19 con raggio 16 — un cerchio.
+Lo screenshot a 4× lo conferma: un anello blu che occupa circa i tre quarti del riquadro.
+**I 25×25 del componente sono giusti.**
+
+> Avevo confrontato **il segno con l'area cliccabile**. È lo stesso errore di carriere del
+> margine contro il padding, un piano più su: due numeri entrambi veri dello stesso elemento,
+> che rispondono a due domande diverse — *quanto è grande ciò che si vede* e *quanto è grande
+> ciò che si tocca*. Un componente documentale deve il primo; se serve anche il secondo è un
+> frame trasparente attorno, non un cerchio più grande.
 
 > **Un'ancora sbagliata sostituita in fretta è peggio di un'ancora mancante**, perché la prima
-> si presenta come verificata. Le quattro di oggi sono state trovate solo *guardando* il
-> componente accanto alla resa; una quinta scritta a occhio le si aggiungerebbe senza che
-> nessuno la ricontrolli. Scritto invece `@ancora NON VERIFICATA` con dentro cosa è misurato,
-> cosa manca e come chiuderlo.
-
-Resta appesa una differenza da verificare quando l'ancora canonica esisterà: le frecce in
-Figma sono **25×25** (variante larga 66 = 25 + gap 16 + 25), la resa misurata su `cerca` dà
-cerchi da **36×36** con dentro un glifo da 25,19. Se 36 vale anche per il tema, il cerchio è
-sottodimensionato di 11px — ma è proprio il tipo di conclusione che oggi ha sbagliato quattro
-volte su quattro quando l'ancora non era quella giusta.
+> si presenta come verificata. Fermarsi a `@ancora NON VERIFICATA` è costato una domanda
+> all'utente e ha prodotto l'ancora giusta al primo colpo; tirare a indovinare avrebbe prodotto
+> la quinta ancora sbagliata della giornata, indistinguibile dalle altre quattro.
 
 ### Il conto delle ancore
 
