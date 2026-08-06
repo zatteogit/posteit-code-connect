@@ -7549,3 +7549,47 @@ Quattro famiglie guardate, **quattro ancore difettose**, e sono di tre specie:
 > **rendesse** (`--proponi`) e che prendesse **una cosa sola** (`--discrimina`); nessuno dei
 > due chiede se prende **la cosa giusta**, e non può, perché quella domanda ha bisogno di
 > sapere che cosa il componente vuole modellare. Sta scritto nella descrizione, in italiano.
+
+## Centonovesimo (06/08): `.building-blocks/tile/content` — quinta ancora, e il primo caso in cui serve davvero una variante
+
+Quinta famiglia «guardando», ed è la quinta ancora difettosa di fila. Era
+`sel=".tile-col.tile-col-addon.align-content-start.align-content-md-center"`, sbagliata in due
+modi insieme: puntava a una **colonna figlia** (l'addon) invece che alla riga che il componente
+modella, e ci portava dentro **due utility di allineamento**, una responsive
+(`align-content-md-center`).
+
+Corretta in `.panel-tile .tile-row`. Misurata lì: **nessuna proprietà si muove**. La larghezza
+è fluida (317 · 670 · 890 · 1090), l'altezza segue il contenuto (214 · 190 · 68 · 68) — è larga
+quanto il contenitore e alta quanto i fratelli, quindi **nessuno dei due numeri è suo**. Il flag
+che `scatti.mjs` si era dato da solo — *«solo la SCATOLA cambia, le proprietà CSS no»* — era
+giusto, ed è la prima volta che una guardia scritta oggi paga su un caso che non conoscevo.
+
+### Ma qui una variante serve davvero, ed è la prima volta oggi
+
+A xs la colonna addon **esce dal flusso** (`core.css:6719`):
+
+    @media (max-width: 767px) {
+      .panel-tile .tile-row .tile-col + .tile-col-addon {
+        position: absolute; top: 0; right: 0; display: block;
+      }
+    }
+
+Si ancora in alto a destra invece di stare in riga. È **struttura**, non un valore — e **Figma
+non sa pilotare `layoutPositioning` con un mode**: si esprime solo con una variante.
+
+> Cinque famiglie, e per quattro il carrier giusto non era una variante: una non aveva scatto,
+> due volevano un valore per modo, una rispondeva già. Questa è la prima in cui la risposta è
+> davvero un asse — e si riconosce da un fatto preciso, non da un'impressione: **la proprietà
+> che cambia non è bindabile a una variabile.** È quello il discrimine fra «valore per modo» e
+> «variante», non la grandezza della differenza.
+
+E il caso è scomodo perché contraddice una scelta dichiarata nella descrizione del componente
+stesso — *«il responsive è demandato all'auto-layout e ai mode, non a varianti breakpoint»*.
+La scelta resta ragionevole per tutto il resto della famiglia; su questo punto il kit chiede
+qualcosa che i mode non coprono. Lasciata come decisione da prendere — variante per il solo xs,
+oppure dichiarare che l'ancoraggio assoluto dell'addon non è modellato — invece di deciderla io
+su un componente con slot e cinque property.
+
+⚠ **E i due rapporti vanno rigenerati per questa famiglia**: sia `scatti.mjs` sia
+`riflusso.mjs` l'hanno giudicata sul sottoalbero della **colonna addon**, non della riga —
+quindi anche il suo «impaginazione ferma» è un verdetto sull'albero sbagliato.
