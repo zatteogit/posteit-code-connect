@@ -7777,3 +7777,54 @@ radice. Poi `figma connect publish`. Riletta la mappatura viva: lo snippet ora �
 > `@figma/code-connect`, che legge `parser: "html"` e produce l'etichetta giusta. La verifica
 > che lo dice è una sola chiamata: `get_code_connect_map` su un nodo già mappato, per leggere
 > l'etichetta reale prima di scrivere.
+
+## Centoquattordicesimo (06/08): `tile/content` risolto senza asse, e i due addon
+
+Decisione dell'utente sul criterio: *«fedeltà visiva al kit + praticità in Figma»* — cioè la
+non-negoziabile di sempre: **vince la fedeltà**, e la praticità sceglie solo fra modi
+ugualmente fedeli. Qui è proprio il caso: la resa a xs è una sola, i modi di ottenerla in Figma
+no.
+
+### Prima: la regola scatta, ma non dove l'avevo misurata
+
+Chiesto al motore invece di dedurlo, e ne è uscito che nel kit ci sono **due addon per riga**:
+
+| | fratello precedente | a 375 | a 768 |
+|---|---|---|---|
+| primo | **nessuno** | `static`, 27×214 | `static`, 27×190 |
+| secondo | `tile-col.flex-grow-2` | **`absolute` top:0 right:0**, 24×42 | `static`, 24×190 |
+
+La regola è `.tile-col + .tile-col-addon` — **vuole un fratello prima**. La misura che avevo
+preso nell'atto 109 (27×214 costante, «l'altezza segue il contenuto») era del **primo**, cioè
+dell'addon che la regola non tocca mai. Corrispondono agli slot `Leading` e `Actions`, e la
+modifica riguarda solo il secondo.
+
+> Il selettore `.tile-col-addon` prende entrambi, e i due si comportano in modo opposto. Un
+> combinatore `+` nel CSS significa che **due elementi con la stessa classe non sono la stessa
+> cosa**: quale dei due misuri lo decide la posizione, non il nome — e la sonda che prende «il
+> primo reso» prende sistematicamente quello sbagliato.
+
+### La soluzione: nessun asse, un padding per modo
+
+`layoutPositioning` non è legabile a una variabile — da lì l'idea che servisse una variante.
+Ma `paddingRight` **lo è**, e le due cose sono equivalenti:
+
+- `Actions` diventa **ABSOLUTE** ancorato a destra (vincolo `MAX`; verticale `MIN`, o `CENTER`
+  su `layout=selectable`, cioè lo stesso allineamento che aveva in flusso);
+- la riga porta `component/tile/row/padding-right-actions` — **0 a xs, 46 da sm** (larghezza di
+  Actions 30 + gap 16).
+
+Così lo spazio si riserva o no a seconda della banda, che è esattamente ciò che il kit ottiene
+togliendo l'addon dal flusso. **Zero varianti nuove**, e la scelta dichiarata del componente
+(«il responsive è demandato ai mode») resta rispettata invece di essere contraddetta.
+
+**Provato**, istanza larga 340: a xs `Fields` fa 276 e il testo passa sotto l'azione ancorata a
+destra; a lg fa 230. E l'equivalenza a sm+ è esatta — `Fields` resta 670/702/670 come prima
+della modifica, quindi **nessuna istanza esistente si muove**.
+
+> **Quando una proprietà non è legabile, cercare quella complementare che lo è.** «Serve una
+> variante» era una conclusione sul *meccanismo che avevo in mente*, non sul kit: la fedeltà
+> non chiedeva `position: absolute`, chiedeva *che lo spazio non venga riservato a xs*. Una è
+> una tecnica, l'altra è il fatto — e il fatto aveva un secondo carrier, per modo. È la
+> domanda «quale carrier» dell'atto 102, portata un passo più in là: non solo *valore o
+> variante*, ma **quale delle proprietà che producono lo stesso risultato è pilotabile**.
