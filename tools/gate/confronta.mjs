@@ -62,7 +62,7 @@ for (const f of readdirSync(DUMPS).filter(x => x.startsWith('geometria-') && x.e
   for (const rec of d.famiglie) {
     const [nome, id, tipo, gruppi] = rec
     if (!Array.isArray(gruppi)) continue
-    figma.set(nome, { page: d.page, id, tipo, i, iS, gruppi })
+    figma.set(nome, { page: d.page, id, tipo, i, iS, gruppi, layoutSet: rec[4] || null })
   }
 }
 if (!figma.size) { console.error('Nessun dump di geometria in scratchpad/gate/geometria-*.json'); process.exit(2) }
@@ -275,6 +275,65 @@ console.log(`  senza differenze di resa   ${pulite.length}`)
 console.log(`  con differenze di resa     ${conDiff.length}`)
 console.log(`  solo differenze di modello ${soloModello.length}`)
 if (saltate.length) console.log(`  saltate                    ${saltate.length}`)
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ELASTICITA'. Un contenitore di component set ha le regole di un frame: se ha
+// auto-layout, le varianti dentro possono essere FILL. Due cose si possono dire
+// senza nemmeno guardare il kit, e sono le piu' forti perche' non hanno bisogno
+// di un riferimento esterno:
+//   · un set SENZA auto-layout non permette nessuna elasticita' alle sue
+//     varianti — il loro FIXED non e' una scelta, e' un'assenza;
+//   · dentro una stessa famiglia, varianti che si comportano in modo DIVERSO
+//     sullo stesso asse sono un'incoerenza fra fratelli. `Footer` e' FILL a xs e
+//     a sm e FIXED a md: qualunque sia la ragione, non puo' valere per due
+//     breakpoint su tre.
+// Il confronto col kit viene dopo e ha bisogno di due larghezze: un elemento la
+// cui larghezza cambia fra 375 e 1200 e' FLUIDO, e una variante FIXED che lo
+// modella congela una misura che nel kit segue il viewport.
+// ─────────────────────────────────────────────────────────────────────────────
+// Il lato kit della fluidita': un elemento la cui larghezza CAMBIA fra 375 e 1200
+// e' fluido — la larghezza gliela da' il contenitore, non il componente. Non e'
+// una deduzione: sono due misure, e servono entrambe. Se il file dell'altra
+// larghezza non c'e', la domanda non si pone e lo si dice invece di rispondere.
+const ALTRA = LARGHEZZA === 375 ? 1200 : 375
+const fa = join(DUMPS, `misure-kit-${ALTRA}.json`)
+const kitAltra = existsSync(fa) ? new Map(JSON.parse(readFileSync(fa, 'utf8')).misure.map(m => [m.famiglia, m])) : null
+const fluidoNelKit = nome => {
+  if (!kitAltra) return null
+  const a = kit.get(nome), b = kitAltra.get(nome)
+  if (!a || !b || a.errore || b.errore) return null
+  // ⚠ GUARDIA: «piu' stretto a 375» non vuol dire fluido se alle due larghezze il
+  // selettore ha preso DUE ELEMENTI DIVERSI. Il kit nasconde e mostra con
+  // `hidden-xs`/`visible-xs`, quindi la prima occorrenza resa cambia — e su
+  // `button/default/on-light` cambia davvero. Se la firma di classe non e' la
+  // stessa, la domanda sulla fluidita' non e' posta bene e non si risponde.
+  if ((a.classi || '') !== (b.classi || '') || a.tag !== b.tag) return null
+  return Math.abs(a.box[0] - b.box[0]) > 2
+}
+
+const elast = []
+for (const [nome, g] of figma) {
+  const iH = g.i.sizeH
+  if (iH === undefined) continue
+  const modi = [...new Set(g.gruppi.map(x => x[iH]).filter(Boolean))]
+  if (g.layoutSet === 'NONE') elast.push([nome, `il SET non ha auto-layout: le varianti non possono essere elastiche`])
+  else if (modi.length > 1) {
+    const per = g.gruppi.filter(x => x[iH]).map(x => `${x[g.i.unNome]} → ${x[iH]}`)
+    elast.push([nome, `varianti con comportamento orizzontale diverso: ${modi.join(', ')}`, per.slice(0, 8)])
+  }
+  // E il confronto col kit: FIXED dove il kit e' fluido congela una larghezza che
+  // nel kit segue il viewport. Il caso opposto — FILL dove il kit e' fisso — non
+  // e' un difetto simmetrico: un FILL dentro un contenitore della misura giusta
+  // rende uguale, e sopravvive a un cambio di contenitore. Si segnala solo il primo.
+  const fl = fluidoNelKit(nome)
+  if (fl === true && modi.length === 1 && modi[0] === 'FIXED') {
+    elast.push([nome, `tutte le varianti FIXED, ma nel kit la larghezza cambia fra ${LARGHEZZA} e ${ALTRA} (${kit.get(nome).box[0]} → ${kitAltra.get(nome).box[0]}): larghezza congelata`])
+  }
+}
+if (elast.length) {
+  console.log(`\nELASTICITA' — ${elast.length} famiglie da guardare\n`)
+  for (const e of elast) { console.log(`  ${e[0]}\n      ${e[1]}`); if (e[2]) for (const x of e[2]) console.log(`        ${x}`) }
+}
 
 if (conDiff.length) {
   console.log(`\nDIFFERENZE DI RESA\n`)

@@ -121,6 +121,22 @@ function geometriaDi(v) {
     dipinta.strokeAlign || null,
   ];
 
+  // ─────────────────────────────────────────────────────────────────────────
+  // COME LA VARIANTE SI COMPORTA QUANDO IL CONTENITORE CAMBIA.
+  //
+  // Un contenitore di component set ha le regole di un frame: puo' avere
+  // auto-layout, e allora le varianti dentro possono essere FILL. Cambia il
+  // significato dei numeri qui sopra — la larghezza di una variante FILL non e'
+  // una proprieta' del componente, e' del contenitore, e confrontarla col box
+  // del kit non vuol dire niente. E il contrario e' un difetto vero: una
+  // variante FIXED dove il kit e' fluido congela una misura che nel kit segue
+  // il viewport, e non regge il primo ridimensionamento.
+  //
+  // Va letto sapendo che `layoutSizingHorizontal` esiste solo se il GENITORE ha
+  // un auto-layout: su un set senza layoutMode le varianti sono FIXED per forza,
+  // e quel FIXED non e' una scelta di modellazione ma l'assenza del contenitore
+  // che la renderebbe possibile. Per questo si registra anche il layout del set.
+  // ─────────────────────────────────────────────────────────────────────────
   return [
     v.name,
     r2(v.width), r2(v.height),
@@ -131,6 +147,8 @@ function geometriaDi(v) {
     bordo, colBordo, v.strokeAlign || null,
     tipo,
     dipinta ? profondita : null, scatola,
+    (v.layoutSizingHorizontal || null), (v.layoutSizingVertical || null),
+    (v.layoutAlign || null), (v.layoutGrow === undefined ? null : v.layoutGrow),
   ];
 }
 
@@ -153,12 +171,13 @@ for (const voce of NODI) {
     gruppi.get(chiave).nomi.push(v.name);
   }
   fuori.push([nome, id, n.type === 'COMPONENT_SET' ? 'S' : 'C',
-    [...gruppi.values()].map(x => [x.nomi.length, x.nomi[0], ...x.g.slice(1)])]);
+    [...gruppi.values()].map(x => [x.nomi.length, x.nomi[0], ...x.g.slice(1)]),
+    n.type === 'COMPONENT_SET' ? (n.layoutMode || 'NONE') : null]);
 }
 
 return {
   page: page.name, pageId: page.id,
-  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta'],
+  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow'],
   campiScatola: ['w', 'h', 'padding', 'raggio', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento'],
   famiglie: fuori,
 };
