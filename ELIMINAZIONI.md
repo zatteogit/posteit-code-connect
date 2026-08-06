@@ -6999,3 +6999,120 @@ padding 0 e bordo 1 su quattro lati), `.atom/level-range/value` (padding `0/3` �
 > **prima resa**, ed è esattamente così che è nato il difetto di `.atoms/carousel-b-item`)
 > oppure che il bordo lo spenga una regola su un antenato. Va risolta con
 > `CSS.getMatchedStylesForNode` prima di trasformare la misura in una variante.
+
+## Centunesimo atto (06/08): il fan-in, e la classe che un conteggio ingenuo avrebbe cancellato
+
+Direttiva dell'utente: *«nella razionalizzazione di ciò che è atom o building block, bisogna
+vedere se quel componente viene consumato solo una volta o più volte, o più volte in uno
+slot.»* È la metà del criterio di tier su cui questo file non era mai stato misurato: la
+regola scritta definisce il livello per ciò che un componente **consuma** (verso il basso),
+e non dice niente su se l'estrazione si sia ripagata. Quella domanda si misura col fan-in.
+
+**Censimento** (`tools/gate/unisci_fanin.mjs`, rapporto in `scratchpad/gate/fanin.txt`):
+167 componenti locali non-varianti, 1358 istanze top-level, 11 page — `.backup` esclusa.
+47 main **remoti** (icone e illustrazioni della library esterna) contati a parte, come vuole
+la congiunzione `parent === null && remote === false && removed === false`.
+
+| classe | quanti |
+|---|---|
+| fan-in 0 — nessun consumatore, né componente né page | 91 |
+| **fan-in 1 ma RIPETUTO** — un genitore, N istanze dentro | **47** |
+| fan-in alto — 2+ genitori distinti | 23 |
+| 0 archi ma con istanze sciolte su page | 3 |
+| **fan-in 1 con UNA sola istanza** — i candidati veri | **3** |
+
+### Il terzo caso è quindici volte il primo
+
+La classe che l'utente ha nominato per ultima — *più volte dentro uno slot* — è **47 su 167,
+il 28% del file**, contro **3** candidati veri. Chi avesse applicato la regola ingenua «un
+solo consumatore ⇒ è un dettaglio implementativo, va inlineato» avrebbe proposto una
+cinquantina di ritiri e avrebbe sbagliato **quarantasette volte su cinquanta**.
+
+> **La ripetizione dentro un genitore inverte l'argomento del conteggio.** Un figlio che
+> compare N volte dentro un solo genitore ha la pretesa **più forte** di essere un
+> componente, non la più debole: il genitore non può enumerare le ripetizioni come varianti,
+> perché il numero è **dato**, non struttura. Non esiste modo di modellare «una lista di n
+> voci» senza che la voce sia un componente. E un fan-in misurato come «quanti genitori
+> distinti» risponde **1** proprio lì.
+>
+> È la lezione delle «191 istanze che erano del figlio» e dei «64 binding che non erano 64
+> istanze», in un posto nuovo: il numero dipende da **quale popolazione** hai contato, e qui
+> le popolazioni sono tre — istanze totali, genitori distinti, ripetizione dentro un
+> genitore — che per il caso interessante divergono al massimo.
+
+### I tre candidati, e il test a tre gambe
+
+Il conteggio da solo sbaglia anche sulla lista corta. Il test è **«un consumatore **e**
+nessun asse **e** nessuna ancora»**, e due dei tre non lo passano:
+
+- `.building-blocks/level-range` — **ha l'ancora** (`.level-range.list-inline`,
+  `gamma.shtml`) e una property `numbers`. Modella un pezzo vero di kit: non si ritira, e
+  anzi sta sulla lista MANCA, cioè va costruito **in su**.
+- `progress-bar` — **ha l'ancora** (`.progress-multiple`) **e porta l'asse**
+  (`layout = single | overlap | overlap-extra`, più una property `Segments`). Fan-in 1 è qui
+  la forma *giusta*: è la regola «N gusci di genitore che differiscono solo per lo stato di
+  un figlio ⇒ l'asse va sul figlio, e il genitore resta uno».
+- `OTP-item` — nessuna ancora, nessuna variante, nessuna property, una istanza sola dentro
+  `codice_OTP`. **L'unico candidato vero di tutto il file.**
+
+Ipotesi che ho fatto e che la misura ha smentito: che le altre caselle OTP fossero **copie
+staccate** (il difetto «tutto ciò che ha un componente dev'essere un'istanza»). Non lo sono
+— `codice_OTP` contiene una sola istanza, chiamata «OTP Image», 142×34: un grafico one-off.
+Il verdetto resta quello misurato, e va detto che la spiegazione più interessante era falsa.
+
+**Il risultato che conta è quindi negativo, ed è una buona notizia**: su 167 componenti,
+**uno** è scomposto di troppo. Il file non è sovra-frammentato. E la scala esiste davvero —
+23 componenti con 2+ genitori, in testa `button-group/default` (22 genitori, 90 istanze) e
+`button/default/on-light` (18, 83): se niente avesse fan-in alto, gli atomi non sarebbero
+consumati e la scala vivrebbe solo sulla carta.
+
+I **91 a fan-in 0** non sono una lista di cancellazioni — è l'atto 26 di nuovo: dentro ci
+sono `Modal`, `Footer`, `Card/bg/default`, tutti gli `abstract/*`, cioè main che stanno
+sulla page come vetrina di sé stessi. Un componente di libreria è fatto per avere zero
+istanze; il criterio resta l'ancora.
+
+> ⚠ **Limite dichiarato, e va letto prima dei numeri**: il fan-in misurato *dentro* la
+> libreria è un **limite inferiore** per tutto ciò che è pubblico, perché i consumatori veri
+> stanno nel prodotto. Su una famiglia interna (`.atom/*`, `.building-blocks/*`) dice molto;
+> su una pubblica quasi niente.
+
+### Il sottoprodotto utile: la lista MANCA riordinata per raggio d'azione
+
+Incrociando il fan-in con le 20 famiglie a cui manca l'asse breakpoint, il ciclo additivo si
+ordina da solo per quanto costa sbagliare:
+
+| famiglia | genitori | istanze |
+|---|---|---|
+| `button-group/default` | **22** | 90 |
+| `breadcrumbs` | **10** | 27 |
+| `.building-blocks/advantage-detail-spec/boxed` | 2 | 21 |
+| `Table/Default` | 2 | 6 |
+| `progress-bar/item` · `.atoms/carousel-arrows` · `.atom/level-range/value` · `.building-blocks/tile/content` | 1 | 4-6 |
+| le altre 12 | 0 | 0 |
+
+`button-group/default` è la costruzione a leva più alta dell'intero ciclo additivo — e per la
+stessa ragione quella in cui un errore si propaga più lontano. `breadcrumbs` è seconda, il
+che alza la posta sulla domanda `md | lg` lasciata aperta nell'atto 100.
+
+### Due difetti di misura, entrambi della stessa famiglia
+
+L'agente che ha eseguito il censimento ha **trascritto a mano** dei dump e ha perso un record
+su Action (104 invece di 105), poi in un secondo tentativo ne ha avuto uno di troppo (106).
+Se n'è accorto perché ha aggiunto al fonditore la guardia giusta: ogni dump per-page dichiara
+`totaleIstanzeTop`, **calcolato dal vivo dentro lo script Figma** e quindi indipendente da
+qualunque trascrizione, e il fonditore rifiuta di produrre il rapporto se il conto non torna.
+Ha bloccato anche un duplicato in una terza parte. È la stessa forma della guardia dell'atto
+100, arrivata per la stessa strada.
+
+E io ho sbagliato **tre volte di seguito** a leggere il rapporto prodotto: un `grep` che
+prendeva solo la sezione a fan-in alto, poi uno che voleva due spazi d'indentazione (la
+sezione in testa non ne ha), poi uno che voleva la riga finita dopo la parentesi quadra (tre
+voci hanno del testo dopo). Le prime due volte il risultato era **pulito e plausibile** — una
+tabella ordinata con dei trattini — e i trattini li avrei letti come «nessun consumatore».
+
+> **Un censimento su un rapporto testuale è un parser, e un parser che scarta righe in
+> silenzio riporta un numero pulito, plausibile e più piccolo.** L'unica cosa che l'ha
+> fermato è stato far dichiarare al parser quante voci si aspettava — 167 — e farlo uscire
+> con errore quando non tornavano. La lezione non è «scrivi regex migliori»: è che un
+> rapporto pensato per gli occhi non è un'interfaccia, e il prossimo passo di questo
+> strumento è emettere anche il JSON accanto al testo.

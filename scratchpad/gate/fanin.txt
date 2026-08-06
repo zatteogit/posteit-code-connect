@@ -1,0 +1,415 @@
+CENSIMENTO FAN-IN — UI Library Poste.it (h5vaYJomRGgEPKXR1LsfYu)
+generato da tools/gate/unisci_fanin.mjs, 2026-08-06T13:29:36.533Z
+
+Page censite: Action, Containment, Data display, Feedback, Foundations, Input, Navigation, Overlays, Pagine di esempio, Section, Template
+Componenti locali (COMPONENT_SET/COMPONENT non-variante): 167
+Componenti remoti referenziati (library esterna, non censiti come nodi): 47, istanze totali remote: 347
+
+Le quattro classi del mandato (fan-in = numero di GENITORI DISTINTI, cioè
+archi componente→componente; un'istanza sciolta su page non è un arco):
+  fan-in 0 (nessun consumatore, né componente né page)........ 91
+  fan-in 1, 1 sola istanza nel genitore (candidati)............ 3
+  fan-in 1, ripetuto N volte nel genitore (liste)............... 47
+  fan-in alto (2+ genitori distinti)............................. 23
+  totale (deve fare 167).................................. 167
+
+Popolazione fuori dalle quattro classi (0 archi ma NON "nessun consumatore":
+ha istanze sciolte direttamente su una page — non è un candidato al ritiro):
+  0 genitori-arco, con istanze sciolte su page.................. 3
+
+══════════════════════════════════════════════════════════════════════════════
+FAN-IN ALTO — 2+ genitori distinti, ordinati per numero di genitori (23)
+══════════════════════════════════════════════════════════════════════════════
+
+button-group/default  [Action, S×2]
+  genitori distinti: 22   istanze totali: 90
+    ← Card/bg/default  ×12
+    ← Card/detailed/bg  ×8
+    ← Card/trendy/single  ×8
+    ← .building-blocks/card/details-content  ×8
+    ← Card/simple/icon  ×6
+    ← pill-showcase  ×6
+    ← banner-campagna  ×6
+    ← Card/bg/config-01  ×4
+    ← Card/bg/config-01-stretch  ×4
+    ← Card/picture/stretch  ×4
+    ← .pattern/card/picture/mosaic  ×4
+    ← .pattern/card/picture/mosaic-stretch  ×4
+    ← Card/simple/default  ×2
+    ← Card/picture/default  ×2
+    ← Card/reactive/default  ×2
+    ← Card/reactive/icon  ×2
+    ← Card/detailed/bg-stretch  ×2
+    ← Card/trendy/stretch  ×2
+    ← Card/comparison/default  ×1
+    ← .pattern/card/news  ×1
+    ← .pattern/card/appointment/office  ×1
+    ← .pattern/card/appointment/consultant  ×1
+
+button/default/on-light  [Action, S×16]
+  genitori distinti: 18   istanze totali: 83
+    ← Modal  ×12
+    ← box-message/default/medium  ×8
+    ← abstract/default-12col  ×8
+    ← abstract/default-6col  ×8
+    ← outcome  ×8
+    ← cosa-ti-serve  ×8
+    ← box-message/default/large  ×4
+    ← abstract/myposte-bacheca  ×4
+    ← hero-homepage  ×4
+    ← hero/scheda-prodotto/base  ×3
+    ← hero/scheda-prodotto/elenco  ×3
+    ← hero/scheda-prodotto/boxed  ×3
+    ← hero/scheda-prodotto/tabella  ×3
+    ← button-group/default  ×2
+    ← file-upload  ×2
+    ← list/file/item  ×1
+    ← .building-blocks/list/item  ×1
+    ← header  ×1
+
+breadcrumbs  [Navigation, C]
+  genitori distinti: 10   istanze totali: 27
+    ← abstract/myposte-bacheca  ×4
+    ← abstract/registrazione-prelogin  ×4
+    ← abstract/myposte-conti  ×3
+    ← hero/scheda-prodotto/elenco  ×3
+    ← hero/scheda-prodotto/boxed  ×3
+    ← hero/scheda-prodotto/tabella  ×3
+    ← abstract/default-12col  ×2
+    ← abstract/default-6col  ×2
+    ← abstract/vol  ×2
+    ← hero/scheda-prodotto/base  ×1
+
+link/default  [Action, S×2]
+  genitori distinti: 7   istanze totali: 91
+    ← Card/bg/default  ×60
+    ← Card/bg/stretch  ×10
+    ← Card/simple/icon  ×6
+    ← abstract/vol  ×6
+    ← .pattern/card/wizard  ×4
+    ← abstract/login  ×4
+    ← Card/reactive/default  ×1
+
+.atom/tag  [Feedback, S×7]
+  genitori distinti: 6   istanze totali: 26
+    ← Card/detailed/bg  ×8
+    ← .building-blocks/card/details-content  ×8
+    ← toggle/boxed-group  ×4
+    ← cosa-ti-serve  ×4
+    ← .pattern/card/appointment/office  ×1
+    ← .building-blocks/tile/content  ×1
+
+List/Default  [Data display, S×8]
+  genitori distinti: 5   istanze totali: 23
+    ← Card/detailed/bg  ×8
+    ← .building-blocks/card/details-content  ×8
+    ← abstract/vol  ×3
+    ← hero/scheda-prodotto/elenco  ×3
+    ← Card/comparison/default  ×1
+
+button/text/on-light  [Action, S×16]
+  genitori distinti: 5   istanze totali: 18
+    ← header  ×11
+    ← hero/scheda-prodotto/tabella  ×3
+    ← codice_OTP  ×2
+    ← file-upload  ×1
+    ← box-message/head-my-poste  ×1
+
+.atom/input/state  [Input, S×3]
+  genitori distinti: 4   istanze totali: 30
+    ← text-area/text-area  ×12
+    ← text-field/text-field  ×9
+    ← select  ×6
+    ← text-field/OTP  ×3
+
+.building-blocks/media/picture/image  [Containment, S×3]
+  genitori distinti: 4   istanze totali: 14
+    ← Card/picture/stretch  ×4
+    ← .pattern/card/picture/mosaic  ×4
+    ← .pattern/card/picture/mosaic-stretch  ×4
+    ← Card/picture/default  ×2
+
+button/text/on-white  [Action, S×16]
+  genitori distinti: 4   istanze totali: 13
+    ← box-message/frame  ×8
+    ← button-group/default  ×2
+    ← box-message/rack/custom  ×2
+    ← box-message/default/large  ×1
+
+.atoms/social-icons  [Section, S×6]
+  genitori distinti: 3   istanze totali: 34
+    ← Footer  ×15
+    ← Footer-MiCo  ×15
+    ← Social bar/Default  ×4
+
+.building-blocks/advantage-detail-spec/contenitore  [Containment, S×9]
+  genitori distinti: 3   istanze totali: 19
+    ← Card/detailed/bg  ×8
+    ← .building-blocks/card/details-content  ×8
+    ← hero/scheda-prodotto/elenco  ×3
+
+button/icon/on-light  [Action, S×24]
+  genitori distinti: 3   istanze totali: 8
+    ← text-field/search  ×4
+    ← .building-blocks/tile/content  ×3
+    ← box-message/head-my-poste  ×1
+
+link/lever  [Action, S×3]
+  genitori distinti: 2   istanze totali: 21
+    ← abstract/myposte-bacheca  ×15
+    ← abstract/myposte-conti  ×6
+
+.building-blocks/advantage-detail-spec/boxed  [Section, S×5]
+  genitori distinti: 2   istanze totali: 21
+    ← hero-homepage  ×12
+    ← hero/scheda-prodotto/boxed  ×9
+
+toggle/element/checkbox-radio  [Input, S×12]
+  genitori distinti: 2   istanze totali: 17
+    ← toggle/single/checkbox-radio  ×16
+    ← .building-blocks/tile/content  ×1
+
+.building-blocks/media/trendy/subject  [Containment, C]
+  genitori distinti: 2   istanze totali: 10
+    ← Card/trendy/single  ×8
+    ← Card/trendy/stretch  ×2
+
+.building-blocks/media/trendy/background  [Containment, S×2]
+  genitori distinti: 2   istanze totali: 10
+    ← Card/trendy/single  ×8
+    ← Card/trendy/stretch  ×2
+
+text-field/search  [Input, S×3]
+  genitori distinti: 2   istanze totali: 8
+    ← abstract/search  ×4
+    ← abstract/myposte-bacheca  ×4
+
+.building-blocks/media/detailed/image/vertical  [Containment, S×3]
+  genitori distinti: 2   istanze totali: 7
+    ← Card/detailed/bg  ×6
+    ← Card/detailed/bg-stretch  ×1
+
+toggle/single/checkbox-radio  [Input, S×16]
+  genitori distinti: 2   istanze totali: 7
+    ← toggle/boxed-group  ×4
+    ← toggle/group  ×3
+
+Table/Default  [Data display, S×4]
+  genitori distinti: 2   istanze totali: 6
+    ← .building-blocks/table/responsive-viewport  ×4
+    ← Figure/Table  ×2
+
+.building-blocks/media/detailed/image/wide  [Containment, C]
+  genitori distinti: 2   istanze totali: 3
+    ← Card/detailed/bg  ×2
+    ← Card/detailed/bg-stretch  ×1
+
+══════════════════════════════════════════════════════════════════════════════
+FAN-IN 1, RIPETUTO — un genitore solo, N istanze dentro (liste, non candidati) (47)
+══════════════════════════════════════════════════════════════════════════════
+  .atom/input/OTP  [Input, S×10]
+      ← text-field/OTP  ×48
+  .atom/tab/tab-item  [Navigation, S×2]
+      ← tab/tab  ×35
+  password/requirement  [Containment, S×2]
+      ← .pattern/password/requirements  ×30
+  .building-blocks/list/item  [Data display, S×15]
+      ← List/Default  ×24
+  .atom/carousel-servizio/sm-xs  [Section, C]
+      ← carousel-servizi  ×18
+  .atom/text-input/input-field/prefix  [Input, S×3]
+      ← text-field/text-field  ×16
+  .building-blocks/tile/field  [Containment, S×2]
+      ← .building-blocks/tile/content  ×12
+  .building-blocks/table/row  [Data display, S×28]
+      ← Table/Default  ×12
+  .atom/top-menu-item  [Navigation, S×3]
+      ← header  ×10
+  .atom/modal-header  [Overlays, S×2]
+      ← Modal  ×10
+  .atoms/carousel-b-item  [Section, S×8]
+      ← .atoms/carousel-b  ×10
+  .building-blocks/summary/field  [Containment, C]
+      ← Box summary/Default  ×9
+  .building-blocks/advantage-detail-spec/riga  [Section, S×3]
+      ← hero/scheda-prodotto/tabella  ×9
+  .atom/slider-item/track  [Input, S×3]
+      ← slider  ×8
+  toggle/element/switch  [Input, S×4]
+      ← toggle/single/switch  ×8
+  media-wizard  [Section, S×2]
+      ← main-pills  ×8
+  list/file/item  [Containment, S×3]
+      ← list/file  ×2
+  .atom/pagination/item  [Navigation, S×4]
+      ← pagination  ×7
+  .building-blocks/accordion/item  [Containment, S×5]
+      ← Accordion/Default  ×6
+  progress-bar/item  [Feedback, S×8]
+      ← progress-bar  ×6
+  .atom/steps/item  [Feedback, S×6]
+      ← steps  ×6
+  .atoms/carousel-arrows  [Section, S×3]
+      ← banner-campagna  ×6
+  .atom/pill-showcase/image  [Section, S×12]
+      ← pill-showcase  ×6
+  .atom/button-group/chip/multiple  [Action, S×4]
+      ← button-group/chip  ×5
+  .atom/button-group/chip/single  [Action, S×8]
+      ← button-group/chip  ×5
+  .atom/accordion/indicator  [Containment, S×4]
+      ← .building-blocks/accordion/item  ×5
+  .atom/level-range/value  [Containment, S×2]
+      ← .building-blocks/level-range  ×5
+  button/text/on-brand  [Action, S×3]
+      ← header  ×4
+  .building-blocks/tile/content  [Containment, S×4]
+      ← Tile/Default  ×4
+  .building-blocks/table/row-bordered  [Data display, S×24]
+      ← Table/Default  ×4
+  .atom/table/caption  [Data display, S×4]
+      ← Table/Default  ×4
+  progress-bar/divider  [Feedback, C]
+      ← progress-bar/item  ×4
+  .atom/slider-item  [Input, S×4]
+      ← slider  ×4
+  .atom/tab/vertical-item  [Navigation, S×3]
+      ← tab/vertical  ×4
+  .building-blocks/drilldown/item  [Navigation, S×6]
+      ← drilldown/layer  ×4
+  box-message/head-my-poste  [Section, S×2]
+      ← abstract/my-poste  ×4
+  link/icon  [Action, C]
+      ← .pattern/card/appointment/office  ×3
+  .icon/link/document  [Containment, C]
+      ← list/file/item  ×3
+  .atom/breadcrumbs-item  [Navigation, S×8]
+      ← breadcrumbs  ×3
+  .atom/list/content-item  [Navigation, S×3]
+      ← list/content  ×3
+  .atom/offer-box  [Containment, S×2]
+      ← Card/comparison/default  ×2
+  .atom/table/figcaption  [Data display, S×5]
+      ← Figure/Table  ×2
+  progress-bar-circle  [Feedback, S×4]
+      ← progress-livello-profilo  ×2
+  .atom/slider-items/label-container  [Input, C]
+      ← .atom/slider-item  ×2
+  .atom/pagination/control  [Navigation, S×4]
+      ← pagination  ×2
+  .atom/tab/line  [Navigation, C]
+      ← tab/tab  ×2
+  .atom/user  [Navigation, S×2]
+      ← header  ×2
+
+══════════════════════════════════════════════════════════════════════════════
+FAN-IN 1, 1 SOLA ISTANZA — un genitore, una volta: i candidati (3)
+══════════════════════════════════════════════════════════════════════════════
+  .building-blocks/level-range  [Containment, C]
+      ← .building-blocks/advantage-detail-spec/contenitore
+  OTP-item  [Section, C]
+      ← codice_OTP
+  progress-bar  [Feedback, S×3]
+      ← stepper
+
+══════════════════════════════════════════════════════════════════════════════
+0 GENITORI-ARCO MA CON ISTANZE SCIOLTE SU PAGE — non "nessun consumatore" (3)
+══════════════════════════════════════════════════════════════════════════════
+  file-upload  [Input, S×3]   — sciolta su page: Input×1
+  header  [Navigation, S×5]   — sciolta su page: Navigation×20
+  header/cart-bar  [Navigation, S×2]   — sciolta su page: Navigation×8
+
+══════════════════════════════════════════════════════════════════════════════
+FAN-IN 0 — nessun consumatore, né componente né page (91)
+══════════════════════════════════════════════════════════════════════════════
+  .atom/accordion-header/closed/lg  [Containment, C]
+  .atom/accordion-header/VOL/open/true  [Containment, C]
+  .atom/divider/separator  [Containment, C]
+  .atom/message/state  [Feedback, S×4]
+  .atoms/carousel-b  [Section, S×2]
+  .building-blocks/card/details-content  [Containment, S×8]
+  .building-blocks/drilldown/separator  [Navigation, C]
+  .building-blocks/table/responsive-viewport  [Data display, S×4]
+  .icon/link/arrow-forward  [Containment, C]
+  .pattern/card/appointment/consultant  [Containment, C]
+  .pattern/card/appointment/office  [Containment, C]
+  .pattern/card/news  [Containment, C]
+  .pattern/card/picture/mosaic  [Containment, S×4]
+  .pattern/card/picture/mosaic-stretch  [Containment, S×4]
+  .pattern/card/wizard  [Containment, S×4]
+  .pattern/password/requirements  [Containment, S×5]
+  abstract/default-12col  [Section, S×4]
+  abstract/default-6col  [Section, S×4]
+  abstract/login  [Section, S×4]
+  abstract/logo-Postepay+text  [Section, S×4]
+  abstract/my-poste  [Section, S×4]
+  abstract/myposte-bacheca  [Section, S×4]
+  abstract/myposte-conti  [Section, S×3]
+  abstract/registrazione-prelogin  [Section, S×4]
+  abstract/search  [Section, S×4]
+  abstract/vol  [Section, S×6]
+  Accordion/Default  [Containment, S×2]
+  banner-campagna  [Section, S×6]
+  Box summary/Default  [Containment, S×4]
+  box-message/default/large  [Feedback, S×4]
+  box-message/default/medium  [Feedback, S×12]
+  box-message/default/small  [Feedback, S×4]
+  box-message/frame  [Containment, S×8]
+  box-message/rack/custom  [Containment, S×2]
+  button-group/chip  [Action, S×2]
+  Card/bg/config-01  [Containment, S×4]
+  Card/bg/config-01-stretch  [Containment, S×4]
+  Card/bg/default  [Containment, S×12]
+  Card/bg/stretch  [Containment, S×2]
+  Card/call/default  [Containment, S×4]
+  Card/comparison/default  [Containment, C]
+  Card/detailed/bg  [Containment, S×8]
+  Card/detailed/bg-stretch  [Containment, S×2]
+  Card/picture/default  [Containment, S×2]
+  Card/picture/stretch  [Containment, S×4]
+  Card/reactive/default  [Containment, S×3]
+  Card/reactive/icon  [Containment, S×2]
+  Card/simple/default  [Containment, S×2]
+  Card/simple/icon  [Containment, S×12]
+  Card/trendy/single  [Containment, S×8]
+  Card/trendy/stretch  [Containment, S×2]
+  carousel-servizi  [Section, S×3]
+  codice_OTP  [Section, C]
+  cosa-ti-serve  [Section, S×4]
+  drilldown/layer  [Navigation, C]
+  Embed/Video  [Containment, C]
+  Figure/Table  [Data display, S×2]
+  Footer  [Section, S×6]
+  Footer-MiCo  [Section, S×6]
+  hero-homepage  [Section, S×4]
+  hero/scheda-prodotto/base  [Section, S×3]
+  hero/scheda-prodotto/boxed  [Section, S×3]
+  hero/scheda-prodotto/elenco  [Section, S×3]
+  hero/scheda-prodotto/tabella  [Section, S×3]
+  list/content  [Navigation, S×1]
+  list/file  [Containment, C]
+  main-pills  [Section, S×8]
+  Media/Default  [Containment, S×1]
+  Modal  [Overlays, S×10]
+  Object related/Default  [Containment, S×2]
+  Offcanvas/Default  [Navigation, S×2]
+  outcome  [Section, S×4]
+  pagination  [Navigation, C]
+  pill-showcase  [Section, S×6]
+  popover  [Overlays, S×4]
+  progress-livello-profilo  [Feedback, S×2]
+  select  [Input, S×12]
+  slider  [Input, S×4]
+  Social bar/Default  [Data display, C]
+  square-control  [Input, S×4]
+  stepper  [Feedback, C]
+  steps  [Feedback, C]
+  tab/tab  [Navigation, S×2]
+  tab/vertical  [Navigation, C]
+  text-area/text-area  [Input, S×15]
+  text-field/OTP  [Input, S×6]
+  text-field/text-field  [Input, S×16]
+  Tile/Default  [Containment, S×4]
+  toggle/boxed-group  [Input, S×4]
+  toggle/group  [Input, C]
+  toggle/single/switch  [Input, S×8]
