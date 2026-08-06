@@ -1379,6 +1379,24 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     decine di varianti xs. Eseguita insieme alla correzione di `sm` (743 → 744), perché
     muovono gli stessi nodi. Atto 15.
 
+## Ciclo Intro concept ⏳ aperto (06/08, atto 127)
+
+**Costruito `hero/intro`** (set 12357:2958, page Section, sezione Abstract, colonna
+`intro-concept` 12359:16698 con le 4 anteprime per modo): `concept` (a · a-promo · b) ×
+`breakpoint` (xs | sm-md-lg) = 6 varianti, `contenuto` come **slot** `Advantage`.
+Chiude il buco più grande del censimento — Concept B e Concept A PROMO non avevano
+famiglia, e le quattro `hero/scheda-prodotto/*` modellavano solo la colonna del testo.
+Misure in `scratchpad/kit-misure-concept.md`, prove e ragioni nell'atto 127.
+
+| voce | priorità | resta da fare |
+|---|---|---|
+| **Riempimenti dello slot `Advantage`** | alta | I cinque contenuti del kit (`base` · `elenco` · `elenco-np` · `tabella` · `boxed`) vivono oggi dentro le quattro `hero/scheda-prodotto/*`, che sono superate e a zero istanze. Vanno estratti in building block riusabili — `boxed` ha già la sua famiglia (`.building-blocks/advantage-detail-spec/boxed`), `elenco` ha `/riga`, mancano `list-check` e `abstract-advantage-list`. **Prima** di ritirare le quattro famiglie, non dopo |
+| **Ritiro di `hero/scheda-prodotto/{base,elenco,boxed,tabella}`** | media | Nota di superamento scritta sulle quattro. Zero istanze al 06/08. Dipende dalla voce sopra |
+| **Altezza di Concept A a lg** | bassa | Reso 341 dove il kit rende 365: la differenza sta nella spaziatura interna del blocco di testo, ereditata dalla famiglia precedente, non nell'immagine. Da misurare voce per voce |
+| **`.mode-img-{top,middle,bottom}`** | bassa | Modificatore dichiarato (`core.css:3312-3323`, da 768 in su) che **nessuna delle 11 pagine usa**: sposta il `<picture>` in alto, al centro o in basso. Oggi l'immagine è un livello ABSOLUTE e si sposta a mano. Se serve come proprietà, costa 3 varianti per concept |
+| **Il colore di fondo di Concept B** | bassa | `bg-color-custom-01…05` + `mode-light`/`mode-dark`: nel kit sono cinque pagine e cinque colori, con il testo che cambia di conseguenza. Oggi il default è `#EEF0FF` con testo scuro, e il resto è override d'istanza. Se diventasse un asse `tono`, andrebbe legato alla collection `Theme` |
+| **Il background `svg` di Concept B** | segnalare | Il PDF degli asset lo chiede (`conceptB-background-ipsum.svg`, 4096×470) e il CSS lo prevede (`.picture-pattern`, `core.css:8771-8811`), ma nel markup di **tutte e cinque** le pagine b è **commentato via**: non rende, quindi non è modellato. È una lacuna delle pagine di esempio, da segnalare a chi tiene il kit |
+
 ## Ciclo Assi responsive ✅ chiuso (06/08, atti 99-111)
 
 **Chiuse tutte e due le metà.** Sottrattiva: −38 varianti su 14 famiglie (atto 99). Additiva:

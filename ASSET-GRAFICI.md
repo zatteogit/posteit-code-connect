@@ -140,3 +140,22 @@ Cioè: **in Concept A il valore è blu, in Concept B no** — e il carousel segu
 come deve. È la stessa distinzione che in Figma qualcuno aveva provato a modellare con le
 varianti `fill 1` e `fill 2` di `.building-blocks/advantage-detail-spec/boxed`, che infatti
 hanno il prezzo nero: la distinzione era vera, il fondo azzurro con raggio 16 no.
+
+## Correzioni misurate il 06/08 (atto 127)
+
+Il documento è del grafico, il kit è del browser, e su tre punti non coincidono. Vince il
+DOM, come dichiarato in cima.
+
+1. **Concept B usa due asset, non quattro.** Il `<picture>` delle cinque pagine `b*` ha tre
+   bande (`≥1200`, `≥768`, `≤767`) ma le prime due **puntano allo stesso file**: il
+   «soggetto LG» e il «soggetto MD» sono un asset solo. E il **background `svg` non è mai
+   usato**: `.picture-pattern` è commentato via nel markup di tutte e cinque, quindi non
+   rende e non si modella. Voce in `PIANO.md`, da segnalare a chi tiene il kit.
+2. **Il valore in evidenza non è una firma del concept.** `text-emphasis` sul
+   `.price-detail` compare in `a03`, `a05`, `a06` e **non in `a01`**; in B non compare mai.
+   La riga «in Concept A il valore è blu» qui sopra vale per tre pagine A su quattro con un
+   prezzo, e va letta come correlazione editoriale, non come regola.
+3. **`mode-promo` non appartiene a Concept A.** Il kit lo mette su `a06` (concept A) e su
+   `b05` (concept B). Le undici pagine sono undici punti di una griglia `concept ×
+   contenuto`, non undici componenti — ed è la ragione della forma di `hero/intro`
+   (atto 127).

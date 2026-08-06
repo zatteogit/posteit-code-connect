@@ -683,6 +683,50 @@ strumento MCP li espone. Stato al 06/08: **195 commenti, 159 radici, 104 risolte
 > quattro lati, colore per lato. Trovati così `.atom/input/OTP` **32×40** (stava 42) e il suo
 > `disabled` a **2px tratteggiato #C6C6C9** (stava 1px pieno #E2E2E6).
 
+## `hero/intro`, e cosa una variabile per modo non sa portare (06/08, atto 127)
+
+Famiglia **12357:2958** (page Section, sezione Abstract, colonna `intro-concept`
+12359:16698 con le 4 anteprime per modo): `concept` (a · a-promo · b) × `breakpoint`
+(**xs | sm-md-lg**) = 6 varianti, `contenuto` come **SLOT `Advantage`** (come asse
+costerebbe 30 varianti). Misure in `scratchpad/kit-misure-concept.md`, 11 pagine × 5
+larghezze — **non ri-derivare**.
+
+- **In Concept A l'immagine non occupa spazio**: da sm la sua colonna è alta **1px** e la
+  sezione ha `overflow:visible`. In **Concept B** la colonna è alta davvero (`min-height`
+  290/356), la riga è `align-items:stretch`, la sezione ha `overflow:hidden`. È la
+  differenza strutturale fra i due concept, e **non si vede guardando l'immagine: si vede
+  guardando la colonna.** A `xs` in A l'immagine sta **sopra** il testo, in B **sotto** —
+  nel kit è l'ordine nel DOM (A usa `push`/`pull`), e nessuna proprietà CSS lo dice.
+- **`mode-promo` non è di Concept A**: il kit lo mette su `a06` (A) *e* su `b05` (B).
+- Concept A: pallone quadrato 340/375/500/526 + cerchio `bg-circle-source.png`
+  (340/375/500/**530**), che è **del componente, non dell'asset**. Concept B: vincolata in
+  **altezza** (270/370/470), larghezza in proporzione all'asset, ancorata in basso a −40.
+
+> **Figma non lega `x` e `y` a una variabile.** Dove col breakpoint cambia una *posizione*
+> — il pallone a −75,6/−50/−100/−100, il cerchio a +20/+40/+40/−10 — la scelta non è fra
+> due carrier ma fra **6 varianti con una conversione** e **12 senza**. La conversione:
+> ancorare il portatore a una `y` costante negativa (`pic-holder` −120, `circle-holder`
+> −60) e far scendere il contenuto con un **padding-top per modo**, scegliendo la costante
+> perché nessun offset risulti negativo. Va documentata sul componente: chi tocca quelle
+> due `y` sposta l'immagine a tutti i breakpoint insieme.
+
+> **Quello che si vede non è l'elemento: è la sua ombra.** La sagoma ellittica a xs è fatta
+> di due pseudo-elementi **trasparenti** la cui unica resa è una `box-shadow` senza
+> sfocatura, cioè una copia solida bianca spostata di (−90,+56) e (+180,+56). Leggendo i
+> numeri dell'elemento si descrive con precisione **una figura che non c'è**, e ogni
+> aritmetica costruita sopra torna e sbaglia. L'hanno chiusa lo screenshot e il
+> **campionamento pixel** (`scratchpad/campiona-ellissi.mjs`): la curva è entrata in Figma
+> **come vettore dai numeri misurati**, non come forma dedotta.
+
+> **`x` e `y` del DOM valgono solo se la pagina non scorre.** Le pagine concept a xs
+> rendono un'immagine larga 767 e la pagina **scorre in orizzontale**: `row.x` esce −17,
+> −71, −332. Ci avevo costruito sopra «l'immagine di B è ancorata al bordo destro del
+> viewport», che è falsa (è `left:12` sulla colonna). Le **larghezze** restano vere.
+
+Corretta per strada `component/abstract/hero-heading/line-height`: **42** a xs e sm, non
+36 (`28px/42px` su tre pagine, `#content-abstract h1`). Zero consumatori — ed è anche il
+motivo per cui nessuno se n'era accorto.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

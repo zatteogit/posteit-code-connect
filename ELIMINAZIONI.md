@@ -8431,3 +8431,117 @@ disomogenee a **4**, di cui due sono la stessa pillola nei due concept.
 Resta aperto e dichiarato: `myposte-bacheca-lg` e `-sm` non appartengono a questa famiglia — nel
 kit sono `box-rack bg-cyan` con dentro `ul.list-file > li.list-file-excel`, cioè **Box-Rack +
 list/file/item**, entrambe già costruite. Da migrare con `swapComponent`, 7 istanze.
+
+## Centoventisettesimo (06/08): `hero/intro`, e le due posizioni che una variabile per modo non sa portare
+
+Costruita la famiglia che mancava. `hero/intro` **12357:2958**, page Section, sezione
+Abstract, colonna `intro-concept` (12359:16698) con il set e le **4 colonne di anteprima
+per modo**. Chiude il buco più grande del censimento: **Concept B e Concept A PROMO non
+avevano famiglia**, e le quattro `hero/scheda-prodotto/*` — ancorate tutte a
+`.content.display-pop.concept-a` — modellavano **solo la colonna del testo**, cioè metà
+componente. Non hanno immagine: nessuna.
+
+Misure: `scratchpad/kit-misure-concept.md`, **11 pagine × 5 larghezze**
+(`sonda-concept.mjs` → `concept.json`, lettura con `leggi-concept.mjs`), più gli
+screenshot d'elemento e il campionamento pixel della sagoma.
+
+### Gli assi, e i due che non lo sono
+
+`concept` (a · a-promo · b) × `breakpoint` (**xs | sm-md-lg**) = **6 varianti**.
+
+- **`mode-promo` non è di Concept A.** Il kit lo mette su `a06` (concept A) *e* su
+  `b05` (concept B): è un modificatore che si incrocia coi concept, e il nome delle
+  pagine — `a06-promo` — dice il contrario. Le 11 pagine sono 11 punti di una griglia
+  3×5, non 11 componenti.
+- **`contenuto` è uno SLOT, non un asse.** `base · elenco · elenco-np · tabella ·
+  boxed` sono cinque riempimenti dello stesso `.abstract-advantage`. Come asse
+  costerebbe **30 varianti**; come slot costa zero. È la gerarchia del progetto —
+  modo prima di slot prima di variante — applicata al primo caso in cui lo slot vince.
+- **Due bande di breakpoint, non quattro.** La variante serve solo dove cambia la
+  *struttura*: a xs le colonne si impilano, e in A l'immagine sta **sopra** il testo
+  mentre in B sta **sotto**. Nel kit è l'ordine nel DOM (A usa `push`/`pull`, B no) —
+  un fatto che non si vede in nessuna proprietà CSS dell'elemento ancorato.
+
+### Il difetto che ha deciso la forma: una variabile per modo non lega una posizione
+
+Figma lega dimensioni, padding, gap, raggio, visibilità, testo. **Non lega `x` e `y`.**
+E in Concept A col breakpoint cambiano due posizioni: il pallone sale di −75,6 / −50 /
+−100 / −100, e il cerchio celeste si sposta di +20 / +40 / +40 / **−10**. Con la
+partizione dei valori sarebbero servite **quattro** varianti per concept, cioè dodici.
+
+La costruzione che le evita: **ancorare il portatore a una y costante negativa e far
+scendere il contenuto con un padding per modo**, che è positivo a tutti i modi.
+`pic-holder` sta a `y = −120` con `paddingTop` legato a `component/hero/picture/a-offset`
+(44,4 · 70 · 20 · 20); `circle-holder` sta a `y = −60` con
+`component/hero/picture/a-circle-offset` (80 · 100 · 100 · 50). Le due costanti sono
+scelte perché **nessun offset risulti negativo**: se lo fosse, la conversione non
+esisterebbe. È scritto nella descrizione del set e in quella delle due variabili, perché
+chi tocca quelle due `y` sposta l'immagine a tutti i breakpoint insieme.
+
+> **Il carrier preferito non è sempre disponibile, e la differenza non è di gusto: è di
+> cosa l'API sa legare.** La gerarchia «modo prima di variante» vale finché il valore da
+> portare è di un tipo che il modo sa portare. Dove non lo è, la scelta non è fra due
+> carrier ma fra **sei varianti con una conversione** e **dodici senza**. Il costo della
+> conversione è che va documentata; il costo delle dodici è che ogni correzione dal kit
+> si paga dodici volte — la lezione di `button/href`, in una forma nuova.
+
+### Quello che si vede non è l'elemento: è la sua ombra
+
+La sagoma ellittica in fondo all'immagine a xs (Concept B e A PROMO) è fatta di due
+pseudo-elementi **trasparenti**. L'unica cosa che rende è la loro `box-shadow` senza
+sfocatura né spread, cioè una **copia solida bianca** spostata di (−90, +56) e (+180, +56).
+Leggendo i numeri dell'elemento — `412,5 × 100`, raggio `0/0/50%/50%`, `bottom: 0` — si
+descrive con precisione **una figura che non c'è**, e ogni aritmetica costruita sopra
+torna e sbaglia: ne ho fatte tre.
+
+L'ha chiusa lo screenshot, e poi il **campionamento pixel** (`campiona-ellissi.mjs`, con
+i due pseudo isolati uno per volta): per ogni `x`, la prima `y` bianca dall'alto. La
+curva è entrata in Figma **come vettore, dai numeri misurati**, non come forma dedotta —
+76 punti ogni 5px, con `constraints` `SCALE`/`MAX` perché nel kit è il 110% della
+larghezza e un'altezza fissa.
+
+> **Quando l'aritmetica di una figura torna ma la figura non si vede, non è
+> l'aritmetica che va rifatta: è la domanda «che cosa dipinge».** Un elemento
+> trasparente con un'ombra piena è la forma più pura del caso — tutte le sue misure
+> sono giuste e nessuna è la figura.
+
+### Fatti del kit da non ri-derivare
+
+- **In Concept A l'immagine non occupa spazio**: da sm in su la sua colonna è alta **1px**
+  e la sezione ha `overflow: visible` (il pallone sborda sopra e sotto). In Concept B la
+  colonna è alta davvero (`min-height` 290/356), la riga è `align-items: stretch` e la
+  sezione ha `overflow: hidden`. È la differenza strutturale fra i due concept, e **non
+  si vede guardando l'immagine: si vede guardando la colonna.**
+- **Concept B vincola l'ALTEZZA** (270/370/470) e la larghezza segue in proporzione
+  all'asset: 580×470 a 370 di altezza fa 456,59, e 940×471 a 270 fa 764,16.
+- Il `<picture>` cambia **file** col breakpoint. Il PDF chiede 4 asset per Concept B; il
+  kit ne serve **due** — la banda `≥1200` e la `≥768` puntano allo stesso file in tutte e
+  cinque le pagine b — e il background `svg` **non è mai usato**: `.picture-pattern` è
+  commentato via nel markup di tutte e cinque.
+- Il cerchio celeste di Concept A è `bg-circle-source.png` su `picture::before`, 570×570
+  naturali resi 340/375/500/**530**: **è del componente, non dell'asset**.
+- L'onda bianca in fondo a Concept B (`::after`, 29px) non è scalata: è un pattern
+  3300×100 **centrato a dimensione naturale** e ritagliato dalla sezione. A xs
+  `background-image: none`, quindi non c'è.
+
+### Due letture corrette per strada
+
+- **`x` e `y` del DOM valgono solo se la pagina non scorre.** Le pagine concept a xs
+  rendono un'immagine larga 767 e la pagina **scorre in orizzontale**: `row.x` esce −17,
+  −71, −332 su tre pagine diverse. Ci avevo costruito sopra la regola «l'immagine di
+  Concept B è ancorata al bordo destro del viewport», che è **falsa**: è `left: 12px`
+  sulla colonna, e il bordo destro ci finisce per l'aritmetica dell'asset. Le
+  **larghezze** restano vere in entrambi i casi, ed è con quelle che si ricostruisce.
+- **`component/abstract/hero-heading/line-height` era sbagliata a xs e sm**: 36 dove il
+  kit rende **42** (`28px/42px` su tre pagine diverse, `#content-abstract h1`).
+  Corretta. Zero consumatori, quindi zero rischio — ed è anche il motivo per cui nessuno
+  se n'era accorto.
+- La spartizione **7/5** delle colonne non è una proprietà del concept: 3 pagine A e 1 B
+  usano `col-lg-6` per il testo, `b05` usa 6/6. È un override d'istanza, ed è dichiarato.
+
+### Resta
+
+Le quattro `hero/scheda-prodotto/*` hanno ora la nota di superamento e **zero istanze**;
+il loro contenuto `.abstract-advantage` va portato in building block riusabili — che sono
+i riempimenti dello slot — **prima** di ritirarle. E lo slot `Advantage` è vuoto: la
+famiglia rende oggi come `base`.
