@@ -7116,3 +7116,86 @@ tabella ordinata con dei trattini — e i trattini li avrei letti come «nessun 
 > con errore quando non tornavano. La lezione non è «scrivi regex migliori»: è che un
 > rapporto pensato per gli occhi non è un'interfaccia, e il prossimo passo di questo
 > strumento è emettere anche il JSON accanto al testo.
+
+## Centoduesimo atto (06/08): la lista MANCA non chiede varianti, e due voci su due non erano quello che dicevano
+
+Primo giro del **ciclo additivo**, preso nell'ordine per raggio d'azione dell'atto 101 ma
+partendo dai due piccoli — dove un errore costa 0-1 consumatori invece di 22. Nessuna delle
+due voci era quello che l'elenco diceva.
+
+### `.atom/divider/separator`: nessun asse, l'ancora era sbagliata
+
+Misurava 375×362 a xs e 720×248 da sm — e un separatore alto 362 è il profilo di un'ancora
+che prende il contenitore. Infatti: `sel=".separator"` su `form-01.shtml` prende un **DIV**
+con classi `main-pills main-pills-xs-basic separator`, cioè il pannello di pillole che *porta*
+quella classe. Il divisore vero è `fieldset.separator, hr.separator` (`core.css:4797-4807`).
+
+> **La prova era già scritta dentro la verifica dell'ancora.** La nota lasciata dal
+> discriminatore diceva «1 resi, 1 firme, **tag div**», e la descrizione della famiglia,
+> due righe sopra, dichiara che l'atomo istanzia `<hr class="separator">`. Un `div` contro
+> un `hr`: il disallineamento stava nel file da giorni, in due righe adiacenti, e nessuno
+> aveva confrontato la nota con la frase. Una verifica che registra un dato senza
+> confrontarlo con ciò che il componente dichiara non è una verifica.
+
+Ancora corretta in `hr.separator` (`bacheca-messaggio.shtml`). Misurato alle quattro
+larghezze: **h 16, padding `0/0/8/0`, margin `0/0/24/0` identici**; cambia solo la
+larghezza, fluida. La regola CSS non sta in **nessuna** media query. **La voce «manca l'asse
+breakpoint» era interamente artefatto dell'ancora sbagliata**: −1 dalla lista.
+
+### `.atom/level-range/value`: l'asse c'è, ma non è una variante
+
+Misura completa, 7 esemplari + lo stato active, confermata sulle dichiarazioni
+(`core.css:13464` e `:13468`, dentro `@media (max-width:767px)`):
+
+| | xs | sm-md-lg |
+|---|---|---|
+| default | `0/3/0/3` | `0/8/0/8` |
+| active | `0/5/0/5` | `0/8/0/8` |
+
+La differenza fra le bande è **solo un valore**. La gerarchia dice *modo prima di slot prima
+di variante*, quindi la forma giusta sono **variabili per modo**, non un asse variante — che
+avrebbe raddoppiato le varianti per dire «3 invece di 8».
+
+> **La lista MANCA dice «il kit cambia», non «serve una variante».** Lo strumento misura
+> dove il kit scatta; il *meccanismo* con cui la libreria risponde è una decisione separata,
+> e per un valore puro la risposta giusta quasi sempre non è una variante. Chiamare
+> «metà additiva — famiglie a cui l'asse MANCA» quel lavoro ha portato dentro il nome
+> l'assunzione che si costruiscano assi: venti voci × quattro bande sarebbe esattamente la
+> moltiplicazione che la direttiva vieta. Il ciclo va riletto famiglia per famiglia
+> chiedendo *quale carrier*, non *quante varianti*.
+
+Creati in `Responsive` (4 modi), sul modello di `component/header/logo/width`:
+`component/level-range/value/padding-x` (3·8·8·8) e `…/padding-x-active` (5·8·8·8), scope
+`GAP`, legati a `paddingLeft`/`paddingRight` delle due varianti. Verificato in chiamata
+separata: legami risolti per nome, valori per modo corretti.
+
+**E un difetto di valore trovato dal confronto fra fratelli, non dal kit**: `state=default`
+aveva padding **0** dove `state=active` aveva **8**. Due varianti dello stesso set che si
+contraddicono — ed è il segnale più forte, perché per vederlo non serve nessun riferimento
+esterno. Il kit ne dà 8 a entrambe da sm. Ora entrambe portano il token giusto.
+
+### Il caso «ripetuto dentro uno slot», visto da vicino
+
+Controllando se il genitore portasse un `itemSpacing` che avrebbe contato lo spazio due
+volte, è saltato fuori che `.building-blocks/level-range` contiene uno **SLOT `numbers`** con
+**cinque istanze** dell'atomo (1 active + 4 default). È esattamente la terza classe
+dell'atto 101, in carne e ossa: fan-in **1 genitore, 5 istanze**, cioè la forma che un
+conteggio di genitori distinti riporta come «consumato una volta sola».
+
+⚠ E una lettura mia sbagliata da non ripetere: al primo colpo avevo contato le istanze
+figlie con `v.children.filter(type === 'INSTANCE')` e avevo ottenuto **zero**, concludendo
+che il building block non usasse l'atomo. Le istanze stanno **dentro lo slot**, cioè un
+livello più giù: l'unico figlio diretto è il SLOT. *Contare i figli diretti di un
+contenitore che ha uno slot conta lo slot, non il contenuto* — e lo zero che ne esce
+somiglia in tutto a un difetto di composizione.
+
+### Aperto, e dichiarato invece che indovinato
+
+- Il contenitore `numbers` ha `itemSpacing: 4`. Combacia col motivo già documentato in
+  questo file — 4px è la larghezza dello spazio a Inter 16, cioè lo spazio bianco fra
+  `inline-block` del markup — ma **non l'ho ri-misurato ora**: va confermato misurando il
+  divario fra due `.level-value` adiacenti nel DOM prima di dichiararlo corretto.
+- Il contenuto dell'atomo è largo **24** dove la cifra del kit ne fa 7-11: la larghezza del
+  segnaposto, non il padding. Separata dal lavoro di questo atto.
+- `state=active` è `FIXED` a 40 mentre `state=default` è `HUG`: un'altra incoerenza fra
+  fratelli, con il kit che li fa entrambi guidati dal contenuto (20,66 e 13,44 a xs).
