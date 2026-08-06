@@ -5571,3 +5571,80 @@ larghezza. Vale per tutti e tre i set (`large`, `medium`, `small`).
 > un altro — la croce a **22,59** dal bordo contro **19,39**, e `box-body margin-top`
 > 20 contro 0. **Un'impronta la si sceglie dopo aver verificato che separi**, non
 > perché è vistosa.
+
+---
+
+## Ottantunesimo atto (05/08, notte): le prime dieci ancore, e le virgolette che Figma si mangia
+
+Il numero da far salire era «famiglie misurabili», fermo a **0 su 167**. Per alzarlo
+serve un'ancora strutturata — `@ancora sel="…" pagina="…"` — ma **un'ancora sbagliata
+è peggio di nessuna ancora**: fa misurare l'elemento sbagliato e produce un verde
+falso, che è l'unico esito che nessuno va a ricontrollare. Quindi prima lo strumento
+che le verifica.
+
+### `tools/gate/ancore.mjs`, tre modi
+
+- `--verifica` — apre la pagina citata e controlla che il selettore risolva **e che
+  l'elemento renda**. La distinzione non è pedanteria: il kit nasconde con
+  `hidden-xs`/`sr-only`, e un nodo che sta nel DOM senza rendere non è ciò che il
+  componente modella.
+- `--cerca "<sel>"` — cerca il selettore su tutte e 50 le pagine di produzione. Serve
+  a **scoprire** `pagina=` invece di indovinarla, e a misurare la forza dell'ancora:
+  zero pagine di produzione vuol dire solo-vetrina o morta.
+- `--proponi <file.tsv>` — la stessa cosa per N selettori in **una** passata. Ogni
+  pagina viene caricata una volta sola e vi si valutano tutti i selettori: 50
+  caricamenti in tutto invece di 50 per selettore. È la differenza fra farlo e non
+  farlo.
+
+### Il pilota su Action, e i due che ho lasciato fuori
+
+Dodici candidati, dodici risolti. Ne ho scritti **dieci**. I due esclusi sono quelli
+per cui il selettore era **mio**, non del componente: `button/text/on-light` e
+`on-brand`. La descrizione di `on-white` dice a chiare lettere che *«on-white vs
+on-light è ENFASI, non superficie»*, e il mio candidato `.mode-light .btn.btn-default`
+ancorava alla superficie. Risolveva — su 3 pagine di produzione — e sarebbe stato
+sbagliato lo stesso.
+
+> **Uno strumento che verifica la risoluzione non verifica la correttezza.** «Il
+> selettore trova qualcosa» e «il selettore trova *quella* cosa» sono due domande
+> diverse, e la prima passa anche quando la seconda fallisce. Dove la classe viene
+> dalla descrizione del componente — scritta misurando, nelle sessioni scorse — la
+> scrivo; dove viene da me, no.
+
+### Le virgolette che Figma si mangia
+
+Scritte le dieci ancore, verificate una per una contro il kit renderizzato, il dump le
+ha rilette come **assenti**. Nessun errore, nessun avviso: `sel` e `pagina` a `null`
+su tutte e dieci, mentre la lunghezza della descrizione era cresciuta esattamente di
+quanto avevo scritto.
+
+**Figma memorizza la descrizione con le entità HTML.** Scrivi `sel=".btn.btn-link"` e
+rileggi `sel=&quot;.btn.btn-link&quot;`; e in un selettore figlio, `a > span` torna
+`a &gt; span`. Letto carattere per carattere:
+
+```
+@ancora sel=&quot;.btn.btn-link&quot; pagina=&quot;/pages/…
+```
+
+Il testo *sembra* giusto in ogni anteprima, e qualunque metadato strutturato messo
+lì dentro si rompe in silenzio. La decodifica va fatta prima di ogni parsing, e
+**l'ordine conta**: `&amp;` per ultimo, altrimenti una stringa che contiene
+`&amp;quot;` verrebbe decodificata due volte.
+
+> Il segnale c'era e non l'avevo letto: i dump delle sessioni precedenti mostravano
+> `l&#39;asse` dentro le descrizioni, e l'avevo preso per una stranezza della
+> visualizzazione. **Un'anomalia che non ti costa niente oggi è un difetto che non hai
+> ancora incontrato** — e qui è costata una passata intera di scritture.
+
+### Dove siamo
+
+| | prima | ora |
+|---|---:|---:|
+| verde | 0 | **10** |
+| giallo | 151 | 141 |
+| rosso | 16 | 16 |
+| **misurabili** | **0/167** | **10/167** |
+
+`node tools/gate/ancore.mjs --verifica` → **10 su 10 verificate, 0 rotte**. Il ratchet
+gira: da qui in avanti ogni ancora scritta sposta una famiglia da «non guardata» a
+«misurata», e il numero si vede senza doverlo chiedere a nessuno.

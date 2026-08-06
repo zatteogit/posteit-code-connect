@@ -68,7 +68,22 @@ function firma(n) {
 const RE_STRUTT = /@ancora\s+([^\n]+)/;
 const RE_CLASSE = /(?:^|[\s(`'"])\.([a-z][\w-]{2,})/g;
 const RE_FILERIGA = /([\w./-]+\.(?:css|scss|shtml|html|js)):(\d+)/g;
-function ancoraDi(desc) {
+
+// ⚠ FIGMA MEMORIZZA LA DESCRIZIONE CON LE ENTITÀ HTML. Scrivi
+// `sel=".btn.btn-link"` e rileggi `sel=&quot;.btn.btn-link&quot;`; scrivi un
+// selettore figlio `a > span` e rileggi `a &gt; span`. Non c'è nessun errore e
+// niente lo segnala: il testo *sembra* giusto in tutte le anteprime, e il
+// parsing restituisce `null`. È costata una passata intera di scritture — dieci
+// ancore scritte, verificate contro il kit, e lette come assenti.
+// L'ordine di decodifica non è indifferente: `&amp;` va per ultimo, altrimenti
+// una stringa che contiene `&amp;quot;` verrebbe decodificata due volte.
+function decodifica(s) {
+  return s.replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&apos;/g, "'")
+          .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')
+          .replace(/&amp;/g, '&');
+}
+function ancoraDi(descGrezza) {
+  const desc = decodifica(descGrezza);
   const out = { sel: null, pagina: null, classi: [], riferimenti: [], lunghezza: desc.length };
   const s = RE_STRUTT.exec(desc);
   if (s) {

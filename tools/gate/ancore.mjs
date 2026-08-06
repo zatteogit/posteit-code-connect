@@ -1,0 +1,251 @@
+// Verifica le ancore strutturate contro il kit RENDERIZZATO, e sa anche trovarle.
+//
+// PERCHÉ ESISTE. `gate_fedelta.mjs` conta quante famiglie portano un'ancora
+// misurabile (`@ancora sel="…" pagina="…"`), ma non può sapere se quell'ancora
+// dice il vero: è Node, non vede il kit renderizzato. E un'ancora sbagliata è
+// peggio di nessuna ancora — fa misurare l'elemento sbagliato e produce un
+// verde falso, che è l'unico esito che nessuno va a ricontrollare.
+//
+// Fa due cose, e la seconda serve a produrre la prima:
+//
+//   --verifica            per ogni famiglia con `@ancora`, apre la pagina citata
+//                         e controlla che il selettore risolva. Riporta quanti
+//                         elementi trova e quanti ne RENDONO davvero (il kit è
+//                         pieno di `hidden-xs`/`hidden-sm`: un nodo che esiste
+//                         nel DOM e non rende non è un'ancora).
+//   --cerca "<sel>"       cerca quel selettore in TUTTE le pagine di produzione e
+//                         dice dove compare e quante volte. È il modo di scoprire
+//                         `pagina=` invece di indovinarla, e di misurare la forza
+//                         dell'ancora: zero pagine di produzione = solo-vetrina o
+//                         morta, comunque non «produzione».
+//   --proponi <file.tsv>  la stessa cosa per N selettori in UNA passata. Il file ha
+//                         righe `famiglia⇥selettore`; l'uscita è la riga `@ancora`
+//                         già pronta, con la pagina che ne rende di più. Ogni
+//                         pagina viene caricata UNA volta e vi si valutano tutti i
+//                         selettori: il costo è 50 caricamenti in tutto, non 50 per
+//                         selettore — che è la differenza fra farlo e non farlo.
+//
+// USO
+//   node tools/gate/ancore.mjs --verifica
+//   node tools/gate/ancore.mjs --cerca ".btn.btn-link" [--larghezza=1200]
+//   node tools/gate/ancore.mjs --proponi scratchpad/gate/candidati.tsv
+//
+// Esce 1 se una verifica fallisce. Le pagine inlinate (`__gate_*.html`) sono
+// temporanee, stanno in gitignore e vengono cancellate alla fine.
+
+import { readFileSync, readdirSync, existsSync, writeFileSync, unlinkSync, statSync } from 'node:fs'
+import { join, basename, relative } from 'node:path'
+import { execFileSync, spawn } from 'node:child_process'
+
+const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
+const KIT = join(ROOT, 'kit_posteit_current')
+const DUMPS = join(ROOT, 'scratchpad', 'gate')
+const PORTA = 8090
+const LARGHEZZA = Number((process.argv.find(a => a.startsWith('--larghezza=')) || '').split('=')[1]) || 1200
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Il Chromium di Playwright: il path cambia fra le macchine, quindi si cerca.
+// Trovarlo per tentativi e fallire con un messaggio chiaro è meglio che
+// incastonare `/opt/pw-browsers/chromium-1194/…`, che è già stato rotto una volta.
+// ─────────────────────────────────────────────────────────────────────────────
+function trovaChromium() {
+  const basi = ['/opt/pw-browsers']
+  for (const b of basi) {
+    if (!existsSync(b)) continue
+    for (const d of readdirSync(b)) {
+      for (const c of [join(b, d, 'chrome-linux', 'chrome'), join(b, d, 'chrome-linux', 'headless_shell')]) {
+        if (existsSync(c)) return c
+      }
+    }
+  }
+  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
+}
+
+function pagineProduzione() {
+  const out = []
+  const cammina = d => {
+    for (const n of readdirSync(d)) {
+      if (n.startsWith('__')) continue
+      const p = join(d, n)
+      if (statSync(p).isDirectory()) cammina(p)
+      else if (n.endsWith('.shtml') && !basename(n).startsWith('ui-elements')) out.push(p)
+    }
+  }
+  cammina(join(KIT, 'pages'))
+  return out
+}
+
+const slug = p => '__gate_' + relative(join(KIT, 'pages'), p).replace(/[/\\]/g, '_').replace(/\.shtml$/, '') + '.html'
+
+function inlinea(pagine) {
+  const fatte = []
+  for (const p of pagine) {
+    const rel = '/' + relative(KIT, p)
+    const out = slug(p)
+    execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), rel, out], { cwd: ROOT })
+    fatte.push({ sorgente: rel, file: out })
+  }
+  return fatte
+}
+
+async function conBrowser(fn) {
+  const { chromium } = await import('playwright-core')
+  const server = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
+  await new Promise(r => setTimeout(r, 700))
+  const browser = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
+  try {
+    const page = await browser.newPage({ viewport: { width: LARGHEZZA, height: 900 } })
+    return await fn(page)
+  } finally {
+    await browser.close()
+    server.kill()
+  }
+}
+
+// Quanti elementi corrispondono, e quanti RENDONO. La distinzione non è
+// pedanteria: il kit nasconde con `hidden-xs`/`hidden-sm` e con `sr-only`, e un
+// elemento presente nel DOM ma non reso non è ciò che il componente modella.
+async function conta(page, url, sel) {
+  await page.goto(url, { waitUntil: 'domcontentloaded' })
+  return await page.evaluate(s => {
+    let nodi
+    try { nodi = Array.from(document.querySelectorAll(s)) } catch (e) { return { errore: String(e.message || e) } }
+    let resi = 0
+    for (const n of nodi) {
+      const r = n.getBoundingClientRect()
+      if (r.width > 0 && r.height > 0) resi++
+    }
+    return { trovati: nodi.length, resi }
+  }, sel)
+}
+
+function pulisci(fatte) {
+  for (const f of fatte) { const p = join(KIT, f.file); if (existsSync(p)) unlinkSync(p) }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+const modo = process.argv.includes('--verifica') ? 'verifica'
+  : (process.argv.includes('--cerca') ? 'cerca'
+  : (process.argv.includes('--proponi') ? 'proponi' : null))
+if (!modo) {
+  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<selettore>" | --proponi <file.tsv> [--larghezza=1200]')
+  process.exit(2)
+}
+
+if (modo === 'proponi') {
+  const file = process.argv[process.argv.indexOf('--proponi') + 1]
+  if (!file || !existsSync(file)) { console.error('--proponi vuole un file TSV esistente (famiglia⇥selettore)'); process.exit(2) }
+  const cand = readFileSync(file, 'utf8').split('\n').map(r => r.trim()).filter(Boolean)
+    .map(r => { const [famiglia, sel] = r.split('\t'); return { famiglia, sel } })
+    .filter(c => c.famiglia && c.sel)
+  const pagine = pagineProduzione()
+  const fatte = inlinea(pagine)
+  const risultati = await conBrowser(async page => {
+    const acc = Object.fromEntries(cand.map(c => [c.famiglia, []]))
+    for (const f of fatte) {
+      await page.goto(`http://localhost:${PORTA}/${f.file}`, { waitUntil: 'domcontentloaded' })
+      // TUTTI i selettori su UNA pagina già caricata: è qui che sta il risparmio.
+      const r = await page.evaluate(lista => lista.map(c => {
+        let nodi
+        try { nodi = Array.from(document.querySelectorAll(c.sel)) } catch (e) { return { famiglia: c.famiglia, errore: String(e.message || e) } }
+        let resi = 0
+        for (const n of nodi) { const b = n.getBoundingClientRect(); if (b.width > 0 && b.height > 0) resi++ }
+        return { famiglia: c.famiglia, trovati: nodi.length, resi }
+      }), cand)
+      for (const x of r) if (x.errore || x.trovati) acc[x.famiglia].push({ pagina: f.sorgente, ...x })
+    }
+    return acc
+  })
+  pulisci(fatte)
+  console.log(`\nPROPOSTA DI ANCORE — ${cand.length} candidati, ${pagine.length} pagine di produzione, larghezza ${LARGHEZZA}\n`)
+  let senza = 0
+  for (const c of cand) {
+    const hit = risultati[c.famiglia].filter(h => !h.errore).sort((a, b) => b.resi - a.resi || b.trovati - a.trovati)
+    const err = risultati[c.famiglia].find(h => h.errore)
+    if (err) { console.log(`  ✗ ${c.famiglia}\n      selettore non valido: ${err.errore}`); senza++; continue }
+    if (!hit.length || hit[0].resi === 0) {
+      senza++
+      console.log(`  ✗ ${c.famiglia}`)
+      console.log(`      \`${c.sel}\` non RENDE su nessuna pagina di produzione` + (hit.length ? ` (in ${hit.length} sta nel DOM ma nascosto)` : ''))
+      continue
+    }
+    console.log(`  ✓ ${c.famiglia}`)
+    console.log(`      @ancora sel="${c.sel}" pagina="${hit[0].pagina}"`)
+    console.log(`      ${hit[0].resi} resi su quella pagina; ${hit.length} pagine di produzione lo rendono`)
+  }
+  console.log(`\n  ${cand.length - senza} ancore proposte, ${senza} senza riscontro in produzione.\n`)
+  process.exit(senza ? 1 : 0)
+}
+
+if (modo === 'cerca') {
+  const i = process.argv.indexOf('--cerca')
+  const sel = process.argv[i + 1]
+  if (!sel) { console.error('--cerca vuole un selettore'); process.exit(2) }
+  const pagine = pagineProduzione()
+  const fatte = inlinea(pagine)
+  const esiti = await conBrowser(async page => {
+    const out = []
+    for (const f of fatte) {
+      const r = await conta(page, `http://localhost:${PORTA}/${f.file}`, sel)
+      if (r.errore) { console.error(`selettore non valido: ${r.errore}`); process.exit(2) }
+      if (r.trovati) out.push({ pagina: f.sorgente, ...r })
+    }
+    return out
+  })
+  pulisci(fatte)
+  console.log(`\nSELETTORE  ${sel}   (larghezza ${LARGHEZZA}, ${pagine.length} pagine di produzione)\n`)
+  if (!esiti.length) {
+    console.log('  NESSUNA pagina di produzione lo rende.')
+    console.log('  Non è un errore di per sé: può essere solo-vetrina o morto — ma allora')
+    console.log('  la forza dell\'ancora non è «produzione», e va detto nella descrizione.\n')
+    process.exit(1)
+  }
+  esiti.sort((a, b) => b.resi - a.resi || b.trovati - a.trovati)
+  for (const e of esiti) console.log(`  ${String(e.resi).padStart(4)} resi / ${String(e.trovati).padStart(4)} nel DOM   ${e.pagina}`)
+  const zero = esiti.filter(e => e.resi === 0)
+  if (zero.length) console.log(`\n  ⚠ su ${zero.length} pagine l'elemento c'è nel DOM ma NON rende (hidden-*/sr-only): non usarle come \`pagina=\`.`)
+  console.log('')
+  process.exit(0)
+}
+
+// --verifica
+if (!existsSync(DUMPS)) { console.error('Mancano i dump: esegui prima tools/gate/dump_figma.js'); process.exit(2) }
+const ancore = []
+for (const f of readdirSync(DUMPS).filter(x => x.startsWith('figma-') && x.endsWith('.json'))) {
+  const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
+  if (!d.campi) continue
+  const idx = Object.fromEntries(d.campi.map((c, i) => [c, i]))
+  for (const rec of d.famiglie) {
+    if (rec[idx.sel] && rec[idx.pagina]) ancore.push({ page: d.page, famiglia: rec[idx.nome], sel: rec[idx.sel], pagina: rec[idx.pagina] })
+  }
+}
+if (!ancore.length) {
+  console.log('\nNessuna famiglia porta ancora un\'ancora strutturata: non c\'è niente da verificare.')
+  console.log('È il punto di partenza del ratchet — il numero da far salire è questo.\n')
+  process.exit(0)
+}
+const daInlineare = [...new Set(ancore.map(a => a.pagina))]
+  .map(p => join(KIT, p.replace(/^\//, '')))
+  .filter(p => { if (existsSync(p)) return true; console.error(`pagina citata inesistente: ${p}`); return false })
+const fatte = inlinea(daInlineare)
+const mappa = Object.fromEntries(fatte.map(f => [f.sorgente, f.file]))
+const esiti = await conBrowser(async page => {
+  const out = []
+  for (const a of ancore) {
+    const file = mappa[a.pagina.startsWith('/') ? a.pagina : '/' + a.pagina]
+    if (!file) { out.push({ ...a, errore: 'pagina non risolta' }); continue }
+    out.push({ ...a, ...(await conta(page, `http://localhost:${PORTA}/${file}`, a.sel)) })
+  }
+  return out
+})
+pulisci(fatte)
+
+console.log(`\nVERIFICA DELLE ANCORE — ${esiti.length} famiglie con \`@ancora\`, larghezza ${LARGHEZZA}\n`)
+let rotte = 0
+for (const e of esiti) {
+  const ok = !e.errore && e.resi > 0
+  if (!ok) rotte++
+  console.log(`  ${ok ? 'ok  ' : 'ROTTA'} ${e.famiglia.padEnd(40)} ${e.errore || `${e.resi} resi / ${e.trovati} nel DOM`}   ${e.sel}`)
+}
+console.log(`\n  ${esiti.length - rotte} ancore verificate, ${rotte} rotte.\n`)
+process.exit(rotte ? 1 : 0)
