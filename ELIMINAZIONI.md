@@ -8092,3 +8092,52 @@ riga 24) e stava a **42**; lo stato `disabled` è **2px tratteggiato `#C6C6C9`**
 (`.form-control[disabled] { border: none; border-bottom: 2px dashed #c6c6c9 }`) e stava a 1px
 pieno `#E2E2E6` — la stessa firma della palette disabled sbagliata di un gradino già vista sui
 toggle.
+
+---
+
+## Centodiciottesimo (06/08): «colore icona sbagliato» ×5 era un difetto solo, e ne valeva 232
+
+Cinque commenti nuovi («colore icona sbagliato», «colore sbagliato anche qui», «colore errato»,
+più la risposta «anche sulle altre istanze») cadono su istanze di `base/001b-arrow-forward-m`
+dentro card diverse. Sono **un difetto solo**, e il censimento lo ha allargato di cinque volte.
+
+### Il difetto, e come si riconosce
+
+**232 vector di icona erano dipinti con un token della library ILLUSTRAZIONI**
+(`🎨 Illu_Cross/Nero`, `#1a1a1a`) invece che con un token di interazione o di testo. I **main**
+di `button/text/on-white` legano correttamente `interaction/icon` (`#0047bb`): erano tutti
+**override d'istanza**, non un difetto di famiglia.
+
+Misure kit che autorizzano la correzione: `.btn.btn-link` rende `#0047BB` **e il suo `svg`
+eredita lo stesso colore**; `.list-file-pdf` rende `#1A1C1E` testo e icona; l'indicatore
+dell'accordion eredita `#1A1C1E` da `.accordion-toggle`; l'icona-link (`.list-inline a >
+span.icon-black`) è `#0047BB`. Cioè: **nel kit l'icona ha il colore del suo testo.**
+
+Da lì la regola applicata: **legare l'icona al token del TESTO adiacente**, con una sola
+traduzione — da `…/label/…` a `…/icon/…`, che è la coppia che il file usa già sui main giusti
+(`interaction/label` accanto a `interaction/icon`).
+
+Esito: **201 scritti direttamente** (`interaction/label → interaction/icon` ×60,
+`color/neutral/10` ×87, `…/label/enabled → …/icon/enabled` ×20, `text` ×16, e la coda),
+**23 corretti per propagazione** — fissando il vector nel *main* si sono sistemate le istanze
+che il primo passaggio aveva dichiarato «saltate» — e **8 chiusi con un secondo giro a raggio
+più largo**, che risale fino alla variante di componente invece di fermarsi a tre livelli.
+Verificato in call separata: **0 icone** su token illustrazioni, **950 illustrazioni intatte**.
+
+### La trappola, che è la stessa di sempre in direzione opposta
+
+> **Un censimento allargato per prudenza può gonfiare un difetto invece di misurarlo.** Cercando
+> «tutti i VECTOR legati a un token `Illu_*`» sono usciti **1182** nodi, e per un momento è
+> sembrato il conto del difetto. Non lo era: su un'**illustrazione** quel token è corretto, e
+> 950 di quei 1182 erano uso legittimo. Il numero era pulito, plausibile e **cinque volte più
+> grande del vero** — la stessa forma d'errore delle regole che sotto-riportano, con il segno
+> cambiato. Il discriminante non stava nel nodo ma nell'**istanza remota che lo contiene**:
+> `base/…` e `dettaglio/…` sono icone, `Hero/…`, `.Asset/…`, `Persone` sono illustrazioni.
+> Prima di contare, chiedi *di che popolazione* è il numero.
+
+### E una nota su come sono arrivati i commenti
+
+Il 403 «Invalid token» della REST è **intermittente**: stesso token, stesso endpoint, 200 al
+tentativo successivo. Diagnosticato da una lettura sola come «l'utente ha ruotato il token»,
+che era falso. La lettura ora ha un backoff, e la regola è quella di sempre — *una misura sola
+non è una misura*, nemmeno quando il messaggio d'errore sembra dire una cosa precisa.
