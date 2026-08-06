@@ -8545,3 +8545,68 @@ Le quattro `hero/scheda-prodotto/*` hanno ora la nota di superamento e **zero is
 il loro contenuto `.abstract-advantage` va portato in building block riusabili — che sono
 i riempimenti dello slot — **prima** di ritirarle. E lo slot `Advantage` è vuoto: la
 famiglia rende oggi come `base`.
+
+## Centoventottesimo (06/08): i riempimenti c'erano già, e la CTA era nel genitore sbagliato
+
+La voce «estrarre i cinque riempimenti dello slot in building block riusabili» era da
+chiudere per prima. **Non c'era niente da estrarre**: `List/Default` (family=check),
+`.building-blocks/advantage-detail-spec/{contenitore,riga,boxed}` esistono, e le quattro
+`hero/scheda-prodotto/*` non li contenevano — li **istanziavano**. La voce era scritta
+sull'ipotesi che il contenuto fosse annegato nelle quattro famiglie; il primo dump
+dell'albero l'ha smentita in una chiamata.
+
+> **Una voce di backlog che descrive un lavoro descrive anche un'ipotesi sullo stato del
+> file, e le due invecchiano insieme.** «Estrarre» presuppone che il pezzo sia dentro
+> qualcos'altro. Prima di eseguire una voce, guarda se il lavoro è già fatto — è la
+> stessa lezione del documento di consegne che invecchia più in fretta del file, e qui è
+> costata una chiamata invece di una giornata.
+
+### Il difetto vero, che stava altrove
+
+Misurando `.abstract-advantage` sulle 11 pagine (`scratchpad/sonda-advantage.mjs` →
+`advantage.json`) sono usciti due fatti che avevo modellato male:
+
+1. **Il contenitore non ha padding proprio**: 0 su tutte e undici. Il rientro superiore
+   lo porta l'**utility scritta per pagina** — `pt-3` = 16 (elenco, elenco-np, tabella),
+   `pt-2 pt-sm-3` = **8 a xs e 16 da sm** (boxed), niente (base). Io avevo messo 8 fisso,
+   che non è giusto in nessuno degli undici casi. Ora il 16 sta sul **contenuto** dello
+   slot: così `base`, cioè lo slot vuoto, resta esatto senza eccezioni.
+2. **La CTA sta DENTRO `.abstract-advantage`**, ed è una cella della stessa `.row` del
+   contenuto: in `elenco` la riga è `col-xs-12 col-md-8` (lista) + `col-xs-6 col-md-4`
+   (prezzo, `border-md-left`) + `col-xs-6 col-md-12` (bottone); in `base` la stessa riga
+   contiene **solo** il bottone. Nel mio `hero/intro` il `btn-container` era un
+   **fratello** del contenitore. Corretto.
+
+> **Il markup di una pagina «senza contenuto» dice dove va il contenuto delle altre.**
+> `base` sembrava il caso banale — `.abstract-advantage` con dentro un bottone — e invece
+> è la prova che il bottone appartiene a quel contenitore: se fosse un fratello, in `base`
+> il contenitore sarebbe vuoto e non esisterebbe. Il caso degenere è quello che disambigua.
+
+### Tre trappole Figma, una nuova
+
+- **Uno SLOT appena creato nasce con un fill BIANCO.** Su una board bianca non si vede;
+  si è visto solo sul fondo `#EEF0FF` di Concept B, come una fascia bianca dietro la
+  lista. Tutti e sei gli slot `Advantage` ce l'avevano. È la stessa forma dell'errore già
+  visto sul `SLOT «Items»` del breadcrumb — **il default del tipo, non una svista di chi
+  ha costruito**.
+- **`findOne(n => n.type === 'SLOT')` su una variante NON trova lo slot che cerchi**: trova
+  il primo dell'albero in ordine di documento, che qui è `Items` del breadcrumb. Lo slot
+  si prende dal suo genitore (`adv.children.find(...)`). Due chiamate di diagnosi hanno
+  letto e scritto sul nodo sbagliato prima che me ne accorgessi — per fortuna scrivendo i
+  valori che quel nodo aveva già.
+- **`resize()` congela il modo**, di nuovo: `primaryAxisSizingMode = 'AUTO'` messo *prima*
+  di una `resize()` non sopravvive, e il contenuto dello slot è rimasto alto 50 con dentro
+  250px di roba. Va rimesso **dopo**. È già scritto in `CLAUDE.md` dall'01/08 e l'ho
+  rifatto lo stesso.
+
+### E una lettura sbagliata, corretta dal pixel
+
+Nello screenshot ridotto le voci della lista sembravano **blu**, e stavo per aprire una
+voce su `List/Default`. Campionando il pixel: **`#1a1c1e`**, esattamente il colore del
+kit (`rgb(26,28,30)` su fondo chiaro, bianco su `mode-dark`, 18px/24px su tutte e tre le
+pagine elenco). Il main lega `color/neutral/10` e ha `link=no` su tutte e tre le voci: era
+corretto.
+
+> **Uno screenshot ridotto non è una misura di colore.** Il ricampionamento mescola il
+> testo col fondo e sposta la tinta quel tanto che basta a renderla plausibile. La stessa
+> immagine, letta al pixel, dà la risposta opposta — e costa una riga di script.

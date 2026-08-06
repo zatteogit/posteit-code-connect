@@ -727,6 +727,24 @@ Corretta per strada `component/abstract/hero-heading/line-height`: **42** a xs e
 36 (`28px/42px` su tre pagine, `#content-abstract h1`). Zero consumatori — ed è anche il
 motivo per cui nessuno se n'era accorto.
 
+**Chiuso il 06/08 (atto 128)**: i cinque riempimenti dello slot **esistevano già**
+(`List/Default` family=check, `.building-blocks/advantage-detail-spec/{contenitore,riga,boxed}`)
+— le quattro famiglie li *istanziavano*, non li contenevano. Trovati invece due difetti miei:
+`.abstract-advantage` **non ha padding proprio** (0 su 11 pagine; lo porta l'utility per pagina —
+`pt-3`=16, `pt-2 pt-sm-3`=8/16, `base`=niente), e **la CTA sta dentro `.abstract-advantage`**,
+come cella della stessa `.row` del contenuto (`elenco`: `col-xs-12 col-md-8` lista +
+`col-xs-6 col-md-4` prezzo + `col-xs-6 col-md-12` bottone).
+
+> **Uno SLOT appena creato nasce con un fill BIANCO** — invisibile su board bianca, si vede
+> solo su una sezione colorata. E **`findOne(n => n.type === 'SLOT')` trova il primo slot
+> dell'albero**, che dentro una variante è `Items` del breadcrumb: lo slot si prende dal suo
+> genitore. Terza, già nota e rifatta: **`resize()` congela il modo**, quindi `AUTO` va rimesso
+> *dopo* la resize, mai prima.
+
+> **Uno screenshot ridotto non è una misura di colore.** Le voci della lista sembravano blu nel
+> PNG downscalato; al pixel sono `#1a1c1e`, cioè esattamente il kit. Stavo per aprire una voce
+> su una famiglia sana.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
