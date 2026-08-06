@@ -7635,3 +7635,46 @@ Sei famiglie guardate, **sei ancore difettose**, ora di quattro specie:
 
 E il conto dei verdetti: su sei famiglie della lista «manca l'asse», **cinque non ne hanno
 bisogno** e una (`tile/content`) ne ha bisogno per una ragione che la lista non conosceva.
+
+## Centoundicesimo (06/08): le ultime tre, e il conto finale della lista
+
+**`Embed/Video`** — nessun asse. Il `padding-bottom` sembra il caso più clamoroso di tutti
+(178,31 → 376,88 → 410,23 → 504), e invece è sempre il **56,25% della larghezza**: il trucco
+Bootstrap per il rapporto 16:9. Una **costante travestita da valore responsive**. In Figma il
+carrier è un vincolo di proporzione, non quattro numeri per modo.
+
+> Il rapporto di `scatti.mjs` non può distinguerlo, perché misura pixel: quattro numeri diversi
+> sono quattro numeri diversi. Solo dividendoli per la larghezza si vede che sono lo stesso
+> numero. **Prima di leggere una serie come uno scatto, provare a normalizzarla** — per la
+> larghezza del contenitore, per il font-size, per quello che il valore potrebbe seguire.
+
+**`slider`** — nessun asse. Altezza **81 costante**, tutto identico; si muove la sola larghezza,
+che è del contenitore. Il margine `0/0/16/0` viene da `mb-3`, utility dell'istanza.
+
+**`text-field/OTP`** — nessun asse. Altezza **125 costante**, tutto identico; la larghezza
+cresce perché il `form-inline` si allarga, non per una regola di banda.
+
+### Il conto finale della metà additiva
+
+Partenza: **20 famiglie** «il kit cambia e la famiglia non ha un asse breakpoint».
+
+| esito | quante |
+|---|---|
+| rispondevano **già** ai modi (censimento) | 9 |
+| **nessun asse serve** — misurato una per una | 8 |
+| **asse/valore reale, risolto** | 2 |
+| **asse reale, decisione all'utente** | 1 |
+
+I due risolti: `breadcrumbs` (troncamento a md, `maxWidth` per modo su un frame `label-clamp`)
+e `advantage-detail-spec/boxed` (padding verticale 4/16, variabile per modo). Il terzo,
+`tile/content`, chiede una **variante** perché a xs l'addon va `position: absolute` e Figma non
+sa pilotare `layoutPositioning` con un mode — e contraddice una scelta dichiarata nella
+descrizione del componente, quindi non è mia da prendere.
+
+> **Diciassette voci su venti erano rumore, e il rumore aveva una causa sola.** Su sei famiglie
+> guardate a mano, **sei ancore difettose**, di quattro specie — selettore che prende un altro
+> elemento, utility responsive dentro il selettore, livello sbagliato dell'albero, pagina che
+> rende in un contesto d'app. Tutte figlie dello stesso fatto: **i selettori sono stati estratti
+> dai template Code Connect, e un template descrive l'istanza in una pagina, non il componente.**
+> Finché l'ancora è sbagliata, ogni misura sopra di essa è precisa e senza valore — ed è la
+> precisione a renderla credibile.
