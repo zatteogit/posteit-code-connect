@@ -85,6 +85,7 @@ const deltaColore = (a, b) => { const x = canali(a), y = canali(b); return (x &&
 
 const righe = []
 const perFamiglia = []
+const sospese = []
 for (const [nome, g] of figma) {
   const k = kit.get(nome)
   if (!k || k.errore) { righe.push({ nome, page: g.page, saltata: k ? k.errore : 'nessuna misura kit' }); continue }
@@ -164,7 +165,16 @@ for (const [nome, g] of figma) {
       + `: stessa resa, ma il fill esplicito non segue un cambio di fondo`)
     const spessK = k.bordo[0]
     const bordoVisibileK = spessK > 0 && !trasparente(k.bordoColore[0])
-    const bordoVisibileF = !!bordoColF && !trasparente(bordoColF)
+    // ⚠ UN COLORE NON È UN BORDO: SERVE ANCHE UNO SPESSORE. Figma tiene i due
+    // dati separati, e `.building-blocks/table/responsive-viewport` ha uno stroke
+    // arancione legato a `table/overflow-indicator` con **peso 0** — cioè non lo
+    // disegna. Il confronto lo riportava come «bordo arancione dove il kit non ne
+    // ha», ed era il difetto più vistoso dell'elenco: non esisteva.
+    // Specularmente, `strokeWeight` può essere `mixed` (spessori per lato): è un
+    // bordo, e trattarlo come assente ha fatto passare `Table/Default` per «senza
+    // bordo» mentre ne ha uno legato a `color/neutral/80`, cioè quello giusto.
+    const spessF = usaScatola ? sc('bordo') : (Array.isArray(get('bordo')) ? get('bordo')[0] : null)
+    const bordoVisibileF = !!bordoColF && !trasparente(bordoColF) && spessF !== 0 && spessF !== null
     if (bordoVisibileF !== bordoVisibileK) diff.push(`bordo ${bordoVisibileF ? bordoColF : 'assente'} vs kit ${bordoVisibileK ? k.bordoColore[0] : 'assente'}`)
     else if (bordoVisibileF && eqColore(bordoColF, k.bordoColore[0]) === false) {
       const d = deltaColore(bordoColF, k.bordoColore[0])
@@ -217,7 +227,22 @@ for (const [nome, g] of figma) {
   // NESSUNA lo riproduce, allora la differenza e' vera — e quella da mostrare e'
   // la variante che ci va piu' vicino, perche' e' quella che qualcuno ha inteso
   // come corrispondente.
-  const mie = perFamiglia.filter(r => r.nome === nome)
+  // ⚠ SE LA FAMIGLIA HA UN ASSE `breakpoint`, LA VARIANTE NON SI SCEGLIE: E' DATA.
+  // Prendere «quella che differisce di meno» fra tutti i breakpoint fa scegliere
+  // alla misura il proprio bersaglio, e nasconde proprio i difetti responsive che
+  // si stanno cercando. Il kit e' misurato a una larghezza nota: si confronta la
+  // variante di QUELLA banda, e se non c'e' si dice.
+  const banda = LARGHEZZA >= 1200 ? 'lg' : (LARGHEZZA >= 992 ? 'md' : (LARGHEZZA >= 768 ? 'sm' : 'xs'))
+  let mie = perFamiglia.filter(r => r.nome === nome)
+  const conBp = mie.filter(r => /breakpoint\s*=/.test(r.variante || ''))
+  if (conBp.length) {
+    const giuste = conBp.filter(r => {
+      const m = /breakpoint\s*=\s*([^,]+)/.exec(r.variante)
+      return m && m[1].trim().split('-').includes(banda)
+    })
+    mie = giuste.length ? giuste : mie
+    if (!giuste.length) sospese.push(`${nome}: nessuna variante per il breakpoint ${banda}`)
+  }
   if (mie.length) {
     const migliore = mie.slice().sort((a, b) => a.diff.length - b.diff.length || a.modello.length - b.modello.length)[0]
     righe.push({ ...migliore, varianti: mie.length, alternative: mie.filter(r => r.diff.length === migliore.diff.length).length })
@@ -260,5 +285,10 @@ if (saltate.length) {
   console.log(`\nSALTATE\n`)
   for (const r of saltate) console.log(`  ${r.nome} — ${r.saltata}`)
 }
+if (sospese.length) { console.log(`\nSENZA LA VARIANTE DEL BREAKPOINT MISURATO\n`); for (const x of sospese) console.log(`  ${x}`) }
+console.log(`\n  ⚠ Le geometrie Figma sono lette al modo DI DEFAULT della collection, che e' \`xs\`:`)
+console.log(`  la larghezza che ci si accoppia e' 375, non 1200. Confrontare a 1200 mette il`)
+console.log(`  valore xs di un token responsive contro la resa lg del kit — e la differenza`)
+console.log(`  che ne esce parla del modo, non del componente.`)
 console.log(`\n  Il confronto vale a ${LARGHEZZA}px e non altrove: il kit è responsive e una`)
 console.log(`  famiglia Figma può modellare un breakpoint diverso da quello misurato.\n`)

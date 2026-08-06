@@ -6080,3 +6080,60 @@ E una riclassificazione: `.atoms/carousel-b-item` **non** era un'ancora sbagliat
 `.slick-dots li` è l'elemento giusto — 10 pallini, tutti 46×4, omogenei. La differenza
 (Figma disegna un pallino tondo grigio alto 10, il kit rende una barretta alta 4) è del
 **componente**, e passa nell'elenco dei difetti veri.
+
+## Ottantottesimo atto (06/08): il confronto stava misurando due breakpoint diversi
+
+Prima di correggere i sette bordi ho guardato **come** sono fatti, perché riscrivere un
+letterale dove c'è un legame rompe il tier. Sono tutti legati a variabili — e
+l'ispezione ha rovesciato metà dell'elenco.
+
+**Il difetto più vistoso non esisteva.** `.building-blocks/table/responsive-viewport`
+aveva «un bordo arancione `rgb(228,119,1)` dove il kit non ne ha». È uno stroke legato a
+`table/overflow-indicator` con **spessore 0**: non lo disegna. Il colore c'era, il bordo
+no.
+
+> **Un colore non è un bordo: serve anche uno spessore.** Figma tiene i due dati separati,
+> e la sonda ne leggeva uno solo. È la stessa forma del difetto del 06/08 mattina
+> (`strokeWeight` vale 1 anche senza stroke), col segno invertito — e ha prodotto l'unica
+> voce dell'elenco che sembrava un errore grossolano.
+
+Specularmente, `Table/Default` risultava **senza bordo** e ne ha uno legato a
+`color/neutral/80`, cioè esattamente il `#C6C6C9` del kit: lo spessore è `mixed`
+(per lato), e trattare `mixed` come assente lo aveva cancellato.
+
+### E il difetto grosso: si confrontavano due breakpoint
+
+`Card/comparison/default` e `.pattern/card/news` hanno il bordo legato a
+`semantic/elevation/responsive/border-color`. Il valore letto è `#E2E2E6`; il kit a 1200
+rende `#F3F3F3`. Sembrava un difetto — non lo è: **il bordo del kit è responsive**
+(`#E2E2E6` a xs → `#F3F3F3` a lg), e la variabile fa la cosa giusta. A sbagliare era
+l'accoppiamento.
+
+> **Le geometrie Figma si leggono al modo di DEFAULT della collection, che in questo file
+> è `xs`.** La larghezza che ci si accoppia è **375**, non 1200. Confrontare a 1200 mette
+> il valore xs di un token responsive contro la resa lg del kit, e la differenza che ne
+> esce parla del **modo**, non del componente. È la stessa trappola già scritta per i set
+> senza modo esplicito — ma là riguardava *vedere* il componente, qui riguarda
+> *misurarlo*, e non l'avevo trasferita.
+
+Terza correzione, dello stesso genere: **se la famiglia ha un asse `breakpoint`, la
+variante non si sceglie — è data.** Prendere «quella che differisce di meno» fra tutti i
+breakpoint lascia che sia la misura a scegliersi il bersaglio, e nasconde proprio i
+difetti responsive che si stanno cercando. Ora si confronta la variante della banda
+misurata, e se non c'è **lo si dice**.
+
+A 375, con le tre correzioni: **10 senza differenze di resa, 19 candidate, 33 di solo
+modello.** Sono cadute `Card/comparison/default` e `Table/Default`, che erano falsi.
+
+### Quel che resta dei bordi, e regge
+
+- **`pill-showcase`** usa `component/main/section/border` = **`#F0F0F3`**, e il bordo del
+  kit è responsive: `#E2E2E6` a xs, `#F3F3F3` a lg. **Non corrisponde a nessuno dei due,
+  a nessuna larghezza.** È la forma esatta del difetto chiuso nell'atto 11 — un token di
+  componente che duplica male il semantico responsive — su un'altra famiglia.
+- **`.pattern/card/news`** e **`box-message/rack/custom`** portano un bordo (`#E2E2E6`,
+  da `semantic/elevation/…` e da `color/display/border/default`) dove il kit **non ne ha
+  nessuno**, a nessuna delle due larghezze.
+- **`.atom/divider/separator`** disegna un **fill** `#F0F0F3` su un rettangolo 800×8 dove
+  il kit disegna un **bordo** `#F3F3F3` con raggio 8. Non è solo un colore sbagliato di un
+  gradino: è un meccanismo diverso.
