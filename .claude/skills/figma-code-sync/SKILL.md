@@ -1388,6 +1388,81 @@ component property, plus a range that drifts whenever the string is edited. Ther
 is no option that keeps all three; pick one, measure what it costs, and write the
 residue down rather than letting the next reader find it.
 
+### How many responsive variants a family needs — and why one measurement can't tell you
+
+"One variant per breakpoint" is a hypothesis, and on a real kit it is usually
+false: measured across 83 anchored families at four widths, **41 did not change
+at all**, and of the 42 that did, **six** needed four distinct bands. The common
+shapes are `xs | sm-md-lg` and `xs | sm | md-lg`. Deleting the surplus is
+cheap and safe *once you can prove the axis is inert* — and proving it is the
+whole difficulty.
+
+**Excluding a property from the comparison is valid in one regime and blind in
+another.** A signature that leaves out width and height is right for a card,
+a table, a message box: their width is the container's, i.e. a property of the
+page. It is blind on a carousel dot, where the box *is* the entire rendering —
+`.slick-dots li button` goes 16×13.2 → 46×8 → 46×6 across bands, and with the box
+outside the signature the kit "never changes". Declaring the exclusion in a
+comment is not enough; it has to be re-checked per case. The discriminator is not
+the family's name but the **measured width**: a fluid element has four different
+widths at four bands, an intrinsic one repeats. That rule misfires on a fluid
+element that coincidentally repeats — and it misfires by *keeping* a variant
+rather than deleting one, which is the recoverable direction.
+
+**The root element's properties are half the measure. The other half is internal
+reflow.** A composition changes shape completely without one property of its root
+moving: columns go from four abreast to stacked and the `<footer>` stays as wide
+as the container, as tall as its content, with the same padding and borders. On
+one file `Footer` — 169 live instances — reflowed only at the **seventh level of
+descent**, and was top of the "surplus axis, delete it" list. **Probe depth is a
+parameter of the result, not a detail**: at 2 levels 1 family in 10 reflowed, at 4
+two, at 7 four, and from 7 to 12 the answer stopped moving. Run it until it
+converges and report the depth you used.
+
+**Normalising a child's width against a fluid parent has three regimes, and any
+one reading alone is ambiguous:**
+
+| absolute width | fraction of parent | means |
+|---|---|---|
+| changes | constant | fluid child, follows the parent — no change |
+| constant | changes | intrinsic child in a fluid parent — no change |
+| changes | changes, but parent−child is constant | fluid child with a fixed inset — no change |
+| changes | changes, inset changes | **the CSS actually changed** |
+
+Miss the first and you declare reflow everywhere; miss the second and you propose
+four variants for an element with none; miss the third and a child at 0.96 · 0.98 ·
+0.99 of its parent reads as three separate rules. Two adjacent bands belong to the
+same group iff **absolute equal OR fraction equal OR inset equal**.
+
+**Compare cuts, not labels.** Under a mobile-first cascade a variant named `md`
+covers md *and* lg. A family with `xs | sm | md` is *identical* to a kit axis of
+`xs | sm | md-lg`, and comparing the strings says they differ. Normalise the
+Figma axis to the partition it actually implies before diffing — on one file this
+alone cleared four families that were already correct.
+
+**When you do collapse an axis, decide the mode pin deliberately.** A variant that
+now covers two bands and keeps a pin to its own band still renders at that band,
+which is what keeps it legible on the board and does not touch instances (they
+resolve from their own ancestors). But a set collapsed to *no* breakpoint axis must
+have its pins **cleared** — a leftover `lg` pin makes every main render `lg`
+everywhere, and the axis it described no longer exists.
+
+**An anchor can point at the right thing in only one state.** A selector requiring
+`.mode-ctaset` matched nothing at `xs` — not because of `hidden-xs`, but because
+the kit's JS *removes that class* below the threshold. Same DOM node, unmeasurable
+at one band, and the verdict that came out was "one variant too many". With the
+class dropped from the selector the family renders at all four widths and changes
+at every one: its four variants were right. **Classes that JS adds or removes with
+the viewport are not part of the component's identity and must not be in its
+anchor** — and a family that measures at only some widths should be treated as
+un-judged, not as judged-narrow.
+
+**Finally, a guard that recomputes what you already counted is not redundancy.**
+A collapse script written with "expect 4 variants to keep" met a set where the
+answer was 2 (the surviving band crossed with a second axis). The guard refused
+instead of deleting six variants on the author's arithmetic. It is the only point
+where a counting error stops before it becomes a deletion.
+
 ## 8. Reflow: what to fix and what to leave
 
 After a spacing or sizing change, fixed-height containers overflow.

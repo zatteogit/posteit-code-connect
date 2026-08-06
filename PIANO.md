@@ -1379,12 +1379,52 @@ Non bloccano nessun ciclo; ognuna ha la sua scheda in `HANDOFF.md` §4.
     decine di varianti xs. Eseguita insieme alla correzione di `sm` (743 → 744), perché
     muovono gli stessi nodi. Atto 15.
 
+## Ciclo Assi responsive ⬅ metà chiusa (06/08, atto 99)
+
+Direttiva: **«seguire il kit, creare meno varianti responsive possibile»**.
+
+**Misura di base, da non ri-derivare** — 83 famiglie ancorate × 4 larghezze, due sonde
+indipendenti sul DOM renderizzato (`tools/gate/scatti.mjs` per le proprietà e la scatola
+dell'elemento ancorato, `tools/gate/riflusso.mjs` per l'impaginazione dei discendenti
+fino a 12 livelli). **41 famiglie non rifluiscono affatto**; delle 42 che rifluiscono,
+**sei** hanno bisogno di quattro bande distinte. Le forme frequenti sono `xs | sm-md-lg`
+e `xs | sm | md-lg`. Rapporti in `scratchpad/gate/{scatti,riflusso}.txt`.
+
+**Chiusa la metà sottrattiva: −38 varianti su 14 famiglie**, 8 istanze migrate con
+`swapComponent`, zero istanze orfane nel file. Dettaglio e prove nell'atto 99 di
+`ELIMINAZIONI.md`.
+
+**Aperta la metà additiva — 14 famiglie a cui l'asse MANCA** (il kit cambia, la famiglia
+non distingue). Costo M, priorità alta, e va misurata con gli stessi due strumenti prima
+di aggiungere una sola variante — l'errore simmetrico a quello appena corretto sarebbe
+crearne quattro dove il kit ne chiede due:
+
+`Table/Default` · `Tile/Default` · `.building-blocks/tile/content` · `breadcrumbs`
+(kit `md | lg`) · `button-group/default` · `button-group/chip` · `progress-bar/item`
+(kit `xs-sm-md | lg`) · `.building-blocks/level-range` · `.atom/level-range/value` ·
+`.atom/divider/separator` · `.atoms/carousel-arrows` · `Card/comparison/default` ·
+`.pattern/card/news` · `.building-blocks/advantage-detail-spec/boxed`.
+
+**E 4 famiglie con partizione diversa** (non «una di troppo»):
+`.pattern/card/picture/mosaic-stretch`, `.atoms/carousel-b-item`,
+`box-message/head-my-poste` (le varianti si chiamano `md-xs` e `lg-sm`: non sono bande
+contigue), `Card/bg/config-01-stretch` — quest'ultima **da rileggere dopo il nuovo dump**,
+perché con l'ancora corretta le sue 4 varianti risultano giuste.
+
+> ⚠ **Primo passo obbligato del prossimo giro: rifare i dump.**
+> `scratchpad/gate/figma-*.json` e `geometria-*.json` riportano i conteggi di varianti
+> **di prima** delle 14 famiglie collassate, e `misure-kit-*.json` è precedente alla
+> correzione dell'ancora di `Card/bg/config-01-stretch`. Senza, `scatti.mjs` riproporrà
+> come «di troppo» varianti che non esistono più.
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
 
 | Voce | Costo | Priorità | Note |
 |---|---|---|---|
+| **`.atoms/carousel-b-item` ha l'asse giusto e i numeri sbagliati su entrambe le bande** | S | media | **Aperta il 06/08** (atto 99). Figma dà 14×10 (`state=default`) e 20×10 a xs, 46×7 a sm; il kit rende **16×13,2** e **28×13,2** a xs (vendor `accessible-slick-theme.css:158-185`), **46×8** a sm, **46×6** a md, 46×8 a lg (`core.css:7356`, `:7394`, `:7456`). L'asse breakpoint **è giustificato** — è la scatola a portarlo, e per un pallino la scatola *è* il rendering — ma il kit ha **tre** rese distinte da sm in su e Figma due. I colori invece combaciano col vendor: `#909194` spento, `#4270e4` hover, `#0047bb` attivo. La famiglia modella la variante **progressiva** dell'hero (`.prog-dots`), non i pallini generici |
+| **Le classi che il JS aggiunge o toglie col breakpoint non vanno nelle ancore** | S | media | **Aperta il 06/08** (atto 99) da un caso singolo già corretto: `Card/bg/config-01-stretch` chiedeva `.mode-ctaset`, che a xs il kit rimuove via JS — stesso nodo DOM, selettore che non trova niente a 375, e il verdetto che ne usciva era «una variante di troppo». Corretta quella; **le altre 82 ancore non sono state rilette con questa domanda**. Il controllo è meccanico: una famiglia che si misura a meno di quattro larghezze va segnalata come **non giudicata** invece che giudicata-stretta, e `misura_kit.mjs` oggi non lo distingue |
 | ~~**L'hover dei text button e dei link è inventato**~~ | — | — | **CORRETTO il 05/08** (atto 49) insieme a un difetto più grosso trovato di fianco. L'hover: il kit **non cambia colore** — `.btn-default:hover` resta #0047BB a light e bianco a dark, `.btn.btn-link:hover` rende #0047BB e non il #4270E4 che il CSS dichiara alla riga 10332 (**il DOM decide**). Ripuntate le sole letture sbagliate: due varianti di `on-white` e l'hover di `link/default` — `on-light` e `on-dark` legavano già il token giusto, cioè **un'incoerenza fra fratelli dentro la stessa famiglia**, che è il segnale più forte. Resta aperto un dettaglio: il kit aggiunge la **sottolineatura** in hover anche al text button, e in Figma ce l'ha solo il link; portarla richiede un text style, perché gli `styledTextSegments` sono condivisi fra varianti che condividono la property TEXT |
 | ~~**Il colore `pressed` dei bottoni non esiste nel kit**~~ | — | — | **CORRETTO il 05/08** (atto 49), ed è la lezione «indicizza per valore» al suo punto più netto: i tre token `interaction/default/{background,border,label}/pressed` aliasavano `color/blue/25` = **#03338F**, valore che compare **zero volte** in tutti i css/scss del kit, mentre **#00297A** compare 5 volte in `core.css` ed è dichiarato in `dls/_variables.scss` — esattamente sugli `:active` di primary, secondary e default. L'errore non era nella primitiva ma nella **scelta del gradino**: `color/blue/20` esisteva già col valore giusto. Ripuntati i tre alias; **29 nodi** in 4 famiglie ora rendono #00297A |
 | ~~**La sottolineatura in hover manca ai text button**~~ | — | — | **CORRETTA il 05/08** (atto 58) — e per la **terza volta** in questa sessione il carrier giusto **esisteva già senza consumatori**: lo stile `component/button/label/xs-hover` c'era, con `textDecoration: UNDERLINE`, e **non lo indossava nessuno**. Misurato col mouse vero e con controllo positivo: `.btn-xs.btn-default` in hover **sottolinea**, a taglia **default non cambia niente** — e le varianti default indossano `component/button/label/md` senza sottolineatura, cioè erano **già corrette**. Ripuntate le sole **6** varianti `Size=xs, State=hover` delle due famiglie. La trappola degli `styledTextSegments` condivisi non si è mai presentata, perché la decorazione viaggia sullo **stile**, che è per nodo |

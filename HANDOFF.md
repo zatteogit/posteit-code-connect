@@ -3,7 +3,96 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 06/08 (atti 82-83) — leggi questo per primo
+> ## ⚠ Stato al 06/08, **fine giornata** (atto 99) — leggi questo per primo
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`.
+>
+> ### Che cosa è stato fatto: −38 varianti responsive, e i dump ne risentono
+>
+> Direttiva chiusa: *«seguire il kit, creare meno varianti responsive possibile»*.
+> Quattordici famiglie collassate, 8 istanze passate per `swapComponent` sull'erede con
+> gli **stessi altri assi**, **zero istanze orfane** in tutto il file (verificato in
+> chiamata pulita). Cancello d'ordine superato su 4 pagine e 28 sezioni.
+>
+> | famiglia | prima → dopo |
+> |---|---|
+> | `box-message/default/small` | 16 → 4 |
+> | `tab/tab` | 8 → 2 |
+> | `list/file/item` | 6 → 3 |
+> | `Card/bg/stretch` · `Card/detailed/bg-stretch` · `media-wizard` | 4 → 2 |
+> | `pill-showcase` · `banner-campagna` · `abstract/vol` | 8 → 6 |
+> | `abstract/myposte-conti` · i 4 `hero/scheda-prodotto/*` | 4 → 3 |
+>
+> > ⚠ **I dump `scratchpad/gate/figma-*.json` e `geometria-*.json` sono ora VECCHI per
+> > queste 14 famiglie**: riportano i conteggi di varianti di prima. Il primo passo del
+> > prossimo giro è **rifare il dump** (`tools/gate/dump_figma.js` e
+> > `dump_geometria.js`, una chiamata `use_figma` per page) — altrimenti `scatti.mjs`
+> > riproporrà come «di troppo» varianti che non esistono più. E `misure-kit-*.json` va
+> > rifatto comunque, perché l'ancora di `Card/bg/config-01-stretch` è cambiata.
+>
+> ### Gli strumenti nuovi, e perché servono entrambi
+>
+> - `tools/gate/riflusso.mjs` — misura l'**impaginazione dei discendenti** del nodo
+>   ancorato alle quattro larghezze. È la metà che manca a `scatti.mjs`: una
+>   composizione cambia forma senza che una proprietà della radice si muova. **`Footer`
+>   rifluisce al settimo livello di discendenza e ha 169 istanze vive**, ed era in cima
+>   alla lista dei «di troppo». La profondità è un parametro del risultato: converge a 7,
+>   il default è 12.
+> - `tools/gate/sonda_asse.mjs` — una famiglia per volta, quattro larghezze, tutte le
+>   proprietà affiancate con la riga che cambia marcata. Serve a **smentire a mano** una
+>   riga di rapporto prima di eseguirla, ed è così che è stata trovata la cecità di
+>   `scatti`.
+> - `scatti.mjs` ora: include la **scatola** nella firma quando l'elemento non è fluido;
+>   unisce la propria partizione a quella di `riflusso` (raffinamento comune); e
+>   confronta l'asse Figma **sui tagli, non sulle etichette** — una variante `md` copre
+>   md *e* lg, cascata Bootstrap. Solo quest'ultima correzione ha tolto **quattro falsi
+>   disallineamenti** (`Footer`, `Footer-MiCo`, `.atoms/carousel-b`,
+>   `box-message/default/medium`: erano già corretti).
+>
+> ### Che cosa resta aperto, in ordine di valore
+>
+> 1. **14 famiglie a cui l'asse breakpoint MANCA** — il kit cambia e la famiglia non
+>    distingue: `Table/Default`, `Tile/Default`, `.building-blocks/tile/content`,
+>    `breadcrumbs` (kit `md | lg`), `button-group/default`, `button-group/chip`,
+>    `progress-bar/item` (kit `xs-sm-md | lg`), `.building-blocks/level-range`,
+>    `.atom/level-range/value`, `.atom/divider/separator`, `.atoms/carousel-arrows`,
+>    `Card/comparison/default`, `.pattern/card/news`,
+>    `.building-blocks/advantage-detail-spec/boxed`. **È il ciclo opposto a quello appena
+>    chiuso e va misurato con gli stessi due strumenti**; la lista sta in
+>    `scratchpad/gate/scatti.txt`, sezione MANCA.
+> 2. **4 famiglie con partizione DIVERSA** (non solo «una di troppo»):
+>    `.pattern/card/picture/mosaic-stretch` (Figma `xs | sm-md | lg` · kit
+>    `xs | sm | md-lg`), `.atoms/carousel-b-item`, `box-message/head-my-poste`
+>    (nomi variante `md-xs` e `lg-sm`: non sono bande contigue),
+>    `Card/bg/config-01-stretch` (**da rileggere dopo il nuovo dump: con l'ancora
+>    corretta le sue 4 varianti sono giuste**).
+> 3. **`.atoms/carousel-b-item` ha l'asse giusto e i numeri sbagliati su entrambe le
+>    bande**: Figma 14/20×10 a xs e 46×7 a sm; il kit 16/28×13,2 a xs, 46×**8** a sm,
+>    46×6 a md (`core.css:7356`, `:7394`, `:7456`). I colori invece combaciano col
+>    vendor (`accessible-slick-theme.css:158-185`).
+> 4. Le voci del giro precedente non toccate: i 28 candidati scartati per ragioni vere,
+>    le 12 quasi-corrispondenze del setaccio delle taglie, i 5 prefissi `.`/`_` da
+>    correggere, i 7 STRING condivisi + 21 wrapper.
+>
+> ### Le tre regole nuove, che valgono oltre questo giro
+>
+> - **Escludere una proprietà dal confronto è cieco solo in un regime.** La firma teneva
+>   fuori la scatola con una ragione giusta per una card e falsa per un pallino di
+>   carosello, dove la scatola *è* il rendering. Dichiarare l'esclusione in un commento
+>   non basta: va ricontrollata sul caso. Lo strumento scriveva perfino *«"Di troppo" è
+>   una DOMANDA, non un verdetto»* — e l'avevo letta come verdetto.
+> - **Un'ancora può puntare alla cosa giusta in uno stato solo.** A xs il kit **toglie
+>   `mode-ctaset` via JS**: stesso nodo DOM, selettore che non trova niente a 375, e il
+>   verdetto che ne usciva era «una variante di troppo». Le classi che il JS aggiunge o
+>   toglie col breakpoint non appartengono all'identità del componente. Corollario: una
+>   famiglia che si misura solo ad alcune larghezze è **non giudicata**, non
+>   giudicata-stretta.
+> - **Una guardia che ricalcola ciò che hai già contato non è ridondanza.** Su `tab/tab`
+>   avevo scritto «attese 4 varianti da tenere»: erano 2. Lo script si è rifiutato invece
+>   di cancellarne sei sulla mia aritmetica.
+>
+> ## Stato al 06/08 (atti 82-83)
 >
 > **Il cancello di fedeltà ha una catena completa e rieseguibile**, e il numero che conta
 > — «famiglie confrontabili con la resa del kit» — è passato da **10/167 a 56/167**.
