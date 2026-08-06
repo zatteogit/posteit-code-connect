@@ -156,50 +156,44 @@
    "pageId": "8827:18725",
    "famiglia": "text-field/search",
    "id": "3993:6893",
-   "sel": ".form-group.form-searchbar",
+   "sel": ".form-searchbar .form-control",
    "pagina": "/pages/posteit/home.shtml",
-   "tag": "div",
-   "classi": "form-group form-searchbar mt-2 p-0",
+   "tag": "input",
+   "classi": "form-control",
    "box": [
     411,
     60
    ],
    "padding": [
-    0,
-    0,
-    0,
-    0
+    8,
+    60,
+    8,
+    32
    ],
    "raggio": [
-    0,
-    0,
-    0,
-    0
+    30,
+    30,
+    30,
+    30
    ],
    "bordo": [
-    0,
-    0,
-    0,
-    0
+    1,
+    1,
+    1,
+    1
    ],
    "bordoColore": [
-    "rgb(26, 28, 30)",
-    "rgb(26, 28, 30)",
-    "rgb(26, 28, 30)",
-    "rgb(26, 28, 30)"
+    "rgb(144, 145, 148)",
+    "rgb(144, 145, 148)",
+    "rgb(144, 145, 148)",
+    "rgb(144, 145, 148)"
    ],
-   "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondo": "rgb(255, 255, 255)",
    "sfondoEffettivo": "rgb(255, 255, 255)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
-   "tipo": {
-    "sel": "label",
-    "size": 14,
-    "peso": "400",
-    "interlinea": 24,
-    "colore": "rgb(26, 28, 30)"
-   }
+   "tipo": null
   },
   {
    "page": "Section",
@@ -938,13 +932,13 @@
    "pageId": "8827:39592",
    "famiglia": "button-group/chip",
    "id": "9187:14817",
-   "sel": "label.switch",
+   "sel": ".container-switch",
    "pagina": "/pages/posteit-area/cerca/cerca-mappa.shtml",
-   "tag": "label",
-   "classi": "relative switch",
+   "tag": "div",
+   "classi": "m-0 p-0 container-switch slick-initialized slick-slider",
    "box": [
-    127.45,
-    35.02
+    850,
+    41.02
    ],
    "padding": [
     0,
@@ -973,14 +967,14 @@
    "sfondo": "rgba(0, 0, 0, 0)",
    "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
-   "display": "inline-block",
+   "display": "block",
    "altezzaInline": null,
    "tipo": {
     "sel": "span",
-    "size": 14,
-    "peso": "600",
-    "interlinea": 29.01,
-    "colore": "rgb(0, 71, 187)"
+    "size": 16,
+    "peso": "400",
+    "interlinea": 0,
+    "colore": "rgba(0, 0, 0, 0)"
    }
   },
   {
@@ -989,56 +983,6 @@
    "famiglia": ".atom/button-group/chip/single",
    "id": "9187:14833",
    "sel": ".switch input[type=radio] + .lever",
-   "pagina": "/pages/posteit-area/cerca/cerca-mappa.shtml",
-   "tag": "span",
-   "classi": "lever",
-   "box": [
-    127.45,
-    35.02
-   ],
-   "padding": [
-    2,
-    20,
-    2,
-    20
-   ],
-   "raggio": [
-    30,
-    30,
-    30,
-    30
-   ],
-   "bordo": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "bordoColore": [
-    "rgb(0, 71, 187)",
-    "rgb(0, 71, 187)",
-    "rgb(0, 71, 187)",
-    "rgb(0, 71, 187)"
-   ],
-   "sfondo": "rgb(255, 255, 255)",
-   "sfondoEffettivo": "rgb(255, 255, 255)",
-   "gap": null,
-   "display": "inline-block",
-   "altezzaInline": null,
-   "tipo": {
-    "sel": "span",
-    "size": 14,
-    "peso": "600",
-    "interlinea": 29.01,
-    "colore": "rgb(0, 71, 187)"
-   }
-  },
-  {
-   "page": "Input",
-   "pageId": "8827:18725",
-   "famiglia": "toggle/element/switch",
-   "id": "2054:1249",
-   "sel": ".lever",
    "pagina": "/pages/posteit-area/cerca/cerca-mappa.shtml",
    "tag": "span",
    "classi": "lever",
@@ -1237,7 +1181,7 @@
    "tag": "div",
    "classi": "progress-bar",
    "box": [
-    22.72,
+    20,
     12
    ],
    "padding": [
@@ -1870,13 +1814,13 @@
    "pageId": "3417:59841",
    "famiglia": "pagination",
    "id": "2250:10427",
-   "sel": ".pagination-wrap",
+   "sel": "ul.pagination",
    "pagina": "/pages/posteit-area/private/myposte/bacheca.shtml",
-   "tag": "div",
-   "classi": "pagination-wrap mt-5 hide-xs",
+   "tag": "ul",
+   "classi": "pagination mt-0",
    "box": [
-    1140,
-    48.84
+    392.64,
+    34.84
    ],
    "padding": [
     0,
@@ -1885,10 +1829,10 @@
     0
    ],
    "raggio": [
-    0,
-    0,
-    0,
-    0
+    4,
+    4,
+    4,
+    4
    ],
    "bordo": [
     0,
@@ -1905,7 +1849,7 @@
    "sfondo": "rgba(0, 0, 0, 0)",
    "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
-   "display": "block",
+   "display": "inline-block",
    "altezzaInline": null,
    "tipo": {
     "sel": "span",
@@ -2120,13 +2064,63 @@
    "pageId": "11060:11041",
    "famiglia": ".building-blocks/list/item",
    "id": "10725:95",
-   "sel": ".block.note.fs-extrasmall",
-   "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
-   "tag": "span",
-   "classi": "block note fs-extrasmall",
+   "sel": ".list-file-pdf",
+   "pagina": "/pages/posteit/documentale.shtml",
+   "tag": "li",
+   "classi": "list-file-pdf col-sm-6",
    "box": [
-    1023,
-    18
+    581,
+    78
+   ],
+   "padding": [
+    0,
+    12,
+    0,
+    12
+   ],
+   "raggio": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bordo": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "bordoColore": [
+    "rgb(26, 28, 30)",
+    "rgb(26, 28, 30)",
+    "rgb(26, 28, 30)",
+    "rgb(26, 28, 30)"
+   ],
+   "sfondo": "rgba(0, 0, 0, 0)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
+   "gap": null,
+   "display": "list-item",
+   "altezzaInline": null,
+   "tipo": {
+    "sel": "a",
+    "size": 14,
+    "peso": "400",
+    "interlinea": 20,
+    "colore": "rgb(26, 28, 30)"
+   }
+  },
+  {
+   "page": "Navigation",
+   "pageId": "3417:59841",
+   "famiglia": "tab/tab",
+   "id": "11796:1734",
+   "sel": ".default-nav-tabs-container.scroll-content-x",
+   "pagina": "/pages/posteit/documentale.shtml",
+   "tag": "div",
+   "classi": "default-nav-tabs-container scroll-content-x mode-center",
+   "box": [
+    1140,
+    73.84
    ],
    "padding": [
     0,
@@ -2153,16 +2147,16 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
-   "sfondoEffettivo": "rgb(242, 248, 255)",
+   "sfondoEffettivo": "rgb(253, 253, 253)",
    "gap": null,
    "display": "block",
    "altezzaInline": null,
    "tipo": {
-    "sel": "span",
-    "size": 12,
+    "sel": "a",
+    "size": 16,
     "peso": "400",
-    "interlinea": 18,
-    "colore": "rgb(26, 28, 30)"
+    "interlinea": 22.86,
+    "colore": "rgb(0, 71, 187)"
    }
   },
   {
@@ -2610,17 +2604,17 @@
    }
   },
   {
-   "page": "Navigation",
-   "pageId": "3417:59841",
-   "famiglia": "tab/tab",
-   "id": "11796:1734",
-   "sel": ".default-nav-tabs-container.scroll-content-x",
-   "pagina": "/pages/posteit/documentale.shtml",
-   "tag": "div",
-   "classi": "default-nav-tabs-container scroll-content-x mode-center",
+   "page": "Input",
+   "pageId": "8827:18725",
+   "famiglia": "toggle/element/switch",
+   "id": "2054:1249",
+   "sel": ".toggles .lever",
+   "pagina": "/pages/ui-elements-form.shtml",
+   "tag": "span",
+   "classi": "lever",
    "box": [
-    1140,
-    73.84
+    36,
+    16
    ],
    "padding": [
     0,
@@ -2629,10 +2623,10 @@
     0
    ],
    "raggio": [
-    0,
-    0,
-    0,
-    0
+    32,
+    32,
+    32,
+    32
    ],
    "bordo": [
     0,
@@ -2646,31 +2640,25 @@
     "rgb(26, 28, 30)",
     "rgb(26, 28, 30)"
    ],
-   "sfondo": "rgba(0, 0, 0, 0)",
-   "sfondoEffettivo": "rgb(253, 253, 253)",
+   "sfondo": "rgb(218, 226, 255)",
+   "sfondoEffettivo": "rgb(218, 226, 255)",
    "gap": null,
-   "display": "block",
+   "display": "inline-block",
    "altezzaInline": null,
-   "tipo": {
-    "sel": "a",
-    "size": 16,
-    "peso": "400",
-    "interlinea": 22.86,
-    "colore": "rgb(0, 71, 187)"
-   }
+   "tipo": null
   },
   {
    "page": "Section",
    "pageId": "8775:197490",
    "famiglia": ".atoms/carousel-b",
    "id": "2885:36225",
-   "sel": ".hero-h-scroll-controls",
+   "sel": ".hero-h-scroll-controls .controls-wrap",
    "pagina": "/pages/posteit/banner.shtml",
    "tag": "div",
-   "classi": "hero-h-scroll-controls",
+   "classi": "controls-wrap controls-wrap-bottom clearfix",
    "box": [
-    1200,
-    1
+    679,
+    24
    ],
    "padding": [
     0,
@@ -3220,7 +3208,7 @@
    "classi": "media media-wizard",
    "box": [
     896,
-    76
+    78
    ],
    "padding": [
     0,
