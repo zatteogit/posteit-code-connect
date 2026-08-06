@@ -1,0 +1,103 @@
+
+DOVE IL KIT CAMBIA — 64 famiglie misurate alle quattro larghezze
+
+  L'asse e' la partizione delle bande in cui le proprieta' del kit restano identiche.
+  `xs | sm-md-lg` vuol dire: due varianti bastano, e la seconda copre tre bande.
+
+  xs-sm-md-lg                   36 famiglie
+  xs | sm-md-lg                 10 famiglie
+      .pattern/card/picture/mosaic-stretch
+      Card/bg/stretch
+      Card/comparison/default
+      box-message/head-my-poste
+      Card/detailed/bg-stretch
+      .atom/level-range/value
+      box-message/rack/custom
+      .atom/divider/separator
+      Table/Default
+      .building-blocks/advantage-detail-spec/boxed
+  xs | sm | md-lg                7 famiglie
+      abstract/myposte-bacheca
+      abstract/myposte-conti
+      abstract/vol
+      hero/scheda-prodotto/base
+      hero/scheda-prodotto/elenco
+      hero/scheda-prodotto/boxed
+      hero/scheda-prodotto/tabella
+  sm-md-lg                       3 famiglie
+      list/content
+      Card/bg/config-01-stretch
+      pagination
+  xs | sm | md | lg              2 famiglie
+      abstract/logo-Postepay+text
+      abstract/my-poste
+  xs | sm-md | lg                2 famiglie
+      pill-showcase
+      Card/call/default
+  xs-sm | md-lg                  1 famiglie
+      button-group/default
+  xs-sm-md | lg                  1 famiglie
+      banner-campagna
+  md-lg                          1 famiglie
+      breadcrumbs
+  xs-sm | md | lg                1 famiglie
+      hero-homepage
+
+ASSE BREAKPOINT: FIGMA ⇄ KIT — 32 famiglie disallineate
+
+  MANCA  (6)
+      button-group/default                           il kit cambia (xs-sm | md-lg) e la famiglia non ha un asse breakpoint
+      Card/comparison/default                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      .atom/level-range/value                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      .atom/divider/separator                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+      .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+  DI TROPPO  (11)
+      .atoms/carousel-b-item                         2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
+      list/content                                   1 varianti di breakpoint (lg-md-sm) ma il kit non cambia mai sulle proprieta' misurate
+      Card/bg/config-01-stretch                      4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
+      box-message/default/medium                     2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
+      list/file/item                                 2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
+      tab/tab                                        4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
+      Footer                                         3 varianti di breakpoint (xs, sm, md) ma il kit non cambia mai sulle proprieta' misurate
+      Footer-MiCo                                    3 varianti di breakpoint (xs, sm, md) ma il kit non cambia mai sulle proprieta' misurate
+      box-message/default/small                      4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
+      .atoms/carousel-b                              2 varianti di breakpoint (xs, sm) ma il kit non cambia mai sulle proprieta' misurate
+      media-wizard                                   4 varianti di breakpoint (xs, sm, md, lg) ma il kit non cambia mai sulle proprieta' misurate
+  DIVERSO  (15)
+      .pattern/card/picture/mosaic-stretch           Figma xs | sm | lg  ·  kit xs | sm-md-lg
+      pill-showcase                                  Figma xs | sm | md | lg  ·  kit xs | sm-md | lg
+      Card/bg/stretch                                Figma xs | sm | md | lg  ·  kit xs | sm-md-lg
+      banner-campagna                                Figma xs | sm | md | lg  ·  kit xs-sm-md | lg
+      box-message/head-my-poste                      Figma md-xs | lg-sm  ·  kit xs | sm-md-lg
+      Card/detailed/bg-stretch                       Figma xs | sm | md | lg  ·  kit xs | sm-md-lg
+      Card/call/default                              Figma xs | sm | md | lg  ·  kit xs | sm-md | lg
+      abstract/myposte-bacheca                       Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      hero-homepage                                  Figma xs | sm | md | lg  ·  kit xs-sm | md | lg
+      abstract/myposte-conti                         Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      abstract/vol                                   Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      hero/scheda-prodotto/base                      Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      hero/scheda-prodotto/elenco                    Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      hero/scheda-prodotto/boxed                     Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+      hero/scheda-prodotto/tabella                   Figma xs | sm | md | lg  ·  kit xs | sm | md-lg
+
+  ⚠ «Il kit non cambia» vale sulle PROPRIETA' MISURATE dell'elemento ancorato:
+    padding, raggio, bordo, colori, tipografia. Una famiglia puo' cambiare dentro
+    — riflusso, posizione dell'immagine, colonne — senza che nessuna di queste si
+    muova. "Di troppo" e' quindi una DOMANDA, non un verdetto.
+
+NON MISURABILI — 2
+
+  button/default/on-light                        elemento diverso fra le larghezze: lo scatto non e' misurabile
+  .building-blocks/table/responsive-viewport     elemento diverso fra le larghezze: lo scatto non e' misurabile
+
+  L'altezza e' tenuta FUORI dalla firma: su un contenitore segue il contenuto,
+  e includerla farebbe risultare "cambiato" ogni riflusso di testo. Con l'altezza
+  dentro, le partizioni sarebbero:
+      xs-sm-md-lg                  24
+      xs | sm | md | lg            14
+      xs | sm-md-lg                10
+      xs | sm | md-lg              8
+      sm-md-lg                     2
+      xs | sm-md | lg              2
+

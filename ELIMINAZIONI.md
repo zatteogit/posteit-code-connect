@@ -6387,3 +6387,56 @@ residuo, e rinominarlo tocca i valori di property e quindi le istanze — è una
 non una correzione. E dei quattro fill ho verificato contro il DOM **solo `success`**,
 perché è l'unico che l'ancora rende sulla pagina dichiarata: gli altri tre sono plausibili
 e non misurati.
+
+## Novantaduesimo atto (06/08): quali breakpoint una famiglia DEVE distinguere, misurato
+
+Osservazione dell'utente: «alcune cose cambiano variante su tutti i breakpoint (raramente
+in verità), alcune solo su alcuni, alcune mai», e la mappatura può essere `modo xs →
+variante xs-sm-md`, `modo lg → variante lg` — perché in Bootstrap lo scatto avviene dal
+breakpoint minore in su. Giusto, e il confronto lo trattava male: sapeva **scegliere** la
+variante della banda misurata, ma non sapeva dire se l'**asse** fosse quello giusto.
+
+Non è una scelta di modellazione: è misurabile. `tools/gate/scatti.mjs` fotografa il kit
+alle **quattro** larghezze e, per ogni famiglia, partiziona le bande in cui le proprietà
+restano identiche. `xs | sm-md-lg` vuol dire che due varianti bastano e la seconda ne
+copre tre.
+
+### Il risultato ribalta l'ipotesi implicita
+
+**36 famiglie su 64 non cambiano MAI** fra 375 e 1200. Solo **due** hanno bisogno di
+quattro varianti (`abstract/my-poste`, `abstract/logo-Postepay+text`). Le partizioni vere
+sono dieci `xs | sm-md-lg`, sette `xs | sm | md-lg`, e una manciata di casi singoli —
+`banner-campagna` è `xs-sm-md | lg`, `button-group/default` è `xs-sm | md-lg`,
+`breadcrumbs` compare solo da `md`.
+
+Il join con quel che Figma ha davvero dà **32 famiglie disallineate**, in tre classi che
+sono tre lavori diversi:
+
+- **DI TROPPO (11)** — `tab/tab`, `media-wizard`, `box-message/default/small` e
+  `Card/bg/config-01-stretch` hanno **quattro** varianti di breakpoint dove il kit non
+  cambia mai. Quattro copie da tenere allineate a mano per sempre, che non dicono niente
+  di diverso l'una dall'altra.
+- **DIVERSO (15)** — quasi tutte hanno in Figma `xs | sm | md | lg` dove il kit dice
+  `xs | sm-md-lg` o `xs | sm | md-lg`. Le quattro `hero/scheda-prodotto/*` e le
+  `abstract/myposte-*` distinguono `md` da `lg` dove il kit li rende identici.
+- **MANCA (6)** — `Table/Default`, `.atom/divider/separator`, `Card/comparison/default`,
+  `.atom/level-range/value`, `button-group/default`,
+  `.building-blocks/advantage-detail-spec/boxed` **non hanno un asse breakpoint** e il kit
+  cambia. Sono quelle che non sanno rendere uno degli scatti.
+
+> **L'asse variante è una domanda a cui il kit risponde, non una convenzione da applicare.**
+> «Una variante per breakpoint» sembra prudente e costa: undici famiglie portano varianti
+> che non distinguono niente, e sei non ne portano dove servirebbe. La stessa misura dice
+> entrambe le cose.
+
+**Limite dichiarato, e conta**: «il kit non cambia» vale sulle **proprietà misurate**
+dell'elemento ancorato — padding, raggio, bordo, colori, tipografia. Una famiglia può
+cambiare *dentro* — riflusso, posizione dell'immagine, numero di colonne — senza che
+nessuna di queste si muova. Perciò **DI TROPPO è una domanda, non un verdetto**: va
+guardato se la differenza fra le varianti sta altrove. MANCA invece è solido, perché lì la
+misura ha visto muoversi qualcosa che nel componente non si muove.
+
+E due famiglie non sono misurabili — `button/default/on-light` e
+`.building-blocks/table/responsive-viewport` — perché alle quattro larghezze il selettore
+prende **elementi diversi**: la stessa guardia della fluidità, che qui evita di chiamare
+«scatto» un `hidden-xs`.
