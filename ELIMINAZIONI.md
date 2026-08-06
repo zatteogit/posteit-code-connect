@@ -6137,3 +6137,51 @@ modello.** Sono cadute `Card/comparison/default` e `Table/Default`, che erano fa
 - **`.atom/divider/separator`** disegna un **fill** `#F0F0F3` su un rettangolo 800×8 dove
   il kit disegna un **bordo** `#F3F3F3` con raggio 8. Non è solo un colore sbagliato di un
   gradino: è un meccanismo diverso.
+
+## Ottantanovesimo atto (06/08): quattro correzioni, e un token a zero consumatori
+
+Prime correzioni **vere** uscite dal confronto — non dello strumento, del file.
+
+**`pill-showcase`, e la forma esatta dell'atto 11.** Gli 8 stroke erano legati a due
+variabili sbagliate: 6 a `component/main/section/border` (Responsive: xs **#FFFFFF**,
+sm/md/lg **#F0F0F3**) e 2 a un'altra che dà bianco. Il kit rende `#E2E2E6` a xs e
+`#F3F3F3` da sm — cioè **nessuno dei due valori, a nessuna larghezza**. Ripuntati tutti e
+otto su `semantic/elevation/responsive/border-color`, che risolve *esattamente* a quei due
+valori (verificato risolvendo gli alias **prima** di scrivere: xs → `elevation/flat`, sm+ →
+`elevation/raised`). Riletti in chiamata pulita: 8 su 8.
+
+`component/main/section/border` resta a **zero consumatori** su tutte le page. È pronto
+per il ritiro — che però è una scrittura in meno e una decisione in più, e la lascio
+dichiarata invece di prenderla.
+
+> Il conteggio dei consumatori l'ho fatto **prima**, ed era la cosa giusta da fare: 6, non
+> «tutta la libreria». Questo progetto ha già dimensionato due volte un lavoro sul numero
+> sbagliato — le «191 istanze» che erano del figlio, i «64 binding» scambiati per istanze.
+
+**Due bordi tolti.** `.pattern/card/news` e `box-message/rack/custom` portavano uno stroke
+`#E2E2E6` dove il kit ne rende **zero a entrambe le larghezze misurate** (375 e 1200). Si
+toglie lo stroke, non se ne cambia il colore: il difetto non è *quale* bordo, è che ce n'è
+uno.
+
+**Il separatore, e un terzo falso evitato.** `.atom/divider/separator` sembrava avere il
+colore sbagliato di un gradino (`#F0F0F3` contro `#F3F3F3`). Misurando il kit alle due
+larghezze: a **375** rende una regola alta 8 in **`#F0F0F3`**, a **1200** un bordo 1px
+`#F3F3F3` su fondo bianco. Figma modella la forma xs — e la modella **giusta**. Il colore
+non era sbagliato: era accoppiato alla larghezza sbagliata, di nuovo. Restava il **raggio**,
+0 contro 8: corretto.
+
+> **Due larghezze battono una.** Tre delle differenze «di colore» di questo giro erano un
+> valore responsive letto al modo sbagliato, e nessuna delle tre si sarebbe potuta
+> distinguere da un difetto misurando a una sola larghezza. La misura a una larghezza non
+> è una misura più economica: è una misura che non sa distinguere.
+
+Ne esce anche un limite del cancello, dichiarato: **`--discrimina` è stato eseguito solo a
+1200.** `.separator` prende elementi diversi alle due larghezze, e a 375 la prima
+occorrenza resa non è quella di 1200. L'omogeneità di un'ancora andrebbe verificata a
+tutte e quattro le bande.
+
+**Aperta e non chiusa**: in Figma questi bordi hanno `strokeAlign: OUTSIDE`, mentre il kit
+ha `border-box` globale — un bordo da 1 OUTSIDE aggiunge 2 alla scatola. Vale per
+`pill-showcase` e per tutte le famiglie di bottoni di Action. È la firma già vista sui due
+pomelli larghi 22 invece di 20, ed è da misurare come classe, non da correggere caso per
+caso.
