@@ -1471,25 +1471,27 @@ alias sulle property (`componentProperties[k].boundVariables.value`), che da sol
 Delta completo: famiglie misurate 84 → 85, rifluiscono 43 → 42, impaginazione ferma 44 → 46,
 DI TROPPO 2, DIVERSO 5 (invariati).
 
-**Le 6 di MANCA, con l'esito della lettura a mano** (dettaglio e prove nell'atto 115):
+**Le 6 di MANCA, chiuse una per una il 06/08** (dettaglio e prove negli atti 115 e 116).
+**Nessuna chiedeva una variante, e nessuna resta aperta.**
 
 | famiglia | esito | lavoro |
 |---|---|---|
 | `progress-bar/item` | artefatto: larghezza scritta dal JS in percentuale | ✅ nessuno |
 | `Embed/Video` | artefatto: `padding-bottom: 56,25%` del rapporto 16:9 | ✅ nessuno |
-| `breadcrumbs` | reso a due sole larghezze → **non giudicabile**; il carrier del taglio sta su `.atom/breadcrumbs-item` (`component/breadcrumb/item/max-width`, per modo) ma la composizione monta solo istanze `trim=false` | legare il booleano `trim` al modo |
-| `Table/Default` | il bordo **non cambia, cambia di proprietario**: sotto 768 passa dalla tabella al wrapper di scorrimento | **nessun asse sulla tabella**; il bordo a xs va su `.building-blocks/table/responsive-viewport` |
-| `text-field/OTP` | reale: `.form-inline` diventa inline a ≥768, un figlio passa da fluido 317 a fisso 299 | da modellare |
-| `slider` | reale ma interno: un discendente 75,25 (xs·sm) → 218,5 (md·lg) | da guardare |
+| `slider` | artefatto: il «riflusso» è `.form-range-track`, 25% di 301/654/874/1074 | ✅ nessuno |
+| `breadcrumbs` | `trim-a` **non rende mai**: i 17 `span[data-trim]` stanno tutti in contenitori `hidden-sm hidden-xs`, e le 5 breadcrumb visibili a xs non ne hanno nessuno. Resta `trim-b` a md, che il modello **già** esprime (9999/9999/60/9999) | ✅ scritto nelle descrizioni, niente da costruire |
+| `Table/Default` | il bordo **non cambia, cambia di proprietario**: sotto 768 passa dalla tabella al wrapper di scorrimento | ✅ `table/viewport-border` + `component/table/viewport/border-width` (1 a xs, 0 da sm) su `.building-blocks/table/responsive-viewport`, nodo `viewport-frame` |
+| `text-field/OTP` | reale: il `margin-right` delle caselle è 4 a xs·sm e 8 da md (due bande chiuse) | ✅ `component/input/otp/gap` (alias a `spacing/gap/xs`·`sm`) sull'`itemSpacing` di `wrap`, e le 8 caselle da FILL a **FISSE 32** |
 
 Chiusa per strada la voce di backlog sul filetto di scorrimento: è
 `.table-responsive.table-overflow-{start,end} { border-{left,right}: 2px solid #E47701 }`
-(core.css 11796-11802), **stato JS e non breakpoint** — compare finché la tabella sborda.
+(core.css 11796-11802), **stato JS e non breakpoint** — e il set lo modellava **già**
+correttamente con `position=none|start|middle|end`.
 
-**Aperto (costo S, priorità media)**: le tre righe di lavoro qui sopra —
-`table/responsive-viewport` (bordo 1px `#dddddd` a xs + i due stati di overflow a 2px
-`#E47701`), `breadcrumbs/trim` legato al modo, `text-field/OTP` e `slider`. E la verifica che
-le **10 PER MODO** partizionino come il kit, che il rapporto sa porre ma non decidere.
+**Resta aperto (costo M, priorità media)**: verificare che le **12 PER MODO** partizionino come
+il kit — il rapporto sa porre la domanda, non deciderla — e le **5 DIVERSO**. E un residuo
+dichiarato: la casella OTP è alta **42** in Figma e **40** nel kit, difetto di
+`.atom/input/OTP` e non del campo.
 
 ### Stato dopo l'atto 100 (06/08) — leggere prima di eseguire l'elenco qui sopra
 

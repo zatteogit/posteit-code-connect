@@ -83,7 +83,7 @@ Table/Default	Data display	168	0	0
 Figure/Table	Data display	88	0	0
 .building-blocks/table/row	Data display	364	0	0
 .building-blocks/table/row-bordered	Data display	312	0	0
-.building-blocks/table/responsive-viewport	Data display	176	0	0
+.building-blocks/table/responsive-viewport	Data display	180	1	0	component/table/viewport/border-width
 .atom/table/figcaption	Data display	15	0	0
 .atom/table/caption	Data display	16	1	0	component/table/caption/show-top-border
 Social bar/Default	Data display	14	0	0
@@ -106,7 +106,7 @@ slider	Input	34	0	0
 .atom/slider-item/track	Input	6	0	0
 .atom/slider-item	Input	8	0	0
 text-field/text-field	Input	382	0	1
-text-field/OTP	Input	189	0	1
+text-field/OTP	Input	189	1	1	component/input/otp/gap
 text-field/search	Input	30	0	4
 text-area/text-area	Input	121	0	1
 .atom/input/state	Input	12	0	0

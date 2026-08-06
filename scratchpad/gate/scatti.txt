@@ -62,14 +62,13 @@ PARTIZIONI NON CONTIGUE — 1
 
 ASSE BREAKPOINT: FIGMA ⇄ KIT — 24 famiglie disallineate
 
-  MANCA  (6)
+  MANCA  (5)
       progress-bar/item                              il kit cambia (xs-sm-md | lg) e la famiglia non ha ne' varianti ne' legami per modo  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
       Embed/Video                                    il kit cambia (xs | sm | md | lg) e la famiglia non ha ne' varianti ne' legami per modo
-      slider                                         il kit cambia (xs-sm | md-lg) e la famiglia non ha ne' varianti ne' legami per modo
-      text-field/OTP                                 il kit cambia (xs | sm-md-lg) e la famiglia non ha ne' varianti ne' legami per modo (1 legami, ma di un'altra collection: tema, non breakpoint)
+      slider                                         il kit cambia (xs-sm | md-lg) e la famiglia non ha ne' varianti ne' legami per modo  ⚠ elemento FLUIDO e nessuna proprietà CSS cambia: il riflusso può essere solo la scala del contenitore — verdetto da confermare con una seconda misura
       Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha ne' varianti ne' legami per modo
-      breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha ne' varianti ne' legami per modo (1 legami, ma di un'altra collection: tema, non breakpoint)
-  PER MODO  (11)
+      breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha ne' varianti ne' legami per modo (1 legami, ma di un'altra collection: tema, non breakpoint)  ⚠ elemento FLUIDO e nessuna proprietà CSS cambia: il riflusso può essere solo la scala del contenitore — verdetto da confermare con una seconda misura
+  PER MODO  (12)
       Card/simple/icon                               il kit cambia (sm | md-lg); nessuna variante, ma 8 variabili per modo (tech/grid/width/content/col-12, semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x, …) — verificare che partizionino come il kit
       .pattern/card/news                             il kit cambia (xs | sm | md | lg); nessuna variante, ma 5 variabili per modo (semantic/elevation/responsive/drop-shadow/offset-x, semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur, …) — verificare che partizionino come il kit
       button-group/default                           il kit cambia (xs | sm | md-lg); nessuna variante, ma 1 variabili per modo (component/button/group/responsive-size) — verificare che partizionino come il kit
@@ -80,6 +79,7 @@ ASSE BREAKPOINT: FIGMA ⇄ KIT — 24 famiglie disallineate
       .atom/level-range/value                        il kit cambia (xs | sm-md-lg); nessuna variante, ma 2 variabili per modo (component/level-range/value/padding-x-active, component/level-range/value/padding-x) — verificare che partizionino come il kit
       Tile/Default                                   il kit cambia (xs | sm | md-lg); nessuna variante, ma 2 variabili per modo (component/tile/padding, component/tile/row/padding-right-actions) — verificare che partizionino come il kit
       .building-blocks/tile/content                  il kit cambia (xs-sm | md-lg); nessuna variante, ma 1 variabili per modo (component/tile/row/padding-right-actions) — verificare che partizionino come il kit
+      text-field/OTP                                 il kit cambia (xs | sm-md-lg); nessuna variante, ma 1 variabili per modo (component/input/otp/gap) — verificare che partizionino come il kit
       .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg); nessuna variante, ma 1 variabili per modo (component/advantage-detail-spec/boxed/padding-y) — verificare che partizionino come il kit
   DI TROPPO  (2)
       list/content                                   1 varianti di breakpoint (lg-md-sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione

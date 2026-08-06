@@ -7935,3 +7935,103 @@ sborda. Il `2` che la sonda legge sul lato destro a xs è quello.
 > proprietà misurata è *conservata* fra due elementi — sparisce da uno e compare sull'altro —
 > il modello giusto non sta in nessuno dei due presi da solo, e chiedere allo strumento di
 > attribuirla a uno è chiedergli la risposta sbagliata con più precisione.
+
+---
+
+## Centosedicesimo (06/08): le sei di MANCA, chiuse una per una — e due difetti trovati mentre le chiudevo
+
+Le sei voci rimaste dall'atto 115, guardate a mano. **Nessuna chiedeva una variante**, due erano
+artefatti già noti, una era un artefatto nuovo, una non rende affatto, e due sono diventate
+lavoro vero e fatto. MANCA 6 → **5, e nessuna delle cinque è aperta.**
+
+### `Table/Default` → il lavoro era sul contenitore (fatto)
+
+Misurato sul DOM (approfondimento.shtml, quattro larghezze, stati di overflow forzati a mano —
+`scratchpad/sonda-table-wrap.mjs`): a **xs** il wrapper `.table-wrap.table-responsive` ha
+`1px solid #DDDDDD` sui quattro lati e la tabella dentro ha bordo **0**; da **sm** il wrapper non
+ha bordo e la tabella ha `1px #C6C6C9`. La cornice **passa** dalla tabella al contenitore, ed è
+una coppia di regole Bootstrap nella stessa media query. Nel kit **tutti e dodici** i
+`.table-bordered` di produzione stanno dentro un `.table-wrap.table-responsive`, quindi non
+esiste il caso «tabella bordata senza wrapper».
+
+Costruito su `.building-blocks/table/responsive-viewport`: `table/viewport-border` (#DDDDDD,
+collection Component, accanto a `table/overflow-indicator`) e
+`component/table/viewport/border-width` (**1 a xs, 0 da sm**), portati da un frame
+`viewport-frame` ABSOLUTE a vincoli STRETCH, uno per variante.
+
+> **Il lato dell'indicatore va azzerato, non sovrapposto.** Nel kit l'arancione 2px `#E47701`
+> *sostituisce* il grigio sul suo lato — è la stessa proprietà CSS, non due bordi — e la misura
+> lo dice: `start+end` a 375 dà T/B grigi e R/L arancioni. Modellarlo con due strati
+> sovrapposti avrebbe fatto dipendere il risultato dall'ordine di disegno fra lo stroke del
+> genitore e i figli, che **non ho verificato**. Azzerare il lato rende il render indipendente
+> da un dettaglio che non conosco: quando una domanda si può *non porre*, non porla.
+
+Chiusa anche la voce di backlog sul filetto: `.table-responsive.table-overflow-{start,end}`,
+2px `#E47701`, core.css 11796-11802 — **stato JS, non breakpoint**: a 768 la tabella non sborda
+e non c'è, ma forzando la classe compare identico a ogni larghezza. Il set lo modellava **già
+correttamente** con `position=none|start|middle|end`.
+
+### `breadcrumbs` → il trim totale non rende mai (nessun lavoro)
+
+Il markup ha **una sola** combinazione, ripetuta 38 volte:
+`breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b`. Sembrano tre stati per
+breakpoint. Ne rende uno.
+
+- I **17** `span[data-trim=trim]` del kit stanno **tutti** dentro un contenitore
+  `col-* hidden-sm hidden-xs` (16 file, controllati uno per uno): a xs e sm l'elemento non
+  esiste e le regole `-xs-trim-a` / `-sm-trim-a` non hanno bersaglio.
+- Le **5** breadcrumb visibili a xs (myposte: bacheca, bacheca-messaggio, carte, conti, profilo)
+  non hanno **nessuno** span `data-trim`: sono a due voci, senza intermedia da tagliare.
+
+Resta `trim-b` a md — `max-width: 60px` + ellissi, banda **chiusa** (992-1199), quindi a lg
+nessun troncamento — ed è esattamente ciò che `component/breadcrumb/item/max-width` già dice
+(9999/9999/**60**/9999). Il modello era **completo**; mancava solo scriverlo, e ora è scritto
+sulle due descrizioni perché nessuno ricostruisca `trim-a`.
+
+### `text-field/OTP` → reale, e il modello sbagliava già prima (fatto)
+
+Misurato (`scratchpad/sonda-otp.mjs`): **otto** caselle, sempre **32×40** e `border-box`, che
+**non crescono** col contenitore. L'unica cosa che cambia col breakpoint è il `margin-right`:
+**4 a xs e sm, 8 da md** — base `0.5rem` (core.css:5700) riportata a `0.25rem` da due bande
+chiuse (`:6710` e `:6750`). Passo 36/36/40/40, contenuto 284/284/312/312, e il resto del gruppo
+è spazio vuoto a destra (slack 33/15/97/197).
+
+Reso con `component/input/otp/gap`, **alias** a `spacing/gap/xs` e `spacing/gap/sm`, legato
+all'`itemSpacing` di `wrap` su tutte e 6 le varianti.
+
+> **Legare un valore può rompere ciò che il valore teneva insieme per caso.** Le 8 istanze erano
+> `FILL` dentro un `wrap` a larghezza fissa: col gap 8 uscivano **33** — un pixel oltre i 32 del
+> kit, un errore che nessuno aveva visto perché piccolo — e col gap 4 sono passate a **36,63**.
+> Il legame non ha creato il difetto: **lo ha reso visibile moltiplicandolo**. Fissate a 32, il
+> passo torna 36 e il contenuto 284, cioè i numeri del kit. Quando una misura «tornava» con il
+> valore vecchio e non torna col nuovo, il sospettato non è il valore nuovo.
+
+Residuo dichiarato: la casella è alta **42** in Figma e **40** nel kit. Sta in
+`.atom/input/OTP`, non nel campo, e non l'ha introdotto questo giro.
+
+### `slider` → artefatto (nessun lavoro), e uno strumento da correggere
+
+Il discendente che «rifluiva» (75,25 → 218,5) è **`.form-range-track`**, la porzione riempita:
+25% di 301/654/874/1074 fa 75,25 / 163,5 / **218,5** / 268,5 — quattro numeri diversi, scritti
+dal JS in percentuale, **nessuna regola CSS dietro**. Il rapporto ne aveva visti due uguali per
+caso, esattamente come `progress-bar/item`.
+
+> **Il riflusso salva il verdetto solo finché misura una forma.** La regola del 06/08 diceva: se
+> `riflusso` discrimina, la prova è indipendente dalla scatola e il sospetto non si applica. È
+> vera per una card; è falsa per un elemento **fluido**, dove i discendenti scalano col
+> contenitore per costruzione e dove `riflusso`, non trovando righe diverse, ripiega sulle
+> **dimensioni assolute** dei figli — che si muovono sempre. `scatti.mjs` ora dichiara il
+> sospetto anche quando l'elemento è fluido e nessuna proprietà CSS cambia. Ne marca 3 su 5, e
+> due delle tre erano artefatti: la precisione giusta per un segnale che dice «vai a guardare».
+
+### Il conto
+
+`progress-bar/item` ed `Embed/Video` restano gli artefatti dell'atto 115 (larghezza JS in
+percentuale; `padding-bottom: 56,25%` del 16:9). **MANCA 5, di cui zero aperte**; PER MODO 10 →
+**12**, perché `text-field/OTP` e `responsive-viewport` ora rispondono col carrier giusto.
+
+> **Una trappola piccola e ripetibile**: un token semantico è quasi sempre un **alias**, quindi
+> `Object.values(v.valuesByMode)[0]` restituisce un riferimento e non un numero. La guardia che
+> cercava «il token che vale 4» non ha trovato nulla e ha ripiegato sui letterali **senza
+> fallire**: i nomi che avevo indovinato erano giusti, era il confronto a essere cieco.
+> Risolvere la catena di alias prima di confrontare costa sei righe.

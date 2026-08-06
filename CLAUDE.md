@@ -565,6 +565,29 @@ prove in `PIANO.md`.
 > `component/button/group/responsive-size`. Il costo dell'errore non è simmetrico: un falso «non
 > risponde» ordina di **costruire varianti dove il lavoro è già fatto**.
 
+**Le sei chiuse una per una il 06/08** (atto 116): **MANCA 5, zero aperte.** `slider` è il terzo
+artefatto (il «riflusso» è `.form-range-track`, 25% di 301/654/874/1074 scritto dal JS);
+`breadcrumbs` non rende mai `trim-a` (i 17 `span[data-trim]` stanno tutti in contenitori
+`hidden-sm hidden-xs`, le 5 visibili a xs non ne hanno nessuno) e il modello era già completo.
+Costruiti: `component/table/viewport/border-width` (1 xs / 0 sm+) col nodo `viewport-frame` su
+`table/responsive-viewport`, e `component/input/otp/gap` (alias a `spacing/gap/xs`·`sm`) su
+`text-field/OTP` — le caselle OTP sono passate da FILL a **fisse 32**.
+
+> **Legare un valore può rompere ciò che il valore teneva insieme per caso.** Le 8 caselle OTP
+> erano `FILL` in un `wrap` fisso: col gap 8 uscivano **33** (il kit dice 32 — errore mai visto
+> perché di 1px), col gap 4 sono andate a **36,63**. Il legame non ha creato il difetto, **lo ha
+> moltiplicato**. Quando una misura tornava col valore vecchio e non torna col nuovo, il
+> sospettato non è il valore nuovo.
+
+> **Il riflusso salva il verdetto solo finché misura una forma.** Su un elemento **fluido** i
+> discendenti scalano col contenitore per costruzione, e `riflusso`, non trovando righe diverse,
+> ripiega sulle dimensioni assolute dei figli — che si muovono sempre. `scatti.mjs` ora dichiara
+> il sospetto anche per fluido + nessuna proprietà CSS che cambia.
+
+> **Un token semantico è quasi sempre un alias**: `Object.values(v.valuesByMode)[0]` dà un
+> riferimento, non un numero. Una guardia che cerca «il token che vale 4» non trova nulla e
+> ripiega sui letterali **senza fallire**.
+
 > **Un difetto attribuito a una famiglia può essere una proprietà della coppia.**
 > `.table-bordered` perde il bordo sotto 768 (`.table-responsive > .table-bordered { border: 0 }`)
 > e nella stessa media query il wrapper lo acquista (`.table-responsive { border: 1px solid #ddd }`):

@@ -338,9 +338,26 @@ for (const r of misurabili) {
   // bande, la prova è indipendente dalla scatola e il sospetto non si applica —
   // marcarlo lo stesso metterebbe in dubbio famiglie come `Tile/Default`, che
   // rifluisce per davvero (xs | sm | md-lg) e non ha niente di instabile.
+  //
+  // ⚠ E IL RIFLUSSO NON BASTA A SALVARE IL VERDETTO SE L'ELEMENTO È FLUIDO.
+  // La condizione qui sopra («se riflusso discrimina, la prova è indipendente»)
+  // è vera solo finché il riflusso misura una FORMA. Su un elemento fluido i
+  // discendenti scalano col contenitore per costruzione, e quando `riflusso` non
+  // trova righe diverse ripiega sulle DIMENSIONI ASSOLUTE dei figli: quelle si
+  // muovono sempre. Misurato su `slider`, che risultava `xs-sm | md-lg` con
+  // 75,25 → 218,5: è `.form-range-track`, la porzione riempita, la cui larghezza
+  // la scrive il JS in percentuale del valore — 25% di 301/654/874/1074 fa
+  // 75,25/163,5/218,5/268,5, quattro numeri diversi e nessuna regola CSS dietro.
+  // Il rapporto ne aveva visti due uguali per caso, esattamente come
+  // `progress-bar/item`. Quindi: su un elemento FLUIDO le cui proprietà CSS non
+  // cambiano, il sospetto vale comunque.
   const rifl = assiRiflusso.get(r.nome)
-  const soloScatola = kitCambia && r.asse.length === 1 && (!rifl || rifl.length <= 1)
-  const sospetto = soloScatola ? '  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura' : ''
+  const soloScatola = kitCambia && r.asse.length === 1 && (!rifl || rifl.length <= 1 || r.fluida)
+  const sospetto = soloScatola
+    ? (r.fluida && rifl && rifl.length > 1
+      ? '  ⚠ elemento FLUIDO e nessuna proprietà CSS cambia: il riflusso può essere solo la scala del contenitore — verdetto da confermare con una seconda misura'
+      : '  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura')
+    : ''
   // Chi non ha varianti ma ha legami per modo NON è muto: risponde col portatore
   // giusto. Resta una domanda aperta — se partizioni le bande come il kit — e per
   // questo ha una classe sua invece di sparire dal rapporto.
