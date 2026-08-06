@@ -5865,3 +5865,19 @@ i 13 senza riscontro sono modale, slider, upload, OTP, `square-control`, `toggle
 censimento. `--discrimina`: **9 su 16**.
 
 **9 ancore scritte** (tutte su Section) più la sostituzione di `link/default`.
+
+### Il soffitto della catena, dichiarato
+
+Con 66 ancore la catena guidata dai template ha finito la sua spinta, e vale la pena dire
+perché invece di riprovare. Dei 256 template, **119 non emettono nessuna classe letterale
+né un id**: sono involucri di composizione il cui `example` delega al figlio
+(`example: trigger`, `` figma.code`${body}` ``) — non hanno markup proprio da ancorare, e
+non è un difetto. L'unico recupero è stato l'**ancora per id**: `Footer` ha per radice
+`<footer id="footer">`, nessuna classe, e `footer#footer` prende **un elemento su
+ciascuna delle 50 pagine di produzione**. Era muto solo perché nessuno gli chiedeva l'id.
+
+Quel che resta dei 101 senza ancora si divide in tre mucchi con destini diversi: **20
+famiglie senza nessun template**, **11 solo-vetrina** (modale, slider, upload, OTP,
+`square-control`, `toggles` — che un'ancora di produzione non ce l'hanno per costruzione),
+e il resto, che richiede la misura del kit famiglia per famiglia. Da qui in poi il costo
+per ancora smette di essere marginale, ed è la ragione per cui questa riga esiste.

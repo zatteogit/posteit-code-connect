@@ -338,7 +338,17 @@ if (process.argv.includes('--dai-template')) {
       const cl = /class="([^"]*)"/.exec(corpo)
       if (cl) classi = cl[1].replace(/\$\{[^}]*\}/g, ' ').split(/\s+/).filter(nomeClasse)
     }
-    if (!classi.length) { senza.push([nome, 'nessuna classe letterale nel template']); continue }
+    // Se non ci sono classi letterali, resta l'ID. `<footer id="footer">` non ha
+    // nessuna classe e l'estrattore lo dava per muto — ma `footer#footer` e' il
+    // selettore piu' discriminante che esista: uno per pagina, su 50 pagine.
+    // Cercato solo come ripiego: la classe dice CHE COSA e' un componente, l'id
+    // dice QUALE — e un id interpolato non e' un id, e' un segnaposto.
+    if (!classi.length) {
+      const es2 = t.search(/^\s*example:/m)
+      const idm = /<([a-z][a-z0-9]*)[^>]*\sid="([^"$]+)"/.exec(es2 >= 0 ? t.slice(es2) : t)
+      if (idm) { righe.push([nome, idm[1] + '#' + idm[2], (/^\/\/\s*source=(.+)$/m.exec(t) || ['', ''])[1].trim()].join('\t')); continue }
+    }
+    if (!classi.length) { senza.push([nome, 'nessuna classe letterale ne id nel template']); continue }
     // NIENTE tag. Il primo `<…` dopo `example` è spesso un figlio — su
     // `link/default` è lo `<span class="icon">`, e ne usciva `span.btn.btn-link`,
     // cioè un selettore che non trova niente. Le classi bastano a identificare la
