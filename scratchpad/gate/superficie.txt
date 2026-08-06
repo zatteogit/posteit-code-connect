@@ -1,0 +1,33 @@
+
+SUPERFICIE PUBBLICA — 24 famiglie con un ruolo misurato
+
+  In Figma un nome che comincia con `.` o `_` NON compare nel pannello degli asset.
+  Il ruolo (composizione / pezzo) e' misurato nel DOM, non dedotto dal nome.
+
+  coerenti                         19
+  nascosti ma sono composizioni    3   ← chi usa Figma non li trova
+  pubblici ma sono pezzi           2   ← rumore nel pannello
+
+NASCOSTI MA COMPOSIZIONI — 3
+
+  Rendono nel kit senza nessun'altra famiglia sopra: sono cose che una pagina usa
+  direttamente, e il punto in testa al nome le tiene fuori dal pannello.
+
+  .atom/divider/separator                          1 varianti   Containment
+  .building-blocks/advantage-detail-spec/boxed     5 varianti   Section
+  .pattern/card/picture/mosaic-stretch             4 varianti   Containment
+
+PUBBLICI MA PEZZI — 2
+
+  Nel kit stanno SEMPRE dentro un'altra famiglia: da soli non compongono niente.
+
+  box-message/head-my-poste                        2 varianti   Section
+  Table/Default                                    4 varianti   Data display
+
+  ⚠ DUE LIMITI, e il secondo e' quello che conta.
+    1. Si vedono solo le famiglie ANCORATE che rendono in produzione: 24 su 167.
+    2. «Composizione» qui vuol dire «non sta dentro nessun'altra famiglia ANCORATA».
+       Se il suo contenitore non ha un'ancora, una famiglia risulta composizione per
+       assenza di prove — quindi l'elenco «nascosti ma composizioni» e' un limite
+       SUPERIORE, e va riletto man mano che le ancore crescono.
+

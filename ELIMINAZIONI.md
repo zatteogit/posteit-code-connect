@@ -6484,3 +6484,54 @@ campo dell'ancora**, la pagina — che stavo ignorando, risolvendole su ogni pag
 **ancorate**. Se il contenitore di un pezzo non ha un'ancora, il pezzo risulta
 «composizione» per assenza di prove. Il numero dei wrapper **crescerà o calerà** man mano
 che le ancore aumentano, e va riletto — non è una lista da eseguire una volta.
+
+## Novantaquattresimo atto (06/08): la superficie pubblica, e perché non si può ancora decidere
+
+Domanda dell'utente: decidere bene che cosa sia pubblico, che cosa atomo, che cosa
+building block, «in modo che lato utente Figma venga esposto solo quello che serve».
+
+In Figma la risposta è **meccanica**: un componente il cui nome comincia con `.` o `_`
+**non compare** nel pannello degli asset. Non è una convenzione grafica, è un
+comportamento — e questa libreria lo usa già: `.atom/`, `.building-blocks/`, `.pattern/`,
+`.icon/`, `.legacy/` sono nascosti; `Card/…`, `Table/Default`, `Accordion/Default` sono
+pubblici. **L'intenzione è quindi già scritta nel file.** Quello che non era mai stato
+verificato è se combaci con la realtà del kit.
+
+`tools/gate/superficie.mjs` incrocia il prefisso col ruolo **misurato** da
+`annidamento.mjs`, e la regola non si scrive sui nomi — il nome è ciò che si sta
+verificando. Se il criterio fosse «`.atom/*` è un pezzo», l'audit direbbe sempre che va
+tutto bene.
+
+Su **24 famiglie** con un ruolo misurato: **19 coerenti**, e cinque no.
+
+**Nascosti ma sono composizioni** — rendono nel kit senza nessun'altra famiglia sopra, e
+il punto in testa li tiene fuori dal pannello:
+`.atom/divider/separator`, `.building-blocks/advantage-detail-spec/boxed` (5 varianti),
+`.pattern/card/picture/mosaic-stretch` (4 varianti). Un separatore è una cosa che si
+mette in pagina; e un `.pattern/*` che non si può inserire è quasi una contraddizione nel
+nome.
+
+**Pubblici ma sono pezzi** — `box-message/head-my-poste` (sempre dentro
+`abstract/my-poste`) e `Table/Default` (sempre dentro
+`.building-blocks/table/responsive-viewport`). Il secondo però **non è un difetto, è una
+domanda**: il contenitore che nel kit avvolge sempre la tabella è quello nascosto, e la
+tabella è pubblica. Se si vuole che chi cerca una tabella trovi la cosa che si può
+piazzare, i due prefissi vanno **scambiati**, non corretti singolarmente.
+
+> **Il costo dei due errori è opposto e lo pagano persone diverse.** Nascosto-ma-pubblico
+> si paga in silenzio: chi usa Figma non trova il pezzo, e o lo rifà a mano o non lo fa.
+> Pubblico-ma-interno si paga a ogni ricerca nel pannello. Il primo è più grave e meno
+> visibile, ed è la ragione per cui vale la pena misurarlo invece di sistemare il pannello
+> a occhio.
+
+### E perché la decisione non si può ancora prendere
+
+Sono **24 famiglie su 167**. Peggio: «composizione» qui vuol dire «non sta dentro
+nessun'altra famiglia **ancorata**» — quindi una famiglia il cui contenitore non ha
+un'ancora risulta composizione **per assenza di prove**. L'elenco dei nascosti-ma-pubblici
+è un **limite superiore**, e i cinque casi vanno letti come i primi, non come i soli.
+
+Ne esce una conseguenza sull'ordine dei lavori che cambia una priorità: le **101 famiglie
+senza ancora** non erano igiene del cancello — sono il **prerequisito** della decisione
+sull'API pubblica. Finché l'annidamento vede un terzo della libreria, la mappa
+pubblico/interno resta un'ipotesi con cinque esempi.
