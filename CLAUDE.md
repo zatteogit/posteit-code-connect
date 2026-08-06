@@ -745,6 +745,24 @@ come cella della stessa `.row` del contenuto (`elenco`: `col-xs-12 col-md-8` lis
 > PNG downscalato; al pixel sono `#1a1c1e`, cioè esattamente il kit. Stavo per aprire una voce
 > su una famiglia sana.
 
+**Blocco di testo allineato il 06/08 (atto 129)**: delta **±1,19 ai quattro modi, 0 a lg**.
+Spaziature del kit da non ri-derivare: `h1` ha `margin-top` **24 da md** e 0 sotto; `h1` e
+`.abstract-subtitle` hanno `margin-bottom` 8; `.btn-container` ha margin `16/0/8/0` a xs e
+`16/0/0/0` da sm; il `.btn` porta 8/8 di margine ed è alto **36 a xs·sm, 52 da md**
+(`component/button/group/responsive-size`).
+
+> **In un contenitore `block` i margini collassano, in auto-layout no.** Il `margin-top: 24`
+> dell'`h1` **esce da `.abstract`** (che non ha né padding né bordo) e sposta in giù l'intero
+> blocco: nelle altezze non compare da nessuna parte. In Figma è un **padding-top sul
+> contenitore** (`component/hero/heading/margin-top`, 0·0·24·24).
+
+> **Un'anteprima per modo copre la collection che hai pinnato e mente su tutte le altre.**
+> `component/abstract/subtitle/*` è letterale a xs·sm·md e a lg diventa **alias** verso
+> `Typography Variant`: pinnando solo `Responsive`, a lg rendeva `default` (20/28) dove il kit
+> rende `pop` (24/36). La firma dell'errore è che il delta **compare a un modo solo** — quando
+> un token cambia carrier a un breakpoint, la collection di destinazione entra nel rendering
+> solo lì. Tutte e 11 le pagine concept sono `display-pop`, quindi «pop» è pinnato sul **set**.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

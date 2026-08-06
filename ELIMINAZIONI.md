@@ -8610,3 +8610,54 @@ corretto.
 > **Uno screenshot ridotto non è una misura di colore.** Il ricampionamento mescola il
 > testo col fondo e sposta la tinta quel tanto che basta a renderla plausibile. La stessa
 > immagine, letta al pixel, dà la risposta opposta — e costa una riga di script.
+
+## Centoventinovesimo (06/08): il blocco di testo, e la collection che non avevo pinnato
+
+Chiusa la voce «altezza di Concept A a lg: 341 contro 365». La differenza non stava
+nell'immagine: stava nel **blocco di testo**, e si è scomposta in quattro spaziature
+misurate voce per voce (`scratchpad/sonda-blocco-testo.mjs`, a04-base e b05-base × 4
+larghezze). Risultato: **±1,19 su tutti e quattro i modi**, e **0 a lg**.
+
+| il kit | xs | sm | md | lg |
+|---|---|---|---|---|
+| `h1` margin-top | 0 | 0 | **24** | **24** |
+| `h1` / `.abstract-subtitle` margin-bottom | 8 | 8 | 8 | 8 |
+| `.btn-container` margin | 16/0/**8**/0 | 16/0/0/0 | id. | id. |
+| `.btn` margin · altezza | 8/8 · **36** | 8/8 · **36** | 8/8 · **52** | 8/8 · 52 |
+| riga del breadcrumb | 0 (nascosta) | 0 | 34,19 | 33 |
+
+> **In un contenitore `block` i margini collassano, e in auto-layout no.** Il
+> `margin-top: 24px` dell'`h1` a md+ **esce da `.abstract`** — che non ha né padding né
+> bordo — e sposta in giù l'intero blocco: nel DOM `.abstract` è alto 108 e comincia 24
+> più sotto della colonna. Chi legge solo le altezze non vede quei 24 da nessuna parte, e
+> chi li rimette come `itemSpacing` li mette nel posto sbagliato. In Figma sono un
+> **padding-top sul contenitore**, legato a `component/hero/heading/margin-top` (0·0·24·24).
+
+Corretti anche: il gap fra breadcrumb e riga (era 16, il kit ha 0 più gli **8 di
+`padding-bottom` del `.breadcrumb` stesso**), il gap fra `.abstract` e
+`.abstract-advantage` (era 16, il kit ha 8 — il `margin-bottom` del sottotitolo che
+collassa fuori), i due margini da 8 del `.btn` dentro `.btn-container`, e gli **8 in più
+sotto il bottone che il kit mette solo a xs**. Il bottone è passato a
+`component/button/group/responsive-size` — `xs·xs·default·default`, cioè `.btn-responsive`
+letto dal modo, che è l'idioma già in uso nel file.
+
+### Il difetto era mio, e stava in una collection non pinnata
+
+Prima delle correzioni il conto tornava a md (−1,19) e **non** a lg (+8). Un delta che
+compare a un solo breakpoint non è una spaziatura sbagliata: è un valore che a quel
+breakpoint **cambia carrier**. `component/abstract/subtitle/{font-size,line-height}` è
+letterale a xs·sm·md e a lg diventa un **alias** verso la collection `Typography Variant`
+(`default` 20/28 · `pop` 24/36). Le mie anteprime pinnavano **una sola** collection —
+`Responsive` — quindi a lg rendevano `default` dove il kit rende `pop`: 56 di sottotitolo
+invece di 72, cioè esattamente gli 8 che avanzavano più i 16 della seconda riga.
+
+Tutte e undici le pagine concept portano `display-pop` sul `.content`, quindi «pop» non è
+una scelta di contesto ma **una proprietà di questa sezione**: pinnata sul **set**, oltre
+che sulle quattro anteprime.
+
+> **Un'anteprima per modo copre i modi della collection che hai pinnato, e mente su tutte
+> le altre.** È la trappola del «modo esplicito sta sul SET» in forma composta: quando un
+> token semantico **cambia carrier a un breakpoint** — letterale sotto, alias sopra — la
+> collection di destinazione entra nel rendering solo lì, e l'anteprima che non la pinna
+> sbaglia **solo a quel breakpoint**. La firma dell'errore è proprio quella: non un delta
+> costante, ma un delta che compare a un modo solo.
