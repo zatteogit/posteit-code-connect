@@ -150,6 +150,28 @@ function geometriaDi(v) {
     (v.layoutSizingHorizontal || null), (v.layoutSizingVertical || null),
     (v.layoutAlign || null), (v.layoutGrow === undefined ? null : v.layoutGrow),
     // ─────────────────────────────────────────────────────────────────────────
+    // IL MODO A CUI QUESTA VARIANTE RENDE DAVVERO.
+    //
+    // Non e' il default della collection, e per 54 set su questo file non lo e'
+    // mai stato: le varianti portano un modo esplicito proprio, e quelle con
+    // l'asse breakpoint pinnano `Responsive=xs/sm/md/lg` in accordo col loro
+    // nome. Ogni variante rende quindi GIA' al proprio breakpoint.
+    //
+    // Senza questo campo il confronto non lo sa e deve indovinare: il 06/08
+    // l'ho accoppiato in blocco a 375 «perche' Figma legge al default», che e'
+    // vero solo per i componenti singoli e per i set non pinnati. Registrarlo
+    // qui e' la differenza fra un accoppiamento per convenzione e uno per dato.
+    //
+    // ⚠ E l'ASSENZA del pin e' essa stessa un difetto quando l'asse c'e': una
+    // variante che si chiama `breakpoint=lg` e non porta il modo rende a xs, e
+    // il suo nome mente. E' la classe «pin mancante» gia' nota in questo file.
+    (function () {
+      const e = v.explicitVariableModes || {};
+      const k = Object.keys(e);
+      if (!k.length) return null;
+      return k.map(function (id) { return id + '=' + e[id]; }).join(',');
+    })(),
+    // ─────────────────────────────────────────────────────────────────────────
     // QUANDO «METTI L'AUTO-LAYOUT» E' UNA RISPOSTA SENSATA, E QUANDO NO.
     //
     // «La radice non ha auto-layout» sembra un difetto e spesso non lo e'. Su
@@ -206,7 +228,7 @@ for (const voce of NODI) {
 
 return {
   page: page.name, pageId: page.id,
-  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow', 'nFigli', 'sovrapposti', 'fuoriBox'],
+  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow', 'modoEsplicito', 'nFigli', 'sovrapposti', 'fuoriBox'],
   campiScatola: ['w', 'h', 'padding', 'raggio', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento'],
   famiglie: fuori,
 };

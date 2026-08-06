@@ -406,9 +406,14 @@ if (saltate.length) {
   for (const r of saltate) console.log(`  ${r.nome} — ${r.saltata}`)
 }
 if (sospese.length) { console.log(`\nSENZA LA VARIANTE DEL BREAKPOINT MISURATO\n`); for (const x of sospese) console.log(`  ${x}`) }
-console.log(`\n  ⚠ Le geometrie Figma sono lette al modo DI DEFAULT della collection, che e' \`xs\`:`)
-console.log(`  la larghezza che ci si accoppia e' 375, non 1200. Confrontare a 1200 mette il`)
-console.log(`  valore xs di un token responsive contro la resa lg del kit — e la differenza`)
-console.log(`  che ne esce parla del modo, non del componente.`)
+console.log(`\n  ⚠ CORREZIONE (06/08): «le geometrie Figma sono lette al modo di default» e' FALSO`)
+console.log(`  per 54 set di questo file. Le loro varianti portano un modo ESPLICITO proprio, e`)
+console.log(`  quelle con l'asse breakpoint pinnano \`Responsive=xs/sm/md/lg\` in accordo col`)
+console.log(`  nome: ognuna rende gia' al proprio breakpoint. Al default leggono solo i`)
+console.log(`  componenti singoli e i set NON pinnati — fra cui tre che l'asse ce l'hanno e il`)
+console.log(`  pin no (list/file/item, box-message/default/large, tab/tab), e quelle varianti`)
+console.log(`  rendono a xs mentre il loro nome dice altro.`)
+console.log(`  Il dump registra ora \`modoEsplicito\` per variante: finche' i dump non sono`)
+console.log(`  rifatti, l'accoppiamento larghezza↔modo di questo rapporto resta una convenzione.`)
 console.log(`\n  Il confronto vale a ${LARGHEZZA}px e non altrove: il kit è responsive e una`)
 console.log(`  famiglia Figma può modellare un breakpoint diverso da quello misurato.\n`)

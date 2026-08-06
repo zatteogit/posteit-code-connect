@@ -6660,3 +6660,40 @@ La soluzione vera è nota e già usata in questo file per un'altra ragione: fiss
 con `setExplicitVariableModeForCollection` su un frame contenitore — la stessa tecnica
 delle quattro colonne di anteprima dell'header. Applicarla al *dump* invece che alla
 *visualizzazione* è il lavoro che resta.
+
+## Novantottesimo atto (06/08): il modo esplicito c'era già, ed è la mia descrizione a essere sbagliata
+
+Applicando il modo esplicito al dump di geometria, la sonda ha dato un risultato che non
+tornava: impostando `Responsive=xs` su `Card/call/default`, il nodo `border` — la cui
+`visible` è legata a una variabile che a xs vale **false** — restava **visibile**. Né
+`node.visible` né `resolveForConsumer` cambiavano.
+
+L'ipotesi giusta era che il modo lo portasse già la **variante**, e vincesse sul set.
+Misurato su tutte le page: **54 set hanno le varianti con un modo esplicito**, e quelle
+con l'asse breakpoint pinnano `Responsive=xs/sm/md/lg` **in accordo col proprio nome**.
+`Card/call/default` legge sempre a lg perché la variante letta *si chiama* `breakpoint=lg`
+ed *è pinnata* a lg. Non c'era niente da riparare: c'era da smettere di credere a una cosa
+che avevo scritto io.
+
+> **Una frase che spiega tutti i dati è sospetta quanto una che non ne spiega nessuno.**
+> «Le geometrie si leggono al modo di default» spiegava le differenze a 1200, e per questo
+> l'ho tenuta. Spiegava anche i casi in cui non c'entrava niente, e quello avrebbe dovuto
+> insospettirmi prima: `Card/comparison/default` legge davvero al default — è un COMPONENT
+> singolo, senza varianti da pinnare — mentre le famiglie a fianco no.
+
+Correzione dell'accoppiamento, quindi: **non è per convenzione, è per variante.** Il dump
+registra ora `modoEsplicito` per ogni variante, e il confronto potrà accoppiare la
+larghezza del kit al modo **di quella variante** invece che a una regola unica. Finché i
+dump non sono rifatti, il rapporto lo dichiara.
+
+**E un difetto vero, trovato di rimbalzo**: **3 set hanno l'asse breakpoint e NESSUN pin** —
+`list/file/item`, `box-message/default/large`, `tab/tab`. Le loro varianti si chiamano
+`breakpoint=lg` e rendono a `xs`: il nome mente, e chi le guarda vede quattro copie
+identiche senza capire perché. È la classe «pin mancante» già nota in questo file, e queste
+tre sono nuove.
+
+Nota su cosa NON è servito: impostare il modo sul set e leggere nella stessa esecuzione non
+funziona comunque — né `node.visible` né `resolveForConsumer(nodo)` si rivalutano, nemmeno
+dopo un tick. Il salva-e-ripristina però ha funzionato (`explicitVariableModes` è tornato
+`{}` verificato in chiamata separata), quindi la tecnica resta disponibile per quando
+servirà davvero: sui componenti singoli e sui set non pinnati.
