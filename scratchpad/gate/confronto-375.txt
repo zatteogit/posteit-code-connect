@@ -5,8 +5,8 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 375
   l'elemento misurato nel kit (258 gruppi di varianti esaminati)
 
   senza differenze di resa   10
-  con differenze di resa     19
-  solo differenze di modello 33
+  con differenze di resa     17
+  solo differenze di modello 35
   saltate                    4
 
 DIFFERENZE DI RESA
@@ -23,17 +23,14 @@ DIFFERENZE DI RESA
         · raggio effettivo 0 vs kit 8
         · sfondo IMAGE vs kit rgba(0, 0, 0, 0)
   .pattern/card/news   `.panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news`  /pages/posteit/brand.shtml
-      variante piu' vicina: .pattern/card/news  (su 1 gruppi, scatola a profondità 1)
-        · bordo rgb(226, 226, 230) vs kit assente
+      variante piu' vicina: .pattern/card/news  (su 1 gruppi, scatola a profondità 4)
+        · raggio effettivo 0 vs kit 8
   .atom/divider/separator   `.separator`  /pages/posteit-area/form-generic/form-01.shtml
       variante piu' vicina: .atom/divider/separator  (su 1 gruppi, scatola a profondità 1)
         · raggio effettivo 0 vs kit 8
   list/file/item   `.list-file-excel`  /pages/posteit-area/private/myposte/bacheca-messaggio.shtml
       variante piu' vicina: action=download, breakpoint=xs  (su 2 gruppi)
         · raggio effettivo 8 vs kit 0
-  box-message/rack/custom   `.box-rack.flex.flex-row.box-cyan.mb-3.gap-3`  /pages/posteit-area/private/myposte/bpol/carte.shtml
-      variante piu' vicina: breakpoint=xs  (su 1 gruppi)
-        · bordo rgb(226, 226, 230) vs kit assente
   .building-blocks/table/responsive-viewport   `.table-wrap.table-responsive`  /pages/posteit/approfondimento.shtml
       variante piu' vicina: position=none  (su 4 gruppi)
         · bordo assente vs kit rgb(221, 221, 221)
@@ -67,9 +64,6 @@ DIFFERENZE DI RESA
   .atoms/social-icons   `.icon.icon-round.icon-round-blue`  /pages/posteit-area/hub-content/hub-scheda.shtml
       variante piu' vicina: social-media=facebook  (su 4 gruppi)
         · altezza 36 vs kit 32
-  pill-showcase   `.main-pills.main-pills-showcase.equalize-wrap.equalize-wrap-1`  /pages/posteit/brand.shtml
-      variante piu' vicina: breakpoint=xs, picture-position=left  (su 1 gruppi)
-        · colore bordo rgb(255, 255, 255) vs kit rgb(226, 226, 230) (delta 29/255)
   banner-campagna   `.main-pills.main-pills-basic`  /pages/posteit/scheda-default.shtml
       variante piu' vicina: position=left, breakpoint=xs  (su 1 gruppi)
         · sfondo rgb(242, 248, 255) vs kit rgba(0, 0, 0, 0)
@@ -78,7 +72,7 @@ DIFFERENZE DI RESA
       variante piu' vicina: breakpoint=xs  (su 1 gruppi, scatola a profondità 4)
         · raggio effettivo 8 vs kit 0
 
-  (33 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
+  (35 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
 
 SALTATE
 

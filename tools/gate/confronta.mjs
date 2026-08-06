@@ -114,6 +114,19 @@ for (const [nome, g] of figma) {
       && num(scatola[g.iS.w]) !== null && num(scatola[g.iS.h]) !== null
       && num(get('w')) > 0 && num(get('h')) > 0
       && num(scatola[g.iS.w]) >= num(get('w')) - 4
+      // ⚠ ANCHE L'ALTEZZA, ED E' UN COMPROMESSO DICHIARATO. Provata la sola
+      // larghezza (che sembrava piu' giusta: la decorazione e' stretta, l'icona di
+      // `link/default` e' larga 14 dentro 142) le differenze sono passate da 17 a
+      // 20, perche' una fascia interna larga quanto la radice — l'intestazione di
+      // un accordion, il piede di una card — veniva presa per la scatola.
+      // Il prezzo del vincolo: dove la radice porta del padding verticale, la
+      // scatola vera viene scartata. `.atom/divider/separator` ha radice 800x16
+      // (regola + spazio sotto) e regola 800x8: il confronto ricade sulla radice,
+      // che il raggio non ce l'ha, e riporta 0 contro 8 su un raggio che in Figma
+      // e' gia' corretto. Stessa cosa per `.pattern/card/news`, dove l'8 sta su
+      // `wrap`. **La proprieta' di una scatola puo' stare su un nodo che non la
+      // dipinge**, e per vederlo servirebbe che il dump registrasse il raggio del
+      // discendente piu' esterno che ne porta uno — non un'altra soglia qui.
       && num(scatola[g.iS.h]) >= num(get('h')) - 4
     const usaScatola = !!quasiTutta
     const hF = num(usaScatola ? sc('h') : get('h'))

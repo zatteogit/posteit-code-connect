@@ -6185,3 +6185,27 @@ ha `border-box` globale — un bordo da 1 OUTSIDE aggiunge 2 alla scatola. Vale 
 `pill-showcase` e per tutte le famiglie di bottoni di Action. È la firma già vista sui due
 pomelli larghi 22 invece di 20, ed è da misurare come classe, non da correggere caso per
 caso.
+
+### Le correzioni reggono, e la regola della scatola è un compromesso — dichiarato
+
+Rifatte le geometrie di Containment e Section: **17 candidate a 375** (erano 19).
+`pill-showcase` e `box-message/rack/custom` escono **pulite**.
+
+`.pattern/card/news` e `.atom/divider/separator` restano nell'elenco, e **non perché siano
+sbagliate**: portano entrambe «raggio 0 contro 8» su un raggio che in Figma è giusto. La
+ragione è la regola con cui il confronto sceglie la scatola.
+
+Provata la sola **larghezza** — che sembrava il criterio migliore, perché la decorazione è
+stretta (l'icona di `link/default` è larga 14 dentro 142) — le differenze sono salite da
+**17 a 20**: una fascia interna larga quanto la radice (l'intestazione di un accordion, il
+piede di una card) veniva presa per la scatola. Ripristinato il vincolo su entrambe le
+dimensioni, col suo prezzo scritto: dove la radice porta del **padding verticale** la
+scatola vera viene scartata. `.atom/divider/separator` ha radice 800×16 (regola + spazio
+sotto) e regola dipinta 800×8; su `.pattern/card/news` l'8 sta su `wrap`.
+
+> **La proprietà di una scatola può stare su un nodo che non la dipinge.** Il raggio non ha
+> bisogno di un fill per esistere, e una sonda che cerca «il primo nodo dipinto» lo perde.
+> La risposta non è un'altra soglia: è che il dump registri il raggio del discendente più
+> esterno che ne porta uno. Finché non lo fa, quelle due righe vanno lette come **note
+> dello strumento**, non come difetti — ed è per questo che stanno scritte qui e non in
+> PIANO.
