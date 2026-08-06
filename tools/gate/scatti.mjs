@@ -45,6 +45,28 @@ const firma = m => m && !m.errore ? JSON.stringify([
 ]) : null
 const firmaConAltezza = m => m && !m.errore ? firma(m) + '|h=' + m.box[1] : null
 
+// ⚠ ESCLUDERE LA SCATOLA È GIUSTO SU UN CONTENITORE E CIECO SU UN CONTROLLO.
+// La firma qui sopra lascia fuori larghezza e altezza, e la ragione scritta —
+// «cambia con la finestra per definizione» — vale per una card, una tabella, un
+// box messaggio: la loro larghezza è quella del `.container`, cioè una proprietà
+// della pagina. Non vale per un pallino di carosello, dove la scatola *è* tutto
+// il rendering: `.slick-dots li button` passa da 16×13,2 a 46×8 fra xs e sm
+// (`core.css:7356`), e con la scatola fuori dalla firma il kit «non cambia mai».
+// Su quella lettura avevo proposto di cancellare l'asse breakpoint della
+// famiglia: la misura del DOM l'ha smentita.
+//
+// Il discriminante non è il nome della famiglia ma la LARGHEZZA MISURATA: un
+// elemento fluido ha quattro larghezze diverse alle quattro bande, perché segue
+// il contenitore; uno intrinseco si ripete. La regola sbaglia su un elemento
+// fluido che per caso rende identico in due bande — e sbaglia dichiarandolo
+// intrinseco, cioè TENENDO una variante invece di cancellarla: l'errore cade
+// dal lato recuperabile, che è il criterio con cui è stata scelta.
+const fluida = per => {
+  const w = BANDE.map(([b]) => per[b]).filter(m => m && !m.errore).map(m => m.box[0])
+  return w.length >= 2 && new Set(w).size === w.length
+}
+const firmaConScatola = m => m && !m.errore ? firma(m) + '|box=' + m.box.join('x') : null
+
 // ⚠ L'ELEMENTO DEVE ESSERE LO STESSO ALLE QUATTRO LARGHEZZE. Il kit nasconde e
 // mostra con `hidden-xs`/`visible-xs`: se la prima occorrenza resa cambia, il
 // «cambiamento» che si misura è un altro elemento, non uno scatto. È la stessa
@@ -74,10 +96,19 @@ for (const [nome, per] of misure) {
     if (gruppiH.length && gruppiH[gruppiH.length - 1].f === f) gruppiH[gruppiH.length - 1].bande.push(b)
     else gruppiH.push({ f, bande: [b] })
   }
+  const gruppiB = []
+  for (const b of presenti) {
+    const f = firmaConScatola(per[b])
+    if (gruppiB.length && gruppiB[gruppiB.length - 1].f === f) gruppiB[gruppiB.length - 1].bande.push(b)
+    else gruppiB.push({ f, bande: [b] })
+  }
   righe.push({
     nome,
     asse: gruppi.map(g => g.bande.join('-')),
     asseConAltezza: gruppiH.map(g => g.bande.join('-')),
+    asseConScatola: gruppiB.map(g => g.bande.join('-')),
+    fluida: fluida(per),
+    scatole: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box.join('×') : '-').join('  '),
     larghezze: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box[0] : '-').join(' / '),
   })
 }
@@ -126,16 +157,58 @@ for (const f of readdirSync(DUMPS).filter(x => x.startsWith('geometria-') && x.e
     geo.set(rec[0], { haAsse, gruppi: [...bande] })
   }
 }
+// ─────────────────────────────────────────────────────────────────────────────
+// L'ASSE DEL KIT È L'UNIONE DI DUE MISURE, non di una.
+//
+// Questo file misura l'elemento ANCORATO; `riflusso.mjs` misura l'impaginazione
+// dei suoi discendenti. Le due si vedono a vicenda i punti ciechi: un controllo
+// cambia scatola senza rifluire, una composizione rifluisce senza che una sola
+// proprieta' della radice si muova (`Footer`, e sono 169 istanze vive che stavo
+// per dichiarare «asse di troppo»). La partizione vera e' il RAFFINAMENTO
+// COMUNE: due bande stanno insieme solo se stanno insieme in ENTRAMBE.
+//
+// Si legge il rapporto invece di rifare la misura: rifarla qui vorrebbe dire due
+// implementazioni della stessa domanda, ed e' il modo in cui due numeri
+// cominciano a divergere.
+const assiRiflusso = new Map()
+{
+  const fr = join(DUMPS, 'riflusso.txt')
+  if (existsSync(fr)) {
+    for (const m of readFileSync(fr, 'utf8').matchAll(/^ {2}(\S.*?)\s+→\s+(.+)$/gm)) {
+      assiRiflusso.set(m[1].trim(), m[2].trim().split('|').map(x => x.trim()))
+    }
+  }
+}
+// Il raffinamento comune di due partizioni di bande consecutive: si taglia dove
+// taglia almeno una delle due.
+const raffina = (a, b) => {
+  if (!b || !b.length) return a
+  const tagli = new Set()
+  for (const p of [a, b]) { let i = 0; for (const g of p) { i += g.split('-').length; tagli.add(i) } }
+  const ordine = BANDE.map(([x]) => x).filter(x => a.join('-').split('-').includes(x))
+  const out = []; let cur = []
+  ordine.forEach((x, i) => { cur.push(x); if (tagli.has(i + 1)) { out.push(cur.join('-')); cur = [] } })
+  if (cur.length) out.push(cur.join('-'))
+  return out
+}
 const ordina = a => a.slice().sort((x, y) => BANDE.findIndex(b => b[0] === x.split('-')[0]) - BANDE.findIndex(b => b[0] === y.split('-')[0]))
 const disallineate = []
 for (const r of misurabili) {
   const g = geo.get(r.nome)
   if (!g) continue
-  const kitCambia = r.asse.length > 1
-  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asse.join(' | ')}) e la famiglia non ha un asse breakpoint`])
-  else if (g.haAsse && !kitCambia) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) ma il kit non cambia mai sulle proprieta' misurate`])
-  else if (g.haAsse && kitCambia && ordina(g.gruppi).join(' | ') !== r.asse.join(' | ')) {
-    disallineate.push([r.nome, 'DIVERSO', `Figma ${ordina(g.gruppi).join(' | ')}  ·  kit ${r.asse.join(' | ')}`])
+  // La scatola entra nella partizione solo se l'elemento NON e' fluido: su un
+  // elemento fluido la larghezza e' una proprieta' della pagina, non sua.
+  const base = r.fluida ? r.asse : raffina(r.asse, r.asseConScatola)
+  r.asseKit = raffina(base, assiRiflusso.get(r.nome))
+  const kitCambia = r.asseKit.length > 1
+  // La scatola cambia mentre le proprieta' no, e l'elemento non e' fluido: allora
+  // l'asse porta l'unica cosa che quel componente ha da dire, e «di troppo» sarebbe
+  // esattamente il verdetto sbagliato.
+  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint`])
+  else if (g.haAsse && !kitCambia) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
+  else if (g.haAsse && kitCambia && ordina(g.gruppi).join(' | ') !== r.asseKit.join(' | ')) {
+    const troppe = g.gruppi.length - r.asseKit.length
+    disallineate.push([r.nome, 'DIVERSO', `Figma ${ordina(g.gruppi).join(' | ')}  ·  kit ${r.asseKit.join(' | ')}` + (troppe > 0 ? `   (${troppe} variante${troppe > 1 ? ' di troppo per riga' : ' di troppo per riga'})` : '')])
   }
 }
 if (disallineate.length) {
