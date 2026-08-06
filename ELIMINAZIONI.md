@@ -8218,3 +8218,38 @@ disabled**, e il padding era `5/12,5` invece di `6`. Corretti tutti e quattro; l
 > cui colori sono corretti al pixel non è un commento sbagliato: è un occhio che ha visto una
 > differenza e l'ha attribuita al primo candidato. La differenza c'era — due stati su quattro
 > senza raggio — e sta a chi misura trovarne il nome.
+
+---
+
+## Centoventunesimo (06/08): il boxed, e le tre domande dentro un commento solo
+
+«colori sbagliati. Mancano gli altri "concept" e le varianti chiaro e scuro» su
+`.building-blocks/advantage-detail-spec/boxed`. Tre affermazioni, tre esiti diversi.
+
+**«Colori sbagliati» — sì, e di tre cose insieme.** Il kit dice
+`border: 1px solid rgba(0, 0, 0, 0.5)` (core.css:11629); Figma aveva `1px #1A1C1E`, **opaco** e
+**OUTSIDE**. Tre differenze in un campo solo: il colore (nero pieno, non il grigio del testo),
+l'alfa (50%, che il file non aveva su nessun bordo) e l'allineamento — il kit è `border-box`
+(bootstrap.css:1070), quindi il bordo sta **dentro** la scatola.
+
+**«Le varianti chiaro e scuro» — è un token, non due varianti.** `.mode-dark` porta lo stesso
+bordo a `rgba(255,255,255,0.5)` (core.css:11655). Creato **`display/border-translucent` nella
+collection `Theme`** — nero 50% in `light`, bianco 50% in `dark` — e legato allo stroke. Il
+tema è un asse che questo file ha già: chiedere due varianti sarebbe stato chiedere di
+duplicare a mano ciò che un modo risolve da sé.
+
+> **Non è `text` al 50%.** La scorciatoia comoda — legare al token del testo e mettere opacità
+> 0,5 — dà `#1A1C1E@0.5`, che su bianco rende `#8D8E8F` contro il `#808080` del kit. Tredici
+> livelli, invisibili da soli e sbagliati lo stesso: il kit dice **nero**, e un token che
+> significa «il testo, sbiadito» significa un'altra cosa anche quando il pixel quasi coincide.
+
+**«Mancano gli altri concept» — non esistono.** Nessuna regola `.concept-a` o `.concept-b`
+tocca questo elemento: il boxed rende identico nei due, e la differenza che si vede in pagina è
+del contenitore. Verificato con una ricerca sulle regole, non a vista.
+
+**E la parte che non ho toccato, dichiarata invece che risolta**: `fill 1`, `fill 2`,
+`myposte-bacheca-lg` e `-sm` hanno sfondo `#F2F8FF` e raggio **16**, e il kit non dichiara né
+sfondo né raggio 16 per questo elemento — **non hanno controparte**. È la stessa divergenza già
+scritta nel template Code Connect (punto 1), e ritirarle o riancorarle è una decisione, non una
+misura. Scritta nella descrizione del set perché la prossima persona non debba rifare la
+ricerca per scoprire che non c'è niente da trovare.
