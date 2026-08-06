@@ -7752,3 +7752,28 @@ rendere onesta la **misura** bisogna scegliere una pagina in cui l'istanza non a
 responsive addosso — e quella è una scelta per famiglia, non una regola. Scritto nelle
 descrizioni delle quattro toccate e nel commento dell'estrattore: quando la firma di una
 famiglia scatta senza una regola CSS che lo spieghi, guardare lì per primo.
+
+## Centotredicesimo (06/08): Code Connect pubblicato, e la prova che serviva
+
+Le correzioni ai template erano **solo locali**: interrogando la mappatura viva con
+`get_code_connect_map`, `.building-blocks/advantage-detail-spec/boxed` emetteva ancora
+
+    <div class="advantage-detail-spec advantage-detail-spec-boxed mb-3 mb-sm-2">
+
+su tutti e cinque i nodi variante. **Chi copiava lo snippet da Figma si portava a casa i
+margini** — che è il motivo per cui la correzione valeva a prescindere dalle ancore.
+
+`npx figma connect parse` prima di pubblicare: **256 documenti, tutti `label: "Code"`,
+`isParserless: true`, zero senza template**, e zero dei sette con ancora un'utility nella
+radice. Poi `figma connect publish`. Riletta la mappatura viva: lo snippet ora è
+`<div class="advantage-detail-spec advantage-detail-spec-boxed">`, e `password/requirement`
+è `box-rack box-small box-green` senza `m-0`.
+
+> **Nota sullo strumento, per chi rifà l'operazione.** `send_code_connect_mappings` del server
+> MCP *sembra* la via giusta ed è quella sbagliata qui: il suo parametro `label` è un enum che
+> non contiene `"Code"` — l'etichetta con cui queste mappature sono pubblicate. Usarlo avrebbe
+> creato una **seconda** mappatura sotto un'altra etichetta invece di aggiornare quella
+> esistente. La via giusta per un repo con `figma.config.json` è la CLI
+> `@figma/code-connect`, che legge `parser: "html"` e produce l'etichetta giusta. La verifica
+> che lo dice è una sola chiamata: `get_code_connect_map` su un nodo già mappato, per leggere
+> l'etichetta reale prima di scrivere.
