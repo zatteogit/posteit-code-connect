@@ -8175,3 +8175,46 @@ marrone**, quello della library è **azzurro con valigetta gialla**. È lo stess
 colorway. Qui la fedeltà al kit e la regola «le illustrazioni vengono dalla library» tirano in
 direzioni opposte; ho seguito la regola — il PNG del kit sta in `/img/ico/` e non nel DS, ed è
 il commento stesso a chiedere la library — ma la differenza va vista, non subita.
+
+---
+
+## Centoventesimo (06/08): quattro difetti puntuali, e uno era un colore che non era sbagliato
+
+Dal cluster «difetti puntuali» dei commenti nuovi.
+
+**«'sto buco nero?»** — il frame di board `Nav - PosteID` era `#000000`, legato a
+`color/neutral/0`. In questa scala **0 è nero**: chi l'ha scelto leggeva «0 = bianco». Tutte le
+altre board del file usano `color/display/surface/default` (#ffffff) — `breadcrumbs`,
+`pagination`, `tab`, e le sezioni stesse — quindi la convenzione era già scritta e bastava
+seguirla.
+
+> **Il pin di un commento cade sul contenitore, non sull'elemento.** Ho corretto prima il
+> `Container` (che non aveva fondo) e non il frame nero dentro, perché la proiezione del pin dà
+> il nodo *radice* e io avevo preso quello. Il rimedio è stato leggere il nome nel risultato:
+> `FRAME "Container"` non è `FRAME "Nav - PosteID"`. **Quando si scrive su un nodo trovato per
+> proiezione, si controlla il nome prima di scrivere, non dopo.**
+
+**«controllare, mi pare ci sia un padding»** — il popover aveva il testo a **16 dai lati e 1
+sopra/sotto**; il kit dice `.popover-content { padding: 9px 14px }` (bootstrap.min.css).
+Corretto su tutte e quattro le varianti: **9/14/9/14**, bolla 140×118.
+
+> **Un valore che il kit stesso dichiara di prova non è una misura.** `core.css` ha
+> `.popover-content { width: 140px /* test */ }`. La larghezza **non** è stata toccata: il
+> commento accanto al numero è parte del dato.
+
+**«è normale qui il bg bianco?»** — no. Il kit non dichiara **nessun** background su
+`.object-related` (core.css 10995-11030: solo `padding-left: 1.5rem`, il `::before` con la
+freccia, e `border-radius: 4px` sul link). In Figma erano due fill `#ffffff` **letterali, non
+legati** — la firma di uno sfondo messo a occhio. Tolti su entrambe le varianti.
+
+**«colore errato» su `.atom/pagination/item`** — e i colori erano **tutti giusti**: `#46474a`
+di default, `#ffffff` su hover e active, `#909194` disabled, esattamente le regole
+`.pagination-wrap .pagination > li > a`. Il difetto è **geometrico**, e si vede meglio di
+quanto si legga: `border-radius: .5rem` = 8 c'era su hover e active e **mancava su default e
+disabled**, e il padding era `5/12,5` invece di `6`. Corretti tutti e quattro; l'altezza torna
+32 su tutti (era 30 su due), che era l'incoerenza fra fratelli sotto il sintomo.
+
+> **Un commento indica dove guardare, non che cosa è rotto.** «Colore errato» su un elemento i
+> cui colori sono corretti al pixel non è un commento sbagliato: è un occhio che ha visto una
+> differenza e l'ha attribuita al primo candidato. La differenza c'era — due stati su quattro
+> senza raggio — e sta a chi misura trovarne il nome.
