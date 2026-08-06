@@ -54,10 +54,31 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > regge?* (due su tre non reggevano) → *risponde già ai modi?* → *il carrier è un valore per
 > modo o davvero una variante?*. Solo l'ultimo caso costruisce varianti.
 >
+> ### Modo di lavoro cambiato (richiesta dell'utente, 06/08)
+>
+> *«Sono giorni che facciamo censimenti, sonde, tool, e forse avremmo risolto se avessi
+> analizzato di persona pezzo per pezzo.»* Ha ragione, e il conto lo dice: in una giornata
+> 2 260 righe di documentazione, 3 507 di strumenti, 28 021 di dump, **un** componente
+> migliorato — e quattro degli ultimi cinque atti parlavano dell'apparato, non della
+> libreria. **Strumenti congelati**: una famiglia alla volta, componente Figma accanto al kit
+> reso, si guarda, si corregge, avanti. Le sonde solo come controllo di 30 secondi. Un
+> paragrafo per famiglia, non un atto.
+>
+> Al primo giro «guardando», su `breadcrumbs`, sono usciti un falso allarme (i due separatori
+> diversi sono il disegno del kit) e un difetto vero **che nessuno strumento poteva trovare**:
+> l'asse `trim` esisteva già, documentato, e le varianti `trim=true` erano identiche alle
+> `trim=false`. Un asse che non discrimina è invisibile alla lista MANCA (l'asse c'è), ai
+> conteggi di varianti (tornano) e al confronto col kit (guarda il default). Si vede solo
+> affiancando due varianti.
+>
 > ### Da dove ripartire, in ordine
 >
+> 0. ✅ `breadcrumbs` **chiuso** (atto 105): `component/breadcrumb/item/max-width`
+>    (9999 · 9999 · **60** · 9999) portato da un frame `label-clamp` sulle 4 varianti
+>    `trim=true` — serve perché `maxWidth` si *scrive* su un TEXT ma non si *lega*. Provato ai
+>    tre modi: a md tronca, a sm e lg no. Inerte al default: i 27 consumatori non si muovono.
 > 1. Leggere `scratchpad/gate/risponde-ai-modi.txt`: dice quali delle 20 rispondono già ai
->    modi e vanno tolte dalla lista senza toccarle.
+>    modi e vanno tolte dalla lista senza toccarle (**9 su 20**).
 > 2. **`Table/Default` solo dopo** aver spiegato il bordo 0 a xs: `.table-bordered`
 >    dichiara `border: 1px solid #c6c6c9` **senza media query**, quindi o la sonda pesca
 >    una tabella diversa a 375 (`misura_kit` prende la **prima resa** — è così che è nato

@@ -7366,9 +7366,29 @@ scrive su un TEXT ma non si LEGA** (`setBoundVariable` lancia «invalid field fo
 su un FRAME si lega. Larghezze delle varianti invariate — 35 · 51 · 35 · 58, identiche alle
 `trim=false`: zero cambiamento per i consumatori esistenti.
 
-⚠ **Non finito, e va ripreso**: `maxLines = 1` e `textTruncation = 'ENDING'` sono stati scritti
-due volte. La prima volta **prima** del cambio di sizing, nella stessa call, e la verifica
-successiva li ha trovati azzerati (`DISABLED`/`null`) — l'ennesimo «riesce e mente». Riscritti
-a layout assestato, ma la riverifica e l'anteprima a sm/md/lg sono cadute sulla scadenza del
-token Figma. **Primo passo del prossimo giro**: rileggere quei due campi in chiamata pulita e
-costruire l'anteprima ai tre modi, dove a md l'etichetta deve troncare e a lg no.
+**Chiuso.** `maxLines = 1` e `textTruncation = 'ENDING'` erano stati scritti la prima volta
+**prima** del cambio di sizing, nella stessa call, e la verifica successiva li ha trovati
+azzerati (`DISABLED`/`null`) — l'ennesimo «riesce e mente», con l'aggravante che il colpevole
+non è una call diversa ma **l'ordine dentro la stessa**: assegnare `textAutoResize` e
+`layoutSizingHorizontal` dopo azzera il troncamento impostato prima. Riscritti a layout
+assestato e riletti in chiamata pulita: tutte e 4 le varianti `trim=true` danno `ENDING`,
+`maxLines 1`, label in `FILL` dentro `label-clamp` col `maxWidth` legato.
+
+Prova costruita ai tre modi con l'etichetta lunga «Mutuo BancoPosta», misurata **e guardata**:
+
+| banda | maxWidth risolto | larghezza etichetta | resa |
+|---|---|---|---|
+| sm | 9999 | 128 | `/ Mutuo BancoPosta` |
+| **md** | **60** | **60** (resa 53,94) | **`/ Mutuo…`** |
+| lg | 9999 | 128 | `/ Mutuo BancoPosta` |
+
+Combacia col kit (a 992 `Mutuo …`, a 1200 `Mutuo BancoPosta`) e riproduce la **banda non
+contigua**: sm e lg d'accordo, md l'eccezione in mezzo. Anteprima cancellata dopo la prova —
+era una dimostrazione, non un deliverable — e cancello d'ordine rifatto: zero residui, niente
+sciolto sulla page, 7 sezioni a `y=0`. Le 8 varianti restano di larghezza identica a coppie
+(35·35, 51·51, 35·35, 58·58): al modo di default la modifica è **inerte**, quindi nessuno dei
+27 consumatori si muove di un pixel.
+
+⚠ Residuo minimo, dichiarato e non inseguito: il kit tronca in `Mutuo …` e Figma in `Mutuo…`
+— l'ellissi cade un carattere più in là. È dove il browser e Figma spezzano la stringa a
+parità di clamp, non un valore sbagliato.
