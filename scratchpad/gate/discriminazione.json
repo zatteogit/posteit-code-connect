@@ -12,7 +12,7 @@
    {
     "firma": "button.navbar-object.navbar-object-mainmenu.offcanvas-toggle",
     "n": 1,
-    "box": "94×44"
+    "box": "95×44"
    },
    {
     "firma": "a.navbar-object",
@@ -44,383 +44,83 @@
    {
     "firma": "button.offcanvas-toggle.pi-targetarea",
     "n": 1,
-    "box": "119×38"
+    "box": "118×38"
    }
   ]
  },
  {
-  "famiglia": "Card/bg/config-01",
-  "sel": ".panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01:not(.mode-stretch)",
-  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
-  "resi": 1,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.bg-config-01.cards-pattern.cards-pattern-01.mode-ctaset.panel.panel-cards.panel-cards-bg",
-    "n": 1,
-    "box": "1140×184"
-   }
-  ]
- },
- {
-  "famiglia": "Card/bg/default",
-  "sel": ".panel.panel-cards.panel-cards-bg.bg-config-default:not(.mode-stretch)",
-  "pagina": "/pages/posteit/home.shtml",
-  "resi": 1,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.bg-config-default.mode-flush.panel.panel-cards.panel-cards-bg",
-    "n": 1,
-    "box": "655×168"
-   }
-  ]
- },
- {
-  "famiglia": ".pattern/card/picture/mosaic",
-  "sel": ".panel.panel-cards.panel-cards-picture:not(.mode-lg-stretch):not(.mode-md-stretch)",
-  "pagina": "/pages/posteit/home.shtml",
-  "resi": 1,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.panel.panel-cards.panel-cards-picture",
-    "n": 1,
-    "box": "558×387"
-   }
-  ]
- },
- {
-  "famiglia": "Card/detailed/bg",
-  "sel": ".panel.panel-cards.panel-cards-detailed-bg.mode-img-top",
-  "pagina": "/pages/posteit/gamma.shtml",
+  "famiglia": ".building-blocks/table/row",
+  "sel": ".table-hover",
+  "pagina": "/pages/posteit/approfondimento.shtml",
   "resi": 2,
   "tag": [
-   "div"
+   "table"
   ],
   "firme": [
    {
-    "firma": "div.mode-img-top.panel.panel-cards.panel-cards-detailed-bg",
+    "firma": "table.table.table-bordered.table-hover",
     "n": 2,
-    "box": "1140×312"
+    "box": "896×293"
    }
   ]
  },
  {
-  "famiglia": "Card/picture/default",
-  "sel": ".panel.panel-cards.panel-cards-picture:not(.panel-cards-comparison):not(.mode-center)",
-  "pagina": "/pages/posteit-area/iniziative/premium/premium.shtml",
-  "resi": 9,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.panel.panel-cards.panel-cards-picture",
-    "n": 9,
-    "box": "267×415"
-   }
-  ]
- },
- {
-  "famiglia": "Card/simple/default",
-  "sel": ".panel.panel-cards.panel-cards-default:not(.panel-cards-default-call):not(.panel-cards-default-icon):not(.panel-cards-default-up):not(.panel-cards-basic):not(.panel-cards-default-news)",
-  "pagina": "/pages/posteit-area/assistenza/assistenza-home.shtml",
-  "resi": 5,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.panel.panel-cards.panel-cards-default",
-    "n": 5,
-    "box": "364×510"
-   }
-  ]
- },
- {
-  "famiglia": "Card/simple/icon",
-  "sel": ".panel.panel-cards.panel-cards-default.panel-cards-default-icon",
-  "pagina": "/pages/posteit/brand.shtml",
+  "famiglia": ".atom/user",
+  "sel": ".navbar-wrap",
+  "pagina": "/pages/posteit/approfondimento.shtml",
   "resi": 3,
   "tag": [
    "div"
   ],
   "firme": [
    {
-    "firma": "div.mode-sm-center.mode-xs-center.panel.panel-cards.panel-cards-default.panel-cards-default-icon",
-    "n": 3,
-    "box": "364×145"
+    "firma": "div.justify-content-start.navbar-wrap.w-100",
+    "n": 1,
+    "box": "479×64"
+   },
+   {
+    "firma": "div.navbar-wrap",
+    "n": 1,
+    "box": "194×64"
+   },
+   {
+    "firma": "div.justify-content-end.navbar-wrap.w-100",
+    "n": 1,
+    "box": "479×64"
    }
   ]
  },
  {
-  "famiglia": ".atom/table/caption",
-  "sel": ".caption",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 5,
-  "tag": [
-   "caption"
-  ],
-  "firme": [
-   {
-    "firma": "caption.caption.caption-bottom.caption-light",
-    "n": 2,
-    "box": "1090×57"
-   },
-   {
-    "firma": "caption.caption.caption-light",
-    "n": 1,
-    "box": "1090×112"
-   },
-   {
-    "firma": "caption.caption.caption-bottom.caption-light.fw-regular",
-    "n": 1,
-    "box": "1090×57"
-   },
-   {
-    "firma": "caption.caption.caption-bottom",
-    "n": 1,
-    "box": "1090×57"
-   }
-  ]
- },
- {
-  "famiglia": ".atom/table/figcaption",
-  "sel": ".figcaption",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 5,
-  "tag": [
-   "figcaption"
-  ],
-  "firme": [
-   {
-    "firma": "figcaption.caption-bottom.figcaption.figcaption-light",
-    "n": 2,
-    "box": "1090×77"
-   },
-   {
-    "firma": "figcaption.caption-bottom.figcaption",
-    "n": 1,
-    "box": "1090×121"
-   },
-   {
-    "firma": "figcaption.figcaption",
-    "n": 1,
-    "box": "1090×104"
-   },
-   {
-    "firma": "figcaption.caption-bottom.figcaption.figcaption-light.note",
-    "n": 1,
-    "box": "1090×77"
-   }
-  ]
- },
- {
-  "famiglia": "box-message/default/large",
-  "sel": ".box-messages.box-messages-large.mb-3",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 4,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.box-advice.box-danger.box-messages.box-messages-large.mb-3",
-    "n": 1,
-    "box": "1090×336"
-   },
-   {
-    "firma": "div.box-advice.box-messages.box-messages-large.box-warning.mb-3",
-    "n": 1,
-    "box": "1090×216"
-   },
-   {
-    "firma": "div.box-advice.box-messages.box-messages-large.box-success.mb-3",
-    "n": 1,
-    "box": "1090×216"
-   },
-   {
-    "firma": "div.box-advice.box-info.box-messages.box-messages-large.mb-3",
-    "n": 1,
-    "box": "1090×216"
-   }
-  ]
- },
- {
-  "famiglia": "password/requirement",
-  "sel": ".box-rack.box-small.m-0",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 6,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.box-green.box-rack.box-small.m-0",
-    "n": 3,
-    "box": "358×44"
-   },
-   {
-    "firma": "div.box-grey.box-rack.box-small.m-0",
-    "n": 3,
-    "box": "358×44"
-   }
-  ]
- },
- {
-  "famiglia": ".atom/slider-item/track",
-  "sel": ".form-range-track",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 3,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.form-range-track",
-    "n": 3,
-    "box": "269×6"
-   }
-  ]
- },
- {
-  "famiglia": "file-upload",
-  "sel": ".dragging-upload",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 3,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.dragging-upload",
-    "n": 3,
-    "box": "533×311"
-   }
-  ]
- },
- {
-  "famiglia": "slider",
-  "sel": ".container-range-slider",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 3,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.container-range-slider.mb-3",
-    "n": 2,
-    "box": "1090×81"
-   },
-   {
-    "firma": "div.container-range-slider",
-    "n": 1,
-    "box": "1090×81"
-   }
-  ]
- },
- {
-  "famiglia": "square-control",
-  "sel": ".square-control.square-control-check",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 10,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.square-control.square-control-check",
-    "n": 10,
-    "box": "261×195"
-   }
-  ]
- },
- {
-  "famiglia": "text-field/OTP",
-  "sel": ".form-inline.form-otp",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 2,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.form-inline.form-otp",
-    "n": 2,
-    "box": "533×125"
-   }
-  ]
- },
- {
-  "famiglia": "toggle/single/switch",
-  "sel": ".toggles",
-  "pagina": "/pages/ui-elements-form.shtml",
-  "resi": 3,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.my-2.toggles",
-    "n": 2,
-    "box": "1090×40"
-   },
-   {
-    "firma": "div.my-2.toggles.toggles-disabled",
-    "n": 1,
-    "box": "1090×40"
-   }
-  ]
- },
- {
-  "famiglia": ".atom/text-input/input-field/prefix",
-  "sel": ".input-group-addon",
-  "pagina": "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+  "famiglia": "header",
+  "sel": ".navbar-brand",
+  "pagina": "/pages/posteit/approfondimento.shtml",
   "resi": 1,
   "tag": [
-   "div"
+   "a"
   ],
   "firme": [
    {
-    "firma": "div.input-group-addon",
+    "firma": "a.navbar-brand",
     "n": 1,
-    "box": "47×40"
+    "box": "194×50"
    }
   ]
  },
  {
-  "famiglia": "toggle/group",
-  "sel": ".form-group:not(.form-group-abs):not(.form-searchbar)",
-  "pagina": "/pages/posteit-area/private/myposte/bpol/conti.shtml",
-  "resi": 35,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.form-group",
-    "n": 29,
-    "box": "338×76"
-   },
-   {
-    "firma": "div.form-group.m-0.p-0",
-    "n": 3,
-    "box": "345×52"
-   },
-   {
-    "firma": "div.form-group.pb-0",
-    "n": 3,
-    "box": "91×34"
-   }
-  ]
+  "famiglia": ".building-blocks/accordion/item",
+  "sel": ".panel.pills.panel-pills",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": 0,
+  "tag": [],
+  "firme": []
+ },
+ {
+  "famiglia": "header/cart-bar",
+  "sel": ".cartbar-cart",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": 0,
+  "tag": [],
+  "firme": []
  },
  {
   "famiglia": "abstract/login",
@@ -435,47 +135,6 @@
     "firma": "div.content",
     "n": 3,
     "box": "1200×64"
-   },
-   {
-    "firma": "div.content.content-footer.content-footer-extra",
-    "n": 1,
-    "box": "1200×97"
-   }
-  ]
- },
- {
-  "famiglia": "abstract/search",
-  "sel": ".content",
-  "pagina": "/pages/posteit-area/cerca/cerca.shtml",
-  "resi": 9,
-  "tag": [
-   "div"
-  ],
-  "firme": [
-   {
-    "firma": "div.content",
-    "n": 3,
-    "box": "1200×44"
-   },
-   {
-    "firma": "div.content.display-pop",
-    "n": 2,
-    "box": "1200×220"
-   },
-   {
-    "firma": "div.content.mb-3.sr-only",
-    "n": 1,
-    "box": "1×1"
-   },
-   {
-    "firma": "div.content.content-sidebar-assistenza",
-    "n": 1,
-    "box": "1164×1"
-   },
-   {
-    "firma": "div.content.content-footer.content-footer-info",
-    "n": 1,
-    "box": "1200×500"
    },
    {
     "firma": "div.content.content-footer.content-footer-extra",
@@ -512,6 +171,309 @@
     "firma": "div.content.content-footer.content-footer-extra",
     "n": 1,
     "box": "1200×97"
+   }
+  ]
+ },
+ {
+  "famiglia": "Embed/Video",
+  "sel": ".embed-responsive",
+  "pagina": "/pages/posteit-area/hub-content/hub-scheda.shtml",
+  "resi": 2,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.embed-responsive.embed-responsive-16by9",
+    "n": 2,
+    "box": "896×504"
+   }
+  ]
+ },
+ {
+  "famiglia": ".building-blocks/summary/field",
+  "sel": ".label-like",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/conti.shtml",
+  "resi": 28,
+  "tag": [
+   "span"
+  ],
+  "firme": [
+   {
+    "firma": "span.label-like.stable",
+    "n": 28,
+    "box": "338×24"
+   }
+  ]
+ },
+ {
+  "famiglia": ".atom/table/caption",
+  "sel": ".caption-bottom",
+  "pagina": "/pages/ui-elements-form.shtml",
+  "resi": 8,
+  "tag": [
+   "caption",
+   "figcaption"
+  ],
+  "firme": [
+   {
+    "firma": "caption.caption.caption-bottom.caption-light",
+    "n": 2,
+    "box": "1090×57"
+   },
+   {
+    "firma": "figcaption.caption-bottom.figcaption.figcaption-light",
+    "n": 2,
+    "box": "1090×77"
+   },
+   {
+    "firma": "caption.caption.caption-bottom.caption-light.fw-regular",
+    "n": 1,
+    "box": "1090×57"
+   },
+   {
+    "firma": "caption.caption.caption-bottom",
+    "n": 1,
+    "box": "1090×57"
+   },
+   {
+    "firma": "figcaption.caption-bottom.figcaption",
+    "n": 1,
+    "box": "1090×121"
+   },
+   {
+    "firma": "figcaption.caption-bottom.figcaption.figcaption-light.note",
+    "n": 1,
+    "box": "1090×77"
+   }
+  ]
+ },
+ {
+  "famiglia": "progress-bar/divider",
+  "sel": ".progress-bar-extra",
+  "pagina": "/pages/ui-elements-form.shtml",
+  "resi": 4,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.progress-bar.progress-bar-extra",
+    "n": 4,
+    "box": "55×12"
+   }
+  ]
+ },
+ {
+  "famiglia": ".atom/slider-items/label-container",
+  "sel": ".form-range-rangeBubble",
+  "pagina": "/pages/ui-elements-form.shtml",
+  "resi": 3,
+  "tag": [
+   "output"
+  ],
+  "firme": [
+   {
+    "firma": "output.form-range-rangeBubble",
+    "n": 3,
+    "box": "42×28"
+   }
+  ]
+ },
+ {
+  "famiglia": ".atom/slider-item",
+  "sel": ".form-range",
+  "pagina": "/pages/ui-elements-form.shtml",
+  "resi": 3,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.form-range",
+    "n": 2,
+    "box": "1090×32"
+   },
+   {
+    "firma": "div.form-range.form-range-disabled",
+    "n": 1,
+    "box": "1090×32"
+   }
+  ]
+ },
+ {
+  "famiglia": "progress-bar",
+  "sel": ".progress-multiple",
+  "pagina": "/pages/posteit-area/form-generic/form-01.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.progress.progress-multiple.progress-rounded",
+    "n": 1,
+    "box": "946×12"
+   }
+  ]
+ },
+ {
+  "famiglia": "stepper",
+  "sel": ".stepper",
+  "pagina": "/pages/posteit-area/form-generic/form-01.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.stepper",
+    "n": 1,
+    "box": "946×48"
+   }
+  ]
+ },
+ {
+  "famiglia": ".atom/list/content-item",
+  "sel": ".menu-navigazione",
+  "pagina": "/pages/posteit/menu.shtml",
+  "resi": 1,
+  "tag": [
+   "nav"
+  ],
+  "firme": [
+   {
+    "firma": "nav.left-side-offcanvas.menu-navigazione.side-offcanvas.side-offcanvas-close",
+    "n": 1,
+    "box": "548×900"
+   }
+  ]
+ },
+ {
+  "famiglia": ".building-blocks/drilldown/item",
+  "sel": ".drilldown-section-obj",
+  "pagina": "/pages/posteit/menu.shtml",
+  "resi": 11,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.drilldown-section-obj",
+    "n": 10,
+    "box": "388×114"
+   },
+   {
+    "firma": "div.drilldown-section-obj.drilldown-section-separator",
+    "n": 1,
+    "box": "387×40"
+   }
+  ]
+ },
+ {
+  "famiglia": ".building-blocks/drilldown/separator",
+  "sel": ".drilldown-section-separator",
+  "pagina": "/pages/posteit/menu.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.drilldown-section-obj.drilldown-section-separator",
+    "n": 1,
+    "box": "387×40"
+   }
+  ]
+ },
+ {
+  "famiglia": "drilldown/layer",
+  "sel": ".drilldown-layer-wrap",
+  "pagina": "/pages/posteit/menu.shtml",
+  "resi": 3,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.drilldown-layer-wrap.drilldown-layer-wrap-visible",
+    "n": 2,
+    "box": "388×792"
+   },
+   {
+    "firma": "div.drilldown-layer-wrap.drilldown-layer-wrap-active.drilldown-layer-wrap-visible",
+    "n": 1,
+    "box": "386×792"
+   }
+  ]
+ },
+ {
+  "famiglia": "Offcanvas/Default",
+  "sel": ".side-offcanvas:not(.side-offcanvas-right)",
+  "pagina": "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml",
+  "resi": 4,
+  "tag": [
+   "nav",
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.right-side-offcanvas.side-offcanvas.side-offcanvas-close",
+    "n": 3,
+    "box": "548×900"
+   },
+   {
+    "firma": "nav.left-side-offcanvas.menu-navigazione.side-offcanvas.side-offcanvas-close",
+    "n": 1,
+    "box": "548×900"
+   }
+  ]
+ },
+ {
+  "famiglia": "carousel-servizi",
+  "sel": ".slick-scroll",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": 1,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.slick-scroll",
+    "n": 1,
+    "box": "1140×164"
+   }
+  ]
+ },
+ {
+  "famiglia": "abstract/default-12col",
+  "sel": ".abstract-subtitle",
+  "pagina": "/pages/posteit/banner.shtml",
+  "resi": 4,
+  "tag": [
+   "span"
+  ],
+  "firme": [
+   {
+    "firma": "span.abstract-subtitle",
+    "n": 4,
+    "box": "655×28"
+   }
+  ]
+ },
+ {
+  "famiglia": ".building-blocks/advantage-detail-spec/riga",
+  "sel": ".abstract",
+  "pagina": "/pages/posteit/banner.shtml",
+  "resi": 5,
+  "tag": [
+   "div"
+  ],
+  "firme": [
+   {
+    "firma": "div.abstract",
+    "n": 5,
+    "box": "655×112"
    }
   ]
  }

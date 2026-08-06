@@ -6575,3 +6575,47 @@ non sarebbero due ancore ma un doppione.
 `Card/bg/default`, `Card/detailed/bg`, `Card/picture/default`, `Card/simple/default`,
 `Card/simple/icon`, `.pattern/card/picture/mosaic`, `toggle/group`. Quasi tutta la famiglia
 card, che era il buco più grosso del censimento.
+
+## Novantaseiesimo atto (06/08): la seconda fonte, e il setaccio che serviva per usarla
+
+Le 24 famiglie senza template Code Connect hanno un'altra fonte: la loro **descrizione in
+Figma** quasi sempre cita già la classe del kit — è la forma «in prosa» dell'ancora,
+scritta nelle sessioni passate, e `dump_figma.js` la estrae già. Nuovo modo
+`--dalle-descrizioni`: **138 candidati da 59 famiglie**.
+
+È una fonte più debole dei template, e lo dichiara: una descrizione cita anche le classi
+dei **figli** e dei parenti, senza distinguerle. La conseguenza si è vista subito — dei 16
+candidati che superavano vaglio e discriminazione, `header` riceveva `.navbar-brand` (che
+è il **logo**) e `.atom/user` riceveva `.navbar-wrap` (che è la barra intera). Entrambi
+risolvono, entrambi prendono una cosa sola: `--discrimina` chiede se il selettore raccoglie
+UN elemento, non se è **L'ELEMENTO**.
+
+### Il setaccio nuovo, e il suo primo errore
+
+`tools/gate/taglia.mjs` confronta il box del kit con le misure della famiglia Figma. La
+prima versione guardava **solo l'altezza**, e sembrava la scelta giusta: nel kit la
+larghezza è quasi sempre quella del contenitore — 45 famiglie su 62 sono fluide, misurato
+poche ore prima. **È passata esattamente sul caso che doveva prendere**: `header` con
+`.navbar-brand` fa kit h=50 contro Figma h=52, perché **il logo è alto quanto la navbar a
+xs**. A smascherarlo è la larghezza, 194 contro 767.
+
+> **Scartare una dimensione perché «di solito non dice niente» la rende cieca proprio dove
+> parla.** La larghezza è muta sui componenti fluidi e decisiva su quelli che non lo sono,
+> e non si sa in anticipo di quale dei due si tratti. Confrontarle entrambe produce falsi
+> **scarti** sui fluidi — ed è il verso giusto dell'errore: un falso scarto lascia una
+> famiglia senza ancora e si vede, un falso accetto scrive un'ancora sbagliata che fa
+> misurare l'elemento sbagliato per sempre e non si vede più.
+
+Dei 16, **4 superano tutti e tre i setacci**: `.atom/slider-items/label-container` (42×28
+contro 42×28, esatto), `carousel-servizi`, `progress-bar`, `Embed/Video` (896×504 contro
+640×360 — misure diverse, stesso rapporto 16:9). Scritte, con la fonte e il setaccio in più
+dichiarati nella descrizione.
+
+Gli altri 12 non sono persi: sono candidati con una misura accanto, e per ognuno si vede
+**di quanto** sbaglia. `drilldown/layer` ha la larghezza esatta (388 contro 388) e
+l'altezza a fattore 3 — che su un pannello a scorrimento è quel che ci si aspetta, e va
+guardato. `.building-blocks/drilldown/separator` è a 1,06 e 1,67: fuori soglia di un
+soffio.
+
+**Bilancio della giornata sulle ancore: da 66 a 87.** Il cancello dice 79 verde / 79 giallo
+/ 9 rosso, con 83 ancore verificate contro il kit renderizzato e **zero rotte**.

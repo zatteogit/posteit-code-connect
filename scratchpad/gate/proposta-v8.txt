@@ -1,0 +1,156 @@
+
+PROPOSTA DI ANCORE — 56 candidati, 54 pagine di produzione, larghezza 1200
+
+  ✓ button/text/on-brand
+      @ancora sel=".navbar-object" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 35 pagine lo rendono
+  ✓ .building-blocks/accordion/item
+      @ancora sel=".panel.pills.panel-pills" pagina="/pages/posteit/scheda-default.shtml"
+      2 resi su quella pagina; 6 pagine lo rendono
+  ✗ .building-blocks/media/trendy/background
+      `.panel-cards-trendy:not(.panel):not(.panel-cards):not(.panel-cards-clear):not(.mode-stretch)` non RENDE su nessuna pagina di produzione
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✗ toggle/element/checkbox-radio
+      `input#toggle-01` non RENDE su nessuna pagina di produzione
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 12 sta nel DOM ma nascosto)
+  ✓ abstract/login
+      @ancora sel=".content" pagina="/pages/posteit-area/login/login.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono
+  ✓ .atom/top-menu-item
+      @ancora sel=".pi-targetarea" pagina="/pages/posteit/approfondimento.shtml"
+      5 resi su quella pagina; 36 pagine lo rendono
+  ✓ outcome
+      @ancora sel=".content" pagina="/pages/posteit-area/form-generic/form-esito-01.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono
+  ✗ button/text/on-light
+      `.btn-default:not(.btn):not(.btn-xs):not(.btn-link)` non RENDE su nessuna pagina di produzione
+  ✓ .building-blocks/accordion/item
+      @ancora sel=".panel-group-accordion" pagina="/pages/posteit/scheda-default.shtml"
+      2 resi su quella pagina; 6 pagine lo rendono
+  ✗ .building-blocks/media/picture/image
+      `.panel-cards-picture:not(.panel):not(.panel-cards):not(.panel-cards-comparison):not(.mode-center):not(.mode-lg-stretch):not(.mode-md-stretch)` non RENDE su nessuna pagina di produzione
+  ✗ Media/Default
+      `.media-wizard:not(.media)` non RENDE su nessuna pagina di produzione
+  ✓ Embed/Video
+      @ancora sel=".embed-responsive" pagina="/pages/posteit-area/hub-content/hub-scheda.shtml"
+      2 resi su quella pagina; 1 pagine lo rendono
+  ✓ .building-blocks/summary/field
+      @ancora sel=".label-like" pagina="/pages/posteit-area/private/myposte/bpol/conti.shtml"
+      32 resi su quella pagina; 34 pagine lo rendono
+  ✓ .building-blocks/summary/field
+      @ancora sel=".form-control-static" pagina="/pages/posteit-area/private/myposte/bpol/conti.shtml"
+      32 resi su quella pagina; 34 pagine lo rendono
+  ✗ box-message/frame
+      `.box-frame:not(.box-yellow):not(.flex):not(.flex-row):not(.m-0)` non RENDE su nessuna pagina di produzione
+  ✗ .icon/link/arrow-forward
+      `.object-related-wrap` non RENDE su nessuna pagina di produzione
+  ✓ .building-blocks/table/row
+      @ancora sel=".table-hover" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 3 pagine lo rendono
+  ✓ .building-blocks/table/row
+      @ancora sel=".table-striped" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 3 pagine lo rendono
+  ✓ .atom/table/caption
+      @ancora sel=".caption-bottom" pagina="/pages/ui-elements-form.shtml"
+      8 resi su quella pagina; 2 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/table/caption
+      @ancora sel=".caption-light" pagina="/pages/ui-elements-form.shtml"
+      8 resi su quella pagina; 2 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ progress-bar
+      @ancora sel=".progress-multiple" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 5 pagine lo rendono
+  ✓ progress-bar
+      @ancora sel=".progress-extra-content" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 5 pagine lo rendono
+  ✓ stepper
+      @ancora sel=".stepper" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 3 pagine lo rendono
+  ✓ stepper
+      @ancora sel=".css" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 3 pagine lo rendono
+  ✓ progress-bar/divider
+      @ancora sel=".progress-bar-extra" pagina="/pages/ui-elements-form.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ .atom/steps/item
+      `.passed` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✓ .atom/slider-items/label-container
+      @ancora sel=".form-range-rangeBubble" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/slider-item
+      @ancora sel=".form-range" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/list/content-item
+      @ancora sel=".menu-navigazione" pagina="/pages/posteit/menu.shtml"
+      4 resi su quella pagina; 93 pagine lo rendono
+  ✓ .atom/list/content-item
+      @ancora sel=".menu-section" pagina="/pages/posteit/menu.shtml"
+      4 resi su quella pagina; 93 pagine lo rendono
+  ✓ .atom/list/content-item
+      @ancora sel=".menu-item-active" pagina="/pages/posteit/menu.shtml"
+      4 resi su quella pagina; 93 pagine lo rendono
+  ✗ .atom/tab/line
+      `.default-nav-tabs-container:not(.scroll-content-x)` non RENDE su nessuna pagina di produzione
+  ✗ tab/vertical
+      `.select-wrapper` non RENDE su nessuna pagina di produzione (in 5 sta nel DOM ma nascosto)
+  ✓ .atom/user
+      @ancora sel=".navbar-wrap" pagina="/pages/posteit/approfondimento.shtml"
+      3 resi su quella pagina; 54 pagine lo rendono
+  ✓ header/cart-bar
+      @ancora sel=".cartbar-cart" pagina="/pages/posteit/scheda-default.shtml"
+      36 resi su quella pagina; 55 pagine lo rendono
+  ✓ header/cart-bar
+      @ancora sel=".panel-heading" pagina="/pages/posteit/scheda-default.shtml"
+      36 resi su quella pagina; 55 pagine lo rendono
+  ✓ header
+      @ancora sel=".navbar-brand" pagina="/pages/posteit/approfondimento.shtml"
+      1 resi su quella pagina; 54 pagine lo rendono
+  ✓ Offcanvas/Default
+      @ancora sel=".side-offcanvas:not(.side-offcanvas-right)" pagina="/pages/posteit-area/appuntamenti/appuntamenti-home.shtml"
+      4 resi su quella pagina; 54 pagine lo rendono
+  ✓ .building-blocks/drilldown/item
+      @ancora sel=".drilldown-section-obj" pagina="/pages/posteit/menu.shtml"
+      11 resi su quella pagina; 1 pagine lo rendono
+  ✓ .building-blocks/drilldown/separator
+      @ancora sel=".drilldown-section-separator" pagina="/pages/posteit/menu.shtml"
+      1 resi su quella pagina; 1 pagine lo rendono
+  ✓ drilldown/layer
+      @ancora sel=".drilldown-layer-wrap" pagina="/pages/posteit/menu.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono
+  ✓ drilldown/layer
+      @ancora sel=".figma" pagina="/pages/posteit/menu.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono
+  ✗ Modal
+      `.modal` non RENDE su nessuna pagina di produzione (in 12 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal-dialog` non RENDE su nessuna pagina di produzione (in 12 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal-content` non RENDE su nessuna pagina di produzione (in 12 sta nel DOM ma nascosto)
+  ✗ .atom/modal-header
+      `.modal-basic` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✗ .atom/modal-header
+      `.modal-title` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✓ carousel-servizi
+      @ancora sel=".slick-scroll" pagina="/pages/posteit/home.shtml"
+      4 resi su quella pagina; 26 pagine lo rendono
+  ✓ carousel-servizi
+      @ancora sel=".slick-scroll-items-evidence" pagina="/pages/posteit/home.shtml"
+      4 resi su quella pagina; 26 pagine lo rendono
+  ✓ carousel-servizi
+      @ancora sel=".slick-list" pagina="/pages/posteit/home.shtml"
+      4 resi su quella pagina; 26 pagine lo rendono
+  ✓ abstract/default-12col
+      @ancora sel=".abstract-subtitle" pagina="/pages/posteit/banner.shtml"
+      4 resi su quella pagina; 38 pagine lo rendono
+  ✗ abstract/search
+      `.form-searchbar:not(.form-group)` non RENDE su nessuna pagina di produzione
+  ✓ .building-blocks/advantage-detail-spec/riga
+      @ancora sel=".abstract" pagina="/pages/posteit/banner.shtml"
+      5 resi su quella pagina; 47 pagine lo rendono
+  ✓ .building-blocks/advantage-detail-spec/riga
+      @ancora sel=".list-" pagina="/pages/posteit/banner.shtml"
+      5 resi su quella pagina; 47 pagine lo rendono
+
+  38 ancore proposte, 18 senza riscontro in produzione.
+

@@ -1,0 +1,19 @@
+{"prodotto": "06/08, lettura use_figma sulle 16 famiglie candidate (tutte le misure distinte fra le varianti)",
+ "misure": {
+  "Embed/Video": ["640x360"],
+  ".building-blocks/summary/field": ["71x48"],
+  ".building-blocks/table/row": ["800x72"],
+  "progress-bar": ["1025x12"],
+  "stepper": ["627x88"],
+  "progress-bar/divider": ["1x12"],
+  ".atom/slider-items/label-container": ["42x28"],
+  ".atom/slider-item": ["24x24"],
+  ".atom/list/content-item": ["111x40"],
+  ".atom/user": ["127x46"],
+  "header": ["767x96", "767x52"],
+  ".building-blocks/drilldown/separator": ["364x24"],
+  "drilldown/layer": ["388x266"],
+  "carousel-servizi": ["1164x168", "744x168", "736x150"],
+  "abstract/default-12col": ["1200x348", "998x376", "768x310", "360x334"],
+  ".building-blocks/advantage-detail-spec/riga": ["582x48"]
+ }}
