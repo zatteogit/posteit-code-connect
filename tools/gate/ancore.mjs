@@ -140,9 +140,10 @@ const modo = process.argv.includes('--verifica') ? 'verifica'
   : (process.argv.includes('--cerca') ? 'cerca'
   : (process.argv.includes('--proponi') ? 'proponi'
   : (process.argv.includes('--discrimina') ? 'discrimina'
-  : (process.argv.includes('--dai-template') ? 'dai-template' : null))))
+  : (process.argv.includes('--dai-template') ? 'dai-template'
+  : (process.argv.includes('--dalle-descrizioni') ? 'dalle-descrizioni' : null)))))
 if (!modo) {
-  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<sel>" | --proponi <file.tsv> | --discrimina <file.tsv> | --dai-template [--larghezza=1200]')
+  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<sel>" | --proponi <file.tsv> | --discrimina <file.tsv> | --dai-template | --dalle-descrizioni [--larghezza=1200]')
   process.exit(2)
 }
 
@@ -303,6 +304,43 @@ if (modo === 'discrimina') {
 // `typeClass`) sono per-variante, e un'ancora di famiglia deve identificare la
 // famiglia, non una sua variante.
 // ─────────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────────
+// --dalle-descrizioni: la seconda fonte, per le famiglie che un template non ce
+// l'hanno.
+//
+// Ventiquattro famiglie non hanno nessun template Code Connect — `Media/Default`,
+// `Offcanvas/Default`, la famiglia drilldown, la barra carrello. Ma la loro
+// DESCRIZIONE in Figma quasi sempre cita gia' la classe del kit: e' la forma «in
+// prosa» dell'ancora, scritta nelle sessioni passate. `dump_figma.js` la estrae
+// gia' nella colonna `classi`.
+//
+// Si propone la combinazione PIU' LUNGA di classi citate, perche' e' la piu'
+// specifica — ma qui la fiducia e' minore che nei template: una descrizione cita
+// anche le classi dei FIGLI e quelle dei parenti, senza distinguerle. E' un
+// generatore di candidati, e sono `--proponi` e `--discrimina` a decidere.
+if (process.argv.includes('--dalle-descrizioni')) {
+  const righe = []
+  for (const f of readdirSync(DUMPS).filter(x => x.startsWith('figma-') && x.endsWith('.json'))) {
+    const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
+    if (!d.campi) continue
+    const i = Object.fromEntries(d.campi.map((c, k) => [c, k]))
+    for (const r of d.famiglie) {
+      if (r[i.sel]) continue                      // ha gia' un'ancora
+      const cl = (r[i.classi] || '').split(/\s+/).filter(Boolean)
+      if (!cl.length) continue
+      // Una classe per volta: le combinazioni le prova `--proponi`, che le
+      // misura. Proporre qui una congiunzione di classi che nel markup non
+      // stanno mai insieme darebbe un selettore che non trova niente e
+      // nasconderebbe quelle che invece funzionano.
+      for (const c of cl.slice(0, 4)) righe.push([r[i.nome], '.' + c, ''].join('\t'))
+    }
+  }
+  console.log(righe.join('\n'))
+  console.error(`\n${righe.length} candidati da ${new Set(righe.map(r => r.split('\t')[0])).size} famiglie senza ancora, presi dalle CLASSI CITATE NELLA DESCRIZIONE.`)
+  console.error(`⚠ Fonte piu' debole dei template: una descrizione cita anche le classi dei figli.`)
+  process.exit(0)
+}
+
 if (process.argv.includes('--dai-template')) {
   const CC = join(ROOT, 'code-connect')
   const file = []
