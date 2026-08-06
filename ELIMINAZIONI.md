@@ -6270,3 +6270,41 @@ prendere **elementi diversi**, perché il kit nasconde e mostra con `hidden-xs`,
 `button/default/on-light` succede davvero. Senza guardia: 47 fluidi. Con: **45 fluidi, 15 a
 larghezza costante, 2 non confrontabili** — e i 2 non sono un buco, sono la domanda posta
 male.
+
+### Correzione, in giornata: le 27 «larghezze congelate» erano la misura sbagliata
+
+Prima di dimensionare il lavoro sulle 37 ho verificato che cosa rende elastico un
+componente. Non è quello che stavo misurando.
+
+`layoutSizingHorizontal` di una variante dice come quella variante sta **dentro il
+contenitore del set**. Non dice come si comporta un'**istanza** messa su una pagina. Ciò
+che rende elastico un componente è che la sua **radice** abbia un auto-layout e che i
+**figli** siano `FILL` — e c'è: `Card/bg/stretch` ha `wrap: FILL/HUG`, `Tile/Default` ha
+`Content: FILL/HUG`, `Accordion/Default` ha `Items: FILL/HUG`.
+
+La prova definitiva è `Footer`: **169 istanze vive a sette larghezze diverse** — 360, 414,
+575, 768, 992, 1200, 1334 — con la variante `FIXED` nel set. **L'elasticità funziona già,
+e il `FIXED` non la impedisce.**
+
+> **Il controllo che dà 27 difetti su 66 famiglie non è una scoperta: è un sospetto.** Ho
+> annunciato «la voce più grossa del ciclo» prima di aver verificato che la proprietà
+> misurata governasse la cosa che dicevo. È lo stesso errore delle «191 istanze» e dei «64
+> binding», nella sua forma più pura — misurare una popolazione e attribuirne il
+> significato a un'altra — e questa volta l'ho fatto dopo averlo scritto due volte come
+> regola.
+
+Tolto il controllo. Quel che **resta misurato e vero** è più stretto e più utile:
+
+- **5 famiglie hanno varianti la cui RADICE non ha auto-layout**, e quelle non possono
+  ridisporre niente — questo sì è un vincolo del componente e vale per le sue istanze:
+  `.building-blocks/table/responsive-viewport` (4 gruppi su 4), `progress-bar/item` (6/6),
+  `.atom/message/state` (4/4), `progress-bar-circle` (2/2), `.atoms/carousel-b-item` (4/6,
+  e l'incoerenza interna è essa stessa un dato).
+- **5 incoerenze fra fratelli** sullo stesso asse, che restano una domanda legittima ma di
+  **igiene della tavola**, non di fedeltà.
+- **12 set senza auto-layout**: riguardano come le varianti stanno sulla tavola, non il
+  comportamento delle istanze. La riga ora lo dice.
+
+Il suggerimento dell'utente resta giusto e il campo nuovo resta utile — è la mia
+interpretazione a essere stata frettolosa. Da 37 «difetti» a **5 vincoli veri**, e i 5
+sono azionabili.

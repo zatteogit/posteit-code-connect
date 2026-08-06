@@ -9,36 +9,16 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 375
   solo differenze di modello 35
   saltate                    4
 
-ELASTICITA' — 44 famiglie da guardare
+ELASTICITA' — 22 famiglie da guardare
 
-  Accordion/Default
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 896): larghezza congelata
-  Card/bg/stretch
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 380.16): larghezza congelata
-  Card/detailed/bg-stretch
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
-  Card/call/default
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
-  .building-blocks/media/trendy/subject
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (287 → 362): larghezza congelata
   .atom/level-range/value
       varianti con comportamento orizzontale diverso: FIXED, HUG
         state=active → FIXED
         state=default → HUG
-  .pattern/card/news
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (289 → 364): larghezza congelata
-  Tile/Default
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
-  .atom/divider/separator
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 946): larghezza congelata
   list/file/item
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  list/file/item
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (285 → 1058): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   box-message/rack/custom
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  box-message/rack/custom
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 655): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .building-blocks/list/item
       varianti con comportamento orizzontale diverso: FIXED, HUG
         family=check, state=default, tone=neutral, link=no → FIXED
@@ -50,15 +30,37 @@ ELASTICITA' — 44 famiglie da guardare
         family=bordered, state=rest, tone=neutral, link=no → FIXED
         family=inline, state=default, tone=neutral, link=no → HUG
   Table/Default
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  Table/Default
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (604.94 → 896): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .building-blocks/table/responsive-viewport
-      il SET non ha auto-layout: le varianti non possono essere elastiche
+      4/4 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
+        position=none
+        position=start
+        position=middle
+        position=end
+  .building-blocks/table/responsive-viewport
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   progress-bar-circle
-      il SET non ha auto-layout: le varianti non possono essere elastiche
+      2/2 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
+        state=25%
+        state=100%
+  progress-bar-circle
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  progress-bar/item
+      6/6 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
+        tone=yellow, kind=standard
+        tone=yellow, kind=extra
+        tone=orange, kind=standard
+        tone=orange, kind=extra
+        tone=blue-light, kind=standard
+        tone=blue-light, kind=extra
   .atom/tag
-      il SET non ha auto-layout: le varianti non possono essere elastiche
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .atom/message/state
+      4/4 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
+        state=error small
+        state=warning small
+        state=success small
+        state=info small
   .atom/message/state
       varianti con comportamento orizzontale diverso: FIXED, FILL
         state=error small → FIXED
@@ -66,37 +68,19 @@ ELASTICITA' — 44 famiglie da guardare
         state=success small → FIXED
         state=info small → FILL
   box-message/default/small
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  box-message/default/small
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 605): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   tab/tab
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  tab/tab
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .atoms/carousel-b-item
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (28 → 46): larghezza congelata
-  abstract/my-poste
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  abstract/myposte-conti
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  abstract/myposte-bacheca
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  abstract/vol
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+      4/6 gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente
+        state=default, completion=none, breakpoint=xs
+        state=hover, completion=none, breakpoint=xs
+        state=default, completion=none, breakpoint=sm
+        state=hover, completion=none, breakpoint=sm
   abstract/logo-Postepay+text
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  abstract/logo-Postepay+text
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   .building-blocks/advantage-detail-spec/boxed
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  hero/scheda-prodotto/base
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  hero/scheda-prodotto/elenco
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  hero/scheda-prodotto/boxed
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
-  hero/scheda-prodotto/tabella
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   hero-homepage
       varianti con comportamento orizzontale diverso: FILL, FIXED
         breakpoint=lg → FILL
@@ -112,17 +96,9 @@ ELASTICITA' — 44 famiglie da guardare
         area=privata-dispositive-VOL-preventivatori, breakpoint=sm → FILL
         area=privata-dispositive-VOL-preventivatori, breakpoint=xs → FILL
   .atoms/social-icons
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  pill-showcase
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 946): larghezza congelata
-  banner-campagna
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
-  media-wizard
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 896): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
   box-message/head-my-poste
-      il SET non ha auto-layout: le varianti non possono essere elastiche
-  box-message/head-my-poste
-      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 461): larghezza congelata
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
 
 DIFFERENZE DI RESA
 

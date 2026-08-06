@@ -281,8 +281,10 @@ if (saltate.length) console.log(`  saltate                    ${saltate.length}`
 // auto-layout, le varianti dentro possono essere FILL. Due cose si possono dire
 // senza nemmeno guardare il kit, e sono le piu' forti perche' non hanno bisogno
 // di un riferimento esterno:
-//   · un set SENZA auto-layout non permette nessuna elasticita' alle sue
-//     varianti — il loro FIXED non e' una scelta, e' un'assenza;
+//   · una variante la cui RADICE non ha auto-layout non puo' ridisporre niente:
+//     questo si' e' un vincolo del componente, e vale per le sue istanze;
+//   · un set senza auto-layout riguarda come le varianti stanno sulla TAVOLA,
+//     non il comportamento delle istanze — igiene, non fedelta';
 //   · dentro una stessa famiglia, varianti che si comportano in modo DIVERSO
 //     sullo stesso asse sono un'incoerenza fra fratelli. `Footer` e' FILL a xs e
 //     a sm e FIXED a md: qualunque sia la ragione, non puo' valere per due
@@ -316,7 +318,10 @@ for (const [nome, g] of figma) {
   const iH = g.i.sizeH
   if (iH === undefined) continue
   const modi = [...new Set(g.gruppi.map(x => x[iH]).filter(Boolean))]
-  if (g.layoutSet === 'NONE') elast.push([nome, `il SET non ha auto-layout: le varianti non possono essere elastiche`])
+  const iL = g.i.layout
+  const senzaLayout = g.gruppi.filter(x => x[iL] === 'NONE')
+  if (senzaLayout.length) elast.push([nome, `${senzaLayout.length}/${g.gruppi.length} gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente`, senzaLayout.map(x => x[g.i.unNome]).slice(0, 6)])
+  if (g.layoutSet === 'NONE') elast.push([nome, `il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze`])
   else if (modi.length > 1) {
     const per = g.gruppi.filter(x => x[iH]).map(x => `${x[g.i.unNome]} → ${x[iH]}`)
     elast.push([nome, `varianti con comportamento orizzontale diverso: ${modi.join(', ')}`, per.slice(0, 8)])
@@ -325,10 +330,23 @@ for (const [nome, g] of figma) {
   // nel kit segue il viewport. Il caso opposto — FILL dove il kit e' fisso — non
   // e' un difetto simmetrico: un FILL dentro un contenitore della misura giusta
   // rende uguale, e sopravvive a un cambio di contenitore. Si segnala solo il primo.
-  const fl = fluidoNelKit(nome)
-  if (fl === true && modi.length === 1 && modi[0] === 'FIXED') {
-    elast.push([nome, `tutte le varianti FIXED, ma nel kit la larghezza cambia fra ${LARGHEZZA} e ${ALTRA} (${kit.get(nome).box[0]} → ${kitAltra.get(nome).box[0]}): larghezza congelata`])
-  }
+  // ⚠ QUESTO CONTROLLO E' STATO TOLTO, ED E' LA CORREZIONE PIU' IMPORTANTE DEL FILE.
+  //
+  // C'era: «tutte le varianti FIXED ma nel kit la larghezza cambia → larghezza
+  // congelata», e dava 27 famiglie. Era **la misura sbagliata**.
+  // `layoutSizingHorizontal` di una variante dice come quella variante sta DENTRO
+  // il contenitore del set — non come si comporta un'istanza messa su una pagina.
+  // Cio' che rende elastico un componente e' che la sua RADICE abbia un
+  // auto-layout e che i FIGLI siano FILL, e verificandolo si e' visto che c'e':
+  // `Card/bg/stretch` ha `wrap: FILL/HUG`, `Tile/Default` ha `Content: FILL/HUG`,
+  // `Accordion/Default` ha `Items: FILL/HUG`.
+  // La prova definitiva e' `Footer`: **169 istanze vive a sette larghezze
+  // diverse** — 360, 414, 575, 768, 992, 1200, 1334 — con la variante `FIXED` nel
+  // set. L'elasticita' funziona gia'; il FIXED non la impedisce.
+  //
+  // Resta vero e misurabile un difetto piu' stretto: una variante la cui RADICE
+  // non ha auto-layout non puo' ridisporre niente. Quello si' che e' un vincolo
+  // del componente, ed e' il controllo qui sotto.
 }
 if (elast.length) {
   console.log(`\nELASTICITA' — ${elast.length} famiglie da guardare\n`)
