@@ -6344,3 +6344,46 @@ esiste per evitare.
 > sembravano difetti e non lo erano, e ogni volta la correzione è venuta dal **guardare
 > dentro** invece che dal contare. Vale la pena scriverlo come conto: la prima cifra era
 > sbagliata di un fattore diciotto.
+
+## Novantunesimo atto (06/08): `.atom/message/state` era 20 dove il kit fa 32 — e il raggio in percentuale
+
+Prima correzione di **taglia** uscita dal confronto, e ci è voluto un difetto della sonda
+in mezzo.
+
+Il rapporto diceva «raggio 4 contro kit 16» su un componente che ha la forma **giusta**.
+`getComputedStyle` restituisce `border-radius: 20%` come la **stringa `20%`**, e
+`parseFloat` ne ricava **20** — un numero plausibile, in un'unità sbagliata. Poi il clamp
+a metà altezza lo portava a 16. Il valore vero su una scatola di 32 è **6,4**.
+
+> **Un numero plausibile in un'unità sbagliata è invisibile.** Non c'è nessun segnale che
+> distingua «20 pixel» da «20 per cento» una volta che il `%` è stato buttato via da un
+> `parseFloat` — e il risultato passa ogni controllo di forma. Le percentuali si risolvono
+> contro il lato, e va fatto **prima** che il numero entri in un confronto.
+
+Corretta la sonda, il kit dice — identico a 375 e a 1200: `.icon.icon-small-square` è
+**2rem = 32×32**, raggio **20% = 6,4**, con dentro un **svg 24×24**, inset effettivo 4 per
+lato (il `padding: 0.205rem` dichiarato non è l'inset che si vede: lo svg è inline e
+centrato).
+
+Figma aveva **20×20, raggio 4, icona 14×14** su tutte e quattro le varianti. La forma era
+proporzionata — 4/20 e 6,4/32 sono entrambi il 20% — ma la **scala** era sbagliata: un
+componente da 20 dove il kit ne rende uno da 32.
+
+Corrette tutte e quattro: auto-layout orizzontale centrato, padding 4, **32×32**, raggio
+**6,4**, icona **24**. `FIXED` e non `HUG`, e la ragione è di fedeltà: nel kit la scatola è
+2rem **a prescindere** dallo svg, quindi la misura appartiene al contenitore — `HUG`
+darebbe lo stesso numero oggi e la risposta sbagliata a un'icona di taglia diversa. Con
+questo la famiglia esce anche dall'elenco «radice senza auto-layout»: era uno dei due
+casi in cui un flusso da esprimere c'era davvero.
+
+I fill non sono stati toccati e combaciano (`#EFF9EC` per success, verificato contro il
+DOM), e le icone restano **istanze di main remoti** — verificato prima di scrivere, come
+vuole la direttiva.
+
+**Due cose lasciate aperte, scritte e non fatte.** Le varianti si chiamano ancora
+`state=… small`, ma nel kit **non esiste una taglia small** di questa icona: la regola
+`.box-messages-small .icon.icon-small-square` cambia solo `top`/`left`. Il nome è un
+residuo, e rinominarlo tocca i valori di property e quindi le istanze — è una decisione,
+non una correzione. E dei quattro fill ho verificato contro il DOM **solo `success`**,
+perché è l'unico che l'ancora rende sulla pagina dichiarata: gli altri tre sono plausibili
+e non misurati.

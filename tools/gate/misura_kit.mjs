@@ -99,7 +99,19 @@ const SONDA = (sel) => {
     classi: (n.getAttribute('class') || '').trim(),
     box: [Math.round(b.width * 100) / 100, Math.round(b.height * 100) / 100],
     padding: lati.map(l => px(s['padding' + l])),
-    raggio: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(a => px(s['border' + a + 'Radius'])),
+    // ⚠ UN RAGGIO IN PERCENTUALE NON E' UN RAGGIO IN PIXEL. `getComputedStyle`
+    // restituisce `border-radius: 20%` come la stringa `20%`, e `parseFloat` ne
+    // ricava 20 — un numero plausibile, in un'unita' sbagliata. Su
+    // `.icon.icon-small-square` (32x32, raggio 20% = 6,4px) il confronto leggeva
+    // 20, il clamp a meta' altezza lo portava a 16, e ne usciva "raggio 4 vs kit
+    // 16" su un componente che ha la forma GIUSTA. Le percentuali si risolvono
+    // contro il lato: orizzontale per gli assi x, verticale per gli y — qui si
+    // usa il lato corrispondente del box.
+    raggio: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(a => {
+      const v = s['border' + a + 'Radius']
+      if (typeof v === 'string' && v.includes('%')) return Math.round(parseFloat(v) / 100 * b.width * 100) / 100
+      return px(v)
+    }),
     bordo: lati.map(l => px(s['border' + l + 'Width'])),
     bordoColore: lati.map(l => s['border' + l + 'Color']),
     sfondo: s.backgroundColor,

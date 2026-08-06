@@ -568,10 +568,10 @@
     4
    ],
    "raggio": [
-    50,
-    50,
-    50,
-    50
+    16,
+    16,
+    16,
+    16
    ],
    "bordo": [
     0,
@@ -2315,10 +2315,10 @@
     3.28
    ],
    "raggio": [
-    20,
-    20,
-    20,
-    20
+    6.4,
+    6.4,
+    6.4,
+    6.4
    ],
    "bordo": [
     0,
@@ -2621,7 +2621,7 @@
     "rgb(26, 28, 30)"
    ],
    "sfondo": "rgba(0, 0, 0, 0)",
-   "sfondoEffettivo": "rgba(255, 255, 255, 0.72)",
+   "sfondoEffettivo": "rgba(255, 255, 255, 0.498)",
    "gap": null,
    "display": "inline-block",
    "altezzaInline": null,
@@ -2703,10 +2703,10 @@
     4
    ],
    "raggio": [
-    50,
-    50,
-    50,
-    50
+    16,
+    16,
+    16,
+    16
    ],
    "bordo": [
     0,
@@ -3044,7 +3044,7 @@
    "classi": "media media-wizard",
    "box": [
     317,
-    116
+    236
    ],
    "padding": [
     0,
