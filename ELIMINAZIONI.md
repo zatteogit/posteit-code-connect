@@ -7324,3 +7324,51 @@ rifarlo. Strumento: `tools/gate/spaziature.mjs`.
 coppie non impilate, ma **non** distingue gli elementi inline — le tre righe `a → strong`
 (52 · 57 · 76) sono quasi certamente divari fra inline, dove la distanza verticale non
 significa niente. Vanno escluse prima di trattarle come dato, non spiegate.
+
+## Centocinquesimo (06/08): breadcrumbs — l'asse c'era già e non faceva niente
+
+Primo giro del **modo nuovo** (guardare, non strumentare), su richiesta dell'utente: *«sono
+giorni che facciamo censimenti, sonde, tool, e forse avremmo risolto se avessi analizzato di
+persona pezzo per pezzo.»* Il conto della giornata gli dà ragione — 2 260 righe di
+documentazione, 3 507 di strumenti, 28 021 di dump, **un** componente migliorato — e il
+segnale più preciso è che quattro degli ultimi cinque atti parlavano dell'**apparato**, non
+della libreria.
+
+**La concessione che pesa di più**: a mano sarebbe stato più veloce proprio dove ero più
+soddisfatto. L'ancora di `.atom/divider/separator` puntava a un pannello di pillole; chi mette
+il componente accanto alla pagina resa lo vede in tre secondi. La pipeline ci è arrivata con
+una sonda, una lettura del CSS, una tabulazione di 39 usi e una seconda sonda.
+
+Guardato `breadcrumbs`, due esiti in cinque minuti:
+
+- **falso allarme**: il componente rende `Home privati / Livello → Foglia`, due separatori
+  diversi — slash fra i primi, freccia prima dell'ultimo. Sembrava un difetto. Il kit rende
+  **lo stesso schema**: è il disegno, e il componente è fedele.
+- **difetto vero, e non era quello in elenco**: il set `.atom/breadcrumbs-item` ha **già**
+  l'asse `trim` (`current` × `first` × `trim`, 8 varianti) e la descrizione dice «trim modella
+  data-trim sugli intermedi». Solo che le varianti `trim=true` erano **identiche** alle
+  `trim=false` — `maxLines: null`, `textTruncation: DISABLED`, stessa larghezza. **L'asse
+  esisteva e non portava differenza.**
+
+> Un asse che non discrimina è peggio di un asse mancante: la lista MANCA non lo vede (l'asse
+> c'è), il censimento delle varianti non lo vede (i conteggi tornano), e chi compone crede di
+> aver detto qualcosa. Si vede solo **guardando due varianti affiancate**, che è precisamente
+> ciò che non stavo facendo.
+
+Il kit tronca l'etichetta intermedia a `max-width:60px` **solo a md** (`core.css:14224`, dentro
+`(min-width:992px) and (max-width:1199px)`: banda chiusa, a lg il clamp sparisce). Verificato a
+occhio sui due render: a 992 `Home privati / Mutui / Mutuo … → Glossario`, a 1200 `… / Mutuo
+BancoPosta → …`.
+
+Fatto: variabile `component/breadcrumb/item/max-width` (9999 · 9999 · **60** · 9999) e un frame
+`label-clamp` che la porta sulle 4 varianti `trim=true`. Il frame serve perché **`maxWidth` si
+scrive su un TEXT ma non si LEGA** (`setBoundVariable` lancia «invalid field for text node»);
+su un FRAME si lega. Larghezze delle varianti invariate — 35 · 51 · 35 · 58, identiche alle
+`trim=false`: zero cambiamento per i consumatori esistenti.
+
+⚠ **Non finito, e va ripreso**: `maxLines = 1` e `textTruncation = 'ENDING'` sono stati scritti
+due volte. La prima volta **prima** del cambio di sizing, nella stessa call, e la verifica
+successiva li ha trovati azzerati (`DISABLED`/`null`) — l'ennesimo «riesce e mente». Riscritti
+a layout assestato, ma la riverifica e l'anteprima a sm/md/lg sono cadute sulla scadenza del
+token Figma. **Primo passo del prossimo giro**: rileggere quei due campi in chiamata pulita e
+costruire l'anteprima ai tre modi, dove a md l'etichetta deve troncare e a lg no.
