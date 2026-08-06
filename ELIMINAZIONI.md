@@ -8035,3 +8035,60 @@ percentuale; `padding-bottom: 56,25%` del 16:9). **MANCA 5, di cui zero aperte**
 > cercava «il token che vale 4» non ha trovato nulla e ha ripiegato sui letterali **senza
 > fallire**: i nomi che avevo indovinato erano giusti, era il confronto a essere cieco.
 > Risolvere la catena di alias prima di confrontare costa sei righe.
+
+---
+
+## Centodiciassettesimo (06/08): i commenti Figma sono leggibili, e il primo era giusto
+
+L'utente ha chiesto se posso leggere i commenti del file. **Sì, ma non dal Plugin API**: i
+commenti stanno solo nella REST (`GET /v1/files/:key/comments`) e nessuno strumento MCP li
+espone. Con il token dell'utente: **195 commenti, 159 radici, 104 risolte, 55 aperte**.
+
+> **Il pin di un commento non è ancorato al componente ma a un frame più un offset.**
+> `client_meta` dà `node_id` (quasi sempre un contenitore di board) e `node_offset` in
+> coordinate di quel nodo. Per sapere *di cosa* parla il commento bisogna proiettare il punto e
+> prendere il nodo più piccolo che lo contiene: qui è caduto su un nodo chiamato `border`, il
+> che ha reso la diagnosi immediata. Senza quel passaggio il commento sarebbe stato «una nota su
+> Cards».
+
+### «questo border non c'è su sm» — e infatti non c'è
+
+Il commento più recente (06/08, 17:30) cade sul filetto verticale del blocco prezzo, nella
+variante **`breakpoint=sm`** di `Card/detailed/bg`. Misurato su `ui-elements-cards.shtml` alle
+quattro larghezze: il kit ha **due forme dello stesso blocco**, e la differenza è esattamente
+un breakpoint.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.panel-cards-detailed` (`ps-sm-4 ps-md-5 border-sm-left`) | 0 / no | **24 / sì** | 32 / sì | 32 / sì |
+| `.panel-cards-detailed-bg` (`ps-md-5 border-md-left`) | 0 / no | **0 / no** | 32 / sì | 32 / sì |
+
+E i nomi degli include lo dicono da soli: `cards-detailed-bg-01/-02` → `border-md-left`, ed è
+**questa** famiglia; `cards-detailed-01 / -recommended-01 / -levelrange-01` → `border-sm-left`.
+La variabile condivisa `component/card/detailed/advantage-has-border-left`
+(`false/true/true/true`) descrive la prima forma ed è giusta lì. Corretto nascondendo il filetto
+nelle due varianti `breakpoint=sm` — e nasconderlo azzera anche il rientro, perché Figma non
+impagina i nodi invisibili.
+
+> **Una variabile per modo non serve a niente dentro una famiglia che partiziona per variante.**
+> `Card/detailed/bg` ha `breakpoint` come **asse variante**: tutte le varianti rendono al modo
+> del contenitore, quindi una variabile per modo darebbe a tutte lo stesso valore. Infatti
+> rientro e filetto erano già override per variante — e uno dei quattro era sbagliato. Quando
+> due carrier convivono nella stessa famiglia, quello che perde non è «ridondante»: è **inerte**,
+> e la correttezza torna a dipendere da una scrittura a mano.
+
+### Due difetti degli strumenti trovati per strada
+
+> **`sonda_asse.mjs` guardava il bordo su due lati.** La condizione era
+> `px(borderTopWidth) || px(borderLeftWidth)`: un bordo che esiste **solo sotto** usciva `null`,
+> cioè «nessun bordo». Non è un caso di bordo: in questo kit la **sottolineatura è la forma
+> dell'input** — ogni `.form-control` è `border-bottom: 1px solid #909194` e niente altro —
+> quindi la sonda che serve a *smentire a mano* una riga di rapporto rispondeva «nessun bordo»
+> su tutta la famiglia dei campi. Ora legge i quattro lati e riporta il colore **per lato**,
+> solo dove lo spessore non è zero.
+
+Trovato così, e corretto: `.atom/input/OTP` è **32×40** nel kit (padding 8 su quattro lati,
+riga 24) e stava a **42**; lo stato `disabled` è **2px tratteggiato `#C6C6C9`**
+(`.form-control[disabled] { border: none; border-bottom: 2px dashed #c6c6c9 }`) e stava a 1px
+pieno `#E2E2E6` — la stessa firma della palette disabled sbagliata di un gradino già vista sui
+toggle.

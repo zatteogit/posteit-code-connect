@@ -659,6 +659,30 @@ spiegato il bordo 0 a xs (`.table-bordered` dichiara 1px senza media query: o la
 pesca un'altra tabella, o lo spegne un antenato — `CSS.getMatchedStylesForNode` prima di
 costruire).
 
+## I commenti Figma si leggono (06/08, atto 117)
+
+Non dal Plugin API: stanno solo nella **REST** (`GET /v1/files/:key/comments`) e nessuno
+strumento MCP li espone. Stato al 06/08: **195 commenti, 159 radici, 104 risolte, 55 aperte.**
+
+> **Il pin non è ancorato al componente**: `client_meta` dà `node_id` (di solito un frame di
+> board) più `node_offset`. Per sapere di *cosa* parla, proietta il punto e prendi il nodo più
+> piccolo che lo contiene.
+
+> **Una variabile per modo è inerte dentro una famiglia che partiziona per variante.**
+> `Card/detailed/bg` ha `breakpoint` come asse variante: tutte le varianti rendono al modo del
+> contenitore, quindi rientro e filetto sono per forza override a mano — e uno dei quattro era
+> sbagliato. Il kit ha **due forme** dello stesso blocco: `.panel-cards-detailed`
+> (`border-sm-left`, rientro 0/24/32/32) e `.panel-cards-detailed-bg` (`border-md-left`,
+> **0/0/32/32**), e il nome dell'include lo dice. Quando due carrier convivono, quello che perde
+> non è ridondante: è inerte.
+
+> **`sonda_asse.mjs` guardava il bordo su due lati** (`borderTopWidth || borderLeftWidth`): un
+> bordo **solo sotto** usciva `null`. In questo kit la sottolineatura *è* la forma dell'input —
+> ogni `.form-control` è `border-bottom: 1px #909194` — quindi la sonda che serve a smentire a
+> mano una riga di rapporto rispondeva «nessun bordo» su tutta la famiglia dei campi. Corretta:
+> quattro lati, colore per lato. Trovati così `.atom/input/OTP` **32×40** (stava 42) e il suo
+> `disabled` a **2px tratteggiato #C6C6C9** (stava 1px pieno #E2E2E6).
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

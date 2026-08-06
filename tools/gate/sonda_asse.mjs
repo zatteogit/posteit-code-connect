@@ -71,7 +71,23 @@ const SONDA = (sel) => {
       mar: [s.marginTop, s.marginRight, s.marginBottom, s.marginLeft].map(px).join('/'),
       raggio: raggio(s, b).join('/'),
       sfondo: col(s.backgroundColor),
-      bordo: px(s.borderTopWidth) || px(s.borderLeftWidth) ? [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(px).join('/') + ' ' + col(s.borderTopColor) : null,
+      // ⚠ IL BORDO SI GUARDA SU QUATTRO LATI, NON SU DUE. Fino al 06/08 la
+      // condizione era `px(borderTopWidth) || px(borderLeftWidth)`: un bordo che
+      // esiste SOLO SOTTO usciva come `null`, cioè come «nessun bordo». Non è un
+      // caso di bordo: in questo kit la sottolineatura è LA forma dell'input —
+      // ogni `.form-control` è `border-bottom: 1px solid #909194` e niente
+      // altro — quindi la sonda che serve a smentire a mano una riga di rapporto
+      // rispondeva «nessun bordo» su tutta la famiglia dei campi. Ed è la forma
+      // d'errore peggiore: una risposta pulita, plausibile e più piccola del vero.
+      // Il colore si legge PER LATO e solo dove lo spessore non è zero: il colore
+      // di un lato spento è rumore che il browser riporta comunque.
+      bordo: (() => {
+        const w = [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth].map(px)
+        if (!w.some(Boolean)) return null
+        const c = [s.borderTopColor, s.borderRightColor, s.borderBottomColor, s.borderLeftColor].map(col)
+        const vivi = [...new Set(w.map((x, i) => x ? c[i] : null).filter(Boolean))]
+        return w.join('/') + ' ' + (vivi.length <= 1 ? (vivi[0] || '-') : vivi.join('|'))
+      })(),
       testo: [s.fontSize, s.lineHeight, s.fontWeight].map(x => px(x) || x).join('/'),
       colore: col(s.color),
       display: s.display + ' ' + s.flexDirection,
