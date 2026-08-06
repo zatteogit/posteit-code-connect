@@ -24,6 +24,35 @@ const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const DUMPS = join(ROOT, 'scratchpad', 'gate')
 const BANDE = [['xs', 375], ['sm', 768], ['md', 992], ['lg', 1200]]
 
+// ─────────────────────────────────────────────────────────────────────────────
+// «NON HA UN ASSE BREAKPOINT» ERA IL TEST SBAGLIATO.
+//
+// Fino al 06/08 la domanda «la famiglia distingue i breakpoint?» si decideva
+// leggendo i NOMI DELLE VARIANTI (`breakpoint=…`), e su diciassette accuse ne ha
+// prodotte dieci false. La gerarchia dei portatori di questo progetto dice **modo
+// prima di slot prima di variante**: una famiglia che risponde al breakpoint con
+// variabili per modo sta rispondendo nel modo GIUSTO — e il rapporto la metteva
+// nella stessa riga di una che non risponde affatto. Una regola che misura il
+// portatore preferito come se fosse l'assenza del portatore peggiore non è
+// severa: è cieca, e il suo costo è che la lista di lavoro chiede di creare
+// varianti dove il lavoro è già fatto.
+//
+// `permodo.tsv` (da `tools/gate/dump_permodo.js`) porta, per famiglia, le
+// variabili della collection `Responsive` i cui valori DIFFERISCONO fra i modi.
+// Il file è FACOLTATIVO: se manca, il rapporto torna al test dei nomi e lo dice.
+const perModo = new Map()
+{
+  const f = join(DUMPS, 'permodo.tsv')
+  if (existsSync(f)) {
+    for (const riga of readFileSync(f, 'utf8').split('\n')) {
+      if (!riga || riga.startsWith('#') || riga.startsWith('nome\t')) continue
+      const c = riga.split('\t')
+      if (c.length < 5) continue
+      perModo.set(c[0], { n: Number(c[3]) || 0, altre: Number(c[4]) || 0, vars: (c[5] || '').split(',').filter(Boolean) })
+    }
+  }
+}
+
 const misure = new Map()
 for (const [banda, w] of BANDE) {
   const f = join(DUMPS, `misure-kit-${w}.json`)
@@ -312,7 +341,14 @@ for (const r of misurabili) {
   const rifl = assiRiflusso.get(r.nome)
   const soloScatola = kitCambia && r.asse.length === 1 && (!rifl || rifl.length <= 1)
   const sospetto = soloScatola ? '  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura' : ''
-  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint${sospetto}`])
+  // Chi non ha varianti ma ha legami per modo NON è muto: risponde col portatore
+  // giusto. Resta una domanda aperta — se partizioni le bande come il kit — e per
+  // questo ha una classe sua invece di sparire dal rapporto.
+  const pm = perModo.get(r.nome)
+  if (!g.haAsse && kitCambia && pm && pm.n > 0) {
+    disallineate.push([r.nome, 'PER MODO', `il kit cambia (${r.asseKit.join(' | ')}); nessuna variante, ma ${pm.n} variabili per modo (${pm.vars.slice(0, 3).join(', ')}${pm.vars.length > 3 ? ', …' : ''}) — verificare che partizionino come il kit`])
+  }
+  else if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha ne' varianti ne' legami per modo${pm && pm.altre ? ` (${pm.altre} legami, ma di un'altra collection: tema, non breakpoint)` : ''}${sospetto}`])
   else if (g.haAsse && !kitCambia && aPartizione(g.gruppi).length > 1) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
   else if (g.haAsse && kitCambia) {
     const figma = aPartizione(g.gruppi)
@@ -324,7 +360,8 @@ for (const r of misurabili) {
 }
 if (disallineate.length) {
   console.log(`\nASSE BREAKPOINT: FIGMA ⇄ KIT — ${disallineate.length} famiglie disallineate\n`)
-  for (const cl of ['MANCA', 'DI TROPPO', 'DIVERSO']) {
+  if (!perModo.size) console.log(`  ⚠ manca scratchpad/gate/permodo.tsv: «MANCA» qui vuol dire «non ha varianti», non\n    «non risponde» — rigenerarlo con tools/gate/dump_permodo.js.\n`)
+  for (const cl of ['MANCA', 'PER MODO', 'DI TROPPO', 'DIVERSO']) {
     const q = disallineate.filter(d => d[1] === cl)
     if (!q.length) continue
     console.log(`  ${cl}  (${q.length})`)

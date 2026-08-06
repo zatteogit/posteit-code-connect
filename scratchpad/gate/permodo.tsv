@@ -1,0 +1,180 @@
+# Legami PER MODO che VARIANO, per famiglia. Prodotto da tools/gate/dump_permodo.js
+# (una chiamata use_figma per page, 06/08). Colonne:
+#   nome  page  nodi  nResponsive  nAltreCollection  variabiliResponsive
+# `nResponsive` conta le variabili della collection `Responsive` i cui valori
+# DIFFERISCONO fra i modi. Zero e' la prova che la famiglia non risponde al
+# breakpoint per variabile; `nAltreCollection` > 0 con nResponsive = 0 vuol dire
+# che risponde al TEMA e non al breakpoint — due diagnosi diverse.
+# Conta due carrier: i `boundVariables` dei nodi E gli alias sulle PROPERTY delle
+# istanze (`componentProperties[k].boundVariables.value`). Il secondo e' il carrier
+# preferito da questo progetto e il meno visibile: aggiunge esattamente due righe
+# — `button-group/default` (component/button/group/responsive-size) e `header`
+# (component/header/cta/label) — e la prima era accusata di non rispondere affatto.
+nome	page	nodi	nResponsive	nAltre	variabili
+Accordion/Default	Containment	56	1	0	component/accordion/padding-x
+.building-blocks/accordion/item	Containment	47	1	0	component/accordion/padding-x
+.atom/accordion/indicator	Containment	20	0	0
+.atom/accordion-header/VOL/open/true	Containment	6	0	0
+.atom/accordion-header/closed/lg	Containment	6	0	0
+Card/simple/default	Containment	42	9	6	tech/container/min-width,tech/grid/width/content/col-12,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color,component/card/default/panel-padding
+Card/simple/icon	Containment	366	8	6	tech/grid/width/content/col-12,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color,component/card/default/panel-padding
+Card/bg/default	Containment	1448	6	1	tech/grid/width/content/col-6,tech/container/inner-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color,tech/grid/width/content/col-8,tech/container/inner-min-width
+Card/bg/config-01	Containment	2656	5	6	tech/grid/width/content/col-6,tech/container/inner-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color,tech/container/inner-min-width
+Card/bg/stretch	Containment	328	4	1	component/card/default/stretch-min-width,component/card/default/stretch-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color
+Card/bg/config-01-stretch	Containment	2632	6	1	tech/grid/width/content/col-6,tech/container/inner-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color,tech/container/inner-min-width,component/card/default/stretch-max-width
+Card/picture/default	Containment	46	8	6	component/card/default/stretch-max-width,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color,component/card/default/panel-padding
+Card/picture/stretch	Containment	94	3	6	component/card/default/stretch-max-width,semantic/elevation/responsive/border-color,component/card/default/panel-padding
+Card/reactive/default	Containment	59	7	6	tech/grid/width/content/col-12,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color
+Card/reactive/icon	Containment	64	8	6	component/card/default/stretch-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color
+Card/detailed/bg	Containment	527	9	6	tech/grid/width/content/col-12,semantic/elevation/responsive/border-color,component/card/default/panel-padding,tech/grid/width/content/col-4,component/card/detailed/advantage-margin,component/card/detailed/advantage-has-border-left,component/card/detailed/advantage-border-distance,component/card/detailed/advantage-padding-top,component/card/detailed/advantage-padding-bottom
+Card/detailed/bg-stretch	Containment	50	3	6	tech/grid/width/content/col-12,semantic/elevation/responsive/border-color,component/card/default/panel-padding
+Card/trendy/single	Containment	230	1	6	tech/grid/width/content/col-12
+Card/trendy/stretch	Containment	56	2	6	tech/container/min-width,tech/grid/width/content/col-12
+Card/call/default	Containment	374	6	1	tech/container/inner-min-width,tech/container/inner-max-width,component/card/default/panel-padding,semantic/elevation/responsive/border-color,component/card/call/number/has-border-left,component/card/call/number/padding-left
+Card/comparison/default	Containment	56	7	6	semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color,component/card/default/panel-padding
+.building-blocks/card/details-content	Containment	506	9	6	tech/grid/width/content/col-12,component/card/default/panel-padding,semantic/elevation/responsive/border-color,tech/grid/width/content/col-4,component/card/detailed/advantage-margin,component/card/detailed/advantage-has-border-left,component/card/detailed/advantage-border-distance,component/card/detailed/advantage-padding-top,component/card/detailed/advantage-padding-bottom
+.building-blocks/media/trendy/subject	Containment	2	0	0
+.building-blocks/media/trendy/background	Containment	4	0	0
+.building-blocks/media/picture/image	Containment	7	0	0
+.building-blocks/media/detailed/image/vertical	Containment	6	0	0
+.building-blocks/media/detailed/image/wide	Containment	2	0	0
+.building-blocks/advantage-detail-spec/contenitore	Containment	129	7	1	component/card/detailed/advantage-margin,component/card/detailed/advantage-has-border-left,component/card/detailed/advantage-border-distance,component/card/detailed/advantage-padding-top,component/card/detailed/advantage-padding-bottom,component/level-range/value/padding-x-active,component/level-range/value/padding-x
+.building-blocks/level-range	Containment	17	2	1	component/level-range/value/padding-x-active,component/level-range/value/padding-x
+.atom/offer-box	Containment	6	0	1
+.atom/level-range/value	Containment	6	2	1	component/level-range/value/padding-x-active,component/level-range/value/padding-x
+.pattern/card/wizard	Containment	752	1	1	semantic/elevation/responsive/border-color
+.pattern/card/picture/mosaic	Containment	92	2	6	component/card/default/stretch-max-width,semantic/elevation/responsive/border-color
+.pattern/card/picture/mosaic-stretch	Containment	92	2	6	component/card/default/stretch-max-width,semantic/elevation/responsive/border-color
+.pattern/card/news	Containment	18	5	2	semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color
+.pattern/card/appointment/office	Containment	42	7	8	component/card/default/panel-padding,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color
+.pattern/card/appointment/consultant	Containment	37	7	8	component/card/default/panel-padding,semantic/elevation/responsive/border-color,semantic/elevation/responsive/drop-shadow/offset-x,semantic/elevation/responsive/drop-shadow/offset-y,semantic/elevation/responsive/drop-shadow/blur,semantic/elevation/responsive/drop-shadow/spread,semantic/elevation/responsive/drop-shadow/color
+Tile/Default	Containment	122	2	1	component/tile/padding,component/tile/row/padding-right-actions
+.building-blocks/tile/content	Containment	112	1	1	component/tile/row/padding-right-actions
+.building-blocks/tile/field	Containment	10	0	0
+.atom/divider/separator	Containment	3	0	0
+Media/Default	Containment	5	0	0
+Embed/Video	Containment	3	0	0
+Object related/Default	Containment	11	0	0
+Box summary/Default	Containment	51	0	0
+.building-blocks/summary/field	Containment	3	0	0
+box-message/frame	Containment	130	0	2
+.pattern/password/requirements	Containment	184	0	0
+list/file/item	Containment	37	0	3
+box-message/rack/custom	Containment	28	1	2	component/card/detailed/advantage-padding-top
+password/requirement	Containment	10	0	0
+list/file	Containment	30	0	3
+.icon/link/document	Containment	3	0	0
+.icon/link/arrow-forward	Containment	3	0	0
+link/default	Action	16	0	0
+link/lever	Action	21	0	1
+link/icon	Action	4	0	0
+button-group/default	Action	28	1	5	component/button/group/responsive-size
+button-group/chip	Action	64	0	0
+.atom/button-group/chip/multiple	Action	24	0	0
+.atom/button-group/chip/single	Action	40	0	0
+button/default/on-light	Action	108	0	7
+button/icon/on-light	Action	138	0	6
+button/text/on-white	Action	111	0	5
+button/text/on-light	Action	111	0	1
+button/text/on-brand	Action	21	0	0
+List/Default	Data display	166	0	3
+.building-blocks/list/item	Data display	98	0	3
+Table/Default	Data display	168	0	0
+Figure/Table	Data display	88	0	0
+.building-blocks/table/row	Data display	364	0	0
+.building-blocks/table/row-bordered	Data display	312	0	0
+.building-blocks/table/responsive-viewport	Data display	176	0	0
+.atom/table/figcaption	Data display	15	0	0
+.atom/table/caption	Data display	16	1	0	component/table/caption/show-top-border
+Social bar/Default	Data display	14	0	0
+progress-bar	Feedback	17	0	0
+stepper	Feedback	10	1	1	component/feedback/stepper/margin-top
+progress-bar-circle	Feedback	25	0	0
+progress-livello-profilo	Feedback	16	3	0	tech/grid/width/container/col-4,tech/container/min-width,tech/container/max-width
+progress-bar/divider	Feedback	2	0	0
+progress-bar/item	Feedback	16	0	0
+steps	Feedback	37	0	0
+.atom/steps/item	Feedback	36	0	0
+.atom/tag	Feedback	14	0	1
+box-message/default/large	Feedback	74	1	6	component/feedback/message/margin-bottom
+box-message/default/medium	Feedback	140	1	4	component/feedback/message/max-width
+.atom/message/state	Feedback	16	0	0
+box-message/default/small	Feedback	37	0	1
+select	Input	152	0	1
+slider	Input	34	0	0
+.atom/slider-items/label-container	Input	2	0	0
+.atom/slider-item/track	Input	6	0	0
+.atom/slider-item	Input	8	0	0
+text-field/text-field	Input	382	0	1
+text-field/OTP	Input	189	0	1
+text-field/search	Input	30	0	4
+text-area/text-area	Input	121	0	1
+.atom/input/state	Input	12	0	0
+.atom/input/OTP	Input	30	0	1
+.atom/text-input/input-field/prefix	Input	8	0	1
+toggle/boxed-group	Input	512	0	1
+toggle/single/switch	Input	80	0	1
+toggle/single/checkbox-radio	Input	104	0	1
+toggle/element/switch	Input	28	0	0
+toggle/element/checkbox-radio	Input	18	0	0
+square-control	Input	20	0	1
+toggle/group	Input	20	0	1
+file-upload	Input	37	0	3
+breadcrumbs	Navigation	12	0	1
+.atom/breadcrumbs-item	Navigation	28	1	1	component/breadcrumb/item/max-width
+list/content	Navigation	13	0	0
+.atom/list/content-item	Navigation	13	0	0
+pagination	Navigation	21	0	0
+.atom/pagination/control	Navigation	12	0	0
+.atom/pagination/item	Navigation	8	0	0
+tab/tab	Navigation	115	0	0
+.atom/tab/tab-item	Navigation	7	0	0
+.atom/tab/line	Navigation	2	0	0
+.atom/tab/vertical-item	Navigation	12	0	0
+tab/vertical	Navigation	14	0	0
+.atom/top-menu-item	Navigation	22	0	1
+.atom/user	Navigation	18	1	2	component/header/main/username-max-width
+header/cart-bar	Navigation	34	4	0	tech/viewport/min-width,tech/viewport/max-width,tech/container/min-width,tech/container/max-width
+header	Navigation	241	12	5	tech/viewport/min-width,tech/viewport/max-width,tech/container/min-width,tech/container/max-width,component/header/top/show-collapsed-nav,component/header/top/show-extended-nav,component/header/main/container-height,component/header/logo/width,component/header/main/logo-height,component/header/main/show-left-group,component/header/slim/show-action-back,component/header/cta/label
+Offcanvas/Default	Navigation	20	0	0
+.building-blocks/drilldown/item	Navigation	18	0	0
+.building-blocks/drilldown/separator	Navigation	4	0	0
+drilldown/layer	Navigation	19	0	0
+popover	Overlays	20	0	0
+Modal	Overlays	180	3	3	tech/viewport/min-width,tech/viewport/min-height,tech/viewport/max-width
+.atom/modal-header	Overlays	8	0	1
+.atom/carousel-servizio/sm-xs	Section	13	0	0
+carousel-servizi	Section	237	2	0	tech/container/min-width,tech/container/max-width
+.atoms/carousel-b	Section	20	0	0
+.atoms/carousel-b-item	Section	12	0	0
+.atoms/carousel-arrows	Section	27	0	0
+abstract/my-poste	Section	85	5	4	component/abstract/padding-top,tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/grid/width/content/col-5
+abstract/default-12col	Section	76	6	3	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/grid/width/container/col-7
+abstract/default-6col	Section	76	7	3	component/abstract/padding-top,component/abstract/padding-bottom,tech/grid/width/content/col-6,tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/grid/width/container/col-6
+abstract/myposte-conti	Section	80	5	2	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/min-width,tech/container/min-width,tech/container/max-width
+abstract/login	Section	52	6	1	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/min-width,tech/viewport/max-width,tech/container/min-width,tech/container/max-width
+abstract/search	Section	46	4	2	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/viewport/default-width
+abstract/myposte-bacheca	Section	199	6	5	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/viewport/default-width
+abstract/registrazione-prelogin	Section	66	8	1	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/default-width,tech/viewport/max-width,tech/container/min-width,tech/container/max-width,component/abstract/subtitle/font-size,component/abstract/subtitle/line-height
+abstract/vol	Section	221	4	1	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/viewport/default-width
+abstract/logo-Postepay+text	Section	20	4	0	component/abstract/padding-top,component/abstract/padding-bottom,tech/viewport/min-width,tech/viewport/max-width
+.building-blocks/advantage-detail-spec/riga	Section	13	0	1
+.building-blocks/advantage-detail-spec/boxed	Section	25	1	1	component/advantage-detail-spec/boxed/padding-y
+hero/scheda-prodotto/base	Section	51	5	3	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,component/abstract/subtitle/font-size,component/abstract/subtitle/line-height
+hero/scheda-prodotto/elenco	Section	206	16	3	tech/viewport/min-width,tech/container/min-width,tech/grid/width/content/col-6,component/abstract/hero-heading/letter-spacing,component/abstract/hero-heading/font-size,component/abstract/hero-heading/line-height,component/abstract/subtitle/font-size,component/abstract/subtitle/line-height,component/card/detailed/advantage-margin,component/card/detailed/advantage-has-border-left,component/card/detailed/advantage-border-distance,component/card/detailed/advantage-padding-top,component/card/detailed/advantage-padding-bottom,tech/viewport/default-width,tech/grid/width/container/col-6,component/card/detailed/padding-h
+hero/scheda-prodotto/boxed	Section	108	9	3	tech/viewport/default-width,tech/viewport/min-width,tech/container/min-width,tech/container/max-width,component/abstract/hero-heading/letter-spacing,component/abstract/hero-heading/font-size,component/abstract/hero-heading/line-height,tech/grid/width/content/col-6,component/advantage-detail-spec/boxed/padding-y
+hero/scheda-prodotto/tabella	Section	108	7	3	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,component/abstract/hero-heading/letter-spacing,component/abstract/hero-heading/font-size,component/abstract/hero-heading/line-height,tech/grid/width/content/col-6
+hero-homepage	Section	129	8	4	tech/viewport/min-width,tech/viewport/max-width,tech/grid/width/container/col-12,tech/grid/width/content/col-7,component/abstract/hero-heading/letter-spacing,component/abstract/hero-heading/font-size,component/abstract/hero-heading/line-height,component/advantage-detail-spec/boxed/padding-y
+Footer	Section	252	5	1	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/grid/width/content/col-2,tech/viewport/max-width
+Footer-MiCo	Section	280	4	1	tech/viewport/min-width,tech/container/min-width,tech/container/max-width,tech/viewport/max-width
+.atoms/social-icons	Section	18	0	0
+OTP-item	Section	2	0	0
+codice_OTP	Section	16	0	1
+outcome	Section	224	1	4	component/card/default/panel-padding
+pill-showcase	Section	150	4	6	semantic/elevation/responsive/border-color,component/main/section/shadow,tech/container/inner-min-width,tech/container/inner-max-width
+.atom/pill-showcase/image	Section	24	0	0
+banner-campagna	Section	234	6	6	tech/container/inner-min-width,tech/container/inner-max-width,component/banner/campaign/elevation-blur,component/banner/campaign/elevation-spread,tech/container/min-width,tech/container/max-width
+cosa-ti-serve	Section	163	3	4	tech/container/min-width,tech/container/inner-min-width,tech/container/inner-max-width
+media-wizard	Section	200	0	1
+main-pills	Section	816	4	1	component/card/default/panel-padding,tech/container/min-width,tech/container/inner-min-width,tech/container/inner-max-width
+box-message/head-my-poste	Section	31	1	3	tech/grid/width/content/col-5

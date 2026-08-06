@@ -7828,3 +7828,110 @@ della modifica, quindi **nessuna istanza esistente si muove**.
 > una tecnica, l'altra è il fatto — e il fatto aveva un secondo carrier, per modo. È la
 > domanda «quale carrier» dell'atto 102, portata un passo più in là: non solo *valore o
 > variante*, ma **quale delle proprietà che producono lo stesso risultato è pilotabile**.
+
+---
+
+## Centoquindicesimo (06/08): la misura dopo le ancore, e il test che accusava il portatore migliore
+
+Chiuso il giro «misura → cambia → **rimisura**», che fin qui era rimasto a due terzi. Kit
+rimisurato alle quattro larghezze con le ancore rifatte, `riflusso` e `scatti` rieseguiti.
+
+### Il delta grezzo
+
+| | prima | dopo |
+|---|---|---|
+| famiglie misurate | 84 | **85** |
+| rifluiscono | 43 | 42 |
+| impaginazione ferma | 44 | **46** |
+| MANCA | 20 | **6** |
+| DI TROPPO | 2 | 2 |
+| DIVERSO | 5 | 5 |
+
+Tre voci escono per merito delle ancore nuove — `button-group/chip`, `.atom/divider/separator`,
+`.atoms/carousel-arrows` passano da «rifluisce» a «impaginazione ferma», cioè il riflusso che
+il rapporto vedeva era di un elemento che non era il loro. E `.building-blocks/tile/content`
+cambia asse da `xs | sm | md-lg` (con il sospetto «solo la scatola») a **`xs-sm | md-lg`
+misurato sui discendenti**: l'ancora vecchia puntava alla colonna addon, la nuova alla riga.
+
+### Il difetto vero: `MANCA` misurava la presenza di un asse *variante*
+
+Le altre undici voci non sono uscite per l'ancora. Sono uscite perché **il test era sbagliato**,
+ed è il difetto già scritto in PIANO dopo l'atto 103, qui finalmente *eseguito* invece che
+annotato. `scatti.mjs` decideva «la famiglia distingue i breakpoint?» cercando fra i nomi delle
+varianti una `breakpoint=…`. La gerarchia dei portatori di questo progetto dice **modo prima di
+slot prima di variante**: una famiglia che risponde con variabili per modo risponde nel modo
+*giusto*, e finiva nella stessa riga di una che non risponde affatto — con un rimedio suggerito
+che l'avrebbe peggiorata.
+
+Misurato (`tools/gate/dump_permodo.js`, una chiamata per page, esito in
+`scratchpad/gate/permodo.tsv`): delle 17 accusate, **10 rispondono già per modo** — le card con
+`component/card/default/panel-padding` e l'ombra `semantic/elevation/responsive/*`, le due
+`level-range` con `component/level-range/value/padding-x{,-active}`, `Tile/Default` e
+`tile/content` con `component/tile/row/padding-right-actions`, `advantage-detail-spec/boxed`
+con il suo `padding-y`. Ora hanno una classe loro, **PER MODO**, che dice la cosa vera: il
+carrier c'è, resta da verificare che partizioni come il kit.
+
+### Il carrier migliore era anche il meno visibile
+
+Il censimento dei `boundVariables` dei nodi **non vede gli alias sulle property**. Un
+`setProperties({ Size: createVariableAlias(v) })` — la forma che questo progetto raccomanda
+per «cambia col breakpoint ma non è struttura» — si legge in
+`instance.componentProperties[k].boundVariables.value`, e nient'altro lo riporta. Con la sola
+lettura dei nodi, `button-group/default` risultava **muto**: risponde invece con
+`component/button/group/responsive-size` (`xs·xs·default·default`, cioè esattamente la
+partizione `xs-sm | md-lg` che il kit rende). Aggiunto il secondo carrier al censimento, il
+delta su tutto il file è di **due sole famiglie** — `button-group/default` e `header`
+(`component/header/cta/label`) — e la prima era accusata di non rispondere affatto.
+
+> **Un censimento che guarda un carrier solo accusa chi usa quello preferito.** Il costo non è
+> simmetrico: un falso «non risponde» non produce una riga di rapporto in più, produce
+> l'istruzione di *costruire varianti dove il lavoro è già fatto* — cioè di disfare la
+> soluzione migliore. Prima di contare le assenze, elenca **tutti** i posti in cui la presenza
+> potrebbe stare.
+
+### Le sei rimaste, guardate una per una
+
+Nessuna è quello che l'etichetta diceva.
+
+| famiglia | misura | esito |
+|---|---|---|
+| `progress-bar/item` | nessuna proprietà CSS cambia; scatola 20/20/20/22,73 (era 20/20,75/27,61/28,33) | **artefatto**: larghezza scritta dal JS in percentuale, confermato dalla seconda misura |
+| `Embed/Video` | cambia solo `padding-bottom` (178,31 → 376,88 → 410,23 → 504) | **artefatto**: è l'hack 56,25% del rapporto 16:9, cioè la scatola travestita da proprietà |
+| `slider` | nessuna proprietà CSS; un discendente 75,25 (xs·sm) → 218,5 (md·lg) | da guardare: salto reale, ma dell'impaginazione interna |
+| `text-field/OTP` | nessuna proprietà CSS; un figlio 317 fluido a xs → 299 fisso da sm | reale, ed è `.form-inline` di Bootstrap che diventa inline a ≥768 |
+| `breadcrumbs` | reso a **due sole larghezze**; fra 992 e 1200 nessuna proprietà cambia | **non giudicabile** a quattro bande; e il carrier del taglio sta nell'atomo |
+| `Table/Default` | bordo 0 a xs, 1 `#C6C6C9` da sm | **il difetto non è suo** — vedi sotto |
+
+`breadcrumbs`: il sottoalbero monta tre istanze di `.atom/breadcrumbs-item` tutte con
+`trim=false`, e la variabile per modo `component/breadcrumb/item/max-width` vive sulla variante
+`trim=true`, che nella composizione non compare. Il kit tronca per breakpoint
+(`breadcrumb-xs-trim-a`, `-sm-trim-a`, `-md-trim-b`): quello che manca non è una variante del
+padre, è il **legame del booleano `trim` al modo**.
+
+### `Table/Default`: il bordo non cambia, cambia di proprietario
+
+L'unica voce che sembrava certa. Misurato sul DOM, `.table.table-bordered` ha bordo **nullo a
+375** e **1px `#C6C6C9` da 768**; la regola è di Bootstrap,
+`.table-responsive > .table-bordered { border: 0 }` dentro
+`@media screen and (max-width: 767px)` — e nel kit **tutti e dodici** i `.table-bordered` di
+produzione stanno dentro `.table-wrap.table-responsive`, quindi la regola si applica sempre.
+
+Sembrava un asse mancante della tabella. La sonda sul contenitore dice altro: a **xs** il
+wrapper porta `border: 1/2/1/1 #dddddd`, da **sm in poi non ha bordo**. Nella stessa media
+query Bootstrap scrive `.table-responsive { border: 1px solid #ddd }`. **La cornice non
+compare e non sparisce: passa dalla tabella al contenitore di scorrimento.** Nessuna delle due
+famiglie da sola può esprimerlo, ed è la ragione per cui `Table/Default` non ha bisogno di un
+asse mentre `.building-blocks/table/responsive-viewport` ha bisogno del bordo a xs — la stessa
+famiglia che il rapporto elenca fra le **non misurabili** («elemento diverso fra le larghezze»),
+che era il sintomo giusto letto come un limite dello strumento.
+
+Chiusa per strada anche una voce di backlog: il filetto di scorrimento è
+`.table-responsive.table-overflow-{start,end} { border-{left,right}: 2px solid #E47701 }`
+(core.css 11796-11802), e **non è responsive**: è uno stato JS che compare finché la tabella
+sborda. Il `2` che la sonda legge sul lato destro a xs è quello.
+
+> **Un difetto attribuito a una famiglia può essere una proprietà della coppia.** La misura
+> diceva «la tabella perde il bordo»; la frase completa è «lo cede al wrapper». Quando la
+> proprietà misurata è *conservata* fra due elementi — sparisce da uno e compare sull'altro —
+> il modello giusto non sta in nessuno dei due presi da solo, e chiedere allo strumento di
+> attribuirla a uno è chiedergli la risposta sbagliata con più precisione.

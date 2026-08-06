@@ -1459,6 +1459,38 @@ E il difetto di test che ne esce, che vale per tutte e venti:
 (due su tre non reggevano), poi *risponde già ai modi?*, poi *il carrier giusto è un valore
 per modo o davvero una variante?*. Solo l'ultimo caso costruisce varianti.
 
+### Rimisura del 06/08 (atto 115): MANCA 20 → **6**, e nessuna delle sei è quello che dice
+
+Il difetto di test qui sopra è stato **eseguito**, non più solo annotato: `scatti.mjs` legge
+ora `scratchpad/gate/permodo.tsv` (da `tools/gate/dump_permodo.js`) e distingue **MANCA** —
+né varianti né legami per modo — da **PER MODO**, che sono **10 famiglie** che rispondevano
+già col carrier giusto. Il censimento conta due carrier: i `boundVariables` dei nodi **e** gli
+alias sulle property (`componentProperties[k].boundVariables.value`), che da soli spostano
+`button-group/default` da «muto» a «risponde con `component/button/group/responsive-size`».
+
+Delta completo: famiglie misurate 84 → 85, rifluiscono 43 → 42, impaginazione ferma 44 → 46,
+DI TROPPO 2, DIVERSO 5 (invariati).
+
+**Le 6 di MANCA, con l'esito della lettura a mano** (dettaglio e prove nell'atto 115):
+
+| famiglia | esito | lavoro |
+|---|---|---|
+| `progress-bar/item` | artefatto: larghezza scritta dal JS in percentuale | ✅ nessuno |
+| `Embed/Video` | artefatto: `padding-bottom: 56,25%` del rapporto 16:9 | ✅ nessuno |
+| `breadcrumbs` | reso a due sole larghezze → **non giudicabile**; il carrier del taglio sta su `.atom/breadcrumbs-item` (`component/breadcrumb/item/max-width`, per modo) ma la composizione monta solo istanze `trim=false` | legare il booleano `trim` al modo |
+| `Table/Default` | il bordo **non cambia, cambia di proprietario**: sotto 768 passa dalla tabella al wrapper di scorrimento | **nessun asse sulla tabella**; il bordo a xs va su `.building-blocks/table/responsive-viewport` |
+| `text-field/OTP` | reale: `.form-inline` diventa inline a ≥768, un figlio passa da fluido 317 a fisso 299 | da modellare |
+| `slider` | reale ma interno: un discendente 75,25 (xs·sm) → 218,5 (md·lg) | da guardare |
+
+Chiusa per strada la voce di backlog sul filetto di scorrimento: è
+`.table-responsive.table-overflow-{start,end} { border-{left,right}: 2px solid #E47701 }`
+(core.css 11796-11802), **stato JS e non breakpoint** — compare finché la tabella sborda.
+
+**Aperto (costo S, priorità media)**: le tre righe di lavoro qui sopra —
+`table/responsive-viewport` (bordo 1px `#dddddd` a xs + i due stati di overflow a 2px
+`#E47701`), `breadcrumbs/trim` legato al modo, `text-field/OTP` e `slider`. E la verifica che
+le **10 PER MODO** partizionino come il kit, che il rapporto sa porre ma non decidere.
+
 ### Stato dopo l'atto 100 (06/08) — leggere prima di eseguire l'elenco qui sopra
 
 **I dump sono freschi**, con un pezzo di strada in più: `dump_geometria.js` sfondava i

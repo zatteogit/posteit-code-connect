@@ -548,8 +548,33 @@ rifluisce al settimo livello e ha 169 istanze vive**, ed era in cima ai «di tro
 - **Una guardia che ricalcola ciò che hai già contato non è ridondanza**: su `tab/tab` avevo
   scritto «4 varianti da tenere», erano 2, e lo script si è rifiutato.
 
+**Rimisurato il 06/08 con le ancore nuove** (atto 115): **MANCA 20 → 6**, e delle 17 accusate
+**10 rispondevano già per modo**. Il difetto era il test: `scatti.mjs` cercava un asse
+*variante* (`breakpoint=…` nei nomi) e chiamava «non risponde» chi rispondeva col carrier
+**preferito**. Ora legge `scratchpad/gate/permodo.tsv` (`tools/gate/dump_permodo.js`) e ha una
+classe **PER MODO**. Delle 6 rimaste, due sono artefatti (`progress-bar/item` = larghezza JS in
+percentuale; `Embed/Video` = `padding-bottom: 56,25%`, la scatola travestita da proprietà), una
+non è giudicabile (`breadcrumbs`, resa a due sole larghezze), tre sono lavoro vero — elenco e
+prove in `PIANO.md`.
+
+> **Un censimento che guarda un carrier solo accusa chi usa quello migliore.** Gli alias sulle
+> property — `setProperties({ Size: createVariableAlias(v) })`, la forma raccomandata per «cambia
+> col breakpoint ma non è struttura» — **non stanno nei `boundVariables` del nodo**: si leggono
+> in `instance.componentProperties[k].boundVariables.value`. Senza quel secondo passaggio
+> `button-group/default` risultava muto e risponde invece con
+> `component/button/group/responsive-size`. Il costo dell'errore non è simmetrico: un falso «non
+> risponde» ordina di **costruire varianti dove il lavoro è già fatto**.
+
+> **Un difetto attribuito a una famiglia può essere una proprietà della coppia.**
+> `.table-bordered` perde il bordo sotto 768 (`.table-responsive > .table-bordered { border: 0 }`)
+> e nella stessa media query il wrapper lo acquista (`.table-responsive { border: 1px solid #ddd }`):
+> la cornice non compare e non sparisce, **passa dalla tabella al contenitore**. Quando una
+> proprietà è *conservata* fra due elementi, il modello giusto non sta in nessuno dei due presi da
+> solo. (Chiusa di conseguenza la voce sul filetto di scorrimento: `table-overflow-{start,end}`,
+> 2px `#E47701`, core.css 11796-11802 — **stato JS, non breakpoint**.)
+
 ⚠ **I dump `scratchpad/gate/*.json` sono vecchi** per le 14 famiglie collassate e per
-l'ancora corretta: rifarli è il primo passo del prossimo giro.
+l'ancora corretta: rifarli è il primo passo del prossimo giro. ✅ **fatti il 06/08.**
 
 ## Il dump che si tronca in silenzio (06/08, atto 100)
 

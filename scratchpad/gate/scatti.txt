@@ -1,10 +1,10 @@
 
-DOVE IL KIT CAMBIA — 84 famiglie misurate alle quattro larghezze
+DOVE IL KIT CAMBIA — 85 famiglie misurate alle quattro larghezze
 
   L'asse e' la partizione delle bande in cui le proprieta' del kit restano identiche.
   `xs | sm-md-lg` vuol dire: due varianti bastano, e la seconda copre tre bande.
 
-  xs-sm-md-lg                   49 famiglie
+  xs-sm-md-lg                   50 famiglie
   xs | sm-md-lg                 15 famiglie
       Card/bg/default
       .pattern/card/picture/mosaic
@@ -18,17 +18,17 @@ DOVE IL KIT CAMBIA — 84 famiglie misurate alle quattro larghezze
       .atom/level-range/value
       Card/detailed/bg-stretch
       box-message/rack/custom
-      .atom/divider/separator
       Table/Default
       .building-blocks/advantage-detail-spec/boxed
+      .building-blocks/advantage-detail-spec/riga
   xs | sm | md-lg                7 famiglie
-      abstract/myposte-bacheca
       abstract/myposte-conti
+      abstract/myposte-bacheca
       abstract/vol
+      hero/scheda-prodotto/tabella
       hero/scheda-prodotto/base
       hero/scheda-prodotto/elenco
       hero/scheda-prodotto/boxed
-      hero/scheda-prodotto/tabella
   sm-md-lg                       3 famiglie
       Card/simple/icon
       list/content
@@ -60,29 +60,27 @@ PARTIZIONI NON CONTIGUE — 1
   .atoms/carousel-b-item
       contigua: xs | sm | md | lg        classi di valore: xs | sm+lg | md
 
-ASSE BREAKPOINT: FIGMA ⇄ KIT — 27 famiglie disallineate
+ASSE BREAKPOINT: FIGMA ⇄ KIT — 24 famiglie disallineate
 
-  MANCA  (20)
-      Card/simple/icon                               il kit cambia (sm | md-lg) e la famiglia non ha un asse breakpoint
-      .pattern/card/news                             il kit cambia (xs | sm | md | lg) e la famiglia non ha un asse breakpoint
-      button-group/default                           il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      Card/comparison/default                        il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      button-group/chip                              il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      progress-bar/item                              il kit cambia (xs-sm | md | lg) e la famiglia non ha un asse breakpoint  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
-      Card/simple/default                            il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      Card/picture/default                           il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      .building-blocks/level-range                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      .atom/level-range/value                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      Tile/Default                                   il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      .building-blocks/tile/content                  il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
-      .atom/divider/separator                        il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      Embed/Video                                    il kit cambia (xs | sm | md | lg) e la famiglia non ha un asse breakpoint
-      .atoms/carousel-arrows                         il kit cambia (xs | sm | md-lg) e la famiglia non ha un asse breakpoint
-      slider                                         il kit cambia (xs-sm | md-lg) e la famiglia non ha un asse breakpoint
-      text-field/OTP                                 il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
-      breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha un asse breakpoint
-      .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg) e la famiglia non ha un asse breakpoint
+  MANCA  (6)
+      progress-bar/item                              il kit cambia (xs-sm-md | lg) e la famiglia non ha ne' varianti ne' legami per modo  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura
+      Embed/Video                                    il kit cambia (xs | sm | md | lg) e la famiglia non ha ne' varianti ne' legami per modo
+      slider                                         il kit cambia (xs-sm | md-lg) e la famiglia non ha ne' varianti ne' legami per modo
+      text-field/OTP                                 il kit cambia (xs | sm-md-lg) e la famiglia non ha ne' varianti ne' legami per modo (1 legami, ma di un'altra collection: tema, non breakpoint)
+      Table/Default                                  il kit cambia (xs | sm-md-lg) e la famiglia non ha ne' varianti ne' legami per modo
+      breadcrumbs                                    il kit cambia (md | lg) e la famiglia non ha ne' varianti ne' legami per modo (1 legami, ma di un'altra collection: tema, non breakpoint)
+  PER MODO  (11)
+      Card/simple/icon                               il kit cambia (sm | md-lg); nessuna variante, ma 8 variabili per modo (tech/grid/width/content/col-12, semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x, …) — verificare che partizionino come il kit
+      .pattern/card/news                             il kit cambia (xs | sm | md | lg); nessuna variante, ma 5 variabili per modo (semantic/elevation/responsive/drop-shadow/offset-x, semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur, …) — verificare che partizionino come il kit
+      button-group/default                           il kit cambia (xs | sm | md-lg); nessuna variante, ma 1 variabili per modo (component/button/group/responsive-size) — verificare che partizionino come il kit
+      Card/comparison/default                        il kit cambia (xs | sm | md-lg); nessuna variante, ma 7 variabili per modo (semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x, semantic/elevation/responsive/drop-shadow/offset-y, …) — verificare che partizionino come il kit
+      Card/simple/default                            il kit cambia (xs | sm-md-lg); nessuna variante, ma 9 variabili per modo (tech/container/min-width, tech/grid/width/content/col-12, semantic/elevation/responsive/border-color, …) — verificare che partizionino come il kit
+      Card/picture/default                           il kit cambia (xs | sm-md-lg); nessuna variante, ma 8 variabili per modo (component/card/default/stretch-max-width, semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x, …) — verificare che partizionino come il kit
+      .building-blocks/level-range                   il kit cambia (xs | sm | md-lg); nessuna variante, ma 2 variabili per modo (component/level-range/value/padding-x-active, component/level-range/value/padding-x) — verificare che partizionino come il kit
+      .atom/level-range/value                        il kit cambia (xs | sm-md-lg); nessuna variante, ma 2 variabili per modo (component/level-range/value/padding-x-active, component/level-range/value/padding-x) — verificare che partizionino come il kit
+      Tile/Default                                   il kit cambia (xs | sm | md-lg); nessuna variante, ma 2 variabili per modo (component/tile/padding, component/tile/row/padding-right-actions) — verificare che partizionino come il kit
+      .building-blocks/tile/content                  il kit cambia (xs-sm | md-lg); nessuna variante, ma 1 variabili per modo (component/tile/row/padding-right-actions) — verificare che partizionino come il kit
+      .building-blocks/advantage-detail-spec/boxed   il kit cambia (xs | sm-md-lg); nessuna variante, ma 1 variabili per modo (component/advantage-detail-spec/boxed/padding-y) — verificare che partizionino come il kit
   DI TROPPO  (2)
       list/content                                   1 varianti di breakpoint (lg-md-sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
       box-message/default/large                      1 varianti di breakpoint (sm) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione
@@ -107,7 +105,7 @@ NON MISURABILI — 3
   L'altezza e' tenuta FUORI dalla firma: su un contenitore segue il contenuto,
   e includerla farebbe risultare "cambiato" ogni riflusso di testo. Con l'altezza
   dentro, le partizioni sarebbero:
-      xs-sm-md-lg                  34
+      xs-sm-md-lg                  35
       xs | sm | md | lg            20
       xs | sm | md-lg              11
       xs | sm-md-lg                11
