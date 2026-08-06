@@ -83,6 +83,27 @@ const eqColore = (a, b) => (trasparente(a) && trasparente(b)) ? true : (!a || !b
 const canali = c => { const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return m ? [+m[1], +m[2], +m[3]] : null }
 const deltaColore = (a, b) => { const x = canali(a), y = canali(b); return (x && y) ? Math.max(...x.map((v, i) => Math.abs(v - y[i]))) : null }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LE FAMIGLIE IN CUI IL MODO CAMBIA L'ALBERO, NON SOLO I VALORI.
+//
+// In questo file 20 variabili BOOLEAN su 31 variano fra i modi, e alcune sono
+// legate alla `visible` dei nodi: l'header mostra la nav compressa a xs/sm e
+// quella estesa a md/lg, le card fanno comparire il bordo sinistro da sm, la
+// didascalia di tabella ha il bordo superiore SOLO a xs.
+//
+// Il dump di geometria legge al modo di DEFAULT della collection (`xs`), quindi
+// per queste famiglie non sta leggendo valori diversi: sta leggendo un ALBERO
+// diverso — nodi che a un altro breakpoint non esistono, e nodi che a un altro
+// breakpoint esisterebbero e qui non ci sono. Una differenza che ne esce puo'
+// essere interamente un artefatto del modo.
+//
+// Finche' il dump non sa fissare il modo (serve `setExplicitVariableModeForCollection`
+// su un frame contenitore, la stessa tecnica delle anteprime dell'header), queste
+// righe si MARCANO. Marcarle e' meno che risolverle, ed e' molto piu' che
+// lasciarle indistinguibili dalle altre.
+const fvis = join(DUMPS, 'visibilita-per-modo.json')
+const modoSensibili = existsSync(fvis) ? new Set(Object.keys(JSON.parse(readFileSync(fvis, 'utf8')).famiglie)) : new Set()
+
 const righe = []
 const perFamiglia = []
 const sospese = []
@@ -365,7 +386,9 @@ if (conDiff.length) {
   const perFam = new Map()
   for (const r of conDiff) { if (!perFam.has(r.nome)) perFam.set(r.nome, []); perFam.get(r.nome).push(r) }
   for (const [nome, rs] of perFam) {
-    console.log(`  ${nome}   \`${rs[0].sel}\`  ${rs[0].pagina}`)
+    console.log(`  ${nome}${modoSensibili.has(nome) ? '  ⚠ MODO' : ''}   \`${rs[0].sel}\`  ${rs[0].pagina}`)
+    if (modoSensibili.has(nome)) console.log(`      ⚠ in questa famiglia il MODO cambia quali nodi esistono (visibilita' legata a una booleana per modo):`)
+    if (modoSensibili.has(nome)) console.log(`        la geometria e' letta al modo xs, quindi una differenza qui puo' essere un artefatto del modo.`)
     for (const r of rs) {
       console.log(`      variante piu' vicina: ${r.variante}  (su ${r.varianti} gruppi${r.prof ? `, scatola a profondità ${r.prof}` : ''})`)
       for (const d of r.diff) console.log(`        · ${d}`)

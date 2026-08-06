@@ -6619,3 +6619,44 @@ soffio.
 
 **Bilancio della giornata sulle ancore: da 66 a 87.** Il cancello dice 79 verde / 79 giallo
 / 9 rosso, con 83 ancore verificate contro il kit renderizzato e **zero rotte**.
+
+## Novantasettesimo atto (06/08): il modo non cambia i valori, cambia l'albero
+
+Osservazione dell'utente: in Figma l'header è un componente complesso, e molte cose
+vengono mostrate o nascoste **nei modi tramite variabili booleane**. Vero, e tocca un
+limite che avevo già dichiarato ma sottovalutato.
+
+Il dump di geometria legge le varianti al modo di **default della collection**, cioè `xs`.
+Per i token questo vuol dire leggere il valore sbagliato — l'ho corretto stamattina
+accoppiando il confronto a 375. Ma per una `visible` legata a una booleana per modo il
+significato è più forte: **non sto leggendo valori diversi, sto leggendo un albero
+diverso**. Nodi che a un altro breakpoint non esistono, e nodi che a un altro breakpoint
+esisterebbero e qui non ci sono.
+
+Misurato prima di preoccuparsene, e la misura ridimensiona *e* conferma:
+
+- **49 nodi su 21 745** hanno la `visible` legata a una variabile — lo 0,2%, in **7
+  famiglie**. Non è un problema del file: è un problema di sette componenti.
+- Ma **20 variabili BOOLEAN su 31 variano fra i modi**, quindi dove il meccanismo c'è, è
+  vivo.
+- `header` da solo ne ha **15**, e due delle sue variabili sono complementari:
+  `show-collapsed-nav` (vero a xs/sm) e `show-extended-nav` (vero a md/lg). **La barra
+  superiore dell'header è due alberi diversi**, non due configurazioni dello stesso.
+- Le altre sei sono più semplici e tutte dello stesso tipo: `advantage-has-border-left` e
+  `call/number/has-border-left` fanno comparire un bordo **da sm**;
+  `table/caption/show-top-border` ne fa comparire uno **solo a xs**.
+
+> **Una booleana per modo non è un valore per modo.** Un colore sbagliato si misura e si
+> corregge; un nodo che al modo letto non esiste non produce nessuna differenza — produce
+> un'**assenza**, e un'assenza in un confronto assomiglia a un accordo. È il verde falso
+> nella sua forma più difficile da vedere, perché non c'è niente da guardare.
+
+Registrato in `scratchpad/gate/visibilita-per-modo.json`, e `confronta.mjs` **marca** le
+sette famiglie quando compaiono fra le differenze, dicendo che la geometria è letta a xs e
+che quella riga può essere un artefatto del modo. Marcarle è meno che risolverle, ed è
+molto più che lasciarle indistinguibili dalle altre.
+
+La soluzione vera è nota e già usata in questo file per un'altra ragione: fissare il modo
+con `setExplicitVariableModeForCollection` su un frame contenitore — la stessa tecnica
+delle quattro colonne di anteprima dell'header. Applicarla al *dump* invece che alla
+*visualizzazione* è il lavoro che resta.
