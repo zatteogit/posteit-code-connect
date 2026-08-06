@@ -5881,3 +5881,84 @@ famiglie senza nessun template**, **11 solo-vetrina** (modale, slider, upload, O
 `square-control`, `toggles` — che un'ancora di produzione non ce l'hanno per costruzione),
 e il resto, che richiede la misura del kit famiglia per famiglia. Da qui in poi il costo
 per ancora smette di essere marginale, ed è la ragione per cui questa riga esiste.
+
+## Ottantacinquesimo atto (06/08): il confronto gira, e i suoi primi quattro difetti erano tutti suoi
+
+Chiuso il ciclo per cui il cancello era stato costruito. `misura_kit.mjs` misura il
+lato kit (padding, raggio ai quattro angoli, sfondo, bordo per lato, tipografia della
+prima riga di testo) per ogni famiglia con `@ancora`; `dump_geometria.js` fa il lato
+Figma, per variante; `confronta.mjs` li mette uno contro l'altro.
+
+Prima esecuzione: **116 gruppi difformi su 117**. Che non è un giudizio sul file — è il
+numero con cui uno strumento rotto si annuncia.
+
+> **Un tasso di difetto vicino al 100% è una diagnosi sullo strumento.** Vale come la
+> regola già scritta qui («se un numero migliora più di quanto hai scritto, hai rotto lo
+> strumento»), col segno invertito: se *tutto* è sbagliato, la cosa più probabile è che
+> sia sbagliata la domanda.
+
+**Quattro difetti, tutti della misura.**
+
+1. **La scatola dipinta più piccola della radice non è la scatola: è la decorazione.**
+   Su Action *tutte e dieci* le radici di variante sono trasparenti —
+   `button/default/on-light` è un frame 130×52 vuoto, e il rettangolo blu col raggio è
+   `wrap`, 128×50, un livello sotto. La ricerca in ampiezza scende finché trova un fill,
+   e su un componente **senza** sfondo il primo che trova è l'**icona**: `link/default`
+   risultava avere una scatola blu alta 14,38 confrontata con un `.btn` alto 24 e
+   trasparente. Ora la scatola deve occupare quasi tutta la radice; se non c'è, il
+   componente non ne ha una — «trasparente» è una risposta, non un buco.
+2. **Si confronta la famiglia, non ogni variante.** Il kit è misurato in *un punto*: un
+   elemento, uno stato, una taglia. La famiglia copre tutto lo spazio delle varianti, e
+   mettere `State=hover` contro l'enabled del kit lo fa differire **per costruzione**. La
+   domanda giusta è se l'elemento misurato sia **ritrovabile fra le varianti**; se nessuna
+   lo riproduce, si mostra quella che ci va più vicino, perché è quella che qualcuno ha
+   inteso come corrispondente. Da sola, questa correzione toglie 107 «differenze».
+3. **Il primo elemento non è il primo testo.** `querySelector('p, span, …, div')` su una
+   card restituisce il `div` d'involucro, che non ha testo proprio e quindi prende il
+   font **ereditato** — 16/24/400, il default del body — mentre la sonda Figma prende il
+   **titolo**. Il confronto metteva il titolo contro il default ereditato e produceva
+   `peso 600 vs kit 400` su quasi ogni famiglia. Ora si cerca il primo *nodo di testo*
+   non vuoto e se ne prende il genitore: `Card/bg/stretch` passa da «400» a `h2 24/36/700`.
+4. **L'altezza di un contenitore non è confrontabile.** Segue il contenuto, e il contenuto
+   dei due sistemi non è lo stesso: `Card/bg/stretch` fa 304 contro 454 e quel numero non
+   dice niente su nessuno dei due. Sono confrontabili i **controlli**, la cui altezza è
+   una proprietà del componente — e in questo kit stanno tutti sotto i 64px.
+
+E due normalizzazioni che sono misure già fatte qui, non comodità: il **raggio effettivo**
+`min(dichiarato, altezza/2)`, perché 999 e 30 rendono uguale su una pillola alta 36 — che
+è la risoluzione di una vecchia voce di backlog; e **due pillole non hanno un raggio
+diverso, hanno un'altezza diversa**, quindi riportarli entrambi conta due volte la stessa
+differenza.
+
+Corretto anche un difetto di `misura_kit.mjs`: `altezzaDaCss` non guardava il CSS ma lo
+stile **inline**, e su 66 famiglie ne trovava una. Da `getComputedStyle` non si può sapere
+se un'altezza sia dichiarata: il campo ora porta il suo nome vero.
+
+### Il risultato, e come va letto
+
+**66 famiglie confrontate, 265 gruppi di varianti esaminati: 9 senza differenze di resa,
+45 con differenze candidate, 12 con sole differenze di modello.**
+
+Le candidate sono del tipo giusto — `Card/comparison/default` col bordo `#E2E2E6` dove il
+kit dà `#F3F3F3`, `.atom/divider/separator` con raggio 8 e nessun bordo dove il kit fa
+esattamente il contrario, `.pattern/card/news` con un bordo che il kit non ha, la rampa
+tipografica delle card.
+
+**Ma una differenza può essere del componente o dell'ancora, e le due cose stanno nella
+stessa lista.** Tre esempi che sono dell'ancora, non del file:
+`toggle/element/switch` è ancorato a `.lever`, e nel kit `.lever` nomina **due cose
+diverse** — la pista dello switch e il corpo della pillola, col discriminante
+nell'antenato (atto 31): il confronto misura la pillola, alta 35, contro la pista, alta
+16. `.building-blocks/list/item` è ancorato a `.block.note.fs-extrasmall`, che è una
+**nota** da 12px, non una voce di lista. `progress-bar-circle` mette l'anello grande da
+64 contro quello da 32.
+
+> **Un confronto che funziona non separa i difetti dai falsi: separa i difetti del
+> componente dai difetti dell'ancora.** Ed è un progresso, perché prima non si vedevano né
+> gli uni né gli altri. Distinguerli è lavoro di giudizio per famiglia — non più di
+> strumento.
+
+Limiti dichiarati: il confronto vale **a 1200 e non altrove** (il kit è responsive e una
+famiglia Figma può modellare un altro breakpoint), e la tipografia confronta «il primo
+testo di Figma» con «il primo testo del kit», che possono ancora essere due nodi diversi —
+un occhiello contro un titolo.
