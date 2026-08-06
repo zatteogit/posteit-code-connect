@@ -7245,3 +7245,82 @@ Quindi l'allineamento è un **asse vero** (cambia il layout: float e text-align)
 variazione per banda è di nuovo una **STRING per modo legata alla property**, non un asse
 breakpoint. Il lavoro qui non è «aggiungere l'asse breakpoint» ma «aggiungere l'asse
 allineamento» — che è un'altra voce, e non stava nella lista.
+
+## Centoquattresimo atto (06/08): le spaziature fra testi, e perché non vanno tradotte ma misurate
+
+Domanda dell'utente: *il kit spazia i testi con padding e margini, diversi per genitore, a cui
+si somma l'interlinea; Figma ha solo gap e padding, più il paragraph spacing. Serve un modo
+pulito.* È un problema vero e sono **tre** meccanismi distinti che vengono continuamente
+confusi:
+
+| | CSS | Figma |
+|---|---|---|
+| fra due blocchi fratelli | `margin` (che **collassa**) | `itemSpacing` del genitore |
+| fra paragrafi dentro un blocco | `margin` fra `<p>` | `paragraphSpacing` di **un** nodo TEXT |
+| fra le righe di un paragrafo | `line-height` | `lineHeight` dello stile |
+
+### Il terzo non è un problema, ed è utile saperlo per non andarlo a cercare
+
+In CSS il `line-height` sta **dentro** la line box — mezza interlinea sopra e mezza sotto — e
+in Figma il `lineHeight` sta dentro la scatola del TEXT allo stesso modo. Quindi **a
+`lineHeight` uguale il divario fra due scatole È il margine**, e non c'è niente da compensare.
+Censito: **58 stili di testo, zero con `lineHeight` AUTO o PERCENT**, tutti in PIXELS, 55 su 58
+legati a variabile. Il lato che sembrava il più difficile è già a posto.
+
+> La conseguenza operativa è una sola riga di sorveglianza: se comparisse uno stile con
+> `lineHeight: AUTO`, quella famiglia renderebbe divari sbagliati **con l'itemSpacing giusto**,
+> perché l'interlinea verrebbe dalle metriche del font invece che dal token. È il primo posto
+> dove guardare quando un gap corretto «sembra» sbagliato.
+
+### Il primo non si traduce: si misura
+
+«`margin-bottom: 16` ⇒ `gap: 16`» sbaglia per tre ragioni indipendenti, tutte silenziose:
+
+1. **I margini collassano.** Fra `h2{margin-bottom:16}` e `p{margin-top:8}` il browser rende
+   **16**, non 24.
+2. **Il margine dipende dall'antenato.** `core.css` ha **389** regole con margini verticali, e
+   le stesse etichette compaiono qualificate per contesto: `#content-abstract h1`,
+   `.main-pills .h2`, `.main-pills.main-pills-lead p`, `.content-cart h1`. Non esiste «il
+   margine dell'h2»: esiste il margine dell'h2 *lì*.
+3. **Il primo e l'ultimo non contano**: i kit azzerano `:first-child{margin-top}` e
+   `:last-child{margin-bottom}`, quindi la dichiarazione è giusta in mezzo e falsa agli estremi.
+
+La contromisura è quella di tutto il cancello: **non si legge il CSS, si misura il DOM**. La
+distanza resa fra il bordo inferiore del border box di A e quello superiore di B è già
+collassata, già contestuale, già corretta agli estremi — ed è **esattamente** l'`itemSpacing`.
+Il browser ha già fatto il calcolo difficile; il lavoro è leggerne il risultato invece di
+rifarlo. Strumento: `tools/gate/spaziature.mjs`.
+
+### La misura, e perché rende il problema piccolo
+
+973 coppie di fratelli adiacenti, 5 pagine di produzione × 4 larghezze:
+
+- **12 valori distinti**, e sei di essi — `0 · 4 · 8 · 16 · 24 · 32` — coprono **941/973, il
+  97%**. Le spaziature del kit **cadono già sulla scala 8** del file: non serve una scala
+  nuova, serve legare `itemSpacing` ai token che esistono. Gli scarti (6×16, 3×8, 2×4, più
+  52/57/76 su `a → strong`) sono pochi e vanno guardati uno per uno.
+- **209 coppie su 973 (21%)** rendono un divario **diverso** dalla somma delle due
+  dichiarazioni. Una volta su cinque, leggere il CSS e sommare dà il numero sbagliato — ed è
+  la misura di quanto sarebbe costato il metodo ingenuo.
+- **8 coppie di ruoli su 36** rendono più di un divario secondo il contesto (`p → ul` fa 8 o
+  16; `h2.title-large → div` fa 24 o 32). L'osservazione dell'utente è confermata, **ed è una
+  minoranza**: 28 ruoli su 36 hanno un valore solo, indipendente dal contenitore.
+
+### La regola che ne esce
+
+1. **Il carrier è sempre il contenitore, mai l'atomo di testo.** Un atomo di testo porta zero
+   spaziatura verticale propria; il numero vive nell'`itemSpacing` del frame che impila. Così
+   «il margine cambia col genitore» smette di essere un problema: contesti diversi sono
+   contenitori diversi, e l'atomo resta uno.
+2. **Il numero si prende dal divario reso, mai dalla dichiarazione.**
+3. **Dove un ruolo rende un valore solo (28 su 36) si lega al token semantico della scala 8.**
+   Dove ne rende più d'uno, il contenitore prende un token di tier component per quel contesto —
+   e sono otto casi, non una famiglia intera.
+4. **`paragraphSpacing` solo dove il codice emette UN elemento contenente più `<p>`**; se sono
+   fratelli separatamente indirizzabili, sono nodi separati con gap. Il test è strutturale, non
+   estetico. Oggi lo usano **2 stili su 58**: da verificare se è giusto o se è sotto-usato.
+
+⚠ **Limite dichiarato**: la sonda scarta i figli in `float`, `position:absolute/fixed` e le
+coppie non impilate, ma **non** distingue gli elementi inline — le tre righe `a → strong`
+(52 · 57 · 76) sono quasi certamente divari fra inline, dove la distanza verticale non
+significa niente. Vanno escluse prima di trattarle come dato, non spiegate.
