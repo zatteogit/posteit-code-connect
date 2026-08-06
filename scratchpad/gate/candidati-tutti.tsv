@@ -1,0 +1,306 @@
+.atom/button-group/chip/multiple	.relative.switch.switch-right	kit_posteit_current/pages/posteit-area/cerca/cerca-mappa-risultati.shtml
+.atom/button-group/chip/single	.relative.switch	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+button/default/on-light	.btn	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+button-group/chip	.container-switch	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+button-group/default	.btn-container.clearfix	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+button/icon/on-light	.btn.btn-cta	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+button/text/on-brand	.navbar-object	kit_posteit_current/includes-da/header/navbar-content-default.html
+button/text/on-light	.btn.btn-default	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+button/text/on-white	.btn.btn-default	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+link/default	.btn.btn-xs.btn-default.btn-link	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+link/icon	.icon	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+link/lever	.link-lever	kit_posteit_current/assets-da/core/css/core.css
+Accordion/Default	.panel-group	kit_posteit_current/includes-da/object/pills-light-accordion-more.html
+.building-blocks/advantage-detail-spec/contenitore	.clearfix	kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
+.atom/divider/separator	.separator	kit_posteit_current/assets-da/core/css/dls/_forms.scss
+.atom/level-range/value	.level-value	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+.building-blocks/accordion/item	.panel.pills.panel-pills	kit_posteit_current/includes-da/object/pills-light-accordion-more.html
+.building-blocks/card/details-content	.row	kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
+.building-blocks/level-range	.level-range.list-inline	kit_posteit_current/includes-da/object/cards-detailed-levelrange-01.html
+.building-blocks/media/trendy/background	.panel-cards-trendy	kit_posteit_current/includes-da/object/cards-trendy-01.html
+.building-blocks/media/trendy/subject	.cards-wrap.picture-wrap	kit_posteit_current/includes-da/object/cards-trendy-01.html
+.building-blocks/tile/content	.tile-row	kit_posteit_current/includes-da/object/pills-light-genericform-tile.html
+.building-blocks/tile/field	.tile-wrap	kit_posteit_current/includes-da/object/pills-light-genericform-tile.html
+Card/bg/config-01-stretch	.panel.panel-cards.panel-cards-bg.mode-stretch.mode-ctaset.bg-config-01	kit_posteit_current/includes-da/object/cards-bg-03.html
+Card/bg/config-01	.panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01	kit_posteit_current/includes-da/object/cards-bg-04.html
+Card/bg/default	.panel.panel-cards.panel-cards-bg.bg-config-default	kit_posteit_current/includes-da/object/cards-bg-00.html
+Card/bg/stretch	.panel.panel-cards.panel-cards-bg.mode-stretch.bg-config-default	kit_posteit_current/includes-da/object/cards-bg-01.html
+Card/call/default	.panel.panel-cards.panel-cards-default.panel-cards-default-call	kit_posteit_current/includes-da/object/cards-default-call-01.html
+Card/comparison/default	.panel.panel-cards.panel-cards-picture.panel-cards-comparison.mode-center	kit_posteit_current/includes-da/object/cards-comparison-01.html
+Card/detailed/bg-stretch	.panel.panel-cards.panel-cards-detailed-bg.mode-img-top.mode-stretch	kit_posteit_current/includes-da/object/cards-detailed-bg-stretched-01.html
+Card/detailed/bg	.panel.panel-cards.panel-cards-detailed-bg.mode-img-top	kit_posteit_current/includes-da/object/cards-detailed-bg-01.html
+Card/picture/default	.panel.panel-cards.panel-cards-picture	kit_posteit_current/includes-da/object/cards-picture-01.html
+Card/picture/stretch	.panel.panel-cards.panel-cards-picture	kit_posteit_current/includes-da/object/cards-picture-stretch-01.html
+card/reactive/default	.panel.panel-cards.panel-cards-reactive	kit_posteit_current/includes-da/object/cards-reactive-01.html
+Card/simple/default	.panel.panel-cards.panel-cards-default	kit_posteit_current/includes-da/object/cards-default-00.html
+Card/simple/icon	.panel.panel-cards.panel-cards-default.panel-cards-default-icon	kit_posteit_current/includes-da/object/cards-default-icon-00a.html
+card/trendy/single	.panel.panel-cards.panel-cards-trendy.panel-cards-clear	kit_posteit_current/includes-da/object/cards-trendy-01.html
+card/trendy/stretch	.panel.panel-cards.panel-cards-trendy.mode-stretch.panel-cards-clear	kit_posteit_current/includes-da/object/cards-trendy-02.html
+.pattern/card/appointment/consultant	.panel.panel-cards.panel-cards-default.panel-cards-default-up	kit_posteit_current/includes-da/object/cards-default-appuntamento-consulente.html
+.pattern/card/appointment/office	.panel.panel-cards.panel-cards-default.panel-cards-default-up	kit_posteit_current/includes-da/object/cards-default-appuntamento-up.html
+.pattern/card/news	.panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news	kit_posteit_current/includes-da/object/cards-default-news.html
+.pattern/card/picture/mosaic-stretch	.panel.panel-cards.panel-cards-picture.mode-lg-stretch.mode-md-stretch	kit_posteit_current/includes-da/object/cards-picture-stretch-mosaic-01.html
+.pattern/card/picture/mosaic	.panel.panel-cards.panel-cards-picture	kit_posteit_current/includes-da/object/cards-picture-mosaic-01.html
+Tile/Default	.panel.panel-tile	kit_posteit_current/includes-da/object/pills-light-genericform-tile.html
+.atom/table/caption	.caption	kit_posteit_current/includes-da/object/pills-light-genericform-table.html
+.atom/table/figcaption	.figcaption	kit_posteit_current/assets-da/core/css/core.css
+.building-blocks/list/item	.list-file-pdf	kit_posteit_current/includes-da/object/pills-light-genericform-list.html
+.building-blocks/table/responsive-viewport	.table-wrap.table-responsive	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+Table/Default	.table	kit_posteit_current/includes-da/object/pills-light-genericform-table.html
+.atom/message/state	.icon.icon-small-square.me-1	kit_posteit_current/includes-da/object/pills-light-genericform-message.html
+.atom/steps/item	.step-content	kit_posteit_current/pages/posteit-area/cerca/cerca-spedizioni.shtml
+.atom/tag	.tag	kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+box-message/head-my-poste	.box-frame.box-yellow.flex.flex-row.m-0	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+box-message/default/large	.box-messages.box-messages-large.mb-3	kit_posteit_current/includes-da/object/pills-light-genericform-message.html
+box-message/default/medium	.box-messages.box-messages-medium	kit_posteit_current/includes-da/object/pills-light-genericform-message.html
+box-message/rack/custom	.box-rack.flex.flex-row.box-cyan.mb-3.gap-3	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+box-message/default/small	.box-messages.box-messages-small	kit_posteit_current/includes-da/object/pills-light-genericform-message.html
+list/file/item	.list-file-excel	kit_posteit_current/includes-da/object/pills-light-genericform-list.html
+list/file	.list-file	kit_posteit_current/includes-da/object/pills-light-genericform-list.html
+password/requirement	.box-rack.box-small.m-0	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+progress-bar-circle	.icon.icon-round.icon-round-white.icon-circle-progress	kit_posteit_current/includes-da/header/navbar-content-default-logged.html
+progress-bar/item	.progress-bar	kit_posteit_current/includes-da/object/pills-light-genericform-bar.html
+progress-livello-profilo	.navbar-object.offcanvas-toggle.ms-1	kit_posteit_current/includes-da/header/navbar-content-default-logged.html
+stepper	.mb-2	kit_posteit_current/includes-da/object/pills-light-genericform-bar.html
+steps	.sr-only	kit_posteit_current/pages/posteit-area/cerca/cerca-spedizioni.shtml
+.atom/input/OTP	.sr-only	kit_posteit_current/includes-da/object/pills-light-genericform.html
+.atom/input/state	.icon	kit_posteit_current/includes-da/object/pills-light-genericform.html
+.atom/slider-item/track	.form-range-track	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+.atom/text-input/input-field/prefix	.input-group-addon	kit_posteit_current/includes-da/object/pills-light-genericform.html
+file-upload	.dragging-upload	kit_posteit_current/includes-da/object/pills-light-genericform.html
+select	.form-group.form-group-abs	kit_posteit_current/includes-da/object/pills-light-genericform.html
+slider	.container-range-slider	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+square-control	.square-control.square-control-check	kit_posteit_current/includes-da/object/pills-light-genericform-square-controls.html
+text-area/text-area	.form-group.form-group-abs	kit_posteit_current/includes-da/object/pills-light-genericform.html
+text-field/OTP	.form-inline.form-otp	kit_posteit_current/includes-da/object/pills-light-genericform.html
+text-field/search	.form-group.form-searchbar	kit_posteit_current/pages/posteit-area/cerca/cerca.shtml
+text-field/text-field	.form-group.form-group-abs	kit_posteit_current/includes-da/object/pills-light-genericform.html
+toggle/boxed-group	.box-rack	kit_posteit_current/includes-da/object/pills-light-genericform.html
+toggle/element/checkbox-radio	input#toggle-01	kit_posteit_current/includes-da/object/pills-light-genericform.html
+toggle/element/switch	.lever	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+toggle/group	.form-group	kit_posteit_current/includes-da/object/pills-light-genericform.html
+toggle/single/checkbox-radio	.form-check	kit_posteit_current/includes-da/object/pills-light-genericform.html
+toggle/single/switch	.toggles	kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
+.atom/breadcrumbs-item	.active	kit_posteit_current/pages/ui-elements-components.shtml
+.atom/list/content-item	.active	kit_posteit_current/includes-da/object/pills-light-infotabs.html
+.atom/pagination/item	.active	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+.atom/tab/tab-item	.active	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+breadcrumbs	.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b	kit_posteit_current/pages/ui-elements-components.shtml
+list/content	.nav.nav-tabs.vertical-nav-tabs.vertical-nav-tabs-left	kit_posteit_current/includes-da/object/pills-light-infotabs.html
+pagination	.pagination-wrap	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+tab/tab	.default-nav-tabs-container.scroll-content-x	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+.atom/modal-header	.modal-header	kit_posteit_current/includes-da/object/pills-light-genericform-modal.html
+Modal	.modal.fade	kit_posteit_current/includes-da/object/pills-light-genericform-modal.html
+.atom/carousel-scroll	.content.slick-h-scroll	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+Homepage	.no-js	kit_posteit_current/pages/posteit/home.shtml
+Login Template	.no-js	kit_posteit_current/pages/posteit-area/login/login.shtml
+template-Cerca - Risultati Empty -1.10	.no-js	kit_posteit_current/pages/posteit-area/cerca/cerca-risultati.shtml
+template-cerca-risultati	.no-js	kit_posteit_current/pages/posteit-area/cerca/cerca-risultati.shtml
+template-Form - Funnel Privacy -1.11	.no-js	kit_posteit_current/pages/posteit-area/form-generic/form-privacy.shtml
+template-form	.no-js	kit_posteit_current/pages/posteit-area/form-generic/form-02.shtml
+template-myposte-bacheca	.no-js	kit_posteit_current/pages/posteit-area/private/myposte/bacheca.shtml
+template-myposte-BancoPosta-online	.no-js	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+template-myposte-profilo	.no-js	kit_posteit_current/pages/posteit-area/private/myposte/profilo.shtml
+template-myposte	.no-js	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+abstract/default-12col	.content.display-pop	kit_posteit_current/pages/posteit/approfondimento.shtml
+abstract/default-6col	.content.display-pop	kit_posteit_current/pages/posteit/approfondimento.shtml
+abstract/login	.content	kit_posteit_current/pages/posteit-area/login/login.shtml
+abstract/logo-PosteID-Prelogin	.main-pills.main-pills-basic	kit_posteit_current/includes-da/object/pills-light-posteid.html
+abstract/logo-Postepay+text	.content.display-pop	kit_posteit_current/pages/posteit/brand.shtml
+abstract/my-poste	.content.display-pop	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+abstract/myposte-bacheca	.content.display-pop	kit_posteit_current/pages/posteit-area/private/myposte/bacheca.shtml
+abstract/myposte-conti	.content.display-pop	kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
+abstract/profilo-PosteId	.content.concept-app.mode-reverse.mode-xs-basic.content-pattern.pattern-01.profile.display-pop	kit_posteit_current/pages/posteit-area/private/myposte/profilo.shtml
+abstract/registrazione-prelogin	.content.display-pop	kit_posteit_current/pages/posteit/approfondimento.shtml
+abstract/search	.content	kit_posteit_current/pages/posteit-area/cerca/cerca.shtml
+abstract/vol	.content.content-cart.concept-app.display-pop	kit_posteit_current/pages/posteit-area/form-generic/vol-01.shtml
+.building-blocks/advantage-detail-spec/boxed	.advantage-detail-spec.mb-3.mb-sm-2	kit_posteit_current/pages/posteit/scheda-concept-a05-boxed.shtml
+.building-blocks/advantage-detail-spec/riga	.col-sm-12	kit_posteit_current/pages/posteit/scheda-concept-a03-tabella.shtml
+.atom/carousel-servizio/sm-xs	.keybtn.keybtn-large	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+.atom/top-menu-item	.pi-targetarea	kit_posteit_current/includes-da/header/header-content-fedbar.html
+.atom/user	.navbar-object.offcanvas-toggle.ms-1	kit_posteit_current/includes-da/header/navbar-content-default-logged.html
+.atoms/carousel-arrows	.carousel-control-wrap	kit_posteit_current/includes-da/object/content-hero-double-01.html
+.atoms/carousel-b-item	.slick-active	kit_posteit_current/assets-da/vendor/accessible-slick/css/accessible-slick-theme.scss
+.atoms/carousel-b	.hero-h-scroll-controls	kit_posteit_current/includes-da/object/content-hero-00.html
+.atoms/social-icons	.icon.icon-round.icon-round-blue	kit_posteit_current/includes-da/footer/footer-content-main.html
+banner-campagna	.main-pills.main-pills-basic	kit_posteit_current/includes-da/object/pills-campaign-alfa-00.html
+card/codice-sicurezza	.form-group.form-group-abs	kit_posteit_current/includes-da/object/pills-light-genericform.html
+carousel-servizi	.row	kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
+cosa-ti-serve	.main-pills	kit_posteit_current/pages/ui-elements-applicative-components.shtml
+Footer-MiCo	.content.content-footer.content-footer-info	kit_posteit_current/includes-da/footer/footer-content-info-milano-cortina.html
+Footer	footer#footer	kit_posteit_current/pages/posteit/home.shtml
+header/PosteID	.content.bg-cyan.mb-0	kit_posteit_current/pages/posteit-area/iniziative/posteid/posteid.shtml
+header	.sticky	kit_posteit_current/includes-da/header/navbar-content-default.html
+hero-homepage	.hero-h-scroll-element	kit_posteit_current/includes-da/object/content-hero-00.html
+hero/scheda-prodotto/base	.content.display-pop.concept-a	kit_posteit_current/pages/posteit/scheda-concept-a04-base.shtml
+hero/scheda-prodotto/boxed	.content.display-pop.concept-a	kit_posteit_current/pages/posteit/scheda-concept-a05-boxed.shtml
+hero/scheda-prodotto/elenco	.content.display-pop.concept-a	kit_posteit_current/pages/posteit/scheda-concept-a01-elenco.shtml
+hero/scheda-prodotto/tabella	.content.display-pop.concept-a	kit_posteit_current/pages/posteit/scheda-concept-a03-tabella.shtml
+main-pills	.main-pills	kit_posteit_current/includes-da/object/pills-light-wizard-04.html
+media-wizard	.media.media-wizard	kit_posteit_current/includes-da/object/pills-light-wizard-04.html
+nav-posteID	.side-offcanvas.side-offcanvas-right	kit_posteit_current/includes-da/navigation/right-side-offcanvas-profilo.html
+outcome	.content	kit_posteit_current/includes-da/object/pills-light-genericform-esito.html
+pill-showcase	.main-pills.main-pills-showcase.equalize-wrap.equalize-wrap-1	kit_posteit_current/includes-da/object/pills-light-showcase-left.html
+button/text/on-light	.btn	
+button/text/on-light	.btn-default	
+button/text/on-light	.mode-light	
+button/text/on-light	.btn-overlay	
+.building-blocks/accordion/item	.panel-group-accordion	
+.building-blocks/accordion/item	.accordion-toggle	
+.building-blocks/accordion/item	.panel-group-pills	
+.atom/accordion/indicator	.accordion-toggle	
+.atom/accordion-header/VOL/open/true	.pills-wrap-accordion	
+.atom/accordion-header/VOL/open/true	.accordion-toggle	
+.atom/accordion-header/VOL/open/true	.icon-success	
+.atom/accordion-header/VOL/open/true	.panel-group-pills	
+.atom/accordion-header/closed/lg	.pills-wrap-accordion	
+.atom/accordion-header/closed/lg	.accordion-toggle	
+.atom/accordion-header/closed/lg	.icon-success	
+.atom/accordion-header/closed/lg	.panel-group-pills	
+Card/picture/stretch	.panel-cards-picture-stretch	
+Card/picture/stretch	.picture-wrap	
+Card/picture/stretch	.panel-body	
+Card/picture/stretch	.panel-cards	
+Card/reactive/default	.panel-cards-reactive	
+Card/reactive/icon	.panel-cards-reactive	
+Card/reactive/icon	.panel-cards-basic	
+Card/reactive/icon	.picture-wrap	
+Card/trendy/single	.panel-cards-trendy	
+Card/trendy/stretch	.panel-cards-trendy	
+Card/trendy/stretch	.picture-wrap	
+.building-blocks/card/details-content	.cards-content	
+.building-blocks/card/details-content	.panel-cards-detailed	
+.building-blocks/card/details-content	.panel-cards	
+.building-blocks/card/details-content	.advantage-detail-spec	
+.building-blocks/media/trendy/background	.panel-cards-trendy	
+.building-blocks/media/picture/image	.picture-wrap	
+.building-blocks/media/picture/image	.picture-wrap-left	
+.building-blocks/media/picture/image	.panel-cards-picture	
+.building-blocks/media/detailed/image/vertical	.panel-cards-detailed-bg	
+.building-blocks/media/detailed/image/vertical	.picture-wrap	
+.building-blocks/media/detailed/image/vertical	.building-blocks	
+.building-blocks/media/detailed/image/wide	.panel-cards-detailed-bg	
+.building-blocks/media/detailed/image/wide	.picture-wrap	
+.building-blocks/media/detailed/image/wide	.picture-wrap-left	
+.building-blocks/media/detailed/image/wide	.building-blocks	
+.building-blocks/advantage-detail-spec/contenitore	.advantage-detail-spec	
+.building-blocks/advantage-detail-spec/contenitore	.price-value	
+.building-blocks/advantage-detail-spec/contenitore	.price-supvalue	
+.building-blocks/advantage-detail-spec/contenitore	.price-currency	
+.pattern/card/wizard	.panel-cards	
+.pattern/card/wizard	.panel	
+.pattern/card/wizard	.panel-wrap	
+.pattern/card/wizard	.panel-cards-basic	
+.pattern/card/appointment/office	.icon-black	
+.pattern/card/appointment/office	.panel-cards-default	
+.pattern/card/appointment/office	.panel-cards	
+.pattern/card/appointment/consultant	.panel-cards-default	
+Media/Default	.media	
+Media/Default	.media-wizard	
+Embed/Video	.embed-responsive	
+Object related/Default	.object-related	
+Box summary/Default	.box-summary	
+Box summary/Default	.building-blocks	
+Box summary/Default	.box-rack	
+.building-blocks/summary/field	.label-like	
+.building-blocks/summary/field	.form-control-static	
+.building-blocks/summary/field	.box-summary	
+box-message/frame	.box-frame	
+box-message/frame	.box-rack	
+.icon/link/document	.list-file	
+.icon/link/arrow-forward	.list-arrow	
+.icon/link/arrow-forward	.object-related	
+.icon/link/arrow-forward	.object-related-wrap	
+Figure/Table	.figure-table	
+Figure/Table	.figcaption	
+.building-blocks/table/row	.table-hover	
+.building-blocks/table/row	.table	
+.building-blocks/table/row	.table-striped	
+.building-blocks/table/row-bordered	.table-bordered	
+.atom/table/figcaption	.figure-table	
+.atom/table/caption	.caption	
+.atom/table/caption	.caption-bottom	
+.atom/table/caption	.caption-light	
+.atom/table/caption	.table-bordered	
+Social bar/Default	.icon	
+Social bar/Default	.atoms	
+Social bar/Default	.social-bar-container-left	
+progress-bar	.progress	
+progress-bar	.progress-multiple	
+progress-bar	.progress-extra-content	
+stepper	.stepper	
+stepper	.css	
+stepper	.progress	
+stepper	.progress-bar	
+progress-bar/divider	.progress-bar-extra	
+steps	.atom	
+steps	.m-0	
+steps	.steps	
+.atom/steps/item	.active	
+.atom/steps/item	.passed	
+.atom/steps/item	.step-content	
+.atom/steps/item	.steps	
+.atom/slider-items/label-container	.form-range-rangeBubble	
+.atom/slider-item	.form-range	
+text-field/text-field	.form-control	
+text-area/text-area	.form-control	
+.atom/input/OTP	.form-otp	
+toggle/boxed-group	.box-rack	
+toggle/boxed-group	.box-recommended	
+toggle/boxed-group	.box-wrap	
+toggle/boxed-group	.has-error	
+toggle/element/checkbox-radio	.form-check	
+.atom/list/content-item	.menu-navigazione	
+.atom/list/content-item	.menu-section	
+.atom/list/content-item	.menu-item-active	
+.atom/list/content-item	.list-arrow	
+.atom/pagination/control	.pagination-disabled	
+.atom/pagination/item	.pagination-wrap	
+.atom/tab/tab-item	.default-nav-tabs	
+.atom/tab/tab-item	.vertical-nav-tabs	
+.atom/tab/line	.default-nav-tabs-container	
+.atom/tab/line	.default-nav-tabs	
+.atom/tab/vertical-item	.vertical-nav-tabs	
+tab/vertical	.atom	
+tab/vertical	.select-wrapper	
+.atom/user	.navbar-wrap	
+header/cart-bar	.cartbar-cart	
+header/cart-bar	.panel-heading	
+header	.navbar-brand	
+Offcanvas/Default	.side-offcanvas	
+Offcanvas/Default	.side-offcanvas-obj	
+.building-blocks/drilldown/item	.drilldown-menu-content	
+.building-blocks/drilldown/item	.drilldown-section-obj	
+.building-blocks/drilldown/separator	.drilldown-section-separator	
+drilldown/layer	.building-blocks	
+drilldown/layer	.drilldown-menu-content	
+drilldown/layer	.drilldown-layer-wrap	
+drilldown/layer	.figma	
+Modal	.modal	
+Modal	.modal-dialog	
+Modal	.modal-content	
+Modal	.modal-header	
+.atom/modal-header	.modal-basic	
+.atom/modal-header	.modal-header	
+.atom/modal-header	.modal-title	
+carousel-servizi	.slick-scroll	
+carousel-servizi	.slick-scroll-items-evidence	
+carousel-servizi	.slick-list	
+carousel-servizi	.atom	
+abstract/default-12col	.abstract-heading	
+abstract/default-12col	.abstract-subtitle	
+abstract/default-6col	.abstract-heading	
+abstract/login	.abstract-heading	
+abstract/search	.form-searchbar	
+abstract/registrazione-prelogin	.abstract-heading	
+.building-blocks/advantage-detail-spec/riga	.abstract	
+.building-blocks/advantage-detail-spec/riga	.list-	
+.building-blocks/advantage-detail-spec/riga	.building-blocks	
+OTP-item	.form-otp	
+OTP-item	.form-group	
+OTP-item	.input-group	
+OTP-item	.atom	
+codice_OTP	.form-otp	
+codice_OTP	.input-group-otp	
+cosa-ti-serve	.main-pills	
+cosa-ti-serve	.media	

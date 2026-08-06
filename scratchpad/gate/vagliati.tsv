@@ -1,0 +1,56 @@
+button/text/on-brand	.navbar-object	/pages/posteit/approfondimento.shtml,/pages/posteit/banner.shtml,/pages/posteit/brand.shtml,/pages/posteit/documentale.shtml,/pages/posteit/gamma.shtml,/pages/posteit/glossario.shtml,/pages/posteit/home.shtml,/pages/posteit/menu.shtml,/pages/posteit/milano-cortina.shtml,/pages/posteit/scheda-concept-a01-elenco.shtml,/pages/posteit/scheda-concept-a02-elenco-np.shtml,/pages/posteit/scheda-concept-a03-tabella.shtml,/pages/posteit/scheda-concept-a04-base.shtml,/pages/posteit/scheda-concept-a05-boxed.shtml,/pages/posteit/scheda-concept-a06-promo.shtml,/pages/posteit/scheda-concept-b01-elenco.shtml,/pages/posteit/scheda-concept-b02-elenco-np.shtml,/pages/posteit/scheda-concept-b03-tabella.shtml,/pages/posteit/scheda-concept-b04-boxed.shtml,/pages/posteit/scheda-concept-b05-base.shtml,/pages/posteit/scheda-default.shtml,/pages/posteit-area/appuntamenti/appuntamenti-home.shtml,/pages/posteit-area/assistenza/assistenza-chiamaci.shtml,/pages/posteit-area/assistenza/assistenza-home.shtml,/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml,/pages/posteit-area/cerca/cerca-mappa-risultati.shtml,/pages/posteit-area/cerca/cerca-mappa.shtml,/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml,/pages/posteit-area/cerca/cerca-risultati.shtml,/pages/posteit-area/cerca/cerca-spedizioni.shtml,/pages/posteit-area/cerca/cerca.shtml,/pages/posteit-area/hub-content/hub-indice.shtml,/pages/posteit-area/hub-content/hub-scheda.shtml,/pages/posteit-area/serv-online/serv-online-pagamenti.shtml,/pages/posteit-area/serv-online/serv-online-spedizioni.shtml
+.building-blocks/accordion/item	.panel.pills.panel-pills	/pages/posteit/scheda-default.shtml,/pages/posteit-area/assistenza/assistenza-chiamaci.shtml,/pages/posteit-area/iniziative/premium/premium.shtml,/pages/posteit-area/landing/landing.shtml,/pages/posteit-area/serv-online/serv-online-pagamenti.shtml,/pages/posteit-area/serv-online/serv-online-spedizioni.shtml
+.building-blocks/media/trendy/background	.panel-cards-trendy:not(.panel):not(.panel-cards):not(.panel-cards-clear):not(.mode-stretch)	/pages/posteit/home.shtml
+.atom/steps/item	.step-content	/pages/posteit-area/cerca/cerca-spedizioni.shtml
+toggle/element/checkbox-radio	input#toggle-01	
+Modal	.modal.fade	
+abstract/login	.content	/pages/posteit-area/login/login.shtml
+.atom/top-menu-item	.pi-targetarea	/pages/posteit/approfondimento.shtml,/pages/posteit/banner.shtml,/pages/posteit/brand.shtml,/pages/posteit/documentale.shtml,/pages/posteit/gamma.shtml,/pages/posteit/glossario.shtml,/pages/posteit/home.shtml,/pages/posteit/menu.shtml,/pages/posteit/milano-cortina.shtml,/pages/posteit/scheda-concept-a01-elenco.shtml,/pages/posteit/scheda-concept-a02-elenco-np.shtml,/pages/posteit/scheda-concept-a03-tabella.shtml,/pages/posteit/scheda-concept-a04-base.shtml,/pages/posteit/scheda-concept-a05-boxed.shtml,/pages/posteit/scheda-concept-a06-promo.shtml,/pages/posteit/scheda-concept-b01-elenco.shtml,/pages/posteit/scheda-concept-b02-elenco-np.shtml,/pages/posteit/scheda-concept-b03-tabella.shtml,/pages/posteit/scheda-concept-b04-boxed.shtml,/pages/posteit/scheda-concept-b05-base.shtml,/pages/posteit/scheda-default.shtml,/pages/posteit-area/assistenza/assistenza-chiamaci.shtml,/pages/posteit-area/assistenza/assistenza-home.shtml,/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml,/pages/posteit-area/cerca/cerca-mappa-risultati.shtml,/pages/posteit-area/cerca/cerca-mappa.shtml,/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml,/pages/posteit-area/cerca/cerca-risultati.shtml,/pages/posteit-area/cerca/cerca-spedizioni.shtml,/pages/posteit-area/cerca/cerca.shtml,/pages/posteit-area/hub-content/hub-indice.shtml,/pages/posteit-area/hub-content/hub-scheda.shtml,/pages/posteit-area/iniziative/premium/premium.shtml,/pages/posteit-area/landing/landing.shtml,/pages/posteit-area/serv-online/serv-online-pagamenti.shtml,/pages/posteit-area/serv-online/serv-online-spedizioni.shtml
+outcome	.content	/pages/posteit-area/form-generic/form-esito-01.shtml
+button/text/on-light	.btn-default:not(.btn):not(.btn-xs):not(.btn-link)	
+.building-blocks/accordion/item	.panel-group-accordion	
+.building-blocks/media/picture/image	.panel-cards-picture:not(.panel):not(.panel-cards):not(.panel-cards-comparison):not(.mode-center):not(.mode-lg-stretch):not(.mode-md-stretch)	
+Media/Default	.media-wizard:not(.media)	
+Embed/Video	.embed-responsive	
+.building-blocks/summary/field	.label-like	
+.building-blocks/summary/field	.form-control-static	
+box-message/frame	.box-frame:not(.box-yellow):not(.flex):not(.flex-row):not(.m-0)	
+.icon/link/arrow-forward	.object-related-wrap	
+.building-blocks/table/row	.table-hover	
+.building-blocks/table/row	.table-striped	
+.atom/table/caption	.caption-bottom	
+.atom/table/caption	.caption-light	
+progress-bar	.progress-multiple	
+progress-bar	.progress-extra-content	
+stepper	.stepper	
+stepper	.css	
+progress-bar/divider	.progress-bar-extra	
+.atom/steps/item	.passed	
+.atom/slider-items/label-container	.form-range-rangeBubble	
+.atom/slider-item	.form-range	
+.atom/list/content-item	.menu-navigazione	
+.atom/list/content-item	.menu-section	
+.atom/list/content-item	.menu-item-active	
+.atom/tab/line	.default-nav-tabs-container:not(.scroll-content-x)	
+tab/vertical	.select-wrapper	
+.atom/user	.navbar-wrap	
+header/cart-bar	.cartbar-cart	
+header/cart-bar	.panel-heading	
+header	.navbar-brand	
+Offcanvas/Default	.side-offcanvas:not(.side-offcanvas-right)	
+.building-blocks/drilldown/item	.drilldown-section-obj	
+.building-blocks/drilldown/separator	.drilldown-section-separator	
+drilldown/layer	.drilldown-layer-wrap	
+drilldown/layer	.figma	
+Modal	.modal	
+Modal	.modal-dialog	
+Modal	.modal-content	
+.atom/modal-header	.modal-basic	
+.atom/modal-header	.modal-title	
+carousel-servizi	.slick-scroll	
+carousel-servizi	.slick-scroll-items-evidence	
+carousel-servizi	.slick-list	
+abstract/default-12col	.abstract-subtitle	
+abstract/search	.form-searchbar:not(.form-group)	
+.building-blocks/advantage-detail-spec/riga	.abstract	
+.building-blocks/advantage-detail-spec/riga	.list-	

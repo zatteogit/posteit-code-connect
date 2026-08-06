@@ -1,0 +1,80 @@
+
+PROPOSTA DI ANCORE — 29 candidati, 50 pagine di produzione, larghezza 1200
+
+  ✓ button/text/on-brand
+      @ancora sel=".navbar-object" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 35 pagine di produzione lo rendono
+  ✗ .atom/table/caption
+      `.caption` non RENDE su nessuna pagina di produzione
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✗ box-message/default/large
+      `.box-messages.box-messages-large.mb-3` non RENDE su nessuna pagina di produzione
+  ✗ password/requirement
+      `.box-rack.box-small.m-0` non RENDE su nessuna pagina di produzione
+  ✓ steps
+      @ancora sel=".sr-only" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      20 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✗ .atom/slider-item/track
+      `.form-range-track` non RENDE su nessuna pagina di produzione
+  ✗ .atom/text-input/input-field/prefix
+      `.input-group-addon.input-group-addon-prefix` non RENDE su nessuna pagina di produzione
+  ✗ file-upload
+      `.dragging-upload` non RENDE su nessuna pagina di produzione
+  ✗ slider
+      `.container-range-slider` non RENDE su nessuna pagina di produzione
+  ✗ square-control
+      `.square-control.square-control-check` non RENDE su nessuna pagina di produzione
+  ✗ text-field/OTP
+      `.form-inline.form-otp` non RENDE su nessuna pagina di produzione
+  ✗ toggle/single/switch
+      `.toggles` non RENDE su nessuna pagina di produzione
+  ✓ .atom/list/content-item
+      @ancora sel=".active" pagina="/pages/posteit/brand.shtml"
+      5 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✗ .atom/modal-header
+      `.modal-header` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✓ abstract/login
+      @ancora sel=".content" pagina="/pages/posteit-area/login/login.shtml"
+      4 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/logo-Postepay+text
+      @ancora sel=".content.display-pop" pagina="/pages/posteit/brand.shtml"
+      6 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/my-poste
+      @ancora sel=".content.display-pop" pagina="/pages/posteit-area/private/myposte/index.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/myposte-bacheca
+      @ancora sel=".content.display-pop" pagina="/pages/posteit-area/private/myposte/bacheca.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/myposte-conti
+      @ancora sel=".content.display-pop" pagina="/pages/posteit-area/private/myposte/bpol/conti.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ abstract/search
+      @ancora sel=".content" pagina="/pages/posteit-area/cerca/cerca.shtml"
+      9 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .atom/top-menu-item
+      @ancora sel=".offcanvas-toggle" pagina="/pages/posteit/approfondimento.shtml"
+      3 resi su quella pagina; 36 pagine di produzione lo rendono
+  ✓ banner-campagna
+      @ancora sel=".main-pills.main-pills-basic" pagina="/pages/posteit/scheda-default.shtml"
+      5 resi su quella pagina; 3 pagine di produzione lo rendono
+  ✓ hero/scheda-prodotto/base
+      @ancora sel=".content.display-pop.concept-a" pagina="/pages/posteit/scheda-concept-a04-base.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ hero/scheda-prodotto/boxed
+      @ancora sel=".content.display-pop.concept-a" pagina="/pages/posteit/scheda-concept-a05-boxed.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ hero/scheda-prodotto/elenco
+      @ancora sel=".content.display-pop.concept-a" pagina="/pages/posteit/scheda-concept-a01-elenco.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ hero/scheda-prodotto/tabella
+      @ancora sel=".content.display-pop.concept-a" pagina="/pages/posteit/scheda-concept-a03-tabella.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ outcome
+      @ancora sel=".content" pagina="/pages/posteit-area/form-generic/form-esito-01.shtml"
+      5 resi su quella pagina; 1 pagine di produzione lo rendono
+
+  16 ancore proposte, 13 senza riscontro in produzione.
+

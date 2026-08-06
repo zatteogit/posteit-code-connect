@@ -1,0 +1,144 @@
+{
+ "Containment|11060:11040": [
+  [
+   "8775:192038",
+   "Card/bg/config-01",
+   ".panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01:not(.mode-stretch)",
+   "/pages/posteit-area/private/myposte/index.shtml",
+   "PRODUZIONE",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "8775:191216",
+   "Card/bg/default",
+   ".panel.panel-cards.panel-cards-bg.bg-config-default:not(.mode-stretch)",
+   "/pages/posteit/home.shtml",
+   "PRODUZIONE",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "9187:19182",
+   "Card/detailed/bg",
+   ".panel.panel-cards.panel-cards-detailed-bg.mode-img-top",
+   "/pages/posteit/gamma.shtml",
+   "PRODUZIONE",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "2:16846",
+   "Card/picture/default",
+   ".panel.panel-cards.panel-cards-picture:not(.panel-cards-comparison):not(.mode-center)",
+   "/pages/posteit-area/iniziative/premium/premium.shtml",
+   "PRODUZIONE",
+   "9 resi, 1 firme, tag div"
+  ],
+  [
+   "8762:177038",
+   "Card/simple/default",
+   ".panel.panel-cards.panel-cards-default:not(.panel-cards-default-call):not(.panel-cards-default-icon):not(.panel-cards-default-up):not(.panel-cards-basic):not(.panel-cards-default-news)",
+   "/pages/posteit-area/assistenza/assistenza-home.shtml",
+   "PRODUZIONE",
+   "5 resi, 1 firme, tag div"
+  ],
+  [
+   "250:3377",
+   "Card/simple/icon",
+   ".panel.panel-cards.panel-cards-default.panel-cards-default-icon",
+   "/pages/posteit/brand.shtml",
+   "PRODUZIONE",
+   "3 resi, 1 firme, tag div"
+  ],
+  [
+   "417:4370",
+   ".pattern/card/picture/mosaic",
+   ".panel.panel-cards.panel-cards-picture:not(.mode-lg-stretch):not(.mode-md-stretch)",
+   "/pages/posteit/home.shtml",
+   "PRODUZIONE",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "11861:10755",
+   "password/requirement",
+   ".box-rack.box-small.m-0",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "6 resi, 2 firme, tag div"
+  ]
+ ],
+ "Feedback|8836:146135": [
+  [
+   "2228:19467",
+   "box-message/default/large",
+   ".box-messages.box-messages-large.mb-3",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "4 resi, 4 firme, tag div"
+  ]
+ ],
+ "Input|8827:18725": [
+  [
+   "2276:11091",
+   ".atom/slider-item/track",
+   ".form-range-track",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "3 resi, 1 firme, tag div"
+  ],
+  [
+   "8841:165767",
+   ".atom/text-input/input-field/prefix",
+   ".input-group-addon",
+   "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+   "PRODUZIONE",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "3665:27860",
+   "file-upload",
+   ".dragging-upload",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "3 resi, 1 firme, tag div"
+  ],
+  [
+   "2276:11142",
+   "slider",
+   ".container-range-slider",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "3 resi, 2 firme, tag div"
+  ],
+  [
+   "11753:16908",
+   "square-control",
+   ".square-control.square-control-check",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "10 resi, 1 firme, tag div"
+  ],
+  [
+   "5105:87947",
+   "text-field/OTP",
+   ".form-inline.form-otp",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "11951:1027",
+   "toggle/group",
+   ".form-group:not(.form-group-abs):not(.form-searchbar)",
+   "/pages/posteit-area/private/myposte/bpol/conti.shtml",
+   "PRODUZIONE",
+   "35 resi, 3 firme, tag div"
+  ],
+  [
+   "2054:1600",
+   "toggle/single/switch",
+   ".toggles",
+   "/pages/ui-elements-form.shtml",
+   "VETRINA",
+   "3 resi, 2 firme, tag div"
+  ]
+ ]
+}

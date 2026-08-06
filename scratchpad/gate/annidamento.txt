@@ -1,0 +1,44 @@
+
+ANNIDAMENTO NEL KIT — 66 famiglie ancorate che rendono, larghezza 1200
+
+  Una famiglia e' una COMPOSIZIONE se il suo elemento compare almeno una volta senza
+  nessun'altra famiglia ancorata sopra; e' un PEZZO se sta sempre dentro qualcun altro.
+
+  con un asse breakpoint da commutare: 24
+      composizioni (wrapper SI)  21
+      pezzi        (wrapper NO)  3
+
+WRAPPER DA FARE — 21
+
+  .atom/divider/separator                        varianti: xs | sm
+  .building-blocks/advantage-detail-spec/boxed   varianti: xs | sm
+  .pattern/card/picture/mosaic-stretch           varianti: xs | sm
+  abstract/logo-Postepay+text                    varianti: xs | sm | md | lg
+  abstract/my-poste                              varianti: xs | sm | md | lg
+  abstract/myposte-bacheca                       varianti: xs | sm | md
+  abstract/myposte-conti                         varianti: xs | sm | md
+  abstract/vol                                   varianti: xs | sm | md
+  banner-campagna                                varianti: xs | lg
+  box-message/rack/custom                        varianti: xs | sm
+  button-group/default                           varianti: xs | md
+  Card/bg/stretch                                varianti: xs | sm
+  Card/call/default                              varianti: xs | sm | lg
+  Card/comparison/default                        varianti: xs | sm
+  Card/detailed/bg-stretch                       varianti: xs | sm
+  hero-homepage                                  varianti: xs | md | lg
+  hero/scheda-prodotto/base                      varianti: xs | sm | md
+  hero/scheda-prodotto/boxed                     varianti: xs | sm | md
+  hero/scheda-prodotto/elenco                    varianti: xs | sm | md
+  hero/scheda-prodotto/tabella                   varianti: xs | sm | md
+  pill-showcase                                  varianti: xs | sm | lg
+
+PEZZI, niente wrapper — 3
+
+  .atom/level-range/value                        varianti: xs | sm   dentro: .building-blocks/level-range
+  box-message/head-my-poste                      varianti: xs | sm   dentro: abstract/my-poste
+  Table/Default                                  varianti: xs | sm   dentro: .building-blocks/table/responsive-viewport
+
+  ⚠ La misura vede solo le famiglie ANCORATE: se il contenitore di un pezzo non ha
+    un'ancora, il pezzo risulta "composizione" per assenza di prove. Il numero cresce
+    man mano che le ancore aumentano, e va riletto — non e' stabile.
+

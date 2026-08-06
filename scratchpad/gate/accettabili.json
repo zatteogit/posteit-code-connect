@@ -1,0 +1,551 @@
+[
+ {
+  "famiglia": ".atom/button-group/chip/multiple",
+  "sel": ".relative.switch.switch-right",
+  "pagina": "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml",
+  "resi": "3",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "button-group/chip",
+  "sel": ".container-switch",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+  "resi": "1",
+  "pagine": "4",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "button/icon/on-light",
+  "sel": ".btn.btn-cta",
+  "pagina": "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml",
+  "resi": "5",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "button/text/on-brand",
+  "sel": ".navbar-object",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+  "resi": "3",
+  "pagine": "49",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "link/default",
+  "sel": ".btn.btn-xs.btn-default.btn-link",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "29",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "link/lever",
+  "sel": ".link-lever",
+  "pagina": "/pages/posteit/brand.shtml",
+  "resi": "5",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Accordion/Default",
+  "sel": ".panel-group",
+  "pagina": "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+  "resi": "2",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/divider/separator",
+  "sel": ".separator",
+  "pagina": "/pages/posteit-area/form-generic/form-01.shtml",
+  "resi": "1",
+  "pagine": "3",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/level-range/value",
+  "sel": ".level-value",
+  "pagina": "/pages/posteit/gamma.shtml",
+  "resi": "7",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/level-range",
+  "sel": ".level-range.list-inline",
+  "pagina": "/pages/posteit/gamma.shtml",
+  "resi": "1",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/media/trendy/background",
+  "sel": ".panel-cards-trendy",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "3",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/tile/content",
+  "sel": ".tile-col.tile-col-addon.align-content-start.align-content-md-center",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca.shtml",
+  "resi": "4",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/tile/field",
+  "sel": ".tile-wrap",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+  "resi": "32",
+  "pagine": "9",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/bg/config-01-stretch",
+  "sel": ".panel.panel-cards.panel-cards-bg.mode-stretch.mode-ctaset.bg-config-01",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "2",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/bg/config-01",
+  "sel": ".panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "3",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/bg/default",
+  "sel": ".cards-wrap.panel-wrap.obj-wrap",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "1",
+  "pagine": "3",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/bg/stretch",
+  "sel": ".panel.panel-cards.panel-cards-bg.mode-stretch.bg-config-default",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "1",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/call/default",
+  "sel": ".panel.panel-cards.panel-cards-default.panel-cards-default-call",
+  "pagina": "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml",
+  "resi": "4",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/comparison/default",
+  "sel": ".panel.panel-cards.panel-cards-picture.panel-cards-comparison.mode-center",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "11",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/detailed/bg-stretch",
+  "sel": ".panel.panel-cards.panel-cards-detailed-bg.mode-img-top.mode-stretch",
+  "pagina": "/pages/posteit-area/cerca/cerca-risultati.shtml",
+  "resi": "3",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/detailed/bg",
+  "sel": ".panel-wrap.cards-wrap.panel-wrap-right",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "6",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Card/picture/stretch",
+  "sel": ".cards-wrap.picture-wrap.picture-wrap-left",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "6",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".pattern/card/news",
+  "sel": ".panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news",
+  "pagina": "/pages/posteit/brand.shtml",
+  "resi": "7",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".pattern/card/picture/mosaic-stretch",
+  "sel": ".panel.panel-cards.panel-cards-picture.mode-lg-stretch.mode-md-stretch",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "2",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".pattern/card/picture/mosaic",
+  "sel": ".panel.panel-cards.panel-cards-picture",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "15",
+  "pagine": "7",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Tile/Default",
+  "sel": ".panel.panel-tile",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+  "resi": "7",
+  "pagine": "9",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/list/item",
+  "sel": ".block.note.fs-extrasmall",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+  "resi": "3",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/table/responsive-viewport",
+  "sel": ".table-wrap.table-responsive",
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "resi": "2",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Table/Default",
+  "sel": ".table",
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "resi": "2",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/tag",
+  "sel": ".tag",
+  "pagina": "/pages/posteit-area/private/myposte/profilo.shtml",
+  "resi": "6",
+  "pagine": "8",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "box-message/head-my-poste",
+  "sel": ".box-frame.box-yellow.flex.flex-row.m-0",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "1",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "box-message/default/medium",
+  "sel": ".box-body",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "14",
+  "pagine": "16",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "box-message/rack/custom",
+  "sel": ".box-rack.flex.flex-row.box-cyan.mb-3.gap-3",
+  "pagina": "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+  "resi": "3",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "box-message/default/small",
+  "sel": ".box-messages.box-messages-small",
+  "pagina": "/pages/posteit-area/iniziative/posteid/posteid.shtml",
+  "resi": "2",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "list/file/item",
+  "sel": ".list-file-excel",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+  "resi": "5",
+  "pagine": "9",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "list/file",
+  "sel": ".list-file",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca.shtml",
+  "resi": "4",
+  "pagine": "11",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "progress-bar-circle",
+  "sel": ".icon.icon-round.icon-round-white.icon-circle-progress",
+  "pagina": "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml",
+  "resi": "1",
+  "pagine": "7",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "progress-livello-profilo",
+  "sel": ".navbar-object.offcanvas-toggle.ms-1",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+  "resi": "1",
+  "pagine": "6",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "stepper",
+  "sel": ".mb-2",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "11",
+  "pagine": "23",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "text-area/text-area",
+  "sel": ".form-control",
+  "pagina": "/pages/posteit-area/form-generic/form-01.shtml",
+  "resi": "7",
+  "pagine": "21",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "text-field/search",
+  "sel": ".form-group.form-searchbar",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "1",
+  "pagine": "13",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "toggle/boxed-group",
+  "sel": ".box-rack",
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "resi": "9",
+  "pagine": "15",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "toggle/single/checkbox-radio",
+  "sel": ".form-check",
+  "pagina": "/pages/posteit-area/form-generic/form-privacy.shtml",
+  "resi": "13",
+  "pagine": "10",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "breadcrumbs",
+  "sel": ".breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b",
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "resi": "1",
+  "pagine": "34",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "list/content",
+  "sel": ".nav.nav-tabs.vertical-nav-tabs.vertical-nav-tabs-left",
+  "pagina": "/pages/posteit/brand.shtml",
+  "resi": "1",
+  "pagine": "2",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "pagination",
+  "sel": ".pagination-wrap",
+  "pagina": "/pages/posteit-area/private/myposte/bacheca.shtml",
+  "resi": "1",
+  "pagine": "3",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".building-blocks/advantage-detail-spec/boxed",
+  "sel": ".advantage-detail-spec.mb-3.mb-sm-2",
+  "pagina": "/pages/posteit/banner.shtml",
+  "resi": "9",
+  "pagine": "8",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/carousel-servizio/sm-xs",
+  "sel": ".keybtn.keybtn-large",
+  "pagina": "/pages/posteit/brand.shtml",
+  "resi": "10",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/top-menu-item",
+  "sel": ".icon.mt-n1",
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "resi": "1",
+  "pagine": "37",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atom/user",
+  "sel": ".obj-label",
+  "pagina": "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml",
+  "resi": "3",
+  "pagine": "49",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atoms/carousel-arrows",
+  "sel": ".carousel-control-wrap",
+  "pagina": "/pages/posteit-area/hub-content/hub-scheda.shtml",
+  "resi": "1",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atoms/carousel-b-item",
+  "sel": ".slick-active",
+  "pagina": "/pages/posteit/home.shtml",
+  "resi": "16",
+  "pagine": "15",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atoms/carousel-b",
+  "sel": ".hero-h-scroll-controls",
+  "pagina": "/pages/posteit/banner.shtml",
+  "resi": "1",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": ".atoms/social-icons",
+  "sel": ".icon.icon-round.icon-round-blue",
+  "pagina": "/pages/posteit-area/hub-content/hub-scheda.shtml",
+  "resi": "9",
+  "pagine": "48",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "banner-campagna",
+  "sel": ".main-pills.main-pills-basic",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "5",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "cosa-ti-serve",
+  "sel": ".main-pills",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "15",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "Footer-MiCo",
+  "sel": ".content.content-footer.content-footer-info",
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "resi": "1",
+  "pagine": "33",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "header",
+  "sel": ".sticky",
+  "pagina": "/pages/posteit/menu.shtml",
+  "resi": "1",
+  "pagine": "44",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "hero-homepage",
+  "sel": ".hero-h-scroll-element",
+  "pagina": "/pages/posteit/banner.shtml",
+  "resi": "5",
+  "pagine": "5",
+  "classe": "ok",
+  "viva": "si"
+ },
+ {
+  "famiglia": "main-pills",
+  "sel": ".main-pills-wrap",
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "resi": "15",
+  "pagine": "50",
+  "classe": "larga",
+  "viva": "si"
+ },
+ {
+  "famiglia": "media-wizard",
+  "sel": ".media.media-wizard",
+  "pagina": "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml",
+  "resi": "1",
+  "pagine": "1",
+  "classe": "ok",
+  "viva": "si"
+ }
+]

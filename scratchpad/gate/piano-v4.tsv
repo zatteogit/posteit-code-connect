@@ -1,0 +1,6 @@
+button/text/on-brand	.navbar-object	/pages/posteit/approfondimento.shtml
+.atom/text-input/input-field/prefix	.input-group-addon	/pages/posteit-area/cerca/cerca-spedizioni.shtml
+abstract/login	.content	/pages/posteit-area/login/login.shtml
+abstract/search	.content	/pages/posteit-area/cerca/cerca.shtml
+.atom/top-menu-item	.offcanvas-toggle	/pages/posteit/approfondimento.shtml
+outcome	.content	/pages/posteit-area/form-generic/form-esito-01.shtml

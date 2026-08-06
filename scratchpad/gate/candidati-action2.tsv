@@ -1,0 +1,3 @@
+button/default/on-light	.btn.btn-primary, .btn.btn-secondary
+button/text/on-white	.btn.btn-default:not(.btn-cta):not(.btn-link)
+button/icon/on-light	.btn.btn-cta

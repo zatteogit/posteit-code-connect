@@ -6,7 +6,16 @@ node_modules/
 # Pagine del kit con gli SSI risolti, prodotte dalle sonde di misura: si
 # rigenerano. Il glob NON ha l'underscore dopo «render» di proposito — un agente
 # ha usato il prefisso `__renderL6_` e 54 file sono finiti in un commit.
-kit_posteit_current/__render*
+# 05/08: successo di nuovo, con `__k1_`/`__k2_` (105 file). Un glob che elenca i
+# prefissi noti li insegue uno alla volta; la regola giusta è che nel kit NIENTE
+# si chiama `__*` se non un artefatto di misura. Chiude la classe, non il caso.
+#
+# 05/08, poche ore dopo: successo UNA TERZA VOLTA, con `__probe_boxmessage.js`
+# scritto nella RADICE invece che nel kit. Avevo chiuso la classe «prefisso» e
+# lasciata aperta quella «cartella». Adesso vale ovunque: in questo repo niente
+# di legittimo si chiama `__*`.
+__*
+*/__*
 
 # Output delle misure (screenshot e artefatti Playwright): si rigenera,
 # stessa regola dei __render_*.html

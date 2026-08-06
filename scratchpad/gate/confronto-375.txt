@@ -1,0 +1,146 @@
+
+CONFRONTO FIGMA ⇄ KIT — larghezza 375
+
+  66 famiglie con geometria — per ognuna, la variante che meglio riproduce
+  l'elemento misurato nel kit (258 gruppi di varianti esaminati)
+
+  senza differenze di resa   10
+  con differenze di resa     16
+  solo differenze di modello 36
+  saltate                    4
+
+  ⚠ I dump di geometria non portano `nFigli`: il controllo sull'auto-layout della radice e' SOSPESO.
+    Senza quel dato riporterebbe come difetto anche un frame vuoto e un anello con l'arco.
+    Rifai i dump con la versione corrente di tools/gate/dump_geometria.js.
+
+ELASTICITA' — 16 famiglie da guardare
+
+  .atom/level-range/value
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        state=active → FIXED
+        state=default → HUG
+  list/file/item
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/rack/custom
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/list/item
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        family=check, state=default, tone=neutral, link=no → FIXED
+        family=arrow, state=default, tone=primary, link=no → FIXED
+        family=arrow, state=hover, tone=primary, link=no → FIXED
+        family=file, state=default, tone=primary, link=no → FIXED
+        family=file, state=default, tone=neutral, link=no → FIXED
+        family=bordered, state=first, tone=neutral, link=no → FIXED
+        family=bordered, state=rest, tone=neutral, link=no → FIXED
+        family=inline, state=default, tone=neutral, link=no → HUG
+  Table/Default
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/table/responsive-viewport
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  progress-bar-circle
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .atom/tag
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/default/small
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  tab/tab
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  abstract/logo-Postepay+text
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  .building-blocks/advantage-detail-spec/boxed
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  hero-homepage
+      varianti con comportamento orizzontale diverso: FILL, FIXED
+        breakpoint=lg → FILL
+        breakpoint=md → FILL
+        breakpoint=sm → FILL
+        breakpoint=xs → FIXED
+  Footer
+      varianti con comportamento orizzontale diverso: FIXED, FILL
+        area=pubblica, breakpoint=md → FIXED
+        area=pubblica, breakpoint=sm → FILL
+        area=pubblica, breakpoint=xs → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=md → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=sm → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=xs → FILL
+  .atoms/social-icons
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+  box-message/head-my-poste
+      il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze
+
+DIFFERENZE DI RESA
+
+  button-group/chip   `.container-switch`  /pages/posteit-area/cerca/cerca-mappa.shtml
+      variante piu' vicina: Selection=multiple  (su 2 gruppi, scatola a profondità 3)
+        · altezza 51 vs kit 41.02
+        · font-size 14 vs kit 16
+        · peso Semi Bold(600) vs kit 400
+        · interlinea 29.01 vs kit 0
+        · colore testo rgb(0, 71, 187) vs kit rgba(0, 0, 0, 0)
+  .building-blocks/media/trendy/subject   `.cards-wrap.picture-wrap`  /pages/posteit/scheda-default.shtml
+      variante piu' vicina: .building-blocks/media/trendy/subject  (su 1 gruppi, scatola a profondità 1)
+        · raggio effettivo 0 vs kit 8
+        · sfondo IMAGE vs kit rgba(0, 0, 0, 0)
+  .pattern/card/news   `.panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news`  /pages/posteit/brand.shtml
+      variante piu' vicina: .pattern/card/news  (su 1 gruppi, scatola a profondità 4)
+        · raggio effettivo 0 vs kit 8
+  .atom/divider/separator   `.separator`  /pages/posteit-area/form-generic/form-01.shtml
+      variante piu' vicina: .atom/divider/separator  (su 1 gruppi, scatola a profondità 1)
+        · raggio effettivo 0 vs kit 8
+  list/file/item   `.list-file-excel`  /pages/posteit-area/private/myposte/bacheca-messaggio.shtml
+      variante piu' vicina: action=download, breakpoint=xs  (su 2 gruppi)
+        · raggio effettivo 8 vs kit 0
+  .building-blocks/table/responsive-viewport   `.table-wrap.table-responsive`  /pages/posteit/approfondimento.shtml
+      variante piu' vicina: position=none  (su 4 gruppi)
+        · bordo assente vs kit rgb(221, 221, 221)
+  progress-bar-circle   `.icon.icon-round.icon-round-white.icon-circle-progress`  /pages/posteit-area/appuntamenti/appuntamenti-home.shtml
+      variante piu' vicina: state=25%  (su 2 gruppi)
+        · altezza 64 vs kit 32
+        · raggio effettivo 0 vs kit 16
+  .atom/carousel-servizio/sm-xs   `.keybtn.keybtn-large`  /pages/posteit/brand.shtml
+      variante piu' vicina: .atom/carousel-servizio/sm-xs  (su 1 gruppi, scatola a profondità 3)
+        · raggio effettivo 84 vs kit 8
+  .atoms/carousel-b-item   `.slick-dots li`  /pages/posteit/home.shtml
+      variante piu' vicina: state=default, completion=none, breakpoint=xs  (su 3 gruppi)
+        · raggio effettivo 5 vs kit 0
+        · sfondo rgb(144, 145, 148) vs kit rgba(0, 0, 0, 0)
+  .atoms/carousel-arrows   `.carousel-control-wrap`  /pages/posteit-area/hub-content/hub-scheda.shtml
+      variante piu' vicina: active=next  (su 2 gruppi, scatola a profondità 1)
+        · altezza 25.2 vs kit 30
+  abstract/my-poste   `.content.display-pop`  /pages/posteit-area/private/myposte/index.shtml
+      variante piu' vicina: breakpoint=xs  (su 1 gruppi)
+        · sfondo rgb(255, 255, 255) vs kit rgb(242, 248, 255)
+  .building-blocks/advantage-detail-spec/boxed   `.advantage-detail-spec.mb-3.mb-sm-2`  /pages/posteit/banner.shtml
+      variante piu' vicina: type=stroke  (su 5 gruppi)
+        · colore bordo rgb(26, 28, 30) vs kit rgba(255, 255, 255, 0.5) (delta 229/255)
+  hero-homepage   `.hero-h-scroll-element`  /pages/posteit/banner.shtml
+      variante piu' vicina: breakpoint=xs  (su 1 gruppi)
+        · sfondo GRADIENT_LINEAR vs kit rgba(0, 0, 0, 0)
+  .atoms/social-icons   `.icon.icon-round.icon-round-blue`  /pages/posteit-area/hub-content/hub-scheda.shtml
+      variante piu' vicina: social-media=facebook  (su 4 gruppi)
+        · altezza 36 vs kit 32
+  banner-campagna   `.main-pills.main-pills-basic`  /pages/posteit/scheda-default.shtml
+      variante piu' vicina: position=left, breakpoint=xs  (su 1 gruppi)
+        · sfondo rgb(242, 248, 255) vs kit rgba(0, 0, 0, 0)
+        · bordo rgb(226, 226, 230) vs kit assente
+  media-wizard   `.media.media-wizard`  /pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml
+      variante piu' vicina: breakpoint=xs  (su 1 gruppi, scatola a profondità 4)
+        · raggio effettivo 8 vs kit 0
+
+  (36 differenze di sole misure interne, a resa uguale: `--tutto` per vederle)
+
+SALTATE
+
+  Card/bg/config-01-stretch — nessun elemento reso
+  breadcrumbs — nessun elemento reso
+  list/content — nessun elemento reso
+  pagination — nessun elemento reso
+
+  ⚠ Le geometrie Figma sono lette al modo DI DEFAULT della collection, che e' `xs`:
+  la larghezza che ci si accoppia e' 375, non 1200. Confrontare a 1200 mette il
+  valore xs di un token responsive contro la resa lg del kit — e la differenza
+  che ne esce parla del modo, non del componente.
+
+  Il confronto vale a 375px e non altrove: il kit è responsive e una
+  famiglia Figma può modellare un breakpoint diverso da quello misurato.
+

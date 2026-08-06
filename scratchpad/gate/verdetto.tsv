@@ -1,0 +1,168 @@
+page	famiglia	id	tipo	varianti	forza_ancora	misurabile	template	verdetto	motivi
+Action	.atom/button-group/chip/multiple	9187:14846	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	.atom/button-group/chip/single	9187:14833	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button-group/chip	9187:14817	COMPONENT_SET	2	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button-group/default	9187:14807	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button/default/on-light	9175:59572	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button/icon/on-light	9175:59885	COMPONENT_SET	24	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button/text/on-brand	9223:641	COMPONENT_SET	3	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Action	button/text/on-light	9225:20778	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	button/text/on-white	9175:60198	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	link/default	9187:15713	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	link/icon	10757:251	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Action	link/lever	11696:282	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.atom/accordion-header/closed/lg	2448:21952	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	.atom/accordion-header/VOL/open/true	2448:21959	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	.atom/accordion/indicator	10711:50	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.atom/divider/separator	10700:13707	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.atom/level-range/value	609:5107	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.atom/offer-box	8827:10724	COMPONENT_SET	2	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Containment	.building-blocks/accordion/item	10711:86	COMPONENT_SET	5	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/advantage-detail-spec/contenitore	631:4648	COMPONENT_SET	9	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/card/details-content	647:17891	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/level-range	10593:23900	COMPONENT	1	non-trovata	false	1	rosso	ancora non trovata nel kit; ancora non misurabile (manca @ancora)
+Containment	.building-blocks/media/detailed/image/vertical	8750:12957	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/media/detailed/image/wide	8750:12966	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/media/picture/image	8820:26685	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/media/trendy/background	8847:24784	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/media/trendy/subject	8847:24224	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/summary/field	11305:10474	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	.building-blocks/tile/content	10717:154	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.building-blocks/tile/field	10612:12945	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.icon/link/arrow-forward	12135:10807	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	.icon/link/document	12135:10803	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	.pattern/card/appointment/consultant	9403:88381	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/card/appointment/office	8775:196883	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/card/news	8847:27602	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/card/picture/mosaic	417:4370	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/card/picture/mosaic-stretch	8820:28885	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/card/wizard	6283:102526	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	.pattern/password/requirements	2250:6420	COMPONENT_SET	5	senza-classe	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	Accordion/Default	10712:139	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Box summary/Default	11305:81027	COMPONENT_SET	4	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	box-message/frame	2240:6040	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	box-message/rack/custom	2242:7701	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/bg/config-01	8775:192038	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/bg/config-01-stretch	8910:13469	COMPONENT_SET	4	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Containment	Card/bg/default	8775:191216	COMPONENT_SET	12	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/bg/stretch	9403:14532	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/call/default	633:9270	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/comparison/default	389:2257	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/detailed/bg	9187:19182	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/detailed/bg-stretch	8752:19308	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/picture/default	2:16846	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/picture/stretch	417:4584	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/reactive/default	184:2583	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/reactive/icon	8773:190534	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/simple/default	8762:177038	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/simple/icon	250:3377	COMPONENT_SET	12	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/trendy/single	454:4286	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Card/trendy/stretch	8752:19673	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Embed/Video	11302:10471	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	list/file	11867:10704	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	list/file/item	2250:6299	COMPONENT_SET	6	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Media/Default	11301:80983	COMPONENT_SET	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Containment	Object related/Default	11304:10483	COMPONENT_SET	2	classe-senza-markup	false	0	giallo	ancora non misurabile (manca @ancora); classe senza markup; nessun template Code Connect
+Containment	password/requirement	11861:10755	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Containment	Tile/Default	10718:165	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.atom/table/caption	11983:659	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.atom/table/figcaption	10844:10938	COMPONENT_SET	5	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.building-blocks/list/item	10725:95	COMPONENT_SET	15	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.building-blocks/table/responsive-viewport	10695:83531	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.building-blocks/table/row	10663:13760	COMPONENT_SET	28	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	.building-blocks/table/row-bordered	10663:83375	COMPONENT_SET	24	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	Figure/Table	10698:192	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Data display	List/Default	10725:209	COMPONENT_SET	8	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Data display	Social bar/Default	11303:80965	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Data display	Table/Default	10697:238	COMPONENT_SET	4	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Feedback	.atom/message/state	2228:16829	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	.atom/steps/item	11666:3035	COMPONENT_SET	6	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	.atom/tag	10706:52	COMPONENT_SET	7	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	box-message/default/large	2228:19467	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	box-message/default/medium	2228:20499	COMPONENT_SET	12	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Feedback	box-message/default/small	2230:23164	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	progress-bar	11822:290	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	progress-bar-circle	2480:27177	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	progress-bar/divider	2141:4988	COMPONENT	1	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Feedback	progress-bar/item	11820:284	COMPONENT_SET	8	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Feedback	progress-livello-profilo	3969:30230	COMPONENT_SET	2	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	stepper	2354:8649	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Feedback	steps	11668:221	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	.atom/input/OTP	5111:88023	COMPONENT_SET	10	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	.atom/input/state	899:4973	COMPONENT_SET	3	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Input	.atom/slider-item	2276:11097	COMPONENT_SET	4	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	.atom/slider-item/track	2276:11091	COMPONENT_SET	3	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	.atom/slider-items/label-container	2276:10896	COMPONENT	1	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	.atom/text-input/input-field/prefix	8841:165767	COMPONENT_SET	3	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Input	file-upload	3665:27860	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	select	2019:4719	COMPONENT_SET	12	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	slider	2276:11142	COMPONENT_SET	4	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	square-control	11753:16908	COMPONENT_SET	4	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	text-area/text-area	8841:158115	COMPONENT_SET	15	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	text-field/OTP	5105:87947	COMPONENT_SET	6	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Input	text-field/search	3993:6893	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	text-field/text-field	8841:166211	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/boxed-group	2076:4704	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/element/checkbox-radio	2030:5760	COMPONENT_SET	12	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/element/switch	2054:1249	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/group	11951:1027	COMPONENT	1	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/single/checkbox-radio	2054:1303	COMPONENT_SET	16	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Input	toggle/single/switch	2054:1600	COMPONENT_SET	8	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Navigation	.atom/breadcrumbs-item	11805:1531	COMPONENT_SET	8	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Navigation	.atom/list/content-item	590:5096	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	.atom/pagination/control	2250:10390	COMPONENT_SET	4	solo-vetrina	false	1	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina
+Navigation	.atom/pagination/item	2250:10234	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	.atom/tab/line	2442:24159	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	.atom/tab/tab-item	2442:24153	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	.atom/tab/vertical-item	11314:454	COMPONENT_SET	3	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	.atom/top-menu-item	2904:6468	COMPONENT_SET	3	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Navigation	.atom/user	3018:16861	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	.building-blocks/drilldown/item	11316:81026	COMPONENT_SET	6	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	.building-blocks/drilldown/separator	11317:460	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	breadcrumbs	6255:190657	COMPONENT	1	non-trovata	false	1	rosso	ancora non trovata nel kit; ancora non misurabile (manca @ancora)
+Navigation	drilldown/layer	11317:464	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	header	2889:15493	COMPONENT_SET	5	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	header/cart-bar	11465:333	COMPONENT_SET	2	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	list/content	587:4441	COMPONENT_SET	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	Offcanvas/Default	11315:81023	COMPONENT_SET	2	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Navigation	pagination	2250:10427	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	tab/tab	11796:1734	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Navigation	tab/vertical	11314:461	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Overlays	.atom/modal-header	11964:70	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Overlays	Modal	2610:35267	COMPONENT_SET	10	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Overlays	popover	11830:83	COMPONENT_SET	4	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Section	.atom/carousel-servizio/sm-xs	3514:49867	COMPONENT	1	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.atom/pill-showcase/image	11777:62	COMPONENT_SET	12	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Section	.atoms/carousel-arrows	6251:104558	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.atoms/carousel-b	2885:36225	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.atoms/carousel-b-item	2885:36222	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.atoms/social-icons	2993:2104	COMPONENT_SET	6	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.building-blocks/advantage-detail-spec/boxed	3159:56454	COMPONENT_SET	5	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	.building-blocks/advantage-detail-spec/riga	3132:45865	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/default-12col	3155:74312	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/default-6col	4289:38891	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/login	2958:18847	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/logo-Postepay+text	2894:47135	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/my-poste	3447:63563	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/myposte-bacheca	3988:100021	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/myposte-conti	4028:131786	COMPONENT_SET	4	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/registrazione-prelogin	2287:5937	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/search	2960:29375	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	abstract/vol	2935:57382	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	banner-campagna	3416:10480	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	box-message/head-my-poste	3447:67134	COMPONENT_SET	2	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	carousel-servizi	3514:50248	COMPONENT_SET	3	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	codice_OTP	2403:17525	COMPONENT	1	solo-vetrina	false	0	giallo	ancora non misurabile (manca @ancora); ancora solo-vetrina; nessun template Code Connect
+Section	cosa-ti-serve	2724:29160	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	Footer	2930:20443	COMPONENT_SET	6	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	Footer-MiCo	7153:133065	COMPONENT_SET	6	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	hero-homepage	3657:96423	COMPONENT_SET	4	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	hero/scheda-prodotto/base	3055:34208	COMPONENT_SET	4	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	hero/scheda-prodotto/boxed	3110:49492	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	hero/scheda-prodotto/elenco	3132:46073	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	hero/scheda-prodotto/tabella	3132:45698	COMPONENT_SET	4	produzione	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	main-pills	11765:3880	COMPONENT_SET	8	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Section	media-wizard	11760:2736	COMPONENT_SET	4	senza-classe	false	1	rosso	descrizione senza ancora; ancora non misurabile (manca @ancora)
+Section	OTP-item	2403:17522	COMPONENT	1	produzione	false	0	giallo	ancora non misurabile (manca @ancora); nessun template Code Connect
+Section	outcome	2438:28389	COMPONENT_SET	4	senza-classe	false	1	giallo	ancora non misurabile (manca @ancora)
+Section	pill-showcase	645:11491	COMPONENT_SET	8	produzione	false	1	giallo	ancora non misurabile (manca @ancora)

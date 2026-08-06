@@ -3,7 +3,227 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 05/08, **sera** (atti 44-68) — leggi questo per primo
+> ## ⚠ Stato al 06/08, **fine giornata** (atto 99) — leggi questo per primo
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`.
+>
+> ### Che cosa è stato fatto: −38 varianti responsive, e i dump ne risentono
+>
+> Direttiva chiusa: *«seguire il kit, creare meno varianti responsive possibile»*.
+> Quattordici famiglie collassate, 8 istanze passate per `swapComponent` sull'erede con
+> gli **stessi altri assi**, **zero istanze orfane** in tutto il file (verificato in
+> chiamata pulita). Cancello d'ordine superato su 4 pagine e 28 sezioni.
+>
+> | famiglia | prima → dopo |
+> |---|---|
+> | `box-message/default/small` | 16 → 4 |
+> | `tab/tab` | 8 → 2 |
+> | `list/file/item` | 6 → 3 |
+> | `Card/bg/stretch` · `Card/detailed/bg-stretch` · `media-wizard` | 4 → 2 |
+> | `pill-showcase` · `banner-campagna` · `abstract/vol` | 8 → 6 |
+> | `abstract/myposte-conti` · i 4 `hero/scheda-prodotto/*` | 4 → 3 |
+>
+> > ⚠ **I dump `scratchpad/gate/figma-*.json` e `geometria-*.json` sono ora VECCHI per
+> > queste 14 famiglie**: riportano i conteggi di varianti di prima. Il primo passo del
+> > prossimo giro è **rifare il dump** (`tools/gate/dump_figma.js` e
+> > `dump_geometria.js`, una chiamata `use_figma` per page) — altrimenti `scatti.mjs`
+> > riproporrà come «di troppo» varianti che non esistono più. E `misure-kit-*.json` va
+> > rifatto comunque, perché l'ancora di `Card/bg/config-01-stretch` è cambiata.
+>
+> ### Gli strumenti nuovi, e perché servono entrambi
+>
+> - `tools/gate/riflusso.mjs` — misura l'**impaginazione dei discendenti** del nodo
+>   ancorato alle quattro larghezze. È la metà che manca a `scatti.mjs`: una
+>   composizione cambia forma senza che una proprietà della radice si muova. **`Footer`
+>   rifluisce al settimo livello di discendenza e ha 169 istanze vive**, ed era in cima
+>   alla lista dei «di troppo». La profondità è un parametro del risultato: converge a 7,
+>   il default è 12.
+> - `tools/gate/sonda_asse.mjs` — una famiglia per volta, quattro larghezze, tutte le
+>   proprietà affiancate con la riga che cambia marcata. Serve a **smentire a mano** una
+>   riga di rapporto prima di eseguirla, ed è così che è stata trovata la cecità di
+>   `scatti`.
+> - `scatti.mjs` ora: include la **scatola** nella firma quando l'elemento non è fluido;
+>   unisce la propria partizione a quella di `riflusso` (raffinamento comune); e
+>   confronta l'asse Figma **sui tagli, non sulle etichette** — una variante `md` copre
+>   md *e* lg, cascata Bootstrap. Solo quest'ultima correzione ha tolto **quattro falsi
+>   disallineamenti** (`Footer`, `Footer-MiCo`, `.atoms/carousel-b`,
+>   `box-message/default/medium`: erano già corretti).
+>
+> ### Che cosa resta aperto, in ordine di valore
+>
+> 1. **14 famiglie a cui l'asse breakpoint MANCA** — il kit cambia e la famiglia non
+>    distingue: `Table/Default`, `Tile/Default`, `.building-blocks/tile/content`,
+>    `breadcrumbs` (kit `md | lg`), `button-group/default`, `button-group/chip`,
+>    `progress-bar/item` (kit `xs-sm-md | lg`), `.building-blocks/level-range`,
+>    `.atom/level-range/value`, `.atom/divider/separator`, `.atoms/carousel-arrows`,
+>    `Card/comparison/default`, `.pattern/card/news`,
+>    `.building-blocks/advantage-detail-spec/boxed`. **È il ciclo opposto a quello appena
+>    chiuso e va misurato con gli stessi due strumenti**; la lista sta in
+>    `scratchpad/gate/scatti.txt`, sezione MANCA.
+> 2. **4 famiglie con partizione DIVERSA** (non solo «una di troppo»):
+>    `.pattern/card/picture/mosaic-stretch` (Figma `xs | sm-md | lg` · kit
+>    `xs | sm | md-lg`), `.atoms/carousel-b-item`, `box-message/head-my-poste`
+>    (nomi variante `md-xs` e `lg-sm`: non sono bande contigue),
+>    `Card/bg/config-01-stretch` (**da rileggere dopo il nuovo dump: con l'ancora
+>    corretta le sue 4 varianti sono giuste**).
+> 3. **`.atoms/carousel-b-item` ha l'asse giusto e i numeri sbagliati su entrambe le
+>    bande**: Figma 14/20×10 a xs e 46×7 a sm; il kit 16/28×13,2 a xs, 46×**8** a sm,
+>    46×6 a md (`core.css:7356`, `:7394`, `:7456`). I colori invece combaciano col
+>    vendor (`accessible-slick-theme.css:158-185`).
+> 4. Le voci del giro precedente non toccate: i 28 candidati scartati per ragioni vere,
+>    le 12 quasi-corrispondenze del setaccio delle taglie, i 5 prefissi `.`/`_` da
+>    correggere, i 7 STRING condivisi + 21 wrapper.
+>
+> ### Le tre regole nuove, che valgono oltre questo giro
+>
+> - **Escludere una proprietà dal confronto è cieco solo in un regime.** La firma teneva
+>   fuori la scatola con una ragione giusta per una card e falsa per un pallino di
+>   carosello, dove la scatola *è* il rendering. Dichiarare l'esclusione in un commento
+>   non basta: va ricontrollata sul caso. Lo strumento scriveva perfino *«"Di troppo" è
+>   una DOMANDA, non un verdetto»* — e l'avevo letta come verdetto.
+> - **Un'ancora può puntare alla cosa giusta in uno stato solo.** A xs il kit **toglie
+>   `mode-ctaset` via JS**: stesso nodo DOM, selettore che non trova niente a 375, e il
+>   verdetto che ne usciva era «una variante di troppo». Le classi che il JS aggiunge o
+>   toglie col breakpoint non appartengono all'identità del componente. Corollario: una
+>   famiglia che si misura solo ad alcune larghezze è **non giudicata**, non
+>   giudicata-stretta.
+> - **Una guardia che ricalcola ciò che hai già contato non è ridondanza.** Su `tab/tab`
+>   avevo scritto «attese 4 varianti da tenere»: erano 2. Lo script si è rifiutato invece
+>   di cancellarne sei sulla mia aritmetica.
+>
+> ## Stato al 06/08 (atti 82-83)
+>
+> **Il cancello di fedeltà ha una catena completa e rieseguibile**, e il numero che conta
+> — «famiglie confrontabili con la resa del kit» — è passato da **10/167 a 56/167**.
+> Quattro passi, nell'ordine, tutti in `tools/gate/`:
+>
+> 1. `node tools/gate/ancore.mjs --dai-template` — estrae i selettori dai 256 template
+>    Code Connect (132 righe). **Non si indovinano: il repo li sa già.**
+> 2. `node tools/gate/vaglia.mjs <candidati.tsv>` — scarta con motivi contati: selettore
+>    condiviso da più famiglie, sottoinsieme di un altro, sole classi di utilità,
+>    famiglia che in Figma non esiste, famiglia che l'ancora ce l'ha già.
+> 3. `node tools/gate/ancore.mjs --proponi <vagliati.tsv>` — verifica che il selettore
+>    **renda** su una pagina di produzione, e sceglie la pagina che ne rende di più.
+> 4. `node tools/gate/ancore.mjs --discrimina <piano.tsv>` — verifica che prenda **una
+>    cosa sola**. Il passo 3 da solo non basta e non è un dettaglio: `.mb-2` è la radice
+>    vera del template di `stepper` e rende su 23 pagine, cioè lo supera — misurando un
+>    margine a caso.
+>
+> Poi si scrive in Figma (una chiamata `use_figma` per page, con guardia che salta chi ha
+> già un `@ancora`), si **rifà il dump** con `tools/gate/dump_figma.js` e si rieseguono
+> `gate_fedelta.mjs` e `ancore.mjs --verifica`. Stato al 06/08: **56 verde, 101 giallo,
+> 10 rosso; 56 ancore verificate contro il kit renderizzato, 0 rotte.**
+>
+> **Trappola trovata il 06/08, da non ri-scoprire**: nell'estrattore, una `class=` che
+> contiene un'interpolazione (`class="box-messages box-messages-medium ${stateClass}"`)
+> faceva **scendere la regex al figlio** — `.box-body`, che è il corpo condiviso da tutte
+> le box e in produzione prende 14 elementi in 4 forme. Il risultato era un selettore
+> valido, che risolve, che rende: **superava ogni controllo esistente**. L'ha trovato
+> `--discrimina`, ed erano **una dozzina di famiglie ancorate a un figlio**.
+>
+> ⚠ Il cancello avverte quando i dump hanno età diverse. Al 06/08 le page **Action,
+> Foundations e Overlays** portano una fotografia della sera prima: non sono state
+> toccate, ma il loro verdetto è di ieri.
+>
+> ## Stato al 05/08, **notte** (atti 69-74)
+>
+> **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. Misure nuove nel repo, da **non** ri-derivare:
+> `scratchpad/kit-misure-titoli.md` (50 pagine × 6 larghezze, la rampa dei titoli),
+> `scratchpad/kit-misure-link-default.md` e `kit-misure-raggio-bottoni-testo.md` (5 131
+> letture di `.btn` reso), `scratchpad/diagnosi-ghost-residui.md`,
+> `scratchpad/censimento-salti-di-tier.md`.
+>
+> ### Il fatto della giornata: **quattro voci su cinque erano un'altra cosa**
+>
+> Non «false» come ieri — *un'altra cosa*. La riga descriveva un difetto reale con il
+> **locus sbagliato**, e chi l'avesse eseguita avrebbe lavorato nel posto sbagliato:
+>
+> | la voce diceva | era |
+> |---|---|
+> | «`link/default` è 28 dove il kit rende 24» | **già chiusa il 01/08**. Il difetto vivo è che PIANO la dà per barrata, HANDOFF per aperta, e una terza riga di PIANO la usa come **premessa corrente** |
+> | «l'anello resta ritagliato perché l'`icon-wrap` sporge di 2px» | la sporgenza è un **fantasma dell'invisibilità**: le 7 istanze con quell'icona **visibile** stanno a `dy=0` |
+> | «`extralarge` è più piccolo di `large`» | i due stili modellano **due elementi diversi**, e nessuno dei due era fedele: uno aveva la rampa giusta col peso dell'altro, l'altro un peso che il kit **non rende mai** |
+> | «4 varianti su 16 hanno raggio 999 dove il kit dà 10» | **il kit rende la pillola**: 30 dichiarato, tagliato a 26 = metà altezza, in produzione su 8 pagine |
+> | «la scala di spacing non ha i gradini 40 e 80» | le **primitive** ce li hanno. A fermarsi a 32 è il **tier semantico**: manca il ruolo, non il valore |
+>
+> **Ri-misura la voce prima di eseguirla** resta la regola più redditizia del progetto. E
+> quest'anno il corollario nuovo: **chiudere una voce non basta, bisogna andare a cercare
+> chi la citava come premessa.**
+>
+> ### Cosa è stato chiuso
+>
+> - **I titoli, spezzati per elemento** (decisione dell'utente, atto 73). `heading/large` è
+>   l'`h1`: peso portato a **600**, e i **62** titoli di pagina su Section ora rendono la
+>   rampa del kit (30 nodi 28/42, 32 nodi 36/44). `.title-large` ha finalmente un carrier
+>   suo: **`component/offcanvas/title`** 28/42/700 costante. L'ordine non era libero — prima
+>   il carrier, poi lo spostamento, poi il peso.
+> - **Il ritaglio di `link/default`**: 68 anelli su 68 ora liberi. Il kit rende
+>   `:focus-visible` `3px #E47701` con offset 0.
+> - **3 anelli su 68 col raggio sbagliato** (`button/text/on-brand`) e **96 legami** di
+>   `button/icon/on-light` ripuntati dalla primitiva al semantico, a resa zero.
+> - **I due stili che legavano una primitiva**: 2 scritture, **79 letture di nodo** sistemate
+>   senza toccare un nodo.
+> - **Due ghost migrati** con delta zero; **la riga fantasma di `bacheca` rimossa** dopo la
+>   misura che ha falsificato l'ipotesi «pezzo vero modellato male».
+> - **La tavola dell'elevazione**: quattro campioni per breakpoint, dove prima una nota
+>   spiegava perché non si vedeva niente.
+>
+> ### Le regole nuove
+>
+> 1. **Una voce barrata non protegge le righe che la citavano.** Il fatto smentito continua
+>    a circolare dentro le motivazioni di altre decisioni, dove nessuno lo rilegge.
+> 2. **Prima di confrontare una famiglia col kit, confrontala con sé stessa.** I 3 anelli
+>    sbagliati, il pin mancante, il pallino `01` rimasto sul ghost: tutti trovati così, e
+>    nessuno richiedeva un riferimento esterno.
+> 3. **Il numero grande e il numero da scrivere sono due numeri diversi.** 1 215 salti di
+>    tier → 846 nodi + 2 stili; e i 2 stili da soli ne cancellano 79. Chi non separa
+>    `bound` da `viaStyle` lavora sul numero sbagliato.
+> 4. **Un nome sbagliato non si vede dai valori, si vede dai consumatori.** 62 titoli di
+>    pagina e 2 pannelli sotto lo stesso stile sono due popolazioni: nessuno stile può essere
+>    fedele a entrambe.
+> 5. **Una scrittura di testo è una scrittura di dimensione**: il cancello d'ordine va
+>    rimisurato dopo l'**ultima** scrittura, qualunque cosa fosse.
+> 6. Trappole API nuove: `setSharedPluginData` rifiuta i trattini nel namespace;
+>    **`swapComponent` non restituisce il nodo**; `ComponentNode.instances` **dipende dalle
+>    page caricate** (6→13 nella stessa sessione) e **non esiste sui `COMPONENT_SET`**.
+>
+> ### Stato del ramo e dei cancelli
+>
+> Ramo `claude/resume-work-with-agents-31ywyj`, **PR #13**. `npx tsc --noEmit` → 0 errori;
+> `npx figma connect parse` → **256 template**. Cancello d'ordine verificato su Foundations
+> e Section (origine `0/0`, tutte le sezioni a `y=0`, gutter 200, zero materiale sciolto).
+> `kit_posteit_current` non toccato.
+> ⚠ **Niente è pubblicato in Figma.**
+>
+> ### Cosa resta aperto, in ordine di valore
+>
+> - **Ritirare `heading/extralarge`**: 4 consumatori da ripuntare (2 titoli di card a xs, 2
+>   «54%» in `file-upload`), ancore in misura.
+> - ~~**1 215 legami diretti a `.Primitives`**~~ → **fatto** (atti 76-77): **1 215 → 174**, di
+>   cui 53 non sono lavoro (49 campioni di Foundations, 4 su `.backup`). I **455** di
+>   Containment non erano override ma **letture ereditate**: ripuntare i 2 main di
+>   `link/default` le ha chiuse tutte. I **200** di `tab/tab` erano l'unico gruppo con una
+>   domanda di fedeltà dietro, e **il kit dice 20** — né i 24 del main né i 16 dei
+>   consumatori. **Restano 121, ed è una classe sola**: colori legati a `strokes`
+>   (`transparent/full/0` ×103, `blue/33` ×12, `yellow/80` ×6). Non è arretrato, è
+>   **vocabolario mancante**: serve battezzare il ruolo del *bordo trasparente*, che nel kit
+>   riserva lo spazio del bordo senza disegnarlo.
+> - ~~**6 ghost restanti**~~ → **chiusi tutti** (atti 78-79): **nessun ghost ha più istanze su
+>   page vive**. Ricostruiti i 2 che erano dipendenze vive; **tolti** i 2 il cui uso il kit non
+>   rende; `back-sm-xs` risolto **per composizione** dopo la misura — breadcrumb dove il kit lo
+>   rende intero (MyPoste), niente dove il kit non rende niente. Le istanze residue vivono
+>   tutte dentro altri ghost e muoiono con loro.
+> - `abstract/myposte-bacheca` a xs: mancano **pillole** e **«Applica e cerca»** (misure
+>   pronte); `.building-blocks/list/item` non ha gli assi `has-subtitle`/`has-icon`;
+>   `text-field/search` rende **due bottoni** dove il kit ne ha uno.
+> - Il gap dell'icona **in coda** di `link/default` non esiste nel kit.
+> - Dai giri precedenti: `card-content-p` (duplicazione confermata, **consumatori contati con
+>   tre numeri diversi**); rename Code Connect; rifacimento di Backup e «Pagine di esempio»;
+>   conversione Pagine → frame.
+>
+> ## ⚠ Stato al 05/08, **sera** (atti 44-68) — storia, superata dal blocco qui sopra
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`. Le misure della giornata sono nel repo e **non vanno ri-derivate**:

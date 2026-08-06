@@ -1,0 +1,79 @@
+
+DISCRIMINAZIONE — 24 ancore candidate, larghezza 1200
+
+  ⚠ button/text/on-brand  `.navbar-object`
+      2 resi · 2 firme · tag: button, a · estranee: offcanvas-toggle
+          1× button.navbar-object.navbar-object-mainmenu.offcanvas-toggle  (94×44)
+          1× a.navbar-object  (48×47)
+  ✓ Card/bg/config-01  `.panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01:not(.mode-stretch)`
+      1 resi · 1 firme · tag: div
+  ✓ Card/bg/default  `.panel.panel-cards.panel-cards-bg.bg-config-default:not(.mode-stretch)`
+      1 resi · 1 firme · tag: div
+  ✓ Card/detailed/bg  `.panel.panel-cards.panel-cards-detailed-bg.mode-img-top`
+      2 resi · 1 firme · tag: div
+  ✓ Card/picture/default  `.panel.panel-cards.panel-cards-picture:not(.panel-cards-comparison):not(.mode-center)`
+      9 resi · 1 firme · tag: div
+  ✓ Card/simple/default  `.panel.panel-cards.panel-cards-default:not(.panel-cards-default-call):not(.panel-cards-default-icon):not(.panel-cards-default-up):not(.panel-cards-basic):not(.panel-cards-default-news)`
+      5 resi · 1 firme · tag: div
+  ✓ Card/simple/icon  `.panel.panel-cards.panel-cards-default.panel-cards-default-icon`
+      3 resi · 1 firme · tag: div
+  ✓ .pattern/card/picture/mosaic  `.panel.panel-cards.panel-cards-picture:not(.mode-lg-stretch):not(.mode-md-stretch)`
+      1 resi · 1 firme · tag: div
+  ⚠ .atom/table/caption  `.caption`
+      5 resi · 4 firme · tag: caption · estranee: fw-regular
+          2× caption.caption.caption-bottom.caption-light  (1090×57)
+          1× caption.caption.caption-light  (1090×112)
+          1× caption.caption.caption-bottom.caption-light.fw-regular  (1090×57)
+          1× caption.caption.caption-bottom  (1090×57)
+  ⚠ .atom/table/figcaption  `.figcaption`
+      5 resi · 4 firme · tag: figcaption · estranee: caption-bottom, note
+          2× figcaption.caption-bottom.figcaption.figcaption-light  (1090×77)
+          1× figcaption.caption-bottom.figcaption  (1090×121)
+          1× figcaption.figcaption  (1090×104)
+          1× figcaption.caption-bottom.figcaption.figcaption-light.note  (1090×77)
+  ✓ box-message/default/large  `.box-messages.box-messages-large.mb-3`
+      4 resi · 4 firme · tag: div
+  ✓ password/requirement  `.box-rack.box-small.m-0`
+      6 resi · 2 firme · tag: div
+  ✓ .atom/slider-item/track  `.form-range-track`
+      3 resi · 1 firme · tag: div
+  ✓ .atom/text-input/input-field/prefix  `.input-group-addon`
+      1 resi · 1 firme · tag: div
+  ✓ file-upload  `.dragging-upload`
+      3 resi · 1 firme · tag: div
+  ✓ slider  `.container-range-slider`
+      3 resi · 2 firme · tag: div
+  ✓ square-control  `.square-control.square-control-check`
+      10 resi · 1 firme · tag: div
+  ✓ text-field/OTP  `.form-inline.form-otp`
+      2 resi · 1 firme · tag: div
+  ✓ toggle/group  `.form-group:not(.form-group-abs):not(.form-searchbar)`
+      35 resi · 3 firme · tag: div
+  ✓ toggle/single/switch  `.toggles`
+      3 resi · 2 firme · tag: div
+  ⚠ abstract/login  `.content`
+      4 resi · 2 firme · tag: div · estranee: content-footer
+          3× div.content  (1200×64)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ⚠ abstract/search  `.content`
+      9 resi · 6 firme · tag: div · estranee: display-pop, content-footer, content-footer-info
+          3× div.content  (1200×44)
+          2× div.content.display-pop  (1200×220)
+          1× div.content.mb-3.sr-only  (1×1)
+          1× div.content.content-sidebar-assistenza  (1164×1)
+          1× div.content.content-footer.content-footer-info  (1200×500)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ⚠ .atom/top-menu-item  `.pi-targetarea`
+      5 resi · 3 firme · tag: a, button · estranee: offcanvas-toggle
+          3× a.pi-targetarea  (92×38)
+          1× a.active.pi-targetarea  (73×38)
+          1× button.offcanvas-toggle.pi-targetarea  (119×38)
+  ⚠ outcome  `.content`
+      5 resi · 4 firme · tag: div · estranee: concept-app, display-pop, content-footer
+          2× div.content  (1200×64)
+          1× div.concept-app.content.display-pop.hidden-sm.hidden-xs  (1200×201)
+          1× div.content.content-footer.content-footer-main  (1200×80)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+
+  17 discriminanti, 7 da guardare a mano.
+

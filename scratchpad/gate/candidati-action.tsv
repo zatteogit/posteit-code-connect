@@ -1,0 +1,12 @@
+link/default	.btn.btn-link
+link/lever	a.link-lever
+link/icon	.list-inline a > span.icon-black
+button-group/default	.btn-container
+button-group/chip	label.switch
+.atom/button-group/chip/multiple	.switch input[type=checkbox] + .lever
+.atom/button-group/chip/single	.switch input[type=radio] + .lever
+button/default/on-light	.btn.btn-primary
+button/icon/on-light	.btn.btn-cta
+button/text/on-white	.btn.btn-xs.btn-default:not(.btn-cta):not(.btn-link)
+button/text/on-light	.mode-light .btn.btn-default
+button/text/on-brand	.mode-dark .btn.btn-default

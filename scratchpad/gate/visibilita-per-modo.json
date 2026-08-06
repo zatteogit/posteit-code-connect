@@ -1,0 +1,13 @@
+{
+ "prodotto": "06/08, lettura use_figma: nodi la cui `visible` e' legata a una variabile, e valori per modo",
+ "totale": "49 nodi su 21745, in 7 famiglie; 20 variabili BOOLEAN su 31 variano fra i modi",
+ "famiglie": {
+  "header":                                       {"nodi": 15, "variano": ["component/header/top/show-collapsed-nav (xs,sm=true · md,lg=false)", "component/header/top/show-extended-nav (xs,sm=false · md,lg=true)"], "costanti": ["component/header/top/show-actions", "component/header/main/show-search"]},
+  ".building-blocks/advantage-detail-spec/contenitore": {"nodi": 9, "variano": ["component/card/detailed/advantage-has-border-left (xs=false · sm,md,lg=true)"]},
+  "Card/call/default":                            {"nodi": 8, "variano": ["component/card/call/number/has-border-left (xs=false · sm,md,lg=true)"]},
+  "Card/detailed/bg":                             {"nodi": 6, "variano": ["component/card/detailed/advantage-has-border-left"]},
+  ".building-blocks/card/details-content":        {"nodi": 6, "variano": ["component/card/detailed/advantage-has-border-left"]},
+  "hero/scheda-prodotto/elenco":                  {"nodi": 3, "variano": ["component/card/detailed/advantage-has-border-left"]},
+  ".atom/table/caption":                          {"nodi": 2, "variano": ["component/table/caption/show-top-border (xs=true · sm,md,lg=false)"]}
+ }
+}

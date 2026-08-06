@@ -520,6 +520,37 @@ due `.form-check` è 28 + 4 di margin + **6 di discesa della riga inline**.
 - API: **`createSlot` è un metodo del `COMPONENT`**, non del global `figma`. E `isMask: true`
   spiega un rettangolo grigio che «dipingeva» dentro un pomello blu: non dipinge.
 
+## Quante varianti responsive servono (06/08, atto 99)
+
+Direttiva: **seguire il kit, crearne il meno possibile.** Misura di base su **83 famiglie
+ancorate × 4 larghezze**, da non ri-derivare: **41 non rifluiscono affatto**; delle 42 che
+rifluiscono, **sei** hanno bisogno di quattro bande. Le forme frequenti sono `xs | sm-md-lg`
+e `xs | sm | md-lg`. Chiusa la metà sottrattiva: **−38 varianti su 14 famiglie**, 8 istanze
+migrate con `swapComponent`, zero orfane. Aperta la metà additiva: **14 famiglie a cui
+l'asse manca** (elenco in `PIANO.md`, sezione «Ciclo Assi responsive»).
+
+**Servono due sonde, non una.** `tools/gate/scatti.mjs` misura proprietà e scatola
+dell'elemento ancorato; `tools/gate/riflusso.mjs` misura l'impaginazione dei discendenti.
+Una composizione cambia forma senza che una proprietà della radice si muova — **`Footer`
+rifluisce al settimo livello e ha 169 istanze vive**, ed era in cima ai «di troppo». La
+**profondità della sonda è un parametro del risultato**: converge a 7, default 12.
+`tools/gate/sonda_asse.mjs` serve a smentire a mano una riga di rapporto prima di eseguirla.
+
+- **Escludere una proprietà dal confronto è cieco solo in un regime.** La firma teneva
+  fuori la scatola con una ragione giusta per una card e falsa per un pallino di carosello,
+  dove la scatola *è* il rendering. Dichiarare l'esclusione in un commento non basta.
+- **Confronta i tagli, non le etichette**: con la cascata Bootstrap una variante `md` copre
+  md *e* lg, quindi Figma `xs | sm | md` **è** kit `xs | sm | md-lg`. Solo questo ha tolto
+  4 falsi disallineamenti.
+- **Un'ancora può puntare alla cosa giusta in uno stato solo**: a xs il kit toglie
+  `mode-ctaset` via JS. Le classi che il JS muove col breakpoint non stanno nell'ancora, e
+  una famiglia misurabile a meno di quattro larghezze è **non giudicata**.
+- **Una guardia che ricalcola ciò che hai già contato non è ridondanza**: su `tab/tab` avevo
+  scritto «4 varianti da tenere», erano 2, e lo script si è rifiutato.
+
+⚠ **I dump `scratchpad/gate/*.json` sono vecchi** per le 14 famiglie collassate e per
+l'ancora corretta: rifarli è il primo passo del prossimo giro.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

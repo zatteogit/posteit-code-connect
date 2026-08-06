@@ -1,0 +1,68 @@
+
+PROPOSTA DI ANCORE — 23 candidati, 54 pagine di produzione, larghezza 1200
+
+  ✓ button/text/on-brand
+      @ancora sel=".navbar-object" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 35 pagine lo rendono
+  ✗ .building-blocks/accordion/item
+      `div#heading-accordion-item-01` non RENDE su nessuna pagina di produzione
+  ✓ .atom/table/caption
+      @ancora sel=".caption" pagina="/pages/ui-elements-form.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/table/figcaption
+      @ancora sel=".figcaption" pagina="/pages/ui-elements-form.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✓ box-message/default/large
+      @ancora sel=".box-messages.box-messages-large.mb-3" pagina="/pages/ui-elements-form.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ password/requirement
+      @ancora sel=".box-rack.box-small.m-0" pagina="/pages/ui-elements-form.shtml"
+      6 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/slider-item/track
+      @ancora sel=".form-range-track" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ .atom/text-input/input-field/prefix
+      @ancora sel=".input-group-addon" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      1 resi su quella pagina; 11 pagine lo rendono
+  ✓ file-upload
+      @ancora sel=".dragging-upload" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ select
+      `select#select-01` non RENDE su nessuna pagina di produzione
+  ✓ slider
+      @ancora sel=".container-range-slider" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✓ square-control
+      @ancora sel=".square-control.square-control-check" pagina="/pages/ui-elements-form.shtml"
+      10 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ text-area/text-area
+      `textarea#text-area-01` non RENDE su nessuna pagina di produzione
+  ✓ text-field/OTP
+      @ancora sel=".form-inline.form-otp" pagina="/pages/ui-elements-form.shtml"
+      2 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ toggle/element/checkbox-radio
+      `input#toggle-01` non RENDE su nessuna pagina di produzione
+  ✓ toggle/single/switch
+      @ancora sel=".toggles" pagina="/pages/ui-elements-form.shtml"
+      3 resi su quella pagina; 1 pagine lo rendono  ⚠ SOLO-VETRINA
+  ✗ .atom/modal-header
+      `.modal-header` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 3 sta nel DOM ma nascosto)
+  ✓ abstract/login
+      @ancora sel=".content" pagina="/pages/posteit-area/login/login.shtml"
+      4 resi su quella pagina; 1 pagine lo rendono
+  ✓ abstract/search
+      @ancora sel=".content" pagina="/pages/posteit-area/cerca/cerca.shtml"
+      9 resi su quella pagina; 1 pagine lo rendono
+  ✓ .atom/top-menu-item
+      @ancora sel=".offcanvas-toggle" pagina="/pages/posteit/approfondimento.shtml"
+      3 resi su quella pagina; 36 pagine lo rendono
+  ✓ outcome
+      @ancora sel=".content" pagina="/pages/posteit-area/form-generic/form-esito-01.shtml"
+      5 resi su quella pagina; 1 pagine lo rendono
+
+  16 ancore proposte, 7 senza riscontro in produzione.
+

@@ -1,0 +1,77 @@
+
+DISCRIMINAZIONE — 25 ancore candidate, larghezza 1200
+
+  ⚠ button/text/on-brand  `.navbar-object`
+      2 resi · 2 firme · tag: button, a · estranee: offcanvas-toggle
+          1× button.navbar-object.navbar-object-mainmenu.offcanvas-toggle  (95×44)
+          1× a.navbar-object  (48×47)
+  ⚠ .building-blocks/accordion/item  `.panel.pills.panel-pills`
+      0 resi · 0 firme · tag: 
+  ⚠ abstract/login  `.content`
+      4 resi · 2 firme · tag: div · estranee: content-footer
+          3× div.content  (1200×64)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ⚠ .atom/top-menu-item  `.pi-targetarea`
+      5 resi · 3 firme · tag: a, button · estranee: offcanvas-toggle
+          3× a.pi-targetarea  (92×38)
+          1× a.active.pi-targetarea  (73×38)
+          1× button.offcanvas-toggle.pi-targetarea  (118×38)
+  ⚠ outcome  `.content`
+      5 resi · 4 firme · tag: div · estranee: concept-app, display-pop, content-footer
+          2× div.content  (1200×64)
+          1× div.concept-app.content.display-pop.hidden-sm.hidden-xs  (1200×201)
+          1× div.content.content-footer.content-footer-main  (1200×80)
+          1× div.content.content-footer.content-footer-extra  (1200×97)
+  ✓ Embed/Video  `.embed-responsive`
+      2 resi · 1 firme · tag: div
+  ✓ .building-blocks/summary/field  `.label-like`
+      28 resi · 1 firme · tag: span
+  ✓ .building-blocks/table/row  `.table-hover`
+      2 resi · 1 firme · tag: table
+  ⚠ .atom/table/caption  `.caption-bottom`
+      8 resi · 6 firme · tag: caption, figcaption · estranee: figcaption, figcaption-light, fw-regular, note
+          2× caption.caption.caption-bottom.caption-light  (1090×57)
+          2× figcaption.caption-bottom.figcaption.figcaption-light  (1090×77)
+          1× caption.caption.caption-bottom.caption-light.fw-regular  (1090×57)
+          1× caption.caption.caption-bottom  (1090×57)
+          1× figcaption.caption-bottom.figcaption  (1090×121)
+          1× figcaption.caption-bottom.figcaption.figcaption-light.note  (1090×77)
+  ✓ progress-bar  `.progress-multiple`
+      1 resi · 1 firme · tag: div
+  ✓ stepper  `.stepper`
+      1 resi · 1 firme · tag: div
+  ✓ progress-bar/divider  `.progress-bar-extra`
+      4 resi · 1 firme · tag: div
+  ✓ .atom/slider-items/label-container  `.form-range-rangeBubble`
+      3 resi · 1 firme · tag: output
+  ✓ .atom/slider-item  `.form-range`
+      3 resi · 2 firme · tag: div
+  ✓ .atom/list/content-item  `.menu-navigazione`
+      1 resi · 1 firme · tag: nav
+  ✓ .atom/user  `.navbar-wrap`
+      3 resi · 3 firme · tag: div
+  ⚠ header/cart-bar  `.cartbar-cart`
+      0 resi · 0 firme · tag: 
+  ✓ header  `.navbar-brand`
+      1 resi · 1 firme · tag: a
+  ⚠ Offcanvas/Default  `.side-offcanvas:not(.side-offcanvas-right)`
+      4 resi · 2 firme · tag: nav, div · estranee: right-side-offcanvas, left-side-offcanvas, menu-navigazione
+          3× div.right-side-offcanvas.side-offcanvas.side-offcanvas-close  (548×900)
+          1× nav.left-side-offcanvas.menu-navigazione.side-offcanvas.side-offcanvas-close  (548×900)
+  ⚠ .building-blocks/drilldown/item  `.drilldown-section-obj`
+      11 resi · 2 firme · tag: div · estranee: drilldown-section-separator
+         10× div.drilldown-section-obj  (388×114)
+          1× div.drilldown-section-obj.drilldown-section-separator  (387×40)
+  ✓ .building-blocks/drilldown/separator  `.drilldown-section-separator`
+      1 resi · 1 firme · tag: div
+  ✓ drilldown/layer  `.drilldown-layer-wrap`
+      3 resi · 2 firme · tag: div
+  ✓ carousel-servizi  `.slick-scroll`
+      1 resi · 1 firme · tag: div
+  ✓ abstract/default-12col  `.abstract-subtitle`
+      4 resi · 1 firme · tag: span
+  ✓ .building-blocks/advantage-detail-spec/riga  `.abstract`
+      5 resi · 1 firme · tag: div
+
+  16 discriminanti, 9 da guardare a mano.
+
