@@ -7593,3 +7593,45 @@ su un componente con slot e cinque property.
 ⚠ **E i due rapporti vanno rigenerati per questa famiglia**: sia `scatti.mjs` sia
 `riflusso.mjs` l'hanno giudicata sul sottoalbero della **colonna addon**, non della riga —
 quindi anche il suo «impaginazione ferma» è un verdetto sull'albero sbagliato.
+
+## Centodecimo (06/08): `button-group/chip` — il selettore era giusto, la pagina no
+
+Sesta famiglia. Il selettore `.container-switch` era **corretto** — e risulta pure che qualcuno
+l'aveva già migliorato una volta, da `label.switch` (la singola pillola) al gruppo. Era
+sbagliata la **pagina**.
+
+L'ancora puntava a `cerca-mappa.shtml`, dove il gruppo rende dentro un carosello: le classi
+effettive sono `m-0 p-0 container-switch slick-initialized slick-slider`. Lì la larghezza segue
+lo slider e fa **238 · 515 · 680 · 850** alle quattro bande — quattro valori distinti, quindi
+«fluida» per lo strumento, quindi la scatola fuori dalla firma… ma il verdetto «il kit cambia»
+veniva comunque da lì.
+
+Misurata la resa canonica su `conti.shtml` — stesso selettore, niente slick: **130,09 × 59,02
+identici alle quattro larghezze.** Non cambia niente, nemmeno la larghezza, che qui è
+intrinseca. **Nessun asse serve.**
+
+> **Un selettore giusto su una pagina sbagliata dà una misura sbagliata.** Finora le ancore
+> difettose lo erano nel *selettore*; questa lo era nella *pagina*, e la differenza non si vede
+> leggendo l'ancora — si vede solo confrontando le classi **effettivamente rese** con quelle
+> chieste. Qui l'elemento ha guadagnato `slick-initialized slick-slider` per strada, e nessuna
+> verifica lo controlla: `--proponi` chiede che renda, `--discrimina` che sia uno solo, e su
+> quella pagina entrambe passano. **La pagina fa parte dell'ancora quanto il selettore.**
+
+Corollario pratico per il prossimo giro: nella sonda, **stampare le classi rese accanto a
+quelle richieste** rende questo difetto visibile a colpo d'occhio. `sonda_asse.mjs` già le
+stampa — è così che l'ho visto — mentre `misura_kit.mjs` no, ed è quello che alimenta il
+cancello.
+
+### Il conto delle ancore, aggiornato
+
+Sei famiglie guardate, **sei ancore difettose**, ora di quattro specie:
+
+| specie | famiglie |
+|---|---|
+| selettore che prende un altro elemento | `.atom/divider/separator`, `.atoms/carousel-arrows` |
+| utility (anche responsive) dentro il selettore | `advantage-detail-spec/boxed`, `button-group/default`, `tile/content` |
+| selettore a un livello sbagliato dell'albero | `tile/content` (colonna invece della riga) |
+| **pagina** che rende in un contesto d'app | `button-group/chip` |
+
+E il conto dei verdetti: su sei famiglie della lista «manca l'asse», **cinque non ne hanno
+bisogno** e una (`tile/content`) ne ha bisogno per una ragione che la lista non conosceva.
