@@ -1,0 +1,164 @@
+// Lato Figma del CONFRONTO: la geometria delle famiglie ancorate, per variante.
+//
+// PERCHÉ È SEPARATO DA `dump_figma.js`. Quello fotografa TUTTE le famiglie e
+// della geometria tiene solo un hash — serve a vedere che qualcosa si è mosso,
+// non a dire che cosa. Qui serve il contrario: pochi nodi, tutti i numeri. Tenere
+// le due cose nello stesso dump sfonderebbe il tetto di 20 kb per chiamata, che è
+// già costato una page ricucita a mano.
+//
+// USO (una chiamata per page):
+//   1) `node tools/gate/prepara_geometria.mjs` stampa, per ogni page, la riga NODI
+//   2) incolla questo file, sostituisci PAGE_ID e NODI, esegui
+//   3) salva il risultato in `scratchpad/gate/geometria-<page>.json`
+//   4) `node tools/gate/confronta.mjs`
+
+const PAGE_ID = 'INCOLLA_QUI';
+const NODI = []; // [[id, 'nome famiglia'], …] — solo le famiglie con @ancora
+
+const page = await figma.getNodeByIdAsync(PAGE_ID);
+if (!page || page.type !== 'PAGE') throw new Error('PAGE_ID non è una page: ' + PAGE_ID);
+await figma.setCurrentPageAsync(page);
+
+const r2 = n => Math.round(n * 100) / 100;
+
+// Un colore Figma è 0-1 per canale; il kit lo dà in `rgb()`/`rgba()` 0-255.
+// Si normalizza QUI, sul lato che ha il formato più strano, così il confronto in
+// Node è un confronto di stringhe e non un posto in cui sbagliare una divisione.
+function colore(paint) {
+  if (!paint || paint.visible === false) return null;
+  if (paint.type !== 'SOLID') return paint.type;
+  const c = paint.color, a = paint.opacity === undefined ? 1 : paint.opacity;
+  const v = x => Math.round(x * 255);
+  return a >= 1 ? `rgb(${v(c.r)}, ${v(c.g)}, ${v(c.b)})` : `rgba(${v(c.r)}, ${v(c.g)}, ${v(c.b)}, ${r2(a)})`;
+}
+function primoColore(arr) {
+  if (!Array.isArray(arr)) return null;
+  for (const p of arr) { const c = colore(p); if (c) return c; }
+  return null;
+}
+
+// Il primo TEXT in ordine di documento. NON `findOne` su tutto l'albero senza
+// filtro: dentro un componente ci sono etichette nascoste, e un testo che non
+// rende non è quello che il kit misura. `visible` va guardato su TUTTA la
+// catena dei genitori, perché a nascondere è spesso il wrapper.
+function primoTesto(nodo) {
+  const visibile = n => { let x = n; while (x && x !== nodo.parent) { if (x.visible === false) return false; x = x.parent; } return true; };
+  for (const t of nodo.findAll(n => n.type === 'TEXT')) if (visibile(t)) return t;
+  return null;
+}
+
+function geometriaDi(v) {
+  const pad = v.paddingTop === undefined ? null : [v.paddingTop, v.paddingRight, v.paddingBottom, v.paddingLeft].map(r2);
+  const raggio = v.cornerRadius === figma.mixed
+    ? [v.topLeftRadius, v.topRightRadius, v.bottomRightRadius, v.bottomLeftRadius].map(r2)
+    : (v.cornerRadius === undefined ? null : [v.cornerRadius, v.cornerRadius, v.cornerRadius, v.cornerRadius].map(r2));
+  // Lo spessore può essere per lato (`strokeTopWeight`…) oppure unico. Figma
+  // tiene anche `strokeAlign`, che il CSS non ha: un bordo `OUTSIDE` da 1 occupa
+  // spazio che il `border-box` del kit NON darebbe, ed è già stato la causa di
+  // due pomelli larghi 22 invece di 20. Va riportato, non normalizzato via.
+  //
+  // ⚠ `strokeWeight` VALE 1 ANCHE SENZA NESSUNO STROKE. Al primo giro questa
+  // sonda ha riportato un bordo `[1,1,1,1]` su tutte e dieci le famiglie di
+  // Action, e nessuna ne ha uno: il numero c'era, il bordo no. Lo spessore è un
+  // dato solo se `strokes` contiene almeno un paint VISIBILE — che è anche la
+  // ragione per cui il colore si calcola prima e lo spessore dopo.
+  const colBordo = primoColore(v.strokes);
+  const bordo = !colBordo ? null : (v.strokeTopWeight !== undefined
+    ? [v.strokeTopWeight, v.strokeRightWeight, v.strokeBottomWeight, v.strokeLeftWeight].map(r2)
+    : (v.strokeWeight === undefined || v.strokeWeight === figma.mixed ? null : [v.strokeWeight, v.strokeWeight, v.strokeWeight, v.strokeWeight].map(r2)));
+  const t = primoTesto(v);
+  let tipo = null;
+  if (t) {
+    const lh = t.lineHeight;
+    tipo = [
+      t.fontSize === figma.mixed ? 'mixed' : r2(t.fontSize),
+      t.fontName === figma.mixed ? 'mixed' : t.fontName.style,
+      lh === figma.mixed ? 'mixed' : (lh.unit === 'AUTO' ? 'auto' : (lh.unit === 'PERCENT' ? r2(lh.value) + '%' : r2(lh.value))),
+      primoColore(t.fills),
+    ];
+  }
+  // ─────────────────────────────────────────────────────────────────────────
+  // LA RADICE DELLA VARIANTE NON È SEMPRE LA SCATOLA CHE IL KIT MISURA.
+  //
+  // Su tutte e dieci le famiglie di Action la radice è **senza fill e senza
+  // stroke**: `button/default/on-light` a `Size=xs, Type=primary` è un frame
+  // 116×36 trasparente, e il rettangolo blu con il raggio sta un livello sotto.
+  // L'ancora punta a `.btn` — che nel kit *è* la scatola dipinta — quindi
+  // confrontare le due radici confronta due scatole diverse, e ogni differenza
+  // che ne esce parla dell'involucro invece che del bottone.
+  //
+  // Si cerca quindi anche la prima discendente DIPINTA, in ampiezza: la più
+  // vicina alla radice fra quelle che hanno un fill o uno stroke visibile.
+  // Si riporta la profondità: `0` vuol dire che la radice dipinge e le due
+  // misure coincidono; `>0` è a sua volta un dato — dice di quanto la famiglia
+  // è avvolta, e un involucro che non corrisponde a niente nel markup è una
+  // domanda sul modello, non un difetto di misura.
+  // ─────────────────────────────────────────────────────────────────────────
+  // Un TEXT non e' una scatola: il suo `fill` e' il colore delle lettere. Senza
+  // questa esclusione `link/default` risultava avere una "scatola dipinta" 33x24
+  // blu — che e' l'etichetta. Un componente senza sfondo deve poter dire di non
+  // averne uno: `null` qui e' un'informazione, non un buco.
+  const dipinge = n => n.visible !== false && n.type !== 'TEXT' && (primoColore(n.fills) || primoColore(n.strokes));
+  let dipinta = null, profondita = 0;
+  if (dipinge(v)) { dipinta = v; }
+  else {
+    let livello = (v.children || []).filter(c => c.visible !== false);
+    while (livello.length && !dipinta && profondita < 6) {
+      profondita++;
+      dipinta = livello.find(dipinge) || null;
+      if (!dipinta) livello = livello.flatMap(c => (c.children || []).filter(x => x.visible !== false));
+    }
+  }
+  const scatola = !dipinta || dipinta === v ? null : [
+    r2(dipinta.width), r2(dipinta.height),
+    dipinta.paddingTop === undefined ? null : [dipinta.paddingTop, dipinta.paddingRight, dipinta.paddingBottom, dipinta.paddingLeft].map(r2),
+    dipinta.cornerRadius === figma.mixed
+      ? [dipinta.topLeftRadius, dipinta.topRightRadius, dipinta.bottomRightRadius, dipinta.bottomLeftRadius].map(r2)
+      : (dipinta.cornerRadius === undefined ? null : [dipinta.cornerRadius, dipinta.cornerRadius, dipinta.cornerRadius, dipinta.cornerRadius].map(r2)),
+    primoColore(dipinta.fills),
+    primoColore(dipinta.strokes) ? (dipinta.strokeWeight === figma.mixed ? 'mixed' : r2(dipinta.strokeWeight)) : null,
+    primoColore(dipinta.strokes),
+    dipinta.strokeAlign || null,
+  ];
+
+  return [
+    v.name,
+    r2(v.width), r2(v.height),
+    pad, raggio,
+    v.itemSpacing === undefined ? null : r2(v.itemSpacing),
+    v.layoutMode || 'NONE',
+    primoColore(v.fills),
+    bordo, colBordo, v.strokeAlign || null,
+    tipo,
+    dipinta ? profondita : null, scatola,
+  ];
+}
+
+const fuori = [];
+for (const voce of NODI) {
+  const id = voce[0], nome = voce[1];
+  const n = await figma.getNodeByIdAsync(id);
+  if (!n) { fuori.push([nome, id, 'NON TROVATO', null]); continue; }
+  const varianti = n.type === 'COMPONENT_SET' ? n.children : [n];
+  // Le varianti con geometria IDENTICA si accorpano. Non e' compressione: e' il
+  // dato giusto. `button/default/on-light` ha 16 varianti e due sole geometrie
+  // (default 52 e xs 36) — elencarle sedici volte sfonda il tetto di 20 kb per
+  // chiamata e non aggiunge niente, perche' cio' che il confronto col kit
+  // guarda e' la forma, non il nome dello stato.
+  const gruppi = new Map();
+  for (const v of varianti) {
+    const g = geometriaDi(v);
+    const chiave = JSON.stringify(g.slice(1));
+    if (!gruppi.has(chiave)) gruppi.set(chiave, { g, nomi: [] });
+    gruppi.get(chiave).nomi.push(v.name);
+  }
+  fuori.push([nome, id, n.type === 'COMPONENT_SET' ? 'S' : 'C',
+    [...gruppi.values()].map(x => [x.nomi.length, x.nomi[0], ...x.g.slice(1)])]);
+}
+
+return {
+  page: page.name, pageId: page.id,
+  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta'],
+  campiScatola: ['w', 'h', 'padding', 'raggio', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento'],
+  famiglie: fuori,
+};

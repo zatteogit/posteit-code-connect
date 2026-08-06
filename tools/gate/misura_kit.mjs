@@ -1,0 +1,146 @@
+// Misura, per ogni famiglia con `@ancora`, l'elemento del kit RENDERIZZATO.
+//
+// PERCHÉ ESISTE. Le ancore sono il mezzo, non il fine: servono a poter dire
+// «questa famiglia rende come il kit» invece di «questa famiglia ha una
+// descrizione con dentro una classe». Fin qui il cancello contava quante
+// famiglie sono CONFRONTABILI; questo file fa il confronto possibile, misurando
+// il lato kit una volta e scrivendolo su disco perché il lato Figma lo raggiunga.
+//
+// USO
+//   node tools/gate/misura_kit.mjs [--larghezza=1200]
+//     → scrive `scratchpad/gate/misure-kit-<larghezza>.json`
+//
+// LIMITE DICHIARATO. Misura a UNA larghezza per volta, e la larghezza è una
+// scelta: il kit è responsive e una famiglia Figma può modellare un breakpoint
+// diverso da quello misurato. Il confronto che ne esce è valido a quella
+// larghezza e non altrove — dirlo è parte del risultato, non una nota a piè di
+// pagina. Le larghezze utili sono i quattro breakpoint del kit: 375, 768, 992, 1200.
+import { readFileSync, readdirSync, existsSync, writeFileSync, unlinkSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { execFileSync, spawn } from 'node:child_process'
+
+const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
+const KIT = join(ROOT, 'kit_posteit_current')
+const DUMPS = join(ROOT, 'scratchpad', 'gate')
+const PORTA = 8091
+const LARGHEZZA = Number((process.argv.find(a => a.startsWith('--larghezza=')) || '').split('=')[1]) || 1200
+
+function trovaChromium() {
+  for (const d of readdirSync('/opt/pw-browsers')) {
+    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) {
+      if (existsSync(c)) return c
+    }
+  }
+  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
+}
+
+const slug = p => '__gate_' + relative(join(KIT, 'pages'), p).replace(/[/\\]/g, '_').replace(/\.shtml$/, '') + '.html'
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LE PROPRIETÀ SI SCELGONO, e la scelta è il contenuto del confronto.
+//
+// Si misura ciò che in Figma ha un corrispondente NON AMBIGUO:
+//   · padding    → paddingTop/Right/Bottom/Left dell'auto-layout;
+//   · raggio     → cornerRadius (quattro angoli, perché Figma li tiene separati);
+//   · sfondo     → il fill del frame;
+//   · bordo      → stroke: spessore, colore, e su quali lati;
+//   · altezza    → SOLO quando il CSS la fissa. Una card fluida alta 240 a 1200
+//                  non dice niente su una card Figma alta 200: la larghezza è
+//                  imposta dal contenitore, e l'altezza discende dal contenuto.
+//   · tipografia della prima riga di testo → font-size/weight/line-height.
+// Si NON misura la larghezza: nel kit è quasi sempre quella del `.container`,
+// cioè una proprietà della pagina e non del componente.
+//
+// `gap` c'è ma quasi mai: il 01/08 la famiglia card è stata misurata su 14
+// pagine e `gap` NON ESISTE — gli spazi sono margini dei figli. Si registra
+// perché la sua ASSENZA è un dato: un `itemSpacing` in Figma dove il kit non ha
+// gap è una differenza vera, e va vista.
+// ─────────────────────────────────────────────────────────────────────────────
+const SONDA = (sel) => {
+  const n = Array.from(document.querySelectorAll(sel)).find(x => {
+    const b = x.getBoundingClientRect()
+    return b.width > 0 && b.height > 0
+  })
+  if (!n) return { errore: 'nessun elemento reso' }
+  const s = getComputedStyle(n)
+  const b = n.getBoundingClientRect()
+  const px = v => Math.round(parseFloat(v) * 100) / 100 || 0
+  // L'altezza è fissata dal CSS solo se `height` non è `auto`. Il valore
+  // calcolato è sempre un numero: guardarlo senza questo test fa passare per
+  // vincolo ciò che è una conseguenza del contenuto.
+  const altezzaFissa = s.height !== 'auto' && (s.getPropertyValue('height') !== '' )
+    && !['auto', ''].includes((n.style.height || ''))
+  const lati = ['Top', 'Right', 'Bottom', 'Left']
+  const testo = n.querySelector('p, span, a, h1, h2, h3, h4, li, td, div')
+  const st = testo ? getComputedStyle(testo) : null
+  return {
+    tag: n.tagName.toLowerCase(),
+    classi: (n.getAttribute('class') || '').trim(),
+    box: [Math.round(b.width * 100) / 100, Math.round(b.height * 100) / 100],
+    padding: lati.map(l => px(s['padding' + l])),
+    raggio: ['TopLeft', 'TopRight', 'BottomRight', 'BottomLeft'].map(a => px(s['border' + a + 'Radius'])),
+    bordo: lati.map(l => px(s['border' + l + 'Width'])),
+    bordoColore: lati.map(l => s['border' + l + 'Color']),
+    sfondo: s.backgroundColor,
+    gap: s.rowGap === 'normal' ? null : px(s.rowGap),
+    display: s.display,
+    altezzaDaCss: altezzaFissa ? px(s.height) : null,
+    tipo: st ? { sel: testo.tagName.toLowerCase(), size: px(st.fontSize), peso: st.fontWeight, interlinea: px(st.lineHeight), colore: st.color } : null,
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+const ancore = []
+for (const f of readdirSync(DUMPS).filter(x => x.startsWith('figma-') && x.endsWith('.json'))) {
+  const d = JSON.parse(readFileSync(join(DUMPS, f), 'utf8'))
+  if (!d.campi) continue
+  const i = Object.fromEntries(d.campi.map((c, k) => [c, k]))
+  for (const r of d.famiglie) {
+    if (r[i.sel] && r[i.pagina]) ancore.push({ page: d.page, pageId: d.pageId, famiglia: r[i.nome], id: r[i.id], sel: r[i.sel], pagina: r[i.pagina] })
+  }
+}
+if (!ancore.length) { console.error('Nessuna ancora nei dump.'); process.exit(2) }
+
+const perPagina = new Map()
+for (const a of ancore) { if (!perPagina.has(a.pagina)) perPagina.set(a.pagina, []); perPagina.get(a.pagina).push(a) }
+
+const fatte = []
+for (const p of perPagina.keys()) {
+  const abs = join(KIT, p.replace(/^\//, ''))
+  if (!existsSync(abs)) { console.error(`pagina inesistente: ${p}`); continue }
+  const out = slug(abs)
+  execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), p, out], { cwd: ROOT })
+  fatte.push({ sorgente: p, file: out })
+}
+
+const { chromium } = await import('playwright-core')
+const server = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
+await new Promise(r => setTimeout(r, 700))
+const browser = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
+const misure = []
+try {
+  const page = await browser.newPage({ viewport: { width: LARGHEZZA, height: 900 } })
+  for (const f of fatte) {
+    await page.goto(`http://localhost:${PORTA}/${f.file}`, { waitUntil: 'domcontentloaded' })
+    for (const a of perPagina.get(f.sorgente)) {
+      const m = await page.evaluate(SONDA, a.sel)
+      misure.push({ ...a, ...m })
+    }
+  }
+} finally {
+  await browser.close()
+  server.kill()
+  for (const f of fatte) { const p = join(KIT, f.file); if (existsSync(p)) unlinkSync(p) }
+}
+
+const fuori = join(DUMPS, `misure-kit-${LARGHEZZA}.json`)
+writeFileSync(fuori, JSON.stringify({ larghezza: LARGHEZZA, misure }, null, 1))
+const rotte = misure.filter(m => m.errore)
+console.log(`\nMISURA DEL KIT — ${misure.length} famiglie ancorate, larghezza ${LARGHEZZA}\n`)
+for (const m of misure.slice(0, 8)) {
+  if (m.errore) continue
+  console.log(`  ${m.famiglia.padEnd(42)} ${String(m.box[0]).padStart(7)}×${String(m.box[1]).padEnd(7)} pad ${m.padding.join('/')}  raggio ${m.raggio.join('/')}  ${m.sfondo}`)
+}
+console.log(`  …e altre ${Math.max(0, misure.length - 8)}.`)
+if (rotte.length) console.log(`\n  ⚠ ${rotte.length} senza elemento reso: ${rotte.map(r => r.famiglia).join(', ')}`)
+console.log(`\n  scritto in ${relative(ROOT, fuori)}\n`)
