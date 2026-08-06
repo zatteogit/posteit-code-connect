@@ -7678,3 +7678,77 @@ descrizione del componente, quindi non è mia da prendere.
 > dai template Code Connect, e un template descrive l'istanza in una pagina, non il componente.**
 > Finché l'ancora è sbagliata, ogni misura sopra di essa è precisa e senza valore — ed è la
 > precisione a renderla credibile.
+
+## Centododicesimo (06/08): le ancore rifatte, e perché non si rigenerano
+
+Direttiva: *«rifai le ancore. E anche in code connect. ma che sia l'ultima.»* Fatta in modo da
+non doverla rifare: la correzione sta **in tre punti diversi**, e uno solo dei tre è il dato.
+
+### 1. Il filtro nell'estrattore — la difesa che regge anche sui template futuri
+
+`ancore.mjs --dai-template` era pieno di guardie contro trappole vere (la variabile che non si
+chiama `classes`, l'`example` che non è quello giusto, il `class=` del figlio scambiato per
+quello della radice) e **non aveva nessun filtro per le utility**. Il concetto di «rumore nella
+lista di classi» esisteva già — i ternari vengono scartati perché sono modificatori opzionali —
+ma margini e allineamenti no.
+
+Ora `nomeClasse` scarta le utility Bootstrap *e* quelle responsive del kit
+(`border-(xs|sm|md|lg)-(top|bottom|…)`). Se dopo il filtro non resta nessuna classe, la famiglia
+va fra i muti: **un'ancora mancante è meglio di una sbagliata**, perché la seconda si presenta
+come verificata. E un effetto collaterale che è un miglioramento: `stepper` non produce più
+`.mb-2` (che rende su 23 pagine) ma **`div#stepper-01-label`**, cioè l'id — che è precisamente
+ciò che l'estrattore dichiarava nei propri commenti essere l'ancora migliore, e che non usava
+perché le utility gli impedivano di arrivare al ripiego.
+
+### 2. I template — la causa
+
+87 template su 256 emettono utility Bootstrap, ma solo quelle sulla **radice** finiscono
+nell'ancora: erano **12**. Tolte le spaziature e le collocazioni da 7 di essi
+(`m-0`, `mb-3`, `mb-sm-2`, `mb-0`, e il wrapper `<div class="col-sm-12">` di
+`advantage-detail-spec/riga`, che è collocazione in griglia e non componente). `tsc --noEmit`
+pulito, div bilanciati.
+
+Ne restano 8 **di proposito**: `clearfix` (il componente fa float dei propri figli), `row` e
+`flex-row` (la sua griglia e la sua direzione interne), `px-1 py-2` su `/riga` (da decidere se
+siano suoi o dell'istanza), `mb-2` su `stepper` (sta sull'etichetta, e ora l'estrattore ricade
+sull'id comunque). Sono struttura, e il filtro le esclude dal selettore in ogni caso.
+
+> **Un template Code Connect emette il codice che un consumatore incolla.** `mb-3 mb-sm-2` in
+> quella stringa non è un difetto di censimento: è un margine che chi usa il componente si
+> ritrova addosso senza averlo chiesto. La correzione vale per sé, prima ancora che per le
+> ancore.
+
+### 3. Le sei ancore in Figma — e perché NON si rigenerano dall'estrattore
+
+Sei ancore contenevano utility. Due le avevo già corrette guardando le famiglie
+(`tile/content`, `advantage-detail-spec/boxed`); le altre quattro ripulite ora — `box-message/
+rack/custom`, `password/requirement`, `box-message/default/large`, `box-message/head-my-poste`.
+
+**La tentazione era rigenerarle tutte dall'estrattore pulito. Sarebbe stata una regressione.**
+Confrontando le 87 scritte con le 139 proposte: 59 identiche, **24 diverse — e in 18 casi
+l'ancora esistente è migliore**. Sono state raffinate a mano nel tempo con `:not()` che
+distinguono famiglie sorelle (`Card/simple/default` esclude cinque varianti vicine),
+combinatori discendenti, tag qualificanti. L'estrattore non sa produrle: rigenerando,
+`button/default/on-light` sarebbe passata da `.btn.btn-primary, .btn.btn-secondary` a **`.btn`**.
+E infatti le 140 proposte contengono selettori **collidenti** — `.advantage-detail-spec`,
+`.content.display-pop`, `.btn.btn-default` proposti per più famiglie.
+
+> **L'estrattore è un generatore di proposte, non la fonte di verità.** Il valore accumulato
+> nelle ancore è il raffinamento a mano; il difetto era un'impurità meccanica. L'operazione
+> giusta era quindi **chirurgica** — togliere le utility tenendo tutto il resto — non una
+> rigenerazione. Rigenerare avrebbe scambiato un difetto piccolo e misurabile con la perdita di
+> lavoro che nessuno avrebbe notato subito.
+
+Ogni selettore ripulito è passato per `--discrimina` **prima** di essere scritto, e uno non è
+passato: `.box-rack.box-cyan` prendeva 5 elementi in 4 forme, `box-summary` e `box-bg`
+compresi. Risolto con `:not(.box-summary)` — cioè aggiungendo raffinamento, non togliendolo.
+
+### Il limite, dichiarato perché il filtro non lo copre
+
+**Ripulire il SELETTORE non ripulisce l'ELEMENTO.** L'elemento scelto sulla pagina porta
+comunque le sue classi, e se sono responsive (`py-sm-4`, `mb-sm-2`) la misura del kit le vede
+come se fossero del componente. Il filtro rende onesta l'ancora su *che cosa* identifica; per
+rendere onesta la **misura** bisogna scegliere una pagina in cui l'istanza non abbia utility
+responsive addosso — e quella è una scelta per famiglia, non una regola. Scritto nelle
+descrizioni delle quattro toccate e nel commento dell'estrattore: quando la firma di una
+famiglia scatta senza una regola CSS che lo spieghi, guardare lì per primo.

@@ -62,7 +62,7 @@ const smallText = hasSmallText
   ? figma.code`<p class="fs-small fw-regular mb-0">Etichetta</p>`
   : ''
 
-const classes = ['advantage-detail-spec', boxClass, 'mb-3', 'mb-sm-2'].filter(Boolean).join(' ')
+const classes = ['advantage-detail-spec', boxClass].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) SOLO `stroke` HA UNA CONTROPARTE. `advantage-detail-spec-boxed` è il

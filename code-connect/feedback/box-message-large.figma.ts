@@ -81,7 +81,7 @@ const secondaryCta = isDanger
 //    Non la emetto.
 export default {
   example: figma.code`
-    <div role="alert" class="box-messages box-messages-large ${stateClass} mb-3">
+    <div role="alert" class="box-messages box-messages-large ${stateClass}">
       <div class="box-heading">
         <h3><span class="icon icon-round ${roundClass}"><svg focusable="false"><title>${iconTitle}</title><use xlink:href="${SPRITE}#${spriteId}" href="${SPRITE}#${spriteId}"></use></svg></span> ${messageType}</h3>
       </div>

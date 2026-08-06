@@ -81,7 +81,7 @@ const userLink =
 //    componente di libreria va deciso se promuoverlo.
 export default {
   example: figma.code`
-    <div class="content bg-cyan mb-0">
+    <div class="content bg-cyan">
       <div class="content-wrap">
         <div class="container">
           <div class="row">

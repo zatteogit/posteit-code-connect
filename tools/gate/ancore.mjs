@@ -356,7 +356,52 @@ if (process.argv.includes('--dai-template')) {
     // anche ternari (`fullWidthAtXs ? 'btn-xs-expand' : ''`) e stringhe vuote: al
     // primo tentativo ne è uscito `a.btn.btn-xs-expand., truncate ? . :`, che non è
     // un selettore ed è comunque una classe per-variante, non della famiglia.
-    const nomeClasse = c => /^[a-z][a-z0-9-]*$/.test(c)
+    // ⚠ LE UTILITY NON SONO DEL COMPONENTE, SONO DELL'ISTANZA.
+    //
+    // Il 06/08 sei famiglie guardate a mano hanno dato sei ancore difettose, e la
+    // specie più numerosa era questa: `advantage-detail-spec/boxed` ancorata a
+    // `.advantage-detail-spec.mb-3.mb-sm-2`, `button-group/default` con `mt-md-3`,
+    // `tile/content` con `align-content-start.align-content-md-center`. Sono
+    // margini e allineamenti che *quell'istanza su quella pagina* aveva, e il
+    // template li porta perché è stato scritto copiando un frammento di pagina.
+    //
+    // Il danno non è cosmetico. `mb-3`/`mb-sm-2` CAMBIANO COL BREAKPOINT (16 → 8):
+    // finiscono nella firma misurata come se fossero del componente, e ne esce un
+    // «il kit cambia col breakpoint» che è vero dell'istanza e falso della
+    // famiglia. Su venti voci della lista «manca l'asse», diciassette erano rumore
+    // di questa origine.
+    //
+    // Il filtro sta QUI e non solo nei template di proposito: è la difesa che
+    // regge anche se un template nuovo nasce sporco. Se dopo il filtro non resta
+    // nessuna classe, la famiglia va nell'elenco dei muti — **un'ancora mancante è
+    // meglio di una sbagliata**, perché la seconda si presenta come verificata.
+    const UTILITY = new RegExp([
+      '^(m|p)[tblrxy]?-(xs-|sm-|md-|lg-)?(auto|n?\\d+)$', // mb-3, mt-md-3, p-0, mx-auto
+      '^(hidden|visible)-(xs|sm|md|lg)(-(up|down))?$',    // hidden-xs, visible-sm
+      '^d-(xs-|sm-|md-|lg-)?(none|block|flex|inline|inline-block|inline-flex|table)$',
+      '^col(-(xs|sm|md|lg))?-\\d+$', '^col(-(xs|sm|md|lg))?$', '^offset-', '^order-',
+      '^row$', '^container$', '^container-fluid$', '^clearfix$',
+      '^(align|justify)-(content|items|self)-', '^flex-',
+      '^text-(left|center|right|start|end|justify)$',
+      '^text-(xs|sm|md|lg)-(left|center|right|start|end)$',
+      '^(pull|float)-(left|right|none|start|end)$',
+      '^w-100$', '^h-100$', '^mw-100$',
+      // ⚠ Anche le utility RESPONSIVE del kit, non solo quelle di Bootstrap.
+      // `.advantage-detail-spec.border-xs-bottom.border-sm-bottom` accendeva un
+      // bordo a certe bande e non ad altre: in un'ancora è la peggiore specie di
+      // rumore, perché produce esattamente il falso «il kit cambia col
+      // breakpoint» che questo filtro esiste per impedire.
+      '^border-(xs|sm|md|lg)-(top|bottom|left|right|start|end)$',
+    ].join('|'))
+    // ⚠ E il limite, che va detto perché il filtro non lo copre: **togliere una
+    // utility dal SELETTORE non la toglie dall'ELEMENTO.** L'elemento scelto sulla
+    // pagina porta comunque le sue classi, e se sono responsive la misura del kit
+    // le vede come se fossero del componente. Il filtro rende l'ancora onesta su
+    // *che cosa* identifica; per rendere onesta la MISURA bisogna scegliere una
+    // pagina in cui l'istanza non abbia utility responsive addosso. Quando la
+    // firma di una famiglia scatta senza una regola CSS che lo spieghi, guardare
+    // lì per primo.
+    const nomeClasse = c => /^[a-z][a-z0-9-]*$/.test(c) && !UTILITY.test(c)
     let classi = []
     // ⚠ LA VARIABILE NON SI CHIAMA SEMPRE `classes`. `Card/simple/default` ha per
     // radice `<div class="${panelClasses}">` e definisce

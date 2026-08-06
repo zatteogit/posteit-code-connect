@@ -67,7 +67,7 @@ const ctaBlock = hasCta
 //    della pagina, non del componente, e infatti non lo emetto.
 export default {
   example: figma.code`
-    <div class="box-frame box-yellow flex flex-row m-0" role="alert">
+    <div class="box-frame box-yellow flex flex-row" role="alert">
       <div class="picture-wrap"><span class="icon">${iconCode}</span></div>
       <div class="box-wrap flex align-items-center justify-content-start flex-grow-1">
         <div class="box-body fs-small">

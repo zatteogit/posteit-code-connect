@@ -65,7 +65,7 @@ if (type === '2-row') {
 //    `#content-abstract .abstract-advantage.abstract-advantage-list`
 //    (_base-element.scss 1376-1382): questa riga non ha resa fuori dall'hero.
 export default {
-  example: figma.code`<div class="col-sm-12"><div class="advantage-detail-spec px-1 py-2 border-xs-bottom border-sm-bottom"><div class="flex justify-content-between align-items-center"><div class="abstract-advantage-list-item"><span>Etichetta</span></div><div class="abstract-advantage-list-item">${valueMarkup}</div></div></div></div>`,
+  example: figma.code`<div class="advantage-detail-spec px-1 py-2 border-xs-bottom border-sm-bottom"><div class="flex justify-content-between align-items-center"><div class="abstract-advantage-list-item"><span>Etichetta</span></div><div class="abstract-advantage-list-item">${valueMarkup}</div></div></div>`,
   id: 'section-list',
   metadata: {
     nestable: true,
