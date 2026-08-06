@@ -15,6 +15,29 @@
 const PAGE_ID = 'INCOLLA_QUI';
 const NODI = []; // [[id, 'nome famiglia'], …] — solo le famiglie con @ancora
 
+// LA PAGE SI SPEZZA IN PARTI DICHIARATE, non a mano.
+//
+// PERCHÉ. Il tetto di 20 kb per risposta non è un incidente: è una proprietà
+// permanente dello strumento, e due page lo sfondano stabilmente — Containment
+// (27 famiglie ancorate) e Section (23). Il 06/08 sono state ritentate due volte
+// a testa e troncate due volte a testa, sempre allo stesso punto: il dump è
+// rimasto quello della sessione prima, e per mezza giornata `scatti.mjs` ha
+// letto conteggi di varianti vecchi. Sette famiglie risultavano «non
+// collassate» quando in Figma lo erano — il difetto non era nel file, era nel
+// dump muto.
+//
+// La tentazione, a quel punto, è incollare due mezze risposte in un file solo.
+// È esattamente ciò che l'intestazione di `dump_figma.js` vieta, e per la stessa
+// ragione: un dump ricucito a mano non è più il risultato verbatim di una
+// chiamata, e la rieseguibilità è l'unica cosa che questi file vendono. Quindi
+// il taglio diventa un PARAMETRO — scritto nel risultato, ricontrollato dal
+// fonditore — invece di un gesto.
+//
+// USO: `PARTE = [1, 2]` è «la prima metà di due». Le parti si emettono in
+// chiamate separate, si salvano in `geometria-<page>.parte1di2.json` eccetera, e
+// `node tools/gate/unisci_geometria.mjs` le fonde rifiutandosi se ne manca una.
+const PARTE = [1, 1]; // [quale, quante]
+
 const page = await figma.getNodeByIdAsync(PAGE_ID);
 if (!page || page.type !== 'PAGE') throw new Error('PAGE_ID non è una page: ' + PAGE_ID);
 await figma.setCurrentPageAsync(page);
@@ -204,7 +227,15 @@ function geometriaDi(v) {
 }
 
 const fuori = [];
-for (const voce of NODI) {
+// Il taglio è deterministico e non riordina: la parte `k` di `n` prende gli
+// indici i con `i % n === k-1`. Interlacciare invece di spezzare a blocchi serve
+// a distribuire le famiglie grosse fra le parti — spezzando a metà, la metà che
+// contiene `password/requirement` sfonda comunque.
+const [QUALE, QUANTE] = PARTE;
+if (!(QUANTE >= 1 && QUALE >= 1 && QUALE <= QUANTE)) throw new Error('PARTE non valida: ' + JSON.stringify(PARTE));
+const MIEI = NODI.filter((_, i) => i % QUANTE === QUALE - 1);
+
+for (const voce of MIEI) {
   const id = voce[0], nome = voce[1];
   const n = await figma.getNodeByIdAsync(id);
   if (!n) { fuori.push([nome, id, 'NON TROVATO', null]); continue; }
@@ -228,6 +259,10 @@ for (const voce of NODI) {
 
 return {
   page: page.name, pageId: page.id,
+  // Il taglio viaggia DENTRO il risultato: è ciò che permette al fonditore di
+  // accorgersi che manca una parte invece di produrre un dump a metà che sembra
+  // intero. `attesi` è il conto totale, non quello di questa parte.
+  parte: QUALE, parti: QUANTE, attesi: NODI.length,
   campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow', 'modoEsplicito', 'nFigli', 'sovrapposti', 'fuoriBox'],
   campiScatola: ['w', 'h', 'padding', 'raggio', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento'],
   famiglie: fuori,
