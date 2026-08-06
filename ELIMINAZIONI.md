@@ -6440,3 +6440,47 @@ E due famiglie non sono misurabili — `button/default/on-light` e
 `.building-blocks/table/responsive-viewport` — perché alle quattro larghezze il selettore
 prende **elementi diversi**: la stessa guardia della fluidità, che qui evita di chiamare
 «scatto» un `hidden-xs`.
+
+## Novantatreesimo atto (06/08): la convenzione responsive, decisa e misurata
+
+Decisione dell'utente, su una domanda che ho posto come sua perché **qui la fedeltà non
+discrimina**: quattro varianti con valori identici e una variante che copre tre bande
+rendono lo stesso a ogni larghezza. È il caso previsto dalle regole del progetto — «la
+praticità resta un criterio solo dove la fedeltà non discrimina» — e nominarlo prima di
+decidere era metà del lavoro.
+
+**Scelto**: varianti col **nome semplice** (`xs`, `sm`, `md`, `lg`), che esistono **solo
+dove il kit cambia**, e la cascata la assorbe la variabile STRING per modo — una famiglia
+che cambia solo a `sm` ha le varianti `xs` e `sm`, e la mappa dice `md→"sm"`, `lg→"sm"`,
+esattamente come Bootstrap. Il nome non va decodificato, e le sette forme distinte
+diventano **sette variabili condivise**: i valori sono solo `"xs"`/`"sm"`/…, quindi la
+stessa variabile serve ogni famiglia con la stessa forma.
+
+**E il wrapper solo dove serve davvero.** Ma «dove serve» non poteva restare una
+convenzione sui nomi — `.atom/*` è un pezzo, `Card/*` è una composizione — perché una
+convenzione invecchia, e qui si è già pagato due volte per aver dedotto dal nome invece
+che dal contenuto. Si misura: `tools/gate/annidamento.mjs` risolve tutte le ancore su ogni
+pagina di produzione e guarda **chi contiene chi nel DOM**. Una famiglia che compare almeno
+una volta senza nessun'altra sopra è una composizione; una che sta sempre dentro qualcuno
+è un pezzo.
+
+Esito: delle 24 con un asse da commutare, **21 composizioni** e **3 pezzi**
+(`.atom/level-range/value` dentro `.building-blocks/level-range`, `box-message/head-my-poste`
+dentro `abstract/my-poste`, `Table/Default` dentro `.building-blocks/table/responsive-viewport`).
+
+### Il primo giro era falso, e per la ragione di sempre
+
+Al primo tentativo **ogni** pezzo risultava contenuto in tutte e quattro le `abstract/*`.
+Quelle condividono il selettore `.content.display-pop` e sono distinte solo dal **secondo
+campo dell'ancora**, la pagina — che stavo ignorando, risolvendole su ogni pagina. Ognuna
+«conteneva» così tutto il resto del documento.
+
+> È **lo stesso errore** del vaglio che le dichiarava ambigue, in un altro strumento e a
+> due giorni di distanza: **il selettore da solo non identifica la famiglia, la coppia
+> sì.** Averlo già scritto una volta non ha impedito di rifarlo — la lezione non viaggia
+> da sola da uno script all'altro, e va messa nel codice che la usa.
+
+**Limite dichiarato, e instabile per costruzione**: la misura vede solo le famiglie
+**ancorate**. Se il contenitore di un pezzo non ha un'ancora, il pezzo risulta
+«composizione» per assenza di prove. Il numero dei wrapper **crescerà o calerà** man mano
+che le ancore aumentano, e va riletto — non è una lista da eseguire una volta.
