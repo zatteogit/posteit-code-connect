@@ -322,7 +322,14 @@ if (process.argv.includes('--dai-template')) {
       // ⚠ `indexOf('example')` trova PRIMA `icon.executeTemplate().example`, che sta
       // nel corpo di quasi ogni template: da lì usciva `class="icon"` come ancora di
       // tre famiglie diverse. La chiave dell'oggetto è `example:`, coi due punti.
-      const es = t.search(/^\s*example:/m)
+      // ⚠ ANCHE LA FORMA ABBREVIATA. Un template puo' costruire il markup in una
+      // variabile e poi scrivere `example,` invece di `example:` — e allora la
+      // ricerca di `example:` fallisce, `search` torna -1, e si finisce a
+      // scandire il file DALL'INIZIO: su `.building-blocks/list/item` ne usciva
+      // `.block.note.fs-extrasmall`, cioe' un frammento definito settanta righe
+      // sopra il punto in cui il componente si decide. Un -1 usato come indice
+      // non da' errore: allarga la ricerca in silenzio.
+      const es = t.search(/^\s*(?:let |const )?example\s*[:=]/m)
       const corpo = es >= 0 ? t.slice(es) : t
       // ⚠ SI PRENDE LA PRIMA `class=`, INTERPOLAZIONI COMPRESE. Il filtro
       // `[^$"]` di prima escludeva l'attributo che contiene un `${…}` — e la

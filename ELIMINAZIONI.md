@@ -6032,3 +6032,51 @@ Le 27 non sono 27 difetti. Si dividono in tre mucchi, e riconoscerli è il lavor
 
 Un bordo arancione in una libreria che non ne ha nessuno è il genere di cosa che questo
 ciclo esiste per trovare.
+
+## Ottantasettesimo atto (06/08): sei ancore riparate, e l'estrattore che ripartiva dall'inizio
+
+Prima di correggere i componenti, le ancore: **un'ancora sbagliata fa misurare l'elemento
+sbagliato per sempre**, e sporca ogni giro futuro del confronto. Sei riparate, tutte
+verificate contro il kit renderizzato prima di scrivere.
+
+| famiglia | era | è | perché |
+|---|---|---|---|
+| `toggle/element/switch` | `.lever` (cerca-mappa) | `.toggles .lever` (**vetrina**) | `.lever` nomina due cose |
+| `text-field/search` | `.form-group.form-searchbar` | `.form-searchbar .form-control` | il gruppo, non il campo |
+| `.building-blocks/list/item` | `.block.note.fs-extrasmall` | `.list-file-pdf` | una nota da 12px |
+| `button-group/chip` | `label.switch` | `.container-switch` | la pillola, non il gruppo |
+| `.atoms/carousel-b` | `.hero-h-scroll-controls` | `… .controls-wrap` | rende alto **1 pixel** |
+| `pagination` | `.pagination-wrap` | `ul.pagination` | l'involucro coi margini |
+
+**Lo switch è il caso che vale.** `.lever` è discriminato **dall'antenato**, non dalla
+classe (era già scritto nell'atto 31, e l'ho riscoperto dal difetto invece che dalla nota):
+sotto `.switch` è il **corpo della pillola**, alto 35; sotto `.toggles` è la **pista dello
+switch**, alta 16. La famiglia Figma è alta 16 — **l'altezza torna da sola**, ed è la
+conferma che l'elemento nuovo è quello giusto. Ma `.toggles` non compare in **nessuna**
+pagina di produzione: la nuova ancora è **solo-vetrina**, ed è dichiarata tale nella
+descrizione invece che nascosta scegliendo un elemento di produzione che assomigliava.
+
+> **Quando la correzione fa tornare un numero che non stavi guardando, è quella giusta.**
+> Cercavo l'elemento con l'antenato giusto; ho trovato anche l'altezza. Una coincidenza a
+> posteriori vale più di un ragionamento a priori.
+
+### Il difetto dell'estrattore, terza forma
+
+`.building-blocks/list/item` era ancorato a un frammento definito **settanta righe sopra**
+il punto in cui il componente si decide. Ragione: il template costruisce il markup in una
+variabile e poi scrive **`example,`** — la forma abbreviata — invece di `example:`. La
+ricerca di `/^\s*example:/m` fallisce, `String.search` restituisce **−1**, e quel −1
+finisce come indice in `t.slice(-1)`… cioè si scandisce il file **dall'inizio**.
+
+> **Un −1 usato come indice non dà errore: allarga la ricerca in silenzio.** È la terza
+> volta che questo estrattore sbaglia, e le tre volte hanno la stessa forma — un fallback
+> che non si annuncia. Prima `indexOf('example')` che trovava
+> `icon.executeTemplate().example`; poi la `class=` con interpolazione che faceva scendere
+> la regex al figlio; ora la proprietà abbreviata. **Un fallback silenzioso è un difetto
+> latente, sempre**, e il modo di trovarli è stato lo stesso ogni volta: misurare la resa,
+> non rileggere il codice.
+
+E una riclassificazione: `.atoms/carousel-b-item` **non** era un'ancora sbagliata.
+`.slick-dots li` è l'elemento giusto — 10 pallini, tutti 46×4, omogenei. La differenza
+(Figma disegna un pallino tondo grigio alto 10, il kit rende una barretta alta 4) è del
+**componente**, e passa nell'elenco dei difetti veri.
