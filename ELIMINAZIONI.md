@@ -6308,3 +6308,39 @@ Tolto il controllo. Quel che **resta misurato e vero** è più stretto e più ut
 Il suggerimento dell'utente resta giusto e il campo nuovo resta utile — è la mia
 interpretazione a essere stata frettolosa. Da 37 «difetti» a **5 vincoli veri**, e i 5
 sono azionabili.
+
+### Terza stretta: da 5 a 2, e la domanda giusta è «c'è un flusso da esprimere?»
+
+Aperto il punto 1 — le 5 famiglie con la radice senza auto-layout — e guardando **dentro**
+la lista si è ristretta ancora:
+
+- **`progress-bar/item`** (standard) e **`.atoms/carousel-b-item`** hanno **zero figli**.
+  Un auto-layout su un frame vuoto non vuol dire niente.
+- **`progress-bar-circle`** ha **tutte e tre le coppie di figli sovrapposte**: è un anello
+  con un arco, e l'auto-layout non sa esprimere una sovrapposizione. La forma corretta
+  sarebbe strati `ABSOLUTE` dentro un genitore auto-layout — ma qui *tutto* si sovrappone,
+  quindi non c'è flusso da mettere sotto: l'auto-layout non aggiungerebbe niente.
+- **`progress-bar/item · kind=extra`** ha un figlio a **x = −5**, fuori dal frame: è il
+  `::before` del kit che sborda di proposito, e un auto-layout lo romperebbe.
+
+Restano **due**: `.atom/message/state` (un'icona 14×14 dentro 20×20, cioè un padding di 3
+che l'auto-layout esprimerebbe esattamente) e `.building-blocks/table/responsive-viewport`
+(uno `SLOT` da 800 dentro un frame da 360 — l'overflow *è* il componente, e va toccato con
+cura).
+
+> **«Metti l'auto-layout» non è sempre una risposta.** La regola del progetto dice che un
+> frame senza layout è l'eccezione da giustificare, e resta giusta — ma la giustificazione
+> a volte c'è, ed è nel disegno: niente figli, figli sovrapposti, figli che sbordano di
+> proposito. La domanda che discrimina non è «ha un auto-layout?» ma **«c'è un flusso da
+> esprimere?»**, e sono due domande diverse.
+
+Il criterio è ora **nel dump** invece che nella mia ispezione: ogni variante registra
+figli visibili, coppie sovrapposte e figli fuori dal box. E il controllo in `confronta.mjs`
+**si sospende** se il dump non porta quei numeri, dicendolo — perché senza, riporterebbe
+come difetto il frame vuoto e l'anello, cioè costruirebbe il segnale falso che quel file
+esiste per evitare.
+
+> **Tre strette di fila sulla stessa misura: 37 → 5 → 2.** Ogni giro ha tolto casi che
+> sembravano difetti e non lo erano, e ogni volta la correzione è venuta dal **guardare
+> dentro** invece che dal contare. Vale la pena scriverlo come conto: la prima cifra era
+> sbagliata di un fattore diciotto.

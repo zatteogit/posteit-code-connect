@@ -314,13 +314,19 @@ const fluidoNelKit = nome => {
 }
 
 const elast = []
+let mancaIlDato = false
 for (const [nome, g] of figma) {
   const iH = g.i.sizeH
   if (iH === undefined) continue
   const modi = [...new Set(g.gruppi.map(x => x[iH]).filter(Boolean))]
-  const iL = g.i.layout
-  const senzaLayout = g.gruppi.filter(x => x[iL] === 'NONE')
-  if (senzaLayout.length) elast.push([nome, `${senzaLayout.length}/${g.gruppi.length} gruppi hanno la RADICE senza auto-layout: quelle varianti non possono ridisporre niente`, senzaLayout.map(x => x[g.i.unNome]).slice(0, 6)])
+  const iL = g.i.layout, iF = g.i.nFigli
+  // Il controllo si ESEGUE solo se il dump porta i numeri che lo rendono
+  // affidabile. Senza, riporterebbe come difetto anche il frame vuoto e l'anello
+  // — cioe' costruirebbe il segnale falso che questo file esiste per evitare.
+  const senzaLayout = iF === undefined ? [] : g.gruppi.filter(x =>
+    x[iL] === 'NONE' && x[iF] >= 2 && x[g.i.sovrapposti] === 0 && x[g.i.fuoriBox] === 0)
+  if (iF === undefined) mancaIlDato = true
+  if (senzaLayout.length) elast.push([nome, `${senzaLayout.length}/${g.gruppi.length} gruppi hanno la RADICE senza auto-layout, e dentro c'e' un flusso da esprimere (piu' figli, senza sovrapposizioni ne' sbordamenti)`, senzaLayout.map(x => x[g.i.unNome]).slice(0, 6)])
   if (g.layoutSet === 'NONE') elast.push([nome, `il SET non ha auto-layout — riguarda come le varianti stanno sulla tavola, non il comportamento delle istanze`])
   else if (modi.length > 1) {
     const per = g.gruppi.filter(x => x[iH]).map(x => `${x[g.i.unNome]} → ${x[iH]}`)
@@ -348,6 +354,7 @@ for (const [nome, g] of figma) {
   // non ha auto-layout non puo' ridisporre niente. Quello si' che e' un vincolo
   // del componente, ed e' il controllo qui sotto.
 }
+if (mancaIlDato) console.log(`\n  ⚠ I dump di geometria non portano \`nFigli\`: il controllo sull'auto-layout della radice e' SOSPESO.\n    Senza quel dato riporterebbe come difetto anche un frame vuoto e un anello con l'arco.\n    Rifai i dump con la versione corrente di tools/gate/dump_geometria.js.`)
 if (elast.length) {
   console.log(`\nELASTICITA' — ${elast.length} famiglie da guardare\n`)
   for (const e of elast) { console.log(`  ${e[0]}\n      ${e[1]}`); if (e[2]) for (const x of e[2]) console.log(`        ${x}`) }

@@ -149,6 +149,35 @@ function geometriaDi(v) {
     dipinta ? profondita : null, scatola,
     (v.layoutSizingHorizontal || null), (v.layoutSizingVertical || null),
     (v.layoutAlign || null), (v.layoutGrow === undefined ? null : v.layoutGrow),
+    // ─────────────────────────────────────────────────────────────────────────
+    // QUANDO «METTI L'AUTO-LAYOUT» E' UNA RISPOSTA SENSATA, E QUANDO NO.
+    //
+    // «La radice non ha auto-layout» sembra un difetto e spesso non lo e'. Su
+    // cinque famiglie trovate cosi': due hanno ZERO FIGLI (un auto-layout su un
+    // frame vuoto non vuol dire niente), una e' un anello con un arco e ha TUTTE
+    // le coppie di figli sovrapposte (l'auto-layout non sa esprimere una
+    // sovrapposizione), una ha un figlio a x=-5 — un `::before` che sborda di
+    // proposito, che l'auto-layout romperebbe. Ne restavano due.
+    //
+    // Si registrano quindi i tre numeri che distinguono i casi, invece di
+    // ripetere l'ispezione a mano: figli visibili, coppie sovrapposte, e figli
+    // che escono dal box del genitore. Un auto-layout ha senso solo dove c'e' un
+    // FLUSSO da esprimere — due o piu' figli affiancati che non si sovrappongono
+    // e non sbordano.
+    // ─────────────────────────────────────────────────────────────────────────
+    ...(function () {
+      const f = (v.children || []).filter(c => c.visible !== false);
+      let sovr = 0, fuori = 0;
+      for (let i = 0; i < f.length; i++) {
+        const a = f[i];
+        if (a.x < -0.5 || a.y < -0.5 || a.x + a.width > v.width + 0.5 || a.y + a.height > v.height + 0.5) fuori++;
+        for (let j = i + 1; j < f.length; j++) {
+          const b = f[j];
+          if (a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height) sovr++;
+        }
+      }
+      return [f.length, sovr, fuori];
+    })(),
   ];
 }
 
@@ -177,7 +206,7 @@ for (const voce of NODI) {
 
 return {
   page: page.name, pageId: page.id,
-  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow'],
+  campi: ['nVarianti', 'unNome', 'w', 'h', 'padding', 'raggio', 'gap', 'layout', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento', 'tipo', 'profonditaDipinta', 'scatolaDipinta', 'sizeH', 'sizeV', 'align', 'grow', 'nFigli', 'sovrapposti', 'fuoriBox'],
   campiScatola: ['w', 'h', 'padding', 'raggio', 'sfondo', 'bordo', 'bordoColore', 'bordoAllineamento'],
   famiglie: fuori,
 };
