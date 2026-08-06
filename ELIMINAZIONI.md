@@ -7392,3 +7392,42 @@ sciolto sulla page, 7 sezioni a `y=0`. Le 8 varianti restano di larghezza identi
 ⚠ Residuo minimo, dichiarato e non inseguito: il kit tronca in `Mutuo …` e Figma in `Mutuo…`
 — l'ellissi cade un carattere più in là. È dove il browser e Figma spezzano la stringa a
 parità di clamp, non un valore sbagliato.
+
+## Centoseiesimo (06/08): `Table/Default` — l'asse non serve, e lo dice la sua stessa descrizione
+
+Secondo giro «guardando». La voce diceva: *il kit cambia (`xs | sm-md-lg`) e la famiglia non
+ha un asse breakpoint* — bordo 0 a xs, 1px `#C6C6C9` da sm.
+
+**Il bordo a xs sparisce davvero**, e su entrambi gli esemplari della pagina (non stavo
+pescando una tabella diversa). Ma la regola non era dove l'avevo cercata: non sta in
+`core.css` e non è `.table-bordered`, che è dichiarata **senza media query**. È di Bootstrap:
+
+    .table-responsive > .table-bordered   @media screen and (max-width: 767px) { border: 0 }
+
+L'avevo mancata tre volte a grep — file sbagliato, `screen and` davanti, selettori raggruppati
+su più righe. `CSS.getMatchedStylesForNode` l'ha data in un colpo, in ordine di cascata.
+
+> **Quando la cascata non torna, chiedila al motore invece di dedurla.** Tre grep sempre più
+> elaborati hanno prodotto tre risposte pulite e sbagliate («nessuna regola responsive»); una
+> chiamata CDP ha prodotto quella giusta. Il costo dei grep era già superiore a quello della
+> sonda, e ogni grep fallito rendeva più credibile la conclusione sbagliata.
+
+**E il difetto che sembrava esserci non c'è.** La radice di tutte e 4 le varianti ha
+`strokeWeight: 1` con **`nStrokes: 0`** — peso senza vernice, che non disegna niente: è la
+trappola già scritta nella skill, e per un momento è sembrata la spiegazione. Non lo è: il
+perimetro lo disegnano le **celle**, esattamente come il `border-collapse` del CSS. Guardato
+lo screenshot della variante `style=bordered`: perimetro, separatori di colonna e di riga,
+header grigio — combacia col kit a 768. E l'asse `style` discrimina davvero, per contenuto
+dello slot (`.building-blocks/table/row-bordered` contro `.../row`), non per stroke sulla
+radice.
+
+**Verdetto: nessun asse breakpoint.** La differenza a xs è condizionata a `.table-responsive`
+— nel markup **tutte** le tabelle bordate stanno nello scroller, zero controesempi — e la
+descrizione del componente dichiara già che *«responsive overflow and Figure are separate
+compositions»*. Lo stato xs appartiene a quella composizione, non a `Table/Default`.
+
+Ne esce però una cosa da verificare **là**: a xs il wrapper mostra un indicatore di
+scorrimento arancione, `border-right: 2px solid #E47701` da
+`.table-responsive.table-overflow-end` — classe che il **JS aggiunge** quando la tabella
+straborda (`poste-it.js:613-628`). Si vede nello screenshot a 375. Da controllare se
+`.building-blocks/table/responsive-viewport` lo modella.
