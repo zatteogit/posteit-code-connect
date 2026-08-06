@@ -6209,3 +6209,64 @@ sotto) e regola dipinta 800×8; su `.pattern/card/news` l'8 sta su `wrap`.
 > esterno che ne porta uno. Finché non lo fa, quelle due righe vanno lette come **note
 > dello strumento**, non come difetti — ed è per questo che stanno scritte qui e non in
 > PIANO.
+
+## Novantesimo atto (06/08): l'elasticità — la classe a cui il confronto era cieco
+
+Suggerimento dell'utente, e chiude un buco che nessuno dei controlli precedenti poteva
+vedere: **il contenitore di un component set ha le regole di un frame.** Può avere
+auto-layout, e allora le varianti dentro possono essere `FILL`. Cambia il significato dei
+numeri che il confronto legge — la larghezza di una variante `FILL` non è una proprietà
+del componente, è del contenitore — e il caso opposto è un difetto vero: una variante
+`FIXED` dove il kit è fluido **congela una misura che nel kit segue il viewport**.
+
+> **Misuravo le scatole e non il loro comportamento.** Tutte le proprietà che il confronto
+> guardava — padding, raggio, colori, tipografia — descrivono com'è fatto un componente
+> *fermo*. Nessuna dice che cosa succede quando la finestra cambia, che è la domanda a cui
+> una libreria responsive esiste per rispondere. È la regola «auto-layout finché è
+> possibile» applicata alla **misura** invece che al disegno.
+
+Il dump registra ora `layoutSizingHorizontal/Vertical`, `layoutAlign`, `layoutGrow` per
+variante **e il `layoutMode` del set** — necessario, perché `layoutSizingHorizontal`
+esiste solo se il genitore ha un auto-layout: su un set senza layout le varianti sono
+`FIXED` per forza, e quel `FIXED` non è una scelta di modellazione ma **l'assenza del
+contenitore che la renderebbe possibile**. Contarli insieme avrebbe mescolato un difetto
+con una precondizione.
+
+### I numeri: 37 famiglie su 66
+
+- **27** hanno tutte le varianti `FIXED` mentre nel kit la larghezza **cambia** fra 375 e
+  1200. `Card/detailed/bg-stretch` e `Tile/Default` vanno da 351 a **1140**;
+  `list/file/item` da 285 a 1058; `Accordion/Default` da 317 a 896.
+- **12 set non hanno auto-layout**: `list/file/item`, `box-message/rack/custom`,
+  `Table/Default`, `.building-blocks/table/responsive-viewport`, `progress-bar-circle`,
+  `.atom/tag` e altri. Per loro l'elasticità non è sbagliata — è **impossibile**, e la
+  precondizione va messa prima di qualunque correzione.
+- **5** sono incoerenti **fra fratelli**: `Footer` è `FILL` a xs e sm e `FIXED` a md;
+  `.building-blocks/list/item` ha sette varianti `FIXED` e una `HUG`; `.atom/level-range/value`
+  è `FIXED` da attiva e `HUG` da ferma. Qualunque sia la ragione, non può valere per una
+  variante su otto — ed è il segnale più forte perché non ha bisogno di nessun riferimento
+  esterno.
+
+### E il sottoinsieme che le regole del progetto già condannano
+
+**22 famiglie hanno la variante `breakpoint=xs` fissa in larghezza.** A xs il container del
+kit **è fluido** — è scritto qui dal 01/08, e da lì discende la regola «qualunque token
+che congeli `col-*` in un numero a xs è sbagliato per costruzione». Una variante xs
+`FIXED` è la stessa cosa un piano più su: congela in un numero ciò che il kit lascia
+seguire il viewport. Ci sono dentro tutte le `abstract/*`, tutte le
+`hero/scheda-prodotto/*`, `pill-showcase`, `banner-campagna`, `hero-homepage`,
+`media-wizard`.
+
+Da lg la faccenda è diversa e va detta: fra 1200 e 1334 il container del kit **è** fisso a
+1164, quindi lì una variante `FIXED` è difendibile. Il difetto non è «FIXED», è «FIXED a
+xs» — e distinguere i due è la differenza fra una voce di lavoro e una riscrittura di
+tutta la libreria.
+
+### La misura della fluidità, e la guardia che è servita
+
+Fluido = la larghezza dell'elemento **cambia** fra 375 e 1200. Non è dedotto: sono due
+misure. Con una guardia che si è rivelata necessaria — alle due larghezze il selettore può
+prendere **elementi diversi**, perché il kit nasconde e mostra con `hidden-xs`, e su
+`button/default/on-light` succede davvero. Senza guardia: 47 fluidi. Con: **45 fluidi, 15 a
+larghezza costante, 2 non confrontabili** — e i 2 non sono un buco, sono la domanda posta
+male.

@@ -9,6 +9,121 @@ CONFRONTO FIGMA ⇄ KIT — larghezza 375
   solo differenze di modello 35
   saltate                    4
 
+ELASTICITA' — 44 famiglie da guardare
+
+  Accordion/Default
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 896): larghezza congelata
+  Card/bg/stretch
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 380.16): larghezza congelata
+  Card/detailed/bg-stretch
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+  Card/call/default
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+  .building-blocks/media/trendy/subject
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (287 → 362): larghezza congelata
+  .atom/level-range/value
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        state=active → FIXED
+        state=default → HUG
+  .pattern/card/news
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (289 → 364): larghezza congelata
+  Tile/Default
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+  .atom/divider/separator
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 946): larghezza congelata
+  list/file/item
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  list/file/item
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (285 → 1058): larghezza congelata
+  box-message/rack/custom
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  box-message/rack/custom
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 655): larghezza congelata
+  .building-blocks/list/item
+      varianti con comportamento orizzontale diverso: FIXED, HUG
+        family=check, state=default, tone=neutral, link=no → FIXED
+        family=arrow, state=default, tone=primary, link=no → FIXED
+        family=arrow, state=hover, tone=primary, link=no → FIXED
+        family=file, state=default, tone=primary, link=no → FIXED
+        family=file, state=default, tone=neutral, link=no → FIXED
+        family=bordered, state=first, tone=neutral, link=no → FIXED
+        family=bordered, state=rest, tone=neutral, link=no → FIXED
+        family=inline, state=default, tone=neutral, link=no → HUG
+  Table/Default
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  Table/Default
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (604.94 → 896): larghezza congelata
+  .building-blocks/table/responsive-viewport
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  progress-bar-circle
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  .atom/tag
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  .atom/message/state
+      varianti con comportamento orizzontale diverso: FIXED, FILL
+        state=error small → FIXED
+        state=warning small → FIXED
+        state=success small → FIXED
+        state=info small → FILL
+  box-message/default/small
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  box-message/default/small
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 605): larghezza congelata
+  tab/tab
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  tab/tab
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+  .atoms/carousel-b-item
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (28 → 46): larghezza congelata
+  abstract/my-poste
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  abstract/myposte-conti
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  abstract/myposte-bacheca
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  abstract/vol
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  abstract/logo-Postepay+text
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  abstract/logo-Postepay+text
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  .building-blocks/advantage-detail-spec/boxed
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  hero/scheda-prodotto/base
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  hero/scheda-prodotto/elenco
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  hero/scheda-prodotto/boxed
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  hero/scheda-prodotto/tabella
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (375 → 1200): larghezza congelata
+  hero-homepage
+      varianti con comportamento orizzontale diverso: FILL, FIXED
+        breakpoint=lg → FILL
+        breakpoint=md → FILL
+        breakpoint=sm → FILL
+        breakpoint=xs → FIXED
+  Footer
+      varianti con comportamento orizzontale diverso: FIXED, FILL
+        area=pubblica, breakpoint=md → FIXED
+        area=pubblica, breakpoint=sm → FILL
+        area=pubblica, breakpoint=xs → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=md → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=sm → FILL
+        area=privata-dispositive-VOL-preventivatori, breakpoint=xs → FILL
+  .atoms/social-icons
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  pill-showcase
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 946): larghezza congelata
+  banner-campagna
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 1140): larghezza congelata
+  media-wizard
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (317 → 896): larghezza congelata
+  box-message/head-my-poste
+      il SET non ha auto-layout: le varianti non possono essere elastiche
+  box-message/head-my-poste
+      tutte le varianti FIXED, ma nel kit la larghezza cambia fra 375 e 1200 (351 → 461): larghezza congelata
+
 DIFFERENZE DI RESA
 
   button-group/chip   `.container-switch`  /pages/posteit-area/cerca/cerca-mappa.shtml
