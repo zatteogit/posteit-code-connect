@@ -36,6 +36,7 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync, unlinkSync, statSync } from 'node:fs'
 import { join, basename, relative } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { utility, STATO, modificatoreDi } from './utility.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -127,10 +128,114 @@ function pulisci(fatte) {
 const modo = process.argv.includes('--verifica') ? 'verifica'
   : (process.argv.includes('--cerca') ? 'cerca'
   : (process.argv.includes('--proponi') ? 'proponi'
-  : (process.argv.includes('--dai-template') ? 'dai-template' : null)))
+  : (process.argv.includes('--discrimina') ? 'discrimina'
+  : (process.argv.includes('--dai-template') ? 'dai-template' : null))))
 if (!modo) {
-  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<sel>" | --proponi <file.tsv> | --dai-template [--larghezza=1200]')
+  console.error('Uso: node tools/gate/ancore.mjs --verifica | --cerca "<sel>" | --proponi <file.tsv> | --discrimina <file.tsv> | --dai-template [--larghezza=1200]')
   process.exit(2)
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// --discrimina: un'ancora che RISOLVE non è ancora un'ancora
+//
+// `--proponi` risponde a «il selettore rende in produzione?». È una condizione
+// necessaria e la si scambia facilmente per sufficiente: il template di
+// `stepper` ha per radice `<div class="mb-2">`, e `.mb-2` rende su 23 pagine.
+// Scriverlo come ancora fa passare il cancello misurando un margine a caso —
+// il verde falso che questo file esiste per impedire.
+//
+// Il criterio aggiuntivo è la DISCRIMINAZIONE, e si misura: si guardano gli
+// elementi che il selettore prende sulla pagina dichiarata e si chiede se sono
+// LA STESSA COSA. Due segnali oggettivi, nessuno dei due opinabile:
+//   · quante `class` COMPLETE distinte hanno — un selettore che prende
+//     `mb-2`, `mb-2 text-center` e `row mb-2` sta prendendo tre cose diverse;
+//   · quanti tag distinti — `.icon` su `<a>`, `<span>` e `<i>` idem.
+// Un componente legittimamente ripetuto (13 `.form-check` in un form) dà molte
+// occorrenze ma UNA firma: la ripetizione non è il difetto, l'eterogeneità sì.
+// ─────────────────────────────────────────────────────────────────────────────
+if (modo === 'discrimina') {
+  const file = process.argv[process.argv.indexOf('--discrimina') + 1]
+  if (!file || !existsSync(file)) { console.error('--discrimina vuole un file TSV (famiglia⇥selettore⇥pagina)'); process.exit(2) }
+  const cand = readFileSync(file, 'utf8').split('\n').map(r => r.trim()).filter(Boolean)
+    .map(r => { const [famiglia, sel, pagina] = r.split('\t'); return { famiglia, sel, pagina } })
+    .filter(c => c.famiglia && c.sel && c.pagina)
+
+  // Si carica UNA volta ogni pagina citata, non una volta per candidato.
+  const perPagina = new Map()
+  for (const c of cand) { if (!perPagina.has(c.pagina)) perPagina.set(c.pagina, []); perPagina.get(c.pagina).push(c) }
+  const fatte = inlinea([...perPagina.keys()].map(p => join(KIT, p.replace(/^\//, ''))))
+
+  const esiti = await conBrowser(async page => {
+    const out = []
+    for (const f of fatte) {
+      await page.goto(`http://localhost:${PORTA}/${f.file}`, { waitUntil: 'domcontentloaded' })
+      const lista = perPagina.get(f.sorgente) || []
+      const r = await page.evaluate(l => l.map(c => {
+        let nodi
+        try { nodi = Array.from(document.querySelectorAll(c.sel)) } catch (e) { return { famiglia: c.famiglia, errore: String(e.message || e) } }
+        const resi = nodi.filter(n => { const b = n.getBoundingClientRect(); return b.width > 0 && b.height > 0 })
+        const firme = new Map()
+        for (const n of resi) {
+          const k = n.tagName.toLowerCase() + '.' + (n.getAttribute('class') || '').trim().split(/\s+/).sort().join('.')
+          const b = n.getBoundingClientRect()
+          if (!firme.has(k)) firme.set(k, { firma: k, n: 0, box: Math.round(b.width) + '×' + Math.round(b.height) })
+          firme.get(k).n++
+        }
+        return {
+          famiglia: c.famiglia, sel: c.sel, pagina: c.pagina,
+          resi: resi.length,
+          tag: [...new Set(resi.map(n => n.tagName.toLowerCase()))],
+          firme: [...firme.values()].sort((a, b) => b.n - a.n),
+        }
+      }), lista)
+      out.push(...r)
+    }
+    return out
+  })
+  pulisci(fatte)
+
+  const perNome = new Map(esiti.map(e => [e.famiglia, e]))
+  let ok = 0, dubbi = 0
+  console.log(`\nDISCRIMINAZIONE — ${cand.length} ancore candidate, larghezza ${LARGHEZZA}\n`)
+  for (const c of cand) {
+    const e = perNome.get(c.famiglia)
+    if (!e || e.errore) { console.log(`  ✗ ${c.famiglia} — ${e ? e.errore : 'non valutata'}`); dubbi++; continue }
+    // Più firme NON è di per sé un difetto, ed è qui che il criterio si guadagna
+    // il nome: `.tag` prende `tag-success` e `tag-warning`, `.level-value` prende
+    // `li.active.level-value`. Quelle sono le VARIANTI della famiglia — cioè
+    // esattamente ciò che l'ancora deve coprire. Le classi in più si giudicano:
+    // un'utilità o un modificatore che porta il nome della famiglia lasciano
+    // l'identità intatta; una classe estranea o un TAG diverso no, e `.slick-active`
+    // — che prende 9 slide, 4 slide correnti e 3 pallini di navigazione — è la
+    // prova che una classe di stato messa lì da JS non identifica un componente.
+    // Si giudicano SOLO le classi che VARIANO fra un match e l'altro. Una classe
+    // presente in tutti non distingue niente per costruzione: `.box-messages-medium`
+    // prende un elemento solo, che porta anche `box-danger` — quello è il colore
+    // di quel sito d'uso, non un'ambiguità del selettore. Al primo giro il
+    // controllo guardava TUTTE le classi in più e bocciava nove ancore su
+    // quarantasei, otto delle quali con una firma sola: un test che si accende
+    // dove non c'è niente da distinguere non sta misurando ciò che dice.
+    const cs = c.sel.split('.').filter(Boolean)
+    const inTutte = e.firme.length
+      ? e.firme.map(f => new Set(f.firma.split('.').slice(1))).reduce((a, b) => new Set([...a].filter(x => b.has(x))))
+      : new Set()
+    const estranee = new Set()
+    for (const f of e.firme) {
+      for (const x of f.firma.split('.').slice(1)) {
+        if (!x || inTutte.has(x) || cs.includes(x) || utility(x) || STATO.has(x) || modificatoreDi(x, cs)) continue
+        estranee.add(x)
+      }
+    }
+    const buono = e.tag.length === 1 && estranee.size === 0
+    if (buono) ok++; else dubbi++
+    console.log(`  ${buono ? '✓' : '⚠'} ${c.famiglia}  \`${c.sel}\``)
+    console.log(`      ${e.resi} resi · ${e.firme.length} firme · tag: ${e.tag.join(', ')}`
+      + (estranee.size ? ` · estranee: ${[...estranee].join(', ')}` : ''))
+    if (!buono) for (const f of e.firme.slice(0, 6)) console.log(`        ${String(f.n).padStart(3)}× ${f.firma}  (${f.box})`)
+  }
+  console.log(`\n  ${ok} discriminanti, ${dubbi} da guardare a mano.\n`)
+  writeFileSync(join(DUMPS, 'discriminazione.json'), JSON.stringify(esiti, null, 1))
+  process.exit(0)
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -178,8 +283,20 @@ if (process.argv.includes('--dai-template')) {
       // nel corpo di quasi ogni template: da lì usciva `class="icon"` come ancora di
       // tre famiglie diverse. La chiave dell'oggetto è `example:`, coi due punti.
       const es = t.search(/^\s*example:/m)
-      const cl = /class="([^$"]+)"/.exec(es >= 0 ? t.slice(es) : t)
-      if (cl) classi = cl[1].split(/\s+/).filter(nomeClasse)
+      const corpo = es >= 0 ? t.slice(es) : t
+      // ⚠ SI PRENDE LA PRIMA `class=`, INTERPOLAZIONI COMPRESE. Il filtro
+      // `[^$"]` di prima escludeva l'attributo che contiene un `${…}` — e la
+      // regex, non trovandolo, proseguiva fino al `class=` successivo, cioè a un
+      // FIGLIO. Su `box-message/default/medium` la radice è
+      // `class="box-messages box-messages-medium ${stateClass}"` e ne usciva
+      // `.box-body`: il corpo interno, condiviso da TUTTE le box, che in
+      // produzione prende quattordici elementi in quattro forme diverse. Il
+      // difetto non si vedeva perché il risultato era un selettore valido che
+      // rendeva — cioè passava `--proponi`.
+      // Le interpolazioni si tolgono DOPO aver scelto l'attributo: `${…}` è una
+      // classe per-variante, i letterali attorno sono la famiglia.
+      const cl = /class="([^"]*)"/.exec(corpo)
+      if (cl) classi = cl[1].replace(/\$\{[^}]*\}/g, ' ').split(/\s+/).filter(nomeClasse)
     }
     if (!classi.length) { senza.push([nome, 'nessuna classe letterale nel template']); continue }
     // NIENTE tag. Il primo `<…` dopo `example` è spesso un figlio — su

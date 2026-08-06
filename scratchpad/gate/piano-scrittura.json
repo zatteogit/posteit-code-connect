@@ -1,0 +1,336 @@
+{
+ "Containment|11060:11040": [
+  [
+   "10712:139",
+   "Accordion/Default",
+   ".panel-group",
+   "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "10700:13707",
+   ".atom/divider/separator",
+   ".separator",
+   "/pages/posteit-area/form-generic/form-01.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "609:5107",
+   ".atom/level-range/value",
+   ".level-value",
+   "/pages/posteit/gamma.shtml",
+   "7 resi, 2 firme, tag li"
+  ],
+  [
+   "10593:23900",
+   ".building-blocks/level-range",
+   ".level-range.list-inline",
+   "/pages/posteit/gamma.shtml",
+   "1 resi, 1 firme, tag ul"
+  ],
+  [
+   "8847:24224",
+   ".building-blocks/media/trendy/subject",
+   ".cards-wrap.picture-wrap",
+   "/pages/posteit/scheda-default.shtml",
+   "15 resi, 1 firme, tag div"
+  ],
+  [
+   "10717:154",
+   ".building-blocks/tile/content",
+   ".tile-col.tile-col-addon.align-content-start.align-content-md-center",
+   "/pages/posteit-area/private/myposte/bacheca.shtml",
+   "4 resi, 1 firme, tag div"
+  ],
+  [
+   "10612:12945",
+   ".building-blocks/tile/field",
+   ".tile-wrap",
+   "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+   "32 resi, 4 firme, tag div"
+  ],
+  [
+   "8910:13469",
+   "Card/bg/config-01-stretch",
+   ".panel.panel-cards.panel-cards-bg.mode-stretch.mode-ctaset.bg-config-01",
+   "/pages/posteit-area/private/myposte/index.shtml",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "9403:14532",
+   "Card/bg/stretch",
+   ".panel.panel-cards.panel-cards-bg.mode-stretch.bg-config-default",
+   "/pages/posteit/scheda-default.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "633:9270",
+   "Card/call/default",
+   ".panel.panel-cards.panel-cards-default.panel-cards-default-call",
+   "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml",
+   "4 resi, 1 firme, tag div"
+  ],
+  [
+   "389:2257",
+   "Card/comparison/default",
+   ".panel.panel-cards.panel-cards-picture.panel-cards-comparison.mode-center",
+   "/pages/posteit/scheda-default.shtml",
+   "11 resi, 1 firme, tag div"
+  ],
+  [
+   "8752:19308",
+   "Card/detailed/bg-stretch",
+   ".panel.panel-cards.panel-cards-detailed-bg.mode-img-top.mode-stretch",
+   "/pages/posteit-area/cerca/cerca-risultati.shtml",
+   "3 resi, 1 firme, tag div"
+  ],
+  [
+   "8847:27602",
+   ".pattern/card/news",
+   ".panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news",
+   "/pages/posteit/brand.shtml",
+   "7 resi, 1 firme, tag div"
+  ],
+  [
+   "8820:28885",
+   ".pattern/card/picture/mosaic-stretch",
+   ".panel.panel-cards.panel-cards-picture.mode-lg-stretch.mode-md-stretch",
+   "/pages/posteit/home.shtml",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "10718:165",
+   "Tile/Default",
+   ".panel.panel-tile",
+   "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+   "7 resi, 2 firme, tag div"
+  ],
+  [
+   "2242:7701",
+   "box-message/rack/custom",
+   ".box-rack.flex.flex-row.box-cyan.mb-3.gap-3",
+   "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+   "3 resi, 2 firme, tag div"
+  ],
+  [
+   "2250:6299",
+   "list/file/item",
+   ".list-file-excel",
+   "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+   "5 resi, 1 firme, tag li"
+  ],
+  [
+   "11867:10704",
+   "list/file",
+   ".list-file",
+   "/pages/posteit-area/private/myposte/bacheca.shtml",
+   "4 resi, 1 firme, tag ul"
+  ]
+ ],
+ "Data display|11060:11041": [
+  [
+   "10725:95",
+   ".building-blocks/list/item",
+   ".block.note.fs-extrasmall",
+   "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+   "3 resi, 1 firme, tag span"
+  ],
+  [
+   "10695:83531",
+   ".building-blocks/table/responsive-viewport",
+   ".table-wrap.table-responsive",
+   "/pages/posteit/approfondimento.shtml",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "10697:238",
+   "Table/Default",
+   ".table",
+   "/pages/posteit/approfondimento.shtml",
+   "2 resi, 1 firme, tag table"
+  ]
+ ],
+ "Feedback|8836:146135": [
+  [
+   "2228:16829",
+   ".atom/message/state",
+   ".icon.icon-small-square.me-1",
+   "/pages/posteit-area/iniziative/posteid/posteid.shtml",
+   "2 resi, 1 firme, tag span"
+  ],
+  [
+   "10706:52",
+   ".atom/tag",
+   ".tag",
+   "/pages/posteit-area/private/myposte/profilo.shtml",
+   "6 resi, 3 firme, tag span"
+  ],
+  [
+   "2228:20499",
+   "box-message/default/medium",
+   ".box-messages.box-messages-medium",
+   "/pages/posteit-area/form-generic/form-01.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "2230:23164",
+   "box-message/default/small",
+   ".box-messages.box-messages-small",
+   "/pages/posteit-area/iniziative/posteid/posteid.shtml",
+   "2 resi, 1 firme, tag div"
+  ],
+  [
+   "2480:27177",
+   "progress-bar-circle",
+   ".icon.icon-round.icon-round-white.icon-circle-progress",
+   "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml",
+   "1 resi, 1 firme, tag span"
+  ],
+  [
+   "11820:284",
+   "progress-bar/item",
+   ".progress-bar",
+   "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+   "5 resi, 1 firme, tag div"
+  ]
+ ],
+ "Section|8775:197490": [
+  [
+   "3447:67134",
+   "box-message/head-my-poste",
+   ".box-frame.box-yellow.flex.flex-row.m-0",
+   "/pages/posteit-area/private/myposte/index.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "2935:57382",
+   "abstract/vol",
+   ".content.content-cart.concept-app.display-pop",
+   "/pages/posteit-area/form-generic/vol-01.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "3159:56454",
+   ".building-blocks/advantage-detail-spec/boxed",
+   ".advantage-detail-spec.mb-3.mb-sm-2",
+   "/pages/posteit/banner.shtml",
+   "9 resi, 1 firme, tag div"
+  ],
+  [
+   "3514:49867",
+   ".atom/carousel-servizio/sm-xs",
+   ".keybtn.keybtn-large",
+   "/pages/posteit/brand.shtml",
+   "10 resi, 1 firme, tag a"
+  ],
+  [
+   "6251:104558",
+   ".atoms/carousel-arrows",
+   ".carousel-control-wrap",
+   "/pages/posteit-area/hub-content/hub-scheda.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "2885:36222",
+   ".atoms/carousel-b-item",
+   ".slick-dots li",
+   "/pages/posteit/home.shtml",
+   "10 resi, 2 firme, tag li"
+  ],
+  [
+   "2885:36225",
+   ".atoms/carousel-b",
+   ".hero-h-scroll-controls",
+   "/pages/posteit/banner.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "2993:2104",
+   ".atoms/social-icons",
+   ".icon.icon-round.icon-round-blue",
+   "/pages/posteit-area/hub-content/hub-scheda.shtml",
+   "9 resi, 1 firme, tag span"
+  ],
+  [
+   "7153:133065",
+   "Footer-MiCo",
+   ".content.content-footer.content-footer-info",
+   "/pages/posteit/approfondimento.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "3657:96423",
+   "hero-homepage",
+   ".hero-h-scroll-element",
+   "/pages/posteit/banner.shtml",
+   "5 resi, 1 firme, tag div"
+  ],
+  [
+   "11760:2736",
+   "media-wizard",
+   ".media.media-wizard",
+   "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "645:11491",
+   "pill-showcase",
+   ".main-pills.main-pills-showcase.equalize-wrap.equalize-wrap-1",
+   "/pages/posteit/brand.shtml",
+   "1 resi, 1 firme, tag div"
+  ]
+ ],
+ "Input|8827:18725": [
+  [
+   "3993:6893",
+   "text-field/search",
+   ".form-group.form-searchbar",
+   "/pages/posteit/home.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "2054:1249",
+   "toggle/element/switch",
+   ".lever",
+   "/pages/posteit-area/cerca/cerca-mappa.shtml",
+   "9 resi, 1 firme, tag span"
+  ],
+  [
+   "2054:1303",
+   "toggle/single/checkbox-radio",
+   ".form-check",
+   "/pages/posteit-area/form-generic/form-privacy.shtml",
+   "13 resi, 1 firme, tag div"
+  ]
+ ],
+ "Navigation|3417:59841": [
+  [
+   "6255:190657",
+   "breadcrumbs",
+   ".breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b",
+   "/pages/posteit/approfondimento.shtml",
+   "1 resi, 1 firme, tag ol"
+  ],
+  [
+   "587:4441",
+   "list/content",
+   ".nav.nav-tabs.vertical-nav-tabs.vertical-nav-tabs-left",
+   "/pages/posteit/brand.shtml",
+   "1 resi, 1 firme, tag ul"
+  ],
+  [
+   "2250:10427",
+   "pagination",
+   ".pagination-wrap",
+   "/pages/posteit-area/private/myposte/bacheca.shtml",
+   "1 resi, 1 firme, tag div"
+  ],
+  [
+   "11796:1734",
+   "tab/tab",
+   ".default-nav-tabs-container.scroll-content-x",
+   "/pages/posteit/documentale.shtml",
+   "1 resi, 1 firme, tag div"
+  ]
+ ]
+}

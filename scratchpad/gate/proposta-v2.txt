@@ -1,0 +1,170 @@
+
+PROPOSTA DI ANCORE — 59 candidati, 50 pagine di produzione, larghezza 1200
+
+  ✓ Accordion/Default
+      @ancora sel=".panel-group" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      2 resi su quella pagina; 50 pagine di produzione lo rendono
+  ✓ .atom/divider/separator
+      @ancora sel=".separator" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 3 pagine di produzione lo rendono
+  ✓ .atom/level-range/value
+      @ancora sel=".level-value" pagina="/pages/posteit/gamma.shtml"
+      7 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .building-blocks/level-range
+      @ancora sel=".level-range.list-inline" pagina="/pages/posteit/gamma.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .building-blocks/media/trendy/subject
+      @ancora sel=".cards-wrap.picture-wrap" pagina="/pages/posteit/scheda-default.shtml"
+      15 resi su quella pagina; 9 pagine di produzione lo rendono
+  ✓ .building-blocks/tile/content
+      @ancora sel=".tile-col.tile-col-addon.align-content-start.align-content-md-center" pagina="/pages/posteit-area/private/myposte/bacheca.shtml"
+      4 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .building-blocks/tile/field
+      @ancora sel=".tile-wrap" pagina="/pages/posteit-area/private/myposte/bpol/carte.shtml"
+      32 resi su quella pagina; 9 pagine di produzione lo rendono
+  ✓ Card/bg/config-01-stretch
+      @ancora sel=".panel.panel-cards.panel-cards-bg.mode-stretch.mode-ctaset.bg-config-01" pagina="/pages/posteit-area/private/myposte/index.shtml"
+      2 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ Card/bg/stretch
+      @ancora sel=".panel.panel-cards.panel-cards-bg.mode-stretch.bg-config-default" pagina="/pages/posteit/scheda-default.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ Card/call/default
+      @ancora sel=".panel.panel-cards.panel-cards-default.panel-cards-default-call" pagina="/pages/posteit-area/assistenza/assistenza-chiamaci.shtml"
+      4 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ Card/comparison/default
+      @ancora sel=".panel.panel-cards.panel-cards-picture.panel-cards-comparison.mode-center" pagina="/pages/posteit/scheda-default.shtml"
+      11 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ Card/detailed/bg-stretch
+      @ancora sel=".panel.panel-cards.panel-cards-detailed-bg.mode-img-top.mode-stretch" pagina="/pages/posteit-area/cerca/cerca-risultati.shtml"
+      3 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .pattern/card/news
+      @ancora sel=".panel.panel-cards.panel-cards-basic.panel-cards-default.panel-cards-default-news" pagina="/pages/posteit/brand.shtml"
+      7 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ .pattern/card/picture/mosaic-stretch
+      @ancora sel=".panel.panel-cards.panel-cards-picture.mode-lg-stretch.mode-md-stretch" pagina="/pages/posteit/home.shtml"
+      2 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ Tile/Default
+      @ancora sel=".panel.panel-tile" pagina="/pages/posteit-area/private/myposte/bpol/carte.shtml"
+      7 resi su quella pagina; 9 pagine di produzione lo rendono
+  ✗ .atom/table/caption
+      `.caption` non RENDE su nessuna pagina di produzione
+  ✓ .building-blocks/list/item
+      @ancora sel=".block.note.fs-extrasmall" pagina="/pages/posteit-area/private/myposte/bacheca-messaggio.shtml"
+      3 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .building-blocks/table/responsive-viewport
+      @ancora sel=".table-wrap.table-responsive" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ Table/Default
+      @ancora sel=".table" pagina="/pages/posteit/approfondimento.shtml"
+      2 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ .atom/message/state
+      @ancora sel=".icon.icon-small-square.me-1" pagina="/pages/posteit-area/iniziative/posteid/posteid.shtml"
+      2 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✗ .atom/steps/item
+      `.step-content` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✓ .atom/tag
+      @ancora sel=".tag" pagina="/pages/posteit-area/private/myposte/profilo.shtml"
+      6 resi su quella pagina; 8 pagine di produzione lo rendono
+  ✓ box-message/head-my-poste
+      @ancora sel=".box-frame.box-yellow.flex.flex-row.m-0" pagina="/pages/posteit-area/private/myposte/index.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✗ box-message/default/large
+      `.box-messages.box-messages-large.mb-3` non RENDE su nessuna pagina di produzione
+  ✓ box-message/default/medium
+      @ancora sel=".box-messages.box-messages-medium" pagina="/pages/posteit-area/form-generic/form-01.shtml"
+      1 resi su quella pagina; 3 pagine di produzione lo rendono
+  ✓ box-message/rack/custom
+      @ancora sel=".box-rack.flex.flex-row.box-cyan.mb-3.gap-3" pagina="/pages/posteit-area/private/myposte/bpol/carte.shtml"
+      3 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ box-message/default/small
+      @ancora sel=".box-messages.box-messages-small" pagina="/pages/posteit-area/iniziative/posteid/posteid.shtml"
+      2 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ list/file/item
+      @ancora sel=".list-file-excel" pagina="/pages/posteit-area/private/myposte/bacheca-messaggio.shtml"
+      5 resi su quella pagina; 9 pagine di produzione lo rendono
+  ✓ list/file
+      @ancora sel=".list-file" pagina="/pages/posteit-area/private/myposte/bacheca.shtml"
+      4 resi su quella pagina; 11 pagine di produzione lo rendono
+  ✗ password/requirement
+      `.box-rack.box-small.m-0` non RENDE su nessuna pagina di produzione
+  ✓ progress-bar-circle
+      @ancora sel=".icon.icon-round.icon-round-white.icon-circle-progress" pagina="/pages/posteit-area/appuntamenti/appuntamenti-home.shtml"
+      1 resi su quella pagina; 7 pagine di produzione lo rendono
+  ✓ progress-bar/item
+      @ancora sel=".progress-bar" pagina="/pages/posteit-area/cerca/cerca-spedizioni.shtml"
+      5 resi su quella pagina; 4 pagine di produzione lo rendono
+  ✗ .atom/slider-item/track
+      `.form-range-track` non RENDE su nessuna pagina di produzione
+  ✗ .atom/text-input/input-field/prefix
+      `.input-group-addon.input-group-addon-prefix` non RENDE su nessuna pagina di produzione
+  ✗ file-upload
+      `.dragging-upload` non RENDE su nessuna pagina di produzione
+  ✗ slider
+      `.container-range-slider` non RENDE su nessuna pagina di produzione
+  ✗ square-control
+      `.square-control.square-control-check` non RENDE su nessuna pagina di produzione
+  ✗ text-field/OTP
+      `.form-inline.form-otp` non RENDE su nessuna pagina di produzione
+  ✓ text-field/search
+      @ancora sel=".form-group.form-searchbar" pagina="/pages/posteit/home.shtml"
+      1 resi su quella pagina; 13 pagine di produzione lo rendono
+  ✓ toggle/element/switch
+      @ancora sel=".lever" pagina="/pages/posteit-area/cerca/cerca-mappa.shtml"
+      9 resi su quella pagina; 4 pagine di produzione lo rendono
+  ✓ toggle/single/checkbox-radio
+      @ancora sel=".form-check" pagina="/pages/posteit-area/form-generic/form-privacy.shtml"
+      13 resi su quella pagina; 10 pagine di produzione lo rendono
+  ✗ toggle/single/switch
+      `.toggles` non RENDE su nessuna pagina di produzione
+  ✓ breadcrumbs
+      @ancora sel=".breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b" pagina="/pages/posteit/approfondimento.shtml"
+      1 resi su quella pagina; 34 pagine di produzione lo rendono
+  ✓ list/content
+      @ancora sel=".nav.nav-tabs.vertical-nav-tabs.vertical-nav-tabs-left" pagina="/pages/posteit/brand.shtml"
+      1 resi su quella pagina; 2 pagine di produzione lo rendono
+  ✓ pagination
+      @ancora sel=".pagination-wrap" pagina="/pages/posteit-area/private/myposte/bacheca.shtml"
+      1 resi su quella pagina; 3 pagine di produzione lo rendono
+  ✓ tab/tab
+      @ancora sel=".default-nav-tabs-container.scroll-content-x" pagina="/pages/posteit/documentale.shtml"
+      1 resi su quella pagina; 4 pagine di produzione lo rendono
+  ✗ .atom/modal-header
+      `.modal-header` non RENDE su nessuna pagina di produzione (in 1 sta nel DOM ma nascosto)
+  ✗ Modal
+      `.modal.fade` non RENDE su nessuna pagina di produzione (in 2 sta nel DOM ma nascosto)
+  ✓ abstract/vol
+      @ancora sel=".content.content-cart.concept-app.display-pop" pagina="/pages/posteit-area/form-generic/vol-01.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .building-blocks/advantage-detail-spec/boxed
+      @ancora sel=".advantage-detail-spec.mb-3.mb-sm-2" pagina="/pages/posteit/banner.shtml"
+      9 resi su quella pagina; 8 pagine di produzione lo rendono
+  ✓ .atom/carousel-servizio/sm-xs
+      @ancora sel=".keybtn.keybtn-large" pagina="/pages/posteit/brand.shtml"
+      10 resi su quella pagina; 5 pagine di produzione lo rendono
+  ✓ .atoms/carousel-arrows
+      @ancora sel=".carousel-control-wrap" pagina="/pages/posteit-area/hub-content/hub-scheda.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ .atoms/carousel-b-item
+      @ancora sel=".slick-active" pagina="/pages/posteit/home.shtml"
+      16 resi su quella pagina; 15 pagine di produzione lo rendono
+  ✓ .atoms/carousel-b
+      @ancora sel=".hero-h-scroll-controls" pagina="/pages/posteit/banner.shtml"
+      1 resi su quella pagina; 5 pagine di produzione lo rendono
+  ✓ .atoms/social-icons
+      @ancora sel=".icon.icon-round.icon-round-blue" pagina="/pages/posteit-area/hub-content/hub-scheda.shtml"
+      9 resi su quella pagina; 48 pagine di produzione lo rendono
+  ✓ Footer-MiCo
+      @ancora sel=".content.content-footer.content-footer-info" pagina="/pages/posteit/approfondimento.shtml"
+      1 resi su quella pagina; 33 pagine di produzione lo rendono
+  ✓ hero-homepage
+      @ancora sel=".hero-h-scroll-element" pagina="/pages/posteit/banner.shtml"
+      5 resi su quella pagina; 5 pagine di produzione lo rendono
+  ✓ media-wizard
+      @ancora sel=".media.media-wizard" pagina="/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml"
+      1 resi su quella pagina; 1 pagine di produzione lo rendono
+  ✓ pill-showcase
+      @ancora sel=".main-pills.main-pills-showcase.equalize-wrap.equalize-wrap-1" pagina="/pages/posteit/brand.shtml"
+      1 resi su quella pagina; 2 pagine di produzione lo rendono
+
+  46 ancore proposte, 13 senza riscontro in produzione.
+

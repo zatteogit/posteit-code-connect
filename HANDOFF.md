@@ -3,7 +3,41 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 05/08, **notte** (atti 69-74) — leggi questo per primo
+> ## ⚠ Stato al 06/08 (atti 82-83) — leggi questo per primo
+>
+> **Il cancello di fedeltà ha una catena completa e rieseguibile**, e il numero che conta
+> — «famiglie confrontabili con la resa del kit» — è passato da **10/167 a 56/167**.
+> Quattro passi, nell'ordine, tutti in `tools/gate/`:
+>
+> 1. `node tools/gate/ancore.mjs --dai-template` — estrae i selettori dai 256 template
+>    Code Connect (132 righe). **Non si indovinano: il repo li sa già.**
+> 2. `node tools/gate/vaglia.mjs <candidati.tsv>` — scarta con motivi contati: selettore
+>    condiviso da più famiglie, sottoinsieme di un altro, sole classi di utilità,
+>    famiglia che in Figma non esiste, famiglia che l'ancora ce l'ha già.
+> 3. `node tools/gate/ancore.mjs --proponi <vagliati.tsv>` — verifica che il selettore
+>    **renda** su una pagina di produzione, e sceglie la pagina che ne rende di più.
+> 4. `node tools/gate/ancore.mjs --discrimina <piano.tsv>` — verifica che prenda **una
+>    cosa sola**. Il passo 3 da solo non basta e non è un dettaglio: `.mb-2` è la radice
+>    vera del template di `stepper` e rende su 23 pagine, cioè lo supera — misurando un
+>    margine a caso.
+>
+> Poi si scrive in Figma (una chiamata `use_figma` per page, con guardia che salta chi ha
+> già un `@ancora`), si **rifà il dump** con `tools/gate/dump_figma.js` e si rieseguono
+> `gate_fedelta.mjs` e `ancore.mjs --verifica`. Stato al 06/08: **56 verde, 101 giallo,
+> 10 rosso; 56 ancore verificate contro il kit renderizzato, 0 rotte.**
+>
+> **Trappola trovata il 06/08, da non ri-scoprire**: nell'estrattore, una `class=` che
+> contiene un'interpolazione (`class="box-messages box-messages-medium ${stateClass}"`)
+> faceva **scendere la regex al figlio** — `.box-body`, che è il corpo condiviso da tutte
+> le box e in produzione prende 14 elementi in 4 forme. Il risultato era un selettore
+> valido, che risolve, che rende: **superava ogni controllo esistente**. L'ha trovato
+> `--discrimina`, ed erano **una dozzina di famiglie ancorate a un figlio**.
+>
+> ⚠ Il cancello avverte quando i dump hanno età diverse. Al 06/08 le page **Action,
+> Foundations e Overlays** portano una fotografia della sera prima: non sono state
+> toccate, ma il loro verdetto è di ieri.
+>
+> ## Stato al 05/08, **notte** (atti 69-74)
 >
 > **Prima di qualunque analisi: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`. Misure nuove nel repo, da **non** ri-derivare:

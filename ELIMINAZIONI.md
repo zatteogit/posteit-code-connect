@@ -5703,3 +5703,88 @@ strumento ci arriva da solo, per un'altra strada, e questo vale più della lista
 Due sfumature che solo il rendering fa vedere: `select` (`.select-wrapper`) **sta nel
 DOM di 4 pagine di produzione e non rende**, e `.atom/steps/item` di una. Un'ancora
 presa dal markup le avrebbe chiamate produzione.
+
+## Ottantatreesimo atto (06/08): un'ancora che risolve non è ancora un'ancora
+
+Il piano era scrivere le 51 ancore vagliate il 05/08. Guardando l'elenco un'ultima volta
+prima di scrivere, tre righe stonavano: `stepper` → `.mb-2`, `header` → `.sticky`,
+`banner-campagna` → `.main-pills.main-pills-basic`. L'estrattore non aveva sbagliato:
+la radice del template di `stepper` **è davvero** `<div class="mb-2">`. Aveva sbagliato
+il criterio.
+
+`--proponi` risponde a «il selettore rende su una pagina di produzione?». È una
+condizione necessaria, e la si scambia per sufficiente senza accorgersene: `.mb-2` rende
+su 23 pagine. Scriverlo come ancora fa **passare il cancello misurando un margine a
+caso** — cioè produce esattamente il verde falso che il cancello esiste per impedire.
+
+> **Una condizione necessaria che passa sempre non è un test, è un rumore di fondo.**
+> Ed è peggio di nessun test: mette il timbro.
+
+### Il criterio aggiuntivo, e come si misura
+
+Nuovo modo `ancore.mjs --discrimina`: apre la pagina dichiarata, prende **tutti** gli
+elementi che il selettore raccoglie e chiede se sono **la stessa cosa** — quante `class`
+complete distinte hanno, e su quanti tag diversi stanno. Il primo giro ha bocciato 9
+ancore su 46, e **otto avevano una firma sola**: il test si accendeva dove non c'era
+niente da distinguere. Corretto: si giudicano **solo le classi che VARIANO** fra un
+match e l'altro; una classe presente in tutti non distingue niente per costruzione.
+
+Le classi che variano non sono tutte uguali, e la distinzione è quella del kit:
+un'**utilità** (`py-sm-4`, `border-lg-bottom-not`) o un **modificatore che porta il nome
+della famiglia** (`tag-success` sotto `.tag`, `slick-active` sotto `.slick-dots li`)
+lasciano l'identità intatta — sono **l'asse variante**, cioè proprio ciò che l'ancora
+deve coprire. Una classe estranea o un **tag diverso** no. `tools/gate/utility.mjs`
+tiene la lista in un posto solo, perché `vaglia.mjs` e `--discrimina` fanno due domande
+diverse che devono rispondere in modo coerente sullo stesso dato.
+
+Un caso solo è stato bocciato: `.atoms/carousel-b-item` → `.slick-active` prendeva
+**9 slide, 4 slide correnti e 3 pallini di navigazione**, su due tag. È una classe di
+stato messa da JS, non l'identità di un componente. Sostituita con `.slick-dots li`:
+10 pallini, tutti 46×4, distinti solo da `slick-active`. **Il criterio accetta il
+selettore giusto e continua a rifiutare quello sbagliato** — le due prove insieme, che
+è l'unica forma che vale.
+
+### E il difetto vero era a monte
+
+`box-message/default/medium` risultava ancorato a `.box-body`: **14 elementi in 4 forme
+diverse**, alte 24, 76, 64 e 48. Il template però ha per radice
+`class="box-messages box-messages-medium ${stateClass}"`. L'estrattore cercava
+`/class="([^$"]+)"/` — il `[^$]` escludeva l'attributo con l'interpolazione, e la regex,
+non trovandolo, **proseguiva fino al `class=` successivo, cioè a un FIGLIO**.
+
+Corretto: si prende la **prima** `class=`, interpolazioni comprese, e i `${…}` si tolgono
+**dopo** aver scelto l'attributo. Se non resta niente di letterale, il template va nella
+lista «da guardare a mano» — che è una risposta onesta, mentre scendere di un livello
+non lo è.
+
+> **Un difetto invisibile è quello che produce un risultato valido.** `.box-body` è un
+> selettore corretto, che risolve, che rende in produzione: supera ogni controllo che
+> avevo. L'ha trovato il controllo che ancora non avevo — e l'ha trovato perché
+> `--discrimina` non chiede «funziona?» ma «funziona **su una cosa sola**?».
+
+Rifatta la catena, il confronto v1↔v2 è impietoso: **una dozzina di famiglie era
+ancorata a un figlio**, fra cui `box-message/default/{medium,large}`, `password/requirement`,
+`main-pills`, `pill-showcase`, `abstract/vol`, `.atom/user`, `tab/tab`. Sei righe della v1
+spariscono del tutto: la radice è interamente interpolata e non c'è niente di letterale
+da prendere. **Sparire dalla lista è il comportamento giusto** — la v1 quelle sei le
+riempiva col primo figlio che capitava.
+
+### Il passo che non esisteva come script
+
+La revisione delle proposte (selettore condiviso, contenitore di layout, troppo generico,
+conflitto di sottoinsiemi) il 05/08 l'avevo fatta **a mano**. È la ragione per cui nessuno
+si è accorto di niente quando l'estrattore ha cominciato a restituire i figli: **un
+criterio applicato a mano non è un criterio, è un'opinione ripetuta.** Ora è
+`tools/gate/vaglia.mjs`, e i motivi di scarto sono contati.
+
+### I numeri
+
+`--dai-template` **132** selettori (era 138, e i 6 in meno sono i sei onesti) → `vaglia`
+**59 tenuti / 73 scartati** (19 famiglie che in Figma non esistono — sono i template
+fantasma già a backlog; 10 che l'ancora ce l'hanno già; 31 selettori condivisi o
+sottoinsiemi; 6 fatti di sole utilità) → `--proponi` **46 rendono in produzione** →
+`--discrimina` **46 su 46**, dopo la sostituzione del pallino del carosello.
+
+**46 ancore scritte**, su 6 page: Containment 18, Section 12, Feedback 6, Navigation 4,
+Input 3, Data display 3. Nessuna sovrascrittura — la guardia salta chi ha già un `@ancora`
+e lo dichiara.
