@@ -125,6 +125,20 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
 >   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
 >
+> ### Un censimento che nessuno fa, e che qui e' servito
+>
+> Tutti i censimenti di questo repo confrontano **valori**. Esiste una classe di difetti che
+> nessuno di loro vede, perche' i due lati hanno valori identici: **un token o uno stile il
+> cui nome dice il contrario di quello che veste.** Due stili della breadcrumb differivano per
+> il solo `textDecoration` ed erano nominati `…/active` (sottolineato) e `…/default`: nel kit
+> `active` e' la voce **corrente**, cioe' proprio quella senza sottolineatura.
+>
+> La query che lo trova e' quella del ritiro, puntata al contrario: **per ogni stile, elenca
+> chi lo porta e leggi la lista contro il nome.** I difetti escono sempre nelle stesse due
+> forme — un nome preso dal vocabolario degli **stati** applicato a un **ruolo** (`active` su
+> un link), e un nome che non dice niente (`default` su uno di due fratelli). Nel dubbio,
+> preferire il **ruolo**: non si inverte cambiando contesto. Dettaglio nella skill, §9.
+>
 > ### Regole vive
 >
 > Se non è nel kit si elimina — ma prima la **regola dell'ancora**, stati dinamici

@@ -1607,6 +1607,29 @@ so every parity finding there is name-matched, and the report has to say so.
 The one to run first is the override census. It turns "the design system feels
 rigid" into a list. → [component-parity.md](references/component-parity.md)
 
+### A fifth census nobody runs: does the name describe what wears it
+
+Every census above compares *values*. There is a defect class none of them can see, because
+its two sides have identical values: **a token or style whose name says the opposite of what
+it dresses.**
+
+Two breadcrumb text styles differed in exactly one field — `textDecoration` — and were named
+`…/active` (UNDERLINE) and `…/default` (NONE). In the kit, `active` is the class of the
+**current** page item, i.e. the one *without* the underline. So the style named `active` wore
+every item except the active one. No geometry census, no token census and no contrast check
+distinguishes them: the numbers are all correct.
+
+The query that finds it is the one you run for retirement, pointed the other way — **for each
+style/token, list who wears it, and read the list against the name.** Cheap to run, and the
+findings are always in the same two shapes: a name from a *state* vocabulary applied to a
+*role* (`active` on a link), and a name that says nothing (`default` on one of two siblings).
+
+Corollary for naming: prefer the kit's own word for the thing, and prefer a **role** to a
+**state** when both are available — a role cannot be inverted by a change of context. Here
+`link` and `current` come straight from the markup (`<a>` versus `li.active > span`) and
+cannot swap meaning. And write the anchor in the description at the same moment: both of these
+had an empty one, which is why the inversion survived several censuses.
+
 ### Retiring a component: whose consumers are they, and what does the count mean
 
 Three failures from one retirement, in the order they bite.
