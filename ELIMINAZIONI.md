@@ -9529,3 +9529,85 @@ le ha fatte, non sovrascritte da me. I 3 rimasti senza hanno contenuto di testo 
 Conto finale sulle 38 property SLOT del file: **35 con `slotSettings`** e almeno un limite,
 **33 con preferiti**, **24 che ammettono solo i preferiti**. Tolto dalle descrizioni il
 caveat «va impostato a mano nell'editor», che ora è falso.
+
+## Atto 142 — Il tema c'era: due carrier lo stavano coprendo (07/08)
+
+Dodici commenti nuovi dell'utente, letti dalla REST. Quattro dicevano la stessa cosa da
+punti diversi — «questi dovrebbero essere bianchi» × 3 e «credo che anche il button debba
+cambiare colore nella versione sfondo scuro (vale per tutte)» — e la domanda che l'utente ha
+posto a voce le riassume: *perché sul concept B non abbiamo usato elementi che hanno colori
+on dark e on light?*
+
+**Li avevamo usati.** La collection `Theme` (light · dark) è completa e corretta in tutte e
+12 le voci: `text` va da `#1a1c1e` a `#ffffff`, `interaction/background` da `#0047bb` a
+bianco, `interaction/label-on-fill` da bianco a `#0047bb` — cioè esattamente ciò che il kit
+misura (`body .mode-dark{color:#fff}` core.css:209-215; `.mode-dark .btn-primary` :10069).
+E i quattro frame `concept B · mode-dark (bg-01)` avevano già il pin `Theme=dark`.
+
+Il tema non arrivava perché **due carrier più forti gli stavano davanti**, uno per commento.
+
+### 1. `textRangeFills` batte `fills`, e nessuna proprietà del nodo lo dichiara
+
+Le voci di `.list-check` leggevano `fills → Theme/text` e rendevano `#1a1c1e`. Il colore vero
+lo portava un legame di **range** a `color/neutral/10`. La lettura API del nodo diceva
+`#ffffff` — cioè la cosa giusta — e il render diceva l'opposto: campionando il PNG, il pixel
+più chiaro della riga era `#2c7c9e`, ossia **lo sfondo che traspare da un testo scuro**.
+
+Censito, non era un caso: **196 nodi su Section**, tutta la popolazione `list-check` dentro
+`abstract-advantage`, più 8 nella tavola delle casistiche legati al blu
+`color/interaction/default/label/enabled` — un colore che il kit su quelle voci non rende mai.
+Sorgente: i **32** nodi di testo dentro il set `.building-blocks/abstract-advantage`.
+
+Rimedio: non si toglie il legame di range, **lo si fa puntare al token giusto**
+(`setRangeFills` con una vernice rilegata a `Theme/text`). La ricetta dell'atto 134 —
+riassegnare `characters` — qui **non funziona**: riscrivere la stessa stringa è un no-op, e
+anche cambiarla e rimetterla lascia il range dov'era. Dopo: 196 → 0, e al pixel le quattro
+voci passano da `#2c7c9e` a `#ffffff`, mentre i contesti chiari restano `#1a1c1e`.
+
+### 2. Il pin del modo sull'istanza batte quello dell'antenato
+
+Il bottone dell'intro scura rendeva blu su bianco, cioè la resa chiara. Non per un token
+mancante: l'istanza `button/default/on-light` portava `Theme=light` **addosso**, e vince sul
+`Theme=dark` del frame di anteprima. Provato con un controllo — tolto il pin all'istanza, il
+bottone è passato a fondo `#ffffff`, etichetta `#0047bb`, bordo `#ffffff`, che è il kit al
+valore esatto.
+
+Il pin stava sulla **sorgente**: le due istanze dentro `button-group/default`
+(`9187:14810`/`14811` e `9189:922`/`934`). Tolto lì, con previsione del raggio d'azione fatta
+prima: gli unici `Theme=dark` del file sono **8 su Section e 11 su Containment**, e le 10
+istanze scure di Containment hanno un pin proprio a `dark` che sopravvive. Le altre **101**
+istanze chiare non si muovono, perché il default della collection *è* `light`.
+
+> **Un pin non è una decorazione della board: è ciò che decide se un componente può essere
+> usato altrove.** Finché `button/default/on-light` si porta dietro `Theme=light`, la
+> famiglia non è utilizzabile su fondo scuro — e la domanda «perché non abbiamo un on-dark»
+> ha come risposta onesta «ce l'abbiamo, ed è spento».
+
+### 3. Quello che il giro ha trovato per strada
+
+- **Le 4 CTA di `hero-homepage`** stavano dentro varianti pinnate `Theme=dark` con il pin
+  `Theme=light` addosso: un'incoerenza fra il componente e il suo figlio, che è il segnale
+  più forte perché non richiede nessun riferimento esterno. Tolto il pin è saltata fuori la
+  seconda metà — l'etichetta era **override d'istanza** su `color/text/inverted` (bianco
+  fisso) mentre il main lega `interaction/label-on-fill`. Con il fondo diventato bianco si
+  leggeva bianco su bianco. Rilegata al token del main: 8 bottoni su 8 in contesto scuro
+  rendono ora `#ffffff` / `#0047bb`, come il kit.
+- **Il tema del carosello hero è per slide, non per carosello**: misurate le tre slide di
+  `home.shtml` a 4 larghezze, due sono `mode-dark` e una no — bottone bianco/blu nelle prime
+  due, blu/bianco nella terza. Il modello Figma pinna `dark` sull'intera famiglia.
+- **Solo lo stato `enabled` segue il tema.** Censite le 16 varianti di
+  `button/default/on-light`: `enabled` lega `interaction/*` (Theme, due modi), mentre
+  `hover`, `pressed` e `disabled` legano `color/interaction/default/*` (Semantic, un modo
+  solo) e quindi non si invertono. Il kit invece ha le regole scure anche per quelli
+  (core.css:10146-10190). Voce nuova, non chiusa qui.
+
+> **Una lettura API che coincide col valore giusto non è una prova che il render sia
+> giusto.** Su queste etichette `node.fills` rispondeva `#ffffff` — il token corretto,
+> risolto al modo corretto — mentre lo schermo mostrava testo scuro. Fra due misure che
+> dissentono vince quella che guarda i pixel, e il campionamento del PNG costa una riga.
+
+> **E una nota che vale per i censimenti futuri**: `CLAUDE.md` diceva «bottoni on-*: 10
+> istanze `on-dark` vive, tutte su Containment». Non esiste nessuna famiglia `on-dark` nel
+> file: quelle 10 sono istanze di `on-light` **con il pin del modo scavalcato a `dark`**, che
+> è una cosa diversa e per giunta è la soluzione giusta già in uso. Il documento descriveva
+> un componente che non c'era.
