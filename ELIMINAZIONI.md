@@ -10520,3 +10520,38 @@ scrive come due variabili omonime che si aliasano, ed è esattamente la coppia d
 > **prefisso del nome dica sempre il tier** — `typography/…` e `semantic/typography/…` sono
 > semantici, `component/…` è di componente — e oggi, dopo questo giro, quella regola non ha più
 > eccezioni fra le 130.
+
+## Atto 164 — Il focus ring degli input, e la regola che il kit scrive per esteso (07/08)
+
+«Perché qui abbiamo reso visibile il focus ring? Non possiamo fare una booleana come nei
+button?» — due commenti, su `text-field` e su `select`. La risposta viene dal kit e conferma la
+proposta dell'utente, ma la ragione è più precisa di «uniformiamo».
+
+Misurato dal DOM su `ui-elements-form.shtml`, con **caso positivo di controllo** (verificato che
+`document.activeElement` fosse davvero l'elemento): sul fuoco l'input fa **due cose insieme**,
+e sono due decorazioni distinte —
+
+- il **bordo** passa da `#909194` 1px a **`#0047BB` 2px**: è il campo che si accende;
+- compare un **outline `#E47701` 3px**: è l'anello di accessibilità.
+
+E il CSS dice quando: `core.css:1394-1406` **sopprime l'anello** su
+`*:focus:not(:focus-visible)`, con `.form-control:focus:not(:focus-visible):not(.focus-mouse)`
+nominato per esteso. Cioè **col mouse il campo si accende e l'anello non c'è**; da tastiera
+compaiono entrambi.
+
+> **Quindi l'anello è ortogonale allo stato, e la prova non è l'analogia coi bottoni: è che il
+> kit rende entrambe le combinazioni.** `state=active` senza anello non è uno stato inventato —
+> è quello che si vede cliccando. Un anello cablato dentro la variante depenna una delle due
+> rese che il kit produce davvero.
+
+Applicato alle **quattro famiglie** che lo tenevano fisso — `select`, `text-field/text-field`,
+`text-field/search`, `text-area/text-area` — per **6 varianti** in tutto: property `Focus Ring`
+BOOLEAN con default `false`, nodo `focus-ring` legato alla property e spento. Le altre undici
+famiglie (toggle ×4, `square-control`, i cinque bottoni, i due link) ce l'avevano già.
+
+Verifica in call separata sulle **nove famiglie con anello**: tutte con la booleana, tutti i
+nodi legati, tutti spenti di default. Prima erano 5 su 9.
+
+> **Il default `false` non è una preferenza estetica: è la resa più frequente.** Il fuoco da
+> mouse è il caso comune, e mettere l'anello di default vorrebbe dire che ogni istanza nasce
+> mostrando lo stato da tastiera.
