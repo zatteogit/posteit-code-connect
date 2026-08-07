@@ -8855,3 +8855,83 @@ segnalazione si ritira.
 
 E per la terza volta: **`resize()` congela il modo.** Le celle della tavolozza sono uscite
 alte 10 con dentro 168px di contenuto. `HUG` va rimesso *dopo*.
+
+## Centotrentatreesimo (07/08): il colore che nessuna proprietà del nodo dichiara
+
+Dieci commenti nuovi sul lavoro della notte, tutti sul ramo `intro-concept`. Sei chiusi,
+quattro aperti — ma il valore del giro sta in uno solo.
+
+### `textRangeFills`, ovvero due legami di riempimento sullo stesso testo
+
+Matteo segnala che le voci dell'elenco «dovrebbero essere nere». Ogni lettura dell'API
+diceva che **lo erano**: `fills` del nodo `#1a1c1e`, legato a `color/neutral/10` →
+`color/black/10` = `#1a1c1e`; la variante istanziata `family=check … link=no`; il main
+della voce, tutto nero. Il pixel diceva **`#0047bb`**. Tre diagnosi di fila sbagliate.
+
+La causa: un TEXT può portare **due** legami di riempimento —
+
+```
+boundVariables.fills          → color/neutral/10                     (#1a1c1e)
+boundVariables.textRangeFills → color/interaction/default/label/enabled (#0047bb)
+```
+
+— e **vince il range**. `node.fills` non lo mostra; lo mostra solo
+`getStyledTextSegments(['fills'])`, che è la lettura che avrei dovuto fare al primo dubbio.
+
+> **«Misura il valore effettivo, non quello dichiarato» ha un piano in più di quanto
+> pensassi.** Non basta seguire l'alias fino alla primitiva: il colore di un testo può
+> essere scritto **due volte, su due carrier diversi**, e quello che si legge per primo è
+> quello che perde. La firma dell'errore è che l'API è coerente con sé stessa a ogni
+> livello e il pixel non è d'accordo con nessuno di essi.
+
+Censite tutte le page: la divergenza sta in **12 varianti su 14 di
+`.building-blocks/list/item`** — e va in **tutte e due le direzioni**, quattro con il nodo
+nero e il range blu, quattro col nodo blu e il range nero, più i due `hover` col range
+fermo su `enabled`. Cioè metà dell'asse `link` e tutti gli `state` rendono al contrario di
+quello che dichiarano.
+
+### Il difetto non si corregge via API, e si sa perché
+
+Due scoperte, in ordine:
+
+1. **La scrittura veniva rifiutata in silenzio** perché caricavo `t.fontName`, che su un
+   testo con intervalli può essere `figma.mixed`. Con `getRangeAllFontNames(0, len)` e un
+   `loadFontAsync` per ciascuno, `setRangeFills` attecchisce. **Le 27 voci dentro
+   `hero/intro` sono ora `#1a1c1e`**, verificate in call separata.
+2. Sulle **varianti del set** la stessa identica scrittura **viene annullata**: riportata
+   riuscita nella call, e alla rilettura in una call pulita i 7 nodi divergenti sono
+   ancora lì e rendono `#0047bb`. Provate `setRangeBoundVariable` (che lancia),
+   `setRangeFills` con paint legato, e la stessa cosa isolata in una call sua: identico.
+
+> **Una verifica che condivide la call con la scrittura non è una prova** — regola già
+> scritta il 01/08, e qui è servita due volte nella stessa ora: la prima per scoprire che
+> il font sbagliato fa fallire senza errore, la seconda per scoprire che sulle varianti la
+> riuscita è finta.
+
+Resta quindi da fare **a mano nell'editor**, ed è una voce di backlog con la
+riproduzione dentro.
+
+### Gli altri chiusi
+
+- **Le varianti `sm` erano larghe 1200**: clonate da `md-lg` e mai ridimensionate. Ora 768.
+- **Il prezzo era blu**: usavo `advantage-detail-spec/contenitore` con `color=accent`, ma
+  in `a01-elenco` il `.price-detail` **non** ha `text-emphasis`. Passato a `color=default`.
+- **Le anteprime avevano il fondo grigio** — un vezzo mio, non del kit: ora bianche, e
+  **ritagliate**, così il pallone di Concept A non esce dalla tavola.
+- **I 12 `boxed` dentro `hero-homepage` erano rimasti a `valore-in-evidenza=True`**. Il
+  carosello è Concept B: nel kit i 9 valori di `content-hero-00.html` sono
+  `fs-medium fw-bold mb-0`, **senza** `text-emphasis`. Portati a `False`.
+- **«i gradienti negli stili possono attingere a colori variabili»**: ha ragione, la mia
+  nota diceva il contrario. Creati i 12 primitivi
+  `color/gradient/bg-color-custom-0N/{from,to}` e legati agli stop dei sei stili. Quello
+  che una variabile non sa portare è il **gradiente intero**, non i suoi stop — ed è così
+  che la nota andava scritta.
+
+> **Il legame di uno stop non passa da `setBoundVariableForPaint`**, il cui `field`
+> accetta solo `'color'`: sta sullo stop, in `gradientStops[i].boundVariables.color`.
+
+### Risolvere i commenti: ancora no
+
+Riprovato con sei forme (`POST …/resolve`, `PUT`/`PATCH`/`POST` sul commento,
+`PUT …/resolved`, `POST /v1/comments/:id/resolve`): **tutte 404**. `resolved_at` resta di
+sola lettura, quindi la spunta la può mettere solo una persona nell'editor.
