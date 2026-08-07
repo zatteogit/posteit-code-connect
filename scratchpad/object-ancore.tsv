@@ -1,0 +1,125 @@
+file	forza	n_pagine	classe_radice	righe
+cards-bg-00.html	solo-demo	1	panel panel-cards panel-cards-bg bg-config-default	19
+cards-bg-01.html	produzione	2	panel panel-cards panel-cards-bg mode-stretch bg-config-default	20
+cards-bg-02.html	produzione	2	panel panel-cards panel-cards-bg mode-flush bg-config-default	19
+cards-bg-03.html	produzione	2	panel panel-cards panel-cards-bg mode-stretch mode-ctaset bg-config-01 cards-pattern cards	25
+cards-bg-04.html	produzione	2	panel panel-cards panel-cards-bg mode-ctaset bg-config-01 cards-pattern cards-pattern-01	24
+cards-comparison-01.html	produzione	3	panel panel-cards panel-cards-picture panel-cards-comparison mode-center 	60
+cards-default-00.html	solo-demo	1	panel panel-cards panel-cards-default	17
+cards-default-01.html	produzione	1	panel panel-cards panel-cards-default	28
+cards-default-02.html	produzione	2	panel panel-cards panel-cards-default mode-ctaset	26
+cards-default-appuntamento-consulente.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-up	38
+cards-default-appuntamento-up.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-up	73
+cards-default-call-01.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-call	44
+cards-default-call-02.html	produzione	1	panel panel-cards panel-cards-default panel-cards-default-call	66
+cards-default-cp.html	morto	0	panel panel-cards panel-cards-default panel-cards-default-cp	22
+cards-default-icon-00a.html	produzione	1	panel panel-cards panel-cards-default panel-cards-default-icon mode-xs-center mode-sm-cent	26
+cards-default-icon-00a1.html	morto	0	panel panel-cards panel-cards-default panel-cards-default-icon mode-xs-center mode-sm-cent	22
+cards-default-icon-00a2.html	morto	0	panel panel-cards panel-cards-default panel-cards-default-icon mode-large mode-xs-right mo	22
+cards-default-icon-00b.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	12
+cards-default-icon-01.html	produzione	3	panel panel-cards panel-cards-default panel-cards-default-icon	22
+cards-default-icon-02.html	produzione	1	panel panel-cards panel-cards-default panel-cards-default-icon	22
+cards-default-icon-03.html	produzione	1	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	22
+cards-default-icon-04.html	produzione	4	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	22
+cards-default-icon-05.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	22
+cards-default-icon-06.html	produzione	3	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	22
+cards-default-icon-07.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-icon mode-center	22
+cards-default-icon-08.html	solo-demo	1	panel panel-cards panel-cards-default panel-cards-default-icon mode-right mode-large	22
+cards-default-icon-09.html	produzione	2	panel panel-cards panel-cards-default panel-cards-default-icon mode-right mode-large	23
+cards-default-news.html	produzione	3	panel panel-cards panel-cards-basic panel-cards-default panel-cards-default-news	32
+cards-default-up.html	morto	0	panel panel-cards panel-cards-default panel-cards-default-up	59
+cards-detailed-01.html	produzione	2	panel panel-cards panel-cards-detailed	56
+cards-detailed-bg-01.html	produzione	1	panel panel-cards panel-cards-detailed-bg mode-img-top	64
+cards-detailed-bg-02.html	produzione	3	panel panel-cards panel-cards-detailed-bg mode-img-bottom	60
+cards-detailed-bg-03.html	produzione	1	panel panel-cards panel-cards-detailed-bg mode-img-top	106
+cards-detailed-bg-stretched-00.html	produzione	1	panel panel-cards panel-cards-detailed-bg mode-img-top mode-stretch	49
+cards-detailed-bg-stretched-01.html	produzione	2	panel panel-cards panel-cards-detailed-bg mode-img-top mode-stretch	39
+cards-detailed-bg-stretched-02.html	produzione	1	panel panel-cards panel-cards-detailed-bg mode-img-top mode-stretch	32
+cards-detailed-levelrange-01.html	produzione	2	panel panel-cards panel-cards-detailed	61
+cards-detailed-recommended-01.html	produzione	2	panel panel-cards panel-cards-recommended panel-cards-detailed	61
+cards-payment-00.html	produzione	1	payment-card	140
+cards-payment-01.html	produzione	1	payment-card	118
+cards-payment-02.html	produzione	1	payment-card	72
+cards-payment-03.html	produzione	1	payment-card	170
+cards-payment-04.html	morto	0	payment-card	74
+cards-payment-05.html	morto	0	payment-card	64
+cards-payment-06.html	morto	0	payment-card	106
+cards-picture-00.html	morto	0	panel panel-cards panel-cards-picture mode-center	30
+cards-picture-01.html	produzione	5	panel panel-cards panel-cards-picture 	30
+cards-picture-02.html	produzione	1	panel panel-cards panel-cards-picture 	30
+cards-picture-03.html	produzione	1	panel panel-cards panel-cards-picture 	30
+cards-picture-04.html	produzione	1	panel panel-cards panel-cards-picture 	30
+cards-picture-center-01.html	solo-demo	1	panel panel-cards panel-cards-picture mode-center	31
+cards-picture-mosaic-01.html	produzione	1	panel panel-cards panel-cards-picture 	45
+cards-picture-stretch-00.html	produzione	1	panel panel-cards panel-cards-picture mode-sm-stretch mode-md-stretch mode-lg-stretch mode	46
+cards-picture-stretch-01.html	solo-demo	1	panel panel-cards panel-cards-picture mode-lg-stretch mode-xs-stretch	45
+cards-picture-stretch-02.html	produzione	2	panel panel-cards panel-cards-picture mode-lg-stretch mode-xs-stretch 	44
+cards-picture-stretch-mosaic-01.html	produzione	1	panel panel-cards panel-cards-picture mode-lg-stretch mode-md-stretch 	44
+cards-picture-stretch-mosaic-overlayclick-01.html	morto	0	panel panel-cards panel-cards-picture mode-lg-stretch mode-md-stretch 	56
+cards-reactive-01.html	produzione	1	panel panel-cards panel-cards-reactive 	23
+cards-reactive-02.html	produzione	2	panel panel-cards panel-cards-reactive 	33
+cards-reactive-03.html	produzione	3	panel panel-cards panel-cards-reactive mode-center mode-icon	33
+cards-reactive-04.html	solo-demo	1	panel panel-cards panel-cards-reactive mode-center	23
+cards-reactive-05.html	morto	0	panel panel-cards panel-cards-reactive 	32
+cards-reactive-06.html	morto	0	panel panel-cards panel-cards-reactive mode-center 	40
+cards-reactive-07.html	solo-demo	1	panel panel-cards panel-cards-reactive mode-center mode-icon	34
+cards-reactive-08.html	morto	0	panel panel-cards panel-cards-reactive mode-center mode-icon	32
+cards-reactive-basic-01.html	produzione	4	panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mode-center	32
+cards-reactive-basic-02.html	produzione	2	panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mode-center	43
+cards-trendy-01.html	produzione	2	panel panel-cards panel-cards-trendy mode-dark panel-cards-clear	42
+cards-trendy-02.html	produzione	1	panel panel-cards panel-cards-trendy mode-stretch panel-cards-clear	42
+cards-trendy-03.html	produzione	2	panel panel-cards panel-cards-trendy mode-stretch mode-dark panel-cards-clear	41
+cards-wizard-01.html	solo-demo	1	panel panel-cards panel-cards-wizard	41
+content-hero-00.html	produzione	5	hero-h-scroll-controls	474
+content-hero-double-01.html	produzione	1	carousel carousel-double carousel-swipe-soft slide	144
+forms-example-00.html	produzione	2	sr-only	41
+forms-vol-example-00.html	produzione	2	sr-only	24
+forms-vol-example-01.html	produzione	2	sr-only	69
+funnel-stepper.html	produzione	3	stepper	8
+object-related-01.html	morto	0	object-related	7
+object-related-02.html	morto	0	object-related	7
+object-related-03.html	morto	0	object-related	10
+pills-campaign-alfa-00.html	produzione	3	main-pills-wrap	33
+pills-campaign-alfa-01.html	produzione	5	main-pills-wrap	83
+pills-campaign-alfa-02.html	produzione	5	main-pills-wrap	37
+pills-campaign-alfa-03.html	morto	0	main-pills-wrap	83
+pills-campaign-alfa-04.html	produzione	3	main-pills-wrap	83
+pills-dark-genericform-btn.html	solo-demo	1	main-pills-wrap	718
+pills-light-accordion-more copia.html	morto	0	main-pills-wrap	208
+pills-light-accordion-more.html	produzione	6	main-pills-wrap	208
+pills-light-autocomplete-example.html	morto	0	submitted submitted--hidden	1860
+pills-light-content-social.html	produzione	1	main-pills-wrap	70
+pills-light-content-titlekind.html	produzione	1	main-pills-wrap	19
+pills-light-content-video-basic.html	produzione	1	main-pills-wrap	27
+pills-light-content-video-youtube.html	produzione	1	main-pills-wrap	11
+pills-light-description-01.html	produzione	2	main-pills-wrap	27
+pills-light-description-02.html	produzione	11	main-pills-wrap	26
+pills-light-description.html	produzione	1	main-pills-wrap	44
+pills-light-genericform-bar.html	solo-demo	1	main-pills-wrap	94
+pills-light-genericform-btn.html	solo-demo	1	main-pills-wrap	715
+pills-light-genericform-esito.html	produzione	1	main-pills-wrap	16
+pills-light-genericform-list.html	solo-demo	1	main-pills-wrap	171
+pills-light-genericform-message.html	solo-demo	1	main-pills-wrap	444
+pills-light-genericform-modal.html	solo-demo	1	main-pills-wrap	103
+pills-light-genericform-otherelements.html	solo-demo	1	main-pills-wrap	771
+pills-light-genericform-square-controls.html	solo-demo	1	main-pills-wrap	151
+pills-light-genericform-summary.html	solo-demo	1	main-pills-wrap	229
+pills-light-genericform-table.html	solo-demo	1	main-pills-wrap	648
+pills-light-genericform-tile.html	solo-demo	1	main-pills-wrap	835
+pills-light-genericform-wizard-01.html	solo-demo	1	main-pills-wrap	70
+pills-light-genericform.html	solo-demo	1	main-pills-wrap	1217
+pills-light-infotabs.html	produzione	2	main-pills-wrap	183
+pills-light-login.html	morto	0	main-pills-wrap login-content	84
+pills-light-media-object-01.html	produzione	2	main-pills-wrap	46
+pills-light-popover.html	solo-demo	1	main-pills-wrap	49
+pills-light-posteid.html	produzione	1	main-pills-wrap extra-service-content	31
+pills-light-showcase-left.html	produzione	2	showcase-wrap picture-wrap picture-wrap-left	22
+pills-light-showcase-right.html	produzione	3	showcase-wrap picture-wrap picture-wrap-right	19
+pills-light-usefull-link-01.html	produzione	4	main-pills-wrap	44
+pills-light-usefull-link-02.html	produzione	1	main-pills-wrap	23
+pills-light-wizard-01.html	produzione	1	main-pills-wrap	59
+pills-light-wizard-02.html	produzione	3	main-pills-wrap	22
+pills-light-wizard-03.html	produzione	1	main-pills-wrap obj-wrap	43
+pills-light-wizard-04.html	solo-demo	1	main-pills-wrap	26
+pills-light-wizard-05.html	produzione	2	main-pills-wrap	19
+sustainability.html	morto	0	overlay-sustainability-content mode-dark	67

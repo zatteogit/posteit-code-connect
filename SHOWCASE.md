@@ -1,0 +1,340 @@
+# Section · Template · Pagine di esempio — lo showcase del kit in Figma
+
+Come si riempiono le tre page di composizione, che cosa dice il kit, e che cosa
+è stato costruito. Governo generale in `PIANO.md`; metodo in
+`.claude/skills/figma-code-sync/SKILL.md`.
+
+> **Aperto il 07/08.** Questo giro ha costruito il **tier di layout** (che mancava
+> del tutto) e la **prima pagina d'esempio**. Il resto è elencato qui sotto con la
+> misura già presa, così non va ri-derivata.
+
+---
+
+## 1. Che cosa dice lo showcase del kit
+
+L'indice del kit (`kit_posteit_current/index.shtml`) è la fonte: sotto
+«Pagine esemplificative - Poste.it» raggruppa le pagine in **tredici famiglie**,
+ed è quella tassonomia che le sezioni di «Pagine di esempio» devono rispecchiare.
+
+| Gruppo dello showcase | pagine |
+|---|---|
+| Homepage | `home`, `banner`, `menu` |
+| Gamma prodotto | `gamma` |
+| Pagina Brand | `brand` |
+| Scheda prodotto e pagine di supporto | `scheda-default`, `approfondimento`, `documentale`, `glossario` |
+| Scheda prodotto (focus «Intro») | 11 pagine `scheda-concept-a01…a06`, `b01…b05` |
+| Form | `form-01`, `form-privacy`, `form-02`, `form-esito-01`, `vol-01` |
+| MyPoste | `index`, `profilo`, `bacheca`, `bacheca-messaggio`, `conti`, `carte` |
+| Servizi online | `serv-online-pagamenti`, `serv-online-spedizioni` |
+| Assistenza | `assistenza-home`, `assistenza-chiamaci`, `assistenza-recupero-credenziali` |
+| Cerca | `cerca`, `cerca-mappa`, `cerca-mappa-risultati`, `cerca-risultati`, `cerca-risultati-luoghi`, `cerca-spedizioni` |
+| Hub content | `hub-indice`, `hub-scheda` |
+| Gestione appuntamenti | `appuntamenti-home` |
+| Landing e Iniziative | `landing`, `premium`, `posteid` |
+| Login | `login` |
+
+Fuori dall'indice ma nel kit: `milano-cortina` e le **quattro pagine
+`ui-elements-*`**, che non sono pagine d'esempio ma la vetrina dei componenti —
+sono la sorgente delle 24 famiglie «solo demo» del Ciclo demo, non materiale per
+«Pagine di esempio».
+
+### Che cos'è una «sezione», nel vocabolario del kit
+
+`includes-da/object/` — **124 file**, che sono le sezioni che il CMS compone.
+Censiti per forza dell'ancora (`scratchpad/object-ancore.tsv`):
+
+| forza | n. | che cosa sono |
+|---|---|---|
+| produzione | **81** | inclusi da almeno una pagina vera |
+| solo demo | 23 | inclusi solo dalle `ui-elements-*` |
+| morti | **20** | nessuna pagina li include |
+
+Si dividono in due forme, e la distinzione decide dove vanno in Figma:
+
+- **`pills-*.html`** — la radice è `.main-pills-wrap`: *sono* la sezione. In Figma
+  è la famiglia **`main-pills`** (slot `Content` × `tone` × `breakpoint`).
+- **`cards-*.html`** — la radice è `.panel.panel-cards…`: **non** sono sezioni, sono
+  il *contenuto* di una riga dentro una sezione, e in Figma stanno già nelle
+  famiglie `Card/*` della page Containment.
+
+---
+
+## 2. Lo scheletro di pagina, misurato (non ri-derivare)
+
+Sonda su **tutte e 54 le pagine** (`scratchpad/sonda-scheletro.mjs` →
+`scratchpad/scheletro.json`; corpus scoperto dal filesystem, zero fallimenti) e su
+8 pagine × 4 larghezze per le misure fini (`scratchpad/sonda-shell.mjs`,
+`scratchpad/sonda-content.mjs`).
+
+### I fatti che valgono su 54 pagine su 54
+
+- `<main id="accessibility-anchor" tabindex="-1">` — **54/54**.
+- `<footer id="footer">`, senza classe — **54/54**.
+- Gli skip link puntano sempre a `#accessibility-anchor` e `#footer` — **54/54**.
+- `<header class="sticky">` su **44**; le 10 senza sono i cinque `form-generic`,
+  `login` e le quattro `ui-elements-*`.
+- `#content-sites-menu` su **32/54**.
+- Un solo `<aside aria-labelledby="side-help-title">` su 46 pagine; **tre** aside
+  (`assistenza-side`, `menu-profilo`, `bacheca-side`) sulle 8 pagine private.
+
+> **Gli skip link sono DUE, non tre — e ce n'è anche un terzo che non è un link.**
+> `code-connect/pagine/README.md` e `page-shell.html` ne dichiarano tre, con
+> «Passa all'help» in mezzo. Misurato: `#skiplink a` sono **due** su tutte e 54 le
+> pagine, e gli item intermedi (`Apri la barra di assistenza`, e su alcune pagine
+> `Apri il menu`) sono **`<button>`**, non `<a>` — aprono un pannello offcanvas
+> invece di saltare a un'ancora. La terza voce del README esiste solo
+> nell'`index.shtml` del kit, che non è una delle 54.
+
+> **E tutti gli item sono sovrapposti nello stesso punto.** Ogni item è
+> `position:absolute; top:10px; left:0` rispetto al `nav`, quindi la lista non è
+> una colonna: è una pila. Se ne vede **uno per volta**, quello che ha il focus. Un
+> modello Figma che li impila in verticale disegna qualcosa che il kit non rende
+> mai — ed era la lettura naturale finché non si guardano le `x`/`y` di ciascuno.
+
+> **A riposo lo skip link non è nascosto: è dietro.** `z-index: -1` lo manda sotto
+> lo sfondo del `body`; a fuoco diventa `1044`. Non esiste uno stato «enabled» da
+> modellare, esiste **solo il focus**. Le due misure che cambiano col focus sono
+> l'etichetta (`#0047BB` → `#4270E4`, più la sottolineatura) e l'anello
+> (`outline: 3px solid #E47701`).
+
+### La forma di `<main>`
+
+`<main>` tiene una **sequenza piatta di blocchi `.content`** — non un contenitore
+che li racchiude. `#content-main` è uno di quei blocchi, non il loro genitore: il
+modello mentale del README («le sezioni vanno dentro `#content-main`») è sbagliato
+di un livello, e le sezioni sono *sorelle* di `#content-main`.
+
+```
+main
+├ .content#content-abstract     ← abstract/* o hero/*  (padding proprio, margin-bottom 0)
+├ .content                      ← blocco di sezioni
+│   └ .content-wrap             ← QUI sta lo sfondo della fascia
+│       └ .container            ← 744 / 964 / 1164, padding 12
+│           └ .main-pills-wrap  ← la sezione
+└ .content:last-of-type         ← padding-bottom 40, margin-bottom 0
+```
+
+Misure, tutte dal DOM:
+
+| che cosa | valore | riga di CSS |
+|---|---|---|
+| `.content` margin-bottom | **16 · 24 · 32 · 32** | `core.css:7993`, `:13603` (sm), `:12712` (xs) |
+| ultimo `.content` padding-bottom | **40**, non responsive | `core.css:8006` |
+| `#content-abstract` padding | 24/16 a xs, 40/40 da sm | — |
+| `.container` larghezza | fluido · 744 · 964 · 1164, padding 12 | `bootstrap.css:1584-1604` |
+| `.content-wrap.content-bg` padding-y | **32**, non responsive | `core.css:8010`, `:8014` |
+| `.content-multiwrap-pattern` padding-y | **1** (anti-collasso) | `core.css:8144` |
+| primo wrap del pattern | margin-top **28**, padding-top **16** | `core.css:8148` |
+| ultimo wrap del pattern | margin-bottom **32** | `core.css:8153` |
+
+`.content` **non dipinge**, tranne nelle intestazioni: su 856 blocchi misurati a
+1200, gli unici con uno sfondo sono `concept-app`, `concept-b`, `content-cart`,
+`bg-cyan` — tutti blocchi d'intestazione, che in Figma sono già coperti dai
+componenti `abstract/*` e `hero/*`. Per il corpo della pagina, chi dipinge è
+**sempre** il `.content-wrap`. È la ragione per cui in `layout/content` il margine
+può viaggiare come padding: quel box non ha vernice da spostare.
+
+---
+
+## 3. Che cosa è stato costruito (page **Template**, sezione «Layout di pagina»)
+
+Quattro componenti, il tier che mancava. Tutte le misure sono **legate a
+variabili**: sulla pagina d'esempio non è rimasto un solo numero scritto a mano fra
+quelli che ho messo io.
+
+| componente | id | forma |
+|---|---|---|
+| `.atom/skip-link` | **12579:46** | `tipo = link \| azione` + property TEXT `Label` |
+| `layout/content-wrap` | **12580:40** | slot `Contenuto`; `container` con griglia e padding legati |
+| `layout/content` | **12580:43** | slot `Wrap` (1-3 figli); padding-bottom legato |
+| `layout/page-shell` | **12580:47** | slot `Intestazione` · `Contenuto` · `Footer` + booleano `mostra-skip-link` |
+
+- **`.atom/skip-link`** rende solo lo stato a fuoco (v. sopra). Bordo 1px `#46474A`
+  reso come stroke `INSIDE` con lo spessore aggiunto a ogni padding (8/9), che è
+  l'equivalente Figma del `border-box` del CSS: altezza **40** come il kit.
+- **`layout/content-wrap`** porta la **griglia**: il nodo `container` veste lo stile
+  `grid-container` (12 colonne, gutter e offset già legati a `tech/grid/*`) e ha
+  `paddingLeft/Right` legati a `tech/grid/margin`. La larghezza è il clamp
+  `tech/container/min-width`…`max-width`, quindi a xs resta **fluido** come il kit.
+- **`layout/page-shell`** non contiene gli `<aside>`: sono sovrapposizioni, si
+  compongono con `Offcanvas/Default` sopra la pagina. Il motivo sta nella
+  descrizione del componente.
+
+### Token creati o corretti
+
+Tutti in `Responsive`, con la riga di `core.css` nella descrizione.
+
+| token | valore | nota |
+|---|---|---|
+| `component/main/section/margin-bottom` | 16·24·**32·32** | **corretto**: valeva 16·24·24·24 |
+| `component/main/section/last-padding-bottom` | 40 | nuovo |
+| `component/main/multiwrap/padding-y` | 1 | nuovo |
+| `component/main/multiwrap/first-margin-top` | 28 | nuovo |
+| `component/main/multiwrap/first-padding-top` | 16 | nuovo |
+| `component/main/multiwrap/last-margin-bottom` | 32 | nuovo |
+| `component/main/multiwrap/padding-bottom` | 17·25·33·33 | nuovo, composito — v. sotto |
+| `component/main/content-bg/padding-y` | 32 | nuovo |
+| `component/main/multiwrap/pattern-band-height` | 28 | nuovo, misura accertata, **fascia non ancora disegnata** |
+
+La correzione di `component/main/section/margin-bottom` è a resa invariata **per
+prova, non per fiducia**: censiti i legami su tutte e nove le page di libreria più
+gli alias entranti — **zero e zero**. Il token aveva già il ruolo giusto nel nome, e
+minarne un gemello sarebbe stato il difetto peggiore dei due.
+
+> **Un token composito è lecito quando è Figma a non saper esprimere la struttura,
+> e allora la descrizione deve dire l'aritmetica.** `multiwrap/padding-bottom` vale
+> `1 + margin-bottom`: due misure del kit che cadono sullo stesso lato dello stesso
+> nodo, e un nodo Figma non lega due volte lo stesso campo. Stessa famiglia del
+> doppio conteggio di `tech/grid/width/{container,content}` — un compromesso
+> deliberato, che si distingue da un errore **solo** perché la descrizione lo dice.
+> Dove invece i due valori cadono su nodi diversi (il margin-top del primo wrap sta
+> sullo slot `Wrap`, il padding-top sul wrap) i token restano **puri**: prima si
+> cerca il livello, poi si somma.
+
+---
+
+## 4. La prima pagina (page **Pagine di esempio**, sezione «Scheda prodotto»)
+
+`Concept A (Elenco) — lg` (**12583:40**), 1200×1920, ricostruita dal kit
+`pages/posteit/scheda-concept-a01-elenco.shtml` — **contenuti compresi**, non solo
+struttura. Confronto con il render del kit alla stessa larghezza in
+`scratchpad/kit-a01-1200.png` e `scratchpad/pagina-a01-v3.png`.
+
+La struttura è volutamente **piatta**: sette livelli in tutto, e ogni livello ha una
+riga di CSS che lo giustifica.
+
+```
+frame (Responsive=lg, Typography Variant=pop)
+└ layout/page-shell
+   ├ Intestazione → header area=public
+   ├ main#accessibility-anchor
+   │   ├ hero/intro concept=a                     ← #content-abstract
+   │   ├ layout/content (multiwrap)               ← #content-main
+   │   │   ├ layout/content-wrap bg-cyan → titolo «L'offerta»
+   │   │   └ layout/content-wrap bg-cyan → row › col-10 › main-pills tone=basic › prosa
+   │   └ layout/content (ultimo)                  ← .content:last-of-type
+   │       └ layout/content-wrap → row › col-10 › main-pills tone=default
+   └ Footer → Footer area=pubblica
+```
+
+`row` e `col-10` sono gli unici due frame «di sola struttura», e servono perché il
+kit mette le pillole in `col-sm-10 col-sm-push-1`: la larghezza è legata a
+`tech/grid/width/content/col-10` (946 a lg, il numero misurato) e lo scostamento a
+`tech/grid/width/container/col-1` (97). Nessun numero è scritto a mano.
+
+> **Una pagina deve fissare il modo di OGNI collection da cui dipende il suo
+> contenuto, non solo di `Responsive`.** Fissato `Responsive=lg` e basta,
+> `hero/intro` rendeva **480** invece di 508: `component/abstract/hero-heading` e
+> `.../subtitle` a `lg` **cambiano portante** e diventano alias verso
+> `Typography Variant`, che senza modo esplicito risolve al default `default`
+> invece che a `pop` — e le undici pagine concept sono tutte `display-pop`. Lo
+> scarto era 28px in un punto solo, cioè esattamente la firma descritta nell'atto
+> 129: quando un token cambia portante a un breakpoint, la collection di
+> destinazione entra nel rendering **solo lì**. Aggiunto `Typography Variant=pop`
+> sul frame, l'istanza torna identica al main.
+
+> **L'ordine dei pin è: istanza > variante > antenato.** Era noto che una variante
+> pinnata batte l'antenato; qui serviva il gradino sopra. La variante
+> `Footer · breakpoint=md` è pinnata a `md` ma **copre md e lg**, quindi dentro una
+> pagina a 1200 il footer rendeva il container a **964**. Un
+> `setExplicitVariableModeForCollection` sull'**istanza** lo riporta a 1164: il pin
+> più vicino vince.
+
+### I tre difetti di libreria che la pagina ha fatto emergere
+
+Costruire una pagina è un test della libreria, e ne ha trovati tre che nessun
+censimento aveva visto — tutti e tre **corretti alla sorgente**, non aggirati sulla
+pagina.
+
+> **`hero/intro`: le tre varianti `lg` avevano perso il collegamento alle property
+> `Titolo` e `Sottotitolo`.** `setProperties` rispondeva senza errori e non cambiava
+> niente — è la trappola del `clone()`, che azzera i `componentPropertyReferences`,
+> e le nove varianti xs·sm·md le avevano tutte. Il costo non è solo cosmetico: su
+> quelle tre varianti **il titolo non era impostabile dal pannello**, cioè la
+> famiglia era inusabile proprio al breakpoint più usato. Riparate tutte e tre.
+> Censimento che lo trova in due righe: per ogni variante di un set con property
+> TEXT, confronta i `componentPropertyReferences` dei nodi omonimi — **una
+> discrepanza fra sorelle è il segnale, e non serve nessun riferimento esterno.**
+
+> **A `main-pills` mancava il tono `basic`.** Il kit ha `.main-pills.main-pills-basic`
+> — trasparente, senza bordo né ombra, `padding: 0` a **ogni** larghezza
+> (`core.css:9645` e `:9549`) — ed è la forma che usano le schede prodotto: 37
+> occorrenze su 26 file. Il componente conosceva `default` (card) e `accent`, e la sua
+> stessa descrizione ne elencava due su tre. Aggiunte le 4 varianti `tone=basic`.
+> ⚠ Clonare una variante che contiene uno SLOT **restituisce un FRAME**: è successo
+> tutte e quattro le volte, e si vede solo censendo `componentPropertyDefinitions`.
+
+> **E il clamp che rendeva impossibile la seconda forma.** Ogni variante di
+> `main-pills` portava `minWidth = maxWidth` = la larghezza del `.container`
+> (336·720·940·1140): il componente assumeva di stare sempre a piena colonna. Ma
+> `.main-pills` è un blocco, e il kit lo mette tanto a piena colonna quanto dentro
+> `col-10`. Con `min == max` il clamp batte qualunque larghezza esplicita, quindi
+> `resize()` e `FILL` riportavano 1140 senza errori. Tolto il clamp su tutte e 12 le
+> varianti — **le istanze vive erano 2, entrambe su questa pagina**, quindi la
+> rimozione è provatamente a costo zero. Il conteggio delle istanze prima di una
+> modifica condivisa non è burocrazia: è ciò che ha trasformato una decisione
+> rischiosa in una banale.
+
+### Che cosa manca ancora a questa pagina
+
+- La **fascia decorativa** di 28px sopra e sotto il blocco `bg-cyan`
+  (`.content-multiwrap-pattern ::before/::after`, `core.css:8157-8173`): il token
+  della misura c'è, l'asset `bg-pattern-content-01-cyan.png` no.
+- I due link dentro la prosa («Poste Delivery Web», «servizi Instant») sono testo
+  normale: nel kit sono `<a>` sottolineati. Vanno come range dentro il TEXT, oppure
+  aspettano che si decida se la prosa merita un building block.
+- Esiste solo la versione **lg**. Le altre tre bande si fanno scambiando il
+  `breakpoint` delle istanze e il modo sul frame.
+
+---
+
+## 4-bis. Scrivere dentro un'istanza: una chiamata per sottoalbero
+
+Riempire la pagina ha richiesto una quindicina di `use_figma` invece di una, e il
+motivo va scritto perché costa ore ritrovarlo.
+
+> **Dentro un'istanza, la PRIMA scrittura invalida gli id di tutto il sottoalbero —
+> e nemmeno una traversata fresca nella stessa chiamata li ritrova.** Il §6c della
+> skill dice «batch across subtrees, not within one»; qui il sottoalbero è più grande
+> di quanto sembri. Scrivere l'etichetta di una voce di lista (dentro lo slot `Voci`)
+> ha invalidato il nodo del **prezzo**, che è tre livelli più in su e in un altro
+> ramo: l'unità di invalidazione è l'**istanza annidata**, non lo slot. Un tentativo
+> con `getNodeByIdAsync` fresco per ogni scrittura fallisce allo stesso modo. E
+> siccome `use_figma` è atomico, la chiamata che fallisce alla terza scrittura
+> **annulla anche le prime due** — quindi non è nemmeno «un po' fatto».
+>
+> Ricetta che funziona: **una scrittura per istanza annidata per chiamata**,
+> risolvendo il nodo per *percorso di nomi* e non per id (gli id cambiano a ogni
+> append). Le property esposte sul livello alto sono l'eccezione utile: `Titolo` e
+> `Sottotitolo` di `hero/intro` si impostano in una sola `setProperties` — motivo in
+> più per cui il difetto dei riferimenti persi (§4) è caro: senza property esposte,
+> ogni testo costa una chiamata.
+
+## 5. Aperto, in ordine
+
+1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
+   tre i concept ai quattro breakpoint, e adesso il titolo si imposta dal pannello.
+3. **Le altre dodici sezioni** dello showcase, in ordine di copertura: Form ed Esito
+   (`outcome` è pronto), Login, MyPoste, Cerca (`abstract/search`), poi Homepage e
+   Scheda prodotto completa, che sono le più grosse.
+4. **Le versioni xs · sm · md** di ogni pagina: oggi c'è solo `lg`. La colonna per
+   modo è l'unico modo di vedere che il tier di layout regge.
+5. **`.content-multiwrap-pattern`**: la fascia decorativa di 28px
+   (`bg-pattern-content-0N-cyan.png`, `core.css:8157-8173`) non è disegnata — manca
+   l'asset, e va chiesto a chi possiede la library invece di ridisegnarlo.
+5-bis. **Rinominare `component/abstract/advantage/{font-size,line-height}`**: valgono
+   16/24 e 18/26 (`default`/`pop`) e portano la regola `core.css:14419`, che governa
+   il paragrafo di `.box-editable-area`, le voci di `.list-check` e le card — non solo
+   l'advantage. Il nuovo stile `component/section/body` li lega ed eredita il nome
+   stretto. È il caso «nome più stretto del ruolo» del §9 della skill: si chiude con
+   una rinomina più la rigenerazione delle etichette dei campioni.
+6. **Due difetti trovati sul `Footer`**, da chiudere con la firma geometrica perché
+   la famiglia ha 169 istanze vive:
+   - la variante `md` è pinnata a `md` ma copre **md e lg** (§4);
+   - la variante `area=pubblica, breakpoint=xs` **non ha pin** mentre i cinque
+     fratelli ce l'hanno — e un'incoerenza dentro il set è il segnale più forte,
+     perché non richiede nessun riferimento esterno.
+   Nello stesso sottoalbero, `Footer/Row` porta padding 16 letterali e un
+   `itemSpacing` di **412** scritto a mano: uno spaziatore travestito da gap.
+7. **I 20 include morti** e i 23 solo-demo di `includes-da/object/`: i primi sono
+   materiale per il censimento inverso, i secondi appartengono al Ciclo demo.

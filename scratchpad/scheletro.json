@@ -1,0 +1,3775 @@
+{
+ "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content mb-4 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap",
+    "wraps": 2
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/assistenza/assistenza-home.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap hidden-xs",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content mb-4 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content mb-4 mb-sm-5 content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app content-bg bg-cyan content-pattern pattern-01 display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content mb-4 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit-area/cerca/cerca-mappa.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit-area/cerca/cerca-risultati.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap display-pop",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit-area/cerca/cerca-spedizioni.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop content-multiwrap mb-6",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 13,
+  "pillsIn": 8,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content mb-3 sr-only",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/form-generic/form-01.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-stepper",
+    "cls": "content mb-4",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 2,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/form-generic/form-02.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app content-pattern pattern-02 display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/form-generic/form-esito-01.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app display-pop hidden-sm hidden-xs",
+    "wraps": 1
+   },
+   {
+    "id": "content-outcome",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit-area/form-generic/form-privacy.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-stepper",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 2,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/form-generic/vol-01.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content content-cart concept-app display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-stepper",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/hub-content/hub-indice.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/hub-content/hub-scheda.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-hero mb-5 mb-md-6",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 6,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/iniziative/posteid/posteid.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "",
+    "cls": "content bg-cyan mb-0",
+    "wraps": 1
+   },
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content bg-cyan",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan mode-light"
+  ]
+ },
+ "/pages/posteit-area/iniziative/premium/premium.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content content-multiwrap",
+    "wraps": 0
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content mb-4 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap mode-dark",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 8,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/landing/landing.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content content-multiwrap",
+    "wraps": 0
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content mb-4 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap mode-dark",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 8,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/login/login.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 5,
+  "pillsIn": 3,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bacheca.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-filter",
+    "cls": "content mb-2 mb-sm-4",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content pt-3",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/carte.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-filter",
+    "cls": "content hidden-xs",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 5,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/conti.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-filter",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 5,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/index.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content slick-h-scroll",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content slick-h-scroll",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/profilo.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-app mode-reverse mode-xs-basic content-pattern pattern-01 profile display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "assistenza-side",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "menu-profilo",
+    "cls": "",
+    "inner": []
+   },
+   {
+    "label": "bacheca-side",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel",
+   "menu-profilo",
+   "panel-profilo-default",
+   "bacheca-side",
+   "panel-bacheca-default"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/serv-online/serv-online-pagamenti.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit-area/serv-online/serv-online-spedizioni.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit/approfondimento.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit/banner.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content content-multiwrap",
+    "wraps": 0
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit/brand.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-full-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content slick-h-scroll",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 6,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit/documentale.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 6,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit/gamma.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit/glossario.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/posteit/home.shtml": {
+  "bodyId": "homepage",
+  "bodyCls": "pattern-bottom-02",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 0
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "wraps": 3
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content slick-h-scroll",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 6,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan hidden-md hidden-lg slick-h-scroll",
+   "content-wrap content-bg bg-cyan hidden-xs hidden-sm"
+  ]
+ },
+ "/pages/posteit/menu.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/milano-cortina.shtml": {
+  "bodyId": "homepage",
+  "bodyCls": "pattern-bottom-02",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content content-multiwrap",
+    "wraps": 0
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/posteit/scheda-concept-a01-elenco.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a02-elenco-np.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 3,
+  "pillsIn": 0,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a03-tabella.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a04-base.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a05-boxed.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a06-promo.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a mode-promo",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-cyan",
+   "content-wrap content-bg bg-cyan"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b01-elenco.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b02-elenco-np.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b03-tabella.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-light bg-color-custom-04 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b04-boxed.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-light bg-color-custom-02 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b05-base.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b mode-promo content-bg mode-light bg-color-custom-05 mb-2 mb-sm-5",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 4,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap content-bg bg-white",
+   "content-wrap content-bg bg-white"
+  ]
+ },
+ "/pages/posteit/scheda-default.shtml": {
+  "bodyId": "",
+  "bodyCls": "pattern-simple-01",
+  "skip": [
+   {
+    "t": "Vai al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Vai al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "sticky",
+   "stickyWrap": true,
+   "sitesMenu": true
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "wraps": 2
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content display-pop",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": []
+   }
+  ],
+  "offcanvasIds": [
+   "mn-ctrl",
+   "siti-navigazione",
+   "panel-default-sites",
+   "panel-business",
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 15,
+  "pillsIn": 1,
+  "wrapsInMain": [
+   "content-wrap"
+  ]
+ },
+ "/pages/ui-elements-applicative-components.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 0
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 9,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/ui-elements-cards.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-a",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 2,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/ui-elements-components.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-a",
+    "wraps": 1
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 6,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ },
+ "/pages/ui-elements-form.shtml": {
+  "bodyId": "",
+  "bodyCls": "",
+  "skip": [
+   {
+    "t": "Passa al contenuto principale",
+    "href": "#accessibility-anchor"
+   },
+   {
+    "t": "Passa al footer di pagina",
+    "href": "#footer"
+   }
+  ],
+  "header": {
+   "cls": "",
+   "stickyWrap": false,
+   "sitesMenu": false
+  },
+  "main": {
+   "id": "accessibility-anchor",
+   "tabindex": "-1"
+  },
+  "contents": [
+   {
+    "id": "content-abstract",
+    "cls": "content concept-a",
+    "wraps": 1
+   },
+   {
+    "id": "",
+    "cls": "content",
+    "wraps": 0
+   }
+  ],
+  "asides": [
+   {
+    "label": "side-help-title",
+    "cls": "",
+    "inner": [
+     "content content-sidebar-assistenza"
+    ]
+   }
+  ],
+  "offcanvasIds": [
+   "assistenza-side",
+   "assistenza-default-panel"
+  ],
+  "footer": {
+   "id": "footer",
+   "cls": ""
+  },
+  "pills": 16,
+  "pillsIn": 0,
+  "wrapsInMain": null
+ }
+}

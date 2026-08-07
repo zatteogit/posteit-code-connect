@@ -974,12 +974,22 @@ dai nomi di token di `Semantic`, `Theme` e `.Primitives`; i `semantic/typography
 - **Nessuna page `Template`.** Le pagine d'esempio sono **frame** in «Pagine di
   esempio» (decisione PR #1: sono composizioni, non componenti, ed escono da Code
   Connect). La page `Template`, vuota, è stata eliminata.
-- **Il vero componente di tier template manca**: `layout/page-shell` con tre slot
-  (intestazione, contenuto, footer), che si porti dietro i tre pezzi che nessun
-  componente disegna — skip link, `<main id="accessibility-anchor" tabindex="-1">`,
-  gli `<aside>` offcanvas. Lo dice `code-connect/pagine/README.md` ed è l'unica parte
-  dello scheletro davvero riusabile. In backlog.
+- ~~**Il vero componente di tier template manca**: `layout/page-shell`~~ ✅ **costruito
+  il 07/08**, insieme al resto del tier di layout che mancava — `layout/content`,
+  `layout/content-wrap` e `.atom/skip-link`. Sta sulla page **Template** (che esiste ed
+  era vuota), sezione «Layout di pagina». Gli `<aside>` offcanvas **non** ci stanno
+  dentro: sono sovrapposizioni, e si compongono con `Offcanvas/Default` sopra la pagina.
 - **`Backup` è temporanea**: muore quando finisce la conversione delle 24 pagine.
+
+> **Ciclo Showcase, aperto il 07/08 — governo in [`SHOWCASE.md`](SHOWCASE.md).** Lì
+> stanno i tredici gruppi dell'indice del kit (che è la tassonomia che «Pagine di
+> esempio» deve rispecchiare), lo scheletro misurato su **54 pagine su 54**, la
+> forma di `<main>` e del layer `.content` / `.content-wrap` / `.container`, i nove
+> token creati o corretti, e la prima pagina costruita. Tre cose da non ri-derivare:
+> gli **skip link sono due** (il terzo del README è un `<button>`, e la terza voce
+> esiste solo nell'`index.shtml` del kit); `<main>` tiene una **sequenza piatta** di
+> `.content` e `#content-main` è uno di quelli, non il loro genitore; a dipingere è
+> **sempre** il `.content-wrap`, mai il `.content` — tranne nelle intestazioni.
 
 ### Layout di pagina: già tokenizzato, non documentato
 

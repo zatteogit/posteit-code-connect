@@ -4,6 +4,25 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
 
+> ## 🆕 Ciclo Showcase aperto il 07/08 — se riprendi da qui, parti da [`SHOWCASE.md`](SHOWCASE.md)
+>
+> Costruito il **tier di layout**, che mancava del tutto: `layout/page-shell`,
+> `layout/content`, `layout/content-wrap`, `.atom/skip-link` — page **Template**,
+> sezione «Layout di pagina». Nove token creati o corretti (uno di essi,
+> `component/main/section/margin-bottom`, era **sbagliato a md e lg**: 24 dove il kit
+> dice 32, e con zero consumatori provati). Prima pagina d'esempio ricostruita:
+> `Concept A (Elenco) — lg`, tutta istanze, **contenuti del kit compresi**, zero
+> numeri scritti a mano.
+> Costruirla ha fatto emergere **tre difetti di libreria**, tutti corretti alla
+> sorgente: le tre varianti `lg` di `hero/intro` avevano perso i riferimenti alle
+> property `Titolo`/`Sottotitolo` (quindi il titolo non era impostabile dal pannello);
+> a `main-pills` mancava il tono `basic`; e il clamp `min == max` sulla larghezza di
+> `main-pills` rendeva impossibile la forma in `col-10` che il kit usa nelle schede.
+> Le misure dello scheletro (54 pagine su 54) e le tre trappole nuove — gli skip link
+> sono **due** e sovrapposti, una pagina deve pinnare **ogni** collection da cui
+> dipende, e l'ordine dei pin è **istanza > variante > antenato** — stanno tutte in
+> `SHOWCASE.md`. Che cosa resta: §5 dello stesso file.
+
 > ## ⚠ Stato al 07/08, **dopo l'atto 141** — leggi questo per primo
 >
 > **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
