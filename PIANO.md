@@ -1652,13 +1652,22 @@ in chiaro e in scuro), pop sulle anteprime lg, i tre slot di `abstract-advantage
 varianti tipografiche). **Zero salti di tier.** Corretti `heading/medium` (letter-spacing 0 ->
 0,16, legava il token del *body*) e due stili completamente letterali. Restano:
 
+- ⚠️ **`heading/medium` ha i numeri giusti sull'asse sbagliato.** Misurato: l'`h2` del kit fa
+  **24/36/0,16 fino a md e 28/42/0,19 a lg**, identico con e senza `.display-pop` (la regola pop
+  per `h2` e' *inerte*: ridichiara a lg quello che l'h2 generico gia' dice). In Figma quella
+  differenza sta su **Typography Variant** e non c'e' rampa per breakpoint: una pagina pinnata
+  `default` rende 24 a lg (kit: 28), una pinnata `pop` rende 28 a xs (kit: 24). Sbagliato in
+  tutti e due i versi. Va spostata su `Responsive` — e tocca `variant/heading/{size,line-height,
+  letter-spacing}/medium`, che ha altri consumatori: censirli prima.
 - ⚠️ **`heading/large` ha la rampa di `heading/extralarge`** e peso 600 dove il kit dice **700**.
   Il kit: `.title-large` sta a **28/42/0,19 costante**, `h1`/`.title-extralarge` va a 36/44/0,24
   da md. **Sono due mosse**: (1) riportare i tre token `semantic/typography/heading/*/large` a
-  28/42/0,19 su tutti e quattro i modi e il peso a bold; (2) ripuntare i **51 consumatori** su
-  `heading/extralarge`, perche' sono titoli di pagina (`h1`) e oggi rendono giusto per la
-  ragione sbagliata. La (2) e' una decisione: va fatta **prima** della (1), altrimenti i 51
-  scendono a 28 a md e lg.
+  28/42/0,19 su tutti e quattro i modi e il peso a bold; (2) ripuntare i consumatori.
+  **La (2) e' fatta per 35 su 51** (i titoli di pagina degli `abstract/*`, cioe' `h1`), con
+  guardia di resa zero. **Restano 16**, e sono tre popolazioni: `pill-showcase` (6) e
+  `cosa-ti-serve` (4) sono `h2` e vanno su `heading/medium` **dopo** che quello avra' la rampa
+  sull'asse giusto; i prezzi di `abstract/vol` (6) non sono titoli e vanno su
+  `component/pricing/*`. La (1) si fa **solo quando i 16 sono sistemati**.
 - **`component/drilldown/heading`** e' 22/30 Bold **senza nessun legame**, e **22 non sta sulla
   scala tipografica**: va misurato dal kit prima di legarlo.
 - **`component/abstract/hero-subtitle`** ha tre campi su cinque letterali.
