@@ -9974,3 +9974,55 @@ pinnava `Typography Variant`, quindi a lg rendeva 36/44 invece di 48/56. Finché
 > È la seconda volta in due atti che **legare un valore alla sua ragione fa emergere chi quella
 > ragione non ce l'ha**. Un letterale giusto per caso è indistinguibile da un valore corretto
 > finché non si tocca la sorgente.
+
+## Atto 150 — Check sugli stili di testo: 58 stili, 48 firme (07/08)
+
+Censiti tutti e 58 gli stili di testo locali. **Zero salti di tier** — nessuno lega un
+primitivo direttamente, il che è la cosa più importante e va detta. Il resto sotto.
+
+> **La firma di uno stile responsive non è quella che si legge al modo di default.** Un primo
+> giro confrontava i valori come li riporta l'oggetto stile, e dava **9 gruppi di duplicati**
+> su 44 firme. Risolvendo ogni legame su **otto combinazioni** (4 breakpoint × 2 varianti
+> tipografiche) le firme diventano 48 e due «duplicati» si separano — `component/link/lg` da
+> `heading/small`, `component/abstract/subtitle` da `body/large/regular`: differiscono a un
+> modo che il confronto ingenuo non guardava. Un test di duplicazione su un design system
+> responsive **deve** enumerare i modi.
+
+### Il difetto grosso: `heading/large` è diventato `heading/extralarge`
+
+Misurato dal kit iniettando gli elementi in una pagina vera (le classi `.title-*` non esistono
+in nessun markup di produzione, quindi il caso va costruito da fuori):
+
+| | xs · sm | md · lg | peso |
+|---|---|---|---|
+| `h1` / `.title-extralarge` | 28/42/0,19 | **36/44/0,24** | 600 |
+| `.title-large` | 28/42/0,19 | **28/42/0,19** | **700** |
+| `h2` / `.title-medium` | 24/36/**0,16** | 24/36/0,16 | 700 |
+
+In Figma `heading/large` risolve **identico** a `heading/extralarge` a tutte e otto le
+combinazioni: ha preso la rampa a 36 che nel kit **solo** `.title-extralarge` ha, e porta peso
+**600** dove il kit dice 700. Non l'ho corretto: i suoi **51 consumatori** (tutti su Section,
+dentro i `title + subtitlexx` degli `abstract/*`) sono titoli di pagina, cioè `h1` — quindi
+oggi rendono la cosa giusta **per la ragione sbagliata**, e sistemare il token senza ripuntare
+i consumatori li romperebbe. Sono due mosse, e la seconda è una decisione: → PIANO.
+
+### Corretti
+
+- **`heading/medium`** legava `typography/body/letter-spacing/medium` (= 0) dove il kit dà
+  **0,16**. Il token giusto esisteva già — `typography/heading/letter-spacing/medium` — e il
+  nome del legame diceva da solo che era quello sbagliato: *body* su uno stile *heading*.
+  Ripuntato: 64 consumatori.
+- **Due stili senza nessun legame**, cioè cinque campi letterali ciascuno:
+  `body/medium/semibold` e `component/object-related/heading`. Legati ai token che già
+  descrivevano i loro valori — operazione a resa zero, che li rende ritoccabili dal token.
+  Restano `component/drilldown/heading` (22/30 Bold: **22 non è sulla scala**, va misurato) e
+  `component/abstract/hero-subtitle` (tre campi su cinque).
+
+### I duplicati che restano, e perché non sono tutti da fondere
+
+Sette gruppi. Cinque sono **coppie ruolo/valore**: `component/link/md` ha gli stessi numeri di
+`component/table/caption`, `component/button/label/xs` di `component/link/sm`. Valori uguali
+oggi, ruoli diversi — fonderli significherebbe che il giorno in cui il kit muove uno si muove
+anche l'altro. Vanno **documentati**, non uniti. Gli altri due sono difetti veri:
+`heading/large` (sopra) e `component/card/phone-number-link` ≡ `heading/small-hover`, che è la
+stessa cosa detta due volte.
