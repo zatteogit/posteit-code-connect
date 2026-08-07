@@ -10262,3 +10262,60 @@ senza dire niente. → PIANO, con la nota che il modello da copiare è nello ste
 > un asse variante con due valori è lo stesso invariante reso impossibile da violare. E il modo
 > di scoprirlo non è stato ragionarci: è stato **censire le famiglie sorelle e trovarne due che
 > il problema non ce l'hanno**.
+
+## Atto 156 — Il kit ha due vocabolari, e non erano in conflitto (07/08)
+
+«Vedi come li chiama il kit ed adeguiamoci.» Contati i nomi nel CSS:
+
+| scala | nomi | usata da |
+|---|---|---|
+| **tipografica** | `extrasmall · small · medium · large · extralarge` | `.fs-*` (5 gradini), `.title-*` (5 gradini) |
+| **controlli e breakpoint** | `xs · sm · md · lg` | `.btn-xs` (25), `.btn-sm` (12), `.btn-md` (1), `.btn-responsive` (22), e ogni utility di griglia |
+
+**Non è un conflitto: sono due sistemi che nominano due cose diverse.** Il kit chiama `small`
+una *misura di testo* e `xs` una *taglia di controllo*, e le tiene separate ovunque. Quindi
+`component/button/label/xs` **era già il nome del kit** — è la label di un `.btn-xs` — e
+`body/small/regular` pure. Non c'era niente da rinominare da quella parte, e il fatto che
+entrambi valgano 14px è una coincidenza di valore, non di ruolo (le interlinee lo dicono: 30
+contro 20).
+
+Quello che era sbagliato era **usare il vocabolario dei controlli per qualcosa che non è un
+controllo**: nel kit un link **non ha una taglia**. Rinominati i quattro superstiti nella scala
+tipografica, righe della tavola comprese:
+
+`link/xs` → **`link/small`** (12/18) · `link/lg` → **`link/large`** (20/30) ·
+`link/lg-hover` → **`link/large-hover`** · `link/md-hover` → **`link/medium-hover`** (16/24)
+
+> **Prima di uniformare due vocabolari, controlla che parlino della stessa cosa.** La domanda
+> «xs o sm?» presuppone che ci sia una risposta sola; contando gli usi nel CSS si scopre che il
+> kit risponde «tutte e due, per cose diverse» — e la correzione giusta non è scegliere, è
+> smettere di usare l'uno al posto dell'altro.
+
+## Atto 157 — Due icone che non si possono più accendere insieme (07/08)
+
+`link/default` era l'unica famiglia su nove a poterne accendere due: `Has Leading Icon` e
+`Has Trailing Icon`, entrambi BOOLEAN e quindi indipendenti per costruzione.
+
+Rifatta con la forma che **due sorelle nella stessa libreria già usavano** —
+`button/text/on-white` e `on-light`: la **presenza** è un booleano (`Has Icon`), la
+**posizione** è un asse VARIANTE (`Icon Position = leading | trailing`). Il set passa da 2 a 4
+varianti; in ciascuna un solo `icon-wrap` è legato a `Has Icon` e l'altro è spento e senza
+riferimento.
+
+Verificato in call separata su tutte e quattro: **nessuna può accenderne due**, perché in
+nessuna esistono due nodi legati a una property di visibilità.
+
+Riscritto nello stesso commit il template Code Connect, che leggeva i due booleani spariti —
+`getBoolean` su una property inesistente torna `undefined` **senza dire niente**, quindi il
+difetto sarebbe stato invisibile. `npx tsc --noEmit`: nessun errore.
+
+> **Quando l'API non sa imporre un vincolo, la risposta non è la disciplina: è cambiare il
+> tipo.** Due booleani mutuamente esclusivi sono un invariante che nessuno può far rispettare;
+> un asse variante con due valori è lo stesso invariante reso **impossibile da violare**. E non
+> l'ho dedotto: l'ho trovato censendo le famiglie sorelle e scoprendone due che il problema non
+> ce l'hanno. **La soluzione era già in casa, scritta da qualcun altro.**
+
+⚠️ Trappola incontrata mentre lo facevo, e già nota: **il clone di una variante perde i
+`componentPropertyReferences`**. Le due varianti `trailing` sono arrivate con `{}` al posto dei
+riferimenti, e se non li avessi riscritti esplicitamente sarebbero rimaste due varianti in cui
+l'icona non risponde a nessuna property — un difetto che non cambia la resa di default.

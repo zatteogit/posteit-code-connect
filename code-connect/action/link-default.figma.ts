@@ -28,8 +28,21 @@ if (icon && icon.type === 'INSTANCE') {
 }
 const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` : ''
 
-const hasLeadingIcon = instance.getBoolean('Has Leading Icon')
-const hasTrailingIcon = instance.getBoolean('Has Trailing Icon')
+// [Icon Position] Era una coppia di BOOLEAN — `Has Leading Icon` e `Has
+// Trailing Icon` — che si potevano accendere ENTRAMBE, producendo un link con
+// due icone che il kit non rende mai. In Figma due booleani non si escludono e
+// nessuna proprietà lo può imporre: l'esclusione si ottiene solo cambiando il
+// TIPO. Ora la presenza è un booleano (`Has Icon`) e la posizione è un asse
+// VARIANTE, che per costruzione ha un valore alla volta.
+// È la stessa forma già usata da button/text/on-{white,light} in questa
+// libreria: il modello non è stato inventato, è stato copiato dalle sorelle.
+const iconPosition = instance.getEnum('Icon Position', {
+  leading: 'leading',
+  trailing: 'trailing',
+})
+const hasIcon = instance.getBoolean('Has Icon')
+const hasLeadingIcon = hasIcon && iconPosition === 'leading'
+const hasTrailingIcon = hasIcon && iconPosition === 'trailing'
 
 // Forma dominante nel kit: `btn btn-xs btn-default btn-link` (32 occorrenze,
 // contro 2 senza btn-xs). Riproduco l'idioma di casa anche se btn-xs è inerte.
