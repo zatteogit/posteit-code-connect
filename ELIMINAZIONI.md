@@ -9731,3 +9731,105 @@ punta: *«Nei cinque riquadri che seguono — base, elenco, elenco-np, tabella, 
 
 Cancello della tavola ripassato dopo la rimozione: contenitore in auto-layout orizzontale,
 **zero sovrapposizioni fra fratelli, niente fuori dai bordi**, cinque colonne in fila.
+
+## Atto 146 — Le tavole partono da xs, e il bullet resta in alto (07/08)
+
+Due lavori distinti, tutti e due nati da un commento e tutti e due chiusi misurando prima.
+
+### 1. Ordine delle tavole — confermato dall'utente, eseguito
+
+**42 set** riordinati perché leggano dal breakpoint più stretto: Section 23 (17 per indice, 4
+ricollocati sulla tela, 2 già a posto), Containment 16, Feedback 2, Overlays 1. Data display,
+Action, Navigation, Template e Input non ne avevano da correggere.
+
+**Non è una questione estetica**: la **prima** variante di un set è quella di default, quella
+che esce quando qualcuno istanzia dal pannello Assets. Riordinare 42 set cambia il default di
+42 famiglie, ed è la ragione per cui il giro è passato da una conferma esplicita invece che
+dall'ovvietà.
+
+Tre cose che l'esecuzione ha insegnato:
+
+- **Un `layoutMode: NONE` rende l'ordine degli indici invisibile.** Su sei set di Section
+  (`hero/intro`, `abstract-advantage`, `logo-Postepay+text`, `cosa-ti-serve`, `main-pills`,
+  `box-message/head-my-poste`) e uno di Containment le varianti stanno dove le hanno messe:
+  riordinare i figli sistema il **default** e non muove un pixel. Due di quei set erano già
+  giusti a vedersi — sono **tabelle 2D** con i breakpoint per colonna, crescenti da sinistra —
+  e gli altri cinque avevano lg in cima: ricollocati preservando margine, gutter e colonne, poi
+  ricontrollati per sovrapposizioni e sbordamenti (zero e zero).
+
+- ⚠️ **Il primo passaggio ha fatto un danno che il rapporto mostrava e che ho corretto.**
+  Ordinare *tutto* per breakpoint trasforma una tavola raggruppata per stato in una raggruppata
+  per breakpoint: `Footer` e `Footer-MiCo` erano per **area**, `box-message/default/medium` per
+  **stato**, `.pattern/card/wizard` per **variante**, `Modal` per **form** — e sono diventate
+  tutte breakpoint-major. È più di quanto fosse stato chiesto. Ripristinato il raggruppamento
+  originale e invertita **solo** la direzione dei breakpoint dentro ogni gruppo.
+
+  > **«Parti da xs» dice la direzione di un asse, non quale asse comanda.** Un riordino che
+  > tratta il breakpoint come chiave primaria ovunque è corretto sulle tabelle che erano già
+  > breakpoint-major e riscrive le altre. La distinzione si legge dai dati — se il breakpoint
+  > cambia a ogni passo è la chiave minore, se cambia di rado è la maggiore — e va fatta prima
+  > di scrivere, non dopo aver letto il rapporto.
+
+- **Una tabella 2D non ha un ordine di lettura monotono**, e un controllo che pretende che ce
+  l'abbia segnala un difetto che non c'è: `hero/intro` e `abstract-advantage` risultavano «non
+  crescenti» perché le righe sono i concept e le colonne i breakpoint. Il controllo giusto
+  guarda **le colonne**, non la sequenza.
+
+### 2. Il bullet del `.list-check` sta in alto, sempre
+
+Commento: «il bullet credo che in kit sia sempre in alto». Misurato dal DOM su tre pagine × due
+larghezze, con voci da **1, 2 e 4 righe**: il disco sta a `top: 8px` dal `li` **in tutti i
+casi**, cioè centrato sulla **prima riga** (padding-top 4 + (24−16)/2 = 8). In Figma tutte e 15
+le varianti avevano `counterAxisAlignItems: CENTER`, quindi su una voce a due righe il bullet
+scendeva a metà: 20 invece di 8.
+
+Corrette le due varianti `family=check`: la riga passa a `MIN` e il disco entra in un
+`check-holder` 16×24 che lo centra sulla prima riga — un contenitore in più, perché Figma non
+sa allineare un singolo figlio diversamente dai fratelli.
+
+> **Il caso a una riga non distingue le due ipotesi.** Con `CENTER` e con `MIN`+holder una voce
+> a riga singola dà 8 in entrambi i casi: la verifica che vale è quella su una voce **che va a
+> capo**, e nelle anteprime ce n'erano due. Misurate: 8 anche a due righe, dove prima sarebbero
+> state 20.
+
+Restano da giudicare le altre famiglie della stessa serie (`arrow`, `file`, `icon`,
+`arrow-large`): sono classi diverse del kit e non le ho misurate.
+
+## Atto 147 — Gli stati scuri dei bottoni: la voce di backlog era sbagliata (07/08)
+
+Domanda dell'utente su una voce che avevo aperto io: *«solo lo stato enabled dei bottoni segue
+il tema, mentre hover, pressed e disabled legano token a un modo solo, dove il kit ha le regole
+scure anche per quelli» — l'hai già sistemata?* No. E misurandola è venuto fuori che **era
+sbagliata**.
+
+Costruito il caso da fuori — una batteria di bottoni iniettata dentro e fuori da un contenitore
+`.mode-dark` su una pagina vera, con hover e active **veri** (`page.hover` + `mouse.down`):
+
+| | chiaro | scuro |
+|---|---|---|
+| primary hover | `#4270e4` / bianco | `#4270e4` / bianco |
+| primary pressed | `#00297A` / bianco | `#00297A` / bianco |
+| primary disabled | `#E2E2E6` / `#909194` | `#E2E2E6` / `#909194` |
+| secondary hover · pressed · disabled | idem | **idem** |
+| **text (`.btn-default`) hover** | bordo e testo `#0047BB` | bordo e testo **`#FFFFFF`** |
+| **text pressed** | `#00297A` | **`#FFFFFF`** |
+
+Per `primary` e `secondary` le regole `.mode-dark` **esistono e non cambiano niente**: dicono
+`color:#fff`, che è quello che la regola generica dà già. Quindi legare quegli stati a token
+Semantic a un modo solo è **corretto**, non un difetto.
+
+> **Una regola che ripete gli stessi valori non è una regola di tema.** È la stessa trappola
+> delle media query che riscrivono i valori identici, un asse più in là: avevo letto la
+> *presenza* di `.mode-dark .btn-primary:hover` nel CSS e concluso che il kit avesse una resa
+> scura per quello stato. La presenza di un selettore non è una differenza di resa, e la
+> distanza fra le due cose è una misura.
+
+Il difetto vero è più piccolo e sta altrove: il **bottone testuale**. Etichette e bordi erano
+già a posto (`interaction/label`, `interaction/label-pressed`, `interaction/border`,
+`interaction/border-pressed`, tutte in `Theme`), mentre le **icone** di `hover` e `pressed`
+stavano su `color/interaction/default/icon/{hover,pressed}` — Semantic, un modo solo. Il kit
+dice `.mode-dark .btn-default svg { fill:#fff }` senza regole per stato, cioè l'icona segue il
+tema e basta. Rilegate a `interaction/icon`: **8 nodi**, e a chiaro entrambi i token risolvono
+`#0047BB`, quindi **zero differenze di resa** — con la guardia che lo verifica risolvendo la
+catena di alias prima di scrivere, e che infatti ha fermato il primo tentativo (leggeva
+`valuesByMode` e trovava un alias, non un colore).
