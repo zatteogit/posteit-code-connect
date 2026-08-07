@@ -52,7 +52,8 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
   2. tutte le sezioni a `y=0`, fila unica, gutter **200**, ordine alfabetico
-     (eccezione dichiarata: Foundations va in ordine di **lettura**);
+     (eccezioni dichiarate: Foundations va in ordine di **lettura**; **«Deprecati» va
+     in coda alla fila** — una sezione di scarto in mezzo si legge come materiale vivo);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;
@@ -762,6 +763,22 @@ Spaziature del kit da non ri-derivare: `h1` ha `margin-top` **24 da md** e 0 sot
 > rende `pop` (24/36). La firma dell'errore è che il delta **compare a un modo solo** — quando
 > un token cambia carrier a un breakpoint, la collection di destinazione entra nel rendering
 > solo lì. Tutte e 11 le pagine concept sono `display-pop`, quindi «pop» è pinnato sul **set**.
+
+**Ritiro, non cancellazione (06/08, atto 130)**: le quattro `hero/scheda-prodotto/*` stanno
+ora nella sezione **«Deprecati»** (12373:4211, page Section, in coda). Zero istanze verificate
+con `getInstancesAsync` per variante — che vede i ghost — e niente di unico dentro. Un main
+cancellato non si può ri-ancorare, e la library è pubblicata: «Deprecati» è la forma
+reversibile della stessa decisione, e la sezione porta in testa la nota che dice perché.
+
+> **La regola dell'ancora vale anche quando si è tentati di COSTRUIRE.** I cinque
+> «riempimenti» dello slot sembrano cinque componenti; cercandone l'ancora si trova `.row` +
+> `col-xs-12 col-md-8`, cioè **griglia Bootstrap**, che l'estrattore scarta apposta. Letto per
+> intero dal markup: **solo due dei cinque rifluiscono** (`elenco` e `boxed`), tutti e due a md.
+
+> **Le chiamate al Plugin API sono transazionali.** Una riga sbagliata in fondo
+> (`setSectionContentsHidden`, che non esiste) ha annullato la sezione creata, il frame, la
+> nota e quattro spostamenti; il rapporto dopo diceva «sezione non trovata», identico a un
+> no-op. **Dopo un errore, rileggere lo stato prima di ri-eseguire.**
 
 ## PR e routine
 

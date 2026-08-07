@@ -8661,3 +8661,54 @@ che sulle quattro anteprime.
 > collection di destinazione entra nel rendering solo lì, e l'anteprima che non la pinna
 > sbaglia **solo a quel breakpoint**. La firma dell'errore è proprio quella: non un delta
 > costante, ma un delta che compare a un modo solo.
+
+## Centotrentesimo (06/08): «Deprecati», e perché non è una cancellazione
+
+Le quattro `hero/scheda-prodotto/{base,elenco,boxed,tabella}` sono state **ritirate nella
+sezione «Deprecati»**, non cancellate. La convenzione è quella scelta dall'utente, e
+chiude due voci aperte insieme: il ritiro delle quattro e l'esistenza della sezione.
+
+**Due diligence prima di muoverle**, con lo strumento che vede i ghost
+(`getInstancesAsync` per variante, non `findAllWithCriteria`):
+
+| | varianti | istanze | componenti che istanzia |
+|---|---|---|---|
+| `base` | 3 | **0** | breadcrumbs, button/default/on-light |
+| `elenco` | 3 | **0** | + `List/Default`, `advantage-detail-spec/contenitore` |
+| `boxed` | 3 | **0** | + `advantage-detail-spec/boxed` |
+| `tabella` | 3 | **0** | + `advantage-detail-spec/riga`, button/text/on-light |
+
+Zero istanze su tutte e quattro, ghost compresi. E **niente di unico**: tutto ciò che
+contengono sono istanze di componenti che vivono per conto proprio. Quello che si perde
+muovendole è solo l'**assemblaggio**, cioè le tre righe di griglia Bootstrap che dispongono
+lista, prezzo e bottone — e quella non è una famiglia del kit.
+
+> **La regola dell'ancora vale anche al contrario, quando si è tentati di *costruire*.**
+> I cinque «riempimenti» sembrano cinque componenti da fare. Cercandone l'ancora si trova
+> `.row` + `col-xs-12 col-md-8` — cioè **griglia Bootstrap**, che l'estrattore delle ancore
+> scarta apposta come utility. Modellarli sarebbe inventare cinque famiglie che il kit non
+> ha; il posto giusto di quell'informazione è la descrizione del contenitore e il backlog,
+> ed è dove l'ho messa. Letta per intero dal markup: **solo due dei cinque rifluiscono**
+> (`elenco` e `boxed`), e tutti e due allo stesso taglio, md.
+
+### Perché una sezione e non `remove()`
+
+Un main cancellato non si può ri-ancorare — è la regola «non riesumare i ghost», vista dal
+lato di chi sta per crearne uno. Finché la library è pubblicata, un componente che sparisce
+si porta dietro le istanze di chi la consuma da fuori, e questo file non sa chi siano.
+«Deprecati» è la forma reversibile della stessa decisione, e dice a chi apre il file
+*perché* quei quattro sono lì: la sezione porta in testa la nota, non solo il nome.
+
+**La sezione va in coda alla fila, non in ordine alfabetico** — eccezione dichiarata, come
+Foundations che va in ordine di lettura. «Deprecati» fra «Carousel servizi» e «Footer» si
+leggerebbe come materiale vivo. Cancello ripassato dopo lo spostamento: partenza `(0,0)`,
+gutter **200 × 9**, zero sovrapposizioni, zero materiale sciolto, nessuna sezione vuota,
+margine 80 su tutti e quattro i lati.
+
+> **Le chiamate al Plugin API sono transazionali, e una riga sbagliata in fondo annulla
+> tutto quello che c'era sopra.** Un `sez.setSectionContentsHidden` — proprietà che non
+> esiste — ha fatto fallire l'*accesso*, e la sezione creata, il frame, la nota e i quattro
+> spostamenti sono spariti insieme a lui. Il rapporto successivo diceva «sezione non
+> trovata», che è la stessa risposta che darebbe se non l'avessi mai creata. **Un rollback
+> silenzioso e un no-op sono indistinguibili dal risultato**: dopo un errore, rileggere lo
+> stato prima di ri-eseguire, sempre.
