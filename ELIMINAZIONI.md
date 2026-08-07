@@ -9310,3 +9310,46 @@ di difetto vista da tre punti diversi.
   variante (che vede i ghost): **0 istanze su 12 varianti**, e dopo: zero residui e zero
   istanze orfane in tutto il file. Resta detto che la library è pubblicata e la verifica
   copre solo questo file.
+
+## Atto 138 — Quattro commenti «di altri», e uno slot preso per un altro (07/08)
+
+L'utente: «sono tuoi anche quelli :)». Quattro voci su famiglie che non avevo costruito io.
+
+- **Lo slot bianco, che era un'epidemia.** «Breadcrumb con sfondo bianco» sembrava un caso;
+  contate, le breadcrumb con lo slot bianco erano **17 su 29**, e in tutto il file gli SLOT
+  con un fill bianco erano **24**. È la trappola nota — *uno SLOT appena creato nasce con un
+  fill BIANCO* — propagata per copia. Tolti tutti: nel kit `.breadcrumb` è
+  `background-color: transparent` (core.css:8893). Un solo slot con fill diverso
+  (`Details`) è stato lasciato stare.
+- **«Breadcrumb sbagliata»**: portava le etichette segnaposto della famiglia. Il kit di
+  `vol-01.shtml` ha **due** voci — «Home privati» e «Registrazione account Poste.it» —
+  scritte su label *e* title nelle due varianti `md` (a sm e xs la breadcrumb non c'è, come
+  nelle pagine concept).
+- **«Testo tagliato»** su `abstract/logo-Postepay+text`: il sottotitolo huggava a **367px**
+  dentro un contenitore da 336, e la variante clippa. Messo a `FILL` + `HEIGHT` (a xs va a
+  capo su due righe) e riportata la stringa del kit, «Semplicemente il futuro. Lorem, ipsum
+  dolor sit amet.» (`brand.shtml:64`) al posto di un testo di un'altra pagina.
+- **«Perché questi sono fuori dal gruppo?»**: `riga` e `boxed` stavano sulla page **Section**
+  dentro un frame chiamato `heads-scheda-prodotto ligh` — cioè dentro un contenitore
+  intitolato alla famiglia appena cancellata — mentre il terzo fratello, `contenitore`, vive
+  su **Containment** in `Cards > Tier — Building blocks > Families > Detailed media and
+  advantage`. Due terzi di una famiglia nel posto sbagliato. Ricongiunti, e i due frame
+  rimasti vuoti eliminati.
+
+> **Un contenitore prende il nome da chi ci stava dentro, e sopravvive a lui.** Il frame
+> diceva «heads-scheda-prodotto» molto dopo che la famiglia scheda-prodotto era diventata
+> altro, e quel nome ha tenuto due building block lontani dai loro fratelli senza che
+> nessun censimento se ne accorgesse: cercavo per **nome del componente**, e i componenti
+> erano giusti. Quando una cosa è nel posto sbagliato, l'indizio non è come si chiama lei —
+> è **come si chiama il posto**.
+
+> **E la trappola in cui sono caduto mentre la citavo.** `findOne(n => n.type === 'SLOT')`
+> trova il **primo** slot dell'albero: su `sm/open` e `xs/open` di `abstract/vol` il primo è
+> quello dell'**accordion**, e ci ho scritto sopra due etichette di breadcrumb, cancellando
+> «Credit illimitati per minuti e sms» e «Costo attivazione online: …». Ripristinati dai
+> valori che avevo letto *prima* della scrittura — che erano nel rapporto solo perché
+> l'avevo stampato per curiosità. Lo slot si prende dal **suo genitore**
+> (`istanza.children.find(c => c.type === 'SLOT')`), mai per tipo dall'alto.
+>
+> Il vero salvagente non è stato ricordare la regola: è stato **leggere prima di scrivere e
+> stampare quello che si legge**. Un rapporto che porta lo stato di partenza è un undo.
