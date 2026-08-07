@@ -9203,3 +9203,73 @@ da un frame pinnato — che prima non succedeva mai.
 
 Ordine ripassato: i due set con margine esatto (180 e 100) e zero sovrapposizioni, la
 sezione Abstract rifilata a **11287×13411**, la fila a gutter 200.
+
+## Atto 136 — Il tema è dell'intro, non della pagina (07/08)
+
+Tre correzioni dell'utente in fila, e ognuna ha spostato il bersaglio: «userei dei
+**separatori più chiari**, oppure giocare con **sfondi**»; «ogni variante può essere con
+background scuro e foreground chiaro, o viceversa: va gestito e **reso in anteprima**»; e
+poi, subito dopo che l'avevo reso male, «intendevo il testo dell'intro **sullo sfondo
+dell'intro**, non pagina nera — inoltre la **A è sempre e solo un tema**, è la **B** che ne
+ha 2».
+
+### 1. I blocchi, separati per davvero
+
+Le pillole del giro prima etichettavano ma non separavano, e c'era già un commento del
+06/08 che chiedeva la stessa cosa in generale: «sistemare le section in modo che i
+componenti **pubblici** stiano in evidenza rispetto a building blocks / atomi (vale per
+tutto)». Ogni blocco entra ora in un contenitore con la sua categoria: testata con pillola,
+filetto, corpo, e **fondo per categoria** — bianco ed elevato (ombra) per il **pubblico**,
+tinta piatta per bb (viola), atomi (verde), anteprime (grigio), esempi (arancio).
+
+### 2. Il tema, letto dal markup invece che immaginato
+
+Il modello sbagliato era mio: avevo fatto due colonne, una su **pagina nera**. Il markup dice
+altro, ed è netto:
+
+| pagina | classi su `#content-abstract` |
+|---|---|
+| `a01…a06` | `content display-pop concept-a` — **niente** `content-bg`, **niente** `mode-*` |
+| `b01`, `b02` | `concept-b content-bg **mode-dark** bg-color-custom-01` |
+| `b03` | `… mode-light bg-color-custom-04` |
+| `b04` | `… mode-light bg-color-custom-02` |
+| `b05` | `… mode-light bg-color-custom-05` |
+
+Quindi **Concept A ha un tema solo** (fondo bianco, testo scuro) e **Concept B ne ha due**,
+legati al gradiente scelto: scuro ⇒ testo chiaro, chiaro ⇒ testo scuro. Le quattro anteprime
+sono ora una colonna sola con **quattro righe** — A, A-promo, B `mode-dark` (bg-01), B
+`mode-light` (bg-05) — e il pin di `Theme` sta sul wrapper della singola riga, non sulla
+colonna.
+
+> **Una dimensione «light/dark» non dice di chi è lo sfondo.** L'avevo applicata alla
+> pagina, e il risultato — testo bianco su gradiente pallido — era illeggibile *e*
+> coerente con la mia lettura. Il markup lo dice in tre parole (`content-bg mode-dark
+> bg-color-custom-01`): il tema sta sulla **sezione che porta il fondo**, e dove il fondo
+> non c'è il tema non esiste.
+
+### 3. Il legame che nessuna API scioglie, sciolto
+
+Tre commenti diversi — «questi dovrebbero essere bianchi», «questa dovrebbe essere nera ma
+se la cambio mi cambiano anche tutte le altre», e le voci di lista blu — erano **una causa
+sola**: le `Label` di `.building-blocks/list/item` erano le uniche, in tutta l'intro, a non
+rispondere a `Theme`. Portavano due carrier in disaccordo (`fills` → `color/neutral/10`,
+`textRangeFills` → `color/interaction/default/label/enabled`) e il secondo vinceva.
+
+Nell'atto 134 avevo dichiarato la voce **non chiudibile da script**: `setRangeBoundVariable`
+non accetta `fills`, `setBoundVariable('textRangeFills', …)` risponde *Unknown field*, e
+`setRangeFills` viene annullato sulle main dentro un set. Era vero di tutte e tre le strade
+provate, e falso della conclusione.
+
+> **Riassegnare `characters` collassa lo stile d'intervallo su quello del nodo, e con esso
+> il legame.** Due righe — leggi la stringa, riscrivila — e `textRangeFills` sparisce.
+> Verificato in call separata: **zero TEXT in tutto il file** hanno ancora i due carrier in
+> disaccordo. Poi le sei varianti neutre sono state legate a `Theme:text`, ed è quello che
+> fa diventare bianche le voci nel `mode-dark`.
+>
+> La lezione non è l'API: è che **«non si può fare da script» era una conclusione tratta da
+> tre tentativi che condividevano un presupposto** — che il colore d'intervallo si scrivesse
+> come colore. Non si scrive: si toglie.
+
+Chiuso di conseguenza anche l'override che avevo lasciato sulle 23 istanze: era legato a
+`color/neutral/10`, cioè **nero su nero** appena il tema passava a dark. Un rimedio
+applicato al posto sbagliato regge finché non cambia la dimensione che non stavi guardando.
