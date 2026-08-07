@@ -9113,3 +9113,93 @@ La colonna nuova ha portato il frame interno a 7492 e la sezione **Abstract** ne
 6861: il contenuto sbordava di 711 e finiva **sotto** «Applicative». Sezione rifilata a
 7652×13437 (margine 80 su quattro lati) e la fila ricollocata: 10 sezioni, gutter **200**
 esatto fra tutte, tutte a `y=0`, ordine alfabetico con «Deprecati» in coda.
+
+## Atto 135 — Che cosa è un componente, e la banda che non si poteva pinnare (07/08)
+
+Due richieste dell'utente nella stessa ora: «cerca di rendere **super chiaro** cos'è
+esempio, cos'è componente, cos'è bb o atom»; e, tre volte di seguito guardando la stessa
+foto, «dimensioni e posizione errate», «mi sembrava avessi sistemato la foto della ragazza,
+ora è tornata errata», «niente, la sistemi ma dopo un attimo torna sbagliata».
+
+### 1. La tassonomia, resa visibile
+
+Il nome la porta già — in Figma un componente il cui nome inizia con `.` **non viene
+pubblicato** — ma sulla tela non si vede: una colonna di anteprime e un component set hanno
+lo stesso aspetto. Aggiunti, sulla sezione Abstract:
+
+- una **Legenda** (12426:38) in testa alla sezione, con le quattro categorie, il meccanismo
+  del punto iniziale e la trappola del modo di default;
+- una **targa** sopra ogni blocco delle colonne `intro-concept` e `template-advantage`:
+  COMPONENTE (blu) · BUILDING BLOCK (viola) · ATOMO (verde) · ANTEPRIMA (grigio) ·
+  ESEMPIO/DOC (arancio), ciascuna con una riga che dice *che cosa se ne fa*;
+- le **anteprime spostate prima del set**, così la prima cosa che si vede è la resa giusta.
+
+Censimento dei prefissi: **105 pubblici, 35 `.atom/`, 21 `.building-blocks/`, 9 altri col
+punto** (`.pattern/`, `.icon/`). La distinzione esisteva; mancava di essere leggibile.
+
+### 2. «La foto torna sbagliata» — la banda che copriva due modi
+
+Non era un difetto della foto: era il main che rende al **modo di default della collection**
+(`xs`), quindi la variante `md-lg` mostrava una foto 767×270 dentro una colonna da 296.
+L'utente la vedeva giusta e poi sbagliata perché **stava guardando le mie prove**: avevo
+pinnato il modo, misurato, e annullato.
+
+Il pin sulla variante si può fare, ma **vince sul pin dell'antenato** — e questo cambia
+tutto. Provato con un controllo, che la prima volta mi era mancato:
+
+| istanza dentro un frame pinnato a `md` | container |
+|---|---|
+| variante **pinnata a lg** | **1164** (lg) |
+| variante **non pinnata** (controllo) | **964** (md) ✓ |
+
+> **Un «non funziona» ottenuto senza un caso positivo di controllo non è una prova.** La
+> prima misura diceva la stessa cosa, ma non escludeva che fosse il pin dell'antenato a non
+> fare niente. Il controllo è una riga in più e cambia il verdetto da «probabile» a «certo».
+
+Quindi pinnare congela l'istanza a quel breakpoint ovunque la si metta — accettabile **solo
+se la variante copre una banda sola**. `xs` e `sm` lo erano: pinnate, e i main si leggono
+senza costo. `md-lg` no. Allora **si sdoppia**: `hero/intro` da 9 a **12 varianti**,
+`.building-blocks/abstract-advantage` da 15 a **20**, ogni variante col suo modo pinnato.
+Verificato in call separata: **tutti e 12 i main rendono le misure della propria banda**,
+identiche al kit (dx della foto 17,5 · 458 · 588,3 · 709; Concept A a −75,6/−50/−100/−100
+dalla riga; Concept B col fondo a 8/0/0/0).
+
+> **Quando una famiglia ha già un asse `breakpoint`, il modo non sta più scegliendo niente:
+> sceglie il designer, prendendo la variante.** Il carrier per modo resta utile — tiene i
+> numeri in un posto solo — ma la gerarchia «modo prima di variante» vale finché il modo *è*
+> il selettore. Dove l'asse esiste, pinnare ogni variante alla sua banda non toglie
+> flessibilità: la rende esplicita, e in più fa leggere i main.
+
+Costo dichiarato: una banda che copriva due breakpoint ora è due varianti, e chi tocca `md`
+deve ricordarsi di `lg`. In cambio, un'istanza rende la sua banda **ovunque**, anche fuori
+da un frame pinnato — che prima non succedeva mai.
+
+### 3. Le altre voci dei commenti, chiuse
+
+- **«qui si dovrebbe usare il component button container»**: esisteva, ed è
+  `button-group/default` (9187:14807), ancorato proprio a `.btn-container`. Il mio frame
+  fatto a mano modellava lo stesso elemento del kit una seconda volta. Sostituito nelle 20
+  varianti, con `responsive=false` (l'alias sulla property VARIANTE farebbe perdere
+  l'etichetta agli altri modi, atto 132), `Size` letterale per banda, secondo bottone spento
+  e **icona spenta** — nelle pagine concept la CTA non ce l'ha.
+- **«questo dovrebbe essere barrato»**: vero, ed era un difetto del main
+  `.building-blocks/advantage-detail-spec/riga`, non del template. Misurato sul kit
+  (a03-tabella, 375 e 1200): `line-through` **orizzontale** solido `#1a1c1e`, 16/24.
+- **«il testo mi sembra appiccicato ai box»**: la nota di `boxed` ha `mt-1 mt-sm-2`, cioè 8
+  a xs e 16 da sm. Mancava.
+
+> **Una regola CSS scritta per `s` non raggiunge un `del`.** Il kit ha una barratura
+> elaborata — `.previous-offer s::after`, una riga ruotata di −30° — che sulle pagine
+> concept **non rende mai**, perché il markup usa `<del>`. Quello che si vede è il
+> `line-through` di default dell'UA; e per lo stesso motivo il `font-size: 1.25rem` di
+> quella regola non si applica (16px, non 20). Modellare la diagonale sarebbe stato
+> riprodurre codice morto.
+
+> **Tre scritture di griglia annullate in silenzio.** Il set dei template aveva
+> `layoutMode = 'VERTICAL'` — gliel'avevo messo io alla creazione — quindi impilava le
+> varianti e ignorava ogni `x`/`y`. Non erano no-op: erano scritture che l'auto-layout
+> ricalcolava via subito dopo. E un `COMPONENT_SET` **non si rimpicciolisce sotto l'ingombro
+> dei figli**: la resize va *dopo* averli collocati, mai prima.
+
+Ordine ripassato: i due set con margine esatto (180 e 100) e zero sovrapposizioni, la
+sezione Abstract rifilata a **11287×13411**, la fila a gutter 200.
