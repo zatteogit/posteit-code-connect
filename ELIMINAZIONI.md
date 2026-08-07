@@ -9895,3 +9895,30 @@ motivo è il carrier: l'etichetta veste lo stile `body/medium/regular`, che lega
 è orfano**: `component/list-item/font-size` (default 16 · pop 18), **zero consumatori** fra
 stili e alias. Serve uno stile di testo dedicato, e prima va deciso quale line-height — i due
 contesti del kit ne danno due diversi.
+
+### Il check «reggono anche in dark», fatto per intero (atto 148-bis)
+
+Commento: «facciamo check su tutti questi elementi perché devono reggere anche nella versione
+dark», pin sull'intera sezione Abstract. Censiti **412 elementi di primo piano** (TEXT e VECTOR
+visibili) delle due famiglie, chiedendo per ciascuno se il colore arriva dalla collection
+`Theme`. Quattro gruppi non ci arrivavano, e **solo uno era un difetto**:
+
+- **4 `nota` letterali `#000000`** → difetto, e non solo per il tema: il kit in quel blocco non
+  rende **mai** nero pieno, tutto è `#1A1C1E` o `#0047BB`. Legati a `Theme/text`: ora `#1A1C1E`
+  a chiaro e bianco a scuro. Il letterale era sbagliato *già in chiaro*, e a trovarlo è stata
+  una domanda sul tema.
+- **80 glifi di spunta su `color/neutral/10`** → **corretti così**. Stanno dentro il disco
+  giallo `#EEDC00`, che nel kit resta giallo anche in `.mode-dark` (`background-color` fisso,
+  nessuna regola di tema): un glifo che seguisse il tema diventerebbe bianco su giallo.
+- **2 vettori bianchi letterali** → **corretti così**: sono la `sagoma-ellittica`, che nel kit è
+  una copia solida **bianca** proiettata da una `box-shadow` senza sfocatura (atto 127). Il
+  bianco lì non è un colore di testo, è la forma.
+- **4 `prezzo` su `color/text/accent`** → **da lasciare**: misurato, l'accento è una scelta
+  **editoriale per pagina**, non una regola del componente — `a05-boxed` rende `#0047BB`
+  (`.text-emphasis`), `b04-boxed` rende `#1A1C1E` sullo stesso identico blocco.
+
+> **Un censimento sul tema è utile soprattutto per le assoluzioni che produce.** Tre gruppi su
+> quattro «non seguono il tema» ed è giusto così, ciascuno per una ragione diversa e nessuna
+> deducibile dal nome del token: un glifo su fondo giallo, una forma che *è* bianca, un accento
+> che appartiene alla pagina e non al componente. Se l'automatismo avesse legato tutti e 88 i
+> nodi a `Theme/text` avrebbe rotto tre cose per aggiustarne quattro.
