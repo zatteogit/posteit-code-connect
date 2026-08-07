@@ -1,0 +1,44 @@
+div#content-abstract.content  [x0 w1200 h113]
+  div.content-wrap  [x0 w1200 h33]
+    div.container  [x18 w1164 h33]
+      div.row  [x18 w1164 h33]
+        div.col-sm-7  [x18 w679 h33]
+          ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b  [x30 w655 h33]
+            li  [x30 w62.88 h24]
+              a  [x30 w62.88 h24]
+                span  [x30 w62.88 h17]  «My Poste»
+            li  [x97.38 w71.13 h24]
+              a  [x110.16 w58.34 h24]
+                span  [x110.16 w58.34 h17]  «Bacheca»
+            li.active  [x173 w93.45 h24]
+              span  [x192.38 w74.08 h24]  «Messaggio»
+div#content-main.content.content-multiwrap.content-multiwrap-pattern.pattern-01  [x0 w1200 h1349.19]
+  div.content-wrap.content-bg.bg-cyan  [x0 w1200 h1287.19] bg=rgb(242, 248, 255)
+    div.container.pt-5.mt-3  [x18 w1164 h1223.19]
+      div.main-pills  [x30 w1140 h1159.19] bg=rgb(255, 255, 255)
+        div.main-pills-wrap  [x31 w1138 h1157.19]
+          div.row  [x43 w1114 h1109.19]
+            div.col-xs-12  [x43 w1114 h1109.19]
+              div.row  [x43 w1114 h82]
+                div.col-sm-8  [x43 w742.66 h82]
+                  h2.content-heading.text-left.mt-0  [x55 w718.66 h42]  «Accedi ai nuovi servizi online riservati a te!»
+                  p  [x55 w718.66 h24]  «30/04/16 16:37 | Servizi informativi»
+                div.col-sm-4  [x785.66 w371.33 h68]
+                  p.text-md-right  [x797.66 w347.33 h60]
+                    a.btn.btn-cta.btn-md.btn-primary  [x979.98 w52 h52] bg=rgb(0, 71, 187)
+                      … 1 figli
+                    a.btn.btn-cta.btn-md.btn-primary  [x1036.48 w52 h52] bg=rgb(0, 71, 187)
+                      … 1 figli
+                    a.btn.btn-cta.btn-md.btn-primary  [x1092.98 w52 h52] bg=rgb(0, 71, 187)
+                      … 1 figli
+              div.row  [x43 w1114 h1027.19]
+                div.col-sm-12  [x43 w1114 h740]
+                  hr.separator.mb-4.mt-0  [x55 w1090 h16]
+                  div.main-pills.main-pills-basic.mb-0  [x55 w1090 h692]
+                    div  [x55 w1090 h692]
+                      … 1 figli
+                div.col-sm-12  [x43 w1114 h287.19]
+                  h4.area-heading  [x55 w1090 h28]  «Download»
+                  div.box-rack.box-cyan.mt-2  [x55 w1090 h211.19] bg=rgb(242, 248, 255)
+                    div.box-body  [x71 w1058 h179.19]
+                      … 1 figli

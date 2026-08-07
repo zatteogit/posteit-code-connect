@@ -1,0 +1,224 @@
+div#content-abstract.content.display-pop  [x0 w1200 h201]
+  div.content-wrap  [x0 w1200 h121]
+    div.container  [x18 w1164 h121]
+      div.row  [x18 w1164 h33]
+        div.col-sm-7  [x18 w679 h33]
+          ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b  [x30 w655 h33]
+            li  [x30 w62.88 h24]
+              a  [x30 w62.88 h24]
+                span  [x30 w62.88 h17]  «My Poste»
+            li.active  [x97.38 w55.81 h24]
+              span  [x116.75 w36.44 h24]  «Conti»
+      div.row  [x18 w1164 h88]
+        div.col-xs-12.col-sm-7  [x18 w679 h88]
+          div.abstract-wrap  [x30 w655 h56]
+            div.abstract  [x30 w655 h56]
+              div.abstract-heading  [x30 w655 h56]
+                h1  [x30 w655 h56]  «Conti»
+        div.col-xs-12.col-sm-5  [x697 w485 h72]
+          div.abstract-wrap.mt-0.mt-md-4  [x709 w461 h40]
+            div.text-sm-right.fs-small  [x709 w461 h40]
+              p  [x709 w461 h40]
+                span.block  [x709 w461 h20]  «BancoPosta online - Internet Banking»
+                span.block  [x709 w461 h20]  «Ultimo accesso: 12 aprile 2024 ore 12:39»
+div#content-filter.content  [x0 w1200 h43.27]
+  div.content-wrap  [x0 w1200 h43.27]
+    div.container  [x18 w1164 h43.27]
+      div.row  [x18 w1164 h43.27]
+        div.col-sm-12  [x18 w1164 h43.27]
+          div.scroll-content-x  [x30 w1140 h47.27]
+            ul.list-inline-basic.mt-n1.pt-1.mx-n1.px-1  [x26 w1148 h47.27]
+              li.active  [x30 w253.06 h31.27]
+                a.link-lever.active  [x30 w253.06 h31.27]  «Conto BancoPosta 000398268» bg=rgb(0, 71, 187)
+              li  [x291.06 w253.02 h31.27]
+                a.link-lever  [x291.06 w253.02 h31.27]  «Conto BancoPosta 000968268» bg=rgb(255, 255, 255)
+div.content  [x0 w1200 h98]
+  div.content-wrap  [x0 w1200 h98]
+    div.container  [x18 w1164 h98]
+      div.row  [x18 w1164 h98]
+        div.col-sm-12  [x18 w1164 h98]
+          div.box-advice.box-messages.box-danger.box-messages-medium.mb-0  [x30 w1140 h98] bg=rgb(255, 233, 229)
+            div.box-body  [x87 w1026 h48]
+              div.row  [x75 w1050 h48]
+                span.icon.icon-round.icon-round-danger  [x47 w32 h32]
+                  svg  [x51 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#003a-error-m
+                    title  [x0 w0 h0]  «Lorem ipsum»
+                    use  [x53 w19.9 h19.9]
+                div.col-xs-12  [x75 w1050 h48]
+                  p  [x87 w1026 h48]  «, senza bottone, utilizzando in questa porzione:»
+                    strong  [x87 w133.81 h20]  «Messaggio lungo»
+                    strong  [x433.44 w74.3 h20]  «col-xs-12»
+                    br  [x656.31 w0 h20]
+                    i  [x87 w918.95 h20]  «"Test ed hic consectetur do incurreret quem illum nescius elittest ed hic consectetur do i»
+            button.close.box-messages-dismiss  [x1123.41 w24 h24.27]
+              span.icon.pt-1  [x1123.41 w24 h24]
+                svg  [x1123.41 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#009a-close-m
+                  title  [x0 w0 h0]  «chiudi»
+                  use  [x1128.41 w13.2 h13.23]
+div#content-main.content  [x0 w1200 h298]
+  div.content-wrap  [x0 w1200 h298]
+    div.container  [x18 w1164 h298]
+      div.row  [x18 w1164 h298]
+        div.col-sm-12.col-structure  [x18 w1164 h298]
+          div#main  [x30 w1140 h298]
+            div.row  [x18 w1164 h298]
+              div.col-xs-12.col-md-8  [x18 w776 h298]
+                div.box-summary.box-rack.box-cyan.box-bg.bg-config-default.box-pattern.box-pattern-01.shadow  [x30 w752 h282] bg=rgb(242, 248, 255)
+                  div.box-wrap.p-3  [x30 w752 h282]
+                    div.box-body  [x46 w720 h266]
+                      … 2 figli
+              div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h112]
+                div.box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3  [x806 w364 h96] bg=rgb(242, 248, 255)
+                  div.box-wrap.flex.justify-content-start.align-items-center  [x822 w48 h48]
+                    span.icon.icon-48.flex.align-items-center  [x822 w48 h48]
+                      … 1 figli
+                  div.box-wrap.flex.justify-content-between.align-items-center.flex-row.flex-grow-1  [x886 w268 h48]
+                    div.box-body  [x886 w115.92 h48]
+                      … 2 figli
+                    div.box-footer  [x1126 w28 h25.64]
+                      … 1 figli
+              div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h112]
+                div.box-rack.flex.flex-row.box-cyan.mb-3.py-3.py-sm-4.gap-3  [x806 w364 h96] bg=rgb(242, 248, 255)
+                  div.box-wrap.flex.justify-content-start.align-items-center  [x822 w48 h48]
+                    span.icon.icon-48.flex.align-items-center  [x822 w48 h48]
+                      … 1 figli
+                  div.box-wrap.flex.justify-content-between.align-items-center.flex-row.flex-grow-1  [x886 w268 h48]
+                    div.box-body  [x886 w121.3 h24]
+                      … 1 figli
+                    div.box-footer  [x1126 w28 h25.64]
+                      … 1 figli
+div.content  [x0 w1200 h282]
+  div.content-wrap  [x0 w1200 h282]
+    div.container  [x18 w1164 h282]
+      div.row  [x18 w1164 h282]
+        div.col-sm-12  [x18 w1164 h282]
+          div.row  [x18 w1164 h50]
+            div.col-sm-12  [x18 w1164 h50]
+              h2.content-heading.text-left.mt-0  [x30 w1140 h42]  «Operazioni veloci»
+          div.row.row-space.equalize-group.equalize-group-2.equalize-forced  [x18 w1164 h172]
+            div.col-sm-12  [x18 w1164 h172]
+              div.slick-scroll  [x30 w1140 h164]
+                div.row.slick-scroll-items-evidence.slick-initialized.slick-slider  [x18 w1164 h164]
+                  button.slick-prev.slick-arrow.slick-disabled  [x1078 w36 h36]
+                    span.slick-prev-icon  [x1078 w36 h20]
+                    span.slick-sr-only  [x1095 w1 h1]  «Precedente»
+                  div.slick-list.draggable  [x18 w1164 h160]
+                    div.slick-track  [x26 w1440 h160]
+                      … 10 figli
+                  button.slick-next.slick-arrow  [x1122 w36 h36]
+                    span.slick-next-icon  [x1122 w36 h20]
+                    span.slick-sr-only  [x1139 w1 h1]  «Successiva»
+          div.row  [x18 w1164 h36]
+            div.col-sm-12  [x18 w1164 h36]
+              div.btn-container.btn-container-center.clearfix  [x30 w1140 h36]
+                a.btn.btn-xs.btn-secondary.m-0  [x548.16 w103.69 h36]  «Vedi tutti» bg=rgb(255, 255, 255)
+div.content  [x0 w1200 h968.5]
+  div.content-wrap  [x0 w1200 h928.5]
+    div.container  [x18 w1164 h928.5]
+      div.row  [x18 w1164 h99.64]
+        div.col-sm-12  [x18 w1164 h99.64]
+          div.default-nav-tabs-container.scroll-content-x  [x30 w1140 h75.64]
+            ul.nav.nav-tabs.default-nav-tabs  [x30 w1140 h75.64]
+              li#ctrl-movimenti.active  [x33 w151.17 h48.64]
+                a  [x33 w149.17 h48.64]  «Movimenti»
+                  span.icon.me-1  [x53 w24 h24]
+                    svg  [x53 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#042a-panorama-m
+                      … 2 figli
+              li#ctrl-dettagli  [x184.17 w128.83 h48.64]
+                a  [x184.17 w126.83 h48.64]  «Dettagli»
+                  span.icon.me-1  [x204.17 w24 h24]
+                    svg  [x204.17 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#005a-info-m
+                      … 2 figli
+              li#ctrl-impostazioni  [x313 w165.8 h48.64]
+                a  [x313 w163.8 h48.64]  «Impostazioni»
+                  span.icon.me-1  [x333 w24 h24]
+                    svg  [x333 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#042a-panorama-m
+                      … 2 figli
+      div.row  [x18 w1164 h828.86]
+        div.col-xs-12  [x18 w1164 h828.86]
+          div.tab-content  [x30 w1140 h828.86]
+            div#tab-movimenti.tab-pane.active  [x30 w1140 h828.86]
+              div.row  [x18 w1164 h96]
+                div.col-xs-12  [x18 w1164 h96]
+                  div.row  [x18 w1164 h96]
+                    div.col-sm-12  [x18 w1164 h96]
+                      … 1 figli
+              div.row.my-1.mt-sm-3  [x18 w1164 h61]
+                div.col-xs-12  [x18 w1164 h60]
+                  div.flex.align-items-center.justify-content-between  [x30 w1140 h60]
+                    h2.mt-0  [x30 w211.23 h36]  «Elenco movimenti»
+                    div.flex.align-items-center.justify-content-end  [x999.83 w170.17 h60]
+                      … 2 figli
+                div.col-xs-12  [x18 w1164 h1]
+                  div#collapseFilter.collapse  [x0 w0 h0]
+                    div.row  [x0 w0 h0]
+                      … 1 figli
+              div.row.my-1.my-md-2  [x18 w1164 h59.02]
+                div.col-xs-12  [x18 w1164 h59.02]
+                  div.flex.flex-column.flex-md-row.align-items-start.align-items-md-center.justify-content-start.justify-content-md-between  [x30 w1140 h59.02]
+                    div.flex.flex-column.flex-sm-row.align-items-start.align-items-sm-center.justify-content-start  [x30 w465.66 h44]
+                      … 2 figli
+                    div.flex.flex-column.flex-sm-row.align-items-start.align-items-sm-center.justify-content-start  [x879.23 w290.77 h59.02]
+                      … 2 figli
+              div.row.my-3.my-md-2  [x18 w1164 h516]
+                div.col-xs-12  [x18 w1164 h516]
+                  span.sr-only  [x29 w1 h1]  «Sei in lista movimenti»
+                  div.panel.panel-tile  [x30 w1140 h104] bg=rgb(255, 255, 255)
+                    span.sr-only  [x30 w1 h1]  «Dettaglio movimento 1»
+                    div.panel-heading  [x31 w1138 h102]
+                      … 1 figli
+                  div.panel.panel-tile  [x30 w1140 h103] bg=rgb(255, 255, 255)
+                    span.sr-only  [x30 w1 h1]  «Dettaglio movimento 2»
+                    div.panel-heading  [x31 w1138 h102]
+                      … 1 figli
+                  div.panel.panel-tile  [x30 w1140 h103] bg=rgb(255, 255, 255)
+                    span.sr-only  [x30 w1 h1]  «Dettaglio movimento 3»
+                    div.panel-heading  [x31 w1138 h102]
+                      … 1 figli
+                  div.panel.panel-tile  [x30 w1140 h103] bg=rgb(255, 255, 255)
+                    span.sr-only  [x30 w1 h1]  «Dettaglio movimento 4»
+                    div.panel-heading  [x31 w1138 h102]
+                      … 1 figli
+                  div.panel.panel-tile  [x30 w1140 h103] bg=rgb(255, 255, 255)
+                    span.sr-only  [x30 w1 h1]  «Dettaglio movimento 5»
+                    div.panel-heading  [x31 w1138 h102]
+                      … 1 figli
+              div.row  [x18 w1164 h56.84]
+                div.col-xs-12  [x18 w1164 h56.84]
+                  div.pagination-wrap  [x30 w1140 h56.84]
+                    nav.text-center  [x30 w1140 h56.84]
+                      … 1 figli
+            div#tab-dettagli.tab-pane  [x0 w0 h0]
+              div.row.row-group  [x0 w0 h0]
+                div.col-sm-12  [x0 w0 h0]
+                  div.row  [x0 w0 h0]
+                    div.col-sm-12  [x0 w0 h0]
+                      … 1 figli
+                  div.row  [x0 w0 h0]
+                    div.col-sm-12  [x0 w0 h0]
+                      … 1 figli
+                  div.row.row-fix  [x0 w0 h0]
+                    div.col-sm-6  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-6  [x0 w0 h0]
+                      … 1 figli
+            div#tab-impostazioni.tab-pane  [x0 w0 h0]
+              div.row.row-fix.row-group  [x0 w0 h0]
+                div.col-sm-12  [x0 w0 h0]
+                  div.row.equalize-group.equalize-group-1  [x0 w0 h0]
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli
+                    div.col-sm-4  [x0 w0 h0]
+                      … 1 figli

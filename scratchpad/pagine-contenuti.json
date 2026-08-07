@@ -1,0 +1,3363 @@
+{
+ "/pages/ui-elements-applicative-components.shtml": {
+  "pagina": "/pages/ui-elements-applicative-components.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": null
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "UI Elements - Applicative components",
+  "sottotitolo": "Elementi e oggetti per la creazione e gestione di aree applicative",
+  "breadcrumb": [
+   "Html-kit",
+   "Ui-Elements Applicative Components"
+  ],
+  "h2": [
+   "Cosa ti serve per richiedere Postepay Digital"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-wizard-05",
+   "pills-light-wizard-05",
+   "pills-light-wizard-04",
+   "pills-light-wizard-04",
+   "pills-light-genericform-wizard-01",
+   "pills-light-genericform-tile"
+  ],
+  "cta": [
+   "Richiedi online",
+   "Lorem ipsum Ti richiamiamo noi"
+  ]
+ },
+ "/pages/ui-elements-cards.shtml": {
+  "pagina": "/pages/ui-elements-cards.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": null
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Ui-Elements Cards",
+  "sottotitolo": "Elementi di design per la creazione di pagine accessibili e responsive",
+  "breadcrumb": [
+   "Html-kit",
+   "Ui-Elements Cards"
+  ],
+  "h2": [
+   "Cards default",
+   "Cards default icon",
+   "Cards default icon (Center mode)",
+   "Cards default icon (Right mode - Large mode)",
+   "Cards Picture",
+   "Cards Picture (Stretch mode)",
+   "Cards Picture (Center mode)",
+   "Cards Reactive (default state)",
+   "Cards Reactive (Center mode)",
+   "Cards Reactive (Center mode, Icon mode)",
+   "Cards Reactive (Center mode, Icon mode)",
+   "Cards Reactive (Center mode, Icon mode, Basic)",
+   "Cards Detailed",
+   "Cards Detailed Recommended",
+   "Cards Detailed-BG",
+   "Cards Detailed-BG (Stretch mode)",
+   "Cards Detailed Levelrange",
+   "Cards Appuntamento up",
+   "Cards Appuntamento consulente",
+   "Cards News",
+   "Cards Trendy (singola)",
+   "Cards Trendy (Stretch mode)",
+   "Cards Bg (config-default)",
+   "Cards Bg (Flush mode)",
+   "Cards Bg (Config-default - Stretch mode)",
+   "Cards Bg (Config-01)",
+   "Cards Bg (Config-01 - Stretch mode)",
+   "Cards Comparison (Center mode)",
+   "Cards Call",
+   "Cards Wizard"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-00",
+   "cards-default-icon-01",
+   "cards-default-icon-04",
+   "cards-default-icon-08",
+   "cards-picture-01",
+   "cards-picture-stretch-01",
+   "cards-picture-center-01",
+   "cards-reactive-02",
+   "cards-reactive-04",
+   "cards-reactive-03",
+   "cards-reactive-07",
+   "cards-reactive-basic-01",
+   "cards-detailed-01",
+   "cards-detailed-recommended-01",
+   "cards-detailed-bg-02",
+   "cards-detailed-bg-stretched-01",
+   "cards-detailed-levelrange-01",
+   "cards-default-appuntamento-up",
+   "cards-default-appuntamento-consulente",
+   "cards-default-news",
+   "cards-trendy-01",
+   "cards-trendy-03",
+   "cards-bg-00",
+   "cards-bg-02",
+   "cards-bg-01",
+   "cards-bg-04",
+   "cards-bg-03",
+   "cards-comparison-01",
+   "cards-default-call-01",
+   "cards-wizard-01"
+  ],
+  "cta": []
+ },
+ "/pages/ui-elements-components.shtml": {
+  "pagina": "/pages/ui-elements-components.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": null
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Ui-Elements Components",
+  "sottotitolo": "Elementi di design per la creazione di pagine accessibili e responsive",
+  "breadcrumb": [
+   "Html-kit",
+   "Ui-Elements Components"
+  ],
+  "h2": [
+   "Banner di campagna (Left , Carousel)",
+   "Banner di campagna (Right)",
+   "Pills Showcase - Vetrina (Left)",
+   "Pills Showcase - Vetrina (Right)"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-campaign-alfa-01",
+   "pills-campaign-alfa-02",
+   "pills-light-showcase-left",
+   "pills-light-showcase-right"
+  ],
+  "cta": []
+ },
+ "/pages/ui-elements-form.shtml": {
+  "pagina": "/pages/ui-elements-form.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": null
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "UI Forms Elements",
+  "sottotitolo": "Elementi e stili per la creazione di form accessibili e responsivi",
+  "breadcrumb": [
+   "Html-kit",
+   "Ui-Elements Forms"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-genericform",
+   "pills-light-genericform-square-controls",
+   "pills-light-autocomplete-example",
+   "pills-light-genericform-table",
+   "pills-light-genericform-modal",
+   "pills-light-popover",
+   "pills-light-genericform-bar",
+   "pills-light-genericform-summary",
+   "pills-light-genericform-list",
+   "pills-light-genericform-message",
+   "pills-light-genericform-otherelements",
+   "pills-light-genericform-btn",
+   "pills-dark-genericform-btn"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/form-generic/form-01.shtml": {
+  "pagina": "/pages/posteit-area/form-generic/form-01.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Modulo di richiesta - Lorem ipsum",
+  "sottotitolo": "Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.",
+  "breadcrumb": [
+   "Home privati",
+   "Registrazione account Poste.it"
+  ],
+  "h2": [
+   "Lorem ipsum dolor sit",
+   "Lorem ipsum dolor sit 2"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-app display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content mb-4",
+    "id": "content-stepper"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "funnel-stepper",
+   "forms-vol-example-00",
+   "forms-vol-example-01"
+  ],
+  "cta": [
+   "primary button"
+  ]
+ },
+ "/pages/posteit-area/form-generic/form-02.shtml": {
+  "pagina": "/pages/posteit-area/form-generic/form-02.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Modulo di richiesta - Lorem ipsum",
+  "sottotitolo": "Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.",
+  "breadcrumb": [
+   "Home privati",
+   "Assistenza",
+   "Scrivici"
+  ],
+  "h2": [
+   "Lorem ipsum"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-app content-pattern pattern-02 display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "forms-vol-example-00"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/form-generic/form-esito-01.shtml": {
+  "pagina": "/pages/posteit-area/form-generic/form-esito-01.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Modulo di richiesta lorem ipsum - Esito",
+  "sottotitolo": "Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.",
+  "breadcrumb": [
+   "Home privati",
+   "Registrazione account Poste.it"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content concept-app display-pop hidden-sm hidden-xs",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-outcome"
+   }
+  ],
+  "include": [
+   "pills-light-genericform-esito"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/form-generic/form-privacy.shtml": {
+  "pagina": "/pages/posteit-area/form-generic/form-privacy.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Modulo di richiesta lorem ipsum - Condizioni di servizio e privacy",
+  "sottotitolo": "Compila il modulo e invialo online, lorem. Perferendis perspiciatis sequi rem in debitis! Nulla, reprehenderit libero unde natus facilis suscipit recusandae corporis illo.",
+  "breadcrumb": [
+   "Home privati",
+   "Registrazione account Poste.it"
+  ],
+  "h2": [
+   "Condizioni di servizio e privacy",
+   "Trattamento dei dati personali"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-app display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-stepper"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "funnel-stepper"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/form-generic/vol-01.shtml": {
+  "pagina": "/pages/posteit-area/form-generic/vol-01.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app-flusso"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Modulo di richiesta - Lorem ipsum",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "Home privati",
+   "Registrazione account Poste.it"
+  ],
+  "h2": [
+   "Cosa è incluso nella tua offerta",
+   "Dati personali",
+   "Il tuo preventivo"
+  ],
+  "blocchi": [
+   {
+    "classe": "content content-cart concept-app display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-stepper"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "funnel-stepper",
+   "forms-vol-example-01"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca in Poste Italiane",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cerca nella mappa"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Dettaglio",
+   "Lorem ipsum",
+   "Dettaglio",
+   "Lorem ipsum",
+   "Dettaglio",
+   "Lorem ipsum",
+   "Dettaglio",
+   "Lorem ipsum"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-mappa.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca-mappa.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca in Poste Italiane",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cerca nella mappa"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [],
+  "cta": []
+ },
+ "/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca in Poste Italiane",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cerca",
+   "Lorem Ipsum"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Dettaglio",
+   "Dettaglio",
+   "Dettaglio",
+   "Dettaglio"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-risultati.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca-risultati.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca in Poste Italiane",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cosa stai cercando?",
+   "Risultati",
+   "Risultati Correlati",
+   "Aiutaci a migliorare"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-detailed-bg-stretched-00",
+   "cards-detailed-bg-stretched-01",
+   "cards-detailed-bg-stretched-02",
+   "cards-detailed-bg-stretched-00"
+  ],
+  "cta": [
+   "Spedisci online",
+   "Scopri di più Scopri di più",
+   "Scopri di più Scopri di più",
+   "Partecipa"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-spedizioni.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca-spedizioni.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca in Poste Italiane",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "Stampa",
+   "Scarica",
+   "Condividi",
+   "Stampa"
+  ],
+  "h2": [
+   "Cosa stai cercando?",
+   "In Consegna",
+   "In Transito",
+   "Presa in carico",
+   "Consegnata",
+   "Restituita al mittente",
+   "Informazioni sulle spedizioni",
+   "Hai bisogno di assistenza?",
+   "Ladispoli"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop content-multiwrap mb-6",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-wizard-02",
+   "cards-default-icon-04",
+   "cards-default-icon-06",
+   "cards-default-icon-07",
+   "pills-light-usefull-link-02",
+   "pills-light-usefull-link-02",
+   "pills-light-usefull-link-02"
+  ],
+  "cta": [
+   "Stampa Stampa",
+   "Scarica Scarica",
+   "Condividi Condividi",
+   "Stampa Stampa",
+   "Scarica Scarica",
+   "Condividi Condividi",
+   "Stampa Stampa",
+   "Scarica Scarica"
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca.shtml": {
+  "pagina": "/pages/posteit-area/cerca/cerca.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Cerca su Poste.it",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cosa stai cercando?",
+   "Qualche suggerimento? Lorem impsum",
+   "\" --> <!--#set var=\"h-cls\" value=\""
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content mb-3 sr-only",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-campaign-alfa-04",
+   "pills-light-usefull-link-01"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml": {
+  "pagina": "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Chiamaci",
+  "sottotitolo": "Tutti i numeri dell'assistenza clienti.",
+  "breadcrumb": [
+   "Home privati",
+   "Assistenza",
+   "Chiamaci"
+  ],
+  "h2": [
+   "Chiama"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-call-01",
+   "cards-default-call-02",
+   "cards-default-call-01",
+   "cards-default-call-02",
+   "pills-light-media-object-01",
+   "pills-light-accordion-more"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/assistenza/assistenza-home.shtml": {
+  "pagina": "/pages/posteit-area/assistenza/assistenza-home.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Assistenza",
+  "sottotitolo": "Attraverso il centro assistenza clienti, telefonico, modulo contatto o appuntamento, risponderemo ad ogni tua domanda.",
+  "breadcrumb": [
+   "Home privati",
+   "Assistenza"
+  ],
+  "h2": [
+   "Domande frequenti",
+   "Contatta l'assistenza",
+   "Di cosa hai bisogno?",
+   "Altri servizi"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content content-multiwrap hidden-xs",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content mb-4 mb-sm-5",
+    "id": "content-main"
+   },
+   {
+    "classe": "content mb-4 mb-sm-5 content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-icon-04",
+   "cards-default-icon-05",
+   "cards-default-icon-06",
+   "cards-default-icon-07",
+   "cards-default-01",
+   "cards-default-01",
+   "cards-default-01",
+   "cards-default-01",
+   "cards-default-01",
+   "cards-default-icon-03",
+   "cards-default-icon-03",
+   "pills-light-usefull-link-01"
+  ],
+  "cta": [
+   "Chatta con l'assistente digitale",
+   "Ho dimenticato la password",
+   "Cosa succede alla mia carta di debito a partire dal 1° ottobre 2021?",
+   "Voglio sapere come si attiva Postepay Evolution",
+   "Chi può richiedere un prestito BancoPosta?",
+   "Se ricevo un invio dall'estero devo sostenere dei costi?",
+   "Come posso spedire il mio pacco con Poste Delivery Web",
+   "I miei risparmi possono crescere anche con versamenti di importo di piccola entità?"
+  ]
+ },
+ "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml": {
+  "pagina": "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Recupera le credenziali",
+  "sottotitolo": "Seleziona la credenziale che non ricordi e inserisci i dati. Riceverai un SMS al numero di cellulare che hai indicato in fase di registrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Assistenza",
+   "Recupera le credenziali"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content concept-app content-bg bg-cyan content-pattern pattern-01 display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content mb-4 mb-sm-5",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-reactive-03",
+   "cards-reactive-03",
+   "pills-light-wizard-05"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/hub-content/hub-indice.shtml": {
+  "pagina": "/pages/posteit-area/hub-content/hub-indice.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": false,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Lorem ipsum dolor sit",
+  "sottotitolo": "Rendi efficaci le tue spedizioni in uno dei paesi più importanti dell'e-commerce.",
+  "breadcrumb": [
+   "Home privati",
+   "Hub Content"
+  ],
+  "h2": [
+   "Servizi online utili"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "cards-reactive-01",
+   "cards-reactive-01",
+   "cards-reactive-01",
+   "cards-reactive-02",
+   "cards-reactive-02"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/hub-content/hub-scheda.shtml": {
+  "pagina": "/pages/posteit-area/hub-content/hub-scheda.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "4 Errori da evitare per spedire in USA",
+  "sottotitolo": "Rendi efficaci le tue spedizioni in uno dei paesi più importanti dell'e-commerce.",
+  "breadcrumb": [
+   "Home privati",
+   "Hub Content"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content content-hero mb-5 mb-md-6",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-double-01",
+   "pills-light-content-titlekind",
+   "pills-light-content-social",
+   "pills-light-content-video-youtube",
+   "pills-light-content-video-basic"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/serv-online/serv-online-pagamenti.shtml": {
+  "pagina": "/pages/posteit-area/serv-online/serv-online-pagamenti.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Paga online",
+  "sottotitolo": "Bollettini, multe, F24 e bollo auto. E conservi tutto online.",
+  "breadcrumb": [
+   "Home privati",
+   "Paga Online"
+  ],
+  "h2": [
+   "Scegli cosa pagare"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "pills-campaign-alfa-01",
+   "pills-light-accordion-more"
+  ],
+  "cta": [
+   "Accedi"
+  ]
+ },
+ "/pages/posteit-area/serv-online/serv-online-spedizioni.shtml": {
+  "pagina": "/pages/posteit-area/serv-online/serv-online-spedizioni.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Spedisci online",
+  "sottotitolo": "Il modo più comodo per spedire, in Italia e nel mondo.",
+  "breadcrumb": [
+   "Home privati",
+   "Spedisci Online"
+  ],
+  "h2": [
+   "Spedisci",
+   "Funzionalità"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-icon-02",
+   "cards-default-icon-02",
+   "cards-default-icon-02",
+   "cards-default-icon-02",
+   "cards-default-icon-01",
+   "cards-default-icon-01",
+   "pills-campaign-alfa-02",
+   "pills-light-accordion-more"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/landing/landing.shtml": {
+  "pagina": "/pages/posteit-area/landing/landing.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": false,
+   "sitesMenu": true,
+   "navbar": "landing"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Lorem ipsum",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Main pills Lead",
+   "Lorem ipsum",
+   "Domande frequenti",
+   "Domande test",
+   "Lorem ipsum dolor"
+  ],
+  "blocchi": [
+   {
+    "classe": "content content-multiwrap",
+    "id": "content-abstract-hero"
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content mb-4 mb-sm-5",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-00",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-02",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-02",
+   "cards-reactive-basic-01",
+   "pills-campaign-alfa-00",
+   "pills-campaign-alfa-02",
+   "pills-campaign-alfa-01",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "forms-example-00",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "pills-light-accordion-more"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": null,
+  "sottotitolo": null,
+  "breadcrumb": [
+   "My Poste",
+   "Bacheca",
+   "Messaggio"
+  ],
+  "h2": [
+   "Accedi ai nuovi servizi online riservati a te!"
+  ],
+  "blocchi": [
+   {
+    "classe": "content",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Lorem ipsum",
+   "Lorem ipsum",
+   "Lorem ipsum",
+   "Scopri di più"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bacheca.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/bacheca.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Bacheca",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "My Poste",
+   "Bacheca",
+   "Prima",
+   "«"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content mb-2 mb-sm-4",
+    "id": "content-filter"
+   },
+   {
+    "classe": "content pt-3",
+    "id": "content-main"
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Dal più recente Dal più recente"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/index.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/index.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Benvenuto nella tua area clienti",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Operazioni veloci",
+   "Le tue attività",
+   "In evidenza",
+   "Il tuo patrimonio",
+   "Il mondo Poste",
+   "Per i dipendenti",
+   "Potrebbe interessarti"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content slick-h-scroll",
+    "id": null
+   },
+   {
+    "classe": "content slick-h-scroll",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-picture-stretch-00",
+   "cards-bg-03",
+   "cards-bg-03",
+   "cards-picture-03",
+   "cards-picture-04",
+   "cards-picture-02",
+   "cards-picture-01",
+   "pills-light-wizard-02",
+   "cards-bg-04"
+  ],
+  "cta": [
+   "Contatta",
+   "Vedi tutti",
+   "Scopri i dati del bonifico",
+   "Dettaglio",
+   "Riprendi",
+   "Vedi dettaglio Lorem ipsum",
+   "Vedi dettaglio Lorem ipsum",
+   "Vedi dettaglio Lorem ipsum"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/profilo.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/profilo.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Il tuo profilo",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "MyPoste",
+   "Il tuo profilo"
+  ],
+  "h2": [
+   "Pierferdinando Rossi , Verificato",
+   "Datus personalorum et contactum"
+  ],
+  "blocchi": [
+   {
+    "classe": "content concept-app mode-reverse mode-xs-basic content-pattern pattern-01 profile display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Gestorum nominem Lorem ipsum",
+   "Datus tuum gestorum Lorem ipsum",
+   "Lorem ipsum Lorem ipsum",
+   "Lorem ipsum Lorem ipsum",
+   "Lorem ipsum Lorem ipsum",
+   "Lorem ipsum Lorem ipsum",
+   "Lorem ipsum Lorem ipsum"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/carte.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/bpol/carte.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Carte",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "My Poste",
+   "Carte",
+   "Lorem ipsum",
+   "Lorem ipsum"
+  ],
+  "h2": [
+   "Le tue carte",
+   "Carta di debito Postepay **** 7890",
+   "Operazioni veloci",
+   "Elenco movimenti"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content hidden-xs",
+    "id": "content-filter"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-payment-00",
+   "cards-payment-01",
+   "cards-payment-02",
+   "cards-payment-03",
+   "cards-default-icon-09",
+   "cards-default-icon-09",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02"
+  ],
+  "cta": [
+   "Lorem ipsum",
+   "Lorem ipsum",
+   "Vedi tutti",
+   "Cerca operazioni Lorem ipsum",
+   "Vai alla sezione Sconti sul canone Lorem ipsum"
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/conti.shtml": {
+  "pagina": "/pages/posteit-area/private/myposte/bpol/conti.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "default-logged"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Conti",
+  "sottotitolo": null,
+  "breadcrumb": [
+   "My Poste",
+   "Conti",
+   "Lorem ipsum",
+   "Lorem ipsum"
+  ],
+  "h2": [
+   "Conto BancoPosta 000398268",
+   "Operazioni veloci",
+   "Elenco movimenti"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-filter"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-icon-09",
+   "cards-default-icon-09",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02",
+   "cards-default-02"
+  ],
+  "cta": [
+   "Lorem ipsum",
+   "Lorem ipsum",
+   "Vedi tutti",
+   "Cerca operazioni Lorem ipsum",
+   "Vai alla sezione Sconti sul canone Lorem ipsum"
+  ]
+ },
+ "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml": {
+  "pagina": "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Prendi appuntamento",
+  "sottotitolo": "Prenota un appuntamento con un consulente di Poste Italiane.",
+  "breadcrumb": [],
+  "h2": [
+   "Scegli dove prenotare il tuo appuntamento",
+   "Hai bisogno di assistenza?"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content mb-4 mb-sm-5",
+    "id": "content-main"
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-default-appuntamento-up",
+   "cards-default-appuntamento-consulente",
+   "cards-default-icon-04",
+   "cards-default-icon-05",
+   "cards-default-icon-06"
+  ],
+  "cta": []
+ },
+ "/pages/posteit-area/login/login.shtml": {
+  "pagina": "/pages/posteit-area/login/login.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": null,
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": "app-flusso"
+  },
+  "footer": [
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Accedi",
+  "sottotitolo": "Sed adescevit ut MyPoste nunc aduviet ic ubisque registrato.",
+  "breadcrumb": [],
+  "h2": [
+   "Inserisci ut asescit credescentiam",
+   "Accedi più velocemente"
+  ],
+  "blocchi": [
+   {
+    "classe": "content",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-posteid"
+  ],
+  "cta": [
+   "Ipsum Business? Lorem qui Ipsum Business? Lorem qui",
+   "Registrati Registrati",
+   "Hai dimenticato le tue credenziali? Hai dimenticato le tue credenziali?"
+  ]
+ },
+ "/pages/posteit-area/iniziative/posteid/posteid.shtml": {
+  "pagina": "/pages/posteit-area/iniziative/posteid/posteid.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": false,
+   "fedbarResa": false,
+   "sitesMenu": false,
+   "navbar": null
+  },
+  "footer": [
+   "main",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Ciao Alfredo Cutolo",
+  "sottotitolo": "Gestisci la tua identità digitale uso professionale dell’Organizzazione",
+  "breadcrumb": [],
+  "h2": [
+   "Dati dell'dell’Organizzazione Lorem ipsum Stato attivo Data Attivazione 22/10/2024 Nome utente francesco.solfarolicamillocci@posteitaliane.it Nome utente francesco.solfarolicamillocci@posteitaliane.it Visualizza dati dell'dell’Organizzazione Dati dell'Operatore",
+   "Le tue credenziali SPID"
+  ],
+  "blocchi": [
+   {
+    "classe": "content bg-cyan mb-0",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content bg-cyan",
+    "id": "content-main"
+   }
+  ],
+  "include": [],
+  "cta": [
+   "Alfredo Cutolo Alfredo Cutolo",
+   "Visualizza dati dell'dell’Organizzazione",
+   "Gestisci Dati identità Operatore personali",
+   "Lorem ipsum secondary href",
+   "Sospendi le credenziali",
+   "Richiedi codice di sospensione immediata",
+   "Sospendi le credenziali",
+   "Richiedi codice di sospensione immediata"
+  ]
+ },
+ "/pages/posteit-area/iniziative/premium/premium.shtml": {
+  "pagina": "/pages/posteit-area/iniziative/premium/premium.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": false,
+   "sitesMenu": true,
+   "navbar": "landing"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Lorem ipsum",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Main pills Lead",
+   "Lorem ipsum",
+   "Domande frequenti",
+   "Domande test",
+   "Lorem ipsum dolor"
+  ],
+  "blocchi": [
+   {
+    "classe": "content content-multiwrap",
+    "id": "content-abstract-hero"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content mb-4 mb-sm-5",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-00",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-02",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-02",
+   "cards-reactive-basic-01",
+   "pills-campaign-alfa-00",
+   "pills-campaign-alfa-02",
+   "pills-campaign-alfa-01",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "cards-default-icon-00b",
+   "forms-example-00",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "pills-light-accordion-more"
+  ],
+  "cta": []
+ },
+ "/pages/posteit/approfondimento.shtml": {
+  "pagina": "/pages/posteit/approfondimento.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Moneygram tariffe",
+  "sottotitolo": "Commissioni per il trasferimento fondi all'estero in tempo reale.",
+  "breadcrumb": [
+   "Home privati",
+   "Moneygram",
+   "Moneygram tariffe"
+  ],
+  "h2": [
+   "Tariffe"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [],
+  "cta": []
+ },
+ "/pages/posteit/banner.shtml": {
+  "pagina": "/pages/posteit/banner.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste.it Homepage",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content content-multiwrap",
+    "id": "content-abstract-hero"
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-00"
+  ],
+  "cta": []
+ },
+ "/pages/posteit/brand.shtml": {
+  "pagina": "/pages/posteit/brand.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Postepay Lorem Ipsum",
+  "sottotitolo": "Semplicemente il futuro. Lorem, ipsum dolor sit amet.",
+  "breadcrumb": [],
+  "h2": [
+   "\" --> <!--#set var=\"h-cls\" value=\"",
+   "Servizi in evidenza",
+   "Servizi online utili",
+   "Catalogo prodotti",
+   "Scopri la nostra offerta",
+   "Notizie"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content slick-h-scroll",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-campaign-alfa-04",
+   "cards-default-icon-00a",
+   "cards-default-icon-00a",
+   "cards-default-icon-00a",
+   "cards-detailed-bg-02",
+   "cards-detailed-bg-02",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "pills-light-infotabs",
+   "pills-light-showcase-right",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news"
+  ],
+  "cta": [
+   "Vedi tutti",
+   "Vai alla sezione notizie"
+  ]
+ },
+ "/pages/posteit/documentale.shtml": {
+  "pagina": "/pages/posteit/documentale.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Trasparenza bancaria",
+  "sottotitolo": "Normativa in materia di trasparenza delle operazioni e dei servizi bancari e finanziari (Istruzioni di vigilanza della Banca d'Italia) relativi alle categorie di utenti Privati",
+  "breadcrumb": [
+   "Home privati",
+   "Trasparenza bancaria"
+  ],
+  "h2": [
+   "Beni e animali",
+   "Lorem Ipsum Sic",
+   "Excepteur sint sunt"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [],
+  "cta": []
+ },
+ "/pages/posteit/gamma.shtml": {
+  "pagina": "/pages/posteit/gamma.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Pacchi",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi"
+  ],
+  "h2": [
+   "Scegli il tuo pacco",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-detailed-recommended-01",
+   "cards-detailed-01",
+   "cards-detailed-levelrange-01",
+   "cards-detailed-bg-03",
+   "cards-detailed-bg-01",
+   "cards-detailed-bg-02",
+   "pills-light-description-01",
+   "pills-light-usefull-link-01"
+  ],
+  "cta": [
+   "Spedisci online",
+   "Scopri di più Scopri di più"
+  ]
+ },
+ "/pages/posteit/glossario.shtml": {
+  "pagina": "/pages/posteit/glossario.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Mutuo BancoPosta - Glossario",
+  "sottotitolo": "Il glossario contiene il significato dei principali termini comunemente utilizzati negli atti di concessione di un mutuo e di compravendita di un immobile.",
+  "breadcrumb": [
+   "Home privati",
+   "Mutui",
+   "Mutuo BancoPosta",
+   "Glossario"
+  ],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content display-pop",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": "content-main"
+   }
+  ],
+  "include": [],
+  "cta": []
+ },
+ "/pages/posteit/home.shtml": {
+  "pagina": "/pages/posteit/home.shtml",
+  "bodyId": "homepage",
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste.it Homepage",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [
+   "Cerca spedizioni",
+   "Servizi in evidenza",
+   "In primo piano",
+   "In primo piano",
+   "Notizie"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-abstract-hero"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop mb-0",
+    "id": null
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content slick-h-scroll",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-00",
+   "cards-bg-02",
+   "cards-bg-02",
+   "cards-picture-mosaic-01",
+   "cards-picture-stretch-mosaic-01",
+   "cards-picture-stretch-mosaic-01",
+   "cards-picture-mosaic-01",
+   "cards-picture-stretch-mosaic-01",
+   "cards-picture-stretch-mosaic-01",
+   "pills-campaign-alfa-04",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "cards-picture-stretch-02",
+   "cards-trendy-01",
+   "cards-trendy-02",
+   "cards-trendy-03",
+   "pills-light-media-object-01",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news",
+   "cards-default-news"
+  ],
+  "cta": [
+   "Vedi tutti",
+   "Vai alla sezione notizie"
+  ]
+ },
+ "/pages/posteit/menu.shtml": {
+  "pagina": "/pages/posteit/menu.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "Poste Delivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online",
+   "Scopri di più Scopri di più"
+  ]
+ },
+ "/pages/posteit/milano-cortina.shtml": {
+  "pagina": "/pages/posteit/milano-cortina.shtml",
+  "bodyId": "homepage",
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info-milano-cortina",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste.it Homepage",
+  "sottotitolo": null,
+  "breadcrumb": [],
+  "h2": [],
+  "blocchi": [
+   {
+    "classe": "content content-multiwrap",
+    "id": "content-abstract-hero"
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "content-hero-00"
+  ],
+  "cta": []
+ },
+ "/pages/posteit/scheda-concept-a01-elenco.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a01-elenco.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": false,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Spedisci online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a02-elenco-np.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a02-elenco-np.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": false,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Conto BancoPosta",
+  "sottotitolo": "Un conto corrente, tante opzioni che danno valore alle tue esigenze.",
+  "breadcrumb": [
+   "Home privati",
+   "Conti correnti",
+   "Conto BancoPosta"
+  ],
+  "h2": [
+   "Scegli l'opzione",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01"
+  ],
+  "cta": [
+   "Spedisci online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a03-tabella.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a03-tabella.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Creami EXTRA WOW 50",
+  "sottotitolo": "La convenienza si fa WOW",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online",
+   "Acquista con operatore Acquista con operatore"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a04-base.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a04-base.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": false,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Offerta Luce e Gas",
+  "sottotitolo": "Scegli l'opzione rata fissa e paghi ogni mese per luce e gas la stessa cifra in bolletta.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a05-boxed.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a05-boxed.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Creami EXTRA WOW 300",
+  "sottotitolo": "Esclusiva online",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-a06-promo.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-a06-promo.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": false,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a mode-promo",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Spedisci online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b01-elenco.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-b01-elenco.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "Poste Delivery Standard"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online",
+   "Scopri di più Scopri di più"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b02-elenco-np.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-b02-elenco-np.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Spedisci online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b03-tabella.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-b03-tabella.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Creami EXTRA WOW 50",
+  "sottotitolo": "La convenienza si fa WOW",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b content-bg mode-light bg-color-custom-04 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online",
+   "Acquista con operatore Acquista con operatore"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b04-boxed.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-b04-boxed.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "Creami Extra wow 50",
+  "sottotitolo": "Lorem ipsum dolor sit, amet consectetur adipisicing elit.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b content-bg mode-light bg-color-custom-02 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online"
+  ]
+ },
+ "/pages/posteit/scheda-concept-b05-base.shtml": {
+  "pagina": "/pages/posteit/scheda-concept-b05-base.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Passa al contenuto principale",
+   "Passa all'help",
+   "Passa al footer di pagina"
+  ],
+  "h1": "PosteMobile Creami WOW",
+  "sottotitolo": "300 GIGA a 8,99€ - Chiamate e SMS a 18cent/min/SMS. Esclusiva online.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "h2": [
+   "L'offerta",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-b mode-promo content-bg mode-light bg-color-custom-05 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content display-pop content-multiwrap",
+    "id": "content-main"
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ],
+  "cta": [
+   "Acquista online"
+  ]
+ },
+ "/pages/posteit/scheda-default.shtml": {
+  "pagina": "/pages/posteit/scheda-default.shtml",
+  "bodyId": null,
+  "header": {
+   "classe": "sticky",
+   "fedbarNelMarkup": true,
+   "fedbarResa": true,
+   "sitesMenu": true,
+   "navbar": "default"
+  },
+  "footer": [
+   "info",
+   "extra"
+  ],
+  "skipLink": [
+   "Vai al contenuto principale",
+   "Vai all'help lorem ipsum",
+   "Menu di navigazione",
+   "Vai al footer di pagina"
+  ],
+  "h1": "Poste Delivery Standard",
+  "sottotitolo": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "h2": [
+   "Vantaggi",
+   "Scegli l'opzione",
+   "Lorem ipsum title",
+   "Lorem ipsum title",
+   "Dolor amet mea",
+   "Lorem ipsum",
+   "Lorem ipsum title",
+   "Lorem ipsum title"
+  ],
+  "blocchi": [
+   {
+    "classe": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": "content-main"
+   },
+   {
+    "classe": "content content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content display-pop",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   },
+   {
+    "classe": "content",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description",
+   "cards-reactive-03",
+   "cards-reactive-03",
+   "cards-reactive-03",
+   "pills-light-infotabs",
+   "pills-light-wizard-01",
+   "pills-light-showcase-left",
+   "pills-light-showcase-right",
+   "pills-light-accordion-more",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "pills-light-description-01",
+   "pills-light-usefull-link-01",
+   "pills-campaign-alfa-00",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-01",
+   "cards-reactive-basic-01",
+   "pills-campaign-alfa-02",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "cards-picture-01",
+   "pills-campaign-alfa-01",
+   "pills-light-wizard-02",
+   "pills-light-wizard-03",
+   "cards-bg-01"
+  ],
+  "cta": [
+   "Spedisci online"
+  ]
+ }
+}

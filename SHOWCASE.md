@@ -97,6 +97,33 @@ Sonda su **tutte e 54 le pagine** (`scratchpad/sonda-scheletro.mjs` →
 > l'etichetta (`#0047BB` → `#4270E4`, più la sottolineatura) e l'anello
 > (`outline: 3px solid #E47701`).
 
+### Quale header e quale footer, per ogni pagina — censito, non indovinato
+
+`tools/estrai_pagina.py --tutte` legge gli include di testata e piede delle 54
+pagine (`scratchpad/pagine-contenuti.json`). Questa tabella evita di ri-derivare
+l'`area` pagina per pagina, ed è dove si sbaglia più spesso:
+
+| include navbar | header | include footer | Footer | pagine |
+|---|---|---|---|---|
+| `navbar-content-default` | `area=public`, `logged-user=no` | `footer-content-info` | `area=pubblica` | 31 |
+| `navbar-content-default-logged` | `area=my`, `logged-user=yes` | `footer-content-main` | `area=privata-…` | 6 |
+| `navbar-content-app` | `area=vol` | `footer-content-main` | `area=privata-…` | 4 |
+| `navbar-content-app-flusso` | `area=vol` | `main` (vol-01) / **solo `extra`** (login) | — | 2 |
+| `navbar-content-landing` | `area=public` + **`show-top-bar=false`** | `main` / `info` | — | 2 |
+| `navbar-content-default` | `area=public` | `footer-content-info-milano-cortina` | **`Footer-MiCo`** | 1 |
+
+`footer-content-extra` c'è **sempre**: è la barra in fondo, non un'alternativa. La
+parte variabile è `info` / `main` / `info-milano-cortina` / niente — e «niente»
+capita su due pagine sole, `login` e `banner`, che hanno il solo piede minimo.
+
+> **La fedbar può essere nel markup e non essere resa.** `landing.shtml` e
+> `premium.shtml` la portano su `class="content hide"`: un censimento che cerca la
+> stringa `content-fedbar` risponde «c'è» ed è falso. È il motivo per cui l'ambito
+> «landing» si esprime col booleano `show-top-bar=false` e non con un componente
+> proprio. L'estrattore riporta `fedbarNelMarkup` **e** `fedbarResa` separati apposta:
+> quando due colonne possono discordare, tenerle distinte è ciò che rende il dato
+> riusabile invece che una trappola.
+
 ### La forma di `<main>`
 
 `<main>` tiene una **sequenza piatta di blocchi `.content`** — non un contenitore
@@ -309,6 +336,51 @@ motivo va scritto perché costa ore ritrovarlo.
 > `Sottotitolo` di `hero/intro` si impostano in una sola `setProperties` — motivo in
 > più per cui il difetto dei riferimenti persi (§4) è caro: senza property esposte,
 > ogni testo costa una chiamata.
+
+## 4-ter. La ricetta per costruire una pagina — da seguire, non da reinventare
+
+Otto passi. Chi ne salta uno produce una pagina che sembra giusta e non lo è.
+
+1. **Leggi il markup della pagina**, non solo il CSS: `<main>` e i suoi `.content`,
+   e gli `includes-da/object/*` che include. Il file
+   `scratchpad/concept-contenuti.json` è l'esempio di che cosa estrarre.
+2. **Misura dal DOM renderizzato** ciò che non è già in `SHOWCASE.md` §2:
+   `python3 tools/ssi_inline.py /pages/… __x.html`, `python3 -m http.server 8077`
+   dentro `kit_posteit_current`, poi Playwright. Mai leggere il CSS e dedurre.
+3. **Frame di pagina** dentro la sezione dello showcase, largo 1200, con **modo
+   esplicito su ogni collection da cui dipende il contenuto** — `Responsive=lg` e,
+   sulle pagine `display-pop`, anche `Typography Variant=pop`.
+4. **Istanza di `layout/page-shell`**, e nei suoi tre slot: `header` con l'`area`
+   giusta, la sequenza dei blocchi, `Footer` con l'`area` giusta.
+5. **Un `layout/content` per ogni `.content` del kit**, e dentro un
+   `layout/content-wrap` per ogni fascia. Lo sfondo va sul wrap. L'ultimo blocco
+   prende `component/main/section/last-padding-bottom`.
+6. **Niente numeri a mano.** Se una misura non ha un token, si crea il token con la
+   riga di `core.css` nella descrizione. Le colonne stanno su `tech/grid/width/*`.
+7. **Contenuti veri del kit**, non quelli di default dei componenti. È la differenza
+   fra una pagina d'esempio e un segnaposto.
+8. **Cancello**: screenshot a scala 1 del frame confrontato col kit renderizzato
+   alla stessa larghezza; sezione con margine 80 sui quattro lati; zero frame grezzi
+   che disegnano qualcosa.
+
+> **Scrivere testo dentro le istanze: una scrittura per pagina, tutte le pagine
+> nella stessa chiamata.** Dentro un'istanza la prima scrittura invalida gli id di
+> tutto il sottoalbero (§4-bis), ma **frame diversi sono sottoalberi diversi**.
+> Quindi non si itera sui campi di una pagina: si itera sulle **pagine** a campo
+> fisso. Dieci pagine costano tre chiamate invece di trenta. È la forma
+> «un indice per chiamata» del §6c della skill, applicata all'asse giusto.
+
+> **Ancora un percorso, mai un nome.** Il selettore della CTA scritto
+> `p.endsWith('/wrap/wrap/label')` ha pescato il bottone «Assistenza» dell'header su
+> sette pagine: nell'albero di una pagina intera i nomi si ripetono, e il primo che
+> matcha è quello dell'intestazione. Ancoralo a un antenato che discrimini
+> (`/btn-container/`) **e stampa sempre il valore di partenza**: è ciò che ha reso
+> il ripristino una chiamata sola invece di una ricostruzione.
+
+> **Cambiare una property VARIANTE ri-semina il contenuto degli slot.** Impostare
+> `concept=b` su `hero/intro` riporta l'advantage al default della nuova variante,
+> quindi i testi vanno scritti **dopo** i cambi di variante, mai prima. Il tell è
+> aritmetico: pagine diverse con altezze identiche.
 
 ## 5. Aperto, in ordine
 
