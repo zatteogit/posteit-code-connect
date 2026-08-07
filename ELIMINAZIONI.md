@@ -10153,3 +10153,55 @@ Duplicati veri che restano, tutti con i due lati vivi e quindi da decidere, non 
 `component/object-related/heading` = `body/medium/semibold`;
 `component/table/caption-body` = `component/card/card-content-p` = `body/medium/regular`;
 `component/button/label/xs` = `component/link/sm` (+ la coppia hover).
+
+## Atto 154 — Sei stili fusi, e la tavola che finalmente dice la verità (07/08)
+
+Eseguite le fusioni decise dall'utente. **57 → 51 stili di testo.**
+
+| tolto | ripuntato su | consumatori spostati |
+|---|---|---|
+| `component/link/md` | `body/medium/semibold` | 50 |
+| `component/table/caption` | `body/medium/semibold` | 15 |
+| `component/object-related/heading` | `body/medium/semibold` | 1 |
+| `component/card/card-content-p` | `body/medium/regular` | 70 |
+| `component/table/caption-body` | `body/medium/regular` | 15 |
+| `component/offcanvas/title` | `heading/large` | 2 |
+
+**153 nodi** ripuntati su otto page, con una guardia che rifiuta se sorgente e destinazione non
+rendono identiche — quindi resa zero per costruzione. Prima di cancellare, un secondo giro su
+**tutte** le page (Cover e `.backup` comprese) per contare i residui: zero. E le **quattro
+righe della tavola dei campioni** degli stili spariti sono state rimosse insieme a loro: uno
+stile cancellato che lascia la sua riga produce uno specimen orfano, cioè documentazione che
+mente.
+
+### Le etichette della tavola erano sbagliate su 23 righe su 44
+
+Rigenerate **dai legami**, non a mano. Il difetto che le aveva rese incredibili era visibile a
+occhio nudo e nessuno l'aveva visto: `heading/large` e `heading/extralarge` portavano
+**la stessa identica riga** — «responsive: xs 28 · sm 28 · md 36 · lg 36» — cioè due stili
+diversi documentati come se fossero lo stesso. Ora dicono `28/42 costante` e
+`xs 28/42 · sm 28/42 · md 36/44 · lg 36/44 · pop: … lg 48/56`.
+
+> **Ho sbagliato il generatore al primo colpo, e il rapporto me l'ha detto.** La prima versione
+> ometteva il `tracking` (che le vecchie etichette avevano) e risolveva tutto al modo
+> `default`, quindi su `heading/extralarge` scriveva «lg 36» tacendo che a `pop` fa 48. Cioè
+> stavo sostituendo un'etichetta stale con una **incompleta**: meno falsa e meno utile. La
+> seconda versione stampa il tracking e aggiunge il ramo `pop` **solo dove differisce**.
+> Un'etichetta derivata è meglio di una scritta a mano solo se deriva da *tutte* le dimensioni.
+
+### E la tavola, riscritta, ha denunciato una cosa che nessun censimento aveva trovato
+
+Cinque stili di componente **reagiscono a `pop` senza averne motivo nel kit**:
+`component/pricing/price-detail-cent` (24/26 → 28/26), `component/pricing/offer-value`,
+`component/accordion/heading-checked` (24/36 → 28/42, mentre `.panel-title` misura **16/30
+costante**), `component/data/title-md`, `component/link/lg{,-hover}`. Ereditano il ramo pop da
+`variant/heading/*/medium`, cioè dal token che nell'atto 152 avevo deciso di **non** toccare
+proprio perché lo condividono. La decisione resta giusta e il difetto pure: → PIANO.
+
+`body/large/{regular,strong}` compaiono nella stessa lista ma sono **corretti**: il kit dà
+`.fs-large` a 20/28 e `.display-pop .fs-large` a 24/36 (core.css:14403-14408).
+
+> **Una tavola dei campioni non è documentazione: è un test.** Finché le etichette erano
+> scritte a mano dicevano quello che qualcuno credeva; derivate dai legami, hanno smesso di
+> descrivere e hanno cominciato a **misurare** — e la prima cosa che hanno misurato è un asse
+> che non doveva esserci.
