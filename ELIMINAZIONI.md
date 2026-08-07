@@ -9273,3 +9273,40 @@ provate, e falso della conclusione.
 Chiuso di conseguenza anche l'override che avevo lasciato sulle 23 istanze: era legato a
 `color/neutral/10`, cioè **nero su nero** appena il tema passava a dark. Un rimedio
 applicato al posto sbagliato regge finché non cambia la dimensione che non stavi guardando.
+
+## Atto 137 — Tre commenti che erano tre ordini di disegno (07/08)
+
+Giro sui commenti rimasti aperti. Tre su quattro erano **z-order**, cioè la stessa classe
+di difetto vista da tre punti diversi.
+
+- **«La curvatura dovrebbe sovrapporsi all'immagine e non il contrario».** Vero: nel kit i
+  due pseudo-elementi hanno `z-index: 2`. In Figma l'ordine dei figli *è* l'ordine di
+  disegno, e `sagoma-ellittica` stava all'indice 0, cioè dietro. Spostata in coda nelle due
+  varianti che ce l'hanno (`a-promo/xs` e `b/xs`; `concept-a` puro non ce l'ha, ed è giusto
+  — il kit la mette solo su `concept-b` e su `concept-a.mode-promo`).
+- **«Il testo viene tagliato dal bg».** Il cerchio celeste di Concept A ha `z-index: -1` e
+  sta **dietro** al testo; da me lo copriva. La causa è più interessante del rimedio:
+  nell'ordine DOM del kit la colonna immagine viene **prima** di quella del testo, e
+  `col-sm-push-7`/`col-sm-pull-5` invertono la **posizione**, non l'ordine di disegno. In un
+  auto-layout Figma le due cose coincidono. Rimedio: la colonna immagine diventa
+  `layoutPositioning: 'ABSOLUTE'` e va all'indice 0 — fuori dal flusso, quindi la posizione
+  non cambia, e in fondo alla pila di disegno. A xs non serve (l'immagine sta sopra il
+  testo) e in Concept B nemmeno (lì il testo precede l'immagine anche nel DOM).
+
+> **`push`/`pull` di Bootstrap sono un inganno per chiunque traduca in auto-layout.**
+> Scambiano dove una colonna *appare* lasciando intatto **quando viene disegnata**. Un
+> sistema in cui ordine e posizione sono la stessa cosa non può rendere tutti e due, e la
+> differenza si vede solo dove due colonne si sovrappongono — cioè, in questo componente,
+> per gli ultimi 46px di una riga di sottotitolo.
+
+- **«Le anteprime vanno fatte con tutte le casistiche di contenuto».** Il contenuto di uno
+  SLOT dentro un'istanza è read-only via Plugin API — ma **cambiare la variante
+  dell'istanza che ci sta dentro è un'altra cosa**, e tiene (verificato in call separata).
+  Aggiunto un blocco `anteprima — le 5 casistiche nello slot (lg)` con i cinque riempimenti
+  dentro l'intro vera, invece che solo nella colonna dei template.
+
+- **«Se sono superati li devi eliminare».** Eseguito: le quattro `hero/scheda-prodotto/*` e
+  la sezione «Deprecati» sono **cancellate**. Verificato prima con `getInstancesAsync` per
+  variante (che vede i ghost): **0 istanze su 12 varianti**, e dopo: zero residui e zero
+  istanze orfane in tutto il file. Resta detto che la library è pubblicata e la verifica
+  copre solo questo file.
