@@ -38,6 +38,11 @@ Fuori dall'indice ma nel kit: `milano-cortina` e le **quattro pagine
 sono la sorgente delle 24 famiglie «solo demo» del Ciclo demo, non materiale per
 «Pagine di esempio».
 
+> **Le pagine d'esempio sono 50, non 44.** Ho ripetuto «44» per mezzo ciclo: era il
+> conteggio delle voci elencate nelle card dell'indice, non delle pagine. Il numero
+> vero è `54 file .shtml − 4 ui-elements = **50**`. Conta perché è il denominatore di
+> ogni percentuale di copertura che scriveremo dopo.
+
 ### Che cos'è una «sezione», nel vocabolario del kit
 
 `includes-da/object/` — **124 file**, che sono le sezioni che il CMS compone.
@@ -544,6 +549,48 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > `tech/container/min-width`, e continuavano a imporre la larghezza del container a
 > ogni istanza dentro `col-10`. Il censimento aveva letto i due campi che sospettavo,
 > non tutti quelli che governano la stessa cosa. Ora sono slegate.
+
+**Dal gruppo Login · Assistenza** — 4 pagine, e il censimento che rende azionabile il Footer
+- ✅ **`Card/simple/default` aveva un clamp incoerente**: `minWidth` → `tech/container/min-width`
+  risolve **1164** a lg mentre `maxWidth` → `content/col-12` risolve **1140**, cioè
+  **min > max** — e il gemello `Card/simple/icon` porta il solo maxWidth. Rimosso. Prima
+  della rimozione tutte le **86 istanze** leggevano 1164/964/744/336, cioè il clamp; dopo
+  sono riemerse le larghezze vere già scritte sotto (364, 558, 348, 297, 224, 217). Il
+  clamp le stava mascherando: la rimozione **corregge** 86 istanze, non le sposta a caso.
+- ✅ `abstract/login`: mancavano il `margin-top: 24` dell'`h1` e gli 8+8 attorno al link.
+  A lg passa da **184 a 224**, che è esattamente il kit.
+- ✅ `hero/intro`: il `min-height` di `.concept-a` era letterale; ora lega
+  `component/abstract/concept-a/min-height` = 310·**240**·310·310.
+- 🔴 `Card/call/default` ha lo stesso clamp `min == max` (720/940/1140): la card non è
+  collocabile in una colonna più stretta. Espone inoltre solo `title`.
+- 🔴 `Card/simple/icon` con `CTA-on-title=true`: la property TEXT `heading` **non pilota
+  niente** — il titolo è un'istanza `link/default` con la sua etichetta. `setProperties`
+  torna senza errore e non cambia nulla. **È esattamente la riga che il censimento
+  `cablaggio.js` aveva marcato «incoerente» su 6 varianti su 12**: due strade
+  indipendenti, stessa conclusione.
+
+> **Il Footer, censito per davvero.** Sulle 50 pagine d'esempio: **32 `info+extra`,
+> 19 `main+extra`, 3 `extra` sola** (login, banner, milano-cortina). Da qui i tre
+> difetti, tutti misurati:
+> 1. `area=privata-…` rende **solo** la fascia extra: manca `footer-content-main`
+>    (fascia gialla h **80** a 1200, logo + social bar) che le 19 pagine `main+extra`
+>    rendono. **La descrizione del set dichiara «footer-content-main.html +
+>    footer-content-extra.html»: è falsa.**
+> 2. la fascia extra è **56** a md contro i **96/97** misurati — manca il logo «Crescere
+>    sostenibili» a sinistra, e i margini verticali sono 16/16 invece di 24/24. Questo
+>    colpisce **tutte** le pagine, non solo le private.
+> 3. la terza composizione (`extra` sola) **non ha un valore d'asse**: oggi login e
+>    recupero-credenziali sono costretti alla stessa variante pur rendendo piedi diversi.
+>
+> Delta misurati: −41 (login), −68 (assistenza-home e chiamaci, e le sei Cerca),
+> −121 (recupero-credenziali e le cinque Form). **È lo scarto d'altezza singolo più
+> grande di tutto il ciclo**, ed è l'unico difetto che tocca ogni pagina costruita.
+
+> **Una deduzione dal CSS smentita dalla misura, prima di scrivere.** Il `min-height` di
+> `.concept-a` letto dal CSS dava 310 a tutte le bande; misurato dal DOM dà **240 a sm**,
+> perché `core.css:13752` lo riscrive. Il valore che stava già in Figma era quello giusto.
+> Il costo del metodo — misurare invece di dedurre — qui è stato *non* introdurre un
+> difetto in un componente sano.
 
 **Trappole API nuove, da aggiungere alla skill**
 
