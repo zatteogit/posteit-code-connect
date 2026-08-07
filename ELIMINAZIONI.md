@@ -8712,3 +8712,59 @@ margine 80 su tutti e quattro i lati.
 > trovata», che è la stessa risposta che darebbe se non l'avessi mai creata. **Un rollback
 > silenzioso e un no-op sono indistinguibili dal risultato**: dopo un errore, rileggere lo
 > stato prima di ri-eseguire, sempre.
+
+## Centotrentunesimo (07/08): il chip «Ricevuta», e l'annidamento che si inverte
+
+Chiusa la voce «migrare `myposte-bacheca-lg/-sm` su Box-Rack + list/file/item». Le due
+varianti stavano dentro `.building-blocks/advantage-detail-spec/boxed`, dove non c'entrano
+niente: il `boxed` è **un riquadro col bordo e due righe di testo**, quelle due erano
+**una pillola azzurra piena con icona e una sola etichetta**. Nessuna proprietà in comune
+oltre al raggio 8.
+
+### Che cosa rende davvero il kit
+
+`bacheca.shtml:283`, e identico in `right-side-offcanvas-bacheca.html:128` e `:213` e in
+`pills-light-genericform-tile.html:738`:
+
+```html
+<div class="box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5">
+  <div class="box-body"><ul class="list-file list-black m-0">
+    <li class="list-file-excel"><a href="#">Ricevuta 2</a></li>
+  </ul></div></div>
+```
+
+Misurato dal DOM a 375·768·992·1200: **162,23 × 46 a tutte e quattro**, nessuna regola
+responsive. Padding `8/32/8/16` (`py-2 pe-5` più i 16 di `.box-rack`), fondo `#F2F8FF`,
+raggio 8, hug perché `inline-block`. Il titolo è un `<a>` 16/24/400 **#1A1C1E** senza
+sottolineatura, con `padding-left: 35` = 24 di icona più 11 di distacco.
+
+> **La stessa coppia di classi, annidata al contrario, è un altro componente.** In
+> `list/file/item` il `.box-rack` sta **dentro** il `<li>` — riga a tutta larghezza, padding
+> 16, titolo blu, bottone di download. Qui il `.box-rack` **avvolge** la `<ul>`. Non è una
+> variante da aggiungere a quella famiglia: nessuna variante può invertire un annidamento.
+> Costruito `box-message/rack/file` **12377:10458** (page Containment, sezione Boxes), che
+> torna al pixel: 16+24+11+79,23+32 = 162,23 e 8+30+8 = 46.
+
+> **Stessa classe, due glifi: decide l'antenato.** `li.list-file-excel a` prende
+> `076a-description-m-primary33` — il documento **blu** — ma dentro `.list-file.list-black`
+> (core.css:11093-11140) prende `076a-description-m`, il **nero**. La descrizione di
+> `.icon/link/document` citava `bacheca.shtml:285` come markup di produzione del glifo blu:
+> quella riga rende il nero. Corretta.
+
+### Il conto
+
+7 istanze migrate con `swapComponent` (6 `-lg` e 1 `-sm`), testo «Ricevuta 2» rimesso con
+una traversata **fresca** — lo swap rigenera gli id annidati. L'unica `FILL` è tornata
+**HUG**: il kit è `inline-block`, non si stira mai. Poi le due varianti sono state rimosse
+con la guardia «zero istanze residue», e il set `boxed` è passato da 4 varianti a **2**,
+cioè esattamente ciò che il kit distingue: una classe e un booleano.
+
+> **`myposte-bacheca-sm` non aveva un'ancora affatto.** Le tre occorrenze del kit portano
+> classi **identiche** e rendono 162,23 × 46 a ogni larghezza: la «versione piccola» era
+> inventata. Non serviva confrontarla col grande — bastava contare le rese: **una**.
+
+Osservazione minore, verificata su un glifo solo: lo sprite del kit
+(`076a-description-m.svg`) **non dichiara `fill`**, quindi rende `#000000`, mentre il main
+remoto della library disegna `#1a1a1a`. Ventisei valori su un canale, invisibili in pratica;
+e siccome le icone vengono sempre dalla library esterna, è una cosa da **segnalare a chi la
+possiede**, non da correggere qui.
