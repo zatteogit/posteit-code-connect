@@ -10205,3 +10205,60 @@ proprio perché lo condividono. La decisione resta giusta e il difetto pure: →
 > scritte a mano dicevano quello che qualcuno credeva; derivate dai legami, hanno smesso di
 > descrivere e hanno cominciato a **misurare** — e la prima cosa che hanno misurato è un asse
 > che non doveva esserci.
+
+## Atto 155 — I link grandi non mancavano, e le icone si escludono per struttura (07/08)
+
+### `.btn-xs` e `link/sm`: il kit ha un elemento solo
+
+Misurato: la label di `.btn.btn-xs.btn-primary` è **14/30 peso 600**, identica alle due
+larghezze. `component/link/sm` aveva gli stessi identici valori e **non ha ancora nel kit** —
+non esiste nessun `.link-sm`. Il dubbio dell'utente («in realtà siano entrambi xs o sm») ha una
+risposta che viene dal kit e non dalla nomenclatura: **c'è un elemento solo**, ed è la label di
+un `.btn-xs`.
+
+Fusi `component/link/sm` → `component/button/label/xs` e la coppia hover. I loro unici
+consumatori erano le due righe della tavola dei campioni, rimosse insieme agli stili.
+**51 → 49 stili di testo.**
+
+> Resta la nota di vocabolario, che è vera e non si risolve fondendo: **14px si chiama `small`
+> nella scala del body e `xs` in quella dei controlli.** I due sistemi di nomi non si
+> incontrano, e finché convivono ogni «xs» va letto chiedendo *di quale scala*.
+
+### I link grandi: non manca lo stile, manca l'uso
+
+L'utente: «secondo me manca uno stile per i link grandi, usati anche nei titoli di una variante
+card reactive». Misurato dal kit — `cards-reactive-02.html` ha un **link dentro l'h3**:
+
+```
+h3.cards-text-heading      20/30 · w600 · #1A1C1E
+  └ a                      20/30 · w600 · #0047BB · nessuna sottolineatura · 1 icona
+```
+
+Cioè **`component/link/lg` esatto** (20/30 Semi Bold, senza underline), che esiste già e ha
+consumatori **solo sulla tavola dei campioni**. Non manca lo stile: manca chi lo usa. Il titolo
+della card reactive è il suo consumatore naturale, e con lui la famiglia `link/*` smette di
+essere speculativa.
+
+### Le due icone accese insieme: il modo esiste già in casa
+
+Censite le nove famiglie di Action che hanno property d'icona. **Una sola** può accenderne due:
+`link/default`, con `Has Leading Icon` **e** `Has Trailing Icon`, entrambi BOOLEAN e quindi
+indipendenti per costruzione — in Figma due booleani non si escludono, nessuna proprietà lo
+può imporre.
+
+Le altre otto sono già a posto, e **due di loro hanno esattamente la forma giusta**:
+`button/text/on-white` e `button/text/on-light` usano `Has Icon` (BOOLEAN, la presenza) +
+`Icon Position` (VARIANT `default | trailing`, la posizione). Una variante ha un valore alla
+volta: l'esclusione non è una convenzione da rispettare, è una proprietà della struttura.
+
+Rimedio da applicare a `link/default`: sostituire i due booleani con `Has Icon` + `Icon
+Position` (`leading | trailing`), che porta il set da 2 a 4 varianti. **Non eseguito qui**
+perché tocca i template Code Connect che leggono `Has Leading Icon`: il template va riscritto
+nello stesso commit, altrimenti `getBoolean` su una property inesistente torna `undefined`
+senza dire niente. → PIANO, con la nota che il modello da copiare è nello stesso file.
+
+> **Quando l'API non sa imporre un vincolo, la risposta non è la disciplina: è cambiare il
+> tipo.** Due booleani mutuamente esclusivi sono un invariante che nessuno può far rispettare;
+> un asse variante con due valori è lo stesso invariante reso impossibile da violare. E il modo
+> di scoprirlo non è stato ragionarci: è stato **censire le famiglie sorelle e trovarne due che
+> il problema non ce l'hanno**.
