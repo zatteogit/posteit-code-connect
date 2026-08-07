@@ -505,6 +505,46 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > la descrizione del set distingue i tre toni: chi legge solo il nome della classe nel
 > markup sbaglia banda.
 
+**Dal gruppo Cerca** — 6 pagine
+- ✅ **`abstract/search` era sbagliato a tutti e quattro i modi**: padding fisso 80/80 e
+  nessun livello `col-structure`, rendeva **278·278·280·280** contro i **182·198·200·220**
+  misurati. Corretto alla sorgente con due nodi nuovi e sei token; le 7 istanze
+  preesistenti stanno tutte su `.backup`. Aggiunta anche la property `Titolo`, che non
+  c'era (il placeholder diceva `placeholder-text`).
+- ✅ `List/Default family=arrow-large`: lo slot `Items` era diventato un **FRAME** — e la
+  conseguenza non è cosmetica, un'istanza non può ricevere figli fuori da uno slot,
+  quindi quella variante era **inusabile**. Riparata.
+- ✅ `.building-blocks/list/item family=arrow-large`: il TEXT `Label` aveva perso il
+  riferimento alla property. Prova diretta: dieci link rendevano tutti «Voce elenco» pur
+  con `setProperties` andato a buon fine. **Stessa firma di `hero/intro`.**
+- 🔴 `Tile/Default layout=fixed`: `Content` è un FRAME, non uno SLOT (non riparato).
+- 🔴 **`Table/Default`: la property SLOT `Caption` è cablata su ZERO varianti su quattro.**
+- 🔴 `.building-blocks/list/item`: `link=yes` esiste solo per `family=check`, mentre nel
+  kit ogni voce `list-arrow` è un `<a>`.
+
+**Dal gruppo Scheda prodotto e supporto** — 4 pagine
+- ✅ **`abstract/default-12col` e `-6col`: `has button=false` lasciava una fascia vuota di
+  52 + 32 di gap.** Il booleano spegneva i due bottoni ma non il frame contenitore, che
+  non aveva riferimenti. Censite prima: **8 istanze, tutte con `has button=false`**,
+  tutte con gli 84px fantasma — comprese tre pagine vive costruite da altri.
+- ✅ `Card/simple/default`: il padding di `.panel-wrap` era fisso a 16, cioè il valore del
+  **solo xs** (`core.css:11034` e `:13168`). Tokenizzato. Aggiunto anche il booleano
+  `has CTA`, che mancava: il kit rende `.panel-cards-default` anche senza `.panel-footer`.
+- ✅ `.building-blocks/table/row-bordered` partiva da `columns=3`; il kit ne rende **due**
+  su `approfondimento`. Aggiunte 6 varianti `columns=2`.
+- 🔴 **`tab/tab` è 47 dove il kit rende 73,8**: la voce è 42 contro 46,8 (label 20 invece
+  di 22,857, padding 8 invece di 12) e manca il `padding-bottom: 24` dell'`ul`. Vale
+  −26,8 per ogni barra, su glossario e documentale.
+- 🔴 `abstract/default-12col`: il container interno è 1152 dove il kit dà 1140 — porta
+  `paddingLeft: 12` e nessun `paddingRight`.
+
+> **Togliere un vincolo non libera una misura se un secondo portatore la tiene.** Il
+> 07/08 avevo tolto da `main-pills` il clamp `min == max` credendo di aver liberato la
+> larghezza; tutte e dodici le varianti avevano **anche `width` legata** a
+> `tech/container/min-width`, e continuavano a imporre la larghezza del container a
+> ogni istanza dentro `col-10`. Il censimento aveva letto i due campi che sospettavo,
+> non tutti quelli che governano la stessa cosa. Ora sono slegate.
+
 **Trappole API nuove, da aggiungere alla skill**
 
 > **`skipInvisibleInstanceChildren` è `true` per default in `use_figma`.** Mettere
@@ -518,6 +558,34 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > slot il nodo diventa `I<shell>;<slot>;<id>`. Ogni riferimento preso prima dell'append
 > va ricensito per traversata — ed è la ragione per cui in questo ciclo i nodi si
 > risolvono per **percorso di nomi**, mai per id conservato.
+
+> **Rimuovere i figli di uno SLOT: dalla coda funziona, dalla testa no.**
+> `slot.children[0].remove()` in ciclo invalida gli id dei rimanenti alla seconda
+> iterazione; `slot.children[len-1].remove()` li toglie tutti. E i figli **ereditati**
+> di uno slot dentro un'istanza annidata non si possono rimuovere affatto — ma si
+> possono **appendere**, e un solo append li materializza tutti in nodi reali,
+> dopodiché la rimozione funziona. È la stessa «materializzazione» che sblocca gli
+> override mutuamente esclusivi (§6a della skill), vista da un'altra porta.
+
+> **Anche una lettura diagnostica in fondo allo script è una lettura dopo la scrittura.**
+> `s.children.map(c => c.name)` messo in coda a uno script che aveva appena fatto un
+> append ha fatto fallire l'**intero** script — e siccome le chiamate sono atomiche, ha
+> annullato anche gli append riusciti. Il rapporto va costruito con quello che si sa
+> **prima** di scrivere, non riletto dopo.
+
+> ⚠ **Due osservazioni in tensione, e le tengo entrambe finché non le separo.** Un
+> gruppo riporta che le property vanno impostate **prima** dell'`appendChild`, mentre
+> il nodo è staccato; un altro che `setProperties` su un'istanza staccata **non
+> sopravvive** all'ingresso in uno slot, e che riapplicarlo *dopo* l'append funziona.
+> Sono due osservazioni reali su casi diversi (property VARIANT contro TEXT, genitore
+> normale contro SLOT): finché non è isolato quale delle due dimensioni discrimina, la
+> regola operativa è **verificare in una call separata dopo l'append**, che è l'unica
+> che copre entrambi gli esiti.
+
+> **Una scrittura diretta di `characters` su un TEXT governato da una property risponde
+> «unexpected error»**: si passa da `setProperties`. E `counterAxisAlignItems` non
+> accetta `STRETCH` (solo MIN/MAX/CENTER/BASELINE): l'equivalente è `layoutAlign =
+> 'STRETCH'` su ogni figlio.
 
 ## 5. Aperto, in ordine
 
