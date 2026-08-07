@@ -634,6 +634,47 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > accetta `STRETCH` (solo MIN/MAX/CENTER/BASELINE): l'equivalente è `layoutAlign =
 > 'STRETCH'` su ogni figlio.
 
+## 4-quinquies. Le quattro bande, e perché il confronto va fatto lì
+
+Costruite le quattro bande di `a01` (xs 414 · sm 768 · md 1024 · lg 1334 — i valori di
+`tech/viewport/default-width`) e confrontate col kit renderizzato alle stesse larghezze.
+Riferimento del kit, misurato, da non ri-derivare:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| header | 96 | 108 | 108 | 108 |
+| `#content-abstract` | 744 | 480 | 530,2 | 557 |
+| `.container` | 414 (fluido) | 744 | 964 | 1164 |
+| `#content-main` | 828 | 684 | 644 | 672 |
+| ultimo blocco | 98 | 114 | 114 | 114 |
+| footer | 541 | 443 | **597** | **597** |
+
+Verdetto: **header esatto a tutte e quattro** (delta 0), ultimo blocco esatto, e due
+difetti di **componente** che a una banda sola non si vedevano.
+
+> **Il Footer sbaglia in due direzioni opposte, e questo cambia la diagnosi.** Delta
+> misurati: **+119 a xs, +181 a sm, −69 a md e lg**. Finora il difetto era descritto
+> come «manca la fascia principale», che spiega solo il segno negativo. Le varianti xs e
+> sm sono invece **troppo alte**. Un difetto che cambia segno lungo l'asse non è una
+> mancanza: è una famiglia costruita a una banda e propagata alle altre. Va rimisurato
+> a tutte e quattro prima di ricostruirlo.
+
+> **L'advantage di `hero/intro` è corto di 28 a xs — e ci sono volute tre ipotesi
+> sbagliate per trovarlo.** La prima: «il breadcrumb è visibile dove il kit lo nasconde»
+> — falsa, nel componente è già `visible: false` a xs e sm. La seconda: «il sottotitolo
+> va a capo diversamente» — vera fra istanza e main (56 contro 84), ma è **contenuto
+> diverso**, non geometria: il main porta il testo di default, più lungo. Il difetto
+> vero sta sotto: con lo stesso testo del kit, `.building-blocks/abstract-advantage`
+> `template=elenco` rende **282 dove il kit rende 310**. Alle altre bande il kit dà
+> 286 · 276 · 276.
+>
+> Le due ipotesi cadute non sono tempo perso, sono il metodo che funziona: la prima è
+> caduta interrogando il componente invece dello screenshot, la seconda confrontando
+> istanza **e** main **e** kit invece di due soli dei tre. Confrontare l'istanza col
+> suo main dice se l'istanza è fedele al componente, mai se il componente è fedele al
+> kit — ed è l'errore che il 07/08 mi aveva fatto chiudere l'hero a lg come «esatto»
+> quando era corto di 49.
+
 ## 5. Aperto, in ordine
 
 1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
