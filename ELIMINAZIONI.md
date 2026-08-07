@@ -10026,3 +10026,46 @@ oggi, ruoli diversi — fonderli significherebbe che il giorno in cui il kit muo
 anche l'altro. Vanno **documentati**, non uniti. Gli altri due sono difetti veri:
 `heading/large` (sopra) e `component/card/phone-number-link` ≡ `heading/small-hover`, che è la
 stessa cosa detta due volte.
+
+## Atto 151 — Pulizia della tipografia, e il pop che non c'era (07/08)
+
+«Occhio sempre al pop», ha detto l'utente mentre misuravo. Aveva ragione due volte: una perché
+il pop cambia i numeri, e una perché **su `h2` non li cambia affatto** e io stavo per crederci.
+
+### L'`h2` del kit: la rampa è per breakpoint, non per variante
+
+Misurato su `scheda-default` e `brand` a **quattro larghezze**, riportando per ogni elemento se
+ha un antenato `.display-pop`:
+
+| | xs · sm · md | lg | peso |
+|---|---|---|---|
+| `h2` (con `.display-pop`) | 24/36/0,16 | 28/42/0,19 | 700 |
+| `h2` (**senza** `.display-pop`) | 24/36/0,16 | 28/42/0,19 | 700 |
+
+**Identici.** La regola `.display-pop *:is(.main-pills, .panel-cards-*) h2` esiste, sta dentro
+`@media (min-width:1200)` e dichiara esattamente ciò che l'`h2` generico dichiara già a lg:
+è **inerte**.
+
+> In Figma `heading/medium` porta quella differenza sull'asse **Typography Variant** (24 a
+> `default`, 28 a `pop`) e **non ha rampa per breakpoint**. Cioè ha i numeri giusti sull'asse
+> sbagliato: una pagina pinnata `default` renderebbe 24 a lg dove il kit dà 28, e una pinnata
+> `pop` renderebbe 28 a xs dove il kit dà 24. Sbagliato in tutti e due i versi, e invisibile
+> finché non si guarda un modo che nessuno guarda. Voce in PIANO.
+
+### Ripuntati 35 titoli di pagina
+
+I 51 consumatori di `heading/large` non erano una popolazione sola. **35** sono titoli di
+pagina degli `abstract/*` — cioè `h1` — e sono passati a `heading/extralarge` con una guardia
+che verifica che i due stili risolvano **identici** oggi: `28/42/0,19/Semi Bold`. Ripuntamento
+a resa zero, che è il presupposto per poter poi correggere i token di `large` senza rompere
+niente.
+
+Gli altri **16 restano**, e sono tre popolazioni diverse che meritano tre risposte diverse:
+`pill-showcase` (6) e `cosa-ti-serve` (4) sono `h2` nel kit — vanno su `heading/medium`, ma
+**solo dopo** che quello avrà la rampa sull'asse giusto; i prezzi di `abstract/vol` (`29,99€`
+dentro `Price Container`) non sono titoli e vanno sulla famiglia `component/pricing/*`.
+
+> **Un conteggio di consumatori è una popolazione solo finché non lo guardi.** «51 nodi su
+> `heading/large`» sembrava un'unica migrazione; raggruppati per componente d'appartenenza sono
+> `h1`, `h2` e **prezzi**, e l'unico modo per accorgersene era chiedere *dentro quale componente
+> stanno*, non *che stile portano*.
