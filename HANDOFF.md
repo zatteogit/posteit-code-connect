@@ -56,45 +56,45 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > ### Chiusura del 07/08 — stato prima di popolare Section/Template/Pagine
 >
-> **Commenti Figma: 287 totali, 248 radici, 149 risolte, 99 aperte.** Delle 99, **87 sono
-> storiche** (2024-2025): il triage del 06/08 aveva verificato che la grande maggioranza punta a
-> id che **non risolvono piu'**, cioe' materiale cancellato. Le **12 del 07/08** sono quelle
-> vive, e stanno cosi':
+> **I commenti del 07/08 sono tutti lavorati.** La REST non sa risolverli — otto forme
+> provate, tutte 404, e il verdetto vale perche' un `POST` di risposta risponde 200: non e'
+> il token, e' l'endpoint che non esiste. Su ognuno dei quattordici thread c'e' la risposta
+> con l'esito, quindi risolvere e' un click. Dettaglio negli atti 165-166.
 >
-> | | commento | stato |
+> | | commento | esito |
 > |---|---|---|
-> | ✅ | 11:04 barra di progresso del carosello | fatto (atto 143) |
-> | ✅ | 12:22 · 12:23 focus ring su input e select | fatto (atto 164) |
-> | ◐ | 09:17 anteprime dei building block | fatto su `template-advantage` (atto 145); resta lo **sweep** sugli altri building block |
-> | ⏳ | 11:32 «devono reggere anche nella versione dark» | da fare: e' un check su tutta la sezione Abstract |
-> | ⏳ | 12:00 · 12:01 slot per i box di `advantage-specs` e per `advantage-detail-spec/riga` | da fare |
-> | ⏳ | 12:21 ×4 «testo tagliato» (`banner-campagna/p-small`), «sistemare» (Section, fuori dai bordi), «check» (icone social del Footer), «spazio vuoto» (sezione Outcome) | da fare, tutti su Section |
-> | ❓ | 08:17 «questa dovrebbe essere nera» (Data display) | il pin cade su una riga **gia' conforme al kit**: serve una parola dell'utente |
+> | ✅ | 11:04 barra di progresso del carosello | il fill bianco era un override; la resa la scrive il JS **inline**, non il CSS (atto 165) |
+> | ✅ | 12:21 «testo tagliato» su `banner-campagna` | le frecce stavano in flusso dove il kit le ha assolute |
+> | ✅ | 14:32 «spazio fra i box» | lo spazio era giusto (8); sbagliata la **larghezza** del gruppo, ora legata a `specs-max-width` |
+> | ✅ | 14:32 «tutte le casistiche in showcase» | il blocco «le 5 casistiche» ne mostrava **una, cinque volte**; ora cinque, e anche a xs |
+> | ✅ | 11:32 «devono reggere in dark» | zero vernici letterali; le 3 regole `.mode-dark` del kit sono tutte portate |
+> | ✅ | 12:00 · 12:01 slot | erano gia' configurati (min/max e valori preferiti) |
+> | ✅ | 12:21 «sistemare» / «spazio vuoto» / «check» | sbordamento di `Carousel servizi` (−156), 208px di vuoto in Outcome, icone social |
+> | ✅ | 09:17 anteprime dei building block | censimento: i 5 blocchi `ANTEPRIMA` sono tutti di `hero/intro`, che e' pubblico |
+> | ✅ | 12:22 · 12:23 focus ring | atto 164 |
+> | ✅ | 08:17 «questa dovrebbe essere nera» | chiuso su indicazione dell'utente, con la misura scritta nel thread |
 >
-> **Chiuso in questo giro** (atti 142-164): il tema su fondo scuro, la barra del carosello, la
+> **Chiuso in questo giro** (atti 142-166): il tema su fondo scuro, la barra del carosello, la
 > scala dei titoli allineata al kit ai quattro breakpoint, gli stili 68 → 57 e le variabili
 > tipografiche 146 → 130, i nomi sul vocabolario del kit, le etichette della tavola rigenerate
 > dai legami, l'asse `Icon Position` su `link/default`, il focus ring degli input, la mappa dei
-> token su Foundations.
+> token su Foundations, e il **cancello d'igiene ripassato su tutte le page** (Abstract era a
+> −3948).
 >
-> **Aperto in PIANO, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6 nodi
-> ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque stili
-> di componente che reagiscono a `pop`** senza averne motivo nel kit; la tensione di modello sul
-> link-in-heading.
+> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): la
+> sottolineatura dei link in dark, che nessuna variabile Figma sa portare; le **icone social**,
+> cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template Code
+> Connect su un node-id che non risolve e 2 su un set ghost**
+> (`scratchpad/cc-node-id-morti.md` — undici sono un difetto solo, la page «Pagine di esempio»
+> svuotata; quattro sono solo **disallineati**, la famiglia esiste in «Deprecati»).
+>
+> **Aperto in PIANO da prima, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6
+> nodi ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque
+> stili di componente che reagiscono a `pop`** senza averne motivo nel kit; la tensione di
+> modello sul link-in-heading.
 >
 > ### Aperto, in ordine di valore
 >
-> - **Decisione da prendere con l'utente**: le tavole per breakpoint partono da **xs**
->   (commento del 07/08, «io partirei da xs»). Censito: sulla sola page Section **22 set su
->   25** leggono `lg → xs`, cioè il contrario. Non è solo estetica — la **prima** variante di
->   un set è quella di default, quella che esce quando qualcuno istanzia dal pannello Assets.
->   Prima di eseguire lo sweep serve un sì su quel punto.
-> - **Un commento che non so leggere** (07/08 08:17, page Data display): «questa dovrebbe
->   essere nera ma, non capisco il perché, se la cambio mi cambiano anche tutte le altre».
->   Il pin cade sulla **prima riga** di `.building-blocks/list/item` (`family=check`), che
->   misurata è già conforme al kit: disco `#EEDC00`, glifo `#1A1C1E`, etichetta `#1A1C1E` via
->   `Theme/text`. Il «se la cambio cambiano tutte» è spiegato — sei varianti condividono
->   quella variabile — ma non si capisce **quale** elemento dovrebbe essere nero e non lo è.
 > - **Gli stati dei bottoni non seguono il tema**: solo `enabled` lega i token `Theme`;
 >   `hover`, `pressed` e `disabled` legano `color/interaction/default/*`, che ha un modo solo.
 >   Il kit ha le regole scure anche per quelli (`core.css:10146-10190`). Aperta nell'atto 142.

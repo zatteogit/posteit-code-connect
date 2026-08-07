@@ -1583,7 +1583,7 @@ che erano in elenco come sospetti proprio perché non contigui: la forma esiste 
 > riporta le **classi di valore** accanto alla partizione contigua e ha una sezione
 > dedicata. Raggio d'azione misurato, da non gonfiare: **1 famiglia su 79**.
 
-## Ciclo Commenti 07/08 ⏳ aperto (atti 142-145)
+## Ciclo Commenti 07/08 ✅ chiuso (atti 142-166)
 
 Dodici commenti nuovi dell'utente, letti dalla REST (`GET /v1/files/:key/comments`) e
 proiettati sul nodo piu' piccolo che contiene il pin. Stato del file: **274 commenti, 235
@@ -1729,6 +1729,51 @@ Nota: di `hero-heading` duplica **solo** la dimensione — l'interlinea e' 36 co
 proprieta' vera del carosello. E' l'esempio migliore della regola: **il tier si decide per
 campo, non per token.**
 
+
+
+### Chiusura del 07/08 (atti 165-166)
+
+Tutti i commenti del 07/08 sono lavorati. Le due voci qui sopra:
+
+- **le tavole partono da xs** — confermato dall'utente ed eseguito;
+- **08:17** — chiuso su indicazione dell'utente, con la misura scritta nel thread.
+
+Gli altri, uno per uno, con l'esito nel thread del commento (`POST /v1/files/:key/comments`
+con `comment_id`): barra di progresso (atto 165), testo tagliato di `banner-campagna`,
+larghezza dei box di `advantage-specs`, casistiche nelle anteprime, tenuta in dark, slot
+gia' configurati, anteprime dei building block, spazio vuoto in Outcome, sbordamento di
+`Carousel servizi`, icone social.
+
+> **La REST non risolve un commento — e ora c'e' la prova, non l'impressione.** Otto forme
+> provate, tutte 404, ma il verdetto vale perche' un `POST` di risposta sullo stesso thread
+> risponde **200**: non e' il token, non e' il path base, l'endpoint non esiste. Risolvere
+> resta un'azione da interfaccia; su ogni thread c'e' la risposta con l'esito, quindi e' un
+> click.
+
+### Aperto da qui (misurato oggi, non congetturato)
+
+1. **La sottolineatura dei link in dark.** `.mode-dark a { text-decoration: underline }`
+   (`core.css:232`). Figma non lega `text-decoration` a una variabile, quindi non puo'
+   seguire il modo `Theme`: oggi va messa a mano nelle anteprime scure. E' l'unica cosa che
+   la famiglia `abstract-advantage` non regge in dark — tutto il resto e' legato e corretto.
+2. **Le icone social non vengono dalla library.** Cinque varianti su sei di
+   `.atoms/social-icons` sono vettori disegnati nel file; solo `mail` e' remota. Il kit usa
+   lo sprite (`503a-facebook-c`, `504a-Instagram-c`, `505a-twitter-c`, `506a-youtube-c`,
+   `507a-linkedin-c`) e nella library quelle icone non risultano: **da segnalare a chi
+   possiede la library.** I vettori restano finche' non ci sono — un segnaposto qui
+   peggiorerebbe la resa.
+3. **Code Connect: 18 template su un node-id che non risolve, 2 su un set ghost.** Censito
+   sui 163 template che puntano a questo file (143 sono a posto). Elenco e diagnosi in
+   `scratchpad/cc-node-id-morti.md`. **Undici dei diciotto sono un difetto solo**: stanno in
+   `code-connect/pagine/` e puntano a «Pagine di esempio», che e' stata svuotata — si
+   chiudono col cap. 5. Le quattro `hero-scheda-prodotto/*` sono invece **disallineate, non
+   morte**: la famiglia esiste, e' in «Deprecati» (atto 130), e basta ripuntare l'ancora.
+4. **Il glifo di pausa e' diverso per costruzione** — kit 15,5 di inchiostro (font `slick`),
+   library 15 (`dettaglio/057a-pause-m`). Non compensato di proposito; dichiarato sul
+   componente. Da decidere col team se allineare lo sprite o accettarlo.
+5. **`.atoms/carousel-arrows` rende 25,2** dove il kit misura **36×36** con 8 di stacco.
+   Trovato misurando `banner-campagna`; non toccato perche' il componente ha altri
+   consumatori.
 
 ## Backlog
 

@@ -10555,3 +10555,142 @@ nodi legati, tutti spenti di default. Prima erano 5 su 9.
 > **Il default `false` non è una preferenza estetica: è la resa più frequente.** Il fuoco da
 > mouse è il caso comune, e mettere l'anello di default vorrebbe dire che ogni istanza nasce
 > mostrando lo stato da tastiera.
+
+## Atto 165 — La barra di progresso del carosello, e i tre scrittori del colore (07/08)
+
+Commento delle 11:04, «la barra di progresso rende molto diversamente dal kit», riaperto
+dall'utente: «non è fatto, fai verifica visiva». Aveva ragione, e la mia chiusura precedente
+era viziata nel metodo — poggiava su uno scatto del **set isolato**, dove i puntini stanno su
+fondo bianco. Il pin cadeva invece su `12456:50`, l'istanza dentro `hero-homepage`
+`breakpoint=md`, dove il fondo è la fotografia viola dell'hero.
+
+**Il difetto era un fill `#FFFFFF`** messo come override sul primo puntino delle tre varianti
+di `.atoms/carousel-b`. Su bianco non si vede; sul viola dipinge una pillola bianca dove il kit
+lascia passare lo sfondo.
+
+**La resa del kit non sta nel CSS.** `createHeroProg()` (`poste-it.js` 452-517) riscrive
+**inline**, a ogni tick dell'autoplay, `background` e `border` di ogni puntino:
+
+```
+inattivo   background #909194                                            border 1px #909194
+attivo     background linear-gradient(90deg,#0047bb, N%, transparent N%) border 1px #0047bb
+```
+
+Quindi l'interno del puntino attivo oltre N% è **trasparente**, e il
+`background-color: #5d5e61` del foglio (`core.css:7097`) è un colore che il kit **non rende
+mai**. L'unica cosa che riprende il sopravvento è l'hover, perché
+`.slick-dots li button:hover` del tema vendor dichiara `background: #4270e4 !important` — e
+l'`!important` batte l'inline. Tre scrittori in fila: foglio, inline del JS, `!important`.
+Leggerne uno solo dà una risposta sicura e sbagliata.
+
+Corretto, oltre al bianco: l'allineamento verticale (i puntini stavano 3px sotto l'asse del
+glifo; ora il contenitore è `counterAxisAlignItems: CENTER` e il `wrap` non ha più padding
+verticale) e il gap glifo→puntini, che era 15/21/21 contro i 23,25 · 27,25 · 23,25 · 29,25
+misurati.
+
+**Misura ink-to-ink, non box-to-box.** Il glifo del kit è il carattere `⏸` del font `slick`
+(18px, `#0047bb`); quello di Figma è `dettaglio/057a-pause-m` della library esterna. Confrontare
+le due *scatole* confronta due padding. Segmentando lo scatto d'elemento a scala 4 in colonne
+con inchiostro si ottengono le estensioni vere: kit 15,5 × 15,5, due barre da 6,5 con 2,5 di
+stacco; Figma 15. La differenza di artwork **non è stata compensata** — la regola di questo file
+è che le icone arrivino dalla library così come sono — ed è dichiarata in descrizione.
+
+> **Un valore che deve variare per istanza e sta su un layer annidato non può essere un
+> override: dev'essere una variante.** `progress.resize()` su un figlio di istanza annidata
+> **riesce e non fa niente**; `progress.x = 0` sullo stesso nodo **solleva**
+> «This property cannot be overridden in an instance». Una proprietà geometrica dice la verità
+> e l'altra mente, sullo stesso nodo, nella stessa call. Per questo `completion` ha ora un
+> quarto valore `partial` (42%) invece di un `progress` ridimensionato: le tre varianti nuove
+> non sono enumerazione, sono l'unica forma che l'API concede.
+
+> **La scelta dichiarata.** Nel kit il pulsante play/pausa è `position:absolute` con
+> `left: calc(50% - 576px)` dentro un contenitore **fluido**: la sua distanza dai puntini cambia
+> con continuità col viewport e **nessun numero fisso è fedele in tutta la banda**. Resta un
+> fratello in auto-layout col gap misurato alla larghezza canonica; su `sm-lg` è stato preso il
+> valore di sm, e che a lg il kit ne faccia 2 in più è scritto sul componente.
+
+Corretti di conseguenza i due template Code Connect. Quello del puntino emetteva uno
+`<span class="prog-dots">` che **il kit non produce mai**: la classe ha regole nel CSS
+(`core.css` 7108-7111, e `display:none` sotto 768 alla 7298) ma nessun codice la crea —
+`document.querySelector('.prog-dots')` è null a tutte e quattro le larghezze. Ora emettono lo
+stile inline, che è l'unica cosa che produce la resa. Ed entrambi mappavano `sm`/`xs`, valori
+che **sull'asse non esistono**: due mappature morte e le tre reali (`xs`, `sm-lg`, `md`) che
+restavano `undefined`.
+
+## Atto 166 — Sette commenti chiusi, e due difetti trovati dal clone (07/08)
+
+Giro sui commenti aperti del 07/08. Tre di quelli chiusi non erano il difetto descritto.
+
+**«lo spazio fra i box non mi sembra corretto»** (14:32, sui box di `advantage-specs`): lo
+spazio era **giusto** — 8px, `margin 4+4` con first/last azzerati, `core.css` 11629-11653.
+Sbagliata era la **larghezza del gruppo**. Nel kit `.advantage-specs` *è* la cella
+`col-sm-12 col-md-10` di una riga annidata dentro `.abstract-advantage`, quindi il contenuto
+vale **351 · 410 · 444,6 · 541,8** — esattamente i valori che il token
+`component/abstract/advantage/specs-max-width` porta già e che **nessuno aveva legato**. Lo
+slot prendeva tutta la larghezza di `.abstract-advantage` (fino a 655 a lg): coi box più larghi,
+un gap di 8 *sembra* sbagliato. Legato `maxWidth` al token, che risolve per variante perché
+tutte e venti pinnano il proprio modo.
+
+Trovato per strada un secondo difetto, e vale come regola:
+
+> **Un bordo CSS si somma a una scatola ad altezza `auto`; uno stroke `INSIDE` di Figma no.**
+> Con `border-box` e altezza automatica, `border: 1px` rende l'elemento 2px più alto. In Figma
+> lo stroke `INSIDE` dipinge *dentro* il padding, quindi la scatola resta corta di
+> `2 × strokeWeight` su ogni asse: i box erano 72/76 contro i 74/78 del kit e nel modello non
+> si vedeva niente di storto. L'equivalente è **stroke `INSIDE` + `strokeWeight` aggiunto a
+> ogni lato del padding**. `OUTSIDE` non è il rimedio: non partecipa al dimensionamento
+> dell'auto-layout. Dopo la correzione le misure coincidono col DOM al centesimo —
+> 111,67×74 / 131,33×78 / 142,87×78 / 175,27×78.
+
+**«testo tagliato»** (12:21, `banner-campagna` a sm): non era la stringa, era il clip. Il
+blocco di testo aveva 166px per 196 di contenuto, e il colpevole erano le **frecce del
+carosello, in flusso** dove nel kit sono assolute (`.slick-prev`/`.slick-next`, 36×36,
+`bottom 2`, `right 24` e `68`). Portate fuori flusso, tolto il clip (nel kit
+`.campaign-text-wrap` è `overflow:auto`: il contenuto non si perde), e il blocco bottone
+riportato agli **84** del kit — portava 8px di troppo. Messi i testi verbatim del kit al posto
+dei lorem.
+
+**«nelle anteprime vanno previste tutte le casistiche in showcase del kit»** (14:32): il blocco
+che diceva «le 5 casistiche nello slot» ne mostrava **una sola, cinque volte** — cinque altezze
+identiche a 508. L'ho scoperto **clonandolo** per farne la versione xs.
+
+> **Cambiare una property VARIANTE su un'istanza scarta gli override dentro i suoi slot.** Gli
+> override annidati sopravvivono a uno scambio *per nome* — è vero e sta già scritto qui — ma
+> solo per il contenuto che lo scambio conserva. Impostando `breakpoint` su un'istanza il
+> contenuto dello slot viene **riseminato dal default della nuova variante**, e il difetto è
+> plausibile perché quel default è un caso vero. Il segnale è aritmetico: cinque righe con
+> cinque altezze uguali dove i template ne hanno cinque diverse.
+
+Perché due bande e non quattro: è misurato (atto 134), dei cinque template **solo `elenco`
+rifluisce, e a md**. xs e lg coprono entrambi i regimi; ogni altra colonna sarebbe una copia.
+
+**«spazio vuoto»** (Outcome): il contenitore esterno non aveva auto-layout e teneva il figlio a
+`y=208`. **«sistemare»** (pin a `y = −68`, sopra la riga): la sezione `Carousel servizi` aveva
+margine inferiore **−156**, cioè uno sbordamento.
+
+**«devono reggere anche nella versione dark»**: censite tutte le vernici del sottoalbero di
+`.building-blocks/abstract-advantage` — **zero letterali**. Le regole `.mode-dark` che nel kit
+toccano questa famiglia sono **tre**, lette sull'elenco completo delle `.mode-dark` di
+`core.css`, e sono tutte portate. Le sole variabili a un modo (filetto della riga tabella, disco
+del list-check, accento) sono corrette **così**: il kit non le cambia in dark. Resta una cosa, e
+non è un valore — la **sottolineatura** dei link in dark, che Figma non lega a una variabile.
+
+**«dei building blocks non serve mantenere l'anteprima»**: censimento, niente da togliere. I
+blocchi `ANTEPRIMA` in tutto il file sono cinque, tutti su Abstract, tutti di `hero/intro`, che
+è pubblico.
+
+**«check» sulle icone social**: cinque su sei sono **vettori disegnati nel file**; solo `mail` è
+istanza remota. L'incoerenza dentro il set è il segnale. Il kit usa lo sprite (`503a-facebook-c`
+e compagni) e nella library quelle icone non risultano: i vettori locali restano — sostituirli
+con un segnaposto peggiorerebbe la resa — ma la lacuna è ora scritta sul set e in PIANO.
+
+> **La REST di Figma non sa risolvere un commento, e stavolta con una prova.** Otto forme
+> provate, tutte 404 — ma il verdetto vale perché c'è il **controllo positivo**: un `POST` di
+> risposta sullo stesso thread risponde 200. Quindi non è il token, non è il path base:
+> l'endpoint non esiste. Su ciascun thread è stata scritta la risposta con l'esito, così
+> risolvere resta un click.
+
+Cancello d'igiene ripassato su tutte le page: `Abstract` era a **−3948** (cresciuta con le
+anteprime nuove), e fuori squadra anche `Banner campagna`, `Pill showcase`, `Messages`, `Links`
+e `Button groups` — quest'ultima per **mezzo pixel**, chiuso arrotondando il contenitore e non
+la sezione.

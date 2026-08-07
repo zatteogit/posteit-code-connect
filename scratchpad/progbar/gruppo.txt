@@ -1,0 +1,140 @@
+
+=== 375 ===
+{
+ "bar": {
+  "x": 50,
+  "y": 732,
+  "w": 375,
+  "h": 24
+ },
+ "ul": {
+  "x": 50,
+  "y": 732,
+  "w": 172,
+  "h": 24
+ },
+ "toggle": {
+  "box": {
+   "x": 12,
+   "y": 733.59,
+   "w": 30,
+   "h": 26
+  },
+  "colore": "rgb(0, 71, 187)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "opacity": "1",
+  "padding": "1px 6px",
+  "classi": "slick-autoplay-toggle-button",
+  "svg": null,
+  "html": "<span class=\"slick-pause-icon\" aria-hidden=\"true\"></span><span class=\"slick-play-icon\" aria-hidden=\"true\" style=\"display: none;\"></span><span class=\"slick-pause-text slick-sr-only\">Metti in pausa il c"
+ },
+ "dxUl": 0,
+ "dxToggle": -38,
+ "gapToggleUl": 8,
+ "dyCentri": -2.59
+}
+
+=== 768 ===
+{
+ "bar": {
+  "x": 62,
+  "y": 519,
+  "w": 372,
+  "h": 24
+ },
+ "ul": {
+  "x": 62,
+  "y": 519,
+  "w": 310,
+  "h": 24
+ },
+ "toggle": {
+  "box": {
+   "x": 20,
+   "y": 522.59,
+   "w": 30,
+   "h": 26
+  },
+  "colore": "rgb(0, 71, 187)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "opacity": "1",
+  "padding": "1px 6px",
+  "classi": "slick-autoplay-toggle-button",
+  "svg": null,
+  "html": "<span class=\"slick-pause-icon\" aria-hidden=\"true\"></span><span class=\"slick-play-icon\" aria-hidden=\"true\" style=\"display: none;\"></span><span class=\"slick-pause-text slick-sr-only\">Metti in pausa il c"
+ },
+ "dxUl": 0,
+ "dxToggle": -42,
+ "gapToggleUl": 12,
+ "dyCentri": -4.59
+}
+
+=== 992 ===
+{
+ "bar": {
+  "x": 64,
+  "y": 584,
+  "w": 562.33,
+  "h": 24
+ },
+ "ul": {
+  "x": 64,
+  "y": 584,
+  "w": 310,
+  "h": 24
+ },
+ "toggle": {
+  "box": {
+   "x": 26,
+   "y": 587.59,
+   "w": 30,
+   "h": 26
+  },
+  "colore": "rgb(0, 71, 187)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "opacity": "1",
+  "padding": "1px 6px",
+  "classi": "slick-autoplay-toggle-button",
+  "svg": null,
+  "html": "<span class=\"slick-pause-icon\" aria-hidden=\"true\"></span><span class=\"slick-play-icon\" aria-hidden=\"true\" style=\"display: none;\"></span><span class=\"slick-pause-text slick-sr-only\">Metti in pausa il c"
+ },
+ "dxUl": 0,
+ "dxToggle": -38,
+ "gapToggleUl": 8,
+ "dyCentri": -4.59
+}
+
+=== 1200 ===
+{
+ "bar": {
+  "x": 68,
+  "y": 584,
+  "w": 679,
+  "h": 24
+ },
+ "ul": {
+  "x": 68,
+  "y": 584,
+  "w": 310,
+  "h": 24
+ },
+ "toggle": {
+  "box": {
+   "x": 24,
+   "y": 587.59,
+   "w": 30,
+   "h": 26
+  },
+  "colore": "rgb(0, 71, 187)",
+  "bg": "rgba(0, 0, 0, 0)",
+  "opacity": "1",
+  "padding": "1px 6px",
+  "classi": "slick-autoplay-toggle-button",
+  "svg": null,
+  "html": "<span class=\"slick-pause-icon\" aria-hidden=\"true\"></span><span class=\"slick-play-icon\" aria-hidden=\"true\" style=\"display: none;\"></span><span class=\"slick-pause-text slick-sr-only\">Metti in pausa il c"
+ },
+ "dxUl": 0,
+ "dxToggle": -44,
+ "gapToggleUl": 14,
+ "dyCentri": -4.59
+}
