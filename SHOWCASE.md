@@ -358,9 +358,21 @@ Otto passi. Chi ne salta uno produce una pagina che sembra giusta e non lo è.
 2. **Misura dal DOM renderizzato** ciò che non è già in `SHOWCASE.md` §2:
    `python3 tools/ssi_inline.py /pages/… __x.html`, `python3 -m http.server 8077`
    dentro `kit_posteit_current`, poi Playwright. Mai leggere il CSS e dedurre.
-3. **Frame di pagina** dentro la sezione dello showcase, largo 1200, con **modo
-   esplicito su ogni collection da cui dipende il contenuto** — `Responsive=lg` e,
-   sulle pagine `display-pop`, anche `Typography Variant=pop`.
+3. **Frame di pagina** dentro la sezione dello showcase, con la larghezza **legata a
+   `tech/viewport/default-width`** (414 · 768 · 1024 · 1334: legandola, il modo del
+   frame decide la larghezza da solo) e **modo esplicito su ogni collection da cui
+   dipende il contenuto** — `Responsive` sempre, e `Typography Variant=pop` **dove il
+   kit mette `display-pop`**, che non è una proprietà della pagina ma **del singolo
+   blocco `.content`**: v. il riquadro qui sotto.
+
+> **`display-pop` sta sui blocchi, non sulle pagine, e il pin va messo dove sta la
+> classe.** Sulle undici concept `display-pop` è su **tutti e tre** i blocchi, quindi
+> il pin sul frame è corretto: `.display-pop .main-pills … .box-editable-area p` rende
+> davvero 18/26 (`core.css:14419`). Su `form-01` e `form-02` è invece **solo su
+> `#content-abstract`**, e pinnarlo sul frame gonfia anche il corpo e le intestazioni
+> di sezione: lì il pin va sull'istanza dell'abstract. Nessuna delle due regole
+> generalizza — si legge la classe blocco per blocco (`scratchpad/content-blocchi.json`
+> ce l'ha già per tutte e 54 le pagine).
 4. **Istanza di `layout/page-shell`**, e nei suoi tre slot: `header` con l'`area`
    giusta, la sequenza dei blocchi, `Footer` con l'`area` giusta.
 5. **Un `layout/content` per ogni `.content` del kit**, e dentro un
@@ -463,6 +475,35 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > `core.css:8032`), e infatti `.content-wrap.content-bg.bg-white` rende
 > `rgba(0,0,0,0)`. La classe è nel markup di `menu`, `a01` e altre. È la stessa
 > famiglia di `.prog-dots`: una classe che c'è nel markup e non dipinge niente.
+
+**Dal gruppo Form** — 5 pagine, e la conferma indipendente del difetto del footer
+- 🔴 **`Footer area=privata-…`**: confermato da un secondo gruppo, con la stessa misura
+  da un'altra pagina (`vol-01`). È il **−121 su tutte e cinque** le pagine Form. La
+  fascia gialla mancante è logo Poste 128×16 + `.social-bar` di 5 cerchi blu 32, righe
+  `my-3 my-sm-4`; `.atoms/social-icons` (2993:2104) esiste già, quindi è ricostruibile.
+- 🔴 **`heading/medium` è dichiarato 24/36 Bold e rende 28/42**: le variabili che lega
+  risolvono ai valori di `heading/large`. E **nessuno stile della libreria rende 24/36
+  Bold** in minuscolo — `component/data/title` ha i numeri giusti ma `textCase: UPPER`.
+  Serve `component/section/area-heading`.
+- 📐 `box-message/default/medium` non ha la banda `md`, ma il kit cambia le proporzioni
+  lì (`col-sm-8/4` → `col-md-9/3`, misurato 642/214 a 1200 contro 637,5/212,5 a 992).
+- 📐 `abstract/vol` non ha la banda `lg` (solo xs·sm·md); `outcome` non ha property TEXT
+  e il suo titolo usa 28/42 dove il kit rende 24/36 (`h1.h2`).
+- ✅ `stepper` (2354:8649) aveva un `paddingBottom` di 24 **senza ancora nel kit** → 88
+  invece di 64. Corretto alla sorgente, con censimento prima: 50 istanze, tutte ghost.
+- ✅ `box-message/rack/file` aveva padding 8/32/8/16 dove `.box-rack` dichiara **16 su
+  quattro lati** (`core.css:11148`) → 46 invece di 62. Corretto alla sorgente.
+
+> **`funnel-stepper.html` non è `.steps`.** È `.stepper` (che non ha nessuna regola CSS
+> propria) più una `.progress.progress-multiple.progress-rounded`: alto 48, pista
+> `#EEF0FF`, riempimento `#EEDC00` al 20%, raggio 24. Lo stepper a pallini costruito
+> nell'atto 23 è un altro oggetto. Due cose che si chiamano «stepper» e non lo sono
+> allo stesso modo: il nome dell'include non è l'ancora, la classe sì.
+
+> **`main-pills-xs-basic` non è `tone=basic`.** Da sm in su rende `tone=default` — card
+> bianca, raggio 8, ombra, padding 24. «basic» vale **solo a xs**. È la ragione per cui
+> la descrizione del set distingue i tre toni: chi legge solo il nome della classe nel
+> markup sbaglia banda.
 
 **Trappole API nuove, da aggiungere alla skill**
 
