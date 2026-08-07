@@ -1620,6 +1620,32 @@ cambiarla le cambia tutte — ma **non si capisce quale elemento dovrebbe essere
 e'**. Da chiedere invece che da indovinare.
 
 
+### Chiusure e aperture del secondo giro (07/08, atti 146-148)
+
+**Chiusi**: ordine delle tavole (42 set, confermato dall'utente), bullet del `.list-check`,
+stati scuri dei bottoni (la voce di backlog era sbagliata: primary e secondary rendono identici
+in chiaro e in scuro), pop sulle anteprime lg, i tre slot di `abstract-advantage`, e il check
+«reggono anche in dark» sui 412 elementi di primo piano della sezione Abstract.
+
+**Aperti da questo giro**, in ordine di valore:
+
+- **Le voci di lista non seguono la rampa `pop`.** A lg col tema `pop` restano **16/24** dove il
+  kit rende **18**. Il carrier: l'etichetta veste lo stile `body/medium/regular`, che lega
+  `typography/body/size/medium` (Semantic, un modo solo). Il token giusto **esiste ed e'
+  orfano**: `component/list-item/font-size` (default 16 - pop 18), zero consumatori fra stili e
+  alias. Serve uno **stile di testo dedicato**, e prima va decisa l'interlinea: il kit ne rende
+  **due diverse** nei due contesti (`18/24` nella colonna advantage, `18/26` dentro
+  `box-editable-area`), quindi un token solo non basta e la domanda e' se sia il contenitore a
+  doverla portare.
+- **Il bullet in alto vale solo per `family=check`.** Le altre quattro famiglie della serie
+  (`arrow`, `file`, `icon`, `arrow-large`) sono classi diverse del kit e **non le ho misurate**:
+  hanno ancora `counterAxisAlignItems: CENTER`.
+- **Un frame sciolto al primo livello della page Section**: `concept A - mode-promo`
+  (12463:27528), l'istanza di prova dell'utente. Il cancello della tavola dice zero materiale
+  sciolto: va dentro una section o cancellata, ma e' roba sua e va chiesto.
+- **Il commento delle 08:17 su Data display** resta non capito (v. sopra).
+
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
