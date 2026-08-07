@@ -1583,6 +1583,43 @@ che erano in elenco come sospetti proprio perché non contigui: la forma esiste 
 > riporta le **classi di valore** accanto alla partizione contigua e ha una sezione
 > dedicata. Raggio d'azione misurato, da non gonfiare: **1 famiglia su 79**.
 
+## Ciclo Commenti 07/08 ⏳ aperto (atti 142-145)
+
+Dodici commenti nuovi dell'utente, letti dalla REST (`GET /v1/files/:key/comments`) e
+proiettati sul nodo piu' piccolo che contiene il pin. Stato del file: **274 commenti, 235
+radici, 100 aperte**.
+
+| commento | esito |
+|---|---|
+| «questi dovrebbero essere bianchi» ×3 + «questa dovrebbe essere nera» | ✅ atto 142 — `textRangeFills` a `color/neutral/10` copriva `Theme/text` su **196 nodi**. Ma il quarto (Data display) resta **non capito**: v. sotto |
+| «anche il button deve cambiare colore su sfondo scuro (vale per tutte)» | ✅ atto 142 — il pin `Theme=light` sull'istanza batteva il `Theme=dark` dell'antenato |
+| «la barra di progresso rende molto diversamente dal kit» | ✅ atto 143 — 12 varianti su `xs \| sm-lg \| md`, riga 172/310 come la `ul` |
+| «perche' non gli stili di testo? e la variante pop su lg?» | ✅ atto 144 — gli stili esistevano; il peso era Bold contro il 600 del kit; a lg i token erano letterali pop |
+| «dei building blocks non serve l'anteprima» + «"qui sotto"??» | ✅ atto 145 — tolte le 4 anteprime di `template-advantage`, nota riscritta |
+| «se sono superati li devi eliminare» | ✅ gia' fatto nell'atto 137 |
+| «questa e' rimasta come l'avevo lasciata» (img di `hero-homepage/md`) | ⏳ aperto |
+| «dobbiamo decidere se partire da xs o da lg per le tavole... io partirei da xs» | ⏳ **decisione da confermare** |
+
+### Le due voci che restano, e perche' non le ho chiuse
+
+**Le tavole partono da xs.** Censito l'ordine di lettura dei set con asse `breakpoint` sulla
+sola page Section: **22 su 25 leggono `lg -> xs`**, cioe' il contrario di quello che l'utente
+preferisce; i tre gia' a posto sono quelli costruiti negli ultimi giorni (`hero/intro`,
+`.building-blocks/abstract-advantage`, `.atoms/carousel-b-item`). Lo sweep e' meccanico e a
+rischio zero sulla resa, ma **la prima variante di un set e' quella di default** — quella che
+esce quando qualcuno istanzia dal pannello Assets — quindi invertire l'ordine cambia il
+default di 22 famiglie. Serve un si' esplicito su quel punto prima di eseguire.
+
+**Il commento delle 08:17 su Data display** — «questa dovrebbe essere nera ma, non capisco il
+perche', se la cambio mi cambiano anche tutte le altre». Il pin cade a (112, 16) dentro
+`.building-blocks/list/item`, cioe' sulla **prima riga** (`family=check`), che misurata e' gia'
+conforme al kit: disco `#EEDC00` (`color/list/check-surface`), glifo `#1A1C1E`
+(`color/neutral/10`, come `010a-check-m.svg`), etichetta `#1A1C1E` via `Theme/text`. La
+seconda meta' della frase e' spiegata — sei varianti condividono `Theme/text`, quindi
+cambiarla le cambia tutte — ma **non si capisce quale elemento dovrebbe essere nero e non lo
+e'**. Da chiedere invece che da indovinare.
+
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.

@@ -56,6 +56,20 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > ### Aperto, in ordine di valore
 >
+> - **Decisione da prendere con l'utente**: le tavole per breakpoint partono da **xs**
+>   (commento del 07/08, «io partirei da xs»). Censito: sulla sola page Section **22 set su
+>   25** leggono `lg → xs`, cioè il contrario. Non è solo estetica — la **prima** variante di
+>   un set è quella di default, quella che esce quando qualcuno istanzia dal pannello Assets.
+>   Prima di eseguire lo sweep serve un sì su quel punto.
+> - **Un commento che non so leggere** (07/08 08:17, page Data display): «questa dovrebbe
+>   essere nera ma, non capisco il perché, se la cambio mi cambiano anche tutte le altre».
+>   Il pin cade sulla **prima riga** di `.building-blocks/list/item` (`family=check`), che
+>   misurata è già conforme al kit: disco `#EEDC00`, glifo `#1A1C1E`, etichetta `#1A1C1E` via
+>   `Theme/text`. Il «se la cambio cambiano tutte» è spiegato — sei varianti condividono
+>   quella variabile — ma non si capisce **quale** elemento dovrebbe essere nero e non lo è.
+> - **Gli stati dei bottoni non seguono il tema**: solo `enabled` lega i token `Theme`;
+>   `hover`, `pressed` e `disabled` legano `color/interaction/default/*`, che ha un modo solo.
+>   Il kit ha le regole scure anche per quelli (`core.css:10146-10190`). Aperta nell'atto 142.
 > - **Fan-in**: la slide di `hero-homepage` è `concept-b` con `advantage-specs` e tre
 >   `advantage-detail-spec-boxed` — cioè **la stessa struttura** del template `boxed`
 >   appena costruito. E le sue varianti misurano 1281/1199/991/360 dove i breakpoint
@@ -67,6 +81,10 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - `.mode-img-{top,middle,bottom}`; il glifo nero della library è `#1a1a1a` dove il kit
 >   rende `#000000` (verificato su **un** glifo); `type` è un asse a un valore solo su
 >   `advantage-detail-spec/boxed` (105 istanze).
+> - ⚠️ **Corretta una voce di questa stessa lista**: «bottoni on-*: 10 istanze `on-dark`
+>   vive» — nel file **non esiste nessuna famiglia `on-dark`**. Quelle 10 sono istanze di
+>   `on-light` con il pin del modo scavalcato a `Theme=dark`, che è la soluzione giusta e
+>   già in uso su Containment. Ri-censire una voce prima di eseguirla, sempre.
 > - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
 >   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
 >
