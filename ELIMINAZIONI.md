@@ -10111,3 +10111,45 @@ Verifica finale in call separata, i tre stili contro il kit ai quattro breakpoin
 
 E il duplicato `heading/large` ≡ `heading/extralarge` **non esiste più**: le due firme
 divergono a md.
+
+## Atto 153 — Censimento di tutti gli stili, non solo quelli di testo (07/08)
+
+**68 stili**: 58 di testo, 6 di colore, 2 di effetto, 2 di griglia. Consumatori contati su
+**tutte e 12 le page** vive (Template e «Pagine di esempio» sono vuote). Zero duplicati fra i
+sei stili di colore — sono i sei gradienti di Concept B, tutti distinti.
+
+**Cancellato uno solo**: `component/abstract/hero-subtitle` (16/24, Inter Regular, tre campi su
+cinque letterali), **zero consumatori su tutte e 12 le page più Cover**. Il sottotitolo
+dell'hero-homepage non lo porta — non porta nessuno stile con quel nome — e il ruolo è già
+coperto da `component/abstract/subtitle`.
+
+### Perché non ho cancellato il resto, e cosa serve per farlo
+
+Otto stili hanno consumatori **solo su Foundations**, cioè solo sulla tavola dei campioni:
+`heading/small-hover`, `body/extralarge/regular`, `component/note/regular`, e cinque della
+famiglia `component/link/*` (`xs`, `sm`, `sm-hover`, `lg`, `lg-hover`). Non è la stessa cosa
+di «inutilizzati»: la tavola dei campioni *è* un consumatore legittimo, e cancellare lo stile
+lascia la sua riga come specimen orfano — cioè peggiora la documentazione mentre pulisce la
+lista.
+
+E c'è un argomento dal kit che rende la famiglia `link/*` una **decisione**, non una pulizia:
+nel kit **un link non ha una scala tipografica propria** — `a` eredita la misura del contesto,
+e cambiano solo decorazione e colore. Non esistono `.link-xs`/`.link-sm`. Quindi la famiglia
+non è ancorata; ma `component/link/md` ha **una cinquantina di consumatori veri**, quindi
+ritirarne cinque su sette lascia una famiglia monca, che è peggio dei due estremi. Va decisa
+per intera. → PIANO.
+
+> **Un difetto trovato nel mio stesso strumento.** La firma per i duplicati confrontava il
+> `fontWeight` **legato**, e `component/form/supporting-text` risultava identico a
+> `body/extrasmall/regular`: legano lo stesso peso, ma il primo è **Inter Italic**. Il corsivo
+> non sta in nessuna variabile, sta in `fontName.style` — e una firma che legge solo i legami
+> non lo vede. È la stessa forma dell'errore del giro precedente (la firma al modo di default):
+> **un test di duplicazione vale quanto il numero di dimensioni che enumera**, e le dimensioni
+> non legate a un token sono le prime a sfuggire.
+
+Duplicati veri che restano, tutti con i due lati vivi e quindi da decidere, non da eseguire:
+`heading/small-hover` = `component/card/phone-number-link`; `heading/large` =
+`component/offcanvas/title`; `component/table/caption` = `component/link/md` =
+`component/object-related/heading` = `body/medium/semibold`;
+`component/table/caption-body` = `component/card/card-content-p` = `body/medium/regular`;
+`component/button/label/xs` = `component/link/sm` (+ la coppia hover).
