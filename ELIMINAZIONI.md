@@ -10439,3 +10439,41 @@ Restano tre coppie con firma identica, e sono di natura diversa: `heading/small`
 *è* il titolo colorato da link — coincidenza vera, e con ancore distinte: `.title-small` e
 `.cards-text-heading a`), e `component/abstract/subtitle` = `body/large/regular` alla banda di
 default, che divergono a `pop` e quindi non sono un duplicato.
+
+## Atto 161 — I nomi degli stili, presi dal vocabolario del kit (07/08)
+
+Stessa regola dell'atto 156: non decidere il vocabolario, **leggerlo nel kit**. Le utility di
+peso sono esplicite — `.fw-thin · .fw-light · .fw-regular · .fw-medium · .fw-semibold ·
+.fw-bold` (200→700). **`strong` non esiste nel kit**, ed era il nome che Figma dava al 700
+accanto a un `semibold` che invece il nome giusto ce l'aveva: due vocabolari sullo stesso asse.
+
+**13 rinomine**, tutte a resa zero, righe della tavola dei campioni comprese:
+
+- **peso** → `body/{extrasmall,small,medium,large}/strong` → `.../bold`;
+  `component/cart/title-strong` → `title-bold`; `component/consultant-name/strong` → `bold`.
+  Ora l'asse dei pesi dice `regular · semibold · bold`, e i tre nomi sono i tre nomi del kit.
+- **ripetizione cartella/foglia** → `component/pricing/price-detail-cent` → `detail-cent` (e
+  `-unit`, `-word`, più `price-discount` → `discount`); `component/list/list-item-link` →
+  `item-link`. La cartella dice già la famiglia: ripeterla nella foglia è rumore che il pannello
+  Assets mostra due volte.
+- **vocabolario dei controlli fuori posto** → `component/data/{body-md,title-md}` →
+  `{body,title}`. Il `md` non distingueva niente: sono gli unici due della cartella, e non
+  esiste nessun `.data-md` nel kit.
+
+Verifica dopo: **zero residui `strong`, zero ripetizioni cartella/foglia**. L'unico vocabolario
+di controlli rimasto è `component/button/label/{xs,md,xs-hover}`, ed è **giusto**: `.btn-xs` e
+`.btn-md` sono classi del kit, quindi lì `xs` nomina una taglia di controllo e non un corpo.
+
+### Il nesting, e l'asimmetria che va tenuta
+
+Profondità: **6 stili a due livelli** (`heading/*`), **39 a tre**, **4 a quattro**
+(`component/button/label/*`, `component/link/lever/label`).
+
+`heading/<taglia>` non ha il livello del peso mentre `body/<taglia>/<peso>` ce l'ha, e sembra
+un'incoerenza: non lo è. Nel kit **un heading ha un peso solo per gradino** — `h1` è 600, `h2`
+è 700 — mentre il body ne ha tre allo stesso corpo. Un livello che porterebbe sempre lo stesso
+valore non è simmetria, è una cartella vuota.
+
+> **La coerenza di un albero non è che tutti i rami abbiano la stessa lunghezza: è che ogni
+> livello risponda a una domanda che ha più di una risposta.** Aggiungere `heading/small/default`
+> per pareggiare `body/small/regular` avrebbe reso l'albero regolare e la libreria peggiore.
