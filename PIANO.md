@@ -1648,7 +1648,7 @@ in chiaro e in scuro), pop sulle anteprime lg, i tre slot di `abstract-advantage
 
 ### Tipografia: check e riparazione (atti 150-152, 07/08)
 
-58 stili, **48 firme distinte** risolvendo su 8 combinazioni. **Zero salti di tier.** La scala
+68 stili (58 testo, 6 colore, 2 effetto, 2 griglia), **48 firme distinte** fra quelli di testo risolvendo su 8 combinazioni. **Zero salti di tier.** La scala
 dei titoli e' ora allineata al kit ai quattro breakpoint (verificato in call separata, 4/4 per
 stile) e il duplicato `heading/large` = `heading/extralarge` non esiste piu':
 
@@ -1665,6 +1665,21 @@ stile) e il duplicato `heading/large` = `heading/extralarge` non esiste piu':
   stili `component/pricing/*` copre quella rampa (`price-detail-cent` e' 24/26 costante). Serve
   **l'anatomia del prezzo** — intero, decimali, valuta — misurata su vol-01, non un
   ripuntamento a occhio.
+- ⚠️ **La famiglia `component/link/*` va decisa per intera.** Nel kit **un link non ha una scala
+  tipografica propria**: `a` eredita la misura del contesto, cambiano solo decorazione e colore,
+  e non esistono `.link-xs`/`.link-sm`. Cinque dei sette membri (`xs`, `sm`, `sm-hover`, `lg`,
+  `lg-hover`) hanno consumatori **solo sulla tavola dei campioni**; `md` ne ha una cinquantina
+  veri. Ritirarne cinque su sette lascia una famiglia monca: o si ritira tutta ripuntando i
+  consumatori di `md`, o si tiene tutta e si documenta perche'. **Non e' una pulizia, e' una
+  decisione.**
+- **Otto stili con consumatori solo su Foundations**: i cinque `link/*` di cui sopra piu'
+  `heading/small-hover`, `body/extralarge/regular`, `component/note/regular`. La tavola dei
+  campioni **e' un consumatore legittimo**: cancellare lo stile lascia la riga come specimen
+  orfano, quindi ogni cancellazione va fatta **insieme** alla sua riga.
+- **Duplicati veri con entrambi i lati vivi** (da decidere, non da eseguire): `heading/small-hover`
+  = `card/phone-number-link`; `heading/large` = `offcanvas/title`; `table/caption` = `link/md` =
+  `object-related/heading` = `body/medium/semibold`; `table/caption-body` = `card/card-content-p`
+  = `body/medium/regular`; `button/label/xs` = `link/sm` (e la coppia hover).
 - **`component/drilldown/heading`**: 22/30 Bold **senza nessun legame**, e **22 non sta sulla
   scala tipografica**. Da misurare dal kit prima di legarlo.
 - **`component/abstract/hero-subtitle`**: tre campi su cinque letterali.
