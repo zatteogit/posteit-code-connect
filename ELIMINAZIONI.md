@@ -8935,3 +8935,39 @@ riproduzione dentro.
 Riprovato con sei forme (`POST …/resolve`, `PUT`/`PATCH`/`POST` sul commento,
 `PUT …/resolved`, `POST /v1/comments/:id/resolve`): **tutte 404**. `resolved_at` resta di
 sola lettura, quindi la spunta la può mettere solo una persona nell'editor.
+
+### Poi (07/08): l'ordine, e le due voci di resa chiuse contro il kit
+
+Le tre varianti `sm` erano state **appese al set senza collocarle**, quindi stavano sopra
+le `md-lg`: il set era illeggibile. Rimesse in griglia 3×3 — righe per concept, colonne
+per breakpoint, gutter 120/160 — con un margine interno di 140/180 perché il pallone di
+Concept A vive a `y = −120` e senza margine sborda **dal bordo del set**.
+
+> **Il cancello dell'ordine vale a ogni livello di annidamento, non solo sulla page.** Il
+> controllo a due livelli — dentro la section e sulla page — non vedeva questo caso, che
+> sta due piani più giù: dentro il component set. Ora la verifica gira su **quattro**
+> livelli (sezioni, colonne della sezione, blocchi della colonna, varianti del set) e
+> misura il **render**, non la scatola: `absoluteRenderBounds` — che una `SECTION` non ha,
+> e va trattata a parte.
+
+Chiuse anche le due voci sulla resa di Concept B, misurate e non aggiustate a occhio:
+
+- **«onda rende strana»**: era **giusta**. Il `::after` del kit a 768 rende un cuneo bianco
+  **diagonale** — ritagliato dal kit e confrontato: la stessa figura. La sensazione di
+  sbagliato veniva dalla foto accanto.
+- **«posizione errata»** sulla foto: vera, e di **182px**. Lo scostamento dal fondo della
+  colonna era **+142** dove il kit vuole **−40**. La causa: la `y` era stata calcolata con
+  l'immagine a 470 (modo lg) ma il main rende al modo **xs**, dove l'immagine è alta 270 —
+  e il vincolo `MAX` conserva lo *scostamento*, non la `y`. Quindi l'errore si propagava a
+  tutti i modi. Ricalcolata come `y = altezzaColonna − altezzaImmagine + scostamento`, con
+  8 a xs e 40 da sm.
+
+> **Un vincolo `MAX` conserva la distanza dal fondo, e quella distanza la fissi nel modo in
+> cui stai guardando.** Se il main rende a xs e tu fai i conti con i numeri di lg, il
+> risultato è sbagliato **a tutti i breakpoint insieme** — ed è invisibile finché non
+> confronti col kit, perché la figura *sembra* a posto.
+
+Aggiunte infine le **cinque casistiche di contenuto** dello slot come blocchi d'esempio
+(`base` · `elenco` · `elenco-np` · `tabella` · `boxed`), ciascuna con la sua ancora di
+griglia. Non possono stare *dentro* le anteprime: il contenuto di uno slot in un'istanza è
+read-only via Plugin API, quindi si trascinano a mano.
