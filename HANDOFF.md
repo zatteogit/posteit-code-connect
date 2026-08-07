@@ -3,7 +3,102 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 06/08, **dopo l'atto 100** — leggi questo per primo
+
+> ## ⚠ Stato al 07/08, **dopo l'atto 141** — leggi questo per primo
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. La skill è stata aggiornata in questo giro: `references/slots.md`
+> e i §0b, §0c, §1, §4, §6a, §7 di `SKILL.md` contengono le trappole trovate qui, e
+> leggerli **prima** costa dieci minuti e ne fa risparmiare molti.
+>
+> ### Che cosa esiste adesso
+>
+> | | dove | forma |
+> |---|---|---|
+> | `hero/intro` | Section › Abstract › colonna `intro-concept` **12359:16698** | `concept` (a · a-promo · b) × `breakpoint` (**xs · sm · md · lg**) = **12 varianti**, slot `Advantage` |
+> | `.building-blocks/abstract-advantage` | Section › Abstract › colonna `template-advantage` **12413:40** | `template` (base · elenco · elenco-np · tabella · boxed) × `breakpoint` = **20 varianti** |
+> | Legenda della tavola | **12426:38**, in testa alla sezione Abstract | + un contenitore per blocco col fondo della categoria |
+>
+> `hero/intro` è allineata a **±1,19** dal kit ai quattro modi, e **ogni variante ha il
+> modo pinnato sulla propria banda**, quindi anche i main rendono le misure giuste.
+> Nello slot c'è un'**istanza** del set dei template: su CMS le casistiche di intro sono
+> template selezionabili, quindi **si scambiano**, non si compongono a mano.
+>
+> ### Le quattro cose che è più facile rompere
+>
+> 1. **Clonare una variante che contiene uno SLOT produce un FRAME**, e *non si vede*:
+>    la resa è identica e lo swap dell'istanza dentro continua a funzionare. Ci sono
+>    cascato **tre volte**. Dopo ogni clonazione, censisci
+>    `componentPropertyDefinitions` e conta gli slot.
+> 2. **Il pin del modo sulla VARIANTE vince su quello dell'ANTENATO** (provato con un
+>    controllo). Si pinna **solo** dove la variante copre una banda sola — per questo
+>    `md-lg` è stata sdoppiata in `md` e `lg`.
+> 3. **`findOne(n => n.type === 'SLOT')` prende il primo slot dell'albero.** Su
+>    `abstract/vol` è quello dell'accordion, non della breadcrumb, e ci ho scritto sopra
+>    due etichette sbagliate. Lo slot si prende dal **suo genitore**.
+> 4. **Un `layoutMode` sul component set annulla in silenzio ogni `x`/`y`** scritta sulle
+>    varianti, e **un COMPONENT_SET non si rimpicciolisce sotto l'ingombro dei figli**:
+>    la resize va *dopo* averli collocati.
+>
+> ### Gli slot, adesso che si sanno configurare
+>
+> `slotSettings` è un oggetto annidato sulla **definizione della property** — non sul
+> nodo, non al primo livello di `editComponentProperty` — con `minChildren`,
+> `maxChildren`, `allowPreferredValuesOnly`, `displayEmptyByDefault`,
+> `stretchChildOnInsert`. Un oggetto **parziale fonde**; `null` = nessun limite.
+> Stato: **35 property su 38** hanno almeno un limite, **33** hanno i preferiti, **24**
+> ammettono solo i preferiti.
+>
+> ⚠ **I 16 slot già configurati da altri non sono stati toccati** e alcuni divergono da
+> quello che il kit direbbe (`List/Default · Items` e `Accordion/Default · Items` hanno
+> `allowPreferredValuesOnly: false`, `Tile/Default · Content` pure). Sono scelte di
+> qualcuno: vanno riviste **con lui**, non sovrascritte. Elenco nell'atto 141.
+>
+> ### Aperto, in ordine di valore
+>
+> - **Fan-in**: la slide di `hero-homepage` è `concept-b` con `advantage-specs` e tre
+>   `advantage-detail-spec-boxed` — cioè **la stessa struttura** del template `boxed`
+>   appena costruito. E le sue varianti misurano 1281/1199/991/360 dove i breakpoint
+>   dicono 1200/992/768/375.
+> - «non manca la curva?» — commento Figma da rilocalizzare: il pin è di prima che
+>   spostassi i blocchi.
+> - Verificare gli **altri consumatori di `component/button/group/responsive-size`**: se
+>   hanno testo personalizzato hanno lo stesso difetto e non si vede.
+> - `.mode-img-{top,middle,bottom}`; il glifo nero della library è `#1a1a1a` dove il kit
+>   rende `#000000` (verificato su **un** glifo); `type` è un asse a un valore solo su
+>   `advantage-detail-spec/boxed` (105 istanze).
+> - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
+>   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
+>
+> ### Regole vive
+>
+> Se non è nel kit si elimina — ma prima la **regola dell'ancora**, stati dinamici
+> compresi, e quella regola dice *se* una cosa esiste, non *quanti componenti* la
+> rappresentino. **Niente pubblicazione in Figma senza decisione umana.** Chiusura solo
+> con screenshot a scala 1 della board vera contro il kit renderizzato alla stessa
+> larghezza — ma **il controllo visivo serve a scegliere dove misurare, non a emettere
+> il verdetto**: su cinque differenze viste a occhio, tre non esistevano.
+> `__render_*.html` mai committati. **La library è PUBBLICATA**: un main cancellato
+> rompe i file che lo consumano, e `getInstancesAsync` vede solo questo file.
+>
+> ### Misure del kit da NON ri-derivare
+>
+> `scratchpad/kit-misure-concept.md` (§5 celle dei cinque template, §6 la trappola della
+> sonda), `allineamento.json`, `concept2.json`, `hero.json`, `kit-misure-toggle.md`,
+> `kit-misure-tag-a-button.md`. Usare **`sonda-concept2.mjs`**, non `sonda-concept.mjs`:
+> la vecchia ha il difetto dello scroll (`scrollIntoView()` scorre *ogni* antenato
+> scrollabile, e `overflow:hidden` è scrollabile per programma).
+>
+> ---
+>
+> *Quello che segue è la storia dei giri precedenti, lasciata perché le prove servono.
+> È datata per costruzione: **ri-censisci una voce prima di eseguirla**, anche quando
+> l'ha scritta questa stessa sessione. Su un giro precedente la voce in cima diceva
+> «approvato e mai eseguito, 597 istanze» ed era falsa da quattro giorni.*
+
+> ## Storia — giri fino all'atto 100
+
+> ### Stato al 06/08, dopo l'atto 100 *(storico)*
 >
 > **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`.
