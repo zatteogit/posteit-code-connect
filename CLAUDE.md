@@ -780,6 +780,32 @@ reversibile della stessa decisione, e la sezione porta in testa la nota che dice
 > nota e quattro spostamenti; il rapporto dopo diceva «sezione non trovata», identico a un
 > no-op. **Dopo un errore, rileggere lo stato prima di ri-eseguire.**
 
+**Sfondi di Concept B chiusi il 07/08 (atto 132)**: `bg-color-custom-0N` **non è un colore**,
+è un `background-image` SVG **4096×470** con un gradiente **verticale a due stop** (01
+`#4F806B`@0→`#1479BE`@82%, 02 `#EFB936`→`#EFD601`@67%, 03 `#F4DEC7`@41%→`#F3EBEA`, 04
+`#53BDEC`@10%→`#74D3F3`@52%, 05 `#E2EBEE`→`#81BBE0`, 06 `#C90E69`@38%→`#B42752`).
+`background-size: cover` **mappa gli offset sull'altezza della sezione** — verificato
+campionando il reso a 375 e 1200. Portati da **sei stili di paint** (i primi del file: una
+variabile non sa portare un gradiente), applicabili all'istanza perché il fondo è editoriale
+per pagina. `mode-light`/`mode-dark` è la collection **`Theme`**, non un asse.
+
+> **Un alias su una property VARIANTE rende dipendente dal modo il valore di TUTTE le altre
+> property di quell'istanza.** Impostata `Label Text` mentre `Size` (legato a
+> `component/button/group/responsive-size`) risolve a `xs`, a md e lg la property torna al
+> **default del set**: il valore è memorizzato per la variante risolta, non per l'istanza.
+> Provate tre forme — `characters` sul nodo, `setProperties` dopo l'alias, alias ed etichetta
+> nella stessa chiamata: tutte perdono il valore agli altri modi. Per questo `hero/intro` ha
+> **tre** bande di breakpoint (`xs | sm | md-lg`, 9 varianti) con `Size` letterale: la
+> struttura cambia a sm, il bottone a md, e con un carrier solo se ne perde uno.
+
+> **I legami sui `fills` si mettono sul PAINT**, non sul nodo:
+> `figma.variables.setBoundVariableForPaint(paint, 'color', v)` e poi si riassegna l'array.
+
+> **Due asset con lo stesso ruolo apparente si distinguono per le misure, non per il nome.**
+> Avevo scritto che «il background svg di Concept B è commentato via»: falso, confondevo
+> `bg-color-custom-0N` (**4096×470**, usato da tutte e cinque le pagine b) con
+> `.picture-pattern` (**940×470**, quello davvero commentato via).
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

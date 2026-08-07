@@ -8768,3 +8768,90 @@ Osservazione minore, verificata su un glifo solo: lo sprite del kit
 remoto della library disegna `#1a1a1a`. Ventisei valori su un canale, invisibili in pratica;
 e siccome le icone vengono sempre dalla library esterna, è una cosa da **segnalare a chi la
 possiede**, non da correggere qui.
+
+## Centotrentaduesimo (07/08): gli sfondi di Concept B non sono colori, e l'alias che avvelena i fratelli
+
+Chiusa la voce «il fondo editoriale di Concept B». Non era una scelta fra cinque colori:
+**`bg-color-custom-0N` è un `background-image`**, un SVG **4096 × 470** con dentro un
+gradiente **verticale a due stop**. Il `#EEF0FF` che avevo messo era il
+`background-color` di fallback di `b05` — quello che sta *sotto* l'immagine e non si vede
+mai.
+
+| | stop 1 | stop 2 | usato da |
+|---|---|---|---|
+| **01** | `#4F806B` @ 0% | `#1479BE` @ **82%** | b01, b02 — `mode-dark` |
+| **02** | `#EFB936` @ 0% | `#EFD601` @ 67% | b04 — `mode-light` |
+| **03** | `#F4DEC7` @ 41% | `#F3EBEA` @ 100% | nessuna pagina |
+| **04** | `#53BDEC` @ 10% | `#74D3F3` @ 52% | b03 — `mode-light` |
+| **05** | `#E2EBEE` @ 0% | `#81BBE0` @ 100% | b05 — `mode-light` |
+| **06** | `#C90E69` @ 38% | `#B42752` @ 100% | nessuna pagina |
+
+**`background-size: cover` mappa gli offset sull'altezza della sezione**: su una sezione
+molto più stretta in proporzione di 4096×470 la scala la detta l'altezza. Campionato il
+reso a **375 e 1200**: su b01 il gradiente arriva a `#1479be` esattamente allo 0,82 e poi
+resta piatto, a tutte e due le larghezze. In Figma la stessa cosa è un `GRADIENT_LINEAR`
+verticale con gli stessi stop — e a metà altezza rende `#b1d3e7` da tutt'e due le parti.
+
+### Il carrier, e il primo stile di paint del file
+
+Una variabile **non sa portare un gradiente**. E il file non aveva **nessuno** stile di
+paint: sono i primi sei. `component/hero/concept-b/bg-01…06`, applicabili all'istanza —
+che è la forma giusta, perché nel kit il fondo è una scelta **editoriale per pagina**, non
+una proprietà del componente.
+
+`mode-light` / `mode-dark` invece **non** ha bisogno di varianti: la collection `Theme` ha
+già `light|dark` e una variabile `text` che alias a `color/text/default` e
+`color/text/inverted`, cioè esattamente il `#1a1c1e` / `#fff` del kit (core.css:166-199).
+Titolo e sottotitolo sono legati lì; l'anteprima `mode-dark` (bg-01 + `Theme: dark`) rende
+come `b01`.
+
+> **I legami sui `fills` si mettono sul PAINT, non sul nodo**:
+> `figma.variables.setBoundVariableForPaint(paint, 'color', v)`, e poi si riassegna
+> l'array. `node.setBoundVariable('fills', v)` fallisce con un messaggio che lo dice.
+
+### Il difetto che ha cambiato la forma della famiglia
+
+Costruendo l'anteprima `mode-dark` la CTA diceva «Button» invece di «Acquista online» —
+ma **solo a md, lg e dark**, non a xs e sm. Non era l'anteprima: era `Size` legato per
+alias a `component/button/group/responsive-size`.
+
+> **Un alias su una property VARIANTE rende dipendente dal modo il valore di TUTTE le
+> altre property di quell'istanza.** Misurato: impostata `Label Text = "Acquista online"`
+> mentre l'alias risolve a `xs`, a md e lg `componentProperties['Label Text'].value` torna
+> **«Button»**, cioè il default del set. Il valore è memorizzato **per la variante
+> risolta**, non per l'istanza — quindi la property si può impostare solo per il modo in
+> cui la stai guardando. Provato in tre forme: `characters` sul nodo, `setProperties` dopo
+> l'alias, e alias + etichetta **nella stessa** `setProperties`. Tutte e tre perdono il
+> valore agli altri modi.
+
+Conseguenza: `component/button/group/responsive-size` — che è l'idioma raccomandato del
+file — **è inutilizzabile insieme a un contenuto per istanza**. E siccome nel kit il
+`.btn.btn-responsive` è alto **36 a xs·sm e 52 da md**, quel valore ha dovuto tornare
+sulla variante: `breakpoint` è passato da **xs | sm-md-lg** a **xs | sm | md-lg**, 6
+varianti → **9**.
+
+> Il prezzo è tre varianti che differiscono **per una sola property**, ed è brutto. Ma la
+> struttura cambia a sm e il bottone a md: sono due tagli diversi, e con un carrier solo
+> ne perdi uno. La regola del progetto non lascia scelta — *quando la fedeltà è contro la
+> praticità, vince la fedeltà* — e qui il costo è tre varianti in una famiglia con zero
+> consumatori esterni.
+
+Rimisurate le altezze dopo il cambio: **±1,19 ai quattro modi, 0 a lg**, invariate. E il
+bottone ora è 36·36·52·52 come il kit, con l'etichetta giusta su tutte e 13 le istanze
+d'anteprima.
+
+### Una mia affermazione da ritirare
+
+Avevo scritto che «il background svg di Concept B è commentato via in tutte e cinque le
+pagine b», e messo la cosa fra le segnalazioni da fare al kit. **È sbagliata, e confondeva
+due asset diversi.** Il PDF chiede per Concept B un background `4096×470 svg`: è
+**`bg-color-custom-0N`**, che c'è ed è usato da tutte e cinque le pagine. Quello commentato
+via è `.picture-pattern` — `bg-pattern-abstract-0N.png`, **940×470**, un'altra cosa. La
+segnalazione si ritira.
+
+> **Due asset con lo stesso ruolo apparente si distinguono per le misure, non per il
+> nome.** 4096×470 contro 940×470: bastava confrontare i numeri del documento con quelli
+> dei file, e l'avevo letto solo nel markup.
+
+E per la terza volta: **`resize()` congela il modo.** Le celle della tavolozza sono uscite
+alte 10 con dentro 168px di contenuto. `HUG` va rimesso *dopo*.
