@@ -1,0 +1,1552 @@
+{
+ "banner": {
+  "blocchi": [
+   {
+    "id": "content-abstract-hero",
+    "cls": "content content-multiwrap",
+    "box": [
+     1200,
+     507
+    ],
+    "mb": "16px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": []
+   },
+   {
+    "id": null,
+    "cls": "content",
+    "box": [
+     1200,
+     138
+    ],
+    "mb": "0px",
+    "pb": "40px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       98
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        98
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         98
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-12",
+          "box": [
+           1164,
+           98
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "row",
+            "box": [
+             1164,
+             98
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "testi": [
+   {
+    "tag": "H1",
+    "cls": "sr-only",
+    "t": "Poste.it Homepage",
+    "fs": "36px",
+    "lh": "44px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H2",
+    "cls": "h1",
+    "t": "PosteMobile. 100% Cool, 300% Digital",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Chiamate e SMS",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "18cent",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Internet",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "150Gb in 4G+",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Costo mensile",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "€8,99 e SMS",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2",
+    "t": "Costo attivazione Online: 10€ costo SIM + 20€ prima ricarica. Il servizio è soggetto a condizioni di uso personale",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-responsive btn-primary",
+    "t": "Acquista online",
+    "fs": "16px",
+    "lh": "46px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H2",
+    "cls": "h1",
+    "t": "Creami Extra wow 50",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "Lorem ipsum dolor sit, amet consectetur adipisicing elit.",
+    "fs": "20px",
+    "lh": "28px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Chiamate e SMS",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "18cent",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Internet",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "50Gb in 4G+",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "€6,99",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2",
+    "t": "Costo attivazione SIM 15€ da Ufficio Postale, 10€ online. Il servizio è soggetto a condizioni di uso personale.",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H2",
+    "cls": "h1",
+    "t": "Spedisci online!",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "Raccomandate, Telegrammi e Lettere da casa e ovunque tu sia!",
+    "fs": "20px",
+    "lh": "28px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H2",
+    "cls": "h1",
+    "t": "Creami Extra wow 50",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "Lorem ipsum dolor sit, amet consectetur adipisicing elit.",
+    "fs": "20px",
+    "lh": "28px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Chiamate e SMS",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "18cent",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Internet",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "50Gb in 4G+",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "€6,99",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2",
+    "t": "Costo attivazione SIM 15€ da Ufficio Postale, 10€ online. Il servizio è soggetto a condizioni di uso personale.",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H2",
+    "cls": "h1",
+    "t": "PosteMobile Creami WOW",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "300 GIGA a 8,99€ - Chiamate e SMS a 18cent/min/SMS. Esclusiva online.",
+    "fs": "20px",
+    "lh": "28px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2",
+    "t": "Lorem ipsum dolor sit amet mea examine.",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   }
+  ]
+ },
+ "menu": {
+  "blocchi": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "box": [
+     1200,
+     557
+    ],
+    "mb": "32px",
+    "pb": "40px",
+    "bg": "rgb(0, 71, 187)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       477
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        477
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         33
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-7 hidden-sm hidden-xs",
+          "box": [
+           679,
+           33
+          ],
+          "figli": [
+           {
+            "tag": "OL",
+            "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+            "box": [
+             655,
+             33
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "cls": "row flex flex-xs-column align-items-stretch",
+        "box": [
+         1164,
+         444
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-7 abstract-wrap",
+          "box": [
+           679,
+           444
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "abstract",
+            "box": [
+             655,
+             136
+            ]
+           },
+           {
+            "tag": "DIV",
+            "cls": "abstract-advantage pt-3",
+            "box": [
+             655,
+             276
+            ]
+           }
+          ]
+         },
+         {
+          "cls": "col-sm-5 abstract-wrap",
+          "box": [
+           485,
+           444
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "picture-wrap",
+            "box": [
+             461,
+             0
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop content-multiwrap",
+    "box": [
+     1200,
+     594
+    ],
+    "mb": "32px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap content-bg bg-white",
+      "box": [
+       1200,
+       50
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        50
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         50
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-12",
+          "box": [
+           1164,
+           50
+          ],
+          "figli": [
+           {
+            "tag": "H2",
+            "cls": "content-heading text-left text-sm-center",
+            "box": [
+             1140,
+             42
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "cls": "content-wrap content-bg bg-white",
+      "box": [
+       1200,
+       544
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "32px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        512
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row row-space row-fix",
+        "box": [
+         1164,
+         520
+        ],
+        "celle": [
+         {
+          "cls": "col-xs-12",
+          "box": [
+           1164,
+           520
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "row",
+            "box": [
+             1164,
+             520
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": null,
+    "cls": "content display-pop",
+    "box": [
+     1200,
+     114
+    ],
+    "mb": "0px",
+    "pb": "40px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       74
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        74
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         74
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-12",
+          "box": [
+           1164,
+           74
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "row",
+            "box": [
+             1164,
+             74
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "testi": [
+   {
+    "tag": "H1",
+    "cls": "",
+    "t": "Poste Delivery Standard",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-info",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-detail",
+    "t": "250 mila €",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-subinfo",
+    "t": "fino al 31/12/2016",
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-responsive btn-primary",
+    "t": "Acquista online",
+    "fs": "16px",
+    "lh": "46px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-responsive btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "16px",
+    "lh": "46px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "H2",
+    "cls": "content-heading text-left text-sm-center",
+    "t": "L'offerta",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Convenienza e velocità",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "",
+    "t": "Spedisci pacchi fino a 30 kg in tutta Italia e all'estero, a un prezzo conveniente e in modalità standard o espressa, da",
+    "fs": "18px",
+    "lh": "26px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Anche online",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "",
+    "t": "Spedisci anche online, con ritiro a domicilio gratuito e senza stampare la Lettera di Vettura grazie a Poste Delivery We",
+    "fs": "18px",
+    "lh": "26px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Restituzione gratuita e Monitoraggio",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   }
+  ]
+ },
+ "gamma": {
+  "blocchi": [
+   {
+    "id": "content-abstract",
+    "cls": "content display-pop concept-a",
+    "box": [
+     1200,
+     373
+    ],
+    "mb": "0px",
+    "pb": "40px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       293
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        293
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         33
+        ],
+        "celle": [
+         {
+          "cls": "col-sm-7 hidden-sm hidden-xs",
+          "box": [
+           679,
+           33
+          ],
+          "figli": [
+           {
+            "tag": "OL",
+            "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+            "box": [
+             655,
+             33
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         260
+        ],
+        "celle": [
+         {
+          "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+          "box": [
+           485,
+           1
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "picture-wrap",
+            "box": [
+             461,
+             0
+            ]
+           }
+          ]
+         },
+         {
+          "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+          "box": [
+           679,
+           260
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "abstract",
+            "box": [
+             655,
+             136
+            ]
+           },
+           {
+            "tag": "DIV",
+            "cls": "abstract-advantage",
+            "box": [
+             655,
+             92
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "content-main",
+    "cls": "content display-pop",
+    "box": [
+     1200,
+     1745
+    ],
+    "mb": "32px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       1745
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        1745
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         1745
+        ],
+        "celle": [
+         {
+          "cls": "col-xs-12 col-structure",
+          "box": [
+           1164,
+           1745
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "",
+            "box": [
+             1140,
+             1745
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": null,
+    "cls": "content display-pop",
+    "box": [
+     1200,
+     612
+    ],
+    "mb": "32px",
+    "pb": "0px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       612
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        612
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         612
+        ],
+        "celle": [
+         {
+          "cls": "col-md-10 col-md-push-1 col-structure",
+          "box": [
+           970,
+           612
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "row row-fix",
+            "box": [
+             970,
+             644
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": null,
+    "cls": "content display-pop",
+    "box": [
+     1200,
+     316
+    ],
+    "mb": "0px",
+    "pb": "40px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "wraps": [
+     {
+      "cls": "content-wrap",
+      "box": [
+       1200,
+       276
+      ],
+      "bg": "rgba(0, 0, 0, 0)",
+      "bgImg": "none",
+      "padY": [
+       "0px",
+       "0px"
+      ],
+      "container": {
+       "cls": "container",
+       "box": [
+        1164,
+        276
+       ],
+       "pad": [
+        "12px",
+        "12px"
+       ]
+      },
+      "righe": [
+       {
+        "cls": "row",
+        "box": [
+         1164,
+         276
+        ],
+        "celle": [
+         {
+          "cls": "col-md-10 col-md-push-1 col-structure",
+          "box": [
+           970,
+           276
+          ],
+          "figli": [
+           {
+            "tag": "DIV",
+            "cls": "row row-fix",
+            "box": [
+             970,
+             308
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "testi": [
+   {
+    "tag": "H1",
+    "cls": "",
+    "t": "Pacchi",
+    "fs": "48px",
+    "lh": "56px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "SPAN",
+    "cls": "abstract-subtitle",
+    "t": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+    "fs": "24px",
+    "lh": "36px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-responsive btn-primary",
+    "t": "Spedisci online",
+    "fs": "16px",
+    "lh": "46px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-responsive btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "16px",
+    "lh": "46px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H2",
+    "cls": "content-heading",
+    "t": "Scegli il tuo pacco",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "h2 cards-text-heading",
+    "t": "Poste Lorem ipsum Consigliato da Poste",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-info fs-small",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-detail text-emphasis",
+    "t": "9 ,00 €",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "P",
+    "cls": "fw-regular mb-0 previous-offer",
+    "t": "8,99€",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-subinfo",
+    "t": "(iva inclusa)",
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-primary",
+    "t": "Spedisci online",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H3",
+    "cls": "h2 cards-text-heading",
+    "t": "Poste Lorem ipsum",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-info fs-small",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-detail",
+    "t": "9 ,00 €",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-subinfo",
+    "t": "(iva inclusa)",
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-primary",
+    "t": "Spedisci online",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H3",
+    "cls": "h2 cards-text-heading",
+    "t": "Poste Lorem ipsum",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "level-spec fs-small fw-semibold",
+    "t": "Bilanciati",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "level-info fs-small",
+    "t": "Profilo di rischio e rendimento",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-primary",
+    "t": "Spedisci online",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H3",
+    "cls": "h2 cards-text-heading",
+    "t": "Lorem promo",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "",
+    "t": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Chiamate e SMS",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "18cent",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Internet",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "150Gb in 4G+",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-small fw-regular mb-0",
+    "t": "Costo mensile",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-medium fw-bold mb-0",
+    "t": "€8,99 e SMS",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "fs-extrasmall text-sm-left mt-1 mt-sm-2",
+    "t": "Costo attivazione Online: 10€ costo SIM + 20€ prima ricarica. Il servizio è soggetto a condizioni di uso personale",
+    "fs": "12px",
+    "lh": "18px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-primary",
+    "t": "Spedisci online",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H3",
+    "cls": "h2 cards-text-heading",
+    "t": "Conto bancoposta Base",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-info fs-small",
+    "t": "A partire da",
+    "fs": "14px",
+    "lh": "20px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-detail",
+    "t": "9 ,00 €",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "price-subinfo",
+    "t": "(iva inclusa)",
+    "fs": "14px",
+    "lh": "24px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-primary",
+    "t": "Spedisci online",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(255, 255, 255)"
+   },
+   {
+    "tag": "A",
+    "cls": "btn btn-xs btn-default",
+    "t": "Scopri di più Scopri di più",
+    "fs": "14px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "BUTTON",
+    "cls": "btn btn-xs btn-default btn-link collapsed show-more",
+    "t": "Visualizza ulteriori dettagli Mostra altri Nascondi dettagli Nascondi",
+    "fs": "16px",
+    "lh": "24px",
+    "fw": "600",
+    "col": "rgb(0, 71, 187)"
+   },
+   {
+    "tag": "H2",
+    "cls": "",
+    "t": "I vantaggi",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Convenienza e velocità",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "",
+    "t": "Spedisci pacchi fino a 30 kg in tutta Italia e all'estero, a un prezzo conveniente e in modalità standard o espressa, da",
+    "fs": "18px",
+    "lh": "26px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Anche online",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "P",
+    "cls": "",
+    "t": "Spedisci anche online, con ritiro a domicilio gratuito e senza stampare la Lettera di Vettura grazie a Poste Delivery We",
+    "fs": "18px",
+    "lh": "26px",
+    "fw": "400",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H3",
+    "cls": "",
+    "t": "Restituzione gratuita e Monitoraggio",
+    "fs": "20px",
+    "lh": "30px",
+    "fw": "600",
+    "col": "rgb(26, 28, 30)"
+   },
+   {
+    "tag": "H2",
+    "cls": "",
+    "t": "Link utili",
+    "fs": "28px",
+    "lh": "42px",
+    "fw": "700",
+    "col": "rgb(26, 28, 30)"
+   }
+  ]
+ }
+}
