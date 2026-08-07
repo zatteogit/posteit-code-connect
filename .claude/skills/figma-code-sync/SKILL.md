@@ -144,6 +144,15 @@ Four more, each of which produced a wrong conclusion before it produced a rule.
 > real, and colour is the classic — text that read blue in a downscaled export sampled
 > as `#1a1c1e` at full size.
 
+> **A `catch` around a page that does not exist produces a zero that reads like a finding.**
+> A probe run over eight hand-typed page names silently measured six: two of the names were
+> wrong (`…-b02-base` for `…-b02-elenco-np`), the SSI step threw, the catch swallowed it, and
+> both came back as "0 links rendered" — which is exactly what a real absence looks like. The
+> sweep that replaced it **discovers the pages from the filesystem** and **counts and prints
+> the failures** (0 of 54). Same family as the `.catch(() => {})` row above, and it bit again
+> anyway: the rule is not "wrap probes carefully", it is **never let the corpus be a list you
+> typed**.
+
 > **A third writer: inline styles from JS — and the stylesheet can still win them back
 > with `!important`.** The hero progress bar looked like a CSS problem and is not one:
 > `createHeroProg()` rewrites `background` and `border` **inline** on every dot at every
@@ -1241,6 +1250,7 @@ result.
 | **A frame resized to 0 still paints its stroke** | Correcting a spacer's width to `0` because the code has no inset there leaves the 1px border it carries drawing at the same place. The number is now right and the render is still wrong. **Presence is a boolean, not a zero** — bind `visible` to a per-mode BOOLEAN (§2) and fix the width as well, so the token is honest independently of visibility. The tell is that the code's rule governs *two* things at the same breakpoint (`.ps-sm-4` and `.border-sm-left` both start at the same width) while the model has only one knob. |
 | **Presentation-mode clipping mimics missing content** | With an explicit lg mode, rows bound to a width variable resolved 1200px inside variant frames fixed at 767: fedbar actions and the search circle simply were not in the export. Reads said `visible=true` and bindings were live — nothing was hidden, it was **out of bounds**. After `setExplicitVariableModeForCollection` on a main, resize/hug the variant frames and the set, or the board shows a truncated lie. |
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
+| **`findOne(n => n.type === 'TEXT')` returns the first text in the tree, which is rarely the one you mean** | Sibling of the row below, and the form that produces a *false defect* rather than a silent skip. Reading a breadcrumb item's decoration this way returned the **separator** (`/`) or the **arrow** (`→`) on every variant that has one, so four conforming variants were reported as missing their underline — and the next step would have been to write onto a healthy component. The cost is asymmetric: a missed node makes you skip work, a wrong node makes you *do* work. In a component tree, search by **name** (`.find(t => t.name === 'Label')`), and when a variant axis controls whether an extra leaf exists, assume the index moved.
 | **`findOne`/`findAll` descend into nested instances, so an idempotency test hits the wrong subtree** | The natural guard before adding a decoration is `if (variant.findOne(n => n.name === 'focus-ring')) return  // already done`. It reports true for a ring that belongs to a **child instance** several levels down, so the families whose variants happen to contain such a child are skipped in silence — the script reports "already present" and nothing is written. Two families out of twelve were lost this way, and the run looked successful. An instance child's id carries the `I<instance>;<idInMain>` form, so the test that means what you intended is `findOne(n => n.name === 'focus-ring' && n.id.indexOf(';') === -1)`. Anything you search for by *name* needs this, because names repeat by design across a component tree. |
 | **A `DROP_SHADOW` on a node with `fills: []` renders nothing, while the geometry API says it did** | A shadow in Figma is cast by painted pixels, not by the box: an unpainted frame casts none. `absoluteRenderBounds` still grew by the blur radius, so the "is it there" probe answered yes and the pixels answered no. The general form is worth more than the row: **`absoluteRenderBounds` judges geometry, not paint** — when a geometric proof and a pixel proof disagree, the one that looks at colours wins. The fix here was to stop using the shadow at all and draw the ring as an `ABSOLUTE` child frame with a stroke, which is also what the CSS `outline` actually is. |
 | **`resize()` on a layer inside a nested instance succeeds and does nothing** | Sibling of the `maxWidth` row, but nastier because the failure is *asymmetric*: `child.x = 0` on the same node throws `This property cannot be overridden in an instance`, while `child.resize(w, h)` — and `resizeWithoutConstraints`, and setting `layoutSizingHorizontal = 'FIXED'` first — return normally and leave the width untouched. So one geometric property tells you the truth and the other lies, on the same node, in the same call. Consequence for modelling, not just for scripts: **a value that has to vary per instance and lives on a nested layer cannot be an override — it has to be a variant.** That is the whole reason the carousel dot got a `completion=partial` value instead of a resized `progress` child. Before designing an override-based solution, write one and read it back in a separate call. |
@@ -1596,6 +1606,29 @@ so every parity finding there is name-matched, and the report has to say so.
 
 The one to run first is the override census. It turns "the design system feels
 rigid" into a list. → [component-parity.md](references/component-parity.md)
+
+### A fifth census nobody runs: does the name describe what wears it
+
+Every census above compares *values*. There is a defect class none of them can see, because
+its two sides have identical values: **a token or style whose name says the opposite of what
+it dresses.**
+
+Two breadcrumb text styles differed in exactly one field — `textDecoration` — and were named
+`…/active` (UNDERLINE) and `…/default` (NONE). In the kit, `active` is the class of the
+**current** page item, i.e. the one *without* the underline. So the style named `active` wore
+every item except the active one. No geometry census, no token census and no contrast check
+distinguishes them: the numbers are all correct.
+
+The query that finds it is the one you run for retirement, pointed the other way — **for each
+style/token, list who wears it, and read the list against the name.** Cheap to run, and the
+findings are always in the same two shapes: a name from a *state* vocabulary applied to a
+*role* (`active` on a link), and a name that says nothing (`default` on one of two siblings).
+
+Corollary for naming: prefer the kit's own word for the thing, and prefer a **role** to a
+**state** when both are available — a role cannot be inverted by a change of context. Here
+`link` and `current` come straight from the markup (`<a>` versus `li.active > span`) and
+cannot swap meaning. And write the anchor in the description at the same moment: both of these
+had an empty one, which is why the inversion survived several censuses.
 
 ### Retiring a component: whose consumers are they, and what does the count mean
 

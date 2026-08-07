@@ -81,12 +81,21 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > token su Foundations, e il **cancello d'igiene ripassato su tutte le page** (Abstract era a
 > −3948).
 >
-> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): la
-> sottolineatura dei link in dark, che nessuna variabile Figma sa portare; le **icone social**,
-> cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template Code
-> Connect su un node-id che non risolve e 2 su un set ghost**
+> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): le **icone
+> social**, cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template
+> Code Connect su un node-id che non risolve e 2 su un set ghost**
 > (`scratchpad/cc-node-id-morti.md` — undici sono un difetto solo, la page «Pagine di esempio»
 > svuotata; quattro sono solo **disallineati**, la famiglia esiste in «Deprecati»).
+>
+> **Chiusa in serata la sottolineatura dei link in dark** (atto 167), e non con un rimedio:
+> sweep su **54 pagine**, dieci rendono un `.mode-dark`, dentro ci sono **142 link e nessuno e'
+> nudo** — solo `.btn` (che dichiarano `text-decoration: none`) e voci di breadcrumb (che sono
+> sottolineate anche in chiaro). La regola `.mode-dark a` su questo kit cambia solo il colore.
+> Nello stesso giro il «difetto della breadcrumb» che avevo riferito si e' rivelato **mio**:
+> avevo letto con `findOne(type === 'TEXT')`, che su meta' delle varianti restituisce il
+> separatore invece della Label. Il difetto vero era altrove — i due stili di testo portavano
+> **nomi invertiti** rispetto a quello che vestono, ora `component/breadcrumb/link` (con la
+> sottolineatura, per le voci non correnti) e `component/breadcrumb/current`.
 >
 > **Aperto in PIANO da prima, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6
 > nodi ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque
@@ -115,6 +124,20 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >   già in uso su Containment. Ri-censire una voce prima di eseguirla, sempre.
 > - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
 >   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
+>
+> ### Un censimento che nessuno fa, e che qui e' servito
+>
+> Tutti i censimenti di questo repo confrontano **valori**. Esiste una classe di difetti che
+> nessuno di loro vede, perche' i due lati hanno valori identici: **un token o uno stile il
+> cui nome dice il contrario di quello che veste.** Due stili della breadcrumb differivano per
+> il solo `textDecoration` ed erano nominati `…/active` (sottolineato) e `…/default`: nel kit
+> `active` e' la voce **corrente**, cioe' proprio quella senza sottolineatura.
+>
+> La query che lo trova e' quella del ritiro, puntata al contrario: **per ogni stile, elenca
+> chi lo porta e leggi la lista contro il nome.** I difetti escono sempre nelle stesse due
+> forme — un nome preso dal vocabolario degli **stati** applicato a un **ruolo** (`active` su
+> un link), e un nome che non dice niente (`default` su uno di due fratelli). Nel dubbio,
+> preferire il **ruolo**: non si inverte cambiando contesto. Dettaglio nella skill, §9.
 >
 > ### Regole vive
 >

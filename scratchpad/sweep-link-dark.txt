@@ -1,0 +1,56 @@
+pagine trovate: 54
+
+================ ESITO ================
+pagine con almeno un .mode-dark reso : 10
+pagine senza nessun .mode-dark       : 44
+PAGINE NON RISOLTE (include rotti)   : 0
+
+link resi dentro .mode-dark: 142  (di cui NUDI: 0)
+
+-- per firma --
+    18×  BTN | btn btn-responsive btn-primary | rgb(0, 71, 187) | none   [8 pagine]  es. «Acquista online»
+    10×  BTN | btn btn-xs btn-default | rgb(255, 255, 255) | none   [3 pagine]  es. «segui il link: Scopri l'of»
+     8×  BTN | btn btn-responsive btn-default | rgb(255, 255, 255) | none   [3 pagine]  es. «Scopri di più Scopri di pi»
+     6×  BREADCRUMB | (nessuna) | rgb(255, 255, 255) | underline   [3 pagine]  es. «Home privati»
+     4×  BTN | btn btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «primary href»
+     4×  BTN | btn btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «secondary href»
+     4×  BTN | btn btn-default | rgb(255, 255, 255) | none   [1 pagine]  es. «default href»
+     4×  BTN | btn disabled btn-primary | rgb(144, 145, 148) | none   [1 pagine]  es. «primary href»
+     4×  BTN | btn disabled btn-secondary | rgb(144, 145, 148) | none   [1 pagine]  es. «secondary href»
+     4×  BTN | btn disabled btn-default | rgb(144, 145, 148) | none   [1 pagine]  es. «default href»
+     4×  BTN | btn btn-responsive btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «secondary href»
+     4×  BTN | btn btn-responsive disabled btn-primary | rgb(144, 145, 148) | none   [1 pagine]  es. «primary href»
+     4×  BTN | btn btn-responsive disabled btn-secondary | rgb(144, 145, 148) | none   [1 pagine]  es. «secondary href»
+     4×  BTN | btn btn-responsive disabled btn-default | rgb(144, 145, 148) | none   [1 pagine]  es. «default href»
+     2×  BTN | btn btn-primary btn-responsive | rgb(0, 71, 187) | none   [1 pagine]  es. «Spedisci online»
+     2×  BTN | btn btn-xs btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «Lorem ipsum primary href»
+     2×  BTN | btn btn-xs btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum secondary href»
+     2×  BTN | btn disabled btn-xs btn-primary | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum primary href»
+     2×  BTN | btn disabled btn-xs btn-secondary | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum secondary href»
+     2×  BTN | btn disabled btn-xs btn-default | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum default href»
+     2×  BTN | btn btn-cta btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-default | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-primary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-secondary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-default disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-default | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-primary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-secondary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-responsive btn-cta btn-default disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-default | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-primary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-secondary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xs btn-default disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-primary | rgb(0, 71, 187) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-secondary | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-default | rgb(255, 255, 255) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-primary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-secondary disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+     2×  BTN | btn btn-cta btn-xxs btn-default disabled | rgb(144, 145, 148) | none   [1 pagine]  es. «Lorem ipsum»
+
+-- NESSUN LINK NUDO su fondo scuro in tutto il kit --
