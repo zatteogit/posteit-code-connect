@@ -3,7 +3,217 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## ⚠ Stato al 06/08, **fine giornata** (atto 99) — leggi questo per primo
+
+> ## ⚠ Stato al 07/08, **dopo l'atto 141** — leggi questo per primo
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`. La skill è stata aggiornata in questo giro: `references/slots.md`
+> e i §0b, §0c, §1, §4, §6a, §7 di `SKILL.md` contengono le trappole trovate qui, e
+> leggerli **prima** costa dieci minuti e ne fa risparmiare molti.
+>
+> ### Che cosa esiste adesso
+>
+> | | dove | forma |
+> |---|---|---|
+> | `hero/intro` | Section › Abstract › colonna `intro-concept` **12359:16698** | `concept` (a · a-promo · b) × `breakpoint` (**xs · sm · md · lg**) = **12 varianti**, slot `Advantage` |
+> | `.building-blocks/abstract-advantage` | Section › Abstract › colonna `template-advantage` **12413:40** | `template` (base · elenco · elenco-np · tabella · boxed) × `breakpoint` = **20 varianti** |
+> | Legenda della tavola | **12426:38**, in testa alla sezione Abstract | + un contenitore per blocco col fondo della categoria |
+>
+> `hero/intro` è allineata a **±1,19** dal kit ai quattro modi, e **ogni variante ha il
+> modo pinnato sulla propria banda**, quindi anche i main rendono le misure giuste.
+> Nello slot c'è un'**istanza** del set dei template: su CMS le casistiche di intro sono
+> template selezionabili, quindi **si scambiano**, non si compongono a mano.
+>
+> ### Le quattro cose che è più facile rompere
+>
+> 1. **Clonare una variante che contiene uno SLOT produce un FRAME**, e *non si vede*:
+>    la resa è identica e lo swap dell'istanza dentro continua a funzionare. Ci sono
+>    cascato **tre volte**. Dopo ogni clonazione, censisci
+>    `componentPropertyDefinitions` e conta gli slot.
+> 2. **Il pin del modo sulla VARIANTE vince su quello dell'ANTENATO** (provato con un
+>    controllo). Si pinna **solo** dove la variante copre una banda sola — per questo
+>    `md-lg` è stata sdoppiata in `md` e `lg`.
+> 3. **`findOne(n => n.type === 'SLOT')` prende il primo slot dell'albero.** Su
+>    `abstract/vol` è quello dell'accordion, non della breadcrumb, e ci ho scritto sopra
+>    due etichette sbagliate. Lo slot si prende dal **suo genitore**.
+> 4. **Un `layoutMode` sul component set annulla in silenzio ogni `x`/`y`** scritta sulle
+>    varianti, e **un COMPONENT_SET non si rimpicciolisce sotto l'ingombro dei figli**:
+>    la resize va *dopo* averli collocati.
+>
+> ### Gli slot, adesso che si sanno configurare
+>
+> `slotSettings` è un oggetto annidato sulla **definizione della property** — non sul
+> nodo, non al primo livello di `editComponentProperty` — con `minChildren`,
+> `maxChildren`, `allowPreferredValuesOnly`, `displayEmptyByDefault`,
+> `stretchChildOnInsert`. Un oggetto **parziale fonde**; `null` = nessun limite.
+> Stato: **35 property su 38** hanno almeno un limite, **33** hanno i preferiti, **24**
+> ammettono solo i preferiti.
+>
+> ⚠ **I 16 slot già configurati da altri non sono stati toccati** e alcuni divergono da
+> quello che il kit direbbe (`List/Default · Items` e `Accordion/Default · Items` hanno
+> `allowPreferredValuesOnly: false`, `Tile/Default · Content` pure). Sono scelte di
+> qualcuno: vanno riviste **con lui**, non sovrascritte. Elenco nell'atto 141.
+>
+> ### Aperto, in ordine di valore
+>
+> - **Fan-in**: la slide di `hero-homepage` è `concept-b` con `advantage-specs` e tre
+>   `advantage-detail-spec-boxed` — cioè **la stessa struttura** del template `boxed`
+>   appena costruito. E le sue varianti misurano 1281/1199/991/360 dove i breakpoint
+>   dicono 1200/992/768/375.
+> - «non manca la curva?» — commento Figma da rilocalizzare: il pin è di prima che
+>   spostassi i blocchi.
+> - Verificare gli **altri consumatori di `component/button/group/responsive-size`**: se
+>   hanno testo personalizzato hanno lo stesso difetto e non si vede.
+> - `.mode-img-{top,middle,bottom}`; il glifo nero della library è `#1a1a1a` dove il kit
+>   rende `#000000` (verificato su **un** glifo); `type` è un asse a un valore solo su
+>   `advantage-detail-spec/boxed` (105 istanze).
+> - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
+>   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
+>
+> ### Regole vive
+>
+> Se non è nel kit si elimina — ma prima la **regola dell'ancora**, stati dinamici
+> compresi, e quella regola dice *se* una cosa esiste, non *quanti componenti* la
+> rappresentino. **Niente pubblicazione in Figma senza decisione umana.** Chiusura solo
+> con screenshot a scala 1 della board vera contro il kit renderizzato alla stessa
+> larghezza — ma **il controllo visivo serve a scegliere dove misurare, non a emettere
+> il verdetto**: su cinque differenze viste a occhio, tre non esistevano.
+> `__render_*.html` mai committati. **La library è PUBBLICATA**: un main cancellato
+> rompe i file che lo consumano, e `getInstancesAsync` vede solo questo file.
+>
+> ### Misure del kit da NON ri-derivare
+>
+> `scratchpad/kit-misure-concept.md` (§5 celle dei cinque template, §6 la trappola della
+> sonda), `allineamento.json`, `concept2.json`, `hero.json`, `kit-misure-toggle.md`,
+> `kit-misure-tag-a-button.md`. Usare **`sonda-concept2.mjs`**, non `sonda-concept.mjs`:
+> la vecchia ha il difetto dello scroll (`scrollIntoView()` scorre *ogni* antenato
+> scrollabile, e `overflow:hidden` è scrollabile per programma).
+>
+> ---
+>
+> *Quello che segue è la storia dei giri precedenti, lasciata perché le prove servono.
+> È datata per costruzione: **ri-censisci una voce prima di eseguirla**, anche quando
+> l'ha scritta questa stessa sessione. Su un giro precedente la voce in cima diceva
+> «approvato e mai eseguito, 597 istanze» ed era falsa da quattro giorni.*
+
+> ## Storia — giri fino all'atto 100
+
+> ### Stato al 06/08, dopo l'atto 100 *(storico)*
+>
+> **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
+> repo** e `figma-use`.
+>
+> ### I dump sono freschi, e rifarli ha trovato tre difetti degli strumenti
+>
+> Il giro doveva aprire la **metà additiva** (le famiglie a cui l'asse `breakpoint`
+> manca). Non ci è arrivato: il primo passo obbligato — rifare i dump — ne ha fatti
+> uscire tre, e uno aveva già prodotto un verdetto sbagliato. Dettaglio e prove
+> nell'**atto 100** di `ELIMINAZIONI.md`.
+>
+> 1. **`playwright-core` non era in `package.json`.** In un container fresco tutta la
+>    catena di misura del kit muore prima di misurare. Aggiunto a `devDependencies`.
+> 2. **`dump_geometria.js` sfondava i 20 kb su Containment e Section**, i due dump erano
+>    rimasti indietro di una sessione, e **sette famiglie risultavano «non collassate»
+>    quando in Figma erano collassate da giorni** — tutte e sette su quelle due page.
+>    Ora il taglio è un parametro dichiarato (`PARTE = [quale, quante]`, interlacciato) e
+>    `tools/gate/unisci_geometria.mjs` fonde le parti **rifiutandosi** se ne manca una o
+>    se il totale non torna. Con 3 parti a page nessun troncamento.
+> 3. **`scatti.mjs` sapeva esprimere solo partizioni contigue**, e `core.css` scrive quasi
+>    tutte le regole responsive in **bande chiuse** `(min-width … and max-width …)`, che
+>    non cascatano. Ora riporta anche le **classi di valore** e ha una sezione dedicata.
+>
+> ### Il conto, su rapporti rigenerati da capo
+>
+> | | prima | dopo |
+> |---|---|---|
+> | MANCA | 14 | **20** |
+> | DI TROPPO | 4 | **2** |
+> | DIVERSO | 14 | **5** |
+>
+> I due cali sono l'artefatto dei dump troncati che se ne va. La crescita di MANCA è
+> sana: il dump del kit passa da **66 a 83 famiglie misurabili** perché nel frattempo
+> erano state scritte le ancore.
+>
+> ### ⚠ Aggiornamento (atti 102-103): quei «due assi già istruiti» erano uno solo, e non era un asse
+>
+> - `.atom/divider/separator` → **nessun asse**. L'ancora `.separator` prendeva un `div`
+>   di pillole; il divisore vero è `hr.separator`, identico alle quattro larghezze e senza
+>   nessuna media query. Ancora corretta, voce cancellata dalla lista.
+> - `.atom/level-range/value` → asse reale (xs 3/5, sm+ 8/8) ma è un **valore**: risolto con
+>   due variabili per modo, non con varianti. ✅ fatto.
+> - `button-group/default` → **risponde già** ai modi (STRING per modo legata alla property
+>   `Size`). Aggiungerle un asse la peggiorerebbe.
+>
+> **Il test MANCA misura la presenza di un asse *variante*, non la responsività** — quindi
+> la lista va **riletta**, non eseguita. Per ogni famiglia, in quest'ordine: *l'ancora
+> regge?* (due su tre non reggevano) → *risponde già ai modi?* → *il carrier è un valore per
+> modo o davvero una variante?*. Solo l'ultimo caso costruisce varianti.
+>
+> ### Modo di lavoro cambiato (richiesta dell'utente, 06/08)
+>
+> *«Sono giorni che facciamo censimenti, sonde, tool, e forse avremmo risolto se avessi
+> analizzato di persona pezzo per pezzo.»* Ha ragione, e il conto lo dice: in una giornata
+> 2 260 righe di documentazione, 3 507 di strumenti, 28 021 di dump, **un** componente
+> migliorato — e quattro degli ultimi cinque atti parlavano dell'apparato, non della
+> libreria. **Strumenti congelati**: una famiglia alla volta, componente Figma accanto al kit
+> reso, si guarda, si corregge, avanti. Le sonde solo come controllo di 30 secondi. Un
+> paragrafo per famiglia, non un atto.
+>
+> Al primo giro «guardando», su `breadcrumbs`, sono usciti un falso allarme (i due separatori
+> diversi sono il disegno del kit) e un difetto vero **che nessuno strumento poteva trovare**:
+> l'asse `trim` esisteva già, documentato, e le varianti `trim=true` erano identiche alle
+> `trim=false`. Un asse che non discrimina è invisibile alla lista MANCA (l'asse c'è), ai
+> conteggi di varianti (tornano) e al confronto col kit (guarda il default). Si vede solo
+> affiancando due varianti.
+>
+> ### ✅ Ciclo assi responsive CHIUSO (atti 99-111) — il seguito è un altro
+>
+> Delle 20 voci: 9 rispondevano già ai modi, **8 non avevano bisogno di nessun asse**, 2
+> risolte con variabili per modo, 1 aperta come decisione (`tile/content`, serve una variante:
+> a xs l'addon va `position: absolute`, e i mode non lo sanno esprimere).
+>
+> **Il lavoro che ne esce, ed è più grosso di quello appena chiuso: rifare le ancore.** Sei
+> famiglie guardate, sei ancore difettose. Non è sfortuna: i selettori sono stati estratti dai
+> template Code Connect, e un template descrive *l'istanza in una pagina* — con le sue utility,
+> il suo wrapper, il suo carosello — non il componente. Finché l'ancora è sbagliata ogni misura
+> sopra di essa è **precisa e senza valore**, ed è la precisione a renderla credibile.
+>
+> Due cose concrete da cui partire:
+> 1. `misura_kit.mjs` **non stampa le classi effettivamente rese**; `sonda_asse.mjs` sì, ed è
+>    così che ho visto `slick-initialized` comparire dove non doveva. Confrontare *chieste* vs
+>    *rese* rende visibile a colpo d'occhio un'intera specie di difetto.
+> 2. Prima di leggere una serie di numeri come uno scatto, **normalizzarla**: il
+>    `padding-bottom` di `Embed/Video` fa 178·377·410·504 ed è sempre il 56,25% della
+>    larghezza.
+>
+> ### Da dove ripartire, in ordine
+>
+> 0. ✅ `breadcrumbs` **chiuso** (atto 105): `component/breadcrumb/item/max-width`
+>    (9999 · 9999 · **60** · 9999) portato da un frame `label-clamp` sulle 4 varianti
+>    `trim=true` — serve perché `maxWidth` si *scrive* su un TEXT ma non si *lega*. Provato ai
+>    tre modi: a md tronca, a sm e lg no. Inerte al default: i 27 consumatori non si muovono.
+> 1. Leggere `scratchpad/gate/risponde-ai-modi.txt`: dice quali delle 20 rispondono già ai
+>    modi e vanno tolte dalla lista senza toccarle (**9 su 20**).
+> 2. **`Table/Default` solo dopo** aver spiegato il bordo 0 a xs: `.table-bordered`
+>    dichiara `border: 1px solid #c6c6c9` **senza media query**, quindi o la sonda pesca
+>    una tabella diversa a 375 (`misura_kit` prende la **prima resa** — è così che è nato
+>    il difetto di `.atoms/carousel-b-item`) o lo spegne un antenato. Si risolve con
+>    `CSS.getMatchedStylesForNode`, non a occhio.
+> 3. **I 2 sospetti** che `scatti.mjs` marca da sé (`progress-bar/item`,
+>    `.building-blocks/tile/content`): «solo la SCATOLA cambia, le proprietà CSS no».
+>    `progress-bar/item` è già smentito — non serve nessun asse.
+> 4. Le altre 15 di MANCA, e le 5 DIVERSO.
+>
+> ### Due cose da non ri-scoprire
+>
+> - **L'ancora vive nella descrizione Figma, ma `misura_kit.mjs` la legge dai dump.** La
+>   catena è `descrizione → figma-<page>.json → misura_kit → scatti`: cambiare la
+>   descrizione e rimisurare **non fa niente** finché non si rifà il dump di quella page.
+> - **Un censimento su una cartella che un agente sta scrivendo non è un censimento.** Due
+>   letture dello stesso file a minuti di distanza mi hanno dato due numeri, e ci ho
+>   costruito sopra una diagnosi sbagliata prima di quella giusta.
+>
+> ## Stato al 06/08, **fine giornata** (atto 99)
 >
 > **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
 > repo** e `figma-use`.

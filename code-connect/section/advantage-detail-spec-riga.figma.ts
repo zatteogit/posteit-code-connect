@@ -17,6 +17,14 @@ const instance = figma.selectedInstance
 //   </div>
 // (scheda-concept-a03-tabella.shtml righe 95-105).
 //
+// PADDING E BORDI NON SONO DEL COMPONENTE, e per questo il template non li
+// emette. `.advantage-detail-spec` compare nel markup in SETTE combinazioni di
+// utility diverse — `px-1 py-2`, `pt-3 py-md-1 my-md-2 ps-md-5 border-md-left`,
+// `py-1 ps-md-4 border-md-left`, … — e l'elemento base non ha nessun padding
+// suo: se lo mette ogni uso. Emetterne una sola darebbe a chi incolla lo snippet
+// la spaziatura di un contesto scelto a caso, e per giunta responsive
+// (`border-xs-bottom`, `border-sm-bottom`), cioe' variabile col breakpoint.
+//
 // Il filetto è `border-xs-bottom border-sm-bottom`, che l'ULTIMA riga non porta
 // (riga 122 del kit): è una regola di posizione che la riga da sola non conosce
 // — vedi DIVERGENZE punto 2.
@@ -65,7 +73,7 @@ if (type === '2-row') {
 //    `#content-abstract .abstract-advantage.abstract-advantage-list`
 //    (_base-element.scss 1376-1382): questa riga non ha resa fuori dall'hero.
 export default {
-  example: figma.code`<div class="col-sm-12"><div class="advantage-detail-spec px-1 py-2 border-xs-bottom border-sm-bottom"><div class="flex justify-content-between align-items-center"><div class="abstract-advantage-list-item"><span>Etichetta</span></div><div class="abstract-advantage-list-item">${valueMarkup}</div></div></div></div>`,
+  example: figma.code`<div class="advantage-detail-spec"><div class="flex justify-content-between align-items-center"><div class="abstract-advantage-list-item"><span>Etichetta</span></div><div class="abstract-advantage-list-item">${valueMarkup}</div></div></div>`,
   id: 'section-list',
   metadata: {
     nestable: true,

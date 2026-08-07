@@ -24,7 +24,7 @@ const ctaBlock = hasCta
 
 export default {
   example: figma.code`
-    <div class="box-rack flex flex-row box-cyan mb-3 gap-3">
+    <div class="box-rack flex flex-row box-cyan gap-3">
       <div class="box-wrap flex justify-content-sm-start align-items-start align-items-sm-center">
         <img alt="Il tuo patrimonio" src="/assets-da/app/generic/img/ico-generic-patrimonio.png" srcset="/assets-da/app/generic/img/ico-generic-patrimonio@2x.png 2x">
       </div>

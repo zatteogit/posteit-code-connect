@@ -1,27 +1,22 @@
 
-RIFLUSSO INTERNO — 83 famiglie ancorate, quattro larghezze, 12 livelli di discendenza
+RIFLUSSO INTERNO — 88 famiglie ancorate, quattro larghezze, 12 livelli di discendenza
 
   Si misura l'impaginazione dei DISCENDENTI (righe, frazioni di colonna, quanti
   sono resi), non le proprieta' dell'elemento radice: e' la meta' che manca a
   `scatti.mjs` e l'unica che vede una composizione cambiare forma.
 
   rifluiscono                42   ← l'asse breakpoint e' GIUSTIFICATO
-  impaginazione ferma        41
+  impaginazione ferma        46
 
 RIFLUISCONO — 42
-
-  .atom/divider/separator   →   xs | sm-md-lg
-      xs           L1:1righe[94%]  L2:2righe[1/1 94%]  L3:3righe[1/1 0% 1/1 1/1]  L4:4righe[94% 1/1 1/1 1/1]  L5:3righe[94% 94% 94%]  L6:4righe[1/12 94% 1/6 94%]   resi=18
-      sm-md-lg     L1:1righe[1/1]  L2:2righe[1/1 93%]  L3:3righe[1/1 0% 1/1 1/1]  L4:3righe[93% 1/1 1/2 1/2]  L5:2righe[93% 1/2 1/2]  L6:2righe[1/12 1/2 1/12 1/2]   resi=18
-
-  .atoms/carousel-arrows   →   xs | sm | md-lg
-      xs           figli che cambiano taglia: L1=375 L2=351
-      sm           figli che cambiano taglia: L1=744 L2=720
-      md-lg        figli che cambiano taglia: L1=964 L2=940
 
   .atoms/carousel-b   →   xs | sm-md-lg
       xs           figli che cambiano taglia: L3=172 L4=28 L4=16 L4=16 L4=16 L4=16 L5=28 L5=16 L5=16 L5=16 L5=16
       sm-md-lg     figli che cambiano taglia: L3=310 L4=46 L4=46 L4=46 L4=46 L4=46 L5=46 L5=46 L5=46 L5=46 L5=46
+
+  .building-blocks/advantage-detail-spec/riga   →   xs | sm-md-lg
+      xs           figli che cambiano taglia: L1=343 L2=124.84 L2=57.78 L3=124.84 L3=57.78
+      sm-md-lg     figli che cambiano taglia: L1=402 L2=156.06 L2=72.22 L3=156.06 L3=72.22
 
   .building-blocks/level-range   →   xs | sm | md-lg
       xs           L1:1righe[1/12 1/12 1/12 1/6 1/12 1/12 1/12]  L2:1righe[1/12 1/12 1/12 1/12 1/12 1/12 1/12]   resi=14
@@ -31,6 +26,10 @@ RIFLUISCONO — 42
   .building-blocks/table/responsive-viewport   →   xs | sm-md-lg
       xs           figli che cambiano taglia: L1=604.94 L2=604.94 L2=604.94 L3=604.94 L3=604.94 L3=604.94 L3=604.94 L4=280.17 L4=324.77 L4=280.17 L4=324.77 L4=280.17 L4=324.77 L4=280.17 L4=324.77
       sm-md-lg     figli che cambiano taglia: L1=670 L2=669 L2=669 L3=669 L3=669 L3=669 L3=669 L4=309.88 L4=359.13 L4=309.88 L4=359.13 L4=309.88 L4=359.13 L4=309.88 L4=359.13
+
+  .building-blocks/tile/content   →   xs-sm | md-lg
+      xs-sm        L1:1righe[1/12 81% 1/12]  L2:1righe[1/6 86% 1/6]  L3:3righe[1/6 86% 86% 86% 1/6]  L4:4righe[1/12 81% 81% 81% 1/12]  L5:4righe[1/12 1/6 1/3 81% 1/2 1/12]  L6:6righe[1/12 1/12 1/6 1/3 1/3 81% 1/3 1/12]  L7:4righe[0% 1/3 1/3 1/12 0%]  L8:2righe[1/3 1/12]  L9:2righe[1/3 1/12]   resi=39
+      md-lg        L1:1righe[1/12 91% 1/12]  L2:2righe[1/12 92% 1/12]  L3:2righe[1/12 1/12 1/3 1/4 1/4 1/12]  L4:3righe[1/12 1/12 1/3 1/4 1/4 1/12]  L5:4righe[1/12 1/12 1/3 1/6 1/4 1/12]  L6:4righe[1% 1/12 1/12 1/12 1/3 1/6 1/4 1/12]  L7:2righe[0% 1/6 1/12 0%]  L8:1righe[1/6 1/12]  L9:2righe[1/6 2%]   resi=40
 
   .pattern/card/news   →   xs | sm | md | lg
       xs           figli che cambiano taglia: L5=267.41
@@ -91,10 +90,6 @@ RIFLUISCONO — 42
       md           figli che cambiano taglia: L2=60 L3=60
       lg           figli che cambiano taglia: L2=80.39 L3=80.39
 
-  button-group/chip   →   xs | sm-md-lg
-      xs           L1:1righe[1/6 1/1]  L2:3righe[1/6 0% 18908%]  L3:1righe[1/2 83% 59% 73% 64% 60% 1/2 1/2 1/2]  L4:1righe[1/2 83% 59% 73% 64% 60% 1/2 1/2 1/2]  L5:1righe[1/2 83% 59% 73% 64% 60% 1/2 1/2 1/2]  L6:1righe[1/12 1/2 1/12 83% 1/12 59% 1/12 73% 1/12 64% 1/12 60% 1/12 1/2 1/12 1/2 1/12 1/2]   resi=50
-      sm-md-lg     L1:1righe[1/12 1/1 1/12]  L2:3righe[1/12 0% 8738% 1/12 0%]  L3:1righe[1/4 1/3 1/4 1/3 1/3 1/4 1/4 1/4 1/4]  L4:1righe[1/4 1/3 1/4 1/3 1/3 1/4 1/4 1/4 1/4]  L5:1righe[1/4 1/3 1/4 1/3 1/3 1/4 1/4 1/4 1/4]  L6:1righe[1/12 1/4 1/12 1/3 1/12 1/4 1/12 1/3 1/12 1/3 1/12 1/4 1/12 1/4 1/12 1/4 1/12 1/4]   resi=53
-
   button-group/default   →   xs | sm | md-lg
       xs           figli che cambiano taglia: L1=163.5 L2=144.69
       sm           figli che cambiano taglia: L1=144.69 L2=144.69
@@ -106,10 +101,11 @@ RIFLUISCONO — 42
       md           figli che cambiano taglia: L1=938 L2=634 L2=634 L2=634 L3=634 L3=634 L4=634
       lg           figli che cambiano taglia: L1=1138 L2=834 L2=834 L2=834 L3=834 L3=834 L4=834
 
-  Card/bg/config-01-stretch   →   sm | md | lg
-      sm           figli che cambiano taglia: L2=454 L2=454 L2=454 L3=454 L3=454 L4=454
-      md           figli che cambiano taglia: L2=252 L2=252 L2=252 L3=252 L3=252 L4=252
-      lg           figli che cambiano taglia: L2=292 L2=292 L2=292 L3=292 L3=292 L4=292
+  Card/bg/config-01-stretch   →   xs | sm | md | lg
+      xs           figli che cambiano taglia: L1=349 L2=317 L2=317 L2=317 L3=317 L3=317 L3=317 L4=317
+      sm           figli che cambiano taglia: L1=718 L2=454 L2=454 L2=454 L3=454 L3=454 L3=127.64 L4=454
+      md           figli che cambiano taglia: L1=456 L2=252 L2=252 L2=252 L3=252 L3=252 L3=127.64 L4=252
+      lg           figli che cambiano taglia: L1=556 L2=292 L2=292 L2=292 L3=292 L3=292 L3=127.64 L4=292
 
   Card/bg/default   →   xs | sm | md | lg
       xs           figli che cambiano taglia: L1=349 L2=317 L2=317 L3=317 L3=341 L4=341 L5=317 L6=317 L7=317 L7=317 L8=272.56 L8=226
@@ -152,6 +148,12 @@ RIFLUISCONO — 42
       sm           figli che cambiano taglia: L1=222 L2=174 L2=174 L3=174 L3=174 L4=174
       md-lg        figli che cambiano taglia: L1=295.33 L2=167.33 L2=167.33 L3=167.33 L3=167.33 L4=167.33
 
+  carousel-servizi   →   xs | sm | md | lg
+      xs           figli che cambiano taglia: L1=375 L2=375 L3=1080 L4=108 L4=108 L4=108 L4=108 L4=108 L4=108 L4=108 L4=108 L4=108 L4=108 L5=108 L5=108 L5=108 L5=108 L5=108 L5=108 L5=108 L5=108 L5=108 L5=108 L6=108 L6=108 L6=108 L6=108 L6=108 L6=108 L6=108 L6=108 L6=108 L6=108 L7=108 L7=108 L7=108 L7=108 L7=108 L7=108 L7=108 L7=108 L7=108 L7=108 L8=108 L8=108 L8=108 L8=108 L8=108 L8=108 L8=108 L8=108 L8=108 L8=108
+      sm           figli che cambiano taglia: L1=744 L2=744 L3=1220 L4=122 L4=122 L4=122 L4=122 L4=122 L4=122 L4=122 L4=122 L4=122 L4=122 L5=122 L5=122 L5=122 L5=122 L5=122 L5=122 L5=122 L5=122 L5=122 L5=122 L6=122 L6=122 L6=122 L6=122 L6=122 L6=122 L6=122 L6=122 L6=122 L6=122 L7=122 L7=122 L7=122 L7=122 L7=122 L7=122 L7=122 L7=122 L7=122 L7=122 L8=122 L8=122 L8=122 L8=122 L8=122 L8=122 L8=122 L8=122 L8=122 L8=122
+      md           figli che cambiano taglia: L1=964 L2=964 L3=1190 L4=119 L4=119 L4=119 L4=119 L4=119 L4=119 L4=119 L4=119 L4=119 L4=119 L5=119 L5=119 L5=119 L5=119 L5=119 L5=119 L5=119 L5=119 L5=119 L5=119 L6=119 L6=119 L6=119 L6=119 L6=119 L6=119 L6=119 L6=119 L6=119 L6=119 L7=119 L7=119 L7=119 L7=119 L7=119 L7=119 L7=119 L7=119 L7=119 L7=119 L8=119 L8=119 L8=119 L8=119 L8=119 L8=119 L8=119 L8=119 L8=119 L8=119
+      lg           figli che cambiano taglia: L1=1164 L2=1164 L3=1440 L4=144 L4=144 L4=144 L4=144 L4=144 L4=144 L4=144 L4=144 L4=144 L4=144 L5=144 L5=144 L5=144 L5=144 L5=144 L5=144 L5=144 L5=144 L5=144 L5=144 L6=144 L6=144 L6=144 L6=144 L6=144 L6=144 L6=144 L6=144 L6=144 L6=144 L7=144 L7=144 L7=144 L7=144 L7=144 L7=144 L7=144 L7=144 L7=144 L7=144 L8=144 L8=144 L8=144 L8=144 L8=144 L8=144 L8=144 L8=144 L8=144 L8=144
+
   Footer   →   xs | sm | md-lg
       xs           L1:2righe[1/1 1/1]  L10:5righe[94% 94% 94% 41% 94%]  L11:8righe[1/3 1/2 94% 94% 94% 94% 94% 94%]  L12:8righe[1/12 1/12 1/12 1/12 1/12 93% 93% 93% 93% 93% 94% 94%]  L2:2righe[1/1 1/1]  L3:2righe[1/1 1/1]  L4:2righe[1/1 1/1]  L5:2righe[1/1 1/1]  L6:2righe[0% 1/1 1/1]  L7:4righe[1/1 1/1 1/1 1/1]  L8:4righe[1/1 1/1 94% 94%]  L9:4righe[1/1 1/1 41% 94%]   resi=50
       sm           L1:2righe[1/1 1/1]  L10:4righe[1/6 1/4 94% 1/6 61%]  L11:8righe[1/6 1/4 94% 94% 94% 94% 94% 1/2]  L12:8righe[1/12 1/12 1/12 1/12 1/12 93% 93% 93% 93% 93% 1/2 1/2]  L2:2righe[1/1 1/1]  L3:2righe[1/1 1/1]  L4:2righe[1/1 1/1]  L5:2righe[1/1 1/1]  L6:3righe[0% 1/1 1/1]  L7:3righe[1/1 1/1 1/3 65%]  L8:3righe[1/1 1/1 1/3 61%]  L9:3righe[1/1 1/1 1/6 61%]   resi=50
@@ -162,9 +164,10 @@ RIFLUISCONO — 42
       sm           L1:1righe[1/1]  L10:7righe[1/6 1/4 94% 94% 94% 94% 94%]  L11:6righe[1/12 1/12 1/12 1/12 1/12 93% 93% 93% 93% 93%]  L12:6righe[1/12 1/12 1/12 1/12 1/12 93% 93% 93% 93% 93%]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:2righe[0% 1/1]  L6:2righe[1/1 1/1]  L7:2righe[1/1 1/1]  L8:2righe[1/1 1/1]  L9:3righe[1/6 1/4 94%]   resi=42
       md-lg        L1:1righe[1/1]  L10:18righe[1/6 1/12 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4]  L11:20righe[1/12 1/12 1/12 1/12 1/12 1/12 1/12 1/6 1/6 1/6 1/6 1/6 1/12 1/6 1/12 1/12 1/6 1/12 1/6 1/12 1/12 1/12 1/12 1/12 1/12 1/6 1/12 1/12 1/12 1/12]  L12:5righe[1/12 1/12 1/12 1/12 1/12]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:2righe[0% 1/1]  L6:1righe[1/6 81%]  L7:2righe[1/6 81%]  L8:2righe[1/6 1/4 1/4 1/4]  L9:8righe[1/6 1/6 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4 1/4]   resi=90
 
-  hero-homepage   →   xs | sm-md-lg
-      xs           L1:1righe[1/1]  L10:4righe[94% 1/1 1/1 205%]  L11:12righe[94% 1/1 1/1 1/1 1/4 1/12 1/12 1/6 1/12 1/3 40% 1/12 1/12 1/2]  L12:3righe[1/3 1/3 1/3 94% 94%]  L2:1righe[1/1]  L3:1righe[106%]  L4:1righe[106%]  L5:1righe[1/1]  L6:1righe[1/1]  L7:2righe[1/1 1/1]  L8:2righe[94% 94%]  L9:3righe[94% 94% 235% 205%]   resi=37
-      sm-md-lg     L1:1righe[1/1]  L10:4righe[1/2 57% 40% 65%]  L11:12righe[1/2 57% 57% 57% 1/6 1/12 1/12 1/12 1/12 1/6 1/6 1/12 2% 1/4]  L12:3righe[1/6 1/6 1/6 1/2 1/2]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:1righe[1/1]  L6:1righe[1/1]  L7:2righe[57% 40%]  L8:1righe[1/2]  L9:3righe[1/2 1/2 122% 65%]   resi=36
+  hero-homepage   →   xs | sm-md | lg
+      xs           L1:1righe[1/1]  L10:4righe[94% 1/1 1/1 205%]  L11:12righe[94% 1/1 1/1 1/1 1/4 1/12 1/12 1/4 1/12 1/3 40% 1/12 1/12 56%]  L12:3righe[1/3 1/3 1/3 94% 94%]  L2:1righe[1/1]  L3:1righe[106%]  L4:1righe[106%]  L5:1righe[1/1]  L6:1righe[1/1]  L7:2righe[1/1 1/1]  L8:2righe[94% 94%]  L9:3righe[94% 94% 235% 205%]   resi=37
+      sm-md        L1:1righe[1/1]  L10:4righe[1/2 57% 40% 65%]  L11:12righe[1/2 57% 57% 57% 1/6 1/12 1/12 1/12 1/12 1/6 1/6 1/12 2% 1/4]  L12:3righe[1/6 1/6 1/6 1/2 1/2]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:1righe[1/1]  L6:1righe[1/1]  L7:2righe[57% 40%]  L8:1righe[1/2]  L9:3righe[1/2 1/2 122% 65%]   resi=36
+      lg           L1:1righe[1/1]  L10:4righe[1/2 57% 40% 1/2]  L11:13righe[1/2 1/2 57% 57% 1/12 2% 2% 1/12 2% 1/12 1/6 2% 1% 1/6]  L12:3righe[1/6 1/6 1/6 1/2 1/2]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:1righe[1/1]  L6:1righe[1/1]  L7:2righe[57% 40%]  L8:1righe[1/2]  L9:3righe[1/2 1/2 78% 1/2]   resi=36
 
   hero/scheda-prodotto/base   →   xs | sm | md-lg
       xs           L1:1righe[1/1]  L10:1righe[1/3]  L2:1righe[1/1]  L3:1righe[1/1]  L4:2righe[1/1 1/1]  L5:3righe[94% 94% 94%]  L6:3righe[91% 94% 1/1]  L7:4righe[91% 94% 94% 1/1]  L8:1righe[94%]  L9:1righe[94%]   resi=18
@@ -207,30 +210,34 @@ RIFLUISCONO — 42
       sm           L1:1righe[0% 1/1]  L2:1righe[93%]  L3:1righe[93%]  L4:1righe[1/1]  L5:2righe[1/1 1/3 1/3 1/3]  L6:2righe[93% 1/3 1/3 1/3]  L7:2righe[93% 1/3 1/3 1/3]  L8:4righe[1/6 93% 1/6 1/3 1/12 1/3 1/12 1/3]   resi=25
       md-lg        L1:1righe[0% 1/1]  L2:1righe[1/1]  L3:1righe[1/1]  L4:1righe[1/1]  L5:1righe[1/2 1/6 1/6 1/6]  L6:1righe[1/2 1/6 1/6 1/6]  L7:1righe[1/2 1/6 1/6 1/6]  L8:2righe[1/12 1/2 1/12 1/6 1/12 1/6 1/12 1/6]   resi=25
 
-IMPAGINAZIONE FERMA — 41
+IMPAGINAZIONE FERMA — 46
 
   .atom/button-group/chip/multiple 0
   .atom/button-group/chip/single 0
   .atom/carousel-servizio/sm-xs  L1:1righe[1/1]
+  .atom/divider/separator        0
   .atom/level-range/value        L1:1righe[1/2]
   .atom/message/state            L1:1righe[75%]  L2:1righe[62%]
   .atom/slider-item/track        0
+  .atom/slider-items/label-container 0
   .atom/tag                      0
   .atom/text-input/input-field/prefix 0
-  .atoms/carousel-b-item         L1:1righe[1/1]  L2:1righe[1/12]
+  .atoms/carousel-arrows         L1:2righe[1/1 1/12]
+  .atoms/carousel-b-item         L1:1righe[1/12]
   .atoms/social-icons            L1:1righe[75%]  L2:1righe[75% 1/12]  L3:1righe[1/3]
   .building-blocks/advantage-detail-spec/boxed L1:1righe[91%]  L2:2righe[91% 91%]
   .building-blocks/list/item     L1:1righe[94%]  L2:1righe[85%]  L3:1righe[85%]
   .building-blocks/media/trendy/subject 0
-  .building-blocks/tile/content  L1:1righe[188%]  L2:1righe[188%]  L3:1righe[1/1]  L4:1righe[1/1]  L5:2righe[1/2 1/1]  L6:1righe[1/12]
   .building-blocks/tile/field    L1:1righe[1/1]  L2:2righe[1/3 1/1]
   Accordion/Default              L1:2righe[1/1 1/1]  L2:2righe[1/1 1/1]  L3:2righe[1/1 1/1]  L4:2righe[1/1 1/1]
   box-message/default/large      L1:2righe[64% 64% 1/12]  L2:3righe[64% 59% 64% 1/12]  L3:10righe[1/12 59% 59% 59% 59% 59% 59% 1/2 42% 1/12]  L4:3righe[1/12 1/12 1/12]  L5:2righe[1/12 1/12]  L6:1righe[1/12]
   box-message/default/small      L1:1righe[82%]  L2:2righe[1/12 82%]  L3:1righe[1/12]  L4:1righe[1/12]
   box-message/rack/custom        L1:1righe[1/6 73%]  L2:2righe[1/6 1/3 1/12]  L3:4righe[1/6 1/3 1/3 1/12]  L4:1righe[1/12]  L5:1righe[1/12]  L6:1righe[1/12]
+  button-group/chip              L1:1righe[1/1]  L2:1righe[1/4 1/4 1/4]  L3:1righe[1/4 1/4 1/4]  L4:1righe[1/12 1/4 1/12 1/4 1/12 1/4]  L5:1righe[1% 1% 1% 1% 1% 1%]
   button/default/on-light        0
   button/icon/on-light           L1:1righe[1/2]  L2:1righe[1/2]  L3:1righe[1/3]
   button/text/on-white           L1:1righe[1/6]  L2:1righe[1/6]  L3:1righe[1/12]
+  Embed/Video                    L1:1righe[1/1]
   file-upload                    L1:1righe[1/1]  L2:1righe[89%]  L3:3righe[78% 78% 78%]  L4:2righe[1/6 1/4]  L5:2righe[0% 1/1 1/4]
   link/default                   L1:1righe[1/4]  L2:1righe[1/4]  L3:1righe[1/6]
   link/icon                      L1:1righe[1/1]  L2:1righe[64%]
@@ -240,6 +247,7 @@ IMPAGINAZIONE FERMA — 41
   list/file/item                 L1:1righe[1/1]  L2:1righe[88%]
   pagination                     L2:1righe[1/6 1/12 1/12 1/12 1/12 1/12 1/12 1/12 1/6]  L3:1righe[1/12 2% 2% 1/12]
   password/requirement           L1:1righe[91%]  L2:1righe[91%]  L3:1righe[65%]  L4:1righe[0%]
+  progress-bar                   L1:1righe[1/6]
   progress-bar-circle            L1:1righe[1/1]  L2:1righe[1/3]
   progress-bar/item              0
   square-control                 L1:1righe[1/1]  L2:1righe[1/12 1/1]  L3:2righe[1/6 75%]  L4:1righe[1/6]

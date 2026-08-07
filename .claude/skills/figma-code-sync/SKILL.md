@@ -134,6 +134,25 @@ Four more, each of which produced a wrong conclusion before it produced a rule.
 > which reads like *the page has no buttons* and actually meant *the server is down*.
 > Both defects produce a small, clean, plausible number.
 
+> **A measured discrepancy beats a seen one, even when it was the eye that asked for
+> the comparison.** Told to "just look, the errors are obvious", a side-by-side of two
+> downscaled PNGs produced five differences of which **three did not exist** — an image
+> that was exact to the pixel, and two height gaps that were different *content*, not
+> different geometry. The two that were real were worth the whole exercise. So the
+> visual pass is how you choose **where to measure**; it is not how you deliver the
+> verdict. Corollary for the other direction: a difference you cannot see may still be
+> real, and colour is the classic — text that read blue in a downscaled export sampled
+> as `#1a1c1e` at full size.
+
+> **Some of the kit's CSS never reaches the page: do not model dead rules.** A kit
+> carried an elaborate strike-through — a `::after` rotated −30° on `.previous-offer s`
+> — and the pages use `<del>`, which that selector never matches. What renders is the
+> UA's plain `line-through`, and by the same token the rule's `font-size` never applies
+> either (16px, not the declared 20). Reading the CSS would have reproduced a diagonal
+> nobody sees. The same class of error hides behind commented-out markup, `hidden-*`
+> utilities and includes no page includes (§0c). **What renders is what exists** — and
+> `getComputedStyle` on the real element is what tells them apart in one call.
+
 ## 0c. Censusing both sides: anchor strength, and the rules that under-report in silence
 
 A full kit ⇄ library census — inventory each side, join them, derive *add / remove
@@ -172,6 +191,15 @@ whole family had been built from includes **no page includes**. The payoff is th
 the removal list stops being a guess: derived from anchor strength, *no family out
 of 199* turned out to be anchored exclusively to dead material, and the only real
 question left was what to do with the demo-only ones.
+
+> **When a component is in the wrong place, the clue is not its name — it is the name
+> of the place.** Two thirds of a family sat on a page and inside a frame titled after
+> a *different*, since-retired family, while the third sibling lived where the family
+> belongs. Every name-keyed census had passed them: the component names were correct,
+> and no check asked whether siblings live together. A container outlives what it was
+> named for, and its stale name is the only thing that records the move. Cheap census
+> that finds them: **group components by name prefix and report the ones whose family
+> spans more than one page or parent frame.**
 
 > **A census rule that filters candidates by an assumption about their *shape*
 > under-reports in silence.** It happened twice in one session, in opposite
@@ -265,6 +293,15 @@ intent in `$description` rather than guessing. Treat a surprising count as a
 hypothesis about the selector, not as a workload.
 
 Write the census script first; you will run it at least twice.
+
+> **Print the starting state, and a report becomes an undo.** The census before the
+> write costs nothing extra to *emit* — you already read those values to decide what
+> to change. Emitting them is what lets you reverse a write that went to the wrong
+> node. It paid on a file where a slot lookup matched the wrong slot and overwrote two
+> accordion labels with breadcrumb text: the originals were in the previous report,
+> printed out of habit, and the restore took one call. A report that carries only the
+> outcome tells you *that* something changed; one that carries the input tells you how
+> to put it back.
 
 > **If a fix "worked" but the census does not move, the fix did not land.**
 > Believe the census. This is how silent no-ops get caught (§6).
@@ -983,6 +1020,19 @@ reason to give up.** A full-bleed header above a body inset by 48/24 cannot be
 expressed with one padding, so the body gets a wrapper carrying its own padding.
 One extra node buys a layout that survives editing.
 
+> **In auto-layout, order and paint order are the same thing — in CSS they are
+> not, and grid frameworks exploit the gap.** Bootstrap's `push`/`pull` (and any
+> `order`/`flex-direction: row-reverse`) swap where a column *appears* while
+> leaving *when it is drawn* untouched. Translate the visual order and you have
+> silently changed the stacking: a halo carrying `z-index: -1` sat behind the text
+> in the browser and on top of it in Figma, clipping the last words of a subtitle —
+> the only place the two orders disagree is where two columns overlap, so the
+> symptom is tiny and looks like a text-width bug. The fix is not to reorder the
+> content but to take the overlapping column **out of the flow**:
+> `layoutPositioning: 'ABSOLUTE'` and move it to index 0. Position unchanged,
+> stacking corrected. Whenever the markup carries `push`/`pull`/`order`, record the
+> DOM order *and* the visual order as two separate facts.
+
 ### Tidy the board in the same breath as the write
 
 The step that gets skipped, every time, because the write "worked". **Any write
@@ -1141,7 +1191,10 @@ result.
 | `FILL` in a horizontal multi-child parent | Distributes *remaining* space among FILL children — a row can collapse to a fraction of the parent. Worst inside a wrap container. |
 | `FILL` on text in a tight parent | Squeezes it to one character per line. Constrain the container; let the text reflow. |
 | `resize()` on a VECTOR after `vectorPaths` | Stretches the geometry. Size the node first, then set paths. |
-| Slot constraints | `minChildren`/`maxChildren`/`allowPreferredValuesOnly` **never throw and never block an edit** — a violation is only reported in `slot.limitViolations`. Census them or they are decoration. |
+| Slot constraints | `minChildren`/`maxChildren`/`allowPreferredValuesOnly` **never throw and never block an edit** — a violation is only reported in `slot.limitViolations`. Census them or they are decoration. They live in **`slotSettings`, a nested object on the property definition** — not as top-level keys of `editComponentProperty` and **not on the SLOT node at all** (the node exposes only the read-only `limitViolations`). A partial object **merges**: `editComponentProperty(id, { slotSettings: { maxChildren: 4 } })` leaves the other four fields intact, so you can set a limit without disturbing the rest. `null` means "no limit". |
+| **A clone of a variant that contains a SLOT comes back with a FRAME** | Same root as the `slot.clone()` row below, but this is the form that actually ships a broken component: split a `md-lg` variant into `md` + `lg` by cloning, and the copy has a plain FRAME where the slot was. **Nothing shows it** — the frame still holds the instance, the render is identical, the previews are right, and swapping the nested instance keeps working. It surfaced only when a census read `componentPropertyDefinitions` and counted 9 slot properties for 12 variants. Re-create with `component.createSlot()` (white fill and no auto-layout to restore) and **run the property census after every variant clone**: a defect that does not change the rendering is not found by looking at the rendering. |
+| **`textRangeFills` beats `fills`, and no write API names it** | A TEXT can carry two colour bindings — `boundVariables.fills` on the node and `boundVariables.textRangeFills` on the range — and the range wins, so the rendered colour is one no property of the node declares. `setRangeBoundVariable` rejects the `fills` field; `setBoundVariable('textRangeFills', …)` answers *Unknown field*; `setRangeFills` with a re-bound paint holds on instances and is **reverted on mains inside a COMPONENT_SET**. The move is not to write the colour but to remove the carrier: **re-assigning `characters` collapses range styling onto the node's**, and the binding goes with it. Read the string, write it back. |
+| **A mode pinned on a VARIANT beats a mode pinned on an ANCESTOR** | Tempting fix when mains render at the collection default and look broken. Proven with a control: an instance of a lg-pinned variant, placed inside a frame pinned to `md`, resolved **lg**; an unpinned variant in the same frame resolved md correctly. So pinning freezes every instance to that breakpoint wherever it is placed — acceptable **only where the variant covers a single band**. Where a variant spans two (`md-lg`), either leave it unpinned and read the board through previews, or split it. |
 | **`createSlot()` on a variant creates a property per variant** | On a `COMPONENT_SET` there is no `createSlot`: you call it on each variant, and each call mints its **own** SLOT property. Ten variants produced **ten** `Body` properties and six `Actions` — sixteen identically-named slots in the panel — and `editComponentProperty` refuses to rename them into a collision. The shared form is what already-correct components in the same file use: **every `SLOT` node carries `componentPropertyReferences = { slotContentId: 'Items#…' }` pointing at ONE key**. Create the slot once, repoint the rest, delete the orphaned properties. When the API has no operation for what you need, **read a component in the file that already does it** — it is executable documentation, and it answers faster than the type definitions. |
 | `slot.clone()` | Returns a **`FrameNode`**, not a `SlotNode` — a slot only means something inside its parent component. Cloning a subtree silently loses its slot-ness. |
 | **`createSlot` is a method on the COMPONENT, not on `figma`** | `figma.createSlot()` throws `no such property 'createSlot' on the figma global object`, which reads like "slots cannot be created from a plugin" — and a prior session's note saying it had used `createSlot()` reads like a version regression. It is neither: the factory lives on the component (`component.createSlot()`), because a slot only exists inside one. The new slot lands as a **direct child of the component**, named `Slot`, with its property already declared; move it, rename it and fill it afterwards. When a creator is missing from the global, **walk the prototype chain of the node that would own the thing** (`Object.getOwnPropertyNames` up the chain) before concluding the API lacks it — `Object.keys(figma)` returns `[]`, so enumerating the global proves nothing. |
@@ -1309,6 +1362,22 @@ survives. Name them distinctly.
 existing boards.** A sidebar that is `fixed lg:static` switches at `lg`, so a 768
 board with a static sidebar shows a state the app never renders. Verify at the
 boundary: measure at threshold−1 and threshold.
+
+> **A component that "renders badly" is often complete and merely unpinned.** Every
+> token on a carousel's pills was already bound correctly — label to the theme's text
+> colour, border to a 50%-alpha token — and it rendered dark-on-dark, unreadable. The
+> defect was one level up: no explicit `Theme` mode, while the markup says
+> `content-wrap … mode-dark`. Repainting the labels would have produced something that
+> looked identical and read wrong, and would have broken the light theme. **Before
+> changing any value inside a component, check which modes resolve on it** — the
+> cheapest possible check, and it inverts the diagnosis.
+>
+> The same reading error in the other direction: a `light`/`dark` axis does **not** say
+> whose background it is. Applied to the page it gave white text on a pale gradient —
+> illegible, and perfectly consistent with the misreading. The markup said it in three
+> words (`content-bg mode-dark` on the section that carries the background): the theme
+> belongs to **the element that paints**, and where nothing paints there is no theme.
+> One concept in that family had two themes, its sibling exactly one.
 
 **A breakpoint name is not a width, and it differs per framework.** 768px is `md`
 in Tailwind and Bootstrap but still `sm` in MUI; Bootstrap's `lg` is 992 while

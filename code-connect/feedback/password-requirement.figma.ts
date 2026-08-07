@@ -19,7 +19,7 @@ const stateBlock = isMet
 
 export default {
   example: figma.code`
-    <div class="box-rack box-small ${boxClass} m-0">
+    <div class="box-rack box-small ${boxClass}">
       <div class="box-heading">${stateBlock}</div>
     </div>
   `,

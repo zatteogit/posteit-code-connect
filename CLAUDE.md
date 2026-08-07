@@ -52,7 +52,8 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
   2. tutte le sezioni a `y=0`, fila unica, gutter **200**, ordine alfabetico
-     (eccezione dichiarata: Foundations va in ordine di **lettura**);
+     (eccezioni dichiarate: Foundations va in ordine di **lettura**; **«Deprecati» va
+     in coda alla fila** — una sezione di scarto in mezzo si legge come materiale vivo);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
   4. **zero sovrapposizioni fra fratelli** e niente fuori dai bordi, a entrambi
      i livelli;
@@ -548,8 +549,324 @@ rifluisce al settimo livello e ha 169 istanze vive**, ed era in cima ai «di tro
 - **Una guardia che ricalcola ciò che hai già contato non è ridondanza**: su `tab/tab` avevo
   scritto «4 varianti da tenere», erano 2, e lo script si è rifiutato.
 
+**Rimisurato il 06/08 con le ancore nuove** (atto 115): **MANCA 20 → 6**, e delle 17 accusate
+**10 rispondevano già per modo**. Il difetto era il test: `scatti.mjs` cercava un asse
+*variante* (`breakpoint=…` nei nomi) e chiamava «non risponde» chi rispondeva col carrier
+**preferito**. Ora legge `scratchpad/gate/permodo.tsv` (`tools/gate/dump_permodo.js`) e ha una
+classe **PER MODO**. Delle 6 rimaste, due sono artefatti (`progress-bar/item` = larghezza JS in
+percentuale; `Embed/Video` = `padding-bottom: 56,25%`, la scatola travestita da proprietà), una
+non è giudicabile (`breadcrumbs`, resa a due sole larghezze), tre sono lavoro vero — elenco e
+prove in `PIANO.md`.
+
+> **Un censimento che guarda un carrier solo accusa chi usa quello migliore.** Gli alias sulle
+> property — `setProperties({ Size: createVariableAlias(v) })`, la forma raccomandata per «cambia
+> col breakpoint ma non è struttura» — **non stanno nei `boundVariables` del nodo**: si leggono
+> in `instance.componentProperties[k].boundVariables.value`. Senza quel secondo passaggio
+> `button-group/default` risultava muto e risponde invece con
+> `component/button/group/responsive-size`. Il costo dell'errore non è simmetrico: un falso «non
+> risponde» ordina di **costruire varianti dove il lavoro è già fatto**.
+
+**Le sei chiuse una per una il 06/08** (atto 116): **MANCA 5, zero aperte.** `slider` è il terzo
+artefatto (il «riflusso» è `.form-range-track`, 25% di 301/654/874/1074 scritto dal JS);
+`breadcrumbs` non rende mai `trim-a` (i 17 `span[data-trim]` stanno tutti in contenitori
+`hidden-sm hidden-xs`, le 5 visibili a xs non ne hanno nessuno) e il modello era già completo.
+Costruiti: `component/table/viewport/border-width` (1 xs / 0 sm+) col nodo `viewport-frame` su
+`table/responsive-viewport`, e `component/input/otp/gap` (alias a `spacing/gap/xs`·`sm`) su
+`text-field/OTP` — le caselle OTP sono passate da FILL a **fisse 32**.
+
+> **Legare un valore può rompere ciò che il valore teneva insieme per caso.** Le 8 caselle OTP
+> erano `FILL` in un `wrap` fisso: col gap 8 uscivano **33** (il kit dice 32 — errore mai visto
+> perché di 1px), col gap 4 sono andate a **36,63**. Il legame non ha creato il difetto, **lo ha
+> moltiplicato**. Quando una misura tornava col valore vecchio e non torna col nuovo, il
+> sospettato non è il valore nuovo.
+
+> **Il riflusso salva il verdetto solo finché misura una forma.** Su un elemento **fluido** i
+> discendenti scalano col contenitore per costruzione, e `riflusso`, non trovando righe diverse,
+> ripiega sulle dimensioni assolute dei figli — che si muovono sempre. `scatti.mjs` ora dichiara
+> il sospetto anche per fluido + nessuna proprietà CSS che cambia.
+
+> **Un token semantico è quasi sempre un alias**: `Object.values(v.valuesByMode)[0]` dà un
+> riferimento, non un numero. Una guardia che cerca «il token che vale 4» non trova nulla e
+> ripiega sui letterali **senza fallire**.
+
+> **Un difetto attribuito a una famiglia può essere una proprietà della coppia.**
+> `.table-bordered` perde il bordo sotto 768 (`.table-responsive > .table-bordered { border: 0 }`)
+> e nella stessa media query il wrapper lo acquista (`.table-responsive { border: 1px solid #ddd }`):
+> la cornice non compare e non sparisce, **passa dalla tabella al contenitore**. Quando una
+> proprietà è *conservata* fra due elementi, il modello giusto non sta in nessuno dei due presi da
+> solo. (Chiusa di conseguenza la voce sul filetto di scorrimento: `table-overflow-{start,end}`,
+> 2px `#E47701`, core.css 11796-11802 — **stato JS, non breakpoint**.)
+
 ⚠ **I dump `scratchpad/gate/*.json` sono vecchi** per le 14 famiglie collassate e per
-l'ancora corretta: rifarli è il primo passo del prossimo giro.
+l'ancora corretta: rifarli è il primo passo del prossimo giro. ✅ **fatti il 06/08.**
+
+## Il dump che si tronca in silenzio (06/08, atto 100)
+
+Giro di manutenzione: dei tre difetti trovati, due erano negli strumenti e uno aveva già
+prodotto un verdetto sbagliato. **Non si è arrivati alla metà additiva** — la lista MANCA
+va riletta sui dump nuovi.
+
+- **`playwright-core` non era in `package.json`**: in un container fresco tutta la catena
+  di misura del kit muore prima di misurare. Aggiunto. *Uno strumento che non si rialza da
+  un clone pulito non è rieseguibile* — ed è la rieseguibilità l'unica cosa che il cancello
+  vende.
+- **`dump_geometria.js` sfonda i 20 kb su Containment e Section** e i due dump erano
+  rimasti a una sessione prima. Sette famiglie risultavano «non collassate» dall'atto 99:
+  interrogato il **file vivo**, tutte e quattordici avevano il numero atteso. Le sette
+  stanno tutte e sette sulle due page col dump vecchio — la partizione del difetto coincide
+  con quella dei dump riusciti. **Un dump vecchio è JSON valido**: si apre, risponde a
+  tutto, coi numeri di ieri, ed è indistinguibile da quello giusto finché non lo confronti
+  con la sorgente. Rimedio in codice: `PARTE = [quale, quante]` (taglio interlacciato,
+  `parte`/`parti`/`attesi` dentro il risultato) + `tools/gate/unisci_geometria.mjs`, che si
+  **rifiuta** se manca una parte o se il totale non torna. Spezzare la chiamata è
+  legittimo, **ricucire due risposte a mano no**: un taglio dichiarato si ricontrolla, un
+  copia-incolla no.
+- **Un censimento su una cartella che un agente sta scrivendo non è un censimento.** Due
+  letture dello stesso file a minuti di distanza hanno dato due numeri, e ci ho costruito
+  sopra una diagnosi sbagliata prima di quella giusta.
+- **`scatti.mjs` sapeva esprimere solo partizioni contigue**, e la ragione scritta in cima
+  («Bootstrap fa scattare le regole dal minore in su») vale per `bootstrap.css` e **non per
+  `core.css`**, che scrive quasi tutto in **bande chiuse** `(min-width … and max-width …)`.
+  Una banda chiusa non cascata: il puntino hero è `0.5rem` a sm (`core.css:7356`),
+  `0.375rem` a md (`:7394`), `0.5rem` a lg (`:7456`) → partizione **`xs | sm+lg | md`**, non
+  contigua. Ora lo strumento riporta anche le **classi di valore** e la sezione PARTIZIONI
+  NON CONTIGUE. Raggio d'azione onesto: **1 famiglia su 79** — il fenomeno è largo nel CSS,
+  l'effetto sull'elemento ancorato è piccolo, e vanno detti tutti e due.
+- **`.atoms/carousel-b-item`: ancora sbagliata**, `.slick-dots li` prendeva i puntini di
+  *tutti* i caroselli della home (17 a 375) e misurava il `<li>` mentre le regole stanno sul
+  `<button>`. Corretta in `#content-abstract-hero .slick-dots li button`. Aveva superato sia
+  `--proponi` sia `--discrimina`: quest'ultimo aveva annotato «10 resi, 2 firme» leggendolo
+  come *attivo/non-attivo*, ed erano **due caroselli**. *Un discriminatore che conta le
+  firme non distingue due stati di un componente da due componenti che condividono una
+  classe.*
+- **Dipendenza d'ordine da non ri-scoprire**: l'ancora vive nella descrizione Figma, ma
+  `misura_kit.mjs` la legge dai dump. La catena è
+  `descrizione → figma-<page>.json → misura_kit → scatti`, e cambiare la descrizione senza
+  rifare il dump di quella page non muove niente.
+- **La fluidità è un'euristica su quattro campioni.** `progress-bar/item` ha dato due
+  verdetti opposti in un giorno, stesso kit e stessa ancora: firma CSS identica alle
+  quattro larghezze, ma la larghezza la scrive il JS in percentuale e in un'esecuzione xs e
+  sm sono venute uguali **per caso** — la fluidità si spegne, la scatola entra nella firma,
+  e ne esce uno scatto che nel CSS non c'è. *Una scatola che cambia fra due esecuzioni non
+  è una proprietà del breakpoint.* `scatti.mjs` ora dichiara il sospetto (solo dove nemmeno
+  il riflusso discrimina): **2 su 20**.
+
+**Conto del giro**: MANCA 14 → **20**, DI TROPPO 4 → **2**, DIVERSO 14 → **5**. I due cali
+sono l'artefatto dei dump troncati che se ne va; la crescita di MANCA è sana — i dump
+freschi portano il kit da 66 a **83 famiglie misurabili**, perché nel frattempo erano state
+scritte le ancore. Pronte da costruire, due varianti `xs | sm-md-lg` ciascuna:
+`.atom/divider/separator`, `.atom/level-range/value`, e `Table/Default` **dopo** aver
+spiegato il bordo 0 a xs (`.table-bordered` dichiara 1px senza media query: o la sonda
+pesca un'altra tabella, o lo spegne un antenato — `CSS.getMatchedStylesForNode` prima di
+costruire).
+
+## I commenti Figma si leggono (06/08, atto 117)
+
+Non dal Plugin API: stanno solo nella **REST** (`GET /v1/files/:key/comments`) e nessuno
+strumento MCP li espone. Stato al 06/08: **195 commenti, 159 radici, 104 risolte, 55 aperte.**
+
+> **Il pin non è ancorato al componente**: `client_meta` dà `node_id` (di solito un frame di
+> board) più `node_offset`. Per sapere di *cosa* parla, proietta il punto e prendi il nodo più
+> piccolo che lo contiene.
+
+> **Una variabile per modo è inerte dentro una famiglia che partiziona per variante.**
+> `Card/detailed/bg` ha `breakpoint` come asse variante: tutte le varianti rendono al modo del
+> contenitore, quindi rientro e filetto sono per forza override a mano — e uno dei quattro era
+> sbagliato. Il kit ha **due forme** dello stesso blocco: `.panel-cards-detailed`
+> (`border-sm-left`, rientro 0/24/32/32) e `.panel-cards-detailed-bg` (`border-md-left`,
+> **0/0/32/32**), e il nome dell'include lo dice. Quando due carrier convivono, quello che perde
+> non è ridondante: è inerte.
+
+> **`sonda_asse.mjs` guardava il bordo su due lati** (`borderTopWidth || borderLeftWidth`): un
+> bordo **solo sotto** usciva `null`. In questo kit la sottolineatura *è* la forma dell'input —
+> ogni `.form-control` è `border-bottom: 1px #909194` — quindi la sonda che serve a smentire a
+> mano una riga di rapporto rispondeva «nessun bordo» su tutta la famiglia dei campi. Corretta:
+> quattro lati, colore per lato. Trovati così `.atom/input/OTP` **32×40** (stava 42) e il suo
+> `disabled` a **2px tratteggiato #C6C6C9** (stava 1px pieno #E2E2E6).
+
+## `hero/intro`, e cosa una variabile per modo non sa portare (06/08, atto 127)
+
+Famiglia **12357:2958** (page Section, sezione Abstract, colonna `intro-concept`
+12359:16698 con le 4 anteprime per modo): `concept` (a · a-promo · b) × `breakpoint`
+(**xs | sm-md-lg**) = 6 varianti, `contenuto` come **SLOT `Advantage`** (come asse
+costerebbe 30 varianti). Misure in `scratchpad/kit-misure-concept.md`, 11 pagine × 5
+larghezze — **non ri-derivare**.
+
+- **In Concept A l'immagine non occupa spazio**: da sm la sua colonna è alta **1px** e la
+  sezione ha `overflow:visible`. In **Concept B** la colonna è alta davvero (`min-height`
+  290/356), la riga è `align-items:stretch`, la sezione ha `overflow:hidden`. È la
+  differenza strutturale fra i due concept, e **non si vede guardando l'immagine: si vede
+  guardando la colonna.** A `xs` in A l'immagine sta **sopra** il testo, in B **sotto** —
+  nel kit è l'ordine nel DOM (A usa `push`/`pull`), e nessuna proprietà CSS lo dice.
+- **`mode-promo` non è di Concept A**: il kit lo mette su `a06` (A) *e* su `b05` (B).
+- Concept A: pallone quadrato 340/375/500/526 + cerchio `bg-circle-source.png`
+  (340/375/500/**530**), che è **del componente, non dell'asset**. Concept B: vincolata in
+  **altezza** (270/370/470), larghezza in proporzione all'asset, ancorata in basso a −40.
+
+> **Figma non lega `x` e `y` a una variabile.** Dove col breakpoint cambia una *posizione*
+> — il pallone a −75,6/−50/−100/−100, il cerchio a +20/+40/+40/−10 — la scelta non è fra
+> due carrier ma fra **6 varianti con una conversione** e **12 senza**. La conversione:
+> ancorare il portatore a una `y` costante negativa (`pic-holder` −120, `circle-holder`
+> −60) e far scendere il contenuto con un **padding-top per modo**, scegliendo la costante
+> perché nessun offset risulti negativo. Va documentata sul componente: chi tocca quelle
+> due `y` sposta l'immagine a tutti i breakpoint insieme.
+
+> **Quello che si vede non è l'elemento: è la sua ombra.** La sagoma ellittica a xs è fatta
+> di due pseudo-elementi **trasparenti** la cui unica resa è una `box-shadow` senza
+> sfocatura, cioè una copia solida bianca spostata di (−90,+56) e (+180,+56). Leggendo i
+> numeri dell'elemento si descrive con precisione **una figura che non c'è**, e ogni
+> aritmetica costruita sopra torna e sbaglia. L'hanno chiusa lo screenshot e il
+> **campionamento pixel** (`scratchpad/campiona-ellissi.mjs`): la curva è entrata in Figma
+> **come vettore dai numeri misurati**, non come forma dedotta.
+
+> **`x` e `y` del DOM valgono solo se la pagina non scorre.** Le pagine concept a xs
+> rendono un'immagine larga 767 e la pagina **scorre in orizzontale**: `row.x` esce −17,
+> −71, −332. Ci avevo costruito sopra «l'immagine di B è ancorata al bordo destro del
+> viewport», che è falsa (è `left:12` sulla colonna). Le **larghezze** restano vere.
+
+Corretta per strada `component/abstract/hero-heading/line-height`: **42** a xs e sm, non
+36 (`28px/42px` su tre pagine, `#content-abstract h1`). Zero consumatori — ed è anche il
+motivo per cui nessuno se n'era accorto.
+
+**Chiuso il 06/08 (atto 128)**: i cinque riempimenti dello slot **esistevano già**
+(`List/Default` family=check, `.building-blocks/advantage-detail-spec/{contenitore,riga,boxed}`)
+— le quattro famiglie li *istanziavano*, non li contenevano. Trovati invece due difetti miei:
+`.abstract-advantage` **non ha padding proprio** (0 su 11 pagine; lo porta l'utility per pagina —
+`pt-3`=16, `pt-2 pt-sm-3`=8/16, `base`=niente), e **la CTA sta dentro `.abstract-advantage`**,
+come cella della stessa `.row` del contenuto (`elenco`: `col-xs-12 col-md-8` lista +
+`col-xs-6 col-md-4` prezzo + `col-xs-6 col-md-12` bottone).
+
+> **Uno SLOT appena creato nasce con un fill BIANCO** — invisibile su board bianca, si vede
+> solo su una sezione colorata. E **`findOne(n => n.type === 'SLOT')` trova il primo slot
+> dell'albero**, che dentro una variante è `Items` del breadcrumb: lo slot si prende dal suo
+> genitore. Terza, già nota e rifatta: **`resize()` congela il modo**, quindi `AUTO` va rimesso
+> *dopo* la resize, mai prima.
+
+> **Uno screenshot ridotto non è una misura di colore.** Le voci della lista sembravano blu nel
+> PNG downscalato; al pixel sono `#1a1c1e`, cioè esattamente il kit. Stavo per aprire una voce
+> su una famiglia sana.
+
+**Blocco di testo allineato il 06/08 (atto 129)**: delta **±1,19 ai quattro modi, 0 a lg**.
+Spaziature del kit da non ri-derivare: `h1` ha `margin-top` **24 da md** e 0 sotto; `h1` e
+`.abstract-subtitle` hanno `margin-bottom` 8; `.btn-container` ha margin `16/0/8/0` a xs e
+`16/0/0/0` da sm; il `.btn` porta 8/8 di margine ed è alto **36 a xs·sm, 52 da md**
+(`component/button/group/responsive-size`).
+
+> **In un contenitore `block` i margini collassano, in auto-layout no.** Il `margin-top: 24`
+> dell'`h1` **esce da `.abstract`** (che non ha né padding né bordo) e sposta in giù l'intero
+> blocco: nelle altezze non compare da nessuna parte. In Figma è un **padding-top sul
+> contenitore** (`component/hero/heading/margin-top`, 0·0·24·24).
+
+> **Un'anteprima per modo copre la collection che hai pinnato e mente su tutte le altre.**
+> `component/abstract/subtitle/*` è letterale a xs·sm·md e a lg diventa **alias** verso
+> `Typography Variant`: pinnando solo `Responsive`, a lg rendeva `default` (20/28) dove il kit
+> rende `pop` (24/36). La firma dell'errore è che il delta **compare a un modo solo** — quando
+> un token cambia carrier a un breakpoint, la collection di destinazione entra nel rendering
+> solo lì. Tutte e 11 le pagine concept sono `display-pop`, quindi «pop» è pinnato sul **set**.
+
+**Ritiro, non cancellazione (06/08, atto 130)**: le quattro `hero/scheda-prodotto/*` stanno
+ora nella sezione **«Deprecati»** (12373:4211, page Section, in coda). Zero istanze verificate
+con `getInstancesAsync` per variante — che vede i ghost — e niente di unico dentro. Un main
+cancellato non si può ri-ancorare, e la library è pubblicata: «Deprecati» è la forma
+reversibile della stessa decisione, e la sezione porta in testa la nota che dice perché.
+
+> **La regola dell'ancora vale anche quando si è tentati di COSTRUIRE.** I cinque
+> «riempimenti» dello slot sembrano cinque componenti; cercandone l'ancora si trova `.row` +
+> `col-xs-12 col-md-8`, cioè **griglia Bootstrap**, che l'estrattore scarta apposta. Letto per
+> intero dal markup: **solo due dei cinque rifluiscono** (`elenco` e `boxed`), tutti e due a md.
+
+> **Le chiamate al Plugin API sono transazionali.** Una riga sbagliata in fondo
+> (`setSectionContentsHidden`, che non esiste) ha annullato la sezione creata, il frame, la
+> nota e quattro spostamenti; il rapporto dopo diceva «sezione non trovata», identico a un
+> no-op. **Dopo un errore, rileggere lo stato prima di ri-eseguire.**
+
+**Sfondi di Concept B chiusi il 07/08 (atto 132)**: `bg-color-custom-0N` **non è un colore**,
+è un `background-image` SVG **4096×470** con un gradiente **verticale a due stop** (01
+`#4F806B`@0→`#1479BE`@82%, 02 `#EFB936`→`#EFD601`@67%, 03 `#F4DEC7`@41%→`#F3EBEA`, 04
+`#53BDEC`@10%→`#74D3F3`@52%, 05 `#E2EBEE`→`#81BBE0`, 06 `#C90E69`@38%→`#B42752`).
+`background-size: cover` **mappa gli offset sull'altezza della sezione** — verificato
+campionando il reso a 375 e 1200. Portati da **sei stili di paint** (i primi del file: una
+variabile non sa portare un gradiente), applicabili all'istanza perché il fondo è editoriale
+per pagina. `mode-light`/`mode-dark` è la collection **`Theme`**, non un asse.
+
+> **Un alias su una property VARIANTE rende dipendente dal modo il valore di TUTTE le altre
+> property di quell'istanza.** Impostata `Label Text` mentre `Size` (legato a
+> `component/button/group/responsive-size`) risolve a `xs`, a md e lg la property torna al
+> **default del set**: il valore è memorizzato per la variante risolta, non per l'istanza.
+> Provate tre forme — `characters` sul nodo, `setProperties` dopo l'alias, alias ed etichetta
+> nella stessa chiamata: tutte perdono il valore agli altri modi. Per questo `hero/intro` ha
+> **tre** bande di breakpoint (`xs | sm | md-lg`, 9 varianti) con `Size` letterale: la
+> struttura cambia a sm, il bottone a md, e con un carrier solo se ne perde uno.
+
+> **I legami sui `fills` si mettono sul PAINT**, non sul nodo:
+> `figma.variables.setBoundVariableForPaint(paint, 'color', v)` e poi si riassegna l'array.
+
+> **Due asset con lo stesso ruolo apparente si distinguono per le misure, non per il nome.**
+> Avevo scritto che «il background svg di Concept B è commentato via»: falso, confondevo
+> `bg-color-custom-0N` (**4096×470**, usato da tutte e cinque le pagine b) con
+> `.picture-pattern` (**940×470**, quello davvero commentato via).
+
+## I template dell'intro, e cosa tiene un override (07/08, atto 134)
+
+Direttiva dell'utente: **su CMS le casistiche di intro sono template**, quindi si
+**scambiano**, non si compongono a mano; e **switchando breakpoint non si deve perdere
+niente, immagini comprese**. Costruito `.building-blocks/abstract-advantage` **12415:18271**
+— `template` (base · elenco · elenco-np · tabella · boxed) × `breakpoint` (xs · sm · md-lg),
+15 varianti, colonna `template-advantage` **12413:40** con le 4 anteprime per modo. Nello
+slot `Advantage` delle 9 varianti di `hero/intro` c'è ora un'**istanza**; il `btn-container`
+fratello è sparito perché nel kit il bottone è una **cella della stessa `.row`**.
+
+Misure dal DOM (8 pagine × 4 larghezze, `scratchpad/allineamento.json`) — non ri-derivare:
+**solo `elenco` rifluisce**, a md (`col-xs-12 col-md-8` lista + `col-xs-6 col-md-4` prezzo +
+`col-xs-6 col-md-12` bottone); `boxed` cambia solo la larghezza della prima cella
+(`col-sm-12 col-md-10`); `base`, `elenco-np`, `tabella` sono a colonna piena. `h1` e
+sottotitolo sono **`center` a xs** su tutte e undici le pagine e `start` da 768. Due
+variabili nuove, **al netto del gutter** perché le celle Bootstrap misurano 12+12 in più:
+`component/abstract/advantage/price-width` (163,5 · 193 · 163,4 · 202,3) e
+`.../specs-max-width` (351 · 410 · 444,6 · 541,8) — frazioni di una riga **annidata** dentro
+`col-sm-7`, quindi fuori da `tech/grid/width/*`.
+
+> **La property è la garanzia, il nome è la rete.** L'esposizione di una proprietà
+> **annidata** non è scriptabile (`componentPropertyReferences` accetta solo `visible`,
+> `characters`, `mainComponent`). Ma un esperimento — override, scambio di variante,
+> rilettura — mostra che gli override su istanze annidate **sopravvivono** al cambio di
+> `breakpoint` *e* di `template` anche quando il percorso cambia: Figma li ritrova **per
+> nome**. L'immagine invece si perdeva, perché `photo` stava a tre profondità diverse.
+> Normalizzata a **`col-picture > pic-holder > picture > photo`** in tutte e nove (e
+> `picture > circle-holder > circle` dove l'alone c'è), l'override tiene. Il modo di saperlo
+> non è leggere la documentazione: è scrivere un override e scambiare la variante.
+
+> **Un vincolo `MAX` conserva l'offset dal fondo mentre il genitore si ridimensiona, non
+> mentre cresce l'ALTEZZA del nodo.** Con l'altezza legata a una variabile per modo la foto
+> di Concept B cresceva verso il basso da una `y` fissa e finiva 240px sotto la colonna.
+> Rimedio generale: un contenitore ad **altezza costante** (il massimo) ancorato in basso,
+> con auto-layout allineato a `MAX` — il contenuto cresce verso l'alto e il fondo non si
+> muove a nessun modo.
+
+> **Il blu che nessuna proprietà del nodo dichiara è un LEGAME, non una vernice.**
+> `boundVariables` di un TEXT può portare **sia** `fills` **sia** `textRangeFills`, e vince
+> il secondo. Nessuna API di scrittura lo nomina: `setRangeBoundVariable` non accetta
+> `fills`, `setBoundVariable('textRangeFills', …)` risponde *Unknown field*, e `setRangeFills`
+> con una vernice ri-legata (costruita a mano, non `t.fills` che è un proxy in sola lettura)
+> **tiene sulle istanze e viene annullata sulle main dentro un COMPONENT_SET**. Una scrittura
+> che torna indietro non è un no-op: è un'altra scrittura che vince.
+
+> **`scrollIntoView()` scorre OGNI antenato scrollabile, e `overflow:hidden` è scrollabile
+> per programma.** Portare in viewport un'immagine `loading=lazy` lasciava la sezione di
+> Concept B scorsa di (89, 87), e ogni offset del contenuto usciva spostato di altrettanto —
+> `.container` a `dx=−71`, cioè fuori dal suo genitore. `window.scrollTo(0,0)` non basta: va
+> azzerato `scrollLeft`/`scrollTop` di **ogni** nodo. Ci avevo costruito sopra una diagnosi
+> da 89px inesistente.
+
+> **Uno scarto misurato batte uno scarto visto, anche quando è l'occhio a chiedere il
+> confronto.** Delle cinque differenze elencate guardando due PNG ridotti, **tre non
+> esistevano**: la foto di Concept A era esatta al pixel e le altezze diverse erano contenuto
+> diverso. Il controllo visivo serve a **scegliere dove misurare**, non a emettere il
+> verdetto.
+
+**Trappola nota**: clonare una variante che contiene uno **SLOT** produce un **FRAME** — le
+tre `sm` di `hero/intro` avevano perso il punto d'innesto in silenzio. `createSlot()` è un
+metodo del COMPONENT e restituisce un nodo **senza auto-layout e con un fill bianco**.
 
 ## PR e routine
 

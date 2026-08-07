@@ -1,0 +1,143 @@
+Verifica "risponde già ai modi Responsive" per le 20 famiglie in MANCA (scatti.txt).
+Metodo: per ogni COMPONENT_SET/COMPONENT non-variante trovato con quel nome, walk
+dell'intero sottoalbero (findAll), raccolta boundVariables (scalari e array),
+risoluzione di ogni variabile via getVariableByIdAsync, verifica collection ==
+"Responsive" (modi: xs, sm, md, lg) e confronto dei valori RISOLTI (seguendo
+catene di alias, max 10 salti, per nome di modo) fra i 4 modi. Contate anche le
+property (VARIANT/TEXT) legate a una variabile via boundVariables.componentProperties
+o componentPropertyDefinitions[...].defaultValue alias ("property-alias").
+
+Colonne: legamiResponsive = occorrenze di binding la cui variabile è nella
+collection Responsive; legamiCheVariano = sottoinsieme di quelle il cui valore
+RISOLTO differisce fra i 4 modi; property-alias = occorrenze di property
+VARIANT/TEXT legate a una variabile (contate a parte, non incluse nelle due
+colonne precedenti).
+
+VERDETTO = RISPONDE GIA' se legamiCheVariano > 0 oppure se almeno una
+property-alias risolve a valori diversi per modo. Altrimenti NON RISPONDE.
+
+====================================================================
+TABELLA COMPLETA (ordine: come in scatti.txt)
+====================================================================
+
+Card/simple/icon                             Containment   varianti=12  legamiResponsive=168  legamiCheVariano=132  property-alias=0  RISPONDE GIA'
+  variabili che variano (max 6 di molte): tech/grid/width/content/col-12,
+  semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x,
+  semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur,
+  semantic/elevation/responsive/drop-shadow/spread  (elenco troncato, ce ne sono altre)
+
+.pattern/card/news                           Containment   varianti=1   legamiResponsive=6    legamiCheVariano=5    property-alias=0  RISPONDE GIA'
+  variabili che variano: semantic/elevation/responsive/drop-shadow/offset-x,
+  semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur,
+  semantic/elevation/responsive/drop-shadow/spread, semantic/elevation/responsive/drop-shadow/color
+
+button-group/default                         Action        varianti=2   legamiResponsive=2    legamiCheVariano=0    property-alias=2  RISPONDE GIA'
+  (via property-alias, 1 delle 2 property varia) variabile: component/button/group/responsive-size
+  — stessa forma di component/header/cta/label citata in CLAUDE.md. I 2 legamiResponsive
+  diretti non variano (verificare comunque cosa portano, non sono la ragione del verdetto).
+
+Card/comparison/default                      Containment   varianti=1   legamiResponsive=12   legamiCheVariano=10   property-alias=0  RISPONDE GIA'
+  variabili che variano: semantic/elevation/responsive/border-color,
+  semantic/elevation/responsive/drop-shadow/offset-x, semantic/elevation/responsive/drop-shadow/offset-y,
+  semantic/elevation/responsive/drop-shadow/blur, semantic/elevation/responsive/drop-shadow/spread,
+  semantic/elevation/responsive/drop-shadow/color  (elenco troncato)
+
+button-group/chip                            Action        varianti=2   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+progress-bar/item                            Feedback      varianti=8   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+  Coerente con l'annotazione di scatti.txt ("solo la SCATOLA cambia, le proprietà
+  CSS no"): zero binding a Responsive nel sottoalbero — nessuna proprietà CSS è
+  legata a un modo, quindi nemmeno la scatola lo è via variabile.
+
+Card/simple/default                          Containment   varianti=2   legamiResponsive=28   legamiCheVariano=24   property-alias=0  RISPONDE GIA'
+  variabili che variano: tech/container/min-width, tech/grid/width/content/col-12,
+  semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x,
+  semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur
+  (elenco troncato)
+
+Card/picture/default                         Containment   varianti=2   legamiResponsive=26   legamiCheVariano=22   property-alias=0  RISPONDE GIA'
+  variabili che variano: component/card/default/stretch-max-width,
+  semantic/elevation/responsive/border-color, semantic/elevation/responsive/drop-shadow/offset-x,
+  semantic/elevation/responsive/drop-shadow/offset-y, semantic/elevation/responsive/drop-shadow/blur,
+  semantic/elevation/responsive/drop-shadow/spread  (elenco troncato)
+
+.building-blocks/level-range                 Containment   varianti=1   legamiResponsive=10   legamiCheVariano=10   property-alias=0  RISPONDE GIA'
+  variabili che variano: component/level-range/value/padding-x-active,
+  component/level-range/value/padding-x
+
+.atom/level-range/value                      Containment   varianti=2   legamiResponsive=4    legamiCheVariano=4    property-alias=0  RISPONDE GIA'
+  variabili che variano: component/level-range/value/padding-x-active,
+  component/level-range/value/padding-x
+
+Tile/Default                                 Containment   varianti=4   legamiResponsive=76   legamiCheVariano=16   property-alias=0  RISPONDE GIA'
+  variabile che varia: component/tile/padding
+
+.building-blocks/tile/content                Containment   varianti=4   legamiResponsive=13   legamiCheVariano=0    property-alias=0  NON RISPONDE
+  Coerente con l'annotazione di scatti.txt ("solo la SCATOLA cambia, le proprietà
+  CSS no"): 13 binding a Responsive esistono, ma NESSUNO dei valori risolti
+  differisce fra i 4 modi — nessuna proprietà CSS del sottoalbero è per-modo.
+
+.atom/divider/separator                      Containment   varianti=1   legamiResponsive=2    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+Embed/Video                                  Containment   varianti=1   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+  Sottoalbero minuscolo (3 nodi), nessun binding a Responsive.
+
+.atoms/carousel-arrows                       Section       varianti=3   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+slider                                        Input         varianti=4   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+text-field/OTP                                Input         varianti=6   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+Table/Default                                 Data display  varianti=4   legamiResponsive=519  legamiCheVariano=0    property-alias=0  NON RISPONDE
+  ⚠ Numero grande (519) con 0 che varia — verificato a parte (call diagnostica
+  separata) per escludere un bug della sonda: le 519 occorrenze si riducono a
+  SOLE 3 variabili Responsive uniche (component/table/caption-gap,
+  component/table/border-width, component/table/cell/padding), fortemente
+  riusate su molte celle. In tutte e 3 il valore per xs/sm/md/lg è un ALIAS
+  allo STESSO id di variabile in ogni modo (non solo lo stesso valore risolto:
+  è letteralmente lo stesso target di alias ripetuto 4 volte) — la collection
+  Responsive è usata come contenitore, ma il contenuto non varia per modo in
+  questa famiglia. Verdetto confermato, non un artefatto della sonda.
+
+breadcrumbs                                   Navigation    varianti=1   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+.building-blocks/advantage-detail-spec/boxed Section       varianti=5   legamiResponsive=0    legamiCheVariano=0    property-alias=0  NON RISPONDE
+
+====================================================================
+CONTEGGIO
+====================================================================
+RISPONDE GIA':  9 / 20
+  Card/simple/icon, .pattern/card/news, button-group/default, Card/comparison/default,
+  Card/simple/default, Card/picture/default, .building-blocks/level-range,
+  .atom/level-range/value, Tile/Default
+
+NON RISPONDE:  11 / 20
+  button-group/chip, progress-bar/item, .building-blocks/tile/content,
+  .atom/divider/separator, Embed/Video, .atoms/carousel-arrows, slider,
+  text-field/OTP, Table/Default, breadcrumbs, .building-blocks/advantage-detail-spec/boxed
+
+Famiglie non trovate: nessuna — tutte e 20 sono state localizzate (2 su Action,
+11 su Containment, 1 su Data display, 1 su Feedback, 2 su Input, 1 su Navigation,
+2 su Section). Somma dei matchedCount per pagina = 20, corrisponde al totale atteso.
+
+====================================================================
+NOTE METODOLOGICHE / INCOERENZE SEGNALATE
+====================================================================
+- Table/Default: il numero 519 è alto perché la famiglia ha MOLTE celle che
+  ripetono lo stesso binding (verificato: 519 occorrenze → solo 3 variabili
+  uniche). Non è un errore della sonda; controllato con una seconda call
+  indipendente che stampa i valori grezzi per modo delle variabili coinvolte.
+- Per le due famiglie con l'annotazione "⚠ solo la SCATOLA cambia" in
+  scatti.txt (progress-bar/item, .building-blocks/tile/content), il risultato
+  di questa sonda è coerente con l'annotazione originale: NON RISPONDE in
+  entrambi i casi (0 legami che variano), il che conferma che la scatola non
+  cambia via variabile Responsive — se cambia, cambia per un meccanismo che
+  questa sonda non vede (es. resize esplicito per variante, non per modo).
+  Nessun giudizio di merito oltre questo — lo lascio a chi valuta.
+- button-group/default è l'unico caso rilevato del meccanismo "property-alias"
+  fra le 20: la property è legata a `component/button/group/responsive-size`,
+  la stessa forma già documentata in CLAUDE.md per `component/header/cta/label`.
+  I 2 legamiResponsive "diretti" trovati sullo stesso componente NON variano
+  (0 su 2) — il verdetto RISPONDE GIA' dipende solo dalla property-alias.
+- Nessuna chiamata è tornata troncata; tutte le 7 pagine sono state interrogate
+  in parallelo con un'unica setCurrentPageAsync ciascuna, come da figma-use.

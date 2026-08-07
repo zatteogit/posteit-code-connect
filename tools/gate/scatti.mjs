@@ -24,6 +24,35 @@ const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const DUMPS = join(ROOT, 'scratchpad', 'gate')
 const BANDE = [['xs', 375], ['sm', 768], ['md', 992], ['lg', 1200]]
 
+// ─────────────────────────────────────────────────────────────────────────────
+// «NON HA UN ASSE BREAKPOINT» ERA IL TEST SBAGLIATO.
+//
+// Fino al 06/08 la domanda «la famiglia distingue i breakpoint?» si decideva
+// leggendo i NOMI DELLE VARIANTI (`breakpoint=…`), e su diciassette accuse ne ha
+// prodotte dieci false. La gerarchia dei portatori di questo progetto dice **modo
+// prima di slot prima di variante**: una famiglia che risponde al breakpoint con
+// variabili per modo sta rispondendo nel modo GIUSTO — e il rapporto la metteva
+// nella stessa riga di una che non risponde affatto. Una regola che misura il
+// portatore preferito come se fosse l'assenza del portatore peggiore non è
+// severa: è cieca, e il suo costo è che la lista di lavoro chiede di creare
+// varianti dove il lavoro è già fatto.
+//
+// `permodo.tsv` (da `tools/gate/dump_permodo.js`) porta, per famiglia, le
+// variabili della collection `Responsive` i cui valori DIFFERISCONO fra i modi.
+// Il file è FACOLTATIVO: se manca, il rapporto torna al test dei nomi e lo dice.
+const perModo = new Map()
+{
+  const f = join(DUMPS, 'permodo.tsv')
+  if (existsSync(f)) {
+    for (const riga of readFileSync(f, 'utf8').split('\n')) {
+      if (!riga || riga.startsWith('#') || riga.startsWith('nome\t')) continue
+      const c = riga.split('\t')
+      if (c.length < 5) continue
+      perModo.set(c[0], { n: Number(c[3]) || 0, altre: Number(c[4]) || 0, vars: (c[5] || '').split(',').filter(Boolean) })
+    }
+  }
+}
+
 const misure = new Map()
 for (const [banda, w] of BANDE) {
   const f = join(DUMPS, `misure-kit-${w}.json`)
@@ -84,29 +113,71 @@ for (const [nome, per] of misure) {
   if (!stessoElemento(per)) { righe.push({ nome, nota: 'elemento diverso fra le larghezze: lo scatto non e\' misurabile' }); continue }
 
   // La partizione: bande consecutive con la stessa firma stanno insieme.
-  const gruppi = []
-  for (const b of presenti) {
-    const f = firma(per[b])
-    if (gruppi.length && gruppi[gruppi.length - 1].f === f) gruppi[gruppi.length - 1].bande.push(b)
-    else gruppi.push({ f, bande: [b] })
+  //
+  // ⚠ «CONSECUTIVE» È UN'IPOTESI SUL KIT, e su questo kit è falsa a tratti.
+  // Il commento in cima a questo file la dichiara — «Bootstrap fa scattare le
+  // regole dal breakpoint minore in su, quindi la partizione naturale si scrive
+  // col trattino» — e vale per `bootstrap.css`, che usa solo `min-width`. Non
+  // vale per `core.css`, che le sue regole responsive le scrive quasi tutte in
+  // BANDE CHIUSE: `(min-width:768px) and (max-width:991px)`, `(min-width:992px)
+  // and (max-width:1199px)`. Una banda chiusa non cascata: la proprietà torna al
+  // valore base appena la banda finisce, e la partizione che ne esce può NON
+  // essere fatta di bande contigue.
+  //
+  // Il caso misurato: `#content-abstract-hero .slick-dots li button` è alto
+  // 0.5rem in `(768,991)`, 0.375rem in `(992,1199)` e di nuovo 0.5rem da 1200
+  // (core.css:7356, :7394, :7456 — tre blocchi separati, sm e lg dichiarano lo
+  // STESSO valore). La partizione vera è `xs | sm+lg | md`, e un raggruppamento
+  // che confronta ogni banda solo con la PRECEDENTE non può scriverla: emette
+  // quattro gruppi e fa sembrare che servano quattro varianti.
+  //
+  // Si tengono entrambe le letture. La contigua resta quella che il confronto
+  // con Figma usa, perché è il modello che una famiglia con `breakpoint=` sa
+  // esprimere; le classi di valore dicono quante varianti servirebbero DAVVERO,
+  // e la differenza fra i due numeri è essa stessa il risultato.
+  const contigua = (fn) => {
+    const g = []
+    for (const b of presenti) {
+      const f = fn(per[b])
+      if (g.length && g[g.length - 1].f === f) g[g.length - 1].bande.push(b)
+      else g.push({ f, bande: [b] })
+    }
+    return g
   }
-  const gruppiH = []
-  for (const b of presenti) {
-    const f = firmaConAltezza(per[b])
-    if (gruppiH.length && gruppiH[gruppiH.length - 1].f === f) gruppiH[gruppiH.length - 1].bande.push(b)
-    else gruppiH.push({ f, bande: [b] })
+  // Le classi di valore: bande con la stessa firma stanno insieme anche se non
+  // si toccano. L'ordine è quello di prima apparizione, così `xs | sm+lg | md`
+  // si legge nell'ordine dei breakpoint.
+  const classi = (fn) => {
+    const m = new Map()
+    for (const b of presenti) {
+      const f = fn(per[b])
+      if (!m.has(f)) m.set(f, [])
+      m.get(f).push(b)
+    }
+    return [...m.values()]
   }
-  const gruppiB = []
-  for (const b of presenti) {
-    const f = firmaConScatola(per[b])
-    if (gruppiB.length && gruppiB[gruppiB.length - 1].f === f) gruppiB[gruppiB.length - 1].bande.push(b)
-    else gruppiB.push({ f, bande: [b] })
-  }
+  const gruppi = contigua(firma)
+  const gruppiH = contigua(firmaConAltezza)
+  const gruppiB = contigua(firmaConScatola)
+  // Quale firma governa questa famiglia è già deciso più sotto (la scatola entra
+  // solo se l'elemento non è fluido): la non-contiguità si misura sulla stessa.
+  const fn = fluida(per) ? firma : firmaConScatola
+  const cl = classi(fn)
+  const co = contigua(fn)
+
   righe.push({
     nome,
     asse: gruppi.map(g => g.bande.join('-')),
     asseConAltezza: gruppiH.map(g => g.bande.join('-')),
     asseConScatola: gruppiB.map(g => g.bande.join('-')),
+    classiDiValore: cl.map(g => g.join('+')),
+    // La contigua calcolata sulla STESSA firma delle classi di valore. Stamparne
+    // un'altra (`asse`, che è sempre senza scatola) accosterebbe due letture che
+    // non parlano dello stesso dato: su `.atoms/carousel-b-item` dava
+    // «contigua: xs-sm-md-lg» accanto a «classi: xs | sm+lg | md», cioè un
+    // gruppo contro tre, che è impossibile e fa sembrare rotto il confronto.
+    contiguaStessaFirma: co.map(g => g.bande.join('-')),
+    nonContigua: cl.length !== co.length,
     fluida: fluida(per),
     scatole: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box.join('×') : '-').join('  '),
     larghezze: BANDE.map(([b]) => per[b] && !per[b].errore ? per[b].box[0] : '-').join(' / '),
@@ -127,6 +198,25 @@ console.log(`  \`xs | sm-md-lg\` vuol dire: due varianti bastano, e la seconda c
 for (const [k, nomi] of [...perScatti].sort((a, b) => b[1].length - a[1].length)) {
   console.log(`  ${k.padEnd(28)} ${String(nomi.length).padStart(3)} famiglie`)
   if (k !== 'xs-sm-md-lg') for (const n of nomi) console.log(`      ${n}`)
+}
+
+// LE PARTIZIONI NON CONTIGUE, dette a parte perché chiedono un modello diverso.
+// Una famiglia con `breakpoint = xs | sm | md | lg` sa dire «quattro bande
+// diverse»; per dire «sm e lg uguali, md no» servono nomi di variante che
+// raggruppino bande non adiacenti — ed è esattamente la forma che ha
+// `box-message/head-my-poste`, le cui varianti si chiamano `md-xs` e `lg-sm` e
+// che era in elenco come sospetta proprio per quei nomi.
+const nonCont = misurabili.filter(r => r.nonContigua)
+if (nonCont.length) {
+  console.log(`\nPARTIZIONI NON CONTIGUE — ${nonCont.length}\n`)
+  console.log(`  Il kit torna a un valore già visto dopo esserne uscito: le bande che`)
+  console.log(`  condividono un valore non si toccano. Succede dove core.css scrive la`)
+  console.log(`  regola in una BANDA CHIUSA (min-width … and max-width …) invece che`)
+  console.log(`  mobile-first, e allora la lettura contigua conta una variante di piu'.\n`)
+  for (const r of nonCont) {
+    console.log(`  ${r.nome}`)
+    console.log(`      contigua: ${r.contiguaStessaFirma.join(' | ').padEnd(24)} classi di valore: ${r.classiDiValore.join(' | ')}`)
+  }
 }
 // ─────────────────────────────────────────────────────────────────────────────
 // IL CONFRONTO CON L'ASSE CHE FIGMA HA DAVVERO.
@@ -227,7 +317,55 @@ for (const r of misurabili) {
   // La scatola cambia mentre le proprieta' no, e l'elemento non e' fluido: allora
   // l'asse porta l'unica cosa che quel componente ha da dire, e «di troppo» sarebbe
   // esattamente il verdetto sbagliato.
-  if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha un asse breakpoint`])
+  // ⚠ QUANDO L'UNICA COSA CHE SI MUOVE È LA SCATOLA, IL VERDETTO È INSTABILE.
+  // La fluidità si decide su quattro campioni — «quattro larghezze diverse ⇒
+  // fluido» — ed è un'euristica, non una misura. Su un elemento la cui
+  // dimensione la scrive il JS in percentuale (una barra di avanzamento, un
+  // pallino di carosello a runtime) due bande possono ritrovarsi larghe uguali
+  // PER CASO: allora `fluida` diventa falsa, la scatola entra nella firma, e
+  // l'elemento risulta «cambiare col breakpoint» quando il suo CSS non cambia
+  // affatto. Misurato su `progress-bar/item`: due esecuzioni a poche ore di
+  // distanza hanno dato 20/20,75/27,61/28,33 e poi 20/20/23,08/22,72 — firma CSS
+  // identica alle quattro larghezze in entrambe, e verdetto opposto.
+  //
+  // Non è correggibile dentro una sola esecuzione: serve una seconda misura, e
+  // la regola è che una scatola che cambia FRA DUE ESECUZIONI non è una
+  // proprietà del breakpoint. Finché non c'è, si dichiara il sospetto invece di
+  // emettere un verdetto pulito — il costo di una variante creata per niente è
+  // più alto di quello di una riga di rapporto in più.
+  // «Solo la scatola» vuol dire: né le proprietà CSS né l'impaginazione dei
+  // discendenti discriminano. Se `riflusso` vede una forma diversa fra due
+  // bande, la prova è indipendente dalla scatola e il sospetto non si applica —
+  // marcarlo lo stesso metterebbe in dubbio famiglie come `Tile/Default`, che
+  // rifluisce per davvero (xs | sm | md-lg) e non ha niente di instabile.
+  //
+  // ⚠ E IL RIFLUSSO NON BASTA A SALVARE IL VERDETTO SE L'ELEMENTO È FLUIDO.
+  // La condizione qui sopra («se riflusso discrimina, la prova è indipendente»)
+  // è vera solo finché il riflusso misura una FORMA. Su un elemento fluido i
+  // discendenti scalano col contenitore per costruzione, e quando `riflusso` non
+  // trova righe diverse ripiega sulle DIMENSIONI ASSOLUTE dei figli: quelle si
+  // muovono sempre. Misurato su `slider`, che risultava `xs-sm | md-lg` con
+  // 75,25 → 218,5: è `.form-range-track`, la porzione riempita, la cui larghezza
+  // la scrive il JS in percentuale del valore — 25% di 301/654/874/1074 fa
+  // 75,25/163,5/218,5/268,5, quattro numeri diversi e nessuna regola CSS dietro.
+  // Il rapporto ne aveva visti due uguali per caso, esattamente come
+  // `progress-bar/item`. Quindi: su un elemento FLUIDO le cui proprietà CSS non
+  // cambiano, il sospetto vale comunque.
+  const rifl = assiRiflusso.get(r.nome)
+  const soloScatola = kitCambia && r.asse.length === 1 && (!rifl || rifl.length <= 1 || r.fluida)
+  const sospetto = soloScatola
+    ? (r.fluida && rifl && rifl.length > 1
+      ? '  ⚠ elemento FLUIDO e nessuna proprietà CSS cambia: il riflusso può essere solo la scala del contenitore — verdetto da confermare con una seconda misura'
+      : '  ⚠ solo la SCATOLA cambia, le proprietà CSS no: verdetto da confermare con una seconda misura')
+    : ''
+  // Chi non ha varianti ma ha legami per modo NON è muto: risponde col portatore
+  // giusto. Resta una domanda aperta — se partizioni le bande come il kit — e per
+  // questo ha una classe sua invece di sparire dal rapporto.
+  const pm = perModo.get(r.nome)
+  if (!g.haAsse && kitCambia && pm && pm.n > 0) {
+    disallineate.push([r.nome, 'PER MODO', `il kit cambia (${r.asseKit.join(' | ')}); nessuna variante, ma ${pm.n} variabili per modo (${pm.vars.slice(0, 3).join(', ')}${pm.vars.length > 3 ? ', …' : ''}) — verificare che partizionino come il kit`])
+  }
+  else if (!g.haAsse && kitCambia) disallineate.push([r.nome, 'MANCA', `il kit cambia (${r.asseKit.join(' | ')}) e la famiglia non ha ne' varianti ne' legami per modo${pm && pm.altre ? ` (${pm.altre} legami, ma di un'altra collection: tema, non breakpoint)` : ''}${sospetto}`])
   else if (g.haAsse && !kitCambia && aPartizione(g.gruppi).length > 1) disallineate.push([r.nome, 'DI TROPPO', `${g.gruppi.length} varianti di breakpoint (${ordina(g.gruppi).join(', ')}) e il kit non cambia: ne' proprieta', ne' scatola, ne' impaginazione`])
   else if (g.haAsse && kitCambia) {
     const figma = aPartizione(g.gruppi)
@@ -239,7 +377,8 @@ for (const r of misurabili) {
 }
 if (disallineate.length) {
   console.log(`\nASSE BREAKPOINT: FIGMA ⇄ KIT — ${disallineate.length} famiglie disallineate\n`)
-  for (const cl of ['MANCA', 'DI TROPPO', 'DIVERSO']) {
+  if (!perModo.size) console.log(`  ⚠ manca scratchpad/gate/permodo.tsv: «MANCA» qui vuol dire «non ha varianti», non\n    «non risponde» — rigenerarlo con tools/gate/dump_permodo.js.\n`)
+  for (const cl of ['MANCA', 'PER MODO', 'DI TROPPO', 'DIVERSO']) {
     const q = disallineate.filter(d => d[1] === cl)
     if (!q.length) continue
     console.log(`  ${cl}  (${q.length})`)
