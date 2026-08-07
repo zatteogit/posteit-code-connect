@@ -10069,3 +10069,45 @@ dentro `Price Container`) non sono titoli e vanno sulla famiglia `component/pric
 > `heading/large`» sembrava un'unica migrazione; raggruppati per componente d'appartenenza sono
 > `h1`, `h2` e **prezzi**, e l'unico modo per accorgersene era chiedere *dentro quale componente
 > stanno*, non *che stile portano*.
+
+## Atto 152 — La scala dei titoli rimessa sull'asse giusto (07/08)
+
+Eseguite le tre mosse nell'ordine che PIANO prescriveva, e ognuna era il presupposto della
+successiva.
+
+**(1) `heading/medium` sull'asse giusto.** Lo strato `Responsive` **esisteva già**
+(`semantic/typography/heading/*/medium`, 24/36/0,16 a xs·sm·md) ma nessuno lo consumava: il
+token Semantic saltava la fascia e puntava **dritto** su Typography Variant. Corretto il modo
+`lg` dello strato Responsive ai primitivi misurati — **28/42/0,19** — e ripuntato lo stile.
+
+> **Non ho spostato il token Semantic**, che sarebbe stata la mossa "pulita": lo consumano
+> altri cinque stili (`component/data/title-md`, i due `pricing`, `accordion/heading-checked`,
+> `modal/title`) e misurando il kit **nessuno di loro ha quella rampa** — `.panel-title` fa
+> 16/30 a 375 e a 1200. Dare la rampa a tutti per sistemarne uno sarebbe stato peggio del
+> difetto. Verificato dopo: `heading/medium` sale a lg, gli altri cinque **non si muovono**.
+
+**(2) I 16 consumatori residui di `heading/large`, che erano tre popolazioni.** Dieci sono
+`h2` (`pill-showcase`, `cosa-ti-serve`) e sono passati su `heading/medium` — ora rendono 24
+sotto lg dove prima rendevano 28, che è quello che il kit fa. Sei sono i **prezzi** di
+`abstract/vol`, e restano: il kit dà `.price-currency` a **20/26 a xs e 24/26 a lg**, peso 600,
+e nessuno degli stili `component/pricing/*` copre quella rampa. Serve l'anatomia del prezzo,
+non un ripuntamento a occhio.
+
+**(3) `heading/large` riportato a `.title-large`.** 28/42/0,19 **costante** a tutti e quattro i
+modi e peso **700**, con la guardia che verifica i primitivi prima di scrivere.
+
+> **La mossa (3) era diventata a impatto zero, e solo la (2) poteva renderla tale.** Dopo aver
+> spostato 45 consumatori sui due stili giusti, gli unici rimasti su `heading/large` erano i 6
+> prezzi — cioè nodi **già sbagliati**. Un token con zero consumatori legittimi si corregge
+> senza discussione. Fare la (3) per prima avrebbe fatto scendere 45 titoli a 28 a md e lg.
+
+Verifica finale in call separata, i tre stili contro il kit ai quattro breakpoint:
+
+| stile | kit | esito |
+|---|---|---|
+| `heading/extralarge` (`h1`) | 28/42/0,19 → 36/44/0,24 da md, 600 | 4/4 |
+| `heading/large` (`.title-large`) | 28/42/0,19 costante, 700 | 4/4 |
+| `heading/medium` (`h2`) | 24/36/0,16 → 28/42/0,19 a lg, 700 | 4/4 |
+
+E il duplicato `heading/large` ≡ `heading/extralarge` **non esiste più**: le due firme
+divergono a md.
