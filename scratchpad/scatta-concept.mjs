@@ -15,7 +15,7 @@ const OUT = join(ROOT, 'scratchpad', 'scatti-concept')
 mkdirSync(OUT, { recursive: true })
 
 const CASI = process.argv.slice(2).length ? process.argv.slice(2) : ['b01-elenco', 'a06-promo', 'a04-base', 'b05-base']
-const LARGHEZZE = [375, 768, 1200]
+const LARGHEZZE = [375, 768, 992, 1200]
 
 function trovaChromium() {
   for (const d of readdirSync('/opt/pw-browsers')) {
@@ -35,7 +35,7 @@ try {
     const slug = `__gate_concept_${p.replace(/-/g, '_')}.html`
     execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), `/pages/posteit/scheda-concept-${p}.shtml`, slug], { cwd: ROOT })
     for (const L of LARGHEZZE) {
-      const page = await browser.newPage({ viewport: { width: L, height: 1200 }, deviceScaleFactor: 2 })
+      const page = await browser.newPage({ viewport: { width: L, height: 1200 }, deviceScaleFactor: 1 })
       await page.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle' })
       await page.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' }))
       await page.waitForTimeout(600)
