@@ -382,6 +382,58 @@ Otto passi. Chi ne salta uno produce una pagina che sembra giusta e non lo è.
 > quindi i testi vanno scritti **dopo** i cambi di variante, mai prima. Il tell è
 > aritmetico: pagine diverse con altezze identiche.
 
+## 4-quater. I difetti di libreria che le pagine hanno fatto emergere
+
+Costruire le pagine è il test più severo che la libreria abbia avuto: ogni gruppo ne
+ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅.
+
+**Dal tier di layout e dalle concept (§4)**
+- ✅ `hero/intro`: le tre varianti `lg` avevano perso i riferimenti a `Titolo`/`Sottotitolo`.
+- ✅ `hero/intro`: clippava tutte e 12 le varianti; nel kit Concept A ha `overflow: visible`.
+- ✅ `main-pills`: mancava il tono `basic`; e il clamp `min == max` sulla larghezza
+  rendeva impossibile la forma dentro `col-10`.
+- ✅ `component/main/section/margin-bottom` valeva 24 a md e lg dove il kit dice 32.
+
+**Dal gruppo MyPoste** — 6 pagine, e il primo è il più grosso del file
+- 🔴 **`Footer area=privata-dispositive-VOL-preventivatori` modella solo la barra in
+  fondo.** Le tre varianti misurano **88 · 88 · 56**; il kit misura **240 · 176 · 176**
+  a 767 · 991 · 1027, su `myposte/index.shtml` *e* `vol-01.shtml`. Manca l'intero
+  `footer-content-main.html` — 66 righe, titolo più barra social. Riguarda **19 delle 44
+  pagine** (tutte quelle che includono `footer-content-main`), quindi è la prima cosa da
+  costruire nel prossimo giro.
+- 🔴 `abstract/myposte-bacheca` e `abstract/myposte-conti` **inglobano `#content-filter`**,
+  che nel kit è un `.content` distinto (bacheca 201+137, conti 201+43,27). La descrizione
+  di bacheca lo dichiara, quella di conti no.
+- 🔴 **`abstract/profilo-PosteId` non esiste**: la pagina profilo è resa con
+  `abstract/default-12col`, che è a colonna piena dove il kit usa `col-sm-7 col-md-8` e
+  non porta lo sfondo `concept-app.profile`.
+- 📐 `abstract/myposte-conti` non ha la variante `lg` (solo xs·sm·md); `media-wizard` ha
+  solo xs·sm; `box-message/default/medium` con `state=danger` esiste solo con
+  `has-CTA=true`, mentre conti rende il box d'errore senza CTA.
+- ✅ `List/Default family=inline` **non è** `.link-lever`: usata per i selettori conto
+  rendeva link testuali. Sostituita con `link/lever`. Stessa classe di errore su
+  `toggle/group`, che rendeva un gruppo radio dove il kit ha una checkbox singola.
+
+> **Due popolazioni che si somigliano non sono la stessa.** `family=inline` e
+> `link/lever` hanno lo stesso ruolo apparente — una fila di voci selezionabili — e
+> rese diverse. La prova non è il nome ma la classe che il kit applica: `a.link-lever`.
+> È la stessa lezione di `.btn-link` contro `button/text/*` (atto 16), su un'altra
+> famiglia.
+
+**Trappole API nuove, da aggiungere alla skill**
+
+> **`skipInvisibleInstanceChildren` è `true` per default in `use_figma`.** Mettere
+> `visible = false` mentre si itera `parent.children[i]` fa **collassare l'array**: il
+> nodo scompare dalla vista e l'indice successivo punta a un nodo morto
+> (`get_name: does not exist`). Serve uno snapshot `.slice()` prima di mutare. È il
+> gemello della riga già nota — lì il flag ti nasconde nodi in lettura, qui te li toglie
+> **sotto i piedi mentre scrivi**.
+
+> **L'id restituito da `createInstance()` non è quello finale**: dopo l'append dentro uno
+> slot il nodo diventa `I<shell>;<slot>;<id>`. Ogni riferimento preso prima dell'append
+> va ricensito per traversata — ed è la ragione per cui in questo ciclo i nodi si
+> risolvono per **percorso di nomi**, mai per id conservato.
+
 ## 5. Aperto, in ordine
 
 1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
