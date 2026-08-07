@@ -9454,3 +9454,31 @@ erano giuste. L'ha trovata il censimento delle property, cioè uno strumento che
 > interrogare la property. Il ciclo «misura → cambia → ri-misura» copre ciò che rende; per
 > ciò che non rende serve un censimento del contratto, e va fatto **dopo ogni clonazione di
 > variante**.
+
+### Poi (07/08): il browser non è una scorciatoia
+
+Domanda dell'utente: si possono impostare i limiti degli slot guidando il browser? Provato,
+e casca **prima** dell'autenticazione: Chromium su `figma.com/design/…` dà
+`ERR_CONNECTION_RESET` anche passando dal proxy e con QUIC disattivato; `curl` sullo stesso
+URL risponde **403**. E anche se passasse, il token disponibile è un **PAT per
+`api.figma.com`**, non una sessione del web app: la pagina si aprirebbe da sloggati.
+Sonda in `scratchpad/prova-browser-figma.mjs`.
+
+Chiusa nel frattempo la domanda «forse il limite sta sul NODO invece che sulla property»:
+enumerate **tutte** le property leggibili di uno SLOT — non tentando altri nomi, ma
+scorrendo l'intero prototipo — non c'è nessun campo di limite. C'è solo `limitViolations`,
+in **sola lettura**: l'API sa dire *se* un limite è violato, non qual è. Insieme alle chiavi
+respinte da `editComponentProperty`, è la conferma che il Plugin API non lo espone.
+
+> **Due strade diverse che finiscono sullo stesso muro sono una prova; una sola è un
+> sospetto.** Il payload respinto diceva «questi nomi non esistono», e l'enumerazione del
+> nodo dice «non esiste nemmeno un posto dove starebbero». La seconda è quella che chiude
+> la domanda, perché non dipende da quali nomi mi sono venuti in mente.
+
+Esperimento concordato con l'utente: imposterà minimo **2** e massimo **4** sulla property
+`Items` di `breadcrumbs` (6255:190657 — scelta perché ha una sola property slot, quindi la
+rilettura non è ambigua), più un «ammesso» diverso dal preferito. Istantanea di partenza
+registrata: la definizione ha oggi i soli campi `type`, `description`, `preferredValues`
+(un valore), lo slot ha 3 figli e `limitViolations: []`. Se i limiti **compaiono in
+lettura** sotto un nome non tentato, allora sono probabilmente scrivibili e vanno messi su
+tutti e 37 gli slot; se restano invisibili, la conclusione è definitiva.
