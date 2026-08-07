@@ -1646,6 +1646,29 @@ in chiaro e in scuro), pop sulle anteprime lg, i tre slot di `abstract-advantage
 - **Il commento delle 08:17 su Data display** resta non capito (v. sopra).
 
 
+### Tipografia: il check del 07/08 (atto 150)
+
+58 stili di testo, **48 firme distinte** risolvendo su 8 combinazioni (4 breakpoint x 2
+varianti tipografiche). **Zero salti di tier.** Corretti `heading/medium` (letter-spacing 0 ->
+0,16, legava il token del *body*) e due stili completamente letterali. Restano:
+
+- ⚠️ **`heading/large` ha la rampa di `heading/extralarge`** e peso 600 dove il kit dice **700**.
+  Il kit: `.title-large` sta a **28/42/0,19 costante**, `h1`/`.title-extralarge` va a 36/44/0,24
+  da md. **Sono due mosse**: (1) riportare i tre token `semantic/typography/heading/*/large` a
+  28/42/0,19 su tutti e quattro i modi e il peso a bold; (2) ripuntare i **51 consumatori** su
+  `heading/extralarge`, perche' sono titoli di pagina (`h1`) e oggi rendono giusto per la
+  ragione sbagliata. La (2) e' una decisione: va fatta **prima** della (1), altrimenti i 51
+  scendono a 28 a md e lg.
+- **`component/drilldown/heading`** e' 22/30 Bold **senza nessun legame**, e **22 non sta sulla
+  scala tipografica**: va misurato dal kit prima di legarlo.
+- **`component/abstract/hero-subtitle`** ha tre campi su cinque letterali.
+- **`component/card/phone-number-link` = `heading/small-hover`** a tutte e otto le
+  combinazioni: duplicato vero, da fondere o da giustificare.
+- Cinque coppie con **valori uguali e ruoli diversi** (`component/link/md` = `table/caption`,
+  `button/label/xs` = `link/sm`, ...): non vanno fuse, vanno **documentate** - il giorno in cui
+  il kit muove una, l'altra non deve seguirla.
+
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
