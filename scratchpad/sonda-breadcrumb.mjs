@@ -21,7 +21,7 @@ for (const nome of ['scheda-concept-b01-elenco','scheda-concept-a01-elenco','sch
         const c = getComputedStyle(el), rb = el.getBoundingClientRect()
         const bef = getComputedStyle(li, '::before')
         return { i, tag: el.tagName.toLowerCase(), attivo: li.classList.contains('active'),
-          testo: el.textContent.trim().slice(0, 18), colore: c.color, deco: c.textDecorationLine,
+          testo: el.textContent.trim().slice(0, 18), colore: c.color, deco: c.textDecorationLine, font: c.fontSize + '/' + c.lineHeight + ' w' + c.fontWeight, ls: c.letterSpacing,
           reso: !!(rb.width && rb.height), sep: bef.content && bef.content !== 'none' ? bef.content : null }
       }).filter(Boolean)
       return { dark, classiBc: bc.className, voci }

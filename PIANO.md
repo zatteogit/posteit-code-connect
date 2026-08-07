@@ -1752,10 +1752,14 @@ gia' configurati, anteprime dei building block, spazio vuoto in Outcome, sbordam
 
 ### Aperto da qui (misurato oggi, non congetturato)
 
-1. **La sottolineatura dei link in dark.** `.mode-dark a { text-decoration: underline }`
-   (`core.css:232`). Figma non lega `text-decoration` a una variabile, quindi non puo'
-   seguire il modo `Theme`: oggi va messa a mano nelle anteprime scure. E' l'unica cosa che
-   la famiglia `abstract-advantage` non regge in dark — tutto il resto e' legato e corretto.
+1. ~~**La sottolineatura dei link in dark.**~~ ✅ **CHIUSA il 07/08 (atto 167), e non
+   perche' si sia trovato un rimedio: perche' non c'era il problema.** Sweep su **54 pagine**
+   (`scratchpad/sweep-link-dark.mjs`, 0 non risolte): dieci rendono un `.mode-dark`, dentro ci
+   sono **142 link e nessuno e' nudo** — 136 `.btn`, che dichiarano `text-decoration: none` e
+   scavalcano la regola, e 6 voci di breadcrumb, che sono sottolineate **anche in chiaro**.
+   Quindi `.mode-dark a` (`core.css:232`) su questo kit cambia solo il colore, che `Theme/text`
+   gia' porta. Resta vero, ed e' una curiosita': `setBoundVariable('textDecoration', ...)`
+   risponde *Unknown field* con STRING e con BOOLEAN.
 2. **Le icone social non vengono dalla library.** Cinque varianti su sei di
    `.atoms/social-icons` sono vettori disegnati nel file; solo `mail` e' remota. Il kit usa
    lo sprite (`503a-facebook-c`, `504a-Instagram-c`, `505a-twitter-c`, `506a-youtube-c`,

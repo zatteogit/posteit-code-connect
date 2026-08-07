@@ -10694,3 +10694,63 @@ Cancello d'igiene ripassato su tutte le page: `Abstract` era a **−3948** (cres
 anteprime nuove), e fuori squadra anche `Banner campagna`, `Pill showcase`, `Messages`, `Links`
 e `Button groups` — quest'ultima per **mezzo pixel**, chiuso arrotondando il contenitore e non
 la sezione.
+
+## Atto 167 — La sottolineatura in dark non esiste, e il difetto era nel mio strumento (07/08)
+
+Due lavori chiesti insieme: lo **sweep** del kit per un link di testo nudo su fondo scuro, e la
+**correzione** di `.atom/breadcrumbs-item`. Il primo chiude una voce; il secondo si è dissolto
+mentre lo verificavo, e al suo posto ne è uscito uno diverso.
+
+### Lo sweep: 54 pagine, 142 link su fondo scuro, **zero nudi**
+
+`scratchpad/sweep-link-dark.mjs` — tutte le `.shtml` sotto `pages/`, scoperte dal filesystem,
+a 1200 e 375, contando solo gli `<a>` con box non nullo. Dieci pagine rendono un `.mode-dark`;
+dentro ci sono **142 link**, e tutti e 142 sono `.btn` (136) o voci di breadcrumb (6). **Nessun
+link di testo nudo su fondo scuro in tutto il kit.**
+
+Quindi `.mode-dark a { text-decoration: underline }` (`core.css:232`) non aggiunge mai una
+sottolineatura che non ci sia già: sui bottoni è scavalcata da `text-decoration: none`, sulla
+breadcrumb è ridondante perché la voce è sottolineata **anche in chiaro**. La voce «i link in
+dark vogliono una sottolineatura che Figma non sa portare col modo» **si chiude**, e non perché
+si sia trovato un rimedio: perché non c'era il problema.
+
+> **Un catch attorno a una pagina che non esiste produce uno zero che si legge come un dato.**
+> La sonda di ieri girava su otto nomi scelti a mano; **due non esistevano**
+> (`scheda-concept-b02-base`, `scheda-concept-b05-elenco-np` — i nomi veri sono
+> `b02-elenco-np` e `b05-base`), e uscivano come «0 link resi». Il campione dichiarato era 8 e
+> quello reale 6. Lo sweep scopre le pagine dal filesystem e **conta e stampa** i fallimenti:
+> 0 su 54. La regola era già scritta — *una sonda che fallisce deve fallire forte* — e l'ho
+> ripetuta lo stesso.
+
+### Il difetto della breadcrumb non esisteva: `findOne` mi aveva dato il nodo sbagliato
+
+Avevo riferito che in `.atom/breadcrumbs-item` la sottolineatura stava solo sulle varianti
+`first=true`. È falso. Avevo letto con `v.findOne(n => n.type === 'TEXT')`, che restituisce il
+**primo** TEXT dell'albero: sulle varianti `first=false` quel nodo è il **separatore** (`/`) o
+la **freccia** (`→`), non la `Label`. Leggendo la `Label` per nome, tutte e otto le varianti
+sono conformi al kit — `current=false` sottolineato, `current=true` no — e anche corpo,
+interlinea e peso coincidono (14/24, 600, misurati su tre pagine × due temi × due larghezze).
+
+> È la trappola già scritta al §6a in un'altra forma: **quello che cerchi per tipo, in un albero
+> di componente, va cercato per nome.** E il costo non è simmetrico: un falso difetto fa
+> *scrivere* su un componente sano.
+
+### Quello che c'era davvero: due stili col nome invertito
+
+I due stili di testo differiscono per la sola decorazione, ed erano nominati al contrario di
+quello che vestono:
+
+| prima | decorazione | la porta | ora |
+|---|---|---|---|
+| `component/breadcrumb/active` | UNDERLINE | le voci **non correnti**, cioè i link | `component/breadcrumb/link` |
+| `component/breadcrumb/default` | NONE | la voce **corrente** | `component/breadcrumb/current` |
+
+Nel kit `active` è la classe della voce corrente (`li.active`, `core.css:8929`) — cioè
+esattamente quella che lo stile chiamato «active» **non** vestiva. E «default» non diceva quale
+delle due. Rinominati sul vocabolario del kit, con l'ancora scritta in descrizione (erano
+entrambe vuote), e aggiornate le due etichette rimaste al nome vecchio sulla tavola Foundations.
+
+> **Due stili identici tranne un campo sono il posto dove un nome sbagliato non si vede.** Nessun
+> confronto di valori li distingue: il difetto è solo nel nome, quindi nessun censimento
+> geometrico o di token lo trova. Lo trova solo chi chiede *chi porta questo stile* — e la
+> risposta era «l'opposto di quello che dice l'etichetta».

@@ -81,12 +81,21 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > token su Foundations, e il **cancello d'igiene ripassato su tutte le page** (Abstract era a
 > −3948).
 >
-> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): la
-> sottolineatura dei link in dark, che nessuna variabile Figma sa portare; le **icone social**,
-> cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template Code
-> Connect su un node-id che non risolve e 2 su un set ghost**
+> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): le **icone
+> social**, cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template
+> Code Connect su un node-id che non risolve e 2 su un set ghost**
 > (`scratchpad/cc-node-id-morti.md` — undici sono un difetto solo, la page «Pagine di esempio»
 > svuotata; quattro sono solo **disallineati**, la famiglia esiste in «Deprecati»).
+>
+> **Chiusa in serata la sottolineatura dei link in dark** (atto 167), e non con un rimedio:
+> sweep su **54 pagine**, dieci rendono un `.mode-dark`, dentro ci sono **142 link e nessuno e'
+> nudo** — solo `.btn` (che dichiarano `text-decoration: none`) e voci di breadcrumb (che sono
+> sottolineate anche in chiaro). La regola `.mode-dark a` su questo kit cambia solo il colore.
+> Nello stesso giro il «difetto della breadcrumb» che avevo riferito si e' rivelato **mio**:
+> avevo letto con `findOne(type === 'TEXT')`, che su meta' delle varianti restituisce il
+> separatore invece della Label. Il difetto vero era altrove — i due stili di testo portavano
+> **nomi invertiti** rispetto a quello che vestono, ora `component/breadcrumb/link` (con la
+> sottolineatura, per le voci non correnti) e `component/breadcrumb/current`.
 >
 > **Aperto in PIANO da prima, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6
 > nodi ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque
