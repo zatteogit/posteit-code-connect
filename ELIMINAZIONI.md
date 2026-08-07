@@ -9529,3 +9529,1168 @@ le ha fatte, non sovrascritte da me. I 3 rimasti senza hanno contenuto di testo 
 Conto finale sulle 38 property SLOT del file: **35 con `slotSettings`** e almeno un limite,
 **33 con preferiti**, **24 che ammettono solo i preferiti**. Tolto dalle descrizioni il
 caveat «va impostato a mano nell'editor», che ora è falso.
+
+## Atto 142 — Il tema c'era: due carrier lo stavano coprendo (07/08)
+
+Dodici commenti nuovi dell'utente, letti dalla REST. Quattro dicevano la stessa cosa da
+punti diversi — «questi dovrebbero essere bianchi» × 3 e «credo che anche il button debba
+cambiare colore nella versione sfondo scuro (vale per tutte)» — e la domanda che l'utente ha
+posto a voce le riassume: *perché sul concept B non abbiamo usato elementi che hanno colori
+on dark e on light?*
+
+**Li avevamo usati.** La collection `Theme` (light · dark) è completa e corretta in tutte e
+12 le voci: `text` va da `#1a1c1e` a `#ffffff`, `interaction/background` da `#0047bb` a
+bianco, `interaction/label-on-fill` da bianco a `#0047bb` — cioè esattamente ciò che il kit
+misura (`body .mode-dark{color:#fff}` core.css:209-215; `.mode-dark .btn-primary` :10069).
+E i quattro frame `concept B · mode-dark (bg-01)` avevano già il pin `Theme=dark`.
+
+Il tema non arrivava perché **due carrier più forti gli stavano davanti**, uno per commento.
+
+### 1. `textRangeFills` batte `fills`, e nessuna proprietà del nodo lo dichiara
+
+Le voci di `.list-check` leggevano `fills → Theme/text` e rendevano `#1a1c1e`. Il colore vero
+lo portava un legame di **range** a `color/neutral/10`. La lettura API del nodo diceva
+`#ffffff` — cioè la cosa giusta — e il render diceva l'opposto: campionando il PNG, il pixel
+più chiaro della riga era `#2c7c9e`, ossia **lo sfondo che traspare da un testo scuro**.
+
+Censito, non era un caso: **196 nodi su Section**, tutta la popolazione `list-check` dentro
+`abstract-advantage`, più 8 nella tavola delle casistiche legati al blu
+`color/interaction/default/label/enabled` — un colore che il kit su quelle voci non rende mai.
+Sorgente: i **32** nodi di testo dentro il set `.building-blocks/abstract-advantage`.
+
+Rimedio: non si toglie il legame di range, **lo si fa puntare al token giusto**
+(`setRangeFills` con una vernice rilegata a `Theme/text`). La ricetta dell'atto 134 —
+riassegnare `characters` — qui **non funziona**: riscrivere la stessa stringa è un no-op, e
+anche cambiarla e rimetterla lascia il range dov'era. Dopo: 196 → 0, e al pixel le quattro
+voci passano da `#2c7c9e` a `#ffffff`, mentre i contesti chiari restano `#1a1c1e`.
+
+### 2. Il pin del modo sull'istanza batte quello dell'antenato
+
+Il bottone dell'intro scura rendeva blu su bianco, cioè la resa chiara. Non per un token
+mancante: l'istanza `button/default/on-light` portava `Theme=light` **addosso**, e vince sul
+`Theme=dark` del frame di anteprima. Provato con un controllo — tolto il pin all'istanza, il
+bottone è passato a fondo `#ffffff`, etichetta `#0047bb`, bordo `#ffffff`, che è il kit al
+valore esatto.
+
+Il pin stava sulla **sorgente**: le due istanze dentro `button-group/default`
+(`9187:14810`/`14811` e `9189:922`/`934`). Tolto lì, con previsione del raggio d'azione fatta
+prima: gli unici `Theme=dark` del file sono **8 su Section e 11 su Containment**, e le 10
+istanze scure di Containment hanno un pin proprio a `dark` che sopravvive. Le altre **101**
+istanze chiare non si muovono, perché il default della collection *è* `light`.
+
+> **Un pin non è una decorazione della board: è ciò che decide se un componente può essere
+> usato altrove.** Finché `button/default/on-light` si porta dietro `Theme=light`, la
+> famiglia non è utilizzabile su fondo scuro — e la domanda «perché non abbiamo un on-dark»
+> ha come risposta onesta «ce l'abbiamo, ed è spento».
+
+### 3. Quello che il giro ha trovato per strada
+
+- **Le 4 CTA di `hero-homepage`** stavano dentro varianti pinnate `Theme=dark` con il pin
+  `Theme=light` addosso: un'incoerenza fra il componente e il suo figlio, che è il segnale
+  più forte perché non richiede nessun riferimento esterno. Tolto il pin è saltata fuori la
+  seconda metà — l'etichetta era **override d'istanza** su `color/text/inverted` (bianco
+  fisso) mentre il main lega `interaction/label-on-fill`. Con il fondo diventato bianco si
+  leggeva bianco su bianco. Rilegata al token del main: 8 bottoni su 8 in contesto scuro
+  rendono ora `#ffffff` / `#0047bb`, come il kit.
+- **Il tema del carosello hero è per slide, non per carosello**: misurate le tre slide di
+  `home.shtml` a 4 larghezze, due sono `mode-dark` e una no — bottone bianco/blu nelle prime
+  due, blu/bianco nella terza. Il modello Figma pinna `dark` sull'intera famiglia.
+- **Solo lo stato `enabled` segue il tema.** Censite le 16 varianti di
+  `button/default/on-light`: `enabled` lega `interaction/*` (Theme, due modi), mentre
+  `hover`, `pressed` e `disabled` legano `color/interaction/default/*` (Semantic, un modo
+  solo) e quindi non si invertono. Il kit invece ha le regole scure anche per quelli
+  (core.css:10146-10190). Voce nuova, non chiusa qui.
+
+> **Una lettura API che coincide col valore giusto non è una prova che il render sia
+> giusto.** Su queste etichette `node.fills` rispondeva `#ffffff` — il token corretto,
+> risolto al modo corretto — mentre lo schermo mostrava testo scuro. Fra due misure che
+> dissentono vince quella che guarda i pixel, e il campionamento del PNG costa una riga.
+
+> **E una nota che vale per i censimenti futuri**: `CLAUDE.md` diceva «bottoni on-*: 10
+> istanze `on-dark` vive, tutte su Containment». Non esiste nessuna famiglia `on-dark` nel
+> file: quelle 10 sono istanze di `on-light` **con il pin del modo scavalcato a `dark`**, che
+> è una cosa diversa e per giunta è la soluzione giusta già in uso. Il documento descriveva
+> un componente che non c'era.
+
+## Atto 143 — La barra del carosello: i numeri erano già scritti, e non erano stati applicati (07/08)
+
+Commento dell'utente: «la barra di progresso rende molto diversamente dal kit», pin su
+`.atoms/carousel-b` dentro `hero-homepage`.
+
+**La misura del kit era già nella descrizione del componente**, scritta il 06/08 dall'atto
+100, e diceva perfino la conclusione — *«servono TRE varianti, non quattro: due bande e
+un'isola»*. Non era stata applicata. Rimisurata dal DOM per non fidarmi di una nota
+(4 larghezze, hover con `page.hover` vero **più un caso positivo di controllo** che dimostra
+che l'hover si stava attivando), i numeri coincidono:
+
+| | xs 375 | sm 768 | md 992 | lg 1200 |
+|---|---|---|---|---|
+| spento | 16×13,2 | 46×8 | 46×6 | 46×8 |
+| attivo | **28**×13,2 | 46×8 | 46×6 | 46×8 |
+| hover | 16×13,2 | 46×8 | 46×6 | 46×8 |
+
+Raggio **13,2** costante, margini del `li` **8/8** a ogni larghezza, e l'**hover non cambia
+la misura, solo il colore** — Figma dava invece all'hover una larghezza diversa dal riposo
+(20 contro 14) a xs, cioè uno stato che il kit non rende.
+
+Figma aveva 14×10 e 20×10 a xs, 46×7 da sm, raggio 8, due bande su tre. Ora ha **12
+varianti** su `xs | sm-lg | md` — la partizione **non contigua** che `core.css` scrive in
+bande chiuse (`:7356` 0,5rem, `:7394` 0,375rem, `:7456` 0,5rem): sm e lg dicono lo stesso
+valore e md è l'eccezione **in mezzo**.
+
+> **Il riempimento progressivo non è un elemento: è uno sfondo.** Il kit lo fa con
+> `linear-gradient(90deg, #0047bb, N%, transparent N%)` scritto **inline dal JS** sul
+> bottone, insieme al bordo. Cercare `.prog-dots` — che la descrizione citava — porta fuori
+> strada: dentro l'hero quell'elemento non c'è, appartiene a un altro carosello e sotto 768
+> è `display:none`. La conseguenza sulla resa è quella che si vedeva: il fondo dell'attivo
+> in Figma era **bianco** (`color/display/surface/default`), mentre il gradiente lascia
+> **trasparente** tutto ciò che sta dopo N% — e su fondo scuro un pillolo bianco si nota.
+
+La riga dei puntini ora misura **172 a xs e 310 da sm**, come la `ul` del kit, e ci arriva
+dalla struttura invece che da una larghezza scritta a mano: gap **16** (gli 8+8 di margine
+del `li`) e **8 di padding** orizzontale sul contenitore, che è ciò che aggiunge il margine
+prima del primo e dopo l'ultimo. Prima erano 140 e 278 con gap 12.
+
+Raggio su `carousel/dot/radius` (Component) = 13,2, con scritto perché non sta sulla scala
+`radius/*`: supera la metà dell'altezza a ogni banda, cioè è «pillola piena».
+
+Aggiunta la banda `md` anche alla barra e ripuntata l'istanza `hero-homepage/breakpoint=md`,
+che stava sulla banda sm.
+
+> **Una misura scritta in descrizione non è una misura applicata**, e le due cose si
+> distinguono solo rileggendo il componente. Qui la descrizione conteneva la tabella giusta,
+> la partizione giusta e la raccomandazione giusta da un giorno intero, mentre il componente
+> continuava a rendere i numeri vecchi — e l'unico modo in cui la differenza è venuta fuori è
+> stato che qualcuno **ha guardato la board**.
+
+Non toccato: il bottone play/pausa. Nel kit è `.slick-autoplay-toggle-button`, 30×26,
+`#0047bb`, glifo 18×20, ed è posizionato in **assoluto fuori** dalla barra dei puntini
+(`left: 12px` a xs, `calc(50% - 576px)` a lg); modellarlo come fratello in riga è una
+semplificazione, ora **dichiarata nella descrizione** invece che implicita.
+
+## Atto 144 — Gli stili di testo c'erano, e il peso era sbagliato da sempre (07/08)
+
+Commento: «perché non sono stati usati gli stili di testo? hai contemplato anche la variante
+pop su lg?». Due domande, due risposte diverse.
+
+**Gli stili esistevano**, con il nome esatto del lavoro — `component/abstract/hero-heading` e
+`component/abstract/subtitle` — e legavano **le stesse identiche variabili** che i 24 nodi si
+portavano addosso. Il carrier era quello sbagliato e basta: la tipografia va su uno **stile**,
+che a sua volta lega variabili, non su binding per nodo (che è un bypass del carrier che
+dovrebbe governarla). Applicati ai 24 nodi: dimensione, interlinea e spaziatura **non si sono
+mosse di un decimo**.
+
+> **Si è mosso il peso, ed è il motivo per cui valeva la pena farlo.** I nodi erano **Bold**,
+> lo stile è **Semi Bold**, e il kit misura `font-weight: 600` su tutte le pagine concept —
+> cioè Semi Bold. Un difetto invisibile a qualunque censimento sui token, perché il peso non
+> era legato a niente: stava scritto sul nodo. Mettere il carrier giusto non è igiene, è il
+> modo in cui il difetto viene fuori.
+
+**La variante pop a lg**: no, non era contemplata. `component/abstract/hero-heading/*` a lg
+portava **48 / 56 / 0,32 come letterali**, che sono i valori *pop*. Il sottotitolo era già
+stato sistemato (atto 129) e l'heading era rimasto indietro. Ora i tre token a lg **aliasano**
+`variant/heading/{size,line-height,letter-spacing}/extralarge`, che risolvono 28/42/0,19 a
+`default` e 48/56/0,32 a `pop` — i valori del kit (`core.css:14383-14392`, `h1/.title-extralarge`).
+
+Il set `hero/intro` è pinnato `Typography Variant=pop` (tutte e 11 le pagine concept sono
+`display-pop`), quindi la resa è **identica**: 48/56/0,32 prima e dopo, verificato in call
+separata sulle tre varianti lg e sull'anteprima lg scura. Cambia il caso che prima non
+esisteva — una intro su pagina non-pop, che ora scende a 28/42 invece di restare a 48.
+
+Guardia dello script: rifiuta di scrivere se il valore `pop` della sorgente non coincide col
+letterale che sta sostituendo. Consumatori censiti prima: **zero alias entranti**, un solo
+stile.
+
+## Atto 145 — Le anteprime di un building block sono materiale di sviluppo (07/08)
+
+Due commenti sullo stesso nodo. «Dei building blocks non serve mantenere l'anteprima, la
+usiamo solo a scopo di sviluppo grafico» — direttiva, eseguita: tolti i **quattro** blocchi
+`anteprima — xs/sm/md/lg` dalla colonna `template-advantage`, che ora contiene solo il
+building block. La colonna passa da **7684 a 1842** di altezza.
+
+Verificato prima, non dopo: i quattro blocchi contenevano **solo istanze dello stesso
+building block** più le etichette (5 istanze di primo livello ciascuno, nessun altro main,
+nessun testo che non fosse l'intestazione del blocco). E soprattutto **tutte e 20 le varianti
+di `.building-blocks/abstract-advantage` hanno il modo `Responsive` pinnato sulla propria
+banda** — quindi il main rende da solo la misura giusta a ogni breakpoint e le anteprime non
+erano l'unico posto dove una banda si vedeva. Scritto nella descrizione del set, così la
+prossima volta la domanda ha già risposta.
+
+Restano le **5 anteprime di `intro-concept`**, che è un componente pubblico: la direttiva
+distingue i building block interni, non tutte le anteprime.
+
+«"qui sotto"??» — la nota dei cinque template diceva *«Qui sotto resta la lettura dal kit,
+cella per cella»* mentre il pin stava su un'altra colonna. Riscritta nominando ciò a cui
+punta: *«Nei cinque riquadri che seguono — base, elenco, elenco-np, tabella, boxed»*.
+
+> **Un riferimento deittico invecchia peggio di un nome.** «Qui sotto» era vero quando è
+> stato scritto ed è diventato ambiguo appena la tavola ha guadagnato una colonna: chi legge
+> non sa più se «sotto» sia sotto la nota o sotto la colonna. Nominare i cinque riquadri costa
+> otto parole e non si rompe al primo riordino — che è esattamente il difetto delle etichette
+> scritte a mano, un piano più su.
+
+Cancello della tavola ripassato dopo la rimozione: contenitore in auto-layout orizzontale,
+**zero sovrapposizioni fra fratelli, niente fuori dai bordi**, cinque colonne in fila.
+
+## Atto 146 — Le tavole partono da xs, e il bullet resta in alto (07/08)
+
+Due lavori distinti, tutti e due nati da un commento e tutti e due chiusi misurando prima.
+
+### 1. Ordine delle tavole — confermato dall'utente, eseguito
+
+**42 set** riordinati perché leggano dal breakpoint più stretto: Section 23 (17 per indice, 4
+ricollocati sulla tela, 2 già a posto), Containment 16, Feedback 2, Overlays 1. Data display,
+Action, Navigation, Template e Input non ne avevano da correggere.
+
+**Non è una questione estetica**: la **prima** variante di un set è quella di default, quella
+che esce quando qualcuno istanzia dal pannello Assets. Riordinare 42 set cambia il default di
+42 famiglie, ed è la ragione per cui il giro è passato da una conferma esplicita invece che
+dall'ovvietà.
+
+Tre cose che l'esecuzione ha insegnato:
+
+- **Un `layoutMode: NONE` rende l'ordine degli indici invisibile.** Su sei set di Section
+  (`hero/intro`, `abstract-advantage`, `logo-Postepay+text`, `cosa-ti-serve`, `main-pills`,
+  `box-message/head-my-poste`) e uno di Containment le varianti stanno dove le hanno messe:
+  riordinare i figli sistema il **default** e non muove un pixel. Due di quei set erano già
+  giusti a vedersi — sono **tabelle 2D** con i breakpoint per colonna, crescenti da sinistra —
+  e gli altri cinque avevano lg in cima: ricollocati preservando margine, gutter e colonne, poi
+  ricontrollati per sovrapposizioni e sbordamenti (zero e zero).
+
+- ⚠️ **Il primo passaggio ha fatto un danno che il rapporto mostrava e che ho corretto.**
+  Ordinare *tutto* per breakpoint trasforma una tavola raggruppata per stato in una raggruppata
+  per breakpoint: `Footer` e `Footer-MiCo` erano per **area**, `box-message/default/medium` per
+  **stato**, `.pattern/card/wizard` per **variante**, `Modal` per **form** — e sono diventate
+  tutte breakpoint-major. È più di quanto fosse stato chiesto. Ripristinato il raggruppamento
+  originale e invertita **solo** la direzione dei breakpoint dentro ogni gruppo.
+
+  > **«Parti da xs» dice la direzione di un asse, non quale asse comanda.** Un riordino che
+  > tratta il breakpoint come chiave primaria ovunque è corretto sulle tabelle che erano già
+  > breakpoint-major e riscrive le altre. La distinzione si legge dai dati — se il breakpoint
+  > cambia a ogni passo è la chiave minore, se cambia di rado è la maggiore — e va fatta prima
+  > di scrivere, non dopo aver letto il rapporto.
+
+- **Una tabella 2D non ha un ordine di lettura monotono**, e un controllo che pretende che ce
+  l'abbia segnala un difetto che non c'è: `hero/intro` e `abstract-advantage` risultavano «non
+  crescenti» perché le righe sono i concept e le colonne i breakpoint. Il controllo giusto
+  guarda **le colonne**, non la sequenza.
+
+### 2. Il bullet del `.list-check` sta in alto, sempre
+
+Commento: «il bullet credo che in kit sia sempre in alto». Misurato dal DOM su tre pagine × due
+larghezze, con voci da **1, 2 e 4 righe**: il disco sta a `top: 8px` dal `li` **in tutti i
+casi**, cioè centrato sulla **prima riga** (padding-top 4 + (24−16)/2 = 8). In Figma tutte e 15
+le varianti avevano `counterAxisAlignItems: CENTER`, quindi su una voce a due righe il bullet
+scendeva a metà: 20 invece di 8.
+
+Corrette le due varianti `family=check`: la riga passa a `MIN` e il disco entra in un
+`check-holder` 16×24 che lo centra sulla prima riga — un contenitore in più, perché Figma non
+sa allineare un singolo figlio diversamente dai fratelli.
+
+> **Il caso a una riga non distingue le due ipotesi.** Con `CENTER` e con `MIN`+holder una voce
+> a riga singola dà 8 in entrambi i casi: la verifica che vale è quella su una voce **che va a
+> capo**, e nelle anteprime ce n'erano due. Misurate: 8 anche a due righe, dove prima sarebbero
+> state 20.
+
+Restano da giudicare le altre famiglie della stessa serie (`arrow`, `file`, `icon`,
+`arrow-large`): sono classi diverse del kit e non le ho misurate.
+
+## Atto 147 — Gli stati scuri dei bottoni: la voce di backlog era sbagliata (07/08)
+
+Domanda dell'utente su una voce che avevo aperto io: *«solo lo stato enabled dei bottoni segue
+il tema, mentre hover, pressed e disabled legano token a un modo solo, dove il kit ha le regole
+scure anche per quelli» — l'hai già sistemata?* No. E misurandola è venuto fuori che **era
+sbagliata**.
+
+Costruito il caso da fuori — una batteria di bottoni iniettata dentro e fuori da un contenitore
+`.mode-dark` su una pagina vera, con hover e active **veri** (`page.hover` + `mouse.down`):
+
+| | chiaro | scuro |
+|---|---|---|
+| primary hover | `#4270e4` / bianco | `#4270e4` / bianco |
+| primary pressed | `#00297A` / bianco | `#00297A` / bianco |
+| primary disabled | `#E2E2E6` / `#909194` | `#E2E2E6` / `#909194` |
+| secondary hover · pressed · disabled | idem | **idem** |
+| **text (`.btn-default`) hover** | bordo e testo `#0047BB` | bordo e testo **`#FFFFFF`** |
+| **text pressed** | `#00297A` | **`#FFFFFF`** |
+
+Per `primary` e `secondary` le regole `.mode-dark` **esistono e non cambiano niente**: dicono
+`color:#fff`, che è quello che la regola generica dà già. Quindi legare quegli stati a token
+Semantic a un modo solo è **corretto**, non un difetto.
+
+> **Una regola che ripete gli stessi valori non è una regola di tema.** È la stessa trappola
+> delle media query che riscrivono i valori identici, un asse più in là: avevo letto la
+> *presenza* di `.mode-dark .btn-primary:hover` nel CSS e concluso che il kit avesse una resa
+> scura per quello stato. La presenza di un selettore non è una differenza di resa, e la
+> distanza fra le due cose è una misura.
+
+Il difetto vero è più piccolo e sta altrove: il **bottone testuale**. Etichette e bordi erano
+già a posto (`interaction/label`, `interaction/label-pressed`, `interaction/border`,
+`interaction/border-pressed`, tutte in `Theme`), mentre le **icone** di `hover` e `pressed`
+stavano su `color/interaction/default/icon/{hover,pressed}` — Semantic, un modo solo. Il kit
+dice `.mode-dark .btn-default svg { fill:#fff }` senza regole per stato, cioè l'icona segue il
+tema e basta. Rilegate a `interaction/icon`: **8 nodi**, e a chiaro entrambi i token risolvono
+`#0047BB`, quindi **zero differenze di resa** — con la guardia che lo verifica risolvendo la
+catena di alias prima di scrivere, e che infatti ha fermato il primo tentativo (leggeva
+`valuesByMode` e trovava un alias, non un colore).
+
+## Atto 148 — Gli slot dei contenuti ripetibili, e un pop che mancava (07/08)
+
+Quattro commenti nuovi, tre dei quali dicono la stessa cosa su tre punti diversi: «la lista
+dovrebbe essere uno slot in cui aggiungere altri bullet», «questi box possono essere 2 o 3,
+gestire lo slot», «questo andrebbe gestito con gli slot». Sono i tre contenuti a **lunghezza
+variabile** di `.building-blocks/abstract-advantage`.
+
+**Prezzato prima di costruire, come vuole la regola**: uno slot *sostituisce* la property che
+governa quel contenuto, e qui il set aveva solo `template` e `breakpoint` — nessuna property
+governava quelle liste. Quindi lo slot **aggiunge e basta**, senza riscrivere niente a valle:
+è il caso in cui la risposta è sì senza discussione.
+
+Costruiti tre slot su 16 varianti su 20 (le quattro `base` non hanno contenuto ripetibile):
+
+| slot | dove | limiti | preferiti |
+|---|---|---|---|
+| `Voci` | `elenco`, `elenco-np` (8 varianti) | min 1, nessun massimo | `.building-blocks/list/item` |
+| `Righe` | `tabella` (4) | min 1, nessun massimo | `.../advantage-detail-spec/riga` |
+| `Box` | `boxed` (4) | **min 2, max 3** | `.../advantage-detail-spec/boxed` |
+
+Il limite 2-3 dei box è quello che ha detto l'utente e che il kit conferma: sotto i due il
+blocco non ha senso, sopra i tre la riga va a capo. I preferiti **non sono stati immaginati**:
+sono ricavati leggendo che cosa gli slot contengono davvero.
+
+Verifica: **20 varianti su 20 con l'altezza invariata** rispetto a prima della conversione, e
+**34 consumatori su 34** che hanno ereditato lo slot senza perdere contenuto. Il confronto
+visivo sull'anteprima lg scura non mostra differenze.
+
+> **`createSlot()` conia una property per ogni chiamata.** Otto varianti = otto property
+> `Voci` nel pannello. La forma giusta è crearne una e **ripuntare** le altre scrivendo
+> `slot.componentPropertyReferences = { slotContentId: 'Voci#…' }`, poi cancellare le orfane con
+> `deleteComponentProperty` **sul set**. Fatto tre volte, una per slot.
+
+> **Il campo si chiama `description`, non come viene comodo.** Il primo tentativo di scrivere
+> descrizioni e limiti è fallito con *«failed validation»* su tutte e tre le property: avevo
+> chiamato la chiave `descrizione`. L'errore non dice quale campo non gli piace, e in un oggetto
+> con due chiavi la metà giusta viene buttata insieme all'altra — quindi conviene scrivere
+> **una property per chiamata** quando si sta indovinando la forma.
+
+### Il pop che mancava sulle anteprime lg
+
+Commento: «sulle istanze LG andrebbe messo anche pop, quando necessario». Censiti i frame che
+pinnano `Responsive`: sei, di cui **quattro** pinnano anche `Typography Variant` e uno no —
+`anteprima — le 5 casistiche nello slot (lg)`, il blocco aggiunto nell'atto 137. Renderizzava
+h1 **28/42** e sottotitolo **20/28**, cioè la variante `default`, dove le pagine concept sono
+tutte `display-pop`. Pinnato `pop`: ora **48/56** e **24/36**, come il kit.
+
+> È anche la prova che l'alias dell'atto 144 fa il suo lavoro: prima di quella modifica il
+> valore a lg era un letterale `48` e questo blocco avrebbe mostrato 48 **anche senza pop**,
+> nascondendo il pin mancante. Legare un valore alla sua ragione fa emergere chi quella ragione
+> non ce l'ha.
+
+### Aperto, trovato per strada
+
+Le voci della lista **non seguono la rampa pop**: a lg col tema `pop` restano **16/24** dove il
+kit rende **18** (`18/24` nella colonna advantage, `18/26` dentro `box-editable-area`). Il
+motivo è il carrier: l'etichetta veste lo stile `body/medium/regular`, che lega
+`typography/body/size/medium` — Semantic, un modo solo. Il token che servirebbe **esiste già ed
+è orfano**: `component/list-item/font-size` (default 16 · pop 18), **zero consumatori** fra
+stili e alias. Serve uno stile di testo dedicato, e prima va deciso quale line-height — i due
+contesti del kit ne danno due diversi.
+
+### Il check «reggono anche in dark», fatto per intero (atto 148-bis)
+
+Commento: «facciamo check su tutti questi elementi perché devono reggere anche nella versione
+dark», pin sull'intera sezione Abstract. Censiti **412 elementi di primo piano** (TEXT e VECTOR
+visibili) delle due famiglie, chiedendo per ciascuno se il colore arriva dalla collection
+`Theme`. Quattro gruppi non ci arrivavano, e **solo uno era un difetto**:
+
+- **4 `nota` letterali `#000000`** → difetto, e non solo per il tema: il kit in quel blocco non
+  rende **mai** nero pieno, tutto è `#1A1C1E` o `#0047BB`. Legati a `Theme/text`: ora `#1A1C1E`
+  a chiaro e bianco a scuro. Il letterale era sbagliato *già in chiaro*, e a trovarlo è stata
+  una domanda sul tema.
+- **80 glifi di spunta su `color/neutral/10`** → **corretti così**. Stanno dentro il disco
+  giallo `#EEDC00`, che nel kit resta giallo anche in `.mode-dark` (`background-color` fisso,
+  nessuna regola di tema): un glifo che seguisse il tema diventerebbe bianco su giallo.
+- **2 vettori bianchi letterali** → **corretti così**: sono la `sagoma-ellittica`, che nel kit è
+  una copia solida **bianca** proiettata da una `box-shadow` senza sfocatura (atto 127). Il
+  bianco lì non è un colore di testo, è la forma.
+- **4 `prezzo` su `color/text/accent`** → **da lasciare**: misurato, l'accento è una scelta
+  **editoriale per pagina**, non una regola del componente — `a05-boxed` rende `#0047BB`
+  (`.text-emphasis`), `b04-boxed` rende `#1A1C1E` sullo stesso identico blocco.
+
+> **Un censimento sul tema è utile soprattutto per le assoluzioni che produce.** Tre gruppi su
+> quattro «non seguono il tema» ed è giusto così, ciascuno per una ragione diversa e nessuna
+> deducibile dal nome del token: un glifo su fondo giallo, una forma che *è* bianca, un accento
+> che appartiene alla pagina e non al componente. Se l'automatismo avesse legato tutti e 88 i
+> nodi a `Theme/text` avrebbe rotto tre cose per aggiustarne quattro.
+
+## Atto 149 — «Sei sicuro che hero heading sia uno stile a sé?» (07/08)
+
+Domanda dell'utente su una cosa che avevo appena fatto. Risposta breve: **il peso era giusto,
+lo stile no** — e cercando la differenza ne sono usciti altri tre difetti, due dei quali sul
+componente generico.
+
+### Il peso: sì, 600, e l'avevo cambiato bene
+
+Misurato su **quattro pagine concept × quattro larghezze**: `font-weight: 600` sempre. Il kit lo
+dichiara esplicitamente (`h1, .h1, .title-extralarge { font-weight: 600 }`, core.css:259-261).
+Il passaggio Bold → Semi Bold dell'atto 144 era corretto — ma su una sola misura, e questa lo
+conferma su sedici.
+
+### Lo stile: no, per l'h1 dell'intro non serviva
+
+`component/abstract/hero-heading` legava tre token `Responsive` (28·28·36·→pop) che sono
+**esattamente** quelli che `semantic/typography/heading/size/extralarge` già portava, cioè lo
+stile generico `heading/extralarge`. Un duplicato completo. L'h1 dell'intro non è un titolo
+speciale: è **l'`h1` del kit**, con la rampa 28 → 36 → 48 che vale per tutte le pagine.
+
+Le dodici `h1` di `hero/intro` vestono ora `heading/extralarge`, e la verifica in call separata
+dà **12 su 12 esatte alle quattro larghezze**, peso compreso.
+
+> **Un duplicato si maschera dietro un difetto del generico.** Il motivo per cui uno stile
+> dedicato *sembrava* necessario è che `heading/extralarge` era **Inter Regular**, e nessuno
+> avrebbe messo un titolo Regular su un h1: chi ha costruito l'intro ha fatto uno stile nuovo
+> col peso giusto invece di correggere quello vecchio. La domanda «serve uno stile a sé?» e la
+> domanda «il generico è giusto?» sono la stessa domanda, e conviene farsi la seconda.
+
+### I tre difetti trovati mentre rispondevo
+
+- **`typography/heading/weight/extralarge` era `regular`** dove il kit dice 600. Corretto: ora
+  `semibold`, e i **33 consumatori** dello stile generico su Section rendono il peso giusto.
+- **Il ramo `default` dei token `variant/heading/*/extralarge` era il valore di xs**
+  (28/42/0,19) mentre a lg quel ramo deve portare il valore **non-pop di lg**, che il kit dà a
+  **36/44/0,24** (`@media (min-width:1200)`, core.css:576-582). Corretto — e la guardia
+  verificava prima che il ramo `pop` fosse davvero 48/56/0,32, per non toccare il default sulla
+  base di una struttura immaginata.
+- **`component/abstract/hero-heading` invece esiste per davvero**, ma per un *altro*
+  consumatore: il titolo del carosello hero, che è un **`h2.h1`** dentro `#content-abstract-hero`
+  e che a xs e sm rende **interlinea 36**, non 42. Lo stile diceva 42. Corretto, con la
+  descrizione che ora dice di chi è.
+
+E il difetto che è emerso **solo** dopo aver corretto il ramo default: `hero-homepage` non
+pinnava `Typography Variant`, quindi a lg rendeva 36/44 invece di 48/56. Finché il default era
+28 il pin mancante non si vedeva, perché a lg il valore era un letterale. Pinnato `pop`
+(home.shtml è `display-pop`): ora **4 varianti su 4 esatte**.
+
+> È la seconda volta in due atti che **legare un valore alla sua ragione fa emergere chi quella
+> ragione non ce l'ha**. Un letterale giusto per caso è indistinguibile da un valore corretto
+> finché non si tocca la sorgente.
+
+## Atto 150 — Check sugli stili di testo: 58 stili, 48 firme (07/08)
+
+Censiti tutti e 58 gli stili di testo locali. **Zero salti di tier** — nessuno lega un
+primitivo direttamente, il che è la cosa più importante e va detta. Il resto sotto.
+
+> **La firma di uno stile responsive non è quella che si legge al modo di default.** Un primo
+> giro confrontava i valori come li riporta l'oggetto stile, e dava **9 gruppi di duplicati**
+> su 44 firme. Risolvendo ogni legame su **otto combinazioni** (4 breakpoint × 2 varianti
+> tipografiche) le firme diventano 48 e due «duplicati» si separano — `component/link/lg` da
+> `heading/small`, `component/abstract/subtitle` da `body/large/regular`: differiscono a un
+> modo che il confronto ingenuo non guardava. Un test di duplicazione su un design system
+> responsive **deve** enumerare i modi.
+
+### Il difetto grosso: `heading/large` è diventato `heading/extralarge`
+
+Misurato dal kit iniettando gli elementi in una pagina vera (le classi `.title-*` non esistono
+in nessun markup di produzione, quindi il caso va costruito da fuori):
+
+| | xs · sm | md · lg | peso |
+|---|---|---|---|
+| `h1` / `.title-extralarge` | 28/42/0,19 | **36/44/0,24** | 600 |
+| `.title-large` | 28/42/0,19 | **28/42/0,19** | **700** |
+| `h2` / `.title-medium` | 24/36/**0,16** | 24/36/0,16 | 700 |
+
+In Figma `heading/large` risolve **identico** a `heading/extralarge` a tutte e otto le
+combinazioni: ha preso la rampa a 36 che nel kit **solo** `.title-extralarge` ha, e porta peso
+**600** dove il kit dice 700. Non l'ho corretto: i suoi **51 consumatori** (tutti su Section,
+dentro i `title + subtitlexx` degli `abstract/*`) sono titoli di pagina, cioè `h1` — quindi
+oggi rendono la cosa giusta **per la ragione sbagliata**, e sistemare il token senza ripuntare
+i consumatori li romperebbe. Sono due mosse, e la seconda è una decisione: → PIANO.
+
+### Corretti
+
+- **`heading/medium`** legava `typography/body/letter-spacing/medium` (= 0) dove il kit dà
+  **0,16**. Il token giusto esisteva già — `typography/heading/letter-spacing/medium` — e il
+  nome del legame diceva da solo che era quello sbagliato: *body* su uno stile *heading*.
+  Ripuntato: 64 consumatori.
+- **Due stili senza nessun legame**, cioè cinque campi letterali ciascuno:
+  `body/medium/semibold` e `component/object-related/heading`. Legati ai token che già
+  descrivevano i loro valori — operazione a resa zero, che li rende ritoccabili dal token.
+  Restano `component/drilldown/heading` (22/30 Bold: **22 non è sulla scala**, va misurato) e
+  `component/abstract/hero-subtitle` (tre campi su cinque).
+
+### I duplicati che restano, e perché non sono tutti da fondere
+
+Sette gruppi. Cinque sono **coppie ruolo/valore**: `component/link/md` ha gli stessi numeri di
+`component/table/caption`, `component/button/label/xs` di `component/link/sm`. Valori uguali
+oggi, ruoli diversi — fonderli significherebbe che il giorno in cui il kit muove uno si muove
+anche l'altro. Vanno **documentati**, non uniti. Gli altri due sono difetti veri:
+`heading/large` (sopra) e `component/card/phone-number-link` ≡ `heading/small-hover`, che è la
+stessa cosa detta due volte.
+
+## Atto 151 — Pulizia della tipografia, e il pop che non c'era (07/08)
+
+«Occhio sempre al pop», ha detto l'utente mentre misuravo. Aveva ragione due volte: una perché
+il pop cambia i numeri, e una perché **su `h2` non li cambia affatto** e io stavo per crederci.
+
+### L'`h2` del kit: la rampa è per breakpoint, non per variante
+
+Misurato su `scheda-default` e `brand` a **quattro larghezze**, riportando per ogni elemento se
+ha un antenato `.display-pop`:
+
+| | xs · sm · md | lg | peso |
+|---|---|---|---|
+| `h2` (con `.display-pop`) | 24/36/0,16 | 28/42/0,19 | 700 |
+| `h2` (**senza** `.display-pop`) | 24/36/0,16 | 28/42/0,19 | 700 |
+
+**Identici.** La regola `.display-pop *:is(.main-pills, .panel-cards-*) h2` esiste, sta dentro
+`@media (min-width:1200)` e dichiara esattamente ciò che l'`h2` generico dichiara già a lg:
+è **inerte**.
+
+> In Figma `heading/medium` porta quella differenza sull'asse **Typography Variant** (24 a
+> `default`, 28 a `pop`) e **non ha rampa per breakpoint**. Cioè ha i numeri giusti sull'asse
+> sbagliato: una pagina pinnata `default` renderebbe 24 a lg dove il kit dà 28, e una pinnata
+> `pop` renderebbe 28 a xs dove il kit dà 24. Sbagliato in tutti e due i versi, e invisibile
+> finché non si guarda un modo che nessuno guarda. Voce in PIANO.
+
+### Ripuntati 35 titoli di pagina
+
+I 51 consumatori di `heading/large` non erano una popolazione sola. **35** sono titoli di
+pagina degli `abstract/*` — cioè `h1` — e sono passati a `heading/extralarge` con una guardia
+che verifica che i due stili risolvano **identici** oggi: `28/42/0,19/Semi Bold`. Ripuntamento
+a resa zero, che è il presupposto per poter poi correggere i token di `large` senza rompere
+niente.
+
+Gli altri **16 restano**, e sono tre popolazioni diverse che meritano tre risposte diverse:
+`pill-showcase` (6) e `cosa-ti-serve` (4) sono `h2` nel kit — vanno su `heading/medium`, ma
+**solo dopo** che quello avrà la rampa sull'asse giusto; i prezzi di `abstract/vol` (`29,99€`
+dentro `Price Container`) non sono titoli e vanno sulla famiglia `component/pricing/*`.
+
+> **Un conteggio di consumatori è una popolazione solo finché non lo guardi.** «51 nodi su
+> `heading/large`» sembrava un'unica migrazione; raggruppati per componente d'appartenenza sono
+> `h1`, `h2` e **prezzi**, e l'unico modo per accorgersene era chiedere *dentro quale componente
+> stanno*, non *che stile portano*.
+
+## Atto 152 — La scala dei titoli rimessa sull'asse giusto (07/08)
+
+Eseguite le tre mosse nell'ordine che PIANO prescriveva, e ognuna era il presupposto della
+successiva.
+
+**(1) `heading/medium` sull'asse giusto.** Lo strato `Responsive` **esisteva già**
+(`semantic/typography/heading/*/medium`, 24/36/0,16 a xs·sm·md) ma nessuno lo consumava: il
+token Semantic saltava la fascia e puntava **dritto** su Typography Variant. Corretto il modo
+`lg` dello strato Responsive ai primitivi misurati — **28/42/0,19** — e ripuntato lo stile.
+
+> **Non ho spostato il token Semantic**, che sarebbe stata la mossa "pulita": lo consumano
+> altri cinque stili (`component/data/title-md`, i due `pricing`, `accordion/heading-checked`,
+> `modal/title`) e misurando il kit **nessuno di loro ha quella rampa** — `.panel-title` fa
+> 16/30 a 375 e a 1200. Dare la rampa a tutti per sistemarne uno sarebbe stato peggio del
+> difetto. Verificato dopo: `heading/medium` sale a lg, gli altri cinque **non si muovono**.
+
+**(2) I 16 consumatori residui di `heading/large`, che erano tre popolazioni.** Dieci sono
+`h2` (`pill-showcase`, `cosa-ti-serve`) e sono passati su `heading/medium` — ora rendono 24
+sotto lg dove prima rendevano 28, che è quello che il kit fa. Sei sono i **prezzi** di
+`abstract/vol`, e restano: il kit dà `.price-currency` a **20/26 a xs e 24/26 a lg**, peso 600,
+e nessuno degli stili `component/pricing/*` copre quella rampa. Serve l'anatomia del prezzo,
+non un ripuntamento a occhio.
+
+**(3) `heading/large` riportato a `.title-large`.** 28/42/0,19 **costante** a tutti e quattro i
+modi e peso **700**, con la guardia che verifica i primitivi prima di scrivere.
+
+> **La mossa (3) era diventata a impatto zero, e solo la (2) poteva renderla tale.** Dopo aver
+> spostato 45 consumatori sui due stili giusti, gli unici rimasti su `heading/large` erano i 6
+> prezzi — cioè nodi **già sbagliati**. Un token con zero consumatori legittimi si corregge
+> senza discussione. Fare la (3) per prima avrebbe fatto scendere 45 titoli a 28 a md e lg.
+
+Verifica finale in call separata, i tre stili contro il kit ai quattro breakpoint:
+
+| stile | kit | esito |
+|---|---|---|
+| `heading/extralarge` (`h1`) | 28/42/0,19 → 36/44/0,24 da md, 600 | 4/4 |
+| `heading/large` (`.title-large`) | 28/42/0,19 costante, 700 | 4/4 |
+| `heading/medium` (`h2`) | 24/36/0,16 → 28/42/0,19 a lg, 700 | 4/4 |
+
+E il duplicato `heading/large` ≡ `heading/extralarge` **non esiste più**: le due firme
+divergono a md.
+
+## Atto 153 — Censimento di tutti gli stili, non solo quelli di testo (07/08)
+
+**68 stili**: 58 di testo, 6 di colore, 2 di effetto, 2 di griglia. Consumatori contati su
+**tutte e 12 le page** vive (Template e «Pagine di esempio» sono vuote). Zero duplicati fra i
+sei stili di colore — sono i sei gradienti di Concept B, tutti distinti.
+
+**Cancellato uno solo**: `component/abstract/hero-subtitle` (16/24, Inter Regular, tre campi su
+cinque letterali), **zero consumatori su tutte e 12 le page più Cover**. Il sottotitolo
+dell'hero-homepage non lo porta — non porta nessuno stile con quel nome — e il ruolo è già
+coperto da `component/abstract/subtitle`.
+
+### Perché non ho cancellato il resto, e cosa serve per farlo
+
+Otto stili hanno consumatori **solo su Foundations**, cioè solo sulla tavola dei campioni:
+`heading/small-hover`, `body/extralarge/regular`, `component/note/regular`, e cinque della
+famiglia `component/link/*` (`xs`, `sm`, `sm-hover`, `lg`, `lg-hover`). Non è la stessa cosa
+di «inutilizzati»: la tavola dei campioni *è* un consumatore legittimo, e cancellare lo stile
+lascia la sua riga come specimen orfano — cioè peggiora la documentazione mentre pulisce la
+lista.
+
+E c'è un argomento dal kit che rende la famiglia `link/*` una **decisione**, non una pulizia:
+nel kit **un link non ha una scala tipografica propria** — `a` eredita la misura del contesto,
+e cambiano solo decorazione e colore. Non esistono `.link-xs`/`.link-sm`. Quindi la famiglia
+non è ancorata; ma `component/link/md` ha **una cinquantina di consumatori veri**, quindi
+ritirarne cinque su sette lascia una famiglia monca, che è peggio dei due estremi. Va decisa
+per intera. → PIANO.
+
+> **Un difetto trovato nel mio stesso strumento.** La firma per i duplicati confrontava il
+> `fontWeight` **legato**, e `component/form/supporting-text` risultava identico a
+> `body/extrasmall/regular`: legano lo stesso peso, ma il primo è **Inter Italic**. Il corsivo
+> non sta in nessuna variabile, sta in `fontName.style` — e una firma che legge solo i legami
+> non lo vede. È la stessa forma dell'errore del giro precedente (la firma al modo di default):
+> **un test di duplicazione vale quanto il numero di dimensioni che enumera**, e le dimensioni
+> non legate a un token sono le prime a sfuggire.
+
+Duplicati veri che restano, tutti con i due lati vivi e quindi da decidere, non da eseguire:
+`heading/small-hover` = `component/card/phone-number-link`; `heading/large` =
+`component/offcanvas/title`; `component/table/caption` = `component/link/md` =
+`component/object-related/heading` = `body/medium/semibold`;
+`component/table/caption-body` = `component/card/card-content-p` = `body/medium/regular`;
+`component/button/label/xs` = `component/link/sm` (+ la coppia hover).
+
+## Atto 154 — Sei stili fusi, e la tavola che finalmente dice la verità (07/08)
+
+Eseguite le fusioni decise dall'utente. **57 → 51 stili di testo.**
+
+| tolto | ripuntato su | consumatori spostati |
+|---|---|---|
+| `component/link/md` | `body/medium/semibold` | 50 |
+| `component/table/caption` | `body/medium/semibold` | 15 |
+| `component/object-related/heading` | `body/medium/semibold` | 1 |
+| `component/card/card-content-p` | `body/medium/regular` | 70 |
+| `component/table/caption-body` | `body/medium/regular` | 15 |
+| `component/offcanvas/title` | `heading/large` | 2 |
+
+**153 nodi** ripuntati su otto page, con una guardia che rifiuta se sorgente e destinazione non
+rendono identiche — quindi resa zero per costruzione. Prima di cancellare, un secondo giro su
+**tutte** le page (Cover e `.backup` comprese) per contare i residui: zero. E le **quattro
+righe della tavola dei campioni** degli stili spariti sono state rimosse insieme a loro: uno
+stile cancellato che lascia la sua riga produce uno specimen orfano, cioè documentazione che
+mente.
+
+### Le etichette della tavola erano sbagliate su 23 righe su 44
+
+Rigenerate **dai legami**, non a mano. Il difetto che le aveva rese incredibili era visibile a
+occhio nudo e nessuno l'aveva visto: `heading/large` e `heading/extralarge` portavano
+**la stessa identica riga** — «responsive: xs 28 · sm 28 · md 36 · lg 36» — cioè due stili
+diversi documentati come se fossero lo stesso. Ora dicono `28/42 costante` e
+`xs 28/42 · sm 28/42 · md 36/44 · lg 36/44 · pop: … lg 48/56`.
+
+> **Ho sbagliato il generatore al primo colpo, e il rapporto me l'ha detto.** La prima versione
+> ometteva il `tracking` (che le vecchie etichette avevano) e risolveva tutto al modo
+> `default`, quindi su `heading/extralarge` scriveva «lg 36» tacendo che a `pop` fa 48. Cioè
+> stavo sostituendo un'etichetta stale con una **incompleta**: meno falsa e meno utile. La
+> seconda versione stampa il tracking e aggiunge il ramo `pop` **solo dove differisce**.
+> Un'etichetta derivata è meglio di una scritta a mano solo se deriva da *tutte* le dimensioni.
+
+### E la tavola, riscritta, ha denunciato una cosa che nessun censimento aveva trovato
+
+Cinque stili di componente **reagiscono a `pop` senza averne motivo nel kit**:
+`component/pricing/price-detail-cent` (24/26 → 28/26), `component/pricing/offer-value`,
+`component/accordion/heading-checked` (24/36 → 28/42, mentre `.panel-title` misura **16/30
+costante**), `component/data/title-md`, `component/link/lg{,-hover}`. Ereditano il ramo pop da
+`variant/heading/*/medium`, cioè dal token che nell'atto 152 avevo deciso di **non** toccare
+proprio perché lo condividono. La decisione resta giusta e il difetto pure: → PIANO.
+
+`body/large/{regular,strong}` compaiono nella stessa lista ma sono **corretti**: il kit dà
+`.fs-large` a 20/28 e `.display-pop .fs-large` a 24/36 (core.css:14403-14408).
+
+> **Una tavola dei campioni non è documentazione: è un test.** Finché le etichette erano
+> scritte a mano dicevano quello che qualcuno credeva; derivate dai legami, hanno smesso di
+> descrivere e hanno cominciato a **misurare** — e la prima cosa che hanno misurato è un asse
+> che non doveva esserci.
+
+## Atto 155 — I link grandi non mancavano, e le icone si escludono per struttura (07/08)
+
+### `.btn-xs` e `link/sm`: il kit ha un elemento solo
+
+Misurato: la label di `.btn.btn-xs.btn-primary` è **14/30 peso 600**, identica alle due
+larghezze. `component/link/sm` aveva gli stessi identici valori e **non ha ancora nel kit** —
+non esiste nessun `.link-sm`. Il dubbio dell'utente («in realtà siano entrambi xs o sm») ha una
+risposta che viene dal kit e non dalla nomenclatura: **c'è un elemento solo**, ed è la label di
+un `.btn-xs`.
+
+Fusi `component/link/sm` → `component/button/label/xs` e la coppia hover. I loro unici
+consumatori erano le due righe della tavola dei campioni, rimosse insieme agli stili.
+**51 → 49 stili di testo.**
+
+> Resta la nota di vocabolario, che è vera e non si risolve fondendo: **14px si chiama `small`
+> nella scala del body e `xs` in quella dei controlli.** I due sistemi di nomi non si
+> incontrano, e finché convivono ogni «xs» va letto chiedendo *di quale scala*.
+
+### I link grandi: non manca lo stile, manca l'uso
+
+L'utente: «secondo me manca uno stile per i link grandi, usati anche nei titoli di una variante
+card reactive». Misurato dal kit — `cards-reactive-02.html` ha un **link dentro l'h3**:
+
+```
+h3.cards-text-heading      20/30 · w600 · #1A1C1E
+  └ a                      20/30 · w600 · #0047BB · nessuna sottolineatura · 1 icona
+```
+
+Cioè **`component/link/lg` esatto** (20/30 Semi Bold, senza underline), che esiste già e ha
+consumatori **solo sulla tavola dei campioni**. Non manca lo stile: manca chi lo usa. Il titolo
+della card reactive è il suo consumatore naturale, e con lui la famiglia `link/*` smette di
+essere speculativa.
+
+### Le due icone accese insieme: il modo esiste già in casa
+
+Censite le nove famiglie di Action che hanno property d'icona. **Una sola** può accenderne due:
+`link/default`, con `Has Leading Icon` **e** `Has Trailing Icon`, entrambi BOOLEAN e quindi
+indipendenti per costruzione — in Figma due booleani non si escludono, nessuna proprietà lo
+può imporre.
+
+Le altre otto sono già a posto, e **due di loro hanno esattamente la forma giusta**:
+`button/text/on-white` e `button/text/on-light` usano `Has Icon` (BOOLEAN, la presenza) +
+`Icon Position` (VARIANT `default | trailing`, la posizione). Una variante ha un valore alla
+volta: l'esclusione non è una convenzione da rispettare, è una proprietà della struttura.
+
+Rimedio da applicare a `link/default`: sostituire i due booleani con `Has Icon` + `Icon
+Position` (`leading | trailing`), che porta il set da 2 a 4 varianti. **Non eseguito qui**
+perché tocca i template Code Connect che leggono `Has Leading Icon`: il template va riscritto
+nello stesso commit, altrimenti `getBoolean` su una property inesistente torna `undefined`
+senza dire niente. → PIANO, con la nota che il modello da copiare è nello stesso file.
+
+> **Quando l'API non sa imporre un vincolo, la risposta non è la disciplina: è cambiare il
+> tipo.** Due booleani mutuamente esclusivi sono un invariante che nessuno può far rispettare;
+> un asse variante con due valori è lo stesso invariante reso impossibile da violare. E il modo
+> di scoprirlo non è stato ragionarci: è stato **censire le famiglie sorelle e trovarne due che
+> il problema non ce l'hanno**.
+
+## Atto 156 — Il kit ha due vocabolari, e non erano in conflitto (07/08)
+
+«Vedi come li chiama il kit ed adeguiamoci.» Contati i nomi nel CSS:
+
+| scala | nomi | usata da |
+|---|---|---|
+| **tipografica** | `extrasmall · small · medium · large · extralarge` | `.fs-*` (5 gradini), `.title-*` (5 gradini) |
+| **controlli e breakpoint** | `xs · sm · md · lg` | `.btn-xs` (25), `.btn-sm` (12), `.btn-md` (1), `.btn-responsive` (22), e ogni utility di griglia |
+
+**Non è un conflitto: sono due sistemi che nominano due cose diverse.** Il kit chiama `small`
+una *misura di testo* e `xs` una *taglia di controllo*, e le tiene separate ovunque. Quindi
+`component/button/label/xs` **era già il nome del kit** — è la label di un `.btn-xs` — e
+`body/small/regular` pure. Non c'era niente da rinominare da quella parte, e il fatto che
+entrambi valgano 14px è una coincidenza di valore, non di ruolo (le interlinee lo dicono: 30
+contro 20).
+
+Quello che era sbagliato era **usare il vocabolario dei controlli per qualcosa che non è un
+controllo**: nel kit un link **non ha una taglia**. Rinominati i quattro superstiti nella scala
+tipografica, righe della tavola comprese:
+
+`link/xs` → **`link/small`** (12/18) · `link/lg` → **`link/large`** (20/30) ·
+`link/lg-hover` → **`link/large-hover`** · `link/md-hover` → **`link/medium-hover`** (16/24)
+
+> **Prima di uniformare due vocabolari, controlla che parlino della stessa cosa.** La domanda
+> «xs o sm?» presuppone che ci sia una risposta sola; contando gli usi nel CSS si scopre che il
+> kit risponde «tutte e due, per cose diverse» — e la correzione giusta non è scegliere, è
+> smettere di usare l'uno al posto dell'altro.
+
+## Atto 157 — Due icone che non si possono più accendere insieme (07/08)
+
+`link/default` era l'unica famiglia su nove a poterne accendere due: `Has Leading Icon` e
+`Has Trailing Icon`, entrambi BOOLEAN e quindi indipendenti per costruzione.
+
+Rifatta con la forma che **due sorelle nella stessa libreria già usavano** —
+`button/text/on-white` e `on-light`: la **presenza** è un booleano (`Has Icon`), la
+**posizione** è un asse VARIANTE (`Icon Position = leading | trailing`). Il set passa da 2 a 4
+varianti; in ciascuna un solo `icon-wrap` è legato a `Has Icon` e l'altro è spento e senza
+riferimento.
+
+Verificato in call separata su tutte e quattro: **nessuna può accenderne due**, perché in
+nessuna esistono due nodi legati a una property di visibilità.
+
+Riscritto nello stesso commit il template Code Connect, che leggeva i due booleani spariti —
+`getBoolean` su una property inesistente torna `undefined` **senza dire niente**, quindi il
+difetto sarebbe stato invisibile. `npx tsc --noEmit`: nessun errore.
+
+> **Quando l'API non sa imporre un vincolo, la risposta non è la disciplina: è cambiare il
+> tipo.** Due booleani mutuamente esclusivi sono un invariante che nessuno può far rispettare;
+> un asse variante con due valori è lo stesso invariante reso **impossibile da violare**. E non
+> l'ho dedotto: l'ho trovato censendo le famiglie sorelle e scoprendone due che il problema non
+> ce l'hanno. **La soluzione era già in casa, scritta da qualcun altro.**
+
+⚠️ Trappola incontrata mentre lo facevo, e già nota: **il clone di una variante perde i
+`componentPropertyReferences`**. Le due varianti `trailing` sono arrivate con `{}` al posto dei
+riferimenti, e se non li avessi riscritti esplicitamente sarebbero rimaste due varianti in cui
+l'icona non risponde a nessuna property — un difetto che non cambia la resa di default.
+
+## Atto 158 — Il titolo della card reactive prende la misura che il kit rende (07/08)
+
+L'utente aveva ragione a metà: **lo stile non mancava, mancava il consumatore** — e il
+consumatore aveva il difetto.
+
+`Card/reactive/default` ha un asse `cta-on-heading`, e nella variante `true` il titolo è
+un'istanza di `link/default` la cui label rendeva **16/24** (`body/medium/semibold`), cioè la
+misura di `.btn-link`. Il kit invece, su `cards-reactive-02.html`, ha un `<a>` **nudo dentro
+l'h3** — nessuna classe `.btn` — che eredita i 20/30 dell'heading e prende solo il colore
+del link:
+
+```
+h3.cards-text-heading    20/30 · w600 · #1A1C1E
+  └ a                    20/30 · w600 · #0047BB · nessun underline · 1 icona
+```
+
+Applicato `component/link/large` con una guardia che rifiuta se lo stile non è 20/30 Semi Bold.
+Verifica in call separata: **20/30 · Semi Bold · #0047bb**, identico al kit su tutti e quattro i
+campi. E `component/link/large` smette di vivere solo sulla tavola dei campioni.
+
+> **Resta una tensione di modello, dichiarata e non risolta.** In Figma quel titolo è
+> un'istanza di `link/default`, che modella `.btn-link`; nel kit sono **due elementi con ancore
+> diverse** — uno ha le classi `.btn`, l'altro è un `<a>` nudo dentro un heading. Oggi
+> coincidono perché ho sovrascritto lo stile sull'istanza, ma la coincidenza non è strutturale:
+> se domani `.btn-link` cambia misura, questa istanza non deve seguirlo. Il modello giusto è un
+> componente distinto per il link-in-heading. → PIANO.
+
+## Atto 159 — Le variabili tipografiche, e i quattro salvati dal terzo carrier (07/08)
+
+«Abbiamo sistemato gli stili ma è rimasta un bel po' di sporcizia.» Vero, ed era in buona parte
+**sporcizia che avevo appena prodotto io**: sistemare gli stili lascia orfani i token che quegli
+stili tenevano vivi.
+
+**146 variabili tipografiche** (40 primitive · 51 Semantic · 29 Responsive · 16 Typography
+Variant · 10 Component). Candidate orfane al primo giro — zero alias entranti, zero stili:
+**25**.
+
+> **Poi ho interrogato il terzo carrier, e ne ha salvate quattro.** «Zero riferimenti» è una
+> frase vera solo dei portatori che hai interrogato, e i portatori sono **tre**: alias, stili e
+> **nodi**. `component/hero/heading/margin-top` risultava orfano da alias e da stili, ed è
+> legato su **33 nodi** di Section — cancellarlo avrebbe spostato il margine dell'h1 di tutte le
+> intro. Con lui si sono salvati `component/content-heading/{font-size,line-height}` e
+> `component/list-item/font-size`, legati per nodo sulle righe della tavola dei campioni.
+
+**Cancellate otto**, tutte orfane su tutti e tre i carrier e tutte orfanate dal lavoro sugli
+stili:
+
+| variabile | orfanata da |
+|---|---|
+| `offcanvas/title/{font-size,line-height,letter-spacing}` | la fusione di `component/offcanvas/title` in `heading/large` (atto 154) |
+| `component/abstract/hero-subtitle/{font-size,line-height}` | la cancellazione di quello stile (atto 153) |
+| `variant/heading/{size,line-height,letter-spacing}/large` | `heading/large` reso costante, quindi senza ramo pop (atto 152) |
+
+### Quello che NON ho cancellato, e perché
+
+- **Otto primitive inutilizzate** (`typography/size/{4,7,11,12,14,15,16}`, `line-height/6`). Una
+  primitiva è un **gradino di una scala**, non un token con consumatori: togliere i gradini
+  liberi rompe la scala come scala, e il prossimo valore fuori tabella sembrerà legittimo.
+  Restano.
+- **`component/abstract/advantage/{font-size,line-height}`** (16→18, 24→26): orfane oggi, ma
+  sono **il carrier giusto** per la voce di lista dell'advantage, che è una voce di PIANO
+  aperta. Cancellarle vorrebbe dire ricrearle fra due giorni.
+- **`component/content-heading/letter-spacing`**: orfana, ma le sue due sorelle sono vive per
+  nodo. Togliere un terzo di una tripletta lascia una struttura peggiore di quella che pulisce.
+- **`semantic/typography/body/{size,line-height}/large`**: è la fascia Responsive di `body/large`,
+  oggi scavalcata dal token Semantic esattamente come lo era quella di `medium` prima dell'atto
+  152. È il posto dove andrà la rampa se il kit ne ha una: da misurare, non da cancellare.
+
+> **La differenza fra sporcizia e struttura non è il numero di consumatori.** Quattro di queste
+> hanno zero consumatori *e vanno tenute*, e otto ne hanno zero *e vanno tolte*: quello che
+> distingue è se il vuoto è un residuo di qualcosa che è morto o **il posto preparato per
+> qualcosa che deve arrivare**.
+
+## Atto 160 — Il peso dell'h1, e il duplicato che esisteva perché lo stile era sbagliato (07/08)
+
+Due segnalazioni a occhio dell'utente, e due esiti opposti.
+
+### «Il titolo mi sembra più leggero di quello del kit»
+
+**Il peso è giusto**, e stavolta l'occhio non ha trovato niente — ma la verifica è servita a
+chiudere un dubbio che una misura sola non chiudeva. Tre prove indipendenti:
+
+1. **Il font che serve c'è ed è caricato.** `document.fonts` sul kit renderizzato: `Inter 600
+   loaded`. Era l'ipotesi da escludere per prima — `getComputedStyle` riporta il peso
+   *dichiarato*, e se il file da 600 non ci fosse il browser userebbe il più vicino
+   disponibile continuando a dire «600».
+2. **La larghezza del testo reso.** Stessa stringa, stesso corpo, stessa spaziatura: il kit
+   misura **439,8**, la sonda Figma **440,0** a Semi Bold e **443,0** a Bold. Lo scarto fra i
+   due pesi è 3px su 440 — piccolo, ma il kit cade sul primo a due decimi.
+3. E il nodo reale porta `Semi Bold` via `heading/extralarge`.
+
+Quello che resta è la **rasterizzazione**: il kit dichiara `text-rendering: optimizeLegibility`
+su tutte le facce, e il testo di Chrome a parità di peso non ha lo stesso spessore apparente di
+quello di Figma. È una differenza di motore, non di font.
+
+> **Una larghezza di 0,2px di scarto è una prova più forte di un peso dichiarato**, perché il
+> peso dichiarato non dice quale file è stato usato e la larghezza sì.
+
+### «Vedo ancora stili che non dovrebbero esserci, come phone-number-link»
+
+Qui invece l'occhio aveva ragione, ma la cura non era cancellare. Cercata l'ancora:
+`.panel-cards-default-call .callnumber-elem` (core.css:9456-9461), misurata dal DOM a 375 e
+1200 — **20/28 · peso 600 · sottolineato · #0047BB**, invariante col breakpoint.
+
+Lo stile Figma diceva 20/**30**. Cioè: **il duplicato esisteva perché lo stile era sbagliato.**
+Con l'interlinea corretta a 28 (`typography/body/line-height/large`, verificata a 28 prima di
+scrivere) `component/card/phone-number-link` **smette di coincidere** con `heading/small-hover`
+e con `component/link/large-hover`, e il gruppo di tre si scioglie da solo.
+
+> **Prima di fondere due stili identici, chiedi se lo sono per merito o per errore.** Tre stili
+> con la stessa firma sembravano una ridondanza da sfoltire; uno dei tre aveva semplicemente il
+> numero sbagliato, e la fusione avrebbe **congelato l'errore dentro il sopravvissuto** —
+> rendendolo per giunta irrintracciabile, perché il nome che portava l'ancora sarebbe sparito.
+
+Restano tre coppie con firma identica, e sono di natura diversa: `heading/small` =
+`component/link/large` e `heading/small-hover` = `component/link/large-hover` (il link grande
+*è* il titolo colorato da link — coincidenza vera, e con ancore distinte: `.title-small` e
+`.cards-text-heading a`), e `component/abstract/subtitle` = `body/large/regular` alla banda di
+default, che divergono a `pop` e quindi non sono un duplicato.
+
+## Atto 161 — I nomi degli stili, presi dal vocabolario del kit (07/08)
+
+Stessa regola dell'atto 156: non decidere il vocabolario, **leggerlo nel kit**. Le utility di
+peso sono esplicite — `.fw-thin · .fw-light · .fw-regular · .fw-medium · .fw-semibold ·
+.fw-bold` (200→700). **`strong` non esiste nel kit**, ed era il nome che Figma dava al 700
+accanto a un `semibold` che invece il nome giusto ce l'aveva: due vocabolari sullo stesso asse.
+
+**13 rinomine**, tutte a resa zero, righe della tavola dei campioni comprese:
+
+- **peso** → `body/{extrasmall,small,medium,large}/strong` → `.../bold`;
+  `component/cart/title-strong` → `title-bold`; `component/consultant-name/strong` → `bold`.
+  Ora l'asse dei pesi dice `regular · semibold · bold`, e i tre nomi sono i tre nomi del kit.
+- **ripetizione cartella/foglia** → `component/pricing/price-detail-cent` → `detail-cent` (e
+  `-unit`, `-word`, più `price-discount` → `discount`); `component/list/list-item-link` →
+  `item-link`. La cartella dice già la famiglia: ripeterla nella foglia è rumore che il pannello
+  Assets mostra due volte.
+- **vocabolario dei controlli fuori posto** → `component/data/{body-md,title-md}` →
+  `{body,title}`. Il `md` non distingueva niente: sono gli unici due della cartella, e non
+  esiste nessun `.data-md` nel kit.
+
+Verifica dopo: **zero residui `strong`, zero ripetizioni cartella/foglia**. L'unico vocabolario
+di controlli rimasto è `component/button/label/{xs,md,xs-hover}`, ed è **giusto**: `.btn-xs` e
+`.btn-md` sono classi del kit, quindi lì `xs` nomina una taglia di controllo e non un corpo.
+
+### Il nesting, e l'asimmetria che va tenuta
+
+Profondità: **6 stili a due livelli** (`heading/*`), **39 a tre**, **4 a quattro**
+(`component/button/label/*`, `component/link/lever/label`).
+
+`heading/<taglia>` non ha il livello del peso mentre `body/<taglia>/<peso>` ce l'ha, e sembra
+un'incoerenza: non lo è. Nel kit **un heading ha un peso solo per gradino** — `h1` è 600, `h2`
+è 700 — mentre il body ne ha tre allo stesso corpo. Un livello che porterebbe sempre lo stesso
+valore non è simmetria, è una cartella vuota.
+
+> **La coerenza di un albero non è che tutti i rami abbiano la stessa lunghezza: è che ogni
+> livello risponda a una domanda che ha più di una risposta.** Aggiungere `heading/small/default`
+> per pareggiare `body/small/regular` avrebbe reso l'albero regolare e la libreria peggiore.
+
+## Atto 162 — Otto token che duplicavano un semantico, e la mappa di dove stanno (07/08)
+
+Applicata la regola dell'atto precedente. Ripuntati **3 campi di stile** e **6 legami per nodo**
+sui token semantici, poi cancellati gli **otto** token di componente che non aggiungevano
+niente. **138 → 130 variabili tipografiche.**
+
+| tolto | perché |
+|---|---|
+| `component/abstract/subtitle/{font-size,line-height}` × **2 collection** | firma identica a `semantic/typography/body/{size,line-height}/large` alle 8 combinazioni |
+| `component/content-heading/{font-size,line-height,letter-spacing}` | idem contro `semantic/typography/heading/*/medium` |
+| `component/abstract/hero-heading/font-size` | idem contro `semantic/typography/heading/size/extralarge` — **solo la dimensione**: l'interlinea (36 contro 42) è una proprietà vera del carosello e resta |
+
+> **«Sei nomi» erano otto variabili**, e la guardia dello script se n'è accorta rifiutandosi di
+> partire: `component/abstract/subtitle/font-size` esiste **in Responsive e in Typography
+> Variant**, perché la prima aliasa la seconda a `lg`. È la collisione di vocabolario già vista
+> sui bottoni, qui in forma benigna e voluta — ma cancellare «per nome» ne avrebbe presi due
+> quando ne intendevo uno. E l'ordine conta: prima la Responsive, che aliasa; solo dopo la
+> Typography Variant resta davvero orfana.
+
+### La mappa: dove stanno le 130, e quanto di «sparso» è voluto
+
+| tier | collection | quante |
+|---|---|---|
+| primitivo | `.Primitives` (1 modo) | 40 |
+| semantico | `Semantic` (1 modo) | 51 |
+| semantico | `Responsive` (4 modi) | 11 |
+| semantico | `Typography Variant` (2 modi) | 8 |
+| componente | `Component` (1 modo) | 7 |
+| componente | `Responsive` (4 modi) | 10 |
+| componente | `Typography Variant` (2 modi) | 3 |
+
+**Il tier sta nel nome, la collection dice su quale asse il token varia.** Un token semantico
+vive in tre collection diverse a seconda che sia costante, che cambi col breakpoint o che cambi
+con la variante tipografica — e non è disordine, è l'unico modo di esprimerlo in Figma, dove i
+modi appartengono alla collection e non alla variabile. Un token che varia su **due** assi si
+scrive come due variabili omonime che si aliasano, ed è esattamente la coppia di cui sopra.
+
+> **La sensazione di «sparso» è vera e la causa non è la sporcizia: è che Figma non ha un asse
+> per tier.** Chi legge il pannello vede sette caselle e ne cerca tre. L'unica difesa è che il
+> **prefisso del nome dica sempre il tier** — `typography/…` e `semantic/typography/…` sono
+> semantici, `component/…` è di componente — e oggi, dopo questo giro, quella regola non ha più
+> eccezioni fra le 130.
+
+## Atto 164 — Il focus ring degli input, e la regola che il kit scrive per esteso (07/08)
+
+«Perché qui abbiamo reso visibile il focus ring? Non possiamo fare una booleana come nei
+button?» — due commenti, su `text-field` e su `select`. La risposta viene dal kit e conferma la
+proposta dell'utente, ma la ragione è più precisa di «uniformiamo».
+
+Misurato dal DOM su `ui-elements-form.shtml`, con **caso positivo di controllo** (verificato che
+`document.activeElement` fosse davvero l'elemento): sul fuoco l'input fa **due cose insieme**,
+e sono due decorazioni distinte —
+
+- il **bordo** passa da `#909194` 1px a **`#0047BB` 2px**: è il campo che si accende;
+- compare un **outline `#E47701` 3px**: è l'anello di accessibilità.
+
+E il CSS dice quando: `core.css:1394-1406` **sopprime l'anello** su
+`*:focus:not(:focus-visible)`, con `.form-control:focus:not(:focus-visible):not(.focus-mouse)`
+nominato per esteso. Cioè **col mouse il campo si accende e l'anello non c'è**; da tastiera
+compaiono entrambi.
+
+> **Quindi l'anello è ortogonale allo stato, e la prova non è l'analogia coi bottoni: è che il
+> kit rende entrambe le combinazioni.** `state=active` senza anello non è uno stato inventato —
+> è quello che si vede cliccando. Un anello cablato dentro la variante depenna una delle due
+> rese che il kit produce davvero.
+
+Applicato alle **quattro famiglie** che lo tenevano fisso — `select`, `text-field/text-field`,
+`text-field/search`, `text-area/text-area` — per **6 varianti** in tutto: property `Focus Ring`
+BOOLEAN con default `false`, nodo `focus-ring` legato alla property e spento. Le altre undici
+famiglie (toggle ×4, `square-control`, i cinque bottoni, i due link) ce l'avevano già.
+
+Verifica in call separata sulle **nove famiglie con anello**: tutte con la booleana, tutti i
+nodi legati, tutti spenti di default. Prima erano 5 su 9.
+
+> **Il default `false` non è una preferenza estetica: è la resa più frequente.** Il fuoco da
+> mouse è il caso comune, e mettere l'anello di default vorrebbe dire che ogni istanza nasce
+> mostrando lo stato da tastiera.
+
+## Atto 165 — La barra di progresso del carosello, e i tre scrittori del colore (07/08)
+
+Commento delle 11:04, «la barra di progresso rende molto diversamente dal kit», riaperto
+dall'utente: «non è fatto, fai verifica visiva». Aveva ragione, e la mia chiusura precedente
+era viziata nel metodo — poggiava su uno scatto del **set isolato**, dove i puntini stanno su
+fondo bianco. Il pin cadeva invece su `12456:50`, l'istanza dentro `hero-homepage`
+`breakpoint=md`, dove il fondo è la fotografia viola dell'hero.
+
+**Il difetto era un fill `#FFFFFF`** messo come override sul primo puntino delle tre varianti
+di `.atoms/carousel-b`. Su bianco non si vede; sul viola dipinge una pillola bianca dove il kit
+lascia passare lo sfondo.
+
+**La resa del kit non sta nel CSS.** `createHeroProg()` (`poste-it.js` 452-517) riscrive
+**inline**, a ogni tick dell'autoplay, `background` e `border` di ogni puntino:
+
+```
+inattivo   background #909194                                            border 1px #909194
+attivo     background linear-gradient(90deg,#0047bb, N%, transparent N%) border 1px #0047bb
+```
+
+Quindi l'interno del puntino attivo oltre N% è **trasparente**, e il
+`background-color: #5d5e61` del foglio (`core.css:7097`) è un colore che il kit **non rende
+mai**. L'unica cosa che riprende il sopravvento è l'hover, perché
+`.slick-dots li button:hover` del tema vendor dichiara `background: #4270e4 !important` — e
+l'`!important` batte l'inline. Tre scrittori in fila: foglio, inline del JS, `!important`.
+Leggerne uno solo dà una risposta sicura e sbagliata.
+
+Corretto, oltre al bianco: l'allineamento verticale (i puntini stavano 3px sotto l'asse del
+glifo; ora il contenitore è `counterAxisAlignItems: CENTER` e il `wrap` non ha più padding
+verticale) e il gap glifo→puntini, che era 15/21/21 contro i 23,25 · 27,25 · 23,25 · 29,25
+misurati.
+
+**Misura ink-to-ink, non box-to-box.** Il glifo del kit è il carattere `⏸` del font `slick`
+(18px, `#0047bb`); quello di Figma è `dettaglio/057a-pause-m` della library esterna. Confrontare
+le due *scatole* confronta due padding. Segmentando lo scatto d'elemento a scala 4 in colonne
+con inchiostro si ottengono le estensioni vere: kit 15,5 × 15,5, due barre da 6,5 con 2,5 di
+stacco; Figma 15. La differenza di artwork **non è stata compensata** — la regola di questo file
+è che le icone arrivino dalla library così come sono — ed è dichiarata in descrizione.
+
+> **Un valore che deve variare per istanza e sta su un layer annidato non può essere un
+> override: dev'essere una variante.** `progress.resize()` su un figlio di istanza annidata
+> **riesce e non fa niente**; `progress.x = 0` sullo stesso nodo **solleva**
+> «This property cannot be overridden in an instance». Una proprietà geometrica dice la verità
+> e l'altra mente, sullo stesso nodo, nella stessa call. Per questo `completion` ha ora un
+> quarto valore `partial` (42%) invece di un `progress` ridimensionato: le tre varianti nuove
+> non sono enumerazione, sono l'unica forma che l'API concede.
+
+> **La scelta dichiarata.** Nel kit il pulsante play/pausa è `position:absolute` con
+> `left: calc(50% - 576px)` dentro un contenitore **fluido**: la sua distanza dai puntini cambia
+> con continuità col viewport e **nessun numero fisso è fedele in tutta la banda**. Resta un
+> fratello in auto-layout col gap misurato alla larghezza canonica; su `sm-lg` è stato preso il
+> valore di sm, e che a lg il kit ne faccia 2 in più è scritto sul componente.
+
+Corretti di conseguenza i due template Code Connect. Quello del puntino emetteva uno
+`<span class="prog-dots">` che **il kit non produce mai**: la classe ha regole nel CSS
+(`core.css` 7108-7111, e `display:none` sotto 768 alla 7298) ma nessun codice la crea —
+`document.querySelector('.prog-dots')` è null a tutte e quattro le larghezze. Ora emettono lo
+stile inline, che è l'unica cosa che produce la resa. Ed entrambi mappavano `sm`/`xs`, valori
+che **sull'asse non esistono**: due mappature morte e le tre reali (`xs`, `sm-lg`, `md`) che
+restavano `undefined`.
+
+## Atto 166 — Sette commenti chiusi, e due difetti trovati dal clone (07/08)
+
+Giro sui commenti aperti del 07/08. Tre di quelli chiusi non erano il difetto descritto.
+
+**«lo spazio fra i box non mi sembra corretto»** (14:32, sui box di `advantage-specs`): lo
+spazio era **giusto** — 8px, `margin 4+4` con first/last azzerati, `core.css` 11629-11653.
+Sbagliata era la **larghezza del gruppo**. Nel kit `.advantage-specs` *è* la cella
+`col-sm-12 col-md-10` di una riga annidata dentro `.abstract-advantage`, quindi il contenuto
+vale **351 · 410 · 444,6 · 541,8** — esattamente i valori che il token
+`component/abstract/advantage/specs-max-width` porta già e che **nessuno aveva legato**. Lo
+slot prendeva tutta la larghezza di `.abstract-advantage` (fino a 655 a lg): coi box più larghi,
+un gap di 8 *sembra* sbagliato. Legato `maxWidth` al token, che risolve per variante perché
+tutte e venti pinnano il proprio modo.
+
+Trovato per strada un secondo difetto, e vale come regola:
+
+> **Un bordo CSS si somma a una scatola ad altezza `auto`; uno stroke `INSIDE` di Figma no.**
+> Con `border-box` e altezza automatica, `border: 1px` rende l'elemento 2px più alto. In Figma
+> lo stroke `INSIDE` dipinge *dentro* il padding, quindi la scatola resta corta di
+> `2 × strokeWeight` su ogni asse: i box erano 72/76 contro i 74/78 del kit e nel modello non
+> si vedeva niente di storto. L'equivalente è **stroke `INSIDE` + `strokeWeight` aggiunto a
+> ogni lato del padding**. `OUTSIDE` non è il rimedio: non partecipa al dimensionamento
+> dell'auto-layout. Dopo la correzione le misure coincidono col DOM al centesimo —
+> 111,67×74 / 131,33×78 / 142,87×78 / 175,27×78.
+
+**«testo tagliato»** (12:21, `banner-campagna` a sm): non era la stringa, era il clip. Il
+blocco di testo aveva 166px per 196 di contenuto, e il colpevole erano le **frecce del
+carosello, in flusso** dove nel kit sono assolute (`.slick-prev`/`.slick-next`, 36×36,
+`bottom 2`, `right 24` e `68`). Portate fuori flusso, tolto il clip (nel kit
+`.campaign-text-wrap` è `overflow:auto`: il contenuto non si perde), e il blocco bottone
+riportato agli **84** del kit — portava 8px di troppo. Messi i testi verbatim del kit al posto
+dei lorem.
+
+**«nelle anteprime vanno previste tutte le casistiche in showcase del kit»** (14:32): il blocco
+che diceva «le 5 casistiche nello slot» ne mostrava **una sola, cinque volte** — cinque altezze
+identiche a 508. L'ho scoperto **clonandolo** per farne la versione xs.
+
+> **Cambiare una property VARIANTE su un'istanza scarta gli override dentro i suoi slot.** Gli
+> override annidati sopravvivono a uno scambio *per nome* — è vero e sta già scritto qui — ma
+> solo per il contenuto che lo scambio conserva. Impostando `breakpoint` su un'istanza il
+> contenuto dello slot viene **riseminato dal default della nuova variante**, e il difetto è
+> plausibile perché quel default è un caso vero. Il segnale è aritmetico: cinque righe con
+> cinque altezze uguali dove i template ne hanno cinque diverse.
+
+Perché due bande e non quattro: è misurato (atto 134), dei cinque template **solo `elenco`
+rifluisce, e a md**. xs e lg coprono entrambi i regimi; ogni altra colonna sarebbe una copia.
+
+**«spazio vuoto»** (Outcome): il contenitore esterno non aveva auto-layout e teneva il figlio a
+`y=208`. **«sistemare»** (pin a `y = −68`, sopra la riga): la sezione `Carousel servizi` aveva
+margine inferiore **−156**, cioè uno sbordamento.
+
+**«devono reggere anche nella versione dark»**: censite tutte le vernici del sottoalbero di
+`.building-blocks/abstract-advantage` — **zero letterali**. Le regole `.mode-dark` che nel kit
+toccano questa famiglia sono **tre**, lette sull'elenco completo delle `.mode-dark` di
+`core.css`, e sono tutte portate. Le sole variabili a un modo (filetto della riga tabella, disco
+del list-check, accento) sono corrette **così**: il kit non le cambia in dark. Resta una cosa, e
+non è un valore — la **sottolineatura** dei link in dark, che Figma non lega a una variabile.
+
+**«dei building blocks non serve mantenere l'anteprima»**: censimento, niente da togliere. I
+blocchi `ANTEPRIMA` in tutto il file sono cinque, tutti su Abstract, tutti di `hero/intro`, che
+è pubblico.
+
+**«check» sulle icone social**: cinque su sei sono **vettori disegnati nel file**; solo `mail` è
+istanza remota. L'incoerenza dentro il set è il segnale. Il kit usa lo sprite (`503a-facebook-c`
+e compagni) e nella library quelle icone non risultano: i vettori locali restano — sostituirli
+con un segnaposto peggiorerebbe la resa — ma la lacuna è ora scritta sul set e in PIANO.
+
+> **La REST di Figma non sa risolvere un commento, e stavolta con una prova.** Otto forme
+> provate, tutte 404 — ma il verdetto vale perché c'è il **controllo positivo**: un `POST` di
+> risposta sullo stesso thread risponde 200. Quindi non è il token, non è il path base:
+> l'endpoint non esiste. Su ciascun thread è stata scritta la risposta con l'esito, così
+> risolvere resta un click.
+
+Cancello d'igiene ripassato su tutte le page: `Abstract` era a **−3948** (cresciuta con le
+anteprime nuove), e fuori squadra anche `Banner campagna`, `Pill showcase`, `Messages`, `Links`
+e `Button groups` — quest'ultima per **mezzo pixel**, chiuso arrotondando il contenitore e non
+la sezione.

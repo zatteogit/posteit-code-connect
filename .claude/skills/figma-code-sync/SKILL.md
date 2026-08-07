@@ -144,6 +144,38 @@ Four more, each of which produced a wrong conclusion before it produced a rule.
 > real, and colour is the classic — text that read blue in a downscaled export sampled
 > as `#1a1c1e` at full size.
 
+> **A third writer: inline styles from JS — and the stylesheet can still win them back
+> with `!important`.** The hero progress bar looked like a CSS problem and is not one:
+> `createHeroProg()` rewrites `background` and `border` **inline** on every dot at every
+> tick of the autoplay, so the stylesheet's `background-color: #5d5e61` is a colour the
+> kit never renders. Then `.slick-dots li button:hover` in the *vendor* theme declares
+> `background: #4270e4 !important`, which beats the inline style back. So the rendered
+> truth is a three-way race — stylesheet, JS inline, `!important` — and reading any one
+> layer gives a confident wrong answer. Only `getComputedStyle` after the script has run
+> settles it, and hover needs a **real** `page.hover()` plus a positive control.
+>
+> **`backgroundColor` is `transparent` whenever the paint is a gradient.** The same
+> probe that found the dots "grey and empty" was reading `backgroundColor` only; the
+> progress fill is a `linear-gradient` and lives in `backgroundImage`. A census of
+> colours that reads one property drops every gradient in the kit and reports the
+> absence as a fact. Read both, always.
+>
+> **A class in the CSS is not an element in the DOM.** `.prog-dots` has rules, a
+> `border-radius`, a `max-width` and even a `display: none` in a media query — and
+> **nothing in the kit ever creates it**: `document.querySelector('.prog-dots')` is null
+> at every width. A Code Connect template had been emitting a `<span class="prog-dots">`
+> for months on the strength of the stylesheet. Before modelling an element you found in
+> the CSS, ask the DOM whether it exists.
+>
+> **Ink-to-ink beats box-to-box when the two sides draw different artwork.** Comparing a
+> glyph's *box* to a Figma icon's *box* compares two paddings, not two drawings. Segment
+> the element screenshot into runs of non-background columns (`deviceScaleFactor: 4`,
+> then group columns that contain ink) and you get the real extents and the real gaps:
+> here the kit's pause glyph is 15,5 wide with two 6,5 bars and 2,5 of gap, and the
+> distance to the first dot is 23,25 / 27,25 / 23,25 / 29,25 across the four widths. The
+> same pass measured the dots' pitch and their vertical offset against the glyph's axis.
+> It is thirty lines of Python and it answers questions no property census can.
+
 > **Some of the kit's CSS never reaches the page: do not model dead rules.** A kit
 > carried an elaborate strike-through — a `::after` rotated −30° on `.previous-offer s`
 > — and the pages use `<del>`, which that selector never matches. What renders is the
@@ -1211,6 +1243,9 @@ result.
 | **Your own alias-resolving census is the next thing that lies** | Not an API trap but a reporting one, and it produced a wrong verdict on a real file. A census that follows alias chains returns the *resolved* value, so a variable whose four modes all read `30` looks like a literal `30` when it is in fact an alias into a second collection that does vary. Reading it as a literal made a live, correctly-composed collection look like dead duplication, and the recommendation was to delete it. **Label resolved output as resolved** — emit `->target = value`, never a bare value — and count inbound aliases before calling anything a duplicate. Same shape as the style-vs-node binding row above: the number is honest, the interpretation is not. |
 | **`findOne`/`findAll` descend into nested instances, so an idempotency test hits the wrong subtree** | The natural guard before adding a decoration is `if (variant.findOne(n => n.name === 'focus-ring')) return  // already done`. It reports true for a ring that belongs to a **child instance** several levels down, so the families whose variants happen to contain such a child are skipped in silence — the script reports "already present" and nothing is written. Two families out of twelve were lost this way, and the run looked successful. An instance child's id carries the `I<instance>;<idInMain>` form, so the test that means what you intended is `findOne(n => n.name === 'focus-ring' && n.id.indexOf(';') === -1)`. Anything you search for by *name* needs this, because names repeat by design across a component tree. |
 | **A `DROP_SHADOW` on a node with `fills: []` renders nothing, while the geometry API says it did** | A shadow in Figma is cast by painted pixels, not by the box: an unpainted frame casts none. `absoluteRenderBounds` still grew by the blur radius, so the "is it there" probe answered yes and the pixels answered no. The general form is worth more than the row: **`absoluteRenderBounds` judges geometry, not paint** — when a geometric proof and a pixel proof disagree, the one that looks at colours wins. The fix here was to stop using the shadow at all and draw the ring as an `ABSOLUTE` child frame with a stroke, which is also what the CSS `outline` actually is. |
+| **`resize()` on a layer inside a nested instance succeeds and does nothing** | Sibling of the `maxWidth` row, but nastier because the failure is *asymmetric*: `child.x = 0` on the same node throws `This property cannot be overridden in an instance`, while `child.resize(w, h)` — and `resizeWithoutConstraints`, and setting `layoutSizingHorizontal = 'FIXED'` first — return normally and leave the width untouched. So one geometric property tells you the truth and the other lies, on the same node, in the same call. Consequence for modelling, not just for scripts: **a value that has to vary per instance and lives on a nested layer cannot be an override — it has to be a variant.** That is the whole reason the carousel dot got a `completion=partial` value instead of a resized `progress` child. Before designing an override-based solution, write one and read it back in a separate call. |
+| **Changing a VARIANT property on an instance discards the overrides inside its slots** | Overrides on nested instances survive a variant swap *by name* — that is true and documented here — but only for content the swap keeps. Set `breakpoint` on an instance whose slot holds another instance and the slot content is re-seeded from the **new variant's default**: five preview blocks that each showed a different template came back all showing the same one, silently, and the block still looked plausible because the default is a real case. The tell is arithmetic again: five rows with five identical heights where the templates have five different ones. **After any variant swap, re-assert the nested properties** — and re-resolve the node id first, because `setProperties` invalidates the handle you used. |
+| **A CSS border adds to an auto-height box; an INSIDE stroke in Figma does not** | With `border-box` and `height: auto`, a `border: 1px` makes the element 2px taller — the border is outside the padding box that the content sizes. Figma's `strokeAlign: 'INSIDE'` paints *within* the frame, so a hugging frame with the same padding comes out exactly `2 × strokeWeight` short in each axis. Three boxes were 72/76 against the kit's 74/78 and nothing in the model looked wrong. The equivalent is **INSIDE stroke + `strokeWeight` added to every padding side**, which also puts the content at the right inset from the visible edge. `OUTSIDE` is not the fix: it does not participate in auto-layout sizing. |
 | **A "name restates its value" detector fires mostly on legitimate scale starts** | Hunting tautological primitives (`size/160` = 160) on a real collection returned 10 hits of which **9 were false**: `spacing/0`, `radius/0`, `opacity/0`, `letter-spacing/0` — an index 0 whose value is 0 is a scale start, not a defect. Exclude the zero point before reporting, or the one real finding drowns in noise you then have to defend. |
 
 ### 6b. Fails loudly — read the error, fix, retry

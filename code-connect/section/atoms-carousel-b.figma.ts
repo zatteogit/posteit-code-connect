@@ -25,13 +25,17 @@ const instance = figma.selectedInstance
 // bottone di pausa in cima allo slider. Vedi DIVERGENZE punti 1 e 2.
 //
 // ATTENZIONE — varianti breakpoint.
-// Il contenitore non cambia markup fra sm e xs: cambia la posizione del bottone
-// pausa, che è CSS (_campaign.scss 349-354 e le media query 565, 623, 690).
-// Entrambi i valori mappano quindi a stringa vuota — mappati TUTTI, così nessuno
-// resta `undefined` — e la property resta esposta in metadata.props.
+// Il contenitore non cambia markup fra le bande: cambiano la geometria del
+// puntino e la posizione del bottone pausa, che sono CSS
+// (core.css 7304 per xs, 7356 sm, 7394 md, 7456 lg). Tutti i valori mappano a
+// stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
+// resta esposta in metadata.props.
+// I valori erano `sm`/`xs`, che sull'asse NON esistono: erano due mappature
+// morte e le tre reali restavano `undefined`.
 const breakpoint = instance.getEnum('breakpoint', {
-  sm: '',
   xs: '',
+  'sm-lg': '',
+  md: '',
 })
 
 // I puntini sono istanze figlie ripetute di `.atoms/carousel-b-item`, già
@@ -61,6 +65,13 @@ const dotList = Array.from({ length: 5 }, (_unused, index) => dotAt(index))
 //    accessible-slick-theme.scss riga 23 e 155-170). Non risolvo l'istanza
 //    dell'icona ed emetto la forma generata: va deciso se allineare il tema slick
 //    allo sprite — che sarebbe più coerente — o togliere la dipendenza da Figma.
+// 1-bis) IL GLIFO DI PAUSA È DIVERSO PER COSTRUZIONE, e la differenza è
+//    misurata: nel kit è il carattere del font `slick` (18px, #0047bb),
+//    inchiostro 15,5 x 15,5, due barre da 6,5 con 2,5 di stacco (campionamento
+//    pixel a scala 4 su home.shtml a 1200); in Figma è
+//    `dettaglio/057a-pause-m` della library esterna, inchiostro 15. Non è stata
+//    compensata: la regola di questo file è che le icone arrivino dalla library
+//    esterna così come sono. Il bottone del kit è 30x26 con padding 1px 6px.
 // 2) NEL DOM IL BOTTONE PAUSA NON STA QUI. Slick lo mette in cima allo slider
 //    (`prependTo(_.$slider)`, slick.js riga 623), non dentro
 //    `.hero-h-scroll-controls`: è il CSS a portarlo visivamente accanto ai

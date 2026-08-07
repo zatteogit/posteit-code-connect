@@ -54,8 +54,50 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > `allowPreferredValuesOnly: false`, `Tile/Default · Content` pure). Sono scelte di
 > qualcuno: vanno riviste **con lui**, non sovrascritte. Elenco nell'atto 141.
 >
+> ### Chiusura del 07/08 — stato prima di popolare Section/Template/Pagine
+>
+> **I commenti del 07/08 sono tutti lavorati.** La REST non sa risolverli — otto forme
+> provate, tutte 404, e il verdetto vale perche' un `POST` di risposta risponde 200: non e'
+> il token, e' l'endpoint che non esiste. Su ognuno dei quattordici thread c'e' la risposta
+> con l'esito, quindi risolvere e' un click. Dettaglio negli atti 165-166.
+>
+> | | commento | esito |
+> |---|---|---|
+> | ✅ | 11:04 barra di progresso del carosello | il fill bianco era un override; la resa la scrive il JS **inline**, non il CSS (atto 165) |
+> | ✅ | 12:21 «testo tagliato» su `banner-campagna` | le frecce stavano in flusso dove il kit le ha assolute |
+> | ✅ | 14:32 «spazio fra i box» | lo spazio era giusto (8); sbagliata la **larghezza** del gruppo, ora legata a `specs-max-width` |
+> | ✅ | 14:32 «tutte le casistiche in showcase» | il blocco «le 5 casistiche» ne mostrava **una, cinque volte**; ora cinque, e anche a xs |
+> | ✅ | 11:32 «devono reggere in dark» | zero vernici letterali; le 3 regole `.mode-dark` del kit sono tutte portate |
+> | ✅ | 12:00 · 12:01 slot | erano gia' configurati (min/max e valori preferiti) |
+> | ✅ | 12:21 «sistemare» / «spazio vuoto» / «check» | sbordamento di `Carousel servizi` (−156), 208px di vuoto in Outcome, icone social |
+> | ✅ | 09:17 anteprime dei building block | censimento: i 5 blocchi `ANTEPRIMA` sono tutti di `hero/intro`, che e' pubblico |
+> | ✅ | 12:22 · 12:23 focus ring | atto 164 |
+> | ✅ | 08:17 «questa dovrebbe essere nera» | chiuso su indicazione dell'utente, con la misura scritta nel thread |
+>
+> **Chiuso in questo giro** (atti 142-166): il tema su fondo scuro, la barra del carosello, la
+> scala dei titoli allineata al kit ai quattro breakpoint, gli stili 68 → 57 e le variabili
+> tipografiche 146 → 130, i nomi sul vocabolario del kit, le etichette della tavola rigenerate
+> dai legami, l'asse `Icon Position` su `link/default`, il focus ring degli input, la mappa dei
+> token su Foundations, e il **cancello d'igiene ripassato su tutte le page** (Abstract era a
+> −3948).
+>
+> **Aperto e misurato oggi** (elenco per esteso in PIANO, «Chiusura del 07/08»): la
+> sottolineatura dei link in dark, che nessuna variabile Figma sa portare; le **icone social**,
+> cinque vettori locali su sei, da segnalare a chi possiede la library; **18 template Code
+> Connect su un node-id che non risolve e 2 su un set ghost**
+> (`scratchpad/cc-node-id-morti.md` — undici sono un difetto solo, la page «Pagine di esempio»
+> svuotata; quattro sono solo **disallineati**, la famiglia esiste in «Deprecati»).
+>
+> **Aperto in PIANO da prima, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6
+> nodi ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque
+> stili di componente che reagiscono a `pop`** senza averne motivo nel kit; la tensione di
+> modello sul link-in-heading.
+>
 > ### Aperto, in ordine di valore
 >
+> - **Gli stati dei bottoni non seguono il tema**: solo `enabled` lega i token `Theme`;
+>   `hover`, `pressed` e `disabled` legano `color/interaction/default/*`, che ha un modo solo.
+>   Il kit ha le regole scure anche per quelli (`core.css:10146-10190`). Aperta nell'atto 142.
 > - **Fan-in**: la slide di `hero-homepage` è `concept-b` con `advantage-specs` e tre
 >   `advantage-detail-spec-boxed` — cioè **la stessa struttura** del template `boxed`
 >   appena costruito. E le sue varianti misurano 1281/1199/991/360 dove i breakpoint
@@ -67,6 +109,10 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - `.mode-img-{top,middle,bottom}`; il glifo nero della library è `#1a1a1a` dove il kit
 >   rende `#000000` (verificato su **un** glifo); `type` è un asse a un valore solo su
 >   `advantage-detail-spec/boxed` (105 istanze).
+> - ⚠️ **Corretta una voce di questa stessa lista**: «bottoni on-*: 10 istanze `on-dark`
+>   vive» — nel file **non esiste nessuna famiglia `on-dark`**. Quelle 10 sono istanze di
+>   `on-light` con il pin del modo scavalcato a `Theme=dark`, che è la soluzione giusta e
+>   già in uso su Containment. Ri-censire una voce prima di eseguirla, sempre.
 > - Riordino delle section sulle page **non ancora passate** (Section e Containment sono
 >   a posto); verificare che le **12 PER MODO** partizionino come il kit; le **5 DIVERSO**.
 >

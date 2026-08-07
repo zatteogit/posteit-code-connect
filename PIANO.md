@@ -1583,6 +1583,198 @@ che erano in elenco come sospetti proprio perché non contigui: la forma esiste 
 > riporta le **classi di valore** accanto alla partizione contigua e ha una sezione
 > dedicata. Raggio d'azione misurato, da non gonfiare: **1 famiglia su 79**.
 
+## Ciclo Commenti 07/08 ✅ chiuso (atti 142-166)
+
+Dodici commenti nuovi dell'utente, letti dalla REST (`GET /v1/files/:key/comments`) e
+proiettati sul nodo piu' piccolo che contiene il pin. Stato del file: **274 commenti, 235
+radici, 100 aperte**.
+
+| commento | esito |
+|---|---|
+| «questi dovrebbero essere bianchi» ×3 + «questa dovrebbe essere nera» | ✅ atto 142 — `textRangeFills` a `color/neutral/10` copriva `Theme/text` su **196 nodi**. Ma il quarto (Data display) resta **non capito**: v. sotto |
+| «anche il button deve cambiare colore su sfondo scuro (vale per tutte)» | ✅ atto 142 — il pin `Theme=light` sull'istanza batteva il `Theme=dark` dell'antenato |
+| «la barra di progresso rende molto diversamente dal kit» | ✅ atto 143 — 12 varianti su `xs \| sm-lg \| md`, riga 172/310 come la `ul` |
+| «perche' non gli stili di testo? e la variante pop su lg?» | ✅ atto 144 — gli stili esistevano; il peso era Bold contro il 600 del kit; a lg i token erano letterali pop |
+| «dei building blocks non serve l'anteprima» + «"qui sotto"??» | ✅ atto 145 — tolte le 4 anteprime di `template-advantage`, nota riscritta |
+| «se sono superati li devi eliminare» | ✅ gia' fatto nell'atto 137 |
+| «questa e' rimasta come l'avevo lasciata» (img di `hero-homepage/md`) | ⏳ aperto |
+| «dobbiamo decidere se partire da xs o da lg per le tavole... io partirei da xs» | ⏳ **decisione da confermare** |
+
+### Le due voci che restano, e perche' non le ho chiuse
+
+**Le tavole partono da xs.** Censito l'ordine di lettura dei set con asse `breakpoint` sulla
+sola page Section: **22 su 25 leggono `lg -> xs`**, cioe' il contrario di quello che l'utente
+preferisce; i tre gia' a posto sono quelli costruiti negli ultimi giorni (`hero/intro`,
+`.building-blocks/abstract-advantage`, `.atoms/carousel-b-item`). Lo sweep e' meccanico e a
+rischio zero sulla resa, ma **la prima variante di un set e' quella di default** — quella che
+esce quando qualcuno istanzia dal pannello Assets — quindi invertire l'ordine cambia il
+default di 22 famiglie. Serve un si' esplicito su quel punto prima di eseguire.
+
+**Il commento delle 08:17 su Data display** — «questa dovrebbe essere nera ma, non capisco il
+perche', se la cambio mi cambiano anche tutte le altre». Il pin cade a (112, 16) dentro
+`.building-blocks/list/item`, cioe' sulla **prima riga** (`family=check`), che misurata e' gia'
+conforme al kit: disco `#EEDC00` (`color/list/check-surface`), glifo `#1A1C1E`
+(`color/neutral/10`, come `010a-check-m.svg`), etichetta `#1A1C1E` via `Theme/text`. La
+seconda meta' della frase e' spiegata — sei varianti condividono `Theme/text`, quindi
+cambiarla le cambia tutte — ma **non si capisce quale elemento dovrebbe essere nero e non lo
+e'**. Da chiedere invece che da indovinare.
+
+
+### Chiusure e aperture del secondo giro (07/08, atti 146-148)
+
+**Chiusi**: ordine delle tavole (42 set, confermato dall'utente), bullet del `.list-check`,
+stati scuri dei bottoni (la voce di backlog era sbagliata: primary e secondary rendono identici
+in chiaro e in scuro), pop sulle anteprime lg, i tre slot di `abstract-advantage`, e il check
+«reggono anche in dark» sui 412 elementi di primo piano della sezione Abstract.
+
+**Aperti da questo giro**, in ordine di valore:
+
+- **Le voci di lista non seguono la rampa `pop`.** A lg col tema `pop` restano **16/24** dove il
+  kit rende **18**. Il carrier: l'etichetta veste lo stile `body/medium/regular`, che lega
+  `typography/body/size/medium` (Semantic, un modo solo). Il token giusto **esiste ed e'
+  orfano**: `component/list-item/font-size` (default 16 - pop 18), zero consumatori fra stili e
+  alias. Serve uno **stile di testo dedicato**, e prima va decisa l'interlinea: il kit ne rende
+  **due diverse** nei due contesti (`18/24` nella colonna advantage, `18/26` dentro
+  `box-editable-area`), quindi un token solo non basta e la domanda e' se sia il contenitore a
+  doverla portare.
+- **Il bullet in alto vale solo per `family=check`.** Le altre quattro famiglie della serie
+  (`arrow`, `file`, `icon`, `arrow-large`) sono classi diverse del kit e **non le ho misurate**:
+  hanno ancora `counterAxisAlignItems: CENTER`.
+- **Un frame sciolto al primo livello della page Section**: `concept A - mode-promo`
+  (12463:27528), l'istanza di prova dell'utente. Il cancello della tavola dice zero materiale
+  sciolto: va dentro una section o cancellata, ma e' roba sua e va chiesto.
+- **Il commento delle 08:17 su Data display** resta non capito (v. sopra).
+
+
+### Tipografia: check e riparazione (atti 150-152, 07/08)
+
+68 stili (58 testo, 6 colore, 2 effetto, 2 griglia), **48 firme distinte** fra quelli di testo risolvendo su 8 combinazioni. **Zero salti di tier.** La scala
+dei titoli e' ora allineata al kit ai quattro breakpoint (verificato in call separata, 4/4 per
+stile) e il duplicato `heading/large` = `heading/extralarge` non esiste piu':
+
+| stile | kit | stato |
+|---|---|---|
+| `heading/extralarge` (`h1`) | 28/42/0,19 -> 36/44/0,24 da md, peso 600 | ✅ |
+| `heading/large` (`.title-large`) | 28/42/0,19 costante, peso 700 | ✅ |
+| `heading/medium` (`h2`) | 24/36/0,16 -> 28/42/0,19 a lg, peso 700 | ✅ |
+
+**Aperto:**
+
+- **I 6 prezzi di `abstract/vol`** stanno ancora su `heading/large`, che e' uno stile di
+  titolo. Il kit da' `.price-currency` a **20/26 a xs e 24/26 a lg**, peso 600, e nessuno degli
+  stili `component/pricing/*` copre quella rampa (`price-detail-cent` e' 24/26 costante). Serve
+  **l'anatomia del prezzo** — intero, decimali, valuta — misurata su vol-01, non un
+  ripuntamento a occhio.
+- ⚠️ **La famiglia `component/link/*` va decisa per intera.** Nel kit **un link non ha una scala
+  tipografica propria**: `a` eredita la misura del contesto, cambiano solo decorazione e colore,
+  e non esistono `.link-xs`/`.link-sm`. Cinque dei sette membri (`xs`, `sm`, `sm-hover`, `lg`,
+  `lg-hover`) hanno consumatori **solo sulla tavola dei campioni**; `md` ne ha una cinquantina
+  veri. Ritirarne cinque su sette lascia una famiglia monca: o si ritira tutta ripuntando i
+  consumatori di `md`, o si tiene tutta e si documenta perche'. **Non e' una pulizia, e' una
+  decisione.**
+- **Otto stili con consumatori solo su Foundations**: i cinque `link/*` di cui sopra piu'
+  `heading/small-hover`, `body/extralarge/regular`, `component/note/regular`. La tavola dei
+  campioni **e' un consumatore legittimo**: cancellare lo stile lascia la riga come specimen
+  orfano, quindi ogni cancellazione va fatta **insieme** alla sua riga.
+- **Duplicati veri con entrambi i lati vivi** (da decidere, non da eseguire): `heading/small-hover`
+  = `card/phone-number-link`; `heading/large` = `offcanvas/title`; `table/caption` = `link/md` =
+  `object-related/heading` = `body/medium/semibold`; `table/caption-body` = `card/card-content-p`
+  = `body/medium/regular`; `button/label/xs` = `link/sm` (e la coppia hover).
+- **`component/drilldown/heading`**: 22/30 Bold **senza nessun legame**, e **22 non sta sulla
+  scala tipografica**. Da misurare dal kit prima di legarlo.
+- **`component/abstract/hero-subtitle`**: tre campi su cinque letterali.
+- **`component/card/phone-number-link` = `heading/small-hover`** a tutte e otto le
+  combinazioni: duplicato vero, da fondere o da giustificare.
+- Cinque coppie con **valori uguali e ruoli diversi** (`component/link/md` = `table/caption`,
+  `button/label/xs` = `link/sm`, ...): non vanno fuse, vanno **documentate**.
+- ⚠️ `typography/heading/*/medium` (Semantic) **salta ancora lo strato Responsive** e punta
+  dritto su Typography Variant. Va bene per i cinque stili che lo consumano — nessuno di loro
+  ha la rampa — ma e' una struttura che mente sul tier: se un domani uno di quei cinque dovesse
+  diventare responsive, il posto giusto e' gia' li' e nessuno se ne accorgera'.
+
+### Quando un token tipografico deve essere di componente (regola, 07/08)
+
+Uno **stile di testo e' esso stesso un token composito**, e ha un tier come una variabile:
+`heading/medium` e' un composito **semantico**, `component/button/label/xs` e' un composito **di
+componente**. Le due scale corrono in parallelo e si toccano in un punto solo: lo stile **lega**
+variabili, una per campo.
+
+Da qui la regola, in ordine di applicazione:
+
+1. **Il default e' semantico.** Un componente usa i token semantici finche' rende gli stessi
+   numeri. Uno *stile* di componente puo' esistere lo stesso, legando solo token semantici:
+   serve a dare un nome al **ruolo**, non a introdurre valori nuovi. E' il caso piu' frequente
+   e il piu' sano.
+2. **Si scende al tier di componente solo quando il valore e' una proprieta' del componente**,
+   cioe' quando deriva dalla sua geometria e fuori di li' non vuol dire niente. Esempio vero:
+   `component/button/label/md/line-height` = **46**, che e' l'altezza del bottone meno il
+   padding — non e' un gradino della scala tipografica e non deve entrarci.
+3. **Test operativo**: se sostituisci il token di componente con quello semantico, **cambia
+   qualcosa?** Se no, il token di componente e' un doppione: aggiunge un punto di manutenzione
+   e una possibilita' di divergenza, senza aggiungere informazione.
+
+⚠️ **Il test va fatto su ruolo + valore, non sul valore.** Indicizzando per firma risolta (8
+combinazioni) escono anche coppie che coincidono per caso — `component/accordion/indicator/size`
+= 24 come `typography/size/6` — e non sono doppioni: un indicatore non e' un corpo di testo.
+
+**Falliscono il test oggi (stesso ruolo, firma identica alle 8 combinazioni):**
+
+| token di componente | duplica |
+|---|---|
+| `component/abstract/subtitle/{font-size,line-height}` | `semantic/typography/body/{size,line-height}/large` |
+| `component/content-heading/{font-size,line-height,letter-spacing}` | `semantic/typography/heading/*/medium` |
+| `component/abstract/hero-heading/font-size` | `semantic/typography/heading/size/extralarge` |
+
+Nota: di `hero-heading` duplica **solo** la dimensione — l'interlinea e' 36 contro 42, ed e' una
+proprieta' vera del carosello. E' l'esempio migliore della regola: **il tier si decide per
+campo, non per token.**
+
+
+
+### Chiusura del 07/08 (atti 165-166)
+
+Tutti i commenti del 07/08 sono lavorati. Le due voci qui sopra:
+
+- **le tavole partono da xs** — confermato dall'utente ed eseguito;
+- **08:17** — chiuso su indicazione dell'utente, con la misura scritta nel thread.
+
+Gli altri, uno per uno, con l'esito nel thread del commento (`POST /v1/files/:key/comments`
+con `comment_id`): barra di progresso (atto 165), testo tagliato di `banner-campagna`,
+larghezza dei box di `advantage-specs`, casistiche nelle anteprime, tenuta in dark, slot
+gia' configurati, anteprime dei building block, spazio vuoto in Outcome, sbordamento di
+`Carousel servizi`, icone social.
+
+> **La REST non risolve un commento — e ora c'e' la prova, non l'impressione.** Otto forme
+> provate, tutte 404, ma il verdetto vale perche' un `POST` di risposta sullo stesso thread
+> risponde **200**: non e' il token, non e' il path base, l'endpoint non esiste. Risolvere
+> resta un'azione da interfaccia; su ogni thread c'e' la risposta con l'esito, quindi e' un
+> click.
+
+### Aperto da qui (misurato oggi, non congetturato)
+
+1. **La sottolineatura dei link in dark.** `.mode-dark a { text-decoration: underline }`
+   (`core.css:232`). Figma non lega `text-decoration` a una variabile, quindi non puo'
+   seguire il modo `Theme`: oggi va messa a mano nelle anteprime scure. E' l'unica cosa che
+   la famiglia `abstract-advantage` non regge in dark — tutto il resto e' legato e corretto.
+2. **Le icone social non vengono dalla library.** Cinque varianti su sei di
+   `.atoms/social-icons` sono vettori disegnati nel file; solo `mail` e' remota. Il kit usa
+   lo sprite (`503a-facebook-c`, `504a-Instagram-c`, `505a-twitter-c`, `506a-youtube-c`,
+   `507a-linkedin-c`) e nella library quelle icone non risultano: **da segnalare a chi
+   possiede la library.** I vettori restano finche' non ci sono — un segnaposto qui
+   peggiorerebbe la resa.
+3. **Code Connect: 18 template su un node-id che non risolve, 2 su un set ghost.** Censito
+   sui 163 template che puntano a questo file (143 sono a posto). Elenco e diagnosi in
+   `scratchpad/cc-node-id-morti.md`. **Undici dei diciotto sono un difetto solo**: stanno in
+   `code-connect/pagine/` e puntano a «Pagine di esempio», che e' stata svuotata — si
+   chiudono col cap. 5. Le quattro `hero-scheda-prodotto/*` sono invece **disallineate, non
+   morte**: la famiglia esiste, e' in «Deprecati» (atto 130), e basta ripuntare l'ancora.
+4. **Il glifo di pausa e' diverso per costruzione** — kit 15,5 di inchiostro (font `slick`),
+   library 15 (`dettaglio/057a-pause-m`). Non compensato di proposito; dichiarato sul
+   componente. Da decidere col team se allineare lo sprite o accettarlo.
+5. **`.atoms/carousel-arrows` rende 25,2** dove il kit misura **36×36** con 8 di stacco.
+   Trovato misurando `banner-campagna`; non toccato perche' il componente ha altri
+   consumatori.
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
