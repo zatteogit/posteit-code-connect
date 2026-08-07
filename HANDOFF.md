@@ -54,6 +54,34 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > `allowPreferredValuesOnly: false`, `Tile/Default · Content` pure). Sono scelte di
 > qualcuno: vanno riviste **con lui**, non sovrascritte. Elenco nell'atto 141.
 >
+> ### Chiusura del 07/08 — stato prima di popolare Section/Template/Pagine
+>
+> **Commenti Figma: 287 totali, 248 radici, 149 risolte, 99 aperte.** Delle 99, **87 sono
+> storiche** (2024-2025): il triage del 06/08 aveva verificato che la grande maggioranza punta a
+> id che **non risolvono piu'**, cioe' materiale cancellato. Le **12 del 07/08** sono quelle
+> vive, e stanno cosi':
+>
+> | | commento | stato |
+> |---|---|---|
+> | ✅ | 11:04 barra di progresso del carosello | fatto (atto 143) |
+> | ✅ | 12:22 · 12:23 focus ring su input e select | fatto (atto 164) |
+> | ◐ | 09:17 anteprime dei building block | fatto su `template-advantage` (atto 145); resta lo **sweep** sugli altri building block |
+> | ⏳ | 11:32 «devono reggere anche nella versione dark» | da fare: e' un check su tutta la sezione Abstract |
+> | ⏳ | 12:00 · 12:01 slot per i box di `advantage-specs` e per `advantage-detail-spec/riga` | da fare |
+> | ⏳ | 12:21 ×4 «testo tagliato» (`banner-campagna/p-small`), «sistemare» (Section, fuori dai bordi), «check» (icone social del Footer), «spazio vuoto» (sezione Outcome) | da fare, tutti su Section |
+> | ❓ | 08:17 «questa dovrebbe essere nera» (Data display) | il pin cade su una riga **gia' conforme al kit**: serve una parola dell'utente |
+>
+> **Chiuso in questo giro** (atti 142-164): il tema su fondo scuro, la barra del carosello, la
+> scala dei titoli allineata al kit ai quattro breakpoint, gli stili 68 → 57 e le variabili
+> tipografiche 146 → 130, i nomi sul vocabolario del kit, le etichette della tavola rigenerate
+> dai legami, l'asse `Icon Position` su `link/default`, il focus ring degli input, la mappa dei
+> token su Foundations.
+>
+> **Aperto in PIANO, in ordine:** l'anatomia del prezzo di `abstract/vol` (sblocca i 6 nodi
+> ancora su `heading/large`); `component/drilldown/heading` 22/30 fuori scala; i **cinque stili
+> di componente che reagiscono a `pop`** senza averne motivo nel kit; la tensione di modello sul
+> link-in-heading.
+>
 > ### Aperto, in ordine di valore
 >
 > - **Decisione da prendere con l'utente**: le tavole per breakpoint partono da **xs**
