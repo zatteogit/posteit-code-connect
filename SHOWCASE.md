@@ -337,6 +337,17 @@ motivo va scritto perché costa ore ritrovarlo.
 > più per cui il difetto dei riferimenti persi (§4) è caro: senza property esposte,
 > ogni testo costa una chiamata.
 
+> **Precisata dopo il giro dei sei gruppi, e la precisazione taglia il costo in due.**
+> L'unità di invalidazione è l'**istanza annidata**, non il singolo nodo: quindi i TEXT
+> che stanno **dentro la stessa istanza foglia** si scrivono tutti insieme (i cinque
+> campi del blocco prezzo passano in una chiamata sola), mentre due nodi in istanze
+> **sorelle** no — scrivere l'etichetta di una voce di lista invalida il prezzo, che è
+> in un altro ramo. E la traversata fresca **non aggira il problema**: dopo una
+> scrittura anche `walk()` dal frame di pagina esplode su `get_name`, perché gli array
+> `children` sono stantii. Corollario che fa risparmiare di più: **le property si
+> impostano PRIMA dell'`appendChild`**, mentre il nodo è ancora staccato — è l'unico
+> modo per configurare N istanze in una chiamata sola.
+
 ## 4-ter. La ricetta per costruire una pagina — da seguire, non da reinventare
 
 Otto passi. Chi ne salta uno produce una pagina che sembra giusta e non lo è.
@@ -419,6 +430,39 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > rese diverse. La prova non è il nome ma la classe che il kit applica: `a.link-lever`.
 > È la stessa lezione di `.btn-link` contro `button/text/*` (atto 16), su un'altra
 > famiglia.
+
+**Dal gruppo Homepage · Gamma · Brand** — 5 pagine
+- 🔴 **Manca la famiglia bottoni `on-dark`.** Sulla page Action ci sono
+  `button/default/on-light`, `button/icon/on-light`, `button/text/on-{white,light,brand}`
+  e nessun `on-*` scuro. Conseguenza misurata: `hero/intro concept=b` rende il primario
+  **blu su blu** dove il kit rende bianco su blu (`.mode-dark .btn-primary` → fondo
+  bianco, testo `#0047BB`; `.btn-default` → fondo trasparente, testo bianco; entrambi
+  h 52, raggio 30, padding 2/24). Era già in backlog come «10 istanze `on-dark` vive»:
+  ora ha anche una resa sbagliata visibile su cinque pagine.
+- 🔴 `hero-homepage` a lg è alto **485 contro i 507 del kit**, e la barra del carosello
+  sta **dentro** il pannello colorato invece che sotto (kit: pannello 1200×470 che
+  finisce a y=578, puntini a y=584, pausa a x=24).
+- 🔴 `Footer` non sa rendere il **piede minimo** — solo `footer-content-extra`, che è il
+  caso di `banner.shtml` e `login.shtml`. Aggirato nascondendo il primo `Row`
+  sull'istanza; la forma giusta è un BOOLEAN `mostra-blocco-link` default `true`, che
+  non tocca le 169 istanze esistenti.
+- 📐 `button-group/default` fissa «primario + text button», ma su `menu` e `gamma` il
+  `.btn-container` è **primario + `.btn-default`** (secondario: raggio 30, padding 2/24,
+  h 52 — non 2/16 senza raggio del text button). La scelta va esposta sul componente.
+- 📐 `.panel-cards-detailed` non ha una famiglia pubblica: l'unico riscontro è
+  `.building-blocks/card/details-content`, che si dichiara non autonomo.
+- ✅ `hero-homepage`: la CTA portava un'icona `+` che il kit non rende
+  (`.hero-h-scroll-element .btn` → zero `<svg>`). Corretto su tutte e 4 le varianti.
+- ✅ Creato `component/main/heading/margin-bottom` = 8 (`core.css:247-256`): è il gemello
+  di `component/hero/heading/margin-top`, che portava il `margin-top: 24` della **stessa
+  regola** mentre il `margin-bottom: 8` non era portato da nessuno — ed è il motivo per
+  cui il primo wrap di `#content-main` misurava 42 dove il kit dà 50.
+
+> **Difetto del kit da segnalare: `.bg-white` non esiste.** Zero regole in tutto il CSS
+> (`grep -rn '\.bg-white' assets-da/ --include=*.css` → 0, contro `.bg-cyan` a
+> `core.css:8032`), e infatti `.content-wrap.content-bg.bg-white` rende
+> `rgba(0,0,0,0)`. La classe è nel markup di `menu`, `a01` e altre. È la stessa
+> famiglia di `.prog-dots`: una classe che c'è nel markup e non dipinge niente.
 
 **Trappole API nuove, da aggiungere alla skill**
 
