@@ -1692,6 +1692,44 @@ stile) e il duplicato `heading/large` = `heading/extralarge` non esiste piu':
   ha la rampa — ma e' una struttura che mente sul tier: se un domani uno di quei cinque dovesse
   diventare responsive, il posto giusto e' gia' li' e nessuno se ne accorgera'.
 
+### Quando un token tipografico deve essere di componente (regola, 07/08)
+
+Uno **stile di testo e' esso stesso un token composito**, e ha un tier come una variabile:
+`heading/medium` e' un composito **semantico**, `component/button/label/xs` e' un composito **di
+componente**. Le due scale corrono in parallelo e si toccano in un punto solo: lo stile **lega**
+variabili, una per campo.
+
+Da qui la regola, in ordine di applicazione:
+
+1. **Il default e' semantico.** Un componente usa i token semantici finche' rende gli stessi
+   numeri. Uno *stile* di componente puo' esistere lo stesso, legando solo token semantici:
+   serve a dare un nome al **ruolo**, non a introdurre valori nuovi. E' il caso piu' frequente
+   e il piu' sano.
+2. **Si scende al tier di componente solo quando il valore e' una proprieta' del componente**,
+   cioe' quando deriva dalla sua geometria e fuori di li' non vuol dire niente. Esempio vero:
+   `component/button/label/md/line-height` = **46**, che e' l'altezza del bottone meno il
+   padding — non e' un gradino della scala tipografica e non deve entrarci.
+3. **Test operativo**: se sostituisci il token di componente con quello semantico, **cambia
+   qualcosa?** Se no, il token di componente e' un doppione: aggiunge un punto di manutenzione
+   e una possibilita' di divergenza, senza aggiungere informazione.
+
+⚠️ **Il test va fatto su ruolo + valore, non sul valore.** Indicizzando per firma risolta (8
+combinazioni) escono anche coppie che coincidono per caso — `component/accordion/indicator/size`
+= 24 come `typography/size/6` — e non sono doppioni: un indicatore non e' un corpo di testo.
+
+**Falliscono il test oggi (stesso ruolo, firma identica alle 8 combinazioni):**
+
+| token di componente | duplica |
+|---|---|
+| `component/abstract/subtitle/{font-size,line-height}` | `semantic/typography/body/{size,line-height}/large` |
+| `component/content-heading/{font-size,line-height,letter-spacing}` | `semantic/typography/heading/*/medium` |
+| `component/abstract/hero-heading/font-size` | `semantic/typography/heading/size/extralarge` |
+
+Nota: di `hero-heading` duplica **solo** la dimensione — l'interlinea e' 36 contro 42, ed e' una
+proprieta' vera del carosello. E' l'esempio migliore della regola: **il tier si decide per
+campo, non per token.**
+
+
 ## Backlog
 
 Costo S/M/L e priorità alta/media/bassa, stimati quando la voce emerge.
