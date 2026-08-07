@@ -9611,3 +9611,59 @@ istanze chiare non si muovono, perché il default della collection *è* `light`.
 > file: quelle 10 sono istanze di `on-light` **con il pin del modo scavalcato a `dark`**, che
 > è una cosa diversa e per giunta è la soluzione giusta già in uso. Il documento descriveva
 > un componente che non c'era.
+
+## Atto 143 — La barra del carosello: i numeri erano già scritti, e non erano stati applicati (07/08)
+
+Commento dell'utente: «la barra di progresso rende molto diversamente dal kit», pin su
+`.atoms/carousel-b` dentro `hero-homepage`.
+
+**La misura del kit era già nella descrizione del componente**, scritta il 06/08 dall'atto
+100, e diceva perfino la conclusione — *«servono TRE varianti, non quattro: due bande e
+un'isola»*. Non era stata applicata. Rimisurata dal DOM per non fidarmi di una nota
+(4 larghezze, hover con `page.hover` vero **più un caso positivo di controllo** che dimostra
+che l'hover si stava attivando), i numeri coincidono:
+
+| | xs 375 | sm 768 | md 992 | lg 1200 |
+|---|---|---|---|---|
+| spento | 16×13,2 | 46×8 | 46×6 | 46×8 |
+| attivo | **28**×13,2 | 46×8 | 46×6 | 46×8 |
+| hover | 16×13,2 | 46×8 | 46×6 | 46×8 |
+
+Raggio **13,2** costante, margini del `li` **8/8** a ogni larghezza, e l'**hover non cambia
+la misura, solo il colore** — Figma dava invece all'hover una larghezza diversa dal riposo
+(20 contro 14) a xs, cioè uno stato che il kit non rende.
+
+Figma aveva 14×10 e 20×10 a xs, 46×7 da sm, raggio 8, due bande su tre. Ora ha **12
+varianti** su `xs | sm-lg | md` — la partizione **non contigua** che `core.css` scrive in
+bande chiuse (`:7356` 0,5rem, `:7394` 0,375rem, `:7456` 0,5rem): sm e lg dicono lo stesso
+valore e md è l'eccezione **in mezzo**.
+
+> **Il riempimento progressivo non è un elemento: è uno sfondo.** Il kit lo fa con
+> `linear-gradient(90deg, #0047bb, N%, transparent N%)` scritto **inline dal JS** sul
+> bottone, insieme al bordo. Cercare `.prog-dots` — che la descrizione citava — porta fuori
+> strada: dentro l'hero quell'elemento non c'è, appartiene a un altro carosello e sotto 768
+> è `display:none`. La conseguenza sulla resa è quella che si vedeva: il fondo dell'attivo
+> in Figma era **bianco** (`color/display/surface/default`), mentre il gradiente lascia
+> **trasparente** tutto ciò che sta dopo N% — e su fondo scuro un pillolo bianco si nota.
+
+La riga dei puntini ora misura **172 a xs e 310 da sm**, come la `ul` del kit, e ci arriva
+dalla struttura invece che da una larghezza scritta a mano: gap **16** (gli 8+8 di margine
+del `li`) e **8 di padding** orizzontale sul contenitore, che è ciò che aggiunge il margine
+prima del primo e dopo l'ultimo. Prima erano 140 e 278 con gap 12.
+
+Raggio su `carousel/dot/radius` (Component) = 13,2, con scritto perché non sta sulla scala
+`radius/*`: supera la metà dell'altezza a ogni banda, cioè è «pillola piena».
+
+Aggiunta la banda `md` anche alla barra e ripuntata l'istanza `hero-homepage/breakpoint=md`,
+che stava sulla banda sm.
+
+> **Una misura scritta in descrizione non è una misura applicata**, e le due cose si
+> distinguono solo rileggendo il componente. Qui la descrizione conteneva la tabella giusta,
+> la partizione giusta e la raccomandazione giusta da un giorno intero, mentre il componente
+> continuava a rendere i numeri vecchi — e l'unico modo in cui la differenza è venuta fuori è
+> stato che qualcuno **ha guardato la board**.
+
+Non toccato: il bottone play/pausa. Nel kit è `.slick-autoplay-toggle-button`, 30×26,
+`#0047bb`, glifo 18×20, ed è posizionato in **assoluto fuori** dalla barra dei puntini
+(`left: 12px` a xs, `calc(50% - 576px)` a lg); modellarlo come fratello in riga è una
+semplificazione, ora **dichiarata nella descrizione** invece che implicita.

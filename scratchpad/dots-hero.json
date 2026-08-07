@@ -1,0 +1,524 @@
+
+== 375 ==
+{
+ "barra": {
+  "classi": "slick-dots-hero-progressive",
+  "w": 375,
+  "h": 24,
+  "display": "block",
+  "justifyContent": "normal",
+  "gap": "normal",
+  "padding": "0px"
+ },
+ "ul": {
+  "classi": "slick-dots",
+  "w": 172,
+  "h": 24,
+  "display": "inline-block",
+  "gap": "normal",
+  "padding": "0px",
+  "margin": "0px"
+ },
+ "nVoci": 5,
+ "voci": [
+  {
+   "classiLi": "slick-active",
+   "li": {
+    "w": 28,
+    "h": 9.19
+   },
+   "btn": {
+    "w": 28,
+    "h": 13.19,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "28px",
+    "height": "9.1875px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 16,
+    "h": 9.19
+   },
+   "btn": {
+    "w": 16,
+    "h": 13.19,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "16px",
+    "height": "9.1875px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 16,
+    "h": 9.19
+   },
+   "btn": {
+    "w": 16,
+    "h": 13.19,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "16px",
+    "height": "9.1875px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 16,
+    "h": 9.19
+   },
+   "btn": {
+    "w": 16,
+    "h": 13.19,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "16px",
+    "height": "9.1875px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 16,
+    "h": 9.19
+   },
+   "btn": {
+    "w": 16,
+    "h": 13.19,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "16px",
+    "height": "9.1875px"
+   }
+  }
+ ],
+ "controlliExtra": []
+}
+
+== 768 ==
+{
+ "barra": {
+  "classi": "slick-dots-hero-progressive",
+  "w": 372,
+  "h": 24,
+  "display": "block",
+  "justifyContent": "normal",
+  "gap": "normal",
+  "padding": "0px"
+ },
+ "ul": {
+  "classi": "slick-dots",
+  "w": 310,
+  "h": 24,
+  "display": "inline-block",
+  "gap": "normal",
+  "padding": "0px",
+  "margin": "0px"
+ },
+ "nVoci": 5,
+ "voci": [
+  {
+   "classiLi": "slick-active",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  }
+ ],
+ "controlliExtra": []
+}
+
+== 992 ==
+{
+ "barra": {
+  "classi": "slick-dots-hero-progressive",
+  "w": 562.33,
+  "h": 24,
+  "display": "block",
+  "justifyContent": "normal",
+  "gap": "normal",
+  "padding": "0px"
+ },
+ "ul": {
+  "classi": "slick-dots",
+  "w": 310,
+  "h": 24,
+  "display": "inline-block",
+  "gap": "normal",
+  "padding": "0px",
+  "margin": "0px"
+ },
+ "nVoci": 5,
+ "voci": [
+  {
+   "classiLi": "slick-active",
+   "li": {
+    "w": 46,
+    "h": 2
+   },
+   "btn": {
+    "w": 46,
+    "h": 6,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "2px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 2
+   },
+   "btn": {
+    "w": 46,
+    "h": 6,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "2px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 2
+   },
+   "btn": {
+    "w": 46,
+    "h": 6,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "2px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 2
+   },
+   "btn": {
+    "w": 46,
+    "h": 6,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "2px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 2
+   },
+   "btn": {
+    "w": 46,
+    "h": 6,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "2px"
+   }
+  }
+ ],
+ "controlliExtra": []
+}
+
+== 1200 ==
+{
+ "barra": {
+  "classi": "slick-dots-hero-progressive",
+  "w": 679,
+  "h": 24,
+  "display": "block",
+  "justifyContent": "normal",
+  "gap": "normal",
+  "padding": "0px"
+ },
+ "ul": {
+  "classi": "slick-dots",
+  "w": 310,
+  "h": 24,
+  "display": "inline-block",
+  "gap": "normal",
+  "padding": "0px",
+  "margin": "0px"
+ },
+ "nVoci": 5,
+ "voci": [
+  {
+   "classiLi": "slick-active",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  },
+  {
+   "classiLi": "",
+   "li": {
+    "w": 46,
+    "h": 4
+   },
+   "btn": {
+    "w": 46,
+    "h": 8,
+    "backgroundColor": "rgb(144, 145, 148)",
+    "borderRadius": "13.2px",
+    "opacity": "1",
+    "transition": "all"
+   },
+   "liStile": {
+    "marginLeft": "8px",
+    "marginRight": "8px",
+    "width": "46px",
+    "height": "4px"
+   }
+  }
+ ],
+ "controlliExtra": []
+}
