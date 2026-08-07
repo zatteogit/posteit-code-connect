@@ -806,6 +806,68 @@ per pagina. `mode-light`/`mode-dark` è la collection **`Theme`**, non un asse.
 > `bg-color-custom-0N` (**4096×470**, usato da tutte e cinque le pagine b) con
 > `.picture-pattern` (**940×470**, quello davvero commentato via).
 
+## I template dell'intro, e cosa tiene un override (07/08, atto 134)
+
+Direttiva dell'utente: **su CMS le casistiche di intro sono template**, quindi si
+**scambiano**, non si compongono a mano; e **switchando breakpoint non si deve perdere
+niente, immagini comprese**. Costruito `.building-blocks/abstract-advantage` **12415:18271**
+— `template` (base · elenco · elenco-np · tabella · boxed) × `breakpoint` (xs · sm · md-lg),
+15 varianti, colonna `template-advantage` **12413:40** con le 4 anteprime per modo. Nello
+slot `Advantage` delle 9 varianti di `hero/intro` c'è ora un'**istanza**; il `btn-container`
+fratello è sparito perché nel kit il bottone è una **cella della stessa `.row`**.
+
+Misure dal DOM (8 pagine × 4 larghezze, `scratchpad/allineamento.json`) — non ri-derivare:
+**solo `elenco` rifluisce**, a md (`col-xs-12 col-md-8` lista + `col-xs-6 col-md-4` prezzo +
+`col-xs-6 col-md-12` bottone); `boxed` cambia solo la larghezza della prima cella
+(`col-sm-12 col-md-10`); `base`, `elenco-np`, `tabella` sono a colonna piena. `h1` e
+sottotitolo sono **`center` a xs** su tutte e undici le pagine e `start` da 768. Due
+variabili nuove, **al netto del gutter** perché le celle Bootstrap misurano 12+12 in più:
+`component/abstract/advantage/price-width` (163,5 · 193 · 163,4 · 202,3) e
+`.../specs-max-width` (351 · 410 · 444,6 · 541,8) — frazioni di una riga **annidata** dentro
+`col-sm-7`, quindi fuori da `tech/grid/width/*`.
+
+> **La property è la garanzia, il nome è la rete.** L'esposizione di una proprietà
+> **annidata** non è scriptabile (`componentPropertyReferences` accetta solo `visible`,
+> `characters`, `mainComponent`). Ma un esperimento — override, scambio di variante,
+> rilettura — mostra che gli override su istanze annidate **sopravvivono** al cambio di
+> `breakpoint` *e* di `template` anche quando il percorso cambia: Figma li ritrova **per
+> nome**. L'immagine invece si perdeva, perché `photo` stava a tre profondità diverse.
+> Normalizzata a **`col-picture > pic-holder > picture > photo`** in tutte e nove (e
+> `picture > circle-holder > circle` dove l'alone c'è), l'override tiene. Il modo di saperlo
+> non è leggere la documentazione: è scrivere un override e scambiare la variante.
+
+> **Un vincolo `MAX` conserva l'offset dal fondo mentre il genitore si ridimensiona, non
+> mentre cresce l'ALTEZZA del nodo.** Con l'altezza legata a una variabile per modo la foto
+> di Concept B cresceva verso il basso da una `y` fissa e finiva 240px sotto la colonna.
+> Rimedio generale: un contenitore ad **altezza costante** (il massimo) ancorato in basso,
+> con auto-layout allineato a `MAX` — il contenuto cresce verso l'alto e il fondo non si
+> muove a nessun modo.
+
+> **Il blu che nessuna proprietà del nodo dichiara è un LEGAME, non una vernice.**
+> `boundVariables` di un TEXT può portare **sia** `fills` **sia** `textRangeFills`, e vince
+> il secondo. Nessuna API di scrittura lo nomina: `setRangeBoundVariable` non accetta
+> `fills`, `setBoundVariable('textRangeFills', …)` risponde *Unknown field*, e `setRangeFills`
+> con una vernice ri-legata (costruita a mano, non `t.fills` che è un proxy in sola lettura)
+> **tiene sulle istanze e viene annullata sulle main dentro un COMPONENT_SET**. Una scrittura
+> che torna indietro non è un no-op: è un'altra scrittura che vince.
+
+> **`scrollIntoView()` scorre OGNI antenato scrollabile, e `overflow:hidden` è scrollabile
+> per programma.** Portare in viewport un'immagine `loading=lazy` lasciava la sezione di
+> Concept B scorsa di (89, 87), e ogni offset del contenuto usciva spostato di altrettanto —
+> `.container` a `dx=−71`, cioè fuori dal suo genitore. `window.scrollTo(0,0)` non basta: va
+> azzerato `scrollLeft`/`scrollTop` di **ogni** nodo. Ci avevo costruito sopra una diagnosi
+> da 89px inesistente.
+
+> **Uno scarto misurato batte uno scarto visto, anche quando è l'occhio a chiedere il
+> confronto.** Delle cinque differenze elencate guardando due PNG ridotti, **tre non
+> esistevano**: la foto di Concept A era esatta al pixel e le altezze diverse erano contenuto
+> diverso. Il controllo visivo serve a **scegliere dove misurare**, non a emettere il
+> verdetto.
+
+**Trappola nota**: clonare una variante che contiene uno **SLOT** produce un **FRAME** — le
+tre `sm` di `hero/intro` avevano perso il punto d'innesto in silenzio. `createSlot()` è un
+metodo del COMPONENT e restituisce un nodo **senza auto-layout e con un fill bianco**.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

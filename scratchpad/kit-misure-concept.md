@@ -208,3 +208,46 @@ in B non c'è mai. Quindi «in Concept A il prezzo è blu» è vero per tre pagi
 quattro che hanno un prezzo, e **falso su `a01-elenco`**: è una scelta di pagina
 correlata al concept, non una firma del concept. La riga corrispondente in
 `ASSET-GRAFICI.md` va letta con questa correzione.
+
+## 5. Le celle di `.abstract-advantage` — i cinque template (07/08)
+
+Sonda `scratchpad/sonda-allineamento.mjs` → `scratchpad/allineamento.json`, 8 pagine ×
+375·768·992·1200. Le misure sono **box di cella** (`col-*`, gutter 12+12 inclusi).
+
+| template | celle | 375 | 768 | 992 | 1200 |
+|---|---|---|---|---|---|
+| `base` (a04, b05) | `col-sm-12` | 375 | 434 | 562,3 | 582 |
+| `elenco` (a01, a06, b01) | `col-xs-12 col-md-8` lista | 375 | 434 | 374,9 | 452,7 |
+| | `col-xs-6 col-md-4` prezzo | 187,5 | 217 | 187,4 | 226,3 |
+| | `col-xs-6 col-md-12` bottone | 187,5 | 217 | 562,3 | 679 |
+| `elenco-np` (a02, b02) | `col-xs-12` ×2 | 375 | 434 | 562,3 | 679 |
+| `tabella` (a03, b03) | 4 righe + btn, `col-sm-12` | 375 | 434 | 562,3 | 582 |
+| `boxed` (a05, b04) | `col-sm-12 col-md-10 advantage-specs` | 375 | 434 | 468,6 | 565,8 |
+| | nota + bottone, `col-sm-12` | 375 | 434 | 562,3 | 679 |
+
+**Solo `elenco` rifluisce**, e a **md**: a xs·sm la lista prende la riga e prezzo/bottone si
+dividono quella sotto; da md lista 8/12 e prezzo 4/12, bottone a tutta larghezza sotto.
+`boxed` cambia solo la larghezza della prima cella. `.advantage-specs` è `display:flex`
+(core.css:11625), quindi le tre pillole stanno affiancate a tutte le larghezze.
+
+Altezza della cella bottone: **60 · 52 · 84 · 84** nelle pagine `elenco` (`mt-md-3`), cioè
+`8+36+16` a xs, `8+36+8` a sm e `24+52+8` da md. Nelle pagine con `mt-3` la cella fa 68 già
+a sm: **è un'utility di pagina**, non una regola del template.
+
+### Allineamento
+
+`h1` e `.abstract-subtitle` sono **`text-align: center` a 375** su tutte e undici le pagine,
+`start` da 768. Sembrano allineati a sinistra negli screenshot perché le due righe del
+sottotitolo sono lunghe quasi uguali e il rientro di centratura vale una manciata di pixel.
+`.abstract-advantage` è sempre `start`. Il `.btn-container` è **centrato a xs** in a02, a03,
+a04, a05, b01 e b05, e **a sinistra** in a01 e a06: scelta di pagina.
+
+## 6. Trappola della sonda
+
+`scrollIntoView()` — usato per far decodificare le `<img loading="lazy"` — scorre **ogni
+antenato scrollabile**, e `overflow:hidden` è scrollabile per programma. In Concept A non
+succede niente (`overflow:visible`); in Concept B la **sezione stessa** resta scorsa, e ogni
+offset del contenuto esce spostato della stessa quantità (misurato: 89 orizzontali e 87
+verticali). `window.scrollTo(0,0)` non la rimette a posto: va azzerato `scrollLeft` e
+`scrollTop` di ogni nodo. Vale per `sonda-concept.mjs`, che ha questo difetto — usare
+`sonda-concept2.mjs`.

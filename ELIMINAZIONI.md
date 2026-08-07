@@ -8971,3 +8971,145 @@ Aggiunte infine le **cinque casistiche di contenuto** dello slot come blocchi d'
 (`base` · `elenco` · `elenco-np` · `tabella` · `boxed`), ciascuna con la sua ancora di
 griglia. Non possono stare *dentro* le anteprime: il contenuto di uno slot in un'istanza è
 read-only via Plugin API, quindi si trascinano a mano.
+
+## Atto 134 — Il confronto visivo, e i template che il CMS chiama tali (07/08)
+
+Richiesta dell'utente, in due tempi: «se fai un controllo visivo, gli errori sono
+evidenti»; e poi, mentre il confronto era in corso, «le casistiche di intro elencate dal
+kit sono **template**, quindi non è corretto usare il contenuto come esempio + slot,
+bisogna poter **swappare**» e «per evitare che switchando da un breakpoint all'altro si
+perdano i contenuti (comprese le immagini), devono essere inserite correttamente tutte le
+**properties**».
+
+### 1. Il confronto, e i due errori che c'erano davvero
+
+Kit renderizzato d'elemento (`#content-abstract`) a 375·768·992·1200 su `a01-elenco`,
+`a06-promo`, `b01-elenco`, contro le quattro anteprime per modo. Degli scarti che
+*sembravano* evidenti a occhio, **due erano miei e uno era dello screenshot**:
+
+- **Concept B, la foto 200px troppo in basso** a md-lg (100 a sm). Vero, e grosso: nel kit
+  la foto riempie tutta la metà destra, nella board stava rannicchiata in fondo. Causa:
+  l'altezza è legata a una variabile per modo (270·370·470·470) e il vincolo `MAX`
+  conserva l'offset dal fondo **mentre il genitore si ridimensiona**, ma quando cresce
+  l'**altezza** il nodo cresce verso il basso da una `y` fissa. Rimedio: `pic-holder` ad
+  altezza **costante** (470, il massimo) ancorato in basso, auto-layout verticale allineato
+  a `MAX` — la foto cresce verso l'alto e il fondo resta fermo a **qualunque** modo.
+  Verificato in call separata: scostamento dal fondo della sezione 0·0·0 a sm·md·lg e 8 a
+  xs, identici al kit.
+- **Le voci della lista rese in blu** dove il kit dice `#1a1c1e` (§3).
+- **«Il titolo e il sottotitolo a xs dovrebbero essere a sinistra»**: falso. Il computed
+  dice `center` su **tutte e undici** le pagine a 375, e `start` da 768. Sembravano
+  allineati a sinistra perché le due righe del sottotitolo sono lunghe quasi uguali e il
+  rientro di centratura vale 6px.
+
+> **Uno scarto misurato batte uno scarto visto, anche quando è l'occhio a chiedere il
+> confronto.** Delle cinque differenze che avevo elencato guardando due PNG ridotti, tre
+> non esistevano: la foto di Concept A era esatta al pixel (`daRiga` −75,6 · −50 · −100 e
+> cerchio a 20,4/20 · −70/40 · −70/−10), e le altezze diverse erano **contenuto diverso**,
+> non geometria diversa. Il controllo visivo serve a **scegliere dove misurare**, non a
+> emettere il verdetto.
+
+> **`scrollIntoView()` scorre OGNI antenato scrollabile, e `overflow:hidden` è scrollabile
+> per programma.** La sonda del 06/08 portava l'immagine in viewport per farla decodificare
+> (sono `loading=lazy`): in Concept A non succedeva niente (`overflow:visible`), in Concept
+> B la **sezione stessa** restava scorsa di (89, 87) e ogni offset del contenuto usciva
+> spostato di altrettanto — `.container` a `dx=−71`, cioè fuori dal suo genitore. Ci avevo
+> costruito sopra una diagnosi da 89px che non esisteva. `window.scrollTo(0,0)` non basta:
+> va azzerato `scrollLeft`/`scrollTop` di ogni nodo.
+
+### 2. I cinque template, misurati e costruiti
+
+Misura dal DOM delle celle di `.abstract-advantage > .row` su 8 pagine × 4 larghezze
+(`scratchpad/sonda-allineamento.mjs` → `allineamento.json`), da non ri-derivare:
+
+| template | celle | riflusso |
+|---|---|---|
+| `base` | 1× `col-sm-12` col solo btn-container | nessuno |
+| `elenco` | `col-xs-12 col-md-8` lista + `col-xs-6 col-md-4` prezzo + `col-xs-6 col-md-12` bottone | **a md** |
+| `elenco-np` | `col-xs-12` lista + `col-xs-12` bottone | nessuno |
+| `tabella` | 4 righe `col-sm-12` + bottone | nessuno |
+| `boxed` | `col-sm-12 col-md-10 advantage-specs` + nota + bottone | **a md**, solo la larghezza |
+
+Costruito **`.building-blocks/abstract-advantage` (12415:18271)**, `template` (5) ×
+`breakpoint` (xs · sm · md-lg) = **15 varianti**, nella colonna `template-advantage`
+(12413:40, page Section) con le 4 anteprime per modo. Nello slot `Advantage` delle 9
+varianti di `hero/intro` ora c'è un'**istanza** di `template=elenco`, e il vecchio
+`btn-container` fratello è sparito: nel kit il bottone è una **cella della stessa `.row`**.
+
+Due variabili nuove, perché sono frazioni di una riga **annidata** dentro `col-sm-7` e
+quindi non stanno in `tech/grid/width/*`, che poggia sul container:
+`component/abstract/advantage/price-width` (163,5 · 193 · 163,4 · 202,3) e
+`component/abstract/advantage/specs-max-width` (351 · 410 · 444,6 · 541,8), **al netto del
+gutter**: le celle Bootstrap misurano 12+12 in più, e senza quella sottrazione il filetto
+`border-md-left` cadeva 24px troppo a sinistra.
+
+> **Tre bande dove il riflusso ne chiederebbe due.** `elenco` rifluisce a **md**, quindi
+> `xs-sm | md-lg` basterebbe — ma il `.btn-container` cambia fra xs e sm anche dove il
+> template non rifluisce (a xs margine sotto 8 e testo centrato, da sm margine 0 e testo a
+> sinistra). L'asse segue allora le stesse tre bande di `hero/intro`, così le due famiglie
+> si accoppiano una a una. La centratura del bottone a xs resta una scelta di **pagina**
+> (a01 e a06 lo tengono a sinistra, le altre lo centrano): override a mano, non asse.
+
+Corretto per strada anche il **fratello mancante**: le tre varianti `sm` di `hero/intro`
+erano state clonate dalle `md-lg`, e **clonare uno SLOT produce un FRAME** — un terzo della
+famiglia aveva perso il punto d'innesto senza che niente lo dicesse. Ricreato con
+`createSlot()`, che è un metodo del COMPONENT e restituisce un nodo **senza auto-layout e
+con un fill bianco**: vanno rimessi tutti e due a mano.
+
+### 3. Il blu che nessuna proprietà del nodo dichiara — dove si può scrivere e dove no
+
+`.building-blocks/list/item` porta **due** legami di colore sullo stesso TEXT:
+`boundVariables.fills` → `color/neutral/10` (#1a1c1e) e `boundVariables.textRangeFills` →
+`color/interaction/default/label/enabled` (#0047BB). **Vince l'intervallo**, e si vede solo
+con `getStyledTextSegments(['fills'])`.
+
+Non è una vernice: è un **legame**. `setRangeFills` scriveva un colore che il legame
+ri-risolveva subito — per questo ogni verifica in call separata mostrava il valore di
+prima. Provate e scartate tre strade: `setRangeBoundVariable` non accetta il campo `fills`
+(solo font/spaziature); `setBoundVariable('textRangeFills', …)` risponde *Unknown field*;
+e passare `t.fills` (un proxy in sola lettura) lascia in piedi il vecchio record.
+Costruendo la vernice a mano e ri-legandola con `setBoundVariableForPaint`, la scrittura
+**tiene sulle istanze e viene annullata sulle main dentro un COMPONENT_SET** — verificato
+due volte in call separate, con le stesse sette varianti che tornano. Le 7 main restano
+**da chiudere a mano nell'editor**; le 23 istanze dentro i template sono corrette, quindi
+l'intro rende giusto.
+
+> **Una scrittura che torna indietro non è un no-op: è un'altra scrittura che vince.**
+> Cercare il difetto in `setRangeFills` ha bruciato tre tentativi; la risposta stava in
+> `boundVariables`, cioè in un campo che nessuna delle API di scrittura nomina.
+
+### 4. Le properties, e la prova che le properties non bastano
+
+`Titolo` e `Sottotitolo` sono ora **TEXT property** del set `hero/intro`, riferite dai nodi
+`h1` e `abstract-subtitle` di tutte e nove le varianti. Per `Voce 1…4` e `CTA` la strada è
+chiusa: sono dentro **istanze annidate** che espongono già `label#…` e `Label Text#…`, ma
+`componentPropertyReferences` accetta solo `visible`, `characters` e `mainComponent` —
+**l'esposizione di una proprietà annidata non è scriptabile**.
+
+Allora la domanda vera è un'altra, e si risponde con un esperimento invece che con una
+regola. Istanza usa-e-getta, tre override (voce di lista, etichetta CTA, immagine),
+scambio di variante, rilettura:
+
+- override su istanze annidate: **sopravvivono** al cambio di `breakpoint` *e* di
+  `template`, anche quando il percorso del nodo cambia (`row > list-check` a xs contro
+  `list-check` a md-lg). Figma li ritrova **per nome**;
+- l'immagine: sopravviveva **solo dopo** aver reso unica la catena. `photo` stava a tre
+  profondità diverse — `col-picture > photo` a xs, `pic-holder > photo` in B,
+  `pic-holder > picture > photo` in A. Normalizzata ovunque a
+  **`col-picture > pic-holder > picture > photo`** (e `picture > circle-holder > circle`
+  dove l'alone c'è), a geometria invariata: tutti gli invarianti riletti in call separata;
+- cambiando **concept** l'override d'immagine si perde. È coerente col kit — a·a-promo·b
+  usano file diversi — ma va detto.
+
+> **La property è la garanzia, il nome è la rete.** Dove la property si può dichiarare, si
+> dichiara; dove l'API non lo permette, quello che tiene l'override è **l'identità del
+> percorso**, e allora l'igiene dei nomi smette di essere estetica e diventa il meccanismo.
+> Il modo di saperlo non è leggere la documentazione: è scrivere un override e scambiare la
+> variante.
+
+### 5. Ordine
+
+La colonna nuova ha portato il frame interno a 7492 e la sezione **Abstract** ne misurava
+6861: il contenuto sbordava di 711 e finiva **sotto** «Applicative». Sezione rifilata a
+7652×13437 (margine 80 su quattro lati) e la fila ricollocata: 10 sezioni, gutter **200**
+esatto fra tutte, tutte a `y=0`, ordine alfabetico con «Deprecati» in coda.
