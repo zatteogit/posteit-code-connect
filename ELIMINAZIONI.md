@@ -9401,3 +9401,56 @@ contigua già registrata (`core.css:7356 / :7394 / :7456`): sm e lg uguali, md d
 `advantage-detail-spec-boxed`, cioè **la stessa struttura** dell'intro `boxed` che abbiamo
 appena costruito; e le varianti misurano 1281/1199/991/360 dove i breakpoint dicono
 1200/992/768/375. Due voci nuove, non chiuse qui.
+
+## Atto 140 — Le property degli slot, e la terza volta che ci ricasco (07/08)
+
+Direttiva dell'utente: «gli slot sono uno strumento molto potente ma assicuriamoci di
+usarlo correttamente: nelle proprietà si possono regolare il numero di elementi minimi e
+massimi e gli elementi preferiti e ammessi».
+
+### Che cosa il Plugin API espone davvero
+
+Chiesto all'API invece di indovinare: `editComponentProperty` con un payload sbagliato
+elenca le chiavi ammesse. Su una property di tipo SLOT sono **quattro**:
+
+| campo | scrivibile da script |
+|---|---|
+| `name` | ✅ |
+| `description` | ✅ |
+| `defaultValue` | ✅ |
+| `preferredValues` | ✅ |
+| minimo / massimo di elementi | ❌ respinto (`minimum`, `maximum`, `minCount`, `maxCount`, `minItems`, `maxItems`, … tutti *Unrecognized key*) |
+| «elementi ammessi» separati dai preferiti | ❌ (`allowedValues` respinto) |
+
+Quindi la metà scriptabile è stata fatta, e per l'altra metà è stato scritto **l'intento**
+dove si può scrivere.
+
+### Fatto
+
+- **`preferredValues` su 32 property SLOT su 37**, ricavati non da quello che immaginavo ma
+  da **quello che lo slot contiene davvero**: per ogni property si raccolgono i main delle
+  istanze presenti in tutte le varianti, e quelli diventano i preferiti. Le cinque rimaste
+  senza sono quelle il cui contenuto è testo libero (`Modal · Body`, `Tile/Default ·
+  Details`, `tile/field · Label` e `· Value`, `accordion/item · Content`): lì un preferito
+  sarebbe una bugia.
+- **Descrizione su ogni slot** che dice che cosa ci va, e su 12 anche **quanti** —
+  `hero/intro · Advantage` esattamente 1 (le cinque casistiche sono alternative, non
+  cumulabili), `breadcrumbs · Items` da 2 a 4 (misurato: 2 su vol-01, 3 sulle pagine
+  concept), `tab/tab` e `toggle/group` almeno 2, e così via — **con scritto che il limite
+  numerico va messo a mano nell'editor**, così chi lo imposta sa quale numero mettere.
+
+### E la trappola, per la terza volta
+
+Le tre varianti `lg` di `hero/intro`, nate il giro prima clonando le `md-lg`, avevano un
+**FRAME** al posto dello SLOT. È la trappola già scritta due volte — *clonare una variante
+che contiene uno SLOT produce un FRAME* — e non l'ho vista perché **niente la mostra**: lo
+swap dell'istanza dentro continuava a funzionare, la resa era identica, e le anteprime
+erano giuste. L'ha trovata il censimento delle property, cioè uno strumento che guarda il
+**contratto** invece del risultato.
+
+> **Un difetto che non cambia la resa non si trova guardando la resa.** Le tre varianti
+> rendevano bene e sarebbero arrivate a un designer senza punto d'innesto: lo slot non è una
+> cosa che si vede, è una cosa che si *usa*, e l'unico modo di accorgersene prima è
+> interrogare la property. Il ciclo «misura → cambia → ri-misura» copre ciò che rende; per
+> ciò che non rende serve un censimento del contratto, e va fatto **dopo ogni clonazione di
+> variante**.
