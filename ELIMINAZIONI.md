@@ -10346,3 +10346,49 @@ campi. E `component/link/large` smette di vivere solo sulla tavola dei campioni.
 > coincidono perché ho sovrascritto lo stile sull'istanza, ma la coincidenza non è strutturale:
 > se domani `.btn-link` cambia misura, questa istanza non deve seguirlo. Il modello giusto è un
 > componente distinto per il link-in-heading. → PIANO.
+
+## Atto 159 — Le variabili tipografiche, e i quattro salvati dal terzo carrier (07/08)
+
+«Abbiamo sistemato gli stili ma è rimasta un bel po' di sporcizia.» Vero, ed era in buona parte
+**sporcizia che avevo appena prodotto io**: sistemare gli stili lascia orfani i token che quegli
+stili tenevano vivi.
+
+**146 variabili tipografiche** (40 primitive · 51 Semantic · 29 Responsive · 16 Typography
+Variant · 10 Component). Candidate orfane al primo giro — zero alias entranti, zero stili:
+**25**.
+
+> **Poi ho interrogato il terzo carrier, e ne ha salvate quattro.** «Zero riferimenti» è una
+> frase vera solo dei portatori che hai interrogato, e i portatori sono **tre**: alias, stili e
+> **nodi**. `component/hero/heading/margin-top` risultava orfano da alias e da stili, ed è
+> legato su **33 nodi** di Section — cancellarlo avrebbe spostato il margine dell'h1 di tutte le
+> intro. Con lui si sono salvati `component/content-heading/{font-size,line-height}` e
+> `component/list-item/font-size`, legati per nodo sulle righe della tavola dei campioni.
+
+**Cancellate otto**, tutte orfane su tutti e tre i carrier e tutte orfanate dal lavoro sugli
+stili:
+
+| variabile | orfanata da |
+|---|---|
+| `offcanvas/title/{font-size,line-height,letter-spacing}` | la fusione di `component/offcanvas/title` in `heading/large` (atto 154) |
+| `component/abstract/hero-subtitle/{font-size,line-height}` | la cancellazione di quello stile (atto 153) |
+| `variant/heading/{size,line-height,letter-spacing}/large` | `heading/large` reso costante, quindi senza ramo pop (atto 152) |
+
+### Quello che NON ho cancellato, e perché
+
+- **Otto primitive inutilizzate** (`typography/size/{4,7,11,12,14,15,16}`, `line-height/6`). Una
+  primitiva è un **gradino di una scala**, non un token con consumatori: togliere i gradini
+  liberi rompe la scala come scala, e il prossimo valore fuori tabella sembrerà legittimo.
+  Restano.
+- **`component/abstract/advantage/{font-size,line-height}`** (16→18, 24→26): orfane oggi, ma
+  sono **il carrier giusto** per la voce di lista dell'advantage, che è una voce di PIANO
+  aperta. Cancellarle vorrebbe dire ricrearle fra due giorni.
+- **`component/content-heading/letter-spacing`**: orfana, ma le sue due sorelle sono vive per
+  nodo. Togliere un terzo di una tripletta lascia una struttura peggiore di quella che pulisce.
+- **`semantic/typography/body/{size,line-height}/large`**: è la fascia Responsive di `body/large`,
+  oggi scavalcata dal token Semantic esattamente come lo era quella di `medium` prima dell'atto
+  152. È il posto dove andrà la rampa se il kit ne ha una: da misurare, non da cancellare.
+
+> **La differenza fra sporcizia e struttura non è il numero di consumatori.** Quattro di queste
+> hanno zero consumatori *e vanno tenute*, e otto ne hanno zero *e vanno tolte*: quello che
+> distingue è se il vuoto è un residuo di qualcosa che è morto o **il posto preparato per
+> qualcosa che deve arrivare**.
