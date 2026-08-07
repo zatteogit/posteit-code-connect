@@ -9667,3 +9667,36 @@ Non toccato: il bottone play/pausa. Nel kit è `.slick-autoplay-toggle-button`, 
 `#0047bb`, glifo 18×20, ed è posizionato in **assoluto fuori** dalla barra dei puntini
 (`left: 12px` a xs, `calc(50% - 576px)` a lg); modellarlo come fratello in riga è una
 semplificazione, ora **dichiarata nella descrizione** invece che implicita.
+
+## Atto 144 — Gli stili di testo c'erano, e il peso era sbagliato da sempre (07/08)
+
+Commento: «perché non sono stati usati gli stili di testo? hai contemplato anche la variante
+pop su lg?». Due domande, due risposte diverse.
+
+**Gli stili esistevano**, con il nome esatto del lavoro — `component/abstract/hero-heading` e
+`component/abstract/subtitle` — e legavano **le stesse identiche variabili** che i 24 nodi si
+portavano addosso. Il carrier era quello sbagliato e basta: la tipografia va su uno **stile**,
+che a sua volta lega variabili, non su binding per nodo (che è un bypass del carrier che
+dovrebbe governarla). Applicati ai 24 nodi: dimensione, interlinea e spaziatura **non si sono
+mosse di un decimo**.
+
+> **Si è mosso il peso, ed è il motivo per cui valeva la pena farlo.** I nodi erano **Bold**,
+> lo stile è **Semi Bold**, e il kit misura `font-weight: 600` su tutte le pagine concept —
+> cioè Semi Bold. Un difetto invisibile a qualunque censimento sui token, perché il peso non
+> era legato a niente: stava scritto sul nodo. Mettere il carrier giusto non è igiene, è il
+> modo in cui il difetto viene fuori.
+
+**La variante pop a lg**: no, non era contemplata. `component/abstract/hero-heading/*` a lg
+portava **48 / 56 / 0,32 come letterali**, che sono i valori *pop*. Il sottotitolo era già
+stato sistemato (atto 129) e l'heading era rimasto indietro. Ora i tre token a lg **aliasano**
+`variant/heading/{size,line-height,letter-spacing}/extralarge`, che risolvono 28/42/0,19 a
+`default` e 48/56/0,32 a `pop` — i valori del kit (`core.css:14383-14392`, `h1/.title-extralarge`).
+
+Il set `hero/intro` è pinnato `Typography Variant=pop` (tutte e 11 le pagine concept sono
+`display-pop`), quindi la resa è **identica**: 48/56/0,32 prima e dopo, verificato in call
+separata sulle tre varianti lg e sull'anteprima lg scura. Cambia il caso che prima non
+esisteva — una intro su pagina non-pop, che ora scende a 28/42 invece di restare a 48.
+
+Guardia dello script: rifiuta di scrivere se il valore `pop` della sorgente non coincide col
+letterale che sta sostituendo. Consumatori censiti prima: **zero alias entranti**, un solo
+stile.
