@@ -18,6 +18,46 @@ Slots came out of public beta with a GA launch that added `'SLOT'` as a componen
 property type and `slotSettings` to `addComponentProperty()` /
 `editComponentProperty()`. The Plugin API supported them throughout the beta too.
 
+## `slotSettings`: the write shape, and how to find a field you cannot guess
+
+The five fields, exactly as the editor's *Settings* panel labels them:
+
+| panel | API |
+|---|---|
+| Minimum layers | `minChildren` (`null` = none) |
+| Maximum layers | `maxChildren` (`null` = none) |
+| Only allow preferred instances | `allowPreferredValuesOnly` |
+| By default, display empty slot | `displayEmptyByDefault` |
+| By default, fill items on slot's counter axis | `stretchChildOnInsert` |
+
+They are a **nested object on the property definition** and nowhere else — not
+top-level keys of `editComponentProperty`, and not on the `SLOT` node, which
+exposes only the read-only `limitViolations`. Writes **merge**: passing
+`{ slotSettings: { maxChildren: 4 } }` leaves the other four untouched.
+
+> **An enumeration by exclusion enumerates the set you started from.** Sending
+> `editComponentProperty` a payload of candidate keys and reading which come back
+> *Unrecognized* looks like a measurement of the API. It is not: it answers only
+> about the names you thought of, and its silence about everything else is
+> indistinguishable from absence. On one file that produced a confident, wrong
+> "the Plugin API does not expose slot limits" — while `minChildren`, the right
+> name, had been among the candidates and was rejected **for being at the wrong
+> level**. "Not recognised" was true of the position, not of the field.
+>
+> The second probe agreed with the first and was wrong the same way: enumerating
+> every property of the `SLOT` **node** found no limits, correctly, because they
+> live on the property definition. **Two measurements that agree can both be
+> looking in the same wrong place** — agreement is not independence.
+>
+> What settles it in one minute is a **positive control built from outside**: set
+> the value by hand in the editor and read it back. It does not depend on what you
+> can think of. Ask for one whenever an absence is load-bearing.
+
+And the cheapest lesson of the three: this reference file **already said**
+`slotSettings` was part of `addComponentProperty()` / `editComponentProperty()`,
+in its second paragraph. The skill was loaded and the file was not opened — the
+exact failure it warns about below.
+
 ## The generalisable lesson
 
 Two habits, both cheap, both of which would have avoided the wrong conclusion:
