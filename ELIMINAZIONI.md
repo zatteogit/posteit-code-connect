@@ -9700,3 +9700,34 @@ esisteva — una intro su pagina non-pop, che ora scende a 28/42 invece di resta
 Guardia dello script: rifiuta di scrivere se il valore `pop` della sorgente non coincide col
 letterale che sta sostituendo. Consumatori censiti prima: **zero alias entranti**, un solo
 stile.
+
+## Atto 145 — Le anteprime di un building block sono materiale di sviluppo (07/08)
+
+Due commenti sullo stesso nodo. «Dei building blocks non serve mantenere l'anteprima, la
+usiamo solo a scopo di sviluppo grafico» — direttiva, eseguita: tolti i **quattro** blocchi
+`anteprima — xs/sm/md/lg` dalla colonna `template-advantage`, che ora contiene solo il
+building block. La colonna passa da **7684 a 1842** di altezza.
+
+Verificato prima, non dopo: i quattro blocchi contenevano **solo istanze dello stesso
+building block** più le etichette (5 istanze di primo livello ciascuno, nessun altro main,
+nessun testo che non fosse l'intestazione del blocco). E soprattutto **tutte e 20 le varianti
+di `.building-blocks/abstract-advantage` hanno il modo `Responsive` pinnato sulla propria
+banda** — quindi il main rende da solo la misura giusta a ogni breakpoint e le anteprime non
+erano l'unico posto dove una banda si vedeva. Scritto nella descrizione del set, così la
+prossima volta la domanda ha già risposta.
+
+Restano le **5 anteprime di `intro-concept`**, che è un componente pubblico: la direttiva
+distingue i building block interni, non tutte le anteprime.
+
+«"qui sotto"??» — la nota dei cinque template diceva *«Qui sotto resta la lettura dal kit,
+cella per cella»* mentre il pin stava su un'altra colonna. Riscritta nominando ciò a cui
+punta: *«Nei cinque riquadri che seguono — base, elenco, elenco-np, tabella, boxed»*.
+
+> **Un riferimento deittico invecchia peggio di un nome.** «Qui sotto» era vero quando è
+> stato scritto ed è diventato ambiguo appena la tavola ha guadagnato una colonna: chi legge
+> non sa più se «sotto» sia sotto la nota o sotto la colonna. Nominare i cinque riquadri costa
+> otto parole e non si rompe al primo riordino — che è esattamente il difetto delle etichette
+> scritte a mano, un piano più su.
+
+Cancello della tavola ripassato dopo la rimozione: contenitore in auto-layout orizzontale,
+**zero sovrapposizioni fra fratelli, niente fuori dai bordi**, cinque colonne in fila.
