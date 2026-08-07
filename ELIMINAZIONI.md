@@ -10477,3 +10477,46 @@ valore non è simmetria, è una cartella vuota.
 > **La coerenza di un albero non è che tutti i rami abbiano la stessa lunghezza: è che ogni
 > livello risponda a una domanda che ha più di una risposta.** Aggiungere `heading/small/default`
 > per pareggiare `body/small/regular` avrebbe reso l'albero regolare e la libreria peggiore.
+
+## Atto 162 — Otto token che duplicavano un semantico, e la mappa di dove stanno (07/08)
+
+Applicata la regola dell'atto precedente. Ripuntati **3 campi di stile** e **6 legami per nodo**
+sui token semantici, poi cancellati gli **otto** token di componente che non aggiungevano
+niente. **138 → 130 variabili tipografiche.**
+
+| tolto | perché |
+|---|---|
+| `component/abstract/subtitle/{font-size,line-height}` × **2 collection** | firma identica a `semantic/typography/body/{size,line-height}/large` alle 8 combinazioni |
+| `component/content-heading/{font-size,line-height,letter-spacing}` | idem contro `semantic/typography/heading/*/medium` |
+| `component/abstract/hero-heading/font-size` | idem contro `semantic/typography/heading/size/extralarge` — **solo la dimensione**: l'interlinea (36 contro 42) è una proprietà vera del carosello e resta |
+
+> **«Sei nomi» erano otto variabili**, e la guardia dello script se n'è accorta rifiutandosi di
+> partire: `component/abstract/subtitle/font-size` esiste **in Responsive e in Typography
+> Variant**, perché la prima aliasa la seconda a `lg`. È la collisione di vocabolario già vista
+> sui bottoni, qui in forma benigna e voluta — ma cancellare «per nome» ne avrebbe presi due
+> quando ne intendevo uno. E l'ordine conta: prima la Responsive, che aliasa; solo dopo la
+> Typography Variant resta davvero orfana.
+
+### La mappa: dove stanno le 130, e quanto di «sparso» è voluto
+
+| tier | collection | quante |
+|---|---|---|
+| primitivo | `.Primitives` (1 modo) | 40 |
+| semantico | `Semantic` (1 modo) | 51 |
+| semantico | `Responsive` (4 modi) | 11 |
+| semantico | `Typography Variant` (2 modi) | 8 |
+| componente | `Component` (1 modo) | 7 |
+| componente | `Responsive` (4 modi) | 10 |
+| componente | `Typography Variant` (2 modi) | 3 |
+
+**Il tier sta nel nome, la collection dice su quale asse il token varia.** Un token semantico
+vive in tre collection diverse a seconda che sia costante, che cambi col breakpoint o che cambi
+con la variante tipografica — e non è disordine, è l'unico modo di esprimerlo in Figma, dove i
+modi appartengono alla collection e non alla variabile. Un token che varia su **due** assi si
+scrive come due variabili omonime che si aliasano, ed è esattamente la coppia di cui sopra.
+
+> **La sensazione di «sparso» è vera e la causa non è la sporcizia: è che Figma non ha un asse
+> per tier.** Chi legge il pannello vede sette caselle e ne cerca tre. L'unica difesa è che il
+> **prefisso del nome dica sempre il tier** — `typography/…` e `semantic/typography/…` sono
+> semantici, `component/…` è di componente — e oggi, dopo questo giro, quella regola non ha più
+> eccezioni fra le 130.
