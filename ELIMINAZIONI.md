@@ -10392,3 +10392,50 @@ stili:
 > hanno zero consumatori *e vanno tenute*, e otto ne hanno zero *e vanno tolte*: quello che
 > distingue è se il vuoto è un residuo di qualcosa che è morto o **il posto preparato per
 > qualcosa che deve arrivare**.
+
+## Atto 160 — Il peso dell'h1, e il duplicato che esisteva perché lo stile era sbagliato (07/08)
+
+Due segnalazioni a occhio dell'utente, e due esiti opposti.
+
+### «Il titolo mi sembra più leggero di quello del kit»
+
+**Il peso è giusto**, e stavolta l'occhio non ha trovato niente — ma la verifica è servita a
+chiudere un dubbio che una misura sola non chiudeva. Tre prove indipendenti:
+
+1. **Il font che serve c'è ed è caricato.** `document.fonts` sul kit renderizzato: `Inter 600
+   loaded`. Era l'ipotesi da escludere per prima — `getComputedStyle` riporta il peso
+   *dichiarato*, e se il file da 600 non ci fosse il browser userebbe il più vicino
+   disponibile continuando a dire «600».
+2. **La larghezza del testo reso.** Stessa stringa, stesso corpo, stessa spaziatura: il kit
+   misura **439,8**, la sonda Figma **440,0** a Semi Bold e **443,0** a Bold. Lo scarto fra i
+   due pesi è 3px su 440 — piccolo, ma il kit cade sul primo a due decimi.
+3. E il nodo reale porta `Semi Bold` via `heading/extralarge`.
+
+Quello che resta è la **rasterizzazione**: il kit dichiara `text-rendering: optimizeLegibility`
+su tutte le facce, e il testo di Chrome a parità di peso non ha lo stesso spessore apparente di
+quello di Figma. È una differenza di motore, non di font.
+
+> **Una larghezza di 0,2px di scarto è una prova più forte di un peso dichiarato**, perché il
+> peso dichiarato non dice quale file è stato usato e la larghezza sì.
+
+### «Vedo ancora stili che non dovrebbero esserci, come phone-number-link»
+
+Qui invece l'occhio aveva ragione, ma la cura non era cancellare. Cercata l'ancora:
+`.panel-cards-default-call .callnumber-elem` (core.css:9456-9461), misurata dal DOM a 375 e
+1200 — **20/28 · peso 600 · sottolineato · #0047BB**, invariante col breakpoint.
+
+Lo stile Figma diceva 20/**30**. Cioè: **il duplicato esisteva perché lo stile era sbagliato.**
+Con l'interlinea corretta a 28 (`typography/body/line-height/large`, verificata a 28 prima di
+scrivere) `component/card/phone-number-link` **smette di coincidere** con `heading/small-hover`
+e con `component/link/large-hover`, e il gruppo di tre si scioglie da solo.
+
+> **Prima di fondere due stili identici, chiedi se lo sono per merito o per errore.** Tre stili
+> con la stessa firma sembravano una ridondanza da sfoltire; uno dei tre aveva semplicemente il
+> numero sbagliato, e la fusione avrebbe **congelato l'errore dentro il sopravvissuto** —
+> rendendolo per giunta irrintracciabile, perché il nome che portava l'ancora sarebbe sparito.
+
+Restano tre coppie con firma identica, e sono di natura diversa: `heading/small` =
+`component/link/large` e `heading/small-hover` = `component/link/large-hover` (il link grande
+*è* il titolo colorato da link — coincidenza vera, e con ancore distinte: `.title-small` e
+`.cards-text-heading a`), e `component/abstract/subtitle` = `body/large/regular` alla banda di
+default, che divergono a `pop` e quindi non sono un duplicato.
