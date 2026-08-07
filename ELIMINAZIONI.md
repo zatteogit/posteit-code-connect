@@ -10319,3 +10319,30 @@ difetto sarebbe stato invisibile. `npx tsc --noEmit`: nessun errore.
 `componentPropertyReferences`**. Le due varianti `trailing` sono arrivate con `{}` al posto dei
 riferimenti, e se non li avessi riscritti esplicitamente sarebbero rimaste due varianti in cui
 l'icona non risponde a nessuna property — un difetto che non cambia la resa di default.
+
+## Atto 158 — Il titolo della card reactive prende la misura che il kit rende (07/08)
+
+L'utente aveva ragione a metà: **lo stile non mancava, mancava il consumatore** — e il
+consumatore aveva il difetto.
+
+`Card/reactive/default` ha un asse `cta-on-heading`, e nella variante `true` il titolo è
+un'istanza di `link/default` la cui label rendeva **16/24** (`body/medium/semibold`), cioè la
+misura di `.btn-link`. Il kit invece, su `cards-reactive-02.html`, ha un `<a>` **nudo dentro
+l'h3** — nessuna classe `.btn` — che eredita i 20/30 dell'heading e prende solo il colore
+del link:
+
+```
+h3.cards-text-heading    20/30 · w600 · #1A1C1E
+  └ a                    20/30 · w600 · #0047BB · nessun underline · 1 icona
+```
+
+Applicato `component/link/large` con una guardia che rifiuta se lo stile non è 20/30 Semi Bold.
+Verifica in call separata: **20/30 · Semi Bold · #0047bb**, identico al kit su tutti e quattro i
+campi. E `component/link/large` smette di vivere solo sulla tavola dei campioni.
+
+> **Resta una tensione di modello, dichiarata e non risolta.** In Figma quel titolo è
+> un'istanza di `link/default`, che modella `.btn-link`; nel kit sono **due elementi con ancore
+> diverse** — uno ha le classi `.btn`, l'altro è un `<a>` nudo dentro un heading. Oggi
+> coincidono perché ho sovrascritto lo stile sull'istanza, ma la coincidenza non è strutturale:
+> se domani `.btn-link` cambia misura, questa istanza non deve seguirlo. Il modello giusto è un
+> componente distinto per il link-in-heading. → PIANO.
