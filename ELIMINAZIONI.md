@@ -9419,8 +9419,8 @@ elenca le chiavi ammesse. Su una property di tipo SLOT sono **quattro**:
 | `description` | ✅ |
 | `defaultValue` | ✅ |
 | `preferredValues` | ✅ |
-| minimo / massimo di elementi | ❌ respinto (`minimum`, `maximum`, `minCount`, `maxCount`, `minItems`, `maxItems`, … tutti *Unrecognized key*) |
-| «elementi ammessi» separati dai preferiti | ❌ (`allowedValues` respinto) |
+| minimo / massimo di elementi | ✅ — ma dentro `slotSettings`, **non** al primo livello (⚠ vedi atto 141: qui avevo concluso di no, ed era falso) |
+| «solo i preferiti sono ammessi» | ✅ — `slotSettings.allowPreferredValuesOnly`, un booleano, non una seconda lista |
 
 Quindi la metà scriptabile è stata fatta, e per l'altra metà è stato scritto **l'intento**
 dove si può scrivere.
@@ -9482,3 +9482,50 @@ registrata: la definizione ha oggi i soli campi `type`, `description`, `preferre
 (un valore), lo slot ha 3 figli e `limitViolations: []`. Se i limiti **compaiono in
 lettura** sotto un nome non tentato, allora sono probabilmente scrivibili e vanno messi su
 tutti e 37 gli slot; se restano invisibili, la conclusione è definitiva.
+
+## Atto 141 — `slotSettings`, e un'enumerazione che enumerava solo la mia fantasia (07/08)
+
+L'utente ha offerto la prova che serviva: «se vuoi, li imposto io su un component e te li
+vai a vedere». Ha creato `provaslot` su `.backup` con **Minimum layers 1**, **Maximum
+layers 3**, «Only allow preferred instances», due preferiti. Riletto dall'API:
+
+```
+slotSettings: { minChildren: 1, maxChildren: 3,
+                allowPreferredValuesOnly: true,
+                displayEmptyByDefault: true, stretchChildOnInsert: true }
+```
+
+Esiste, ed **è scrivibile**: provato sul suo componente (max 3 → 4 → 5), verificato in call
+separata, poi rimesso a 3. Un oggetto **parziale FONDE**: scritto il solo `maxChildren`, gli
+altri quattro campi sono rimasti — quindi si tocca il limite senza disturbare il resto.
+`null` significa «nessun limite».
+
+**La conclusione dell'atto 140 era sbagliata, e il modo in cui l'ho sbagliata conta più del
+fatto.** Avevo mandato a `editComponentProperty` un payload con diciotto nomi candidati,
+letto quali tornavano *Unrecognized*, e chiamato «chiavi ammesse» quelle rimaste. Ma quelle
+rimaste erano **i miei candidati meno i respinti**: `slotSettings` non era fra i candidati,
+quindi non poteva comparire né fra gli ammessi né fra i respinti. E `minChildren` — il nome
+giusto — l'avevo pure provato, **al primo livello**, dove infatti non esiste: la risposta
+«non riconosciuto» era vera della posizione, non del campo.
+
+> **Un'enumerazione per esclusione enumera l'insieme da cui parti.** Chiedere all'API quali
+> chiavi rifiuta sembra una misura e non lo è: risponde solo su ciò che le hai nominato, e
+> il silenzio su tutto il resto è indistinguibile dall'assenza. Vale anche per la seconda
+> prova, quella che credevo definitiva — ho scorso *tutte* le property del **nodo** SLOT e
+> non ho trovato limiti, ed era vero: stanno sulla **definizione della property**, che è un
+> altro oggetto. Due misure d'accordo fra loro possono guardare tutte e due dalla parte
+> sbagliata.
+>
+> Quello che avrebbe chiuso la domanda in un minuto è esattamente quello che ha fatto
+> l'utente: **impostare il valore a mano e rileggerlo**. Un caso positivo costruito da fuori
+> non dipende da che cosa mi viene in mente.
+
+**Applicato**: `slotSettings` sui **19** slot che non l'avevano, coi numeri già scritti in
+descrizione — `hero/intro · Advantage` min 1 / max 1 (le casistiche sono alternative),
+`breadcrumbs · Items` 2-4, `tab/tab` e `toggle/group` min 2, `Modal · Actions` 1-2. I **16**
+già configurati **non sono stati toccati**: sono scelte di qualcuno, e vanno riviste da chi
+le ha fatte, non sovrascritte da me. I 3 rimasti senza hanno contenuto di testo libero.
+
+Conto finale sulle 38 property SLOT del file: **35 con `slotSettings`** e almeno un limite,
+**33 con preferiti**, **24 che ammettono solo i preferiti**. Tolto dalle descrizioni il
+caveat «va impostato a mano nell'editor», che ora è falso.
