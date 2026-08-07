@@ -9833,3 +9833,65 @@ tema e basta. Rilegate a `interaction/icon`: **8 nodi**, e a chiaro entrambi i t
 `#0047BB`, quindi **zero differenze di resa** — con la guardia che lo verifica risolvendo la
 catena di alias prima di scrivere, e che infatti ha fermato il primo tentativo (leggeva
 `valuesByMode` e trovava un alias, non un colore).
+
+## Atto 148 — Gli slot dei contenuti ripetibili, e un pop che mancava (07/08)
+
+Quattro commenti nuovi, tre dei quali dicono la stessa cosa su tre punti diversi: «la lista
+dovrebbe essere uno slot in cui aggiungere altri bullet», «questi box possono essere 2 o 3,
+gestire lo slot», «questo andrebbe gestito con gli slot». Sono i tre contenuti a **lunghezza
+variabile** di `.building-blocks/abstract-advantage`.
+
+**Prezzato prima di costruire, come vuole la regola**: uno slot *sostituisce* la property che
+governa quel contenuto, e qui il set aveva solo `template` e `breakpoint` — nessuna property
+governava quelle liste. Quindi lo slot **aggiunge e basta**, senza riscrivere niente a valle:
+è il caso in cui la risposta è sì senza discussione.
+
+Costruiti tre slot su 16 varianti su 20 (le quattro `base` non hanno contenuto ripetibile):
+
+| slot | dove | limiti | preferiti |
+|---|---|---|---|
+| `Voci` | `elenco`, `elenco-np` (8 varianti) | min 1, nessun massimo | `.building-blocks/list/item` |
+| `Righe` | `tabella` (4) | min 1, nessun massimo | `.../advantage-detail-spec/riga` |
+| `Box` | `boxed` (4) | **min 2, max 3** | `.../advantage-detail-spec/boxed` |
+
+Il limite 2-3 dei box è quello che ha detto l'utente e che il kit conferma: sotto i due il
+blocco non ha senso, sopra i tre la riga va a capo. I preferiti **non sono stati immaginati**:
+sono ricavati leggendo che cosa gli slot contengono davvero.
+
+Verifica: **20 varianti su 20 con l'altezza invariata** rispetto a prima della conversione, e
+**34 consumatori su 34** che hanno ereditato lo slot senza perdere contenuto. Il confronto
+visivo sull'anteprima lg scura non mostra differenze.
+
+> **`createSlot()` conia una property per ogni chiamata.** Otto varianti = otto property
+> `Voci` nel pannello. La forma giusta è crearne una e **ripuntare** le altre scrivendo
+> `slot.componentPropertyReferences = { slotContentId: 'Voci#…' }`, poi cancellare le orfane con
+> `deleteComponentProperty` **sul set**. Fatto tre volte, una per slot.
+
+> **Il campo si chiama `description`, non come viene comodo.** Il primo tentativo di scrivere
+> descrizioni e limiti è fallito con *«failed validation»* su tutte e tre le property: avevo
+> chiamato la chiave `descrizione`. L'errore non dice quale campo non gli piace, e in un oggetto
+> con due chiavi la metà giusta viene buttata insieme all'altra — quindi conviene scrivere
+> **una property per chiamata** quando si sta indovinando la forma.
+
+### Il pop che mancava sulle anteprime lg
+
+Commento: «sulle istanze LG andrebbe messo anche pop, quando necessario». Censiti i frame che
+pinnano `Responsive`: sei, di cui **quattro** pinnano anche `Typography Variant` e uno no —
+`anteprima — le 5 casistiche nello slot (lg)`, il blocco aggiunto nell'atto 137. Renderizzava
+h1 **28/42** e sottotitolo **20/28**, cioè la variante `default`, dove le pagine concept sono
+tutte `display-pop`. Pinnato `pop`: ora **48/56** e **24/36**, come il kit.
+
+> È anche la prova che l'alias dell'atto 144 fa il suo lavoro: prima di quella modifica il
+> valore a lg era un letterale `48` e questo blocco avrebbe mostrato 48 **anche senza pop**,
+> nascondendo il pin mancante. Legare un valore alla sua ragione fa emergere chi quella ragione
+> non ce l'ha.
+
+### Aperto, trovato per strada
+
+Le voci della lista **non seguono la rampa pop**: a lg col tema `pop` restano **16/24** dove il
+kit rende **18** (`18/24` nella colonna advantage, `18/26` dentro `box-editable-area`). Il
+motivo è il carrier: l'etichetta veste lo stile `body/medium/regular`, che lega
+`typography/body/size/medium` — Semantic, un modo solo. Il token che servirebbe **esiste già ed
+è orfano**: `component/list-item/font-size` (default 16 · pop 18), **zero consumatori** fra
+stili e alias. Serve uno stile di testo dedicato, e prima va deciso quale line-height — i due
+contesti del kit ne danno due diversi.
