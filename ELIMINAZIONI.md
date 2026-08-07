@@ -9353,3 +9353,51 @@ L'utente: «sono tuoi anche quelli :)». Quattro voci su famiglie che non avevo 
 >
 > Il vero salvagente non è stato ricordare la regola: è stato **leggere prima di scrivere e
 > stampare quello che si legge**. Un rapporto che porta lo stato di partenza è un undo.
+
+## Atto 139 — Il carosello hero: la barra c'era, e le frecce erano invertite (07/08)
+
+Due commenti su `hero-homepage` (3657:96423), la famiglia del carosello di home.
+
+**Misure dal kit** (`scratchpad/sonda-hero.mjs` → `hero.json`, `home.shtml` e `banner.shtml`
+× 375·768·992·1200), da non ri-derivare:
+
+| | xs 375 | sm 768 | md 992 | lg 1200 |
+|---|---|---|---|---|
+| `.slick-dots` | 172×24 @ dx 50 | 310×24 @ 62 | 310×24 @ 64 | 310×24 @ 68 |
+| puntino attivo | 28 largo | 46 | 46 | 46 |
+| puntino spento | **16** largo | 46 | 46 | 46 |
+| altezza del puntino | **13,2** | **8** | **6** | **8** |
+| passo | 32 | 62 | 62 | 62 |
+| frecce `.slick-arrow` | **36×36, visibili** | `display:none` | `display:none` | `display:none` |
+
+Colore dei puntini spenti `#909194`; l'attivo ha `background: transparent` perché il
+riempimento lo disegna la barra di avanzamento. L'altezza **8 · 6 · 8** è la partizione non
+contigua già registrata (`core.css:7356 / :7394 / :7456`): sm e lg uguali, md diverso.
+
+- **«Mancano le declinazioni e la barra di progresso dello slider».** La barra **esisteva
+  già** come `.atoms/carousel-b` (con `.atoms/carousel-b-item` per il puntino, che ha
+  perfino `state × completion` per il riempimento progressivo): semplicemente `hero-homepage`
+  non la usava. Aggiunta a tutte e quattro le varianti, che sono cresciute di 31 (24 di
+  barra + 7 di scarto dal fondo, misurato).
+- **Le frecce erano al breakpoint sbagliato, e in modo esattamente inverso.** Il kit le
+  rende **solo a xs**; in Figma stavano a lg/md/sm — e a xs mancavano. Tolte da lg/md/sm,
+  aggiunta `.atoms/carousel-arrows` a xs. Al loro posto c'erano due frame `controls` con
+  dentro un rettangolo chiamato **« 2024»** con un fill immagine: segnaposto mai sostituiti.
+- **«Questa è rimasta come l'avevo lasciata»** sulle pillole: il testo era `#1a1c1e` su
+  fondo viola, illeggibile. Non era da ridipingere — le label sono **già** legate a
+  `Theme:text` e lo stroke a un token con opacità 0,5. Mancava il **pin del tema**: il
+  markup della slide è `content-wrap concept-b content-bg **mode-dark**`
+  (`includes-da/object/content-hero-00.html:26`). Pinnato `Theme = dark` sulle quattro
+  varianti: testo bianco e bordo bianco al 50%, cioè
+  `mode-dark .advantage-detail-spec-boxed { border: 1px solid rgba(255,255,255,.5) }`.
+
+> **Un componente che «rende male» può essere completo e non pinnato.** Le tre proprietà
+> che servivano erano tutte già legate al token giusto: il difetto stava un piano sopra, in
+> un modo non dichiarato. Cercarlo dentro il componente — ridipingere le label — avrebbe
+> prodotto un risultato identico a vedersi e sbagliato a leggersi, e avrebbe rotto il tema
+> chiaro.
+
+**Aperto, trovato per strada**: la slide del hero è `concept-b` con `advantage-specs` e tre
+`advantage-detail-spec-boxed`, cioè **la stessa struttura** dell'intro `boxed` che abbiamo
+appena costruito; e le varianti misurano 1281/1199/991/360 dove i breakpoint dicono
+1200/992/768/375. Due voci nuove, non chiuse qui.
