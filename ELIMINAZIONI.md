@@ -9922,3 +9922,55 @@ visibili) delle due famiglie, chiedendo per ciascuno se il colore arriva dalla c
 > deducibile dal nome del token: un glifo su fondo giallo, una forma che *è* bianca, un accento
 > che appartiene alla pagina e non al componente. Se l'automatismo avesse legato tutti e 88 i
 > nodi a `Theme/text` avrebbe rotto tre cose per aggiustarne quattro.
+
+## Atto 149 — «Sei sicuro che hero heading sia uno stile a sé?» (07/08)
+
+Domanda dell'utente su una cosa che avevo appena fatto. Risposta breve: **il peso era giusto,
+lo stile no** — e cercando la differenza ne sono usciti altri tre difetti, due dei quali sul
+componente generico.
+
+### Il peso: sì, 600, e l'avevo cambiato bene
+
+Misurato su **quattro pagine concept × quattro larghezze**: `font-weight: 600` sempre. Il kit lo
+dichiara esplicitamente (`h1, .h1, .title-extralarge { font-weight: 600 }`, core.css:259-261).
+Il passaggio Bold → Semi Bold dell'atto 144 era corretto — ma su una sola misura, e questa lo
+conferma su sedici.
+
+### Lo stile: no, per l'h1 dell'intro non serviva
+
+`component/abstract/hero-heading` legava tre token `Responsive` (28·28·36·→pop) che sono
+**esattamente** quelli che `semantic/typography/heading/size/extralarge` già portava, cioè lo
+stile generico `heading/extralarge`. Un duplicato completo. L'h1 dell'intro non è un titolo
+speciale: è **l'`h1` del kit**, con la rampa 28 → 36 → 48 che vale per tutte le pagine.
+
+Le dodici `h1` di `hero/intro` vestono ora `heading/extralarge`, e la verifica in call separata
+dà **12 su 12 esatte alle quattro larghezze**, peso compreso.
+
+> **Un duplicato si maschera dietro un difetto del generico.** Il motivo per cui uno stile
+> dedicato *sembrava* necessario è che `heading/extralarge` era **Inter Regular**, e nessuno
+> avrebbe messo un titolo Regular su un h1: chi ha costruito l'intro ha fatto uno stile nuovo
+> col peso giusto invece di correggere quello vecchio. La domanda «serve uno stile a sé?» e la
+> domanda «il generico è giusto?» sono la stessa domanda, e conviene farsi la seconda.
+
+### I tre difetti trovati mentre rispondevo
+
+- **`typography/heading/weight/extralarge` era `regular`** dove il kit dice 600. Corretto: ora
+  `semibold`, e i **33 consumatori** dello stile generico su Section rendono il peso giusto.
+- **Il ramo `default` dei token `variant/heading/*/extralarge` era il valore di xs**
+  (28/42/0,19) mentre a lg quel ramo deve portare il valore **non-pop di lg**, che il kit dà a
+  **36/44/0,24** (`@media (min-width:1200)`, core.css:576-582). Corretto — e la guardia
+  verificava prima che il ramo `pop` fosse davvero 48/56/0,32, per non toccare il default sulla
+  base di una struttura immaginata.
+- **`component/abstract/hero-heading` invece esiste per davvero**, ma per un *altro*
+  consumatore: il titolo del carosello hero, che è un **`h2.h1`** dentro `#content-abstract-hero`
+  e che a xs e sm rende **interlinea 36**, non 42. Lo stile diceva 42. Corretto, con la
+  descrizione che ora dice di chi è.
+
+E il difetto che è emerso **solo** dopo aver corretto il ramo default: `hero-homepage` non
+pinnava `Typography Variant`, quindi a lg rendeva 36/44 invece di 48/56. Finché il default era
+28 il pin mancante non si vedeva, perché a lg il valore era un letterale. Pinnato `pop`
+(home.shtml è `display-pop`): ora **4 varianti su 4 esatte**.
+
+> È la seconda volta in due atti che **legare un valore alla sua ragione fa emergere chi quella
+> ragione non ce l'ha**. Un letterale giusto per caso è indistinguibile da un valore corretto
+> finché non si tocca la sorgente.
