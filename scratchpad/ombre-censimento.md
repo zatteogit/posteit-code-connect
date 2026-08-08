@@ -67,3 +67,71 @@ altrove, probabilmente su Containment).
 > **ritagliato via sotto il border-box**, in Figma il default è dipingerla anche dietro il
 > livello. Su un pannello opaco non si vede; va tenuto presente dove la superficie non è
 > opaca.
+
+---
+
+# La causa, trovata: `clipsContent` cambia l'ombra del nodo (08/08)
+
+Il rilievo dell'utente era **giusto e io avevo misurato la cosa sbagliata**: il confronto da
+fare non era Figma-contro-kit sul pannello destro, ma **i due pannelli fra loro**. Sul bordo
+destro, nella stessa immagine Figma:
+
+| | ombra piena | poi |
+|---|---|---|
+| pannello **sinistro** | **1 px** | sfuma subito a bianco |
+| pannello **destro** | 5 px | rampa regolare |
+| **kit**, entrambi | **5 px** | rampa regolare |
+
+Non era il destro a essere troppo forte: era **il sinistro a essere spento**.
+
+## Le due pillole sono identiche in tutto tranne una proprietà
+
+Confrontate campo per campo: stesso stile (`elevation/responsive`), stessi valori risolti
+(`2,2 b8 s8`, 5%), stessi `fills`, `strokes`, `strokeAlign`, `strokesIncludedInLayout`,
+raggio, `opacity`, `blendMode`, e **lo stesso `showShadowBehindNode: false`**. L'unica
+differenza: **`clipsContent`** — `false` a sinistra, `true` a destra.
+
+**Esperimento controllato**: messo `clipsContent: true` sul pannello sinistro, il profilo è
+diventato **identico al kit** (`243 243 243 243 243 244 244 245 246 247 248 250…`). Rimesso
+`false`, torna spento. Una variabile sola cambiata, due volte, effetto riproducibile.
+
+> **In Figma un frame che non ritaglia rende la propria ombra come se lo `spread` fosse 0.**
+> Non è documentato in nessuna delle trappole che avevamo raccolte, e **non dipende da
+> `showShadowBehindNode`**: provato a metterlo a `true` sullo stile, il render è risultato
+> **identico al byte**. Ipotesi smentita dalla misura, non dal ragionamento.
+
+## La tensione col kit, dichiarata
+
+Il kit dà `.main-pills { overflow: visible }` (misurato su tutte le pillole di `login`),
+quindi *in principio* il frame non dovrebbe ritagliare. Ma con `clipsContent: false` l'ombra
+è sbagliata. **Vince la fedeltà di resa**, con la guardia che rende la scelta innocua:
+si attiva il ritaglio **solo dove nessun discendente sborda davvero**, così ritagliare non
+nasconde niente. Sul pannello sinistro i discendenti sbordanti sono **zero** — la ragione per
+cui la sessione precedente aveva tolto il ritaglio (geometria stantia, figli a 556 in una
+scatola da 530) **non esiste più**, perché quella geometria è stata riconciliata.
+
+## Fatto su `login`
+
+`main-pills (accesso)` e `main-pills mode-light (PosteID)` a **sm · md · lg** (a xs non c'è
+ombra, e `main-pills (QR)` ritagliava già). Guardia attiva: nessun nodo saltato per
+sbordamento.
+
+**Scarto sulle fasce d'ombra contro il kit: 48.439 → 3.322, cioè −93%.**
+
+## La classe, quantificata
+
+Nodi con ombra **con spread** che **non ritagliano** — cioè che rendono l'ombra indebolita:
+
+| page | ritagliano | **non ritagliano** |
+|---|---:|---:|
+| Pagine di esempio | 700 | **88** |
+| Containment | 38 | **20** |
+| Section | 14 | 0 |
+
+Gli 88 delle pagine d'esempio sono in gran parte `.building-blocks/card/details-content`; i
+20 di Containment sono `img-wrap`. Vanno chiusi con la stessa guardia, a lotti.
+
+> **Un censimento sulle ombre fatto sui valori non trova questa classe.** Tutti e 108 i nodi
+> hanno lo stile giusto e i valori giusti: la differenza è in una proprietà del **frame**,
+> non dell'effetto. È lo stesso schema del `clipsContent` che tagliava le ombre altrui —
+> ma qui il frame indebolisce **la propria**.
