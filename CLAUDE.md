@@ -1077,7 +1077,7 @@ Voce nuova aperta di passaggio: **`.atom/top-menu-item` sborda di 7,5px sul main
 varianti e quindi su tutte e 50 le pagine. Rilievo, non ancora diagnosi: manca la misura
 kit-side.
 
-## Schermata `banner` — blocco 2 chiuso, il resto è l'hero (08/08)
+## Schermata `banner` — altezze a delta 0 alle quattro bande (08/08)
 
 Secondo giro del ciclo per schermata, dopo `login`. Scelta **con la misura**: fra le
 pagine piccole aperte era la più vicina al kit. Dettaglio in
@@ -1128,10 +1128,24 @@ colonna di testo (Figma 260, kit **310** = blocco 215 + margini auto 47,5×2).
 > è sbloccata. *Se una scrittura arriva e la geometria non si muove, guarda la coppia di
 > sizing prima di sospettare la propagazione.*
 
-> **Una misura che oscilla fra due esecuzioni è quasi sempre il protocollo, non il kit.** Lo
-> stesso blocco dava 274 e 215: una sonda scorreva la pagina e l'altra no. Col protocollo
-> completo (scroll, `eager`, font pronti) è **215** tre volte su tre. Non andava mediata né
-> dichiarata incerta: andava rimisurata meglio.
+> **Tre misure concordi non si validano a vicenda se condividono il PROTOCOLLO.** Il blocco
+> di testo dell'hero dava 274 senza scroll e 215 con scroll; ripetuto tre volte con lo
+> stesso protocollo dava 215 tre volte, e sembrava stabilità. **Lo scroll collassa la CTA**
+> (`.btn-container` e `.btn` a 0, `opacity: 1`, nessun transform, nessuno stile inline): uno
+> stato transitorio, non la resa. Il controllo non è ripetere, è **cambiare una variabile
+> alla volta**. Protocollo giusto per questo kit: `loading = eager` via `addInitScript`
+> **prima del parse** (le pigre caricano senza entrare in viewport) e **niente scroll**.
+
+> **A xs l'altezza della colonna di testo dell'hero è DICHIARATA, non derivata**:
+> `#content-abstract-hero .hero-h-scroll .abstract-wrap:first-of-type { display:flex;
+> height:310px }` sotto `@media (max-width:767px)`; da sm la stessa regola vale `height:auto`
+> e la colonna è content-driven (302 · 334 · 358). Nessuna aritmetica poteva trovarlo — il
+> blocco interno è 274 e i margini `auto` valgono 18+18. Modellato con
+> `Component:abstract/hero/text-column-height` = 310 + `primaryAxisAlignItems: CENTER`.
+
+> **La stessa proprietà va allineata due volte, sul main e sull'istanza** — successo tre
+> volte in questa sola schermata (altezza hero, sizing xs, altezza colonna). *Quando una
+> scrittura sul main non muove la pagina, il nodo che comanda è l'istanza.*
 
 > **Un blocco può chiudere in altezza ed essere sbagliato in larghezza.** Nel blocco 2 le
 > pillole sono **più larghe del loro contenitore** (1164 dentro 946 a lg), `col-md-10` è
@@ -1139,11 +1153,13 @@ colonna di testo (Figma 260, kit **310** = blocco 215 + margini auto 47,5×2).
 > 1200 a ogni banda. Nessuno di questi cambia l'altezza — *un'incoerenza fra genitore e
 > figlio non ha bisogno del kit per essere un difetto.*
 
-⚠ **`banner` NON è chiusa**: resta il **−50 di xs** (colonna di testo: nel kit la terza
-cella della CTA rende **1px** a xs e al blocco avanzano 95px di centratura, due differenze
-opposte che si mascherano), le tre larghezze del blocco 2 e il conteggio immagini (Figma
-4/2/2/2 contro un kit costante — 7 `<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2 riporta
-il conteggio DOM, e i due vanno tenuti distinti). E manca il cancello a sei controlli.
+**Esito: 1008 · 793 · 866 · 866, il kit al pixel alle quattro bande.**
+
+⚠ **Ma `banner` NON è chiusa: le altezze sono un controllo su sei.** Restano le tre
+larghezze del blocco 2, il conteggio immagini (Figma 4/2/2/2 contro un kit costante — 7
+`<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2 riporta il conteggio DOM, e i due vanno
+tenuti distinti), il contenuto della colonna di testo a xs (Figma 260 contro 274, invisibile
+all'altezza perché la colonna è fissa a 310) e l'**affiancamento a scala 1**.
 
 ## PR e routine
 

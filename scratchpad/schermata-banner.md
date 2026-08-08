@@ -1,8 +1,10 @@
-# Schermata `banner` — sm · md · lg a delta 0, xs a −50
+# Schermata `banner` — altezze a delta 0 su tutte e quattro le bande
 
-> **Stato al secondo giro (in fondo, «Giro 2»)**: **793 · 866 · 866 esatti come il kit** a
-> sm, md e lg; **xs a −50**, con la causa localizzata su un nodo solo. Il testo qui sotto è
-> il primo giro, che resta perché contiene le misure del kit.
+> **Stato**: **1008 · 793 · 866 · 866**, cioè il kit al pixel alle quattro bande (giro 2 e
+> giro 3, in fondo). ⚠ **La schermata non è ancora chiusa**: il cancello per schermata ha
+> sei controlli e questo ne chiude uno. Restano le tre larghezze del blocco 2, il conteggio
+> immagini e l'affiancamento a scala 1. Il testo qui sotto è il primo giro, che resta
+> perché contiene le misure del kit.
 
 ---
 
@@ -240,3 +242,71 @@ ha. Chiudere il −50 vuol dire sistemare tutte e due, non spingere un numero a 
 2. Le **tre larghezze** del blocco 2 (giro 1 §3) — non toccano l'altezza.
 3. Il **conteggio immagini** (Figma 4/2/2/2 contro un kit costante).
 4. I sei controlli del cancello per schermata, affiancamento a scala 1 compreso.
+
+---
+
+# Giro 3 — xs chiude. Delta 0 alle quattro bande
+
+| banda | Figma | kit | delta |
+|---|---|---|---|
+| xs | **1008** | 1008 | **0** ✅ |
+| sm | **793** | 793 | **0** ✅ |
+| md | **866** | 866 | **0** ✅ |
+| lg | **866** | 866 | **0** ✅ |
+
+## Il protocollo di misura era sbagliato, e le tre esecuzioni concordi non lo dicevano
+
+Il giro 2 si era fermato su un numero che «oscillava»: il blocco di testo dell'hero dava
+**274** senza scroll e **215** con scroll. Ripetendo tre volte *con lo stesso protocollo*
+usciva 215 tre volte su tre — e sembrava stabilità.
+
+Non lo era. Isolata la variabile, **lo scroll collassa la CTA**: `.btn-container` e il suo
+`.btn` passano a **0** dopo aver scorso la pagina, con `opacity: 1`, nessun `transform` e
+nessuno stile inline. È uno stato transitorio del kit, non la sua resa.
+
+> **Tre misure concordi non si validano a vicenda se condividono il protocollo.** È la
+> regola già scritta per la sonda («due misure che concordano non si validano a vicenda se
+> condividono la sonda») nella sua forma più subdola: qui la sonda era la stessa *e la
+> ripetizione sembrava proprio il controllo che serviva*. Il controllo vero è **cambiare
+> una variabile alla volta**, non ripetere.
+
+**Il protocollo giusto**: forzare `loading = eager` con un `addInitScript` **prima del
+parse**, così le immagini pigre caricano senza dover entrare nel viewport, e **non scorrere
+affatto**. Con quello i totali sono 1008 · 793 · 866 · 866 — gli stessi di prima, perché lo
+scroll ridistribuiva l'altezza *dentro* la colonna senza cambiarne il totale — e la CTA
+rende 52 come deve.
+
+## L'altezza di 310 è dichiarata, non derivata
+
+Restava la domanda «chi impone 310 alla colonna di testo». Nessuna aritmetica la spiegava
+(il blocco è 274, i margini `auto` valgono 18+18, e in block layout i margini verticali
+`auto` valgono 0). La risposta l'ha data `CSS.getMatchedStylesForNode`:
+
+```
+#content-abstract-hero .hero-h-scroll .abstract-wrap:first-of-type
+   @media (max-width: 767px) { display: flex; height: 310px }
+```
+
+**A xs il kit dichiara l'altezza.** Da sm la stessa regola vale `height: auto` e la colonna
+torna content-driven (302 · 334 · 358) — ed è per questo che sm, md e lg combaciavano già.
+
+Modellato con **`Component:abstract/hero/text-column-height` = 310** (`VariableID:12886:39`),
+legato all'altezza della colonna, con `primaryAxisAlignItems: CENTER` a riprodurre il
+`display:flex` + `margin:auto` del kit. La descrizione del token dice esplicitamente che
+**non va usato dalle altre bande**.
+
+> **La stessa proprietà va allineata due volte: sul main e sull'istanza.** Come per
+> l'altezza dell'hero, il main è passato a `FIXED 310` e l'istanza è rimasta a `HUG 260`.
+> Terza volta in questa schermata: *quando una scrittura sul main non muove la pagina, il
+> nodo che comanda è l'istanza.*
+
+## Che cosa resta perché `banner` sia chiusa davvero
+
+Le altezze sono **un controllo su sei**. Restano:
+
+1. le **tre larghezze** del blocco 2 (giro 1 §3) — le pillole sono più larghe del loro
+   contenitore, `col-md-10` parte a sm invece che a md, `content-wrap (wizard)` è FIXED 1200;
+2. il **conteggio immagini** — Figma 4/2/2/2, kit costante (7 nel DOM, 5 resi);
+3. il contenuto interno della colonna di testo a xs: Figma **260** contro **274** del kit —
+   non tocca l'altezza di pagina (la colonna è fissa a 310) ma si vedrà nell'affiancamento;
+4. l'**affiancamento a scala 1** alle quattro larghezze.
