@@ -747,3 +747,111 @@ perché.
 3. xs: il −38 del wrap accesso e il +12 del blocco 1.
 4. Contenuto della pillola extra-service.
 5. Cancello a sei controlli con affiancamento a scala 1.
+
+---
+
+## Giro 9 (08/08) — chiusi cinque difetti, e ogni residuo ha un nome
+
+| banda | prima | ora | kit |
+|---|---|---|---|
+| xs | −65 | **−17** | 1233 |
+| sm | −48 | **−24** | 1134 |
+| md | −52 | **−20** | 1148 |
+| lg | −52 | **−20** | 1124 |
+
+*(la banda md del board è larga **1024**, non 992: il kit va misurato lì. A 1024 il kit
+dà 1148, uguale a 992 per caso — ma il confronto giusto è a 1024.)*
+
+### 1. Il `form-check` in contesto blocco
+
+Il kit rende `.form-check` **38** quando è un blocco e **28** quando è
+`inline-block` dentro un `inline-block`, e la causa è misurabile: nel primo caso la
+`label` ha `margin-bottom: 4` e il contenitore aggiunge **6px di discesa** della riga
+inline; nel secondo la label ha `margin-bottom: 0`. Nel kit i due casi stanno **50/50**
+(a 1200: 10 e 10; a 414 quasi tutti blocco, perché `form-inline` collassa).
+
+Quindi il componente `toggle/single/checkbox-radio` **resta a 28** — è il suo valore
+misurato — e i 10 li mette il contenitore: un frame
+`form-check (contesto block: +4 margin-top, +10 sotto)` con padding `4/0/10/0`, che porta
+la colonna credenziali da 236 a 250, cioè esattamente i 226 + 8 + 16 del kit.
+
+> **Un difetto costante su quattro bande non è un problema di layout, è un pezzo
+> mancante.** E prima di correggere il componente conviene chiedersi di *quale* resa il
+> suo numero è la misura: qui 28 era giusto, per l'altro caso.
+
+### 2. `main-pills`: l'ombra è uno **stile**, non un effetto da scrivere a mano
+
+Correzione dell'utente, e ha tolto lavoro invece di aggiungerne. Il file ha già
+**`elevation/responsive`**, uno stile d'effetto con *tutte* le proprietà dell'ombra
+legate a variabili per modo:
+
+| | xs | sm · md · lg |
+|---|---|---|
+| offset · blur · spread | 0 · 0 · 0 | 2,2 · 8 · 8 |
+| colore | `#ffffff a=0` | `#1a1c1e a=0.05` |
+| `semantic/elevation/responsive/border-color` | `#e2e2e6` | `#f3f3f3` |
+
+Che è **esattamente** il kit (`core.css:9508` + il blocco `max-width:767` a `13345`, che
+spegne l'ombra e porta il bordo a `#e2e2e6`). Le quattro varianti `tone=default`
+portavano invece **effetti letterali scritti a mano** e nessuno stile, e il bordo era
+legato a un **primitivo** (`color/neutral/96`) — motivo per cui a xs non c'era proprio.
+
+Applicato lo stile e rilegato tutto al token semantico, le quattro varianti sono ora
+**identiche**: stesso stile, stesso stroke, stesso fill, stessi legami, stesso figlio.
+
+> **Quando una proprietà responsive è già un token, il lavoro non è modellarla: è
+> trovarla.** Avevo ricostruito a mano un meccanismo che il file possedeva già —
+> e l'avrei ricostruito peggio, perché il mio bordo a xs sarebbe rimasto letterale.
+
+📐 **Conseguenza da valutare fuori da `login`**: se le quattro `tone=default` sono
+identiche, l'asse `breakpoint` di `main-pills` è **inerte** per quel tono — 4 varianti
+→ 1. Il set ne ha 12 e 64 istanze: è un ciclo suo, non un dettaglio di questa pagina.
+
+### 3. Difetti trovati nella pillola accesso a xs
+
+- l'`h2` non aveva il **`margin-top: 24`** (`mt-4`): c'era a sm·md·lg, non a xs;
+- il `btn-container` non aveva il **`margin-bottom: 8`**;
+- il padding orizzontale della pillola era **0** a xs invece di 16, e l'incoerenza era
+  già visibile *dentro il set*: `tone=accent, xs` aveva tutti e quattro i lati legati,
+  `tone=default, xs` solo due.
+
+Pillola accesso a xs: 550 → **582** (kit 584, resta il bordo).
+
+### 4. Il bottone non rispondeva al modo
+
+`Size` era **letterale `default`** su tutte e quattro le bande → 52 ovunque, dove il kit
+vuole **36 a xs·sm**. Legato con `setProperties({ Size: createVariableAlias(v) })` a
+`component/button/group/responsive-size` (xs→`xs`, sm→`xs`, md→`default`, lg→`default`).
+L'etichetta «Accedi» ha tenuto: la trappola nota — l'alias su una property variante fa
+perdere le altre property *agli altri modi* — non morde qui, perché ogni banda è un
+frame **pinnato a un modo solo**.
+
+### 5. Il margine sotto le pillole, che mancava all'ultima
+
+`.main-pills` ha `margin-bottom` **16 · 24 · 32 · 32**. Figma lo rendeva come `gap` fra
+le due righe: giusto per lo spazio *fra* le righe, ma perdeva quello **sotto l'ultima** —
+un `−32` a md·lg che non riuscivo a nominare. Rimodellato come `paddingBottom` di ogni
+riga, legato a `component/main/pills/padding-bottom` (che vale già 16/24/32/32), e `gap`
+a 0.
+
+> **Un `gap` non è un `margin-bottom`: coincide su tutti gli intervalli tranne
+> l'ultimo.** È il tipo di errore che si vede solo sommando la colonna intera, mai
+> guardando due elementi adiacenti.
+
+### I residui, tutti nominati
+
+| banda | = | blocco 1 | bordo riga | pillola extra |
+|---|---|---|---|---|
+| xs | −17 | **+12** | −2 | **−27** |
+| sm | −24 | **+16** | −2 | **−38** |
+| md | −20 | 0 | −2 | **−18** |
+| lg | −20 | 0 | −2 | **−18** |
+
+Il **−2 per riga** è l'impedenza Figma/CSS: in CSS `border-box` il bordo occupa spazio di
+layout, in Figma uno stroke `INSIDE` no. Per renderlo esatto servirebbe un padding pari a
+`padding + spessore del bordo`, cioè un token che incorpora un dettaglio di
+implementazione Figma e che sarebbe sbagliato il giorno che il bordo cambia. **È una
+scelta di sistema, non di questa pagina**: riguarda ogni componente con bordo del file.
+
+Restano: il **blocco 1** (+12 a xs, +16 a sm; md·lg esatti) e il **contenuto della
+pillola extra-service**.
