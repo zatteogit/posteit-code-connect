@@ -1680,6 +1680,17 @@ bande.** Cancello di pagina passato in call pulita: 14 sezioni, partenza da `(0,
 a `y=0`, gutter **200** uniforme, **zero sovrapposizioni**, zero materiale sciolto,
 margine `[80,80,80,80]` su tutte e quattordici, sfondo unico `#ffffff`.
 
+> 🛑 **Quello stato è di igiene della tavola, non di fedeltà.** Il cancello §8 — lo
+> screenshot a scala 1 contro il kit — **non è mai stato eseguito** (§4-novodecies), e la
+> lista qui sotto è stata compilata sui **delta di altezza**, che sono la somma di tutti i
+> difetti di una pagina. Va quindi letta come **incompleta e mal attribuita**: sopravvive
+> come inventario di cose vere trovate, non come elenco di ciò che manca. Le quattro voci
+> del §4-novodecies stanno **prima** di tutte queste, e la 5 (le due guardie di forma) sta
+> prima di tutto perché costa una chiamata e non chiede il kit.
+>
+> **Ordine buono**: guardie di forma → cancello visivo sui 200 frame → contenuti veri →
+> caroselli → immagini per banda → *poi* si ri-giudica quel che resta di questa lista.
+
 ### 1. ✅ Le tre bande — fatte
 
 117 frame costruiti l'08/08 in quattro cantieri paralleli. Δ **testata e footer a zero**

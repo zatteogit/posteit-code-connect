@@ -255,6 +255,37 @@ return out
 predicate; fall back to `findAll` only if `'SLOT'` is rejected as a criteria type
 in your file's API version.
 
+> ## ⚠ `find*` finds the SLOT and stops there — it does not enter its content
+>
+> The census above works because it looks *for* slots. Every census that looks
+> **past** one silently returns nothing. Measured on a page frame whose entire body
+> lives in the `Contenuto` slot of a layout shell:
+>
+> | query on the page frame | result |
+> |---|---|
+> | `findAllWithCriteria({types:['TEXT']})` | **0** |
+> | `findAll(n => n.type === 'TEXT')` | **0** |
+> | manual recursion over `.children` | **155** |
+>
+> Nothing throws. The consequence is that any audit run over compositions — «how
+> much placeholder copy is left», «how many image fills per breakpoint», «which
+> components are instanced here» — answers *«none»* for the whole file the moment
+> a layout tier with slots exists, which is exactly when those audits start to
+> matter. **Once you introduce `layout/*` components with slots, every `find*`
+> above that tier is unreliable.**
+>
+> ```js
+> function walk(n, hit, acc = []) {          // sostituisce find* sopra il tier di layout
+>   if (hit(n)) acc.push(n)
+>   if (n.children) for (const c of n.children) walk(c, hit, acc)
+>   return acc
+> }
+> ```
+>
+> The general lesson generalises past slots: **an empty result from a search API is
+> a claim, and it is indistinguishable from a traversal that never arrived.** Before
+> believing a zero, make the same query count something you already know is there.
+
 ## Parity with code
 
 A slot is the Figma equivalent of the composition mechanism the code already has,

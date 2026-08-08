@@ -991,6 +991,42 @@ dai nomi di token di `Semantic`, `Theme` e `.Primitives`; i `semantic/typography
 > `.content` e `#content-main` è uno di quelli, non il loro genitore; a dipingere è
 > **sempre** il `.content-wrap`, mai il `.content` — tranne nelle intestazioni.
 
+> ## 🛑 Riapertura del Ciclo Showcase (08/08) — le 50 pagine sono **impaginate, non fatte**
+>
+> Il cancello di accettazione delle pagine d'esempio (`SHOWCASE.md` §3, punto 8:
+> *«screenshot a scala 1 del frame confrontato col kit renderizzato alla stessa
+> larghezza»*) **non è mai stato eseguito**. Al suo posto girava un confronto di altezze
+> — che è la **somma** di tutti i difetti di una pagina, quindi non ne nomina nessuno.
+> Rilievo dell'utente; verbale completo in `SHOWCASE.md` §4-novodecies.
+>
+> Il ciclo torna **aperto** con cinque voci, in quest'ordine:
+>
+> | # | voce | misura |
+> |---|---|---|
+> | 1 | **Cancello visivo sui 200 frame** | 50 pagine × 4 bande, affiancate al kit alla stessa larghezza. È lo strumento che decide *dove* misurare, non il verdetto |
+> | 2 | **Contenuti veri** | sei pagine al 33-55 % di testo di default: `scheda-default` 162/310, `brand` 88/176, `home` 84/155, `landing` 62/112, `premium` 62/143, `gamma` 48/146. Le undici concept sono a 0-4 |
+> | 3 | **Caroselli** | 28 istanze su 15 pagine, rese come pile invece che come file che scorrono |
+> | 4 | **Immagini per banda** | 82 asset su 20 pagine, con la partizione e il taglio giusti e la versione `@2x` — prima leggere [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md) |
+> | 5 | **Le due guardie di forma**, permanenti | stesso numero di blocchi `.content` (fuori su 4 pagine) e **stesso numero di immagini alle quattro bande** (fuori su 10) |
+>
+> **Le guardie del punto 5 vanno per prime**, perché si calcolano **senza il kit** e in una
+> chiamata sola: nel kit `<picture>` scambia la sorgente e non aggiunge elementi, quindi il
+> numero di immagini di una pagina è costante sulle quattro bande — verificato su tutte e 20
+> le pagine con immagini che scattano. In Figma `home` fa **30/36/28/28** e `brand`
+> **8/18/10/12**. *Quattro frame della stessa pagina che non contengono lo stesso numero di
+> immagini non sono la stessa pagina.*
+>
+> ⚠ **Trappola che invalida i censimenti già fatti su queste pagine**: `findAll` e
+> `findAllWithCriteria` **non attraversano gli SLOT** (0 contro 155 testi sul frame
+> `home · Homepage — lg`). Tutto il contenuto vive nello slot `Contenuto` di
+> `layout/page-shell`. Ogni conclusione del tipo «zero segnaposto» o «zero istanze di X»
+> presa con `find*` va rifatta con la ricorsione esplicita.
+>
+> **Due errori di metodo, che sono lo stesso errore**: `ASSET-GRAFICI.md` esisteva dal 06/08
+> e non è stato riletto (due giorni a misurare dal DOM una cosa già scritta nel repo), e la
+> regola del cancello visivo era già nella skill. *Un documento di progetto che non viene
+> riletto costa come non averlo.*
+
 ### Layout di pagina: già tokenizzato, non documentato
 
 Griglia, margini e container **sono già token** (`tech/grid/*`, `tech/container/*`, più i
