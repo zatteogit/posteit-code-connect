@@ -1484,14 +1484,21 @@ di default deve essere leggere il JSON e pinnare per blocco.
 
 ## 5. Aperto, in ordine
 
-Stato: **50 pagine distinte, 83 frame.** 11 hanno tutte e quattro le bande, **39 hanno
-solo `lg`**.
+Stato: **50 pagine distinte, 200 frame — tutte e cinquanta hanno tutte e quattro le
+bande.** Cancello di pagina passato in call pulita: 14 sezioni, partenza da `(0,0)`, tutte
+a `y=0`, gutter **200** uniforme, **zero sovrapposizioni**, zero materiale sciolto,
+margine `[80,80,80,80]` su tutte e quattordici, sfondo unico `#ffffff`.
 
-### 1. Le tre bande mancanti — 117 frame
+### 1. ✅ Le tre bande — fatte
 
-39 pagine × `xs · sm · md`. È di gran lunga il pezzo più grosso, ed è anche l'unico modo
-di vedere se il tier di layout regge: finora solo le 11 concept sono state provate ai
-quattro modi, ed è lì che sono usciti quasi tutti i difetti di libreria.
+117 frame costruiti l'08/08 in quattro cantieri paralleli. Δ **testata e footer a zero**
+su tutte le pagine misurate: il residuo è **tutto in `main`**, e le cause sono nella
+lista 3.
+
+⚠ Resta un'**incoerenza di layout introdotta lo stesso giorno**: `Form` e `MyPoste`
+tengono le quattro bande in una **pila di righe**, le altre dodici sezioni le tengono
+**affiancate per pagina**. Due layout per la stessa cosa sulla stessa page: va scelto
+quale e uniformato.
 
 ### 2. Contenuti dichiarati mancanti dentro le pagine già in tela
 
