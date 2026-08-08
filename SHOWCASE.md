@@ -912,6 +912,23 @@ I due residui hanno la causa misurata, e stanno altrove:
 > il font invece della larghezza — e la larghezza in Figma era già esatta al centesimo
 > (404,7 contro 404,66 del kit).
 
+### Il cancello d'igiene sulle quattro page toccate (08/08)
+
+Eseguito a **livello di page**, che è il livello che si dimentica, su Navigation ·
+Containment · Data display · Section. Esito: zero materiale sciolto, gutter **200 unico**
+su tutte e quattro, tutte le sezioni a `y=0`, zero sovrapposizioni fra sezioni.
+
+Due difetti trovati e chiusi, e il secondo non si vedeva da dentro:
+- `Containment › Boxes` aveva margine basso **64** invece di 80;
+- `Section › Abstract` aveva margine basso **−616**, cioè il contenuto usciva dai bordi
+  della sezione per 616px. Un margine negativo **è** uno sbordamento, ed è l'unica misura
+  che lo dichiara: nessuna sovrapposizione fra fratelli, nessun nodo mancante, la sezione
+  guardata da dentro sembrava a posto.
+
+`Tabs` era rimasta con margine destro **141** dopo che `tab/tab` si era stretto da 1443 a
+1196 — la conferma diretta della regola: **una scrittura che cambia una dimensione cambia
+la tavola intorno**, e la tela non è auto-layout.
+
 ## 4-novies. Le ultime nove pagine — e le 50 sono in tela (08/08)
 
 Servizi online ×2, Hub content ×2, Appuntamenti ×1, Landing e Iniziative ×4
