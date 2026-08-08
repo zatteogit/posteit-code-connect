@@ -1153,13 +1153,31 @@ colonna di testo (Figma 260, kit **310** = blocco 215 + margini auto 47,5×2).
 > 1200 a ogni banda. Nessuno di questi cambia l'altezza — *un'incoerenza fra genitore e
 > figlio non ha bisogno del kit per essere un difetto.*
 
-**Esito: 1008 · 793 · 866 · 866, il kit al pixel alle quattro bande.**
+**Esito: altezze 1008 · 793 · 866 · 866 (il kit al pixel), larghezze delle pillole
+390 · 720 · 779 · 946 e push 0 · 0 · 80 · 97, conteggio immagini 2 · 2 · 2 · 2.**
 
-⚠ **Ma `banner` NON è chiusa: le altezze sono un controllo su sei.** Restano le tre
-larghezze del blocco 2, il conteggio immagini (Figma 4/2/2/2 contro un kit costante — 7
-`<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2 riporta il conteggio DOM, e i due vanno
-tenuti distinti), il contenuto della colonna di testo a xs (Figma 260 contro 274, invisibile
-all'altezza perché la colonna è fissa a 310) e l'**affiancamento a scala 1**.
+> **Una classe Bootstrap con l'infisso di breakpoint è un alias per modo, non una serie di
+> numeri.** `col-md-10 col-md-push-1` era modellata come se si applicasse a tutte le bande:
+> larghezza su `tech/grid/width/content/col-10` (615/596/**779**/**946**) e scostamento su
+> `container/col-1` (62/62/**80**/**97**). **A md e lg erano già giusti** — il difetto era
+> solo *dove* si applicavano, e un controllo fatto a lg li avrebbe promossi entrambi. Create
+> `tech/grid/width/content/col-md-10` (alias `col-12` a xs·sm, `col-10` da md) e
+> `tech/grid/width/container/col-md-push-1` (0 a xs·sm, `col-1` da md): **nessun numero
+> nuovo**, quindi seguono da sole le ribasature della griglia. `col-md-10` va usata come
+> **`maxWidth` su una colonna `FILL`**, mai come larghezza fissa.
+
+> **La regola dell'ancora vale anche sui nodi, non solo sulle famiglie.** I due riempimenti
+> immagine in più a xs erano frame `controls` con dentro un `RECTANGLE " 2024"` 68×52 in
+> `CROP` (più grande del contenitore, stesso `imageHash`, solo nella variante xs, duplicati
+> di `.atoms/carousel-arrows`). Nel kit le frecce **non si rendono affatto**:
+> `.hero-h-scroll-controls` misura **0 e 1** a tutte e quattro le larghezze, e l'unico
+> controllo reso è `button.slick-autoplay-toggle-button`.
+
+⚠ **`banner` non è ancora chiusa** — il cancello per schermata ha sei controlli. Restano:
+`bg-pattern-abstract-04`, che Figma dipinge **940×470** (la misura di `.picture-pattern`,
+che `ASSET-GRAFICI.md` dà per **commentato via**) mentre nel kit l'`<img>` rende **0×0**;
+il contenuto della colonna di testo a xs (Figma 260 contro 274, invisibile all'altezza
+perché la colonna è fissa a 310); e l'**affiancamento a scala 1**.
 
 ## PR e routine
 
