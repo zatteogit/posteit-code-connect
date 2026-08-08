@@ -259,7 +259,7 @@ in your file's API version.
 >
 > The census above works because it looks *for* slots. Every census that looks
 > **past** one silently returns nothing. Measured on a page frame whose entire body
-> lives in the `Contenuto` slot of a layout shell:
+> lives in the `Content` slot of a layout shell:
 >
 > | query on the page frame | result |
 > |---|---|
