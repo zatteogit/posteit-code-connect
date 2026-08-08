@@ -16,6 +16,27 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   firma geometrica e il cancello d'ordine**. La praticità resta un criterio solo dove
   la fedeltà non discrimina (es. a xs il container è fluido e *nessun* numero per modo
   è fedele: lì si sceglie con altri argomenti, e si dichiara che è una scelta).
+- **Il kit è scritto in misure relative, Figma le esprime per forza in pixel: serve
+  tolleranza** (direttiva utente, 08/08). La conversione perde qualcosa in **tre** punti
+  diversi, e vanno tenuti distinti: (1) l'autore arrotonda il rem — `0.063rem` sta per
+  `0.0625rem`, cioè 1px; (2) il browser aggancia il valore *usato* alla griglia di
+  1/64 px — `0.2rem` dichiarato rende **3,1875**; (3) Figma tiene i FLOAT in **float32**
+  e arrotonda a intero la scatola di un TEXT — interlinea 22,857 → box **23**.
+  Ne discendono tre regole operative:
+  - **Un residuo si chiude quando è *nominato*, non quando è piccolo.** La tolleranza
+    autorizza a smettere di *correggere*, mai a smettere di *misurare*. Il
+    contro-esempio sta in questo stesso file: le caselle OTP erano sbagliate **di 1px**
+    (33 contro 32) ed era un difetto vero, rimasto invisibile per anni proprio perché
+    piccolo. Un delta senza causa è aperto a qualunque dimensione; un delta con la causa
+    scritta è chiuso anche a 1,16.
+  - **Quando il rem è la codifica lossy di un'intenzione in pixel, si modella il valore
+    USATO, non la conversione.** `0.063rem × 16 = 1,008`, ma il kit rende 1 e l'autore
+    voleva 1: mettere 1,008 in un token copia nel design system l'errore di
+    arrotondamento di chi ha scritto il CSS. Il discriminante è aritmetico — se il rem
+    «esatto» per quel pixel (`1/16 = 0.0625`) è più semplice di quello scritto, il
+    valore scritto è un arrotondamento.
+  - **Dove invece il rem è intenzionale, si converte e basta**: `-.505rem` → −8,08 e
+    `.85rem` → 13,6 rendono esatti, e non vanno «puliti» a −8 e 14.
 - **Bidirezionale**: se è nel kit e non in Figma si crea; se è in Figma e non
   nel kit **si elimina** — ma prima la *regola dell'ancora* (SKILL §0): cercare
   l'ancora in core.css, CSS app, vendor, TUTTI i markup, JS, stringhe di

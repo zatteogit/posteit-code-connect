@@ -783,7 +783,7 @@ Composizione dell'altezza, da non ri-derivare: `4` (padding-top della `ul`) + `4
 (la voce: 12 + **22,857** + 12) − `1` (il `margin-bottom:-1px` del `li`, Bootstrap) +
 `24` (padding-bottom della `ul`). Il padding di 24 non è spazio vuoto: dentro ci vivono
 l'indicatore blu (`li.active::after`, 3,2 di spessore, raggio 8/8/0/0, a −8,08 sotto la
-voce) e il filetto grigio (`.default-nav-tabs-container::after`, 1,008 `#C6C6C9`, a
+voce) e il filetto grigio (`.default-nav-tabs-container::after`, **1** `#C6C6C9`, a
 13,6 dal fondo, `left:3`, `calc(100% - 6px)`).
 
 Fatto: 9 token in `Component` (`tab/label/padding-y`, `tab/label/line-height`,
@@ -797,7 +797,64 @@ attiva la F**; documentale «Persona · Previdenza · **Beni e animali**»; cont
 
 > **Residuo dichiarato: +1,16, e sono due cose di Figma, non del modello.** Figma non ha
 > margini negativi, quindi il `margin-bottom:-1px` del `li` non è riproducibile (+1,00);
-> e arrotonda a **23** la scatola di un testo con interlinea 22,857 (+0,16).
+> e arrotonda a **23** la scatola di un testo con interlinea 22,857 (+0,16). Entrambe
+> nominate, quindi **chiuse** per la regola di tolleranza (CLAUDE.md, direttiva 08/08).
+
+### La tolleranza, e dove non vale (08/08)
+
+Il kit è scritto in misure relative e Figma le esprime per forza in pixel. La conversione
+perde qualcosa in **tre punti distinti**, e la barra tab li mostra tutti e tre nello
+stesso componente:
+
+| dove si perde | esempio dai tab | effetto |
+|---|---|---|
+| l'autore arrotonda il rem | `.063rem` sta per `.0625rem` = 1px | il valore scritto **non è** l'intenzione |
+| il browser aggancia a 1/64 px | `.2rem` dichiarato rende **3,1875** | il reso non è la conversione |
+| Figma: float32 e scatole di testo intere | `3.2` rilegge `3.200000047683716`; interlinea 22,857 → box **23** | +0,14 per riga |
+
+> **Un residuo si chiude quando è nominato, non quando è piccolo.** La tolleranza
+> autorizza a smettere di *correggere*, mai a smettere di *misurare* — e il
+> contro-esempio è già in questo progetto: le caselle OTP erano sbagliate **di 1px** (33
+> contro 32) ed era un difetto vero, rimasto invisibile proprio perché piccolo.
+
+> **Quando il rem è la codifica lossy di un'intenzione in pixel, si modella il valore
+> USATO.** `tab/rule/height` era 1,008 (= `.063rem × 16`) ed è stato portato a **1**: il
+> browser rende 1px, e `1/16 = 0.0625` è più semplice di `0.063`, quindi il valore scritto
+> nel CSS è un arrotondamento. Un token a 1,008 avrebbe copiato nel design system l'errore
+> di chi ha scritto il foglio di stile. Gli altri rem della stessa famiglia sono
+> intenzionali e restano convertiti: `-.505rem` → −8,08 e `.85rem` → 13,6, misurati esatti.
+
+**Il test è meccanico, e vale la pena scriverlo.** Un valore `v` è la conversione di un rem
+arrotondato se, ripartendo dal **pixel intero** e riscrivendo il rem con le *stesse cifre
+decimali* del CSS, si riottiene il rem scritto:
+
+| scritto nel CSS | ×16 | pixel intero /16 | ri-arrotondato | verdetto |
+|---|---|---|---|---|
+| `.063rem` | 1,008 | 1/16 = 0,0625 | **0,063** ✓ | arrotondato → modella **1** |
+| `1.813rem` | 29,008 | 29/16 = 1,8125 | **1,813** ✓ | arrotondato → modella **29** |
+| `2.19rem` | 35,04 | 35/16 = 2,1875 | **2,19** ✓ | arrotondato → modella **35** |
+| `.2rem` | 3,2 | 3/16 = 0,1875 | 0,19 ✗ | intenzionale → resta **3,2** |
+| `-.505rem` | −8,08 | −8/16 = −0,5 | −0,5 ✗ | intenzionale → resta **−8,08** |
+| `.85rem` | 13,6 | 14/16 = 0,875 | 0,88 ✗ | intenzionale → resta **13,6** |
+
+Passato su tutte le variabili FLOAT del file: **tre casi, tre corretti, zero residui**
+(`tab/rule/height`, `link/lever/line-height`, `chip/round/min-width`). Non è una regola
+generica sui decimali — `modal/title/line-height` = 37,1429 viene da un **rapporto**, non
+da un pixel, ed è giusto lasciarlo.
+
+> **La stessa pillola è «esatta» o «sbagliata di 2» a seconda di quale delle due altezze di
+> Figma le chiedi.** `link/lever` ha `absoluteRenderBounds` **31,25** contro i 31,266 del
+> kit — 0,016, cioè esatta — e scatola **29,25**, perché lo stroke è `OUTSIDE` e uno stroke
+> esterno dipinge senza partecipare al dimensionamento. L'aspetto è giusto, il contributo
+> al flusso è corto di 2. Farlo tornare anche nella scatola vuol dire `INSIDE` più il peso
+> dello stroke dentro tutti e quattro i padding — e allora `link/lever/padding-y` smette di
+> voler dire «padding». Con 34 istanze vive è una **scelta di modello**, non una correzione
+> di valore, e va decisa come tale.
+
+> **Difetto del kit da segnalare**: `.link-lever` dichiara `padding: 0.125px 1.25rem` —
+> **px, non rem** (`core.css:5919`), mentre la regola gemella dello switch, identica in
+> tutto il resto, dice `0.125rem` (`core.css:5848`). Il refuso **rende**, quindi Figma lo
+> riproduce: il criterio è ciò che il kit disegna, non ciò che intendeva.
 
 > **L'interlinea della linguetta non è quella del testo corrente, e i due valori si
 > somigliano.** L'`<a>` eredita il `line-height: 1,42857` di Bootstrap → **22,857**;
