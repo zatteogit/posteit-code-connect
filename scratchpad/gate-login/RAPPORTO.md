@@ -300,3 +300,42 @@ Ripristinato lo stato di partenza variante per variante, dal report del primo te
 sborda di **6** oltre il padding del container (lo stesso `navbar-wrap` già modellato a
 sinistra con `component/header/brand/margin-left`).
 
+
+## Giro 8 — le icone dell'header, misurate sulle quattro aree e corrette
+
+L'ipotesi del giro 7 era giusta: **le quattro varianti hanno bottoni diversi perché sono
+elementi diversi del kit**, non lo stesso bottone in stati diversi. Misurato su quattro
+pagine (`home`, `bacheca`, `conti`, `login`) a 414 e 1200 — non ri-derivare:
+
+| pagina | area | gruppo a destra, a xs |
+|---|---|---|
+| `login` | non loggata | Assistenza **44** (pad 10) + Chiudi **36** (pad 6) = 88 |
+| `bacheca` · `conti` | privata | Assistenza 44 + Bacheca 44 + utente 44 (pad 6) = 152 |
+| `home` | pubblica | fedbar: Assistenza 44 + Area personale 44; navbar: Menu 36 e Cerca 48 |
+
+**La regola sotto è uniforme**: `.navbar-object` / `.fedbar-object` con icona 24 hanno
+padding orizzontale **10** (→ 44) oppure **6** (→ 36), e fra due voci ci sono **8**
+(`margin` 4 + 4). A lg gli stessi bottoni **mostrano l'etichetta** e crescono —
+Assistenza 137, Chiudi 94, utente 167 — quindi la larghezza a xs non è un valore da
+congelare ma il risultato di `icona + padding`.
+
+**Corretto** sulla variante che `login` usa davvero — che è **`area=vol`**, non `public`:
+padding **9** e **5** (non 10 e 6: la base del bottone Figma è 26, cioè icona 24 più 1+1),
+gap **8**. Risultato 44 e 36, esatti.
+
+| inchiostro delle icone a xs | kit | prima del giro 7 | ora |
+|---|---|---|---|
+| | 332..395 (**64**) | 338..392 (54) | **327..387 (61)** |
+
+**Resta**: il gruppo è **~5px a sinistra**, ed è lo stesso `-6` del `navbar-wrap` già
+modellato a sinistra col `component/header/brand/margin-left`. A destra non si può fare
+con un padding — servirebbe un padding **negativo** — quindi la via è
+`layoutPositioning: 'ABSOLUTE'` sul gruppo, ancorato a destra con offset −6: legittimo,
+perché il margine negativo del kit è letteralmente «fuori dal flusso». Non eseguito.
+
+> **Una variante si identifica interrogandola, non deducendola dal nome della pagina.**
+> Davo per scontato che `login` usasse `area=public`: usa `area=vol`. Se avessi corretto
+> «la variante pubblica» avrei scritto valori giusti sul componente sbagliato — e la
+> verifica visiva su `login` non avrebbe mostrato nulla, perché quella variante non la
+> rende.
+
