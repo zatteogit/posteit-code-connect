@@ -122,6 +122,12 @@ esiste nel kit, non *quanti componenti* debbano rappresentarla.
    risolvono i valori prima di scrivere, verifica in call separata. Se una
    proprietà non converge (es. FILL che resta stretto): riclonare, non
    insistere. `absoluteRenderBounds` è l'unico giudice del render.
+4. **Sotto la piega si misura solo dopo aver scrollato e atteso il caricamento.** Un
+   `<img loading="lazy">` mai portato in viewport non ha altezza, e la sonda restituisce
+   comunque un numero **dal DOM** — cioè nella forma di prova di cui questo progetto si
+   fida di più. Costo reale (08/08): il piede di ogni pagina è stato misurato 25px corto
+   a xs per giorni, e su quel numero erano state costruite due diagnosi «indipendenti».
+   **Due misure che concordano non si validano a vicenda se condividono la sonda.**
 
 ## Fatti kit misurati (header, non ri-derivare)
 

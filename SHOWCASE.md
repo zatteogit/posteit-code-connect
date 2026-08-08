@@ -423,12 +423,10 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 - ✅ `component/main/section/margin-bottom` valeva 24 a md e lg dove il kit dice 32.
 
 **Dal gruppo MyPoste** — 6 pagine, e il primo è il più grosso del file
-- 🔴 **`Footer area=privata-dispositive-VOL-preventivatori` modella solo la barra in
-  fondo.** Le tre varianti misurano **88 · 88 · 56**; il kit misura **240 · 176 · 176**
-  a 767 · 991 · 1027, su `myposte/index.shtml` *e* `vol-01.shtml`. Manca l'intero
-  `footer-content-main.html` — 66 righe, titolo più barra social. Riguarda **19 delle 44
-  pagine** (tutte quelle che includono `footer-content-main`), quindi è la prima cosa da
-  costruire nel prossimo giro.
+- ✅ **`Footer area=privata-dispositive-VOL-preventivatori` modella solo la barra in
+  fondo.** Chiuso l'08/08 — ma **non come descritto qui**: la fascia `footer-content-main`
+  c'era già in Figma, e i numeri di riferimento («240 · 176 · 176») erano una **misura
+  sbagliata**. Vedi il riquadro «Il Footer rimisurato» in fondo a questa sezione.
 - 🔴 `abstract/myposte-bacheca` e `abstract/myposte-conti` **inglobano `#content-filter`**,
   che nel kit è un `.content` distinto (bacheca 201+137, conti 201+43,27). La descrizione
   di bacheca lo dichiara, quella di conti no.
@@ -459,10 +457,13 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 - 🔴 `hero-homepage` a lg è alto **485 contro i 507 del kit**, e la barra del carosello
   sta **dentro** il pannello colorato invece che sotto (kit: pannello 1200×470 che
   finisce a y=578, puntini a y=584, pausa a x=24).
-- 🔴 `Footer` non sa rendere il **piede minimo** — solo `footer-content-extra`, che è il
-  caso di `banner.shtml` e `login.shtml`. Aggirato nascondendo il primo `Row`
-  sull'istanza; la forma giusta è un BOOLEAN `mostra-blocco-link` default `true`, che
-  non tocca le 169 istanze esistenti.
+- ✅ `Footer` non sa rendere il **piede minimo** — solo `footer-content-extra`, che è il
+  caso di `banner.shtml` e `login.shtml`. Chiuso l'08/08 con un BOOLEAN, ma **non col nome
+  che avevo proposto**: `mostra-blocco-link` sarebbe falso su metà delle varianti, perché a
+  `area=privata` la fascia superiore non è un blocco di link ma logo + social bar. Il nome
+  giusto è **`mostra-fascia-superiore`** (default `true`), che regge su entrambe le aree.
+  E le «169 istanze esistenti» erano un numero sbagliato: sono **169 ghost**, le vive sono
+  **84**.
 - 📐 `button-group/default` fissa «primario + text button», ma su `menu` e `gamma` il
   `.btn-container` è **primario + `.btn-default`** (secondario: raggio 30, padding 2/24,
   h 52 — non 2/16 senza raggio del text button). La scelta va esposta sul componente.
@@ -482,10 +483,10 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > famiglia di `.prog-dots`: una classe che c'è nel markup e non dipinge niente.
 
 **Dal gruppo Form** — 5 pagine, e la conferma indipendente del difetto del footer
-- 🔴 **`Footer area=privata-…`**: confermato da un secondo gruppo, con la stessa misura
-  da un'altra pagina (`vol-01`). È il **−121 su tutte e cinque** le pagine Form. La
-  fascia gialla mancante è logo Poste 128×16 + `.social-bar` di 5 cerchi blu 32, righe
-  `my-3 my-sm-4`; `.atoms/social-icons` (2993:2104) esiste già, quindi è ricostruibile.
+- ✅ **`Footer area=privata-…`**: chiuso l'08/08, delta 0 sulle tre bande. La conferma «da
+  un secondo gruppo» non era una conferma indipendente: **entrambi i gruppi misuravano col
+  logo lazy non caricato**, cioè lo stesso errore due volte. Due misure che concordano non
+  si validano a vicenda se condividono la sonda.
 - 🔴 **`heading/medium` è dichiarato 24/36 Bold e rende 28/42**: le variabili che lega
   risolvono ai valori di `heading/large`. E **nessuno stile della libreria rende 24/36
   Bold** in minuscolo — `component/data/title` ha i numeri giusti ma `textCase: UPPER`.
@@ -570,21 +571,74 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
   indipendenti, stessa conclusione.
 
 > **Il Footer, censito per davvero.** Sulle 50 pagine d'esempio: **32 `info+extra`,
-> 19 `main+extra`, 3 `extra` sola** (login, banner, milano-cortina). Da qui i tre
-> difetti, tutti misurati:
-> 1. `area=privata-…` rende **solo** la fascia extra: manca `footer-content-main`
->    (fascia gialla h **80** a 1200, logo + social bar) che le 19 pagine `main+extra`
->    rendono. **La descrizione del set dichiara «footer-content-main.html +
->    footer-content-extra.html»: è falsa.**
-> 2. la fascia extra è **56** a md contro i **96/97** misurati — manca il logo «Crescere
->    sostenibili» a sinistra, e i margini verticali sono 16/16 invece di 24/24. Questo
->    colpisce **tutte** le pagine, non solo le private.
-> 3. la terza composizione (`extra` sola) **non ha un valore d'asse**: oggi login e
->    recupero-credenziali sono costretti alla stessa variante pur rendendo piedi diversi.
->
-> Delta misurati: −41 (login), −68 (assistenza-home e chiamaci, e le sei Cerca),
-> −121 (recupero-credenziali e le cinque Form). **È lo scarto d'altezza singolo più
-> grande di tutto il ciclo**, ed è l'unico difetto che tocca ogni pagina costruita.
+> 19 `main+extra`, 3 `extra` sola** (login, banner, milano-cortina). `footer-content-extra`
+> c'è **sempre**. Il censimento regge; la diagnosi che ci avevo costruito sopra no — vedi
+> il riquadro qui sotto.
+
+### Il Footer rimisurato (08/08) — due difetti su tre erano già chiusi
+
+Andato a ricostruire la famiglia, il primo risultato è stato **trovarla già a posto**: la
+fascia `footer-content-main` (logo 128×16 + social bar 208, cerchi 32, gap 10,5) c'era su
+tutte e tre le varianti `privata-…`, e il segnaposto «Crescere sostenibili» su tutte e sei.
+**La descrizione del set non era falsa: era vera e incompleta.** Il documento era invecchiato
+rispetto al file — la stessa classe di difetto già annotata su `HANDOFF.md` il 05/08.
+
+> **Un'immagine `loading="lazy"` sotto la piega si misura come se non ci fosse.** Il logo
+> «Crescere sostenibili» sta nel piede, il piede sta sotto la piega, e senza portarlo in
+> viewport la sonda misura un'immagine mai caricata: il piede esce **25px corto a xs, 1px a
+> sm**. È da lì che venivano i «96/97» e i «240 · 176 · 176» che questa sezione dava per
+> misurati. Non erano una lettura sbagliata del CSS né una deduzione: erano una misura dal
+> DOM, cioè la forma di prova su cui questo progetto si fida di più — e falsa lo stesso.
+> Ogni sonda che misura sotto la piega deve **scorrere e attendere il caricamento** prima
+> di leggere.
+
+Kit a 414 · 768 · 1024 · 1334 (più 10 larghezze di controllo) — **non ri-derivare**:
+
+| composizione | xs | sm | md | lg |
+|---|---|---|---|---|
+| `info`+`extra` (32 pagine) | 541 | 443 | 597 | 597 |
+| `main`+`extra` (19 pagine) | 265 | 177 | 177 | 177 |
+| solo `extra` (3 pagine) | 161 | 97 | 97 | 97 |
+
+`main` ed `extra` hanno **un solo scatto, a 768**; `info` ne ha due. A 320 la extra sale a
+181, ma è il copyright che va a capo: contenuto, non breakpoint. I 541/443/597/597 coincidono
+col riferimento indipendente di §4-quinquies — conferma incrociata della sonda.
+
+**Fatto**: token `component/footer/info/padding-y` (24·24·16·16), con scopes copiati dal
+gemello `main/padding-y` invece che inventati; fascia extra a sm da **104 a 97** (il
+`Container` era `HUG/FIXED` a 56 dove il kit hugga a 49 → `FILL/HUG` come a md); il **pin di
+modo mancante** su `pubblica/xs`, unica delle sei senza; il BOOLEAN `mostra-fascia-superiore`;
+copyright verbatim (`2026`→`2025`, e lo spazio prima dei due punti). Esito: **`area=privata-…`
+a delta 0 su tutte e tre le bande**, fascia `extra` esatta su entrambe le aree ai quattro modi.
+
+Verifica: firma geometrica stashata con `setSharedPluginData` prima di scrivere e riletta in
+call separata — **84 istanze vive, 0 rotte**. I 67 delta sono tutti **convergenze**: prima la
+stessa variante rendeva due altezze diverse (717/660 a xs, 640/624 a sm, 528/569 a md) a
+seconda del modo dell'antenato. È il pin mancante che se ne va.
+
+> **Un conteggio di istanze non è riproducibile se non dichiari quali page erano caricate.**
+> Due censimenti nella stessa sessione hanno dato 81 e 84: `getInstancesAsync` vede solo le
+> page in memoria, e una `setCurrentPageAsync` fatta nel frattempo ne aveva caricata un'altra.
+> Da qui anche la correzione delle «169 istanze vive» che circolavano nei documenti: quelli
+> sono i **ghost**.
+
+**Resta aperto, dichiarato**: la fascia `info` di `area=pubblica` è **+192 xs, +190 sm, −60
+md** (572/536/440 contro 380/346/500) e tocca le 32 pagine `info+extra`. Non è un valore da
+correggere ma un rifacimento di contenuto con 67 istanze vive a valle. Misure pronte in
+`scratchpad/kit-misure-footer.md`: a xs/sm l'accordion ha 6 voci da 70 dove il kit ne rende
+**5 da 42** (gap 3, margine gruppo 20, totale 242) — e le 5 voci mobile sono un *elenco
+diverso* dalle 6 intestazioni di md, quindi non è una voce di troppo; a md le colonne sono
+243,7 dove il kit dà 267,77 (1024) e 323,33 (1334), riga 408 contro 468.
+
+Due difetti fuori dal Footer, non toccati: `.atoms/social-icons` (2993:2104) è **36×36 dove
+il kit rende un cerchio da 32** — la fascia `main` ridimensiona le sue istanze e compensa, la
+`info` no, e il token `component/footer/social/size`=32 esiste e non è applicato lì: **è
+l'atomo il difetto**. E la variante `breakpoint=md` **copre md e lg ma è pinnata a md**, quindi
+a 1334 risolve il container a 964 invece di 1164: si chiude rinominando il valore in `md-lg` e
+togliendo il pin, ma è una **rinomina con 59 istanze vive**.
+
+Delta storici da cui era partito il giro: −41 (login), −68 (assistenza-home e chiamaci, e le
+sei Cerca), −121 (recupero-credenziali e le cinque Form).
 
 > **Una deduzione dal CSS smentita dalla misura, prima di scrivere.** Il `min-height` di
 > `.concept-a` letto dal CSS dava 310 a tutte le bande; misurato dal DOM dà **240 a sm**,
@@ -658,6 +712,10 @@ difetti di **componente** che a una banda sola non si vedevano.
 > sm sono invece **troppo alte**. Un difetto che cambia segno lungo l'asse non è una
 > mancanza: è una famiglia costruita a una banda e propagata alle altre. Va rimisurato
 > a tutte e quattro prima di ricostruirlo.
+>
+> Rimisurato l'08/08, e il cambio di segno **ha tenuto la promessa**: la fascia
+> principale c'era già, il negativo veniva da una misura kit-side falsa (logo lazy) e il
+> positivo dalla fascia `info` sovradimensionata. §4-quater, «Il Footer rimisurato».
 
 > **L'advantage di `hero/intro` è corto di 28 a xs — e ci sono volute tre ipotesi
 > sbagliate per trovarlo.** La prima: «il breadcrumb è visibile dove il kit lo nasconde»
@@ -732,12 +790,19 @@ Altre property cablate su **zero** varianti, cioè inusabili per definizione:
    l'advantage. Il nuovo stile `component/section/body` li lega ed eredita il nome
    stretto. È il caso «nome più stretto del ruolo» del §9 della skill: si chiude con
    una rinomina più la rigenerazione delle etichette dei campioni.
-6. **Due difetti trovati sul `Footer`**, da chiudere con la firma geometrica perché
-   la famiglia ha 169 istanze vive:
-   - la variante `md` è pinnata a `md` ma copre **md e lg** (§4);
-   - la variante `area=pubblica, breakpoint=xs` **non ha pin** mentre i cinque
-     fratelli ce l'hanno — e un'incoerenza dentro il set è il segnale più forte,
-     perché non richiede nessun riferimento esterno.
+6. **Il `Footer`**, da chiudere con la firma geometrica perché la famiglia ha **84
+   istanze vive** (le «169» dei documenti sono i ghost):
+   - ✅ la variante `area=pubblica, breakpoint=xs` **non aveva pin** mentre i cinque
+     fratelli ce l'avevano — messo l'08/08, e da solo ha fatto convergere 67 istanze
+     che rendevano due altezze diverse a seconda del modo dell'antenato;
+   - 🔴 la variante `md` è pinnata a `md` ma copre **md e lg** (§4): si chiude
+     rinominando il valore in `md-lg` e togliendo il pin, ma è una **rinomina con 59
+     istanze vive**;
+   - 🔴 la fascia `info` di `area=pubblica`: **+192 xs, +190 sm, −60 md**, misure
+     pronte in `scratchpad/kit-misure-footer.md`;
+   - 🔴 `.atoms/social-icons` è 36×36 dove il kit rende un cerchio da **32**, e i glifi
+     Facebook/LinkedIn/YouTube non somigliano ai marchi — da segnalare a chi possiede
+     la library esterna.
    Nello stesso sottoalbero, `Footer/Row` porta padding 16 letterali e un
    `itemSpacing` di **412** scritto a mano: uno spaziatore travestito da gap.
 7. **I 20 include morti** e i 23 solo-demo di `includes-da/object/`: i primi sono

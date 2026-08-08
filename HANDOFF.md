@@ -334,7 +334,8 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - `tools/gate/riflusso.mjs` — misura l'**impaginazione dei discendenti** del nodo
 >   ancorato alle quattro larghezze. È la metà che manca a `scatti.mjs`: una
 >   composizione cambia forma senza che una proprietà della radice si muova. **`Footer`
->   rifluisce al settimo livello di discendenza e ha 169 istanze vive**, ed era in cima
+>   rifluisce al settimo livello di discendenza e ha 169 istanze** — che l'08/08 si sono
+>   rivelate essere i **ghost**: le vive sono **84** — ed era in cima
 >   alla lista dei «di troppo». La profondità è un parametro del risultato: converge a 7,
 >   il default è 12.
 > - `tools/gate/sonda_asse.mjs` — una famiglia per volta, quattro larghezze, tutte le
