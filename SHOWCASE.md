@@ -622,13 +622,67 @@ seconda del modo dell'antenato. È il pin mancante che se ne va.
 > Da qui anche la correzione delle «169 istanze vive» che circolavano nei documenti: quelli
 > sono i **ghost**.
 
-**Resta aperto, dichiarato**: la fascia `info` di `area=pubblica` è **+192 xs, +190 sm, −60
-md** (572/536/440 contro 380/346/500) e tocca le 32 pagine `info+extra`. Non è un valore da
-correggere ma un rifacimento di contenuto con 67 istanze vive a valle. Misure pronte in
-`scratchpad/kit-misure-footer.md`: a xs/sm l'accordion ha 6 voci da 70 dove il kit ne rende
-**5 da 42** (gap 3, margine gruppo 20, totale 242) — e le 5 voci mobile sono un *elenco
-diverso* dalle 6 intestazioni di md, quindi non è una voce di troppo; a md le colonne sono
-243,7 dove il kit dà 267,77 (1024) e 323,33 (1334), riga 408 contro 468.
+### La fascia `info`, chiusa — e due delle tre diagnosi erano mie e sbagliate (08/08)
+
+**`pubblica` a delta 0 su tutte e tre le bande**: `info` 380 · 346 · 500, piede intero
+**541 · 443 · 597**, cioè il kit esatto. Verificato con firma stashata e riletta in call
+separate, con `currentPage` sulla page che ospita i consumatori: **84 istanze vive prima,
+84 dopo, 0 rotte**; le 67 che si sono mosse sono tutte e sole le `pubblica`, coi delta
+previsti (−192 · −190 · +60).
+
+Ma il valore del giro non sono i numeri: è che **il brief che avevo scritto io dava per
+vere due cose false**, e le ha smentite chi è andato a misurare.
+
+> **«Il contenuto c'è ed è quello giusto, è solo mal dimensionato» — falso.** L'accordion
+> di xs/sm non aveva «una voce di troppo»: portava **l'elenco sbagliato**, cioè le sei
+> intestazioni di md. Il kit a mobile rende `Lorem ipsum · Area personale · Assistenza ·
+> Altri siti · L'azienda`: **quattro etichette su sei erano diverse**, e «Lorem ipsum»
+> mancava. Avevo perfino scritto, correttamente, che «le 5 voci mobile sono un elenco
+> diverso dalle 6 di md» — e poi ho classificato il difetto come dimensionale. **Sapere
+> che due insiemi differiscono non è averli confrontati.**
+
+> **«A md le colonne sono 243,7 dove il kit dà 267,77» — falsa come diagnosi.** 243,67 è la
+> colonna **al netto del gutter**, 267,77 è **la stessa colonna coi 24 di gutter**: è la
+> coppia `tech/grid/width/{container,content}` che questo progetto ha già documentato come
+> «la stessa colonna misurata due volte, con e senza gutter». Le colonne di md erano **già
+> giuste**, e io avevo confrontato due membri diversi della coppia. La contro-regola era
+> scritta in `CLAUDE.md` da una settimana.
+
+**Il difetto vero di md non era una larghezza: era uno stile di bottone su un `<h3>`.** Le
+intestazioni di colonna portavano `component/button/label/xs` — 14/**30** — dove il kit
+rende 14/20; e le voci da 70 di xs/sm avevano la stessa radice, `component/button/label/md`
+(16/**46**). Nessun censimento di valori lo vede, perché **tutti i numeri sono coerenti con
+sé stessi**: è la classe «il nome descrive chi lo indossa?», la quinta del §9 della skill,
+quella che nessuno esegue.
+
+Costruiti per chiuderlo: gli stili `component/footer/column-heading` (14/20 semibold,
+ls 0,17), `component/footer/column-link` (14/**24** — la line-box del `<li>`, non i 22
+dichiarati dall'`<a>`: è quella che rende) e `component/footer/accordion-toggle` (16/20);
+più `component/footer/info/accordion-group-margin-bottom` = 20 e
+`component/footer/social/gap-vertical` = 6.
+
+> **`.atoms/social-icons`: il conteggio non voleva dire niente, la partizione sì.** Due
+> censimenti nella stessa sessione hanno dato **94** e **518** istanze. Ma la domanda utile
+> non era «quante»: era **quali**, e lì la risposta è netta — **45 istanze a 36×36, tutte
+> dentro main ghost; tutte le vive erano già a 32**. La guardia stava *dentro* lo script
+> distruttivo: prima di ridimensionare pretendeva che ogni istanza a 36 avesse una radice
+> ghost, altrimenti `throw`.
+
+> **`ssi_inline.py` stampava `ok` su una pagina inesistente.** Scriveva 36 byte di
+> `<!-- MISSING … -->` e usciva 0; Playwright poi serviva quel file e la sonda restituiva
+> numeri puliti, piccoli e plausibili. L'intestazione di `kit-misure-footer.md` cita
+> `posteit/home.shtml` invece di `/pages/posteit/home.shtml`, ed è passata. Corretto: ora
+> la pagina di partenza è una **precondizione** e gli include mancanti vengono **elencati**
+> su stderr — così `milano-cortina.shtml:48` lo dichiara lo strumento, non un agente che
+> ci inciampa. Stessa classe del `.catch(() => {})` che riportava «0 casi» col server giù:
+> **un difetto che produce un numero credibile invece di un errore.**
+
+**Restano aperte, dichiarate**: `breakpoint=md` pinnata a `md` ma copre md e lg (a 1334
+risolve il container a 964 — rinomina con **59 istanze vive**); `Footer-MiCo` misura
+962,4 · 962,4 · 728, numeri che nel kit non esistono, ed è un'apertura **nuova**; il marker
+`+` dell'accordion è un'icona remota dove il kit ha un `content:"+"`, tenuta per la regola
+sulle icone e dichiarata; il logo Poste è 118,4×16 contro i 128×16 del PNG perché il lockup
+della library ha rapporto 7,4:1, e va deciso una volta per entrambe le fasce.
 
 Due difetti fuori dal Footer, non toccati: `.atoms/social-icons` (2993:2104) è **36×36 dove
 il kit rende un cerchio da 32** — la fascia `main` ridimensiona le sue istanze e compensa, la
@@ -1112,11 +1166,14 @@ Code Connect lo faceva già bene (`link.getString('Label Text')`); a sbagliare e
    - 🔴 la variante `md` è pinnata a `md` ma copre **md e lg** (§4): si chiude
      rinominando il valore in `md-lg` e togliendo il pin, ma è una **rinomina con 59
      istanze vive**;
-   - 🔴 la fascia `info` di `area=pubblica`: **+192 xs, +190 sm, −60 md**, misure
-     pronte in `scratchpad/kit-misure-footer.md`;
-   - 🔴 `.atoms/social-icons` è 36×36 dove il kit rende un cerchio da **32**, e i glifi
-     Facebook/LinkedIn/YouTube non somigliano ai marchi — da segnalare a chi possiede
-     la library esterna.
+   - ✅ la fascia `info` di `area=pubblica` era **+192 xs, +190 sm, −60 md**: chiusa
+     l'08/08, ora 380 · 346 · 500 come il kit, con 84 istanze vive verificate intatte;
+   - ✅ `.atoms/social-icons` era 36×36 dove il kit rende un cerchio da **32**: corretto
+     alla sorgente. Tutte le istanze a 36 stavano dentro main ghost, le vive erano già
+     a 32. 🔴 Resta che i glifi Facebook/LinkedIn/YouTube non somigliano ai marchi — da
+     segnalare a chi possiede la library esterna;
+   - 🔴 `Footer-MiCo` misura 962,4 · 962,4 · 728 a `area=pubblica`, numeri che nel kit
+     non esistono: apertura nuova, mai misurata.
    Nello stesso sottoalbero, `Footer/Row` porta padding 16 letterali e un
    `itemSpacing` di **412** scritto a mano: uno spaziatore travestito da gap.
 7. **I 20 include morti** e i 23 solo-demo di `includes-da/object/`: i primi sono

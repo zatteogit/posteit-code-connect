@@ -3,9 +3,11 @@
 Sonde: `scratchpad/__ft_probe.mjs`, `__ft_bande.mjs`, `__ft_info.mjs` (rigenerabili).
 `tools/ssi_inline.py` + `python3 -m http.server 8077` dentro il kit, poi Playwright
 (`/opt/pw-browsers/chromium-1194/chrome-linux/chrome`).
-Pagine: `posteit/home.shtml` (info+extra), `posteit-area/private/myposte/index.shtml`
-(main+extra), `posteit-area/login/login.shtml` (solo extra),
-`posteit/scheda-concept-a01-elenco.shtml` (controllo).
+Pagine (path COMPLETI: `ssi_inline.py` fino all'08/08 stampava `ok` anche su un path
+inesistente, scrivendo 36 byte di `<!-- MISSING -->` — ora si rifiuta):
+`/pages/posteit/home.shtml` (info+extra), `/pages/posteit-area/private/myposte/index.shtml`
+(main+extra), `/pages/posteit-area/login/login.shtml` (solo extra),
+`/pages/posteit/scheda-concept-a01-elenco.shtml` (controllo).
 
 > ⚠ **Il logo «Crescere sostenibili» è `loading="lazy"` e il footer sta sotto la piega.**
 > Senza portare `#footer` in viewport e attendere il `load`, l'immagine non carica e il
@@ -79,14 +81,67 @@ Riga `my-4 my-md-3` → margine **24/24 a xs·sm, 16/16 a md·lg**
   5 × 38 = **190**); `.col-md-10` con tre colonne (**267,77** a 1024 / **323,33** a 1334),
   riga **460** + `mt-2` 8 = **468**. `mb-md-0` azzera il margine del blocco logo.
 
-### Scarti Figma ⇄ kit ancora aperti su questa fascia (08/08)
+### Fascia `info` — CHIUSA l'08/08
 
-| variante | Figma | kit | delta |
+| variante | prima | dopo | kit |
 |---|---|---|---|
-| `pubblica/xs` | 572 | 380 | **+192** |
-| `pubblica/sm` | 536 | 346 | **+190** |
-| `pubblica/md` | 440 | 500 | **−60** |
+| `pubblica/xs` | 572 | **380** | 380 |
+| `pubblica/sm` | 536 | **346** | 346 |
+| `pubblica/md` | 440 | **500** | 500 |
+| piede intero xs · sm · md | 733 · 633 · 537 | **541 · 443 · 597** | 541 · 443 · 597 |
 
-Il contenuto **c'è ed è quello giusto** (etichette verbatim, `.atoms/social-icons`):
-è sovradimensionato a xs/sm (6 voci da 70 invece di 5 da 42) e sottodimensionato a md
-(colonne 243,7 invece di 267,77; riga 408 invece di 468).
+Dettaglio md: `col-md-2` 242, `col-md-10` 468, colonne **424 · 460 · 448**; voce a due
+righe **60**. xs/sm: pannelli **42 · 45 · 45 · 45 · 45**, gruppo 222 + 20 = 242.
+Verificato con firma stashata (`setSharedPluginData`) e riletta in call separate:
+**84 istanze vive prima, 84 dopo**, 0 rotte; le 67 mosse sono tutte e sole le `pubblica`.
+
+**Due delle tre diagnosi che stavano qui erano sbagliate, ed è la parte che vale.**
+
+1. «Il contenuto c'è ed è quello giusto, è solo mal dimensionato» — **falso a xs/sm**.
+   L'accordion non aveva una voce di troppo: portava **l'elenco sbagliato**, cioè le sei
+   intestazioni di md. Il kit a mobile rende `Lorem ipsum · Area personale · Assistenza ·
+   Altri siti · L'azienda`: **quattro etichette su sei erano diverse** e «Lorem ipsum»
+   mancava del tutto. (Più due refusi: apostrofo tipografico `L’azienda` dove il kit ha
+   l'ASCII, e `Poste Mobile` dove il kit scrive `PosteMobile`.)
+2. «A md le colonne sono 243,7 dove il kit dà 267,77» — **falsa come diagnosi**. 243,67 è
+   la colonna al netto del gutter e 267,77 è **la stessa colonna coi 24 di gutter**: è la
+   coppia `tech/grid/width/{container,content}` già documentata come «la stessa colonna
+   misurata due volte». Le colonne di md erano **già giuste**.
+
+Il difetto vero di md non era una larghezza: sulle intestazioni `<h3>` era applicato
+**`component/button/label/xs`**, cioè uno **stile di bottone** (14/30) dove il kit rende
+14/20. Le voci da 70 di xs/sm hanno la stessa radice: `component/button/label/md`, 16/46.
+Nessun censimento di valori lo vede — i numeri sono tutti coerenti con sé stessi. È la
+classe «il nome descrive chi lo indossa?».
+
+Costruiti per chiudere: gli stili `component/footer/column-heading` (14/20 semibold, ls
+0,17), `component/footer/column-link` (14/**24** — la line-box del `<li>`, non i 22
+dichiarati dall'`<a>`) e `component/footer/accordion-toggle` (16/20); le variabili
+`component/footer/info/accordion-group-margin-bottom` = 20 e
+`component/footer/social/gap-vertical` = 6.
+
+### Restano aperte, dichiarate
+
+- **`breakpoint=md` è pinnata a `md` ma copre md e lg**: a 1334 risolve il container a
+  964 invece di 1164. Rinomina in `md-lg` + rimozione del pin, **59 istanze vive**.
+- **`Footer-MiCo`** (7153:133065): `area=pubblica` misura 962,4 · 962,4 · 728, numeri che
+  nel kit non esistono. Apertura nuova, mai misurata.
+- **Il marker `+` dell'accordion**: nel kit è `content:"+"` (Inter Light 30/12,
+  `core.css:10691-10707`), in Figma è l'icona remota `dettaglio/019a-plus-m`. Divergenza
+  tenuta per la regola «icone solo dalla library esterna» e **dichiarata**, non nascosta.
+- **Il logo Poste è 118,4×16 contro i 128×16 del PNG**: il lockup della library ha
+  rapporto 7,4:1 invece di 8:1. Scelta già fatta dalla fascia `main` (fedeltà
+  sull'altezza) e qui rispecchiata — va decisa una volta per entrambe.
+- **A 1200 le varianti xs e sm rendono 509 e 427** invece di 541 e 443: le pagine
+  d'esempio impilano le anteprime alla larghezza di pagina. Preesistente e invariato.
+
+### `.atoms/social-icons`, e un conteggio che non voleva dire niente
+
+Portato da **36×36 a 32×32** con `width`/`height` legate a `component/footer/social/size`,
+e il set convertito ad auto-layout (spariscono due sovrapposizioni fra fratelli
+preesistenti). Due censimenti nella stessa sessione hanno dato **94** e **518** istanze —
+`getInstancesAsync` vede solo le page caricate. Il numero non contava; contava la
+**partizione**, che è netta: **45 istanze a 36, tutte dentro main ghost**; tutte le vive
+erano **già a 32**. La guardia stava dentro lo script distruttivo — prima di
+ridimensionare pretendeva che ogni istanza a 36 avesse una radice ghost, altrimenti
+`throw`.
