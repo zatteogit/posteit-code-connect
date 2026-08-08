@@ -122,6 +122,30 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   > serve il wrap, l'equalizzazione **non c'è**, quindi i figli vanno in `HUG` e i due
   > meccanismi non si incontrano. L'incompatibilità vera resta solo per un gruppo che
   > **va a capo da sm in su**: lì Figma pareggia **per riga**, il kit **per gruppo**.
+
+  **Il limite resta, ma in questo kit non morde — misurato l'08/08, zero casi.** Il
+  conto sta in `scratchpad/censimento-ricette-colonne.md`; qui la forma. Ci sono **due**
+  famiglie di equalizzazione, e il sorgente lo dice (`utilita.js:358`:
+  *«ciclo equalize su elementi di una stessa riga»*):
+  - i **14 scope numerati** passati a `equalizeCycle` (`start-script.js:20-33`) sono
+    **per riga per convenzione dell'autore** — e la convenzione regge: su tutto il kit,
+    **zero** scope numerati hanno i membri su più di una linea visiva da sm in su. Lì il
+    per-riga di Figma non è un'approssimazione, è la stessa cosa;
+  - i **4 selettori globali** (`.equalize`, `-1`, `-2`, `-3`, `start-script.js:14-17`)
+    non hanno scoping. Attraversano più di una `.row` in **2 file soli**, e uno dei due
+    (`login`) le ha comunque **affiancate** (`col-sm-6` + `col-sm-6` = una linea).
+
+  > **L'unico caso davvero non riproducibile non è un conflitto col wrap: è di
+  > annidamento.** In `pills-light-posteid.html` `.equalize-1` sta su tre elementi, e il
+  > terzo (`btn-container`) è **discendente** del secondo (`col-sm-9`). Pareggiare un
+  > box con un proprio discendente non si fa con `FILL` a nessun breakpoint. È il blocco
+  > extra-service, cioè la pillola aperta di `login`: da misurare lì.
+
+  > **Un antenato può stare fuori dalla finestra che stai leggendo.** Avevo dedotto dal
+  > selettore che le 11 card comparison di `scheda-default` non fossero un carosello
+  > («manca l'antenato `.slick-h-scroll`») e ne avevo fatto l'unico conflitto rimasto:
+  > il DOM dice `slick-initialized`, **una linea sola a tutte e quattro le larghezze**.
+  > L'antenato era a riga 328 e la mia finestra partiva da 336.
 - **Ordine della tavola, sempre, prima di chiudere un giro** (passo 4 del ciclo,
   ed è il passo che salto): se una scrittura cambia una dimensione, la fila sotto
   va ricollocata. Il controllo è a **due livelli — dentro la section e sulla

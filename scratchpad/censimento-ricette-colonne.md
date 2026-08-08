@@ -107,6 +107,53 @@ semplice, ed è una coppia sola da modellare bene.
 > bisogno di nessuna variabile, e prima del censimento le avrei toccate tutte. Un
 > censimento serve tanto a dire *dove* lavorare quanto a dire **dove non lavorare**.
 
+## E il limite «o wrap, o equalize»? Non è superato — ma non morde
+
+Domanda dell'utente. La risposta onesta è in due tempi.
+
+**In teoria il limite resta e non è superabile con `WRAP` + `FILL`**: sono due modelli
+di *scoping* diversi. Figma pareggia **per riga di wrap**; il kit pareggia **per gruppo
+del selettore**, anche fra elementi su linee visive diverse. Finché una riga sta su una
+linea sola i due coincidono; appena va a capo divergono, e nessuna combinazione di
+proprietà di auto-layout li riconcilia.
+
+**In pratica, su questo kit, i casi in cui morde sono zero.** Il sorgente distingue due
+famiglie, e il commento dell'autore lo dichiara (`utilita.js:358`):
+
+```
+/* ciclo equalize su elementi di una stessa riga ----- equalize(".equalize* .panel-cards") */
+```
+
+| famiglia | dove | scoping | casi che vanno a capo da sm |
+|---|---|---|---:|
+| 14 scope **numerati** via `equalizeCycle` | `start-script.js:20-33` | per riga, a mano | **0** |
+| 4 selettori **globali** (`.equalize`, `-1`, `-2`, `-3`) | `start-script.js:14-17` | nessuno | 2 file, v. sotto |
+
+- **Gli scope numerati sono per riga per convenzione, e la convenzione regge.**
+  Raggruppando le celle per *numero* (non per famiglia) e contando le linee visive a
+  sm·md·lg: **zero** scope ha i membri su più di una linea. Il per-riga di Figma non è
+  un'approssimazione, è la stessa cosa. Attenzione al falso positivo: le quattro celle
+  di `assistenza-chiamaci` portano `equalize-wrap-1…4`, cioè **quattro gruppi da uno**,
+  non un gruppo su quattro righe — contarle insieme fa apparire un conflitto che non c'è.
+- **I due globali multi-riga**: in `login` i due `.equalize` sono le due pillole
+  `col-sm-6` + `col-sm-6`, cioè **affiancate** — una linea sola, Figma le pareggia
+  esatte. In `pills-light-posteid.html` no, ed è l'unico caso vero.
+
+**L'unico caso non riproducibile non è un conflitto col wrap: è di annidamento.**
+In `pills-light-posteid.html` `.equalize-1` sta su tre elementi — il logo
+(`col-sm-3 > .extra-service-content-logo`), la cella `col-sm-9`, e il `btn-container`
+che è **discendente** della `col-sm-9`. Pareggiare un box con un proprio discendente non
+si fa con `FILL` a nessun breakpoint, e non c'entra il wrap. È il blocco extra-service,
+cioè la pillola ancora aperta di `login`: si misura lì.
+
+> **Un antenato può stare fuori dalla finestra che stai leggendo.** Le 11 card
+> `panel-cards-comparison` di `scheda-default` sono `col-sm-4` in una `.row` sola: sulla
+> carta 4 linee visive in un unico gruppo globale, cioè il conflitto in forma pura. Dal
+> selettore `.slick-h-scroll .slick-h-scroll-items` avevo concluso che il carosello non
+> si inizializzasse («manca l'antenato»). Il DOM dice `slick-initialized` e **una linea
+> sola a 414·768·992·1200**, con `min-height` uniforme — nessun wrap, nessun conflitto.
+> L'antenato `.slick-h-scroll` era a riga **328**; la mia finestra partiva da 336.
+
 ## Un limite dichiarato
 
 Il censimento conta le righe **nel markup**, non le occorrenze rese: una riga dentro un
