@@ -447,13 +447,9 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 > famiglia.
 
 **Dal gruppo Homepage · Gamma · Brand** — 5 pagine
-- 🔴 **Manca la famiglia bottoni `on-dark`.** Sulla page Action ci sono
-  `button/default/on-light`, `button/icon/on-light`, `button/text/on-{white,light,brand}`
-  e nessun `on-*` scuro. Conseguenza misurata: `hero/intro concept=b` rende il primario
-  **blu su blu** dove il kit rende bianco su blu (`.mode-dark .btn-primary` → fondo
-  bianco, testo `#0047BB`; `.btn-default` → fondo trasparente, testo bianco; entrambi
-  h 52, raggio 30, padding 2/24). Era già in backlog come «10 istanze `on-dark` vive»:
-  ora ha anche una resa sbagliata visibile su cinque pagine.
+- 🔴→✅ **«Manca la famiglia bottoni `on-dark`» era la diagnosi sbagliata.** La resa è
+  davvero rotta — `hero/intro concept=b` rende il primario **blu su blu** — ma la causa
+  non è una famiglia mancante: v. «Il bottone scuro non è una famiglia» qui sotto.
 - 🔴 `hero-homepage` a lg è alto **485 contro i 507 del kit**, e la barra del carosello
   sta **dentro** il pannello colorato invece che sotto (kit: pannello 1200×470 che
   finisce a y=578, puntini a y=584, pausa a x=24).
@@ -1081,6 +1077,69 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-terdecies. Il bottone scuro non è una famiglia: è un modo che non si eredita (08/08)
+
+Mandato: costruire `button/*/on-dark`. **Esito: non va costruita**, e la misura dice perché.
+
+Il kit non ha una classe «bottone scuro». Ha **le stesse tre classi** che cambiano *valore*
+sotto `.mode-dark` (`core.css` 10069-10084 riposo, 10260-10275 hover/pressed, 10277-10289
+la deroga `.btn-xs`). Una differenza di **valore** si porta con un **modo** — e il modo
+esiste già ed è giusto: la collection `Theme` con i token `interaction/*`, che le quattro
+famiglie legano su ogni superficie. Confronto token-per-token contro le misure: **zero
+divergenze**. Costruire quattro famiglie parallele avrebbe raddoppiato la manutenzione per
+non aggiungere **un solo valore**.
+
+> **Il difetto vero: tutti e 72 i main portano un pin `Theme=light`.** Un modo pinnato
+> sulla variante batte quello del contenitore, quindi **il tema non si eredita** e un
+> bottone messo su una superficie scura resta chiaro. È questa la causa del «blu su blu»,
+> non l'assenza di una famiglia. La prova è stata costruire l'anteprima dentro un frame
+> `Theme=dark` e vederla venire **tutta chiara**; pinnando `Theme=dark` sull'**istanza**
+> rende esatto. Il file ha già il precedente giusto — `Card/trendy/stretch` mette l'asse
+> `theme` **sul consumatore che dipinge**.
+
+Misurato quanto costa toglierlo: su **Section**, 223 istanze di bottone, **8 si muovono** —
+e sono esattamente quelle dentro `hero/intro concept=b` e dentro i frame
+`concept B · mode-dark`. Su **Containment**, 147 istanze, **0 si muovono**. Cioè la
+rimozione è a **resa invariata** ovunque il tema non sia già dichiarato scuro da un
+antenato, e dove si muove, si muove nella direzione giusta.
+
+⚠ **Non eseguita adesso, di proposito**: quattro agenti stanno riscrivendo «Pagine di
+esempio», e far cambiare colore ai bottoni mentre misurano corromperebbe i loro confronti.
+In coda, con il censimento della page da rifare quando è ferma (la traversata va in timeout
+mentre la scrivono).
+
+**Fatto invece subito, perché isolato**: `button/icon/on-light` aveva un **fill bianco a
+raggio 0 sulla radice** di 4 varianti su 24 — un quadrato 52×52 dietro una pillola tonda.
+Al chiaro è bianco su bianco e non si vede; allo scuro compare. Le altre 20 hanno la radice
+non dipinta, e a dipingere sono `enabled` e `disabled` ma **non** `hover` e `pressed`:
+incoerenza dentro il set, non una scelta. Tolto, con la guardia che pretendeva prima che
+fosse il figlio `wrap` a dipingere la pillola (raggio 999).
+
+### Misure del kit su fondo scuro, da non ri-derivare
+
+Corpus **derivato, non digitato**: 54 pagine inlinate, `mode-dark` cercato negli HTML
+risolti, e verificato che **nessun JS aggiunge la classe**. Sono **10** pagine, non 5 — il
+brief ne elencava la metà. 121 bottoni distinti, 8 larghezze, hover reale con controllo
+positivo. Il kit ha perfino una demo dedicata: `pills-dark-genericform-btn.html`, titolata
+«Buttons - Dark Theme».
+
+| tipo | enabled | hover / focus | pressed | disabled |
+|---|---|---|---|---|
+| `.btn-primary` | fondo **#FFF**, testo **#0047BB** | #4270E4 / #FFF | #00297A / #FFF | #E2E2E6 / #909194 |
+| `.btn-secondary` | **trasparente**, testo #FFF, bordo #FFF | #4270E4 / #FFF | #00297A / #FFF | **fondo #FFF** / #909194 |
+| `.btn-default` | trasparente, testo #FFF | bordo #FFF | bordo #FFF | testo #909194 |
+
+Tre tipi, non due (`.btn-secondary` mancava dalla nota). **Nessun colore cambia col
+breakpoint**: l'unico scatto responsive è la **taglia**, partizione `xs+sm | md+lg`.
+`focus` **non è uno stato reso** — in ogni riga misurata `focus == hover`. E `disabled` non
+ha nessuna regola `.mode-dark`: su scuro resta la palette chiara, incluso il
+`.btn-secondary[disabled]` che è un **riquadro bianco su fondo scuro** — sgradevole, ma è
+ciò che il kit rende.
+
+> **`.btn-xxs` non serve in Figma**: misurato, `.btn-xs.btn-cta` e `.btn-xxs.btn-cta` sono
+> la **stessa scatola** (30×30, padding 2, raggio 30). Cambia solo la `line-height`, che su
+> un bottone senza etichetta non rende.
+
 ## 4-undecies. `hero/intro`: dodici property `Advantage` diventate una (08/08)
 
 Il difetto d'uso più grosso del file è chiuso. Il pannello di `hero/intro` mostrava una
@@ -1241,7 +1300,7 @@ Misurati, non stimati:
 | difetto | raggio |
 |---|---|
 | `Footer` `breakpoint=md` è pinnata a `md` ma copre md **e** lg | 59 istanze vive |
-| famiglia bottoni **`on-dark` assente**: `hero/intro concept=b` rende blu su blu | 10 istanze, 5 pagine |
+| **pin `Theme=light` su tutti e 72 i main dei bottoni**: il tema non si eredita, quindi un bottone su superficie scura resta chiaro | 8 istanze su Section, 21 `concept=b` su Pagine di esempio |
 | `main-pills` porta `media-wizard` come figlio di default nello slot `Content` | 13 istanze, 6 pagine |
 | `advantage-detail-spec`: padding del consumatore, `price-info`/`subinfo` 20 contro 24, una riga `discount-info` di troppo | +12 su `elenco` a xs·sm |
 | `abstract/default-12col`: nessuna property TEXT, container 1152 contro 1140, frame `title + subtitlexx` | 8 istanze |

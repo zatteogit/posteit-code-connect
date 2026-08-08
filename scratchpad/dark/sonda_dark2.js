@@ -11,7 +11,7 @@ const DIR = __dirname;
 const mapping = JSON.parse(fs.readFileSync(path.join(DIR, 'pagine.json'), 'utf8'));
 const FILES = process.argv.slice(2);
 if (!FILES.length) throw new Error('passare i file da misurare');
-const WIDTHS = [375, 414, 768, 900, 992, 1024, 1200, 1334];
+const WIDTHS = (process.env.W||'375,414,768,900,992,1024,1200,1334').split(',').map(Number);
 
 const CAMPI = `(el) => {
   const cs = getComputedStyle(el);
@@ -105,7 +105,7 @@ const CAMPI = `(el) => {
     await ctx.close();
   }
   await b.close();
-  fs.writeFileSync(path.join(DIR, 'dark-buttons.json'), JSON.stringify({ res, errori, controlli, mapping }, null, 1));
+  fs.writeFileSync(path.join(DIR, 'dark-buttons'+(process.env.W?'-'+process.env.W:'')+'.json'), JSON.stringify({ res, errori, controlli, mapping }, null, 1));
   console.log('bottoni dark per larghezza:', WIDTHS.map(w => Object.values(res[w]).reduce((a, v) => a + v.length, 0)).join(','));
   console.log('ERRORI', errori.length, JSON.stringify(errori.slice(0, 10)));
   const bad = controlli.filter(c => !c.cambiato);

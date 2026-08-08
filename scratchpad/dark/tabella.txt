@@ -1,0 +1,505 @@
+legenda: bg | color | border-color | border-w | radius | padding | font-size | line-height | weight | text-decoration | height | svg-fill
+hover: misurato solo sulle pagine dove il controllo positivo ha attivato :hover (ui-elements-cards, ui-elements-form)
+
+
+### .btn.btn-cta.btn-default   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-default.btn-responsive   (esemplari resi: 24)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-default.btn-responsive.disabled   (esemplari resi: 8)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-default.btn-xs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-default.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-default.btn-xxs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-default.btn-xxs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-default.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-primary   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(0, 71, 187)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-primary.btn-responsive   (esemplari resi: 24)
+  riposo  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(0, 71, 187)
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(0, 71, 187)
+  hover   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-primary.btn-responsive.disabled   (esemplari resi: 8)
+  riposo  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-primary.btn-xs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(0, 71, 187)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-primary.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-primary.btn-xxs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(0, 71, 187)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-primary.btn-xxs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-primary.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-responsive.btn-secondary   (esemplari resi: 24)
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  hover   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-responsive.btn-secondary.disabled   (esemplari resi: 8)
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/5px/2px/5px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-secondary   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-secondary.btn-xs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-secondary.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 30px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-secondary.btn-xxs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(255, 255, 255)
+
+### .btn.btn-cta.btn-secondary.btn-xxs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/2px/2px/2px | 14px | 20px | 600 | none | 30 | rgb(144, 145, 148)
+
+### .btn.btn-cta.btn-secondary.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/13.008px/2px/13.008px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-default   (esemplari resi: 48)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-default.btn-responsive   (esemplari resi: 48)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | underline | 36 | —
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | underline | 36 | —
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | underline | 36 | rgb(255, 255, 255)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-default.btn-responsive.disabled   (esemplari resi: 16)
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | underline | 36 | —
+  hover   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | underline | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/8px/2px/8px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-default.btn-xs   (esemplari resi: 56)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/0px/2px/0px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | underline | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/0px/2px/0px | 14px | 30px | 600 | underline | 36 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | underline | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/0px/2px/0px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/0px/2px/0px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-default.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | underline | 36 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 10px | 2px/4px/2px/4px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+
+### .btn.btn-default.disabled   (esemplari resi: 16)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(144, 145, 148) | rgba(0, 0, 0, 0) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-primary   (esemplari resi: 48)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(0, 71, 187)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-primary.btn-responsive   (esemplari resi: 70)
+  riposo  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(0, 71, 187)
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(0, 71, 187)
+  hover   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [sm]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 0 | —
+  hover   [lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 0 | —
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 0 | —
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 0 | —
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 0 | —
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 0 | —
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-primary.btn-responsive.disabled   (esemplari resi: 16)
+  riposo  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-primary.btn-xs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(0, 71, 187) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(0, 71, 187)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-primary.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+
+### .btn.btn-primary.disabled   (esemplari resi: 16)
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(226, 226, 230) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-responsive.btn-secondary   (esemplari resi: 32)
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-responsive.btn-secondary.disabled   (esemplari resi: 16)
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  riposo  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  hover   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  active  [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | —
+  focus   [xs,sm]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+
+### .btn.btn-secondary   (esemplari resi: 48)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(255, 255, 255)
+
+### .btn.btn-secondary.btn-xs   (esemplari resi: 24)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  riposo  [xs,sm,md,lg]  rgba(0, 0, 0, 0) | rgb(255, 255, 255) | rgb(255, 255, 255) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(0, 41, 122) | rgb(255, 255, 255) | rgb(0, 41, 122) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(66, 112, 228) | rgb(255, 255, 255) | rgb(66, 112, 228) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(255, 255, 255)
+
+### .btn.btn-secondary.btn-xs.disabled   (esemplari resi: 8)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/20px/2px/20px | 14px | 30px | 600 | none | 36 | rgb(144, 145, 148)
+
+### .btn.btn-secondary.disabled   (esemplari resi: 16)
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  riposo  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  hover   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  active  [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | —
+  focus   [xs,sm,md,lg]  rgb(255, 255, 255) | rgb(144, 145, 148) | rgb(226, 226, 230) | 1px | 30px | 2px/24px/2px/24px | 16px | 46px | 600 | none | 52 | rgb(144, 145, 148)

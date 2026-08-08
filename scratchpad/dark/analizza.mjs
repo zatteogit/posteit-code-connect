@@ -1,8 +1,19 @@
 // Riduce dark-buttons.json a: (a) classi rese, (b) firma per stato e per banda,
 // (c) partizione responsive. Nessun valore inventato: solo quello che il DOM dice.
 import fs from 'fs';
-const D = JSON.parse(fs.readFileSync(new URL('./dark-buttons.json', import.meta.url)));
-const { res, errori, controlli, mapping } = D;
+import path from 'path';
+// Il dump e' tagliato per larghezza (8 processi paralleli). Si RIFIUTA se ne manca una:
+// un dump parziale e' JSON valido e risponde a tutto coi numeri di meta' misura.
+const DIR = new URL('.', import.meta.url).pathname;
+const ATTESE = [375, 414, 768, 900, 992, 1024, 1200, 1334];
+const res = {}; let errori = [], controlli = [], mapping = null;
+for (const w of ATTESE) {
+  const f = path.join(DIR, `dark-buttons-${w}.json`);
+  if (!fs.existsSync(f)) throw new Error('MANCA la parte ' + w + ' — dump incompleto, non analizzo');
+  const d = JSON.parse(fs.readFileSync(f));
+  if (!d.res[w]) throw new Error('la parte ' + w + ' non contiene la larghezza ' + w);
+  res[w] = d.res[w]; errori = errori.concat(d.errori); controlli = controlli.concat(d.controlli); mapping = d.mapping;
+}
 const WIDTHS = Object.keys(res).map(Number).sort((a, b) => a - b);
 const banda = w => (w < 768 ? 'xs' : w < 992 ? 'sm' : w < 1200 ? 'md' : 'lg');
 
