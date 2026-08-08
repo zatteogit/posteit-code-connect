@@ -471,3 +471,74 @@ il conteggio non tornava.*
    x=400, Figma no).
 4. **Il titolo va a capo in un punto diverso**: kit «PosteMobile. 100% Cool, / 300% Digital»,
    Figma «… 100% Cool, 300% / Digital» — la colonna del testo è più larga in Figma.
+
+---
+
+# Giro 7 — i controlli del carosello
+
+Indicazione dell'utente: *«è uguale all'abstract intro concept B, ma con altezza fissa e
+slider; i controlli dovrebbero appoggiare sulla fascia colorata (azzurra? vedi kit)»*.
+
+## Dove sono i controlli nel kit, misurato
+
+| | frecce `.slick-prev`/`.slick-next` | toggle autoplay | puntini |
+|---|---|---|---|
+| **414** | **sì** — box 8,514 e 370,514, 36×36 | 12,690 · 30×26 | 50,688 · 172×24 |
+| **768** | **no** | 20,523 | 62,519 · 310×24 |
+| **992 · 1024 · 1200** | **no** | — | — |
+| **1334** | **sì** — box 8,310 e 1290,310 | 91,588 | 135,584 · 310×24 |
+
+Le frecce esistono **solo a xs e sopra i 1200**: a sm e md il kit non le rende, ed è per
+questo che a quelle bande Figma è già corretto. Sono `position: absolute` con `border-radius`
+4 e fondo trasparente.
+
+**L'inchiostro, non la scatola**: il chevron reso è **20×36**, centrato in `(29,5 · 327,5)` e
+`(1303,5 · 327,5)` a lg, `(29,5 · 531,5)` e `(383,5 · 531,5)` a xs. La scatola dichiarata è
+36×36 ma è area cliccabile: 16px di essa non dipingono nulla. I due rientri sono **17 a
+sinistra e 18 a destra** a entrambe le bande.
+
+## La fascia sotto l'hero: è azzurra, ma non è una fascia
+
+Campionata a 1334 sotto la fine del viola (y=577): `#F4F8FF` (244,248,255) a x=0..250 a
+y=580, x=0..170 a y=596, x=0..110 a y=612 — **un bordo curvo**, cioè il **cerchio decorativo**
+di `bg-poste-simple-01.svg`, non una banda piena. Oltre x≈250 il fondo è bianco.
+
+Quindi i controlli **appoggiano sull'azzurro solo all'estremità sinistra** (il toggle a x=91 e
+i primi puntini), e sul bianco più a destra. ⚠ In Figma quel cerchio **non c'è**: è lo stesso
+elemento che la sessione precedente aveva aggiunto a `login`. **Voce aperta.**
+
+## Rifatte le frecce
+
+Erano un unico gruppo `.atoms/carousel-arrows` largo 66 con i due bottoni **affiancati a 41px
+di distanza** (solo sulla variante xs; a lg mancavano del tutto). Rifatte come **due istanze
+separate**, una ancorata `MIN` a sinistra e una `MAX` a destra, con un bottone nascosto
+ciascuna e i glifi portati a **bianco** (erano `#0047BB`; il kit li rende bianchi sul viola).
+
+**Esito**: centri a **29,6 / 1303,6** a lg e **29,6 / 383,6** a xs, contro il kit
+**29,5 / 1303,5** e **29,5 / 383,5**. Altezze invariate: **delta 0 alle quattro bande**.
+
+> **I vincoli non si risolvono finché l'istanza non è riconciliata** — quarta volta in questa
+> schermata, ma la prima su un *vincolo* invece che su un *sizing*. La freccia destra,
+> ancorata `MAX`, restava alla `x` del main (1366) su un'istanza larga 1334, quindi finiva
+> fuori e il ritaglio dell'hero la mangiava: **rendeva "assente" pur essendoci**. Un giro
+> `FILL → FIXED → FILL` sulla radice dell'hero l'ha messa al suo posto. E prima ancora,
+> `STRETCH` su un gruppo unico non aveva ridimensionato per la stessa ragione: ho cambiato
+> modello quando il difetto era di riconciliazione.
+
+> **`x` non è sovrascrivibile su un figlio d'istanza** (`«This property cannot be overridden
+> in an instance»`): la posizione va messa sul **main**, e i vincoli fanno il resto.
+
+> **Le tre varianti dell'atomo (`active = next | both | previous`) mostrano tutte e due i
+> bottoni**: `active` è lo *stato*, non la visibilità. Per avere una freccia sola si nasconde
+> il figlio — e nascondere un figlio **non restringe** il frame, che resta 66,4.
+
+## Resta aperto
+
+1. **Il glifo è più piccolo del kit**: reso **14×14** in Figma contro **20×36**. È
+   dell'atomo `.atoms/carousel-arrows`, quindi vale ovunque sia usato.
+2. **Il cerchio decorativo `#F4F8FF`** del fondo pagina, assente.
+3. La **posizione dei puntini** e il **punto in cui il titolo va a capo**.
+4. 📐 **Struttura, dall'utente**: questo hero *è* `hero/intro` **concept B** con altezza
+   fissa e slider. Oggi è una famiglia separata (`hero-homepage`, 4 varianti `breakpoint`,
+   5 pagine). Va valutata la riconduzione alla famiglia esistente — è un lavoro di modello,
+   non di pixel, e va deciso prima di continuare a correggere `hero-homepage` pezzo per pezzo.
