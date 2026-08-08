@@ -197,3 +197,76 @@ si affrontano **quando si arriva alla schermata che le contiene**.
    padding del wrap 24/16.
 4. Blocco 1 a xs: +12 da spiegare.
 5. Rifare il cancello a sei controlli, affiancamento a scala 1 compreso.
+
+---
+
+## Giro 2 (08/08) — il ritmo verticale, banda `lg`
+
+**`main` a lg: da −94 a −40.** `xs`, `sm` e `md` non ancora toccate.
+
+### Il ritmo del kit, misurato sulle distanze reali fra fratelli
+
+Non sui `margin` dichiarati — in CSS collassano — ma su `top` del successivo meno
+`bottom` del precedente. Torna al pixel:
+
+| pillola | sequenza | somma |
+|---|---|---|
+| accesso @1200 | `24 → h2 36 → 16 → row 72 → 24 → row 250 → 0 → p 32 → 24 → btn 68 → 18` | **564** ✓ |
+| QR @1200 | `24 → h2 36 → 8 → box 176 → 24 → img 240 → 24 → box 24 → 8` | **564** ✓ |
+| accesso @414 | `0 → h2 72 → 16 → row 72 → 16 → row 242 → 0 → p 32 → 16 → btn 52 → 0` | **518** ✓ |
+
+> **Figma modella i margini come `padding` sui figli, non come `gap`** — scelta
+> legittima e già in uso in questa pagina. La correzione è quindi tutta di padding, e
+> non ha richiesto di toccare la struttura.
+
+### Fatto
+
+| nodo | prima | dopo |
+|---|---|---|
+| `col-lg-8 (registrati)` | gap 0, pad 0 | gap 8, padBottom 16 → 72 |
+| `col-lg-8 (credenziali)` | pad 0 | pad 8/16 |
+| `p.text-center` | pad 24/0 | pad **0**/8 (nel kit il gap sopra è 0) |
+| `p.btn-container` | pad 24/0 | pad 32/26 (24 di gap + 8 e 8 del bottone + 18 di fondo colonna) |
+| `img.qr-login` | pad 0/24 | pad 24/24, QR a 240×240 |
+| `box (validità)` | pad 0 | padBottom 8 |
+
+Esito a lg: pillola accesso **538 → 604** (kit 614), QR **564 → 618** (kit 614).
+
+### Due difetti trovati dalla correzione, non prima
+
+> **Un frame `HUG` che dichiara meno dei suoi figli non è un'anomalia di misura: è
+> geometria non riconciliata, e il `clipsContent` la nasconde.** Il wrap della pillola
+> accesso diceva **530** con i figli che finivano a **556** — e `clipsContent: true`
+> faceva sì che la differenza non si vedesse. Nel kit `.main-pills-wrap` **non ha
+> overflow**. Tolto il ritaglio e forzata la riconciliazione
+> (`primaryAxisSizingMode` FIXED→AUTO), box e somma dei figli coincidono.
+> *Quando una somma non torna, la prima domanda è se il contenitore sta ritagliando.*
+
+> **Lo stesso nodo ha dato 556 e poi 530 in due letture successive**, senza scritture
+> in mezzo su di lui. Non era il file a cambiare: era la geometria a essere in ritardo
+> sul layout. Vale la regola già scritta — `absoluteBoundingBox` può precedere la
+> riconciliazione — con un corollario nuovo: **una rilettura in call separata non
+> basta se nel frattempo hai scritto su un fratello**; conviene forzare il ricalcolo.
+
+### I residui, nominati
+
+| residuo | dove | causa |
+|---|---|---|
+| **+6 sull'`h2`** | md e lg, tutte le pillole | lo stile `heading/medium` **è responsive** (24/36 a xs → **28/42** a lg) mentre nel kit l'`h2` dentro `.main-pills` è **24/36 a tutte e quattro le larghezze**, peso 700. A xs Figma è infatti già corretto |
+| **−14 sulla riga credenziali** | lg | il kit fa `28 + form-group 64 + 28 + form-group 106 = 226`; Figma fa `92 + 92 + form-check 28 = 212`. Decomposizione diversa, dentro il componente `form-group` |
+| **−2 di bordo** | ogni `.main-pills` | in `border-box` il bordo 1px stringe il contenuto; in Figma lo stroke non partecipa al layout |
+| **−12** | pillola extra-service | non ancora affrontata |
+
+> **Il `+6` non è di questa schermata.** `heading/medium` è responsive e per l'`h1`
+> del kit è giusto (28/42 → 36/44); è l'`h2` della pillola a non esserlo. Cambiare il
+> token toccherebbe tutto il file, quindi qui si **nomina e si lascia**: se ricompare
+> sulla prossima schermata, si sarà guadagnato il suo giro dedicato.
+
+### Da fare per chiudere `login`
+
+1. Ripetere il ritmo su **xs, sm, md** (oggi solo `lg`).
+2. La pillola **extra-service** (−12 a lg, e le altre bande).
+3. Pareggiare le due pillole (kit 614 = 614).
+4. Il bordo 1px di `.main-pills` coi valori responsive e l'ombra assente a xs.
+5. Blocco 1 a xs: +12.
+6. Cancello a sei controlli, affiancamento a scala 1 compreso.
