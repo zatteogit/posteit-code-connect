@@ -2,152 +2,789 @@
  "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto l'08/08 da tools/dump_component_props.js su fileKey h5vaYJomRGgEPKXR1LsfYu. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. I 93 node-id delle icone (8584:*) sono esclusi: stanno su wh4cIS4loTocyflgpCl1ce. 19 id non risolvono: sono i template che puntano a set fantasma, gia' in backlog.",
  "props": {
   "h5vaYJomRGgEPKXR1LsfYu": {
-   "10593:23900": ["numbers#10593:2"],
-   "10612:12945": ["Label#10612:8", "Value#10612:12", "emphasis"],
-   "10663:13760": ["Cell 1#10663:0", "Cell 2#10663:25", "Cell 3#10663:50", "Cell 4#10663:75", "Cell 5#10663:100", "Cell 6#10663:125", "columns", "type", "state"],
-   "10663:83375": ["Cell 1#10663:150", "Cell 2#10663:167", "Cell 3#10663:184", "Cell 4#10663:201", "Cell 5#10663:218", "Cell 6#10663:235", "columns", "type", "state"],
-   "10695:83531": ["Table#10695:5", "position"],
-   "10697:238": ["Caption#10697:8", "Rows#10697:9", "style"],
-   "10698:192": ["Figcaption#10698:4", "Table#10698:5", "bordered#10965:3", "placement"],
+   "10593:23900": [
+    "numbers#10593:2"
+   ],
+   "10612:12945": [
+    "Label#10612:8",
+    "Value#10612:12",
+    "emphasis"
+   ],
+   "10663:13760": [
+    "Cell 1#10663:0",
+    "Cell 2#10663:25",
+    "Cell 3#10663:50",
+    "Cell 4#10663:75",
+    "Cell 5#10663:100",
+    "Cell 6#10663:125",
+    "columns",
+    "type",
+    "state"
+   ],
+   "10663:83375": [
+    "Cell 1#10663:150",
+    "Cell 2#10663:167",
+    "Cell 3#10663:184",
+    "Cell 4#10663:201",
+    "Cell 5#10663:218",
+    "Cell 6#10663:235",
+    "columns",
+    "type",
+    "state"
+   ],
+   "10695:83531": [
+    "Table#10695:5",
+    "position"
+   ],
+   "10697:238": [
+    "Caption#10697:8",
+    "Rows#10697:9",
+    "style"
+   ],
+   "10698:192": [
+    "Figcaption#10698:4",
+    "Table#10698:5",
+    "bordered#10965:3",
+    "placement"
+   ],
    "10700:13707": [],
-   "10706:52": ["tag-label#10706:1", "tone"],
-   "10711:50": ["state", "disabled"],
-   "10711:86": ["label#10711:10", "Content#10711:11", "presentation", "state", "disabled"],
-   "10712:139": ["Items#10712:5", "presentation"],
-   "10717:154": ["Leading#10717:9", "Fields#10717:10", "Actions#10717:11", "layout", "expanded"],
-   "10718:165": ["Content#10718:6", "Details#10718:7", "layout", "expanded"],
-   "10725:209": ["Items#10725:46", "family"],
-   "10725:95": ["label#10725:36", "meta#10725:37", "show-meta#10725:38", "Icon Type#12027:0", "family", "state", "tone", "link"],
-   "10757:251": ["Icon Type#10757:0"],
-   "10844:10938": ["Title#10844:0", "Description#10844:1", "Show description#10844:2", "placement", "bordered", "surface"],
-   "11666:3035": ["desc#11667:0", "detail#11667:7", "state", "ultimo"],
+   "10706:52": [
+    "tag-label#10706:1",
+    "tone"
+   ],
+   "10711:50": [
+    "state",
+    "disabled"
+   ],
+   "10711:86": [
+    "label#10711:10",
+    "Content#10711:11",
+    "presentation",
+    "state",
+    "disabled"
+   ],
+   "10712:139": [
+    "Items#10712:5",
+    "presentation"
+   ],
+   "10717:154": [
+    "Leading#10717:9",
+    "Fields#10717:10",
+    "Actions#10717:11",
+    "layout",
+    "expanded"
+   ],
+   "10718:165": [
+    "Content#10718:6",
+    "Details#10718:7",
+    "layout",
+    "expanded"
+   ],
+   "10725:209": [
+    "Items#10725:46",
+    "family"
+   ],
+   "10725:95": [
+    "label#10725:36",
+    "meta#10725:37",
+    "show-meta#10725:38",
+    "Icon Type#12027:0",
+    "family",
+    "state",
+    "tone",
+    "link"
+   ],
+   "10757:251": [
+    "Icon Type#10757:0"
+   ],
+   "10844:10938": [
+    "Title#10844:0",
+    "Description#10844:1",
+    "Show description#10844:2",
+    "placement",
+    "bordered",
+    "surface"
+   ],
+   "11666:3035": [
+    "desc#11667:0",
+    "detail#11667:7",
+    "state",
+    "ultimo"
+   ],
    "11668:221": [],
-   "11696:282": ["Label Text#11697:0", "Has icon#11697:4", "Icon Type#11697:8", "Focus Ring#12060:66", "State"],
-   "11753:16908": ["Focus Ring#12064:22", "state", "ratio", "selection"],
-   "11760:2736": ["has-button#2781:0", "breakpoint"],
-   "11765:3880": ["Content#11765:0", "tone", "breakpoint"],
-   "11777:62": ["asset", "preview", "focus"],
-   "11796:1734": ["Items#11796:8", "align"],
-   "11805:1531": ["label#11805:0", "href#11805:9", "title#11805:18", "current", "first", "trim"],
-   "11820:284": ["value#11820:0", "label#11820:9", "tone", "kind"],
-   "11822:290": ["Segments#11822:7", "layout"],
-   "11830:83": ["content#11830:0", "title#11830:5", "trigger-label#11830:10", "dismissible#11830:15", "placement"],
-   "11861:10755": ["Text#11861:2", "state"],
-   "11867:10704": ["Items#11867:0"],
-   "11951:1027": ["Items#11951:0", "label#11951:1", "group-name#11951:2"],
-   "11964:70": ["title#11968:0", "kind"],
-   "11983:659": ["Title#11983:0", "Description#11983:1", "Show description#11983:2", "In bordered table#12000:0", "placement", "tone"],
-   "184:2583": ["heading#184:3", "p#184:4", "has-ctas#200:5", "mode", "cta-on-heading"],
-   "2019:4719": ["has-supporting-text#899:5", "placeholder#5117:0", "value#5117:13", "label#5117:26", "show-label#5117:39", "supporting-text#5117:52", "Focus Ring#12543:0", "state", "feedback", "content"],
-   "2030:5760": ["type", "selected", "state", "error"],
-   "2054:1249": ["Focus Ring#12064:0", "selected", "state"],
-   "2054:1303": ["value#5154:0", "Focus Ring#12064:5", "type", "state", "error", "selected"],
-   "2054:1600": ["value#6231:0", "Focus Ring#12065:0", "toggle-position", "state", "selected"],
-   "2076:4704": ["has-acceptance-marks#2076:28", "has-subtitle#2076:29", "subtitle#6491:0", "Focus Ring#12065:9", "selected", "type"],
+   "11696:282": [
+    "Label Text#11697:0",
+    "Has icon#11697:4",
+    "Icon Type#11697:8",
+    "Focus Ring#12060:66",
+    "State"
+   ],
+   "11753:16908": [
+    "Focus Ring#12064:22",
+    "state",
+    "ratio",
+    "selection"
+   ],
+   "11760:2736": [
+    "has-button#2781:0",
+    "breakpoint"
+   ],
+   "11765:3880": [
+    "Content#11765:0",
+    "tone",
+    "breakpoint"
+   ],
+   "11777:62": [
+    "asset",
+    "preview",
+    "focus"
+   ],
+   "11796:1734": [
+    "Items#11796:8",
+    "align"
+   ],
+   "11805:1531": [
+    "label#11805:0",
+    "href#11805:9",
+    "title#11805:18",
+    "current",
+    "first",
+    "trim"
+   ],
+   "11820:284": [
+    "value#11820:0",
+    "label#11820:9",
+    "tone",
+    "kind"
+   ],
+   "11822:290": [
+    "Segments#11822:7",
+    "layout"
+   ],
+   "11830:83": [
+    "content#11830:0",
+    "title#11830:5",
+    "trigger-label#11830:10",
+    "dismissible#11830:15",
+    "placement"
+   ],
+   "11861:10755": [
+    "Text#11861:2",
+    "state"
+   ],
+   "11867:10704": [
+    "Items#11867:0"
+   ],
+   "11951:1027": [
+    "Items#11951:0",
+    "label#11951:1",
+    "group-name#11951:2"
+   ],
+   "11964:70": [
+    "title#11968:0",
+    "kind"
+   ],
+   "11983:659": [
+    "Title#11983:0",
+    "Description#11983:1",
+    "Show description#11983:2",
+    "In bordered table#12000:0",
+    "placement",
+    "tone"
+   ],
+   "184:2583": [
+    "heading#184:3",
+    "p#184:4",
+    "has-ctas#200:5",
+    "mode",
+    "cta-on-heading"
+   ],
+   "2019:4719": [
+    "has-supporting-text#899:5",
+    "placeholder#5117:0",
+    "value#5117:13",
+    "label#5117:26",
+    "show-label#5117:39",
+    "supporting-text#5117:52",
+    "Focus Ring#12543:0",
+    "state",
+    "feedback",
+    "content"
+   ],
+   "2030:5760": [
+    "type",
+    "selected",
+    "state",
+    "error"
+   ],
+   "2054:1249": [
+    "Focus Ring#12064:0",
+    "selected",
+    "state"
+   ],
+   "2054:1303": [
+    "value#5154:0",
+    "Focus Ring#12064:5",
+    "type",
+    "state",
+    "error",
+    "selected"
+   ],
+   "2054:1600": [
+    "value#6231:0",
+    "Focus Ring#12065:0",
+    "toggle-position",
+    "state",
+    "selected"
+   ],
+   "2076:4704": [
+    "has-acceptance-marks#2076:28",
+    "has-subtitle#2076:29",
+    "subtitle#6491:0",
+    "Focus Ring#12065:9",
+    "selected",
+    "type"
+   ],
    "2141:4988": [],
-   "2228:16829": ["state"],
-   "2228:19467": ["state", "breakpoint"],
-   "2228:20499": ["has-closing-btn#6079:0", "state", "breakpoint", "has-CTA"],
-   "2230:23164": ["state"],
-   "2240:6040": ["has-CTA#2228:21", "type", "breakpoint"],
-   "2242:7701": ["has-CTA#2228:21", "breakpoint"],
-   "2250:10234": ["state"],
-   "2250:10390": ["versus", "state"],
-   "2250:10427": ["has-prima#4037:0", "has-dopo#4037:1"],
-   "2250:6299": ["Text#2250:3", "action"],
-   "2276:10896": ["valore#2276:0"],
-   "2276:11091": ["active", "state"],
-   "2276:11097": ["state", "valued"],
-   "2276:11142": ["state", "value"],
-   "2287:5937": ["has subtitle#2928:0", "h1#5495:0", "subtitle#5495:5", "breakpoint"],
+   "2228:16829": [
+    "state"
+   ],
+   "2228:19467": [
+    "state",
+    "breakpoint"
+   ],
+   "2228:20499": [
+    "has-closing-btn#6079:0",
+    "state",
+    "breakpoint",
+    "has-CTA"
+   ],
+   "2230:23164": [
+    "state"
+   ],
+   "2240:6040": [
+    "has-CTA#2228:21",
+    "type",
+    "breakpoint"
+   ],
+   "2242:7701": [
+    "has-CTA#2228:21",
+    "breakpoint"
+   ],
+   "2250:10234": [
+    "state"
+   ],
+   "2250:10390": [
+    "versus",
+    "state"
+   ],
+   "2250:10427": [
+    "has-prima#4037:0",
+    "has-dopo#4037:1"
+   ],
+   "2250:6299": [
+    "Text#2250:3",
+    "action"
+   ],
+   "2276:10896": [
+    "valore#2276:0"
+   ],
+   "2276:11091": [
+    "active",
+    "state"
+   ],
+   "2276:11097": [
+    "state",
+    "valued"
+   ],
+   "2276:11142": [
+    "state",
+    "value"
+   ],
+   "2287:5937": [
+    "has subtitle#2928:0",
+    "h1#5495:0",
+    "subtitle#5495:5",
+    "breakpoint"
+   ],
    "2354:8649": [],
-   "2438:28389": ["has-secondary-button#2757:0", "has-cta#2758:5", "breakpoint"],
-   "2442:24153": ["tab state"],
+   "2438:28389": [
+    "has-secondary-button#2757:0",
+    "has-cta#2758:5",
+    "breakpoint"
+   ],
+   "2442:24153": [
+    "tab state"
+   ],
    "2442:24159": [],
-   "2480:27177": ["state"],
-   "250:3377": ["heading#252:22", "p#252:26", "Icon Type#9141:176", "mode", "CTA-on-title", "Icon size"],
-   "2610:35267": ["show-header#11964:0", "Body#11967:0", "Actions#11967:110", "form", "breakpoint"],
-   "2724:29160": ["breakpoint"],
-   "2885:36222": ["state", "completion", "breakpoint"],
-   "2885:36225": ["breakpoint"],
-   "2889:15493": ["show-top-bar#11496:6", "logged-user", "area", "sticky-cta"],
-   "2894:47135": ["breakpoint"],
-   "2904:6468": ["has-dropdown#2905:3", "label#2905:6", "active", "state"],
-   "2930:20443": ["mostra-fascia-superiore#12637:0", "area", "breakpoint"],
-   "2935:57382": ["has breadcrumb#2918:0", "has subtitle#2928:0", "breakpoint", "accordion"],
-   "2958:18847": ["has subtitle#2928:0", "has cta#4505:0", "breakpoint"],
-   "2960:29375": ["Titolo#12603:33", "breakpoint"],
-   "2993:2104": ["social-media"],
-   "2:16846": ["heading#4:0", "p#4:3", "mode"],
-   "3000:36060": ["has subtitle#2928:0", "has body text#3045:8", "has-panel-RinnovoServizio-PosteID#3647:1", "has-breadcrumb#3704:0", "has-button#3741:0", "has-illustration#3966:0", "breakpoint"],
-   "3018:16861": ["label#3075:3", "position"],
-   "3132:45865": ["type"],
-   "3155:74312": ["has breadcrumb#2918:0", "has subtitle#2928:0", "has body text#3045:8", "has button#3155:0", "has second button#4049:0", "breakpoint"],
-   "3159:56454": ["has icon#3172:0", "has-small-text#12378:2", "type", "valore-in-evidenza"],
-   "3416:10480": ["has carousel#2672:0", "title#6254:0", "lead#6254:5", "p#6254:10", "note#6254:15", "position", "breakpoint"],
-   "3447:63563": ["has breadcrumb#2918:0", "has subtitle#2928:0", "breakpoint"],
-   "3447:67134": ["has-CTA#2228:21", "has price info#2517:0", "breakpoint"],
+   "2480:27177": [
+    "state"
+   ],
+   "250:3377": [
+    "heading (solo CTA-on-title=false)#252:22",
+    "p#252:26",
+    "Icon Type#9141:176",
+    "mode",
+    "CTA-on-title",
+    "Icon size"
+   ],
+   "2610:35267": [
+    "show-header#11964:0",
+    "Body#11967:0",
+    "Actions#11967:110",
+    "form",
+    "breakpoint"
+   ],
+   "2724:29160": [
+    "breakpoint"
+   ],
+   "2885:36222": [
+    "state",
+    "completion",
+    "breakpoint"
+   ],
+   "2885:36225": [
+    "breakpoint"
+   ],
+   "2889:15493": [
+    "show-top-bar#11496:6",
+    "logged-user",
+    "area",
+    "sticky-cta"
+   ],
+   "2894:47135": [
+    "breakpoint"
+   ],
+   "2904:6468": [
+    "has-dropdown#2905:3",
+    "label#2905:6",
+    "active",
+    "state"
+   ],
+   "2930:20443": [
+    "mostra-fascia-superiore#12637:0",
+    "area",
+    "breakpoint"
+   ],
+   "2935:57382": [
+    "has breadcrumb#2918:0",
+    "has subtitle#2928:0",
+    "breakpoint",
+    "accordion"
+   ],
+   "2958:18847": [
+    "has subtitle#2928:0",
+    "has cta#4505:0",
+    "breakpoint"
+   ],
+   "2960:29375": [
+    "Titolo#12603:33",
+    "breakpoint"
+   ],
+   "2993:2104": [
+    "social-media"
+   ],
+   "2:16846": [
+    "heading#4:0",
+    "p#4:3",
+    "mode"
+   ],
+   "3000:36060": [
+    "has subtitle#2928:0",
+    "has body text#3045:8",
+    "has-panel-RinnovoServizio-PosteID#3647:1",
+    "has-breadcrumb#3704:0",
+    "has-button#3741:0",
+    "has-illustration#3966:0",
+    "breakpoint"
+   ],
+   "3018:16861": [
+    "label#3075:3",
+    "position"
+   ],
+   "3132:45865": [
+    "type"
+   ],
+   "3155:74312": [
+    "has breadcrumb#2918:0",
+    "has subtitle#2928:0",
+    "has body text#3045:8",
+    "has button#3155:0",
+    "has second button#4049:0",
+    "breakpoint"
+   ],
+   "3159:56454": [
+    "has icon#3172:0",
+    "has-small-text#12378:2",
+    "type",
+    "valore-in-evidenza"
+   ],
+   "3416:10480": [
+    "has carousel#2672:0",
+    "title#6254:0",
+    "lead#6254:5",
+    "p#6254:10",
+    "note#6254:15",
+    "position",
+    "breakpoint"
+   ],
+   "3447:63563": [
+    "has breadcrumb#2918:0",
+    "has subtitle#2928:0",
+    "breakpoint"
+   ],
+   "3447:67134": [
+    "has-CTA#2228:21",
+    "has price info#2517:0",
+    "breakpoint"
+   ],
    "3514:49867": [],
-   "3514:50248": ["breakpoint"],
-   "3657:96423": ["has-cta#3657:2", "has-head-pill#3657:3", "breakpoint"],
-   "3665:27860": ["state"],
-   "3666:89640": ["breakpoint", "user"],
+   "3514:50248": [
+    "breakpoint"
+   ],
+   "3657:96423": [
+    "has-cta#3657:2",
+    "has-head-pill#3657:3",
+    "breakpoint"
+   ],
+   "3665:27860": [
+    "state"
+   ],
+   "3666:89640": [
+    "breakpoint",
+    "user"
+   ],
    "389:2257": [],
-   "3969:30230": ["breakpoint"],
-   "3988:100021": ["breakpoint", "option"],
-   "3993:6893": ["value#9020:0", "placeholder#9020:5", "Focus Ring#12543:30", "state"],
-   "4028:131786": ["has breadcrumb#2918:0", "has subtitle#2928:0", "has body text#3045:8", "has button#3155:0", "breakpoint"],
-   "417:4370": ["heading#4:0", "p#4:3", "breakpoint"],
-   "417:4584": ["heading#4:0", "p#4:3", "breakpoint"],
-   "4289:38891": ["has breadcrumb#2918:0", "has subtitle#2928:0", "has body text#3045:8", "has button#3155:0", "has second button#4049:0", "breakpoint"],
-   "454:4286": ["heading#521:47", "p#521:64", "note#9107:5", "breakpoint", "background-color"],
-   "5105:87947": ["has-supporting-text#6023:0", "status", "feedback"],
-   "5111:88023": ["status", "feedback", "content"],
-   "587:4441": ["items#10598:2", "breakpoint"],
-   "590:5096": ["icon-variant#590:7", "label#590:8", "state"],
-   "609:5107": ["value#10779:0", "state"],
-   "6251:104558": ["active"],
-   "6255:190657": ["Items#10889:0"],
-   "6283:102526": ["has-CTAs#850:3", "p#850:4", "heading#850:5", "Image Type#9141:207", "variant", "breakpoint"],
-   "631:4648": ["has subinfo#2497:0", "has info#2497:6", "has regular price#2497:12", "has border#2497:18", "type", "color"],
-   "633:9270": ["title#635:1", "has second contact#3027:0", "Image Type#9141:202", "breakpoint"],
-   "645:11491": ["Title#645:63", "p#6290:0", "breakpoint", "picture-position"],
-   "647:17891": ["has-tags#647:139", "heading#8820:0", "breakpoint", "recommended"],
-   "7153:133065": ["area", "breakpoint"],
-   "8750:12957": ["focus"],
+   "3969:30230": [
+    "breakpoint"
+   ],
+   "3988:100021": [
+    "breakpoint",
+    "option"
+   ],
+   "3993:6893": [
+    "value#9020:0",
+    "placeholder#9020:5",
+    "Focus Ring#12543:30",
+    "state"
+   ],
+   "4028:131786": [
+    "has breadcrumb#2918:0",
+    "has subtitle#2928:0",
+    "has body text#3045:8",
+    "has button#3155:0",
+    "breakpoint"
+   ],
+   "417:4370": [
+    "heading#4:0",
+    "p#4:3",
+    "breakpoint"
+   ],
+   "417:4584": [
+    "heading#4:0",
+    "p#4:3",
+    "breakpoint"
+   ],
+   "4289:38891": [
+    "has breadcrumb#2918:0",
+    "has subtitle#2928:0",
+    "has body text#3045:8",
+    "has button#3155:0",
+    "has second button#4049:0",
+    "breakpoint"
+   ],
+   "454:4286": [
+    "heading#521:47",
+    "p#521:64",
+    "note#9107:5",
+    "breakpoint",
+    "background-color"
+   ],
+   "5105:87947": [
+    "has-supporting-text#6023:0",
+    "status",
+    "feedback"
+   ],
+   "5111:88023": [
+    "status",
+    "feedback",
+    "content"
+   ],
+   "587:4441": [
+    "items#10598:2",
+    "breakpoint"
+   ],
+   "590:5096": [
+    "icon-variant#590:7",
+    "label#590:8",
+    "state"
+   ],
+   "609:5107": [
+    "value#10779:0",
+    "state"
+   ],
+   "6251:104558": [
+    "active"
+   ],
+   "6255:190657": [
+    "Items#10889:0"
+   ],
+   "6283:102526": [
+    "has-CTAs#850:3",
+    "p#850:4",
+    "heading#850:5",
+    "Image Type#9141:207",
+    "variant",
+    "breakpoint"
+   ],
+   "631:4648": [
+    "has subinfo#2497:0",
+    "has info#2497:6",
+    "has regular price#2497:12",
+    "has border#2497:18",
+    "type",
+    "color"
+   ],
+   "633:9270": [
+    "title#635:1",
+    "has second contact#3027:0",
+    "Image Type#9141:202",
+    "breakpoint"
+   ],
+   "645:11491": [
+    "Title#645:63",
+    "p#6290:0",
+    "breakpoint",
+    "picture-position"
+   ],
+   "647:17891": [
+    "has-tags#647:139",
+    "heading#8820:0",
+    "breakpoint",
+    "recommended"
+   ],
+   "7153:133065": [
+    "area",
+    "breakpoint"
+   ],
+   "8750:12957": [
+    "focus"
+   ],
    "8750:12966": [],
-   "8752:19308": ["heading#8752:0", "p#8752:2", "breakpoint"],
-   "8752:19673": ["heading#8752:3", "p#8752:4", "theme"],
-   "8762:177038": ["heading#8762:0", "p#8762:1", "has CTA#12604:0", "mode"],
-   "8773:190534": ["has-CTAs#8773:4", "heading#8774:7", "p#8774:10", "Image Type#9141:132", "mode"],
-   "8775:191216": ["heading#8881:5", "has-p#8891:13", "has-cta#8891:39", "Image Type#9141:135", "Flush Image Type#9141:148", "breakpoint", "img-position"],
-   "8775:192038": ["heading#8775:29", "Image Type#9141:161", "breakpoint"],
-   "8775:196883": ["Icon 3 Type#9141:216", "Icon 2 Type#9141:219", "Icon 1 Type#9141:222"],
-   "8820:26685": ["formato"],
-   "8820:28885": ["heading#4:0", "p#4:3", "breakpoint"],
-   "8827:10724": ["offer-detail#403:45", "offer#403:48", "discount-line-1#403:54", "discount-line-2#403:57", "type"],
-   "8841:158115": ["label#5085:13", "placeholder#5085:39", "value#5085:52", "Focus Ring#12543:34", "state", "feedback", "content"],
-   "8841:165767": ["type"],
-   "8841:166211": ["has-supporting-text#899:5", "label#5085:65", "placeholder#5085:102", "value#5088:139", "supporting-text#5101:314", "cents#5101:420", "cent-placeholder#5101:461", "has-trailing-icon#8841:0", "has-prefix#8841:53", "has-cents-field#8841:106", "Icon Type#12025:0", "Focus Ring#12543:13", "state", "feedback", "content"],
+   "8752:19308": [
+    "heading#8752:0",
+    "p#8752:2",
+    "breakpoint"
+   ],
+   "8752:19673": [
+    "heading#8752:3",
+    "p#8752:4",
+    "theme"
+   ],
+   "8762:177038": [
+    "heading#8762:0",
+    "p#8762:1",
+    "has CTA#12604:0",
+    "mode"
+   ],
+   "8773:190534": [
+    "has-CTAs#8773:4",
+    "heading#8774:7",
+    "p#8774:10",
+    "Image Type#9141:132",
+    "mode"
+   ],
+   "8775:191216": [
+    "heading#8881:5",
+    "has-p#8891:13",
+    "has-cta#8891:39",
+    "Image Type#9141:135",
+    "Flush Image Type#9141:148",
+    "breakpoint",
+    "img-position"
+   ],
+   "8775:192038": [
+    "heading#8775:29",
+    "Image Type#9141:161",
+    "breakpoint"
+   ],
+   "8775:196883": [
+    "Icon 3 Type#9141:216",
+    "Icon 2 Type#9141:219",
+    "Icon 1 Type#9141:222"
+   ],
+   "8820:26685": [
+    "formato"
+   ],
+   "8820:28885": [
+    "heading#4:0",
+    "p#4:3",
+    "breakpoint"
+   ],
+   "8827:10724": [
+    "offer-detail#403:45",
+    "offer#403:48",
+    "discount-line-1#403:54",
+    "discount-line-2#403:57",
+    "type"
+   ],
+   "8841:158115": [
+    "label#5085:13",
+    "placeholder#5085:39",
+    "value#5085:52",
+    "Focus Ring#12543:34",
+    "state",
+    "feedback",
+    "content"
+   ],
+   "8841:165767": [
+    "type"
+   ],
+   "8841:166211": [
+    "has-supporting-text#899:5",
+    "label#5085:65",
+    "placeholder#5085:102",
+    "value#5088:139",
+    "supporting-text#5101:314",
+    "cents#5101:420",
+    "cent-placeholder#5101:461",
+    "has-trailing-icon#8841:0",
+    "has-prefix#8841:53",
+    "has-cents-field#8841:106",
+    "Icon Type#12025:0",
+    "Focus Ring#12543:13",
+    "state",
+    "feedback",
+    "content"
+   ],
    "8847:24224": [],
-   "8847:24784": ["theme"],
+   "8847:24784": [
+    "theme"
+   ],
    "8847:27602": [],
-   "8910:13469": ["heading#8775:29", "Image Type#9141:167", "breakpoint"],
-   "899:4973": ["state"],
-   "9175:59572": ["Label Text#120:0", "Has Icon#9214:0", "Icon Type#9214:17", "Is Link#11991:0", "Full Width At Xs#12036:0", "Truncate Label#12036:17", "Focus Ring#12059:0", "Size", "Type", "State"],
-   "9175:59885": ["Icon Type#9141:18", "Is Link#11991:85", "Focus Ring#12060:0", "Type", "Size", "State"],
-   "9175:60198": ["Label Text#120:0", "Icon Type#9141:18", "Has Icon#9214:34", "Is Link#11991:34", "Focus Ring#12060:25", "Size", "Margin", "State", "Icon Position"],
-   "9187:14807": ["responsive"],
-   "9187:14817": ["Selection"],
-   "9187:14833": ["Has icon#2250:7", "Leading Icon Type#9141:13", "Label#9173:231", "State", "Selected", "Checked", "shape"],
-   "9187:14846": ["Has icon#2250:7", "Label#9091:0", "Leading Icon Type#9214:68", "State", "Selected", "Checked"],
-   "9187:15713": ["Label Text#120:0", "Icon Type#10755:0", "Is Link#11991:135", "Focus Ring#12060:63", "Has Icon#12525:12", "State", "Icon Position"],
-   "9187:19182": ["heading#8820:0", "breakpoint", "recommended"],
-   "9223:641": ["Icon Type#9141:18", "Label#9223:0", "Has Label#9223:4", "Focus Ring#12060:59", "State"],
-   "9225:20778": ["Label Text#120:0", "Icon Type#9141:18", "Has Icon#9214:34", "Is Link#11991:51", "Focus Ring#12060:42", "Size", "Margin", "State", "Icon Position"],
-   "9403:14532": ["heading#9403:0", "Image Type#9403:4", "breakpoint"],
-   "9403:88381": ["Image Type#9403:5"]
+   "8910:13469": [
+    "heading#8775:29",
+    "Image Type#9141:167",
+    "breakpoint"
+   ],
+   "899:4973": [
+    "state"
+   ],
+   "9175:59572": [
+    "Label Text#120:0",
+    "Has Icon#9214:0",
+    "Icon Type#9214:17",
+    "Is Link#11991:0",
+    "Full Width At Xs#12036:0",
+    "Truncate Label#12036:17",
+    "Focus Ring#12059:0",
+    "Size",
+    "Type",
+    "State"
+   ],
+   "9175:59885": [
+    "Icon Type#9141:18",
+    "Is Link#11991:85",
+    "Focus Ring#12060:0",
+    "Type",
+    "Size",
+    "State"
+   ],
+   "9175:60198": [
+    "Label Text#120:0",
+    "Icon Type#9141:18",
+    "Has Icon#9214:34",
+    "Is Link#11991:34",
+    "Focus Ring#12060:25",
+    "Size",
+    "Margin",
+    "State",
+    "Icon Position"
+   ],
+   "9187:14807": [
+    "responsive"
+   ],
+   "9187:14817": [
+    "Selection"
+   ],
+   "9187:14833": [
+    "Has icon#2250:7",
+    "Leading Icon Type#9141:13",
+    "Label#9173:231",
+    "State",
+    "Selected",
+    "Checked",
+    "shape"
+   ],
+   "9187:14846": [
+    "Has icon#2250:7",
+    "Label#9091:0",
+    "Leading Icon Type#9214:68",
+    "State",
+    "Selected",
+    "Checked"
+   ],
+   "9187:15713": [
+    "Label Text#120:0",
+    "Icon Type#10755:0",
+    "Is Link#11991:135",
+    "Focus Ring#12060:63",
+    "Has Icon#12525:12",
+    "State",
+    "Icon Position"
+   ],
+   "9187:19182": [
+    "heading#8820:0",
+    "breakpoint",
+    "recommended"
+   ],
+   "9223:641": [
+    "Icon Type#9141:18",
+    "Label#9223:0",
+    "Has Label#9223:4",
+    "Focus Ring#12060:59",
+    "State"
+   ],
+   "9225:20778": [
+    "Label Text#120:0",
+    "Icon Type#9141:18",
+    "Has Icon#9214:34",
+    "Is Link#11991:51",
+    "Focus Ring#12060:42",
+    "Size",
+    "Margin",
+    "State",
+    "Icon Position"
+   ],
+   "9403:14532": [
+    "heading#9403:0",
+    "Image Type#9403:4",
+    "breakpoint"
+   ],
+   "9403:88381": [
+    "Image Type#9403:5"
+   ]
   }
  },
- "_nonRisolti": ["15094:151", "2760:5000", "2882:34954", "2924:30718", "2958:16871", "2960:33163", "2966:37052", "3055:34208", "3110:49492", "3132:45698", "3132:46073", "3447:60586", "3740:94828", "3958:97308", "4017:78990", "4028:124315", "4503:3934", "5254:96042", "6290:111933"]
+ "_nonRisolti": [
+  "15094:151",
+  "2760:5000",
+  "2882:34954",
+  "2924:30718",
+  "2958:16871",
+  "2960:33163",
+  "2966:37052",
+  "3055:34208",
+  "3110:49492",
+  "3132:45698",
+  "3132:46073",
+  "3447:60586",
+  "3740:94828",
+  "3958:97308",
+  "4017:78990",
+  "4028:124315",
+  "4503:3934",
+  "5254:96042",
+  "6290:111933"
+ ]
 }

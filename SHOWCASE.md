@@ -854,6 +854,106 @@ Serve un BOOLEAN più un INSTANCE_SWAP verso la library icone esterna: finché n
 quelle due pagine restano a −1,8. Mancano anche la property TEXT dell'etichetta (oggi è
 un TEXT grezzo, una scrittura per voce) e lo stato `disabled`.
 
+## 4-novies. Le ultime nove pagine — e le 50 sono in tela (08/08)
+
+Servizi online ×2, Hub content ×2, Appuntamenti ×1, Landing e Iniziative ×4
+(`landing`, `premium`, `posteid`, `milano-cortina`). Solo la banda `lg`, come da mandato.
+Cancello d'igiene misurato in call di sola lettura: page da `(0,0)`, sezioni a `y=0`,
+gutter **200** unico, margine **[80,80,80,80]** sulle quattro sezioni nuove, zero
+materiale sciolto, zero frame grezzi che dipingono.
+
+Testata esatta su tutte e nove: **108** dove la fedbar è resa, **64** su landing ·
+premium · posteid — conferma indipendente che `show-top-bar=false` è la modellazione
+giusta per le due landing.
+
+Misure del kit da non ri-derivare: `.content-heading` ha **margin-top 24 e margin-bottom
+8**, non responsive (`core.css:247-256`); `.row-space` ha **margin-top 24 a md·lg e 16 a
+xs·sm** (`core.css:7791`, riscritto a `:12709` e `:13600`); il gutter di una griglia di
+card è **24/24**, e **16/16 a xs** — ma `.row-fix` da solo vale −32/−24 mentre
+`.row-group.row-fix` vale −24/−16, e queste griglie usano la seconda. Colonne a lg:
+`col-md-7` → 655, `col-md-5` → 461, `col-4` → 364, `col-6` → 558, `col-10` → 946.
+
+Due fatti sul kit che vanno segnalati a monte: **`milano-cortina.shtml:48` include
+`/includes-da/navigation/left-side-offcanvas.html`, che non esiste** (esiste solo
+`-sites.html`) — verificato su tutte e nove, è l'unico include mancante, ed è un
+offcanvas, quindi non toglie nulla al flusso; e **`posteid` non ha nessun include di
+navbar**: la testata è scritta inline nel markup (righe 21-64), caso unico nel kit.
+
+Difetti di libreria nuovi, con la prova: `main-pills` porta nel suo slot `Content` un
+figlio di default `media-wizard` che ogni composizione deve togliere a mano (13 istanze
+su 6 pagine); `banner-campagna` è **−33 rispetto alla sua stessa ancora** (`.main-pills.main-pills-basic`
+rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 362);
+`Footer-MiCo` è **+131** (728 contro 597); mancano i toni `main-pills-lead` e
+`main-pills-clear` (−204 su due pagine) e una famiglia per `content-hero-double-01`;
+`abstract/default-12col` non espone nessuna property TEXT e il suo contenitore si chiama
+`title + subtitlexx`.
+
+> **Una lettura fatta in una chiamata che scrive non è una misura, anche quando nel
+> sorgente precede la scrittura.** Due chiamate «pulite» hanno dato 2552 e 2874 per lo
+> stesso frame: la prima aveva in coda il `resize` delle sezioni. L'arbitrato — `height`
+> per due strade più `absoluteBoundingBox` e `absoluteRenderBounds`, in una call di sola
+> lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
+> Un rapporto con l'errore moltiplicato per cinque era già scritto.
+
+## 4-octies. I quattro difetti isolati del cablaggio, chiusi (08/08)
+
+Tutti e quattro erano già censiti da `tools/gate/cablaggio.js` e da §4-quater; nessuno
+cambiava il rendering, quindi nessuna verifica visiva li avrebbe trovati.
+
+| difetto | esito |
+|---|---|
+| `Table/Default` · `Caption` SLOT cablata su **0 varianti su 4** | ✅ ricablata sulle 4 |
+| `Tile/Default` · `Content` è un FRAME su `layout=fixed, expanded=false` | ✅ ricablato |
+| `.building-blocks/tile/content` · `Leading`+`Fields`+`Actions` FRAME su `layout=fixed, expanded=true` | ✅ ricablati |
+| `Card/call/default` · clamp `min == max` | ✅ tolto il solo `minWidth` |
+
+> **Un FRAME legato a una property SLOT *diventa* uno SLOT.** La riparazione non richiede
+> `createSlot()` — che su un COMPONENT_SET conierebbe una property per variante, cioè
+> esattamente il difetto di `hero/intro`. Basta
+> `nodo.componentPropertyReferences = { slotContentId: chiave }` con la chiave **già
+> esistente**: Figma converte il tipo del nodo, e in una call pulita i quattro `Caption`
+> rileggono `SLOT`. Provato anche dal lato uso: un'istanza sonda mostra ora entrambi gli
+> slot nel pannello.
+
+**`Card/call/default`, misurato prima di toccarlo.** Su `assistenza-chiamaci.shtml` a 7
+larghezze la card rende **351 · 390 · 720 · 940 · 940 · 1140 · 1140**: il *contenuto* di
+`col-xs-12`, fluido a xs. Cioè è FILL della colonna, con un tetto. Ma `minWidth` e
+`maxWidth` legavano **entrambi** `tech/container/inner-{min,max}-width`, che da sm in su
+risolvono allo stesso numero: la card non era collocabile in nessuna colonna più stretta
+del container. Tolto il solo `minWidth` — le 4 istanze vive rendono 1140 prima e dopo.
+
+> **`getInstancesAsync` vede solo le page caricate, e la firma esce vuota senza dirlo.**
+> Ho stashato la firma geometrica *prima* della scrittura con `setSharedPluginData`, in una
+> call che aveva `currentPage` su Containment: le 4 istanze vive stanno su «Pagine di
+> esempio» e la firma è tornata **`[]`**. Un array vuoto non è un errore e non somiglia a
+> uno: sembra «nessuna istanza da proteggere». È la stessa lezione del Footer (81 contro
+> 84) nella sua forma peggiore, perché lì il numero era sbagliato e qui è zero. **Una
+> firma va presa dalla page che ospita i consumatori**, e se esce vuota va trattata come
+> un fallimento della sonda finché non si è provato il contrario.
+
+**Chiusa anche una domanda aperta nella descrizione**: `component/card/call/number/font-size`
+era annotato «dice 24 a lg: riga kit non trovata, da riscontrare». Misurato,
+`a.callnumber-elem` rende **20/28 peso 600 a tutte e sette le larghezze**, e il token vale
+già 20 ai quattro modi. Non c'era nessuna riga da trovare: era la **descrizione** a essere
+invecchiata rispetto al file — la stessa cosa successa al `Footer` lo stesso giorno.
+
+**`Card/simple/icon`, il difetto segnalato tre volte.** Con `CTA-on-title=true` la property
+`heading` non pilota niente: il titolo **è** l'istanza `link/default` annidata, che porta la
+sua `Label Text` (ed è già `isExposedInstance`, quindi il pannello la mostra). Il template
+Code Connect lo faceva già bene (`link.getString('Label Text')`); a sbagliare era il
+**pannello**, che offriva due controlli di cui uno muto. Rinominata la property in
+**`heading (solo CTA-on-title=false)`**, così la condizione si legge dove si sbaglia.
+
+> **Quando una property è inerte su metà delle varianti, la cura non è ricablarla: è farlo
+> dire al nome.** Il portatore doppio *è* fedele — nel kit sono due elementi diversi, un
+> `<h3>` e un `<a>` — quindi non c'è niente da unificare. Quello che si può togliere è
+> l'ambiguità, e il posto giusto è l'unica cosa che chi compone legge davvero.
+
+> **`isExposedInstance` è scrivibile dal Plugin API**, e non compare nell'indice della
+> skill. È la via per esporre la property di un'istanza annidata — l'unica, dato che
+> `componentPropertyReferences` accetta solo `characters`, `visible`, `mainComponent` e
+> `slotContentId`. (Qui era già `true`: l'ho scoperto provando a scriverla.)
+
 ## 5. Aperto, in ordine
 
 1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
