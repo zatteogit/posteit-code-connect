@@ -1,0 +1,305 @@
+{
+ "errori": 0,
+ "out": {
+  "/pages/posteit/approfondimento.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/banner.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/brand.shtml": {
+   "attesi": 3,
+   "init": 3,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/documentale.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/gamma.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/glossario.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/home.shtml": {
+   "attesi": 5,
+   "init": 5,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/menu.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/milano-cortina.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a01-elenco.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a02-elenco-np.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a03-tabella.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a04-base.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a05-boxed.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-a06-promo.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-b01-elenco.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-b02-elenco-np.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-b03-tabella.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-b04-boxed.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-concept-b05-base.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit/scheda-default.shtml": {
+   "attesi": 2,
+   "init": 2,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/appuntamenti/appuntamenti-home.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/assistenza/assistenza-chiamaci.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/assistenza/assistenza-home.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca-mappa.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca-risultati.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca-spedizioni.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/cerca/cerca.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/form-generic/form-01.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/form-generic/form-02.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/form-generic/form-esito-01.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/form-generic/form-privacy.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/form-generic/vol-01.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/hub-content/hub-indice.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/hub-content/hub-scheda.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/iniziative/posteid/posteid.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/iniziative/premium/premium.shtml": {
+   "attesi": 2,
+   "init": 2,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/landing/landing.shtml": {
+   "attesi": 2,
+   "init": 2,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/login/login.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/bacheca-messaggio.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/bacheca.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/bpol/carte.shtml": {
+   "attesi": 2,
+   "init": 2,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/bpol/conti.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/index.shtml": {
+   "attesi": 4,
+   "init": 4,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/private/myposte/profilo.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/serv-online/serv-online-pagamenti.shtml": {
+   "attesi": 1,
+   "init": 1,
+   "nonInit": [],
+   "orfani": []
+  },
+  "/pages/posteit-area/serv-online/serv-online-spedizioni.shtml": {
+   "attesi": 0,
+   "init": 0,
+   "nonInit": [],
+   "orfani": []
+  }
+ }
+}

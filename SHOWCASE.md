@@ -1077,6 +1077,47 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-octodecies. I caroselli: è Figma a rendere «senza slick», non la sonda (08/08)
+
+Segnalazione dell'utente: «ho l'impressione che tu stia guardando il kit senza slick
+attivo — vedo una serie di card dove ci dovrebbe essere un carosello».
+
+**Verificato, e la sonda è pulita.** Audit su **tutte e 50 le pagine**: gli 11 selettori con
+cui `poste-it.js` inizializza i caroselli trovano **28 elementi, 28 inizializzati, zero
+contenitori orfani**; `jQuery` e `$.fn.slick` sono funzioni, e le altezze sono identiche
+prima e dopo un'attesa esplicita di `.slick-initialized`. Le misure kit-side sono state
+prese con slick attivo.
+
+**Ma l'osservazione coglie un difetto vero, dall'altra parte del confronto: è Figma che
+impila dove il kit scorre.**
+
+| blocco | kit | Figma | Δ |
+|---|---|---|---|
+| `content slick-h-scroll` ↔ `content (Notizie)`, 7 slide, **lg** | **627** | **1380** | +753 |
+| idem a **xs** | **645** | **3132** | **+2487** |
+| `content-main` ↔ `content-main (In primo piano)`, **xs** | 566 | 2476 | **+1910** |
+
+Su `home` il totale `main` è **+1974 a lg e +5379 a xs**, e due soli blocchi carosello ne
+fanno +1383 e +4397. Il conto torna anche in astratto: i cinque caroselli di `home`
+misurano **2105** come righe a 414 e ne misurerebbero **9843** impilati.
+
+> **La correzione riguarda come avevo classificato il residuo, non i numeri.** Avevo
+> riportato i delta positivi di `home`, `brand` e `gamma` come «disavanzo preesistente a
+> `lg`», lasciando intendere **contenuto mancante**. È l'opposto: è contenuto **in
+> eccesso**, perché Figma disegna tutte le N slide una sotto l'altra dove il kit ne mostra
+> una riga sola. Il segno era giusto e la causa no — e una causa sbagliata su un delta
+> grosso porta a cercare il difetto dove non è.
+
+> **Un carosello è la scatola travestita da proprietà, come `Embed/Video`.** Nessun valore
+> per modo lo esprime: la riga scorrevole è alta **una slide**, e la larghezza del track
+> (2070 · 3840 · 5120 · 6670 su `home`) eccede il viewport per costruzione. Il modello
+> giusto è un contenitore `HORIZONTAL` `NO_WRAP` con `clipsContent: true`, alto quanto una
+> slide — non una pila, e nemmeno un WRAP.
+
+⚠ **Vale su 15 pagine su 50** (le 28 istanze di carosello) e non è stato corretto: tocca
+`main-pills`, `Card/trendy`, `.atoms/carousel-b` e le composizioni che li ospitano.
+Va fatto **prima** di ri-giudicare qualunque delta positivo delle pagine con caroselli.
+
 ## 4-septdecies. Form e MyPoste: le ultime 33 bande — e le 117 sono in tela (08/08)
 
 **33 frame.** Con questi, **tutte e 50 le pagine hanno le quattro bande**: 11 le avevano,
