@@ -682,14 +682,12 @@ segnaposto (`scheda-default` è al 70-75 % del kit per ammissione del §4). *Chi
 voce non vuol dire che il riquadro combacia: vuol dire che la causa nominata da quella
 voce non c'è più.* Le altezze si chiuderanno con i contenuti, non con la griglia.
 
-### Secondo indizio, misurato e non ancora deciso
+### Secondo indizio, misurato e poi chiuso — v. §12
 
 La stessa spazzata trova **30 righe a xs con `paddingLeft` = 64** — sempre 64, sempre a
-sinistra, su `home`, `banner`, `menu`, `gamma`, `brand`, `scheda-default`. È la stessa
-firma del `192` appena tolto: un offset di griglia modellato come padding e non spento a
-xs. **Non l'ho corretto**: 64 potrebbe anche essere un rientro voluto, e la differenza si
-decide solo misurando il kit riga per riga. Ma *un numero identico su 30 nodi e sei pagine
-è una firma, non trenta casi.*
+sinistra, su dodici pagine. È la stessa firma del `192` appena tolto: un offset di griglia
+modellato come padding e non spento a xs. *Un numero identico su 30 nodi non è trenta casi,
+è una firma.* Misurato e corretto subito dopo: **§12**.
 
 ### Restano
 
@@ -698,3 +696,78 @@ di `home`/`banner` e i `Box` dei concept `a05`/`b04` (3 × `advantage-detail-spe
 più i 18 `list/item` a 1px di `Pagina Brand` e le 4 righe di tabella di
 `cerca-risultati-luoghi` — queste ultime con una causa diversa: nel kit a xs la tabella
 **non si stringe, scorre**.
+
+---
+
+## 12. L'offset `push` che a xs non esiste — 30 righe su 12 pagine (08/08)
+
+Il «secondo indizio» del §11 era un difetto vero, ed era **più grosso della voce che l'ha
+fatto emergere**. Chiuso: **zero righe a xs con offset residuo**, verificato in call
+separata.
+
+### Che cosa era
+
+Trenta righe a xs, su dodici pagine, con `paddingLeft = 64` e **un solo figlio**, chiamato
+`col-md-10 col-md-push-1` (o `col-sm-10 col-sm-push-1`), **`FIXED` a 615** dentro una riga
+di 390. Due difetti in uno: un rientro che non c'è, e uno sbordamento di 225px.
+
+`push-1` è un offset **`col-md-*` / `col-sm-*`**. Sotto la sua soglia non esiste — e non
+«vale poco»: non esiste proprio.
+
+### La prova, dal DOM
+
+Cinque pagine, diciannove elementi `[class*="push-1"]`, tutti a 414:
+
+| | valore, identico su tutti e 19 |
+|---|---|
+| larghezza resa | **414** (riga piena) |
+| `left` calcolato | **0px** — il push è inerte |
+| offset dal bordo della riga | **0** |
+| `padding-left` della riga | **0px** |
+
+Nessuna eccezione, nessuna dispersione. E il conteggio combacia col lato Figma pagina per
+pagina — `scheda-default` 11 e 11, `brand` 3 e 3, `gamma` 2 e 2, `assistenza-chiamaci` 2 e
+2 — il che è una seconda prova indipendente che i due lati parlano degli stessi nodi.
+
+### La correzione
+
+`paddingLeft → 0` e figlio → `FILL` su tutte e 30, più una trentunesima trovata dalla
+verifica: un `col-sm-8 col-sm-push-2` con `paddingLeft = 128`, stessa famiglia, offset
+doppio. Esito: **495 figli a larghezza piena**, **0 offset residui**.
+
+> **La guardia che ha fatto il lavoro è sul nome, non sul numero.** Lo script spegne il
+> padding solo se il nodo — o un suo figlio — dichiara `push` nel nome, e altrimenti
+> *lascia stare e lo dice*. Senza quella condizione avrebbe azzerato qualunque rientro
+> laterale a xs, compresi quelli voluti. **Un difetto riconosciuto per firma va corretto
+> per causa**: la firma trova i candidati, la causa decide chi si tocca.
+
+### Il caso che ha fermato la mano
+
+Restavano da chiudere le griglie di `gamma`, `cerca-spedizioni`, i `pills` di `home` e i
+`Box` dei concept. Misurando prima di scrivere:
+
+- **`cerca-spedizioni`** — riga a 3 card, kit `col-xs-12 col-sm-4`: **impilata**. Corretta.
+- **`gamma`** — e qui il kit dice **no**. Diverse sue righe a xs restano **affiancate**:
+  `col-xs-12 · col-xs-6 · col-xs-6` rende `380 / 190 / 190`, e
+  `col-xs-7 · col-xs-5` rende `213,5 / 152,5`. Le due colonne a 166 che in Figma sembravano
+  «schiacciate» sono **la forma giusta**.
+
+> **La generalizzazione era a un passo, e sarebbe stata sbagliata.** Da «a xs il kit
+> impila» — vero su `scheda-default` e `assistenza-home`, dove *ogni* riga multi-colonna è
+> impilata — seguiva naturalmente «impila anche `gamma`». Non segue: quelle pagine usano
+> `col-xs-12`, `gamma` usa `col-xs-6` e `col-xs-7`. *Una regola misurata su due pagine è una
+> regola di quelle due pagine*, e la classe «griglie che a xs non si impilano» contiene
+> anche griglie che a xs **non devono** impilarsi.
+
+### Restano di questa classe
+
+I `pills` di `home`/`banner` e i `Box` dei concept `a05`/`b04` (il selettore `.row` non li
+prende: non sono righe Bootstrap, vanno misurati col loro selettore), i 18 `list/item` a
+1px di `Pagina Brand`, e le 4 righe di tabella di `cerca-risultati-luoghi` — queste con una
+causa diversa: nel kit a xs la tabella **non si stringe, scorre**.
+
+E ne esce una lista nuova, dalla verifica: **34 figli che sbordano la propria riga** a xs.
+Fra loro tre `Card/trendy/single` da **743** dentro righe da 390 su `home` (variante di
+breakpoint sbagliata), i bottoni a 130 in righe da 77 e 118 su `brand`, e un
+`btn-ellipsis` da 566 in una riga da 390 su `assistenza-home`. Sono i «sbordamenti» della
+quarta tabella del §4, ora con i numeri.
