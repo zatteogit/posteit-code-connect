@@ -880,14 +880,25 @@ I due residui hanno la causa misurata, e stanno altrove:
 > blocco: `price-info` e `price-subinfo` sono alte 20 dove il kit dà 24, e c'è una riga
 > `discount-info` che questa pagina non rende.
 
-> **−24 a lg — è una combinazione `pop × lg`, non un asse solo.**
+> **−24 a lg — era una combinazione `pop × lg`, non un asse solo. ✅ Chiuso.**
 > `.display-pop .abstract-advantage .list-check { font-size: 1.125rem }` sta dentro
 > `@media (min-width: 1200px)` (`core.css:14375` e `:14414`): il corpo passa a 18 **solo**
 > quando il blocco è `display-pop` **e** siamo a lg. Un token per `Typography Variant` da
 > solo darebbe 18 anche a md; uno per `Responsive` da solo lo darebbe anche in
-> `display-default`. Il portatore giusto è quello che il file usa già per
+> `display-default`. Il portatore è quello che il file usa già per
 > `component/abstract/subtitle/*`: **letterale a xs·sm·md e alias verso `Typography
-> Variant` a lg**.
+> Variant` a lg** — `component/abstract/advantage/list/font-size`, letto dal nuovo stile
+> `component/abstract/advantage/list-item`. Sonda pinnata a `lg`+`pop`: **276, il kit
+> esatto**.
+>
+> ⚠ **Il legame va sullo STILE, non sul nodo.** `setBoundVariable('fontSize', …)` su un
+> TEXT che indossa uno stile riporta successo e **non attecchisce**: 32 scritture, zero
+> `boundVariables.fontSize` alla rilettura. Vince lo stile, sempre. È la riga «quale
+> carrier porta questa proprietà» del §2 della skill, e l'ho pagata comunque.
+>
+> E il main a lg continua a rendere **16**, giustamente: non ha pin di `Typography
+> Variant`, quindi risolve al default della collection. Il 18 esiste solo dove il blocco
+> è `display-pop` — cioè su una sonda o su una pagina, non sulla tavola dei componenti.
 >
 > ⚠ E la stessa regola dichiara `line-height: 1.625rem` che il kit **non rende mai**:
 > `.list-check li { line-height: 1.5rem }` (`core.css:10826-10831`) è più specifica e
