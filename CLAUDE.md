@@ -143,6 +143,15 @@ esiste nel kit, non *quanti componenti* debbano rappresentarla.
    risolvono i valori prima di scrivere, verifica in call separata. Se una
    proprietà non converge (es. FILL che resta stretto): riclonare, non
    insistere. `absoluteRenderBounds` è l'unico giudice del render.
+3-bis. **Il confronto di altezze non è il cancello visivo, e non lo sostituisce.** Un
+   delta di `main` è la *somma* di tutti i difetti della pagina, quindi non ne nomina
+   nessuno: su `home` il +1974 a lg stava bene con «caroselli impilati», «metà testi
+   segnaposto» e «blocco di ricerca sbagliato» — ed erano vere tutte e tre. Lo screenshot
+   affiancato (kit alla stessa larghezza, stessa scala) le separa in due comandi. **Serve
+   a decidere dove misurare, non a emettere il verdetto** — ma senza, il verdetto è cieco.
+   Corollario: prima di ogni giro, i due invarianti di forma, che si calcolano **senza il
+   kit** — stesso numero di blocchi `.content` e **stesso numero di immagini sulle quattro
+   bande** (nel kit `<picture>` scambia la sorgente, non aggiunge elementi).
 4. **Sotto la piega si misura solo dopo aver scrollato e atteso il caricamento.** Un
    `<img loading="lazy">` mai portato in viewport non ha altezza, e la sonda restituisce
    comunque un numero **dal DOM** — cioè nella forma di prova di cui questo progetto si
@@ -383,6 +392,20 @@ su 49 proprietà; l'unica eccezione è `.btn-overlay`, che non dichiara `backgro
 > prometteva «nessun errore»; e un `node-id` che non risolve può essere semplicemente **di un
 > altro file** (le 93 icone stanno su `wh4cIS4loTocyflgpCl1ce`): un censimento sui node-id va
 > chiavato per **fileKey**.
+
+**`findAll` non attraversa gli SLOT** (08/08). Sul frame `home · Homepage — lg`:
+`findAllWithCriteria({types:['TEXT']})` → 0, `findAll` → 0, walk manuale su `.children`
+→ **155**. Tutto il contenuto delle pagine d'esempio vive dentro lo slot `Contenuto` di
+`layout/page-shell`: qualunque censimento fatto con `findAll` su quegli alberi **risponde
+«niente» senza fallire**. Su alberi con SLOT si usa la ricorsione esplicita.
+
+**Le immagini del kit cambiano file col breakpoint, non solo di densità** (08/08). `@2x` è
+densità e non tocca l'impaginazione (368 scambi, scatola diversa in **2 casi, ≤0,5px**) —
+ma è la versione da portare in Figma. Il fatto grosso è `<picture><source media>`: **82
+immagini su 20 pagine** cambiano file col breakpoint con **rapporto d'aspetto diverso**
+(`cards-detailed-bg-01`: 743×285 a xs, 310×500 da sm). Partizioni: `xs|sm-md-lg` ×41,
+`xs|sm-md|lg` ×25, **`xs+lg|sm-md` ×8 (non contigua)**, `xs-sm|md-lg` ×6. Misure in
+`scratchpad/kit-picture-bande.json`.
 
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4

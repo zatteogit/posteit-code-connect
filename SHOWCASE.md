@@ -1523,6 +1523,156 @@ censimento non la corregge: la **quantifica**. Il caso misto, che sembrava l'ecc
 frame» non è la regola con qualche eccezione: è il caso di **minoranza**, e la procedura
 di default deve essere leggere il JSON e pinnare per blocco.
 
+## 4-novodecies. Il cancello §8 non è mai stato eseguito (08/08)
+
+Rilievo dell'utente, in due mosse: prima «vedo una serie di card dove ci dovrebbe essere
+un carousel», poi «il mio sospetto si sposta sul fatto che tu non stia facendo una
+verifica visiva accurata, altrimenti te ne saresti accorto». **Ha ragione, ed è la voce
+più grossa aperta finora.** Il punto 8 della ricetta di §3 dice *«Cancello: screenshot a
+scala 1 del frame confrontato col kit renderizzato alla stessa larghezza»*. Su nessuna
+delle pagine dello showcase è stato eseguito: al suo posto è girato un confronto di
+**altezze** (`main` del kit contro `main` di Figma), che è una proiezione a una dimensione
+di un oggetto a due, e che per costruzione non vede né i contenuti né la disposizione.
+
+> **Un delta di altezza è la somma di tutti i difetti, quindi non ne nomina nessuno.**
+> Su `home` a lg il delta `main` è +1974: quel numero è compatibile con «tre caroselli
+> impilati», con «metà dei testi sono segnaposto», e con «il blocco di ricerca è quello
+> sbagliato» — e infatti erano vere tutte e tre. Un numero che sta bene con troppe cause
+> non è una misura, è un alibi. Lo screenshot affiancato le separa in un colpo solo, e
+> costa due comandi.
+
+### Che cosa si vede, e che cosa dicono i numeri dietro
+
+Confronto affiancato `home` (kit a 1334 contro frame `home · Homepage — lg`),
+`scratchpad/confronto-home.png`:
+
+| | kit | Figma |
+|---|---|---|
+| blocco 2 | «Cerca spedizioni» + «Cerca un ufficio e prenota», **due colonne** | «Cosa stai cercando?», **una ricerca centrata** |
+| «Servizi in evidenza» | **carosello di 10 icone**, 8 visibili | **2 card** «Card Bg config default» |
+| «In primo piano» | mosaico, 592 | griglia impilata, **1222** |
+| trendy | 2 card affiancate, 620 | **3 card impilate**, 1174 |
+| «Notizie» | carosello 7 slide, **3 visibili**, 627 | **griglia 3×3**, 1380 |
+
+E il conto dei testi segnaposto (`lorem ipsum`, `Button`, `Link href`, `Card …`,
+`config default`, `...`), walk manuale su tutti i TEXT del frame `lg`:
+
+| pagina | segnaposto / testi | | pagina | segnaposto / testi |
+|---|---|---|---|---|
+| `scheda-default` | **162 / 310** | | `gamma` | 48 / 146 |
+| `brand` | **88 / 176** | | `cerca-risultati` | 16 / 78 |
+| `home` | **84 / 155** | | `serv-online-spedizioni` | 13 / 92 |
+| `landing` | **62 / 112** | | `hub-indice` · `appuntamenti-home` · `cerca-spedizioni` | 12 |
+| `premium` | 62 / 143 | | le **11 concept**, `banner`, `menu`, `glossario`, `cerca`, `cerca-mappa`, `milano-cortina`, `login` | **0–4** |
+
+La partizione è netta e dice *quando* è successo: le undici concept — costruite nel giro
+`hero/intro` con le misure in mano — sono pulite; le sei pagine costruite nel giro
+«showcase» sono al **33–55 % di contenuto di default dei componenti**. È esattamente il
+punto 7 della ricetta (*«Contenuti veri del kit, non quelli di default: è la differenza
+fra una pagina d'esempio e un segnaposto»*), violato in massa.
+
+### Ma «pulita» non vuol dire «giusta»: `a01` guardata da vicino
+
+`scratchpad/confronto-a01.png`, la pagina con **1 segnaposto su 71**. Difetti visibili a
+occhio, nessuno dei quali il confronto di altezze poteva vedere (kit 2080, Figma 2157):
+
+1. **Due sovrapposizioni di testo vere** nel blocco «L'offerta» — «Maggiore efficacia
+   della consegna…» stampa sopra «Giacenza gratuita di 15 gg…», e la voce
+   «Restituzione gratuita al mittente…» sopra la successiva. È un difetto di layout, non
+   di contenuto.
+2. Il blocco «L'offerta» è **rientrato di circa un quarto di container**; nel kit parte
+   dal bordo del `.container`.
+3. **Etichetta CTA sbagliata**: kit «Spedisci online», Figma «Acquista online».
+4. **Prezzo segnaposto**: kit «A partire da · 250 mila € · fino al 31/12/2016»,
+   Figma «Advantage · 7,00 € · 8,99€ · Lorem ipsum dolet».
+5. I **link inline** del corpo (`Poste Delivery Web`, `servizi Instant`,
+   `Cerca Spedizioni`) sono neri invece che blu sottolineati.
+6. **Icone social del footer sbagliate** (una è una freccia in giù) e il badge
+   «Crescere sostenibili» è un **segnaposto ⊗** centrato invece del logo in basso a
+   sinistra.
+
+Sei difetti su una pagina che il conteggio dei segnaposto dava per sana.
+
+### La segnalazione @2x, e dove porta davvero
+
+Suggerimento dell'utente: «hai considerato che le immagini switchano @2x?». Misurato su
+tutte e 50 le pagine a 414/1334 e a dPR 1/2 (`scratchpad/kit-picture.json`):
+
+- **@2x è densità, non impaginazione.** 368 `<img>` cambiano file fra dPR 1 e dPR 2, e la
+  **scatola cambia in 2 casi su 368, di ≤0,5px**. Il descrittore `2x` non tocca il layout.
+  Conseguenza pratica: nessun numero misurato finora va rifatto, ma **l'asset da portare
+  in Figma è il `@2x`** — a dPR 1 la sonda scarica la versione a metà risoluzione.
+- **Il fatto grosso è l'altro, e non era censito**: **82 immagini su 20 pagine cambiano
+  file col breakpoint**, via `<picture><source media>`, e non è un ridimensionamento —
+  è un **taglio diverso**. `cards-detailed-bg-01`: **743×285 a xs, 310×500 da sm**
+  (orizzontale contro verticale). `cards-picture-02`: 160×280 a xs, 743×195 a sm-md.
+
+Partizioni misurate a 414·767·768·991·992·1199·1334 (`scratchpad/kit-picture-bande.json`):
+
+| partizione | n. | |
+|---|---|---|
+| `xs \| sm-md-lg` | **41** | scatta a 768 |
+| `xs \| sm-md \| lg` | **25** | tre file distinti, scatta a 768 e a 1200 |
+| **`xs+lg \| sm-md`** | **8** | **non contigua** — l'immagine di xs torna a lg |
+| `xs-sm \| md-lg` | 6 | scatta a 992 |
+| altre | 2 | |
+
+Le otto non contigue sono la stessa firma già vista sul puntino hero (§ *dump troncato*):
+`core.css` scrive in bande chiuse, e le bande chiuse non cascatano.
+
+**E il modello Figma sbaglia già la banda dove il caso è documentato.** Su `banner` il kit
+fa `xs | sm-md | lg` (tre file: `-xs-`, `-sm-`, liscio); Figma porta `xs | sm | md-lg` —
+il frame `md` monta l'asset di `lg`. Un'immagine su quattro bande, e il taglio è nel posto
+sbagliato.
+
+### Il controllo di forma che chiude la questione in una riga
+
+Nel kit il numero di `<img>` di una pagina è **costante sulle quattro bande** — verificato
+su tutte e 20 le pagine con immagini che scattano (`<picture>` scambia la sorgente, non
+aggiunge o toglie elementi). In Figma **varia su dieci pagine**:
+
+| pagina | Figma xs/sm/md/lg | | pagina | Figma xs/sm/md/lg |
+|---|---|---|---|---|
+| `home` | **30 / 36 / 28 / 28** | | `landing`, `premium` | 16 / 14 / 14 / 14 |
+| `brand` | **8 / 18 / 10 / 12** | | `milano-cortina` | 5 / 3 / 3 / 3 |
+| `gamma` | 5 / 8 / 8 / 11 | | `banner` | 4 / 2 / 2 / 2 |
+| `cerca-risultati` | 4 / 8 / 8 / 9 | | `menu`, `a06`, `b01`–`b05` | 1 / 2 / 2 / 2 |
+
+> **Quattro frame della stessa pagina che non contengono lo stesso numero di immagini non
+> sono la stessa pagina.** È un invariante che non chiede di sapere *quale* immagine è
+> giusta: si calcola senza il kit, in una chiamata, e su `home` avrebbe gridato da giorni.
+> Su `banner` la differenza 4/2/2/2 ha già un nome — le **frecce del carosello** stanno
+> solo nel frame `xs`.
+>
+> ⚠ Il conteggio assoluto kit-contro-Figma **non** è confrontabile: nel kit le `ico-*.png`
+> sono `<img>`, in Figma sono istanze vettoriali della library remota. Vale la varianza
+> *dentro* Figma, non il confronto dei totali.
+
+### Trappola API trovata per strada
+
+**`findAll` e `findAllWithCriteria` non attraversano gli SLOT.** Sul frame
+`home · Homepage — lg`: `findAllWithCriteria({types:['TEXT']})` → **0**, `findAll` → **0**,
+walk manuale su `.children` → **155**. Tutto il contenuto delle pagine d'esempio vive
+dentro lo slot `Contenuto` di `layout/page-shell`, quindi **qualunque censimento fatto con
+`findAll` su queste pagine ha risposto «niente» senza fallire**. Da qui in avanti, su
+alberi che contengono SLOT si usa la ricorsione esplicita.
+
+### Che cosa comporta
+
+Il lavoro elencato in §5 va riordinato dietro a questo. Le pagine d'esempio non sono
+finite: sono **impaginate**. Nell'ordine:
+
+1. **Eseguire il cancello §8 su tutte e 50 le pagine** (200 frame): screenshot Figma
+   contro kit alla stessa larghezza, affiancati. È lo strumento, non la conclusione — serve
+   a decidere dove misurare.
+2. **Contenuti veri** sulle sei pagine al 33–55 % di segnaposto.
+3. **Caroselli**: le 28 istanze su 15 pagine (§4-octodecies).
+4. **Immagini per banda**: 82 asset su 20 pagine, con il taglio giusto per banda e la
+   versione **@2x**.
+5. **L'invariante «stesso numero di immagini sulle 4 bande»** come guardia permanente,
+   insieme a «stesso numero di blocchi `.content`» (già fuori su `home` +1, `cerca` −1,
+   `cerca-spedizioni` −1, `login` +1).
+
 ## 5. Aperto, in ordine
 
 Stato: **50 pagine distinte, 200 frame — tutte e cinquanta hanno tutte e quattro le

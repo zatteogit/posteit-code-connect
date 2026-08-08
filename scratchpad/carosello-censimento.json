@@ -1,0 +1,1832 @@
+{
+ "/pages/posteit/banner.shtml": {
+  "414": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 665,
+    "h": 634,
+    "w": 414,
+    "slide": 5,
+    "slideW": 414,
+    "slideH": 634,
+    "trackW": 2070,
+    "listW": 414,
+    "listH": 634,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 442,
+    "h": 411,
+    "w": 768,
+    "slide": 5,
+    "slideW": 768,
+    "slideH": 411,
+    "trackW": 3840,
+    "listW": 768,
+    "listH": 411,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1024,
+    "slide": 5,
+    "slideW": 1024,
+    "slideH": 476,
+    "trackW": 5120,
+    "listW": 1024,
+    "listH": 476,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1334,
+    "slide": 5,
+    "slideW": 1334,
+    "slideH": 476,
+    "trackW": 6670,
+    "listW": 1334,
+    "listH": 476,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit/brand.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 605,
+    "h": 429,
+    "w": 414,
+    "slide": 7,
+    "slideW": 345,
+    "slideH": 422,
+    "trackW": 2415,
+    "listW": 426,
+    "listH": 445,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 300,
+    "h": 164,
+    "w": 414,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 414,
+    "listH": 160,
+    "visibili": 3.48
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 531,
+    "h": 482,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 476,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 476,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 565,
+    "h": 397,
+    "w": 744,
+    "slide": 7,
+    "slideW": 372,
+    "slideH": 390,
+    "trackW": 2604,
+    "listW": 756,
+    "listH": 413,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 292,
+    "h": 164,
+    "w": 744,
+    "slide": 10,
+    "slideW": 122,
+    "slideH": 160,
+    "trackW": 1220,
+    "listW": 744,
+    "listH": 160,
+    "visibili": 6.1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 411,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 659,
+    "h": 475,
+    "w": 964,
+    "slide": 7,
+    "slideW": 322,
+    "slideH": 468,
+    "trackW": 2254,
+    "listW": 976,
+    "listH": 491,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 300,
+    "h": 164,
+    "w": 964,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 964,
+    "listH": 160,
+    "visibili": 8.1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 419,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 587,
+    "h": 397,
+    "w": 1164,
+    "slide": 7,
+    "slideW": 388,
+    "slideH": 390,
+    "trackW": 2716,
+    "listW": 1176,
+    "listH": 413,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 306,
+    "h": 164,
+    "w": 1164,
+    "slide": 10,
+    "slideW": 144,
+    "slideH": 160,
+    "trackW": 1440,
+    "listW": 1164,
+    "listH": 160,
+    "visibili": 8.08
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 419,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit/home.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan hidden-md hidden-lg slick-h-",
+    "bloccoH": 476,
+    "h": 396,
+    "w": 414,
+    "slide": 3,
+    "slideW": 345,
+    "slideH": 389,
+    "trackW": 1035,
+    "listW": 426,
+    "listH": 412,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 605,
+    "h": 429,
+    "w": 414,
+    "slide": 7,
+    "slideW": 345,
+    "slideH": 422,
+    "trackW": 2415,
+    "listW": 426,
+    "listH": 445,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 770,
+    "h": 164,
+    "w": 414,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 414,
+    "listH": 160,
+    "visibili": 3.48
+   },
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content display-pop content-multiwrap",
+    "bloccoH": 665,
+    "h": 634,
+    "w": 414,
+    "slide": 5,
+    "slideW": 414,
+    "slideH": 634,
+    "trackW": 2070,
+    "listW": 414,
+    "listH": 634,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 515,
+    "h": 482,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 476,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 476,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan hidden-md hidden-lg slick-h-",
+    "bloccoH": 484,
+    "h": 404,
+    "w": 744,
+    "slide": 3,
+    "slideW": 372,
+    "slideH": 397,
+    "trackW": 1116,
+    "listW": 756,
+    "listH": 420,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 565,
+    "h": 397,
+    "w": 744,
+    "slide": 7,
+    "slideW": 372,
+    "slideH": 390,
+    "trackW": 2604,
+    "listW": 756,
+    "listH": 413,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 664,
+    "h": 164,
+    "w": 744,
+    "slide": 10,
+    "slideW": 122,
+    "slideH": 160,
+    "trackW": 1220,
+    "listW": 744,
+    "listH": 160,
+    "visibili": 6.1
+   },
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content display-pop content-multiwrap",
+    "bloccoH": 442,
+    "h": 411,
+    "w": 768,
+    "slide": 5,
+    "slideW": 768,
+    "slideH": 411,
+    "trackW": 3840,
+    "listW": 768,
+    "listH": 411,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan hidden-md hidden-lg slick-h-",
+    "bloccoH": 0,
+    "h": 0,
+    "w": 0,
+    "slide": 3,
+    "slideW": 0,
+    "slideH": 0,
+    "trackW": 0,
+    "listW": 0,
+    "listH": 0,
+    "visibili": null
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 659,
+    "h": 475,
+    "w": 964,
+    "slide": 7,
+    "slideW": 322,
+    "slideH": 468,
+    "trackW": 2254,
+    "listW": 976,
+    "listH": 491,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 556,
+    "h": 164,
+    "w": 964,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 964,
+    "listH": 160,
+    "visibili": 8.1
+   },
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content display-pop content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1024,
+    "slide": 5,
+    "slideW": 1024,
+    "slideH": 476,
+    "trackW": 5120,
+    "listW": 1024,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan hidden-md hidden-lg slick-h-",
+    "bloccoH": 0,
+    "h": 0,
+    "w": 0,
+    "slide": 3,
+    "slideW": 0,
+    "slideH": 0,
+    "trackW": 0,
+    "listW": 0,
+    "listH": 0,
+    "visibili": null
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 587,
+    "h": 397,
+    "w": 1164,
+    "slide": 7,
+    "slideW": 388,
+    "slideH": 390,
+    "trackW": 2716,
+    "listW": 1176,
+    "listH": 413,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 538,
+    "h": 164,
+    "w": 1164,
+    "slide": 10,
+    "slideW": 144,
+    "slideH": 160,
+    "trackW": 1440,
+    "listW": 1164,
+    "listH": 160,
+    "visibili": 8.08
+   },
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content display-pop content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1334,
+    "slide": 5,
+    "slideW": 1334,
+    "slideH": 476,
+    "trackW": 6670,
+    "listW": 1334,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit/milano-cortina.shtml": {
+  "414": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 665,
+    "h": 634,
+    "w": 414,
+    "slide": 5,
+    "slideW": 414,
+    "slideH": 634,
+    "trackW": 2070,
+    "listW": 414,
+    "listH": 634,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 442,
+    "h": 411,
+    "w": 768,
+    "slide": 5,
+    "slideW": 768,
+    "slideH": 411,
+    "trackW": 3840,
+    "listW": 768,
+    "listH": 411,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1024,
+    "slide": 5,
+    "slideW": 1024,
+    "slideH": 476,
+    "trackW": 5120,
+    "listW": 1024,
+    "listH": 476,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1334,
+    "slide": 5,
+    "slideW": 1334,
+    "slideH": 476,
+    "trackW": 6670,
+    "listW": 1334,
+    "listH": 476,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit/scheda-concept-a02-elenco-np.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 900,
+    "h": 836,
+    "w": 414,
+    "slide": 4,
+    "slideW": 345,
+    "slideH": 829,
+    "trackW": 1380,
+    "listW": 426,
+    "listH": 852,
+    "visibili": 1.23
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 884,
+    "h": 828,
+    "w": 744,
+    "slide": 4,
+    "slideW": 372,
+    "slideH": 821,
+    "trackW": 1488,
+    "listW": 756,
+    "listH": 844,
+    "visibili": 2.03
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 972,
+    "h": 916,
+    "w": 964,
+    "slide": 4,
+    "slideW": 322,
+    "slideH": 909,
+    "trackW": 1288,
+    "listW": 976,
+    "listH": 932,
+    "visibili": 3.03
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 900,
+    "h": 844,
+    "w": 1164,
+    "slide": 4,
+    "slideW": 388,
+    "slideH": 837,
+    "trackW": 1552,
+    "listW": 1176,
+    "listH": 860,
+    "visibili": 3.03
+   }
+  ]
+ },
+ "/pages/posteit/scheda-default.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 916,
+    "h": 836,
+    "w": 414,
+    "slide": 11,
+    "slideW": 345,
+    "slideH": 829,
+    "trackW": 3795,
+    "listW": 426,
+    "listH": 852,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 535,
+    "h": 502,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 496,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 496,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 908,
+    "h": 828,
+    "w": 744,
+    "slide": 11,
+    "slideW": 372,
+    "slideH": 821,
+    "trackW": 4092,
+    "listW": 756,
+    "listH": 844,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 1004,
+    "h": 916,
+    "w": 964,
+    "slide": 11,
+    "slideW": 322,
+    "slideH": 909,
+    "trackW": 3542,
+    "listW": 976,
+    "listH": 932,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan",
+    "bloccoH": 932,
+    "h": 844,
+    "w": 1164,
+    "slide": 11,
+    "slideW": 388,
+    "slideH": 837,
+    "trackW": 4268,
+    "listW": 1176,
+    "listH": 860,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-mappa-risultati.shtml": {
+  "414": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider content-slider-item-selected pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 277,
+    "slide": 3,
+    "slideW": 173.4,
+    "slideH": 35,
+    "trackW": 15000,
+    "listW": 277,
+    "listH": 41,
+    "visibili": 1.6
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider content-slider-item-selected pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 515,
+    "slide": 3,
+    "slideW": 173.4,
+    "slideH": 35,
+    "trackW": 15000,
+    "listW": 515,
+    "listH": 41,
+    "visibili": 2.97
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider content-slider-item-selected pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 680,
+    "slide": 3,
+    "slideW": 173.4,
+    "slideH": 35,
+    "trackW": 15000,
+    "listW": 680,
+    "listH": 41,
+    "visibili": 3.92
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider content-slider-item-selected pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 850,
+    "slide": 3,
+    "slideW": 173.4,
+    "slideH": 35,
+    "trackW": 15000,
+    "listW": 850,
+    "listH": 41,
+    "visibili": 4.9
+   }
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca-mappa.shtml": {
+  "414": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 277,
+    "slide": 9,
+    "slideW": 127.5,
+    "slideH": 35,
+    "trackW": 45000,
+    "listW": 277,
+    "listH": 41,
+    "visibili": 2.17
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 515,
+    "slide": 9,
+    "slideW": 127.5,
+    "slideH": 35,
+    "trackW": 45000,
+    "listW": 515,
+    "listH": 41,
+    "visibili": 4.04
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 680,
+    "slide": 9,
+    "slideW": 127.5,
+    "slideH": 35,
+    "trackW": 45000,
+    "listW": 680,
+    "listH": 41,
+    "visibili": 5.34
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-scroll-filter .container-switch",
+    "inizializzato": true,
+    "blocco": "|content-filter-slider pull-left",
+    "bloccoH": 41,
+    "h": 41,
+    "w": 850,
+    "slide": 9,
+    "slideW": 127.5,
+    "slideH": 35,
+    "trackW": 45000,
+    "listW": 850,
+    "listH": 41,
+    "visibili": 6.67
+   }
+  ]
+ },
+ "/pages/posteit-area/cerca/cerca.shtml": {
+  "414": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 531,
+    "h": 482,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 476,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 476,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 411,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 419,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 419,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit-area/iniziative/premium/premium.shtml": {
+  "414": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 665,
+    "h": 634,
+    "w": 414,
+    "slide": 5,
+    "slideW": 414,
+    "slideH": 634,
+    "trackW": 2070,
+    "listW": 414,
+    "listH": 634,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 535,
+    "h": 502,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 496,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 496,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 442,
+    "h": 411,
+    "w": 768,
+    "slide": 5,
+    "slideW": 768,
+    "slideH": 411,
+    "trackW": 3840,
+    "listW": 768,
+    "listH": 411,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1024,
+    "slide": 5,
+    "slideW": 1024,
+    "slideH": 476,
+    "trackW": 5120,
+    "listW": 1024,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1334,
+    "slide": 5,
+    "slideW": 1334,
+    "slideH": 476,
+    "trackW": 6670,
+    "listW": 1334,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit-area/landing/landing.shtml": {
+  "414": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 665,
+    "h": 634,
+    "w": 414,
+    "slide": 5,
+    "slideW": 414,
+    "slideH": 634,
+    "trackW": 2070,
+    "listW": 414,
+    "listH": 634,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 535,
+    "h": 502,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 496,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 496,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 442,
+    "h": 411,
+    "w": 768,
+    "slide": 5,
+    "slideW": 768,
+    "slideH": 411,
+    "trackW": 3840,
+    "listW": 768,
+    "listH": 411,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1024,
+    "slide": 5,
+    "slideW": 1024,
+    "slideH": 476,
+    "trackW": 5120,
+    "listW": 1024,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".hero-h-scroll",
+    "inizializzato": true,
+    "blocco": "content-abstract-hero|content content-multiwrap",
+    "bloccoH": 507,
+    "h": 476,
+    "w": 1334,
+    "slide": 5,
+    "slideW": 1334,
+    "slideH": 476,
+    "trackW": 6670,
+    "listW": 1334,
+    "listH": 476,
+    "visibili": 1
+   },
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/carte.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items-cards-payment",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 336,
+    "h": 268,
+    "w": 414,
+    "slide": 4,
+    "slideW": 414,
+    "slideH": 261,
+    "trackW": 1656,
+    "listW": 426,
+    "listH": 284,
+    "visibili": 1.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 414,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 414,
+    "listH": 160,
+    "visibili": 3.48
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items-cards-payment",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 0,
+    "h": 0,
+    "w": 0,
+    "slide": 4,
+    "slideW": 0,
+    "slideH": 0,
+    "trackW": 0,
+    "listW": 0,
+    "listH": 0,
+    "visibili": null
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 268,
+    "h": 164,
+    "w": 744,
+    "slide": 10,
+    "slideW": 122,
+    "slideH": 160,
+    "trackW": 1220,
+    "listW": 744,
+    "listH": 160,
+    "visibili": 6.1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items-cards-payment",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 0,
+    "h": 0,
+    "w": 0,
+    "slide": 4,
+    "slideW": 0,
+    "slideH": 0,
+    "trackW": 0,
+    "listW": 0,
+    "listH": 0,
+    "visibili": null
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 964,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 964,
+    "listH": 160,
+    "visibili": 8.1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items-cards-payment",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 0,
+    "h": 0,
+    "w": 0,
+    "slide": 4,
+    "slideW": 0,
+    "slideH": 0,
+    "trackW": 0,
+    "listW": 0,
+    "listH": 0,
+    "visibili": null
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 282,
+    "h": 164,
+    "w": 1164,
+    "slide": 10,
+    "slideW": 144,
+    "slideH": 160,
+    "trackW": 1440,
+    "listW": 1164,
+    "listH": 160,
+    "visibili": 8.08
+   }
+  ]
+ },
+ "/pages/posteit-area/private/myposte/bpol/conti.shtml": {
+  "414": [
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 414,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 414,
+    "listH": 160,
+    "visibili": 3.48
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 268,
+    "h": 164,
+    "w": 744,
+    "slide": 10,
+    "slideW": 122,
+    "slideH": 160,
+    "trackW": 1220,
+    "listW": 744,
+    "listH": 160,
+    "visibili": 6.1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 964,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 964,
+    "listH": 160,
+    "visibili": 8.1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 282,
+    "h": 164,
+    "w": 1164,
+    "slide": 10,
+    "slideW": 144,
+    "slideH": 160,
+    "trackW": 1440,
+    "listW": 1164,
+    "listH": 160,
+    "visibili": 8.08
+   }
+  ]
+ },
+ "/pages/posteit-area/private/myposte/index.shtml": {
+  "414": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 229,
+    "h": 161,
+    "w": 414,
+    "slide": 3,
+    "slideW": 345,
+    "slideH": 154,
+    "trackW": 1035,
+    "listW": 426,
+    "listH": 177,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double-optdevice-fullspace",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 438,
+    "h": 370,
+    "w": 414,
+    "slide": 3,
+    "slideW": 414,
+    "slideH": 363,
+    "trackW": 1242,
+    "listW": 426,
+    "listH": 386,
+    "visibili": 1.03
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan mode-light",
+    "bloccoH": 470,
+    "h": 390,
+    "w": 414,
+    "slide": 4,
+    "slideW": 345,
+    "slideH": 383,
+    "trackW": 1380,
+    "listW": 426,
+    "listH": 406,
+    "visibili": 1.23
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 414,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 414,
+    "listH": 160,
+    "visibili": 3.48
+   }
+  ],
+  "768": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 225,
+    "h": 157,
+    "w": 744,
+    "slide": 3,
+    "slideW": 372,
+    "slideH": 150,
+    "trackW": 1116,
+    "listW": 756,
+    "listH": 173,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double-optdevice-fullspace",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 263,
+    "h": 195,
+    "w": 744,
+    "slide": 3,
+    "slideW": 744,
+    "slideH": 188,
+    "trackW": 2232,
+    "listW": 756,
+    "listH": 211,
+    "visibili": 1.02
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan mode-light",
+    "bloccoH": 478,
+    "h": 398,
+    "w": 744,
+    "slide": 4,
+    "slideW": 372,
+    "slideH": 391,
+    "trackW": 1488,
+    "listW": 756,
+    "listH": 414,
+    "visibili": 2.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 268,
+    "h": 164,
+    "w": 744,
+    "slide": 10,
+    "slideW": 122,
+    "slideH": 160,
+    "trackW": 1220,
+    "listW": 744,
+    "listH": 160,
+    "visibili": 6.1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 209,
+    "h": 133,
+    "w": 964,
+    "slide": 3,
+    "slideW": 482,
+    "slideH": 126,
+    "trackW": 1446,
+    "listW": 976,
+    "listH": 149,
+    "visibili": 2.02
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double-optdevice-fullspace",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 293,
+    "h": 217,
+    "w": 964,
+    "slide": 3,
+    "slideW": 482,
+    "slideH": 210,
+    "trackW": 1446,
+    "listW": 976,
+    "listH": 233,
+    "visibili": 2.02
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan mode-light",
+    "bloccoH": 486,
+    "h": 398,
+    "w": 964,
+    "slide": 4,
+    "slideW": 322,
+    "slideH": 391,
+    "trackW": 1288,
+    "listW": 976,
+    "listH": 414,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 276,
+    "h": 164,
+    "w": 964,
+    "slide": 10,
+    "slideW": 119,
+    "slideH": 160,
+    "trackW": 1190,
+    "listW": 964,
+    "listH": 160,
+    "visibili": 8.1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 215,
+    "h": 133,
+    "w": 1164,
+    "slide": 3,
+    "slideW": 582,
+    "slideH": 126,
+    "trackW": 1746,
+    "listW": 1176,
+    "listH": 149,
+    "visibili": 2.02
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-item-double-optdevice-fullspace",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 277,
+    "h": 195,
+    "w": 1164,
+    "slide": 3,
+    "slideW": 582,
+    "slideH": 188,
+    "trackW": 1746,
+    "listW": 1176,
+    "listH": 211,
+    "visibili": 2.02
+   },
+   {
+    "sel": ".slick-h-scroll .slick-h-scroll-items",
+    "inizializzato": true,
+    "blocco": "|content-wrap content-bg bg-cyan mode-light",
+    "bloccoH": 486,
+    "h": 398,
+    "w": 1164,
+    "slide": 4,
+    "slideW": 388,
+    "slideH": 391,
+    "trackW": 1552,
+    "listW": 1176,
+    "listH": 414,
+    "visibili": 3.03
+   },
+   {
+    "sel": ".slick-scroll .slick-scroll-items-evidence",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 282,
+    "h": 164,
+    "w": 1164,
+    "slide": 10,
+    "slideW": 144,
+    "slideH": 160,
+    "trackW": 1440,
+    "listW": 1164,
+    "listH": 160,
+    "visibili": 8.08
+   }
+  ]
+ },
+ "/pages/posteit-area/serv-online/serv-online-pagamenti.shtml": {
+  "414": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 535,
+    "h": 502,
+    "w": 390,
+    "slide": 2,
+    "slideW": 388,
+    "slideH": 496,
+    "trackW": 776,
+    "listW": 388,
+    "listH": 496,
+    "visibili": 1
+   }
+  ],
+  "768": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 720,
+    "slide": 2,
+    "slideW": 718,
+    "slideH": 366,
+    "trackW": 1436,
+    "listW": 718,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1024": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 940,
+    "slide": 2,
+    "slideW": 938,
+    "slideH": 366,
+    "trackW": 1876,
+    "listW": 938,
+    "listH": 366,
+    "visibili": 1
+   }
+  ],
+  "1334": [
+   {
+    "sel": ".campaign-scroll",
+    "inizializzato": true,
+    "blocco": "|content-wrap",
+    "bloccoH": 395,
+    "h": 362,
+    "w": 1140,
+    "slide": 2,
+    "slideW": 1138,
+    "slideH": 366,
+    "trackW": 2276,
+    "listW": 1138,
+    "listH": 366,
+    "visibili": 1
+   }
+  ]
+ }
+}
