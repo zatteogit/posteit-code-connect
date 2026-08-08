@@ -165,6 +165,70 @@ sovrapposizione). Il resto sta nei rapporti di sezione.
 
 ---
 
+## 4-bis. Le cinque classi segnalate dall'utente (08/08) — la prima è chiusa
+
+Rilievo dell'utente, cinque difetti «più o meno ovunque»: ombre rovinate dal
+`clipsContent`; varianti sbagliate dei componenti; caroselli e controlli ignorati;
+«bolle» di sfondo assenti; onde delle intro usate male. Sono tutte classi, non casi:
+una sola vale decine di frame.
+
+E con essi una regola di metodo, dell'utente, che questo giro ha confermato in
+numeri: **è facendo la verifica visiva accurata sulle pagine d'esempio che si
+trovano gli errori sia nei template sia nei pezzetti che li compongono.**
+
+> Il censimento delle ombre tagliate sui **set** dava **5 casi**. Lo stesso
+> censimento sulle **pagine composte** ne dà **783 su 942 nodi con ombra**. Stessa
+> libreria, stesso codice di sonda: cambia solo l'albero. Nel set il contesto di
+> ritaglio è la variante, nella pagina è il contenitore di composizione — e sono
+> due antenati diversi. *Un censimento sui componenti e uno sulla composizione sono
+> due misure diverse, e la seconda non si deduce dalla prima.*
+
+### 1 ✅ Le ombre tagliate dal `clipsContent` — chiusa
+
+**Il meccanismo**: in Figma un antenato con `clipsContent: true` ritaglia tutto ciò
+che esce dal proprio box, **l'ombra compresa**. In CSS no: righe e colonne Bootstrap
+non hanno `overflow`. È una divergenza che nasce dalla differenza fra i due modelli,
+non da un valore sbagliato — e per questo nessun confronto di valori poteva trovarla.
+
+**La verità del kit, misurata dal DOM** su 3 pagine (`scratchpad/sonda-overflow.mjs`):
+`.row` è `visible` **282 volte su 282**, `col-*` **403 su 403**, `.container`,
+`.panel`, `.main-pills-wrap` e `main > .content` sempre `visible`. A ritagliare, nel
+kit, sono solo `<main>` e `.slick-list` (non `.slick-track`).
+
+**La correzione**: `clipsContent = false` su **1.384 frame** di griglia, con la
+guardia che *non ogni ritaglio è un difetto* — dove a sbordare è un **figlio** e non
+la sola ombra, il nodo si conta e si lascia stare (**78 casi**, e sono le piste dei
+caroselli, dove i vetrini sbordano per contratto). Risultato misurato **783 → 732**,
+e verificato a occhio sul render: le card di `hub-indice` avevano bordo netto e
+nessuna ombra a destra e sotto, ora ce l'hanno tutt'intorno.
+
+> **Il locus sbagliato si riconosce da un delta nullo.** Ho corretto prima i **21**
+> frame di griglia che ritagliano sui *main* di Section, Containment e Template: il
+> conteggio sulle pagine è rimasto **783 → 783**. Non era un no-op: era la prova che
+> quei frame non erano quelli. La griglia delle pagine è **contenuto di SLOT autorato
+> sulla page**, che si indirizza attraverso il percorso dell'istanza (`I…;…`) — quindi
+> un censimento che ragiona «sta dentro un'istanza ⇒ viene dal main» la attribuisce al
+> tier sbagliato. Il mio lo faceva, e diceva «1703 dentro istanze, 0 grezzi».
+
+> **Il ritaglio cascata, e la correzione lo fa salire di livello.** Tolto dai
+> `row`/`col-`, il taglio si è spostato sul primo antenato che ritaglia più su: lo
+> slot `Contenuto` passa da **60 a 587** casi. Non è un difetto nuovo, è lo stesso
+> difetto che diventa visibile — e lì la risposta *non* è togliere il ritaglio, perché
+> nel kit `<main>` ritaglia davvero (`hidden/hidden`, misurato). Il residuo è quindi
+> una questione di **padding**: il kit dà `padding-bottom: 40` all'ultimo `.content`,
+> e va verificato che le pagine lo portino.
+
+### 2-5 aperte, con il primo passo scritto
+
+| # | classe | come si misura, senza indovinare |
+|---|---|---|
+| 2 | **varianti sbagliate dei componenti** | per ogni istanza sulle pagine, confrontare la variante risolta con quella che il markup del kit seleziona; il tell economico è il **tasso di override** e le varianti **mai usate** di un set |
+| 3 | **caroselli e controlli ignorati** | 28 istanze su 15 pagine già censite (`SHOWCASE.md` §4-octodecies); qui si aggiunge che le piste sono gli **78 nodi** che la guardia ha protetto: ritagliano legittimamente, ma nel kit a ritagliare è `.slick-list`, non `.slick-track` — il ritaglio è sul nodo sbagliato |
+| 4 | **«bolle» di sfondo assenti** | sono strati decorativi: vanno cercati nel kit come pseudo-elementi e `background-image`, non come `<img>` — la lezione delle ellissi di A-Promo, che rendono solo via `box-shadow` |
+| 5 | **onde delle intro usate male** | `hero/intro` ha 9 varianti e la partizione `xs \| sm \| md-lg`: il sospetto è una banda che monta l'asset dell'altra, come già misurato su `banner` |
+
+---
+
 ## 5. Che cosa questo cancello **non** dice
 
 Dichiarato, perché un cancello che tace su ciò che non guarda è peggio di nessun

@@ -1009,6 +1009,34 @@ legato» non è mai scattata → **2.072 nodi ri-legati**, alcuni sopra un token
   tavola) e **zero override numerici sulle istanze**. Ogni letterale che si vede reso su una
   pagina viene dal main: si corregge un tier più giù, e vale per tutte le 200 bande insieme.
 
+## Il censimento sulla composizione non è quello sui componenti (08/08)
+
+Direttiva dell'utente: **è facendo la verifica visiva accurata sulle pagine d'esempio
+che si trovano gli errori sia nei template sia nei pezzetti che li compongono.**
+Confermata in numeri nello stesso giro: il censimento delle ombre tagliate dal
+`clipsContent` dà **5 casi sui set** e **783 su 942 sulle pagine composte**. Stessa
+libreria, stessa sonda: cambia l'albero. Nel set il contesto di ritaglio è la
+variante, nella pagina è il contenitore di composizione.
+
+- **`clipsContent` ritaglia anche l'OMBRA**; in CSS righe e colonne non hanno
+  `overflow`. Misurato dal DOM su 3 pagine: `.row` `visible` **282/282**, `col-*`
+  **403/403**, `.container` · `.panel` · `.main-pills-wrap` · `main > .content`
+  sempre visible. Nel kit ritagliano **solo** `<main>` e `.slick-list` — *non*
+  `.slick-track`. Corretti **1.384** frame, **783 → 732**, verificato sul render.
+- **Il locus sbagliato si riconosce da un delta nullo.** Corretti prima i 21 frame di
+  griglia sui *main*: le pagine sono rimaste **783 → 783**. Non un no-op — la prova
+  che quei frame non erano quelli.
+- **Il contenuto di uno SLOT autorato sulla page si indirizza col percorso
+  dell'istanza (`I…;…`).** Un censimento che ragiona «sta dentro un'istanza ⇒ viene
+  dal main» lo attribuisce al tier sbagliato: il mio diceva «1703 dentro istanze, 0
+  grezzi» ed erano tutti di pagina.
+- **Il ritaglio cascata**: tolto dai `row`/`col-`, il taglio sale al primo antenato
+  che ritaglia (`Contenuto` da 60 a **587**). Non è un difetto nuovo, è lo stesso che
+  diventa visibile — e lì *non* va tolto, perché nel kit `<main>` ritaglia davvero.
+- **La guardia «non ogni ritaglio è un difetto» ha lavorato**: 78 nodi lasciati stare
+  perché a sbordare è un **figlio**, non l'ombra — e sono le piste dei caroselli, dove
+  i vetrini sbordano per contratto.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
