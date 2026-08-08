@@ -854,6 +854,53 @@ Serve un BOOLEAN più un INSTANCE_SWAP verso la library icone esterna: finché n
 quelle due pagine restano a −1,8. Mancano anche la property TEXT dell'etichetta (oggi è
 un TEXT grezzo, una scrittura per voce) e lo stato `disabled`.
 
+## 4-decies. L'advantage `elenco`, e due residui che non sono suoi (08/08)
+
+`.building-blocks/abstract-advantage template=elenco` era in backlog come «282 dove il kit
+rende 310 a xs». Rimisurato dal DOM a **11 larghezze**, il kit dà **310 · 310 · 286 · 262 ·
+286 · 286 · 276 · 276 · 276 · 276** da 375 a 1334 — cioè, dentro la banda xs, tre valori
+diversi. Non è una regola di breakpoint: è **testo che va a capo**. Il riferimento giusto
+è la larghezza del viewport di default di ogni banda: 310 · 286 · 276 · 276.
+
+Chiuse due cause, e nessuna era geometria:
+- la **prima voce della lista era troncata** («Scelta tra diversi formati» invece della
+  stringa intera del kit, che è lunga il doppio) → una riga in meno a ogni banda;
+- mancava il **`mb-3 mb-md-0`** = 16 sotto la lista a xs e sm.
+
+Da **−28 · −28 · −24 · −48** a **+12 · +12 · 0 · −24**.
+
+I due residui hanno la causa misurata, e stanno altrove:
+
+> **+12 a xs e sm — il padding di `.advantage-detail-spec` non è del componente.** La
+> descrizione della famiglia la ancora a `pt-3 py-md-1 my-md-2 ps-sm-4` della card
+> *detailed*; sulle pagine concept la **stessa classe** porta `py-1 ps-md-4`, cioè 4+4
+> invece di 16+0. La differenza la portano le **utility della pagina**, quindi il padding
+> verticale appartiene al consumatore, non al building block — ed è la stessa lezione già
+> registrata per `.abstract-advantage`, che di padding proprio non ne ha. Nello stesso
+> blocco: `price-info` e `price-subinfo` sono alte 20 dove il kit dà 24, e c'è una riga
+> `discount-info` che questa pagina non rende.
+
+> **−24 a lg — è una combinazione `pop × lg`, non un asse solo.**
+> `.display-pop .abstract-advantage .list-check { font-size: 1.125rem }` sta dentro
+> `@media (min-width: 1200px)` (`core.css:14375` e `:14414`): il corpo passa a 18 **solo**
+> quando il blocco è `display-pop` **e** siamo a lg. Un token per `Typography Variant` da
+> solo darebbe 18 anche a md; uno per `Responsive` da solo lo darebbe anche in
+> `display-default`. Il portatore giusto è quello che il file usa già per
+> `component/abstract/subtitle/*`: **letterale a xs·sm·md e alias verso `Typography
+> Variant` a lg**.
+>
+> ⚠ E la stessa regola dichiara `line-height: 1.625rem` che il kit **non rende mai**:
+> `.list-check li { line-height: 1.5rem }` (`core.css:10826-10831`) è più specifica e
+> vince. Misurato 24 a 1200 e a 1334. Modellare 26 avrebbe messo in Figma un'altezza che
+> nel kit non esiste — è la regola «guarda quale delle due vince» applicata a un valore
+> che stava scritto nero su bianco nel CSS.
+
+> **Un elemento più largo che va a capo di più è la firma di un cambio di corpo.** La voce
+> «Restituzione gratuita in caso di mancata consegna» misura **32 in un box da 410 e 56 in
+> uno da 428,7**: impossibile per il solo riflusso. È stato quel controsenso a far cercare
+> il font invece della larghezza — e la larghezza in Figma era già esatta al centesimo
+> (404,7 contro 404,66 del kit).
+
 ## 4-novies. Le ultime nove pagine — e le 50 sono in tela (08/08)
 
 Servizi online ×2, Hub content ×2, Appuntamenti ×1, Landing e Iniziative ×4
