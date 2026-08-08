@@ -1179,6 +1179,47 @@ che `ASSET-GRAFICI.md` dà per **commentato via**) mentre nel kit l'`<img>` rend
 il contenuto della colonna di testo a xs (Figma 260 contro 274, invisibile all'altezza
 perché la colonna è fissa a 310); e l'**affiancamento a scala 1**.
 
+## Le ombre: un frame che non ritaglia indebolisce la propria (08/08) — `scratchpad/ombre-censimento.md`
+
+Rilievo dell'utente su `login` («il pannello di destra ha un'ombra più vistosa»). Il
+confronto da fare non era Figma-contro-kit ma **i due pannelli fra loro**: sul bordo destro
+il sinistro dava **1px** di ombra piena, il destro **5**, e il kit **5** su entrambi. Non era
+il destro a essere troppo forte, era il sinistro a essere spento.
+
+> **In Figma un frame con `clipsContent: false` rende la PROPRIA ombra come se lo `spread`
+> fosse 0.** Le due pillole erano identiche campo per campo — stesso stile, stessi valori
+> risolti, stessi `fills`/`strokes`/`strokeAlign`/raggio/`opacity`, stesso
+> `showShadowBehindNode: false` — e differivano **solo** per `clipsContent`. Esperimento
+> controllato, una variabile alla volta: messo `true` il profilo diventa identico al kit,
+> rimesso `false` torna spento.
+
+> **`showShadowBehindNode` non c'entra**: provato a metterlo `true` sullo stile, il render è
+> **identico al byte**. Ipotesi smentita dalla misura e annullata. ⚠ Scrivendo
+> `style.effects = …` i **legami a variabile sopravvivono** (`color`, `spread`, `radius`,
+> `offsetX`, `offsetY`) — ma `style.effects` legge i valori **grezzi** (spread 0!), non quelli
+> risolti: non usarli per giudicare.
+
+> **Un censimento delle ombre fatto sui VALORI non trova questa classe.** Tutti i nodi hanno
+> lo stile giusto e i numeri giusti: la differenza è in una proprietà del **frame**. È il
+> gemello del `clipsContent` che tagliava le ombre *altrui* (atto delle 1.384 griglie) — qui
+> il frame indebolisce **la propria**, e per questo il giro precedente l'aveva mancata.
+
+**Chiuso**: ritaglio attivato con la guardia *«solo dove nessun discendente sborda davvero»* —
+**68 nodi**, Pagine di esempio **88 → 12** e Containment **20 → 3**; i 15 rimasti sono `wrap`
+con un'`image` che sborda, e vanno lasciati. Correggere i **main** su Containment ha propagato
+alle istanze: il calo è più grande dei nodi toccati a mano. Su `login` lo scarto contro il kit
+sulle fasce d'ombra passa da **48.439 a 3.322**.
+
+**Il colore**: `color/transparent/dark/1` è ora **`rgba(0,0,0,.05)`**, come il kit dichiara
+(decisione dell'utente: *conta il kit*). Residuo dichiarato: la banda piena rende **242 in
+Figma contro 243 nel kit**, perché `255 × 0,95 = 242,25` e i due rasterizzatori arrotondano il
+5% diversamente — il vecchio `rgba(26,28,30,.05)` rendeva 243 e combaciava col pixel ma non
+con la dichiarazione. La ragione sta nella **descrizione del token**, così non si riapre.
+
+> **Quando resa e dichiarazione divergono, nessuna misura può decidere: è una scelta.** Il
+> compito della misura è rendere visibile il costo (qui: 1 livello su 255, e lo scarto che
+> passa da 3.322 a 9.465), non prendere la decisione al posto di chi possiede il sistema.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
