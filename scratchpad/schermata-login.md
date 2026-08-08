@@ -589,3 +589,65 @@ Residuo delle due pillole: **−2**, il bordo.
 > API: `counterAxisAlignItems` **non accetta `STRETCH`** (`'MIN' | 'MAX' | 'CENTER' |
 > 'BASELINE'`). In Figma lo stiramento sul contro-asse si chiede **al figlio**, con
 > `layoutSizingVertical: 'FILL'`.
+
+---
+
+## Prova dell'approccio a variabili (08/08) — riuscita, e ha trovato un difetto
+
+Test dell'approccio dell'utente portato all'estremo: **il vincolo di wrap come variabile
+per modo**, così che il numero di colonne discenda dal modo invece che da una scrittura
+per banda. Provato su un caso falsificabile — la griglia `col-xs-12 col-sm-6 col-md-3`
+di `scheda-default`, che il kit rende **1 / 2 / 4 / 4**.
+
+### Le soglie non sono numeri nuovi
+
+| banda | riga | colonne | contenuto colonna |
+|---|---|---|---|
+| 414 | 390 | 1+1+1+1 | 390 |
+| 768 | 720 | 2+2 | 348 |
+| 1024 | 940 | 4 | 217 |
+| 1200 | 1140 | 4 | 267 |
+
+> **A xs la larghezza vera della colonna non è un valore di griglia.** `content/col-12`
+> a xs vale **743** (il tetto della banda), non 390: lì il container è fluido e 390 è
+> `414 − 24`, cioè dipende dal viewport. Prendere 390 avrebbe messo in una variabile
+> per modo un numero che vale a **una sola larghezza**.
+
+La via d'uscita è che serve una **soglia**, non una larghezza: basta che stia fra due
+confini. E allora `content/col-6` funziona a xs *e* a sm:
+
+- xs: due elementi chiederebbero `2×360 + 24 = 744` contro un tetto di banda di **743**
+  → **una per riga su tutta la banda**, per costruzione;
+- sm: `2×348 + 24 = 720` = la riga → **due per riga**;
+- md: `4×217 + 72 = 940` = la riga → **quattro**;
+- lg: `4×267 + 72 = 1140` = la riga → **quattro**.
+
+Creata `tech/grid/wrap/min-width/sm-6-md-3` (Responsive, scope `WIDTH_HEIGHT`), che
+**alias** `content/col-6` a xs·sm e `content/col-3` a md·lg — nessun numero nuovo.
+
+### Esito
+
+Legata al `minWidth` dei figli (che restano `FILL`/`HUG`) sulle quattro bande:
+
+| banda | per riga | larghezza | kit |
+|---|---|---|---|
+| xs | 1+1+1+1 | 390 | ✅ |
+| sm | **2+2** | 348 | ✅ |
+| md | 4 | 217 | ✅ |
+| lg | 4 | 267 | ✅ |
+
+**E ha trovato un difetto che non avevo visto**: a sm Figma rendeva **4 card da 162**
+dove il kit ne vuole **2+2 da 348**. Il giro precedente aveva sistemato solo xs, perché
+lavoravo per banda; la variabile ha sistemato sm da sola.
+
+> **Tre casi su quattro cadono esattamente sul confine** (`4×217+72 = 940`, non 939).
+> Il motore di wrap di Figma usa `≤` e non `<` — se avesse usato `<`, tre bande su
+> quattro si sarebbero rotte. *Un meccanismo che dipende da un `≤` non si deduce: si
+> prova.*
+
+### Il limite, dichiarato
+
+La variabile vale per **questa ricetta**. `12-6-4`, `12-12-6` e le altre ne vogliono
+una ciascuna: il **meccanismo** è generale, il **valore** no. E resta vero che oltre il
+primo livello di annidamento Bootstrap ridivide in 12 e il numero va calcolato, non
+cercato.
