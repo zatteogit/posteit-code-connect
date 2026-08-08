@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium-1194/chrome-linux/chrome',args:['--no-sandbox']});
+const ctx=await b.newContext({viewport:{width:1200,height:1200},deviceScaleFactor:1});
+const pg=await ctx.newPage();
+const r=await pg.goto('http://localhost:8077/__a01.html',{waitUntil:'networkidle'});
+if(!r.ok()) throw new Error('http '+r.status());
+await pg.waitForTimeout(800);
+await pg.evaluate(()=>{window.scrollTo(0,0);document.querySelectorAll('*').forEach(e=>{e.scrollLeft=0;e.scrollTop=0;});});
+await pg.screenshot({path:'scratchpad/kit-a01-1200.png',fullPage:true});
+await b.close(); console.log('ok');

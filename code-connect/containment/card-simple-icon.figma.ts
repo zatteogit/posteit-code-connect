@@ -5,7 +5,12 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-const heading = instance.getString('heading')
+// ⚠ Il nome della property porta la condizione: sulle varianti `CTA-on-title=true`
+// il titolo NON è questo TEXT ma l'etichetta del `link/default` annidato, letta più
+// sotto con `link.getString('Label Text')`. Rinominata in Figma l'08/08 perché
+// scriverla sulle varianti `true` non dà errore e non cambia niente — segnalato tre
+// volte per tre strade indipendenti.
+const heading = instance.getString('heading (solo CTA-on-title=false)')
 const paragraph = instance.getString('p')
 
 // `mode` posiziona l'icona di sfondo del `.panel-wrap`.

@@ -1,0 +1,252 @@
+{
+ "pages/posteit-area/form-generic/form-01.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/form-generic/form-02.shtml": {
+  "blocchi": 2,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/form-generic/form-esito-01.shtml": {
+  "blocchi": 2,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/form-generic/form-privacy.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/form-generic/vol-01.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/cerca/cerca-mappa-risultati.shtml": {
+  "blocchi": 1,
+  "pop": 1,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit-area/cerca/cerca-mappa.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit-area/cerca/cerca-risultati-luoghi.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit-area/cerca/cerca-risultati.shtml": {
+  "blocchi": 4,
+  "pop": 2,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/cerca/cerca-spedizioni.shtml": {
+  "blocchi": 4,
+  "pop": 2,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/cerca/cerca.shtml": {
+  "blocchi": 4,
+  "pop": 2,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/assistenza/assistenza-chiamaci.shtml": {
+  "blocchi": 4,
+  "pop": 3,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/assistenza/assistenza-home.shtml": {
+  "blocchi": 6,
+  "pop": 2,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/assistenza/assistenza-recupero-credenziali.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/hub-content/hub-indice.shtml": {
+  "blocchi": 2,
+  "pop": 2,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit-area/hub-content/hub-scheda.shtml": {
+  "blocchi": 6,
+  "pop": 5,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/serv-online/serv-online-pagamenti.shtml": {
+  "blocchi": 4,
+  "pop": 3,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/serv-online/serv-online-spedizioni.shtml": {
+  "blocchi": 5,
+  "pop": 3,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/landing/landing.shtml": {
+  "blocchi": 11,
+  "pop": 5,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/private/myposte/bacheca-messaggio.shtml": {
+  "blocchi": 2,
+  "pop": 0,
+  "verdetto": "NESSUNO"
+ },
+ "pages/posteit-area/private/myposte/bacheca.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/private/myposte/index.shtml": {
+  "blocchi": 10,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/private/myposte/profilo.shtml": {
+  "blocchi": 4,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/private/myposte/bpol/carte.shtml": {
+  "blocchi": 5,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/private/myposte/bpol/conti.shtml": {
+  "blocchi": 6,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/appuntamenti/appuntamenti-home.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/login/login.shtml": {
+  "blocchi": 2,
+  "pop": 0,
+  "verdetto": "NESSUNO"
+ },
+ "pages/posteit-area/iniziative/posteid/posteid.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit-area/iniziative/premium/premium.shtml": {
+  "blocchi": 11,
+  "pop": 3,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit/approfondimento.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/banner.shtml": {
+  "blocchi": 2,
+  "pop": 0,
+  "verdetto": "NESSUNO"
+ },
+ "pages/posteit/brand.shtml": {
+  "blocchi": 10,
+  "pop": 6,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit/documentale.shtml": {
+  "blocchi": 3,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit/gamma.shtml": {
+  "blocchi": 4,
+  "pop": 4,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/glossario.shtml": {
+  "blocchi": 2,
+  "pop": 1,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit/home.shtml": {
+  "blocchi": 10,
+  "pop": 7,
+  "verdetto": "MISTO"
+ },
+ "pages/posteit/menu.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/milano-cortina.shtml": {
+  "blocchi": 2,
+  "pop": 0,
+  "verdetto": "NESSUNO"
+ },
+ "pages/posteit/scheda-concept-a01-elenco.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-a02-elenco-np.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-a03-tabella.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-a04-base.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-a05-boxed.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-a06-promo.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-b01-elenco.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-b02-elenco-np.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-b03-tabella.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-b04-boxed.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-concept-b05-base.shtml": {
+  "blocchi": 3,
+  "pop": 3,
+  "verdetto": "TUTTI"
+ },
+ "pages/posteit/scheda-default.shtml": {
+  "blocchi": 19,
+  "pop": 12,
+  "verdetto": "MISTO"
+ }
+}

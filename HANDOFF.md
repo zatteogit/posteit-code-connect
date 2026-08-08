@@ -4,6 +4,102 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
 
+> ## 🛑 08/08 — le pagine di esempio NON sono finite. Leggi questo prima di ogni altra cosa
+>
+> Ogni voce di stato scritta sotto questo riquadro sulle «Pagine di esempio» va letta
+> come **impaginato**, non come **fatto**. Il cancello §8 di `SHOWCASE.md` — *«screenshot
+> a scala 1 del frame confrontato col kit renderizzato alla stessa larghezza»* — **non è
+> mai stato eseguito** su nessuna delle 50 pagine. Al suo posto girava un confronto di
+> **altezze**, che è la proiezione a una dimensione di un oggetto a due.
+>
+> Rilievo dell'utente, in due mosse: «vedo una serie di card dove ci dovrebbe essere un
+> carousel», poi «il mio sospetto si sposta sul fatto che tu non stia facendo una verifica
+> visiva accurata». Aveva ragione in entrambe.
+>
+> ### Quello che il primo confronto affiancato ha trovato
+>
+> | | prova |
+> |---|---|
+> | **Caroselli impilati** | 28 istanze su 15 pagine. Su `home` «Notizie» è 627 nel kit (7 slide, 3 visibili) e **1380** in Figma (griglia 3×3) |
+> | **Contenuti segnaposto** | `scheda-default` **162/310** testi, `brand` 88/176, `home` 84/155, `landing` 62/112, `premium` 62/143, `gamma` 48/146 — contro **0–4** sulle undici concept |
+> | **Blocchi sbagliati** | il kit ha «Cerca spedizioni» + «Cerca un ufficio» su due colonne, Figma una ricerca centrata; «Servizi in evidenza» è un carosello di 10 icone, Figma ne fa 2 card |
+> | **Difetti anche dove il conteggio dava sano** | `a01` (1 segnaposto su 71) ha **due sovrapposizioni di testo**, il blocco «L'offerta» rientrato, la CTA con l'etichetta sbagliata, il prezzo segnaposto, i link inline neri, le icone social errate |
+>
+> ### Le due guardie da eseguire per prime, che non chiedono il kit
+>
+> 1. **Stesso numero di blocchi `.content`** della pagina sorgente. Fuori su `home` (+1),
+>    `cerca` (−1), `cerca-spedizioni` (−1), `login` (+1).
+> 2. **Stesso numero di immagini alle quattro bande.** Nel kit è costante su tutte e 20 le
+>    pagine con immagini che scattano — `<picture>` scambia la sorgente, non aggiunge
+>    elementi. In Figma varia su **dieci**: `home` **30/36/28/28**, `brand` **8/18/10/12**,
+>    `gamma` 5/8/8/11, `cerca-risultati` 4/8/8/9, `landing` e `premium` 16/14/14/14,
+>    `milano-cortina` 5/3/3/3, `banner` 4/2/2/2, `menu` e `a06` e `b01`–`b05` 1/2/2/2.
+>    *Quattro frame della stessa pagina che non contengono lo stesso numero di immagini
+>    non sono la stessa pagina.* ⚠ Il **totale** kit-contro-Figma non è confrontabile: nel
+>    kit le `ico-*.png` sono `<img>`, in Figma istanze vettoriali remote. Vale la varianza
+>    *dentro* Figma.
+>
+> ### Le immagini cambiano file col breakpoint — e c'è la specifica
+>
+> **82 immagini su 20 pagine** cambiano file via `<picture><source media>`, con **rapporto
+> d'aspetto diverso** (`cards-detailed-bg-01`: 743×285 a xs, **310×500** da sm). Partizioni:
+> `xs|sm-md-lg` ×41, `xs|sm-md|lg` ×25, **`xs+lg|sm-md` ×8 (non contigua)**, `xs-sm|md-lg` ×6.
+> `@2x` è **densità**: 368 scambi, scatola diversa in 2 casi di ≤0,5px — non tocca
+> l'impaginazione, ma è la versione da importare.
+>
+> 👉 **Prima di toccare qualunque immagine, leggi [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md)**,
+> che riassume la linea guida dell'agenzia (`docs/Posteit_assetGrafici_agenzie_20072026.pdf`,
+> ora nel repo). In breve: ogni componente dichiara **quanti asset servono**, ogni asset ha
+> una **focus area** con origine X/Y che *è* il crop, e i componenti si dividono fra quelli
+> che **scalano** (Reactive, Campaign Alfa estesa — nessuna focus area, fill `FIT`) e quelli
+> che **non scalano** (Picture, Comparison, Detailed BG estesa, Pills Showcase orizzontale —
+> fill `CROP` ancorato al focus). La partizione di banda è del **contesto**, non del file:
+> `cards-picture-01b→01a` scatta a 992 su `home` e a 768 su `index`.
+>
+> ### Trappola API che invalida i censimenti già fatti
+>
+> **`findAll` e `findAllWithCriteria` non attraversano gli SLOT.** Sul frame
+> `home · Homepage — lg`: `findAllWithCriteria({types:['TEXT']})` → **0**, `findAll` → **0**,
+> walk manuale su `.children` → **155**. Tutto il contenuto delle pagine d'esempio vive
+> dentro lo slot `Contenuto` di `layout/page-shell`, quindi **ogni censimento fatto con
+> `find*` su quegli alberi ha risposto «niente» senza fallire**. Se un giro precedente ha
+> concluso «zero segnaposto» o «zero istanze di X» su queste pagine, **rifallo con la
+> ricorsione esplicita**.
+>
+> ### Due errori di metodo da non ripetere, e sono lo stesso errore
+>
+> 1. **`ASSET-GRAFICI.md` esisteva dal 06/08** e non l'ho riletto: ho passato due giorni a
+>    misurare dal DOM una cosa già scritta nel repo, meglio, da chi gli asset li produce.
+> 2. **La regola del cancello visivo era già nella skill** (`SKILL.md` §1, *««Identico al
+>    kit» is only claimable from a scale-1 screenshot»*) e non l'ho seguita.
+>
+> **Un documento di progetto che non viene riletto costa come non averlo.** Prima di aprire
+> un'indagine su una misura, cerca se il repo la contiene già.
+>
+> Dettaglio completo in `SHOWCASE.md` §4-novodecies. Lavoro in coda, in ordine: cancello
+> visivo sui 200 frame → contenuti veri → caroselli → immagini per banda → le due guardie
+> come controllo permanente.
+
+
+> ## 🆕 Ciclo Showcase aperto il 07/08 — se riprendi da qui, parti da [`SHOWCASE.md`](SHOWCASE.md)
+>
+> Costruito il **tier di layout**, che mancava del tutto: `layout/page-shell`,
+> `layout/content`, `layout/content-wrap`, `.atom/skip-link` — page **Template**,
+> sezione «Layout di pagina». Nove token creati o corretti (uno di essi,
+> `component/main/section/margin-bottom`, era **sbagliato a md e lg**: 24 dove il kit
+> dice 32, e con zero consumatori provati). Prima pagina d'esempio ricostruita:
+> `Concept A (Elenco) — lg`, tutta istanze, **contenuti del kit compresi**, zero
+> numeri scritti a mano.
+> Costruirla ha fatto emergere **tre difetti di libreria**, tutti corretti alla
+> sorgente: le tre varianti `lg` di `hero/intro` avevano perso i riferimenti alle
+> property `Titolo`/`Sottotitolo` (quindi il titolo non era impostabile dal pannello);
+> a `main-pills` mancava il tono `basic`; e il clamp `min == max` sulla larghezza di
+> `main-pills` rendeva impossibile la forma in `col-10` che il kit usa nelle schede.
+> Le misure dello scheletro (54 pagine su 54) e le tre trappole nuove — gli skip link
+> sono **due** e sovrapposti, una pagina deve pinnare **ogni** collection da cui
+> dipende, e l'ordine dei pin è **istanza > variante > antenato** — stanno tutte in
+> `SHOWCASE.md`. Che cosa resta: §5 dello stesso file.
+
 > ## ⚠ Stato al 07/08, **dopo l'atto 141** — leggi questo per primo
 >
 > **Prima di qualunque cosa: `git pull`**, poi carica la skill `figma-code-sync` **dal
@@ -315,7 +411,8 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > - `tools/gate/riflusso.mjs` — misura l'**impaginazione dei discendenti** del nodo
 >   ancorato alle quattro larghezze. È la metà che manca a `scatti.mjs`: una
 >   composizione cambia forma senza che una proprietà della radice si muova. **`Footer`
->   rifluisce al settimo livello di discendenza e ha 169 istanze vive**, ed era in cima
+>   rifluisce al settimo livello di discendenza e ha 169 istanze** — che l'08/08 si sono
+>   rivelate essere i **ghost**: le vive sono **84** — ed era in cima
 >   alla lista dei «di troppo». La profondità è un parametro del risultato: converge a 7,
 >   il default è 12.
 > - `tools/gate/sonda_asse.mjs` — una famiglia per volta, quattro larghezze, tutte le

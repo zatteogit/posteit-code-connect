@@ -1,0 +1,274 @@
+div#content-abstract.content.concept-app.mode-reverse.content-pattern.pattern-01.display-pop  [x0 w1200 h230] bg=rgb(242, 248, 255)
+  div.content-wrap  [x0 w1200 h126]
+    div.container  [x18 w1164 h126]
+      div.row  [x18 w1164 h126]
+        div.col-xs-12.col-md-7  [x18 w679 h126]
+          div.abstract-wrap  [x30 w655 h126]
+            div.abstract  [x30 w655 h126]
+              div.abstract-heading.text-xs-center.text-sm-left  [x30 w655 h126]
+                h1.sr-only  [x29 w1 h1]  «Benvenuto nella tua area clienti»
+                span.title-small.hidden-xs.hidden-sm  [x30 w43.75 h24]  «Ciao»
+                span.h1.block.my-1.my-md-2  [x30 w655 h56]  «Pierferdinando»
+                  span.visible-xs-inline.visible-sm-inline  [x0 w0 h0]  «Ciao»
+                span.fs-small  [x30 w376.3 h17]  «Ultimo accesso il mercoledi 22 agosto 2023 alle 15:39.»
+        div.col-xs-12.col-md-5  [x697 w485 h122]
+          div.abstract-wrap.mt-4.mt-sm-6.flex.flex-column.justify-content-between  [x709 w461 h82]
+            div.box-frame.box-yellow.flex.flex-row.m-0  [x709 w461 h82] bg=rgb(255, 255, 255)
+              div.picture-wrap  [x792 w0 h80]
+                span.icon  [x729.19 w30 h30]
+                  svg  [x729.19 w30 h30] icon=/assets-da/core/img/iconset/sprite.svg#068a-face-m
+                    title  [x0 w0 h0]  «Consulente»
+                    use  [x731.69 w24.88 h24.88]
+              div.box-wrap.flex.align-items-center.justify-content-start.flex-grow-1  [x792 w251.48 h80]
+                div.box-body.fs-small  [x800 w190.09 h64]
+                  span.block.my-2  [x800 w190.09 h20]  «Il tuo consulente finanziario»
+                  span.block.my-2.h3.title-extrasmall  [x800 w190.09 h20]  «Roberta Bianchi»
+              div.box-wrap.flex.align-items-center.justify-content-sm-end  [x1043.48 w109.52 h80]
+                a.btn.btn-xs.btn-default.m-0  [x1051.48 w93.52 h36]
+                  span.hidden-xs.hidden-md  [x1052.48 w59.52 h30]  «Contatta»
+                  span.icon.ms-1  [x1116 w24 h24]
+                    svg  [x1116 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m
+                      … 2 figli
+div.content  [x0 w1200 h282]
+  div.content-wrap  [x0 w1200 h282]
+    div.container  [x18 w1164 h282]
+      div.row  [x18 w1164 h282]
+        div.col-sm-12  [x18 w1164 h282]
+          div.row  [x18 w1164 h50]
+            div.col-sm-12  [x18 w1164 h50]
+              h2.content-heading.text-left.mt-0  [x30 w1140 h42]  «Operazioni veloci»
+          div.row.row-space.equalize-group.equalize-group-2.equalize-forced  [x18 w1164 h172]
+            div.col-sm-12  [x18 w1164 h172]
+              div.slick-scroll  [x30 w1140 h164]
+                div.row.slick-scroll-items-evidence.slick-initialized.slick-slider  [x18 w1164 h164]
+                  button.slick-prev.slick-arrow.slick-disabled  [x1078 w36 h36]
+                    span.slick-prev-icon  [x1078 w36 h20]
+                    span.slick-sr-only  [x1095 w1 h1]  «Precedente»
+                  div.slick-list.draggable  [x18 w1164 h160]
+                    div.slick-track  [x26 w1440 h160]
+                      … 10 figli
+                  button.slick-next.slick-arrow  [x1122 w36 h36]
+                    span.slick-next-icon  [x1122 w36 h20]
+                    span.slick-sr-only  [x1139 w1 h1]  «Successiva»
+          div.row  [x18 w1164 h36]
+            div.col-sm-12  [x18 w1164 h36]
+              div.btn-container.btn-container-center.clearfix  [x30 w1140 h36]
+                a.btn.btn-xs.btn-secondary.m-0  [x548.16 w103.69 h36]  «Vedi tutti» bg=rgb(255, 255, 255)
+div.content.slick-h-scroll  [x0 w1200 h215]
+  div.content-wrap  [x0 w1200 h215]
+    div.container  [x18 w1164 h215]
+      div.row  [x18 w1164 h215]
+        div.col-sm-12.col-structure  [x18 w1164 h215]
+          div.row  [x18 w1164 h50]
+            div.col-sm-12  [x18 w1164 h50]
+              h2#carousel-heading-01.content-heading.mt-0  [x30 w1140 h42]  «Le tue attività»
+          div.row.row-space.slick-h-scroll-item-double.equalize-wrap.equalize-forced.equalize-wrap-11.slick-initialized.slick-slider  [x18 w1164 h133]
+            button.slick-prev.slick-arrow.slick-disabled  [x1078 w36 h36]
+              span.slick-prev-icon  [x1078 w36 h20]
+              span.slick-sr-only  [x1095 w1 h1]  «Precedente»
+            div.slick-list.draggable  [x12 w1176 h149]
+              div.slick-track  [x18 w1746 h126]
+                div.slick-slide.slick-current.slick-active  [x18 w582 h126]
+                  div  [x18 w582 h0]
+                    div.col-xs-12.col-md-6  [x18 w582 h126]
+                      … 1 figli
+                div.slick-slide.slick-active  [x600 w582 h126]
+                  div  [x600 w582 h0]
+                    div.col-xs-12.col-md-6  [x600 w582 h126]
+                      … 1 figli
+                div.slick-slide  [x1182 w582 h126]
+                  div  [x1182 w582 h0]
+                    div.col-xs-12.col-md-6  [x1182 w582 h126]
+                      … 1 figli
+            button.slick-next.slick-arrow  [x1122 w36 h36]
+              span.slick-next-icon  [x1122 w36 h20]
+              span.slick-sr-only  [x1139 w1 h1]  «Successiva»
+div.content.slick-h-scroll  [x0 w1200 h277]
+  div.content-wrap  [x0 w1200 h277]
+    div.container  [x18 w1164 h277]
+      div.row  [x18 w1164 h277]
+        div.col-sm-12.col-structure  [x18 w1164 h277]
+          div.row  [x18 w1164 h50]
+            div.col-sm-12  [x18 w1164 h50]
+              h2#carousel-heading-02.content-heading.mt-0  [x30 w1140 h42]  «In evidenza»
+          div.row.row-space.slick-h-scroll-item-double-optdevice-fullspace.equalize-myp-mixedcard.equalize-myp-mixedcard-1.slick-initialized.slick-slider  [x18 w1164 h195]
+            button.slick-prev.slick-arrow.slick-disabled  [x1078 w36 h36]
+              span.slick-prev-icon  [x1078 w36 h20]
+              span.slick-sr-only  [x1095 w1 h1]  «Precedente»
+            div.slick-list.draggable  [x12 w1176 h211]
+              div.slick-track  [x18 w1746 h188]
+                div.slick-slide.slick-current.slick-active  [x18 w582 h188]
+                  div  [x18 w582 h0]
+                    div.col-xs-12.col-md-6  [x18 w582 h188]
+                      … 1 figli
+                div.slick-slide.slick-active  [x600 w582 h188]
+                  div  [x600 w582 h0]
+                    div.col-xs-12.col-md-6  [x600 w582 h188]
+                      … 1 figli
+                div.slick-slide  [x1182 w582 h188]
+                  div  [x1182 w582 h0]
+                    div.col-xs-12.col-md-6  [x1182 w582 h188]
+                      … 1 figli
+            button.slick-next.slick-arrow  [x1122 w36 h36]
+              span.slick-next-icon  [x1122 w36 h20]
+              span.slick-sr-only  [x1139 w1 h1]  «Successiva»
+div.content  [x0 w1200 h163.64]
+  div.content-wrap  [x0 w1200 h163.64]
+    div.container  [x18 w1164 h163.64]
+      div.row  [x18 w1164 h163.64]
+        div.col-sm-12.col-structure  [x18 w1164 h163.64]
+          div.row  [x18 w1164 h50]
+            div.col-sm-12  [x18 w1164 h50]
+              h2.content-heading.mt-0  [x30 w1140 h42]  «Il tuo patrimonio»
+          div.row.row-space  [x18 w1164 h89.64]
+            div.col-sm-12  [x18 w1164 h89.64]
+              div.box-rack.flex.flex-row.box-cyan.my-3.gap-3  [x30 w1140 h57.64] bg=rgb(242, 248, 255)
+                div.box-wrap.flex.justify-content-sm-start.align-items-start.align-items-sm-center  [x46 w25 h25.64]
+                  img  [x46 w25 h25] src=/assets-da/app/generic/img/ico-generic-patrimonio.png
+                div.box-wrap.flex.justify-content-start.justify-content-sm-between.align-items-sm-center.flex-column.flex-sm-row.flex-sm-grow-1  [x87 w1067 h25.64]
+                  div.box-body  [x87 w420.36 h24]
+                    p.m-sm-0  [x87 w420.36 h24]  «Lorem ipsum dolor, sit amet consectetur adipisicing elit.»
+                  div.box-footer  [x1018.64 w135.36 h25.64]
+                    a.btn.btn-xs.btn-default.btn-link.m-0  [x1018.64 w135.36 h24]  «Vedi dettaglio»
+                      … 1 figli
+div#content-main.content  [x0 w1200 h1326]
+  div.content-wrap  [x0 w1200 h1326]
+    div.container  [x18 w1164 h1326]
+      div.row  [x18 w1164 h1326]
+        div.col-sm-12.col-structure  [x18 w1164 h1326]
+          div#main  [x30 w1140 h1326]
+            div.row  [x18 w1164 h1326]
+              div.col-sm-8  [x18 w776 h50]
+                h2.content-heading.mt-0  [x30 w752 h42]  «Il mondo Poste»
+              div.col-sm-4  [x794 w388 h40]
+                div.btn-container.btn-container-right.clearfix  [x806 w364 h40]
+                  button.btn.btn-xs.btn-default.btn-link.show-details.mt-2  [x1023.25 w146.75 h24]
+                    span  [x0 w0 h0]  «Mostra saldo»
+                      … 1 figli
+                    span  [x1023.25 w146.75 h24]  «Nascondi saldo»
+                      … 1 figli
+              div#myp-service.col-sm-12  [x18 w1164 h1276]
+                div.row.row-group.row-fix.row-space.equalize-group.equalize-group-3.pt-1  [x18 w1164 h1276]
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h318]
+                    div.dashboard-item  [x30 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x406 w388 h318]
+                    div.dashboard-item  [x418 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h318]
+                    div.dashboard-item  [x806 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h318]
+                    div.dashboard-item  [x30 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x406 w388 h318]
+                    div.dashboard-item  [x418 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h318]
+                    div.dashboard-item  [x806 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h318]
+                    div.dashboard-item  [x30 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x406 w388 h318]
+                    div.dashboard-item  [x418 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h318]
+                    div.dashboard-item  [x806 w364 h294]
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h318]
+                    div.dashboard-item  [x30 w364 h294]
+                      … 1 figli
+div.content  [x0 w1200 h164]
+  div.content-wrap  [x0 w1200 h164]
+    div.container  [x18 w1164 h164]
+      div.row  [x18 w1164 h164]
+        div.col-sm-12.col-structure  [x18 w1164 h164]
+          div.row  [x18 w1164 h74]
+            div.col-sm-12  [x18 w1164 h74]
+              h2.content-heading  [x30 w1140 h42]  «Per i dipendenti»
+          div.row.row-space  [x18 w1164 h66]
+            div.col-sm-12  [x18 w1164 h66]
+              div.box-frame.box-yellow.flex.flex--row.m-0  [x30 w1140 h66] bg=rgb(255, 255, 255)
+                div.picture-wrap  [x113 w0 h64]
+                  span.icon  [x50.19 w30 h30]
+                    svg  [x50.19 w30 h30] icon=/assets-da/core/img/iconset/sprite.svg#005a-info-m
+                      … 2 figli
+                div.box-wrap.flex.justify-content-sm-start.flex-sm-grow-1  [x113 w820.78 h64]
+                  div.box-body.flex.flex-column.align-items-left.justify-content-sm-center.flex-md-row.align-items-md-center.justify-content-md-start  [x121 w627.11 h48]
+                    h3.title-extrasmall.my-1.me-3  [x121 w113.63 h20]  «Il tuo Cedolino»
+                    span  [x250.63 w497.48 h24]  «Il tuo cedolino e le comunicazioni aziendali ora sono sulla intranet.»
+                div.box-wrap.flex.justify-content-sm-end.align-items-center  [x933.78 w219.22 h64]
+                  a.btn.btn-xs.btn-default.btn-link.m-0.mt-1.mt-sm-0  [x941.78 w203.22 h24]  «Vai alle comunicazioni»
+                    span.icon.ms-1  [x1117 w24 h24]
+                      … 1 figli
+div.content.content-multiwrap.content-multiwrap-pattern.pattern-01.slick-h-scroll  [x0 w1200 h614]
+  div.content-wrap.content-bg.bg-cyan.mode-light  [x0 w1200 h66] bg=rgb(242, 248, 255)
+    div.container  [x18 w1164 h50]
+      div.row  [x18 w1164 h50]
+        div.col-sm-12  [x18 w1164 h50]
+          h2.content-heading  [x30 w1140 h42]  «Potrebbe interessarti»
+  div.content-wrap.content-bg.bg-cyan.mode-light  [x0 w1200 h486] bg=rgb(242, 248, 255)
+    div.container  [x18 w1164 h454]
+      div.row  [x18 w1164 h454]
+        div.col-sm-12  [x18 w1164 h454]
+          div.row.row-space  [x18 w1164 h430]
+            div.col-sm-12  [x18 w1164 h430]
+              div.row.slick-h-scroll-items.equalize-group.equalize-group-1.slick-initialized.slick-slider.slick-dotted  [x18 w1164 h398]
+                button.slick-prev.slick-arrow.slick-disabled  [x1078 w36 h36]
+                  span.slick-prev-icon  [x1078 w36 h20]
+                  span.slick-sr-only  [x1095 w1 h1]  «Precedente»
+                div.slick-list.draggable  [x12 w1176 h414]
+                  div.slick-track  [x18 w1552 h391]
+                    div.slick-slide.slick-current.slick-active  [x18 w388 h391]
+                      … 1 figli
+                    div.slick-slide.slick-active  [x406 w388 h391]
+                      … 1 figli
+                    div.slick-slide.slick-active  [x794 w388 h391]
+                      … 1 figli
+                    div.slick-slide  [x1182 w388 h391]
+                      … 1 figli
+                button.slick-next.slick-arrow  [x1122 w36 h36]
+                  span.slick-next-icon  [x1122 w36 h20]
+                  span.slick-sr-only  [x1139 w1 h1]  «Successiva»
+                ul.slick-dots  [x18 w1164 h24]
+                  li.slick-active  [x570 w28 h9.19]
+                    button  [x570 w28 h13.19] bg=rgb(0, 71, 187)
+                      … 2 figli
+                  li  [x614 w16 h9.19]
+                    button  [x614 w16 h13.19] bg=rgb(255, 255, 255)
+                      … 2 figli
+div.content  [x0 w1200 h248]
+  div.content-wrap  [x0 w1200 h248]
+    div.container  [x18 w1164 h248]
+      div.row  [x18 w1164 h248]
+        div.col-md-10.col-md-push-1.col-structure  [x115 w970 h248]
+          div.row.row-fix  [x115 w970 h280]
+            div.col-xs-12  [x115 w970 h280]
+              div.main-pills  [x127 w946 h248] bg=rgb(255, 255, 255)
+                div.main-pills-wrap  [x128 w944 h246]
+                  div.row  [x140 w920 h44]
+                    div.col-xs-12  [x140 w920 h44]
+                      … 1 figli
+                  div.row.mt-4  [x140 w920 h130]
+                    div.col-xs-12.col-sm-3  [x140 w230 h120]
+                      … 1 figli
+                    div.col-xs-12.col-sm-9  [x370 w690 h130]
+                      … 2 figli
+div.content  [x0 w1200 h256]
+  div.content-wrap  [x0 w1200 h216]
+    div.container  [x18 w1164 h216]
+      div.row  [x18 w1164 h216]
+        div.col-xs-12  [x18 w1164 h216]
+          div.panel.panel-cards.panel-cards-bg.mode-ctaset.bg-config-01.cards-pattern.cards-pattern-01  [x30 w1140 h184] bg=rgb(255, 255, 255)
+            div.cards-wrap.panel-wrap.obj-wrap  [x31 w1138 h182]
+              div.panel-heading  [x55 w834 h38]
+                h2.h3.cards-text-heading  [x55 w834 h30]  «Profilo finanziario»
+              div.panel-body  [x55 w834 h56]
+                div.cards-content  [x55 w834 h56]
+                  p  [x55 w834 h48]  «Consulta il tuo profilo finanziario che definisce lorem ipsum dolor sit amet. Puoi anche a»
+              div.panel-footer  [x55 w834 h40]
+                div.btn-container.mt-2  [x55 w208.63 h32]
+                  a.btn.btn-xs.btn-default.btn-link  [x55 w208.63 h24]  «Vai al profilo finanziario»
+                    span.icon  [x235.63 w24 h24]
+                      … 1 figli

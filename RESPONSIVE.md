@@ -183,6 +183,58 @@ saputo prima di promettere che la libreria descrive il responsive per intero.
 
 ---
 
+## 4-quater. Il terzo portatore, che non è né una variabile né una variante: l'**asset**
+
+Rilevato il **08/08**. Fino a qui il censimento ha guardato due colonne — cosa varia in
+`Responsive`, cosa varia nel CSS. Ne mancava una terza: **quale file immagine carica il
+browser**. `<picture><source media>` cambia la **sorgente** al breakpoint, e nel kit lo fa
+con **rapporti d'aspetto diversi** — non è un ridimensionamento, è un altro taglio.
+
+**82 immagini su 20 pagine**, misurate a 414·767·768·991·992·1199·1334
+(`scratchpad/kit-picture-bande.json`, `scratchpad/__picture_bande.mjs`):
+
+| partizione | n. | dove scatta |
+|---|---|---|
+| `xs \| sm-md-lg` | **41** | 768 |
+| `xs \| sm-md \| lg` | **25** | 768 e 1200 — tre file distinti |
+| **`xs+lg \| sm-md`** | **8** | **non contigua**: il file di xs torna a lg |
+| `xs-sm \| md-lg` | 6 | 992 |
+
+Esempi: `cards-detailed-bg-01` è **743×285** a xs e **310×500** da sm (orizzontale contro
+verticale); `cards-picture-02` va da 160×280 a 743×195.
+
+Tre conseguenze per il modello, e sono le tre che questo documento serve a decidere:
+
+1. **Una famiglia responsive deve portare immagini diverse per banda**, non la stessa
+   immagine ridimensionata. Dove la partizione ha tre classi servono **tre** riempimenti.
+2. **La partizione è del contesto, non del file.** La stessa coppia
+   `cards-picture-01b → 01a` scatta a **992 su `home`** e a **768 su `index`**: si legge
+   dal `<picture>` della sezione che ospita l'immagine, mai dal nome dell'asset. È la
+   forma «la famiglia giusta la decide la cascata, non il nome» applicata agli asset.
+3. Le **otto non contigue** sono la stessa firma già nota del `core.css` in bande chiuse
+   (`§ dump troncato` in `CLAUDE.md`): una banda chiusa non cascata, e uno strumento che
+   sa esprimere solo partizioni contigue la sbaglia.
+
+`@2x` è un asse diverso e **non è responsive**: 368 immagini cambiano file fra dPR 1 e 2,
+ma la scatola cambia in **2 casi su 368, di ≤0,5px**. Il descrittore di densità non tocca
+l'impaginazione — ma è la versione da importare in Figma.
+
+> **La specifica esiste e va letta prima**: [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md), estratto
+> dalla linea guida dell'agenzia (`docs/Posteit_assetGrafici_agenzie_20072026.pdf`). Dichiara
+> **quanti asset servono per componente** (Concept B 4, Card Picture 3, …), la **focus area**
+> di ognuno con origine X/Y — che *è* il crop, non un'inquadratura a scelta — e soprattutto
+> **chi scala e chi no**: Reactive e Campaign Alfa estesa scalano intere e non hanno focus
+> area (fill `FIT`); Picture, Comparison, Detailed BG estesa e Pills Showcase orizzontale non
+> scalano (fill `CROP` ancorato al focus). È questa distinzione, non il breakpoint, a spiegare
+> perché di alcuni componenti servano tre tagli e di altri uno.
+>
+> **Guardia che ne discende, e costa una chiamata**: il numero di `<img>` di una pagina è
+> **costante alle quattro bande** — `<picture>` scambia la sorgente, non aggiunge elementi.
+> Verificato su tutte e 20 le pagine con immagini che scattano. Se il modello Figma ne
+> conta un numero diverso per banda, i quattro frame non sono la stessa pagina.
+
+---
+
 ## 4-ter. Il secondo asse: la variante pop
 
 Rilevata sul kit il **30/07/2026**. Sta tutta in un file solo,

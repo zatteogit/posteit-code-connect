@@ -1,0 +1,104 @@
+div#content-abstract.content.display-pop  [x0 w1200 h201]
+  div.content-wrap  [x0 w1200 h121]
+    div.container  [x18 w1164 h121]
+      div.row  [x18 w1164 h33]
+        div.col-sm-7  [x18 w679 h33]
+          ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b  [x30 w655 h33]
+            li  [x30 w62.88 h24]
+              a  [x30 w62.88 h24]
+                span  [x30 w62.88 h17]  «My Poste»
+            li.active  [x97.38 w77.72 h24]
+              span  [x116.75 w58.34 h24]  «Bacheca»
+      div.row  [x18 w1164 h88]
+        div.col-sm-12  [x18 w1164 h88]
+          div.abstract-wrap  [x30 w1140 h56]
+            div.abstract  [x30 w1140 h56]
+              div.abstract-heading  [x30 w1140 h56]
+                h1  [x30 w1140 h56]  «Bacheca»
+div#content-filter.content.mb-2.mb-sm-4  [x0 w1200 h137]
+  div.content-wrap  [x0 w1200 h137]
+    div.container  [x18 w1164 h137]
+      div.row  [x18 w1164 h137]
+        div.col-sm-6  [x18 w582 h84]
+          div.form-group.form-searchbar.pb-1.pb-sm-4  [x30 w558 h84]
+            search  [x30 w558 h60]
+              label.control-label.sr-only.active  [x29 w1 h1]  «Cerca nei messaggi»
+              input#search.form-control  [x30 w558 h60] bg=rgb(255, 255, 255)
+              button.btn.btn-cta.btn-primary  [x532 w52 h52] bg=rgb(0, 71, 187)
+                span.icon  [x546 w24 h24]
+                  svg  [x546 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#042a-panorama-m
+                    title  [x0 w0 h0]  «Lorem ipsum»
+                    use  [x548 w19.9 h15.95]
+        div.col-sm-6  [x600 w582 h59.27]
+          div.scroll-content-x  [x612 w558 h51.27]
+            ul.list-inline-basic  [x612 w558 h51.27]
+              li.active  [x612 w73.02 h31.27]
+                a.link-lever.active  [x612 w73.02 h31.27]  «Tutti» bg=rgb(0, 71, 187)
+              li  [x693.02 w90.27 h31.27]
+                a.link-lever  [x693.02 w90.27 h31.27]  «Da fare» bg=rgb(255, 255, 255)
+              li  [x791.28 w85.7 h31.27]
+                a.link-lever  [x791.28 w85.7 h31.27]  «Novità» bg=rgb(255, 255, 255)
+              li  [x884.98 w74.86 h31.27]
+                a.link-lever  [x884.98 w74.86 h31.27]  «Altro» bg=rgb(255, 255, 255)
+              li  [x967.84 w82.3 h31.27]
+                a.link-lever  [x967.84 w82.3 h31.27]  «Avvisi» bg=rgb(255, 255, 255)
+        div.col-sm-12  [x18 w1164 h1]
+          div#collapseExample.collapse  [x0 w0 h0]
+            div.row  [x0 w0 h0]
+              div.col-sm-3  [x0 w0 h0]
+                div.form-group.form-group-abs  [x0 w0 h0]
+                  label.control-label  [x0 w0 h0]  «Dal»
+                  div.input-group  [x0 w0 h0]
+                    input#006.form-control  [x0 w0 h0] bg=rgb(255, 255, 255)
+                    div.input-group-addon  [x0 w0 h0]
+                      … 1 figli
+                  small#helpDescription-02.note  [x0 w0 h0]  «gg/mm/aaaa»
+              div.col-sm-3  [x0 w0 h0]
+                div.form-group.form-group-abs  [x0 w0 h0]
+                  label.control-label  [x0 w0 h0]  «Al»
+                  div.input-group  [x0 w0 h0]
+                    input#007.form-control  [x0 w0 h0] bg=rgb(255, 255, 255)
+                    div.input-group-addon  [x0 w0 h0]
+                      … 1 figli
+                  small#helpDescription-03.note  [x0 w0 h0]  «gg/mm/aaaa»
+              div.col-sm-3  [x0 w0 h0]
+                div.form-group.form-group-abs  [x0 w0 h0]
+                  label.control-label  [x0 w0 h0]  «Codice Spedizione»
+                  input#002b.form-control  [x0 w0 h0] bg=rgb(255, 255, 255)
+        div.col-sm-12  [x18 w1164 h52]
+          div  [x30 w1140 h52]
+            button.btn.btn-responsive.btn-primary.mb-3.mt-3.mb-sm-0.mt-sm-0  [x30 w196.91 h52]  «Applica e cerca» bg=rgb(0, 71, 187)
+              span.icon  [x55 w24 h24]
+                svg  [x55 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#025a-search-m
+                  title  [x0 w0 h0]  «Lorem ipsum»
+                  use  [x58 w17.53 h17.52]
+div#content-main.content.pt-3  [x0 w1200 h393.84]
+  div.content-wrap  [x0 w1200 h337.84]
+    div.container  [x18 w1164 h337.84]
+      div.row  [x18 w1164 h337.84]
+        div.col-sm-12.col-structure  [x18 w1164 h337.84]
+          div#main  [x30 w1140 h337.84]
+            div#message-board  [x30 w1140 h337.84]
+              div.row  [x18 w1164 h52]
+                div.col-xs-6.col-sm-8  [x18 w776 h52]
+                  div.form-inline  [x30 w752 h52]
+                    fieldset  [x30 w752 h52]
+                      … 2 figli
+                div.col-xs-6.col-sm-4.text-xs-right  [x794 w388 h25.64]
+                  a.btn.btn-xs.btn-default.btn-link.mb-0.pb-0  [x1021.78 w148.22 h24]  «Dal più recente»
+                    span.icon.ms-1  [x1142 w24 h24]
+                      … 1 figli
+              div.row  [x18 w1164 h205]
+                div.col-xs-12  [x18 w1164 h102]
+                  div.panel.panel-tile.border-xs-bottom-not.bordeer-sm-bottom-not.border-md-bottom-not.border-lg-bottom-not  [x30 w1140 h102] bg=rgb(255, 255, 255)
+                    div.panel-heading  [x31 w1138 h101]
+                      … 1 figli
+                div.col-xs-12  [x18 w1164 h103]
+                  div.panel.panel-tile  [x30 w1140 h103] bg=rgb(255, 255, 255)
+                    div.panel-heading  [x31 w1138 h101]
+                      … 1 figli
+              div.row  [x18 w1164 h80.84]
+                div.col-sm-12  [x18 w1164 h80.84]
+                  div.pagination-wrap.mt-5.hide-xs  [x30 w1140 h48.84]
+                    nav  [x30 w1140 h48.84]
+                      … 1 figli

@@ -1,0 +1,78 @@
+div#content-abstract.content.concept-app.mode-reverse.mode-xs-basic.content-pattern.pattern-01.profile.display-pop  [x0 w1200 h225] bg=rgb(242, 248, 255)
+  div.content-wrap  [x0 w1200 h121]
+    div.container  [x18 w1164 h121]
+      div.row  [x18 w1164 h33]
+        div.col-sm-7.col-md-8  [x18 w776 h33]
+          ol.breadcrumb.breadcrumb-xs-trim-a.breadcrumb-sm-trim-a.breadcrumb-md-trim-b  [x30 w752 h33]
+            li  [x30 w59.39 h24]
+              a  [x30 w59.39 h24]
+                span  [x30 w59.39 h17]  «MyPoste»
+            li.active  [x93.89 w99.75 h24]
+              span  [x113.27 w80.38 h24]  «Il tuo profilo»
+      div.row  [x18 w1164 h88]
+        div.col-sm-7.col-md-8  [x18 w776 h88]
+          div.abstract-wrap  [x30 w752 h56]
+            div.abstract  [x30 w752 h56]
+              div.abstract-heading  [x30 w752 h56]
+                h1  [x30 w752 h56]  «Il tuo profilo»
+div.content  [x0 w1200 h92]
+  div.content-wrap  [x0 w1200 h92]
+    div.container  [x18 w1164 h92]
+      div.row  [x18 w1164 h92]
+        div.col-sm-12  [x18 w1164 h92]
+          div.row  [x18 w1164 h92]
+            div.col-sm-12  [x18 w1164 h92]
+              h2.h4.content-heading.mt-0.text-left  [x30 w1140 h84]  «Pierferdinando Rossi»
+                span.sr-only  [x313.56 w1 h1]  «,»
+                br.visible-xs-only  [x314.56 w0 h34]
+                span.tag.tag-success.fs-extrasmall  [x30 w82.25 h24]  «Verificato» bg=rgb(239, 249, 236)
+div.content  [x0 w1200 h88]
+  div.content-wrap  [x0 w1200 h88]
+    div.container  [x18 w1164 h88]
+      div.row  [x18 w1164 h88]
+        div.col-sm-12  [x18 w1164 h88]
+          div.row  [x18 w1164 h88]
+            div.col-sm-5  [x18 w485 h50]
+              div.flex.flex-column.justify-content-between  [x30 w461 h50]
+                div.flex.flex-row.m-0  [x30 w461 h50]
+                  div.picture-wrap.flex-sm.flex-xs.pe-3.justify-content-sm-end  [x30 w66 h50]
+                    svg#svg5  [x30 w50 h50]
+                      … 3 figli
+                  div.box-wrap.flex.align-items-center.justify-content-start.flex-grow-2  [x96 w395 h50]
+                    div.box-body  [x96 w352.92 h24]
+                      … 1 figli
+            div.col-sm-7  [x503 w679 h88]
+              p.my-3.my-sm-0  [x515 w655 h48]  «Quid fieri et tue lorem ipsum dixit eiusdem seic niquam: nomen omen, palidorum, cellulum n»
+              div.btn-container.clearfix  [x515 w655 h40]
+                a.btn.btn-xs.btn-default.btn-link  [x515 w180.11 h24]  «Gestorum nominem»
+                  span.icon  [x667.11 w24 h24]
+                    svg  [x667.11 w24 h24] icon=/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m
+                      … 2 figli
+div#content-main.content  [x0 w1200 h984]
+  div.content-wrap  [x0 w1200 h944]
+    div.container  [x18 w1164 h944]
+      div.row  [x18 w1164 h944]
+        div.col-sm-12.col-structure  [x18 w1164 h944]
+          div#main  [x30 w1140 h944]
+            div.row  [x18 w1164 h944]
+              div#profile.col-sm-12  [x18 w1164 h944]
+                div.main-pills.mb-4  [x30 w1140 h320] bg=rgb(255, 255, 255)
+                  div.main-pills-wrap  [x31 w1138 h318]
+                    div.row  [x43 w1114 h270]
+                      … 2 figli
+                div.row.row-group.myp.row-fix.equalize-group.equalize-group-1  [x18 w1164 h624]
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h312]
+                    div.panel.panel-cards.panel-cards-default.mode-ctaset  [x30 w364 h288] bg=rgb(255, 255, 255)
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x406 w388 h312]
+                    div.panel.panel-cards.panel-cards-default.mode-ctaset  [x418 w364 h288] bg=rgb(255, 255, 255)
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x794 w388 h312]
+                    div.panel.panel-cards.panel-cards-default.mode-ctaset  [x806 w364 h288] bg=rgb(255, 255, 255)
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x18 w388 h312]
+                    div.panel.panel-cards.panel-cards-default.mode-ctaset  [x30 w364 h288] bg=rgb(255, 255, 255)
+                      … 1 figli
+                  div.col-xs-12.col-sm-6.col-md-4  [x406 w388 h312]
+                    div.panel.panel-cards.panel-cards-default.mode-ctaset  [x418 w364 h288] bg=rgb(255, 255, 255)
+                      … 1 figli

@@ -1,0 +1,282 @@
+{
+ "cerca — xs": [
+  414,
+  96,
+  1207.99,
+  541,
+  1844.99
+ ],
+ "cerca — sm": [
+  768,
+  108,
+  1092,
+  443,
+  1643
+ ],
+ "cerca — md": [
+  1024,
+  108,
+  1118,
+  597,
+  1823
+ ],
+ "cerca — lg": [
+  1200,
+  108,
+  984,
+  597,
+  1689
+ ],
+ "cerca-mappa — xs": [
+  414,
+  96,
+  700,
+  541,
+  1337
+ ],
+ "cerca-mappa — sm": [
+  768,
+  108,
+  986,
+  443,
+  1537
+ ],
+ "cerca-mappa — md": [
+  1024,
+  108,
+  1004,
+  597,
+  1709
+ ],
+ "cerca-mappa — lg": [
+  1200,
+  108,
+  1024,
+  597,
+  1729
+ ],
+ "cerca-mappa-risultati — xs": [
+  414,
+  96,
+  1150,
+  541,
+  1787
+ ],
+ "cerca-mappa-risultati — sm": [
+  768,
+  108,
+  1242,
+  443,
+  1793
+ ],
+ "cerca-mappa-risultati — md": [
+  1024,
+  108,
+  1260,
+  597,
+  1965
+ ],
+ "cerca-mappa-risultati — lg": [
+  1200,
+  108,
+  808,
+  597,
+  1513
+ ],
+ "cerca-risultati — xs": [
+  414,
+  96,
+  3452,
+  541,
+  4089
+ ],
+ "cerca-risultati — sm": [
+  768,
+  108,
+  2160,
+  443,
+  2711
+ ],
+ "cerca-risultati — md": [
+  1024,
+  108,
+  2022,
+  597,
+  2727
+ ],
+ "cerca-risultati — lg": [
+  1200,
+  108,
+  2068,
+  597,
+  2773
+ ],
+ "cerca-risultati-luoghi — xs": [
+  414,
+  96,
+  1298,
+  541,
+  1935
+ ],
+ "cerca-risultati-luoghi — sm": [
+  768,
+  108,
+  1202,
+  443,
+  1753
+ ],
+ "cerca-risultati-luoghi — md": [
+  1024,
+  108,
+  1196,
+  597,
+  1901
+ ],
+ "cerca-risultati-luoghi — lg": [
+  1200,
+  108,
+  1222,
+  597,
+  1927
+ ],
+ "cerca-spedizioni — xs": [
+  414,
+  96,
+  4316,
+  541,
+  4953
+ ],
+ "cerca-spedizioni — sm": [
+  768,
+  108,
+  3632,
+  443,
+  4183
+ ],
+ "cerca-spedizioni — md": [
+  1024,
+  108,
+  3434,
+  597,
+  4139
+ ],
+ "cerca-spedizioni — lg": [
+  1200,
+  108,
+  3508,
+  597,
+  4213
+ ],
+ "assistenza-home — xs": [
+  414,
+  96,
+  4430,
+  541,
+  5067
+ ],
+ "assistenza-home — sm": [
+  768,
+  108,
+  3214,
+  443,
+  3765
+ ],
+ "assistenza-home — md": [
+  1024,
+  108,
+  2872,
+  597,
+  3577
+ ],
+ "assistenza-home — lg": [
+  1200,
+  108,
+  2728,
+  597,
+  3433
+ ],
+ "assistenza-chiamaci — xs": [
+  414,
+  96,
+  2449,
+  541,
+  3086
+ ],
+ "assistenza-chiamaci — sm": [
+  768,
+  108,
+  2047,
+  443,
+  2598
+ ],
+ "assistenza-chiamaci — md": [
+  1024,
+  108,
+  2129,
+  597,
+  2834
+ ],
+ "assistenza-chiamaci — lg": [
+  1200,
+  108,
+  2129,
+  597,
+  2834
+ ],
+ "assistenza-recupero-credenziali — xs": [
+  414,
+  96,
+  898,
+  265,
+  1259
+ ],
+ "assistenza-recupero-credenziali — sm": [
+  768,
+  108,
+  790,
+  177,
+  1075
+ ],
+ "assistenza-recupero-credenziali — md": [
+  1024,
+  108,
+  804,
+  177,
+  1089
+ ],
+ "assistenza-recupero-credenziali — lg": [
+  1200,
+  108,
+  816,
+  177,
+  1101
+ ],
+ "login — xs": [
+  414,
+  52,
+  1094,
+  161,
+  1307
+ ],
+ "login — sm": [
+  768,
+  64,
+  1018,
+  97,
+  1179
+ ],
+ "login — md": [
+  1024,
+  64,
+  1042,
+  97,
+  1203
+ ],
+ "login — lg": [
+  1200,
+  64,
+  1030,
+  97,
+  1191
+ ]
+}

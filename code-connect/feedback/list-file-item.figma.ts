@@ -17,12 +17,12 @@ const action = instance.getEnum('action', {
   delete: 'delete',
 })
 
-// La differenza xs/sm è già espressa dalle utility Bootstrap sul markup.
-// Entrambi i valori sono gestiti per evitare un valore `undefined` a runtime.
-const breakpoint = instance.getEnum('breakpoint', {
-  xs: '',
-  sm: '',
-})
+// ⚠ NIENTE ASSE `breakpoint`, e non è una dimenticanza.
+// La differenza xs/sm è già espressa dalle utility Bootstrap sul markup
+// (`mt-2 mt-sm-0`), quindi l'asse è stato tolto dal componente (giro «quante
+// varianti responsive servono», 06/08). Fino all'08/08 questo template
+// continuava a leggerlo: `getEnum` tornava `undefined` senza errore. Trovato da
+// `tools/check_template_props.mjs`.
 
 // Le tre azioni sono fisse nella forma del componente: il kit ne rende esattamente
 // tre e non un numero arbitrario, quindi restano un asse e non uno slot. Il wrap
@@ -66,6 +66,6 @@ export default {
   id: 'list-file-item',
   metadata: {
     nestable: true,
-    props: { action, breakpoint },
+    props: { action },
   },
 }

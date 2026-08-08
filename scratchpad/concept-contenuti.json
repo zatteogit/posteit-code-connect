@@ -1,0 +1,427 @@
+{
+ "scheda-concept-a01-elenco.shtml": {
+  "concept": "a",
+  "promo": false,
+  "bg": null,
+  "tema": null,
+  "h1": "Poste Delivery Standard",
+  "sub": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "advCls": "abstract-advantage pt-3",
+  "template": "elenco",
+  "voci": [
+   "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura",
+   "Risparmio se ne acquisti di più",
+   "Restituzione gratuita in caso di mancata consegna",
+   "Giacenza di 15 giorni"
+  ],
+  "priceInfo": "A partire da",
+  "priceValue": "250",
+  "priceSup": "mila",
+  "priceCur": "€",
+  "priceSub": "fino al 31/12/2016",
+  "cta": "Spedisci online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "cls": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-a02-elenco-np.shtml": {
+  "concept": "a",
+  "promo": false,
+  "bg": null,
+  "tema": null,
+  "h1": "Conto BancoPosta",
+  "sub": "Un conto corrente, tante opzioni che danno valore alle tue esigenze.",
+  "breadcrumb": [
+   "Home privati",
+   "Conti correnti",
+   "Conto BancoPosta"
+  ],
+  "advCls": "abstract-advantage pt-3",
+  "template": "elenco-np",
+  "voci": [
+   "Scelta tra diversi formati (5, 10, 20, 30, 40, 50 30, 40, 50 e 100) Lettere di Vettura",
+   "Risparmio se ne acquisti di più",
+   "Restituzione gratuita in caso di mancata consegna",
+   "Giacenza di 15 giorni"
+  ],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Spedisci online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": "content-main"
+   },
+   {
+    "cls": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01",
+   "cards-comparison-01"
+  ]
+ },
+ "scheda-concept-a03-tabella.shtml": {
+  "concept": "a",
+  "promo": false,
+  "bg": null,
+  "tema": null,
+  "h1": "Creami EXTRA WOW 50",
+  "sub": "La convenienza si fa WOW",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "advCls": "abstract-advantage abstract-advantage-list pt-3",
+  "template": "tabella",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": "6",
+  "priceSup": ",99",
+  "priceCur": "€",
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-a04-base.shtml": {
+  "concept": "a",
+  "promo": false,
+  "bg": null,
+  "tema": null,
+  "h1": "Offerta Luce e Gas",
+  "sub": "Scegli l'opzione rata fissa e paghi ogni mese per luce e gas la stessa cifra in bolletta.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "advCls": "abstract-advantage",
+  "template": "base",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-a05-boxed.shtml": {
+  "concept": "a",
+  "promo": false,
+  "bg": null,
+  "tema": null,
+  "h1": "Creami EXTRA WOW 300",
+  "sub": "Esclusiva online",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "advCls": "abstract-advantage pt-2 pt-sm-3",
+  "template": "base",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-a06-promo.shtml": {
+  "concept": "a",
+  "promo": true,
+  "bg": null,
+  "tema": null,
+  "h1": "Poste Delivery Standard",
+  "sub": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "PosteDelivery Standard"
+  ],
+  "advCls": "abstract-advantage pt-3",
+  "template": "elenco",
+  "voci": [
+   "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura",
+   "Risparmio se ne acquisti di più",
+   "Restituzione gratuita in caso di mancata consegna",
+   "Giacenza di 15 giorni"
+  ],
+  "priceInfo": "A partire da",
+  "priceValue": "250",
+  "priceSup": "mila",
+  "priceCur": "€",
+  "priceSub": "fino al 31/12/2016",
+  "cta": "Spedisci online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-a mode-promo",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-01",
+    "id": "content-main"
+   },
+   {
+    "cls": "content display-pop",
+    "id": null
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-b01-elenco.shtml": {
+  "concept": "b",
+  "promo": false,
+  "bg": "01",
+  "tema": "dark",
+  "h1": "Poste Delivery Standard",
+  "sub": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Pacchi",
+   "Poste Delivery Standard"
+  ],
+  "advCls": "abstract-advantage pt-3",
+  "template": "elenco",
+  "voci": [
+   "Scelta tra diversi formati 5, 10, 20, 30, 40, 50 30, 40, 50 e 100 Lettere di Vettura",
+   "Risparmio se ne acquisti di più",
+   "Restituzione gratuita in caso di mancata consegna",
+   "Giacenza di 15 giorni"
+  ],
+  "priceInfo": "A partire da",
+  "priceValue": "250",
+  "priceSup": "mila",
+  "priceCur": "€",
+  "priceSub": "fino al 31/12/2016",
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-b02-elenco-np.shtml": {
+  "concept": "b",
+  "promo": false,
+  "bg": "01",
+  "tema": "dark",
+  "h1": "Poste Delivery Standard",
+  "sub": "Spedire fino a 20 kg in tutta Italia, in 4 giorni? Ordinaria amministrazione.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "advCls": "abstract-advantage pt-3",
+  "template": "elenco-np",
+  "voci": [
+   "Scelta tra diversi formati (5, 10, 20, 30, 40, 50 30, 40, 50 e 100) Lettere di Vettura",
+   "Risparmio se ne acquisti di più",
+   "Restituzione gratuita in caso di mancata consegna",
+   "Giacenza di 15 giorni"
+  ],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Spedisci online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-b content-bg mode-dark bg-color-custom-01 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-b03-tabella.shtml": {
+  "concept": "b",
+  "promo": false,
+  "bg": "04",
+  "tema": "light",
+  "h1": "Creami EXTRA WOW 50",
+  "sub": "La convenienza si fa WOW",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "advCls": "abstract-advantage abstract-advantage-list pt-3",
+  "template": "tabella",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": "6",
+  "priceSup": ",99",
+  "priceCur": "€",
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-b content-bg mode-light bg-color-custom-04 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-b04-boxed.shtml": {
+  "concept": "b",
+  "promo": false,
+  "bg": "02",
+  "tema": "light",
+  "h1": "Creami Extra wow 50",
+  "sub": "Lorem ipsum dolor sit, amet consectetur adipisicing elit.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "advCls": "abstract-advantage pt-2 pt-sm-3",
+  "template": "base",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-b content-bg mode-light bg-color-custom-02 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ },
+ "scheda-concept-b05-base.shtml": {
+  "concept": "b",
+  "promo": true,
+  "bg": "05",
+  "tema": "light",
+  "h1": "PosteMobile Creami WOW",
+  "sub": "300 GIGA a 8,99€ - Chiamate e SMS a 18cent/min/SMS. Esclusiva online.",
+  "breadcrumb": [
+   "Home privati",
+   "Offerte voce e internet",
+   "Creami Extra wow 50"
+  ],
+  "advCls": "abstract-advantage",
+  "template": "base",
+  "voci": [],
+  "priceInfo": null,
+  "priceValue": null,
+  "priceSup": null,
+  "priceCur": null,
+  "priceSub": null,
+  "cta": "Acquista online",
+  "blocchi": [
+   {
+    "cls": "content display-pop concept-b mode-promo content-bg mode-light bg-color-custom-05 mb-2 mb-sm-5",
+    "id": "content-abstract"
+   },
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-main"
+   }
+  ],
+  "include": [
+   "pills-light-description-02"
+  ]
+ }
+}

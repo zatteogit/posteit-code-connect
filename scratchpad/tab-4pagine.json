@@ -1,0 +1,294 @@
+{
+ "__tab_conti.html": {
+  "375": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 351,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "768": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 720,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "1024": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 940,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "1200": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 1140,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ]
+ },
+ "__tab_carte.html": {
+  "375": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 351,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "768": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 720,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "1024": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 940,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ],
+  "1200": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 1140,
+    "h": 75.64,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 445.8,
+    "largh": [
+     151.2,
+     128.8,
+     165.8
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x"
+   }
+  ]
+ },
+ "__tab_gloss.html": {
+  "375": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs justify-content-between",
+    "w": 351,
+    "h": 73.84,
+    "just": "space-between",
+    "pad": "4px 0px 24px",
+    "n": 26,
+    "somma": 1371.81,
+    "largh": [
+     52.8,
+     52.4,
+     53.6,
+     53.5,
+     51.6,
+     51.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "768": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs justify-content-between",
+    "w": 720,
+    "h": 73.84,
+    "just": "space-between",
+    "pad": "4px 0px 24px",
+    "n": 26,
+    "somma": 1371.81,
+    "largh": [
+     52.8,
+     52.4,
+     53.6,
+     53.5,
+     51.6,
+     51.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "1024": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs justify-content-between",
+    "w": 940,
+    "h": 73.84,
+    "just": "space-between",
+    "pad": "4px 0px 24px",
+    "n": 26,
+    "somma": 1371.81,
+    "largh": [
+     52.8,
+     52.4,
+     53.6,
+     53.5,
+     51.6,
+     51.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "1200": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs justify-content-between",
+    "w": 1140,
+    "h": 73.84,
+    "just": "space-between",
+    "pad": "4px 0px 24px",
+    "n": 26,
+    "somma": 1371.81,
+    "largh": [
+     52.8,
+     52.4,
+     53.6,
+     53.5,
+     51.6,
+     51.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ]
+ },
+ "__tab_doc.html": {
+  "375": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 351,
+    "h": 73.84,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 377.91,
+    "largh": [
+     103.6,
+     125.9,
+     148.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "768": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 720,
+    "h": 73.84,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 377.91,
+    "largh": [
+     103.6,
+     125.9,
+     148.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "1024": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 940,
+    "h": 73.84,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 377.91,
+    "largh": [
+     103.6,
+     125.9,
+     148.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ],
+  "1200": [
+   {
+    "cls": "nav nav-tabs default-nav-tabs",
+    "w": 1140,
+    "h": 73.84,
+    "just": "normal",
+    "pad": "4px 0px 24px",
+    "n": 3,
+    "somma": 377.91,
+    "largh": [
+     103.6,
+     125.9,
+     148.4
+    ],
+    "contenitore": "default-nav-tabs-container scroll-content-x mode-center"
+   }
+  ]
+ }
+}

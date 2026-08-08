@@ -1,0 +1,1270 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+
+===== p.1 =====
+1
+COM/Digital Media – lug-26
+POSTE.IT
+LINEA GUIDA  ASSET GRAFICI
+
+===== p.2 =====
+Questo documento fornisce una panoramica essenziale sugli asset grafici 
+del sito poste.it, con l’obiettivo di tracciare una linea guida per chi realizza
+le grafiche di banner e card.
+SCOPO DEL DOCUMENTO
+•
+INTRODUZIONE
+•
+STILE
+•
+COMPONENTI
+CONTENUTI
+Card Reactive
+Card Picture
+Card Comparison
+Card Detailed BG
+Card Detailed BG Simulatore
+Card Pills Showcase
+Card Trendy
+Card Banner Campaign Alfa
+Indice componenti
+Banner carousel
+Intro Concept B
+Intro Concept A
+Intro Concept A Promo
+Concetti chiave
+Nomenclatura
+
+===== p.3 =====
+CONCETTI CHIAVE
+
+===== p.4 =====
+4
+COM/Digital Media – lug-26
+INTRODUZIONE | CONCETTI CHIAVE | BREAKPOINT
+I breakpoint sono usati nel responsive design per definire come il layout del sito cambierà a seconda della dimensione dello schermo 
+del dispositivo. Bootstrap 3, il framework usato per il nostro kit grafico, utilizza questi tagli:
+Smartphone
+Dispositivi con larghezza dello 
+schermo inferiore a 768px. Ad 
+esempio, telefoni cellulari in 
+orientamento portrait (verticale) 
+e landscape (orizzontale).
+Small desktop
+Dispositivi con larghezza dello 
+schermo compresa tra 992px e 
+1199px. Ad esempio, tablet in 
+orientamento landscape e 
+piccoli desktop/laptop.
+Tablet
+Dispositivi con larghezza dello 
+schermo compresa tra 768px e 
+991px. Ad esempio, tablet in 
+orientamento portrait.
+Questo è il breakpoint che, 
+secondo le statistiche d’uso, è 
+meno visualizzato.
+Desktop
+Dispositivi con larghezza dello 
+schermo superiore a 1200px. Ad 
+esempio, schermi desktop.
+
+===== p.5 =====
+5
+COM/Digital Media – lug-26
+INTRODUZIONE | CONCETTI CHIAVE | COMPONENTI
+Gli asset grafici presenti su poste.it possono essere raggruppati a seconda del componente UI al quale appartengono.
+Card
+Componente grafico che presenta un 
+blocco di contenuto in modo sintetico 
+e visivamente accattivante. Può 
+includere immagini, titoli, testi e 
+pulsanti di azione. Le card sono 
+versatili e possono essere utilizzate 
+in vari contesti, con adattamenti a 
+seconda delle necessità specifiche 
+del layout.
+Intro
+Sezione introduttiva che mette in 
+evidenza le informazioni chiave di una 
+pagina. Può essere strutturata in diversi 
+modi, come elenchi puntati, tabelle o 
+descrizioni testuali, per 
+introdurre il contenuto principale.
+A differenza dei banner, le intro possono 
+espandersi in altezza per adattarsi alla 
+quantità di contenuto.
+Banner carousel
+Componente che visualizza in testa alla 
+pagina una serie di contenuti in 
+sequenza, con ciascuna slide che 
+contiene immagini, testi e pulsanti. 
+Mantiene una dimensione fissa in 
+altezza indipendentemente dal 
+contenuto.
+
+===== p.6 =====
+6
+COM/Digital Media – lug-26
+INTRODUZIONE | CONCETTI CHIAVE | FOCUS AREA
+Per garantire la visibilità del soggetto della creatività su tutti i device, per alcuni asset grafici il designer dovrà considerare una specifica 
+focus area intorno alla porzione dell’immagine che deve essere sempre visualizzata, in qualsiasi breakpoint.
+ASSET
+Asset esportato correttamente. È stata applicata 
+la maschera e il soggetto è correttamente 
+inquadrato nell’area focus.
+RISULTATO FINALE
+GUIDELINE
+Esempio su breakpoint XS (smartphone)
+■ Esempio Area focus
+■ Esempio maschera
+
+===== p.7 =====
+7
+COM/Digital Media – lug-26
+INTRODUZIONE | NOMENCLATURA
+È fondamentale che per il nome dei file esportati venga rispettata la seguente nomenclatura.
+<nomeComponente>-<nomeAsset>-<descrizione>@<scala>.<estensione>
+<nomeComponente> il componente UI a cui l'asset è associato (es. "conceptB», "cardPicture", ecc.).
+<nomeAsset> 
+il tipo specifico di asset (es. "sfondo", "soggetto", ecc.). Facoltativo in caso di asset unico.
+<descrizione> 
+il contenuto specifico dell'asset (es. "postepayEstate", "promoFebbPacchi", ecc.), a discrezione dell’editor.
+@<scala>  
+la definizione della versione (es. "@2x"). Se non specificato, si assume sia @1x.
+.<estensione> 
+rappresenta il formato del file (es. ".webp", ".svg").
+Esempi:
+cardPicture-orizzontale-postepayEstate@2x.webp 
+conceptB-soggettoXS-promo300Digital@2x.jpg cardReactive-
+RCAutoNov22@2x.webp
+cardPicture-estesa-postepayEstate@2x.webp 
+ 
+conceptB-sfondo-promo300Digital.svg 
+cardReactive-
+RCAutoApr24@2x.webp
+… 
+ 
+ 
+ 
+ 
+… 
+ 
+ 
+ 
+…
+pillsShowcase-verticaleBasso-appBancoPosta.webp
+
+===== p.8 =====
+STILE
+
+===== p.9 =====
+9
+STILE | MOOD
+Coerenza visiva e inclusività
+Il design di Poste.it è commerciale ma rassicurante, 
+trasmettendo fiducia e chiarezza in linea con l’identità di 
+Poste Italiane. Le immagini e le grafiche devono supportare 
+il contenuto senza distogliere l’attenzione, mantenendo un 
+layout leggero ed equilibrato.
+Oltre all’estetica, è essenziale garantire un design inclusivo 
+e accessibile a tutti. Prestiamo attenzione alla leggibilità del 
+testo, assicurando un buon contrasto con lo sfondo, e 
+scegliamo immagini semplici per evitare barriere visive. Un 
+design chiaro e accessibile è un design efficace.
+Per approfondire: https://www.w3.org/WAI/tutorials/images/
+
+===== p.10 =====
+10
+STILE | MOOD
+
+===== p.11 =====
+11
+COM/Digital Media – lug-26
+STILE | PALETTE
+BRAND
+UI
+Le immagini devono sempre 
+rispettare l’equilibrio cromatico del 
+sito. 
+È importante che non ci siano 
+conflitti visivi con i colori istituzionali, 
+in particolare con l’header giallo, che 
+incornicia le hero. Che si usino per le 
+immagini colori neutri o che creino 
+contrasto, va sempre ricercata una 
+coerenza cromatica che aiuti a far 
+risaltare i contenuti principali.
+
+===== p.12 =====
+COMPONENTI
+
+===== p.13 =====
+13
+COMPONENTI | INDICE | HOME PAGE
+BANNER CAROUSEL
+17
+CARD PICTURE
+39
+BANNER CAMPAIGN ALFA
+53
+CARD TRENDY
+50
+
+===== p.14 =====
+14
+COMPONENTI | INDICE | PAGINA DI GAMMA
+INTRO
+Concept A
+Concept A Promo
+29
+33
+CARD DETAILED BG
+44
+
+===== p.15 =====
+15
+COMPONENTI | INDICE | PAGINA PRODOTTO
+INTRO
+Concept B
+Concept A
+Concept A PROMO
+21
+29
+33
+BANNER CAMPAIGN ALFA
+53
+PILLS SHOWCASE
+47
+38
+CARD
+Reactive
+Picture
+Comparison
+39
+42
+
+===== p.16 =====
+16
+COMPONENTI | INDICE | PAGINA LANDING
+BANNER CAMPAIGN ALFA
+53
+PILLS SHOWCASE
+47
+38
+CARD
+Reactive
+Picture
+39
+BANNER CAROUSEL
+17
+
+===== p.17 =====
+17
+COMPONENTI | BANNER CAROUSEL
+I banner carousel sono presenti 
+nei template home page e 
+landing.
+Sono una sequenza paginata di 
+intro concept B.
+BANNER CAROUSEL
+p. 21
+
+===== p.18 =====
+18
+La vetrina più 
+importante.
+Il Banner Carousel sfrutta un 
+approccio multilayer, offrendo 
+profondità visiva e massima 
+adattabilità.
+COMPONENTI | BANNER CAROUSEL
+•
+Il carousel mostra in 
+sequenza paginata una serie 
+di creatività realizzate nel 
+formato intro concept B.
+p. 21
+
+===== p.19 =====
+19
+COMPONENTI | INTRO
+INTRO
+Valorizzare il 
+messaggio 
+commerciale con la 
+comunicazione visiva.
+Le Intro sono progettate per creare 
+un impatto comunicativo 
+immediato, utilizzando immagini 
+accattivanti e elementi grafici di 
+supporto commerciale. 
+L’intro deve catturare l’attenzione 
+dell’utente, senza però sovrastare il 
+contenuto stesso. Immagini, testi e 
+grafica lavorano insieme per 
+accompagnare in modo armonioso 
+le informazioni principali.
+
+===== p.20 =====
+20
+COMPONENTI | INTRO
+A
+Intro Concept A e A PROMO
+Sono usate in:
+•
+Pagine prodotto
+•
+Pagine gamma di prodotti
+B
+Intro Concept B
+È usata in:
+•
+Pagine prodotto di maggiore rilevanza commerciale
+•
+Nelle home e nelle landing page, all’interno del
+Banner Carousel
+
+===== p.21 =====
+21
+Profondità e 
+versatilità
+Anche la Intro Concept B 
+sfrutta un approccio multilayer. 
+La sua struttura garantisce una 
+resa ottimale su qualsiasi 
+dispositivo, mantenendo un 
+layout dinamico e coerente.
+COMPONENTI | INTRO CONCEPT B
+INTRO
+CONCEPT B
+
+===== p.22 =====
+22
+COM/Digital Media – lug-26
+•
+La composizione grafica è 
+costituita da più layer 
+sovrapposti
+•
+L’immagine è ancorata
+al vertice basso-sinistro.
+La realizzazione del
+Concept B necessita di
+4 asset immagine
+•
+Il testo può essere nero su 
+sfondi chiari, o bianco su sfondi 
+scuri
+COMPONENTI | INTRO CONCEPT B
+•
+Viene usata nella parte introduttiva 
+delle pagine prodotto
+
+===== p.23 =====
+23
+COM/Digital Media – lug-26
+•
+Nel caso di soggetto con sfondo 
+fotografico, la foto dovrà essere 
+necessariamente mascherata e 
+bisognerà prestare attenzione allo 
+spazio del soggetto dal bordo 
+destro e alla parte di immagine 
+oltre la piega orizzontale 
+COMPONENTI | INTRO CONCEPT B | ESEMPIO CON SFONDO FOTOGRAFICO «PROMO»
+Il semicerchio utilizzato per inserire la 
+creatività fotografica ed il parziale scontorno 
+sono solamente un esempio delle varie 
+soluzioni che potranno essere utilizzate a 
+discrezione del grafico.
+
+===== p.24 =====
+24
+COM/Digital Media – lug-26
+ASSET 1 di 4 – Soggetto LG
+→ Formato:
+     webp @2x trasparente
+     1160min*940  sRGB
+Asset esportato correttamente
+naming del file:
+       conceptB-soggettoLg-ipsum@2x.webp
+■ Dimensioni:
+    580(min) - 940(max) *470 px (@1x)
+L’immagine può estendersi a destra oltre la 
+dimensione minima: l’extra verrà visualizzato alle 
+dimensioni più larghe (large desktop).
+■ Area focus: alto-sx
+    404*448 px
+    X 0    Y 0
+ASSET 2 di 4 – Soggetto MD
+■ Dimensioni:
+    580*470 px (@1x)
+■ Area focus: alto-sx
+    394*435 px
+    X 0    Y 0
+Asset esportato correttamente
+→ Formato:
+     webp @2x trasparente
+     1160*940 px sRGB
+naming del file:
+       conceptB-soggettoMd-ipsum@2x.webp
+COMPONENTI | INTRO CONCEPT B | CON SOGGETTO SCONTORNATO
+
+===== p.25 =====
+25
+COM/Digital Media – lug-26
+ASSET 3 di 4 – Soggetto XS
+■ Dimensioni:
+    767*270 px (@1x)
+■ Area focus: alto-cx
+    345*243px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     trasparente
+     1534*540 px  sRGB
+Asset esportato 
+correttamente
+naming del file:
+conceptB-soggettoXs-ipsum@2x.webp
+ASSET 4 di 4 – Background
+■ Dimensioni:
+    4096*470 px
+→ Formato:
+     SVG
+naming del file:
+       conceptBbackground-coloretesto-ipsum.svg
+■ #1A1C1E
+□  #FFFFFF
+IMPORTANTE  Il colore di sfondo scelto, che può essere anche una 
+sfumatura esclusivamente verticale, deve garantire per accessibilità un 
+contrasto di 4.5:1 con i possibili colori del testo a corredo, ovvero:
+Il colore che l’editore dovrà utilizzare per il testo deve essere specificato 
+nel naming dell’asset.
+Il contrasto è verificabile con diversi tool, come:
+https://webaim.org/resources/contrastchecker
+COMPONENTI | INTRO CONCEPT B | CON SOGGETTO SCONTORNATO
+
+===== p.26 =====
+26
+COM/Digital Media – lug-26
+ASSET 1 – Soggetto LG
+→ Formato:
+     webp @2x trasparente
+     1880min*940  sRGB
+Asset esportato correttamente
+naming del file:
+       conceptB-soggettoLg-ipsum@2x.webp
+■ Dimensioni:
+    940(min) *470 px (@1x)
+L’immagine può estendersi a destra oltre la 
+dimensione minima: l’extra verrà visualizzato 
+alle dimensioni più larghe.
+■ Area focus: alto-sx
+    404*448 px
+    X 0    Y 0
+ASSET 2 – Soggetto MD
+■ Dimensioni:
+    580*470 px (@1x)
+■ Area focus: alto-sx
+    394*435 px
+    X 0    Y 0
+Asset esportato correttamente
+→ Formato:
+     webp @2x trasparente
+     1160*940 px sRGB
+naming del file:
+       conceptB-soggettoMd-ipsum@2x.webp
+COMPONENTI | INTRO CONCEPT B | CON SFONDO FOTOGRAFICO
+È possibile sfruttare la trasparenza e 
+uscire dai bordi della maschera scelta 
+(nb.Il semicerchio è solo un esempio), 
+non eccedendo comunque le dimensioni 
+indicate.
+
+===== p.27 =====
+27
+COM/Digital Media – lug-26
+ASSET 3 – Soggetto XS
+■ Dimensioni:
+    767*270 px (@1x)
+■ Area focus: alto-cx
+    345*243px
+    X 211   Y 0
+→ Formato:
+     webp @2x
+     trasparente
+     1534*540 px  sRGB
+Asset esportato 
+correttamente
+naming del file:
+conceptB-soggettoXs-ipsum@2x.webp
+ASSET 4 – Background
+■ Dimensioni:
+    4096*470 px
+→ Formato:
+     SVG
+naming del file:
+       conceptB-background-ipsum.svg
+■ #1A1C1E
+□  #FFFFFF
+IMPORTANTE  Il colore di sfondo scelto, che può essere anche una 
+sfumatura, deve garantire per accessibilità un contrasto di 4.5:1 con i 
+possibili colori del testo a corredo, ovvero:
+Il contrasto è verificabile con diversi tool, come:
+https://webaim.org/resources/contrastchecker
+COMPONENTI | INTRO CONCEPT B | CON SFONDO FOTOGRAFICO
+
+===== p.28 =====
+28
+COM/Digital Media – lug-26
+Su tutti gli asset e in maniera 
+indipendente, è possibile 
+inserire uno sfondo sagomato 
+o altri particolari in background
+SÌ
+COMPONENTI | INTRO CONCEPT B | CONSIGLI DI APPLICAZIONE
+La maschera applicata 
+può essere di qualsiasi 
+forma, armonizzata con 
+l’immagine
+SÌ
+Il colore di sfondo deve essere 
+scelto a seconda del tema (chiaro 
+o scuro) e seguendo criteri di 
+contrasto accessibili, in accordo 
+con il colore del testo.
+NO
+Le immagini tagliate sul lato 
+superiore possono essere usate 
+sempre per la home page.
+Nelle pagine interne, il testo a 
+corredo deve essere minimo, 
+per evitarne il distacco inestetico 
+dall’header della pagina.
+ATTENZIONE
+
+===== p.29 =====
+29
+Chiudere il cerchio: 
+coerenza visiva tra 
+desktop e mobile
+La intro Concept A inscrive 
+l’immagine in un cerchio sia su 
+desktop che su smartphone, 
+garantendo uniformità e coerenza.
+Il formato circolare crea un
+focus chiaro sul soggetto, 
+indipendentemente dal 
+dispositivo utilizzato.
+COMPONENTI | INTRO CONCEPT A
+INTRO CONCEPT A
+
+===== p.30 =====
+30
+COM/Digital Media – lug-26
+•
+Le immagini – fotografiche o con 
+l’aggiunta di elementi illustrativi – 
+sono inserite in un «balloon».
+COMPONENTI | INTRO CONCEPT A
+•
+È presente un background circolare di 
+colore celeste (#F2F8FF), parte dello 
+sfondo del componente, da non produrre.
+La realizzazione del
+Concept A necessita di
+1 asset immagine
+•
+Viene usata nell’introduzione delle 
+pagine foglia o gamma di prodotto
+
+===== p.31 =====
+31
+COM/Digital Media – lug-26
+COMPONENTI | INTRO CONCEPT A
+ASSET UNICO
+■ Dimensioni:
+    526*526 px (@1x)
+■ Area focus: alto-sx
+    377*303 px
+    X 45    Y 87
+→ Formato:
+     webp @2x trasparente
+     1052*1052 px
+       sRGB
+Asset esportato correttamente
+naming del file:
+       conceptA-ipsum@2x.webp
+
+===== p.32 =====
+32
+COM/Digital Media – lug-26
+COMPONENTI | INTRO CONCEPT A
+Consigli di applicazione
+È possibile sfruttare la 
+trasparenza e uscire dai bordi 
+della maschera, non 
+eccedendo comunque le 
+dimensioni indicate.
+SÌ
+Il soggetto non va mai tagliato 
+dalla maschera
+NO
+Il soggetto non va mascherato 
+o inserito totalmente nei limiti 
+dell’area focus
+NO
+
+===== p.33 =====
+33
+COMPONENTI | INTRO CONCEPT A PROMO
+Semplicità e 
+funzionalità,
+a prima vista.
+Su desktop, la Intro concept A 
+Promo iscrive in un cerchio 
+(«balloon») la creatività, per 
+inquadrare in modo efficace il 
+soggetto e creare un impatto visivo 
+immediato.
+Su smartphone, l’immagine è in 
+formato orizzontale, per evitare di 
+spingere troppo in basso il 
+contenuto della pagina.
+INTRO
+CONCEPT A PROMO
+
+===== p.34 =====
+34
+COM/Digital Media – lug-26
+COMPONENTI | INTRO CONCEPT A PROMO
+•
+Su smartphone (XS) viene applicata dal 
+componente una sagoma ellittica al bordo inferiore
+•
+Viene usata nell’introduzione delle 
+pagine foglia o gamma di prodotto
+•
+È presente un background circolare di 
+colore celeste (#F2F8FF), parte dello 
+sfondo del componente, da non produrre.
+La realizzazione del
+Concept A Promo
+necessita di
+2 asset immagine
+
+===== p.35 =====
+35
+COM/Digital Media – lug-26
+COMPONENTI | INTRO CONCEPT A PROMO
+ASSET 1 di 2 – Soggetto SM
+■ Dimensioni:
+    526*526 px (@1x)
+■ Area focus: alto-sx
+    377*303 px
+    X 45    Y 87
+→ Formato:
+     webp @2x trasparente
+     1052*1052 px  sRGB
+       
+Asset esportato correttamente
+naming del file:
+       conceptAPromo-ipsum@2x.webp
+ASSET 2 di 2 – Soggetto XS
+■ Dimensioni:
+    767*270 px (@1x)
+■ Area focus: alto-cx
+    345*243px
+    X 212   Y 0
+→ Formato:
+     webp @2x
+     1534*540 px  sRGB
+Asset esportato 
+correttamente
+naming del file:
+conceptAPromo-soggettoXs-ipsum@2x.webp
+
+===== p.36 =====
+36
+COM/Digital Media – lug-26
+Consigli di applicazione
+È possibile sfruttare la 
+trasparenza e uscire dai bordi 
+della maschera, non 
+eccedendo comunque le 
+dimensioni indicate.
+SÌ
+Il soggetto non va mai tagliato 
+dalla maschera
+NO
+Il soggetto non va mascherato 
+secondo l’area focus
+NO
+Il soggetto deve essere 
+compreso interamente 
+nell’area focus
+NO
+COMPONENTI | INTRO CONCEPT A PROMO
+
+===== p.37 =====
+37
+COMPONENTI | CARD
+CARD
+Organizzazione dei 
+contenuti in blocchi 
+accattivanti e sintetici.
+Le card aiutano a scandire il ritmo 
+visivo delle pagine. Possono 
+contenere immagini, titoli, testi e 
+pulsanti di azione. La loro 
+versatilità ne permette l’utilizzo in 
+diversi contesti, adattandosi al 
+layout della pagina in cui sono 
+inserite.
+È fondamentale che le immagini 
+all’interno delle card non vengano 
+tagliate e che l’intera composizione 
+sia visibile su tutti i dispositivi, 
+rispettando le indicazioni presenti 
+in questo documento.
+
+===== p.38 =====
+38
+COM/Digital Media – lug-26
+•
+Vengono applicati bordi 
+arrotondati dal codice
+OVERVIEW
+•
+Al ridimensionarsi della card, 
+l’immagine scala e viene 
+sempre mostrata per intero, 
+mai tagliata
+■ Dimensioni:
+    743*360 px (@1x)
+    Area focus: n/a
+→ Formato:
+     webp @2x
+     1486*720 px  sRGB
+     
+Asset esportato correttamente
+naming del file:
+       card-reactive-ipsum@2x.webp
+ASSET UNICO
+COMPONENTI | CARD | REACTIVE
+L’immagine viene sempre 
+mostrata per intero, mai tagliata
+La realizzazione della
+card necessita di
+1 asset immagine
+
+===== p.39 =====
+39
+COM/Digital Media – lug-26
+OVERVIEW
+ASSET 1 – Orizzontale
+COMPONENTI | CARD | PICTURE
+•
+Nelle versioni orizzontale ed 
+estesa, al restringersi della 
+card l’immagine non scala, 
+il soggetto rimane delle 
+stesse dimensioni e al 
+centro della scena. 
+■ Dimensioni:
+    556*275 px (@1x)
+■ Area focus: centro alto
+    456*212px
+    X 50   Y 0
+→ Formato:
+     webp @2x
+     1112*550 px
+       sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardPicture-orizzontale-ipsum@2x.webp
+•
+Vengono applicati bordi 
+arrotondati dal codice
+La realizzazione della
+card necessita di
+3 asset immagine
+
+===== p.40 =====
+40
+COM/Digital Media – lug-26
+ASSET 2 - Verticale
+ASSET 3 – Estesa
+COMPONENTI | CARD | PICTURE
+■ Dimensioni:
+    743*195 px (@1x)
+■ Area focus: centro alto
+    274*185px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     1486*390 px
+       sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardPicture-estesa-ipsum@2x.webp
+■ Dimensioni:
+    160*280 px (@1x)
+■ Area focus: alto sx
+    150*186px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     320*560 px sRGB
+     
+Asset esportato correttamente
+naming del file:
+       cardPicture-verticale-ipsum@2x.webp
+
+===== p.41 =====
+41
+COM/Digital Media – lug-26
+COMPONENTI | CARD | PICTURE
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti 
+dell’area focus.
+NO
+È possibile inserire composizioni 
+grafiche o fotografiche diverse 
+per ogni asset
+SÌ
+
+===== p.42 =====
+42
+COM/Digital Media – lug-26
+OVERVIEW
+•
+Sono usate sempre in 
+relazione ad altre card 
+contigue, per la 
+comparazione sinottica di 
+prodotti e servizi.
+ASSET UNICO
+COMPONENTI | CARD | COMPARISON
+•
+Vengono applicati bordi 
+arrotondati dal codice
+■ Dimensioni:
+    743*195 px (@1x)
+■ Area focus: centro
+    274*195px
+    X 235   Y 0
+→ Formato:
+     webp @2x
+     1486*390 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardComparison-ipsum@2x.webp
+•
+Al restringersi della card 
+l’immagine non scala,
+il soggetto rimane delle 
+stesse dimensioni, al centro.
+La realizzazione della
+card necessita di
+1 asset immagine
+
+===== p.43 =====
+43
+COM/Digital Media – lug-26
+COMPONENTI | CARD | COMPARISON
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti 
+dell’area focus.
+NO
+I soggetti delle card comparison 
+adiacenti non devono essere 
+incoerenti fra loro
+ATTENZIONE
+
+===== p.44 =====
+44
+COM/Digital Media – lug-26
+OVERVIEW
+COMPONENTI | CARD | DETAILED BG
+•
+Nella variante estesa, al 
+restringersi/allargarsi della 
+card l’immagine non scala, 
+il soggetto rimane delle 
+stesse dimensioni e al 
+centro della scena.
+•
+Nella variante verticale, 
+l’immagine viene scoperta a 
+seconda della quantità di 
+contenuto.
+L’area focus può rimanere 
+ancorata in alto (default), al 
+centro o in basso.
+È importante specificare la 
+posizione del focus al 
+momento della consegna 
+dell’immagine.
+•
+Avendo diversi layout, 
+necessita di più asset 
+immagine (2)
+•
+Vengono applicati bordi 
+arrotondati dal codice
+
+===== p.45 =====
+45
+COM/Digital Media – lug-26
+ASSET 1 di 2: Estesa
+COMPONENTI | CARD | DETAILED BG
+■ Dimensioni:
+    743*285 px (@1x)
+■ Area focus: cx
+    334*275px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     1486*570 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardDetailedBG-estesa-ipsum@2x.webp
+■ Dimensioni:
+    310*500 px (@1x)
+■ Area focus:
+    291*258 px
+→ Formato:
+     webp @2x
+     620*1000(min) px
+       sRGB
+Asset esportato 
+correttamente
+naming del file:
+       cardDetailedBG-verticale-ipsum@2x.webp
+ASSET 2 di 2: Verticale
+Potrebbe essere necessaria   
+un’altezza maggiore in caso di 
+contenuti a corredo molto lunghi
+La realizzazione della
+card necessita di
+2 asset immagine
+
+===== p.46 =====
+46
+COM/Digital Media – lug-26
+COMPONENTI | CARD | DETAILED BG
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti 
+dell’area focus.
+NO
+È possibile inserire composizioni 
+grafiche o fotografiche diverse 
+per ogni asset
+SÌ
+
+===== p.47 =====
+47
+COM/Digital Media – lug-26
+ASSET 1 di 2: Estesa
+COMPONENTI | CARD | DETAILED BG SIMULATORE
+■ Dimensioni:
+    743*285 px (@1x)
+■ Area focus: cx
+    334*275px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     1486*570 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardDetailedBgSimulatore-estesa-ipsum@2x.webp
+■ Dimensioni:
+    310*800 px (@1x)
+■ Area focus:
+    291*258 px
+ASSET 2 di 2: Verticale
+Potrebbe essere necessaria   
+un’altezza maggiore in caso di 
+contenuti a corredo molto lunghi
+La realizzazione della
+card necessita di
+2 asset immagine
+275px
+291px
+258px
+800px
+310px
+→ Formato:
+     webp @2x
+     620*1600(min) px
+       sRGB
+Asset esportato 
+correttamente
+naming del file:
+       cardDetailedBGSimulatore-verticale-ipsum@2x.webp
+
+===== p.48 =====
+48
+COM/Digital Media – lug-26
+COMPONENTI | CARD | DETAILED BG
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti 
+dell’area focus.
+NO
+È possibile inserire composizioni 
+grafiche o fotografiche diverse 
+per ogni asset
+SÌ
+
+===== p.49 =====
+49
+COM/Digital Media – lug-26
+OVERVIEW
+COMPONENTI | CARD | PILLS SHOWCASE
+•
+Nella variante orizzontale, 
+come per la card picture, al 
+restringersi della card 
+l’immagine non scala,
+il soggetto rimane delle 
+stesse dimensioni, al centro
+•
+Nella variante verticale, 
+l’immagine viene scoperta a 
+seconda della quantità di 
+contenuto.
+L’area focus può rimanere 
+ancorata in alto (default), al 
+centro o in basso.
+È importante specificare 
+questo parametro al 
+momento della consegna 
+dell’immagine.
+•
+Vengono applicati bordi 
+arrotondati dal codice
+
+===== p.50 =====
+50
+COM/Digital Media – lug-26
+ASSET 1 di 2: Estesa
+COMPONENTI | CARD | PILLS SHOWCASE
+■ Dimensioni:
+    743*285 px (@1x)
+■ Area focus: alto cx
+    334*275 px
+    X 204   Y 0
+→ Formato:
+     webp @2x
+     1486*570 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+pillsShowcase-estesa-ipsum@2x.webp
+■ Dimensioni:
+    310*650 px (@1x)
+Potrebbe essere necessaria   
+un’altezza maggiore in caso di 
+contenuti a corredo molto lunghi
+■ Area focus:
+    278*270 px
+→ Formato:
+     webp @2x
+     620*1300(min) px
+       sRGB
+     
+Asset esportato 
+correttamente
+naming del file:
+       pillsShowcase-verticale-ipsum@2x.webp
+ASSET 2 di 2: Verticale
+La realizzazione della
+card necessita di
+2 asset immagine
+
+===== p.51 =====
+51
+COM/Digital Media – lug-26
+COMPONENTI | CARD | PILLS SHOWCASE
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti 
+dell’area focus.
+NO
+È possibile inserire composizioni 
+grafiche o fotografiche diverse 
+per ogni asset
+SÌ
+Per l’asset verticale, è 
+necessario valutare anche la 
+posizione del blocco di testo 
+rispetto all’immagine
+ATTENZIONE
+
+===== p.52 =====
+52
+COM/Digital Media – lug-26
+COMPONENTI | CARD | TRENDY
+OVERVIEW
+•
+Nella variante orizzontale, i 
+contenuti e l’immagine di 
+primo piano sono affiancati.
+•
+Il testo e le call-to-action 
+vengono applicati sul 
+background
+•
+Vengono applicati bordi 
+arrotondati dal codice
+•
+Il testo può essere nero su sfondi 
+chiari, e bianco su sfondi scuri
+
+===== p.53 =====
+53
+COM/Digital Media – lug-26
+COMPONENTI | CARD | TRENDY
+ASSET 1 di 2 – Soggetto
+■ Dimensioni:
+    520*360 px (@1x)
+   Area focus: n/a
+→ Formato:
+     webp @2x
+     trasparente
+     1040*720 px  sRGB
+Asset esportato 
+correttamente
+naming del file:
+cardTrendy-soggetto-ipsum@2x.webp
+ASSET 2 di 2 – Background
+→ Formato:
+     webp
+     trasparente
+     1138*1138 px  sRGB
+naming del file:
+       cardTrendy-background-ipsum.webp
+■ #1A1C1E
+□  #FFFFFF
+IMPORTANTE  Il colore di sfondo scelto, che può essere anche una 
+sfumatura e avere una texture, deve garantire per accessibilità un 
+contrasto di 4.5:1 con i possibili colori del testo a corredo, ovvero:
+Il contrasto è verificabile con diversi tool, come:
+https://webaim.org/resources/contrastchecker
+■ Dimensioni:
+    1138*1138 px 
+■ Area focus: basso sx
+    334*360 px
+L’immagine viene sempre 
+mostrata per intero, mai 
+tagliata
+La realizzazione della
+card necessita di
+2 asset immagine
+
+===== p.54 =====
+54
+COM/Digital Media – lug-26
+COMPONENTI | CARD | TRENDY
+Consigli di applicazione
+Il colore di sfondo deve essere 
+scelto a seconda del tema (chiaro 
+o scuro) e seguendo criteri di 
+contrasto accessibili, in accordo 
+con il colore del testo.
+NO
+Per evitare discontinuità 
+evidenti fra gli sfondi, è 
+preferibile usare soggetti 
+scontornati.
+ATTENZIONE
+Non usare soggetti tagliati 
+lateralmente o in alto.
+NO
+
+===== p.55 =====
+55
+COM/Digital Media – lug-26
+COMPONENTI | CARD | BANNER CAMPAIGN ALFA
+OVERVIEW
+•
+Al ridimensionamento 
+l’immagine scala:
+è dunque sempre 
+visualizzata per intero 
+e mai tagliata
+•
+Su smartphone (variante 
+estesa), l’immagine è posta 
+sopra i contenuti.
+•
+Vengono applicati bordi 
+arrotondati dal codice
+•
+Nella versione orizzontale al 
+restringersi della card 
+l’immagine non si 
+ridimensiona, il soggetto 
+rimane delle stesse 
+dimensioni e posizionato
+al centro
+
+===== p.56 =====
+56
+COM/Digital Media – lug-26
+COMPONENTI | CARD | BANNER CAMPAIGN ALFA
+ASSET 1 di 2 - Orizzontale
+■ Dimensioni:
+    520*360 px (@1x)
+■ Area focus: cx
+    350x360px
+    X 85   Y 0
+→ Formato:
+     webp @2x
+     1040*720 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+bannerCampaignAlfa-orizzontale-ipsum@2x.webp
+ASSET 1 di 2 - Estesa
+■ Dimensioni:
+    743x360 px (@1x)
+   Area focus: n/a
+→ Formato:
+     webp @2x
+     1486*720 px sRGB
+Asset esportato 
+correttamente
+naming del file:
+bannerCampaignAlfa-estesa-ipsum@2x.webp
+Al ridimensionamento, 
+l’immagine scala e viene 
+sempre mostrata per intero, 
+mai tagliata
+La realizzazione della
+card necessita di
+2 asset immagine
+
+===== p.57 =====
+57
+COM/Digital Media – lug-26
+COMPONENTI | CARD | BANNER CAMPAIGN ALFA
+Consigli di applicazione
+Il soggetto della composizione 
+non deve uscire dai limiti dell’area 
+focus.
+NO
+
+===== p.58 =====
+

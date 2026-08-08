@@ -974,12 +974,58 @@ dai nomi di token di `Semantic`, `Theme` e `.Primitives`; i `semantic/typography
 - **Nessuna page `Template`.** Le pagine d'esempio sono **frame** in «Pagine di
   esempio» (decisione PR #1: sono composizioni, non componenti, ed escono da Code
   Connect). La page `Template`, vuota, è stata eliminata.
-- **Il vero componente di tier template manca**: `layout/page-shell` con tre slot
-  (intestazione, contenuto, footer), che si porti dietro i tre pezzi che nessun
-  componente disegna — skip link, `<main id="accessibility-anchor" tabindex="-1">`,
-  gli `<aside>` offcanvas. Lo dice `code-connect/pagine/README.md` ed è l'unica parte
-  dello scheletro davvero riusabile. In backlog.
+- ~~**Il vero componente di tier template manca**: `layout/page-shell`~~ ✅ **costruito
+  il 07/08**, insieme al resto del tier di layout che mancava — `layout/content`,
+  `layout/content-wrap` e `.atom/skip-link`. Sta sulla page **Template** (che esiste ed
+  era vuota), sezione «Layout di pagina». Gli `<aside>` offcanvas **non** ci stanno
+  dentro: sono sovrapposizioni, e si compongono con `Offcanvas/Default` sopra la pagina.
 - **`Backup` è temporanea**: muore quando finisce la conversione delle 24 pagine.
+
+> **Ciclo Showcase, aperto il 07/08 — governo in [`SHOWCASE.md`](SHOWCASE.md).** Lì
+> stanno i tredici gruppi dell'indice del kit (che è la tassonomia che «Pagine di
+> esempio» deve rispecchiare), lo scheletro misurato su **54 pagine su 54**, la
+> forma di `<main>` e del layer `.content` / `.content-wrap` / `.container`, i nove
+> token creati o corretti, e la prima pagina costruita. Tre cose da non ri-derivare:
+> gli **skip link sono due** (il terzo del README è un `<button>`, e la terza voce
+> esiste solo nell'`index.shtml` del kit); `<main>` tiene una **sequenza piatta** di
+> `.content` e `#content-main` è uno di quelli, non il loro genitore; a dipingere è
+> **sempre** il `.content-wrap`, mai il `.content` — tranne nelle intestazioni.
+
+> ## 🛑 Riapertura del Ciclo Showcase (08/08) — le 50 pagine sono **impaginate, non fatte**
+>
+> Il cancello di accettazione delle pagine d'esempio (`SHOWCASE.md` §3, punto 8:
+> *«screenshot a scala 1 del frame confrontato col kit renderizzato alla stessa
+> larghezza»*) **non è mai stato eseguito**. Al suo posto girava un confronto di altezze
+> — che è la **somma** di tutti i difetti di una pagina, quindi non ne nomina nessuno.
+> Rilievo dell'utente; verbale completo in `SHOWCASE.md` §4-novodecies.
+>
+> Il ciclo torna **aperto** con cinque voci, in quest'ordine:
+>
+> | # | voce | misura |
+> |---|---|---|
+> | 1 | **Cancello visivo sui 200 frame** | 50 pagine × 4 bande, affiancate al kit alla stessa larghezza. È lo strumento che decide *dove* misurare, non il verdetto |
+> | 2 | **Contenuti veri** | sei pagine al 33-55 % di testo di default: `scheda-default` 162/310, `brand` 88/176, `home` 84/155, `landing` 62/112, `premium` 62/143, `gamma` 48/146. Le undici concept sono a 0-4 |
+> | 3 | **Caroselli** | 28 istanze su 15 pagine, rese come pile invece che come file che scorrono |
+> | 4 | **Immagini per banda** | 82 asset su 20 pagine, con la partizione e il taglio giusti e la versione `@2x` — prima leggere [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md) |
+> | 5 | **Le due guardie di forma**, permanenti | stesso numero di blocchi `.content` (fuori su 4 pagine) e **stesso numero di immagini alle quattro bande** (fuori su 10) |
+>
+> **Le guardie del punto 5 vanno per prime**, perché si calcolano **senza il kit** e in una
+> chiamata sola: nel kit `<picture>` scambia la sorgente e non aggiunge elementi, quindi il
+> numero di immagini di una pagina è costante sulle quattro bande — verificato su tutte e 20
+> le pagine con immagini che scattano. In Figma `home` fa **30/36/28/28** e `brand`
+> **8/18/10/12**. *Quattro frame della stessa pagina che non contengono lo stesso numero di
+> immagini non sono la stessa pagina.*
+>
+> ⚠ **Trappola che invalida i censimenti già fatti su queste pagine**: `findAll` e
+> `findAllWithCriteria` **non attraversano gli SLOT** (0 contro 155 testi sul frame
+> `home · Homepage — lg`). Tutto il contenuto vive nello slot `Contenuto` di
+> `layout/page-shell`. Ogni conclusione del tipo «zero segnaposto» o «zero istanze di X»
+> presa con `find*` va rifatta con la ricorsione esplicita.
+>
+> **Due errori di metodo, che sono lo stesso errore**: `ASSET-GRAFICI.md` esisteva dal 06/08
+> e non è stato riletto (due giorni a misurare dal DOM una cosa già scritta nel repo), e la
+> regola del cancello visivo era già nella skill. *Un documento di progetto che non viene
+> riletto costa come non averlo.*
 
 ### Layout di pagina: già tokenizzato, non documentato
 

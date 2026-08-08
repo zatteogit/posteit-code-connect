@@ -1,0 +1,1319 @@
+{
+ "__tab_gloss.html": {
+  "375": {
+   "ul": {
+    "w": 351,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "414": {
+   "ul": {
+    "w": 390,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "600": {
+   "ul": {
+    "w": 576,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "767": {
+   "ul": {
+    "w": 743,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "768": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "900": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "991": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "992": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "1024": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "1199": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "1200": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "1334": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  },
+  "1440": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 26,
+   "li0": {
+    "w": 52.83,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 50.83,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 49.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ]
+  }
+ },
+ "__tab_doc.html": {
+  "375": {
+   "ul": {
+    "w": 351,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "414": {
+   "ul": {
+    "w": 390,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "600": {
+   "ul": {
+    "w": 576,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "767": {
+   "ul": {
+    "w": 743,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "768": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "900": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "991": {
+   "ul": {
+    "w": 720,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "992": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "1024": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "1199": {
+   "ul": {
+    "w": 940,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "1200": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "1334": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  },
+  "1440": {
+   "ul": {
+    "w": 1140,
+    "h": 73.84,
+    "paddingTop": "4px",
+    "paddingBottom": "24px",
+    "paddingLeft": "0px",
+    "marginBottom": "0px",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(26, 28, 30)",
+    "display": "flex",
+    "overflowX": "auto",
+    "flexWrap": "nowrap"
+   },
+   "nLi": 3,
+   "li0": {
+    "w": 103.64,
+    "h": 46.84,
+    "marginRight": "0px",
+    "marginBottom": "-1px"
+   },
+   "a0": {
+    "w": 101.64,
+    "h": 46.84,
+    "padding": "12px 20px",
+    "fontSize": "16px",
+    "lineHeight": "22.8571px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "display": "block",
+    "marginRight": "2px"
+   },
+   "aAtt": {
+    "w": 146.38,
+    "h": 46.84,
+    "color": "rgb(0, 71, 187)",
+    "borderBottomWidth": "0px",
+    "borderBottomColor": "rgb(0, 71, 187)",
+    "fontWeight": "600"
+   },
+   "etichette": [
+    "Persona",
+    "Previdenza",
+    "Beni e animali"
+   ]
+  }
+ }
+}
