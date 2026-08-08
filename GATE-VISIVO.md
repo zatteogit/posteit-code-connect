@@ -159,7 +159,7 @@ sovrapposizione). Il resto sta nei rapporti di sezione.
 | `vol-01` | xs | il blocco campi dell'accordion sborda a destra, il bottone «Avanti» finisce fuori vista |
 | `vol-01` | xs | «Prezzo al mese» si sovrappone a «L'offerta è attivabile fino al…» |
 | `form-02`, `form-privacy` | sm, xs | paragrafi ed etichette tagliati dal bordo destro invece di andare a capo |
-| `profilo` | tutte | colonna di testo larga ~40px: va a capo **carattere per carattere** |
+| ~~`profilo`~~ | ~~tutte~~ | ~~colonna di testo larga ~40px: va a capo **carattere per carattere**~~ — **CHIUSA l'08/08 (§10)**: non era una colonna stretta, era un blocco di **navbar** usato come blocco di pagina. Delta zero alle quattro bande |
 | `brand` | sm | prezzo della Card Detailed reso verticalmente, un carattere per riga |
 | `assistenza-home` | xs | «Domande frequenti», che il kit **nasconde** a xs, resta visibile e trabocca |
 
@@ -505,3 +505,106 @@ neutro («Titolo della card») oppure il testo che il kit rende più spesso in q
 punto — e solo il secondo migliora anche la fedeltà delle pagine, al prezzo di
 misurarlo sul kit famiglia per famiglia. Le sorgenti sono elencate qui sopra con id e
 conteggio: la misura è fatta, la scelta no.
+
+---
+
+## 10. `profilo`, la colonna da 1px — e il componente che si è smascherato da solo (08/08)
+
+Il §4 elencava, fra le sovrapposizioni, «`profilo`, tutte le bande: colonna di testo
+larga ~40px, va a capo **carattere per carattere**». **Chiusa, delta zero alle quattro
+bande.** Ma non era una colonna stretta: era un **componente sbagliato**, e la colonna
+stretta ne era solo il sintomo.
+
+### Come si è arrivati al difetto: una firma, non una lista
+
+Cercare «griglie strette» non funziona — il primo tentativo (`figlio < 120px che
+contiene testo`) ha restituito **505 righe**, e le peggiori erano le righe `Copyright`
+del piede, dove figli stretti sono **corretti**. *Un conteggio sorprendente è
+un'ipotesi sul selettore, non un carico di lavoro*, e quel selettore è stato buttato.
+
+La firma che discrimina è **il testo, non la colonna**: una `TEXT` larga meno di 60px e
+**alta più di 90** non può essere altro che un a-capo forzato carattere per carattere.
+Dà **48 casi** in tutto il file, e nessun falso positivo. Risolti alla riga che li
+schiaccia, e ogni riga alla sua sorgente, sono **quattro difetti distinti**:
+
+| casi | dove | che cos'è |
+|---|---|---|
+| 18 | `Pagina Brand`, lg·md·sm | `.building-blocks/list/item` collassati a **1px** dentro `Card/detailed/bg` |
+| 21 | `scheda-default` xs, `assistenza-home` xs | **griglie che non si impilano**: 4 card a 80px in una riga `NO_WRAP` da 390 |
+| 4 | `profilo`, tutte le bande | **questa voce** |
+| 2 | `cerca-risultati-luoghi` xs | celle di tabella a 98px: nel kit la tabella non si stringe, **scorre** |
+
+**44 su 48 sono righe autorate sulle pagine**, non nei main: il difetto è di
+composizione, e correggere i componenti non l'avrebbe toccato.
+
+### Che cosa c'era, e che cosa dice il kit
+
+Misurato dal DOM su `profilo.shtml` alle quattro larghezze:
+
+```
+.flex.flex-row.m-0        390 × 50
+  .picture-wrap  pe-3      66 × 50   ← anello SVG 50×50 con «100%» dentro
+  .box-wrap               324 × 50
+    .box-body           185.4 × 48   ← «Eius tue prolorum è ic levellum ROBUR (100%)»
+```
+
+L'anello è **66px costante** a 414 · 768 · 1024 · 1334 (50 di SVG + 16 di `pe-3`); il
+testo prende tutto il resto.
+
+In Figma la riga portava invece **due** testi: `box-body`, che è quello del kit,
+schiacciato a **1px**; e una seconda copia dentro `progress-livello-profilo`, un'istanza
+**FIXED a 388** che contiene anello 64 *più* un'etichetta da 300. Sommati, 388 su una
+riga di 390: al testo del kit restava 1px, e da lì l'a-capo per carattere.
+
+> **Il componente si è smascherato da solo, con la propria descrizione.**
+> `progress-livello-profilo` è ancorato a `navbar-content-default-logged.html:57-63`,
+> cioè al **blocco livello utente della testata loggata**. Non c'entra niente con la
+> pagina profilo: è un blocco di navbar usato come blocco di pagina. *Prima di misurare
+> perché un componente rende male, leggi a che cosa dice di essere ancorato* — qui
+> l'ancora ha dato la diagnosi in una riga, e nessuna geometria l'avrebbe suggerita.
+
+### La correzione
+
+La molecola (anello + etichetta) è stata sostituita dall'**atomo** `progress-bar-circle`
+nella variante **`state=100%`**, ridimensionato a **50×50**, con `itemSpacing = 16` sulla
+riga a rendere il `pe-3`. Il `box-body` era già `FILL` e si è ripreso lo spazio da solo.
+
+| banda | riga | anello | testo | delta vs kit |
+|---|---|---|---|---|
+| xs | 390 | 50 | 324 | **0 · 0 · 0** |
+| sm | 286 | 50 | 220 | **0 · 0 · 0** |
+| md | 378 | 50 | 312 | 0 · 0 · **+0,34** |
+| lg | 461 | 50 | 395 | **0 · 0 · 0** |
+
+Il +0,34 a md è l'arrotondamento della riga (il kit rende 377,66), dentro la tolleranza
+dichiarata in `CLAUDE.md`. Verifica in **call separata dalla scrittura**, e conferma
+visiva sullo scatto del frame.
+
+**Residuo dichiarato**: nel kit l'anello di questa pagina è un SVG inline con due
+gradienti (uno spinner disegnato a mano), mentre l'atomo modella `.circle-progress`
+(`core.css:8352-8388`). Rendono tutti e due un anello da 50 al 100%, ma non sono la
+stessa cosa, e se un giorno serve la fedeltà del tratto va guardato lì.
+
+### Una trappola della catena di misura, ripescata
+
+> **Un `.flex` che risponde `display: block` non è un difetto del kit: è la prova che il
+> CSS non è caricato.** La prima misura ha dato riga 752 e **entrambi i figli a 752**,
+> numeri puliti e plausibili — e falsi, perché la pagina era servita **senza risolvere
+> gli SSI** e quindi senza `core.css`. `ssi_inline.py` era uscito con codice 1 (voleva
+> due argomenti) e non me ne ero accorto. È la stessa classe già pagata in questo
+> progetto — *un difetto che produce un numero credibile invece di un errore* — e stavolta
+> a smascherarla è stata una proprietà che **non poteva** essere quella: `display: block`
+> su un elemento la cui unica ragione d'essere è `display: flex`. **Tieni sempre nella
+> sonda un valore-sentinella che il caso sano non può produrre.**
+
+> E prima ancora: in un container fresco **`node_modules` era vuoto**, quindi tutta la
+> catena di misura moriva su `Cannot find package 'playwright-core'`. La dipendenza *è*
+> in `package.json` dal 06/08 — mancava `npm install`. Va nel prerequisito di ogni giro
+> di misura, non scoperto al primo `import`.
+
+### Che cosa resta, degli altri tre
+
+Le griglie che non si impilano a xs (**21 casi**, `scheda-default` e `assistenza-home`)
+sono il prossimo per raggio: righe `NO_WRAP` da 390 con quattro card `FILL` a 80px, dove
+il kit a xs le impila a colonna piena. I `list/item` a 1px di `Pagina Brand` e le celle
+di `cerca-risultati-luoghi` hanno ciascuno una causa diversa, già isolata qui sopra.
