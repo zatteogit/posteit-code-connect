@@ -412,3 +412,62 @@ commit prima della cancellazione, così è reversibile). Altezze invariate a **0
    misurando **da dove viene il viola** prima di togliere qualcosa.
 2. Il contenuto della colonna di testo a xs: Figma **260** contro **274** del kit.
 3. L'**affiancamento a scala 1** alle quattro larghezze.
+
+---
+
+# Giro 6 — il fondo dell'hero, e il primo affiancamento a scala 1
+
+## Il gradiente: era il posto sbagliato, non il valore
+
+L'affiancamento kit-contro-Figma a 1334 ha mostrato che **in Figma il viola copriva anche la
+fascia dei puntini**, mentre nel kit finisce dove finisce la slide e i puntini stanno sul
+bianco sotto.
+
+Il modello del kit, misurato: ogni slide del carosello ha un `background-image` che è un
+**gradiente SVG 4096×470** con nome parlante — slide 0 usa
+`bg-gradient-7f00d9-580097.svg`, cioè `linearGradient` verticale con **due stop, `#7f00d9`
+al 14% e `#580097` al 91%** — più un `background-color` sotto. Sta su
+`.content-wrap.concept-b.content-bg`, che è **a piena larghezza** e alto quanto la slide.
+
+Figma aveva invece un gradiente **a tre stop (0 / 50 / 100 %)** sulla **radice** del blocco,
+alta 507 e quindi comprensiva della fascia puntini.
+
+Corretto in tre passi, e i primi due erano sbagliati — vale la pena scriverli:
+
+1. stop portati a 14% / 91%: giusto, ma non bastava;
+2. gradiente spostato sul `container`: **sbagliato**, perché il container è largo 1164 e il
+   viola del kit è a piena larghezza (1334). Preso e annullato;
+3. creato uno strato `content-bg` — rettangolo `layoutPositioning: ABSOLUTE`, vincoli
+   `STRETCH`/`MIN`, largo quanto il blocco e alto **quanto la slide** — sui **quattro main**
+   di `hero-homepage`, con la vernice lasciata **per istanza** perché il fondo è editoriale
+   di pagina.
+
+> **Non si possono aggiungere figli a un'istanza**: `insertChild` risponde *«New parent is an
+> instance»*. Lo strato decorativo va messo sul **main** — che qui è anche il tier giusto,
+> perché le cinque pagine con questo hero lo condividono — e la vernice si sovrascrive
+> sull'istanza.
+
+**Esito misurato**: la banda viola finisce alla riga **577 in entrambi**, e i colori
+combaciano ai due estremi (`127,0,217` in cima, `88,0,151` in fondo, ±1 sul canale verde).
+Altezze invariate: **delta 0 alle quattro bande**.
+
+## Il pattern NON era un difetto
+
+`bg-pattern-abstract-04` sembrava un'immagine di troppo (nel kit l'`<img>` omonima rende
+**0×0**). L'affiancamento dice il contrario: **i puntini e le volute ci sono in entrambi**.
+Nel kit sono dentro l'asset della foto, in Figma sono un rettangolo a parte — due immagini
+dove il kit ne ha una, ma la resa è la stessa. *Stavo per rimuovere una cosa giusta perché
+il conteggio non tornava.*
+
+## Che cosa l'affiancamento ha trovato, e resta aperto
+
+1. **Le frecce del carosello** `‹ ›`: il kit le rende ai due bordi dell'hero, Figma a lg
+   **non le ha**. ⚠ Da rileggere insieme alla rimozione dei due `controls` raster a xs
+   (giro 5): lì erano duplicati dei chevron, ma a lg i chevron **mancano del tutto**.
+2. **Il cerchio decorativo `#F4F8FF`** del fondo pagina: presente nel kit a sinistra sotto
+   l'hero (campionato: `244,248,255` a x=10 e x=60, sparito a x=200), assente in Figma. È lo
+   stesso `bg-poste-simple-01.svg` che la sessione precedente aveva aggiunto a `login`.
+3. **I puntini del carosello** sono in posizione diversa (a y=600 il kit ha un puntino a
+   x=400, Figma no).
+4. **Il titolo va a capo in un punto diverso**: kit «PosteMobile. 100% Cool, / 300% Digital»,
+   Figma «… 100% Cool, 300% / Digital» — la colonna del testo è più larga in Figma.
