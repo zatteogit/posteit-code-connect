@@ -1077,6 +1077,55 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-quaterdecies. Le prime 27 bande, e il difetto che spiega quasi tutti i delta (08/08)
+
+Servizi online · Hub content · Appuntamenti · Landing e Iniziative: **27 frame** (9 pagine
+× 3 bande). **Δ testata = 0 e Δ footer = 0 su 9 pagine × 4 bande**, unica eccezione il
+footer di milano-cortina: tutto il residuo sta in `main`.
+
+> **Clonare non basta, ed è la parte non ovvia della ricetta.** I frame `lg` pinnano
+> `Responsive=lg` su 2-14 istanze *interne* e portano `breakpoint=lg` su **11 famiglie**.
+> Senza ripuntarle, un clone a 414 renderizza contenuto `lg` dentro una scatola stretta —
+> e la larghezza del frame, che è legata, sarebbe giusta lo stesso: **il frame sembra
+> corretto e il contenuto no**. I bersagli annidati vanno a `null` alla prima scrittura nel
+> sottoalbero (una pagina *è* un'unica istanza `page-shell`), quindi l'unica forma che
+> funziona è un **ciclo di convergenza idempotente** — opzione esatta, poi composita che
+> contiene la banda, poi cascata Bootstrap sulla maggiore ≤ banda — ripetuto fino a zero
+> residui.
+
+**Il difetto che spiega quasi tutto: `main-pills` a `sm` rende la griglia di `md`.** Il kit
+dà `col-xs-12 col-sm-6 col-md-4`, cioè **1 · 2 · 3 · 3** card per riga; misurato su
+`hub-indice` a 768 la colonna è **372** (due su 744). In Figma a sm sono **tre card da
+224**. Il nodo si chiama `col-md-4`: **il gradino `col-sm-6` non è modellato affatto**. A md
+e lg le larghezze tornano esatte (297 e 364, cioè box − 24 di gutter), che è ciò che rende
+il difetto invisibile finché non si costruisce la banda sm. Da solo spiega i cinque grandi
+negativi: hub-indice −324, appuntamenti −502, hub-scheda −398, landing −1464, premium −1466.
+E a xs la stessa colonna rende **232** dove il contenitore di contenuto è **390**: non
+riempie, le card escono strette e quindi alte — l'origine di *tutti* i positivi a xs.
+
+Altri quattro, misurati da entrambi i lati e non corretti (componenti condivisi, con altri
+agenti che scrivevano sullo stesso file):
+
+| famiglia | kit (xs·sm·md·lg) | Figma | nota |
+|---|---|---|---|
+| `Footer-MiCo` | 874 · 471 · 597 · 597 | 962 · 962 · 728 · 728 | la variante `sm` rende **identica a xs** dove il kit dimezza |
+| `hero-homepage` | 665 · 442 · 507 · 507 | 566 · 485 · 485 · 485 | il kit **scende a sm e risale a md**: partizione non contigua |
+| `Embed/Video` | cresce con la larghezza | piatto | è `padding-bottom: 56,25%`: la scatola **è** la proprietà |
+| `main-pills` | v. sopra | | 15 istanze nelle sole sezioni di questo giro |
+
+> **Due `Container` esattamente sovrapposti a (80,80)** nella sezione «Servizi online»: uno
+> è stato ritirato. Il criterio non è stato la data ma la misura — quello tenuto ha due TEXT
+> in più (i blocchi di prosa ripristinati) ed è più vicino al kit su **entrambe** le pagine
+> (−20 contro −342, +109 contro −195).
+
+> **Una guardia «frame grezzi che dipingono» ha segnalato tutti e 36 i frame di pagina.**
+> Falso positivo: un frame di pagina *deve* dipingere il proprio fondo. La regola vale per i
+> frame grezzi che rendono contenuto da componente, e la guardia non sa distinguerli.
+
+> **La testata non si misura su `<header>`.** La `sticky-wrap` è `position: fixed`, quindi
+> il box di `<header>` vale **0 su 7 pagine su 9**: la misura giusta è `main.y` a scroll
+> azzerato.
+
 ## 4-terdecies. Il bottone scuro non è una famiglia: è un modo che non si eredita (08/08)
 
 Mandato: costruire `button/*/on-dark`. **Esito: non va costruita**, e la misura dice perché.
