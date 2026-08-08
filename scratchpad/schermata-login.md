@@ -1108,3 +1108,60 @@ aperto di `login`.
 Le mains di Containment e Section sono cresciute di 2, ma **ho riconciliato solo la
 sezione `login`**. Le altre 49 pagine d'esempio possono leggere geometrie vecchie: prima
 di scattare il cancello, passata di riconciliazione su tutte, dal basso verso l'alto.
+
+---
+
+## Giro 13 (08/08) — la pillola extra-service, e `login` chiude a delta zero
+
+| banda | main | kit | delta | pillola extra | kit |
+|---|---|---|---|---|---|
+| xs | 1232 | 1233 | **−1** | 374 | 375 |
+| sm | 1134 | 1134 | **0** | **226** | 226 |
+| md | 1148 | 1148 | **0** | **182** | 182 |
+| lg | 1124 | 1124 | **0** | **158** | 158 |
+
+Il **−1** è la cella del logo: nel kit `col-xs-12 col-sm-3` a xs è alta **1px** perché il
+logo ha `margin: -96px` e il contenitore collassa; in Figma il logo è
+`layoutPositioning: ABSOLUTE` e non occupa nulla. Residuo con causa scritta, chiuso.
+
+### Il difetto era un livello di annidamento mancante, non delle altezze
+
+Figma aveva una struttura **piatta**: logo, testo e bottone come tre fratelli del wrap. Il
+kit annida `col-sm-3` + `col-sm-9`, e *dentro* `col-sm-9` una riga `col-md-7` + `col-md-5`
+che **impila a xs·sm e si affianca da md**. Ricostruito così, con le larghezze **di
+contenuto** (la scatola Bootstrap meno il gutter di 24) e la riga annidata in
+`HORIZONTAL` + `WRAP` — la ricetta dell'utente, che qui fa il lavoro da sola:
+
+| | logo | col-sm-9 | riga annidata | col-md-7 | col-md-5 |
+|---|---|---|---|---|---|
+| xs | assoluto | 356 | 356 | 356 × 124 | 356 × 76 |
+| sm | 149,5 × 176 | 496,5 | 468,5 | 468,5 × 100 | 468,5 × 76 |
+| md | 204,5 × 124 | 661,5 | 633,5 | 359,5 × 124 | 250 × 132 |
+| lg | 254,5 × 100 | 811,5 | 783,5 | 447 × 100 | 312,5 × 108 |
+
+`col-sm-9` porta `paddingLeft: 28` da sm (è `ms-sm-3`, misurato come differenza fra il
+contenuto di `col-sm-9` e la scatola della riga annidata) e `paddingTop: 16` a xs
+(`mt-3 mt-sm-0`). A sm le due celle sono larghe quanto la riga, quindi il `WRAP` le impila
+da solo; da md `359,5 + 24 + 250 = 633,5` entra esatto e si affiancano.
+
+Le altezze di `col-md-5` a md·lg (132 e 108) **vengono dall'equalizzazione**, ed è il caso
+in cui `.equalize-1` lega un box a un **discendente** del proprio fratello: non
+riproducibile con `FILL`, quindi scritte e dichiarate qui.
+
+### Due trappole di esecuzione
+
+> **Una chiamata che va in timeout non è una chiamata fallita.** La riconciliazione
+> dell'intera sezione ha superato i 60s del server MCP; l'errore dice «timed out», non
+> «non applicato». Rileggendo lo stato *prima* di ri-eseguire si è visto che **era andata a
+> buon fine**: ri-eseguirla sarebbe stato lavoro doppio su un file già a posto.
+
+> **Dopo una ristrutturazione il file resta occupato a ricalcolare**, e anche una lettura
+> va in timeout. La via d'uscita è una lettura **minima** — quattro altezze — invece di
+> insistere con la sonda completa.
+
+### Resta per chiudere `login`
+
+Solo il **cancello a sei controlli**, con l'affiancamento a scala 1 contro il kit
+renderizzato alle stesse quattro larghezze (**414 · 768 · 1024 · 1200** — attenzione: la
+banda md del board è 1024, non 992). Le altezze combaciano: il cancello serve a trovare
+ciò che le altezze non dicono.
