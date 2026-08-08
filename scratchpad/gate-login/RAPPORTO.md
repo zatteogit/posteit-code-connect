@@ -231,3 +231,34 @@ quei fondi erano invisibili finché non ci passava qualcosa dietro.
 > «timed out» dice che la risposta non è tornata, non che lo script non ha girato. Il
 > conteggio riletto prima di ri-eseguire ha evitato una seconda passata su 92.000 nodi.
 
+
+## Giro 6 — il logo di header a xs
+
+Il kit lo mette a **18** dal bordo, Figma a 12. La catena del kit:
+`.container` padding **12** → `.navbar-wrap` `margin: 0 -6` → `.navbar-brand` padding **12**
+= **18**. In Figma il livello `navbar-wrap` non esiste, quindi la deviazione netta (+6) va
+messa altrove — e **non** sul `container`, il cui padding è legato a `tech/grid/margin`,
+token condiviso da tutto il file.
+
+Modellata sul brand: creata `component/header/brand/margin-left` (Responsive, **6** a xs,
+**0** da sm — da sm il brand è centrato e il valore non ha effetto), legata al suo
+`paddingLeft`; il `navbar-brand` passa a `HUG` e la larghezza del logo si lega a
+`component/header/logo/width`. Risultato: brand a x=12 largo 156, logo a **18..168**, che
+è la scatola del kit.
+
+| | kit | prima | dopo |
+|---|---|---|---|
+| logo a xs | 20..165 | 13..159 | **18..165** |
+
+Bordo destro **esatto**; i 2px a sinistra sono il margine interno del vettore della
+library, già nominato a lg. Confronto a blocchi a xs: **7,23 % → 6,96 %**.
+
+> **Terza volta la geometria stantia, e stavolta mi ha quasi fatto sbagliare diagnosi.**
+> Dopo la scrittura lo screenshot dava ancora 12 e la geometria diceva `paddingLeft: 6`,
+> `width: 156`, brand a x=12 — cioè logo a 18. I due dati erano incompatibili, e il torto
+> era dello screenshot. *Quando la geometria e il pixel non concordano dopo una scrittura,
+> ri-scatta prima di riaprire il modello.*
+
+⚠ **Non è il logo**: le icone a destra dell'header sono **63 di larghezza nel kit e 54 in
+Figma** — differiscono fra loro, non solo di posizione. È una voce a sé.
+
