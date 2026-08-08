@@ -925,3 +925,73 @@ spazio di layout; in Figma uno stroke `INSIDE` no. Renderlo esatto vuol dire un 
 pari a `padding + spessore del bordo` — cioè incorporare un dettaglio di implementazione
 Figma in un token, che sarebbe sbagliato il giorno che il bordo cambia. Riguarda **ogni
 componente con bordo del file**, non questa pagina: è una decisione da prendere una volta.
+
+---
+
+## Giro 11 (08/08) — la ricetta della superficie, dalle card (direttiva utente)
+
+L'utente: *«è una cosa vista sulla famiglia delle card, che poi si estende a queste altre
+superfici che nel kit vengono chiamate esoticamente pills. La soluzione è individuare
+queste superfici e stilarle sempre allo stesso modo (guarda come è stato fatto nelle
+card)».*
+
+### La ricetta canonica, letta da `Card/simple/default` e `Card/reactive/default`
+
+La radice della card **non dipinge**: è un contenitore di layout puro. La superficie è un
+nodo dedicato — di norma chiamato **`wrap`** — un livello più sotto, con **sei legami e
+uno stile**:
+
+| proprietà | portatore |
+|---|---|
+| `strokeAlign` | **`OUTSIDE`** |
+| spessore del bordo (4 lati) | `stroke/default` |
+| colore del bordo | `semantic/elevation/responsive/border-color` |
+| fondo | `color/display/surface/default` |
+| raggio (4 angoli) | `radius/default` |
+| ombra | stile d'effetto **`elevation/responsive`** |
+| padding, dove la superficie ce l'ha | `component/card/default/panel-padding` |
+
+### `OUTSIDE` **è** la risposta al `−2`, e non l'avevo vista
+
+Avevo scritto che il residuo era «l'impedenza Figma/CSS» e che chiuderlo avrebbe richiesto
+un token `padding + spessore del bordo`. Falso: con lo stroke **fuori** dalla scatola, il
+frame resta la **content box** del CSS (612) e l'inchiostro rende la **border box** (614).
+Nessun token nuovo, nessun numero che incorpora un dettaglio d'implementazione.
+
+> **Un residuo che avevo «nominato» era invece una convenzione che non conoscevo.**
+> Nominarlo mi aveva autorizzato a smettere di cercare: la tolleranza dice quando smettere
+> di *correggere*, non quando smettere di *guardare come lo fanno gli altri nello stesso
+> file*. Il posto dove cercare non era il kit — era il componente accanto.
+
+### Normalizzazione eseguita
+
+| pagina | pannelli con bordo | portati a `OUTSIDE` |
+|---|---|---|
+| Containment | 88 | **24** (`Card/detailed/bg` e `/bg-stretch`, `Card/bg/default`, `.pattern/card/wizard`, `Tile/Default`, `box-message/frame`, `Box summary/Default`) |
+| Section | 44 | **4** (`banner-campagna`, `box-message/head-my-poste`) |
+| `main-pills` | 4 varianti `tone=default` | **4** |
+
+> **Un censimento sulla prima variante di ogni set sotto-riporta, e non fallisce.** La
+> prima passata diceva «4 difetti su Containment»; la passata su **tutte** le varianti ne
+> ha trovati **24**, in tre set che il campione non toccava. Il set è la popolazione, la
+> variante no.
+
+> **Una guardia larga corregge anche ciò che non aveva capito.** `fill + stroke + figli +
+> larghezza ≥ 100` ha preso tre `text-field/search`, che sono **controlli, non pannelli**:
+> per una card so che il frame Figma è la content box del CSS, per un campo non lo so, e
+> senza saperlo `OUTSIDE` è un'ipotesi, non una correzione. **Ripristinati a `INSIDE`.**
+
+### Cosa resta di questa classe, non eseguito
+
+Sono voci che chiedono una misura kit-side per famiglia, non una passata meccanica:
+
+- **due token di bordo convivono** — `semantic/elevation/responsive/border-color` (5 su
+  Containment) e `color/display/border/default` costante (11). Entrambi possono essere
+  giusti: il kit dà `.panel-tile` a `#E2E2E6` costante e le superfici elevate al valore
+  responsive. Va deciso **per famiglia, leggendo il kit**, non uniformato d'ufficio;
+- **ombre letterali** su `outcome`, `pill-showcase` e `banner-campagna`. Attenzione:
+  `banner-campagna` ha i suoi `component/banner/campaign/elevation-*`, quindi **non** è
+  l'elevazione responsive — applicarla d'ufficio sarebbe un errore;
+- **`Modal › dialog` è interamente letterale** (bordo, raggio, ombra): è la superficie
+  meno formata del file;
+- pagine non ancora censite: Action, Data display, Input, Navigation, Template.
