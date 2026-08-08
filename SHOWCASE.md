@@ -675,6 +675,45 @@ difetti di **componente** che a una banda sola non si vedevano.
 > kit — ed è l'errore che il 07/08 mi aveva fatto chiudere l'hero a lg come «esatto»
 > quando era corto di 49.
 
+## 4-sexies. Il censimento del cablaggio, esteso — e il difetto d'uso più grosso del file
+
+`tools/gate/cablaggio.js` girato su Containment, Data display, Section e Navigation.
+Il risultato peggiore non è una property rotta: è una property **moltiplicata**.
+
+> 🔴 **`hero/intro` ha TREDICI property `Advantage`, non una.** Cablaggio: cinque su
+> **zero** varianti, sei su **una sola** ciascuna, una su sei. Somma: 12, cioè
+> esattamente le dodici varianti — ognuna con la *sua* property invece di una condivisa.
+> È la trappola documentata: `createSlot()` chiamato su una variante conia una property
+> **per variante**, e su un COMPONENT_SET non esiste un `createSlot` unico. Chi apre il
+> pannello di `hero/intro` vede tredici voci «Advantage» identiche e non sa quale usare.
+> **Non cambia una virgola del rendering**, quindi nessuna verifica visiva lo trova: si
+> vede solo leggendo `componentPropertyDefinitions`.
+>
+> Rimedio noto (skill §6a): tenere **una** chiave, ripuntare il
+> `componentPropertyReferences.slotContentId` di tutti e dodici gli SLOT su quella,
+> cancellare le dodici orfane. ⚠ **Non l'ho eseguito**: il contenuto di uno slot su
+> un'istanza è memorizzato per chiave, e la famiglia ha 44 frame vivi fra le pagine
+> d'esempio. Va fatto con una prova su una variante sola e la rilettura del contenuto
+> delle istanze **prima** di propagare — non a fine sessione con altri agenti che
+> scrivono sullo stesso file.
+
+Altre property cablate su **zero** varianti, cioè inusabili per definizione:
+
+| set | property | varianti |
+|---|---|---|
+| `Table/Default` | `Caption` [SLOT] | 4 |
+| `.atom/breadcrumbs-item` | `href`, `title` [TEXT] | 8 |
+| `.atom/user` | `label` [TEXT] | 2 |
+| `header/cart-bar` | `label`, `product` [TEXT] | 2 |
+
+> **`href` e `title` su `.atom/breadcrumbs-item` sono un caso diverso dagli altri, e la
+> differenza conta.** Non sono property di *disegno*: sono metadati che il template Code
+> Connect legge per emettere `<a href title>`. Che non piloti nessun nodo è **corretto**
+> — un `href` non si disegna. Il censimento non può distinguerle da sé: quando una
+> property «morta» ha un nome che appartiene al vocabolario dell'HTML e non a quello del
+> disegno, prima di toccarla si guarda il template Code Connect che la legge. È la stessa
+> distinzione di `Is Link` (atto 42): BOOLEAN **non visiva**, deliberata.
+
 ## 5. Aperto, in ordine
 
 1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
