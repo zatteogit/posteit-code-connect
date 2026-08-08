@@ -1077,6 +1077,58 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-quindecies. Cerca · Assistenza · Login: 30 bande, e le celle congelate a un numero di lg (08/08)
+
+**30 frame**, 40 su 40 conformi alla ricetta. **Δ testata 0 su 40 confronti, Δ footer 0 su
+40**: di nuovo tutto il residuo sta in `main`. Cablaggio delle bande: **171 pin
+`Responsive`** interni e **132 property `breakpoint`** rimappati, con la regola validata
+all'indietro (riprodotta su `lg` restituisce i valori già in tela su tutte e 12 le famiglie)
+e 0 residui in call separata.
+
+> **Il difetto sistemico di questo gruppo: celle di griglia congelate a un numero di `lg`.**
+> Un difetto solo, due sintomi. In `cerca-mappa-risultati` quattro `panel-cards` sono FIXED
+> a **461** dentro righe da 390/620/803/970: a sm e md ne entra **una per riga** invece di
+> due (+323 / +315), a xs sfondano di 71. In `cerca` le voci di `list-arrow-large` sono
+> FIXED a **448** e a sm rendono una colonna dove il kit ne fa due. È il gemello del difetto
+> di `main-pills` trovato nell'altro cantiere: **una misura di colonna scritta come numero
+> invece che come frazione della riga è corretta a una banda sola, e proprio a quella dove
+> è stata costruita.**
+
+> **Il wrapper `.content` di `#content-main` aggiunge 16 · 24 · 32 · 32 che il kit non ha**
+> — costante per banda, identica su 5 pagine Cerca, **24 osservazioni**. Sono esattamente i
+> valori di `component/main/section/margin-bottom`, corretto l'08/08 da 16·24·24·24 a
+> 16·24·32·32: il token è giusto come valore e viene applicato dove il kit non lo mette. Da
+> qui il prossimo passo, che è di **locus** e non di numero. `abstract/search` invece è
+> **esatto** (182 · 198 · 200 · 220).
+
+**Chiusi durante il giro:**
+- **`login` usava il footer sbagliato a tutte e quattro le bande** (+104/+80/+80/+80). Nel
+  kit login è `content-footer-extra`, una riga sola. La property esisteva già e nessuno la
+  usava: `mostra-fascia-superiore = false` → 161·97·97·97, **Δ 0 esatto**. È il BOOLEAN
+  costruito la mattina stessa sul Footer che ripaga il giorno dopo.
+- **`login — xs` era +2615, ora −139.** Tre cause: la pillola QR è `col-sm-6 hidden-xs` e
+  sotto 768 il kit **non la rende**; e le tre celle di `extra-service-content` erano FISSE a
+  larghezze di `lg` — con la cella FILL schiacciata a **6px**, il testo impaginava su
+  **2256** di altezza.
+- I tre frame `lg` delle pagine «TUTTI» erano pinnati a `Typography Variant=default`: pin
+  **inerte ma sbagliato**, corretto a resa invariata (1729 · 1513 · 1927 prima e dopo).
+
+> **Un ripristino simmetrico non ripristina.** Provando a impilare le righe a xs
+> (`layoutMode = VERTICAL` + celle FILL) il delta è **peggiorato** (−161 → −821); rimettere
+> `HORIZONTAL/WRAP` e le larghezze **non ha riportato i numeri**, perché il cambio di
+> `layoutMode` aveva congelato la **sizing verticale**. Ci è voluto `layoutSizingVertical =
+> 'HUG'` esplicito su riga e celle. E la lezione di merito: *una riga WRAP con celle fisse
+> sfonda ed è comunque più vicina al kit di una pila ingenua*, perché l'impaginazione dentro
+> la cella dipende dalla sua larghezza.
+
+⚠ **Aperto e non toccato**: i frame `lg` di queste 10 pagine sono larghi **1200 e non
+legati** al token (che a lg dà 1334) e hanno `clipsContent: true` — cioè **non seguono la
+ricetta**, a differenza delle 11 concept e dei 27 frame dell'altro cantiere. Uniformarli
+rifà la resa di 10 pagine già misurate, quindi va fatto come passo dichiarato. Restano
+aperti anche i delta di `assistenza-home` (−805 / −523), `assistenza-chiamaci` (−337 /
+−349) e `cerca-spedizioni` (−1478 a xs), e il fatto che **`assistenza-home` a xs rende 6
+blocchi dove il kit ne rende 5** (il secondo è alto 0 nel kit).
+
 ## 4-quaterdecies. Le prime 27 bande, e il difetto che spiega quasi tutti i delta (08/08)
 
 Servizi online · Hub content · Appuntamenti · Landing e Iniziative: **27 frame** (9 pagine
