@@ -972,6 +972,43 @@ si passa `--rifai`, e le larghezze sono quelle di `tech/viewport/default-width`.
   «torna su» (`position: fixed`, in uno screenshot a pagina intera compare una volta sola)
   e l'embed YouTube (senza rete non disegna nulla). Si guardano sul nodo, non sul PNG.
 
+## `boundVariables` non ha i nomi aggregati (08/08) — `TOKEN-LAYOUT.md`
+
+Figma memorizza il legame sotto **`topLeftRadius`…`bottomRightRadius`** e
+**`strokeTopWeight`…`strokeRightWeight`**, mai sotto `cornerRadius`/`strokeWeight`.
+`setBoundVariable('cornerRadius', v)` **scrive** (tutti e quattro gli angoli) ma il nome
+aggregato **non esiste in lettura**. Costo reale: un censimento ha contato come
+«letterale» ogni nodo già legato (21.390 invece di ~420), e la guardia «salta se già
+legato» non è mai scattata → **2.072 nodi ri-legati**, alcuni sopra un token diverso.
+
+> **Una verifica che confronta la quantità che il metodo conserva non può fallire, quindi
+> non è una verifica.** Controllavo `n[prop] === atteso`, cioè il **valore** — ma i
+> bersagli erano scelti *per valore* e legati a un token che vale lo stesso numero: quel
+> confronto tornava identico sia col legame sia col no-op. Quella giusta era contare
+> `boundVariables[campo]`, e in chiamata pulita ha detto **zero**.
+
+> **«Stampa lo stato di partenza» non è igiene, è l'undo.** L'unico nodo ripristinabile in
+> una riga è stato quello della prova chirurgica, perché aveva stampato il suo
+> `boundVariables` *prima* di scrivere. Gli altri 2.072 no.
+
+- **Due terzi dei «letterali» non disegnano niente**: Figma mette `strokeWeight = 1` di
+  default su ogni frame, `strokes` vuoto compreso (6.607 su Containment, 3.940 su Section).
+  Si misura l'effettivo, non il dichiarato.
+- **La regola che disambigua un valore con più token candidati è il TIER, non il numero**:
+  fra i candidati vince il **semantico** — mai un primitivo, mai il token di un *altro*
+  componente. Dove il semantico non esiste (`radius 32·5·30·3`, `stroke 1.5·3`) **non si
+  lega niente**: è un buco da colmare, e un legame inventato lo nasconde.
+- **Un token responsive si è salvato da solo, per accidente**: `component/main/radius` vale
+  `xs=0`, e i main rendono al modo di default della collection (`xs`), quindi il filtro
+  «valore ≠ 0» l'ha escluso. Vale come meccanismo, non come merito.
+- **Le spaziature (padding/gap) sì che sono letterali davvero** — 2.162 su Section, 1.558 su
+  Containment, e lì `boundVariables` usa il nome proprio, quindi il conteggio regge. Ma
+  **non sono automatizzabili**: `itemSpacing=16` ha quattro candidati e la scelta dipende
+  dal **ruolo**. Si fa per famiglia, misurando il kit.
+- **Le pagine d'esempio sono pulite**: 272 letterali su 222 frame grezzi (gutter della
+  tavola) e **zero override numerici sulle istanze**. Ogni letterale che si vede reso su una
+  pagina viene dal main: si corregge un tier più giù, e vale per tutte le 200 bande insieme.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
