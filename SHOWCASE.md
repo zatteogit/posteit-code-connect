@@ -1077,6 +1077,57 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-sexdecies. Homepage · Gamma · Brand · Scheda: 27 bande, e come si giudica una banda nuova (08/08)
+
+**27 frame.** Header e footer **esatti al pixel a tutte e quattro le bande su tutte e nove
+le pagine** (96·108·108·108 e 541·443·597·597, identici al DOM). Terzo cantiere su tre a
+dire la stessa cosa: **la testata e il piede sono chiusi, il residuo è tutto in `main`**.
+
+> **Il disavanzo di `lg` è quello che si è trovato, non quello che si è prodotto — e senza
+> separarlo la tabella non si legge.** Il numero che giudica una banda nuova è lo scarto
+> **responsive**: `Δbanda − Δlg`, che elimina la divergenza di contenuto già presente a lg.
+> Letto così, `documentale`, `banner`, `approfondimento`, `glossario`, `menu` e
+> `scheda-default` **rispondono al breakpoint come il kit** (|Δ| ≤ 80 su sm e md); restano
+> fuori solo `brand` (+1950 · +2268 · +788) e `home` (+3481 · +560), e la causa è nei
+> componenti.
+
+**Chiusi durante il giro:**
+- **`banner.shtml` nasconde la fedbar a xs, e la famiglia header non sapeva dirlo.** Ancora:
+  `banner.shtml:22` porta `class="content hidden-xs"` su `#content-fedbar`, `home.shtml:19`
+  no. Misurato: header **52** a 414 su banner contro **96** su home, 108 da sm su entrambe.
+  `show-top-bar` è un BOOLEAN, quindi non poteva valere `false` a xs e `true` da sm. Risolto
+  creando `component/header/top/show-bar-from-sm` (`Responsive`: false·true·true·true) e
+  **legandola alla property**: è la forma «presenza → booleano, quasi sempre per modo» del
+  §Metodo, applicata per la prima volta alla testata.
+- **I 4 frame `lg` di «Scheda prodotto e supporto» non seguivano la ricetta** (larghezza
+  **1200 letterale**, nessun legame, `clipsContent: true`): corretti *prima* di clonare, a
+  resa invariata. Stessa anomalia segnalata dall'altro cantiere su Cerca/Assistenza/Login,
+  dove invece è rimasta aperta.
+- **Il pin `pop` sui 5 frame `lg` esistenti era sull'intero frame** anche sulle pagine
+  MISTE: corretto blocco per blocco, con la mappatura Figma ⇄ kit verificata **per testo**
+  e non per posizione. Costo: `home` 6625→6613, `documentale` 1717→1715, gli altri invariati.
+
+**Difetti nuovi, con la prova:**
+
+| difetto | prova |
+|---|---|
+| **`content (fogli informativi)` non risponde affatto al breakpoint** | 631,6 · 631,6 · 631,6 · 637,6 contro **887,6 · 710 · 718 · 678** del kit; lo screenshot a scala 1 mostra le quattro card **due per riga e sbordanti** dove il kit le impila |
+| **`Card/detailed/bg` produce un ordinamento che il kit non ha** | «Catalogo prodotti» di `brand`: 933 · 3600 · 3174 · 2556 contro 1337 · **763** · 779 · 713. A xs Figma è più **corto**, a sm più **lungo di 2837**: non è uno scarto, è un'inversione |
+| **`abstract-advantage` perde il secondo bottone a xs e sm** | a md/lg il `btn-container` ne ha due, a xs/sm uno, e non c'è property né nodo nascosto. Il kit di `menu.shtml` rende «Acquista online» **e** «Scopri di più» a tutte e quattro le larghezze |
+| **`abstract/default-12col` è lungo di 112 a xs** | 350·238·304·280 contro 238·214·253·281; a lg è esatto (−1). Il difetto vive **solo alle bande piccole** |
+
+> **Cambiare la variante `breakpoint` di `hero/intro` ri-semina il contenuto dello slot — e
+> solo verso `xs`/`sm`, non verso `md`.** Su `menu` il blocco prezzo era tornato ai default
+> del componente. Censite tutte e 27 le pagine: nessun'altra ha perso contenuto **proprio**.
+> È la stessa meccanica del collasso delle chiavi (§4-undecies) vista dall'altro lato: lo
+> slot ricorda per chiave, e cambiare variante è un'altra strada per perdere la memoria.
+
+**Bande mancanti nei componenti, ripiego dichiarato**: `banner-campagna` e `pill-showcase`
+non hanno `md` (usata `sm`: −25 e −110); `.pattern/card/wizard` ha solo xs·sm; `Footer` non
+ha `lg` (usata `md`, che è la cascata giusta). Regola applicata: match esatto → intervallo
+che contiene la banda → cascata verso il basso **mantenendo il suffisso** (`lg-col-8` →
+`md-col-8`, non `md`).
+
 ## 4-quindecies. Cerca · Assistenza · Login: 30 bande, e le celle congelate a un numero di lg (08/08)
 
 **30 frame**, 40 su 40 conformi alla ricetta. **Δ testata 0 su 40 confronti, Δ footer 0 su
