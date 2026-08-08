@@ -238,7 +238,7 @@ riassume — una riga da aggiungere alla tabella.
 ## Collaudo su file reale — *UI Library — Corporate*
 
 Eseguiti gli script del lato Figma su un DS di produzione (Bootstrap 5,
-posteitaliane.it). Tre difetti trovati **eseguendo**, uno dei quali nella
+un dominio di produzione). Tre difetti trovati **eseguendo**, uno dei quali nella
 dottrina e non nel codice.
 
 | Difetto | Dove | Correzione |
@@ -295,7 +295,7 @@ token↔codice non è mai stato impostato, su un DS che alimenta app e web.
 
 ### Quarto giro — parità Figma ⇄ codice, finalmente
 
-Con i kit HTML/SCSS di poste.it e corporate è stato possibile fare il confronto
+Con due kit HTML/SCSS reali dello stesso ecosistema è stato possibile fare il confronto
 vero, che è il punto della skill e non era mai stato provato.
 
 | Difetto | Come si è manifestato | Correzione |
@@ -349,7 +349,7 @@ mancante, è un modello di dimensionamento sbagliato (`FIXED` dove serve
 
 ### Sesto giro — `design-system-code` su uno stack terzo
 
-Kit Bootstrap 5 + SCSS + HTML di Poste: niente TypeScript, niente grafo di
+Kit Bootstrap 5 + SCSS + HTML reale: niente TypeScript, niente grafo di
 moduli. **Non è girato senza modifiche** — l'affermazione «la metà senza
 dipendenze gira su qualunque stack così com'è» era falsa, e ora `install.md`
 racconta com'è andata davvero.
@@ -430,7 +430,7 @@ aliasa direttamente `{Primitive.…}`, saltando Semantic.
 
 Verify eseguito due volte su dati veri:
 
-- *corporate.scss ⇄ posteit.scss*: riproduce da solo il reperto dei «tre
+- *i due SCSS gemelli del caso di studio*: riproduce da solo il reperto dei «tre
   vocabolari» (`$color_red_40 ≡ $color_error_40`, `green ≡ success`,
   `orange ≡ evidence`) e ne trova uno nuovo — **`color_neutral_95` è `#f3f3f3`
   in un kit e `#f0f0f3` nell'altro**;
