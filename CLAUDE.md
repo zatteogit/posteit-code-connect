@@ -84,6 +84,24 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
   > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
   > delta zero.
+
+  **Quante variabili servono davvero** (censimento 08/08 su 202 file,
+  `tools/gate/censimento_ricette.py`, dati in `scratchpad/censimento-ricette-colonne.md`
+  — non ri-derivare): 380 righe con ≥2 colonne, **103 stabili** (nessuna variabile),
+  **119 che cambiano numero di colonne** con figli uguali (soglia di wrap) e **158
+  miste**, con figli di larghezza diversa, dove `FILL` è sbagliato per costruzione.
+  Delle 119, **cinque transizioni coprono il 92%** (`1/2/2/2` da sola il 55%).
+  Delle 158 miste, **122 a xs sono tutte `col-xs-12`**: le larghezze esplicite servono
+  solo da sm.
+
+  > **La soglia a xs non dipende dalla ricetta.** 118 righe su 119 impilano tutto a xs, e
+  > non per contenuto ma per aritmetica di banda: due mezze colonne chiedono
+  > `2×360+24 = 744` contro un tetto xs di **743**. Quindi il valore xs di ogni variabile
+  > di wrap è `tech/grid/width/content/col-6`, sempre; cambia solo il valore da sm.
+
+  > **Un censimento serve tanto a dire dove lavorare quanto a dire dove NON lavorare.**
+  > Il numero che ha spostato la stima non è 380 ma **103**: più di una riga su quattro
+  > non chiede niente, e senza censimento le avrei toccate tutte.
 - **L'equalizzazione delle altezze del kit è JavaScript, e a xs è SPENTA** (misurato
   08/08, `utilita.js:315` `doEqualize`). Fatti da non ri-derivare:
   - pareggia **tutti gli elementi del selettore insieme**, non per riga visiva; lo
