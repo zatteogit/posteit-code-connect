@@ -339,3 +339,38 @@ perché il margine negativo del kit è letteralmente «fuori dal flusso». Non e
 > verifica visiva su `login` non avrebbe mostrato nulla, perché quella variante non la
 > rende.
 
+
+## Giro 9 — il `margin: 0 -6` del `navbar-wrap`, modellato una volta per entrambi i lati
+
+Il difetto residuo dell'header non erano due difetti ma **uno solo, simmetrico**: il kit ha
+`.container` padding **12** e dentro `.navbar-wrap` con `margin: 0 -6`, quindi la scatola
+utile dell'header comincia a **6** e finisce a **larghezza − 6**. Poi il brand aggiunge i
+suoi **12** a sinistra.
+
+In Figma il livello `navbar-wrap` non esiste, quindi la deviazione si porta sui due nodi
+che restano:
+
+- **`container`** dell'header: padding legato alla nuova
+  `component/header/wrap/padding` = **6** a tutti i modi (`tech/grid/margin` 12 meno i 6 del
+  margine negativo). Sostituisce il legame a `tech/grid/margin`, ed è giusto così: la
+  scatola utile dell'header **non è** quella del container di pagina;
+- **`navbar-brand`**: `component/header/brand/margin-left` portata da 6 a **12** a xs
+  (0 da sm, dove il brand è centrato).
+
+| a xs | kit | prima | ora |
+|---|---|---|---|
+| logo | 20..165 | 13..159 | **18..165** |
+| gruppo icone | 332..395 (64) | 338..392 (54) | **333..393 (61)** |
+| fine del gruppo (geometria) | 408 | 402 | **408** ✅ |
+| fine del gruppo a lg | 1176 | 1170 | **1176** ✅ |
+
+I 3px di inchiostro che restano sulle icone e i 2 sul logo sono la **geometria interna dei
+vettori della library**, già nominata: la regola vieta di ridisegnarli.
+
+> **Il difetto era uno, e l'avevo contato due volte** — «logo spostato» e «icone spostate»
+> — perché guardavo i due estremi invece della scatola che li contiene. Cercare la causa
+> comune *prima* di correggere avrebbe evitato tre tentativi: il primo giro avrebbe dovuto
+> chiedersi perché **entrambi** i lati sbagliavano di 6.
+
+Confronto a blocchi a xs: **7,04 % → 6,94 %**, e l'header non ha più difetti di posizione.
+
