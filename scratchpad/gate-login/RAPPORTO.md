@@ -127,3 +127,30 @@ non dipendono da questo file.
 container. Serve un valore **per modo** (6 a xs, 0 da sm) sul contenitore del brand —
 cioè una variabile nuova, quindi una decisione di naming. Vale su tutte e 50 le pagine.
 
+
+## Giro 3 — il box PosteID, guardato da vicino (segnalazione dell'utente)
+
+Avevo liquidato la regione `y 976–1064` come «istanza della library contro un PNG». Non
+era tutto lì. Misurato al pixel:
+
+| | kit | Figma |
+|---|---|---|
+| banda azzurra (y 1040) | x **31..337** | x **31..337** ✅ |
+| inchiostro del logo | x 96..267, y **1010..1055** (46 alto) | x 97..267, y **1013..1060** (48 alto) |
+| riquadro giallo «ID» | 168..216 × 1010..1056 | 169..216 × 1013..1060 |
+
+Due cose distinte, e solo una era mia:
+
+- **a sm il logo era allineato in alto** (`primaryAxisAlignItems: MIN`) invece che centrato
+  nella cella equalizzata. **Corretto**: ora `CENTER`, come a md e lg;
+- **a md e lg la cella era già centrata**: i 3px di scarto sono l'**offset interno del
+  vettore della library** — la sua area di disegno è 48 dove il PNG del kit ne rende 46.
+  È la stessa classe dei 2px del logo di header. Non si tocca: la regola non negoziabile
+  vieta di ridisegnare gli asset della library. **Da segnalare a chi la possiede**, insieme
+  agli altri.
+
+> **«È un segnaposto» non è una spiegazione, è una scorciatoia.** La regione conteneva
+> anche un difetto vero — un allineamento sbagliato a una banda su tre — e l'avevo
+> archiviata perché *parte* di quello che ci vedevo era atteso. Quando una regione ha una
+> causa nota, va comunque misurata: la causa nota spiega *quanto* spiega.
+
