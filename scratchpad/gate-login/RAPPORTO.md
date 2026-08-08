@@ -154,3 +154,37 @@ Due cose distinte, e solo una era mia:
 > archiviata perché *parte* di quello che ci vedevo era atteso. Quando una regione ha una
 > causa nota, va comunque misurata: la causa nota spiega *quanto* spiega.
 
+
+## Giro 4 — i bianchi letterali (segnalazione dell'utente)
+
+Erano **64 sulla sola sezione `login`**, contro 123 legati. E non sono innocui: sono
+esattamente i fondi che coprivano la cupola gialla del QR.
+
+Il discriminante è **che cosa dipinge il kit**:
+
+- **frame strutturali** — `row`, `col-structure`, `col-lg-8`, `h2`, `p.text-center`,
+  `main-pills-wrap`, `col-sm-3` — nel kit **non dipingono niente**: righe, colonne,
+  intestazioni e paragrafi sono trasparenti. Il bianco lì è invisibile su fondo bianco e
+  si nota solo quando qualcosa passa dietro. **Tolti: 60.**
+- **la tela** (i quattro frame banda) è bianca davvero — la dipinge il rettangolo
+  dell'SVG di sfondo. **Legata** a `color/display/surface/default`, non lasciata letterale.
+
+Verifica: confronto a blocchi a lg **6,55 % → 6,31 %**, e la regione del box PosteID cala
+da 255 a 204 blocchi. Nessuna regressione.
+
+### Quanti ne restano, misurati
+
+| dove | legati | **letterali** |
+|---|---:|---:|
+| Containment (componenti) | 261 | **4** |
+| Pagine di esempio (13 sezioni) | 3.695 | **369** |
+| di cui `Login` | — | **0** ✅ |
+
+**I componenti sono sani**: il problema è tutto nelle **composizioni**, cioè nei frame
+autorati sulla pagina. Le prime tre sezioni ne concentrano più della metà: Assistenza
+**142**, Scheda prodotto **51**, Scheda prodotto e supporto **29**.
+
+La regola applicata a `login` è generale e meccanica, ma **non va eseguita alla cieca su
+49 pagine**: su ogni pagina serve la stessa domanda — questo bianco è la tela, una
+superficie vera, o un frame strutturale? Le prime due si legano, la terza si toglie.
+
