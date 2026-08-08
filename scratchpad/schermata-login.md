@@ -996,6 +996,11 @@ Sono voci che chiedono una misura kit-side per famiglia, non una passata meccani
   meno formata del file;
 - pagine non ancora censite: Action, Data display, Input, Navigation, Template.
 
+### ⚠ Superata dal giro 12 — la risposta è `strokesIncludedInLayout`
+
+Quel che segue resta come traccia del ragionamento, ma **la conclusione è sbagliata**:
+non serviva né `OUTSIDE` né un incavo. Vedi il giro 12.
+
 ### La ricetta è giusta su due fronti su tre — e ce n'è una migliore (misurata)
 
 L'utente ha invitato al challenge dicendo che `OUTSIDE` era *«l'unico modo che ho trovato
@@ -1030,3 +1035,76 @@ dimensione fissa, aggiungere l'incavo stringe il contenuto invece di far crescer
 scatola, e va resizata di +2); e per i nodi che dipingono e paddano insieme serve il
 livello interno. **Non eseguita: è un cambio di convenzione della casa su ~100 superfici,
 e la decisione è dell'utente.** Il file resta coerente su A.
+
+---
+
+## Giro 12 (08/08) — `strokesIncludedInLayout`, cioè il `border-box` che Figma ha già
+
+Risposta dell'utente al mio challenge: *«puoi configurare se il bordo è compreso o no».*
+È una proprietà dell'auto-layout, e chiude la questione senza trucchi. Misurata sullo
+stesso caso di prova (il kit vuole 250×100 con contenuto 200×50):
+
+| | scatola | inchiostro | contenuto |
+|---|---|---|---|
+| `INSIDE` + **`strokesIncludedInLayout = true`** | **250×100** ✅ | **250×100** ✅ | 200×50 ✅ |
+| `INSIDE` + `false` | 248×98 ❌ | 248×98 ❌ | 200×50 ✅ |
+| `OUTSIDE` (con o senza il flag) | 248×98 ❌ | 250×100 ✅ | 200×50 ✅ |
+
+> **Avevo proposto di emulare con un incavo di padding legato a `stroke/default` una cosa
+> che Figma espone come interruttore.** L'alternativa che avevo costruito era corretta nei
+> numeri e sbagliata come idea: aggiungeva un livello di annidamento e un secondo
+> significato al padding per ottenere ciò che una proprietà dichiara. *Prima di progettare
+> un'emulazione, cerca la proprietà che dice la cosa per nome* — e il posto dove cercarla
+> non è la documentazione ma l'elenco dei campi dell'oggetto.
+
+> **Il file conosceva già il meccanismo.** Diverse superfici card avevano
+> `strokesIncludedInLayout = true` **insieme a `OUTSIDE`**, che lo neutralizza: il flag
+> non ha effetto se lo stroke è fuori dalla scatola. Non era un'assenza, era una coppia
+> incoerente — e le coppie incoerenti sono più difficili da vedere delle assenze.
+
+### La ricetta canonica della superficie, definitiva
+
+Sul nodo che dipinge: `strokeAlign` **`INSIDE`** + **`strokesIncludedInLayout = true`**,
+spessore `stroke/default`, colore `semantic/elevation/responsive/border-color`, fondo
+`color/display/surface/default`, raggio `radius/default`, ombra dallo stile
+**`elevation/responsive`**, padding `component/card/default/panel-padding`.
+
+Applicata a **88 pannelli su Containment** (86 cresciuti di 2), **41 su Section**, e alle
+4 varianti `tone=default` di `main-pills`. Esclusi i **controlli** (`text-field/*`): in
+CSS sono border-box anche loro, ma non so con quale convenzione siano state calibrate le
+loro scatole, e senza saperlo il flag è un'ipotesi.
+
+### La trappola che è costata mezz'ora: geometria stantia
+
+Dopo la scrittura le **istanze** continuavano a misurare i valori vecchi — proprietà
+giusta sull'istanza (`INSIDE`, flag `true`, zero override) e altezza invariata. Non era un
+no-op: era **layout non riconciliato**. `primaryAxisSizingMode` `FIXED` → `AUTO` sull'istanza
+la porta da 140 a **142**, e un'istanza *fresca* del main misurava già 190 contro i 188
+della vecchia.
+
+> **Un'istanza che porta la proprietà nuova e la geometria vecchia non è un difetto di
+> propagazione.** Il caso «censimento fermo ma la correzione ha funzionato» del manuale ha
+> un terzo esito oltre al no-op e al selettore sbagliato: la scrittura è arrivata e il
+> layout no. Si distingue in una riga — istanziare il main da capo e confrontare.
+
+Riconciliati **229 frame** della sezione `login`, dal basso verso l'alto (i figli prima
+dei genitori, altrimenti il genitore ricalcola su misure vecchie).
+
+### Esito: il `−2` non esiste più
+
+| banda | main | kit | delta | riga 1 | kit | pillole | kit |
+|---|---|---|---|---|---|---|---|
+| xs | 1208 | 1233 | **−25** | **600** | 600 ✅ | **584** · 350 | 584 ✅ · 375 |
+| sm | 1098 | 1134 | **−36** | **638** | 638 ✅ | **614 · 614** · 190 | 614 · 614 ✅ · 226 |
+| md | 1132 | 1148 | **−16** | **646** | 646 ✅ | **614 · 614** · 166 | 614 · 614 ✅ · 182 |
+| lg | 1108 | 1124 | **−16** | **646** | 646 ✅ | **614 · 614** · 142 | 614 · 614 ✅ · 158 |
+
+**Ogni riga e ogni pillola combaciano al pixel col kit.** Il delta di pagina residuo
+(−25 / −36 / −16 / −16) è **interamente** la pillola extra-service, che è l'unico difetto
+aperto di `login`.
+
+### ⚠ Da fare prima del cancello visivo
+
+Le mains di Containment e Section sono cresciute di 2, ma **ho riconciliato solo la
+sezione `login`**. Le altre 49 pagine d'esempio possono leggere geometrie vecchie: prima
+di scattare il cancello, passata di riconciliazione su tutte, dal basso verso l'alto.
