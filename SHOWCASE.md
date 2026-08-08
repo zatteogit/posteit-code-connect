@@ -1178,6 +1178,40 @@ Code Connect lo faceva già bene (`link.getString('Label Text')`); a sbagliare e
 > `componentPropertyReferences` accetta solo `characters`, `visible`, `mainComponent` e
 > `slotContentId`. (Qui era già `true`: l'ho scoperto provando a scriverla.)
 
+## 4-duodecies. La ricetta delle tre bande (08/08) — misurata, non inventata
+
+Prima di aprire il cantiere da 117 frame, la forma esatta di una pagina a quattro bande,
+estratta dalle 11 che le hanno già.
+
+Ogni frame di pagina è:
+- FRAME `layoutMode: VERTICAL`, sizing **`[FIXED, HUG]`**, `clipsContent: false`;
+- **`width` legata a `tech/viewport/default-width`** (414 · 768 · 1024 · 1334);
+- `explicitVariableModes` con `Responsive` = la banda;
+- un figlio solo: un'istanza di `layout/page-shell`.
+
+> **La larghezza è un legame, non un numero — ed è ciò che rende trattabili 117 frame.**
+> Clonare il frame `lg` e cambiargli il modo pinnato lo **ridimensiona da solo**: non c'è
+> nessun 414 da digitare, e nessuna occasione di digitarlo storto. Il lavoro vero non è
+> creare i frame, è **verificare il riflusso** di ciò che c'è dentro e correggere i
+> componenti a cui la banda manca.
+
+### Il pin tipografico non è per pagina, ed è la parte che si sbaglia
+
+`display-pop` sta sul singolo blocco `.content`, non sulla pagina. Censite tutte e 50 le
+pagine del kit contando i blocchi pop sul totale (`scratchpad/pagine-display-pop.json`):
+
+| caso | pagine | come si pinna |
+|---|---|---|
+| **tutti** i blocchi sono `display-pop` | **18** | `Typography Variant=pop` sul frame |
+| **misti** | **28** | nessun pin sul frame, `pop` sui singoli blocchi |
+| **nessun** blocco pop | **4** (login, bacheca-messaggio, banner, milano-cortina) | nessun pin |
+
+La regola era già scritta bene in §4-ter («si legge la classe blocco per blocco»), e il
+censimento non la corregge: la **quantifica**. Il caso misto, che sembrava l'eccezione di
+`form-01`/`form-02`, è **la maggioranza** — 28 pagine su 50. Quindi «pinnare `pop` sul
+frame» non è la regola con qualche eccezione: è il caso di **minoranza**, e la procedura
+di default deve essere leggere il JSON e pinnare per blocco.
+
 ## 5. Aperto, in ordine
 
 Stato: **50 pagine distinte, 83 frame.** 11 hanno tutte e quattro le bande, **39 hanno
