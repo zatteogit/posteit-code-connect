@@ -447,3 +447,76 @@ un blocco da 48 in colonna con gli altri, e il gradiente non c'è affatto.
    a xs, e il fatto che in Figma lo stroke non consuma layout (i −2).
 4. **xs**: il −38 residuo nel wrap accesso, e il +12 del blocco 1.
 5. Cancello a sei controlli con affiancamento a scala 1.
+
+---
+
+## Giro 5 (08/08) — la pillola extra-service: era uno sfondo, non una spaziatura
+
+| banda | prima del giro 4 | ora | kit |
+|---|---|---|---|
+| xs | −139 | **−71** | 1233 |
+| sm | −116 | −48 | 1134 |
+| md | −106 | −52 | 1148 |
+| lg | −94 | −52 | 1124 |
+
+### Il CSS, che spiega tutto in quattro righe
+
+```css
+.extra-service-content { background: linear-gradient(90deg, #f2f8ff 27%, #fff 0%); }
+@media (max-width: 767px) {
+  .extra-service-content { background: linear-gradient(180deg, #f2f8ff 140px, #fff 0);
+                           padding-top: 140px !important; }
+  .extra-service-content .extra-service-content-logo img { margin: -96px auto 35px auto; }
+}
+```
+
+Tre cose che nessuna misura di altezza avrebbe suggerito:
+
+1. **Non è una sfumatura, è uno stop netto.** `#fff 0%` dopo `#f2f8ff 27%` significa
+   che il bianco parte *dove finisce l'azzurro*: due campiture, non un degradé. In
+   Figma sono due stop alla **stessa posizione**.
+2. **L'orientamento cambia col breakpoint**: verticale a xs (banda alta 140px),
+   orizzontale da sm (fascia sinistra al 27%).
+3. **Il logo non è assente a xs: è tirato dentro la banda.** `margin: -96px` lo alza
+   sopra il flusso, e il margine negativo collassa il suo contenitore — ecco perché
+   misurava `356×0` e sembrava sparito.
+
+### Come è stato modellato
+
+Il nodo Figma omologo di `.main-pills-wrap` del kit è la **pillola** (è lei a portare
+il padding), quindi il gradiente va lì e non sul wrap, che in Figma è già il contenuto
+dentro il padding.
+
+- sm · md · lg: fill `GRADIENT_LINEAR` orizzontale, stop `0 blu · 0,27 blu · 0,27
+  bianco · 1 bianco`.
+- xs: padding `140/16/16/16`, fill verticale con lo stop a `140 / altezza` (**40,23 %**
+  su 348), logo in `layoutPositioning: ABSOLUTE` a **y = −96**, cioè letteralmente il
+  margine del kit.
+
+Esito: la pillola extra a xs passa da **296 a 348** (kit 375).
+
+> **In auto-layout `x`/`y` sono relativi al genitore, non al canvas.** Avevo scritto
+> `logo.x = pillola.x + …` con coordinate assolute e il logo è finito a **37 024 px**
+> di distanza — fuori dallo schermo, senza errore. Il valore giusto era `y = −96`:
+> *il numero del CSS, copiato tale e quale*. Quando la traduzione da CSS a Figma
+> richiede aritmetica, di solito ho sbagliato sistema di riferimento.
+
+> **Una placca bianca sotto un logo si vede solo quando lo sfondo smette di essere
+> bianco.** Il contenitore del logo aveva `fills: SOLID(255,255,255)`: invisibile per
+> mesi su fondo bianco, evidentissimo appena sotto è comparsa la banda azzurra.
+> *Aggiungere uno sfondo è anche un modo per far emergere i fondi di troppo.*
+
+### Dove siamo, e cosa resta
+
+| pillola | delta | causa |
+|---|---|---|
+| accesso | −16 (sm·md·lg), −40 a xs | −14 `form-group` + −2 bordo; a xs un −38 nel wrap, non scomposto |
+| QR | **−2** | solo il bordo 1px |
+| extra-service | −27 · −38 · −18 · −18 | contenuto del blocco testo, non più struttura |
+
+1. **`form-group`** −14: il kit decompone `28 + 64 + 28 + 106`, Figma `92 + 92 + 28`.
+2. **Bordo 1px** di `.main-pills`: colore responsive, ombra assente a xs, e i −2 che
+   in Figma lo stroke non consuma.
+3. **xs**: il −38 del wrap accesso e il +12 del blocco 1.
+4. Contenuto della pillola extra (testo su due o tre righe secondo la banda).
+5. Cancello a sei controlli con affiancamento a scala 1.
