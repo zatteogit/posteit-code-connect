@@ -80,33 +80,20 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   | ombra | stile d'effetto **`elevation/responsive`** (xs nessuna, sm+ `2,2 r8 s8` al 5%) |
   | padding | `component/card/default/panel-padding` (16 xs / 24 sm+) |
 
-  **`strokesIncludedInLayout` *è* il `box-sizing: border-box` di Figma.** Misurato sul
-  caso in cui il kit vuole 250×100 con contenuto 200×50: `INSIDE`+flag dà scatola **e**
-  inchiostro 250×100; `INSIDE` senza flag dà 248×98 su entrambi; **`OUTSIDE` dà inchiostro
-  giusto e scatola corta di 2** — e la scatola è ciò che il genitore impagina, quindi il
-  difetto si somma di 2 per ogni superficie impilata. Vale solo su `layoutMode !== NONE`.
+  Il **meccanismo** (perché `strokesIncludedInLayout` *è* il `border-box`, perché
+  `OUTSIDE` non lo è, la coppia incoerente e la geometria stantia) sta nella skill —
+  `figma-code-sync` §2 e `references/api-traps.md`: è metodo Figma, non una decisione di
+  questo file. Qui restano solo i **portatori** di questo progetto.
 
-  > **Prima di progettare un'emulazione, cerca la proprietà che dice la cosa per nome.**
-  > Avevo costruito — e difeso con i numeri — un incavo di padding legato a `stroke/default`
-  > più un livello di annidamento, per ottenere ciò che un booleano dichiara. Il posto dove
-  > cercare non era la documentazione: era l'elenco dei campi dell'oggetto.
-
-  > **Una coppia incoerente si vede peggio di un'assenza.** Diverse card avevano
-  > `strokesIncludedInLayout: true` **insieme a `OUTSIDE`**, che lo neutralizza: la
-  > proprietà giusta c'era e non faceva niente. Cercare «chi non ce l'ha» non l'avrebbe
-  > mai trovata.
-
-  > **Geometria stantia: il terzo esito, oltre al no-op e al selettore sbagliato.** Dopo
-  > la scrittura le istanze portavano la proprietà nuova (`INSIDE`, flag, zero override) e
-  > l'altezza vecchia. Non era propagazione mancata: era **layout non riconciliato**.
-  > `primaryAxisSizingMode` `FIXED` → `AUTO` la porta al valore giusto, e si distingue in
-  > una riga — **istanziare il main da capo e confrontare** (la fresca misurava già 190
-  > contro i 188 della vecchia). Riconciliare **dal basso verso l'alto**: i figli prima
-  > dei genitori, altrimenti il genitore ricalcola su misure vecchie.
-
-  Esclusi finché non sono misurati: i **controlli** (`text-field/*`). In CSS sono
-  border-box anche loro, ma non è noto con quale convenzione siano state calibrate le loro
-  scatole, e senza saperlo il flag è un'ipotesi, non una correzione.
+  Stato: applicata a **88 pannelli su Containment**, **41 su Section** e alle 4 varianti
+  `tone=default` di `main-pills`. Esclusi finché non sono misurati i **controlli**
+  (`text-field/*`): in CSS sono border-box anche loro, ma non è noto con quale convenzione
+  siano state calibrate le loro scatole. Non ancora censite: Action, Data display, Input,
+  Navigation, Template. E due voci che chiedono una misura kit-side **per famiglia**, non
+  una passata: i due token di bordo che convivono (`semantic/elevation/responsive/border-color`
+  contro `color/display/border/default` costante — il kit dà `.panel-tile` costante, quindi
+  possono essere giusti entrambi) e le ombre letterali di `outcome`, `pill-showcase` e
+  `banner-campagna`, che ha i **suoi** `component/banner/campaign/elevation-*`.
 - **Come si fa il responsive su una griglia Bootstrap** (ricetta dell'utente, 08/08 —
   non è un suggerimento, è il modo di lavorare di questo file):
   1. **Card ed elementi di fascia: `FILL` in larghezza, `HUG` in altezza.** È il default,
