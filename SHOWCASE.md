@@ -1081,6 +1081,44 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-undecies. `hero/intro`: dodici property `Advantage` diventate una (08/08)
+
+Il difetto d'uso più grosso del file è chiuso. Il pannello di `hero/intro` mostrava una
+fila di voci «Advantage» identiche e chi componeva non sapeva quale usare; ora le property
+del set sono **cinque**: `Titolo`, `Sottotitolo`, `Advantage`, `breakpoint`, `concept`.
+
+**Il numero in circolazione era sbagliato**, e il censimento fatto ora dice un'altra cosa:
+non 13 property «cinque su zero varianti, sei su una, una su sei», ma **12**, così
+distribuite — **5 morte** (zero varianti), **6 usate da una variante ciascuna**, **1 usata
+da sei**. Quella da sei (`Advantage#12461:26`) è la chiave tenuta; le altre 11 sono state
+cancellate dopo aver ripuntato i sei SLOT superstiti.
+
+**Il contenuto degli slot è memorizzato per chiave, e questo ha fatto danno — previsto,
+misurato, riparato.** Ripuntando i sei SLOT, le istanze della variante
+`breakpoint=lg, concept=a` hanno perso ciò che stava sotto la **loro** vecchia chiave:
+**7 override di `template`** (boxed · base · elenco-np · tabella, tutti collassati su
+`elenco`) e **2 nodi TEXT** aggiunti a mano — che erano i blocchi di prosa veri di
+`serv-online-pagamenti` e `serv-online-spedizioni`. Le altre cinque varianti ripuntate non
+hanno perso niente: **il danno è confinato alla variante la cui chiave portava override
+per-istanza.**
+
+> **La firma non è servita a dire «non si è rotto niente»: è servita a riparare.** Presa
+> prima della scrittura con `setSharedPluginData` — 78 istanze con variante, contenuto
+> dello slot e valore di `template` — e riletta in call separate, ha nominato le 9 istanze
+> danneggiate una per una, e il ripristino è stato meccanico: 6 `setProperties` più 2 TEXT
+> ricreati col testo salvato. Senza, il danno sarebbe stato **invisibile** (una card che
+> rende `elenco` invece di `tabella` è plausibile) e **irrecuperabile** (nessuno sa a
+> memoria quale delle cinque template stava su quale pagina).
+
+> **Il conteggio delle istanze dipende ancora da dove sei.** 132 con `currentPage` sulle
+> pagine d'esempio, di cui 78 con lo slot risolvibile (26 su Section, 52 su Pagine di
+> esempio) e 54 dentro main ghost. Ho confrontato solo le 78, ed è il numero che ho
+> dichiarato — non i 44 «frame vivi» che circolavano.
+
+> **`deleteComponentProperty` funziona sul SET** anche per property coniate una per
+> variante da `createSlot()`. Non serve trovare la variante proprietaria: 11 su 11
+> cancellate in una chiamata, con la guardia che pretendeva prima una sola chiave in uso.
+
 ## 4-octies. I quattro difetti isolati del cablaggio, chiusi (08/08)
 
 Tutti e quattro erano già censiti da `tools/gate/cablaggio.js` e da §4-quater; nessuno
@@ -1168,7 +1206,6 @@ Misurati, non stimati:
 
 | difetto | raggio |
 |---|---|
-| `hero/intro` ha **13 property `Advantage`** invece di una (`createSlot` per variante) | 44 frame vivi |
 | `Footer` `breakpoint=md` è pinnata a `md` ma copre md **e** lg | 59 istanze vive |
 | famiglia bottoni **`on-dark` assente**: `hero/intro concept=b` rende blu su blu | 10 istanze, 5 pagine |
 | `main-pills` porta `media-wizard` come figlio di default nello slot `Content` | 13 istanze, 6 pagine |
