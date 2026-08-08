@@ -651,3 +651,99 @@ La variabile vale per **questa ricetta**. `12-6-4`, `12-12-6` e le altre ne vogl
 una ciascuna: il **meccanismo** è generale, il **valore** no. E resta vero che oltre il
 primo livello di annidamento Bootstrap ridivide in 12 e il numero va calcolato, non
 cercato.
+
+---
+
+## Giro 8 (08/08) — misura del bordo e scomposizione del `−14`: entrambi hanno un indirizzo
+
+Sonda sul DOM, 4 larghezze, pagina di produzione con SSI risolto. Tutto quello che
+segue **non va ri-derivato**.
+
+### Il bordo di `.main-pills` è responsive, e la regola base non lo dice
+
+La regola a `core.css:9508` dichiara `border: 1px solid #F3F3F3` + ombra
+`2px 2px 8px 8px rgba(0,0,0,.05)` + raggio 8, **senza media query**. Il DOM però dà:
+
+| banda | bordo | ombra | padding del wrap | margin-bottom |
+|---|---|---|---|---|
+| xs (414) | 1px `#E2E2E6` | **nessuna** | 16 | 16 |
+| sm · md · lg | 1px `#F3F3F3` | `2 2 8 8` nero 5% | 24 | 32 (24 in `.row-group`) |
+
+Causa: un secondo blocco a **`core.css:13345-13355`**, `@media (max-width: 767px)`, che
+spegne l'ombra, riporta il bordo a `#e2e2e6` e nello stesso colpo cambia padding e
+margine. Raggio 8 costante.
+
+> **Una proprietà «costante» può esserlo solo nella regola che l'ha introdotta.** Avevo
+> letto `.main-pills` a 9508 e concluso «bordo e ombra non sono responsive». Lo sono, e
+> la seconda regola sta **quattromila righe più giù**, in un blocco che non nomina
+> nessuna delle due nel selettore d'apertura. Il DOM lo dice in una riga; il CSS solo se
+> lo si legge tutto.
+
+### Il `−14` scomposto: è il `form-check`, non il `form-group`
+
+Il kit decompone la colonna credenziali così (identico a tutte e quattro le bande):
+
+```
+[margin-top 28]  form-group form-group-abs   h  64  = input 40 + padding-bottom 24
+[margin-top 28]  form-group form-group-abs   h 106  = input-group 40 + (4 + form-check 38) + padding-bottom 24
+                                              ---
+                                              226
+```
+
+e la cella che li contiene porta `margin-top 8` (da sm; 0 a xs) e `margin-bottom 16`,
+per una `.row.row-space` di **242 a xs** e **250 da sm**.
+
+Due fatti che fanno tornare i conti:
+
+1. **La `label` è fuori dal flusso**: `form-group-abs` significa *label assoluta*, e il
+   `margin-top: 28` del gruppo è esattamente lo spazio che le serve (24 di riga + 4 di
+   margine). Non è spaziatura: è **l'alloggiamento della label**. Per questo l'ingombro
+   del primo gruppo è `28 + 64 = 92`, che è il numero che Figma già produce.
+2. **Il `.form-check` del kit è alto 38, non 28**, e ha `margin-top: 4` → **42** di
+   ingombro. Figma ne mette **28**. `42 − 28 = 14`: **il `−14` è tutto qui.**
+
+Perché 38: il `label.control-label` è `inline-block` alto 28 (`padding-top 4` + riga 24)
+con `margin-bottom 4`; il contenitore è un `block`, quindi la riga inline aggiunge **6px
+di discesa** sotto la linea di base. `28 + 4 + 6 = 38`. È lo stesso 38 già misurato sui
+toggle (v. `CLAUDE.md`, ciclo demo): lì era il *passo* fra due `.form-check`, qui è
+l'altezza di uno solo — stesso meccanismo, letto due volte da due parti.
+
+> **Un delta che resta identico su quattro bande non è un problema di layout, è un
+> pezzo mancante.** Il `−14` non si è mai mosso: nessuna larghezza lo cambiava perché
+> non dipendeva da nessuna larghezza. Cercarlo nelle spaziature responsive è stato tempo
+> speso male; bastava sommare gli ingombri di un gruppo alla volta.
+
+### La pillola extra-service: l'equalizzazione qui lega un box a un **discendente**
+
+`.equalize-1` sta su tre elementi, e il terzo è dentro il secondo:
+
+| elemento | 414 | 768 | 992 | 1200 |
+|---|---|---|---|---|
+| `.extra-service-content-logo` (in `col-sm-3`) | **0** | 176 | 124 | 100 |
+| `.col-sm-9` | 216 | 176 | **132** | **108** |
+| `.btn-container` (dentro `col-md-5`, dentro `col-sm-9`) | 52 | **52** | 124 | 100 |
+
+Tre cose da leggere in questa tabella:
+
+- **a xs il logo è alto 0** perché `margin: -96px auto 35px` lo tira fuori dal flusso e
+  collassa il contenitore (già chiuso al giro 5);
+- **a sm il bottone non si equalizza**: le utility `height-sm-auto height-xs-auto`
+  forzano `height: auto` e vincono sul `min-height` del JS. Solo da md il
+  `.btn-container` prende 124/100;
+- **da md `col-sm-9` supera il proprio `min-height`** (132 contro 124): il JS ha scritto
+  il massimo di una misurazione precedente e il contenuto è poi cresciuto. La resa vera
+  è 132/108, e **si modella la resa, non l'intenzione del JS**.
+
+In Figma il secondo punto è modellabile (altezza fissa per modo), il terzo è un numero
+misurato; **il primo — pareggiare un box con un discendente del proprio fratello — non
+si fa con `FILL` a nessun breakpoint**. Qui si scrivono le altezze per modo e si dichiara
+perché.
+
+### Restano su `login`
+
+1. `form-check` 28 → 38 (+ 4 di gap): chiude il `−14`.
+2. Bordo `.main-pills`: colore e ombra per modo, padding del wrap 16/24, e i −2 che in
+   Figma lo stroke non consuma.
+3. xs: il −38 del wrap accesso e il +12 del blocco 1.
+4. Contenuto della pillola extra-service.
+5. Cancello a sei controlli con affiancamento a scala 1.
