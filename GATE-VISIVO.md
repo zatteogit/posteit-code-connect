@@ -1,0 +1,326 @@
+# Il cancello visivo, eseguito — 50 pagine × 4 bande, 200 frame
+
+Governo generale in `PIANO.md`; il ciclo pagine in `SHOWCASE.md`; il metodo nella
+skill `figma-code-sync`. Questo file è il **risultato** del passo 8 della ricetta
+di `SHOWCASE.md` §4-ter, quello che l'08/08 era stato dichiarato *«mai eseguito»*
+(§4-novodecies): *screenshot a scala 1 del frame confrontato col kit renderizzato
+alla stessa larghezza*.
+
+> **Il cancello serve a decidere dove misurare, non a emettere il verdetto.** Ogni
+> riga qui sotto è una differenza **vista**, non misurata. Le voci che chiedono un
+> numero stanno in «da verificare misurando» nei rapporti di sezione, e vanno
+> misurate dal DOM prima di essere corrette.
+
+---
+
+## 1. Che cosa è stato fatto, e come si rifà
+
+| passo | strumento | esito |
+|---|---|---|
+| kit renderizzato, 50 pagine × 4 larghezze, pagina intera, scala 1 | `tools/gate/scatta_pagine.mjs` | **210 PNG** in `scratchpad/kit-render/` |
+| frame Figma esportati a scala 1 | `get_screenshot` (`maxDimension` 12000) + `curl` | **200 PNG** |
+| affiancamento e taglio in riquadri leggibili | `tools/gate/affianca.py` | **575 riquadri** |
+| lettura dei riquadri | 10 agenti, uno per gruppo di sezioni | **575 su 575**, nessuno saltato |
+| guardie di forma | `tools/gate/misura_forma.mjs` + due censimenti `use_figma` | v. §2 |
+
+**Le larghezze sono quelle di `tech/viewport/default-width`** — 414 · 768 · 1024 ·
+1334 — cioè quelle a cui i frame Figma sono legati: solo così il confronto è a
+scala 1. Le tre sezioni che tengono `lg` a **1200** (Assistenza, Cerca, Login) sono
+state rese anche a quella larghezza. *Che tre sezioni su quattordici usino un `lg`
+diverso dalle altre è esso stesso un difetto di tavola*, gemello dell'incoerenza già
+annotata in `SHOWCASE.md` §5.1 (Form e MyPoste a pila, le altre affiancate).
+
+**Gli scatti del kit non si rifanno.** Stanno in una cartella stabile,
+`scratchpad/kit-render/` (ignorata da git: 94 MB che si rigenerano in due minuti da
+un kit versionato), e lo script **salta i file già presenti** se non gli si passa
+`--rifai`. Il kit non cambia fra un giro e l'altro; ri-scattarlo è puro spreco.
+
+Rapporti di dettaglio, uno per gruppo di sezioni, in **`scratchpad/gate-visivo/`**:
+`homepage`, `scheda-prodotto`, `scheda-prodotto-e-supporto`, `cerca`, `myposte`,
+`landing-e-iniziative`, `form`, `brand-gamma`, `assistenza-login`,
+`servizi-hub-appuntamenti`. In tutto **167 righe di difetto**.
+
+---
+
+## 2. Le due guardie di forma — e il kit le passa tutte e due
+
+Costano una chiamata e **non chiedono il confronto col kit**: si calcolano dentro
+un lato solo. Misurate ora su tutte e 50 le pagine:
+
+| invariante | kit | Figma |
+|---|---|---|
+| stesso numero di `<img>` in `main` alle 4 bande | **50 su 50 costanti** | **15 pagine variano** |
+| stesso numero di blocchi `main > .content` alle 4 bande | **50 su 50 costanti** | **1 pagina varia** (`form-esito-01`, 1/1/2/2) |
+
+Il kit è costante per costruzione — `<picture><source media>` scambia la *sorgente*,
+non aggiunge elementi — quindi **ogni varianza in Figma è un difetto per
+costruzione**, senza bisogno di sapere quale immagine sia quella giusta.
+
+Le quindici, con il conteggio del kit accanto (`xs/sm/md/lg`):
+
+| pagina | kit | Figma | | pagina | kit | Figma |
+|---|---|---|---|---|---|---|
+| `home` | 24 | **27/29/25/25** | | `a06` | 1 | **1/2/2/2** |
+| `banner` | 7 | **4/2/2/2** | | `b01`…`b05` | 1 | **1/2/2/2** |
+| `menu` | 1 | **1/2/2/2** | | `cerca-risultati` | 5 | **4/8/8/8** |
+| `gamma` | 4 | **5/8/8/8** | | `landing` | 23 | **16/14/14/14** |
+| `brand` | 10 | **8/14/10/10** | | `premium` | 23 | **16/14/14/14** |
+| | | | | `milano-cortina` | 7 | **5/3/3/3** |
+
+> ⚠ **Il confronto ASSOLUTO fra le due colonne non vale**, ed è il motivo per cui la
+> tabella non lo commenta: nel kit le `ico-*.png` sono `<img>`, in Figma sono istanze
+> vettoriali della library remota. Vale la **varianza dentro Figma**.
+
+> **Sette pagine su quindici sbagliano di esattamente 1 a xs** (`menu`, `a06`,
+> `b01`–`b05`): è una firma, non sette casi. Prima di chiamarla deriva va cercato il
+> vincolo che la produrrebbe di proposito — a xs la sagoma di Concept A/A-Promo è un
+> **vettore** e da sm diventa `bg-circle-source.png`, e quella è una scelta
+> documentata (`ASSET-GRAFICI.md`). Se è quella, l'invariante ha un'eccezione da
+> scrivere; se non è quella, sono sette difetti. **Non è ancora deciso.**
+
+Il conteggio dei blocchi `.content`, kit contro Figma, è quasi pulito — **4 pagine su
+50 fuori**: `home` 9→10, `cerca` 4→3, `login` 0→2, `form-esito-01` 2→1/1/2/2. La
+lista è cambiata rispetto a quella scritta l'08/08 (`cerca-spedizioni` ora torna):
+è la prova che un elenco di findings è **un'ipotesi con una data**.
+
+---
+
+## 3. I difetti a raggio più largo — quelli che valgono su tutto il file
+
+Ordinati per numero di pagine colpite. Sono i primi da chiudere: uno solo di questi
+sistema decine di frame.
+
+| # | difetto | dove | raggio |
+|---|---|---|---|
+| 1 | ~~**Badge «Crescere sostenibili» del piede**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
+| 2 | **Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file** — violazione della regola non negoziabile «icone e illustrazioni si prendono SEMPRE dalla library esterna». Rese male su LinkedIn (riquadro «UI») e Facebook. Su `milano-cortina` anche l'ordine è invertito | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
+| 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default», «Card news lorem ipsum» sono resi *in chiaro* al posto del testo del kit | `cerca-risultati`, `cerca-spedizioni`, `hub-indice`, `appuntamenti-home`, `home`, `brand`, `landing`, `premium`, `myposte-index` | **≥ 9 pagine** |
+| 4 | **CTA «Acquista online» ovunque**, anche dove il kit dice altro: «Spedisci online» (a01, b02), «Accedi» (servizi online), «Chatta con l'assistente digitale» (assistenza-home) | 5 sezioni | **≥ 8 pagine** |
+| 5 | **Blocco prezzo segnaposto** «Advantage / 7,00 € / 8,99 € / Lorem ipsum dolet» al posto del prezzo del kit | a01, a06, `cerca-risultati`, `serv-online-spedizioni` | **≥ 6 pagine** |
+| 6 | **Banner campagna con la creatività segnaposto «YELLOW CAMPAIGN»** invece di «RC Auto», e i bottoni «+ Lorem» / «Link href» invece di «Scopri l'offerta» | `home`, `serv-online-*`, `brand` | **≥ 4 pagine** |
+| 7 | **Variante sbagliata del blocco di invito**: «Risparmia tempo! Accedi ora» al posto di «Aiutaci a migliorare / Partecipa al sondaggio»; e lo stesso blocco compare su pagine da **utente già loggato** (`profilo`, `bacheca-messaggio`), dove non ha senso | `cerca-risultati`, `cerca-spedizioni`, `profilo`, `bacheca-messaggio` | 4 pagine |
+| 8 | **Note di sviluppo rese come contenuto**: il testo «10 × .dashboard-item > .panel… (myp.css:16-40): nessuna famiglia Figma corrispondente» e «.payment-card (myp.css:82-89): è un SVG statico…» sono **stampati nella pagina** | `myposte-index`, `carte` | 2 pagine |
+| 9 | **`/` spurio in testa al breadcrumb** | tutte le pagine MyPoste, `vol-01` | ≥ 7 pagine |
+| 10 | **A xs le griglie non si impilano a una colonna**: restano a 3-4 colonne larghe ~95px e il testo va a capo **carattere per carattere** | `scheda-default` (×3), `assistenza-home`, `profilo`, `brand` (sm), `landing`/`premium` (2 colonne dove il kit ne fa 1) | ≥ 6 pagine |
+
+---
+
+## 4. I difetti di struttura, per sezione
+
+Solo le voci **gravi** (blocco assente, blocco in più, componente sbagliato,
+sovrapposizione). Il resto sta nei rapporti di sezione.
+
+### Blocchi del kit che in Figma NON ci sono
+
+| pagina | blocco mancante |
+|---|---|
+| `menu` | **il pannello flyout del menu**, cioè l'unica ragione per cui la pagina esiste |
+| `a02` | sezione «Scegli l'opzione» (carosello di 3 card prezzo + CTA) |
+| `hub-scheda` | blocco «Consiglio 1» (`content-hero-double-01`) — già a backlog, **confermato a tutte le bande** |
+| `bacheca-messaggio` | **l'intero corpo del messaggio** (titolo, data, azioni, testo, «Scopri di più», 3 PDF) |
+| `profilo` | card «Datus personalorum et contactum»; le 5 card di stato con i chip |
+| `myposte-index` | griglia «Il mondo Poste» (10 card) — **presente a sm, assente a lg/md/xs**: incoerenza fra bande |
+| `posteid` | intera sezione «Le tue credenziali SPID» |
+| `landing`, `premium` | il form di «Domande test» — il riquadro c'è ed è **vuoto** |
+| `gamma` | sezione «Link utili» (10 link) |
+| `home` | griglia «Nuovo conto BancoPosta»; banner «Poste Delivery Web»; coppia «Poste Delivery Web / Nuova Postepay Digital» |
+| `scheda-default` | sei blocchi interi (Come sottoscrivere, Aliquam hendrerit, Aenean fermentum, Scopri di più, Aiutaci a migliorare, Parla con un consulente) — la pagina è al **70-75 %** dell'altezza del kit |
+| `hub-scheda` | link «Trascrizione del video» |
+
+### Blocchi che in Figma ci sono e nel kit no
+
+| pagina | blocco di troppo |
+|---|---|
+| `home` | l'intestazione «In primo piano» compare **due volte** |
+| `gamma` | il blocco «I vantaggi» è **duplicato per intero** |
+| `hub-scheda` | due blocchi «Condizioni generali di servizio» dopo «Video - Basic» |
+| `serv-online-spedizioni` | **solo a sm**, un blocco checklist + prezzo + CTA che non esiste né nel kit né alle altre bande |
+| `hub-indice` | bottone «+ Button» e link «Button» aggiunti sulle prime 3 card |
+
+### Componente sbagliato (non contenuto: proprio un'altra famiglia)
+
+| pagina | il kit rende | Figma rende |
+|---|---|---|
+| `home`, `brand` | carosello di 7-8 icone circolari («Servizi in evidenza») | 2 card grandi «Card Bg config default» |
+| `home` | carosello paginato «In primo piano» (3 card) | griglia statica di 8+ card, senza paginazione |
+| `home` | 3 news reali datate | 6+ card news identiche, lorem ipsum, data segnaposto |
+| `cerca-risultati-luoghi` | elenco luoghi con pin/indirizzo/«Dettaglio» | **tabella di quotazione fondi BancoPosta** |
+| `conti`, `carte` | riepilogo conto/carta (IBAN, saldo, carta blu) | **pannello «Nome utente / Password / Cellulare»** |
+| `conti`, `carte` | elenco movimenti reali + toolbar | 5 righe identiche di un fondo d'investimento, toolbar assente |
+| `scheda-default` | card icona+testo dei «Vantaggi» | «Card Reactive» (card fotografica) |
+| `cerca-mappa-risultati` | pillola outline «Dettaglio» + bottone tondo solo-icona | pillola piena + link testuale |
+| `form-esito-01` | il blocco d'esito **dentro una card bianca bordata** | reso direttamente sullo sfondo, senza card |
+
+### Sovrapposizioni e sbordamenti (difetti di layout, non di contenuto)
+
+| pagina | banda | che cosa |
+|---|---|---|
+| a01, a03, b01 | lg | righe di testo sovrapposte in «Anche online» e «Restituzione gratuita e Monitoraggio» |
+| `vol-01` | xs | il blocco campi dell'accordion sborda a destra, il bottone «Avanti» finisce fuori vista |
+| `vol-01` | xs | «Prezzo al mese» si sovrappone a «L'offerta è attivabile fino al…» |
+| `form-02`, `form-privacy` | sm, xs | paragrafi ed etichette tagliati dal bordo destro invece di andare a capo |
+| `profilo` | tutte | colonna di testo larga ~40px: va a capo **carattere per carattere** |
+| `brand` | sm | prezzo della Card Detailed reso verticalmente, un carattere per riga |
+| `assistenza-home` | xs | «Domande frequenti», che il kit **nasconde** a xs, resta visibile e trabocca |
+
+---
+
+## 4-bis. Le cinque classi segnalate dall'utente (08/08) — la prima è chiusa
+
+Rilievo dell'utente, cinque difetti «più o meno ovunque»: ombre rovinate dal
+`clipsContent`; varianti sbagliate dei componenti; caroselli e controlli ignorati;
+«bolle» di sfondo assenti; onde delle intro usate male. Sono tutte classi, non casi:
+una sola vale decine di frame.
+
+E con essi una regola di metodo, dell'utente, che questo giro ha confermato in
+numeri: **è facendo la verifica visiva accurata sulle pagine d'esempio che si
+trovano gli errori sia nei template sia nei pezzetti che li compongono.**
+
+> Il censimento delle ombre tagliate sui **set** dava **5 casi**. Lo stesso
+> censimento sulle **pagine composte** ne dà **783 su 942 nodi con ombra**. Stessa
+> libreria, stesso codice di sonda: cambia solo l'albero. Nel set il contesto di
+> ritaglio è la variante, nella pagina è il contenitore di composizione — e sono
+> due antenati diversi. *Un censimento sui componenti e uno sulla composizione sono
+> due misure diverse, e la seconda non si deduce dalla prima.*
+
+### 1 ✅ Le ombre tagliate dal `clipsContent` — chiusa
+
+**Il meccanismo**: in Figma un antenato con `clipsContent: true` ritaglia tutto ciò
+che esce dal proprio box, **l'ombra compresa**. In CSS no: righe e colonne Bootstrap
+non hanno `overflow`. È una divergenza che nasce dalla differenza fra i due modelli,
+non da un valore sbagliato — e per questo nessun confronto di valori poteva trovarla.
+
+**La verità del kit, misurata dal DOM** su 3 pagine (`scratchpad/sonda-overflow.mjs`):
+`.row` è `visible` **282 volte su 282**, `col-*` **403 su 403**, `.container`,
+`.panel`, `.main-pills-wrap` e `main > .content` sempre `visible`. A ritagliare, nel
+kit, sono solo `<main>` e `.slick-list` (non `.slick-track`).
+
+**La correzione**: `clipsContent = false` su **1.384 frame** di griglia, con la
+guardia che *non ogni ritaglio è un difetto* — dove a sbordare è un **figlio** e non
+la sola ombra, il nodo si conta e si lascia stare (**78 casi**, e sono le piste dei
+caroselli, dove i vetrini sbordano per contratto). Risultato misurato **783 → 732**,
+e verificato a occhio sul render: le card di `hub-indice` avevano bordo netto e
+nessuna ombra a destra e sotto, ora ce l'hanno tutt'intorno.
+
+> **Il locus sbagliato si riconosce da un delta nullo.** Ho corretto prima i **21**
+> frame di griglia che ritagliano sui *main* di Section, Containment e Template: il
+> conteggio sulle pagine è rimasto **783 → 783**. Non era un no-op: era la prova che
+> quei frame non erano quelli. La griglia delle pagine è **contenuto di SLOT autorato
+> sulla page**, che si indirizza attraverso il percorso dell'istanza (`I…;…`) — quindi
+> un censimento che ragiona «sta dentro un'istanza ⇒ viene dal main» la attribuisce al
+> tier sbagliato. Il mio lo faceva, e diceva «1703 dentro istanze, 0 grezzi».
+
+> **Il ritaglio cascata, e la correzione lo fa salire di livello.** Tolto dai
+> `row`/`col-`, il taglio si è spostato sul primo antenato che ritaglia più su: lo
+> slot `Contenuto` passa da **60 a 587** casi. Non è un difetto nuovo, è lo stesso
+> difetto che diventa visibile — e lì la risposta *non* è togliere il ritaglio, perché
+> nel kit `<main>` ritaglia davvero (`hidden/hidden`, misurato). Il residuo è quindi
+> una questione di **padding**: il kit dà `padding-bottom: 40` all'ultimo `.content`,
+> e va verificato che le pagine lo portino.
+
+### 2-5 aperte, con il primo passo scritto
+
+| # | classe | come si misura, senza indovinare |
+|---|---|---|
+| 2 | **varianti sbagliate dei componenti** | per ogni istanza sulle pagine, confrontare la variante risolta con quella che il markup del kit seleziona; il tell economico è il **tasso di override** e le varianti **mai usate** di un set |
+| 3 | **caroselli e controlli ignorati** | 28 istanze su 15 pagine già censite (`SHOWCASE.md` §4-octodecies); qui si aggiunge che le piste sono gli **78 nodi** che la guardia ha protetto: ritagliano legittimamente, ma nel kit a ritagliare è `.slick-list`, non `.slick-track` — il ritaglio è sul nodo sbagliato |
+| 4 | **«bolle» di sfondo assenti** | sono strati decorativi: vanno cercati nel kit come pseudo-elementi e `background-image`, non come `<img>` — la lezione delle ellissi di A-Promo, che rendono solo via `box-shadow` |
+| 5 | **onde delle intro usate male** | `hero/intro` ha 9 varianti e la partizione `xs \| sm \| md-lg`: il sospetto è una banda che monta l'asset dell'altra, come già misurato su `banner` |
+
+---
+
+## 5. Che cosa questo cancello **non** dice
+
+Dichiarato, perché un cancello che tace su ciò che non guarda è peggio di nessun
+cancello.
+
+- **Non misura.** I riquadri sono ridotti (fino a ~0,57× a lg): differenze di
+  pochi pixel, di colore e di corpo del testo **non sono giudicabili** e non sono
+  state riportate. Le righe «da verificare misurando» dei rapporti di sezione sono
+  la lista di ciò che va portato al DOM.
+- **Non allinea.** I due lati hanno altezze diverse per costruzione: dopo il primo
+  scarto i contenuti non sono più affiancati. Un riquadro dice *quali blocchi ci
+  sono, in che ordine, fatti come* — non «questo è 12px più in basso».
+- **Non vede gli stati.** Sticky, hover, focus, accordion aperti, caroselli in
+  rotazione: lo scatto è uno stato solo. Dove kit e Figma mostrano slide diverse
+  dello stesso carosello, **non è un difetto** (annotato dai rapporti).
+- **Due voci restano ambigue per lo strumento, non per il file**: il pulsante
+  flottante «torna su» (che nel kit è `position: fixed` e in uno screenshot a pagina
+  intera compare una volta sola, in fondo) e l'embed YouTube di `hub-scheda` (che
+  senza rete non disegna nulla). Vanno guardate sul nodo, non sul PNG.
+
+---
+
+## 6. L'ordine che ne esce
+
+La lista di `SHOWCASE.md` §5 era stata compilata **sui delta di altezza**, che sono
+la somma di tutti i difetti di una pagina e quindi non ne nominano nessuno. Adesso i
+difetti hanno un nome, e l'ordine cambia:
+
+1. **§3 per intero** — dieci difetti, decine di pagine ciascuno. Il badge del piede
+   e le icone social vanno segnalati a chi possiede la library esterna
+   (`wh4cIS4loTocyflgpCl1ce`): **non si importano asset in questo file**.
+2. **I blocchi assenti** (§4, prima tabella) — sono la ragione dei delta di altezza
+   più grossi, `scheda-default` e `home` in testa.
+3. **I componenti sbagliati** (§4, terza tabella) — ognuno è una scelta di famiglia
+   da rifare, non un testo da riscrivere. `conti`/`carte` sono il caso più netto:
+   c'è un pannello di login al posto del riepilogo del conto.
+4. **Le sovrapposizioni e gli sbordamenti** (§4, quarta tabella) — sono difetti di
+   *layout*, quindi quasi sempre di **contenitore**, non di contenuto: si chiudono
+   guardando `layoutSizing` e i vincoli, non riscrivendo i testi.
+5. **I contenuti veri** sulle pagine ancora al 33-55 % di segnaposto.
+6. **La varianza di forma** (§2): decidere prima se l'eccezione di Concept A/B è
+   vera, poi chiudere le altre otto pagine.
+7. **Le due incoerenze di tavola**: `lg` a 1200 su tre sezioni contro 1334 sulle
+   altre undici; Form e MyPoste a pila contro le altre dodici affiancate.
+
+---
+
+## 7. Quattro cose imparate facendolo
+
+- **Un delta di altezza è un alibi, uno screenshot affiancato è un'accusa.** Su
+  `home` il delta `main` di +1974 stava bene con tre cause diverse; il confronto
+  affiancato ne ha nominate **nove**, fra cui due che nessun numero avrebbe potuto
+  suggerire (l'intestazione «In primo piano» stampata due volte, il pannello di
+  login al posto del riepilogo conto).
+- **`get_screenshot` restituisce un URL, quindi lo screenshot Figma si può portare
+  su disco** e affiancare al kit **a scala 1** in locale. Un `maxDimension` più
+  grande del naturale **non ingrandisce**: passare 12000 dà sempre la scala 1. E
+  `original_height` non è l'altezza del frame — su `a01 lg` il box dice 2013 e il
+  render 2157: la metadata misura la scatola, lo screenshot misura ciò che si vede.
+- **Sei agenti in parallelo saturano il rate limit di `get_screenshot`.** I primi
+  sei lotti hanno reso 107 file su 200 e sono morti tutti insieme; i restanti 93
+  sono arrivati in lotti da 8, serializzati. *Il parallelismo su un'API con quota è
+  una scelta di throughput, non un'ottimizzazione gratuita.*
+### Correzione al §3, fatta misurando (08/08)
+
+Le prime due voci sono state verificate sul nodo, e **una delle due non era un difetto**:
+
+- **«Crescere sostenibili» è un segnaposto dichiarato.** Il frame porta il nome
+  `sostenibili (SEGNAPOSTO — asset assente in library)`: è esattamente la forma che
+  le regole prescrivono quando la library esterna non ha l'asset — *un segnaposto
+  che si dichiara tale tiene la lacuna visibile, un glifo plausibile la nasconde*.
+  Il cancello visivo non poteva saperlo, perché guarda il PNG e non il nome del
+  nodo: **il rapporto va letto contro il file prima di diventare una lista di
+  lavori.**
+- **Le icone social sono invece una violazione vera, e la prova è interna al set.**
+  `.atoms/social-icons` ha sei varianti: `mail` porta il glifo come **istanza di un
+  main remoto** (`dettaglio/083a-mail-m`, `remote=true`), le altre cinque —
+  facebook, twitter, linkedin, instagram, youtube — lo portano come **VECTOR
+  disegnato in questo file**. *Un'incoerenza fra fratelli batte qualunque valore
+  assoluto*: non serve confrontarsi con la library per sapere quali cinque sono
+  sbagliate. La diagnosi è ora scritta nella descrizione del set, con la nota che
+  **non si correggono ridisegnandole**.
+
+> **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una
+> prova.** `search_design_system` sulle due library di icone non ha restituito né
+> Facebook né LinkedIn — ma alla query «facebook» ha risposto `079a-thumb-up-m`,
+> quindi la ricerca non discrimina e il suo silenzio non dimostra l'assenza. Lo
+> scambio verso i main remoti resta **aperto**: prima serve un elenco vero del
+> contenuto della library, non una ricerca che non ha trovato.
+
+- **Un agente economico basta per scaricare, non per guardare.** Lo scarico è
+  meccanico e l'ha fatto Haiku; il confronto visivo l'hanno fatto dieci agenti
+  Sonnet, ed è lì che stanno i 167 difetti. La divisione non è per «difficoltà
+  percepita» ma per **che cosa succede se sbagliano**: uno scarico sbagliato si vede
+  subito (il file manca), un confronto sbagliato entra nel rapporto e ci resta.

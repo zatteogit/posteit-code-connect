@@ -1,0 +1,107 @@
+// Rende TUTTE le 50 pagine d'esempio del kit alle quattro larghezze dei frame
+// Figma (414 · 768 · 1024 · 1334, più 1200 dove il frame lg è 1200), a scala 1,
+// pagina intera, con le immagini lazy forzate in caricamento.
+//
+// È il lato kit del cancello visivo (SHOWCASE §4-ter passo 8): il confronto va
+// fatto sullo screenshot, non sui delta di altezza.
+//
+// PERCHÉ FORZA `loading=eager` E SCORRE: un <img loading="lazy"> mai portato in
+// viewport non ha altezza, e la sonda restituisce comunque un numero dal DOM.
+// Qui lo stesso difetto produrrebbe uno screenshot con buchi bianchi.
+//
+// LE LARGHEZZE SONO QUELLE DI `tech/viewport/default-width` (414 · 768 · 1024 ·
+// 1334), cioè quelle a cui i frame Figma sono legati: solo così il confronto è a
+// scala 1. Le tre sezioni che tengono `lg` a 1200 (Assistenza, Cerca, Login) si
+// coprono con `--larghezze=1200`.
+//
+// LA CARTELLA È STABILE E GLI SCATTI SI RIUSANO. Il kit non cambia fra un giro e
+// l'altro: di default lo script SALTA i file già presenti. `--rifai` li rifà.
+//
+// USO: node tools/gate/scatta_pagine.mjs [--out=DIR] [--pagine=a,b] [--larghezze=414,768] [--rifai]
+import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { execFileSync, spawn } from 'node:child_process'
+
+const ROOT = new URL('../..', import.meta.url).pathname
+const KIT = join(ROOT, 'kit_posteit_current')
+const PORTA = 8177
+const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
+const OUT = arg('out', join(ROOT, 'scratchpad', 'kit-render'))
+const RIFAI = process.argv.includes('--rifai')
+const LISTA = arg('lista', join(ROOT, 'scratchpad', 'pagine.tsv'))
+const SOLO = arg('pagine', '') ? arg('pagine', '').split(',') : null
+const LARG = (arg('larghezze', '414,768,1024,1334')).split(',').map(Number)
+mkdirSync(OUT, { recursive: true })
+
+function chrome() {
+  for (const d of readdirSync('/opt/pw-browsers'))
+    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'),
+                     join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')])
+      if (existsSync(c)) return c
+  throw new Error('Chromium non trovato in /opt/pw-browsers')
+}
+
+const pagine = readFileSync(LISTA, 'utf8').trim().split('\n')
+  .map(r => r.split('\t')).filter(([n]) => !SOLO || SOLO.includes(n))
+
+const { chromium } = await import('playwright-core')
+const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
+await new Promise(r => setTimeout(r, 800))
+const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox'] })
+const esito = []
+
+for (const [nome, path] of pagine) {
+  if (!RIFAI && LARG.every(L => existsSync(join(OUT, `${nome}-${L}.png`)))) {
+    process.stderr.write(`${nome}: già presente a tutte le larghezze, salto\n`); continue
+  }
+  const slug = `__gate_pag_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
+  try {
+    execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), path, slug], { cwd: ROOT })
+  } catch (e) { esito.push({ nome, errore: 'ssi_inline: ' + e.message }); continue }
+
+  for (const L of LARG) {
+    if (!RIFAI && existsSync(join(OUT, `${nome}-${L}.png`))) continue
+    const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
+    try {
+      await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
+      // lazy → eager, poi scorro tutta la pagina e torno in cima (uno screenshot
+      // fullPage non fa scattare da solo gli osservatori di intersezione)
+      await pg.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' }))
+      await pg.evaluate(async () => {
+        const h = document.body.scrollHeight
+        for (let y = 0; y < h; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)) }
+        window.scrollTo(0, 0)
+        document.querySelectorAll('*').forEach(n => { n.scrollTop = 0; n.scrollLeft = 0 })
+      })
+      await pg.waitForTimeout(600)
+      const misure = await pg.evaluate(() => {
+        const q = s => document.querySelector(s)
+        const box = n => n ? { h: Math.round(n.getBoundingClientRect().height * 100) / 100 } : null
+        return {
+          doc: Math.round(document.documentElement.scrollHeight),
+          header: box(q('header')), main: box(q('main')), footer: box(q('footer')),
+          nImg: document.querySelectorAll('main img').length,
+          nContent: document.querySelectorAll('main > .content').length,
+          blocchi: [...document.querySelectorAll('main > .content')].map(n => ({
+            cls: n.className, id: n.id || null,
+            h: Math.round(n.getBoundingClientRect().height * 100) / 100,
+          })),
+        }
+      })
+      await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true })
+      esito.push({ nome, larghezza: L, ...misure })
+      process.stderr.write(`${nome} @${L} h=${misure.doc}\n`)
+    } catch (e) {
+      esito.push({ nome, larghezza: L, errore: e.message })
+      process.stderr.write(`ERRORE ${nome} @${L}: ${e.message}\n`)
+    }
+    await pg.close()
+  }
+}
+await b.close(); srv.kill()
+// il rapporto di questa esecuzione, non un rimpiazzo di quello completo: uno
+// script che salta i già fatti ha per forza un esito parziale
+writeFileSync(join(OUT, esito.length ? 'misure-ultima-corsa.json' : 'misure-vuoto.json'), JSON.stringify(esito, null, 1))
+const err = esito.filter(e => e.errore)
+console.error(`\n${esito.length} scatti, ${err.length} errori`)
+if (err.length) console.error(err.map(e => `  ${e.nome}@${e.larghezza}: ${e.errore}`).join('\n'))

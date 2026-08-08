@@ -4,81 +4,75 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
 
-> ## 🛑 08/08 — le pagine di esempio NON sono finite. Leggi questo prima di ogni altra cosa
+> ## 🛑 08/08 — il cancello visivo è STATO eseguito. Leggi questo prima di ogni altra cosa
 >
-> Ogni voce di stato scritta sotto questo riquadro sulle «Pagine di esempio» va letta
-> come **impaginato**, non come **fatto**. Il cancello §8 di `SHOWCASE.md` — *«screenshot
-> a scala 1 del frame confrontato col kit renderizzato alla stessa larghezza»* — **non è
-> mai stato eseguito** su nessuna delle 50 pagine. Al suo posto girava un confronto di
-> **altezze**, che è la proiezione a una dimensione di un oggetto a due.
+> Il riquadro che stava qui diceva *«il cancello §8 non è mai stato eseguito»*. **Adesso
+> lo è**, su tutte e 50 le pagine × 4 bande: 210 PNG del kit, 200 frame Figma, **575
+> riquadri affiancati a scala 1 e letti uno per uno**, **167 righe di difetto**.
+> Risultato in **[`GATE-VISIVO.md`](GATE-VISIVO.md)**, rapporti per sezione in
+> `scratchpad/gate-visivo/`. **È da lì che si riparte, non da questo riquadro.**
 >
-> Rilievo dell'utente, in due mosse: «vedo una serie di card dove ci dovrebbe essere un
-> carousel», poi «il mio sospetto si sposta sul fatto che tu non stia facendo una verifica
-> visiva accurata». Aveva ragione in entrambe.
+> ### La regola di metodo che governa il resto del lavoro (direttiva utente, 08/08)
 >
-> ### Quello che il primo confronto affiancato ha trovato
+> **È facendo la verifica visiva accurata sulle pagine d'esempio che si trovano gli
+> errori sia nei template sia nei pezzetti che li compongono.** Non è un'esortazione:
+> è stata confermata in numeri nello stesso giro. Il censimento delle ombre tagliate
+> dal `clipsContent` dà **5 casi sui set** e **783 su 942 sulle pagine composte** —
+> stessa libreria, stessa sonda, cambia solo l'albero. *Un censimento sui componenti e
+> uno sulla composizione sono due misure diverse, e la seconda non si deduce dalla prima.*
 >
-> | | prova |
+> ### Che cosa è chiuso, e con quale prova
+>
+> | | esito |
 > |---|---|
-> | **Caroselli impilati** | 28 istanze su 15 pagine. Su `home` «Notizie» è 627 nel kit (7 slide, 3 visibili) e **1380** in Figma (griglia 3×3) |
-> | **Contenuti segnaposto** | `scheda-default` **162/310** testi, `brand` 88/176, `home` 84/155, `landing` 62/112, `premium` 62/143, `gamma` 48/146 — contro **0–4** sulle undici concept |
-> | **Blocchi sbagliati** | il kit ha «Cerca spedizioni» + «Cerca un ufficio» su due colonne, Figma una ricerca centrata; «Servizi in evidenza» è un carosello di 10 icone, Figma ne fa 2 card |
-> | **Difetti anche dove il conteggio dava sano** | `a01` (1 segnaposto su 71) ha **due sovrapposizioni di testo**, il blocco «L'offerta» rientrato, la CTA con l'etichetta sbagliata, il prezzo segnaposto, i link inline neri, le icone social errate |
+> | **Le due guardie di forma** | misurate su **entrambi** i lati. Il **kit le passa 50 su 50** (numero di `<img>` e di blocchi `main > .content` costante sulle 4 bande) — ed è questo che rende **ogni varianza in Figma un difetto per costruzione**. Figma: **15 pagine** variano di immagini, **1** di blocchi |
+> | **Ombre tagliate dal `clipsContent`** | chiusa: **1.384 frame** di griglia sbloccati, **783 → 732**, verificato sul render. Il kit dice `.row` `visible` **282/282** e `col-*` **403/403**; a ritagliare sono solo `<main>` e `.slick-list` |
+> | **Badge «Crescere sostenibili»** | **non era un difetto**: è un segnaposto **dichiarato** (`sostenibili (SEGNAPOSTO — asset assente in library)`). Da segnalare a chi possiede la library, non da correggere qui |
+> | **Icone social** | violazione vera: **5 glifi di marca su 6 sono VECTOR disegnati in questo file**, il sesto (`mail`) è un'istanza di main **remoto**. L'incoerenza fra fratelli è la prova. Diagnosi scritta nella descrizione di `.atoms/social-icons` (2993:2104) |
+> | **I letterali di layout** | la misura vera è **~420**, non 21.390: `boundVariables` non ha mai `cornerRadius`/`strokeWeight`. Dettaglio e conseguenze in **[`TOKEN-LAYOUT.md`](TOKEN-LAYOUT.md)** |
 >
-> ### Le due guardie da eseguire per prime, che non chiedono il kit
+> ### Che cosa resta aperto, in ordine
 >
-> 1. **Stesso numero di blocchi `.content`** della pagina sorgente. Fuori su `home` (+1),
->    `cerca` (−1), `cerca-spedizioni` (−1), `login` (+1).
-> 2. **Stesso numero di immagini alle quattro bande.** Nel kit è costante su tutte e 20 le
->    pagine con immagini che scattano — `<picture>` scambia la sorgente, non aggiunge
->    elementi. In Figma varia su **dieci**: `home` **30/36/28/28**, `brand` **8/18/10/12**,
->    `gamma` 5/8/8/11, `cerca-risultati` 4/8/8/9, `landing` e `premium` 16/14/14/14,
->    `milano-cortina` 5/3/3/3, `banner` 4/2/2/2, `menu` e `a06` e `b01`–`b05` 1/2/2/2.
->    *Quattro frame della stessa pagina che non contengono lo stesso numero di immagini
->    non sono la stessa pagina.* ⚠ Il **totale** kit-contro-Figma non è confrontabile: nel
->    kit le `ico-*.png` sono `<img>`, in Figma istanze vettoriali remote. Vale la varianza
->    *dentro* Figma.
+> 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3): nomi di componente
+>    usati come etichetta utente (≥9 pagine), CTA «Acquista online» dove il kit dice
+>    altro (≥8), blocco prezzo segnaposto (≥6), `/` spurio nel breadcrumb (≥7),
+>    griglie che a xs non si impilano (≥6), note di sviluppo **stampate nella pagina**.
+> 2. **I blocchi assenti** (§4): `menu` senza il pannello flyout, `bacheca-messaggio`
+>    senza il corpo del messaggio, `scheda-default` al 70-75 % con sei blocchi interi.
+> 3. **I componenti sbagliati** (§4): su `conti` e `carte` un pannello di login al
+>    posto del riepilogo conto; su `cerca-risultati-luoghi` una tabella di quotazione
+>    fondi al posto dell'elenco luoghi.
+> 4. **Le quattro classi ancora aperte** (§4-bis): varianti sbagliate, caroselli e
+>    controlli, «bolle» di sfondo, onde delle intro. Ognuna ha il primo passo scritto.
+> 5. **Le spaziature**: 2.162 letterali su Section e 1.558 su Containment. **Non
+>    automatizzabili** — lo stesso numero ha più candidati e la scelta dipende dal
+>    **ruolo**. Si fa per famiglia, misurando il kit.
+>
+> ### Due trappole che invalidano censimenti già fatti
+>
+> - **`findAll` e `findAllWithCriteria` non attraversano gli SLOT.** Su
+>   `home · Homepage — lg`: `findAllWithCriteria({types:['TEXT']})` → **0**, walk
+>   manuale su `.children` → **155**. Se un giro precedente ha concluso «zero
+>   segnaposto» o «zero istanze di X» su queste pagine, **rifallo con la ricorsione
+>   esplicita**.
+> - **Il contenuto di uno SLOT autorato sulla page si indirizza col percorso
+>   dell'istanza (`I…;…`).** Un censimento che ragiona «sta dentro un'istanza ⇒ viene
+>   dal main» lo attribuisce al tier sbagliato — e il modo di accorgersene è un
+>   **delta nullo**: correggere i main lasciava le pagine a 783 → 783.
 >
 > ### Le immagini cambiano file col breakpoint — e c'è la specifica
 >
-> **82 immagini su 20 pagine** cambiano file via `<picture><source media>`, con **rapporto
-> d'aspetto diverso** (`cards-detailed-bg-01`: 743×285 a xs, **310×500** da sm). Partizioni:
-> `xs|sm-md-lg` ×41, `xs|sm-md|lg` ×25, **`xs+lg|sm-md` ×8 (non contigua)**, `xs-sm|md-lg` ×6.
-> `@2x` è **densità**: 368 scambi, scatola diversa in 2 casi di ≤0,5px — non tocca
-> l'impaginazione, ma è la versione da importare.
+> **82 immagini su 20 pagine** cambiano file via `<picture><source media>`, con
+> **rapporto d'aspetto diverso** (`cards-detailed-bg-01`: 743×285 a xs, **310×500** da
+> sm). `@2x` è **densità**: non tocca l'impaginazione, ma è la versione da importare.
+> 👉 **Prima di toccare qualunque immagine, leggi [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md)**.
 >
-> 👉 **Prima di toccare qualunque immagine, leggi [`ASSET-GRAFICI.md`](ASSET-GRAFICI.md)**,
-> che riassume la linea guida dell'agenzia (`docs/Posteit_assetGrafici_agenzie_20072026.pdf`,
-> ora nel repo). In breve: ogni componente dichiara **quanti asset servono**, ogni asset ha
-> una **focus area** con origine X/Y che *è* il crop, e i componenti si dividono fra quelli
-> che **scalano** (Reactive, Campaign Alfa estesa — nessuna focus area, fill `FIT`) e quelli
-> che **non scalano** (Picture, Comparison, Detailed BG estesa, Pills Showcase orizzontale —
-> fill `CROP` ancorato al focus). La partizione di banda è del **contesto**, non del file:
-> `cards-picture-01b→01a` scatta a 992 su `home` e a 768 su `index`.
+> ### L'errore di metodo da non ripetere
 >
-> ### Trappola API che invalida i censimenti già fatti
->
-> **`findAll` e `findAllWithCriteria` non attraversano gli SLOT.** Sul frame
-> `home · Homepage — lg`: `findAllWithCriteria({types:['TEXT']})` → **0**, `findAll` → **0**,
-> walk manuale su `.children` → **155**. Tutto il contenuto delle pagine d'esempio vive
-> dentro lo slot `Contenuto` di `layout/page-shell`, quindi **ogni censimento fatto con
-> `find*` su quegli alberi ha risposto «niente» senza fallire**. Se un giro precedente ha
-> concluso «zero segnaposto» o «zero istanze di X» su queste pagine, **rifallo con la
-> ricorsione esplicita**.
->
-> ### Due errori di metodo da non ripetere, e sono lo stesso errore
->
-> 1. **`ASSET-GRAFICI.md` esisteva dal 06/08** e non l'ho riletto: ho passato due giorni a
->    misurare dal DOM una cosa già scritta nel repo, meglio, da chi gli asset li produce.
-> 2. **La regola del cancello visivo era già nella skill** (`SKILL.md` §1, *««Identico al
->    kit» is only claimable from a scale-1 screenshot»*) e non l'ho seguita.
->
-> **Un documento di progetto che non viene riletto costa come non averlo.** Prima di aprire
+> **Un documento di progetto che non viene riletto costa come non averlo.**
+> `ASSET-GRAFICI.md` esisteva dal 06/08 e la regola del cancello visivo era già nella
+> skill: due giorni spesi a misurare cose già scritte nel repo. Prima di aprire
 > un'indagine su una misura, cerca se il repo la contiene già.
->
-> Dettaglio completo in `SHOWCASE.md` §4-novodecies. Lavoro in coda, in ordine: cancello
-> visivo sui 200 frame → contenuti veri → caroselli → immagini per banda → le due guardie
-> come controllo permanente.
 
 
 > ## 🆕 Ciclo Showcase aperto il 07/08 — se riprendi da qui, parti da [`SHOWCASE.md`](SHOWCASE.md)
@@ -1785,6 +1779,9 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
 | Documento | A cosa serve |
 |---|---|
 | **`PIANO.md`** | **il documento che governa**: capitoli, definizione di fatto, parcheggio decisioni, backlog |
+| **`GATE-VISIVO.md`** | **il risultato del cancello visivo sulle 50 pagine**: le due guardie di forma coi numeri di entrambi i lati, i dieci difetti a raggio più largo, i blocchi assenti e i componenti sbagliati, le cinque classi segnalate dall'utente. **Da qui riparte il ciclo pagine.** Dettaglio per sezione in `scratchpad/gate-visivo/` |
+| **`TOKEN-LAYOUT.md`** | i letterali di layout: perché il numero vero è ~420 e non 21.390, la regola che disambigua (**il tier, non il valore**), i valori per cui il token semantico **non esiste**, e le spaziature — vere, grosse e non automatizzabili |
+| **`SHOWCASE.md`** | come si costruisce una pagina d'esempio: lo scheletro misurato su 54 pagine su 54, la ricetta in otto passi, i difetti di libreria che le pagine hanno fatto emergere |
 | **`TIPOGRAFIA.md`** | la tipografia per intero: la regola del portatore, i **due assi** (breakpoint × variante pop) e perché pop scatta solo a `lg`, dove vive ogni token, la corrispondenza col kit riga per riga, i 50 style, i difetti noti e la procedura di migrazione riusabile |
 | **`RESPONSIVE.md`** | **i due assi**: cosa cambia ai breakpoint (§2-§3) e cosa cambia con la variante **pop** (§4-ter), famiglia per famiglia, col modello Figma e il kit affiancati. I disaccordi fra le due colonne **sono** i difetti. Contiene anche l'architettura proposta (§4-bis), la procedura di spostamento coi tre livelli sbagliati (§6), le tre soglie strette del kit che quattro modi non possono esprimere (§4), e la tabella default→pop completa coi valori in px |
 | **questo file** | punto d'ingresso, stato e metodo |
@@ -1903,9 +1900,9 @@ property **lette** dai template con quelle **dichiarate** dai componenti. Il sec
 del confronto sta in Figma, quindi va rigenerato con `tools/dump_component_props.js` (da
 incollare in `use_figma`) quando i componenti cambiano.
 
-**261** template attesi, nessun errore, nessun `node-id` duplicato. (Il «271» che stava qui
-non è mai stato verificato: `parse` ne conta 261, di cui 168 su questo file e 93 sulla libreria
-icone `wh4cIS4loTocyflgpCl1ce`.)
+**256** template, nessun errore, nessun `node-id` duplicato — misurato l'08/08.
+(Prima qui c'era «261», e prima ancora «271» mai verificato: il numero va **riletto**, non
+copiato. `parse` li conta fra questo file e la libreria icone `wh4cIS4loTocyflgpCl1ce`.)
 
 ⚠ **Il gate va eseguito, non citato.** Il 05/08 `tsc` dava **10 errori** rimasti dal ritiro
 degli atomi del 01/08, mentre questa riga prometteva «nessun errore» da giorni. Serve anche

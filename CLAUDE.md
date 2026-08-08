@@ -932,6 +932,111 @@ variabili nuove, **al netto del gutter** perché le celle Bootstrap misurano 12+
 tre `sm` di `hero/intro` avevano perso il punto d'innesto in silenzio. `createSlot()` è un
 metodo del COMPONENT e restituisce un nodo **senza auto-layout e con un fill bianco**.
 
+## Il cancello visivo eseguito (08/08) — `GATE-VISIVO.md`
+
+Le 50 pagine × 4 bande confrontate **a scala 1** col kit renderizzato alla stessa
+larghezza: 210 PNG del kit, 200 frame Figma, **575 riquadri letti su 575, 167 righe di
+difetto**. Rapporti per sezione in `scratchpad/gate-visivo/`. Strumenti:
+`tools/gate/scatta_pagine.mjs` (kit), `tools/gate/affianca.py` (affiancamento e taglio),
+`tools/gate/misura_forma.mjs` (guardie di forma). **Gli scatti del kit non si rifanno**:
+stanno in `scratchpad/kit-render/` (gitignored), lo script salta i già presenti se non gli
+si passa `--rifai`, e le larghezze sono quelle di `tech/viewport/default-width`.
+
+- **Un delta di altezza è un alibi; uno screenshot affiancato è un'accusa.** Il +1974 di
+  `home` stava bene con tre cause; l'affiancamento ne ha nominate nove, fra cui due che
+  nessun numero poteva suggerire (un'intestazione stampata due volte, un **pannello di
+  login al posto del riepilogo conto** su `conti` e `carte`).
+- **Le due guardie di forma vanno misurate su ENTRAMBI i lati, e il kit va misurato per
+  primo.** Il kit le passa **50 su 50** (numero di `<img>` e di blocchi `main > .content`
+  costante sulle quattro bande): è questo che rende ogni varianza in Figma **un difetto per
+  costruzione**, senza sapere quale immagine sia quella giusta. Figma: 15 pagine variano di
+  immagini, 1 di blocchi. ⚠ Il confronto **assoluto** kit-contro-Figma invece non vale (le
+  `ico-*.png` sono `<img>` di qua e istanze vettoriali di là).
+- **Sette pagine su quindici sbagliano di esattamente 1 a xs**: è una firma, non sette
+  casi, e prima di chiamarla deriva va cercato il vincolo che la produrrebbe di proposito
+  (la sagoma di Concept A a xs è un vettore, da sm un asset). Aperta, non decisa.
+- **`get_screenshot` restituisce un URL**, quindi il frame Figma si porta su disco e si
+  affianca al kit **in locale, a scala 1**. Un `maxDimension` più grande del naturale **non
+  ingrandisce**. E `original_height` **non** è l'altezza del frame: su `a01 lg` la metadata
+  dice 2013 e il render 2157 — la prima misura la scatola, il secondo ciò che si vede.
+- **`get_metadata` su una page grande sfonda il limite di token** e viene salvato su file:
+  si legge da lì con un parser, non si ri-chiede più piccolo.
+- **Sei agenti in parallelo saturano il rate limit di `get_screenshot`**: 107 file su 200 e
+  poi tutti morti insieme. Il resto è arrivato in lotti da 8 serializzati. *Il parallelismo
+  su un'API con quota è una scelta di throughput, non un'ottimizzazione gratuita.*
+- **Divisione del lavoro fra modelli, per conseguenza dell'errore e non per difficoltà
+  percepita**: lo scarico dei PNG è meccanico e uno sbaglio si vede subito (il file manca)
+  → Haiku; il confronto visivo entra nel rapporto e ci resta → Sonnet.
+- **Il cancello dice dove misurare, non che cosa correggere.** Ogni rapporto tiene una
+  sezione «da verificare misurando», e due voci restano ambigue *per lo strumento*: il
+  «torna su» (`position: fixed`, in uno screenshot a pagina intera compare una volta sola)
+  e l'embed YouTube (senza rete non disegna nulla). Si guardano sul nodo, non sul PNG.
+
+## `boundVariables` non ha i nomi aggregati (08/08) — `TOKEN-LAYOUT.md`
+
+Figma memorizza il legame sotto **`topLeftRadius`…`bottomRightRadius`** e
+**`strokeTopWeight`…`strokeRightWeight`**, mai sotto `cornerRadius`/`strokeWeight`.
+`setBoundVariable('cornerRadius', v)` **scrive** (tutti e quattro gli angoli) ma il nome
+aggregato **non esiste in lettura**. Costo reale: un censimento ha contato come
+«letterale» ogni nodo già legato (21.390 invece di ~420), e la guardia «salta se già
+legato» non è mai scattata → **2.072 nodi ri-legati**, alcuni sopra un token diverso.
+
+> **Una verifica che confronta la quantità che il metodo conserva non può fallire, quindi
+> non è una verifica.** Controllavo `n[prop] === atteso`, cioè il **valore** — ma i
+> bersagli erano scelti *per valore* e legati a un token che vale lo stesso numero: quel
+> confronto tornava identico sia col legame sia col no-op. Quella giusta era contare
+> `boundVariables[campo]`, e in chiamata pulita ha detto **zero**.
+
+> **«Stampa lo stato di partenza» non è igiene, è l'undo.** L'unico nodo ripristinabile in
+> una riga è stato quello della prova chirurgica, perché aveva stampato il suo
+> `boundVariables` *prima* di scrivere. Gli altri 2.072 no.
+
+- **Due terzi dei «letterali» non disegnano niente**: Figma mette `strokeWeight = 1` di
+  default su ogni frame, `strokes` vuoto compreso (6.607 su Containment, 3.940 su Section).
+  Si misura l'effettivo, non il dichiarato.
+- **La regola che disambigua un valore con più token candidati è il TIER, non il numero**:
+  fra i candidati vince il **semantico** — mai un primitivo, mai il token di un *altro*
+  componente. Dove il semantico non esiste (`radius 32·5·30·3`, `stroke 1.5·3`) **non si
+  lega niente**: è un buco da colmare, e un legame inventato lo nasconde.
+- **Un token responsive si è salvato da solo, per accidente**: `component/main/radius` vale
+  `xs=0`, e i main rendono al modo di default della collection (`xs`), quindi il filtro
+  «valore ≠ 0» l'ha escluso. Vale come meccanismo, non come merito.
+- **Le spaziature (padding/gap) sì che sono letterali davvero** — 2.162 su Section, 1.558 su
+  Containment, e lì `boundVariables` usa il nome proprio, quindi il conteggio regge. Ma
+  **non sono automatizzabili**: `itemSpacing=16` ha quattro candidati e la scelta dipende
+  dal **ruolo**. Si fa per famiglia, misurando il kit.
+- **Le pagine d'esempio sono pulite**: 272 letterali su 222 frame grezzi (gutter della
+  tavola) e **zero override numerici sulle istanze**. Ogni letterale che si vede reso su una
+  pagina viene dal main: si corregge un tier più giù, e vale per tutte le 200 bande insieme.
+
+## Il censimento sulla composizione non è quello sui componenti (08/08)
+
+Direttiva dell'utente: **è facendo la verifica visiva accurata sulle pagine d'esempio
+che si trovano gli errori sia nei template sia nei pezzetti che li compongono.**
+Confermata in numeri nello stesso giro: il censimento delle ombre tagliate dal
+`clipsContent` dà **5 casi sui set** e **783 su 942 sulle pagine composte**. Stessa
+libreria, stessa sonda: cambia l'albero. Nel set il contesto di ritaglio è la
+variante, nella pagina è il contenitore di composizione.
+
+- **`clipsContent` ritaglia anche l'OMBRA**; in CSS righe e colonne non hanno
+  `overflow`. Misurato dal DOM su 3 pagine: `.row` `visible` **282/282**, `col-*`
+  **403/403**, `.container` · `.panel` · `.main-pills-wrap` · `main > .content`
+  sempre visible. Nel kit ritagliano **solo** `<main>` e `.slick-list` — *non*
+  `.slick-track`. Corretti **1.384** frame, **783 → 732**, verificato sul render.
+- **Il locus sbagliato si riconosce da un delta nullo.** Corretti prima i 21 frame di
+  griglia sui *main*: le pagine sono rimaste **783 → 783**. Non un no-op — la prova
+  che quei frame non erano quelli.
+- **Il contenuto di uno SLOT autorato sulla page si indirizza col percorso
+  dell'istanza (`I…;…`).** Un censimento che ragiona «sta dentro un'istanza ⇒ viene
+  dal main» lo attribuisce al tier sbagliato: il mio diceva «1703 dentro istanze, 0
+  grezzi» ed erano tutti di pagina.
+- **Il ritaglio cascata**: tolto dai `row`/`col-`, il taglio sale al primo antenato
+  che ritaglia (`Contenuto` da 60 a **587**). Non è un difetto nuovo, è lo stesso che
+  diventa visibile — e lì *non* va tolto, perché nel kit `<main>` ritaglia davvero.
+- **La guardia «non ogni ritaglio è un difetto» ha lavorato**: 78 nodi lasciati stare
+  perché a sbordare è un **figlio**, non l'ombra — e sono le piste dei caroselli, dove
+  i vetrini sbordano per contratto.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
