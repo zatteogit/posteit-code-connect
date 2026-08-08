@@ -310,3 +310,60 @@ Le altezze sono **un controllo su sei**. Restano:
 3. il contenuto interno della colonna di testo a xs: Figma **260** contro **274** del kit —
    non tocca l'altezza di pagina (la colonna è fissa a 310) ma si vedrà nell'affiancamento;
 4. l'**affiancamento a scala 1** alle quattro larghezze.
+
+---
+
+# Giro 4 — le larghezze del blocco 2. Chiuse
+
+| banda | pillole Figma | kit | push Figma | kit |
+|---|---|---|---|---|
+| xs | **390** | 390 | **0** | 0 |
+| sm | **720** | 720 | **0** | 0 |
+| md | **779** | 779,33 | **80** | 80,33 |
+| lg | **946** | 946 | **97** | 97 |
+
+Altezze invariate a **0** su tutte e quattro. L'unico residuo è **−0,33 a md**, e ha una
+causa scritta: `964/12 × 10 − 24 = 779,33`, che Figma tiene in float32 e rende 779.
+
+## I tre difetti erano due bug con la stessa forma
+
+`col-md-10 col-md-push-1` è **una classe che sotto 992 non si applica**. In Figma sia la
+larghezza sia lo scostamento erano modellati come se si applicassero a **tutte** le bande:
+
+| | come stava | il kit |
+|---|---|---|
+| larghezza | `width` fissa legata a `tech/grid/width/content/col-10` = 615/596/**779**/**946** | colonna **piena** a xs e sm, 10/12 da md |
+| scostamento | `paddingLeft` legato a `tech/grid/width/container/col-1` = 62/62/**80**/**97** | **zero** a xs e sm, una colonna da md |
+
+Nota che **a md e lg i due token erano già giusti**: il difetto era solo *dove* si
+applicavano. Un censimento che avesse controllato a lg li avrebbe promossi entrambi.
+
+**Modellato senza numeri nuovi**, con due variabili che sono **alias per modo** su quelle
+esistenti:
+
+- `tech/grid/width/content/col-md-10` → `col-12` a xs·sm, `col-10` a md·lg;
+- `tech/grid/width/container/col-md-push-1` → `0` a xs·sm, `col-1` a md·lg.
+
+Così se la base della griglia cambia (ed è già successa una ribasatura, atto 15) queste la
+seguono da sole. `col-md-10` va usata come **`maxWidth` su una colonna `FILL`**, mai come
+larghezza fissa — a xs la griglia del kit è fluida, e un numero congelato lì è sbagliato per
+costruzione.
+
+> **Una classe Bootstrap con l'infisso di breakpoint è un alias per modo, non una serie di
+> numeri.** `col-md-10` *è* «col-12 sotto md, col-10 da md»: scritta così non ha valori
+> propri da tenere allineati. La forma sbagliata non era il numero, era **aver dimenticato
+> l'infisso** — e la stessa dimenticanza aveva colpito due proprietà diverse dello stesso
+> nodo.
+
+Corretto anche `content-wrap (wizard)`, che era **FIXED 1200 a ogni banda** dentro pagine da
+414 · 768 · 1024: passato a `FILL`, il `container` figlio risolve ai suoi clamp
+(414 · 744 · 964 · 1164) invece di ereditare la larghezza di lg. E `main-pills`, che era un
+**letterale** 336 · 744 · 964 · 1164 — cioè a sm, md e lg **più largo della propria
+colonna** — è ora `FILL`.
+
+## Restano
+
+1. il **conteggio immagini** — Figma 4/2/2/2, kit costante (7 nel DOM, 5 resi);
+2. il contenuto della colonna di testo a xs — Figma **260** contro **274** del kit, che non
+   tocca l'altezza (la colonna è fissa a 310) ma si vedrà nell'affiancamento;
+3. l'**affiancamento a scala 1** alle quattro larghezze.
