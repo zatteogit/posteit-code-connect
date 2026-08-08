@@ -546,3 +546,46 @@ strette**, non perché gliel'ho ordinato.
 > perché misuravo lo *stato*, non il *comportamento*. Un controllo che avesse allargato
 > la riga di 200px l'avrebbe smascherato subito. *Dove il risultato è statico e il
 > modello è dinamico, il test deve muovere qualcosa.*
+
+---
+
+## Giro 7 (08/08) — l'equalizzazione, e le due pillole finalmente pari
+
+L'utente ha segnalato che il kit equalizza le altezze via JavaScript e che in Figma
+questo va in conflitto col `WRAP`. Verificato: **è vero, ma il conflitto è più stretto
+di così**, e la parte che riguarda `login` si è chiusa.
+
+`doEqualize` (`utilita.js:315`) pareggia **tutti gli elementi del selettore insieme**
+— non per riga visiva — scrive **`min-height`**, e **a xs si spegne**. Misurato:
+
+| | 414 | 768 | 1200 |
+|---|---|---|---|
+| `min-height` sui gruppi | **`0px`** | max del gruppo | max del gruppo |
+
+E la prova che non è un caso: su `scheda-default` a 414 il gruppo `equalize-wrap-3`
+rende **684 / 330 / 328**, tre altezze diverse.
+
+> **Dove serve il wrap l'equalizzazione non c'è.** A xs i figli vanno in `HUG` — ed è
+> proprio quello che avevo messo. I due meccanismi non si incontrano lì. Resta un caso
+> vero di incompatibilità: un gruppo che **va a capo da sm in su**, dove Figma pareggia
+> per riga e il kit per gruppo. Su `login` non capita.
+
+Su `login` l'equalizzatore è `equalize('.equalize')`, senza numero: pareggia le colonne
+dentro le due pillole, ed è da lì che vengono i **614 · 614** del kit. Riprodotto con
+`layoutSizingVertical: 'FILL'` sulle due pillole, **da sm in su soltanto**.
+
+| banda | prima | dopo | kit |
+|---|---|---|---|
+| sm · md · lg | 598 · 612 | **612 · 612** | 614 · 614 |
+
+> **Il residuo di una pillola può essere assorbito dall'altra.** Il `−14` del
+> `form-group` non compare più nell'altezza: l'equalizzatore stira la pillola accesso su
+> quella QR — e lo fa **anche nel kit**. Non l'ho nascosto, ho riprodotto il meccanismo
+> che lo nasconde. Il `−14` resta reale dentro la colonna e va sistemato lì, ma non è
+> più un difetto di questa pagina.
+
+Residuo delle due pillole: **−2**, il bordo.
+
+> API: `counterAxisAlignItems` **non accetta `STRETCH`** (`'MIN' | 'MAX' | 'CENTER' |
+> 'BASELINE'`). In Figma lo stiramento sul contro-asse si chiede **al figlio**, con
+> `layoutSizingVertical: 'FILL'`.

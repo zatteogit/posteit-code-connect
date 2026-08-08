@@ -84,6 +84,26 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
   > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
   > delta zero.
+- **L'equalizzazione delle altezze del kit è JavaScript, e a xs è SPENTA** (misurato
+  08/08, `utilita.js:315` `doEqualize`). Fatti da non ri-derivare:
+  - pareggia **tutti gli elementi del selettore insieme**, non per riga visiva; lo
+    scoping lo fanno le classi **numerate** (`equalize-group-1`, `-2`, … `equalize-wrap-N`),
+    che `equalizeCycle(contenitore, figlio)` scorre una per una;
+  - scrive **`min-height`**, non `height` — salvo `equalize-height`, che scrive anche
+    l'altezza;
+  - **a xs si disattiva**: `min-height: auto` a meno di `equalize-forced`,
+    `equalize-height-forced` o di un antenato `content-overflow`.
+  - Prova: a 414 il `min-height` calcolato è **`0px`** su tutti i gruppi, e su
+    `scheda-default` `equalize-wrap-3` rende **684/330/328** — altezze diverse.
+    A 768 e 1200 lo stesso gruppo porta `min-height` pari al massimo.
+
+  **In Figma** si riproduce con `layoutSizingVertical: 'FILL'` **sui figli** —
+  `counterAxisAlignItems` non accetta `STRETCH`, lo stiramento si chiede al figlio.
+
+  > **Il conflitto con il `WRAP` è più stretto di quanto sembri**: a xs, cioè dove
+  > serve il wrap, l'equalizzazione **non c'è**, quindi i figli vanno in `HUG` e i due
+  > meccanismi non si incontrano. L'incompatibilità vera resta solo per un gruppo che
+  > **va a capo da sm in su**: lì Figma pareggia **per riga**, il kit **per gruppo**.
 - **Ordine della tavola, sempre, prima di chiudere un giro** (passo 4 del ciclo,
   ed è il passo che salto): se una scrittura cambia una dimensione, la fila sotto
   va ricollocata. Il controllo è a **due livelli — dentro la section e sulla
