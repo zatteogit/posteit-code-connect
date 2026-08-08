@@ -35,6 +35,28 @@ riferiti per percorso relativo e gli `assets/` sono script autonomi.
 **Dopo l'installazione riavvia la sessione dell'agente** — le skill si leggono
 all'avvio, e una skill che non compare in `/skills` quasi sempre è solo questo.
 
+## Se dopo il riavvio non compare lo stesso
+
+Il sospetto è il symlink. Un agente che elenca le skill filtrando le voci per
+«è una directory» **scarta un link simbolico**, perché a livello di filesystem
+un link non è una directory: la skill non compare e nessun errore lo dice.
+La verifica manuale che riproduce la differenza:
+
+```bash
+find ~/.codex/skills -maxdepth 2 -name SKILL.md      # 0 se non si seguono i link
+find -L ~/.codex/skills -maxdepth 2 -name SKILL.md   # il percorso, seguendoli
+```
+
+Il rimedio è una riga, e vale per l'agente che ha il problema:
+
+```bash
+./tools/install-agent-skill.sh --copy --only codex
+```
+
+A quel punto la cartella è reale e sempre visibile, ma diventa una copia che
+può divergere dal repo — per questo `--check` confronta i file e lo segnala.
+Rilancialo dopo ogni aggiornamento della skill.
+
 ## Cosa richiede per funzionare davvero
 
 La skill guida il lavoro su un file Figma tramite il **server MCP di Figma**
