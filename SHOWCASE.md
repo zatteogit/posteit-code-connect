@@ -772,6 +772,88 @@ Altre property cablate su **zero** varianti, cioè inusabili per definizione:
 > disegno, prima di toccarla si guarda il template Code Connect che la legge. È la stessa
 > distinzione di `Is Link` (atto 42): BOOLEAN **non visiva**, deliberata.
 
+## 4-septies. La barra tab, chiusa — e il cancello che ha trovato i suoi gemelli (08/08)
+
+`tab/tab` era in backlog come «47 dove il kit rende 73,8», cioè **−26,8 per ogni barra**.
+Misurato dal DOM su `glossario.shtml` e `documentale.shtml` a **13 larghezze fra 375 e
+1440**: la barra è **73,84 a tutte e tredici** — nessuna regola responsive, quindi
+l'assenza dell'asse `breakpoint` (collassato il 06/08) è corretta.
+
+Composizione dell'altezza, da non ri-derivare: `4` (padding-top della `ul`) + `46,84`
+(la voce: 12 + **22,857** + 12) − `1` (il `margin-bottom:-1px` del `li`, Bootstrap) +
+`24` (padding-bottom della `ul`). Il padding di 24 non è spazio vuoto: dentro ci vivono
+l'indicatore blu (`li.active::after`, 3,2 di spessore, raggio 8/8/0/0, a −8,08 sotto la
+voce) e il filetto grigio (`.default-nav-tabs-container::after`, 1,008 `#C6C6C9`, a
+13,6 dal fondo, `left:3`, `calc(100% - 6px)`).
+
+Fatto: 9 token in `Component` (`tab/label/padding-y`, `tab/label/line-height`,
+`tab/item/trailing-space`, `tab/list/padding-{top,bottom,x}`,
+`tab/indicator/{height,radius}`, `tab/rule/height`), i due stili
+`component/tab/label{,-selected}`, lo SLOT `Items` promosso a `<ul>` (porta lui il
+padding e il clipping), il filetto in `layoutPositioning: ABSOLUTE`. Esito: **75**, e le
+5 istanze vive rendono tutte 75. Contenuto rimesso dal kit: glossario **a–z, 26 lettere,
+attiva la F**; documentale «Persona · Previdenza · **Beni e animali**»; conti e carte
+«**Movimenti** · Dettagli · Impostazioni» al posto di dieci «Lorem».
+
+> **Residuo dichiarato: +1,16, e sono due cose di Figma, non del modello.** Figma non ha
+> margini negativi, quindi il `margin-bottom:-1px` del `li` non è riproducibile (+1,00);
+> e arrotonda a **23** la scatola di un testo con interlinea 22,857 (+0,16).
+
+> **L'interlinea della linguetta non è quella del testo corrente, e i due valori si
+> somigliano.** L'`<a>` eredita il `line-height: 1,42857` di Bootstrap → **22,857**;
+> `typography/body/line-height/medium` vale **24**. Con il secondo la voce fa 48 invece
+> di 46,84 — 1,16px di errore per voce, invisibile a occhio e sistematico.
+
+> **`textContent` non è ciò che il browser rende.** Le lettere del glossario sono
+> `<a class="text-uppercase">a</a>`: la sonda leggeva `a`, lo schermo mostra `A`. Stavo
+> per «correggere» in minuscolo 26 etichette già giuste. La `k` mancante, invece, era un
+> difetto vero: il preset Figma andava da A a J e poi a L.
+
+> **Una guardia con `!==` su un FLOAT confronta la tua aritmetica, non il dato.** Figma
+> conserva i FLOAT in **float32**: `3.2` rilegge `3.200000047683716`, e la guardia si è
+> rifiutata di scrivere. Aveva ragione a fermarsi e torto sul perché — la tolleranza è
+> parte della guardia, non un dettaglio.
+
+> **Ancorare in basso non è più fedele: è più fragile.** L'indicatore ha `bottom` nel
+> CSS, quindi il vincolo «giusto» sembrava `MAX`. Ma `MAX` conserva l'*offset dal fondo*,
+> e le istanze lo avevano ricalcolato su un'altezza vecchia (42): l'indicatore usciva a
+> 56,94 invece di 55,08. Con `MIN` le istanze ereditano la `y` del main e basta.
+
+> **Un'altezza dichiarata può essere in ritardo sul render.** Due istanze leggevano
+> `height: 47.01` con `absoluteRenderBounds.height: 75`. Non era un difetto: era layout
+> non ricalcolato, e si sblocca con un giro `FIXED → HUG`. **Quando i due numeri
+> discordano, il render è quello vero** — l'ho quasi scritto come regressione.
+
+> **I figli EREDITATI di uno slot non si rimuovono, e la materializzazione non è visibile
+> nella stessa call.** `remove()` su un figlio con id main-side (`…;11796:1301`) fallisce;
+> un `appendChild` li materializza tutti, ma solo dalla call **successiva**. Due chiamate,
+> non una — e una scrittura in blocco su 59 nodi dentro istanze annidate **riporta
+> successo e non fa nulla**.
+
+**Il cancello, rieseguito.** `tools/check_template_props.mjs` esisteva dal 05/08 e non
+girava da allora perché il suo dump lato Figma non c'era. Rigenerato
+(`scratchpad/component-props.json`, 145 componenti) ha trovato **la stessa classe di
+difetto su altri due template**: `box-message-small` e `list-file-item` leggevano
+`getEnum('breakpoint', …)` su componenti che quell'asse non lo dichiarano più dal 06/08.
+Tolti. Restano **18 template che puntano a nodi inesistenti**, che è il backlog già noto.
+
+> **Ricucire a mano la risposta di uno strumento introduce esattamente il difetto che lo
+> strumento cerca.** Trascrivendo il dump ho perso una riga su 145, e il cancello l'ha
+> riportata come «NODO ASSENTE DAL DUMP» — indistinguibile da un difetto vero finché non
+> ho confrontato con l'elenco dei non risolti. È la regola di `unisci_geometria.mjs`
+> applicata a un altro formato: **un taglio dichiarato si ricontrolla, un copia-incolla no.**
+
+> **Il dump è una fotografia e invecchia col file.** Va rigenerato **nello stesso commit**
+> di ogni cambio di property in Figma, altrimenti il primo fallimento credibile lo si
+> spende a indagare la libreria invece dello strumento.
+
+📐 **Aperto sulla famiglia tab**: manca l'asse **icona**. Su `bpol/conti.shtml` e
+`bpol/carte.shtml` ogni linguetta porta uno `<span class="icon me-1">` di 24×24 prima del
+testo (sprite `042a-panorama-m`, `005a-info-m`) e la barra passa da 73,84 a **75,64**.
+Serve un BOOLEAN più un INSTANCE_SWAP verso la library icone esterna: finché non c'è,
+quelle due pagine restano a −1,8. Mancano anche la property TEXT dell'etichetta (oggi è
+un TEXT grezzo, una scrittura per voce) e lo stato `disabled`.
+
 ## 5. Aperto, in ordine
 
 1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e

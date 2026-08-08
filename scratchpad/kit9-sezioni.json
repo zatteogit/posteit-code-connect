@@ -1,0 +1,1670 @@
+{
+ "appuntamenti-home": [
+  {
+   "cls": "content-heading",
+   "tag": "H2",
+   "x": 96,
+   "y": 343,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-up",
+   "tag": "DIV",
+   "x": 97,
+   "y": 344,
+   "w": 558,
+   "h": 275,
+   "h3": "Ladispoli",
+   "p": "VIA REGINA MARGHERITA 10, 00055 LADISPOLI (RM)"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-up",
+   "tag": "DIV",
+   "x": 679,
+   "y": 344,
+   "w": 558,
+   "h": 275,
+   "h3": "Mario Francesco Rossini",
+   "p": "Via Regina Margherita 10, 00055 Ladispoli (RM)"
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 683,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 757,
+   "w": 364,
+   "h": 249,
+   "h3": "Lorem Lorem",
+   "p": "Lorem ipsum dolor sit amet consectetur adint perspiciatis nesciunt exc"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 485,
+   "y": 757,
+   "w": 364,
+   "h": 249,
+   "h3": "Chatta Chatta",
+   "p": "Lorem ipsum dolor sit amet consectetur adint perspiciatis nesciunt exc"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 873,
+   "y": 757,
+   "w": 364,
+   "h": 249,
+   "h3": "Scrivi Scrivi",
+   "p": "Lorem ipsum dolor sit amet consectetur adint perspiciatis nesciunt exc"
+  }
+ ],
+ "hub-indice": [
+  {
+   "cls": "content-heading",
+   "tag": "H2",
+   "x": 97,
+   "y": 377,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-reactive ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 510.3,
+   "w": 364,
+   "h": 320,
+   "h3": "Lorem ipsum",
+   "p": "Hai bisogno di un conto semplice e affidabile per gestire le tue esige"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-reactive ",
+   "tag": "DIV",
+   "x": 485,
+   "y": 510.3,
+   "w": 364,
+   "h": 320,
+   "h3": "Lorem ipsum",
+   "p": "Hai bisogno di un conto semplice e affidabile per gestire le tue esige"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-reactive ",
+   "tag": "DIV",
+   "x": 873,
+   "y": 510.3,
+   "w": 364,
+   "h": 320,
+   "h3": "Lorem ipsum",
+   "p": "Hai bisogno di un conto semplice e affidabile per gestire le tue esige"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-reactive ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 854.3,
+   "w": 364,
+   "h": 320,
+   "h3": "Vieni in Poste Vieni in Poste",
+   "p": "Hai bisogno di un conto semplice e affidabile per gestire le tue esige"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-reactive ",
+   "tag": "DIV",
+   "x": 485,
+   "y": 854.3,
+   "w": 364,
+   "h": 320,
+   "h3": "Vieni in Poste Vieni in Poste",
+   "p": "Hai bisogno di un conto semplice e affidabile per gestire le tue esige"
+  }
+ ],
+ "hub-scheda": [
+  {
+   "cls": "carousel-inner",
+   "tag": "DIV",
+   "x": 0,
+   "y": 353,
+   "w": 1334,
+   "h": 415.5,
+   "h3": "Una bella vetrina è alla base di ogni negozio.",
+   "p": "Consiglio 1"
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 808.5,
+   "w": 946,
+   "h": 338,
+   "h3": "Alessandra Rossi",
+   "p": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 833.5,
+   "w": 896,
+   "h": 280,
+   "h3": "Alessandra Rossi",
+   "p": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus"
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 1178.5,
+   "w": 946,
+   "h": 367,
+   "h3": "Titolo Articolo",
+   "p": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1203.5,
+   "w": 896,
+   "h": 232,
+   "h3": "Titolo Articolo",
+   "p": "Lorem ipsum dolor sit amet consectetur, adipisicing elit. Voluptatibus"
+  },
+  {
+   "cls": "social-bar-container social-bar-container-right clearfix border-xs-top",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1467.5,
+   "w": 896,
+   "h": 53,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 1577.5,
+   "w": 946,
+   "h": 604,
+   "h3": "Video - Youtube",
+   "p": null
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1602.5,
+   "w": 896,
+   "h": 554,
+   "h3": "Video - Youtube",
+   "p": null
+  },
+  {
+   "cls": "embed-responsive embed-responsive-16by9",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1652.5,
+   "w": 896,
+   "h": 504,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 2213.5,
+   "w": 946,
+   "h": 658,
+   "h3": "Video - Basic",
+   "p": null
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 2238.5,
+   "w": 896,
+   "h": 592,
+   "h3": "Video - Basic",
+   "p": null
+  },
+  {
+   "cls": "embed-responsive embed-responsive-16by9",
+   "tag": "DIV",
+   "x": 219,
+   "y": 2288.5,
+   "w": 896,
+   "h": 504,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "list-file",
+   "tag": "UL",
+   "x": 219,
+   "y": 2800.5,
+   "w": 896,
+   "h": 30,
+   "h3": null,
+   "p": null
+  }
+ ],
+ "posteid": [
+  {
+   "cls": "panel panel-cards panel-cards-default",
+   "tag": "DIV",
+   "x": 97,
+   "y": 348.3,
+   "w": 655,
+   "h": 369,
+   "h3": "Dati dell'dell’Organizzazione",
+   "p": "Stato attivo"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default",
+   "tag": "DIV",
+   "x": 776,
+   "y": 348.3,
+   "w": 461,
+   "h": 374.6,
+   "h3": "Dati dell'Operatore",
+   "p": "Stato attivo"
+  }
+ ],
+ "premium": [
+  {
+   "cls": "main-pills main-pills-lead main-pills-clear",
+   "tag": "DIV",
+   "x": 97,
+   "y": 611,
+   "w": 1140,
+   "h": 250,
+   "h3": "Main pills Lead",
+   "p": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum in eum "
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 194,
+   "y": 668,
+   "w": 946,
+   "h": 128,
+   "h3": "Main pills Lead",
+   "p": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum in eum "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 97,
+   "y": 925,
+   "w": 364,
+   "h": 354,
+   "h3": "Cards Reactive basic",
+   "p": "Contenuto con img cablata responsive. Versione basic con icona. Lorem "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 485,
+   "y": 925,
+   "w": 364,
+   "h": 410,
+   "h3": "Cards Reactive basic",
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 873,
+   "y": 925,
+   "w": 364,
+   "h": 354,
+   "h3": "Cards Reactive basic",
+   "p": "Contenuto con img cablata responsive. Versione basic con icona. Lorem "
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1375,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-left ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1375,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 1400,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1769,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-right ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1769,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 122,
+   "y": 1794,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2163,
+   "w": 1140,
+   "h": 395,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2163,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 2188,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 2188,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 2622,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2696,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 388,
+   "y": 2696,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 679,
+   "y": 2696,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 970,
+   "y": 2696,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2968,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 485,
+   "y": 2968,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 873,
+   "y": 2968,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 3216,
+   "w": 558,
+   "h": 200,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 679,
+   "y": 3216,
+   "w": 558,
+   "h": 200,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 3480,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 3554,
+   "w": 946,
+   "h": 365,
+   "h3": "Lorem ipsum",
+   "p": "Esempio di contenuto testuale introduttivo lorem ipsum, dolor sit amet"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 3579,
+   "w": 896,
+   "h": 110,
+   "h3": "Lorem ipsum",
+   "p": "Esempio di contenuto testuale introduttivo lorem ipsum, dolor sit amet"
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 4007,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4081,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 388,
+   "y": 4081,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 679,
+   "y": 4081,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 970,
+   "y": 4081,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4520,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 485,
+   "y": 4520,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 873,
+   "y": 4520,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4935,
+   "w": 558,
+   "h": 367,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 679,
+   "y": 4935,
+   "w": 558,
+   "h": 367,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 5334,
+   "w": 946,
+   "h": 688,
+   "h3": "Scopri di più",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "panel-group panel-group-unique panel-group-accordion",
+   "tag": "DIV",
+   "x": 219,
+   "y": 5409,
+   "w": 896,
+   "h": 568,
+   "h3": "Tempi",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 220,
+   "y": 5458,
+   "w": 894,
+   "h": 224,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  }
+ ],
+ "landing": [
+  {
+   "cls": "main-pills main-pills-lead main-pills-clear",
+   "tag": "DIV",
+   "x": 97,
+   "y": 611,
+   "w": 1140,
+   "h": 256,
+   "h3": "Main pills Lead",
+   "p": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum in eum "
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 194,
+   "y": 668,
+   "w": 946,
+   "h": 134,
+   "h3": "Main pills Lead",
+   "p": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum in eum "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 97,
+   "y": 931,
+   "w": 364,
+   "h": 410,
+   "h3": "Cards Reactive basic",
+   "p": "Contenuto con img cablata responsive. Versione basic con icona. Lorem "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 485,
+   "y": 931,
+   "w": 364,
+   "h": 410,
+   "h3": "Cards Reactive basic",
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-basic panel-cards-reactive mode-icon mod",
+   "tag": "DIV",
+   "x": 873,
+   "y": 931,
+   "w": 364,
+   "h": 410,
+   "h3": "Cards Reactive basic",
+   "p": "Contenuto con img cablata responsive. Versione basic con icona. Lorem "
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1381,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-left ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1381,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 1406,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1775,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-right ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1775,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 122,
+   "y": 1800,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2169,
+   "w": 1140,
+   "h": 395,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2169,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 2194,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 2194,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 2628,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2702,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 388,
+   "y": 2702,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 679,
+   "y": 2702,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 970,
+   "y": 2702,
+   "w": 267,
+   "h": 248,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 2974,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 485,
+   "y": 2974,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 873,
+   "y": 2974,
+   "w": 364,
+   "h": 224,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 97,
+   "y": 3222,
+   "w": 558,
+   "h": 200,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon mode-ce",
+   "tag": "DIV",
+   "x": 679,
+   "y": 3222,
+   "w": 558,
+   "h": 200,
+   "h3": "default-icon center",
+   "p": "Contenuto con icona in background (NO auto-resize)."
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 3486,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 3560,
+   "w": 946,
+   "h": 365,
+   "h3": "Lorem ipsum",
+   "p": "Esempio di contenuto testuale introduttivo lorem ipsum, dolor sit amet"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 219,
+   "y": 3585,
+   "w": 896,
+   "h": 110,
+   "h3": "Lorem ipsum",
+   "p": "Esempio di contenuto testuale introduttivo lorem ipsum, dolor sit amet"
+  },
+  {
+   "cls": "content-heading text-center",
+   "tag": "H2",
+   "x": 97,
+   "y": 4013,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4087,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 388,
+   "y": 4087,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 679,
+   "y": 4087,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 970,
+   "y": 4087,
+   "w": 267,
+   "h": 415,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4526,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 485,
+   "y": 4526,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 873,
+   "y": 4526,
+   "w": 364,
+   "h": 391,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 4941,
+   "w": 558,
+   "h": 367,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "panel panel-cards panel-cards-picture ",
+   "tag": "DIV",
+   "x": 679,
+   "y": 4941,
+   "w": 558,
+   "h": 367,
+   "h3": "Cards picture",
+   "p": "Contenuto con picture cablata (con CROP dell'immagine)."
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 5340,
+   "w": 946,
+   "h": 688,
+   "h3": "Scopri di più",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "panel-group panel-group-unique panel-group-accordion",
+   "tag": "DIV",
+   "x": 219,
+   "y": 5415,
+   "w": 896,
+   "h": 568,
+   "h3": "Tempi",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 220,
+   "y": 5464,
+   "w": 894,
+   "h": 224,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  }
+ ],
+ "serv-online-pagamenti": [
+  {
+   "cls": "content-heading",
+   "tag": "H2",
+   "x": 97,
+   "y": 541,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 615,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 485,
+   "y": 615,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 873,
+   "y": 615,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 808,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 485,
+   "y": 808,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 873,
+   "y": 808,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1001,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 485,
+   "y": 1001,
+   "w": 364,
+   "h": 169,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1202,
+   "w": 1140,
+   "h": 395,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1202,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 1227,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 622,
+   "y": 1227,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 1629,
+   "w": 946,
+   "h": 688,
+   "h3": "Scopri di più",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "panel-group panel-group-unique panel-group-accordion",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1704,
+   "w": 896,
+   "h": 568,
+   "h3": "Tempi",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 220,
+   "y": 1753,
+   "w": 894,
+   "h": 224,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  }
+ ],
+ "serv-online-spedizioni": [
+  {
+   "cls": "content-heading",
+   "tag": "H2",
+   "x": 97,
+   "y": 473,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 547,
+   "w": 558,
+   "h": 212,
+   "h3": "Un pacco",
+   "p": "Con con Poste Delivery Web acquisti e paghi online. Chiedi gratuitamen"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 679,
+   "y": 547,
+   "w": 558,
+   "h": 212,
+   "h3": "Un pacco",
+   "p": "Con con Poste Delivery Web acquisti e paghi online. Chiedi gratuitamen"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 783,
+   "w": 558,
+   "h": 212,
+   "h3": "Un pacco",
+   "p": "Con con Poste Delivery Web acquisti e paghi online. Chiedi gratuitamen"
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 679,
+   "y": 783,
+   "w": 558,
+   "h": 212,
+   "h3": "Un pacco",
+   "p": "Con con Poste Delivery Web acquisti e paghi online. Chiedi gratuitamen"
+  },
+  {
+   "cls": "content-heading",
+   "tag": "H2",
+   "x": 97,
+   "y": 1051,
+   "w": 1140,
+   "h": 42,
+   "h3": null,
+   "p": null
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1125,
+   "w": 558,
+   "h": 145,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "panel panel-cards panel-cards-default panel-cards-default-icon",
+   "tag": "DIV",
+   "x": 679,
+   "y": 1125,
+   "w": 558,
+   "h": 145,
+   "h3": "Elementum Lorem ipsum",
+   "p": "Hai tutti i campi già precompilati e il suo numero distintivo è 896 o "
+  },
+  {
+   "cls": "main-pills main-pills-basic",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1302,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "campaign-alfa campaign-alfa-right ",
+   "tag": "DIV",
+   "x": 97,
+   "y": 1302,
+   "w": 1140,
+   "h": 362,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 122,
+   "y": 1327,
+   "w": 590,
+   "h": 210,
+   "h3": "Poste Guidare Sicuri",
+   "p": "Per i clienti BancoPosta fino al 10% di sconto e in più 1 mese gratis"
+  },
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 1696,
+   "w": 946,
+   "h": 688,
+   "h3": "Scopri di più",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "panel-group panel-group-unique panel-group-accordion",
+   "tag": "DIV",
+   "x": 219,
+   "y": 1771,
+   "w": 896,
+   "h": 568,
+   "h3": "Tempi",
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 220,
+   "y": 1820,
+   "w": 894,
+   "h": 224,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  },
+  {
+   "cls": "box-editable-area",
+   "tag": "DIV",
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "h3": null,
+   "p": "Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus t"
+  }
+ ],
+ "milano-cortina": [
+  {
+   "cls": "main-pills",
+   "tag": "DIV",
+   "x": 194,
+   "y": 655,
+   "w": 946,
+   "h": 74,
+   "h3": null,
+   "p": null
+  }
+ ]
+}

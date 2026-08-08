@@ -19,17 +19,13 @@ const stateClass = instance.getEnum('state', {
   info: 'box-info',
 })
 
-// ATTENZIONE — varianti breakpoint.
+// ⚠ NIENTE ASSE `breakpoint`, e non è una dimenticanza.
 // `.box-messages-small` non ha classi per breakpoint: il box è a larghezza piena
-// e il testo va a capo da solo. Il markup è lo stesso nei quattro breakpoint,
-// quindi tutti i valori mappano a stringa vuota — mappati TUTTI — e la property
-// resta esposta in metadata.props perché l'informazione non si perda.
-const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
-  sm: '',
-  xs: '',
-})
+// e il testo va a capo da solo, quindi l'asse è stato tolto dal componente (giro
+// «quante varianti responsive servono», 06/08). Fino all'08/08 questo template
+// continuava a leggerlo: `getEnum` tornava `undefined` per ogni variante, senza
+// errore, e né `tsc` né `figma connect parse` lo vedono. Trovato da
+// `tools/check_template_props.mjs`.
 
 const roundClass = instance.getEnum('state', {
   danger: 'icon-square-danger',
@@ -67,6 +63,6 @@ export default {
   id: 'box-message-small',
   metadata: {
     nestable: true,
-    props: { state: stateClass, breakpoint },
+    props: { state: stateClass },
   },
 }
