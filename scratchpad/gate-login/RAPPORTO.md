@@ -82,3 +82,48 @@ pagine: chiede un giro suo, con la misura del kit sul suo lato sinistro.
   volta sola. Si giudica sul nodo;
 - **a xs il documento del kit è largo 420 contro un viewport di 414**: sborda di 6px in
   orizzontale. Comportamento del kit, non riproducibile e probabilmente **un suo difetto**.
+
+---
+
+## Giro 2 del cancello (08/08) — l'header
+
+**Corretto**: il logo non riempiva la sua scatola. `navbar-brand` è largo giusto
+(150 a xs, 194 da sm, legato a `component/header/logo/width`), ma il figlio
+`Poste Italiane` era **`FIXED` a 148/185** invece di riempirlo. Portato a `FILL` su tutte
+e quattro le varianti del set `header`: ora vale 150 e 194, come la scatola.
+
+E di nuovo la **geometria stantia**: dopo la scrittura sul main le istanze continuavano a
+misurare 185. Riconciliate risalendo la catena degli antenati auto-layout dal brand in su.
+
+| | kit | Figma prima | Figma dopo |
+|---|---|---|---|
+| inchiostro del logo a lg | 505–694 (**190**) | 508–689 (182) | **503–694 (192)** |
+
+Bordo destro **esatto**; restano **2px a sinistra**, ed è il margine interno del vettore
+della library, diverso da quello dell'SVG del kit. Residuo con causa scritta.
+
+## Stato finale
+
+Confronto a blocchi 8×8, soglia 24, a lg: **6,53 %**, e le regioni sono, in ordine:
+
+| regione | che cos'è |
+|---|---|
+| y 608–840 | **QR** — segnaposto dichiarato |
+| y 976–1064 | pillola extra-service: il **logo PosteID** è un'istanza della library, il kit un PNG |
+| y 480–568 | **launcher BP e pp** — segnaposto dichiarati |
+| y 1208–1256 | **«Crescere sostenibili»** — segnaposto dichiarato |
+| y 432–464 | testo «Non hai un account?» / «Bancoposta e PostePay»: **solo antialiasing** |
+| y 16–48 | header: i 2px del logo più il gruppo destro |
+
+**Ogni regione superstite è o un segnaposto dichiarato o un residuo nominato.** I
+segnaposto si chiudono quando la library pubblica o crea (v. `SEGNALAZIONE-LIBRARY.md`);
+non dipendono da questo file.
+
+## Resta, misurato e non eseguito
+
+**Il brand a xs parte da 12 e il kit da 18.** La causa è strutturale: il kit ha
+`container` (padding 12) → `navbar-wrap` (`margin: 0 -6`) → `navbar-brand` (padding-left
+12) = 18. In Figma il livello `navbar-wrap` non c'è e il brand siede sul padding del
+container. Serve un valore **per modo** (6 a xs, 0 da sm) sul contenitore del brand —
+cioè una variabile nuova, quindi una decisione di naming. Vale su tutte e 50 le pagine.
+
