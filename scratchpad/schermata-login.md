@@ -270,3 +270,80 @@ Esito a lg: pillola accesso **538 → 604** (kit 614), QR **564 → 618** (kit 6
 4. Il bordo 1px di `.main-pills` coi valori responsive e l'ombra assente a xs.
 5. Blocco 1 a xs: +12.
 6. Cancello a sei controlli, affiancamento a scala 1 compreso.
+
+---
+
+## Giro 3 (08/08) — l'`h2`: il token non era sbagliato, mancava un anello
+
+Autorizzata la correzione anche se trasversale. La misura ha **ribaltato** la diagnosi,
+ed è il motivo per cui vale la pena chiedere al kit prima di scrivere.
+
+### Stavo per rompere 51 heading
+
+L'ipotesi era: «`heading/medium` è responsive, il kit no, quindi appiattisco il token».
+Misurato su **6 pagine × 5 larghezze**, il kit dice il contrario: **51 heading crescono
+davvero a lg**, da 24/36 a 28/42, su `scheda-default`, `home`, `brand`,
+`assistenza-home`, `cerca-risultati`. Il token fa esattamente la cosa giusta.
+
+### Il vero meccanismo è una classe, non un breakpoint
+
+```css
+@media (min-width: 1200px) {
+  .display-pop *:is(…, .main-pills) h2 { font-size: 1.75rem; line-height: 2.625rem; }
+}
+```
+
+Il salto dipende da **`display-pop`**, che nel kit sta sul blocco `.content`. Censite
+tutte le pagine: ce l'hanno **tutte tranne tre** — `login`, `banner`, `milano-cortina`.
+Ecco perché l'`h2` di `login` resta 24/36 a 1200 mentre quello di `brand` va a 28/42.
+
+> **Un valore che cambia col breakpoint non è per forza governato dal breakpoint.** Qui
+> la media query è solo il *cancello*: a decidere è una classe di pagina. Un token
+> per-modo riproduce il fenomeno solo finché tutte le pagine stanno dalla stessa parte
+> della classe — e infatti reggeva su 42 pagine su 43.
+
+### La correzione, in due tempi
+
+Il file **aveva già** l'asse giusto: la collection `Typography Variant` (default/pop)
+con `variant/heading/{size,line-height,letter-spacing}/medium` che risolvono
+**24/36/0.16** e **28/42/0.19**. Mancava l'anello: al modo `lg` i token semantici
+**saltavano la variante** e aliasavano direttamente i primitivi *pop*, inchiodando
+28/42 per tutti.
+
+1. **Pin** — 164 bande delle pagine d'esempio portate al modo che il kit impone: `pop`
+   ovunque, `default` solo su `login`, `banner`, `milano-cortina`. **92 cambiate.**
+2. **Token** — `semantic/typography/heading/{size,line-height,letter-spacing}/medium`
+   al solo modo **lg** ri-puntati sulle variabili `variant/…` invece che sui primitivi.
+
+> **L'ordine non era indifferente.** Prima i pin (inerti finché il token inchioda),
+> poi il token. Al contrario, fra le due scritture, 51 heading sarebbero caduti a 24/36.
+
+Verificato: `login — lg` **24/36** su 3 `h2`, `assistenza-home — lg` **28/42**, e 13
+pagine `pop` restano a 28/42. Zero regressioni.
+
+### Effetto su login, e perché il delta *peggiora* ed è giusto così
+
+| | prima | dopo | kit |
+|---|---|---|---|
+| pillola accesso | 604 | **598** | 614 |
+| pillola QR | 618 | **612** | 614 |
+| `main` lg | −40 | **−52** | |
+
+> **Il numero è peggiorato e la pagina è più corretta.** Il `+6` dell'`h2` stava
+> *mascherando* parte del `−14` della riga credenziali e del `−2` del bordo: due errori
+> di segno opposto che si compensavano. Adesso la pillola QR è a **−2**, cioè
+> esattamente il bordo, e l'accesso a **−16 = −14 − 2**. *Un delta più piccolo non è
+> più vicino al vero se è la somma di due difetti che si annullano.*
+
+### Trovato per strada, non chiuso
+
+`assistenza-recupero-credenziali`, `cerca-risultati` e `cerca-spedizioni` mostrano
+**24/36 e 28/42 insieme** dentro la stessa banda: ci sono `TEXT` con override locali di
+corpo che scavalcano lo stile. Pre-esistente, non introdotto qui.
+
+### Nota d'ambiente, pagata due volte
+
+`pkill -f "http.server 8123"` e `pgrep -f "server 8124"` **uccidono la shell che li
+esegue**, perché la riga di comando della shell contiene il pattern. Le due volte lo
+script è morto prima del commit, silenziosamente (exit 144). Non chiudere i server per
+pattern: o si lascia morire il processo col container, o si usa un pid noto.
