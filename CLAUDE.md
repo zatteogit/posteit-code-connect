@@ -1077,6 +1077,45 @@ Voce nuova aperta di passaggio: **`.atom/top-menu-item` sborda di 7,5px sul main
 varianti e quindi su tutte e 50 le pagine. Rilievo, non ancora diagnosi: manca la misura
 kit-side.
 
+## Schermata `banner` — blocco 2 chiuso, il resto è l'hero (08/08)
+
+Secondo giro del ciclo per schermata, dopo `login`. Scelta **con la misura**: fra le
+pagine piccole aperte era la più vicina al kit. Dettaglio in
+[`scratchpad/schermata-banner.md`](scratchpad/schermata-banner.md).
+
+Fatti del kit da non ri-derivare: `banner` ha **due soli blocchi** `main > .content`;
+**testata e piede combaciano al pixel** alle quattro bande, quindi tutto il difetto sta in
+`main`; documento 1008 · 793 · 866 · 866. Il secondo blocco è
+`.row-space margin-top + .main-pills`, perché il `margin-bottom` delle pillole
+(16·24·32·32) e quello negativo di `.row-fix` **si annullano esattamente** → 74 · 90 · 98
+· 98. `.row-space` è `margin-top` **16 · 16 · 24 · 24** (`core.css:7791`, `:12709`,
+`:13600`) ed è **un'utility di 53 file**, non un fatto di questa pagina.
+
+Corretto legando `paddingTop` a **`component/main/row-space/margin-top`** (esisteva già,
+25 consumatori, tutti sullo stesso tipo di nodo): blocco 2 a **delta 0 su quattro bande**.
+Il residuo di pagina — **−115 · +27 · −38 · −38** — è **interamente** `hero-homepage`, che
+in Figma vale 485 a sm, md e lg dove il kit dà 458 · 523 · 523.
+
+> **Prima di modellare una spaziatura, chiedi chi la porta già.** Non c'era niente da
+> progettare: il token esisteva, e 25 nodi lo usavano nella stessa identica forma. Il
+> lavoro era **trovare il precedente**, non inventare il modello.
+
+> **L'hero di `banner` è un carosello in autoplay, e la slide attiva cambia fra una misura
+> e l'altra.** A 414 esce `mode-light` con `.container`, a 768 `mode-dark` con
+> `.container-fluid`: **sono slide diverse, non una risposta al breakpoint**. La misura
+> stabile è `.slick-list` (411 a sm, 476 a md/lg). Chi misura una slide deve prima fissare
+> l'indice 0.
+
+> **Un blocco può chiudere in altezza ed essere sbagliato in larghezza.** Nel blocco 2 le
+> pillole sono **più larghe del loro contenitore** (1164 dentro 946 a lg), `col-md-10` è
+> applicato già a sm dove il kit lo fa partire da 992, e `content-wrap (wizard)` è FIXED
+> 1200 a ogni banda. Nessuno di questi cambia l'altezza — *un'incoerenza fra genitore e
+> figlio non ha bisogno del kit per essere un difetto.*
+
+⚠ **`banner` NON è chiusa**: restano l'hero, le tre larghezze e il conteggio immagini
+(Figma 4/2/2/2 contro un kit costante — 7 `<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2
+riporta il conteggio DOM, e i due vanno tenuti distinti).
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
