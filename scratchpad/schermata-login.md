@@ -995,3 +995,38 @@ Sono voci che chiedono una misura kit-side per famiglia, non una passata meccani
 - **`Modal › dialog` è interamente letterale** (bordo, raggio, ombra): è la superficie
   meno formata del file;
 - pagine non ancora censite: Action, Data display, Input, Navigation, Template.
+
+### La ricetta è giusta su due fronti su tre — e ce n'è una migliore (misurata)
+
+L'utente ha invitato al challenge dicendo che `OUTSIDE` era *«l'unico modo che ho trovato
+per avere le misure del kit e avere bordo e ombre giuste»*. Ho smesso di assumere e ho
+misurato, in sandbox, un caso in cui il kit vorrebbe **250×100** (contenuto 200×50 +
+padding 24 + bordo 1):
+
+| | scatola | inchiostro | contenuto |
+|---|---|---|---|
+| **A — `OUTSIDE`, padding 24 sul figlio** | **248×98** ❌ | 250×100 ✅ | 200×50 ✅ |
+| **B — `INSIDE`, padding = spessore del bordo sul nodo che dipinge** | **250×100** ✅ | 250×100 ✅ | 200×50 ✅ |
+
+E il fatto che rende A imperfetta, provato a parte: **uno stroke `OUTSIDE` non occupa
+spazio di layout.** Due frame da 50 con bordo esterno dentro un auto-layout verticale a
+gap 0 danno un genitore di **100**, non 102, e i figli a `y` 0 e 50. Quindi la superficie
+rende giusta *da sola* ma nel flusso **occupa la content box**, e il difetto si somma:
+2px per ogni superficie impilata. È esattamente il `−2` per riga che inseguo su `login`.
+
+**B non introduce un token sporco.** Il padding che fa posto al bordo si lega a
+**`stroke/default`**, cioè alla *stessa* variabile che porta lo spessore: se un giorno il
+bordo diventa 2px, l'incavo lo segue da solo. Nessun numero che «incorpora» qualcosa.
+
+> **La struttura a due livelli delle card non è decorativa: è ciò che rende esatta
+> l'emulazione del `border-box`.** In `Card/reactive/default` il nodo `wrap` dipinge e ha
+> padding 0, e il padding vero sta su `panel-wrap`. Quella separazione è precisamente il
+> posto dove mettere l'incavo del bordo. Dove invece un solo nodo **dipinge e pad**a —
+> `main-pills`, `Card/call/default` — B richiede di aggiungere il livello interno: cioè
+> «stilarle come le card» esteso alla **struttura**, non solo alle proprietà.
+
+Costo e rischio della migrazione, dichiarati: la superficie deve **huggare** (se è a
+dimensione fissa, aggiungere l'incavo stringe il contenuto invece di far crescere la
+scatola, e va resizata di +2); e per i nodi che dipingono e paddano insieme serve il
+livello interno. **Non eseguita: è un cambio di convenzione della casa su ~100 superfici,
+e la decisione è dell'utente.** Il file resta coerente su A.
