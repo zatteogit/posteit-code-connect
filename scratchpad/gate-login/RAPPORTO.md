@@ -1,10 +1,9 @@
 # Cancello visivo — `login` (08/08)
 
 Affiancamento a **scala 1** del kit renderizzato e dei frame Figma, alle quattro larghezze
-del board: **414 · 768 · 1024 · 1200** (la banda md è 1024, non 992). Sei riquadri in
-`aff/`, scatti kit in `scratchpad/kit-render/` (gitignored), scatti Figma in `fig/`.
+del board: **414 · 768 · 1024 · 1200** (la banda md è 1024, non 992).
 
-## Controllo 1 — altezza a scala 1
+## Controllo 1 — altezza
 
 | banda | kit | Figma | delta |
 |---|---|---|---|
@@ -14,68 +13,72 @@ del board: **414 · 768 · 1024 · 1200** (la banda md è 1024, non 992). Sei ri
 | 1200 | 1285 | **1285** | **0** |
 
 Il −1 è la cella del logo dell'extra-service, alta 1px nel kit (`margin: -96px` la
-collassa) e assoluta in Figma. Causa scritta, chiuso.
+collassa) e assoluta in Figma.
 
-## Controllo 2 — che cosa dice l'affiancamento che i numeri non dicevano
+## Controllo 2 — confronto quantitativo, non a occhio
 
-Sei voci, e **tre erano invisibili al confronto di altezze** perché non cambiano l'altezza.
+`tools/gate/differenza.py` (nuovo). **Il confronto va fatto a blocchi, non per pixel**:
+Chromium e il rasterizzatore di Figma non antialiasano il testo allo stesso modo, e un
+diff per pixel segna ogni glifo — dava il **9-15 %** di differenza su pagine che a occhio
+sono identiche. A blocchi 8×8 con soglia 24 restano **6,5-11 %**, e ogni regione ha un
+nome.
 
-### ✅ Corretto in questo giro — il link delle credenziali sbordava
+Le regioni superstiti sono, in ordine di estensione, **i quattro segnaposto dichiarati**
+(QR 240×240, launcher BP e pp, «Crescere sostenibili», `business-account.svg`) più una:
+l'**header**, v. sotto. Tutto il resto — intestazioni, campi, link, bottoni, pillola
+extra-service, piede — combacia.
 
-`a.btn-link (credenziali)` era **FIXED a 142** con una label di **266**: il testo usciva
-dal riquadro e a xs e md veniva **tagliato** («Hai dimenticato le tue creden…»). Il kit lo
-rende **293,8** dentro un `.text-center` largo 356 · 298 · 408 · 508. Portato a `HUG`
-(**294**) e centrato su tutte e quattro le bande.
+## Corretti in questo giro (otto)
 
-> **Un testo troncato non cambia l'altezza della pagina.** Questo difetto è sopravvissuto a
-> tredici giri di misura perché ogni misura era verticale. È il caso d'uso del cancello in
-> forma pura: *serve a trovare ciò che le altezze non dicono*.
+| difetto | com'era | ora |
+|---|---|---|
+| link «Hai dimenticato le tue credenziali?» | `FIXED` 142 con label 266: **sbordava e a xs·md era tagliato a metà parola** | `HUG` 294 (kit 293,8), centrato |
+| cerchio del pattern di sfondo | assente | ellisse `#F4F8FF` r375 a `cx 520 + (W−2300)/2`, `y −127`. **A 414 non è visibile** e non va messa |
+| cupola gialla dietro il QR | assente | ellisse `#EEDC00`, `rx = 0,7·elW`, `ry = 0,35·elH`, centro `(elW/2, 320 + elH/2)` |
+| cinque fondi bianchi nella pillola QR | coprivano la cupola | tolti |
+| icona dell'occhio | `dettaglio/062a-my-location-m` (un puntatore GPS) | `base/016b-visibility-on-m`, remota |
+| logo PosteID a sm | 172 → tagliato dalla colonna | **149,5×42**, che è la misura che il kit gli dà a sm |
+| bottone «Accedi con PosteID» | centrato a tutte le bande | `start` a xs·sm, `center` da md |
+| `Size` dello stesso bottone | letterale: 201 ovunque | alias a `component/button/group/responsive-size` → **174** a xs·sm, **201** da md (kit 173,5 / 200,3) |
 
-### 📐 Lo sfondo di pagina non è bianco — e riguarda tutte le 50 pagine
+> **La prova della cupola è il campionamento, non l'occhio.** Il profilo del kit sale a
+> **y=737** al centro e **785** ai bordi; il modello di ellisse predice **738,3** e
+> **786,3**, e dopo la correzione i due profili combaciano a **0-1 px** su sedici colonne.
 
-`body` del kit = **`#FDFDFD`** a tutte le larghezze; i frame banda in Figma sono
-`#ffffff`. Si vede a md e lg, dove le card bianche perdono lo stacco dal fondo.
+> **Un testo troncato non cambia l'altezza della pagina**, ed è per questo che il link
+> delle credenziali è sopravvissuto a tredici giri di misura verticale.
 
-Il valore esiste come **primitivo** (`color/gray/99`) e **non esiste come semantico**: la
-famiglia `color/display/surface/*` ha `default` (#ffffff), `brand`, `evidence`, e nessun
-ruolo «pagina». Legare un nodo a un primitivo salterebbe il tier, e inventare un semantico
-è una decisione di naming del design system. **Da decidere, non eseguito.** Quando si
-decide, il posto giusto è **il main `layout/page-shell`** (un nodo, 200 istanze), non i 200
-frame banda.
+## Due falsi positivi dell'occhio, smontati dai pixel
 
-### 📐 L'icona dell'occhio è quella sbagliata
+- **il piede «bianco» in Figma contro l'azzurro del kit**: falso. Campionati, sono
+  **entrambi `(242,248,255)`**. Stavo per correggere un componente sano;
+- **lo sfondo di pagina `#FDFDFD`**: falso in effetto. Il `body` dichiara `#FDFDFD`, ma ci
+  poggia sopra `bg-poste-simple-01.svg` (2300×6000) che comincia con un **rettangolo
+  bianco** e copre l'intero viewport. Il fondo reso è bianco, come in Figma. *Misura il
+  valore efficace, non quello dichiarato.*
 
-Il kit usa `#016b-visibility-on-m` dello sprite; Figma ne mostra un'altra. Da scambiare con
-la remota corretta (regola non negoziabile: dalla library esterna, mai ridisegnata).
+## Resta aperto: l'header, misurato
 
-### 📐 Due forme decorative mancanti a md·lg
+L'unica regione non spiegata dai segnaposto. Estensione orizzontale del **logo**
+(inchiostro blu, non scatola):
 
-- una **campitura azzurra** in alto a sinistra, dietro il blocco 1;
-- una **forma gialla** in basso nella pillola QR, dietro il codice.
+| banda | kit | Figma | |
+|---|---|---|---|
+| lg | 505–694 (**190**) | 508–689 (**182**) | 8 più stretto, stesso centro |
+| md | 417–606 (190) | 420–601 (182) | idem |
+| sm | 289–478 (190) | 292–473 (182) | idem |
+| xs | 20–165 (**146**) | 13–158 (146) | **stessa larghezza, 7px più a sinistra** |
 
-Nessuna delle due è il `background-color` di un elemento — la scansione per `#eedc00` su
-tutta la pagina trova **solo l'header**. Sono quindi `background-image` o pseudo-elementi,
-cioè la stessa classe della sagoma ellittica di Concept A: **si misurano col campionamento
-pixel, non leggendo le proprietà del nodo.**
+Sono due difetti diversi: da sm il logo è **disegnato più piccolo** dentro la sua scatola
+(la scatola è giusta — `component/header/logo/width` vale 194); a xs la larghezza è giusta
+e sbaglia il **margine sinistro**. È il componente `header`, condiviso da tutte e 50 le
+pagine: chiede un giro suo, con la misura del kit sul suo lato sinistro.
 
-### 📐 «Ricorda il mio nome utente» va a capo a lg
+## Voci non-difetto, dichiarate
 
-Una riga nel kit, due in Figma: la colonna del `form-check` è più stretta del dovuto.
-
-### ⚠ Due voci ambigue **per lo strumento**, non per il file
-
-- il **pulsante «torna su»** a xs è `position: fixed`: in uno screenshot a pagina intera
-  compare una volta sola e non dice dove starebbe. Si giudica sul nodo;
-- **a xs il documento del kit è largo 420 contro un viewport di 414**: la pagina sborda di
-  6px in orizzontale. È comportamento del kit, non riproducibile in Figma, e più
-  probabilmente un **difetto del kit** da segnalare che qualcosa da imitare.
-
-## Controllo 3 — segnaposto dichiarati (non difetti)
-
-`bp@1x`, `pp@1x`, `qr-login`, «Crescere sostenibili», `business-account.svg`: frame grigi
-che dichiarano nel nome quale asset manca e di quale classe (*pubblicare* / *creare*).
-Elenco e prove in `SEGNALAZIONE-LIBRARY.md`.
-
-## Controlli 4-6 — invarianti di forma, ordine della tavola, resa dei modi
-
-Da eseguire nel prossimo giro, insieme alla correzione delle voci 📐 qui sopra.
+- **segnaposto**: QR, BP, pp, «Crescere sostenibili», `business-account.svg` — v.
+  `SEGNALAZIONE-LIBRARY.md` (due classi: *pubblicare* e *creare*);
+- **«torna su»** a xs: `position: fixed`, in uno screenshot a pagina intera compare una
+  volta sola. Si giudica sul nodo;
+- **a xs il documento del kit è largo 420 contro un viewport di 414**: sborda di 6px in
+  orizzontale. Comportamento del kit, non riproducibile e probabilmente **un suo difetto**.
