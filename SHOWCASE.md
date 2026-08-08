@@ -1077,6 +1077,65 @@ rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 
 > lettura — dice **2874**, e con quel numero il delta della pagina passa da −401 a −79.
 > Un rapporto con l'errore moltiplicato per cinque era già scritto.
 
+## 4-septdecies. Form e MyPoste: le ultime 33 bande — e le 117 sono in tela (08/08)
+
+**33 frame.** Con questi, **tutte e 50 le pagine hanno le quattro bande**: 11 le avevano,
+117 sono state costruite oggi.
+
+Il cantiere ha introdotto due cose che gli altri non avevano.
+
+**Lo scarto di banda, `Δ − Δlg`, come metrica primaria.** Un frame `xs` a −1513 con `lg` a
+−377 è un errore *di banda* di 1136, non di 1513: i due numeri portano informazioni diverse
+e vanno letti insieme. Sui 33 frame: **mediana 93, media 205, max 1136**, con **23 su 33
+entro 150px**. `md` è la banda buona (10 su 11 entro ±126); `xs` porta quasi tutto il
+residuo, e le tre righe peggiori sono **contenuto che a xs il kit rende e Figma non ha**,
+non geometria sbagliata.
+
+**La ricostruzione della griglia, invece del solo ripin.** Per ogni frame: `breakpoint`
+risolto con la cascata Bootstrap (anche sulle opzioni composte `lg-sm`, `md-xs`,
+`sm-md-lg`), pin `Responsive` riportato alla banda **risolta** e non a quella chiesta (una
+variante di ripiego rende come sé stessa), poi la griglia — `12/12` → **FILL** perché a xs
+il container del kit è fluido, `N<12` → FIXED legato a `tech/grid/width/content/col-N`, e la
+**spinta `push` legata alla riga**, non alla colonna.
+
+> **Una routine di trasformazione va eseguita sul caso in cui non deve fare niente.**
+> È l'unico test che non richiede di conoscere la risposta — e qui ha trovato un difetto
+> vero: eseguita su `lg`, dove il risultato atteso era «zero», ha portato `form-01` da
+> 1863,2 a **1887,2**, perché la spinta era finita **anche** sulla colonna oltre che sulla
+> riga. Riparata, la stessa routine su `lg` è un no-op misurato al decimo.
+
+**Difetti nuovi, con la prova:**
+- **`progress-livello-profilo` a xs: la riga interna non rifluisce.** Il blocco misura
+  **1008** contro i **202** del kit; dentro, `col-5 > flex flex-row` è 390×888 dove a lg è
+  461×264 — un contenitore orizzontale a 390 che non si impila e manda il testo a capo
+  all'infinito. È da sola la voce più grossa del +495 di `profilo · xs`.
+- **`abstract/default-12col` a xs·sm**: rende **334** e **310** contro **73** e **105** del
+  kit; a md e lg è −9. Terzo cantiere a trovarlo, e sempre **solo alle bande piccole**.
+- **Il carosello `slick-h-scroll`: la larghezza non è la griglia.** Su `index`,
+  `col-xs-12 col-md-6` rende 345 · 372 · 482 · 582 — a xs e sm **non** va a piena riga,
+  perché la larghezza la scrive slick. Impilare le card seguendo `col-xs-12` avvicinava il
+  totale ed era **sbagliato per fedeltà**: il residuo è la traccia dello slider, che il
+  modello non porta.
+- **`.btn-container-flow` non si impilava a xs.** Trovato **guardando** (i bottoni uscivano
+  dal bordo destro) e chiuso **misurando**: `.btn-xs-expanded` è `display:block` a 414 e
+  `flex` da 768, e il contenitore misura 68 · 128 · 188 per 1 · 2 · 3 bottoni. `form-01 · xs`
+  da −168 a **−48**.
+
+> **`layoutSizingVertical = 'HUG'` fallisce in silenzio se un figlio è ancora `FILL` su
+> quell'asse.** Il sintomo è un numero internamente impossibile — una riga alta 92 con
+> dentro due campi da 46, `content-main` a 2040 con dentro colonne da 160 e 208. **I figli
+> vanno liberati prima del genitore, dal più profondo al più superficiale.** Costo:
+> `bpol/conti · xs` 3730 → 2074, `bpol/carte · sm` 3794 → 1884.
+
+> **`use_figma` può andare in timeout a 60s e avere comunque applicato tutto.** Una chiamata
+> è tornata come errore e la scrittura c'era ed era giusta. **Dopo un timeout si rilegge,
+> non si ri-esegue alla cieca** — e conviene che lo script sia idempotente.
+
+⚠ **Un'incoerenza fra sezioni introdotta oggi**: Form e MyPoste sono state ristrutturate in
+una **pila di quattro righe** (`xs · sm · md · lg`, gutter 200), mentre le altre otto
+sezioni tengono le quattro bande **affiancate per pagina**. Due layout per la stessa cosa
+sulla stessa page: va scelto quale, e uniformato.
+
 ## 4-sexdecies. Homepage · Gamma · Brand · Scheda: 27 bande, e come si giudica una banda nuova (08/08)
 
 **27 frame.** Header e footer **esatti al pixel a tutte e quattro le bande su tutte e nove
