@@ -158,10 +158,12 @@ pagine, che è esattamente il tier giusto.
 Su `login` la misura di chiusura: scarto contro il kit sulle fasce d'ombra **48.439 → 3.322,
 cioè −93%**, e i profili dei due pannelli ora combaciano col kit lungo tutta la rampa.
 
-## Il colore: il kit dichiara nero, ma rende 243
+## Il colore: nero puro, per decisione — con il residuo dichiarato
 
-Richiesta: allineare il colore al kit, che dichiara `box-shadow: rgba(0,0,0,.05)`. **Fatto,
-misurato, e annullato** — perché peggiora la resa.
+Richiesta: allineare il colore al kit, che dichiara `box-shadow: rgba(0,0,0,.05)`. Fatto,
+misurato, e **rimesso in discussione perché la resa peggiorava di un livello**. Messa la
+misura davanti all'utente, la decisione è stata **«conta il kit»**: il valore è ora
+**nero puro**, e il residuo di 1 livello è un costo accettato e scritto.
 
 | | banda piena resa |
 |---|---|
@@ -182,3 +184,22 @@ Il ragionamento che mi aveva convinto a cambiarlo era buono e sbagliato: `color/
 **è** nero puro, quindi `dark/1` sembrava l'incoerenza fra fratelli. Lo è nei valori, non
 nella resa. La ragione sta ora nella **descrizione del token**, così la prossima persona che
 nota l'incoerenza non rifà il giro.
+
+### La decisione, e il residuo che resta
+
+**`color/transparent/dark/1` = `rgba(0,0,0,.05)`.** Il criterio è la **dichiarazione del
+kit**, non il pixel del rasterizzatore. Conseguenza misurata e accettata: la banda piena
+rende **242 in Figma contro 243 nel kit** — un livello su 255, su una fascia larga ~10px.
+Lo scarto sulle fasce d'ombra di `login` è **9.465** invece di 3.322; entrambi contro i
+**48.439** di partenza, cioè il grosso del difetto era il ritaglio, non il colore.
+
+> **Il residuo è chiuso perché è nominato, non perché è piccolo.** La causa sta nella
+> descrizione del token: `255 × 0,95 = 242,25`, e i due rasterizzatori arrotondano il 5% in
+> modo diverso. Chi lo rimisurerà troverà 242 contro 243 con la ragione già scritta, e non
+> riaprirà il giro.
+
+> **Che la resa e la dichiarazione divergano non rende la scelta arbitraria: la rende una
+> scelta.** Qui il valore «giusto al pixel» e quello «giusto per contratto» sono due valori
+> diversi, e nessuna misura può decidere fra loro — è una questione di quale delle due cose
+> il design system deve rappresentare. Il compito della misura era rendere visibile il
+> costo, non prendere la decisione.
