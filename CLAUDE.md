@@ -407,6 +407,20 @@ immagini su 20 pagine** cambiano file col breakpoint con **rapporto d'aspetto di
 `xs|sm-md|lg` ×25, **`xs+lg|sm-md` ×8 (non contigua)**, `xs-sm|md-lg` ×6. Misure in
 `scratchpad/kit-picture-bande.json`.
 
+**E non è un effetto collaterale del CSS: è il modello.** La linea guida dell'agenzia
+(`docs/Posteit_assetGrafici_agenzie_20072026.pdf`, consegnata dall'utente l'08/08) è
+riassunta in **`ASSET-GRAFICI.md`** — leggerla prima di toccare qualunque immagine. In
+sintesi: ogni componente dichiara **quanti asset servono** (Concept B 4, Card Picture 3,
+Detailed BG · Pills Showcase · Trendy · Campaign Alfa · Concept A Promo 2, Concept A ·
+Reactive · Comparison 1), ogni asset ha una **focus area** con origine X/Y che *è* il
+crop, la consegna è **@2x sRGB**, e i componenti si dividono fra **quelli che scalano**
+(Reactive, Campaign Alfa estesa — nessuna focus area, fill `FIT`) e **quelli che non
+scalano** (Picture, Comparison, Detailed BG estesa, Pills Showcase orizzontale — fill
+`CROP` ancorato al focus). Il cerchio `#F2F8FF` di Concept A e la sagoma ellittica xs di
+A-Promo sono **del componente, non dell'asset**; il Banner Carousel **è** Concept B in
+sequenza. La partizione di banda è del **contesto**, non del file: la stessa coppia
+`cards-picture-01b→01a` scatta a 992 su `home` e a 768 su `index`.
+
 **Trappola Figma nuova**: un TEXT che hugga **tronca lo spazio finale**. Dove il
 kit ha lo spazio dentro la stringa, in Figma lo porta un `itemSpacing` di 4
 legato a `spacing/gap/xs` (4px = larghezza dello spazio a Inter 16).

@@ -1,15 +1,55 @@
 # Asset grafici poste.it — specifiche per componente
 
 Estratto da **«POSTE.IT | LINEA GUIDA ASSET GRAFICI»**, COM/Digital Media, lug-26
-(58 pagine, fornito dall'utente il 06/08). È l'unica fonte di queste misure: **non stanno nel
-DOM né nel CSS**, perché descrivono ciò che il *grafico deve produrre*, non ciò che il browser
-rende. Il kit le assume e non le dichiara.
+(58 pagine, fornito dall'utente il 06/08 e ri-fornito l'08/08). Copia della fonte in
+**`docs/Posteit_assetGrafici_agenzie_20072026.pdf`**, testo estratto in
+`docs/…_20072026.txt` — i **diagrammi delle aree focus** stanno solo nel PDF. È l'unica
+fonte di queste misure: **non stanno nel DOM né nel CSS**, perché descrivono ciò che il
+*grafico deve produrre*, non ciò che il browser rende. Il kit le assume e non le dichiara.
 
 Va letto insieme al resto del metodo con una avvertenza: qui la verità **non** è il DOM
 renderizzato. È un documento, e i documenti invecchiano — se una misura del DOM contraddice
-questa tabella, vince il DOM e questa riga va segnata come sospetta.
+questa tabella, vince il DOM e questa riga va segnata come sospetta. Il §7 è la verifica
+incrociata: la partizione di banda misurata sul kit per ogni coppia di asset.
 
-## Nomenclatura dei file
+> **Questo file esisteva dal 06/08 e non l'ho consultato per due giorni.** Nel frattempo ho
+> misurato dal DOM che «82 immagini cambiano file col breakpoint» e l'ho annunciato come una
+> scoperta: era già scritto qui, in forma migliore, dal lato di chi gli asset li produce.
+> **Un documento di progetto che non viene riletto costa come non averlo.** Prima di aprire
+> un'indagine su una misura, cercare se il repo la contiene già.
+
+---
+
+## Perché conta, in una riga
+
+Un'immagine che cambia forma col breakpoint **non è un effetto collaterale del CSS: è il
+modello.** Ogni componente ha un numero *dichiarato* di asset — Concept B ne vuole
+**quattro**, Card Picture **tre** — e il `<picture><source media>` ne sceglie uno. In Figma
+questo significa che una famiglia responsive deve portare **immagini diverse per banda**,
+non la stessa immagine ridimensionata, e che il numero di riempimenti immagine di un
+componente è **un dato del componente**, verificabile senza il kit.
+
+## Breakpoint (p.4)
+
+Bootstrap 3, gli stessi tagli già in uso nel progetto:
+
+| nome | banda | note dell'agenzia |
+|---|---|---|
+| Smartphone | **< 768** | portrait e landscape |
+| Tablet | **768 – 991** | «il breakpoint che, secondo le statistiche d'uso, è **meno visualizzato**» |
+| Small desktop | **992 – 1199** | tablet landscape, piccoli laptop |
+| Desktop | **≥ 1200** | |
+
+## I tre gruppi (p.5)
+
+- **Card** — blocco di contenuto sintetico, si adatta al layout.
+- **Intro** — **può espandersi in altezza** per adattarsi al contenuto. È la differenza
+  formale con i banner.
+- **Banner carousel** — **altezza fissa indipendentemente dal contenuto**, ed è «una
+  sequenza paginata di **intro concept B**» (p.17-18): sul piano grafico non è un
+  componente a sé, è Concept B messo in carosello.
+
+## Nomenclatura dei file (p.7)
 
 ```
 <nomeComponente>-<nomeAsset>-<descrizione>@<scala>.<estensione>
@@ -26,14 +66,40 @@ Esempi dal documento: `cardPicture-orizzontale-postepayEstate@2x.webp`,
 `conceptB-soggettoXS-promo300Digital@2x.jpg`, `conceptB-background-ipsum.svg`,
 `pillsShowcase-verticaleBasso-appBancoPosta.webp`.
 
-## Area focus
+> ⚠ **Il kit non segue questa nomenclatura**: i file veri sono `content-abstract-xs-01`,
+> `cards-detailed-bg-01a/b`, `pills-showcase-02a/b` — numerazione progressiva più suffisso
+> `a`/`b`. La convenzione è **prescrittiva per le consegne future**, non descrittiva
+> dell'esistente. Per ritrovare gli asset attuali serve la mappa del §7.
+
+## Area focus (p.6)
 
 > «Per garantire la visibilità del soggetto della creatività su tutti i device, per alcuni asset
 > grafici il designer dovrà considerare una specifica **focus area** intorno alla porzione
 > dell'immagine che deve essere **sempre visualizzata, in qualsiasi breakpoint**.»
 
-È una **porzione dichiarata dell'asset**, con misura e origine, non una scelta di inquadratura.
-Dove il documento dice `Area focus: n/a` la scelta è libera.
+È una **porzione dichiarata dell'asset**, con misura e origine `X/Y` e un ancoraggio
+(`alto-sx`, `alto-cx`, `centro`, `basso-sx`). L'asset è più grande: il codice applica una
+maschera, e ciò che sta fuori è materiale sacrificabile. Dove il documento dice
+`Area focus: n/a` la scelta è libera — e non è un caso: **le n/a sono esattamente i
+componenti la cui immagine scala intera** (Reactive, Campaign Alfa estesa, Trendy
+soggetto). Non c'è focus area perché non c'è niente da sacrificare.
+
+Su **Card Detailed BG** e **Pills Showcase verticali** l'ancoraggio è un parametro di
+consegna: «l'area focus può rimanere ancorata in alto (**default**), al centro o in basso.
+È importante specificare la posizione del focus al momento della consegna» (p.44, p.49).
+
+## Stile (p.9-11)
+
+Design «commerciale ma rassicurante»; le immagini **supportano** il contenuto senza
+distogliere l'attenzione. Accessibilità: contrasto e immagini semplici
+(<https://www.w3.org/WAI/tutorials/images/>). Palette: nessun conflitto con i colori
+istituzionali, «in particolare con l'**header giallo, che incornicia le hero**». Dove il
+colore di sfondo è dell'asset (background di Concept B e di Card Trendy) il requisito è
+**numerico**: contrasto **4,5:1** con i due soli colori di testo ammessi, **`#1A1C1E`** e
+**`#FFFFFF`**. Su Concept B «il colore che l'editore dovrà utilizzare per il testo deve
+essere **specificato nel naming dell'asset**» (`conceptBbackground-coloretesto-ipsum.svg`).
+
+---
 
 ## Le tre INTRO, che sono i «concept»
 
@@ -47,17 +113,32 @@ Nessuna regola CSS `.concept-a`/`.concept-b` tocca `.advantage-detail-spec` — 
 | **Concept A PROMO** | pagine foglia e gamma | **2** | desktop: balloon; **XS: immagine orizzontale**, con sagoma ellittica al bordo inferiore **applicata dal componente** |
 | **Concept B** | pagine prodotto di maggiore rilevanza commerciale; home e landing **dentro il Banner Carousel** | **4** | multilayer, immagine ancorata al **vertice basso-sinistro**; testo nero su fondi chiari o bianco su fondi scuri |
 
-### Concept A — asset unico
+### Concept A — asset unico (p.31)
 `526*526 px` @1x · area focus **alto-sx** `377*303 px` a `X 45 Y 87` · webp @2x trasparente
 `1052*1052` sRGB · `conceptA-ipsum@2x.webp`
 
-### Concept A PROMO — 2 asset
+Consigli (p.32): ✅ si può sfruttare la trasparenza e **uscire dai bordi della maschera**
+senza eccedere le dimensioni; ❌ il soggetto non va mai tagliato dalla maschera; ❌ non va
+inserito **totalmente** dentro l'area focus — la focus area è il minimo garantito, non il
+contenitore.
+
+✅ Confermato dal DOM: `content-abstract-08.webp` **526×526** (il «pallone 526» dell'atto 127).
+
+### Concept A PROMO — 2 asset (p.35)
 1. Soggetto SM: `526*526` @1x · focus **alto-sx** `377*303` a `X 45 Y 87` · webp @2x trasparente
    `1052*1052` · `conceptAPromo-ipsum@2x.webp`
 2. Soggetto XS: `767*270` @1x · focus **alto-cx** `345*243` a `X 212 Y 0` · webp @2x
    `1534*540`
 
-### Concept B — 4 asset
+> **«Su smartphone (XS) viene applicata dal componente una sagoma ellittica al bordo
+> inferiore»** (p.34) è la chiusura ufficiale di una cosa ricostruita al pixel nell'atto 127:
+> la sagoma **non è nell'asset**, la mette il codice — infatti l'avevo trovata fatta di due
+> pseudo-elementi trasparenti con una `box-shadow` solida. Il documento lo dice in una riga.
+
+✅ Confermato: `content-abstract-promo-xs-02` **767×271** → `content-abstract-08` **526×526**
+su `scheda-concept-a06-promo`.
+
+### Concept B — 4 asset (p.24-25)
 1. Soggetto LG: `580(min)–940(max) * 470` @1x · focus **alto-sx** `404*448` a `X 0 Y 0` ·
    webp @2x trasparente `1160min*940` sRGB · `conceptB-soggettoLg-ipsum@2x.webp`
 2. Soggetto MD: `580*470` @1x · focus **alto-sx** `394*435` a `X 0 Y 0` · webp @2x trasparente
@@ -66,38 +147,69 @@ Nessuna regola CSS `.concept-a`/`.concept-b` tocca `.advantage-detail-spec` — 
    «promo» `X 211`) · webp @2x `1534*540` sRGB · `conceptB-soggettoXs-ipsum@2x.webp`
 4. Background: `4096*470 px` · **svg** · `conceptB-background-ipsum.svg`
 
-Con sfondo fotografico: la foto va **mascherata**, con attenzione allo spazio del soggetto dal
-bordo destro e alla parte oltre la piega orizzontale.
+> **«L'immagine può estendersi a destra oltre la dimensione minima: l'extra verrà
+> visualizzato alle dimensioni più larghe.»** È la spiegazione della partizione
+> `xs | sm-md | lg` misurata sul kit e mai spiegata: **non sono tre creatività diverse,
+> sono tre ritagli con la stessa focus area**, e a lg si vede la coda destra.
+
+**Variante con sfondo fotografico** (p.23, 26-27): il soggetto LG diventa **940 (min) × 470**
+invece di 580, la focus area XS parte da **X 211**, il background perde il `coloretesto` dal
+nome. La foto va **mascherata**, con attenzione allo spazio del soggetto dal bordo destro e
+alla parte oltre la piega orizzontale.
+
+**Consigli (p.28)**: ✅ maschera di qualsiasi forma, sfondo sagomato ammesso su ogni asset in
+modo indipendente; ⚠ le immagini **tagliate sul lato superiore** vanno bene per la home, ma
+nelle pagine interne il testo a corredo deve essere minimo «per evitarne il distacco
+inestetico dall'header».
+
+✅ Confermato dal DOM: `content-abstract-xs-01` **767×270** → `content-abstract-sm-01`
+**580×470** → `content-abstract-01` **580×470**; background `bg-color-custom-0N.svg`
+**4096×470** (atto 132, allora senza saperne la ragione). ✅ Confermato anche l'ancoraggio
+basso-sinistro, che nell'atto 134 avevo dovuto dedurre da un vincolo `MAX` che si rompeva.
+
+---
 
 ## Le card
 
-| componente | asset | dimensioni @1x | area focus |
-|---|---|---|---|
-| **Card Reactive** | unico | `743*360` | n/a |
-| **Card Picture** | orizzontale | `556*275` | centro alto `456*212` a `X 50 Y 0` |
-| | estesa | `743*195` | centro alto `274*185` a `X 204 Y 0` |
-| | verticale | `160*280` | alto sx `150*186` |
-| **Card Comparison** | unico | `743*195` | centro `274*195` a `X 235 Y 0` |
-| **Card Detailed BG** | estesa | `743*285` | cx `334*275` a `X 204 Y 0` |
-| | verticale | `310*500` | `291*258` |
-| **Card Detailed BG Simulatore** | estesa | `743*285` | cx `334*275` a `X 204 Y 0` |
-| | verticale | `310*800` | `291*258` |
-| **Pills Showcase** | estesa | `743*285` | alto cx `334*275` a `X 204 Y 0` |
-| | verticale | `310*650` | `278*270` |
-| **Card Trendy** | soggetto | `520*360` | n/a |
-| | background | `1138*1138` | basso sx `334*360` |
-| **Banner Campaign Alfa** | orizzontale | `520*360` | cx `350*360` a `X 85 Y 0` |
-| | estesa | `743*360` | n/a |
+| componente | asset | dimensioni @1x | area focus | comportamento |
+|---|---|---|---|---|
+| **Card Reactive** (p.38) | unico | `743*360` | n/a | **scala**, sempre intera, mai tagliata |
+| **Card Picture** (p.39-40) | orizzontale | `556*275` | centro alto `456*212` a `X 50 Y 0` | **non scala**: soggetto stessa misura, al centro |
+| | estesa | `743*195` | centro alto `274*185` a `X 204 Y 0` | **non scala** |
+| | verticale | `160*280` | alto sx `150*186` ⚠ `X 204` | |
+| **Card Comparison** (p.42) | unico | `743*195` | centro `274*195` a `X 235 Y 0` | **non scala**; sempre in relazione a card contigue |
+| **Card Detailed BG** (p.45) | estesa | `743*285` | cx `334*275` a `X 204 Y 0` | **non scala** |
+| | verticale | `310*500` (min) | `291*258` | **scoperta dal contenuto**; ancoraggio focus in consegna |
+| **Card Detailed BG Simulatore** (p.47) | estesa | `743*285` | cx `334*275` a `X 204 Y 0` | |
+| | verticale | `310*800` (min) | `291*258` | |
+| **Pills Showcase** (p.50) | estesa | `743*285` | alto cx `334*275` a `X 204 Y 0` | **non scala** |
+| | verticale | `310*650` (min) | `278*270` | **scoperta dal contenuto**; ⚠ valutare la posizione del blocco di testo |
+| **Card Trendy** (p.53) | soggetto | `520*360` | n/a | orizzontale: contenuti e soggetto **affiancati** |
+| | background | `1138*1138` | basso sx `334*360` | testo e CTA **sul background** |
+| **Banner Campaign Alfa** (p.56) | orizzontale | `520*360` | cx `350*360` a `X 85 Y 0` | **non** si ridimensiona al restringersi |
+| | estesa | `743*360` | n/a | **scala** intera; su smartphone sta **sopra** i contenuti |
 
-Tutti in **webp @2x**, sRGB; i background di Concept B in **svg**.
+Tutti in **webp @2x**, sRGB; i background di Concept B in **svg**. A tutte le card i
+**bordi arrotondati li applica il codice**.
+
+Consigli ricorrenti: ❌ il soggetto non deve uscire dai limiti dell'area focus (tutte);
+✅ si possono usare **composizioni diverse per ogni asset** — cioè i tagli non devono essere
+lo stesso scatto ritagliato (Picture, Detailed BG, Pills Showcase); ⚠ i soggetti di card
+**comparison adiacenti** non devono essere incoerenti fra loro (vincolo sulla *coppia*, non
+sul singolo asset); ⚠ su Trendy preferire **soggetti scontornati** per evitare discontinuità
+fra gli sfondi, ❌ mai soggetti tagliati lateralmente o in alto.
+
+Su Trendy vale lo stesso requisito **4,5:1** contro `#1A1C1E` / `#FFFFFF` del Concept B.
+
+---
 
 ## Che cosa ne discende, per la library
 
 1. **Copertura**: il kit ha **6 pagine concept-a** (`a01`…`a06-promo`) e **5 concept-b**
-   (`b01`…`b05`). In Figma le quattro famiglie `hero/scheda-prodotto/*` sono ancorate **tutte**
-   a `.content.display-pop.concept-a`: **Concept B e Concept A PROMO non hanno famiglia.**
-   Misurato sul DOM, il concept B è una resa diversa — fondo `#EEF0FF`, `::after` alto 29,
-   padding `24/0/16/0` a xs contro `40/0/40/0` da sm, altezza 572 a xs contro 370 a sm.
+   (`b01`…`b05`). *(Voce storica: le quattro famiglie `hero/scheda-prodotto/*` erano ancorate
+   tutte a `.content.display-pop.concept-a` e Concept B / A-PROMO non avevano famiglia. Chiusa
+   dagli atti 127-134: la famiglia è `hero/intro` **12357:2958**, `concept` (a · a-promo · b)
+   × `breakpoint`, e le quattro vecchie sono nella sezione «Deprecati».)*
 2. **Il cerchio celeste #F2F8FF del Concept A è del componente, non dell'asset.** Un segnaposto
    Figma che lo includa nell'immagine sta modellando male il confine.
 3. **La sagoma ellittica del Concept A PROMO a XS la applica il componente**, non il grafico.
@@ -105,6 +217,21 @@ Tutti in **webp @2x**, sRGB; i background di Concept B in **svg**.
    dichiara, l'inquadratura non è una scelta libera. È la risposta alle domande «questa foto può
    essere top, center o bottom?» e «se non cambi la foto, l'inquadramento sul focus non
    funziona».
+5. **Il numero di riempimenti immagine è una guardia**, dichiarata e verificabile senza il
+   kit: Concept B 4, Card Picture 3, Detailed BG · Pills Showcase · Trendy · Campaign Alfa ·
+   Concept A Promo 2, Concept A · Reactive · Comparison 1.
+6. **Un asset per banda, non un asset ridimensionato**: dove la partizione ha tre classi
+   (`xs | sm-md | lg`) servono tre riempimenti distinti.
+7. **Scala o non scala decide il fill.** Reactive e Campaign Alfa estesa scalano intere →
+   fill `FIT`, nessun crop. Picture, Comparison, Detailed BG estesa e Pills Showcase
+   orizzontale non scalano → fill `CROP` **ancorato all'origine della focus area**, non
+   centrato.
+8. **Su verticale l'ancoraggio del focus è un parametro** (alto default / centro / basso):
+   in Figma è una property, non una scelta fatta una volta.
+9. **`@2x` è la versione da importare.** Una sonda a `deviceScaleFactor: 1` scarica la metà
+   risoluzione: la scatola non cambia (misurato, 2 casi su 368 con ≤0,5px) ma l'asset sì.
+10. **Banner Carousel = Concept B in sequenza**: non serve una famiglia grafica a parte,
+    serve il carosello che ospita Concept B.
 
 ## Carousel della home ⇄ intro Concept B: la differenza, dal kit
 
@@ -140,22 +267,81 @@ Cioè: **in Concept A il valore è blu, in Concept B no** — e il carousel segu
 come deve. È la stessa distinzione che in Figma qualcuno aveva provato a modellare con le
 varianti `fill 1` e `fill 2` di `.building-blocks/advantage-detail-spec/boxed`, che infatti
 hanno il prezzo nero: la distinzione era vera, il fondo azzurro con raggio 16 no.
+*(Ridimensionata subito sotto, punto 2.)*
 
 ## Correzioni misurate il 06/08 (atto 127)
 
 Il documento è del grafico, il kit è del browser, e su tre punti non coincidono. Vince il
 DOM, come dichiarato in cima.
 
-1. **Concept B usa due asset, non quattro.** Il `<picture>` delle cinque pagine `b*` ha tre
-   bande (`≥1200`, `≥768`, `≤767`) ma le prime due **puntano allo stesso file**: il
-   «soggetto LG» e il «soggetto MD» sono un asset solo. E il **background `svg` non è mai
-   usato**: `.picture-pattern` è commentato via nel markup di tutte e cinque, quindi non
-   rende e non si modella. Voce in `PIANO.md`, da segnalare a chi tiene il kit.
+1. **Nelle cinque pagine `b*` Concept B usa due asset, non quattro.** Il `<picture>` ha tre
+   bande (`≥1200`, `≥768`, `≤767`) ma le prime due **puntano allo stesso file**: «soggetto
+   LG» e «soggetto MD» lì sono un asset solo. ⚠ **Non generalizza**: sulle pagine `banner`,
+   `home`, `landing`, `milano-cortina`, `premium` la partizione misurata è
+   **`xs | sm-md | lg`** con **tre file distinti** (`-xs-`, `-sm-`, liscio) — cioè i tre
+   soggetti del documento ci sono davvero. La riduzione a due è una scelta editoriale
+   *delle pagine concept*, non una regola del componente.
 2. **Il valore in evidenza non è una firma del concept.** `text-emphasis` sul
    `.price-detail` compare in `a03`, `a05`, `a06` e **non in `a01`**; in B non compare mai.
-   La riga «in Concept A il valore è blu» qui sopra vale per tre pagine A su quattro con un
-   prezzo, e va letta come correlazione editoriale, non come regola.
+   La riga «in Concept A il valore è blu» vale per tre pagine A su quattro con un prezzo, e
+   va letta come correlazione editoriale, non come regola.
 3. **`mode-promo` non appartiene a Concept A.** Il kit lo mette su `a06` (concept A) e su
    `b05` (concept B). Le undici pagine sono undici punti di una griglia `concept ×
-   contenuto`, non undici componenti — ed è la ragione della forma di `hero/intro`
-   (atto 127).
+   contenuto`, non undici componenti — ed è la ragione della forma di `hero/intro`.
+
+> ⚠ **Correzione a una correzione** (atto 132, `CLAUDE.md`): la versione precedente di questo
+> file diceva «il background `svg` non è mai usato, `.picture-pattern` è commentato via in
+> tutte e cinque». La seconda metà è vera, la prima no: confondeva **due asset diversi** —
+> `bg-color-custom-0N` (**4096×470**, il background del documento, usato da tutte e cinque le
+> pagine `b` e portato in Figma come sei stili di paint) e `.picture-pattern` (**940×470**,
+> quello davvero commentato via). **Due asset con lo stesso ruolo apparente si distinguono
+> per le misure, non per il nome.**
+
+---
+
+## Mappa asset ⇄ kit ⇄ banda (misurata l'08/08, non dedotta)
+
+Da `scratchpad/kit-picture-bande.json`, sonda a 414·767·768·991·992·1199·1334 su tutte le
+pagine con immagini che scattano. La colonna «componente» è l'attribuzione al documento,
+fatta **sulle dimensioni**, non sui nomi.
+
+| componente | file del kit | dimensioni | banda misurata |
+|---|---|---|---|
+| Concept B | `content-abstract-{xs-,sm-,}01` | 767×270 → 580×470 → 580×470 | `xs \| sm-md \| lg` |
+| Concept B | `content-abstract-limitless-{xs-,sm-,}0N` | idem (07: 1534×542 → 1160×940) | `xs \| sm-md \| lg` |
+| Concept B sfondo fotografico | `content-abstract-promo-xs-01` → `-promo-01` | 767×271 → **940×471** | `xs \| sm-md-lg` |
+| Concept A Promo | `content-abstract-promo-xs-02` → `content-abstract-08` | 767×271 → 526×526 | `xs \| sm-md-lg` |
+| Card Detailed BG | `cards-detailed-bg-01b` → `-01a` | 743×285 → 310×500 | `xs \| sm-md-lg` |
+| Card Picture (estesa→orizzontale) | `cards-picture-mosaic-04a` → `-04c` | 743×195 → 556×275 | `xs-sm \| md-lg` |
+| Card Picture (estesa→verticale) | `cards-picture-01b` → `-01a` | 743×195 → 160×280 | **`xs-sm \| md-lg` su `home`, `xs \| sm-md-lg` su `index`** |
+| Card Picture (verticale→estesa) | `cards-picture-02a` → `-02b` | 160×280 → 743×195 | **`xs+lg \| sm-md`** (non contigua) |
+| Pills Showcase | `pills-showcase-0Nb` → `-0Na` | 743×285 → 310×650 (`02a`: **308**) | `xs \| sm-md-lg` |
+| Banner Campaign Alfa | `campaign-alfa-01a` → `-01b` | 743×360 → 520×360 | `xs \| sm-md-lg` |
+
+Conteggio complessivo: **82 immagini su 20 pagine** cambiano file col breakpoint.
+Partizioni: `xs | sm-md-lg` ×41, `xs | sm-md | lg` ×25, **`xs+lg | sm-md` ×8 (non
+contigua)**, `xs-sm | md-lg` ×6.
+
+> **La banda non è una proprietà dell'asset: è del contesto.** La stessa coppia
+> `cards-picture-01b → 01a` scatta a **992 su `home`** e a **768 su `index`**. Chi modella
+> in Figma non può leggere la partizione dal nome del file — va letta dal `<picture>` della
+> sezione che lo ospita. È «la famiglia giusta la decide la cascata, non il nome» applicata
+> agli asset.
+
+**Due righe della sonda che NON sono scambi**, da scartare: `logo-tg-poste@2x.png`
+113×41 → 226×82 (**stesso file**, `naturalWidth` letto prima della decodifica) e le tre
+righe di `index` con `0x0` (immagini `lazy` mai entrate in viewport). Rumore di misura, non
+partizioni.
+
+## Domande aperte verso chi possiede il documento
+
+1. **Card Picture verticale: focus area a `X 204` su un asset largo 160** (p.40). O è un
+   refuso copiato dall'estesa, o la X è in un altro sistema di riferimento.
+2. **Card Trendy background dichiarato senza `@2x`** (p.53, `1138*1138` in entrambe le
+   righe) mentre tutto il resto è consegnato al doppio: voluto o refuso?
+3. **`pills-showcase-02a` del kit è 308×650 contro i 310 di specifica** — e `pills-showcase-01a`
+   è 310 corretto. Un asset su due: errore di esportazione da correggere kit-side.
+4. La **nomenclatura del §4** si applica solo alle consegne future, o gli asset esistenti
+   vanno rinominati?
+5. `content-abstract-limitless-xs-07` è servito a xs come **1534×542**, cioè l'`@2x` usato
+   come sorgente `1x`: voluto?
