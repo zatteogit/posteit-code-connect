@@ -1093,8 +1093,16 @@ Fatti del kit da non ri-derivare: `banner` ha **due soli blocchi** `main > .cont
 
 Corretto legando `paddingTop` a **`component/main/row-space/margin-top`** (esisteva già,
 25 consumatori, tutti sullo stesso tipo di nodo): blocco 2 a **delta 0 su quattro bande**.
-Il residuo di pagina — **−115 · +27 · −38 · −38** — è **interamente** `hero-homepage`, che
-in Figma vale 485 a sm, md e lg dove il kit dà 458 · 523 · 523.
+
+**Secondo giro, l'hero: `banner` è a 793 · 866 · 866 esatti come il kit a sm · md · lg, e a
+−50 a xs.** L'hero del kit, con la slide fissata: `.content-wrap` **628 · 405 · 470 · 470**,
+`+6` slide `+30` margine carosello `+1` controls = **665 · 442 · 507 · 507**. La costante
+**37** era già modellata in Figma; sbagliata era solo la scatola, letterale `FIXED` e
+**uguale a sm, md e lg**. Il main `hero-homepage` è condiviso da **cinque pagine** — `home`,
+`banner`, `landing`, `premium`, `milano-cortina` — e **tutte e cinque hanno lo stesso hero
+nel kit** (`hero-h-scroll` + `#content-abstract-hero`), quindi la correzione va lì: `home` a
+xs è cresciuta di +49, nella stessa direzione. Il residuo di xs è **un nodo solo**, la
+colonna di testo (Figma 260, kit **310** = blocco 215 + margini auto 47,5×2).
 
 > **Prima di modellare una spaziatura, chiedi chi la porta già.** Non c'era niente da
 > progettare: il token esisteva, e 25 nodi lo usavano nella stessa identica forma. Il
@@ -1102,9 +1110,28 @@ in Figma vale 485 a sm, md e lg dove il kit dà 458 · 523 · 523.
 
 > **L'hero di `banner` è un carosello in autoplay, e la slide attiva cambia fra una misura
 > e l'altra.** A 414 esce `mode-light` con `.container`, a 768 `mode-dark` con
-> `.container-fluid`: **sono slide diverse, non una risposta al breakpoint**. La misura
-> stabile è `.slick-list` (411 a sm, 476 a md/lg). Chi misura una slide deve prima fissare
-> l'indice 0.
+> `.container-fluid`: **sono slide diverse, non una risposta al breakpoint**. Fissandola con
+> `slick('slickPause')` + `slick('slickGoTo', 0, true)`, la slide 0 è `mode-dark` a tutte e
+> quattro le larghezze. Sonda: `scratchpad/riconciliazione/hero-kit.mjs`.
+
+> **Il valore giusto e il token giusto sono due domande diverse.** Il margine fra hero e
+> blocco successivo è **16 costante**, non il ritmo `.content` di
+> `component/main/section/margin-bottom` (16/24/32/32): a vincere per specificità è la
+> regola **ID** `#content-abstract-hero { margin-bottom: 16px }`, senza media query —
+> trovata con `CSS.getMatchedStylesForNode`, perché nessun grep su `.content-multiwrap` la
+> mostrava. A xs i due token danno **lo stesso 16**: verificare a una banda sola avrebbe
+> confermato quello sbagliato. Creato `Component:abstract/hero/margin-bottom` = 16.
+
+> **Un cappio `FILL` dentro `HUG` congela l'altezza e assorbe le scritture in silenzio.**
+> A xs il `container` dell'hero era `V:FILL` dentro una radice `V:HUG`: padding e gap nuovi
+> arrivavano all'istanza senza muovere un pixel. Messo il `container` a `HUG`, l'altezza si
+> è sbloccata. *Se una scrittura arriva e la geometria non si muove, guarda la coppia di
+> sizing prima di sospettare la propagazione.*
+
+> **Una misura che oscilla fra due esecuzioni è quasi sempre il protocollo, non il kit.** Lo
+> stesso blocco dava 274 e 215: una sonda scorreva la pagina e l'altra no. Col protocollo
+> completo (scroll, `eager`, font pronti) è **215** tre volte su tre. Non andava mediata né
+> dichiarata incerta: andava rimisurata meglio.
 
 > **Un blocco può chiudere in altezza ed essere sbagliato in larghezza.** Nel blocco 2 le
 > pillole sono **più larghe del loro contenitore** (1164 dentro 946 a lg), `col-md-10` è
@@ -1112,9 +1139,11 @@ in Figma vale 485 a sm, md e lg dove il kit dà 458 · 523 · 523.
 > 1200 a ogni banda. Nessuno di questi cambia l'altezza — *un'incoerenza fra genitore e
 > figlio non ha bisogno del kit per essere un difetto.*
 
-⚠ **`banner` NON è chiusa**: restano l'hero, le tre larghezze e il conteggio immagini
-(Figma 4/2/2/2 contro un kit costante — 7 `<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2
-riporta il conteggio DOM, e i due vanno tenuti distinti).
+⚠ **`banner` NON è chiusa**: resta il **−50 di xs** (colonna di testo: nel kit la terza
+cella della CTA rende **1px** a xs e al blocco avanzano 95px di centratura, due differenze
+opposte che si mascherano), le tre larghezze del blocco 2 e il conteggio immagini (Figma
+4/2/2/2 contro un kit costante — 7 `<img>` nel DOM, **5 resi**; `GATE-VISIVO.md` §2 riporta
+il conteggio DOM, e i due vanno tenuti distinti). E manca il cancello a sei controlli.
 
 ## PR e routine
 

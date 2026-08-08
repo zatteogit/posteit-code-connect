@@ -1,4 +1,12 @@
-# Schermata `banner` — misurata per intero, un blocco chiuso, il residuo ha un nome
+# Schermata `banner` — sm · md · lg a delta 0, xs a −50
+
+> **Stato al secondo giro (in fondo, «Giro 2»)**: **793 · 866 · 866 esatti come il kit** a
+> sm, md e lg; **xs a −50**, con la causa localizzata su un nodo solo. Il testo qui sotto è
+> il primo giro, che resta perché contiene le misure del kit.
+
+---
+
+## Giro 1 — misurata per intero, un blocco chiuso, il residuo ha un nome
 
 Secondo giro del **ciclo per schermata** (direttiva utente 08/08: *una schermata alla
 volta, e si va avanti solo quando quella schermata corrisponde al kit*). Dopo `login`,
@@ -130,3 +138,105 @@ delta 0 **anche con questi aperti** — ma restano sbagliati:
 | `scratchpad/riconciliazione/altezze-kit.mjs` | altezza del documento renderizzato, per pagina × larghezza |
 | `scratchpad/riconciliazione/struttura-kit.mjs` | i blocchi `main > .content` in ordine, con altezza, `<img>` e titolo |
 | `scratchpad/riconciliazione/dentro-kit.mjs` | l'albero renderizzato sotto un selettore, con margini e padding — *dice dove va l'altezza, non solo quanta ne manca* |
+
+---
+
+# Giro 2 — l'hero. sm · md · lg chiudono, xs resta a −50
+
+| banda | prima del giro 1 | dopo giro 1 | **dopo giro 2** | kit | delta |
+|---|---|---|---|---|---|
+| xs | 877 | 893 | **958** | 1008 | **−50** |
+| sm | 804 | 820 | **793** | 793 | **0** ✅ |
+| md | 804 | 828 | **866** | 866 | **0** ✅ |
+| lg | 804 | 828 | **866** | 866 | **0** ✅ |
+
+## 1. L'hero del kit, misurato con la slide fissata
+
+Il primo giro aveva lasciato l'hero «non misurabile» perché il carosello va in autoplay.
+Risolto in `hero-kit.mjs`: `slick('slickPause')` + `slick('slickGoTo', 0, true)`, poi si
+misura. **Con la slide 0 fissata, slide 0 è `mode-dark` con `.container-fluid` a tutte e
+quattro le larghezze** — quindi il `mode-light` che avevo visto a 414 era davvero un'altra
+slide, non una risposta al breakpoint.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.content-wrap.concept-b` (la scatola dipinta) | 628 | 405 | 470 | 470 |
+| slide (`+6`) | 634 | 411 | 476 | 476 |
+| `.slick-list` | 634 | 411 | 476 | 476 |
+| `+30` margine del carosello `+1` controls → `.content-multiwrap` | **665** | **442** | **507** | **507** |
+
+La costante **37 = 6 + 30 + 1** è la fascia sotto la slide dove stanno i puntini, ed **era
+già modellata in Figma** (485 − 454): l'unico numero sbagliato era la scatola.
+
+## 2. Le tre correzioni
+
+**a) L'altezza della slide, sul componente condiviso.** `hero-homepage` è un set con asse
+`breakpoint`; le altezze erano letterali `FIXED` sui main (454 di `container`, 485 di
+radice, **uguali a sm, md e lg** — cioè l'hero non rispondeva affatto). Portate a
+405/470/470 e 442/507/507.
+
+⚠ **Il main è condiviso da cinque pagine** — `home`, `banner`, `landing`, `premium`,
+`milano-cortina` — e **tutte e cinque hanno lo stesso hero nel kit** (`hero-h-scroll` +
+`#content-abstract-hero`, verificato sul markup). Quindi la correzione è alla sorgente
+giusta: `home` a xs è cresciuta di +49, nella stessa direzione.
+
+> **Il main è cambiato e l'istanza no.** Dopo la resize dei main, i puntini nell'istanza si
+> erano spostati (411/476: la prova che la scrittura era arrivata) ma la radice restava
+> **485**, perché l'altezza è fissata *sull'istanza*. Il `container` invece aveva già
+> ereditato. *Una propagazione parziale non è un no-op: dice esattamente quale nodo porta
+> l'override.*
+
+**b) Il margine fra i due blocchi — e il token che sarebbe stato sbagliato.** Mancavano 16px
+fra hero e blocco pillole. Il candidato ovvio era `component/main/section/margin-bottom`
+= **16/24/32/32**, ed è la trappola: interrogando il browser con
+`CSS.getMatchedStylesForNode`, la regola che vince è
+
+```
+#content-abstract-hero { margin-bottom: 16px }      /* nessuna media query */
+```
+
+un selettore **ID** che batte per specificità il `.content { margin-bottom: 32px }`. Quindi
+il margine è **16 costante**, non il ritmo responsive. Creato
+**`Component:abstract/hero/margin-bottom` = 16** (`VariableID:12882:38`), con l'ancora e la
+ragione nella descrizione, legato all'`itemSpacing` dello slot `Contenuto` alle quattro bande.
+
+> **Il valore giusto e il token giusto sono due domande diverse.** 16 a xs è quello che dà
+> anche il token sbagliato: se avessi verificato solo a xs, avrei legato 16/24/32/32 e rotto
+> md e lg di 16 — con la misura che tornava alla banda in cui l'avevo controllata.
+
+**c) A xs, il cappio `FILL` dentro `HUG`.** Le tre proprietà scritte sul main xs
+(`padding-bottom` 16 → **32** come il kit, `gap` 4 → **0**, e i **37** della fascia puntini)
+sono arrivate all'istanza **senza muovere l'altezza di un pixel**: il `container` era
+`V:FILL` dentro una radice `V:HUG`, cioè ognuno dei due chiedeva la misura all'altro, e
+Figma teneva il valore congelato. Messo il `container` a `HUG`, l'altezza si è sbloccata.
+
+## 3. Il residuo di xs: −50, un nodo solo
+
+`content` (la colonna di testo) vale **260** in Figma dove il kit dà **310**. Tutto il resto
+di xs combacia: immagine 270 = 270, padding 16/32, gap 0, fascia 37.
+
+Misura del kit **stabile su tre esecuzioni** (la sonda scorre la pagina, forza `eager` e
+aspetta i font):
+
+```
+.col-sm-7  = 310  =  .block.m-auto 215  +  margini auto 47,5 + 47,5
+             215  =  h2 72  +  margin-bottom 8  +  .abstract-advantage 135
+             135  =  padding-top 8  +  row 127  (70 specs + 36 + 1)
+```
+
+> **Una misura che oscilla fra due esecuzioni è quasi sempre il protocollo, non il kit.**
+> Lo stesso blocco aveva dato **274** e **215**: la differenza era che una sonda scorreva la
+> pagina e l'altra no. Ripetuta tre volte col protocollo completo, è **215** ogni volta. Il
+> numero instabile non andava mediato né dichiarato incerto: andava rimisurato meglio.
+
+Le due differenze sono **opposte e si mascherano a vicenda**: il contenuto di Figma è
+*più alto* del kit (260 contro 215, cioè +45, quasi tutto nella riga della CTA — nel kit la
+terza cella rende **1px** a xs) mentre al kit avanzano **95px di centratura** che Figma non
+ha. Chiudere il −50 vuol dire sistemare tutte e due, non spingere un numero a 310.
+
+## Che cosa resta, in ordine
+
+1. **xs, colonna di testo** (−50): la riga CTA e la centratura verticale del blocco.
+2. Le **tre larghezze** del blocco 2 (giro 1 §3) — non toccano l'altezza.
+3. Il **conteggio immagini** (Figma 4/2/2/2 contro un kit costante).
+4. I sei controlli del cancello per schermata, affiancamento a scala 1 compreso.
