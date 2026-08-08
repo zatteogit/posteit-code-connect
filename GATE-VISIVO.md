@@ -93,7 +93,7 @@ sistema decine di frame.
 | # | difetto | dove | raggio |
 |---|---|---|---|
 | 1 | ~~**Badge «Crescere sostenibili» del piede**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
-| 2 | **Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file** — violazione della regola non negoziabile «icone e illustrazioni si prendono SEMPRE dalla library esterna». Rese male su LinkedIn (riquadro «UI») e Facebook. Su `milano-cortina` anche l'ordine è invertito | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
+| 2 | ~~**Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file**~~ — **CHIUSA l'08/08.** La violazione di provenienza era vera; l'accusa di «rese male» **no** (v. §8). I cinque marchi non esistono nella library esterna — provato per **enumerazione completa**, 3.713 componenti su 17 pagine — quindi al loro posto ci sono ora istanze del segnaposto remoto `dettaglio/000a-placeholder-c`, con il nodo che dichiara quale marchio manca. Segnalazione in [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md); tracciati salvati in `scratchpad/social-glifi-rimossi.md`. **Resta aperto** l'ordine invertito su `milano-cortina` | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
 | 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default», «Card news lorem ipsum» sono resi *in chiaro* al posto del testo del kit | `cerca-risultati`, `cerca-spedizioni`, `hub-indice`, `appuntamenti-home`, `home`, `brand`, `landing`, `premium`, `myposte-index` | **≥ 9 pagine** |
 | 4 | **CTA «Acquista online» ovunque**, anche dove il kit dice altro: «Spedisci online» (a01, b02), «Accedi» (servizi online), «Chatta con l'assistente digitale» (assistenza-home) | 5 sezioni | **≥ 8 pagine** |
 | 5 | **Blocco prezzo segnaposto** «Advantage / 7,00 € / 8,99 € / Lorem ipsum dolet» al posto del prezzo del kit | a01, a06, `cerca-risultati`, `serv-online-spedizioni` | **≥ 6 pagine** |
@@ -257,9 +257,12 @@ La lista di `SHOWCASE.md` §5 era stata compilata **sui delta di altezza**, che 
 la somma di tutti i difetti di una pagina e quindi non ne nominano nessuno. Adesso i
 difetti hanno un nome, e l'ordine cambia:
 
-1. **§3 per intero** — dieci difetti, decine di pagine ciascuno. Il badge del piede
-   e le icone social vanno segnalati a chi possiede la library esterna
-   (`wh4cIS4loTocyflgpCl1ce`): **non si importano asset in questo file**.
+1. **§3 per intero** — dieci difetti, decine di pagine ciascuno. Le voci 1 e 2 sono
+   **chiuse** (§8): il badge del piede non era un difetto, le icone social sì ma di
+   sola provenienza, e sono ora segnaposto dichiarati. Entrambe vivono adesso in
+   [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md), perché la palla è di chi
+   possiede la library esterna: **non si importano asset in questo file**. Restano
+   le voci **3-10**, e la prossima per raggio è la 3.
 2. **I blocchi assenti** (§4, prima tabella) — sono la ragione dei delta di altezza
    più grossi, `scheda-default` e `home` in testa.
 3. **I componenti sbagliati** (§4, terza tabella) — ognuno è una scelta di famiglia
@@ -318,6 +321,75 @@ Le prime due voci sono state verificate sul nodo, e **una delle due non era un d
 > quindi la ricerca non discrimina e il suo silenzio non dimostra l'assenza. Lo
 > scambio verso i main remoti resta **aperto**: prima serve un elenco vero del
 > contenuto della library, non una ricerca che non ha trovato.
+
+---
+
+## 8. La voce 2 chiusa (08/08) — e metà dell'accusa era falsa
+
+L'elenco vero è stato fatto, e ha chiuso la voce. Ma prima ha corretto il rapporto:
+**delle due accuse mosse alle icone social, una non reggeva.**
+
+### L'accusa che regge: la provenienza
+
+Sanata. Le cinque varianti portano ora un'istanza di **`dettaglio/000a-placeholder-c`**
+(`remote=true`), 24×24 centrata, fill legato a `color/interaction/default/icon/inverted`,
+col nodo chiamato `facebook (SEGNAPOSTO — asset assente in library)` e così per gli
+altri quattro. Verificato **in call separata dalla scrittura**: sei varianti su sei,
+un figlio ciascuna, `remote === true`, **zero violazioni di provenienza**. Nella stessa
+passata `mail` è passata dal bianco letterale alla stessa variabile — era l'incoerenza
+fra fratelli nell'altro verso.
+
+### L'accusa che non regge: «rese male»
+
+Il §3 diceva che LinkedIn appariva come un riquadro «UI» e Facebook come un glifo che
+non è la «f». **Falso.** Scattato il set a scala piena e ingrandito, i cinque glifi
+rendevano la f, la X, l'in, la fotocamera di Instagram e il play di YouTube; e i
+tracciati esportati corrispondono ai simboli dello sprite del kit — `505a-twitter-c`
+nello sprite **è già il logo X**, non l'uccellino, quindi anche quello era fedele.
+
+> **Il cancello dichiara di non misurare, e va creduto anche quando accusa.** «Non
+> misura» era scritto nel §5 come limite sui pixel, sui colori e sul corpo del testo;
+> si è rivelato un limite anche sull'**identità di una figura**, che a 0,57× di una
+> pagina intera non è leggibile. Un rapporto costruito su PNG ridotti produce accuse
+> di due specie — quelle strutturali, che reggono, e quelle di dettaglio, che vanno
+> ri-scattate sul nodo. *Le prime giustificano un lavoro, le seconde giustificano una
+> misura.*
+
+### Il costo di non averlo distinto
+
+Le due accuse portavano a due lavori opposti. «Reso male» dice **ridisegna**, ed è
+proprio il gesto che la regola vieta; «provenienza» dice **scambia con il remoto, e se
+il remoto non c'è, segnaposto e segnalazione». Se avessi ereditato il rapporto senza
+rileggerlo contro il file, avrei corretto cinque glifi che non avevano niente che non
+andasse — e li avrei corretti nel modo proibito.
+
+### La prova d'assenza, e perché stavolta vale
+
+`search_design_system` non discrimina, quindi il suo silenzio non prova nulla (§7).
+La sostituzione è l'**enumerazione completa** di `wh4cIS4loTocyflgpCl1ce`: **3.713
+componenti su tutte e 17 le pagine**, contati per pagina.
+
+| dove | componenti | esito |
+|---|---|---|
+| `🚧 WIP - Icone Web` | 149 | la serie `dettaglio/` ha **501a-puntoposte-c** e **502a-sportello-c** e si ferma lì |
+| `👽 Loghi` | 95 | Poste, Postepay, Spid, circuiti, app — **nessun marchio social** |
+| `🔹 Icone App` · `🧩 Assets` · illustrazioni | 3.469 | nessuna corrispondenza con nessuna grafia |
+
+> **La firma più forte non è il conteggio, è il buco nella serie.** La library
+> possiede `501a` e `502a` della stessa famiglia numerata che il kit continua con
+> `503a-facebook-c` … `507a-linkedin-c`. Non è «una library che non ha icone social»:
+> è **una serie interrotta**, che dice a chi la possiede esattamente cosa aggiungere e
+> con quale nome. *Un'assenza dentro una sequenza è una prova più forte di
+> un'assenza in un elenco.*
+
+### Il residuo dichiarato
+
+Il segnaposto **peggiora la resa** rispetto al kit su tutte e 50 le pagine, e questo
+non si nasconde: è il prezzo scelto dall'utente perché la lacuna resti visibile. Resta
+aperto anche **l'ordine invertito su `milano-cortina`**, che è un difetto del piede di
+quella pagina e non del set. E i tracciati rimossi stanno in
+`scratchpad/social-glifi-rimossi.md`, così la decisione è reversibile **dal repo** e
+non solo dalla cronologia Figma.
 
 - **Un agente economico basta per scaricare, non per guardare.** Lo scarico è
   meccanico e l'ha fatto Haiku; il confronto visivo l'hanno fatto dieci agenti
