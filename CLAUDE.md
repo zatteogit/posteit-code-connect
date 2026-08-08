@@ -1037,6 +1037,46 @@ variante, nella pagina è il contenitore di composizione.
   perché a sbordare è un **figlio**, non l'ombra — e sono le piste dei caroselli, dove
   i vetrini sbordano per contratto.
 
+## La riconciliazione delle 50 pagine, eseguita (08/08) — `scratchpad/riconciliazione/`
+
+Chiuso il passo 1 lasciato dalla sessione `login` («le mains sono cresciute di 2 con la
+ricetta della superficie, ho riconciliato solo `login`»). Giro `FIXED → AUTO` dal basso
+verso l'alto su **~18.800 frame** auto-layout, su tutti i **164 frame di pagina**.
+Esito: **148 fermi, 16 mossi, tutti in accorciamento, tutti multipli di 24** (somma
+−3048), concentrati su **cinque pagine**: `brand` (−912 a sm e md), `gamma`,
+`cerca-risultati`, `menu`, `scheda-default`. Tabella, prove e comandi nel
+[`RAPPORTO.md`](scratchpad/riconciliazione/RAPPORTO.md); baseline e stato finale nei due
+TSV accanto — **il baseline è l'undo**.
+
+> **Il rilevatore che ha funzionato non misura niente: scrive e guarda se qualcosa si
+> muove.** Tre censimenti di «geometria stantia» sono falliti prima, e tutti e tre perché
+> misuravano una quantità che dipende da altro: l'altezza naturale contro la dichiarata
+> (un figlio `FILL` o `SPACE_BETWEEN` la rende priva di senso), la stessa sul solo asse
+> verticale (una cella Bootstrap **fissa per scelta** non è stantia), l'istanza contro il
+> main (**i main rendono al modo di default della collection**, quindi metà delle
+> differenze sono responsive). Ogni volta il controllo — `login`, già riconciliata — ha
+> smentito il rilevatore prima che producesse una lista di lavori.
+
+> **Due pagine su cinquanta non sono un campione, sono un aneddoto.** Le prime due
+> provate (259 frame) non si sono mosse di un pixel e stavo per dichiarare l'intero passo
+> un no-op: le cinque con gioco vero erano altre. *Quando eseguire è meccanico e sbagliare
+> la dichiarazione lascia una voce falsa nelle consegne, si esegue tutto e si riporta il
+> delta.*
+
+> **Scrivere dentro un'istanza annidata rigenera gli id dei fratelli.** Una lista di
+> riferimenti raccolta in anticipo fa fallire la chiamata a metà (e `use_figma` è
+> transazionale: non applica nulla). Si risolve l'id **a ogni passo** con
+> `getNodeByIdAsync` e si contano i mancanti: ~530 su 18.800.
+
+> **Il residuo di coerenza dopo il giro è esattamente 2, sempre su nodi `wrap`**: è il
+> bordo 1+1 di `strokesIncludedInLayout`, non un difetto. Una formula di «altezza
+> naturale» che non somma lo stroke lo segnala per sempre.
+
+Voce nuova aperta di passaggio: **`.atom/top-menu-item` sborda di 7,5px sul main**
+(Navigation, `label-wrap` 3076:9578, alto **31** dove il kit dà `16/32`), su tutte le
+varianti e quindi su tutte e 50 le pagine. Rilievo, non ancora diagnosi: manca la misura
+kit-side.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
