@@ -381,3 +381,69 @@ Verifica finale a lg: `login` **24/36**, `documentale` e `assistenza-recupero-cr
 **24/36**, le editoriali (`brand`, `home`, `gamma`, `scheda-default`, `landing`,
 `premium`, `cerca`, `serv-online-*`) **28/42**, e i contenitori MyPoste **misti**
 24/36 + 28/42 — hero pop, corpo default, esattamente come il kit.
+
+---
+
+## Giro 4 (08/08) — il ritmo su xs, sm, md
+
+| banda | prima | dopo | kit |
+|---|---|---|---|
+| xs | −139 | **−123** | 1233 |
+| sm | −116 | **−48** | 1134 |
+| md | −106 | **−52** | 1148 |
+| lg | −52 | −52 | 1124 |
+
+### Il ritmo del kit alle quattro larghezze (non ri-derivare)
+
+Pillola **accesso**, sequenza `top [h2] gap [row] gap [row] gap [p] gap [btn] fondo`:
+
+| | colonna | sequenza |
+|---|---|---|
+| 414 | 380×518 | `0 [72] 16 [72] 16 [242] 0 [32] 16 [52] 0` |
+| 768 | 322×564 | `24 [72] 16 [72] 16 [250] 0 [32] 16 [52] 14` |
+| 1024 | 432×564 | `24 [36] 16 [72] 24 [250] 0 [32] 24 [68] 18` |
+| 1200 | 532×564 | `24 [36] 16 [72] 24 [250] 0 [32] 24 [68] 18` |
+
+Pillola **QR** (non renderizzata a xs): `24 [36] 8 [176] 24 [240] 24 [24] 8` — **identica
+a 768, 1024 e 1200**. La pillola è alta **614** a sm, md e lg, e **584** a xs.
+
+> **md e lg hanno lo stesso ritmo**; a cambiare è solo la larghezza della colonna. È
+> l'`h2` che a xs e sm va su due righe (72 invece di 36) a produrre la differenza di
+> sequenza, non una regola di breakpoint.
+
+### I residui, ora identici su tutte le bande
+
+| pillola | delta | causa |
+|---|---|---|
+| accesso | **−16** a sm·md·lg, −40 a xs | −14 `form-group` + −2 bordo; a xs c'è un −38 in più nel wrap, non ancora scomposto |
+| QR | **−2** ovunque | *solo* il bordo 1px |
+| extra-service | −79 · −38 · −18 · −18 | v. sotto |
+
+> Che il residuo sia lo **stesso numero** su tre bande è di per sé una prova: se fosse
+> rumore di composizione varierebbe. −16 e −2 sono due difetti strutturali, non quattro.
+
+### La pillola extra-service non è un problema di margini
+
+Misurata: nel kit ha un **gradiente di sfondo**, ed è quello a governarne l'altezza.
+
+| | padding wrap | background |
+|---|---|---|
+| 414 | `140 16 16 16` | `linear-gradient(#F2F8FF 140px, #FFF …)` — **verticale** |
+| 768+ | `24` | `linear-gradient(90deg, #F2F8FF 27%, #FFF …)` — **orizzontale** |
+
+E a **xs il logo ha altezza zero** (`extra-service-content-logo` 356×**0**, la sua
+colonna 380×1): la banda azzurra da 140px sta al posto suo. In Figma invece il logo è
+un blocco da 48 in colonna con gli altri, e il gradiente non c'è affatto.
+
+> **Un padding da 140px non è spaziatura: è una banda di sfondo.** Cercare di
+> riprodurlo come margine avrebbe dato l'altezza giusta e la resa sbagliata. Va
+> modellato come fill a gradiente, e serve un giro dedicato.
+
+### Restano su login
+
+1. **Pillola extra-service**: gradiente (2 forme), logo a zero a xs, contenuto.
+2. **`form-group`** −14: il kit decompone `28 + 64 + 28 + 106`, Figma `92 + 92 + 28`.
+3. **Bordo 1px** di `.main-pills`: colore responsive `#F3F3F3`/`#E2E2E6`, ombra assente
+   a xs, e il fatto che in Figma lo stroke non consuma layout (i −2).
+4. **xs**: il −38 residuo nel wrap accesso, e il +12 del blocco 1.
+5. Cancello a sei controlli con affiancamento a scala 1.
