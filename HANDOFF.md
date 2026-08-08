@@ -33,10 +33,22 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >
 > ### Che cosa resta aperto, in ordine
 >
-> 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3): nomi di componente
->    usati come etichetta utente (≥9 pagine), CTA «Acquista online» dove il kit dice
->    altro (≥8), blocco prezzo segnaposto (≥6), `/` spurio nel breadcrumb (≥7),
->    griglie che a xs non si impilano (≥6), note di sviluppo **stampate nella pagina**.
+> 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3). ⚠ **Aggiornato nel
+>    secondo giro dell'08/08 — le prime tre voci hanno cambiato stato, leggi §8 e §9
+>    prima di eseguire la lista:**
+>    - **voce 1** (badge del piede): non era un difetto, è un segnaposto dichiarato;
+>    - **voce 2** (icone social): **chiusa**. Violazione di sola *provenienza* — la
+>      metà dell'accusa che diceva «rese male» era falsa. Cinque segnaposto remoti al
+>      posto dei VECTOR locali; la palla passa a chi possiede la library esterna
+>      ([`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md));
+>    - **voce 3** (nomi di componente come etichetta): **misurata, e non è un difetto
+>      di pagina**. 1.564 rese da **80 sorgenti**: 74 sono il *default dei main* e 6
+>      sono override battuti a mano. Si corregge un tier più giù — 74 nodi invece di
+>      11 sezioni × 4 bande. Resta da **decidere le stringhe**, non da trovarle.
+>
+>    Restano intatte: CTA «Acquista online» dove il kit dice altro (≥8), blocco prezzo
+>    segnaposto (≥6), `/` spurio nel breadcrumb (≥7), griglie che a xs non si impilano
+>    (≥6), note di sviluppo **stampate nella pagina**.
 > 2. **I blocchi assenti** (§4): `menu` senza il pannello flyout, `bacheca-messaggio`
 >    senza il corpo del messaggio, `scheda-default` al 70-75 % con sei blocchi interi.
 > 3. **I componenti sbagliati** (§4): su `conti` e `carte` un pannello di login al

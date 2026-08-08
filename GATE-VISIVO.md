@@ -94,7 +94,7 @@ sistema decine di frame.
 |---|---|---|---|
 | 1 | ~~**Badge «Crescere sostenibili» del piede**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
 | 2 | ~~**Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file**~~ — **CHIUSA l'08/08.** La violazione di provenienza era vera; l'accusa di «rese male» **no** (v. §8). I cinque marchi non esistono nella library esterna — provato per **enumerazione completa**, 3.713 componenti su 17 pagine — quindi al loro posto ci sono ora istanze del segnaposto remoto `dettaglio/000a-placeholder-c`, con il nodo che dichiara quale marchio manca. Segnalazione in [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md); tracciati salvati in `scratchpad/social-glifi-rimossi.md`. **Resta aperto** l'ordine invertito su `milano-cortina` | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
-| 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default», «Card news lorem ipsum» sono resi *in chiaro* al posto del testo del kit | `cerca-risultati`, `cerca-spedizioni`, `hub-indice`, `appuntamenti-home`, `home`, `brand`, `landing`, `premium`, `myposte-index` | **≥ 9 pagine** |
+| 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default» sono resi *in chiaro* al posto del testo del kit. **Misurata l'08/08 (§9): non è un difetto di pagina.** 1.564 rese da **80 sorgenti**, di cui **74 sono il testo di default dei main** — si corregge un tier più giù, e le 11 sezioni si sistemano insieme | 11 sezioni su 14; sorgenti elencate in §9 | **≥ 9 pagine, 80 nodi** |
 | 4 | **CTA «Acquista online» ovunque**, anche dove il kit dice altro: «Spedisci online» (a01, b02), «Accedi» (servizi online), «Chatta con l'assistente digitale» (assistenza-home) | 5 sezioni | **≥ 8 pagine** |
 | 5 | **Blocco prezzo segnaposto** «Advantage / 7,00 € / 8,99 € / Lorem ipsum dolet» al posto del prezzo del kit | a01, a06, `cerca-risultati`, `serv-online-spedizioni` | **≥ 6 pagine** |
 | 6 | **Banner campagna con la creatività segnaposto «YELLOW CAMPAIGN»** invece di «RC Auto», e i bottoni «+ Lorem» / «Link href» invece di «Scopri l'offerta» | `home`, `serv-online-*`, `brand` | **≥ 4 pagine** |
@@ -396,3 +396,112 @@ non solo dalla cronologia Figma.
   Sonnet, ed è lì che stanno i 167 difetti. La divisione non è per «difficoltà
   percepita» ma per **che cosa succede se sbagliano**: uno scarico sbagliato si vede
   subito (il file manca), un confronto sbagliato entra nel rapporto e ci resta.
+
+---
+
+## 9. La voce 3 misurata (08/08) — e il difetto sta un tier più giù
+
+La voce 3 era catalogata come difetto **di contenuto su ≥ 9 pagine**. Misurata, non
+lo è: è un difetto **del tier componenti**, e il numero di pagine colpite era la sua
+conseguenza, non la sua taglia.
+
+### Il numero, e da dove viene
+
+Censimento delle `TEXT` sulla page **Pagine di esempio** (`11039:77203`) con
+**ricorsione esplicita** — `findAll` non attraversa gli SLOT, e qui tutto il
+contenuto vive dentro lo slot `Contenuto` di `layout/page-shell`.
+
+| | |
+|---|---|
+| `TEXT` totali sulla page | **12.492** |
+| che rendono un nome di componente o un default generico | **1.564** |
+| **sorgenti distinte** da cui vengono | **80** |
+| sorgenti che sono il **testo di default di un main** | **74** |
+| sorgenti che sono un **override autorato** | **6** |
+| sezioni colpite | **11 su 14** |
+
+Le 1.564 rese si dividono in **due classi che chiedono lavori diversi**, e la voce 3
+le teneva insieme:
+
+- **1.048 sono default generici** — `Button` (940), `Link href` (64), `Link` (24),
+  `Voce elenco` reso come «Link che apre una voce di accordion in altra pagina» (20).
+  Per una libreria, `Button` come etichetta di default di un bottone **è corretto**:
+  il difetto non è nel componente, è che la pagina non l'ha riempito. Questa metà
+  appartiene alla voce **5** dell'ordine (i contenuti veri), non alla 3.
+- **516 sono il nome proprio del componente** usato come titolo — `Card Picture`,
+  `Card comparison`, `Card Detailed`, `Card Trendy singola`, `Pill showcase - Vetrina`,
+  `Card wizard`, `Main pills Lead`… **Questa è la voce 3**, ed è un difetto del main:
+  il default di un titolo non deve mai essere il nome del componente, perché fa
+  colare la tassonomia interna dentro la resa.
+
+### Le sorgenti da correggere
+
+Il tier giusto è il **main**: 74 nodi, e ognuno vale tutte le pagine insieme. Le
+famiglie, con le rese che producono:
+
+`Card/picture/default` 100 · `Card/comparison/default` 44 · `Card/picture/stretch`
+32 (4 breakpoint) · `Card/detailed/bg` 20 + `.building-blocks/card/details-content`
+12 · `.pattern/card/picture/mosaic-stretch` 24 · `Card/simple/default` 24 ·
+`Card/reactive/icon` 24 · `Card/reactive/default` 28 (2 varianti) ·
+`Card/bg/config-01` 16 · `Card/trendy/single` 12 · `pill-showcase` 12 ·
+`.pattern/card/wizard` 12 · `Card/bg/default` 8 · `.pattern/card/picture/mosaic` 8 ·
+`Card/simple/icon` 12.
+
+### I sei override autorati — un difetto diverso, e più grave
+
+Qui il nome del componente è stato **battuto a mano dentro il contenuto**: non è un
+default che traspare, è qualcuno che ha scritto la tassonomia al posto del testo.
+
+| resa | default del main | n | sezioni |
+|---|---|---|---|
+| `Card simple icon` | `Link` | **100** | Cerca, Gestione appuntamenti, Landing e Iniziative |
+| `Link href` | `Button` | **64** | Homepage, Pagina Brand, Scheda prodotto e supporto, Servizi online |
+| `Card Reactive basic` | `Card Reactive icon` | **24** | Landing e Iniziative |
+| `Link che apre una voce di accordion in altra pagina` | `Voce elenco` | **12** | Cerca |
+| `Link che apre una voce di accordion in altra pagina` | `Voce elenco` | **8** | Assistenza, Cerca |
+| `Card Reactive` | `Link` | **8** | Hub content |
+
+> **`Link href` è il fantasma di un asse cancellato.** Il default del main è `Button`;
+> «Link href» ci è stato scritto sopra 64 volte. Era l'etichetta dell'asse
+> `button/href`, **sciolto il 31/07**. Sciogliere un asse non ripulisce il testo che
+> qualcuno gli aveva intonato: la property è sparita, la stringa è rimasta come
+> contenuto. *Dopo una rimozione d'asse, il censimento da rifare è quello delle
+> stringhe, non quello delle property.*
+
+### Perché la diagnosi «difetto di contenuto su ≥ 9 pagine» era sbagliata
+
+Il cancello guarda i PNG, e su un PNG un default che traspare e un testo battuto a
+mano sono **indistinguibili**: si vede la stessa parola nello stesso posto. La
+differenza sta nel carrier, e il carrier si legge solo interrogando il file. Contate
+come difetti di pagina, le 1.564 rese sono un lavoro su 11 sezioni × 4 bande;
+contate come difetti di sorgente sono **74 default più 6 override**.
+
+### Due trappole di censimento pagate in questo giro
+
+> **`instance.overrides` non dice se un testo è vero o segnaposto: dice chi lo
+> porta.** Avevo classificato le `TEXT` in *autorate* ed *ereditate* e ne era uscito
+> «**96,9 % non riempito**», contro il 33-55 % che il progetto si aspettava. Il numero
+> era privo di senso, e a smontarlo è bastato un **test di mutazione**: dato in pasto
+> al classificatore un testo che non può venire da nessun default — «Poste Delivery
+> Standard», «Conto BancoPosta», «Vieni in Poste» — la risposta era *ereditato* per
+> tutti. Ed era vero: quei testi **sono** default, perché le pagine d'esempio sono
+> costruite con main per pagina che il contenuto vero ce l'hanno dentro.
+> *L'ereditarietà è una proprietà del carrier, non del contenuto*, e nessuna
+> aggregazione di quel dato poteva rispondere «quanto è riempita questa pagina».
+> La quota di riempimento resta **non misurata**: serve un confronto col kit, non
+> un'analisi degli override.
+
+> **Il discriminante che funziona è l'ultimo segmento dell'id.** Un nodo dentro
+> un'istanza ha id `I<a>;<b>;…;<sorgente>`, e l'ultimo segmento **è il nodo nel main**:
+> si risolve con `getNodeByIdAsync` e se ne legge il `characters`. Uguale alla resa →
+> default che traspare; diverso → override autorato. È la sola misura che ha
+> distinto le due classi, e ha retto la verifica su tutte e 80 le sorgenti.
+
+### Che cosa resta da decidere, e perché non l'ho eseguito
+
+Correggere i 74 default vuol dire **scegliere 74 stringhe nuove**, ed è una decisione
+di contenuto, non una riparazione meccanica: un default può essere un campione
+neutro («Titolo della card») oppure il testo che il kit rende più spesso in quel
+punto — e solo il secondo migliora anche la fedeltà delle pagine, al prezzo di
+misurarlo sul kit famiglia per famiglia. Le sorgenti sono elencate qui sopra con id e
+conteggio: la misura è fatta, la scelta no.
