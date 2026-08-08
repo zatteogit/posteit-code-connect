@@ -12,17 +12,21 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > testo**, o la **geometria interna di un vettore remoto**: nessuna differenza di layout,
 > colore o contenuto.
 >
-> ### 1. Riconciliare le altre 49 pagine — PRIMA di qualunque altra misura
+> ### 1. ~~Riconciliare le altre 49 pagine~~ — **fatto, e non c'era niente da riconciliare**
 >
-> Le mains di Containment e Section sono **cresciute di 2** con la ricetta della superficie
-> (`strokesIncludedInLayout`). Ho riconciliato **solo la sezione `login`**. Sulle altre le
-> istanze possono leggere geometrie vecchie, e **una geometria stantia produce numeri
-> plausibili**: misurare prima di riconciliare vuol dire misurare lo stato sbagliato.
+> Eseguita su **14 sezioni su 14**: **24.081** frame auto-layout forzati a ricalcolare
+> (`primaryAxisSizingMode` `FIXED` → `AUTO`, dal basso verso l'alto), **zero mossi**, e le
+> **200 altezze** dei frame di pagina identiche prima e dopo. Rapporto e conti in
+> **[`scratchpad/riconciliazione/README.md`](scratchpad/riconciliazione/README.md)**.
+> Si può misurare qualunque pagina senza passata preliminare.
 >
-> Ricetta: per ogni frame auto-layout, `primaryAxisSizingMode` `FIXED` → `AUTO`,
-> **dal basso verso l'alto** (i figli prima dei genitori). Una sezione alla volta: sull'intera
-> page va in timeout — e **un timeout non è un fallimento**, si rilegge lo stato prima di
-> ri-eseguire (successo tre volte su tre in questa sessione).
+> Due cose imparate, che valgono oltre questo punto:
+> - il residuo di **2** che sembrava geometria stantia era
+>   **`strokesIncludedInLayout` che conta anche lo stroke `OUTSIDE` dei figli** — e la
+>   controprova era in casa: `login`, già riconciliata, dava la stessa firma;
+> - il toggle a due passi **non è atomico dentro un'istanza**: 71 nodi sono rimasti a
+>   `FIXED`, 47 recuperati, e i restanti sono a resa invariata ma non annullabili, perché
+>   la baseline era **per sezione** e non per nodo.
 >
 > ### 2. La schermata successiva, col ciclo già rodato
 >
