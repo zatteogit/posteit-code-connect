@@ -1662,16 +1662,22 @@ alberi che contengono SLOT si usa la ricorsione esplicita.
 Il lavoro elencato in §5 va riordinato dietro a questo. Le pagine d'esempio non sono
 finite: sono **impaginate**. Nell'ordine:
 
-1. **Eseguire il cancello §8 su tutte e 50 le pagine** (200 frame): screenshot Figma
+1. ✅ **Eseguire il cancello §8 su tutte e 50 le pagine** (200 frame): screenshot Figma
    contro kit alla stessa larghezza, affiancati. È lo strumento, non la conclusione — serve
-   a decidere dove misurare.
+   a decidere dove misurare. **Fatto l'08/08: 575 riquadri letti su 575, 167 righe di
+   difetto. Risultato in `GATE-VISIVO.md`; rapporti di sezione in
+   `scratchpad/gate-visivo/`.**
 2. **Contenuti veri** sulle sei pagine al 33–55 % di segnaposto.
 3. **Caroselli**: le 28 istanze su 15 pagine (§4-octodecies).
 4. **Immagini per banda**: 82 asset su 20 pagine, con il taglio giusto per banda e la
    versione **@2x**.
-5. **L'invariante «stesso numero di immagini sulle 4 bande»** come guardia permanente,
-   insieme a «stesso numero di blocchi `.content`» (già fuori su `home` +1, `cerca` −1,
-   `cerca-spedizioni` −1, `login` +1).
+5. ✅ **L'invariante «stesso numero di immagini sulle 4 bande»**, insieme a «stesso numero
+   di blocchi `.content`». **Misurate l'08/08 su entrambi i lati**
+   (`tools/gate/misura_forma.mjs`): il **kit le passa 50 su 50**, quindi ogni varianza in
+   Figma è un difetto per costruzione. Figma: **15 pagine** con numero di immagini
+   variabile, **1** con blocchi variabili. La lista dei `.content` fuori è cambiata —
+   `home` +1, `cerca` −1, `login` +2, `form-esito-01` misto; `cerca-spedizioni` **ora
+   torna**. Un elenco di findings è un'ipotesi con una data.
 
 ## 5. Aperto, in ordine
 
@@ -1681,15 +1687,16 @@ a `y=0`, gutter **200** uniforme, **zero sovrapposizioni**, zero materiale sciol
 margine `[80,80,80,80]` su tutte e quattordici, sfondo unico `#ffffff`.
 
 > 🛑 **Quello stato è di igiene della tavola, non di fedeltà.** Il cancello §8 — lo
-> screenshot a scala 1 contro il kit — **non è mai stato eseguito** (§4-novodecies), e la
+> screenshot a scala 1 contro il kit — **non era mai stato eseguito** (§4-novodecies), e la
 > lista qui sotto è stata compilata sui **delta di altezza**, che sono la somma di tutti i
 > difetti di una pagina. Va quindi letta come **incompleta e mal attribuita**: sopravvive
-> come inventario di cose vere trovate, non come elenco di ciò che manca. Le quattro voci
-> del §4-novodecies stanno **prima** di tutte queste, e la 5 (le due guardie di forma) sta
-> prima di tutto perché costa una chiamata e non chiede il kit.
+> come inventario di cose vere trovate, non come elenco di ciò che manca.
 >
-> **Ordine buono**: guardie di forma → cancello visivo sui 200 frame → contenuti veri →
-> caroselli → immagini per banda → *poi* si ri-giudica quel che resta di questa lista.
+> ✅ **Eseguito l'08/08 → `GATE-VISIVO.md`.** L'ordine di lavoro vero è quello, non questo:
+> i dieci difetti a raggio più largo (§3 di quel file) valgono decine di pagine ciascuno e
+> stanno prima di tutte le voci qui sotto. Questa lista resta come inventario storico, e va
+> ri-censita voce per voce prima di agirci — su `cerca-spedizioni` una voce si è già chiusa
+> da sola.
 
 ### 1. ✅ Le tre bande — fatte
 

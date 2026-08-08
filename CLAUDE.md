@@ -932,6 +932,46 @@ variabili nuove, **al netto del gutter** perché le celle Bootstrap misurano 12+
 tre `sm` di `hero/intro` avevano perso il punto d'innesto in silenzio. `createSlot()` è un
 metodo del COMPONENT e restituisce un nodo **senza auto-layout e con un fill bianco**.
 
+## Il cancello visivo eseguito (08/08) — `GATE-VISIVO.md`
+
+Le 50 pagine × 4 bande confrontate **a scala 1** col kit renderizzato alla stessa
+larghezza: 210 PNG del kit, 200 frame Figma, **575 riquadri letti su 575, 167 righe di
+difetto**. Rapporti per sezione in `scratchpad/gate-visivo/`. Strumenti:
+`tools/gate/scatta_pagine.mjs` (kit), `tools/gate/affianca.py` (affiancamento e taglio),
+`tools/gate/misura_forma.mjs` (guardie di forma). **Gli scatti del kit non si rifanno**:
+stanno in `scratchpad/kit-render/` (gitignored), lo script salta i già presenti se non gli
+si passa `--rifai`, e le larghezze sono quelle di `tech/viewport/default-width`.
+
+- **Un delta di altezza è un alibi; uno screenshot affiancato è un'accusa.** Il +1974 di
+  `home` stava bene con tre cause; l'affiancamento ne ha nominate nove, fra cui due che
+  nessun numero poteva suggerire (un'intestazione stampata due volte, un **pannello di
+  login al posto del riepilogo conto** su `conti` e `carte`).
+- **Le due guardie di forma vanno misurate su ENTRAMBI i lati, e il kit va misurato per
+  primo.** Il kit le passa **50 su 50** (numero di `<img>` e di blocchi `main > .content`
+  costante sulle quattro bande): è questo che rende ogni varianza in Figma **un difetto per
+  costruzione**, senza sapere quale immagine sia quella giusta. Figma: 15 pagine variano di
+  immagini, 1 di blocchi. ⚠ Il confronto **assoluto** kit-contro-Figma invece non vale (le
+  `ico-*.png` sono `<img>` di qua e istanze vettoriali di là).
+- **Sette pagine su quindici sbagliano di esattamente 1 a xs**: è una firma, non sette
+  casi, e prima di chiamarla deriva va cercato il vincolo che la produrrebbe di proposito
+  (la sagoma di Concept A a xs è un vettore, da sm un asset). Aperta, non decisa.
+- **`get_screenshot` restituisce un URL**, quindi il frame Figma si porta su disco e si
+  affianca al kit **in locale, a scala 1**. Un `maxDimension` più grande del naturale **non
+  ingrandisce**. E `original_height` **non** è l'altezza del frame: su `a01 lg` la metadata
+  dice 2013 e il render 2157 — la prima misura la scatola, il secondo ciò che si vede.
+- **`get_metadata` su una page grande sfonda il limite di token** e viene salvato su file:
+  si legge da lì con un parser, non si ri-chiede più piccolo.
+- **Sei agenti in parallelo saturano il rate limit di `get_screenshot`**: 107 file su 200 e
+  poi tutti morti insieme. Il resto è arrivato in lotti da 8 serializzati. *Il parallelismo
+  su un'API con quota è una scelta di throughput, non un'ottimizzazione gratuita.*
+- **Divisione del lavoro fra modelli, per conseguenza dell'errore e non per difficoltà
+  percepita**: lo scarico dei PNG è meccanico e uno sbaglio si vede subito (il file manca)
+  → Haiku; il confronto visivo entra nel rapporto e ci resta → Sonnet.
+- **Il cancello dice dove misurare, non che cosa correggere.** Ogni rapporto tiene una
+  sezione «da verificare misurando», e due voci restano ambigue *per lo strumento*: il
+  «torna su» (`position: fixed`, in uno screenshot a pagina intera compare una volta sola)
+  e l'embed YouTube (senza rete non disegna nulla). Si guardano sul nodo, non sul PNG.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

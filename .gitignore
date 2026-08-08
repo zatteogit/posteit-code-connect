@@ -20,3 +20,10 @@ __*
 # Output delle misure (screenshot e artefatti Playwright): si rigenera,
 # stessa regola dei __render_*.html
 output/
+
+# Scatti del kit renderizzato (tools/gate/scatta_pagine.mjs): ~100 MB di PNG che
+# si rigenerano in due minuti dal kit, che è versionato. Stanno in una cartella
+# STABILE — `scratchpad/kit-render/` — perché il kit non cambia e ri-scattarlo a
+# ogni giro è puro spreco: lo script salta i file già presenti se non gli si passa
+# `--rifai`. Versionarli no: il repo pesa già 98 MB.
+scratchpad/kit-render/
