@@ -262,3 +262,41 @@ library, già nominato a lg. Confronto a blocchi a xs: **7,23 % → 6,96 %**.
 ⚠ **Non è il logo**: le icone a destra dell'header sono **63 di larghezza nel kit e 54 in
 Figma** — differiscono fra loro, non solo di posizione. È una voce a sé.
 
+
+## Giro 7 — le icone a destra dell'header: **tentata e annullata**
+
+Misura del kit a xs (`ul.nav.navbar-nav`, x 320..408):
+
+| | scatola | padding | contenuto |
+|---|---|---|---|
+| `button.offcanvas-toggle` | **44** | 6/10 | svg 24 a x 330 |
+| `a.navbar-object` | **36** | 6/6 | svg 24 a x 378 |
+| gap fra i due | **8** (margin 4 + 4) | | |
+
+Figma: due `button/text/on-light` da **26** con gap 16, gruppo che finisce a 402 invece di
+408 — di nuovo i 6 del `navbar-wrap`, stavolta a destra.
+
+**Due tentativi, entrambi sbagliati, entrambi annullati:**
+
+1. *padding 10 e 6 sui due bottoni.* Le quattro varianti partivano da larghezze **diverse**
+   (46/46, 26/44, 26/44, 26/26): sommare lo stesso padding a stati diversi non porta allo
+   stesso risultato. Alcune varianti sono finite a 66;
+2. *larghezze fisse 44 e 36 sul main.* Le istanze sulla pagina sono **`HUG`**, e il sizing
+   mode è dell'istanza, non del main: la resa non è cambiata dove doveva e l'inchiostro è
+   **peggiorato** da 54 a 47 (kit 64). Confronto a blocchi 6,96 % → 7,04 %.
+
+Ripristinato lo stato di partenza variante per variante, dal report del primo tentativo.
+
+> **Lo stato di partenza stampato è l'undo, e stavolta è servito davvero.** Senza quelle
+> quattro righe (`gap` e larghezze prima della scrittura) non avrei potuto rimettere a
+> posto quattro varianti che partivano ognuna da valori suoi.
+
+> **Una correzione che peggiora la misura va annullata, non difesa.** Il difetto è reale e
+> misurato, ma l'ho attaccato dal tier sbagliato due volte di fila. Serve capire prima
+> *perché* le quattro varianti hanno bottoni diversi — probabilmente sono elementi diversi
+> del kit (toggle offcanvas, chiudi, assistenza) e non lo stesso bottone in stati diversi.
+
+**Resta aperto**, con la misura pronta: bottoni **44** e **36**, gap **8**, gruppo che
+sborda di **6** oltre il padding del container (lo stesso `navbar-wrap` già modellato a
+sinistra con `component/header/brand/margin-left`).
+
