@@ -31,6 +31,24 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > | **Icone social** | violazione vera: **5 glifi di marca su 6 sono VECTOR disegnati in questo file**, il sesto (`mail`) è un'istanza di main **remoto**. L'incoerenza fra fratelli è la prova. Diagnosi scritta nella descrizione di `.atoms/social-icons` (2993:2104) |
 > | **I letterali di layout** | la misura vera è **~420**, non 21.390: `boundVariables` non ha mai `cornerRadius`/`strokeWeight`. Dettaglio e conseguenze in **[`TOKEN-LAYOUT.md`](TOKEN-LAYOUT.md)** |
 >
+> ### 🔄 CAMBIO DI METODO (direttiva utente, 08/08) — vale da qui in avanti
+>
+> **Non più problemi trasversali: una schermata alla volta, e si va avanti solo quando
+> quella schermata corrisponde al kit.** Motivazione dell'utente: risolvendo pezzo per
+> pezzo alcune cose si sistemano anche altrove, e si impara di più.
+>
+> Resta valido correggere la causa **nel componente** quando lì sta — è proprio il
+> «si sistema anche su altro» — ma il giudice è la schermata: niente si dichiara chiuso
+> finché quella schermata non combacia alle **quattro bande**.
+>
+> **Cancello per schermata**, sei controlli: (1) numero di `<img>` e di blocchi costante
+> e uguale al kit; (2) stessi blocchi, stesso ordine; (3) geometria dal DOM contro
+> `absoluteRenderBounds`; (4) niente sbordamenti né ritagli; (5) testi verbatim e asset
+> giusti; (6) affiancamento a scala 1 alle quattro larghezze.
+>
+> **In corso: `login`** — misurata per intero, correzioni non ancora eseguite.
+> Tutto in [`scratchpad/schermata-login.md`](scratchpad/schermata-login.md).
+>
 > ### Che cosa resta aperto, in ordine
 >
 > 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3). ⚠ **Aggiornato nel

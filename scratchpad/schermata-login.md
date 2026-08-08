@@ -1,0 +1,161 @@
+# Schermata `login` — misura completa contro il kit (08/08)
+
+Prima schermata del **ciclo schermata per schermata** (direttiva utente: una alla volta,
+avanti solo quando corrisponde). Questo file è la misura; le correzioni si segnano qui
+mano a mano.
+
+Kit: `pages/posteit-area/login/login.shtml`. Figma: sezione **Login** `12601:3756`,
+contenitore `12602:25240`, quattro bande.
+
+> ⚠ **La banda `lg` di questa sezione è a 1200, non a 1334.** È l'incoerenza di tavola
+> già annotata (`GATE-VISIVO.md` §1: Assistenza, Cerca e Login tengono `lg` a 1200). Tutti
+> i confronti `lg` qui sotto sono a **1200**, che è la larghezza a cui il frame è legato.
+
+---
+
+## Cancello: dove siamo
+
+| # | controllo | esito |
+|---|---|---|
+| 1 | numero di `<img>` e blocchi, costanti alle 4 bande | ⚠ kit **5 img**, Figma **0** riempimenti immagine |
+| 2 | stessi blocchi, stesso ordine | ✅ **due blocchi `.content`**, stesso ordine |
+| 3 | geometria | ❌ `main` −139 / −116 / −106 / −94 |
+| 4 | sbordamenti e ritagli | da fare |
+| 5 | testi e asset | da fare |
+| 6 | affiancamento a scala 1 | da fare |
+
+### Un falso positivo del cancello, chiuso subito
+
+Il §2 di `GATE-VISIVO.md` accusava `login` di rendere **2** blocchi `main > .content`
+dove il kit ne ha **0**. È falso in entrambe le direzioni: il kit ne ha **due**, ma
+avvolti in un `<form>`, e la guardia cercava `main > .content` come **figlio diretto**.
+Figma, che ne rende due, ha ragione.
+
+> **Una guardia di forma è una query, e una query ha un raggio.** `main > .content` è
+> giusto su 49 pagine e sbagliato su quella che mette un `<form>` in mezzo. *Un
+> invariante che vale «50 su 50» va riletto sul caso che sballa prima di accusare
+> l'altro lato* — qui il caso che sballava era il kit stesso, e il numero «0» avrebbe
+> dovuto insospettire, perché una pagina senza blocchi di contenuto non esiste.
+
+---
+
+## Misure del kit — non ri-derivare
+
+### Pagina
+
+| larghezza | `main` | `<img>` | blocchi `.content` |
+|---|---|---|---|
+| 414 | **1233** | 5 | 2 |
+| 768 | **1134** | 5 | 2 |
+| 1024 | **1148** | 5 | 2 |
+| 1200 | **1124** | 5 | 2 |
+
+Titoli, in ordine: «Accedi» · «Inserisci ut asescit credescentiam» · «Accedi più
+velocemente» · «Accedi con PosteID».
+
+### Il box model di `.main-pills` (vale ben oltre questa pagina)
+
+```
+.main-pills        padding 0 · border 1px · radius 8 · bg #FFF
+                   border-color  #F3F3F3 a 1200   ·  #E2E2E6 a 414      ← responsive
+                   box-shadow    rgba(0,0,0,.05) 2px 2px 8px 8px a 1200 ·  none a 414   ← responsive
+.main-pills-wrap   padding 24 a 1200 · 16 a 414 · border 0              ← responsive
+```
+
+> **Il bordo del kit consuma spazio, quello di Figma no.** In `border-box` il bordo di
+> 1px stringe il contenuto; in Figma lo **stroke non partecipa al layout**. Il kit fa
+> `558 → wrap 556 → contenuto 508`; Figma fa `558 → contenuto 510`. Il delta è **2px, non
+> 46**: la mia prima lettura confrontava il `main-pills-wrap` di Figma con il *border
+> box* del wrap del kit invece che col suo *content box*. **Prima di chiamare grande un
+> delta, verifica di star confrontando le due scatole omologhe.**
+
+### Blocco 1 — `content-abstract`
+
+| | kit | Figma | delta |
+|---|---|---|---|
+| 1200 | 224 | **224** | **0** ✅ |
+| 414 | 186 | 198 | +12 |
+
+### Blocco 2 — il corpo del login, a 1200
+
+| elemento | kit | Figma | delta |
+|---|---|---|---|
+| `.container` | 1164 × 860 | 1164 × 766 | **−94** |
+| `.row.row-space` | 1164 × 646 | 1140 × 564 | −82 |
+| `.main-pills` accesso | 558 × **614** | 558 × **538** | **−76** |
+| `.main-pills` QR | 558 × **614** | 558 × **564** | **−50** |
+| `.row` extra | 1164 × 190 | 1140 × 146 | −44 |
+| `.main-pills` mode-light | 1140 × 158 | 1140 × 146 | −12 |
+
+La larghezza delle righe (1164 contro 1140) **non è un difetto**: è la convenzione del
+file, che non potendo fare margini negativi modella la riga sul contenuto
+(`CLAUDE.md`, la griglia `tech`).
+
+> **Nel kit le due pillole sono alte uguali — 614 e 614 — in Figma no: 538 e 564.** Il
+> kit le pareggia con `equalize-group`; Figma le lascia crescere ognuna per conto suo.
+> È una differenza **strutturale**, non di contenuto: anche riempiendo perfettamente le
+> due colonne resterebbero disallineate finché la riga non le stira.
+
+---
+
+## La firma del difetto: i margini verticali che non ci sono
+
+Scomposta la pillola «accesso» a 1200, blocco per blocco, con i margini del kit inclusi:
+
+| blocco | kit (con margini) | Figma | delta |
+|---|---|---|---|
+| `h2` | 36 + 24 + 16 = **76** | 82 | +6 |
+| `row` (campo email) | **72** | 48 | **−24** |
+| `row.row-space` (password) | 250 + 24 = **274** | 236 | **−38** |
+| `p.text-center` | 32 + 8 = **40** | 48 | +8 |
+| `p.btn-container` | 68 + 24 + 8 = **100** | 76 | **−24** |
+| **totale** | **562** | **490** | **−72** |
+
+E la pillola «QR»:
+
+| blocco | kit | Figma | delta |
+|---|---|---|---|
+| `h2` | 36 + 24 + 8 = **68** | 74 | +6 |
+| `box-editable-area` | **176** | 56 + 120 = **176** | **0** ✅ |
+| `img.qr-login` | 240 + 24 + 24 = **288** | 242 | **−46** |
+| `box-editable-area` (validità) | 24 + 24 = **48** | 24 | **−24** |
+
+> **Il delta non è distribuito, è quantizzato: −24, −24, −24, −46 (= 24+24−2).** Ogni
+> voce negativa è un `margin` verticale del kit che in Figma non esiste — `mt-4` è 24,
+> `mb-4` è 24. Non sono cinque difetti di altezza: è **un difetto solo, ripetuto**, cioè
+> i margini di utility Bootstrap non portati nella composizione. Il `+6` sistematico
+> sugli `h2` è invece l'opposto e va misurato a parte.
+
+---
+
+## Le cinque immagini del kit, e dove sono
+
+| file | reso a 1200 | reso a 414 | in Figma |
+|---|---|---|---|
+| `business-account.svg` | 20 × 20 | 20 × 20 | **buco di library noto** (`SEGNALAZIONE-LIBRARY.md` §2) |
+| `bp@1x.png` | 72 × 72 | **0 × 0** | assente |
+| `pp@1x.png` | 72 × 72 | **0 × 0** | assente |
+| `qr-login.png` | 240 × 240 | **0 × 0** | frame vuoto `img.qr-login` 510 × 242 |
+| `posteID@1x.png` | 172 × 48 | 172 × 48 | frame `col-sm-3 (logo)` 267 × 48, vuoto |
+
+> **Tre delle cinque rendono 0 × 0 a xs, ma l'elemento c'è comunque**: stanno dentro la
+> colonna `hidden-xs`. Per questo la guardia di forma conta **5 a tutte le bande** ed è
+> giusta: `<picture>`/`hidden-*` cambiano *quanto* si vede, mai *quanti* elementi
+> esistono. Chi contasse le immagini *visibili* avrebbe quattro numeri diversi e nessun
+> invariante.
+
+Icone SVG del kit, dallo sprite: `001b-arrow-forward-m` ×2, `016b-visibility-on-m`.
+
+---
+
+## Da fare, in ordine
+
+1. **I margini verticali** delle due pillole (−24 ×4, e il `+6` degli `h2` da capire).
+2. **Pareggiare le due pillole** (`equalize-group`): stiratura sulla riga, non altezza fissa.
+3. **Le quattro immagini**: `bp`, `pp`, `qr-login`, `posteID` — verificare prima se la
+   library esterna le ha; se non le ha, segnaposto dichiarato + voce in
+   `SEGNALAZIONE-LIBRARY.md`, come per le social.
+4. **Il bordo 1px** di `.main-pills`, coi due valori responsive di colore e l'ombra che
+   a xs **non c'è**; e il padding del wrap 24/16 per modo.
+5. **Blocco 1 a xs**: +12 da spiegare.
+6. Rifare il cancello: forma, geometria, sbordamenti, testi, affiancamento a scala 1.
