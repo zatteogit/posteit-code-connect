@@ -367,3 +367,48 @@ colonna** — è ora `FILL`.
 2. il contenuto della colonna di testo a xs — Figma **260** contro **274** del kit, che non
    tocca l'altezza (la colonna è fissa a 310) ma si vedrà nell'affiancamento;
 3. l'**affiancamento a scala 1** alle quattro larghezze.
+
+---
+
+# Giro 5 — il conteggio immagini. Invariante chiusa
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| prima | 4 | 2 | 2 | 2 |
+| **dopo** | **2** | **2** | **2** | **2** |
+
+Gli stessi due asset a ogni banda: la foto (`content-abstract-xs-01` a xs,
+`content-abstract-01-2` da sm — che è lo **scambio `<picture>`**, quindi corretto: cambia il
+file, non il numero) e `bg-pattern-abstract-04`.
+
+## I due in più erano controlli duplicati, disegnati come raster
+
+`graphic` conteneva a xs due frame `controls` 36×36, ciascuno con un
+`RECTANGLE " 2024"` **68×52** (più grande del contenitore) con fill immagine `CROP` — e
+**lo stesso `imageHash` in tutti e due**. Nello screenshot sono i due cerchietti azzurri
+con la freccia in basso a sinistra, **in più** rispetto ai chevron `‹ ›` che il componente
+già porta come `.atoms/carousel-arrows`.
+
+Perché è spazzatura, e non un pezzo di kit modellato male (regola dell'ancora):
+
+- il nome — `" 2024"`, con lo spazio iniziale — non è un asset del kit;
+- 68×52 dentro 36×36 in `CROP`: è il ritaglio di un'immagine che non c'entra;
+- esistono **solo nella variante xs**, e duplicano un fratello già modellato bene;
+- nel kit le frecce **non si rendono affatto**: `.hero-h-scroll-controls` misura **0 e 1**
+  a tutte e quattro le larghezze. L'unico controllo reso è
+  `button.slick-autoplay-toggle-button` (26×30);
+- erano vincolati `MIN` e `MAX` ma rendevano **entrambi a sinistra**, cioè nemmeno il
+  vincolo funzionava.
+
+Rimossi dal main xs (stato di partenza — id, posizione, vincoli, `imageHash` — stampato nel
+commit prima della cancellazione, così è reversibile). Altezze invariate a **0**.
+
+## Restano, per il cancello a sei controlli
+
+1. **`bg-pattern-abstract-04`**: in Figma è dipinto, nel kit l'`<img>` corrispondente rende
+   **0×0** a tutte le bande. A sm+ Figma lo tiene **940×470**, che è esattamente la misura
+   di `.picture-pattern` — l'asset che `ASSET-GRAFICI.md` dà per **commentato via**, da non
+   confondere con `bg-color-custom-0N` (4096×470), che è il gradiente vero. Da decidere
+   misurando **da dove viene il viola** prima di togliere qualcosa.
+2. Il contenuto della colonna di testo a xs: Figma **260** contro **274** del kit.
+3. L'**affiancamento a scala 1** alle quattro larghezze.
