@@ -135,3 +135,50 @@ Gli 88 delle pagine d'esempio sono in gran parte `.building-blocks/card/details-
 > hanno lo stile giusto e i valori giusti: la differenza è in una proprietà del **frame**,
 > non dell'effetto. È lo stesso schema del `clipsContent` che tagliava le ombre altrui —
 > ma qui il frame indebolisce **la propria**.
+
+---
+
+# La classe chiusa, e il colore che NON andava cambiato (08/08)
+
+## Chiusa la classe `clipsContent`
+
+Stessa guardia del pannello di `login`: si attiva il ritaglio **solo dove nessun discendente
+sborda davvero**, così ritagliare non nasconde niente.
+
+| page | non ritagliavano | **ora** | protetti dalla guardia |
+|---|---:|---:|---|
+| Pagine di esempio | 88 | **12** | `wrap` con un'`image` che sborda |
+| Containment | 20 | **3** | idem |
+| Section · Feedback | 0 | 0 | — |
+
+**68 nodi corretti**, 15 lasciati stare con la ragione scritta. Il calo è più grande dei
+nodi toccati a mano: correggere i **main** su Containment ha propagato alle istanze sulle
+pagine, che è esattamente il tier giusto.
+
+Su `login` la misura di chiusura: scarto contro il kit sulle fasce d'ombra **48.439 → 3.322,
+cioè −93%**, e i profili dei due pannelli ora combaciano col kit lungo tutta la rampa.
+
+## Il colore: il kit dichiara nero, ma rende 243
+
+Richiesta: allineare il colore al kit, che dichiara `box-shadow: rgba(0,0,0,.05)`. **Fatto,
+misurato, e annullato** — perché peggiora la resa.
+
+| | banda piena resa |
+|---|---|
+| kit (dichiara nero al 5%) | **243** |
+| Figma con `#1A1C1E` al 5% | **243** ✅ |
+| Figma con **nero puro** al 5% | **242** ❌ |
+
+L'aritmetica lo spiega: `255 × 0,95 = 242,25`, mentre `242,25 + 26 × 0,05 = 243,55 → 243`.
+Col nero puro lo scarto sulle fasce d'ombra passa da **3.322 a 9.465**.
+
+> **Il valore dichiarato e il valore reso possono divergere, e il token deve modellare quello
+> RESO.** È la stessa regola già scritta per i rem («si modella il valore usato, non la
+> conversione»), qui su un colore: i due rasterizzatori compongono il 5% in modo diverso, e
+> il kit rende 243. `rgba(26,28,30,.05)` non era un errore di trascrizione del nero — era
+> (per caso o per scelta) il valore che riproduce la resa.
+
+Il ragionamento che mi aveva convinto a cambiarlo era buono e sbagliato: `color/transparent/dark/2`
+**è** nero puro, quindi `dark/1` sembrava l'incoerenza fra fratelli. Lo è nei valori, non
+nella resa. La ragione sta ora nella **descrizione del token**, così la prossima persona che
+nota l'incoerenza non rifà il giro.
