@@ -101,7 +101,7 @@ sistema decine di frame.
 | 7 | **Variante sbagliata del blocco di invito**: «Risparmia tempo! Accedi ora» al posto di «Aiutaci a migliorare / Partecipa al sondaggio»; e lo stesso blocco compare su pagine da **utente già loggato** (`profilo`, `bacheca-messaggio`), dove non ha senso | `cerca-risultati`, `cerca-spedizioni`, `profilo`, `bacheca-messaggio` | 4 pagine |
 | 8 | **Note di sviluppo rese come contenuto**: il testo «10 × .dashboard-item > .panel… (myp.css:16-40): nessuna famiglia Figma corrispondente» e «.payment-card (myp.css:82-89): è un SVG statico…» sono **stampati nella pagina** | `myposte-index`, `carte` | 2 pagine |
 | 9 | **`/` spurio in testa al breadcrumb** | tutte le pagine MyPoste, `vol-01` | ≥ 7 pagine |
-| 10 | **A xs le griglie non si impilano a una colonna**: restano a 3-4 colonne larghe ~95px e il testo va a capo **carattere per carattere** | `scheda-default` (×3), `assistenza-home`, `profilo`, `brand` (sm), `landing`/`premium` (2 colonne dove il kit ne fa 1) | ≥ 6 pagine |
+| 10 | **A xs le griglie non si impilano a una colonna**: restano a 3-4 colonne larghe ~95px e il testo va a capo **carattere per carattere**. **Chiuse l'08/08 (§11)** le cinque righe di `scheda-default` e `assistenza-home`, a 390 esatti; restano `cerca-spedizioni`, `gamma`, `home`/`banner` e i `boxed` dei concept | `scheda-default` (×3), `assistenza-home`, `profilo`, `brand` (sm), `landing`/`premium` (2 colonne dove il kit ne fa 1) | ≥ 6 pagine |
 
 ---
 
@@ -608,3 +608,93 @@ Le griglie che non si impilano a xs (**21 casi**, `scheda-default` e `assistenza
 sono il prossimo per raggio: righe `NO_WRAP` da 390 con quattro card `FILL` a 80px, dove
 il kit a xs le impila a colonna piena. I `list/item` a 1px di `Pagina Brand` e le celle
 di `cerca-risultati-luoghi` hanno ciascuno una causa diversa, già isolata qui sopra.
+
+---
+
+## 11. Le griglie che a xs non si impilano (08/08) — cinque chiuse, e un secondo indizio
+
+Voce 10 del §3, e quarta tabella del §4. **Cinque righe chiuse a 390 esatti** su
+`scheda-default` e `assistenza-home`; le altre restano, elencate in fondo.
+
+### Il selettore giusto è stretto, e ci sono voluti tre tentativi
+
+| tentativo | criterio | esito |
+|---|---|---|
+| 1 | figlio < 120px che contiene testo | **505 righe** — le peggiori erano i `Copyright` del piede, dove figli stretti sono corretti |
+| 2 | `TEXT` larga < 60 e alta > 90 (a-capo per carattere) | **48 casi**, nessun falso positivo, ma vede solo i più estremi |
+| 3 | riga `row*`, `NO_WRAP`, gutter 24, figli card `FILL`, su banda **414** | **le griglie vere**, comprese quelle che non arrivano all'a-capo per carattere |
+
+Il secondo tentativo aveva già dato il dato che conta — **44 casi su 48 sono righe
+autorate sulle pagine e non nei main** — cioè: correggere i componenti non avrebbe
+toccato niente. Il terzo serve a trovarle tutte, non solo le catastrofiche.
+
+> Anche il terzo, da solo, sbaglia: fra le 106 righe che pesca ci sono i `container`
+> dell'header (logo + due menu, orizzontali per contratto), i gruppi di bottoni che
+> **già** vanno a capo (`WRAP`), e le barre di tab, che nel kit **scorrono** in
+> orizzontale. *Il criterio che discrimina non è la larghezza dei figli: è il gutter
+> 24 con figli `FILL`*, cioè la firma di una riga Bootstrap.
+
+### La verità del kit, e perché stavolta è aritmetica
+
+Misurato dal DOM a 414 su `assistenza-home` e `scheda-default`: **ogni riga
+multi-colonna è impilata**, colonna `col-xs-12 col-sm-6 col-md-3`, contenuto **390**,
+e il passo verticale fra colonne è **0**.
+
+| pagina · riga | colonne | altezza colonna | altezza riga |
+|---|---|---|---|
+| `assistenza-home` · icon ×4 | 4 | 224,5 | **898,2** = 4 × 224,5 |
+| `assistenza-home` · icon ×2 | 2 | 224,5 | **449,1** = 2 × 224,5 |
+| `scheda-default` · reactive ×4 | 4 | 210 | **840** = 4 × 210 |
+| `scheda-default` · picture ×4 | 4 | 399 | **1596** = 4 × 399 |
+
+`n × altezza colonna = altezza riga` **esatta** in tutti e quattro i casi: è la prova
+che il gutter verticale è davvero 0 e non un arrotondamento.
+
+### La correzione
+
+Per ciascuna riga: `layoutMode` → **VERTICAL**, `itemSpacing` → **0**, ogni figlio
+`FILL` in orizzontale e **HUG** in verticale — quest'ultimo perché in una colonna
+`FILL` verticale *distribuirebbe* l'altezza invece di lasciarla al contenuto.
+
+Verifica in call separata: **cinque righe su cinque con tutti i figli a 390,0**.
+
+> **Un residuo dell'assetto orizzontale può sopravvivere al cambio di assetto.** La
+> riga a due card di `assistenza-home` è rimasta a **198** invece di 390: portava
+> `paddingLeft: 192`, cioè un `col-md-push-2` modellato come padding. Nel kit quel push
+> è `col-md-*`/`col-lg-*` e **a xs non esiste** (lì è `col-xs-12`). Il difetto non era
+> nella conversione: era già lì, invisibile finché la riga era orizzontale e i figli
+> stretti per altre ragioni. *Cambiare assetto non introduce difetti, li rende
+> misurabili.*
+
+### Le altezze NON tornano, ed è giusto così
+
+| riga | Figma | kit | delta |
+|---|---|---|---|
+| `scheda-default` reactive ×4 | 1053,5 | 840 | **+213,5** |
+| `scheda-default` picture ×4 | 1181,0 | 1596 | **−415** |
+| `assistenza-home` icon ×4 | 626,0 | 898,2 | **−272,2** |
+| `assistenza-home` icon ×2 | 338,0 | 449,1 | **−111,1** |
+
+Le **larghezze** sono esatte, le **altezze** no, e i due fatti non si contraddicono: la
+larghezza è governata dalla griglia — che è ciò che questa voce correggeva — mentre
+l'altezza è governata dal **contenuto delle card**, che su queste pagine è ancora
+segnaposto (`scheda-default` è al 70-75 % del kit per ammissione del §4). *Chiudere una
+voce non vuol dire che il riquadro combacia: vuol dire che la causa nominata da quella
+voce non c'è più.* Le altezze si chiuderanno con i contenuti, non con la griglia.
+
+### Secondo indizio, misurato e non ancora deciso
+
+La stessa spazzata trova **30 righe a xs con `paddingLeft` = 64** — sempre 64, sempre a
+sinistra, su `home`, `banner`, `menu`, `gamma`, `brand`, `scheda-default`. È la stessa
+firma del `192` appena tolto: un offset di griglia modellato come padding e non spento a
+xs. **Non l'ho corretto**: 64 potrebbe anche essere un rientro voluto, e la differenza si
+decide solo misurando il kit riga per riga. Ma *un numero identico su 30 nodi e sei pagine
+è una firma, non trenta casi.*
+
+### Restano
+
+`cerca-spedizioni` (2 righe × 3 card a 114), `gamma` (3 righe × 2 col a 166), i `pills`
+di `home`/`banner` e i `Box` dei concept `a05`/`b04` (3 × `advantage-detail-spec/boxed`),
+più i 18 `list/item` a 1px di `Pagina Brand` e le 4 righe di tabella di
+`cerca-risultati-luoghi` — queste ultime con una causa diversa: nel kit a xs la tabella
+**non si stringe, scorre**.
