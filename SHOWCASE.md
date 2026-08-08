@@ -1142,39 +1142,72 @@ Code Connect lo faceva già bene (`link.getString('Label Text')`); a sbagliare e
 
 ## 5. Aperto, in ordine
 
-1. **Le altre dieci pagine concept** — stessa forma, `hero/intro` copre già tutti e
-   tre i concept ai quattro breakpoint, e adesso il titolo si imposta dal pannello.
-3. **Le altre dodici sezioni** dello showcase, in ordine di copertura: Form ed Esito
-   (`outcome` è pronto), Login, MyPoste, Cerca (`abstract/search`), poi Homepage e
-   Scheda prodotto completa, che sono le più grosse.
-4. **Le versioni xs · sm · md** di ogni pagina: oggi c'è solo `lg`. La colonna per
-   modo è l'unico modo di vedere che il tier di layout regge.
-5. **`.content-multiwrap-pattern`**: la fascia decorativa di 28px
-   (`bg-pattern-content-0N-cyan.png`, `core.css:8157-8173`) non è disegnata — manca
-   l'asset, e va chiesto a chi possiede la library invece di ridisegnarlo.
-5-bis. **Rinominare `component/abstract/advantage/{font-size,line-height}`**: valgono
-   16/24 e 18/26 (`default`/`pop`) e portano la regola `core.css:14419`, che governa
-   il paragrafo di `.box-editable-area`, le voci di `.list-check` e le card — non solo
-   l'advantage. Il nuovo stile `component/section/body` li lega ed eredita il nome
-   stretto. È il caso «nome più stretto del ruolo» del §9 della skill: si chiude con
-   una rinomina più la rigenerazione delle etichette dei campioni.
-6. **Il `Footer`**, da chiudere con la firma geometrica perché la famiglia ha **84
-   istanze vive** (le «169» dei documenti sono i ghost):
-   - ✅ la variante `area=pubblica, breakpoint=xs` **non aveva pin** mentre i cinque
-     fratelli ce l'avevano — messo l'08/08, e da solo ha fatto convergere 67 istanze
-     che rendevano due altezze diverse a seconda del modo dell'antenato;
-   - 🔴 la variante `md` è pinnata a `md` ma copre **md e lg** (§4): si chiude
-     rinominando il valore in `md-lg` e togliendo il pin, ma è una **rinomina con 59
-     istanze vive**;
-   - ✅ la fascia `info` di `area=pubblica` era **+192 xs, +190 sm, −60 md**: chiusa
-     l'08/08, ora 380 · 346 · 500 come il kit, con 84 istanze vive verificate intatte;
-   - ✅ `.atoms/social-icons` era 36×36 dove il kit rende un cerchio da **32**: corretto
-     alla sorgente. Tutte le istanze a 36 stavano dentro main ghost, le vive erano già
-     a 32. 🔴 Resta che i glifi Facebook/LinkedIn/YouTube non somigliano ai marchi — da
-     segnalare a chi possiede la library esterna;
-   - 🔴 `Footer-MiCo` misura 962,4 · 962,4 · 728 a `area=pubblica`, numeri che nel kit
-     non esistono: apertura nuova, mai misurata.
-   Nello stesso sottoalbero, `Footer/Row` porta padding 16 letterali e un
-   `itemSpacing` di **412** scritto a mano: uno spaziatore travestito da gap.
-7. **I 20 include morti** e i 23 solo-demo di `includes-da/object/`: i primi sono
-   materiale per il censimento inverso, i secondi appartengono al Ciclo demo.
+Stato: **50 pagine distinte, 83 frame.** 11 hanno tutte e quattro le bande, **39 hanno
+solo `lg`**.
+
+### 1. Le tre bande mancanti — 117 frame
+
+39 pagine × `xs · sm · md`. È di gran lunga il pezzo più grosso, ed è anche l'unico modo
+di vedere se il tier di layout regge: finora solo le 11 concept sono state provate ai
+quattro modi, ed è lì che sono usciti quasi tutti i difetti di libreria.
+
+### 2. Contenuti dichiarati mancanti dentro le pagine già in tela
+
+Misurati, non stimati:
+
+| che cosa | quanto | dove |
+|---|---|---|
+| corpi degli accordion `pills-light-accordion-more` (ci sono le 7 etichette vere, il corpo è quello di default) | −207 | 4 pagine |
+| `forms-example-00`, la fascia cyan | −208 | landing, premium |
+| toni `main-pills-lead` / `main-pills-clear`, che la famiglia non ha | −204 | landing, premium |
+| `content-hero-double-01`: **nessuna famiglia Figma** | −415,5 | hub-scheda |
+| titoli delle card che sono CTA — ora sbloccato, la property dice quale usare | — | 4 pagine |
+| breadcrumb e CTA di `hero/intro` rimasti al default | — | serv-online ×2 |
+
+### 3. Difetti di libreria, in ordine di raggio
+
+| difetto | raggio |
+|---|---|
+| `hero/intro` ha **13 property `Advantage`** invece di una (`createSlot` per variante) | 44 frame vivi |
+| `Footer` `breakpoint=md` è pinnata a `md` ma copre md **e** lg | 59 istanze vive |
+| famiglia bottoni **`on-dark` assente**: `hero/intro concept=b` rende blu su blu | 10 istanze, 5 pagine |
+| `main-pills` porta `media-wizard` come figlio di default nello slot `Content` | 13 istanze, 6 pagine |
+| `advantage-detail-spec`: padding del consumatore, `price-info`/`subinfo` 20 contro 24, una riga `discount-info` di troppo | +12 su `elenco` a xs·sm |
+| `abstract/default-12col`: nessuna property TEXT, container 1152 contro 1140, frame `title + subtitlexx` | 8 istanze |
+| `Footer-MiCo`: 962,4 · 962,4 · 728, numeri che nel kit non esistono | 1 pagina |
+| `banner-campagna` −33 contro la sua stessa ancora | 1 famiglia |
+| `hero-homepage` 485 contro 507 a lg, barra del carosello dentro il pannello | 1 pagina |
+| `tab/tab`: manca l'asse **icona** (−1,8 su bpol), la property TEXT dell'etichetta, lo stato `disabled` | 2 pagine |
+| `Card/simple/default`: i chip `.box-rack.box-cyan` non sono esposti, 300 contro 737 | posteid |
+| `heading/medium` è dichiarato 24/36 e rende 28/42 | — |
+| `box-message/default/medium` non ha la banda `md`; `abstract/vol` non ha `lg`; `.building-blocks/list/item` ha `link=yes` solo per `family=check` | — |
+| `abstract/myposte-{bacheca,conti}` inglobano `#content-filter`; `abstract/profilo-PosteId` non esiste | 6 pagine MyPoste |
+| `link/lever`: scatola corta di 2 (stroke `OUTSIDE`) — **scelta di modello**, non correzione | 34 istanze |
+| `Footer/Row`: padding 16 letterali e un `itemSpacing` di **412** scritto a mano | — |
+
+### 4. Code Connect
+
+**18 template puntano a nodi che nel file non esistono** — set fantasma, elencati da
+`node tools/check_template_props.mjs scratchpad/component-props.json`. Più la rinomina già
+in backlog. ⚠ Il dump va rigenerato **nello stesso commit** di ogni cambio di property.
+
+### 5. Da segnalare a chi possiede la library esterna
+
+Glifi social Facebook · LinkedIn · YouTube che non somigliano ai marchi; logo Poste con
+rapporto 7,4:1 invece di 8:1 (esce 118,4×16 dove il PNG è 128×16); asset mancanti —
+`bg-pattern-content-0N-cyan.png`, `bg-pattern-cyan-02.png`, logo «Crescere sostenibili»,
+l'embed della mappa, vari `ico-*`; `business-account.svg` di `login.shtml`.
+
+### 6. Da segnalare a chi tiene il kit
+
+`.bg-white` non ha **nessuna** regola CSS ed è nel markup di più pagine;
+`milano-cortina.shtml:48` include un file inesistente (ora lo dichiara `ssi_inline.py`);
+`.link-lever` scrive `padding: 0.125px` invece di `0.125rem`; `segments-*` è morta per
+ammissione del CSS stesso; `ctrl-btn-*` è un handler JS senza bersaglio.
+
+### 7. Fuori dal ciclo pagine
+
+Rifacimento di **Backup** (dichiarata inesistente, 27 main che ci risiedono senza
+consumatori fuori) e conversione **Pagine → frame** (`PIANO.md` cap. 5), che da sola
+decide 9 dei 18 template fantasma. I 20 include morti e i 23 solo-demo di
+`includes-da/object/` restano materiale del censimento inverso e del Ciclo demo.
