@@ -347,3 +347,37 @@ corpo che scavalcano lo stile. Pre-esistente, non introdotto qui.
 esegue**, perché la riga di comando della shell contiene il pattern. Le due volte lo
 script è morto prima del commit, silenziosamente (exit 144). Non chiudere i server per
 pattern: o si lascia morire il processo col container, o si usa un pid noto.
+
+### Correzione al giro 3 — il pop non è di pagina, è di blocco (direttiva utente)
+
+Il pin del giro 3 era grossolano: `pop` **ovunque tranne tre pagine**. L'utente ha
+segnalato che *il tema pop non è applicato ovunque e di norma non c'è sulle pagine
+applicative/post-login*. Verificato, e aveva ragione due volte.
+
+**Primo errore, di copertura**: il censimento usava glob a profondità fissa e non
+arrivava a `myposte/bpol/`. Rifatto con `find` su tutte e **54** le pagine.
+
+**Secondo errore, di grana**: sulle pagine applicative `display-pop` **c'è**, ma su un
+blocco solo — `#content-abstract`, l'hero in cima — mentre tutto il corpo applicativo
+sotto ne è privo. Sulle editoriali sta su molti blocchi (`scheda-default` 12,
+`home` 7, `brand` 6). Contare le *occorrenze per pagina* nascondeva la differenza; a
+rivelarla è stato confrontarle con **dove** ciascuna si trova.
+
+| classe | pagine | pin |
+|---|---|---|
+| nessun `display-pop` | `login`, `bacheca-messaggio`, `banner`, `milano-cortina` | banda `default`, nessun pop |
+| `display-pop` **solo** su `#content-abstract` | 15: profilo · bacheca · conti · carte · myposte-index · form-01/02/esito/privacy · vol-01 · posteid · appuntamenti-home · documentale · glossario · assistenza-recupero-credenziali | banda `default` + `pop` **sul solo hero** |
+| `display-pop` su più blocchi | ~30 editoriali | banda `pop` |
+
+Esito: **124 bande pop · 12 default senza pop · 28 default con l'hero pinnato pop.**
+
+> **Il nome del blocco hero non è uno solo.** Su `login` è `content-abstract (…)`, su
+> `appuntamenti-home`, `posteid`, `documentale`, `glossario` è **`abstract/default-12col`**.
+> Il primo passaggio ha lasciato 20 bande senza pin sull'hero e **lo ha detto** («⚠
+> nessun content-abstract trovato») invece di finire in silenzio. *Una guardia che
+> conta quanti bersagli ha trovato vale più di una che presume di averli trovati tutti.*
+
+Verifica finale a lg: `login` **24/36**, `documentale` e `assistenza-recupero-credenziali`
+**24/36**, le editoriali (`brand`, `home`, `gamma`, `scheda-default`, `landing`,
+`premium`, `cerca`, `serv-online-*`) **28/42**, e i contenitori MyPoste **misti**
+24/36 + 28/42 — hero pop, corpo default, esattamente come il kit.
