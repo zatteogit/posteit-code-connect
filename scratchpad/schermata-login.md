@@ -855,3 +855,73 @@ scelta di sistema, non di questa pagina**: riguarda ogni componente con bordo de
 
 Restano: il **blocco 1** (+12 a xs, +16 a sm; md·lg esatti) e il **contenuto della
 pillola extra-service**.
+
+---
+
+## Giro 10 (08/08) — il blocco 1 chiuso, e resta una cosa sola
+
+| banda | giro 9 | ora | kit | resta |
+|---|---|---|---|---|
+| xs | −17 | **−29** | 1233 | −2 bordo, **−27 pillola extra** |
+| sm | −24 | **−40** | 1134 | −2 bordo, **−38 pillola extra** |
+| md | −20 | **−20** | 1148 | −2 bordo, **−18 pillola extra** |
+| lg | −20 | **−20** | 1124 | −2 bordo, **−18 pillola extra** |
+
+> **I numeri di xs e sm peggiorano, ed è la correzione che funziona.** Il blocco 1 era
+> **più alto** del kit (+12 a xs, +16 a sm) e quel surplus compensava per caso il buco
+> della pillola extra. Rimosso il surplus, il buco si vede tutto. *Un delta di pagina che
+> migliora non prova che una correzione sia giusta, e uno che peggiora non prova che sia
+> sbagliata: prova solo che i due difetti avevano segno opposto.*
+
+### I tre difetti del blocco 1
+
+Il `padding` esterno del `.content` era già giusto per banda (24/16 · 40/32 · 40/40 ·
+40/40). Lo scarto stava **dentro**:
+
+1. **`padding-top: 24` a tutte le bande**, dove il kit ce l'ha **solo da md**: è il
+   `margin-top` dell'`h1`, che vale `0·0·24·24`. Legato a
+   `component/hero/heading/margin-top`, che esisteva già.
+2. **gap 4 fra titolo e sottotitolo a xs·sm**, dove il kit ha il `margin-bottom: 8`
+   dell'`h1` su tutte le bande. Portato a 8.
+3. **Il sottotitolo portava due stili diversi**: `body/medium/regular` (16/24) a xs·sm e
+   `body/large/regular` (20/28) da md. Il kit misura **20px/28px a tutte e quattro le
+   larghezze** — quindi a xs·sm era lo stile sbagliato, e a xs costava 8 (due righe × 4).
+
+Contenitore del blocco 1: **146 · 118 · 144 · 144**, identico al kit su tutte e quattro.
+
+### La pillola extra-service, misurata e specificata
+
+È l'ultimo difetto vero di `login`. Il kit (non ri-derivare):
+
+| | 414 | 768 | 1024 | 1200 |
+|---|---|---|---|---|
+| `.main-pills` | 375 | 226 | 182 | 158 |
+| wrap (pad) | 140/16 | 24/24 | 24/24 | 24/24 |
+| `row.equalize-group` | **217** | **176** | **132** | **108** |
+| `row.mt-3` (annidata) | 200 (`mt 16`) | 176 | 132 | 108 |
+| `col-md-7` testo | 124 | 100 | 124 | 100 |
+| `col-md-5` bottone | 76 | 76 | 132 | 108 |
+| `p.btn-container` | 52 (`mt 16`, `mb 8`) | 52 (`mt 16`, `mb 8`) | 124 (`mb 8`) | 100 (`mb 8`) |
+
+Figma ha oggi **192 · 140 · 116 · 92** e una struttura **piatta**: tre figli affiancati
+(logo assoluto, testo, bottone) con `gap 24`. Il kit invece annida — `col-sm-3` + `col-sm-9`,
+e *dentro* `col-sm-9` una riga con `col-md-7` + `col-md-5` — e la riga annidata **impila a
+xs·sm** e va **affiancata da md**. Serve quindi il livello mancante, non un aggiustamento
+di altezze: è una riga mista `3+9` con dentro una `7+5`, cioè esattamente il caso del
+censimento delle ricette (§ righe MISTE).
+
+Da fare, in ordine:
+1. costruire `col-sm-9` con dentro la riga annidata, `WRAP` + `minWidth` per lo scatto a md;
+2. `padding-top 16` a xs soltanto (`mt-3 mt-sm-0`);
+3. altezze del `btn-container`: 52 a xs·sm (che è già l'altezza del bottone + margini) e
+   124/100 da md, che vengono dall'**equalizzazione** — ed è il caso in cui `.equalize-1`
+   lega un box a un **discendente** del proprio fratello, quindi qui le altezze si scrivono
+   e si dichiara perché.
+
+### Il residuo di sistema, da decidere
+
+Il **−2 per riga** è l'unica cosa che resterà dopo. In CSS `border-box` il bordo occupa
+spazio di layout; in Figma uno stroke `INSIDE` no. Renderlo esatto vuol dire un padding
+pari a `padding + spessore del bordo` — cioè incorporare un dettaglio di implementazione
+Figma in un token, che sarebbe sbagliato il giorno che il bordo cambia. Riguarda **ogni
+componente con bordo del file**, non questa pagina: è una decisione da prendere una volta.
