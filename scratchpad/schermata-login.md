@@ -159,3 +159,41 @@ Icone SVG del kit, dallo sprite: `001b-arrow-forward-m` ×2, `016b-visibility-on
    a xs **non c'è**; e il padding del wrap 24/16 per modo.
 5. **Blocco 1 a xs**: +12 da spiegare.
 6. Rifare il cancello: forma, geometria, sbordamenti, testi, affiancamento a scala 1.
+
+---
+
+## Aggiornamento 08/08 — le immagini
+
+Applicata la direttiva utente: **se la library ha qualcosa di simile e adatto lo si
+prende da lì, altrimenti frame grigio.**
+
+| asset del kit | esito |
+|---|---|
+| `posteID@1x.png` 172×48 | ✅ **scambiato** con `Loghi · PosteID abilitato a SPID · Version=default` (remoto), identico al pixel. 4 bande |
+| `pp@1x.png` 72×72 | frame grigio — `.Launcher/Type=pp` **esiste ma non è pubblicato** |
+| `qr-login.png` 218×218 | frame grigio — `.Asset/Web/QRcode` **esiste ma non è pubblicato** |
+| `bp@1x.png` 72×72 | frame grigio — **nessun launcher BancoPosta** in library |
+| `business-account.svg` 20×20 | resta `dettaglio/000a-placeholder-c` (icona, il segnaposto della library ci sta) |
+
+> **Scoperta che vale oltre questa schermata**: i componenti col punto iniziale non
+> sono pubblicati e **non si possono consumare**, per quanto siano visibili e la loro
+> `key` leggibile. 7 prove su 7. Cambia la richiesta da girare a chi possiede la
+> library: *pubblicare* invece di *creare*. Dettaglio in `SEGNALAZIONE-LIBRARY.md`.
+
+## ⚠ Nota di metodo
+
+Il censimento dei segnaposto è partito da questa schermata e si è allargato a tutto
+il file — i cinque social e il badge «Crescere sostenibili» sono stati corretti **nei
+main**, quindi su 50 pagine. È lavoro buono ma **fuori dal metodo schermata-per-
+schermata**, ed è stato fermato lì dall'utente. Quel filone non si prosegue: le
+altre specie di segnaposto (`ico-pin`, `ico-cloud-tracking`, `map`, i 72 `pic-holder`)
+si affrontano **quando si arriva alla schermata che le contiene**.
+
+## Restano su login, in ordine
+
+1. I margini verticali (−24 ×4) e il `+6` degli `h2`.
+2. Pareggiare le due pillole (`equalize-group`): 614 e 614 nel kit, 538 e 564 qui.
+3. Il bordo 1px di `.main-pills` coi due valori responsive, l'ombra assente a xs, il
+   padding del wrap 24/16.
+4. Blocco 1 a xs: +12 da spiegare.
+5. Rifare il cancello a sei controlli, affiancamento a scala 1 compreso.

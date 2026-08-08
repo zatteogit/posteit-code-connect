@@ -6,90 +6,126 @@ Buchi di copertura della library **UI Library - Illustrazioni, icone, brand**
 
 Questo file esiste perché la regola non negoziabile del progetto è che **icone e
 illustrazioni si prendono sempre dalla library esterna, mai importate o ridisegnate
-nel file di libreria**. Quando il kit rende qualcosa che la library non ha, la
-risposta non è disegnarlo: è **un segnaposto che si dichiara tale** più questa
-segnalazione. Un glifo plausibile ma non autorizzato nasconde la lacuna; un
-segnaposto la tiene visibile finché non viene colmata.
-
-**Come si legge una voce.** Ogni voce dice cosa manca, con quale prova, dove il kit
-lo usa, e cosa succede in `h5vaYJomRGgEPKXR1LsfYu` nel frattempo. Quando la library
-pubblica l'asset, la chiusura è sempre la stessa: `swapComponent` dal segnaposto al
-main remoto — mai un incolla.
-
-> **La forma della prova conta.** «Non l'ho trovato» non è «non c'è»:
-> `search_design_system` sulle due library di icone non aveva restituito né Facebook
-> né LinkedIn, ma alla query «facebook» rispondeva `079a-thumb-up-m`, cioè non
-> discriminava, e il suo silenzio non provava niente. Le voci qui sotto poggiano su
-> **enumerazioni complete** dei componenti di tutte le pagine, non su ricerche.
+nel file di libreria**. Quando il kit rende qualcosa che la library non offre, la
+risposta è un **segnaposto dichiarato** più questa segnalazione.
 
 ---
 
-## 1. I cinque marchi social — aperta (08/08)
+## ⚠ La distinzione che cambia tutto: *assente* non è *non pubblicato*
 
-**Che cosa manca.** I cinque marchi che il footer del kit rende in tutte le pagine:
+Due richieste diverse, con due costi molto diversi, e per settimane le ho confuse in
+una sola.
 
-| sprite del kit | marchio | dove |
+> **I componenti il cui nome comincia con `.` non sono pubblicati, e quindi non
+> esistono per chi consuma la library.** `importComponentByKeyAsync` li rifiuta con
+> *«Component with key … not found»* anche se il componente è lì, visibile, e la sua
+> `key` è stata letta un secondo prima dal file stesso.
+
+Provato, non supposto — **7 prove su 7**:
+
+| componente | prefisso | import |
 |---|---|---|
-| `503a-facebook-c`  | Facebook  | `includes-da/footer/footer-content-main.html`, `footer-content-info.html`, `footer-content-info-milano-cortina.html` |
-| `504a-Instagram-c` | Instagram | idem |
-| `505a-twitter-c`   | X (ex Twitter) — nello sprite il tracciato è già il logo X, non l'uccellino | idem |
-| `506a-youtube-c`   | YouTube   | idem |
-| `507a-linkedin-c`  | LinkedIn  | idem |
+| `Loghi · PosteID abilitato a SPID · Version=default` | senza punto | **OK** |
+| `Loghi · Launcher · app=Postepay tandem` | senza punto | **OK** |
+| `Loghi · Launcher · app=PosteID` | senza punto | **OK** |
+| `Assets · .Launcher · Type=pp` | **con punto** | fallito |
+| `Assets · .Asset/Web/QRcode · Type=noFocus` | **con punto** | fallito |
+| `Assets · .Pin` | **con punto** | fallito |
+| `Assets · .Spid Logo` | **con punto** | fallito |
 
-**La prova che non ci sono.** Enumerazione completa di `wh4cIS4loTocyflgpCl1ce`:
-**3.713 componenti su tutte e 17 le pagine**, non una ricerca.
+Il punto iniziale è la convenzione «interno/privato» del design system, ed è
+**rispettata**: quei componenti sono deliberatamente non pubblicati. Il problema è che
+la pagina **`🧩 Assets` è quasi interamente puntata** — 569 componenti, e sono proprio
+gli asset raster che il kit usa di più. Le pagine `Icone Web`, `Icone App`,
+`Illustrazioni Web` e `Loghi` invece **non** lo sono e si consumano senza attriti.
 
-- La serie numerata `dettaglio/` **ha** `501a-puntoposte-c` e `502a-sportello-c` e
-  **si ferma lì**: `503a`, `504a`, `505a`, `506a`, `507a` non esistono. È la firma
-  più forte, perché la library possiede *la serie* e non quei cinque membri.
-- La pagina **`👽 Loghi`** (95 componenti: Poste Italiane, Postepay, Spid, circuiti
-  Visa/Mastercard, app…) non contiene nessun marchio social.
-- Le altre pagine con icone — `🔹 Icone App` (768), `🚧 WIP - Icone Web` (149),
-  `🧩 Assets` (640) — non hanno nulla che corrisponda, con nessuna delle grafie
-  (`facebook`, `instagram`, `twitter`, `linkedin`, `youtube`, `social`).
+**Ne discendono due classi di richiesta, da tenere separate:**
 
-**Che cosa c'è ora nel file di libreria.** `.atoms/social-icons` (`2993:2104`), sei
-varianti sull'asse `social-media`. `mail` porta il glifo vero
-(`dettaglio/083a-mail-m`, remoto). Le altre cinque portano
-**`dettaglio/000a-placeholder-c`** — remoto anch'esso — con il nodo chiamato
-`facebook (SEGNAPOSTO — asset assente in library)` e così per gli altri quattro.
-Il contorno è invariato: cerchio 32 raggio 32 su
-`color/interaction/default/background/enabled`, glifo 24×24 centrato con il fill
-legato a `color/interaction/default/icon/inverted`.
-
-**Effetto visibile.** Il piede di **tutte e 50 le pagine d'esempio** mostra cinque
-cerchi blu con il glifo segnaposto. È voluto: è la lacuna che si dichiara.
-
-**Chiusura.** Quando la library pubblica i cinque marchi, `swapComponent` sulle
-cinque varianti verso i main remoti e rinomina dei nodi. I tracciati che stavano nel
-file prima dell'08/08 sono salvati in
-[`scratchpad/social-glifi-rimossi.md`](scratchpad/social-glifi-rimossi.md) e servono
-**solo** a verificare che il marchio nuovo renda la stessa figura — non a rimettere
-le mani sul disegno.
-
-> Da non ripetere: quei cinque VECTOR **non erano resi male**. Il cancello visivo
-> dell'08/08 li aveva accusati anche di questo (LinkedIn come un riquadro «UI»,
-> Facebook come un glifo che non è la «f»), leggendo PNG di pagina ridotti; a scala
-> piena rendevano la f, la X, l'in, la fotocamera e il play, con i tracciati
-> corrispondenti allo sprite del kit. **La violazione era di sola provenienza**, e
-> vale da sola.
+- **PUBBLICARE** — l'asset esiste ed è giusto, basta esporlo. Costo quasi nullo.
+- **CREARE** — l'asset non c'è proprio. Costo di produzione.
 
 ---
 
-## 2. `business-account.svg` — aperta (dalle sessioni precedenti)
+## Classe PUBBLICARE — esistono, non si possono consumare
 
-`login.shtml` rende un `<img>` one-off **fuori dallo sprite**
-(`business-account.svg`) che la library non ha. Stessa risposta: segnaposto
-dichiarato `dettaglio/000a-placeholder-c` nel file di libreria, e questa
-segnalazione. Da riverificare contro l'enumerazione completa fatta l'08/08 prima di
-chiuderla — la prova originale era una ricerca, non un'enumerazione.
+| asset | dove | serve a |
+|---|---|---|
+| `.Launcher` (`Type=P` · `pp` · `ID` · `pb`) | `🧩 Assets` `2858:9935` | il launcher **pp** è, al pixel, il `pp@1x.png` del login |
+| `.Asset/Web/QRcode` (`Slide` · `Focus` · `noFocus`) | `🧩 Assets` `2735:1575` | il QR di `login` |
+| `.Pin` | `🧩 Assets` `2675:45848` | il `ico-pin` delle pagine `cerca` |
+| `.Spid Logo` | `🧩 Assets` `2675:45847` | ricorrente nelle pagine SPID |
+
+Pubblicare la pagina `Assets`, o almeno questi quattro, chiude da sola parecchi
+segnaposto. **È la richiesta col miglior rapporto fra costo e resa di tutto questo
+file.**
+
+## Classe CREARE — non esistono
+
+| asset | dove il kit lo usa | nota |
+|---|---|---|
+| **Marchi social**: Facebook, Instagram, X, YouTube, LinkedIn | piede di **tutte** le pagine | v. §1 |
+| **Launcher BancoPosta** (quadrato giallo «BP») | `login` | i launcher pubblicati sono P · ID · TG · Postego · NoidiPoste · Poste Business · Postepay tandem · **BPIOL key** — che è un'altra cosa |
+| **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
+| `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
+| **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
+| **`ico-cloud-tracking-*`** | `cerca-spedizioni` | ⚠ da riverificare: `Illustrazioni Web` **è pubblicata** e ha `Badge-Reactive/Spedizioni` (19 varianti). Probabile che uno sia adatto |
 
 ---
 
-## 3. Badge «Crescere sostenibili» — aperta (08/08)
+## 1. I cinque marchi social — aperta
 
-Il piede di ogni pagina porta il badge «Crescere sostenibili», assente dalla
-library. Nel file di libreria è già nella forma corretta: un frame chiamato
-`sostenibili (SEGNAPOSTO — asset assente in library)`. Il cancello visivo lo aveva
-elencato come difetto **perché guarda il PNG e non il nome del nodo**: non lo è, ed
-è il precedente su cui è modellata la voce 1.
+**La prova che non ci sono**: enumerazione completa di `wh4cIS4loTocyflgpCl1ce`,
+**3.713 componenti su tutte e 17 le pagine**, più il conteggio raggruppato per set di
+`Loghi` (15 gruppi) e `Assets` (72 gruppi). `Loghi` contiene solo marchi Poste più
+**circuiti di pagamento** (Visa, Mastercard) e **operatori mobili** (TIM, Vodafone,
+Wind, Fastweb): nessun social network.
+
+> **La firma più forte non è il conteggio, è il buco nella serie.** La library ha
+> `dettaglio/501a-puntoposte-c` e `502a-sportello-c` e si ferma lì, dove il kit
+> continua con `503a-facebook-c`, `504a-Instagram-c`, `505a-twitter-c`,
+> `506a-youtube-c`, `507a-linkedin-c`. Non è «una library senza icone social»: è **una
+> serie interrotta**, che dice cosa aggiungere e con quale nome.
+
+**Nel frattempo**: `.atoms/social-icons` (`2993:2104`) porta cinque **chip grigi
+20×20** dentro il cerchio blu, col nodo che nomina il marchio mancante. I tracciati
+originali stanno in [`scratchpad/social-glifi-rimossi.md`](scratchpad/social-glifi-rimossi.md)
+e servono **solo** a verificare che il marchio nuovo renda la stessa figura.
+
+> Da non ripetere: quei cinque VECTOR **non erano resi male** — a scala piena
+> rendevano la f, la X, l'in, la fotocamera e il play, coi tracciati dello sprite del
+> kit. La violazione era **di sola provenienza**, e vale da sola.
+
+## 2. Badge «Crescere sostenibili» — aperta
+
+Piede di ogni pagina. Ora è un frame grigio 152×49 dichiarato, in **sei** main del
+piede (`Section`). Il cancello visivo lo aveva elencato come difetto perché guarda il
+PNG e non il nome del nodo: non lo è, è un segnaposto.
+
+## 3. `login` — chiusa in parte
+
+| asset | esito |
+|---|---|
+| `posteID@1x.png` 172×48 | ✅ **risolto**: è `Loghi · PosteID abilitato a SPID · Version=default`, identico. Scambiato su tutte e 4 le bande |
+| `pp@1x.png` 72×72 | ⏳ classe PUBBLICARE |
+| `qr-login.png` 240×240 | ⏳ classe PUBBLICARE |
+| `bp@1x.png` 72×72 | ⏳ classe CREARE |
+| `business-account.svg` 20×20 | ⏳ classe CREARE |
+
+---
+
+## La forma dei segnaposto, da qui in avanti
+
+Direttiva utente (08/08): **se la library ha qualcosa di simile e adatto si prende da
+lì; altrimenti frame grigio.**
+
+- **Frame grigio `#E2E2E6`, raggio 4**, dimensionato sulla scatola dell'asset del kit,
+  col nome che dichiara **quale** asset manca **e di quale classe è** (assente /
+  non pubblicato). La classe nel nome non è pedanteria: è ciò che permette di
+  riprendere in mano il file quando la library pubblica qualcosa.
+- Resta `dettaglio/000a-placeholder-c` (remoto) dove il buco è una **icona** in uno
+  slot da 24 e il segnaposto della library ci sta bene — oggi un solo caso in `login`,
+  il `business-account.svg`.
+- L'eccezione che ha fatto cambiare idea: sui **social** il segnaposto a croce, ripetuto
+  cinque volte in ogni piede di 50 pagine, non leggeva come lacuna ma come guasto. *Un
+  segnaposto deve dichiararsi, non gridare*: a 24×24 riempiva il cerchio e sembrava un
+  fondo, a 20×20 lascia vedere l'anello blu e si legge per quello che è.
