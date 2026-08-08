@@ -3,6 +3,55 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
+> ## ▶ 08/08 sera — da qui si riparte, in quest'ordine
+>
+> **`login` è chiusa**: delta **0** a sm·md·lg e **−1** a xs (la cella del logo, alta 1px
+> nel kit perché un `margin: -96px` la collassa). Cancello visivo **eseguito**, rapporto in
+> **[`scratchpad/gate-login/RAPPORTO.md`](scratchpad/gate-login/RAPPORTO.md)** — nove giri.
+> Ogni regione che resta nel confronto è un **segnaposto della library**, **antialiasing di
+> testo**, o la **geometria interna di un vettore remoto**: nessuna differenza di layout,
+> colore o contenuto.
+>
+> ### 1. Riconciliare le altre 49 pagine — PRIMA di qualunque altra misura
+>
+> Le mains di Containment e Section sono **cresciute di 2** con la ricetta della superficie
+> (`strokesIncludedInLayout`). Ho riconciliato **solo la sezione `login`**. Sulle altre le
+> istanze possono leggere geometrie vecchie, e **una geometria stantia produce numeri
+> plausibili**: misurare prima di riconciliare vuol dire misurare lo stato sbagliato.
+>
+> Ricetta: per ogni frame auto-layout, `primaryAxisSizingMode` `FIXED` → `AUTO`,
+> **dal basso verso l'alto** (i figli prima dei genitori). Una sezione alla volta: sull'intera
+> page va in timeout — e **un timeout non è un fallimento**, si rilegge lo stato prima di
+> ri-eseguire (successo tre volte su tre in questa sessione).
+>
+> ### 2. La schermata successiva, col ciclo già rodato
+>
+> `login` era la più piccola. Il metodo che ha funzionato, in ordine: misure verticali dal
+> DOM → correzione al tier giusto → **cancello visivo a scala 1** → `tools/gate/differenza.py`
+> **a blocchi 8×8** (mai per pixel: l'antialiasing del testo dà il 9-15 % su pagine identiche)
+> → per ogni regione superstite, ritaglio e **campionamento dei pixel**, mai l'occhio.
+>
+> ### 3. Aperto, con la misura già pronta
+>
+> - le **158 righe miste** e le **cinque variabili di soglia** del censimento
+>   (`scratchpad/censimento-ricette-colonne.md`);
+> - **1.628 `maxWidth` letterali** sulle pagine d'esempio;
+> - superfici **per famiglia**: i due token di bordo che convivono, le ombre letterali di
+>   `outcome`·`pill-showcase`·`banner-campagna`, `Modal › dialog` interamente letterale, e le
+>   pagine non censite (Action, Data display, Input, Navigation, Template);
+> - `main-pills`: asse `breakpoint` **inerte** per `tone=default`, collasso 4 → 1;
+> - `SEGNALAZIONE-LIBRARY.md`, ora con due voci in più: la **geometria interna** del logo di
+>   header e del logo PosteID non combacia col kit.
+>
+> ### 4. Le tre regole che questa sessione ha pagato più care
+>
+> - **`strokesIncludedInLayout` è il `border-box` di Figma** — non emularlo col padding, e
+>   non usare `OUTSIDE`, che dà l'inchiostro giusto e la scatola corta di 2 (skill
+>   `figma-code-sync`, `api-traps.md`);
+> - **un bianco legato può essere sbagliato lo stesso**: il token giusto su una superficie
+>   che il kit non dipinge è un difetto che nessun censimento sui letterali trova;
+> - **una correzione che peggiora la misura va annullata, non difesa** — e lo *stato di
+>   partenza stampato è l'undo*.
 
 > ## 🛑 08/08 — il cancello visivo è STATO eseguito. Leggi questo prima di ogni altra cosa
 >
