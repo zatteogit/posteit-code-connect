@@ -188,3 +188,46 @@ La regola applicata a `login` è generale e meccanica, ma **non va eseguita alla
 49 pagine**: su ogni pagina serve la stessa domanda — questo bianco è la tela, una
 superficie vera, o un frame strutturale? Le prime due si legano, la terza si toglie.
 
+
+## Giro 5 — la regola sui bianchi, corretta dall'utente
+
+> *«Se un `fff` è letterale è sbagliato a prescindere.»*
+
+La mia distinzione precedente — «tela sì, frame strutturale no» — riguardava **dove va il
+bianco**, non **se possa restare letterale**. Sono due domande separate e le avevo fuse:
+
+1. **letterale o legato**: mai letterale, senza eccezioni. Non è una questione di resa
+   (un `#ffffff` scritto a mano rende identico al token) ma di **tier**: un letterale è
+   invisibile a ogni censimento, a ogni cambio di tema e a ogni ricerca per token;
+2. **legare o togliere**: qui sì che serve il kit. Se il kit lì dipinge, si lega; se non
+   dipinge, si toglie.
+
+### E un bianco **legato** può essere sbagliato lo stesso
+
+Segnalato dall'utente sull'abstract, ed era vero. `content-abstract` portava
+`#ffffff → color/display/surface/default`: token giusto, **superficie inesistente**. Il
+kit dà `main > .content` **trasparente** — misurato, `rgba(0,0,0,0)` a tutte le larghezze
+— e quel bianco copriva il cerchio del pattern di sfondo. Tolto dalle 4 varianti del set
+`abstract/login`. Verificato al pixel: la colonna x=40 ora combacia col kit a y 80·150·220
+e resta bianca da 400 in giù, come il kit.
+
+> **Legare un valore non lo rende giusto: lo rende tracciabile.** Un token corretto su una
+> superficie che non esiste è un difetto che nessun censimento sui letterali troverà mai,
+> perché a quel censimento risulta sano.
+
+### Passata eseguita
+
+| | prima | dopo |
+|---|---:|---:|
+| bianchi **legati** (pagine d'esempio) | 3.695 | **3.843** |
+| bianchi **letterali** | **369** | **0** |
+
+Le tele di banda sono state **legate** a `color/display/surface/default`; i frame
+strutturali autorati sulla pagina — righe, colonne, wrapper — **svuotati**. Confronto a
+blocchi su `login` lg invariato a **6,31 %**: nessuna regressione, come atteso, perché
+quei fondi erano invisibili finché non ci passava qualcosa dietro.
+
+> **La chiamata è andata in timeout ed era passata.** Seconda volta in questa sessione:
+> «timed out» dice che la risposta non è tornata, non che lo script non ha girato. Il
+> conteggio riletto prima di ri-eseguire ha evitato una seconda passata su 92.000 nodi.
+
