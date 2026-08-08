@@ -92,8 +92,8 @@ sistema decine di frame.
 
 | # | difetto | dove | raggio |
 |---|---|---|---|
-| 1 | **Badge «Crescere sostenibili» del piede**: al suo posto un segnaposto ⊗ (su `milano-cortina` nemmeno quello) | tutte le pagine, tutte le bande | **50 pagine** |
-| 2 | **Icone social sbagliate**: LinkedIn reso con un glifo che non è il logo «in»; su alcune sezioni anche Facebook. Su `milano-cortina` anche l'ordine è invertito (Instagram e YouTube scambiate) | piede, tutte le pagine | **50 pagine** |
+| 1 | ~~**Badge «Crescere sostenibili» del piede**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
+| 2 | **Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file** — violazione della regola non negoziabile «icone e illustrazioni si prendono SEMPRE dalla library esterna». Rese male su LinkedIn (riquadro «UI») e Facebook. Su `milano-cortina` anche l'ordine è invertito | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
 | 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default», «Card news lorem ipsum» sono resi *in chiaro* al posto del testo del kit | `cerca-risultati`, `cerca-spedizioni`, `hub-indice`, `appuntamenti-home`, `home`, `brand`, `landing`, `premium`, `myposte-index` | **≥ 9 pagine** |
 | 4 | **CTA «Acquista online» ovunque**, anche dove il kit dice altro: «Spedisci online» (a01, b02), «Accedi» (servizi online), «Chatta con l'assistente digitale» (assistenza-home) | 5 sezioni | **≥ 8 pagine** |
 | 5 | **Blocco prezzo segnaposto** «Advantage / 7,00 € / 8,99 € / Lorem ipsum dolet» al posto del prezzo del kit | a01, a06, `cerca-risultati`, `serv-online-spedizioni` | **≥ 6 pagine** |
@@ -228,6 +228,33 @@ difetti hanno un nome, e l'ordine cambia:
   sei lotti hanno reso 107 file su 200 e sono morti tutti insieme; i restanti 93
   sono arrivati in lotti da 8, serializzati. *Il parallelismo su un'API con quota è
   una scelta di throughput, non un'ottimizzazione gratuita.*
+### Correzione al §3, fatta misurando (08/08)
+
+Le prime due voci sono state verificate sul nodo, e **una delle due non era un difetto**:
+
+- **«Crescere sostenibili» è un segnaposto dichiarato.** Il frame porta il nome
+  `sostenibili (SEGNAPOSTO — asset assente in library)`: è esattamente la forma che
+  le regole prescrivono quando la library esterna non ha l'asset — *un segnaposto
+  che si dichiara tale tiene la lacuna visibile, un glifo plausibile la nasconde*.
+  Il cancello visivo non poteva saperlo, perché guarda il PNG e non il nome del
+  nodo: **il rapporto va letto contro il file prima di diventare una lista di
+  lavori.**
+- **Le icone social sono invece una violazione vera, e la prova è interna al set.**
+  `.atoms/social-icons` ha sei varianti: `mail` porta il glifo come **istanza di un
+  main remoto** (`dettaglio/083a-mail-m`, `remote=true`), le altre cinque —
+  facebook, twitter, linkedin, instagram, youtube — lo portano come **VECTOR
+  disegnato in questo file**. *Un'incoerenza fra fratelli batte qualunque valore
+  assoluto*: non serve confrontarsi con la library per sapere quali cinque sono
+  sbagliate. La diagnosi è ora scritta nella descrizione del set, con la nota che
+  **non si correggono ridisegnandole**.
+
+> **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una
+> prova.** `search_design_system` sulle due library di icone non ha restituito né
+> Facebook né LinkedIn — ma alla query «facebook» ha risposto `079a-thumb-up-m`,
+> quindi la ricerca non discrimina e il suo silenzio non dimostra l'assenza. Lo
+> scambio verso i main remoti resta **aperto**: prima serve un elenco vero del
+> contenuto della library, non una ricerca che non ha trovato.
+
 - **Un agente economico basta per scaricare, non per guardare.** Lo scarico è
   meccanico e l'ha fatto Haiku; il confronto visivo l'hanno fatto dieci agenti
   Sonnet, ed è lì che stanno i 167 difetti. La divisione non è per «difficoltà
