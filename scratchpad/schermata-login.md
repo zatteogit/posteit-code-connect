@@ -520,3 +520,29 @@ Esito: la pillola extra a xs passa da **296 a 348** (kit 375).
 3. **xs**: il −38 del wrap accesso e il +12 del blocco 1.
 4. Contenuto della pillola extra (testo su due o tre righe secondo la banda).
 5. Cancello a sei controlli con affiancamento a scala 1.
+
+---
+
+## Giro 6 (08/08) — rifatte le sei righe col modello giusto (ricetta dell'utente)
+
+L'utente ha dato la ricetta con cui si fa responsive su Bootstrap in questo file, ed è
+finita in `CLAUDE.md` fra le regole non negoziabili. In sintesi: **`FILL` in larghezza e
+`HUG` in altezza**; il limite lo dà il **contenitore**; se le colonne sono pari
+l'auto-layout fa da sé (6+6, 4+4+4); dove non sono pari si gioca su
+**`minWidth`/`maxWidth`**; e il `minWidth` è lo strumento del **wrap**, che però funziona
+solo se il contenitore ha `layoutWrap: 'WRAP'`.
+
+Le sei righe che avevo impilato (giro 2 del ciclo griglie) erano a `VERTICAL` /
+`NO_WRAP`: geometria giusta, modello sbagliato. Riconvertite a `HORIZONTAL` + `WRAP`,
+`itemSpacing` 24 (il gutter, quando stanno in riga), `counterAxisSpacing` 0 (fra righe
+impilate il kit non mette spazio) e `minWidth` pari alla larghezza della riga.
+
+**Delta zero su tutte e sei**: stesse altezze (698 · 1053 · 1181 · 626 · 338 · 434),
+stessi figli a 390, ancora impilate. Cambia solo che adesso si impilano **perché sono
+strette**, non perché gliel'ho ordinato.
+
+> **Una verifica verde non distingue il risultato giusto dal modello giusto.** Il
+> `VERTICAL` passava ogni controllo che avevo scritto — larghezze, altezze, impilamento —
+> perché misuravo lo *stato*, non il *comportamento*. Un controllo che avesse allargato
+> la riga di 200px l'avrebbe smascherato subito. *Dove il risultato è statico e il
+> modello è dinamico, il test deve muovere qualcosa.*

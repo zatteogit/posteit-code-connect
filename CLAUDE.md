@@ -66,6 +66,24 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   primo cambio di contenuto. Gli strati decorativi (sfondi, pattern, pulsanti
   flottanti) stanno in `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore
   auto-layout, non in un genitore senza layout.
+- **Come si fa il responsive su una griglia Bootstrap** (ricetta dell'utente, 08/08 —
+  non è un suggerimento, è il modo di lavorare di questo file):
+  1. **Card ed elementi di fascia: `FILL` in larghezza, `HUG` in altezza.** È il default,
+     e quasi sempre basta.
+  2. **Il limite lo dà il contenitore**, cioè il `container` — non l'elemento. Si mettono
+     limiti sull'elemento solo se servono davvero.
+  3. **Se le colonne sono pari, l'auto-layout fa da sé**: due si prendono 6+6, tre 4+4+4.
+     Lì non si tocca niente.
+  4. **Quando non sono pari, o non arrivano a 12, si gioca su `minWidth` / `maxWidth`.**
+  5. **Il `minWidth` è lo strumento del wrap**: stringendo il contenitore gli elementi si
+     impilano — ma **solo se il contenitore ha `layoutWrap: 'WRAP'`**. Senza WRAP il
+     `minWidth` non impila: sborda.
+
+  > **Corollario, pagato il 08/08**: impilare cambiando `layoutMode` a `VERTICAL` *sembra*
+  > funzionare — geometria identica, verifica verde — ma è un trucco **per banda**, che si
+  > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
+  > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
+  > delta zero.
 - **Ordine della tavola, sempre, prima di chiudere un giro** (passo 4 del ciclo,
   ed è il passo che salto): se una scrittura cambia una dimensione, la fila sotto
   va ricollocata. Il controllo è a **due livelli — dentro la section e sulla
