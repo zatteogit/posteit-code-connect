@@ -1,0 +1,118 @@
+[
+ {
+  "nome": "banner",
+  "larghezza": 414,
+  "fermato": "ok in 1 giri | slide correnti 0",
+  "doc": 1008,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 795
+  },
+  "footer": {
+   "h": 161
+  },
+  "nImg": 7,
+  "nContent": 2,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 665
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 114
+   }
+  ]
+ },
+ {
+  "nome": "banner",
+  "larghezza": 768,
+  "fermato": "ok in 1 giri | slide correnti 0",
+  "doc": 1000,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 588
+  },
+  "footer": {
+   "h": 97
+  },
+  "nImg": 7,
+  "nContent": 2,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 442
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 130
+   }
+  ]
+ },
+ {
+  "nome": "banner",
+  "larghezza": 1024,
+  "fermato": "ok in 1 giri | slide correnti 0",
+  "doc": 1000,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 661
+  },
+  "footer": {
+   "h": 97
+  },
+  "nImg": 7,
+  "nContent": 2,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 138
+   }
+  ]
+ },
+ {
+  "nome": "banner",
+  "larghezza": 1334,
+  "fermato": "ok in 1 giri | slide correnti 0",
+  "doc": 1000,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 661
+  },
+  "footer": {
+   "h": 97
+  },
+  "nImg": 7,
+  "nContent": 2,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 138
+   }
+  ]
+ }
+]
