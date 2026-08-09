@@ -815,6 +815,27 @@ Va rifatto come passo dedicato: serve decidere **dove sta il fondo** (oggi `cont
 editoriale per pagina e vive fuori dal contenuto, ma una slide se lo porta dietro) e verificare
 le **20 istanze**, non una.
 
+### La combinazione delle pillole appartiene agli abstract
+
+Rilievo dell'utente: *«questa combinazione coi pills dovrebbe stare fra gli abstract, ad
+alimentare sia questo che le intro»*. **È giusto, e la famiglia esiste già**:
+`.building-blocks/abstract-advantage` **12415:18271**, `template` (base · elenco · elenco-np ·
+tabella · boxed) × `breakpoint`, 20 varianti, costruita il 07/08 per lo slot `Advantage` di
+`hero/intro`. Il suo `template=boxed` ha **esattamente** i tre figli della `row` del carosello:
+`Box` (le pillole) + `nota-wrap` + `btn-container`.
+
+Cioè: la `row` dell'hero del carosello **duplica** una famiglia che sta già fra gli abstract, e
+lo slot `Pillole` appena creato è il posto sbagliato dove attaccarla — il punto d'innesto
+giusto è **una `row` che sia un'istanza di `abstract-advantage`**, la stessa che alimenta le
+intro. Un solo posto dove correggere, per tutt'e due i consumatori.
+
+**Perché non l'ho fatto in questo giro**: le altezze non coincidono ancora —
+`abstract-advantage/boxed` misura 204 · 198 · 230 a xs · sm · md, la `row` del carosello
+186 · 206 · 222. La differenza non è un errore di una delle due, è il **padding del guscio**,
+che `ASSET-GRAFICI.md` dà diverso fra i due contesti (`24/0/16/0` nell'intro di scheda,
+`16/0/32/0` nella slide del carosello): va tolto dal blocco advantage e lasciato al guscio
+prima di poterli unificare. Passo dedicato, con le due famiglie misurate insieme.
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
