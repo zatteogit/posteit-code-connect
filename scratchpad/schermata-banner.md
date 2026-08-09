@@ -542,3 +542,73 @@ ciascuna e i glifi portati a **bianco** (erano `#0047BB`; il kit li rende bianch
    fissa e slider. Oggi è una famiglia separata (`hero-homepage`, 4 varianti `breakpoint`,
    5 pagine). Va valutata la riconduzione alla famiglia esistente — è un lavoro di modello,
    non di pixel, e va deciso prima di continuare a correggere `hero-homepage` pezzo per pezzo.
+
+---
+
+# Giro 8 — copiare da Concept B: fondo di pagina e titolo
+
+Direttiva dell'utente: *«non dobbiamo ricondurre ma copiare»* — Concept B resta il **modello**,
+`hero-homepage` resta una famiglia sua.
+
+## Il cerchio decorativo: non andava costruito, andava acceso
+
+`banner` ha `body class="pattern-simple-01"`, **la stessa di `login`**. Il componente
+`.pattern/page-background` e il booleano `mostra-sfondo` su `layout/page-shell` esistevano già
+dal giro `login`, spenti di default. Bastava accenderli sulle quattro bande.
+
+Due cose sono venute dietro:
+
+- il fondo dei frame di pagina era **bianco letterale**, mentre `login` lo ha legato a
+  `color/gray/99` (`#FDFDFD`, il `body` del kit). Legato anche qui;
+- accendendo lo sfondo il **render** è schizzato a **6000px** pur restando il frame a 866: lo
+  strato è alto 6000 (l'SVG) e `banner` **non ritagliava la pagina**, dove `login` sì. Messo
+  `clipsContent: true` sui quattro frame.
+
+**Verifica**: il bordo del cerchio, riga per riga, kit contro Figma — `208/209 · 192/192 ·
+150/151 · 122/122 · 75/75`.
+
+> **Un componente già costruito non si cerca fra i difetti, si cerca fra le proprietà.** Avevo
+> aperto la voce come «elemento assente»: era un booleano spento. *Prima di costruire, chiedi
+> se qualcuno l'ha già costruito per un'altra schermata* — è la stessa lezione del token
+> `row-space`, due giri fa.
+
+## Il titolo: il corpo era sbagliato a lg, e il salto di tier lo nascondeva
+
+Misurata la scala del kit su **cinque** larghezze, e confrontata con la pagina concept `b01`:
+
+| | 414 | 768 | 1024 | 1200 | 1334 |
+|---|---|---|---|---|---|
+| `banner` hero `h2.h1` | 28/36 | 28/36 | 36/44 | **48/56** | **48/56** |
+| `b01` `h1` | 28/**42** | 28/**42** | 36/44 | — | **48/56** |
+| Figma, stile `component/abstract/hero-heading` | 28/36 | 28/36 | 36/44 | **36/44** ❌ | **36/44** ❌ |
+
+**A md e lg le due pagine coincidono**, quindi lg era sbagliato per entrambe e la correzione
+va alla sorgente. Il `fontSize` dello stile però pescava **direttamente dal semantico**
+`semantic/typography/heading/size/extralarge` — un salto di tier, e correggerlo lì avrebbe
+toccato ogni heading del file. Creato il token di componente che mancava,
+**`component/abstract/hero-heading/font-size` = 28 · 28 · 36 · 48**, e legato lo stile a
+quello; l'interlinea a lg da 44 a **56** sulla variabile di componente che già esisteva.
+
+**Verifica sull'inchiostro**: la prima riga del titolo misura **571** in Figma contro **573**
+nel kit, e va a capo nello stesso punto («PosteMobile. 100% Cool,»). Altezze di pagina
+**invariate a delta 0** su tutte e quattro le bande — l'hero è a scatola fissa, quindi il
+titolo più alto è assorbito dentro, come nel kit.
+
+> **Il render può restare indietro sulla scrittura anche per due scatti.** Il nodo dichiarava
+> 48/56 e lo screenshot continuava a mostrare 36: l'inchiostro della prima riga (541 contro i
+> 573 attesi) era esattamente la firma del corpo vecchio. Sbloccato con lo stesso giro
+> `FILL → FIXED → FILL` usato per i vincoli delle frecce. *Se una misura sul nodo e una sul
+> pixel si contraddicono, prima di cercare un difetto forza la riconciliazione.*
+
+## Aperto
+
+1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
+   `font-size: 32`), la library ne ha uno **quadrato** che a 24 rende 14×14. Portare la scatola
+   a 36 avvicina la larghezza ma non l'altezza: **è un buco di library**, da segnalare, non da
+   ridisegnare qui.
+2. **Toggle e puntini**: il kit li mette a x=91 e x=135 a lg (12 e 50 a xs); l'atomo
+   `.atoms/carousel-b` sta a 109 e li porta entrambi. Va riposizionato sul main.
+3. **Interlinea a xs·sm**: lo stile dà 36, che è giusto per `banner` e **sbagliato per le pagine
+   concept** (42). Due consumatori dello stesso stile che vogliono valori diversi — è una
+   collisione vera, non un errore: va sciolta scegliendo se separare lo stile.
+4. L'**affiancamento alle altre tre bande** (finora solo lg).
