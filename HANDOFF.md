@@ -10,6 +10,59 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > PR #22 e l'inventario degli strumenti. Questo file resta il racconto lungo; quello è la
 > lista di lavori.
 
+> ## ▶ 08/08 sera — da qui si riparte, in quest'ordine
+>
+> **`login` è chiusa**: delta **0** a sm·md·lg e **−1** a xs (la cella del logo, alta 1px
+> nel kit perché un `margin: -96px` la collassa). Cancello visivo **eseguito**, rapporto in
+> **[`scratchpad/gate-login/RAPPORTO.md`](scratchpad/gate-login/RAPPORTO.md)** — nove giri.
+> Ogni regione che resta nel confronto è un **segnaposto della library**, **antialiasing di
+> testo**, o la **geometria interna di un vettore remoto**: nessuna differenza di layout,
+> colore o contenuto.
+>
+> ### 1. ~~Riconciliare le altre 49 pagine~~ — **fatto, e non c'era niente da riconciliare**
+>
+> Eseguita su **14 sezioni su 14**: **24.081** frame auto-layout forzati a ricalcolare
+> (`primaryAxisSizingMode` `FIXED` → `AUTO`, dal basso verso l'alto), **zero mossi**, e le
+> **200 altezze** dei frame di pagina identiche prima e dopo. Rapporto e conti in
+> **[`scratchpad/riconciliazione/README.md`](scratchpad/riconciliazione/README.md)**.
+> Si può misurare qualunque pagina senza passata preliminare.
+>
+> Due cose imparate, che valgono oltre questo punto:
+> - il residuo di **2** che sembrava geometria stantia era
+>   **`strokesIncludedInLayout` che conta anche lo stroke `OUTSIDE` dei figli** — e la
+>   controprova era in casa: `login`, già riconciliata, dava la stessa firma;
+> - il toggle a due passi **non è atomico dentro un'istanza**: 71 nodi sono rimasti a
+>   `FIXED`, 47 recuperati, e i restanti sono a resa invariata ma non annullabili, perché
+>   la baseline era **per sezione** e non per nodo.
+>
+> ### 2. La schermata successiva, col ciclo già rodato
+>
+> `login` era la più piccola. Il metodo che ha funzionato, in ordine: misure verticali dal
+> DOM → correzione al tier giusto → **cancello visivo a scala 1** → `tools/gate/differenza.py`
+> **a blocchi 8×8** (mai per pixel: l'antialiasing del testo dà il 9-15 % su pagine identiche)
+> → per ogni regione superstite, ritaglio e **campionamento dei pixel**, mai l'occhio.
+>
+> ### 3. Aperto, con la misura già pronta
+>
+> - le **158 righe miste** e le **cinque variabili di soglia** del censimento
+>   (`scratchpad/censimento-ricette-colonne.md`);
+> - **1.628 `maxWidth` letterali** sulle pagine d'esempio;
+> - superfici **per famiglia**: i due token di bordo che convivono, le ombre letterali di
+>   `outcome`·`pill-showcase`·`banner-campagna`, `Modal › dialog` interamente letterale, e le
+>   pagine non censite (Action, Data display, Input, Navigation, Template);
+> - `main-pills`: asse `breakpoint` **inerte** per `tone=default`, collasso 4 → 1;
+> - `SEGNALAZIONE-LIBRARY.md`, ora con due voci in più: la **geometria interna** del logo di
+>   header e del logo PosteID non combacia col kit.
+>
+> ### 4. Le tre regole che questa sessione ha pagato più care
+>
+> - **`strokesIncludedInLayout` è il `border-box` di Figma** — non emularlo col padding, e
+>   non usare `OUTSIDE`, che dà l'inchiostro giusto e la scatola corta di 2 (skill
+>   `figma-code-sync`, `api-traps.md`);
+> - **un bianco legato può essere sbagliato lo stesso**: il token giusto su una superficie
+>   che il kit non dipinge è un difetto che nessun censimento sui letterali trova;
+> - **una correzione che peggiora la misura va annullata, non difesa** — e lo *stato di
+>   partenza stampato è l'undo*.
 
 > ## 🛑 08/08 — il cancello visivo è STATO eseguito. Leggi questo prima di ogni altra cosa
 >
@@ -38,12 +91,42 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 > | **Icone social** | violazione vera: **5 glifi di marca su 6 sono VECTOR disegnati in questo file**, il sesto (`mail`) è un'istanza di main **remoto**. L'incoerenza fra fratelli è la prova. Diagnosi scritta nella descrizione di `.atoms/social-icons` (2993:2104) |
 > | **I letterali di layout** | la misura vera è **~420**, non 21.390: `boundVariables` non ha mai `cornerRadius`/`strokeWeight`. Dettaglio e conseguenze in **[`TOKEN-LAYOUT.md`](TOKEN-LAYOUT.md)** |
 >
+> ### 🔄 CAMBIO DI METODO (direttiva utente, 08/08) — vale da qui in avanti
+>
+> **Non più problemi trasversali: una schermata alla volta, e si va avanti solo quando
+> quella schermata corrisponde al kit.** Motivazione dell'utente: risolvendo pezzo per
+> pezzo alcune cose si sistemano anche altrove, e si impara di più.
+>
+> Resta valido correggere la causa **nel componente** quando lì sta — è proprio il
+> «si sistema anche su altro» — ma il giudice è la schermata: niente si dichiara chiuso
+> finché quella schermata non combacia alle **quattro bande**.
+>
+> **Cancello per schermata**, sei controlli: (1) numero di `<img>` e di blocchi costante
+> e uguale al kit; (2) stessi blocchi, stesso ordine; (3) geometria dal DOM contro
+> `absoluteRenderBounds`; (4) niente sbordamenti né ritagli; (5) testi verbatim e asset
+> giusti; (6) affiancamento a scala 1 alle quattro larghezze.
+>
+> **In corso: `login`** — misurata per intero, correzioni non ancora eseguite.
+> Tutto in [`scratchpad/schermata-login.md`](scratchpad/schermata-login.md).
+>
 > ### Che cosa resta aperto, in ordine
 >
-> 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3): nomi di componente
->    usati come etichetta utente (≥9 pagine), CTA «Acquista online» dove il kit dice
->    altro (≥8), blocco prezzo segnaposto (≥6), `/` spurio nel breadcrumb (≥7),
->    griglie che a xs non si impilano (≥6), note di sviluppo **stampate nella pagina**.
+> 1. **I dieci difetti a raggio più largo** (`GATE-VISIVO.md` §3). ⚠ **Aggiornato nel
+>    secondo giro dell'08/08 — le prime tre voci hanno cambiato stato, leggi §8 e §9
+>    prima di eseguire la lista:**
+>    - **voce 1** (badge del piede): non era un difetto, è un segnaposto dichiarato;
+>    - **voce 2** (icone social): **chiusa**. Violazione di sola *provenienza* — la
+>      metà dell'accusa che diceva «rese male» era falsa. Cinque segnaposto remoti al
+>      posto dei VECTOR locali; la palla passa a chi possiede la library esterna
+>      ([`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md));
+>    - **voce 3** (nomi di componente come etichetta): **misurata, e non è un difetto
+>      di pagina**. 1.564 rese da **80 sorgenti**: 74 sono il *default dei main* e 6
+>      sono override battuti a mano. Si corregge un tier più giù — 74 nodi invece di
+>      11 sezioni × 4 bande. Resta da **decidere le stringhe**, non da trovarle.
+>
+>    Restano intatte: CTA «Acquista online» dove il kit dice altro (≥8), blocco prezzo
+>    segnaposto (≥6), `/` spurio nel breadcrumb (≥7), griglie che a xs non si impilano
+>    (≥6), note di sviluppo **stampate nella pagina**.
 > 2. **I blocchi assenti** (§4): `menu` senza il pannello flyout, `bacheca-messaggio`
 >    senza il corpo del messaggio, `scheda-default` al 70-75 % con sei blocchi interi.
 > 3. **I componenti sbagliati** (§4): su `conti` e `carte` un pannello di login al

@@ -66,6 +66,114 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   primo cambio di contenuto. Gli strati decorativi (sfondi, pattern, pulsanti
   flottanti) stanno in `layoutPositioning: 'ABSOLUTE'` **dentro** un genitore
   auto-layout, non in un genitore senza layout.
+- **La superficie: una ricetta sola, e il `border-box` è una proprietà** (insegnata
+  dall'utente, 08/08 — non ri-derivare). Ogni pannello del file — card, `main-pills`,
+  `box-message`, `Tile`, banner — si stila **allo stesso modo**, sul nodo che dipinge:
+
+  | proprietà | portatore |
+  |---|---|
+  | bordo | `strokeAlign` **`INSIDE`** + **`strokesIncludedInLayout: true`** |
+  | spessore (4 lati) | `stroke/default` |
+  | colore | `semantic/elevation/responsive/border-color` (xs `#e2e2e6`, sm+ `#f3f3f3`) |
+  | fondo | `color/display/surface/default` |
+  | raggio | `radius/default` |
+  | ombra | stile d'effetto **`elevation/responsive`** (xs nessuna, sm+ `2,2 r8 s8` al 5%) |
+  | padding | `component/card/default/panel-padding` (16 xs / 24 sm+) |
+
+  Il **meccanismo** (perché `strokesIncludedInLayout` *è* il `border-box`, perché
+  `OUTSIDE` non lo è, la coppia incoerente e la geometria stantia) sta nella skill —
+  `figma-code-sync` §2 e `references/api-traps.md`: è metodo Figma, non una decisione di
+  questo file. Qui restano solo i **portatori** di questo progetto.
+
+  Stato: applicata a **88 pannelli su Containment**, **41 su Section** e alle 4 varianti
+  `tone=default` di `main-pills`. Esclusi finché non sono misurati i **controlli**
+  (`text-field/*`): in CSS sono border-box anche loro, ma non è noto con quale convenzione
+  siano state calibrate le loro scatole. Non ancora censite: Action, Data display, Input,
+  Navigation, Template. E due voci che chiedono una misura kit-side **per famiglia**, non
+  una passata: i due token di bordo che convivono (`semantic/elevation/responsive/border-color`
+  contro `color/display/border/default` costante — il kit dà `.panel-tile` costante, quindi
+  possono essere giusti entrambi) e le ombre letterali di `outcome`, `pill-showcase` e
+  `banner-campagna`, che ha i **suoi** `component/banner/campaign/elevation-*`.
+- **Come si fa il responsive su una griglia Bootstrap** (ricetta dell'utente, 08/08 —
+  non è un suggerimento, è il modo di lavorare di questo file):
+  1. **Card ed elementi di fascia: `FILL` in larghezza, `HUG` in altezza.** È il default,
+     e quasi sempre basta.
+  2. **Il limite lo dà il contenitore**, cioè il `container` — non l'elemento. Si mettono
+     limiti sull'elemento solo se servono davvero.
+  3. **Se le colonne sono pari, l'auto-layout fa da sé**: due si prendono 6+6, tre 4+4+4.
+     Lì non si tocca niente.
+  4. **Quando non sono pari, o non arrivano a 12, si gioca su `minWidth` / `maxWidth`.**
+  5. **Il `minWidth` è lo strumento del wrap**: stringendo il contenitore gli elementi si
+     impilano — ma **solo se il contenitore ha `layoutWrap: 'WRAP'`**. Senza WRAP il
+     `minWidth` non impila: sborda.
+
+  > **Corollario, pagato il 08/08**: impilare cambiando `layoutMode` a `VERTICAL` *sembra*
+  > funzionare — geometria identica, verifica verde — ma è un trucco **per banda**, che si
+  > rompe al primo cambio di larghezza e non dice niente sul perché. `HORIZONTAL` + `WRAP`
+  > + `minWidth` dà la stessa geometria **e** il comportamento. Sei righe convertite a
+  > delta zero.
+
+  **Quante variabili servono davvero** (censimento 08/08 su 202 file,
+  `tools/gate/censimento_ricette.py`, dati in `scratchpad/censimento-ricette-colonne.md`
+  — non ri-derivare): 380 righe con ≥2 colonne, **103 stabili** (nessuna variabile),
+  **119 che cambiano numero di colonne** con figli uguali (soglia di wrap) e **158
+  miste**, con figli di larghezza diversa, dove `FILL` è sbagliato per costruzione.
+  Delle 119, **cinque transizioni coprono il 92%** (`1/2/2/2` da sola il 55%).
+  Delle 158 miste, **122 a xs sono tutte `col-xs-12`**: le larghezze esplicite servono
+  solo da sm.
+
+  > **La soglia a xs non dipende dalla ricetta.** 118 righe su 119 impilano tutto a xs, e
+  > non per contenuto ma per aritmetica di banda: due mezze colonne chiedono
+  > `2×360+24 = 744` contro un tetto xs di **743**. Quindi il valore xs di ogni variabile
+  > di wrap è `tech/grid/width/content/col-6`, sempre; cambia solo il valore da sm.
+
+  > **Un censimento serve tanto a dire dove lavorare quanto a dire dove NON lavorare.**
+  > Il numero che ha spostato la stima non è 380 ma **103**: più di una riga su quattro
+  > non chiede niente, e senza censimento le avrei toccate tutte.
+- **L'equalizzazione delle altezze del kit è JavaScript, e a xs è SPENTA** (misurato
+  08/08, `utilita.js:315` `doEqualize`). Fatti da non ri-derivare:
+  - pareggia **tutti gli elementi del selettore insieme**, non per riga visiva; lo
+    scoping lo fanno le classi **numerate** (`equalize-group-1`, `-2`, … `equalize-wrap-N`),
+    che `equalizeCycle(contenitore, figlio)` scorre una per una;
+  - scrive **`min-height`**, non `height` — salvo `equalize-height`, che scrive anche
+    l'altezza;
+  - **a xs si disattiva**: `min-height: auto` a meno di `equalize-forced`,
+    `equalize-height-forced` o di un antenato `content-overflow`.
+  - Prova: a 414 il `min-height` calcolato è **`0px`** su tutti i gruppi, e su
+    `scheda-default` `equalize-wrap-3` rende **684/330/328** — altezze diverse.
+    A 768 e 1200 lo stesso gruppo porta `min-height` pari al massimo.
+
+  **In Figma** si riproduce con `layoutSizingVertical: 'FILL'` **sui figli** —
+  `counterAxisAlignItems` non accetta `STRETCH`, lo stiramento si chiede al figlio.
+
+  > **Il conflitto con il `WRAP` è più stretto di quanto sembri**: a xs, cioè dove
+  > serve il wrap, l'equalizzazione **non c'è**, quindi i figli vanno in `HUG` e i due
+  > meccanismi non si incontrano. L'incompatibilità vera resta solo per un gruppo che
+  > **va a capo da sm in su**: lì Figma pareggia **per riga**, il kit **per gruppo**.
+
+  **Il limite resta, ma in questo kit non morde — misurato l'08/08, zero casi.** Il
+  conto sta in `scratchpad/censimento-ricette-colonne.md`; qui la forma. Ci sono **due**
+  famiglie di equalizzazione, e il sorgente lo dice (`utilita.js:358`:
+  *«ciclo equalize su elementi di una stessa riga»*):
+  - i **14 scope numerati** passati a `equalizeCycle` (`start-script.js:20-33`) sono
+    **per riga per convenzione dell'autore** — e la convenzione regge: su tutto il kit,
+    **zero** scope numerati hanno i membri su più di una linea visiva da sm in su. Lì il
+    per-riga di Figma non è un'approssimazione, è la stessa cosa;
+  - i **4 selettori globali** (`.equalize`, `-1`, `-2`, `-3`, `start-script.js:14-17`)
+    non hanno scoping. Attraversano più di una `.row` in **2 file soli**, e uno dei due
+    (`login`) le ha comunque **affiancate** (`col-sm-6` + `col-sm-6` = una linea).
+
+  > **L'unico caso davvero non riproducibile non è un conflitto col wrap: è di
+  > annidamento.** In `pills-light-posteid.html` `.equalize-1` sta su tre elementi, e il
+  > terzo (`btn-container`) è **discendente** del secondo (`col-sm-9`). Pareggiare un
+  > box con un proprio discendente non si fa con `FILL` a nessun breakpoint. È il blocco
+  > extra-service, cioè la pillola aperta di `login`: da misurare lì.
+
+  > **Un antenato può stare fuori dalla finestra che stai leggendo.** Avevo dedotto dal
+  > selettore che le 11 card comparison di `scheda-default` non fossero un carosello
+  > («manca l'antenato `.slick-h-scroll`») e ne avevo fatto l'unico conflitto rimasto:
+  > il DOM dice `slick-initialized`, **una linea sola a tutte e quattro le larghezze**.
+  > L'antenato era a riga 328 e la mia finestra partiva da 336.
 - **Ordine della tavola, sempre, prima di chiudere un giro** (passo 4 del ciclo,
   ed è il passo che salto): se una scrittura cambia una dimensione, la fila sotto
   va ricollocata. Il controllo è a **due livelli — dentro la section e sulla
