@@ -377,6 +377,39 @@ Le misure e le focus area di ciascuna famiglia stanno nelle tabelle qui sopra (�
 soggetto — prendono il segnaposto **senza** contorno: non c'è niente da garantire, perché
 l'immagine scala intera.
 
+## ⚠ STATO DA RIPARARE — segnaposto applicati a tutto, esempi rotti in parte (09/08)
+
+**Fatto**: 148 riempimenti immagine dentro i main convertiti in segnaposto grigi `#E2E2E6` col
+nome che porta la specifica — 91 su Containment, 55 su Section, 2 su Input (più gli 8 che erano
+già segnaposto). Prima, 669 riempimenti sono stati «fissati» come override sui 156 frame di
+pagina.
+
+**Due difetti, entrambi da correggere prima di andare avanti.**
+
+1. **Circa 136 nodi sulle pagine d'esempio hanno perso l'immagine** e mostrano il grigio
+   (misurato su un campione di 39 frame su 156: 34 grigi contro 121 con immagine). La causa è
+   che **assegnare a `fills` un valore identico a quello ereditato non crea un override**: il
+   passo di «fissaggio» ha toccato 643 nodi ma su ~149 non ha lasciato traccia, e quando il
+   main è diventato grigio quei nodi lo hanno seguito. *Un no-op non è una scrittura.* Il
+   fissaggio va fatto assegnando un valore **distinguibile** (per esempio ricostruendo il paint
+   da zero con `{type:'IMAGE', scaleMode, imageHash}`), oppure verificando l'override con
+   `instance.overrides` invece di darlo per fatto.
+
+   **Come si ripara**: gli hash non sono persi. Il nome dei nodi grigi contiene ancora il nome
+   dell'asset (`SEGNAPOSTO — cards-picture-01a 160x280 · …`), e le pagine che l'immagine ce
+   l'hanno ancora danno la corrispondenza **nome → paint**. Si costruisce la mappa dalle prime,
+   la si applica ai secondi, si rimette il nome originale. Il primo tentativo è andato in
+   **timeout** su 156 frame in una chiamata sola: va spezzato in quarti come il fissaggio
+   (`i % 4 === PARTE`).
+
+2. **I layer non sono differenziati.** Card Trendy ha **due** asset — `soggetto` 520x360 e
+   `background` 1138x1138 — e con un grigio unico non si distinguono a colpo d'occhio; lo
+   stesso vale per Detailed BG (estesa/verticale) e Picture (orizzontale/estesa/verticale). Il
+   nome li distingue, la resa no. Serve **un grigio per ruolo** (per esempio background più
+   scuro del soggetto) e, dove il documento la dichiara, **la focus area disegnata dentro** —
+   che era la richiesta esplicita dell'utente. Il disegno della focus area richiede il booleano
+   di componente descritto sopra, altrimenti il contorno finisce sopra la foto vera.
+
 ## Domande aperte verso chi possiede il documento
 
 1. **Card Picture verticale: focus area a `X 204` su un asset largo 160** (p.40). O è un
