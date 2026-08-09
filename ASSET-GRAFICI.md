@@ -465,7 +465,21 @@ uno per **hash distinto** trovato nelle pagine d'esempio, ciascuno con l'immagin
 proporzionale, il nome, le misure native e **il numero di usi**, ordinati per numero di usi
 decrescente. È il posto dove le foto vere vivono adesso che i componenti portano un segnaposto.
 
-**Da aggiungere: gli asset del kit non ancora in Figma.** Elenco pronto in
+**Caricati i primi 24**: tutto `core/img/bg` tranne `bg-sostenibilita.webp`, che va inviato col
+**content-type esplicito** (`curl -F` indovina dall'estensione e su `.webp` manda
+`application/octet-stream`, che il server rifiuta). Stanno nel blocco `core/img/bg — pattern e
+sfondi`, ordinati per nome, ciascuno con misure native.
+
+> **Figma deduplica le immagini per contenuto.** Ricaricare `bg-pattern-abstract-04.png` ha
+> restituito **lo stesso `imageHash` già nel file**: il caricamento è **idempotente**, quindi
+> ripeterlo non crea copie e non rompe i legami esistenti.
+
+> **E gli asset «persi» non lo erano.** `bg-circle-source.png` ha restituito `d0c172c2…`, cioè
+> esattamente l'hash del `circle` di Concept A che la conversione di massa aveva cancellato
+> dalle pagine. **La via di recupero è il ri-caricamento dal repo**, ed è più veloce e più
+> verificabile che inseguire l'hash dentro il file — come era stato ipotizzato, ora è provato.
+
+**Restano da aggiungere: gli altri asset del kit.** Elenco pronto in
 `scratchpad/kit-asset-foto.json` — **103 file**, con nome, misure native e percorso:
 
 | cartella | n |
