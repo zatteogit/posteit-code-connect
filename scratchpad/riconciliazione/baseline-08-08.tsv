@@ -1,0 +1,165 @@
+sezione	id	frame	w	h	layoutMode	primaryAxisSizingMode
+Assistenza	12704:75321	assistenza-home — xs	414	5189	VERTICAL	AUTO
+Assistenza	12704:75412	assistenza-home — sm	768	3767	VERTICAL	AUTO
+Assistenza	12704:75503	assistenza-home — md	1024	3579	VERTICAL	AUTO
+Assistenza	12602:25249	assistenza-home — lg	1200	3435	VERTICAL	AUTO
+Assistenza	12704:75594	assistenza-chiamaci — xs	414	3136	VERTICAL	AUTO
+Assistenza	12704:75656	assistenza-chiamaci — sm	768	2600	VERTICAL	AUTO
+Assistenza	12704:75718	assistenza-chiamaci — md	1024	2836	VERTICAL	AUTO
+Assistenza	12602:25256	assistenza-chiamaci — lg	1200	2836	VERTICAL	AUTO
+Assistenza	12704:75780	assistenza-recupero-credenziali — xs	414	1283	VERTICAL	AUTO
+Assistenza	12704:75808	assistenza-recupero-credenziali — sm	768	1075	VERTICAL	AUTO
+Assistenza	12704:75836	assistenza-recupero-credenziali — md	1024	1089	VERTICAL	AUTO
+Assistenza	12602:25263	assistenza-recupero-credenziali — lg	1200	1101	VERTICAL	AUTO
+Cerca	12704:56478	cerca — xs	414	1848.03	VERTICAL	AUTO
+Cerca	12704:56516	cerca — sm	768	1645	VERTICAL	AUTO
+Cerca	12704:56554	cerca — md	1024	1825	VERTICAL	AUTO
+Cerca	12603:27578	cerca — lg	1200	1691	VERTICAL	AUTO
+Cerca	12704:56592	cerca-mappa — xs	414	1337	VERTICAL	AUTO
+Cerca	12704:56646	cerca-mappa — sm	768	1537	VERTICAL	AUTO
+Cerca	12704:56700	cerca-mappa — md	1024	1709	VERTICAL	AUTO
+Cerca	12603:27797	cerca-mappa — lg	1200	1729	VERTICAL	AUTO
+Cerca	12704:56754	cerca-mappa-risultati — xs	414	1787	VERTICAL	AUTO
+Cerca	12704:56783	cerca-mappa-risultati — sm	768	1793	VERTICAL	AUTO
+Cerca	12704:56812	cerca-mappa-risultati — md	1024	1965	VERTICAL	AUTO
+Cerca	12603:28016	cerca-mappa-risultati — lg	1200	1513	VERTICAL	AUTO
+Cerca	12704:56841	cerca-risultati — xs	414	4097	VERTICAL	AUTO
+Cerca	12704:56884	cerca-risultati — sm	768	2721	VERTICAL	AUTO
+Cerca	12704:56927	cerca-risultati — md	1024	2737	VERTICAL	AUTO
+Cerca	12603:28235	cerca-risultati — lg	1200	2783	VERTICAL	AUTO
+Cerca	12704:56970	cerca-risultati-luoghi — xs	414	1935	VERTICAL	AUTO
+Cerca	12704:57007	cerca-risultati-luoghi — sm	768	1753	VERTICAL	AUTO
+Cerca	12704:57044	cerca-risultati-luoghi — md	1024	1901	VERTICAL	AUTO
+Cerca	12603:28454	cerca-risultati-luoghi — lg	1200	1927	VERTICAL	AUTO
+Cerca	12704:57081	cerca-spedizioni — xs	414	5347	VERTICAL	AUTO
+Cerca	12704:57251	cerca-spedizioni — sm	768	4209	VERTICAL	AUTO
+Cerca	12704:57421	cerca-spedizioni — md	1024	4165	VERTICAL	AUTO
+Cerca	12603:28673	cerca-spedizioni — lg	1200	4239	VERTICAL	AUTO
+Form	12704:164906	xs — 414	2550	3007	HORIZONTAL	AUTO
+Form	12704:164907	sm — 768	4320	2173	HORIZONTAL	AUTO
+Form	12704:164908	md — 1024	5600	2169	HORIZONTAL	AUTO
+Form	12602:24226	lg — 1334	7150	2180	HORIZONTAL	AUTO
+Gamma prodotto	12603:44883	gamma · Gamma prodotto — lg	1334	3987	VERTICAL	AUTO
+Gamma prodotto	12704:65687	gamma · Gamma prodotto — xs	414	6282	VERTICAL	AUTO
+Gamma prodotto	12704:82439	gamma · Gamma prodotto — sm	768	4289	VERTICAL	AUTO
+Gamma prodotto	12704:92132	gamma · Gamma prodotto — md	1024	4213	VERTICAL	AUTO
+Gestione appuntamenti	12704:137780	appuntamenti-home — xs	414	2059	VERTICAL	AUTO
+Gestione appuntamenti	12704:137748	appuntamenti-home — sm	768	1209	VERTICAL	AUTO
+Gestione appuntamenti	12704:137716	appuntamenti-home — md	1024	1187	VERTICAL	AUTO
+Gestione appuntamenti	12634:52649	appuntamenti-home — lg	1334	1183	VERTICAL	AUTO
+Homepage	12603:56132	home · Homepage — lg	1334	6629	VERTICAL	AUTO
+Homepage	12704:65514	home · Homepage — xs	414	11483.03	VERTICAL	AUTO
+Homepage	12704:82266	home · Homepage — sm	768	7274	VERTICAL	AUTO
+Homepage	12704:91959	home · Homepage — md	1024	6999	VERTICAL	AUTO
+Homepage	12603:38441	banner · Homepage con banner — lg	1334	804	VERTICAL	AUTO
+Homepage	12704:65607	banner · Homepage con banner — xs	414	877	VERTICAL	AUTO
+Homepage	12704:82359	banner · Homepage con banner — sm	768	804	VERTICAL	AUTO
+Homepage	12704:92052	banner · Homepage con banner — md	1024	804	VERTICAL	AUTO
+Homepage	12602:23827	menu · Scheda prodotto Concept B — lg	1334	1869	VERTICAL	AUTO
+Homepage	12704:65624	menu · Scheda prodotto Concept B — xs	414	2425	VERTICAL	AUTO
+Homepage	12704:82376	menu · Scheda prodotto Concept B — sm	768	1719	VERTICAL	AUTO
+Homepage	12704:92069	menu · Scheda prodotto Concept B — md	1024	1891	VERTICAL	AUTO
+Hub content	12704:163016	hub-indice — xs	414	2786.64	VERTICAL	AUTO
+Hub content	12704:162988	hub-indice — sm	768	1583.06	VERTICAL	AUTO
+Hub content	12704:162960	hub-indice — md	1024	1785.7	VERTICAL	AUTO
+Hub content	12634:52210	hub-indice — lg	1334	1814.53	VERTICAL	AUTO
+Hub content	12704:162902	hub-scheda — xs	414	3361	VERTICAL	AUTO
+Hub content	12704:162844	hub-scheda — sm	768	2925	VERTICAL	AUTO
+Hub content	12704:162786	hub-scheda — md	1024	2985	VERTICAL	AUTO
+Hub content	12634:52429	hub-scheda — lg	1334	2945	VERTICAL	AUTO
+Landing e Iniziative	12704:170001	landing — xs	414	11650.08	VERTICAL	AUTO
+Landing e Iniziative	12704:169872	landing — sm	768	6060	VERTICAL	AUTO
+Landing e Iniziative	12704:169743	landing — md	1024	5870	VERTICAL	AUTO
+Landing e Iniziative	12634:52797	landing — lg	1334	5606	VERTICAL	AUTO
+Landing e Iniziative	12704:169614	premium — xs	414	11926.08	VERTICAL	AUTO
+Landing e Iniziative	12704:169485	premium — sm	768	6326	VERTICAL	AUTO
+Landing e Iniziative	12704:169356	premium — md	1024	6290	VERTICAL	AUTO
+Landing e Iniziative	12634:52907	premium — lg	1334	6026	VERTICAL	AUTO
+Landing e Iniziative	12704:165016	posteid — xs	414	1159	VERTICAL	AUTO
+Landing e Iniziative	12704:164990	posteid — sm	768	915	VERTICAL	AUTO
+Landing e Iniziative	12704:164964	posteid — md	1024	781	VERTICAL	AUTO
+Landing e Iniziative	12634:53089	posteid — lg	1334	793	VERTICAL	AUTO
+Landing e Iniziative	12704:164947	milano-cortina — xs	414	1722.44	VERTICAL	AUTO
+Landing e Iniziative	12704:164930	milano-cortina — sm	768	1669.44	VERTICAL	AUTO
+Landing e Iniziative	12704:164913	milano-cortina — md	1024	1435	VERTICAL	AUTO
+Landing e Iniziative	12634:53199	milano-cortina — lg	1334	1435	VERTICAL	AUTO
+Login	12704:75864	login — xs	414	1445	VERTICAL	AUTO
+Login	12704:75922	login — sm	768	1295	VERTICAL	AUTO
+Login	12704:75980	login — md	1024	1309	VERTICAL	AUTO
+Login	12602:25242	login — lg	1200	1285	VERTICAL	AUTO
+MyPoste	12704:164910	xs — 414	3084	4215	HORIZONTAL	AUTO
+MyPoste	12704:164911	sm — 768	5208	3694	HORIZONTAL	AUTO
+MyPoste	12704:164912	md — 1024	6744	2896	HORIZONTAL	AUTO
+MyPoste	12602:25330	lg — 1334	8604	2794	HORIZONTAL	AUTO
+Pagina Brand	12603:55863	brand · Pagina Brand — lg	1334	8006	VERTICAL	AUTO
+Pagina Brand	12704:65771	brand · Pagina Brand — xs	414	11327.03	VERTICAL	AUTO
+Pagina Brand	12704:82523	brand · Pagina Brand — sm	768	10580	VERTICAL	AUTO
+Pagina Brand	12704:92216	brand · Pagina Brand — md	1024	9320	VERTICAL	AUTO
+Scheda prodotto	12616:41458	a01 · Concept A (Elenco) — xs	414	2359	VERTICAL	AUTO
+Scheda prodotto	12616:41402	a01 · Concept A (Elenco) — sm	768	1849	VERTICAL	AUTO
+Scheda prodotto	12616:41346	a01 · Concept A (Elenco) — md	1024	2011	VERTICAL	AUTO
+Scheda prodotto	12583:40	a01 · Concept A (Elenco) — lg	1334	2015	VERTICAL	AUTO
+Scheda prodotto	12627:27378	a02 · Concept A (Elenco, no prezzo) — xs	414	2395	VERTICAL	AUTO
+Scheda prodotto	12627:27322	a02 · Concept A (Elenco, no prezzo) — sm	768	1719	VERTICAL	AUTO
+Scheda prodotto	12627:27266	a02 · Concept A (Elenco, no prezzo) — md	1024	1913	VERTICAL	AUTO
+Scheda prodotto	12598:503	a02 · Concept A (Elenco, no prezzo) — lg	1334	1915	VERTICAL	AUTO
+Scheda prodotto	12627:27546	a03 · Concept A (Tabella) — xs	414	2431	VERTICAL	AUTO
+Scheda prodotto	12627:27490	a03 · Concept A (Tabella) — sm	768	1755	VERTICAL	AUTO
+Scheda prodotto	12627:27434	a03 · Concept A (Tabella) — md	1024	1973	VERTICAL	AUTO
+Scheda prodotto	12598:559	a03 · Concept A (Tabella) — lg	1334	1967	VERTICAL	AUTO
+Scheda prodotto	12627:27714	a04 · Concept A (Base) — xs	414	2255	VERTICAL	AUTO
+Scheda prodotto	12627:27658	a04 · Concept A (Base) — sm	768	1579	VERTICAL	AUTO
+Scheda prodotto	12627:27602	a04 · Concept A (Base) — md	1024	1769	VERTICAL	AUTO
+Scheda prodotto	12598:615	a04 · Concept A (Base) — lg	1334	1771	VERTICAL	AUTO
+Scheda prodotto	12627:27882	a05 · Concept A (Boxed) — xs	414	2325	VERTICAL	AUTO
+Scheda prodotto	12627:27826	a05 · Concept A (Boxed) — sm	768	1669	VERTICAL	AUTO
+Scheda prodotto	12627:27770	a05 · Concept A (Boxed) — md	1024	1887	VERTICAL	AUTO
+Scheda prodotto	12598:671	a05 · Concept A (Boxed) — lg	1334	1881	VERTICAL	AUTO
+Scheda prodotto	12627:28064	a06 · Concept A (Promo) — xs	414	2445	VERTICAL	AUTO
+Scheda prodotto	12627:28001	a06 · Concept A (Promo) — sm	768	1773	VERTICAL	AUTO
+Scheda prodotto	12627:27938	a06 · Concept A (Promo) — md	1024	1961	VERTICAL	AUTO
+Scheda prodotto	12598:727	a06 · Concept A (Promo) — lg	1334	1963	VERTICAL	AUTO
+Scheda prodotto	12627:28253	b01 · Concept B (Elenco) — xs	414	2463	VERTICAL	AUTO
+Scheda prodotto	12627:28190	b01 · Concept B (Elenco) — sm	768	1773	VERTICAL	AUTO
+Scheda prodotto	12627:28127	b01 · Concept B (Elenco) — md	1024	1985	VERTICAL	AUTO
+Scheda prodotto	12598:783	b01 · Concept B (Elenco) — lg	1334	1939	VERTICAL	AUTO
+Scheda prodotto	12627:28442	b02 · Concept B (Elenco, no prezzo) — xs	414	2417	VERTICAL	AUTO
+Scheda prodotto	12627:28379	b02 · Concept B (Elenco, no prezzo) — sm	768	1719	VERTICAL	AUTO
+Scheda prodotto	12627:28316	b02 · Concept B (Elenco, no prezzo) — md	1024	1937	VERTICAL	AUTO
+Scheda prodotto	12598:839	b02 · Concept B (Elenco, no prezzo) — lg	1334	1915	VERTICAL	AUTO
+Scheda prodotto	12627:28621	b03 · Concept B (Tabella) — xs	414	2429	VERTICAL	AUTO
+Scheda prodotto	12627:28563	b03 · Concept B (Tabella) — sm	768	1755	VERTICAL	AUTO
+Scheda prodotto	12627:28505	b03 · Concept B (Tabella) — md	1024	1973	VERTICAL	AUTO
+Scheda prodotto	12598:895	b03 · Concept B (Tabella) — lg	1334	1967	VERTICAL	AUTO
+Scheda prodotto	12627:28795	b04 · Concept B (Boxed) — xs	414	2351	VERTICAL	AUTO
+Scheda prodotto	12627:28737	b04 · Concept B (Boxed) — sm	768	1697	VERTICAL	AUTO
+Scheda prodotto	12627:28679	b04 · Concept B (Boxed) — md	1024	1901	VERTICAL	AUTO
+Scheda prodotto	12598:951	b04 · Concept B (Boxed) — lg	1334	1881	VERTICAL	AUTO
+Scheda prodotto	12627:28969	b05 · Concept B (Base) — xs	414	2225	VERTICAL	AUTO
+Scheda prodotto	12627:28911	b05 · Concept B (Base) — sm	768	1675	VERTICAL	AUTO
+Scheda prodotto	12627:28853	b05 · Concept B (Base) — md	1024	1901	VERTICAL	AUTO
+Scheda prodotto	12598:1007	b05 · Concept B (Base) — lg	1334	1875	VERTICAL	AUTO
+Scheda prodotto e supporto	12602:24388	scheda-default · Scheda prodotto — lg	1334	7857.35	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:65870	scheda-default · Scheda prodotto — xs	414	10410.76	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:82622	scheda-default · Scheda prodotto — sm	768	8348.21	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:92315	scheda-default · Scheda prodotto — md	1024	8084.91	VERTICAL	AUTO
+Scheda prodotto e supporto	12602:24601	approfondimento · Approfondimento — lg	1334	2335	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:66064	approfondimento · Approfondimento — xs	414	2445	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:82816	approfondimento · Approfondimento — sm	768	2173	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:92509	approfondimento · Approfondimento — md	1024	2349	VERTICAL	AUTO
+Scheda prodotto e supporto	12602:24814	documentale · Documentale — lg	1334	1708.6	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:66123	documentale · Documentale — xs	414	1694.6	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:82875	documentale · Documentale — sm	768	1504.6	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:92568	documentale · Documentale — md	1024	1732.6	VERTICAL	AUTO
+Scheda prodotto e supporto	12602:25027	glossario · Glossario — lg	1334	1668	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:66176	glossario · Glossario — xs	414	2232	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:82928	glossario · Glossario — sm	768	1640	VERTICAL	AUTO
+Scheda prodotto e supporto	12704:92621	glossario · Glossario — md	1024	1704	VERTICAL	AUTO
+Servizi online	12704:155732	serv-online-pagamenti — xs	414	4897.03	VERTICAL	AUTO
+Servizi online	12704:155666	serv-online-pagamenti — sm	768	2990	VERTICAL	AUTO
+Servizi online	12704:155600	serv-online-pagamenti — md	1024	3066	VERTICAL	AUTO
+Servizi online	12616:43090	serv-online-pagamenti — lg	1334	2936	VERTICAL	AUTO
+Servizi online	12704:155530	serv-online-spedizioni — xs	414	4977.03	VERTICAL	AUTO
+Servizi online	12704:155460	serv-online-spedizioni — sm	768	3512	VERTICAL	AUTO
+Servizi online	12704:155390	serv-online-spedizioni — md	1024	3238	VERTICAL	AUTO
+Servizi online	12616:43398	serv-online-spedizioni — lg	1334	3132	VERTICAL	AUTO

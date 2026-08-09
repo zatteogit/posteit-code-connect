@@ -1,0 +1,258 @@
+[
+ {
+  "nome": "home",
+  "larghezza": 414,
+  "fermato": "ok in 1 giri | slide correnti 0,0,0,0,0",
+  "doc": 6203,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 5590.97
+  },
+  "footer": {
+   "h": 516
+  },
+  "nImg": 24,
+  "nContent": 9,
+  "blocchi": [
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 665
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 770
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "id": "content-main",
+    "h": 566
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 514.97
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 984
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 736
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 222
+   },
+   {
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "h": 645
+   }
+  ]
+ },
+ {
+  "nome": "home",
+  "larghezza": 768,
+  "fermato": "ok in 1 giri | slide correnti 0,0,0,0,0",
+  "doc": 5070,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 4520
+  },
+  "footer": {
+   "h": 442
+  },
+  "nImg": 24,
+  "nContent": 9,
+  "blocchi": [
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 442
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 664
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "id": "content-main",
+    "h": 574
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 790
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 146
+   },
+   {
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "h": 605
+   }
+  ]
+ },
+ {
+  "nome": "home",
+  "larghezza": 1024,
+  "fermato": "ok in 1 giri | slide correnti 0,0,0,0,0",
+  "doc": 5383,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 4679
+  },
+  "footer": {
+   "h": 596
+  },
+  "nImg": 24,
+  "nContent": 9,
+  "blocchi": [
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 556
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "id": "content-main",
+    "h": 626
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 790
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 146
+   },
+   {
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "h": 699
+   }
+  ]
+ },
+ {
+  "nome": "home",
+  "larghezza": 1334,
+  "fermato": "ok in 1 giri | slide correnti 0,0,0,0,0",
+  "doc": 4877,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 4173
+  },
+  "footer": {
+   "h": 596
+  },
+  "nImg": 24,
+  "nContent": 9,
+  "blocchi": [
+   {
+    "cls": "content display-pop content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 538
+   },
+   {
+    "cls": "content display-pop content-multiwrap content-multiwrap-pattern pattern-02 mosaic-content",
+    "id": "content-main",
+    "h": 592
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 408
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 360
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 146
+   },
+   {
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "h": 627
+   }
+  ]
+ }
+]

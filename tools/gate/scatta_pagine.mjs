@@ -17,7 +17,16 @@
 // LA CARTELLA È STABILE E GLI SCATTI SI RIUSANO. Il kit non cambia fra un giro e
 // l'altro: di default lo script SALTA i file già presenti. `--rifai` li rifà.
 //
-// USO: node tools/gate/scatta_pagine.mjs [--out=DIR] [--pagine=a,b] [--larghezze=414,768] [--rifai]
+// `--fermo` RENDE LO SCATTO DETERMINISTICO, e serve a confrontarlo con Figma.
+// Alcune parti del kit non hanno una posa: le bollicine di
+// `.animation-objgroup` girano con `animate-DownUp 25s linear INFINITE`, e
+// l'hero è uno slick in autoplay. Uno scatto senza `--fermo` ne fotografa UN
+// FOTOGRAMMA, diverso a ogni corsa e a ogni larghezza: confrontarlo con un file
+// di design statico misura il caso. Con `--fermo` le animazioni e le
+// transizioni sono spente (a riposo le bollicine stanno a `bottom: -180px`,
+// cioè fuori dalla banda) e il carosello è fissato sulla slide 0.
+//
+// USO: node tools/gate/scatta_pagine.mjs [--out=DIR] [--pagine=a,b] [--larghezze=414,768] [--rifai] [--fermo]
 import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
@@ -28,6 +37,7 @@ const PORTA = 8177
 const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
 const OUT = arg('out', join(ROOT, 'scratchpad', 'kit-render'))
 const RIFAI = process.argv.includes('--rifai')
+const FERMO = process.argv.includes('--fermo')
 const LISTA = arg('lista', join(ROOT, 'scratchpad', 'pagine.tsv'))
 const SOLO = arg('pagine', '') ? arg('pagine', '').split(',') : null
 const LARG = (arg('larghezze', '414,768,1024,1334')).split(',').map(Number)
@@ -63,16 +73,63 @@ for (const [nome, path] of pagine) {
     if (!RIFAI && existsSync(join(OUT, `${nome}-${L}.png`))) continue
     const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
     try {
+      if (FERMO) {
+        // `loading=eager` PRIMA del parse: cosi' le immagini pigre caricano
+        // senza doverle portare in viewport, e lo scroll — che su questo kit
+        // muove l'hero (`hero-h-scroll` reagisce allo scroll di pagina e a 414
+        // lasciava il carosello sulla slide 1) — non serve piu'.
+        await pg.addInitScript(() => {
+          Object.defineProperty(HTMLImageElement.prototype, 'loading', { get: () => 'eager', set() {} })
+        })
+      }
       await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
-      // lazy → eager, poi scorro tutta la pagina e torno in cima (uno screenshot
-      // fullPage non fa scattare da solo gli osservatori di intersezione)
       await pg.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' }))
-      await pg.evaluate(async () => {
-        const h = document.body.scrollHeight
-        for (let y = 0; y < h; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)) }
-        window.scrollTo(0, 0)
-        document.querySelectorAll('*').forEach(n => { n.scrollTop = 0; n.scrollLeft = 0 })
-      })
+      if (!FERMO) {
+        // lazy → eager, poi scorro tutta la pagina e torno in cima (uno screenshot
+        // fullPage non fa scattare da solo gli osservatori di intersezione)
+        await pg.evaluate(async () => {
+          const h = document.body.scrollHeight
+          for (let y = 0; y < h; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 40)) }
+          window.scrollTo(0, 0)
+          document.querySelectorAll('*').forEach(n => { n.scrollTop = 0; n.scrollLeft = 0 })
+        })
+      }
+      let fermato = null
+      if (FERMO) {
+        // PRIMA il carosello, POI le animazioni: slick torna alla slide 0
+        // ascoltando la fine della transizione, e con `transition:none` non
+        // arriva mai — a 414 restava sulla slide 1 e lo scatto mostrava un'altra
+        // offerta. L'ordine inverso e' un no-op silenzioso.
+        // Un `slickGoTo` chiamato mentre una transizione e' in volo viene
+        // scavalcato da quella: a 414 la slide finiva a 1. Si insiste finche'
+        // non e' ferma sulla 0.
+        fermato = await pg.evaluate(async () => {
+          const $ = window.jQuery || window.$
+          if (!$) return 'jQuery assente'
+          const el = $('.slick-initialized')
+          if (!el.length) return 'nessun carosello'
+          const attesa = ms => new Promise(r => setTimeout(r, ms))
+          let giri = 0
+          for (; giri < 8; giri++) {
+            el.each(function () { try { $(this).slick('slickPause'); $(this).slick('slickGoTo', 0, true) } catch (e) {} })
+            await attesa(400)
+            const fermi = [...document.querySelectorAll('.slick-initialized')].every(s => {
+              const a = s.querySelector('.slick-slide.slick-current')
+              return !a || a.getAttribute('data-slick-index') === '0'
+            })
+            if (fermi) return 'ok in ' + (giri + 1) + ' giri'
+          }
+          return 'non fermato in ' + giri + ' giri'
+        })
+        await pg.waitForTimeout(400)
+        await pg.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })
+        await pg.waitForTimeout(300)
+        // verifica: la posa dev'essere la slide 0, altrimenti lo scatto non e' riproducibile
+        const attive = await pg.evaluate(() => [...document.querySelectorAll('.slick-initialized')]
+          .map(s => { const a = s.querySelector('.slick-slide.slick-current'); return a ? a.getAttribute('data-slick-index') : '?' }).join(','))
+        fermato += ' | slide correnti ' + attive
+        if (/[^0,?]/.test(attive)) throw new Error('--fermo: carosello non sulla slide 0 (' + attive + ')')
+      }
       await pg.waitForTimeout(600)
       const misure = await pg.evaluate(() => {
         const q = s => document.querySelector(s)
@@ -89,7 +146,7 @@ for (const [nome, path] of pagine) {
         }
       })
       await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true })
-      esito.push({ nome, larghezza: L, ...misure })
+      esito.push({ nome, larghezza: L, fermato, ...misure })
       process.stderr.write(`${nome} @${L} h=${misure.doc}\n`)
     } catch (e) {
       esito.push({ nome, larghezza: L, errore: e.message })

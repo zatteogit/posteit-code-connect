@@ -1145,6 +1145,263 @@ variante, nella pagina è il contenitore di composizione.
   perché a sbordare è un **figlio**, non l'ombra — e sono le piste dei caroselli, dove
   i vetrini sbordano per contratto.
 
+## La riconciliazione delle 50 pagine, eseguita (08/08) — `scratchpad/riconciliazione/`
+
+Chiuso il passo 1 lasciato dalla sessione `login` («le mains sono cresciute di 2 con la
+ricetta della superficie, ho riconciliato solo `login`»). Giro `FIXED → AUTO` dal basso
+verso l'alto su **~18.800 frame** auto-layout, su tutti i **164 frame di pagina**.
+Esito: **148 fermi, 16 mossi, tutti in accorciamento, tutti multipli di 24** (somma
+−3048), concentrati su **cinque pagine**: `brand` (−912 a sm e md), `gamma`,
+`cerca-risultati`, `menu`, `scheda-default`. Tabella, prove e comandi nel
+[`RAPPORTO.md`](scratchpad/riconciliazione/RAPPORTO.md); baseline e stato finale nei due
+TSV accanto — **il baseline è l'undo**.
+
+> **Il rilevatore che ha funzionato non misura niente: scrive e guarda se qualcosa si
+> muove.** Tre censimenti di «geometria stantia» sono falliti prima, e tutti e tre perché
+> misuravano una quantità che dipende da altro: l'altezza naturale contro la dichiarata
+> (un figlio `FILL` o `SPACE_BETWEEN` la rende priva di senso), la stessa sul solo asse
+> verticale (una cella Bootstrap **fissa per scelta** non è stantia), l'istanza contro il
+> main (**i main rendono al modo di default della collection**, quindi metà delle
+> differenze sono responsive). Ogni volta il controllo — `login`, già riconciliata — ha
+> smentito il rilevatore prima che producesse una lista di lavori.
+
+> **Due pagine su cinquanta non sono un campione, sono un aneddoto.** Le prime due
+> provate (259 frame) non si sono mosse di un pixel e stavo per dichiarare l'intero passo
+> un no-op: le cinque con gioco vero erano altre. *Quando eseguire è meccanico e sbagliare
+> la dichiarazione lascia una voce falsa nelle consegne, si esegue tutto e si riporta il
+> delta.*
+
+> **Scrivere dentro un'istanza annidata rigenera gli id dei fratelli.** Una lista di
+> riferimenti raccolta in anticipo fa fallire la chiamata a metà (e `use_figma` è
+> transazionale: non applica nulla). Si risolve l'id **a ogni passo** con
+> `getNodeByIdAsync` e si contano i mancanti: ~530 su 18.800.
+
+> **Il residuo di coerenza dopo il giro è esattamente 2, sempre su nodi `wrap`**: è il
+> bordo 1+1 di `strokesIncludedInLayout`, non un difetto. Una formula di «altezza
+> naturale» che non somma lo stroke lo segnala per sempre.
+
+Voce nuova aperta di passaggio: **`.atom/top-menu-item` sborda di 7,5px sul main**
+(Navigation, `label-wrap` 3076:9578, alto **31** dove il kit dà `16/32`), su tutte le
+varianti e quindi su tutte e 50 le pagine. Rilievo, non ancora diagnosi: manca la misura
+kit-side.
+
+## Schermata `banner` — altezze a delta 0 alle quattro bande (08/08)
+
+Secondo giro del ciclo per schermata, dopo `login`. Scelta **con la misura**: fra le
+pagine piccole aperte era la più vicina al kit. Dettaglio in
+[`scratchpad/schermata-banner.md`](scratchpad/schermata-banner.md).
+
+Fatti del kit da non ri-derivare: `banner` ha **due soli blocchi** `main > .content`;
+**testata e piede combaciano al pixel** alle quattro bande, quindi tutto il difetto sta in
+`main`; documento 1008 · 793 · 866 · 866. Il secondo blocco è
+`.row-space margin-top + .main-pills`, perché il `margin-bottom` delle pillole
+(16·24·32·32) e quello negativo di `.row-fix` **si annullano esattamente** → 74 · 90 · 98
+· 98. `.row-space` è `margin-top` **16 · 16 · 24 · 24** (`core.css:7791`, `:12709`,
+`:13600`) ed è **un'utility di 53 file**, non un fatto di questa pagina.
+
+Corretto legando `paddingTop` a **`component/main/row-space/margin-top`** (esisteva già,
+25 consumatori, tutti sullo stesso tipo di nodo): blocco 2 a **delta 0 su quattro bande**.
+
+**Secondo giro, l'hero: `banner` è a 793 · 866 · 866 esatti come il kit a sm · md · lg, e a
+−50 a xs.** L'hero del kit, con la slide fissata: `.content-wrap` **628 · 405 · 470 · 470**,
+`+6` slide `+30` margine carosello `+1` controls = **665 · 442 · 507 · 507**. La costante
+**37** era già modellata in Figma; sbagliata era solo la scatola, letterale `FIXED` e
+**uguale a sm, md e lg**. Il main `hero-homepage` è condiviso da **cinque pagine** — `home`,
+`banner`, `landing`, `premium`, `milano-cortina` — e **tutte e cinque hanno lo stesso hero
+nel kit** (`hero-h-scroll` + `#content-abstract-hero`), quindi la correzione va lì: `home` a
+xs è cresciuta di +49, nella stessa direzione. Il residuo di xs è **un nodo solo**, la
+colonna di testo (Figma 260, kit **310** = blocco 215 + margini auto 47,5×2).
+
+> **Prima di modellare una spaziatura, chiedi chi la porta già.** Non c'era niente da
+> progettare: il token esisteva, e 25 nodi lo usavano nella stessa identica forma. Il
+> lavoro era **trovare il precedente**, non inventare il modello.
+
+> **L'hero di `banner` è un carosello in autoplay, e la slide attiva cambia fra una misura
+> e l'altra.** A 414 esce `mode-light` con `.container`, a 768 `mode-dark` con
+> `.container-fluid`: **sono slide diverse, non una risposta al breakpoint**. Fissandola con
+> `slick('slickPause')` + `slick('slickGoTo', 0, true)`, la slide 0 è `mode-dark` a tutte e
+> quattro le larghezze. Sonda: `scratchpad/riconciliazione/hero-kit.mjs`.
+
+> **Il valore giusto e il token giusto sono due domande diverse.** Il margine fra hero e
+> blocco successivo è **16 costante**, non il ritmo `.content` di
+> `component/main/section/margin-bottom` (16/24/32/32): a vincere per specificità è la
+> regola **ID** `#content-abstract-hero { margin-bottom: 16px }`, senza media query —
+> trovata con `CSS.getMatchedStylesForNode`, perché nessun grep su `.content-multiwrap` la
+> mostrava. A xs i due token danno **lo stesso 16**: verificare a una banda sola avrebbe
+> confermato quello sbagliato. Creato `Component:abstract/hero/margin-bottom` = 16.
+
+> **Un cappio `FILL` dentro `HUG` congela l'altezza e assorbe le scritture in silenzio.**
+> A xs il `container` dell'hero era `V:FILL` dentro una radice `V:HUG`: padding e gap nuovi
+> arrivavano all'istanza senza muovere un pixel. Messo il `container` a `HUG`, l'altezza si
+> è sbloccata. *Se una scrittura arriva e la geometria non si muove, guarda la coppia di
+> sizing prima di sospettare la propagazione.*
+
+> **Tre misure concordi non si validano a vicenda se condividono il PROTOCOLLO.** Il blocco
+> di testo dell'hero dava 274 senza scroll e 215 con scroll; ripetuto tre volte con lo
+> stesso protocollo dava 215 tre volte, e sembrava stabilità. **Lo scroll collassa la CTA**
+> (`.btn-container` e `.btn` a 0, `opacity: 1`, nessun transform, nessuno stile inline): uno
+> stato transitorio, non la resa. Il controllo non è ripetere, è **cambiare una variabile
+> alla volta**. Protocollo giusto per questo kit: `loading = eager` via `addInitScript`
+> **prima del parse** (le pigre caricano senza entrare in viewport) e **niente scroll**.
+
+> **A xs l'altezza della colonna di testo dell'hero è DICHIARATA, non derivata**:
+> `#content-abstract-hero .hero-h-scroll .abstract-wrap:first-of-type { display:flex;
+> height:310px }` sotto `@media (max-width:767px)`; da sm la stessa regola vale `height:auto`
+> e la colonna è content-driven (302 · 334 · 358). Nessuna aritmetica poteva trovarlo — il
+> blocco interno è 274 e i margini `auto` valgono 18+18. Modellato con
+> `Component:abstract/hero/text-column-height` = 310 + `primaryAxisAlignItems: CENTER`.
+
+> **La stessa proprietà va allineata due volte, sul main e sull'istanza** — successo tre
+> volte in questa sola schermata (altezza hero, sizing xs, altezza colonna). *Quando una
+> scrittura sul main non muove la pagina, il nodo che comanda è l'istanza.*
+
+> **Un blocco può chiudere in altezza ed essere sbagliato in larghezza.** Nel blocco 2 le
+> pillole sono **più larghe del loro contenitore** (1164 dentro 946 a lg), `col-md-10` è
+> applicato già a sm dove il kit lo fa partire da 992, e `content-wrap (wizard)` è FIXED
+> 1200 a ogni banda. Nessuno di questi cambia l'altezza — *un'incoerenza fra genitore e
+> figlio non ha bisogno del kit per essere un difetto.*
+
+**Esito: altezze 1008 · 793 · 866 · 866 (il kit al pixel), larghezze delle pillole
+390 · 720 · 779 · 946 e push 0 · 0 · 80 · 97, conteggio immagini 2 · 2 · 2 · 2.**
+
+> **Una classe Bootstrap con l'infisso di breakpoint è un alias per modo, non una serie di
+> numeri.** `col-md-10 col-md-push-1` era modellata come se si applicasse a tutte le bande:
+> larghezza su `tech/grid/width/content/col-10` (615/596/**779**/**946**) e scostamento su
+> `container/col-1` (62/62/**80**/**97**). **A md e lg erano già giusti** — il difetto era
+> solo *dove* si applicavano, e un controllo fatto a lg li avrebbe promossi entrambi. Create
+> `tech/grid/width/content/col-md-10` (alias `col-12` a xs·sm, `col-10` da md) e
+> `tech/grid/width/container/col-md-push-1` (0 a xs·sm, `col-1` da md): **nessun numero
+> nuovo**, quindi seguono da sole le ribasature della griglia. `col-md-10` va usata come
+> **`maxWidth` su una colonna `FILL`**, mai come larghezza fissa.
+
+> **La regola dell'ancora vale anche sui nodi, non solo sulle famiglie.** I due riempimenti
+> immagine in più a xs erano frame `controls` con dentro un `RECTANGLE " 2024"` 68×52 in
+> `CROP` (più grande del contenitore, stesso `imageHash`, solo nella variante xs, duplicati
+> di `.atoms/carousel-arrows`). Nel kit le frecce **non si rendono affatto**:
+> `.hero-h-scroll-controls` misura **0 e 1** a tutte e quattro le larghezze, e l'unico
+> controllo reso è `button.slick-autoplay-toggle-button`.
+
+⚠ **`banner` non è ancora chiusa** — il cancello per schermata ha sei controlli. Restano:
+`bg-pattern-abstract-04`, che Figma dipinge **940×470** (la misura di `.picture-pattern`,
+che `ASSET-GRAFICI.md` dà per **commentato via**) mentre nel kit l'`<img>` rende **0×0**;
+il contenuto della colonna di testo a xs (Figma 260 contro 274, invisibile all'altezza
+perché la colonna è fissa a 310); e l'**affiancamento a scala 1**.
+
+## Le ombre: un frame che non ritaglia indebolisce la propria (08/08) — `scratchpad/ombre-censimento.md`
+
+Rilievo dell'utente su `login` («il pannello di destra ha un'ombra più vistosa»). Il
+confronto da fare non era Figma-contro-kit ma **i due pannelli fra loro**: sul bordo destro
+il sinistro dava **1px** di ombra piena, il destro **5**, e il kit **5** su entrambi. Non era
+il destro a essere troppo forte, era il sinistro a essere spento.
+
+> **In Figma un frame con `clipsContent: false` rende la PROPRIA ombra come se lo `spread`
+> fosse 0.** Le due pillole erano identiche campo per campo — stesso stile, stessi valori
+> risolti, stessi `fills`/`strokes`/`strokeAlign`/raggio/`opacity`, stesso
+> `showShadowBehindNode: false` — e differivano **solo** per `clipsContent`. Esperimento
+> controllato, una variabile alla volta: messo `true` il profilo diventa identico al kit,
+> rimesso `false` torna spento.
+
+> **`showShadowBehindNode` non c'entra**: provato a metterlo `true` sullo stile, il render è
+> **identico al byte**. Ipotesi smentita dalla misura e annullata. ⚠ Scrivendo
+> `style.effects = …` i **legami a variabile sopravvivono** (`color`, `spread`, `radius`,
+> `offsetX`, `offsetY`) — ma `style.effects` legge i valori **grezzi** (spread 0!), non quelli
+> risolti: non usarli per giudicare.
+
+> **Un censimento delle ombre fatto sui VALORI non trova questa classe.** Tutti i nodi hanno
+> lo stile giusto e i numeri giusti: la differenza è in una proprietà del **frame**. È il
+> gemello del `clipsContent` che tagliava le ombre *altrui* (atto delle 1.384 griglie) — qui
+> il frame indebolisce **la propria**, e per questo il giro precedente l'aveva mancata.
+
+**Chiuso**: ritaglio attivato con la guardia *«solo dove nessun discendente sborda davvero»* —
+**68 nodi**, Pagine di esempio **88 → 12** e Containment **20 → 3**; i 15 rimasti sono `wrap`
+con un'`image` che sborda, e vanno lasciati. Correggere i **main** su Containment ha propagato
+alle istanze: il calo è più grande dei nodi toccati a mano. Su `login` lo scarto contro il kit
+sulle fasce d'ombra passa da **48.439 a 3.322**.
+
+**Il colore**: `color/transparent/dark/1` è ora **`rgba(0,0,0,.05)`**, come il kit dichiara
+(decisione dell'utente: *conta il kit*). Residuo dichiarato: la banda piena rende **242 in
+Figma contro 243 nel kit**, perché `255 × 0,95 = 242,25` e i due rasterizzatori arrotondano il
+5% diversamente — il vecchio `rgba(26,28,30,.05)` rendeva 243 e combaciava col pixel ma non
+con la dichiarazione. La ragione sta nella **descrizione del token**, così non si riapre.
+
+> **Quando resa e dichiarazione divergono, nessuna misura può decidere: è una scelta.** Il
+> compito della misura è rendere visibile il costo (qui: 1 livello su 255, e lo scarto che
+> passa da 3.322 a 9.465), non prendere la decisione al posto di chi possiede il sistema.
+
+## `banner` affiancata alle quattro bande (09/08) — `scratchpad/schermata-banner.md`
+
+Blocchi 8x8 diversi (`tools/gate/blocchi.py`): **31,8 / 29,7 / 28,8 / 21,3 % → 9,62 / 6,85 /
+4,96 / 4,92 %**, altezze 1008 · 793 · 866 · 866 e immagini 2 · 2 · 2 · 2.
+
+> **Uno scatto del kit che non è riproducibile non è una misura.** Le bollicine di
+> `.animation-objgroup` girano `infinite` e l'hero è uno slick in autoplay: confrontare quel
+> PNG con un file di design statico misura il caso. `scatta_pagine.mjs --fermo` spegne
+> animazioni e transizioni e fissa il carosello sulla slide 0 **verificandolo** (a riposo le
+> bollicine stanno a `bottom: -180px`, fuori dalla banda). Due trappole d'ordine: slick torna
+> alla slide 0 ascoltando la fine della transizione, quindi **prima il carosello e poi
+> `transition: none`**; e lo **scroll muove `hero-h-scroll`**, quindi `loading = eager` via
+> `addInitScript` e niente scroll.
+
+Fatti dell'hero da non ri-derivare: `.content-wrap` ha `p 16/32` (senza, la colonna di testo
+si centra nella banda intera e scende di `(32−16)/2` = 8 a ogni banda); il `.btn` è **52 da
+md**; `picture` e `.picture-pattern` sono assoluti **sulla banda**, non sulla colonna (a xs
+ancorati al fondo), col pattern al bordo esterno della colonna e la foto a quello interno
+(+12); la partizione della foto è **`xs | sm-md | lg`**.
+
+> **Un `background-size: auto <altezza>` disegna meno del suo box.** `.picture-pattern` è
+> 940×470 in un box 940: a sm l'altezza scende a 405 e l'inchiostro diventa **810×405**
+> ancorato a sinistra. Modellarlo come un rettangolo 940 pieno riempie 130px che nel kit sono
+> vuoti.
+
+**Header, per conseguenza** (il cancello non conosce confini di famiglia, e queste valgono per
+tutte e 50 le pagine): i padding delle due righe erano **scambiati** — il kit dà alla fedbar
+12 a sinistra e 6 a destra, alla navbar 6/6; il gutter fra le voci è **8**, non 4; la voce di
+fedbar usava lo stile **dei bottoni** (interlinea 46 contro `16/26`), ed è quello il difetto
+dietro i **7,5px di sbordamento** di `.atom/top-menu-item` rilevati il 08/08 e rimasti senza
+diagnosi; il bottone Menu passa alla forma estesa **a sm** e non a md, quindi gli servono
+token propri (`component/header/main/show-{collapsed,extended}-menu`) invece di condividere
+quelli della fedbar; a xs l'icona del menu è **24×32 senza padding**; il token
+`header/search/padding-right` = 10 esisteva **e non era applicato al main**.
+
+> **Un giro `FIXED → AUTO → FIXED` è sicuro su un asse solo.** Aggiungendo
+> `counterAxisSizingMode` alla ricetta di riconciliazione ho cancellato l'altezza dei container:
+> su un frame orizzontale il counter axis **è** l'altezza, passare per `AUTO` perde il valore
+> memorizzato e il ritorno a `FIXED` congela quello huggato. Cinque varianti d'header e quattro
+> pagine scese di 8 e 20 pixel. *Il round-trip ricalcola l'asse che stai sbloccando e cancella
+> quello che non stai guardando.*
+
+Residui dichiarati: il logo «Crescere sostenibili» del footer è un **segnaposto già dichiarato
+nel nome del nodo**; l'**icona pausa** del carosello è piena nel kit e la library ne ha una
+sola, contornata (`dettaglio/057a-pause-m`) — buco di library da segnalare, non da ridisegnare;
+il titolo dell'hero accende blocchi per **hinting**, non per geometria.
+
+## Chiaro e scuro dell'hero, e gli asset dal documento (09/08)
+
+Le slide del carosello sono `mode-light` o `mode-dark` **a seconda dello sfondo** (direttiva
+utente). In Figma **non è un asse**: è il modo della collection `Theme`, e i token combaciano
+col kit — `text` `#1A1C1E`/`#FFFFFF`, `display/border-translucent` nero/bianco al 50 %,
+`interaction/background` + `interaction/label-on-fill` per la CTA. Nel kit di `banner` le
+cinque slide sono **dark · light · dark · light · light**. Anteprima dei due modi:
+`anteprima — chiaro e scuro` **12982:38** (page Section, sezione Abstract).
+
+> **Un legame sbagliato che rende giusto è invisibile finché non cambi il modo.** Titolo e nota
+> erano legati a `color/text/inverted` (bianco fisso in `Semantic`) invece che a `Theme/text`:
+> siccome tutte e 24 le istanze vive sono `dark` — tutte e cinque le pagine mostrano la slide 0
+> — il difetto non produceva **nessuna** differenza di pixel. Si vede solo chiedendo al
+> componente una cosa che nessun consumatore gli chiedeva ancora.
+
+> **Il nome del file dichiara il gradiente**: `bg-gradient-<stop1>-<stop2>.svg`, e i due stop
+> del fondo della slide 0 in Figma sono esattamente `#7f00d9@14%` → `#580097@91%`. Conferma
+> indipendente che i sei stili `component/hero/concept-b/bg-0N` e i `bg-color-custom-0N` sono
+> la stessa famiglia.
+
+Per **dimensioni e posizionamento delle immagini la fonte è `ASSET-GRAFICI.md`**, non il DOM
+(direttiva utente). Concept B — e il Banner Carousel *è* Concept B in sequenza — dichiara
+quattro asset: soggetto XS `767×270` focus alto-centro `345×243` a X 204 Y 0; MD `580×470`
+focus alto-sinistra `394×435` a X 0 Y 0; LG `580 (min) – 940 (max) × 470` focus alto-sinistra
+`404×448` a X 0 Y 0; background `4096×470` svg. Le misure di Figma coincidono con documento e
+DOM; la specifica ora sta **nella descrizione dei quattro main**, dove prima non c'era.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

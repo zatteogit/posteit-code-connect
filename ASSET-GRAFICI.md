@@ -333,6 +333,263 @@ contigua)**, `xs-sm | md-lg` ×6.
 righe di `index` con `0x0` (immagini `lazy` mai entrate in viewport). Rumore di misura, non
 partizioni.
 
+## Il segnaposto nel componente — regola, e censimento (09/08)
+
+Direttiva dell'utente: **nei componenti va un segnaposto, negli esempi l'immagine vera**; e
+*«per le immagini che hanno un'area focus o di ritaglio, la metterei nel placeholder»*.
+
+È la stessa regola già scritta per le icone, applicata agli asset: **l'immagine editoriale è
+contenuto di pagina**, il componente deve dichiarare il buco e — dove il documento la
+definisce — **mostrare l'area focus**, che è la sola parte dell'asset garantita a tutti i
+breakpoint. Un segnaposto che dice solo «manca un'immagine» butta via l'informazione che
+questo documento esiste per dare.
+
+**Fatto** su `hero-homepage`: la foto dei 4 main è un rettangolo `#E2E2E6` chiamato
+`SEGNAPOSTO — soggetto Concept B, <misure> · focus <ancoraggio> a X… Y… (l'immagine e'
+contenuto di pagina)`. Le 20 pagine e le 2 anteprime tengono l'immagine vera.
+
+**Ordine di esecuzione, obbligatorio**: prima l'immagine vera come *override* su ogni istanza,
+**poi** il segnaposto sul main. Al contrario, fra le due scritture tutte le pagine mostrano il
+grigio. E le istanze si raggiungono **dai frame di pagina**, non da `getInstancesAsync()`: da
+lì una ricorsione su `children` trova la foto in 2 casi su 22, perché gli hero vivono dentro
+uno SLOT.
+
+**Come disegnare l'area focus nel segnaposto** (progettato, non ancora costruito): il
+segnaposto diventa un FRAME col fondo grigio e, dentro, un rettangolo **contornato** alle
+misure della focus area, posizionato all'origine `X/Y` dichiarata, con l'etichetta delle
+misure. Il nodo di specifica va acceso da un **booleano di componente** (`mostra-specifica`,
+default `true`) che le istanze di pagina spengono: senza, il contorno resterebbe sopra la
+foto vera. È l'idioma già in uso nel file — presenza → booleano.
+
+### Censimento: dove stanno gli asset dentro i main
+
+157 riempimenti immagine dentro i main, su 29 famiglie. Alcuni sono **già** segnaposto
+(`placeholder-flush`, `illu128-placeholder@2x`): la convenzione esiste in parte.
+
+| page | riempimenti | famiglie |
+|---|---|---|
+| **Containment** | 100 | `Card/bg/default` ×24 · `Card/trendy/single` ×16 · `Card/detailed/bg` ×14 · `.building-blocks/media/detailed/image/vertical` ×6 · `Card/picture/stretch` ×5 · `.pattern/card/picture/mosaic{,-stretch}` ×4+4 · `Card/trendy/stretch` ×4 · `Card/reactive/default` ×3 · `Card/detailed/bg-stretch` ×3 · `.building-blocks/media/picture/image` ×3 · e 9 famiglie con 1-2 |
+| **Section** | 55 | `hero/intro` ×22 · `.atom/pill-showcase/image` ×12 · `banner-campagna` ×6 · `pill-showcase` ×6 · `hero-homepage` ×4 (**fatto**) · `Footer-MiCo` ×3 · `OTP-item`, `codice_OTP` ×1 |
+| **Input** | 2 | `file-upload` |
+
+Le misure e le focus area di ciascuna famiglia stanno nelle tabelle qui sopra (§ le tre INTRO,
+§ le card). Le famiglie senza focus area dichiarata — Reactive, Campaign Alfa estesa, Trendy
+soggetto — prendono il segnaposto **senza** contorno: non c'è niente da garantire, perché
+l'immagine scala intera.
+
+## Il segnaposto nei componenti — regola, censimento, e il modo giusto di applicarlo (09/08)
+
+Direttiva dell'utente in due tempi: **nei componenti un segnaposto, negli esempi l'immagine
+vera**; e *«per le immagini che hanno un'area focus o di ritaglio, la metterei nel
+placeholder»*. È la regola delle icone applicata agli asset — l'immagine editoriale è
+contenuto di pagina — con in più la sola informazione che questo documento esiste per dare:
+**l'area focus**, cioè la parte garantita a tutti i breakpoint.
+
+**Fatto e verificato**: `hero-homepage`. La foto dei 4 main è un rettangolo `#E2E2E6` chiamato
+`SEGNAPOSTO — soggetto Concept B, <misure> · focus <ancoraggio> a X… Y… (l'immagine e'
+contenuto di pagina)`; le 20 pagine e le 2 anteprime tengono l'immagine vera.
+
+**Da fare**: le altre 28 famiglie. Censimento — **157 riempimenti immagine dentro i main**:
+Containment 100 (`Card/bg/default` ×24, `Card/trendy/single` ×16, `Card/detailed/bg` ×14,
+`.building-blocks/media/detailed/image/vertical` ×6, `Card/picture/stretch` ×5,
+`.pattern/card/picture/mosaic{,-stretch}` ×4+4, `Card/trendy/stretch` ×4, `Card/reactive/default`
+×3, `Card/detailed/bg-stretch` ×3, `.building-blocks/media/picture/image` ×3, e 9 famiglie con
+1-2), Section 55 (`hero/intro` ×22, `.atom/pill-showcase/image` ×12, `banner-campagna` ×6,
+`pill-showcase` ×6, `Footer-MiCo` ×3, `hero-homepage` ×4 già fatto, `OTP-item` e `codice_OTP`),
+Input 2 (`file-upload`). Alcuni sono **già** segnaposto (`placeholder-flush`,
+`illu128-placeholder@2x`, `.map`): la convenzione esiste in parte.
+
+### Le quattro regole, pagate con un giro andato male e poi ripristinato
+
+Un primo tentativo di conversione di massa ha rotto ~136 nodi delle pagine d'esempio, ed è
+stato annullato ripristinando un salvataggio. Quello che ha insegnato va tenuto:
+
+1. **Un no-op non è una scrittura.** Assegnare a `fills` un valore **identico** a quello
+   ereditato **non crea l'override**: 643 nodi «fissati», ~149 senza traccia, e quando il main
+   è diventato grigio l'hanno seguito. L'override va creato con un paint **ricostruito**
+   (`{type:'IMAGE', scaleMode, imageHash}`) e **verificato** su `instance.overrides`, non dato
+   per fatto.
+2. **L'ordine resta obbligatorio**: prima l'immagine vera sulle istanze, poi il segnaposto sul
+   main. Al contrario, fra le due scritture tutte le pagine mostrano il grigio.
+3. **Le istanze si raggiungono dai frame di pagina**, non da `getInstancesAsync()`: da lì una
+   ricorsione su `children` trova la foto in **2 casi su 22**, perché gli hero vivono dentro
+   uno SLOT. Dai frame di pagina la stessa ricorsione li trova tutti.
+4. **Ogni giro deve stare dentro un quarto di una page.** Anche una camminata **in sola
+   lettura** su 4 page va in timeout: il limite è l'ampiezza del walk, non la scrittura.
+   Taglio interlacciato `i % 4 === PARTE`, come per i dump di geometria.
+
+### ⚠ `hero/intro` va escluso: su quei nodi l'override NON si crea
+
+Verificato dopo il ripristino, ed è il motivo per cui il primo giro aveva rotto proprio quelle
+pagine. Rifatto il fissaggio del primo quarto **con il paint ricostruito** (154 nodi, 0 errori)
+e poi controllato su `instance.overrides`: **1 nodo su 5 ha l'override registrato**. I quattro
+scoperti sono `circle` e `photo` di `assistenza-home` e `assistenza-chiamaci`, cioè gli asset di
+**Concept A dentro `hero/intro`**.
+
+Non sono contenuto di pagina: l'id è `I12704:75322;12580:49;12704:75326;12357:2870`, cioè un
+**figlio d'istanza** annidato dentro lo slot `Contenuto` di `layout/page-shell`. Su quei nodi la
+scrittura di `fills` **riesce senza errore e non lascia override** — è il no-op silenzioso in
+forma più cattiva, perché il paint ricostruito non basta a smuoverlo.
+
+**Conseguenza operativa**: `hero/intro` (22 riempimenti) **si esclude** dalla conversione di
+massa. Le sue immagini si possono spostare nel componente solo dopo aver reso il portatore
+raggiungibile dalla pagina — cioè mettendo la foto **dentro uno SLOT**, come già fatto per le
+pillole: allora diventa contenuto autorato e il segnaposto nel main non la tocca.
+
+**E la regola generale che ne esce**: prima di convertire una famiglia, **misurare la copertura
+degli override** su un campione delle sue pagine. Se non arriva al 100 %, quella famiglia non è
+convertibile e va prima resa raggiungibile. `hero-homepage` ha funzionato perché i suoi 20
+frame di pagina hanno preso l'override davvero — non perché il metodo fosse diverso.
+
+### La copertura è stata misurata: **[`scratchpad/segnaposto-copertura.md`](scratchpad/segnaposto-copertura.md)**
+
+Non su un campione: su tutte e 50 le pagine, **620 nodi bersaglio, 596 scritti, 0 mancanti**.
+**13 famiglie verdi** (30 riempimenti) contro **4 bloccate** (37). Due cose vanno lette lì e
+riportate qui perché correggono questo stesso capitolo:
+
+> ⚠ **Il censimento «29 famiglie, 157 riempimenti» scritto qui sopra è gonfio.** Il vero è
+> **18 famiglie e 71 riempimenti propri**. Risaliva al «COMPONENT più vicino», e per un nodo
+> dentro un'istanza di `.building-blocks/media/trendy/background` posata dentro
+> `Card/trendy/single` quel COMPONENT è **la card**: i 20 riempimenti attribuiti alla card sono
+> i 10+10 del building block, contati due volte e messi nel posto sbagliato. **Se l'id contiene
+> `;`, il nodo appartiene all'istanza annidata** e va escluso. Conseguenza pratica: **il lavoro
+> sta sui building block, non sulle card** — undici famiglie di card non hanno nessun
+> riempimento proprio e prendono il segnaposto per propagazione, gratis.
+
+> ⚠ **La classe «l'override non si registra» non è solo `hero/intro`**: sono quattro famiglie e
+> **185 nodi su 620** — con `box-message/rack/custom`, `.atom/pill-showcase/image` e
+> `Card/picture/stretch`. La causa **non** è l'identità del valore (campionati sette nodi: tutti
+> e sette identici al main, cinque su sette hanno registrato lo stesso) e **non** è l'alias su
+> property variante. Resta aperta; la conseguenza operativa non cambia — quelle quattro non si
+> convertono finché la foto non sta in uno SLOT.
+
+> **Dove si registra l'override**: sull'**istanza antenata più vicina**, non sulla radice.
+> `layout/page-shell` ne elenca 2 in tutto mentre `Card/reactive/default` ne elenca 10 e contiene
+> la voce cercata. E se il nodo **è** esso stesso un'istanza, il giro va cominciato **da lui**.
+> Una sonda che parte dalla radice dà 0 % su tutto e sembra una scoperta.
+
+### Come deve essere il segnaposto
+
+- **Un grigio per ruolo**, non uno solo: Card Trendy ha `soggetto` 520×360 e `background`
+  1138×1138, Detailed BG e Picture hanno estesa/verticale/orizzontale. Col grigio unico il nome
+  li distingue e la resa no.
+- **La focus area disegnata dentro**, dove il documento la dichiara: un rettangolo contornato
+  alle misure della focus area, all'origine `X/Y`. Va acceso da un **booleano di componente**
+  (`mostra-specifica`, default `true`) che le istanze di pagina spengono — le istanze
+  sovrascrivono il *fill*, non la struttura, quindi senza booleano il contorno resterebbe sopra
+  la foto vera.
+- **Senza contorno** dove non c'è focus area: Reactive, Campaign Alfa estesa, Trendy soggetto.
+  Lì l'immagine scala intera e non c'è niente da garantire.
+
+## La page «Assets e utilities» (09/08)
+
+Direttiva dell'utente: *«inserirei tutte le foto di esempio in una pagina/sezione a parte, che
+piano piano popoleremo con le utilities»*, e *«mettici sia quelle presenti ora che le altre nel
+kit, ovviamente ordinate»*.
+
+**Creata** la page **`Asset`** (l'utente l'ha poi rinominata da `Assets e utilities`), sezione
+**`Immagini di esempio`** — 1760×5982 al 09/08. Un asset per **hash distinto** trovato nelle
+pagine d'esempio, ciascuno con l'immagine a scala proporzionale, il nome, le misure native e **il
+numero di usi**. È il posto dove le foto vere vivono adesso che i componenti portano un
+segnaposto. Tre blocchi: `foto` (**24**, ordinate per numero di usi decrescente),
+`core/img/bg — pattern e sfondi` (**23**, per nome), `varianti di focus` (**2 soggetti × 3
+consegne**).
+
+**Caricati i primi 24**: tutto `core/img/bg` tranne `bg-sostenibilita.webp`, che va inviato col
+**content-type esplicito** (`curl -F` indovina dall'estensione e su `.webp` manda
+`application/octet-stream`, che il server rifiuta). Stanno nel blocco `core/img/bg — pattern e
+sfondi`, ordinati per nome, ciascuno con misure native.
+
+> **Figma deduplica le immagini per contenuto.** Ricaricare `bg-pattern-abstract-04.png` ha
+> restituito **lo stesso `imageHash` già nel file**: il caricamento è **idempotente**, quindi
+> ripeterlo non crea copie e non rompe i legami esistenti.
+
+> **E gli asset «persi» non lo erano.** `bg-circle-source.png` ha restituito `d0c172c2…`, cioè
+> esattamente l'hash del `circle` di Concept A che la conversione di massa aveva cancellato
+> dalle pagine. **La via di recupero è il ri-caricamento dal repo**, ed è più veloce e più
+> verificabile che inseguire l'hash dentro il file — come era stato ipotizzato, ora è provato.
+
+**Restano da aggiungere: gli altri asset del kit.** Elenco pronto in
+`scratchpad/kit-asset-foto.json` — **103 file**, che la regola «dove c'è il `@2x` il `@1x` si
+toglie» porta a **97** (v. sotto), con nome, misure native e percorso:
+
+| cartella | n |
+|---|---|
+| `publisher/img/prodotto/generic` | 47 |
+| `core/img/bg` | 25 |
+| `publisher/img/prodotto/postepay` | 8 |
+| `publisher/img/prodotto/{bancoposta,pacchi}` · `publisher/img/area/profilo` | 4 ×3 |
+| `publisher/img/area/{myposte,cerca}` · `publisher/img/prodotto/postemobile` | 3 ×3 |
+| `publisher/img/area/login` | 2 |
+
+**Perimetro, e perché è questo.** Fuori restano **`core/img/iconset` (308)**, **`core/img/ico`
+(88)** e **`core/img/loghi` (25)**: sono icone e marchi, e la regola non negoziabile del progetto
+dice che vengono **sempre dalla library esterna** (`wh4cIS4loTocyflgpCl1ce`), mai importati qui.
+Se il kit ne usa una che la library non ha, la si segnala — non la si carica. Le 103 sono
+fotografie, pattern e sfondi: quelli sì, sono contenuto editoriale.
+
+Dove più formati portano lo stesso nome si prende il **`.webp`**, che è quello che il kit serve.
+Il caricamento va fatto con `upload_assets` del server MCP e poi la posa in griglia, ordinata per
+cartella e nome — l'ordine per usi ha senso solo per quelli già in uso.
+
+### Tre direttive dell'utente del 09/08, e cosa hanno cambiato nella sezione
+
+**1. Le varianti di focus si prendono senza il div.** L'utente ha appoggiato sulla page altre
+versioni del ragazzo e della ragazza, ciascuna dentro il proprio wrapper di ritaglio
+(`.atom/card/detailed/image/verticale` 298×264, `.atom/pill-showcase/image/verticale` 278×304).
+Direttiva: *«toglili dal div e prendi solo l'immagine così com'è»*. Il blocco
+**`varianti di focus — stesso soggetto, consegne diverse`** tiene ora sei schede piane, immagine
+intera a 300 di larghezza e didascalia, come tutte le altre.
+
+> **Le tre consegne differiscono per INQUADRATURA, non per ancoraggio** — e questo si vede solo
+> dopo aver tolto il wrapper. Dentro il ritaglio sembravano lo stesso file spostato in su e in
+> giù; a immagine intera sono tre scatti da stretto a largo. La progressione è **identica** nei
+> due soggetti, e per la ragazza i tre hash sono **esattamente** quelli delle tre varianti del set
+> `.building-blocks/media/detailed/image/vertical` (`focus=center-top` · `center` ·
+> `center-bottom`): l'ancora dei nomi è il componente, non l'ordine in cui i frame erano posati.
+> Per il ragazzo il set `.atom/pill-showcase/image` usa **un solo file per tutti e tre i valori di
+> `focus`** e ritaglia, quindi i suoi nomi d'asse non distinguono le tre consegne: lì la
+> didascalia dice l'inquadratura e basta.
+
+**2. Dove c'è il `@2x`, il `@1x` si toglie.** Sulla page è stato tolto `bg-sidebar-profilo`
+(210×145) e resta `bg-sidebar-profilo@2x` (420×290) — blocco `core/img/bg` da 24 a **23**. Sulla
+lista dei pendenti la regola toglie **cinque** voci: `Accesso@1x`, `cards-detailed-bg-01a`,
+`cards-detailed-bg-01b`, `mosaic-tab-01`, `pills-description-01`. **103 → 97.**
+
+> **`profilo-menu` è l'eccezione, e la misura lo dice.** Ha un fratello `profilo-menu@2x`, ma
+> quello misura **74×52** contro i **592×416** del file base: rapporto 0,12, non 2. Il suffisso
+> mente, e il file grande è quello base — quindi **non** si tocca. Una regola scritta sui **nomi**
+> avrebbe cancellato l'asset buono e tenuto la miniatura; è la stessa lezione di «`warning` era
+> l'errore chiamato con un altro nome», in direzione opposta.
+
+**3. Il wordmark «Poste italiane» è un segnaposto, e va via anche dal componente.** Rilievo
+dell'utente: *«il loghetto posteitaliane che appare dietro alcune (.building-blocks/media/detailed/image/ve),
+anzi, toglielo anche dal componente (verrà asap tolto pure in kit)»*. Sono **due** immagini,
+`f93cb250…` e `9c0b3879…`, entrambe il wordmark grigio su bianco a rapporti diversi, portate come
+**fill del frame** dietro l'immagine vera. Tolte da: le tre varianti main di
+`.building-blocks/media/detailed/image/vertical`, il frame `picture` (`389:2258`), l'istanza di
+`.building-blocks/media/picture/image`, **16 nodi** su Pagine di esempio, e le due schede che le
+censivano sulla page Asset (non erano foto: erano il segnaposto). Verificato **zero residui** su
+tutte le page tranne `.backup`.
+
+> **Un segnaposto contato come asset è un asset che non esiste.** Le due schede dicevano
+> «usato 26×» e «usato 5×» e sembravano i due asset più usati del kit: erano il *retro* di 31
+> componenti. Il censimento per hash conta ciò che è dipinto, non ciò che è consegnato — e il
+> discriminante non è il numero, è **guardare l'immagine**.
+
+> **Il main non basta, ma quasi.** Cinque delle otto istanze su Containment portavano il wordmark
+> solo **per eredità** e si sono pulite da sole togliendolo dal main; tre lo avevano in un
+> **override** dei `fills` (in due casi sostituendo un wordmark con l'altro) e andavano toccate
+> una per una. Su Pagine di esempio i 16 residui stavano tutti dentro istanze e si trovano **solo
+> con la ricorsione esplicita**: `findAll` non attraversa gli SLOT, e infatti Section e Template
+> davano zero con `findAll` *e* zero col walk — mentre Pagine di esempio dava 0 con l'uno e 16
+> con l'altro.
+
+⚠ **I nomi delle page cambiano sotto le mani.** A metà giro `Overlays` è diventata `Overlay` e
+`Assets e utilities` è diventata `Asset`: uno script che le cerca per nome è morto con
+`cannot read property 'loadAsync' of undefined`, cioè **senza dire quale nome mancava**. Le
+guardie sui nomi di page vanno messe con l'elenco di ciò che è stato saltato.
+
 ## Domande aperte verso chi possiede il documento
 
 1. **Card Picture verticale: focus area a `X 204` su un asset largo 160** (p.40). O è un
