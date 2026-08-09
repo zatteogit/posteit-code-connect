@@ -836,6 +836,40 @@ che `ASSET-GRAFICI.md` dà diverso fra i due contesti (`24/0/16/0` nell'intro di
 `16/0/32/0` nella slide del carosello): va tolto dal blocco advantage e lasciato al guscio
 prima di poterli unificare. Passo dedicato, con le due famiglie misurate insieme.
 
+## Passo 9 — le frecce, e la larghezza che nessun JS restringe (09/08)
+
+Rilievo dell'utente: *«le frecce non hanno l'aspetto che hanno nel kit: sono una doppia
+freccia bianca e nera, non hanno bordo blu»*. **Vero, e su tutti e tre i punti.**
+
+Il kit non usa un glifo vettoriale: usa una **sprite PNG**,
+`ico-campaign-arrow.png` **136×104** con fondo trasparente, in una scatola di `2.25rem` =
+**36×36**, `background-size: auto` e `background-position: left` / `right` (`core.css:7138-7153`).
+Dentro la finestra da 36 si vede **una V nera e la stessa V bianca sfalsata di ~5,25**, e
+l'ombra nera sta sempre **dal lato in cui la V punta**: a sinistra nero a `7,25..27,75` e
+bianco a `12,5..32`, a destra bianco a `4..24` e nero a `8..29`. Nessun bordo: la regola
+`::before { border: none }` c'è **due volte**, anche su `:hover`.
+
+E la posizione: `left: 0.5rem` / `right: 0.5rem` → **8px dal bordo della banda**, non 20, e la
+scatola è **36**, non 20. In Figma erano un chevron bianco singolo con contorno blu, 20 largo,
+a 20px dal bordo: rifatte come due VECTOR (ombra + chevron) con tratto 3 in una scatola 36
+ritagliante, a 8px dai bordi. Verificate contro il kit a lg: `8..44` e `1290..1326`.
+
+> **`x` non è sovrascrivibile su un figlio d'istanza**, e un vincolo `MAX` non si ricalcola da
+> solo: dopo aver spostato la freccia sul main, 5 istanze su 22 tenevano la `x` vecchia e
+> `dx.x = …` rispondeva *«This property cannot be overridden in an instance»*. Le sblocca un
+> giro **`layoutSizingHorizontal` FILL↔FIXED** sull'istanza — cioè far *ridimensionare* il
+> genitore, che è l'unico evento che rivaluta i vincoli.
+
+**La larghezza dei contenuti: nessun JS la restringe.** L'ipotesi era ragionevole ma la misura
+dice di no. `slickOptMap` (`poste-it.js:401-430`) imposta `appendArrows: '.hero-arrows'` e
+nient'altro; `createHeroProg` tocca solo i puntini; in `poste-it.js` e `utilita.js` non c'è
+nessuna scrittura di `width`/`css` su `.hero-h-scroll`, `.abstract-wrap` o `.container`. Il
+controllo positivo è che il `.container` dell'hero misura **1164 a lg e 964 a md**, cioè
+esattamente il Bootstrap standard delle pagine **senza** carosello. A non sovrapporsi ci
+pensa la geometria: a lg le frecce stanno a `8..44` e `1290..1326`, il container a `85..1249`
+— **fuori** da entrambi i lati; a xs il container è fluido e le frecce ci finiscono sopra, ma
+alla **y dell'immagine** (514..550), non del testo (86..360).
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
