@@ -1,0 +1,620 @@
+[
+ {
+  "nome": "Accesso@1x",
+  "w": 165,
+  "h": 137,
+  "file": "publisher/img/area/login/Accesso@1x.png"
+ },
+ {
+  "nome": "Accesso@2x",
+  "w": 330,
+  "h": 274,
+  "file": "publisher/img/area/login/Accesso@2x.png"
+ },
+ {
+  "nome": "_bg-pattern-content-01",
+  "w": 2900,
+  "h": 871,
+  "file": "core/img/bg/_bg-pattern-content-01.png"
+ },
+ {
+  "nome": "_bg-pattern-cyan-01",
+  "w": 2900,
+  "h": 870,
+  "file": "core/img/bg/_bg-pattern-cyan-01.png"
+ },
+ {
+  "nome": "bg-circle-source",
+  "w": 570,
+  "h": 570,
+  "file": "core/img/bg/bg-circle-source.png"
+ },
+ {
+  "nome": "bg-line-step-default",
+  "w": 1,
+  "h": 4,
+  "file": "core/img/bg/bg-line-step-default.png"
+ },
+ {
+  "nome": "bg-line-step-passed",
+  "w": 1,
+  "h": 4,
+  "file": "core/img/bg/bg-line-step-passed.png"
+ },
+ {
+  "nome": "bg-pattern-abstract-00",
+  "w": 824,
+  "h": 470,
+  "file": "core/img/bg/bg-pattern-abstract-00.png"
+ },
+ {
+  "nome": "bg-pattern-abstract-01",
+  "w": 940,
+  "h": 470,
+  "file": "core/img/bg/bg-pattern-abstract-01.png"
+ },
+ {
+  "nome": "bg-pattern-abstract-02",
+  "w": 1880,
+  "h": 940,
+  "file": "publisher/img/prodotto/generic/bg-pattern-abstract-02.webp"
+ },
+ {
+  "nome": "bg-pattern-abstract-03",
+  "w": 940,
+  "h": 470,
+  "file": "core/img/bg/bg-pattern-abstract-03.png"
+ },
+ {
+  "nome": "bg-pattern-abstract-04",
+  "w": 940,
+  "h": 470,
+  "file": "core/img/bg/bg-pattern-abstract-04.png"
+ },
+ {
+  "nome": "bg-pattern-abstract-dark-02",
+  "w": 940,
+  "h": 470,
+  "file": "core/img/bg/bg-pattern-abstract-dark-02.png"
+ },
+ {
+  "nome": "bg-pattern-boxrack-01",
+  "w": 1140,
+  "h": 434,
+  "file": "core/img/bg/bg-pattern-boxrack-01.png"
+ },
+ {
+  "nome": "bg-pattern-cards-service-01",
+  "w": 1140,
+  "h": 434,
+  "file": "core/img/bg/bg-pattern-cards-service-01.png"
+ },
+ {
+  "nome": "bg-pattern-cards-service-02",
+  "w": 1140,
+  "h": 434,
+  "file": "core/img/bg/bg-pattern-cards-service-02.png"
+ },
+ {
+  "nome": "bg-pattern-cards-service-02_",
+  "w": 1140,
+  "h": 434,
+  "file": "core/img/bg/bg-pattern-cards-service-02_.png"
+ },
+ {
+  "nome": "bg-pattern-cards-service-xs-01",
+  "w": 767,
+  "h": 200,
+  "file": "core/img/bg/bg-pattern-cards-service-xs-01.png"
+ },
+ {
+  "nome": "bg-pattern-content-01-cyan",
+  "w": 3300,
+  "h": 100,
+  "file": "core/img/bg/bg-pattern-content-01-cyan.png"
+ },
+ {
+  "nome": "bg-pattern-content-01-white",
+  "w": 3300,
+  "h": 100,
+  "file": "core/img/bg/bg-pattern-content-01-white.png"
+ },
+ {
+  "nome": "bg-pattern-content-02-cyan",
+  "w": 3300,
+  "h": 100,
+  "file": "core/img/bg/bg-pattern-content-02-cyan.png"
+ },
+ {
+  "nome": "bg-pattern-content-03-cyan",
+  "w": 3300,
+  "h": 800,
+  "file": "core/img/bg/bg-pattern-content-03-cyan.png"
+ },
+ {
+  "nome": "bg-pattern-cyan-01",
+  "w": 3300,
+  "h": 800,
+  "file": "core/img/bg/bg-pattern-cyan-01.png"
+ },
+ {
+  "nome": "bg-pattern-cyan-02",
+  "w": 3300,
+  "h": 800,
+  "file": "core/img/bg/bg-pattern-cyan-02.png"
+ },
+ {
+  "nome": "bg-radius-mobile-01",
+  "w": 1536,
+  "h": 78,
+  "file": "core/img/bg/bg-radius-mobile-01.png"
+ },
+ {
+  "nome": "bg-sidebar-profilo",
+  "w": 210,
+  "h": 145,
+  "file": "core/img/bg/bg-sidebar-profilo.png"
+ },
+ {
+  "nome": "bg-sidebar-profilo@2x",
+  "w": 420,
+  "h": 290,
+  "file": "core/img/bg/bg-sidebar-profilo@2x.png"
+ },
+ {
+  "nome": "bg-sostenibilita",
+  "w": 1600,
+  "h": 800,
+  "file": "core/img/bg/bg-sostenibilita.webp"
+ },
+ {
+  "nome": "campaign-alfa-01a",
+  "w": 743,
+  "h": 360,
+  "file": "publisher/img/prodotto/generic/campaign-alfa-01a.jpg"
+ },
+ {
+  "nome": "campaign-alfa-01b",
+  "w": 520,
+  "h": 360,
+  "file": "publisher/img/prodotto/generic/campaign-alfa-01b.jpg"
+ },
+ {
+  "nome": "cards-comparison",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/postepay/cards-comparison.jpg"
+ },
+ {
+  "nome": "cards-detailed-bg-01a",
+  "w": 310,
+  "h": 500,
+  "file": "publisher/img/prodotto/bancoposta/cards-detailed-bg-01a.webp"
+ },
+ {
+  "nome": "cards-detailed-bg-01a@2x",
+  "w": 620,
+  "h": 1000,
+  "file": "publisher/img/prodotto/bancoposta/cards-detailed-bg-01a@2x.webp"
+ },
+ {
+  "nome": "cards-detailed-bg-01b",
+  "w": 743,
+  "h": 285,
+  "file": "publisher/img/prodotto/bancoposta/cards-detailed-bg-01b.webp"
+ },
+ {
+  "nome": "cards-detailed-bg-01b@2x",
+  "w": 1486,
+  "h": 570,
+  "file": "publisher/img/prodotto/bancoposta/cards-detailed-bg-01b@2x.webp"
+ },
+ {
+  "nome": "cards-picture-01",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/postepay/cards-picture-01.jpg"
+ },
+ {
+  "nome": "cards-picture-01a",
+  "w": 160,
+  "h": 280,
+  "file": "publisher/img/prodotto/generic/cards-picture-01a.jpg"
+ },
+ {
+  "nome": "cards-picture-01b",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/generic/cards-picture-01b.jpg"
+ },
+ {
+  "nome": "cards-picture-02",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/area/myposte/cards-picture-02.jpg"
+ },
+ {
+  "nome": "cards-picture-02a",
+  "w": 160,
+  "h": 280,
+  "file": "publisher/img/prodotto/generic/cards-picture-02a.jpg"
+ },
+ {
+  "nome": "cards-picture-02b",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/generic/cards-picture-02b.jpg"
+ },
+ {
+  "nome": "cards-picture-03",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/area/myposte/cards-picture-03.jpg"
+ },
+ {
+  "nome": "cards-picture-03a",
+  "w": 160,
+  "h": 280,
+  "file": "publisher/img/prodotto/generic/cards-picture-03a.jpg"
+ },
+ {
+  "nome": "cards-picture-03b",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/generic/cards-picture-03b.jpg"
+ },
+ {
+  "nome": "cards-picture-03c",
+  "w": 556,
+  "h": 275,
+  "file": "publisher/img/prodotto/generic/cards-picture-03c.jpg"
+ },
+ {
+  "nome": "cards-picture-04",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/area/myposte/cards-picture-04.jpg"
+ },
+ {
+  "nome": "cards-picture-04a",
+  "w": 160,
+  "h": 280,
+  "file": "publisher/img/prodotto/generic/cards-picture-04a.jpg"
+ },
+ {
+  "nome": "cards-picture-04b",
+  "w": 743,
+  "h": 200,
+  "file": "publisher/img/prodotto/generic/cards-picture-04b.jpg"
+ },
+ {
+  "nome": "cards-picture-mosaic-04a",
+  "w": 743,
+  "h": 195,
+  "file": "publisher/img/prodotto/generic/cards-picture-mosaic-04a.jpg"
+ },
+ {
+  "nome": "cards-picture-mosaic-04c",
+  "w": 556,
+  "h": 275,
+  "file": "publisher/img/prodotto/generic/cards-picture-mosaic-04c.jpg"
+ },
+ {
+  "nome": "cards-trendy-01",
+  "w": 520,
+  "h": 360,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-01.png"
+ },
+ {
+  "nome": "cards-trendy-02",
+  "w": 520,
+  "h": 360,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-02.png"
+ },
+ {
+  "nome": "cards-trendy-03",
+  "w": 520,
+  "h": 360,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-03.png"
+ },
+ {
+  "nome": "cards-trendy-bg-01",
+  "w": 1138,
+  "h": 1138,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-bg-01.jpg"
+ },
+ {
+  "nome": "cards-trendy-bg-02",
+  "w": 1138,
+  "h": 1138,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-bg-02.jpg"
+ },
+ {
+  "nome": "cards-trendy-bg-03",
+  "w": 1138,
+  "h": 1138,
+  "file": "publisher/img/prodotto/postepay/cards-trendy-bg-03.jpg"
+ },
+ {
+  "nome": "content-abstract-01",
+  "w": 526,
+  "h": 526,
+  "file": "publisher/img/prodotto/generic/content-abstract-01.webp"
+ },
+ {
+  "nome": "content-abstract-02",
+  "w": 526,
+  "h": 526,
+  "file": "publisher/img/prodotto/generic/content-abstract-02.webp"
+ },
+ {
+  "nome": "content-abstract-03",
+  "w": 526,
+  "h": 526,
+  "file": "publisher/img/prodotto/generic/content-abstract-03.webp"
+ },
+ {
+  "nome": "content-abstract-04",
+  "w": 600,
+  "h": 600,
+  "file": "publisher/img/prodotto/generic/content-abstract-04.webp"
+ },
+ {
+  "nome": "content-abstract-08",
+  "w": 526,
+  "h": 526,
+  "file": "publisher/img/prodotto/generic/content-abstract-08.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-00",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-00.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-01",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-01.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-01_bkp",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/pacchi/content-abstract-limitless-01_bkp.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-02",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-02.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-04",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-04.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-06",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-06.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-07",
+  "w": 1160,
+  "h": 940,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-07.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-01",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/pacchi/content-abstract-limitless-fullpattern-01.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-01a",
+  "w": 940,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-fullpattern-01a.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-01b",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-fullpattern-01b.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-03a",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-fullpattern-03a.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-sm-01",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/pacchi/content-abstract-limitless-fullpattern-sm-01.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-sm-03a",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-fullpattern-sm-03a.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-xs-01",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/pacchi/content-abstract-limitless-fullpattern-xs-01.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-fullpattern-xs-03a",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-fullpattern-xs-03a.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-sm-02",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-sm-02.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-sm-06",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-sm-06.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-sm-07",
+  "w": 1160,
+  "h": 940,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-sm-07.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-xs-02",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-xs-02.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-xs-06",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-xs-06.webp"
+ },
+ {
+  "nome": "content-abstract-limitless-xs-07",
+  "w": 1534,
+  "h": 542,
+  "file": "publisher/img/prodotto/generic/content-abstract-limitless-xs-07.webp"
+ },
+ {
+  "nome": "content-abstract-promo-01",
+  "w": 940,
+  "h": 471,
+  "file": "publisher/img/prodotto/generic/content-abstract-promo-01.webp"
+ },
+ {
+  "nome": "content-abstract-promo-xs-01",
+  "w": 767,
+  "h": 271,
+  "file": "publisher/img/prodotto/generic/content-abstract-promo-xs-01.webp"
+ },
+ {
+  "nome": "content-abstract-promo-xs-02",
+  "w": 767,
+  "h": 271,
+  "file": "publisher/img/prodotto/generic/content-abstract-promo-xs-02.webp"
+ },
+ {
+  "nome": "content-abstract-sm-01",
+  "w": 580,
+  "h": 470,
+  "file": "publisher/img/prodotto/postemobile/content-abstract-sm-01.webp"
+ },
+ {
+  "nome": "content-abstract-xs-01",
+  "w": 767,
+  "h": 270,
+  "file": "publisher/img/prodotto/postemobile/content-abstract-xs-01.webp"
+ },
+ {
+  "nome": "figma-1024",
+  "w": 1024,
+  "h": 866,
+  "file": "publisher/img/prodotto/postemobile/figma-1024.png"
+ },
+ {
+  "nome": "mappa-offline",
+  "w": 850,
+  "h": 500,
+  "file": "publisher/img/area/cerca/mappa-offline.jpg"
+ },
+ {
+  "nome": "mappa-offline-full",
+  "w": 1366,
+  "h": 609,
+  "file": "publisher/img/area/cerca/mappa-offline-full.png"
+ },
+ {
+  "nome": "menu-profilo-d",
+  "w": 160,
+  "h": 85,
+  "file": "publisher/img/area/profilo/menu-profilo-d.png"
+ },
+ {
+  "nome": "menu-profilo-m",
+  "w": 80,
+  "h": 43,
+  "file": "publisher/img/area/profilo/menu-profilo-m.png"
+ },
+ {
+  "nome": "mosaic-tab-01",
+  "w": 546,
+  "h": 368,
+  "file": "publisher/img/prodotto/generic/mosaic-tab-01.jpg"
+ },
+ {
+  "nome": "mosaic-tab-01@2x",
+  "w": 1092,
+  "h": 736,
+  "file": "publisher/img/prodotto/generic/mosaic-tab-01@2x.jpg"
+ },
+ {
+  "nome": "pills-description-01",
+  "w": 100,
+  "h": 55,
+  "file": "publisher/img/prodotto/generic/pills-description-01.png"
+ },
+ {
+  "nome": "pills-description-01@2x",
+  "w": 200,
+  "h": 111,
+  "file": "publisher/img/prodotto/generic/pills-description-01@2x.png"
+ },
+ {
+  "nome": "pills-showcase-01a",
+  "w": 310,
+  "h": 650,
+  "file": "publisher/img/prodotto/generic/pills-showcase-01a.jpg"
+ },
+ {
+  "nome": "pills-showcase-01b",
+  "w": 743,
+  "h": 285,
+  "file": "publisher/img/prodotto/generic/pills-showcase-01b.jpg"
+ },
+ {
+  "nome": "pills-showcase-02a",
+  "w": 308,
+  "h": 650,
+  "file": "publisher/img/prodotto/generic/pills-showcase-02a.jpg"
+ },
+ {
+  "nome": "pills-showcase-02b",
+  "w": 743,
+  "h": 285,
+  "file": "publisher/img/prodotto/generic/pills-showcase-02b.jpg"
+ },
+ {
+  "nome": "profilo-menu",
+  "w": 592,
+  "h": 416,
+  "file": "publisher/img/area/profilo/profilo-menu.png"
+ },
+ {
+  "nome": "profilo-menu@2x",
+  "w": 74,
+  "h": 52,
+  "file": "publisher/img/area/profilo/profilo-menu@2x.png"
+ },
+ {
+  "nome": "square_icon_categorie_UP_30",
+  "w": 88,
+  "h": 88,
+  "file": "publisher/img/area/cerca/square_icon_categorie_UP_30.png"
+ }
+]

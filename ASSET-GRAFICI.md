@@ -454,6 +454,39 @@ frame di pagina hanno preso l'override davvero — non perché il metodo fosse d
 - **Senza contorno** dove non c'è focus area: Reactive, Campaign Alfa estesa, Trendy soggetto.
   Lì l'immagine scala intera e non c'è niente da garantire.
 
+## La page «Assets e utilities» (09/08)
+
+Direttiva dell'utente: *«inserirei tutte le foto di esempio in una pagina/sezione a parte, che
+piano piano popoleremo con le utilities»*, e *«mettici sia quelle presenti ora che le altre nel
+kit, ovviamente ordinate»*.
+
+**Creata** la page **`Assets e utilities`**, sezione **`Foto di esempio`** (1760×5270): 28 asset,
+uno per **hash distinto** trovato nelle pagine d'esempio, ciascuno con l'immagine a scala
+proporzionale, il nome, le misure native e **il numero di usi**, ordinati per numero di usi
+decrescente. È il posto dove le foto vere vivono adesso che i componenti portano un segnaposto.
+
+**Da aggiungere: gli asset del kit non ancora in Figma.** Elenco pronto in
+`scratchpad/kit-asset-foto.json` — **103 file**, con nome, misure native e percorso:
+
+| cartella | n |
+|---|---|
+| `publisher/img/prodotto/generic` | 47 |
+| `core/img/bg` | 25 |
+| `publisher/img/prodotto/postepay` | 8 |
+| `publisher/img/prodotto/{bancoposta,pacchi}` · `publisher/img/area/profilo` | 4 ×3 |
+| `publisher/img/area/{myposte,cerca}` · `publisher/img/prodotto/postemobile` | 3 ×3 |
+| `publisher/img/area/login` | 2 |
+
+**Perimetro, e perché è questo.** Fuori restano **`core/img/iconset` (308)**, **`core/img/ico`
+(88)** e **`core/img/loghi` (25)**: sono icone e marchi, e la regola non negoziabile del progetto
+dice che vengono **sempre dalla library esterna** (`wh4cIS4loTocyflgpCl1ce`), mai importati qui.
+Se il kit ne usa una che la library non ha, la si segnala — non la si carica. Le 103 sono
+fotografie, pattern e sfondi: quelli sì, sono contenuto editoriale.
+
+Dove più formati portano lo stesso nome si prende il **`.webp`**, che è quello che il kit serve.
+Il caricamento va fatto con `upload_assets` del server MCP e poi la posa in griglia, ordinata per
+cartella e nome — l'ordine per usi ha senso solo per quelli già in uso.
+
 ## Domande aperte verso chi possiede il documento
 
 1. **Card Picture verticale: focus area a `X 204` su un asset largo 160** (p.40). O è un
