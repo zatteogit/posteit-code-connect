@@ -1220,6 +1220,53 @@ con la dichiarazione. La ragione sta nella **descrizione del token**, così non 
 > compito della misura è rendere visibile il costo (qui: 1 livello su 255, e lo scarto che
 > passa da 3.322 a 9.465), non prendere la decisione al posto di chi possiede il sistema.
 
+## `banner` affiancata alle quattro bande (09/08) — `scratchpad/schermata-banner.md`
+
+Blocchi 8x8 diversi (`tools/gate/blocchi.py`): **31,8 / 29,7 / 28,8 / 21,3 % → 9,62 / 6,85 /
+4,96 / 4,92 %**, altezze 1008 · 793 · 866 · 866 e immagini 2 · 2 · 2 · 2.
+
+> **Uno scatto del kit che non è riproducibile non è una misura.** Le bollicine di
+> `.animation-objgroup` girano `infinite` e l'hero è uno slick in autoplay: confrontare quel
+> PNG con un file di design statico misura il caso. `scatta_pagine.mjs --fermo` spegne
+> animazioni e transizioni e fissa il carosello sulla slide 0 **verificandolo** (a riposo le
+> bollicine stanno a `bottom: -180px`, fuori dalla banda). Due trappole d'ordine: slick torna
+> alla slide 0 ascoltando la fine della transizione, quindi **prima il carosello e poi
+> `transition: none`**; e lo **scroll muove `hero-h-scroll`**, quindi `loading = eager` via
+> `addInitScript` e niente scroll.
+
+Fatti dell'hero da non ri-derivare: `.content-wrap` ha `p 16/32` (senza, la colonna di testo
+si centra nella banda intera e scende di `(32−16)/2` = 8 a ogni banda); il `.btn` è **52 da
+md**; `picture` e `.picture-pattern` sono assoluti **sulla banda**, non sulla colonna (a xs
+ancorati al fondo), col pattern al bordo esterno della colonna e la foto a quello interno
+(+12); la partizione della foto è **`xs | sm-md | lg`**.
+
+> **Un `background-size: auto <altezza>` disegna meno del suo box.** `.picture-pattern` è
+> 940×470 in un box 940: a sm l'altezza scende a 405 e l'inchiostro diventa **810×405**
+> ancorato a sinistra. Modellarlo come un rettangolo 940 pieno riempie 130px che nel kit sono
+> vuoti.
+
+**Header, per conseguenza** (il cancello non conosce confini di famiglia, e queste valgono per
+tutte e 50 le pagine): i padding delle due righe erano **scambiati** — il kit dà alla fedbar
+12 a sinistra e 6 a destra, alla navbar 6/6; il gutter fra le voci è **8**, non 4; la voce di
+fedbar usava lo stile **dei bottoni** (interlinea 46 contro `16/26`), ed è quello il difetto
+dietro i **7,5px di sbordamento** di `.atom/top-menu-item` rilevati il 08/08 e rimasti senza
+diagnosi; il bottone Menu passa alla forma estesa **a sm** e non a md, quindi gli servono
+token propri (`component/header/main/show-{collapsed,extended}-menu`) invece di condividere
+quelli della fedbar; a xs l'icona del menu è **24×32 senza padding**; il token
+`header/search/padding-right` = 10 esisteva **e non era applicato al main**.
+
+> **Un giro `FIXED → AUTO → FIXED` è sicuro su un asse solo.** Aggiungendo
+> `counterAxisSizingMode` alla ricetta di riconciliazione ho cancellato l'altezza dei container:
+> su un frame orizzontale il counter axis **è** l'altezza, passare per `AUTO` perde il valore
+> memorizzato e il ritorno a `FIXED` congela quello huggato. Cinque varianti d'header e quattro
+> pagine scese di 8 e 20 pixel. *Il round-trip ricalcola l'asse che stai sbloccando e cancella
+> quello che non stai guardando.*
+
+Residui dichiarati: il logo «Crescere sostenibili» del footer è un **segnaposto già dichiarato
+nel nome del nodo**; l'**icona pausa** del carosello è piena nel kit e la library ne ha una
+sola, contornata (`dettaglio/057a-pause-m`) — buco di library da segnalare, non da ridisegnare;
+il titolo dell'hero accende blocchi per **hinting**, non per geometria.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

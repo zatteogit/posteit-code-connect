@@ -600,6 +600,123 @@ titolo più alto è assorbito dentro, come nel kit.
 > `FILL → FIXED → FILL` usato per i vincoli delle frecce. *Se una misura sul nodo e una sul
 > pixel si contraddicono, prima di cercare un difetto forza la riconciliazione.*
 
+## Passo 6 — l'affiancamento alle quattro bande, eseguito (09/08)
+
+Il punto 4 era «l'affiancamento alle altre tre bande». Farlo ha trovato l'hero fuori posto
+**a tutte e quattro**, e il conto lo dice — blocchi 8x8 diversi (`tools/gate/blocchi.py`,
+soglia 12 su 255):
+
+| banda | prima | dopo |
+|---|---|---|
+| xs 414 | 31,8 % | **9,62 %** |
+| sm 768 | 29,7 % | **6,85 %** |
+| md 1024 | 28,8 % | **4,96 %** |
+| lg 1334 | 21,3 % | **4,92 %** |
+
+Altezze **1008 · 793 · 866 · 866** (il kit al pixel), riempimenti immagine **2 · 2 · 2 · 2**.
+
+### Lo scatto del kit non era riproducibile
+
+Prima di correggere qualunque cosa: `scatta_pagine.mjs` fotografava **un fotogramma**. Le
+bollicine di `.animation-objgroup` girano con `animate-DownUp 25s linear **infinite**` e
+l'hero è uno slick in autoplay. Nuovo `--fermo`: animazioni e transizioni spente, carosello
+sulla slide 0 **verificato** (se non ci va, lo script fallisce invece di scattare). A riposo
+le bollicine stanno a `bottom: -180px`, cioè **fuori dalla banda** — ed è questo che rende
+confrontabile un kit animato con un file di design statico.
+
+> **L'ordine delle due operazioni non è indifferente.** Slick torna alla slide 0 ascoltando la
+> fine della transizione: con `transition: none` già applicata non ci arriva mai, e a 414 lo
+> scatto mostrava **un'altra offerta**. Prima il carosello, poi le animazioni.
+
+> **E lo scroll muove l'hero.** `hero-h-scroll` reagisce allo scroll di pagina: il giro di
+> scroll che serviva a caricare le immagini pigre lasciava il carosello sulla slide 1, e
+> nessun numero di tentativi di `slickGoTo` lo riportava indietro. `loading = eager` via
+> `addInitScript` **prima del parse** — il protocollo già a catalogo — toglie lo scroll e con
+> lui il problema.
+
+### Le sei correzioni dell'hero
+
+Misure dal DOM sulle pagine di produzione, sonde in `scratchpad/gate-banner/probe-*.mjs`.
+
+1. **`container` senza il padding verticale del kit.** `.content-wrap` ha `p 16/32`; in Figma
+   la colonna di testo si centrava nella banda **intera** invece che nella scatola rientrata,
+   e la differenza è esattamente `(32 − 16) / 2 = **8px** più in basso`, a ogni banda.
+2. **A md il bottone era `Size=xs` (36).** Il kit dà `.btn` **52 da md**: la riga passa da 206
+   a 222 e la colonna si alza di altri 8 — il **+17** misurato a md era la somma dei due.
+3. **Gutter fra le due colonne 32 → 24** (12+12 del kit).
+4. **Pattern e foto 16px più in basso** (a sm addirittura centrati sulla banda). Nel kit
+   `picture` e `.picture-pattern` sono `position: absolute` **sulla banda**, non sulla colonna:
+   a md·lg y `108..578` esatti, a xs ancorati al **fondo** (`410..680` su una banda `52..680`).
+   E la x: il pattern parte dal bordo **esterno** della colonna (gutter incluso), la foto da
+   quello **interno**, cioè +12.
+5. **A md la foto era quella di lg.** Il kit partiziona `xs | sm-md | lg` e a md serve
+   `content-abstract-sm-01.webp`, che è un ritaglio diverso (soggetto più piccolo, ghirigori
+   arancioni). Da sola questa valeva **21,8 → 6,4 %**.
+6. **Riga di xs** rifatta sulle misure del kit: pillola **54** (5 + 20 + 24 + 5, il bordo è
+   `INSIDE` e non entra nel layout), nota `4 + 36`, CTA `8 + 36 + 8`, coda 8 → riga **186**.
+
+> **Il pattern è più stretto del suo box a sm.** `.picture-pattern` è un `background-image`
+> 940×470 disegnato con `background-size: auto <altezza>`: a sm l'altezza è 405, quindi
+> l'inchiostro è **810×405** ancorato a sinistra dentro un box di 940. A xs `auto 270px` +
+> `bottom center` dà **540×270** centrati in 880 — che è esattamente quello che fa un
+> riempimento `FIT` su un rettangolo 880×270, e infatti xs era già giusto.
+
+### L'header, per conseguenza
+
+Il cancello non conosce confini di famiglia: l'header entra in `banner` come in tutte le altre
+49 pagine. Correzioni sul set **2889:15493**, tutte verificate contro il DOM a 414·768·1024·1334.
+
+- **I padding delle due righe erano scambiati.** Il kit dà alla fedbar `12` a sinistra e `6` a
+  destra (il gruppo destro sborda di 6 oltre il padding del container, ed è la ragione scritta
+  nella descrizione di `component/header/wrap/padding`), e alla navbar `6` su entrambi i lati
+  (`margin: 0 -6` di `.navbar-wrap`). Figma aveva 6/6 sulla prima e 12/12 sulla seconda.
+- **Gutter fra le voci di fedbar 4 → 8** (`margin: 0 4` per lato sui `li`) e padding 4 del
+  gruppo `extended` tolto: le cinque voci sono ora a `97 · 179 · 305 · 406 · 515` contro un kit
+  di `97 · 178,22 · 304,23 · 404,64 · 512,73`.
+- **La voce di fedbar usava lo stile dei bottoni.** `component/button/label/md` porta
+  interlinea **46**; il kit dà `16/26`. Il testo sbordava di **7,5px** sopra e sotto la sua
+  scatola — è il difetto rilevato dalla riconciliazione dell'08/08 e rimasto senza diagnosi.
+  Nuovo token `header/top-menu-item/line-height` = 26 e nuovo stile
+  `component/header/top-menu-item`; la voce misura ora `0..44` con l'item a `3..41`, l'etichetta
+  a `9..35` e la sottolineatura a `41..44`, cioè il kit.
+- **Il bottone Menu passava alla forma estesa a md, il kit lo fa a sm.** Due domande diverse
+  tenute da una coppia di token sola (`component/header/top/show-{collapsed,extended}-nav`):
+  la fedbar si comprime a md, il bottone Menu **a sm**. A 768 Figma rendeva l'hamburger nudo
+  dove il kit mostra cerchio giallo 32 + «Menu». Coppia dedicata
+  `component/header/main/show-{collapsed,extended}-menu`.
+- **A xs l'icona del menu non ha il padding 4**: `span.icon.icon-round-yellow` è 24×32 senza
+  fondo, non 32×32. Toglierlo riporta l'hamburger da `20..37` a `16..33` contro il kit `15..32`.
+- **Il gruppo cerca aveva 6 di padding destro invece di 10.** Il token
+  `header/search/padding-right` = 10 esisteva **e non era applicato al main** (le istanze sì):
+  il cerchio stava 4px a destra del suo posto a tutte e quattro le bande.
+- `Area Personale` → **`Area personale`** (testo verbatim).
+
+### Il residuo, e perché resta
+
+- **Il rasterizzatore.** Il titolo dell'hero a lg accende 209 blocchi con picco 61 e
+  l'affiancamento mostra due testi identici: stessa scatola, stesso a-capo, stessa posizione.
+  È hinting, non geometria.
+- **Il logo «Crescere sostenibili» del footer** è un **segnaposto dichiarato** nel nome del nodo
+  («SEGNAPOSTO: logo assente in library»): la lacuna è già segnalata, il grigio è la forma
+  corretta di tenerla visibile.
+- **L'icona pausa del carosello.** Il kit rende due barre **piene** (glifo di font, `#0047BB`);
+  la library ha **un solo** pause, `dettaglio/057a-pause-m`, ed è **contornato**. Cercato:
+  nessun altro nell'intera library icone. È un buco di library da segnalare — e sostituirlo con
+  un glifo disegnato qui violerebbe la regola sulle icone.
+- **Il marchio a xs sta 5px più a destra** e le voci di fedbar accumulano ~3px di deriva per
+  voce, perché le scatole del testo sono ~1px più strette di quelle del kit a parità di corpo.
+  Rilievo, non ancora diagnosi.
+- **Il bottone `button/text/on-light` è 26 dove l'icona è 24**: +1 per lato, che a xs porta
+  l'hamburger a 38 contro i 36 del kit.
+
+> **Un giro `FIXED → AUTO → FIXED` è sicuro su un asse solo.** Riconciliando l'header ho
+> toccato **anche** `counterAxisSizingMode`, e su un frame orizzontale quello è l'**altezza**:
+> passando per `AUTO` il valore memorizzato (64) si perde e il ritorno a `FIXED` congela
+> l'altezza *huggata* (44). Le cinque varianti dell'header e le quattro pagine sono scese di 8
+> e 20 pixel prima che me ne accorgessi. Ripristinato legando il container della navbar a
+> `component/header/main/container-height` (52 xs / 64 sm+), che esisteva. *Il round-trip
+> ricalcola l'asse che stai sbloccando e **cancella** quello che non stai guardando.*
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
@@ -611,4 +728,4 @@ titolo più alto è assorbito dentro, come nel kit.
 3. **Interlinea a xs·sm**: lo stile dà 36, che è giusto per `banner` e **sbagliato per le pagine
    concept** (42). Due consumatori dello stesso stile che vogliono valori diversi — è una
    collisione vera, non un errore: va sciolta scegliendo se separare lo stile.
-4. L'**affiancamento alle altre tre bande** (finora solo lg).
+4. ~~L'affiancamento alle altre tre bande.~~ **Fatto il 09/08** — v. «Passo 6» sopra.
