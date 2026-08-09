@@ -1267,6 +1267,33 @@ nel nome del nodo**; l'**icona pausa** del carosello è piena nel kit e la libra
 sola, contornata (`dettaglio/057a-pause-m`) — buco di library da segnalare, non da ridisegnare;
 il titolo dell'hero accende blocchi per **hinting**, non per geometria.
 
+## Chiaro e scuro dell'hero, e gli asset dal documento (09/08)
+
+Le slide del carosello sono `mode-light` o `mode-dark` **a seconda dello sfondo** (direttiva
+utente). In Figma **non è un asse**: è il modo della collection `Theme`, e i token combaciano
+col kit — `text` `#1A1C1E`/`#FFFFFF`, `display/border-translucent` nero/bianco al 50 %,
+`interaction/background` + `interaction/label-on-fill` per la CTA. Nel kit di `banner` le
+cinque slide sono **dark · light · dark · light · light**. Anteprima dei due modi:
+`anteprima — chiaro e scuro` **12982:38** (page Section, sezione Abstract).
+
+> **Un legame sbagliato che rende giusto è invisibile finché non cambi il modo.** Titolo e nota
+> erano legati a `color/text/inverted` (bianco fisso in `Semantic`) invece che a `Theme/text`:
+> siccome tutte e 24 le istanze vive sono `dark` — tutte e cinque le pagine mostrano la slide 0
+> — il difetto non produceva **nessuna** differenza di pixel. Si vede solo chiedendo al
+> componente una cosa che nessun consumatore gli chiedeva ancora.
+
+> **Il nome del file dichiara il gradiente**: `bg-gradient-<stop1>-<stop2>.svg`, e i due stop
+> del fondo della slide 0 in Figma sono esattamente `#7f00d9@14%` → `#580097@91%`. Conferma
+> indipendente che i sei stili `component/hero/concept-b/bg-0N` e i `bg-color-custom-0N` sono
+> la stessa famiglia.
+
+Per **dimensioni e posizionamento delle immagini la fonte è `ASSET-GRAFICI.md`**, non il DOM
+(direttiva utente). Concept B — e il Banner Carousel *è* Concept B in sequenza — dichiara
+quattro asset: soggetto XS `767×270` focus alto-centro `345×243` a X 204 Y 0; MD `580×470`
+focus alto-sinistra `394×435` a X 0 Y 0; LG `580 (min) – 940 (max) × 470` focus alto-sinistra
+`404×448` a X 0 Y 0; background `4096×470` svg. Le misure di Figma coincidono con documento e
+DOM; la specifica ora sta **nella descrizione dei quattro main**, dove prima non c'era.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

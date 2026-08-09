@@ -717,6 +717,78 @@ Il cancello non conosce confini di famiglia: l'header entra in `banner` come in 
 > `component/header/main/container-height` (52 xs / 64 sm+), che esisteva. *Il round-trip
 > ricalcola l'asse che stai sbloccando e **cancella** quello che non stai guardando.*
 
+## Passo 7 — chiaro e scuro, e gli asset dal documento (09/08)
+
+Due direttive dell'utente: *«le slide possono essere con foreground chiaro o scuro a seconda
+dello sfondo, sul kit trovi esempi sulle slide successive»* e *«per dimensioni e
+posizionamento delle immagini fai riferimento alla documentazione in repo»*.
+
+### Le cinque slide, misurate (`probe-slides.mjs`)
+
+| slide | modo | sfondo | titolo · nota · pillola | bordo pillola | CTA | soggetto |
+|---|---|---|---|---|---|---|
+| 0 | **dark** | `bg-gradient-7f00d9-580097.svg` su `#0047BB` | `#FFFFFF` | `rgba(255,255,255,.5)` | bianco / testo `#0047BB` | `content-abstract-01` 580×470 |
+| 1 | light | `bg-gradient-f4dec7-f3ebea.svg` su `#EEF0FF` | `#1A1C1E` | `rgba(0,0,0,.5)` | `#0047BB` / testo bianco | `…-limitless-06` |
+| 2 | **dark** | `bg-gradient-636f92-424761.svg` | `#FFFFFF` | — | bianco / `#0047BB` | `…-limitless-07` |
+| 3 | light | `bg-color-custom-02` = `bg-gradient-efb936-efd601.svg` | `#1A1C1E` | `rgba(0,0,0,.5)` | `#0047BB` / bianco | `…-limitless-02` |
+| 4 | light | `bg-color-custom-05` = `bg-gradient-e2ebee-81bbe0.svg` | `#1A1C1E` | — | `#0047BB` / bianco | `…-promo-01` **938×470** |
+
+> **Il nome del file dichiara il gradiente.** `bg-gradient-<stop1>-<stop2>.svg`: il fondo della
+> slide 0 in Figma ha i due stop `#7f00d9@14%` e `#580097@91%`, cioè esattamente quelli scritti
+> nel nome. È la conferma indipendente che i sei stili `component/hero/concept-b/bg-0N`
+> dell'atto 132 e i `bg-color-custom-0N` sono **la stessa famiglia**, letta da due lati.
+
+### Il modo non è un asse: era già tutto lì tranne una riga
+
+Il meccanismo esiste da prima ed è la collection **`Theme`** (`light`|`dark`), com'era stato
+deciso per `hero/intro`. I valori combaciano col kit al byte:
+
+| token | light | dark | nel kit |
+|---|---|---|---|
+| `text` | `#1A1C1E` | `#FFFFFF` | titolo, nota, testo pillola |
+| `display/border-translucent` | `rgba(0,0,0,.5)` | `rgba(255,255,255,.5)` | bordo pillola |
+| `interaction/background` | `#0047BB` | `#FFFFFF` | fondo CTA |
+| `interaction/label-on-fill` | `#FFFFFF` | `#0047BB` | testo CTA |
+
+Pillole e CTA erano **già** legate. A non seguire il modo erano **titolo e nota**, legati a
+`color/text/inverted` — un bianco fisso in `Semantic`. Ri-legati a `Theme/text` sui quattro
+main: a `dark` il render è **identico al byte** (bianco = bianco), a `light` il titolo passa a
+`#1A1C1E` e il bordo della pillola a nero al 50 %.
+
+> **Un legame sbagliato che rende giusto è invisibile finché non cambi il modo.** `color/text/inverted`
+> vale `#FFFFFF`, cioè esattamente quello che `Theme/text` dà a `dark`: sulle 24 istanze vive —
+> tutte `dark`, perché tutte e cinque le pagine mostrano la slide 0 — il difetto non produceva
+> **nessuna** differenza di pixel. Si vede solo chiedendo al componente una cosa che nessun
+> consumatore gli chiedeva ancora.
+
+**Anteprima** `anteprima — chiaro e scuro` **12982:38** (page Section, sezione Abstract, accanto
+al set): due frame con il modo `Theme` fissato, perché un componente pilotato dai modi è
+invisibile finché non se ne costruiscono le anteprime. Il fondo resta **editoriale per slide**:
+allo scuro il gradiente viola della slide 0, al chiaro lo stile `bg-02` (giallo, slide 3 del kit).
+
+### Gli asset, dal documento dell'agenzia
+
+`ASSET-GRAFICI.md` (linea guida COM/Digital Media) dà per **Concept B** — e il Banner Carousel
+*è* Concept B in sequenza — quattro asset:
+
+| | @1x | area focus | origine |
+|---|---|---|---|
+| soggetto **XS** | `767×270` | alto-**centro** `345×243` | X 204 Y 0 (promo X 211) |
+| soggetto **MD** | `580×470` | alto-**sinistra** `394×435` | X 0 Y 0 |
+| soggetto **LG** | `580 (min) – 940 (max) × 470` | alto-**sinistra** `404×448` | X 0 Y 0 |
+| **background** | `4096×470` svg | — | — |
+
+Consegna **webp @2x sRGB**, soggetti trasparenti; con sfondo fotografico LG parte da **940** e
+la focus XS da X 211. Verifica incrociata col DOM: `banner` usa 767×270 · 580×470 · 580×470,
+cioè i tre soggetti del documento, e la slide 4 usa il **938×470** della variante fotografica.
+**Le misure di Figma coincidono con entrambe le fonti** — nessuna correzione da fare, ma la
+specifica non era scritta da nessuna parte sul componente: ora sta nella descrizione dei
+quattro main.
+
+> «L'immagine può estendersi a destra oltre la dimensione minima: l'extra verrà visualizzato
+> alle dimensioni più larghe.» I tre soggetti **non sono tre creatività**: sono tre ritagli con
+> la stessa focus area. È la ragione, mai scritta prima, della partizione `xs | sm-md | lg`.
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
