@@ -377,54 +377,59 @@ Le misure e le focus area di ciascuna famiglia stanno nelle tabelle qui sopra (�
 soggetto — prendono il segnaposto **senza** contorno: non c'è niente da garantire, perché
 l'immagine scala intera.
 
-## ⚠ STATO DA RIPARARE — segnaposto applicati a tutto, esempi rotti in parte (09/08)
+## Il segnaposto nei componenti — regola, censimento, e il modo giusto di applicarlo (09/08)
 
-**Fatto**: 148 riempimenti immagine dentro i main convertiti in segnaposto grigi `#E2E2E6` col
-nome che porta la specifica — 91 su Containment, 55 su Section, 2 su Input (più gli 8 che erano
-già segnaposto). Prima, 669 riempimenti sono stati «fissati» come override sui 156 frame di
-pagina.
+Direttiva dell'utente in due tempi: **nei componenti un segnaposto, negli esempi l'immagine
+vera**; e *«per le immagini che hanno un'area focus o di ritaglio, la metterei nel
+placeholder»*. È la regola delle icone applicata agli asset — l'immagine editoriale è
+contenuto di pagina — con in più la sola informazione che questo documento esiste per dare:
+**l'area focus**, cioè la parte garantita a tutti i breakpoint.
 
-**Due difetti, entrambi da correggere prima di andare avanti.**
+**Fatto e verificato**: `hero-homepage`. La foto dei 4 main è un rettangolo `#E2E2E6` chiamato
+`SEGNAPOSTO — soggetto Concept B, <misure> · focus <ancoraggio> a X… Y… (l'immagine e'
+contenuto di pagina)`; le 20 pagine e le 2 anteprime tengono l'immagine vera.
 
-1. **Circa 136 nodi sulle pagine d'esempio hanno perso l'immagine** e mostrano il grigio
-   (misurato su un campione di 39 frame su 156: 34 grigi contro 121 con immagine). La causa è
-   che **assegnare a `fills` un valore identico a quello ereditato non crea un override**: il
-   passo di «fissaggio» ha toccato 643 nodi ma su ~149 non ha lasciato traccia, e quando il
-   main è diventato grigio quei nodi lo hanno seguito. *Un no-op non è una scrittura.* Il
-   fissaggio va fatto assegnando un valore **distinguibile** (per esempio ricostruendo il paint
-   da zero con `{type:'IMAGE', scaleMode, imageHash}`), oppure verificando l'override con
-   `instance.overrides` invece di darlo per fatto.
+**Da fare**: le altre 28 famiglie. Censimento — **157 riempimenti immagine dentro i main**:
+Containment 100 (`Card/bg/default` ×24, `Card/trendy/single` ×16, `Card/detailed/bg` ×14,
+`.building-blocks/media/detailed/image/vertical` ×6, `Card/picture/stretch` ×5,
+`.pattern/card/picture/mosaic{,-stretch}` ×4+4, `Card/trendy/stretch` ×4, `Card/reactive/default`
+×3, `Card/detailed/bg-stretch` ×3, `.building-blocks/media/picture/image` ×3, e 9 famiglie con
+1-2), Section 55 (`hero/intro` ×22, `.atom/pill-showcase/image` ×12, `banner-campagna` ×6,
+`pill-showcase` ×6, `Footer-MiCo` ×3, `hero-homepage` ×4 già fatto, `OTP-item` e `codice_OTP`),
+Input 2 (`file-upload`). Alcuni sono **già** segnaposto (`placeholder-flush`,
+`illu128-placeholder@2x`, `.map`): la convenzione esiste in parte.
 
-   **Quanto e' recuperabile, misurato**: nel primo quarto (39 frame) i 34 nodi grigi hanno
-   chiavi `photo` ×18, `circle` ×11, `img-verticale` ×3, `onda` ×1, `.map` ×1 — e **nessuna di
-   queste compare fra le 14 voci della mappa** costruita dalle pagine dello stesso quarto. Sono
-   gli asset di `hero/intro` (Concept A: pallone e cerchio) che le pagine **ereditavano** dal
-   main senza averne mai una copia propria: per quelli l'hash non sta piu' da nessuna parte
-   nelle pagine. Una ricerca su tutto il file per verificare se sopravvivono altrove e' andata
-   in **timeout** — la domanda resta aperta.
+### Le quattro regole, pagate con un giro andato male e poi ripristinato
 
-   **La via sicura, se l'hash non si ritrova**: i file sorgente stanno nel repo
-   (`kit_posteit_current/assets-da/publisher/img/...`), e il server MCP di Figma espone
-   `upload_assets`. Ricaricare i pochi asset perduti e riassegnarli e' piu' rapido e piu'
-   verificabile che inseguire un hash. Gli asset coinvolti sono quelli di Concept A e A-promo:
-   `content-abstract-08` (526x526), `bg-circle-source`, `content-abstract-promo-xs-02`.
+Un primo tentativo di conversione di massa ha rotto ~136 nodi delle pagine d'esempio, ed è
+stato annullato ripristinando un salvataggio. Quello che ha insegnato va tenuto:
 
-   **Come si ripara il resto**: gli hash non sono persi. Il nome dei nodi grigi contiene ancora il nome
-   dell'asset (`SEGNAPOSTO — cards-picture-01a 160x280 · …`), e le pagine che l'immagine ce
-   l'hanno ancora danno la corrispondenza **nome → paint**. Si costruisce la mappa dalle prime,
-   la si applica ai secondi, si rimette il nome originale. Il primo tentativo è andato in
-   **timeout** su 156 frame in una chiamata sola: va spezzato in quarti come il fissaggio
-   (`i % 4 === PARTE`). ⚠ **Anche una camminata in sola lettura su 4 page va in timeout**: il
-   limite non e' la scrittura, e' l'ampiezza del walk. Ogni giro deve stare dentro **un quarto
-   di una page**.
+1. **Un no-op non è una scrittura.** Assegnare a `fills` un valore **identico** a quello
+   ereditato **non crea l'override**: 643 nodi «fissati», ~149 senza traccia, e quando il main
+   è diventato grigio l'hanno seguito. L'override va creato con un paint **ricostruito**
+   (`{type:'IMAGE', scaleMode, imageHash}`) e **verificato** su `instance.overrides`, non dato
+   per fatto.
+2. **L'ordine resta obbligatorio**: prima l'immagine vera sulle istanze, poi il segnaposto sul
+   main. Al contrario, fra le due scritture tutte le pagine mostrano il grigio.
+3. **Le istanze si raggiungono dai frame di pagina**, non da `getInstancesAsync()`: da lì una
+   ricorsione su `children` trova la foto in **2 casi su 22**, perché gli hero vivono dentro
+   uno SLOT. Dai frame di pagina la stessa ricorsione li trova tutti.
+4. **Ogni giro deve stare dentro un quarto di una page.** Anche una camminata **in sola
+   lettura** su 4 page va in timeout: il limite è l'ampiezza del walk, non la scrittura.
+   Taglio interlacciato `i % 4 === PARTE`, come per i dump di geometria.
 
-2. **I layer non sono differenziati.** Card Trendy ha **due** asset — `soggetto` 520x360 e
-   `background` 1138x1138 — e con un grigio unico non si distinguono a colpo d'occhio; lo
-   stesso vale per Detailed BG (estesa/verticale) e Picture (orizzontale/estesa/verticale). Il
-   nome li distingue, la resa no. Serve **un grigio per ruolo** (per esempio background più
-   scuro del soggetto) e, dove il documento la dichiara, **la focus area disegnata dentro** —
-   che era la richiesta esplicita dell'utente. Il disegno della focus area richiede il booleano
-   di componente descritto sopra, altrimenti il contorno finisce sopra la foto vera.
+### Come deve essere il segnaposto
+
+- **Un grigio per ruolo**, non uno solo: Card Trendy ha `soggetto` 520×360 e `background`
+  1138×1138, Detailed BG e Picture hanno estesa/verticale/orizzontale. Col grigio unico il nome
+  li distingue e la resa no.
+- **La focus area disegnata dentro**, dove il documento la dichiara: un rettangolo contornato
+  alle misure della focus area, all'origine `X/Y`. Va acceso da un **booleano di componente**
+  (`mostra-specifica`, default `true`) che le istanze di pagina spengono — le istanze
+  sovrascrivono il *fill*, non la struttura, quindi senza booleano il contorno resterebbe sopra
+  la foto vera.
+- **Senza contorno** dove non c'è focus area: Reactive, Campaign Alfa estesa, Trendy soggetto.
+  Lì l'immagine scala intera e non c'è niente da garantire.
 
 ## Domande aperte verso chi possiede il documento
 
