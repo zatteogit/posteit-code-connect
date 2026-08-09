@@ -333,6 +333,50 @@ contigua)**, `xs-sm | md-lg` ×6.
 righe di `index` con `0x0` (immagini `lazy` mai entrate in viewport). Rumore di misura, non
 partizioni.
 
+## Il segnaposto nel componente — regola, e censimento (09/08)
+
+Direttiva dell'utente: **nei componenti va un segnaposto, negli esempi l'immagine vera**; e
+*«per le immagini che hanno un'area focus o di ritaglio, la metterei nel placeholder»*.
+
+È la stessa regola già scritta per le icone, applicata agli asset: **l'immagine editoriale è
+contenuto di pagina**, il componente deve dichiarare il buco e — dove il documento la
+definisce — **mostrare l'area focus**, che è la sola parte dell'asset garantita a tutti i
+breakpoint. Un segnaposto che dice solo «manca un'immagine» butta via l'informazione che
+questo documento esiste per dare.
+
+**Fatto** su `hero-homepage`: la foto dei 4 main è un rettangolo `#E2E2E6` chiamato
+`SEGNAPOSTO — soggetto Concept B, <misure> · focus <ancoraggio> a X… Y… (l'immagine e'
+contenuto di pagina)`. Le 20 pagine e le 2 anteprime tengono l'immagine vera.
+
+**Ordine di esecuzione, obbligatorio**: prima l'immagine vera come *override* su ogni istanza,
+**poi** il segnaposto sul main. Al contrario, fra le due scritture tutte le pagine mostrano il
+grigio. E le istanze si raggiungono **dai frame di pagina**, non da `getInstancesAsync()`: da
+lì una ricorsione su `children` trova la foto in 2 casi su 22, perché gli hero vivono dentro
+uno SLOT.
+
+**Come disegnare l'area focus nel segnaposto** (progettato, non ancora costruito): il
+segnaposto diventa un FRAME col fondo grigio e, dentro, un rettangolo **contornato** alle
+misure della focus area, posizionato all'origine `X/Y` dichiarata, con l'etichetta delle
+misure. Il nodo di specifica va acceso da un **booleano di componente** (`mostra-specifica`,
+default `true`) che le istanze di pagina spengono: senza, il contorno resterebbe sopra la
+foto vera. È l'idioma già in uso nel file — presenza → booleano.
+
+### Censimento: dove stanno gli asset dentro i main
+
+157 riempimenti immagine dentro i main, su 29 famiglie. Alcuni sono **già** segnaposto
+(`placeholder-flush`, `illu128-placeholder@2x`): la convenzione esiste in parte.
+
+| page | riempimenti | famiglie |
+|---|---|---|
+| **Containment** | 100 | `Card/bg/default` ×24 · `Card/trendy/single` ×16 · `Card/detailed/bg` ×14 · `.building-blocks/media/detailed/image/vertical` ×6 · `Card/picture/stretch` ×5 · `.pattern/card/picture/mosaic{,-stretch}` ×4+4 · `Card/trendy/stretch` ×4 · `Card/reactive/default` ×3 · `Card/detailed/bg-stretch` ×3 · `.building-blocks/media/picture/image` ×3 · e 9 famiglie con 1-2 |
+| **Section** | 55 | `hero/intro` ×22 · `.atom/pill-showcase/image` ×12 · `banner-campagna` ×6 · `pill-showcase` ×6 · `hero-homepage` ×4 (**fatto**) · `Footer-MiCo` ×3 · `OTP-item`, `codice_OTP` ×1 |
+| **Input** | 2 | `file-upload` |
+
+Le misure e le focus area di ciascuna famiglia stanno nelle tabelle qui sopra (§ le tre INTRO,
+§ le card). Le famiglie senza focus area dichiarata — Reactive, Campaign Alfa estesa, Trendy
+soggetto — prendono il segnaposto **senza** contorno: non c'è niente da garantire, perché
+l'immagine scala intera.
+
 ## Domande aperte verso chi possiede il documento
 
 1. **Card Picture verticale: focus area a `X 204` su un asset largo 160** (p.40). O è un
