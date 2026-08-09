@@ -889,6 +889,34 @@ vengono estratti e portati nel tier corrispondente, la separazione è vera al pr
 non al secondo. Serve un giro dedicato che smonti quella colonna, e conviene farlo insieme
 all'unificazione con `abstract-advantage` già annotata: sono lo stesso riordino.
 
+### Segnaposto nel componente, immagine vera negli esempi — impostato, non ancora eseguito
+
+Direttiva dell'utente: *«nei componenti metterei un placeholder, negli esempi l'immagine che
+c'e'»*. È la regola giusta e coerente con quella già scritta sulle icone: **l'asset editoriale
+è contenuto di pagina, il componente deve dichiarare il buco** — come fa il footer col nodo
+chiamato «SEGNAPOSTO: logo assente in library».
+
+Hash reali da riapplicare, per variante (rilevati prima di toccare qualunque cosa):
+
+| variante | rettangolo | hash |
+|---|---|---|
+| xs | `content-abstract-xs-01` | `f72f1cb752391eec…` |
+| sm | `content-abstract-sm-01` | `9e36eddebd2a119a…` |
+| md | `content-abstract-sm-01` | `9e36eddebd2a119a…` |
+| lg | `content-abstract-01` | `2c7a069d9e1a1fb4…` |
+
+**L'ordine di esecuzione non è indifferente**: prima si scrive l'immagine vera come *override*
+su ognuna delle 22 istanze, poi si mette il segnaposto sul main. Al contrario, fra le due
+scritture tutte e 20 le pagine mostrerebbero il segnaposto.
+
+**Dove si è fermato**: il primo passo ha raggiunto **2 istanze su 22**; le altre 23 posizioni
+sono state saltate perché il rettangolo della foto non si trova con una ricorsione su
+`children` a partire dall'istanza — è lo stesso motivo per cui `findAll` non attraversa gli
+SLOT, e qui gli hero di pagina vivono dentro lo slot `Contenuto` di `layout/page-shell`.
+Serve raggiungerli **per percorso d'istanza** (`I…;…`) invece che per discesa. **Stato attuale
+invariato e corretto**: il main porta ancora l'immagine vera, quindi tutte le pagine rendono
+giusto — non c'è niente da annullare.
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
