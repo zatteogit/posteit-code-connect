@@ -889,7 +889,7 @@ vengono estratti e portati nel tier corrispondente, la separazione è vera al pr
 non al secondo. Serve un giro dedicato che smonti quella colonna, e conviene farlo insieme
 all'unificazione con `abstract-advantage` già annotata: sono lo stesso riordino.
 
-### Segnaposto nel componente, immagine vera negli esempi — impostato, non ancora eseguito
+### Segnaposto nel componente, immagine vera negli esempi — **eseguito**
 
 Direttiva dell'utente: *«nei componenti metterei un placeholder, negli esempi l'immagine che
 c'e'»*. È la regola giusta e coerente con quella già scritta sulle icone: **l'asset editoriale
@@ -909,13 +909,23 @@ Hash reali da riapplicare, per variante (rilevati prima di toccare qualunque cos
 su ognuna delle 22 istanze, poi si mette il segnaposto sul main. Al contrario, fra le due
 scritture tutte e 20 le pagine mostrerebbero il segnaposto.
 
-**Dove si è fermato**: il primo passo ha raggiunto **2 istanze su 22**; le altre 23 posizioni
-sono state saltate perché il rettangolo della foto non si trova con una ricorsione su
-`children` a partire dall'istanza — è lo stesso motivo per cui `findAll` non attraversa gli
-SLOT, e qui gli hero di pagina vivono dentro lo slot `Contenuto` di `layout/page-shell`.
-Serve raggiungerli **per percorso d'istanza** (`I…;…`) invece che per discesa. **Stato attuale
-invariato e corretto**: il main porta ancora l'immagine vera, quindi tutte le pagine rendono
-giusto — non c'è niente da annullare.
+**Eseguito**: 20 frame di pagina con l'immagine fissata come override, poi i 4 main portati al
+segnaposto. La foto del componente è ora un rettangolo grigio `#E2E2E6` chiamato
+`SEGNAPOSTO — soggetto Concept B, <misure> · focus <ancoraggio> (l'immagine e' contenuto di
+pagina)`: **la specifica dell'agenzia sta nel nome del nodo**, dove la si legge senza aprire
+un documento. Le due anteprime chiaro/scuro tengono l'immagine vera, perché sono esempi.
+
+> **Le istanze non si raggiungono partendo dalle istanze.** `getInstancesAsync()` ne restituisce
+> 22 ma una ricorsione su `children` da lì trova la foto in **2 casi su 22**: gli hero di pagina
+> vivono dentro lo slot `Contenuto` di `layout/page-shell`, ed è lo stesso muro per cui
+> `findAll` non attraversa gli SLOT. Partendo invece dai **frame di pagina** la stessa
+> ricorsione li trova tutti e 20. *Quando una discesa non arriva, cambia il punto di partenza
+> prima di cambiare il metodo.*
+
+> **L'ordine ha protetto il lavoro.** Prima l'immagine vera come override su tutte le pagine,
+> poi il segnaposto sul main: fra le due scritture non c'è stato nessun istante in cui una
+> pagina mostrasse il grigio. Al contrario sarebbero state 20 pagine sbagliate per il tempo
+> che passa fra due chiamate.
 
 ## Aperto
 
