@@ -1,0 +1,131 @@
+# Segnalazioni a chi possiede la library esterna
+
+Buchi di copertura della library **UI Library - Illustrazioni, icone, brand**
+(`wh4cIS4loTocyflgpCl1ce`) trovati lavorando su **UI Library - Poste.it**
+(`h5vaYJomRGgEPKXR1LsfYu`).
+
+Questo file esiste perché la regola non negoziabile del progetto è che **icone e
+illustrazioni si prendono sempre dalla library esterna, mai importate o ridisegnate
+nel file di libreria**. Quando il kit rende qualcosa che la library non offre, la
+risposta è un **segnaposto dichiarato** più questa segnalazione.
+
+---
+
+## ⚠ La distinzione che cambia tutto: *assente* non è *non pubblicato*
+
+Due richieste diverse, con due costi molto diversi, e per settimane le ho confuse in
+una sola.
+
+> **I componenti il cui nome comincia con `.` non sono pubblicati, e quindi non
+> esistono per chi consuma la library.** `importComponentByKeyAsync` li rifiuta con
+> *«Component with key … not found»* anche se il componente è lì, visibile, e la sua
+> `key` è stata letta un secondo prima dal file stesso.
+
+Provato, non supposto — **7 prove su 7**:
+
+| componente | prefisso | import |
+|---|---|---|
+| `Loghi · PosteID abilitato a SPID · Version=default` | senza punto | **OK** |
+| `Loghi · Launcher · app=Postepay tandem` | senza punto | **OK** |
+| `Loghi · Launcher · app=PosteID` | senza punto | **OK** |
+| `Assets · .Launcher · Type=pp` | **con punto** | fallito |
+| `Assets · .Asset/Web/QRcode · Type=noFocus` | **con punto** | fallito |
+| `Assets · .Pin` | **con punto** | fallito |
+| `Assets · .Spid Logo` | **con punto** | fallito |
+
+Il punto iniziale è la convenzione «interno/privato» del design system, ed è
+**rispettata**: quei componenti sono deliberatamente non pubblicati. Il problema è che
+la pagina **`🧩 Assets` è quasi interamente puntata** — 569 componenti, e sono proprio
+gli asset raster che il kit usa di più. Le pagine `Icone Web`, `Icone App`,
+`Illustrazioni Web` e `Loghi` invece **non** lo sono e si consumano senza attriti.
+
+**Ne discendono due classi di richiesta, da tenere separate:**
+
+- **PUBBLICARE** — l'asset esiste ed è giusto, basta esporlo. Costo quasi nullo.
+- **CREARE** — l'asset non c'è proprio. Costo di produzione.
+
+---
+
+## Classe PUBBLICARE — esistono, non si possono consumare
+
+| asset | dove | serve a |
+|---|---|---|
+| `.Launcher` (`Type=P` · `pp` · `ID` · `pb`) | `🧩 Assets` `2858:9935` | il launcher **pp** è, al pixel, il `pp@1x.png` del login |
+| `.Asset/Web/QRcode` (`Slide` · `Focus` · `noFocus`) | `🧩 Assets` `2735:1575` | il QR di `login` |
+| `.Pin` | `🧩 Assets` `2675:45848` | il `ico-pin` delle pagine `cerca` |
+| `.Spid Logo` | `🧩 Assets` `2675:45847` | ricorrente nelle pagine SPID |
+
+Pubblicare la pagina `Assets`, o almeno questi quattro, chiude da sola parecchi
+segnaposto. **È la richiesta col miglior rapporto fra costo e resa di tutto questo
+file.**
+
+## Classe CREARE — non esistono
+
+| asset | dove il kit lo usa | nota |
+|---|---|---|
+| **Marchi social**: Facebook, Instagram, X, YouTube, LinkedIn | piede di **tutte** le pagine | v. §1 |
+| **Launcher BancoPosta** (quadrato giallo «BP») | `login` | i launcher pubblicati sono P · ID · TG · Postego · NoidiPoste · Poste Business · Postepay tandem · **BPIOL key** — che è un'altra cosa |
+| **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
+| `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
+| **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
+| **`ico-cloud-tracking-*`** | `cerca-spedizioni` | ⚠ da riverificare: `Illustrazioni Web` **è pubblicata** e ha `Badge-Reactive/Spedizioni` (19 varianti). Probabile che uno sia adatto |
+
+---
+
+## 1. I cinque marchi social — aperta
+
+**La prova che non ci sono**: enumerazione completa di `wh4cIS4loTocyflgpCl1ce`,
+**3.713 componenti su tutte e 17 le pagine**, più il conteggio raggruppato per set di
+`Loghi` (15 gruppi) e `Assets` (72 gruppi). `Loghi` contiene solo marchi Poste più
+**circuiti di pagamento** (Visa, Mastercard) e **operatori mobili** (TIM, Vodafone,
+Wind, Fastweb): nessun social network.
+
+> **La firma più forte non è il conteggio, è il buco nella serie.** La library ha
+> `dettaglio/501a-puntoposte-c` e `502a-sportello-c` e si ferma lì, dove il kit
+> continua con `503a-facebook-c`, `504a-Instagram-c`, `505a-twitter-c`,
+> `506a-youtube-c`, `507a-linkedin-c`. Non è «una library senza icone social»: è **una
+> serie interrotta**, che dice cosa aggiungere e con quale nome.
+
+**Nel frattempo**: `.atoms/social-icons` (`2993:2104`) porta cinque **chip grigi
+20×20** dentro il cerchio blu, col nodo che nomina il marchio mancante. I tracciati
+originali stanno in [`scratchpad/social-glifi-rimossi.md`](scratchpad/social-glifi-rimossi.md)
+e servono **solo** a verificare che il marchio nuovo renda la stessa figura.
+
+> Da non ripetere: quei cinque VECTOR **non erano resi male** — a scala piena
+> rendevano la f, la X, l'in, la fotocamera e il play, coi tracciati dello sprite del
+> kit. La violazione era **di sola provenienza**, e vale da sola.
+
+## 2. Badge «Crescere sostenibili» — aperta
+
+Piede di ogni pagina. Ora è un frame grigio 152×49 dichiarato, in **sei** main del
+piede (`Section`). Il cancello visivo lo aveva elencato come difetto perché guarda il
+PNG e non il nome del nodo: non lo è, è un segnaposto.
+
+## 3. `login` — chiusa in parte
+
+| asset | esito |
+|---|---|
+| `posteID@1x.png` 172×48 | ✅ **risolto**: è `Loghi · PosteID abilitato a SPID · Version=default`, identico. Scambiato su tutte e 4 le bande |
+| `pp@1x.png` 72×72 | ⏳ classe PUBBLICARE |
+| `qr-login.png` 240×240 | ⏳ classe PUBBLICARE |
+| `bp@1x.png` 72×72 | ⏳ classe CREARE |
+| `business-account.svg` 20×20 | ⏳ classe CREARE |
+
+---
+
+## La forma dei segnaposto, da qui in avanti
+
+Direttiva utente (08/08): **se la library ha qualcosa di simile e adatto si prende da
+lì; altrimenti frame grigio.**
+
+- **Frame grigio `#E2E2E6`, raggio 4**, dimensionato sulla scatola dell'asset del kit,
+  col nome che dichiara **quale** asset manca **e di quale classe è** (assente /
+  non pubblicato). La classe nel nome non è pedanteria: è ciò che permette di
+  riprendere in mano il file quando la library pubblica qualcosa.
+- Resta `dettaglio/000a-placeholder-c` (remoto) dove il buco è una **icona** in uno
+  slot da 24 e il segnaposto della library ci sta bene — oggi un solo caso in `login`,
+  il `business-account.svg`.
+- L'eccezione che ha fatto cambiare idea: sui **social** il segnaposto a croce, ripetuto
+  cinque volte in ogni piede di 50 pagine, non leggeva come lacuna ma come guasto. *Un
+  segnaposto deve dichiararsi, non gridare*: a 24×24 riempiva il cerchio e sembrava un
+  fondo, a 20×20 lascia vedere l'anello blu e si legge per quello che è.

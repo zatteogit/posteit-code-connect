@@ -224,6 +224,27 @@ while the box does **not** paint.) Related:
 - **The tell is a relationship, not a number**: measure the painted box
   against its container and compare the difference with the code — the only
   way a "values right, structure wrong" defect surfaces.
+- **Before designing an emulation, look for the property that names the
+  thing.** The box model is the standing example: emulating CSS `border-box`
+  with padding-plus-stroke-width (or with an extra nesting level) is correct in
+  the numbers and wrong as an idea, because `strokesIncludedInLayout` declares
+  it. The place to look is not the documentation, it is the object's own field
+  list — and the cost of not looking is a whole design defended with
+  measurements. → [api-traps.md](references/api-traps.md)
+- **Surfaces are a family: census them and style them one way.** Every panel a
+  product paints — cards, pills, tiles, message boxes, banners, dialogs — is
+  the same object wearing different names, and each should carry the identical
+  set of carriers (border alignment + box-sizing flag, weight, colour, fill,
+  radius, elevation *style*, padding). Two findings only this census produces:
+  a family split across **two different tokens** for the same role (legitimate
+  or not — decide per family against the code, never uniformise by decree), and
+  **paint written literally** where a style exists. Guards: a census over
+  *variant 0* of each set under-reports without failing (the set is the
+  population, the variant is not — one real sweep found 24 defects where the
+  sample said 4); and `fill + stroke` alone is not a surface predicate — it also
+  catches dots, dividers and **controls**, whose boxes may follow a different
+  convention. Correcting what the guard did not understand is worse than
+  leaving it.
 
 ⚠ A per-node reading can be the carrier above showing through: a TEXT wearing
 a style that binds `fontSize` reports that binding as its own. Compare ids
