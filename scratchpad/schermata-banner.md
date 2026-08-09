@@ -870,6 +870,25 @@ pensa la geometria: a lg le frecce stanno a `8..44` e `1290..1326`, il container
 — **fuori** da entrambi i lati; a xs il container è fluido e le frecce ci finiscono sopra, ma
 alla **y dell'immagine** (514..550), non del testo (86..360).
 
+## Passo 10 — la tavola Abstract riordinata per tier (09/08)
+
+Direttiva dell'utente: *«carousel e intro sono simili ma diverse, e devono essere presentate
+alla stessa maniera. Metterei sopra gli esempi, poi, ben separati, componenti, bb, atomi»*.
+
+La LEGENDA della tavola nomina già cinque tipi — COMPONENTE, BUILDING BLOCK, ATOMO,
+ANTEPRIMA, ESEMPIO/DOC — e `intro-concept` li usa nella forma `blocco — TIPO · nome`. **Il
+carosello no**: stava come set nudo più una colonna di anteprima a parte. Ora segue la stessa
+convenzione (`blocco — COMPONENTE · hero-homepage (carousel)`,
+`blocco — ANTEPRIMA · hero-homepage — chiaro e scuro`) e la fila è **ordinata per tier**:
+legenda → anteprime → componenti → building block. Cancello della tavola ripassato: margine 80
+sui quattro lati, pagina da (0,0), gutter 200, zero sovrapposizioni, zero materiale sciolto.
+
+**Resta da fare, ed è la parte grossa**: `intro-concept` è una colonna **mista** — dentro ha 6
+blocchi ANTEPRIMA, 1 COMPONENTE e 2 ESEMPIO/DOC impilati insieme. Finché quei blocchi non
+vengono estratti e portati nel tier corrispondente, la separazione è vera al primo livello e
+non al secondo. Serve un giro dedicato che smonti quella colonna, e conviene farlo insieme
+all'unificazione con `abstract-advantage` già annotata: sono lo stesso riordino.
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
