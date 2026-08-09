@@ -3,6 +3,13 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
+> ## 👉 09/08 — se stai prendendo in mano il lavoro ADESSO, parti da [`PIANO-CONSEGNA.md`](PIANO-CONSEGNA.md)
+>
+> È autosufficiente: stato al 09/08, **sei lavori aperti in ordine** con id dei nodi, cancello
+> di accettazione e trappole già pagate per ciascuno, il backlog più largo, la routine della
+> PR #22 e l'inventario degli strumenti. Questo file resta il racconto lungo; quello è la
+> lista di lavori.
+
 
 > ## 🛑 08/08 — il cancello visivo è STATO eseguito. Leggi questo prima di ogni altra cosa
 >
