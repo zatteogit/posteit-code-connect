@@ -789,6 +789,32 @@ quattro main.
 > alle dimensioni più larghe.» I tre soggetti **non sono tre creatività**: sono tre ritagli con
 > la stessa focus area. È la ragione, mai scritta prima, della partizione `xs | sm-md | lg`.
 
+## Passo 8 — gli slot dell'hero (09/08)
+
+Direttiva dell'utente: **il contenitore delle pillole dev'essere uno slot, e così il
+contenitore che fa scorrere le slide** (dove quelle non correnti sono nascoste).
+
+**Pillole: fatto.** Su tutte e quattro le bande `pills` è ora **SLOT `Pillole`**, stessa
+geometria di prima (743 · 410 · 444 · 542 di larghezza; 54 · 78 · 78 · 78 di altezza), figli
+`FILL` + `layoutAlign: STRETCH`.
+
+> **Gli override sopravvivono al cambio di contenitore.** Spostare le tre pillole da un FRAME
+> a uno SLOT non ha perso nessuno dei sei testi sulle istanze di `banner` e `home`, e le
+> altezze di pagina non si sono mosse: Figma li ritrova **per nome**, come già osservato per
+> l'immagine di `hero/intro`. È la ragione per cui questa mossa è sicura e quella sotto no.
+
+**Nastro delle slide: progettato, provato, annullato.** Su `lg` ho creato lo SLOT `Slide` con
+dentro un frame `slide 1` che raccoglie `content-bg` e `container`. Rompe due cose insieme:
+lo **slot non si ridimensiona con l'istanza** (resta 1409 su una pagina da 1334) e il
+`container` perde i **1164 centrati** diventando largo quanto la banda. Ripristinato prendendo
+la variante `md` come riferimento — è il modo giusto di annullare una ristrutturazione: non
+ricordarsi i valori, ma copiarli dal gemello rimasto intatto. Verificato: `banner` e `home`
+tornate a 866 · 1008 · 6651 col container a 85..1249.
+
+Va rifatto come passo dedicato: serve decidere **dove sta il fondo** (oggi `content-bg` è
+editoriale per pagina e vive fuori dal contenuto, ma una slide se lo porta dietro) e verificare
+le **20 istanze**, non una.
+
 ## Aperto
 
 1. **Il glifo delle frecce**: il kit rende un chevron **20×36** (`.slick-prev-icon`, 36×36 con
