@@ -418,6 +418,29 @@ stato annullato ripristinando un salvataggio. Quello che ha insegnato va tenuto:
    lettura** su 4 page va in timeout: il limite è l'ampiezza del walk, non la scrittura.
    Taglio interlacciato `i % 4 === PARTE`, come per i dump di geometria.
 
+### ⚠ `hero/intro` va escluso: su quei nodi l'override NON si crea
+
+Verificato dopo il ripristino, ed è il motivo per cui il primo giro aveva rotto proprio quelle
+pagine. Rifatto il fissaggio del primo quarto **con il paint ricostruito** (154 nodi, 0 errori)
+e poi controllato su `instance.overrides`: **1 nodo su 5 ha l'override registrato**. I quattro
+scoperti sono `circle` e `photo` di `assistenza-home` e `assistenza-chiamaci`, cioè gli asset di
+**Concept A dentro `hero/intro`**.
+
+Non sono contenuto di pagina: l'id è `I12704:75322;12580:49;12704:75326;12357:2870`, cioè un
+**figlio d'istanza** annidato dentro lo slot `Contenuto` di `layout/page-shell`. Su quei nodi la
+scrittura di `fills` **riesce senza errore e non lascia override** — è il no-op silenzioso in
+forma più cattiva, perché il paint ricostruito non basta a smuoverlo.
+
+**Conseguenza operativa**: `hero/intro` (22 riempimenti) **si esclude** dalla conversione di
+massa. Le sue immagini si possono spostare nel componente solo dopo aver reso il portatore
+raggiungibile dalla pagina — cioè mettendo la foto **dentro uno SLOT**, come già fatto per le
+pillole: allora diventa contenuto autorato e il segnaposto nel main non la tocca.
+
+**E la regola generale che ne esce**: prima di convertire una famiglia, **misurare la copertura
+degli override** su un campione delle sue pagine. Se non arriva al 100 %, quella famiglia non è
+convertibile e va prima resa raggiungibile. `hero-homepage` ha funzionato perché i suoi 20
+frame di pagina hanno preso l'override davvero — non perché il metodo fosse diverso.
+
 ### Come deve essere il segnaposto
 
 - **Un grigio per ruolo**, non uno solo: Card Trendy ha `soggetto` 520×360 e `background`
