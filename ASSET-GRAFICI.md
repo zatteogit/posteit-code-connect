@@ -460,10 +460,13 @@ Direttiva dell'utente: *«inserirei tutte le foto di esempio in una pagina/sezio
 piano piano popoleremo con le utilities»*, e *«mettici sia quelle presenti ora che le altre nel
 kit, ovviamente ordinate»*.
 
-**Creata** la page **`Assets e utilities`**, sezione **`Foto di esempio`** (1760×5270): 28 asset,
-uno per **hash distinto** trovato nelle pagine d'esempio, ciascuno con l'immagine a scala
-proporzionale, il nome, le misure native e **il numero di usi**, ordinati per numero di usi
-decrescente. È il posto dove le foto vere vivono adesso che i componenti portano un segnaposto.
+**Creata** la page **`Asset`** (l'utente l'ha poi rinominata da `Assets e utilities`), sezione
+**`Immagini di esempio`** — 1760×5982 al 09/08. Un asset per **hash distinto** trovato nelle
+pagine d'esempio, ciascuno con l'immagine a scala proporzionale, il nome, le misure native e **il
+numero di usi**. È il posto dove le foto vere vivono adesso che i componenti portano un
+segnaposto. Tre blocchi: `foto` (**24**, ordinate per numero di usi decrescente),
+`core/img/bg — pattern e sfondi` (**23**, per nome), `varianti di focus` (**2 soggetti × 3
+consegne**).
 
 **Caricati i primi 24**: tutto `core/img/bg` tranne `bg-sostenibilita.webp`, che va inviato col
 **content-type esplicito** (`curl -F` indovina dall'estensione e su `.webp` manda
@@ -480,7 +483,8 @@ sfondi`, ordinati per nome, ciascuno con misure native.
 > verificabile che inseguire l'hash dentro il file — come era stato ipotizzato, ora è provato.
 
 **Restano da aggiungere: gli altri asset del kit.** Elenco pronto in
-`scratchpad/kit-asset-foto.json` — **103 file**, con nome, misure native e percorso:
+`scratchpad/kit-asset-foto.json` — **103 file**, che la regola «dove c'è il `@2x` il `@1x` si
+toglie» porta a **97** (v. sotto), con nome, misure native e percorso:
 
 | cartella | n |
 |---|---|
@@ -500,6 +504,64 @@ fotografie, pattern e sfondi: quelli sì, sono contenuto editoriale.
 Dove più formati portano lo stesso nome si prende il **`.webp`**, che è quello che il kit serve.
 Il caricamento va fatto con `upload_assets` del server MCP e poi la posa in griglia, ordinata per
 cartella e nome — l'ordine per usi ha senso solo per quelli già in uso.
+
+### Tre direttive dell'utente del 09/08, e cosa hanno cambiato nella sezione
+
+**1. Le varianti di focus si prendono senza il div.** L'utente ha appoggiato sulla page altre
+versioni del ragazzo e della ragazza, ciascuna dentro il proprio wrapper di ritaglio
+(`.atom/card/detailed/image/verticale` 298×264, `.atom/pill-showcase/image/verticale` 278×304).
+Direttiva: *«toglili dal div e prendi solo l'immagine così com'è»*. Il blocco
+**`varianti di focus — stesso soggetto, consegne diverse`** tiene ora sei schede piane, immagine
+intera a 300 di larghezza e didascalia, come tutte le altre.
+
+> **Le tre consegne differiscono per INQUADRATURA, non per ancoraggio** — e questo si vede solo
+> dopo aver tolto il wrapper. Dentro il ritaglio sembravano lo stesso file spostato in su e in
+> giù; a immagine intera sono tre scatti da stretto a largo. La progressione è **identica** nei
+> due soggetti, e per la ragazza i tre hash sono **esattamente** quelli delle tre varianti del set
+> `.building-blocks/media/detailed/image/vertical` (`focus=center-top` · `center` ·
+> `center-bottom`): l'ancora dei nomi è il componente, non l'ordine in cui i frame erano posati.
+> Per il ragazzo il set `.atom/pill-showcase/image` usa **un solo file per tutti e tre i valori di
+> `focus`** e ritaglia, quindi i suoi nomi d'asse non distinguono le tre consegne: lì la
+> didascalia dice l'inquadratura e basta.
+
+**2. Dove c'è il `@2x`, il `@1x` si toglie.** Sulla page è stato tolto `bg-sidebar-profilo`
+(210×145) e resta `bg-sidebar-profilo@2x` (420×290) — blocco `core/img/bg` da 24 a **23**. Sulla
+lista dei pendenti la regola toglie **cinque** voci: `Accesso@1x`, `cards-detailed-bg-01a`,
+`cards-detailed-bg-01b`, `mosaic-tab-01`, `pills-description-01`. **103 → 97.**
+
+> **`profilo-menu` è l'eccezione, e la misura lo dice.** Ha un fratello `profilo-menu@2x`, ma
+> quello misura **74×52** contro i **592×416** del file base: rapporto 0,12, non 2. Il suffisso
+> mente, e il file grande è quello base — quindi **non** si tocca. Una regola scritta sui **nomi**
+> avrebbe cancellato l'asset buono e tenuto la miniatura; è la stessa lezione di «`warning` era
+> l'errore chiamato con un altro nome», in direzione opposta.
+
+**3. Il wordmark «Poste italiane» è un segnaposto, e va via anche dal componente.** Rilievo
+dell'utente: *«il loghetto posteitaliane che appare dietro alcune (.building-blocks/media/detailed/image/ve),
+anzi, toglielo anche dal componente (verrà asap tolto pure in kit)»*. Sono **due** immagini,
+`f93cb250…` e `9c0b3879…`, entrambe il wordmark grigio su bianco a rapporti diversi, portate come
+**fill del frame** dietro l'immagine vera. Tolte da: le tre varianti main di
+`.building-blocks/media/detailed/image/vertical`, il frame `picture` (`389:2258`), l'istanza di
+`.building-blocks/media/picture/image`, **16 nodi** su Pagine di esempio, e le due schede che le
+censivano sulla page Asset (non erano foto: erano il segnaposto). Verificato **zero residui** su
+tutte le page tranne `.backup`.
+
+> **Un segnaposto contato come asset è un asset che non esiste.** Le due schede dicevano
+> «usato 26×» e «usato 5×» e sembravano i due asset più usati del kit: erano il *retro* di 31
+> componenti. Il censimento per hash conta ciò che è dipinto, non ciò che è consegnato — e il
+> discriminante non è il numero, è **guardare l'immagine**.
+
+> **Il main non basta, ma quasi.** Cinque delle otto istanze su Containment portavano il wordmark
+> solo **per eredità** e si sono pulite da sole togliendolo dal main; tre lo avevano in un
+> **override** dei `fills` (in due casi sostituendo un wordmark con l'altro) e andavano toccate
+> una per una. Su Pagine di esempio i 16 residui stavano tutti dentro istanze e si trovano **solo
+> con la ricorsione esplicita**: `findAll` non attraversa gli SLOT, e infatti Section e Template
+> davano zero con `findAll` *e* zero col walk — mentre Pagine di esempio dava 0 con l'uno e 16
+> con l'altro.
+
+⚠ **I nomi delle page cambiano sotto le mani.** A metà giro `Overlays` è diventata `Overlay` e
+`Assets e utilities` è diventata `Asset`: uno script che le cerca per nome è morto con
+`cannot read property 'loadAsync' of undefined`, cioè **senza dire quale nome mancava**. Le
+guardie sui nomi di page vanno messe con l'elenco di ciò che è stato saltato.
 
 ## Domande aperte verso chi possiede il documento
 
