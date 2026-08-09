@@ -395,12 +395,28 @@ pagina.
    da zero con `{type:'IMAGE', scaleMode, imageHash}`), oppure verificando l'override con
    `instance.overrides` invece di darlo per fatto.
 
-   **Come si ripara**: gli hash non sono persi. Il nome dei nodi grigi contiene ancora il nome
+   **Quanto e' recuperabile, misurato**: nel primo quarto (39 frame) i 34 nodi grigi hanno
+   chiavi `photo` ×18, `circle` ×11, `img-verticale` ×3, `onda` ×1, `.map` ×1 — e **nessuna di
+   queste compare fra le 14 voci della mappa** costruita dalle pagine dello stesso quarto. Sono
+   gli asset di `hero/intro` (Concept A: pallone e cerchio) che le pagine **ereditavano** dal
+   main senza averne mai una copia propria: per quelli l'hash non sta piu' da nessuna parte
+   nelle pagine. Una ricerca su tutto il file per verificare se sopravvivono altrove e' andata
+   in **timeout** — la domanda resta aperta.
+
+   **La via sicura, se l'hash non si ritrova**: i file sorgente stanno nel repo
+   (`kit_posteit_current/assets-da/publisher/img/...`), e il server MCP di Figma espone
+   `upload_assets`. Ricaricare i pochi asset perduti e riassegnarli e' piu' rapido e piu'
+   verificabile che inseguire un hash. Gli asset coinvolti sono quelli di Concept A e A-promo:
+   `content-abstract-08` (526x526), `bg-circle-source`, `content-abstract-promo-xs-02`.
+
+   **Come si ripara il resto**: gli hash non sono persi. Il nome dei nodi grigi contiene ancora il nome
    dell'asset (`SEGNAPOSTO — cards-picture-01a 160x280 · …`), e le pagine che l'immagine ce
    l'hanno ancora danno la corrispondenza **nome → paint**. Si costruisce la mappa dalle prime,
    la si applica ai secondi, si rimette il nome originale. Il primo tentativo è andato in
    **timeout** su 156 frame in una chiamata sola: va spezzato in quarti come il fissaggio
-   (`i % 4 === PARTE`).
+   (`i % 4 === PARTE`). ⚠ **Anche una camminata in sola lettura su 4 page va in timeout**: il
+   limite non e' la scrittura, e' l'ampiezza del walk. Ogni giro deve stare dentro **un quarto
+   di una page**.
 
 2. **I layer non sono differenziati.** Card Trendy ha **due** asset — `soggetto` 520x360 e
    `background` 1138x1138 — e con un grigio unico non si distinguono a colpo d'occhio; lo
