@@ -441,6 +441,33 @@ degli override** su un campione delle sue pagine. Se non arriva al 100 %, quella
 convertibile e va prima resa raggiungibile. `hero-homepage` ha funzionato perché i suoi 20
 frame di pagina hanno preso l'override davvero — non perché il metodo fosse diverso.
 
+### La copertura è stata misurata: **[`scratchpad/segnaposto-copertura.md`](scratchpad/segnaposto-copertura.md)**
+
+Non su un campione: su tutte e 50 le pagine, **620 nodi bersaglio, 596 scritti, 0 mancanti**.
+**13 famiglie verdi** (30 riempimenti) contro **4 bloccate** (37). Due cose vanno lette lì e
+riportate qui perché correggono questo stesso capitolo:
+
+> ⚠ **Il censimento «29 famiglie, 157 riempimenti» scritto qui sopra è gonfio.** Il vero è
+> **18 famiglie e 71 riempimenti propri**. Risaliva al «COMPONENT più vicino», e per un nodo
+> dentro un'istanza di `.building-blocks/media/trendy/background` posata dentro
+> `Card/trendy/single` quel COMPONENT è **la card**: i 20 riempimenti attribuiti alla card sono
+> i 10+10 del building block, contati due volte e messi nel posto sbagliato. **Se l'id contiene
+> `;`, il nodo appartiene all'istanza annidata** e va escluso. Conseguenza pratica: **il lavoro
+> sta sui building block, non sulle card** — undici famiglie di card non hanno nessun
+> riempimento proprio e prendono il segnaposto per propagazione, gratis.
+
+> ⚠ **La classe «l'override non si registra» non è solo `hero/intro`**: sono quattro famiglie e
+> **185 nodi su 620** — con `box-message/rack/custom`, `.atom/pill-showcase/image` e
+> `Card/picture/stretch`. La causa **non** è l'identità del valore (campionati sette nodi: tutti
+> e sette identici al main, cinque su sette hanno registrato lo stesso) e **non** è l'alias su
+> property variante. Resta aperta; la conseguenza operativa non cambia — quelle quattro non si
+> convertono finché la foto non sta in uno SLOT.
+
+> **Dove si registra l'override**: sull'**istanza antenata più vicina**, non sulla radice.
+> `layout/page-shell` ne elenca 2 in tutto mentre `Card/reactive/default` ne elenca 10 e contiene
+> la voce cercata. E se il nodo **è** esso stesso un'istanza, il giro va cominciato **da lui**.
+> Una sonda che parte dalla radice dà 0 % su tutto e sembra una scoperta.
+
 ### Come deve essere il segnaposto
 
 - **Un grigio per ruolo**, non uno solo: Card Trendy ha `soggetto` 520×360 e `background`

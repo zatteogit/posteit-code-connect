@@ -212,14 +212,29 @@ La regola è stabilita e provata su `hero-homepage`: **il componente porta un se
 l'immagine editoriale è contenuto di pagina**. Censimento delle 29 famiglie in
 `ASSET-GRAFICI.md`.
 
-> 🛑 **Precondizione non negoziabile: misurare la copertura degli override, per famiglia, PRIMA
-> di convertire.** Un giro di massa ha danneggiato ~136 nodi di esempio ed è stato annullato
-> ripristinando un salvataggio. La causa: **assegnare a `fills` un valore identico non crea un
-> override** — è un no-op silenzioso, e le pagine seguono il main ingrigito. Si converte **solo**
-> le famiglie che risultano al **100 %** di override registrati.
+> ✅ **La precondizione è stata eseguita il 09/08**: copertura misurata su tutte e 50 le pagine,
+> **620 nodi bersaglio, 596 scritti, 0 mancanti**. Risultato in
+> **[`scratchpad/segnaposto-copertura.md`](scratchpad/segnaposto-copertura.md)** —
+> **13 famiglie verdi (30 riempimenti)**, **4 bloccate (37)**, `hero-homepage` già chiusa.
 
-- **`hero/intro` è escluso**: misurato, su quei nodi l'override **non si crea** (1 su 5), nemmeno
-  con una vernice ricostruita a mano. Rientra quando la sua foto vivrà dentro uno SLOT.
+**Convertibili ora**, con la copertura al 100 %: `.building-blocks/media/picture/image` (3
+riempimenti), `banner-campagna` (6), `Card/reactive/default` (3), `Card/comparison/default` (1),
+`.building-blocks/media/detailed/image/vertical` (3), `.../trendy/background` (3),
+`.../trendy/subject` (1), `.../detailed/image/wide` (1), `Footer-MiCo` (3). E senza alcun
+fissaggio, perché nessuna pagina le consuma: `Card/call/default` (2, **è già** un segnaposto),
+`.building-blocks/tile/content` (1), `OTP-item` (1), `file-upload` (2).
+
+**Bloccate**, 0 % netto: `hero/intro` (22), `.atom/pill-showcase/image` (12),
+`box-message/rack/custom` (2), `Card/picture/stretch` (1). Non si convertono: prima va messa la
+foto **dentro uno SLOT**, così diventa contenuto autorato e il segnaposto nel main non la tocca.
+
+- **Il censimento «29 famiglie / 157 riempimenti» era gonfio**: il vero è **18 e 71**. Contava i
+  nodi delle istanze annidate attribuendoli alla card che le ospita. **Il lavoro sta sui building
+  block, non sulle card** — undici famiglie di card non hanno riempimenti propri e prendono il
+  segnaposto per propagazione.
+- **La causa dello 0 % resta aperta.** Scartate due ipotesi: non è l'identità del valore (sette
+  nodi campionati, tutti identici al main, cinque hanno registrato lo stesso) e non è l'alias su
+  property variante.
 - Il segnaposto va fatto **con un grigio per ruolo** (soggetto vs sfondo) e con l'**area focus
   disegnata dentro** — direttiva utente: *«per le immagini che hanno un'area focus o di ritaglio,
   la metterei nel placeholder»*, *«sarà molto utile poi per testare le immagini vere»*.
