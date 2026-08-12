@@ -253,3 +253,50 @@ Restano i passi 4 e 5 (cancello visivo e lettura delle regioni), da fare dopo la
 > sblocca, ma la lezione è che *una geometria che non torna con i propri figli non è un
 > difetto di modello: è un ricalcolo che non è avvenuto*, e va distinta prima di cercare la
 > causa nel kit.
+
+---
+
+## Quarto giro: la tabella, e `approfondimento` a `0 · 0 · −2 · −1`
+
+### La riga era 72 dove il kit dà 73, ed è ancora il `border-box`
+
+Kit, misurato al DOM: cella `padding 24/24` + riga di testo 24 + **`border-bottom: 1`** in
+border-box = **73**; tabella = 1 (bordo alto) + 4×73 = **293**. Con `border-collapse` i bordi
+condivisi si fondono, e il DOM riporta i valori *usati*: `top 0 / bottom 1 / left 1`.
+
+In Figma la cella era **72** con stroke 1 su **tutti e quattro i lati** e
+`strokesIncludedInLayout: false`, e la tabella emulava il collapse con un **gap −1** fra le
+righe: `4 × 72 − 3 = 285`. Due approssimazioni che quasi si compensano.
+
+Corretto su **30 varianti, 180 celle**: `top 0 · right 0 · bottom 1 · left 1` con
+`strokesIncludedInLayout: true` → cella **73**. Poi gap **0** fra le righe (ogni riga porta
+il proprio bordo basso) e bordo **alto + destro** sul contenitore delle righe, che sono i due
+lati che nel kit restano alla tabella. `Rows` = **293**, il kit esatto.
+
+> **Il gap −1 non era un errore di valore: era un modello diverso.** Emulare il collapse
+> spostando le righe l'una sull'altra dà il numero giusto per il *disegno* e quello sbagliato
+> per la *scatola*, e i due si scoprono solo sommando quattro righe. La ricetta della
+> superficie — bordo dentro il layout — lo risolve senza emulare niente.
+
+### E ancora uno slot `FIXED`
+
+Con la tabella a 293 la pagina non si muoveva: lo slot `Table` di `Figure/Table` era
+**`FILL/FIXED`** e restava a 288. È il terzo slot fisso di questa famiglia — prima
+`Figcaption` in orizzontale, ora `Table` in verticale. Portato a `HUG`.
+
+### Esito
+
+| | figura 1 | figura 2 | pagina |
+|---|---|---|---|
+| xs | **509 / 509** | **413 / 413** | **2451 / 2451** |
+| sm | **437 / 437** | **389 / 389** | **2115 / 2115** |
+| md | **413 / 413** | **365 / 365** | 2295 / 2297 (−2) |
+| lg | **413 / 413** | **365 / 365** | 2337 / 2338 (−1) |
+
+**Σ|Δ| = 3**, e i due pixel residui sono il breadcrumb (34,19 a md e 33 a lg contro 24), la
+metrica di line-box inline già nominata su `form-02`.
+
+Fra le 50 schermate si è mossa **solo questa**: sulle pagine d'esempio la tabella bordered
+vive solo qui.
+
+Restano i passi 4 e 5.
