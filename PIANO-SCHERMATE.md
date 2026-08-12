@@ -32,21 +32,24 @@ dichiarato con la sua causa).
 
 ## Stato — 12/08
 
-Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
+Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ la schermata contiene un form** (v. «Ordine»)
 
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
-| 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
-| 2 | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento, allineamento migliore dx=0 dy=0), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
-| 3 | `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
-| 4 | `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
-| 5 | `approfondimento` | ✅ | 0 / 0 / **−1** / 0 | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md è il breadcrumb, causa scritta. Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
-| 6 | `form-esito-01` | ✅ | **0 / 0 / 0 / 0** | 9,7 / 5,9 / 4,8 / 3,7 % | **passo 5 completo alle quattro bande**. Da Σ144 a Σ0 in una passata: il token del padding del blocco diceva «non responsive» e il kit a xs dà 32/40 **e il fondo giallo**; la pillola aveva la ricetta della superficie anche a xs (dove `main-pills-xs-basic` la spoglia) e la descrizione a larghezza piena invece che `col-sm-8` di una riga annidata — è quella colonna, più stretta a sm che a md, a rendere `sm` più alta di `md`. Residuo dichiarato: l'illustrazione della library ha un ritaglio più largo di quella del kit (1,4375 contro 1,1418) |
-| 7 | `documentale` | 🔄 | +31,6 / +17,6 / −14,4 / +1,6 | — | Σ147,6 → **65,2**. Blocchi 1 e 2 a delta 0: mancava il `margin-top` di `.row-space` sul blocco ricerca e il `margin-bottom` di sezione fra i blocchi 2 e 3 — due token che esistevano già coi valori esatti. Resta il blocco 3, scomposto in tre pezzi: riga dei tab (87 a tutte le bande contro 89,84/97,84), riga del titolo (40 contro 44) e l'accordion, da misurare voce per voce |
-| 8 | `form-privacy` | ⬜ | −62 / +26 / +34 / +34 | — | |
-| 9 | `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
-| 10 | `a01` | ⬜ | −54 / −62 / −43 / −80 | — | apre le 11 pagine concept |
-| … | le altre 40 | ⬜ | v. `python3 tools/gate/classifica.py` | — | in coda `brand`, `scheda-default`, `home` |
+| 1 | ▸ `form-esito-01` | ✅ | **0 / 0 / 0 / 0** | 9,7 / 5,9 / 4,8 / 3,7 % | **passo 5 completo alle quattro bande**. Da Σ144 a Σ0 in una passata: il token del padding del blocco diceva «non responsive» e il kit a xs dà 32/40 **e il fondo giallo**; la pillola aveva la ricetta della superficie anche a xs (dove `main-pills-xs-basic` la spoglia) e la descrizione a larghezza piena invece che `col-sm-8` di una riga annidata — è quella colonna, più stretta a sm che a md, a rendere `sm` più alta di `md`. Residuo dichiarato: l'illustrazione della library ha un ritaglio più largo di quella del kit (1,4375 contro 1,1418) |
+| 2 | ▸ `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
+| 3 | ▸ `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
+| 4 | ▸ `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
+| 5 | ▸ `documentale` | 🔄 | +31,6 / +17,6 / −14,4 / +1,6 | — | Σ147,6 → **65,2**. Blocchi 1 e 2 a delta 0: mancava il `margin-top` di `.row-space` sul blocco ricerca e il `margin-bottom` di sezione fra i blocchi 2 e 3 — due token che esistevano già coi valori esatti. Resta il blocco 3, scomposto in tre pezzi: riga dei tab (87 a tutte le bande contro 89,84/97,84), riga del titolo (40 contro 44) e l'accordion, da misurare voce per voce |
+| 6 | ▸ `form-privacy` | ⬜ | −62 / +26 / +34 / +34 | — | **13 controlli, la più densa del kit.** Voci già aperte: manca il separator a sm/md/lg e il `.form-check` è 28 dove il kit dà 38 a xs |
+| 7 | ▸ `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
+| 8 | ▸ `glossario` | ⬜ | +13 / −99 / −92 / −91 | — | |
+| 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
+| 10 | ▸ `assistenza-home` | ⬜ | −151 / −61 / −44 / −60 | — | |
+| … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti`, `carte`, `home`, `brand`, `scheda-default` |
+| — | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
+| — | `approfondimento` | ✅ | 0 / 0 / **−1** / 0 | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md è il breadcrumb, causa scritta. Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
+| — | le altre 25 senza form | ⬜ | `classifica.py --form` | — | dopo il gruppo `▸`. In testa `a01` (apre le 11 concept), in coda `bacheca-messaggio` e `myposte-index` |
 
 **Lo strumento del passo 5 è `tools/gate/regioni.py`**: unisce i blocchi accesi in componenti
 connesse, le ordina per **somma** della differenza (non per area) e ne stampa un foglio con
@@ -59,13 +62,30 @@ regioni che per area erano fra le più piccole — ed erano l'unico difetto vero
 
 ---
 
-## Ordine
+## Ordine — prima i form, poi la distanza
 
-L'ordine è quello della **classifica** (`tools/gate/classifica.py`), cioè la distanza dal
-kit, dalla più vicina alla più lontana. Non è un ordine estetico: le schermate vicine sono
-quelle in cui un difetto isolato si vede subito, e ogni difetto chiuso su una piccola torna
-in regalo sulle grandi (la sezione Form ne è la prova: `form-02` ha pagato metà di
-`form-01`).
+Direttiva dell'utente (12/08): **le schermate che contengono un form (o simili) vengono
+prima.** L'ordine è quindi a due livelli, e si rigenera con
+`python3 tools/gate/classifica.py --form`:
+
+1. **gruppo `▸` — con form**: 23 schermate su 50;
+2. **il resto**: 27.
+
+Dentro ciascun gruppo vale quello di prima, cioè la **distanza dal kit**, dalla più vicina
+alla più lontana. Non è un ordine estetico: le schermate vicine sono quelle in cui un
+difetto isolato si vede subito, e ogni difetto chiuso su una piccola torna in regalo sulle
+grandi (la sezione Form ne è la prova: `form-02` ha pagato metà di `form-01`).
+
+> **Chi ha il form non si decide a occhio.** Lo dice `scratchpad/censimento-form.json`
+> (prodotto da `scratchpad/censimento-form.py`), che risolve gli include SSI di ogni pagina
+> e conta i controlli **dentro `<main>`**. Contarli sull'intero documento avrebbe risposto
+> «sono tutte form»: testata e piede portano una form di ricerca su tutte e 50. Al gruppo
+> appartengono anche le pagine del funnel che di controlli non ne hanno — `form-esito-01` è
+> l'esito di un form, ed è il «o simili» della direttiva.
+
+Le prime del gruppo per numero di controlli sono `form-privacy` (13), `conti` e `carte`
+(11), `cerca-mappa` (10), `form-01` (7), `bacheca` (7): la coda del gruppo è fatta di
+pagine che un form ce l'hanno ma piccolo (una ricerca), e resta ordinata per distanza.
 
 **Eccezione dichiarata**: quando una correzione tocca un componente condiviso, le pagine che
 lo consumano vanno **ri-misurate subito**, anche se non è il loro turno — altrimenti un
