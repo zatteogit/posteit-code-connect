@@ -37,7 +37,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
 | 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
-| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | passo 5 letto a xs e lg. Resta **un difetto di modello**: le azioni della fedbar sono istanze di `button/text/on-light` e rendono 14/30 dove il kit dà 16/32 — serve rifare `.atom/top-menu-action`. Più il chevron (buco di library dichiarato) |
+| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | il difetto di modello è chiuso: `.atom/top-menu-action` ricostruito dalle misure del kit (`scratchpad/atom-top-menu-action.md`) e la freccia dell'hero a md non c'è più, perché nel kit a 1024 il carosello la spegne. Resta da rifare il passo 4-5 con queste correzioni. Il chevron è un buco di library dichiarato |
 | 3 | `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
 | 4 | `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
 | 5 | `approfondimento` | ⬜ | −6 / +58 / +52 / −3 | — | |
@@ -80,6 +80,30 @@ miglioramento in un posto diventa una regressione invisibile in un altro.
   componente più largo del suo frame è un difetto **per costruzione**, non serve il kit per
   dirlo. Fix noto (togliere il tetto sull'istanza del `Footer`), ma cambia l'altezza di
   quelle pagine: si fa quando tocca a loro.
+- **85 dei 192 `btn-container` sono centrati** (`pa=CENTER`, gap 4) pur portando la classe
+  nuda, che nel kit eredita l'allineamento del contenitore. 74 stanno dentro
+  `.building-blocks/abstract-advantage`, cioè le pagine concept, dove il kit centra a xs e
+  allinea a sinistra da 768. Da misurare al turno di quelle schermate.
+- **`form-privacy` non ha il separator a sm/md/lg** (nel kit `border-bottom: 1px #F3F3F3` +
+  `margin-bottom: 24`), e il suo `.form-check` è 28 dove il kit dà **38 a xs**. Dettaglio in
+  `scratchpad/commenti-12-08.md`.
+
+## Atto aperto: generalizzare `button-group/default` (dal commento del 12/08)
+
+Il contenitore di bottoni **esiste già** — `button-group/default` (`9187:14807`), ancorato a
+`.btn-container`, **877 istanze**. Copre però un caso solo: coppia fissa primario + text
+button, allineamento unico, niente SLOT, niente asse `align`.
+
+Accanto vivono **192 frame `btn-container` costruiti a mano** con **13 ricette di layout**
+diverse, per le **5** classi di allineamento del kit (`—`, `-left`, `-center`, `-right`,
+`-flow`, più gli infissi di breakpoint) — 835 occorrenze in 165 file.
+
+**Raccomandazione**: SLOT per i bottoni (contenuto di default = la coppia attuale, così le
+877 istanze non si muovono) + asse `align`, con `flow` a due slot. La spaziatura di pagina
+(`mt-2`, `my-3`, …) resta fuori dal componente: è utility.
+
+Non si esegue dentro il ciclo per schermata — muoverebbe pagine non ancora misurate. È un
+atto suo, col suo censimento e il suo cancello.
 
 ## Quello che NON si fa più
 
