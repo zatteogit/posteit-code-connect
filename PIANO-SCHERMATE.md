@@ -255,3 +255,33 @@ ripuntate, zero fuori banda.
 
 📐 Aperti: il segnaposto resta (buco di library da segnalare); i **puntini del carosello**
 il kit li rende **fuori** dal blocco, dentro il `margin-bottom: 32`, e in Figma non ci sono.
+
+### `.atoms/carousel-arrows` rifatto sulle misure (12/08)
+
+Rilievo dell'utente, subito dopo `banner-campagna`. Il kit (`core.css:6886-6928`,
+misurato dal DOM a 414·768·1024·1334 — **identico a tutte e quattro**):
+
+- il `<button>` è **36×36**, sfondo e bordo **nulli**: è il bersaglio tattile;
+- il segno visibile è il `::before`, **25,19×25,19** (70 % di 36) con raggio 16 e bordo
+  1px `#0047bb`, centrato;
+- fra i due bersagli ci sono **8** (i centri distano 44) → la coppia misura **80×36**;
+- rientri dal blocco: **17** a destra a xs, **25** da sm, **21** dal fondo, costanti.
+
+Prima: coppia **66,4**, gap 16, e i bottoni erano **l'anello** (25,2) in due varianti e
+**20×36** nella terza. Ora le tre varianti hanno la stessa struttura — bersaglio 36,
+anello 25,19 dentro, icona remota — e differiscono solo per la pelle dell'anello.
+
+> **L'incoerenza dentro il set era il segnale, e indicava anche quale dei due era giusto.**
+> `active=both` (11 istanze su 14) aveva bottoni `20×36` e due **chevron vettoriali
+> locali**, dove le sorelle hanno istanze remote di `base/001a-arrow-back-m` e
+> `001b-arrow-forward-m`. Non serviva il kit per sapere che una delle due forme era
+> sbagliata; è servito per sapere che **nessuna delle due** lo era del tutto.
+
+> **Una guardia che si rifiuta per il motivo sbagliato è comunque una guardia che
+> funziona.** Il controllo «i main sono `remote`?» ha bloccato la sostituzione delle icone
+> — perché confrontavo `m.remote` su un oggetto in cui avevo salvato il campo come
+> `remoto`. Il difetto era mio e il risultato giusto: non si scrive un'icona senza aver
+> provato che viene dalla library.
+
+Verifica: su `cerca` gli anelli cadono a **1040,41 / 1084,41** dal bordo del blocco a lg,
+dove il kit dà **1040,4 / 1084,4**; rientri 17/25 e 21 esatti alle quattro bande.
