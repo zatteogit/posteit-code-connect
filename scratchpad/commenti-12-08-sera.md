@@ -69,3 +69,66 @@ piccolo.
 > override di tipografia sull'istanza violerebbe il tier. Serve un asse sul `<li>` —
 > `size` o `meta` — con le due misure del kit. **Atto suo**, con il censimento dei due
 > consumatori.
+
+---
+
+## Riapertura del 2 · il filetto era giusto, l'indicatore no
+
+Il commento «questa riga non mi sembra posizionata bene» era ancora aperto, e la mia
+prima diagnosi aveva corretto **la riga sbagliata**. Il filetto grigio (il `::after` del
+contenitore, `bottom: .85rem`) era a posto; a stare 3,35px troppo in basso era
+l'**indicatore blu** della linguetta attiva, che finiva *sopra* il filetto invece che
+appoggiarcisi contro.
+
+Campionamento pixel a lg, prima e dopo:
+
+| | kit | Figma prima | Figma dopo |
+|---|---|---|---|
+| indicatore blu | righe 601-603 | 604-607 | **601-603** |
+| filetto grigio | riga 604 | 604-605 | 604-605 |
+
+> **`bottom: -0.505rem` dice dov'è il bordo INFERIORE, e in Figma la `y` dice dov'è
+> quello superiore.** Il modello traduceva −8,08 in «8,08 sotto la voce» e lo scriveva
+> come `y`, cioè spostava il *tetto* dell'indicatore dove doveva stare il suo *fondo*:
+> l'errore vale esattamente l'altezza dell'elemento, 3,1875. La descrizione del set
+> diceva «a 8,08 SOTTO la voce» ed era ambigua nello stesso identico punto — la frase
+> giusta è «il bordo inferiore a 8,08 sotto la voce», cioè
+> `y = altezzaVoce + 8,08 − altezzaIndicatore`.
+
+Corretto sul main `.atom/tab/tab-item` variante `state=selected` (`2442:24156`).
+Censite tutte le pagine d'esempio: **20 indicatori**, 16 hanno preso il valore nuovo e
+**4 no** — `conti` e `carte` a md e lg. Non erano override: `relative-transform` **non è
+sovrascrivibile su un'istanza**, quindi il tentativo di riscriverli fallisce con un
+errore, e il valore vecchio era **geometria stantia**. Sbloccati col round-trip di
+sizing (`FIXED` → `resize(±1)` → modo di prima). Stesso trattamento per il filetto di
+`brand`, fermo a 14,6 dal fondo invece di 13,6.
+
+> **Un valore che non si può sovrascrivere e che è diverso dal main non è un override:
+> è una lettura vecchia.** L'errore del metodo di scrittura *è* la diagnosi — se Figma
+> rifiuta la scrittura, il nodo non ha memoria propria di quel campo.
+
+## 5 · «la linea non va a battuta?» — il filetto dei tab è fedele, quello dell'accordion no
+
+Pin proiettato su `documentale md`, `tab/tab`, a `dx 3 / dy 59`: l'estremo **sinistro**
+del filetto grigio. Misurato alle quattro bande, Figma dà `x = 3` e `3` di rientro a
+destra su tutte; il kit dà `width: calc(100% - 6px)` con `left: 3px` (`core.css:10490`),
+cioè lo stesso rientro — che non è casuale: `li:first-child` e `li:last-child` portano
+`margin-left/right: 3px`, quindi **il filetto va a battuta con la prima e l'ultima
+linguetta**, non col bordo del contenitore. Confronto pixel a md: kit `45 → 978`, Figma
+`45 → 978`. Fedele: se lo si vuole a filo del contenitore è una modifica al kit.
+
+**Ma il confronto ha trovato l'altro filetto della stessa pagina fuori posto di 16px.**
+Scansione dei filetti lunghi sui due PNG a md: il kit ne ha 5 (576 · 667 · 1076 · 1121 ·
+1166), Figma li aveva a 576 · **651** · 1076 · 1121 · 1166.
+
+> **Un margine modellato come padding del frame che dipinge sposta il bordo, non lo
+> spazio.** Il `mt-3` (16) di `.panel-group-accordion` stava come `paddingTop` sullo
+> stesso frame che porta `border-xs-top` — così il *contenuto* partiva giusto (668, il
+> kit 667,84) e tutte le altezze tornavano, ma il **bordo** veniva disegnato 16px più su.
+> Il difetto non compare in nessun confronto di altezze: la pagina resta 1824,2 prima e
+> dopo. Lo vede solo un confronto di **inchiostro**.
+
+Spostato il padding sul fratello precedente (`row (titolo)`, che non dipinge): 8 → 24.
+Filetto a **592 · 604 · 667 · 695** contro il kit **591,84 · 603,84 · 666,84 · 694,84**,
+altezze di pagina invariate alle quattro bande, e i cinque filetti di md ora coincidono
+con quelli del kit anche nell'estensione orizzontale.
