@@ -322,3 +322,52 @@ Corretto anche il difetto che il rilievo ha fatto emergere: **clonare una varian
 porta i `componentPropertyReferences`**, quindi le due `md` create poco prima mostravano
 il rettangolo della focus area in ogni istanza. Ri-legate, e il default di
 `mostra-specifica` portato a **false**: è un'annotazione di produzione, non contenuto.
+
+## `glossario` (12/08) — da Σ295 a Σ1,6, e l'ombra tranciata dalle pillole
+
+Δ **−0,16 / −0,16 / −1,16 / −0,16**: `content-main` a **delta zero** alle quattro bande,
+e il residuo è il breadcrumb a md (causa già scritta) più l'arrotondamento del TSV.
+
+Cinque correzioni, tutte in `content-main`:
+
+1. **La riga di ricerca** era 76 dove il kit dà 84 (input 60 + `padding-bottom` 24) più lo
+   stacco 16/16/24/24 verso la barra tab.
+2. **Il gruppo card portava il padding sopra** invece della coda del `margin-bottom`
+   dell'ultima card (16 a xs, 24 da sm), e il gap era 16 dove il kit dà 24 da sm.
+3. **La coda di `content-main` è 32 da sm, non 40**: i 40 di padding meno il
+   `margin-bottom` **negativo** di `.row-group` (−16 xs / −24 sm+) più il `mb-3` di
+   `.tab-content`. A xs i conti danno 40 e il difetto non si vedeva.
+4. **Le card erano `FIXED 360`**, cioè il *valore* di `tech/grid/width/content/col-6` a xs
+   scritto come larghezza. Portate a `FILL` con quella stessa variabile come **`minWidth`**
+   — la ricetta Bootstrap del progetto — e le larghezze escono da sé: `390 · 348 · 458 ·
+   558`, il kit al pixel. A xs le due card che erano +24 sono tornate a 248 e 224: erano
+   **testo che andava a capo in 360 invece che in 390**.
+5. **L'equalizzazione**: `component/panel-cards/glossario/equalize-min-height` = **0 · 312
+   · 240 · 216**, legata al `minHeight` delle quattro card. È il `min-height` che scrive
+   `doEqualize`, **spento a xs** — dove infatti il kit lascia 248/176/224/200.
+
+> **Un valore giusto scritto nel campo sbagliato costa due difetti.** `col-6` a xs vale
+> 360 ed era la larghezza delle card; come `minWidth` su un figlio `FILL` lo stesso numero
+> fa impilare (2×360 > 390) e la card diventa 390. Stessa variabile, stesso valore: cambia
+> solo se è una **misura** o una **soglia**.
+
+### L'ombra tranciata dalle pillole (rilievo dell'utente)
+
+`banner-campagna` perdeva l'ombra sul lato alto: a tagliarla erano i **due antenati
+immediati** — `main-pills` e il suo SLOT `Content` — che ritagliavano pur essendo
+esattamente la scatola del banner. Nel kit `.main-pills` **non ha `overflow` a nessun
+tono** (misurato 08/08: il wrap è `visible` 100 % dei casi).
+
+Censite le 12 varianti: **ritagliavano tutte**. Tolto il ritaglio dove non c'è un'ombra
+propria da proteggere — `tone=accent` (4) e `tone=basic` (4, più i 4 SLOT) — e lasciato su
+`tone=default`, l'unico che porta lo stile `elevation/responsive` e che senza ritaglio
+renderebbe la **propria** ombra a spread 0.
+
+> **Il ritaglio in Figma fa due cose opposte a due distanze diverse**: protegge l'ombra del
+> nodo che lo porta e distrugge quella dei figli. La regola che ne esce non è «togliere il
+> clip» ma **tenerlo solo dove c'è un'ombra propria** — e i tre toni di `main-pills` cadono
+> puliti da una parte e dall'altra, perché `basic` nel kit non dipinge niente.
+
+> **Uno screenshot può essere servito dalla cache.** Dopo la correzione il PNG mostrava
+> ancora il fondo piatto; `absoluteRenderBounds` diceva già che il nodo renderizzava 14px
+> sopra la propria scatola. Ri-scattato: gradiente 251→241 contro il 253→244 del kit.
