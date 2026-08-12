@@ -179,3 +179,77 @@ errori si annullassero. Si legge al loro turno, non qui.
 > **Un aggregato che migliora non assolve i singoli, e un singolo che peggiora non condanna
 > la correzione.** L'unica prova che vale è il blocco: dove ce l'ho (`approfondimento`) il
 > segno è certo, dove non ce l'ho è una domanda aperta con un numero accanto.
+
+---
+
+## Terzo giro: la figura, e i due box model (12/08)
+
+`.table-wrap` è **293 a tutte e quattro le bande** — la tabella scrolla in orizzontale a xs,
+non cresce. A rifluire è la **didascalia**: 168·96·72·72 la prima, 96·72·48·48 la seconda.
+
+### Lo slot `Figcaption` era `FIXED` a 800
+
+In `Figure/Table` **entrambi gli slot erano `FIXED` a 800** a ogni banda: la didascalia non
+andava mai a capo, e restava 98 e 76 sempre. È la prima famiglia dell'elenco
+`scratchpad/catena-fill.md` a essere chiusa, e si chiude esattamente per la ragione scritta
+lì. Portati a `FILL`.
+
+### Le due figure hanno box model diversi, e per questo misurano 413 e 365
+
+Stessa struttura, stessa didascalia-logica, 48px di differenza. La causa è il
+`margin-top: 24` di `.table-wrap`, che è **contestuale** (`h2|h3|h4|p + .figure-table
+.table-wrap`, `core.css:11744-11752`) e soprattutto entra o non entra nella scatola:
+
+- **`figure-table flex`** (la prima, `flex flex-column-reverse`): i margini **non collassano**,
+  i 24 stanno **dentro** la figura → `413 = 24 + 293 + 24 + 72`;
+- **`figure-table` block** (la seconda): i margini **collassano** fuori dal bordo alto, i 24
+  stanno nella composizione → `365 = 293 + 24 + 48`.
+
+> **Due nodi con lo stesso nome, lo stesso contenuto e la stessa regola CSS possono misurare
+> diverso perché uno dei due è un contenitore flex.** Non è una proprietà dell'elemento né
+> del margine: è una proprietà del *genitore*, e non compare in nessuna delle due misure che
+> stavo confrontando.
+
+Modellato: `gap 24` nel main (il `margin-bottom`, che vale sempre) e `paddingTop 24` sulla
+sola figura flex. Il perché sta nella descrizione del set, così non si riapre.
+
+### La didascalia: nel kit queste due non hanno `caption-bottom`
+
+Nel kit ci sono **sette `<figcaption>` in tutto**, e queste due sono le uniche con la sola
+classe `figcaption-light`. Le regole che danno padding `16 0`, fondo `#f5f5f7` e interlinea
+**22** stanno tutte su `.figcaption.caption-bottom` (`core.css:11816-11846`): senza quella
+classe il kit rende **padding 0, nessun fondo, 16/24**.
+
+L'atomo Figma modella il caso `caption-bottom` — giustamente, è la maggioranza — quindi qui
+le due istanze portano l'override. Più il `paragraphSpacing: 8`, che in Figma separava le due
+righe della seconda didascalia mentre nel kit il `<br>` non aggiunge nulla.
+
+Le otto didascalie combaciano ora col kit **al pixel**: `168·96·72·72` e `96·72·48·48`.
+
+> Difetto del kit da segnalare: `figcaption-light` senza `caption-bottom` perde padding,
+> fondo e interlinea. Cinque su sette ce l'hanno; queste due quasi certamente per svista.
+
+### Esito
+
+| | blocco 1 | blocco 2 | blocco 3 | figura 1 | figura 2 | pagina |
+|---|---|---|---|---|---|---|
+| xs | **0** | −10 | **0** | −5 | −5 | **−10** |
+| sm | **0** | −10 | **0** | −5 | −5 | **−10** |
+| md | −2,19 | −10 | **0** | −5 | −5 | **−12** |
+| lg | −1 | −10 | **0** | −5 | −5 | **−11** |
+
+Da `−148 · −52 · −6 · −5` a **`−10 · −10 · −12 · −11`**, e ogni pixel ha un nome:
+
+- **−5 per figura** = la tabella, **288 in Figma contro 293 nel kit**. Una causa sola,
+  costante alle quattro bande: è la famiglia `Table/Default`, che ha già una voce aperta sul
+  bordo a xs. Si chiudono insieme.
+- **−2,19 a md e −1 a lg** = il breadcrumb, metrica di line-box inline già nominata su
+  `form-02`.
+
+Restano i passi 4 e 5 (cancello visivo e lettura delle regioni), da fare dopo la tabella.
+
+> **Tre volte in questa schermata l'altezza riportata era più piccola della somma dei
+> figli** — la seconda figura dava 336 con dentro 288+24+48. Un giro `FIXED → HUG` la
+> sblocca, ma la lezione è che *una geometria che non torna con i propri figli non è un
+> difetto di modello: è un ricalcolo che non è avvenuto*, e va distinta prima di cercare la
+> causa nel kit.
