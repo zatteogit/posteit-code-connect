@@ -371,3 +371,23 @@ renderebbe la **propria** ombra a spread 0.
 > **Uno screenshot può essere servito dalla cache.** Dopo la correzione il PNG mostrava
 > ancora il fondo piatto; `absoluteRenderBounds` diceva già che il nodo renderizzava 14px
 > sopra la propria scatola. Ri-scattato: gradiente 251→241 contro il 253→244 del kit.
+
+### Il bottone di ricerca (rilievo dell'utente)
+
+Il cerchio blu del campo di ricerca sembrava **tagliato a metà**. Non lo era: era
+**schiacciato**. Il `button/icon/on-light` dentro `text-field/search` misurava **50×52**
+dove il kit dà **52×52** (`.btn.btn-cta.btn-primary`, raggio 30, rientro 4 su tutti i
+lati, misurato a 414 e 1334). Un cerchio in una scatola 50×52 è un'ellisse, e con
+`clipsContent` sul campo il bordo destro veniva rasato: a forte ingrandimento legge come
+un taglio netto.
+
+Corretto sulle 3 varianti del set — `state=filled` aveva anche l'altezza a **30** invece
+di 52 — e svegliati i **40 campi** delle pagine d'esempio, dove la larghezza non aveva
+ricalcolato (a `cerca md` il testo era rimasto a 209 su 577 disponibili). Verifica al
+pixel contro il kit a lg: inchiostro blu **936-987 × 248-299** su entrambi i lati, bordo
+del campo fino a **991** su entrambi. Altezze di pagina invariate.
+
+> **Un difetto di 2px su un cerchio non si legge come 2px.** Su una forma dritta due pixel
+> sono invisibili; su una circonferenza spostano la tangente e il taglio si vede tutto in
+> un punto. È la stessa ragione per cui il raggio del checkbox — 5 contro 4 — era stato
+> trovato col profilo dell'angolo e non con una misura di scatola.
