@@ -300,3 +300,34 @@ Fra le 50 schermate si è mossa **solo questa**: sulle pagine d'esempio la tabel
 vive solo qui.
 
 Restano i passi 4 e 5.
+
+---
+
+## Passi 4 e 5: il cancello visivo nomina tre residui
+
+Blocchi 8×8 diversi: **17,4 / 12,3 / — / 9,3 %**. Più alti delle quattro schermate chiuse, e
+le regioni dicono subito perché — non è testo sparso, sono **tre cose precise**.
+
+**1 · Il contenuto delle tabelle è segnaposto.** Le regioni 2 e 3 (somma 5059 e 4462, le più
+grandi dopo la prima) sono le due tabelle: il kit mostra i dati veri — «Importo da trasferire
+(in euro)», «da 0,01 a 100,00» — e Figma «Etichetta / Valore», il default del componente. È
+contenuto di pagina, non modello.
+
+**2 · A xs la tabella del kit SCORRE, e Figma no.** Il kit rende una tabella larga
+**604,94** dentro un wrap di 356 con `overflow-x: auto`, e accende il filetto arancione di
+fine scorrimento: campionato a **x=383, `#E47701`**, esattamente il `table-overflow-end` di
+`core.css:11796-11802`. In Figma la tabella sta nei 356 e di arancione non c'è **nessun
+pixel**. È lo stato JS già noto — non un breakpoint — e qui si vede che va modellato, perché
+a xs è la resa normale di questa pagina.
+
+**3 · Il paragrafo dell'abstract va a capo una parola prima.** Kit: «Commissioni per il
+trasferimento fondi / all'estero in tempo reale.»; Figma: «Commissioni per il trasferimento /
+fondi all'estero in tempo reale.» Stessa larghezza (356) e stessa tipografia dopo le
+correzioni di oggi, quindi è metrica di testo o una differenza nella stringa: da misurare
+carattere per carattere prima di toccare qualcosa.
+
+Nessuno dei tre è un'altezza — per questo la pagina è a **Σ3** e i blocchi restano al 17 %.
+
+> **Un cancello visivo che accende il 17 % su una pagina esatta in altezza sta dicendo una
+> cosa utile, non contraddittoria**: le due misure guardano assi diversi. L'altezza dice che
+> la scatola è giusta; i blocchi dicono che dentro c'è scritto altro.
