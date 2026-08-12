@@ -42,6 +42,12 @@ const PORTA = Number(arg('porta', 8177))
 const OUT = arg('out', join(ROOT, 'scratchpad', 'kit-render'))
 const RIFAI = process.argv.includes('--rifai')
 const FERMO = process.argv.includes('--fermo')
+// `--solo-misure` rifa' le ALTEZZE senza riscrivere i PNG. Esiste perche' la
+// tentazione, quando servono solo i numeri, e' scrivere una sonda parallela — e
+// una sonda parallela e' un secondo protocollo che diverge in silenzio dal
+// primo. Qui il protocollo e' lo stesso (eager, carosello sulla slide 0,
+// animazioni spente dopo), cambia solo se si scrive l'immagine.
+const SOLO_MISURE = process.argv.includes('--solo-misure')
 const LISTA = arg('lista', join(ROOT, 'scratchpad', 'pagine.tsv'))
 const SOLO = arg('pagine', '') ? arg('pagine', '').split(',') : null
 const LARG = (arg('larghezze', '414,768,1024,1334')).split(',').map(Number)
@@ -65,7 +71,7 @@ const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox
 const esito = []
 
 for (const [nome, path] of pagine) {
-  if (!RIFAI && LARG.every(L => existsSync(join(OUT, `${nome}-${L}.png`)))) {
+  if (!SOLO_MISURE && !RIFAI && LARG.every(L => existsSync(join(OUT, `${nome}-${L}.png`)))) {
     process.stderr.write(`${nome}: già presente a tutte le larghezze, salto\n`); continue
   }
   const slug = `__gate_pag_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
@@ -74,7 +80,7 @@ for (const [nome, path] of pagine) {
   } catch (e) { esito.push({ nome, errore: 'ssi_inline: ' + e.message }); continue }
 
   for (const L of LARG) {
-    if (!RIFAI && existsSync(join(OUT, `${nome}-${L}.png`))) continue
+    if (!SOLO_MISURE && !RIFAI && existsSync(join(OUT, `${nome}-${L}.png`))) continue
     const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
     try {
       let zero = []
@@ -150,8 +156,16 @@ for (const [nome, path] of pagine) {
         const fondo = Math.max(0, ...[...document.body.children]
           .filter(n => n.getBoundingClientRect().height > 0)
           .map(n => n.getBoundingClientRect().bottom))
+        // ⚠ NON arrotondare a intero: il kit produce fondi FRAZIONARI, e il
+        // frazionario e' proprio la firma che serve a nominare un residuo.
+        // `approfondimento` a 1024 misura 2297,1875 — il ,1875 e' la discesa
+        // della riga del breadcrumb con `data-trim` (core.css:14224). Salvato
+        // come 2297, il confronto con Figma dava −1 e la causa restava fuori
+        // dal numero; con la frazione, Figma esce esatto. Un arrotondamento
+        // non e' una semplificazione: e' la cancellazione dell'unica cifra che
+        // distingue «giusto» da «vicino».
         return {
-          doc: Math.round(fondo),
+          doc: Math.round(fondo * 10000) / 10000,
           docScroll: Math.round(document.documentElement.scrollHeight),
           header: box(q('header')), main: box(q('main')), footer: box(q('footer')),
           nImg: document.querySelectorAll('main img').length,
@@ -168,8 +182,9 @@ for (const [nome, path] of pagine) {
       // la finestra, con una fascia vuota in fondo. La correzione era stata applicata
       // alla MISURA e non all'IMMAGINE — stesso difetto, due portatori. Si ritaglia
       // all'altezza misurata.
-      await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true,
-                            clip: { x: 0, y: 0, width: L, height: misure.doc } })
+      if (!SOLO_MISURE)
+        await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true,
+                              clip: { x: 0, y: 0, width: L, height: misure.doc } })
       esito.push({ nome, larghezza: L, fermato, immaginiAZero: zero, ...misure })
       process.stderr.write(`${nome} @${L} h=${misure.doc}\n`)
     } catch (e) {
@@ -183,6 +198,24 @@ await b.close(); srv.kill()
 // il rapporto di questa esecuzione, non un rimpiazzo di quello completo: uno
 // script che salta i già fatti ha per forza un esito parziale
 writeFileSync(join(OUT, esito.length ? 'misure-ultima-corsa.json' : 'misure-vuoto.json'), JSON.stringify(esito, null, 1))
+if (SOLO_MISURE) {
+  // le righe di `kit-altezze.tsv` che questa corsa ha rimisurato: si FONDONO con
+  // quelle esistenti, mai sostituite in blocco (una corsa su `--pagine=a,b`
+  // cancellerebbe le altre 48)
+  const TSV = join(ROOT, 'scratchpad', 'ciclo-schermate', 'kit-altezze.tsv')
+  const righe = new Map()
+  if (existsSync(TSV)) for (const r of readFileSync(TSV, 'utf8').trim().split('\n')) {
+    const [n, w, h] = r.split('\t'); righe.set(`${n}\t${w}`, h)
+  }
+  let mosse = 0
+  for (const e of esito) if (!e.errore) {
+    const k = `${e.nome}\t${e.larghezza}`
+    if (righe.get(k) !== String(e.doc)) mosse++
+    righe.set(k, String(e.doc))
+  }
+  writeFileSync(TSV, [...righe].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}\t${v}`).join('\n') + '\n')
+  console.error(`kit-altezze.tsv: ${righe.size} righe, ${mosse} mosse in questa corsa`)
+}
 const err = esito.filter(e => e.errore)
 console.error(`\n${esito.length} scatti, ${err.length} errori`)
 if (err.length) console.error(err.map(e => `  ${e.nome}@${e.larghezza}: ${e.errore}`).join('\n'))

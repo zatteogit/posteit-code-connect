@@ -60,7 +60,10 @@ fig = json.load(open(os.path.join(D, 'figma-altezze.json')))
 kit = {}
 for r in open(os.path.join(D, 'kit-altezze.tsv')):
     n, w, h = r.split()
-    kit.setdefault(n, {})[int(w)] = int(h)
+    # ⚠ float, non int: il kit produce fondi frazionari (approfondimento a 1024
+    # misura 2297,1875) e troncarli inventa un residuo di 1px che nessuna
+    # correzione puo' chiudere.
+    kit.setdefault(n, {})[int(w)] = float(h)
 
 righe, mancanti = [], []
 for n, f in fig.items():

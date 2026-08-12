@@ -1,0 +1,940 @@
+{
+ "home": {
+  "contenitore": null,
+  "voci": []
+ },
+ "banner": {
+  "contenitore": null,
+  "voci": []
+ },
+ "menu": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home eius adevit privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Poste Delivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "gamma": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "brand": {
+  "contenitore": null,
+  "voci": []
+ },
+ "scheda-default": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home lorem privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "lorem Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "approfondimento": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Moneygram",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Moneygram"
+   },
+   {
+    "label": "Moneygram tariffe",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "documentale": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Trasparenza bancaria",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "glossario": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Mutui",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Mutui"
+   },
+   {
+    "label": "Mutuo BancoPosta",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/scheda-bancoposta-01.shtml",
+    "title": "Mutuo BancoPosta"
+   },
+   {
+    "label": "Glossario",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a01": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a02": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Conti correnti",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Conti correnti"
+   },
+   {
+    "label": "Conto BancoPosta",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a03": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a04": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a05": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "a06": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Pacchi"
+   },
+   {
+    "label": "PosteDelivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "b01": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Pacchi",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "/pages/posteit/gamma.shtml",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Poste Delivery Standard",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "b02": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Offerte voce e internet",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Creami Extra wow 50",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "b03": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Offerte voce e internet",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Creami Extra wow 50",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "b04": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Offerte voce e internet",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Creami Extra wow 50",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "b05": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Offerte voce e internet",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Offerte voce e internet"
+   },
+   {
+    "label": "Creami Extra wow 50",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "form-01": {
+  "contenitore": "col-sm-12 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Registrazione account Poste.it",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "form-privacy": {
+  "contenitore": "col-sm-12 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Registrazione account Poste.it",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "form-02": {
+  "contenitore": "col-sm-12 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Assistenza",
+    "first": false,
+    "current": false,
+    "trim": true,
+    "href": "#",
+    "title": "Assistenza lorem ipsum help"
+   },
+   {
+    "label": "Scrivici",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "form-esito-01": {
+  "contenitore": "col-sm-12 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Registrazione account Poste.it",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "vol-01": {
+  "contenitore": "col-sm-12 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Home privati"
+   },
+   {
+    "label": "Registrazione account Poste.it",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "myposte-index": {
+  "contenitore": null,
+  "voci": []
+ },
+ "profilo": {
+  "contenitore": "col-sm-7 col-md-8",
+  "voci": [
+   {
+    "label": "MyPoste",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/myposte/",
+    "title": "Torna a MyPoste"
+   },
+   {
+    "label": "Il tuo profilo",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "bacheca": {
+  "contenitore": "col-sm-7",
+  "voci": [
+   {
+    "label": "My Poste",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/myposte/",
+    "title": "Torna a MyPoste"
+   },
+   {
+    "label": "Bacheca",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "bacheca-messaggio": {
+  "contenitore": "col-sm-7",
+  "voci": [
+   {
+    "label": "My Poste",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/myposte/",
+    "title": "Torna a MyPoste"
+   },
+   {
+    "label": "Bacheca",
+    "first": false,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/bacheca.shtml",
+    "title": "Torna alla Bacheca"
+   },
+   {
+    "label": "Messaggio",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "conti": {
+  "contenitore": "col-sm-7",
+  "voci": [
+   {
+    "label": "My Poste",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/myposte/",
+    "title": "Torna a MyPoste"
+   },
+   {
+    "label": "Conti",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "carte": {
+  "contenitore": "col-sm-7",
+  "voci": [
+   {
+    "label": "My Poste",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit-area/private/myposte/",
+    "title": "Torna a MyPoste"
+   },
+   {
+    "label": "Carte",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "serv-online-pagamenti": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Paga Online",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "serv-online-spedizioni": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Spedisci Online",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "assistenza-home": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Assistenza",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "assistenza-chiamaci": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Assistenza",
+    "first": false,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Assistenza"
+   },
+   {
+    "label": "Chiamaci",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "assistenza-recupero-credenziali": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Assistenza",
+    "first": false,
+    "current": false,
+    "trim": false,
+    "href": "#",
+    "title": "Assistenza"
+   },
+   {
+    "label": "Recupera le credenziali",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "cerca": {
+  "contenitore": null,
+  "voci": []
+ },
+ "cerca-mappa": {
+  "contenitore": null,
+  "voci": []
+ },
+ "cerca-mappa-risultati": {
+  "contenitore": null,
+  "voci": []
+ },
+ "cerca-risultati": {
+  "contenitore": null,
+  "voci": []
+ },
+ "cerca-risultati-luoghi": {
+  "contenitore": null,
+  "voci": []
+ },
+ "cerca-spedizioni": {
+  "contenitore": null,
+  "voci": []
+ },
+ "hub-indice": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Hub Content",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "hub-scheda": {
+  "contenitore": "col-sm-7 hidden-sm hidden-xs",
+  "voci": [
+   {
+    "label": "Home privati",
+    "first": true,
+    "current": false,
+    "trim": false,
+    "href": "/pages/posteit/home.shtml",
+    "title": "Home privati"
+   },
+   {
+    "label": "Hub Content",
+    "first": false,
+    "current": true,
+    "trim": false,
+    "href": null,
+    "title": null
+   }
+  ]
+ },
+ "appuntamenti-home": {
+  "contenitore": null,
+  "voci": []
+ },
+ "landing": {
+  "contenitore": null,
+  "voci": []
+ },
+ "premium": {
+  "contenitore": null,
+  "voci": []
+ },
+ "posteid": {
+  "contenitore": null,
+  "voci": []
+ },
+ "milano-cortina": {
+  "contenitore": null,
+  "voci": []
+ },
+ "login": {
+  "contenitore": null,
+  "voci": []
+ }
+}

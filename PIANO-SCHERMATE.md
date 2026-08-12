@@ -37,20 +37,20 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
 | 1 | ▸ `form-esito-01` | ✅ | **0 / 0 / 0 / 0** | 9,7 / 5,9 / 4,8 / 3,7 % | **passo 5 completo alle quattro bande**. Da Σ144 a Σ0 in una passata: il token del padding del blocco diceva «non responsive» e il kit a xs dà 32/40 **e il fondo giallo**; la pillola aveva la ricetta della superficie anche a xs (dove `main-pills-xs-basic` la spoglia) e la descrizione a larghezza piena invece che `col-sm-8` di una riga annidata — è quella colonna, più stretta a sm che a md, a rendere `sm` più alta di `md`. Residuo dichiarato: l'illustrazione della library ha un ritaglio più largo di quella del kit (1,4375 contro 1,1418) |
-| 2 | ▸ `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
-| 3 | ▸ `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
+| 2 | ▸ `form-01` | ✅ | **0 / 0 / 0 / 0** | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il +0,2 era l'arrotondamento del TSV del kit, tolto il 12/08: il kit misura 2594,1875 e Figma 2594,2. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
+| 3 | ▸ `form-02` | ✅ | **0 / 0 / 0 / 0** | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md **è stato chiuso il 12/08**: era `trim=true` mai acceso sulla voce intermedia più la discesa di 1,1875 di `vertical-align: middle` (`scratchpad/breadcrumb-riconciliazione.md`) |
 | 4 | ▸ `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
-| 5 | ▸ `documentale` | ✅ | −0,2 / +0,2 / +0,2 / +0,2 | 14,8 / 10,7 / 9,1 / 7,6 % | **passo 5 completo alle quattro bande**, da Σ147,6 a **Σ0,8**. Due token che esistevano già (il `margin-top` di `.row-space`, il `margin-bottom` di sezione); la **voce chiusa dell'accordion** era 73 contro 45 per **quattro** ragioni sommate (label `FIXED 128` che andava a capo, interlinea 24 invece di 20, chevron in flusso invece che assoluto, padding e bordo del `.panel` chiuso); la **lista dei file** rifatta con la ricetta Bootstrap (`minWidth` = `col-6`, che era già il numero esatto) e l'equalizzazione resa com'è nel kit, cioè un `min-height` per modo — spento a xs. Residui: antialiasing di testo e 1px sul filetto dei tab, causa scritta |
-| 6 | ▸ `form-privacy` | ✅ | **0 / 0 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | **passo 5 completo alle quattro bande**, da Σ156 a **Σ0**. 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
+| 5 | ▸ `documentale` | ✅ | +0,17 ×4 | 14,8 / 10,7 / 9,1 / 7,6 % | **passo 5 completo alle quattro bande**, da Σ147,6 a **Σ0,8**. Due token che esistevano già (il `margin-top` di `.row-space`, il `margin-bottom` di sezione); la **voce chiusa dell'accordion** era 73 contro 45 per **quattro** ragioni sommate (label `FIXED 128` che andava a capo, interlinea 24 invece di 20, chevron in flusso invece che assoluto, padding e bordo del `.panel` chiuso); la **lista dei file** rifatta con la ricetta Bootstrap (`minWidth` = `col-6`, che era già il numero esatto) e l'equalizzazione resa com'è nel kit, cioè un `min-height` per modo — spento a xs. Residui: antialiasing di testo e 1px sul filetto dei tab, causa scritta |
+| 6 | ▸ `form-privacy` | 🔄 | **−36 / −8 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | Chiusa il 12/08 a **Σ0** col passo 5 completo, **riaperta**: xs e sm si sono mosse dopo (misurate ancora 3057 e 2291 prima di toccare le breadcrumb, quindi la causa è precedente). 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
 | 7 | ▸ `cerca` | ✅ | −3 / **−8** / **−8** / 0 | 18,7 / 17,2 / 11,4 / 6,4 % (senza il segnaposto) | **passo 5 completo alle quattro bande**, da Σ249 a **Σ19**. Il difetto piu' grosso era nella sonda: `ssi_inline.py` buttava `#set`/`#echo` come «direttive innocue» e il titolo della campagna perdeva il tag `<h2>`. Poi `col-md-10 col-md-push-1` applicato gia' a sm (le due variabili c'erano gia'), la lista dei link utili `FIXED 448` invece che `col-sm-6` col wrap, i 33 di coda sotto `campaign-alfa`, il `display-pop` preso da un blocco che non ce l'ha, `.fs-large` a 24/36 fuori da lg, e `fw-semibold` sulle voci. Il segnaposto della Campaign Alfa vale da solo 36-59 % dei blocchi accesi. **Residuo dichiarato**: i −8 a sm e md sono l'impacchettamento dei float, che apre un buco di 8px nella colonna e cambia l'ordine — un wrap per righe non lo esprime, e i due coincidono solo a lg dove le voci sono tutte alte uguale |
-| 8 | ▸ `glossario` | ⬜ | +13 / −99 / −92 / −91 | — | |
+| 8 | ▸ `glossario` | 🔄 | **+47 / −1 / −1 / −1** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa il 12/08 a Σ1,6 (§ in fondo), **riaperta**: il +47 a xs è comparso dopo, e i −1 c'erano già — li nascondeva l'arrotondamento del TSV del kit (1714,84 letto 1715). Da riprendere |
 | 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
 | 10 | ▸ `assistenza-home` | ⬜ | −151 / −61 / −44 / −60 | — | |
 | … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
 | — | ● `appuntamenti-home` | ⬜ | +73 / −510 / −10 / −32 | — | apre la fascia post login |
 | — | ● `profilo` · `bacheca-messaggio` · `myposte-index` | ⬜ | `classifica.py --form` | — | le altre tre post login senza form |
 | — | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
-| — | `approfondimento` | ✅ | 0 / 0 / **−1** / 0 | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md è il breadcrumb, causa scritta. Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
+| — | `approfondimento` | ✅ | **0 / 0 / 0 / 0** | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md **è stato chiuso il 12/08** col trim del breadcrumb (`scratchpad/breadcrumb-riconciliazione.md`). Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
 | — | le altre 25 senza form | ⬜ | `classifica.py --form` | — | dopo il gruppo `▸`. In testa `a01` (apre le 11 concept), in coda `bacheca-messaggio` e `myposte-index` |
 
 **Lo strumento del passo 5 è `tools/gate/regioni.py`**: unisce i blocchi accesi in componenti
@@ -391,3 +391,53 @@ del campo fino a **991** su entrambi. Altezze di pagina invariate.
 > sono invisibili; su una circonferenza spostano la tangente e il taglio si vede tutto in
 > un punto. È la stessa ragione per cui il raggio del checkbox — 5 contro 4 — era stato
 > trovato col profilo dell'angolo e non con una misura di scatola.
+
+---
+
+## Le breadcrumb, riconciliate col markup (12/08) — `scratchpad/breadcrumb-riconciliazione.md`
+
+Richiesta dell'utente. Il residuo era il **−1 a md** su `form-02`, `approfondimento` e
+`glossario`, archiviato tre volte come «metrica di line-box inline». Non lo era: a md
+`breadcrumb-md-trim-b` (`core.css:14224`, banda **chiusa** 992-1199) mette lo span
+intermedio a `display:inline-block; vertical-align:middle`, e un inline-block alto 24
+allineato a metà fa crescere la line box del `<li>` a **25,1875**, spingendo in basso di
+1,1875 **anche il separatore `::before`**. Portato da
+`component/breadcrumb/item/trim-descent` (0·0·**1,1875**·0) sul `paddingTop` delle quattro
+varianti `trim=true`. La discesa **non dipende dal troncamento**: `Mutui` (38,7) e `Pacchi`
+(45,3) stanno sotto i 60px e scendono lo stesso.
+
+L'asse `trim` esisteva dal 06/08 e **nessuna delle 74 voci delle pagine lo usava**: modello
+completo e inerte. Acceso sulle 32 istanze che nel markup portano `span[data-trim=trim]`.
+
+Costruito l'atteso **dal markup** (`scratchpad/breadcrumb-atteso.json`) e confrontato coi
+200 frame: **30 differenze → 4**. Oltre al trim: `scheda-default` con le voci segnaposto
+`Livello`/`Foglia`; `hub-indice` e `hub-scheda` con tre voci dove il kit ne ha due;
+**`brand` con un breadcrumb che il kit non ha affatto** (−48 a md e lg); dodici frame con
+la prima voce a `first=false`, cioè col separatore davanti; `conti` e `carte` a xs coi
+segnaposto.
+
+⚠ **Un difetto del kit riprodotto di proposito**: in `a03`·`a04`·`a05` l'ultima voce dice
+`PosteDelivery Standard` mentre l'`<h1>` della stessa pagina dice altro. Allineate al kit
+perché il cancello confronta con quello screenshot — ma è una **scelta**, reversibile con
+un `setProperties`.
+
+📐 **Aperto**: `profilo` e `bacheca-messaggio` hanno il contenitore senza `hidden-*`, quindi
+nel kit il breadcrumb si vede anche a xs e sm; le varianti `breakpoint=xs|sm` di
+`abstract/default-12col` (**3155:74312**) non contengono il nodo. La visibilità a xs è una
+proprietà **della pagina** (29 pagine su 34 la nascondono, le 5 MyPoste no), oggi cablata
+nella variante: va un booleano sul set, misurato al turno di quelle due schermate.
+
+### Il TSV del kit arrotondava, e teneva aperte tre schermate
+
+`scatta_pagine.mjs` salvava `Math.round(fondo)`. Il kit produce fondi **frazionari** —
+`approfondimento` a 1024 misura **2297,1875**, ed è proprio il `,1875` del breadcrumb —
+e **95 righe su 210** erano arrotondate; `classifica.py` le rileggeva pure con `int()`.
+Corretti entrambi e rimisurate le 210 righe con `--solo-misure`, un modo nuovo di
+`scatta_pagine.mjs` che riusa **lo stesso protocollo** invece di una seconda sonda e
+**fonde** le righe invece di riscrivere il file.
+
+> **Un arrotondamento non è una semplificazione: è la cancellazione dell'unica cifra che
+> distingue «giusto» da «vicino».**
+
+Esito: **cinque schermate a Σ0** — `banner`, `form-01`, `form-02`, `form-esito-01`,
+`approfondimento` — e `documentale` a +0,17 costante.
