@@ -285,3 +285,40 @@ anello 25,19 dentro, icona remota — e differiscono solo per la pelle dell'anel
 
 Verifica: su `cerca` gli anelli cadono a **1040,41 / 1084,41** dal bordo del blocco a lg,
 dove il kit dà **1040,4 / 1084,4**; rientri 17/25 e 21 esatti alle quattro bande.
+
+#### …e sono bottoni, con i loro stati (rilievo dell'utente)
+
+Il contratto degli stati è nel tema vendor (`accessible-slick-theme.css:216-291`), e il
+componente non lo aveva affatto:
+
+| stato | anello (`::before`) | glifo |
+|---|---|---|
+| enabled | trasparente, bordo 1px `#0047bb` | `-primary33` → **`#0047BB`** |
+| hover | **pieno `#4270e4`**, bordo `#4270e4` | `-neutral100` → **bianco** |
+| disabled | pieno `#e2e2e6`, bordo `#e2e2e6` | base `#1A1C1E` a **opacità 0,33** |
+
+Creato **`.atoms/carousel-arrow`** (`13465:5144`): il singolo bottone, `direction`
+(previous · next) × `state` (enabled · hover · disabled), 6 varianti — bersaglio 36,
+anello 25,19, glifo remoto **20** (`background-size: 1.25rem`). `.atoms/carousel-arrows`
+è ora **la coppia**: due istanze a 8 di distanza, e il suo asse `active` dice *quale delle
+due è disabilitata* — cioè la combinazione, mentre lo stato del singolo vive sul figlio.
+
+> **Non è un'istanza di `button/icon/on-light`, e la cascata lo dice.** Quella famiglia è
+> ancorata a `.btn` (52 e 30, `Type` primary/secondary/tertiary); la freccia del carosello
+> **non è un `.btn`**: la genera slick e la stila il tema vendor, con una geometria (36 con
+> anello 25,19) che non esiste nell'altra famiglia. Riusare il componente sbagliato perché
+> «sono tutti e due bottoni tondi» avrebbe portato dentro il contratto di un altro
+> controllo.
+
+> **Il colore del glifo, nel kit, sta nel NOME DEL FILE** — `-primary33`, `-neutral100`,
+> base — non in una regola. Tre asset per tre stati: è l'asset a portare lo stato, e per
+> questo in Figma è un override di `fills` sul vettore e non un token.
+
+> **Un render alto un terzo non è un componente rotto: è il frame del set.** Le sei
+> varianti uscivano tagliate a 12px su 36 perché il COMPONENT_SET aveva altezza **fissa a
+> 36** con 24+24 di padding. `absoluteRenderBounds` lo dice e `absoluteBoundingBox` no.
+
+Corretto anche il difetto che il rilievo ha fatto emergere: **clonare una variante non
+porta i `componentPropertyReferences`**, quindi le due `md` create poco prima mostravano
+il rettangolo della focus area in ogni istanza. Ri-legate, e il default di
+`mostra-specifica` portato a **false**: è un'annotazione di produzione, non contenuto.
