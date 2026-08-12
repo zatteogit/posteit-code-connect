@@ -18,8 +18,23 @@ import sys
 from PIL import Image
 
 def carica(p):
-    im = Image.open(p).convert('RGB')
-    return im
+    """⚠ `convert('RGB')` da solo trasforma la TRASPARENZA IN NERO.
+
+    Gli scatti di Figma escono RGBA, e un frame di pagina senza fondo esporta
+    alpha 0: convertito a RGB diventa un rettangolo nero, e il confronto accende
+    l'intera banda con picco ~230 — un difetto enorme, inventato dallo
+    strumento. (Successo su `form-02`: 69 % di blocchi diversi a xs, e la pagina
+    era corretta al pixel in altezza.) Chromium invece appiattisce gia' su
+    bianco, quindi il difetto e' asimmetrico e si vede da un lato solo.
+
+    Qui si compone sopra il BIANCO, che e' il fondo del `body` nel kit.
+    """
+    im = Image.open(p)
+    if im.mode in ('RGBA', 'LA') or (im.mode == 'P' and 'transparency' in im.info):
+        im = im.convert('RGBA')
+        fondo = Image.new('RGBA', im.size, (255, 255, 255, 255))
+        im = Image.alpha_composite(fondo, im)
+    return im.convert('RGB')
 
 def main():
     a_p, b_p = sys.argv[1], sys.argv[2]
