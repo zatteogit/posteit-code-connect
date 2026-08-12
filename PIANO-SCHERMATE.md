@@ -441,3 +441,38 @@ Corretti entrambi e rimisurate le 210 righe con `--solo-misure`, un modo nuovo d
 
 Esito: **cinque schermate a Σ0** — `banner`, `form-01`, `form-02`, `form-esito-01`,
 `approfondimento` — e `documentale` a +0,17 costante.
+
+---
+
+## La mappa di `cerca-mappa` non era un buco di library (12/08) — `scratchpad/mappa-cerca.md`
+
+Il nodo si chiamava `map — SEGNAPOSTO: embed cartografico, nessun componente in libreria`.
+Il kit **non fa un embed**: `.map` (`app/cerca/css/cerca.css:15-21`) è un div con
+`background-image: url(map-example.jpg)`, `cover`, `center`, alto `37.5rem` e `21.875rem`
+sotto 768. `map-example.jpg` è **5100×1202** e sta da solo in `assets-da/app/cerca/img/`;
+le due `mappa-offline*` della page Asset sono un'altra immagine (una la usa
+`cerca-spedizioni`, l'altra nessuno).
+
+> **Un'immagine dichiarata nel CSS non compare in un censimento fatto sul markup.** Lo
+> stesso errore due volte nello stesso file: nel markup il `<div class="map">` è **vuoto**
+> (c'è solo `<!-- map area -->`), e «il kit non renderizza niente lì» è una conclusione
+> naturale e falsa. La sonda sul DOM che stampa `backgroundImage` la smentisce in una riga.
+
+> **Prima di dichiarare una lacuna di library, chiedi che cosa il kit renda davvero lì.** Il
+> segnaposto era scritto bene — classe, righe di CSS, nota a chi possiede la library — e
+> rispondeva alla domanda sbagliata.
+
+Fatto: `map-example.jpg` caricato e aggiunto alla page **Asset** (griglia «Illustrazioni,
+mappe e UI»); i quattro frame `map` dipinti con fill `IMAGE`/`FILL` (= `cover`, centrato);
+creato **`component/main/utility/padding-x-3-sm-0`** (16·0·0·0) per la coppia
+`px-3 px-sm-0` del `content-wrap`, che mancava e faceva uscire la mappa a tutta banda a xs.
+Verifica a scala 1 sul ritaglio della banda: differenza media **0,57** a lg e **0,58** a xs
+su 255, altezze di pagina invariate.
+
+> **Il crop combaciava anche prima di correggere il `px-3`, e non era una prova.** Con
+> `cover` centrato una finestra di 414 e una di 382 mostrano lo stesso punto: la differenza
+> di larghezza è 32 e il centro non si muove. Il difetto stava nei 16px di margine per lato,
+> cioè **fuori dalla finestra che stavo confrontando**.
+
+📐 `cerca-spedizioni` ha lo stesso `.map` con `mappa-offline.jpg` e in Figma quel blocco
+**non c'è affatto**.
