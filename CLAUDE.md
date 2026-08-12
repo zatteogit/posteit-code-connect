@@ -1540,3 +1540,25 @@ PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
+
+## Una direttiva SSI cancellata come «innocua» (12/08)
+
+`tools/ssi_inline.py` risolveva gli include e poi buttava **tutte** le altre direttive con
+una riga sola (`re.sub(r'<!--#[^>]*-->', '', txt)`), commentata «anche le direttive
+echo/config innocue via». Non lo erano: `pills-campaign-alfa-*.html` emette il proprio
+titolo come `<!--#echo var="h-opn" -->Testo<!--#echo var="h-cls" -->`, e **la pagina che
+include decide se è un `<h2>` o un `<h3>`**. Senza risoluzione il titolo perde il tag e
+rende come testo corrente **16/24 invece di 24/36**.
+
+- Costo: `cerca` a xs risultava **+45** e metà era la sonda. La classe è la peggiore —
+  **la pagina resta valida**: il render riesce, le altezze sono plausibili, e la
+  differenza si attribuisce a Figma.
+- 11 pagine del kit usano `#set` (`h-opn`/`h-cls`, `id`, `st-var`); rifatti gli scatti,
+  **tre altezze si sono mosse**: `brand` +20 e `cerca` +20 a xs, `home` **−24** a xs.
+- La scansione va fatta **in ordine di documento sul testo già assemblato**, come
+  `mod_include`: la pagina fa `#set` e subito dopo `#include`, e lo stesso include può
+  essere usato due volte con valori diversi.
+
+> **La classe negata `[^>]*?` non basta a leggere una direttiva SSI**: il valore che serve
+> è proprio `value="<h2>"`, cioè contiene un `>`. Col primo tentativo la direttiva non
+> combaciava e `#echo` rispondeva «var mai impostata» — che sembra un difetto del kit.
