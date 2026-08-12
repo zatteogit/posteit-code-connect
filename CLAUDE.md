@@ -1477,6 +1477,63 @@ ordina le 50 schermate per distanza dal kit ed e' il modo di **sceglierne** una.
 > testo che andava a capo per 32px di larghezza mancanti e −80 di contenuto assente. Il
 > controllo che li separa e' il confronto **blocco per blocco**, non quello di pagina.
 
+## Schermata `approfondimento` chiusa (12/08) — e la tabella che non si lascia misurare
+
+Quinta schermata chiusa: Σ|Δ| **1** (il breadcrumb a md, causa gia' scritta), blocchi 8x8
+**14,3 / 9,7 / 14,9 / 7,9 %**, passo 5 letto regione per regione alle quattro bande — ogni
+residuo e' antialiasing di testo o il marchio remoto. Dettaglio in
+`scratchpad/schermata-approfondimento.md`.
+
+**Tre fatti API da non ri-scoprire.**
+
+- **La larghezza di un FRAME che appartiene alla struttura interna di un'istanza non e'
+  sovrascrivibile.** `resize()` e `resizeWithoutConstraints()` sono **no-op silenziosi** —
+  la rilettura immediata restituisce il valore del main, senza errore — e
+  `minWidth`/`maxWidth` rispondono *«This property cannot be overridden in an instance:
+  min-size»*. L'unica leva e' `layoutSizingHorizontal` (cioe' `layoutGrow`/`layoutAlign`).
+  Le **istanze** invece si ridimensionano: la differenza e' il tipo di nodo, non la
+  profondita'.
+- **Figma divide lo spazio libero fra i figli `FILL` in parti UGUALI, e butta via le basi.**
+  Provato: due celle portate a 370,2 e 429,8 e poi a `FILL` escono **400,5 e 400,5**. Una
+  proporzione — che e' cio' che fa `table-layout: auto` — non e' esprimibile con
+  l'auto-layout. Il carrier che resta e' una **variabile per modo** legata alla `width`.
+- **Dopo una scrittura la camminata dell'albero e' stantia, ma gli id sono buoni.** Leggere
+  `componentProperties` o `mainComponent` su un nodo trovato camminando *prima* della
+  scrittura fallisce con «Node with id … not found»; ricamminare da una radice appena
+  ri-fetchata e **ri-risolvere con `getNodeByIdAsync(nodo.id)`** funziona. Eccezione:
+  `setProperties` che cambia una **variante** cambia l'id del nodo — quello non si rilegge,
+  si ricammina. Ricamminare serve a *trovare* l'id, ri-risolverlo serve a *usarlo*.
+
+**E due fatti di modello.**
+
+> **La ricetta della superficie non e' universale: vale per `border-collapse: separate`.**
+> Una tabella collassa, e collassare e' **asimmetrico** — il bordo aggiunge all'ALTEZZA
+> della riga (73, non 72) e non toglie nulla alla LARGHEZZA della cella, perche' i filetti
+> verticali sono condivisi col vicino. Con `strokesIncludedInLayout: true` su entrambi gli
+> assi la cella perdeva **mezzo pixel** (231,17 disponibili contro 231,67 di inchiostro) e
+> l'intestazione andava a capo. La coppia giusta e' `strokesIncludedInLayout: false` +
+> **1px di `paddingBottom`**. *Mezzo pixel costa una riga di testo.*
+
+> **`getInstancesAsync()` non vede le istanze dentro uno SLOT.** Su
+> `abstract/default-12col` diceva 11, e tutte e undici erano fuori dalle pagine d'esempio;
+> le **24 vere** (6 pagine x 4 bande) si trovano solo camminando i 200 frame e confrontando
+> `mainComponent.parent.id`. Insieme al gia' noto «conta due volte lo stesso nodo», la
+> conclusione e' che su alberi con slot **lo strumento sbaglia in entrambe le direzioni**.
+
+Corretto per strada un difetto che valeva 6 pagine: `abstract/default-12col` aveva il nodo
+`container` **`FIXED 336` a xs** (il kit lo da' **fluido**, 414−24 = 390) e
+**`paddingRight: 0` a tutte e quattro le bande** (il kit da' 12+12), quindi il contenuto
+usciva `336 · 732 · 952 · 1152` contro `390 · 720 · 940 · 1140`. Padding legato a
+**`tech/grid/margin`**. Σ delle sei pagine **20.597 → 20.496**, tre migliorate, nessuna
+peggiorata. *Il difetto piu' grosso della schermata non era la tabella su cui stavo
+lavorando: era la scatola che conteneva tutto, e l'ha nominata il passo 5 mettendola al
+primo posto con distacco.*
+
+Fatti del kit da non ri-derivare: `.main-pills h2` e' **`text-align: center` a xs**
+(`core.css:13375`, eccezione `.area-heading`); i `<td>` dei valori portano
+`class="text-right"`; `table-overflow-end` (`poste-it.js:615`, `core.css:11800`) e'
+`border-right: 2px #E47701` ed e' la variante **`position=start`** del viewport.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

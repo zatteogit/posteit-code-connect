@@ -40,12 +40,12 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 | 2 | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento, allineamento migliore dx=0 dy=0), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
 | 3 | `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
 | 4 | `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
-| 5 | `approfondimento` | 🔄 | **0 / 0 / −2 / −1** | 17,4 / 12,3 / — / 9,3 % | altezze chiuse (Σ3, il residuo è il breadcrumb). Chiusi tre portatori `display-pop`, il `col-md-10` a sm, tre slot `FIXED` di `Figure/Table` e la cella della tabella (72 → 73 border-box, 30 varianti). **Passo 5 nomina tre residui**: contenuto segnaposto nelle tabelle, la tabella che a xs nel kit scorre col filetto arancione, e un a-capo di differenza nel paragrafo |
-| 6 | `form-esito-01` | ⬜ | +75 / −31 / −6 / −31 | — | |
-| 7 | `a01` | ⬜ | +20 / −20 / −30 / −81 | — | apre le 11 pagine concept |
-| 8 | `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
-| 9 | `b05` | ⬜ | +186 / −22 / −18 / −71 | — | |
-| 10 | `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | |
+| 5 | `approfondimento` | ✅ | 0 / 0 / **−1** / 0 | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md è il breadcrumb, causa scritta. Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
+| 6 | `form-esito-01` | ⬜ | +75 / −31 / −7 / −31 | — | |
+| 7 | `documentale` | ⬜ | −0,4 / −22 / −70 / −54 | — | mossa dalla correzione dell'abstract |
+| 8 | `form-privacy` | ⬜ | −62 / +26 / +34 / +34 | — | |
+| 9 | `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
+| 10 | `a01` | ⬜ | −54 / −62 / −43 / −80 | — | apre le 11 pagine concept |
 | … | le altre 40 | ⬜ | v. `python3 tools/gate/classifica.py` | — | in coda `brand`, `scheda-default`, `home` |
 
 **Lo strumento del passo 5 è `tools/gate/regioni.py`**: unisce i blocchi accesi in componenti
@@ -87,6 +87,17 @@ miglioramento in un posto diventa una regressione invisibile in un altro.
 - **`form-privacy` non ha il separator a sm/md/lg** (nel kit `border-bottom: 1px #F3F3F3` +
   `margin-bottom: 24`), e il suo `.form-check` è 28 dove il kit dà **38 a xs**. Dettaglio in
   `scratchpad/commenti-12-08.md`.
+- **`scheda-default` ha 3 titoli dentro `.main-pills` allineati a sinistra a xs**, dove il
+  kit li centra (`core.css:13375`, `@media (max-width: 767px)`, eccezione `.area-heading`).
+  Censite tutte le bande xs: sono gli unici tre rimasti.
+- **Le tabelle a sm/md/lg non hanno il `responsive-viewport`**: nel kit il wrap c'è a tutte
+  le bande, ma da sm non porta nessuna classe di overflow, quindi `position=none` non
+  disegna niente e l'assenza non produce differenza di resa. È coerenza di modello, non
+  fedeltà: si aggiunge quando si tocca `Figure/Table`.
+- **Le 24 varianti `columns≠2` di `.building-blocks/table/row-bordered`** hanno ancora la
+  cella con `strokesIncludedInLayout: true`, cioè perdono 1px di contenuto in larghezza
+  (v. `scratchpad/schermata-approfondimento.md` §4). Nessuna pagina d'esempio le consuma —
+  vivono solo sulla vetrina di Data display — ma la coerenza del set le vuole allineate.
 
 ## Atto aperto: generalizzare `button-group/default` (dal commento del 12/08)
 
@@ -129,3 +140,23 @@ contro `ASSET-GRAFICI.md`, e `Embed/Video` potrebbe essere legittimamente fisso.
 Ordine: ogni famiglia si corregge **al turno della schermata che la consuma**. Le due che
 meritano un atto proprio, per numero, sono `.building-blocks/media/picture/image
 formato=estesa` (132 istanze) e `abstract/default-12col` (33 su tre bande).
+
+> **Chiusa il 12/08 la riga `abstract/default-12col`**, al turno di `approfondimento`: il
+> `container` era `FIXED 336` a xs (kit: fluido, 390) e `paddingRight: 0` a tutte e quattro
+> le bande (kit: 12+12). Corretto sul main, padding legato a `tech/grid/margin`. Il
+> censimento vero è **24 istanze su 6 pagine**, non 33: `getInstancesAsync()` non vede
+> dentro gli SLOT e ne elencava 11, tutte fuori dalle pagine d'esempio.
+
+## Atto aperto: la cella della tabella deve diventare un componente
+
+`.building-blocks/table/row-bordered` non sa esprimere la larghezza delle colonne, e non è
+un difetto di valore ma di **tipo di nodo**: le celle sono FRAME interni all'istanza, e la
+larghezza di un FRAME interno **non è sovrascrivibile** (`resize()` è un no-op silenzioso,
+`minWidth` risponde *«cannot be overridden in an instance: min-size»*). L'unica leva è
+`layoutSizingHorizontal`, e Figma divide lo spazio libero fra i `FILL` **in parti uguali**:
+una proporzione — che è ciò che fa `table-layout: auto` — non è esprimibile.
+
+Tappato per ora con `component/table/column/label-width` (per modo, `13344:38`), che è
+giusto per l'unica tabella a due colonne delle pagine d'esempio e **sbagliato per qualunque
+altra**. La correzione strutturale è fare della cella un COMPONENTE: le istanze, quelle sì,
+si ridimensionano. Allora il token si ritira.

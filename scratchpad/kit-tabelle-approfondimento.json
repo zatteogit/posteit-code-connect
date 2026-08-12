@@ -1,0 +1,818 @@
+{
+ "414": [
+  {
+   "cls": "figure-table flex flex-column-reverse",
+   "box": {
+    "w": 356,
+    "h": 509
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive table-overflow-end",
+     "w": 356,
+     "h": 293,
+     "sw": 605,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 604.94,
+     "h": 291,
+     "caption": null,
+     "righe": [
+      {
+       "h": 72.5,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 280.17,
+         "h": 72.5
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 324.77,
+         "h": 72.5
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 280.17,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 324.77,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 280.17,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 324.77,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 72.5,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 280.17,
+         "h": 72.5
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 324.77,
+         "h": 72.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 356,
+     "h": 168,
+     "txt": "Lorem ipsum Voluptate in mollit eiusmod adipisicing exercitation. Sint dolore do aliquip anim amet sint veniam deserunt non Lorem aliqua. Quis exercitation sit elit cillum reprehenderit et culpa culpa"
+    }
+   ]
+  },
+  {
+   "cls": "figure-table",
+   "box": {
+    "w": 356,
+    "h": 413
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive table-overflow-end",
+     "w": 356,
+     "h": 293,
+     "sw": 605,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 604.94,
+     "h": 291,
+     "caption": null,
+     "righe": [
+      {
+       "h": 72.5,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 280.17,
+         "h": 72.5
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 324.77,
+         "h": 72.5
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 280.17,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 324.77,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 280.17,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 324.77,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 72.5,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 280.17,
+         "h": 72.5
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 324.77,
+         "h": 72.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 356,
+     "h": 96,
+     "txt": "Le tariffe di Posta1 variano in base al peso, al formato e allo standard di confezionamento.\nLe tariffe includono la possibilità di verificare l'esito di consegna dell'invio al destinatario."
+    }
+   ]
+  }
+ ],
+ "768": [
+  {
+   "cls": "figure-table flex flex-column-reverse",
+   "box": {
+    "w": 670,
+    "h": 437
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 670,
+     "h": 293,
+     "sw": 670,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 670,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 670,
+     "h": 96,
+     "txt": "Lorem ipsum Voluptate in mollit eiusmod adipisicing exercitation. Sint dolore do aliquip anim amet sint veniam deserunt non Lorem aliqua. Quis exercitation sit elit cillum reprehenderit et culpa culpa"
+    }
+   ]
+  },
+  {
+   "cls": "figure-table",
+   "box": {
+    "w": 670,
+    "h": 389
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 670,
+     "h": 293,
+     "sw": 670,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 670,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 309.88,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 359.13,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 670,
+     "h": 72,
+     "txt": "Le tariffe di Posta1 variano in base al peso, al formato e allo standard di confezionamento.\nLe tariffe includono la possibilità di verificare l'esito di consegna dell'invio al destinatario."
+    }
+   ]
+  }
+ ],
+ "1024": [
+  {
+   "cls": "figure-table flex flex-column-reverse",
+   "box": {
+    "w": 729.33,
+    "h": 413
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 729.33,
+     "h": 293,
+     "sw": 729,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 729.33,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 729.33,
+     "h": 72,
+     "txt": "Lorem ipsum Voluptate in mollit eiusmod adipisicing exercitation. Sint dolore do aliquip anim amet sint veniam deserunt non Lorem aliqua. Quis exercitation sit elit cillum reprehenderit et culpa culpa"
+    }
+   ]
+  },
+  {
+   "cls": "figure-table",
+   "box": {
+    "w": 729.33,
+    "h": 365
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 729.33,
+     "h": 293,
+     "sw": 729,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 729.33,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 337.36,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 390.97,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 729.33,
+     "h": 48,
+     "txt": "Le tariffe di Posta1 variano in base al peso, al formato e allo standard di confezionamento.\nLe tariffe includono la possibilità di verificare l'esito di consegna dell'invio al destinatario."
+    }
+   ]
+  }
+ ],
+ "1334": [
+  {
+   "cls": "figure-table flex flex-column-reverse",
+   "box": {
+    "w": 896,
+    "h": 413
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 896,
+     "h": 293,
+     "sw": 896,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 896,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 896,
+     "h": 72,
+     "txt": "Lorem ipsum Voluptate in mollit eiusmod adipisicing exercitation. Sint dolore do aliquip anim amet sint veniam deserunt non Lorem aliqua. Quis exercitation sit elit cillum reprehenderit et culpa culpa"
+    }
+   ]
+  },
+  {
+   "cls": "figure-table",
+   "box": {
+    "w": 896,
+    "h": 365
+   },
+   "wrap": [
+    {
+     "cls": "table-wrap table-responsive",
+     "w": 896,
+     "h": 293,
+     "sw": 896,
+     "ov": "auto"
+    }
+   ],
+   "tab": [
+    {
+     "cls": "table table-hover table-bordered",
+     "w": 896,
+     "h": 293,
+     "caption": null,
+     "righe": [
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TH",
+         "txt": "Importo da trasferire (in euro)",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TH",
+         "txt": "Commissione MoneyGram (in euro)",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 0,01 a 100,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "9,00",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 100,01 a 150,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "14,00",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      },
+      {
+       "h": 73,
+       "celle": [
+        {
+         "t": "TD",
+         "txt": "da 150,01 a 200,00",
+         "w": 414.56,
+         "h": 73
+        },
+        {
+         "t": "TD",
+         "txt": "18,90",
+         "w": 480.44,
+         "h": 73
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cap": [
+    {
+     "w": 896,
+     "h": 48,
+     "txt": "Le tariffe di Posta1 variano in base al peso, al formato e allo standard di confezionamento.\nLe tariffe includono la possibilità di verificare l'esito di consegna dell'invio al destinatario."
+    }
+   ]
+  }
+ ]
+}

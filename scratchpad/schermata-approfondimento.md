@@ -393,3 +393,131 @@ uno — la prima clonazione ha preso quella sbagliata). `approfondimento` è di 
 figura e **costruire la tabella dentro di esso** — scegliendo `row-bordered` nello slot
 `Rows` e riportando il contenuto — invece di trasferire quella esistente. Vale per xs, dove
 il kit scorre: a sm, md e lg la tabella entra nel contenitore e la variante è `position=none`.
+
+---
+
+## Il viewport composto, e la tabella che finalmente dice quello che dice il kit (12/08)
+
+Chiusi i tre residui che il passo 5 aveva nominato. Esito alle quattro bande:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| pagina Figma / kit | **2451 / 2451** | **2115 / 2115** | 2296 / 2297 | **2338 / 2338** |
+| figura 1 / 2 | **509 / 413** | **437 / 389** | **413 / 365** | **413 / 365** |
+| blocchi 8×8 diversi | 17,4 → **14,30 %** | 12,3 → **9,73 %** | — → **14,88 %** | 9,3 → **7,87 %** |
+
+Σ|Δ| = **1**, ed è il breadcrumb a md già nominato. **Passo 5 superato alle quattro
+bande**: ogni regione superstite è antialiasing di testo (kit e Figma rendono le stesse
+righe, agli stessi pixel, con peso di rasterizzazione diverso) o il marchio «Poste
+italiane», vettore remoto che sborda di 1px.
+
+### 1 · Il filetto arancione: si compone COSTRUENDO, non spostando
+
+`.building-blocks/table/responsive-viewport` inserito nello slot `Table` delle due figure
+a xs, variante **`position=start`** — che è la resa del kit: `poste-it.js:615` mette
+`table-overflow-end` quando lo scorrimento è a inizio corsa, e
+`.table-responsive.table-overflow-end` (`core.css:11800`) dà **`border-right: 2px #E47701`**.
+Verificato al pixel: l'arancione sta a **x 383-384** su entrambi i lati, dal fondo della
+prima tabella a quello della seconda (kit 668-1657, Figma 667-1658).
+
+Dentro il viewport la tabella è **FIXED 604,94** (la larghezza intrinseca del kit) e lo
+slot `Rows` va portato a **FILL**: nasce `FIXED 800` e lascia le righe più larghe della
+tabella, che poi il ritaglio nasconde.
+
+### 2 · Il contenuto: due colonne, non quattro
+
+Le righe erano `columns=4` coi tipi `header/row-header/data/footer` e il testo segnaposto
+«Etichetta / Valore». Il kit ha **due** colonne e i tipi `header + 3× data`, con
+`class="text-right"` sulla colonna dei valori (markup, riga 141). Portate a `columns=2`,
+scritti i 64 testi reali, allineati a destra i 24 valori.
+
+### 3 · La larghezza delle colonne non è sovrascrivibile per istanza
+
+Il fatto da non ri-scoprire, provato con tre meccanismi:
+
+> **La larghezza di un FRAME che appartiene alla struttura interna di un'istanza non si
+> può cambiare.** `resize()` e `resizeWithoutConstraints()` sono **no-op silenziosi** (la
+> lettura immediata restituisce il valore del main), e `minWidth`/`maxWidth` rispondono
+> *«This property cannot be overridden in an instance: min-size»*. Si può invece
+> sovrascrivere `layoutSizingHorizontal` (cioè `layoutGrow`/`layoutAlign`): è l'unica leva.
+
+E la leva non basta, perché **Figma divide lo spazio libero fra i figli `FILL` in parti
+uguali**: provato mettendo nel main le due celle a `370,2` e `429,8` e poi a `FILL` — sono
+uscite **400,5 e 400,5**. Le basi vengono buttate via, quindi una proporzione (qui il
+**46,27 % costante** della larghezza della tabella, che è ciò che fa `table-layout: auto`)
+non è esprimibile con l'auto-layout.
+
+La soluzione è il carrier che il progetto usa per le misure che cambiano col breakpoint:
+**`component/table/column/label-width`** (`13344:38`, Responsive) =
+`280,17 · 309,88 · 337,36 · 414,56`, legata alla `width` di `Cell 1` nelle sei varianti
+`columns=2` di `.building-blocks/table/row-bordered`, con `Cell 2` a `FILL`. Le istanze
+rendono al modo del loro frame, quindi ogni banda prende il numero giusto **senza un solo
+override**. La descrizione del token dice che si ritira il giorno in cui la cella diventa
+un COMPONENTE (le istanze, quelle sì, si ridimensionano).
+
+### 4 · Il collapse CSS aggiunge il bordo all'altezza, non alla larghezza
+
+Con la larghezza giusta l'intestazione **andava ancora a capo**, e per mezzo pixel: la
+cella aveva `strokesIncludedInLayout: true` (la ricetta della superficie), quindi il
+filetto da 1px si mangiava un pixel di contenuto — **231,17 disponibili contro 231,67 di
+inchiostro**. Nel kit no: con `border-collapse: collapse` i bordi verticali sono
+**condivisi col vicino** e il contenuto dispone di `larghezza − padding` intero (232,17).
+
+Ma il bordo orizzontale l'altezza gliela aggiunge davvero (riga 73, non 72). Quindi la
+coppia giusta è **`strokesIncludedInLayout: false` + 1px di `paddingBottom`**: 24+24+24+1.
+Scritta nella descrizione del set.
+
+> **La ricetta della superficie non è universale: vale per `border-collapse: separate`.**
+> Una tabella collassa, e collassare è asimmetrico — toglie spazio in verticale e non in
+> orizzontale. Applicare `border-box` a tutte e due le direzioni costa mezzo pixel, e
+> mezzo pixel costa una riga di testo.
+
+### 5 · Le istanze non si ridisegnano: il risveglio è parte della procedura
+
+Tre volte in questa sessione la geometria letta era impossibile (righe da 800 dentro una
+tabella da 604, celle 400,5+338,27 in una riga da 603,94, righe a 72 dopo che il main
+diceva 73). Non è propagazione mancata: è **geometria stantia**. Il risveglio è un
+`FIXED → resize(±1) → FILL/HUG` **sull'asse che si sta guardando** — e va fatto sull'asse
+giusto: per la larghezza `layoutSizingHorizontal`, per l'altezza `layoutSizingVertical`.
+
+> **Dopo una scrittura, la camminata dell'albero è stantia ma gli id sono buoni.** Leggere
+> `componentProperties` o `mainComponent` su un nodo trovato camminando *prima* della
+> scrittura fallisce con «Node with id … not found»; ri-camminare da una radice appena
+> ri-fetchata e **ri-risolvere il nodo con `getNodeByIdAsync(nodo.id)`** funziona. È la
+> forma generale della regola già scritta («si risolve l'id a ogni passo»): ricamminare
+> serve a *trovare* l'id, ri-risolverlo serve a *usarlo*. Unica eccezione: `setProperties`
+> che cambia una VARIANTE **cambia l'id del nodo**, quindi quel nodo lì non si rilegge —
+> si ricammina.
+
+### 6 · Il difetto grosso non era la tabella: era il container dell'abstract
+
+Il passo 5 a xs metteva al primo posto, con distacco (somma 11524 contro 3972), il
+sottotitolo dell'abstract, che nel kit sta su due righe con «fondi» in fondo alla prima e
+in Figma andava a capo una parola prima. Non era metrica di testo: la scatola era **336
+invece di 390**.
+
+`abstract/default-12col` aveva il nodo `container` **`FIXED 336` a xs** (dove il kit lo dà
+**fluido**: 414 − 24) e `paddingRight: 0` **a tutte e quattro le bande**, dove il kit dà
+12+12. Il contenuto usciva `336 · 732 · 952 · 1152` contro il kit `390 · 720 · 940 · 1140`.
+
+Corretto sul main: `container` a `FILL` a xs, e i due padding legati a **`tech/grid/margin`**
+(12, «margine esterno della griglia, fra il bordo del container e la prima colonna») su
+tutte e quattro le varianti.
+
+**Raggio d'azione misurato prima di scrivere**: 6 pagine × 4 bande = 24 istanze
+(`profilo`, `bacheca-messaggio`, `brand`, `approfondimento`, `documentale`, `glossario`).
+Esito: **Σ 20.597 → 20.496**, tre pagine migliorate, nessuna peggiorata.
+
+> **`getInstancesAsync()` non vede le istanze dentro uno SLOT.** Diceva «11 istanze» e
+> tutte e undici erano fuori dalle pagine d'esempio; le 24 vere si trovano solo camminando
+> i 200 frame e confrontando `mainComponent.parent.id`. È il gemello della trappola già
+> nota (conta due volte lo stesso nodo): lo strumento non è affidabile *in nessuna delle
+> due direzioni* su alberi con slot.
+
+### 7 · `.main-pills h2` è centrato a xs
+
+`core.css:13375-13378`, dentro `@media (max-width: 767px)`: **ogni `h2` dentro un
+`.main-pills` è `text-align: center` a xs**, con `.area-heading` come sola eccezione.
+L'allineamento non è legabile a una variabile, e i frame di pagina sono comunque uno per
+banda: si scrive sul nodo della banda xs. Fatto qui («Tariffe»); censite le altre pagine,
+**restano 3 titoli su `scheda-default`**.
