@@ -1,0 +1,66 @@
+{
+ "414": {
+  "#content-main form > *": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 264,
+    "w": 414,
+    "h": 2524,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#content-main form > *": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 314,
+    "w": 744,
+    "h": 1768,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-main form > *": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 381,
+    "w": 964,
+    "h": 1664,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-main form > *": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 182,
+    "y": 393,
+    "w": 970,
+    "h": 1664,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

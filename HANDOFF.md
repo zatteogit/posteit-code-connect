@@ -3,6 +3,60 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
+> ## 🟢 12/08 sera — STATO ATTUALE, parti da qui
+>
+> Il lavoro corrente è il **ciclo per schermata** sulle 50 pagine di «Pagine di esempio»:
+> una schermata alla volta, corretta al tier giusto, chiusa solo quando il confronto
+> visivo a scala 1 conferma. Governo in **[`PIANO-SCHERMATE.md`](PIANO-SCHERMATE.md)**,
+> base di misura in `scratchpad/ciclo-schermate/`, e `python3 tools/gate/classifica.py`
+> ordina le 50 per distanza dal kit — **è il modo di scegliere la prossima**.
+>
+> ### Dove siamo
+>
+> **Sei schermate a Σ0**: `banner`, `form-01`, `form-02`, `form-esito-01`,
+> `approfondimento`, `form-privacy`. Più `glossario` (+0,16 ×4) e `documentale` (+0,17 ×4),
+> chiuse con residuo frazionario e **causa scritta**; `login` a −1 e `cerca` a Σ20, con
+> residui dichiarati e non richiudibili senza cambiare modello.
+>
+> **In corso: `a01`**, Σ238 → **Σ126**. È la prima delle 11 concept, quindi ogni correzione
+> lì vale undici pagine. Diagnosi completa e prossimo passo in
+> **[`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md)**.
+>
+> ### Il prossimo passo, già misurato
+>
+> `.advantage-detail-spec`: il kit lo dà **102 invariante** nelle concept e **138/130** nella
+> card detailed; Figma rende 114 dalla stessa main. Due difetti sono **condivisi dai due
+> contesti** e si correggono sulla main una volta sola — `price-subinfo` a 14/24 ls 0,6
+> (serve `component/pricing/subinfo`) e i margini 4/8 fra i paragrafi. Il resto dipende dal
+> contesto e **non va sulla main**. Tabella completa nel file di schermata.
+>
+> ### Le tre lezioni di questo giro, in ordine di quanto sono costate
+>
+> - **Due contesti, una main, e la correzione giusta per l\'uno è sbagliata per l\'altro.**
+>   È successo davvero su `box-message/rack/file`: portato a 14/20 per far tornare
+>   `documentale`, ha riaperto `form-privacy` di −36. La classe che lo giustificava
+>   (`fs-sm`) **non esiste** — è `fs-small`, e sta su una pagina sola. *La verifica che conta
+>   non è «il numero è tornato», è «l\'altro numero non si è mosso».*
+> - **Un arrotondamento non è una semplificazione.** `scatta_pagine.mjs` salvava
+>   `Math.round(fondo)` e **95 righe su 210** perdevano la frazione: tre schermate sono
+>   rimaste aperte per giorni su un residuo che il TSV non poteva rappresentare.
+> - **Un delta piccolo va scomposto lo stesso.** Il −1 di `glossario` a md era **+7 nella
+>   barra tab meno 8 nel padding**: due difetti veri che insieme davano il numero più
+>   innocuo possibile.
+>
+> ### Cose da sapere prima di toccare Figma
+>
+> - **Niente pubblicazione**: resta una decisione umana.
+> - Una chiamata `use_figma` che va in **timeout può essere andata a buon fine** — rileggi
+>   lo stato prima di ri-eseguire.
+> - `skipInvisibleInstanceChildren` **fa sparire il nodo che hai appena spento**: per
+>   verificare uno spegnimento mettilo a `false`.
+> - La **geometria stantia può fermarsi a metà**: se un testo esce con un\'altezza che il suo
+>   `lineHeight` non può produrre (60 con 24), è stantia — round-trip
+>   `textAutoResize NONE → HEIGHT`.
+>
+> ---
+
 > ## 👉 09/08 — se stai prendendo in mano il lavoro ADESSO, parti da [`PIANO-CONSEGNA.md`](PIANO-CONSEGNA.md)
 >
 > È autosufficiente: stato al 09/08, **sei lavori aperti in ordine** con id dei nodi, cancello

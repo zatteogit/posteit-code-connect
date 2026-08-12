@@ -939,3 +939,220 @@ un documento. Le due anteprime chiaro/scuro tengono l'immagine vera, perché son
    concept** (42). Due consumatori dello stesso stile che vogliono valori diversi — è una
    collisione vera, non un errore: va sciolta scegliendo se separare lo stile.
 4. ~~L'affiancamento alle altre tre bande.~~ **Fatto il 09/08** — v. «Passo 6» sopra.
+
+---
+
+## Passo 11 — i controlli del carosello, e la fedbar di `banner md` (12/08)
+
+Ripresa col cancello visivo rifatto da zero (gli scatti del kit sono gitignored e il
+container era fresco). **Blocchi 8×8 diversi: 9,62 / 6,85 / 4,96 / 4,92 % → 7,19 / 5,51 /
+3,91 / 4,16 %**, altezze `1008 · 793 · 866 · 866` invariate.
+
+### Prima di tutto: la base di misura era sbagliata, e in modo invisibile
+
+`scatta_pagine.mjs` misurava `document.documentElement.scrollHeight`, che **si aggancia
+all'altezza del viewport**: con la finestra alta 1000, ogni pagina più corta di 1000
+misurava **1000**. `banner` risultava `1008 · 1000 · 1000 · 1000`. Il numero è plausibile,
+è costante fra le bande — cioè **indistinguibile da una pagina che non rifluisce** — ed è
+la base su cui si sceglie la schermata successiva. Corretto: il fondo è il bordo inferiore
+più basso fra i figli del `body`; `docScroll` resta nel dump per rendere leggibile la
+differenza. Base nuova in `scratchpad/ciclo-schermate/`.
+
+### Sonda nuova: `tools/gate/sonda_dom.mjs`
+
+Le sonde esistenti (`hero-kit.mjs`, `misura_forma.mjs`) **scorrono la pagina**, che su
+questo kit muove `hero-h-scroll` e collassa la CTA dell'hero. La sonda generica porta il
+protocollo giusto una volta sola: `loading = eager` via `addInitScript` *prima* del parse,
+niente scroll, carosello fissato **e verificato**, animazioni spente **dopo** il carosello.
+Un selettore che non trova nulla restituisce `{nessuno:true}` — un silenzio è un dato.
+
+### I controlli del carosello: quattro fratelli, quattro ricette diverse
+
+Il kit mette la pausa a `x = 12 · 20 · 32 · 91` — `left:12px` a xs (`core.css:7302`), poi
+`calc(50% - 364|470|576px)` (`:7348`, `:7399`, `:7115`) risolti sui viewport, cioè
+**12 · 20 · 42 · 91** — e i puntini sempre a `bordo del contenuto + 38`.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| kit pausa / puntini | 12 / 50 | **20 / 62** | 42 / 80 | **91 / 135** |
+| Figma, prima | 12 / 50 ✓ | **0 / 42** | 42 / 80 ✓ | **0 / 44** |
+| `padding-bottom` radice | 37 | 0 | 0 | 0 |
+| carosello assoluto | ✓ | ✗ | ✓ | ✗ |
+| `Slide` nel flusso | ✓ | ✓ | **✗** | ✓ |
+
+Cinque varianti, cinque ricette. Unificate: **`Slide` nel flusso + `paddingBottom: 37`
+sulla radice + carosello `ABSOLUTE` ancorato `MIN/MAX`**. Il 37 non è un numero nuovo — è
+la costante del kit (`+6` slide `+30` margine carosello `+1` controls) che xs e md già
+portavano. Le altezze dei quattro main sono passate da `665 · 437 · 507 · 494` a
+**`665 · 442 · 507 · 507`**, cioè il kit, senza toccare un'altezza a mano.
+
+Esito su **20 combinazioni** (le 5 pagine che condividono l'hero × 4 bande): pausa e
+puntini alla `x` del kit in tutte e venti.
+
+> **Quando i quattro fratelli portano quattro ricette, la ricetta giusta è quella che rende
+> superflui i numeri.** Non ho scelto fra 437 e 442: ho messo il `padding` che il kit
+> dichiara e l'altezza è uscita da sé, uguale al kit su tutte e quattro le bande.
+
+### Il main `md` era un ghost, con quattro pagine sopra
+
+`hero-homepage/md` **`5030:123470`** ha `parent: null` — è un ghost — e serviva **4 pagine
+vive** (`banner`, `landing`, `premium`, `milano-cortina`) a md, mentre la variante viva
+`breakpoint=md` **`13181:6107`** ne aveva **una sola** (`home`). Il set ha anche una quinta
+variante, `breakpoint=sm-wide` **`13182:118956`**, a zero istanze.
+
+Le 4 istanze sono state ripuntate con `swapComponent` sulla variante viva: **altezze di
+pagina invariate su tutte e quattro** e `imageHash` degli override conservati
+(`bg-pattern-abstract-04`, `content-abstract-sm-01`). Il ghost è ora a **0 istanze**.
+
+> **`getInstancesAsync()` conta due volte lo stesso nodo** quando questo vive nello slot di
+> un'istanza: lo elenca col suo id proprio *e* col percorso `I…;…`. «Otto istanze» erano
+> **quattro consumatori**. Prima di dimensionare un lavoro sul numero di istanze, chiedi
+> quante sono le *pagine*.
+
+> **`layoutPositioning` non è sovrascrivibile su un'istanza** (`in set_layoutPositioning:
+> This property cannot be overridden in an instance: stack-positioning`). Un carosello che
+> resta `AUTO` dopo che il main è passato ad `ABSOLUTE` non è un override da togliere: è
+> **un altro main**.
+
+### La fedbar di `banner md`, e un censimento che ha smentito il sospetto
+
+L'affiancamento mostrava il badge «TG Poste» **4,5px più in alto** del kit (Figma 5..30,
+kit 9..35 in una fedbar alta 44). Il badge non era il difetto: a md l'intero `container`
+della fedbar era **alto 36 invece di 44** e `HUG` invece di `FILL`, e le due `row`
+dell'header erano **`HUG` a 964** invece di `FILL` a 1024 — cioè il fondo giallo e quello
+azzurro si fermavano 24px prima del bordo destro. Residuo del giro
+`FIXED → AUTO → FIXED` del 09/08, che era stato riparato sulla navbar e non sulla fedbar.
+
+Censito su **tutti e 200 i frame di pagina**: **62 «anomali», 61 falsi positivi** — pagine
+senza fedbar, dove il primo figlio dell'header è la navbar (52 a xs, 64 da sm). Il difetto
+vero era **uno solo**.
+
+> **Un censimento che accusa un terzo della popolazione sta descrivendo il suo predicato,
+> non il file.** «Il primo figlio dell'header è la fedbar» è vero solo dove la fedbar c'è —
+> e la metà delle pagine (privata, form, login, landing) non ce l'ha. Il valore del
+> censimento non è stato trovare i 62: è stato ridurli a 1.
+
+### Restano aperte, e sono le stesse di prima
+
+1. **Il glifo delle frecce** e **l'icona pausa piena**: buchi di library, da segnalare.
+2. **Le voci di fedbar accumulano ~3px di deriva per voce** (bande `y 8..39` e `y 56..95`
+   ancora accese a md e lg). Rilievo, non ancora diagnosi.
+3. `heading/large` (l'intestazione dell'intro delle schede prodotto) è **28/42 a tutte e
+   quattro le bande**, dove il kit dà `28/42 · 28/42 · 36/44 · 48/56` — non è un difetto di
+   `banner` (il cui titolo è su `component/abstract/hero-heading` ed è **giusto** alle
+   quattro bande) ma delle **11 pagine concept**. Aperto lì.
+
+### Chiuse, e non erano difetti
+
+- **La colonna di testo a xs**: era in backlog a «Figma 260 contro kit 274». Misurata oggi:
+  `title` 72 + gap 16 + `abstract-advantage` 186 = **274**, dentro una colonna di 310 con
+  18+18 di margine — cioè il kit al pixel. Chiusa dai giri precedenti e mai ri-misurata.
+- **`bg-pattern-abstract-04`**: già dichiarato non-difetto al passo 5, la voce era rimasta
+  aperta in `PIANO-CONSEGNA.md` §2.6.
+
+---
+
+## Passo 5 — la lettura regione per regione (12/08)
+
+Blocchi 8×8 diversi **7,19 / 5,51 / 3,91 / 4,16 %**, altezze `1008 · 793 · 866 · 866`.
+Regioni lette con `tools/gate/regioni.py` a **xs** e **lg**.
+
+**A xs** le sei regioni più forti sono: il marchio «Posteitaliane» (vettore remoto), la riga
+di copyright, due ritagli della **foto** (differenza morbida, picco 20-22: uno scostamento di
+un paio di pixel nel crop) e il **chevron** della freccia — che è il buco di library già
+dichiarato: il kit rende un glifo 20×36, la library ne ha uno quadrato.
+
+**A lg** le prime due sono un difetto vero, e nuovo.
+
+### Le azioni della fedbar hanno il corpo dei bottoni
+
+«Assistenza» e «Area personale» rendono **14/30** in Figma dove il kit dà **16/32 peso 600**
+(`.fedbar-object .obj-label` / `.navbar-object .obj-label`, misurato dal DOM a 1334: 93,38 e
+125,16 di larghezza contro i 75 e 103 di Figma).
+
+La causa non è un valore sbagliato: quelle etichette sono **istanze di
+`button/text/on-light`**, e quindi portano `component/button/label/xs`. Nel kit
+`.fedbar-object` è un **`<a>`**, non un `.btn`.
+
+> **Nel main dell'header l'etichetta non esiste.** I due bottoni della fedbar mostrano solo
+> l'icona: il testo compare unicamente sulle istanze di pagina, dove la property `Label Text`
+> è valorizzata e il booleano acceso. Per questo il primo censimento sul set ha risposto
+> «zero nodi» — ed è lo stesso muro di `skipInvisibleInstanceChildren`. *Un censimento sul
+> main non vede ciò che solo l'istanza accende.*
+
+Creato lo stile **`component/header/top-menu-action`** (16/32 Semi Bold) con l'ancora nel kit
+nella descrizione — ma **non applicato**, e va detto chiaramente: applicarlo richiede di
+decidere prima *di che famiglia* è l'azione di fedbar. Le tre strade, in ordine di correttezza:
+
+1. **rifare `.atom/top-menu-action`** — l'atomo *esisteva* ed è stato ritirato il 01/08 con la
+   motivazione «zero istanze vive»; è la ragione per cui oggi l'header usa un bottone al suo
+   posto. È il modello giusto (`<a>` con icona e label), e va ricostruito, non riesumato;
+2. sovrascrivere lo stile del testo sulle 100 istanze di pagina — funziona e non è un tier;
+3. cambiare `component/button/label/xs` — rompe ogni bottone del file.
+
+Finché non è decisa, lo stile resta **dichiarato e non usato**: è la forma onesta di un
+bersaglio misurato che aspetta una scelta di modello, e la descrizione lo dice.
+
+---
+
+## Passo 5 completo, alle quattro bande (12/08) — chiusa
+
+Blocchi 8×8 diversi **7,27 / 5,49 / 3,80 / 4,20 %**, altezze `1008 · 793 · 866 · 866`
+(il kit al pixel), immagini 2 · 2 · 2 · 2.
+
+### L'unico difetto vero: la CTA dell'hero, e perché era congelata
+
+La regione più forte a **tutte e quattro le bande** era la CTA «Acquista online», con una
+somma cinque volte la seconda. Non era un colore né una posizione: era la **larghezza**.
+
+| banda | kit | Figma prima | Figma dopo |
+|---|---|---|---|
+| xs · sm | 146,59 × 36 | **130** | 147 |
+| md · lg | 169,55 × 52 | **130** | 170 |
+
+Dentro il bottone la catena era `radice HUG 130 › wrap FILL 128 › wrap FILL 96 › label HUG
+**120**`: l'etichetta era **più larga del suo wrap**. Il 130 è la larghezza del main, e
+l'istanza non l'aveva mai ricalcolata dopo l'override dell'etichetta.
+
+> **Un `wrap` `FILL` dentro una radice `HUG` non può far crescere la radice.** Figma tratta
+> il FILL come «prendi quello che resta»: se non resta niente da distribuire il valore
+> rimane quello che era, e siccome è plausibile non sembra un blocco. Il bottone quindi
+> **non segue mai la propria etichetta**: funziona finché qualcuno gli impone una larghezza.
+
+Corretto **nel main**, non sulle istanze: il `wrap` esterno passa a **HUG** nelle 48 varianti
+delle tre famiglie bottone. La centratura quando il bottone *è* stirato non si perde, perché
+la radice ha già `primaryAxisAlignItems: CENTER` — verificato su `form-01` xs, dove le tre
+CTA espanse restano 390 con le label a 119/119 e 165/165. Le quattro CTA di `banner` si sono
+sbloccate **tutte insieme**, senza toccare una sola istanza.
+
+### Le regioni superstiti, una per una
+
+| banda | regioni lette | esito |
+|---|---|---|
+| xs | marchio · piede ×2 · foto hero ×2 | vettore remoto (1-2px), testo, ricampionamento |
+| sm | marchio · «Area personale» · voce fedbar · piede · foto hero | idem |
+| md | marchio · piede · «Area personale» · TG Poste · «Chi siamo» | idem |
+| lg | 14 regioni: fedbar ×6, marchio, titolo hero ×3, piede ×2, freccia, puntini | v. sotto |
+
+- **Il marchio «Posteitaliane»**: kit `x417..606 y64..88`, Figma `x415..606 y63..87` — 2px più
+  largo, 1px più in alto. Geometria interna di un vettore remoto.
+- **La foto dell'hero** non è spostata: cercando il miglior allineamento su ±8px in entrambe
+  le direzioni il minimo è **dx=0 dy=0**. È ricampionamento, e il picco basso (20-22, il più
+  basso delle cinque) lo conferma.
+- **La freccia del carosello** è lo **stesso asset** in entrambi — chevron 20×36 con la sua
+  ombra nera — spostato di **1px** a sinistra in Figma.
+- **Il titolo dell'hero** accende blocchi per hinting, già dichiarato il 09/08.
+
+> **Uno scarto visto non è uno scarto misurato, e stavolta l'errore è caduto due volte dallo
+> stesso lato.** Guardando i ritagli avrei giurato che il marchio fosse 4px più in basso (è
+> 1) e che a lg la freccia in Figma **non ci fosse** (ci sono 331 pixel non-viola contro i
+> 334 del kit: c'è, ed è la stessa).
+
+### Un residuo che il protocollo `--fermo` non può chiudere
+
+Il **puntino attivo del carosello** è riempito per circa **metà** nel kit e per **un terzo**
+in Figma. Nel kit quel riempimento è la barra di avanzamento dell'autoplay di slick: è un
+**fotogramma di una transizione**, e `--fermo` la congela nel punto in cui si trova quando
+spegne le animazioni. Non è riproducibile per costruzione: lo scatto misura l'istante, non la
+resa. Dichiarato qui; la proporzione in Figma è una convenzione di disegno, non un valore
+misurabile dal kit.

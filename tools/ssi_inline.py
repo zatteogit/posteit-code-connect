@@ -34,9 +34,53 @@ def inline(path, depth=0):
         return f"<!-- MISSING {path} -->"
     txt = open(full, encoding="utf-8", errors="replace").read()
     txt = re.sub(r'<!--#include\s+virtual="([^"]+)"\s*-->', lambda m: inline(m.group(1), depth + 1), txt)
-    # anche le direttive echo/config innocue via
-    txt = re.sub(r'<!--#[^>]*-->', '', txt)
     return txt
+
+
+def variabili(txt):
+    """Risolve `#set` / `#echo` in ORDINE DI DOCUMENTO, poi butta il resto.
+
+    ⚠ Non e' una direttiva «innocua». Fino al 12/08 questa funzione non
+    esisteva e una sola riga — `re.sub(r'<!--#[^>]*-->', '', txt)` — cancellava
+    anche i `#set`/`#echo`. Costo misurato: `pills-campaign-alfa-*.html` emette
+    il proprio titolo come `<!--#echo var="h-opn" -->Poste Guidare
+    Sicuri<!--#echo var="h-cls" -->`, dove la PAGINA che include decide se e'
+    un `<h2>` o un `<h3>`. Senza risoluzione il titolo perde il tag e rende
+    come testo corrente **16/24 invece di 24/36**: 20px di altezza in meno, e
+    un carattere sbagliato in un confronto visivo che si dichiara «a scala 1».
+
+    Il difetto e' della classe peggiore — **produce una pagina valida**: il
+    render riesce, le altezze sono plausibili, e l'errore si attribuisce a
+    Figma. Qui e' successo: `cerca` a xs risultava +45 e la meta' del delta era
+    la sonda.
+
+    La scansione e' sequenziale sul documento GIA' assemblato perche' e' cosi'
+    che lavora mod_include: la pagina fa `#set` e subito dopo `#include`, e lo
+    stesso include puo' essere usato due volte con valori diversi.
+    """
+    val, fuori, i = {}, [], 0
+    # ⚠ `[^>]*?` NON va bene: il valore che serve qui e' proprio `value="<h2>"`,
+    # cioe' contiene un `>`. Con la classe negata la direttiva non combacia, e
+    # `#echo` risponde «var mai impostata» — che sembra un difetto del kit.
+    DIRETTIVA = re.compile(r'<!--#(\w+)(.*?)-->', re.S)
+    ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
+    while True:
+        m = DIRETTIVA.search(txt, i)
+        if not m:
+            break
+        cmd, attr = m.group(1), dict(ATTR.findall(m.group(2)))
+        if cmd == 'set' and 'var' in attr:
+            val[attr['var']] = attr.get('value', '')
+            sost = ''
+        elif cmd == 'echo' and 'var' in attr:
+            sost = val.get(attr['var'], '')
+            if attr['var'] not in val:
+                fuori.append(attr['var'])
+        else:
+            sost = ''
+        txt = txt[:m.start()] + sost + txt[m.end():]
+        i = m.start() + len(sost)
+    return txt, fuori
 
 if len(sys.argv) < 3:
     sys.exit("uso: ssi_inline.py <pagina-del-kit> <file-di-uscita>\nes: /pages/posteit/home.shtml __home.html")
@@ -47,8 +91,11 @@ if not os.path.exists(sorgente):
     sys.exit(f"ssi_inline: la pagina non esiste: {sorgente}\n"
              f"(i path del kit partono da /pages/… — «posteit/home.shtml» non e' «/pages/posteit/home.shtml»)")
 
-testo = inline(page)
+testo, senzavalore = variabili(inline(page))
 open(os.path.join(ROOT, out), "w", encoding="utf-8").write(testo)
 for m in mancanti:
     print(f"ssi_inline: include mancante nel kit: {m}", file=sys.stderr)
-print(f"ok {out} ({len(testo)} byte, {len(mancanti)} include mancanti)")
+for v in sorted(set(senzavalore)):
+    print(f"ssi_inline: #echo su una var mai impostata: {v}", file=sys.stderr)
+print(f"ok {out} ({len(testo)} byte, {len(mancanti)} include mancanti, "
+      f"{len(set(senzavalore))} var non impostate)")

@@ -1402,9 +1402,163 @@ focus alto-sinistra `394×435` a X 0 Y 0; LG `580 (min) – 940 (max) × 470` fo
 `404×448` a X 0 Y 0; background `4096×470` svg. Le misure di Figma coincidono con documento e
 DOM; la specifica ora sta **nella descrizione dei quattro main**, dove prima non c'era.
 
+## Le due sonde mentivano, e il ciclo per schermata riparte da qui (12/08)
+
+Base di misura e classifica in **`scratchpad/ciclo-schermate/`**; `tools/gate/classifica.py`
+ordina le 50 schermate per distanza dal kit ed e' il modo di **sceglierne** una. Chiuse:
+`login`, `banner`, **`form-02`** (tutte e tre a delta 0 o 1). Aperta e documentata:
+`form-01` (`scratchpad/schermata-form-01.md`).
+
+**Tre difetti erano negli strumenti, e tutti e tre producevano numeri plausibili.**
+
+- **`scrollHeight` si aggancia all'altezza del viewport.** Con la finestra a 1000, ogni
+  pagina piu' corta di 1000 misurava **1000**: `banner` dava `1008·1000·1000·1000` dove il
+  kit rende `1008·793·866·866`. Costante fra le bande, cioe' indistinguibile da una pagina
+  che non rifluisce. Il fondo vero e' il bordo inferiore piu' basso fra i figli del `body`.
+- **`loading="lazy"` non si forza ridefinendo la proprieta'.** Il browser legge
+  l'**attributo**; `Object.defineProperty(HTMLImageElement.prototype,'loading',…)` fa solo
+  mentire chi lo interroga. Prova: stesso include di piede, `form-02` (alta 1161) rende il
+  logo e misura **265**, `form-01` (alta 2598) lo rende **0x0** e misura **240**. Rimedio in
+  `tools/gate/eager.mjs` (MutationObserver a document_start + `attendiImmagini()` che si
+  **rifiuta** se resta un `naturalWidth === 0`). Rifatta la base: `home` 6203 → **6683**,
+  `scheda-default` 15470 → **16254**.
+- **`blocchi.py` faceva `convert('RGB')`, e la trasparenza diventa NERA.** Chromium
+  appiattisce gia' su bianco, quindi il difetto e' **asimmetrico** e mente da un lato solo.
+
+> **Un protocollo che non puo' fallire non e' un protocollo.** Tutte e tre le sonde
+> «verificavano» qualcosa che non poteva contraddirle. Ogni misura del kit ora porta una
+> guardia che restituisce l'elenco di cio' che ha saltato.
+
+**Fatti del kit da non ri-derivare.**
+
+- **Il fondo della pagina e' `#FDFDFD`** (`core.css:7544`, `body`, senza media query), non
+  bianco. In Figma 148 frame erano bianchi legati a `color/display/surface/default`, 44
+  senza fondo (tutta Form e tutta MyPoste, dove passava la tela scura) e 8 corretti — ed
+  erano `banner` e `login`, le uniche due gia' passate dal cancello. Creato
+  **`color/display/surface/page`** (`13209:38`, alias di `color/gray/99`), legato sui 200.
+  *`surface/default` sul corpo del documento e' un errore di RUOLO, non di valore: nessun
+  censimento sui letterali lo trova, perche' il legame c'era ed era sbagliato.*
+- **`main-pills`**: `.main-pills-xs-basic` (`core.css:13360`) a xs toglie bordo, ombra e
+  fondo e azzera il padding **orizzontale** del wrap; da sm non fa nulla. In Figma e'
+  `tone=basic` a xs e `tone=default` dalle altre bande. `.main-pills-basic` (`:9529`) fa lo
+  stesso a **tutte** le bande. Un `.main-pills` *non* basic a xs ha bordo `#e2e2e6` senza
+  ombra (`:13349`), da sm bordo `#f3f3f3` con ombra. Il modificatore **`separator`**
+  (`:6679`) aggiunge a xs `border-bottom: 8px #f0f0f3` e `padding-bottom: 8`: **in Figma non
+  e' modellato**, ed e' un booleano, non un tono.
+- **Aperta**: `tone=basic` in Figma ha padding `0/0/0/0` e raggio `0`, mentre il kit tiene
+  il padding del wrap (16 a xs, 24 da sm) e il raggio 8. **78 istanze su ~20 pagine** — le
+  undici concept, `menu`, `cerca`, `landing`, `premium`, `documentale`, i due `serv-online`.
+  Va misurato su quelle pagine, non deciso qui.
+- **`hero-homepage`**: i quattro main avevano quattro ricette di layout. Unificata —
+  `Slide` nel flusso + `paddingBottom: 37` (la costante del kit) + carosello **`ABSOLUTE`**
+  ancorato `MIN/MAX` — e le altezze sono uscite da se' a `665·442·507·507`. La pausa sta a
+  `x = 12·20·42·91` (`core.css:7302`, poi `calc(50% - 364|470|576px)`), i puntini a
+  `bordo del contenuto + 38`.
+
+**Tre trappole API nuove.**
+
+- **`layoutPositioning` non e' sovrascrivibile su un'istanza** (*«cannot be overridden in an
+  instance: stack-positioning»*). Un figlio che resta `AUTO` dopo che il main e' passato ad
+  `ABSOLUTE` non e' un override da togliere: **e' un altro main**.
+- **`getInstancesAsync()` conta due volte lo stesso nodo** quando vive nello slot di
+  un'istanza: lo elenca col suo id proprio *e* col percorso `I…;…`. «Otto istanze» erano
+  quattro pagine.
+- **`setProperties({tone:…})` non perde il contenuto dello SLOT**: verificato prima e dopo
+  su quattro pillole con contenuto autorato.
+
+> **Un censimento che accusa un terzo della popolazione sta descrivendo il suo predicato,
+> non il file.** «Il primo figlio dell'header e' la fedbar» dava 62 anomali sui 200 frame:
+> **61 erano falsi positivi** (meta' delle pagine la fedbar non ce l'ha). Il valore del
+> censimento non e' stato trovare i 62, e' stato ridurli a 1.
+
+> **Un delta piccolo non e' una schermata quasi giusta: e' una schermata di cui non sai
+> niente.** `form-01` a xs stava a **+4** e sembrava chiusa; tolte due cose che il CSS
+> dichiara, e' andata a **−80**. Il +4 era la somma di +32 di margine, +4 di bordi, +50 di
+> testo che andava a capo per 32px di larghezza mancanti e −80 di contenuto assente. Il
+> controllo che li separa e' il confronto **blocco per blocco**, non quello di pagina.
+
+## Schermata `approfondimento` chiusa (12/08) — e la tabella che non si lascia misurare
+
+Quinta schermata chiusa: Σ|Δ| **1** (il breadcrumb a md, causa gia' scritta), blocchi 8x8
+**14,3 / 9,7 / 14,9 / 7,9 %**, passo 5 letto regione per regione alle quattro bande — ogni
+residuo e' antialiasing di testo o il marchio remoto. Dettaglio in
+`scratchpad/schermata-approfondimento.md`.
+
+**Tre fatti API da non ri-scoprire.**
+
+- **La larghezza di un FRAME che appartiene alla struttura interna di un'istanza non e'
+  sovrascrivibile.** `resize()` e `resizeWithoutConstraints()` sono **no-op silenziosi** —
+  la rilettura immediata restituisce il valore del main, senza errore — e
+  `minWidth`/`maxWidth` rispondono *«This property cannot be overridden in an instance:
+  min-size»*. L'unica leva e' `layoutSizingHorizontal` (cioe' `layoutGrow`/`layoutAlign`).
+  Le **istanze** invece si ridimensionano: la differenza e' il tipo di nodo, non la
+  profondita'.
+- **Figma divide lo spazio libero fra i figli `FILL` in parti UGUALI, e butta via le basi.**
+  Provato: due celle portate a 370,2 e 429,8 e poi a `FILL` escono **400,5 e 400,5**. Una
+  proporzione — che e' cio' che fa `table-layout: auto` — non e' esprimibile con
+  l'auto-layout. Il carrier che resta e' una **variabile per modo** legata alla `width`.
+- **Dopo una scrittura la camminata dell'albero e' stantia, ma gli id sono buoni.** Leggere
+  `componentProperties` o `mainComponent` su un nodo trovato camminando *prima* della
+  scrittura fallisce con «Node with id … not found»; ricamminare da una radice appena
+  ri-fetchata e **ri-risolvere con `getNodeByIdAsync(nodo.id)`** funziona. Eccezione:
+  `setProperties` che cambia una **variante** cambia l'id del nodo — quello non si rilegge,
+  si ricammina. Ricamminare serve a *trovare* l'id, ri-risolverlo serve a *usarlo*.
+
+**E due fatti di modello.**
+
+> **La ricetta della superficie non e' universale: vale per `border-collapse: separate`.**
+> Una tabella collassa, e collassare e' **asimmetrico** — il bordo aggiunge all'ALTEZZA
+> della riga (73, non 72) e non toglie nulla alla LARGHEZZA della cella, perche' i filetti
+> verticali sono condivisi col vicino. Con `strokesIncludedInLayout: true` su entrambi gli
+> assi la cella perdeva **mezzo pixel** (231,17 disponibili contro 231,67 di inchiostro) e
+> l'intestazione andava a capo. La coppia giusta e' `strokesIncludedInLayout: false` +
+> **1px di `paddingBottom`**. *Mezzo pixel costa una riga di testo.*
+
+> **`getInstancesAsync()` non vede le istanze dentro uno SLOT.** Su
+> `abstract/default-12col` diceva 11, e tutte e undici erano fuori dalle pagine d'esempio;
+> le **24 vere** (6 pagine x 4 bande) si trovano solo camminando i 200 frame e confrontando
+> `mainComponent.parent.id`. Insieme al gia' noto «conta due volte lo stesso nodo», la
+> conclusione e' che su alberi con slot **lo strumento sbaglia in entrambe le direzioni**.
+
+Corretto per strada un difetto che valeva 6 pagine: `abstract/default-12col` aveva il nodo
+`container` **`FIXED 336` a xs** (il kit lo da' **fluido**, 414−24 = 390) e
+**`paddingRight: 0` a tutte e quattro le bande** (il kit da' 12+12), quindi il contenuto
+usciva `336 · 732 · 952 · 1152` contro `390 · 720 · 940 · 1140`. Padding legato a
+**`tech/grid/margin`**. Σ delle sei pagine **20.597 → 20.496**, tre migliorate, nessuna
+peggiorata. *Il difetto piu' grosso della schermata non era la tabella su cui stavo
+lavorando: era la scatola che conteneva tutto, e l'ha nominata il passo 5 mettendola al
+primo posto con distacco.*
+
+Fatti del kit da non ri-derivare: `.main-pills h2` e' **`text-align: center` a xs**
+(`core.css:13375`, eccezione `.area-heading`); i `<td>` dei valori portano
+`class="text-right"`; `table-overflow-end` (`poste-it.js:615`, `core.css:11800`) e'
+`border-right: 2px #E47701` ed e' la variante **`position=start`** del viewport.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
+
+## Una direttiva SSI cancellata come «innocua» (12/08)
+
+`tools/ssi_inline.py` risolveva gli include e poi buttava **tutte** le altre direttive con
+una riga sola (`re.sub(r'<!--#[^>]*-->', '', txt)`), commentata «anche le direttive
+echo/config innocue via». Non lo erano: `pills-campaign-alfa-*.html` emette il proprio
+titolo come `<!--#echo var="h-opn" -->Testo<!--#echo var="h-cls" -->`, e **la pagina che
+include decide se è un `<h2>` o un `<h3>`**. Senza risoluzione il titolo perde il tag e
+rende come testo corrente **16/24 invece di 24/36**.
+
+- Costo: `cerca` a xs risultava **+45** e metà era la sonda. La classe è la peggiore —
+  **la pagina resta valida**: il render riesce, le altezze sono plausibili, e la
+  differenza si attribuisce a Figma.
+- 11 pagine del kit usano `#set` (`h-opn`/`h-cls`, `id`, `st-var`); rifatti gli scatti,
+  **tre altezze si sono mosse**: `brand` +20 e `cerca` +20 a xs, `home` **−24** a xs.
+- La scansione va fatta **in ordine di documento sul testo già assemblato**, come
+  `mod_include`: la pagina fa `#set` e subito dopo `#include`, e lo stesso include può
+  essere usato due volte con valori diversi.
+
+> **La classe negata `[^>]*?` non basta a leggere una direttiva SSI**: il valore che serve
+> è proprio `value="<h2>"`, cioè contiene un `>`. Col primo tentativo la direttiva non
+> combaciava e `#echo` rispondeva «var mai impostata» — che sembra un difetto del kit.

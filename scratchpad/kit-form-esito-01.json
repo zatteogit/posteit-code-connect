@@ -1,0 +1,242 @@
+{
+ "414": {
+  "header,main,footer,main > .content": [
+   {
+    "tag": "header",
+    "cls": "",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 414,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 485,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content concept-app display-pop hidden-sm hidden-xs",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "24/0/16/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-outcome",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 485,
+    "m": "0/0/0/0",
+    "p": "32/0/40/0"
+   },
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 537,
+    "w": 414,
+    "h": 265,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "header,main,footer,main > .content": [
+   {
+    "tag": "header",
+    "cls": "",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 583,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content concept-app display-pop hidden-sm hidden-xs",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-outcome",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 583,
+    "m": "0/0/0/0",
+    "p": "64/0/64/0"
+   },
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 647,
+    "w": 768,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "header,main,footer,main > .content": [
+   {
+    "tag": "header",
+    "cls": "",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 1024,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 748,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content concept-app display-pop hidden-sm hidden-xs",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 189,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-outcome",
+    "x": 0,
+    "y": 253,
+    "w": 1024,
+    "h": 559,
+    "m": "0/0/0/0",
+    "p": "64/0/64/0"
+   },
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 812,
+    "w": 1024,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "header,main,footer,main > .content": [
+   {
+    "tag": "header",
+    "cls": "",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 1334,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 760,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content concept-app display-pop hidden-sm hidden-xs",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 201,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-outcome",
+    "x": 0,
+    "y": 265,
+    "w": 1334,
+    "h": 559,
+    "m": "0/0/0/0",
+    "p": "64/0/64/0"
+   },
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 824,
+    "w": 1334,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
