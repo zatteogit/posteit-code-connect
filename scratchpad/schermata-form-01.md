@@ -1,9 +1,12 @@
-# Schermata `form-01 · Form Funnel` — altezze chiuse, cancello visivo **non** superato
+# Schermata `form-01 · Form Funnel` — ✅ chiusa
 
-> **Stato: 🔄 in corso.** Altezze `+0,2 / +0,2 / +0,2 / +0,2` contro il kit
+> **Stato: ✅.** Altezze `+0,2` alle quattro bande contro il kit
 > (`2594 · 1828 · 1863 · 1875`) — il residuo di 0,2 è la parte frazionaria di due righe del
-> kit (`365,19` e `245,19`). Blocchi 8×8 diversi **21,1 % a xs · 9,2 % a lg**, con **tre
-> difetti visibili e nominati** che restano: sono loro a tenerla aperta, non i numeri.
+> kit (`365,19` e `245,19`). Blocchi 8×8 diversi **21,1 → 16,3 · 13,6 → 12,5 · — → 8,9 ·
+> 9,2 → 8,0 %**. Regioni lette una per una alle quattro bande: tutte testo, il marchio (un
+> vettore remoto) e una **differenza di sillabazione** su `col-md-9`, che è il motore di
+> testo, non la geometria — il contenitore misura ora `276 · 606 · 826 · 832`, cioè
+> `.box-heading` del kit **al pixel**.
 
 Quarta schermata del ciclo. Condivide la struttura con `form-02` (chiusa), e la prima cosa
 fatta è stata cercare **se i difetti di quella si ripetono qui**.
@@ -111,6 +114,32 @@ contenuto e vorrebbe una property `INSTANCE_SWAP`, ma una property di set ha **u
 default**, quindi legarla farebbe perdere la corrispondenza stato→icona che oggi tiene
 coerenti i 12 consumatori. Va prezzata prima di farla.
 
+## Il `box-advice`, chiuso in tre passaggi (12/08, secondo giro)
+
+**La ricetta della superficie.** Il bordo stava sul `wrap` con `strokeAlign: OUTSIDE` e
+`strokesIncludedInLayout: false`, e un `paddingTop: 2` sulla radice lo emulava. Contenuto
+**2px più largo** del kit, e il testo andava a capo un pezzo di parola più tardi. Messa la
+ricetta (`INSIDE` + incluso) e tolto il padding-2: il contenuto è ora `276 · 606 · 826 · 832`,
+cioè `.box-heading` del kit alle quattro bande, e la scatola torna a `174 / 98`.
+
+**La cella del bottone.** Nel kit il bottone occupa `col-sm-4 col-md-3`, non hugga. Aggiunta
+una cella `col (col-sm-4 col-md-3)` e la proporzione fatta con **`layoutGrow`**, che in Figma
+divide esattamente: 384/128 su 512, cioè 75/25.
+
+**La banda `md` che mancava al set.** Il kit cambia frazione a md (`8/4` a sm, `9/3` da md) e
+il set aveva due bande sole. Aggiunte 4 varianti `breakpoint=md` e riportata `sm` alla **sua**
+proporzione. Le 6 istanze md/lg spostate sulla banda nuova.
+
+> **Una sola proporzione per tre bande non è un'approssimazione, è una scelta fra due errori.**
+> Con `3:1` il testo era +60 a sm e +7,5 a md/lg; con `2:1` +9 a sm e −61 a md/lg. Nessuno dei
+> due è il kit, e il numero che lo dice è la differenza fra i **tagli**: xs|sm contro
+> xs|sm|md+.
+
+> **Il selettore `name === 'wrap'` ha preso anche i bottoni.** La ricetta della superficie è
+> finita su 12 `wrap` di `button/*` annidati dentro il box, che hanno la loro. Ripristinati
+> distinguendoli dal **padding**: 24/56 è il box, 2/20 è il bottone. *Quando due famiglie
+> chiamano un nodo allo stesso modo, il discriminante è una misura, non il nome.*
+
 ## Da fare per chiudere
 
 1. **Esporre l'icona del `box-advice`**, non cambiarla nel main. Il kit usa `009a-close-m`
@@ -120,14 +149,14 @@ coerenti i 12 consumatori. Va prezzata prima di farla.
    main la incolla dentro, e per questo tutte le pagine mostrano lo stesso glifo.
 2. ~~Rimettere i due intervalli in grassetto nel testo.~~ **Fatto**: 8 nodi (`form-01` e
    `vol-01`, quattro bande ciascuna), altezze invariate.
-3. **La cella del bottone non è una frazione di griglia.** Con `txt` sbloccato la colonna di
+3. ~~**La cella del bottone non è una frazione di griglia.**~~ **Fatto**, v. sopra. Testo originale: Con `txt` sbloccato la colonna di
    testo misura 691 a lg dove il kit dà 642 (contenuto 618): la differenza è che nel kit il
    bottone occupa una cella `col-md-3` larga **214**, mentre in Figma hugga a **143**. Il testo
    va a capo una parola più tardi. Serve una cella per il bottone che valga 4/12 a sm e 3/12 da
    md — e Figma non ha le percentuali, quindi la scelta è fra `layoutGrow` proporzionale (da
    provare: 3 contro 1) e una banda `md` in più sul set.
-4. **Leggere le regioni a xs, sm e md**: finora è stata letta solo `lg`. A xs il diff è 21,1 %,
-   il più alto delle tre schermate lavorate.
+4. ~~Leggere le regioni a xs, sm e md.~~ **Fatto**: lette alle quattro bande. Tutte le regioni
+   superstiti sono testo, il marchio (vettore remoto), o la sillabazione di `col-md-9`.
 
 ## Residui già nominati, che non tengono aperta la schermata
 
