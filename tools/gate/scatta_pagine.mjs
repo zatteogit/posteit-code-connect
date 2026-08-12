@@ -33,8 +33,11 @@ import { execFileSync, spawn } from 'node:child_process'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
-const PORTA = 8177
 const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
+// parametrico perche' piu' corse in parallelo (una per lotto di pagine) non
+// possono condividere la stessa porta: la seconda `http.server` muore in
+// silenzio e la corsa fallisce con ERR_CONNECTION_REFUSED su ogni pagina
+const PORTA = Number(arg('porta', 8177))
 const OUT = arg('out', join(ROOT, 'scratchpad', 'kit-render'))
 const RIFAI = process.argv.includes('--rifai')
 const FERMO = process.argv.includes('--fermo')
@@ -134,8 +137,18 @@ for (const [nome, path] of pagine) {
       const misure = await pg.evaluate(() => {
         const q = s => document.querySelector(s)
         const box = n => n ? { h: Math.round(n.getBoundingClientRect().height * 100) / 100 } : null
+        // ⚠ `scrollHeight` SI AGGANCIA ALL'ALTEZZA DEL VIEWPORT: su una pagina
+        // piu' corta della finestra restituisce l'altezza della finestra, non
+        // quella del contenuto. Con viewport 1000, `banner` misurava 1000 a
+        // sm/md/lg dove il contenuto e' 793/866/866 — un numero plausibile,
+        // costante fra le bande, e sbagliato. Il fondo vero e' il bordo
+        // inferiore piu' basso fra i figli del body (nessuno scroll in corso).
+        const fondo = Math.max(0, ...[...document.body.children]
+          .filter(n => n.getBoundingClientRect().height > 0)
+          .map(n => n.getBoundingClientRect().bottom))
         return {
-          doc: Math.round(document.documentElement.scrollHeight),
+          doc: Math.round(fondo),
+          docScroll: Math.round(document.documentElement.scrollHeight),
           header: box(q('header')), main: box(q('main')), footer: box(q('footer')),
           nImg: document.querySelectorAll('main img').length,
           nContent: document.querySelectorAll('main > .content').length,

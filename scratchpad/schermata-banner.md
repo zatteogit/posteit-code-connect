@@ -939,3 +939,113 @@ un documento. Le due anteprime chiaro/scuro tengono l'immagine vera, perché son
    concept** (42). Due consumatori dello stesso stile che vogliono valori diversi — è una
    collisione vera, non un errore: va sciolta scegliendo se separare lo stile.
 4. ~~L'affiancamento alle altre tre bande.~~ **Fatto il 09/08** — v. «Passo 6» sopra.
+
+---
+
+## Passo 11 — i controlli del carosello, e la fedbar di `banner md` (12/08)
+
+Ripresa col cancello visivo rifatto da zero (gli scatti del kit sono gitignored e il
+container era fresco). **Blocchi 8×8 diversi: 9,62 / 6,85 / 4,96 / 4,92 % → 7,19 / 5,51 /
+3,91 / 4,16 %**, altezze `1008 · 793 · 866 · 866` invariate.
+
+### Prima di tutto: la base di misura era sbagliata, e in modo invisibile
+
+`scatta_pagine.mjs` misurava `document.documentElement.scrollHeight`, che **si aggancia
+all'altezza del viewport**: con la finestra alta 1000, ogni pagina più corta di 1000
+misurava **1000**. `banner` risultava `1008 · 1000 · 1000 · 1000`. Il numero è plausibile,
+è costante fra le bande — cioè **indistinguibile da una pagina che non rifluisce** — ed è
+la base su cui si sceglie la schermata successiva. Corretto: il fondo è il bordo inferiore
+più basso fra i figli del `body`; `docScroll` resta nel dump per rendere leggibile la
+differenza. Base nuova in `scratchpad/ciclo-schermate/`.
+
+### Sonda nuova: `tools/gate/sonda_dom.mjs`
+
+Le sonde esistenti (`hero-kit.mjs`, `misura_forma.mjs`) **scorrono la pagina**, che su
+questo kit muove `hero-h-scroll` e collassa la CTA dell'hero. La sonda generica porta il
+protocollo giusto una volta sola: `loading = eager` via `addInitScript` *prima* del parse,
+niente scroll, carosello fissato **e verificato**, animazioni spente **dopo** il carosello.
+Un selettore che non trova nulla restituisce `{nessuno:true}` — un silenzio è un dato.
+
+### I controlli del carosello: quattro fratelli, quattro ricette diverse
+
+Il kit mette la pausa a `x = 12 · 20 · 32 · 91` — `left:12px` a xs (`core.css:7302`), poi
+`calc(50% - 364|470|576px)` (`:7348`, `:7399`, `:7115`) risolti sui viewport, cioè
+**12 · 20 · 42 · 91** — e i puntini sempre a `bordo del contenuto + 38`.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| kit pausa / puntini | 12 / 50 | **20 / 62** | 42 / 80 | **91 / 135** |
+| Figma, prima | 12 / 50 ✓ | **0 / 42** | 42 / 80 ✓ | **0 / 44** |
+| `padding-bottom` radice | 37 | 0 | 0 | 0 |
+| carosello assoluto | ✓ | ✗ | ✓ | ✗ |
+| `Slide` nel flusso | ✓ | ✓ | **✗** | ✓ |
+
+Cinque varianti, cinque ricette. Unificate: **`Slide` nel flusso + `paddingBottom: 37`
+sulla radice + carosello `ABSOLUTE` ancorato `MIN/MAX`**. Il 37 non è un numero nuovo — è
+la costante del kit (`+6` slide `+30` margine carosello `+1` controls) che xs e md già
+portavano. Le altezze dei quattro main sono passate da `665 · 437 · 507 · 494` a
+**`665 · 442 · 507 · 507`**, cioè il kit, senza toccare un'altezza a mano.
+
+Esito su **20 combinazioni** (le 5 pagine che condividono l'hero × 4 bande): pausa e
+puntini alla `x` del kit in tutte e venti.
+
+> **Quando i quattro fratelli portano quattro ricette, la ricetta giusta è quella che rende
+> superflui i numeri.** Non ho scelto fra 437 e 442: ho messo il `padding` che il kit
+> dichiara e l'altezza è uscita da sé, uguale al kit su tutte e quattro le bande.
+
+### Il main `md` era un ghost, con quattro pagine sopra
+
+`hero-homepage/md` **`5030:123470`** ha `parent: null` — è un ghost — e serviva **4 pagine
+vive** (`banner`, `landing`, `premium`, `milano-cortina`) a md, mentre la variante viva
+`breakpoint=md` **`13181:6107`** ne aveva **una sola** (`home`). Il set ha anche una quinta
+variante, `breakpoint=sm-wide` **`13182:118956`**, a zero istanze.
+
+Le 4 istanze sono state ripuntate con `swapComponent` sulla variante viva: **altezze di
+pagina invariate su tutte e quattro** e `imageHash` degli override conservati
+(`bg-pattern-abstract-04`, `content-abstract-sm-01`). Il ghost è ora a **0 istanze**.
+
+> **`getInstancesAsync()` conta due volte lo stesso nodo** quando questo vive nello slot di
+> un'istanza: lo elenca col suo id proprio *e* col percorso `I…;…`. «Otto istanze» erano
+> **quattro consumatori**. Prima di dimensionare un lavoro sul numero di istanze, chiedi
+> quante sono le *pagine*.
+
+> **`layoutPositioning` non è sovrascrivibile su un'istanza** (`in set_layoutPositioning:
+> This property cannot be overridden in an instance: stack-positioning`). Un carosello che
+> resta `AUTO` dopo che il main è passato ad `ABSOLUTE` non è un override da togliere: è
+> **un altro main**.
+
+### La fedbar di `banner md`, e un censimento che ha smentito il sospetto
+
+L'affiancamento mostrava il badge «TG Poste» **4,5px più in alto** del kit (Figma 5..30,
+kit 9..35 in una fedbar alta 44). Il badge non era il difetto: a md l'intero `container`
+della fedbar era **alto 36 invece di 44** e `HUG` invece di `FILL`, e le due `row`
+dell'header erano **`HUG` a 964** invece di `FILL` a 1024 — cioè il fondo giallo e quello
+azzurro si fermavano 24px prima del bordo destro. Residuo del giro
+`FIXED → AUTO → FIXED` del 09/08, che era stato riparato sulla navbar e non sulla fedbar.
+
+Censito su **tutti e 200 i frame di pagina**: **62 «anomali», 61 falsi positivi** — pagine
+senza fedbar, dove il primo figlio dell'header è la navbar (52 a xs, 64 da sm). Il difetto
+vero era **uno solo**.
+
+> **Un censimento che accusa un terzo della popolazione sta descrivendo il suo predicato,
+> non il file.** «Il primo figlio dell'header è la fedbar» è vero solo dove la fedbar c'è —
+> e la metà delle pagine (privata, form, login, landing) non ce l'ha. Il valore del
+> censimento non è stato trovare i 62: è stato ridurli a 1.
+
+### Restano aperte, e sono le stesse di prima
+
+1. **Il glifo delle frecce** e **l'icona pausa piena**: buchi di library, da segnalare.
+2. **Le voci di fedbar accumulano ~3px di deriva per voce** (bande `y 8..39` e `y 56..95`
+   ancora accese a md e lg). Rilievo, non ancora diagnosi.
+3. `heading/large` (l'intestazione dell'intro delle schede prodotto) è **28/42 a tutte e
+   quattro le bande**, dove il kit dà `28/42 · 28/42 · 36/44 · 48/56` — non è un difetto di
+   `banner` (il cui titolo è su `component/abstract/hero-heading` ed è **giusto** alle
+   quattro bande) ma delle **11 pagine concept**. Aperto lì.
+
+### Chiuse, e non erano difetti
+
+- **La colonna di testo a xs**: era in backlog a «Figma 260 contro kit 274». Misurata oggi:
+  `title` 72 + gap 16 + `abstract-advantage` 186 = **274**, dentro una colonna di 310 con
+  18+18 di margine — cioè il kit al pixel. Chiusa dai giri precedenti e mai ri-misurata.
+- **`bg-pattern-abstract-04`**: già dichiarato non-difetto al passo 5, la voce era rimasta
+  aperta in `PIANO-CONSEGNA.md` §2.6.
