@@ -331,3 +331,65 @@ Nessuno dei tre è un'altezza — per questo la pagina è a **Σ3** e i blocchi 
 > **Un cancello visivo che accende il 17 % su una pagina esatta in altezza sta dicendo una
 > cosa utile, non contraddittoria**: le due misure guardano assi diversi. L'altezza dice che
 > la scatola è giusta; i blocchi dicono che dentro c'è scritto altro.
+
+---
+
+## Il breadcrumb: la scatola del kit è 33, non 24
+
+Misurato dal DOM di `approfondimento` a 992 e 1200:
+
+```
+.breadcrumb   blocco, padding-bottom 8, font 16/24
+  li          inline-block, 24, vertical-align: baseline  →  parte a y+1
+box = 1 + 24 + 8 = 33
+```
+
+Il **+1** non è un arrotondamento: il `.breadcrumb` sta a y148 e il primo `li` a y149. È la
+riga inline del blocco (line-height 24) sotto cui l'inline-block appoggia sulla baseline.
+Misurato, non dedotto.
+
+Il main Figma era **24** con padding 0. Portato a **33** (`paddingTop 1`, `paddingBottom 8`),
+con l'anatomia scritta in descrizione.
+
+**Ma il main ha 114 istanze in 12 contesti diversi**, e in ognuno lo spazio che segue era
+stato tarato su un breadcrumb alto 24: il gap conteneva anche gli 8 mancanti. Tolti **8 dal
+gap** dei **38 contenitori** che ospitano un breadcrumb dentro un main — `hero/intro`,
+`abstract/default-12col`, `abstract/default-6col`, `abstract/myposte-*`,
+`abstract/registrazione-prelogin`, `abstract/profilo-PosteId`, le quattro
+`hero/scheda-prodotto/*`.
+
+Esito su tutte e 50: **29 pagine mosse, 25 migliorate, 4 peggiorate di 2**, Σ totale
+**85.294 → 85.208**. `approfondimento` da Σ3 a **Σ1** — a lg è ora esatta, e l'unico pixel
+rimasto è il `−1` a md, dove un `<li>` rende 25,19 invece di 24 perché lo span del link
+troncato esce 24 anziché 17. Metrica del testo, non un valore da modellare.
+
+> **Un componente troppo corto non lascia un buco: lascia un gap gonfiato.** Gli 8px
+> mancanti erano stati assorbiti dodici volte in dodici contenitori diversi, e ognuno
+> sembrava un valore di design. Si riconoscono solo misurando il componente da solo.
+
+## Il viewport della tabella: il componente c'è, e non si compone spostando
+
+**Correzione di quanto scritto nel giro precedente**: il filetto arancione **esiste** in
+libreria. È `.building-blocks/table/responsive-viewport` (`10695:83531`), page Data display,
+con `position = none | start | middle | end` per i due indicatori da 2px, `#E47701`, gestiti
+dal JS. La sua descrizione porta l'ancora `.table-wrap.table-responsive` e la pagina
+**`/pages/posteit/approfondimento`**: è stato costruito proprio da questa schermata.
+
+Ha **zero istanze**. E provando a comporlo si scopre perché.
+
+> **Spostare un'istanza dentro lo slot di un altro componente RESETTA il contenuto dello
+> slot al valore preferito.** La tabella spostata nel viewport ha perso le sue righe
+> `.building-blocks/table/row-bordered` e si è ritrovata con le `row` normali — il primo
+> `preferredValues` del set. Con loro sono tornate visibili la `Caption` nascosta e le
+> altezze vecchie. Non è geometria stantia: è **contenuto perso**, e nessun risveglio lo
+> riporta indietro.
+
+Tentativo annullato e pagina ripristinata clonando la tabella gemella (attenzione: nel
+frattempo gli slot chiamati `Table` erano **tre** e non due, perché anche il viewport ne ha
+uno — la prima clonazione ha preso quella sbagliata). `approfondimento` è di nuovo a
+**`0 · 0 · −1 · 0`**.
+
+**Come si compone davvero**, per il prossimo giro: inserire il viewport nello slot della
+figura e **costruire la tabella dentro di esso** — scegliendo `row-bordered` nello slot
+`Rows` e riportando il contenuto — invece di trasferire quella esistente. Vale per xs, dove
+il kit scorre: a sm, md e lg la tabella entra nel contenitore e la variante è `position=none`.
