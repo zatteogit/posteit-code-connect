@@ -37,7 +37,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
 | 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
-| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | **passo 5 non completo**: restano da leggere le bande dell'header |
+| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | passo 5 letto a xs e lg. Resta **un difetto di modello**: le azioni della fedbar sono istanze di `button/text/on-light` e rendono 14/30 dove il kit dà 16/32 — serve rifare `.atom/top-menu-action`. Più il chevron (buco di library dichiarato) |
 | 3 | `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
 | 4 | `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
 | 5 | `approfondimento` | ⬜ | −6 / +58 / +52 / −3 | — | |

@@ -1049,3 +1049,46 @@ vero era **uno solo**.
   18+18 di margine — cioè il kit al pixel. Chiusa dai giri precedenti e mai ri-misurata.
 - **`bg-pattern-abstract-04`**: già dichiarato non-difetto al passo 5, la voce era rimasta
   aperta in `PIANO-CONSEGNA.md` §2.6.
+
+---
+
+## Passo 5 — la lettura regione per regione (12/08)
+
+Blocchi 8×8 diversi **7,19 / 5,51 / 3,91 / 4,16 %**, altezze `1008 · 793 · 866 · 866`.
+Regioni lette con `tools/gate/regioni.py` a **xs** e **lg**.
+
+**A xs** le sei regioni più forti sono: il marchio «Posteitaliane» (vettore remoto), la riga
+di copyright, due ritagli della **foto** (differenza morbida, picco 20-22: uno scostamento di
+un paio di pixel nel crop) e il **chevron** della freccia — che è il buco di library già
+dichiarato: il kit rende un glifo 20×36, la library ne ha uno quadrato.
+
+**A lg** le prime due sono un difetto vero, e nuovo.
+
+### Le azioni della fedbar hanno il corpo dei bottoni
+
+«Assistenza» e «Area personale» rendono **14/30** in Figma dove il kit dà **16/32 peso 600**
+(`.fedbar-object .obj-label` / `.navbar-object .obj-label`, misurato dal DOM a 1334: 93,38 e
+125,16 di larghezza contro i 75 e 103 di Figma).
+
+La causa non è un valore sbagliato: quelle etichette sono **istanze di
+`button/text/on-light`**, e quindi portano `component/button/label/xs`. Nel kit
+`.fedbar-object` è un **`<a>`**, non un `.btn`.
+
+> **Nel main dell'header l'etichetta non esiste.** I due bottoni della fedbar mostrano solo
+> l'icona: il testo compare unicamente sulle istanze di pagina, dove la property `Label Text`
+> è valorizzata e il booleano acceso. Per questo il primo censimento sul set ha risposto
+> «zero nodi» — ed è lo stesso muro di `skipInvisibleInstanceChildren`. *Un censimento sul
+> main non vede ciò che solo l'istanza accende.*
+
+Creato lo stile **`component/header/top-menu-action`** (16/32 Semi Bold) con l'ancora nel kit
+nella descrizione — ma **non applicato**, e va detto chiaramente: applicarlo richiede di
+decidere prima *di che famiglia* è l'azione di fedbar. Le tre strade, in ordine di correttezza:
+
+1. **rifare `.atom/top-menu-action`** — l'atomo *esisteva* ed è stato ritirato il 01/08 con la
+   motivazione «zero istanze vive»; è la ragione per cui oggi l'header usa un bottone al suo
+   posto. È il modello giusto (`<a>` con icona e label), e va ricostruito, non riesumato;
+2. sovrascrivere lo stile del testo sulle 100 istanze di pagina — funziona e non è un tier;
+3. cambiare `component/button/label/xs` — rompe ogni bottone del file.
+
+Finché non è decisa, lo stile resta **dichiarato e non usato**: è la forma onesta di un
+bersaglio misurato che aspetta una scelta di modello, e la descrizione lo dice.
