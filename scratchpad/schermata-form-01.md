@@ -1,81 +1,95 @@
-# Schermata `form-01 · Form Funnel` — **aperta**, due correzioni certe e un residuo nominato
+# Schermata `form-01 · Form Funnel` — altezze chiuse, cancello visivo **non** superato
 
-> **Stato**: `-80 / -16 / -7 / -8` contro il kit (`2594 · 1828 · 1863 · 1875`). **Il delta a
-> xs è peggiorato** rispetto a prima delle correzioni (era `+4`), e la ragione è scritta qui
-> sotto: due difetti di segno opposto si compensavano. Non è una regressione, è un residuo
-> che prima non si vedeva.
+> **Stato: 🔄 in corso.** Altezze `+0,2 / +0,2 / +0,2 / +0,2` contro il kit
+> (`2594 · 1828 · 1863 · 1875`) — il residuo di 0,2 è la parte frazionaria di due righe del
+> kit (`365,19` e `245,19`). Blocchi 8×8 diversi **21,1 % a xs · 9,2 % a lg**, con **tre
+> difetti visibili e nominati** che restano: sono loro a tenerla aperta, non i numeri.
 
-Quarta schermata del ciclo, scelta con la misura. Condivide la struttura con `form-02`
-(chiusa), quindi si è cercato prima di tutto **se i difetti di quella si ripetono qui**: sì,
-due su cinque, e su una pagina in più.
+Quarta schermata del ciclo. Condivide la struttura con `form-02` (chiusa), e la prima cosa
+fatta è stata cercare **se i difetti di quella si ripetono qui**.
 
-## Il conto, blocco per blocco
+## Le sette correzioni, tutte dal CSS
 
-`form-01` ha **tre** blocchi `main > .content`: abstract, stepper (`content mb-4`), form.
-Testata combacia; il piede combacia **dopo** la correzione del protocollo (v. sotto).
-
-| | blocco 1 | blocco 2 (stepper) | blocco 3 (form) |
+| | difetto | ancora nel kit | dove |
 |---|---|---|---|
-| kit | 132 · 130 · 189 · 201 | 64 · 96 · 96 · 96 **+ 24 di margine** | 2057 · 1337 · 1313 · 1313 |
-| Figma, prima | 132 · 122 · 190 · 201 | 120 a tutte e quattro | 2029 · 1329 · 1305 · 1305 |
+| 1 | `mt-sm-5` valeva 32 anche a xs | il margine parte **da sm** | censiti i 200 frame: **2** sbagliati (`form-01`, `form-privacy`) |
+| 2 | pillole a xs su `tone=default` | `.main-pills-xs-basic`, `core.css:13360` | censite le 20 istanze della classe: **4** su `tone=default` |
+| 3 | `h2.area-heading` senza il suo `margin-top: 24` a xs | `mt-sm-0` lo azzera da sm | censo su 200 bande: **2** nodi |
+| 4 | il `p` senza `margin-bottom: 8` | vale a tutte le bande | censo su 200 bande: **4** nodi |
+| 5 | `btn-container` senza `margin-bottom: 8` a xs | 0 da sm | 1 nodo |
+| 6 | blocco 1 con `padding-bottom` 32 a sm | il kit dà 40 | 1 nodo |
+| 7 | colonna dell'abstract con `padding-top` **25** | l'`h1` ha `margin-top: 24` da md | 4 pagine della sezione Form |
 
-> Il `margin-bottom: 24` del blocco 2 in Figma è **padding del blocco**, il che è corretto
-> (il blocco non dipinge): il confronto onesto è `64+24 = 88` contro 120 a xs, e `96+24 = 120`
-> contro 120 da sm. Cioè il blocco 2 sbagliava **solo a xs**, di 32.
+**Il `separator` è diventato un booleano di componente** (definizione di fatto, punto 4). Nel
+kit è una classe su 5 elementi (`.main-pills-basic.separator`, `.main-pills-xs-basic.separator`,
+`core.css:6677-6686`) che a xs aggiunge `border-bottom: 8px #F0F0F3` e `padding-bottom: 8`,
+con la banda che sborda di 12 per lato fino ai bordi del container. In Figma non esisteva.
 
-## Le due correzioni fatte, tutte e due dal CSS
+I due portatori numerici **c'erano già** — `component/divider/separator/border-width` e
+`.../padding-bottom`, entrambi 8 — e mancava solo il colore: creato
+**`color/display/border/separator`** (alias di `color/neutral/95`), che *non* è
+`color/display/surface/grey`: stesso valore, ruolo diverso. Il booleano `separator` sta sul
+set `main-pills` e il nodo che governa vive **solo sulla variante `tone=basic, breakpoint=xs`**,
+perché da sm la classe del kit è inerte — la proprietà resta esposta e non fa niente, esattamente
+come nel CSS.
 
-**1 · `mt-sm-5` vale 32 DA sm, e a xs vale 0.** Il frame `row mt-sm-5` portava
-`paddingTop: 32` a tutte e quattro le bande. Censito su tutti e 200 i frame di pagina:
-**due soli** sbagliavano, `form-01 — xs` e `form-privacy — xs`. Corretti.
+> **Prima si guarda cosa c'è.** Dei tre portatori che servivano, due esistevano da mesi con la
+> descrizione giusta. Cercare `divider|separator` fra le variabili è costata una chiamata e ha
+> evitato di crearne due doppie.
 
-**2 · Le pillole a xs sono `main-pills-xs-basic`.** Stessa voce chiusa su `form-02`:
-`core.css:13360` a xs toglie bordo, ombra e fondo e azzera il padding **orizzontale** del
-wrap. Censite le 20 istanze della classe su tutta la page: **4 erano su `tone=default`** —
-due su `form-01`, due su `form-privacy` — e a xs `tone=default` un bordo ce l'ha davvero
-(`core.css:13349`). Portate a `tone=basic` con padding `16/0/16/0` e raggio 8.
+## La compensazione che ha nascosto tutto
 
-> **Il conto è peggiorato, e le correzioni sono giuste lo stesso.** Prima delle due,
-> `form-01 — xs` misurava 2598 contro un kit di 2594: **+4**, cioè quasi chiuso. Dopo, 2514:
-> **−80**. Nessuna delle due scritture è discutibile — l'una toglie un margine che il CSS
-> dichiara solo da sm, l'altra toglie un bordo che il CSS dichiara solo sui `.main-pills`
-> *non* basic. Il +4 era la somma di `+32` (margine di troppo), `+2+2` (due bordi di troppo),
-> `+50` (testo che andava a capo perché il contenuto era 32px più stretto) e `−80` di
-> contenuto mancante. *Un delta piccolo non è una schermata quasi giusta: è una schermata di
-> cui non sai niente.*
+Prima delle correzioni, `form-01 — xs` misurava **+4** contro il kit: sembrava quasi chiusa.
+Dopo aver tolto due cose che il CSS dichiara — il margine `mt-sm-5` e i bordi delle pillole
+basic — è andata a **−80**.
 
-## Il residuo, nominato ma non chiuso
+Il +4 era la somma di `+32` (margine di troppo), `+4` (due bordi di troppo), `+50` (testo che
+andava a capo perché il contenuto era 32px più stretto) e `−80` di contenuto mancante.
 
-A xs, dopo le due correzioni:
+> **Un delta piccolo non è una schermata quasi giusta: è una schermata di cui non sai niente.**
+> Il controllo che separa le cause è il confronto **blocco per blocco**, e dentro il blocco il
+> confronto **nodo per nodo**. Il totale di pagina non discrimina mai.
 
-| | kit | Figma | Δ |
-|---|---|---|---|
-| pillola 1 (`separator`) | 362 | 322 | **−40** |
-| pillola 2 | 1237,19 | 1205,2 | **−32** |
+E la stessa cosa in piccolo sulla correzione 7: portare il `padding-top` da 25 a 24 — che è il
+valore che il CSS dichiara — ha spostato `form-02 md` da **0** a **−1**, perché lì il +1
+compensava il **−1,19** del breadcrumb. Il 25 resta sbagliato; il −1,19 è ora nominato (v. sotto).
 
-- **−16 della pillola 1 sono il modificatore `separator`**, che a xs (`core.css:6679`)
-  aggiunge `border-bottom: 8px solid #f0f0f3` **e** `padding-bottom: 8`, più margini
-  laterali `−12` con padding 12. In Figma non è modellato: **manca un asse** alla famiglia
-  `main-pills` (o un booleano, che è la forma giusta per una decorazione ortogonale).
-- I restanti **−24 per pillola** hanno la firma già vista su `form-02`: il
-  `margin-top: 24` dell'`h2.area-heading` a xs, che esce dalla colonna e appartiene alla
-  riga. Su `form-02` era `paddingTop: 24` sul frame `row > col-sm-12 (box-editable-area)`.
-  Qui i quattro `box-editable-area` di Figma (62 · 54 · 230 · 381,2) **non si mappano uno a
-  uno** sulle righe del kit: prima di scrivere va fatta la mappatura, altrimenti si somma il
-  24 al nodo sbagliato.
-- A **sm · md · lg** il residuo è `−8` costante, cioè **un solo** `box-editable-area` che
-  perde il `margin-bottom: 8` del paragrafo. Una regola generale «+8 su tutti» sarebbe
-  sbagliata: qui i box sono quattro e a sbagliare è uno.
-- Blocco 1 a **sm** è `−8` (su `form-02` era il `paddingBottom` 32 invece di 40: da
-  verificare se è lo stesso).
+## I tre difetti che tengono aperta la schermata
 
-## Da fare, in ordine
+Tutti e tre sul **`box-advice`** (`box-message/default/medium`), letti sull'affiancamento a
+scala 1 a lg:
 
-1. Mappare i quattro `box-editable-area` di Figma sulle righe del kit, banda per banda, e
-   applicare `+24` in testa (solo xs) e `+8` in coda **dove il kit li ha**.
-2. Modellare `separator` su `main-pills` — è un booleano, non un tono: `border-bottom` 8
-   `#f0f0f3` + `padding-bottom` 8 a xs, e nulla da sm.
-3. Blocco 1 a sm, `−8`.
-4. Rifare il cancello visivo a scala 1 alle quattro bande.
-5. `form-privacy` ha ricevuto le stesse due correzioni: va ri-misurata prima di dichiarare
-   qualunque cosa su di lei.
+1. **L'icona è quella sbagliata.** Il kit usa `009a-close-m` (una ✕); Figma istanzia
+   `dettaglio/003b-error-m` (un `!` nel cerchio). Tutte e due sono istanze di main **remoti**,
+   quindi è una scelta sbagliata, non un buco di library: si scambia con l'icona giusta.
+2. **Il testo ha perso i corsivi in grassetto.** Il kit scrive
+   `<strong>Messaggio breve</strong>, con bottone, utilizzando <strong>col-xs-12, col-sm-8,
+   col-md-9</strong> in questa porzione.`; in Figma è **un unico segmento Regular** di 91
+   caratteri.
+3. **La colonna di testo è larga 397 dove il kit dà 618** (a lg). La classe è
+   `col-xs-12 col-sm-8 col-md-9`, cioè la colonna **si allarga da md** — e il set
+   `box-message/default/medium` ha **solo due bande, `xs` e `sm`**. Manca la banda `md+`.
+
+> **Attenzione al falso positivo che ho quasi scritto.** Il primo censimento diceva «6 istanze
+> usano la variante `breakpoint=sm` su frame md e lg»: sembrava un difetto, ed è la **cascata**.
+> Con due bande sole, `sm` *è* «sm e oltre», e confrontare le etichette invece dei **tagli**
+> produce sei accuse false. Il difetto vero è un altro: quel taglio non basta, perché il kit
+> cambia proporzione a md.
+
+## Da fare per chiudere
+
+1. Scambiare l'icona del `box-advice` con `009a-close-m`.
+2. Rimettere i due intervalli in grassetto nel testo.
+3. Dare a `box-message/default/medium` la banda `md+` (colonna del testo `col-md-9`), oppure
+   modellare la riga con `FILL` + bottone in `HUG`, che è la stessa cosa senza una variante in
+   più — **da decidere misurando le tre pagine che la consumano** (`form-01`, `vol-01`, `conti`).
+4. Rifare il cancello visivo alle quattro bande e leggere le regioni superstiti una per una.
+
+## Residui già nominati, che non tengono aperta la schermata
+
+- **`−1,19` al breakpoint md** su tutte e quattro le pagine della sezione Form: nel kit la riga
+  del breadcrumb misura **34,19 a md** e **33 a lg** con lo stesso markup, lo stesso contenuto e
+  lo stesso corpo (14/24). È una metrica di line-box inline a 1024, non una regola: Figma rende
+  33 a tutte e due, ed è il numero dichiarato.
+- **A 414 lo scatto del kit è largo 420**: la pagina scorre di 6px in orizzontale. Da capire su
+  quale elemento — probabilmente un difetto del kit.
