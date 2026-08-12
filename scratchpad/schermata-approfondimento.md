@@ -85,3 +85,73 @@ il bordo `1+1` di `strokesIncludedInLayout`, come nel giro di riconciliazione. D
 prima di correggere.
 
 Restano poi i passi 4 e 5 (cancello visivo e lettura delle regioni).
+
+---
+
+## Blocco 3 chiuso, blocco 2 ridotto a una causa sola (12/08, secondo giro)
+
+### Blocco 3: `98 · 114 · 114 · 114`, il kit esatto
+
+Il `+2` costante non era un bordo. Dentro la pillola c'è un `...` — che **è nel markup del
+kit**, letteralmente — e Figma lo rendeva a **18/26** dove il kit lo eredita a **16/24**.
+La pillola porta il bordo nel layout (`INSIDE` + `strokesIncludedInLayout`), quindi il conto
+è `1 + 16 + contenuto + 16 + 1`: con 26 fa 60, con 24 fa 58, cioè il kit.
+
+> **Due errori di segno opposto facevano +2.** Il contenuto era +4 (26 contro 24) e il
+> bordo −2 (Figma lo contava nel layout, io no nel confronto). Un `+2` costante *sembra* un
+> bordo, ed è la ragione per cui vale la pena aprire il nodo invece di applicare la
+> spiegazione più comoda.
+
+Sulle altre pagine restano **56 segnaposto `...` a 18** — stessa classe, da chiudere al
+turno delle loro schermate.
+
+### Il `display-pop` è una banda, non uno stato — e vale per tre portatori
+
+Tutte e tre le regole `display-pop` che toccano questa pagina vivono dentro
+**`@media (min-width: 1200px)`** (`core.css:14375`), quindi valgono **solo a lg**; in Figma
+il frame pinna `Typography Variant = pop` e le risolveva a tutte e quattro le bande.
+
+| ruolo | base | pop (solo lg) | ancora |
+|---|---|---|---|
+| `.abstract-subtitle` | 20/28 | 24/36 | `:14410` |
+| `.box-editable-area p` dentro `.main-pills` | 16/24 | 18/26 | `:14418` |
+| `h2` dentro `.main-pills` | 24/36 | 28/42 | `:14393` |
+
+Chiusi tutti e tre con la stessa forma: variabile Responsive **letterale fino a md, alias
+verso `Typography Variant` a lg**, letta da uno stile dedicato.
+Per il corpo del testo lo stile **esisteva già** (`component/section/body`, **287 nodi**) ed
+era giusto nel ruolo e sbagliato nella banda: corretto lì, non duplicato.
+
+### Il `col-md-10` applicato anche a sm
+
+Identico al difetto chiuso su `banner` il 09/08. La colonna era `FIXED` legata a
+`content/col-10` a **tutte** le bande, e la riga aveva `padding-left` legato a
+`container/col-1`: a sm l'area di testo usciva **546 invece di 670**, e tutto il testo andava
+a capo prima. Rimesse le due variabili per modo già create allora — `col-md-10` come
+**`maxWidth` su colonna `FILL`**, `col-md-push-1` come padding. A sm l'area è tornata **670**,
+il kit esatto.
+
+### Bilancio: quattro gruppi, due esatti a tutte le bande
+
+Confronto con i **margini di testa inclusi** (il `gruppo` di Figma li porta come padding).
+
+| | G1 `h2+p` | G2 `h3+figure` | G3 `h3+p` | G4 `figure` |
+|---|---|---|---|---|
+| xs | **0** | −99 | **0** | −49 |
+| sm | **0** | −27 | **0** | −25 |
+| md | **0** | −3 | **0** | −1 |
+| lg | **0** | −3 | **0** | −1 |
+
+> **Il primo confronto per gruppi dava `+52 / −75 / +68 / −25` e non era leggibile.** Il
+> difetto era nel *mio* confronto: il `gruppo` di Figma include il margine di testa come
+> padding, la mia misura kit partiva dal bordo dell'elemento. Aggiunto il margine, G3 è
+> risultato **esatto senza toccare niente**. *Prima di correggere uno scarto, controlla che
+> le due misure abbiano gli stessi estremi.*
+
+**Resta una causa sola: la tabella.** `figure.figure-table` nel kit cresce quando il
+viewport si stringe (la prima è **509** a xs contro **413** a lg); in Figma è **388 a tutte e
+quattro le bande**. Sono i due `−99/−49` a xs e i `−27/−25` a sm; a md e lg valgono `−3/−1`,
+cioè sono già giuste. È lavoro sulla famiglia `Table/Default`, che ha già una voce aperta sul
+bordo a xs: si chiudono insieme.
+
+Delta di pagina: **−148 · −52 · −6 · −5**, tutto attribuito.
