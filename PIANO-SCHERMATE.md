@@ -1,0 +1,77 @@
+# Piano del ciclo per schermata — e lo stato di ognuna
+
+Direttiva dell'utente (08/08, ribadita il 12/08): **schermata per schermata della page
+«Pagine di esempio». Si rende perfetta agendo sul tier corretto, e si va avanti SOLO quando
+il confronto visivo conferma che è perfetta.**
+
+Lo stato di ogni schermata vive in **due posti che devono coincidere**: questa tabella e la
+**tavola Figma** (frame `STATO — ciclo per schermata` in testa alla page «Pagine di
+esempio»). Se divergono, ha ragione la tavola: è quella che si vede aprendo il file.
+
+---
+
+## Il ciclo, per ogni schermata — cinque passi, in quest'ordine
+
+1. **Misura del kit** dal DOM renderizzato, protocollo `--fermo`
+   (`tools/gate/scatta_pagine.mjs`, `tools/gate/sonda_dom.mjs`): altezza documento,
+   testata / `main` / piede, e **ogni blocco `main > .content`**.
+2. **Confronto blocco per blocco** contro Figma. *Mai solo il totale di pagina*: due difetti
+   di segno opposto si cancellano, e il totale torna mentendo.
+3. **Correzione al tier giusto** — token → main → variante → istanza, in quest'ordine, e
+   ogni volta che una correzione vale per più pagine si censisce prima **quante** e **dove**.
+4. **Cancello visivo a scala 1**: scatto Figma contro scatto kit alla stessa larghezza,
+   `tools/gate/blocchi.py` a blocchi 8×8, **alle quattro bande**.
+5. **Lettura delle regioni superstiti, una per una.** Una schermata si dichiara chiusa solo
+   quando ogni regione ancora accesa è: antialiasing di testo, un **segnaposto dichiarato**
+   della library, o la geometria interna di un vettore remoto. Qualunque altra cosa è aperta.
+
+**Definizione di chiusa**: passo 5 superato alle quattro bande, e delta di altezza 0 (o
+dichiarato con la sua causa).
+
+---
+
+## Stato — 12/08
+
+Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
+
+| # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
+|---|---|---|---|---|---|
+| 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
+| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | **passo 5 non completo**: restano da leggere le bande dell'header |
+| 3 | `form-02` | 🔄 | 0 / 0 / 0 / 0 | 13,4 / 7,8 / 6,4 / 5,7 % | **passo 5 non completo**: letti solo xs e lg |
+| 4 | `form-01` | 🔄 | −80 / −16 / −7 / −8 | — | in corso, v. `scratchpad/schermata-form-01.md` |
+| 5 | `approfondimento` | ⬜ | −6 / +58 / +52 / −3 | — | |
+| 6 | `form-esito-01` | ⬜ | +75 / −31 / −6 / −31 | — | |
+| 7 | `a01` | ⬜ | +20 / −20 / −30 / −81 | — | apre le 11 pagine concept |
+| 8 | `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
+| 9 | `b05` | ⬜ | +186 / −22 / −18 / −71 | — | |
+| 10 | `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | |
+| … | le altre 40 | ⬜ | v. `python3 tools/gate/classifica.py` | — | in coda `brand`, `scheda-default`, `home` |
+
+> **La tabella si rigenera**, non si scrive a mano: `tools/gate/classifica.py` per le
+> altezze, `tools/gate/blocchi.py` per le percentuali. Quello che si scrive a mano è **solo
+> lo stato** — perché lo stato è un giudizio, non una misura.
+
+---
+
+## Ordine
+
+L'ordine è quello della **classifica** (`tools/gate/classifica.py`), cioè la distanza dal
+kit, dalla più vicina alla più lontana. Non è un ordine estetico: le schermate vicine sono
+quelle in cui un difetto isolato si vede subito, e ogni difetto chiuso su una piccola torna
+in regalo sulle grandi (la sezione Form ne è la prova: `form-02` ha pagato metà di
+`form-01`).
+
+**Eccezione dichiarata**: quando una correzione tocca un componente condiviso, le pagine che
+lo consumano vanno **ri-misurate subito**, anche se non è il loro turno — altrimenti un
+miglioramento in un posto diventa una regressione invisibile in un altro.
+
+---
+
+## Quello che NON si fa più
+
+- **Dichiarare chiusa una schermata sul solo delta di altezza.** È successo con `banner`
+  («delta 0, chiusa») e il cancello visivo ha poi trovato i controlli del carosello a 91px
+  di distanza dal posto giusto.
+- **Passare alla schermata successiva con regioni ancora accese e non lette.** Una regione
+  non letta non è un residuo: è un difetto che non hai guardato.
