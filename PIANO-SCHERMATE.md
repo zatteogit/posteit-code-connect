@@ -38,7 +38,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 |---|---|---|---|---|---|
 | 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
 | 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | **passo 5 non completo**: restano da leggere le bande dell'header |
-| 3 | `form-02` | 🔄 | 0 / 0 / **−1** / 0 | 13,4 / 7,8 / 6,4 / 5,7 % | il −1 a md è il breadcrumb del kit (34,19 a md contro 33 a lg, stesso markup: metrica di line-box inline). **Passo 5 non completo**: letti solo xs e lg |
+| 3 | `form-02` | 🔄 | 0 / 0 / **−1** / 0 | 13,4 / 7,8 / 6,4 / 5,7 % | −1 a md = breadcrumb del kit (34,19 md / 33 lg, metrica di line-box). Passo 5: **md tutto antialiasing**, **xs un difetto vero** (la CTA `btn-xs-expand`, larga 117 invece di 390). Da leggere sm e lg |
 | 4 | `form-01` | 🔄 | +0,2 / +0,2 / +0,2 / +0,2 | 21,1 / — / — / 9,2 % | **altezze chiuse**, cancello visivo no: tre difetti sul `box-advice`, v. `scratchpad/schermata-form-01.md` |
 | 5 | `approfondimento` | ⬜ | −6 / +58 / +52 / −3 | — | |
 | 6 | `form-esito-01` | ⬜ | +75 / −31 / −6 / −31 | — | |
@@ -47,6 +47,11 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 | 9 | `b05` | ⬜ | +186 / −22 / −18 / −71 | — | |
 | 10 | `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | |
 | … | le altre 40 | ⬜ | v. `python3 tools/gate/classifica.py` | — | in coda `brand`, `scheda-default`, `home` |
+
+**Lo strumento del passo 5 è `tools/gate/regioni.py`**: unisce i blocchi accesi in componenti
+connesse, le ordina per **somma** della differenza (non per area) e ne stampa un foglio con
+kit sopra e Figma sotto. Su `form-02 xs` l'ordinamento per somma ha messo al primo posto due
+regioni che per area erano fra le più piccole — ed erano l'unico difetto vero della schermata.
 
 > **La tabella si rigenera**, non si scrive a mano: `tools/gate/classifica.py` per le
 > altezze, `tools/gate/blocchi.py` per le percentuali. Quello che si scrive a mano è **solo

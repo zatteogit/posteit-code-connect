@@ -104,3 +104,58 @@ diagnosi da 69 % costruita su un artefatto del confronto.
   su quale elemento, ed è probabilmente un difetto del kit da segnalare.
 - Il residuo di 13,4 % a xs è **testo**: l'affiancamento a scala 1 mostra due pagine
   sovrapponibili, con la deriva di ~1px per riga già nota sull'header.
+
+---
+
+## Passo 5 — la lettura regione per regione (12/08)
+
+Strumento nuovo: **`tools/gate/regioni.py`**. Il diff a blocchi dice *quanto* e *dove*, mai
+*che cosa*: qui i blocchi accesi si uniscono in **componenti connesse**, si ordinano per
+**somma** della differenza (non per area — una banda larga e tenue è antialiasing, una piccola
+e satura è un difetto) e le prime N escono in un unico foglio, kit sopra e Figma sotto.
+
+**A md le sei regioni più forti sono tutte testo identico** — stessi caratteri, stesso peso,
+stessa posizione — più il marchio «Posteitaliane», che è un vettore remoto. Antialiasing.
+
+**A xs no.** Le prime due regioni pesano `18235` e `18223` di somma contro `3857` della terza:
+un fattore cinque. Sono i **due estremi arrotondati dello stesso bottone**. Nel kit la CTA è
+larga **390** (`btn-xs-expand` → `display:block; width:100%`); in Figma la pillola dipinta è
+larga **117**, centrata.
+
+> **L'ordinamento per somma ha fatto il lavoro.** Per *area* quelle due regioni sono 160×56,
+> più piccole di metà delle altre; per *picco* stanno alla pari con un titolo. È la somma —
+> quanto inchiostro differisce, non su quanta superficie — che le ha messe al primo posto, e
+> sono l'unico difetto vero della schermata.
+
+### La property che c'era, e non serviva a niente
+
+`button/default/on-light` **espone già** `Full Width At Xs` (BOOLEAN), che è esattamente
+`btn-xs-expand`. Censito il kit: la classe sta su **24 bottoni di 6 pagine**
+(`form-01`, `form-privacy`, `form-02`, `vol-01`, `conti`, `carte`), più la CTA sticky
+dell'header su 13 pagine. In Figma erano **tutte e 24 a `false`**: messe a `true`.
+
+E non è cambiato niente. Scandendo i `componentPropertyReferences` di tutte le varianti del
+set: **zero lettori**. La property esiste nel pannello e non governa nessun nodo.
+
+> **«La property è la garanzia» vale solo se qualcuno la legge.** Una property dichiarata e
+> non referenziata supera ogni censimento di parità — c'è da tutte e due le parti, con lo
+> stesso nome — e non fa niente. Il controllo che la trova non è confrontare gli elenchi: è
+> chiedere **chi la referenzia**.
+
+Cablarla non è banale, ed è stato misurato invece che supposto:
+- un BOOLEAN può legarsi solo a `visible`, mai a `layoutSizingHorizontal`;
+- portare il `wrap` a `FILL` nel main **è un no-op silenzioso** sulle istanze: `layoutGrow`
+  risulta già `1`, `layoutSizingHorizontal` risponde `FILL`, e la larghezza resta 117 con il
+  genitore a 390. Esperimento eseguito su una variante e **annullato**, con la controprova in
+  chiamata pulita: le istanze `HUG` non collassano (119/117 e 202/200 invariati), quelle
+  `FILL` non si stirano.
+
+Le strade vere sono due: un **asse variante `Width = hug | full`**, oppure far ricalcolare
+l'istanza. Il raggio d'azione è piccolo — **16 istanze su 1012** sono `FILL` in orizzontale —
+quindi la decisione è economica, non tecnica. Scritta nella descrizione del set.
+
+### Stato della schermata
+
+🔄 **in corso**: altezze `0 · 0 · −1 · 0` (il −1 a md è il breadcrumb del kit, nominato),
+regioni lette a **md** (tutte antialiasing) e a **xs** (un difetto vero, la CTA). Restano da
+leggere **sm** e **lg**, e resta da chiudere la CTA.
