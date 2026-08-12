@@ -1092,3 +1092,67 @@ decidere prima *di che famiglia* è l'azione di fedbar. Le tre strade, in ordine
 
 Finché non è decisa, lo stile resta **dichiarato e non usato**: è la forma onesta di un
 bersaglio misurato che aspetta una scelta di modello, e la descrizione lo dice.
+
+---
+
+## Passo 5 completo, alle quattro bande (12/08) — chiusa
+
+Blocchi 8×8 diversi **7,27 / 5,49 / 3,80 / 4,20 %**, altezze `1008 · 793 · 866 · 866`
+(il kit al pixel), immagini 2 · 2 · 2 · 2.
+
+### L'unico difetto vero: la CTA dell'hero, e perché era congelata
+
+La regione più forte a **tutte e quattro le bande** era la CTA «Acquista online», con una
+somma cinque volte la seconda. Non era un colore né una posizione: era la **larghezza**.
+
+| banda | kit | Figma prima | Figma dopo |
+|---|---|---|---|
+| xs · sm | 146,59 × 36 | **130** | 147 |
+| md · lg | 169,55 × 52 | **130** | 170 |
+
+Dentro il bottone la catena era `radice HUG 130 › wrap FILL 128 › wrap FILL 96 › label HUG
+**120**`: l'etichetta era **più larga del suo wrap**. Il 130 è la larghezza del main, e
+l'istanza non l'aveva mai ricalcolata dopo l'override dell'etichetta.
+
+> **Un `wrap` `FILL` dentro una radice `HUG` non può far crescere la radice.** Figma tratta
+> il FILL come «prendi quello che resta»: se non resta niente da distribuire il valore
+> rimane quello che era, e siccome è plausibile non sembra un blocco. Il bottone quindi
+> **non segue mai la propria etichetta**: funziona finché qualcuno gli impone una larghezza.
+
+Corretto **nel main**, non sulle istanze: il `wrap` esterno passa a **HUG** nelle 48 varianti
+delle tre famiglie bottone. La centratura quando il bottone *è* stirato non si perde, perché
+la radice ha già `primaryAxisAlignItems: CENTER` — verificato su `form-01` xs, dove le tre
+CTA espanse restano 390 con le label a 119/119 e 165/165. Le quattro CTA di `banner` si sono
+sbloccate **tutte insieme**, senza toccare una sola istanza.
+
+### Le regioni superstiti, una per una
+
+| banda | regioni lette | esito |
+|---|---|---|
+| xs | marchio · piede ×2 · foto hero ×2 | vettore remoto (1-2px), testo, ricampionamento |
+| sm | marchio · «Area personale» · voce fedbar · piede · foto hero | idem |
+| md | marchio · piede · «Area personale» · TG Poste · «Chi siamo» | idem |
+| lg | 14 regioni: fedbar ×6, marchio, titolo hero ×3, piede ×2, freccia, puntini | v. sotto |
+
+- **Il marchio «Posteitaliane»**: kit `x417..606 y64..88`, Figma `x415..606 y63..87` — 2px più
+  largo, 1px più in alto. Geometria interna di un vettore remoto.
+- **La foto dell'hero** non è spostata: cercando il miglior allineamento su ±8px in entrambe
+  le direzioni il minimo è **dx=0 dy=0**. È ricampionamento, e il picco basso (20-22, il più
+  basso delle cinque) lo conferma.
+- **La freccia del carosello** è lo **stesso asset** in entrambi — chevron 20×36 con la sua
+  ombra nera — spostato di **1px** a sinistra in Figma.
+- **Il titolo dell'hero** accende blocchi per hinting, già dichiarato il 09/08.
+
+> **Uno scarto visto non è uno scarto misurato, e stavolta l'errore è caduto due volte dallo
+> stesso lato.** Guardando i ritagli avrei giurato che il marchio fosse 4px più in basso (è
+> 1) e che a lg la freccia in Figma **non ci fosse** (ci sono 331 pixel non-viola contro i
+> 334 del kit: c'è, ed è la stessa).
+
+### Un residuo che il protocollo `--fermo` non può chiudere
+
+Il **puntino attivo del carosello** è riempito per circa **metà** nel kit e per **un terzo**
+in Figma. Nel kit quel riempimento è la barra di avanzamento dell'autoplay di slick: è un
+**fotogramma di una transizione**, e `--fermo` la congela nel punto in cui si trova quando
+spegne le animazioni. Non è riproducibile per costruzione: lo scatto misura l'istante, non la
+resa. Dichiarato qui; la proporzione in Figma è una convenzione di disegno, non un valore
+misurabile dal kit.

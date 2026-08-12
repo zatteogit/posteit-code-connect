@@ -37,7 +37,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
 | 1 | `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
-| 2 | `banner` | 🔄 | 0 / 0 / 0 / 0 | 7,2 / 5,5 / 3,9 / 4,2 % | il difetto di modello è chiuso: `.atom/top-menu-action` ricostruito dalle misure del kit (`scratchpad/atom-top-menu-action.md`) e la freccia dell'hero a md non c'è più, perché nel kit a 1024 il carosello la spegne. Resta da rifare il passo 4-5 con queste correzioni. Il chevron è un buco di library dichiarato |
+| 2 | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento, allineamento migliore dx=0 dy=0), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
 | 3 | `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
 | 4 | `form-01` | ✅ | +0,2 / +0,2 / +0,2 / +0,2 | 16,3 / 12,5 / 8,9 / 8,0 % | **passo 5 completo alle quattro bande**. Il residuo è testo, il marchio remoto e la sillabazione di `col-md-9`; il contenuto del `box-advice` misura `276 · 606 · 826 · 832`, il kit al pixel |
 | 5 | `approfondimento` | ⬜ | −6 / +58 / +52 / −3 | — | |
