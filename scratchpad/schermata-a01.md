@@ -67,10 +67,56 @@ markup** di a01 — le `<p>` sono `price-info`, `price-detail`, `price-subinfo`.
 > è **sua**, e allora si vedono. Cercare il difetto solo dove il numero si muove lo avrebbe
 > fatto attribuire al breakpoint.
 
-⚠ Da verificare prima di correggere la main: `a06` ha un markup **diverso** (`price-info`,
-`price-value`, `price-supvalue`, `price-currency`, `price-subinfo` — senza il wrapper
-`price-detail`), e `a03`, `a05`, `b03`, `b04` hanno lo spec **senza nessuna `<p>`**. La
-famiglia va misurata su tutte e sei prima di scegliere gli assi.
+### Misurato: `.advantage-detail-spec` è UNA classe con TRE forme e DUE contesti
+
+Nel kit la classe compare in tre forme, e le tre famiglie Figma esistono già
+(`.building-blocks/advantage-detail-spec/{contenitore,riga,boxed}`):
+
+| forma | utility | contenuto | pagine |
+|---|---|---|---|
+| **prezzo** | `py-1 ps-md-4 border-md-left` | `price-info` · `price-detail` (value+supvalue+currency) · `price-subinfo` | a01 b01 a06 |
+| **riga** | `px-1 py-2 border-xs-bottom border-sm-bottom` | due `abstract-advantage-list-item` in space-between | a03 b03 |
+| **boxed** | `advantage-detail-spec-boxed mb-3 mb-sm-2` | due `<p>` (`fs-small` regular / `fs-medium` bold) | a05 b04 |
+
+La forma **prezzo** però ha **due contesti**, e la descrizione del set Figma dichiara solo il
+secondo — la **card detailed** (`cards-detailed-recommended-01.html:26`, resa su `gamma`):
+
+| | concept (`a01`) | card detailed (`gamma`) |
+|---|---|---|
+| `price-info` | 14/**24**, ls 0 | **`fs-small`** → 14/**20**, ls 0,3 |
+| `price-detail` | 34 (value 40/34 bold ls −0,6; supvalue e currency 24/26 semibold) | 34, identico |
+| `price-subinfo` | 14/**24**, ls **0,6** | 14/**24**, ls **0,6** |
+| margini fra i paragrafi | 4 e 8 | 4 e 8 |
+| `previous-offer` (il `<del>`) | **solo a06** | **sempre** |
+| padding | `py-1` 4/4 (+24 a sinistra da md) | 16/0/0/0 a xs·sm, 4/0/4/32 + margine 8/8 da md |
+| **totale** | **102** (a06: 134 xs / 138 lg) | **138** a xs·sm, **130** da md |
+
+Figma rende **114** (main), e il conto della differenza è esatto: mancano i **4** dopo
+`price-info`, gli **8** dopo `price-detail`, i **4+4** attorno al `previous-offer`, e i **4**
+di `price-subinfo` reso 20 invece di 24 → 138 − 114 = 24.
+
+**Quindi il lavoro si divide in due, e solo il primo pezzo è sicuro:**
+
+1. **Difetti condivisi dai due contesti** — si correggono sulla main, una volta:
+   - `price-subinfo` a **14/24 con ls 0,6** (oggi `body/small/regular`, 14/20/0,3): serve uno
+     stile nuovo, `component/pricing/subinfo`, accanto a `component/pricing/discount` che c'è già;
+   - i **margini 4 e 8** fra i paragrafi e il **4/4** attorno al `previous-offer`, oggi tutti
+     a gap 0.
+   Fatto questo, la forma card-detailed esce **138** — il kit al pixel su `gamma` a xs·sm.
+2. **Ciò che dipende dal contesto** — non va sulla main: il `price-info` (24 nel concept, 20
+   nella card, perché lì il markup aggiunge `fs-small`), i padding, e la presenza del
+   `previous-offer`. Servono override d'istanza o un asse `contesto`: **la scelta va fatta
+   dopo aver contato quanti consumatori ha ciascun contesto**, non prima.
+
+> **La descrizione di un componente dichiara l'ancora che qualcuno ha misurato, non tutte
+> quelle che ha.** Questa diceva «card detailed», ed era vera; la stessa classe regge anche
+> la colonna prezzo delle concept, con utility diverse e una typography diversa in un punto.
+> È la stessa trappola del `box-rack` di `form-privacy` — **due contesti, una main, e la
+> correzione giusta per l'uno sbagliata per l'altro** — riconosciuta stavolta *prima* di
+> scrivere, perché la misura è stata fatta su entrambe le pagine nello stesso giro.
+
+⚠ Restano da misurare `a03`, `a05`, `b03`, `b04` (forme *riga* e *boxed*): non sono state
+guardate, e usano famiglie diverse.
 
 ## Poi: `content-main`, −18 / −18 / −26 / −66
 
