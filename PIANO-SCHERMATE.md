@@ -518,3 +518,32 @@ dà 40** a tutte le bande.
 > **Un delta piccolo su una schermata chiusa va scomposto lo stesso.** Il −1 di `glossario` a
 > md era **+7 nella barra tab meno 8 nel padding**: due difetti veri che insieme producevano
 > il numero più innocuo possibile.
+
+---
+
+## `a01` aperta (12/08) — da Σ238 a Σ126 · `scratchpad/schermata-a01.md`
+
+Prima delle **11 concept**: ogni correzione qui vale undici pagine.
+
+**Chiuso — il padding di `.abstract-advantage` non era di nessuno.** Non è del componente
+(già scritto in `CLAUDE.md`, e la misura conferma): è una **utility per pagina**. Censita sul
+markup — `pt-3` = 16 costante su **7** pagine, `pt-2 pt-sm-3` = 8/16 su **2**, niente su **2**
+— e in Figma erano **44 frame su 44 a padding 0**. Creati
+`component/main/utility/padding-top-3` e `.../padding-top-2-sm-3`, legati sui 36 che ne hanno
+bisogno. Il blocco va **esatto a md e lg**.
+
+**Aperto e misurato — `advantage-detail-spec`.** Il kit lo dà **102, invariante alle quattro
+larghezze** (`py-1` 4/4 + `.clearfix` 94 = 24 + 4 + 34 + 8 + 24). Figma rende **122 · 90 ·
+114** dalla stessa main (**631:4644**) con quattro insiemi di override: `price-info` e
+`price-subinfo` a **20** invece di 24, i margini fra paragrafi (4 e 8) non modellati, e un
+**`discount-info` che nel markup non esiste**.
+
+> **Un difetto può essere presente a tutte le bande e visibile a due.** A md e lg lo spec sta
+> accanto alla lista dei vantaggi, alta 176: i suoi 20px di troppo non toccano nessuna
+> altezza. A xs e sm la riga è sua. Cercare il difetto dove il numero si muove lo avrebbe
+> attribuito al breakpoint.
+
+⚠ Prima di toccare la main: `a06` ha un markup diverso (senza il wrapper `price-detail`) e
+`a03`·`a05`·`b03`·`b04` hanno lo spec senza nessuna `<p>`. Sei pagine da misurare insieme.
+
+**Poi**: `content-main`, −18 / −18 / −26 / −66, non ancora scomposto.
