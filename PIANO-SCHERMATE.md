@@ -41,7 +41,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | 3 | ▸ `form-02` | ✅ | 0 / 0 / **−1** / 0 | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md è il breadcrumb del kit (34,19 md / 33 lg, metrica di line-box inline), causa scritta |
 | 4 | ▸ `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
 | 5 | ▸ `documentale` | ✅ | −0,2 / +0,2 / +0,2 / +0,2 | 14,8 / 10,7 / 9,1 / 7,6 % | **passo 5 completo alle quattro bande**, da Σ147,6 a **Σ0,8**. Due token che esistevano già (il `margin-top` di `.row-space`, il `margin-bottom` di sezione); la **voce chiusa dell'accordion** era 73 contro 45 per **quattro** ragioni sommate (label `FIXED 128` che andava a capo, interlinea 24 invece di 20, chevron in flusso invece che assoluto, padding e bordo del `.panel` chiuso); la **lista dei file** rifatta con la ricetta Bootstrap (`minWidth` = `col-6`, che era già il numero esatto) e l'equalizzazione resa com'è nel kit, cioè un `min-height` per modo — spento a xs. Residui: antialiasing di testo e 1px sul filetto dei tab, causa scritta |
-| 6 | ▸ `form-privacy` | ⬜ | −62 / +26 / +34 / +34 | — | **13 controlli, la più densa del kit.** Voci già aperte: manca il separator a sm/md/lg e il `.form-check` è 28 dove il kit dà 38 a xs |
+| 6 | ▸ `form-privacy` | ✅ | **0 / 0 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | **passo 5 completo alle quattro bande**, da Σ156 a **Σ0**. 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
 | 7 | ▸ `cerca` | ⬜ | −4 / +103 / +95 / −27 | — | |
 | 8 | ▸ `glossario` | ⬜ | +13 / −99 / −92 / −91 | — | |
 | 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
@@ -121,9 +121,25 @@ miglioramento in un posto diventa una regressione invisibile in un altro.
   nuda, che nel kit eredita l'allineamento del contenitore. 74 stanno dentro
   `.building-blocks/abstract-advantage`, cioè le pagine concept, dove il kit centra a xs e
   allinea a sinistra da 768. Da misurare al turno di quelle schermate.
-- **`form-privacy` non ha il separator a sm/md/lg** (nel kit `border-bottom: 1px #F3F3F3` +
-  `margin-bottom: 24`), e il suo `.form-check` è 28 dove il kit dà **38 a xs**. Dettaglio in
-  `scratchpad/commenti-12-08.md`.
+- ✅ **`form-privacy`**: chiusa il 12/08 (`scratchpad/schermata-form-privacy.md`). Il
+  separator c'era già come booleano; il `.form-check` a 38 e il resto sono risolti.
+- 📐 **Asse `inline` su `toggle/single/checkbox-radio`.** Il kit dà tre altezze allo stesso
+  componente — 38 in contesto blocco (etichetta + 4 di margine + 6 di discesa della riga
+  inline), 28 dentro `.form-inline` da sm, di nuovo 38 a xs dove `.form-inline` non si
+  applica. Oggi i 10 li porta il contenitore (`gap` fra i fratelli + `paddingBottom` dopo
+  l'ultimo, invariante da controllare); metterli nel main richiede una radice VERTICALE,
+  che oggi è orizzontale. 16 varianti, 56 istanze su 2 pagine — ma la fascia form ha 21
+  schermate ancora da fare.
+- 📐 **`component/main-pills/heading` porta `letter-spacing` +0,19**, che nel kit è la
+  spaziatura di `h1`; per `h2` il kit dà +0,16 (`core.css:298`). Da verificare sulle pagine
+  che usano quello stile.
+- 📐 **`glossario`**: la barra tab rende 75 invece di 74, e il margine sotto è 8 a tutte le
+  bande dove il kit dà 8 a xs e **16 da sm**.
+- 📐 **Il kit scorre in orizzontale a xs su tutte e 50 le pagine**: `scrollWidth` 420 contro
+  414, per la `.row` dentro `.content-navbar-wrap` della testata (`x = −6`, larga 426 — è la
+  composizione `wrap margin 0 −6` + `.row margin 0 −12` dentro un `.col` con `padding 0 12`).
+  Non falsa il confronto (la finestra di scorrimento parte da `x = 0`) ma è un difetto del
+  kit da segnalare, non da riprodurre.
 - **`scheda-default` ha 3 titoli dentro `.main-pills` allineati a sinistra a xs**, dove il
   kit li centra (`core.css:13375`, `@media (max-width: 767px)`, eccezione `.area-heading`).
   Censite tutte le bande xs: sono gli unici tre rimasti.
