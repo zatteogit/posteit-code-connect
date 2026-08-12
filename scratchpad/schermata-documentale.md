@@ -117,3 +117,43 @@ del padding non ha nulla, `1 + 40 + corpo + 1`.
 
 Effetto collaterale misurato su `scheda-default`, l'altra consumatrice dell'accordion:
 Σ 14.042,8 → **13.982,8** (era più corta, l'accordion è cresciuto).
+
+## Passo 3, terzo giro — resta un nodo solo, e il suo numero è scritto
+
+Σ|Δ| **67,2**, e il residuo è **tutto** di un nodo: la lista dei file dentro la voce
+aperta. Ogni altro pezzo della pagina è ora esatto al pixel su tutte e quattro le bande.
+
+| pezzo | kit | Figma |
+|---|---|---|
+| `box-editable-area mb-4` | 72 · 48 · 48 · 48 | **72 · 48 · 48 · 48** |
+| `ul.list-file` (col margine a xs) | 400,78 · 231,19 · 231,19 · 191,19 | 437,6 · 245,6 · 221,6 · 197,6 |
+| il link in fondo | 32 | **32** (24 + gli 8 di `margin-bottom` del `.btn-link`) |
+
+Due correzioni di questo giro:
+
+- il **testo** del `box-editable-area` era `HUG` a **414** dentro un contenitore da 390:
+  sbordava e non andava mai a capo. A `FILL` va su due righe a xs, come il kit. E il
+  `mb-4` vale **24**, non 16.
+- il link in fondo è un `button.btn.btn-xs.btn-default.btn-link` (quindi `link/default`,
+  alto 24) con `margin-bottom: 8`: gli 8 sono ora il `paddingBottom` del contenitore.
+
+### Quello che resta, con le misure già prese
+
+`ul.list-file` è una **riga Bootstrap con quattro `li.col-sm-6`**, non due righe
+annidate: una colonna a xs, due da sm. Ogni voce ha `margin-bottom: 17,6`, e l'ultima no.
+
+| banda | voci del kit | ul |
+|---|---|---|
+| xs | 78 · 98 · 78 · 78, impilate | 384,78 (+16 di `mb-3` = 400,78) |
+| sm · md | 98 × 4, due per riga | 231,19 |
+| lg | 78 × 4, due per riga | 191,19 |
+
+In Figma sono **due frame `row`** con dentro due voci ciascuno, con gap 17,6 e un
+`paddingBottom: 8` che nel kit non c'è. La forma giusta è quella della ricetta Bootstrap:
+`HORIZONTAL` + `WRAP` + `minWidth`, quattro figli, gap 17,6.
+
+> **Ogni correzione di questo giro ha fatto salire la Σ, e ogni volta era la stessa cosa.**
+> 39,6 → 54 → 67,2: il `box-editable-area` era corto di 32 a xs e il link di 8 ovunque, e
+> quei due errori *sottraevano* dove la lista *aggiunge*. Il valore del lavoro non è nella
+> Σ ma nel fatto che i pezzi esatti sono passati da tre a cinque su sei, e il residuo ha
+> ora **un solo indirizzo**.
