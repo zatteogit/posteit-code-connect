@@ -36,7 +36,11 @@ for n, f in fig.items():
 righe.sort()
 print('%-34s %-9s %-30s %s' % ('pagina', 'somma|Δ|', 'delta xs/sm/md/lg', 'kit xs/sm/md/lg'))
 for s, n, d, kv, f in righe:
-    print('%-34s %-9d %-30s %s' % (n, s, '/'.join(f'{x:+d}' for x in d), '/'.join(map(str, kv))))
+    # le altezze Figma sono float (un wrap con bordo chiude su .03): si arrotonda
+    # per la stampa, non per il conto — un delta di 0,2 deve restare visibile come 0,2
+    fmt = lambda x: f'{x:+.0f}' if abs(x - round(x)) < 0.05 else f'{x:+.2f}'
+    print('%-34s %-9s %-30s %s' % (n, f'{s:.0f}' if abs(s - round(s)) < 0.05 else f'{s:.2f}',
+                                   '/'.join(fmt(x) for x in d), '/'.join(map(str, kv))))
 if mancanti:
     print('\n⚠ senza misura kit (rendere prima gli scatti):')
     for n, kv in mancanti: print('  %-34s %s' % (n, kv))
