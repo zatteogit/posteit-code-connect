@@ -155,3 +155,27 @@ cioè sono già giuste. È lavoro sulla famiglia `Table/Default`, che ha già un
 bordo a xs: si chiudono insieme.
 
 Delta di pagina: **−148 · −52 · −6 · −5**, tutto attribuito.
+
+### Raggio d'azione dei tre portatori: 22 pagine, e il conto aggregato
+
+`component/section/body` è letto da **287 nodi**, quindi la correzione della banda esce dal
+turno di questa schermata. Misurate tutte e 50 le schermate prima e dopo, contro il kit:
+
+**22 pagine mosse, Σ totale 85.906 → 85.502.**
+
+| migliorate | | peggiorate | |
+|---|---|---|---|
+| `gamma` | −252 | `a02` | +128 |
+| `serv-online-spedizioni` | −184 | `a01` | +90 |
+| `hub-scheda` | −92 | `scheda-default` | +78 |
+| `menu`, `a04`–`a06`, `b01`–`b05` | −28 ciascuna | `approfondimento` | +56 |
+| `home`, `brand` | −6 | `a03` | +34 |
+
+Il `+56` di `approfondimento` è la compensazione che se ne va, e lo sappiamo perché i suoi
+blocchi ora misurano zero. Le altre quattro sono pagine **non ancora misurate blocco per
+blocco**: la regola CSS è globale e verificata sul DOM, quindi il sospetto è che anche lì due
+errori si annullassero. Si legge al loro turno, non qui.
+
+> **Un aggregato che migliora non assolve i singoli, e un singolo che peggiora non condanna
+> la correzione.** L'unica prova che vale è il blocco: dove ce l'ho (`approfondimento`) il
+> segno è certo, dove non ce l'ho è una domanda aperta con un numero accanto.
