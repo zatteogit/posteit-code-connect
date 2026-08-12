@@ -157,3 +157,52 @@ In Figma sono **due frame `row`** con dentro due voci ciascuno, con gap 17,6 e u
 > quei due errori *sottraevano* dove la lista *aggiunge*. Il valore del lavoro non è nella
 > Σ ma nel fatto che i pezzi esatti sono passati da tre a cinque su sei, e il residuo ha
 > ora **un solo indirizzo**.
+
+---
+
+## Chiusa: Σ|Δ| = 0,8 alle quattro bande
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| pagina Figma / kit | 1870,8 / 1871 | 1599,2 / 1599 | 1824,2 / 1824 | 1812,2 / 1812 |
+| Δ | **−0,2** | **+0,2** | **+0,2** | **+0,2** |
+| blocchi 8×8 diversi | 14,75 % | 10,67 % | 9,14 % | 7,58 % |
+
+Da **Σ147,6 a Σ0,8**. Passo 5 letto alle quattro bande: ogni regione superstite è
+antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il
+filetto dei tab, spostato di 1px per la causa già nominata.
+
+### La lista dei file: la ricetta Bootstrap, e l'equalizzazione che è un `min-height`
+
+In Figma erano **due frame `row` da due voci**, con le voci larghe 187 anche a xs — dove il
+kit le impila a piena larghezza. Rifatta con la ricetta del progetto:
+
+- ogni voce ha ora la sua **cella** `li list-file-pdf col-sm-6` (frame `FILL` × `HUG`) col
+  `minWidth` legato a **`tech/grid/width/content/col-6`** — 360 · 348 · 458 · 558. È il
+  numero esatto che serve: a xs `2×360+24 = 744 > 390`, quindi impilano; a sm
+  `2×348+24 = 720`, che è **precisamente** la larghezza della lista, quindi vanno a due.
+  La variabile di wrap non è stata scelta: era già quella giusta;
+- `component/list-file/padding-bottom` (**16 · 17,6 · 17,6 · 17,6**) porta due cose che nel
+  CSS stanno su nodi diversi: a xs il `mb-3` del wrapper, da sm il `margin-bottom: 17,6`
+  che la terzultima voce lascia sotto la seconda riga;
+- **`component/list-file/item-min-height`** (0 · 98 · 98 · 78): l'equalizzazione del kit è
+  JavaScript e scrive `min-height`, non `height` — quindi in Figma è *letteralmente* un
+  `minHeight` sulla cella. A xs vale **0**, perché a xs l'equalizzazione è spenta.
+
+> **Un `minHeight` su un figlio `FILL` è inerte.** Un figlio che riempie non contribuisce
+> all'altezza di un genitore che hugga, quindi il suo minimo non alza niente: la cella
+> restava 78 e la riga con lei. La sequenza che funziona è **cella `HUG` col minimo
+> legato** (così il minimo *è* l'altezza) e **box interno `FILL`** (così il colore riempie
+> la cella, come fa il `.box-rack` del kit). Con le celle a `FILL` la lista dava 211,2;
+> con le celle a `HUG` dà **231,2**, il kit al centesimo.
+
+> **A xs il kit non equalizza, e questo non è un dettaglio: è la ragione per cui il modello
+> regge.** Le quattro voci a xs valgono 78 · 98 · 78 · 78 — altezze diverse — e con un
+> `min-height` per modo che a xs vale 0 esce esattamente così. Se l'equalizzazione fosse
+> attiva a tutte le bande, il gruppo attraverserebbe due righe visive e Figma, che pareggia
+> per riga, non saprebbe esprimerlo.
+
+E un difetto di tipografia trovato per strada, sul componente: il titolo del file era
+**16/24** dove `.list-file` porta `fs-sm`, cioè **14/20** (`core.css:11076`). Applicato lo
+stile `body/small/regular` sul main `box-message/rack/file` (**39 istanze**): la voce passa
+da 86 a 78, e su quattro voci sono 32px.
