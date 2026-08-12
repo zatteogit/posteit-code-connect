@@ -213,3 +213,45 @@ Tappato per ora con `component/table/column/label-width` (per modo, `13344:38`),
 giusto per l'unica tabella a due colonne delle pagine d'esempio e **sbagliato per qualunque
 altra**. La correzione strutturale è fare della cella un COMPONENTE: le istanze, quelle sì,
 si ridimensionano. Allora il token si ritira.
+
+## `banner-campagna` allineato al kit (12/08)
+
+Rilievo dell'utente. `.campaign-alfa` misurato dal DOM alle quattro bande
+(`cerca.shtml`, protocollo `--fermo`) e confrontato col CSS: **il kit ha quattro
+regimi, non tre**, e `md` è una **banda chiusa** `(min-width: 992px) and
+(max-width: 1199px)` (`core.css:7386`).
+
+| | xs (<768) | sm (768-991) | md (992-1199) | lg (≥1200) |
+|---|---|---|---|---|
+| colonna immagine | 100 % | **350** | **456** | **500** |
+| `picture` `left` | statica | **−86** | **−30** | **−10** |
+| `img` | 743, `max-width:100%` | 520 | 520 | 520 |
+| colonna testo | 100 % | `calc(100% − 350)` | `calc(100% − 456)` | `calc(100% − 500)` |
+| padding testo | 16 | 24 | 24 | 24 |
+| altezza colonne | auto | 360 | 360 | 360 |
+| bordo | 1px `#e2e2e6` | 1px `#F3F3F3` | idem | idem |
+| ombra | **nessuna** | `2 2 8 8` al 5 % | idem | idem |
+
+Fatto: **banda `md` creata** (6 → 8 varianti, 940 di larghezza, colonna 456, testo 482 —
+il kit al pixel), offset del segnaposto portati ai valori del kit, e **la ricetta della
+superficie** applicata a tutte e otto — bordo legato a
+`semantic/elevation/responsive/border-color` e ombra sullo stile `elevation/responsive`,
+che valgono già «`#e2e2e6` senza ombra a xs, `#f3f3f3` con ombra da sm». Le **14 istanze
+dei frame `md`** (8 pagine) usavano `breakpoint=sm` perché la banda non esisteva:
+ripuntate, zero fuori banda.
+
+> **Il segnaposto non era posizionato, era centrato.** `x = −85 / −32 / −10` sono
+> esattamente `(colonna − 520) / 2`, cioè il risultato di un `counterAxisAlignItems`, non
+> una scelta: coincidevano col kit **solo a lg**. Portato ad `ABSOLUTE` con l'offset
+> misurato.
+
+> **Un `resize()` che non fallisce e non muove niente: c'erano `minWidth` e `maxWidth`
+> uguali alla larghezza.** Il clamp rende la scrittura un no-op **silenzioso** — stessa
+> classe del `resize` sui FRAME interni alle istanze. Vanno azzerati prima, e rimessi dopo.
+
+> **Il `padding: 1` emulava il bordo.** Aggiungendo lo stroke vero con
+> `strokesIncludedInLayout` le varianti sono passate a 364: il pixel veniva contato due
+> volte. Padding a 0 → **362**, il kit esatto.
+
+📐 Aperti: il segnaposto resta (buco di library da segnalare); i **puntini del carosello**
+il kit li rende **fuori** dal blocco, dentro il `margin-bottom: 32`, e in Figma non ci sono.
