@@ -30,6 +30,7 @@
 import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { INIT_EAGER, attendiImmagini } from './eager.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -76,16 +77,19 @@ for (const [nome, path] of pagine) {
     if (!RIFAI && existsSync(join(OUT, `${nome}-${L}.png`))) continue
     const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
     try {
+      let zero = []
       if (FERMO) {
-        // `loading=eager` PRIMA del parse: cosi' le immagini pigre caricano
-        // senza doverle portare in viewport, e lo scroll — che su questo kit
-        // muove l'hero (`hero-h-scroll` reagisce allo scroll di pagina e a 414
-        // lasciava il carosello sulla slide 1) — non serve piu'.
-        await pg.addInitScript(() => {
-          Object.defineProperty(HTMLImageElement.prototype, 'loading', { get: () => 'eager', set() {} })
-        })
+        // Le pigre vanno caricate PRIMA del parse, cosi' lo scroll — che su
+        // questo kit muove l'hero — non serve piu'. ⚠ Non basta ridefinire la
+        // proprieta' `loading`: il browser legge l'ATTRIBUTO. Ragione,
+        // costo e verifica in `eager.mjs`.
+        await pg.addInitScript(INIT_EAGER)
       }
       await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
+      if (FERMO) {
+        zero = await attendiImmagini(pg)
+        if (zero.length) process.stderr.write(`  ⚠ ${nome}@${L}: ${zero.length} immagini a 0x0\n`)
+      }
       await pg.evaluate(() => document.querySelectorAll('img').forEach(i => { i.loading = 'eager' }))
       if (!FERMO) {
         // lazy → eager, poi scorro tutta la pagina e torno in cima (uno screenshot
@@ -159,7 +163,7 @@ for (const [nome, path] of pagine) {
         }
       })
       await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true })
-      esito.push({ nome, larghezza: L, fermato, ...misure })
+      esito.push({ nome, larghezza: L, fermato, immaginiAZero: zero, ...misure })
       process.stderr.write(`${nome} @${L} h=${misure.doc}\n`)
     } catch (e) {
       esito.push({ nome, larghezza: L, errore: e.message })

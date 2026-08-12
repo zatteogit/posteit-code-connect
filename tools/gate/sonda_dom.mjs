@@ -28,6 +28,7 @@
 import { readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { INIT_EAGER, attendiImmagini } from './eager.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -63,10 +64,10 @@ const esito = {}
 
 for (const L of LARG) {
   const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
-  await pg.addInitScript(() => {
-    Object.defineProperty(HTMLImageElement.prototype, 'loading', { get: () => 'eager', set() {} })
-  })
+  await pg.addInitScript(INIT_EAGER)
   await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
+  const zero = await attendiImmagini(pg)
+  if (zero.length) process.stderr.write(`⚠ ${PAGINA}@${L}: ${zero.length} immagini a 0x0 → ${zero.slice(0, 3).join(' ')}\n`)
   const fermo = await pg.evaluate(async () => {
     const $ = window.jQuery || window.$
     if (!$) return 'jQuery assente'

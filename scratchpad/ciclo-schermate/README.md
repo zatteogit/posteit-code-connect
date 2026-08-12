@@ -35,19 +35,53 @@ Assistenza, Cerca e Login disegnano il frame `lg` a **1200**, non a 1334. Confro
 loro frame con lo scatto del kit a 1334 dà un delta che non significa niente:
 `classifica.py` tiene l'elenco e sceglie la larghezza dal **frame**, non dalla banda.
 
+## ⚠ Il secondo difetto: le immagini pigre non erano mai state forzate
+
+Le sonde installavano, prima del parse,
+
+```js
+Object.defineProperty(HTMLImageElement.prototype, 'loading', { get: () => 'eager', set() {} })
+```
+
+e sembrava bastasse. **Non basta**: a decidere se rimandare il caricamento è il browser
+leggendo l'**attributo** `loading` del markup, non la proprietà JS. Ridefinire la proprietà
+fa solo mentire chi la interroga — compresa la sonda che «verifica» che sia eager.
+
+La prova è una coppia di pagine con lo **stesso identico include di piede**: su `form-02`
+(alta 1161) il logo «Crescere sostenibili» rientra nella soglia di Chromium e carica, e il
+piede misura **265**; su `form-01` (alta 2598) non carica, rende **0×0**, e il piede misura
+**240**. Le altezze del kit erano corte di 25px **su tutte le pagine alte**, e gli scatti
+avevano un buco al posto del logo.
+
+Rimedio in `tools/gate/eager.mjs`: si **toglie l'attributo** con un `MutationObserver`
+installato a `document_start`, e `attendiImmagini()` si rifiuta se resta un'immagine con
+`naturalWidth === 0` — restituendo l'elenco. *Un protocollo che non può fallire non è un
+protocollo.*
+
+Effetto sulla base: `home` 6203 → **6683**, `scheda-default` 15470 → **16254**, `brand`
+6444 → **6469**, `form-01` 2569 → **2594**. Le pagine ricche di immagini erano quelle
+misurate peggio, cioè esattamente quelle che sembravano avere i difetti più grossi.
+
+> **Difetto del kit trovato dalla guardia**: `bacheca-messaggio` chiede
+> `//fakeimg.pl/1090x300?font=noto`, un servizio esterno di segnaposto. Senza rete
+> l'immagine resta 0×0 a tutte e quattro le bande. Da segnalare a chi possiede il kit.
+
 ## Stato al 12/08
 
+Dopo le correzioni della base **e** delle tre schermate chiuse:
+
 ```
-banner                             Σ0     +0/+0/+0/+0
-login                              Σ1     -1/+0/+0/+0
-form-01                            Σ60    +29/-16/-7/-8
-form-02                            Σ62    -38/-16/-8/+0
-approfondimento                    Σ132   +19/+58/+52/-3
+banner                             Σ0     +0/+0/+0/+0     ← chiusa
+form-02                            Σ0     +0/+0/+0/+0     ← chiusa
+login                              Σ1     -1/+0/+0/+0     ← chiusa
+form-01                            Σ111   -80/-16/-7/-8   ← aperta, v. schermata-form-01.md
+approfondimento                    Σ119   -6/+58/+52/-3
 form-esito-01                      Σ143   +75/-31/-6/-31
 a01                                Σ151   +20/-20/-30/-81
+cerca                              Σ229   -4/+103/+95/-27
 ```
 
-in coda: `brand` Σ14143, `scheda-default` Σ12540, `home` Σ10957.
+in coda: `brand`, `scheda-default`, `home` — le tre più lontane.
 
 > **Un delta di altezza è un alibi, non un'accusa** — serve a decidere *dove* misurare, mai
 > a emettere il verdetto. Qui serve solo a **ordinare le schermate**, che è l'uso per cui è
