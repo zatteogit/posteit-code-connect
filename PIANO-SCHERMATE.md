@@ -41,9 +41,9 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | 3 | ▸ `form-02` | ✅ | **0 / 0 / 0 / 0** | 10,4 / 7,6 / 4,4 / 5,7 % | **passo 5 completo alle quattro bande**: ogni regione superstite è testo o vettore remoto. Il −1 a md **è stato chiuso il 12/08**: era `trim=true` mai acceso sulla voce intermedia più la discesa di 1,1875 di `vertical-align: middle` (`scratchpad/breadcrumb-riconciliazione.md`) |
 | 4 | ▸ `login` | ✅ | −1 / 0 / 0 / 0 | letto regione per regione | il −1 è la cella del logo, causa scritta |
 | 5 | ▸ `documentale` | ✅ | +0,17 ×4 | 14,8 / 10,7 / 9,1 / 7,6 % | **passo 5 completo alle quattro bande**, da Σ147,6 a **Σ0,8**. Due token che esistevano già (il `margin-top` di `.row-space`, il `margin-bottom` di sezione); la **voce chiusa dell'accordion** era 73 contro 45 per **quattro** ragioni sommate (label `FIXED 128` che andava a capo, interlinea 24 invece di 20, chevron in flusso invece che assoluto, padding e bordo del `.panel` chiuso); la **lista dei file** rifatta con la ricetta Bootstrap (`minWidth` = `col-6`, che era già il numero esatto) e l'equalizzazione resa com'è nel kit, cioè un `min-height` per modo — spento a xs. Residui: antialiasing di testo e 1px sul filetto dei tab, causa scritta |
-| 6 | ▸ `form-privacy` | 🔄 | **−36 / −8 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | Chiusa il 12/08 a **Σ0** col passo 5 completo, **riaperta**: xs e sm si sono mosse dopo (misurate ancora 3057 e 2291 prima di toccare le breadcrumb, quindi la causa è precedente). 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
+| 6 | ▸ `form-privacy` | ✅ | **0 / 0 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | **passo 5 completo alle quattro bande**, da Σ156 a **Σ0**; riaperta e **richiusa in giornata** (`scratchpad/due-regressioni.md`): il −36 a xs era il titolo di `box-message/rack/file` portato a 14/20 per far tornare `documentale`, unico altro consumatore. 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
 | 7 | ▸ `cerca` | ✅ | −3 / **−8** / **−8** / 0 | 18,7 / 17,2 / 11,4 / 6,4 % (senza il segnaposto) | **passo 5 completo alle quattro bande**, da Σ249 a **Σ19**. Il difetto piu' grosso era nella sonda: `ssi_inline.py` buttava `#set`/`#echo` come «direttive innocue» e il titolo della campagna perdeva il tag `<h2>`. Poi `col-md-10 col-md-push-1` applicato gia' a sm (le due variabili c'erano gia'), la lista dei link utili `FIXED 448` invece che `col-sm-6` col wrap, i 33 di coda sotto `campaign-alfa`, il `display-pop` preso da un blocco che non ce l'ha, `.fs-large` a 24/36 fuori da lg, e `fw-semibold` sulle voci. Il segnaposto della Campaign Alfa vale da solo 36-59 % dei blocchi accesi. **Residuo dichiarato**: i −8 a sm e md sono l'impacchettamento dei float, che apre un buco di 8px nella colonna e cambia l'ordine — un wrap per righe non lo esprime, e i due coincidono solo a lg dove le voci sono tutte alte uguale |
-| 8 | ▸ `glossario` | 🔄 | **+47 / −1 / −1 / −1** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa il 12/08 a Σ1,6 (§ in fondo), **riaperta**: il +47 a xs è comparso dopo, e i −1 c'erano già — li nascondeva l'arrotondamento del TSV del kit (1714,84 letto 1715). Da riprendere |
+| 8 | ▸ `glossario` | ✅ | **+0,16 ×4** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa a Σ1,6, riaperta a Σ50 e **richiusa a Σ0,63** (`scratchpad/due-regressioni.md`): a xs le card erano `FIXED` alla soglia di wrap (360 in un contenitore da 390), la barra tab aveva margini tarati a mano invece di `component/tabs/container/margin-bottom`, mancava il `mb-3` del `tab-content`, e a md·lg il `padding-bottom` del `content` era 32 dove il kit dà 40 — nascosto da un +7 che lo compensava. Residuo: la barra tab rende 74 contro 73,84 |
 | 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
 | 10 | ▸ `assistenza-home` | ⬜ | −151 / −61 / −44 / −60 | — | |
 | … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
@@ -476,3 +476,45 @@ su 255, altezze di pagina invariate.
 
 📐 `cerca-spedizioni` ha lo stesso `.map` con `mappa-offline.jpg` e in Figma quel blocco
 **non c'è affatto**.
+
+---
+
+## Le due regressioni, chiuse (12/08) — `scratchpad/due-regressioni.md`
+
+`form-privacy` era tornata a Σ44 e `glossario` a Σ50 **dopo** essere state chiuse. Rimesse a
+**Σ0** e **Σ0,63**; le schermate a delta zero sono ora **sei**.
+
+**`form-privacy`** — il titolo di `box-message/rack/file` era stato portato a 14/20 con la
+motivazione «`.list-file` porta `fs-sm`». La classe è **`fs-small`** (`core.css:407`) e nel
+kit sta su **una pagina sola**: `documentale` (`list-file list-black list-tailback fs-small`,
+5 occorrenze). Le altre 10 occorrenze — form-privacy compresa — rendono **16/24**. I due
+gruppi condividono il main (12 istanze contro 16), quindi la correzione giusta per una
+pagina era sbagliata per l'altra.
+
+> **La verifica che conta non è «il numero è tornato», è «l'altro numero non si è mosso».**
+
+Main rimesso sulla propria ancora; `documentale` tiene `body/small/regular` come override,
+che è ciò che il kit fa (una utility sul `<ul>` di quella pagina). 📐 resta che `documentale`
+usa il componente sbagliato: lì il `.box-rack` sta **dentro** il `<li>`, ed è
+`list/file/item` (**2250:6299**).
+
+> **Una geometria stantia può fermarsi a metà**: due box-rack su tre avevano ricalcolato, il
+> terzo era rimasto a **60**, che con `lineHeight: 24` è impossibile — ed è così che si
+> riconosce. Round-trip `textAutoResize NONE → HEIGHT`, 11 testi su 12 mossi.
+
+**`glossario`** — a xs le card erano `FIXED` a **360** (la soglia di wrap
+`tech/grid/width/content/col-6`) dentro un contenitore da 390, perché avevano un legame su
+**`width`** oltre che su `minWidth`: due card andavano a capo una riga in più.
+
+> **`minWidth` è lo strumento del wrap; `width` è il modo di romperlo.** Il legame era
+> inerte alle altre tre bande, dove `FILL` vince: si è visto solo dove il contenitore è più
+> stretto della soglia.
+
+Poi la barra tab (margini tarati a mano invece di `component/tabs/container/margin-bottom`,
+che esisteva già), il `mb-3` del `tab-content` mai modellato, e — scoperto **perché** le
+correzioni avevano peggiorato md e lg — il `padding-bottom` del `content`, **32 dove il kit
+dà 40** a tutte le bande.
+
+> **Un delta piccolo su una schermata chiusa va scomposto lo stesso.** Il −1 di `glossario` a
+> md era **+7 nella barra tab meno 8 nel padding**: due difetti veri che insieme producevano
+> il numero più innocuo possibile.
