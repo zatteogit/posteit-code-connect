@@ -112,3 +112,20 @@ atto suo, col suo censimento e il suo cancello.
   di distanza dal posto giusto.
 - **Passare alla schermata successiva con regioni ancora accese e non lette.** Una regione
   non letta non è un residuo: è un difetto che non hai guardato.
+
+## Atto aperto: la catena FILL (dal rilievo dell'utente del 12/08)
+
+> *«bisognerebbe creare un frame ("wrapper") fill×hug in modo che l'elemento si adatti al suo
+> contenitore»*
+
+Censite le 200 pagine: **21 famiglie, ~325 istanze** che i consumatori stirano (≥3 istanze,
+≥60% in `FILL`) e che **non hanno nessun figlio `FILL`** — stirarle allarga la scatola e
+lascia il contenuto dov'è. È il bug «testo troncato» in forma generale.
+
+Elenco, meccanismo e criteri di lettura in **`scratchpad/catena-fill.md`**. Non sono 21
+difetti identici: tre sono di allineamento, 145 istanze sono segnaposto immagine da leggere
+contro `ASSET-GRAFICI.md`, e `Embed/Video` potrebbe essere legittimamente fisso.
+
+Ordine: ogni famiglia si corregge **al turno della schermata che la consuma**. Le due che
+meritano un atto proprio, per numero, sono `.building-blocks/media/picture/image
+formato=estesa` (132 istanze) e `abstract/default-12col` (33 su tre bande).

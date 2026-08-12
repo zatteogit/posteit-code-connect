@@ -162,7 +162,14 @@ for (const [nome, path] of pagine) {
           })),
         }
       })
-      await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true })
+      // ⚠ `fullPage` di Playwright ritaglia a `document.documentElement.scrollHeight`,
+      // cioe' ESATTAMENTE la quantita' che sopra abbiamo dimostrato agganciata al
+      // viewport: su una pagina piu' corta della finestra lo scatto esce alto quanto
+      // la finestra, con una fascia vuota in fondo. La correzione era stata applicata
+      // alla MISURA e non all'IMMAGINE — stesso difetto, due portatori. Si ritaglia
+      // all'altezza misurata.
+      await pg.screenshot({ path: join(OUT, `${nome}-${L}.png`), fullPage: true,
+                            clip: { x: 0, y: 0, width: L, height: misure.doc } })
       esito.push({ nome, larghezza: L, fermato, immaginiAZero: zero, ...misure })
       process.stderr.write(`${nome} @${L} h=${misure.doc}\n`)
     } catch (e) {
