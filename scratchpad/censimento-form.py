@@ -8,6 +8,11 @@ for nome, path in righe:
         subprocess.run(['python3', 'tools/ssi_inline.py', path, slug], cwd=ROOT, check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         html = open(os.path.join('kit_posteit_current', slug), encoding='utf-8', errors='replace').read()
+        # ⚠ `ssi_inline` RISOLVE gli include, quindi nel file prodotto il percorso
+        # `includes-da/header/...` non c'e' piu': la direttiva va cercata nel
+        # SORGENTE. Un censimento sul file risolto risponde «nessuna pagina e'
+        # post login» senza fallire.
+        sorgente = open('kit_posteit_current' + path, encoding='utf-8', errors='replace').read()
     except Exception as e:
         out.append({'nome': nome, 'errore': str(e)}); continue
     finally:
@@ -27,6 +32,12 @@ for nome, path in righe:
         'formCheck': c(r'class="[^"]*\bform-check\b'),
         'fieldset': c(r'<fieldset\b'),
         'btnSubmit': c(r'type="submit"'),
+        # POST LOGIN: non e' il percorso del file ne' un elenco a memoria, e' la
+        # TESTATA. Il kit ha include distinti per lo stato loggato
+        # (`navbar-content-default-logged`, `header-content-fedbar-logged`), e
+        # sono quelli a dire che la pagina e' un'attivita' dopo l'accesso.
+        # Si cercano nel documento intero, non nel `main`: la testata sta fuori.
+        'postLogin': 1 if re.search(r'includes-da/header/[a-z0-9_-]*-logged', sorgente, re.I) else 0,
     }
     v['controlli'] = v['input'] + v['select'] + v['textarea']
     out.append(v)

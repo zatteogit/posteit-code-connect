@@ -32,7 +32,7 @@ dichiarato con la sua causa).
 
 ## Stato — 12/08
 
-Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ la schermata contiene un form** (v. «Ordine»)
+Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **● attività post login** (v. «Ordine»)
 
 | # | schermata | stato | Δ altezze xs/sm/md/lg | blocchi 8×8 diversi | note |
 |---|---|---|---|---|---|
@@ -46,7 +46,9 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ la schermata contie
 | 8 | ▸ `glossario` | ⬜ | +13 / −99 / −92 / −91 | — | |
 | 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
 | 10 | ▸ `assistenza-home` | ⬜ | −151 / −61 / −44 / −60 | — | |
-| … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti`, `carte`, `home`, `brand`, `scheda-default` |
+| … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
+| — | ● `appuntamenti-home` | ⬜ | +73 / −510 / −10 / −32 | — | apre la fascia post login |
+| — | ● `profilo` · `bacheca-messaggio` · `myposte-index` | ⬜ | `classifica.py --form` | — | le altre tre post login senza form |
 | — | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
 | — | `approfondimento` | ✅ | 0 / 0 / **−1** / 0 | 14,3 / 9,7 / 14,9 / 7,9 % | **passo 5 completo alle quattro bande**: ogni regione superstite è antialiasing di testo (stesse righe, stessi pixel, peso di rasterizzazione diverso) o il marchio remoto. Il −1 a md è il breadcrumb, causa scritta. Chiusi i tre residui: filetto arancione (`responsive-viewport` `position=start`, verificato a x 383-384 su entrambi i lati), contenuto reale nelle tabelle a due colonne coi valori `text-right`, e il sottotitolo — che non era metrica di testo ma il `container` dell'abstract a **336 invece di 390** |
 | — | le altre 25 senza form | ⬜ | `classifica.py --form` | — | dopo il gruppo `▸`. In testa `a01` (apre le 11 concept), in coda `bacheca-messaggio` e `myposte-index` |
@@ -62,30 +64,45 @@ regioni che per area erano fra le più piccole — ed erano l'unico difetto vero
 
 ---
 
-## Ordine — prima i form, poi la distanza
+## Ordine — tre fasce, poi la distanza
 
-Direttiva dell'utente (12/08): **le schermate che contengono un form (o simili) vengono
-prima.** L'ordine è quindi a due livelli, e si rigenera con
-`python3 tools/gate/classifica.py --form`:
+Direttive dell'utente (12/08): **prima le schermate che contengono un form (o simili)**, e
+**poi le attività «post login», tipo i conti.** L'ordine è quindi a tre fasce, e si
+rigenera con `python3 tools/gate/classifica.py --form`:
 
-1. **gruppo `▸` — con form**: 23 schermate su 50;
-2. **il resto**: 27.
+| fascia | quante | come si riconosce |
+|---|---|---|
+| **▸ con form** | 23 | controlli dentro `<main>` |
+| **● post login** | 4 | testata «logged», e non hanno già un form |
+| il resto | 23 | — |
 
-Dentro ciascun gruppo vale quello di prima, cioè la **distanza dal kit**, dalla più vicina
+Dentro ciascuna fascia vale quello di prima, cioè la **distanza dal kit**, dalla più vicina
 alla più lontana. Non è un ordine estetico: le schermate vicine sono quelle in cui un
 difetto isolato si vede subito, e ogni difetto chiuso su una piccola torna in regalo sulle
 grandi (la sezione Form ne è la prova: `form-02` ha pagato metà di `form-01`).
 
-> **Chi ha il form non si decide a occhio.** Lo dice `scratchpad/censimento-form.json`
-> (prodotto da `scratchpad/censimento-form.py`), che risolve gli include SSI di ogni pagina
-> e conta i controlli **dentro `<main>`**. Contarli sull'intero documento avrebbe risposto
-> «sono tutte form»: testata e piede portano una form di ricerca su tutte e 50. Al gruppo
-> appartengono anche le pagine del funnel che di controlli non ne hanno — `form-esito-01` è
-> l'esito di un form, ed è il «o simili» della direttiva.
+**Nessuna delle due appartenenze si decide a occhio.** Le dice
+`scratchpad/censimento-form.json`, prodotto da `scratchpad/censimento-form.py`:
 
-Le prime del gruppo per numero di controlli sono `form-privacy` (13), `conti` e `carte`
-(11), `cerca-mappa` (10), `form-01` (7), `bacheca` (7): la coda del gruppo è fatta di
-pagine che un form ce l'hanno ma piccolo (una ricerca), e resta ordinata per distanza.
+- **form** — conta i controlli **dentro `<main>`** sugli include SSI risolti. Contarli
+  sull'intero documento avrebbe risposto «sono tutte form»: testata e piede portano una
+  form di ricerca su tutte e 50. Al gruppo appartengono anche le pagine del funnel che di
+  controlli non ne hanno — `form-esito-01` è l'esito di un form, ed è il «o simili».
+- **post login** — non è il percorso del file né un elenco a memoria: è la **testata**. Il
+  kit ha include distinti per lo stato loggato (`navbar-content-default-logged`,
+  `header-content-fedbar-logged`), e sono quelli a dirlo. Sette pagine: `conti`, `carte`,
+  `bacheca`, `profilo`, `myposte-index`, `bacheca-messaggio`, `appuntamenti-home` — le
+  prime tre hanno anche il form, quindi stanno già nella fascia sopra.
+
+> **Un censimento che cerca un include va fatto sul SORGENTE, non sul file risolto.**
+> `ssi_inline` inlinea gli include, e nel file prodotto il percorso
+> `includes-da/header/…-logged` non esiste più: la prima corsa ha risposto «nessuna pagina
+> è post login» senza fallire. Il difetto è lo stesso di sempre — una sonda che non può
+> contraddirti — e si vede solo perché il numero atteso non era zero.
+
+Le prime del gruppo form per numero di controlli sono `form-privacy` (13), `conti` e
+`carte` (11), `cerca-mappa` (10), `form-01` (7), `bacheca` (7): la coda è fatta di pagine
+che un form ce l'hanno ma piccolo (una ricerca), e resta ordinata per distanza.
 
 **Eccezione dichiarata**: quando una correzione tocca un componente condiviso, le pagine che
 lo consumano vanno **ri-misurate subito**, anche se non è il loro turno — altrimenti un

@@ -9,6 +9,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 2
  },
  {
@@ -21,6 +22,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -33,6 +35,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -45,6 +48,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -57,6 +61,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -69,6 +74,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -81,6 +87,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -93,6 +100,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -105,6 +113,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -117,6 +126,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -129,6 +139,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -141,6 +152,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -153,6 +165,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -165,6 +178,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -177,6 +191,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -189,6 +204,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -201,6 +217,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -213,6 +230,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -225,6 +243,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -237,6 +256,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -249,6 +269,7 @@
   "formCheck": 0,
   "fieldset": 3,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 7
  },
  {
@@ -261,6 +282,7 @@
   "formCheck": 13,
   "fieldset": 8,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 13
  },
  {
@@ -273,6 +295,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 2
  },
  {
@@ -285,6 +308,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -297,6 +321,7 @@
   "formCheck": 0,
   "fieldset": 2,
   "btnSubmit": 2,
+  "postLogin": 0,
   "controlli": 5
  },
  {
@@ -309,6 +334,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 1,
   "controlli": 0
  },
  {
@@ -321,6 +347,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 1,
   "controlli": 0
  },
  {
@@ -333,6 +360,7 @@
   "formCheck": 3,
   "fieldset": 1,
   "btnSubmit": 0,
+  "postLogin": 1,
   "controlli": 7
  },
  {
@@ -345,6 +373,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 1,
   "controlli": 0
  },
  {
@@ -357,6 +386,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 1,
   "controlli": 11
  },
  {
@@ -369,6 +399,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 1,
   "controlli": 11
  },
  {
@@ -381,6 +412,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -393,6 +425,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -405,6 +438,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -417,6 +451,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -429,6 +464,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -441,6 +477,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -453,6 +490,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 10
  },
  {
@@ -465,6 +503,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 4
  },
  {
@@ -477,6 +516,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -489,6 +529,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 1
  },
  {
@@ -501,6 +542,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 3
  },
  {
@@ -513,6 +555,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -525,6 +568,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -537,6 +581,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 1,
   "controlli": 0
  },
  {
@@ -549,6 +594,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 3
  },
  {
@@ -561,6 +607,7 @@
   "formCheck": 0,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 3
  },
  {
@@ -573,6 +620,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -585,6 +633,7 @@
   "formCheck": 0,
   "fieldset": 0,
   "btnSubmit": 0,
+  "postLogin": 0,
   "controlli": 0
  },
  {
@@ -597,6 +646,7 @@
   "formCheck": 1,
   "fieldset": 1,
   "btnSubmit": 1,
+  "postLogin": 0,
   "controlli": 3
  }
 ]
