@@ -78,8 +78,13 @@ scala 1 a lg:
 
 ## Da fare per chiudere
 
-1. Scambiare l'icona del `box-advice` con `009a-close-m`.
-2. Rimettere i due intervalli in grassetto nel testo.
+1. **Esporre l'icona del `box-advice`**, non cambiarla nel main. Il kit usa `009a-close-m`
+   **dieci volte** e `003a-error-m` **otto** sulla stessa classe `icon-round-danger`: quindi
+   l'icona è **contenuto di pagina**, non una regola del componente, e il modo giusto è una
+   property `INSTANCE_SWAP` (o uno slot) su `box-message`, con la pagina che sceglie. Oggi il
+   main la incolla dentro, e per questo tutte le pagine mostrano lo stesso glifo.
+2. ~~Rimettere i due intervalli in grassetto nel testo.~~ **Fatto**: 8 nodi (`form-01` e
+   `vol-01`, quattro bande ciascuna), altezze invariate.
 3. Dare a `box-message/default/medium` la banda `md+` (colonna del testo `col-md-9`), oppure
    modellare la riga con `FILL` + bottone in `HUG`, che è la stessa cosa senza una variante in
    più — **da decidere misurando le tre pagine che la consumano** (`form-01`, `vol-01`, `conti`).
