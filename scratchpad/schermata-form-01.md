@@ -76,6 +76,41 @@ scala 1 a lg:
 > produce sei accuse false. Il difetto vero è un altro: quel taglio non basta, perché il kit
 > cambia proporzione a md.
 
+## Passo 5, giro del 12/08 — quattro difetti chiusi a lg (9,15 % → 8,72 %)
+
+**1 · `txt` aveva un `maxWidth: 397` inventato.** La colonna di testo del `box-advice` è
+`FILL grow=1` e restava larga 397 dentro un genitore di 608 · 828 · 834. Non era una
+larghezza congelata: era un **tetto** sul main, `maxWidth` 397 sulle varianti `sm` e 607 su
+quelle `xs`, senza nessuna ancora nel kit (lì la colonna è una frazione di griglia,
+`col-sm-8 col-md-9`, senza tetto). Tolto su **10 varianti**; poi le 6 istanze hanno avuto
+bisogno del giro `FIXED → resize → FILL`, e ora misurano 465 · 685 · 691.
+
+> **Il giro che sblocca una larghezza congelata viene TOSATO dal tetto.** Avevo provato il
+> `FIXED → resize → FILL` mentre `maxWidth` era ancora 397: la `resize` a 691 veniva
+> ricondotta a 397 e il risultato era indistinguibile da un no-op. Prima si toglie il tetto,
+> poi si sblocca. *Quando una scrittura non attecchisce, cerca il vincolo prima di cercare
+> il bug.*
+
+**2 · Il piede era largo 1199 in un frame da 1334.** Un `maxWidth: 1199` (più un `minWidth`
+992) sull'istanza del `Footer`, che i fratelli non hanno. Censito su tutti e 200 i frame.
+
+> **Falso positivo evitato di nuovo, e per la stessa ragione di prima.** Il censimento
+> diceva «49 frame `lg` usano la variante `breakpoint=md`». Il set del piede ha **tre bande**
+> — `xs · sm · md` — quindi `md` *è* «md e oltre»: è la cascata, non un difetto. Il difetto
+> vero era **uno solo**, ed era un tetto d'istanza.
+
+**3 · «Guarda come fare» aveva perso lo stile link.** Nel kit è un `<a>` dentro il
+paragrafo: blu e sottolineato. In Figma era un unico segmento nero. Rimesso con
+`setRangeFills` su una vernice **ri-legata** a `color/interaction/default/label/enabled` — il
+token il cui ruolo è «elemento interattivo: bottoni, link, controlli» — più
+`setRangeTextDecoration`.
+
+**4 · L'icona.** Scambiata con `009a-close-m` su 8 nodi (`form-01` e `vol-01`, quattro bande),
+verificando che il main sia **remoto**. La voce di modello è scritta sul set: l'icona è
+contenuto e vorrebbe una property `INSTANCE_SWAP`, ma una property di set ha **un solo
+default**, quindi legarla farebbe perdere la corrispondenza stato→icona che oggi tiene
+coerenti i 12 consumatori. Va prezzata prima di farla.
+
 ## Da fare per chiudere
 
 1. **Esporre l'icona del `box-advice`**, non cambiarla nel main. Il kit usa `009a-close-m`
@@ -85,10 +120,14 @@ scala 1 a lg:
    main la incolla dentro, e per questo tutte le pagine mostrano lo stesso glifo.
 2. ~~Rimettere i due intervalli in grassetto nel testo.~~ **Fatto**: 8 nodi (`form-01` e
    `vol-01`, quattro bande ciascuna), altezze invariate.
-3. Dare a `box-message/default/medium` la banda `md+` (colonna del testo `col-md-9`), oppure
-   modellare la riga con `FILL` + bottone in `HUG`, che è la stessa cosa senza una variante in
-   più — **da decidere misurando le tre pagine che la consumano** (`form-01`, `vol-01`, `conti`).
-4. Rifare il cancello visivo alle quattro bande e leggere le regioni superstiti una per una.
+3. **La cella del bottone non è una frazione di griglia.** Con `txt` sbloccato la colonna di
+   testo misura 691 a lg dove il kit dà 642 (contenuto 618): la differenza è che nel kit il
+   bottone occupa una cella `col-md-3` larga **214**, mentre in Figma hugga a **143**. Il testo
+   va a capo una parola più tardi. Serve una cella per il bottone che valga 4/12 a sm e 3/12 da
+   md — e Figma non ha le percentuali, quindi la scelta è fra `layoutGrow` proporzionale (da
+   provare: 3 contro 1) e una banda `md` in più sul set.
+4. **Leggere le regioni a xs, sm e md**: finora è stata letta solo `lg`. A xs il diff è 21,1 %,
+   il più alto delle tre schermate lavorate.
 
 ## Residui già nominati, che non tengono aperta la schermata
 
