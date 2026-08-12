@@ -55,3 +55,65 @@ va misurato voce per voce.
 > **La riga dei tab in Figma è 87 a tutte e quattro le bande, il kit la dà 89,84 a xs e
 > 97,84 da sm.** Non è una variante che manca: è una famiglia che non risponde al
 > breakpoint. Da verificare con `scatti.mjs` prima di correggere l'istanza.
+
+## Passo 3, secondo giro — l'accordion, e cinque numeri che erano uno solo
+
+Σ|Δ| **147,6 → 39,6**. Il blocco 3 è ora esatto in ogni sua parte tranne il contenuto
+della pillola dentro la voce aperta.
+
+| pezzo | kit | Figma (ora) |
+|---|---|---|
+| `row` dei tab | 89,84 · 97,84 · 97,84 · 97,84 | 91 · 99 · 99 · 99 → **+1,16, nominato** |
+| `row` del titolo | 44 | **44** |
+| padding del `panel-group` | 16 sopra, 20 sotto | **16 / 20** |
+| voce **chiusa** dell'accordion | 45 | **45** |
+| voce **aperta** | 586,78 · 401,19 · 409,19 · 369,19 | 583,6 · 399,6 · 383,6 · 359,6 |
+
+Il residuo `−3,18 · −1,59 · −25,59 · −9,59` è **tutto** della pillola dentro la voce aperta
+(501,6 · 309,6 · 285,6 · 261,6 contro 504,78 · 311,19 · 311,19 · 271,19): è l'elenco dei
+documenti, contenuto di pagina.
+
+### La voce chiusa era 73, e le ragioni erano quattro
+
+Nessuna delle quattro era «un valore sbagliato»: erano quattro modelli diversi da quello
+del kit, e si sommavano.
+
+1. **La `Label` era `FIXED 128` in tutte e cinque le varianti del main.** Dentro un toggle
+   largo 940 il testo andava a capo: 48 invece di 24, e la voce usciva 73. È la **catena
+   FILL** di `scratchpad/catena-fill.md` in forma pura — il consumatore stira, il contenuto
+   resta fermo. Portata a `FILL`: 24 istanze su due pagine (`documentale` e
+   `scheda-default`), 12 delle quali andavano a capo, e sono le dodici di qui.
+2. **L'interlinea era 24 dove il kit dà 20.** `.panel-group-accordion .panel-heading
+   .accordion-toggle { line-height: 1.25rem }` (`core.css:10682-10685`). Nuovo stile
+   **`component/accordion/toggle`**, copia di `body/medium/bold` con la sola interlinea
+   diversa, legami tipografici della base conservati.
+3. **Il chevron faceva altezza.** Nel kit è un `::after` **assoluto** dentro un `a` con
+   `position: relative`, quindi non partecipa: l'altezza la fa il testo. In Figma era un
+   figlio in flusso alto 24, e con l'etichetta a 20 era *lui* a dettare 24. Portato a
+   `layoutPositioning: 'ABSOLUTE'`, ancorato `MAX`/`CENTER`.
+4. **Il `.panel` chiuso ha padding e bordi che quello aperto non ha**: `1,008` sopra e `2`
+   sotto, più il bordo `1+1` che entrambi hanno. In Figma l'item aveva il solo bordo
+   inferiore. Aggiunto il superiore su tutte le varianti e il padding `1/2` sulle chiuse.
+
+Ricomposto: `1 + 1 + (10+20+10) + 2 + 1 = 45`, il kit al pixel. E la voce **aperta**, che
+del padding non ha nulla, `1 + 40 + corpo + 1`.
+
+> **Quattro difetti che si sommano a +28 non si trovano guardando il numero: si trovano
+> ricostruendo la scala.** Ognuno dei quattro, da solo, sarebbe stato scambiato per una
+> tolleranza; insieme facevano una voce alta il 62 % in più. La scala del kit — bordo,
+> padding, interlinea, e cosa *non* fa altezza — va scritta per intero prima di toccare
+> qualunque valore.
+
+> **Il `padding-bottom` del corpo porta due cose che in CSS stanno su nodi diversi**: i 16
+> del `.panel-body` e il `margin-bottom` della pillola (16 · 24 · 32 · 32). In auto-layout
+> il portatore è uno solo, quindi è una variabile per modo che vale la **somma**:
+> `component/accordion/body/padding-bottom` = 32 · 40 · 48 · 48, con la composizione
+> scritta in descrizione.
+
+> **La Σ è peggiorata due volte prima di migliorare, e ogni volta era una compensazione che
+> se ne andava.** Con le voci chiuse a +28 l'una, il difetto della voce aperta (−51 a md)
+> era invisibile: 65,2 → 83,6 → 131,6 → **39,6**. Il numero di pagina non sa distinguere
+> «ho rotto qualcosa» da «ho tolto il tappo»; solo la scala pezzo per pezzo lo sa.
+
+Effetto collaterale misurato su `scheda-default`, l'altra consumatrice dell'accordion:
+Σ 14.042,8 → **13.982,8** (era più corta, l'accordion è cresciuto).
