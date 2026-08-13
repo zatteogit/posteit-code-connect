@@ -1,0 +1,66 @@
+{
+ "414": {
+  "main > .content:nth-of-type(2)": [
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 290,
+    "w": 414,
+    "h": 606,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel": {
+   "nessuno": true
+  },
+  "main > .content:nth-of-type(2) .content-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-wrap",
+    "id": null,
+    "x": 0,
+    "y": 290,
+    "w": 414,
+    "h": 566,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "main > .content:nth-of-type(2)": [
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 345,
+    "w": 1334,
+    "h": 444,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel": {
+   "nessuno": true
+  },
+  "main > .content:nth-of-type(2) .content-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-wrap",
+    "id": null,
+    "x": 0,
+    "y": 345,
+    "w": 1334,
+    "h": 404,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

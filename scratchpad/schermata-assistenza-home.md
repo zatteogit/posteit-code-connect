@@ -155,67 +155,298 @@ non con una correzione a occhio.
 Restano, con le misure già in questo file: blocco 4 (titolo +38 a xs, card −29/−6), blocco 1
 (−16 / −16 / −8 / −8, Concept A), corpo del blocco 5 (−13,09 / −7 ×3).
 
-## Passo 5 — la card era già giusta, e il difetto era nella mia lettura
+---
 
-La card della griglia del blocco 4 è un'istanza di **`Card/simple/default`**
-(`mode=default, content=related-links`), nel kit `.panel.panel-cards.panel-cards-default`.
+# Ripresa 13/08 — Σ 160,28 → **22,28**
 
-Avevo misurato **220 a xs e 516 a lg** e ci avevo costruito sopra un difetto da −16/+6, con
-tanto di aritmetica che tornava (−16 × 5 card = il −80 della griglia, +6 × 2 righe = il +12).
-Riletta in una call successiva, la stessa card rende **236 e 510**: **i numeri del kit,
-esatti**. Padding interno 16 a xs e 24 da sm, come il kit.
+⚠ La riga sopra («titolo +38 a xs, card −29/−6») era **sbagliata di locus**: il titolo non è
++38 ma **+6**, e la card non è −29 ma **−16 a xs / +6 da sm**. La differenza è che quella
+misura confrontava la scatola del titolo *con i margini* contro il testo *senza*. Rimisurato
+da zero, blocco per blocco.
 
-> **La geometria stantia produce numeri che tornano.** Il −16 per card *moltiplicato per
-> cinque* dava esattamente il −80 della griglia: una coincidenza aritmetica che sembrava
-> conferma. Non lo era — entrambe le quantità venivano dalla stessa lettura stale, quindi
-> concordavano per costruzione. *Due numeri che tornano non si validano a vicenda se
-> vengono dalla stessa lettura*, ed è la stessa regola già scritta per le sonde che
-> condividono il protocollo.
+## Il metodo che ha funzionato: scomporre finché l'aritmetica torna a tutte e quattro le bande
 
-**Il ricalcolo ha reso vere le correzioni del passo 3**, che la lettura non mostrava:
+Ogni difetto qui sotto è stato accettato solo quando la somma delle cause riproduceva il
+delta del blocco **a xs, sm, md e lg insieme**. Dove tornava a tre bande su quattro, la
+causa era un'altra.
 
-| | xs | sm | md | lg | Σ |
-|---|---|---|---|---|---|
-| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
-| letto dopo margine + `sr-only` | −104,28 | −14 | −13 | −29 | 160,28 |
-| **riletto in pulito** | **−2,28** | **−10** | **−9** | **−1** | **22,28** |
+## 1. `content-heading` — il modello giusto esisteva già (11 nodi)
 
-Griglia **1260** a xs e **1068** a lg, card **236** e **510**: tutti i numeri del kit. Il
-Σ160,28 non era lo stato del file — era lo stato di una lettura.
+Il kit: `h2` base **24/36 ls 0,16** (`core.css:301`) e **28/42 ls 0,19** da 1200
+(`:14377`, blocco Pop). In Figma tutti e quattro i titoli indossavano **`heading/large`**
+(28/42 costante) → +6 a xs·sm·md, 0 a lg.
+
+**`heading/medium` risolve già esattamente quella rampa** — 24/36/0,16 a xs·sm·md e, a lg,
+alias verso `Typography Variant`, che in modo **`pop`** (quello pinnato su tutti e quattro i
+frame di pagina) vale **28/42/0,19**. Non c'era niente da costruire: solo da ripuntare.
+
+> **Un token responsive può cambiare *collection* a un breakpoint solo.** La rampa di
+> `heading/medium` non si vede leggendo i suoi valori per modo — a lg il valore è un alias
+> verso un'altra collection, e il numero giusto compare solo risolvendo *nel contesto del
+> nodo che lo consuma*. Chi legge `valuesByMode` e si ferma lì vede «24/36 a tutte e quattro
+> le bande» e conclude che lo stile è sbagliato.
+
+Censimento: solo **15** TEXT su `heading/large` stanno dentro un nodo chiamato
+`content-heading` (11 qui, 4 su `assistenza-chiamaci`); gli altri **249** stanno in
+contenitori con altri nomi. *Il selettore per nome non è una lista di lavoro* — resta aperto
+capire quanti di quei 249 siano `.content-heading` modellati con nomi diversi.
+
+## 2. La card `cards-default-01` — spiega da sola il 100% del blocco 4
+
+Kit **236 · 510 · 582 · 510**, Figma **220 · 516 · 588 · 516**. Tre cause:
+
+| | kit | Figma | Δ |
+|---|---|---|---|
+| sopra il bottone | 8 (`mt-2` sul `.btn-container`) + 8 (`margin-top` del `.btn`, `core.css:9118`) | 8 | −8 |
+| sotto il bottone, **solo xs** | 8 (`.btn-container{margin-bottom:8}`, `core.css:12744`) | 0 | −8 |
+| lista `.list-arrow.list-bordered` | **3** voci, 266·314·266 | **5** voci, 280·328·280 | +14 |
+
+−8−8 = −16 a xs (la lista è `hidden-xs`), −8+14 = +6 da sm. E il blocco 4 è la card
+moltiplicata per il numero di **righe**: 5 a xs (−80), 3 a sm (+18), 2 a md·lg (+12).
+
+### Il margine xs del `.btn-container` aveva già il suo token, mai applicato
+
+`component/button/group/margin` vale **8 / 0 / 0 / 0**: è esattamente
+`@media (max-width:767px){ .btn-container{margin-bottom:8px} }`. Legato al `paddingBottom`
+delle due varianti di `button-group/default` (**158 istanze**). Prova diretta su un contesto
+diverso dalla card: su `home` **tutti i 29 `.btn-container` hanno `margin-bottom: 8px` a 414
+e `0` a 768**.
+
+> **Il margine inferiore del `.btn` invece NON è universale**: su `home` 20 bottoni su 29
+> hanno `margin-bottom: 0` perché stanno dentro `.panel-cards`, che lo azzera
+> (`core.css:9112`). Due 8 che si somigliano e vivono su due elementi diversi — il
+> `.btn-container` e il `.btn` — e che vanno modellati separatamente, perché in un contesto
+> se ne applica uno e nell'altro tutti e due.
+
+### La lista: una famiglia che il set non sa comporre
+
+`.list-arrow.list-bordered li` = padding **12/12/12/21,6**, `margin-top: 0`, bordo superiore
+1px da `.list-bordered`, freccia `::before` **assoluta** (non occupa spazio) —
+`core.css:10913`. In `List/Default` nessuna famiglia la rappresenta: `bordered` non ha la
+freccia (p 18,4/0/0/0), `arrow-large` non ha il bordo (p 4/0/4/0).
+
+Create le due varianti **`family=arrow-bordered, state=first|rest`** di
+`.building-blocks/list/item` — legittime perché `arrow-large` è *già* una composizione
+(`.list-arrow` + `.list-arrow-large`), quindi è la convenzione del set. Poi 5 voci → 3, col
+testo vero del kit.
+
+**Esito: voci 72/121/73 = 266 a sm·lg e 96/145/73 = 314 a md — identiche al kit, punto di
+andata a capo compreso. Blocco 4 a delta 0 su quattro bande.**
+
+## 3. Le card icona — un set che si smentisce da solo
+
+`Card/simple/icon`: le varianti **`CTA-on-title=false`** hanno il titolo su `heading/small`
+(20/30 → 38, il kit), quelle **`=true`** montano `link/default`, la cui etichetta è
+`body/medium/semibold` (16/24 → 32). Il kit dà `.cards-text-heading` a 20/30 *anche quando
+contiene un `<a>`*.
+
+> È il gemello del difetto della barra slim (13/08): **comporre con la famiglia sbagliata non
+> si vede nella struttura, si vede nel corpo del testo.** E l'incoerenza fra fratelli dentro
+> lo stesso set è il segnale più forte, perché non richiede nessun riferimento esterno.
+
+Residuo dichiarato: **0,55 per card**. Il kit misura l'intestazione **30,55** perché l'icona
+inline dentro l'`h3` allunga la *line box*; la scatola di un auto-layout è `max(altezza dei
+figli)` e non può produrre quel mezzo pixel.
+
+## 4. Blocco 1 — `.abstract-advantage`, e due consumatori con utility diverse
+
+Il difetto (−24/−24/−16/−16) era tutto nel `btn-container`: Figma `p 8/8 · 8/0 · 24/0 ·
+24/0`, kit `24/16 · 24/8 · 32/8 · 32/8` (= `mt-3` + margine del `.btn` sopra; margine del
+`.btn` + margine xs del `.btn-container` sotto).
+
+> **La stessa main serve due consumatori con utility diverse**: le pagine concept scrivono
+> `btn-container … mt-3` (16 a tutte le bande), `assistenza-home` scrive `mt-3 mt-md-4`
+> (16 → 24 da md). Corretto il valore **comune** sulla main (`template=base`, pt 24) e
+> lasciata la differenza come override d'istanza a md·lg (32). Il set `boxed` era già
+> giusto: di nuovo, l'incoerenza fra fratelli.
+
+## 5. Blocco 2 — il gap che Figma modella fra le voci e il kit dopo ognuna
+
+−16 costante, in due metà da 8: il `margin-top: 8` della `ul.list-unstyled` e il
+`margin-bottom: 8` dell'**ultimo** bottone. Figma esprimeva 6 gap dove il kit ne ha 7.
+Separata la `ul` dalla `.row.row-space` (che conserva il legame a
+`component/main/row-space/margin-top`), con `paddingTop 8` e `paddingBottom 8`.
+
+## 6. Blocco 6 — di nuovo il titolo, di nuovo con lo stile pronto
+
+La `h2` delle `main-pills` indossava `heading/large` dove esiste
+`component/main-pills/heading`, costruito apposta (24/36 fino a md, alias `pop` a lg). Più
+il distacco h2→elenco: kit **16/16/24/24**, Figma 20 fisso (8 di `paddingBottom` + 12).
+
+## Due trappole nuove, pagate qui
+
+> **Un legame su una main può non arrivare all'istanza per due ragioni diverse, e si
+> distinguono guardando `overrides`.** Il `paddingBottom` del button-group non si vedeva
+> perché la geometria era **stantia**: il valore era già 8 sull'istanza e la scatola
+> renderizzava 44 invece di 52. Il titolo delle card icona non arrivava perché l'istanza ha
+> un **override su `textStyleId`** (nodo `12525:198`, insieme a `fills`). Il primo si scioglie
+> con un giro di ricalcolo, il secondo no: va riscritto su ogni istanza.
+
+> **Il giro di riconciliazione dell'08/08 forzava solo il `primaryAxisSizingMode`, che su un
+> auto-layout `HORIZONTAL` è la LARGHEZZA.** L'altezza di quei frame non è mai stata
+> ricalcolata: `counterAxisSizingMode` `FIXED → AUTO` (sicuro, perché si torna al valore di
+> partenza) ha mosso **147 button-group su 592**. Su un frame orizzontale l'asse da sbloccare
+> è il counter, non il primary.
+
+> **`clone()` di una variante perde i `componentPropertyReferences` dei discendenti.** La
+> property risultava impostata col valore giusto (`componentProperties` lo mostrava) e il
+> TEXT continuava a rendere il default: nessuna delle due letture, da sola, dice che il
+> legame fra property e nodo non c'è più. Si vede solo confrontandole.
+
+> E due già note, ripagate: clonare una variante con uno **SLOT** produce un FRAME
+> (`createSlot()` è metodo del COMPONENT); `swapComponent` **conserva gli override** della
+> main precedente (qui il padding 4/4 al posto di 12/12) e il sizing mode.
 
 ## Stato
 
 | | xs | sm | md | lg | Σ |
 |---|---|---|---|---|---|
-| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
-| corrente | −104,28 | −14 | −13 | −29 | **160,28** |
+| apertura (13/08) | −151,28 | −61 | −44 | −60 | 316,28 |
+| dopo margine + `sr-only` | −104,28 | −14 | −13 | −29 | 160,28 |
+| **dopo questa ripresa** | **−2,28** | **−10** | **−9** | **−1** | **22,28** |
 
-Cause note e misurate, in ordine di peso: **card** (−16 a xs, +6 a lg), **titolo del blocco
-4** (+38 a xs: Figma gli dà 74 a tutte le bande, il kit 36 a xs), **blocco 1** (−16/−16/−8/−8,
-Concept A), **corpo del blocco 5** (−13,09/−7 ×3).
+Blocchi: 1 · 2 · 4 a **delta 0**; 3 e 5 al residuo dichiarato dello 0,55 per card icona;
+6 a −8 a sm·md.
 
+### Che cosa resta, misurato
 
-## Stato — Σ**22,28**, e che cosa resta
+1. **Blocco 6, −8 a sm e md.** Le voci di `.list-tailback.list-arrow-large` hanno nel kit
+   `padding: 4px 12px 4px 40px`; in Figma l'indentazione è 30 (indicatore 24 + gap 6) e non
+   c'è il padding destro di 12. Con 10px di larghezza in più una voce **non va a capo** dove
+   il kit la manda. È la stessa classe del punto 2: una composizione (`list-arrow` +
+   `list-arrow-large` + `list-tailback`) che il set non sa esprimere.
+2. **Il residuo 0,55 per card icona** (b3 −2,19 a xs, b5 −1). Non riproducibile: line box del
+   CSS contro `max(figli)` dell'auto-layout. Dichiarato.
+3. **Il cancello visivo a scala 1** non è stato eseguito: gli scatti del kit
+   (`scratchpad/kit-render/`) sono gitignored e vanno rifatti in un container fresco con
+   `tools/gate/scatta_pagine.mjs --fermo`.
 
-Nessuna scrittura in questo giro: solo letture. Il salto da 160,28 a 22,28 è il ricalcolo
-che ha reso visibili le correzioni già fatte (margine dei blocchi 4-5 e `content-wrap
-sr-only`).
+### Aperto su altre pagine, come conseguenza
 
-Resta poco, e il titolo del blocco 4 è il candidato: rende **68** a xs·sm·md e 74 a lg,
-mentre il kit dà **36 a xs** e 74 a lg. A xs sono +32 su un delta di pagina di soli −2,28,
-quindi **si compensa con altro**: prima di toccarlo va rifatta l'attribuzione dei sei
-blocchi sui numeri nuovi, perché quella del passo 1 è costruita su letture stantie.
+- **~290 istanze di `Card/simple/icon` `CTA-on-title=true`** fuori da `assistenza-home`
+  hanno ancora l'override su `textStyleId` che le tiene a 16/24. Vanno riscritte una per una
+  (la main è già giusta). ⚠ Camminare l'intera page «Pagine di esempio» in un colpo va in
+  **timeout**: si lavora per frame, e gli id dei 200 frame si prendono con una camminata che
+  si ferma al frame.
+- **`assistenza-chiamaci`** ha gli stessi 4 `content-heading` su `heading/large`.
 
-⚠ **Rilievo trovato leggendo la card**: `ul.list-arrow.list-bordered` dentro il pannello è
-larga **574** in un `panel` di 356 a xs — sborda di 218. Non incide sull'altezza, ma è un
-difetto vero.
+## Cancello visivo eseguito — e ciò che ha trovato
 
-⚠ Le **200 altezze vanno rilette in pulito**: se la geometria era stantia qui, può esserlo
-altrove, e la base è stata aggiornata solo sulle quattro bande di questa pagina.
+Scatti del kit rifatti con `node tools/gate/scatta_pagine.mjs --pagine=assistenza-home
+--larghezze=414,768,1024,1200 --fermo` (altezze 4618,28 · 4570 · 4100 · 3924, identiche a
+`kit-altezze.tsv`), frame Figma scaricati e confrontati con `tools/gate/blocchi.py`.
+Materiale in `scratchpad/gate-assistenza-home/`.
 
-## Passo 6 — attribuzione rifatta sui numeri nuovi, e quasi tutto è a zero
+Blocchi 8×8 accesi: **18,7 % a xs**, **11,5 % a lg**. Il numero è alto rispetto alle pagine
+già chiuse (`approfondimento` 14,3 %, `vol-01` 12,7 %) perché la pagina è molto più densa di
+testo, e il diff a blocchi accende ogni glifo antialiasato. **Il valore del cancello qui non
+è stato il numero: sono stati i due difetti che ha nominato.**
 
-L'attribuzione del passo 1 era costruita su letture stantie: rifatta.
+### 1. La numerazione delle card (contenuto)
+
+Il kit numera le cinque card di `content-main` via SSI (`#set var="id" value="_01"`…):
+«Sicurezza online n_01» e «Vedi tutto n_01». In Figma erano tutte «n». Corretto sulle 4
+bande. *Effetto sul diff a blocchi: 18,80 % → 18,69 %.* Praticamente nullo — e questo è il
+dato: **un contenuto sbagliato che non cambia l'impaginazione non si vede in nessuna misura
+aggregata**, né nelle altezze né nella percentuale di blocchi. Si vede solo guardando.
+
+### 2. La freccia che non c'era — un difetto di `link/default`, non di questa pagina
+
+Nel kit il titolo delle card icona è `<h3><a>Lorem <span class="icon">…001b-arrow-forward-m…`
+In Figma la freccia **non si disegnava**, benché l'istanza dichiarasse `Has Icon=true` e
+`Icon Position=trailing` e il nodo `icon-wrap` risultasse `visible: true`.
+
+> **Due portatori della stessa presenza, e solo uno è cablato.** Nella variante
+> `Icon Position=trailing` di `link/default` il wrapper è acceso e legato alla property
+> (`componentPropertyReferences.visible = "Has Icon"`), ma l'**istanza del glifo dentro il
+> wrapper** è `visible: false` **a mano, senza alcun riferimento**. Risultato: chi chiede
+> l'icona in coda riceve una scatola 24×24 vuota. Nella variante `leading` il glifo è acceso,
+> quindi il difetto è invisibile finché non si usa `trailing` — ed è simmetrico al difetto già
+> trovato sull'icona X dell'header, dove il portatore inerte diceva un'altra cosa.
+
+Corretto sulle **4 varianti** del set con una guardia che accende il glifo solo dentro un
+wrapper attivo o pilotato da `Has Icon`. Zero effetto sulle altezze (il wrapper occupava già
+il suo spazio), **+0,02 % sul diff a blocchi**: la misura aggregata non sa distinguerlo dal
+rumore.
+
+> **Un difetto che non muove nessun numero non è un difetto piccolo: è un difetto che nessuna
+> misura poteva trovare.** È la ragione per cui il cancello visivo non è sostituibile dal
+> confronto di altezze, ed è la direttiva dell'utente («è facendo la verifica visiva accurata
+> sulle pagine d'esempio che si trovano gli errori sia nei template sia nei pezzetti che li
+> compongono») verificata una volta di più.
+
+### Il conteggio delle istanze da correggere era sbagliato, e l'ho verificato prima di eseguirlo
+
+Avevo scritto «~290 istanze di `Card/simple/icon` da riscrivere». Passando i **200 frame di
+pagina** uno per uno: **176 istanze, tutte già a `heading/small`**. La correzione della main
+era arrivata ovunque *tranne* alle 24 di `assistenza-home`, le uniche con un override su
+`textStyleId`. Le 312 di `getInstancesAsync` comprendevano le copie sulle board e i doppioni
+dei nodi dentro gli slot — la trappola già scritta, in cui sono caduto in fase di
+*previsione*.
+
+> **Il selettore per nome non trova gli stessi oggetti su pagine diverse.** Le card icona si
+> chiamano `cards-default-icon-NN` dove qualcuno le ha rinominate come l'include, e
+> `Card/simple/icon` (il nome del componente) altrove: un primo giro su 120 frame ha
+> risposto «zero card» ed era il selettore, non il file.
+
+### 3. La freccia era anche mal allineata — e la causa è uno `stretch`
+
+Rilievo dell'utente sul titolo della card **default icon**. Misura al pixel (bbox
+dell'inchiostro, testo e freccia separati sulla banda del titolo):
+
+| | centro testo | centro freccia | scarto |
+|---|---|---|---|
+| kit | 1074,5 | 1074,0 | **−0,5** |
+| Figma, prima | 1073,0 | 1070,5 | **−2,5** |
+| Figma, dopo | 1073,0 | 1073,0 | **0,0** |
+
+> **Un figlio `FILL` non ha una posizione: ha l'altezza del fratello più alto.** L'`icon-wrap`
+> dentro `link/default` è `layoutSizingVertical: FILL`, quindi si stira all'altezza della riga
+> e il glifo si centra lì dentro. Con l'etichetta a **16/24** la riga è 24 e il centro della
+> scatola coincide col centro dell'inchiostro: perfetto. Con l'etichetta a **20/30** — cioè
+> dopo aver corretto lo stile del titolo — la riga diventa 30 e i due centri divergono di
+> 2,5, perché l'inchiostro di Inter non sta al centro della sua line box. **Il difetto non
+> è stato introdotto dalla correzione precedente: è stato scoperto da essa.** Nel kit lo
+> stesso lavoro lo fa `vertical-align: middle`, che si aggancia a `baseline − x-height/2`,
+> cioè all'inchiostro e non alla scatola. Reso con `paddingTop: 5` sul wrapper.
+
+> **Un override di property che cambia variante rompe l'identità dei figli.** Il rientro messo
+> sulla main non arrivava alle istanze di `assistenza-home` e arrivava a quelle di
+> `appuntamenti-home`. La differenza: la card main montava `link/default` nella variante
+> **`leading`** e le pagine la scambiavano a **`trailing`** — che è **un altro COMPONENT**, con
+> altri id di figli, e due fratelli chiamati entrambi `icon-wrap` rendono ambigua la
+> rimappatura per nome. Portata la main su `trailing` (che è anche ciò che dice il kit: nel
+> markup l'icona sta **dopo** il testo), l'override diventa ridondante e l'eredità funziona.
+> Su `assistenza-home` è servito comunque scrivere i 48 nodi, perché l'override
+> `componentProperties` resta.
+
+Effetto sulle altezze: `gamma`, `a04`, `b05`, `serv-online-pagamenti` si muovono, perché
+spostare l'icona da prima a dopo l'etichetta cambia lo spazio del testo e quindi l'andata a
+capo. È il comportamento fedele. `assistenza-home` resta a **Σ 22,28** e le undici pagine
+chiuse a Σ≈0 non si muovono.
+
+---
+
+## Nota di una sessione parallela — e una mia diagnosi da correggere
+
+Questo giro è stato lavorato **in contemporanea da due sessioni** sullo stesso file Figma
+(questa, PR #26, e quella della PR #27 che ha prodotto il testo qui sopra). Le due misure
+concordano sul risultato — Σ**22,28**, blocchi 1 · 2 · 4 a zero — ma una mia conclusione va
+corretta.
+
+> **Avevo attribuito alla «geometria stantia» un cambiamento che era di un'altra sessione.**
+> Avevo letto la card a **220 / 516**, poi a **236 / 510**, e avevo spiegato la differenza
+> con una lettura stale del Plugin API. È una spiegazione plausibile e in questo progetto
+> già vera altre volte — ma qui la causa più semplice è un'altra: **la card è stata corretta
+> mentre la misuravo**. Il file cambiava sotto la sonda.
+>
+> La lezione non è che la geometria stantia non esista: è che **quando due spiegazioni
+> reggono, quella che coinvolge un agente attivo va verificata per prima**, perché è
+> falsificabile in un secondo — basta guardare se qualcun altro sta scrivendo sullo stesso
+> file. Non l'ho fatto, e ho scritto una diagnosi più esotica del necessario.
+
+Resta valida e utile l'attribuzione dei sei blocchi che avevo rifatto sui numeri nuovi,
+perché è indipendente dalla causa:
 
 | blocco | xs | sm | md | lg |
 |---|---|---|---|---|
@@ -228,22 +459,12 @@ L'attribuzione del passo 1 era costruita su letture stantie: rifatta.
 
 † a xs il kit lo rende `0×0` e in Figma è `visible: false`.
 
-> **Il «titolo del blocco 4 a +38» non è un difetto di altezza.** Il blocco 4 è a **zero** a
-> tutte e quattro le bande: il titolo che rende 68 dove il kit dà 36 (a xs) si **compensa
-> dentro il blocco** con la griglia. Resta un difetto di composizione da correggere — due
-> errori che si annullano non sono zero errori — ma non muove il Σ, e va affrontato quando
-> si guardano i pixel, non le altezze.
+E due rilievi che restano aperti, trovati da questo lato:
 
-**L'unico difetto di altezza rimasto è il blocco 6**, `content display-pop`: **−8 a sm e md**
-(326 contro 334, 334 contro 342), zero a xs e lg. Che si presenti solo alle due bande
-centrali è la sua firma, ed è il prossimo lavoro.
-
-I residui di 1 e 2 punti sui blocchi 3 e 5 sono frazioni di metrica di testo.
-
-## Stato — Σ**22,28**
-
-| | xs | sm | md | lg |
-|---|---|---|---|---|
-| pagina Figma | 4616 | 4560 | 4091 | 3923 |
-| kit | 4618,28 | 4570 | 4100 | 3924 |
-| Δ | −2,28 | −10 | −9 | −1 |
+- **Blocco 6** (`content display-pop`): **−8 a sm e md**, zero a xs e lg — kit `.content-wrap`
+  430 · 294 · 302 · 276, Figma 430 · 286 · 294 · 276 (misure in `scratchpad/ah-b6.json`).
+  ⚠ nel kit il `col-md-10 col-md-push-1` di quel blocco è **più alto della riga** a xs e sm
+  (446/430, 318/294) e coincide a md·lg: c'è un margine che sporge, come `.map` su
+  `cerca-mappa` — quindi il confronto va fatto sulla **posizione del blocco successivo**, non
+  sull'altezza dichiarata.
+- `ul.list-arrow.list-bordered` è larga **574** dentro un `panel` di **356** a xs.

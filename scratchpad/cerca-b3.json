@@ -1,0 +1,115 @@
+{
+ "414": {
+  "main > .content:nth-of-type(3)": [
+   {
+    "tag": "div",
+    "cls": "content display-pop",
+    "id": null,
+    "x": 0,
+    "y": 294,
+    "w": 414,
+    "h": 550.97,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(3) .content-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-wrap",
+    "id": null,
+    "x": 0,
+    "y": 294,
+    "w": 414,
+    "h": 550.97,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content-wrap p-0",
+    "id": null,
+    "x": 12,
+    "y": 843.97,
+    "w": 390,
+    "h": 1,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(3) .container": [
+   {
+    "tag": "div",
+    "cls": "container",
+    "id": null,
+    "x": 0,
+    "y": 294,
+    "w": 414,
+    "h": 550.97,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "container",
+    "id": null,
+    "x": 12,
+    "y": 843.97,
+    "w": 390,
+    "h": 1,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "main > .content:nth-of-type(3) .row > div": [
+   {
+    "tag": "div",
+    "cls": "col-sm-12 col-structure",
+    "id": null,
+    "x": 0,
+    "y": 310,
+    "w": 414,
+    "h": 550.97,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12",
+    "id": null,
+    "x": 0,
+    "y": 310,
+    "w": 414,
+    "h": 550.97,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-sm-12",
+    "id": null,
+    "x": 0,
+    "y": 310,
+    "w": 414,
+    "h": 534.97,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-sm-6 col-md-7",
+    "id": null,
+    "x": 12,
+    "y": 843.97,
+    "w": 390,
+    "h": 1,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "main > .content:nth-of-type(3) .panel": {
+   "nessuno": true
+  },
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

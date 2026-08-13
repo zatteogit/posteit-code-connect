@@ -1,0 +1,566 @@
+{
+ "414": {
+  "main > .content:nth-of-type(2) .panel-tile": [
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 28,
+    "y": 342,
+    "w": 358,
+    "h": 199,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 28,
+    "y": 541,
+    "w": 358,
+    "h": 198,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 28,
+    "y": 739,
+    "w": 358,
+    "h": 198,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 28,
+    "y": 937,
+    "w": 358,
+    "h": 198,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile > .panel-heading": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 29,
+    "y": 343,
+    "w": 356,
+    "h": 197,
+    "m": "0/0/0/0",
+    "p": "8/16/8/16"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 29,
+    "y": 541,
+    "w": 356,
+    "h": 197,
+    "m": "0/0/0/0",
+    "p": "8/16/8/16"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 29,
+    "y": 739,
+    "w": 356,
+    "h": 197,
+    "m": "0/0/0/0",
+    "p": "8/16/8/16"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 29,
+    "y": 937,
+    "w": 356,
+    "h": 197,
+    "m": "0/0/0/0",
+    "p": "8/16/8/16"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile .tile-row": [
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 45,
+    "y": 351,
+    "w": 324,
+    "h": 180,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 45,
+    "y": 549,
+    "w": 324,
+    "h": 180,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 45,
+    "y": 747,
+    "w": 324,
+    "h": 180,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 45,
+    "y": 945,
+    "w": 324,
+    "h": 180,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "main > .content:nth-of-type(2) .panel-tile": [
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 24,
+    "y": 390,
+    "w": 720,
+    "h": 147,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 24,
+    "y": 537,
+    "w": 720,
+    "h": 146,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 24,
+    "y": 683,
+    "w": 720,
+    "h": 146,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 24,
+    "y": 829,
+    "w": 720,
+    "h": 146,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile > .panel-heading": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 25,
+    "y": 391,
+    "w": 718,
+    "h": 145,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 25,
+    "y": 537,
+    "w": 718,
+    "h": 145,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 25,
+    "y": 683,
+    "w": 718,
+    "h": 145,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 25,
+    "y": 829,
+    "w": 718,
+    "h": 145,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile .tile-row": [
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 49,
+    "y": 407,
+    "w": 670,
+    "h": 112,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 49,
+    "y": 553,
+    "w": 670,
+    "h": 112,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 49,
+    "y": 699,
+    "w": 670,
+    "h": 112,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 49,
+    "y": 845,
+    "w": 670,
+    "h": 112,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "main > .content:nth-of-type(2) .panel-tile": [
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 42,
+    "y": 400,
+    "w": 940,
+    "h": 94,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 42,
+    "y": 494,
+    "w": 940,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 42,
+    "y": 587,
+    "w": 940,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 42,
+    "y": 680,
+    "w": 940,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile > .panel-heading": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 43,
+    "y": 401,
+    "w": 938,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 43,
+    "y": 494,
+    "w": 938,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 43,
+    "y": 587,
+    "w": 938,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 43,
+    "y": 680,
+    "w": 938,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile .tile-row": [
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 67,
+    "y": 417,
+    "w": 890,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 67,
+    "y": 510,
+    "w": 890,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 67,
+    "y": 603,
+    "w": 890,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 67,
+    "y": 696,
+    "w": 890,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1200": {
+  "main > .content:nth-of-type(2) .panel-tile": [
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 30,
+    "y": 426,
+    "w": 1140,
+    "h": 94,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 30,
+    "y": 520,
+    "w": 1140,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 30,
+    "y": 613,
+    "w": 1140,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "panel panel-tile",
+    "id": null,
+    "x": 30,
+    "y": 706,
+    "w": 1140,
+    "h": 93,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile > .panel-heading": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 31,
+    "y": 427,
+    "w": 1138,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 31,
+    "y": 520,
+    "w": 1138,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 31,
+    "y": 613,
+    "w": 1138,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   },
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": null,
+    "x": 31,
+    "y": 706,
+    "w": 1138,
+    "h": 92,
+    "m": "0/0/0/0",
+    "p": "16/24/16/24"
+   }
+  ],
+  "main > .content:nth-of-type(2) .panel-tile .tile-row": [
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 55,
+    "y": 443,
+    "w": 1090,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 55,
+    "y": 536,
+    "w": 1090,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 55,
+    "y": 629,
+    "w": 1090,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "tile-row flex justify-content-between",
+    "id": null,
+    "x": 55,
+    "y": 722,
+    "w": 1090,
+    "h": 59,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
