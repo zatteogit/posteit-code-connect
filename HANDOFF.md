@@ -78,11 +78,14 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    ripiego: `FILL` (= `align-items: stretch`) + `minHeight` legata a
    `component/hero/picture/b-column-min-height` (= `min-height: 290/356`). La posa chiede una
    **conversione** (+24 in larghezza, −12 sulla x), non una correzione.
-   ⚠ **Difetto vero che ne esce**: `b03` a lg. Il kit le da' `col-sm-5 **col-lg-6**` (582 col
-   gutter, 558 di contenuto); Figma lega `content/col-5` sul main condiviso da tutte e cinque, e
-   la colonna resta stretta di **97px**. Stessa classe di `col-md-10`, ma **per pagina** e non
-   per modo — e la `width` di un FRAME dentro un'istanza non e' sovrascrivibile: chiede un asse
-   variante o un main dedicato. **Da decidere.**
+   ✅ **Il difetto della colonna e' chiuso** (decisione dell'utente: asse variante). Creato
+   l'asse **`colonne`** su `hero/intro` — `5+7` default, `5+6` (a03, a04), `6+6` (b03, b05) —
+   che morde **solo a lg**: a sm e md tutte e dodici le pagine concept sono identiche. La misura
+   ha allargato la voce: serve anche a **`concept=a`** e a **`b05`**, non al solo `b03`.
+   36 confronti su 36 a delta 0; 2 altezze mosse su 200, **entrambe verso il kit**.
+   Diario: [`scratchpad/hero-asse-colonne.md`](scratchpad/hero-asse-colonne.md).
+   ➡ **La posa delle bolle e' ora sbloccata**: contenitore `col-picture` + gutter (+24 in
+   larghezza, −12 sulla x), verticale gia' risolto dal vincolo `MAX`.
 6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
    (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
    blocco campagna, ancora da scomporre.

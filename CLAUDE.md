@@ -2227,3 +2227,33 @@ versi**.
 stretta di **97px**. Stessa classe di `col-md-10` — *una classe Bootstrap con l'infisso di
 breakpoint è un alias per modo* — ma qui la differenza è **per pagina**, e la `width` di un FRAME
 dentro un'istanza non è sovrascrivibile: chiede un asse variante o un main dedicato.
+
+## L'asse `colonne` su `hero/intro`, e la property che `createSlot()` lascia orfana (13/08)
+
+Decisione dell'utente: un asse variante per la colonna di `b03`. Eseguito, e la misura ha
+allargato la voce prima di eseguirla. Dettaglio in `scratchpad/hero-asse-colonne.md`.
+
+Fatti del kit da non ri-derivare, misurati su **12 pagine concept × 3 larghezze**: a **sm e md
+tutte e dodici sono identiche** (310/434 e 401,66/562,33) — **l'asse morde solo a lg**, dove ci
+sono **tre** ripartizioni: `5+7` (default, 8 pagine), `5+6` (**a03, a04** — cambia solo la
+colonna di testo) e `6+6` (**b03, b05** — entrambe). `a05` dichiara `col-lg-7`, che è una
+**ripetizione** del valore di sm, non un cambio.
+
+> **Una riga Bootstrap non deve chiudersi.** Su `a03`/`a04` le colonne fanno 485+582 = 1067 su
+> 1164: restano **97px vuoti**, e non è un errore di misura — le colonne flottano. Un modello che
+> le forzasse a sommare 12 sarebbe più «pulito» e sbagliato.
+
+> **`createSlot()` crea anche una PROPERTY nuova sul set**, e ripuntare poi
+> `componentPropertyReferences` allo slot originale **non la rimuove**: resta orfana. Dopo due
+> riparazioni di clone il set aveva **tre** property `Advantage`, e un consumatore avrebbe visto
+> tre slot. Si trova solo rileggendo `componentPropertyDefinitions` **dopo** aver scritto — non
+> c'è errore, e la resa è identica. Si toglie con `deleteComponentProperty`, previa guardia che
+> nessuno SLOT la citi. (E `slotSettings` **non è una proprietà del nodo SLOT**: sta sulla
+> definizione della property, quindi non va copiata quando si ricostruisce uno slot.)
+
+> **Una guardia su un totale assoluto genera falsi allarmi; quella sulla forma no.**
+> `getInstancesAsync()` ha dato **98** prima di una rinomina e **170** subito dopo, sullo stesso
+> file: il totale dipende da quali page sono caricate, e raddoppia i nodi che vivono nello slot
+> di un'istanza. La guardia `!== 98` ha bloccato la scrittura — giustamente, perché non sapevo
+> perché — ma il controllo che decide è **per variante**, e lì era 98 identico voce per voce.
+> *Quando un totale salta e la ripartizione no, a essere cambiato è il contatore.*
