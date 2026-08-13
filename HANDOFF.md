@@ -83,12 +83,31 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    argomentato** dei float. Diario:
    [`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
 
+7. ~~**`assistenza-home`** (Sigma 22,28)~~ — **chiusa il 13/08**, con Sigma invariato e
+   tre difetti veri corretti che nessuna altezza vedeva: `col-md-10 col-md-push-1` applicato
+   gia' a sm (la pillola rendeva **596 a x=86** invece di **720 a x=24**), il gap fra freccia e
+   testo a 0/6 invece di **4** (`.list-arrow-large.list-tailback` indenta 40 con `::before` a
+   left 12, non 30 con left 0), e `component/main-pills/collection-link/item-min-width` che
+   includeva il **gutter** di 12. Corretta anche la ripartizione fra le due colonne: i float
+   non alternano pari/dispari quando una voce e' alta il doppio. La voce di backlog che
+   descriveva il blocco 6 era sbagliata su tutti e tre i punti. Residui dichiarati: il **−8 di
+   sm·md** (clearing dei float, stessa classe di `cerca`) e lo **0,55 per card icona**.
+   Diario: [`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md).
+
 ## Prossima schermata
 
-`tools/gate/classifica.py --form` (base rigenerata il 13/08) mette in cima alle aperte
-**`assistenza-home`** (Sigma 22,28, delta −2,28 / −10 / −9 / −1), diario gia' avviato in
-[`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md). Dopo di
-lei c'e' un salto a **`a01`** (128) e poi alla famiglia concept.
+`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`a01`**
+(Sigma 128, delta −16 / −16 / −32 / −64), e dopo di lui tutta la famiglia concept fra 278 e
+408. Le dodici schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+
+## Aperti nominati, senza schermata assegnata
+
+- **L'include del piede** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
+  pagine, va misurato al turno di una schermata dove il piede e' il soggetto.
+- **`pills-light-usefull-link-01` su `gamma` e `scheda-default`.** Il kit lo include anche li'.
+  In Figma su `gamma` il blocco usa `col-sm-10 col-sm-push-1` dove il kit dice `col-md-*` e il
+  `main-pills` rende **1164 dentro una colonna di 946**; su `scheda-default` c'e' **solo il
+  titolo**, la lista manca.
 
 ## 0. L'architettura delle collection: decisa ed eseguita (forma A)
 
