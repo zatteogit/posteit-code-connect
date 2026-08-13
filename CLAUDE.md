@@ -1910,3 +1910,63 @@ nessuno.
 > `component/accordion/heading-checked`. Annotati come tali sullo stile stesso. *La
 > descrizione con l'ancora non è igiene: senza, una correzione al tier giusto resta non
 > falsificabile.*
+
+## Il riquadro di `cerca-risultati-luoghi`, e il perimetro che si conta sbagliato (13/08)
+
+Blocco 2 a **delta 0 alle quattro bande** (793·585·373·373, il kit al pixel), celle entro
+**0,04px**; la schermata scende da Σ490 a **Σ206** ed è ridotta a una causa sola. Dettaglio
+in `scratchpad/schermata-cerca-risultati-luoghi.md`.
+
+> **Contare i consumatori di un'ancora non è contare i consumatori della FORMA che vuoi
+> costruire.** `.panel-tile` sta su 5 pagine, e da lì avevo concluso «il componente dedicato
+> si ripaga». Falso: le cinque condividono solo il **guscio** — `.panel-tile` →
+> `.panel-heading` → `.tile-row` → `.tile-col` → `.row.gx-3` — che in Figma **esiste già**
+> (`Tile/Default`); le colonne dentro sono diverse pagina per pagina, e il riquadro-risultato
+> con le sue tre celle sta su **una pagina sola**. Il primo conto avrebbe fatto costruire un
+> componente per un consumatore.
+
+**Fatti del kit da non ri-derivare.** `.panel-tile .panel-heading` è `16px 24px !important`
+(`core.css:5747`) e a xs `8px 16px` (`:6713`) — **asimmetrico**, quindi una variabile sola per
+i quattro lati non può essere fedele: `component/tile/padding` è diventata
+**`component/tile/padding-x`** (16·24·24·24, i suoi valori erano già quelli giusti) ed è nata
+**`component/tile/padding-y`** (8·16·16·16). Il `.panel-heading` porta anche
+`border-bottom: 1px solid transparent` e `border-top: 0` (Bootstrap): **è il pixel che manca
+sempre** — il riquadro è `1+8+180+8+1+1 = 199`, non 198 — reso come stroke a **opacity 0**,
+`INSIDE`, `strokesIncludedInLayout: true` **sullo slot che porta il padding**. E
+`.panel-tile + .panel-tile { border-top: none }` (`:5753`): dal secondo riquadro in poi sono
+198, non 199.
+
+> **Il gutter di una `.row` non chiede sempre la ricetta del margine negativo.** Su `vol-01`
+> serviva sottrarre il gutter dal padding del wrap perché a essere in gioco erano le
+> **proporzioni** delle colonne. Qui il risultato osservabile è solo «le celle stanno a filo
+> del contenuto e distano 16»: si modella con `itemSpacing: 16` su celle a larghezza di
+> **contenuto**, e i bordi esterni tornano da soli. *Prima di riusare una ricetta, chiedi
+> quale vincolo la rendeva necessaria.*
+
+> **Un `<span>` inline alza la line box più del proprio font.** `.form-group` misura **49**
+> dove due righe da 24 farebbero 48: il `.label-like` è 14/24 dentro un blocco 16/24, e la
+> line box prende l'**ascendente del 16** (17,9) col **discendente del 14** (6,85) = **24,75**.
+> Un `paddingBottom: 1` con la causa scritta nel nome del nodo, non un numero misterioso.
+
+> **`getInstancesAsync` sbaglia in entrambe le direzioni, e la camminata no.** Su
+> `Tile/Default` diceva **68 istanze, 64 ghost e 4 vive**; camminando i 200 frame di pagina
+> sono **64 vive su 5 slug** — esattamente le pagine che nel kit hanno `.panel-tile`. Il
+> «112 istanze» che avevo scritto in diagnosi non era di nessuna popolazione reale.
+
+> **Una correzione giusta può allontanare il numero di pagina.** `bacheca`, `conti` e `carte`
+> sono scese di 15 per riquadro e il loro Σ è **peggiorato** — ma il riquadro si è
+> **avvicinato**: su `conti` a lg il kit dà `104/103/103/103/103` e Figma era **116**, ora è
+> **101**. Quelle pagine sono scheletri, e il totale calava perché non le tiene più su una
+> geometria stantia. *Il cancello non è il totale: è l'insieme delle pagine che non devono
+> muoversi* — le 11 chiuse, tutte ferme, e 45 su 50 invariate.
+
+**Aperta e nominata: `.building-blocks/table/row` modella `table-layout: fixed`, il kit è
+`auto`.** Le celle sono tutte `FILL`, cioè **colonne uguali**; nel kit nessuna tabella ha
+colonne uguali, perché `table-layout` non è dichiarato e le larghezze sono **proporzionali al
+contenuto** (sulla tabella CAP: 27,42 / 33,52 / 19,05 / 20,00 %, **costanti alle quattro
+bande**, cioè le larghezze intrinseche `contenuto + 48` di padding). Figma divide lo spazio
+libero in parti **uguali** e `width`/`minWidth`/`maxWidth` **non si scrivono dentro
+un'istanza**: l'unico carrier è una variabile per modo su una **main**, e la main generica ha
+44 istanze su altre tabelle. Il precedente di `approfondimento` (legare le larghezze sulla
+main di `row-bordered`) **non è ripetibile qui**. Le tre variabili sono pronte:
+`component/table/cap/col-{1,2,3}-width`.
