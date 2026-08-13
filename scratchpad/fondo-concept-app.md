@@ -197,3 +197,49 @@ vale per tutte le pagine fatte finora»**. Serve un censimento dei fondi su tutt
 — non dei *valori* (quello è passato) ma dell'**estensione e della pila**: chi dipinge, fin
 dove, e sopra o sotto a cosa. Le due classi di difetto già viste sono esattamente queste, e
 nessuna delle due la vede il cancello delle altezze.
+
+# Le bolle (`.animation-objgroup`) — rilevate, misurate, NON decise
+
+Segnalazione dell'utente: «ci sono pure gli sfondi con le bolle da gestire». Ecco cosa sono,
+misurato, e perché la decisione non è mia.
+
+## Che cosa sono
+
+`core.css:965-1250`. Un contenitore `position:absolute; top:0; left:0; width:100%;
+height:100%` sovrapposto alla banda, con dentro **N `<span>` vuoti** — nessun asset, nessuna
+immagine: sono **quadrati che diventano cerchi animando il raggio**.
+
+- due gruppi: **`animation-01-objgroup`** e **`animation-02-objgroup`**;
+- gli span partono da **`bottom: -150px`**, cioè **fuori dalla banda**, e salgono;
+- colore **`rgba(57,65,70,.3)`**, che in **`.mode-dark`** diventa `rgba(255,255,255,.2)`
+  (e per gli span 3-6 è un `border-color`, non un fondo: sono **anelli**, non dischi);
+- misure e ritardi per figlio (`nth-child`): 80×80 al 25 % con delay 3s, 20×20 al 10 % con
+  delay 2s, ecc.;
+- tre animazioni **`linear infinite` da 25s** che girano insieme: `animate-move-0N` (la
+  salita), `animate-opacity`, `animate-radius` (da quadrato a cerchio).
+
+Sono su **6 pagine, tutte Concept B**: `b01`–`b05` e `menu`.
+
+## Perché non le ho modellate, e cosa serve decidere
+
+**A riposo le bolle non si vedono.** Con le animazioni spente — il protocollo `--fermo`, che
+è quello che rende gli scatti confrontabili — ogni span è a `bottom: -150px`, cioè **sotto la
+banda**: il kit deterministico non ne disegna nessuna. È lo stesso caso già chiuso due volte
+in questo progetto e con la stessa conclusione: *«una transizione fa misurare un fotogramma»*
+e il `@keyframes blink` del pallino `active` dello stepper, **non modellato** perché al 50 %
+è identico a `passed`.
+
+Quindi la domanda non è «come le disegno» ma **quale istante del kit è la verità del file di
+design**, e non è una domanda che si chiude misurando:
+
+1. **non rappresentarle** — coerente col resto del file e col cancello visivo, ma il design
+   perde una cosa che l'utente del sito vede;
+2. **rappresentare un fotogramma dichiarato** (es. t = 12,5s, metà ciclo) — va scelto e
+   scritto nel nome del nodo, altrimenti fra sei mesi nessuno sa perché quelle bolle stanno
+   lì;
+3. **rappresentarle a riposo**, cioè fuori banda — fedele e inutile.
+
+⚠ Se si sceglie la 2, servono **due gruppi × 6 pagine × 4 bande** e il fotogramma va estratto
+dal DOM fermando l'animazione a un tempo fissato (`animation-delay` negativo), non
+guardandolo: i valori intermedi sono tutti plausibili. E `mode-dark` è un **asse**, non un
+override: cambia colore *e* trasforma quattro dischi in anelli.
