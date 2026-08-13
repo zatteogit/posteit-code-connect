@@ -212,3 +212,38 @@ difetto vero.
 
 ⚠ Le **200 altezze vanno rilette in pulito**: se la geometria era stantia qui, può esserlo
 altrove, e la base è stata aggiornata solo sulle quattro bande di questa pagina.
+
+## Passo 6 — attribuzione rifatta sui numeri nuovi, e quasi tutto è a zero
+
+L'attribuzione del passo 1 era costruita su letture stantie: rifatta.
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| 1 · `display-pop concept-a` | **0** | **0** | **0** | **0** |
+| 2 · `content-multiwrap` | 0 † | **0** | **0** | **0** |
+| 3 · `content` | −2,19 | −2 | −1 | −1 |
+| 4 · `content-main` | **0** | **0** | **0** | **0** |
+| 5 · `content-multiwrap` | −1,09 | −1 | −1 | −1 |
+| 6 · `display-pop` | 0 | **−8** | **−8** | 0 |
+
+† a xs il kit lo rende `0×0` e in Figma è `visible: false`.
+
+> **Il «titolo del blocco 4 a +38» non è un difetto di altezza.** Il blocco 4 è a **zero** a
+> tutte e quattro le bande: il titolo che rende 68 dove il kit dà 36 (a xs) si **compensa
+> dentro il blocco** con la griglia. Resta un difetto di composizione da correggere — due
+> errori che si annullano non sono zero errori — ma non muove il Σ, e va affrontato quando
+> si guardano i pixel, non le altezze.
+
+**L'unico difetto di altezza rimasto è il blocco 6**, `content display-pop`: **−8 a sm e md**
+(326 contro 334, 334 contro 342), zero a xs e lg. Che si presenti solo alle due bande
+centrali è la sua firma, ed è il prossimo lavoro.
+
+I residui di 1 e 2 punti sui blocchi 3 e 5 sono frazioni di metrica di testo.
+
+## Stato — Σ**22,28**
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| pagina Figma | 4616 | 4560 | 4091 | 3923 |
+| kit | 4618,28 | 4570 | 4100 | 3924 |
+| Δ | −2,28 | −10 | −9 | −1 |
