@@ -1,0 +1,38 @@
+{
+ "414": {
+  "main .price-value": [
+   {
+    "tag": "span",
+    "cls": "price-value",
+    "id": null,
+    "x": 12,
+    "y": 754,
+    "w": 68.86,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "36px",
+    "lineHeight": "34px"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "main .price-value": [
+   {
+    "tag": "span",
+    "cls": "price-value",
+    "id": null,
+    "x": 574.66,
+    "y": 397,
+    "w": 76.72,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "40px",
+    "lineHeight": "34px"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

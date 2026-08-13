@@ -1,0 +1,14 @@
+{
+ "414": {
+  "main .tile-row .form-control-static,main .tile-title,main .data-title,main .panel-tile p": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "main .tile-row .form-control-static,main .tile-title,main .data-title,main .panel-tile p": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ }
+}

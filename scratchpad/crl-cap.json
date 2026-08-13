@@ -1,0 +1,120 @@
+{
+ "414": {
+  "main > .content:nth-of-type(3) table caption,main > .content:nth-of-type(3) table thead,main > .content:nth-of-type(3) table tbody": [
+   {
+    "tag": "caption",
+    "cls": "",
+    "id": null,
+    "x": 13,
+    "y": 1196,
+    "w": 603.56,
+    "h": 40,
+    "m": "0/0/0/0",
+    "p": "8/0/8/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "8px",
+    "paddingBottom": "8px",
+    "textAlign": "left"
+   },
+   {
+    "tag": "thead",
+    "cls": "",
+    "id": null,
+    "x": 13,
+    "y": 1236,
+    "w": 603.56,
+    "h": 72.5,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "textAlign": "start"
+   },
+   {
+    "tag": "tbody",
+    "cls": "",
+    "id": null,
+    "x": 13,
+    "y": 1308.5,
+    "w": 603.56,
+    "h": 216.5,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "textAlign": "start"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1200": {
+  "main > .content:nth-of-type(3) table caption,main > .content:nth-of-type(3) table thead,main > .content:nth-of-type(3) table tbody": [
+   {
+    "tag": "caption",
+    "cls": "",
+    "id": null,
+    "x": 30,
+    "y": 891,
+    "w": 1140,
+    "h": 40,
+    "m": "0/0/0/0",
+    "p": "8/0/8/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "8px",
+    "paddingBottom": "8px",
+    "textAlign": "left"
+   },
+   {
+    "tag": "thead",
+    "cls": "",
+    "id": null,
+    "x": 30,
+    "y": 931,
+    "w": 1140,
+    "h": 72.5,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "textAlign": "start"
+   },
+   {
+    "tag": "tbody",
+    "cls": "",
+    "id": null,
+    "x": 30,
+    "y": 1003.5,
+    "w": 1140,
+    "h": 216.5,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "textAlign": "start"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
