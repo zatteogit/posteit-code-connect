@@ -243,3 +243,32 @@ design**, e non è una domanda che si chiude misurando:
 dal DOM fermando l'animazione a un tempo fissato (`animation-delay` negativo), non
 guardandolo: i valori intermedi sono tutti plausibili. E `mode-dark` è un **asse**, non un
 override: cambia colore *e* trasforma quattro dischi in anelli.
+
+## E a xs la sagoma non va messa affatto
+
+Terzo rilievo dell'utente, sullo scatto di `form-02` a xs: la sagoma compariva come una
+**fascia azzurra isolata dietro il titolo della card**, perché a xs il blocco è trasparente e
+quindi l'onda non si appoggiava a niente.
+
+Il kit a xs **spegne il pattern**, e lo fa con due regole diverse dentro
+`@media (max-width: 767px)`:
+
+| classi | regola | riga | esito a xs |
+|---|---|---|---|
+| `concept-app` senza `mode-reverse` | `::after { background-image: none !important }` | 12892 | **niente** |
+| `concept-app.mode-reverse` | `::before`/`::after` diventano due forme **trasparenti** rese da una `box-shadow` bianca | 12901-12920 | **non è l'onda** |
+
+Cioè: **nessuna delle quattro pagine disegna l'onda cyan a xs.** Verificato anche dal render
+del kit — campionando `form-02` a 414 su 640 righe della fascia, a x=5 e x=207, **zero pixel**
+`#F2F8FF`. Tolte le 4 sagome a xs (12 restano, a sm·md·lg), altezze invariate.
+
+> **Avevo scritto io stesso l'avvertimento e l'ho ignorato eseguendo.** Nella nota di
+> chiusura precedente c'era «⚠ su `index` e `profilo` il pattern convive con `mode-reverse`,
+> che a xs sostituisce l'onda: va verificato il caso xs» — e poi ho applicato a tutte e
+> quattro le bande lo stesso oggetto. *Un avvertimento scritto nella riga sotto non è una
+> guardia: la guardia è nel codice che scrive, e qui la banda era già un parametro.*
+
+⚠ Resta da modellare, per `index` e `profilo` a xs: le due forme di `mode-reverse` — larghe
+**110 %**, alte 100, `border-radius: 0 0 50% 50%`, ancorate in basso e rese **solo** da una
+`box-shadow` bianca spostata di (−90,+56) e (+180,+56). È la stessa costruzione della sagoma
+ellittica di Concept A, dove «quello che si vede non è l'elemento: è la sua ombra».
