@@ -1,0 +1,139 @@
+# Schermata `cerca-risultati-luoghi` — ciclo per schermata (aperta 13/08)
+
+Scelta con `python3 tools/gate/classifica.py --form`: prima aperta dopo `assistenza-home`.
+**Σ|Δ| 414** — `−196 / −134 / +46 / +38`.
+
+⚠ Sezione **Cerca**: il frame `lg` è a **1200**, non 1334.
+
+Frame: xs `12704:56970` · sm `12704:57007` · md `12704:57044` · lg `12603:28454`.
+
+> Questo file è una **diagnosi completa, non un lavoro a metà**: i tre blocchi sono misurati
+> da entrambi i lati alle quattro bande e ogni delta ha la sua causa. Chi riprende esegue,
+> non indaga.
+
+## Passo 1 — testata e piede combaciano, il difetto è tutto in `main`
+
+| | testata | `main` kit/Figma | piede | **Δ** |
+|---|---|---|---|---|
+| xs 414 | 96 = 96 | 1494 / 1298 | 541 = 541 | **−196** |
+| sm 768 | 108 = 108 | 1336 / 1202 | 443 = 443 | **−134** |
+| md 1024 | 108 = 108 | 1150 / 1196 | 597 = 597 | **+46** |
+| lg 1200 | 108 = 108 | 1184 / 1222 | 597 = 597 | **+38** |
+
+Quarta schermata di fila con questa firma.
+
+## I tre blocchi
+
+Kit `.content` + il suo `margin-bottom`, contro l'altezza Figma (che il `paddingBottom`
+include già).
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| 1 · ricerca (`display-pop`) | **0** | **0** | **0** | **0** |
+| 2 · elenco risultati | **−393** | **−121** | **+91** | **+91** |
+| 3 · CAP + tabella | **+197** | −13 | −45 | −53 |
+
+Il blocco 1 è già esatto a tutte e quattro le bande. Il difetto sta negli altri due, e il
+blocco 2 **cambia segno** perché nel kit si accorcia al crescere della larghezza (853 → 449)
+mentre in Figma cresce (460 → 546).
+
+## Blocco 2 — il riquadro non rifluisce, e la causa è che il riflusso è della GRIGLIA
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| kit `panel panel-tile` (×4) | **199 / 198** | **147 / 146** | **94 / 93** | 94 / 93 |
+| Figma (istanza di `Tile/Default`) | 100 | 116 | 116 | 116 |
+| Δ sui 4 riquadri | −393 | −121 | +91 | +91 |
+
+**I numeri chiudono il blocco per intero**: l'intestazione (`h2.content-heading.mt-0`) è già
+giusta — Figma la rende 36 · 36 · 36 · 42 con `heading/medium`, cioè il kit.
+
+### Anatomia del riquadro nel kit, misurata
+
+`.panel-tile` → `.panel-heading` (padding **8/16 a xs, 16/24 da sm**) → `.tile-row` →
+`.tile-col` → `.row.gx-3` (margine `0 −8`) con **tre celle**:
+
+| cella | contenuto | altezza |
+|---|---|---|
+| `col-xs-12 col-sm-12 col-md-1` | `tile-wrap` p 8/0, `img` 35×43 | **59** |
+| `col-xs-12 col-sm-6 col-md-7` | `p.form-control-static.fw-bold` 24 (mt 4) + `span.label-like` 17 (mb 4) | **53** |
+| `col-xs-12 col-sm-6 col-md-4` | `tile-wrap.p-0` 52 col `.btn-container.mt-2.m-sm-0` | **68** a xs, **52** da sm |
+
+E le tre disposizioni, che sono il cuore del difetto:
+
+- **xs**: le tre celle **impilate** → 59 + 53 + 68 = 180, + padding 16 + bordo 2 = **198**
+- **sm**: l'immagine a **tutta riga**, testo e bottone **affiancati** (entrambi a y 466) →
+  59 + max(53, 52) = 112, + padding 32 + bordo 2 = **146**
+- **md·lg**: **tutte e tre in riga** (tutte a y 417) → max(59, 53, 52) = 59, + padding 32 +
+  bordo 2 = **93**
+
+Il `.btn-container` perde i suoi 8+8 di margine da sm (`mt-2 m-sm-0`): è la ragione per cui
+la terza cella passa da 68 a 52.
+
+### Che cosa c'è oggi in Figma, e perché non basta
+
+Il riquadro è un'istanza di **`Tile/Default`** (`10718:165`, assi `layout` × `expanded`,
+**112 istanze**), un componente generico «campi in riga»: `Content` → `.building-blocks/tile/content`
+→ slot `Fields` con N `tile/field` affiancati. Non ha un asse breakpoint e non ha la forma
+del riquadro-risultato.
+
+> **Il riflusso qui non è del componente: è della griglia Bootstrap dentro di esso.** Le tre
+> celle sono `col-xs-12 col-sm-12 col-md-1` / `col-xs-12 col-sm-6 col-md-7` /
+> `col-xs-12 col-sm-6 col-md-4`, cioè esattamente il caso che la ricetta responsive di
+> `CLAUDE.md` risolve con `HORIZONTAL` + `WRAP` + `minWidth` — non con varianti del
+> componente.
+
+**Perimetro consigliato**: il contenuto del riquadro è autorato nello **slot della pagina**,
+e i quattro frame sono per banda, quindi si può comporre la forma giusta **senza toccare
+`Tile/Default`** e senza disturbare le altre 112 istanze. Sono 4 riquadri × 4 bande.
+⚠ Prima di scegliere, contare quante altre pagine usano il riquadro-risultato con la stessa
+ancora (`cerca-risultati`, `cerca-mappa-risultati` sono candidati): se sono più di una, il
+componente dedicato si ripaga.
+
+## Blocco 3 — due cause, entrambe già nominate
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `p.fs-large` kit | **28** | 36 | 36 | **44** |
+| `p.fs-large` Figma | **72** | 36 | 36 | **36** |
+| Δ | **+44** | 0 | 0 | **−8** |
+| `main-pills` kit | **331** | 329 | 329 | 329 |
+| `main-pills` Figma | **508** | 340 | 316 | 316 |
+| Δ | **+177** | +11 | −13 | −13 |
+
+### 1. `.fs-large` è 20/28, non 24/36
+
+`core.css:418` — `.fs-large { font-size: 1.25rem; line-height: 1.75rem }` (**20/28**), e solo
+**da 1200** dentro `.display-pop` diventa `1.5rem / 2.25rem` (**24/36**, `core.css:14403`).
+In Figma il TEXT indossa `body/large/regular` **24/36 costante**: a xs il testo non entra su
+una riga e va a capo (72 contro 28), a lg è **8 più corto** perché la riga del kit è 44
+(36 + 8 di margine del `<p>`).
+
+> **La rampa esiste già altrove**: `component/abstract/subtitle` è 20/28 a xs·sm·md e alias
+> verso `Typography Variant` a lg, dove vale 24/36 — la stessa forma di `heading/medium`.
+> Ma `.abstract-subtitle` e `.fs-large` sono **due ancore diverse che convergono sugli stessi
+> numeri**, e per la regola di questo progetto restano due token: serve
+> `component/text/fs-large` (font-size 20·20·20·24, line-height 28·28·28·36), non il riuso.
+
+### 2. La tabella: nel kit **scorre**, in Figma cresce
+
+`.table-wrap.table-responsive` ha `overflow-x: auto`, e a xs **la tabella è larga 603,56 in
+una scatola da 390**: scorre in orizzontale e le righe restano di una riga di testo
+(72,5 · 72,5 · 72 · 72 = 329). In Figma la tabella si adatta alla larghezza, quindi le celle
+vanno a capo e il blocco cresce a 508.
+
+> È lo stesso fenomeno già chiuso su `approfondimento` (il viewport della tabella con
+> `component/table/viewport/border-width` e la variante `position=start`): qui va applicato
+> il **ritaglio orizzontale** con la tabella a larghezza intrinseca dentro un contenitore che
+> ritaglia, non una tabella che si adatta.
+
+Il `+11` a sm e il `−13` da md sono il residuo della stessa causa (larghezze di colonna
+diverse), e vanno rimisurati **dopo** aver messo lo scorrimento: non sono una terza causa.
+
+## Ordine di esecuzione consigliato
+
+1. **`.fs-large`** (2 variabili + 1 stile): chiude +44 a xs e −8 a lg, e vale su ogni pagina
+   che usa l'utility.
+2. **Lo scorrimento della tabella**: chiude il grosso del +177 a xs.
+3. **Il riflusso del riquadro**: è il pezzo grande (−393 a xs) e va deciso prima se
+   comporlo per banda sulla pagina o costruire un componente dedicato.

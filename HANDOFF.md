@@ -5,7 +5,35 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 
 > ## 🟢 13/08 notte — STATO ATTUALE, parti da qui
 >
-> **`assistenza-home` è a Σ|Δ| 22,28** (era 316,28 in apertura, 160,28 a inizio ripresa):
+> ### La prossima schermata è **`cerca-risultati-luoghi`**, ed è già DIAGNOSTICATA per intero
+>
+> Σ|Δ| **414** (`−196 / −134 / +46 / +38`). Testata e piede combaciano; il blocco 1 è già a
+> zero. Tutto in `scratchpad/schermata-cerca-risultati-luoghi.md`: i tre blocchi sono
+> misurati da entrambi i lati alle quattro bande e ogni delta ha la sua causa. **Chi riprende
+> esegue, non indaga.** In ordine:
+>
+> 1. **`.fs-large`** è 20/28 (`core.css:418`) e diventa 24/36 **solo da 1200** dentro
+>    `.display-pop` (`:14403`); in Figma è `body/large/regular` 24/36 costante, quindi a xs
+>    va a capo. Serve `component/text/fs-large` (20·20·20·24 / 28·28·28·36) — **non** il
+>    riuso di `component/abstract/subtitle`, che ha la stessa rampa ma un'altra ancora.
+>    Chiude +44 a xs e −8 a lg.
+> 2. **La tabella dei CAP**: nel kit `.table-responsive` **scorre** (tabella 603,56 in una
+>    scatola da 390, righe di una riga sola), in Figma si adatta e cresce. Chiude il grosso
+>    del +177 a xs.
+> 3. **Il riquadro `panel-tile` non rifluisce** — il pezzo grosso (−393 a xs). Kit
+>    199/147/94/94 contro Figma 100/116/116/116, e i numeri chiudono il blocco 2 per intero.
+>    Il riflusso è della **griglia Bootstrap dentro il riquadro**
+>    (`col-xs-12 col-sm-12 col-md-1` / `col-sm-6 col-md-7` / `col-sm-6 col-md-4`), non del
+>    componente: è il caso da `HORIZONTAL` + `WRAP` + `minWidth`. Il contenuto è autorato
+>    nello slot della pagina, quindi si può fare **senza toccare `Tile/Default`** (112
+>    istanze) — ma prima contare se `cerca-risultati` e `cerca-mappa-risultati` usano lo
+>    stesso riquadro, perché allora il componente dedicato si ripaga.
+>
+> ---
+>
+> ### `assistenza-home` è chiusa
+>
+> **Σ|Δ| 22,28** (era 316,28 in apertura, 160,28 a inizio ripresa):
 > −2,28 / −10 / −9 / −1. Blocchi 1, 2 e 4 a **delta zero**; 3 e 5 al residuo dichiarato di
 > **0,55 per card icona**; 6 a −8 a sm·md. Racconto completo, misure e trappole in
 > **[`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md)**.
