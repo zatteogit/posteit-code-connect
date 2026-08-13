@@ -38,6 +38,57 @@ tutte e quattro.
 **Lo stepper è esatto a tutte e quattro le bande**, margine compreso — ed è il secondo
 stepper, costruito il 01/08 (atto 23). Una conferma indipendente che quel lavoro regge.
 
+## Passo 1 chiuso — il padding era legato, e legato al token sbagliato
+
+**Σ 301,63 → 213,63.** Tutte e 6 le varianti di `abstract/vol` (**2935:57382**) legavano
+`paddingTop` **e** `paddingBottom` a **`spacing/padding/lg`**, cioè lo stesso **primitivo**
+costante 24. Due difetti in uno:
+
+1. un **salto di tier** — un componente non consuma primitivi;
+2. il **valore sbagliato** a tre bande su quattro.
+
+> «Legato» non vuol dire «giusto»: si guarda **quale** token, non **se** c'è un token. Un
+> censimento dei letterali non trova niente qui, perché il letterale non c'è.
+
+**Non c'era niente da progettare: i due portatori esistevano già**, e uno era stato creato
+apposta per questo caso.
+
+| | token | valori | regola kit |
+|---|---|---|---|
+| top | `component/abstract/padding-top` (11547:2796) | 24 · 40 · 40 · 40 | `core.css:8658` (`padding: 40px 0`, senza media query) + `:12882` (`24px 0 16px 0` sotto 768) |
+| bottom | `component/abstract/concept/padding-bottom` (13426:38) | 16 · 40 · 40 · 40 | `:13746` cambia il bottom a 32 **solo** per `:not(.concept-a,.concept-b,.concept-app)`, e `vol-01` **è** `concept-app` |
+
+Corretta anche la **descrizione** di `padding-top`, che diceva «senza concept-*»: il
+`:not(concept-*)` distingue solo il **bottom**, il top vale per tutti. Una descrizione che
+sbaglia il perimetro è il difetto che si propaga al prossimo lettore.
+
+Raggio d'azione verificato prima di scrivere: **solo `vol-01`**, alle quattro bande.
+
+> **La previsione dichiarata prima della scrittura è tornata al pixel** — `content-abstract`
+> da `+16/−68/−33/−33` a `+8/−36/−1/−1`, pagina a `−100,91/−60,91/−25,91/−25,91`. Compreso
+> il fatto che **a xs peggiora**: il padding sbagliato di 8 stava compensando un difetto di
+> contenuto di 8. *Una correzione giusta che peggiora un numero non va annullata: va
+> dichiarata.*
+
+## Passo 2, misurato — le tre righe dell'abstract
+
+Il kit costruisce `#content-abstract` con **tre righe**:
+
+| riga | contenuto | xs | sm | md · lg |
+|---|---|---|---|---|
+| 1 | breadcrumb `col-sm-12 hidden-sm hidden-xs` | 0 | 0 | 33 |
+| 2 | `abstract-wrap col-sm-7` (titolo) + `col-sm-5` (prezzo) | 160 (impilate 52+100) | 100 (affiancate 74\|100) | 160 (affiancate 148\|160) |
+| 3 | `col-sm-12` → `.cart-detail` | 36 | 36 | 1 |
+
+Contenuto: kit **196 · 136 · 194 · 194**, Figma **204 · 100 · 193 · 193**.
+
+**Il −36 a sm è la terza riga che in Figma non c'è.** Nel markup il bottone «Mostra
+dettaglio» compare **due volte**: `visible-md visible-lg` dentro la colonna del titolo, e
+`hidden-md hidden-lg` dentro `.cart-detail` nella terza riga. È la coppia
+`hidden-*`/`visible-*`, e Figma ne ha modellato **un ramo solo**.
+
+Restano da spiegare il **+8 a xs** e il **−1 a md·lg**.
+
 ## `content-abstract` — il padding non è responsive e nel kit lo è
 
 Il kit dà **`24/0/16/0` a xs** e **`40/0/40/0` da sm**; Figma ha **`24/0/24/0` a tutte e
