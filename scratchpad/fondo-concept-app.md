@@ -272,3 +272,14 @@ del kit — campionando `form-02` a 414 su 640 righe della fascia, a x=5 e x=207
 **110 %**, alte 100, `border-radius: 0 0 50% 50%`, ancorate in basso e rese **solo** da una
 `box-shadow` bianca spostata di (−90,+56) e (+180,+56). È la stessa costruzione della sagoma
 ellittica di Concept A, dove «quello che si vede non è l'elemento: è la sua ombra».
+
+## Verifica finale a xs, e una voce nuova che ne esce
+
+`form-02` a 414: **nessun pixel `#F2F8FF`** nella fascia, né nel kit né in Figma — la sagoma
+non c'è più su nessuna delle due. Diff a blocchi **13,41 %**, in linea con le altre schermate
+dense di testo a xs (`assistenza-home` 18,7 %).
+
+⚠ **Voce nuova, trovata dal cancello e non dagli sfondi**: la banda `y 16..39` accende 71
+blocchi su tutta la larghezza con **picco 140**, ed è l'**header slim a xs** — il logo
+«Posteitaliane» parte più a sinistra in Figma che nel kit. È la famiglia header, quindi vale
+per tutte le pagine `form` e VOL a xs. Misura del primo inchiostro nel commit.
