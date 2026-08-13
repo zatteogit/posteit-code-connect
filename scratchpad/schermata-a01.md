@@ -185,11 +185,47 @@ Sulle nove pagine toccate: **33.082 → 33.668**. `cerca-risultati` −26 e `a06
 ⚠ Restano da misurare le forme **riga** (a03, b03) e **boxed** (a05, b04, gamma): usano
 famiglie diverse e non sono state guardate.
 
-## Poi: `content-main` di `a01`
+## `content-main`: il titolo, chiuso — e il resto, misurato
 
-Il residuo della schermata, intatto: **−18 / −18 / −26 / −64**. È il secondo blocco, e il
-delta cresce con la larghezza — la causa è probabilmente una griglia che non riflusce come
-il kit.
+`#content-main` è `content-multiwrap`: due `.content-wrap`, più i margini del multiwrap
+(`first-margin-top` 28 e `last-margin-bottom` 32, entrambi già token).
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| wrap 1 (titolo) | 60 | 60 | 60 | 66 |
+| wrap 2 (offerta) | 706 | — | — | 544 |
+| **`#content-main`** | **828** | 684 | 644 | 672 |
+
+### Chiuso: il titolo era `display-pop` a tutte le bande
+
+`.content-heading` dentro `#content-main` rende **24/36 bold ls 0,16** a xs·sm·md e
+**28/42 ls 0,19** a lg — è di nuovo `.display-pop` dentro `@media (min-width: 1200px)`
+(`core.css:14403`), **la stessa regola già pagata su `cerca`**. In Figma era
+`heading/large` (28/42) a **tutte e quattro** le bande, senza il `margin-bottom: 8`, e
+centrato anche a xs dove il kit allinea a sinistra.
+
+Corretti tutti e tre: `heading/medium` a xs·sm·md e `heading/large` a lg (i due stili
+esistevano già coi valori esatti del kit), `paddingBottom` legato a
+**`component/main/heading/margin-bottom`**, allineamento **LEFT a xs**.
+
+Esito verificato: wrap 1 esce **60 · 60 · 60 · 66**, il kit al pixel, e
+**`#content-main` a xs va a 828**, cioè esatto.
+
+> **Quando una regola si ripresenta, il suo costo non è la seconda diagnosi ma la prima
+> ricerca.** `display-pop` a lg è la terza volta in questo ciclo: `cerca`, il main di
+> `main-pills`, e ora il titolo di `content-main`. Vale la pena cercarla *per prima* su
+> qualunque testo 24/36 che in Figma esce 28/42.
+
+### Resta: il wrap 2 (l'offerta)
+
+Kit **706** a xs e **544** a lg, Figma **690** e **486** → −16 e −58. È il blocco delle
+card dell'offerta, non ancora scomposto. Il delta cresce con la larghezza, come tutto
+`content-main`.
+
+## Poi: il wrap 2 di `content-main`
+
+Il residuo della schermata dopo il titolo. Il delta cresce con la larghezza — la causa è
+probabilmente una griglia che non riflusce come il kit.
 
 ---
 
