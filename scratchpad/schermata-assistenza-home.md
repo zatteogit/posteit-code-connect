@@ -154,3 +154,34 @@ non con una correzione a occhio.
 
 Restano, con le misure già in questo file: blocco 4 (titolo +38 a xs, card −29/−6), blocco 1
 (−16 / −16 / −8 / −8, Concept A), corpo del blocco 5 (−13,09 / −7 ×3).
+
+## Passo 5 — la card identificata
+
+La card della griglia del blocco 4 è un'istanza di **`Card/simple/default`**
+(`mode=default, content=related-links`), e nel kit è
+`.panel.panel-cards.panel-cards-default`:
+
+| | kit | Figma | Δ |
+|---|---|---|---|
+| xs | **236** (+ `margin-bottom` 16, padding interno 16) | 220 | **−16** |
+| lg | **510** (+ `margin-bottom` 24, padding interno 24) | 516 | **+6** |
+
+Le **larghezze combaciano** (390 e 364), quindi non è un problema di colonna. E i conti della
+griglia tornano: −16 × 5 card = il **−80** di xs, +6 × 2 righe = il **+12** di lg.
+
+⚠ **`Card/simple/default` è una famiglia condivisa**: prima di toccarla va censito chi altro
+la usa, e la correzione va fatta sul main solo se il kit dà gli stessi numeri anche là. Il
+sospetto da verificare per primo è il **padding interno** — il kit dà 16 a xs e 24 da sm su
+`.cards-wrap.panel-wrap`, ed è la forma che produrrebbe esattamente uno scarto costante per
+card.
+
+## Stato
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
+| corrente | −104,28 | −14 | −13 | −29 | **160,28** |
+
+Cause note e misurate, in ordine di peso: **card** (−16 a xs, +6 a lg), **titolo del blocco
+4** (+38 a xs: Figma gli dà 74 a tutte le bande, il kit 36 a xs), **blocco 1** (−16/−16/−8/−8,
+Concept A), **corpo del blocco 5** (−13,09/−7 ×3).
