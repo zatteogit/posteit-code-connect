@@ -1,0 +1,352 @@
+{
+ "01|1": {
+  "gruppo": "01",
+  "i": 1,
+  "boxW": 80,
+  "boxH": 80,
+  "rot": -86.4,
+  "opacity": 0.65,
+  "radius": "31.4%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 25.0,
+  "dalFondo": -236.03,
+  "dxDaLeft": 177.47,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "01|2": {
+  "gruppo": "01",
+  "i": 2,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 95,
+  "opacity": 0.21,
+  "radius": "46.25%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 10.0,
+  "dalFondo": -212.71,
+  "dxDaLeft": 0.54,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "01|3": {
+  "gruppo": "01",
+  "i": 3,
+  "boxW": 68,
+  "boxH": 68,
+  "rot": 93.5,
+  "opacity": 0.72,
+  "radius": "32.75%",
+  "bordo": "4px/4px/4px/4px",
+  "pct": 35.0,
+  "dalFondo": -378.28,
+  "dxDaLeft": 275.72,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": false
+ },
+ "01|4": {
+  "gruppo": "01",
+  "i": 4,
+  "boxW": 150,
+  "boxH": 200,
+  "rot": -56.67,
+  "opacity": 0.71,
+  "radius": "8px",
+  "bordo": "0px/50px/100px/50px",
+  "pct": 40.0,
+  "dalFondo": 24.92,
+  "dxDaLeft": 184.08,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(0, 0, 0, 0)"
+  },
+  "riempie": true
+ },
+ "01|5": {
+  "gruppo": "01",
+  "i": 5,
+  "boxW": 48,
+  "boxH": 48,
+  "rot": 8.33,
+  "opacity": 0.5,
+  "radius": "41.25%",
+  "bordo": "4px/4px/4px/4px",
+  "pct": 65.0,
+  "dalFondo": -183.1,
+  "dxDaLeft": 205.65,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": false
+ },
+ "01|6": {
+  "gruppo": "01",
+  "i": 6,
+  "boxW": 118,
+  "boxH": 118,
+  "rot": 139.33,
+  "opacity": 0.62,
+  "radius": "39%",
+  "bordo": "4px/4px/4px/4px",
+  "pct": 50.0,
+  "dalFondo": -592.89,
+  "dxDaLeft": 448.11,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": false
+ },
+ "01|7": {
+  "gruppo": "01",
+  "i": 7,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 0,
+  "opacity": 0.85,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 0.0,
+  "dalFondo": -200,
+  "dxDaLeft": 252.5,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "01|8": {
+  "gruppo": "01",
+  "i": 8,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 0,
+  "opacity": 0.85,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 0.0,
+  "dalFondo": -200,
+  "dxDaLeft": 252.5,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "01|9": {
+  "gruppo": "01",
+  "i": 9,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 0,
+  "opacity": 0.85,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 0.0,
+  "dalFondo": -200,
+  "dxDaLeft": 252.5,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "01|10": {
+  "gruppo": "01",
+  "i": 10,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 0,
+  "opacity": 0.85,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 0.0,
+  "dalFondo": -200,
+  "dxDaLeft": 252.5,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)",
+   "light": "rgba(57, 65, 70, 0.3)"
+  },
+  "riempie": true
+ },
+ "02|1": {
+  "gruppo": "02",
+  "i": 1,
+  "boxW": 80,
+  "boxH": 80,
+  "rot": 0,
+  "opacity": 0.5,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 25.0,
+  "dalFondo": -400,
+  "dxDaLeft": 0.0,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|2": {
+  "gruppo": "02",
+  "i": 2,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": -90,
+  "opacity": 0.13,
+  "radius": "46.25%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 10.0,
+  "dalFondo": -715,
+  "dxDaLeft": 0.0,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|3": {
+  "gruppo": "02",
+  "i": 3,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": -115.2,
+  "opacity": 0.66,
+  "radius": "30.2%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 70.0,
+  "dalFondo": -183.31,
+  "dxDaLeft": -3.31,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|4": {
+  "gruppo": "02",
+  "i": 4,
+  "boxW": 60,
+  "boxH": 60,
+  "rot": 140,
+  "opacity": 0.31,
+  "radius": "40.8333%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 40.0,
+  "dalFondo": -586.71,
+  "dxDaLeft": -12.26,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|5": {
+  "gruppo": "02",
+  "i": 5,
+  "boxW": 20,
+  "boxH": 20,
+  "rot": 0,
+  "opacity": 0.5,
+  "radius": "35%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 65.0,
+  "dalFondo": -340,
+  "dxDaLeft": 0.0,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|6": {
+  "gruppo": "02",
+  "i": 6,
+  "boxW": 110,
+  "boxH": 110,
+  "rot": -86.4,
+  "opacity": 0.62,
+  "radius": "31.4%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 75.0,
+  "dalFondo": -313.34,
+  "dxDaLeft": -3.34,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|7": {
+  "gruppo": "02",
+  "i": 7,
+  "boxW": 150,
+  "boxH": 150,
+  "rot": 158.4,
+  "opacity": 0.78,
+  "radius": "26.6%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 35.0,
+  "dalFondo": -212.34,
+  "dxDaLeft": -22.34,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|8": {
+  "gruppo": "02",
+  "i": 8,
+  "boxW": 25,
+  "boxH": 25,
+  "rot": 0,
+  "opacity": 1,
+  "radius": "0px",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 50.0,
+  "dalFondo": 155,
+  "dxDaLeft": 0.0,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|9": {
+  "gruppo": "02",
+  "i": 9,
+  "boxW": 15,
+  "boxH": 15,
+  "rot": -144,
+  "opacity": 0.7,
+  "radius": "29%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 20.0,
+  "dalFondo": -137.98,
+  "dxDaLeft": -2.98,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ },
+ "02|10": {
+  "gruppo": "02",
+  "i": 10,
+  "boxW": 150,
+  "boxH": 150,
+  "rot": 98.18,
+  "opacity": 0.86,
+  "radius": "24.0909%",
+  "bordo": "0px/0px/0px/0px",
+  "pct": 85.0,
+  "dalFondo": -116.27,
+  "dxDaLeft": -9.91,
+  "colori": {
+   "dark": "rgba(255, 255, 255, 0.2)"
+  },
+  "riempie": true
+ }
+}

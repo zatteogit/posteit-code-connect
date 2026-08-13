@@ -2163,3 +2163,40 @@ Seconda metà della voce 3, chiusa. Dettaglio in `scratchpad/censimento-pila.md`
 > Figma **combacia a tutte le bande**. Le dimensioni erano già giuste; il difetto vero — l'ordine
 > — non era nella voce. È la terza volta in questa sessione che una voce ri-misurata cambia causa
 > e raggio d'azione (le altre: il marchio dell'header e le forme di `mode-reverse`).
+
+## Le bolle: come si ferma un fotogramma, e cinque fatti che avevamo sbagliati (13/08)
+
+Decisione dell'utente: **un fotogramma dichiarato**, t = 12,5 s. Misura completa in
+`scratchpad/bolle-fotogramma.md` + `bolle-spec.json`; sonda `scratchpad/sonda-bolle.mjs`.
+⛔ La **posa** è bloccata, per una ragione che vale la pena leggere (in fondo).
+
+> **`animation-delay` negativo non ferma un fotogramma quando ogni pezzo ha il suo ciclo.** Gli
+> span hanno durate diverse (25, 12, 20, 18, 12, 15 s) e ritardi diversi: non esiste un «mezzo
+> ciclo» comune, e ogni span andrebbe sfasato di un valore proprio. Un fotogramma dichiarato è un
+> **tempo di orologio**: si porta ogni animazione a `currentTime = t` sulla **propria** linea
+> temporale con la Web Animations API, che il ritardo lo tiene dentro da sé.
+
+Fatti del kit da non ri-derivare, e cinque correggono quel che c'era scritto: sono **5 pagine,
+non 6** (`b05` non ha nessun `.animation-objgroup`); `animation-02` sta **solo su `b02`**; gli
+span sono **10 e non 6** (il CSS ne stila `nth-child(1..6)`, i quattro in più cadono sulla regola
+base e nel gruppo 01 finiscono **sovrapposti nello stesso punto**); il n. 4 **non è una bolla, è
+un triangolo** (`width:0;height:0` + border-left/right trasparenti e border-bottom solido);
+`nth-child(6)` è **dichiarato due volte** e vince il secondo, quindi la prima regola è **CSS
+morto**. `mode-dark` è vero su b01/b02/menu e falso su b03/b04: l'asse serve **in entrambi i
+versi**.
+
+> **Due invarianti misurati su 5 pagine × 4 bande rendono il modello semplice.** Forma,
+> rotazione, opacità, raggio, bordo e colore sono **costanti** — sono guidati dal tempo, non
+> dalla dimensione (0 span su 20 variano). E la **distanza dal fondo del contenitore è
+> costante**, quindi il verticale in Figma si esprime **esattamente** con un vincolo `MAX`, a
+> ogni banda, **senza un solo numero per modo**. Varia solo `left`, che è una percentuale — e
+> Figma non ha un vincolo «x proporzionale a forma fissa» (`SCALE` scalerebbe anche la forma).
+
+> **Una misura completa non è un lavoro completabile, e dirlo è il risultato.** Tutto il
+> difficile è fatto; il passo che resta è meccanico *a condizione che il contenitore esista*. In
+> Figma **non esiste un nodo con le misure del contenitore** su nessuna delle 5 pagine (cercato
+> con tolleranza ±2/±3 su tutte le bande: zero candidati), perché la colonna immagine di Concept
+> B è modellata con un'altra geometria. Posare le bolle su una scatola di misura diversa le
+> sposta tutte e dieci — `left` è una percentuale di quella larghezza e il `MAX` misura da quel
+> fondo. *Cercare il contenitore e non trovarlo dice che il prossimo lavoro non è «disegnare le
+> bolle» ma «riconciliare la colonna».*

@@ -61,9 +61,17 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
    misura fatta dove i due margini si annullano. Ora 50 pagine su 50 a delta 0, 200 altezze
    ferme. Diario: [`scratchpad/header-marchio-xs.md`](scratchpad/header-marchio-xs.md).
-5. **Le bolle `.animation-objgroup`** (6 pagine Concept B): misurate, **in attesa di decisione**
-   — v. `scratchpad/fondo-concept-app.md`. A riposo non si vedono; serve scegliere se e quale
-   fotogramma rappresentare.
+5. **Le bolle `.animation-objgroup`** — **decisione presa** (utente, 13/08): un **fotogramma
+   dichiarato**, t = 12,5 s. Misura **completa e verificata** in
+   [`scratchpad/bolle-fotogramma.md`](scratchpad/bolle-fotogramma.md) + `bolle-spec.json`.
+   Sono **5 pagine, non 6** (`b05` non le ha), `animation-02` sta **solo su b02**, gli span sono
+   **10 e uno e' un triangolo**, e `mode-dark` serve in entrambi i versi. Due invarianti reggono
+   senza eccezioni: forma/rotazione/opacita'/raggio **costanti** fra pagine e bande, e distanza
+   dal **fondo** costante (cioe' un vincolo `MAX`, senza numeri per modo); varia solo `left`,
+   che e' una percentuale.
+   ⛔ **La posa e' bloccata**: in Figma **non esiste** un nodo con le misure del contenitore
+   (cercato con tolleranza su tutte le bande delle 5 pagine, zero candidati). Dipende dalla
+   **riconciliazione della colonna immagine di Concept B** — che e' il lavoro da fare prima.
 6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
    (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
    blocco campagna, ancora da scomporre.
