@@ -467,3 +467,59 @@ variante `type=header` — che porta la riga a 73 e la tabella a 289.
 
 **49 pagine su 50 invariate** rispetto al passo precedente; le 11 chiuse ferme. Resta il
 cancello visivo (passo 5).
+
+# Passo 5 — il cancello visivo, e i due difetti che nessuna altezza vedeva
+
+Blocchi 8×8 contro il kit renderizzato alla stessa larghezza (`--fermo`):
+**8,44 / 6,25 / 6,43 / 4,85 %** — in linea con le altre schermate chiuse
+(`approfondimento` 14,3/9,7/14,9/7,9). Le altezze erano già a delta zero: entrambi i difetti
+qui sotto **non muovono un pixel**, e li ha trovati solo l'affiancamento.
+
+## 1. Il `clone()` aveva staccato le property, e il difetto si legge solo nel RENDER
+
+Le 16 righe scambiate mostravano **«Etichetta / Valore»**, cioè i default. Due letture, prese
+da sole, dicevano che era tutto a posto: la variante era quella giusta e le property... non
+esistevano. `clone()` di una variante **perde i `componentPropertyReferences` dei
+discendenti** *e* il nuovo set nasce **senza le property di testo**, quindi il mio
+`setProperties` costruiva un oggetto vuoto e non falliva. Ricreate le sei `Cell N` con
+`addComponentProperty` e ricollegati i 18 TEXT, il contenuto vero è entrato in tutte e 16 le
+righe.
+
+> **Un ciclo che scrive solo le chiavi che trova non fallisce mai su un set che non ne ha.**
+> La guardia giusta è sul **numero atteso**: `if (Object.keys(pd).length !== 4) throw`. È la
+> stessa forma di guardia che su `tab/tab` si era rifiutata di eseguire — e qui mancava.
+
+## 2. «Provincia» andava a capo per **0,26px**
+
+La colonna 4 a xs è larga esattamente quanto la sua intestazione (72,74 di contenuto), perché
+a xs la tabella è alla larghezza **intrinseca**. Figma misura «Provincia» in Inter Bold 16 un
+soffio più larga di Chromium, e quel soffio manda il testo a capo: **+24px sulla riga**.
+Arrotondata in su la larghezza xs della tabella, **603,56 → 604,5** — il costo è dichiarato e
+invisibile, perché a xs la tabella è ritagliata a 390 e la sua larghezza non si vede.
+
+> **Una frazione di pixel non è sempre un residuo da nominare e lasciar stare: quando una
+> scatola è dimensionata *esattamente* sul suo testo, la frazione è la differenza fra una
+> riga e due.** La tolleranza vale sulle misure, non sulle soglie di riflusso.
+
+## 3. Il `<strong>` del titolo
+
+`"00044"` è dentro uno `<strong>` (`cerca-risultati-luoghi.shtml:299`) e in Figma era tutto
+Regular. Corretto con `setRangeFontName` sui quattro frame.
+
+## E un falso allarme, chiuso dal pixel
+
+Guardando l'affiancamento della testata avrei giurato che mancasse la **sottolineatura blu di
+«Privati»** nella fedbar. Campionando la colonna x=66: `(0,71,187)` a y 41·42·43 **in
+entrambi**. Il componente era giusto, l'istanza pure — era il ritaglio a 1× troppo piccolo
+per far vedere 3 pixel.
+
+> È la regola già scritta due volte in questo file, e vale anche quando il confronto visivo
+> è **il** cancello: **serve a scegliere dove misurare, non a emettere il verdetto.** Delle
+> tre differenze «viste» in questo passo, due erano vere e una non esisteva.
+
+## Chiusa
+
+**Σ|Δ| 0** — 2131 · 1887 · 1855 · 1889, il kit al pixel. Blocchi 8,44 / 6,25 / 6,43 / 4,85 %.
+Residuo dichiarato: il **segnaposto `ico-pin`** (asset raster del kit assente in libreria, già
+dichiarato come tale su `cerca-mappa`) — è il picco 135–148 nella banda dei riquadri, ed è un
+buco di library da segnalare, non un difetto da correggere qui.
