@@ -122,3 +122,48 @@ regola del progetto vieta di importare asset nel file di libreria), `layoutPosit
 altezza ~110. Serve il campionamento del bordo per **due pattern × quattro bande**, con lo
 stesso metodo di `scratchpad/campiona-ellissi.mjs`. ⚠ E prima di disegnare, decidere se
 `mode-reverse` (che a xs rende **ombre bianche**, non l'onda) chiede una seconda forma.
+
+# Chiusa (13/08): i PNG erano già nella page Asset, e la resa combacia al pixel
+
+Direttiva dell'utente: «per le onde puoi usare tranquillamente i png nel kit (che dovrebbero
+stare pure nella page asset di figma)». **Ci sono davvero**: `bg-pattern-cyan-01` e
+`bg-pattern-cyan-02`, entrambi **3300×800**, nel catalogo della page `Asset`.
+
+> ⚠ Poco prima avevo scritto che non c'erano. Il censimento cercava per espressione regolare
+> e **ne ho letto solo i primi trenta risultati**, che erano tutti `content-abstract-…-pattern-…`:
+> i due nomi giusti stavano più in basso nella stessa lista. *Un elenco troncato che risponde
+> «non c'è» non è una prova di assenza — e la lista la stavo troncando io.*
+
+## Come è modellata
+
+Il CSS è `::after` alto **120**, `bottom: -120px`, `background-position: center bottom`,
+`background-repeat: no-repeat`, `background-size: auto`. Riprodotto senza interpretazioni:
+
+- un frame **larghezza della banda × 120**, `clipsContent: true`, senza fondo,
+  `layoutPositioning: 'ABSOLUTE'` dentro il contenitore del blocco, con
+  **`y` = bordo inferiore del `content-abstract`** (il `bottom: -120px` in Figma è «attaccato
+  sotto», non un offset negativo);
+- dentro, un rettangolo **3300×800 a grandezza naturale** con la vernice immagine, a
+  `x = (larghezza − 3300) / 2` e `y = 120 − 800`. È la traduzione letterale di
+  `center bottom` + `auto`: si vedono le ultime 120 righe, centrate.
+
+Applicata alle **16 bande** (4 pagine × 4): `form-02` con `-02`, `assistenza-recupero-credenziali`,
+`index` e `profilo` con `-01`.
+
+## Verifica
+
+Bordo inferiore dell'azzurro campionato su `form-02` a lg, kit contro Figma:
+
+| x | 0 | 40 | 100 | 180 | 1180 | 1250 | 1333 |
+|---|---|---|---|---|---|---|---|
+| kit | 451 | 452 | 453 | 454 | 438 | 440 | 443 |
+| Figma | **451** | **452** | **453** | **454** | **438** | **440** | **443** |
+
+Sette colonne su sette, **al pixel**. E **200 altezze invariate**: la sagoma è assoluta, non
+occupa spazio — che è esattamente la ragione per cui nessuna misura di altezza poteva
+segnalarne l'assenza.
+
+⚠ Resta da guardare: su `index` e `profilo` il pattern convive con **`mode-reverse`**, che a
+xs sostituisce l'onda con due pseudo-elementi resi solo da una `box-shadow` bianca
+(`core.css:12901-12920`). Qui l'onda è stata messa a tutte e quattro le bande: va verificato
+il caso xs di quelle due pagine contro il kit.
