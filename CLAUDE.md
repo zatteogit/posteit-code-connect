@@ -1852,3 +1852,29 @@ Dettaglio in `scratchpad/schermata-assistenza-home.md`. Fatti da non ri-derivare
 > «zero card» ed era il selettore, non il file. Corollario già noto ma ripagato: una voce di
 > backlog con un numero dentro (**«~290 istanze da riscrivere»**) va **ri-censita prima di
 > eseguirla** — erano 176, e già tutte corrette.
+
+## La catena è TEXT → stile → variabili, e `boundVariables` non lo dice (13/08)
+
+Regola dell'utente, da tenere davanti: **i testi devono essere associati a uno stile, e da lì
+alle variabili**; e **la variante `pop` scatta solo su alcune variabili e solo nel modo `lg`
+di `Responsive`**.
+
+> **`node.boundVariables` di un TEXT elenca anche i legami che gli arrivano DALLO STILE**, in
+> forma di array per segmento, e sembrano suoi. Il test che discrimina è confrontare gli
+> **id** con quelli dello stile: se coincidono non c'è nessun override. Leggendo solo il nodo
+> avevo concluso che 101 TEXT avessero legami propri che scavalcavano lo stile — falso, e la
+> conclusione avrebbe prodotto una passata di «pulizia» su 101 nodi sani.
+
+> **Il difetto stava una variabile più in là, e la sua descrizione lo diceva.**
+> `typography/body/{size,line-height}/large` aliasava **direttamente** `variant/body/…` in
+> `Typography Variant`, che vale 24/36 in `pop` a **tutte e quattro** le bande; il gemello in
+> `Responsive` — `semantic/typography/body/…/large`, con la rampa **20·20·20·24** e
+> **28·28·28·36** — esisteva già e non lo consumava nessuno. La descrizione della variabile
+> prometteva esattamente il comportamento mancante («alias al gemello in Responsive: default
+> 20; **pop a lg → 24**»). *Quando una descrizione promette una rampa che il valore non ha,
+> il gemello di solito esiste: cercalo prima di crearne uno.*
+
+> **Cambiare un token aggiorna i TEXT e lascia stantie le scatole sopra.** La pagina non si
+> muoveva di un pixel col testo già corretto. La forma economica è raccogliere le **catene di
+> antenati dei soli nodi legati** e fare il round-trip su quelle — 2 chiamate per 200 frame —
+> non ricalcolare gli alberi interi, che va in timeout.

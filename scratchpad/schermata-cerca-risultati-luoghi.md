@@ -109,11 +109,10 @@ In Figma il TEXT indossa `body/large/regular` **24/36 costante**: a xs il testo 
 una riga e va a capo (72 contro 28), a lg è **8 più corto** perché la riga del kit è 44
 (36 + 8 di margine del `<p>`).
 
-> **La rampa esiste già altrove**: `component/abstract/subtitle` è 20/28 a xs·sm·md e alias
-> verso `Typography Variant` a lg, dove vale 24/36 — la stessa forma di `heading/medium`.
-> Ma `.abstract-subtitle` e `.fs-large` sono **due ancore diverse che convergono sugli stessi
-> numeri**, e per la regola di questo progetto restano due token: serve
-> `component/text/fs-large` (font-size 20·20·20·24, line-height 28·28·28·36), non il riuso.
+> ⚠ Nota scritta in diagnosi e **superata dall'esecuzione**: qui avevo proposto di creare
+> `component/text/fs-large`. Non serviva — il token giusto (`typography/body/…/large`)
+> esisteva già ed era solo mal collegato. *Prima di proporre un token nuovo, risolvi quello
+> che il nodo consuma già.*
 
 ### 2. La tabella: nel kit **scorre**, in Figma cresce
 
@@ -142,11 +141,21 @@ diverse), e vanno rimisurati **dopo** aver messo lo scorrimento: non sono una te
 
 # Esecuzione, passo 1: `.fs-large` — il gemello esisteva e non era collegato
 
-Il TEXT non prendeva il corpo dallo stile (`body/large/regular`, che vale **20/28**): aveva
-**legami propri** su `fontSize`/`lineHeight` verso `typography/body/size|line-height/large`.
-E quel token semantico **aliasava direttamente `variant/body/…`** in `Typography Variant`,
-che vale 24/36 in `pop` **a tutte e quattro le bande** — mentre il kit passa a 24/36 solo da
-1200 (`core.css:418` e `:14403`).
+La catena è ed era quella giusta — **TEXT → stile → variabili**: il nodo indossa
+`body/large/regular` (un solo segmento, `getStyledTextSegments` lo conferma) e lo stile lega
+`typography/body/{size,line-height}/large`. Il difetto stava **una variabile più in là**:
+quel token semantico **aliasava direttamente `variant/body/…`** in `Typography Variant`,
+che vale 24/36 in `pop` **a tutte e quattro le bande** — mentre la variante `pop` deve
+scattare **solo nel modo `lg` di `Responsive`**, ed è quello che il kit dice
+(`core.css:418` base 20/28; `:14403` 24/36 solo da 1200).
+
+> ⚠ **Prima avevo scritto che il nodo aveva «legami propri» che scavalcavano lo stile: è
+> falso.** `node.boundVariables` di un TEXT elenca anche i legami che gli arrivano **dallo
+> stile**, in forma di array per segmento, e sembrano suoi. Il test che discrimina è
+> confrontare gli **id** con quelli dello stile: se coincidono — come qui, tutti e cinque i
+> campi — non c'è nessun override e non c'è niente da ripulire sul nodo. È la trappola che
+> la skill descrive («a per-node reading can be the carrier above showing through»), e ci
+> sono cascato leggendo `boundVariables` senza confrontarlo con lo stile.
 
 > **La descrizione della variabile dichiarava il comportamento giusto e il valore non ce
 > l'aveva**: «⚠ Varia, ma dal nome non si vede: alias al gemello in Responsive (default 20;
