@@ -203,11 +203,8 @@ alberi interi — che va in timeout.
 ## Restano, in ordine
 
 1. **La tabella dei CAP** (+153 a xs, −45 da md): nel kit `.table-responsive` scorre.
-2. **Il riflusso del `panel-tile`** (−393 a xs): il pezzo grosso. ⚠ **Il conto è cambiato**:
-   il riquadro sta su **5 pagine** del kit (`cerca-risultati-luoghi` 4, `bacheca` 2,
-   `conti` 5, `carte` 5, `posteid` 6) più 2 include — quindi **il componente dedicato si
-   ripaga**, e comporlo per banda sulla singola pagina sarebbe il lavoro pagato cinque volte.
-   Prima di costruirlo, verificare che le cinque pagine usino la **stessa** anatomia interna.
+2. **Il riflusso del `panel-tile`** (−393 a xs): il pezzo grosso. ⚠ **Il conto è cambiato due
+   volte** — v. «Il perimetro del riquadro» qui sotto, che è la versione buona.
 
 # Esecuzione, passo 2: la tabella dei CAP — md e lg chiusi, e dove NON può stare il legame
 
@@ -262,3 +259,29 @@ Per blocco: **b1 0/0/0/0**, b2 −393/−121/+91/+91, **b3 +181/+23/−1/−1**.
 > Σ sale ancora, e la ragione è sempre la stessa: il blocco 3 non compensa più il blocco 2.
 > A md e lg il numero di pagina (**+90**) è ormai **esattamente il riquadro** (+91 meno il
 > mezzo pixel): la schermata è ridotta a una sola causa aperta su due bande su quattro.
+
+# Il perimetro del riquadro: le cinque pagine condividono il GUSCIO, non le colonne
+
+Verificato prima di costruire, ed è la verifica che ha **rovesciato la mia raccomandazione**
+del passo 1. `.panel-tile` compare su 5 pagine più 2 include, ma ciò che condividono è solo
+la scatola esterna — `.panel-tile` → `.panel-heading` → `.tile-row` → `.tile-col` →
+`.row.gx-3`. **Le colonne dentro sono diverse pagina per pagina:**
+
+| pagina / include | celle della `.row.gx-3` |
+|---|---|
+| `cerca-risultati-luoghi` (×4) | `col-xs-12 col-sm-12 col-md-1` · `col-xs-12 col-sm-6 col-md-7` · `col-xs-12 col-sm-6 col-md-4` |
+| `conti` · `carte` (×5 ciascuna) | `col-xs-12 col-sm-12 col-md-6` · N × `col-xs-6 col-sm-4 col-md-2` |
+| `bacheca` (×2) | `col-xs-12 col-sm-8 col-md-3` · `col-xs-12 col-sm-10 col-md-5` · `col-xs-12 col-md-1`, più un `tile-col-addon` |
+| `posteid` (×6) | `container-spid`, celle proprie |
+| `pills-light-genericform-tile.html` | 4 celle (`col-md-1` · `col-md-6` · `col-md-2` · `col-md-3`) + `tile-col-addon` — e l'include è **solo-demo**: lo usa la sola `ui-elements-applicative-components.shtml` |
+
+**Il riquadro-risultato con le sue tre celle sta su UNA pagina sola.** Quindi il componente
+dedicato non si ripaga: le tre celle si compongono **per banda nello slot della pagina**, che
+è esattamente ciò che la ricetta responsive di `CLAUDE.md` prescrive (`HORIZONTAL` + `WRAP` +
+`minWidth`), e non tocca nessuna delle 112 istanze di `Tile/Default`.
+
+> **Contare i consumatori di un'ancora non basta: bisogna contare i consumatori della FORMA
+> che si vuole costruire.** «5 pagine usano `.panel-tile`» è vero e non c'entra niente col
+> lavoro: quelle cinque pagine condividono un guscio che in Figma **esiste già**
+> (`Tile/Default`), e ciò che va costruito — le tre celle e il loro riflusso — non lo
+> condivide nessuno. Il primo conto avrebbe fatto costruire un componente per un consumatore.

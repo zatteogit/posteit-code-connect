@@ -2190,3 +2190,14 @@ executable to run», che si legge come un guasto e non come una dipendenza manca
 
 La skill `figma-code-sync` è versionata in `.claude/skills/figma-code-sync/`. È una
 **copia** di quella a livello utente: se la modifichi qui, l'originale non lo sa.
+
+## Segnalazione utente aperta (13/08)
+
+**Il fondo azzurrino delle pagine `form`** — da controllare. Rilievo dell'utente durante il
+giro su `cerca-risultati-luoghi`, non ancora indagato. Contesto utile in `CLAUDE.md`: il
+fondo del documento e' `#FDFDFD` (`core.css:7544`) e **tutta la sezione Form** era fra i 44
+frame *senza* fondo, dove passava la tela; ora portano `color/display/surface/page`. Il
+sospetto naturale e' quindi un fondo che non e' quello della pagina ma di un contenitore
+(`.panel-body` di `.panel-tile` espanso e' `#f2f8ff`, e `.fedbar` pure `#F2F8FF`): va
+misurato dal DOM su `form-01`, `form-02`, `form-privacy`, `form-esito-01` prima di toccare
+qualunque token.
