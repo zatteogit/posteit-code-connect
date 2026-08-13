@@ -3,23 +3,59 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## 🟢 13/08 — STATO ATTUALE, parti da qui
+> ## 🟢 13/08 sera — STATO ATTUALE, parti da qui
 >
-> **La prossima schermata è `vol-01`** (Σ301,63), e lo dice `python3 tools/gate/classifica.py
-> --form`. Non fidarti dei segnalibri scritti nei documenti: il 13/08 questo file diceva «in
-> corso: `a01`» e la tavola STATO sul canvas diceva «la prossima è `form-privacy`», ed erano
-> **vecchie tutte e due** — `form-privacy` è a **Σ0**, e `a01` sta in terza fascia.
+> **La prossima riga è `assistenza-home`, ed è già aperta a metà** (Σ316,28 → **160,28**).
+> Le misure per finirla sono già in `scratchpad/schermata-assistenza-home.md`: non serve
+> rimisurare, serve eseguire. Conferma comunque l'ordine con
+> `python3 tools/gate/classifica.py --form` **dopo** aver rigenerato la base
+> (`tools/gate/dump_altezze.js` in `use_figma` → `scratchpad/ciclo-schermate/grezzo/figma.tsv`
+> → `python3 tools/gate/monta_altezze.py`).
 >
-> **Prima di scegliere, rigenera la base**: era compilata a mano e stale su quattro pagine.
-> `tools/gate/dump_altezze.js` in `use_figma` → `scratchpad/ciclo-schermate/grezzo/figma.tsv`
-> → `python3 tools/gate/monta_altezze.py`.
+> ### Che cosa resta su `assistenza-home`, in ordine di peso
 >
-> **Chiuso il 13/08**: lo spec prezzo di `a01` rende **102 alle quattro bande** (l'invariante
-> del kit) — contenuto segnaposto su tre bande, filetto acceso a sm dove il kit lo dà da 992,
-> e un `border` largo 32 in `FILL` tenuto lì da un `minWidth`/`maxWidth` **non scrivibile da
-> dentro un'istanza**. Lezioni in `CLAUDE.md`, dettaglio in `scratchpad/schermata-a01.md`.
-> Le 200 altezze di pagina non si sono mosse, `gamma` compresa. `a01` resta aperta su
-> `content-main` (−18 / −18 / −26 / −64) ed è **parcheggiata**.
+> 1. **Blocco 4** (`content-main`). A xs il totale −74 **nasconde due difetti di segno
+>    opposto**: il titolo `h2.content-heading` è 74 in Figma a tutte le bande mentre il kit
+>    lo dà **36 a xs** e 74 solo da lg (+38), e la griglia rende 1180 dove il kit dà 1260
+>    (−80, cioè **29 per card** su cinque). *Chi corregge sul totale ne aggiusta uno e
+>    peggiora l'altro.* La griglia è già `WRAP` coi gap giusti: sbaglia l'altezza della card
+>    (223 contro 252 a xs, 528 contro 534 a lg). **Prima di scrivere**: stabilire che cos'è
+>    quella card (quale famiglia) e se i 29 vengono dal contenuto o da un padding.
+> 2. **Blocco 1**, −16 / −16 / −8 / −8: è un Concept A (`display-pop concept-a`), e vale il
+>    fatto già noto — da sm la colonna dell'immagine è alta 1px.
+> 3. **Corpo del blocco 5**, −13,09 / −7 ×3.
+>
+> ### Chiuse in questa sessione
+>
+> - **`vol-01`** → Σ3,63. Blocco prezzo del carrello portato a istanza di
+>   `advantage-detail-spec`; `.text-emphasis` era già l'asse `color=accent`, inutilizzabile
+>   perché le varianti chiamavano i nodi con altri nomi (gli override sopravvivono **per
+>   nome**). Poi le colonne di `box-message` (Bootstrap divide la **riga**, non il contenuto:
+>   `wrap` a 44 + 12/12 per colonna) e i `panel-pills` con la **width legata** a
+>   `tech/grid/width/content/col-10`, per cui il `FILL` non reggeva.
+> - **`cerca-mappa`** → Σ0,06. La legenda **c'era**: a dire il contrario era una mia sonda
+>   ferma a profondità 5 proprio sul nodo che esaminava. I difetti veri: `NO_WRAP`, gap 24
+>   invece di 28,5, segnaposti 24×24, testo a `#000000`. Il residuo −5,02 era
+>   `padding: 3px 0` su `.slick-list`.
+> - **Header**: l'icona X passa da `base/009a-close-small` (ghost) a `Property 1=009a-close-m`
+>   del set `dettaglio`, e le etichette della **barra slim** da `component/button/label/xs`
+>   (14/30) al nuovo `component/header/slim/label` (16/32), con gap 8. Vale su tutte e 50 le
+>   pagine.
+>
+> ### Tre trappole pagate qui, da non ripagare
+>
+> - **Un albero troncato non è distinguibile da un albero vuoto.** Una camminata con
+>   `d < N` che si ferma *sul nodo che stai esaminando* lo stampa senza figli, e la
+>   conclusione «è vuoto» è indistinguibile dal vero. A salvarmi è stata una guardia scritta
+>   per altro (`if (children.length) rifiuta`), che ha risposto «già popolata» invece di
+>   creare cinque doppioni.
+> - **`skipInvisibleInstanceChildren` fa fallire una ricerca senza errore** quando il nodo
+>   cercato è invisibile nel main perché lo accende un token per modo (è il caso del `label`
+>   nella barra slim).
+> - **Un legame può essere sbagliato di ruolo.** Il `paddingBottom` dei blocchi 4 e 5 di
+>   `assistenza-home` era legato a `component/main/section/margin-bottom` dove il kit dà
+>   `mb-4 mb-sm-5`: coincide a md·lg e sbaglia di 8 a xs·sm. Nessun censimento sui letterali
+>   lo trova, perché il legame c'è.
 >
 > ---
 
