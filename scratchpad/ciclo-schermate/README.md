@@ -85,7 +85,7 @@ misurate peggio, cioè esattamente quelle che sembravano avere i difetti più gr
 > `//fakeimg.pl/1090x300?font=noto`, un servizio esterno di segnaposto. Senza rete
 > l'immagine resta 0×0 a tutte e quattro le bande. Da segnalare a chi possiede il kit.
 
-## Stato al 13/08 — base rigenerata
+## Stato al 13/08 — base rigenerata, undici schermate chiuse
 
 Testa della classifica per fasce (`python3 tools/gate/classifica.py --form`):
 
@@ -93,8 +93,8 @@ Testa della classifica per fasce (`python3 tools/gate/classifica.py --form`):
 — con form —
 form-02  form-esito-01  form-privacy  form-01   Σ0        ← chiuse
 glossario Σ0,62 · documentale Σ0,68 · login Σ1 · cerca Σ20  ← chiuse, residui dichiarati
-vol-01                             Σ301,63  -92,91/-92,91/-57,91/-57,91  ← LA PROSSIMA
-cerca-mappa                        Σ306,06  -150/-66/-66/-24
+vol-01                             Σ3,63    -0,91 ×4  ← chiusa 13/08
+cerca-mappa                        Σ306,06  -150/-66/-66/-24   ← LA PROSSIMA
 assistenza-home                    Σ316,28  -151,28/-61/-44/-60
 — post login —
 appuntamenti-home                  Σ625,36  +73,36/-510/-10/-32
