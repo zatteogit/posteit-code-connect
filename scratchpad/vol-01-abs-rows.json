@@ -1,0 +1,154 @@
+{
+ "414": {
+  "#content-abstract > .content-wrap > .container > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 76,
+    "w": 414,
+    "h": 0,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 76,
+    "w": 414,
+    "h": 160,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 236,
+    "w": 414,
+    "h": 36,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#content-abstract > .content-wrap > .container > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 104,
+    "w": 744,
+    "h": 0,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 104,
+    "w": 744,
+    "h": 100,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 204,
+    "w": 744,
+    "h": 36,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-abstract > .content-wrap > .container > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 104,
+    "w": 964,
+    "h": 33,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 137,
+    "w": 964,
+    "h": 160,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 297,
+    "w": 964,
+    "h": 1,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-abstract > .content-wrap > .container > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 85,
+    "y": 104,
+    "w": 1164,
+    "h": 33,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 85,
+    "y": 137,
+    "w": 1164,
+    "h": 160,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 85,
+    "y": 297,
+    "w": 1164,
+    "h": 1,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
