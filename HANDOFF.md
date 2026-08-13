@@ -29,11 +29,12 @@ sono scheletri, Σ 1014 / 3116 / 3673.
 
 ## La prossima, in ordine
 
-1. **La sagoma `content-pattern` ai padri** (indicazione dell'utente). Oggi sono **12 frame a
-   mano** (sm·md·lg × 4 pagine); il `::after` e' una proprieta' di `#content-abstract`, non
-   della pagina. Il blocco e' un'INSTANCE, quindi va costruita **dentro la main** come figlio
-   `ABSOLUTE` ancorato al bordo inferiore, con un **BOOLEAN `content-pattern`** e la scelta
-   `pattern-01`/`pattern-02`. ⚠ E deve essere **spenta a xs**: il kit la disattiva sotto 768.
+1. ~~**La sagoma `content-pattern` ai padri**~~ — **chiusa il 13/08**. Costruito
+   `.atom/content-pattern` (`13803:5119`, asse `pattern = 01|02`, rettangolo coi **vincoli**
+   invece della `x` a mano) e un BOOLEAN `content-pattern` di default **false** sui tre set
+   che la ospitano (`registrazione-prelogin`, `default-12col`, `my-poste`); le 12 copie a mano
+   sono sparite. Zero differenza di resa: 200 altezze ferme, bordo a delta 0 su 7 colonne.
+   Diario: [`scratchpad/content-pattern-ai-padri.md`](scratchpad/content-pattern-ai-padri.md).
 2. **Le due forme di `mode-reverse` a xs** (`index`, `profilo`): larghe 110 %, alte 100,
    `border-radius: 0 0 50% 50%`, visibili **solo** come `box-shadow` bianca a (−90,+56) e
    (+180,+56). Stessa costruzione dell'ellisse di Concept A.
