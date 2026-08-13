@@ -1644,16 +1644,25 @@ rende come testo corrente **16/24 invece di 24/36**.
 Σ|Δ| **3,63** (−0,91 ×4, causa scritta), blocchi **12,7 / 8,9 / 7,6 / 6,1 %**, e le altre
 **199 bande della page ferme**. Dettaglio in `scratchpad/schermata-vol-01.md`.
 
-> **La geometria stantia non si trova né misurando né guardando: si trova scrivendo.** I due
-> `panel panel-pills` erano `FIXED` — 615 dentro un contenitore di 390 a xs, 596 e 779 a sm e
-> md dove il kit dà 720 e 940 — e **sia il Plugin API sia il rasterizzatore rendevano il
-> valore giusto**. Una scrittura in un ramo vicino (`box-message`) ha forzato il ricalcolo e
-> il difetto è comparso tutto insieme, travestito da **regressione della correzione che
-> l'aveva scoperto**. *Quando una correzione produce un calo che la sua aritmetica non
-> spiega, il sospettato non è la correzione.* Corollario: il ricalcolo può anche **disfare**
-> il rimedio — rimesso il `FILL`, uno `swapComponent` su un'icona annidata ha riportato **la
-> sola xs** a `FIXED`. La rilettura in call pulita va fatta dopo l'**ultima** scrittura del
-> giro, non dopo la propria.
+> **Una larghezza che torna indietro dopo ogni scrittura non è geometria stantia: è un
+> legame.** I due `panel panel-pills` avevano la `width` legata a
+> `tech/grid/width/content/col-10` (615 · 596 · 779 · 946 per modo), residuo del modello
+> vecchio in cui era il pannello a portare la colonna; il kit lo vuole a larghezza **piena**
+> (390 · 720 · 940 · 946). Finché il legame c'è, `layoutSizingHorizontal = 'FILL'` **non
+> regge**: al primo ricalcolo la variabile riscrive la width e il nodo torna `FIXED`. Va
+> tolto con `setBoundVariable('width', null)`.
+
+> **Il difetto era invisibile perché nessuno aveva forzato il ricalcolo**: il `FIXED 615`
+> stava nel file da prima, ma sia il Plugin API sia il **rasterizzatore** rendevano 390. Una
+> scrittura in un ramo vicino l'ha fatto emergere tutto insieme, travestito da **regressione
+> della correzione che l'aveva scoperto**. *Quando una correzione produce un calo che la sua
+> aritmetica non spiega, il sospettato non è la correzione.*
+
+> **La prova che distingue le due diagnosi è la banda che il difetto risparmia.** A lg il
+> valore legato **coincide** con quello giusto (946), e lg è l'unica che non tornava mai
+> indietro. Una geometria stantia non ha ragione di risparmiare una banda sola; un legame per
+> modo sì. *Quando un difetto salta esattamente il caso in cui due spiegazioni danno lo stesso
+> numero, quella giusta è l'altra.*
 
 > **Due varianti dello stesso componente che chiamano i nodi in modo diverso rendono l'asse
 > inservibile.** `advantage-detail-spec` aveva già `color = default | accent` (cioè
