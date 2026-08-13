@@ -388,3 +388,39 @@ dei nodi dentro gli slot — la trappola già scritta, in cui sono caduto in fas
 > chiamano `cards-default-icon-NN` dove qualcuno le ha rinominate come l'include, e
 > `Card/simple/icon` (il nome del componente) altrove: un primo giro su 120 frame ha
 > risposto «zero card» ed era il selettore, non il file.
+
+### 3. La freccia era anche mal allineata — e la causa è uno `stretch`
+
+Rilievo dell'utente sul titolo della card **default icon**. Misura al pixel (bbox
+dell'inchiostro, testo e freccia separati sulla banda del titolo):
+
+| | centro testo | centro freccia | scarto |
+|---|---|---|---|
+| kit | 1074,5 | 1074,0 | **−0,5** |
+| Figma, prima | 1073,0 | 1070,5 | **−2,5** |
+| Figma, dopo | 1073,0 | 1073,0 | **0,0** |
+
+> **Un figlio `FILL` non ha una posizione: ha l'altezza del fratello più alto.** L'`icon-wrap`
+> dentro `link/default` è `layoutSizingVertical: FILL`, quindi si stira all'altezza della riga
+> e il glifo si centra lì dentro. Con l'etichetta a **16/24** la riga è 24 e il centro della
+> scatola coincide col centro dell'inchiostro: perfetto. Con l'etichetta a **20/30** — cioè
+> dopo aver corretto lo stile del titolo — la riga diventa 30 e i due centri divergono di
+> 2,5, perché l'inchiostro di Inter non sta al centro della sua line box. **Il difetto non
+> è stato introdotto dalla correzione precedente: è stato scoperto da essa.** Nel kit lo
+> stesso lavoro lo fa `vertical-align: middle`, che si aggancia a `baseline − x-height/2`,
+> cioè all'inchiostro e non alla scatola. Reso con `paddingTop: 5` sul wrapper.
+
+> **Un override di property che cambia variante rompe l'identità dei figli.** Il rientro messo
+> sulla main non arrivava alle istanze di `assistenza-home` e arrivava a quelle di
+> `appuntamenti-home`. La differenza: la card main montava `link/default` nella variante
+> **`leading`** e le pagine la scambiavano a **`trailing`** — che è **un altro COMPONENT**, con
+> altri id di figli, e due fratelli chiamati entrambi `icon-wrap` rendono ambigua la
+> rimappatura per nome. Portata la main su `trailing` (che è anche ciò che dice il kit: nel
+> markup l'icona sta **dopo** il testo), l'override diventa ridondante e l'eredità funziona.
+> Su `assistenza-home` è servito comunque scrivere i 48 nodi, perché l'override
+> `componentProperties` resta.
+
+Effetto sulle altezze: `gamma`, `a04`, `b05`, `serv-online-pagamenti` si muovono, perché
+spostare l'icona da prima a dopo l'etichetta cambia lo spazio del testo e quindi l'andata a
+capo. È il comportamento fedele. `assistenza-home` resta a **Σ 22,28** e le undici pagine
+chiuse a Σ≈0 non si muovono.
