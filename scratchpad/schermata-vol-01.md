@@ -1,9 +1,33 @@
 # Schermata `vol-01` — aperta e portata a Σ3,63 il 13/08
 
 > **Stato: Σ 301,63 → 3,63**, cioè **−0,91 uniforme alle quattro bande**, con una causa sola
-> e nominata. Blocchi 8×8 diversi: **13,02 / 9,02 / 8,30 / 6,13 %** (da 13,76 / 10,56 / 9,13
+> e nominata. Blocchi 8×8 diversi: **12,97 / 9,02 / 7,67 / 6,13 %** (da 13,76 / 10,56 / 9,13
 > / 6,76 all'inizio del giro). Le regioni in cima al passo 5 sono state lette e chiuse una
 > per una fino a lasciare solo testo, marchi remoti e scarti ≤2px.
+>
+> **Aperto, e va censito prima di toccarlo**: l'etichetta di `link/default` rende **16/24
+> Semi Bold** dove il kit dà **14/24 Regular** (`.btn.btn-xs.btn-default.btn-link`, larghezza
+> 108,7 contro 128). È una famiglia condivisa e senza asse di dimensione noto — stessa classe
+> della voce già in `CLAUDE.md` («`link/default` è 28 dove il kit rende 24»), e va risolta
+> insieme a quella.
+
+## Il passo 5 sulle altre tre bande — due difetti che l'altezza non vedeva
+
+| difetto | dove | prova |
+|---|---|---|
+| il blocco titolo era **centrato** nella sua colonna invece che allineato in alto col `margin-top: 24` dell'`h1` | tutte le bande, visibile a md | titolo a **76 · 104 · 161 · 161**, il kit al pixel |
+| il link «Mostra dettaglio» aveva l'**icona accesa**, dove il kit non ne ha nessuna | tutte | `Has Icon` = false |
+
+> **A lg il titolo era giusto per coincidenza.** Il contenitore centrava il contenuto, e a lg
+> lo scarto di centratura valeva esattamente i 24 del `margin-top`. A md valeva 30, e il
+> titolo usciva 6px più in basso. *Un valore giusto a una banda su due non è un valore
+> giusto: è un valore che non è stato ancora chiesto alla banda che lo smentisce.*
+
+> **Avevo letto la VARIANTE invece delle ISTANZE, e me ne ero quasi uscito con un difetto
+> inventato.** Sulla variante il titolo dice 36/44 a md *e a lg*, e sembrava mancare una banda
+> `lg`. Ma `heading/extralarge` lega variabili, quindi non è mode-blind: sulle istanze rende
+> **20/28 · 28/42 · 36/44 · 48/56**, cioè il kit a tutte e quattro. La trappola era già
+> scritta — «i main rendono al modo di default della collection» — e ci sono ricascato.
 
 ## Il passo 5, regione per regione — e i tre difetti che ha trovato
 

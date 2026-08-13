@@ -1,0 +1,116 @@
+{
+ "1024": {
+  ".abstract-heading h1": [
+   {
+    "tag": "h1",
+    "cls": "clearfix",
+    "id": null,
+    "x": 42,
+    "y": 161,
+    "w": 538.33,
+    "h": 44,
+    "m": "24/0/8/0",
+    "p": "0/0/0/0",
+    "fontSize": "36px",
+    "lineHeight": "44px",
+    "fontWeight": "600",
+    "color": "rgb(26, 28, 30)",
+    "letterSpacing": "0.24px"
+   }
+  ],
+  ".abstract-wrap .btn-container .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-default btn-link visible-md visible-lg",
+    "id": null,
+    "x": 42,
+    "y": 253,
+    "w": 108.7,
+    "h": 24,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "letterSpacing": "normal"
+   }
+  ],
+  ".abstract-heading": [
+   {
+    "tag": "div",
+    "cls": "abstract-heading",
+    "id": null,
+    "x": 42,
+    "y": 161,
+    "w": 538.33,
+    "h": 76,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)",
+    "letterSpacing": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  ".abstract-heading h1": [
+   {
+    "tag": "h1",
+    "cls": "clearfix",
+    "id": null,
+    "x": 97,
+    "y": 161,
+    "w": 655,
+    "h": 56,
+    "m": "24/0/8/0",
+    "p": "0/0/0/0",
+    "fontSize": "48px",
+    "lineHeight": "56px",
+    "fontWeight": "600",
+    "color": "rgb(26, 28, 30)",
+    "letterSpacing": "0.32px"
+   }
+  ],
+  ".abstract-wrap .btn-container .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-default btn-link visible-md visible-lg",
+    "id": null,
+    "x": 97,
+    "y": 265,
+    "w": 108.7,
+    "h": 24,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(0, 71, 187)",
+    "letterSpacing": "normal"
+   }
+  ],
+  ".abstract-heading": [
+   {
+    "tag": "div",
+    "cls": "abstract-heading",
+    "id": null,
+    "x": 97,
+    "y": 161,
+    "w": 655,
+    "h": 88,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)",
+    "letterSpacing": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
