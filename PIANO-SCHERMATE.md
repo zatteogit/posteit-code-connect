@@ -44,9 +44,10 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | 6 | ▸ `form-privacy` | ✅ | **0 / 0 / 0 / 0** | 17,2 / 11,9 / 10,3 / 7,1 % | **passo 5 completo alle quattro bande**, da Σ156 a **Σ0**; riaperta e **richiusa in giornata** (`scratchpad/due-regressioni.md`): il −36 a xs era il titolo di `box-message/rack/file` portato a 14/20 per far tornare `documentale`, unico altro consumatore. 13 controlli, la più densa del kit. Cinque cause indipendenti, due delle quali si annullavano: i **10 di coda del `.form-check`** (4 di margine + 6 di discesa della riga inline) stavano nel `gap` e mancavano quindi dopo l'ultimo, −10 per fieldset; un `paddingBottom: 16` inventato su `.form-relative.form-inline`, −64 sulla seconda pillola da sm; il `margin-top: 24` di `.area-heading` a xs; la coda di 8 del `btn-container`; e un **`letter-spacing` col segno invertito** sui titoli — 20 TEXT su due pagine, tutti letterali, tutti a −0,16 dove il kit dà +0,16. Aperto anche `component/abstract/concept/padding-bottom`, perché la regola che porta 32 a sm è `:not(concept-*)`. Residui: marchio remoto, antialiasing, 1px di scatola di testo |
 | 7 | ▸ `cerca` | ✅ | −3 / **−8** / **−8** / 0 | 18,7 / 17,2 / 11,4 / 6,4 % (senza il segnaposto) | **passo 5 completo alle quattro bande**, da Σ249 a **Σ19**. Il difetto piu' grosso era nella sonda: `ssi_inline.py` buttava `#set`/`#echo` come «direttive innocue» e il titolo della campagna perdeva il tag `<h2>`. Poi `col-md-10 col-md-push-1` applicato gia' a sm (le due variabili c'erano gia'), la lista dei link utili `FIXED 448` invece che `col-sm-6` col wrap, i 33 di coda sotto `campaign-alfa`, il `display-pop` preso da un blocco che non ce l'ha, `.fs-large` a 24/36 fuori da lg, e `fw-semibold` sulle voci. Il segnaposto della Campaign Alfa vale da solo 36-59 % dei blocchi accesi. **Residuo dichiarato**: i −8 a sm e md sono l'impacchettamento dei float, che apre un buco di 8px nella colonna e cambia l'ordine — un wrap per righe non lo esprime, e i due coincidono solo a lg dove le voci sono tutte alte uguale |
 | 8 | ▸ `glossario` | ✅ | **+0,16 ×4** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa a Σ1,6, riaperta a Σ50 e **richiusa a Σ0,63** (`scratchpad/due-regressioni.md`): a xs le card erano `FIXED` alla soglia di wrap (360 in un contenitore da 390), la barra tab aveva margini tarati a mano invece di `component/tabs/container/margin-bottom`, mancava il `mb-3` del `tab-content`, e a md·lg il `padding-bottom` del `content` era 32 dove il kit dà 40 — nascosto da un +7 che lo compensava. Residuo: la barra tab rende 74 contro 73,84 |
-| 9 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
-| 10 | ▸ `assistenza-home` | ⬜ | −151 / −61 / −44 / −60 | — | |
-| … | le altre 13 col form | ⬜ | `classifica.py --form` | — | in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
+| 10 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
+| 11 | ▸ `assistenza-home` | ⬜ | −151,28 / −61 / −44 / −60 | — | |
+| 9 | ▸ `vol-01` | 🔄 | −92,91 / −92,91 / −57,91 / −57,91 | — | **la prossima**: è la prima davvero aperta della fascia «con form». Usa `advantage-detail-spec`, chiusa il 13/08 |
+| … | le altre 13 col form | ⬜ | `classifica.py --form` | — | poi `cerca-mappa` 306, `assistenza-home` 316; in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
 | — | ● `appuntamenti-home` | ⬜ | +73 / −510 / −10 / −32 | — | apre la fascia post login |
 | — | ● `profilo` · `bacheca-messaggio` · `myposte-index` | ⬜ | `classifica.py --form` | — | le altre tre post login senza form |
 | — | `banner` | ✅ | 0 / 0 / 0 / 0 | 7,3 / 5,5 / 3,8 / 4,2 % | **passo 5 completo alle quattro bande**. L'ultimo difetto era la CTA dell'hero, congelata a 130 da un `wrap` `FILL` dentro una radice `HUG`: corretta nel main (48 varianti), ora 147/147/170/170 contro 146,59/146,59/169,55/169,55. Residui: marchio e TG Poste (vettori remoti, 1-2px), foto hero (ricampionamento), freccia 1px, titolo hero (hinting). Un residuo **non riproducibile e dichiarato**: il puntino attivo del carosello è un fotogramma dell'autoplay |
@@ -546,4 +547,30 @@ larghezze** (`py-1` 4/4 + `.clearfix` 94 = 24 + 4 + 34 + 8 + 24). Figma rende **
 ⚠ Prima di toccare la main: `a06` ha un markup diverso (senza il wrapper `price-detail`) e
 `a03`·`a05`·`b03`·`b04` hanno lo spec senza nessuna `<p>`. Sei pagine da misurare insieme.
 
-**Poi**: `content-main`, −18 / −18 / −26 / −66, non ancora scomposto.
+### Chiuso il 13/08 — lo spec rende 102 a tutte e quattro le bande
+
+**Il blocco è a delta zero contro il kit**, e le altezze di pagina restano `−18 / −18 / −26 /
+−64`: il residuo di `a01` sta tutto in `content-main`, che non è ancora scomposto. `a01` è
+**parcheggiata** — sta in terza fascia, e la priorità dice `vol-01`.
+
+Tre difetti distinti, a tre tier diversi:
+
+1. **Contenuto segnaposto su tre bande su quattro.** `lg`, `md` e `xs` portavano ancora
+   `Advantage / 7 / ,00 / Lorem ipsum dolet`; solo `sm` aveva il contenuto del kit
+   (`A partire da / 250 / mila / € / fino al 31/12/2016`, `scheda-concept-a01-elenco.shtml:105`).
+2. **Il filetto `border-md-left` acceso a sm**, dove la regola sta in
+   `@media (min-width: 992px)` (`core.css:3472`).
+3. **Il nodo `border` largo 32 e in `FILL`**, che rubava 32px alla colonna: il contenuto
+   usciva a 107,4 a md, e lì «fino al 31/12/2016» andava a capo — **+24 di altezza che a md
+   e lg non si vedono**, perché lo spec sta in una riga più alta di lui.
+
+**Modello corretto**: in CSS bordo e padding stanno sullo **stesso box**, quindi il filetto è
+uno `stroke` sinistro 1px `INSIDE` con `strokesIncludedInLayout: true` sul nodo `content` —
+non un fratello che occupa spazio. Applicato sulle **quattro varianti autorate** di
+`.building-blocks/abstract-advantage` (`template=elenco`, breakpoint xs·sm·md·lg), quindi
+scende su ogni pagina che usa quel template. Contenuto ora `larghezza − 1 − 24` = 177,3 a lg
+e 138,4 a md, esattamente il kit.
+
+**Prova che nient'altro si è mosso**: le **200 altezze** di pagina rilette dopo, identiche a
+quelle rilette prima di scrivere — `gamma` compresa, che è l'altro contesto della stessa main
+e la trappola che questa scheda si era annotata.

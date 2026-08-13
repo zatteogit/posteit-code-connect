@@ -1534,6 +1534,51 @@ Fatti del kit da non ri-derivare: `.main-pills h2` e' **`text-align: center` a x
 `class="text-right"`; `table-overflow-end` (`poste-it.js:615`, `core.css:11800`) e'
 `border-right: 2px #E47701` ed e' la variante **`position=start`** del viewport.
 
+## Il morsetto che nessun censimento degli override vede (13/08)
+
+Chiuso lo spec prezzo di `a01`: **102 a tutte e quattro le bande**, l'invariante del kit.
+Dettaglio in `scratchpad/schermata-a01.md`. Tre fatti da non ri-pagare.
+
+> **Una larghezza che non si lascia scrivere non è sempre geometria stantia: può essere un
+> morsetto.** Il nodo `border` restava 32 dopo `resize()` (no-op noto), dopo
+> `layoutSizingHorizontal` `FIXED` e `HUG`, e dopo il round-trip di `counterAxisSizingMode`.
+> **Ogni campo dell'istanza coincideva con la main** e il nodo *renderizzava* comunque 32.
+> Era `minWidth = maxWidth = 32` — e **`overriddenFields` non li elenca**, quindi il
+> censimento degli override giurava che le uniche differenze fossero `counterAxisSizingMode`
+> e `layoutGrow`. Si vedono **solo interrogandoli per nome**: quando una geometria non si
+> muove e i campi tornano, chiedi `minWidth`/`maxWidth` prima di dare la colpa al ricalcolo.
+
+> **`minWidth`/`maxWidth` non si scrivono da NESSUN punto dentro un'istanza** — né sul nodo
+> di pagina né sull'istanza autorata dentro il componente (*«cannot be overridden in an
+> instance: min-size»*). Un morsetto messo dall'interfaccia è **irraggiungibile via script**:
+> l'unica uscita è **cambiare portatore**. Non è una scelta di eleganza, è che l'altra strada
+> non esiste.
+
+> **Un bordo non è un fratello: è una proprietà del box che porta il padding.** In CSS
+> `border-left` e `padding-left` stanno sullo stesso elemento; modellare il bordo come un
+> frame accanto è un'emulazione che regge finché nessuno tocca la sua larghezza. La forma
+> giusta è la ricetta già scritta qui sopra — `stroke` sul lato, `INSIDE`,
+> `strokesIncludedInLayout: true` — **sul nodo che porta il padding**.
+
+> **Il contenuto segnaposto non si vede dove non va a capo.** Lo stesso testo sbagliato stava
+> su **tre** bande e produceva un numero su **una**: quella dove la colonna era abbastanza
+> stretta da mandarlo a capo. Un censimento del contenuto fatto sulle altezze ne trova un
+> terzo.
+
+**E una regola di governo, pagata nello stesso giro.** `figma-altezze.json` era compilato a
+mano ed era **stale su quattro pagine**, `figma-altezze.tsv` **vuoto**: `classifica.py`
+ordinava le 50 schermate su numeri vecchi senza che niente fallisse. Ora la base si rigenera
+(`tools/gate/dump_altezze.js` → `tools/gate/monta_altezze.py`) con guardie che si rifiutano.
+Due conseguenze:
+
+- **I frame di pagina non stanno tutti alla stessa profondità** (3 livelli, ma **4** per Form
+  e MyPoste): una camminata a profondità fissa ne trovava **170 su 200** *senza fallire*. Si
+  cercano **per nome**, non per livello.
+- **Un segnalibro non è una priorità.** HANDOFF diceva «in corso: `a01`», la tavola STATO
+  diceva «la prossima è `form-privacy`»: erano vecchie tutte e due — `form-privacy` è a Σ0 e
+  `a01` sta in **terza** fascia. Il prossimo lavoro lo decide `classifica.py --form`, **a
+  patto che la base sia fresca**; ed è la freschezza, non l'ordinamento, la parte che marcisce.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

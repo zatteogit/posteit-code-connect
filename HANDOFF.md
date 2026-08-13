@@ -3,7 +3,27 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## 🟢 12/08 sera — STATO ATTUALE, parti da qui
+> ## 🟢 13/08 — STATO ATTUALE, parti da qui
+>
+> **La prossima schermata è `vol-01`** (Σ301,63), e lo dice `python3 tools/gate/classifica.py
+> --form`. Non fidarti dei segnalibri scritti nei documenti: il 13/08 questo file diceva «in
+> corso: `a01`» e la tavola STATO sul canvas diceva «la prossima è `form-privacy`», ed erano
+> **vecchie tutte e due** — `form-privacy` è a **Σ0**, e `a01` sta in terza fascia.
+>
+> **Prima di scegliere, rigenera la base**: era compilata a mano e stale su quattro pagine.
+> `tools/gate/dump_altezze.js` in `use_figma` → `scratchpad/ciclo-schermate/grezzo/figma.tsv`
+> → `python3 tools/gate/monta_altezze.py`.
+>
+> **Chiuso il 13/08**: lo spec prezzo di `a01` rende **102 alle quattro bande** (l'invariante
+> del kit) — contenuto segnaposto su tre bande, filetto acceso a sm dove il kit lo dà da 992,
+> e un `border` largo 32 in `FILL` tenuto lì da un `minWidth`/`maxWidth` **non scrivibile da
+> dentro un'istanza**. Lezioni in `CLAUDE.md`, dettaglio in `scratchpad/schermata-a01.md`.
+> Le 200 altezze di pagina non si sono mosse, `gamma` compresa. `a01` resta aperta su
+> `content-main` (−18 / −18 / −26 / −64) ed è **parcheggiata**.
+>
+> ---
+
+> ## 12/08 sera
 >
 > Il lavoro corrente è il **ciclo per schermata** sulle 50 pagine di «Pagine di esempio»:
 > una schermata alla volta, corretta al tier giusto, chiusa solo quando il confronto
