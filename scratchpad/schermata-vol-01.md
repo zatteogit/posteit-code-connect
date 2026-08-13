@@ -89,6 +89,51 @@ dettaglio» compare **due volte**: `visible-md visible-lg` dentro la colonna del
 
 Restano da spiegare il **+8 a xs** e il **−1 a md·lg**.
 
+### Chiuso — il ramo `hidden-md hidden-lg` non era modellato (Σ 213,63 → 181,63)
+
+In **tutte e tre** le varianti di `abstract/vol` il `link/default` «Mostra dettaglio» stava
+dentro la colonna del titolo, cioè il ramo **`visible-md visible-lg`**. Il ramo gemello
+`hidden-md hidden-lg` — la terza riga `.cart-detail` — non esisteva. Costruito a xs e sm
+come frame `cart-detail` con `paddingTop 4` / `paddingBottom 8`, che è esattamente il kit:
+`.cart-detail .btn-container` **36** = bottone 24 + `mt-1` 4 + `mb` 8.
+
+Corretti nello stesso giro i due gap di xs, misurati e non dedotti:
+
+| | Figma prima | kit | perché |
+|---|---|---|---|
+| gap titolo ⇄ sottotitolo | 8 | **0** | l'`h1` a xs ha `margin-bottom: 0` (a sm e md è 8) |
+| gap intestazione ⇄ prezzo | 16 | **8** | è il `margin-bottom` del **`btn-container` vuoto** che esce dalla colonna: il bottone è nascosto, il margine no |
+
+**Esito, a previsione dichiarata prima di scrivere e tornata al pixel**: `content-abstract`
+da `+8/−36/−1/−1` a **`+4/0/−1/−1`** — **sm chiude esatto a 216**.
+
+> **Un elemento invisibile può ancora occupare spazio.** Il `btn-container` della colonna
+> titolo rende **0** a xs e sm — il bottone dentro è `visible-md visible-lg` — ma il suo
+> `margin-bottom: 8` esce lo stesso e separa le due colonne. Cercare quel gap fra le due
+> *colonne* non lo trova: appartiene a un terzo elemento, alto zero.
+
+### Aperto — il blocco prezzo, e un componente che c'è e non è usato
+
+Il **+4 residuo a xs** è il blocco prezzo: Figma lo rende **104**, il kit **100**. E a xs il
+numero del kit non è naturale ma **stirato**: `.abstract-cart` usa `align-items-top`, che non
+è un valore CSS valido, quindi vale `stretch` e il blocco si allunga fino ai 100
+dell'immagine. Il suo contenuto naturale è **82** (74 + 8 di padding).
+
+Il confronto voce per voce dice che non è una questione di 4px:
+
+| | kit | Figma |
+|---|---|---|
+| `price-info` | 14/24 → 24 | 16/24 → 24 |
+| `price-detail` | 16/24 → **26** (xs·sm), 34 (md) | un solo TEXT **28/42** → 42 |
+| `previous-offer` | 14/20 → **20** | 16/24 → 24 |
+| spaziature | margini **2 · 2** (xs·sm), 4 · 8 (md) | gap 4 (xs), 0 (sm) |
+| contenuto | «250 ,99 €» · «invece di 8,99€ al mese» | «29,99€» · «Invece di 39,99€ al mese» |
+
+⚠ E il fatto che conta più dei numeri: nel kit quel blocco è **`.advantage-detail-spec`**,
+cioè la classe che ha già la sua famiglia Figma (`631:4648`, chiusa il 13/08) — qui è
+modellato con **frame grezzi**. Va rifatto come **istanza**, non ritoccato: è il passo 4
+della definizione di fatto.
+
 ## `content-abstract` — il padding non è responsive e nel kit lo è
 
 Il kit dà **`24/0/16/0` a xs** e **`40/0/40/0` da sm**; Figma ha **`24/0/24/0` a tutte e
