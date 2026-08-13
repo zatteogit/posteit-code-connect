@@ -70,9 +70,25 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    porta l'offset costante. Il tema segue la collection `Theme`, non un asse.
    Cancelli: **200 span su 20 bande, nessuno oltre 0,5 px**; 200 altezze ferme.
    Diario: [`scratchpad/bolle-fotogramma.md`](scratchpad/bolle-fotogramma.md).
-6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
-   (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
-   blocco campagna, ancora da scomporre.
+6. ~~**`cerca`** (Sigma 20)~~ — **chiusa il 13/08 a +0 / −8 / −8 / +0** (Sigma 16). Il +4 di
+   xs era tutto nel blocco campagna: mancavano i 4px di
+   `.slick-slider .slick-list { margin-bottom }` (accessible-slick-theme.css:129, che mordono
+   solo a xs perche' da sm il `max-height: 362px` li clampa) e ce n'erano 8 di troppo per un
+   doppio conteggio del margine del bottone (`my-3` sostituisce il `margin-bottom: 8` di
+   `.btn-container`). Correggendo sono emersi **tre difetti della main `banner-campagna`** che
+   `cerca` mascherava con override — bottone `Size=default` con icona dove il kit da'
+   `.btn-xs` senza, un **secondo bottone acceso** che il kit non ha, `p-small` senza il
+   margine 8 — e un difetto dello strumento: `dump_altezze.js` leggeva `n.height`, stantio
+   dopo una scrittura su una main condivisa. Il residuo di sm·md resta quello **gia'
+   argomentato** dei float. Diario:
+   [`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
+
+## Prossima schermata
+
+`tools/gate/classifica.py --form` (base rigenerata il 13/08) mette in cima alle aperte
+**`assistenza-home`** (Sigma 22,28, delta −2,28 / −10 / −9 / −1), diario gia' avviato in
+[`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md). Dopo di
+lei c'e' un salto a **`a01`** (128) e poi alla famiglia concept.
 
 ## 0. L'architettura delle collection: decisa ed eseguita (forma A)
 
