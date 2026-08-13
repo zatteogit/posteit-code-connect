@@ -1825,3 +1825,30 @@ Dettaglio in `scratchpad/schermata-assistenza-home.md`. Fatti da non ri-derivare
 > 160 a 208 — perché quel +6 mascherava altrettanto negativo altrove. Poi, scomponendo ogni
 > blocco finché l'aritmetica tornava **a tutte e quattro le bande insieme**, è scesa a 22.
 > *La misura che autorizza una correzione non è il delta del blocco: è la somma delle cause.*
+
+## Il cancello visivo trova ciò che nessun numero muove (13/08, `assistenza-home`)
+
+> **Due portatori della stessa presenza, e solo uno è cablato.** Nella variante
+> `Icon Position=trailing` di **`link/default`** il wrapper `icon-wrap` è acceso e legato
+> alla property (`componentPropertyReferences.visible = "Has Icon"`), ma l'**istanza del
+> glifo dentro il wrapper** era `visible: false` **a mano, senza riferimento**: chi chiedeva
+> l'icona in coda riceveva una scatola 24×24 vuota. Nella variante `leading` il glifo è
+> acceso, quindi il difetto è invisibile finché non si usa `trailing`. Corretto sulle 4
+> varianti. Effetto sulle altezze: **zero**; sul diff a blocchi: **+0,02 %**.
+
+> **Un difetto che non muove nessun numero non è un difetto piccolo: è un difetto che nessuna
+> misura poteva trovare.** Stessa cosa per la numerazione `_01…_05` delle card (SSI
+> `#set var="id"`): contenuto sbagliato che non cambia l'impaginazione, quindi invisibile
+> sia alle altezze sia alla percentuale di blocchi (18,80 → 18,69). Si vede solo guardando.
+
+> **La percentuale di blocchi accesi non è confrontabile fra pagine di densità diversa.**
+> `assistenza-home` chiude a 18,7 % a xs contro il 14,3 % di `approfondimento` ed è più
+> vicina al kit: il diff a blocchi accende ogni glifo antialiasato, e questa pagina è quasi
+> tutta testo. Serve a dire **dove** guardare, non a dare un voto.
+
+> **Il selettore per nome non trova gli stessi oggetti su pagine diverse.** Le card icona si
+> chiamano `cards-default-icon-NN` dove qualcuno le ha rinominate come l'include e
+> `Card/simple/icon` (il nome del componente) altrove: un giro su 120 frame ha risposto
+> «zero card» ed era il selettore, non il file. Corollario già noto ma ripagato: una voce di
+> backlog con un numero dentro (**«~290 istanze da riscrivere»**) va **ri-censita prima di
+> eseguirla** — erano 176, e già tutte corrette.

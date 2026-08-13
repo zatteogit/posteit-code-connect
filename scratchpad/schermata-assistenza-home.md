@@ -329,3 +329,62 @@ Blocchi: 1 · 2 · 4 a **delta 0**; 3 e 5 al residuo dichiarato dello 0,55 per c
   **timeout**: si lavora per frame, e gli id dei 200 frame si prendono con una camminata che
   si ferma al frame.
 - **`assistenza-chiamaci`** ha gli stessi 4 `content-heading` su `heading/large`.
+
+## Cancello visivo eseguito — e ciò che ha trovato
+
+Scatti del kit rifatti con `node tools/gate/scatta_pagine.mjs --pagine=assistenza-home
+--larghezze=414,768,1024,1200 --fermo` (altezze 4618,28 · 4570 · 4100 · 3924, identiche a
+`kit-altezze.tsv`), frame Figma scaricati e confrontati con `tools/gate/blocchi.py`.
+Materiale in `scratchpad/gate-assistenza-home/`.
+
+Blocchi 8×8 accesi: **18,7 % a xs**, **11,5 % a lg**. Il numero è alto rispetto alle pagine
+già chiuse (`approfondimento` 14,3 %, `vol-01` 12,7 %) perché la pagina è molto più densa di
+testo, e il diff a blocchi accende ogni glifo antialiasato. **Il valore del cancello qui non
+è stato il numero: sono stati i due difetti che ha nominato.**
+
+### 1. La numerazione delle card (contenuto)
+
+Il kit numera le cinque card di `content-main` via SSI (`#set var="id" value="_01"`…):
+«Sicurezza online n_01» e «Vedi tutto n_01». In Figma erano tutte «n». Corretto sulle 4
+bande. *Effetto sul diff a blocchi: 18,80 % → 18,69 %.* Praticamente nullo — e questo è il
+dato: **un contenuto sbagliato che non cambia l'impaginazione non si vede in nessuna misura
+aggregata**, né nelle altezze né nella percentuale di blocchi. Si vede solo guardando.
+
+### 2. La freccia che non c'era — un difetto di `link/default`, non di questa pagina
+
+Nel kit il titolo delle card icona è `<h3><a>Lorem <span class="icon">…001b-arrow-forward-m…`
+In Figma la freccia **non si disegnava**, benché l'istanza dichiarasse `Has Icon=true` e
+`Icon Position=trailing` e il nodo `icon-wrap` risultasse `visible: true`.
+
+> **Due portatori della stessa presenza, e solo uno è cablato.** Nella variante
+> `Icon Position=trailing` di `link/default` il wrapper è acceso e legato alla property
+> (`componentPropertyReferences.visible = "Has Icon"`), ma l'**istanza del glifo dentro il
+> wrapper** è `visible: false` **a mano, senza alcun riferimento**. Risultato: chi chiede
+> l'icona in coda riceve una scatola 24×24 vuota. Nella variante `leading` il glifo è acceso,
+> quindi il difetto è invisibile finché non si usa `trailing` — ed è simmetrico al difetto già
+> trovato sull'icona X dell'header, dove il portatore inerte diceva un'altra cosa.
+
+Corretto sulle **4 varianti** del set con una guardia che accende il glifo solo dentro un
+wrapper attivo o pilotato da `Has Icon`. Zero effetto sulle altezze (il wrapper occupava già
+il suo spazio), **+0,02 % sul diff a blocchi**: la misura aggregata non sa distinguerlo dal
+rumore.
+
+> **Un difetto che non muove nessun numero non è un difetto piccolo: è un difetto che nessuna
+> misura poteva trovare.** È la ragione per cui il cancello visivo non è sostituibile dal
+> confronto di altezze, ed è la direttiva dell'utente («è facendo la verifica visiva accurata
+> sulle pagine d'esempio che si trovano gli errori sia nei template sia nei pezzetti che li
+> compongono») verificata una volta di più.
+
+### Il conteggio delle istanze da correggere era sbagliato, e l'ho verificato prima di eseguirlo
+
+Avevo scritto «~290 istanze di `Card/simple/icon` da riscrivere». Passando i **200 frame di
+pagina** uno per uno: **176 istanze, tutte già a `heading/small`**. La correzione della main
+era arrivata ovunque *tranne* alle 24 di `assistenza-home`, le uniche con un override su
+`textStyleId`. Le 312 di `getInstancesAsync` comprendevano le copie sulle board e i doppioni
+dei nodi dentro gli slot — la trappola già scritta, in cui sono caduto in fase di
+*previsione*.
+
+> **Il selettore per nome non trova gli stessi oggetti su pagine diverse.** Le card icona si
+> chiamano `cards-default-icon-NN` dove qualcuno le ha rinominate come l'include, e
+> `Card/simple/icon` (il nome del componente) altrove: un primo giro su 120 frame ha
+> risposto «zero card» ed era il selettore, non il file.

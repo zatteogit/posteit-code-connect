@@ -19,21 +19,29 @@ Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 >    (`list-arrow` + `list-arrow-large` + `list-tailback`) che `List/Default` non sa
 >    esprimere. Ricetta pronta: si aggiunge una variante di `.building-blocks/list/item`
 >    come è stato fatto per `arrow-bordered`.
-> 2. **Il cancello visivo a scala 1 non è stato eseguito.** Gli scatti del kit
->    (`scratchpad/kit-render/`) sono gitignored: in un container fresco vanno rifatti con
->    `node tools/gate/scatta_pagine.mjs --fermo`.
-> 3. Il residuo 0,55 per card icona è **dichiarato e non richiudibile** (line box del CSS
+> 2. Il residuo 0,55 per card icona è **dichiarato e non richiudibile** (line box del CSS
 >    contro `max(figli)` dell'auto-layout).
 >
-> ### Conseguenze su altre pagine, da chiudere prima di passare oltre
+> Il **cancello visivo è stato eseguito** (`scratchpad/gate-assistenza-home/`): blocchi 8×8
+> accesi **18,7 % a xs, 11,5 % a lg**, alti perché la pagina è densa di testo e il diff
+> accende ogni glifo antialiasato. Ha nominato due difetti che nessuna misura di altezza
+> poteva vedere — la numerazione `_01…_05` delle card e **la freccia in coda di
+> `link/default`, che non si disegnava** — entrambi corretti. ⚠ Gli scatti del kit stanno in
+> `scratchpad/kit-render/` (gitignored): in un container fresco vanno rifatti con
+> `node tools/gate/scatta_pagine.mjs --pagine=… --fermo`, e `pip install -r requirements.txt`
+> serve per `blocchi.py`.
 >
-> - **~290 istanze di `Card/simple/icon` `CTA-on-title=true`** fuori da `assistenza-home`
->   hanno ancora un **override su `textStyleId`** che tiene il titolo a 16/24: la main è già
->   corretta ma non le raggiunge. Vanno riscritte, e **per frame**: camminare tutta la page
->   «Pagine di esempio» in una sola chiamata va in **timeout**.
+> ### Conseguenze su altre pagine
+>
+> - ~~«~290 istanze di `Card/simple/icon` da riscrivere»~~: **falso, verificato**. Sui 200
+>   frame di pagina ci sono **176** istanze e sono **già tutte a `heading/small`** — la main
+>   propaga ovunque tranne alle 24 di `assistenza-home`, le uniche con override. Le 312 di
+>   `getInstancesAsync` contavano le copie sulle board e i doppioni dentro gli slot.
 > - **`assistenza-chiamaci`** ha gli stessi 4 `content-heading` su `heading/large`.
 > - **249 TEXT su `heading/large`** stanno in contenitori non chiamati `content-heading`:
->   quanti siano davvero `.content-heading` è aperto, e il selettore per nome non lo dice.
+>   quanti siano davvero `.content-heading` è aperto, e il selettore per nome non lo dice —
+>   le card icona lo hanno dimostrato, chiamandosi `cards-default-icon-NN` su una pagina e
+>   `Card/simple/icon` su tutte le altre.
 >
 > ### Il conto sulle 50 pagine, dichiarato per intero
 >
