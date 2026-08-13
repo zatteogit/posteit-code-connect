@@ -50,8 +50,8 @@ banner · Homepage con banner	lg	1334	866
 banner · Homepage con banner	md	1024	866
 banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	xs	414	1008
-menu · Scheda prodotto Concept B	lg	1334	1846
-menu · Scheda prodotto Concept B	md	1024	1833.1875
+menu · Scheda prodotto Concept B	lg	1334	1854
+menu · Scheda prodotto Concept B	md	1024	1841.1875
 menu · Scheda prodotto Concept B	sm	768	1677
 menu · Scheda prodotto Concept B	xs	414	2319
 hub-indice	lg	1334	1815.531
@@ -130,52 +130,52 @@ vol-01 · Vol Accordion	xs	414	2295
 vol-01 · Vol Accordion	sm	768	1671
 vol-01 · Vol Accordion	md	1024	1713
 vol-01 · Vol Accordion	lg	1334	1713
-a01 · Concept A (Elenco)	lg	1334	2016
-a01 · Concept A (Elenco)	md	1024	1993.1875
-a01 · Concept A (Elenco)	sm	768	1837
-a01 · Concept A (Elenco)	xs	414	2307
-a02 · Concept A (Elenco, no prezzo)	lg	1334	1908
-a02 · Concept A (Elenco, no prezzo)	md	1024	1871.1875
-a02 · Concept A (Elenco, no prezzo)	sm	768	1713
-a02 · Concept A (Elenco, no prezzo)	xs	414	2341
-a03 · Concept A (Tabella)	lg	1334	2016
-a03 · Concept A (Tabella)	md	1024	1931.1875
-a03 · Concept A (Tabella)	sm	768	1749
-a03 · Concept A (Tabella)	xs	414	2377
-a04 · Concept A (Base)	lg	1334	1772
-a04 · Concept A (Base)	md	1024	1735.1875
-a04 · Concept A (Base)	sm	768	1597
-a04 · Concept A (Base)	xs	414	2225
-a05 · Concept A (Boxed)	lg	1334	1882
-a05 · Concept A (Boxed)	md	1024	1853.1875
-a05 · Concept A (Boxed)	sm	768	1687
-a05 · Concept A (Boxed)	xs	414	2279
-a06 · Concept A (Promo)	lg	1334	1956
-a06 · Concept A (Promo)	md	1024	1919.1875
-a06 · Concept A (Promo)	sm	768	1823
-a06 · Concept A (Promo)	xs	414	2443
-b01 · Concept B (Elenco)	lg	1334	1932
-b01 · Concept B (Elenco)	md	1024	1943.1875
-b01 · Concept B (Elenco)	sm	768	1787
-b01 · Concept B (Elenco)	xs	414	2429
-b02 · Concept B (Elenco, no prezzo)	lg	1334	1908
-b02 · Concept B (Elenco, no prezzo)	md	1024	1895.1875
-b02 · Concept B (Elenco, no prezzo)	sm	768	1713
-b02 · Concept B (Elenco, no prezzo)	xs	414	2363
-b03 · Concept B (Tabella)	lg	1334	2016
-b03 · Concept B (Tabella)	md	1024	1931.1875
-b03 · Concept B (Tabella)	sm	768	1749
-b03 · Concept B (Tabella)	xs	414	2375
-b04 · Concept B (Boxed)	lg	1334	1882
-b04 · Concept B (Boxed)	md	1024	1867.1875
-b04 · Concept B (Boxed)	sm	768	1715
-b04 · Concept B (Boxed)	xs	414	2305
-b05 · Concept B (Base)	lg	1334	1876
-b05 · Concept B (Base)	md	1024	1867.1875
-b05 · Concept B (Base)	sm	768	1677
-b05 · Concept B (Base)	xs	414	2195
-scheda-default · Scheda prodotto	lg	1334	7831.3511
-scheda-default · Scheda prodotto	md	1024	8048.0938
+a01 · Concept A (Elenco)	lg	1334	2080
+a01 · Concept A (Elenco)	md	1024	2025.1875
+a01 · Concept A (Elenco)	sm	768	1853
+a01 · Concept A (Elenco)	xs	414	2323
+a02 · Concept A (Elenco, no prezzo)	lg	1334	1946
+a02 · Concept A (Elenco, no prezzo)	md	1024	1903.1875
+a02 · Concept A (Elenco, no prezzo)	sm	768	1737
+a02 · Concept A (Elenco, no prezzo)	xs	414	2365
+a03 · Concept A (Tabella)	lg	1334	2054
+a03 · Concept A (Tabella)	md	1024	1963.1875
+a03 · Concept A (Tabella)	sm	768	1789
+a03 · Concept A (Tabella)	xs	414	2417
+a04 · Concept A (Base)	lg	1334	1802
+a04 · Concept A (Base)	md	1024	1759.1875
+a04 · Concept A (Base)	sm	768	1613
+a04 · Concept A (Base)	xs	414	2241
+a05 · Concept A (Boxed)	lg	1334	1912
+a05 · Concept A (Boxed)	md	1024	1877.1875
+a05 · Concept A (Boxed)	sm	768	1703
+a05 · Concept A (Boxed)	xs	414	2303
+a06 · Concept A (Promo)	lg	1334	1994
+a06 · Concept A (Promo)	md	1024	1951.1875
+a06 · Concept A (Promo)	sm	768	1839
+a06 · Concept A (Promo)	xs	414	2459
+b01 · Concept B (Elenco)	lg	1334	1970
+b01 · Concept B (Elenco)	md	1024	1975.1875
+b01 · Concept B (Elenco)	sm	768	1803
+b01 · Concept B (Elenco)	xs	414	2445
+b02 · Concept B (Elenco, no prezzo)	lg	1334	1946
+b02 · Concept B (Elenco, no prezzo)	md	1024	1927.1875
+b02 · Concept B (Elenco, no prezzo)	sm	768	1737
+b02 · Concept B (Elenco, no prezzo)	xs	414	2387
+b03 · Concept B (Tabella)	lg	1334	2054
+b03 · Concept B (Tabella)	md	1024	1963.1875
+b03 · Concept B (Tabella)	sm	768	1789
+b03 · Concept B (Tabella)	xs	414	2415
+b04 · Concept B (Boxed)	lg	1334	1912
+b04 · Concept B (Boxed)	md	1024	1891.1875
+b04 · Concept B (Boxed)	sm	768	1731
+b04 · Concept B (Boxed)	xs	414	2329
+b05 · Concept B (Base)	lg	1334	1906
+b05 · Concept B (Base)	md	1024	1891.1875
+b05 · Concept B (Base)	sm	768	1693
+b05 · Concept B (Base)	xs	414	2211
+scheda-default · Scheda prodotto	lg	1334	7839.3511
+scheda-default · Scheda prodotto	md	1024	8056.0938
 scheda-default · Scheda prodotto	sm	768	8293.2051
 scheda-default · Scheda prodotto	xs	414	10198.667
 approfondimento · Approfondimento	lg	1334	2338

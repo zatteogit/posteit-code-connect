@@ -1,0 +1,38 @@
+{
+ "1024": {
+  "main > .content:last-child .col-structure .col-xs-12 > *": [
+   {
+    "tag": "div",
+    "cls": "main-pills",
+    "id": null,
+    "x": 122.33,
+    "y": 1314.19,
+    "w": 779.33,
+    "h": 74,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "main > .content:last-child .col-structure .col-xs-12 > *": [
+   {
+    "tag": "div",
+    "cls": "main-pills",
+    "id": null,
+    "x": 194,
+    "y": 1369,
+    "w": 946,
+    "h": 74,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

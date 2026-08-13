@@ -2360,3 +2360,39 @@ E, terza volta in due giorni: **il selettore per nome non trova gli stessi ogget
 diverse.** Un censimento su `tailback` ha risposto «il blocco non c'e'» su `gamma` e
 `scheda-default`, dove si chiama `content (Link utili)` e `Link utili` — e dove ci sono due
 difetti veri (`col-sm-*` al posto di `col-md-*`, e la lista che manca del tutto).
+
+## Due regole gemelle sono una decisione sola (13/08, `a01` chiusa a Σ0)
+
+`a01` a **2323 · 1853 · 2025,19 · 2080**, il kit al pixel, blocchi 8×8
+**11,96 / 8,85 / 8,68 / 8,53 %**. Dettaglio in `scratchpad/schermata-a01.md`. Il blocco aperto
+portava l'ipotesi «probabilmente una griglia che non riflusce»: erano **quattro difetti
+indipendenti**, nessuno di riflusso, e tutti e quattro **identici sulle 44 bande delle 11
+concept** — che sono scese tutte insieme.
+
+> **Due regole CSS gemelle, stesso scope e stessi valori, sono UNA decisione scritta due
+> volte.** Il kit dichiara il `pop` della pillola in due righe —
+> `.display-pop .main-pills:not(...) .box-editable-area p` (`core.css:14419`) e
+> `… .list-check li` (`:14425`) — separate solo perche' ognuna porta altri selettori compagni.
+> Qui la regola «due ancore diverse restano due token» **non si applica**: non sono due ancore,
+> e' la stessa. Un solo stile, con la descrizione che nomina entrambe le righe **e il
+> `:not(...)`** — perche' l'esclusione di `main-pills-collection-link`, `main-pills-lead` e
+> delle pillole con accordion e' parte dell'ancora, non un dettaglio.
+
+> **Lo stesso stile e' giusto in un punto e sbagliato dieci centimetri piu' sotto, e a
+> discriminare e' il SELETTORE, non il componente.** Nella stessa pagina il `pop` vale per il
+> `<p>` dentro `.box-editable-area` e **non** per il testo NUDO dentro `.main-pills-wrap` (la
+> pillola wizard, dove il kit ha letteralmente `...` come nodo di testo): 18/26 il primo, 16/24
+> il secondo. Una passata «uniformiamo la tipografia della pillola» avrebbe sbagliato di 2px a
+> lg su undici pagine.
+
+> **La utility che decide una spaziatura puo' essere per pagina anche dentro una famiglia
+> omogenea** — e la nota che avevo scritto qui era sbagliata. Il `.btn-container`
+> dell'advantage: **sei** concept scrivono `mt-3` (24 costante), **cinque** scrivono `mt-md-3`
+> (8 · 8 · 24 · 24). Quindi il `paddingTop` resta override d'istanza e sulla main sale solo il
+> `paddingBottom`, che invece e' comune a tutti: **16 a xs, 8 da sm** — gli 8 del `margin-bottom`
+> del `.btn` piu', a xs, gli 8 di `.btn-container` (`core.css:12744`).
+
+> **Il conto di un difetto tipografico non e' il delta di interlinea.** Le voci di `.list-check`
+> rese 16/24 invece di 18/26 costavano −4 sulla prima lista e **−30 sulla seconda**: a 16px una
+> voce non va a capo dove il kit la manda a capo a 18px. *Un corpo sbagliato si paga in righe,
+> non in pixel di interlinea.*

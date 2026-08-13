@@ -1,0 +1,11 @@
+{
+ "1334": {
+  "main > .content:last-child .main-pills-wrap > *": {
+   "nessuno": true
+  },
+  "main > .content:last-child .main-pills-wrap *": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ }
+}
