@@ -208,3 +208,57 @@ alberi interi — che va in timeout.
    `conti` 5, `carte` 5, `posteid` 6) più 2 include — quindi **il componente dedicato si
    ripaga**, e comporlo per banda sulla singola pagina sarebbe il lavoro pagato cinque volte.
    Prima di costruirlo, verificare che le cinque pagine usino la **stessa** anatomia interna.
+
+# Esecuzione, passo 2: la tabella dei CAP — md e lg chiusi, e dove NON può stare il legame
+
+Due cause trovate scomponendo il blocco, non una:
+
+| | kit | Figma prima | correzione |
+|---|---|---|---|
+| didascalia `<caption>` | **40** = 8 + 24 + 8 | 28 (TEXT 20 + gap 8) | interlinea 24 e `paddingTop 8` sul wrap |
+| `margin-bottom` delle `.main-pills` | **16 · 24 · 32 · 32** | assente | `paddingBottom` sulla `col-sm-12` |
+
+Con queste due il **blocco 3 chiude a md e lg**: `−1`, che è il mezzo pixel delle righe (il
+kit dà 72,5 · 72,5 · 72 · 72 = 289, Figma 4 × 72 = 288).
+
+## Le colonne: proporzionali nel kit, equidistribuite in Figma
+
+Misurate alle quattro bande, le proporzioni sono **costanti**: **27,42 / 33,52 / 19,05 /
+20,00 %**. L'auto-layout divide lo spazio libero in parti uguali, quindi con quattro celle
+`FILL` la seconda colonna (33,52 %) è troppo stretta e il contenuto va a capo: è **tutto** il
+`+23` di sm, e a xs si somma al fatto che la tabella non tiene la larghezza intrinseca.
+
+> **Il carrier delle larghezze non può stare sull'istanza.** Provato: `layoutSizingHorizontal
+> = 'FIXED'` + `setBoundVariable('width', …)` sulle celle **non prende** — le celle sono
+> uscite tutte a **200**, cioè il valore della **main**. È la trappola già scritta («la
+> larghezza di un FRAME che appartiene alla struttura interna di un'istanza non è
+> sovrascrivibile»), e `FIXED` non fa altro che congelare il valore del componente. Il giro è
+> stato annullato.
+
+> **E non può stare nemmeno sulla main.** In `approfondimento` il legame funziona perché sta
+> sulla main di `.building-blocks/table/row-bordered`, che serve **quella** forma di tabella.
+> Qui la main è `.building-blocks/table/row` `columns=4`, e le sue varianti hanno **44
+> istanze** su altre tabelle: metterci le larghezze della tabella CAP le imporrebbe a tutte.
+
+**Conclusione, misurata**: le larghezze di colonna di questa tabella chiedono un **componente
+di riga dedicato** (o una variante con le sue tre variabili di larghezza), non un override.
+È un lavoro di componente, e va deciso insieme al riquadro del blocco 2 — che ha la stessa
+forma di problema e lo stesso perimetro (5 pagine).
+
+Le tre variabili sono già create e pronte, con la misura dentro:
+`component/table/cap/col-{1,2,3}-width` = 165,48 · 197,41 · 257,72 · 312,56 / 202,34 · 241,38
+· 315,13 · 382,17 / 115 · 137,17 · 179,09 · 217,2. La quarta colonna resta `FILL`.
+
+## Stato
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −196 | −134 | +46 | +38 | 414 |
+| dopo `.fs-large` | −240 | −134 | +46 | +46 | 466 |
+| dopo didascalia + margine | **−212** | **−98** | **+90** | **+90** | **490** |
+
+Per blocco: **b1 0/0/0/0**, b2 −393/−121/+91/+91, **b3 +181/+23/−1/−1**.
+
+> Σ sale ancora, e la ragione è sempre la stessa: il blocco 3 non compensa più il blocco 2.
+> A md e lg il numero di pagina (**+90**) è ormai **esattamente il riquadro** (+91 meno il
+> mezzo pixel): la schermata è ridotta a una sola causa aperta su due bande su quattro.
