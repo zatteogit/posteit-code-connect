@@ -2054,3 +2054,39 @@ cancellare. 200 toccati, **186 mossi**.
 > **l'assegnazione della famiglia d'header pagina per pagina** in Figma coincide con quella del
 > kit su tutte e 50 — un'ipotesi su cui il file poggiava da settimane e che nessuno aveva
 > controllato.
+
+## Un'ombra esterna è ritagliata fuori da chi la getta (13/08) — `mode-reverse` a xs
+
+Chiusa la voce 2 di HANDOFF. Dettaglio in `scratchpad/mode-reverse-xs.md`.
+
+> **«Visibile solo come `box-shadow`» non vuol dire «è la figura, spostata».** Una `box-shadow`
+> esterna è ritagliata **fuori** dal border-box dell'elemento che la getta, e qui la figura è
+> trasparente: il bianco visibile è `(P traslata) \ P`, cioè una **mezzaluna**. La firma
+> dell'errore è precisa — il bordo superiore del bianco non è la cima dell'ombra (piatta) ma
+> **l'arco inferiore della figura**: a x=0 il kit stacca a 292,7 e non a 284. Chi modella «la
+> forma spostata» disegna una cosa che nel kit non c'è, con numeri tutti giusti.
+
+> **Quando il reso è sporco, il modello si CALCOLA e si valida sulle colonne pulite.** Sotto la
+> fascia di `index` c'è contenuto di pagina (testi e bottoni blu): una regola «ultimo pixel
+> bianco» dava un bordo inferiore fra 363 e 383, cioè rumore, e ci si poteva costruire sopra
+> una curva plausibile. Calcolato dai valori *usati* del DOM e verificato dove i pixel sono
+> puliti (x = 0, 127, 413), il modello combacia **al centesimo**. È il complemento della regola
+> della sagoma di Concept A, non la sua smentita: lì il campionamento era l'unica via perché la
+> forma non era derivabile; qui è derivabile e il campionamento è il controllo.
+
+> **Uno script che porta la FORMULA invece dei vertici è documentazione che non marcisce.** Il
+> vettore ha 706 punti; il codice che lo crea ha sei righe di geometria e i valori del kit. Chi
+> lo rilegge vede il modello e può ricalcolarlo su un'altra banda — cosa che **serve davvero**,
+> perché gli offset delle due ombre sono assoluti (−90 e +180) mentre larghezza e raggi sono al
+> 110 % e al 50 %: a xs il blocco è fluido, quindi la sagoma è fedele alla banda per cui è
+> calcolata e su un'altra va **ricalcolata, non stirata**.
+
+Fatti del kit da non ri-derivare: `.mode-xs-basic` **spegne** i due pseudo (`display: none`,
+`core.css:12926`) — quindi `profilo` non li rende e l'unico consumatore è `index`; scatola
+`110% × 100` con `bottom: 0` e raggi `0 0 50% 50%` (mezza ellisse 227,7 × 50 a 414); ombre
+`#fff -90px 56px` e `#fff 180px 56px`, senza sfocatura né spread.
+
+> **Verificare in coordinate relative separa due difetti invece di sommarli.** Il blocco di
+> `index` a xs è **292 in Figma e 276 nel kit**, quindi in pagina la sagoma sta 16px più in
+> basso. Misurando la curva rispetto al **fondo del blocco** il confronto dà 21 colonne su 23
+> esatte e il difetto del blocco resta dov'è, visibile e non confuso con quello della sagoma.

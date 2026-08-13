@@ -35,9 +35,14 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    che la ospitano (`registrazione-prelogin`, `default-12col`, `my-poste`); le 12 copie a mano
    sono sparite. Zero differenza di resa: 200 altezze ferme, bordo a delta 0 su 7 colonne.
    Diario: [`scratchpad/content-pattern-ai-padri.md`](scratchpad/content-pattern-ai-padri.md).
-2. **Le due forme di `mode-reverse` a xs** (`index`, `profilo`): larghe 110 %, alte 100,
-   `border-radius: 0 0 50% 50%`, visibili **solo** come `box-shadow` bianca a (−90,+56) e
-   (+180,+56). Stessa costruzione dell'ellisse di Concept A.
+2. ~~**Le due forme di `mode-reverse` a xs**~~ — **chiusa il 13/08**, e la voce sbagliava due
+   cose: `profilo` **non le rende** (`.mode-xs-basic` le mette a `display:none`,
+   `core.css:12926`), quindi l'unico consumatore è `index`; e quello che si vede non è la
+   figura ma **la figura traslata MENO la figura** — una mezzaluna, perché l'ombra esterna è
+   ritagliata fuori dal border-box di chi la getta. Modellata come vettore **calcolato** dentro
+   la variante xs di `abstract/my-poste`, accesa dallo stesso booleano `content-pattern`:
+   curva a **21 colonne su 23 esatte** contro il kit, 200 altezze ferme.
+   Diario: [`scratchpad/mode-reverse-xs.md`](scratchpad/mode-reverse-xs.md).
 3. **Censimento degli sfondi sui 200 frame** (indicazione dell'utente: «vale per tutte le
    pagine fatte finora»). Non sui **valori** — quello e' gia' passato, e il difetto c'era lo
    stesso — ma su **estensione e pila**: chi dipinge, fin dove, e sopra o sotto a cosa. Le due
