@@ -41,9 +41,11 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    pagine fatte finora»). Non sui **valori** — quello e' gia' passato, e il difetto c'era lo
    stesso — ma su **estensione e pila**: chi dipinge, fin dove, e sopra o sotto a cosa. Le due
    classi trovate il 13/08 sono esattamente queste, e nessuna la vede il cancello delle altezze.
-4. **L'header slim a xs**: il logo «Posteitaliane» parte a **x=6** in Figma e a **x=20** nel
-   kit (−14). Vale per tutte le pagine `form` e VOL a xs. Trovato dal diff a blocchi di
-   `form-02` (banda `y 16..39`, picco 140).
+4. ~~**L'header slim a xs**~~ — **chiusa il 13/08**, e non era «l'header slim»: il numero e'
+   **18** (non 20), la causa e' `margin: 0 12px` su `.navbar-brand` a xs (`core.css:12786`) e
+   riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
+   misura fatta dove i due margini si annullano. Ora 50 pagine su 50 a delta 0, 200 altezze
+   ferme. Diario: [`scratchpad/header-marchio-xs.md`](scratchpad/header-marchio-xs.md).
 5. **Le bolle `.animation-objgroup`** (6 pagine Concept B): misurate, **in attesa di decisione**
    — v. `scratchpad/fondo-concept-app.md`. A riposo non si vedono; serve scegliere se e quale
    fotogramma rappresentare.

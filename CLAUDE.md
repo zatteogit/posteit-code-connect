@@ -2013,3 +2013,44 @@ visivo passato. Dettaglio in `scratchpad/schermata-cerca-risultati-luoghi.md`.
 > differenze «viste» affiancando i PNG, due erano vere (contenuto segnaposto, grassetto
 > mancante) e una **non esisteva**: la sottolineatura blu della fedbar è `(0,71,187)` a y
 > 41·42·43 **in entrambi**. Tre pixel non si vedono in un ritaglio a scala 1 rimpicciolito.
+
+## Il marchio dell'header a xs, e il token azzerato da una misura che si autoconfermava (13/08)
+
+Chiusa la voce 4 di HANDOFF: **50 pagine su 50 a delta 0** sulla posizione del marchio a 414,
+**200 altezze ferme**. Dettaglio in `scratchpad/header-marchio-xs.md`.
+
+Fatto del kit da non ri-derivare: `.navbar-brand` ha **`margin: 0 12px` a xs**
+(`core.css:12786-12790`) e logo `max-width: 150`; da sm nessun margine e larghezza 194. Il
+margine c'è su **tutte e 50 le pagine** — cambia solo se si *vede*, e lo decide la presenza del
+gruppo di sinistra: dove c'è (header pubblico) il marchio è **centrato** fra due wrap uguali e i
+due 12 si annullano (rende 132); dove non c'è (my, VOL, slim delle `form`) il 12 di sinistra si
+vede e rende **18**, non 6. ⚠ Il discriminante **non è il numero di wrap**: `profilo` ne ha tre
+e rende 18, perché il primo è largo 0.
+
+> **Una misura fatta dove due errori si annullano non è una misura debole: è una misura che
+> conferma qualunque cosa.** `component/header/brand/margin-left` era stata azzerata a tutti i
+> modi, e la sua descrizione dichiarava la prova — «a 414 il kit rende `a.navbar-brand` a
+> `132..282`, cioè senza rientro». Vero, e su **una** famiglia d'header. Il controllo che
+> discrimina non è ripetere su un'altra pagina a caso: è chiedersi *quale meccanismo* rende
+> invisibile il valore, e cercare il caso in cui quel meccanismo non c'è.
+
+> **Corollario sul verso dell'errore.** Un token messo a 0 «perché non si vedeva» è la forma
+> peggiore: rende giusto dove è stato misurato, sbagliato altrove, e **nessun censimento sui
+> valori lo trova** — il legame c'è, il numero è coerente con sé stesso. È il gemello di
+> `surface/default` sul corpo del documento e del `color/text/inverted` dell'hero.
+
+**La leva minima per la geometria stantia non sblocca l'antenato: sblocca il nodo che è
+cambiato.** Le anteprime (istanze dirette del set) hanno seguito da sole; le 200 bande no — a xs
+il fratello `right` **si sovrapponeva** al marchio, a sm il logo teneva un offset interno di 12
+con `paddingLeft: 0`. Provate due leve su due frame di controllo: `layoutSizingHorizontal`
+`FIXED → HUG` **sul `navbar-brand` stesso** risolve **entrambi i difetti**; il round-trip di
+`primaryAxisSizingMode` sul `container` non aggiunge **niente**. Il giro dell'08/08 forzava
+l'antenato perché lì a muoversi era lui. E un round-trip su un nodo `HUG` è più sicuro per
+costruzione: si torna al valore di partenza, e non c'è nessun asse «che non stai guardando» da
+cancellare. 200 toccati, **186 mossi**.
+
+> **Un confronto kit ⇄ Figma esteso a tutte le pagine verifica anche ciò che non stavi
+> misurando.** Le 50 righe non dicono solo che il marchio è al posto giusto: dicono che
+> **l'assegnazione della famiglia d'header pagina per pagina** in Figma coincide con quella del
+> kit su tutte e 50 — un'ipotesi su cui il file poggiava da settimane e che nessuno aveva
+> controllato.
