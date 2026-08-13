@@ -56,3 +56,69 @@ altezze non poteva trovarlo e l'utente sì.
 > `content-outcome` a xs, che sembrava un colore sbagliato, è il kit al pixel
 > (`rgb(238,220,0)` a 414, trasparente da 768). *Prima di chiamare mancante un blocco, chiedi
 > quanto è alto nel kit.*
+
+# Correzione (13/08, stesso giorno): il difetto non era il colore, era la SAGOMA
+
+Rilievo dell'utente su uno scatto di `form-02` a lg: «a me non sembra siano corrette». Aveva
+ragione, e il mio errore ha una forma precisa — **avevo verificato il colore e non
+l'estensione.** Il fondo `#F2F8FF` delle quattro pagine `form` è al posto giusto e alto
+giusto (`form-02` a lg: Figma 281, kit 281); quello che manca è **quello che sta sotto**.
+
+## Il pattern `content-pattern` (core.css:8669-8692)
+
+```
+#content-abstract.concept-app.content-pattern::after {
+  content:" "; position:absolute; display:block;
+  width:100%; height:120px; bottom:-120px; z-index:1;
+  background-color:transparent; background-position:center bottom; background-repeat:no-repeat;
+}
+.pattern-01::after { background-image: url(/assets-da/core/img/bg/bg-pattern-cyan-01.png) }
+.pattern-02::after { background-image: url(/assets-da/core/img/bg/bg-pattern-cyan-02.png) }
+```
+
+I due PNG sono **3300×800 RGBA**; il box è 1334×120 con `background-size: auto`, quindi si
+vedono **le ultime 120 righe** dell'immagine, centrate in orizzontale. Il risultato è una
+**onda azzurra che sborda sotto la fascia**, e la card della pagina ci sta **sopra**: nel kit
+la card comincia a y **346** mentre la fascia solida finisce a **345** e l'onda continua fino
+a **~454**.
+
+Bordo inferiore misurato per campionamento (`form-02` a 1334, dove la card non copre):
+**x=0 → 451, x=100 → 453, x=180 → 454** a sinistra; **x=1180 → 438, x=1300 → 442, x=1333 →
+443** a destra. Non è simmetrica.
+
+## In Figma non esiste, su nessuna delle quattro pagine e nessuna banda
+
+Censite le 16 bande: l'unico nodo il cui nome contiene «pattern» **è il blocco stesso**. Le
+quattro pagine del kit che lo usano:
+
+| pagina | classi | asset |
+|---|---|---|
+| `form-02` | `concept-app content-pattern pattern-02` | `bg-pattern-cyan-02.png` |
+| `assistenza-recupero-credenziali` | `concept-app content-bg bg-cyan content-pattern pattern-01` | `-01` |
+| `index` (MyPoste) | `concept-app mode-reverse content-pattern pattern-01` | `-01` |
+| `profilo` | `concept-app mode-reverse mode-xs-basic content-pattern pattern-01` | `-01` |
+
+⚠ Su `mode-reverse` il pattern ha regole **diverse** (core.css:12901-12920): a xs diventano
+due pseudo-elementi `::before`/`::after` **trasparenti** resi solo da una `box-shadow` bianca
+— la stessa forma già incontrata sulla sagoma ellittica di Concept A, dove «quello che si
+vede non è l'elemento: è la sua ombra».
+
+## Perché nessuna misura poteva trovarlo
+
+Il pattern è **`position: absolute` con `bottom: -120px`**: non occupa spazio, quindi non
+muove **nessuna** delle 200 altezze, e le quattro pagine `form` restano a Σ 0 con o senza. E
+non è un colore sbagliato, quindi nemmeno un censimento sui fill lo vede: **è un elemento
+assente**. Lo vede solo chi guarda — e infatti l'ha visto l'utente.
+
+> **«Il fondo è giusto» e «la fascia è giusta» sono due affermazioni diverse.** Avevo
+> misurato il primo (`#F2F8FF`, token, quattro bande) e concluso il secondo. La verifica che
+> avrebbe discriminato costava un ritaglio affiancato — quello che poi ha fatto l'utente.
+
+## Da fare, con le misure già pronte
+
+Portare l'onda in Figma **come vettore dai numeri misurati** (non come PNG importato: la
+regola del progetto vieta di importare asset nel file di libreria), `layoutPositioning:
+'ABSOLUTE'` ancorato al fondo del `content-abstract`, `y = +0` rispetto al bordo inferiore e
+altezza ~110. Serve il campionamento del bordo per **due pattern × quattro bande**, con lo
+stesso metodo di `scratchpad/campiona-ellissi.mjs`. ⚠ E prima di disegnare, decidere se
+`mode-reverse` (che a xs rende **ombre bianche**, non l'onda) chiede una seconda forma.
