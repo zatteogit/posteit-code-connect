@@ -2321,3 +2321,42 @@ argomentato); blocchi 8×8 a xs **29,2 % → 20,55 %**. Dettaglio in
 > (`core.css:12744`), quindi dove l'utility c'e' il token `component/button/group/margin` va
 > **scollegato**, non sommato — altrimenti lo stesso margine si conta due volte, una per
 > portatore.
+
+## Il gutter non appartiene alla colonna (13/08, chiusura del blocco 6 di `assistenza-home`)
+
+`assistenza-home` chiusa a **−2,28 / −10 / −9 / −1** (Σ 22,28), blocchi 8×8
+**18,56 / 17,22 / 14,04 / 11,50 %**. Dettaglio in `scratchpad/schermata-assistenza-home.md`.
+La voce di backlog diceva tre cose e **nessuna reggeva** alla rimisura; sotto ce ne sono
+quattro che valgono oltre la schermata.
+
+> **Σ che smette di scendere non vuol dire schermata finita.** Il blocco 6 non aveva difetti
+> di altezza oltre al residuo dichiarato, e aveva **148px di larghezza sbagliata a sm**, 4px
+> di indentazione a tutte le bande e i **testi nelle colonne sbagliate**. Σ è identico prima e
+> dopo. Un ciclo per schermata che si ferma quando il numero smette di muoversi chiude sul
+> difetto piu' visibile che gli resta.
+
+> **Il gutter non appartiene alla colonna, appartiene alla riga.**
+> `component/main-pills/collection-link/item-min-width` includeva i 12 di `padding-right` del
+> `li`, e le voci uscivano 12 troppo larghe **senza che la scatola totale sbagliasse**: la
+> somma torna lo stesso, perche' il gutter mancante e' esattamente il di piu' delle due
+> colonne. E' la stessa aritmetica delle due famiglie `tech/grid/width/{container,content}`,
+> vista dal lato di un `min-width`.
+
+> **Una composizione di classi puo' cambiare un valore che la classe base dichiara.**
+> `.list-arrow-large li` indenta 30 (icona 24 + gap 6); `.list-arrow-large.list-tailback li`
+> indenta 40 con `::before` a left 12, cioe' gap **4** — e la `ul` sborda di 12 per lato. Chi
+> modella la classe base e poi «aggiunge il modificatore» sbaglia il gap di 2 e la larghezza
+> di 12. La composizione compare **una volta sola in tutto il kit**: non paga una famiglia
+> Figma, paga l'override — il criterio di `cerca-risultati-luoghi` applicato al contrario.
+
+> **L'impacchettamento dei float non e' pari/dispari.** Con una voce alta il doppio, la
+> colonna sinistra prende `0,3,5,7,9` e la destra `1,2,4,6,8`; solo quando le voci sono tutte
+> uguali le colonne alternano. Figma metteva pari/dispari a tutte e quattro le bande — giusto
+> a lg **per coincidenza**, e a xs, dove le due colonne si impilano, produceva
+> `0,2,4,6,8,1,3,5,7,9` invece dell'ordine del DOM. *La ripartizione si misura leggendo la `x`
+> delle voci, non si deduce dall'algoritmo.*
+
+E, terza volta in due giorni: **il selettore per nome non trova gli stessi oggetti su pagine
+diverse.** Un censimento su `tailback` ha risposto «il blocco non c'e'» su `gamma` e
+`scheda-default`, dove si chiama `content (Link utili)` e `Link utili` — e dove ci sono due
+difetti veri (`col-sm-*` al posto di `col-md-*`, e la lista che manca del tutto).
