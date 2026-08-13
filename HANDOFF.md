@@ -61,31 +61,15 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
    misura fatta dove i due margini si annullano. Ora 50 pagine su 50 a delta 0, 200 altezze
    ferme. Diario: [`scratchpad/header-marchio-xs.md`](scratchpad/header-marchio-xs.md).
-5. **Le bolle `.animation-objgroup`** — **decisione presa** (utente, 13/08): un **fotogramma
-   dichiarato**, t = 12,5 s. Misura **completa e verificata** in
-   [`scratchpad/bolle-fotogramma.md`](scratchpad/bolle-fotogramma.md) + `bolle-spec.json`.
-   Sono **5 pagine, non 6** (`b05` non le ha), `animation-02` sta **solo su b02**, gli span sono
-   **10 e uno e' un triangolo**, e `mode-dark` serve in entrambi i versi. Due invarianti reggono
-   senza eccezioni: forma/rotazione/opacita'/raggio **costanti** fra pagine e bande, e distanza
-   dal **fondo** costante (cioe' un vincolo `MAX`, senza numeri per modo); varia solo `left`,
-   che e' una percentuale.
-   ✅ **La posa NON e' bloccata** — il mio primo verdetto era sbagliato. Il contenitore delle
-   bolle e' la **colonna** (`.col-sm-5.abstract-wrap`, `position:relative`), non l'immagine, e in
-   Figma si chiama **`col-picture`**: misura 461 e non 485 perche' la `width` e' legata a
-   `tech/grid/width/content/col-5`, cioe' **senza gutter**, che e' la convenzione dichiarata del
-   file. Cercando la scatola *con* gutter non potevo trovarla: quella, per costruzione, non e' un
-   nodo. Δw − 24 = **0** su 5 casi su 6. Il modello della colonna e' gia' giusto e non e' un
-   ripiego: `FILL` (= `align-items: stretch`) + `minHeight` legata a
-   `component/hero/picture/b-column-min-height` (= `min-height: 290/356`). La posa chiede una
-   **conversione** (+24 in larghezza, −12 sulla x), non una correzione.
-   ✅ **Il difetto della colonna e' chiuso** (decisione dell'utente: asse variante). Creato
-   l'asse **`colonne`** su `hero/intro` — `5+7` default, `5+6` (a03, a04), `6+6` (b03, b05) —
-   che morde **solo a lg**: a sm e md tutte e dodici le pagine concept sono identiche. La misura
-   ha allargato la voce: serve anche a **`concept=a`** e a **`b05`**, non al solo `b03`.
-   36 confronti su 36 a delta 0; 2 altezze mosse su 200, **entrambe verso il kit**.
-   Diario: [`scratchpad/hero-asse-colonne.md`](scratchpad/hero-asse-colonne.md).
-   ➡ **La posa delle bolle e' ora sbloccata**: contenitore `col-picture` + gutter (+24 in
-   larghezza, −12 sulla x), verticale gia' risolto dal vincolo `MAX`.
+5. ~~**Le bolle `.animation-objgroup`**~~ — **chiuse il 13/08**. Decisione dell'utente: un
+   **fotogramma dichiarato**, t = 12,5 s. Costruito `.atom/animation-objgroup` (asse
+   `gruppo = 01|02`) e messo nelle 5 varianti `concept=b` di `hero/intro`, acceso da un BOOLEAN
+   `mostra-bolle`. La forma che rende tutto possibile e' il **binario**: `relative-transform`
+   non e' sovrascrivibile su un'istanza, quindi le posizioni devono essere indipendenti dalla
+   larghezza — un frame largo 0,01 con vincolo `SCALE` porta la percentuale, la forma dentro
+   porta l'offset costante. Il tema segue la collection `Theme`, non un asse.
+   Cancelli: **200 span su 20 bande, nessuno oltre 0,5 px**; 200 altezze ferme.
+   Diario: [`scratchpad/bolle-fotogramma.md`](scratchpad/bolle-fotogramma.md).
 6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
    (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
    blocco campagna, ancora da scomporre.

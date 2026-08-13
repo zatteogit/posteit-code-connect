@@ -2257,3 +2257,29 @@ colonna di testo) e `6+6` (**b03, b05** — entrambe). `a05` dichiara `col-lg-7`
 > di un'istanza. La guardia `!== 98` ha bloccato la scrittura — giustamente, perché non sapevo
 > perché — ma il controllo che decide è **per variante**, e lì era 98 identico voce per voce.
 > *Quando un totale salta e la ripartizione no, a essere cambiato è il contatore.*
+
+## Le bolle, posate: il «binario» che rende una posizione percentuale (13/08)
+
+Chiusa la voce 5. Dettaglio in `scratchpad/bolle-fotogramma.md`; componente `.atom/animation-objgroup`
+(`13835:5270`), colore in `Theme` (`component/hero/bubble/fill`).
+
+> **`relative-transform` non è sovrascrivibile su un'istanza** — verificato con un esperimento,
+> non dedotto (si aggiunge a `min-size`, `stack-positioning`, `vertical-constraint`). Quindi la
+> `x` di una forma dentro un'istanza **non si scrive**, e una posizione che è una **percentuale**
+> del contenitore non si può baccare per istanza.
+
+> **Il binario è il modo di esprimere una percentuale in Figma.** Ogni forma sta dentro un frame
+> largo **0,01** con vincolo `SCALE` — che scala la `x` col contenitore e lascia 0,01 a 0,01 — e
+> la forma dentro porta l'offset costante con `MIN`. In verticale `MAX`, che *è* il `bottom`
+> costante del CSS. Così **un solo componente serve tutte e cinque le larghezze**, xs fluido
+> compreso: Δy **0,01 su tutte e 20 le bande**, Δx max **0,29** (l'arrotondamento del gutter a md).
+
+> **`offsetWidth`/`offsetHeight` SONO il border box; sommare i bordi a mano no.** La prima sonda
+> faceva `width + borderTop + borderRight`, giusto solo a bordi uguali — e lo span-triangolo li ha
+> **0/50/100/50**. Con quella formula la ricostruzione sbagliava di **98 px**; con `offsetWidth`
+> va a **0,019 px** su 200 span.
+
+> **Ho ri-digitato a mano un TSV prodotto dalla macchina e ci ho messo dentro un errore.** Il
+> confronto accusava 23 px su una banda; riletto dal file, Figma dava il valore giusto — avevo
+> copiato la riga di md dentro quella di sm. *Spezzare la chiamata è legittimo, ricucire due
+> risposte a mano no*, e vale anche quando la risposta è un numero solo.

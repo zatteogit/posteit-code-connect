@@ -74,11 +74,10 @@ for (const nome of PAGINE) {
           let rot = 0, tx = 0, ty = 0
           if (m) { const [a, b2, , , e, f] = m[1].split(',').map(Number)
             rot = r2(Math.atan2(b2, a) * 180 / Math.PI); tx = r2(e); ty = r2(f) }
-          const bw = parseFloat(cs.borderTopWidth) || 0
           const cssW = parseFloat(cs.width) || 0, cssH = parseFloat(cs.height) || 0
-          // scatola di bordo prima della trasformata (il border-box e' contenuto+bordi)
-          const boxW = cssW + bw + (parseFloat(cs.borderRightWidth) || 0)
-          const boxH = cssH + bw + (parseFloat(cs.borderBottomWidth) || 0)
+          // `offsetWidth/Height` SONO il border box senza trasformata: sommare i bordi a mano
+          // sbaglia sullo span-triangolo, che li ha asimmetrici (0/50/100/50).
+          const boxW = s.offsetWidth, boxH = s.offsetHeight
           gruppo.span.push({ i: i + 1,
             bboxX: r2(bs.x - bg.x), bboxY: r2(bs.y - bg.y), bboxW: r2(bs.width), bboxH: r2(bs.height),
             cssW: r2(cssW), cssH: r2(cssH), boxW: r2(boxW), boxH: r2(boxH),

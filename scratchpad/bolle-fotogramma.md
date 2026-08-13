@@ -131,3 +131,65 @@ piu' grande di questo.
 > trovarlo e' un risultato: dice che il prossimo lavoro non e' «disegnare le bolle» ma
 > «riconciliare la colonna», e che farlo al contrario produrrebbe dieci forme messe bene su una
 > scatola sbagliata.
+
+
+# La posa, eseguita (13/08)
+
+Sbloccata la geometria della colonna (v. la correzione qui sopra), le bolle sono in Figma.
+
+## La forma, e perche' e' quella
+
+Il vincolo che decide tutto: **`relative-transform` non e' sovrascrivibile su un'istanza**
+(*This property cannot be overridden in an instance*) — verificato con un esperimento, non
+dedotto. Quindi la `x` di una forma dentro un'istanza **non si scrive**, e siccome `left` e' una
+percentuale del contenitore (che ha 5 larghezze diverse), un componente con posizioni assolute
+sarebbe servito a una larghezza sola.
+
+La soluzione e' il **binario**: ogni forma sta dentro un frame largo **0,01** con vincolo
+`SCALE`, che porta la percentuale (`SCALE` scala la `x` col contenitore, e una larghezza di 0,01
+resta 0,01); la forma dentro porta l'offset costante `boxW/2 + tx` con vincolo `MIN`, e in
+verticale `MAX`, che e' esattamente il `bottom` costante del kit. **Cosi' un solo componente
+serve tutte e cinque le larghezze**, xs fluido compreso.
+
+- `.atom/animation-objgroup` **13835:5270**, asse `gruppo = 01 | 02`, 10 forme per variante.
+- Colore: **`component/hero/bubble/fill`** nella collection **`Theme`** (light
+  `rgba(57,65,70,.3)`, dark `rgba(255,255,255,.2)`). Il tema **non e' un asse**: segue il modo
+  della pagina, che e' cio' che il kit fa con `mode-light`/`mode-dark`.
+- Un'istanza per ognuna delle **5 varianti `concept=b`** di `hero/intro`, dentro `col-picture`,
+  a `x = −12` e larga `col + 24` (il contenitore del kit e' la colonna **col gutter**), **a
+  indice 0** — nel kit la foto sta sopra (`elementsFromPoint`: `img → picture →
+  animation-objgroup`). Accesa da un BOOLEAN **`mostra-bolle`** di default `false`; il gruppo si
+  sceglie per pagina.
+
+## Cancelli
+
+| | esito |
+|---|---|
+| ricostruzione del modello contro il DOM | **0,019 px** di errore massimo su 200 span |
+| posizioni Figma contro kit, 20 bande | **200 span, nessuno oltre 0,5 px** — Δx max **0,29** (l'arrotondamento del gutter a md, 401,66 contro 402), Δy max **0,01** |
+| altezze | **200 su 200 invariate** |
+
+Il Δy a 0,01 su tutte e venti le bande e' la prova che il vincolo `MAX` riproduce il `bottom`
+costante **esattamente**, senza un solo numero per modo.
+
+## Due errori miei, per memoria
+
+> **`offsetWidth`/`offsetHeight` SONO il border box; sommare i bordi a mano no.** La prima
+> versione della sonda faceva `width + borderTop + borderRight`, che e' giusto solo se i bordi
+> sono uguali — e lo span-triangolo li ha **0/50/100/50**. Con quella formula la ricostruzione
+> sbagliava di **98 px**; con `offsetWidth` va a **0,019**.
+
+> **Ho ri-digitato a mano un TSV prodotto dalla macchina e ci ho messo dentro un errore.** Il
+> confronto segnalava 23 px su `b04|sm`; riletto dal file, la Figma dava 254,97 come tutte le
+> altre bande sm — avevo copiato il valore di md nella riga di sm. E' esattamente la classe che
+> questo progetto ha gia' scritto: *spezzare la chiamata e' legittimo, ricucire due risposte a
+> mano no*. La verifica che l'ha smascherata e' stata rileggere il file invece di credere al
+> numero.
+
+## Residuo dichiarato
+
+Le altezze del contenitore in Figma non coincidono sempre con quelle del kit (per esempio
+`b01` a lg: 412 contro 444) perche' la colonna e' `FILL` ed eredita l'altezza della riga, che
+dipende dal contenuto della colonna di **testo**. Le bolle seguono il fondo della colonna, quindi
+il residuo e' **ereditato dalla pagina, non introdotto qui** — ed e' la ragione per cui il
+confronto e' fatto in coordinate relative al fondo.
