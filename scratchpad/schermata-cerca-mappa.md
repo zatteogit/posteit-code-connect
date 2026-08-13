@@ -116,3 +116,68 @@ E **va a capo**: `ul` alta 169 a xs (4 righe), 85 a sm (2), 43 a lg (1). In Figm
 2. legare il margine del blocco 2 a `component/main/section/margin-bottom` e sbloccare
    l'altezza della mappa;
 3. poi il −5,02, che a quel punto sarà l'unico residuo.
+
+---
+
+## Passo 3 — eseguito: Σ306,06 → **Σ0,06**
+
+Altezze **1487 · 1603 · 1775 · 1753** contro il kit `…,02`: resta **−0,02 ×4**, cioè la
+frazione. Blocchi 8×8 **8,8 / 5,9 / 5,9 / 5,1 %**. Le altre **196 bande della page ferme**.
+
+### La legenda c'era — a dire il contrario era la MIA sonda
+
+> **Avevo scritto «la `ul.list-inline` è vuota, zero figli». Era falso.** La camminata che
+> l'aveva letta aveva `d < 5` e l'`ul` stava esattamente a profondità 5: si è fermata *sopra*
+> i figli e ha stampato il nodo senza contenuto. Un albero troncato non è distinguibile da un
+> albero vuoto — è lo stesso difetto dei dump troncati dell'atto 100, in forma più insidiosa
+> perché qui il troncamento riguardava **il nodo che stavo esaminando**, non uno lontano.
+>
+> A salvarlo è stata una guardia scritta per altro: lo script di costruzione si rifiutava se
+> `ul.children.length` non era zero, e ha risposto «già popolata (5)» su tutte e quattro le
+> bande invece di creare cinque doppioni. *La guardia che serve non è quella che verifica il
+> tuo risultato: è quella che mette in dubbio la tua premessa.*
+
+I difetti veri della legenda erano quattro, tutti di configurazione:
+
+| | Figma | kit |
+|---|---|---|
+| wrap | `NO_WRAP` → **una riga sola, alta 24** | va a capo: **4 · 2 · 1** righe |
+| gap | 24 | **28,5** = `me-4` 24 + lo spazio del markup fra due `inline-block` |
+| segnaposti | 24×24 | **35×43** (i due pin) e **34×42** (i tre locker) |
+| allineamento | `CENTER` ovunque | `text-xs-left` a xs, `center` da sm |
+
+Dopo: `ul` **177 · 93 · 93 · 51** e blocco **217 · 133 · 133 · 91** — il kit al pixel. Le
+voci escono 163 · 145 · 200 contro 162,92 · 144,63 · 199,20.
+
+E un quinto difetto, che solo il passo 5 poteva trovare: **il testo era `#000000`** — nero
+puro, non legato, e nemmeno il `#1a1c1e` del kit. Ora è `color/text/hint` (`#5D5E61`), il
+semantico per ruolo di `.text-note`.
+
+### Il blocco mappa era già corretto, e il mio «−8 / +8» era un artefatto
+
+`.map` è **350 · 600 · 600 · 600** (`cerca.css:16` `37.5rem`, `:97` `21.875rem` a xs) e Figma
+dava già quei numeri. Il «blocco 2 −8 con margine +8» del passo 2 nasceva dal confrontare
+l'**altezza dichiarata** del `.content` (592 a lg) con quella di Figma — ma il `.content` è
+più corto del suo contenuto, perché `.map` porta `mb-4` e il margine sporge.
+
+> **Quando un blocco misura meno di ciò che contiene, l'altezza dichiarata non è la misura da
+> confrontare: lo è la posizione del blocco successivo.** Nel kit la legenda parte a
+> `441,02 + 600 + 24`, in Figma a `600 + pb 24`: identiche. Due difetti che si compensavano
+> non erano due difetti — non erano difetti affatto.
+
+### Il −5,02 era la pista del carosello
+
+`.slick-list` porta **`padding: 3px 0`** — i 3px che impediscono al focus ring delle pillole
+di essere tagliato. Il container vale quindi `3 + 35,02 + 3 = 41,02`, e in Figma la pista non
+aveva padding: usciva 36. **Un solo padding di 3px, moltiplicato per quattro bande, era tutto
+il residuo della schermata.**
+
+Le pillole erano già giuste (35 contro 35,02, larghezze entro 0,8 su tutte e nove).
+
+## Residui dichiarati
+
+- **−0,02 ×4**: la frazione, metrica di testo.
+- I **cinque pin** restano segnaposti dichiarati: non sono nella library esterna, e vanno
+  segnalati a chi la possiede.
+- Il **bottone filtro** rende 36 dove il kit dà 35: non incide sull'altezza (il container è
+  determinato dalla pista, 41), ma è un rilievo aperto.
