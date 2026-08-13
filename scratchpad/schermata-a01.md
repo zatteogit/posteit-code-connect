@@ -118,6 +118,61 @@ di `price-subinfo` reso 20 invece di 24 → 138 − 114 = 24.
 ⚠ Restano da misurare `a03`, `a05`, `b03`, `b04` (forme *riga* e *boxed*): non sono state
 guardate, e usano famiglie diverse.
 
+## Chiuso il 13/08: lo spec è 102 a tutte e quattro le bande
+
+Il passo 1 («difetti condivisi dai due contesti») **risultava già eseguito** all'apertura
+della sessione, senza essere stato registrato: la main porta `component/pricing/subinfo`
+(14/24 ls 0,6), `component/pricing/info` (14/24), i margini 4 e 8 fra i paragrafi e il 4+4
+attorno al `previous-offer`, e rende **138** — cioè la forma card-detailed al pixel su
+`gamma` a xs·sm, che è proprio ciò che questa scheda aveva predetto.
+
+Restavano tre difetti, tutti sul lato concept:
+
+| difetto | dov'era | tier |
+|---|---|---|
+| contenuto **segnaposto** (`Advantage / 7 / ,00 / Lorem ipsum dolet`) a lg, md, xs | istanze di pagina | pagina |
+| filetto acceso a **sm**, dove `border-md-left` sta in `@media (min-width:992px)` (`core.css:3472`) | variante autorata | building block |
+| nodo `border` **largo 32 in `FILL`**, che rubava 32px alla colonna | variante autorata | building block |
+
+Il terzo è quello che produceva il numero: a md il contenuto usciva **107,4** invece di
+138,4, e «fino al 31/12/2016» andava a capo → subinfo **48** invece di 24, cioè **+24**.
+
+**Il modello sbagliato non erano i numeri, era la forma.** In CSS `border-left` e
+`padding-left` stanno sullo stesso box (`.advantage-detail-spec`); modellare il bordo come un
+**fratello** che occupa spazio è un'emulazione, e appena quel fratello prende una larghezza
+sbagliata il contenuto si sposta. Ora è uno `stroke` sinistro 1px `INSIDE` con
+`strokesIncludedInLayout: true` sul nodo `content` — cioè la stessa ricetta del `border-box`
+già scritta in `CLAUDE.md` — applicato sulle **quattro varianti autorate** di
+`.building-blocks/abstract-advantage`. Contenuto: `larghezza − 1 − 24` = 177,3 a lg, 138,4 a
+md; 193 e 183 a sm e xs, dove il bordo non c'è.
+
+> **Una larghezza che non si lascia scrivere non è sempre geometria stantia: può essere un
+> morsetto.** Il filetto restava 32 dopo `resize()` (no-op silenzioso, già noto), dopo
+> `layoutSizingHorizontal = FIXED`, dopo `HUG`, e dopo il round-trip di
+> `counterAxisSizingMode`. Ogni campo dell'istanza coincideva con la main e il nodo
+> **renderizzava** comunque 32. La causa era `minWidth = maxWidth = 32` — e
+> `overriddenFields` **non li elenca**, quindi il censimento degli override diceva che
+> l'unica differenza erano `counterAxisSizingMode` e `layoutGrow`. Si vedono solo
+> interrogandoli per nome.
+
+> **`minWidth`/`maxWidth` non si scrivono da nessun punto dentro un'istanza** — né sul nodo
+> di pagina né sull'istanza autorata dentro il componente: *«This property cannot be
+> overridden in an instance: min-size»*. Un morsetto messo dall'interfaccia è quindi
+> **irraggiungibile via script**, e l'unica uscita è cambiare il portatore. È il motivo per
+> cui la correzione è finita su `content`: non per eleganza, perché l'altra strada non
+> esiste.
+
+> **Il segnaposto non si vede dove non va a capo.** Lo stesso testo sbagliato stava su tre
+> bande e produceva un numero su **una sola** — quella dove la colonna era abbastanza
+> stretta. Un censimento del contenuto fatto guardando le altezze avrebbe trovato un caso
+> su tre.
+
+**Prova che nient'altro si è mosso**: 200 altezze di pagina rilette dopo, identiche alla
+lettura fatta **prima** di scrivere — `gamma` compresa (24 istanze della stessa main).
+
+**Resta aperto**: `content-main`, `−18 / −18 / −26 / −64`, non scomposto. `a01` è
+**parcheggiata**: sta nella terza fascia della priorità, e la prossima è `vol-01`.
+
 ## Poi: `content-main`, −18 / −18 / −26 / −66
 
 Non ancora scomposto. È il secondo blocco della pagina e il delta cresce con la larghezza,

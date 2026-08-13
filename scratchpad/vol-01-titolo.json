@@ -1,0 +1,35 @@
+{
+ "768": {
+  ".abstract-heading h1": [
+   {
+    "tag": "h1",
+    "cls": "clearfix",
+    "id": null,
+    "x": 24,
+    "y": 104,
+    "w": 410,
+    "h": 42,
+    "m": "0/0/8/0",
+    "p": "0/0/0/0",
+    "fontSize": "28px",
+    "lineHeight": "42px"
+   }
+  ],
+  ".abstract-heading .fs-extrasmall": [
+   {
+    "tag": "span",
+    "cls": "fs-extrasmall",
+    "id": null,
+    "x": 24,
+    "y": 160,
+    "w": 245.5,
+    "h": 15,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "12px",
+    "lineHeight": "18px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "414": {
+  "#headingZero .icon-success": [
+   {
+    "tag": "span",
+    "cls": "icon icon-success",
+    "id": null,
+    "x": 29,
+    "y": 617.45,
+    "w": 24,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#headingZero .accordion-toggle": [
+   {
+    "tag": "a",
+    "cls": "accordion-toggle",
+    "id": null,
+    "x": 29,
+    "y": 615,
+    "w": 356,
+    "h": 36.45,
+    "m": "0/0/0/0",
+    "p": "0/24/0/0"
+   }
+  ],
+  "#collapseZero": [
+   {
+    "tag": "div",
+    "cls": "panel-collapse collapse in",
+    "id": "collapseZero",
+    "x": 13,
+    "y": 675.45,
+    "w": 388,
+    "h": 1056,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#headingZero .icon-success": [
+   {
+    "tag": "span",
+    "cls": "icon icon-success",
+    "id": null,
+    "x": 227,
+    "y": 623.45,
+    "w": 24,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#headingZero .accordion-toggle": [
+   {
+    "tag": "a",
+    "cls": "accordion-toggle",
+    "id": null,
+    "x": 227,
+    "y": 621,
+    "w": 880,
+    "h": 36.45,
+    "m": "0/0/0/0",
+    "p": "0/24/0/0"
+   }
+  ],
+  "#collapseZero": [
+   {
+    "tag": "div",
+    "cls": "panel-collapse collapse in",
+    "id": "collapseZero",
+    "x": 195,
+    "y": 681.45,
+    "w": 944,
+    "h": 596,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

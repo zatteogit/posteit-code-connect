@@ -1,0 +1,335 @@
+{
+ "414": {
+  "#collapseZero": [
+   {
+    "tag": "div",
+    "cls": "panel-collapse collapse in",
+    "id": "collapseZero",
+    "x": 13,
+    "y": 675.45,
+    "w": 388,
+    "h": 1056,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "1056px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#headingZero": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": "headingZero",
+    "x": 13,
+    "y": 591,
+    "w": 388,
+    "h": 84.45,
+    "m": "0/0/0/0",
+    "p": "24/16/24/16",
+    "height": "84.4531px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "24px",
+    "paddingBottom": "24px"
+   }
+  ],
+  "#collapseZero .panel-body": [
+   {
+    "tag": "div",
+    "cls": "panel-body",
+    "id": null,
+    "x": 13,
+    "y": 675.45,
+    "w": 388,
+    "h": 1056,
+    "m": "0/0/0/0",
+    "p": "0/16/16/16",
+    "height": "1056px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "16px"
+   }
+  ],
+  "#collapseZero .context-abstract": [
+   {
+    "tag": "div",
+    "cls": "context-abstract box-editable-area",
+    "id": null,
+    "x": 29,
+    "y": 675.45,
+    "w": 356,
+    "h": 168,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "168px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero form": [
+   {
+    "tag": "form",
+    "cls": "",
+    "id": "form-id050505",
+    "x": 29,
+    "y": 851.45,
+    "w": 356,
+    "h": 864,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "864px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-right my-2 clearfix",
+    "id": null,
+    "x": 29,
+    "y": 1655.45,
+    "w": 356,
+    "h": 52,
+    "m": "8/0/8/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "8px",
+    "marginBottom": "8px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#collapseZero": [
+   {
+    "tag": "div",
+    "cls": "panel-collapse collapse in",
+    "id": "collapseZero",
+    "x": 25,
+    "y": 607.45,
+    "w": 718,
+    "h": 644,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "644px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#headingZero": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": "headingZero",
+    "x": 25,
+    "y": 523,
+    "w": 718,
+    "h": 84.45,
+    "m": "0/0/0/0",
+    "p": "24/32/24/32",
+    "height": "84.4531px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "24px",
+    "paddingBottom": "24px"
+   }
+  ],
+  "#collapseZero .panel-body": [
+   {
+    "tag": "div",
+    "cls": "panel-body",
+    "id": null,
+    "x": 25,
+    "y": 607.45,
+    "w": 718,
+    "h": 644,
+    "m": "0/0/0/0",
+    "p": "0/32/24/32",
+    "height": "644px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "24px"
+   }
+  ],
+  "#collapseZero .context-abstract": [
+   {
+    "tag": "div",
+    "cls": "context-abstract box-editable-area",
+    "id": null,
+    "x": 57,
+    "y": 607.45,
+    "w": 654,
+    "h": 96,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "96px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero form": [
+   {
+    "tag": "form",
+    "cls": "",
+    "id": "form-id050505",
+    "x": 57,
+    "y": 711.45,
+    "w": 654,
+    "h": 516,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "516px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-right my-2 clearfix",
+    "id": null,
+    "x": 57,
+    "y": 1167.45,
+    "w": 654,
+    "h": 52,
+    "m": "8/0/8/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "8px",
+    "marginBottom": "8px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#collapseZero": [
+   {
+    "tag": "div",
+    "cls": "panel-collapse collapse in",
+    "id": "collapseZero",
+    "x": 195,
+    "y": 681.45,
+    "w": 944,
+    "h": 596,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "596px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#headingZero": [
+   {
+    "tag": "div",
+    "cls": "panel-heading",
+    "id": "headingZero",
+    "x": 195,
+    "y": 597,
+    "w": 944,
+    "h": 84.45,
+    "m": "0/0/0/0",
+    "p": "24/32/24/32",
+    "height": "84.4531px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "24px",
+    "paddingBottom": "24px"
+   }
+  ],
+  "#collapseZero .panel-body": [
+   {
+    "tag": "div",
+    "cls": "panel-body",
+    "id": null,
+    "x": 195,
+    "y": 681.45,
+    "w": 944,
+    "h": 596,
+    "m": "0/0/0/0",
+    "p": "0/32/24/32",
+    "height": "596px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "24px"
+   }
+  ],
+  "#collapseZero .context-abstract": [
+   {
+    "tag": "div",
+    "cls": "context-abstract box-editable-area",
+    "id": null,
+    "x": 227,
+    "y": 681.45,
+    "w": 880,
+    "h": 72,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "72px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero form": [
+   {
+    "tag": "form",
+    "cls": "",
+    "id": "form-id050505",
+    "x": 227,
+    "y": 761.45,
+    "w": 880,
+    "h": 492,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "492px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "#collapseZero .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-right my-2 clearfix",
+    "id": null,
+    "x": 227,
+    "y": 1193.45,
+    "w": 880,
+    "h": 52,
+    "m": "8/0/8/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "8px",
+    "marginBottom": "8px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

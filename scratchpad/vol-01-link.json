@@ -1,0 +1,23 @@
+{
+ "1334": {
+  ".abstract-wrap .btn-container .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-default btn-link visible-md visible-lg",
+    "id": null,
+    "x": 97,
+    "y": 265,
+    "w": 108.7,
+    "h": 24,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0",
+    "fontSize": "14px",
+    "lineHeight": "24px",
+    "fontWeight": "400",
+    "letterSpacing": "normal",
+    "color": "rgb(0, 71, 187)"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "414": {
+  ".abstract-wrap.col-sm-7": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-7",
+    "id": null,
+    "x": 0,
+    "y": 76,
+    "w": 414,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "52px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-7 .abstract": [
+   {
+    "tag": "div",
+    "cls": "abstract",
+    "id": null,
+    "x": 12,
+    "y": 76,
+    "w": 390,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-5": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-5",
+    "id": null,
+    "x": 0,
+    "y": 136,
+    "w": 414,
+    "h": 100,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "100px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-cart .advantage-detail-spec": [
+   {
+    "tag": "div",
+    "cls": "advantage-detail-spec py-1 me-3 me-md-5",
+    "id": null,
+    "x": 12,
+    "y": 136,
+    "w": 163.47,
+    "h": 100,
+    "m": "0/16/0/0",
+    "p": "4/0/4/0",
+    "height": "100px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "4px",
+    "paddingBottom": "4px"
+   }
+  ],
+  ".cart-promoimg": [
+   {
+    "tag": "img",
+    "cls": "cart-promoimg",
+    "id": null,
+    "x": 302,
+    "y": 136,
+    "w": 100,
+    "h": 100,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "100px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".abstract-wrap.col-sm-7": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-7",
+    "id": null,
+    "x": 12,
+    "y": 104,
+    "w": 434,
+    "h": 74,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "74px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-7 .abstract": [
+   {
+    "tag": "div",
+    "cls": "abstract",
+    "id": null,
+    "x": 24,
+    "y": 104,
+    "w": 410,
+    "h": 74,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "74px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-5": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-5",
+    "id": null,
+    "x": 446,
+    "y": 104,
+    "w": 310,
+    "h": 100,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "100px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-cart .advantage-detail-spec": [
+   {
+    "tag": "div",
+    "cls": "advantage-detail-spec py-1 me-3 me-md-5",
+    "id": null,
+    "x": 464.53,
+    "y": 113,
+    "w": 163.47,
+    "h": 82,
+    "m": "0/16/0/0",
+    "p": "4/0/4/0",
+    "height": "82px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "4px",
+    "paddingBottom": "4px"
+   }
+  ],
+  ".cart-promoimg": [
+   {
+    "tag": "img",
+    "cls": "cart-promoimg",
+    "id": null,
+    "x": 644,
+    "y": 104,
+    "w": 100,
+    "h": 100,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "100px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  ".abstract-wrap.col-sm-7": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-7",
+    "id": null,
+    "x": 30,
+    "y": 137,
+    "w": 562.33,
+    "h": 148,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "148px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-7 .abstract": [
+   {
+    "tag": "div",
+    "cls": "abstract",
+    "id": null,
+    "x": 42,
+    "y": 161,
+    "w": 538.33,
+    "h": 116,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "116px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-wrap.col-sm-5": [
+   {
+    "tag": "div",
+    "cls": "abstract-wrap col-sm-5",
+    "id": null,
+    "x": 592.33,
+    "y": 137,
+    "w": 401.66,
+    "h": 160,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12",
+    "height": "160px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  ".abstract-cart .advantage-detail-spec": [
+   {
+    "tag": "div",
+    "cls": "advantage-detail-spec py-1 me-3 me-md-5",
+    "id": null,
+    "x": 626.52,
+    "y": 168,
+    "w": 163.47,
+    "h": 98,
+    "m": "0/32/0/0",
+    "p": "4/0/4/0",
+    "height": "98px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "4px",
+    "paddingBottom": "4px"
+   }
+  ],
+  ".cart-promoimg": [
+   {
+    "tag": "img",
+    "cls": "cart-promoimg",
+    "id": null,
+    "x": 821.98,
+    "y": 137,
+    "w": 160,
+    "h": 160,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "160px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

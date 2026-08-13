@@ -1,0 +1,160 @@
+{
+ "768": {
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 24,
+    "y": 400,
+    "w": 720,
+    "h": 98,
+    "m": "0/0/24/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .box-advice .box-heading": [
+   {
+    "tag": "div",
+    "cls": "box-heading",
+    "id": null,
+    "x": 81,
+    "y": 425,
+    "w": 606,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 69,
+    "y": 425,
+    "w": 630,
+    "h": 48,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .row > div": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-8 col-md-9",
+    "id": null,
+    "x": 69,
+    "y": 425,
+    "w": 420,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-4 col-md-3 text-sm-right",
+    "id": null,
+    "x": 489,
+    "y": 425,
+    "w": 210,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "#content-main .box-advice .icon-round": [
+   {
+    "tag": "span",
+    "cls": "icon icon-round icon-round-danger",
+    "id": null,
+    "x": 41,
+    "y": 419.39,
+    "w": 32,
+    "h": 32,
+    "m": "0/0/0/0",
+    "p": "4/4/4/4"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 194,
+    "y": 466,
+    "w": 946,
+    "h": 98,
+    "m": "0/0/32/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .box-advice .box-heading": [
+   {
+    "tag": "div",
+    "cls": "box-heading",
+    "id": null,
+    "x": 251,
+    "y": 491,
+    "w": 832,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 239,
+    "y": 491,
+    "w": 856,
+    "h": 48,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .row > div": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-8 col-md-9",
+    "id": null,
+    "x": 239,
+    "y": 491,
+    "w": 642,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-4 col-md-3 text-sm-right",
+    "id": null,
+    "x": 881,
+    "y": 491,
+    "w": 214,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "#content-main .box-advice .icon-round": [
+   {
+    "tag": "span",
+    "cls": "icon icon-round icon-round-danger",
+    "id": null,
+    "x": 211,
+    "y": 485.39,
+    "w": 32,
+    "h": 32,
+    "m": "0/0/0/0",
+    "p": "4/4/4/4"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
