@@ -49,3 +49,45 @@ Il kit gli dà `p24/0/16/0` a xs e `p40/0/40/0` da sm.
 
 Scomporre il blocco 5 (il difetto regolare) e il blocco 4 a xs (il più grosso), in
 quest'ordine: il primo vale 174 sommato sulle quattro bande, il secondo 82 su una sola.
+
+## Passo 2 — il blocco 5 scomposto, e il margine corretto
+
+Il −52,09 / −46 / −38 / −38 del blocco 5 si divide in **tre** cause, e l'aritmetica torna:
+
+| causa | xs | sm | md | lg |
+|---|---|---|---|---|
+| primo `content-wrap` (`sr-only`) **nascosto** in Figma, nel kit alto 32 | −31 | −31 | −31 | −31 |
+| corpo del secondo `content-wrap` | −13,09 | −7 | −7 | −7 |
+| **margine** del blocco | −8 | −8 | 0 | 0 |
+| | −52,09 | −46 | −38 | −38 |
+
+### Il margine era legato, ed era il legame sbagliato
+
+I blocchi 4 e 5 **non seguono il ritmo `.content`**: portano le utility `mb-4 mb-sm-5`, cioè
+**24 a xs e 32 da sm**. In Figma il `paddingBottom` era legato a
+`component/main/section/margin-bottom` (16 · 24 · 32 · 32), che a md·lg dà lo stesso numero
+*per coincidenza* e a xs·sm sbaglia di 8.
+
+> **Un errore di RUOLO, non di valore**: il legame c'era, e nessun censimento sui letterali
+> lo trova. È lo stesso genere del `surface/default` messo sul corpo del documento, e la
+> firma è sempre la stessa — *sbaglia solo alle bande dove i due token divergono*.
+
+Slegato e messo 24 · 32 · 32 · 32 su entrambi i blocchi: pagine **4483 · 4525 · 4056 ·
+3864**, Σ|Δ| **316,28 → 284,28**.
+
+## Prossimo passo — e una domanda aperta, non una diagnosi
+
+Resta il **primo `content-wrap`**, che vale −31 a tutte e quattro le bande. In Figma è
+`content-wrap content-bg bg-cyan sr-only` con `visible: false`; nel kit rende **1×32**, cioè
+largo un pixel e alto 32, con `margin: -1` su tutti i lati — e la differenza fra il blocco
+(512,09) e il secondo wrap (481,09) è esattamente **31**.
+
+⚠ **Non renderlo visibile così com'è.** In Figma quell'istanza è larga quanto la banda e
+alta 132 con fondo cyan: accenderla dipingerebbe una fascia che nel kit non si vede. E prima
+di modellarlo va risolta una contraddizione: se `sr-only` lo rende `position: absolute`,
+l'elemento **non dovrebbe occupare spazio nel flusso**, e allora i 31 verrebbero da
+tutt'altro. La misura che discrimina è `position` e `height` calcolati su quel nodo — da
+fare prima di scrivere qualunque cosa.
+
+Poi restano: il corpo del secondo wrap (−13,09 / −7 ×3), il blocco 4 a xs (−82, che cambia
+segno da sm), il blocco 1 (−16 / −16 / −8 / −8, firma da padding) e i minori.
