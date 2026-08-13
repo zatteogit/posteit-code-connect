@@ -137,3 +137,65 @@ diverse), e vanno rimisurati **dopo** aver messo lo scorrimento: non sono una te
 2. **Lo scorrimento della tabella**: chiude il grosso del +177 a xs.
 3. **Il riflusso del riquadro**: è il pezzo grande (−393 a xs) e va deciso prima se
    comporlo per banda sulla pagina o costruire un componente dedicato.
+
+---
+
+# Esecuzione, passo 1: `.fs-large` — il gemello esisteva e non era collegato
+
+Il TEXT non prendeva il corpo dallo stile (`body/large/regular`, che vale **20/28**): aveva
+**legami propri** su `fontSize`/`lineHeight` verso `typography/body/size|line-height/large`.
+E quel token semantico **aliasava direttamente `variant/body/…`** in `Typography Variant`,
+che vale 24/36 in `pop` **a tutte e quattro le bande** — mentre il kit passa a 24/36 solo da
+1200 (`core.css:418` e `:14403`).
+
+> **La descrizione della variabile dichiarava il comportamento giusto e il valore non ce
+> l'aveva**: «⚠ Varia, ma dal nome non si vede: alias al gemello in Responsive (default 20;
+> **pop a lg → 24**)». Il gemello — `semantic/typography/body/{size,line-height}/large`, in
+> `Responsive` — **esisteva già con la rampa esatta** (20·20·20·24 e 28·28·28·36) e nessuno lo
+> consumava: il semantico lo scavalcava. La correzione è **due `setValueForMode`**, non un
+> modello nuovo. È la terza volta in due giorni che il modello giusto era già nel file.
+
+Applicato con una guardia che rifiuta se la rampa del gemello non è quella attesa. Dopo,
+`typography/body/size/large` risolve **20·20·20·24 in `pop`** e resta **20 ovunque in
+`default`** — per questo le pagine non-pop (fra cui le chiuse) non si muovono.
+
+### E il pezzo che la correzione ha scoperto
+
+Sistemato il corpo, il blocco 3 è passato a **+153 / −21 / −53 / −53**: cioè a sm·md·lg
+mancavano **8**. Sono il `margin-bottom` del `<p>`, che a **xs collassa fuori** dalla colonna
+(`col-sm-12` non è flottata sotto sm) e da sm resta dentro — **lo stesso meccanismo** del
+titolo → `.row-space` di `assistenza-home`. Distacco portato a **16 a xs e 24 da sm**.
+
+## Stato
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −196 | −134 | +46 | +38 | 414 |
+| dopo `.fs-large` + distacco | **−240** | **−134** | **+46** | **+46** | **466** |
+
+> Σ **sale**, e va letto insieme al resto: il +44 di troppo a xs **stava cancellando** parte
+> del −393 del riquadro. È lo stesso pattern di `assistenza-home` — la misura che autorizza
+> una correzione non è il delta del blocco, è la somma delle cause.
+
+Blocco 3 ora a **+153 / −13 / −45 / −45**: resta **solo la tabella**.
+
+### Effetto sulle altre pagine — il token vale su 17
+
+Σ sulle 50 pagine **84.007,80 → 83.821,62 (−186)**, **tutte e 11 le pagine chiuse ferme**.
+Migliorano `scheda-default` (−156 a xs), `landing` e `premium` (−156), `home` (−84),
+`brand` (−52), `serv-online-*` (−52), `index`, `cerca-spedizioni`.
+
+⚠ **Il ricalcolo va propagato a mano lungo la catena degli antenati.** Cambiare il token
+aggiorna i TEXT ma lascia stantie le scatole sopra: `cerca-risultati-luoghi` non si muoveva
+di un pixel con il testo già a 28. La forma economica è raccogliere le **catene** dei soli
+nodi legati e fare il round-trip su quelle (2 chiamate per 200 frame), non ricalcolare gli
+alberi interi — che va in timeout.
+
+## Restano, in ordine
+
+1. **La tabella dei CAP** (+153 a xs, −45 da md): nel kit `.table-responsive` scorre.
+2. **Il riflusso del `panel-tile`** (−393 a xs): il pezzo grosso. ⚠ **Il conto è cambiato**:
+   il riquadro sta su **5 pagine** del kit (`cerca-risultati-luoghi` 4, `bacheca` 2,
+   `conti` 5, `carte` 5, `posteid` 6) più 2 include — quindi **il componente dedicato si
+   ripaga**, e comporlo per banda sulla singola pagina sarebbe il lavoro pagato cinque volte.
+   Prima di costruirlo, verificare che le cinque pagine usino la **stessa** anatomia interna.

@@ -26,14 +26,14 @@ cerca-risultati	lg	1200	2813
 cerca-risultati	md	1024	2721
 cerca-risultati	sm	768	2721
 cerca-risultati	xs	414	4121
-cerca-risultati-luoghi	lg	1200	1927
+cerca-risultati-luoghi	lg	1200	1935
 cerca-risultati-luoghi	md	1024	1901
 cerca-risultati-luoghi	sm	768	1753
-cerca-risultati-luoghi	xs	414	1935
+cerca-risultati-luoghi	xs	414	1891
 cerca-spedizioni	lg	1200	4141
-cerca-spedizioni	md	1024	4067
-cerca-spedizioni	sm	768	4111
-cerca-spedizioni	xs	414	5243
+cerca-spedizioni	md	1024	4059
+cerca-spedizioni	sm	768	4103
+cerca-spedizioni	xs	414	5227
 gamma · Gamma prodotto	lg	1334	4132
 gamma · Gamma prodotto	md	1024	4100
 gamma · Gamma prodotto	sm	768	4335
@@ -45,7 +45,7 @@ appuntamenti-home	xs	414	2041
 home · Homepage	lg	1334	6651
 home · Homepage	md	1024	7019
 home · Homepage	sm	768	7229
-home · Homepage	xs	414	11726.9941
+home · Homepage	xs	414	11642.9941
 banner · Homepage con banner	lg	1334	866
 banner · Homepage con banner	md	1024	866
 banner · Homepage con banner	sm	768	793
@@ -65,11 +65,11 @@ hub-scheda	xs	414	3057
 landing	lg	1334	5647
 landing	md	1024	5909
 landing	sm	768	6026
-landing	xs	414	11888.9844
+landing	xs	414	11732.9844
 premium	lg	1334	6067
 premium	md	1024	6329
 premium	sm	768	6292
-premium	xs	414	12164.9844
+premium	xs	414	12008.9844
 posteid	lg	1334	801
 posteid	md	1024	781
 posteid	sm	768	879
@@ -82,19 +82,19 @@ login	lg	1200	1285
 login	md	1024	1309
 login	sm	768	1295
 login	xs	414	1445
-index · MyPoste (area clienti)	xs	414	4255
+index · MyPoste (area clienti)	xs	414	4239
 profilo · Il tuo profilo	xs	414	2265
 bacheca · Bacheca	xs	414	890.5
 bacheca-messaggio · Messaggio	xs	414	1097
 bpol/conti · Conti	xs	414	2082.5
 bpol/carte · Carte	xs	414	1975
-index · MyPoste (area clienti)	sm	768	3694
+index · MyPoste (area clienti)	sm	768	3686
 profilo · Il tuo profilo	sm	768	1641
 bacheca · Bacheca	sm	768	834.5
 bacheca-messaggio · Messaggio	sm	768	867
 bpol/conti · Conti	sm	768	2030.25
 bpol/carte · Carte	sm	768	1883.5
-index · MyPoste (area clienti)	md	1024	2896
+index · MyPoste (area clienti)	md	1024	2852
 profilo · Il tuo profilo	md	1024	1536
 bacheca · Bacheca	md	1024	846
 bacheca-messaggio · Messaggio	md	1024	686
@@ -109,7 +109,7 @@ bpol/carte · Carte	lg	1334	1866.25
 brand · Pagina Brand	lg	1334	7285
 brand · Pagina Brand	md	1024	8317
 brand · Pagina Brand	sm	768	9721
-brand · Pagina Brand	xs	414	11302.9941
+brand · Pagina Brand	xs	414	11250.9941
 form-01 · Form Funnel	xs	414	2594.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2
@@ -177,7 +177,7 @@ b05 · Concept B (Base)	xs	414	2195
 scheda-default · Scheda prodotto	lg	1334	7831.3511
 scheda-default · Scheda prodotto	md	1024	8048.0938
 scheda-default · Scheda prodotto	sm	768	8293.2051
-scheda-default · Scheda prodotto	xs	414	10342.667
+scheda-default · Scheda prodotto	xs	414	10186.667
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115
@@ -193,8 +193,8 @@ glossario · Glossario	xs	414	2079
 serv-online-pagamenti	lg	1334	2956
 serv-online-pagamenti	md	1024	3014
 serv-online-pagamenti	sm	768	2973
-serv-online-pagamenti	xs	414	4862.9946
+serv-online-pagamenti	xs	414	4810.9946
 serv-online-spedizioni	lg	1334	3134
 serv-online-spedizioni	md	1024	3192
 serv-online-spedizioni	sm	768	3469
-serv-online-spedizioni	xs	414	4924.9946
+serv-online-spedizioni	xs	414	4872.9946
