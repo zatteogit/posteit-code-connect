@@ -547,3 +547,20 @@ larghezze** (`py-1` 4/4 + `.clearfix` 94 = 24 + 4 + 34 + 8 + 24). Figma rende **
 `a03`·`a05`·`b03`·`b04` hanno lo spec senza nessuna `<p>`. Sei pagine da misurare insieme.
 
 **Poi**: `content-main`, −18 / −18 / −26 / −66, non ancora scomposto.
+
+### ⚠ `a01` / `advantage-detail-spec`: lavoro a metà, interrotto da un timeout
+
+Il main è corretto e verificato (la card detailed rende ora il kit: 138 a xs·sm, 146 di
+occupazione a md·lg), `b01` è a **102** su tutte e quattro le bande, ma il contesto concept
+non è chiuso (`a01` a md, `a06` ovunque) e **l'ultima scrittura è andata in timeout senza
+conferma**. Stato completo, cosa rileggere e in che ordine: `scratchpad/schermata-a01.md`,
+sezione in fondo.
+
+⚠ **`scratchpad/ciclo-schermate/figma-altezze.json` è sporco su nove pagine**
+(`cerca-risultati`, `gamma`, `menu`, `brand`, `a01`, `a06`, `b01`, `scheda-default`,
+`serv-online-spedizioni`): scritte a lavoro in corso. Rifarle prima di usare `classifica.py`
+su quelle.
+
+> **Una correzione locale giusta può far salire il totale della pagina.** Su `gamma` lo spec
+> è passato al valore del kit e Σ è cresciuto di 312, perché la pagina era già +958: Σ è una
+> somma di moduli e **non distingue «più sbagliato» da «più alto»**.

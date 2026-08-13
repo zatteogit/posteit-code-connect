@@ -131,3 +131,74 @@ senza essere state toccate** (sono le due pagine senza utility `pt-*`, e il loro
 liberata dalla scrittura sulle 36 istanze sorelle, che condividono `hero/intro` e
 `.building-blocks/abstract-advantage`; non è verificata. I numeri in `figma-altezze.json`
 sono quelli **riletti adesso**.
+
+---
+
+## ⚠ Stato al momento dell'interruzione (12/08 sera) — LEGGERE PRIMA DI TOCCARE FIGMA
+
+Il lavoro sullo spec è **iniziato e non finito**, e le ultime tre chiamate a `use_figma`
+sono andate in **timeout** — la prima delle tre **era una scrittura**. Per la regola già
+pagata (*una chiamata che va in timeout può essere andata a buon fine*), **il primo passo
+della prossima sessione è rileggere, non ri-eseguire.**
+
+### Che cosa è stato applicato e verificato
+
+Sul **main** `.building-blocks/advantage-detail-spec/contenitore` (set **631:4648**), sulle
+**8 varianti prezzo** (`type=level` lasciata stare, la sua ancora non è misurata):
+
+| nodo | cosa | perché |
+|---|---|---|
+| `price-info` | `paddingBottom` 4 | `margin-bottom` 4, misurato in **entrambi** i contesti |
+| `price-detail` | `paddingBottom` 8 | `margin-bottom` 8, in entrambi |
+| `discount-info` | padding 4/4 | `my-1` del `previous-offer`, in entrambi |
+| `price-subinfo` | nuovo stile **`component/pricing/subinfo`** (14/24, ls 0,6) | il kit lo dà così in entrambi; prima era `body/small/regular` (14/20/0,3) |
+
+**Verificato**: `type=value` esce **138**, cioè il kit della card detailed a xs·sm. Le
+istanze della card (gamma, cerca-risultati, scheda-default, brand) rendono **138** a xs·sm e
+**146** a md·lg, che è la stessa occupazione del kit (box **130** più i margini 8+8).
+
+Poi, sulle **12 istanze del contesto concept** (a01, a06, b01 × 4 bande): padding istanza 0,
+`content` a **4/0/4/0** con **24 a sinistra da md** (`ps-md-4`), `price-info` sul nuovo stile
+**`component/pricing/info`** (14/24, ls 0 — la resa **senza** `fs-small`), `discount-info`
+acceso solo su a06.
+
+Esito letto **prima** dei timeout: **b01 = 102 a tutte e quattro le bande, il kit al pixel**;
+`a01` 102 a xs·sm·lg e **126 a md** (non spiegato); `a06` 102 a sm·xs (sbagliato: il kit dà
+**134** a xs e **138** a lg, perché il `previous-offer` c'è sempre), 134 a lg, 158 a md.
+
+### Che cosa non si sa
+
+L'ultima scrittura riaccendeva `discount-info` su a06 a tutte le bande e svegliava a01 e a06.
+**Non è noto se sia passata.** Va riletta con `figma.skipInvisibleInstanceChildren = false` —
+ma quella lettura, sulla page intera, è proprio ciò che andava in timeout: conviene
+**risolvere i frame per id** invece di camminare la page.
+
+### ⚠ `figma-altezze.json` è sporco su nove pagine
+
+Le righe di `cerca-risultati`, `gamma`, `menu`, `brand`, `a01`, `a06`, `b01`,
+`scheda-default`, `serv-online-spedizioni` sono state scritte **a lavoro in corso** e non
+descrivono né lo stato di prima né uno stato finito. **Vanno rifatte** prima di usare
+`classifica.py` su quelle nove. Le altre 41 sono buone.
+
+### Il numero che è peggiorato, e perché va guardato in faccia
+
+Misurato prima dell'interruzione, sulle nove pagine toccate: **Σ 33.082 → 33.476**. Tre sono
+migliorate (`scheda-default` −48, `cerca-risultati` −2, `a01` −4), tre ferme, e tre
+**peggiorate**: `gamma` +312, `brand` +112, `serv-online-spedizioni` +24.
+
+> **Una correzione locale giusta può far salire il totale della pagina.** Su `gamma` lo spec
+> è passato *al valore del kit* e la pagina si è allontanata, perché `gamma` era già **+958**
+> — troppo alta per altre ragioni — e rendere più alto un blocco corretto allontana una
+> pagina che sbaglia per eccesso. Σ è una somma di moduli: **non distingue «più sbagliato» da
+> «più alto»**. Il verdetto va preso sul blocco misurato, non sul totale.
+
+Detto questo, **una correzione a metà è una regressione**: finché il contesto concept non è
+chiuso (a01 md, a06 a tutte le bande) e le nove altezze non sono rimisurate, questo pezzo non
+è consegnabile come «fatto».
+
+### Il seguito, nell'ordine
+
+1. Rileggere lo stato dei 12 spec del concept risolvendoli **per id**.
+2. Chiudere `a01 md` (126 dove il kit dà 102) e `a06` (il `previous-offer` a tutte le bande).
+3. Rimisurare le nove pagine e rifare `figma-altezze.json`.
+4. Solo allora: `content-main` di `a01`, ancora intatto (−18 / −18 / −26 / −66).
