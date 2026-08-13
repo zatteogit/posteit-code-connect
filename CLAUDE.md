@@ -1970,3 +1970,46 @@ un'istanza**: l'unico carrier è una variabile per modo su una **main**, e la ma
 44 istanze su altre tabelle. Il precedente di `approfondimento` (legare le larghezze sulla
 main di `row-bordered`) **non è ripetibile qui**. Le tre variabili sono pronte:
 `component/table/cap/col-{1,2,3}-width`.
+
+## `cerca-risultati-luoghi` chiusa a Σ 0 (13/08): la tabella, e tre correzioni all'API
+
+Sesta schermata chiusa — **2131 · 1887 · 1855 · 1889**, tre blocchi a delta zero, cancello
+visivo passato. Dettaglio in `scratchpad/schermata-cerca-risultati-luoghi.md`.
+
+> **`layoutSizingHorizontal = 'FIXED'` su una cella dentro un'istanza NON congela un
+> letterale: congela il valore RISOLTO, e se sulla main quella `width` è legata a una
+> variabile per modo, l'istanza segue il modo.** Correzione a quanto avevo scritto io stesso
+> su `approfondimento` («l'unica leva è `layoutSizingHorizontal`» era vero, «`FIXED` congela
+> il valore del componente» era fuorviante). Le celle uscivano tutte uguali per un **override
+> `FILL` sopravvissuto allo `swapComponent`**, non perché il legame non arrivasse.
+
+> **`.building-blocks/table/row` modella `table-layout: fixed`, e il kit è `auto`.** Nessuna
+> tabella del kit ha colonne uguali: `table-layout` non è dichiarato, quindi le larghezze
+> sono **proporzionali alle intrinseche** (`contenuto + 48` di padding). Le percentuali
+> «costanti alle quattro bande» non erano una regolarità da spiegare — sono l'aritmetica di
+> `auto`. Figma divide lo spazio libero in parti **uguali** e `width`/`minWidth`/`maxWidth`
+> non si scrivono dentro un'istanza: **ogni tabella con colonne non uguali chiede il proprio
+> set di riga**, finché non si trova di meglio. Aperta come voce di sistema.
+
+> **`clone()` di una variante perde i `componentPropertyReferences` *e* il set nuovo nasce
+> senza le property di testo.** Un ciclo che scrive «solo le chiavi che trova» costruisce un
+> oggetto vuoto e **non fallisce**: le 16 righe rendevano i default e le due letture
+> disponibili (variante giusta, property assenti) non lo dicevano. La guardia che serve è sul
+> **numero atteso** — `if (Object.keys(pd).length !== 4) throw` — e la differenza si vede solo
+> nel **render**.
+
+> **In auto-layout non si sommano due padding per emulare due margini che collassano: si
+> calcola il massimo.** `.main-pills` ha `margin-bottom` 16·24·32·32 e la `.table-wrap` dentro
+> ne ha uno costante di 24 che **esce** e si fonde col primo: il distacco reale è
+> `max(16,24)`. Modellare il 24 come padding interno avrebbe dato 371 dove il kit dà 355.
+
+> **Una frazione di pixel non è sempre un residuo da nominare e basta.** «Provincia» andava a
+> capo perché Figma la misura **0,26px** più larga di Chromium e la colonna a xs è dimensionata
+> *esattamente* sul suo testo: costo **+24px**. *La tolleranza vale sulle misure, non sulle
+> soglie di riflusso* — dove una scatola è dimensionata sul proprio testo, si arrotonda in su e
+> si dichiara.
+
+> **Il cancello visivo serve a scegliere dove misurare anche quando È il cancello.** Delle tre
+> differenze «viste» affiancando i PNG, due erano vere (contenuto segnaposto, grassetto
+> mancante) e una **non esisteva**: la sottolineatura blu della fedbar è `(0,71,187)` a y
+> 41·42·43 **in entrambi**. Tre pixel non si vedono in un ritaglio a scala 1 rimpicciolito.

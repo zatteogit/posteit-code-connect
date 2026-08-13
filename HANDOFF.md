@@ -1,37 +1,37 @@
 # Passaggio di consegne
 
-## In corso: `cerca-risultati-luoghi` — una causa sola aperta (13/08)
+## Chiusa: `cerca-risultati-luoghi` — Σ|Δ| **0** (13/08)
 
-Σ|Δ| **206** (`+181 / +23 / −1 / −1`), da 414 all'apertura passando per 490.
-**Blocco 1 e blocco 2 a delta 0 su tutte e quattro le bande.** Diario completo, con le
-misure kit e le prove, in [`scratchpad/schermata-cerca-risultati-luoghi.md`](scratchpad/schermata-cerca-risultati-luoghi.md).
+**2131 · 1887 · 1855 · 1889: il kit al pixel alle quattro bande**, tre blocchi a delta zero
+ciascuno, cancello visivo passato (blocchi 8,44 / 6,25 / 6,43 / 4,85 %). Sesta schermata
+chiusa. Diario completo, con tutte le misure kit e le prove, in
+[`scratchpad/schermata-cerca-risultati-luoghi.md`](scratchpad/schermata-cerca-risultati-luoghi.md).
 
-Resta **la tabella dei CAP**, e il numero di pagina ormai *è* il blocco 3. Due cose, non una:
+Cosa e' stato costruito, e vale oltre questa pagina:
 
-1. **A xs la tabella nel kit SCORRE.** È larga **603,56** in una scatola da 390
-   (`.table-wrap.table-responsive`, `overflow-x: auto`) e le righe restano di una riga di
-   testo: `72,5 · 72,5 · 72 · 72 = 329`. In Figma si adatta a 390, le celle vanno a capo e il
-   blocco cresce a 480. Il componente giusto **esiste già**:
-   `.building-blocks/table/responsive-viewport` (`10695:83531`, `position=none|start|middle|end`,
-   slot `Table`) — è quello usato su `approfondimento`.
-2. **Le colonne sono proporzionali al contenuto, non uguali.** 27,42 / 33,52 / 19,05 /
-   20,00 %, costanti alle quattro bande, cioè le larghezze **intrinseche**
-   (`contenuto + 48` di padding: «Codice Postale» 165,48, «Marina di San Nicola» 202,34,
-   «Ladispoli» 115, «Provincia» 120,74; somma **603,56**). Le tre variabili sono già create
-   coi valori per banda: `component/table/cap/col-{1,2,3}-width` (la quarta resta `FILL`).
+- **`component/tile/padding-x`** (rinominata da `component/tile/padding`) e
+  **`component/tile/padding-y`**: il kit da' al `.panel-heading` padding **asimmetrico**
+  (`16px 24px`, a xs `8px 16px`), che una variabile sola per quattro lati non puo' esprimere.
+  Piu' il **bordo inferiore trasparente** di Bootstrap sullo slot `Content` — il pixel che
+  mancava sempre. Tocca le **64 istanze** di `Tile/Default` su 5 slug.
+- **`component/content-wrap/padding-x`** (16·0·0·0): l'utility `.px-3 .px-sm-0`, che nel file
+  la portano due nodi soli e uno dei due non ce l'aveva.
+- **`component/main-pills/table/margin-bottom`** (24·24·32·32): il massimo dei due margini
+  che in CSS **collassano** (pillole 16·24·32·32, `.table-wrap` 24 costante).
+- **`.building-blocks/table/row-cap`** (3 varianti): le colonne di una tabella del kit sono
+  **proporzionali al contenuto** (`table-layout` non e' dichiarato), Figma divide in parti
+  uguali e `width` non si scrive dentro un'istanza. La main generica `columns=4` ha 44 istanze
+  su altre tabelle, quindi le larghezze hanno chiesto un set dedicato.
 
-⚠ **Il carrier è il problema, ed è già stato ristretto per esclusione** (v. `CLAUDE.md`, voce
-del 13/08): non sull'istanza (`width`/`minWidth`/`maxWidth` non si scrivono dentro
-un'istanza), non sulla main generica `.building-blocks/table/row` `columns=4` (**44 istanze
-su altre tabelle**). Resta un **set di riga dedicato** a questa tabella — 3 varianti
-(`type=header|striped|data`, `columns=4`) clonate da `10663:13760`, con le tre larghezze
-legate sulle celle. Prima di costruirlo, decidere il nome: è un componente **di pagina**, e
-il file finora non ne ha.
+⚠ **Da fare nei rispettivi giri**, scoperto qui: `bacheca`, `conti` e `carte` vogliono il
+`border-top: none` dal secondo riquadro in poi (36 override) e il contenuto vero dei tile —
+sono scheletri, Σ 1014 / 3116 / 3673.
 
-**Chiuso in questo giro** (commit sul ramo `claude/riprendere-lavori-qe6lgb`): il riquadro
-`.panel-tile` alle quattro bande, `component/tile/padding-{x,y}`,
-`component/content-wrap/padding-x`, il bordo inferiore trasparente di `.panel-heading`.
-45 pagine su 50 ferme, **tutte e 11 le chiuse ferme**.
+## La prossima
+
+`python3 tools/gate/classifica.py --form` sulla base fresca. Dopo le sei chiuse, la prima
+aperta e' **`cerca`** (Σ 20, `+4/−8/−8/+0`), poi `assistenza-home` (22,28, residui gia'
+dichiarati) e `cerca-risultati` (761).
 
 
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
