@@ -5,11 +5,45 @@
 > / 6,76 all'inizio del giro). Le regioni in cima al passo 5 sono state lette e chiuse una
 > per una fino a lasciare solo testo, marchi remoti e scarti ≤2px.
 >
-> **Aperto, e va censito prima di toccarlo**: l'etichetta di `link/default` rende **16/24
-> Semi Bold** dove il kit dà **14/24 Regular** (`.btn.btn-xs.btn-default.btn-link`, larghezza
-> 108,7 contro 128). È una famiglia condivisa e senza asse di dimensione noto — stessa classe
-> della voce già in `CLAUDE.md` («`link/default` è 28 dove il kit rende 24»), e va risolta
-> insieme a quella.
+> **Passo 5 completo alle quattro bande.** Ogni regione superstite è: i **due marchi Poste**
+> (vettori remoti), il **testo del piede**, le **intestazioni di pannello** (≤1px, verificate
+> colonna per colonna) e antialiasing. Nessuna differenza di layout, colore o contenuto.
+>
+> **Resta un solo lavoro, di tier**: il blocco prezzo del carrello è modellato con **frame
+> grezzi** dove il kit usa `.advantage-detail-spec`, che ha già la sua famiglia Figma. È il
+> punto 4 della definizione di fatto, e per questo `vol-01` è **🔄 e non ✅**.
+
+## Il link del carrello — la famiglia era innocente
+
+L'etichetta rendeva **16/24 Semi Bold** dove il kit dà **14/24 Regular**, e la tentazione era
+correggere `link/default`. Il CSS assolve la famiglia:
+
+| regola | valore |
+|---|---|
+| `.btn.btn-link` (`core.css:10322`) | 16 / **600** / 24 — cioè **esattamente** `body/medium/semibold`, che `link/default` porta già |
+| `.content-cart .btn.btn-link` (`core.css:6605-6608`) | `font-size: .875rem !important`, `font-weight: 400 !important` |
+
+`vol-01` ha `class="content content-cart concept-app display-pop"`: il 14/400 è un **override
+di contesto**, non un difetto della famiglia. Creato `component/link/cart` (Inter Regular
+14/24) e applicato all'etichetta dell'istanza — la stessa forma di
+`component/pricing/cart/detail-*`, e per la stessa ragione.
+
+> **La voce «`link/default` è 28 dove il kit rende 24» è già chiusa**: la main ha padding 0 e
+> altezza 24. Era una riga di backlog invecchiata — ri-misurarla è costato una lettura.
+
+Chiuse nello stesso passaggio due cose che l'avevano nascosta: il link non huggava
+(`FIXED 128` contro 109) e il **blocco di testo era `FILL`**, quindi il link finiva a fondo
+colonna invece di seguire il titolo col `mt-md-3` di 16.
+
+> **Lo stesso difetto, tre volte, a tre livelli di annidamento.** «Colonna Bootstrap
+> centrata invece che allineata in alto» è comparso sul `box-message`, poi sul `Text
+> Container`, poi sulla colonna `title + subtitle + info` che li contiene. Ogni correzione
+> scopriva la successiva perché **spostava il contenuto e rendeva visibile il centraggio del
+> livello sopra**. Non erano tre difetti: era una convenzione sbagliata applicata in tre
+> punti.
+
+Esito: titolo a **76 · 104 · 161 · 161** e link a **253** (md) e **265** (lg) — il kit al
+pixel a tutte e quattro le bande.
 
 ## Il passo 5 sulle altre tre bande — due difetti che l'altezza non vedeva
 
