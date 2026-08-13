@@ -3,7 +3,50 @@
 Per chi riprende il lavoro sulla libreria Figma **UI Library - Poste.it**
 (`h5vaYJomRGgEPKXR1LsfYu`) senza avere il contesto delle sessioni precedenti.
 
-> ## 🟢 13/08 sera — STATO ATTUALE, parti da qui
+> ## 🟢 13/08 notte — STATO ATTUALE, parti da qui
+>
+> **`assistenza-home` è a Σ|Δ| 22,28** (era 316,28 in apertura, 160,28 a inizio ripresa):
+> −2,28 / −10 / −9 / −1. Blocchi 1, 2 e 4 a **delta zero**; 3 e 5 al residuo dichiarato di
+> **0,55 per card icona**; 6 a −8 a sm·md. Racconto completo, misure e trappole in
+> **[`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md)**.
+>
+> ### Che cosa resta su questa schermata, in ordine
+>
+> 1. **Blocco 6, −8 a sm·md.** Le voci di `.list-tailback.list-arrow-large` nel kit hanno
+>    `padding: 4px 12px 4px 40px`; in Figma l'indentazione è 30 (indicatore 24 + gap 6) e
+>    manca il padding destro. Con 10px in più una voce non va a capo dove il kit la manda.
+>    È la stessa classe già chiusa per la lista della card: una **composizione** di classi
+>    (`list-arrow` + `list-arrow-large` + `list-tailback`) che `List/Default` non sa
+>    esprimere. Ricetta pronta: si aggiunge una variante di `.building-blocks/list/item`
+>    come è stato fatto per `arrow-bordered`.
+> 2. **Il cancello visivo a scala 1 non è stato eseguito.** Gli scatti del kit
+>    (`scratchpad/kit-render/`) sono gitignored: in un container fresco vanno rifatti con
+>    `node tools/gate/scatta_pagine.mjs --fermo`.
+> 3. Il residuo 0,55 per card icona è **dichiarato e non richiudibile** (line box del CSS
+>    contro `max(figli)` dell'auto-layout).
+>
+> ### Conseguenze su altre pagine, da chiudere prima di passare oltre
+>
+> - **~290 istanze di `Card/simple/icon` `CTA-on-title=true`** fuori da `assistenza-home`
+>   hanno ancora un **override su `textStyleId`** che tiene il titolo a 16/24: la main è già
+>   corretta ma non le raggiunge. Vanno riscritte, e **per frame**: camminare tutta la page
+>   «Pagine di esempio» in una sola chiamata va in **timeout**.
+> - **`assistenza-chiamaci`** ha gli stessi 4 `content-heading` su `heading/large`.
+> - **249 TEXT su `heading/large`** stanno in contenitori non chiamati `content-heading`:
+>   quanti siano davvero `.content-heading` è aperto, e il selettore per nome non lo dice.
+>
+> ### Il conto sulle 50 pagine, dichiarato per intero
+>
+> Σ su 50 pagine **83.787,75 → 84.007,80 (+220)**, con **19 pagine ferme — fra cui tutte e
+> 11 quelle chiuse a Σ≈0**, 10 migliorate e 21 peggiorate. Le peggiorate lo sono per due
+> ragioni entrambe corrette: il `+8` del `.btn-container` a xs cade su pagine già molto
+> *sopra* il kit (home +4956, brand +4717), e il giro di ricalcolo ha sciolto **geometria
+> stantia** che le teneva artificialmente più alte. *Un totale che sale non è una
+> regressione se le pagine chiuse non si muovono e la causa di ogni salita è scritta.*
+>
+> ---
+
+> ## 13/08 sera — la ripresa precedente
 >
 > **La prossima riga è `assistenza-home`, ed è già aperta a metà** (Σ316,28 → **160,28**).
 > Le misure per finirla sono già in `scratchpad/schermata-assistenza-home.md`: non serve

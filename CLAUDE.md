@@ -1753,3 +1753,75 @@ del set. Dopo: scostamenti **−1 · 0 · 0 · 0**, larghezze a ≤1, 200 altezz
 > vuote **senza fallire**. E filtrare per etichetta è sbagliato: «Assistenza» è il **valore
 > di default** della property su più bottoni dell'header — uno porta l'icona delle notifiche.
 > Il discriminante che tiene è l'**icona**.
+
+## `assistenza-home` chiusa a Σ 22,28 (13/08) — e i titoli che avevano già il loro modello
+
+Dettaglio in `scratchpad/schermata-assistenza-home.md`. Fatti da non ri-derivare.
+
+- **`.content-heading` è `heading/medium`, non `heading/large`.** Il kit: `h2` base 24/36
+  ls 0,16 (`core.css:301`), **28/42 ls 0,19 da 1200** (`:14377`, blocco Pop). E
+  `heading/medium` risolve **già** quella rampa: 24/36 a xs·sm·md e, a lg, alias verso
+  `Typography Variant` che in modo **`pop`** — quello pinnato su tutti i frame di pagina —
+  vale 28/42. Stessa storia per la `h2` delle `main-pills`, che ha
+  `component/main-pills/heading`. *Prima di costruire una rampa responsive, risolvi i
+  candidati **nel contesto del nodo che li consuma**: un token può cambiare collection a un
+  breakpoint solo, e chi legge `valuesByMode` e si ferma lì vede una rampa piatta che non
+  esiste.*
+- **I due 8 del bottone stanno su elementi diversi e non si applicano insieme.**
+  `.btn-container{margin-bottom:8}` **solo a xs** (`core.css:12744`, universale) è
+  `component/button/group/margin` = 8/0/0/0, che esisteva e non era applicato. Il
+  `margin-bottom: 8` del **`.btn`** invece vale ovunque *tranne* dentro `.panel-cards`, che
+  lo azzera (`:9112`): su `home` 20 bottoni su 29 hanno 0. Il `margin-top: 8` del `.btn`
+  (`:9118`) si somma sempre all'utility `mt-*` del container.
+- **`.list-arrow.list-bordered li`** = padding 12/12/12/**21,6**, `margin-top: 0`, bordo
+  superiore 1px, freccia `::before` **assoluta** (non occupa spazio) — `core.css:10913`.
+  `.list-arrow li` senza bordo è 4/0/4/**24**; `.list-tailback` è 4/12/4/**36→40**.
+- **In `List/Default` il `family` enumera composizioni di classi, non classi.** `arrow-large`
+  *è* `.list-arrow` + `.list-arrow-large`: per questo aggiungere `arrow-bordered` segue la
+  convenzione del set. Ma l'asse non sa esprimere una composizione arbitraria, ed è il
+  motivo per cui `.list-arrow.list-bordered` non esisteva.
+
+> **Il giro di riconciliazione dell'08/08 ha ricalcolato solo le LARGHEZZE.** Forzava
+> `primaryAxisSizingMode`, che su un auto-layout **`HORIZONTAL`** è la larghezza: l'altezza
+> di quei frame non è mai stata sbloccata. `counterAxisSizingMode` `FIXED → AUTO` — sicuro,
+> perché si torna al valore di partenza — ha mosso **147 button-group su 592**. *Su un frame
+> orizzontale l'asse da sbloccare è il counter.*
+
+> **Un cambiamento sulla main non arriva all'istanza per due ragioni diverse, e si
+> distinguono con `instance.overrides`.** Geometria **stantia**: il campo è già giusto
+> sull'istanza e solo la scatola è vecchia → si scioglie col giro di ricalcolo. **Override**:
+> `overrides` elenca il nodo con `textStyleId` fra i campi → nessun ricalcolo lo tocca, va
+> riscritto su ogni istanza. Contarle è parte del preventivo: qui erano **~290**, e la
+> correzione della main da sola non ne muoveva nessuna.
+
+> **`clone()` di una variante perde i `componentPropertyReferences` dei discendenti.** La
+> property risulta impostata col valore giusto e il TEXT continua a rendere il default:
+> nessuna delle due letture, presa da sola, dice che il legame property⇄nodo non c'è più.
+
+> **L'incoerenza fra fratelli dentro un set ha trovato tre difetti in una sessione**, e ogni
+> volta senza bisogno del kit: `Card/simple/icon` (le varianti `CTA-on-title=false` usano
+> `heading/small`, quelle `=true` `body/medium/semibold`), `.building-blocks/abstract-advantage`
+> (`boxed` ha il padding giusto, gli altri template no), `List/Default` (`bordered` lega il
+> filetto a un **primitivo** dove il semantico esiste).
+
+> **La stessa main può servire due consumatori con utility diverse.** `abstract-advantage`
+> `template=base`: le pagine concept scrivono `mt-3`, `assistenza-home` `mt-3 mt-md-4`. Si
+> corregge il valore **comune** sulla main e si lascia la differenza come override d'istanza
+> — non si sceglie uno dei due consumatori.
+
+> **Camminare tutta la page «Pagine di esempio» in una chiamata va in timeout**, mentre una
+> camminata che **si ferma ai frame di pagina** (200) è leggera. Si prendono gli id una volta
+> e si lavora per frame. E una `use_figma` andata in timeout **non ha applicato niente**:
+> rileggere lo stato prima di ri-eseguire.
+
+> **Un totale che sale non è una regressione se le pagine chiuse non si muovono.** Σ sulle 50
+> pagine 83.787 → 84.008 (+220), con **19 ferme, fra cui tutte e 11 quelle a Σ≈0**. Le
+> peggiorate sono pagine già molto *sopra* il kit a xs, dove un `+8` corretto allontana il
+> numero, e pagine in cui il ricalcolo ha sciolto geometria stantia che le teneva alte. *Il
+> cancello non è il totale: è l'insieme delle pagine che non devono muoversi.*
+
+> **E l'avvertimento più caro di questo giro: un delta di blocco è la somma di difetti che si
+> annullano.** Corretto il titolo (+6 di troppo a tre bande su quattro), Σ è **salita** da
+> 160 a 208 — perché quel +6 mascherava altrettanto negativo altrove. Poi, scomponendo ogni
+> blocco finché l'aritmetica tornava **a tutte e quattro le bande insieme**, è scesa a 22.
+> *La misura che autorizza una correzione non è il delta del blocco: è la somma delle cause.*
