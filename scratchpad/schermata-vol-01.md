@@ -1,11 +1,8 @@
 # Schermata `vol-01` — aperta e portata a Σ3,63 il 13/08
 
 > **Stato: Σ 301,63 → 3,63**, cioè **−0,91 uniforme alle quattro bande**, con una causa sola
-> e nominata. Blocchi 8×8 diversi: **12,97 / 9,02 / 7,67 / 6,13 %** (da 13,76 / 10,56 / 9,13
-> / 6,76 all'inizio del giro). Le regioni in cima al passo 5 sono state lette e chiuse una
-> per una fino a lasciare solo testo, marchi remoti e scarti ≤2px.
->
-> **Blocchi 8×8 finali: 12,82 / 8,89 / 7,59 / 6,06 %** (da 13,76 / 10,56 / 9,13 / 6,76).
+> e nominata. Blocchi 8×8 diversi: **12,82 / 8,89 / 7,59 / 6,06 %**, da 13,76 / 10,56 / 9,13
+> / 6,76 all'inizio del giro.
 >
 > **Passo 5 completo alle quattro bande.** Ogni regione superstite è: i **due marchi Poste**
 > (vettori remoti), il **testo del piede**, le **intestazioni di pannello** (≤1px, verificate
