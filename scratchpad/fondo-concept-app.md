@@ -167,3 +167,33 @@ segnalarne l'assenza.
 xs sostituisce l'onda con due pseudo-elementi resi solo da una `box-shadow` bianca
 (`core.css:12901-12920`). Qui l'onda è stata messa a tutte e quattro le bande: va verificato
 il caso xs di quelle due pagine contro il kit.
+
+## E subito dopo: la sagoma copriva la card
+
+Rilievo dell'utente sullo scatto successivo. **In Figma l'ordine dei figli È l'ordine di
+disegno**, e avevo appeso la sagoma **in coda** al contenitore: dipingeva quindi sopra tutti
+i blocchi successivi, e la card di `form-02` spariva a metà. Nel kit la card sta **sopra**
+l'onda (è il `z-index: 1` dello pseudo-elemento contro il flusso normale che viene dopo).
+Spostate tutte e 16 a **indice 0**; card sopra, onda dietro, altezze invariate, diff a
+blocchi a lg **5,57 %**.
+
+> **Un elemento assoluto messo «dove capita» nell'albero è giusto in geometria e sbagliato in
+> pila.** La verifica che avevo fatto — campionare il bordo dell'onda dove la card *non*
+> copre — non poteva vederlo **per costruzione**: avevo scelto apposta le colonne libere. *Un
+> campionamento che evita la zona di sovrapposizione non dice niente sulla sovrapposizione.*
+
+## Aperto, su indicazione dell'utente: portarla ai padri
+
+«Vedi se è il caso di aggiungerli ai padri». È il tier giusto e va fatto: il `::after` è una
+proprietà di `#content-abstract`, non della pagina, e oggi sono **16 copie a mano** dello
+stesso oggetto. Il blocco però è un'**INSTANCE**, e a un'istanza non si appendono figli:
+la sagoma va costruita **dentro la main** (`layout/content` o un `content-abstract` dedicato)
+come figlio `ABSOLUTE` ancorato al bordo inferiore, pilotato da un **BOOLEAN
+`content-pattern`** più la scelta del PNG — `pattern-01` / `pattern-02` — come property
+(INSTANCE_SWAP o asse variante). Fatto lì, le 16 diventano un attributo.
+
+⚠ E la richiesta è più larga della sagoma: **«controlla bene l'applicazione degli sfondi,
+vale per tutte le pagine fatte finora»**. Serve un censimento dei fondi su tutti i 200 frame
+— non dei *valori* (quello è passato) ma dell'**estensione e della pila**: chi dipinge, fin
+dove, e sopra o sotto a cosa. Le due classi di difetto già viste sono esattamente queste, e
+nessuna delle due la vede il cancello delle altezze.
