@@ -91,3 +91,33 @@ fare prima di scrivere qualunque cosa.
 
 Poi restano: il corpo del secondo wrap (−13,09 / −7 ×3), il blocco 4 a xs (−82, che cambia
 segno da sm), il blocco 1 (−16 / −16 / −8 / −8, firma da padding) e i minori.
+
+## Passo 3 — il `sr-only` acceso: Σ284,28 → **160,28**
+
+La misura ha smentito il sospetto: `position` è **`relative`**, non absolute. L'elemento
+occupa spazio nel flusso — `height: 32px`, `overflow: hidden`, larghezza **1**, `margin: -1`
+su tutti i lati — e il margine negativo inferiore tira su il blocco successivo, che parte a
+3102,19 dove il primo finirebbe a 3103,19: **contributo netto 31**, uguale a tutte le bande.
+
+> **Un `sr-only` che occupa spazio non è un controsenso: è una variante che comprime la
+> LARGHEZZA, non l'altezza.** Il riflesso — «`sr-only` ⇒ fuori dal flusso ⇒ i 31 vengono da
+> altro» — era ragionevole e sbagliato, e a deciderlo non poteva essere il ragionamento:
+> `position` e `height` calcolati sono due letture, e costano meno di una diagnosi sbagliata.
+
+Acceso con la misura del **kit** (1 × 31, `clipsContent`), non con quella dell'istanza
+(414/1200 e fondo cyan): accenderla com'era avrebbe dipinto una fascia che nel kit non si
+vede. Pagine **4514 · 4556 · 4087 · 3895**.
+
+Il blocco 5 resta a **−13,09 / −7 / −7 / −7**: solo il corpo del secondo wrap.
+
+## Stato e prossimo passo
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
+| dopo il margine | −135,28 | −45 | −44 | −60 | 284,28 |
+| dopo il `sr-only` | **−104,28** | **−14** | **−13** | **−29** | **160,28** |
+
+Restano, in ordine di peso: il **blocco 4 a xs** (−82, che cambia segno da sm — due cause
+diverse), il **blocco 1** (−16 / −16 / −8 / −8, firma da padding), il corpo del blocco 5
+(−13,09 / −7 ×3) e i minori.
