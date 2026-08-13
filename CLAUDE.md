@@ -2128,3 +2128,38 @@ l'avevano **2**: 56 frame senza. Corretto, e ora 0 difetti su 50 pagine.
 
 ⚠ **Resta aperta la PILA.** L'invariante delle fasce misura l'estensione, non l'ordine di
 disegno fra due fasce che si sovrappongono — che è l'altra metà della richiesta dell'utente.
+
+## La pila: il pattern dell'hero stava davanti alla foto (13/08)
+
+Seconda metà della voce 3, chiusa. Dettaglio in `scratchpad/censimento-pila.md`; sonda
+`scratchpad/sonda-pila-hero.mjs`.
+
+> **La pila non ha un invariante confrontabile senza join come le fasce.** In CSS l'ordine di
+> disegno **non è** l'ordine del DOM — un elemento posizionato dipinge sopra il contenuto in
+> flusso anche se lo precede, e lo `z-index` riordina ancora — mentre in Figma l'ordine dei figli
+> **è** l'ordine di disegno. Non si deduce leggendo il markup: si interroga
+> (`elementsFromPoint` nel punto di sovrapposizione). Quello che si censisce lato Figma è la
+> **firma del difetto già visto**: nodo `ABSOLUTE` che dipinge e si sovrappone a un fratello di
+> indice minore. Su 200 frame: **179 strati assoluti, 5 casi**, tutti lo stesso oggetto.
+
+> **Un elemento che non compare in `elementsFromPoint` non è un elemento che non si rende.**
+> `.picture-pattern` ha `z-index: -1`, quindi sta sotto lo sfondo del genitore e la funzione non
+> lo restituisce. Leggere quell'assenza come «non c'è» è l'errore opposto e altrettanto facile —
+> la lettura giusta è «è dietro».
+
+> **Una banda su quattro con l'ordine invertito è il segnale, e non richiede il kit.** A sm·md·lg
+> il genitore è `img` e l'ordine è `[pattern, foto]`; a xs il genitore è `graphic` e l'ordine è
+> `[foto, pattern]`. L'incoerenza fra bande della stessa famiglia basta ad aprire il caso; il kit
+> è servito solo a dire **quale** dei due ordini è giusto.
+
+> **Tre nodi, non cinque.** `landing`, `premium` e `milano-cortina` usano la slide di default del
+> main; `home` e `banner` autorano la propria **nello SLOT `Slide`** — e non è un difetto, la
+> slide è contenuto editoriale della pagina. *Prima di contare quanti nodi correggere, chiedi
+> quanti vengono dal main e quanti dallo slot.*
+
+> **Una voce di backlog scritta su un'osservazione e non su una misura punta all'oggetto giusto e
+> dice la cosa sbagliata.** Il diario di `banner` lasciava aperto «Figma dipinge 940×470 mentre
+> nel kit l'`<img>` rende 0×0»: misurato, il kit rende **880×270** a xs e **940×470** a lg, e
+> Figma **combacia a tutte le bande**. Le dimensioni erano già giuste; il difetto vero — l'ordine
+> — non era nella voce. È la terza volta in questa sessione che una voce ri-misurata cambia causa
+> e raggio d'azione (le altre: il marchio dell'header e le forme di `mode-reverse`).

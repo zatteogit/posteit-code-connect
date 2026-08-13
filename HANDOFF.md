@@ -50,8 +50,12 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    variante `pattern=bottom-02` mancante e acceso `mostra-sfondo` su 56 frame; ora 16 pagine su
    16, **0 difetti**, 200 altezze ferme.
    Diario: [`scratchpad/censimento-sfondi.md`](scratchpad/censimento-sfondi.md).
-   ⚠ Resta aperta **la pila** (sopra/sotto) fra fasce che si sovrappongono: l'invariante usato
-   misura l'estensione, non l'ordine di disegno.
+   **La pila**, seconda metà della voce, chiusa lo stesso giorno: censite le 200 bande col
+   predicato «strato assoluto che dipinge sopra un fratello precedente» — **179 strati, 5 casi**,
+   tutti `bg-pattern-abstract-04` a xs sulle 5 pagine dell'hero, dove il kit dà
+   `z-index: -1` (dietro) e Figma lo metteva davanti. Corretto in 3 punti (1 nel main, 2 nelle
+   slide autorate di `home` e `banner`); 20 pattern su 20 dietro la foto, 200 altezze ferme.
+   Diario: [`scratchpad/censimento-pila.md`](scratchpad/censimento-pila.md).
 4. ~~**L'header slim a xs**~~ — **chiusa il 13/08**, e non era «l'header slim»: il numero e'
    **18** (non 20), la causa e' `margin: 0 12px` su `.navbar-brand` a xs (`core.css:12786`) e
    riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
