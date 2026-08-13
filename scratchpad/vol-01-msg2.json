@@ -1,0 +1,57 @@
+{
+ "1334": {
+  "#content-main .box-advice p": [
+   {
+    "tag": "p",
+    "cls": "mb-0",
+    "id": null,
+    "x": 251,
+    "y": 491,
+    "w": 618,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "fontFamily": "Inter, sans-serif"
+   }
+  ],
+  "#content-main .box-advice p strong": [
+   {
+    "tag": "strong",
+    "cls": "",
+    "id": null,
+    "x": 251,
+    "y": 493,
+    "w": 133.88,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "700",
+    "fontFamily": "Inter, sans-serif"
+   },
+   {
+    "tag": "strong",
+    "cls": "",
+    "id": null,
+    "x": 580.61,
+    "y": 493,
+    "w": 236.58,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "700",
+    "fontFamily": "Inter, sans-serif"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "1334": {
+  ".abstract-cart": [
+   {
+    "tag": "div",
+    "cls": "abstract-cart",
+    "id": null,
+    "x": 776,
+    "y": 137,
+    "w": 461,
+    "h": 160,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  ".abstract-cart .advantage-detail-spec": [
+   {
+    "tag": "div",
+    "cls": "advantage-detail-spec py-1 me-3 me-md-5",
+    "id": null,
+    "x": 881.53,
+    "y": 168,
+    "w": 163.47,
+    "h": 98,
+    "m": "0/32/0/0",
+    "p": "4/0/4/0"
+   }
+  ],
+  ".abstract-cart .price-detail": [
+   {
+    "tag": "p",
+    "cls": "price-detail text-emphasis",
+    "id": null,
+    "x": 910.06,
+    "y": 200,
+    "w": 134.94,
+    "h": 34,
+    "m": "0/0/8/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  ".cart-promoimg": [
+   {
+    "tag": "img",
+    "cls": "cart-promoimg",
+    "id": null,
+    "x": 1077,
+    "y": 137,
+    "w": 160,
+    "h": 160,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  ".abstract-cart .flex": [
+   {
+    "tag": "div",
+    "cls": "flex justify-content-between justify-content-sm-end align-items-top align-items-sm-center",
+    "id": null,
+    "x": 776,
+    "y": 137,
+    "w": 461,
+    "h": 160,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "flex flex-column align-items-sm-end",
+    "id": null,
+    "x": 881.53,
+    "y": 172,
+    "w": 163.47,
+    "h": 90,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

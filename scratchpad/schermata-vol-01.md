@@ -1,10 +1,28 @@
 # Schermata `vol-01` — aperta e portata a Σ3,63 il 13/08
 
 > **Stato: Σ 301,63 → 3,63**, cioè **−0,91 uniforme alle quattro bande**, con una causa sola
-> e nominata. Blocchi 8×8 diversi: **13,76 / 9,28 / 9,13 / 6,47 %**. Il passo 5 è stato
-> eseguito alle quattro bande sulle prime regioni per somma; **resta un difetto vero, non
-> corretto di proposito** (l'icona di spunta del `panel-heading`, v. in fondo) perché sta in
-> un componente condiviso con due schermate già chiuse e va censito prima.
+> e nominata. Blocchi 8×8 diversi: **13,02 / 9,02 / 8,30 / 6,13 %** (da 13,76 / 10,56 / 9,13
+> / 6,76 all'inizio del giro). Le regioni in cima al passo 5 sono state lette e chiuse una
+> per una fino a lasciare solo testo, marchi remoti e scarti ≤2px.
+
+## Il passo 5, regione per regione — e i tre difetti che ha trovato
+
+Il diff a blocchi dice *quanto*; le regioni dicono *che cosa*. Le prime tre per somma erano
+tre difetti veri, non antialiasing, e nessuno di loro toccava un'altezza.
+
+| regione (somma) | difetto | prova |
+|---|---|---|
+| «Messaggio breve…» (7519) | `<strong>` reso **Semi Bold** dove il kit dà **700 = Bold**: la riga finiva 4px prima | dopo: la seconda riga finisce a **832 in entrambi** |
+| «250,99€» (5285) | margine fra prezzo e immagine **16** dove `me-md-5` dà **32**, e corpo di `,99`/`€` a **28** invece di 24 (override d'istanza) | colonne d'inchiostro entro **2px** |
+| intestazioni pannello (3009) | — | entro **1px** su ogni colonna e riga: rasterizzazione |
+
+> **Un override d'istanza sopravvive all'applicazione dello stile.** Riapplicare
+> `component/pricing/detail-cent` sui `,99`/`€` non ha tolto il `fontSize: 28`: è servito
+> scriverlo. *Applicare uno stile non è la stessa cosa che ripulire un override.*
+
+> **Nessuno di questi tre spostava un pixel di altezza.** Il delta di pagina era già a −0,91
+> quando tutti e tre erano ancora lì. È la ragione per cui il passo 4-5 esiste: un ciclo che
+> si fermasse alle altezze li avrebbe dichiarati chiusi.
 
 ## Il residuo di −0,91, con la sua causa — riscritta
 
