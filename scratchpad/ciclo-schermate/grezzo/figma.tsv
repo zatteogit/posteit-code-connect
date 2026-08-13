@@ -26,10 +26,10 @@ cerca-risultati	lg	1200	2813
 cerca-risultati	md	1024	2721
 cerca-risultati	sm	768	2721
 cerca-risultati	xs	414	4121
-cerca-risultati-luoghi	lg	1200	1979
-cerca-risultati-luoghi	md	1024	1945
-cerca-risultati-luoghi	sm	768	1789
-cerca-risultati-luoghi	xs	414	1919
+cerca-risultati-luoghi	lg	1200	1888
+cerca-risultati-luoghi	md	1024	1854
+cerca-risultati-luoghi	sm	768	1910
+cerca-risultati-luoghi	xs	414	2312
 cerca-spedizioni	lg	1200	4141
 cerca-spedizioni	md	1024	4059
 cerca-spedizioni	sm	768	4103
@@ -84,28 +84,28 @@ login	sm	768	1295
 login	xs	414	1445
 index · MyPoste (area clienti)	xs	414	4239
 profilo · Il tuo profilo	xs	414	2265
-bacheca · Bacheca	xs	414	890.5
+bacheca · Bacheca	xs	414	860.5
 bacheca-messaggio · Messaggio	xs	414	1097
-bpol/conti · Conti	xs	414	2082.5
-bpol/carte · Carte	xs	414	1975
+bpol/conti · Conti	xs	414	2007.5
+bpol/carte · Carte	xs	414	1900
 index · MyPoste (area clienti)	sm	768	3686
 profilo · Il tuo profilo	sm	768	1641
-bacheca · Bacheca	sm	768	834.5
+bacheca · Bacheca	sm	768	804.5
 bacheca-messaggio · Messaggio	sm	768	867
-bpol/conti · Conti	sm	768	2030.25
-bpol/carte · Carte	sm	768	1883.5
+bpol/conti · Conti	sm	768	1955.25
+bpol/carte · Carte	sm	768	1808.5
 index · MyPoste (area clienti)	md	1024	2852
 profilo · Il tuo profilo	md	1024	1536
-bacheca · Bacheca	md	1024	846
+bacheca · Bacheca	md	1024	816
 bacheca-messaggio · Messaggio	md	1024	686
-bpol/conti · Conti	md	1024	2024.25
-bpol/carte · Carte	md	1024	1891.5
+bpol/conti · Conti	md	1024	1949.25
+bpol/carte · Carte	md	1024	1816.5
 index · MyPoste (area clienti)	lg	1334	2794
 profilo · Il tuo profilo	lg	1334	1428
-bacheca · Bacheca	lg	1334	858
+bacheca · Bacheca	lg	1334	828
 bacheca-messaggio · Messaggio	lg	1334	686
-bpol/conti · Conti	lg	1334	1864.25
-bpol/carte · Carte	lg	1334	1866.25
+bpol/conti · Conti	lg	1334	1789.25
+bpol/carte · Carte	lg	1334	1791.25
 brand · Pagina Brand	lg	1334	7285
 brand · Pagina Brand	md	1024	8317
 brand · Pagina Brand	sm	768	9721

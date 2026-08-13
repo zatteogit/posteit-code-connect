@@ -285,3 +285,97 @@ dedicato non si ripaga: le tre celle si compongono **per banda nello slot della 
 > lavoro: quelle cinque pagine condividono un guscio che in Figma **esiste già**
 > (`Tile/Default`), e ciò che va costruito — le tre celle e il loro riflusso — non lo
 > condivide nessuno. Il primo conto avrebbe fatto costruire un componente per un consumatore.
+
+# Esecuzione, passo 3: il riquadro-risultato — blocco 2 a delta 0 sulle quattro bande
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| kit, 4 riquadri | 199+198×3 = **793** | 147+146×3 = **585** | 94+93×3 = **373** | **373** |
+| Figma prima | 400 | 464 | 464 | 464 |
+| Figma dopo | **793** | **585** | **373** | **373** |
+| blocco 2 (Δ) | 853 = 853 (**0**) | 653 = 653 (**0**) | 449 = 449 (**0**) | 455 = 455 (**0**) |
+
+Celle verificate in call pulita contro il DOM: posizione e larghezza combaciano a **≤0,04px**
+(il residuo è la ripartizione FILL dello spazio avanzato, 0,04 su tre celle a md).
+
+## Che cosa portava il difetto, in quattro pezzi
+
+1. **Il `.px-3` mancante.** `.content-wrap.px-3.px-sm-0` rendeva padding **0 a xs** dove il
+   kit dà 16+16: la colonna usciva **390 invece di 358**, cioè 32 di troppo, su tutto il
+   blocco. Nel file lo portano **due nodi soli** — e `cerca-mappa` lo aveva **giusto e
+   letterale**, `cerca-risultati-luoghi` **assente**. Creata
+   `component/content-wrap/padding-x` (16·0·0·0) e legata a tutti e otto i nodi: il valore di
+   `cerca-mappa` non si muove di un pixel, ma adesso i due dicono la stessa cosa.
+2. **Il padding del tile era una variabile sola per quattro lati.** Il kit dà al
+   `.panel-heading` **`16px 24px`** e a xs **`8px 16px`** (`core.css:5747` e `:6713`): è
+   **asimmetrico**, e `component/tile/padding` (16·24·24·24) non poteva esprimerlo.
+   Rinominata in **`component/tile/padding-x`** — i suoi valori erano già quelli
+   dell'orizzontale — e creata **`component/tile/padding-y`** (8·16·16·16). I consumatori
+   erano **esattamente 4**, i quattro slot `Content` di `Tile/Default`: la rinomina non
+   poteva sorprendere nessuno.
+3. **Il bordo inferiore trasparente.** `.panel-heading` porta `border-bottom: 1px solid
+   transparent` (Bootstrap) e `border-top: 0`: è il pixel che mancava sempre — il riquadro è
+   `1 + 8 + 180 + 8 + **1** + 1 = 199`, non 198. Reso sullo slot con uno stroke **opacity 0**,
+   `INSIDE`, `strokesIncludedInLayout: true` — cioè sul box che porta il padding, non come
+   fratello.
+4. **`.panel-tile + .panel-tile { border-top: none }`** (`core.css:5753`): i riquadri dal
+   secondo in poi sono **198**, non 199. `strokeTopWeight = 0` sui tre non-primi di ogni
+   banda.
+
+## La forma: `HORIZONTAL` + `WRAP` + `minWidth`, non `VERTICAL` per banda
+
+Le tre celle stanno in un `row` che **va a capo**, con `itemSpacing 16` e `minWidth` per
+banda. Le soglie escono dall'aritmetica di Bootstrap e basta:
+
+| | riga | cella 1 | cella 2 | cella 3 |
+|---|---|---|---|---|
+| xs | 324 | 324 | 324 | 324 |
+| sm | 670 | 670 | 327 | 327 |
+| md | 890 | 59,48 | 512,50 | 285,98 |
+| lg | 1090 | 76,16 | 629,16 | 352,66 |
+
+A xs ognuna chiede tutta la riga → tre linee; a sm la prima chiede 670 e resta sola, le
+altre due fanno `327+16+327 = 670` → due linee; da md le tre entrano insieme. **Nessun
+`layoutMode` cambia fra le bande**, che è la condizione posta da `CLAUDE.md` («impilare
+cambiando `layoutMode` è un trucco per banda»).
+
+> **Il gutter di `.row.gx-3` non ha bisogno del margine negativo.** Il kit fa `margin: 0 −8`
+> sulla riga e `padding: 0 8` su ogni cella; il risultato osservabile è che le celle stanno
+> a filo del contenuto e distano **16** l'una dall'altra. Modellato come `itemSpacing: 16`
+> su celle a larghezza di **contenuto**: i bordi esterni combaciano da soli e non serve
+> nessuna sottrazione dal padding del contenitore (che è invece la ricetta di `vol-01`,
+> necessaria lì perché **le proporzioni** delle colonne dovevano restare esatte).
+
+> **Un `<span>` inline alza la line box più del suo font.** `form-group` misura **49** dove
+> due righe da 24 farebbero 48: il `.label-like` è 14/24 dentro un blocco 16/24, e la line
+> box prende l'**ascendente del 16** e il **discendente del 14** → 17,9 + 6,85 = **24,75**.
+> Un `paddingBottom: 1` col perché scritto nel nome del nodo, non un valore misterioso.
+
+## Effetto sulle altre pagine: 45 ferme su 50, e tre che si sono mosse per bene
+
+Solo `bacheca`, `conti`, `carte` — le altre tre pagine con `.panel-tile`. **Tutte e 11 le
+pagine chiuse sono ferme.** Ogni riquadro è sceso di 15 (−16 di padding a xs, +1 di bordo;
+altrove la geometria stantia che il ricalcolo ha sciolto), e il numero di pagina si è
+allontanato dal kit — ma **il riquadro si è avvicinato**: su `conti` a lg il kit dà
+**104/103/103/103/103** e Figma era **116**, ora è **101**. Quelle tre pagine sono scheletri
+(Σ 1014–3673): il totale si è allontanato perché non le tiene più su una geometria vecchia,
+non perché la correzione sia sbagliata.
+
+⚠ Resta da fare **su quelle tre pagine, nel loro giro**: il `border-top: none` dal secondo
+riquadro in poi (36 override) e il contenuto vero dei tile.
+
+## Stato
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −196 | −134 | +46 | +38 | 414 |
+| dopo `.fs-large` | −240 | −134 | +46 | +46 | 466 |
+| dopo didascalia + margine | −212 | −98 | +90 | +90 | 490 |
+| **dopo il riquadro** | **+181** | **+23** | **−1** | **−1** | **206** |
+
+Per blocco: **b1 0/0/0/0**, **b2 0/0/0/0**, b3 +181/+23/−1/−1.
+
+> Σ **scende per la prima volta** (490 → 206), e il numero di pagina è ora **esattamente il
+> blocco 3**: la schermata è ridotta a una causa sola, la tabella dei CAP che nel kit
+> **scorre** e in Figma cresce. È l'ordine inverso di come sembrava all'apertura, dove il
+> riquadro valeva −393 e la tabella +197: i due si stavano cancellando.
