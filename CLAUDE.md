@@ -1878,3 +1878,35 @@ di `Responsive`**.
 > muoveva di un pixel col testo già corretto. La forma economica è raccogliere le **catene di
 > antenati dei soli nodi legati** e fare il round-trip su quelle — 2 chiamate per 200 frame —
 > non ricalcolare gli alberi interi, che va in timeout.
+
+### La forma canonica del `pop`, e il censimento che la verifica (13/08)
+
+Regola dell'utente: **nelle variabili tipografiche toccate dal `pop`, l'alias alla collection
+dedicata (`Typography Variant`, che ha i suoi due modi) deve stare SOLO nella colonna del
+modo `lg` di `Responsive`.** Le altre tre colonne portano il primitivo.
+
+Il censimento che la verifica è di due righe e va rifatto dopo ogni tocco tipografico:
+
+1. per ogni variabile di `Responsive`, un alias verso `Typography Variant` in una colonna
+   diversa da `lg` è un difetto → **0 casi**;
+2. per ogni variabile **fuori** da `Responsive` e da `Typography Variant`, un alias
+   **diretto** verso `variant/…` è un difetto: sta scavalcando il gemello responsive → erano
+   **4** (`typography/body/{size,line-height}/large` e `typography/heading/{size,line-height,
+   letter-spacing}/medium`), ora **0**.
+
+Il secondo è il difetto vero e rende il `pop` **costante su tutte e quattro le bande**: chi
+lo consuma vede il valore `pop` anche a xs. I gemelli in `Responsive`
+(`semantic/typography/…`) **esistevano già tutti**, con la rampa giusta, e non li consumava
+nessuno.
+
+> **Un difetto tipografico può non muovere nessuna altezza.** `component/pricing/offer-value`
+> ha l'interlinea propria (30) e prende dal token solo il corpo: correggerlo lo porta da 28
+> fisso a 24·24·24·28 — cioè finalmente coerente col 24 che lo stile stesso dichiara — con
+> **zero pixel di differenza in altezza** su 44 nodi. Il cancello delle 200 altezze non può
+> vederlo, e nemmeno accorgersi che era sbagliato.
+
+> **Tre degli stili consumatori non hanno descrizione**, quindi la loro rampa **non è
+> verificabile** contro il kit: `component/data/title`, `component/pricing/offer-value`,
+> `component/accordion/heading-checked`. Annotati come tali sullo stile stesso. *La
+> descrizione con l'ancora non è igiene: senza, una correzione al tier giusto resta non
+> falsificabile.*
