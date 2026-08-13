@@ -1,0 +1,220 @@
+{
+ "414": {
+  "#collapseZero form > *": [
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 29,
+    "y": 851.45,
+    "w": 356,
+    "h": 254,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "254px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 29,
+    "y": 1105.45,
+    "w": 356,
+    "h": 542,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "542px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 17,
+    "y": 1647.45,
+    "w": 380,
+    "h": 68,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "height": "68px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   }
+  ],
+  "#collapseZero fieldset": [
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 29,
+    "y": 851.45,
+    "w": 356,
+    "h": 254,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "254px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 29,
+    "y": 1105.45,
+    "w": 356,
+    "h": 542,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "542px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   }
+  ],
+  "#collapseZero .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-primary",
+    "id": null,
+    "x": 300.42,
+    "y": 1663.45,
+    "w": 84.58,
+    "h": 36,
+    "m": "8/0/8/0",
+    "p": "2/20/2/20",
+    "height": "36px",
+    "marginTop": "8px",
+    "marginBottom": "8px"
+   }
+  ],
+  "#collapseZero .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-right my-2 clearfix",
+    "id": null,
+    "x": 29,
+    "y": 1655.45,
+    "w": 356,
+    "h": 52,
+    "m": "8/0/8/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "8px",
+    "marginBottom": "8px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#collapseZero form > *": [
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 227,
+    "y": 761.45,
+    "w": 880,
+    "h": 162,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "162px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 227,
+    "y": 923.45,
+    "w": 880,
+    "h": 262,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "262px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 215,
+    "y": 1185.45,
+    "w": 904,
+    "h": 68,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "height": "68px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   }
+  ],
+  "#collapseZero fieldset": [
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 227,
+    "y": 761.45,
+    "w": 880,
+    "h": 162,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "162px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 227,
+    "y": 923.45,
+    "w": 880,
+    "h": 262,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "262px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   }
+  ],
+  "#collapseZero .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-primary",
+    "id": null,
+    "x": 1022.42,
+    "y": 1201.45,
+    "w": 84.58,
+    "h": 36,
+    "m": "8/0/8/0",
+    "p": "2/20/2/20",
+    "height": "36px",
+    "marginTop": "8px",
+    "marginBottom": "8px"
+   }
+  ],
+  "#collapseZero .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-right my-2 clearfix",
+    "id": null,
+    "x": 227,
+    "y": 1193.45,
+    "w": 880,
+    "h": 52,
+    "m": "8/0/8/0",
+    "p": "0/0/0/0",
+    "height": "52px",
+    "marginTop": "8px",
+    "marginBottom": "8px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

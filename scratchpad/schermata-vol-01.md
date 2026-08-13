@@ -154,7 +154,65 @@ insieme alla voce aperta durante `form-privacy` — `component/abstract/concept/
 dove la regola che porta 32 a sm è `:not(concept-*)`. Prima di creare un token nuovo, cercare
 quello che esiste già.
 
-## `content-main` — −24,91 costante, più −84 a xs
+## `content-main` scomposto e quasi chiuso (Σ 181,63 → 85,63)
+
+`content-main` = `col-structure` + 40 di `padding-bottom`, e `col-structure` tiene tre
+blocchi. **`box-advice` e `btn-container-flow` combaciano al pixel a tutte e quattro le
+bande**: tutto il difetto stava nel `panel-group`, e dentro di esso nel **primo pannello**
+(l'accordion aperto).
+
+| | xs | sm | md · lg |
+|---|---|---|---|
+| pannello 1, kit | 1142,45 | 730,45 | 682,45 |
+| pannello 1, Figma (prima) | 1014 | 706 | 658 |
+| pannello 2, kit | 86,45 | 86,45 | 86,45 |
+| pannello 2, Figma | 118 | 86 | 86 |
+
+Il pannello è `intestazione + corpo + 2 di bordo` (`strokesIncludedInLayout`), e
+l'intestazione è **84,45 a tutte e quattro le bande**.
+
+### Due difetti di forma, condivisi da tutte le bande
+
+Nessuno dei due è un valore sbagliato: sono **margini modellati come padding, o non
+modellati affatto**.
+
+| | kit | Figma prima |
+|---|---|---|
+| `btn-container` del form | bottone **36** + i suoi margini **8/8** (= `.btn-container` 52) + i margini del contenitore **8/8** → la riga occupa **68** | **52**, con l'8/8 messo come padding *dentro* |
+| spazio dopo `context-abstract` | **8** — il `margin-bottom` del `<p>` che esce da `.box-editable-area`, che non dipinge | **0** |
+
+> **Lo stesso numero, 8, due volte e in due ruoli diversi.** Nel kit il bottone porta 8/8 e
+> il suo contenitore ne porta altri 8/8: Figma ne aveva modellata **una coppia sola**, e la
+> differenza — 16 — è invisibile finché non si somma il blocco. *Quando due elementi
+> annidati portano lo stesso margine, modellarne uno sembra averli modellati entrambi.*
+
+Corretti con `paddingBottom: 8` sul frame `context-abstract` e `padding 16/16` sul
+`btn-container` (8 del bottone + 8 del contenitore). **+24 per banda, come predetto.**
+
+**Esito**: `content-main` da `−108,91 / −24,91 / −24,91 / −24,91` a
+**`−84,91 / −0,91 / −0,91 / −0,91`**. Pagina: **`−80,91 / −0,91 / −1,91 / −1,91`**.
+
+### Cosa resta
+
+- **`−0,91` a tutte e quattro le bande**: le due intestazioni di pannello, **84,45 contro
+  84**. È la scatola del testo (36,45 contro 36), cioè metrica di testo — candidato a
+  residuo dichiarato, non a correzione.
+- **`−1` sull'abstract a md·lg**: la terza riga, che nel kit rende 1 e in Figma 0.
+- **`+4` sull'abstract a xs**: il blocco prezzo (v. sopra).
+- **`−84` su `content-main` a xs**, l'unico blocco grosso rimasto. Cause già isolate:
+  `context-abstract` **96 contro 168** e il secondo fieldset **470 contro 542** (−72
+  ciascuno, e a xs il testo del kit va a capo di più), il pannello che a xs porta **32 di
+  padding verticale che il kit non ha**, il `padding-bottom` del corpo a 24 invece di 16, e
+  le spaziature di `col-structure` (il kit dà gap **20** fra `panel-group` e
+  `btn-container-flow`, più una **coda di 8**; Figma ha 16 uniforme e nessuna coda).
+
+> **Le spaziature di `col-structure` sbagliano solo a xs, e non per caso.** `.panel-group`
+> ha `margin-bottom: 20` a tutte le bande, ma da sm collassa col margine dell'ultimo
+> pannello (24 · 32 · 32), che è più grande e vince; a xs quel margine è **16**, e allora si
+> vede il 20. Un gap uniforme in Figma dà la risposta giusta a tre bande su quattro **per
+> coincidenza**.
+
+## `content-main` — la scomposizione di partenza
 
 Il **−24,91 comune alle quattro bande** è una causa sola; il **−84 in più a xs** è un'altra.
 Non ancora scomposto.
