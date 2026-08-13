@@ -399,3 +399,104 @@ Non ancora scomposto.
 
 `vol-01` usa `advantage-detail-spec`, chiusa il 13/08 nello stesso giro: quella correzione è
 già dentro questi numeri.
+
+---
+
+## Chiusura (13/08) — il tier del blocco prezzo, e tre difetti che si nascondevano a vicenda
+
+Punto 4 della definizione di fatto soddisfatto: il blocco prezzo del carrello non è più a
+frame grezzi ma è **un'istanza di `.building-blocks/advantage-detail-spec/contenitore`**
+(`type=value`), tre istanze autorate — xs `13638:38`, sm `13638:52`, md·lg `13636:57`.
+
+**Esito: 2295 · 1671 · 1713 · 1713, cioè Σ|Δ| 3,63 (−0,91 ×4, causa già scritta), blocchi
+8×8 `12,73 / 8,89 / 7,58 / 6,06 %`.** Le altre 199 bande della page non si sono mosse.
+
+### `.text-emphasis` era già un asse, e i nomi dei nodi lo rendevano inutilizzabile
+
+Il prezzo del carrello è **blu `#0047bb`** a tutte e quattro le bande, e in Figma rendeva
+nero. Non era un difetto del main: `.text-emphasis` (`core.css:444`) è una utility
+**opzionale** — nel kit 6 `.price-detail` la portano e **7 no** — e il set ha già l'asse
+`color = default | accent`, con `accent` legato a `color/text/accent`. Bastava usarlo.
+
+> **Due varianti dello stesso componente che chiamano i nodi in modo diverso rendono
+> l'asse inservibile.** `type=value, color=accent` aveva `title`/`units`/`cents`/…
+> minuscoli dove `default` ha `Info`/`Units`/`Cents`; `value small` e `word` avevano altre
+> tre coppie disallineate. Gli override d'istanza sopravvivono al cambio di variante **per
+> nome**: passare a `accent` avrebbe buttato via contenuto e stili di testo senza un
+> errore. Allineati 11 nomi sulla `default`, lo switch conserva tutto — verificato campo
+> per campo prima e dopo.
+
+### Il gap del prezzo è il padding di un `<span>`, e sparisce a xs·sm
+
+`.price-detail .price-supvalue` porta `padding: 0 .125rem !important` (`core.css:11731`) —
+i 2px che in Figma sono `itemSpacing 2`. Ma `.abstract-cart` lo **azzera** a xs
+(`core.css:6740`) e a sm (`:6763`), portando tutte le cifre a `1.25rem/1.625rem`. Gap **2 a
+md·lg, 0 a xs·sm**. Corretto sulle due istanze xs·sm.
+
+### `justify-content-between` a xs
+
+Il kit dà `flex justify-content-between justify-content-sm-end`: a xs l'immagine si appoggia
+al bordo destro (x302 = 414−12−100), da sm è `end`. Il `Price Container` della variante xs
+era `MIN` → `SPACE_BETWEEN`. L'ellisse è passata da 192 a **302**, il numero del kit.
+
+L'ellisse ora si dichiara segnaposto in tutte e 5 le varianti: `cart-promo.png` è un asset
+di pagina che la library esterna non ha, quindi non si importa e non si ridisegna.
+
+## Le colonne di `box-message`: Bootstrap divide la RIGA, non il contenuto
+
+Il messaggio andava a capo in un punto diverso dal kit. La causa non era il testo: il
+modello divideva `Txt + CTA` (= contenuto, 606 a sm) con `layoutGrow` 2:1 → **404/202**,
+mentre Bootstrap divide la **riga** (630, cioè contenuto + i due margini negativi) → 420/210
+e poi ogni colonna restituisce 12+12 di gutter → **396/186**.
+
+**La ricetta, che non chiede nessun numero nuovo**: togliere il gutter al padding del `wrap`
+(56 − 12 = **44**) perché `Txt + CTA` valga la riga, e restituirlo come padding **12/12 su
+ogni colonna**. I bordi esterni tornano a 56 da soli ed è esatta a **qualunque** larghezza —
+è la stessa ragione per cui esistono le due famiglie `tech/grid/width/{container,content}`.
+Applicata a tutte e 16 le varianti; la ragione sta ora nella descrizione del set, perché un
+44 senza spiegazione si legge come errore.
+
+Verifica sui quattro frame: riga **300 · 630 · 850 · 856**, testo **276 · 396 · 613,5 · 618**
+a x **69 · 81 · 99 · 251** — i numeri del kit, uno per uno. A xs nulla si muove (−12 per lato
+sul wrap, +12 sulla riga: la somma è la stessa), quindi si spostano solo le varianti sm·md
+con CTA.
+
+> **Residuo dichiarato, non geometria**: a scatola identica (396 in entrambi) Chromium
+> spezza `col-xs-12` dopo l'ultimo trattino che entra, Figma dopo il primo. È il
+> line-breaking, e non si riproduce.
+
+## Il difetto che si vedeva solo scrivendogli accanto
+
+Correggendo `box-message` la pagina è **calata di 144 a xs** — e non per il box, alto 174
+prima e dopo. I due `panel panel-pills` erano **`FIXED`**: 615 dentro un contenitore di 390
+a xs, 596 e 779 a sm e md dove il kit dà 720 e 940. Il kit li vuole a larghezza piena della
+colonna — **390 · 720 · 940 · 946** — e il primo alto **1142,45 · 730,45 · 682,45 · 682,45**.
+Portati a `FILL`, l'altezza è tornata a 2295 e le tre bande hanno preso la larghezza giusta.
+
+> **La geometria stantia non si vede né misurando né guardando: si vede scrivendo.** Il
+> `FIXED 615` era nel file da prima, ma sia il Plugin API sia il **rasterizzatore**
+> rendevano 390. Una scrittura in un ramo vicino ha forzato il ricalcolo e il difetto è
+> comparso tutto insieme, travestito da regressione della scrittura che l'aveva scoperto.
+> *Quando una correzione produce un calo che la sua aritmetica non spiega, il sospettato non
+> è la correzione.*
+
+> **E il ricalcolo può disfare la correzione.** Rimesso il `FILL`, uno `swapComponent` su
+> un'icona annidata ha riportato **la sola xs** a `FIXED 615` — sm, md e lg avevano tenuto.
+> Serve la rilettura in call pulita *dopo l'ultima scrittura del giro*, non dopo la propria.
+
+## L'icona dell'accordion
+
+`.panel-group-pills .panel-heading .accordion-toggle::after` vale **`-`** quando il pannello
+è aperto (40/36, peso 300) e **`+`** con `.collapsed` (30) — `core.css:9728` e `:9741`.
+In Figma tutti e due i pannelli portavano `dettaglio/019a-plus-m`. Il pannello aperto ha ora
+`dettaglio/020a-minus-m`, **importata dalla library esterna** (`wh4cIS4loTocyflgpCl1ce`,
+key `5cfeb218…`) e verificata `remote: true` prima di scriverla; il chiuso resta col plus.
+
+## Residui aperti su `vol-01`
+
+- **−0,91 alle quattro bande**: le due intestazioni di pannello, 84,45 contro 84 — line box
+  del testo, residuo dichiarato.
+- Il break di `col-xs-12` nel `box-message` (sopra).
+- **Due difetti minori visti nell'affiancamento xs a pagina intera**, non ancora misurati:
+  un campo del form porta un'icona a destra che il kit non ha, e il campo telefono affianca
+  prefisso ed etichetta dove il kit li impila.

@@ -1638,3 +1638,49 @@ rende come testo corrente **16/24 invece di 24/36**.
 > **La classe negata `[^>]*?` non basta a leggere una direttiva SSI**: il valore che serve
 > è proprio `value="<h2>"`, cioè contiene un `>`. Col primo tentativo la direttiva non
 > combaciava e `#echo` rispondeva «var mai impostata» — che sembra un difetto del kit.
+
+## Il difetto che si vede solo scrivendogli accanto (13/08, chiusura `vol-01`)
+
+Σ|Δ| **3,63** (−0,91 ×4, causa scritta), blocchi **12,7 / 8,9 / 7,6 / 6,1 %**, e le altre
+**199 bande della page ferme**. Dettaglio in `scratchpad/schermata-vol-01.md`.
+
+> **La geometria stantia non si trova né misurando né guardando: si trova scrivendo.** I due
+> `panel panel-pills` erano `FIXED` — 615 dentro un contenitore di 390 a xs, 596 e 779 a sm e
+> md dove il kit dà 720 e 940 — e **sia il Plugin API sia il rasterizzatore rendevano il
+> valore giusto**. Una scrittura in un ramo vicino (`box-message`) ha forzato il ricalcolo e
+> il difetto è comparso tutto insieme, travestito da **regressione della correzione che
+> l'aveva scoperto**. *Quando una correzione produce un calo che la sua aritmetica non
+> spiega, il sospettato non è la correzione.* Corollario: il ricalcolo può anche **disfare**
+> il rimedio — rimesso il `FILL`, uno `swapComponent` su un'icona annidata ha riportato **la
+> sola xs** a `FIXED`. La rilettura in call pulita va fatta dopo l'**ultima** scrittura del
+> giro, non dopo la propria.
+
+> **Due varianti dello stesso componente che chiamano i nodi in modo diverso rendono l'asse
+> inservibile.** `advantage-detail-spec` aveva già `color = default | accent` (cioè
+> `.text-emphasis`, `core.css:444`, utility **opzionale**: 6 `.price-detail` la portano e 7
+> no), ma nelle varianti `accent` i nodi erano `title`/`units`/`cents` contro
+> `Info`/`Units`/`Cents`. Gli override d'istanza sopravvivono al cambio di variante **per
+> nome**: usare l'asse avrebbe buttato via contenuto e stili **senza un errore**. Allineati
+> 11 nomi, lo switch conserva tutto — verificato campo per campo prima e dopo.
+
+**Bootstrap divide la RIGA, non il contenuto — e la ricetta non chiede numeri nuovi.**
+`box-message` divideva `Txt + CTA` (= contenuto, 606 a sm) con `layoutGrow` 2:1 → 404/202;
+Bootstrap divide la **riga** (630 = contenuto + i due margini negativi) → 420/210, e ogni
+colonna restituisce 12+12 di gutter → **396/186**. Si toglie il gutter al padding del `wrap`
+(56 − 12 = **44**) perché `Txt + CTA` valga la riga, e lo si restituisce come **12/12 su ogni
+colonna**: i bordi esterni tornano a 56 da soli, è esatta a **qualunque** larghezza, e a xs
+la somma non cambia (−12 per lato, +12 sulla riga). È la stessa ragione per cui esistono le
+due famiglie `tech/grid/width/{container,content}`. Applicata alle 16 varianti, con la
+ragione **nella descrizione del set** — un 44 senza spiegazione si legge come errore.
+
+Altri fatti kit di `vol-01`, da non ri-derivare: i 2px fra le cifre del prezzo sono il
+`padding: 0 .125rem` di `.price-supvalue` (`core.css:11731`), che `.abstract-cart` **azzera
+a xs e sm** (`:6740`, `:6763`) portando tutto a 20/26 → **gap 2 a md·lg, 0 sotto**; il
+carrello è `justify-content-between` a xs e `end` da sm (l'ellisse a **302** = 414−12−100);
+`.panel-group-pills .accordion-toggle::after` è **`-` aperto** (40/36, peso 300) e **`+`
+chiuso** (30), `core.css:9728` e `:9741`.
+
+> **A scatola identica, il line-breaking non si riproduce.** Con 396 di larghezza in
+> entrambi, Chromium spezza `col-xs-12` dopo l'ultimo trattino che entra e Figma dopo il
+> primo. Residuo dichiarato, non geometria — e la geometria si verifica sui **numeri della
+> scatola**, non sul punto in cui il testo va a capo.
