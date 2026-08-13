@@ -1579,6 +1579,37 @@ Due conseguenze:
   `a01` sta in **terza** fascia. Il prossimo lavoro lo decide `classifica.py --form`, **a
   patto che la base sia fresca**; ed è la freschezza, non l'ordinamento, la parte che marcisce.
 
+## Tre correzioni a me stesso, dal giro su `vol-01` (13/08)
+
+> **`counterAxisAlignItems` accetta `BASELINE`.** Avevo scritto «Figma non ha allineamento a
+> baseline» e ci avevo costruito sopra la causa di un residuo: è **falso**. L'opzione c'è, e
+> va provata prima di dichiarare non riproducibile una metrica di riga. (Qui poi non serviva:
+> otto combinazioni danno lo stesso numero, perché la scatola di un auto-layout è
+> **`max(altezza dei figli)`** mentre la line box del CSS è **ascendente + discendente attorno
+> alla baseline** — un `inline-block` più basso del testo la allunga lo stesso. *La causa
+> giusta non era l'allineamento, era l'aritmetica della riga.*)
+
+> **Sovrascrivere una proprietà dopo `setTextStyleIdAsync` non scollega quella proprietà:
+> butta via l'INTERO stile.** `textStyleId` torna vuoto e restano i soli valori. È la
+> peggiore delle firme: i **valori restano giusti**, quindi nessuna misura di geometria e
+> nessun censimento dei letterali se ne accorge — se ne accorge chi guarda, e dice «è scritto
+> con lo stile sbagliato». Quando servono valori che uno stile non porta, si crea uno stile,
+> non si sovrascrive.
+
+> **Correggere metà di un modello coerente lo rompe più di quanto lo ripari.** Un'icona
+> `ABSOLUTE` **più** un `paragraphIndent` sul testo è un modello sensato — «fuori flusso e
+> testo rientrato». Rimettendo l'icona nel flusso senza togliere il rientro i due si sommano,
+> e il risultato è **peggiore del difetto di partenza** (picco di regione 122 → 181). Prima di
+> spostare un pezzo, chiedi **quale altro pezzo lo stava compensando**: `paragraphIndent` è il
+> compensatore che nessuno cerca, perché non si vede nell'albero.
+
+E una regola di metodo, pagata nello stesso giro: **un ritaglio ridotto mi ha fatto attribuire
+il difetto all'elemento sbagliato.** Vedevo «l'icona dal lato sbagliato»; l'icona era al posto
+giusto in entrambi (primo inchiostro a 231) e a divergere era il *testo*. Il campionamento
+delle colonne di inchiostro (`PIL`, prime transizioni chiaro→scuro sulla banda del titolo) lo
+ha nominato in una riga — ed è la stessa lezione già scritta per i colori, in forma di
+posizione.
+
 ## PR e routine
 
 PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via

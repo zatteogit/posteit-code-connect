@@ -6,29 +6,83 @@
 > corretto di proposito** (l'icona di spunta del `panel-heading`, v. in fondo) perché sta in
 > un componente condiviso con due schermate già chiuse e va censito prima.
 
-## Il residuo di −0,91, con la sua causa
+## Il residuo di −0,91, con la sua causa — riscritta
 
-Le **due intestazioni di pannello** rendono **84,45** nel kit e **84** in Figma. Il
-`.panel-title` è `24/36` e la sua scatola misura **36,45**: lo 0,45 lo aggiunge l'icona
-`.icon-success`, che è **`inline-block` alta 34** e appoggiandosi alla baseline estende la
-line box verso il basso. Figma non ha allineamento a baseline, quindi rende 36.
+Le **due intestazioni di pannello** rendono **84,45** nel kit e **84** in Figma: il
+`.panel-title` è `24/36` e la sua scatola misura **36,45**.
+
+> ⚠ **La prima causa che avevo scritto era falsa: «Figma non ha allineamento a baseline».**
+> `counterAxisAlignItems` accetta **`BASELINE`**. Provato — e non cambia niente qui:
+> **otto combinazioni** (icona 24 e 34 × `CENTER`/`BASELINE`/`MIN`/`MAX`) danno tutte **84**.
+> La ragione vera è un'altra: la scatola di un auto-layout è `max(altezza dei figli)`, e il
+> testo (36) è già il più alto; la line box del CSS invece è **ascendente + discendente
+> attorno alla baseline**, e un `inline-block` alto 34 con `vertical-align: middle` la
+> allunga di 0,45. Non è l'allineamento che manca: è l'aritmetica della riga.
 
 0,45 × 2 intestazioni = **0,90**, ed è tutto il delta di pagina.
 
-## Il difetto lasciato aperto, misurato
+## L'icona dell'accordion — censita, corretta, e la prima diagnosi era sbagliata
 
-Nel `panel-heading` l'icona di spunta è in Figma **`layoutPositioning: ABSOLUTE` a relX 16**,
-mentre il testo parte a relX 32 (il `paddingLeft` dell'intestazione). Nel kit l'icona sta
-**nel flusso**, all'inizio del contenuto (x 227 = bordo del pannello + 32 di padding), e il
-testo la segue.
+Il censimento che avevo rimandato dice che `.atom/accordion-header/closed/lg` (**2448:21952**)
+ha **18 istanze: 8 su `vol-01` e 10 fuori dalle pagine d'esempio**. `documentale` e
+`form-privacy` **non lo usano**: la cautela con cui avevo lasciato aperta la voce era basata
+su un'ipotesi, non su un conteggio.
 
-⚠ Non corretto in questo giro **per scelta**: `panel-heading` è condiviso con `documentale` e
-`form-privacy`, che sono **chiuse**. Una correzione lì va preceduta dal censimento dei
-consumatori, altrimenti si riaprono due schermate per chiuderne una — ed è esattamente
-l'incidente già pagato con `box-message/rack/file`.
+Il modello di partenza era **coerente in sé**: icona `ABSOLUTE` a relX 16 **più
+`paragraphIndent: 32`** sul titolo, cioè «icona fuori flusso e testo rientrato a mano».
+Il kit invece la mette **in flusso** (`.icon { display: inline-block }`, core.css:7799, alta
+**34** nell'accordion per `core.css:9759`).
 
-> Le due voci sono **lo stesso nodo**: è l'icona a produrre sia lo 0,45 sia lo spostamento.
-> Rimetterla nel flusso potrebbe chiudere entrambe insieme.
+> **Correggere metà di un modello coerente lo rompe più di quanto lo ripari.** Rimessa
+> l'icona nel flusso ma lasciato il rientro, i due si sono **sommati**: il titolo è finito
+> 34px più a destra e le regioni del cancello sono **peggiorate** (picco 122 → 181). Il
+> segnale è arrivato dallo strumento, non dall'occhio.
+
+Chiuso togliendo il `paragraphIndent` e portando il gap a **6** — la larghezza dello spazio
+della stringa a Inter 24 (a 16 vale 4, precedente già scritto in `CLAUDE.md`).
+
+**Prova al pixel**: campionando le colonne di inchiostro su «Dati personali» a lg, kit e
+Figma danno **`[231, 258, 275, 289, 299, 311]`** — icona e ogni glifo sulle stesse colonne.
+
+> **Un ritaglio ridotto mi aveva fatto vedere l'icona «dal lato sbagliato».** Era al posto
+> giusto in entrambi (primo inchiostro a 231): a divergere era il *testo*. Il campionamento
+> dei pixel ha nominato il difetto in una riga, dopo che l'occhio lo aveva attribuito
+> all'elemento sbagliato.
+
+## `col-structure`, sistemata
+
+Il frame lg legava i token **piatti** `content/col-10` e `container/col-1` — che valgono a
+ogni modo, e a lg risultavano giusti solo per l'accidente del modo di quel frame. La classe
+è `col-xs-12 col-lg-10 col-lg-push-1`: sotto 1200 la colonna è piena e lo scostamento è zero.
+
+Creati sul modello dei `col-md-*` già esistenti (precedente di `cerca`):
+
+| token | valori | ruolo |
+|---|---|---|
+| `tech/grid/width/content/col-lg-10` | alias `col-12` a xs·sm·md, `col-10` a lg → 743·720·940·946 | **`maxWidth`** su una colonna `FILL` |
+| `tech/grid/width/container/col-lg-push-1` | 0·0·0·alias `container/col-1` → 0·0·0·97 | `paddingLeft` della riga |
+
+`col-structure` è passata da **`FIXED` con larghezza legata** a **`FILL` con `maxWidth`**, su
+tutte e quattro le bande: nessun numero nuovo, quindi segue da sola le ribasature della
+griglia. Larghezze e altezze invariate.
+
+## La nota del titolo — lo stile era sparito, non sbagliato
+
+`<span class="fs-extrasmall">` è **12px / ls 0,6 / lh 18** (`core.css:401-405`), e la sua
+line box è **24** perché la detta lo strut del blocco genitore.
+
+Avevo applicato `body/extrasmall/regular` e poi sovrascritto l'interlinea a 24 per tenere la
+scatola. Esito: `textStyleId` **vuoto**.
+
+> **Sovrascrivere una proprietà dopo `setTextStyleIdAsync` non scollega quella proprietà:
+> butta via l'intero stile.** I valori restavano giusti — 12, ls 0,6, Regular — quindi
+> nessuna misura di geometria poteva accorgersene, e infatti l'ha visto l'occhio di chi
+> guardava lo screenshot. *Un censimento dei letterali non trova un testo che ha i valori
+> giusti e nessun portatore.*
+
+Creato **`component/abstract/heading-note`** (Inter Regular 12/24 ls 0,6) con l'ancora e la
+ragione dei 24 in descrizione — esiste apposta perché `body/extrasmall/regular` porta
+l'interlinea dell'**elemento** (18) e qui serve quella della **riga**.
 
 ---
 
