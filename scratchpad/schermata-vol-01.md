@@ -5,6 +5,8 @@
 > / 6,76 all'inizio del giro). Le regioni in cima al passo 5 sono state lette e chiuse una
 > per una fino a lasciare solo testo, marchi remoti e scarti ≤2px.
 >
+> **Blocchi 8×8 finali: 12,82 / 8,89 / 7,59 / 6,06 %** (da 13,76 / 10,56 / 9,13 / 6,76).
+>
 > **Passo 5 completo alle quattro bande.** Ogni regione superstite è: i **due marchi Poste**
 > (vettori remoti), il **testo del piede**, le **intestazioni di pannello** (≤1px, verificate
 > colonna per colonna) e antialiasing. Nessuna differenza di layout, colore o contenuto.
@@ -12,6 +14,19 @@
 > **Resta un solo lavoro, di tier**: il blocco prezzo del carrello è modellato con **frame
 > grezzi** dove il kit usa `.advantage-detail-spec`, che ha già la sua famiglia Figma. È il
 > punto 4 della definizione di fatto, e per questo `vol-01` è **🔄 e non ✅**.
+
+## Il contenuto del prezzo precedente
+
+Figma diceva «**Invece** di **39,99€** al mese» dove il kit dà «invece di **8,99€** al mese»
+(`vol-01.shtml:88`), e la porzione `<del>8,99€</del>` **non era barrata**: `textDecoration`
+era `NONE` sull'intero testo.
+
+Corretti contenuto e barratura (`setRangeTextDecoration` sui soli 5 caratteri, indici 10-15).
+Prima colonna d'inchiostro: kit **882**, Figma **883**.
+
+> **Una decorazione che vale su una porzione non si vede in nessuna proprietà del nodo.**
+> `textDecoration` letto sul TEXT dice `NONE` — che è vero per il 78 % dei caratteri e falso
+> per quelli che contano. Si legge con `getStyledTextSegments`, come i pesi.
 
 ## Il link del carrello — la famiglia era innocente
 

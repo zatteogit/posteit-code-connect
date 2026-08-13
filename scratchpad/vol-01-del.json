@@ -1,0 +1,37 @@
+{
+ "1334": {
+  ".abstract-cart .previous-offer": [
+   {
+    "tag": "p",
+    "cls": "fs-small mb-0 previous-offer",
+    "id": null,
+    "x": 881.53,
+    "y": 242,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "textDecorationLine": "none",
+    "fontSize": "14px",
+    "color": "rgb(26, 28, 30)"
+   }
+  ],
+  ".abstract-cart .previous-offer del": [
+   {
+    "tag": "del",
+    "cls": "",
+    "id": null,
+    "x": 947.3,
+    "y": 243,
+    "w": 40.41,
+    "h": 17,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "textDecorationLine": "line-through",
+    "fontSize": "14px",
+    "color": "rgb(26, 28, 30)"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
