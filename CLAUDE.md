@@ -1722,6 +1722,34 @@ ereditano. Dopo la correzione: 6 su 6 su `009a-close-m`, remote, non ghost, 24×
 **200 altezze invariate** — un'icona che cambia glifo a scatola uguale non muove niente, ed
 è la ragione per cui il difetto era sopravvissuto al cancello visivo di agosto.
 
-⚠ Rilievo aperto trovato nello stesso ritaglio: il gruppo destro della barra slim
-(«Assistenza ✕ Chiudi») sta **~12px più a sinistra** in Figma che nel kit. Non è l'icona —
-`form-02` è a Σ0 in altezza — ed è da misurare a parte.
+### E il resto della barra slim, che il glifo giusto ha reso visibile
+
+Cambiata l'icona restava lo scarto vero, e l'ha nominato il **campionamento delle colonne
+di inchiostro** (non l'occhio): i quattro gruppi della barra partivano a **+24 · +21 · +10 ·
++6** e le due etichette erano **più strette di 12 e 6**. Il rapporto delle larghezze — 72/84
+e 41/47, cioè 0,857 — puntava a un corpo di testo sbagliato, e infatti:
+
+| | kit `.navbar-object` | Figma |
+|---|---|---|
+| corpo/interlinea | **16/32 peso 600** (`core.css:8523` e `:8541`) | 14/30 |
+| gap icona ⇄ testo | **8** (`margin-left`, `:8546`) | 4 |
+| padding | 6/10 (`:8533`) | 9+1 di bordo — **già giusto** |
+
+L'aritmetica chiude al centesimo: `10 + 24 + 8 + 85,38 + 10 = 137,38`, la larghezza del kit.
+Creato **`component/header/slim/label`** (16/32 Semi Bold) e messo il gap a 8 sui 4 bottoni
+del set. Dopo: scostamenti **−1 · 0 · 0 · 0**, larghezze a ≤1, 200 altezze invariate.
+
+> **Non riusa `component/header/top-menu-action`**, che ha gli stessi identici valori: quello
+> è ancorato alla **fedbar**, e applicarlo a `.navbar-object` renderebbe falsa la sua
+> descrizione. Due ancore diverse che convergono sugli stessi numeri restano due token.
+
+> **Il difetto è il gemello di quello della fedbar** («la voce usava lo stile dei bottoni»,
+> 09/08): la barra slim è composta con `button/text/on-light` per comodità, ma nel kit non è
+> un `.btn` — e l'etichetta si porta dietro `component/button/label/xs`. *Comporre con la
+> famiglia sbagliata non si vede nella struttura: si vede nel corpo del testo.*
+
+> **Due trappole nel trovare i nodi.** Il TEXT `label` è **invisibile nel main** (lo accende
+> un token per modo), quindi con `skipInvisibleInstanceChildren` la ricerca torna a mani
+> vuote **senza fallire**. E filtrare per etichetta è sbagliato: «Assistenza» è il **valore
+> di default** della property su più bottoni dell'header — uno porta l'icona delle notifiche.
+> Il discriminante che tiene è l'**icona**.
