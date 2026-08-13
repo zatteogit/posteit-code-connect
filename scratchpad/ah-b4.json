@@ -1,0 +1,56 @@
+{
+ "414": {
+  "main > .content:nth-of-type(4) > *,main > .content:nth-of-type(4) .content-wrap > *": [
+   {
+    "tag": "div",
+    "cls": "content-wrap",
+    "id": null,
+    "x": 0,
+    "y": 1636.19,
+    "w": 414,
+    "h": 1412,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "container",
+    "id": null,
+    "x": 0,
+    "y": 1636.19,
+    "w": 414,
+    "h": 1412,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1200": {
+  "main > .content:nth-of-type(4) > *,main > .content:nth-of-type(4) .content-wrap > *": [
+   {
+    "tag": "div",
+    "cls": "content-wrap",
+    "id": null,
+    "x": 0,
+    "y": 1362,
+    "w": 1200,
+    "h": 1226,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "container",
+    "id": null,
+    "x": 18,
+    "y": 1362,
+    "w": 1164,
+    "h": 1226,
+    "m": "0/18/0/18",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -121,3 +121,36 @@ Il blocco 5 resta a **−13,09 / −7 / −7 / −7**: solo il corpo del secondo
 Restano, in ordine di peso: il **blocco 4 a xs** (−82, che cambia segno da sm — due cause
 diverse), il **blocco 1** (−16 / −16 / −8 / −8, firma da padding), il corpo del blocco 5
 (−13,09 / −7 ×3) e i minori.
+
+## Passo 4 — il blocco 4 scomposto (misure pronte, non ancora corretto)
+
+`content-main` = titolo + sottotitolo + griglia di card `col-xs-12 col-sm-6 col-md-4`.
+
+| | kit xs | Figma xs | Δ | kit lg | Figma lg | Δ |
+|---|---|---|---|---|---|---|
+| `h2.content-heading` | **36** | 74 | **+38** | 74 | 74 | 0 |
+| `row (col-sm-8 col-sm-push-2)` | 84 | 84 | 0 | 84 | 84 | 0 |
+| griglia | **1260** (5 × 252) | 1180 | **−80** | 1068 (2 righe × 534) | 1080 | +12 |
+
+> **A xs il blocco 4 ha due difetti di segno opposto, e il totale (−74) ne nasconde uno.**
+> Il titolo è alto **38 di troppo** — Figma gli dà 74 a tutte le bande, ma nel kit è 36 a xs
+> e 74 solo da lg — e la griglia **80 di meno**. Chi corregge guardando il totale ne
+> aggiusta uno e peggiora l'altro.
+
+Le card: kit **252** a xs, Figma **223** (1180 = 5 × 223 + 4 × 16 di `counterAxisSpacing`);
+a lg kit 534 contro 528. La griglia Figma è già `WRAP` con gap 24/16 (xs) e 24/24 (lg), cioè
+la forma giusta — sbaglia l'**altezza della card**, di 29 a xs e 6 a lg.
+
+⚠ Da misurare prima di scrivere: che cos'è la card (una famiglia Figma esistente? quale?) e
+se i 29 vengono dal contenuto o da un padding. Il ciclo si ferma qui con la misura pronta,
+non con una correzione a occhio.
+
+## Stato
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
+| dopo margine + `sr-only` | −104,28 | −14 | −13 | −29 | **160,28** |
+
+Restano, con le misure già in questo file: blocco 4 (titolo +38 a xs, card −29/−6), blocco 1
+(−16 / −16 / −8 / −8, Concept A), corpo del blocco 5 (−13,09 / −7 ×3).
