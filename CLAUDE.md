@@ -2090,3 +2090,41 @@ Fatti del kit da non ri-derivare: `.mode-xs-basic` **spegne** i due pseudo (`dis
 > `index` a xs è **292 in Figma e 276 nel kit**, quindi in pagina la sagoma sta 16px più in
 > basso. Misurando la curva rispetto al **fondo del blocco** il confronto dà 21 colonne su 23
 > esatte e il difetto del blocco resta dov'è, visibile e non confuso con quello della sagoma.
+
+## Il censimento degli sfondi: 14 pagine su 50 senza lo sfondo di pagina (13/08)
+
+Voce 3 di HANDOFF. Dettaglio in `scratchpad/censimento-sfondi.md`; strumento
+`tools/gate/fasce_kit.mjs`.
+
+Fatto del kit da non ri-derivare: **16 pagine su 50** portano una classe `pattern-*` sul
+**`<body>`** (`core.css:7564-7610`) che carica un SVG **2300×6000** — un rettangolo **bianco**
+più cerchi `#F4F8FF` — `background-position: center top`, `no-repeat`, `size: auto`.
+`simple-01` ×13, `full-01` su `brand`, `bottom-02` su `home` e `milano-cortina`. In Figma ce
+l'avevano **2**: 56 frame senza. Corretto, e ora 0 difetti su 50 pagine.
+
+> **Un censimento fatto solo lato Figma non può trovare una fascia ASSENTE**: non c'è un nodo da
+> interrogare. E fra i due lati non esiste una corrispondenza nodo⇄elemento. L'invariante che li
+> confronta senza join è la lista delle **fasce dipinte a tutta larghezza** — `(y0, y1, colore,
+> immagine)` di ogni elemento che tocca entrambi i bordi. Una firma 1-D che dice «fin dove
+> dipinge chi dipinge», che i due lati producono con definizioni indipendenti.
+
+> **`skipInvisibleInstanceChildren` fa sparire il NODO, non solo il suo contenuto.** La prima
+> lettura dava `layout/page-shell` con **5 figli nella main e 3 nelle istanze**, e la
+> conclusione ovvia era «lo sfondo è incollato a mano su 8 pagine». Falso: il nodo c'è su tutte
+> e 200 ed è `visible: false` su 192, con un BOOLEAN `mostra-sfondo` già cablato. Con la lettura
+> sbagliata avrei costruito 56 nodi a mano — cioè esattamente il difetto che stavo correggendo
+> altrove. *Prima di concludere che un nodo manca, metti `figma.skipInvisibleInstanceChildren =
+> false`.*
+
+> **Una estensione sorprendente è un'ipotesi sul selettore finché non hai letto l'ancora.** Il
+> primo «difetto» del censimento era un rettangolo bianco **6000 alto a tutta banda** su
+> `banner` e `login` — per giunta le due pagine dichiarate chiuse. Era il kit: l'SVG *è* un
+> rettangolo bianco 2300×6000, e la descrizione del set lo diceva già.
+
+> **La scelta sta sull'istanza quando il kit la mette sul `<body>`.** Il carrier è sulla main
+> (nodo + booleano dentro `layout/page-shell`), ma *quale* pattern è per pagina, e 34 pagine su
+> 50 non ne hanno nessuno: un valore costante sulla main sarebbe sbagliato per la maggioranza.
+> È la stessa forma di `content-pattern` — main per il meccanismo, istanza per la scelta.
+
+⚠ **Resta aperta la PILA.** L'invariante delle fasce misura l'estensione, non l'ordine di
+disegno fra due fasce che si sovrappongono — che è l'altra metà della richiesta dell'utente.

@@ -43,10 +43,15 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    la variante xs di `abstract/my-poste`, accesa dallo stesso booleano `content-pattern`:
    curva a **21 colonne su 23 esatte** contro il kit, 200 altezze ferme.
    Diario: [`scratchpad/mode-reverse-xs.md`](scratchpad/mode-reverse-xs.md).
-3. **Censimento degli sfondi sui 200 frame** (indicazione dell'utente: «vale per tutte le
-   pagine fatte finora»). Non sui **valori** — quello e' gia' passato, e il difetto c'era lo
-   stesso — ma su **estensione e pila**: chi dipinge, fin dove, e sopra o sotto a cosa. Le due
-   classi trovate il 13/08 sono esattamente queste, e nessuna la vede il cancello delle altezze.
+3. ~~**Censimento degli sfondi sui 200 frame**~~ — **eseguito il 13/08**, con l'invariante delle
+   **fasce a tutta banda** (`tools/gate/fasce_kit.mjs`, 50 pagine × 4 larghezze dal DOM). Ha
+   trovato che **14 pagine su 50 non avevano lo sfondo di pagina** che il kit disegna
+   (`body.pattern-*` → SVG 2300×6000, `core.css:7564-7610`): 56 frame. Corretto — creata la
+   variante `pattern=bottom-02` mancante e acceso `mostra-sfondo` su 56 frame; ora 16 pagine su
+   16, **0 difetti**, 200 altezze ferme.
+   Diario: [`scratchpad/censimento-sfondi.md`](scratchpad/censimento-sfondi.md).
+   ⚠ Resta aperta **la pila** (sopra/sotto) fra fasce che si sovrappongono: l'invariante usato
+   misura l'estensione, non l'ordine di disegno.
 4. ~~**L'header slim a xs**~~ — **chiusa il 13/08**, e non era «l'header slim»: il numero e'
    **18** (non 20), la causa e' `margin: 0 12px` su `.navbar-brand` a xs (`core.css:12786`) e
    riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
