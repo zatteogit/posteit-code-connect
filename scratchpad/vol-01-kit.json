@@ -1,0 +1,206 @@
+{
+ "414": {
+  "main": [
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 1978.91,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content content-cart concept-app display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 236,
+    "m": "0/0/0/0",
+    "p": "24/0/16/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-stepper",
+    "x": 0,
+    "y": 288,
+    "w": 414,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 400,
+    "w": 414,
+    "h": 1630.91,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "main": [
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 1430.91,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content content-cart concept-app display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 216,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-stepper",
+    "x": 0,
+    "y": 280,
+    "w": 768,
+    "h": 96,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 400,
+    "w": 768,
+    "h": 1094.91,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "main": [
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 1472.91,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content content-cart concept-app display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 274,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-stepper",
+    "x": 0,
+    "y": 338,
+    "w": 1024,
+    "h": 96,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 466,
+    "w": 1024,
+    "h": 1070.91,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "main": [
+   {
+    "tag": "main",
+    "cls": "",
+    "id": "accessibility-anchor",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 1472.91,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content content-cart concept-app display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 274,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-stepper",
+    "x": 0,
+    "y": 338,
+    "w": 1334,
+    "h": 96,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 466,
+    "w": 1334,
+    "h": 1070.91,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

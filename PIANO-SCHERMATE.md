@@ -46,7 +46,7 @@ Legenda: ✅ chiusa · 🔄 in corso · ⬜ da fare · **▸ ha un form** · **�
 | 8 | ▸ `glossario` | ✅ | **+0,16 ×4** | 14,2 / 10,7 / 9,5 / 8,7 % | chiusa a Σ1,6, riaperta a Σ50 e **richiusa a Σ0,63** (`scratchpad/due-regressioni.md`): a xs le card erano `FIXED` alla soglia di wrap (360 in un contenitore da 390), la barra tab aveva margini tarati a mano invece di `component/tabs/container/margin-bottom`, mancava il `mb-3` del `tab-content`, e a md·lg il `padding-bottom` del `content` era 32 dove il kit dà 40 — nascosto da un +7 che lo compensava. Residuo: la barra tab rende 74 contro 73,84 |
 | 10 | ▸ `cerca-mappa` | ⬜ | −150 / −66 / −66 / −24 | — | 10 controlli |
 | 11 | ▸ `assistenza-home` | ⬜ | −151,28 / −61 / −44 / −60 | — | |
-| 9 | ▸ `vol-01` | 🔄 | −92,91 / −92,91 / −57,91 / −57,91 | — | **la prossima**: è la prima davvero aperta della fascia «con form». Usa `advantage-detail-spec`, chiusa il 13/08 |
+| 9 | ▸ `vol-01` | 🔄 | −92,91 / −92,91 / −57,91 / −57,91 | — | **in corso**, `scratchpad/schermata-vol-01.md`. Testata e piede combaciano, tutto il Δ sta in `main`; lo **stepper è esatto** alle quattro bande. Due blocchi: `content-abstract` (padding `24/24` fisso dove il kit dà `24/16` a xs e `40/40` da sm) e `content-main` (−24,91 costante + −84 a xs) |
 | … | le altre 13 col form | ⬜ | `classifica.py --form` | — | poi `cerca-mappa` 306, `assistenza-home` 316; in coda `conti` (11 controlli), `carte` (11), `home`, `brand`, `scheda-default` |
 | — | ● `appuntamenti-home` | ⬜ | +73 / −510 / −10 / −32 | — | apre la fascia post login |
 | — | ● `profilo` · `bacheca-messaggio` · `myposte-index` | ⬜ | `classifica.py --form` | — | le altre tre post login senza form |
