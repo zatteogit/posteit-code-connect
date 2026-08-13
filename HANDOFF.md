@@ -94,11 +94,26 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    sm·md** (clearing dei float, stessa classe di `cerca`) e lo **0,55 per card icona**.
    Diario: [`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md).
 
+8. ~~**`a01`** (Sigma 128)~~ — **chiusa il 13/08 a Sigma 0** (2323 · 1853 · 2025,19 · 2080, il
+   kit al pixel; blocchi 8x8 **11,96 / 8,85 / 8,68 / 8,53 %**). Il blocco `content-main`
+   portava l'ipotesi «probabilmente una griglia che non riflusce»: erano **quattro difetti
+   indipendenti**, nessuno di riflusso, e **identici sulle 44 bande delle 11 concept** — il
+   `margin-top` di `.row-space` non modellato (token gia' esistente), il `pop` che non arrivava
+   alle voci di `.list-check` (il kit lo dichiara in **due regole gemelle**, `core.css:14419` e
+   `:14425`), gli 8 di `margin-bottom` del `.btn` mancanti nel `btn-container`, e il `...`
+   della pillola wizard trattato come paragrafo quando e' un **testo nudo**. Tutta la famiglia
+   concept e' scesa con lei.
+   Diario: [`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md).
+
 ## Prossima schermata
 
-`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`a01`**
-(Sigma 128, delta −16 / −16 / −32 / −64), e dopo di lui tutta la famiglia concept fra 278 e
-408. Le dodici schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`b03`**
+(Sigma 218, delta +163 / +5 / −19 / −31), seguita dal resto della famiglia concept fra 244 e
+338. Le **quindici** schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+
+> ⚠ Il +163 di `b03` a xs e il +124 di `a04`/`a06` sono **della stessa forma**: le concept sono
+> troppo alte a xs e troppo basse da sm. Vale la pena scomporre una sola volta il blocco xs
+> comune invece di aprirle una per una.
 
 ## Aperti nominati, senza schermata assegnata
 
