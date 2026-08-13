@@ -379,3 +379,91 @@ Per blocco: **b1 0/0/0/0**, **b2 0/0/0/0**, b3 +181/+23/−1/−1.
 > blocco 3**: la schermata è ridotta a una causa sola, la tabella dei CAP che nel kit
 > **scorre** e in Figma cresce. È l'ordine inverso di come sembrava all'apertura, dove il
 > riquadro valeva −393 e la tabella +197: i due si stavano cancellando.
+
+# Esecuzione, passo 4: la tabella dei CAP — schermata chiusa a **Σ 0**
+
+**2131 · 1887 · 1855 · 1889: il kit al pixel alle quattro bande**, con i tre blocchi a delta
+zero ciascuno (202·853·439 · 238·653·445 · 248·449·453 · 268·455·461).
+
+Quattro cause, e nessuna era quella che il numero suggeriva.
+
+## 1. Il carrier delle larghezze: `FIXED` sull'istanza NON congela, lascia passare
+
+È la correzione alla trappola che avevo scritto io stesso su `approfondimento`. Vero che
+`width`/`minWidth`/`maxWidth` non si scrivono dentro un'istanza; **falso** che
+`layoutSizingHorizontal = 'FIXED'` «congeli il valore del componente» in senso letterale:
+congela il valore **risolto**, e se sulla main quella `width` è **legata a una variabile per
+modo**, l'istanza segue il modo. Le celle uscivano tutte uguali (150,89 · 180 · 235 · 285)
+non perché il legame non arrivasse, ma perché portavano un **override `FILL`** sopravvissuto
+allo `swapComponent`. Tolto l'override — cioè rimesso `FIXED` — le larghezze sono uscite
+esatte a tutte e quattro le bande:
+
+| | col 1 | col 2 | col 3 | col 4 (`FILL`) |
+|---|---|---|---|---|
+| xs | 165,48 | 202,34 | 115 | 120,74 |
+| sm | 197,41 | 241,38 | 137,17 | 144,04 |
+| md | 257,72 | 315,13 | 179,09 | 188,06 |
+| lg | 312,56 | 382,17 | 217,20 | 228,07 |
+
+Creato **`.building-blocks/table/row-cap`** (3 varianti, clonate da `10663:13760`) perché la
+main generica `columns=4` ha 44 istanze su altre tabelle. Le 16 righe scambiate con
+`swapComponent`; i testi sono stati **riletti prima e riscritti dopo** — le property del set
+clonato hanno id nuovi, quindi non si trasferiscono da sole.
+
+> **Le proporzioni «costanti» non erano una regolarità da spiegare: erano l'aritmetica
+> intrinseca.** 27,42 / 33,52 / 19,05 / 20,00 % è `contenuto + 48` di padding diviso 603,56 —
+> «Codice Postale» 165,48, «Marina di San Nicola» 202,34, «Ladispoli» 115, «Provincia»
+> 120,74. `table-layout: auto` distribuisce lo spazio **in proporzione alle larghezze
+> intrinseche**, quindi le percentuali non possono che essere costanti. La misura per banda e
+> la percentuale sono la stessa cosa detta due volte.
+
+## 2. A xs la tabella scorre: larghezza intrinseca dentro il wrap che ritaglia
+
+Il wrap `.table-wrap.table-responsive` in Figma **ritagliava già**: bastava portare la
+tabella a `FIXED 603,56`. Non è servito `.building-blocks/table/responsive-viewport`.
+
+## 3. Il bordo del `.table-responsive`, che c'è solo a xs
+
+`border: 1px #DDDDDD` sotto 768 — i due token esistevano entrambi
+(`component/table/viewport/border-width` 1·0·0·0 e `table/viewport-border`) e non erano
+applicati qui. Legati con `strokesIncludedInLayout: true`: il wrap passa da 328 a **330**.
+
+## 4. Il distacco sotto le pillole è un margine COLLASSATO, e il massimo non è un token
+
+`.main-pills` ha `margin-bottom` 16·24·32·32 e la `.table-wrap` dentro ne ha uno **costante
+di 24** (`core.css:11764`) che **esce** dal wrap e dalle pillole (nessuno dei due ha padding
+o bordo) e si **fonde** col primo: il distacco reale è `max(16, 24) = 24` a xs, e da md
+vince il 32. Nessuna variabile del file aveva la rampa **24·24·32·32** — censite tutte
+quelle di `Responsive`, zero risultati — quindi è nata
+`component/main-pills/table/margin-bottom`, con il perché nella descrizione.
+
+> **In auto-layout non si sommano due padding per emulare due margini che collassano: si
+> calcola il massimo.** Modellare il 24 della `.table-wrap` come `paddingBottom` interno
+> avrebbe dato 331 + 16 = 371 dove il kit dà 355.
+
+## 5. Il mezzo pixel delle righe era un bordo intero, diviso in due dal collasso
+
+Le righe del kit sono **72,5 · 72,5 · 72 · 72** e sembravano un artefatto di
+rasterizzazione. Non lo sono: il `<th>` ha `border-bottom: 1px` e con
+`border-collapse: collapse` quel bordo sta **sul confine condiviso** fra riga d'intestazione
+e prima riga di corpo, e Chromium ne assegna **metà a ciascuna**. Il totale è
+`72 + 1 + 72 + 72 + 72 = 289`, non 288. Reso con la ricetta già scritta per
+`approfondimento` — `strokesIncludedInLayout: false` + **1px di `paddingBottom`** sulla
+variante `type=header` — che porta la riga a 73 e la tabella a 289.
+
+> **Un residuo che si ripete identico a tutte le bande non è rumore: è una quantità
+> intera.** Il −1 stava lì da due passi ed era stato archiviato come «il mezzo pixel delle
+> righe». Mezzo pixel due volte fa un pixel, e un pixel in una tabella è **sempre** un bordo.
+
+## Stato finale
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −196 | −134 | +46 | +38 | 414 |
+| dopo `.fs-large` | −240 | −134 | +46 | +46 | 466 |
+| dopo didascalia + margine | −212 | −98 | +90 | +90 | 490 |
+| dopo il riquadro | +181 | +23 | −1 | −1 | 206 |
+| **dopo la tabella** | **0** | **0** | **0** | **0** | **0** |
+
+**49 pagine su 50 invariate** rispetto al passo precedente; le 11 chiuse ferme. Resta il
+cancello visivo (passo 5).
