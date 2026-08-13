@@ -55,7 +55,56 @@ Temi: base `rgba(57, 65, 70, .3)`, `.mode-dark` `rgba(255, 255, 255, .2)` (per g
 `border-color`). `mode-dark` e' vero su `b01`, `b02`, `menu` e falso su `b03`, `b04`: **l'asse
 serve in entrambi i versi**.
 
-## Perche' la posa e' bloccata
+## ⚠ CORREZIONE (stesso giorno): la posa NON e' bloccata, la ricerca era sbagliata
+
+La sezione qui sotto e' **sbagliata** e resta come traccia dell'errore. Il nodo c'e'; a non
+esistere era **la scatola che cercavo**.
+
+Il contenitore delle bolle non e' l'immagine: e' la **colonna** `.col-sm-5.abstract-wrap`, che e'
+`position: relative` — e `.animation-objgroup` e' `position:absolute; width:100%; height:100%`,
+quindi il suo blocco contenitore e' il **padding box** di quella colonna, cioe' la colonna **con
+i gutter**. `.picture-wrap` e `.animation-area` sono alti **0** da sm in su.
+
+In Figma la colonna si chiama **`col-picture`** e misura **461** a lg, non 485: ha la `width`
+legata a **`tech/grid/width/content/col-5`**, cioe' la colonna **senza** gutter — la convenzione
+dichiarata del file («le due famiglie `tech/grid/width/{container,content}` sono la stessa
+colonna misurata due volte, con e senza gutter»). Cercando 485×444 non potevo trovarla:
+**quella scatola, per costruzione, non e' un nodo.**
+
+| caso | kit (col gutter) | Figma `content` | Δw | Δw − 24 | Δh |
+|---|---|---|---|---|---|
+| b01 xs | 414×270 | 390×270 | −24 | **0** | 0 |
+| b01 sm | 310×402 | 286×400 | −24 | **0** | −2 |
+| b01 md | 401,66×416 | 378×432 | −23,66 | **0,34** | +16 |
+| b01 lg | 485×444 | 461×412 | −24 | **0** | −32 |
+| b04 lg | 485×370 | 461×362 | −24 | **0** | −8 |
+| **b03 lg** | **582×495** | 461×440 | −121 | **−97** | −55 |
+
+**Il modello della colonna e' gia' quello giusto, e non e' un'approssimazione**:
+`layoutSizingVertical: 'FILL'` (= `align-items: stretch` del kit), `minHeight` legata a
+`component/hero/picture/b-column-min-height` (= `min-height: 290/356`), `width` legata al token
+di griglia. Non c'e' niente da «sistemare» li'.
+
+La posa si fa quindi con una **conversione**, non con una correzione: il contenitore delle bolle
+e' `col-picture` **piu' i suoi gutter** — larghezza `+24`, origine `x −12`.
+
+### L'unico difetto vero che ne esce: `b03` a lg
+
+Il kit da' alla colonna di `b03` la classe **`col-sm-5 col-lg-6`** (le altre quattro pagine hanno
+solo `col-sm-5`), quindi a lg la colonna e' 6/12: **582** col gutter, 558 di contenuto. Figma
+lega `content/col-5` sul main **condiviso** da tutte e cinque, quindi la colonna di `b03` e'
+stretta **97px** a lg. E' la stessa classe gia' scritta per `col-md-10` — *una classe Bootstrap
+con l'infisso di breakpoint e' un alias per modo, non una serie di numeri* — ma qui la differenza
+e' **per pagina**, non per modo, e la `width` di un FRAME dentro un'istanza **non e'
+sovrascrivibile**: chiede un asse variante o un main dedicato. Da decidere, non da eseguire al
+volo.
+
+Le differenze di **altezza** (−32, −55, −8, +16, −2, 0) non sono della colonna: la colonna e'
+`FILL`, quindi eredita l'altezza della riga, che dipende dal contenuto della colonna di testo.
+Sono difetti di pagina, e per le bolle non bloccano nulla — l'ancoraggio e' al **fondo** della
+colonna, quindi le bolle seguono qualunque altezza essa abbia.
+
+## ~~Perche' la posa e' bloccata~~ — SBAGLIATO, v. la correzione qui sopra
 
 Il contenitore delle bolle e' il *picture wrap* dell'hero (`width:100%; height:100%`), e le sue
 misure nel kit sono:

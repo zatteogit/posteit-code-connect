@@ -2200,3 +2200,30 @@ versi**.
 > sposta tutte e dieci — `left` è una percentuale di quella larghezza e il `MAX` misura da quel
 > fondo. *Cercare il contenitore e non trovarlo dice che il prossimo lavoro non è «disegnare le
 > bolle» ma «riconciliare la colonna».*
+
+### Correzione, stesso giorno: la posa delle bolle non era bloccata — cercavo una scatola che non è un nodo
+
+> **«Non esiste un nodo con quelle misure» può essere vero e voler dire l'opposto di quel che
+> sembra.** Il contenitore delle bolle è la **colonna** `.col-sm-5.abstract-wrap`
+> (`position: relative`; `.animation-objgroup` è assoluto al 100%×100%, quindi il suo blocco
+> contenitore è il **padding box** di quella colonna, cioè la colonna **con i gutter**);
+> `.picture-wrap` e `.animation-area` sono alti **0** da sm in su. In Figma la colonna c'è, si
+> chiama `col-picture`, e misura 461 anziché 485 perché la `width` è legata a
+> `tech/grid/width/**content**/col-5` — senza gutter, che è la convenzione dichiarata del file.
+> Cercando 485×444 cercavo una scatola che **per costruzione non è un nodo**. Verifica:
+> `Δw − 24 = 0` su 5 casi su 6. *Quando una ricerca dimensionale non trova nulla in un file che
+> misura le colonne in due modi, il primo sospettato è quale dei due stai usando.*
+
+> **E il modello della colonna era già quello giusto**, non un ripiego di Figma:
+> `layoutSizingVertical: 'FILL'` è `align-items: stretch`, e `minHeight` legata a
+> `component/hero/picture/b-column-min-height` è il `min-height: 290/356` del kit. Le differenze
+> di **altezza** (−32 su b01 lg, −55 su b03) non sono della colonna: è `FILL`, quindi eredita
+> l'altezza della riga, che dipende dal contenuto della colonna di **testo**. Sono difetti di
+> pagina, e per le bolle sono innocui — l'ancoraggio è al fondo della colonna.
+
+**Difetto vero che ne esce, da decidere**: il kit dà alla colonna di **`b03`** la classe
+`col-sm-5 **col-lg-6**` (le altre quattro Concept B hanno solo `col-sm-5`), quindi a lg vale
+582 col gutter / 558 di contenuto; Figma lega `content/col-5` sul main **condiviso** e la lascia
+stretta di **97px**. Stessa classe di `col-md-10` — *una classe Bootstrap con l'infisso di
+breakpoint è un alias per modo* — ma qui la differenza è **per pagina**, e la `width` di un FRAME
+dentro un'istanza non è sovrascrivibile: chiede un asse variante o un main dedicato.

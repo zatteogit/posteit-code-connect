@@ -69,9 +69,20 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    senza eccezioni: forma/rotazione/opacita'/raggio **costanti** fra pagine e bande, e distanza
    dal **fondo** costante (cioe' un vincolo `MAX`, senza numeri per modo); varia solo `left`,
    che e' una percentuale.
-   ⛔ **La posa e' bloccata**: in Figma **non esiste** un nodo con le misure del contenitore
-   (cercato con tolleranza su tutte le bande delle 5 pagine, zero candidati). Dipende dalla
-   **riconciliazione della colonna immagine di Concept B** — che e' il lavoro da fare prima.
+   ✅ **La posa NON e' bloccata** — il mio primo verdetto era sbagliato. Il contenitore delle
+   bolle e' la **colonna** (`.col-sm-5.abstract-wrap`, `position:relative`), non l'immagine, e in
+   Figma si chiama **`col-picture`**: misura 461 e non 485 perche' la `width` e' legata a
+   `tech/grid/width/content/col-5`, cioe' **senza gutter**, che e' la convenzione dichiarata del
+   file. Cercando la scatola *con* gutter non potevo trovarla: quella, per costruzione, non e' un
+   nodo. Δw − 24 = **0** su 5 casi su 6. Il modello della colonna e' gia' giusto e non e' un
+   ripiego: `FILL` (= `align-items: stretch`) + `minHeight` legata a
+   `component/hero/picture/b-column-min-height` (= `min-height: 290/356`). La posa chiede una
+   **conversione** (+24 in larghezza, −12 sulla x), non una correzione.
+   ⚠ **Difetto vero che ne esce**: `b03` a lg. Il kit le da' `col-sm-5 **col-lg-6**` (582 col
+   gutter, 558 di contenuto); Figma lega `content/col-5` sul main condiviso da tutte e cinque, e
+   la colonna resta stretta di **97px**. Stessa classe di `col-md-10`, ma **per pagina** e non
+   per modo — e la `width` di un FRAME dentro un'istanza non e' sovrascrivibile: chiede un asse
+   variante o un main dedicato. **Da decidere.**
 6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
    (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
    blocco campagna, ancora da scomporre.
