@@ -52,8 +52,8 @@ banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	xs	414	1008
 menu · Scheda prodotto Concept B	lg	1334	1854
 menu · Scheda prodotto Concept B	md	1024	1841.1875
-menu · Scheda prodotto Concept B	sm	768	1681
-menu · Scheda prodotto Concept B	xs	414	2323
+menu · Scheda prodotto Concept B	sm	768	1677
+menu · Scheda prodotto Concept B	xs	414	2319
 hub-indice	lg	1334	1815.531
 hub-indice	md	1024	1778.7
 hub-indice	sm	768	1567.0632
@@ -126,14 +126,14 @@ form-esito-01 · Form Esito	xs	414	802
 form-esito-01 · Form Esito	sm	768	824
 form-esito-01 · Form Esito	md	1024	989
 form-esito-01 · Form Esito	lg	1334	1001
-vol-01 · Vol Accordion	xs	414	2203
-vol-01 · Vol Accordion	sm	768	1579
-vol-01 · Vol Accordion	md	1024	1656
-vol-01 · Vol Accordion	lg	1334	1656
-a01 · Concept A (Elenco)	lg	1334	2016
-a01 · Concept A (Elenco)	md	1024	1999.1875
-a01 · Concept A (Elenco)	sm	768	1835
-a01 · Concept A (Elenco)	xs	414	2305
+vol-01 · Vol Accordion	xs	414	2295
+vol-01 · Vol Accordion	sm	768	1671
+vol-01 · Vol Accordion	md	1024	1713
+vol-01 · Vol Accordion	lg	1334	1713
+a01 · Concept A (Elenco)	lg	1334	2024
+a01 · Concept A (Elenco)	md	1024	2001.1875
+a01 · Concept A (Elenco)	sm	768	1837
+a01 · Concept A (Elenco)	xs	414	2307
 a02 · Concept A (Elenco, no prezzo)	lg	1334	1916
 a02 · Concept A (Elenco, no prezzo)	md	1024	1879.1875
 a02 · Concept A (Elenco, no prezzo)	sm	768	1721
@@ -152,7 +152,7 @@ a05 · Concept A (Boxed)	sm	768	1695
 a05 · Concept A (Boxed)	xs	414	2287
 a06 · Concept A (Promo)	lg	1334	1964
 a06 · Concept A (Promo)	md	1024	1927.1875
-a06 · Concept A (Promo)	sm	768	1819
+a06 · Concept A (Promo)	sm	768	1823
 a06 · Concept A (Promo)	xs	414	2443
 b01 · Concept B (Elenco)	lg	1334	1940
 b01 · Concept B (Elenco)	md	1024	1951.1875
@@ -176,8 +176,8 @@ b05 · Concept B (Base)	sm	768	1677
 b05 · Concept B (Base)	xs	414	2179
 scheda-default · Scheda prodotto	lg	1334	7839.3511
 scheda-default · Scheda prodotto	md	1024	8056.0938
-scheda-default · Scheda prodotto	sm	768	8329.2051
-scheda-default · Scheda prodotto	xs	414	10346.667
+scheda-default · Scheda prodotto	sm	768	8293.2051
+scheda-default · Scheda prodotto	xs	414	10310.667
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115

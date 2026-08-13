@@ -1,4 +1,38 @@
-# Schermata `vol-01` — aperta il 13/08, Σ301,63
+# Schermata `vol-01` — aperta e portata a Σ3,63 il 13/08
+
+> **Stato: Σ 301,63 → 3,63**, cioè **−0,91 uniforme alle quattro bande**, con una causa sola
+> e nominata. Blocchi 8×8 diversi: **13,76 / 9,28 / 9,13 / 6,47 %**. Il passo 5 è stato
+> eseguito alle quattro bande sulle prime regioni per somma; **resta un difetto vero, non
+> corretto di proposito** (l'icona di spunta del `panel-heading`, v. in fondo) perché sta in
+> un componente condiviso con due schermate già chiuse e va censito prima.
+
+## Il residuo di −0,91, con la sua causa
+
+Le **due intestazioni di pannello** rendono **84,45** nel kit e **84** in Figma. Il
+`.panel-title` è `24/36` e la sua scatola misura **36,45**: lo 0,45 lo aggiunge l'icona
+`.icon-success`, che è **`inline-block` alta 34** e appoggiandosi alla baseline estende la
+line box verso il basso. Figma non ha allineamento a baseline, quindi rende 36.
+
+0,45 × 2 intestazioni = **0,90**, ed è tutto il delta di pagina.
+
+## Il difetto lasciato aperto, misurato
+
+Nel `panel-heading` l'icona di spunta è in Figma **`layoutPositioning: ABSOLUTE` a relX 16**,
+mentre il testo parte a relX 32 (il `paddingLeft` dell'intestazione). Nel kit l'icona sta
+**nel flusso**, all'inizio del contenuto (x 227 = bordo del pannello + 32 di padding), e il
+testo la segue.
+
+⚠ Non corretto in questo giro **per scelta**: `panel-heading` è condiviso con `documentale` e
+`form-privacy`, che sono **chiuse**. Una correzione lì va preceduta dal censimento dei
+consumatori, altrimenti si riaprono due schermate per chiuderne una — ed è esattamente
+l'incidente già pagato con `box-message/rack/file`.
+
+> Le due voci sono **lo stesso nodo**: è l'icona a produrre sia lo 0,45 sia lo spostamento.
+> Rimetterla nel flusso potrebbe chiudere entrambe insieme.
+
+---
+
+# Diario della schermata
 
 Scelta **con la misura**: `python3 tools/gate/classifica.py --form` la mette prima fra le
 schermate davvero aperte della fascia «con form» (le quattro sopra di lei sono a Σ0, e
