@@ -2283,3 +2283,41 @@ Chiusa la voce 5. Dettaglio in `scratchpad/bolle-fotogramma.md`; componente `.at
 > confronto accusava 23 px su una banda; riletto dal file, Figma dava il valore giusto — avevo
 > copiato la riga di md dentro quella di sm. *Spezzare la chiamata è legittimo, ricucire due
 > risposte a mano no*, e vale anche quando la risposta è un numero solo.
+
+## Il dump che legge la scatola vecchia, e i difetti che una pagina maschera per le altre (13/08)
+
+`cerca` chiusa a **+0 / −8 / −8 / +0** (il residuo di sm·md e' quello dei float, gia'
+argomentato); blocchi 8×8 a xs **29,2 % → 20,55 %**. Dettaglio in
+`scratchpad/schermata-cerca.md`. Ne escono quattro cose che valgono oltre la schermata.
+
+> **`n.height` puo' essere stantio, e il dump delle 200 altezze lo leggeva.** Dopo una
+> scrittura su una main condivisa, Figma non ricalcola le scatole degli antenati finche'
+> qualcuno non chiede il layout — e `dump_altezze.js` si ferma **al** frame di pagina senza
+> mai scendere. Sette pagine sono state riportate ferme mentre erano cresciute di 12
+> ciascuna, e il TSV era valido: si apre, risponde a tutto, coi numeri di prima. Rimedio in
+> codice: si legge `absoluteBoundingBox.height` (che **forza** il ricalcolo) e si dichiara
+> l'elenco delle righe stantie. *Il rilevatore di geometria stantia non e' una misura: e' la
+> differenza fra due modi di leggere la stessa quantita'.*
+
+> **Una pagina che corregge i propri difetti per override li nasconde a tutte le altre.**
+> `banner-campagna` e' condivisa da 8 pagine; `cerca` aveva gli override che la rendevano
+> giusta, e la main sbagliava **tre** cose che nessuna misura su `cerca` poteva vedere: il
+> bottone a `Size=default` (52) con icona dove il kit da' `.btn-xs` (36) senza, un **secondo
+> bottone acceso** che il kit non ha, e `p-small` senza il `margin-bottom: 8` dei fratelli.
+> Si vedono solo misurando una **seconda** consumatrice: il difetto e' emerso perche' la
+> correzione su `cerca` ha mosso sette pagine e ho chiesto perche' non si muovessero.
+
+> **In un gruppo, l'altezza la detta il figlio piu' alto, non la property che stai
+> guardando.** Il gruppo restava 52 anche dopo aver portato il bottone a `Size=xs`: a
+> comandare era il **secondo** bottone (`button/text/on-white`, 52), acceso e mai usato.
+> Avevo attribuito il residuo alla propagazione dell'istanza, e la lettura per nome del
+> singolo bottone confermava la diagnosi sbagliata perche' quel bottone *era* gia' a 36.
+
+> **Un margine di vendor non e' un fatto della pagina su cui lo trovi.**
+> `.slick-slider .slick-list { margin-bottom: 4px }` (`accessible-slick-theme.css:129`) vale
+> per **ogni** carosello del kit. Morde solo dove l'altezza e' guidata dal contenuto: su
+> `.campaign-alfa` a xs si vede, da sm il `max-height: 362px` (`core.css:6801`) lo mangia. E
+> il gemello di segno opposto: **`my-3` sostituisce il `margin-bottom: 8` di `.btn-container`**
+> (`core.css:12744`), quindi dove l'utility c'e' il token `component/button/group/margin` va
+> **scollegato**, non sommato — altrimenti lo stesso margine si conta due volte, una per
+> portatore.

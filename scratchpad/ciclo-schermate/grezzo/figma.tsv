@@ -13,7 +13,7 @@ assistenza-recupero-credenziali	xs	414	1199
 cerca	lg	1200	1718
 cerca	md	1024	1722
 cerca	sm	768	1534
-cerca	xs	414	1875.9946
+cerca	xs	414	1871.9946
 cerca-mappa	lg	1200	1753
 cerca-mappa	md	1024	1775
 cerca-mappa	sm	768	1603
@@ -45,7 +45,7 @@ appuntamenti-home	xs	414	2041
 home · Homepage	lg	1334	6651
 home · Homepage	md	1024	7019
 home · Homepage	sm	768	7229
-home · Homepage	xs	414	11642.9941
+home · Homepage	xs	414	11646.9941
 banner · Homepage con banner	lg	1334	866
 banner · Homepage con banner	md	1024	866
 banner · Homepage con banner	sm	768	793
@@ -65,11 +65,11 @@ hub-scheda	xs	414	3057
 landing	lg	1334	5647
 landing	md	1024	5909
 landing	sm	768	6026
-landing	xs	414	11732.9844
+landing	xs	414	11744.9844
 premium	lg	1334	6067
 premium	md	1024	6329
 premium	sm	768	6292
-premium	xs	414	12008.9844
+premium	xs	414	12020.9844
 posteid	lg	1334	801
 posteid	md	1024	781
 posteid	sm	768	879
@@ -109,7 +109,7 @@ bpol/carte · Carte	lg	1334	1791.25
 brand · Pagina Brand	lg	1334	7285
 brand · Pagina Brand	md	1024	8317
 brand · Pagina Brand	sm	768	9721
-brand · Pagina Brand	xs	414	11250.9941
+brand · Pagina Brand	xs	414	11254.9941
 form-01 · Form Funnel	xs	414	2594.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2
@@ -138,7 +138,7 @@ a02 · Concept A (Elenco, no prezzo)	lg	1334	1908
 a02 · Concept A (Elenco, no prezzo)	md	1024	1871.1875
 a02 · Concept A (Elenco, no prezzo)	sm	768	1713
 a02 · Concept A (Elenco, no prezzo)	xs	414	2341
-a03 · Concept A (Tabella)	lg	1334	1960
+a03 · Concept A (Tabella)	lg	1334	2016
 a03 · Concept A (Tabella)	md	1024	1931.1875
 a03 · Concept A (Tabella)	sm	768	1749
 a03 · Concept A (Tabella)	xs	414	2377
@@ -162,7 +162,7 @@ b02 · Concept B (Elenco, no prezzo)	lg	1334	1908
 b02 · Concept B (Elenco, no prezzo)	md	1024	1895.1875
 b02 · Concept B (Elenco, no prezzo)	sm	768	1713
 b02 · Concept B (Elenco, no prezzo)	xs	414	2363
-b03 · Concept B (Tabella)	lg	1334	1960
+b03 · Concept B (Tabella)	lg	1334	2016
 b03 · Concept B (Tabella)	md	1024	1931.1875
 b03 · Concept B (Tabella)	sm	768	1749
 b03 · Concept B (Tabella)	xs	414	2375
@@ -177,7 +177,7 @@ b05 · Concept B (Base)	xs	414	2195
 scheda-default · Scheda prodotto	lg	1334	7831.3511
 scheda-default · Scheda prodotto	md	1024	8048.0938
 scheda-default · Scheda prodotto	sm	768	8293.2051
-scheda-default · Scheda prodotto	xs	414	10186.667
+scheda-default · Scheda prodotto	xs	414	10198.667
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115
@@ -193,8 +193,8 @@ glossario · Glossario	xs	414	2079
 serv-online-pagamenti	lg	1334	2956
 serv-online-pagamenti	md	1024	3014
 serv-online-pagamenti	sm	768	2973
-serv-online-pagamenti	xs	414	4810.9946
+serv-online-pagamenti	xs	414	4814.9946
 serv-online-spedizioni	lg	1334	3134
 serv-online-spedizioni	md	1024	3192
 serv-online-spedizioni	sm	768	3469
-serv-online-spedizioni	xs	414	4872.9946
+serv-online-spedizioni	xs	414	4876.9946

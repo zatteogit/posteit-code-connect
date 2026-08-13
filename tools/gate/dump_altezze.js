@@ -23,10 +23,20 @@ await figma.setCurrentPageAsync(page);
 
 const BANDE = ['xs', 'sm', 'md', 'lg'];
 const righe = [];
+const stantie = [];
 (function cammina(n) {
   const m = /^(.*) — (xs|sm|md|lg)$/.exec(n.name || '');
   if (m && n.width && n.height) {
-    righe.push(m[1] + '\t' + m[2] + '\t' + n.width + '\t' + (Math.round(n.height * 10000) / 10000));
+    // `n.height` puo' essere STANTIO: dopo una scrittura su una main condivisa
+    // Figma non ricalcola le scatole degli antenati finche' qualcuno non chiede
+    // il layout, e questa camminata si ferma al frame di pagina senza mai
+    // scendere. Il 13/08 il dump ha riportato SETTE pagine ferme che erano
+    // cresciute di 12 ciascuna. `absoluteBoundingBox` forza il ricalcolo, e
+    // un dump vecchio e' TSV valido: si apre, risponde a tutto, coi numeri di
+    // ieri. Si legge l'abb, e si dichiara quante righe erano stantie.
+    const h = n.absoluteBoundingBox ? n.absoluteBoundingBox.height : n.height;
+    if (Math.abs(h - n.height) > 0.001) stantie.push(m[1] + ' — ' + m[2]);
+    righe.push(m[1] + '\t' + m[2] + '\t' + n.width + '\t' + (Math.round(h * 10000) / 10000));
     return; // un frame di pagina non ne contiene un altro
   }
   if (n.children) for (const c of n.children) cammina(c);
@@ -38,4 +48,4 @@ const per = {};
 for (const r of righe) { const [p, b] = r.split('\t'); (per[p] = per[p] || []).push(b); }
 const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
 
-return { n: righe.length, pagine: Object.keys(per).length, monche, tsv: righe.join('\n') };
+return { n: righe.length, pagine: Object.keys(per).length, monche, stantie, tsv: righe.join('\n') };
