@@ -2225,24 +2225,21 @@ executable to run», che si legge come un guasto e non come una dipendenza manca
 La skill `figma-code-sync` è versionata in `.claude/skills/figma-code-sync/`. È una
 **copia** di quella a livello utente: se la modifichi qui, l'originale non lo sa.
 
-## Segnalazione utente aperta (13/08)
+## Segnalazione utente (13/08) — parzialmente chiusa
 
-**Il fondo azzurrino delle pagine `form`** — da controllare. Rilievo dell'utente durante il
-giro su `cerca-risultati-luoghi`, non ancora indagato. Contesto utile in `CLAUDE.md`: il
-fondo del documento e' `#FDFDFD` (`core.css:7544`) e **tutta la sezione Form** era fra i 44
-frame *senza* fondo, dove passava la tela; ora portano `color/display/surface/page`. Il
-sospetto naturale e' quindi un fondo che non e' quello della pagina ma di un contenitore
-(`.panel-body` di `.panel-tile` espanso e' `#f2f8ff`, e `.fedbar` pure `#F2F8FF`): va
-misurato dal DOM su `form-01`, `form-02`, `form-privacy`, `form-esito-01` prima di toccare
-qualunque token.
+**Il fondo azzurrino di `.concept-app`.** Dettaglio e misure in
+[`scratchpad/fondo-concept-app.md`](scratchpad/fondo-concept-app.md).
 
-## Segnalazione utente aperta (13/08)
+- **Chiuso**: il *colore*. Tre difetti trovati e corretti (12 nodi su
+  `color/display/surface/evidence`, altezze invariate): `index · MyPoste` era **bianco** a
+  xs·sm·md, `profilo` non aveva **nessun fondo**, `assistenza-recupero-credenziali` portava
+  `surface/light` — che e' il token della **fedbar**. Le quattro pagine `form` erano gia'
+  giuste nel colore.
+- ⚠ **Aperto, ed e' il difetto che l'utente vedeva**: manca la **sagoma** `content-pattern`
+  — l'onda azzurra 120px che nel kit sborda **sotto** la fascia (`::after`, `bottom:-120px`,
+  `bg-pattern-cyan-0{1,2}.png` 3300x800) e su cui la card si appoggia. In Figma **non esiste
+  su nessuna delle 4 pagine e nessuna banda**. Non muove nessuna altezza (e' assoluta) e non
+  e' un colore sbagliato: si vede solo guardando. Bordo gia' campionato su `form-02` a lg;
+  serve il campionamento per 2 pattern x 4 bande e poi il vettore, come per l'ellisse di
+  Concept A.
 
-**Il fondo azzurrino delle pagine `form`** — da controllare. Rilievo dell'utente durante il
-giro su `cerca-risultati-luoghi`, non ancora indagato. Contesto utile in `CLAUDE.md`: il
-fondo del documento e' `#FDFDFD` (`core.css:7544`) e **tutta la sezione Form** era fra i 44
-frame *senza* fondo, dove passava la tela; ora portano `color/display/surface/page`. Il
-sospetto naturale e' quindi un fondo che non e' quello della pagina ma di un contenitore
-(`.panel-body` di `.panel-tile` espanso e' `#f2f8ff`, e `.fedbar` pure `#F2F8FF`): va
-misurato dal DOM su `form-01`, `form-02`, `form-privacy`, `form-esito-01` prima di toccare
-qualunque token.
