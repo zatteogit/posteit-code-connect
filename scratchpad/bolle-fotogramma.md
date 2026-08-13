@@ -5,7 +5,7 @@ Scelto **t = 12,5 s** di orologio dal caricamento. Misura completa in
 `scratchpad/bolle-spec.json` (spec per forma) e `scratchpad/bolle-kit.json` (grezzo per
 pagina × banda); sonda `scratchpad/sonda-bolle.mjs`.
 
-⚠ **La misura e' finita e verificata; la POSA in Figma e' bloccata** — v. l'ultima sezione.
+✅ **Misura e posa sono entrambe fatte** — v. «La posa, eseguita» in fondo. La sezione «Perche' la posa e' bloccata» e' un verdetto SBAGLIATO che ho poi corretto: resta come traccia, con la correzione sopra di essa.
 
 ## Come si ferma un fotogramma quando ogni pezzo ha il suo ciclo
 
@@ -47,13 +47,13 @@ Misurato su 5 pagine × 4 bande, **due invarianti reggono senza eccezioni**:
   senza un solo numero per modo.
 
 L'unica cosa che varia e' **`left`, che e' una percentuale** del contenitore (25 %, 10 %, 35 %,
-40 %, 65 %, 50 %, 0 % per il gruppo 01) — e Figma non ha un vincolo «x proporzionale a
-larghezza fissa» (`SCALE` scalerebbe anche la forma). Quindi: **un componente per
-gruppo × tema con i 10 pezzi, e la sola `x` per istanza.**
+40 %, 65 %, 50 %, 0 % per il gruppo 01). Figma non ha un vincolo «x proporzionale a forma fissa»
+— `SCALE` scalerebbe anche la forma — ma **il binario sì**: v. «La posa, eseguita». Cosi' non
+serve nessuna `x` per istanza, che e' bene perche' `relative-transform` non e' sovrascrivibile.
 
 Temi: base `rgba(57, 65, 70, .3)`, `.mode-dark` `rgba(255, 255, 255, .2)` (per gli anelli e' il
-`border-color`). `mode-dark` e' vero su `b01`, `b02`, `menu` e falso su `b03`, `b04`: **l'asse
-serve in entrambi i versi**.
+`border-color`). `mode-dark` e' vero su `b01`, `b02`, `menu` e falso su `b03`, `b04`. **Non e' un
+asse**: e' la collection `Theme`, quindi segue il modo della pagina.
 
 ## ⚠ CORREZIONE (stesso giorno): la posa NON e' bloccata, la ricerca era sbagliata
 
