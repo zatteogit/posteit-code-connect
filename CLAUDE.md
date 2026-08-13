@@ -1693,3 +1693,35 @@ chiuso** (30), `core.css:9728` e `:9741`.
 > entrambi, Chromium spezza `col-xs-12` dopo l'ultimo trattino che entra e Figma dopo il
 > primo. Residuo dichiarato, non geometria — e la geometria si verifica sui **numeri della
 > scatola**, non sul punto in cui il testo va a capo.
+
+## L'icona X dell'header, e le due versioni nella library (13/08)
+
+Rilievo dell'utente. Nella library esterna la X esiste in **due** forme, e l'header usava
+quella sbagliata:
+
+| | forma | stato |
+|---|---|---|
+| usata prima | **`base/009a-close-small`** | componente standalone, e per giunta **`parent: null`** |
+| corretta | **`Property 1=009a-close-m`**, variante del set **`dettaglio`** (`9466:453`, 97 varianti) | la famiglia da cui il bottone prende già `Icon Type` |
+
+Il kit non lascia margine: `includes-da/header/navbar-content-app.html:34` (e
+`-app-flusso.html:34`) dichiarano `sprite.svg#**009a-close-m**`, e il DOM la rende **24×24 a
+tutte e quattro le bande** (`.navbar-object .icon` su `form-02`). Il nome dello sprite *è* il
+nome della variante.
+
+> **Il nodo aveva DUE portatori dell'icona, e quello inerte diceva un'altra cosa.** La
+> property `Icon Type` dell'istanza `button/text/on-light` valeva `019a-plus-m` — il default
+> del set — mentre il nodo interno portava uno **`swapComponent` diretto** su
+> `close-small`, che vince. Impostare la sola property non basta e non fallisce: va scritta
+> la property (perché è lì che il componente si aspetta di leggerla) **e** rifatto lo swap
+> sul nodo. Una guardia ha verificato dopo la scrittura se il nodo aveva davvero seguito.
+
+Sorgente unica: l'icona è autorata in **un punto solo** (`11496:5739`, dentro la variante
+`area=vol` del set header); le altre cinque istanze sono le anteprime per modo, che la
+ereditano. Dopo la correzione: 6 su 6 su `009a-close-m`, remote, non ghost, 24×24, e le
+**200 altezze invariate** — un'icona che cambia glifo a scatola uguale non muove niente, ed
+è la ragione per cui il difetto era sopravvissuto al cancello visivo di agosto.
+
+⚠ Rilievo aperto trovato nello stesso ritaglio: il gruppo destro della barra slim
+(«Assistenza ✕ Chiudi») sta **~12px più a sinistra** in Figma che nel kit. Non è l'icona —
+`form-02` è a Σ0 in altezza — ed è da misurare a parte.
