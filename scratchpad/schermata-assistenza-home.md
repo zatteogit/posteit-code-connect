@@ -155,25 +155,33 @@ non con una correzione a occhio.
 Restano, con le misure già in questo file: blocco 4 (titolo +38 a xs, card −29/−6), blocco 1
 (−16 / −16 / −8 / −8, Concept A), corpo del blocco 5 (−13,09 / −7 ×3).
 
-## Passo 5 — la card identificata
+## Passo 5 — la card era già giusta, e il difetto era nella mia lettura
 
 La card della griglia del blocco 4 è un'istanza di **`Card/simple/default`**
-(`mode=default, content=related-links`), e nel kit è
-`.panel.panel-cards.panel-cards-default`:
+(`mode=default, content=related-links`), nel kit `.panel.panel-cards.panel-cards-default`.
 
-| | kit | Figma | Δ |
-|---|---|---|---|
-| xs | **236** (+ `margin-bottom` 16, padding interno 16) | 220 | **−16** |
-| lg | **510** (+ `margin-bottom` 24, padding interno 24) | 516 | **+6** |
+Avevo misurato **220 a xs e 516 a lg** e ci avevo costruito sopra un difetto da −16/+6, con
+tanto di aritmetica che tornava (−16 × 5 card = il −80 della griglia, +6 × 2 righe = il +12).
+Riletta in una call successiva, la stessa card rende **236 e 510**: **i numeri del kit,
+esatti**. Padding interno 16 a xs e 24 da sm, come il kit.
 
-Le **larghezze combaciano** (390 e 364), quindi non è un problema di colonna. E i conti della
-griglia tornano: −16 × 5 card = il **−80** di xs, +6 × 2 righe = il **+12** di lg.
+> **La geometria stantia produce numeri che tornano.** Il −16 per card *moltiplicato per
+> cinque* dava esattamente il −80 della griglia: una coincidenza aritmetica che sembrava
+> conferma. Non lo era — entrambe le quantità venivano dalla stessa lettura stale, quindi
+> concordavano per costruzione. *Due numeri che tornano non si validano a vicenda se
+> vengono dalla stessa lettura*, ed è la stessa regola già scritta per le sonde che
+> condividono il protocollo.
 
-⚠ **`Card/simple/default` è una famiglia condivisa**: prima di toccarla va censito chi altro
-la usa, e la correzione va fatta sul main solo se il kit dà gli stessi numeri anche là. Il
-sospetto da verificare per primo è il **padding interno** — il kit dà 16 a xs e 24 da sm su
-`.cards-wrap.panel-wrap`, ed è la forma che produrrebbe esattamente uno scarto costante per
-card.
+**Il ricalcolo ha reso vere le correzioni del passo 3**, che la lettura non mostrava:
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
+| letto dopo margine + `sr-only` | −104,28 | −14 | −13 | −29 | 160,28 |
+| **riletto in pulito** | **−2,28** | **−10** | **−9** | **−1** | **22,28** |
+
+Griglia **1260** a xs e **1068** a lg, card **236** e **510**: tutti i numeri del kit. Il
+Σ160,28 non era lo stato del file — era lo stato di una lettura.
 
 ## Stato
 
@@ -185,3 +193,22 @@ card.
 Cause note e misurate, in ordine di peso: **card** (−16 a xs, +6 a lg), **titolo del blocco
 4** (+38 a xs: Figma gli dà 74 a tutte le bande, il kit 36 a xs), **blocco 1** (−16/−16/−8/−8,
 Concept A), **corpo del blocco 5** (−13,09/−7 ×3).
+
+
+## Stato — Σ**22,28**, e che cosa resta
+
+Nessuna scrittura in questo giro: solo letture. Il salto da 160,28 a 22,28 è il ricalcolo
+che ha reso visibili le correzioni già fatte (margine dei blocchi 4-5 e `content-wrap
+sr-only`).
+
+Resta poco, e il titolo del blocco 4 è il candidato: rende **68** a xs·sm·md e 74 a lg,
+mentre il kit dà **36 a xs** e 74 a lg. A xs sono +32 su un delta di pagina di soli −2,28,
+quindi **si compensa con altro**: prima di toccarlo va rifatta l'attribuzione dei sei
+blocchi sui numeri nuovi, perché quella del passo 1 è costruita su letture stantie.
+
+⚠ **Rilievo trovato leggendo la card**: `ul.list-arrow.list-bordered` dentro il pannello è
+larga **574** in un `panel` di 356 a xs — sborda di 218. Non incide sull'altezza, ma è un
+difetto vero.
+
+⚠ Le **200 altezze vanno rilette in pulito**: se la geometria era stantia qui, può esserlo
+altrove, e la base è stata aggiornata solo sulle quattro bande di questa pagina.
