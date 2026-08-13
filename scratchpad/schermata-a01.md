@@ -134,6 +134,67 @@ sono quelli **riletti adesso**.
 
 ---
 
+## ✅ Chiuso: `advantage-detail-spec`, e con lui l'abstract di `a01`
+
+Il lavoro interrotto dal timeout è stato **ripreso rileggendo, non ri-eseguendo** — e la
+scrittura andata in timeout **era passata**. Completato subito dopo.
+
+**L'abstract di `a01` è ora esatto alle quattro bande: 744 · 480 · 530,19 · 557**, cioè i
+numeri del kit al pixel. Il residuo della schermata è tutto in `content-main`.
+
+### Sul main (set `631:4648`, 8 varianti prezzo; `type=level` non toccata)
+
+I difetti che il kit conferma in **entrambi** i contesti: `paddingBottom` **4** su
+`price-info`, **8** su `price-detail`, **4/4** attorno a `discount-info`, e `price-subinfo`
+sul nuovo stile **`component/pricing/subinfo`** (14/24, ls 0,6 — prima `body/small/regular`,
+14/20/0,3).
+
+### Sulle istanze, per contesto
+
+| contesto | ricetta | pagine | resa |
+|---|---|---|---|
+| **concept** | padding `4/0/4/0` + 24 a sinistra da md; `price-info` su **`component/pricing/info`** (14/24, ls 0); niente `discount-info` | a01 b01 menu scheda-default | **102** ×4 |
+| **concept + promo** | idem, ma col `previous-offer` (`my-1 mt-sm-2`: 4/4 a xs, 8/4 da sm) | a06 | **134 · 138 · 138 · 138** |
+| **card detailed** | padding `16/0/0/0` a xs·sm, `4/0/4/32` + margine 8/8 da md | gamma cerca-risultati brand(md·lg) | **138 · 138 · 146 · 146** |
+
+Tutti e tre combaciano col kit. `menu` e `scheda-default` avevano la ricetta **della card**
+dove il markup dice `py-1 ps-md-4`, cioè concept: corrette.
+
+### Σ è salito, e va detto perché
+
+Sulle nove pagine toccate: **33.082 → 33.668**. `cerca-risultati` −26 e `a06` −4 migliorano;
+`a01`, `b01`, `menu` restano; `gamma` **+456**, `brand` +112, `scheda-default` +24,
+`serv-online-spedizioni` +24 peggiorano.
+
+> **Il totale di pagina non è il giudice del blocco.** Su `gamma` lo spec è passato *al
+> valore del kit* — 138 a xs, misurato su entrambi i lati — e la pagina si è allontanata,
+> perché era già **+958**: rendere più alto un blocco corretto allontana una pagina che
+> sbaglia per eccesso. Σ è una somma di moduli e **non distingue «più sbagliato» da «più
+> alto»**. La prova che la direzione è giusta non sta in Σ ma in `a01`, dove lo stesso
+> intervento ha portato l'abstract **esattamente** sul kit.
+
+### 📐 Due cose viste e non chiuse
+
+- **`brand` a xs e sm**: lo spec rende **186** e **634** dove la ricetta card dà 138. A md e
+  lg è esatto. Il 634 è un prezzo da 40px che va a capo in una colonna troppo stretta: la
+  causa è la griglia di `brand`, non lo spec. `brand` è a Σ13.9k.
+- **`serv-online-spedizioni`**: c'è **un'istanza di spec a sm** e nel kit quella pagina non
+  ha nessun `.advantage-detail-spec`. Le altre tre bande non ce l'hanno — ed è
+  l'incoerenza fra bande, non il confronto col kit, il segnale più forte.
+
+⚠ Restano da misurare le forme **riga** (a03, b03) e **boxed** (a05, b04, gamma): usano
+famiglie diverse e non sono state guardate.
+
+## Poi: `content-main` di `a01`
+
+Il residuo della schermata, intatto: **−18 / −18 / −26 / −64**. È il secondo blocco, e il
+delta cresce con la larghezza — la causa è probabilmente una griglia che non riflusce come
+il kit.
+
+---
+
+## Come si presentava l'interruzione (storico)
+
 ## ⚠ Stato al momento dell'interruzione (12/08 sera) — LEGGERE PRIMA DI TOCCARE FIGMA
 
 Il lavoro sullo spec è **iniziato e non finito**, e le ultime tre chiamate a `use_figma`

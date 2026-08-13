@@ -548,18 +548,17 @@ larghezze** (`py-1` 4/4 + `.clearfix` 94 = 24 + 4 + 34 + 8 + 24). Figma rende **
 
 **Poi**: `content-main`, −18 / −18 / −26 / −66, non ancora scomposto.
 
-### ⚠ `a01` / `advantage-detail-spec`: lavoro a metà, interrotto da un timeout
+### ✅ `advantage-detail-spec` chiuso, e con lui l'abstract di `a01`
 
-Il main è corretto e verificato (la card detailed rende ora il kit: 138 a xs·sm, 146 di
-occupazione a md·lg), `b01` è a **102** su tutte e quattro le bande, ma il contesto concept
-non è chiuso (`a01` a md, `a06` ovunque) e **l'ultima scrittura è andata in timeout senza
-conferma**. Stato completo, cosa rileggere e in che ordine: `scratchpad/schermata-a01.md`,
-sezione in fondo.
+**L'abstract di `a01` è esatto alle quattro bande: 744 · 480 · 530,19 · 557.** Il residuo
+della schermata è tutto in `content-main` (−18 / −18 / −26 / −64).
 
-⚠ **`scratchpad/ciclo-schermate/figma-altezze.json` è sporco su nove pagine**
-(`cerca-risultati`, `gamma`, `menu`, `brand`, `a01`, `a06`, `b01`, `scheda-default`,
-`serv-online-spedizioni`): scritte a lavoro in corso. Rifarle prima di usare `classifica.py`
-su quelle.
+Sul main i difetti condivisi dai due contesti (margini 4 e 8, il 4/4 del `previous-offer`,
+`price-subinfo` su `component/pricing/subinfo` 14/24 ls 0,6); sulle istanze la ricetta **per
+contesto** — concept 102, concept+promo 134/138, card detailed 138/138/146/146. `menu` e
+`scheda-default` avevano la ricetta della card dove il markup dice `py-1 ps-md-4`.
+
+`figma-altezze.json` è stato rifatto sulle nove pagine toccate.
 
 > **Una correzione locale giusta può far salire il totale della pagina.** Su `gamma` lo spec
 > è passato al valore del kit e Σ è cresciuto di 312, perché la pagina era già +958: Σ è una
