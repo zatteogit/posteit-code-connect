@@ -32,6 +32,20 @@ const hasSmallText = instance.getBoolean('has-small-text')
 
 const hasIcon = instance.getBoolean('has icon')
 
+// `valore-in-evidenza` è la classe `text-emphasis`, cioè `color: #0047bb
+// !important` (core.css:444) sulla riga del valore. **Nel kit esistono
+// entrambe le forme, e tre volte ciascuna dentro `advantage-detail-spec`**:
+// `class="fs-medium fw-bold mb-0 text-emphasis"` (blu) e la stessa senza
+// (nera). Non è quindi un default con un'eccezione: sono due rese pari,
+// e l'asse serve.
+// ⚠ I valori sono `True`/`False` con la maiuscola — sono stringhe di variante,
+// non booleani, e mapparli in minuscolo lascerebbe `undefined`.
+const inEvidenza = instance.getEnum('valore-in-evidenza', {
+  True: true,
+  False: false,
+})
+const classiValore = ['fs-medium', 'fw-bold', 'mb-0', inEvidenza ? 'text-emphasis' : ''].filter(Boolean).join(' ')
+
 // L'icona è un'istanza dello sprite già mappata. Il componente ne dichiara due
 // (`Icon/Hardware/065a-phone-iphone-m` e `dettaglio/076a-description-m`): provo
 // la seconda, che è quella presente nella libreria icone di questo repo, e
@@ -80,10 +94,10 @@ const classes = ['advantage-detail-spec', boxClass].filter(Boolean).join(' ')
 //    repo: il prefisso `Icon/Hardware/` non corrisponde ai `dettaglio/` e `base/`
 //    usati altrove. Da riallineare nella libreria icone.
 export default {
-  example: figma.code`<div class="${classes}"><div class="clearfix">${iconMarkup}${smallText}<p class="fs-medium fw-bold mb-0 text-emphasis">Valore</p></div></div>`,
+  example: figma.code`<div class="${classes}"><div class="clearfix">${iconMarkup}${smallText}<p class="${classiValore}">Valore</p></div></div>`,
   id: 'head-pill',
   metadata: {
     nestable: true,
-    props: { type: boxClass, hasIcon, hasSmallText },
+    props: { type: boxClass, hasIcon, hasSmallText, inEvidenza },
   },
 }

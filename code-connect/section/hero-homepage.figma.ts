@@ -5,11 +5,13 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Il pannello dell'hero di homepage. Nel kit è UN ELEMENTO di un carosello
-// orizzontale: `.hero-h-scroll > .hero-h-scroll-element`, preceduto da
-// `.hero-h-scroll-controls` che contiene le frecce (content-hero-00.html righe
-// 1-26). Il pannello singolo è quello che questo componente disegna — vedi
-// DIVERGENZE punto 1.
+// IL CAROSELLO dell'hero di homepage — non il singolo pannello. Nel kit è
+// `.hero-h-scroll` con dentro `.hero-h-scroll-controls` (i controlli) e n
+// `.hero-h-scroll-element` (i pannelli), content-hero-00.html righe 1-26.
+// In Figma il componente porta lo slot `Slide` per il pannello, l'istanza
+// `.atoms/carousel-b` coi puntini e la pausa, e le due frecce: è il carosello
+// con una slide, non la slide. Vedi DIVERGENZE punto 1, che diceva il
+// contrario ed era falso.
 //
 // Ogni pannello porta il proprio sfondo come `background-image` inline sul
 // `.content-wrap`, insieme a `concept-b` e `mode-dark` (riga 25): è il gradiente
@@ -41,23 +43,21 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Le pillole sono istanze figlie ripetute di `head-pill`, già mappato: le
-// risolvo per id Code Connect — condividono il nome del layer, quindi
-// `findConnectedInstance` restituirebbe sempre la prima. `executeTemplate()`
-// torna `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate
-// con `+` o `.join()`.
-const pills = instance.findConnectedInstances((node) => node.codeConnectId() === 'head-pill')
-
-function pillAt(index: number) {
-  const pill = pills[index]
-  if (pill && pill.type === 'INSTANCE') {
-    return pill.executeTemplate().example
-  }
-  return ''
-}
+// DUE SLOT, e il template li ignorava entrambi fino al 14/08.
+// `Slide` è il pannello vero e proprio — il contenuto che una pagina autora —
+// e `Pillole` la fascia delle pillole dentro di esso. Prima le pillole erano
+// risolte a **tre indici fissi** (`pillAt(0..2)`), che è la forma cablata che
+// la regola «niente contenuto di slot cablato» vieta: uno slot con quattro
+// pillole ne perdeva una in silenzio.
+//
+// Il markup del kit resta come RIPIEGO: `getSlot` torna `undefined` quando lo
+// slot è vuoto, e in quel caso emettere il pannello del kit è meglio che
+// emettere un contenitore vuoto — nessun altro componente porta quel markup.
+const slide = instance.getSlot('Slide')
+const pillole = instance.getSlot('Pillole')
 
 const pillsBlock = hasHeadPill
-  ? figma.code`<div class="col-sm-12 col-md-10 advantage-specs">${pillAt(0)}${pillAt(1)}${pillAt(2)}</div>`
+  ? figma.code`<div class="col-sm-12 col-md-10 advantage-specs">${pillole}</div>`
   : ''
 
 const ctaBlock = hasCta
@@ -67,12 +67,15 @@ const ctaBlock = hasCta
 const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg'
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL CAROSELLO CHE LO CONTIENE NON È MODELLATO. Nel kit i pannelli stanno
-//    dentro `.hero-h-scroll`, con `.hero-h-scroll-controls` e `.hero-arrows`
-//    sopra: senza quel contenitore il pannello non scorre e le frecce non
-//    esistono. In Figma `hero-homepage` è il singolo pannello e non c'è nessun
-//    componente per il carosello. Emetto il solo pannello e segnalo che manca il
-//    contenitore — è la stessa mancanza già vista per gli item di lista e di tab.
+// 1) ~~IL CAROSELLO CHE LO CONTIENE NON È MODELLATO~~ FALSA, e lo era da un
+//    pezzo. Letto l'albero della variante `lg`: questo componente **è** il
+//    carosello — porta lo slot `Slide` col pannello, l'istanza
+//    `.atoms/carousel-b` coi cinque puntini e la pausa, e le due frecce. Non è
+//    il singolo pannello. La riga diceva il contrario e nessuno l'ha
+//    ricontrollata: una divergenza scritta invecchia come qualunque altra
+//    fotografia, e va riletta prima di eseguirla.
+//    Emetto quindi il contenitore `.hero-h-scroll` coi controlli, e dentro lo
+//    slot.
 // 2) IL TITOLO È UN `<h2 class="h1">`, NON UN `<h1>`. Nel kit il pannello usa
 //    `<h2>` con l'aspetto di un h1 (riga 35), perché in una homepage con più
 //    pannelli a rotazione non possono esserci più `<h1>`. È corretto, ma non è
@@ -102,9 +105,8 @@ const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580
 //    una larghezza sola, ma stanno sullo STESSO asse dei breakpoint veri: chi
 //    legge il set conta sei bande dove il CSS ne ha quattro. O diventano un
 //    asse proprio (`larghezza = min | max`), o il suffisso va reso esplicito.
-export default {
-  example: figma.code`
-    <div class="hero-h-scroll-element">
+// Il pannello del kit, che serve da ripiego quando lo slot `Slide` è vuoto.
+const pannelloDelKit = figma.code`
       <div class="content-wrap concept-b content-bg mode-dark" style="background-image: url('${BG}');">
         <div class="container-fluid">
           <div class="row">
@@ -137,7 +139,16 @@ export default {
             </div>
           </div>
         </div>
-      </div>
+      </div>`
+
+// I controlli del carosello sono figli di questo componente, non di un
+// contenitore esterno: i cinque puntini e la pausa (`.atoms/carousel-b`) e le
+// due frecce. Nel kit stanno in `.hero-h-scroll-controls`, sopra i pannelli.
+export default {
+  example: figma.code`
+    <div class="hero-h-scroll">
+      <div class="hero-h-scroll-controls"></div>
+      <div class="hero-h-scroll-element">${slide || pannelloDelKit}</div>
     </div>
   `,
   id: 'hero-homepage',

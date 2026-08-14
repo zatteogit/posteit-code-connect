@@ -34,11 +34,30 @@ const panelClasses = ['panel', 'panel-cards', 'panel-cards-default', modeClass]
 // rinominato) ed eseguo il suo template. `executeTemplate().example` è un
 // `ResultSection[]`: va SOLO interpolato dentro figma.code, mai concatenato con
 // `+` o `.join()` (produrrebbe `[object Object]`).
-const buttonGroup = instance.findConnectedInstance('button-group-default')
+const hasCta = instance.getBoolean('has CTA')
+const buttonGroup = hasCta ? instance.findConnectedInstance('button-group-default') : null
 let buttonGroupCode
 if (buttonGroup && buttonGroup.type === 'INSTANCE') {
   buttonGroupCode = buttonGroup.executeTemplate().example
 }
+
+// `content` dice cosa c'è nel corpo, e non è «più testo»: è un secondo blocco.
+//   standard      -> il solo <p> (cards-default-00.html riga 9);
+//   related-links -> il <p> PIÙ una `ul.list-arrow.list-bordered.hidden-xs`
+//                    di link (cards-default-01.html righe 8-12).
+// ⚠ `hidden-xs` sulla lista: sotto 768 i link **spariscono**, e resta la sola
+// card col paragrafo. Non è un riflusso — è contenuto che a xs non c'è — quindi
+// una variante `related-links` guardata a xs mostra qualcosa che il kit non
+// rende. In Figma `content` è un asse senza breakpoint: va detto sul componente.
+const content = instance.getEnum('content', {
+  standard: 'standard',
+  'related-links': 'related-links',
+})
+
+const linkCorrelati =
+  content === 'related-links'
+    ? figma.code`<ul class="list-arrow list-bordered hidden-xs"><li><a href="#" title="Titolo del link correlato">Titolo del link correlato</a></li></ul>`
+    : ''
 
 // DIVERGENZE FIGMA/CODICE — da verificare col team.
 // 1) SPAZIATURA DEL FOOTER. Nel kit il contenitore dei bottoni è
@@ -64,15 +83,21 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    TEXT `card-id`.
 // 4) LIVELLO DI HEADING. Il kit usa `<h3>` in questo include, ma il livello
 //    corretto dipende dalla gerarchia della pagina e non è modellato in Figma.
-// 5) CONTENUTI EXTRA NON MODELLATI. cards-default-01.html mostra che
-//    `.cards-content` può contenere anche liste (`ul.list-arrow.list-bordered`)
-//    oltre al <p>. In Figma il corpo è un solo layer di testo, non uno SLOT:
-//    quei contenuti non sono rappresentabili. Servirebbe una property SLOT.
+// 5) ~~CONTENUTI EXTRA NON MODELLATI~~ PARZIALMENTE CHIUSA. L'asse `content`
+//    copre il caso di cards-default-01.html — il <p> più una lista di link
+//    correlati — e il template ora lo legge. Resta il limite di fondo: è un
+//    asse a due valori, non uno SLOT, quindi copre i due casi visti e nessun
+//    altro. E la lista è `hidden-xs`, cioè a xs quel contenuto non esiste
+//    affatto: l'asse non ha modo di dirlo.
+// 6) `has CTA` GOVERNA IL FOOTER INTERO, non il bottone: senza, nel kit il
+//    `.panel-footer` non c'è proprio. Il template ora non emette il footer
+//    vuoto — prima lo emetteva sempre, e una card senza CTA rendeva un
+//    contenitore in più con dentro niente.
 export default {
-  example: figma.code`<div class="${panelClasses}"><div class="cards-wrap panel-wrap"><div class="panel-heading"><h3 class="cards-text-heading">${heading}</h3></div><div class="panel-body"><div class="cards-content"><p>${paragraph}</p></div></div><div class="panel-footer">${buttonGroupCode}</div></div></div>`,
+  example: figma.code`<div class="${panelClasses}"><div class="cards-wrap panel-wrap"><div class="panel-heading"><h3 class="cards-text-heading">${heading}</h3></div><div class="panel-body"><div class="cards-content"><p>${paragraph}</p>${linkCorrelati}</div></div>${hasCta ? figma.code`<div class="panel-footer">${buttonGroupCode}</div>` : ''}</div></div>`,
   id: 'card-simple-default',
   metadata: {
     nestable: true,
-    props: { mode: modeClass },
+    props: { mode: modeClass, content, hasCta },
   },
 }

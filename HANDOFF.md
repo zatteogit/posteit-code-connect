@@ -505,6 +505,62 @@ su nessuna page: `abstract/profilo-PosteId` (3000:36060) e `nav-posteID`
 > **non incontra** è per definizione fuori dal documento. La differenza fra i due
 > insiemi è l'elenco dei ghost.
 
+#### Le property dichiarate e mai lette: 47 → 22, e non ne resta nessuna da chiudere
+
+Passate a mano **tutte**, il 14/08. Il conto è sceso perché tre righe erano un
+**falso positivo dello strumento** e **quattordici erano difetti veri**, tutti
+chiusi. Le 22 che restano non sono un arretrato: sono state guardate e lasciate
+stare, con la ragione qui sotto. Questo è il *risultato* del censimento, non il
+suo elenco — l'elenco lo rifà `tools/check_template_props_unread.mjs`.
+
+| Quante | Property | Verdetto |
+|---|---|---|
+| 14 | `Focus Ring` (bottoni, link, tutti gli input) | **legittima** — `:focus` è una pseudo-classe, non c'è nessuna classe da emettere. Solo `button/default/on-light` la legge, e lo fa per documentarla: incoerenza di stile, non difetto |
+| 5 | `mostra-specifica` (media/*, comparison, banner-campagna) | **legittima** — governa i rettangoli `SPECIFICA FOCUS — …`, cioè la sovrapposizione di documentazione di `ASSET-GRAFICI.md`. È una didascalia del disegno, non markup |
+| 1 | `theme` su `Card/trendy/stretch` | **legittima** — il template lo legge dai `metadata.props` dell'istanza **figlia**, che è la fonte unica. Il controllo guarda solo il ricevente e non lo distingue |
+| 1 | `In bordered table` su `.atom/table/caption` | **legittima, e già scritta nel template**: la condizione del kit sta sull'ANTENATO (`table.table-bordered`), le classi della caption non cambiano |
+
+**I quattordici chiusi**: `content-pattern` sui tre abstract, i quattro di
+`Modal`, `Titolo` di `abstract/search`, `state` di `.atom/pagination/control`,
+`breakpoint` di `box-message/default/large`, `layout` di `button-group/default`,
+`has CTA` e `content` di `Card/simple/default`, `valore-in-evidenza` dello spec
+prezzo, `mostra-fascia-superiore` del `Footer`, e i due slot di `hero-homepage`.
+
+Quattro chiusure hanno richiesto una misura kit-side, e ognuna ha prodotto un
+fatto che vale oltre il caso:
+
+- **`layout` non ha una classe sul contenitore.** In `.btn-container` le uniche
+  regole sono i margini (`core.css:9118-9128`): i bottoni stanno affiancati
+  perché `.btn` è `inline-block`, e a impilarli è **un wrapper per bottone**,
+  `<span class="block-xs">` (22 occorrenze). Che però vale **solo sotto 767** —
+  quindi `layout=stacked` guardato a lg descrive una resa che il kit non ha.
+- **`content=related-links` aggiunge una lista `hidden-xs`**: sotto 768 quei
+  link **spariscono**. Non è riflusso, è contenuto che a xs non c'è, e un asse
+  senza breakpoint non sa dirlo.
+- **`valore-in-evidenza` ha una controparte vera e simmetrica**: nel kit
+  `fs-medium fw-bold mb-0 text-emphasis` (blu) e la stessa senza (nera)
+  compaiono **tre volte ciascuna** dentro `advantage-detail-spec`. Non è un
+  default con un'eccezione: sono due rese pari. ⚠ I valori di variante sono
+  `True`/`False` **con la maiuscola** — in minuscolo la lettura resta `undefined`.
+- **`mostra-fascia-superiore` non segue l'area.** Dei 54 file del kit **due
+  rendono solo la coda** del footer — `banner` e `login` — cioè una pagina
+  pubblica e una di accesso. Per questo in Figma è un booleano accanto ad `area`
+  e non un suo terzo valore.
+
+> **Una riga di divergenza invecchia come qualunque altra fotografia.**
+> `hero-homepage` portava scritto «il carosello che lo contiene non è
+> modellato»: letto l'albero della variante `lg`, il componente **è** il
+> carosello — slot `Slide` col pannello, `.atoms/carousel-b` coi puntini, le due
+> frecce. E le pillole erano risolte a **tre indici fissi** invece che dallo
+> slot: uno slot con quattro pillole ne perdeva una in silenzio. La nota diceva
+> il contrario e nessuno l'aveva ricontrollata.
+
+> **Un falso positivo che accusa il codice giusto è peggio di nessun controllo.**
+> `pattern-card-appointment-office` legge le sue tre `Icon N Type` con un helper
+> (`swapName(propName)`), quindi l'argomento non è una stringa letterale e la
+> regex non lo vedeva. Ora il file si dichiara «a lettura indiretta» e non viene
+> accusato: meglio un silenzio dichiarato che tre righe false.
+
 ### Figma — fatto e verificato
 
 | Ambito | Esito |
