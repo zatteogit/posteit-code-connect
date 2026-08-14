@@ -2396,3 +2396,54 @@ concept** — che sono scese tutte insieme.
 > rese 16/24 invece di 18/26 costavano −4 sulla prima lista e **−30 sulla seconda**: a 16px una
 > voce non va a capo dove il kit la manda a capo a 18px. *Un corpo sbagliato si paga in righe,
 > non in pixel di interlinea.*
+
+## Concept B: quattro difetti della famiglia, non della pagina (14/08)
+
+Aperta `b03` (Σ218) e chiusa **tutta la fascia**: le cinque Concept B da **Σ1340 a Σ260**,
+180 frame su 200 fermi. Dettaglio in [`scratchpad/schermata-b03.md`](scratchpad/schermata-b03.md).
+Fatti del kit da non ri-derivare.
+
+- **`.content-multiwrap-pattern` e' solo di Concept A**, e vale **+78 esatti**: `padding: 1px 0`
+  sul blocco (`core.css:8144`), `margin-top: 28` + `padding-top: 16` sul primo wrap (`:8148`),
+  `margin-bottom: 32` sull'ultimo (`:8153`). Il kit lo da' a **10 pagine su 50** (`home` con
+  `pattern-02`, `scheda-default` ×2, `a01`–`a06`, `myposte-index`, `bacheca-messaggio`).
+- **`.bg-white` non dipinge bianco: rende `rgba(0,0,0,0)`.** Il fondo che si vede e' il
+  `#FDFDFD` della pagina. `.bg-cyan` invece e' `#f2f8ff`.
+- **`.content-heading` e' identica su Concept A e B**: `text-left text-sm-center` →
+  **`left` a xs, `center` da sm** (l'utility batte il `text-align: center` del pattern),
+  **24/36** a xs·sm·md e **28/42** a lg, `margin-bottom: 8`. Cioe' `heading/medium`, che la
+  rampa la risolve da se'.
+- **`.col-sm-12` galleggia da sm e non a xs, e questo cambia chi possiede i margini.** Floated
+  = BFC, i margini dei figli restano dentro la cella (la nota dell'advantage misura 52); a xs
+  e' un blocco normale, i margini escono e collassano (la cella misura 36 e i 4/16/8 vivono
+  nella riga). E il `margin-bottom` finale **conta**, perche' `.row` ha il clearfix di Bootstrap.
+
+E quattro regole di metodo, tutte pagate qui.
+
+> **Un token giusto sulla pagina sbagliata e' invisibile a ogni censimento di valore.** I
+> quattro `component/main/multiwrap/*` esistevano, avevano l'ancora `core.css:8144-8156` in
+> descrizione e i numeri esatti del kit. Il difetto era **chi li consuma**. Nessuna passata sui
+> letterali, sulle geometrie stantie o sugli override poteva trovarlo: il legame c'era ed era
+> ben fatto. Lo trova **solo** un invariante calcolato sui due lati — «quali pagine il kit
+> mette in questa classe» contro «quali pagine in Figma portano questa firma».
+
+> **Un difetto che a xs allunga e a lg accorcia e' una larghezza, mai un valore.** La pillola
+> dell'offerta era `FIXED` a **336·744·964·1164**, cioe' le larghezze del **`.container` di
+> pagina**, dentro colonne da 390·596·779,33·946: a xs il testo andava a capo di piu' (+126), a
+> lg di meno (−78). Messa a `FILL` e' uscita **658·514·466·488**, il kit al pixel, senza
+> inventare un numero. *Che le righe di testo tornino da sole e' una prova piu' forte
+> dell'altezza: un'altezza si azzecca col numero sbagliato, un punto di andata a capo no.*
+
+> **Il margine di un blocco che DIPINGE non puo' stare come suo padding.** La convenzione del
+> file (`component/main/utility/margin-bottom-4-sm-5` e gemelle) mette il margine come
+> `paddingBottom` del blocco stesso, ed e' lecita finche' il blocco non dipinge. `#content-abstract`
+> di Concept B ha `bg-color-custom-0N`: li' il padding cadrebbe **dentro la vernice** e
+> allungherebbe il fondo colorato di 32px. Creata `component/main/utility/margin-bottom-2-sm-5`
+> (8·32·32·32) e messa come `paddingTop` del blocco **successivo**, con una guardia nello script
+> che si rifiuta se il ricevente ha un fill.
+
+> **Quando una correzione vale per N pagine identiche, il delta per banda e' una verifica
+> gratuita.** Le cinque Concept B condividono lo stesso `#content-main` nel kit (750·606·566·594):
+> quindi la stessa correzione **deve** produrre lo stesso numero su tutte e cinque. Ha prodotto
+> **−194 / +4 / +28 / +40** su cinque pagine su cinque — e se una avesse preso la correzione a
+> meta', si sarebbe vista senza aprire nulla.

@@ -105,15 +105,47 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    concept e' scesa con lei.
    Diario: [`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md).
 
+9. **`b03` e con lei tutta la famiglia Concept B** — giro del **14/08**, quattro cause su
+   cinque chiuse: **Sigma 1340 → 260** sulle cinque pagine (b01 258→60, b02 338→104,
+   b03 218→**58**, b04 282→**16**, b05 244→**22**), **180 frame su 200 fermi**.
+   L'avvertimento di questa consegna («il +163 di `b03` e il +124 di `a04`/`a06` hanno la
+   stessa forma, scomponi il blocco xs comune») aveva **il metodo giusto e il perimetro
+   sbagliato**: la forma comune non e' delle undici concept ma delle **cinque Concept B**, e
+   non e' del blocco xs ma di `#content-main` a tutte e quattro le bande.
+   - **le cinque b portavano il chrome `.content-multiwrap-pattern`**, che il kit da' solo a
+     Concept A: `padding 1px` + `margin-top 28` + `padding-top 16` + `margin-bottom 32` =
+     **+78 costante** (core.css:8144-8156). I quattro token erano **giusti**, con l'ancora in
+     descrizione: sbagliato era **chi li consuma**, e nessun censimento sui letterali o sui
+     valori poteva vederlo. Censito sui due lati: kit 10 pagine, Figma 14;
+   - i due `.content-wrap` sono `bg-white`, e **`.bg-white` non dipinge bianco: e'
+     trasparente** — Figma li dipingeva dell'azzurrino di Concept A su 40 nodi;
+   - l'`h2` `.content-heading` vestiva `heading/large` (28/42 a tutte le bande) dove il kit
+     da' **24/36 e 28/42 a lg**, cioe' `heading/medium`, che la rampa la risolve da se'; piu'
+     l'allineamento `left`→`center` da sm e il `margin-bottom: 8` che mancava;
+   - **la pillola dell'offerta era larga come il `.container`, non come la sua colonna**
+     (336·744·964·1164 dentro 390·596·779,33·946): messa a `FILL` rende **658·514·466·488**,
+     il kit al pixel. Un difetto che a xs allunga di 126 e a lg accorcia di 78 e' sempre una
+     **larghezza**, mai un valore;
+   - creata `component/main/utility/margin-bottom-2-sm-5` (8·32·32·32) per l'utility
+     `mb-2 mb-sm-5` dell'hero, e messa come `paddingTop` del blocco **successivo** perche'
+     l'hero **dipinge** e il margine deve stare fuori dalla vernice.
+   Diario: [`scratchpad/schermata-b03.md`](scratchpad/schermata-b03.md).
+
 ## Prossima schermata
 
-`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`b03`**
-(Sigma 218, delta +163 / +5 / −19 / −31), seguita dal resto della famiglia concept fra 244 e
-338. Le **quindici** schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+`tools/gate/classifica.py` (base rigenerata il 14/08) mette in cima alle aperte **`b04`**
+(Sigma 16) e **`b05`** (Sigma 22), poi `b03` (58), `b01` (60), `b02` (104). Le **quindici**
+schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
 
-> ⚠ Il +163 di `b03` a xs e il +124 di `a04`/`a06` sono **della stessa forma**: le concept sono
-> troppo alte a xs e troppo basse da sm. Vale la pena scomporre una sola volta il blocco xs
-> comune invece di aprirle una per una.
+> ⚠ Il residuo delle Concept B e' **una causa sola e di tier componente**:
+> `.building-blocks/abstract-advantage`. Su `b03` (`template=tabella`) vale −31 / +9 / +9 / +9
+> e vale anche per **`a03`**, che usa lo stesso template. Le misure kit sono gia' fatte, nel
+> diario: il kit da' tre righe di specifica **46 / 59 / 50** e una **nota `p.fs-extrasmall`**,
+> Figma quattro righe tutte da 48. Da fare misurando `b03` e `a03` insieme.
+>
+> ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
+> negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
+> parte.
 
 ## Aperti nominati, senza schermata assegnata
 
