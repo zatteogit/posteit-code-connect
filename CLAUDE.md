@@ -2640,7 +2640,37 @@ passo 8. Le frazioni invece sono esatte tutte e sei (`1-4` = 2, `3-8` = 3, `1-2`
 davvero sono 8 · 16 · 24 · 32 · 40, che su base 4 sarebbero 2 · 4 · 6 · 8 · 10 — **tutti
 pari**, cioe' una scala che spreca meta' dei suoi interi. Il 4 e' correttamente «mezzo passo».
 
-Da fare, se si tocca: **riparare la coda** (`7`→`8`, `8`→`10`, `9`→`12`, `10`→`14`: sola
-rinomina, valori invariati, contratto ristabilito ovunque) e **togliere le una-tantum da
-`spacing/*`**, che non sono gradini. Con lo stesso cancello del giro sulle utility: rinomina
-piu' re-alias, e poi si prova che le 196 bande non si muovono.
+## La scala riparata, e il nome che mentiva su una catena sana (14/08)
+
+Eseguito tutto quello che il paragrafo qui sopra lasciava «da fare, se si tocca». Cancello:
+**196 frame, 196 fermi, 0 mossi** — `{"frame":196,"ferme":196,"mosse":0,"dettaglio":[]}`.
+E' la forma di verifica gia' scritta per il giro sulle utility: *un cambio di vocabolario si
+verifica dal fatto che NON muove niente.*
+
+- **Coda riparata**, rinominando **in ordine decrescente** perche' i nomi di arrivo sono
+  ancora occupati da quelli di partenza: `10`(112)→`14`, `9`(96)→`12`, `8`(80)→`10`,
+  `7`(64)→`8`. La scala ora e' `0 · 1-4=2 · 1-2=4 · 1=8 · 3-2=12 · 2=16 · 3=24 · 4=32 ·
+  5=40 · 6=48 · 8=64 · 10=80 · 12=96 · 14=112`, con **`contrattoRotto: 0`**.
+- **Le tre una-tantum fuori dalla notazione frazionaria**: `3-8`→**`measure/3`**,
+  `5-4`→**`measure/10`**, `11-8`→**`measure/11`**, ognuna con in descrizione il ruolo
+  semantico che la consuma (`spacing/padding/compact-block`, `spacing/padding/compact-inline`,
+  `spacing/gap/media`) e la ragione per cui le tre frazioni rimaste (`1-4`, `1-2`, `3-2`) sono
+  invece suddivisioni vere.
+- **Token costante ritirato**: i 28 legami di nodo su `component/main/utility/spacing/3`
+  migrati a `tech/spacing/step-3` — con la guardia che risolve **entrambi** lungo la catena di
+  alias ai quattro modi *prima* di scrivere — poi zero consumatori sui tre portatori
+  (`daVar: []`, `daStile: []`, `daNodo: 0`) e cancellazione.
+
+> **Correzione a me stesso, nello stesso giorno in cui l'avevo scritto.** Avevo chiamato
+> `3-8`, `5-4` e `11-8` «misure una-tantum travestite da gradini», ed era vero a meta': il
+> censimento dice che ognuna ha **esattamente un alias entrante da un ruolo semantico**, cioe'
+> la catena `primitivo → semantico → componente` era **gia' quella giusta**. A mentire era
+> solo il **nome**, che le faceva sedere sulla scala. La differenza non e' accademica: la mia
+> descrizione suggeriva di ricablarne i consumatori, e non c'era niente da ricablare — bastava
+> spostarle in un altro spazio di nomi. *Prima di dire che un valore e' fuori posto, guarda
+> chi lo consuma: un nome sbagliato su una catena sana si ripara rinominando.*
+
+> **Una rinomina in blocco su una scala numerica va fatta in ordine decrescente**, altrimenti
+> il primo passo (`7`→`8`) collide con un nome vivo. Non da' errore di Figma: darebbe due
+> variabili omonime, cioe' esattamente la collisione di vocabolario gia' pagata con
+> `button/default/height-md`.
