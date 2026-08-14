@@ -20,6 +20,14 @@ GREZZO = os.path.join(D, 'grezzo', 'figma.tsv')
 ALIAS = {'bpol/conti': 'conti', 'bpol/carte': 'carte', 'index': 'myposte-index'}
 BANDE = ['xs', 'sm', 'md', 'lg']
 
+# Schermate temporaneamente FUORI dalla page «Pagine di esempio» (decisione
+# dell'utente, 14/08 per `menu`). Il dump non le trova, e senza questa deroga
+# il join col kit fallisce — giustamente, perche' una chiave che sparisce e'
+# esattamente il modo in cui una base invecchia. La deroga porta avanti i
+# valori dell'ultima base e li DICHIARA: un numero riportato senza dire da dove
+# viene e' peggio di un numero mancante.
+FUORI_PAGE = {'menu'}
+
 
 def chiave(nome):
     k = nome.split(' · ')[0].strip()
@@ -37,9 +45,23 @@ def main():
         nome, banda, larg, h = riga.split('\t')
         alt.setdefault(chiave(nome), {})[banda] = float(h)
 
-    fuori = {p: sorted(v) for p, v in alt.items() if sorted(v) != sorted(BANDE)}
-    if fuori:
-        sys.exit('pagine senza tutte e quattro le bande: %s' % fuori)
+    monche = {p: sorted(v) for p, v in alt.items() if sorted(v) != sorted(BANDE)}
+    if monche:
+        sys.exit('pagine senza tutte e quattro le bande: %s' % monche)
+
+    # le schermate fuori dalla page tengono i valori dell'ultima base, e si
+    # dichiarano. Se una NON e' piu' recuperabile, si fallisce: portare avanti
+    # un buco in silenzio e' la classe di difetto che questo file esiste per
+    # impedire.
+    dest = os.path.join(D, 'figma-altezze.json')
+    riportate = []
+    for p in sorted(FUORI_PAGE - set(alt)):
+        vecchia = json.load(open(dest)) if os.path.exists(dest) else {}
+        if p not in vecchia:
+            sys.exit('%s e\' dichiarata fuori dalla page ma non c\'e\' nemmeno '
+                     'nella base precedente: non ho valori da riportare' % p)
+        alt[p] = dict(zip(BANDE, vecchia[p]))
+        riportate.append(p)
 
     # il join con il kit e' la vera guardia: una chiave che non combacia non
     # fallisce, sparisce — ed e' esattamente il modo in cui una base invecchia.
@@ -53,11 +75,13 @@ def main():
                  % (sorted(mancanti), sorted(in_piu)))
 
     out = {p: [alt[p][b] for b in BANDE] for p in sorted(alt)}
-    dest = os.path.join(D, 'figma-altezze.json')
     with open(dest, 'w') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print('scritte %d pagine in %s' % (len(out), dest))
+    print('scritte %d pagine in %s (%d dal dump)' % (len(out), dest, len(out) - len(riportate)))
+    if riportate:
+        print('⚠ valori RIPORTATI dalla base precedente (fuori dalla page): %s'
+              % ', '.join(riportate))
 
 
 if __name__ == '__main__':
