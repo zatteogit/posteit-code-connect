@@ -2548,3 +2548,22 @@ stato**, che e' un giudizio.
 > E dopo ogni scrittura sulla tavola, il **gate di igiene della sezione**: `[minY, w−maxX,
 > h−maxY, minX]` tutti a 80. Qui il margine inferiore era sceso a 60 perche' il cappello e'
 > cresciuto di una riga.
+
+## L'ordine e' a fasce, e senza `--form` lo strumento sceglie la schermata sbagliata (14/08)
+
+Richiamo dell'utente: **prima le schermate con un form, poi le attivita' post login, poi il
+resto** — e la distanza dal kit vale **dentro** la fascia. E' la direttiva del 12/08, scritta
+sia in `classifica.py` sia nel cappello della tavola Figma; il 14/08 l'ho disattesa due volte
+di fila, e per la stessa ragione: ho eseguito `classifica.py` **senza `--form`**.
+
+> **Uno strumento con la priorita' dentro, invocato senza l'opzione che la accende, non e' un
+> ordine sbagliato: e' un ordine diverso che sembra quello giusto.** Senza il flag la testa
+> della lista era `b04`, `b05`, `b01`, `b03` — tutte della **terza** fascia — mentre la prima
+> aperta della fascia col form era `cerca-risultati`. Rimedio in codice:
+> `tools/gate/tavola_stato.py` passa `--form` sempre e si **rifiuta** se non trova le tre
+> bande.
+
+> **E la tavola contraddiceva la propria legenda.** Il cappello dice «Tre fasce, da direttiva
+> … dentro ogni fascia, la distanza dal kit», e la tabella sotto era ordinata per Sigma
+> globale. *Una legenda che descrive un ordine che i dati non hanno e' peggio di nessuna
+> legenda: rende l'errore illeggibile.*

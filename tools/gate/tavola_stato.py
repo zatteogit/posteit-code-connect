@@ -52,11 +52,25 @@ POST_LOGIN = {'profilo', 'bacheca', 'bacheca-messaggio', 'conti', 'carte',
 
 
 def colonne():
-    out = subprocess.run([sys.executable, str(RADICE / 'tools/gate/classifica.py')],
+    # `--form` E' OBBLIGATORIO: la priorita' dell'utente e' a tre fasce (form → post
+    # login → il resto) e solo DENTRO la fascia vale la distanza dal kit. Il 14/08 la
+    # tavola era stata rigenerata senza, cioe' ordinata per Sigma globale: contraddiceva
+    # la sua stessa legenda, e faceva sembrare `b01` la prossima quando la prima aperta
+    # della fascia col form era `cerca-risultati`.
+    out = subprocess.run([sys.executable, str(RADICE / 'tools/gate/classifica.py'), '--form'],
                          capture_output=True, text=True, check=True).stdout
-    righe = [r for r in out.strip().split('\n')[1:] if r.strip()]
     st, no, de, si = [], [], [], []
-    for r in righe:
+    fasce = 0
+    for r in out.strip().split('\n')[1:]:
+        if not r.strip():
+            continue
+        if r.lstrip().startswith('—'):                 # intestazione di fascia
+            fasce += 1
+            st.append('')
+            no.append(r.strip().upper())
+            de.append('')
+            si.append('')
+            continue
         campi = r.split()
         # `classifica.py` stampa pagina · somma · delta · kit, tutti senza spazi interni
         if len(campi) != 4:
@@ -68,6 +82,8 @@ def colonne():
         no.append(pre + nome + suf)
         de.append(delta.replace('/', ' / ').replace('.', ','))
         si.append(sigma.replace('.', ','))
+    if fasce != 3:
+        raise SystemExit(f'attese 3 fasce, trovate {fasce}: `--form` non ha prodotto le bande')
     if not (len(st) == len(no) == len(de) == len(si)):
         raise SystemExit('colonne di lunghezza diversa')
     return st, no, de, si

@@ -155,9 +155,21 @@ sono scheletri, Σ 1014 / 3116 / 3673.
 
 ## Prossima schermata
 
-`tools/gate/classifica.py` (base rigenerata il 14/08) mette in cima alle aperte **`b01`**
-(Sigma 60) e **`b03`** (Sigma 64), poi `b02` (104) e le sei Concept A fra 292 e 358.
-Le schermate chiuse sono ora **diciassette**.
+⚠ **L'ordine e' a tre fasce, non a Sigma globale** (direttiva utente, ribadita il 14/08):
+prima le schermate **con un form**, poi le attivita' **post login**, poi il resto — e la
+distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
+--form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
+
+Prima aperta della fascia col form: **`cerca-risultati`** (Sigma 761, +282 / −83 / −249 /
+−147), poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home`
+(641). Nel resto: `b01` (60), `b03` (64), `b02` (104). Le schermate chiuse sono **diciassette**,
+tutte nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
+`banner`).
+
+> **I giri del 14/08 (b03 → b05) stanno nella terza fascia**: il lavoro e' buono e verificato,
+> ma **l'ordine era sbagliato** — erano stati scelti seguendo un HANDOFF che indicava `b03`,
+> cioe' un segnalibro, invece dello strumento con la fascia. *Quando il piano e lo strumento
+> divergono sull'ordine, ha ragione lo strumento — a patto di eseguirlo con le opzioni giuste.*
 
 > ⚠ **`menu` e' temporaneamente fuori dalla page** (decisione dell'utente, 14/08). La
 > camminata sui frame di pagina ne trova **196**, non 200: una guardia sul totale a 200
