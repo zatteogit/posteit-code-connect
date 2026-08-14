@@ -1,5 +1,37 @@
 # Passaggio di consegne
 
+## Il giro del 14/08 (secondo): tre cancelli, tutti passati
+
+Tutto verificato col **checksum delle 196 altezze**, che e' la forma piu' economica del
+cancello: si confronta una somma, non 196 righe, e **non passa dalle mani di nessuno**.
+
+1. **57 pin `Responsive` tolti** — un discendente che dichiara una banda diversa dal frame di
+   pagina che lo contiene **contraddice la pagina**, e l'invariante non ha bisogno del kit.
+   Censimento 196/196: 1213 concordi, 57 discordi in 8 famiglie, **53 puntano a `sm`** (firma
+   di istanze duplicate da una banda all'altra). **54 su 57 erano inerti**; dei 3 vivi, `b01`
+   md e' andata a **delta 0 esatto** contro il kit. Rapporto:
+   [`scratchpad/pin-modo/RAPPORTO.md`](scratchpad/pin-modo/RAPPORTO.md).
+2. **La scala di spaziatura passa a `utility/`** — 40 rinominate, zero create, checksum
+   identico alla cifra. `tech/spacing/step-3` → **`utility/spacing/3`**,
+   `component/main/utility/spacing/2-sm-3` → **`utility/spacing/2-sm-3`**. Ancore scritte su
+   tutte e 40, piu' i 10 stili `body/*` (che sono la famiglia `fs-*`).
+3. **`button-group/default` ha l'asse `layout = inline | stacked`** — l'utility `.block-xs`
+   del kit. `b03` a xs da −56 a −28.
+
+⚠ **`tech/` non e' diventato `utility/`, e non deve.** Ci vivono **49 variabili** e sono tutte
+griglia, container, viewport: **nessuna e' una classe di utilita'**. Rinominare in blocco
+avrebbe messo la parola sbagliata su 49 per farne guadagnare 7. `utility/` e' un namespace
+**nuovo e affiancato**, per i valori delle classi di utilita' del kit.
+
+⚠ **Non rinominare i primitivi `spacing/N` secondo Bootstrap** (ricerca del 14/08 su 14 design
+system, decisione confermata): **Bootstrap 3 — il vendor di questo kit — non ha nessuna utility
+di spaziatura**, quindi non esiste una numerazione da adottare; le `.mt-N` del kit sono
+un'invenzione dell'autore che imita la sintassi di Bootstrap 4/5 e **ne diverge dai valori dal
+passo 5** (2rem contro 3rem). E la numerazione di Bootstrap 5 e' comunque un **ordinale opaco**
+(`3` = 1 spacer, `5` = 3rem): importarla significherebbe importare la stessa classe di difetto
+gia' riparata sulla coda `spacing/7..10`. Su 13 sistemi verificati, **zero** fanno scendere la
+numerazione di un framework nel tier primitivo.
+
 ## Chiusa: `cerca-risultati-luoghi` — Σ|Δ| **0** (13/08)
 
 **2131 · 1887 · 1855 · 1889: il kit al pixel alle quattro bande**, tre blocchi a delta zero
@@ -160,13 +192,18 @@ prima le schermate **con un form**, poi le attivita' **post login**, poi il rest
 distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
 --form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
 
-**In corso: `cerca-risultati`** (Sigma 793, +218 / −147 / −313 / −115 — il numero e' salito
-di 32 perche' due correzioni strutturali provate hanno scoperto il residuo di contenuto:
-diario `scratchpad/schermata-cerca-risultati.md`). Poi `cerca-mappa-risultati` (940) e
-`bacheca` (1014). Post login: `appuntamenti-home`
-(641). Nel resto: `b01` (60), `b03` (64), `b02` (104). Le schermate chiuse sono **diciassette**,
-tutte nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
+**In corso: `cerca-risultati`** (Sigma **703**, +226 / −107 / −225 / −145 — diario
+`scratchpad/schermata-cerca-risultati.md`, che porta la tabella dei sette residui nominati).
+Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home` (641).
+Nel resto: `b01` (36), `b03` (38), `b02` (104). Le schermate chiuse sono **diciassette**, tutte
+nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
 `banner`).
+
+> ⚠ **Il Sigma di `cerca-risultati` e' salito due volte (607 → 703) mentre il modello si
+> avvicinava**, ed e' il pattern gia' scritto: le righe che si chiudono smettono di compensare
+> il residuo. Le righe 2 e 3 del blocco 3 sono ora a **delta zero contro il kit a sm e lg**.
+> *Il cancello non e' il totale: e' l'insieme delle pagine che non devono muoversi* — e le 17
+> chiuse non si sono mosse in nessuno dei tre giri di oggi.
 
 > **I giri del 14/08 (b03 → b05) stanno nella terza fascia**: il lavoro e' buono e verificato,
 > ma **l'ordine era sbagliato** — erano stati scelti seguendo un HANDOFF che indicava `b03`,
@@ -185,11 +222,11 @@ tutte nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`
 >    riga **50**; Figma ha un testo solo. Vale −4 a xs·sm e +2 a md·lg. Il pezzo giusto
 >    **esiste gia'**, e' il `price-detail` di `advantage-detail-spec/contenitore` (portato a 34
 >    nel giro `a01`);
-> 2. **i due bottoni non si impilano a xs**: il kit li impila con `.block-xs` (104 contro 52)
->    → −52, cioe' tutto il residuo di xs. `layoutMode` **non e' sovrascrivibile** su un figlio
->    d'istanza (no-op silenzioso) e l'asse `responsive=true` di `button-group/default` **non fa
->    niente** (provato e revocato). Serve un intervento sul gruppo: o `responsive=true` diventa
->    davvero verticale, o gli si da' un asse `breakpoint`.
+> 2. ~~**i due bottoni non si impilano a xs**~~ — **chiusa il 14/08**. Costruito l'asse
+>    **`layout = inline | stacked`** su `button-group/default` e applicato a `b03` a xs, che era
+>    `responsive=false, layout=inline` (**sbagliato due volte**: il kit da' `.btn-responsive`,
+>    36 a xs, *e* lo span). Ora il gruppo misura **104**, il kit al pixel, e la pagina passa da
+>    **−56 a −28** a xs.
 >
 > ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
