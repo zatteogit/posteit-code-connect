@@ -909,8 +909,11 @@ sola lettura in `FIGMA_TOKEN`), che ha sostituito il copia-incolla di
 un incolla, il modo più comodo di eseguire il controllo era eseguirlo sui numeri di ieri**,
 che è esattamente il difetto contro cui il controllo esiste.
 
-**256** template, nessun errore, nessun `node-id` duplicato, nessun drift di enum —
-misurato il **14/08**. (Prima qui c'era «261», e prima ancora «271» mai verificato: il
+**238** template, nessun errore, nessun `node-id` duplicato, nessun drift di enum, e
+**tutti e 238 i bersagli risolvono sul file vivo** — misurato il **14/08**. Erano 256:
+i 18 rimossi puntavano a componenti cancellati (11 le pagine, che il README di
+`code-connect/pagine/` prevedeva da tempo; 4 le `hero/scheda-prodotto/*`, messe in
+«Deprecati» il 06/08 e poi cancellate con la sezione; 3 la famiglia PosteID). (Prima qui c'era «261», e prima ancora «271» mai verificato: il
 numero va **riletto**, non copiato. `parse` li conta fra questo file e la libreria icone
 `wh4cIS4loTocyflgpCl1ce`.)
 

@@ -17,6 +17,27 @@ const hasBodyText = instance.getBoolean('has body text')
 const hasButton = instance.getBoolean('has button')
 const hasSecondButton = instance.getBoolean('has second button')
 
+// LA SAGOMA AZZURRA SOTTO LA FASCIA. `content-pattern` è la classe che accende
+// lo `::after` di `#content-abstract`: 120px di altezza a `bottom: -120px`, cioè
+// una banda che **sborda sotto** la fascia e su cui la card si appoggia
+// (core.css 8669-8688). Il disegno è un PNG, `bg-pattern-cyan-0{1,2}.png`.
+//
+// ⚠ DUE COSE CHE LA PROPERTY DA SOLA NON DICE, e senza le quali la classe è
+// inerte:
+// 1) `concept-app` È UN PREREQUISITO, non un contorno. Il selettore è
+//    `#content-abstract.concept-app.content-pattern::after`: senza
+//    `concept-app` la regola non aggancia e non si vede niente. Nel kit le due
+//    classi compaiono sempre insieme, quindi le emetto insieme.
+// 2) IL NUMERO DEL PATTERN NON HA PROPERTY. Il kit ha due disegni —
+//    `pattern-01` su assistenza-recupero-credenziali, myposte/index e profilo,
+//    `pattern-02` su form-02 — e un BOOLEAN non sa sceglierli. Emetto
+//    `pattern-01`, che è tre occorrenze su quattro, e segnalo che in Figma
+//    serve un asse `pattern = 01 | 02` al posto del booleano.
+const hasContentPattern = instance.getBoolean('content-pattern')
+const abstractClasses = ['content', hasContentPattern ? 'concept-app content-pattern pattern-01' : '', 'display-pop']
+  .filter(Boolean)
+  .join(' ')
+
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: la sola differenza responsive è `hidden-sm hidden-xs`
 // sul breadcrumb, già presente nel markup. Tutti i valori mappano quindi a
@@ -88,7 +109,7 @@ const buttons = hasButton
 //    pagina che ospita l'intestazione, non dell'intestazione.
 export default {
   example: figma.code`
-    <div class="content display-pop" id="content-abstract">
+    <div class="${abstractClasses}" id="content-abstract">
       <div class="content-wrap">
         <div class="container">${breadcrumbBlock}
           <div class="row">
@@ -110,6 +131,6 @@ export default {
   id: 'abstract-default-12col',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasBreadcrumb, hasSubtitle, hasBodyText, hasButton, hasSecondButton },
+    props: { breakpoint, hasBreadcrumb, hasSubtitle, hasBodyText, hasButton, hasSecondButton, contentPattern: hasContentPattern },
   },
 }

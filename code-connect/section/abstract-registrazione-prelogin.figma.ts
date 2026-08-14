@@ -11,6 +11,22 @@ const h1 = instance.getString('h1')
 const subtitleText = instance.getString('subtitle')
 const hasSubtitle = instance.getBoolean('has subtitle')
 
+// LA SAGOMA AZZURRA SOTTO LA FASCIA. `content-pattern` accende lo `::after` di
+// `#content-abstract`: 120px a `bottom: -120px`, cioe' una banda che sborda
+// SOTTO la fascia e su cui la card si appoggia (core.css 8669-8688), disegnata
+// da `bg-pattern-cyan-0{1,2}.png`.
+//
+// ⚠ Due cose che la property da sola non dice, e senza le quali la classe e'
+// inerte: `concept-app` e' un PREREQUISITO del selettore
+// (`#content-abstract.concept-app.content-pattern::after`) e nel kit le due
+// classi compaiono sempre insieme; e il NUMERO del pattern non ha property —
+// `pattern-01` su tre pagine, `pattern-02` su form-02. Emetto `pattern-01` e
+// segnalo che serve un asse `pattern = 01 | 02` invece del booleano.
+const hasContentPattern = instance.getBoolean('content-pattern')
+const abstractClasses = ['content', hasContentPattern ? 'concept-app content-pattern pattern-01' : '', 'display-pop']
+  .filter(Boolean)
+  .join(' ')
+
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia fra i quattro breakpoint. Tutti i valori mappano a
 // stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
@@ -44,7 +60,7 @@ const subtitle = hasSubtitle
 //    disegno mostra. Da validare col team quando la pagina esisterà.
 export default {
   example: figma.code`
-    <div class="content display-pop" id="content-abstract">
+    <div class="${abstractClasses}" id="content-abstract">
       <div class="content-wrap">
         <div class="container">
           <div class="row">
@@ -64,6 +80,6 @@ export default {
   id: 'abstract-registrazione-prelogin',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasSubtitle },
+    props: { breakpoint, hasSubtitle, contentPattern: hasContentPattern },
   },
 }
