@@ -128,3 +128,99 @@ che il kit conta), e il blocco 3 passa a **+218 / −105 / −93 / −69**. Σ d
 - **blocco 2** (`content-multiwrap`): +36 / +36 / −86 / −38 — cambia segno fra sm e md,
   quindi o sono due cause o è una che scatta a md;
 - **blocco 4**: +20 / +10 / +2 / +8, piccolo ma non costante — non è un padding mancante.
+
+---
+
+# Secondo giro (14/08): il pin del modo, e il bottone che era `Size=default`
+
+Σ **607 → 703**, e il modello è più vicino al kit di prima. Le due correzioni sono provate
+contro il DOM e **indipendenti dal contenuto**; il residuo che resta è contenuto, e a quello
+il numero di pagina non sa rispondere.
+
+## 1 · Il pin `Responsive` sbagliato (raggio: tutto il file)
+
+Aprendo il blocco 3 a lg, le tre card erano larghe **720 dentro un container da 1140**. Non
+era geometria stantia né un `maxWidth` letterale: il legame a `tech/grid/width/content/col-12`
+c'era ed era giusto, ma le tre istanze portavano un **pin `Responsive=sm` proprio**, sul frame
+`— lg`. Il censimento che ne è uscito (196 frame, 57 pin discordi, 8 famiglie) sta in
+[`../pin-modo/RAPPORTO.md`](../pin-modo/RAPPORTO.md). Qui: 4 pin tolti (le 3 card + il
+`media-wizard` del blocco 4), pagina **2861 → 2863**.
+
+## 2 · `.btn-xs` è 36 costante, non la rampa responsive
+
+`Card/detailed/bg-stretch` montava due `Size=default` (**52**). Il kit dà
+`.btn.btn-xs.btn-default` **36 a tutte e quattro le bande** — non è `.btn-responsive`, quindi
+la rampa non c'entra — e `.btn-container` misura **44 costante** (8 di `margin-top` del `.btn`
++ 36), con margini propri `8/0/8/0` a xs e `8/0/0/0` da sm.
+
+Portati a `Size=xs`, il gruppo passa a **52 a xs e 44 da sm**, cioè il kit al pixel.
+
+| riga | xs | sm | md | lg |
+|---|---|---|---|---|
+| 2 `panel-cards-detailed-bg` | +16 | **0** | −6 | **0** |
+| 3 idem | +291 | **0** | −6 | **0** |
+
+**Righe 2 e 3 a delta zero a sm e lg.** Il set ha **un solo consumatore** (`cerca-risultati`,
+12 istanze): la correzione sulla main non tocca nient'altro — verificato col checksum delle
+196 altezze, che si sposta esattamente di 48×4 e di nient'altro.
+
+> **Il `Size=xs` qui è giusto per la ragione opposta a quella per cui era sbagliato prima.**
+> Sulla CTA del blocco 3 (primo giro) `Size=xs` produceva 36 a tutte le bande dove il kit
+> vuole la rampa 36·36·52·52, e la rampa la porta l'alias per modo. Qui il kit **vuole**
+> 36 costante, perché la classe è `.btn-xs` senza `.btn-responsive`. *La stessa scrittura è
+> il difetto in un punto e la correzione dieci centimetri più in là: a decidere è la classe,
+> non il componente.*
+
+## 3 · Il `−6` a md, e la coppia che si annulla a lg
+
+Resta un **−6 sul pannello a md e a lg**. A lg non si vede nel totale perché è compensato da
+un **+6 del titolo della card**, e la causa di quel +6 è ora nominata (§4). *Due difetti di
+segno opposto sulla stessa scatola danno un delta pulito a una banda e sbagliato all'altra:
+è la firma della coppia che si annulla, ed è il motivo per cui md e lg divergevano.*
+
+## 4 · Il `display-pop` è per BLOCCO, il pin di Figma è per PAGINA
+
+Il titolo delle card rende **42 in Figma e 36 nel kit** a lg. La causa non è `h3` contro `h2`,
+come avevo scritto prima di leggere la regola: `core.css:14393` dice
+
+```
+.display-pop *:is(.panel-cards-detailed, .panel-cards-detailed-bg, …) h2,
+.display-pop *:is(…) .h2 { font-size: 1.75rem; line-height: 2.625rem }
+```
+
+e `.h2` **matcha eccome** un `h3 class="h2"`. Il discriminante è l'antenato: in
+`cerca-risultati` **solo i blocchi 1 e 2 hanno `display-pop`**; i blocchi 3 e 4 sono
+`<div class="content">` nudi. In Figma invece `Typography Variant=pop` è pinnato **sul frame
+di pagina**, quindi vale per tutta la pagina.
+
+Prova controllata, stessa pagina e stesso `.display-pop` nominale: la card del **blocco 2**
+(dentro il blocco pop) rende **28/42** a lg, quelle del **blocco 3** rendono **24/36**.
+
+⚠ **E non basta pinnare `default` sul blocco 3**, perché dentro convivono due regole diverse:
+- `.content-heading` (il titolo «Risultati Correlati») è **28/42 a lg incondizionatamente** —
+  `core.css:14377` non è scopato a `.display-pop`;
+- il titolo della card è 28/42 **solo sotto `display-pop`**.
+
+Le due divergono a lg (42 contro 36) e in Figma usano **lo stesso stile `heading/medium`**,
+quindi nessun pin di modo può separarle. `heading/medium` modella correttamente il titolo
+*della card* (pop-condizionale, alias a `Typography Variant` nella sola colonna lg, come da
+regola del 13/08); a mancare è la rampa **incondizionata** di `.content-heading`.
+
+## Cosa resta, in ordine di grandezza
+
+| # | difetto | costo | |
+|---|---|---|---|
+| 1 | riga 1: Figma rende un **paragrafo** dove il kit ha una `.list-check` di **4 voci** (32·32·56·56 a xs, `li` con padding `4/0/4/24`, `ul` con margini 8/4) | −100 / −116 / −92 / −86 | contenuto |
+| 2 | riga 3: è una **copia della riga 2**; nel kit **non ha il `<picture>`** (275 a xs, 200×h da sm) | +291 a xs | serve un booleano `mostra-immagine` sulla card |
+| 3 | riga 4 (`Card/simple/icon`): manca la **CTA** — `.btn.btn-xs.btn-default` 36 costante dopo il `<p>` | −36 ×4 | booleano `CTA`, default `false` (10 include su 13 non ce l'hanno) |
+| 4 | titolo card: `display-pop` per blocco (§4) | +6 a lg | rampa incondizionata per `.content-heading` |
+| 5 | pannello a md e lg | −6 | da scomporre |
+| 6 | riga 5 CTA | −1 ×4 | residuo dichiarato (`.row.collapse` alta 1) |
+| 7 | blocco 2 e blocco 4 | +36/+36/−86/−38 e +20/+10/+2/+8 | non ancora aperti |
+
+**Su `Card/simple/icon`**: il kit ha 13 include `cards-default-icon-*`; **3 hanno un bottone**
+(00a uno, 02 tre, 09 due) e 10 no; **10 su 13 hanno il titolo come LINK**, 3 come TEXT. I due
+assi sono indipendenti — 00a ha titolo-link *e* bottone — quindi la CTA è un **booleano**, non
+un valore di `CTA-on-title`. Questa pagina è titolo TEXT + un bottone, cioè
+`CTA-on-title=false` + `CTA=true`, e oggi l'istanza è a `CTA-on-title=true`: **sbagliata due
+volte**.
