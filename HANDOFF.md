@@ -456,7 +456,7 @@ Unica eccezione: la **libreria icone** `wh4cIS4loTocyflgpCl1ce` è stata pubblic
 
 ### Code Connect
 
-**255 template** — 162 sulla libreria più 93 icone — con `tsc --noEmit`,
+**269 template** — 176 sulla libreria più 93 icone — con `tsc --noEmit`,
 `figma connect parse` e i tre controlli di accordo puliti, e **tutti e 255 i
 bersagli che risolvono sul file vivo**. Misurato il 14/08 (§8 per i comandi). I
 template **non sono mai stati pubblicati** con `send_code_connect_mappings`.
@@ -466,38 +466,33 @@ composizioni, non componenti, e in Figma sono diventati frame — la conversione
 avvenuta, e i 12 template di pagina sono stati rimossi il 14/08 perché puntavano
 a nodi che non esistono più. Vedi `code-connect/pagine/README.md`.
 
-#### Copertura: 14 componenti restano senza template, e due non devono averlo
+#### Copertura: chiusa — i 14 scritti, due ritirati
 
-Censite il 14/08 camminando l'albero di ogni page (`/v1/files/:key/nodes` senza
-`depth`): **181 fra componenti e set vivi**, di cui 5 su `.backup`. Il
-riallineamento ne ha coperti 17; **restano questi**, in ordine di quanto è
-pronta la misura kit-side.
+Censita il 14/08 camminando l'albero di ogni page (`/v1/files/:key/nodes` **senza
+`depth`**, che è la parte che conta: a `depth=6` nove componenti non comparivano):
+**181 fra componenti e set vivi**, di cui 5 su `.backup`. Erano 33 senza template;
+oggi sono **zero**.
 
-| Componente | node-id | Cosa manca per farlo |
-|---|---|---|
-| `Box summary/Default` | 11305:81027 | niente: descrizione completa, 4 famiglie |
-| `.building-blocks/table/row-cap` | 13761:702 | niente: è `table/row` `columns=4` con larghezze fisse |
-| `.atom/top-menu-action` | 13279:1441 | niente: misure e ancora già scritte |
-| `.atom/accordion-header/VOL/open/true` | 2448:21959 | niente |
-| `.atom/accordion-header/closed/lg` | 2448:21952 | niente |
-| `.building-blocks/drilldown/item` | 11316:81026 | markup in `drilldown-menu.html` |
-| `drilldown/layer` | 11317:464 | idem, più lo stato JS dei livelli |
-| `Offcanvas/Default` | 11315:81023 | markup in `right-side-offcanvas*.html` |
-| `header/cart-bar` | 11465:333 | chiuso in Figma il 01/08, mai mappato |
-| `.building-blocks/abstract-advantage` | 12415:18271 | 15 varianti, misure in `scratchpad/allineamento.json` |
-| `hero/intro` | 12357:2958 | 9 varianti + slot; il più grosso |
-| `.atoms/carousel-arrow` | 13465:5144 | **manca la descrizione**: è l'unico dei 33 senza ancora |
-| `.atom/animation-objgroup` | 13835:5270 | animazione `infinite`: va misurata a riposo |
-| `.pattern/password/requirements` | 2250:6420 | è una **vetrina di campioni**, non un componente: decidere se mapparla |
+Dei 33, **31 hanno avuto il loro template** e **due sono stati ritirati**: `OTP-item`
+(2403:17522) e `codice_OTP` (2403:17525) rendevano la stessa cosa di
+`.atom/input/OTP` (5111:88023) e `text-field/OTP` (5105:87947), che il template ce
+l'avevano già — e sono le loro stesse descrizioni a dirlo. Stanno ora nella sezione
+**«Deprecati»** (13970:5201, page Section, in coda alla fila) con la nota che spiega
+perché. Verificato prima di spostarli: l'unica istanza di `OTP-item` sta dentro
+`codice_OTP`, e tutte e 14 quelle di `codice_OTP` vivono dentro componenti
+`dialogs/*` che sono **ghost**.
 
-> **Due NON vanno mappati: sono doppioni.** `OTP-item` (2403:17522) e
-> `codice_OTP` (2403:17525) sulla sezione Captcha rendono la stessa cosa di
-> `.atom/input/OTP` (5111:88023) e `text-field/OTP` (5105:87947) sulla page
-> Input, che hanno già il loro template — e sono le loro stesse descrizioni a
-> dirlo. Scrivere un template per un doppione **lo legittima**: la voce giusta è
-> il ritiro in Figma, non la copertura in codice. È la regola bidirezionale
-> applicata al Code Connect: la copertura si misura su ciò che il kit rende, non
-> su quanti componenti Figma lo rappresentano.
+> **Scrivere un template per un doppione lo legittima.** La copertura si misura su
+> ciò che il **kit** rende, non su quanti componenti Figma lo rappresentano: la voce
+> giusta era il ritiro, non la riga di codice in più. È la regola bidirezionale
+> applicata al Code Connect.
+
+Due voci restano aperte **sul modello, non sulla copertura**:
+`.atoms/carousel-arrow` disegna una freccia con **raggio 4 a xs** su un carosello e
+36 su tutti gli altri della stessa pagina (misurato — va deciso se il quadrato sia
+voluto); e `.pattern/password/requirements` è una **vetrina di campioni**, non un
+componente riusabile: il template c'è, ma la voce giusta potrebbe essere ritirarla e
+tenere solo `password/requirement`.
 
 Due componenti hanno template ma sono **ghost** — risolvono per id, non stanno
 su nessuna page: `abstract/profilo-PosteId` (3000:36060) e `nav-posteID`

@@ -22,6 +22,16 @@ const controlLabel = instance.getEnum('versus', {
   forwards: 'Prossima pagina',
 })
 
+// Lo stato. `pagination-disabled` sta sull'<a>, non sul <li>
+// (`.pagination > li > a.pagination-disabled`, core.css 11489-11499: testo
+// #909194 e `cursor: not-allowed`), ed è lo stato del controllo «precedente»
+// alla prima pagina. Vedi DIVERGENZE punto 3, ora chiuso.
+const state = instance.getEnum('state', {
+  default: 'default',
+  disabled: 'disabled',
+})
+const isDisabled = state === 'disabled'
+
 // Le virgolette caporali sono il glifo che il kit usa come freccia. Sono
 // `aria-hidden` perché il nome accessibile lo dà l'`aria-label` sull'<a>.
 const glyph = instance.getEnum('versus', {
@@ -41,19 +51,23 @@ const glyph = instance.getEnum('versus', {
 //    `.pagination-first` e `.pagination-last` con le etichette testuali "Prima" e
 //    "Ultima" (righe 1137-1143 e 1162-1168), nascosti con `class="hide"` sul
 //    <li>. La variante `versus` ha solo due valori: servono `first` e `last`.
-// 3) LO STATO DISABILITATO NON È MODELLATO. Alla prima pagina il controllo
-//    "precedente" va disattivato: il DLS ha `.pagination-disabled` ma in Figma
-//    non c'è nessuna property. Serve una BOOLEAN `disabled`.
+// 3) ~~LO STATO DISABILITATO NON È MODELLATO~~ CHIUSO. L'asse `state`
+//    (`default | disabled`) c'è, e da oggi il template lo legge: la property
+//    esisteva già e questa riga di divergenza era diventata falsa senza che
+//    nessuno se ne accorgesse — leggere MENO di quanto il componente dichiara
+//    non produce nessun errore. Resta il difetto del kit: `pagination-disabled`
+//    è solo vernice, l'`<a href="#">` rimane focalizzabile e cliccabile, e non
+//    porta né `disabled` né `aria-disabled`.
 // 4) `tabindex="-1"` SULLO SPAN è nel kit ma è inutile: uno `<span>` non è
 //    focalizzabile e l'attributo non fa nulla. Lo riproduco per fedeltà, ma
 //    andrebbe tolto dal kit.
 // 5) `versus` è un nome poco chiaro (e non è una parola italiana né inglese
 //    d'uso): meglio `direction`.
 export default {
-  example: figma.code`<li><a title="${controlLabel}" href="#" aria-label="${controlLabel}" class="${controlClass}"><span aria-hidden="true" tabindex="-1">${glyph}</span></a></li>`,
+  example: figma.code`<li><a title="${controlLabel}" href="#" aria-label="${controlLabel}" class="${controlClass}${isDisabled ? ' pagination-disabled' : ''}"><span aria-hidden="true" tabindex="-1">${glyph}</span></a></li>`,
   id: 'atom-pagination-control',
   metadata: {
     nestable: true,
-    props: { direction: controlClass },
+    props: { direction: controlClass, state, disabled: isDisabled },
   },
 }

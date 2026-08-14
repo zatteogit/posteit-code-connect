@@ -10,6 +10,18 @@
 // kit, `core.css:6677`) e i tre `content-pattern` degli abstract, che sono la
 // sagoma azzurra segnalata dall'utente il 13/08.
 //
+// ⚠ DUE FALSI POSITIVI NOTI, e vanno tolti prima di leggere l'elenco.
+// 1) LETTURA INDIRETTA. Un template può leggere le property con un helper —
+//    `function swapName(p) { return instance.getInstanceSwap(p) }` in
+//    `pattern-card-appointment-office` — e allora l'argomento non è una
+//    stringa letterale e la regex non lo vede. Accusava tre `Icon N Type` già
+//    lette. Rimedio: se il file contiene un getter sul ricevente con argomento
+//    NON letterale, il file si dichiara «a lettura indiretta» e non si accusa —
+//    meglio un silenzio dichiarato che tre righe false.
+// 2) LETTURA SUL FIGLIO. `card-trendy-stretch` non legge il proprio `theme`:
+//    lo prende dai `metadata.props` dell'istanza figlia, che è la fonte unica.
+//    Questo il controllo non lo distingue, e resta da leggere a mano.
+//
 // ⚠ NON OGNI RIGA È UN DIFETTO, e questo controllo non può deciderlo. Ci sono
 // property che un template HTML non ha modo di rendere — `Focus Ring` è la
 // pseudo-classe `:focus`, non una classe — e vanno lasciate stare. Per questo
@@ -55,6 +67,7 @@ function senzaCommenti(src) {
 
 let totale = 0
 const righe = []
+const indiretti = []
 
 for (const file of walk(CC)) {
   const raw = readFileSync(file, 'utf8')
@@ -77,6 +90,15 @@ for (const file of walk(CC)) {
   let m
   while ((m = re.exec(src))) lette.add(m[1])
 
+  // lettura indiretta: getter sul ricevente con argomento non letterale
+  const reIndiretta = new RegExp(
+    `\\b${self}\\.get(?:String|Boolean|Enum|InstanceSwap|Slot|PropertyValue)\\s*\\(\\s*[^'"\\s)]`,
+  )
+  if (reIndiretta.test(src)) {
+    indiretti.push(relative(ROOT, file))
+    continue
+  }
+
   // le property omonime con id diversi si contano una volta sola: la
   // duplicazione e' un difetto del set, non del template, e ha un suo rigo
   const nomi = [...new Set(Object.keys(nodo.props).map((k) => k.split('#')[0]))]
@@ -91,4 +113,6 @@ for (const r of righe) {
   console.log(`${r.file}\n    ${r.nome} — non lette: ${r.nonLette.join(', ')}`)
 }
 console.log(`\nproperty dichiarate e mai lette: ${totale}, su ${righe.length} template.`)
+if (indiretti.length)
+  console.log(`saltati per lettura indiretta (helper con argomento variabile): ${indiretti.length} — ${indiretti.join(', ')}`)
 console.log('Censimento, non cancello: va letto a mano. Vedi la nota in testa al file.')
