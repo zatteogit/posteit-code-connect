@@ -2849,3 +2849,66 @@ di banda **non sono simmetrici**: `-xs` è `@media (max-width: 767px)` — solo 
 `-sm`/`-md`/`-lg` sono `min-width`, quindi cascatano. Nelle 50 pagine: 72 usi, e **35 su 72 sono
 `-not`**, cioè assenza. In Figma sono stroke per lato con presenza per banda: nessun valore
 nuovo da creare, solo da applicare quando tocca alle famiglie che li usano.
+
+## Un pezzo mancante può essere una variante sbagliata (14/08, `cerca-risultati`)
+
+Σ **703 → 202**, blocco 3 a **delta 0 a xs, sm e md**. Diario in
+`scratchpad/schermata-cerca-risultati.md`. Delle quattro voci di backlog aperte, **tre
+descrivevano il difetto sbagliato**.
+
+> **Prima di costruire un pezzo che «manca», guarda se la famiglia ce l'ha già in un'altra
+> variante.** Il backlog chiedeva un booleano `CTA` nuovo su `Card/simple/icon` perché la
+> card era −36 su quattro bande. La CTA c'era: stava sulle varianti `CTA-on-title=false`, e
+> la pagina era montata su `true` — dove nel kit il titolo *è* il link e il bottone non
+> esiste. Costruire il booleano avrebbe aggiunto un **secondo portatore della stessa
+> presenza**, che è la firma già pagata su `Icon Type`.
+
+> **Un `−6` che compare a una banda sola e sparisce a quella dopo è un clamp, non un
+> valore.** `.panel-cards-detailed-bg.mode-stretch { min-height: 200px }` (`core.css:9236`,
+> **senza media query**) porta a 200 un contenuto che a md e lg ne chiede 194; a sm il
+> contenuto ne chiede 218 e il clamp non morde. Quindi il difetto era invisibile proprio
+> dove si guarda per primo — e a **lg** era invisibile due volte, perché il `+6` del titolo
+> `display-pop` lo compensava al centesimo. *Un clamp mancante e una coppia che si annulla
+> producono insieme un residuo che cambia segno senza cambiare causa.*
+
+> **Spegnere un nodo non è togliere l'elemento: in CSS lo spazio può restare.**
+> `.panel-cards-detailed-bg.mode-stretch .panel-wrap-right` è `calc(100% − 200px)` **anche
+> nelle card senza `<picture>`** — misurato: `panel-wrap` 518 a 768 e 938 a 1200, identico
+> con e senza immagine. In un auto-layout orizzontale un figlio invisibile non occupa
+> spazio, quindi il booleano ha portato la riga a **218 contro i 242 del kit**: giusta a xs,
+> sbagliata a sm. Il portatore va su un **figlio** di un contenitore a larghezza fissa che
+> resta. A xs, dove l'immagine è in flusso *sopra* il testo, va invece tolta davvero: le due
+> varianti portano il riferimento a **due profondità diverse**, e la ragione sta scritta
+> nella descrizione del set.
+
+> **Il contenuto di uno SLOT chiede le due trappole insieme.** `componentProperties` su una
+> voce raggiunta camminando fallisce con «Node not found»; ri-risolvendo con
+> `getNodeByIdAsync(nodo.id)` si scrive la **prima** e le altre smettono di risolvere —
+> perché una scrittura dentro un'istanza annidata **rigenera gli id dei fratelli**. Si
+> ricammina da capo *per ogni voce*: *ricamminare per trovare, ri-risolvere per usare*, e
+> tutte e due a ogni giro.
+
+Fatti del kit da non ri-derivare: a xs **non c'è spazio** fra `<picture>` e `.panel-wrap`
+(275 + 324 + 2 di bordo = 601, il pannello misurato) — il gap 16 di Figma valeva **+16 su
+ogni card della famiglia**; `.panel-cards .btn` azzera solo il `margin-bottom`
+(`core.css:9112`) e il `margin-top: 8` viene **unicamente** da `.btn-container .btn`
+(`:9118`), quindi una card senza `.btn-container` ha il bottone a margine **zero**;
+`.content-heading` è **28/42 a lg incondizionatamente** (`:14377`, selettore *non* scopato a
+`.display-pop`) mentre il titolo della card lo è **solo sotto `display-pop`** (`:14393`) — e
+in Figma le due usano lo stesso stile `heading/medium`, quindi nessun pin di modo le separa.
+
+### Due strumenti che perdevano un dato senza fallire
+
+- **`dump_altezze.js` ha perso `menu` per intero senza che `monche` se ne accorgesse**: una
+  schermata che sparisce tutta non è *monca*, è *assente*, e la guardia guardava solo le
+  bande incomplete. Aggiunta la guardia sul **totale atteso** (196 finché `menu` sta fuori
+  dalla page) e la somma delle altezze nel risultato. *Una guardia sulla forma non copre
+  l'assenza: serve anche il conto.*
+- **`monta_altezze.py` ora dichiara i valori riportati.** Le schermate fuori dalla page
+  tengono i numeri dell'ultima base e lo **stampano**; se non sono recuperabili, si rifiuta.
+  Un numero riportato senza dire da dove viene è peggio di un numero mancante.
+- **E una sonda scopata alla pagina invece che al blocco misura l'oggetto sbagliato senza
+  errore**: `querySelector('.panel-cards-detailed-bg')` pescava la card del **blocco 2**, che
+  è `display-pop`, e restituiva 28/42 e voci 18/26 — cioè proprio il difetto in esame, letto
+  su un altro oggetto. Il segnale che l'ha smascherata è stato un'**altezza incoerente col
+  totale** (352 dove la riga misura 318), non il colore del numero.
