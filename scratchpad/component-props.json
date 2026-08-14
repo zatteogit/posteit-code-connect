@@ -687,6 +687,9 @@
     "type"
    ],
    "3514:49867": [],
+   "13803:5119": [
+    "pattern"
+   ],
    "11777:62": [
     "asset",
     "preview",
@@ -783,6 +786,26 @@
     "p#6290:0",
     "breakpoint",
     "picture-position"
+   ],
+   "12579:46": [
+    "Label#12579:0",
+    "tipo"
+   ],
+   "12580:40": [
+    "Contenuto#12580:0"
+   ],
+   "12580:43": [
+    "Wrap#12580:1"
+   ],
+   "12580:47": [
+    "Intestazione#12580:2",
+    "Contenuto#12580:3",
+    "Footer#12580:4",
+    "mostra-skip-link#12580:5",
+    "mostra-sfondo#12890:0"
+   ],
+   "12890:116781": [
+    "pattern"
    ]
   },
   "wh4cIS4loTocyflgpCl1ce": {

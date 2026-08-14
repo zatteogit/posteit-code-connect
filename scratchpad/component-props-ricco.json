@@ -3210,6 +3210,19 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "13803:5119": {
+   "name": ".atom/content-pattern",
+   "type": "COMPONENT_SET",
+   "props": {
+    "pattern": {
+     "type": "VARIANT",
+     "options": [
+      "01",
+      "02"
+     ]
+    }
+   }
+  },
   "11777:62": {
    "name": ".atom/pill-showcase/image",
    "type": "COMPONENT_SET",
@@ -3680,6 +3693,83 @@
      "options": [
       "left",
       "right"
+     ]
+    }
+   }
+  },
+  "12579:46": {
+   "name": ".atom/skip-link",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Label#12579:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "tipo": {
+     "type": "VARIANT",
+     "options": [
+      "link",
+      "azione"
+     ]
+    }
+   }
+  },
+  "12580:40": {
+   "name": "layout/content-wrap",
+   "type": "COMPONENT",
+   "props": {
+    "Contenuto#12580:0": {
+     "type": "SLOT",
+     "options": null
+    }
+   }
+  },
+  "12580:43": {
+   "name": "layout/content",
+   "type": "COMPONENT",
+   "props": {
+    "Wrap#12580:1": {
+     "type": "SLOT",
+     "options": null
+    }
+   }
+  },
+  "12580:47": {
+   "name": "layout/page-shell",
+   "type": "COMPONENT",
+   "props": {
+    "Intestazione#12580:2": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Contenuto#12580:3": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Footer#12580:4": {
+     "type": "SLOT",
+     "options": null
+    },
+    "mostra-skip-link#12580:5": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "mostra-sfondo#12890:0": {
+     "type": "BOOLEAN",
+     "options": null
+    }
+   }
+  },
+  "12890:116781": {
+   "name": ".pattern/page-background",
+   "type": "COMPONENT_SET",
+   "props": {
+    "pattern": {
+     "type": "VARIANT",
+     "options": [
+      "simple-01",
+      "full-01",
+      "bottom-02"
      ]
     }
    }
