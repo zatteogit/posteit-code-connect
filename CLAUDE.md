@@ -2491,7 +2491,7 @@ e' un `table-row` con `price-value` 36px/**34** (40 a lg) e supvalue/currency 20
 
 ## `b04` e `b05` chiuse, e il compensatore che era un clamp (14/08)
 
-Diciassettesima e diciottesima schermata a Σ0, il kit al pixel alle quattro bande
+Sedicesima e diciassettesima schermata a Σ0, il kit al pixel alle quattro bande
 (`b04` 2135 · 1743 · 1919,1875 · 1960; `b05` 2039 · 1697 · 1919,1875 · 1946). Cancello:
 **193 frame fermi, 3 mossi**. Fatti del kit da non ri-derivare: `.abstract-wrap` ha
 **`min-height` 290 a sm·md e 356 a lg**, e `auto` a xs; `.advantage-detail-spec-boxed` misura
@@ -2523,3 +2523,28 @@ e' un `<p class="fs-extrasmall … mt-1 mt-sm-2">` alto 18, con margini 4/8 a xs
 > qualcun altro sta scrivendo non e' un censimento* — vale per Figma come per una cartella.
 > Rimedio: la guardia sul **totale atteso**, che si rifiuta invece di riportare un numero
 > plausibile.
+
+## La tavola di stato si rigenera, e il conteggio delle righe non la verifica (14/08)
+
+Direttiva dell'utente: **la tavola Figma `STATO — ciclo per schermata` va aggiornata sempre.**
+`PIANO-SCHERMATE.md` lo diceva gia' («lo stato vive in due posti che devono coincidere, e se
+divergono ha ragione la tavola: e' quella che si vede aprendo il file») ed era rimasta ferma
+di due giri, con i Sigma di schermate nel frattempo chiuse. Ora la si rigenera con
+`tools/gate/tavola_stato.py`, che prende i numeri da `classifica.py` e tiene a mano **solo lo
+stato**, che e' un giudizio.
+
+> **Contare i `\n` di una colonna e' la quantita' che la scrittura conserva per costruzione:
+> non puo' fallire.** La prima scrittura aveva 50 righe in tutte e quattro le colonne e la
+> tavola era comunque sbagliata — i delta lunghi **andavano a capo** dentro una colonna larga
+> 220, quindi le righe *rese* non erano piu' 50 e da `cerca-spedizioni` in giu' nome, delta e
+> Sigma appartenevano a schermate diverse. La verifica che serviva era **lo screenshot**, e
+> l'ha trovato in un colpo. *Quando una guardia confronta il prima e il dopo di una quantita'
+> che il metodo non puo' cambiare, non e' una guardia.*
+
+> **Un testo che va a capo non e' un difetto di testo: e' una colonna troppo stretta.** Il
+> rimedio e' `textAutoResize = 'WIDTH_AND_HEIGHT'` sulla colonna e la stessa larghezza
+> sull'intestazione — non accorciare i numeri, che sono il dato.
+
+> E dopo ogni scrittura sulla tavola, il **gate di igiene della sezione**: `[minY, w−maxX,
+> h−maxY, minX]` tutti a 80. Qui il margine inferiore era sceso a 60 perche' il cappello e'
+> cresciuto di una riga.
