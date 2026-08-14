@@ -1410,6 +1410,22 @@
     }
    }
   },
+  "2250:6420": {
+   "name": ".pattern/password/requirements",
+   "type": "COMPONENT_SET",
+   "props": {
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "lg",
+      "md",
+      "sm",
+      "xs",
+      "all"
+     ]
+    }
+   }
+  },
   "10718:165": {
    "name": "Tile/Default",
    "type": "COMPONENT_SET",
@@ -3493,6 +3509,19 @@
     }
    }
   },
+  "13835:5270": {
+   "name": ".atom/animation-objgroup",
+   "type": "COMPONENT_SET",
+   "props": {
+    "gruppo": {
+     "type": "VARIANT",
+     "options": [
+      "01",
+      "02"
+     ]
+    }
+   }
+  },
   "3514:49867": {
    "name": ".atom/carousel-servizio/sm-xs",
    "type": "COMPONENT",
@@ -3580,6 +3609,27 @@
      "options": [
       "top",
       "main"
+     ]
+    }
+   }
+  },
+  "13465:5144": {
+   "name": ".atoms/carousel-arrow",
+   "type": "COMPONENT_SET",
+   "props": {
+    "direction": {
+     "type": "VARIANT",
+     "options": [
+      "previous",
+      "next"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "hover",
+      "disabled"
      ]
     }
    }
