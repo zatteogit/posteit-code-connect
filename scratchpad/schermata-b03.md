@@ -161,11 +161,41 @@ Misure kit già fatte, da non ri-derivare (`padding-top: 16` dall'utility `pt-3`
 > vivono nella riga). Il totale torna solo tenendone conto — e il `margin-bottom` finale
 > conta perché `.row` ha il clearfix di Bootstrap.
 
-Figma dà invece **quattro righe da 48** (`type=1-row`, `2-row`, `price`, `1-row`) più un
+Figma dà invece **quattro righe da 48** (`type=1-row`, `2-row`, `price`, `1-row`) con `gap 8`
+e `padY 0/8` — cioè **16 fra una riga e l'altra, dove il kit ne ha 0** — più un
 `btn-container`: la nota `p.fs-extrasmall` è modellata come se fosse una quarta riga di
 specifica, e le tre righe vere sono tutte alte uguale dove il kit le dà **46 / 59 / 50**.
-È lavoro di **tier componente** (`.building-blocks/abstract-advantage`, `template=tabella`)
-e tocca anche **`a03`**, che usa lo stesso template: va fatto misurando le due pagine insieme.
+
+### Le tre righe, misurate dentro (e sono invarianti alle quattro bande)
+
+`.advantage-detail-spec` porta `px-1 py-2` → padding **8/4/8/4**, e dentro un
+`.flex.justify-content-between`:
+
+| tipo | contenuto del flex | flex | spec |
+|---|---|---|---|
+| `1-row` | due `.abstract-advantage-list-item`, una riga da 24 ciascuno | 24 | **46** |
+| `2-row` | a destra `span.block` 24 + `span.fs-extrasmall.block` **18** (12/18) | 42 | **59** |
+| `price` | a destra un `.clearfix` con due `inline-block pull-left` (il secondo alto 34, `me-3` = 16 di margine sul primo) | 34 | **50** |
+
+> Il **corpo** dei `.abstract-advantage-list-item` cambia col breakpoint (16 a xs, **20** da
+> lg) ma l'**interlinea resta 24**: le scatole non si muovono. È il caso opposto a quello di
+> `.list-check` del giro `a01`, dove un corpo sbagliato costava righe — qui non costa niente,
+> e per questo il difetto delle tre righe è **identico alle quattro bande**.
+
+### Il bersaglio, banda per banda
+
+| banda | `Righe` (3 spec + nota) | `btn-container` | riga | + `pt-3` |
+|---|---|---|---|---|
+| xs | 155 + 4 + 36 = **195** | 16 + 104 + 8 = **128** | 323 | **339** |
+| sm | 155 + 52 = **207** | 16 + 52 = **68** | 275 | **291** |
+| md · lg | 155 + 52 = **207** | 16 + 68 = **84** | 291 | **307** |
+
+Oggi Figma dà `Righe` **216** a tutte le bande e `btn-container` **76** a xs / **84** da sm:
+a md e lg **il bottone è già giusto**, e tutto il residuo è nelle righe.
+
+È lavoro di **tier componente** (`.building-blocks/abstract-advantage`, `template=tabella` ×
+`breakpoint`) e tocca anche **`a03`**, che usa lo stesso template: va fatto misurando le due
+pagine insieme, perché una correzione sul componente le muove tutte e due.
 
 ---
 
