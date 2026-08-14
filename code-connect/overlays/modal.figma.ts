@@ -10,8 +10,17 @@ const instance = figma.selectedInstance
 //
 // Nel kit è `.modal.fade > .modal-dialog > .modal-content` con header, body e
 // footer (pills-light-genericform-modal.html righe 46-72).
+//
+// ATTENZIONE — varianti breakpoint. Il set le ha tutte e quattro, e il markup
+// non cambia con nessuna: l'unica proprietà che si muove col breakpoint è
+// l'ombra (`0 3px 9px` a xs, `0 5px 15px` da 768 — vedi il punto 7 più sotto),
+// che è CSS sullo stesso markup. Tutti i valori mappano quindi a stringa vuota
+// — mappati TUTTI, così nessuno resta `undefined` — e la property resta
+// esposta in metadata.props.
 const breakpoint = instance.getEnum('breakpoint', {
+  lg: '',
   md: '',
+  sm: '',
   xs: '',
 })
 

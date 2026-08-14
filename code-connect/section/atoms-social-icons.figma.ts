@@ -26,6 +26,9 @@ const spriteId = instance.getEnum('social-media', {
   // Maiuscola voluta: nello sprite il simbolo è `504a-Instagram-c` — vedi
   // DIVERGENZE punto 2.
   instagram: '504a-Instagram-c',
+  // `mail` non è della serie 500: nello sprite è `083a-mail-m` — vedi
+  // DIVERGENZE punto 6.
+  mail: '083a-mail-m',
 })
 
 const socialName = instance.getEnum('social-media', {
@@ -34,7 +37,22 @@ const socialName = instance.getEnum('social-media', {
   youtube: 'YouTube',
   linkedin: 'Linkedin',
   instagram: 'Instagram',
+  mail: 'Mail',
 })
+
+// `mail` esiste in UNA sola delle due barre — vedi DIVERGENZE punto 6 — e in
+// quella barra cambiano tre cose: il verbo del `title`, il testo `sr-only`
+// («via Mail», non «Mail») e soprattutto l'href, che è un `mailto:` col corpo
+// precompilato. Un canale non si «visita» via mail: emettere qui la formula del
+// footer produrrebbe markup che nel kit non esiste.
+const isMail = socialName === 'Mail'
+const linkTitle = isMail
+  ? 'Condividi via Mail, in una nuova finestra del browser'
+  : `Visita il nostro canale ${socialName}, in una nuova finestra del browser`
+const href = isMail
+  ? 'mailto:?subject=PosteItaliane&amp;body=Guarda%20questa%20pagina:%20http://www.poste.it&amp;title=Condividi%20via%20mail'
+  : '#'
+const srText = isMail ? 'via Mail' : socialName
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 
@@ -64,8 +82,20 @@ const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 // 5) `target="_blank"` senza `rel="noopener"`: il kit lo omette su tutti e
 //    quattro i link. Aggiungo `rel="noopener noreferrer"`, che è la forma sicura,
 //    e segnalo che va aggiunto anche al kit.
+// 6) IL COMPONENTE COPRE DUE BARRE DIVERSE, e il nome dice solo la prima. Nel
+//    kit lo stesso markup serve la barra del FOOTER
+//    (`includes-da/footer/footer-content-main.html`: facebook, instagram,
+//    twitter, youtube, linkedin — «Visita il nostro canale X», href al profilo)
+//    e la barra CONDIVIDI (`includes-da/object/pills-light-content-social.html`:
+//    facebook, twitter, linkedin, mail — «Condividi via X», href allo sharer o
+//    `mailto:`). `mail` appartiene alla sola seconda, ed è per questo che porta
+//    un id di un'altra serie dello sprite (`083a-mail-m`, `-m` e non `-c`).
+//    Le due liste non coincidono in nessuna direzione: il footer ha instagram e
+//    youtube che condividi non ha, condividi ha mail che il footer non ha. In
+//    Figma manca l'asse che le distingue — finché non c'è, il template deduce
+//    il contesto dal solo valore che lo rivela.
 export default {
-  example: figma.code`<li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale ${socialName}, in una nuova finestra del browser" href="#" target="_blank" rel="noopener noreferrer"><svg focusable="false"><title>${socialName}, link esterno si apre in una nuova finestra del browser</title><use xlink:href="${SPRITE}#${spriteId}" href="${SPRITE}#${spriteId}"></use></svg><span class="sr-only">${socialName}</span></a></span></li>`,
+  example: figma.code`<li><span class="icon icon-round icon-round-blue"><a title="${linkTitle}" href="${href}" target="_blank" rel="noopener noreferrer"><svg focusable="false"><title>${socialName}, link esterno si apre in una nuova finestra del browser</title><use xlink:href="${SPRITE}#${spriteId}" href="${SPRITE}#${spriteId}"></use></svg><span class="sr-only">${srText}</span></a></span></li>`,
   id: 'atoms-social-icons',
   metadata: {
     nestable: true,

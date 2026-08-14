@@ -43,8 +43,21 @@ if (icon && icon.type === 'INSTANCE') {
 // non può dire «FILL solo sotto 768» — la sizing mode non si lega a un modo —
 // quindi il pieno lo dichiara chi compone, mettendo l'istanza a FILL nelle
 // board xs, e questa property serve a **emettere la classe**.
-// Nel kit: 14 occorrenze di produzione, 13 delle quali su `button`.
-const fullWidthAtXs = instance.getBoolean('Full Width At Xs')
+// Nel kit: 14 occorrenze di produzione su 8 file, 13 delle quali su `button`.
+//
+// ⚠ LA PROPERTY NON C'È PIÙ SUL SET — riallineamento del 14/08. Il set dichiara
+// oggi `Label Text`, `Has Icon`, `Icon Type`, `Is Link`, `Truncate Label`,
+// `Focus Ring`, `Size`, `Type`, `State`: il gemello `Truncate Label` è
+// sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un valore
+// falso: la classe `btn-xs-expand` non veniva emessa MAI, e il difetto non si
+// vedeva perché il markup restava valido — semplicemente senza il pieno a xs.
+// È lo stesso silenzio del `getEnum('state', …)` della testata (05/08), con la
+// differenza che qui il ramo perso non è mezzo componente ma un modificatore.
+// La correzione è in Figma, non qui: la property va rimessa come BOOLEAN non
+// visiva, perché il kit la usa e Figma non sa dire «FILL solo sotto 768».
+// Finché non torna, non la leggo: un `getBoolean` su una property inesistente
+// è una riga che promette un ramo che non può accendersi.
+const fullWidthAtXs = false
 
 // `btn-ellipsis` (`core.css:9990`) è `max-width: 100%` + `overflow: hidden` +
 // `text-overflow: ellipsis`. Misurato in un contenitore da 200px: senza la

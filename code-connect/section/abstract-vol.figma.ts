@@ -24,12 +24,14 @@ const isOpen = instance.getEnum('accordion', {
   open: true,
 })
 
-// Tutti e quattro i valori sono mappati a stringa vuota: nel kit il responsive
-// è fatto dalle media query, non da classi sul contenitore. La variante Figma
-// non è però ridondante — è ciò che fissa il modo della collection Breakpoint,
-// cioè il meccanismo con cui i token responsive entrano nel componente.
+// Tutti i valori sono mappati a stringa vuota: nel kit il responsive è fatto
+// dalle media query, non da classi sul contenitore. La variante Figma non è
+// però ridondante — è ciò che fissa il modo della collection Breakpoint, cioè
+// il meccanismo con cui i token responsive entrano nel componente.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è ora `xs | sm | md` (giro del 06/08
+// sugli assi responsive). Con la cascata Bootstrap `md` vale md-lg: `lg` era
+// una chiave morta, nessuna istanza la risolve.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
   md: '',
   sm: '',
   xs: '',

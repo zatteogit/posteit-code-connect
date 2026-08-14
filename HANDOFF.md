@@ -884,20 +884,35 @@ E due cose che non sono trappole ma limiti da conoscere:
 Verifiche da rieseguire dopo ogni modifica ai template:
 
 ```
-npm install                 # senza node_modules il secondo comando non esiste
+npm install                                            # senza node_modules `parse` non esiste
+FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs   # PRIMO: rilegge Figma
 npx tsc --noEmit
 npx figma connect parse
 node tools/check_template_props.mjs scratchpad/component-props.json
+node tools/check_template_enums.mjs
+node tools/check_template_props_unread.mjs             # censimento, non cancello
 ```
 
-Il terzo comando è nuovo del 05/08 e copre un buco che i primi due non vedono: confronta le
-property **lette** dai template con quelle **dichiarate** dai componenti. Il secondo termine
-del confronto sta in Figma, quindi va rigenerato con `tools/dump_component_props.js` (da
-incollare in `use_figma`) quando i componenti cambiano.
+I primi due comandi guardano la **forma** del codice; gli ultimi tre il suo **accordo con
+Figma**, e ognuno vede un difetto che gli altri non vedono:
 
-**256** template, nessun errore, nessun `node-id` duplicato — misurato l'08/08.
-(Prima qui c'era «261», e prima ancora «271» mai verificato: il numero va **riletto**, non
-copiato. `parse` li conta fra questo file e la libreria icone `wh4cIS4loTocyflgpCl1ce`.)
+| controllo | trova | come fallisce il difetto che trova |
+|---|---|---|
+| `check_template_props` | property **lette e non dichiarate** | `undefined` → markup rotto |
+| `check_template_enums` | valori di variante **non mappati**, chiavi **morte**, metodo sbagliato per il tipo | `undefined` → markup mutilato, **in silenzio** |
+| `check_template_props_unread` | property **dichiarate e mai lette** | non fallisce affatto: il codice ignora una capacità del componente |
+
+Il secondo termine del confronto sta in Figma, quindi il dump va **rigenerato prima** di
+ogni giro. Dal 14/08 lo fa `tools/dump_component_props_rest.mjs` via REST (serve un token di
+sola lettura in `FIGMA_TOKEN`), che ha sostituito il copia-incolla di
+`tools/dump_component_props.js` dentro `use_figma`: **finché rigenerare costava un plugin e
+un incolla, il modo più comodo di eseguire il controllo era eseguirlo sui numeri di ieri**,
+che è esattamente il difetto contro cui il controllo esiste.
+
+**256** template, nessun errore, nessun `node-id` duplicato, nessun drift di enum —
+misurato il **14/08**. (Prima qui c'era «261», e prima ancora «271» mai verificato: il
+numero va **riletto**, non copiato. `parse` li conta fra questo file e la libreria icone
+`wh4cIS4loTocyflgpCl1ce`.)
 
 ⚠ **Il gate va eseguito, non citato.** Il 05/08 `tsc` dava **10 errori** rimasti dal ritiro
 degli atomi del 01/08, mentre questa riga prometteva «nessun errore» da giorni. Serve anche

@@ -34,7 +34,13 @@ const isDisabled = instance.getEnum('state', {
 // con il SEGNO grigio (vince il disabled) e l'ETICHETTA rossa. Il rosso del testo
 // non è una regola di `.form-check`: è `.has-error .control-label`
 // (core.css:5027 → 5035-5037), e arriva solo perché il <label> porta quella classe.
-const hasError = instance.getBoolean('error')
+// `error` è una VARIANT con i valori stringa `true`/`false`, non un BOOLEAN:
+// va letta con `getEnum` come le sorelle `selected` e `state`. Con `getBoolean`
+// il valore non arriva, e la classe `has-error` non veniva mai emessa.
+const hasError = instance.getEnum('error', {
+  false: false,
+  true: true,
+})
 const feedbackClass = hasError ? 'has-error' : ''
 
 // Il controllo è un figlio già mappato: lo risolvo per id Code Connect invece di

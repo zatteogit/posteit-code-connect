@@ -20,12 +20,23 @@ const hasHeadPill = instance.getBoolean('has-head-pill')
 // ATTENZIONE — varianti breakpoint.
 // Il responsive è tutto nelle utility già presenti nel markup
 // (`flex flex-xs-column align-items-xs-stretch align-items-center` sulla riga,
-// `col-sm-7` / `col-sm-5` sulle due colonne). Il markup è lo stesso nei quattro
-// breakpoint: tutti i valori mappano a stringa vuota — mappati TUTTI, così
-// nessuno resta `undefined` — e la property resta esposta in metadata.props.
+// `col-sm-7` / `col-sm-5` sulle due colonne). Il markup è lo stesso in tutte le
+// bande: tutti i valori mappano a stringa vuota — mappati TUTTI, così nessuno
+// resta `undefined` — e la property resta esposta in metadata.props.
+//
+// I VALORI SONO SEI, NON QUATTRO, e i due in più non sono due bande in più.
+// Misurato sul set: `sm` 818×442 e `sm-wide` 991×442, `md` 1042×507 e
+// `md-wide` 1199×507 — cambia SOLO la larghezza, l'altezza e i figli sono
+// identici, e 991 e 1199 sono i bordi superiori delle rispettive bande
+// (md parte a 992, lg a 1200). Sono cioè due campioni di larghezza della
+// STESSA banda, non due breakpoint: il pannello dell'hero è fluido e Figma non
+// sa esprimerlo, quindi il set porta gli estremi. Nessuno dei due ha una
+// controparte nel markup — vedi DIVERGENZE punto 8.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
+  'md-wide': '',
   md: '',
+  'sm-wide': '',
   sm: '',
   xs: '',
 })
@@ -84,6 +95,13 @@ const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580
 //    senza Code Connect. Nel kit la CTA è
 //    `<a class="btn btn-responsive btn-primary">`, cioè `button/default/on-light`
 //    di questo file. Va sostituito.
+// 8) `sm-wide` E `md-wide` NON SONO BREAKPOINT, e il nome non lo dice. Sono la
+//    larghezza massima della banda che porta lo stesso nome senza suffisso
+//    (991 per sm, 1199 per md — misurato sul set, con altezza e figli identici
+//    al gemello). Servono perché il pannello è fluido e una variante Figma ha
+//    una larghezza sola, ma stanno sullo STESSO asse dei breakpoint veri: chi
+//    legge il set conta sei bande dove il CSS ne ha quattro. O diventano un
+//    asse proprio (`larghezza = min | max`), o il suffisso va reso esplicito.
 export default {
   example: figma.code`
     <div class="hero-h-scroll-element">
