@@ -456,14 +456,59 @@ Unica eccezione: la **libreria icone** `wh4cIS4loTocyflgpCl1ce` è stata pubblic
 
 ### Code Connect
 
-**271 template**, `tsc --noEmit` e `figma connect parse` puliti (4 rimossi il
-30/07 insieme ai primi set di pagina convertiti e cancellati). Le sei page di
-libreria sono complete (166/166 componenti), più 93 icone. I template **non sono mai
-stati pubblicati** con `send_code_connect_mappings`.
+**255 template** — 162 sulla libreria più 93 icone — con `tsc --noEmit`,
+`figma connect parse` e i tre controlli di accordo puliti, e **tutti e 255 i
+bersagli che risolvono sul file vivo**. Misurato il 14/08 (§8 per i comandi). I
+template **non sono mai stati pubblicati** con `send_code_connect_mappings`.
 
-La page **Pagine** per scelta non diventa Code Connect: quei 30 elementi sono
-composizioni, non componenti, e in Figma vanno resi frame. Vedi
-`code-connect/pagine/README.md`.
+La page **Pagine** per scelta non diventa Code Connect: quegli elementi sono
+composizioni, non componenti, e in Figma sono diventati frame — la conversione è
+avvenuta, e i 12 template di pagina sono stati rimossi il 14/08 perché puntavano
+a nodi che non esistono più. Vedi `code-connect/pagine/README.md`.
+
+#### Copertura: 14 componenti restano senza template, e due non devono averlo
+
+Censite il 14/08 camminando l'albero di ogni page (`/v1/files/:key/nodes` senza
+`depth`): **181 fra componenti e set vivi**, di cui 5 su `.backup`. Il
+riallineamento ne ha coperti 17; **restano questi**, in ordine di quanto è
+pronta la misura kit-side.
+
+| Componente | node-id | Cosa manca per farlo |
+|---|---|---|
+| `Box summary/Default` | 11305:81027 | niente: descrizione completa, 4 famiglie |
+| `.building-blocks/table/row-cap` | 13761:702 | niente: è `table/row` `columns=4` con larghezze fisse |
+| `.atom/top-menu-action` | 13279:1441 | niente: misure e ancora già scritte |
+| `.atom/accordion-header/VOL/open/true` | 2448:21959 | niente |
+| `.atom/accordion-header/closed/lg` | 2448:21952 | niente |
+| `.building-blocks/drilldown/item` | 11316:81026 | markup in `drilldown-menu.html` |
+| `drilldown/layer` | 11317:464 | idem, più lo stato JS dei livelli |
+| `Offcanvas/Default` | 11315:81023 | markup in `right-side-offcanvas*.html` |
+| `header/cart-bar` | 11465:333 | chiuso in Figma il 01/08, mai mappato |
+| `.building-blocks/abstract-advantage` | 12415:18271 | 15 varianti, misure in `scratchpad/allineamento.json` |
+| `hero/intro` | 12357:2958 | 9 varianti + slot; il più grosso |
+| `.atoms/carousel-arrow` | 13465:5144 | **manca la descrizione**: è l'unico dei 33 senza ancora |
+| `.atom/animation-objgroup` | 13835:5270 | animazione `infinite`: va misurata a riposo |
+| `.pattern/password/requirements` | 2250:6420 | è una **vetrina di campioni**, non un componente: decidere se mapparla |
+
+> **Due NON vanno mappati: sono doppioni.** `OTP-item` (2403:17522) e
+> `codice_OTP` (2403:17525) sulla sezione Captcha rendono la stessa cosa di
+> `.atom/input/OTP` (5111:88023) e `text-field/OTP` (5105:87947) sulla page
+> Input, che hanno già il loro template — e sono le loro stesse descrizioni a
+> dirlo. Scrivere un template per un doppione **lo legittima**: la voce giusta è
+> il ritiro in Figma, non la copertura in codice. È la regola bidirezionale
+> applicata al Code Connect: la copertura si misura su ciò che il kit rende, non
+> su quanti componenti Figma lo rappresentano.
+
+Due componenti hanno template ma sono **ghost** — risolvono per id, non stanno
+su nessuna page: `abstract/profilo-PosteId` (3000:36060) e `nav-posteID`
+(3666:89640), quel che resta della famiglia PosteID dopo la cancellazione di
+`header/PosteID`, `abstract/logo-PosteID-Prelogin` e `card/codice-sicurezza`.
+
+> **Come si trova un ghost dalla REST**, che il Plugin API non sa fare
+> (`findAllWithCriteria` non vede `parent: null`): un nodo che
+> `GET /nodes?ids=` **risolve** ma che la camminata dell'albero di tutte le page
+> **non incontra** è per definizione fuori dal documento. La differenza fra i due
+> insiemi è l'elenco dei ghost.
 
 ### Figma — fatto e verificato
 
