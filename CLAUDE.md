@@ -2587,17 +2587,28 @@ gestire tutte le casistiche.** Censite le utility `m*`/`p*` sulle **50 pagine as
   che la scala non puo' portare.
 
 > **La scala `tech` non e' un livello di comodo: e' una tabella di traduzione, e serve perche'
-> le due numerazioni NON coincidono.** Il primitivo `spacing/1` vale **8** (passo **2** di
-> Bootstrap) e `spacing/2` vale **16** (passo **3**): la scala del design system e' un
-> moltiplicatore di 8, quella di Bootstrap e' `0 · .25 · .5 · 1 · 1.5 · 2 · 2.5 rem`. Senza
+> le due numerazioni NON coincidono.** Il primitivo `spacing/1` vale **8** (passo **2** delle
+> utility) e `spacing/2` vale **16** (passo **3**): la scala del design system e' un
+> moltiplicatore di 8, quella delle utility e' `0 · .25 · .5 · 1 · 1.5 · 2 · 2.5 rem`. Senza
 > `tech/spacing/step-N` chi legge il markup deve ricordarsi lo scarto a memoria.
->
-> **E per questo non si rinominano i primitivi** (alternativa valutata e scartata): la
-> numerazione `spacing/N = 8×N` si autodescrive; Bootstrap non ha un nome per 48, 64, 80, 96,
-> 112, che nel file si usano;
-> e soprattutto rinominare farebbe **parlare Bootstrap al tier sotto**, cioe' colonizzare il
-> design system col vocabolario del framework. Il giorno che il kit cambia griglia, il
-> vocabolario morto sarebbe nei primitivi invece che in `tech`, dove si butta.
+
+⚠ **E quella scala NON e' «di Bootstrap»** — correzione del 14/08, e vale la pena essere
+precisi perche' il nome sbagliato manda chi verifica a cercare la corrispondenza dalla parte
+sbagliata. **Bootstrap 3 non ha nessuna utility di spaziatura**: niente `m-*`/`p-*`, niente
+`$spacer`, niente mappa numerata — la spaziatura vive dentro i componenti e nel gutter
+(`$grid-gutter-width`). `$spacer` e i `$spacers` nascono in **Bootstrap 4**. Le `.mt-N`/`.pt-N`
+di questo kit (`core.css:1886` e `:2256`) sono un'**invenzione dell'autore** che ne prende in
+prestito la *sintassi di classe* e **diverge dai valori** proprio dove conta:
+
+| passo | kit | Bootstrap 4/5 |
+|---|---|---|
+| 1 · 2 · 3 · 4 | .25 · .5 · 1 · 1.5 rem | uguali |
+| **5** | **2rem = 32** | **3rem = 48** |
+| **6** | **2.5rem = 40** | non esiste |
+
+Quindi `tech/spacing/step-N` e' ancorata al **kit**, non a Bootstrap, e la sua descrizione deve
+dirlo: chi la verifica contro la doc di Bootstrap trova `-5` sbagliato di 16px e apre una voce
+che non esiste.
 
 > **Un cambio di vocabolario si verifica dal fatto che NON muove niente.** Rinominati sei
 > token e ri-valorizzati ad alias, create 35 variabili: **196 frame su 196 fermi, zero mossi.**
@@ -2674,3 +2685,40 @@ verifica dal fatto che NON muove niente.*
 > il primo passo (`7`→`8`) collide con un nome vivo. Non da' errore di Figma: darebbe due
 > variabili omonime, cioe' esattamente la collisione di vocabolario gia' pagata con
 > `button/default/height-md`.
+
+## Il pin del modo che contraddice la propria pagina (14/08)
+
+**57 pin `Responsive` tolti, 193 bande su 196 ferme, 3 mosse.** Dettaglio e tabelle in
+[`scratchpad/pin-modo/RAPPORTO.md`](scratchpad/pin-modo/RAPPORTO.md).
+
+L'invariante non ha bisogno del kit: un frame di pagina dichiara la sua banda con
+`explicitVariableModes[Responsive]`, e **un discendente che ne dichiara un'altra contraddice
+la pagina che lo contiene**. Censimento su 196 frame su 196: **1213 pin concordi, 57
+discordi**, in otto famiglie (puntini di carosello 30, `media-wizard` 9, `abstract-advantage`
+5, `box-advice` 4, `.pattern/card/wizard` 3, le card di `cerca-risultati` 3, `box-message` 2,
+`Footer` 1). **53 su 57 puntano a `sm`**: la firma di istanze duplicate da una banda all'altra
+col pin che si porta dietro il modo di partenza.
+
+> **54 su 57 erano inerti — e «inerte» non vuol dire «piccolo».** Nessuna variabile del
+> sottoalbero cambiava fra le due bande, quindi il pin sbagliato rendeva la cosa giusta: per
+> questo la classe è sopravvissuta a ogni cancello di geometria. **Non si trova misurando, si
+> trova interrogando la coerenza.** Dei tre vivi, uno valeva 24px di altezza e uno **420px di
+> larghezza** (le card di `cerca-risultati` a lg erano larghe 720 in un container da 1140,
+> perché `tech/grid/width/content/col-12` risolveva al modo `sm`).
+
+> **La ridondanza è ciò che ha reso possibile l'errore.** 1213 pin su 1270 ripetevano il modo
+> che il frame già dichiara: inutili, e proprio per questo invisibili — duplicando un'istanza
+> da sm a lg il pin *doveva* esserci, era solo sbagliato. Tolti tutti e 57 invece di
+> correggerli: **un pin che ripete l'antenato non ha ragione di esistere**, e finché esiste la
+> classe può ricomparire.
+
+> **Il pin sbagliato di `b03` mascherava un difetto vero**: a md la pagina era a +2 e ora è a
+> −4. La prova che la correzione è giusta non è il suo numero, è la **gemella**: `b01`, con la
+> stessa identica correzione, è andata a **delta 0 esatto** contro il kit. *Quando una
+> correzione peggiora una pagina e ne chiude un'altra al pixel, a essere sbagliato non è la
+> correzione.*
+
+**E la base era stale su `a05`** (+8 a sm·md·lg): non per i pin, ma per il lavoro del giorno
+prima su `advantage-detail-spec/riga`, che tocca `template=boxed`. Il diario di `b04`/`b05`
+dichiarava «`a05` non si è mossa», ed era vero quel giorno. *Una base non marcisce quando la
+si scrive: marcisce quando si scrive altrove.*
