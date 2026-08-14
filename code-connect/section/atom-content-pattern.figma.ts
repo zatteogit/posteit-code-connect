@@ -35,11 +35,15 @@ const pattern = instance.getEnum('pattern', {
 // 3) `concept-app` È UN PREREQUISITO, non un contorno: il selettore è
 //    `#content-abstract.concept-app.content-pattern::after` e senza quella
 //    classe la regola non aggancia. Non è modellato come dipendenza.
-// 4) IL NUMERO NON HA UN CARRIER SUI CONSUMATORI. Qui `pattern` è un asse a
-//    due valori, ma sui tre `abstract/*` che ospitano l'onda la property è un
-//    BOOLEAN `content-pattern`, che non sa dire quale dei due. Finché è così,
-//    i template di quei tre emettono `pattern-01` per maggioranza — vedi la
-//    nota in abstract-default-12col.figma.ts.
+// 4) IL CARRIER SUI CONSUMATORI È QUESTA STESSA ISTANZA. Sui tre `abstract/*`
+//    che ospitano l'onda la property è un BOOLEAN `content-pattern`, che non
+//    sa dire quale dei due disegni; ma ogni variante da sm in su **contiene
+//    un'istanza di questo set** (il layer `content-pattern ::after`), che
+//    l'asse ce l'ha. Il booleano governa la visibilità, l'istanza il numero: i
+//    tre template leggono il secondo dall'istanza annidata invece di emettere
+//    `pattern-01` per maggioranza.
+//    Vale come metodo, non solo come caso: prima di aggiungere una property a
+//    un consumatore, guarda se il carrier non sia già dentro di lui.
 export default {
   example: figma.code`<div class="content concept-app content-pattern ${pattern} display-pop" id="content-abstract">…</div>`,
   id: 'atom-content-pattern',

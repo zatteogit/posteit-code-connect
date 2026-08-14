@@ -16,14 +16,30 @@ const hasSubtitle = instance.getBoolean('has subtitle')
 // SOTTO la fascia e su cui la card si appoggia (core.css 8669-8688), disegnata
 // da `bg-pattern-cyan-0{1,2}.png`.
 //
-// ⚠ Due cose che la property da sola non dice, e senza le quali la classe e'
-// inerte: `concept-app` e' un PREREQUISITO del selettore
-// (`#content-abstract.concept-app.content-pattern::after`) e nel kit le due
-// classi compaiono sempre insieme; e il NUMERO del pattern non ha property —
-// `pattern-01` su tre pagine, `pattern-02` su form-02. Emetto `pattern-01` e
-// segnalo che serve un asse `pattern = 01 | 02` invece del booleano.
+// ⚠ `concept-app` e' un PREREQUISITO del selettore
+// (`#content-abstract.concept-app.content-pattern::after`), non un contorno:
+// senza, la regola non aggancia. Nel kit le due classi compaiono sempre
+// insieme, quindi le emetto insieme. Il NUMERO del pattern invece ce l'ha
+// l'istanza annidata, e si legge da li'.
 const hasContentPattern = instance.getBoolean('content-pattern')
-const abstractClasses = ['content', hasContentPattern ? 'concept-app content-pattern pattern-01' : '', 'display-pop']
+// IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
+// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
+// booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
+// invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e
+// cercarlo era il lavoro. `findConnectedInstance` torna un ErrorHandle truthy
+// in caso di fallimento, non `null`.
+const patternInstance = instance.findConnectedInstance('atom-content-pattern')
+let patternClass = 'pattern-01'
+if (patternInstance && patternInstance.type === 'INSTANCE') {
+  patternClass =
+    patternInstance.getEnum('pattern', {
+      '01': 'pattern-01',
+      '02': 'pattern-02',
+    }) || 'pattern-01'
+}
+
+const abstractClasses = ['content', hasContentPattern ? `concept-app content-pattern ${patternClass}` : '', 'display-pop']
   .filter(Boolean)
   .join(' ')
 

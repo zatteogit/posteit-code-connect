@@ -37,22 +37,26 @@ function child(id: string) {
 const showHeader = instance.getBoolean('show-header')
 const header = showHeader ? child('atoms-modal-header') : ''
 
-// `form` porta DUE classi che nel kit stanno su due elementi diversi, ed è la
-// ragione per cui non basta una stringa sola:
-//   `modal-lg`    -> sulla `.modal-dialog` (pills-light-genericform-modal.html
-//                    riga 77);
-//   `modal-basic` -> sulla `.modal` esterna (cerca-spedizioni.shtml riga 1110),
-//                    da cui discendono `.modal-basic .modal-header` e
-//                    `.modal-basic .modal-body` (core.css 9800-9808).
-// Vedi DIVERGENZE punto 10: nel kit di produzione le due CONVIVONO, mentre in
-// Figma sono due valori dello stesso asse e quindi si escludono.
-const form = instance.getEnum('form', {
+// DUE ASSI, e cadono su due ELEMENTI diversi del markup — è la ragione per cui
+// non basta una stringa sola:
+//   `size=lg` -> `modal-lg` sulla `.modal-dialog`
+//                (pills-light-genericform-modal.html riga 77): 900 contro 600;
+//   `basic`   -> `modal-basic` sulla `.modal` esterna
+//                (cerca-spedizioni.shtml riga 1110), da cui discendono
+//                `.modal-basic .modal-header` e `.modal-basic .modal-body`
+//                (core.css 9800-9808).
+// Fino al 14/08 erano i tre valori di un asse solo, `form`, che li rendeva
+// mutuamente esclusivi — vedi DIVERGENZE punto 10, ora chiuso.
+const size = instance.getEnum('size', {
   default: 'default',
   lg: 'lg',
-  basic: 'basic',
 })
-const modalClasses = ['modal', form === 'basic' ? 'modal-basic' : '', 'fade'].filter(Boolean).join(' ')
-const dialogClasses = ['modal-dialog', form === 'lg' ? 'modal-lg' : ''].filter(Boolean).join(' ')
+const basic = instance.getEnum('basic', {
+  false: false,
+  true: true,
+})
+const modalClasses = ['modal', basic ? 'modal-basic' : '', 'fade'].filter(Boolean).join(' ')
+const dialogClasses = ['modal-dialog', size === 'lg' ? 'modal-lg' : ''].filter(Boolean).join(' ')
 
 // Il corpo e le azioni sono SLOT: `getSlot` torna `ResultSection[]`, che va
 // interpolato dentro `figma.code` e mai concatenato. Prima questo template
@@ -61,8 +65,8 @@ const dialogClasses = ['modal-dialog', form === 'lg' ? 'modal-lg' : ''].filter(B
 const body = instance.getSlot('Body')
 const actions = instance.getSlot('Actions')
 
-// `form=basic` non ha footer: nel kit quella forma non lo rende.
-const footer = form === 'basic' ? '' : figma.code`<div class="modal-footer">${actions}</div>`
+// `basic` non ha footer: nel kit quella forma non lo rende.
+const footer = basic ? '' : figma.code`<div class="modal-footer">${actions}</div>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) NON APPARTIENE A QUESTA PAGE. `template-modale` sta fra i template di
@@ -124,15 +128,17 @@ const footer = form === 'basic' ? '' : figma.code`<div class="modal-footer">${ac
 //    50 e nel kit sono **52**; e nel kit i due bottoni sono **disallineati di
 //    4px** (Bootstrap azzera il `margin-bottom` solo sul secondo). Entrambe le
 //    cose stanno sulla famiglia bottoni — Ciclo Action — non qui.
-// 10) `basic` E `lg` NON SI ESCLUDONO NEL KIT. In Figma sono due valori dello
-//    stesso asse `form`, quindi una modale non può essere entrambe; ma
-//    `cerca-spedizioni.shtml` righe 1110-1111 rende
-//    `<div class="modal modal-basic fade"><div class="modal-dialog modal-lg">`,
-//    cioè tutte e due insieme — ed è l'unica modale di produzione del kit. Le
-//    due classi stanno su elementi diversi e governano cose diverse (la
-//    larghezza del dialogo contro i padding di header e body): sono due assi,
-//    non due valori. `form` andrebbe scisso in `size = default | lg` e un
-//    booleano `basic`.
+// 10) ✅ CHIUSO il 14/08 — `basic` E `lg` NON SI ESCLUDONO NEL KIT, e ora
+//    nemmeno in Figma. Erano due valori dell'asse `form`, quindi una modale
+//    non poteva essere entrambe; ma `cerca-spedizioni.shtml` righe 1110-1111
+//    rende `<div class="modal modal-basic fade"><div class="modal-dialog
+//    modal-lg">`, cioè tutte e due insieme, ed è l'unica modale di PRODUZIONE
+//    del kit. `form` è stato scisso in `size = default | lg` e `basic`.
+//    Il fatto che ha reso la correzione facile: le due varianti `form=basic` a
+//    md e lg avevano il dialogo a **900**, cioè la larghezza `lg`, mentre le
+//    `default` fanno 600. La coppia giusta era già disegnata — mancava il
+//    nome. Prima di costruire una variante, guarda se non sia già lì sotto
+//    un'altra etichetta.
 // 7b) MANCA LA GESTIONE DEL FOCUS. Una modale ha bisogno di
 //    `.modal-backdrop`, del focus trap e del ritorno del focus all'elemento che
 //    l'ha aperta: nel kit li gestisce Bootstrap, in Figma non sono modellati. Da
@@ -152,6 +158,6 @@ export default {
   id: 'page-template-modale',
   metadata: {
     nestable: true,
-    props: { breakpoint, form, showHeader },
+    props: { breakpoint, size, basic, showHeader },
   },
 }

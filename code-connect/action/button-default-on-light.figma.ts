@@ -45,19 +45,20 @@ if (icon && icon.type === 'INSTANCE') {
 // board xs, e questa property serve a **emettere la classe**.
 // Nel kit: 14 occorrenze di produzione su 8 file, 13 delle quali su `button`.
 //
-// ⚠ LA PROPERTY NON C'È PIÙ SUL SET — riallineamento del 14/08. Il set dichiara
-// oggi `Label Text`, `Has Icon`, `Icon Type`, `Is Link`, `Truncate Label`,
-// `Focus Ring`, `Size`, `Type`, `State`: il gemello `Truncate Label` è
-// sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un valore
-// falso: la classe `btn-xs-expand` non veniva emessa MAI, e il difetto non si
-// vedeva perché il markup restava valido — semplicemente senza il pieno a xs.
-// È lo stesso silenzio del `getEnum('state', …)` della testata (05/08), con la
-// differenza che qui il ramo perso non è mezzo componente ma un modificatore.
-// La correzione è in Figma, non qui: la property va rimessa come BOOLEAN non
-// visiva, perché il kit la usa e Figma non sa dire «FILL solo sotto 768».
-// Finché non torna, non la leggo: un `getBoolean` su una property inesistente
-// è una riga che promette un ramo che non può accendersi.
-const fullWidthAtXs = false
+// ⚠ LA PROPERTY ERA SPARITA DAL SET, ed è stata rimessa il 14/08. Il set
+// dichiarava `Label Text`, `Has Icon`, `Icon Type`, `Is Link`, `Truncate
+// Label`, `Focus Ring`, `Size`, `Type`, `State`: il gemello `Truncate Label`
+// era sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un
+// valore falso — la classe `btn-xs-expand` non veniva emessa MAI, e il difetto
+// non si vedeva perché il markup restava valido, semplicemente senza il pieno
+// a xs. È lo stesso silenzio del `getEnum('state', …)` della testata (05/08),
+// con la differenza che qui il ramo perso non è mezzo componente ma un
+// modificatore, e che nessuno dei due gate di allora lo vedeva: `parse` guarda
+// la forma del file, `tsc` tratta i nomi di property come stringhe.
+// Rimessa come `Full Width At Xs#13965:0`, BOOLEAN non visiva con default
+// `false` — stessa forma di `Is Link` e `Truncate Label`, che è l'idioma di
+// questo file per «modificatore che agisce sul contenitore».
+const fullWidthAtXs = instance.getBoolean('Full Width At Xs')
 
 // `btn-ellipsis` (`core.css:9990`) è `max-width: 100%` + `overflow: hidden` +
 // `text-overflow: ellipsis`. Misurato in un contenitore da 200px: senza la

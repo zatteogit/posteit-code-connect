@@ -26,6 +26,7 @@
     "Is Link#11991:0",
     "Truncate Label#12036:17",
     "Focus Ring#12059:0",
+    "Full Width At Xs#13965:0",
     "Size",
     "Type",
     "State"
@@ -622,7 +623,8 @@
     "show-header#11964:0",
     "Body#11967:0",
     "Actions#11967:110",
-    "form",
+    "size",
+    "basic",
     "breakpoint"
    ],
    "11830:83": [

@@ -29,9 +29,26 @@ const hasSubtitle = instance.getBoolean('has subtitle')
 // componente la seconda forma è l'unica, e `mode-reverse` fa parte del markup
 // del componente invece di essere un parametro. Vedi DIVERGENZE punto 5.
 const hasContentPattern = instance.getBoolean('content-pattern')
+// IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
+// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
+// booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
+// invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e
+// cercarlo era il lavoro. `findConnectedInstance` torna un ErrorHandle truthy
+// in caso di fallimento, non `null`.
+const patternInstance = instance.findConnectedInstance('atom-content-pattern')
+let patternClass = 'pattern-01'
+if (patternInstance && patternInstance.type === 'INSTANCE') {
+  patternClass =
+    patternInstance.getEnum('pattern', {
+      '01': 'pattern-01',
+      '02': 'pattern-02',
+    }) || 'pattern-01'
+}
+
 const abstractClasses = [
   'content',
-  hasContentPattern ? 'concept-app mode-reverse content-pattern pattern-01' : '',
+  hasContentPattern ? `concept-app mode-reverse content-pattern ${patternClass}` : '',
   'display-pop',
 ]
   .filter(Boolean)

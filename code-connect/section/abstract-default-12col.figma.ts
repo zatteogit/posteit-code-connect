@@ -28,13 +28,30 @@ const hasSecondButton = instance.getBoolean('has second button')
 //    `#content-abstract.concept-app.content-pattern::after`: senza
 //    `concept-app` la regola non aggancia e non si vede niente. Nel kit le due
 //    classi compaiono sempre insieme, quindi le emetto insieme.
-// 2) IL NUMERO DEL PATTERN NON HA PROPERTY. Il kit ha due disegni —
-//    `pattern-01` su assistenza-recupero-credenziali, myposte/index e profilo,
-//    `pattern-02` su form-02 — e un BOOLEAN non sa sceglierli. Emetto
-//    `pattern-01`, che è tre occorrenze su quattro, e segnalo che in Figma
-//    serve un asse `pattern = 01 | 02` al posto del booleano.
+// 2) IL NUMERO DEL PATTERN CE L'HA L'ISTANZA ANNIDATA, non questo componente.
+//    Il kit ha due disegni — `pattern-01` su assistenza-recupero-credenziali,
+//    myposte/index e profilo, `pattern-02` su form-02 — e il booleano qui non
+//    sa sceglierli; ma l'asse `pattern` sta su `.atom/content-pattern`, di cui
+//    ogni variante da sm in su contiene un'istanza. Il template la legge.
 const hasContentPattern = instance.getBoolean('content-pattern')
-const abstractClasses = ['content', hasContentPattern ? 'concept-app content-pattern pattern-01' : '', 'display-pop']
+// IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
+// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
+// booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
+// invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e
+// cercarlo era il lavoro. `findConnectedInstance` torna un ErrorHandle truthy
+// in caso di fallimento, non `null`.
+const patternInstance = instance.findConnectedInstance('atom-content-pattern')
+let patternClass = 'pattern-01'
+if (patternInstance && patternInstance.type === 'INSTANCE') {
+  patternClass =
+    patternInstance.getEnum('pattern', {
+      '01': 'pattern-01',
+      '02': 'pattern-02',
+    }) || 'pattern-01'
+}
+
+const abstractClasses = ['content', hasContentPattern ? `concept-app content-pattern ${patternClass}` : '', 'display-pop']
   .filter(Boolean)
   .join(' ')
 

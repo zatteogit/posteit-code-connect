@@ -112,6 +112,10 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "Full Width At Xs#13965:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "Size": {
      "type": "VARIANT",
      "options": [
@@ -2906,12 +2910,18 @@
      "type": "SLOT",
      "options": null
     },
-    "form": {
+    "size": {
      "type": "VARIANT",
      "options": [
       "default",
-      "lg",
-      "basic"
+      "lg"
+     ]
+    },
+    "basic": {
+     "type": "VARIANT",
+     "options": [
+      "false",
+      "true"
      ]
     },
     "breakpoint": {
