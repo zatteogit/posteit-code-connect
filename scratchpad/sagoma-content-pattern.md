@@ -67,11 +67,39 @@ precisione una figura che non c'è.
 azzurra 120 sporgente contro filetto bianco 28 rientrante non condividono niente
 tranne il nome della classe.
 
-## Cosa ho fatto, e perché
+## Cosa ho fatto — e l'errore che ho fatto per strada
 
-Ho **spento** la sagoma sulle 7 istanze delle due pagine reverse. Disegnavano
-un'onda azzurra alta 120 e sporgente dove il kit rende un filetto bianco alto 28: una
-forma plausibile ma sbagliata **nasconde** la lacuna, una lacuna dichiarata la tiene
-visibile — è la regola dei segnaposto di questo progetto applicata a una sagoma.
-La specifica misurata sta nella descrizione di `.atom/content-pattern`, quindi
-costruire il gemello e riaccenderle è un lavoro corto e già istruito.
+Ho spento la sagoma sulle 7 istanze delle due pagine reverse, con la ragione giusta:
+disegnavano un'onda azzurra alta 120 e sporgente dove il kit rende un filetto bianco
+alto 28, e una forma plausibile ma sbagliata **nasconde** la lacuna mentre una
+dichiarata la tiene visibile.
+
+**Ma una delle sette era giusta, e l'ho spenta lo stesso.** Andando a costruire il
+gemello ho trovato che esisteva già, per metà: dentro `abstract/my-poste`, variante
+`breakpoint=xs`, c'è un **VECTOR bianco 704×100** chiamato
+`mode-reverse ::before + ::after (sagoma bianca, xs) — calcolata su banda 414`,
+legato alla property `content-pattern`. Cioè a xs la sagoma reverse era modellata, ed
+era corretta. Riaccesa.
+
+> **Ho agito su una property e ho giudicato una famiglia.** Le quattro istanze di
+> `index` avevano tutte lo stesso valore `true` e la stessa property, quindi
+> sembravano la stessa cosa; ma il NODO che quella property governa è diverso per
+> banda — a xs il vettore, da sm l'istanza dell'onda. Contare i consumatori di una
+> property non dice cosa disegnano: **la property è una, il disegno è quattro.** È lo
+> stesso errore delle «191 istanze» dell'atto 24, in forma nuova.
+
+## Lo stato esatto, dopo la correzione
+
+| | xs | sm · md · lg |
+|---|---|---|
+| `abstract/my-poste` (index) | ✅ VECTOR bianco, acceso — **niente manca** | ⚠ istanza dell'onda azzurra = sagoma sbagliata, spenta |
+| `abstract/default-12col` (profilo) | ✗ nessun nodo reverse: non può mostrarla | ⚠ onda azzurra, spenta |
+
+**Manca una cosa sola**: il filetto bianco alto 28 per sm·md·lg
+(`background-position: top center`, asset `bg-pattern-content-01-white.png`, che nel
+file **non c'è** e va portato dentro). E `profilo` è modellata con il componente
+sbagliato — `default-12col` non ha nessun nodo reverse, quindi per quella pagina non
+è un valore da cambiare ma un componente da sostituire.
+
+Lo spec sta nella descrizione di `.atom/content-pattern`: costruire il filetto e
+riaccendere le tre bande è un lavoro corto e già istruito.
