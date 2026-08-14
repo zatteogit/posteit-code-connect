@@ -1,0 +1,82 @@
+{
+ "1200": {
+  ".container-slider-search,.container-slider-search > *,.slick-list,.slick-track,.content-filter-slider": [
+   {
+    "tag": "div",
+    "cls": "container-slider-search relative",
+    "id": null,
+    "x": 115,
+    "y": 368,
+    "w": 970,
+    "h": 41.02,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "fieldset",
+    "cls": "",
+    "id": null,
+    "x": 115,
+    "y": 368,
+    "w": 970,
+    "h": 41.02,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "div",
+    "cls": "content-filter-slider pull-left",
+    "id": null,
+    "x": 225,
+    "y": 368,
+    "w": 850,
+    "h": 41.02,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "div",
+    "cls": "slick-list draggable",
+    "id": null,
+    "x": 225,
+    "y": 368,
+    "w": 850,
+    "h": 41.02,
+    "m": "0/0/0/0",
+    "p": "3/0/3/0",
+    "paddingTop": "3px",
+    "paddingBottom": "3px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   },
+   {
+    "tag": "div",
+    "cls": "slick-track",
+    "id": null,
+    "x": 225,
+    "y": 371,
+    "w": 45000,
+    "h": 35.02,
+    "m": "0/-44150/0/0",
+    "p": "0/0/0/0",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "marginTop": "0px",
+    "marginBottom": "0px"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

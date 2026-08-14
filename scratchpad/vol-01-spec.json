@@ -1,0 +1,203 @@
+{
+ "414": {
+  ".abstract-cart .price-info": [
+   {
+    "tag": "p",
+    "cls": "price-info",
+    "id": null,
+    "x": 12,
+    "y": 140,
+    "w": 163.47,
+    "h": 24,
+    "m": "0/0/2/0",
+    "p": "0/0/0/0",
+    "height": "24px",
+    "fontSize": "14px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .price-detail": [
+   {
+    "tag": "p",
+    "cls": "price-detail text-emphasis",
+    "id": null,
+    "x": 12,
+    "y": 166,
+    "w": 163.47,
+    "h": 26,
+    "m": "0/0/2/0",
+    "p": "0/0/0/0",
+    "height": "26px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .inline-block": [
+   {
+    "tag": "div",
+    "cls": "inline-block relative",
+    "id": null,
+    "x": 12,
+    "y": 194,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .previous-offer": [
+   {
+    "tag": "p",
+    "cls": "fs-small mb-0 previous-offer",
+    "id": null,
+    "x": 12,
+    "y": 194,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "14px",
+    "lineHeight": "20px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".abstract-cart .price-info": [
+   {
+    "tag": "p",
+    "cls": "price-info",
+    "id": null,
+    "x": 527.81,
+    "y": 117,
+    "w": 100.19,
+    "h": 24,
+    "m": "0/0/2/0",
+    "p": "0/0/0/0",
+    "height": "24px",
+    "fontSize": "14px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .price-detail": [
+   {
+    "tag": "p",
+    "cls": "price-detail text-emphasis",
+    "id": null,
+    "x": 545.33,
+    "y": 143,
+    "w": 82.67,
+    "h": 26,
+    "m": "0/0/2/0",
+    "p": "0/0/0/0",
+    "height": "26px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .inline-block": [
+   {
+    "tag": "div",
+    "cls": "inline-block relative",
+    "id": null,
+    "x": 464.53,
+    "y": 171,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .previous-offer": [
+   {
+    "tag": "p",
+    "cls": "fs-small mb-0 previous-offer",
+    "id": null,
+    "x": 464.53,
+    "y": 171,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "14px",
+    "lineHeight": "20px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  ".abstract-cart .price-info": [
+   {
+    "tag": "p",
+    "cls": "price-info",
+    "id": null,
+    "x": 689.8,
+    "y": 172,
+    "w": 100.19,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0",
+    "height": "24px",
+    "fontSize": "14px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .price-detail": [
+   {
+    "tag": "p",
+    "cls": "price-detail text-emphasis",
+    "id": null,
+    "x": 655.05,
+    "y": 200,
+    "w": 134.94,
+    "h": 34,
+    "m": "0/0/8/0",
+    "p": "0/0/0/0",
+    "height": "34px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .inline-block": [
+   {
+    "tag": "div",
+    "cls": "inline-block relative",
+    "id": null,
+    "x": 626.52,
+    "y": 242,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "16px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".abstract-cart .previous-offer": [
+   {
+    "tag": "p",
+    "cls": "fs-small mb-0 previous-offer",
+    "id": null,
+    "x": 626.52,
+    "y": 242,
+    "w": 163.47,
+    "h": 20,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "20px",
+    "fontSize": "14px",
+    "lineHeight": "20px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

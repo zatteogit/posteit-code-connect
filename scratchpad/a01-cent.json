@@ -1,0 +1,35 @@
+{
+ "1334": {
+  ".price-supvalue": [
+   {
+    "tag": "span",
+    "cls": "price-supvalue",
+    "id": null,
+    "x": 651.38,
+    "y": 397,
+    "w": 51.86,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/2/0/2",
+    "fontSize": "24px",
+    "lineHeight": "26px"
+   }
+  ],
+  ".price-value": [
+   {
+    "tag": "span",
+    "cls": "price-value",
+    "id": null,
+    "x": 574.66,
+    "y": 397,
+    "w": 76.72,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "40px",
+    "lineHeight": "34px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -10,8 +10,27 @@ diagnosi, che stanno nei file `scratchpad/schermata-<nome>.md`.
 | file | cos'è |
 |---|---|
 | `kit-altezze.tsv` | `pagina ⇥ larghezza ⇥ altezza` del documento, lato kit, protocollo `--fermo`. 210 righe: 50 pagine × 4 bande + le 10 pagine delle tre sezioni che tengono `lg` a **1200** |
-| `figma-altezze.json` | altezza dei **200 frame di pagina** su «Pagine di esempio», nell'ordine `xs · sm · md · lg` |
+| `figma-altezze.json` | altezza dei **200 frame di pagina** su «Pagine di esempio», nell'ordine `xs · sm · md · lg`. **Si rigenera**, non si scrive a mano: `tools/gate/dump_altezze.js` → `grezzo/figma.tsv` → `tools/gate/monta_altezze.py` |
 | `tools/gate/classifica.py` | la differenza fra i due, ordinata. È il modo di **scegliere** la schermata successiva |
+
+## ⚠ Il terzo difetto della base: era compilata a mano, e invecchiava in silenzio
+
+Il 13/08 `figma-altezze.json` era **stale su quattro pagine** — `a01`, `a06`, `b01` e
+`gamma` — e `figma-altezze.tsv` era **vuoto**. Nessuno dei due lo diceva: il JSON si apre,
+risponde a tutte e 50 le chiavi, e `classifica.py` ci ordina sopra le schermate come se fosse
+fresco. È lo stesso difetto dei dump troncati dell'atto 100, in forma più pura: *una base che
+non si rigenera non è una base.*
+
+Ora ci sono i due strumenti, con tre guardie che si **rifiutano** invece di approssimare:
+ogni pagina deve avere tutte e quattro le bande; le 50 chiavi devono coincidere con quelle di
+`kit-altezze.tsv` (una chiave che non combacia **sparisce dalla classifica senza errore** —
+ed è esattamente il modo in cui la base era invecchiata); e il dump conta le pagine trovate.
+
+> **I frame di pagina non stanno tutti alla stessa profondità.** Assistenza, Cerca, Scheda
+> prodotto li tengono a **3** livelli; **Form e MyPoste a 4**. Una camminata a profondità
+> fissa ne trovava **170 su 200** e non falliva: le 30 mancanti erano tutte e sole le pagine
+> dei due contenitori annidati. La ricerca giusta è **per nome** (`… — <banda>`), non per
+> livello.
 
 ## ⚠ Il difetto che rendeva sbagliata metà della base precedente
 
@@ -66,22 +85,32 @@ misurate peggio, cioè esattamente quelle che sembravano avere i difetti più gr
 > `//fakeimg.pl/1090x300?font=noto`, un servizio esterno di segnaposto. Senza rete
 > l'immagine resta 0×0 a tutte e quattro le bande. Da segnalare a chi possiede il kit.
 
-## Stato al 12/08
+## Stato al 13/08 — base rigenerata, undici schermate chiuse
 
-Dopo le correzioni della base **e** delle tre schermate chiuse:
+Testa della classifica per fasce (`python3 tools/gate/classifica.py --form`):
 
 ```
-banner                             Σ0     +0/+0/+0/+0     ← chiusa
-form-02                            Σ0     +0/+0/+0/+0     ← chiusa
-login                              Σ1     -1/+0/+0/+0     ← chiusa
-form-01                            Σ111   -80/-16/-7/-8   ← aperta, v. schermata-form-01.md
-approfondimento                    Σ119   -6/+58/+52/-3
-form-esito-01                      Σ143   +75/-31/-6/-31
-a01                                Σ151   +20/-20/-30/-81
-cerca                              Σ229   -4/+103/+95/-27
+— con form —
+form-02  form-esito-01  form-privacy  form-01   Σ0        ← chiuse
+glossario Σ0,62 · documentale Σ0,68 · login Σ1 · cerca Σ20  ← chiuse, residui dichiarati
+vol-01                             Σ3,63    -0,91 ×4  ← chiusa 13/08
+cerca-mappa                        Σ306,06  -150/-66/-66/-24   ← LA PROSSIMA
+assistenza-home                    Σ316,28  -151,28/-61/-44/-60
+— post login —
+appuntamenti-home                  Σ625,36  +73,36/-510/-10/-32
+— il resto —
+approfondimento · banner           Σ0        ← chiuse
+a01                                Σ126     -18/-18/-26/-64   ← parcheggiata (terza fascia)
 ```
 
 in coda: `brand`, `scheda-default`, `home` — le tre più lontane.
+
+> **Un segnalibro non è una priorità.** Il 13/08 il lavoro è ripartito da `a01` perché
+> HANDOFF e PIANO-SCHERMATE la davano «in corso», e la tavola STATO sul canvas diceva
+> «la prossima è `form-privacy`». Erano vecchie tutte e due: `form-privacy` è **a Σ0**, e
+> `a01` sta in **terza** fascia. La prima schermata davvero aperta della fascia col form è
+> `vol-01`. *Quando tre documenti dicono qual è il prossimo lavoro, quello che decide è lo
+> strumento — a patto che la sua base sia fresca.*
 
 > **Un delta di altezza è un alibi, non un'accusa** — serve a decidere *dove* misurare, mai
 > a emettere il verdetto. Qui serve solo a **ordinare le schermate**, che è l'uso per cui è

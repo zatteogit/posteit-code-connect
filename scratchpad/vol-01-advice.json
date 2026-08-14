@@ -1,0 +1,57 @@
+{
+ "1334": {
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 194,
+    "y": 466,
+    "w": 946,
+    "h": 98,
+    "m": "0/0/32/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .box-advice .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-primary mb-0 mb-0 mt-3 mt-sm-0",
+    "id": null,
+    "x": 940.16,
+    "y": 491,
+    "w": 142.84,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "2/20/2/20"
+   }
+  ],
+  "#content-main .box-advice p": [
+   {
+    "tag": "p",
+    "cls": "mb-0",
+    "id": null,
+    "x": 251,
+    "y": 491,
+    "w": 618,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .icon-round": [
+   {
+    "tag": "span",
+    "cls": "icon icon-round icon-round-danger",
+    "id": null,
+    "x": 211,
+    "y": 485.39,
+    "w": 32,
+    "h": 32,
+    "m": "0/0/0/0",
+    "p": "4/4/4/4"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

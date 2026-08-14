@@ -1,0 +1,86 @@
+{
+ "768": {
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 24,
+    "y": 400,
+    "w": 720,
+    "h": 98,
+    "m": "0/0/24/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .box-advice p": [
+   {
+    "tag": "p",
+    "cls": "mb-0",
+    "id": null,
+    "x": 81,
+    "y": 425,
+    "w": 396,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-primary mb-0 mb-0 mt-3 mt-sm-0",
+    "id": null,
+    "x": 544.16,
+    "y": 425,
+    "w": 142.84,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "2/20/2/20"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 42,
+    "y": 466,
+    "w": 940,
+    "h": 98,
+    "m": "0/0/32/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .box-advice p": [
+   {
+    "tag": "p",
+    "cls": "mb-0",
+    "id": null,
+    "x": 99,
+    "y": 491,
+    "w": 613.5,
+    "h": 48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .box-advice .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-primary mb-0 mb-0 mt-3 mt-sm-0",
+    "id": null,
+    "x": 782.16,
+    "y": 491,
+    "w": 142.84,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "2/20/2/20"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

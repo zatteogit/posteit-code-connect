@@ -1,0 +1,84 @@
+{
+ "414": {
+  ".cart-detail .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container mb-0",
+    "id": null,
+    "x": 12,
+    "y": 236,
+    "w": 390,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "36px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".cart-detail .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-default btn-link hidden-md hidden-lg mt-1",
+    "id": null,
+    "x": 12,
+    "y": 240,
+    "w": 108.7,
+    "h": 24,
+    "m": "4/0/8/0",
+    "p": "2/0/2/0",
+    "height": "24px",
+    "marginTop": "4px",
+    "marginBottom": "8px",
+    "paddingTop": "2px",
+    "paddingBottom": "2px",
+    "lineHeight": "24px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".cart-detail .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container mb-0",
+    "id": null,
+    "x": 24,
+    "y": 204,
+    "w": 720,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "36px",
+    "marginTop": "0px",
+    "marginBottom": "0px",
+    "paddingTop": "0px",
+    "paddingBottom": "0px",
+    "lineHeight": "24px"
+   }
+  ],
+  ".cart-detail .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-xs btn-default btn-link hidden-md hidden-lg mt-1",
+    "id": null,
+    "x": 24,
+    "y": 208,
+    "w": 108.7,
+    "h": 24,
+    "m": "4/0/8/0",
+    "p": "2/0/2/0",
+    "height": "24px",
+    "marginTop": "4px",
+    "marginBottom": "8px",
+    "paddingTop": "2px",
+    "paddingBottom": "2px",
+    "lineHeight": "24px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "768": {
+  ".abstract-heading .fs-extrasmall": [
+   {
+    "tag": "span",
+    "cls": "fs-extrasmall",
+    "id": null,
+    "x": 24,
+    "y": 160,
+    "w": 245.5,
+    "h": 15,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "12px",
+    "lineHeight": "18px",
+    "letterSpacing": "0.6px",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)",
+    "fontFamily": "Inter, sans-serif"
+   }
+  ],
+  ".abstract-heading": [
+   {
+    "tag": "div",
+    "cls": "abstract-heading",
+    "id": null,
+    "x": 24,
+    "y": 104,
+    "w": 410,
+    "h": 74,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "letterSpacing": "normal",
+    "fontWeight": "400",
+    "color": "rgb(26, 28, 30)",
+    "fontFamily": "Inter, sans-serif"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

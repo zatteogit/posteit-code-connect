@@ -1,0 +1,56 @@
+{
+ "1334": {
+  "#headingZero .panel-title": [
+   {
+    "tag": "h2",
+    "cls": "panel-title",
+    "id": "dati-personali-h",
+    "x": 227,
+    "y": 621,
+    "w": 880,
+    "h": 36.45,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "36.4531px",
+    "lineHeight": "36px",
+    "fontSize": "24px",
+    "display": "block"
+   }
+  ],
+  "#headingZero .accordion-toggle": [
+   {
+    "tag": "a",
+    "cls": "accordion-toggle",
+    "id": null,
+    "x": 227,
+    "y": 621,
+    "w": 880,
+    "h": 36.45,
+    "m": "0/0/0/0",
+    "p": "0/24/0/0",
+    "height": "36.4531px",
+    "lineHeight": "36px",
+    "fontSize": "24px",
+    "display": "block"
+   }
+  ],
+  "#headingZero .icon-success": [
+   {
+    "tag": "span",
+    "cls": "icon icon-success",
+    "id": null,
+    "x": 227,
+    "y": 623.45,
+    "w": 24,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "height": "34px",
+    "lineHeight": "36px",
+    "fontSize": "24px",
+    "display": "inline-block"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

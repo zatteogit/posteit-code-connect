@@ -1,0 +1,138 @@
+{
+ "banner": {
+  "414": {
+   "pattern": {
+    "w": 880,
+    "h": 270,
+    "x": -233,
+    "y": 410,
+    "z": "-1",
+    "pos": "absolute"
+   },
+   "foto": {
+    "w": 767,
+    "h": 270,
+    "x": -176.5,
+    "y": 410
+   },
+   "sovrapposizione": {
+    "w": 767,
+    "h": 270,
+    "punto": [
+     207,
+     545
+    ]
+   },
+   "pila": [
+    "img",
+    "picture",
+    "div.animation-objgroup.animation-02-objgroup",
+    "div.picture-wrap",
+    "div.col-sm-5.abstract-wrap",
+    "div.row.flex.flex-xs-column.align-items-xs-stretch.align-items-center"
+   ],
+   "sopra": "indeterminato"
+  },
+  "1334": {
+   "pattern": {
+    "w": 940,
+    "h": 470,
+    "x": 764,
+    "y": 108,
+    "z": "-1",
+    "pos": "absolute"
+   },
+   "foto": {
+    "w": 580,
+    "h": 470,
+    "x": 776,
+    "y": 108
+   },
+   "sovrapposizione": {
+    "w": 580,
+    "h": 470,
+    "punto": [
+     1066,
+     343
+    ]
+   },
+   "pila": [
+    "img",
+    "picture",
+    "div.animation-objgroup.animation-02-objgroup",
+    "div.col-sm-5.abstract-wrap",
+    "div.row.flex.flex-xs-column.align-items-xs-stretch.align-items-center",
+    "div.container"
+   ],
+   "sopra": "indeterminato"
+  }
+ },
+ "home": {
+  "414": {
+   "pattern": {
+    "w": 880,
+    "h": 270,
+    "x": -233,
+    "y": 454,
+    "z": "-1",
+    "pos": "absolute"
+   },
+   "foto": {
+    "w": 767,
+    "h": 270,
+    "x": -176.5,
+    "y": 454
+   },
+   "sovrapposizione": {
+    "w": 767,
+    "h": 270,
+    "punto": [
+     207,
+     589
+    ]
+   },
+   "pila": [
+    "img",
+    "picture",
+    "div.animation-objgroup.animation-02-objgroup",
+    "div.picture-wrap",
+    "div.col-sm-5.abstract-wrap",
+    "div.row.flex.flex-xs-column.align-items-xs-stretch.align-items-center"
+   ],
+   "sopra": "indeterminato"
+  },
+  "1334": {
+   "pattern": {
+    "w": 940,
+    "h": 470,
+    "x": 764,
+    "y": 108,
+    "z": "-1",
+    "pos": "absolute"
+   },
+   "foto": {
+    "w": 580,
+    "h": 470,
+    "x": 776,
+    "y": 108
+   },
+   "sovrapposizione": {
+    "w": 580,
+    "h": 470,
+    "punto": [
+     1066,
+     343
+    ]
+   },
+   "pila": [
+    "img",
+    "picture",
+    "div.animation-objgroup.animation-02-objgroup",
+    "div.col-sm-5.abstract-wrap",
+    "div.row.flex.flex-xs-column.align-items-xs-stretch.align-items-center",
+    "div.container"
+   ],
+   "sopra": "indeterminato"
+  }
+ }
+}

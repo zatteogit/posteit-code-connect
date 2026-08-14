@@ -1,0 +1,68 @@
+{
+ "414": {
+  "main > .content:nth-of-type(3) .main-pills-wrap": [
+   {
+    "tag": "div",
+    "cls": "main-pills-wrap",
+    "id": null,
+    "x": 12,
+    "y": 310,
+    "w": 390,
+    "h": 534.97,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(3) .slick-list": [
+   {
+    "tag": "div",
+    "cls": "slick-list draggable",
+    "id": null,
+    "x": 13,
+    "y": 311,
+    "w": 388,
+    "h": 495.97,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(3) .slick-dots": [
+   {
+    "tag": "ul",
+    "cls": "slick-dots",
+    "id": null,
+    "x": 13,
+    "y": 826.97,
+    "w": 388,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(3) .panel-cards-campaign, main > .content:nth-of-type(3) .slick-slide": [
+   {
+    "tag": "div",
+    "cls": "slick-slide slick-current slick-active",
+    "id": null,
+    "x": 13,
+    "y": 311,
+    "w": 388,
+    "h": 495.98,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "slick-slide",
+    "id": null,
+    "x": 13,
+    "y": 311,
+    "w": 388,
+    "h": 495.98,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

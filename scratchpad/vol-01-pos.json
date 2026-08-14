@@ -1,0 +1,112 @@
+{
+ "414": {
+  "#content-main .col-structure": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-lg-10 col-lg-push-1 col-structure",
+    "id": null,
+    "x": 0,
+    "y": 400,
+    "w": 414,
+    "h": 1590.91,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 12,
+    "y": 400,
+    "w": 390,
+    "h": 174,
+    "m": "0/0/16/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .panel-group": [
+   {
+    "tag": "div",
+    "cls": "panel-group panel-group-pills",
+    "id": "accordion",
+    "x": 12,
+    "y": 590,
+    "w": 390,
+    "h": 1244.91,
+    "m": "0/0/20/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .btn-container-flow": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-xs-center btn-container-flow clearfix",
+    "id": null,
+    "x": 12,
+    "y": 1854.91,
+    "w": 390,
+    "h": 128,
+    "m": "0/0/8/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-main .col-structure": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-lg-10 col-lg-push-1 col-structure",
+    "id": null,
+    "x": 182,
+    "y": 466,
+    "w": 970,
+    "h": 1030.91,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "#content-main .box-advice": [
+   {
+    "tag": "div",
+    "cls": "box-advice box-messages box-danger box-messages-medium",
+    "id": null,
+    "x": 194,
+    "y": 466,
+    "w": 946,
+    "h": 98,
+    "m": "0/0/32/0",
+    "p": "24/56/24/56"
+   }
+  ],
+  "#content-main .panel-group": [
+   {
+    "tag": "div",
+    "cls": "panel-group panel-group-pills",
+    "id": "accordion",
+    "x": 194,
+    "y": 596,
+    "w": 946,
+    "h": 800.91,
+    "m": "0/0/20/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "#content-main .btn-container-flow": [
+   {
+    "tag": "div",
+    "cls": "btn-container btn-container-xs-center btn-container-flow clearfix",
+    "id": null,
+    "x": 194,
+    "y": 1428.91,
+    "w": 946,
+    "h": 68,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

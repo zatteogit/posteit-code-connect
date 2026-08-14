@@ -118,6 +118,61 @@ di `price-subinfo` reso 20 invece di 24 → 138 − 114 = 24.
 ⚠ Restano da misurare `a03`, `a05`, `b03`, `b04` (forme *riga* e *boxed*): non sono state
 guardate, e usano famiglie diverse.
 
+## Chiuso il 13/08: lo spec è 102 a tutte e quattro le bande
+
+Il passo 1 («difetti condivisi dai due contesti») **risultava già eseguito** all'apertura
+della sessione, senza essere stato registrato: la main porta `component/pricing/subinfo`
+(14/24 ls 0,6), `component/pricing/info` (14/24), i margini 4 e 8 fra i paragrafi e il 4+4
+attorno al `previous-offer`, e rende **138** — cioè la forma card-detailed al pixel su
+`gamma` a xs·sm, che è proprio ciò che questa scheda aveva predetto.
+
+Restavano tre difetti, tutti sul lato concept:
+
+| difetto | dov'era | tier |
+|---|---|---|
+| contenuto **segnaposto** (`Advantage / 7 / ,00 / Lorem ipsum dolet`) a lg, md, xs | istanze di pagina | pagina |
+| filetto acceso a **sm**, dove `border-md-left` sta in `@media (min-width:992px)` (`core.css:3472`) | variante autorata | building block |
+| nodo `border` **largo 32 in `FILL`**, che rubava 32px alla colonna | variante autorata | building block |
+
+Il terzo è quello che produceva il numero: a md il contenuto usciva **107,4** invece di
+138,4, e «fino al 31/12/2016» andava a capo → subinfo **48** invece di 24, cioè **+24**.
+
+**Il modello sbagliato non erano i numeri, era la forma.** In CSS `border-left` e
+`padding-left` stanno sullo stesso box (`.advantage-detail-spec`); modellare il bordo come un
+**fratello** che occupa spazio è un'emulazione, e appena quel fratello prende una larghezza
+sbagliata il contenuto si sposta. Ora è uno `stroke` sinistro 1px `INSIDE` con
+`strokesIncludedInLayout: true` sul nodo `content` — cioè la stessa ricetta del `border-box`
+già scritta in `CLAUDE.md` — applicato sulle **quattro varianti autorate** di
+`.building-blocks/abstract-advantage`. Contenuto: `larghezza − 1 − 24` = 177,3 a lg, 138,4 a
+md; 193 e 183 a sm e xs, dove il bordo non c'è.
+
+> **Una larghezza che non si lascia scrivere non è sempre geometria stantia: può essere un
+> morsetto.** Il filetto restava 32 dopo `resize()` (no-op silenzioso, già noto), dopo
+> `layoutSizingHorizontal = FIXED`, dopo `HUG`, e dopo il round-trip di
+> `counterAxisSizingMode`. Ogni campo dell'istanza coincideva con la main e il nodo
+> **renderizzava** comunque 32. La causa era `minWidth = maxWidth = 32` — e
+> `overriddenFields` **non li elenca**, quindi il censimento degli override diceva che
+> l'unica differenza erano `counterAxisSizingMode` e `layoutGrow`. Si vedono solo
+> interrogandoli per nome.
+
+> **`minWidth`/`maxWidth` non si scrivono da nessun punto dentro un'istanza** — né sul nodo
+> di pagina né sull'istanza autorata dentro il componente: *«This property cannot be
+> overridden in an instance: min-size»*. Un morsetto messo dall'interfaccia è quindi
+> **irraggiungibile via script**, e l'unica uscita è cambiare il portatore. È il motivo per
+> cui la correzione è finita su `content`: non per eleganza, perché l'altra strada non
+> esiste.
+
+> **Il segnaposto non si vede dove non va a capo.** Lo stesso testo sbagliato stava su tre
+> bande e produceva un numero su **una sola** — quella dove la colonna era abbastanza
+> stretta. Un censimento del contenuto fatto guardando le altezze avrebbe trovato un caso
+> su tre.
+
+**Prova che nient'altro si è mosso**: 200 altezze di pagina rilette dopo, identiche alla
+lettura fatta **prima** di scrivere — `gamma` compresa (24 istanze della stessa main).
+
+**Resta aperto**: `content-main`, `−18 / −18 / −26 / −64`, non scomposto. `a01` è
+**parcheggiata**: sta nella terza fascia della priorità, e la prossima è `vol-01`.
+
 ## Poi: `content-main`, −18 / −18 / −26 / −66
 
 Non ancora scomposto. È il secondo blocco della pagina e il delta cresce con la larghezza,
@@ -299,3 +354,96 @@ chiuso (a01 md, a06 a tutte le bande) e le nove altezze non sono rimisurate, que
 2. Chiudere `a01 md` (126 dove il kit dà 102) e `a06` (il `previous-offer` a tutte le bande).
 3. Rimisurare le nove pagine e rifare `figma-altezze.json`.
 4. Solo allora: `content-main` di `a01`, ancora intatto (−18 / −18 / −26 / −66).
+
+---
+
+> Le due sezioni qui sopra e qui sotto sono **due passi successivi**, non due
+> racconti alternativi: prima lo spec `advantage-detail-spec` (che chiude l'abstract e
+> lascia aperto `content-main`), poi la chiusura della schermata a Σ0. Sono state scritte
+> da due sessioni diverse e il merge le ha messe in conflitto perché toccavano lo stesso
+> punto del file.
+
+## Chiusa il 13/08 a Σ|Δ| 0 — e le undici concept sono scese con lei
+
+**2323 · 1853 · 2025,19 · 2080: il kit al pixel alle quattro bande.** Blocchi 8×8 diversi
+**11,96 / 8,85 / 8,68 / 8,53 %**, tutte e quattro sotto la soglia di 12.
+
+Il blocco lasciato aperto era `content-main`, **−16 / −16 / −24 / −58**, con l'ipotesi scritta
+«probabilmente una griglia che non riflusce come il kit». Non era una griglia: erano **quattro
+difetti indipendenti**, e nessuno dei quattro riguardava il riflusso.
+
+### 1. Il `margin-top` di `.row-space` non era modellato — e il token esisteva
+
+Il kit: `container = margin-top della .row-space + altezza della pillola`, perché il
+`margin-bottom` della pillola e il margine negativo di `.row-fix` **si annullano esattamente**
+(fatto già scritto per `banner`). Il `margin-top` è **16 · 16 · 24 · 24**, cioè esattamente
+`component/main/row-space/margin-top`, che esisteva ed era già usato da 25 nodi.
+
+Legato al `paddingTop` del nodo `row` sulle **44 bande delle 11 concept**: −16 / −16 / −24 /
+−24, chiuso senza un numero nuovo. *Terza volta che la correzione è «trovare il precedente»,
+non «progettare il modello».*
+
+### 2. Il `pop` non arrivava alle voci di lista — e il kit lo dichiara in DUE regole gemelle
+
+A lg il kit rende **18/26** sia i `<p>` sia i `<li>` dentro la pillola; Figma dava 18/26 ai
+paragrafi (`component/section/body`) e lasciava le voci a **16/24** (`body/medium/regular`).
+Costo a lg: −4 sulla prima lista e **−30 sulla seconda**, perché a 16px una voce non va a capo
+dove il kit la manda a capo a 18px.
+
+```
+core.css:14419  .display-pop .main-pills:not(...) .box-editable-area p   { 18/26 }
+core.css:14425  .display-pop .main-pills:not(...) .list-check li         { 18/26 }
+```
+
+> **Due regole gemelle con lo stesso scope e gli stessi valori sono UNA decisione scritta due
+> volte.** Il kit le separa solo perché ciascuna porta altri selettori compagni
+> (`panel-cards-trendy` per il `p`, `panel-cards-detailed` per il `li`). Qui la regola del
+> progetto — *due ancore diverse restano due token* — non si applica: non sono due ancore, è
+> la stessa. Riusato `component/section/body` sulle **176** voci, e riscritta la sua
+> descrizione perché nomini entrambe le righe **e il `:not(...)`**, che è parte dell'ancora:
+> `main-pills-collection-link`, `main-pills-lead` e le pillole con accordion **non** prendono
+> il pop.
+
+### 3. Il `btn-container` dell'advantage perdeva gli 8 sotto il bottone
+
+Il kit mette due margini su due elementi diversi: il `.btn` ha `8` sopra e `8` sotto, e il
+`.btn-container` ha la utility `mt-*` sopra e — **solo a xs** — gli 8 di `core.css:12744`
+sotto. In Figma il paddingBottom era **0** quasi ovunque.
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| paddingBottom (comune a tutti) | **16** | **8** | **8** | **8** |
+
+Messo sulle **20 varianti** di `.building-blocks/abstract-advantage`, e propagato da solo alla
+maggior parte delle 44 istanze.
+
+> **La utility del `.btn-container` è PER PAGINA, e la nota che avevo scritto era sbagliata.**
+> `CLAUDE.md` diceva «le pagine concept scrivono `mt-3`»: vero per **sei** (a03 a04 a05 b03 b04
+> b05 → paddingTop 24 costante), falso per **cinque** (a01 a02 a06 b01 b02 scrivono `mt-md-3`
+> → 8 · 8 · 24 · 24). Per questo il paddingTop resta un override d'istanza e solo il
+> paddingBottom sale sulla main. Dieci istanze erano sbagliate, fra cui le quattro `boxed` che
+> portavano **32** dove ogni consumatore vuole 24.
+
+### 4. La pillola wizard: un testo NUDO non è un paragrafo
+
+L'ultimo blocco rendeva **116 contro 114** a lg. Dentro, il kit ha letteralmente
+`<div class="main-pills"><div class="main-pills-wrap">...</div></div>`: il `...` è un **nodo di
+testo nudo**, non un `<p>` dentro `.box-editable-area`, quindi la regola del pop non lo
+raggiunge e resta **16/24**. Figma gli dava `component/section/body`, cioè 18/26 a lg.
+Corretto a `body/medium/regular` su tutte e 44 le bande.
+
+> **Lo stesso stile è giusto in un punto e sbagliato dieci centimetri più sotto**, e il
+> discriminante non è il componente ma il **selettore**: `p` dentro `.box-editable-area` sì,
+> testo nudo dentro `.main-pills-wrap` no. Una passata «uniformiamo la tipografia della
+> pillola» avrebbe sbagliato di 2px a lg su undici pagine.
+
+## Cancelli
+
+- `a01` **+0 / +0 / +0 / +0**; `content-main` a delta 0 alle quattro bande (844 · 708 · 676 ·
+  704) e la pillola dell'offerta a **488** a lg, il kit al pixel.
+- Blocchi 8×8: **11,96 / 8,85 / 8,68 / 8,53 %**, tutte sotto soglia.
+- **Le 14 schermate chiuse non si muovono.** Le 11 concept scendono tutte insieme — b03
+  278→218, b01 328→258, a03 362→292, a04 388→334, b05 298→244, b04 328→282 — perché i quattro
+  difetti erano **identici sulle 44 bande**. `menu` e `scheda-default` salgono di 8 (il
+  paddingBottom del `btn-container`, che condividono): correzione giusta su pagine ancora
+  lontane, come già visto altrove.
