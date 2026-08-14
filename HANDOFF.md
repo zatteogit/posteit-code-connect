@@ -131,21 +131,39 @@ sono scheletri, Σ 1014 / 3116 / 3673.
      l'hero **dipinge** e il margine deve stare fuori dalla vernice.
    Diario: [`scratchpad/schermata-b03.md`](scratchpad/schermata-b03.md).
 
+10. **`abstract-advantage` `template=tabella`** — stesso giorno, secondo tempo. Censito prima
+    di toccare: lo spec `riga` e' usato **solo** da quel template e solo su `a03` e `b03`
+    (16 istanze ciascuna, camminate sui 200 frame), quindi nessuna schermata chiusa e'
+    esposta — e la descrizione del set, che citava anche `a01-elenco`, era **stale**.
+    Corretti quattro difetti del set (padding `0/0/8/0` → **8/4/8/4**, `FIXED 48` →
+    **HUG + `min-height: 46`** di `core.css:8822`, filetto `#1a1c1e` → **`#c6c6c9`**,
+    `strokesIncludedInLayout` → **true**), tolto il bordo alla `price` che nel kit non ce
+    l'ha, e trasformata la quarta "riga" in quello che e': il `<p>` della nota. Righe
+    **46 · 59 · 46**. `b03` chiude a **−56 / −4 / +2 / +2** e il blocco di `a03` a
+    **−48 / −4 / −4 / +2**; **192 frame su 200 fermi**, gli 8 mossi sono le due `*03`.
+
 ## Prossima schermata
 
 `tools/gate/classifica.py` (base rigenerata il 14/08) mette in cima alle aperte **`b04`**
-(Sigma 16) e **`b05`** (Sigma 22), poi `b03` (58), `b01` (60), `b02` (104). Le **quindici**
+(Sigma 16) e **`b05`** (Sigma 22), poi `b01` (60), `b03` (64), `b02` (104). Le **quindici**
 schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
 
-> ⚠ Il residuo delle Concept B e' **una causa sola e di tier componente**:
-> `.building-blocks/abstract-advantage`. Su `b03` (`template=tabella`) vale −31 / +9 / +9 / +9
-> e vale anche per **`a03`**, che usa lo stesso template. Le misure kit sono gia' fatte, nel
-> diario: il kit da' tre righe di specifica **46 / 59 / 50** e una **nota `p.fs-extrasmall`**,
-> Figma quattro righe tutte da 48. Da fare misurando `b03` e `a03` insieme.
+> ⚠ Di `b03` restano **due residui nominati**, tutti e due di tier componente e tutti e due
+> con le misure gia' fatte (diario `scratchpad/schermata-b03.md`):
+> 1. **la cella prezzo e' una composizione, non un numero**: il kit fa `p.price-detail` un
+>    `table-row` con `price-value` 36px/**34** (40 a lg) + supvalue/currency 20/26 → cella 34,
+>    riga **50**; Figma ha un testo solo. Vale −4 a xs·sm e +2 a md·lg. Il pezzo giusto
+>    **esiste gia'**, e' il `price-detail` di `advantage-detail-spec/contenitore` (portato a 34
+>    nel giro `a01`);
+> 2. **i due bottoni non si impilano a xs**: il kit li impila con `.block-xs` (104 contro 52)
+>    → −52, cioe' tutto il residuo di xs. `layoutMode` **non e' sovrascrivibile** su un figlio
+>    d'istanza (no-op silenzioso) e l'asse `responsive=true` di `button-group/default` **non fa
+>    niente** (provato e revocato). Serve un intervento sul gruppo: o `responsive=true` diventa
+>    davvero verticale, o gli si da' un asse `breakpoint`.
 >
 > ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
-> parte.
+> parte. `a03` e' l'unica che ha gia' l'advantage a posto.
 
 ## Aperti nominati, senza schermata assegnata
 

@@ -2447,3 +2447,44 @@ E quattro regole di metodo, tutte pagate qui.
 > quindi la stessa correzione **deve** produrre lo stesso numero su tutte e cinque. Ha prodotto
 > **−194 / +4 / +28 / +40** su cinque pagine su cinque — e se una avesse preso la correzione a
 > meta', si sarebbe vista senza aprire nulla.
+
+## Lo spec `tabella`, e quattro no-op che non falliscono (14/08)
+
+Secondo tempo del giro Concept B: `.building-blocks/advantage-detail-spec/riga` portato al
+kit (**46 · 59 · 46**), `b03` a **−56 / −4 / +2 / +2**, blocco di `a03` a **−48 / −4 / −4 / +2**,
+**192 frame su 200 fermi**. Fatti del kit da non ri-derivare: `.advantage-detail-spec` ha
+`py-2 px-1` (8/4/8/4) e **`min-height: 46px`** (`core.css:8822`) — e' quel minimo, non il
+contenuto, a fare i 46 della riga a una riga sola; il filetto e' `.border-xs-bottom` 1px
+**`#c6c6c9`** (`core.css:2575`) sulle prime due righe e **non** sulla `price`; la cella prezzo
+e' un `table-row` con `price-value` 36px/**34** (40 a lg) e supvalue/currency 20/26, quindi
+**34**; i due bottoni si impilano a xs per `.block-xs`, 8+36+8 due volte = **104**.
+
+> **Prima di uno swap «ovvio», campiona la vernice.** Un `button/text/on-white` accanto a un
+> `button/default/on-light` grida incoerenza fra fratelli, ed ero pronto a scambiarlo. Ma
+> `.btn-default` nel kit rende **fondo trasparente, bordo trasparente, raggio 10 a xs**: e'
+> esattamente `button/text/*`. Il set `button/default/on-light` non ha nemmeno un
+> `Type=default` — avrei messo `secondary`, cioe' un bottone contornato. *L'incoerenza fra
+> fratelli e' un ottimo rilevatore e un pessimo giudice.*
+
+> **`layoutMode` non e' sovrascrivibile su un figlio d'istanza, e non lo dice.** La scrittura
+> passa senza errore e il frame resta com'era. Si aggiunge a `min-size`, `stack-positioning`
+> e `relative-transform`, ma e' peggiore delle altre tre: quelle **sollevano**, questa no.
+
+> **Un asse puo' esistere e non fare niente.** `button-group/default` ha `responsive=true|false`,
+> e a xs le due varianti sono **identiche**. Provato e revocato: una property che dichiara una
+> responsivita' che il componente non ha e' peggio della sua assenza.
+
+> **La geometria di un'istanza dentro uno slot resta stantia anche in call pulita.** Tre righe
+> dichiaravano `AUTO` + `HUG` + `minHeight 46` + padding 8/8 e misuravano 48 tutte e tre, cioe'
+> il valore di prima. Le ha sbloccate il round-trip `AUTO → FIXED → AUTO` **sul solo asse
+> counter**. *Una scatola che contraddice i propri campi non e' un difetto di modello: e' una
+> scatola che nessuno ha ricalcolato.*
+
+> **Azzerare il padding di un'istanza non toglie l'override: lo crea.** Volevo riportare le
+> righe al padding della main e ho scritto `0`: si sono schiacciate tutte sul `min-height`.
+> Per tornare alla main si scrive **il valore della main**, letto da `mainComponent`.
+
+> **Il contenuto di uno SLOT autorato per pagina non segue la main.** Tolta la quarta riga
+> dalle quattro varianti `tabella`, sulle otto bande di pagina c'era ancora: lo slot `Righe` e'
+> autorato li'. La nota **aggiunta** alla main invece e' arrivata — *si eredita cio' che il
+> main aggiunge fuori dallo slot, non cio' che toglie dentro.*

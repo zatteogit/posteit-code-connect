@@ -197,6 +197,75 @@ a md e lg **il bottone è già giusto**, e tutto il residuo è nelle righe.
 `breakpoint`) e tocca anche **`a03`**, che usa lo stesso template: va fatto misurando le due
 pagine insieme, perché una correzione sul componente le muove tutte e due.
 
+### Eseguito lo stesso giorno — il blocco chiude a sm·md·lg, resta xs
+
+Censito prima di toccare: lo spec `riga` è usato **solo** da `template=tabella`, e solo su
+`a03` e `b03` (16 istanze ciascuna, camminando i 200 frame). Nessuna schermata chiusa è
+esposta — e la descrizione del set, che citava anche `a01-elenco`, era **stale**.
+
+Quattro difetti nel set `.building-blocks/advantage-detail-spec/riga`, tutti misurati:
+
+| | prima | kit |
+|---|---|---|
+| padding | `0/0/8/0` | **`8/4/8/4`** (`py-2 px-1`) |
+| altezza | `FIXED 48` | **HUG + `min-height: 46`** (`core.css:8822`) |
+| filetto | 1px **`#1a1c1e`** | 1px **`#c6c6c9`** (`.border-xs-bottom`, `core.css:2575`) |
+| filetto in layout | `false` | **`true`** — in CSS l'altezza è auto, quindi il bordo si somma |
+
+più il `type=price`, che nel kit **non ha nessun bordo**, e i due frame interni (`Data Info`,
+`Price`) con un `paddingBottom: 4` che il kit non ha. Dopo: **46 · 59 · 46**.
+
+Sulle pagine: lo slot `Righe` è **autorato per pagina**, quindi togliere la quarta riga dalla
+main non la toglieva dalle otto bande — vanno tolte lì. E la nota è entrata come nodo della
+main (`p.fs-extrasmall`, 12/18, `mt-1 mt-sm-2` = 4/8), con `a03` che la sovrascrive
+(`fs-small mt-4` → 14/20, padding 24/8).
+
+**Esito**: `b03` **−56 / −4 / +2 / +2**; il blocco `abstract-advantage` di `a03` passa a
+**−48 / −4 / −4 / +2**. Cancello: **192 frame su 200 fermi**, e gli 8 mossi sono `a03` e `b03`.
+
+### I due residui, nominati
+
+1. **La cella prezzo è una composizione, non un numero.** Il kit fa `p.price-detail` un
+   `display: table-row` con tre `table-cell`: `price-value` **36px/34** (40 a lg),
+   `price-supvalue` e `price-currency` 20/26 — altezza **34**, quindi riga **50**. Figma ha un
+   **testo solo** (`body/large/bold` 20/28, 24/36 su alcune bande), da cui riga 46 o 52. Vale
+   −4 a xs·sm e +2 a md·lg. Il pezzo giusto **esiste già**: è il `price-detail` di
+   `.building-blocks/advantage-detail-spec/contenitore`, portato a 34 nel giro `a01` del 13/08.
+   *Non l'ho toccato: metterci una interlinea giusta con un corpo sbagliato sarebbe metà
+   modello, e mezzo modello coerente rotto costa più del difetto.*
+2. **I due bottoni non si impilano a xs.** Il kit li impila con `.block-xs` (`display:block`
+   sugli `span`): 8+36+8 + 8+36+8 = **104**, contro i 52 di Figma → −52, l'intero residuo di
+   xs. Il secondo bottone **c'era già e stava spento**; acceso, va alla taglia giusta con
+   `Size=xs` (36 a xs·sm, 52 da md), e a sm·md·lg il gruppo torna esatto.
+
+> **Il secondo bottone sembrava della famiglia sbagliata, e la misura ha salvato lo swap.**
+> `button/text/on-white` accanto a un `button/default/on-light` è un'incoerenza che grida
+> «swap»; ma `.btn-default` nel kit rende **fondo trasparente, bordo trasparente, raggio 10 a
+> xs** — cioè esattamente `button/text/*`. Il set `button/default/on-light` non ha nemmeno un
+> `Type=default`: avrei messo `secondary`, che è un bottone contornato, e il render lo avrebbe
+> smentito. *Prima di uno swap «ovvio», campiona la vernice.*
+
+> **`layoutMode` non è sovrascrivibile su un figlio d'istanza, e non lo dice.** Scrivendo
+> `row.layoutMode = 'VERTICAL'` la chiamata è passata senza errore e la riga è rimasta
+> `HORIZONTAL`: si aggiunge alla lista dei no-op silenziosi con `min-size`,
+> `stack-positioning` e `relative-transform`. E l'asse che il componente offre per il caso —
+> `button-group/default` `responsive=true` — **non fa niente**: provato e revocato, perché una
+> property che dichiara una responsività che non c'è è peggio della sua assenza. Restano due
+> strade, tutte e due di tier componente: rendere `responsive=true` davvero verticale, oppure
+> una variante `breakpoint` del gruppo.
+
+> **La geometria di un'istanza dentro uno slot resta stantia anche in call pulita.** A sm le
+> tre righe dichiaravano `counterAxisSizingMode: AUTO`, `layoutSizingVertical: HUG`,
+> `minHeight: 46` e padding 8/8 — e misuravano 48 tutte e tre, cioè il valore di prima. Le ha
+> sbloccate il round-trip `AUTO → FIXED → AUTO` **sul solo asse counter**. *Una scatola che
+> contraddice i propri campi non è un difetto di modello: è una scatola che nessuno ha
+> ricalcolato.*
+
+> **Azzerare il padding di un'istanza non toglie l'override: lo crea.** Volevo che le righe
+> tornassero al padding della main e ho scritto `0`: le tre si sono schiacciate tutte sul
+> `min-height` (138 invece di 151). Per tornare alla main si scrive **il valore della main**,
+> letto da `mainComponent`.
+
 ---
 
 ## Cancello
