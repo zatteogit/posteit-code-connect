@@ -88,6 +88,41 @@ Dopo le due correzioni il blocco 3 passa da **+226 / −129 / −165 / −117** 
 Le righe 1 e 4 sono **negative a tutte e due le bande** (−100/−108 e −52/−68): lì manca
 contenuto, non spazio.
 
+## Altri due difetti strutturali, corretti nello stesso giro
+
+- **Il `margin-bottom` dei pannelli non era modellato.** `.panel-cards` ha
+  `margin-bottom` **16 · 24 · 32 · 32**, cioè esattamente `component/main/section/margin-bottom`,
+  che esisteva già. Il pannello **dipinge**, quindi il margine è andato sulla riga che lo
+  contiene, non su di lui. Quattro righe × quattro bande.
+- **Il bottone della CTA era a taglia fissa.** Il kit dà `.btn-responsive` **36 a xs·sm e 52 da
+  md**, più `margin-bottom: 8`. In Figma era 52 a tutte le bande.
+
+> **`Size=xs` non è la rampa: fuori da un `button-group` è un letterale.** Impostandolo il
+> bottone è andato a **36 a tutte e quattro le bande** — cioè l'errore opposto. La rampa la
+> porta l'**alias per modo** `component/button/group/responsive-size`, con
+> `setProperties({ Size: createVariableAlias(v) })`. Sui bottoni dentro il gruppo `Size=xs`
+> *sembrava* funzionare perché lì l'alias c'è già un livello più su.
+
+Dopo: la riga della CTA è a **−1** alle quattro bande (il residuo è la `.row.collapse` alta 1
+che il kit conta), e il blocco 3 passa a **+218 / −105 / −93 / −69**. Σ di pagina **761 → 609**.
+
+## Il residuo è ora una firma per riga, non un numero
+
+| riga | xs | sm | md | lg |
+|---|---|---|---|---|
+| 1 `panel-cards-detailed` | −84 | −100 | −76 | −84 |
+| 2 `panel-cards-detailed` | +32 | +16 | +10 | +26 |
+| 3 `panel-cards-detailed` | **+307** | **+16** | **+10** | **+26** |
+| 4 `panel-cards-default-icon` | **−36** | **−36** | **−36** | **−36** |
+| 5 CTA | −1 | −1 | −1 | −1 |
+
+- **Le righe 2 e 3 hanno delta identico da sm in su** e divergono solo a xs: è la conferma che
+  in Figma sono **lo stesso contenuto**, mentre il kit dà alla terza una card più corta (250
+  contro 525 a xs).
+- **La riga 4 è −36 costante a tutte e quattro le bande**: una firma così è **un elemento
+  mancante di altezza fissa**, non una misura da aggiustare.
+- La riga 1 è negativa ovunque (−76…−100): manca contenuto anche lì.
+
 ## Restano anche
 
 - **blocco 2** (`content-multiwrap`): +36 / +36 / −86 / −38 — cambia segno fra sm e md,
