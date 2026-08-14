@@ -160,8 +160,10 @@ prima le schermate **con un form**, poi le attivita' **post login**, poi il rest
 distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
 --form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
 
-Prima aperta della fascia col form: **`cerca-risultati`** (Sigma 761, +282 / −83 / −249 /
-−147), poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home`
+**In corso: `cerca-risultati`** (Sigma 793, +218 / −147 / −313 / −115 — il numero e' salito
+di 32 perche' due correzioni strutturali provate hanno scoperto il residuo di contenuto:
+diario `scratchpad/schermata-cerca-risultati.md`). Poi `cerca-mappa-risultati` (940) e
+`bacheca` (1014). Post login: `appuntamenti-home`
 (641). Nel resto: `b01` (60), `b03` (64), `b02` (104). Le schermate chiuse sono **diciassette**,
 tutte nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
 `banner`).
