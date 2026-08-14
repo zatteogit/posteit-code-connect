@@ -541,3 +541,28 @@ il ciclo per schermata non finisce quando Σ smette di scendere.
    titolo**, la lista manca. Trovati solo perché il censimento per nome `tailback` aveva
    risposto «non ci sono» — *il selettore per nome non trova gli stessi oggetti su pagine
    diverse*, terza volta.
+
+---
+
+## Nota di metodo: due sessioni sullo stesso file, e una mia diagnosi da correggere
+
+Questa schermata è stata lavorata **in contemporanea da due sessioni** sullo stesso file
+Figma e sullo stesso repo (PR #26 e PR #27). Le misure hanno sempre concordato sul risultato,
+ma una conclusione scritta dal lato #26 va corretta.
+
+> **Avevo attribuito alla «geometria stantia» un cambiamento che era di un'altra sessione.**
+> Avevo letto la card della griglia a **220 / 516**, poi a **236 / 510**, e avevo spiegato la
+> differenza con una lettura stale del Plugin API — costruendoci sopra anche una lezione sul
+> fatto che *due numeri che tornano non si validano a vicenda se vengono dalla stessa
+> lettura* (il −16 per card × 5 dava esattamente il −80 della griglia). La lezione resta
+> vera in generale, ma qui la causa più semplice era un'altra: **la card è stata corretta
+> mentre la misuravo**.
+>
+> La regola che ne esce: **quando due spiegazioni reggono, quella che coinvolge un agente
+> attivo va verificata per prima**, perché si falsifica in un secondo — basta guardare se
+> qualcun altro sta scrivendo sullo stesso file. Non l'ho fatto, e ho scritto una diagnosi
+> più esotica del necessario.
+
+Conseguenza operativa, già in `HANDOFF.md`: al check-in di una PR, **controllare sempre se
+`main` è avanzato e mergiarlo**. Il 13/08 alle ~19:40 e alle ~04:55 del 14/08 la PR #26 era
+`dirty` proprio per questo, e il conflitto era ogni volta su questo file.
