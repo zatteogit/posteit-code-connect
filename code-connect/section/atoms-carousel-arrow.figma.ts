@@ -49,12 +49,21 @@ const classi = [isPrev ? 'slick-prev' : 'slick-next', 'slick-arrow', isDisabled 
   .join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL RAGGIO NON È COSTANTE, e non è un asse. Misurato: la prima coppia di
-//    frecce di `home` rende **raggio 4 a 375** e 36 dalle altre bande, mentre
-//    le altre coppie sono cerchi ovunque. Cioè due caroselli della stessa
-//    pagina disegnano la freccia in due modi, e la differenza vive a xs. Il
-//    componente ne modella uno solo: prima di aggiungere un asse va deciso se
-//    il quadrato a xs sia voluto o un residuo del kit.
+// 1) ✅ IL RAGGIO 4 NON È UN RESIDUO NÉ UN ASSE MANCANTE: È UN'ALTRA FRECCIA.
+//    Misurato per selettore il 14/08 su `home`, quattro larghezze:
+//      `.campaign-alfa .slick-arrow`      → 2 esemplari a TUTTE le bande, raggio 36
+//      `#content-abstract-hero .slick-arrow` → 2 esemplari **solo a 375**, raggio 4
+//    L'hero **sovrascrive** la freccia generica
+//    (`#content-abstract-hero .hero-arrows .slick-prev/.slick-next`, core.css
+//    7131-7135): fondo `transparent`, `border-radius: .25rem` = 4, e il glifo
+//    non è lo `::before` ma un PNG (`ico-campaign-arrow.png`, 2.25rem = 36,
+//    `background-position: left|right`, core.css 7138-7152).
+//    Quindi questo componente modella la freccia **generica**, ed è corretto
+//    così: la freccia dell'hero è un altro atomo, e in Figma non esiste. Il
+//    sospetto iniziale — «due caroselli disegnano la freccia in due modi, forse
+//    è un residuo» — era la domanda giusta con la conclusione sbagliata: non
+//    serve un asse, serve un secondo componente. Che però rende **a una banda
+//    sola**, quindi va deciso se valga la pena.
 // 2) IL NUMERO DI FRECCE RESE DIPENDE DALLA LARGHEZZA (10/8/6/6): non è una
 //    proprietà di questo componente, ma spiega perché un confronto visivo fra
 //    bande trova «frecce che spariscono» senza che nulla sia rotto.

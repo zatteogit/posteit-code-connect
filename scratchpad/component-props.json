@@ -313,9 +313,6 @@
     "variant",
     "breakpoint"
    ],
-   "2250:6420": [
-    "breakpoint"
-   ],
    "10718:165": [
     "Content#10718:6",
     "Details#10718:7",
@@ -720,15 +717,6 @@
     "has button#3155:0",
     "breakpoint"
    ],
-   "3000:36060": [
-    "has subtitle#2928:0",
-    "has body text#3045:8",
-    "has-panel-RinnovoServizio-PosteID#3647:1",
-    "has-breadcrumb#3704:0",
-    "has-button#3741:0",
-    "has-illustration#3966:0",
-    "breakpoint"
-   ],
    "2287:5937": [
     "has subtitle#2928:0",
     "h1#5495:0",
@@ -865,10 +853,6 @@
    "11760:2736": [
     "has-button#2781:0",
     "breakpoint"
-   ],
-   "3666:89640": [
-    "breakpoint",
-    "user"
    ],
    "2438:28389": [
     "has-secondary-button#2757:0",

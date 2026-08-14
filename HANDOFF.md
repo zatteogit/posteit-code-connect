@@ -456,7 +456,18 @@ Unica eccezione: la **libreria icone** `wh4cIS4loTocyflgpCl1ce` è stata pubblic
 
 ### Code Connect
 
-**269 template** — 176 sulla libreria più 93 icone — con `tsc --noEmit`,
+⚠ **PUBBLICATI il 14/08**, per decisione dell'utente — `npx figma connect publish`,
+etichetta **`Code`**, su entrambi i fileKey. Da quel momento gli snippet sono
+visibili in Dev Mode a chiunque apra la library: non è più materiale di repo.
+La **library Figma** invece resta non pubblicata (le modifiche ai componenti non
+raggiungono i consumatori finché non lo decide una persona dall'app).
+Tre template rimossi dopo la prima pubblicazione sono stati tolti anche da Figma
+con `npx figma connect unpublish --node … --label Code`: **`publish` non
+disinstalla ciò che non trova più**, quindi cancellare un file dal repo lascia lo
+snippet vivo in Dev Mode. È il modo in cui questo lavoro produce orfani dal lato
+pubblicato, e va fatto nello stesso passaggio.
+
+**266 template** — 173 sulla libreria più 93 icone — con `tsc --noEmit`,
 `figma connect parse` e i tre controlli di accordo puliti, e **tutti e 255 i
 bersagli che risolvono sul file vivo**. Misurato il 14/08 (§8 per i comandi). I
 template **non sono mai stati pubblicati** con `send_code_connect_mappings`.
@@ -473,7 +484,7 @@ Censita il 14/08 camminando l'albero di ogni page (`/v1/files/:key/nodes` **senz
 **181 fra componenti e set vivi**, di cui 5 su `.backup`. Erano 33 senza template;
 oggi sono **zero**.
 
-Dei 33, **31 hanno avuto il loro template** e **due sono stati ritirati**: `OTP-item`
+Dei 33, **30 hanno avuto il loro template** e **tre sono stati ritirati**: `OTP-item`
 (2403:17522) e `codice_OTP` (2403:17525) rendevano la stessa cosa di
 `.atom/input/OTP` (5111:88023) e `text-field/OTP` (5105:87947), che il template ce
 l'avevano già — e sono le loro stesse descrizioni a dirlo. Stanno ora nella sezione
@@ -487,12 +498,24 @@ perché. Verificato prima di spostarli: l'unica istanza di `OTP-item` sta dentro
 > giusta era il ritiro, non la riga di codice in più. È la regola bidirezionale
 > applicata al Code Connect.
 
-Due voci restano aperte **sul modello, non sulla copertura**:
-`.atoms/carousel-arrow` disegna una freccia con **raggio 4 a xs** su un carosello e
-36 su tutti gli altri della stessa pagina (misurato — va deciso se il quadrato sia
-voluto); e `.pattern/password/requirements` è una **vetrina di campioni**, non un
-componente riusabile: il template c'è, ma la voce giusta potrebbe essere ritirarla e
-tenere solo `password/requirement`.
+Il terzo ritiro è **`.pattern/password/requirements`**: era una vetrina di
+campioni, non un componente riusabile — il suo asse `breakpoint` ha anche il
+valore `all`, che non è una larghezza ma la colonna che li mostra tutti. Chi la
+istanziava si portava in pagina sei criteri di esempio. Resta vivo
+`password/requirement`, che è il componente vero.
+
+> ⚠ **Un ritiro senza `unpublish` lascia lo snippet vivo.** I tre template rimossi
+> erano già stati pubblicati: `publish` non disinstalla ciò che non trova più, e
+> senza `npx figma connect unpublish --node … --label Code` sarebbero rimasti in
+> Dev Mode a puntare a componenti ritirati. Da qui in avanti le due mosse vanno
+> nello stesso passaggio.
+
+I due **ghost PosteID** (`abstract/profilo-PosteId` 3000:36060, `nav-posteID`
+3666:89640) non sono stati ritirati in «Deprecati», ed è una scelta: hanno
+`parent: null` e 10 e 1 istanze, tutte dentro altro materiale ghost, e la regola
+del progetto dice che **un ghost non si riesuma** — ri-ancorarlo alla tela per
+ritirarlo sarebbe proprio il gesto che la regola vieta. Muoiono da soli; sono
+stati rimossi i loro template, che erano l'unica cosa viva che li citava.
 
 Due componenti hanno template ma sono **ghost** — risolvono per id, non stanno
 su nessuna page: `abstract/profilo-PosteId` (3000:36060) e `nav-posteID`

@@ -1410,22 +1410,6 @@
     }
    }
   },
-  "2250:6420": {
-   "name": ".pattern/password/requirements",
-   "type": "COMPONENT_SET",
-   "props": {
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "lg",
-      "md",
-      "sm",
-      "xs",
-      "all"
-     ]
-    }
-   }
-  },
   "10718:165": {
    "name": "Tile/Default",
    "type": "COMPONENT_SET",
@@ -3350,45 +3334,6 @@
     }
    }
   },
-  "3000:36060": {
-   "name": "abstract/profilo-PosteId",
-   "type": "COMPONENT_SET",
-   "props": {
-    "has subtitle#2928:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "has body text#3045:8": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "has-panel-RinnovoServizio-PosteID#3647:1": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "has-breadcrumb#3704:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "has-button#3741:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "has-illustration#3966:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "lg",
-      "md",
-      "sm",
-      "xs"
-     ]
-    }
-   }
-  },
   "2287:5937": {
    "name": "abstract/registrazione-prelogin",
    "type": "COMPONENT_SET",
@@ -4052,25 +3997,6 @@
      "options": [
       "sm",
       "xs"
-     ]
-    }
-   }
-  },
-  "3666:89640": {
-   "name": "nav-posteID",
-   "type": "COMPONENT_SET",
-   "props": {
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "md-lg",
-      "sm-xs"
-     ]
-    },
-    "user": {
-     "type": "VARIANT",
-     "options": [
-      "rapp-legale"
      ]
     }
    }
