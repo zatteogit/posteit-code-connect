@@ -2593,8 +2593,8 @@ gestire tutte le casistiche.** Censite le utility `m*`/`p*` sulle **50 pagine as
 > `tech/spacing/step-N` chi legge il markup deve ricordarsi lo scarto a memoria.
 >
 > **E per questo non si rinominano i primitivi** (alternativa valutata e scartata): la
-> numerazione `spacing/N = 8×N` si autodescrive ed e' coerente con le frazioni (`1-2` = 4,
-> `3-2` = 12); Bootstrap non ha un nome per 48, 64, 80, 96, 112, che nel file si usano;
+> numerazione `spacing/N = 8×N` si autodescrive; Bootstrap non ha un nome per 48, 64, 80, 96,
+> 112, che nel file si usano;
 > e soprattutto rinominare farebbe **parlare Bootstrap al tier sotto**, cioe' colonizzare il
 > design system col vocabolario del framework. Il giorno che il kit cambia griglia, il
 > vocabolario morto sarebbe nei primitivi invece che in `tech`, dove si butta.
@@ -2607,3 +2607,40 @@ gestire tutte le casistiche.** Censite le utility `m*`/`p*` sulle **50 pagine as
 ⚠ Nella descrizione di ogni rampa sta anche la regola pagata lo stesso giorno: **se l'utility
 e' un margine e il nodo che la emette dipinge, il portatore non e' il suo padding** — cadrebbe
 dentro la vernice; si mette come padding del nodo adiacente, che non dipinge.
+
+
+## Correzione: il contratto della scala primitiva regge 13 volte e si rompe 4 (14/08)
+
+Avevo scritto qui sopra che «`spacing/N = 8×N` si autodescrive ed e' coerente con le
+frazioni». **Meta' vera.** Misurata la scala per intero:
+
+| nome | px | nome × 8 | |
+|---|---|---|---|
+| `0` `1-4` `3-8` `1-2` `1` `5-4` `11-8` `3-2` `2` `3` `4` `5` `6` | 0 · 2 · 3 · 4 · 8 · 10 · 11 · 12 · 16 · 24 · 32 · 40 · 48 | uguale | ✅ **13 su 17** |
+| `7` | **64** | 56 | ✗ |
+| `8` | **80** | 64 | ✗ |
+| `9` | **96** | 72 | ✗ |
+| `10` | **112** | 80 | ✗ |
+
+Da `spacing/7` la scala **passa in silenzio al passo 16** tenendo un nome che promette il
+passo 8. Le frazioni invece sono esatte tutte e sei (`1-4` = 2, `3-8` = 3, `1-2` = 4,
+`5-4` = 10, `11-8` = 11, `3-2` = 12).
+
+> **Un contratto che regge 13 volte su 17 e' peggio di nessun contratto**, perche' chi lo
+> verifica su un campione lo scrive come fatto — che e' esattamente quello che ho fatto io
+> stamattina, in questo file, senza guardare la coda.
+
+> **Le frazioni sono un sintomo da leggere, non solo una notazione.** `1-2` = 4 e' il passo 1
+> di Bootstrap e ricorre ovunque: si e' guadagnata il posto. Ma `3-8` = 3, `5-4` = 10 e
+> `11-8` = 11 non sono «mezzo gradino»: sono **misure una-tantum** del CSS travestite da
+> gradini. Un valore misurato che prende un nome di scala fa sembrare la scala piu' fitta di
+> quanto sia, e invita a scegliere 11 quando si intende «poco piu' di 8».
+
+**La base 8 pero' e' quella giusta, e la prova e' la distribuzione**: i valori che ricorrono
+davvero sono 8 · 16 · 24 · 32 · 40, che su base 4 sarebbero 2 · 4 · 6 · 8 · 10 — **tutti
+pari**, cioe' una scala che spreca meta' dei suoi interi. Il 4 e' correttamente «mezzo passo».
+
+Da fare, se si tocca: **riparare la coda** (`7`→`8`, `8`→`10`, `9`→`12`, `10`→`14`: sola
+rinomina, valori invariati, contratto ristabilito ovunque) e **togliere le una-tantum da
+`spacing/*`**, che non sono gradini. Con lo stesso cancello del giro sulle utility: rinomina
+piu' re-alias, e poi si prova che le 196 bande non si muovono.
