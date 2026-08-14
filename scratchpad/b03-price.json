@@ -1,0 +1,302 @@
+{
+ "414": {
+  "#content-abstract .advantage-detail-spec .clearfix": [
+   {
+    "tag": "div",
+    "cls": "clearfix",
+    "id": null,
+    "x": 265.16,
+    "y": 335,
+    "w": 132.84,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "inline-block pull-left me-3 relative",
+      "id": null,
+      "x": 265.16,
+      "y": 335,
+      "w": 44.47,
+      "h": 24,
+      "m": "0/16/0/0",
+      "p": "0/0/0/0",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "verticalAlign": "baseline",
+      "display": "block",
+      "figli": [
+       {
+        "tag": "p",
+        "cls": "fw-regular mb-0 previous-offer",
+        "id": null,
+        "x": 265.16,
+        "y": 335,
+        "w": 44.47,
+        "h": 24,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "verticalAlign": "baseline",
+        "display": "block",
+        "figli": [
+         {
+          "tag": "del",
+          "cls": "",
+          "id": null,
+          "x": 265.16,
+          "y": 337,
+          "w": 44.47,
+          "h": 20,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "verticalAlign": "baseline",
+          "display": "inline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "inline-block pull-left",
+      "id": null,
+      "x": 325.63,
+      "y": 335,
+      "w": 72.38,
+      "h": 34,
+      "m": "0/0/0/0",
+      "p": "0/0/0/0",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "verticalAlign": "baseline",
+      "display": "block",
+      "figli": [
+       {
+        "tag": "p",
+        "cls": "price-detail",
+        "id": null,
+        "x": 325.63,
+        "y": 335,
+        "w": 72.38,
+        "h": 34,
+        "m": "0/0/8/0",
+        "p": "0/0/0/0",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "verticalAlign": "baseline",
+        "display": "table-row",
+        "figli": [
+         {
+          "tag": "span",
+          "cls": "price-value",
+          "id": null,
+          "x": 325.63,
+          "y": 335,
+          "w": 23.17,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "36px",
+          "lineHeight": "34px",
+          "verticalAlign": "bottom",
+          "display": "table-cell"
+         },
+         {
+          "tag": "span",
+          "cls": "price-supvalue",
+          "id": null,
+          "x": 348.8,
+          "y": 335,
+          "w": 35.61,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/2/0/2",
+          "fontSize": "20px",
+          "lineHeight": "26px",
+          "verticalAlign": "top",
+          "display": "table-cell"
+         },
+         {
+          "tag": "span",
+          "cls": "price-currency",
+          "id": null,
+          "x": 384.41,
+          "y": 335,
+          "w": 13.59,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "20px",
+          "lineHeight": "26px",
+          "verticalAlign": "top",
+          "display": "table-cell"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-abstract .advantage-detail-spec .clearfix": [
+   {
+    "tag": "div",
+    "cls": "clearfix",
+    "id": null,
+    "x": 506.5,
+    "y": 498,
+    "w": 144.5,
+    "h": 34,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "verticalAlign": "baseline",
+    "display": "block",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "inline-block pull-left me-3 relative",
+      "id": null,
+      "x": 506.5,
+      "y": 498,
+      "w": 44.47,
+      "h": 24,
+      "m": "0/16/0/0",
+      "p": "0/0/0/0",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "verticalAlign": "baseline",
+      "display": "block",
+      "figli": [
+       {
+        "tag": "p",
+        "cls": "fw-regular mb-0 previous-offer",
+        "id": null,
+        "x": 506.5,
+        "y": 498,
+        "w": 44.47,
+        "h": 24,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "verticalAlign": "baseline",
+        "display": "block",
+        "figli": [
+         {
+          "tag": "del",
+          "cls": "",
+          "id": null,
+          "x": 506.5,
+          "y": 500,
+          "w": 44.47,
+          "h": 20,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "verticalAlign": "baseline",
+          "display": "inline"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "inline-block pull-left",
+      "id": null,
+      "x": 566.97,
+      "y": 498,
+      "w": 84.03,
+      "h": 34,
+      "m": "0/0/0/0",
+      "p": "0/0/0/0",
+      "fontSize": "16px",
+      "lineHeight": "24px",
+      "verticalAlign": "baseline",
+      "display": "block",
+      "figli": [
+       {
+        "tag": "p",
+        "cls": "price-detail",
+        "id": null,
+        "x": 566.97,
+        "y": 498,
+        "w": 84.03,
+        "h": 34,
+        "m": "0/0/8/0",
+        "p": "0/0/0/0",
+        "fontSize": "16px",
+        "lineHeight": "24px",
+        "verticalAlign": "baseline",
+        "display": "table-row",
+        "figli": [
+         {
+          "tag": "span",
+          "cls": "price-value",
+          "id": null,
+          "x": 566.97,
+          "y": 498,
+          "w": 25.81,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "40px",
+          "lineHeight": "34px",
+          "verticalAlign": "bottom",
+          "display": "table-cell"
+         },
+         {
+          "tag": "span",
+          "cls": "price-supvalue",
+          "id": null,
+          "x": 592.78,
+          "y": 498,
+          "w": 41.92,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/2/0/2",
+          "fontSize": "24px",
+          "lineHeight": "26px",
+          "verticalAlign": "top",
+          "display": "table-cell"
+         },
+         {
+          "tag": "span",
+          "cls": "price-currency",
+          "id": null,
+          "x": 634.7,
+          "y": 498,
+          "w": 16.3,
+          "h": 34,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "fontSize": "24px",
+          "lineHeight": "26px",
+          "verticalAlign": "top",
+          "display": "table-cell"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
