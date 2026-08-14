@@ -142,23 +142,27 @@ sono scheletri, Σ 1014 / 3116 / 3673.
     **46 · 59 · 46**. `b03` chiude a **−56 / −4 / +2 / +2** e il blocco di `a03` a
     **−48 / −4 / −4 / +2**; **192 frame su 200 fermi**, gli 8 mossi sono le due `*03`.
 
+11. ~~**`b04` e `b05`**~~ — **chiuse il 14/08 a Sigma 0**, il kit al pixel alle quattro bande
+    (`b04` 2135 · 1743 · 1919,1875 · 1960; `b05` 2039 · 1697 · 1919,1875 · 1946). **Il «+34 da
+    trovare» non esisteva**: a sm·md `.abstract-wrap` ha `min-height: 290px` e a lg `356px`, il
+    contenuto naturale della colonna e' 208 e 310, quindi il **clamp domina** e l'errore
+    dell'advantage non arriva all'altezza. A xs `min-height` e' `auto` e li' si vede tutto.
+    Due correzioni: la **nota di `b05`** (che e' di pagina, non di template — `template=base`
+    rende esattamente il kit di `a04`) modellata come BOOLEAN `nota` di default **false** e
+    accesa sulle 4 bande; e gli **8 del `margin-bottom` dei box** di `b04`, che il kit conta
+    nella cella `.advantage-spec` (86) e non nel box (78, uguale in entrambi).
+    Diario: [`scratchpad/schermata-b04-b05.md`](scratchpad/schermata-b04-b05.md).
+
 ## Prossima schermata
 
-`tools/gate/classifica.py` (base rigenerata il 14/08) mette in cima alle aperte **`b04`**
-(Sigma 16) e **`b05`** (Sigma 22), poi `b01` (60), `b03` (64), `b02` (104). Le **quindici**
-schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+`tools/gate/classifica.py` (base rigenerata il 14/08) mette in cima alle aperte **`b01`**
+(Sigma 60) e **`b03`** (Sigma 64), poi `b02` (104) e le sei Concept A fra 292 e 358.
+Le schermate chiuse sono ora **diciassette**.
 
-> ⚠ **`b04` e `b05` sono gia' scomposte** — misure e struttura kit in
-> [`scratchpad/schermata-b04-b05.md`](scratchpad/schermata-b04-b05.md) — e **`b05` NON si
-> tocca partendo dal totale**: la pagina e' a delta zero a sm·md·lg mentre il suo
-> `abstract-advantage` sbaglia di **−34** a tutte e tre, cioe' c'e' un **+34 esatto** che lo
-> maschera. Correggere l'advantage da solo farebbe salire il numero e sembrerebbe una
-> regressione. Il primo passo e' trovare il compensatore, non correggere. Stessa forma, in
-> piccolo, su `b04` a md (pagina 0, advantage −8).
->
-> Della nota di `b05` in Figma non c'e' traccia: a sm·md·lg l'advantage misura **esattamente**
-> la cella del bottone (68 e 84). *Un numero identico a un pezzo dice che ne manca un altro
-> intero, non che quello c'e' ed e' sbagliato.*
+> ⚠ **`menu` e' temporaneamente fuori dalla page** (decisione dell'utente, 14/08). La
+> camminata sui frame di pagina ne trova **196**, non 200: una guardia sul totale a 200
+> fallisce a ragione, va passata a 196 finche' la schermata non rientra. La riga di `menu`
+> resta nella base, altrimenti salta la guardia di `classifica.py` sulle 50 chiavi.
 
 > ⚠ Di `b03` restano **due residui nominati**, tutti e due di tier componente e tutti e due
 > con le misure gia' fatte (diario `scratchpad/schermata-b03.md`):

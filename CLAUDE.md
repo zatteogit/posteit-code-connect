@@ -2488,3 +2488,38 @@ e' un `table-row` con `price-value` 36px/**34** (40 a lg) e supvalue/currency 20
 > dalle quattro varianti `tabella`, sulle otto bande di pagina c'era ancora: lo slot `Righe` e'
 > autorato li'. La nota **aggiunta** alla main invece e' arrivata — *si eredita cio' che il
 > main aggiunge fuori dallo slot, non cio' che toglie dentro.*
+
+## `b04` e `b05` chiuse, e il compensatore che era un clamp (14/08)
+
+Diciassettesima e diciottesima schermata a Σ0, il kit al pixel alle quattro bande
+(`b04` 2135 · 1743 · 1919,1875 · 1960; `b05` 2039 · 1697 · 1919,1875 · 1946). Cancello:
+**193 frame fermi, 3 mossi**. Fatti del kit da non ri-derivare: `.abstract-wrap` ha
+**`min-height` 290 a sm·md e 356 a lg**, e `auto` a xs; `.advantage-detail-spec-boxed` misura
+**78** e porta un **`margin-bottom: 8`** che esce, quindi la cella `.advantage-spec` misura
+**86**; `template=base` del kit e' **76 · 68 · 84 · 84** (quello di `a04`), e la nota di `b05`
+e' un `<p class="fs-extrasmall … mt-1 mt-sm-2">` alto 18, con margini 4/8 a xs e 8/8 da sm.
+
+> **Un difetto assorbito da un clamp non ha bisogno di un secondo difetto per sparire.** Avevo
+> scritto in consegna «la pagina e' a delta zero e l'advantage sbaglia di −34: da qualche parte
+> c'e' un +34 esatto che lo maschera», ed era la spiegazione giusta per la forma sbagliata. Non
+> c'era nessun +34: c'era un `min-height` che domina il contenuto. La differenza e' pratica —
+> cercare un secondo difetto fa scavare dove non c'e' niente, riconoscere un clamp dice subito
+> che **la correzione e' sicura e a costo zero** sulle bande clampate.
+
+> **La scatola giusta e il totale sbagliato dicono che il difetto sta FUORI dalla scatola.**
+> Il box boxed misura 78 su tutti e due i lati: confrontare lui avrebbe chiuso l'indagine con
+> un «tutto a posto». E' il confronto della **cella che lo contiene** (86 contro 78) a nominare
+> il margine.
+
+> **Prima di costruire un pezzo mancante, chiedi se il template e' gia' giusto per l'ALTRO
+> consumatore.** `template=base` rendeva 76 · 68 · 84 · 84, cioe' **esattamente il kit di
+> `a04`**: il modello non era incompleto, era `b05` ad aggiungere un `<p>`. Modellato come
+> BOOLEAN di default `false` — la forma di `content-pattern` — cosi' `a04` non si muove di un
+> pixel.
+
+> **Una camminata che perde frame non fallisce, e il colpevole puo' essere il file che
+> cambia.** Un cancello ha riportato 192 frame su 200 senza errore: non era la sonda ne' una
+> regressione, era l'utente che stava lavorando nella page. *Un censimento su un file che
+> qualcun altro sta scrivendo non e' un censimento* — vale per Figma come per una cartella.
+> Rimedio: la guardia sul **totale atteso**, che si rifiuta invece di riportare un numero
+> plausibile.
