@@ -1,0 +1,18 @@
+{
+ "414": {
+  ".navbar-brand": [
+   {
+    "tag": "a",
+    "cls": "navbar-brand",
+    "id": null,
+    "x": 132,
+    "y": 44,
+    "w": 150,
+    "h": 52,
+    "m": "0/12/0/12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

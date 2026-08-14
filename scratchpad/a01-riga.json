@@ -1,0 +1,274 @@
+{
+ "414": {
+  "#content-main .content-wrap:nth-of-type(2) .row.row-space": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 0,
+    "y": 945,
+    "w": 414,
+    "h": 674,
+    "m": "16/-12/-16/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 945,
+      "w": 414,
+      "h": 674,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 0,
+        "y": 945,
+        "w": 414,
+        "h": 674,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-10 col-sm-push-1",
+          "id": null,
+          "x": 0,
+          "y": 945,
+          "w": 414,
+          "h": 658,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "main-pills main-pills-basic",
+            "id": null,
+            "x": 12,
+            "y": 945,
+            "w": 390,
+            "h": 658,
+            "m": "0/0/16/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#content-main .content-wrap:nth-of-type(2) .row.row-space": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 12,
+    "y": 693,
+    "w": 744,
+    "h": 538,
+    "m": "16/-12/-24/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 693,
+      "w": 744,
+      "h": 538,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 12,
+        "y": 693,
+        "w": 744,
+        "h": 538,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-10 col-sm-push-1",
+          "id": null,
+          "x": 74,
+          "y": 693,
+          "w": 620,
+          "h": 538,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "main-pills main-pills-basic",
+            "id": null,
+            "x": 86,
+            "y": 693,
+            "w": 596,
+            "h": 514,
+            "m": "0/0/24/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-main .content-wrap:nth-of-type(2) .row.row-space": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 30,
+    "y": 751.19,
+    "w": 964,
+    "h": 498,
+    "m": "24/-12/-32/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 751.19,
+      "w": 964,
+      "h": 498,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 30,
+        "y": 751.19,
+        "w": 964,
+        "h": 498,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-10 col-sm-push-1",
+          "id": null,
+          "x": 110.33,
+          "y": 751.19,
+          "w": 803.33,
+          "h": 498,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "main-pills main-pills-basic",
+            "id": null,
+            "x": 122.33,
+            "y": 751.19,
+            "w": 779.33,
+            "h": 466,
+            "m": "0/0/32/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-main .content-wrap:nth-of-type(2) .row.row-space": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 85,
+    "y": 784,
+    "w": 1164,
+    "h": 520,
+    "m": "24/-12/-32/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 784,
+      "w": 1164,
+      "h": 520,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 85,
+        "y": 784,
+        "w": 1164,
+        "h": 520,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-10 col-sm-push-1",
+          "id": null,
+          "x": 182,
+          "y": 784,
+          "w": 970,
+          "h": 520,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "main-pills main-pills-basic",
+            "id": null,
+            "x": 194,
+            "y": 784,
+            "w": 946,
+            "h": 488,
+            "m": "0/0/32/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

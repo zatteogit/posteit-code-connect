@@ -1,0 +1,438 @@
+{
+ "414": {
+  ".content-navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-navbar-wrap",
+    "id": null,
+    "x": 6,
+    "y": 0,
+    "w": 402,
+    "h": 52,
+    "m": "0/-6/0/-6",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "-6px",
+    "marginRight": "-6px",
+    "justifyContent": "normal"
+   }
+  ],
+  ".navbar-header": [
+   {
+    "tag": "div",
+    "cls": "navbar-header justify-content-sm-end",
+    "id": null,
+    "x": 6,
+    "y": 0,
+    "w": 402,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  ".navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "navbar-wrap",
+    "id": null,
+    "x": 6,
+    "y": 0,
+    "w": 174,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   },
+   {
+    "tag": "div",
+    "cls": "navbar-wrap w-100 justify-content-end",
+    "id": null,
+    "x": 180,
+    "y": 0,
+    "w": 228,
+    "h": 52,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-brand": [
+   {
+    "tag": "a",
+    "cls": "navbar-brand",
+    "id": null,
+    "x": 18,
+    "y": 0,
+    "w": 150,
+    "h": 52,
+    "m": "0/12/0/12",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "12px",
+    "marginRight": "12px",
+    "justifyContent": "normal"
+   }
+  ],
+  "#logo": [
+   {
+    "tag": "img",
+    "cls": "",
+    "id": "logo",
+    "x": 18,
+    "y": 16.33,
+    "w": 150,
+    "h": 19.33,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".content-navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-navbar-wrap",
+    "id": null,
+    "x": 18,
+    "y": 0,
+    "w": 732,
+    "h": 64,
+    "m": "0/-6/0/-6",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "-6px",
+    "marginRight": "-6px",
+    "justifyContent": "normal"
+   }
+  ],
+  ".navbar-header": [
+   {
+    "tag": "div",
+    "cls": "navbar-header justify-content-sm-end",
+    "id": null,
+    "x": 18,
+    "y": 0,
+    "w": 732,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "navbar-wrap",
+    "id": null,
+    "x": 287,
+    "y": 0,
+    "w": 194,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   },
+   {
+    "tag": "div",
+    "cls": "navbar-wrap w-100 justify-content-end",
+    "id": null,
+    "x": 481,
+    "y": 0,
+    "w": 269,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-brand": [
+   {
+    "tag": "a",
+    "cls": "navbar-brand",
+    "id": null,
+    "x": 287,
+    "y": 7,
+    "w": 194,
+    "h": 50,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "#logo": [
+   {
+    "tag": "img",
+    "cls": "",
+    "id": "logo",
+    "x": 287,
+    "y": 19.5,
+    "w": 194,
+    "h": 25,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  ".content-navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-navbar-wrap",
+    "id": null,
+    "x": 36,
+    "y": 0,
+    "w": 952,
+    "h": 64,
+    "m": "0/-6/0/-6",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "-6px",
+    "marginRight": "-6px",
+    "justifyContent": "normal"
+   }
+  ],
+  ".navbar-header": [
+   {
+    "tag": "div",
+    "cls": "navbar-header justify-content-sm-end",
+    "id": null,
+    "x": 36,
+    "y": 0,
+    "w": 952,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "navbar-wrap",
+    "id": null,
+    "x": 415,
+    "y": 0,
+    "w": 194,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   },
+   {
+    "tag": "div",
+    "cls": "navbar-wrap w-100 justify-content-end",
+    "id": null,
+    "x": 609,
+    "y": 0,
+    "w": 379,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-brand": [
+   {
+    "tag": "a",
+    "cls": "navbar-brand",
+    "id": null,
+    "x": 415,
+    "y": 7,
+    "w": 194,
+    "h": 50,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "#logo": [
+   {
+    "tag": "img",
+    "cls": "",
+    "id": "logo",
+    "x": 415,
+    "y": 19.5,
+    "w": 194,
+    "h": 25,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  ".content-navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "content-navbar-wrap",
+    "id": null,
+    "x": 91,
+    "y": 0,
+    "w": 1152,
+    "h": 64,
+    "m": "0/-6/0/-6",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "-6px",
+    "marginRight": "-6px",
+    "justifyContent": "normal"
+   }
+  ],
+  ".navbar-header": [
+   {
+    "tag": "div",
+    "cls": "navbar-header justify-content-sm-end",
+    "id": null,
+    "x": 91,
+    "y": 0,
+    "w": 1152,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-wrap": [
+   {
+    "tag": "div",
+    "cls": "navbar-wrap",
+    "id": null,
+    "x": 570,
+    "y": 0,
+    "w": 194,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   },
+   {
+    "tag": "div",
+    "cls": "navbar-wrap w-100 justify-content-end",
+    "id": null,
+    "x": 764,
+    "y": 0,
+    "w": 479,
+    "h": 64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "end"
+   }
+  ],
+  ".navbar-brand": [
+   {
+    "tag": "a",
+    "cls": "navbar-brand",
+    "id": null,
+    "x": 570,
+    "y": 7,
+    "w": 194,
+    "h": 50,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "#logo": [
+   {
+    "tag": "img",
+    "cls": "",
+    "id": "logo",
+    "x": 570,
+    "y": 19.5,
+    "w": 194,
+    "h": 25,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "paddingLeft": "0px",
+    "paddingRight": "0px",
+    "marginLeft": "0px",
+    "marginRight": "0px",
+    "justifyContent": "normal"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}
