@@ -1620,10 +1620,19 @@ lo stop hook impone l'albero pulito.
 > **`list_pull_requests` risponde `merged: false` anche su un PR gia' MERGED.**
 > Il campo non e' popolato dall'endpoint di lista, e con `state=all` un PR merged
 > risulta semplicemente `closed`: la lettura ovvia — «chiuso senza merge» — e'
-> sbagliata, e il check-in orario ci si e' fermato sopra. La prova che decide non
-> e' l'API ma **git**: `git fetch origin main && git merge-base --is-ancestor
-> <head> origin/main`. Vale la pena tenerlo perche' le due conclusioni portano ad
-> azioni opposte — riaprire un PR contro ribasare il ramo sulla main.
+> sbagliata, e il check-in orario ci si e' fermato sopra. Le due conclusioni portano
+> ad azioni opposte — riaprire un PR contro ribasare il ramo sulla main — quindi
+> vale la pena avere una prova che tenga.
+
+> **E la prova che avevo scritto qui non teneva.** Avevo messo
+> `git merge-base --is-ancestor <head> origin/main`: vale solo se il merge e' un
+> **merge commit**. Su un **squash merge** l'SHA cambia — PR #29 e' su main come
+> `5ceafb6 … (#29)`, non come il mio `8d722e4` — e l'antenato risponde «non merged»
+> su un PR merged. Il segnale che regge e' il **numero del PR nel log di main**
+> (`git log origin/main --oneline | grep '(#29)'`) oppure l'evento webhook
+> `pull_request.closed` con `outcome: merged`. *Una prova scritta contro un solo
+> modo di mergiare e' una prova che vale finche' non cambia la strategia di merge —
+> e il giro dopo mi ha smentito.*
 
 ## Una direttiva SSI cancellata come «innocua» (12/08)
 
