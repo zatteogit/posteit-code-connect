@@ -2722,3 +2722,71 @@ col pin che si porta dietro il modo di partenza.
 prima su `advantage-detail-spec/riga`, che tocca `template=boxed`. Il diario di `b04`/`b05`
 dichiarava «`a05` non si è mossa», ed era vero quel giorno. *Una base non marcisce quando la
 si scrive: marcisce quando si scrive altrove.*
+
+## `utility/` non è `tech/`: la scala di spaziatura cambia casa (14/08)
+
+Domanda dell'utente: *«utility» non è un nome migliore di «tech»?* La risposta è **sì per la
+scala di spaziatura e no per il resto**, e il conto lo decide un censimento, non il gusto:
+in `tech/` vivono **49 variabili** e sono tutte **griglia, container, viewport, breakpoint** —
+`tech/grid/width/content/col-6`, `tech/container/max-width`, `tech/viewport/default-width`.
+**Nessuna di quelle è una classe di utilità**: sono la geometria del framework. Rinominare
+`tech/` in blocco avrebbe messo la parola sbagliata su 49 variabili per farne guadagnare 7.
+
+Fatto invece lo **split**, 40 variabili rinominate e zero create:
+
+| prima | dopo | |
+|---|---|---|
+| `tech/spacing/step-3` | **`utility/spacing/3`** | 7 costanti |
+| `component/main/utility/spacing/2-sm-3` | **`utility/spacing/2-sm-3`** | 33 rampe |
+
+Cancello: **196 frame, checksum identico alla cifra** — *un cambio di vocabolario si verifica
+dal fatto che NON muove niente.*
+
+> **Il vecchio nome delle rampe conteneva una bugia di tier.** `component/main/utility/…` dice
+> «di `main`», e non c'era niente di `main`: sono rampe di utility usabili ovunque, e infatti
+> le consumano card, hero e pillole. Il nome sbagliato non produce nessun difetto di resa —
+> produce un difetto di *ricerca*: chi cerca la rampa per una card non guarda sotto `main`.
+
+> **Ora il nome È il suffisso della classe.** Dal markup alla variabile senza pensare:
+> `mt-3` → `utility/spacing/3`, `mt-2 mt-sm-3` → `utility/spacing/2-sm-3`. Il lato resta fuori
+> dal nome — lo sceglie il binding — ed è scritto in ogni descrizione, perché è la domanda che
+> ogni lettore si fa per prima.
+
+**Le 40 descrizioni riscritte** portano l'ancora (`core.css` `.m-0` :1778, `.p-0` :2158,
+`.gap-0` :1693), la regola del lato, l'avvertimento sul margine di un nodo che dipinge, e la
+nota che **non è la scala di Bootstrap** (§ sopra).
+
+### `.gap-*` condivide la scala solo fino al passo 4
+
+Stavo per scrivere «una scala sola serve `m*`, `p*` e `gap-*`»: vero da 0 a 4, **falso a 5**.
+`.gap-5` vale **1rem** dove `.mt-5` vale 2rem (`core.css:1713`), e `.gap-6` non esiste. È un
+difetto del kit, **oggi inerte** — nelle 50 pagine si usa solo `gap-3` (26 volte). Scritto
+nella descrizione di `utility/spacing/3`, non asserito via. *Una regolarità che regge su cinque
+casi su sei non è una regola: è cinque casi.*
+
+### Le altre utility, censite sulle 50 pagine assemblate
+
+| famiglia | classi · usi | portatore |
+|---|---|---|
+| `m*`/`p*` | 101 · 2799 | ✅ `utility/spacing/*` |
+| `text-*` (allineamento) | 21 · 923 | struttura, nessun token |
+| `hidden-*`/`visible-*` | 8 · 494 | struttura (varianti/booleani) |
+| **`fs-*`** | 4 · 404 | ✅ **`body/*`, e combaciano tutte** |
+| `flex-*`/`align-*`/`justify-*` | 37 · 518 | auto-layout, nessun token |
+| `bg-*` | 9 · 102 | ⚠ due candidati per `bg-cyan` |
+| `border-*` | 10 · 72 | stroke per lato, per banda |
+| `w-100` | 1 · 100 (50 pagine) | `FILL`, nessun token |
+| `block-xs` | 1 · 26 (21 pagine) | ⚠ è l'impilamento a xs — voce di backlog aperta |
+
+- **`fs-*` non chiedeva niente di nuovo**: `fs-extrasmall|small|medium|large|extralarge` sono
+  esattamente `body/extrasmall|small|medium|large|extralarge`, **compresa la rampa** —
+  `fs-large` è l'unica che sale (20/28 → 24/36 sotto `.display-pop` a lg, `core.css:14403`) ed
+  è l'unica `body/*` con l'alias a `Typography Variant`. Mancava **solo l'ancora**: 9 stili su
+  10 erano **senza descrizione**, quindi la loro rampa non era falsificabile contro il kit.
+  Scritte tutte e 10.
+- **`bg-cyan` `#f2f8ff` ha DUE portatori** — `color/ice-blue/97` (primitivo) e
+  `color/feedback/surface/info-light` (semantico). La regola del tier direbbe «vince il
+  semantico», ma qui il semantico è un **ruolo falso**: `bg-cyan` è un fondo editoriale, non un
+  messaggio informativo. Voce aperta: serve un semantico di superficie, non il riuso di quello
+  di feedback. *Legare al token che ha il valore giusto e il ruolo sbagliato è il difetto che
+  nessun censimento sui valori trova.*
