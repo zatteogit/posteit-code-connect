@@ -2567,3 +2567,43 @@ di fila, e per la stessa ragione: ho eseguito `classifica.py` **senza `--form`**
 > … dentro ogni fascia, la distanza dal kit», e la tabella sotto era ordinata per Sigma
 > globale. *Una legenda che descrive un ordine che i dati non hanno e' peggio di nessuna
 > legenda: rende l'errore illeggibile.*
+
+## Le utility Bootstrap: una scala `tech` e 33 rampe, tutte ad alias (14/08)
+
+Direttiva dell'utente: **usare alias, sia sulla scala semantica sia su una scala «tech», per
+gestire tutte le casistiche.** Censite le utility `m*`/`p*` sulle **50 pagine assemblate**:
+**51 rampe distinte**, di cui **18 costanti** (1752 occorrenze, l'80 %) e **33 responsive**
+(429). Costruito: `tech/spacing/step-0..6` + `component/main/utility/spacing/<rampa>` × 33.
+
+- **Il LATO non va nel nome.** In Figma la variabile non ha lato: lo sceglie il *binding*
+  (`paddingTop` contro `paddingBottom`). `mt-2` e `mb-2` sono **la stessa variabile** usata due
+  volte — e infatti i sei token preesistenti, che il lato ce l'avevano nel nome
+  (`margin-bottom-4-sm-5`, `padding-top-2-sm-3`, …), erano cinque rampe delle 33 scritte due
+  volte con nomi diversi.
+- **Le costanti non meritano un token proprio.** `mt-3` = 16 a tutte le bande **e'** il passo
+  della scala: un `padding-top-3` valorizzato 16·16·16·16 e' il **passaggio puro 1:1** che il
+  giro del 30/07 aveva cancellato 19 volte, e che stavamo ricreando.
+- **Le rampe si', e sono 33.** Una variabile per modo *e'* la rampa: e' l'unica informazione
+  che la scala non puo' portare.
+
+> **La scala `tech` non e' un livello di comodo: e' una tabella di traduzione, e serve perche'
+> le due numerazioni NON coincidono.** Il primitivo `spacing/1` vale **8** (passo **2** di
+> Bootstrap) e `spacing/2` vale **16** (passo **3**): la scala del design system e' un
+> moltiplicatore di 8, quella di Bootstrap e' `0 · .25 · .5 · 1 · 1.5 · 2 · 2.5 rem`. Senza
+> `tech/spacing/step-N` chi legge il markup deve ricordarsi lo scarto a memoria.
+>
+> **E per questo non si rinominano i primitivi** (alternativa valutata e scartata): la
+> numerazione `spacing/N = 8×N` si autodescrive ed e' coerente con le frazioni (`1-2` = 4,
+> `3-2` = 12); Bootstrap non ha un nome per 48, 64, 80, 96, 112, che nel file si usano;
+> e soprattutto rinominare farebbe **parlare Bootstrap al tier sotto**, cioe' colonizzare il
+> design system col vocabolario del framework. Il giorno che il kit cambia griglia, il
+> vocabolario morto sarebbe nei primitivi invece che in `tech`, dove si butta.
+
+> **Un cambio di vocabolario si verifica dal fatto che NON muove niente.** Rinominati sei
+> token e ri-valorizzati ad alias, create 35 variabili: **196 frame su 196 fermi, zero mossi.**
+> E' il cancello piu' forte disponibile — se un valore fosse sbagliato, una pagina si
+> muoverebbe.
+
+⚠ Nella descrizione di ogni rampa sta anche la regola pagata lo stesso giorno: **se l'utility
+e' un margine e il nodo che la emette dipinge, il portatore non e' il suo padding** — cadrebbe
+dentro la vernice; si mette come padding del nodo adiacente, che non dipinge.
