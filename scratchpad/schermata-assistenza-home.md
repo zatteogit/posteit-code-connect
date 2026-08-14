@@ -427,44 +427,142 @@ chiuse a Σ≈0 non si muovono.
 
 ---
 
-## Nota di una sessione parallela — e una mia diagnosi da correggere
+## Chiusura del blocco 6 (13/08) — e la diagnosi scritta qui sopra era sbagliata
 
-Questo giro è stato lavorato **in contemporanea da due sessioni** sullo stesso file Figma
-(questa, PR #26, e quella della PR #27 che ha prodotto il testo qui sopra). Le due misure
-concordano sul risultato — Σ**22,28**, blocchi 1 · 2 · 4 a zero — ma una mia conclusione va
-corretta.
+La voce «resta il blocco 6, −8 a sm e md» diceva: *«in Figma l'indentazione è 30 e non c'è il
+padding destro di 12. Con 10px di larghezza in più una voce non va a capo dove il kit la
+manda.»* Rimisurato, **nessuna delle tre affermazioni reggeva**: la differenza di larghezza
+era 4 e non 10, la prima voce va a capo **in entrambi**, e il −8 non è un punto di andata a
+capo. Sono usciti invece **tre difetti veri**, di cui uno strutturale e grosso.
+
+### 1. `col-md-10 col-md-push-1` applicato già a sm — la terza volta
+
+Stesso difetto di `banner` e di `cerca`, e le due variabili esistevano già. Figma legava
+`tech/grid/width/content/col-10` come **larghezza fissa** e `tech/grid/width/container/col-1`
+come `paddingLeft`, a tutte le bande da sm; il kit applica `col-md-*` **solo da md**.
+
+| a sm | kit | Figma prima | dopo |
+|---|---|---|---|
+| pillola | x 24, w **720** | x 86, w **596** | x 24, w 720 |
+
+Rimesso con la ricetta già scritta: colonna **`FILL`** con `maxWidth` su
+`tech/grid/width/content/col-md-10` e `paddingLeft` del `row` su
+`tech/grid/width/container/col-md-push-1`. Nessun numero nuovo, **zero altezze mosse**.
+
+### 2. Il gap fra freccia e testo è 4, non 6 — e non era nemmeno costante
+
+Il kit distingue due composizioni:
+
+| | padding del `li` | `::before` | indentazione |
+|---|---|---|---|
+| `.list-arrow-large li` | 4/0/4/**30** | assoluta a left **0** | 24 + gap **6** |
+| `.list-arrow-large.list-tailback li` | 4/**12**/4/**40** | assoluta a left **12** | 24 + gap **4** |
+
+`core.css:10930-10951`. In Figma i 10 item di `assistenza-home` avevano gap **0 e 6 mescolati**
+(incoerenza fra fratelli) e quelli di `cerca` gap 6. Messi a **4** su tutti e 80. Dopo:
+freccia a **29 · 49 · 147 · 152** e testo **57/328 · 77/295 · 175/324,5 · 180/408** — il kit dà
+57/328 · 77/295 · 175,33/324,66 · 180/408.
+
+`.list-tailback.list-arrow.list-arrow-large` compare **una volta sola in tutto il kit**
+(`pills-light-usefull-link-01`): non paga una famiglia Figma, paga l'override. È il criterio
+di `cerca-risultati-luoghi` applicato al contrario — lì un componente per un consumatore, qui
+un override per una composizione unica.
+
+### 3. `item-min-width` di `cerca` non toglieva il gutter
+
+`component/main-pills/collection-link/item-min-width` (**40 consumatori, tutti su `cerca`**)
+valeva 356 · 335 · 364,5 · 448 e produceva voci **12 troppo larghe**. Nel kit il `li` è metà
+della `ul`, che sborda di 12 per lato (`.list-arrow-large.list-tailback { margin: 0 -12px }`)
+e porta `padding-right: 12`: il gutter fra le colonne è **12+12 = 24** e sta *fra* le voci,
+non dentro. Corretta a **356 · 323 · 352,5 · 436** con `itemSpacing: 24` sulla lista. Dopo, la
+seconda colonna parte a **396 · 523,5 · 612** dove il kit dà 396 · 523,99 · 612.
+
+> È la stessa aritmetica delle due famiglie `tech/grid/width/{container,content}`: **il gutter
+> non appartiene alla colonna, appartiene alla riga.** Un `min-width` che lo include sbaglia
+> di 12 e non lo dice, perché la scatola totale torna lo stesso.
+
+## Il −8 di sm e md: è clearing dei float, ed è la stessa classe di `cerca`
+
+Misurato al pixel: a sm la prima voce è alta **56** (due righe) e il float la fa uscire dalla
+colonna sinistra, che diventa `56 · [buco 8] · 32 · 32 · 32 · 32` = **192**, contro i 160
+della destra. Un impacchettamento per righe dà 184. Le colonne del kit **non sono pari/dispari**:
+
+| | sinistra | destra |
+|---|---|---|
+| xs (una colonna) | 0,1,2,3,4,5,6,7,8,9 | — |
+| **sm · md** | **0, 3, 5, 7, 9** | **1, 2, 4, 6, 8** |
+| lg (tutte alte 32) | 0, 2, 4, 6, 8 | 1, 3, 5, 7, 9 |
+
+Figma metteva pari/dispari **a tutte e quattro le bande**. A lg è giusto per coincidenza (le
+voci sono tutte alte uguale) e a xs, dove le due colonne si impilano, la concatenazione dava
+`0,2,4,6,8,1,3,5,7,9` invece dell'ordine del DOM. **Corretta la ripartizione a xs, sm e md**:
+altezze invariate, testi al posto giusto.
+
+> **Il buco di 8 no.** `assistenza-home` modella due colonne statiche e `cerca` un `WRAP`:
+> sulla prima si potrebbe piazzare l'8 a mano, sulla seconda no. Riprodurlo darebbe geometria
+> giusta e comportamento falso su una sola delle due, ed è la stessa scelta già dichiarata su
+> `cerca` il 12/08. **Resta residuo dichiarato su entrambe.**
+
+## Cancelli
+
+- **200 altezze identiche alla base**: nessuna delle correzioni tocca l'impaginazione
+  verticale — sono larghezze, indentazioni e ordine. Le 12 schermate chiuse restano ferme.
+- Blocchi 8×8: **18,56 % xs · 17,22 % sm · 14,04 % md · 11,50 % lg** (xs era 18,69 %, lg
+  11,5 %). Le regioni accese al piede sono il ~20px di scorrimento interno dell'**include del
+  piede**, già aperto e condiviso da tutte e 50 le pagine; quelle a metà lista sono lo
+  scorrimento del −8.
+- Geometria della lista, kit contro Figma alle quattro bande: freccia **0 · 0 · 0 · 0**, testo
+  **0 · 0 · 0,33 · 0** in x e **0 · 0 · 0,16 · 0** in larghezza.
+
+## Stato finale
+
+| | xs | sm | md | lg | Σ |
+|---|---|---|---|---|---|
+| apertura | −151,28 | −61 | −44 | −60 | 316,28 |
+| dopo margine + `sr-only` | −104,28 | −14 | −13 | −29 | 160,28 |
+| dopo la ripresa | −2,28 | −10 | −9 | −1 | **22,28** |
+| **dopo il blocco 6** | −2,28 | −10 | −9 | −1 | **22,28** |
+
+Σ non si muove perché il blocco 6 non aveva difetti di **altezza** oltre al clearing: aveva
+148px di larghezza sbagliata a sm, 4px di indentazione a tutte le bande e i testi nelle
+colonne sbagliate. **Nessuno dei tre si vede in una misura di altezza** — è la ragione per cui
+il ciclo per schermata non finisce quando Σ smette di scendere.
+
+### Aperti, nominati qui
+
+1. **Il −8 di sm e md** su `assistenza-home` e `cerca`: clearing dei float, dichiarato.
+2. **Il residuo 0,55 per card icona** (−2,28 xs, −1 lg): line box del CSS contro `max(figli)`.
+3. **L'include del piede** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
+   pagine, va misurato al turno di una schermata dove il piede è il soggetto.
+4. **Lo stesso blocco su `gamma` e `scheda-default`.** Il kit include
+   `pills-light-usefull-link-01` anche lì. In Figma su `gamma` il blocco esiste ma si chiama
+   `content (Link utili)`, usa `col-sm-10 col-sm-push-1` (il kit dice `col-md-*`) e il
+   `main-pills` rende **1164 dentro una colonna di 946**; su `scheda-default` c'è **solo il
+   titolo**, la lista manca. Trovati solo perché il censimento per nome `tailback` aveva
+   risposto «non ci sono» — *il selettore per nome non trova gli stessi oggetti su pagine
+   diverse*, terza volta.
+
+---
+
+## Nota di metodo: due sessioni sullo stesso file, e una mia diagnosi da correggere
+
+Questa schermata è stata lavorata **in contemporanea da due sessioni** sullo stesso file
+Figma e sullo stesso repo (PR #26 e PR #27). Le misure hanno sempre concordato sul risultato,
+ma una conclusione scritta dal lato #26 va corretta.
 
 > **Avevo attribuito alla «geometria stantia» un cambiamento che era di un'altra sessione.**
-> Avevo letto la card a **220 / 516**, poi a **236 / 510**, e avevo spiegato la differenza
-> con una lettura stale del Plugin API. È una spiegazione plausibile e in questo progetto
-> già vera altre volte — ma qui la causa più semplice è un'altra: **la card è stata corretta
-> mentre la misuravo**. Il file cambiava sotto la sonda.
+> Avevo letto la card della griglia a **220 / 516**, poi a **236 / 510**, e avevo spiegato la
+> differenza con una lettura stale del Plugin API — costruendoci sopra anche una lezione sul
+> fatto che *due numeri che tornano non si validano a vicenda se vengono dalla stessa
+> lettura* (il −16 per card × 5 dava esattamente il −80 della griglia). La lezione resta
+> vera in generale, ma qui la causa più semplice era un'altra: **la card è stata corretta
+> mentre la misuravo**.
 >
-> La lezione non è che la geometria stantia non esista: è che **quando due spiegazioni
-> reggono, quella che coinvolge un agente attivo va verificata per prima**, perché è
-> falsificabile in un secondo — basta guardare se qualcun altro sta scrivendo sullo stesso
-> file. Non l'ho fatto, e ho scritto una diagnosi più esotica del necessario.
+> La regola che ne esce: **quando due spiegazioni reggono, quella che coinvolge un agente
+> attivo va verificata per prima**, perché si falsifica in un secondo — basta guardare se
+> qualcun altro sta scrivendo sullo stesso file. Non l'ho fatto, e ho scritto una diagnosi
+> più esotica del necessario.
 
-Resta valida e utile l'attribuzione dei sei blocchi che avevo rifatto sui numeri nuovi,
-perché è indipendente dalla causa:
-
-| blocco | xs | sm | md | lg |
-|---|---|---|---|---|
-| 1 · `display-pop concept-a` | **0** | **0** | **0** | **0** |
-| 2 · `content-multiwrap` | 0 † | **0** | **0** | **0** |
-| 3 · `content` | −2,19 | −2 | −1 | −1 |
-| 4 · `content-main` | **0** | **0** | **0** | **0** |
-| 5 · `content-multiwrap` | −1,09 | −1 | −1 | −1 |
-| 6 · `display-pop` | 0 | **−8** | **−8** | 0 |
-
-† a xs il kit lo rende `0×0` e in Figma è `visible: false`.
-
-E due rilievi che restano aperti, trovati da questo lato:
-
-- **Blocco 6** (`content display-pop`): **−8 a sm e md**, zero a xs e lg — kit `.content-wrap`
-  430 · 294 · 302 · 276, Figma 430 · 286 · 294 · 276 (misure in `scratchpad/ah-b6.json`).
-  ⚠ nel kit il `col-md-10 col-md-push-1` di quel blocco è **più alto della riga** a xs e sm
-  (446/430, 318/294) e coincide a md·lg: c'è un margine che sporge, come `.map` su
-  `cerca-mappa` — quindi il confronto va fatto sulla **posizione del blocco successivo**, non
-  sull'altezza dichiarata.
-- `ul.list-arrow.list-bordered` è larga **574** dentro un `panel` di **356** a xs.
+Conseguenza operativa, già in `HANDOFF.md`: al check-in di una PR, **controllare sempre se
+`main` è avanzato e mergiarlo**. Il 13/08 alle ~19:40 e alle ~04:55 del 14/08 la PR #26 era
+`dirty` proprio per questo, e il conflitto era ogni volta su questo file.

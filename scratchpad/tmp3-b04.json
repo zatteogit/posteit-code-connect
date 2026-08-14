@@ -1,0 +1,74 @@
+{
+ "414": {
+  ".abstract-advantage .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container text-xs-center text-sm-left mt-3",
+    "id": null,
+    "x": 12,
+    "y": 368,
+    "w": 390,
+    "h": 52,
+    "m": "16/0/8/0",
+    "p": "0/0/0/0",
+    "marginTop": "16px",
+    "marginBottom": "8px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".abstract-advantage .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container text-xs-center text-sm-left mt-3",
+    "id": null,
+    "x": 24,
+    "y": 432,
+    "w": 410,
+    "h": 52,
+    "m": "16/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "16px",
+    "marginBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  ".abstract-advantage .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container text-xs-center text-sm-left mt-3",
+    "id": null,
+    "x": 42,
+    "y": 464.19,
+    "w": 538.33,
+    "h": 68,
+    "m": "16/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "16px",
+    "marginBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  ".abstract-advantage .btn-container": [
+   {
+    "tag": "div",
+    "cls": "btn-container text-xs-center text-sm-left mt-3",
+    "id": null,
+    "x": 97,
+    "y": 483,
+    "w": 655,
+    "h": 68,
+    "m": "16/0/0/0",
+    "p": "0/0/0/0",
+    "marginTop": "16px",
+    "marginBottom": "0px"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

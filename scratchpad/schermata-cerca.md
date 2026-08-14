@@ -106,3 +106,56 @@ Il **−3 a xs** è la scatola dell'immagine della campagna (Figma 187,03 contro
   pop dipende dal `.content` che contiene la pillola.
 - 📐 **Segnaposto della Campaign Alfa**: buco di library dichiarato, da segnalare a chi
   possiede `wh4cIS4loTocyflgpCl1ce`.
+
+---
+
+## Riapertura e chiusura del +4 a xs (13/08)
+
+Rimisurata dopo le correzioni di sonda del 12/08, `cerca` risultava **+4 a xs** (Σ20). Il
+delta era **tutto dentro il blocco campagna** — testata, `content-main` e «link utili»
+combaciavano al centesimo — e si scomponeva in **due difetti di segno opposto**:
+
+| | kit | Figma | Δ |
+|---|---|---|---|
+| `picture-wrap` | 187,98 | 187,99 | +0,01 |
+| blocco testo (`campaign-text-wrap`) | 308 | **316** | **+8** |
+| coda `.slick-list` | **4** | assente | **−4** |
+
+**I 4px in coda sono di vendor, non di questa pagina**: `.slick-slider .slick-list
+{ margin-bottom: 4px }` (`accessible-slick-theme.css:129`) vale per **ogni** carosello del
+kit. Mordono solo a xs, perche' da sm `.campaign-alfa.campaign-scroll` ha `max-height: 362px`
+(`core.css:6801`) e il clamp li mangia — misurato: 501,97 a xs, **362 esatti** a sm·md·lg.
+
+**Gli 8 in piu' erano un doppio conteggio del margine del bottone.** Il `.btn-container` degli
+include e' sempre `btn-container my-3 clearfix` (tutti e cinque i `pills-campaign-alfa-0N`,
+otto occorrenze), quindi il suo margine e' **16**, non gli 8 che `.btn-container` da' a xs
+(`core.css:12744`): `my-3` vince. In Figma il frame `button-container` portava 16+16 e
+l'istanza `button-group/default` dentro portava **anche** `component/button/group/margin` = 8.
+La forma giusta: `button-container` a **24/24** (16 di `my-3` + gli 8+8 del `.btn`) e il token
+del gruppo **scollegato e messo a 0** sulle due varianti xs.
+
+## Correggere `cerca` ha aperto tre difetti della main, che `cerca` mascherava
+
+`banner-campagna` (set **3416:10480**, 8 varianti) e' condiviso da **8 pagine** e 14 istanze a
+xs. `cerca` era l'unica ad avere gli override che nascondevano il resto:
+
+1. il `.btn` della campagna e' `btn btn-xs btn-primary` (**36**), la main diceva `Size=default`
+   (**52**) **con icona**, dove il markup non ha nessun `<svg>`;
+2. il `button-group/default` teneva **acceso un secondo bottone** (`button/text/on-white`, 52) —
+   il kit ne ha **uno solo** in tutti e otto i `.btn-container`. Ed e' lui, non `Size`, a dettare
+   l'altezza del gruppo: `max(36, 52)`;
+3. `p-small` non aveva il `margin-bottom: 8` che `.fs-small` porta come i fratelli.
+
+Corretti sulla main, i **14 blocchi campagna** rendono **501,99** contro i **501,97** del kit,
+identici su `cerca` e su `serv-online-pagamenti` (stesso testo, misurato su entrambe).
+
+## Cancelli
+
+- `cerca` **+0 / −8 / −8 / +0** (Σ16): xs chiuso, il residuo di sm·md e' quello gia'
+  argomentato dei float.
+- Blocchi 8×8 a xs **29,2 % → 20,55 %**; la regione dominante (`y 304..503`, picco 169,8) e'
+  il **segnaposto dichiarato** della Campaign Alfa.
+- **Le 12 schermate chiuse restano ferme**, 42 pagine su 50 invariate. Le 7 mosse sono le altre
+  consumatrici della campagna, **+4 per istanza** (i 4px di `.slick-list`): `home`, `brand`,
+  `serv-online-pagamenti`, `serv-online-spedizioni` +4; `landing`, `premium`, `scheda-default`
+  +12 (tre istanze ciascuna).

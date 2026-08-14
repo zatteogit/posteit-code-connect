@@ -29,27 +29,100 @@ sono scheletri, Σ 1014 / 3116 / 3673.
 
 ## La prossima, in ordine
 
-1. **La sagoma `content-pattern` ai padri** (indicazione dell'utente). Oggi sono **12 frame a
-   mano** (sm·md·lg × 4 pagine); il `::after` e' una proprieta' di `#content-abstract`, non
-   della pagina. Il blocco e' un'INSTANCE, quindi va costruita **dentro la main** come figlio
-   `ABSOLUTE` ancorato al bordo inferiore, con un **BOOLEAN `content-pattern`** e la scelta
-   `pattern-01`/`pattern-02`. ⚠ E deve essere **spenta a xs**: il kit la disattiva sotto 768.
-2. **Le due forme di `mode-reverse` a xs** (`index`, `profilo`): larghe 110 %, alte 100,
-   `border-radius: 0 0 50% 50%`, visibili **solo** come `box-shadow` bianca a (−90,+56) e
-   (+180,+56). Stessa costruzione dell'ellisse di Concept A.
-3. **Censimento degli sfondi sui 200 frame** (indicazione dell'utente: «vale per tutte le
-   pagine fatte finora»). Non sui **valori** — quello e' gia' passato, e il difetto c'era lo
-   stesso — ma su **estensione e pila**: chi dipinge, fin dove, e sopra o sotto a cosa. Le due
-   classi trovate il 13/08 sono esattamente queste, e nessuna la vede il cancello delle altezze.
-4. **L'header slim a xs**: il logo «Posteitaliane» parte a **x=6** in Figma e a **x=20** nel
-   kit (−14). Vale per tutte le pagine `form` e VOL a xs. Trovato dal diff a blocchi di
-   `form-02` (banda `y 16..39`, picco 140).
-5. **Le bolle `.animation-objgroup`** (6 pagine Concept B): misurate, **in attesa di decisione**
-   — v. `scratchpad/fondo-concept-app.md`. A riposo non si vedono; serve scegliere se e quale
-   fotogramma rappresentare.
-6. **`cerca`** (Sigma 20): due cause isolate — il *float packing* della lista `col-sm-6`
-   (−8 a sm e md, stessa classe non riproducibile di `assistenza-home`) e **+4 a xs** sul
-   blocco campagna, ancora da scomporre.
+1. ~~**La sagoma `content-pattern` ai padri**~~ — **chiusa il 13/08**. Costruito
+   `.atom/content-pattern` (`13803:5119`, asse `pattern = 01|02`, rettangolo coi **vincoli**
+   invece della `x` a mano) e un BOOLEAN `content-pattern` di default **false** sui tre set
+   che la ospitano (`registrazione-prelogin`, `default-12col`, `my-poste`); le 12 copie a mano
+   sono sparite. Zero differenza di resa: 200 altezze ferme, bordo a delta 0 su 7 colonne.
+   Diario: [`scratchpad/content-pattern-ai-padri.md`](scratchpad/content-pattern-ai-padri.md).
+2. ~~**Le due forme di `mode-reverse` a xs**~~ — **chiusa il 13/08**, e la voce sbagliava due
+   cose: `profilo` **non le rende** (`.mode-xs-basic` le mette a `display:none`,
+   `core.css:12926`), quindi l'unico consumatore è `index`; e quello che si vede non è la
+   figura ma **la figura traslata MENO la figura** — una mezzaluna, perché l'ombra esterna è
+   ritagliata fuori dal border-box di chi la getta. Modellata come vettore **calcolato** dentro
+   la variante xs di `abstract/my-poste`, accesa dallo stesso booleano `content-pattern`:
+   curva a **21 colonne su 23 esatte** contro il kit, 200 altezze ferme.
+   Diario: [`scratchpad/mode-reverse-xs.md`](scratchpad/mode-reverse-xs.md).
+3. ~~**Censimento degli sfondi sui 200 frame**~~ — **eseguito il 13/08**, con l'invariante delle
+   **fasce a tutta banda** (`tools/gate/fasce_kit.mjs`, 50 pagine × 4 larghezze dal DOM). Ha
+   trovato che **14 pagine su 50 non avevano lo sfondo di pagina** che il kit disegna
+   (`body.pattern-*` → SVG 2300×6000, `core.css:7564-7610`): 56 frame. Corretto — creata la
+   variante `pattern=bottom-02` mancante e acceso `mostra-sfondo` su 56 frame; ora 16 pagine su
+   16, **0 difetti**, 200 altezze ferme.
+   Diario: [`scratchpad/censimento-sfondi.md`](scratchpad/censimento-sfondi.md).
+   **La pila**, seconda metà della voce, chiusa lo stesso giorno: censite le 200 bande col
+   predicato «strato assoluto che dipinge sopra un fratello precedente» — **179 strati, 5 casi**,
+   tutti `bg-pattern-abstract-04` a xs sulle 5 pagine dell'hero, dove il kit dà
+   `z-index: -1` (dietro) e Figma lo metteva davanti. Corretto in 3 punti (1 nel main, 2 nelle
+   slide autorate di `home` e `banner`); 20 pattern su 20 dietro la foto, 200 altezze ferme.
+   Diario: [`scratchpad/censimento-pila.md`](scratchpad/censimento-pila.md).
+4. ~~**L'header slim a xs**~~ — **chiusa il 13/08**, e non era «l'header slim»: il numero e'
+   **18** (non 20), la causa e' `margin: 0 12px` su `.navbar-brand` a xs (`core.css:12786`) e
+   riguarda **tutte** le famiglie d'header. Il token c'era ed era stato **azzerato** su una
+   misura fatta dove i due margini si annullano. Ora 50 pagine su 50 a delta 0, 200 altezze
+   ferme. Diario: [`scratchpad/header-marchio-xs.md`](scratchpad/header-marchio-xs.md).
+5. ~~**Le bolle `.animation-objgroup`**~~ — **chiuse il 13/08**. Decisione dell'utente: un
+   **fotogramma dichiarato**, t = 12,5 s. Costruito `.atom/animation-objgroup` (asse
+   `gruppo = 01|02`) e messo nelle 5 varianti `concept=b` di `hero/intro`, acceso da un BOOLEAN
+   `mostra-bolle`. La forma che rende tutto possibile e' il **binario**: `relative-transform`
+   non e' sovrascrivibile su un'istanza, quindi le posizioni devono essere indipendenti dalla
+   larghezza — un frame largo 0,01 con vincolo `SCALE` porta la percentuale, la forma dentro
+   porta l'offset costante. Il tema segue la collection `Theme`, non un asse.
+   Cancelli: **200 span su 20 bande, nessuno oltre 0,5 px**; 200 altezze ferme.
+   Diario: [`scratchpad/bolle-fotogramma.md`](scratchpad/bolle-fotogramma.md).
+6. ~~**`cerca`** (Sigma 20)~~ — **chiusa il 13/08 a +0 / −8 / −8 / +0** (Sigma 16). Il +4 di
+   xs era tutto nel blocco campagna: mancavano i 4px di
+   `.slick-slider .slick-list { margin-bottom }` (accessible-slick-theme.css:129, che mordono
+   solo a xs perche' da sm il `max-height: 362px` li clampa) e ce n'erano 8 di troppo per un
+   doppio conteggio del margine del bottone (`my-3` sostituisce il `margin-bottom: 8` di
+   `.btn-container`). Correggendo sono emersi **tre difetti della main `banner-campagna`** che
+   `cerca` mascherava con override — bottone `Size=default` con icona dove il kit da'
+   `.btn-xs` senza, un **secondo bottone acceso** che il kit non ha, `p-small` senza il
+   margine 8 — e un difetto dello strumento: `dump_altezze.js` leggeva `n.height`, stantio
+   dopo una scrittura su una main condivisa. Il residuo di sm·md resta quello **gia'
+   argomentato** dei float. Diario:
+   [`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
+
+7. ~~**`assistenza-home`** (Sigma 22,28)~~ — **chiusa il 13/08**, con Sigma invariato e
+   tre difetti veri corretti che nessuna altezza vedeva: `col-md-10 col-md-push-1` applicato
+   gia' a sm (la pillola rendeva **596 a x=86** invece di **720 a x=24**), il gap fra freccia e
+   testo a 0/6 invece di **4** (`.list-arrow-large.list-tailback` indenta 40 con `::before` a
+   left 12, non 30 con left 0), e `component/main-pills/collection-link/item-min-width` che
+   includeva il **gutter** di 12. Corretta anche la ripartizione fra le due colonne: i float
+   non alternano pari/dispari quando una voce e' alta il doppio. La voce di backlog che
+   descriveva il blocco 6 era sbagliata su tutti e tre i punti. Residui dichiarati: il **−8 di
+   sm·md** (clearing dei float, stessa classe di `cerca`) e lo **0,55 per card icona**.
+   Diario: [`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md).
+
+8. ~~**`a01`** (Sigma 128)~~ — **chiusa il 13/08 a Sigma 0** (2323 · 1853 · 2025,19 · 2080, il
+   kit al pixel; blocchi 8x8 **11,96 / 8,85 / 8,68 / 8,53 %**). Il blocco `content-main`
+   portava l'ipotesi «probabilmente una griglia che non riflusce»: erano **quattro difetti
+   indipendenti**, nessuno di riflusso, e **identici sulle 44 bande delle 11 concept** — il
+   `margin-top` di `.row-space` non modellato (token gia' esistente), il `pop` che non arrivava
+   alle voci di `.list-check` (il kit lo dichiara in **due regole gemelle**, `core.css:14419` e
+   `:14425`), gli 8 di `margin-bottom` del `.btn` mancanti nel `btn-container`, e il `...`
+   della pillola wizard trattato come paragrafo quando e' un **testo nudo**. Tutta la famiglia
+   concept e' scesa con lei.
+   Diario: [`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md).
+
+## Prossima schermata
+
+`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`b03`**
+(Sigma 218, delta +163 / +5 / −19 / −31), seguita dal resto della famiglia concept fra 244 e
+338. Le **quindici** schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+
+> ⚠ Il +163 di `b03` a xs e il +124 di `a04`/`a06` sono **della stessa forma**: le concept sono
+> troppo alte a xs e troppo basse da sm. Vale la pena scomporre una sola volta il blocco xs
+> comune invece di aprirle una per una.
+
+## Aperti nominati, senza schermata assegnata
+
+- **L'include del piede** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
+  pagine, va misurato al turno di una schermata dove il piede e' il soggetto.
+- **`pills-light-usefull-link-01` su `gamma` e `scheda-default`.** Il kit lo include anche li'.
+  In Figma su `gamma` il blocco usa `col-sm-10 col-sm-push-1` dove il kit dice `col-md-*` e il
+  `main-pills` rende **1164 dentro una colonna di 946**; su `scheda-default` c'e' **solo il
+  titolo**, la lista manca.
 
 ## 0. L'architettura delle collection: decisa ed eseguita (forma A)
 

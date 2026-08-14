@@ -1,0 +1,494 @@
+{
+ "a01": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 310
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 485
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 679
+    }
+   ]
+  }
+ },
+ "a02": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 310
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 485
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 679
+    }
+   ]
+  }
+ },
+ "a03": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 310
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 485
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 582
+    }
+   ]
+  }
+ },
+ "a04": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 310
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 485
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-6 col-lg-pull-5 abstract-wrap",
+     "w": 582
+    }
+   ]
+  }
+ },
+ "a05": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 310
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-7 col-lg-pull-5 abstract-wrap",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-7 col-lg-pull-5 abstract-wrap",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7 col-lg-5 col-lg-push-7",
+     "w": 485
+    },
+    {
+     "cls": "col-sm-7 col-sm-pull-5 col-lg-7 col-lg-pull-5 abstract-wrap",
+     "w": 679
+    }
+   ]
+  }
+ },
+ "a06": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 310
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 434
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 401.66
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 562.33
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "abstract-wrap col-sm-5 col-sm-push-7",
+     "w": 485
+    },
+    {
+     "cls": "abstract-wrap col-sm-7 col-sm-pull-5",
+     "w": 679
+    }
+   ]
+  }
+ },
+ "b01": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 679
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 485
+    }
+   ]
+  }
+ },
+ "b02": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 679
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 485
+    }
+   ]
+  }
+ },
+ "b03": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 582
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 582
+    }
+   ]
+  }
+ },
+ "b04": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 679
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 485
+    }
+   ]
+  }
+ },
+ "b05": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 col-lg-6 abstract-wrap",
+     "w": 582
+    },
+    {
+     "cls": "col-sm-5 col-lg-6 abstract-wrap",
+     "w": 582
+    }
+   ]
+  }
+ },
+ "menu": {
+  "768": {
+   "riga": 744,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 434
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 310
+    }
+   ]
+  },
+  "1024": {
+   "riga": 964,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 562.33
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 401.66
+    }
+   ]
+  },
+  "1334": {
+   "riga": 1164,
+   "colonne": [
+    {
+     "cls": "col-sm-7 abstract-wrap",
+     "w": 679
+    },
+    {
+     "cls": "col-sm-5 abstract-wrap",
+     "w": 485
+    }
+   ]
+  }
+ }
+}
