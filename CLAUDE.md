@@ -2790,3 +2790,45 @@ casi su sei non è una regola: è cinque casi.*
   messaggio informativo. Voce aperta: serve un semantico di superficie, non il riuso di quello
   di feedback. *Legare al token che ha il valore giusto e il ruolo sbagliato è il difetto che
   nessun censimento sui valori trova.*
+
+## `.block-xs`: un asse, e la discriminante è QUANTI span ci sono (14/08)
+
+Chiusa la voce di backlog «impilare i due bottoni a xs». Il kit non lo fa col bottone: mette
+uno **`<span class="block-xs">` attorno a OGNI bottone**, e a xs quello span diventa
+`display: block` (`core.css:2449`, dentro `@media (max-width: 767px)`), quindi i bottoni vanno
+uno per riga. Misure su `b03` a 414, da non ri-derivare: ogni `.btn` ha `margin` **8 sopra e 8
+sotto**, lo span misura **52**, il `.btn-container` **104**.
+
+Costruito l'asse **`layout = inline | stacked`** su `button-group/default` (2 varianti nuove,
+4 in tutto). In `stacked` i margini stanno **sulla riga** (`padding 8/8` + `itemSpacing 16`,
+`counterAxisAlignItems: CENTER`) e il gruppo va a **padding 0**: `responsive=true, layout=stacked`
+misura **104**, il kit al pixel.
+
+> **Un asse e non un comportamento del componente, perché nel kit non è universale.** In
+> `cerca-risultati` lo stesso `.btn-container` con due bottoni **non ha nessuno span** e a xs
+> i due restano affiancati, perché ci stanno (144,69 + 121,97 in 356). È la pagina a scegliere,
+> quindi è la pagina a montare `stacked` sulla banda xs e `inline` sulle altre.
+
+> **La discriminante non è «la pagina usa `block-xs`»: è QUANTI span ha.** Delle 21 pagine che
+> lo usano, **16 ne hanno uno solo** — un unico bottone avvolto, che diventa a tutta larghezza
+> e centrato ma **non impila niente**, perché non ha con chi. I consumatori veri sono le **5
+> con due span**: `a03`, `b01`, `b03`, `gamma` (+ `menu`, fuori dalla page). *Contare le pagine
+> che portano una classe non è contare i casi in cui quella classe fa qualcosa* — ed è il
+> motivo per cui `a01`, `banner` e `assistenza-home` stanno a Σ≈0 pur avendo `block-xs`.
+
+Applicato a **`b03` xs**: il gruppo era `responsive=false, layout=inline` a 76 — sbagliato due
+volte, perché il kit dà `.btn-responsive` (36 a xs) e lo span. Portato a
+`responsive=true, layout=stacked` → **104**, e la pagina da **−56 a −28** a xs. Cancello: 196
+frame, checksum `532224,4015` contro `532196,4015 + 28` — **solo b03 xs si è mossa**.
+
+Restano da montare `stacked` a xs su **`a03`, `b01`, `gamma`**, ognuna nel proprio giro (va
+verificata la banda contro il kit, non applicata al buio).
+
+### Le `border-*`, misurate e non modellate
+
+Famiglia completa: `border-{xs|sm|md|lg}-{top|right|bottom|left}` = **`1px solid #c6c6c9`**, più
+il gemello `-not` che azzera; sotto `.mode-light` il colore diventa **`#1a1c1e`**. I suffissi
+di banda **non sono simmetrici**: `-xs` è `@media (max-width: 767px)` — solo xs — mentre
+`-sm`/`-md`/`-lg` sono `min-width`, quindi cascatano. Nelle 50 pagine: 72 usi, e **35 su 72 sono
+`-not`**, cioè assenza. In Figma sono stroke per lato con presenza per banda: nessun valore
+nuovo da creare, solo da applicare quando tocca alle famiglie che li usano.
