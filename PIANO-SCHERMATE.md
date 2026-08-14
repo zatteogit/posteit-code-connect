@@ -548,6 +548,7 @@ larghezze** (`py-1` 4/4 + `.clearfix` 94 = 24 + 4 + 34 + 8 + 24). Figma rende **
 ⚠ Prima di toccare la main: `a06` ha un markup diverso (senza il wrapper `price-detail`) e
 `a03`·`a05`·`b03`·`b04` hanno lo spec senza nessuna `<p>`. Sei pagine da misurare insieme.
 
+
 ### Chiuso il 13/08 — lo spec rende 102 a tutte e quattro le bande
 
 **Il blocco è a delta zero contro il kit**, e le altezze di pagina restano `−18 / −18 / −26 /
@@ -575,3 +576,18 @@ e 138,4 a md, esattamente il kit.
 **Prova che nient'altro si è mosso**: le **200 altezze** di pagina rilette dopo, identiche a
 quelle rilette prima di scrivere — `gamma` compresa, che è l'altro contesto della stessa main
 e la trappola che questa scheda si era annotata.
+
+### E la ricetta è **per contesto**, non per componente
+
+Sul main i difetti condivisi dai due contesti (margini 4 e 8, il 4/4 del `previous-offer`,
+`price-subinfo` su `component/pricing/subinfo` 14/24 ls 0,6); sulle istanze la ricetta per
+contesto — concept **102**, concept+promo **134/138**, card detailed **138/138/146/146**.
+`menu` e `scheda-default` avevano la ricetta della *card* dove il markup dice `py-1 ps-md-4`.
+
+> **Una correzione locale giusta può far salire il totale della pagina.** Su `gamma` lo spec
+> è passato al valore del kit e Σ è cresciuto di 312, perché la pagina era già +958: Σ è una
+> somma di moduli e **non distingue «più sbagliato» da «più alto»**.
+
+⚠ Il testo qui sopra è di quando `a01` era parcheggiata: **è stata chiusa a Σ0 il 13/08**
+(`scratchpad/schermata-a01.md`), e il residuo di `content-main` che dichiara non c'è più.
+
