@@ -1617,6 +1617,14 @@ PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
 
+> **`list_pull_requests` risponde `merged: false` anche su un PR gia' MERGED.**
+> Il campo non e' popolato dall'endpoint di lista, e con `state=all` un PR merged
+> risulta semplicemente `closed`: la lettura ovvia — «chiuso senza merge» — e'
+> sbagliata, e il check-in orario ci si e' fermato sopra. La prova che decide non
+> e' l'API ma **git**: `git fetch origin main && git merge-base --is-ancestor
+> <head> origin/main`. Vale la pena tenerlo perche' le due conclusioni portano ad
+> azioni opposte — riaprire un PR contro ribasare il ramo sulla main.
+
 ## Una direttiva SSI cancellata come «innocua» (12/08)
 
 `tools/ssi_inline.py` risolveva gli include e poi buttava **tutte** le altre direttive con
