@@ -1,5 +1,37 @@
 # Passaggio di consegne
 
+## Il giro del 14/08 (secondo): tre cancelli, tutti passati
+
+Tutto verificato col **checksum delle 196 altezze**, che e' la forma piu' economica del
+cancello: si confronta una somma, non 196 righe, e **non passa dalle mani di nessuno**.
+
+1. **57 pin `Responsive` tolti** — un discendente che dichiara una banda diversa dal frame di
+   pagina che lo contiene **contraddice la pagina**, e l'invariante non ha bisogno del kit.
+   Censimento 196/196: 1213 concordi, 57 discordi in 8 famiglie, **53 puntano a `sm`** (firma
+   di istanze duplicate da una banda all'altra). **54 su 57 erano inerti**; dei 3 vivi, `b01`
+   md e' andata a **delta 0 esatto** contro il kit. Rapporto:
+   [`scratchpad/pin-modo/RAPPORTO.md`](scratchpad/pin-modo/RAPPORTO.md).
+2. **La scala di spaziatura passa a `utility/`** — 40 rinominate, zero create, checksum
+   identico alla cifra. `tech/spacing/step-3` → **`utility/spacing/3`**,
+   `component/main/utility/spacing/2-sm-3` → **`utility/spacing/2-sm-3`**. Ancore scritte su
+   tutte e 40, piu' i 10 stili `body/*` (che sono la famiglia `fs-*`).
+3. **`button-group/default` ha l'asse `layout = inline | stacked`** — l'utility `.block-xs`
+   del kit. `b03` a xs da −56 a −28.
+
+⚠ **`tech/` non e' diventato `utility/`, e non deve.** Ci vivono **49 variabili** e sono tutte
+griglia, container, viewport: **nessuna e' una classe di utilita'**. Rinominare in blocco
+avrebbe messo la parola sbagliata su 49 per farne guadagnare 7. `utility/` e' un namespace
+**nuovo e affiancato**, per i valori delle classi di utilita' del kit.
+
+⚠ **Non rinominare i primitivi `spacing/N` secondo Bootstrap** (ricerca del 14/08 su 14 design
+system, decisione confermata): **Bootstrap 3 — il vendor di questo kit — non ha nessuna utility
+di spaziatura**, quindi non esiste una numerazione da adottare; le `.mt-N` del kit sono
+un'invenzione dell'autore che imita la sintassi di Bootstrap 4/5 e **ne diverge dai valori dal
+passo 5** (2rem contro 3rem). E la numerazione di Bootstrap 5 e' comunque un **ordinale opaco**
+(`3` = 1 spacer, `5` = 3rem): importarla significherebbe importare la stessa classe di difetto
+gia' riparata sulla coda `spacing/7..10`. Su 13 sistemi verificati, **zero** fanno scendere la
+numerazione di un framework nel tier primitivo.
+
 ## Chiusa: `cerca-risultati-luoghi` — Σ|Δ| **0** (13/08)
 
 **2131 · 1887 · 1855 · 1889: il kit al pixel alle quattro bande**, tre blocchi a delta zero
@@ -105,15 +137,100 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    concept e' scesa con lei.
    Diario: [`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md).
 
+9. **`b03` e con lei tutta la famiglia Concept B** — giro del **14/08**, quattro cause su
+   cinque chiuse: **Sigma 1340 → 260** sulle cinque pagine (b01 258→60, b02 338→104,
+   b03 218→**58**, b04 282→**16**, b05 244→**22**), **180 frame su 200 fermi**.
+   L'avvertimento di questa consegna («il +163 di `b03` e il +124 di `a04`/`a06` hanno la
+   stessa forma, scomponi il blocco xs comune») aveva **il metodo giusto e il perimetro
+   sbagliato**: la forma comune non e' delle undici concept ma delle **cinque Concept B**, e
+   non e' del blocco xs ma di `#content-main` a tutte e quattro le bande.
+   - **le cinque b portavano il chrome `.content-multiwrap-pattern`**, che il kit da' solo a
+     Concept A: `padding 1px` + `margin-top 28` + `padding-top 16` + `margin-bottom 32` =
+     **+78 costante** (core.css:8144-8156). I quattro token erano **giusti**, con l'ancora in
+     descrizione: sbagliato era **chi li consuma**, e nessun censimento sui letterali o sui
+     valori poteva vederlo. Censito sui due lati: kit 10 pagine, Figma 14;
+   - i due `.content-wrap` sono `bg-white`, e **`.bg-white` non dipinge bianco: e'
+     trasparente** — Figma li dipingeva dell'azzurrino di Concept A su 40 nodi;
+   - l'`h2` `.content-heading` vestiva `heading/large` (28/42 a tutte le bande) dove il kit
+     da' **24/36 e 28/42 a lg**, cioe' `heading/medium`, che la rampa la risolve da se'; piu'
+     l'allineamento `left`→`center` da sm e il `margin-bottom: 8` che mancava;
+   - **la pillola dell'offerta era larga come il `.container`, non come la sua colonna**
+     (336·744·964·1164 dentro 390·596·779,33·946): messa a `FILL` rende **658·514·466·488**,
+     il kit al pixel. Un difetto che a xs allunga di 126 e a lg accorcia di 78 e' sempre una
+     **larghezza**, mai un valore;
+   - creata `component/main/utility/margin-bottom-2-sm-5` (8·32·32·32) per l'utility
+     `mb-2 mb-sm-5` dell'hero, e messa come `paddingTop` del blocco **successivo** perche'
+     l'hero **dipinge** e il margine deve stare fuori dalla vernice.
+   Diario: [`scratchpad/schermata-b03.md`](scratchpad/schermata-b03.md).
+
+10. **`abstract-advantage` `template=tabella`** — stesso giorno, secondo tempo. Censito prima
+    di toccare: lo spec `riga` e' usato **solo** da quel template e solo su `a03` e `b03`
+    (16 istanze ciascuna, camminate sui 200 frame), quindi nessuna schermata chiusa e'
+    esposta — e la descrizione del set, che citava anche `a01-elenco`, era **stale**.
+    Corretti quattro difetti del set (padding `0/0/8/0` → **8/4/8/4**, `FIXED 48` →
+    **HUG + `min-height: 46`** di `core.css:8822`, filetto `#1a1c1e` → **`#c6c6c9`**,
+    `strokesIncludedInLayout` → **true**), tolto il bordo alla `price` che nel kit non ce
+    l'ha, e trasformata la quarta "riga" in quello che e': il `<p>` della nota. Righe
+    **46 · 59 · 46**. `b03` chiude a **−56 / −4 / +2 / +2** e il blocco di `a03` a
+    **−48 / −4 / −4 / +2**; **192 frame su 200 fermi**, gli 8 mossi sono le due `*03`.
+
+11. ~~**`b04` e `b05`**~~ — **chiuse il 14/08 a Sigma 0**, il kit al pixel alle quattro bande
+    (`b04` 2135 · 1743 · 1919,1875 · 1960; `b05` 2039 · 1697 · 1919,1875 · 1946). **Il «+34 da
+    trovare» non esisteva**: a sm·md `.abstract-wrap` ha `min-height: 290px` e a lg `356px`, il
+    contenuto naturale della colonna e' 208 e 310, quindi il **clamp domina** e l'errore
+    dell'advantage non arriva all'altezza. A xs `min-height` e' `auto` e li' si vede tutto.
+    Due correzioni: la **nota di `b05`** (che e' di pagina, non di template — `template=base`
+    rende esattamente il kit di `a04`) modellata come BOOLEAN `nota` di default **false** e
+    accesa sulle 4 bande; e gli **8 del `margin-bottom` dei box** di `b04`, che il kit conta
+    nella cella `.advantage-spec` (86) e non nel box (78, uguale in entrambi).
+    Diario: [`scratchpad/schermata-b04-b05.md`](scratchpad/schermata-b04-b05.md).
+
 ## Prossima schermata
 
-`tools/gate/classifica.py` (base rigenerata il 13/08) mette in cima alle aperte **`b03`**
-(Sigma 218, delta +163 / +5 / −19 / −31), seguita dal resto della famiglia concept fra 244 e
-338. Le **quindici** schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
+⚠ **L'ordine e' a tre fasce, non a Sigma globale** (direttiva utente, ribadita il 14/08):
+prima le schermate **con un form**, poi le attivita' **post login**, poi il resto — e la
+distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
+--form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
 
-> ⚠ Il +163 di `b03` a xs e il +124 di `a04`/`a06` sono **della stessa forma**: le concept sono
-> troppo alte a xs e troppo basse da sm. Vale la pena scomporre una sola volta il blocco xs
-> comune invece di aprirle una per una.
+**In corso: `cerca-risultati`** (Sigma **703**, +226 / −107 / −225 / −145 — diario
+`scratchpad/schermata-cerca-risultati.md`, che porta la tabella dei sette residui nominati).
+Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home` (641).
+Nel resto: `b01` (36), `b03` (38), `b02` (104). Le schermate chiuse sono **diciassette**, tutte
+nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
+`banner`).
+
+> ⚠ **Il Sigma di `cerca-risultati` e' salito due volte (607 → 703) mentre il modello si
+> avvicinava**, ed e' il pattern gia' scritto: le righe che si chiudono smettono di compensare
+> il residuo. Le righe 2 e 3 del blocco 3 sono ora a **delta zero contro il kit a sm e lg**.
+> *Il cancello non e' il totale: e' l'insieme delle pagine che non devono muoversi* — e le 17
+> chiuse non si sono mosse in nessuno dei tre giri di oggi.
+
+> **I giri del 14/08 (b03 → b05) stanno nella terza fascia**: il lavoro e' buono e verificato,
+> ma **l'ordine era sbagliato** — erano stati scelti seguendo un HANDOFF che indicava `b03`,
+> cioe' un segnalibro, invece dello strumento con la fascia. *Quando il piano e lo strumento
+> divergono sull'ordine, ha ragione lo strumento — a patto di eseguirlo con le opzioni giuste.*
+
+> ⚠ **`menu` e' temporaneamente fuori dalla page** (decisione dell'utente, 14/08). La
+> camminata sui frame di pagina ne trova **196**, non 200: una guardia sul totale a 200
+> fallisce a ragione, va passata a 196 finche' la schermata non rientra. La riga di `menu`
+> resta nella base, altrimenti salta la guardia di `classifica.py` sulle 50 chiavi.
+
+> ⚠ Di `b03` restano **due residui nominati**, tutti e due di tier componente e tutti e due
+> con le misure gia' fatte (diario `scratchpad/schermata-b03.md`):
+> 1. **la cella prezzo e' una composizione, non un numero**: il kit fa `p.price-detail` un
+>    `table-row` con `price-value` 36px/**34** (40 a lg) + supvalue/currency 20/26 → cella 34,
+>    riga **50**; Figma ha un testo solo. Vale −4 a xs·sm e +2 a md·lg. Il pezzo giusto
+>    **esiste gia'**, e' il `price-detail` di `advantage-detail-spec/contenitore` (portato a 34
+>    nel giro `a01`);
+> 2. ~~**i due bottoni non si impilano a xs**~~ — **chiusa il 14/08**. Costruito l'asse
+>    **`layout = inline | stacked`** su `button-group/default` e applicato a `b03` a xs, che era
+>    `responsive=false, layout=inline` (**sbagliato due volte**: il kit da' `.btn-responsive`,
+>    36 a xs, *e* lo span). Ora il gruppo misura **104**, il kit al pixel, e la pagina passa da
+>    **−56 a −28** a xs.
+>
+> ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
+> negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
+> parte. `a03` e' l'unica che ha gia' l'advantage a posto.
 
 ## Aperti nominati, senza schermata assegnata
 
