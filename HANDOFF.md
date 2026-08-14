@@ -192,8 +192,10 @@ prima le schermate **con un form**, poi le attivita' **post login**, poi il rest
 distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
 --form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
 
-**In corso: `cerca-risultati`** (Sigma **703**, +226 / −107 / −225 / −145 — diario
-`scratchpad/schermata-cerca-risultati.md`, che porta la tabella dei sette residui nominati).
+**In corso: `cerca-risultati`** (Sigma **202**, +55 / +45 / −85 / −17 — diario
+`scratchpad/schermata-cerca-risultati.md`). Il **blocco 3 e' a delta 0 a xs, sm e md**;
+restano il `+6` del titolo a lg (voce di sistema, sotto) e i **blocchi 2 e 4**, che valgono
+insieme +56 / +46 / −84 / −22.
 Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home` (641).
 Nel resto: `b01` (36), `b03` (38), `b02` (104). Le schermate chiuse sono **diciassette**, tutte
 nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
@@ -231,6 +233,28 @@ nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04
 > ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
 > parte. `a03` e' l'unica che ha gia' l'advantage a posto.
+
+## Voce di sistema aperta il 14/08: `display-pop` e' per BLOCCO, il pin di Figma per PAGINA
+
+Trovata chiudendo il blocco 3 di `cerca-risultati`, e vale su tutte e 50 le pagine. Nel kit
+`display-pop` sta sul singolo `main > .content` (`cerca-risultati` ce l'ha sui blocchi 1 e 2,
+non su 3 e 4); in Figma `Typography Variant=pop` e' pinnato sul **frame di pagina**. Il
+titolo delle card dei blocchi non-pop rende cosi' **42 dove il kit da' 36** a lg.
+
+⚠ **Non basta pinnare `default` sui blocchi non-pop**: dentro convivono due rampe che in
+Figma usano lo **stesso** stile `heading/medium` —
+
+| | kit | scopato a `.display-pop`? |
+|---|---|---|
+| `.content-heading` | 24/36, **28/42 da 1200** | **NO** (`core.css:14377`) |
+| `h2`/`.h2` della card | 24/36, 28/42 da 1200 | **SI** (`core.css:14393`) |
+
+Quindi serve **prima** uno stile con la rampa **incondizionata** per `.content-heading`
+(oggi non ce l'ha: usa `heading/medium`, che a lg aliasa `Typography Variant`), **poi** il
+pin `default` sui blocchi che nel kit non sono `display-pop`. Prima di eseguire, il
+censimento dei due lati: quali `main > .content` portano `display-pop` nel kit contro quali
+frame di blocco in Figma non pinnano `default` — e' lo stesso invariante che ha trovato i
+`content-multiwrap` sbagliati sulle Concept B.
 
 ## Aperti nominati, senza schermata assegnata
 
