@@ -70,7 +70,17 @@ for (const L of LARG) {
     // terza card: senza picture-wrap
     const senzaImg = [...B3.querySelectorAll('.panel-cards-detailed-bg')]
       .find(x => !x.querySelector('.picture-wrap') && !x.closest('.collapse'))
-    return { icona: nodiIcona, det: nodiDet, senzaImg: [d(senzaImg, 'panel'), d(senzaImg.querySelector('.panel-wrap'), 'panel-wrap')] }
+    // card 2: quella col paragrafo E l'immagine
+    const par = [...B3.querySelectorAll('.panel-cards-detailed-bg')]
+      .find(x => x.querySelector('.box-editable-area') && x.querySelector('.picture-wrap') && !x.closest('.collapse'))
+    const nodiPar = [d(par, 'panel'), d(par.querySelector('.panel-wrap'), 'panel-wrap'),
+      d(par.querySelector('.panel-body'), 'panel-body'), d(par.querySelector('.cards-text-heading'), 'h3'),
+      d(par.querySelector('.cards-content'), 'cards-content'),
+      d(par.querySelector('.cards-content > .row'), 'row'),
+      d(par.querySelector('.box-editable-area'), 'box-editable-area'),
+      d(par.querySelector('.box-editable-area').parentElement, 'col del testo'),
+      d(par.querySelector('.btn-container'), 'btn-container')]
+    return { par: nodiPar, senzaImg: [d(senzaImg, 'panel'), d(senzaImg.querySelector('.panel-wrap'), 'panel-wrap')] }
   })
   await pg.close()
 }

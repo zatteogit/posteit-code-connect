@@ -206,104 +206,25 @@ quindi nessun pin di modo può separarle. `heading/medium` modella correttamente
 *della card* (pop-condizionale, alias a `Typography Variant` nella sola colonna lg, come da
 regola del 13/08); a mancare è la rampa **incondizionata** di `.content-heading`.
 
-## Cosa resta, in ordine di grandezza
-
-| # | difetto | costo | |
-|---|---|---|---|
-| 1 | riga 1: Figma rende un **paragrafo** dove il kit ha una `.list-check` di **4 voci** (32·32·56·56 a xs, `li` con padding `4/0/4/24`, `ul` con margini 8/4) | −100 / −116 / −92 / −86 | contenuto |
-| 2 | riga 3: è una **copia della riga 2**; nel kit **non ha il `<picture>`** (275 a xs, 200×h da sm) | +291 a xs | serve un booleano `mostra-immagine` sulla card |
-| 3 | riga 4 (`Card/simple/icon`): manca la **CTA** — `.btn.btn-xs.btn-default` 36 costante dopo il `<p>` | −36 ×4 | booleano `CTA`, default `false` (10 include su 13 non ce l'hanno) |
-| 4 | titolo card: `display-pop` per blocco (§4) | +6 a lg | rampa incondizionata per `.content-heading` |
-| 5 | pannello a md e lg | −6 | da scomporre |
-| 6 | riga 5 CTA | −1 ×4 | residuo dichiarato (`.row.collapse` alta 1) |
-| 7 | blocco 2 e blocco 4 | +36/+36/−86/−38 e +20/+10/+2/+8 | non ancora aperti |
-
-**Su `Card/simple/icon`**: il kit ha 13 include `cards-default-icon-*`; **3 hanno un bottone**
-(00a uno, 02 tre, 09 due) e 10 no; **10 su 13 hanno il titolo come LINK**, 3 come TEXT. I due
-assi sono indipendenti — 00a ha titolo-link *e* bottone — quindi la CTA è un **booleano**, non
-un valore di `CTA-on-title`. Questa pagina è titolo TEXT + un bottone, cioè
-`CTA-on-title=false` + `CTA=true`, e oggi l'istanza è a `CTA-on-title=true`: **sbagliata due
-volte**.
-
----
-
-# Terzo giro (14/08): tre difetti chiusi, e il gap che non c'era nel kit
-
-Σ **703 → 430**, delta **−61 / −71 / −189 / −109**. Cancello delle 196 altezze:
-**532224,40 → 532045,40**, e i −179 sono **esattamente** la somma delle quattro bande di
-questa pagina — nessun'altra si è mossa.
-
-| riga | prima (xs/sm/md/lg) | dopo | kit |
-|---|---|---|---|
-| 1 `panel-cards-detailed-bg` | −100 / −116 / −92 / −86 | −116 / −116 / −92 / −86 | 617 · 334 · 318 · 318 |
-| 2 idem | **+16** / 0 / −6 / 0 | **0** / 0 / −6 / 0 | 525 · 242 · 232 · 232 |
-| 3 idem | **+291** / 0 / −6 / 0 | **0** / **0** / −6 / 0 | 250 · 242 · 232 · 232 |
-| 4 `panel-cards-default-icon` | **−36 ×4** | **0 ×4** | 276 · 228 · 212 · 212 |
-| 5 CTA | −1 ×4 | −1 ×4 (residuo dichiarato) | 45 · 45 · 61 · 61 |
-
-## 1 · La card icona non aveva la CTA mancante: aveva la variante sbagliata
-
-`Card/simple/icon` era montata a **`CTA-on-title=true`**, dove il titolo *è* il link e la
-card non ha bottone. Il kit di questa pagina scrive la card **inline** (non da include):
-`h3.cards-text-heading` **senza link** + `<p>` + `<a class="btn btn-xs btn-default">`. Cioè
-`CTA-on-title=false`, che **la CTA ce l'aveva già**.
-
-> **Una voce di backlog che dice «manca un pezzo» va ri-misurata prima di costruirlo.** Il
-> diario del secondo giro prometteva un booleano `CTA` nuovo sul set; il pezzo esisteva, e il
-> difetto era di *selezione*. Costruirlo avrebbe aggiunto un secondo portatore della stessa
-> presenza — la firma già pagata su `Icon Type`.
-
-Due aggiustamenti sull'istanza, non sulla variante, perché il kit qui **non ha
-`.btn-container`**: il `.btn` è figlio diretto di `.cards-content` e `.panel-cards .btn`
-azzera il `margin-bottom` (`core.css:9112`), mentre il `margin-top: 8` viene **solo** da
-`.btn-container .btn` (`:9118`) — che qui non c'è. Quindi il `button-group/default` va a
-**padding 0** (era 8/0/8/0) e il bottone a `Size=xs` (36, non 52), col primario spento:
-il kit ne ha **uno solo**.
-
-> **La stessa famiglia serve due forme, e la differenza è d'istanza.** Le altre 36 istanze
-> vive di `CTA-on-title=false` stanno su `brand` (include `cards-default-icon-00a`, che il
-> `.btn-container` non ce l'ha ma **nemmeno il bottone**: quelle 12 sono sulla variante
-> sbagliata, voce aperta) e su `serv-online-spedizioni` (`-02`, che il `.btn-container` **ce
-> l'ha davvero**, con tre bottoni). Toccare la variante avrebbe rotto le seconde.
-
-## 2 · `mostra-immagine`: il kit ha già la card senza `<picture>`
-
-La riga 3 era una copia della 2. Nel kit non ha il blocco immagine — ed è una forma
-**dichiarata dal kit stesso**: `cards-detailed-bg-stretched-02.html`, che il template Code
-Connect già prevede (*«Se l'immagine manca il blocco sparisce del tutto»*). Aggiunto al set
-un **BOOLEAN `mostra-immagine`, default `true`**, cablato sul nodo immagine di entrambe le
-varianti: nessun consumatore si muove finché non lo si spegne.
-
-> **Spegnere l'immagine non è togliere la colonna.**
-> `.panel-cards-detailed-bg.mode-stretch .panel-wrap-right` è `calc(100% − 200px)`
-> (`core.css:9284`) **anche nelle card senza `<picture>`** — verificato: a 768 la card senza
-> immagine ha `panel-wrap` 518 come quella con immagine, a 1200 938 come l'altra. In un
-> auto-layout orizzontale un figlio invisibile non occupa spazio, quindi il primo tentativo
-> ha portato la riga 3 a **218 contro i 242 del kit**: giusta a xs, sbagliata a sm. Il
-> rimedio è un contenitore `col-picture` **fisso a 200** dentro `wrap`, col booleano sul
-> figlio: lo spazio resta, l'inchiostro no. A xs invece il nodo va tolto davvero, perché lì
-> l'immagine è **in flusso sopra** il testo — ed è per questo che le due varianti portano il
-> riferimento a due profondità diverse.
-
-## 3 · A xs il kit non ha spazio fra immagine e pannello
-
-Il `wrap` della variante `xs` aveva `itemSpacing: 16`. Il kit: `picture-wrap` 275 +
-`panel-wrap` 324 + 2 di bordo = **601**, cioè il pannello misurato — **gap 0**. Valeva **+16
-su ogni card della famiglia a xs**, ed è la spiegazione del `+16` della riga 2 che il secondo
-giro aveva lasciato senza causa.
-
 ## Cosa resta
 
-1. **riga 1, −116 / −116 / −92 / −86**: il kit ha una `.advantage-detail` con
-   `ul.list-check.list-spaced.mb-1` di **4 voci** (188 · 164 · 140 · 140; `ul` 176 · 152 ·
-   128 · 128 con margini 8/4; `li` padding `4/0/4/24`, 16/24), Figma un paragrafo. Le due
-   forme sono **entrambe del kit** — `cards-detailed-bg-stretched-00.html` ha l'elenco,
-   `-01`/`-02` il paragrafo — quindi è un **asse `corpo = paragrafo | elenco`**, non un
-   booleano: cambia la struttura. Il riempimento esiste (`List/Default` 10725:209,
-   `family=check`, con lo slot `Items` per il contenuto editoriale).
-2. **−6 a md** sulle righe 2 e 3, e il **+6 del titolo a lg** (`display-pop` è per BLOCCO, il
-   pin di Figma è per pagina — vedi §4 del secondo giro).
-3. **blocco 2 e blocco 4**: +56 / +46 / −96 / −22 messi insieme, da scomporre.
-4. **Contenuto segnaposto**: le card 2 e 3 rendono **due** bottoni dove il kit ne ha uno, e
-   tutte le etichette dicono «Button». Non muove nessuna altezza — i due bottoni stanno sulla
-   stessa riga — quindi nessun cancello numerico può vederlo.
+1. ~~riga 1, l'elenco~~ · ~~riga 3, l'immagine~~ · ~~riga 4, la CTA~~ · ~~il `−6` di md~~ —
+   **tutte chiuse**. Il blocco 3 e' a **delta 0 a xs, sm e md**.
+2. **Il `+6` del titolo a lg**, che e' l'ultimo residuo del blocco 3 ed e' **sistemico**:
+   `display-pop` nel kit e' per **blocco** (`cerca-risultati` ce l'ha sui blocchi 1 e 2, non
+   sui blocchi 3 e 4), mentre in Figma `Typography Variant=pop` e' pinnato sul **frame di
+   pagina**. Non basta pinnare `default` sui blocchi 3 e 4: dentro convivono due rampe che in
+   Figma usano lo **stesso** stile `heading/medium` —
+   `.content-heading` e' **28/42 a lg incondizionatamente** (`core.css:14377`, selettore NON
+   scopato a `.display-pop`, verificato riga per riga), il titolo della card lo e' **solo
+   sotto `display-pop`** (`:14393`). Serve prima uno stile con la rampa incondizionata per
+   `.content-heading`, poi il pin `default` sui blocchi non-pop. Vale su tutte e 50 le pagine,
+   quindi e' una voce di sistema, non di schermata.
+3. **blocco 2 e blocco 4**: **+56 / +46 / −84 / −22** messi insieme (il blocco 3 vale
+   −1 / −1 / −1 / +5). Da scomporre uno per uno — il blocco 2 cambia segno fra sm e md.
+4. **Contenuto segnaposto**, che nessun cancello numerico puo' vedere: le card 2 e 3 rendono
+   **due** bottoni dove il kit ne ha uno (stanno sulla stessa riga, quindi l'altezza non si
+   muove) e tutte le etichette dicono «Button».
+5. **Aperta fuori da questa schermata**: le **12 istanze** di `Card/simple/icon` su `brand`
+   sono a `CTA-on-title=false`, ma il kit vi include `cards-default-icon-00a`, che ha il
+   titolo **come link** e nessun bottone — cioe' `true`. Da verificare al turno di `brand`.
