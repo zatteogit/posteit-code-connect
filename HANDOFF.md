@@ -148,6 +148,18 @@ sono scheletri, Σ 1014 / 3116 / 3673.
 (Sigma 16) e **`b05`** (Sigma 22), poi `b01` (60), `b03` (64), `b02` (104). Le **quindici**
 schermate chiuse stanno a Sigma 0 o al loro residuo dichiarato.
 
+> ⚠ **`b04` e `b05` sono gia' scomposte** — misure e struttura kit in
+> [`scratchpad/schermata-b04-b05.md`](scratchpad/schermata-b04-b05.md) — e **`b05` NON si
+> tocca partendo dal totale**: la pagina e' a delta zero a sm·md·lg mentre il suo
+> `abstract-advantage` sbaglia di **−34** a tutte e tre, cioe' c'e' un **+34 esatto** che lo
+> maschera. Correggere l'advantage da solo farebbe salire il numero e sembrerebbe una
+> regressione. Il primo passo e' trovare il compensatore, non correggere. Stessa forma, in
+> piccolo, su `b04` a md (pagina 0, advantage −8).
+>
+> Della nota di `b05` in Figma non c'e' traccia: a sm·md·lg l'advantage misura **esattamente**
+> la cella del bottone (68 e 84). *Un numero identico a un pezzo dice che ne manca un altro
+> intero, non che quello c'e' ed e' sbagliato.*
+
 > ⚠ Di `b03` restano **due residui nominati**, tutti e due di tier componente e tutti e due
 > con le misure gia' fatte (diario `scratchpad/schermata-b03.md`):
 > 1. **la cella prezzo e' una composizione, non un numero**: il kit fa `p.price-detail` un
