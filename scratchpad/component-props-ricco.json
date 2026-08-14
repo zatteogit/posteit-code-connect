@@ -494,6 +494,30 @@
     }
    }
   },
+  "2448:21952": {
+   "name": ".atom/accordion-header/closed/lg",
+   "type": "COMPONENT",
+   "props": {
+    "has check icon#3239:1": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "title#6234:1": {
+     "type": "TEXT",
+     "options": null
+    }
+   }
+  },
+  "2448:21959": {
+   "name": ".atom/accordion-header/VOL/open/true",
+   "type": "COMPONENT",
+   "props": {
+    "title#6234:2": {
+     "type": "TEXT",
+     "options": null
+    }
+   }
+  },
   "10711:50": {
    "name": ".atom/accordion/indicator",
    "type": "COMPONENT_SET",
@@ -569,6 +593,21 @@
    "name": "box-message/rack/file",
    "type": "COMPONENT",
    "props": {}
+  },
+  "11305:81027": {
+   "name": "Box summary/Default",
+   "type": "COMPONENT_SET",
+   "props": {
+    "family": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "rack-grey",
+      "rack-cyan",
+      "receipt"
+     ]
+    }
+   }
   },
   "10711:86": {
    "name": ".building-blocks/accordion/item",
@@ -1605,6 +1644,56 @@
      "options": [
       "default",
       "hover"
+     ]
+    }
+   }
+  },
+  "13761:702": {
+   "name": ".building-blocks/table/row-cap",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Cell 1#13768:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Cell 2#13768:4": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Cell 3#13768:8": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Cell 4#13768:12": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Cell 5#13768:16": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Cell 6#13768:20": {
+     "type": "TEXT",
+     "options": null
+    },
+    "columns": {
+     "type": "VARIANT",
+     "options": [
+      "4"
+     ]
+    },
+    "type": {
+     "type": "VARIANT",
+     "options": [
+      "header",
+      "striped",
+      "data"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "default"
      ]
     }
    }
@@ -2810,6 +2899,31 @@
     }
    }
   },
+  "13279:1441": {
+   "name": ".atom/top-menu-action",
+   "type": "COMPONENT_SET",
+   "props": {
+    "label#13279:9": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Etichetta#13279:12": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Icona#13279:15": {
+     "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "type": {
+     "type": "VARIANT",
+     "options": [
+      "azione",
+      "login"
+     ]
+    }
+   }
+  },
   "6255:190657": {
    "name": "breadcrumbs",
    "type": "COMPONENT",
@@ -2820,10 +2934,61 @@
     }
    }
   },
+  "11316:81026": {
+   "name": ".building-blocks/drilldown/item",
+   "type": "COMPONENT_SET",
+   "props": {
+    "label#11316:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "hover",
+      "active"
+     ]
+    },
+    "chevron": {
+     "type": "VARIANT",
+     "options": [
+      "yes",
+      "no"
+     ]
+    }
+   }
+  },
   "11317:460": {
    "name": ".building-blocks/drilldown/separator",
    "type": "COMPONENT",
    "props": {}
+  },
+  "11317:464": {
+   "name": "drilldown/layer",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "11465:333": {
+   "name": "header/cart-bar",
+   "type": "COMPONENT_SET",
+   "props": {
+    "label#11465:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "product#11465:1": {
+     "type": "TEXT",
+     "options": null
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "closed",
+      "open"
+     ]
+    }
+   }
   },
   "587:4441": {
    "name": "list/content",
@@ -2837,6 +3002,19 @@
      "type": "VARIANT",
      "options": [
       "lg-md-sm"
+     ]
+    }
+   }
+  },
+  "11315:81023": {
+   "name": "Offcanvas/Default",
+   "type": "COMPONENT_SET",
+   "props": {
+    "header": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "profilo"
      ]
     }
    }
@@ -3528,6 +3706,51 @@
     }
    }
   },
+  "12415:18271": {
+   "name": ".building-blocks/abstract-advantage",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Voci#12500:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Box#12500:168": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Righe#12500:252": {
+     "type": "SLOT",
+     "options": null
+    },
+    "has-cta#13055:21": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "nota#13911:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "template": {
+     "type": "VARIANT",
+     "options": [
+      "base",
+      "elenco",
+      "elenco-np",
+      "tabella",
+      "boxed"
+     ]
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "xs",
+      "sm",
+      "lg",
+      "md"
+     ]
+    }
+   }
+  },
   "3514:50248": {
    "name": "carousel-servizi",
    "type": "COMPONENT_SET",
@@ -3684,6 +3907,53 @@
       "md",
       "sm-wide",
       "md-wide"
+     ]
+    }
+   }
+  },
+  "12357:2958": {
+   "name": "hero/intro",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Titolo#12420:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Sottotitolo#12420:10": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Advantage#12461:26": {
+     "type": "SLOT",
+     "options": null
+    },
+    "mostra-bolle#13835:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "xs",
+      "sm",
+      "lg",
+      "md"
+     ]
+    },
+    "concept": {
+     "type": "VARIANT",
+     "options": [
+      "a",
+      "a-promo",
+      "b"
+     ]
+    },
+    "colonne": {
+     "type": "VARIANT",
+     "options": [
+      "5+7",
+      "6+6",
+      "5+6"
      ]
     }
    }
