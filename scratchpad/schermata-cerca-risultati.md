@@ -534,3 +534,61 @@ titoli sono corti e il clamp non morde.
 
 Resta **+11 a lg**, che è il `display-pop` per blocco contro per pagina: voce di sistema, vale
 su tutte e 50 le pagine.
+
+## Il `display-pop` chiuso, e il blocco 3 riportato al contenuto del kit (15/08)
+
+**Σ 14 → 4: delta −1 / −1 / −1 / −1.** La schermata ha ora **un** residuo di altezza, la
+`.row.collapse` alta 1, e non quattro numeri diversi. Il `+11` di lg era il `display-pop`, ed
+è stato chiuso come voce di sistema (`scratchpad/display-pop/RAPPORTO.md`): nel kit la classe
+sta sul **blocco**, in Figma era pinnata sulla **pagina**. Qui il difetto locale era il TEXT
+chiamato `h2.content-heading` del blocco 4, dove il kit ha un `h2` **senza nessuna classe**:
+riportato a `heading/medium`, −6 a lg.
+
+### I blocchi non si confrontano uno a uno: portano il margine come padding
+
+| banda | blocco 1 | blocco 2 | blocco 3 | blocco 4 |
+|---|---|---|---|---|
+| xs kit → Figma | 186 → 202 | 763 → 779 | 1797 → 1812 | 408 → 408 |
+| sm | 214 → 238 | 504 → 528 | 1175 → 1198 | 288 → 288 |
+| md | 216 → 248 | 518 → 550 | 1147 → 1178 | 288 → 288 |
+| lg | 236 → 268 | 482 → 514 | 1153 → 1184 | 288 → 288 |
+
+> **Un `+16 / +24 / +32 / +32` costante su tre blocchi e `0` sul quarto non è un difetto: è
+> `component/main/section/margin-bottom`.** Il kit mette il ritmo *fra* i blocchi, Figma lo
+> mette **dentro** ognuno come `paddingBottom` — è la convenzione dichiarata del file, e per
+> questo l'ultimo blocco non ce l'ha. Il conto chiude: kit `3154 + 3×16 = 3202` contro Figma
+> `3201` a xs, cioè **il −1 della pagina**. *Prima di aprire una voce su una differenza
+> costante, chiedi se le due quantità sono la stessa quantità.* Lo stesso vale un livello
+> sotto: le quattro card del blocco 3 sono +32 ciascuna, e `4 × 32` è esattamente il gap che
+> il kit mette fra le righe.
+
+### Il contenuto del blocco 3, riportato al kit
+
+Il cancello visivo a scala 1 ha nominato quello che nessun numero poteva: le card di
+`Risultati Correlati` rendevano **etichette segnaposto**. Corretto sulle quattro bande, a
+**altezza invariata** (1812 · 1198 · 1178 · 1184 prima e dopo):
+
+- card 0: primario **«Spedisci online» senza icona** (il kit non ne ha) + testo «Scopri di
+  più»; card 1 e 2: nel kit c'è **un bottone solo**, quindi il primario è spento; card 3
+  (`Elementum`) era già giusta.
+- i **quattro `<strong>`** delle voci di lista, che in Figma non c'erano: «Ufficio Postale»,
+  «Standard», «Pensionati», «ISEE», «prelievi» — messi come range su
+  `component/section/body-bold`, e la voce portata da `body/medium/regular` a
+  `component/section/body`. Nel blocco 3, che **non** è pop, i due rendono lo stesso 16/24:
+  il guadagno non è di pixel, è che ora la coppia segue il pin del blocco come nel kit.
+
+Blocchi 8×8 a sm: **17,96 % → 17,38 %**; a lg **15,91 % → 11,94 %**.
+
+### L'ultimo residuo visivo è l'inquadratura della foto, e non è una svista
+
+Il kit rende `cards-detailed-bg-01a.jpg` con `object-fit: **fill**` in una scatola
+**210 × 338,7** — cioè la scala l'asset 310×500 di **0,677**, senza deformarlo (i due rapporti
+sono identici). Figma tiene il nodo a **310 × 500** e lo lascia **tagliare dal genitore**:
+stessa immagine, inquadratura più stretta.
+
+> Non è un difetto da correggere di slancio: `ASSET-GRAFICI.md` mette **Detailed BG estesa**
+> fra i componenti **che non scalano** (fill `CROP` ancorato al focus), ed è direttiva
+> dell'utente che per dimensioni e posizionamento delle immagini **la fonte sia il documento,
+> non il DOM**. Le due fonti dicono cose diverse, e il nodo lo dichiara già nel proprio nome
+> (`SEGNAPOSTO — Card Detailed BG verticale 310×500 min · focus 291×258 ancorato alto`).
+> Voce da decidere, non da chiudere in silenzio.
