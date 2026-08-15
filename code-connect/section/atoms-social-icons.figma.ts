@@ -40,19 +40,25 @@ const socialName = instance.getEnum('social-media', {
   mail: 'Mail',
 })
 
-// `mail` esiste in UNA sola delle due barre — vedi DIVERGENZE punto 6 — e in
-// quella barra cambiano tre cose: il verbo del `title`, il testo `sr-only`
-// («via Mail», non «Mail») e soprattutto l'href, che è un `mailto:` col corpo
-// precompilato. Un canale non si «visita» via mail: emettere qui la formula del
-// footer produrrebbe markup che nel kit non esiste.
+// QUALE DELLE DUE BARRE, e perché è una property e non un asse. La resa è
+// identica — stesso cerchio blu, stesso glifo, stesse misure — mentre a cambiare
+// sono tre cose che stanno solo nel markup: il verbo del `title`, l'href e il
+// testo `sr-only`. È esattamente la forma di `Is Link` sui bottoni: una domanda
+// a cui il disegno non risponde e il codice sì. Aggiunta il 15/08; prima il
+// template la deduceva dal solo valore `mail`, che è l'unico rivelatore — ma
+// facebook, twitter e linkedin stanno in ENTRAMBE le barre, e per loro la
+// deduzione non poteva funzionare.
+const condividi = instance.getBoolean('Condividi')
 const isMail = socialName === 'Mail'
-const linkTitle = isMail
-  ? 'Condividi via Mail, in una nuova finestra del browser'
+const linkTitle = condividi
+  ? `Condividi via ${socialName}, in una nuova finestra del browser`
   : `Visita il nostro canale ${socialName}, in una nuova finestra del browser`
 const href = isMail
   ? 'mailto:?subject=PosteItaliane&amp;body=Guarda%20questa%20pagina:%20http://www.poste.it&amp;title=Condividi%20via%20mail'
-  : '#'
-const srText = isMail ? 'via Mail' : socialName
+  : condividi
+    ? 'http://www.facebook.com/sharer.php?u=http://www.poste.it'
+    : '#'
+const srText = condividi ? `via ${socialName}` : socialName
 
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 

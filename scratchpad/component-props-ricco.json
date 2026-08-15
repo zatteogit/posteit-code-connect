@@ -217,7 +217,7 @@
    }
   },
   "9223:641": {
-   "name": "button/text/on-brand",
+   "name": "navbar/object",
    "type": "COMPONENT_SET",
    "props": {
     "Icon Type#9141:18": {
@@ -3658,6 +3658,10 @@
    "name": ".atoms/social-icons",
    "type": "COMPONENT_SET",
    "props": {
+    "Condividi#14023:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "social-media": {
      "type": "VARIANT",
      "options": [

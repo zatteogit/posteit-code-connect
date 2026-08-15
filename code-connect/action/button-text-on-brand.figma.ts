@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9223-641
 // source=kit_posteit_current/includes-da/header/navbar-content-default.html
-// component=button/text/on-brand
+// component=navbar/object
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -45,14 +45,22 @@ const labelMarkup = hasLabel
   : figma.code`<span class="obj-label"><span class="sr-only">${label}</span></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) QUESTO NON È UN BOTTONE TESTUALE. Il nome `button/text/on-brand` lo mette
-//    nella famiglia di `button/text/on-white|on-light|on-dark`, ma non condivide
-//    NIENTE con loro: non è un `.btn`, non ha `Size` né `Margin`, non ha lo
-//    stato `disabled`, e le sue regole CSS stanno nel blocco navbar e non in
-//    quello dei bottoni. È l'oggetto della barra di navigazione. Andrebbe
-//    rinominato (`navbar/object` o simile) e spostato fuori dalla famiglia dei
-//    bottoni testuali, altrimenti chi lo sceglie in Figma si aspetta un bottone
-//    e ottiene markup di navbar.
+// 1) ✅ META' CHIUSA il 15/08 — RINOMINATO `navbar/object`. Non è un bottone:
+//    non è un `.btn`, non ha `Size` né `Margin`, non ha `disabled`, e le sue
+//    regole CSS stanno nel blocco navbar e non in quello dei bottoni. Il vecchio
+//    nome `button/text/on-brand` lo metteva nella famiglia di
+//    `button/text/on-white|on-light`, con cui non condivide niente: chi lo
+//    sceglieva aspettandosi un bottone otteneva markup di navbar.
+//    ⚠ Resta la seconda metà: **sta ancora nella sezione Buttons** della page
+//    Action, nel frame `button-text`, accanto ai due bottoni veri. La
+//    collocazione dice «bottone» anche se il nome non lo dice più. Va spostato
+//    su Navigation accanto a `header`, e la fila delle sezioni rifilata dopo —
+//    non l'ho fatto perché è un movimento fra page che chiede di rieseguire il
+//    cancello d'ordine su entrambe.
+//    Nota: il nome del FILE e l'`id` Code Connect restano
+//    `button-text-on-brand`. Rinominare l'`id` romperebbe i
+//    `findConnectedInstance` che lo cercano, e il file non è l'ancora: Code
+//    Connect si lega al **node-id**.
 // 2) IL MARKUP VALE SOLO DENTRO `#content-navbar`. Quasi tutte le regole che lo
 //    fanno funzionare sono nella forma
 //    `#content-navbar .navbar .nav>li .navbar-object …` (righe 1085-1114): fuori
