@@ -234,36 +234,31 @@ nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
 > parte. `a03` e' l'unica che ha gia' l'advantage a posto.
 
-## ⚠ Regressione su due schermate CHIUSE, dal giro dell'altra sessione (15/08)
+## Due schermate chiuse si sono mosse, e sono rientrate da sole (15/08)
 
-Trovata dal check-in orario, rigenerando la base dopo il merge di `origin/main` (sei commit:
-`5460c8d` … `ad6f8dd`). **Il cancello di questo progetto non e' il totale, e' l'insieme delle
-pagine che non devono muoversi** — e due che erano a Σ0 si sono mosse.
+Episodio chiuso in un'ora, e vale la pena tenerlo scritto perche' **nessun cancello di
+questo progetto lo aveva rilevato**. Al check-in delle 15:28, rigenerata la base dopo il
+merge di `origin/main`, `form-01` e `form-privacy` — tutte e due **chiuse a Σ0** — davano
+**−16 a xs** (sm·md·lg fermi), e `brand` **−40 su tutte e quattro le bande**. I 16px stavano
+dentro `content-main` (kit 2057,19 contro 2041,2 di Figma; a sm il blocco combaciava al
+centesimo). Al check-in successivo, rimisurate: **2594,2 e 3093, il kit al pixel, Σ0**.
 
-| schermata | prima | ora | delta |
-|---|---|---|---|
-| **`form-01`** (chiusa, Σ0) | 2594,2 a xs | **2578,2** | **−16 a xs**, sm·md·lg fermi |
-| **`form-privacy`** (chiusa, Σ0) | 3093 a xs | **3077** | **−16 a xs**, sm·md·lg fermi |
-| `brand` | 11254,99 / 9721 / 8317 / 7285 | 11214,99 / 9681 / 8277 / 7245 | **−40 su tutte e quattro** |
-| `cerca-risultati` | 3894 / 2849 | 3854 / 2809 | −40 a xs·sm (Σ 202 → **122**) |
-| `b01` lg · `b02` lg | 2010 · 1986 | 2034 · 2010 | +24 — **dichiarati** in `ad6f8dd` |
+Non serve altra azione. Restano due cose.
 
-I due `+24` sono il lavoro dichiarato; gli altri quattro no. **Localizzato**, non ancora
-attribuito a un nodo: su `form-01` a xs i tre blocchi `main > .content` del kit misurano
-**132 · 64 (+24 di margine) · 2057,19** e Figma da' **132 · 88 · 2041,2** — i 16px stanno
-tutti dentro `content-main`, e a **sm il blocco combacia al centesimo** (1337,19 contro
-1337,2), quindi e' una regola che vale solo a xs. Sonde pronte:
-`scratchpad/sonda-blocchi.mjs` (blocchi `main > .content` di qualunque pagina) e
-`scratchpad/sonda-btncontainer.mjs` (il kit da' **un** `.btn-container` alto **188 + 8** a xs
-e **68** da sm, tre `.btn` da 52 con margini 8/8 che collassano).
+> **Il totale non lo rileva, e in quell'ora era pure SCESO.** L'unica cosa che ha visto la
+> regressione e' rigenerare la base e rileggere le pagine **gia' chiuse**. *Il cancello non
+> e' il totale: e' l'insieme delle pagine che non devono muoversi* — e questa e' la prima
+> volta che quella regola trova qualcosa che nessun'altra misura vedeva.
 
-⚠ Su `form-01` **non c'e' nessuna istanza di `button-group/default`**: il portatore dei
-bottoni li' e' un altro, e va trovato prima di correggere.
+> **Una misura presa mentre un'altra sessione scrive nello stesso file Figma non e' lo stato
+> del file: e' uno stato intermedio.** Vale per Figma come gia' scritto per una cartella e
+> per un file di dump. Prima di aprire una voce su un numero che si e' mosso, ri-misurare al
+> giro dopo costa niente e qui avrebbe risparmiato una diagnosi.
 
-> **Un giro che chiude una schermata puo' aprirne due, e il messaggio di commit non lo dice
-> perche' chi lo scrive guarda la schermata su cui lavora.** L'unica cosa che lo rileva e'
-> rigenerare la base e rileggere le pagine **gia' chiuse** — non il totale, che qui e' pure
-> sceso.
+Sonde lasciate pronte, utili comunque: `scratchpad/sonda-blocchi.mjs` (altezze dei blocchi
+`main > .content` di qualunque pagina, a piu' bande) e `scratchpad/sonda-btncontainer.mjs`
+(`.btn-container` e `.btn` con scatola e margini — sul kit di `form-01` a xs c'e' **un**
+container alto **188 + 8**, tre `.btn` da 52 con margini 8/8 che collassano, e **68** da sm).
 
 ## Voce di sistema aperta il 14/08: `display-pop` e' per BLOCCO, il pin di Figma per PAGINA
 
