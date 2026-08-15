@@ -1456,15 +1456,23 @@ ordina le 50 schermate per distanza dal kit ed e' il modo di **sceglierne** una.
   **giusto** — `.main-pills-basic` azzera davvero il padding del wrap a tutte le bande. Il
   raggio no: il kit lo tiene a **8** su tutte e tre le forme, perche' sta sul contenitore
   esterno che `basic` non tocca. Corretto sulle 4 varianti, legato a `radius/default`.
-- **Aperta, e non e' un valore ma una forma**: `.main-pills-xs-basic` **non ha
-  rappresentazione in Figma**, e non e' ottenibile componendo le due esistenti (a xs
-  vorrebbe padding `16/0`, `tone=basic` da' 0 su tutti i lati). Serve un terzo valore
-  dell'asse. Nel kit sono 6 occorrenze.
-- **Il `separator` sta sulla forma sbagliata.** Il nodo esiste su `tone=basic, xs`; il
-  selettore del kit (`:6677`) ne nomina due, ma nel markup `separator` compare **due volte
-  in tutto e sempre su `.main-pills-xs-basic`**, mai su `.main-pills-basic`. Cioe' e'
-  offerto dove il kit non lo usa e manca dove lo usa — e la forma che gli servirebbe e'
-  quella del punto sopra.
+- ~~`.main-pills-xs-basic` non ha rappresentazione~~ **COSTRUITA il 15/08**: `tone` ha ora
+  quattro valori (`default · accent · basic · xs-basic`), 16 varianti. La riga di mezzo a
+  xs ha padding `16/0` e niente fondo, da sm e' identica a `default`. Col separatore
+  spostato sopra: nel markup del kit `separator` compare **due volte in tutto e sempre su
+  `.main-pills-xs-basic`**, mai su `.main-pills-basic`, mentre in Figma il nodo stava sulla
+  seconda. *Leggere il CSS dice cosa e' POSSIBILE, non cosa il kit RENDE: la regola
+  dell'ancora vale sulle combinazioni di classe come sulle famiglie.*
+- ⚠ **Debito introdotto costruendola, e va saputo prima di ripetere l'operazione**: il set
+  dichiara ora **otto** property `Content` invece di quattro. `clone()` su una variante
+  **degrada lo SLOT a FRAME** — provato in chiamata controllata: il COMPONENT sopravvive, lo
+  slot no, e il clone perde anche i `componentPropertyReferences` dei figli — quindi ogni
+  variante nuova ha bisogno di `createSlot()`, e ogni slot creato porta un id di property
+  nuovo. **Dal Plugin API non c'e' modo di far condividere una property SLOT fra varianti
+  costruite a mano.** Costo a runtime: nessuno (un'istanza risolve una variante sola, quindi
+  `getSlot` non e' mai ambiguo); costo di lettura: il pannello mostra `Content` quattro
+  volte. **E' cosi' che nasce il difetto gia' segnalato su `hero-homepage`** (`Pillole` x4,
+  `Slide` x3): non da disattenzione, ma dall'unico modo che l'API offre.
 - **`hero-homepage`**: i quattro main avevano quattro ricette di layout. Unificata —
   `Slide` nel flusso + `paddingBottom: 37` (la costante del kit) + carosello **`ABSOLUTE`**
   ancorato `MIN/MAX` — e le altezze sono uscite da se' a `665·442·507·507`. La pausa sta a

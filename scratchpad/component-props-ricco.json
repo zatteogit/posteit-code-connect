@@ -3981,12 +3981,29 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "Content#14018:27": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#14018:44": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#14018:61": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Content#14018:78": {
+     "type": "SLOT",
+     "options": null
+    },
     "tone": {
      "type": "VARIANT",
      "options": [
       "default",
       "accent",
-      "basic"
+      "basic",
+      "xs-basic"
      ]
     },
     "breakpoint": {

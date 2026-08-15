@@ -25,15 +25,16 @@ const content = instance.getSlot('Content')
 //   | `.main-pills-basic`    | **niente, sempre** | **0, sempre**    | 8      |
 //   |   (core.css 9529)      |                    |                  |        |
 //
-// I valori di Figma dicono quali due: `tone=default` ha fondo bianco e bordo
-// **già a xs**, quindi è `.main-pills` semplice e NON `xs-basic`; `tone=basic`
-// ha padding 0 e niente fondo a tutte le bande, quindi è `.main-pills-basic`.
-// **`.main-pills-xs-basic` non ha rappresentazione in Figma** — vedi DIVERGENZE.
+// Dal 15/08 Figma le modella **tutte e tre**: `tone=xs-basic` è stato costruito
+// con la riga di mezzo — a xs padding `16/0` e niente fondo, da sm identica a
+// `default`. `tone=default` ha fondo bianco già a xs, quindi è `.main-pills`
+// semplice.
 //
 // (Fino al 15/08 questo template mappava `default` su `xs-basic`: sbagliato, e
 // il numero che lo smentisce è il fondo bianco a xs, che `xs-basic` non ha.)
 const toneClass = instance.getEnum('tone', {
   default: '',
+  'xs-basic': 'main-pills-xs-basic',
   basic: 'main-pills-basic',
   accent: 'main-pills-clear bg-cyan',
 })
@@ -48,9 +49,10 @@ const toneClass = instance.getEnum('tone', {
 // `.main-pills-basic.separator, .main-pills-xs-basic.separator`, ma nel kit
 // `separator` compare **due volte in tutto e sempre su `.main-pills-xs-basic`**
 // (`main-pills main-pills-xs-basic separator` e `… mode-light separator`), mai
-// su `.main-pills-basic`. Cioè è la forma che Figma **non modella** — vedi
-// DIVERGENZE. In Figma il nodo del separatore sta su `tone=basic` a xs, che è
-// la combinazione che il kit non rende mai.
+// su `.main-pills-basic`. Leggere il CSS dice cosa è POSSIBILE, non cosa il kit
+// RENDE — e la regola dell'ancora vale sulle combinazioni di classe come sulle
+// famiglie. Fino al 15/08 il nodo stava su `tone=basic` a xs, cioè offerto dove
+// il kit non lo usa e assente dove lo usa: spostato su `tone=xs-basic`.
 const hasSeparator = instance.getBoolean('separator')
 
 // Il breakpoint governa esclusivamente la resa Figma: nel kit è il CSS sullo
@@ -66,16 +68,20 @@ const breakpoint = instance.getEnum('breakpoint', {
 const classes = ['main-pills', toneClass, hasSeparator ? 'separator' : ''].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) MANCA `.main-pills-xs-basic`, che è la terza forma del kit: a xs niente
-//    fondo né bordo e padding `16/0` (verticale sì, orizzontale no), da sm
-//    identica a `default`. Non è ottenibile componendo le due esistenti —
-//    `tone=basic` a xs ha padding 0 su tutti i lati, non 16/0 — quindi serve un
-//    terzo valore dell'asse. Nel kit sono 6 occorrenze di markup.
-// 2) IL SEPARATORE È SULLA FORMA SBAGLIATA. Il nodo esiste su `tone=basic,
-//    breakpoint=xs`; il kit lo usa solo su `.main-pills-xs-basic`, che è la
-//    forma del punto 1. Finché quella non c'è, il booleano è offerto dove non
-//    serve e assente dove servirebbe. Non l'ho spostato: spostarlo su
-//    `tone=default` lo metterebbe su un'altra forma ancora sbagliata.
+// 1) ✅ CHIUSO il 15/08 — la terza forma c'è, e col separatore sopra.
+// 2) ⚠ QUATTRO PROPERTY `Content` IN PIÙ, ed è un debito che ho introdotto io.
+//    Il set ne dichiara ora otto invece di quattro: `clone()` su una variante
+//    **degrada lo SLOT a FRAME** (provato: il COMPONENT sopravvive, lo slot no),
+//    quindi le quattro varianti nuove hanno avuto bisogno di `createSlot()`, e
+//    ogni slot creato porta un id di property nuovo. Non esiste, dal Plugin API,
+//    un modo di far condividere una property SLOT fra varianti costruite a
+//    mano.
+//    Costo reale: **nessuno a runtime** — un'istanza risolve una variante sola,
+//    quindi `getSlot('Content')` non è mai ambiguo. Il costo è di lettura: il
+//    pannello property mostra `Content` quattro volte. È lo stesso difetto che
+//    questo repo segnala su `hero-homepage` (`Pillole` ×4, `Slide` ×3), e ora
+//    so che nasce così: non da disattenzione, ma dall'unico modo che l'API
+//    offre di aggiungere una variante con uno slot.
 
 export default {
   example: figma.code`
