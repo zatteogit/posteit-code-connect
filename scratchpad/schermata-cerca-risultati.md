@@ -449,3 +449,36 @@ foto giusta va presa dal publisher (`assets-da/publisher/img/prodotto/bancoposta
 > non rendono». Interrogati i segmenti, sono `Bold` tutti e cinque. *Il controllo visivo serve
 > a scegliere dove misurare, non a emettere il verdetto* — vale anche quando il verdetto
 > sembra ovvio.
+
+## Le foto vere, dalla pagina Asset (15/08)
+
+Direttiva dell'utente: le immagini si prendono dal kit, e stanno anche nella pagina **Asset**
+del file. Ci sono: `cards-detailed-bg-01a@2x` e `01b@2x`, cioè **esattamente i due file** che
+il kit chiede — `<source media="(max-width:767px)">` → **01b**, `(min-width:768px)` → **01a**.
+Tutte le card della pagina usano quei due soli file (e `stretched-02` non ha immagine, come
+già modellato).
+
+Sostituiti i tre segnaposto per banda scambiando **solo l'`imageHash`**: `scaleMode` e
+`imageTransform` restano, quindi il ritaglio sul focus dichiarato in `ASSET-GRAFICI.md` non si
+perde. Override d'istanza, non sulla main: la foto è **contenuto editoriale di pagina**, e il
+`SEGNAPOSTO` sulla main è lo stato giusto per chi non l'ha ancora scelta.
+
+| banda | blocchi 8×8 prima | dopo |
+|---|---|---|
+| xs | 35,52 % | **19,33 %** |
+| sm | 22,38 % | **17,96 %** |
+| md | 26,30 % | **23,00 %** |
+| lg | 18,68 % | **15,91 %** |
+
+La banda della foto a xs passa da **1713 blocchi con picco 232** a **401 con picco 34**: la
+foto è quella giusta e resta solo uno scarto di ritaglio, non di soggetto.
+
+> **Il residuo di md non sono N difetti, è uno spostamento.** A md il frame rende 2933 contro i
+> 2970 del kit: i −36 del titolo in `col-md-4` traslano **tutto ciò che sta sotto il blocco 2**,
+> e un diff a blocchi lo accende riga per riga. È il motivo per cui md resta al 23 % mentre xs e
+> sm, che hanno uno scarto di 1 px, stanno sotto il 20 %. *Prima di aprire una banda accesa in
+> fondo alla pagina, guarda di quanto è sfasata la pagina.*
+
+**Stato**: la schermata non è ancora chiudibile — un cancello visivo pulito su questo kit sta
+sotto il 10 % — ma le due voci che restano sono **strutturale** (il titolo a md) e **di
+sistema** (`display-pop` per blocco), non lavoro di schermata.
