@@ -93,7 +93,7 @@ Letto dalla tavola Figma, che è la fonte:
 | | quante | |
 |---|---:|---|
 | ✅ chiuse | **17** | 12 con form + 5 del resto |
-| 🔄 in corso | **4** | `cerca-risultati` (Σ202), `b01` (36), `b03` (38), `b02` (104) |
+| 🔄 in corso | **4** | `cerca-risultati` (Σ202), `b01` (**12**, era 36), `b03` (38), `b02` (**80**, era 104) |
 | ⬜ da fare | **29** | |
 | | **50** | |
 
@@ -146,14 +146,39 @@ voce chiede 340+83 = 423px su 405 disponibili e va a capo; a 16px ci sta, e la v
 ⚠ **Il line-height reso è 24, non i 26 che la regola dichiara**: qualcosa vince dopo. Il
 font-size a 18 è confermato dal DOM, il 26 no — da misurare prima di modellarlo.
 
-**Cosa serve, e perché non l'ho fatto.** `.building-blocks/list/item` deve portare 18/24 a
-lg e 16/24 sotto, ma **solo dentro `.display-pop .abstract-advantage`**: è tipografia
-contestuale, non una proprietà dell'item. Il componente ha 68 istanze e quattro voci di
-divergenza aperte, e cambiargli lo stile di testo a tutte le bande sposterebbe pagine che
-oggi sono chiuse. La forma giusta è una variabile per modo legata al testo, applicata al
-solo contesto advantage — e va decisa, non improvvisata a fine giro.
+### Chiuso il 15/08 — e il modello esisteva già
 
-Restano per `b01` il −10 a xs e il −2 a sm, non ancora tracciati.
+Temevo servisse una decisione di tipografia su un componente con 68 istanze. **Non
+serviva**: `a01` e `a06` erano già a 18 a lg, e non con un valore scritto a mano — con lo
+**stile di testo `component/abstract/advantage/list-item`**, che lega `fontSize` alla
+variabile per modo `component/abstract/advantage/list/font-size` (16 · 16 · 16 · alias a
+lg). Il tier era già deciso da chi ha chiuso `a01`: bastava applicare lo stile alle due
+concept-B che ne erano rimaste fuori.
+
+> **Una scrittura che torna indietro non è un no-op.** Il primo tentativo — `fontSize = 18`
+> sui quattro TEXT — è stato **riasserito**: i nodi hanno uno stile applicato e `fontSize`
+> legato a una variabile, e lo stile rivince. Il numero letto in chiamata pulita era di
+> nuovo 16. La lezione è quella già scritta per `setRangeFills`: *quando una scrittura non
+> tiene, non insistere sul valore — cerca chi lo sta imponendo.*
+
+> **E prima di decidere il tier, guarda chi ha già risolto lo stesso problema.** Confrontare
+> il nodo di `a01` con quello di `b01` ha risposto in una chiamata: stile dedicato contro
+> `body/medium/regular`. Stavo per progettare una variabile che esisteva già.
+
+**Esito**: `b01` a lg passa da 2010 a **2034**, il kit al pixel. Σ da **36 a 12**
+(restano −10 a xs e −2 a sm, non ancora tracciati). `b02` da **104 a 80**.
+
+### Il residuo di `b02`: `elenco-np` allarga la lista, il kit no
+
+Dopo lo stile, `b02` resta a −24 a md e lg, e la causa è misurata: in Figma la variante
+`template=elenco-np` dà alla lista **tutta la larghezza** (slot 655 a lg), mentre il kit
+tiene `col-xs-12 col-md-8` anche quando il prezzo non c'è — la cella misura 452,66 come in
+`elenco`. Più larga, la terza voce non va a capo: 152 invece di 176.
+
+> È il gemello del difetto già chiuso su `elenco`: **togliere il prezzo non allarga la
+> lista.** Nel kit la riga resta a 8/12 e la colonna del prezzo semplicemente non c'è; in
+> Figma il contenitore ridistribuisce. La correzione è sulla variante `elenco-np` di
+> `.building-blocks/abstract-advantage`, non sulle pagine.
 
 ## Ordine — tre fasce, poi la distanza
 
