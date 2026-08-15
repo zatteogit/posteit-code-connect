@@ -612,3 +612,38 @@ esatti sul checksum**, uno per banda, tutti su questa schermata.
 > attribuito il residuo alla `.row.collapse` per il nome, senza misurarla — e misurata dà 0.
 > Il pixel stava un livello sopra, in una regola di framework che vale per **ogni colonna
 > vuota del kit**: dove un `col-*` non ha contenuto in flusso, Figma deve dargli 1, non 0.
+
+### La foto: le due fonti non erano in conflitto — è `mode-stretch` che scala (15/08)
+
+Decisione dell'utente: **vince il kit, si scala l'asset.** Misurando per applicarla è venuto
+fuori che la domanda era mal posta, e la risposta non contraddice `ASSET-GRAFICI.md`.
+
+| | `.panel-cards-detailed-bg` | + `.mode-stretch` |
+|---|---|---|
+| `img` | **310** (`core.css:9267`) | **210** (`:9270`) → altezza `500 × 210/310 =` **338,7** |
+| `.picture-wrap-left` | 298 | **200** (`:9252`) |
+| `.panel-wrap-right` | `calc(100% − 298px)` | `calc(100% − 200px)` |
+
+E la misura dal DOM lo conferma da sola: su **`gamma` e `brand`** — che usano `Card/detailed/bg`
+senza stretch — il kit rende la foto **310×500, cioè l'asset a 1:1**, esattamente come la
+modella Figma e come la documenta la linea guida. **Solo `cerca-risultati` la rende
+210×338,7**, e solo perché le sue card sono `mode-stretch`.
+
+> **Prima di scegliere fra due fonti che sembrano contraddirsi, chiedi se stanno parlando
+> dello stesso caso.** Avevo posto la scelta come «documento contro resa» su tutta la famiglia
+> Detailed BG: erano due casi diversi della stessa famiglia, e la misura su una **seconda
+> consumatrice** (che qui costava una sonda) ha mostrato che il documento è giusto dove
+> parla e il kit aggiunge una regola che il documento non copre.
+
+**Da fare, tutto misurato**: nel set `.building-blocks/media/detailed/image/vertical`
+(`8750:12957`, assi `focus` × booleano `mostra-specifica`) il frame `SEGNAPOSTO — Card
+Detailed BG verticale 310×500` è **FIXED 310×500** con vincoli `CENTER/MIN` dentro un
+genitore che ritaglia — giusto per i non-stretch. Serve la variante che scala: asse
+**`scala = 1 | stretch`**, e la sola combinazione in più `focus=center-top, scala=stretch`
+col frame a **210 × 338,7** (scala uniforme 0,6774, il `CROP` a trasformazione identità la
+segue). Poi le due varianti `breakpoint=sm` di `Card/detailed/bg-stretch` (`8752:19308`)
+puntano a quella. `col-picture` a **200** è già corretto: è il wrapper, e l'immagine gli
+sborda di 10 per contratto (`position: absolute; left: 0; top: 0`, `core.css:9256`).
+
+⚠ Il set ha **19 istanze** su parecchi componenti, molti dei quali ghost: la variante nuova va
+aggiunta, **non** modificata quella esistente.
