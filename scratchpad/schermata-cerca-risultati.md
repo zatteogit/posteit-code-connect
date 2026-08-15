@@ -224,3 +224,88 @@ assi sono indipendenti — 00a ha titolo-link *e* bottone — quindi la CTA è u
 un valore di `CTA-on-title`. Questa pagina è titolo TEXT + un bottone, cioè
 `CTA-on-title=false` + `CTA=true`, e oggi l'istanza è a `CTA-on-title=true`: **sbagliata due
 volte**.
+
+---
+
+# Terzo giro (15/08): il blocco 2, e la lista che torna riga per riga
+
+Σ **202 → 84**, delta **+19 / +9 / −35 / +21**. ⚠ La tabella «cosa resta» qui sopra era
+**stale su cinque voci su sette**: le righe 1, 2 e 3 del blocco 3 erano già state chiuse dal
+giro precedente e nessuno aveva rimisurato. Stato vero all'apertura di questo giro:
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| 1 · ricerca | 0 | 0 | 0 | 0 |
+| 2 · `content-multiwrap` | +36 | +36 | −86 | −38 |
+| 3 · risultati correlati | −1 | −1 | −1 | +5 |
+| 4 · aiutaci a migliorare | +20 | +10 | +2 | +16 |
+
+Il blocco 3 era **già chiuso**, riga per riga: 617·525·250·276 a xs contro le stesse quattro
+del kit. Tutto il lavoro stava nel **blocco 2**, e dentro il blocco 2 in **una card sola**.
+
+## La card, scomposta fino in fondo
+
+`Card/detailed/bg` (set `9187:19182`, 24 istanze su 3 pagine: `cerca-risultati` 1 per banda,
+`gamma` 3, `brand` 2). Kit: `.panel-cards.panel-cards-detailed-bg.mode-img-top`, include
+`cards-detailed-bg-01`.
+
+| difetto | tier | costo |
+|---|---|---|
+| il **tag** «Lorem ipsum» acceso in tutte e 8 le varianti | main | +40 a xs·sm |
+| la lista aveva **3 voci segnaposto** dove il kit ne ha 4 reali | istanza | −44 a xs |
+| il grassetto era `body/medium/bold`, **senza rampa pop** | stile nuovo | 2 voci su 4 a lg |
+| `Content` di due voci su quattro con override `FIXED` | istanza | −24 a lg |
+| il `col` della lista sottraeva il **gutter** su una colonna piena a xs | main | −24 a xs |
+| i margini della `ul` (`8` sopra da `ul`, `4` sotto da `mb-1`) non modellati | main | −12 ×4 |
+| lo spec prezzo aveva una riga **sconto** che il kit non ha | istanza | +32 |
+| i due bottoni erano `Size=default` (52) contro `.btn-xs` (36) | main | +24 / +8 |
+| il `mt-2` del `.btn-container` mancava | main | −8 |
+| il `gap` di `Content` era 8 **anche fra le due righe**, dove il kit ha 0 | main | +8 ×4 |
+
+Esito: blocco 2 a **delta 0 a xs, sm e lg** (779 · 528 · 514), e la lista **esatta voce per
+voce** alle quattro bande (32,32,56,56 · 32,32,56,56 · 32,56,56,56 · 34,34,60,60).
+
+> **Che le righe di testo tornino da sole è una prova più forte dell'altezza.** Un'altezza si
+> azzecca col numero sbagliato; il punto in cui quattro voci diverse vanno a capo, a quattro
+> larghezze diverse, no.
+
+## Fatti del kit da non ri-derivare
+
+- `ul { margin-top: 8px }` (`core.css:10717-10721`) vale per **ogni** lista del kit; il
+  margine inferiore lo porta l'utility della singola lista (`.mb-1` = 4 qui).
+- Il `<strong>` dentro `.list-check li` è `font-weight: 700` e **eredita il corpo dal `li`**,
+  quindi segue la rampa pop: 16/24 a xs·sm·md, **18/26 a lg**.
+- La dichiarazione del pop per questa card è `core.css:14425-14428` — quattro selettori in una
+  sola regola, la stessa già mappata su `component/section/body` nel giro `a01`.
+- Il `.btn-container` di questa card è `mt-2 clearfix`: 8 sopra il contenitore **più** 8 sopra
+  ogni `.btn`. I due bottoni **si impilano a xs e sm** (colonne `col-xs-6`), affiancati da md.
+- Lo spec prezzo è `price-info` + `price-detail` + `price-subinfo`, **senza sconto**:
+  106 · 106 · 114 · 114.
+
+## L'unico residuo aperto del blocco 2: il titolo a md (−36)
+
+Nel kit l'`h3.h2.cards-text-heading` sta in `col-md-4 col-md-push-4` ed è largo **281**, quindi
+va a **due righe** (72 invece di 36). In Figma è `FILL` su 610 e resta a una riga.
+
+La causa è **strutturale e nota**: il kit dà a `.panel-body` un `margin-left` negativo
+(−315 a sm, −329 a md, −298 a lg) che lo fa **spanare l'intera card**, immagine compresa, e
+poi spinge le colonne a destra con `col-*-push-*`. Figma modella il pannello come la sola
+colonna destra, quindi calcola le colonne su 610 invece che su 891. È la stessa ragione per cui
+a sm la colonna della lista è **355 contro i 380,83 del kit** — differenza che lì non si vede
+perché il testo va a capo negli stessi punti.
+
+Due modelli possibili, e **nessuno dei due è un numero da scrivere a mano**:
+1. rifare la card con `panel-body` a larghezza piena e colonne spinte (fedele, più costoso);
+2. `maxWidth` sulla `Heading` della variante md — che riprodurrebbe il numero e **non** il
+   meccanismo, e lascerebbe intatta la divergenza di sm.
+
+Non scelto: va deciso guardando anche `gamma` e `brand`, che condividono la main.
+
+## Cosa resta su questa schermata
+
+| # | difetto | costo |
+|---|---|---|
+| 1 | **blocco 4** (`aiutaci a migliorare`), mai aperto | +20 / +10 / +2 / +16 |
+| 2 | blocco 2 a md: il titolo in `col-md-4` (sopra) | −36 |
+| 3 | blocco 3 a lg: il titolo della card rende 42 dove il kit dà 36 — `display-pop` è **per blocco** nel kit e **per pagina** in Figma | +6 |
+| 4 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |

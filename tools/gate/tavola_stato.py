@@ -36,7 +36,7 @@ CHIUSE = {
     'form-02', 'form-esito-01', 'form-privacy', 'form-01', 'cerca-mappa',
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
 }
-IN_CORSO = {'b01', 'b03', 'b02'}
+IN_CORSO = {'cerca-risultati'}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {'menu': 'fuori dalla page'}

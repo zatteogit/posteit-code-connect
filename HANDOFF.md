@@ -1,36 +1,100 @@
 # Passaggio di consegne
 
-## Il giro del 14/08 (secondo): tre cancelli, tutti passati
+## Il giro del 15/08: la base era stale, e il blocco 2 di `cerca-risultati`
 
-Tutto verificato col **checksum delle 196 altezze**, che e' la forma piu' economica del
-cancello: si confronta una somma, non 196 righe, e **non passa dalle mani di nessuno**.
+⚠ **Prima di qualunque cosa, rigenerare la base.** All'apertura di questa sessione
+`classifica.py` dava `cerca-risultati` a **Σ703**; il file diceva **202**. Il lavoro del
+14/08 (pin del modo, `block-xs`, `abstract-advantage`) l'aveva gia' mossa e nessuno aveva
+rimisurato. La base si rigenera con `tools/gate/dump_altezze.js` in `use_figma` →
+`scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`.
+*Una base che non si rigenera non e' una base* — ed e' la terza volta che costa un giro.
 
-1. **57 pin `Responsive` tolti** — un discendente che dichiara una banda diversa dal frame di
-   pagina che lo contiene **contraddice la pagina**, e l'invariante non ha bisogno del kit.
-   Censimento 196/196: 1213 concordi, 57 discordi in 8 famiglie, **53 puntano a `sm`** (firma
-   di istanze duplicate da una banda all'altra). **54 su 57 erano inerti**; dei 3 vivi, `b01`
-   md e' andata a **delta 0 esatto** contro il kit. Rapporto:
-   [`scratchpad/pin-modo/RAPPORTO.md`](scratchpad/pin-modo/RAPPORTO.md).
-2. **La scala di spaziatura passa a `utility/`** — 40 rinominate, zero create, checksum
-   identico alla cifra. `tech/spacing/step-3` → **`utility/spacing/3`**,
-   `component/main/utility/spacing/2-sm-3` → **`utility/spacing/2-sm-3`**. Ancore scritte su
-   tutte e 40, piu' i 10 stili `body/*` (che sono la famiglia `fs-*`).
-3. **`button-group/default` ha l'asse `layout = inline | stacked`** — l'utility `.block-xs`
-   del kit. `b03` a xs da −56 a −28.
+**`cerca-risultati` da Σ202 a Σ84**, delta **+19 / +9 / −35 / +21**. Checksum delle 196
+altezze **532521,4015 → 532351,4015**; le 17 schermate chiuse **tutte ferme**, si muovono
+solo le tre pagine che condividono `Card/detailed/bg` (`cerca-risultati`, `gamma`, `brand`).
+Diario: [`scratchpad/schermata-cerca-risultati.md`](scratchpad/schermata-cerca-risultati.md).
 
-⚠ **`tech/` non e' diventato `utility/`, e non deve.** Ci vivono **49 variabili** e sono tutte
-griglia, container, viewport: **nessuna e' una classe di utilita'**. Rinominare in blocco
-avrebbe messo la parola sbagliata su 49 per farne guadagnare 7. `utility/` e' un namespace
-**nuovo e affiancato**, per i valori delle classi di utilita' del kit.
+### Il blocco 2 chiuso a xs, sm e lg — dieci difetti in una card sola
 
-⚠ **Non rinominare i primitivi `spacing/N` secondo Bootstrap** (ricerca del 14/08 su 14 design
-system, decisione confermata): **Bootstrap 3 — il vendor di questo kit — non ha nessuna utility
-di spaziatura**, quindi non esiste una numerazione da adottare; le `.mt-N` del kit sono
-un'invenzione dell'autore che imita la sintassi di Bootstrap 4/5 e **ne diverge dai valori dal
-passo 5** (2rem contro 3rem). E la numerazione di Bootstrap 5 e' comunque un **ordinale opaco**
-(`3` = 1 spacer, `5` = 3rem): importarla significherebbe importare la stessa classe di difetto
-gia' riparata sulla coda `spacing/7..10`. Su 13 sistemi verificati, **zero** fanno scendere la
-numerazione di un framework nel tier primitivo.
+Il **blocco 3 era gia' chiuso** (riga per riga contro il kit) e la tabella «cosa resta» del
+diario era stale su cinque voci su sette. Tutto il lavoro stava nel blocco 2, e dentro il
+blocco 2 in una card: `Card/detailed/bg`. Elenco completo nel diario; le tre voci che valgono
+oltre la schermata:
+
+- **l'asse `recommended` non faceva quello che dichiara**: pilotava il bordo giallo e lasciava
+  il tag acceso in **tutte e otto** le varianti. L'asse pero' e' ancorato — non nel markup di
+  produzione, ma nello **showcase** (`ui-elements-cards.shtml:700`, «Varianti supportate:
+  `.panel-cards-recommended`»). *La pagina di showcase e' una fonte d'ancora.*
+- **creato `component/section/body-bold`**, gemello grassetto di `component/section/body`:
+  `body/medium/bold` e' 16/24 costante e **non porta la rampa pop**, quindi un range grassetto
+  dentro una voce pop rendeva 16/24 dove il resto della riga rendeva 18/26.
+- **creato `component/list/margin-top`** (8 costante): `ul { margin-top: 8px }`,
+  `core.css:10717`, vale per ogni lista del kit. Non e' `utility/spacing/2` — quello e'
+  ancorato al passo 2 delle classi di utilita', e due ancore diverse restano due token.
+
+### Il separatore delle pillole, che nessuno aveva migrato
+
+La prima scrittura ha fatto emergere un **−16 su `form-01` e `form-privacy` a xs**, due
+schermate chiuse a Σ0. Non era una regressione: la scatola nuova era internamente coerente,
+quindi il valore di prima era **geometria stantia** e le due pagine non erano davvero a zero.
+
+`core.css:6678` da' a xs a `.main-pills-basic.separator` **e** a `.main-pills-xs-basic.separator`
+un `border-bottom: 8px #f0f0f3` piu' un `padding-bottom: 8px`. La variante `tone=xs-basic`,
+costruita il 14/08, li modella gia'; ma le **20 istanze** di `form-01`, `form-privacy` e
+`form-02` sono rimaste sul workaround precedente (`tone=basic` a xs, `default` da sm, padding
+a mano). Migrarle **non si puo'**: le property `Content` dello SLOT hanno id diverso per
+variante, quindi `setProperties({tone})` lascia lo slot vuoto — provato, `form-02 lg` e' passata
+da 304 a 190 e il contenuto e' tornato solo rimettendo la variante di partenza.
+
+Risolto seguendo il kit: la regola CSS elenca **tutt'e due** le classi, quindi il separatore
+appartiene anche a `tone=basic`. Portati li' i due nodi, `visible: false` di default.
+
+## Tre correzioni al metodo, pagate in questo giro
+
+1. **Una `use_figma` andata in timeout puo' aver applicato.** Il file lasciava intendere un
+   no-op. Falso: la prova su `form-02 lg` e' andata in timeout **e la scrittura era passata**.
+   Dopo un timeout si rilegge sempre, assumendo che possa aver scritto.
+2. **`absoluteBoundingBox` sul frame di pagina non forza il ricalcolo dei discendenti
+   profondi.** Il dump delle 196 dava ancora `form-privacy` a 3077; letta l'istanza della
+   pillola, la pagina e' uscita 3093. Il dump non e' un rilevatore di geometria stantia in
+   profondita': va letto il nodo che e' cambiato.
+3. **Su un frame ORIZZONTALE il `primaryAxisSizingMode` e' la LARGHEZZA.** Usandolo per
+   sbloccare l'altezza ho mandato due righe della card a `HUG` e il testo e' rifluito. Per
+   l'altezza di un frame orizzontale si usa `counterAxisSizingMode`. (Regola gia' scritta nel
+   diario di `banner`, ri-pagata.)
+
+E una camminata che cerca un frame **per nome** scende dentro tutti gli altri: tre timeout di
+fila non erano il file occupato, era la ricorsione che non si fermava ai frame di pagina.
+
+## La prossima, in ordine
+
+⚠ **L'ordine e' a tre fasce** (direttiva utente): prima le schermate **con un form**, poi le
+attivita' **post login**, poi il resto — e la distanza dal kit vale **dentro** la fascia. Si
+legge con `python3 tools/gate/classifica.py --form`; **senza il flag l'ordine e' globale e fa
+scegliere la schermata sbagliata**.
+
+**In corso: `cerca-risultati`** (Σ **84**), con quattro residui tutti nominati e misurati:
+
+| # | difetto | costo |
+|---|---|---|
+| 1 | **blocco 4** (`aiutaci a migliorare`) — mai aperto, l'unico non ancora scomposto | +20 / +10 / +2 / +16 |
+| 2 | blocco 2 a md: il titolo sta in `col-md-4` (281px) e va a due righe; Figma lo tiene `FILL` su 610 | −36 |
+| 3 | blocco 3 a lg: `display-pop` e' **per blocco** nel kit e **per pagina** in Figma | +6 |
+| 4 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |
+
+> Il residuo 2 e' **strutturale**: il kit da' a `.panel-body` un `margin-left` negativo che lo
+> fa spanare l'intera card, e spinge le colonne con `col-*-push-*`; Figma modella il pannello
+> come la sola colonna destra e calcola le colonne su 610 invece che su 891. E' anche la
+> ragione per cui a sm la colonna della lista e' 355 contro 380,83 (li' invisibile, perche' il
+> testo va a capo negli stessi punti). Va deciso guardando anche `gamma` e `brand`, che
+> condividono la main: **non e' un numero da scrivere a mano**.
+
+Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home` (641).
+Nel resto: `b01` (36), `b03` (38), `b02` (104).
+
+⚠ **`menu` e' temporaneamente fuori dalla page** (decisione dell'utente, 14/08): la camminata
+trova **196** frame, non 200. La riga di `menu` resta nella base, altrimenti salta la guardia
+di `classifica.py` sulle 50 chiavi.
 
 ## Chiusa: `cerca-risultati-luoghi` — Σ|Δ| **0** (13/08)
 

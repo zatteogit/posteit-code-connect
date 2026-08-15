@@ -22,10 +22,10 @@ cerca-mappa-risultati	lg	1200	1529
 cerca-mappa-risultati	md	1024	1997
 cerca-mappa-risultati	sm	768	1825
 cerca-mappa-risultati	xs	414	1851
-cerca-risultati	lg	1200	2943
-cerca-risultati	md	1024	2885
-cerca-risultati	sm	768	2809.0
-cerca-risultati	xs	414	3854.0
+cerca-risultati	lg	1200	2981
+cerca-risultati	md	1024	2935
+cerca-risultati	sm	768	2813
+cerca-risultati	xs	414	3858
 cerca-risultati-luoghi	lg	1200	1889
 cerca-risultati-luoghi	md	1024	1855
 cerca-risultati-luoghi	sm	768	1887
@@ -34,10 +34,10 @@ cerca-spedizioni	lg	1200	4141
 cerca-spedizioni	md	1024	4059
 cerca-spedizioni	sm	768	4103
 cerca-spedizioni	xs	414	5227
-gamma · Gamma prodotto	md	1024	4100
-gamma · Gamma prodotto	sm	768	4335
-gamma · Gamma prodotto	lg	1334	4132
-gamma · Gamma prodotto	xs	414	6154
+gamma · Gamma prodotto	md	1024	4106
+gamma · Gamma prodotto	sm	768	4347
+gamma · Gamma prodotto	lg	1334	4108
+gamma · Gamma prodotto	xs	414	6166
 appuntamenti-home	lg	1334	1189
 appuntamenti-home	md	1024	1185
 appuntamenti-home	sm	768	1207
@@ -102,10 +102,10 @@ bacheca · Bacheca	lg	1334	828
 bacheca-messaggio · Messaggio	lg	1334	686
 bpol/conti · Conti	lg	1334	1789.25
 bpol/carte · Carte	lg	1334	1791.25
-brand · Pagina Brand	lg	1334	7245.0
-brand · Pagina Brand	md	1024	8277.0
-brand · Pagina Brand	sm	768	9681.0
-brand · Pagina Brand	xs	414	11214.9941
+brand · Pagina Brand	lg	1334	7249
+brand · Pagina Brand	md	1024	8281
+brand · Pagina Brand	sm	768	9685
+brand · Pagina Brand	xs	414	11170.9941
 form-01 · Form Funnel	xs	414	2594.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2
