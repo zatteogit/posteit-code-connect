@@ -415,3 +415,37 @@ istanziano `media-wizard` con la forma sbagliata — `cerca-spedizioni` e `mypos
 `bacheca-messaggio` (che hanno varianti proprie di `box-editable-area`, da misurare). Non
 migrate qui: il ciclo è **una schermata alla volta**, e migrarle senza misurarle sarebbe
 indovinare.
+
+---
+
+# Il cancello visivo, eseguito (15/08) — e dice che la schermata NON è chiusa
+
+Σ è 50 e ogni residuo di altezza è nominato, ma il confronto a scala 1 col kit dà
+**35,5 / 22,4 / 26,3 / 18,7 %** di blocchi 8×8 accesi — contro l'**8,4 %** di
+`cerca-risultati-luoghi`, che è chiusa. **La schermata non è chiudibile allo stato attuale**,
+e il motivo non è la geometria.
+
+Le bande più accese, aperte una per una:
+
+| banda | causa |
+|---|---|
+| xs y 376..663 (1713 blocchi, picco 232) | **la foto della card del blocco 2 è un'altra**: il kit ha una coppia al portatile, Figma una donna con l'ombrello |
+| lg y 984..1279 e 1304..1511 | le foto delle card del blocco 3, stessa natura |
+| tutte le bande delle card | le etichette dei bottoni dicevano **«Button»** |
+
+Corrette le etichette (`Spedisci online` primario senza icona, `Scopri di più` con la freccia
+`001b-arrow-forward-m`, come da markup): **196 altezze invariate**, perché i due bottoni stanno
+sulla stessa riga e cambiano larghezza, non altezza.
+
+Resta **il contenuto immagine**, che è la voce dominante e vale da sola la maggior parte dei
+blocchi accesi. Non è un difetto di modello: le card portano un `SEGNAPOSTO` dichiarato e la
+foto giusta va presa dal publisher (`assets-da/publisher/img/prodotto/bancoposta/…`).
+
+> **Σ e cancello visivo misurano due cose diverse, e questa schermata lo dimostra meglio di
+> ogni altra.** Le altezze combaciano entro 50 su 12.500 px di documento; la resa è lontana.
+> Un ciclo che si fermasse a Σ dichiarerebbe chiusa una pagina con le foto sbagliate.
+
+> **E una lezione già scritta, ripagata:** dallo screenshot ridotto avevo letto «i grassetti
+> non rendono». Interrogati i segmenti, sono `Bold` tutti e cinque. *Il controllo visivo serve
+> a scegliere dove misurare, non a emettere il verdetto* — vale anche quando il verdetto
+> sembra ovvio.
