@@ -48,4 +48,14 @@ const per = {};
 for (const r of righe) { const [p, b] = r.split('\t'); (per[p] = per[p] || []).push(b); }
 const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
 
-return { n: righe.length, pagine: Object.keys(per).length, monche, stantie, tsv: righe.join('\n') };
+// guardia sul TOTALE ATTESO. `monche` non basta: una schermata che sparisce
+// per intero non e' monca, e' assente — il 14/08 il dump ha perso `menu` (4
+// righe su 200) con `monche` vuoto, cioe' senza che niente lo dicesse. Il
+// numero atteso e' 196 finche' `menu` sta fuori dalla page (decisione utente,
+// 14/08); va rialzato a 200 quando rientra.
+const ATTESI = 196;
+const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
+
+return { n: righe.length, attesi: ATTESI, ok: righe.length === ATTESI,
+         pagine: Object.keys(per).length, monche, stantie,
+         somma: Math.round(somma * 10000) / 10000, tsv: righe.join('\n') };
