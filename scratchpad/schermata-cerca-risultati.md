@@ -482,3 +482,55 @@ foto è quella giusta e resta solo uno scarto di ritaglio, non di soggetto.
 **Stato**: la schermata non è ancora chiudibile — un cancello visivo pulito su questo kit sta
 sotto il 10 % — ma le due voci che restano sono **strutturale** (il titolo a md) e **di
 sistema** (`display-pop` per blocco), non lavoro di schermata.
+
+## Lo spostamento di md, sistemato (15/08)
+
+Σ **50 → 14**, delta **−1 / −1 / −1 / +11**: le prime tre bande sono entro un pixel.
+Blocchi 8×8 a md: **23,00 % → 12,97 %**.
+
+Il difetto era il titolo della card, che a md il kit manda a capo e Figma no. Misurato dal DOM
+sulla riga di `.panel-body`, la colonna che ospita `h3.h2.cards-text-heading`
+(`col-xs-12 col-sm-7 col-sm-push-5 col-md-4 col-md-push-4 col-lg-5 col-lg-push-3`):
+
+| banda | riga `.panel-body` | colonna del titolo | h3 |
+|---|---|---|---|
+| xs | 356 | `col-12` → **356** | 36 |
+| sm | 694 | `col-7` → **380,83** | 36 |
+| md | 915 | `col-4` → **280,98** | **72** |
+| lg | 1090 | `col-5` → **430,16** | 42 |
+
+Creato `component/card/detailed/heading-max-width` con quei quattro valori, legato al
+`maxWidth` del frame `Heading` sulle 8 varianti (e il `Title` portato a `FILL`, perché il testo
+vada a capo dentro il clamp). **A xs e sm il valore è ≥ il contenuto del pannello, quindi è
+inerte**: morde solo a md.
+
+> **È un clamp, e va detto che lo è.** Il meccanismo vero del kit è un `margin-left` negativo su
+> `.panel-body` (−315 / −329 / −298) che lo fa spanare l'intera card, immagine compresa, con le
+> colonne spinte a destra da `col-*-push-*`; Figma modella il pannello come la sola colonna
+> destra e calcola le colonne su 610 invece che su 915. Il token riproduce il **risultato** di
+> una struttura che il modello non ha — ed è scritto nella sua descrizione, perché chi lo
+> rilegge non lo scambi per una misura del componente.
+
+> **Il costo di uno spostamento non è il suo valore, è tutto quello che sta sotto.** I 36px
+> valevano il 10 % dei blocchi accesi a md: non perché 36px siano tanti, ma perché traslavano
+> ogni riga della pagina sotto il blocco 2. *Un delta piccolo in cima a una pagina lunga è il
+> difetto più caro che esista in un diff visivo.*
+
+`maxWidth` **non è legabile su un TEXT** (*invalid field for text node*): va sul frame che lo
+contiene, e il testo dentro deve essere `FILL`.
+
+**Cancello**: checksum 532309,4015 → 532345,4015, cioè **+36 esatti**, tutti su
+`cerca-risultati` a md. `gamma` e `brand`, che condividono la card, **non si muovono**: i loro
+titoli sono corti e il clamp non morde.
+
+### Stato del cancello visivo
+
+| banda | segnaposto | foto vere | + clamp |
+|---|---|---|---|
+| xs | 35,52 % | 19,33 % | 19,33 % |
+| sm | 22,38 % | 17,96 % | 17,96 % |
+| md | 26,30 % | 23,00 % | **12,97 %** |
+| lg | 18,68 % | 15,91 % | 15,91 % |
+
+Resta **+11 a lg**, che è il `display-pop` per blocco contro per pagina: voce di sistema, vale
+su tutte e 50 le pagine.
