@@ -145,3 +145,45 @@ Il PNG è entrato con `upload_assets` + POST, non con `createImageAsync` — che
 reverse: né il vettore di xs né il filetto. Non è un valore da cambiare né un asset da
 caricare — è il componente sbagliato per quella pagina. O `profilo` passa a
 `abstract/my-poste`, o le serve un componente proprio che sia reverse-aware.
+
+
+---
+
+## `profilo` misurata (15/08): non e' un componente da sostituire
+
+Sospettavo che `profilo` andasse passata a `abstract/my-poste`. **Il markup dice di
+no**: il suo `#content-abstract` e' breadcrumb + `<h1>` in una `col-sm-7 col-md-8`,
+cioe' strutturalmente `default-12col` — non il saluto e il box consulente di
+`my-poste`. Il componente e' quello giusto; gli manca la MODALITA'.
+
+Misura dal DOM su `profilo.shtml`, quattro larghezze:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| fascia | 375×123 | 768×187 | 992×213 | 1200×225 |
+| fondo | **trasparente** | `#f2f8ff` | `#f2f8ff` | `#f2f8ff` |
+| padding | **24/0/16/0** | 40/0/64/0 | 40/0/64/0 | 40/0/64/0 |
+| `::after` | **110×100** r `0/0/55/55` | 768×**28** | 992×28 | 1200×28 |
+| `::before` | **110×100** r `0/0/55/55` | — | — | — |
+
+Da sm combacia con `index`. **A xs no**, e la differenza ha un nome: `mode-xs-basic`
+(core.css 12920-12924) porta `background-color: transparent`, `padding-bottom: 16`,
+`margin-bottom: 0`.
+
+### Perche' mi fermo qui
+
+⚠ **Le sagome a xs misurano 110×100, non 412,5×100 come su `index`.** Sono
+`width: 110%`, e su `index` il 110% di 375 fa 412,5; qui fa 110, come se il blocco
+contenitore fosse largo **100**. Non so spiegare quel numero: un elemento assoluto
+risolve la percentuale sul padding-box del primo antenato posizionato, e non ho
+verificato quale sia su questa pagina.
+
+**Non modello un numero che non so spiegare.** La regola di questo repo dice che un
+residuo si chiude quando e' *nominato*, non quando e' piccolo — e qui il residuo e'
+un fattore 3,75 su una misura, non un pixel. Prima di dare a `default-12col` una
+modalita' reverse va risolto quell'antenato; poi la modalita' e' un lavoro corto,
+perche' tutto il resto e' misurato qui sopra.
+
+Va anche detto che `mode-reverse` **non e' una sagoma**: cambia fondo, padding e
+forma insieme. Su `default-12col`, che serve altre sei pagine, e' un asse nuovo —
+una decisione di modello, non un valore da impostare.
