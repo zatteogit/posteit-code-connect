@@ -592,3 +592,23 @@ stessa immagine, inquadratura più stretta.
 > non il DOM**. Le due fonti dicono cose diverse, e il nodo lo dichiara già nel proprio nome
 > (`SEGNAPOSTO — Card Detailed BG verticale 310×500 min · focus 291×258 ancorato alto`).
 > Voce da decidere, non da chiudere in silenzio.
+
+### Il `−1` chiuso: è il `min-height: 1px` di Bootstrap (15/08)
+
+**Delta 0 / 0 / 0 / 0 — 3839 · 2804 · 2970 · 2960, il kit al pixel.**
+
+Il residuo non era della `.row.collapse`, che è `display: none` e misura **0**: era della
+**colonna che la contiene**. Bootstrap 3 dà a ogni `.col-*` un `min-height: 1px`
+(letto dal DOM: `minHeight: '1px'`, `h = 1`, **costante alle quattro larghezze**), quindi un
+`col-sm-12` il cui unico figlio è collassato **non è alto 0, è alto 1**. Nel kit l'ultima
+`.row` del blocco 3 vale **45** = `col-sm-12` vuota (1) + `col-sm-12.text-center` col bottone
+(44); in Figma c'era solo la seconda.
+
+Modellata come frame `col-sm-12 (#collapse-prodotti-01 chiusa) — 1px: min-height di .col-* in
+Bootstrap`, `FILL` in larghezza e `FIXED 1` in altezza, sulle quattro bande. Cancello: **+4
+esatti sul checksum**, uno per banda, tutti su questa schermata.
+
+> **Un `−1` che non si muove fra le bande non è antialiasing: è un valore dichiarato.** Avevo
+> attribuito il residuo alla `.row.collapse` per il nome, senza misurarla — e misurata dà 0.
+> Il pixel stava un livello sopra, in una regola di framework che vale per **ogni colonna
+> vuota del kit**: dove un `col-*` non ha contenuto in flusso, Figma deve dargli 1, non 0.
