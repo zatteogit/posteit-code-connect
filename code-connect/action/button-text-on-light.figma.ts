@@ -45,19 +45,40 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // padding, margin-bottom 8px).
 // NON va aggiunto `btn-link`: quello è il componente link/default, che azzera
 // padding e height (1.5rem) e quindi si allinea in modo diverso.
+// ⚠ LA DIFFERENZA COL GEMELLO È REALE, E NESSUNO DEI DUE DOCUMENTI CHE LA
+// DESCRIVEVANO AVEVA RAGIONE — misurato dal DOM e dal CSS il 15/08.
+//
+//   `.btn-default, .mode-light .btn-default`              → color: **#0047bb**
+//   `.concept-b:not(.mode-dark) .btn-default,`
+//   `.panel-cards-trendy:not(.mode-dark) .btn-default`     → color: **#1a1c1e**
+//   (core.css 10057-10067)
+//
+// Quindi: `on-white` (etichetta blu) è il caso BASE, e `on-light` (etichetta
+// neutra) è il caso che vale **dentro `.concept-b` o una card trendy**. Tutti e
+// due hanno una controparte nel kit, e nessuno dei due è inventato.
+//
+// Cadono due affermazioni opposte, che convivevano nel repo:
+//   • questo template diceva «`on-light` e `on-white` producono lo stesso
+//     codice, vanno UNIFICATI»: falso. Le classi emesse sono le stesse, ma il
+//     colore reso no — perché a deciderlo è l'ANTENATO, e un template che
+//     guarda solo le classi del proprio elemento non lo può vedere;
+//   • HANDOFF diceva «è ENFASI, non tema»: giusto sull'effetto (blu contro
+//     neutro), sbagliato sulla causa. Non è una proprietà del bottone: è la
+//     sezione che lo contiene.
+//
+// ⚠ E IL NOME `on-light` È INVERTITO: `.mode-light .btn-default` rende **blu**,
+// cioè esattamente l'altro caso. Il componente chiamato «on-light» è quello che
+// `.mode-light` NON produce. Va rinominato — ma il nome giusto deve dire
+// l'antenato (`concept-b` / card trendy), non una superficie, ed è una scelta
+// di vocabolario del design system.
 const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
   .filter(Boolean)
   .join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `on-light` E `on-white` PRODUCONO LO STESSO CODICE. Nel DLS il selettore è
-//    `.btn-default, .mode-light .btn-default` (_base-element.scss 2684): la
-//    regola base e quella "su fondo chiaro" sono la STESSA dichiarazione, scritte
-//    insieme. `.mode-light` non aggiunge nulla a `.btn-default` — esiste solo per
-//    ri-affermare il tema chiaro dentro una sezione che potrebbe ereditare
-//    `.mode-dark`. Non c'è quindi nessuna differenza fra bianco e "chiaro" da
-//    esprimere in markup: i due componenti Figma vanno unificati in un unico
-//    `button/text`, con la distinzione di fondo spostata sul contenitore.
+// 1) ~~`on-light` e `on-white` producono lo stesso codice, vanno unificati~~
+//    **FALSA, corretta il 15/08** — vedi la nota in testa al file. Le classi
+//    emesse coincidono, il colore reso no, e a deciderlo è l'antenato.
 //    Fino ad allora questo template e button-text-on-white.figma.ts restano
 //    volutamente gemelli — non è una svista.
 // 2) Vale anche qui la nota di `button/default/on-dark`: la famiglia

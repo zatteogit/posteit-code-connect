@@ -45,6 +45,32 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // padding, margin-bottom 8px).
 // NON va aggiunto `btn-link`: quello è il componente link/default, che azzera
 // padding e height (1.5rem) e quindi si allinea in modo diverso.
+// ⚠ LA DIFFERENZA COL GEMELLO È REALE, E NESSUNO DEI DUE DOCUMENTI CHE LA
+// DESCRIVEVANO AVEVA RAGIONE — misurato dal DOM e dal CSS il 15/08.
+//
+//   `.btn-default, .mode-light .btn-default`              → color: **#0047bb**
+//   `.concept-b:not(.mode-dark) .btn-default,`
+//   `.panel-cards-trendy:not(.mode-dark) .btn-default`     → color: **#1a1c1e**
+//   (core.css 10057-10067)
+//
+// Quindi: `on-white` (etichetta blu) è il caso BASE, e `on-light` (etichetta
+// neutra) è il caso che vale **dentro `.concept-b` o una card trendy**. Tutti e
+// due hanno una controparte nel kit, e nessuno dei due è inventato.
+//
+// Cadono due affermazioni opposte, che convivevano nel repo:
+//   • questo template diceva «`on-light` e `on-white` producono lo stesso
+//     codice, vanno UNIFICATI»: falso. Le classi emesse sono le stesse, ma il
+//     colore reso no — perché a deciderlo è l'ANTENATO, e un template che
+//     guarda solo le classi del proprio elemento non lo può vedere;
+//   • HANDOFF diceva «è ENFASI, non tema»: giusto sull'effetto (blu contro
+//     neutro), sbagliato sulla causa. Non è una proprietà del bottone: è la
+//     sezione che lo contiene.
+//
+// ⚠ E IL NOME `on-light` È INVERTITO: `.mode-light .btn-default` rende **blu**,
+// cioè esattamente l'altro caso. Il componente chiamato «on-light» è quello che
+// `.mode-light` NON produce. Va rinominato — ma il nome giusto deve dire
+// l'antenato (`concept-b` / card trendy), non una superficie, ed è una scelta
+// di vocabolario del design system.
 const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
   .filter(Boolean)
   .join(' ')

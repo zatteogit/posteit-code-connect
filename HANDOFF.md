@@ -866,9 +866,31 @@ migrato le istanze nei file dei consumatori, come operazione annunciata.
   cinque id restano senza template Code Connect.
 - **Le convenzioni di nome**: ~30 casi che non sono refusi ma scelte. Separatore spazio
   contro trattino nei booleani, maiuscole della page Action, italiano/inglese misti.
-- **`button/text/on-white` e `on-light` vanno rinominati.** Non sono due contesti di
-  superficie: il primo ha l'etichetta blu, il secondo neutra. È **enfasi**, non tema —
-  e i nomi dicono il contrario. **Non vanno unificati.**
+- **`button/text/on-white` e `on-light`: la causa non era quella scritta qui, e il nome
+  del secondo è INVERTITO** (misurato dal DOM e dal CSS il 15/08). Questa voce diceva
+  «è enfasi, non tema»: giusto sull'effetto, sbagliato sulla causa. Il CSS
+  (core.css 10057-10067) dice che la differenza la fa l'**antenato**:
+
+  ```
+  .btn-default, .mode-light .btn-default               → color: #0047bb   (blu)
+  .concept-b:not(.mode-dark) .btn-default,
+  .panel-cards-trendy:not(.mode-dark) .btn-default     → color: #1a1c1e   (neutro)
+  ```
+
+  Quindi `on-white` è il caso **base** e `on-light` è quello che vale **dentro
+  `.concept-b` o una card trendy**. Tutti e due hanno controparte: nessuno dei due è
+  inventato, e **non vanno unificati** — ma per una ragione diversa da quella scritta.
+
+  > ⚠ **`.mode-light .btn-default` rende BLU.** Il componente chiamato «on-light» è
+  > esattamente quello che `.mode-light` NON produce: il nome non è vago, è invertito.
+  > Va rinominato dicendo l'antenato, non una superficie — ed è una scelta di
+  > vocabolario, non una misura, quindi resta da decidere.
+
+  Cade con questa anche l'affermazione opposta che conviveva nel repo: il template di
+  `on-light` diceva «producono lo stesso codice, vanno unificati». *Un template che
+  guarda le classi del proprio elemento non può vedere una regola che dipende
+  dall'antenato* — ed è la stessa forma del difetto già registrato su `.list-file`
+  (glifo blu o nero a seconda di `.list-black`) e su `box-message/rack/file`.
 - **`CTA`, `Link-switch`, `back-sm-xs`, `card/dashboard`, `list-link/item`**: non è
   chiaro se abbiano un equivalente interno o vadano costruiti.
 
