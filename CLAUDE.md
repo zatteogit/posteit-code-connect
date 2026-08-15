@@ -1438,17 +1438,33 @@ ordina le 50 schermate per distanza dal kit ed e' il modo di **sceglierne** una.
   **`color/display/surface/page`** (`13209:38`, alias di `color/gray/99`), legato sui 200.
   *`surface/default` sul corpo del documento e' un errore di RUOLO, non di valore: nessun
   censimento sui letterali lo trova, perche' il legame c'era ed era sbagliato.*
-- **`main-pills`**: `.main-pills-xs-basic` (`core.css:13360`) a xs toglie bordo, ombra e
-  fondo e azzera il padding **orizzontale** del wrap; da sm non fa nulla. In Figma e'
-  `tone=basic` a xs e `tone=default` dalle altre bande. `.main-pills-basic` (`:9529`) fa lo
-  stesso a **tutte** le bande. Un `.main-pills` *non* basic a xs ha bordo `#e2e2e6` senza
-  ombra (`:13349`), da sm bordo `#f3f3f3` con ombra. Il modificatore **`separator`**
-  (`:6679`) aggiunge a xs `border-bottom: 8px #f0f0f3` e `padding-bottom: 8`: **in Figma non
-  e' modellato**, ed e' un booleano, non un tono.
-- **Aperta**: `tone=basic` in Figma ha padding `0/0/0/0` e raggio `0`, mentre il kit tiene
-  il padding del wrap (16 a xs, 24 da sm) e il raggio 8. **78 istanze su ~20 pagine** — le
-  undici concept, `menu`, `cerca`, `landing`, `premium`, `documentale`, i due `serv-online`.
-  Va misurato su quelle pagine, non deciso qui.
+- **`main-pills` ha TRE forme, e Figma ne modella due** (rimisurato il 15/08 dal DOM su
+  `menu`, `banner` e `ui-elements-applicative-components`, 4 larghezze, contenitore e wrap
+  separatamente — questa tabella sostituisce la versione precedente, che era sbagliata):
+
+  | forma | fondo/bordo | padding del **wrap** | raggio |
+  |---|---|---|---|
+  | `.main-pills` | da sm bianco + 1px `#f3f3f3`; a xs bordo `#e2e2e6` senza ombra (`:13349`) | 16 xs / 24 sm+ | 8 |
+  | `.main-pills-xs-basic` (`:13360`) | **niente a xs**, da sm come sopra | **16/0** a xs, 24 da sm | 8 |
+  | `.main-pills-basic` (`:9529`) | **niente, a tutte le bande** | **0, a tutte** | 8 |
+
+  Il padding sta sul **wrap**, il raggio e il fondo sul **contenitore**: Figma li fonde in
+  un nodo solo, ed e' corretto. `tone=default` ha fondo bianco gia' a xs, quindi e'
+  `.main-pills` semplice — **non** `xs-basic`, come diceva la nota vecchia.
+- ~~`tone=basic` ha padding 0 e raggio 0 mentre il kit tiene padding e raggio 8~~
+  **CHIUSA il 15/08, e diceva due cose di cui una sola vera.** Il padding 0 di `basic` e'
+  **giusto** — `.main-pills-basic` azzera davvero il padding del wrap a tutte le bande. Il
+  raggio no: il kit lo tiene a **8** su tutte e tre le forme, perche' sta sul contenitore
+  esterno che `basic` non tocca. Corretto sulle 4 varianti, legato a `radius/default`.
+- **Aperta, e non e' un valore ma una forma**: `.main-pills-xs-basic` **non ha
+  rappresentazione in Figma**, e non e' ottenibile componendo le due esistenti (a xs
+  vorrebbe padding `16/0`, `tone=basic` da' 0 su tutti i lati). Serve un terzo valore
+  dell'asse. Nel kit sono 6 occorrenze.
+- **Il `separator` sta sulla forma sbagliata.** Il nodo esiste su `tone=basic, xs`; il
+  selettore del kit (`:6677`) ne nomina due, ma nel markup `separator` compare **due volte
+  in tutto e sempre su `.main-pills-xs-basic`**, mai su `.main-pills-basic`. Cioe' e'
+  offerto dove il kit non lo usa e manca dove lo usa — e la forma che gli servirebbe e'
+  quella del punto sopra.
 - **`hero-homepage`**: i quattro main avevano quattro ricette di layout. Unificata —
   `Slide` nel flusso + `paddingBottom: 37` (la costante del kit) + carosello **`ABSOLUTE`**
   ancorato `MIN/MAX` — e le altezze sono uscite da se' a `665·442·507·507`. La pausa sta a
