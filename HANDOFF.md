@@ -234,6 +234,37 @@ nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
 > parte. `a03` e' l'unica che ha gia' l'advantage a posto.
 
+## ⚠ Regressione su due schermate CHIUSE, dal giro dell'altra sessione (15/08)
+
+Trovata dal check-in orario, rigenerando la base dopo il merge di `origin/main` (sei commit:
+`5460c8d` … `ad6f8dd`). **Il cancello di questo progetto non e' il totale, e' l'insieme delle
+pagine che non devono muoversi** — e due che erano a Σ0 si sono mosse.
+
+| schermata | prima | ora | delta |
+|---|---|---|---|
+| **`form-01`** (chiusa, Σ0) | 2594,2 a xs | **2578,2** | **−16 a xs**, sm·md·lg fermi |
+| **`form-privacy`** (chiusa, Σ0) | 3093 a xs | **3077** | **−16 a xs**, sm·md·lg fermi |
+| `brand` | 11254,99 / 9721 / 8317 / 7285 | 11214,99 / 9681 / 8277 / 7245 | **−40 su tutte e quattro** |
+| `cerca-risultati` | 3894 / 2849 | 3854 / 2809 | −40 a xs·sm (Σ 202 → **122**) |
+| `b01` lg · `b02` lg | 2010 · 1986 | 2034 · 2010 | +24 — **dichiarati** in `ad6f8dd` |
+
+I due `+24` sono il lavoro dichiarato; gli altri quattro no. **Localizzato**, non ancora
+attribuito a un nodo: su `form-01` a xs i tre blocchi `main > .content` del kit misurano
+**132 · 64 (+24 di margine) · 2057,19** e Figma da' **132 · 88 · 2041,2** — i 16px stanno
+tutti dentro `content-main`, e a **sm il blocco combacia al centesimo** (1337,19 contro
+1337,2), quindi e' una regola che vale solo a xs. Sonde pronte:
+`scratchpad/sonda-blocchi.mjs` (blocchi `main > .content` di qualunque pagina) e
+`scratchpad/sonda-btncontainer.mjs` (il kit da' **un** `.btn-container` alto **188 + 8** a xs
+e **68** da sm, tre `.btn` da 52 con margini 8/8 che collassano).
+
+⚠ Su `form-01` **non c'e' nessuna istanza di `button-group/default`**: il portatore dei
+bottoni li' e' un altro, e va trovato prima di correggere.
+
+> **Un giro che chiude una schermata puo' aprirne due, e il messaggio di commit non lo dice
+> perche' chi lo scrive guarda la schermata su cui lavora.** L'unica cosa che lo rileva e'
+> rigenerare la base e rileggere le pagine **gia' chiuse** — non il totale, che qui e' pure
+> sceso.
+
 ## Voce di sistema aperta il 14/08: `display-pop` e' per BLOCCO, il pin di Figma per PAGINA
 
 Trovata chiudendo il blocco 3 di `cerca-risultati`, e vale su tutte e 50 le pagine. Nel kit

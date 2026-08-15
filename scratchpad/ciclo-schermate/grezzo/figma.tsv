@@ -24,8 +24,8 @@ cerca-mappa-risultati	sm	768	1825
 cerca-mappa-risultati	xs	414	1851
 cerca-risultati	lg	1200	2943
 cerca-risultati	md	1024	2885
-cerca-risultati	sm	768	2849
-cerca-risultati	xs	414	3894
+cerca-risultati	sm	768	2809
+cerca-risultati	xs	414	3854
 cerca-risultati-luoghi	lg	1200	1889
 cerca-risultati-luoghi	md	1024	1855
 cerca-risultati-luoghi	sm	768	1887
@@ -102,15 +102,15 @@ bacheca · Bacheca	lg	1334	828
 bacheca-messaggio · Messaggio	lg	1334	686
 bpol/conti · Conti	lg	1334	1789.25
 bpol/carte · Carte	lg	1334	1791.25
-brand · Pagina Brand	lg	1334	7285
-brand · Pagina Brand	md	1024	8317
-brand · Pagina Brand	sm	768	9721
-brand · Pagina Brand	xs	414	11254.9941
-form-01 · Form Funnel	xs	414	2594.2
+brand · Pagina Brand	lg	1334	7245
+brand · Pagina Brand	md	1024	8277
+brand · Pagina Brand	sm	768	9681
+brand · Pagina Brand	xs	414	11214.9941
+form-01 · Form Funnel	xs	414	2578.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2
 form-01 · Form Funnel	lg	1334	1875.2
-form-privacy · Form Funnel (privacy)	xs	414	3093
+form-privacy · Form Funnel (privacy)	xs	414	3077
 form-privacy · Form Funnel (privacy)	sm	768	2299
 form-privacy · Form Funnel (privacy)	md	1024	2262
 form-privacy · Form Funnel (privacy)	lg	1334	2274
@@ -150,11 +150,11 @@ a06 · Concept A (Promo)	lg	1334	1994
 a06 · Concept A (Promo)	md	1024	1951.1875
 a06 · Concept A (Promo)	sm	768	1839
 a06 · Concept A (Promo)	xs	414	2459
-b01 · Concept B (Elenco)	lg	1334	2010
+b01 · Concept B (Elenco)	lg	1334	2034
 b01 · Concept B (Elenco)	md	1024	1979.1875
 b01 · Concept B (Elenco)	sm	768	1807
 b01 · Concept B (Elenco)	xs	414	2251
-b02 · Concept B (Elenco, no prezzo)	lg	1334	1986
+b02 · Concept B (Elenco, no prezzo)	lg	1334	2010
 b02 · Concept B (Elenco, no prezzo)	md	1024	1955.1875
 b02 · Concept B (Elenco, no prezzo)	sm	768	1741
 b02 · Concept B (Elenco, no prezzo)	xs	414	2193
