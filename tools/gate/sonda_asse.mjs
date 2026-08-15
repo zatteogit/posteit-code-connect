@@ -21,6 +21,7 @@
 import { readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -30,38 +31,6 @@ const LARGHEZZE = [375, 768, 992, 1200]
 const [pagina, ...selettori] = process.argv.slice(2)
 if (!pagina || !selettori.length) { console.error("uso: sonda_asse.mjs '<pagina>' '<sel>' […]"); process.exit(2) }
 
-// ⚠ IL BINARIO NON STA SEMPRE NELLO STESSO POSTO, e cercarlo in un percorso
-// solo rende lo strumento eseguibile su una macchina sola. `/opt/pw-browsers`
-// e' il percorso del container; su macOS Playwright scarica in
-// `~/Library/Caches/ms-playwright`, su Linux in `~/.cache/ms-playwright`, e i
-// nomi delle cartelle interne cambiano col sistema (`chrome-linux`,
-// `chrome-mac`, e la variante `headless_shell` che ha un albero proprio).
-// Guardo in tutte, e se non trovo niente dico DOVE ho guardato: un «non
-// trovato» senza l'elenco dei percorsi provati costa piu' tempo dell'errore.
-function trovaChromium() {
-  const radici = [
-    '/opt/pw-browsers',
-    join(process.env.HOME || '', 'Library/Caches/ms-playwright'),
-    join(process.env.HOME || '', '.cache/ms-playwright'),
-  ].filter((r) => r && existsSync(r))
-  const sotto = [
-    ['chrome-linux', 'chrome'],
-    ['chrome-linux', 'headless_shell'],
-    ['chrome-mac', 'Chromium.app/Contents/MacOS/Chromium'],
-    ['chrome-headless-shell-mac-arm64', 'chrome-headless-shell'],
-    ['chrome-headless-shell-mac-x64', 'chrome-headless-shell'],
-    ['chrome-headless-shell-linux64', 'chrome-headless-shell'],
-  ]
-  for (const radice of radici) {
-    for (const d of readdirSync(radice)) {
-      for (const [cartella, binario] of sotto) {
-        const c = join(radice, d, cartella, binario)
-        if (existsSync(c)) return c
-      }
-    }
-  }
-  throw new Error('Chromium di Playwright non trovato. Cercato sotto: ' + radici.join(', '))
-}
 
 // Si misurano TUTTI gli esemplari, non il primo: dentro una stessa pagina lo
 // stesso selettore puo' rendere in due modi (il pallino attivo del carosello

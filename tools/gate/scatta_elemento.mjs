@@ -17,6 +17,7 @@ import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
 import { INIT_EAGER, attendiImmagini } from './eager.mjs'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -31,13 +32,6 @@ const OUT = arg('out', '')
 const PORTA = Number(arg('porta', 8250))
 if (!PAGINA || !SEL || !OUT) { console.error("USO: --pagina= --sel= --out= [--larghezza=414] [--indice=0] [--scala=4] [--margine=8]"); process.exit(2) }
 
-const chrome = () => {
-  for (const d of readdirSync('/opt/pw-browsers'))
-    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'),
-                     join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')])
-      if (existsSync(c)) return c
-  throw new Error('Chromium non trovato in /opt/pw-browsers')
-}
 
 const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n')
   .map(r => r.split('\t')).find(([n]) => n === PAGINA)
@@ -48,7 +42,7 @@ execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), riga[1], slug], {
 const { chromium } = await import('playwright-core')
 const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
 await new Promise(r => setTimeout(r, 700))
-const br = await chromium.launch({ executablePath: chrome() })
+const br = await chromium.launch({ executablePath: trovaChromium() })
 try {
   const pg = await br.newPage({ viewport: { width: LARG, height: 1000 }, deviceScaleFactor: SCALA })
   await pg.addInitScript(INIT_EAGER)

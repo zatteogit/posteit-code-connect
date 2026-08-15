@@ -29,6 +29,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -49,14 +50,6 @@ const PROF = Number((process.argv.find(a => a.startsWith('--prof=')) || '').spli
 
 const filtro = process.argv.slice(2).filter(a => !a.startsWith('--'))
 
-function trovaChromium() {
-  for (const d of readdirSync('/opt/pw-browsers')) {
-    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) {
-      if (existsSync(c)) return c
-    }
-  }
-  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
-}
 
 const ancore = []
 for (const f of readdirSync(DUMPS).filter(x => x.startsWith('figma-') && x.endsWith('.json'))) {

@@ -15,6 +15,7 @@
 import { readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current'), PORTA = 8178
@@ -22,13 +23,11 @@ const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}
 // fuori da `kit-render/`, che è ignorata: questo è una MISURA, non uno scatto
 const OUT = arg('out', join(ROOT, 'scratchpad', 'kit-forma.json'))
 const LARG = arg('larghezze', '414,768,1024,1334').split(',').map(Number)
-const chrome = () => { for (const d of readdirSync('/opt/pw-browsers')) for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) if (existsSync(c)) return c }
-
 const pagine = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n').map(r => r.split('\t'))
 const { chromium } = await import('playwright-core')
 const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
 await new Promise(r => setTimeout(r, 800))
-const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox'] })
+const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 const out = {}
 for (const [nome, path] of pagine) {
   const slug = `__forma_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
