@@ -65,12 +65,25 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 |---|---|---|---|
 | Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
 | Area clienti | `header` (area=my) | `abstract/my-poste` | caroselli orizzontali di card |
-| Profilo / bacheca / conti | `header` (area=my) | `abstract/profilo-PosteId`, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
-| Scheda prodotto | `header` (area=public) | `hero/scheda-prodotto/{base,elenco,boxed,tabella}` | sezioni prodotto, vantaggi, banner |
+| Profilo / bacheca / conti | `header` (area=my) | `abstract/profilo-PosteId` ⚠, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
+| Scheda prodotto | `header` (area=public) | ⚠ **non più modellata** — vedi sotto | sezioni prodotto, vantaggi, banner |
 | Ricerca | `header` (area=public) | `abstract/search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
 | Login | `header` (area=vol, navbar ridotta) | `abstract/login` | blocchi modalità di accesso |
 | Moduli e flussi | `header` (area=vol) | `abstract/vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
 | Esito | `header` (area=vol) | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
+
+⚠ **Due righe della tabella non hanno più il componente che citano** (misurato il
+14/08 sul file vivo):
+
+- **Scheda prodotto.** Le quattro `hero/scheda-prodotto/{base,elenco,boxed,tabella}`
+  erano state messe nella sezione «Deprecati» il 06/08; oggi la sezione non
+  esiste più e nessun componente porta quei nomi. L'intestazione delle schede
+  prodotto è ora `hero/intro` (`concept` = a · a-promo · b) con lo slot
+  `Advantage`, che è la famiglia costruita al posto loro.
+- **`abstract/profilo-PosteId`** è un **ghost**: risolve ancora per id, ma non
+  sta su nessuna page. Insieme a `nav-posteID` è quel che resta della famiglia
+  PosteID, di cui `header/PosteID`, `abstract/logo-PosteID-Prelogin` e
+  `card/codice-sicurezza` sono già stati cancellati.
 
 Due cose che il modello Figma sbaglia e che vale la pena correggere quando si
 ricostruiscono le pagine:
@@ -115,23 +128,34 @@ sono due property.
 Le pagine diventano **frame, non componenti**: escono quindi dal Code Connect,
 che mappa componenti riusabili.
 
-In questa cartella restano per ora 12 template di pagina, scritti prima di
-questa decisione (4 sono stati rimossi il 30/07/2026 insieme ai primi set
-convertiti in frame e cancellati). Sono validi finché in Figma le pagine sono ancora componenti;
-il giorno in cui diventano frame vanno rimossi, perché punterebbero a nodi che
-non sono più componenti:
+**Eseguito il 14/08: la cartella non ha più template.** I 12 rimasti sono stati
+rimossi nel giro di riallineamento, insieme ai 4 già andati il 30/07. Non è
+stata una decisione presa allora: il comando era già scritto qui sotto, in
+attesa che le pagine diventassero frame. Quando il riallineamento ha interrogato
+il file vivo, nessuno degli 11 `node-id` risolveva più — la conversione era
+avvenuta, e i template puntavano a nodi che non esistono.
 
-```
-git rm code-connect/pagine/template-*.figma.ts \
-       code-connect/pagine/homepage.figma.ts \
-       code-connect/pagine/login-template.figma.ts
-```
+> **Una previsione scritta non è una verifica.** Questo documento diceva anche
+> «`atom-carousel-scroll.figma.ts` è un componente vero, non una pagina: va
+> tenuto». Il suo node-id **non risolve** più di quelli delle pagine, quindi è
+> stato rimosso con loro. Che una cosa *meriti* di sopravvivere non dice se sia
+> sopravvissuta: la prima è una proprietà del modello, la seconda si misura sul
+> file. Se il carosello di scorrimento va rifatto come componente, si rifà — e
+> il template si riscrive sul nodo nuovo.
 
 Restano invece validi, e vanno tenuti:
 
 - **`page-shell.html`** — lo scheletro riusabile;
-- **questo documento** — la composizione;
-- **`atom-carousel-scroll.figma.ts`** — è un componente vero, non una pagina.
+- **questo documento** — la composizione.
+
+Il comando eseguito, per memoria:
+
+```
+git rm code-connect/pagine/template-*.figma.ts \
+       code-connect/pagine/homepage.figma.ts \
+       code-connect/pagine/login-template.figma.ts \
+       code-connect/pagine/atom-carousel-scroll.figma.ts
+```
 
 Da spostare fuori da qui: **`template-modale`** è l'unico dei trenta che sia un
 componente riusabile e non una pagina. Va in Section o in Feedback, senza il

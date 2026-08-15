@@ -5,8 +5,9 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Stesse quattro opzioni del componente non bordato.
+// Il bordato ha una colonna in meno del gemello: parte da 2.
 const columns = instance.getEnum('columns', {
+  '2': 2,
   '3': 3,
   '4': 4,
   '5': 5,
@@ -14,7 +15,7 @@ const columns = instance.getEnum('columns', {
 })
 
 // Rispetto a `.building-blocks/table/row` qui manca il valore `striped`:
-// le opzioni sono solo queste quattro e sono tutte mappate.
+// le opzioni sono solo queste quattro (`type`) e sono tutte mappate.
 // Le celle seguono le stesse regole semantiche del kit:
 //   header      -> <th scope="col">
 //   data        -> <td>

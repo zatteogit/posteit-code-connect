@@ -32,7 +32,12 @@ const isDisabled = instance.getEnum('state', {
   disabled: true,
 })
 
-const hasError = instance.getBoolean('error')
+// `error` è una VARIANT con i valori stringa `true`/`false`, non un BOOLEAN:
+// va letta con `getEnum` come le sorelle `selected` e `state`.
+const hasError = instance.getEnum('error', {
+  false: false,
+  true: true,
+})
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) ~~`state` con il valore scritto con lo spazio ("enabled error")~~ CHIUSA il

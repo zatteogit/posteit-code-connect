@@ -31,9 +31,16 @@ const items = instance.getSlot('Items')
 //   applfunction -> `.list-inline .list-applfunction` (_base-element.scss 3447):
 //                   nel kit le due classi vanno sempre insieme
 //                   (cerca-spedizioni.shtml, `class="list-inline list-applfunction"`).
+//   arrow-large  -> `.list-arrow-large` (core.css 10931-10951): bollino a
+//                   1.5rem e rientro a 1.875rem. È un MODIFICATORE, non una
+//                   famiglia: nel kit sta sempre insieme a `.list-arrow`
+//                   (`class="list-arrow list-arrow-large"`, 6 occorrenze,
+//                   nessuna da solo), quindi emetto la coppia — stessa forma
+//                   già usata per `bordered`.
 const familyClass = instance.getEnum('family', {
   check: 'list-check',
   arrow: 'list-arrow',
+  'arrow-large': 'list-arrow list-arrow-large',
   file: 'list-file',
   bordered: 'list-arrow list-bordered',
   icon: 'list-icon',

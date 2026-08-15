@@ -456,14 +456,133 @@ Unica eccezione: la **libreria icone** `wh4cIS4loTocyflgpCl1ce` è stata pubblic
 
 ### Code Connect
 
-**271 template**, `tsc --noEmit` e `figma connect parse` puliti (4 rimossi il
-30/07 insieme ai primi set di pagina convertiti e cancellati). Le sei page di
-libreria sono complete (166/166 componenti), più 93 icone. I template **non sono mai
-stati pubblicati** con `send_code_connect_mappings`.
+⚠ **PUBBLICATI il 14/08**, per decisione dell'utente — `npx figma connect publish`,
+etichetta **`Code`**, su entrambi i fileKey. Da quel momento gli snippet sono
+visibili in Dev Mode a chiunque apra la library: non è più materiale di repo.
+La **library Figma** invece resta non pubblicata (le modifiche ai componenti non
+raggiungono i consumatori finché non lo decide una persona dall'app).
+Tre template rimossi dopo la prima pubblicazione sono stati tolti anche da Figma
+con `npx figma connect unpublish --node … --label Code`: **`publish` non
+disinstalla ciò che non trova più**, quindi cancellare un file dal repo lascia lo
+snippet vivo in Dev Mode. È il modo in cui questo lavoro produce orfani dal lato
+pubblicato, e va fatto nello stesso passaggio.
 
-La page **Pagine** per scelta non diventa Code Connect: quei 30 elementi sono
-composizioni, non componenti, e in Figma vanno resi frame. Vedi
-`code-connect/pagine/README.md`.
+**266 template** — 173 sulla libreria più 93 icone — con `tsc --noEmit`,
+`figma connect parse` e i tre controlli di accordo puliti, e **tutti e 255 i
+bersagli che risolvono sul file vivo**. Misurato il 14/08 (§8 per i comandi). I
+template **non sono mai stati pubblicati** con `send_code_connect_mappings`.
+
+La page **Pagine** per scelta non diventa Code Connect: quegli elementi sono
+composizioni, non componenti, e in Figma sono diventati frame — la conversione è
+avvenuta, e i 12 template di pagina sono stati rimossi il 14/08 perché puntavano
+a nodi che non esistono più. Vedi `code-connect/pagine/README.md`.
+
+#### Copertura: chiusa — i 14 scritti, due ritirati
+
+Censita il 14/08 camminando l'albero di ogni page (`/v1/files/:key/nodes` **senza
+`depth`**, che è la parte che conta: a `depth=6` nove componenti non comparivano):
+**181 fra componenti e set vivi**, di cui 5 su `.backup`. Erano 33 senza template;
+oggi sono **zero**.
+
+Dei 33, **30 hanno avuto il loro template** e **tre sono stati ritirati**: `OTP-item`
+(2403:17522) e `codice_OTP` (2403:17525) rendevano la stessa cosa di
+`.atom/input/OTP` (5111:88023) e `text-field/OTP` (5105:87947), che il template ce
+l'avevano già — e sono le loro stesse descrizioni a dirlo. Stanno ora nella sezione
+**«Deprecati»** (13970:5201, page Section, in coda alla fila) con la nota che spiega
+perché. Verificato prima di spostarli: l'unica istanza di `OTP-item` sta dentro
+`codice_OTP`, e tutte e 14 quelle di `codice_OTP` vivono dentro componenti
+`dialogs/*` che sono **ghost**.
+
+> **Scrivere un template per un doppione lo legittima.** La copertura si misura su
+> ciò che il **kit** rende, non su quanti componenti Figma lo rappresentano: la voce
+> giusta era il ritiro, non la riga di codice in più. È la regola bidirezionale
+> applicata al Code Connect.
+
+Il terzo ritiro è **`.pattern/password/requirements`**: era una vetrina di
+campioni, non un componente riusabile — il suo asse `breakpoint` ha anche il
+valore `all`, che non è una larghezza ma la colonna che li mostra tutti. Chi la
+istanziava si portava in pagina sei criteri di esempio. Resta vivo
+`password/requirement`, che è il componente vero.
+
+> ⚠ **Un ritiro senza `unpublish` lascia lo snippet vivo.** I tre template rimossi
+> erano già stati pubblicati: `publish` non disinstalla ciò che non trova più, e
+> senza `npx figma connect unpublish --node … --label Code` sarebbero rimasti in
+> Dev Mode a puntare a componenti ritirati. Da qui in avanti le due mosse vanno
+> nello stesso passaggio.
+
+I due **ghost PosteID** (`abstract/profilo-PosteId` 3000:36060, `nav-posteID`
+3666:89640) non sono stati ritirati in «Deprecati», ed è una scelta: hanno
+`parent: null` e 10 e 1 istanze, tutte dentro altro materiale ghost, e la regola
+del progetto dice che **un ghost non si riesuma** — ri-ancorarlo alla tela per
+ritirarlo sarebbe proprio il gesto che la regola vieta. Muoiono da soli; sono
+stati rimossi i loro template, che erano l'unica cosa viva che li citava.
+
+Due componenti hanno template ma sono **ghost** — risolvono per id, non stanno
+su nessuna page: `abstract/profilo-PosteId` (3000:36060) e `nav-posteID`
+(3666:89640), quel che resta della famiglia PosteID dopo la cancellazione di
+`header/PosteID`, `abstract/logo-PosteID-Prelogin` e `card/codice-sicurezza`.
+
+> **Come si trova un ghost dalla REST**, che il Plugin API non sa fare
+> (`findAllWithCriteria` non vede `parent: null`): un nodo che
+> `GET /nodes?ids=` **risolve** ma che la camminata dell'albero di tutte le page
+> **non incontra** è per definizione fuori dal documento. La differenza fra i due
+> insiemi è l'elenco dei ghost.
+
+#### Le property dichiarate e mai lette: 47 → 22, e non ne resta nessuna da chiudere
+
+Passate a mano **tutte**, il 14/08. Il conto è sceso perché tre righe erano un
+**falso positivo dello strumento** e **quattordici erano difetti veri**, tutti
+chiusi. Le 22 che restano non sono un arretrato: sono state guardate e lasciate
+stare, con la ragione qui sotto. Questo è il *risultato* del censimento, non il
+suo elenco — l'elenco lo rifà `tools/check_template_props_unread.mjs`.
+
+| Quante | Property | Verdetto |
+|---|---|---|
+| 14 | `Focus Ring` (bottoni, link, tutti gli input) | **legittima** — `:focus` è una pseudo-classe, non c'è nessuna classe da emettere. Solo `button/default/on-light` la legge, e lo fa per documentarla: incoerenza di stile, non difetto |
+| 5 | `mostra-specifica` (media/*, comparison, banner-campagna) | **legittima** — governa i rettangoli `SPECIFICA FOCUS — …`, cioè la sovrapposizione di documentazione di `ASSET-GRAFICI.md`. È una didascalia del disegno, non markup |
+| 1 | `theme` su `Card/trendy/stretch` | **legittima** — il template lo legge dai `metadata.props` dell'istanza **figlia**, che è la fonte unica. Il controllo guarda solo il ricevente e non lo distingue |
+| 1 | `In bordered table` su `.atom/table/caption` | **legittima, e già scritta nel template**: la condizione del kit sta sull'ANTENATO (`table.table-bordered`), le classi della caption non cambiano |
+
+**I quattordici chiusi**: `content-pattern` sui tre abstract, i quattro di
+`Modal`, `Titolo` di `abstract/search`, `state` di `.atom/pagination/control`,
+`breakpoint` di `box-message/default/large`, `layout` di `button-group/default`,
+`has CTA` e `content` di `Card/simple/default`, `valore-in-evidenza` dello spec
+prezzo, `mostra-fascia-superiore` del `Footer`, e i due slot di `hero-homepage`.
+
+Quattro chiusure hanno richiesto una misura kit-side, e ognuna ha prodotto un
+fatto che vale oltre il caso:
+
+- **`layout` non ha una classe sul contenitore.** In `.btn-container` le uniche
+  regole sono i margini (`core.css:9118-9128`): i bottoni stanno affiancati
+  perché `.btn` è `inline-block`, e a impilarli è **un wrapper per bottone**,
+  `<span class="block-xs">` (22 occorrenze). Che però vale **solo sotto 767** —
+  quindi `layout=stacked` guardato a lg descrive una resa che il kit non ha.
+- **`content=related-links` aggiunge una lista `hidden-xs`**: sotto 768 quei
+  link **spariscono**. Non è riflusso, è contenuto che a xs non c'è, e un asse
+  senza breakpoint non sa dirlo.
+- **`valore-in-evidenza` ha una controparte vera e simmetrica**: nel kit
+  `fs-medium fw-bold mb-0 text-emphasis` (blu) e la stessa senza (nera)
+  compaiono **tre volte ciascuna** dentro `advantage-detail-spec`. Non è un
+  default con un'eccezione: sono due rese pari. ⚠ I valori di variante sono
+  `True`/`False` **con la maiuscola** — in minuscolo la lettura resta `undefined`.
+- **`mostra-fascia-superiore` non segue l'area.** Dei 54 file del kit **due
+  rendono solo la coda** del footer — `banner` e `login` — cioè una pagina
+  pubblica e una di accesso. Per questo in Figma è un booleano accanto ad `area`
+  e non un suo terzo valore.
+
+> **Una riga di divergenza invecchia come qualunque altra fotografia.**
+> `hero-homepage` portava scritto «il carosello che lo contiene non è
+> modellato»: letto l'albero della variante `lg`, il componente **è** il
+> carosello — slot `Slide` col pannello, `.atoms/carousel-b` coi puntini, le due
+> frecce. E le pillole erano risolte a **tre indici fissi** invece che dallo
+> slot: uno slot con quattro pillole ne perdeva una in silenzio. La nota diceva
+> il contrario e nessuno l'aveva ricontrollata.
+
+> **Un falso positivo che accusa il codice giusto è peggio di nessun controllo.**
+> `pattern-card-appointment-office` legge le sue tre `Icon N Type` con un helper
+> (`swapName(propName)`), quindi l'argomento non è una stringa letterale e la
+> regex non lo vedeva. Ora il file si dichiara «a lettura indiretta» e non viene
+> accusato: meglio un silenzio dichiarato che tre righe false.
 
 ### Figma — fatto e verificato
 
@@ -884,20 +1003,38 @@ E due cose che non sono trappole ma limiti da conoscere:
 Verifiche da rieseguire dopo ogni modifica ai template:
 
 ```
-npm install                 # senza node_modules il secondo comando non esiste
+npm install                                            # senza node_modules `parse` non esiste
+FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs   # PRIMO: rilegge Figma
 npx tsc --noEmit
 npx figma connect parse
 node tools/check_template_props.mjs scratchpad/component-props.json
+node tools/check_template_enums.mjs
+node tools/check_template_props_unread.mjs             # censimento, non cancello
 ```
 
-Il terzo comando è nuovo del 05/08 e copre un buco che i primi due non vedono: confronta le
-property **lette** dai template con quelle **dichiarate** dai componenti. Il secondo termine
-del confronto sta in Figma, quindi va rigenerato con `tools/dump_component_props.js` (da
-incollare in `use_figma`) quando i componenti cambiano.
+I primi due comandi guardano la **forma** del codice; gli ultimi tre il suo **accordo con
+Figma**, e ognuno vede un difetto che gli altri non vedono:
 
-**256** template, nessun errore, nessun `node-id` duplicato — misurato l'08/08.
-(Prima qui c'era «261», e prima ancora «271» mai verificato: il numero va **riletto**, non
-copiato. `parse` li conta fra questo file e la libreria icone `wh4cIS4loTocyflgpCl1ce`.)
+| controllo | trova | come fallisce il difetto che trova |
+|---|---|---|
+| `check_template_props` | property **lette e non dichiarate** | `undefined` → markup rotto |
+| `check_template_enums` | valori di variante **non mappati**, chiavi **morte**, metodo sbagliato per il tipo | `undefined` → markup mutilato, **in silenzio** |
+| `check_template_props_unread` | property **dichiarate e mai lette** | non fallisce affatto: il codice ignora una capacità del componente |
+
+Il secondo termine del confronto sta in Figma, quindi il dump va **rigenerato prima** di
+ogni giro. Dal 14/08 lo fa `tools/dump_component_props_rest.mjs` via REST (serve un token di
+sola lettura in `FIGMA_TOKEN`), che ha sostituito il copia-incolla di
+`tools/dump_component_props.js` dentro `use_figma`: **finché rigenerare costava un plugin e
+un incolla, il modo più comodo di eseguire il controllo era eseguirlo sui numeri di ieri**,
+che è esattamente il difetto contro cui il controllo esiste.
+
+**238** template, nessun errore, nessun `node-id` duplicato, nessun drift di enum, e
+**tutti e 238 i bersagli risolvono sul file vivo** — misurato il **14/08**. Erano 256:
+i 18 rimossi puntavano a componenti cancellati (11 le pagine, che il README di
+`code-connect/pagine/` prevedeva da tempo; 4 le `hero/scheda-prodotto/*`, messe in
+«Deprecati» il 06/08 e poi cancellate con la sezione; 3 la famiglia PosteID). (Prima qui c'era «261», e prima ancora «271» mai verificato: il
+numero va **riletto**, non copiato. `parse` li conta fra questo file e la libreria icone
+`wh4cIS4loTocyflgpCl1ce`.)
 
 ⚠ **Il gate va eseguito, non citato.** Il 05/08 `tsc` dava **10 errori** rimasti dal ritiro
 degli atomi del 01/08, mentre questa riga prometteva «nessun errore» da giorni. Serve anche

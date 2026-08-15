@@ -11,6 +11,38 @@ const h1 = instance.getString('h1')
 const subtitleText = instance.getString('subtitle')
 const hasSubtitle = instance.getBoolean('has subtitle')
 
+// LA SAGOMA AZZURRA SOTTO LA FASCIA. `content-pattern` accende lo `::after` di
+// `#content-abstract`: 120px a `bottom: -120px`, cioe' una banda che sborda
+// SOTTO la fascia e su cui la card si appoggia (core.css 8669-8688), disegnata
+// da `bg-pattern-cyan-0{1,2}.png`.
+//
+// ⚠ `concept-app` e' un PREREQUISITO del selettore
+// (`#content-abstract.concept-app.content-pattern::after`), non un contorno:
+// senza, la regola non aggancia. Nel kit le due classi compaiono sempre
+// insieme, quindi le emetto insieme. Il NUMERO del pattern invece ce l'ha
+// l'istanza annidata, e si legge da li'.
+const hasContentPattern = instance.getBoolean('content-pattern')
+// IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
+// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
+// booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
+// invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e
+// cercarlo era il lavoro. `findConnectedInstance` torna un ErrorHandle truthy
+// in caso di fallimento, non `null`.
+const patternInstance = instance.findConnectedInstance('atom-content-pattern')
+let patternClass = 'pattern-01'
+if (patternInstance && patternInstance.type === 'INSTANCE') {
+  patternClass =
+    patternInstance.getEnum('pattern', {
+      '01': 'pattern-01',
+      '02': 'pattern-02',
+    }) || 'pattern-01'
+}
+
+const abstractClasses = ['content', hasContentPattern ? `concept-app content-pattern ${patternClass}` : '', 'display-pop']
+  .filter(Boolean)
+  .join(' ')
+
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia fra i quattro breakpoint. Tutti i valori mappano a
 // stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
@@ -44,7 +76,7 @@ const subtitle = hasSubtitle
 //    disegno mostra. Da validare col team quando la pagina esisterà.
 export default {
   example: figma.code`
-    <div class="content display-pop" id="content-abstract">
+    <div class="${abstractClasses}" id="content-abstract">
       <div class="content-wrap">
         <div class="container">
           <div class="row">
@@ -64,6 +96,6 @@ export default {
   id: 'abstract-registrazione-prelogin',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasSubtitle },
+    props: { breakpoint, hasSubtitle, contentPattern: hasContentPattern },
   },
 }

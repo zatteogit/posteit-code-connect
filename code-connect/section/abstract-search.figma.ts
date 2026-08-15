@@ -5,6 +5,10 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
+// Il titolo della pagina. La property e' arrivata dopo la prima stesura di
+// questo template — vedi DIVERGENZE punto 1, che per meta' e' chiuso.
+const titolo = instance.getString('Titolo')
+
 // L'intestazione della pagina di ricerca: titolo e barra di ricerca a tutta
 // larghezza (cerca.shtml righe 60-92). La barra è dentro un `<form>` con la sua
 // `aria-label`, che è ciò che la rende inviabile — vedi DIVERGENZE punto 2.
@@ -31,10 +35,10 @@ if (searchField && searchField.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL COMPONENTE HA UNA SOLA PROPERTY, e non produce markup. Titolo e
-//    placeholder del campo sono cablati nel disegno: emetto segnaposto per il
-//    titolo, mentre il placeholder arriva dall'istanza figlia. Serve una property
-//    TEXT per l'`<h1>`.
+// 1) ~~IL COMPONENTE HA UNA SOLA PROPERTY~~ META' CHIUSA. La property TEXT
+//    `Titolo` esiste e questo template ora la legge: l'`<h1>` non e' piu' un
+//    segnaposto. Resta cablato il PLACEHOLDER del campo, che arriva
+//    dall'istanza figlia `text-field/search`.
 // 2) MANCA IL `<form>`. Nel kit la barra sta sempre dentro
 //    `<form aria-label="…" action="…">`: senza, premere invio non fa nulla. Non è
 //    modellato in Figma, ma appartiene a questo componente e non alla pagina —
@@ -56,7 +60,7 @@ export default {
             <div class="col-sm-12 col-structure">
               <div class="abstract">
                 <div class="abstract-heading text-center">
-                  <h1>Cerca in Poste Italiane</h1>
+                  <h1>${titolo}</h1>
                 </div>
               </div>
               <form aria-label="Ricerca nel sito" action="#">${searchFieldCode}</form>

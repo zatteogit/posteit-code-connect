@@ -14,12 +14,14 @@ const heading = instance.getString('heading')
 // Come sulle altre `panel-cards-bg`, il kit NON ha classi per breakpoint: il
 // comportamento responsive è tutto media query CSS sullo STESSO markup
 // (_base-element.scss 1888-1922 per lg, 6196-6218 per xs, 6810-6820 per sm,
-// 7164-7186 per md). Tutti e quattro i valori mappano quindi alla stessa
-// stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la property
-// resta esposta in metadata.props perché l'informazione di layout non si perda.
+// 7164-7186 per md). Tutti i valori mappano quindi alla stessa stringa vuota
+// — mappati TUTTI, così nessuno resta `undefined` — e la property resta
+// esposta in metadata.props perché l'informazione di layout non si perda.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è stato collassato a `xs | sm` (giro
+// del 06/08 sugli assi responsive). Con la cascata Bootstrap la variante `sm`
+// vale sm-md-lg, quindi due varianti coprono le quattro bande. `md` e `lg`
+// qui erano chiavi morte: nessuna istanza può risolverle.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
   sm: '',
   xs: '',
 })
