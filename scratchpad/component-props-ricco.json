@@ -247,7 +247,7 @@
    }
   },
   "9225:20778": {
-   "name": "button/text/on-light",
+   "name": "button/text/on-concept",
    "type": "COMPONENT_SET",
    "props": {
     "Label Text#120:0": {
@@ -303,7 +303,7 @@
    }
   },
   "9175:60198": {
-   "name": "button/text/on-white",
+   "name": "button/text/default",
    "type": "COMPONENT_SET",
    "props": {
     "Label Text#120:0": {

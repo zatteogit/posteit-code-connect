@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9175-60198
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/text/on-white
+// component=button/text/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -66,11 +66,13 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //     neutro), sbagliato sulla causa. Non è una proprietà del bottone: è la
 //     sezione che lo contiene.
 //
-// ⚠ E IL NOME `on-light` È INVERTITO: `.mode-light .btn-default` rende **blu**,
-// cioè esattamente l'altro caso. Il componente chiamato «on-light» è quello che
-// `.mode-light` NON produce. Va rinominato — ma il nome giusto deve dire
-// l'antenato (`concept-b` / card trendy), non una superficie, ed è una scelta
-// di vocabolario del design system.
+// ✅ RINOMINATI il 15/08, seguendo il kit: `button/text/default` (caso base) e
+// `button/text/on-concept` (dentro `.concept-b` o `.panel-cards-trendy`). Il
+// vecchio `on-light` era INVERTITO — `.mode-light .btn-default` rende blu, cioè
+// l'altro caso — e `on-dark` sarebbe stato peggio: quel nome appartiene al
+// TERZO caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
+// (core.css:10081) e in Figma non è modellato. Il caso neutro è per giunta
+// definito proprio come `:not(.mode-dark)`. Il nome libero resta per il caso 3.
 const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
   .filter(Boolean)
   .join(' ')

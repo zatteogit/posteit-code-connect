@@ -170,19 +170,37 @@ Da sm combacia con `index`. **A xs no**, e la differenza ha un nome: `mode-xs-ba
 (core.css 12920-12924) porta `background-color: transparent`, `padding-bottom: 16`,
 `margin-bottom: 0`.
 
-### Perche' mi fermo qui
+### Il «110×100» non era un'anomalia del kit: erano DUE errori miei
 
-⚠ **Le sagome a xs misurano 110×100, non 412,5×100 come su `index`.** Sono
-`width: 110%`, e su `index` il 110% di 375 fa 412,5; qui fa 110, come se il blocco
-contenitore fosse largo **100**. Non so spiegare quel numero: un elemento assoluto
-risolve la percentuale sul padding-box del primo antenato posizionato, e non ho
-verificato quale sia su questa pagina.
+Mi ero fermato davanti a un numero che non sapevo spiegare — le sagome a xs a
+**110×100** invece di 412,5×100 — e avevo ipotizzato un antenato posizionato diverso.
+Misurato: l'antenato **è lo stesso** su entrambe le pagine (`MAIN#accessibility-anchor`
+static, `BODY` static; il blocco contenitore è `#content-abstract` stesso, `relative`).
 
-**Non modello un numero che non so spiegare.** La regola di questo repo dice che un
-residuo si chiude quando e' *nominato*, non quando e' piccolo — e qui il residuo e'
-un fattore 3,75 su una misura, non un pixel. Prima di dare a `default-12col` una
-modalita' reverse va risolto quell'antenato; poi la modalita' e' un lavoro corto,
-perche' tutto il resto e' misurato qui sopra.
+Le cause erano altre due, e si sommavano:
+
+1. **`getComputedStyle` restituisce il valore NON RISOLTO quando lo pseudo-elemento
+   non genera una scatola.** Su `index` `::after` dà `"412.5px"`, su `profilo` dà
+   `"110%"` — una stringa. La sonda ci faceva `parseFloat`, e `parseFloat("110%")`
+   è **110**. Il numero che non sapevo spiegare non era una misura: era una
+   percentuale letta come pixel.
+2. **Su `profilo` quelle sagome non esistono affatto.** `display: none`, per la regola
+   `#content-abstract.concept-app.mode-reverse.mode-xs-basic::before, ::after`
+   (core.css 12926-12928). È `mode-xs-basic` a spegnerle.
+
+> **Una sonda che converte in numero tutto ciò che legge trasforma un'unità in un
+> valore.** `parseFloat` non fallisce su `"110%"`, `"auto"` o `"inherit"`: restituisce
+> `110`, `NaN`, `NaN` — e il primo dei tre entra in una tabella di misure senza che
+> niente segnali che è di un'altra specie. Il controllo che lo avrebbe preso è
+> banale: **verificare che la stringa finisca in `px` prima di convertirla.**
+
+### Cosa ne discende per `profilo`
+
+Che il lavoro è **più piccolo** di quanto pensassi, non più grande: a xs il kit non
+disegna niente, quindi Figma che non disegna niente è **corretto**. Manca solo il
+filetto di sm·md·lg — lo stesso di `index`, che esiste già come
+`.atom/content-pattern/reverse`. Non serve una modalità nuova con sagome xs: serve
+dare a `abstract/default-12col` il fondo `#f2f8ff` e il filetto da sm in su.
 
 Va anche detto che `mode-reverse` **non e' una sagoma**: cambia fondo, padding e
 forma insieme. Su `default-12col`, che serve altre sei pagine, e' un asse nuovo —
