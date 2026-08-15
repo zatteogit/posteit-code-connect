@@ -2936,3 +2936,65 @@ in Figma le due usano lo stesso stile `heading/medium`, quindi nessun pin di mod
   è `display-pop`, e restituiva 28/42 e voci 18/26 — cioè proprio il difetto in esame, letto
   su un altro oggetto. Il segnale che l'ha smascherata è stato un'**altezza incoerente col
   totale** (352 dove la riga misura 318), non il colore del numero.
+
+## `display-pop` sta sul BLOCCO, non sulla pagina (15/08) — `scratchpad/display-pop/RAPPORTO.md`
+
+Giro di sistema, non di schermata. **Cancello: 17 chiuse su 17 ferme**; `cerca-risultati`
+Σ 14 → **4**, cioè −1 alle quattro bande, un residuo solo.
+
+Fatti del kit da non ri-derivare. `display-pop` è una classe del **blocco** `main > .content`
+e non compare mai sul `<body>`: **213 blocchi, 122 pop**, 18 pagine tutte-pop, 4 nessuna,
+**28 miste**. E il pop porta **due** regole vicine che non sono la stessa cosa
+(`core.css:14374-14400`): `/* Pop - cross */` dà `.content-heading` 28/42/0,19 a lg **senza
+`.display-pop` davanti**, cioè incondizionata; `/* Pop generic */` dà gli stessi 28/42 alle
+`h2`/`.h2` dentro `.panel-cards-*` e `.main-pills` **solo** sotto `.display-pop`. Misurato a
+1200: `.content-heading` 28/42 in entrambi i tipi di blocco, `.h2.cards-text-heading` 28/42
+nel pop e **24/36** fuori. Rampe di `.content-heading`: **24·24·24·28**; con `.h1` diventa
+28·28·36·**48**; con `.h4` (solo `profilo`) **20·20·20·28** — tre rampe, non una.
+
+Fatto: creata la rampa cross (`component/section/heading/{font-size,line-height,letter-spacing}`
++ stile **`component/section/heading`**, 192 TEXT), accesi 200 pin di blocco e spenti 4,
+**tolti tutti e 152 i pin di pagina** (i 196 frame rendono ora al modo `default` della
+collection, che è quello giusto).
+
+> **Un pin che non ha corrispettivo nel kit non si corregge: si toglie.** I 120 `pop` di
+> pagina non erano «giusti per 122 blocchi e sbagliati per 91»: erano un carrier che nel kit
+> non esiste. Finché c'era, ogni blocco nuovo nasceva pop per eredità — ed è per questo che i
+> pin **sui blocchi** erano già quasi tutti giusti (28 pagine su 49 coincidevano voce per
+> voce) senza che nessuno se ne fosse accorto.
+
+> **Il nome di un nodo non è un'ancora.** Su `cerca-risultati` il TEXT si chiama
+> `h2.content-heading` e nel kit quell'`h2` **non ha nessuna classe**: era il +6 a lg che
+> teneva aperta la schermata. Nessun censimento sui valori poteva vederlo — il nome
+> *dichiarava* l'ancora sbagliata, e chi legge i nomi eredita l'errore di chi li ha scritti.
+
+> **Il join per NOME e quello per TESTO sbagliano in direzioni opposte: serve l'unione.**
+> Cercando i nodi chiamati `content-heading` ne ho trovati 192 e ho mancato tutti quelli che
+> altrove si chiamano diversamente — `assistenza-home` ne dichiarava **zero** e ne ha
+> quattro, e la prova è arrivata dalla misura (la schermata **chiusa** è scesa di 18px a lg,
+> cioè esattamente le sue quattro intestazioni). Cercandoli per testo si prendono quelli, ma
+> si demoliscono i tre che portano **contenuto segnaposto divergente** dal kit (`a02`,
+> `landing`, `premium`).
+
+> **Un movimento a lg dove nessun valore è cambiato è geometria stantia, per costruzione.**
+> A lg `heading/large` e la rampa cross danno lo stesso 28/42/0,19: i −68 di `brand` e i −24
+> di `gamma` a lg **non possono** essere la correzione. Il conto torna alla cifra: atteso
+> 36 intestazioni × 3 bande × −6 = −648, osservato −320, residuo **+328**, tutto su `brand`
+> (+376) e `gamma` (−48). *Quando una parte del movimento è aritmeticamente impossibile,
+> quella parte ha un'altra causa e va nominata, non arrotondata.*
+
+> **Un `use_figma` andato in timeout PUÒ aver applicato tutto** — due volte in questo giro,
+> con la scrittura completa e solo la risposta persa. Il rimedio non è indovinare: è scrivere
+> passate **idempotenti** e rileggere. La seconda corsa che risponde `0 messi, 0 tolti` è il
+> modo in cui una passata dichiara di aver già finito.
+
+> **Tre stili vicini e nessuno giusto.** `heading/medium` è pop-condizionato, `heading/large`
+> è 28/42 **costante**, e nello stesso file convivevano su nodi identici — `a01 lg` con
+> `large` e `a01 sm` con `medium`, stessa intestazione, stessa pagina. *L'incoerenza fra bande
+> della stessa pagina è un rilevatore che non chiede il kit.*
+
+Aperte e nominate: `.h4.content-heading` di `profilo` (4 nodi su `heading/large`, sbagliati di
+8/14 a xs·sm·md — saltati apposta); `landing` e `premium` hanno **10 blocchi in Figma contro
+11** del kit (la mappa dei pin è stata ricostruita per nome e risultava già corretta);
+`cerca` ne ha 3 contro 4, ma il mancante è `content mb-3 sr-only`, invisibile, e **non è un
+difetto**.

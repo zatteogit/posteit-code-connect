@@ -1,5 +1,48 @@
 # Passaggio di consegne
 
+## Il giro del 15/08 (secondo): `display-pop` per BLOCCO — giro di sistema, 50 pagine
+
+**Cancello: 17 schermate chiuse su 17 FERME.** Checksum delle 196 altezze
+**532345,4015 → 531757,4264**. Rapporto:
+[`scratchpad/display-pop/RAPPORTO.md`](scratchpad/display-pop/RAPPORTO.md); sezione nuova in
+`CLAUDE.md`. Base rigenerata (`dump_altezze.js` → `monta_altezze.py`) e tavola Figma
+`STATO — ciclo per schermata` riscritta, cappello compreso.
+
+Nel kit `display-pop` e' una classe del **blocco** `main > .content` — 213 blocchi, 122 pop,
+**28 pagine miste** — e non sta mai sul `<body>`. In Figma **120 frame di pagina** pinnavano
+`Typography Variant = pop`: un carrier che nel kit non esiste, e che faceva rendere pop anche
+i 91 blocchi normali. Tolti tutti e **152** i pin di pagina, accesi **200** pin di blocco,
+spenti 4. Creata la rampa che mancava — `.content-heading` e' 28/42 a lg **senza**
+`display-pop` (`core.css:14377`, `/* Pop - cross */`) — con lo stile
+**`component/section/heading`** su **192 TEXT**.
+
+**`cerca-risultati` e' passata da Σ 14 a Σ 4: −1 a tutte e quattro le bande.** Resta **un**
+residuo di altezza, la `.row.collapse` alta 1, gia' nominato e misurato. Per chiuderla
+mancano solo due cose senza effetto sull'altezza: il **contenuto segnaposto del blocco 3**
+(due bottoni dove il kit ne ha uno) e l'**affiancamento visivo a scala 1** alle quattro bande
+(`tools/gate/scatta_pagine.mjs --fermo` + `get_screenshot` + `tools/gate/blocchi.py`).
+
+### Cosa il giro ha lasciato aperto, gia' misurato
+
+1. **`.h4.content-heading`** (solo `profilo`, 4 nodi) e' una **quarta** rampa:
+   **20/28 · 20 · 20 · 28/42/0,19**. Oggi portano `heading/large`, cioe' 28/42 costante:
+   sbagliati di 8 e 14 a xs·sm·md. La passata li ha **saltati apposta** (guardia sul nome).
+   Serve `component/section/heading/h4` o equivalente.
+2. **`landing` e `premium` hanno 10 blocchi in Figma contro 11 del kit** (manca un
+   `content content-multiwrap`); `cerca` ne ha 3 contro 4, ma il quarto e'
+   `content mb-3 sr-only`, invisibile: **non e' un difetto**.
+3. **Contenuto segnaposto divergente** dove Figma non dice quello che dice il kit: `a02`
+   («L'offerta» invece di «Scegli l'opzione»), `landing`/`premium` («Main pills Lead»,
+   «Scopri di piu'»). Tutti dentro blocchi pop, quindi **inerti** oggi.
+4. **`brand`** ha sciolto **+366 a sm** di geometria stantia. Non e' un difetto nuovo: e'
+   quello vecchio diventato visibile — e a lg si e' mossa di −68 dove nessun valore e'
+   cambiato, che e' la firma del ricalcolo, non della correzione.
+
+> Il prossimo lavoro lo decide `python3 tools/gate/classifica.py --form` **sulla base
+> appena rigenerata**. Dopo `cerca-risultati`, la prima aperta della fascia col form e'
+> `cerca-mappa-risultati` (Σ 940), poi `bacheca` (Σ 1014) e `cerca-spedizioni` (Σ 2265).
+
+
 ## Il giro del 15/08: la base era stale, e il blocco 2 di `cerca-risultati`
 
 ⚠ **Prima di qualunque cosa, rigenerare la base.** All'apertura di questa sessione
