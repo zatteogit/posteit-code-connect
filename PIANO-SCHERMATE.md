@@ -112,6 +112,49 @@ Non sono un ordine di lavoro: sono il promemoria che la distanza non si distribu
 > `bacheca-messaggio` 4.723, `myposte-index` 5.025) vengono dopo la fascia form, che ha
 > ancora 11 schermate aperte.
 
+
+## `b01` · `b02` · `b03`: il −24 a lg è una riga di CSS, e vale per tutte e tre (15/08)
+
+Le tre schermate più vicine (Σ36, 104, 38) condividono la stessa causa a lg, tracciata dal
+totale fino a una dichiarazione.
+
+**La catena, misurata.** A lg le tre pagine differiscono solo nell'`hero/intro`
+(Figma 533 · 509 · 610); tutto il resto — `content-main` 658, `content` 114 — è identico.
+Il kit vuole 557 · 557 · 608. Dentro l'hero, `.building-blocks/advantage-detail-spec` (102)
+e `btn-container` (84) sono **esatti**; a sbagliare è la lista, **152 contro 176**.
+Le quattro voci: kit **56 · 32 · 56 · 32**, Figma **56 · 32 · 32 · 32**. La terza va a capo
+nel kit e non in Figma.
+
+**Non era nessuna delle tre cose che sembrava.** Il testo è identico al kit (verificato
+carattere per carattere); la larghezza pure (kit `col-md-8` 452,66 − 24 di gutter = 428,66,
+Figma 429; il testo 404,66 contro 404,7). Era la **dimensione del carattere**:
+
+```
+@media (min-width: 1200px) {
+  .display-pop .abstract-advantage .list-check { font-size: 1.125rem; line-height: 1.625rem }
+}
+```
+(core.css 14414-14417). **18px a lg**, 16 sotto — e Figma ha 16 ovunque. A 18px la terza
+voce chiede 340+83 = 423px su 405 disponibili e va a capo; a 16px ci sta, e la voce costa
+32 invece di 56.
+
+> **La firma del difetto era già nei numeri, e dice il breakpoint.** `b01` è
+> `−10 / −2 / 0 / −24`: **zero a md** e −24 a lg. Una causa che vale a tutte le bande non
+> produce uno zero in mezzo. La media query è `min-width: 1200`, cioè esattamente la banda
+> in cui il delta compare — il numero diceva dove guardare prima che io guardassi.
+
+⚠ **Il line-height reso è 24, non i 26 che la regola dichiara**: qualcosa vince dopo. Il
+font-size a 18 è confermato dal DOM, il 26 no — da misurare prima di modellarlo.
+
+**Cosa serve, e perché non l'ho fatto.** `.building-blocks/list/item` deve portare 18/24 a
+lg e 16/24 sotto, ma **solo dentro `.display-pop .abstract-advantage`**: è tipografia
+contestuale, non una proprietà dell'item. Il componente ha 68 istanze e quattro voci di
+divergenza aperte, e cambiargli lo stile di testo a tutte le bande sposterebbe pagine che
+oggi sono chiuse. La forma giusta è una variabile per modo legata al testo, applicata al
+solo contesto advantage — e va decisa, non improvvisata a fine giro.
+
+Restano per `b01` il −10 a xs e il −2 a sm, non ancora tracciati.
+
 ## Ordine — tre fasce, poi la distanza
 
 Direttive dell'utente (12/08): **prima le schermate che contengono un form (o simili)**, e
