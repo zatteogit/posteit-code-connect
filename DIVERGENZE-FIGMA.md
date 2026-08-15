@@ -53,6 +53,55 @@ trovate, ed e' la prima volta che vengono contate insieme.
 | ESTERNI | 16 | 14 | dipendenze da librerie esterne senza Code Connect, da sostituire con gli equivalenti interni |
 | ALTRO | 295 | 123 | note di misura e di meccanismo, che non chiedono una modifica |
 
+
+> ⚠ **Il primo censimento di questo peso era sbagliato, e vale la pena dire come.**
+> Avevo pesato usando l'elenco delle istanze **troncato ai primi 40** componenti, e ne
+> era uscito «46 su 56 a zero istanze» — un numero che non descriveva il file ma la mia
+> lista. Con il conteggio completo sono **27**. Un elenco tronco non si annuncia: risponde
+> a tutte le domande, coi numeri di quelli che ha.
+
+### Ordine di attacco, per raggio d'azione (15/08)
+
+Le istanze contate camminando i **200 frame delle pagine d'esempio**, che e' dove
+vivono i consumatori veri — non con `getInstancesAsync`, che sugli alberi con SLOT
+sbaglia in entrambe le direzioni. **29 dei 56 componenti hanno istanze vive, 27 no**:
+e' la prima cosa che il peso dice, e da sola dimezza il lavoro.
+
+| istanze | voci | componente |
+|---:|---:|---|
+| 940 | 1 | `.atoms/social-icons` |
+| 339 | 2 | `.atom/top-menu-item` |
+| 259 | 2 | `button/text/on-brand` |
+| 192 | 1 | `Card/simple/icon` |
+| 155 | 1 | `button/text/on-light` |
+| 84 | 1 | `.atom/pagination/item` |
+| 81 | 2 | `button-group/default` |
+| 68 | 4 | `.building-blocks/list/item` |
+| 68 | 1 | `hero/intro` |
+| 48 | 1 | `.building-blocks/tile/content` |
+| 32 | 2 | `Card/picture/stretch` |
+| 24 | 2 | `.atom/pagination/control` |
+| 24 | 1 | `.atom/tab/tab-item` |
+| 24 | 1 | `.building-blocks/advantage-detail-spec/riga` |
+| 20 | 1 | `.atoms/carousel-b` |
+| 20 | 1 | `hero-homepage` |
+| 16 | 1 | `Card/call/default` |
+| 16 | 1 | `.atom/animation-objgroup` |
+| 12 | 2 | `pagination` |
+| 12 | 1 | `carousel-servizi` |
+| 8 | 2 | `.pattern/card/picture/mosaic` |
+| 8 | 1 | `Box summary/Default` |
+| 8 | 1 | `.pattern/card/wizard` |
+| 8 | 1 | `abstract/myposte-conti` |
+| 8 | 1 | `media-wizard` |
+| 6 | 3 | `.atom/content-pattern` |
+| 4 | 2 | `abstract/my-poste` |
+| 4 | 1 | `abstract/myposte-bacheca` |
+| 4 | 1 | `Footer-MiCo` |
+
+A **zero istanze** (le voci restano vere, ma non muovono nessun pixel oggi): `.atom/accordion-header/VOL/open/true`, `.building-blocks/accordion/item`, `.atom/text-input/input-field/prefix`, `toggle/element/switch`, `list/content`, `.atom/button-group/chip/multiple`, `.atom/accordion-header/closed/lg`, `box-message/rack/file`, `Embed/Video`, `Object related/Default`, `.atom/table/figcaption`, `.building-blocks/table/row`, `Figure/Table`, `List/Default`, `.atom/message/state`, `.atom/steps/item`, `.atom/slider-item/track`, `.atom/slider-items/label-container`, `select`, `text-field/text-field`, `toggle/boxed-group`, `.building-blocks/drilldown/separator`, `.atom/modal-header`, `abstract/default-6col`, `.atoms/carousel-arrow`, `cosa-ti-serve`, `.atom/skip-link`.
+
+
 ### Le 74 strutturali, per tema
 
 #### Altro strutturale — 36 voci
