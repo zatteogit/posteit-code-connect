@@ -73,14 +73,37 @@ attivita' **post login**, poi il resto — e la distanza dal kit vale **dentro**
 legge con `python3 tools/gate/classifica.py --form`; **senza il flag l'ordine e' globale e fa
 scegliere la schermata sbagliata**.
 
-**In corso: `cerca-risultati`** (Σ **84**), con quattro residui tutti nominati e misurati:
+**In corso: `cerca-risultati`** (Σ **50**), con quattro residui tutti nominati e misurati:
 
 | # | difetto | costo |
 |---|---|---|
-| 1 | **blocco 4** (`aiutaci a migliorare`) — mai aperto, l'unico non ancora scomposto | +20 / +10 / +2 / +16 |
-| 2 | blocco 2 a md: il titolo sta in `col-md-4` (281px) e va a due righe; Figma lo tiene `FILL` su 610 | −36 |
-| 3 | blocco 3 a lg: `display-pop` e' **per blocco** nel kit e **per pagina** in Figma | +6 |
-| 4 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |
+| 1 | blocco 2 a md: il titolo sta in `col-md-4` (281px) e va a due righe; Figma lo tiene `FILL` su 610 | −36 |
+| 2 | `display-pop` e' **per blocco** nel kit e **per pagina** in Figma: +5 sul blocco 3, +6 sul blocco 4 | +11 a lg |
+| 3 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |
+| 4 | contenuto segnaposto nel blocco 3: due bottoni dove il kit ne ha uno (non muove l'altezza) | 0 |
+
+**Chiuso il blocco 4** (era +20/+10/+2/+16): delta **0 a xs, sm e md**, e il difetto non era
+nel blocco ma nel **componente**. `media-wizard` ha l'ancora `.media.media-wizard`, che nel kit
+esiste **solo** su `assistenza-recupero-credenziali` (`pills-light-wizard-05`); le altre
+**cinque** pagine che lo istanziano hanno un blocco diverso (`pills-light-wizard-02`: griglia
+`col-sm-3` + `col-sm-9`, `h3` invece di `h2`, bottone primario invece di link inline,
+illustrazione `cloud-online` invece di `risparmia-tempo`, e l'immagine dal lato opposto).
+
+Costruito l'asse **`layout = media | grid`** con default `media`, quindi i cinque consumatori
+non migrati **non si muovono** (verificato). Migrata solo `cerca-risultati`. Piu' due token
+`component/media-wizard/grid/image-{width,height}`: `img-responsive` e' una percentuale del
+genitore, e Figma non la sa esprimere — `targetAspectRatio` **non esiste su INSTANCE** in
+questa versione dell'API (provato), e `FILL` con due figli divide in parti **uguali**, non 3:9.
+
+> **Una scatola ferma non e' sempre geometria stantia.** La colonna di testo restava 100 con
+> dentro 70 + 60: era `FIXED 100` ereditata dalla variante `media`, col blocco di testo `FILL`
+> schiacciato dentro a 40. Il round-trip non la scioglie. Si distinguono cosi': la stantia si
+> scioglie ricalcolando, il sizing sbagliato torna al valore di prima.
+
+⚠ **Aperta, e ora misurata**: le altre quattro pagine con `media-wizard` nella forma sbagliata
+— `cerca-spedizioni` e `myposte-index` usano `wizard-02` verbatim (basta `layout=grid`),
+`profilo` e `bacheca-messaggio` hanno varianti proprie di `box-editable-area`, da misurare.
+Non migrate: il ciclo e' una schermata alla volta, e migrarle senza misurarle sarebbe indovinare.
 
 > Il residuo 2 e' **strutturale**: il kit da' a `.panel-body` un `margin-left` negativo che lo
 > fa spanare l'intera card, e spinge le colonne con `col-*-push-*`; Figma modella il pannello
