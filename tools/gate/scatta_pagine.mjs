@@ -31,6 +31,7 @@ import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
 import { INIT_EAGER, attendiImmagini } from './eager.mjs'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -53,13 +54,6 @@ const SOLO = arg('pagine', '') ? arg('pagine', '').split(',') : null
 const LARG = (arg('larghezze', '414,768,1024,1334')).split(',').map(Number)
 mkdirSync(OUT, { recursive: true })
 
-function chrome() {
-  for (const d of readdirSync('/opt/pw-browsers'))
-    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'),
-                     join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')])
-      if (existsSync(c)) return c
-  throw new Error('Chromium non trovato in /opt/pw-browsers')
-}
 
 const pagine = readFileSync(LISTA, 'utf8').trim().split('\n')
   .map(r => r.split('\t')).filter(([n]) => !SOLO || SOLO.includes(n))
@@ -67,7 +61,7 @@ const pagine = readFileSync(LISTA, 'utf8').trim().split('\n')
 const { chromium } = await import('playwright-core')
 const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
 await new Promise(r => setTimeout(r, 800))
-const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox'] })
+const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 const esito = []
 
 for (const [nome, path] of pagine) {

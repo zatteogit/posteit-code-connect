@@ -16,8 +16,8 @@ const hasButton = instance.getBoolean('has button')
 
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: le differenze sono nelle colonne già presenti e in
-// `hidden-sm hidden-xs` sul breadcrumb. Tutti e quattro i valori mappano quindi
-// a stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la
+// `hidden-sm hidden-xs` sul breadcrumb. Tutti i valori mappano quindi a
+// stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la
 // property resta esposta in metadata.props.
 //
 // Erano cinque: `xs-1` e `xs-2` sono stati risolti il 01/08 (atto 25). Non erano
@@ -25,8 +25,10 @@ const hasButton = instance.getBoolean('has button')
 // di conto**: xs-1 le pillole, xs-2 una barra a tutta larghezza col chevron che
 // il kit non rende a nessuna larghezza (misurato a 360/375/768/1200, invariante).
 // xs-2 è stata eliminata e xs-1 rinominata `xs`.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è ora `xs | sm | md` (giro del 06/08
+// sugli assi responsive). Con la cascata Bootstrap `md` vale md-lg, quindi tre
+// varianti coprono le quattro bande: `lg` era una chiave morta.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
   md: '',
   sm: '',
   xs: '',

@@ -15,11 +15,12 @@ const paragraph = instance.getString('p')
 // xs, 6770-6780 per sm). Il markup — inclusa la posizione dell'immagine, che
 // su xs va sopra al testo per effetto di `mode-img-top`
 // (_utilities.scss riga 2933) — è lo stesso in tutti i breakpoint.
-// Tutti e 4 i valori mappano quindi alla stessa stringa vuota (mappati
-// TUTTI: nessuno resta `undefined`) e la property è esposta in metadata.props.
+// Tutti i valori mappano quindi alla stessa stringa vuota (mappati TUTTI:
+// nessuno resta `undefined`) e la property è esposta in metadata.props.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è stato collassato a `xs | sm` (giro
+// del 06/08 sugli assi responsive). Con la cascata Bootstrap `sm` vale
+// sm-md-lg: `md` e `lg` erano chiavi morte, nessuna istanza le risolve.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
   sm: '',
   xs: '',
 })

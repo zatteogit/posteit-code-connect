@@ -37,6 +37,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync, unlinkSync, statS
 import { join, basename, relative } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
 import { utility, STATO, modificatoreDi } from './utility.mjs'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -45,22 +46,13 @@ const PORTA = 8090
 const LARGHEZZA = Number((process.argv.find(a => a.startsWith('--larghezza=')) || '').split('=')[1]) || 1200
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Il Chromium di Playwright: il path cambia fra le macchine, quindi si cerca.
-// Trovarlo per tentativi e fallire con un messaggio chiaro è meglio che
-// incastonare `/opt/pw-browsers/chromium-1194/…`, che è già stato rotto una volta.
+// Il Chromium di Playwright sta in `tools/gate/chromium.mjs`, un posto solo.
+// ⚠ Qui c'era una copia della ricerca, e la sua intestazione diceva «il path
+// cambia fra le macchine, quindi si cerca» — mentre l'array delle basi ne
+// conteneva **una sola**, `/opt/pw-browsers`. Il commento descriveva una
+// portabilità che il codice non aveva: la stessa forma di difetto che questo
+// repo insegue altrove, prodotta dentro lo strumento che serve a inseguirla.
 // ─────────────────────────────────────────────────────────────────────────────
-function trovaChromium() {
-  const basi = ['/opt/pw-browsers']
-  for (const b of basi) {
-    if (!existsSync(b)) continue
-    for (const d of readdirSync(b)) {
-      for (const c of [join(b, d, 'chrome-linux', 'chrome'), join(b, d, 'chrome-linux', 'headless_shell')]) {
-        if (existsSync(c)) return c
-      }
-    }
-  }
-  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
-}
 
 // Le pagine di PRODUZIONE, e — con `--anche-vetrina` — anche quelle di vetrina.
 //

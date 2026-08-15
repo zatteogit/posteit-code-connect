@@ -19,9 +19,10 @@ const hasButton = instance.getBoolean('has-button')
 // (_base-element.scss 6322-6348): è CSS sullo stesso markup. Tutti i valori
 // mappano quindi a stringa vuota — mappati TUTTI, così nessuno resta
 // `undefined` — e la property resta esposta in metadata.props.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è stato collassato a `xs | sm` (giro
+// del 06/08 sugli assi responsive). Con la cascata Bootstrap `sm` vale
+// sm-md-lg: `md` e `lg` erano chiavi morte, nessuna istanza le risolve.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
   sm: '',
   xs: '',
 })

@@ -27,9 +27,21 @@ const showMeta = instance.getBoolean('show-meta')
 //   inline       -> `.list-inline-basic li` (_base-element.scss 3429): testo nudo.
 //   applfunction -> `.list-applfunction li a` (_base-element.scss 3460): il <li>
 //                   contiene un bottone.
+// `arrow-large` e `arrow-bordered` sono due MODIFICATORI di `arrow`, non due
+// famiglie nuove: nel kit non compaiono mai da soli, sempre in coppia con
+// `.list-arrow` (`class="list-arrow list-arrow-large"`, 6 occorrenze;
+// `class="list-arrow list-bordered"`, 1). `.list-arrow-large` ingrandisce il
+// bollino e allarga il rientro (core.css 10931-10951: `background-size: 1.5rem`,
+// `padding: .25rem 0 .25rem 1.875rem` sul <li>), `.list-bordered` aggiunge il
+// filetto. Entrambe le regole cadono sul <li>, ma la CLASSE sta sull'<ul>:
+// per l'item la forma del markup resta quella di `arrow`, cioè il <li> con
+// dentro un <a>. Li mappo con un valore proprio — non su `'arrow'` — così
+// metadata.props non perde quale delle tre rese è stata scelta.
 const family = instance.getEnum('family', {
   check: 'check',
   arrow: 'arrow',
+  'arrow-large': 'arrow-large',
+  'arrow-bordered': 'arrow-bordered',
   file: 'file',
   bordered: 'bordered',
   icon: 'icon',
@@ -140,7 +152,7 @@ let example = isLink
   ? figma.code`<li><a href="#" title="${label}">${label}</a></li>`
   : figma.code`<li>${label}</li>`
 
-if (family === 'arrow') {
+if (family === 'arrow' || family === 'arrow-large' || family === 'arrow-bordered') {
   example = figma.code`<li><a href="#" title="${label}">${label}</a></li>`
 } else if (family === 'file') {
   example = figma.code`<li class="list-file-pdf"><a href="#" title="${label}">${label}${fileMeta}</a></li>`

@@ -18,6 +18,7 @@
 import { readFileSync, readdirSync, existsSync, writeFileSync, unlinkSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -25,14 +26,6 @@ const DUMPS = join(ROOT, 'scratchpad', 'gate')
 const PORTA = 8091
 const LARGHEZZA = Number((process.argv.find(a => a.startsWith('--larghezza=')) || '').split('=')[1]) || 1200
 
-function trovaChromium() {
-  for (const d of readdirSync('/opt/pw-browsers')) {
-    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) {
-      if (existsSync(c)) return c
-    }
-  }
-  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
-}
 
 const slug = p => '__gate_' + relative(join(KIT, 'pages'), p).replace(/[/\\]/g, '_').replace(/\.shtml$/, '') + '.html'
 

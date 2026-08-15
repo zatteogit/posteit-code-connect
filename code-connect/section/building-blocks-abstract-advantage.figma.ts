@@ -1,0 +1,108 @@
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12415-18271
+// source=kit_posteit_current/pages/posteit/scheda-concept-a01-elenco.shtml
+// component=.building-blocks/abstract-advantage
+import figma from 'figma'
+
+const instance = figma.selectedInstance
+
+// I CINQUE TEMPLATE DI INTRO DEL CMS. Direttiva dell'utente: **su CMS le
+// casistiche di intro sono template, quindi si SCAMBIANO, non si compongono a
+// mano.** È la ragione per cui `template` è un asse e non una somma di
+// booleani: le cinque forme sono alternative, non ingredienti.
+const template = instance.getEnum('template', {
+  base: 'base',
+  elenco: 'elenco',
+  'elenco-np': 'elenco-np',
+  tabella: 'tabella',
+  boxed: 'boxed',
+})
+
+// ⚠ IL CONTENITORE NON HA PADDING PROPRIO — misurato 0 su tutte e 11 le pagine.
+// Il rientro superiore lo porta l'utility scritta **per pagina**: `pt-3` = 16
+// (elenco, elenco-np, tabella), `pt-2 pt-sm-3` = 8 a xs e 16 da sm (boxed),
+// niente (base). Per questo in Figma il 16 sta sul CONTENUTO dello slot e non
+// sul contenitore: così `base`, cioè lo slot vuoto, resta esatto.
+const utility =
+  template === 'boxed' ? ' pt-2 pt-sm-3' : template === 'base' ? '' : ' pt-3'
+
+// TRE SLOT, e sono tre perché i cinque template ne riempiono di diversi:
+// `Voci` la lista, `Box` il riquadro, `Righe` le righe della tabella.
+const voci = instance.getSlot('Voci')
+const box = instance.getSlot('Box')
+const righe = instance.getSlot('Righe')
+
+const hasCta = instance.getBoolean('has-cta')
+const nota = instance.getBoolean('nota')
+
+// Il markup non cambia con la banda: il riflusso è tutto nelle classi di
+// colonna già presenti. Mappati TUTTI i valori.
+const breakpoint = instance.getEnum('breakpoint', {
+  lg: '',
+  md: '',
+  sm: '',
+  xs: '',
+})
+
+// ⚠ LA CTA È UNA CELLA DELLA STESSA `.row`, NON UN FRATELLO DEL CONTENITORE, ed
+// è l'errore che questo template esiste per non far ripetere. In `elenco` la
+// riga è tre celle — `col-xs-12 col-md-8` la lista, `col-xs-6 col-md-4` il
+// prezzo (con `border-md-left`), `col-xs-6 col-md-12` il bottone — e in `base`
+// la stessa riga contiene solo il bottone. Chi mette il `.btn-container` fuori
+// dalla riga ottiene la stessa resa a lg e un layout rotto a md.
+//
+// SOLO `elenco` RIFLUISCE, e a md: misurato dal DOM su 8 pagine × 4 larghezze
+// (`scratchpad/allineamento.json`). `boxed` cambia solo la larghezza della
+// prima cella (`col-sm-12 col-md-10`); `base`, `elenco-np` e `tabella` sono a
+// colonna piena.
+const cta = hasCta
+  ? figma.code`
+        <div class="${template === 'elenco' ? 'col-xs-6 col-md-12' : 'col-xs-12'}">
+          <div class="btn-container mt-md-3">
+            <span class="block-xs"><a href="#" title="Acquista online" class="btn btn-primary btn-responsive">Acquista online</a></span>
+          </div>
+        </div>`
+  : ''
+
+const notaLegale = nota
+  ? figma.code`
+        <div class="col-xs-12">
+          <p class="fs-extrasmall mt-1 mt-sm-2">Nota informativa sulle condizioni di servizio.</p>
+        </div>`
+  : ''
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) IL CONTENUTO DEGLI SLOT È UN ESEMPIO, NON UN COMPONENTE. Il riempimento di
+//    `elenco` mette insieme `List/Default` (family=check) e
+//    `.building-blocks/advantage-detail-spec/contenitore` (type=value,
+//    color=accent), che esistono già; gli altri quattro si compongono con
+//    `/riga` (tabella), `/boxed` (boxed), la sola lista (elenco-np), niente
+//    (base). La loro **impaginazione responsive** — a sm la lista sopra, prezzo
+//    e bottone a metà; da md la lista 8/12 e il prezzo 4/12 — non è modellata,
+//    ed è lavoro dichiarato in PIANO.md.
+// 2) LE UTILITY DI RIENTRO SONO DELLA PAGINA, non del componente (vedi sopra).
+//    Il template le deduce dal template scelto perché nel kit la corrispondenza
+//    è costante, ma è una convenzione osservata, non una regola dichiarata: se
+//    una pagina nuova scrive `pt-4`, il modello non lo sa.
+// 3) NESSUN TESTO HA UNA PROPERTY: né le voci della lista, né il prezzo, né la
+//    label della CTA, né la nota legale — che è testo legale, quindi la più
+//    necessaria. Emetto segnaposto.
+// 4) IL PREZZO HA UN RESIDUO MISURATO E NON SUO: `/contenitore` rende 114 dove
+//    il kit dà 102, perché nel kit è `.advantage-detail-spec py-1` (padding
+//    4+4, contenuto 94). È del componente prezzo, non di questo.
+export default {
+  example: figma.code`
+    <div class="abstract-advantage${utility}">
+      <div class="row">
+        <div class="${template === 'elenco' ? 'col-xs-12 col-md-8' : template === 'boxed' ? 'col-sm-12 col-md-10' : 'col-xs-12'}">${voci}${box}${righe}</div>
+        ${template === 'elenco' ? figma.code`<div class="col-xs-6 col-md-4"></div>` : ''}
+        ${notaLegale}
+        ${cta}
+      </div>
+    </div>
+  `,
+  id: 'building-blocks-abstract-advantage',
+  metadata: {
+    nestable: true,
+    props: { template, breakpoint, hasCta, nota },
+  },
+}

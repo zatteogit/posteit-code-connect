@@ -1,9 +1,16 @@
 # Divergenze fra la libreria Figma e il kit HTML
 
-Documento per il team design, ricavato dalla mappatura Code Connect di **274 template**
-sulla libreria **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`): 166 componenti sulle
-sei page di libreria (Display 51, Section 47, Input 23, Feedback 19, Action 14,
-Navigation 12), 92 icone e 16 template della page Pagine.
+Documento per il team design, ricavato dalla mappatura Code Connect di **266 template**
+sulla libreria **UI Library - Poste.it** (`h5vaYJomRGgEPKXR1LsfYu`): **173 componenti** —
+oggi la copertura e' completa, ogni componente vivo ha il suo template — piu' **93 icone**
+su `wh4cIS4loTocyflgpCl1ce`.
+
+⚠ **Aggiornato il 14/08, e i numeri precedenti erano di mesi fa.** Qui c'era scritto «274
+template, 166 componenti, 92 icone, 16 template della page Pagine»: la page Pagine e'
+diventata frame e i suoi template sono stati rimossi, la copertura e' stata chiusa, e i
+template sono stati **pubblicati** (`npx figma connect publish`, etichetta `Code`) — quindi
+quello che segue non e' piu' una nota interna, e' cio' che chi apre la library vede in Dev
+Mode.
 
 Ogni voce nasce da un tentativo concreto di tradurre un componente Figma nel markup del
 kit (`kit_posteit_current/`). Dove la traduzione non è stata possibile — o è stata
@@ -30,6 +37,165 @@ Riferimenti come `card-bg-default.figma.ts` puntano ai file in `code-connect/`, 
 ogni divergenza è argomentata con i numeri di riga del kit.
 
 ---
+
+## Il giro consolidato sulle divergenze (14/08)
+
+Raccolte a macchina dai blocchi `DIVERGENZE FIGMA/CODICE` dei 266 template.
+**596 voci in tutto, 34 gia' chiuse, 562 aperte su 135 template.** Non e' un
+arretrato nascosto: e' la somma di mesi di note scritte accanto al codice che le ha
+trovate, ed e' la prima volta che vengono contate insieme.
+
+| Categoria | Voci | Template | Cos'e' |
+|---|---|---|---|
+| **MODELLO** | 74 | 56 | cambiano la FORMA del componente: due componenti che dovrebbero essere un asse, un asse che dovrebbe essere due, un nome che dice il contesto |
+| CONTENUTO | 156 | 98 | property TEXT mancanti, `href` e `alt` senza carrier: il template emette segnaposto |
+| KIT | 21 | 19 | difetti del **kit**, non di Figma — vanno segnalati a chi lo mantiene |
+| ESTERNI | 16 | 14 | dipendenze da librerie esterne senza Code Connect, da sostituire con gli equivalenti interni |
+| ALTRO | 295 | 123 | note di misura e di meccanismo, che non chiedono una modifica |
+
+
+> ⚠ **Il primo censimento di questo peso era sbagliato, e vale la pena dire come.**
+> Avevo pesato usando l'elenco delle istanze **troncato ai primi 40** componenti, e ne
+> era uscito «46 su 56 a zero istanze» — un numero che non descriveva il file ma la mia
+> lista. Con il conteggio completo sono **27**. Un elenco tronco non si annuncia: risponde
+> a tutte le domande, coi numeri di quelli che ha.
+
+### Ordine di attacco, per raggio d'azione (15/08)
+
+Le istanze contate camminando i **200 frame delle pagine d'esempio**, che e' dove
+vivono i consumatori veri — non con `getInstancesAsync`, che sugli alberi con SLOT
+sbaglia in entrambe le direzioni. **29 dei 56 componenti hanno istanze vive, 27 no**:
+e' la prima cosa che il peso dice, e da sola dimezza il lavoro.
+
+| istanze | voci | componente |
+|---:|---:|---|
+| 940 | 1 | `.atoms/social-icons` |
+| 339 | 2 | `.atom/top-menu-item` |
+| 259 | 2 | `button/text/on-brand` |
+| 192 | 1 | `Card/simple/icon` |
+| 155 | 1 | `button/text/on-light` |
+| 84 | 1 | `.atom/pagination/item` |
+| 81 | 2 | `button-group/default` |
+| 68 | 4 | `.building-blocks/list/item` |
+| 68 | 1 | `hero/intro` |
+| 48 | 1 | `.building-blocks/tile/content` |
+| 32 | 2 | `Card/picture/stretch` |
+| 24 | 2 | `.atom/pagination/control` |
+| 24 | 1 | `.atom/tab/tab-item` |
+| 24 | 1 | `.building-blocks/advantage-detail-spec/riga` |
+| 20 | 1 | `.atoms/carousel-b` |
+| 20 | 1 | `hero-homepage` |
+| 16 | 1 | `Card/call/default` |
+| 16 | 1 | `.atom/animation-objgroup` |
+| 12 | 2 | `pagination` |
+| 12 | 1 | `carousel-servizi` |
+| 8 | 2 | `.pattern/card/picture/mosaic` |
+| 8 | 1 | `Box summary/Default` |
+| 8 | 1 | `.pattern/card/wizard` |
+| 8 | 1 | `abstract/myposte-conti` |
+| 8 | 1 | `media-wizard` |
+| 6 | 3 | `.atom/content-pattern` |
+| 4 | 2 | `abstract/my-poste` |
+| 4 | 1 | `abstract/myposte-bacheca` |
+| 4 | 1 | `Footer-MiCo` |
+
+A **zero istanze** (le voci restano vere, ma non muovono nessun pixel oggi): `.atom/accordion-header/VOL/open/true`, `.building-blocks/accordion/item`, `.atom/text-input/input-field/prefix`, `toggle/element/switch`, `list/content`, `.atom/button-group/chip/multiple`, `.atom/accordion-header/closed/lg`, `box-message/rack/file`, `Embed/Video`, `Object related/Default`, `.atom/table/figcaption`, `.building-blocks/table/row`, `Figure/Table`, `List/Default`, `.atom/message/state`, `.atom/steps/item`, `.atom/slider-item/track`, `.atom/slider-items/label-container`, `select`, `text-field/text-field`, `toggle/boxed-group`, `.building-blocks/drilldown/separator`, `.atom/modal-header`, `abstract/default-6col`, `.atoms/carousel-arrow`, `cosa-ti-serve`, `.atom/skip-link`.
+
+
+### Le 74 strutturali, per tema
+
+#### Altro strutturale — 36 voci
+
+- **.atom/button-group/chip/multiple** (`9187:14846`) — `Selected` E `Checked` NON SONO SEPARABILI IN CODICE. In Figma sono due varianti booleane distinte (presumibilmente: fondo pieno contro spunta ✓), ma nel DLS discendono entrambe dallo stesso `input:checked`: - il fondo pieno da `.switch input:checked + span.lever` (riga 1100); - la spunta da `.switc
+- **button/text/on-brand** (`9223:641`) — IL CSS AGGANCIA I FIGLI PER POSIZIONE, non per classe: `> span:nth-child(1)` è l'icona e `> span:nth-child(2)` l'etichetta. Aggiungere o riordinare uno <span> rompe il layout senza che nessuna classe lo segnali. Da irrobustire nel DLS.
+- **button/text/on-light** (`9225:20778`) — Vale anche qui la nota di `button/default/on-dark`: la famiglia on-white / on-light / on-dark è una tassonomia di CONTESTO applicata al componente sbagliato. Nel CSS il contesto è `.mode-light` / `.mode-dark` sulla sezione (11 occorrenze di `content-wrap … mode-light` nel kit), mai una classe sul bo
+- **box-message/rack/file** (`12377:10458`) — IL TIPO DI FILE È UNA CLASSE, non un dato: `list-file-pdf`, `-doc`, `-excel` scelgono il glifo. In Figma non c'è l'asse corrispondente, e nel kit di produzione compare `list-file-excel`. Emetto quella, ma un componente che disegna un allegato senza saperne il tipo è incompleto.
+- **.building-blocks/accordion/item** (`10711:86`) — `presentation` è espressa solo a metà sull'item: `panel-pills` sta sul .panel, ma la classe che governa davvero la resa (`panel-group-accordion` vs `panel-group-pills`) sta sul CONTENITORE, che un template di item non può emettere. Per `standard` l'item non porta nessuna classe distintiva: le due va
+- **.building-blocks/accordion/item** (`10711:86`) — `disabled` esiste solo per `presentation=pills` (nel set non c'è la combinazione standard+disabled) e la classe `panel-pills-disabled`, pur presente nel CSS, NON è usata in nessuna pagina del kit: è codice morto o mai adottato. Da verificare col team prima di considerarla supportata.
+- **.building-blocks/tile/content** (`10717:154`) — `expanded` non ha controparte dentro `.tile-row`. Nel kit l'espansione è l'idioma Bootstrap collapse e vive su DUE elementi che stanno FUORI da questo componente: - la classe `.collapsed` sul bottone `.show-more` (pills-light-genericform-tile.html riga 122); - il pannello fratello `.panel-collapse.c
+- **Card/picture/stretch** (`417:4584`) — e la classe storica `panel-cards-picture-stretch`, entrambe senza controparte in Figma. Servirebbero quattro property booleane (`stretch-xs/sm/md/lg`) invece di un enum, più un valore `all`.
+- **Card/simple/icon** (`250:3377`) — `Icon Type` NON HA CONTROPARTE NEL DOM. In Figma è un INSTANCE_SWAP che punta a componenti `Badge-80x80/...`; nel kit l'icona è una `background-image: url('/assets-da/core/img/ico/ico-generic-document@2x.png')` inline sul `.panel-wrap`. Non essendoci un elemento da renderizzare, emetto il percorso s
+- **Embed/Video** (`11302:10471`) — IL COMPONENTE NON HA NESSUNA PROPERTY, e quindi non dice quale delle due forme sia. Sono due markup diversi con lo stesso contenitore: serve un asse `sorgente = file \| youtube`. Emetto la forma `basic`, che è quella con i sottotitoli e quindi la più completa.
+- **Object related/Default** (`11304:10483`) — L'AREA CLICCABILE CAMBIA COL VALORE DELL'ASSE (vedi sopra) e il disegno non lo mostra: due varianti che sembrano «con e senza titolo» sono in realtà «tutto il blocco è un link» contro «solo il titolo lo è». Va scritto sul componente.
+- **.pattern/card/picture/mosaic** (`417:4370`) — `line-clamp line-clamp-3` sul paragrafo (cards-picture-mosaic-01.html riga 23) TRONCA il testo a un numero fisso di righe: è la classe che tiene allineate le card in una griglia. Non ha nessuna property in Figma, dove il testo è semplicemente più corto. La emetto perché senza di essa le card in riga
+- **.pattern/card/picture/mosaic** (`417:4370`) — TRONCA il testo a un numero fisso di righe: è la classe che tiene allineate le card in una griglia. Non ha nessuna property in Figma, dove il testo è semplicemente più corto. La emetto perché senza di essa le card in riga si disallineano, ma il numero di righe (3 qui, `line-clamp-2 line-clamp-sm-3 l
+- **.atom/table/figcaption** (`10844:10938`) — IL PADDING DIPENDE DA UNA CLASSE CHE FIGMA NON MODELLA. Il CSS distingue: dentro `.figure-table-bordered` il padding è `16px 24px` col filetto visibile, altrimenti `16px 0` col filetto trasparente (core.css 11829-11832). `Figure/Table` non modella `figure-table-bordered`, che nel kit è la forma più 
+- **.building-blocks/list/item** (`10725:95`) — La famiglia `file` ha nel kit tre modificatori sul <li> (`list-file-pdf`, `list-file-doc`, `list-file-excel`) che in Figma non hanno property: emetto `list-file-pdf` come default. Da notare che oggi i tre modificatori sono VISIVAMENTE IDENTICI — puntano tutti allo stesso background-image `076a-descr
+- **.building-blocks/list/item** (`10725:95`) — Nella famiglia `applfunction` il markup del kit avvolge il bottone in <span class="applfunction applfunction-download"> (cerca-spedizioni.shtml riga 252). Il modificatore (-print / -download / -share) non ha property in Figma, quindi emetto la sola classe base `applfunction`. Nota: `.applfunction` n
+- **List/Default** (`10725:209`) — `tone` sta sull'item (`.building-blocks/list/item`) ma la classe è `list-black` sull'<ul> (`.list-file.list-black li a`, _base-element.scss 3755), quindi appartiene a QUESTO componente. Va spostata qui: oggi l'item espone un valore che non può rendere e la lista non ha modo di dichiararlo.
+- **.atom/message/state** (`2228:16829`) — `.icon-small-square` da sola non ha colore: tutte le regole sono nella forma `.box-messages.box-success .icon-square-success` (riga 4106), quindi l'icona si colora SOLO dentro un `.box-messages` con la classe di stato corrispondente. Questo atomo emette markup valido solo lì dentro, e la classe `box
+- **.atom/steps/item** (`11666:3035`) — `ultimo` NON HA CONTROPARTE NEL MARKUP. In codice è `:last-child`, quindi si risolve da sé componendo la lista; in Figma è un asse di variante. Se l'ultima voce del disegno non ha `ultimo=true`, il markup emesso resta corretto e a divergere è il disegno.
+- **.atom/slider-item/track** (`2276:11091`) — `state` DUPLICA quella di `.atom/slider-item` e di `slider`. La classe `form-range-disabled` sta su `.form-range`, cioè sul componente `slider`: va dichiarata solo lì e fatta scendere.
+- **.atom/text-input/input-field/prefix** (`8841:165767`) — MANCA LO STATO DISABILITATO. Quando il campo è disabilitato l'addon nel kit prende `input-group-addon-disabled` (righe 136, 148, 250, 273): è una classe a sé, non ereditata dal `.form-group.disabled`. Questo atomo non ha nessuna property `state`, quindi dentro un campo disabilitato emette un addon c
+- **.atom/text-input/input-field/prefix** (`8841:165767`) — `phone` e `monetary` PRODUCONO LO STESSO MARKUP a meno del testo: sono lo stesso `.input-group-addon`. Con una property TEXT per il contenuto le due varianti collasserebbero in una, lasciando solo `phone-choice` come forma davvero diversa.
+- **text-field/text-field** (`8841:166211`) — `form-group-abs` è la classe dell'etichetta flottante ed è su TUTTI i campi del kit: non è modellata in Figma, la emetto sempre. Se esistesse un campo con etichetta fissa servirebbe una variante.
+- **toggle/element/switch** (`2054:1249`) — LO STATO DISABILITATO È A METÀ. `toggles-disabled` sta sul contenitore `.toggles`, che è emesso dal genitore `toggle/single/switch`: questo atomo può solo mettere l'attributo `disabled` sull'input. Senza la classe, il binario resta colorato. Espongo il valore in metadata.props e lo faccio leggere al
+- **toggle/element/switch** (`2054:1249`) — NEL DLS `.lever` È SOVRACCARICO. La stessa classe disegna due controlli diversi: qui il binario dell'interruttore (`.toggles label input + .lever`, _forms.scss 1218-1297) e altrove la pastiglia dei chip (`.switch input + span.lever`, righe 1079-1150). Le due regole non si sovrappongono solo perché i
+- **.atom/pagination/control** (`2250:10390`) — MANCANO I CONTROLLI "PRIMA" E "ULTIMA". Il kit ha anche `.pagination-first` e `.pagination-last` con le etichette testuali "Prima" e "Ultima" (righe 1137-1143 e 1162-1168), nascosti con `class="hide"` sul <li>. La variante `versus` ha solo due valori: servono `first` e `last`.
+- **.atom/pagination/item** (`2250:10234`) — LO STATO DISABILITATO RESTA UN LINK ATTIVABILE. Nel kit `.pagination-disabled` è solo vernice — colore e `cursor: not-allowed` — su un `<a href="#">` che resta focalizzabile e cliccabile. Emetto la classe del kit senza inventare `aria-disabled`, ma è un difetto del kit, non una scelta di questo temp
+- **pagination** (`2250:10427`) — I CONTROLLI "PRIMA" E "ULTIMA" NON SONO ISTANZE. `.atom/pagination/control` copre solo precedente e successiva, quindi devo scrivere qui il loro markup invece di riusare il figlio mappato. Aggiungendo i due valori all'atomo si risolverebbe.
+- **.atom/modal-header** (`11964:70`) — LA CLASSE `.modal-basic` NON STA QUI. Sta sul `.modal` radice, che è emesso dal genitore: questo atomo può cambiare il proprio contenuto (h2 → span) ma non può dichiarare la classe che ne produce la resa. `kind` viene quindi esposta in metadata.props e letta dal genitore.
+- **.atom/content-pattern** (`13803:5119`) — ⚠ SU `.mode-reverse` NON È QUESTA SAGOMA. Con quella classe il kit rende una figura diversa — alta 28, a `bottom: 0`, `background-position: top center`, e a xs due forme fatte solo di `box-shadow` bianca (core.css 8695-8703 e 12901-12920). Le due pagine dell'area clienti sono entrambe `mode-reverse`
+- **.atom/content-pattern** (`13803:5119`) — `concept-app` È UN PREREQUISITO, non un contorno: il selettore è `#content-abstract.concept-app.content-pattern::after` e senza quella classe la regola non aggancia. Non è modellato come dipendenza.
+- **.atom/content-pattern** (`13803:5119`) — IL CARRIER SUI CONSUMATORI È QUESTA STESSA ISTANZA. Sui tre `abstract/*` che ospitano l'onda la property è un BOOLEAN `content-pattern`, che non sa dire quale dei due disegni; ma ogni variante da sm in su **contiene un'istanza di questo set** (il layer `content-pattern ::after`), che l'asse ce l'ha.
+- **.atom/top-menu-item** (`2904:6468`) — NEL RAMO CON TENDINA `active` NON È EMETTIBILE. Il kit non mette mai `active` sul `<button>`: la classe esiste solo sull'`<a>`. Espongo comunque il valore in metadata.props, ma con `has-dropdown=true` non produce markup.
+- **.atoms/carousel-arrow** (`13465:5144`) — `disabled` NON TOGLIE IL BOTTONE, lo spegne: resta focalizzabile e nel flusso. Nel kit non porta `disabled` né `aria-disabled` — solo la classe. Emetto la classe del kit senza inventare l'attributo, ma un bottone che sembra disattivato e resta premibile è un difetto, del kit.
+- **carousel-servizi** (`3514:50248`) — `equalize-group` NON È MODELLATA. È la classe che pareggia l'altezza delle voci (`equalize-group-1` sulla home, `equalize-group-2` più `equalize-forced` nell'area riservata): senza, le voci con etichetta su due righe sballano l'allineamento. La emetto, ma il numero del gruppo dipende da quanti grupp
+- **.atom/skip-link** (`12579:46`) — QUALE BOTTONE, NON SOLO CHE È UN BOTTONE. `tipo=azione` copre due casi che il JS tiene distinti, `skipBtnHelp` e `skipMenu`, con etichette e bersagli diversi. Emetto il primo, che è quello presente ovunque; se servono entrambi, l'asse deve avere tre valori e non due.
+
+#### Il nome dice il contesto, non la forma — 26 voci
+
+- **button/text/on-brand** (`9223:641`) — QUESTO NON È UN BOTTONE TESTUALE. Il nome `button/text/on-brand` lo mette nella famiglia di `button/text/on-white\|on-light\|on-dark`, ma non condivide NIENTE con loro: non è un `.btn`, non ha `Size` né `Margin`, non ha lo stato `disabled`, e le sue regole CSS stanno nel blocco navbar e non in quell
+- **.atom/accordion-header/VOL/open/true** (`2448:21959`) — `VOL` NEL NOME È IL CONTESTO, non la forma. Il markup è quello del wizard VOL, ma non c'è nessuna classe `vol-*`: è la stessa intestazione che userebbe qualunque `.panel-group-pills`. Il nome dice dove è stata vista, non com'è fatta.
+- **Box summary/Default** (`11305:81027`) — `receipt` NON È UNA VARIANTE DELLE ALTRE TRE. È una ricevuta: ha un titolo `h5`, righe di prezzo a 14, un TOTALE semibold e una nota 12/18, cioè un CONTENUTO diverso, non un contenitore diverso. Le altre tre si distinguono solo per la superficie. Metterle sullo stesso asse fa sembrare intercambiabil
+- **Card/call/default** (`633:9270`) — L'illustrazione non ha property per `src`/`srcset`/`alt`: l'INSTANCE_SWAP sceglie l'asset in Figma ma il nome del componente non è un percorso. Emetto gli asset del kit (`ico-cloud-assistenza-01`). Nel kit l'`alt` è "Lorem impsum" — refuso del kit, non lo riporto: emetto un alt vuoto perché l'immagi
+- **.pattern/card/wizard** (`6283:102526`) — L'illustrazione non ha property per `src`/`srcset`/`alt`: l'INSTANCE_SWAP sceglie l'asset in Figma ma il nome del componente non è un percorso. Emetto l'asset del kit (`ico-cloud-consulente`). L'`alt` nel kit ripete il titolo ("Ti chiamiamo noi", riga 34): lo emetto vuoto perché l'immagine è decorat
+- **.building-blocks/list/item** (`10725:95`) — `family` NON è una property dell'item. Nel kit TUTTE le classi di famiglia (`list-check`, `list-arrow`, `list-file`, `list-bordered`, `list-icon`, `list-inline-basic`, `list-applfunction`) stanno sull'<ul>, mai sul <li> (_base-element.scss 3367, 3391, 3447, 3467, 3520, 3724 — tutti i selettori sono 
+- **.atom/slider-items/label-container** (`2276:10896`) — Il nome del componente è al plurale (`slider-items`) ma descrive UNA sola etichetta. Da uniformare con `.atom/slider-item`, che è al singolare.
+- **select** (`2019:4719`) — `show-label=false` È UN RISCHIO DI ACCESSIBILITÀ. In Figma nasconde l'etichetta; in codice non posso semplicemente non emetterla, perché la select resterebbe senza nome. Emetto la label con `sr-only`, che è l'idioma che il kit usa altrove per lo stesso scopo (form-searchbar, OTP). La property andreb
+- **toggle/boxed-group** (`2076:4704`) — IL GRUPPO NON C'È. Questo componente si chiama "boxed-GROUP" ma disegna UNA SOLA opzione: nel kit sono n `.box-rack` fratelli dentro un `<fieldset>` con la sua `<legend>` (righe 1000-1064), ed è la legend a dare il nome al gruppo per gli screen reader. Qui emetto il singolo `.box-rack`. Va rinominat
+- **.atom/pagination/control** (`2250:10390`) — `versus` è un nome poco chiaro (e non è una parola italiana né inglese d'uso): meglio `direction`.
+- **.atom/tab/tab-item** (`2442:24153`) — `tab state` è un nome con lo spazio: da rinominare `state`, coerentemente con il resto della libreria.
+- **.building-blocks/drilldown/separator** (`11317:460`) — `drilldown-section-obj` È LA CLASSE DI TUTTI I BLOCCHI della sezione, e il separatore la porta come tutti gli altri: non è un elemento a parte, è un blocco che invece di contenuto porta una linea. Emetto entrambe le classi — con la sola `-separator` il blocco perde le spaziature comuni.
+- **list/content** (`587:4441`) — IL NOME È GENERICO. `list/content` non dice che si tratta di una navigazione a tab: convive nella stessa libreria con `List/Default` della page Display, che è tutt'altra cosa. Da rinominare, per esempio `tab/vertical`.
+- **pagination** (`2250:10427`) — I NOMI DELLE PROPERTY SONO OPACHI. `has-prima` e `has-dopo` sono in italiano e non corrispondono a ciò che governano: nel kit le due classi sono `pagination-first` e `pagination-last`, cioè "prima" e "ULTIMA" — non "dopo". Vanno rinominate `has-first` e `has-last`.
+- **abstract/default-6col** (`4289:38891`) — È LO STESSO COMPONENTE DI `abstract/default-12col`. L'unica differenza è la classe di colonna, che nel kit è comunque una responsabilità della PAGINA che ospita l'intestazione, non dell'intestazione stessa — come già documentato per le card in `card-bg-default.figma.ts`. I due vanno unificati con un
+- **abstract/my-poste** (`3447:63563`) — `has subtitle` GOVERNA LA DATA DELL'ULTIMO ACCESSO, non un sottotitolo: il nome della property non dice cosa mostra. Da rinominare.
+- **abstract/myposte-bacheca** (`3988:100021`) — `option` HA UN SOLO VALORE (`close`), e per di più il nome non dice cosa governa: presumibilmente un accordion di filtri chiuso. Una variante con un valore solo non è una variante. Da rinominare e completare, o rimuovere.
+- **abstract/myposte-conti** (`4028:131786`) — `has subtitle` NON GOVERNA UN SOTTOTITOLO. Nel kit il blocco a destra è fatto di due metadati — il canale ("BancoPosta online - Internet Banking") e la data dell'ultimo accesso — allineati a destra e in corpo piccolo: non è un sottotitolo né per posizione né per funzione. La property va rinominata (
+- **.building-blocks/advantage-detail-spec/riga** (`3132:45865`) — IL NOME È TROPPO GENERICO. `list` convive nella stessa libreria con `List/Default` (Display) e `list/content` (Navigation), che sono tutt'altro: questa è UNA RIGA di una tabella di caratteristiche, non una lista. Da rinominare, per esempio `.atom/hero/spec-row`.
+- **.atom/animation-objgroup** (`13835:5270`) — NON SONO TUTTE BOLLE. Nel gruppo 01 lo span 4 è un **triangolo** fatto coi border (`width:0; height:0` più due border trasparenti), e gli span 3, 5 e 6 sono **anelli** (border 4px), non dischi. Il nome del componente dice «objgroup» e non «bolle» per questo.
+- **.atom/top-menu-item** (`2904:6468`) — NEL KIT LA VOCE "TG Poste" È UN'IMMAGINE, non testo (riga 30): un `<img class="logo-tgposte">` al posto dello `<span>`. Non è modellata come variante e non è emettibile da qui. In Figma esiste come componente separato (`tgposte`, di libreria esterna) fra le dipendenze di `header` (la famiglia unica:
+- **.atoms/carousel-b** (`2885:36225`) — IL NOME È OPACO. `.atoms/carousel-b` non dice che è la barra dei controlli dell'hero: "b" distingue questo carosello da un altro, ma solo per chi conosce la convenzione. Da rinominare, per esempio `hero/carousel-controls`.
+- **.atoms/social-icons** (`2993:2104`) — IL COMPONENTE COPRE DUE BARRE DIVERSE, e il nome dice solo la prima. Nel kit lo stesso markup serve la barra del FOOTER (`includes-da/footer/footer-content-main.html`: facebook, instagram, twitter, youtube, linkedin — «Visita il nostro canale X», href al profilo) e la barra CONDIVIDI (`includes-da/o
+- **cosa-ti-serve** (`2724:29160`) — NEL KIT NON È UN COMPONENTE. Nessun include, nessuna classe `cosa-ti-serve`, una sola occorrenza in una pagina di esempio. Quello che emetto è la composizione che quella pagina usa — quindi markup reale — ma non è riusabile: se il componente deve entrare nella libreria, va estratto in un include del
+- **hero/intro** (`12357:2958`) — IL BREADCRUMB È UNA RIGA A SÉ dentro questa sezione (`col-sm-7 hidden-sm hidden-xs`), non un componente esterno: sotto md sparisce e basta. In Figma non è un asse.
+- **media-wizard** (`11760:2736`) — L'ILLUSTRAZIONE È CABLATA. `ico-cloud-risparmia-tempo` è nel markup e non ha property in Figma, dove la dipendenza dichiarata è `Risparmia tempo Copy` — un componente di libreria esterna il cui nome contiene per di più il suffisso "Copy", segno di un duplicato mai rinominato. Va sostituito con una p
+
+#### Asse responsive mancante o finto — 7 voci
+
+- **button-group/default** (`9187:14807`) — `layout=stacked` NON È UNO STATO STABILE, è una banda. Il `block-xs` che impila vale solo sotto 767: da sm i due bottoni tornano affiancati comunque. In Figma `layout` è un asse senza breakpoint, quindi una variante `stacked` guardata a lg descrive una resa che il kit non ha. O l'asse diventa respon
+- **button-group/default** (`9187:14807`) — `responsive` HA LO STESSO PROBLEMA AL CONTRARIO: la classe `btn-responsive` (`core.css` media query :6393) va sul singolo `.btn`, non sul contenitore, e un template genitore non può iniettare classi nell'output dei figli. Il valore resta esposto in metadata.props e basta.
+- **.atom/accordion-header/closed/lg** (`2448:21952`) — IL NOME DEL COMPONENTE PORTA `lg`, MA NON È UN BREAKPOINT. Nel kit non esiste nessuna regola responsive su `.accordion-toggle` dentro `.panel-group-pills`: è la stessa intestazione a tutte le bande. È lo stesso schema già segnalato su `square-controls/lg` e `progress-bar/blu-stimato-25%` — una tagli
+- **Card/picture/stretch** (`417:4584`) — IN FIGMA I BREAKPOINT SONO ESCLUSIVI, NEL KIT NO. `breakpoint` è un enum a scelta singola, ma nel kit le classi si combinano liberamente: `mode-lg-stretch mode-xs-stretch` (cards-picture-stretch-01.html riga 1), `mode-sm-stretch mode-md-stretch mode-lg-stretch` (stretch-00.html riga 1), `mode-lg-str
+- **list/content** (`587:4441`) — `breakpoint` HA UN SOLO VALORE (`lg-md-sm`), e il nome dice perché: sotto sm questa navigazione NON esiste. Il kit la nasconde con `hidden-xs` sulla colonna (riga 30) e al suo posto mostra una `<select class="form-control self-select">` con le stesse voci (righe 12-27), collegata dal JS tramite `dat
+- **abstract/my-poste** (`3447:63563`) — `mode-reverse` NON HA PROPERTY, e cambia il disegno della sagoma. È la classe che trasforma la banda azzurra sporgente in un filetto bianco alto 28 dentro il bordo (vedi la nota su `content-pattern`). Entrambe le pagine dell'area clienti ce l'hanno, quindi qui la emetto come parte del markup; ma se 
+- **hero-homepage** (`3657:96423`) — `sm-wide` E `md-wide` NON SONO BREAKPOINT, e il nome non lo dice. Sono la larghezza massima della banda che porta lo stesso nome senza suffisso (991 per sm, 1199 per md — misurato sul set, con altezza e figli identici al gemello). Servono perché il pannello è fluido e una variante Figma ha una largh
+
+#### Due componenti che sono un asse — 2 voci
+
+- **.atom/accordion-header/VOL/open/true** (`2448:21959`) — QUESTO E `closed/lg` SONO LO STESSO COMPONENTE IN DUE STATI. Le differenze sono `aria-expanded` e la spunta, che sul gemello è già un booleano: un asse `state = closed \| open` li unirebbe, e ogni correzione dal kit si pagherebbe una volta invece di due. Nel nome di questo, per giunta, lo stato comp
+- **Footer-MiCo** (`7153:133065`) — NON È UN FOOTER DIVERSO. Rispetto a `Footer` cambiano solo la larghezza e l'ordine delle due colonne della prima riga, più il blocco `.partnership-area`. Con una BOOLEAN `has-partnership` e una VARIANT per la disposizione, i due componenti collasserebbero in uno — evitando che una modifica al footer
+
+#### Asse senza controparte nel markup — 2 voci
+
+- **.building-blocks/list/item** (`10725:95`) — `state` non ha nessuna controparte nel markup, per tutti e quattro i valori: - `hover` è la pseudo-classe `.list-file li a:hover` / `.list-arrow li a:hover` (_base-element.scss 3749, 3548); - `first` / `rest` sono la posizione nella lista, resa da `.list-bordered li:first-child` (_base-element.scss 
+- **.building-blocks/table/row** (`10663:13760`) — `state=hover` non ha controparte nel markup (pseudo-classe CSS): mappato a stringa vuota. Utile in Figma per la documentazione, inerte nel codice.
+
+#### Serve uno slot invece di un asse — 1 voci
+
+- **Figure/Table** (`10698:192`) — `placement=bottom` È INCOMPLETO E LO RESTERÀ finché non si tocca l'atomo. L'ordine nel DOM lo controllo da qui, ma la classe `caption-bottom` va sull'elemento <figcaption>, che è emesso da `.atom/table/figcaption` — il quale non ha nessuna property per dichiararla e scrive sempre e solo `class="figc
+
 
 ## Parte A — Da correggere in Figma
 

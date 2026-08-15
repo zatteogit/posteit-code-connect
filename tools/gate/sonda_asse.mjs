@@ -21,6 +21,7 @@
 import { readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
+import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/tools\/$/, '/')
 const KIT = join(ROOT, 'kit_posteit_current')
@@ -30,14 +31,6 @@ const LARGHEZZE = [375, 768, 992, 1200]
 const [pagina, ...selettori] = process.argv.slice(2)
 if (!pagina || !selettori.length) { console.error("uso: sonda_asse.mjs '<pagina>' '<sel>' […]"); process.exit(2) }
 
-function trovaChromium() {
-  for (const d of readdirSync('/opt/pw-browsers')) {
-    for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) {
-      if (existsSync(c)) return c
-    }
-  }
-  throw new Error('Chromium di Playwright non trovato sotto /opt/pw-browsers')
-}
 
 // Si misurano TUTTI gli esemplari, non il primo: dentro una stessa pagina lo
 // stesso selettore puo' rendere in due modi (il pallino attivo del carosello

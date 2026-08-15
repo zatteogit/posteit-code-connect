@@ -52,9 +52,12 @@ const hasCta = instance.getEnum('has-CTA', {
 // Le colonne che governano il responsive sono già nel markup e sono le stesse in
 // entrambi i breakpoint (`col-xs-12 col-sm-8 col-md-9` per il testo,
 // `col-xs-12 col-sm-4 col-md-3 text-sm-right` per il bottone, righe 178 e 184):
-// il markup non cambia. Entrambi i valori mappano a stringa vuota — mappati
+// il markup non cambia. Tutti i valori mappano a stringa vuota — mappati
 // TUTTI — e la property resta esposta in metadata.props.
+// Il set è `xs | sm | md`: con la cascata Bootstrap `md` vale md-lg, quindi tre
+// varianti coprono le quattro bande.
 const breakpoint = instance.getEnum('breakpoint', {
+  md: '',
   sm: '',
   xs: '',
 })

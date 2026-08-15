@@ -29,11 +29,39 @@ const responsive = instance.getEnum('responsive', {
   true: true,
 })
 
+// `layout` NON HA UNA CLASSE SUL CONTENITORE, e cercarla in `.btn-container` non
+// dà niente: nel kit le uniche regole di quel contenitore sono i margini
+// (`core.css:9118-9128`, 8px sopra ogni `.btn`), e i bottoni stanno affiancati
+// perché `.btn` è `inline-block`. L'impilamento lo fa **un wrapper per
+// bottone**: `<span class="block-xs">`, che è `display: block !important` sotto
+// 767 (`core.css:2449-2451`) — 22 occorrenze nel kit, sempre attorno a un
+// singolo `.btn`.
+// Ne discendono due cose. La prima: `stacked` si emette avvolgendo, non
+// aggiungendo una classe al gruppo. La seconda, che è il limite vero: il
+// wrapper impila **solo sotto 768**, quindi `layout=stacked` in Figma descrive
+// una resa che nel kit vale a xs e non alle altre bande. Vedi DIVERGENZE.
+const layout = instance.getEnum('layout', {
+  inline: 'inline',
+  stacked: 'stacked',
+})
+const impila = layout === 'stacked'
+const avvolgi = (codice: unknown) => (impila ? figma.code`<span class="block-xs">${codice}</span>` : codice)
+
+// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// 1) `layout=stacked` NON È UNO STATO STABILE, è una banda. Il `block-xs` che
+//    impila vale solo sotto 767: da sm i due bottoni tornano affiancati comunque.
+//    In Figma `layout` è un asse senza breakpoint, quindi una variante `stacked`
+//    guardata a lg descrive una resa che il kit non ha. O l'asse diventa
+//    responsive, o va detto sul componente che vale a xs.
+// 2) `responsive` HA LO STESSO PROBLEMA AL CONTRARIO: la classe `btn-responsive`
+//    (`core.css` media query :6393) va sul singolo `.btn`, non sul contenitore, e
+//    un template genitore non può iniettare classi nell'output dei figli. Il
+//    valore resta esposto in metadata.props e basta.
 export default {
-  example: figma.code`<div class="btn-container clearfix">${primaryCode}${textButtonCode}</div>`,
+  example: figma.code`<div class="btn-container clearfix">${avvolgi(primaryCode)}${avvolgi(textButtonCode)}</div>`,
   id: 'button-group-default',
   metadata: {
     nestable: true,
-    props: { responsive },
+    props: { responsive, layout },
   },
 }
