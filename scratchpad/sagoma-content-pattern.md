@@ -103,3 +103,45 @@ sbagliato — `default-12col` non ha nessun nodo reverse, quindi per quella pagi
 
 Lo spec sta nella descrizione di `.atom/content-pattern`: costruire il filetto e
 riaccendere le tre bande è un lavoro corto e già istruito.
+
+
+---
+
+## Chiusura (15/08): il filetto costruito
+
+Costruito **`.atom/content-pattern/reverse`** (`14014:5341`) e istanziato nelle tre
+varianti `sm·md·lg` di `abstract/my-poste`, al posto dell'onda azzurra. Le quattro
+istanze di `index` sulle pagine d'esempio sono riaccese.
+
+Geometria verificata in chiamata pulita, banda per banda:
+
+| variante | banda | nodo | alt. | distanza dal fondo |
+|---|---|---|---|---|
+| xs | 312 | VECTOR bianco | 100 | **−56** (sporge, = la `box-shadow`) |
+| sm | 308 | istanza filetto | 28 | 0 (dentro il bordo) |
+| md | 228 | istanza filetto | 28 | 0 |
+| lg | 228 | istanza filetto | 28 | 0 |
+
+**Un componente solo, e un solo caricamento.** Il filetto poteva essere un rettangolo
+per variante, e sarebbero stati tre upload dell'immagine; farne un componente
+istanziato tre volte è la stessa struttura che il file già usa per l'onda, e riduce
+l'asset a uno. La costruzione è speculare: box alto 28 che ritaglia, dentro il PNG
+`bg-pattern-content-01-white.png` **3300×100** a grandezza naturale ancorato in ALTO
+e centrato (`background-position: top center`) — se ne vedono le prime 28 righe,
+mentre l'onda mostra le ultime 120 di un 3300×800 ancorato in basso.
+
+> **Bianco su `#F2F8FF` non si vede in uno screenshot ridotto.** Ho dovuto guardare il
+> solo nodo al 200% per confermare che rendesse — la seconda volta in due giorni che
+> questa sagoma sembra assente per una questione di scala e non di esistenza. Vale
+> come regola per tutta la famiglia: **queste forme non si verificano a colpo d'occhio
+> sulla pagina, si verificano sul nodo.**
+
+Il PNG è entrato con `upload_assets` + POST, non con `createImageAsync` — che da
+`use_figma` non è disponibile.
+
+### Cosa resta, e non è più una lacuna di disegno
+
+`myposte/profilo` è modellata con `abstract/default-12col`, che non ha **nessun** nodo
+reverse: né il vettore di xs né il filetto. Non è un valore da cambiare né un asset da
+caricare — è il componente sbagliato per quella pagina. O `profilo` passa a
+`abstract/my-poste`, o le serve un componente proprio che sia reverse-aware.

@@ -980,11 +980,22 @@
      "type": "TEXT",
      "options": null
     },
+    "mostra-immagine#13990:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "breakpoint": {
      "type": "VARIANT",
      "options": [
       "sm",
       "xs"
+     ]
+    },
+    "corpo": {
+     "type": "VARIANT",
+     "options": [
+      "paragrafo",
+      "elenco"
      ]
     }
    }
@@ -3469,6 +3480,11 @@
   },
   "3514:49867": {
    "name": ".atom/carousel-servizio/sm-xs",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "14014:5341": {
+   "name": ".atom/content-pattern/reverse",
    "type": "COMPONENT",
    "props": {}
   },

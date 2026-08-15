@@ -28,6 +28,13 @@ const hasSubtitle = instance.getBoolean('has subtitle')
 // `profilo.shtml` riga 37 — sono entrambe `mode-reverse`, quindi per QUESTO
 // componente la seconda forma è l'unica, e `mode-reverse` fa parte del markup
 // del componente invece di essere un parametro. Vedi DIVERGENZE punto 5.
+//
+// In Figma il booleano governa **due nodi diversi a seconda della banda**, ed è
+// una cosa da sapere prima di giudicarlo da un conteggio di property:
+//   xs      -> un VECTOR bianco 704×100, perché la forma di xs è fatta di
+//              `box-shadow` e non di immagine;
+//   sm·md·lg -> un'istanza di `.atom/content-pattern/reverse`, il filetto alto 28.
+// Una property, due disegni: contare le istanze accese non dice cosa rendono.
 const hasContentPattern = instance.getBoolean('content-pattern')
 // IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
 // ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
