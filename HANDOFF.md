@@ -93,8 +93,12 @@ Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-
 Nel resto: `b01` (36), `b03` (38), `b02` (104).
 
 ⚠ **`menu` e' temporaneamente fuori dalla page** (decisione dell'utente, 14/08): la camminata
-trova **196** frame, non 200. La riga di `menu` resta nella base, altrimenti salta la guardia
-di `classifica.py` sulle 50 chiavi.
+trova **196** frame, non 200. Non va piu' tenuta a mano nel TSV: `monta_altezze.py` ha una
+deroga `FUORI_PAGE` che **riporta i valori dell'ultima base e li dichiara** in output
+(«⚠ valori RIPORTATI»), e fallisce se non ha niente da riportare — cosi' la guardia di
+`classifica.py` sulle 50 chiavi regge senza che un numero vecchio si spacci per fresco. E
+`dump_altezze.js` ha la guardia sul **totale atteso** (196): `monche` non basta, perche' una
+schermata che sparisce per intero non e' monca, e' assente.
 
 ## Chiusa: `cerca-risultati-luoghi` — Σ|Δ| **0** (13/08)
 
@@ -256,8 +260,10 @@ prima le schermate **con un form**, poi le attivita' **post login**, poi il rest
 distanza dal kit vale **dentro** la fascia. Si legge con `python3 tools/gate/classifica.py
 --form`; senza il flag l'ordine e' globale e **fa scegliere la schermata sbagliata**.
 
-**In corso: `cerca-risultati`** (Sigma **703**, +226 / −107 / −225 / −145 — diario
-`scratchpad/schermata-cerca-risultati.md`, che porta la tabella dei sette residui nominati).
+**In corso: `cerca-risultati`** (Sigma **202**, +55 / +45 / −85 / −17 — diario
+`scratchpad/schermata-cerca-risultati.md`). Il **blocco 3 e' a delta 0 a xs, sm e md**;
+restano il `+6` del titolo a lg (voce di sistema, sotto) e i **blocchi 2 e 4**, che valgono
+insieme +56 / +46 / −84 / −22.
 Poi `cerca-mappa-risultati` (940) e `bacheca` (1014). Post login: `appuntamenti-home` (641).
 Nel resto: `b01` (36), `b03` (38), `b02` (104). Le schermate chiuse sono **diciassette**, tutte
 nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04`, `b05`,
@@ -295,6 +301,72 @@ nella fascia col form tranne le cinque del resto (`a01`, `approfondimento`, `b04
 > ⚠ E le sei **Concept A** restano nella fascia 292-358 con la stessa firma (+124 a xs,
 > negative da sm): il chrome li' e' legittimo, quindi la causa e' un'altra e va scomposta a
 > parte. `a03` e' l'unica che ha gia' l'advantage a posto.
+
+## Due schermate chiuse si sono mosse, e NON sono rientrate da sole (15/08)
+
+> ⚠ **Correzione, scritta al merge dei due rami.** Il titolo originale di questa sezione
+> diceva «rientrate da sole» e concludeva «non serve altra azione». La causa era un'altra, e
+> vale la pena saperla perche' porta a comportamenti opposti: i `−16` di `form-01` e
+> `form-privacy` erano **veri**, e sono rientrati perche' **una sessione parallela li ha
+> corretti** nello stesso file Figma, nella stessa ora. Il `−40` di `brand` idem (era il tag
+> della card spento sulla main). Diagnosi e prove nella sezione di testa di questo file: la
+> scatola nuova era **internamente coerente**, quindi il valore di prima era geometria
+> stantia — le due pagine non erano davvero a Σ0, le reggeva una scatola mai ricalcolata, e
+> ci e' voluto modellare il separatore delle pillole su `tone=basic` (`core.css:6678`).
+>
+> Resta vero, ed e' la lezione che vale, il paragrafo qui sotto sullo **stato intermedio**:
+> se due sessioni scrivono lo stesso file Figma, un numero che si muove va ri-misurato prima
+> di diagnosticarlo. Ma «si e' rimosso da solo» non e' una spiegazione: **qualcuno lo ha
+> rimosso**, e finche' non si sa chi, la voce non e' chiusa.
+
+### Il racconto originale, per come e' stato osservato dal ramo parallelo
+
+Episodio chiuso in un'ora, e vale la pena tenerlo scritto perche' **nessun cancello di
+questo progetto lo aveva rilevato**. Al check-in delle 15:28, rigenerata la base dopo il
+merge di `origin/main`, `form-01` e `form-privacy` — tutte e due **chiuse a Σ0** — davano
+**−16 a xs** (sm·md·lg fermi), e `brand` **−40 su tutte e quattro le bande**. I 16px stavano
+dentro `content-main` (kit 2057,19 contro 2041,2 di Figma; a sm il blocco combaciava al
+centesimo). Al check-in successivo, rimisurate: **2594,2 e 3093, il kit al pixel, Σ0**.
+
+Non serve altra azione **su queste due pagine** (l'ha gia' fatta l'altro ramo, vedi la
+correzione qui sopra). Restano due cose.
+
+> **Il totale non lo rileva, e in quell'ora era pure SCESO.** L'unica cosa che ha visto la
+> regressione e' rigenerare la base e rileggere le pagine **gia' chiuse**. *Il cancello non
+> e' il totale: e' l'insieme delle pagine che non devono muoversi* — e questa e' la prima
+> volta che quella regola trova qualcosa che nessun'altra misura vedeva.
+
+> **Una misura presa mentre un'altra sessione scrive nello stesso file Figma non e' lo stato
+> del file: e' uno stato intermedio.** Vale per Figma come gia' scritto per una cartella e
+> per un file di dump. Prima di aprire una voce su un numero che si e' mosso, ri-misurare al
+> giro dopo costa niente e qui avrebbe risparmiato una diagnosi.
+
+Sonde lasciate pronte, utili comunque: `scratchpad/sonda-blocchi.mjs` (altezze dei blocchi
+`main > .content` di qualunque pagina, a piu' bande) e `scratchpad/sonda-btncontainer.mjs`
+(`.btn-container` e `.btn` con scatola e margini — sul kit di `form-01` a xs c'e' **un**
+container alto **188 + 8**, tre `.btn` da 52 con margini 8/8 che collassano, e **68** da sm).
+
+## Voce di sistema aperta il 14/08: `display-pop` e' per BLOCCO, il pin di Figma per PAGINA
+
+Trovata chiudendo il blocco 3 di `cerca-risultati`, e vale su tutte e 50 le pagine. Nel kit
+`display-pop` sta sul singolo `main > .content` (`cerca-risultati` ce l'ha sui blocchi 1 e 2,
+non su 3 e 4); in Figma `Typography Variant=pop` e' pinnato sul **frame di pagina**. Il
+titolo delle card dei blocchi non-pop rende cosi' **42 dove il kit da' 36** a lg.
+
+⚠ **Non basta pinnare `default` sui blocchi non-pop**: dentro convivono due rampe che in
+Figma usano lo **stesso** stile `heading/medium` —
+
+| | kit | scopato a `.display-pop`? |
+|---|---|---|
+| `.content-heading` | 24/36, **28/42 da 1200** | **NO** (`core.css:14377`) |
+| `h2`/`.h2` della card | 24/36, 28/42 da 1200 | **SI** (`core.css:14393`) |
+
+Quindi serve **prima** uno stile con la rampa **incondizionata** per `.content-heading`
+(oggi non ce l'ha: usa `heading/medium`, che a lg aliasa `Typography Variant`), **poi** il
+pin `default` sui blocchi che nel kit non sono `display-pop`. Prima di eseguire, il
+censimento dei due lati: quali `main > .content` portano `display-pop` nel kit contro quali
+frame di blocco in Figma non pinnano `default` — e' lo stesso invariante che ha trovato i
+`content-multiwrap` sbagliati sulle Concept B.
 
 ## Aperti nominati, senza schermata assegnata
 

@@ -206,24 +206,28 @@ quindi nessun pin di modo può separarle. `heading/medium` modella correttamente
 *della card* (pop-condizionale, alias a `Typography Variant` nella sola colonna lg, come da
 regola del 13/08); a mancare è la rampa **incondizionata** di `.content-heading`.
 
-## Cosa resta, in ordine di grandezza
+## Cosa restava alla fine del secondo giro
 
-| # | difetto | costo | |
-|---|---|---|---|
-| 1 | riga 1: Figma rende un **paragrafo** dove il kit ha una `.list-check` di **4 voci** (32·32·56·56 a xs, `li` con padding `4/0/4/24`, `ul` con margini 8/4) | −100 / −116 / −92 / −86 | contenuto |
-| 2 | riga 3: è una **copia della riga 2**; nel kit **non ha il `<picture>`** (275 a xs, 200×h da sm) | +291 a xs | serve un booleano `mostra-immagine` sulla card |
-| 3 | riga 4 (`Card/simple/icon`): manca la **CTA** — `.btn.btn-xs.btn-default` 36 costante dopo il `<p>` | −36 ×4 | booleano `CTA`, default `false` (10 include su 13 non ce l'hanno) |
-| 4 | titolo card: `display-pop` per blocco (§4) | +6 a lg | rampa incondizionata per `.content-heading` |
-| 5 | pannello a md e lg | −6 | da scomporre |
-| 6 | riga 5 CTA | −1 ×4 | residuo dichiarato (`.row.collapse` alta 1) |
-| 7 | blocco 2 e blocco 4 | +36/+36/−86/−38 e +20/+10/+2/+8 | non ancora aperti |
-
-**Su `Card/simple/icon`**: il kit ha 13 include `cards-default-icon-*`; **3 hanno un bottone**
-(00a uno, 02 tre, 09 due) e 10 no; **10 su 13 hanno il titolo come LINK**, 3 come TEXT. I due
-assi sono indipendenti — 00a ha titolo-link *e* bottone — quindi la CTA è un **booleano**, non
-un valore di `CTA-on-title`. Questa pagina è titolo TEXT + un bottone, cioè
-`CTA-on-title=false` + `CTA=true`, e oggi l'istanza è a `CTA-on-title=true`: **sbagliata due
-volte**.
+1. ~~riga 1, l'elenco~~ · ~~riga 3, l'immagine~~ · ~~riga 4, la CTA~~ · ~~il `−6` di md~~ —
+   **tutte chiuse**. Il blocco 3 e' a **delta 0 a xs, sm e md**.
+2. **Il `+6` del titolo a lg**, che e' l'ultimo residuo del blocco 3 ed e' **sistemico**:
+   `display-pop` nel kit e' per **blocco** (`cerca-risultati` ce l'ha sui blocchi 1 e 2, non
+   sui blocchi 3 e 4), mentre in Figma `Typography Variant=pop` e' pinnato sul **frame di
+   pagina**. Non basta pinnare `default` sui blocchi 3 e 4: dentro convivono due rampe che in
+   Figma usano lo **stesso** stile `heading/medium` —
+   `.content-heading` e' **28/42 a lg incondizionatamente** (`core.css:14377`, selettore NON
+   scopato a `.display-pop`, verificato riga per riga), il titolo della card lo e' **solo
+   sotto `display-pop`** (`:14393`). Serve prima uno stile con la rampa incondizionata per
+   `.content-heading`, poi il pin `default` sui blocchi non-pop. Vale su tutte e 50 le pagine,
+   quindi e' una voce di sistema, non di schermata.
+3. **blocco 2 e blocco 4**: **+56 / +46 / −84 / −22** messi insieme (il blocco 3 vale
+   −1 / −1 / −1 / +5). Da scomporre uno per uno — il blocco 2 cambia segno fra sm e md.
+4. **Contenuto segnaposto**, che nessun cancello numerico puo' vedere: le card 2 e 3 rendono
+   **due** bottoni dove il kit ne ha uno (stanno sulla stessa riga, quindi l'altezza non si
+   muove) e tutte le etichette dicono «Button».
+5. **Aperta fuori da questa schermata**: le **12 istanze** di `Card/simple/icon` su `brand`
+   sono a `CTA-on-title=false`, ma il kit vi include `cards-default-icon-00a`, che ha il
+   titolo **come link** e nessun bottone — cioe' `true`. Da verificare al turno di `brand`.
 
 ---
 
@@ -309,3 +313,18 @@ Non scelto: va deciso guardando anche `gamma` e `brand`, che condividono la main
 | 2 | blocco 2 a md: il titolo in `col-md-4` (sopra) | −36 |
 | 3 | blocco 3 a lg: il titolo della card rende 42 dove il kit dà 36 — `display-pop` è **per blocco** nel kit e **per pagina** in Figma | +6 |
 | 4 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |
+| 5 | **contenuto segnaposto** nel blocco 3: le card 2 e 3 rendono **due** bottoni dove il kit ne ha uno, e le etichette dicono «Button» | 0 |
+
+La voce 5 viene dal secondo giro e resta aperta: i due bottoni stanno sulla **stessa riga**,
+quindi l'altezza non si muove e **nessun cancello numerico può vederla**. È la stessa classe
+del contenuto segnaposto chiuso qui nel blocco 2 — si vede solo guardando.
+
+La voce 3 è **di sistema, non di schermata**: vale su tutte e 50 le pagine. Serve prima uno
+stile con la rampa **incondizionata** per `.content-heading` (`core.css:14377`, selettore non
+scopato a `.display-pop`), e solo dopo il pin `default` sui blocchi non-pop — perché oggi le
+due rampe condividono `heading/medium` e nessun pin di modo le separa.
+
+⚠ **Aperta fuori da questa schermata**, dal secondo giro: le **12 istanze** di
+`Card/simple/icon` su `brand` sono a `CTA-on-title=false`, ma il kit vi include
+`cards-default-icon-00a`, che ha il titolo **come link** e nessun bottone — cioè `true`. Da
+verificare al turno di `brand`.
