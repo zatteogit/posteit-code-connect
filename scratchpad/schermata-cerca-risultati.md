@@ -328,3 +328,90 @@ due rampe condividono `heading/medium` e nessun pin di modo le separa.
 `Card/simple/icon` su `brand` sono a `CTA-on-title=false`, ma il kit vi include
 `cards-default-icon-00a`, che ha il titolo **come link** e nessun bottone — cioè `true`. Da
 verificare al turno di `brand`.
+
+---
+
+# Quarto giro (15/08): il blocco 4, e un componente usato per due blocchi diversi
+
+Σ **84 → 50**, delta **−1 / −1 / −37 / +11**. Il blocco 4 chiude a **delta 0 a xs, sm e md**
+(408 · 288 · 288, il kit al pixel) e resta **+6 a lg**, che è la voce di sistema già nominata.
+
+## Il difetto non era nel blocco: era nel componente
+
+Il blocco 4 usa `media-wizard` (set `11760:2736`). La descrizione del set porta l'ancora
+`.media.media-wizard` su `assistenza-recupero-credenziali` — e **`cerca-risultati` non ha
+quella classe**. Cercando dove il kit renda davvero `.media-wizard`:
+
+| include | classe | consumatori |
+|---|---|---|
+| `pills-light-wizard-05` | `.media.media-wizard` | `assistenza-recupero-credenziali` (+ showcase) |
+| `pills-light-wizard-02` | griglia `col-sm-3` + `col-sm-9` | `cerca-spedizioni`, `myposte-index`, `scheda-default`, e `cerca-risultati` **inline** |
+
+Sono **due blocchi diversi**, e Figma li modellava con **un componente solo**, fedele al
+primo. Delle 6 pagine che lo istanziano, **5 hanno la forma sbagliata**.
+
+Le differenze, misurate:
+
+| | `wizard-05` (ancora) | `wizard-02` (le altre 5) |
+|---|---|---|
+| ordine a xs | testo sopra, immagine **sotto** | immagine **sopra**, testo sotto |
+| ordine da sm | immagine a **destra** (`media-right`) | immagine a **sinistra** (`col-sm-3`) |
+| titolo | `h2` 24/36 | **`h3` 20/30** (`heading/small`) |
+| CTA | **link inline** dentro il `<p>` | **`.btn.btn-xs.btn-primary`** (36) |
+| illustrazione | `ico-cloud-risparmia-tempo` | `ico-cloud-online` |
+
+> **Il nome del componente diceva la verità, e l'ancora pure.** `Risparmia tempo Copy` è
+> esattamente `ico-cloud-risparmia-tempo.png` del kit: il componente *è* `wizard-05`, ben
+> fatto. Il difetto non è nel componente, è in **chi lo istanzia** — cinque pagine che
+> hanno preso il pezzo più somigliante invece di quello giusto. È la stessa classe dei
+> `content-multiwrap` sulle Concept B: token giusti, consumatori sbagliati.
+
+## Costruito: l'asse `layout = media | grid`
+
+Secondo le regole di fattorizzazione del file — *domande indipendenti → assi variante*,
+*una famiglia sola con assi ortogonali, non N famiglie parallele* — le differenze sono
+d'ordine e di struttura, quindi **un asse**, non una seconda famiglia. Default **`media`**,
+così i cinque consumatori non migrati non si muovono di un pixel (verificato: fermi tutti).
+
+4 varianti (`media`/`grid` × `xs`/`sm`). La `grid` porta: illustrazione **prima** (sopra a
+xs, a sinistra da sm), `heading/small` al posto di `heading/medium`, un vero
+`button/default/on-light` `Size=xs, Type=primary` al posto del `Link`, e i padding che
+sostituiscono i margini del kit.
+
+Aritmetica, da non ri-derivare:
+
+- **xs = 266**: img 120 + box-editable 78 (`pt-2` 8 + h3 30 + mb 8 + p 24 + mb 8) +
+  btn-container 68 (16 = `mt-2` 8 + margin-top del `.btn` 8, poi 36, poi 16);
+- **sm+ = 130**: box-editable 70 (senza `pt-2`, che è `pt-sm-0`) + btn-container 60;
+- fra l'`h2` della pillola e il blocco ci sono **32**, non 24: sono gli 8 di
+  `margin-bottom` dell'`h2` **più** i 24 di `mt-4` della riga, e **non collassano** perché
+  il clearfix di `.row` contiene il margine dell'`h2`.
+
+Due token nuovi, `component/media-wizard/grid/image-{width,height}` (200·149,5·164,3·200 e
+120·89,7·98,6·120): `img-responsive` è una **percentuale del genitore**, e Figma non la sa
+esprimere — `targetAspectRatio` **non esiste su INSTANCE** in questa versione dell'API
+(provato), e `FILL` con due figli divide lo spazio in parti **uguali**, non 3:9. ⚠ I valori
+dipendono dalla larghezza della pillola che ospita il blocco: su un consumatore diverso
+vanno rimisurati. Non toccano mai l'altezza della riga, che da sm è guidata dal testo.
+
+> **Due scatole ferme a un valore che i loro figli contraddicono.** La colonna di testo
+> restava **100** con dentro 70 + 60: era `FIXED 100` ereditata dalla variante `media`, e il
+> blocco di testo `FILL` ci si schiacciava dentro a 40. Il round-trip di sizing non la
+> scioglie — non era geometria stantia, era un **sizing sbagliato**. Le due si distinguono
+> così: la stantia si scioglie ricalcolando, il sizing sbagliato torna al valore di prima.
+
+## Cosa resta su questa schermata
+
+| # | difetto | costo |
+|---|---|---|
+| 1 | blocco 2 a md: il titolo sta in `col-md-4` (281px) e va a due righe — **strutturale** | −36 |
+| 2 | `display-pop` è **per blocco** nel kit e **per pagina** in Figma: +5 sul blocco 3 e +6 sul blocco 4 | +11 a lg |
+| 3 | blocco 3, riga 5: la `.row.collapse` alta 1 | −1 ×3 |
+| 4 | contenuto segnaposto nel blocco 3: due bottoni dove il kit ne ha uno | 0 |
+
+**Aperta fuori da questa schermata, e ora misurata**: le altre **quattro** pagine che
+istanziano `media-wizard` con la forma sbagliata — `cerca-spedizioni` e `myposte-index`
+(che usano `wizard-02` verbatim, quindi basta `layout=grid`), `profilo` e
+`bacheca-messaggio` (che hanno varianti proprie di `box-editable-area`, da misurare). Non
+migrate qui: il ciclo è **una schermata alla volta**, e migrarle senza misurarle sarebbe
+indovinare.
