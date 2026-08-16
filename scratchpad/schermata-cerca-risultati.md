@@ -534,3 +534,153 @@ titoli sono corti e il clamp non morde.
 
 Resta **+11 a lg**, che è il `display-pop` per blocco contro per pagina: voce di sistema, vale
 su tutte e 50 le pagine.
+
+## Il `display-pop` chiuso, e il blocco 3 riportato al contenuto del kit (15/08)
+
+**Σ 14 → 4: delta −1 / −1 / −1 / −1.** La schermata ha ora **un** residuo di altezza, la
+`.row.collapse` alta 1, e non quattro numeri diversi. Il `+11` di lg era il `display-pop`, ed
+è stato chiuso come voce di sistema (`scratchpad/display-pop/RAPPORTO.md`): nel kit la classe
+sta sul **blocco**, in Figma era pinnata sulla **pagina**. Qui il difetto locale era il TEXT
+chiamato `h2.content-heading` del blocco 4, dove il kit ha un `h2` **senza nessuna classe**:
+riportato a `heading/medium`, −6 a lg.
+
+### I blocchi non si confrontano uno a uno: portano il margine come padding
+
+| banda | blocco 1 | blocco 2 | blocco 3 | blocco 4 |
+|---|---|---|---|---|
+| xs kit → Figma | 186 → 202 | 763 → 779 | 1797 → 1812 | 408 → 408 |
+| sm | 214 → 238 | 504 → 528 | 1175 → 1198 | 288 → 288 |
+| md | 216 → 248 | 518 → 550 | 1147 → 1178 | 288 → 288 |
+| lg | 236 → 268 | 482 → 514 | 1153 → 1184 | 288 → 288 |
+
+> **Un `+16 / +24 / +32 / +32` costante su tre blocchi e `0` sul quarto non è un difetto: è
+> `component/main/section/margin-bottom`.** Il kit mette il ritmo *fra* i blocchi, Figma lo
+> mette **dentro** ognuno come `paddingBottom` — è la convenzione dichiarata del file, e per
+> questo l'ultimo blocco non ce l'ha. Il conto chiude: kit `3154 + 3×16 = 3202` contro Figma
+> `3201` a xs, cioè **il −1 della pagina**. *Prima di aprire una voce su una differenza
+> costante, chiedi se le due quantità sono la stessa quantità.* Lo stesso vale un livello
+> sotto: le quattro card del blocco 3 sono +32 ciascuna, e `4 × 32` è esattamente il gap che
+> il kit mette fra le righe.
+
+### Il contenuto del blocco 3, riportato al kit
+
+Il cancello visivo a scala 1 ha nominato quello che nessun numero poteva: le card di
+`Risultati Correlati` rendevano **etichette segnaposto**. Corretto sulle quattro bande, a
+**altezza invariata** (1812 · 1198 · 1178 · 1184 prima e dopo):
+
+- card 0: primario **«Spedisci online» senza icona** (il kit non ne ha) + testo «Scopri di
+  più»; card 1 e 2: nel kit c'è **un bottone solo**, quindi il primario è spento; card 3
+  (`Elementum`) era già giusta.
+- i **quattro `<strong>`** delle voci di lista, che in Figma non c'erano: «Ufficio Postale»,
+  «Standard», «Pensionati», «ISEE», «prelievi» — messi come range su
+  `component/section/body-bold`, e la voce portata da `body/medium/regular` a
+  `component/section/body`. Nel blocco 3, che **non** è pop, i due rendono lo stesso 16/24:
+  il guadagno non è di pixel, è che ora la coppia segue il pin del blocco come nel kit.
+
+Blocchi 8×8 a sm: **17,96 % → 17,38 %**; a lg **15,91 % → 11,94 %**.
+
+### L'ultimo residuo visivo è l'inquadratura della foto, e non è una svista
+
+Il kit rende `cards-detailed-bg-01a.jpg` con `object-fit: **fill**` in una scatola
+**210 × 338,7** — cioè la scala l'asset 310×500 di **0,677**, senza deformarlo (i due rapporti
+sono identici). Figma tiene il nodo a **310 × 500** e lo lascia **tagliare dal genitore**:
+stessa immagine, inquadratura più stretta.
+
+> Non è un difetto da correggere di slancio: `ASSET-GRAFICI.md` mette **Detailed BG estesa**
+> fra i componenti **che non scalano** (fill `CROP` ancorato al focus), ed è direttiva
+> dell'utente che per dimensioni e posizionamento delle immagini **la fonte sia il documento,
+> non il DOM**. Le due fonti dicono cose diverse, e il nodo lo dichiara già nel proprio nome
+> (`SEGNAPOSTO — Card Detailed BG verticale 310×500 min · focus 291×258 ancorato alto`).
+> Voce da decidere, non da chiudere in silenzio.
+
+### Il `−1` chiuso: è il `min-height: 1px` di Bootstrap (15/08)
+
+**Delta 0 / 0 / 0 / 0 — 3839 · 2804 · 2970 · 2960, il kit al pixel.**
+
+Il residuo non era della `.row.collapse`, che è `display: none` e misura **0**: era della
+**colonna che la contiene**. Bootstrap 3 dà a ogni `.col-*` un `min-height: 1px`
+(letto dal DOM: `minHeight: '1px'`, `h = 1`, **costante alle quattro larghezze**), quindi un
+`col-sm-12` il cui unico figlio è collassato **non è alto 0, è alto 1**. Nel kit l'ultima
+`.row` del blocco 3 vale **45** = `col-sm-12` vuota (1) + `col-sm-12.text-center` col bottone
+(44); in Figma c'era solo la seconda.
+
+Modellata come frame `col-sm-12 (#collapse-prodotti-01 chiusa) — 1px: min-height di .col-* in
+Bootstrap`, `FILL` in larghezza e `FIXED 1` in altezza, sulle quattro bande. Cancello: **+4
+esatti sul checksum**, uno per banda, tutti su questa schermata.
+
+> **Un `−1` che non si muove fra le bande non è antialiasing: è un valore dichiarato.** Avevo
+> attribuito il residuo alla `.row.collapse` per il nome, senza misurarla — e misurata dà 0.
+> Il pixel stava un livello sopra, in una regola di framework che vale per **ogni colonna
+> vuota del kit**: dove un `col-*` non ha contenuto in flusso, Figma deve dargli 1, non 0.
+
+### La foto: le due fonti non erano in conflitto — è `mode-stretch` che scala (15/08)
+
+Decisione dell'utente: **vince il kit, si scala l'asset.** Misurando per applicarla è venuto
+fuori che la domanda era mal posta, e la risposta non contraddice `ASSET-GRAFICI.md`.
+
+| | `.panel-cards-detailed-bg` | + `.mode-stretch` |
+|---|---|---|
+| `img` | **310** (`core.css:9267`) | **210** (`:9270`) → altezza `500 × 210/310 =` **338,7** |
+| `.picture-wrap-left` | 298 | **200** (`:9252`) |
+| `.panel-wrap-right` | `calc(100% − 298px)` | `calc(100% − 200px)` |
+
+E la misura dal DOM lo conferma da sola: su **`gamma` e `brand`** — che usano `Card/detailed/bg`
+senza stretch — il kit rende la foto **310×500, cioè l'asset a 1:1**, esattamente come la
+modella Figma e come la documenta la linea guida. **Solo `cerca-risultati` la rende
+210×338,7**, e solo perché le sue card sono `mode-stretch`.
+
+> **Prima di scegliere fra due fonti che sembrano contraddirsi, chiedi se stanno parlando
+> dello stesso caso.** Avevo posto la scelta come «documento contro resa» su tutta la famiglia
+> Detailed BG: erano due casi diversi della stessa famiglia, e la misura su una **seconda
+> consumatrice** (che qui costava una sonda) ha mostrato che il documento è giusto dove
+> parla e il kit aggiunge una regola che il documento non copre.
+
+**Da fare, tutto misurato**: nel set `.building-blocks/media/detailed/image/vertical`
+(`8750:12957`, assi `focus` × booleano `mostra-specifica`) il frame `SEGNAPOSTO — Card
+Detailed BG verticale 310×500` è **FIXED 310×500** con vincoli `CENTER/MIN` dentro un
+genitore che ritaglia — giusto per i non-stretch. Serve la variante che scala: asse
+**`scala = 1 | stretch`**, e la sola combinazione in più `focus=center-top, scala=stretch`
+col frame a **210 × 338,7** (scala uniforme 0,6774, il `CROP` a trasformazione identità la
+segue). Poi le due varianti `breakpoint=sm` di `Card/detailed/bg-stretch` (`8752:19308`)
+puntano a quella. `col-picture` a **200** è già corretto: è il wrapper, e l'immagine gli
+sborda di 10 per contratto (`position: absolute; left: 0; top: 0`, `core.css:9256`).
+
+⚠ Il set ha **19 istanze** su parecchi componenti, molti dei quali ghost: la variante nuova va
+aggiunta, **non** modificata quella esistente.
+
+### La foto scalata, e il costo di rinominare un nodo prima di uno swap (15/08)
+
+Applicata la decisione. Nel set `.building-blocks/media/detailed/image/vertical` (`8750:12957`)
+è nato l'asse **`scala = 1 | stretch`**: le tre varianti esistenti sono `scala=1` (l'asset a
+1:1, che è quel che rendono `gamma` e `brand`), e la sola combinazione in più
+`focus=center-top, scala=stretch` (`14123:116817`) porta il frame a **210 × 338,71** — la
+scala uniforme 0,677 di `.mode-stretch img { width: 210px }`. Le due varianti `breakpoint=sm`
+di `Card/detailed/bg-stretch` puntano lì; le `xs` no, perché a xs il kit usa l'asset esteso
+743×285 a 1:1.
+
+**Esito: Σ|Δ| resta 0 alle quattro bande, checksum invariato, `gamma` e `brand` fermi.**
+Blocchi 8×8:
+
+| banda | prima del giro | ora |
+|---|---|---|
+| xs | 19,33 % | **16,13 %** |
+| sm | 17,96 % | **12,99 %** |
+| md | 12,97 % | **9,96 %** |
+| lg | 15,91 % | **9,36 %** |
+
+> **Gli override d'istanza si ritrovano per nome — ma solo se i nomi coincidono NEL MOMENTO
+> dello swap, e rinominarli dopo non li riporta indietro.** Avevo creato la variante nuova
+> *e* ribattezzato i suoi nodi per dire che scalavano: al cambio di `scala` le due foto di
+> pagina e il `mostra-specifica=false` sono spariti **senza un errore**, e il render è passato
+> da «foto con inquadratura sbagliata» a «riquadro grigio col tratteggio». Rimettere i nomi
+> identici **non** li ha recuperati: gli override erano già stati scartati. Le foto sono state
+> riapplicate a mano (hash `d8668ffc…`, `cards-detailed-bg-01a@2x`, letto dalla card del
+> blocco 2 che non era stata toccata) e `mostra-specifica` spento sulla main.
+> *Regola: prima si clona con i nomi INVARIATI e si fa lo swap, poi — se serve — si documenta
+> nella descrizione. Il nome di un nodo dentro un componente è una chiave, non un'etichetta.*
+
+> **E la perdita si è portata via anche una cosa giusta**: la terza card aveva in Figma una
+> foto che il kit non le dà (`cards-detailed-bg-stretched-02.html` non ha nessun `<picture>`).
+> Ripristinando solo le due che il kit vuole, quel difetto si è chiuso per strada — ma è stato
+> il **markup**, non lo swap, a decidere: una guardia esplicita esclude «Prestiti BancoPosta 2».
+> ⚠ A **xs** quella foto c'è ancora (743×285) e l'altezza è comunque giusta: va guardata.

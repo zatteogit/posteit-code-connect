@@ -1,0 +1,312 @@
+{
+ "home": [
+  true,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  false
+ ],
+ "banner": [
+  false,
+  false
+ ],
+ "menu": [
+  true,
+  true,
+  true
+ ],
+ "gamma": [
+  true,
+  true,
+  true,
+  true
+ ],
+ "brand": [
+  true,
+  true,
+  false,
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  false
+ ],
+ "scheda-default": [
+  true,
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  true,
+  true,
+  false,
+  true,
+  true,
+  true,
+  false,
+  true,
+  false,
+  true,
+  false,
+  false
+ ],
+ "approfondimento": [
+  true,
+  true,
+  true
+ ],
+ "documentale": [
+  true,
+  false,
+  false
+ ],
+ "glossario": [
+  true,
+  false
+ ],
+ "a01": [
+  true,
+  true,
+  true
+ ],
+ "a02": [
+  true,
+  true,
+  true
+ ],
+ "a03": [
+  true,
+  true,
+  true
+ ],
+ "a04": [
+  true,
+  true,
+  true
+ ],
+ "a05": [
+  true,
+  true,
+  true
+ ],
+ "a06": [
+  true,
+  true,
+  true
+ ],
+ "b01": [
+  true,
+  true,
+  true
+ ],
+ "b02": [
+  true,
+  true,
+  true
+ ],
+ "b03": [
+  true,
+  true,
+  true
+ ],
+ "b04": [
+  true,
+  true,
+  true
+ ],
+ "b05": [
+  true,
+  true,
+  true
+ ],
+ "form-01": [
+  true,
+  false,
+  false
+ ],
+ "form-privacy": [
+  true,
+  false,
+  false
+ ],
+ "form-02": [
+  true,
+  false
+ ],
+ "form-esito-01": [
+  true,
+  false
+ ],
+ "vol-01": [
+  true,
+  false,
+  false
+ ],
+ "myposte-index": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "profilo": [
+  true,
+  false,
+  false,
+  false
+ ],
+ "bacheca": [
+  true,
+  false,
+  false
+ ],
+ "bacheca-messaggio": [
+  false,
+  false
+ ],
+ "conti": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "carte": [
+  true,
+  false,
+  false,
+  false,
+  false
+ ],
+ "serv-online-pagamenti": [
+  true,
+  false,
+  true,
+  true
+ ],
+ "serv-online-spedizioni": [
+  true,
+  false,
+  false,
+  true,
+  true
+ ],
+ "assistenza-home": [
+  true,
+  false,
+  false,
+  false,
+  false,
+  true
+ ],
+ "assistenza-chiamaci": [
+  true,
+  true,
+  false,
+  true
+ ],
+ "assistenza-recupero-credenziali": [
+  true,
+  false,
+  false
+ ],
+ "cerca": [
+  true,
+  false,
+  true,
+  false
+ ],
+ "cerca-mappa": [
+  true,
+  true,
+  true
+ ],
+ "cerca-mappa-risultati": [
+  true
+ ],
+ "cerca-risultati": [
+  true,
+  true,
+  false,
+  false
+ ],
+ "cerca-risultati-luoghi": [
+  true,
+  true,
+  true
+ ],
+ "cerca-spedizioni": [
+  true,
+  false,
+  true,
+  false
+ ],
+ "hub-indice": [
+  true,
+  true
+ ],
+ "hub-scheda": [
+  true,
+  false,
+  true,
+  true,
+  true,
+  true
+ ],
+ "appuntamenti-home": [
+  true,
+  false,
+  false
+ ],
+ "landing": [
+  false,
+  true,
+  false,
+  true,
+  true,
+  true,
+  false,
+  false,
+  false,
+  true
+ ],
+ "premium": [
+  false,
+  false,
+  false,
+  false,
+  true,
+  true,
+  false,
+  false,
+  false,
+  true
+ ],
+ "posteid": [
+  false,
+  true,
+  false
+ ],
+ "milano-cortina": [
+  false,
+  false
+ ],
+ "login": [
+  false,
+  false
+ ]
+}
