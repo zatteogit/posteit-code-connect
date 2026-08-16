@@ -432,3 +432,63 @@ auditabile e si cambia in un click.
 > contatto del set e ho abbinato le celle all'ordine di `children`: due mappature su cinque
 > erano sbagliate, e me ne sono accorto solo perché ho ri-screenshottato le singole varianti.
 > Si ordina per `(y, x)` — costa una riga e rende il foglio di contatto indicizzabile.
+
+## Chiusa a Σ 8,28 (16/08) — ventunesima schermata
+
+**6427 · 4458 · 4422 · 4424** contro il kit, delta **−3,64 / −1,55 / −1,55 / −1,55**.
+Blocchi 8×8 **26,22 / 21,11 / 11,15 / 9,87 % → 19,64 / 13,61 / 11,15 / 9,87 %.**
+Cancello: **192 bande su 196 ferme**, e la variazione del totale (+32) coincide alla cifra
+con quella della sola schermata.
+
+| blocco | kit xs · sm · md · lg | Δ |
+|---|---|---|
+| 1 ricerca | 202 · 238 · 248 · 268 | **0 · 0 · 0 · 0** |
+| 2 tracking | 3456 · 2532 · 2572 · 2548 | −2 · −1 · −1 · −1 |
+| 3 multiwrap | 821,64 · 460,55 · 420,55 · 426,55 | −1,64 · −0,55 · −0,55 · −0,55 |
+| 4 link utili | 1314 · 678 · 478 · 478 | **0 · 0 · 0 · 0** |
+
+**Residui, entrambi nominati.** Il blocco 2 è il `text-field`, che rende **92** dove il
+`.form-group` del kit misura **93** (la somma delle sue parti fa 92: label 24 + margine 4 +
+input 40 + padding 24 — il pixel in più è del kit, ×2 a xs dove i due campi si impilano). Il
+blocco 3 è il float: la card è **208,55** nel kit e 208 in Figma, e a xs le tre si sommano.
+
+### Le colonne della pillola: 25 % della riga, non 193 fissi
+
+Il difetto grosso era la **larghezza**, non l'altezza. Figma teneva la colonna
+dell'illustrazione a **193 fissi** a tutte le bande; il kit le dà il **25 %** della riga:
+
+| | riga | `col-sm-9` | `col-sm-3` | immagine |
+|---|---|---|---|---|
+| xs | 380 | 380 | 380 | naturale (193·194·183·183·199) |
+| sm | 694 | 520,5 | 173,5 | scalata a **149,47** (`img-responsive`) |
+| md | 914 | 685,5 | 228,5 | naturale |
+| lg | 1114 | 835,5 | 278,5 | naturale |
+
+Con 193 fissi la colonna di testo usciva **453 a sm** invece di 496,5, e il diff a blocchi
+accendeva tutto ciò che sta a destra. Corretto: a sm **−7,5 punti** di blocchi accesi.
+
+> **Le altezze per pillola non sono uguali, e il residuo che avevo chiamato «stringhe diverse»
+> era questo.** Le cinque illustrazioni del kit hanno cinque misure naturali diverse —
+> 125 · 125 · 124 · 129 · 130 — e a xs, dove l'immagine è impilata sotto il testo, guidano
+> l'altezza: erano esattamente gli **−8 a xs** che avevo attribuito al contenuto. *Un residuo
+> spiegato con «è contenuto» è un residuo di cui non ho ancora trovato la causa.*
+
+> **Il `mb-3` di una colonna non si può mettere sulla riga: si vede solo quando l'altra
+> colonna è più alta.** In CSS l'altezza della riga è `max(colonne)` e il margine sta
+> *dentro* il confronto (`max(128+16, 130) = 144`); mettendolo come `paddingBottom` della
+> riga si somma *dopo* (`max(128,130)+16 = 146`). Con l'illustrazione a 125 le due formule
+> danno lo stesso numero, e il difetto è invisibile su quattro pillole su cinque — salta
+> fuori solo su `riconsegna`, l'unica la cui immagine (130) supera la colonna di testo (128).
+
+### E un pezzo di testo che mancava
+
+Il `<span class="block">` di chiusura della quinta pillola è
+«Ultimo aggiornamento: … Ore 15.10 **Segui la spedizione di ritorno**» — con un link che in
+Figma non c'era. A sm quel pezzo manda la riga a capo e vale i **24** che tenevano aperta la
+banda; a md e lg entra in una riga sola e non si vede. Aggiunto anche il `<strong>` su
+«"destinatario assente"», che il kit ha e Figma no.
+
+> È la terza volta in questa schermata che **un difetto esiste a tutte le bande e produce un
+> numero a una sola**: il peso `fw-semibold` del blocco 4, il `text-align` della riga
+> risultati, e ora questo. La banda dove si vede è quella dove la larghezza è al limite —
+> cioè sm, quasi sempre.

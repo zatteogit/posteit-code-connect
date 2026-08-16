@@ -1,36 +1,30 @@
 # Passaggio di consegne
 
-## Stato al 16/08 (quinto giro) — dove sei, e da dove riparti
+## Stato al 16/08 (sesto giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **534.518,4715**. **20 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **534.550,4715**. **21 schermate chiuse su 50**, tutte ferme.
 
-### In corso: `cerca-spedizioni` — Σ 2265,28 → **40,28**
+### Chiusa: `cerca-spedizioni` — Σ 2265,28 → **8,28**
 
-Delta **−11,64 / −25,55 / −1,55 / −1,55**; blocchi 8×8 **27,21 / 21,70 / 11,64 / 10,26 %**.
-Cancello: **192 bande su 196 ferme**, e la variazione del totale coincide alla cifra con
-quella della sola schermata. Diario:
+Ventunesima schermata. **6427 · 4458 · 4422 · 4424** contro il kit, delta
+**−3,64 / −1,55 / −1,55 / −1,55**; blocchi 8×8 **19,64 / 13,61 / 11,15 / 9,87 %**. Diario:
 [`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
 
-Tutti e quattro i blocchi ricostruiti come il kit. **Il cancello visivo è stato eseguito**, ed
-è lui ad aver trovato le tre cose che contavano: `media-wizard` era la **famiglia sbagliata**
-per la pillola 8 (il kit non la usa in questa pagina), i due `.panel` dell'accordion
-portavano lo stesso padding dove il kit distingue `.panel` da `.panel + .panel`, e **due
-difetti a delta di altezza zero** — la barra di avanzamento gialla invece che blu (il kit la
-colora inline, quindi è editoriale per istanza) e la riga dei risultati non centrata e senza
-il `<strong>`.
+Blocchi 1 e 4 a **delta zero**. I due residui hanno la causa scritta: il `text-field` rende
+92 dove il `.form-group` del kit misura 93 (blocco 2, ×2 a xs), e la card del blocco 3 e'
+208,55 nel kit contro 208 in Figma.
 
-**Cosa resta — tre residui, tutti misurati:**
+**Le sei illustrazioni sono equivalenti di libreria** (direttiva utente): la mappatura sta in
+`SEGNALAZIONE-LIBRARY.md` §9 e nel nome di ogni nodo. Restano da chiedere alla library la
+famiglia `ico-cloud-*` vera, due varianti pubblicate con un nome di scarto e un «consegnato»
+generico che non sia il locker PuntoPoste.
 
-| residuo | bande | causa |
-|---|---|---|
-| pillola 5 **−24** | solo sm | la colonna di testo rende 176 nel kit e 152 in Figma: una riga che va a capo a 520,5 di larghezza e non piu' su |
-| pillola 6 **−1** | tutte | il `text-field` rende 92 dove il kit da' 93 (`label-container` 28 contro 24 + 4 di margine) |
-| pillole 3·4·5 **−8**, float −1,64 | xs | stringhe diverse dal kit, e arrotondamento |
+### La prossima
 
-⚠ **Il 27 % di blocchi accesi a xs e' in gran parte il SEGNAPOSTO**, non un difetto del file:
-cinque riquadri 193×125 dove il kit disegna un'illustrazione piena. Con `ico-cloud-online`
-sono **sei** buchi di libreria su questa pagina sola — `SEGNALAZIONE-LIBRARY.md` §7 e §7-bis.
+`classifica.py --form` mette in testa alla fascia col form, fra le aperte, **`cerca`**
+(Σ 16, −8 a sm e md, causa gia' scritta nel diario) e poi **`assistenza-home`** (Σ 22,28).
+⚠ Eseguire **sempre con `--form`**: senza, l'ordine e' un altro e sembra quello giusto.
 
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**
 

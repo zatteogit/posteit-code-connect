@@ -3291,3 +3291,37 @@ ferme**. Le tre cose che ha trovato non erano nella lista dei residui, ed è que
 > picco 229 dove il kit disegna un'illustrazione piena. Sono **sei** buchi di libreria su
 > questa pagina sola — finché non arrivano, quel numero non scende, e non è un difetto del
 > file.
+
+## `cerca-spedizioni` chiusa a Σ 8,28 (16/08) — la larghezza, e i residui che non erano contenuto
+
+Ventunesima schermata: **6427 · 4458 · 4422 · 4424**, delta −3,64 / −1,55 ×3, blocchi 8×8
+**19,64 / 13,61 / 11,15 / 9,87 %**, 192 bande su 196 ferme. Blocchi 1 e 4 a delta zero; i due
+residui sono il `text-field` (92 contro i 93 del `.form-group`) e il float della card
+(208,55 contro 208). Dettaglio in
+[`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
+
+> **Il `mb-3` di una colonna non si può mettere sulla riga — e si vede solo quando l'ALTRA
+> colonna è più alta.** In CSS l'altezza della riga è `max(colonne)` e il margine sta *dentro*
+> il confronto: `max(128+16, 130) = 144`. Come `paddingBottom` della riga si somma *dopo*:
+> `max(128,130)+16 = 146`. Con l'illustrazione a 125 le due formule danno lo stesso numero, e
+> il difetto è invisibile su quattro pillole su cinque — salta fuori solo su quella la cui
+> immagine (130) supera la colonna di testo (128).
+
+> **Un residuo spiegato con «è contenuto» è un residuo di cui non ho ancora trovato la
+> causa.** Avevo chiuso gli −8 a xs come «stringhe diverse dal kit»: erano le **altezze
+> naturali delle cinque illustrazioni** (125 · 125 · 124 · 129 · 130), che a xs — impilate
+> sotto il testo — guidano la riga. Stessa forma dell'errore già pagato su `cerca-mappa-risultati`
+> («40 in più di contenuto» che erano 42 con una causa precisa).
+
+> **Il difetto grosso era una larghezza, e il diff a blocchi lo diceva mentre le altezze no.**
+> La colonna dell'illustrazione era **193 fissi** a tutte le bande dove il kit le dà il **25 %**
+> della riga (173,5 · 228,5 · 278,5): a sm la colonna di testo usciva 453 invece di 496,5 e
+> tutto ciò che sta a destra era spostato. Corretto: **−7,5 punti** di blocchi accesi a sm, e
+> l'altezza si è mossa solo dove il testo cambiava riga.
+
+> **Tre volte nella stessa schermata un difetto esiste a TUTTE le bande e produce un numero a
+> UNA sola** — il peso `fw-semibold` delle liste, il `text-align` della riga risultati, il
+> pezzo di testo mancante nella quinta pillola. La banda dove si vede è quella dove la
+> larghezza è al limite, cioè **sm quasi sempre**. Corollario operativo: quando un difetto si
+> chiude a una banda, controllare le altre tre *prima* di dichiararlo risolto — e quando una
+> banda sola è fuori, sospettare un difetto che c'è ovunque.
