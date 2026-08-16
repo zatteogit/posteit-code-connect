@@ -1,28 +1,36 @@
 # Passaggio di consegne
 
-## Stato al 16/08 (terzo giro) — dove sei, e da dove riparti
+## Stato al 16/08 (quarto giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **534.588,4715**. **20 schermate chiuse su 50**, tutte ferme.
 
-### In corso: `cerca-spedizioni` — Σ 2265,28 → **956,28**
+### In corso: `cerca-spedizioni` — Σ 2265,28 → **54,81**
 
-Delta **−398,64 / −172,55 / −204,55 / −180,55**. Cancello: **192 bande su 196 ferme**, e la
-variazione del totale (+1309) coincide alla cifra con quella della sola schermata. Diario:
+Delta **+19,36 / −12,55 / +11,45 / +11,45**. Cancello: **192 bande su 196 ferme**, e la
+variazione del totale (+668) coincide alla cifra con quella della sola schermata. Diario:
 [`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
 
-**Chiuse le cinque pillole di tracking**, che erano il pezzo grosso: rendono **270** a md e lg
-(il kit al pixel) e **407 · 407 · 407 · 407 · 431** a xs contro 407 · 407 · 406 · 411 · 436 — i
-residui sono differenze di **contenuto**, non di modello. I cinque difetti misurati sono
-diventati cinque scritture, tutte con la causa nel nome del nodo (tabella nel diario).
+**Blocchi 1, 3 e 4 a delta zero** (residuo di float). **Blocco 2 ricostruito** come le due
+`.row.row-space` del kit: Figma ne aveva una sola, con un `gap 16` piatto al posto del
+`margin-bottom` delle pillole (16·24·32·32) e le ultime tre pillole a tutta banda invece che
+in `col-md-10 col-md-push-1`.
 
-⚠ Il **segnaposto dell'illustrazione** e' ora alla scatola giusta (193×125) ma resta un
-segnaposto: buco di library confermato e documentato in `SEGNALAZIONE-LIBRARY.md` §7.
+**Cosa resta — quattro residui, ognuno con la causa gia' scritta**, e i primi due chiedono di
+misurare **gli altri consumatori** dei componenti condivisi prima di toccarli:
 
-**Cosa resta**: il resto del blocco 2 (−119 / −132 / −204 / −180) — cioe' le pillole 6, 7 e 8,
-che hanno **forme diverse fra loro** e vanno aperte una per una, piu' il `p.fs-large` e gli
-stacchi delle due `.row`; il blocco 3 (−271,64 / −24,55 / −16,55 / −16,55); e il blocco 4
-(−8 / −16 / **+16** / **+16**), che **cambia segno** fra sm e md.
+| residuo | bande | causa |
+|---|---|---|
+| pillola 7 **+3** | tutte | il primo `.panel` porta il padding di `.panel + .panel`, che nel kit ha solo il secondo — e' di `.building-blocks/accordion/item`, **condiviso** |
+| pillola 8 **+10** (sm·md·lg), **+28** (xs) | tutte | l'illustrazione `Risparmia tempo` e' 200×140 dove il kit rende l'`<img>` a 200×120, e la colonna di testo del wizard e' 100 contro 130 — e' `media-wizard`, **condiviso** |
+| pillola 5 **−24** | solo sm | la riga centrale rende 192 nel kit e 168 in Figma: contenuto che va a capo a 720 e non a 940 |
+| pillole 3·4·5 **−8**, float −1,64 | xs | stringhe diverse dal kit, e arrotondamento |
+
+Poi: **cancello visivo** (`tools/gate/scatta_pagine.mjs --fermo` + `tools/gate/blocchi.py`),
+che qui non e' ancora stato eseguito.
+
+⚠ Il **segnaposto dell'illustrazione** delle pillole di tracking e' alla scatola giusta
+(193×125) ma resta un segnaposto: buco di library documentato in `SEGNALAZIONE-LIBRARY.md` §7.
 
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**
 
