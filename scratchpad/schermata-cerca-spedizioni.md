@@ -399,3 +399,36 @@ E il **28 % / 22 % di blocchi accesi a xs e sm è in gran parte il segnaposto**:
 illustrazioni di tracking sono cinque riquadri 193×125 con picco 229 in un punto dove il kit
 disegna un'illustrazione piena. Con `ico-cloud-online` sono **sei** buchi di libreria su questa
 pagina sola (`SEGNALAZIONE-LIBRARY.md` §7 e §7-bis).
+
+## Le sei illustrazioni, sostituite con equivalenti di libreria (16/08)
+
+Direttiva dell'utente: **quando l'asset esatto non si trova, si usa un'illustrazione
+equivalente della library, alla stessa dimensione.** Eseguito su tutte e sei, ×4 bande = **24
+istanze**, tutte `remote: true`, nessuna ghost. **Altezze invariate alla cifra**
+(6419 · 4434 · 4422 · 4424): la scatola è rimasta quella del kit, cambia solo il disegno.
+
+Blocchi 8×8 **27,21 / 21,70 / 11,64 / 10,26 % → 26,22 / 21,11 / 11,15 / 9,87 %.**
+
+> **E prima di tutto una correzione: le illustrazioni c'erano.** Avevo dichiarato il buco
+> sulla base di `search_design_system`, interrogato quattro volte con chiavi diverse: rispondeva
+> sempre due risultati irrilevanti. **Camminando la pagina `🔸 Illustrazioni Web` ci sono sette
+> set `Hero/*` con oltre 150 illustrazioni, tutte 200×120** — la scatola del kit.
+> *Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova*, ed è
+> la stessa regola del `forcePseudoState` pagata su un altro strumento. Una ricerca semantica
+> che risponde **qualcosa** è più insidiosa di una che fallisce: il risultato irrilevante si
+> legge come «il meglio che c'è». Il controllo costa una chiamata — **enumerare, non cercare**.
+
+Mappatura in `SEGNALAZIONE-LIBRARY.md` §9, e scritta anche **nel nome di ogni nodo**
+(`ico-cloud-tracking-in-consegna → ConsegnaPortalettere (equivalente di libreria)`) così è
+auditabile e si cambia in un click.
+
+> **Il guadagno sui blocchi è piccolo, ed è previsto.** Un'equivalente *è* un disegno diverso:
+> accende blocchi per costruzione. Il diff a blocchi scende di un punto perché la famiglia
+> grafica della library non ha la nuvola azzurra e ha la figura più piccola nella scatola. Il
+> numero che conta qui non è la percentuale: è che **le 196 altezze non si sono mosse** — la
+> sostituzione è stata a geometria invariata — e che la pagina ora si legge come il kit.
+
+> **L'ordine dei figli di un COMPONENT_SET non è l'ordine visivo.** Ho letto un foglio di
+> contatto del set e ho abbinato le celle all'ordine di `children`: due mappature su cinque
+> erano sbagliate, e me ne sono accorto solo perché ho ri-screenshottato le singole varianti.
+> Si ordina per `(y, x)` — costa una riga e rende il foglio di contatto indicizzabile.

@@ -47,13 +47,20 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   icone (`Icone Web`, 146; `Icone App`) sia le illustrazioni (`Illustrazioni Web`,
   `Illustrazioni APP`, `Illustrazioni Cross`, `Assets`, `Loghi`). In questo file devono
   arrivare come **istanze di main remoti** (`remote: true`), mai ricostruite o incollate.
-  Se il kit usa qualcosa che la library non ha — succede: `business-account.svg` di
-  `login.shtml` è un `<img>` one-off fuori dallo sprite — la risposta non è importarlo ma
-  **segnalare il buco a chi possiede la library**, e nel frattempo usare un segnaposto
-  **che si dichiari tale** (`dettaglio/000a-placeholder-c`). Un glifo plausibile ma
-  sbagliato nasconde la lacuna; un segnaposto la tiene visibile. Corollario per gli script:
-  una guardia che scrive un'icona o un'illustrazione deve **rifiutarsi se il componente
-  scelto non è `remote`**.
+  Corollario per gli script: una guardia che scrive un'icona o un'illustrazione deve
+  **rifiutarsi se il componente scelto non è `remote`**.
+- **Quando l'asset esatto non c'è, si usa un'EQUIVALENTE della library, alla stessa
+  dimensione** (direttiva utente, 16/08 — sostituisce il segnaposto come default). Il
+  segnaposto dichiarato (`dettaglio/000a-placeholder-c`) resta solo per ciò che non ha
+  nessuna equivalente ragionevole. Tre obblighi che restano:
+  1. **la scatola è quella del kit**, non quella dell'asset — l'equivalente si ridimensiona,
+     non si lascia alla sua misura naturale;
+  2. **la scelta si scrive nel nome del nodo**, nella forma `<asset del kit> → <variante di
+     library> (equivalente di libreria)`, così è auditabile e si cambia in un click;
+  3. **la segnalazione resta aperta**: `SEGNALAZIONE-LIBRARY.md` continua a chiedere l'asset
+     vero. *Un'equivalente rende la pagina leggibile, non colma il buco* — e senza la voce
+     scritta il buco diventa invisibile, che è esattamente ciò che la regola del segnaposto
+     evitava.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
 - Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
   «distinti per ambito» vuol dire **un asse `area`, non un componente per

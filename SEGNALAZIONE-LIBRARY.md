@@ -68,8 +68,8 @@ file.**
 | **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
-| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **riverificata il 16/08: la pista era negativa, il buco è confermato** — v. §7 |
-| **`ico-cloud-online`** (200×120) | `cerca-spedizioni` | ✅ **aperta il 16/08** — v. §7-bis |
+| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | 🔄 **equivalenti di libreria in uso dal 16/08** — v. §7 e §9 |
+| **`ico-cloud-online`** (200×120) | `cerca-spedizioni` | 🔄 **equivalente di libreria in uso dal 16/08** — v. §7-bis e §9 |
 
 ---
 
@@ -187,3 +187,44 @@ per banda.
 **Chiesto a chi possiede la library**: `ico-cloud-online` (200×120, `@2x`), insieme alle cinque
 di tracking del §7.
 
+
+## 9. Correzione: le illustrazioni c'erano, ed era la ricerca a non trovarle (16/08)
+
+⚠ **§7 e §7-bis vanno letti con questa in mano.** Avevo dichiarato `ico-cloud-tracking-*` e
+`ico-cloud-online` «assenti in libreria» sulla base di `search_design_system`, interrogato
+quattro volte con chiavi diverse: rispondeva sempre due risultati irrilevanti (un
+`Badge-80x80` e una card di un'altra library). **Camminando la pagina `🔸 Illustrazioni Web`
+del file `wh4cIS4loTocyflgpCl1ce` ci sono 22 set**, fra cui sette `Hero/*` con
+**oltre 150 illustrazioni, tutte 200×120** — la scatola del kit.
+
+> **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova.**
+> La regola era già scritta nel diario (il `forcePseudoState` che non attiva `:hover`) e l'ho
+> ripagata su un altro strumento: una ricerca semantica che risponde *qualcosa* è più
+> insidiosa di una che fallisce, perché il risultato irrilevante si legge come «il meglio che
+> c'è». Il controllo che discrimina costa una chiamata: **enumerare**, non cercare.
+
+### Cosa resta davvero da chiedere
+
+Le sei illustrazioni **esatte** del kit non ci sono: la library ha un'altra famiglia grafica
+(niente nuvola azzurra di sfondo, palette con i pacchi gialli invece che kraft, figura più
+piccola dentro la scatola). Su direttiva dell'utente sono state usate le **equivalenti**, con
+la scelta scritta nel nome del nodo:
+
+| asset del kit | equivalente di libreria | criterio |
+|---|---|---|
+| `ico-cloud-tracking-in-consegna` | `Hero/Corrispondenza e Spedizioni · ConsegnaPortalettere` | nome e soggetto coincidono |
+| `ico-cloud-tracking-in-transito` | `… · Tavola disegno 470 copia 14` (scooter del corriere) | l'unico mezzo in movimento del set |
+| `ico-cloud-tracking-presa-in-carico` | `… · PreparaSpedizione` | la spedizione presa in carico |
+| `ico-cloud-tracking-consegnata` | `… · PPdaTeRiceviOggettoConsegnato` | è lo stato «consegnato» nel vocabolario della library |
+| `ico-cloud-tracking-riconsegna` | `Hero/Servizi al Cittadino e Assistenza · Reclami` | l'unico stato «qualcosa da risolvere» |
+| `ico-cloud-online` | `Hero/Cross · PartecipaAlSondaggio` | **corrisponde all'`alt` del kit**, parola per parola |
+
+⚠ **Da segnalare comunque, e sono tre cose diverse.**
+1. Le sei illustrazioni **della famiglia `ico-cloud-*`** (nuvola azzurra) non sono in library:
+   o si consegnano, o si dichiara che la famiglia è deprecata e il kit va allineato.
+2. **Due varianti pubblicate hanno un nome di scarto**: `Tavola disegno 470 copia 14` e
+   `Tavola disegno 468 copia 15` in `Hero/Corrispondenza e Spedizioni`. Sono illustrazioni
+   vere e usabili, ma con quel nome non le trova nessuno — ed è anche il motivo per cui una
+   di loro è finita in uso qui senza poterla citare per quello che rappresenta.
+3. `PPdaTeRiceviOggettoConsegnato` rende un **locker PuntoPoste**, cioè una modalità di
+   consegna specifica: se serve un «consegnato» generico, in library non c'è.
