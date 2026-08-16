@@ -5,6 +5,24 @@
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
 checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
 
+### Aperta: `cerca-spedizioni` — Σ **2265,28**
+
+Scelta da `classifica.py --form` sulla base rigenerata (checksum **532.293,4715**, nulla mosso
+dalla chiusura di `bacheca`). Delta **−1203,64 / −356,55 / −364,55 / −340,55**. Diario con la
+scomposizione completa:
+[`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
+
+Quattro blocchi, struttura giusta, aritmetica che chiude a tutte e quattro le bande. **Il
+blocco 1 e' gia' a delta 0**; il **blocco 2 (tracking) vale l'80 %** ed e' sceso fino alla
+singola pillola: **le prime cinque `main-pills` sono corte di 32 esatti da sm in su** — cinque
+per 32 fa 160, cioe' quasi tutto il delta di lg. *Un delta identico su cinque elementi
+consecutivi e' un difetto solo, non cinque.* A xs il regime cambia (le stesse pillole passano
+da 270 a 407-436, cioe' rifluiscono) e va misurato a parte.
+
+Restano da misurare, prima di toccare: l'altezza kit del `p.fs-large` che apre il blocco, la
+composizione interna di UNA pillola corta, e i blocchi 3 e 4 — dove il 4 **cambia segno** fra
+sm e md (−16 → +16), la firma consueta di un riflusso modellato alla banda sbagliata.
+
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**
 
 Ventesima schermata. **1163,91 · 1177,48 · 984,84 · 996,84** contro il kit, cioè residui
