@@ -3192,3 +3192,49 @@ Il `.collapse` chiuso rende **1** (il `min-height` della `.col-*`). Il bottone �
 searchbar (sì, un panorama) e `025a-search-m` sul bottone; quella d'azione del tile è
 `001b-arrow-forward-m`. Gli addon del tile sono `align-content-start align-content-md-center`:
 in alto sotto 992, centrati da md.
+
+## `col-xs-*` galleggia sempre, `col-sm-*` no — e da lì dipende quanto vale un margine (16/08)
+
+`cerca-spedizioni` da Σ 2265 a **Σ 54,81**: blocchi 1, 3 e 4 a delta zero (residuo di float),
+blocco 2 ricostruito. Cancello: **192 bande su 196 ferme**, e la variazione del totale
+coincide alla cifra con quella della sola schermata. Dettaglio in
+[`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
+
+Fatti del kit da non ri-derivare. `.row-fix` porta un `margin-bottom` **negativo** pari al
+`margin-bottom` del blocco che lo contiene (−16 · −24 · −32 · −32): **si annullano**, e il
+contributo del blocco al flusso è la pura altezza della riga — quindi in Figma quel blocco
+**non ha padding proprio**. `.row-space` ha `margin-top` 16 · 16 · 24 · 24
+(`component/main/row-space/margin-top`). `.panel-group` ha il `margin-bottom: 20` di
+Bootstrap. `.fw-semibold` è `font-weight: 600 !important` (`core.css:392`).
+
+> **`col-xs-*` galleggia a TUTTE le larghezze, `col-sm-*` solo da 768 — e lo stesso paio di
+> margini collassa o si somma a seconda di quale prefisso ha la cella.** Nella stessa pagina,
+> a un centimetro di distanza: la cella `col-sm-12` del `p.fs-large` rende **56 a xs** (il
+> `margin-bottom: 8` del `<p>` esce e collassa col `mb-3` della cella, max = 16) e **36 da
+> sm** (galleggia, l'8 resta dentro, 8 + 16 = 24); la cella `col-xs-12` dell'`h2` del wizard
+> rende **44 a tutte e quattro** le bande, e i suoi 8 si sommano sempre all'`mt-4`. Chi guarda
+> il *valore* non può distinguere i due casi: lo dice **il prefisso della classe**.
+
+> **Un `gap` piatto non è un'approssimazione di un margine: è un modello diverso, e si paga
+> in metà della spaziatura del blocco.** I 16 di Figma erano giusti dopo il `p.fs-large`
+> (`mb-3`) e sbagliati fra le otto pillole, dove il kit dà il `margin-bottom` di `.main-pills`
+> (16 · 24 · 32 · 32): 168 pixel su 320 a lg. *Un `itemSpacing` regge una sola ancora; quando
+> in un contenitore ne convivono due, il portatore è la cella.*
+
+> **Un peso sbagliato non si vede dove non fa andare a capo.** Le 120 voci di lista del blocco
+> 4 erano `body/medium/regular` sotto una `ul` che si chiama `ul.list-arrow.fw-semibold`. A xs
+> e a lg il testo ha 342 e 314 pixel e **nessuna voce cambia riga**: il difetto non produce un
+> solo pixel su tre bande su quattro. A sm ne ha 150, «Promozioni e sconti» va a capo nel kit
+> e non in Figma, e due voci × 24 fanno esattamente il residuo della banda. *L'ancora era nel
+> nome del nodo e il testo non la seguiva: l'incoerenza era leggibile senza il kit.*
+
+> **`layoutMode`, `minWidth` e `maxWidth` SI SCRIVONO sul contenuto autorato di uno slot di
+> pagina.** La nota «non sovrascrivibile su un figlio d'istanza» vale per la *struttura
+> interna* di un'istanza; i frame di pagina sono istanze di `layout/page-shell`, quindi il
+> loro contenuto ha un percorso `I…;…` **e resta di pagina**. Verificato con un esperimento —
+> scrivere, rileggere in chiamata pulita, ripristinare — non dedotto dal percorso.
+
+> **Il conteggio delle righe di una colonna non verifica la tavola: la verifica è che le
+> QUATTRO colonne siano alte uguale.** Un delta che va a capo allunga una colonna sola, e
+> `1484 = 53 × 28` su tutte e quattro è la prova che nessuna è andata a capo — a differenza
+> del conteggio dei `\n`, che il metodo conserva per costruzione.

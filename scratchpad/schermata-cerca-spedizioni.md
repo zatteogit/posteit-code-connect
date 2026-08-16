@@ -246,3 +246,81 @@ altezza della riga. Figma invece dava al blocco un `paddingBottom: 40` — tolto
 
 Solo il **blocco 2**: −119 · −132 · −204 · −180. Le tre pillole rimaste (6 · 7 · 8), il
 `p.fs-large` che apre il blocco e gli stacchi delle due `.row.row-space`.
+
+## Il blocco 2, ricostruito come le due righe del kit (16/08) — Σ 638,28 → 54,81
+
+Delta **−120,64 / −132,55 / −204,55 / −180,55 → +19,36 / −12,55 / +11,45 / +11,45**.
+Cancello: **192 bande su 196 ferme**, e la variazione del totale (**+668**) coincide alla
+cifra con quella della sola `cerca-spedizioni`.
+
+### La struttura: Figma aveva UNA riga dove il kit ne ha due
+
+Il kit dà a `#main` **due** `.row.row-space`, ognuna col suo `margin-top` (16·16·24·24), e
+dentro ognuna una `.row` di celle `col-sm-12`; la seconda riga vive in una
+`col-md-10.col-md-push-1`. In Figma c'era **un frame solo** con `paddingTop` giusto, `gap 16`
+piatto e le otto pillole a tutta larghezza. Ricostruito com'è il kit:
+
+```
+Contenuto
+├ row.row-space (1)   pt = component/main/row-space/margin-top
+│   └ col-sm-12 > .row
+│       ├ col-sm-12.fs-large.mb-3   pb = component/main/paragraph/cell-margin-bottom
+│       └ col-sm-12 ×5              pb = component/main/pills/padding-bottom
+└ row.row-space (2)   pt = idem   pl = tech/grid/width/container/col-md-push-1
+    └ col-md-10.col-md-push-1 > .row   maxWidth = tech/grid/width/content/col-md-10
+        └ col-sm-12 ×3              pb = component/main/pills/padding-bottom
+```
+
+> **Un `gap` piatto non è un'approssimazione del margine: è un modello diverso.** I 16 di
+> Figma erano giusti solo dopo il `p.fs-large` (`mb-3`) e sbagliati fra le pillole, dove il
+> kit dà il `margin-bottom` di `.main-pills` — 16·24·32·32. La differenza vale **168 su 320**
+> a lg, cioè metà della spaziatura del blocco. *Un `itemSpacing` solo può reggere una sola
+> ancora: quando in un contenitore ce ne sono due, la cella è il portatore.*
+
+> **Le larghezze erano sbagliate e non si vedevano nell'altezza.** Le ultime tre pillole
+> rendevano a tutta banda (940 · 1140) dove il kit le mette in `col-md-10 col-md-push-1`
+> (779,33 · 946). Le due variabili esistevano già — create per `banner` — e sono l'unica
+> forma corretta: `maxWidth` su una colonna `FILL`, mai una larghezza fissa.
+
+### Tre margini che collassano, e tre carrier nuovi
+
+| dove | kit | portatore |
+|---|---|---|
+| cella del `p.fs-large` | `mb-3` (16) + `p { margin-bottom: 8 }` | **`component/main/paragraph/cell-margin-bottom`** 16·24·24·24 |
+| `h2` ⇄ lista nella pillola 4 | due margini da 8 | `component/main-pills/collection-link/heading-gap` 8·8·16·16 |
+| `.panel-group` della pillola 7 | 20 di Bootstrap | **`component/accordion/group/margin-bottom`** 20 |
+
+> **La stessa coppia di margini vale 16 o 24 a seconda che la cella galleggi.** A xs la
+> `col-sm-12` non galleggia: il margine del `<p>` esce e **collassa** col `mb-3` della cella
+> — max(8,16) = 16. Da sm galleggia, l'8 resta dentro e si **somma** — 24. Misurato: la cella
+> rende **56 a xs** (due righe, nessun 8) e **36 da sm** (28 + 8). È lo stesso meccanismo del
+> `heading-gap`, in un terzo punto della stessa pagina.
+
+### Le pillole 6, 7 e 8
+
+- **Pillola 6** ricostruita nelle due colonne del kit (`box-editable-area.mb-4` + `form`), e
+  i due campi **impilati a xs** con `WRAP` + `minWidth` (`col-sm-6` è metà solo da sm). E il
+  campo era **20 troppo alto**: portava `has-supporting-text = true` dove il kit non ha nessun
+  testo di supporto. Da 396 a **392** contro i 393 del kit.
+- **Pillola 7**: `itemSpacing 16` → l'`h2` ha il suo margine (wrapper `col-xs-12 (h2)`,
+  pb 8) e il `.panel-group` il suo (pb 20). +12 per banda.
+- **Pillola 8**: stacco `h2` ⇄ wizard **32** e non 24 — è `mb-3` dell'`h2` (8) **più**
+  `mt-4` della riga (24), e qui **non collassano** perché `col-xs-12` galleggia a *tutte* le
+  bande. +8 per banda.
+
+> **`col-xs-*` galleggia sempre, `col-sm-*` solo da 768.** È la ragione per cui lo stesso
+> paio di margini collassa nella pillola 6 e si somma nella 8, nella stessa pagina e a un
+> centimetro di distanza. Chi guarda il valore non lo può sapere: lo dice **il prefisso della
+> classe**.
+
+## I quattro residui, ognuno con la causa scritta
+
+| residuo | bande | causa |
+|---|---|---|
+| **pillola 7 +3** | tutte e quattro | il **primo** `.panel` porta il padding di `.panel + .panel` (1,008 + 2), che nel kit ha solo il secondo — è dell'item `.building-blocks/accordion/item` **condiviso**, non della pagina |
+| **pillola 8 +10 (sm·md·lg), +28 (xs)** | tutte | l'illustrazione `Risparmia tempo` è un'istanza remota **200×140** dove il kit rende l'`<img>` a **200×120**, e la colonna di testo del wizard è 100 contro 130 (lg) e 138 contro 146 (xs) — è `media-wizard`, condiviso |
+| **pillola 5 −24** | solo sm | la riga centrale rende 192 nel kit e 168 in Figma: contenuto che va a capo a 720 e non a 940 |
+| **pillole 3·4·5 −8, float −1,64** | xs | stringhe diverse dal kit e arrotondamento dei float |
+
+Le prime due chiedono di misurare **gli altri consumatori** dei due componenti condivisi
+prima di toccarli: sono 3 e 10 pixel, e correggerli sulla main sposta pagine già chiuse.
