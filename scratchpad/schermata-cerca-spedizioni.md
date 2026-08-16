@@ -170,3 +170,79 @@ Le tre pillole restanti hanno **forme diverse** fra loro e da quelle di tracking
 sesta è due `col-sm-12` di 134+177 a lg e 260+270 a xs; la settima non ha colonne a quel
 livello; l'ottava ha una `col-xs-12` da 44), quindi vanno aperte una per una. Il blocco 4
 **cambia segno** fra sm e md, la firma consueta di un riflusso modellato alla banda sbagliata.
+
+## I blocchi 3 e 4 chiusi (16/08) — Σ 956,28 → 638,28
+
+Delta **−398,64 / −172,55 / −204,55 / −180,55 → −120,64 / −132,55 / −204,55 / −180,55**.
+Cancello: **194 bande su 196 ferme**, e le due mosse sono `cerca-spedizioni` stessa.
+
+| blocco | kit xs · sm · md · lg | Figma dopo | Δ |
+|---|---|---|---|
+| 1 ricerca | 202 · 238 · 248 · 268 | idem | **0** |
+| 2 tracking | 3456 · 2532 · 2572 · 2548 | 3337 · 2400 · 2368 · 2368 | −119 · −132 · −204 · −180 |
+| 3 multiwrap | 821,64 · 460,55 · 420,55 · 426,55 | 820 · 460 · 420 · 426 | **−1,64 · −0,55 · −0,55 · −0,55** |
+| 4 link utili | 1314 · 678 · 478 · 478 | idem | **0 · 0 · 0 · 0** |
+
+I residui del blocco 3 sono i float: la card è 208,55 nel kit e 208 in Figma, e a xs le tre
+si sommano (−1,64).
+
+### Blocco 3: due difetti, e il secondo era una scatola congelata
+
+- **Il titolo era corto di 8 a tutte e quattro le bande.** `h2.content-heading` porta
+  `margin-bottom: 8`; a xs la `col-sm-12` non galleggia e il margine esce nella `.row`, da sm
+  galleggia e resta dentro la colonna — ma il blocco misura 8 in più in entrambi i regimi.
+  Portato come `paddingBottom` del `Contenuto`, legato a
+  `component/main/heading/margin-bottom` (8·8·8·8, esisteva già). Titolo ora
+  **76 · 76 · 76 · 82**, il kit al pixel.
+- **La riga delle card a xs era `FIXED` a 434** con `itemSpacing 24`, dove il kit dà **16**
+  (il `margin-bottom` di `.panel-cards` a xs). Sbloccata (`counterAxisSizingMode = 'AUTO'`) e
+  legato il `counterAxisSpacing` a `component/card/margin-bottom`: **434 → 672**.
+
+> **Il gap fra due card impilate è il loro margine, non il gutter.** Lo stesso nodo porta 24
+> a lg — dove le tre card stanno affiancate e il 24 è il **gutter di Bootstrap** — e 16 a xs,
+> dove sono impilate e il 16 è il `margin-bottom` della card. Due valori sullo stesso campo
+> con **due ancore diverse**: chi copia il valore da una banda all'altra sbaglia sempre una
+> delle due.
+
+### Blocco 4: il margine che si annulla, e il peso che si vede a una banda sola
+
+Il `.row-fix` porta `margin-bottom` **−16 · −24 · −32 · −32**, cioè esattamente l'opposto del
+`margin-bottom` del blocco: **si annullano**, e il contributo del blocco al flusso è la pura
+altezza della riga. Figma invece dava al blocco un `paddingBottom: 40` — tolto.
+
+| difetto | portatore |
+|---|---|
+| il blocco portava 40 di padding proprio | `paddingBottom = 0`: il `row-fix` annulla il margine di sezione |
+| mancava il `margin-bottom` delle pillole | `paddingBottom` della riga → `component/main/pills/padding-bottom` (16·24·32·32) |
+| a xs le tre pillole restavano affiancate a 114 | `layoutWrap: WRAP` + `minWidth` 390 / `maxWidth` legato a `tech/grid/width/content/col-12`, come le card del blocco 3 |
+| stacco h2 ⇄ lista: 24 invece di 8/16 | nuova `component/main-pills/collection-link/heading-gap` (8·8·16·16) |
+| le voci rendevano **Regular** dove il kit dà **600** | stile `body/medium/semibold` sui 120 TEXT |
+
+> **`layoutMode` SI SCRIVE sul contenuto autorato di uno slot di pagina.** La nota in
+> `CLAUDE.md` («non è sovrascrivibile su un figlio d'istanza, e non lo dice») vale per la
+> struttura interna di un'istanza; questi nodi hanno un percorso `I…;…` perché il frame di
+> pagina *è* un'istanza di `layout/page-shell`, ma il contenuto dello slot è di pagina e
+> accetta `layoutMode`, `minWidth` e `maxWidth`. Provato e verificato in chiamata pulita —
+> poi rimesso `HORIZONTAL + WRAP + minWidth`, che è la ricetta del file e quella che il
+> gemello del blocco 3 usa già.
+
+> **Lo stesso stacco vale 8 o 16 a seconda che la colonna galleggi.** L'`h2` ha
+> `margin-bottom: 8` e la `ul` `margin-top: 8`, in due `col-md-12` diverse: sotto 992 la
+> colonna non galleggia, i due margini escono e **collassano** a 8; da md galleggia e
+> **si sommano** a 16. È lo stesso meccanismo della `col-sm-9` del blocco 2, e la rampa
+> risultante (8·8·16·16) coincide col numero di `utility/spacing/2-md-3` — che però è la
+> coppia di classi `mt-2 mt-md-3` e qui non c'è nessuna utility: **due ancore diverse restano
+> due token.**
+
+> **Un peso sbagliato non si vede dove non fa andare a capo.** I 120 TEXT erano
+> `body/medium/regular` dove la `ul` dichiara `.fw-semibold` (`core.css:392`,
+> `font-weight: 600 !important`). A lg il testo ha 314px e a xs 342: nessuna voce cambia riga,
+> e il difetto **non produce un solo pixel**. A sm ne ha 150, e «Promozioni e sconti» va a capo
+> nel kit e non in Figma: **due voci × 24 × una riga = −48**, cioè tutto il residuo della banda.
+> *Il nome del nodo dichiarava l'ancora — `ul.list-arrow.fw-semibold` — e il testo non la
+> seguiva: l'incoerenza era leggibile senza il kit.*
+
+## Cosa resta
+
+Solo il **blocco 2**: −119 · −132 · −204 · −180. Le tre pillole rimaste (6 · 7 · 8), il
+`p.fs-large` che apre il blocco e gli stacchi delle due `.row.row-space`.
