@@ -2998,3 +2998,30 @@ Aperte e nominate: `.h4.content-heading` di `profilo` (4 nodi su `heading/large`
 11** del kit (la mappa dei pin è stata ricostruita per nome e risultava già corretta);
 `cerca` ne ha 3 contro 4, ma il mancante è `content mb-3 sr-only`, invisibile, e **non è un
 difetto**.
+
+## La quarta rampa di `.content-heading`, e un peso che non si presta (16/08)
+
+`.h4.content-heading` (solo `profilo`) è la **quarta** rampa della stessa classe, e sono tutte
+diverse: sola `.content-heading` **24·24·24·28**; con `.h1` **28·28·36·48**; con `.h4`
+**20·20·20·28** / interlinea **28·28·28·42** / spaziatura `normal` → **0,19**, peso **600**.
+Misurata dal DOM su `profilo` alle quattro bande. A lg vince `/* Pop - cross */`
+(`core.css:14377`) su `.h4` per **ordine di sorgente a pari specificità** (entrambe 0,1,0).
+
+Costruite `component/section/heading-h4/{font-size,line-height,letter-spacing}` + lo stile
+**`component/section/heading-h4`**. Cancello: **−18 esatti**, tutti su `profilo`
+(−8 a xs·sm·md, **+6 a lg**), nessun'altra pagina si muove.
+
+> **Un token di peso che ha il valore giusto può avere il ruolo sbagliato.**
+> `typography/heading/weight/extrasmall` è semibold come serve qui, ma **descrive la fascia
+> 16/20**: riusarlo rende falsa la sua descrizione. Creato `typography/heading/weight/h4`, che
+> aliasa lo stesso primitivo. È la regola già scritta per `component/header/slim/label` — due
+> ancore diverse che convergono sullo stesso numero restano due token.
+
+> **E la voce di backlog diceva il difetto sbagliato**: avevo scritto «quei 4 nodi portano
+> `heading/large`, sbagliati di 8/14 a xs·sm·md». Portavano **`heading/medium`** (24/36), quindi
+> l'errore era 4/8 sotto lg **e anche 4/6 a lg**, dove il pop non arriva perché il blocco di
+> `profilo` non è pop. *Terza volta in questa sessione che una voce ri-misurata cambia causa: la
+> lista si scrive per ricordare dove guardare, non cosa è vero.*
+
+⚠ **I sei stili `heading/*` sono tutti senza descrizione**, quindi nessuna delle loro rampe è
+falsificabile contro il kit. `heading/small` è 20/**30** e non copre `.h4` (20/28).
