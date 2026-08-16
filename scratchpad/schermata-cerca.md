@@ -210,3 +210,37 @@ consumatore che non era stato corretto.
 > sul counter axis di una riga orizzontale (= stirati in altezza); spostate in una colonna
 > verticale, `FILL` è diventato «dividetevi l'altezza» e sono collassate a 20 ciascuna, con la
 > lista a 100. Vanno rimesse a `HUG` **dopo** lo spostamento.
+
+## Il `+` dell'accordion nel piede (16/08) — rilievo dell'utente
+
+Il marker era **2px più in alto e 2px più vicino all'etichetta** del kit. Misurato campionando
+le colonne di inchiostro sulla riga «Lorem ipsum» a sm, in coordinate **relative
+all'etichetta** — perché il blocco del piede in Figma sta 1px più a sinistra, e in coordinate
+assolute i due errori si confondono:
+
+| | asta del `+` | etichetta | Δ |
+|---|---|---|---|
+| kit | x 34,5 · top **1193** | x 50 | **−15,5** |
+| Figma prima | x 35,5 · top **1191** | x 49 | **−13,5** |
+| Figma dopo | x 33,5 · top **1193** | x 49 | **−15,5** ✓ |
+
+Nel kit il `+` è un `::after` — `font-size: 30`, `line-height: 12`, `top: 6`, `left: 0` dentro
+un `padding-left: 24` (`core.css:10691` con l'override del piede: `left` invece di `right`,
+nero invece di blu). In Figma è un'istanza remota `dettaglio/019a-plus-m` 24×24 in
+`layoutPositioning: ABSOLUTE`, che era a `(0,0)`: portata a **`(−2, +2)`** sulle **due sole
+varianti** del set `Footer` che hanno l'accordion (`area=pubblica`, `breakpoint=xs` e `sm`),
+5 marker ciascuna. Il toggle non ritaglia, quindi la `x` negativa è sicura.
+
+Cancello: **196 altezze identiche alla cifra** — spostare un figlio assoluto non tocca
+l'impaginazione, ed è il motivo per cui questo difetto era sopravvissuto a ogni giro.
+
+> **Un rilevatore che cerca «una barra orizzontale di N pixel» trova anche il logo.** La
+> prima verifica automatica su una seconda pagina diceva «allineato, dx identico su entrambi
+> i lati»: aveva agganciato la riga dei social, non un accordion. Il controllo che ha
+> discriminato è stato **guardare il ritaglio**, che mostrava due righe diverse. *Un
+> rilevatore geometrico senza un'ancora semantica misura l'oggetto sbagliato senza fallire.*
+
+> **In coordinate assolute i due difetti si sommavano e si mascheravano**: il blocco del piede
+> in Figma sta 1px a sinistra (sub-pixel del contenitore), quindi il `+` sembrava sbagliato di
+> 1 invece che di 2. È la stessa lezione della sagoma di `mode-reverse`: *verificare in
+> coordinate relative separa due difetti invece di sommarli.*
