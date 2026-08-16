@@ -118,3 +118,43 @@ rendere `pop` anche i 91 blocchi che il kit lascia normali.
   join per testo non può essere l'unico.
 - **`brand`** ha lasciato +366 a sm di geometria stantia sciolta. Non è un difetto nuovo: è
   quello vecchio che è diventato visibile.
+
+## Correzione al censimento (16/08): un blocco commentato non è un blocco
+
+Andando a costruire il blocco che «mancava» a `landing` (10 in Figma contro 11 nel kit) si è
+scoperto che **a sbagliare era il censimento, non Figma**: il kit commenta via interi blocchi,
+e il primo conteggio li contava.
+
+| | prima | dopo |
+|---|---|---|
+| blocchi `main > .content` | 213 | **210** |
+| di cui pop | 122 | **121** |
+| pagine che cambiano | — | `home` 10→9, `landing` 11→10, `premium` 11→10 |
+
+Con il conteggio giusto, **`landing` e `premium` combaciano con Figma voce per voce**. Resta
+`home`: il kit ne rende **9**, Figma ne ha **10** — quello in più è
+`content (Servizi in evidenza)`, che nel kit è dentro `<!-- ... -->` (`content display-pop mb-0`).
+
+Il censimento è ora uno strumento, `tools/gate/censimento_display_pop.py`, con le due trappole
+scritte in testa: `.content` veste anche testata e piede (fuori da `<main>`), e i commenti vanno
+tolti **risparmiando la direttiva SSI**, che è a sua volta un commento (`<!--#include ... -->`).
+
+> **La firma di un censimento sbagliato è che accusa il file di un difetto che il file non ha.**
+> «Figma ha 10 blocchi e il kit 11» sembrava una lacuna da colmare, e stavo per costruire un
+> blocco che nel kit non si rende. Il controllo che l'ha smentito non è stato rileggere il
+> markup — che il blocco ce l'ha — ma **contare i figli di `<main>` nel DOM**: 10, non 11.
+> *Fra il markup e il DOM, su una domanda di presenza, ha ragione il DOM.*
+
+> **Nessun pin sbagliato ne è uscito, e vale la pena dire perché**: sulle tre pagine sfasate la
+> regola applicata era «accendi il blocco 0» (`home`) o «già corretta» (`landing`, `premium`),
+> e la verifica era stata fatta **per nome** e non per indice. La verifica per nome ha
+> assorbito l'errore del censimento senza saperlo.
+
+**E 20 dei 78 `.content-heading` elencati erano dentro i commenti** — «Lorem ipsum title» su
+tutte e undici le concept, gamma e menu, più due su `scheda-default`. Anche qui nessuna
+scrittura sbagliata: erano voci della lista che nessun nodo Figma ha mai eguagliato.
+
+⚠ **Aperta, da decidere**: `home`, `landing` e `premium` hanno in Figma **un blocco che il kit
+commenta via**. La regola bidirezionale direbbe di eliminarlo, e l'ancora è morta (un blocco
+commentato non si rende in nessuno stato); ma è contenuto di pagina su tre pagine grosse, e
+`home` perderebbe 234px per banda. Non è una correzione da fare in silenzio.

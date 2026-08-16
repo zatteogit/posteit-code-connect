@@ -2,16 +2,13 @@
  "home": [
   "Servizi in evidenza",
   "In primo piano",
-  "In primo piano",
   "Notizie"
  ],
  "menu": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "gamma": [
-  "Scegli il tuo pacco",
-  "Lorem ipsum title"
+  "Scegli il tuo pacco"
  ],
  "brand": [
   "Servizi in evidenza",
@@ -23,56 +20,41 @@
  "scheda-default": [
   "Vantaggi",
   "Scegli l'opzione",
-  "Lorem ipsum title",
-  "Lorem ipsum title",
   "Dolor amet mea",
-  "Lorem ipsum",
-  "Lorem ipsum title",
-  "Lorem ipsum title"
+  "Lorem ipsum"
  ],
  "a01": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "a02": [
-  "Scegli l'opzione",
-  "Lorem ipsum title"
+  "Scegli l'opzione"
  ],
  "a03": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "a04": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "a05": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "a06": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "b01": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "b02": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "b03": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "b04": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "b05": [
-  "L'offerta",
-  "Lorem ipsum title"
+  "L'offerta"
  ],
  "myposte-index": [
   "Operazioni veloci",
@@ -130,13 +112,11 @@
   "Hai bisogno di assistenza?"
  ],
  "landing": [
-  "Lorem ipsum",
   "Domande frequenti",
   "Domande test",
   "Lorem ipsum dolor"
  ],
  "premium": [
-  "Lorem ipsum",
   "Domande frequenti",
   "Domande test",
   "Lorem ipsum dolor"
