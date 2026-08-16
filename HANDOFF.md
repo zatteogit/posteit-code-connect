@@ -1,9 +1,9 @@
 # Passaggio di consegne
 
-## Stato al 16/08 (sesto giro) — dove sei, e da dove riparti
+## Stato al 16/08 (settimo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **534.550,4715**. **21 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **534.566,4715**. **22 schermate chiuse su 50**, tutte ferme.
 
 ### Chiusa: `cerca-spedizioni` — Σ 2265,28 → **8,28**
 
@@ -20,10 +20,21 @@ Blocchi 1 e 4 a **delta zero**. I due residui hanno la causa scritta: il `text-f
 famiglia `ico-cloud-*` vera, due varianti pubblicate con un nome di scarto e un «consegnato»
 generico che non sia il locker PuntoPoste.
 
+### Chiusa: `cerca` — Σ 16 → **0**
+
+Ventiduesima schermata, **1871,99 · 1542 · 1730 · 1718**, delta +0 su tutte e quattro.
+Cancello: **195 bande su 196 ferme**. Diario:
+[`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
+
+Il residuo era archiviato come «quello dei float» e non lo era: **−8 tondi su due bande**.
+Stava tutto nella `ul.list-tailback` del blocco «link utili», modellata come
+`HORIZONTAL + WRAP` — che impagina per righe, mentre i float riempiono lo slot libero.
+Ricostruita a due colonne con la ripartizione misurata dalla `x`.
+
 ### La prossima
 
-`classifica.py --form` mette in testa alla fascia col form, fra le aperte, **`cerca`**
-(Σ 16, −8 a sm e md, causa gia' scritta nel diario) e poi **`assistenza-home`** (Σ 22,28).
+`classifica.py --form` mette in testa alla fascia col form, fra le aperte,
+**`assistenza-home`** (Σ 22,28) e poi le grosse (`landing`, `premium`, `conti`, `carte`).
 ⚠ Eseguire **sempre con `--form`**: senza, l'ordine e' un altro e sembra quello giusto.
 
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**

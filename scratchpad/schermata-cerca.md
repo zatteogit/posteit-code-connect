@@ -159,3 +159,54 @@ identici su `cerca` e su `serv-online-pagamenti` (stesso testo, misurato su entr
   consumatrici della campagna, **+4 per istanza** (i 4px di `.slick-list`): `home`, `brand`,
   `serv-online-pagamenti`, `serv-online-spedizioni` +4; `landing`, `premium`, `scheda-default`
   +12 (tre istanze ciascuna).
+
+## Chiusa a Σ 0 (16/08) — e il residuo NON era «dei float»
+
+`cerca` è **1871,99 · 1542 · 1730 · 1718**: **+0 / +0 / +0 / +0**. Cancello: **195 bande su
+196 ferme**, e la variazione del totale (+16) coincide alla cifra con quella della schermata.
+
+> **Il residuo era archiviato come «quello già argomentato dei float», e non lo era.** Un
+> residuo di float è una frazione (0,55 · 0,0156 · 0,91); **−8 tondi su due bande e zero
+> sulle altre due** non lo è mai stato. La riga era rimasta in consegna per tre giri perché
+> aveva un'etichetta plausibile — *un residuo con un nome sbagliato è peggio di un residuo
+> senza nome, perché nessuno lo riapre.*
+
+Scomposto in un colpo: blocchi 1 e 2 (**ricerca** e **campagna**) combaciano al centesimo a
+tutte e quattro le bande, e il delta è **tutto nel blocco «link utili»** — 470 · 334 · 342 ·
+310 nel kit contro 470 · **326** · **334** · 310 in Figma. Dentro il blocco: gap dell'`h2`
+giusto (16 · 16 · 24 · 24), pillola giusta, **lista** 184 contro 192 a sm e md.
+
+### Il `WRAP` non sa fare l'impacchettamento dei float
+
+La `ul.list-tailback` ha dieci `li.col-sm-6`, cioè dieci float a metà larghezza; la prima
+voce va a capo e misura **56**. Misurata la `y` di ogni voce nel kit:
+
+| | colonna sinistra | colonna destra | fondo |
+|---|---|---|---|
+| **sm · md** | 0 (y0, h56) · **3** (y**64**) · 5 (y96) · 7 (y128) · 9 (y160) | 1 (y0) · **2** (y32) · 4 (y64) · 6 (y96) · 8 (y128) | **192** / 160 |
+| **lg** (tutte 32) | 0 · 2 · 4 · 6 · 8 | 1 · 3 · 5 · 7 · 9 | 160 / 160 |
+
+In Figma la lista era un `HORIZONTAL + WRAP`, che impagina **per righe**: riga 1 alta
+`max(56, 32)` = 56, poi quattro righe da 32 → **184**. I float non fanno righe: riempiono lo
+**slot libero**, e la voce 2 finisce a destra a `y=32`, dentro la prima «riga».
+
+> **Con voci di altezze diverse `WRAP` e float divergono, e la differenza non è un
+> arrotondamento: è un modello diverso.** A lg le due formule danno lo stesso numero perché
+> tutte le voci sono alte uguale — cioè la banda su cui si sarebbe fatta la verifica dà
+> ragione al modello sbagliato.
+
+Ricostruita a **due colonne** con la ripartizione **misurata dalla `x`**, non dedotta
+dall'algoritmo — è la stessa lezione già scritta per `assistenza-home`, su un altro
+consumatore che non era stato corretto.
+
+> **E c'è uno scalino di 8 che nessuna delle due colonne spiega da sola.** La seconda voce di
+> sinistra parte da **64**, non da 56: un float non si limita a stare sotto il precedente
+> della sua colonna, scende sotto **l'ultimo piazzato** — la voce 2, che finisce a 64.
+> Modellato come `paddingBottom` sulla voce alta, col nome che lo dice. ⚠ La voce ha già
+> `padding: 4px 12px 4px 36px`: il valore da scrivere è **4 + 8 = 12**, non 8 — la prima
+> scrittura ne ha aggiunti 4 e il conto è uscito 188.
+
+> **Un `FILL` cambia significato quando il nodo cambia genitore.** Le dieci voci erano `FILL`
+> sul counter axis di una riga orizzontale (= stirati in altezza); spostate in una colonna
+> verticale, `FILL` è diventato «dividetevi l'altezza» e sono collassate a 20 ciascuna, con la
+> lista a 100. Vanno rimesse a `HUG` **dopo** lo spostamento.

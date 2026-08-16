@@ -3325,3 +3325,36 @@ residui sono il `text-field` (92 contro i 93 del `.form-group`) e il float della
 > larghezza è al limite, cioè **sm quasi sempre**. Corollario operativo: quando un difetto si
 > chiude a una banda, controllare le altre tre *prima* di dichiararlo risolto — e quando una
 > banda sola è fuori, sospettare un difetto che c'è ovunque.
+
+## Il `WRAP` non sa fare l'impacchettamento dei float (16/08, `cerca` chiusa a Σ 0)
+
+Ventiduesima schermata: **1871,99 · 1542 · 1730 · 1718**, delta +0 su tutte e quattro, 195
+bande su 196 ferme. Dettaglio in
+[`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
+
+> **Un residuo con un nome sbagliato è peggio di un residuo senza nome, perché nessuno lo
+> riapre.** I −8 di `cerca` erano archiviati in consegna come «quello già argomentato dei
+> float» ed erano lì da tre giri. Un residuo di float è una **frazione** (0,55 · 0,0156 ·
+> 0,91): **−8 tondi su due bande e zero sulle altre due** non lo è mai stato, e bastava
+> guardare la forma del numero.
+
+> **Con voci di altezze diverse, `HORIZONTAL + WRAP` e i float divergono — e non di un
+> arrotondamento: sono due modelli.** Il wrap impagina **per righe** (riga 1 alta
+> `max(56,32)` = 56, poi quattro da 32 → 184); i float riempiono lo **slot libero**, quindi
+> la terza voce finisce a destra dentro la prima «riga» e il fondo esce **192**. Si modella a
+> **due colonne**, con la ripartizione **misurata leggendo la `x`** — su `cerca` a sm·md la
+> sinistra prende `0,3,5,7,9`. *A lg, dove tutte le voci sono alte uguale, le due formule
+> danno lo stesso numero: la banda su cui verresti a controllare dà ragione al modello
+> sbagliato.*
+
+> **Un float scende sotto l'ULTIMO piazzato, non sotto il precedente della sua colonna.** La
+> seconda voce di sinistra parte da **64** e non da 56, perché la voce 2 (a destra) finisce
+> lì. Sono 8px che nessuna delle due colonne spiega da sola, e vanno modellati dove stanno.
+> ⚠ La voce ha già `padding: 4px 12px 4px 36px`: il `paddingBottom` da scrivere è **4 + 8**,
+> non 8.
+
+> **Un `FILL` cambia significato quando il nodo cambia genitore.** Le dieci voci erano `FILL`
+> sul counter axis di una riga orizzontale (= stirate in altezza); spostate in una colonna
+> verticale, `FILL` è diventato «dividetevi l'altezza» e sono collassate a 20 ciascuna. Si
+> rimettono a `HUG` **dopo** lo spostamento — e il sintomo (lista a 100 invece di 184) è
+> abbastanza grosso da non sfuggire, il che è una fortuna, non un merito.
