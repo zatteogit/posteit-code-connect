@@ -647,3 +647,40 @@ sborda di 10 per contratto (`position: absolute; left: 0; top: 0`, `core.css:925
 
 ⚠ Il set ha **19 istanze** su parecchi componenti, molti dei quali ghost: la variante nuova va
 aggiunta, **non** modificata quella esistente.
+
+### La foto scalata, e il costo di rinominare un nodo prima di uno swap (15/08)
+
+Applicata la decisione. Nel set `.building-blocks/media/detailed/image/vertical` (`8750:12957`)
+è nato l'asse **`scala = 1 | stretch`**: le tre varianti esistenti sono `scala=1` (l'asset a
+1:1, che è quel che rendono `gamma` e `brand`), e la sola combinazione in più
+`focus=center-top, scala=stretch` (`14123:116817`) porta il frame a **210 × 338,71** — la
+scala uniforme 0,677 di `.mode-stretch img { width: 210px }`. Le due varianti `breakpoint=sm`
+di `Card/detailed/bg-stretch` puntano lì; le `xs` no, perché a xs il kit usa l'asset esteso
+743×285 a 1:1.
+
+**Esito: Σ|Δ| resta 0 alle quattro bande, checksum invariato, `gamma` e `brand` fermi.**
+Blocchi 8×8:
+
+| banda | prima del giro | ora |
+|---|---|---|
+| xs | 19,33 % | **16,13 %** |
+| sm | 17,96 % | **12,99 %** |
+| md | 12,97 % | **9,96 %** |
+| lg | 15,91 % | **9,36 %** |
+
+> **Gli override d'istanza si ritrovano per nome — ma solo se i nomi coincidono NEL MOMENTO
+> dello swap, e rinominarli dopo non li riporta indietro.** Avevo creato la variante nuova
+> *e* ribattezzato i suoi nodi per dire che scalavano: al cambio di `scala` le due foto di
+> pagina e il `mostra-specifica=false` sono spariti **senza un errore**, e il render è passato
+> da «foto con inquadratura sbagliata» a «riquadro grigio col tratteggio». Rimettere i nomi
+> identici **non** li ha recuperati: gli override erano già stati scartati. Le foto sono state
+> riapplicate a mano (hash `d8668ffc…`, `cards-detailed-bg-01a@2x`, letto dalla card del
+> blocco 2 che non era stata toccata) e `mostra-specifica` spento sulla main.
+> *Regola: prima si clona con i nomi INVARIATI e si fa lo swap, poi — se serve — si documenta
+> nella descrizione. Il nome di un nodo dentro un componente è una chiave, non un'etichetta.*
+
+> **E la perdita si è portata via anche una cosa giusta**: la terza card aveva in Figma una
+> foto che il kit non le dà (`cards-detailed-bg-stretched-02.html` non ha nessun `<picture>`).
+> Ripristinando solo le due che il kit vuole, quel difetto si è chiuso per strada — ma è stato
+> il **markup**, non lo swap, a decidere: una guardia esplicita esclude «Prestiti BancoPosta 2».
+> ⚠ A **xs** quella foto c'è ancora (743×285) e l'altezza è comunque giusta: va guardata.
