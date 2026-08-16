@@ -271,6 +271,18 @@ sm**, nessuna regola responsive:
 > Figma il padding è 7/7 — i 2 in più divisi come li divide l'half-leading — con la ragione
 > scritta nel nome del nodo.
 
+Il corpo dello stato aperto è uno **SLOT** (`Voci`): il contenuto delle cinque colonne del
+piede è **editoriale** — link diversi e in numero diverso per colonna — quindi lo autora chi
+usa il componente. Le tre voci di `cerca` restano come contenuto di default, ed è su quelle
+che il pannello è verificato (3 × 36 = 108). Provato su un'istanza: aggiungendo una quarta
+voce cresce di **esattamente 36**.
+
+> **Lo slot va messo appena il contenuto è per consumatore, non quando il consumatore
+> arriva.** Alla prima passata avevo cablato le tre voci come nodi fissi: geometricamente
+> identico, e sbagliato — con cinque colonne che hanno liste diverse, un componente a
+> contenuto fisso si usa una volta e poi si stacca. ⚠ Uno SLOT nasce con un **fill bianco** e
+> senza auto-layout: vanno tolti e messo il layout della `ul` che sostituisce.
+
 Il set è nato **clonando il pannello esistente** dalla main, non ricostruendolo: è il modo
 più economico di garantire che il chiuso resti identico. Poi i **10 pannelli** delle due
 varianti del `Footer` che hanno l'accordion (`area=pubblica`, xs e sm) sono diventati istanze,
