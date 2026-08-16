@@ -98,3 +98,54 @@ In Figma la riga 2 misura 988 · 1020 · 1036 · 548, **e non contiene né la ba
 la chiave del delta. Nella pagina renderizzata **non esiste nessun `.map`**: la regola è per
 `cerca-mappa`, che condivide il foglio d'app. *Un foglio di stile per applicazione descrive
 più pagine di quella che stai misurando.*
+
+## Correzione alla diagnosi, e tre difetti corretti (16/08)
+
+⚠ **La barra filtri NON manca** — c'è, ed è alta **36** dove il kit dà **41,02**. La riga sopra
+(«non contiene né la barra né i 40») era sbagliata: aveva l'aritmetica giusta e la causa
+sbagliata. La scomposizione vera, riletta dentro lo slot:
+
+| | kit | Figma (prima) | Δ |
+|---|---|---|---|
+| barra filtri `.container-slider-search` | **41,02** costante | 36 costante | −5,02 |
+| stacco fra barra e griglia (`mt-6`) | **40** costante | 16 · 16 · 24 · 24 (il `.row-space`) | −24 · −24 · −16 · −16 |
+| griglia dei risultati | 988 · 568 · 584 · 584 | 920 · 952 · 952 · 464 | −68 · +384 · +368 · −120 |
+
+E la somma torna a tutte e quattro le bande: **−97 · +355 · +347 · −141**, il delta di pagina.
+
+**Σ 940 → 432,06**, delta **−73 / −109 / −125 / −125**. Tre correzioni:
+
+1. **`mt-6` vale 40 e batte `.row-space`.** Nella riga dei risultati convivono `row-space`
+   (16·16·24·24) e `mt-6` (40): vince l'utility. Legato a `utility/spacing/6`.
+2. **`col-md-10` si applicava a tutte le bande.** Lo stesso difetto di `banner`: la colonna
+   misurava 620 a sm dove il kit la dà **piena**. Legata a
+   `tech/grid/width/content/col-md-10`, che è già l'alias per modo (col-12 a xs·sm, col-10 da
+   md). Le larghezze escono ora **390 · 720 · 779 · 946**.
+3. **Il riflusso della griglia.** Le quattro card erano **461 FIXED** a ogni banda — la misura
+   di lg — quindi a sm ne entrava una per riga e a md/lg due per caso. Portate a `FILL` con
+   **`minWidth: 330`**, che è l'unico intervallo che dà 1 per riga a xs e 2 da sm:
+   `3m + 48 > 970` (lg) → `m > 307,33`; `2m + 24 ≤ 720` (sm) → `m ≤ 348`. Larghezze risultanti
+   **390 · 348 · 377,5 · 461** contro il kit **390 · 348 · 377,67 · 461**.
+
+> **Un `FILL` senza `minWidth` in una riga `WRAP` non impila: distribuisce.** Messe le card a
+> `FILL` e basta, a xs sono andate **quattro affiancate a 79,5** e a lg tre più una. Il
+> `minWidth` non è un dettaglio di rifinitura: **è il carrier del riflusso**, e va calcolato
+> come intervallo dalle larghezze di tutte le bande insieme, non scelto.
+
+## Cosa resta, misurato
+
+Delta residuo **−73 / −109 / −125 / −125**, e le cause sono due:
+
+- **barra filtri, −5,02 costante**: il kit la fa `3 + 35 + 3` — `padding: .1875rem 0` su
+  `.content-filter-button` e `.slick-list` (`cerca.css:44`) attorno a un `.btn-filter-search`
+  alto **35**. Figma ha un bottone da 36 senza il padding.
+- **altezza delle card, il resto**: Figma le rende **220**, il kit **260 da sm** e
+  **252 · 210 · 252 · 210 a xs**. Due fatti distinti:
+  1. a xs due card su quattro hanno **40 in più** di contenuto (Figma le fa tutte 212);
+  2. da sm interviene l'**equalizzazione JS** (`cards-content equalize-3`, e a xs è spenta —
+     è il comportamento già documentato): tutte e quattro salgono al massimo, **260**. In
+     Figma si riproduce con `layoutSizingVertical: 'FILL'` sui figli, ma con `WRAP` pareggia
+     **per riga** — qui 2×2 con contenuto uguale, quindi equivalente.
+
+Il passo successivo è misurare il contenuto delle quattro card del kit e capire i 40 mancanti,
+poi accendere l'equalizzazione da sm.
