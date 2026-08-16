@@ -223,32 +223,68 @@ ciò che fanno le classi `-bottom-not` — **tranne a sm**, dove la classe del k
 Corretto anche il **padding inferiore del blocco 2**: era 16/24/32/32 mentre il kit dà
 `mb-2 mb-sm-4`, cioè **8/24/24/24** — legato a `utility/spacing/2-sm-4`.
 
-### Cosa resta
+## Chiusa (16/08) — Σ 1014,08 → **0**
 
-Due sole code, entrambe di **contenuto dei blocchi**, non di struttura:
+Delta **+0,004 / −0,004 / −0,004 / −0,004**: le quattro altezze sono
+**1163,91 · 1177,48 · 984,84 · 996,84** contro le 1163,9063 · 1177,4844 · 984,8438 · 996,8438
+del kit, cioè residui sotto il centesimo di float. Cancello: **192 bande su 196 ferme**.
+Blocchi 8×8: **11,48 / 8,76 / 8,09 / 6,49 %**.
 
-| | xs | sm | md | lg |
-|---|---|---|---|---|
-| blocco 1 `abstract/myposte-bacheca` | −8 | 0 | −24 | −24 |
-| blocco 2 `content-filter` | −13,77 | −2,5 | −25 | −25 |
+### Blocco 1 — i margini dell'`h1` escono dalla catena
 
-**Blocco 1** — due `.row`:
+Il blocco 1 va a **123 · 155 · 189 · 201**, il kit al pixel, e la ragione è tutta in due
+margini che **non stanno dove sembra**:
 
-| riga | contenuto | xs · sm · md · lg |
+> **`.abstract-heading > .abstract > .abstract-wrap` non ha né padding né bordo, quindi i
+> margini dell'`h1` la attraversano tutta.** Il `margin-top` (0 · 0 · 24 · 24) cade **fra le
+> due `.row`** — in Figma è quindi il **gap** fra breadcrumb e titolo, non un padding — e il
+> `margin-bottom` (8, costante) cade sotto il titolo. Da sm si fermano sulla `.col-sm-12`,
+> che galleggia ed è un BFC; **a xs la colonna non galleggia e escono fino alla `.row`**, ed è
+> per questo che lì la riga misura 8 più della sua colonna. Un solo meccanismo spiega
+> entrambi gli scarti che avevo lasciato «da nominare».
+
+Portatori: `component/hero/heading/margin-top` (esisteva già) e
+`component/abstract/heading/margin-bottom` (creato, con la catena scritta in descrizione).
+
+### Blocco 2 — quattro colonne, di cui una alta 1
+
+| colonna | kit xs · sm · md · lg | portatore in Figma |
 |---|---|---|
-| 1 | `col-sm-7` > `ol.breadcrumb.breadcrumb-xs-trim-a` (con `padding-bottom: 8`) | **33** costante |
-| 2 | `col-sm-12` > `.abstract-wrap` (42 · 42 · 44 · 56) | **50 · 50 · 76 · 88** |
+| `col-sm-6` searchbar | 64 · 84 · 84 · 84 | `paddingBottom` ← `utility/spacing/1-sm-4` (`pb-1 pb-sm-4`) |
+| `col-sm-6` chip | 51,27 · 59,27 · 59,27 · 59,27 | `ul` con padding 8/8 **+ 6,02 di line box**; il `margin-top` 8 è il `paddingTop` della colonna da sm, e **il gap della riga a xs** |
+| `col-sm-12` `.collapse` | **1** | un frame da 1px — il `min-height` della `.col-*` |
+| `col-sm-12` bottone | 68 · 36 · 52 · 52 | `mt-3 mb-3` (16) solo a xs + `Size=xs` sotto md |
 
-⚠ La riga 2 non è l'`.abstract-wrap`: a xs la `.row` è **8** più alta della colonna, da md la
-colonna è **32** più alta del suo `.abstract-wrap`. Quei due scarti vanno nominati prima di
-modellarli — sono la prossima misura, non un numero da copiare.
+> **La pista delle chip è uno scroller, non un wrap.** `.scroll-content-x` **scorre e
+> ritaglia**: in Figma andava a capo su due righe a xs, il che la rendeva 66,5 invece di
+> 51,27. `NO_WRAP` + `clipsContent`.
 
-**Blocco 2** — una `.row` sola (**192,27 · 121 · 137 · 137**), con quattro colonne di cui due
-collassate:
+> **Un residuo che si vede a una banda sola non è piccolo: è nascosto.** I 6,02 della line box
+> degli `<li>` inline esistono a tutte e quattro le bande, ma da sm la colonna chip non è la
+> più alta (comanda la searchbar a 84) e non si vedono. A xs le colonne si impilano e saltano
+> fuori interi. *Chi avesse chiuso solo sm·md·lg avrebbe dichiarato il blocco a posto.*
 
-| colonna | contenuto | xs · md · lg |
-|---|---|---|
-| `col-sm-6` | `.form-group.form-searchbar.pb-1.pb-sm-4` (`search` 60 + padding **4** a xs, **24** da sm) | 64 · 84 · 84 |
-| `col-sm-6` | `.scroll-content-x` > `ul.list-inline-basic` (padding 8/8, `margin-top: 8`) | 51,27 · 59,27 · 59,27 |
-| `col-sm-12` | `.collapse` chiuso | **1** (il `min-height` della `.col-*`) |
-| `col-sm-3` | `.form-group.form-group-abs` dentro il collapse | 0 |
+### Il cancello visivo, e le tre cose che ha trovato a delta zero
+
+1. **Due icone sbagliate**: la searchbar aveva la lente dove il kit ha `042a-panorama-m`, e il
+   bottone «Applica e cerca» aveva il più dove il kit ha `025a-search-m`. Prese dalla library
+   esterna con `importComponentByKeyAsync` e la guardia `remote === true`.
+2. **L'icona d'azione del tile** era il più invece di `001b-arrow-forward-m`.
+3. **Contenuto segnaposto** (placeholder «placeholder-text», «Nominativo / Alessandro Rossi»,
+   casella spuntata) e l'allineamento degli addon, che nel kit è
+   `align-content-start align-content-md-center` — in alto sotto 992, centrato da md.
+
+> **`Icon Type` vuole l'id del NODO, non la key del componente.** `setProperties` con la key
+> risponde *«Property value is incompatible with component property type»*. E i
+> `preferredValues` della property **non sono l'icona giusta**: ci ho preso dentro la key del
+> **più** credendola la freccia, e per tre giri lo swap «non è andato a segno» mentre invece
+> andava a segno sull'icona sbagliata. *Quando una scrittura sembra non attecchire, controlla
+> prima cosa stai scrivendo.*
+
+> **I due portatori dell'icona vanno scritti tutti e due, e quale vince dipende da chi c'è.**
+> Sul bottone della searchbar vinceva lo **swap sul nodo**; sul bottone d'azione del tile
+> vinceva la **property**. È la stessa lezione della X dell'header, vista dai due lati.
+
+**Residuo dichiarato**: la freccia d'azione sta verticalmente accanto alla descrizione invece
+che in cima alla prima riga. L'allineamento del contenitore è corretto (`MIN` sotto 992); a
+posizionarla è la sua scatola dentro lo slot `Actions`. Non muove nessuna altezza.

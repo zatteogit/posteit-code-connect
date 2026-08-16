@@ -3154,3 +3154,41 @@ vive su 5 slug: il giro va aperto misurando quei consumatori». Misurati — kit
 ⚠ Trappola di sonda: su `bacheca` i `.panel-tile` **renderizzati sono quattro, non due** — il
 terzo e il quarto stanno nell'offcanvas e a md/lg misurano 224/225 perché il pannello è stretto.
 Una sonda non scopata a `main` li conta e fa sembrare che il tile non rifluisca affatto.
+
+## `bacheca` chiusa a Σ 0 (16/08) — i margini che attraversano tre wrapper
+
+Ventesima schermata: **1163,91 · 1177,48 · 984,84 · 996,84**, residui sotto il centesimo di
+float. Cancello: **192 bande su 196 ferme**; blocchi 8×8 **11,48 / 8,76 / 8,09 / 6,49 %**.
+Dettaglio in [`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
+
+> **Un margine attraversa tutti i wrapper che non hanno né padding né bordo, e dove si ferma
+> cambia col breakpoint.** I margini dell'`h1` passano per `.abstract-heading > .abstract >
+> .abstract-wrap` senza incontrare niente: il `margin-top` (0·0·24·24) cade **fra le due
+> `.row`** — in Figma è quindi il **gap**, non un padding — e il `margin-bottom` (8) cade sotto
+> il titolo. Da sm si fermano sulla `.col-sm-12`, che galleggia ed è un BFC; **a xs la colonna
+> non galleggia e escono fino alla `.row`**. Un solo meccanismo spiega due scarti che sembravano
+> indipendenti (+8 sulla riga a xs, +32 sulla colonna da md).
+
+> **Un residuo che si vede a una banda sola non è piccolo: è nascosto.** I 6,02 della line box
+> degli `<li>` inline nella pista chip esistono a tutte e quattro le bande, ma da sm quella
+> colonna non è la più alta (comanda la searchbar) e non si vedono. A xs le colonne si impilano
+> e saltano fuori interi. *Chi avesse chiuso solo sm·md·lg avrebbe dichiarato il blocco a posto.*
+
+> **`Icon Type` vuole l'id del NODO, non la key del componente** — con la key `setProperties`
+> risponde *«Property value is incompatible with component property type»*. E i
+> `preferredValues` della property **non sono l'icona giusta**: ci ho preso dentro la key del
+> **più** credendola la freccia, e per tre giri lo swap «non attecchiva» mentre invece
+> attecchiva sull'icona sbagliata. *Quando una scrittura sembra non andare a segno, controlla
+> prima cosa stai scrivendo.*
+
+> **Quale dei due portatori dell'icona vince dipende da chi c'è.** Sul bottone della searchbar
+> vinceva lo **swap sul nodo**; sul bottone d'azione del tile vinceva la **property**. È la
+> lezione della X dell'header vista dai due lati: si scrivono tutti e due e si rilegge **in
+> chiamata pulita**, perché la rilettura nella stessa call della scrittura è stantia.
+
+**Fatti del kit da non ri-derivare.** `.scroll-content-x` **scorre e ritaglia**, non va a capo.
+Il `.collapse` chiuso rende **1** (il `min-height` della `.col-*`). Il bottone «Applica e cerca»
+è `btn-responsive` con `mt-3 mb-3` solo a xs. Le icone del blocco 2 sono `042a-panorama-m` nella
+searchbar (sì, un panorama) e `025a-search-m` sul bottone; quella d'azione del tile è
+`001b-arrow-forward-m`. Gli addon del tile sono `align-content-start align-content-md-center`:
+in alto sotto 992, centrati da md.

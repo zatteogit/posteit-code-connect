@@ -5,30 +5,22 @@
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
 checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
 
-### In corso: `bacheca` — Σ 1014,08 → **122,28**
+### Chiusa: `bacheca` — Σ 1014,08 → **0**
 
-Delta **−21,77 / −2,50 / −49 / −49**. Diario:
-[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md). Cancello: **192 bande su
-196 ferme**.
+Ventesima schermata. **1163,91 · 1177,48 · 984,84 · 996,84** contro il kit, cioè residui
+sotto il centesimo di float. Cancello: **192 bande su 196 ferme**; blocchi 8x8
+**11,48 / 8,76 / 8,09 / 6,49 %**. Diario:
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
 
-Chiusi i tre pezzi di pagina (`pt-3`, barra strumenti **49,64 · 49,64 · 52 · 52**, paginazione
-**1 · 80,84 · 80,84 · 80,84**), il padding del blocco 2 (`mb-2 mb-sm-4` = 8/24/24/24) e — il
-grosso — **il riflusso del tile**, costruito **in pagina** dentro lo slot `Fields`, con una
-`row gx-3` `HORIZONTAL + WRAP` e le quattro celle a **frazioni della larghezza dello slot**
-(12/12·12/12·12/12 a xs, 12/12·10/12·8/12 a sm, 1/12·5/12·3/12·3/12 da md). Tile risultanti
-**208/209 · 225/225 · 102/103 · 102/103**, il kit al pixel.
+Il grosso era **il riflusso del tile**, e il censimento dei 5 consumatori aveva rovesciato la
+diagnosi: non un asse di `Tile/Default` (tre partizioni diverse su quattro pagine vive) ma
+**contenuto dello slot `Fields`, autorato in pagina** — una `row gx-3` `HORIZONTAL + WRAP` con
+le celle a **frazioni della larghezza dello slot**, che e' il modello vero perche' Bootstrap e'
+proporzionale. Tile **208/209 · 225/225 · 102/103 · 102/103**, il kit al pixel.
 
-Restano **due sole code, tutt'e due di CONTENUTO dei blocchi**, non di struttura:
-
-| | xs | sm | md | lg |
-|---|---|---|---|---|
-| blocco 1 `abstract/myposte-bacheca` | −8 | 0 | −24 | −24 |
-| blocco 2 `content-filter` | −13,77 | −2,5 | −25 | −25 |
-
-Le righe del kit sono gia' misurate e stanno nel diario (blocco 1: breadcrumb **33** costante +
-`.abstract-wrap` **50 · 50 · 76 · 88**; blocco 2: searchbar **64 · 84**, chip **51,27 · 59,27**,
-collapse **1**). ⚠ Due scarti vanno **nominati prima di modellarli**: a xs la riga 2 del blocco 1
-e' 8 piu' alta della sua colonna, e da md la colonna e' 32 piu' alta del suo `.abstract-wrap`.
+⚠ **Residuo dichiarato**: la freccia d'azione del tile sta accanto alla descrizione invece che
+in cima. L'allineamento del contenitore e' corretto; a posizionarla e' la sua scatola dentro
+lo slot `Actions`. Non muove nessuna altezza.
 
 ### Chiusa nello stesso giro: `cerca-mappa-risultati` — Σ 432 → **0,06**
 
