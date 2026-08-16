@@ -158,3 +158,33 @@ scrittura sbagliata: erano voci della lista che nessun nodo Figma ha mai eguagli
 commenta via**. La regola bidirezionale direbbe di eliminarlo, e l'ancora è morta (un blocco
 commentato non si rende in nessuno stato); ma è contenuto di pagina su tre pagine grosse, e
 `home` perderebbe 234px per banda. Non è una correzione da fare in silenzio.
+
+### E il blocco «in più» non esiste: era un blocco del kit modellato in due (16/08)
+
+Prima di cancellarlo l'ho aperto, ed era la cosa sbagliata da cancellare.
+
+Il kit di `home` ha **un solo** blocco fra l'hero e il mosaico — `<div class="content">`,
+righe 63-220 — e dentro ci stanno **sia la barra di ricerca** (`<search>`, riga 79) **sia le
+card «Servizi in evidenza»**. Figma lo modella come **due** blocchi consecutivi,
+`content (Cerca spedizioni)` e `content (Servizi in evidenza)`. Non è contenuto di troppo: è
+un blocco del kit spezzato in due.
+
+E il blocco che il kit **commenta** (`content display-pop mb-0`, una sola `h2.content-heading`
+«In primo piano») **in Figma non c'è affatto**: non c'era niente da eliminare nemmeno lì.
+
+Quello che invece era un difetto vero, e che si vede solo dopo aver rifatto la mappa: il kit
+dà a quel blocco `class="content"` **senza `display-pop`**, e Figma lo pinnava `pop`. Tolto
+sulle quattro bande. Effetto sulle altezze: **zero** — perché l'unica cosa pop-sensibile che
+conteneva era la sua intestazione, che dal giro precedente porta la rampa **cross**, che il
+pop non lo guarda. *Un pin inerte non è un pin innocuo: è quello che nessuna misura può
+trovare.*
+
+> **«Figma ha un blocco in più» e «Figma spezza un blocco in due» producono lo stesso
+> conteggio e chiedono due azioni opposte.** Il conteggio non discrimina; a discriminare è
+> stato guardare **dentro** i due blocchi (uno ha `abstract/search`, l'altro `Card/bg/default`)
+> e cercare nel markup **la riga** dove il blocco del kit si apre e si chiude. Contare è
+> l'ultima cosa da fare, non la prima.
+
+⚠ Resta aperta, e ora è un'altra voce: **`home` modella un blocco del kit come due**, e il
+testo del primo («Cosa stai cercando?») nel kit non compare su `home` — è di `cerca`. Fondere i
+due blocchi è un lavoro di composizione, da fare nel giro della schermata `home` (Σ 9859).
