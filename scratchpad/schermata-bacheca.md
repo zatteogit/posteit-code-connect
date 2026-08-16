@@ -174,3 +174,63 @@ non due**: il terzo e il quarto stanno nell'offcanvas (`right-side-offcanvas-bac
 md/lg misurano 224/225 perché il pannello è stretto — una sonda non scopata a `main` li conta e
 falsa la partizione. E `posteid` porta la classe nel markup ma **rende 0**: non è un consumatore
 vivo, e vale la regola della forza dell'ancora.
+
+## Il riflusso del tile, costruito in pagina (16/08) — Σ 743,28 → 122,28
+
+Delta **−296,77 / −286,50 / −80 / −80 → −21,77 / −2,50 / −49 / −49**. Cancello: **192 bande su
+196 ferme**, le 4 mosse sono le sue e valgono +275 / +284 / +31 / +31.
+
+Costruita dentro lo slot `Fields` di ognuno degli otto tile (2 tile × 4 bande) una
+`row gx-3` — `HORIZONTAL` + `WRAP`, `itemSpacing` e `counterAxisSpacing` a **0**, perché il
+gutter di `gx-3` lo portano le celle col loro `padding: 0 8` — con le quattro celle:
+
+| cella | contenuto | xs · sm | md · lg |
+|---|---|---|---|
+| `col-xs-12 col-md-1` | `tile-wrap` icona 48 (`pt-0 pt-md-2`) + `tile-wrap` data | **56** | **64** |
+| `col-xs-12 col-sm-10 col-md-5` | `tile-wrap` 8/8 + campo (label 16/24 bold + gap 4 + value) | **68** | **68** |
+| `col-xs-12 col-sm-8 col-md-3` | `tile-wrap` 12/8 + `box-message/rack/file` (padding 8/32/8/16) | **66** | **66** |
+| `col-xs-12 col-sm-4 col-md-3` | `tile-wrap` 12/8 + campo con `pt-3` | nascosta | **60** |
+
+Le larghezze non sono numeri copiati ma **frazioni della larghezza dello slot**: 12/12 · 12/12 ·
+12/12 a xs, 12/12 · 10/12 · 8/12 a sm, 1/12 · 5/12 · 3/12 · 3/12 da md. È il modello vero —
+Bootstrap è proporzionale — e si autocorregge se un giorno le colonne addon cambiano larghezza.
+Il riflusso viene da sé: a sm 10/12 + 8/12 > 1, quindi la terza cella va a capo e la riga fa
+56 + 68 + 66 = **190**; da md 1+5+3+3 = 12 e la riga fa `max(64, 68, 66, 60)` = **68**.
+
+Tile risultanti: **208/209 · 225/225 · 102/103 · 102/103** — il kit al pixel a tutte e quattro
+le bande. Il primo tile è 1px più basso perché gli è stato tolto il `strokeBottomWeight`, che è
+ciò che fanno le classi `-bottom-not` — **tranne a sm**, dove la classe del kit è scritta male
+(`bordeer-sm-bottom-not`) e infatti lì i due tile sono identici.
+
+> **Il `margin-top: 4` di un `<p>` resta dentro o esce a seconda di chi lo precede.** Nella
+> cella 1 il `p` è preceduto da uno `span` inline, quindi i 4px stanno *fra* i due e il
+> `form-group` fa 24+4+24 = **52**; nella cella 3 il `p` è figlio unico, il margine esce dal
+> `form-group` e si ferma sul `.tile-wrap`, che ha padding — quindi la cella fa 8+**4**+40+8 =
+> **60** e non 56. Due celle con lo stesso wrapper e due aritmetiche diverse, e la differenza
+> è il vicino.
+
+> **Una scatola che dichiara 24+4+24 e misura 46 è stantia, non sbagliata.** Dopo aver scritto
+> dentro l'istanza del campo, `height` restava il valore vecchio: il round-trip
+> `FIXED → HUG` sull'asse verticale (più `counterAxisSizingMode` sul wrap) la sblocca, e
+> `absoluteBoundingBox` è l'unico giudice.
+
+> **Un componente scelto per il nome può essere l'oggetto sbagliato.** Per l'allegato avevo
+> preso `family=rack-cyan` — che è **`Box summary/Default`**, alto 160 — invece di
+> `box-message/rack/file`, la cui descrizione dice esattamente «`.box-rack.bg-cyan` che AVVOLGE
+> una `.list-file.list-black`». La descrizione con l'ancora ha fatto il lavoro che il nome non
+> faceva.
+
+Corretto anche il **padding inferiore del blocco 2**: era 16/24/32/32 mentre il kit dà
+`mb-2 mb-sm-4`, cioè **8/24/24/24** — legato a `utility/spacing/2-sm-4`.
+
+### Cosa resta
+
+Due sole code, entrambe di **contenuto dei blocchi**, non di struttura:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco 1 `abstract/myposte-bacheca` | −8 | 0 | −24 | −24 |
+| blocco 2 `content-filter` | −13,77 | −2,5 | −25 | −25 |
+
+Il blocco 1 del kit è due `.row`: la prima **33** a tutte le bande, la seconda **50 · 50 · 76 ·
+88**. Il blocco 2 è una `.row` sola: **192,27 · 121 · 137 · 137**.
