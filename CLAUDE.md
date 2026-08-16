@@ -3083,3 +3083,42 @@ kit **non rende**. La pista chip è **fissa e ritaglia** (515 · 680 · 850 da s
 > la terza porta una regola sua: **legare il clamp non è cambiare la larghezza**. Il `maxWidth`
 > non decide niente se a monte c'è un `padding 12/12` che stringe; il carrier di `p-0` è quel
 > padding, non il token della colonna.
+
+## `bacheca` aperta: Σ 1014 → 743, e la causa residua è di COMPONENTE (16/08)
+
+Chiusi i tre pezzi di **pagina**, tutti al pixel; il resto è un asse responsive che manca a una
+famiglia con 64 istanze vive. Dettaglio in
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md). Cancello: **192 bande su
+196 ferme**.
+
+> **La scomposizione a due livelli costa due sonde e nomina la causa da sola.** Il delta di
+> pagina (−303 · −373 · −169 · −169) si è diviso in tre blocchi, e il terzo — il 90 % — si è
+> diviso in cinque pezzi: l'aritmetica torna a tutte e quattro le bande **due volte**, e il
+> pezzo grosso salta fuori senza doverlo cercare. *Un blocco che spiega il 90 % del delta non è
+> una diagnosi finché non lo scomponi anche lui.*
+
+> **`counterAxisAlignItems: 'BASELINE'` esiste e qui dà il numero sbagliato.** Allineando a
+> baseline una casella da 28 e un bottone da 24 la colonna usciva **32** invece di 28. Il
+> modello che torna è quello *misurato* — allineamento `MIN` più uno scostamento di 2px, che è
+> ciò che il DOM dice (`y=442` contro `y=444`). *Correzione alla correzione del 13/08: l'opzione
+> va provata prima di dichiarare non riproducibile una metrica di riga, ma provarla non vuol
+> dire adottarla.*
+
+> **Un atomo condiviso non si corregge per 2,84px senza misurarne gli altri consumatori.** La
+> voce di paginazione del kit è 34,84 e quella Figma 32. I tre scarti (2,84 di voce + 8 di
+> `margin-bottom` della `ul` + 6 di line box) stanno in un `paddingBottom` del **wrap di
+> pagina**, col nome del nodo che li elenca — non nella main.
+
+**Fatti del kit da non ri-derivare.** `.form-inline .form-group` ha `padding-bottom: 24`; la
+casella «Seleziona tutti» e il bottone «Segna come letto» sono `hidden-xs hidden-sm`, quindi
+sotto 992 resta un solo `.btn-xs` alto 24 in una line box da **25,64**, e da md comanda la
+casella (**28**). `.pagination-wrap` è `mt-5` + `hide-xs`: a xs la colonna rende **1**, che è il
+`min-height: 1px` di ogni `.col-*` di Bootstrap. Il pannello del tile si ricostruisce dalla riga:
+`1 + padding-y del .panel-heading (8 a xs, 16 da sm) ×2 + riga + 1 (border-bottom trasparente
+del heading) + 1 (bordo del pannello)`.
+
+> ⚠ **Difetto del kit, da segnalare e non da modellare**: il primo tile porta
+> `bordeer-sm-bottom-not` — classe **scritta male**. La conseguenza si misura: a xs, md e lg il
+> primo tile è 1px più basso del secondo (208/209, 102/103); a **sm sono identici** (225/225),
+> perché lì la classe non esiste. *Una regolarità che salta esattamente una banda ha una causa,
+> e qui la causa è un refuso.*

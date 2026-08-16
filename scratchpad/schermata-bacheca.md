@@ -1,0 +1,114 @@
+# Schermata `bacheca` — apertura (16/08)
+
+Prima aperta della fascia col form dopo `cerca-mappa-risultati`. **Σ 1014,08 → 743,28**,
+delta **−303,41 / −373 / −168,84 / −168,84 → −296,77 / −286,50 / −80 / −80**.
+Cancello: **192 bande su 196 ferme**, tutte le 19 schermate chiuse immobili.
+
+## Tre blocchi, e l'aritmetica chiude a tutte e quattro le bande
+
+Il kit ha **tre** `main > .content`, e Figma pure — la struttura è giusta. Il delta si
+scompone così (misura d'apertura):
+
+| blocco | kit xs · sm · md · lg | Figma (prima) | Δ |
+|---|---|---|---|
+| 1 `abstract/myposte-bacheca` (`display-pop`) | 123 · 155 · 189 · 201 | 115 · 155 · 165 · 177 | −8 · 0 · −24 · −24 |
+| 2 `content-filter` (`mb-2 mb-sm-4`, margine incluso) | 200,27 · 145 · 161 · 161 | 194,5 · 142,5 · 144 · 144 | −5,77 · −2,5 · −17 · −17 |
+| 3 `content-main` (`pt-3`) | **523,64 · 636,48 · 393,84 · 393,84** | 234 · 266 · 266 · 266 | **−289,64 · −370,48 · −127,84 · −127,84** |
+
+Somma: −303,41 · −372,98 · −168,84 · −168,84, cioè il delta di pagina. Il terzo blocco è il
+**90 %** del problema, e dentro si scompone ancora — con lo stesso metodo, e chiude di nuovo:
+
+| pezzo del blocco 3 | kit xs · sm · md · lg | Figma (prima) | Δ xs · lg |
+|---|---|---|---|
+| `pt-3` (padding superiore del blocco) | 16 | **0** | −16 · −16 |
+| barra strumenti (`row` selezione + ordinamento) | 49,64 · 49,64 · 52 · 52 | 28 | −21,64 · −24 |
+| tile 1 (`.panel.panel-tile`) | 208 · 225 · 102 · 102 | 67 · ? · ? · 83 | −141 · −19 |
+| tile 2 | 209 · 225 · 103 · 103 | 67 · ? · ? · 83 | −142 · −20 |
+| paginazione (`.pagination-wrap.mt-5.hide-xs`) | **1** · 80,84 · 80,84 · 80,84 | 32 | **+31** · −48,84 |
+
+## Chiuso: i tre pezzi di pagina
+
+**`pt-3` = 16.** Legato a `utility/spacing/3`.
+
+**Barra strumenti — 49,64 · 49,64 · 52 · 52, il kit al pixel.** Il numero non è misterioso, è
+la somma di due cose misurate:
+
+- `.form-inline .form-group` ha **`padding-bottom: 24`**;
+- il contenuto è **25,64 a xs·sm** e **28 da md**. A xs e sm il kit nasconde
+  (`hidden-xs hidden-sm`) sia la casella «Seleziona tutti» sia il bottone «Segna come letto»,
+  quindi resta il solo «Elimina»: un bottone `inline-flex` alto 24 dentro una riga 16/24, che
+  produce una line box di **25,64**. Da md compare la casella, alta **28**, ed è lei a dettare.
+
+In Figma la colonna sinistra aveva la **sola casella**, visibile a tutte le bande — cioè
+esattamente il contrario del kit. Ricostruita: casella + frame `azioni` coi due bottoni, con
+`visible` legato alla banda. Due numeri con la causa scritta nel nome del nodo: il
+`paddingBottom: 1,64` della colonna a xs·sm (la line box) e il `paddingTop: 2` del frame
+`azioni` da md — nel kit i bottoni stanno a `y=444` contro il `y=442` della casella.
+
+> **`counterAxisAlignItems: 'BASELINE'` esiste e qui dà il numero sbagliato.** Allineando a
+> baseline la colonna usciva **32** invece di 28: le baseline di una casella da 28 e di un
+> bottone da 24 non si dispongono come nel browser. Il modello che torna è quello *misurato* —
+> allineamento `MIN` e uno scostamento di 2px, che è ciò che il DOM dice. *L'opzione va provata
+> prima di dichiarare non riproducibile una metrica di riga, ma provarla non vuol dire adottarla.*
+
+**Paginazione — 1 · 80,84 · 80,84 · 80,84, il kit al pixel.** A xs `.pagination-wrap` è
+`hide-xs`, cioè `display: none`, e la colonna che la contiene rende **1**: è il
+`min-height: 1px` che Bootstrap mette su ogni `.col-*` — lo stesso `−1` già pagato su
+`cerca-risultati`. Da sm: `mt-5` **32** + `nav` **48,84**, e il 48,84 si scompone in
+`ul.pagination` 34,84 + il suo `margin-bottom` 8 + 6 di line box. In Figma la voce di
+paginazione è 32 contro i 34,84 del kit: **l'atomo non è stato toccato** — è condiviso, e 2,84
+px non giustificano una modifica alla main senza prima misurarne gli altri consumatori. I tre
+scarti stanno in un `paddingBottom: 16,84` col nome del nodo che li elenca.
+
+## Cosa resta: una causa sola, e non è di pagina
+
+Il residuo (**−296,77 / −286,50 / −80 / −80**) è **tutto** nel tile più due code piccole:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| tile 1 + tile 2 | −283 | −284 | −39 | −39 |
+| blocco 1 | −8 | 0 | −24 | −24 |
+| blocco 2 | −5,77 | −2,5 | −17 | −17 |
+
+**Il tile non rifluisce.** Nel kit `.panel-tile > .panel-heading > .tile-row` contiene un
+`.row.gx-3` di quattro celle che **si impilano sotto 992** e stanno in riga da md:
+
+| cella | xs | sm | md | lg |
+|---|---|---|---|---|
+| `col-xs-12 col-md-1` — icona 48 + data (mobile) | 56 | 56 | 64 | 64 |
+| `col-xs-12 col-sm-10 col-md-5` — oggetto | 68 | 68 | 68 | 68 |
+| `col-xs-12 col-sm-8 col-md-3` — allegato (`box-rack`) | 66 | 66 | 66 | 66 |
+| `col-xs-12 col-sm-4 col-md-3` — data (`hidden-xs hidden-sm`) | 0 | 0 | 60 | 60 |
+| **riga** | **190** | **190** | **68** | **68** |
+
+E il pannello si ricostruisce esattamente dalla riga:
+`panel = 1 (bordo) + padding-y del .panel-heading (8 a xs, 16 da sm) ×2 + riga + 1 (il
+border-bottom trasparente del .panel-heading) + 1 (bordo inferiore del pannello)`.
+→ 209 · 225 · 103 · 103 per il secondo tile, e **uno in meno** per il primo, che porta le
+classi `-bottom-not`.
+
+In Figma `.building-blocks/tile/content` è `HORIZONTAL` `NO_WRAP` e misura **48 a ogni banda**:
+i campi non si impilano mai.
+
+> **Non è un difetto di pagina: è un asse responsive che manca a una famiglia.** `Tile/Default`
+> (`10718:165`) e `.building-blocks/tile/content` (`10717:154`) hanno gli assi
+> `layout = fluid|fixed|selectable` e `expanded`, e **nessun asse di breakpoint**. La famiglia ha
+> **64 istanze vive su 5 slug** (`bacheca`, `conti`, `carte`, `cerca-risultati-luoghi`,
+> `myposte-index`): il giro va aperto misurando *quei* consumatori, non solo questa pagina —
+> è la regola «prima di dimensionare un lavoro sul numero di consumatori, chiedi di chi sono».
+
+⚠ **Un difetto del kit trovato di passaggio, da non correggere lato Figma.** Il primo tile porta
+`border-xs-bottom-not **bordeer**-sm-bottom-not border-md-bottom-not border-lg-bottom-not`: la
+seconda classe è **scritta male**. Si vede nel reso — a xs, md e lg il primo tile è 1px più
+basso del secondo (208/209, 102/103), a **sm sono identici** (225/225), perché lì la classe non
+esiste. È materiale da segnalazione al kit, non da modellare.
+
+## Fatti del kit da non ri-derivare
+
+- I tre blocchi hanno padding `24/16` (xs) · `40/32` (sm) · `40/40` (md·lg) il primo,
+  nessuno il secondo (porta `mb-2 mb-sm-4` come **margine**, 8 · 24 · 24 · 24), `16/40` il terzo.
+- `.form-inline .form-group` ha `padding-bottom: 24`; il `.form-check` è `hidden-xs hidden-sm`
+  e alto 28; i bottoni `.btn-xs.btn-default.btn-link.mb-0.pb-0` sono alti 24 e la loro line box
+  25,64.
+- `.pagination-wrap` è `mt-5` (32) e `hide-xs`; `ul.pagination` 34,84 con `margin-bottom: 8`;
+  le voci `.pagination a` hanno padding 6/6.

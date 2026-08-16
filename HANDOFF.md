@@ -1,14 +1,42 @@
 # Passaggio di consegne
 
-## Stato al 16/08 (secondo giro) — dove sei, e da dove riparti
+## Stato al 16/08 (terzo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **531.279,4015**. **19 schermate chiuse su 50**, tutte ferme.
-La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`) e
-coincide con la base. ⚠ **Rigenerare la base prima di scegliere la prossima schermata**: e' la
-cosa che in questo progetto marcisce piu' in fretta, e ha gia' fatto perdere tre giri.
+checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
 
-### Chiusa: `cerca-mappa-risultati` — Σ 432 → **0,06**
+### In corso: `bacheca` — Σ 1014,08 → **743,28**
+
+Delta **−296,77 / −286,50 / −80 / −80**. Diario:
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md). Cancello: **192 bande su
+196 ferme**.
+
+Chiusi i **tre pezzi di pagina**, tutti al pixel: il `pt-3` del blocco (16), la barra strumenti
+(**49,64 · 49,64 · 52 · 52**) e la paginazione (**1 · 80,84 · 80,84 · 80,84**).
+
+Resta **una causa sola, interamente misurata** — e non e' di pagina: **il tile non rifluisce**.
+Nel kit le quattro celle del `.row.gx-3` dentro `.panel-tile` si impilano sotto 992 (riga
+**190**) e stanno in linea da md (riga **68**); in Figma `.building-blocks/tile/content` e'
+`HORIZONTAL NO_WRAP` e misura **48 a ogni banda**. La tabella delle celle per banda e la
+formula che ricostruisce il pannello dalla riga stanno nel diario.
+
+⚠ **E' un giro di componente, non di schermata.** `Tile/Default` (`10718:165`) e
+`.building-blocks/tile/content` (`10717:154`) hanno gli assi `layout` ed `expanded` e
+**nessun asse di breakpoint**; la famiglia ha **64 istanze vive su 5 slug** (`bacheca`,
+`conti`, `carte`, `cerca-risultati-luoghi`, `myposte-index`). Prima di toccare la main vanno
+misurati *quei* consumatori. Restano poi due code piccole su `bacheca`: il blocco 1
+(−8 / 0 / −24 / −24) e il blocco 2 (−5,77 / −2,5 / −17 / −17).
+
+⚠ **Difetto del KIT trovato di passaggio**, da segnalare e non da modellare: il primo tile
+porta `bordeer-sm-bottom-not` — classe **scritta male**. Si vede nel reso: a xs, md e lg il
+primo tile e' 1px piu' basso del secondo, a sm sono identici.
+
+La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`),
+verificata con lo screenshot, e coincide con la base. ⚠ **Rigenerare la base prima di scegliere
+la prossima schermata**: e' la cosa che in questo progetto marcisce piu' in fretta, e ha gia'
+fatto perdere tre giri.
+
+### Chiusa nello stesso giro: `cerca-mappa-risultati` — Σ 432 → **0,06**
 
 Delta **−0,0156 alle quattro bande**, cioe' il solo 0,02 della riga inline del track slick,
 dichiarato nella descrizione di `component/search-filter/padding-y`. Cancello: **187 bande su
