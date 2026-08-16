@@ -232,5 +232,23 @@ Due sole code, entrambe di **contenuto dei blocchi**, non di struttura:
 | blocco 1 `abstract/myposte-bacheca` | −8 | 0 | −24 | −24 |
 | blocco 2 `content-filter` | −13,77 | −2,5 | −25 | −25 |
 
-Il blocco 1 del kit è due `.row`: la prima **33** a tutte le bande, la seconda **50 · 50 · 76 ·
-88**. Il blocco 2 è una `.row` sola: **192,27 · 121 · 137 · 137**.
+**Blocco 1** — due `.row`:
+
+| riga | contenuto | xs · sm · md · lg |
+|---|---|---|
+| 1 | `col-sm-7` > `ol.breadcrumb.breadcrumb-xs-trim-a` (con `padding-bottom: 8`) | **33** costante |
+| 2 | `col-sm-12` > `.abstract-wrap` (42 · 42 · 44 · 56) | **50 · 50 · 76 · 88** |
+
+⚠ La riga 2 non è l'`.abstract-wrap`: a xs la `.row` è **8** più alta della colonna, da md la
+colonna è **32** più alta del suo `.abstract-wrap`. Quei due scarti vanno nominati prima di
+modellarli — sono la prossima misura, non un numero da copiare.
+
+**Blocco 2** — una `.row` sola (**192,27 · 121 · 137 · 137**), con quattro colonne di cui due
+collassate:
+
+| colonna | contenuto | xs · md · lg |
+|---|---|---|
+| `col-sm-6` | `.form-group.form-searchbar.pb-1.pb-sm-4` (`search` 60 + padding **4** a xs, **24** da sm) | 64 · 84 · 84 |
+| `col-sm-6` | `.scroll-content-x` > `ul.list-inline-basic` (padding 8/8, `margin-top: 8`) | 51,27 · 59,27 · 59,27 |
+| `col-sm-12` | `.collapse` chiuso | **1** (il `min-height` della `.col-*`) |
+| `col-sm-3` | `.form-group.form-group-abs` dentro il collapse | 0 |

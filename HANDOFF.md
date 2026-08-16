@@ -5,52 +5,30 @@
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
 checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
 
-### In corso: `bacheca` — Σ 1014,08 → **743,28**
+### In corso: `bacheca` — Σ 1014,08 → **122,28**
 
-Delta **−296,77 / −286,50 / −80 / −80**. Diario:
+Delta **−21,77 / −2,50 / −49 / −49**. Diario:
 [`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md). Cancello: **192 bande su
 196 ferme**.
 
-Chiusi i **tre pezzi di pagina**, tutti al pixel: il `pt-3` del blocco (16), la barra strumenti
-(**49,64 · 49,64 · 52 · 52**) e la paginazione (**1 · 80,84 · 80,84 · 80,84**).
+Chiusi i tre pezzi di pagina (`pt-3`, barra strumenti **49,64 · 49,64 · 52 · 52**, paginazione
+**1 · 80,84 · 80,84 · 80,84**), il padding del blocco 2 (`mb-2 mb-sm-4` = 8/24/24/24) e — il
+grosso — **il riflusso del tile**, costruito **in pagina** dentro lo slot `Fields`, con una
+`row gx-3` `HORIZONTAL + WRAP` e le quattro celle a **frazioni della larghezza dello slot**
+(12/12·12/12·12/12 a xs, 12/12·10/12·8/12 a sm, 1/12·5/12·3/12·3/12 da md). Tile risultanti
+**208/209 · 225/225 · 102/103 · 102/103**, il kit al pixel.
 
-Resta **una causa sola, interamente misurata**: **il tile non rifluisce**. Nel kit le quattro
-celle del `.row.gx-3` dentro `.panel-tile` si impilano sotto 992 (riga **190**) e stanno in
-linea da md (riga **68**); in Figma `.building-blocks/tile/content` e' `HORIZONTAL NO_WRAP` e
-misura **48 a ogni banda**. La tabella delle celle per banda e la formula che ricostruisce il
-pannello dalla riga stanno nel diario.
+Restano **due sole code, tutt'e due di CONTENUTO dei blocchi**, non di struttura:
 
-⚠ **CORREZIONE, misurata subito dopo: NON e' un asse del componente.** Censiti i consumatori
-(kit renderizzato, 5 pagine × 4 larghezze), l'altezza di `.tile-row` da' **tre partizioni
-diverse**: `bacheca` riflette a **992** (190 · 190 · 68 · 68), `cerca-risultati-luoghi`,
-`conti` e `carte` a **768**, e `posteid` non rende affatto. Un asse su `Tile/Default`
-costringerebbe quattro consumatori con soglie diverse a condividerne una. Il riflusso e'
-aritmetica Bootstrap sulle celle di una `.row.gx-3` **annidata**, cioe' **contenuto dello slot
-`Fields`, autorato in pagina**.
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco 1 `abstract/myposte-bacheca` | −8 | 0 | −24 | −24 |
+| blocco 2 `content-filter` | −13,77 | −2,5 | −25 | −25 |
 
-**La prova che rende meccanico il prossimo giro e' gia' fatta**: si puo' creare un frame dentro
-quello slot (provato su `bacheca lg`, con ripristino, e le 4 altezze sono rimaste identiche).
-Quindi si costruisce in pagina un frame `HORIZONTAL + WRAP` con le quattro celle a larghezza
-**fissa per banda** — fissa e non `FILL`, perche' le celle hanno larghezze diverse fra loro e
-nessun `minWidth` unico puo' esprimere il riflusso (a xs servirebbe `m > 153`, a md `m ≤ 190`,
-a sm `m > 287`: intervallo vuoto). La tabella completa delle 16 larghezze e delle 4 altezze per
-banda, e la composizione di ogni cella, sono nel diario.
-
-⚠ Due trappole per chi costruisce: su `bacheca` i `.panel-tile` renderizzati sono **quattro**
-(il terzo e il quarto stanno nell'offcanvas e falsano la partizione se la sonda non e' scopata
-a `main`), e `posteid` porta la classe ma **rende 0**.
-
-Restano poi due code piccole su `bacheca`: il blocco 1 (−8 / 0 / −24 / −24) e il blocco 2
-(−5,77 / −2,5 / −17 / −17).
-
-⚠ **Difetto del KIT trovato di passaggio**, da segnalare e non da modellare: il primo tile
-porta `bordeer-sm-bottom-not` — classe **scritta male**. Si vede nel reso: a xs, md e lg il
-primo tile e' 1px piu' basso del secondo, a sm sono identici.
-
-La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`),
-verificata con lo screenshot, e coincide con la base. ⚠ **Rigenerare la base prima di scegliere
-la prossima schermata**: e' la cosa che in questo progetto marcisce piu' in fretta, e ha gia'
-fatto perdere tre giri.
+Le righe del kit sono gia' misurate e stanno nel diario (blocco 1: breadcrumb **33** costante +
+`.abstract-wrap` **50 · 50 · 76 · 88**; blocco 2: searchbar **64 · 84**, chip **51,27 · 59,27**,
+collapse **1**). ⚠ Due scarti vanno **nominati prima di modellarli**: a xs la riga 2 del blocco 1
+e' 8 piu' alta della sua colonna, e da md la colonna e' 32 piu' alta del suo `.abstract-wrap`.
 
 ### Chiusa nello stesso giro: `cerca-mappa-risultati` — Σ 432 → **0,06**
 
