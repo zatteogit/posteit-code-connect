@@ -5,36 +5,24 @@
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
 checksum delle 196 altezze **531.550,2015**. **19 schermate chiuse su 50**, tutte ferme.
 
-### Aperta: `cerca-spedizioni` — Σ **2265,28**
+### In corso: `cerca-spedizioni` — Σ 2265,28 → **956,28**
 
-Scelta da `classifica.py --form` sulla base rigenerata (checksum **532.293,4715**, nulla mosso
-dalla chiusura di `bacheca`). Delta **−1203,64 / −356,55 / −364,55 / −340,55**. Diario con la
-scomposizione completa:
+Delta **−398,64 / −172,55 / −204,55 / −180,55**. Cancello: **192 bande su 196 ferme**, e la
+variazione del totale (+1309) coincide alla cifra con quella della sola schermata. Diario:
 [`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
 
-Quattro blocchi, struttura giusta, aritmetica che chiude a tutte e quattro le bande. **Il
-blocco 1 e' gia' a delta 0**; il **blocco 2 (tracking) vale l'80 %** ed e' sceso fino alla
-singola pillola: **le prime cinque `main-pills` sono corte di 32 esatti da sm in su** — cinque
-per 32 fa 160, cioe' quasi tutto il delta di lg. *Un delta identico su cinque elementi
-consecutivi e' un difetto solo, non cinque.* A xs il regime cambia (le stesse pillole passano
-da 270 a 407-436, cioe' rifluiscono) e va misurato a parte.
+**Chiuse le cinque pillole di tracking**, che erano il pezzo grosso: rendono **270** a md e lg
+(il kit al pixel) e **407 · 407 · 407 · 407 · 431** a xs contro 407 · 407 · 406 · 411 · 436 — i
+residui sono differenze di **contenuto**, non di modello. I cinque difetti misurati sono
+diventati cinque scritture, tutte con la causa nel nome del nodo (tabella nel diario).
 
-**La pillola e' scesa fino in fondo, e sono CINQUE difetti, non uno** (tabella nel diario): il
-titolo rende 24 e non 20; il gap dopo la riga centrale e' `mb-sm-1` = **4** da sm e non 16; il
-bottone porta un `margin-bottom: 8`; e dentro la riga centrale mancano il gap 16 fra `progress`
-e `p`, il margine finale del `p` e il `mb-3` della `col-sm-9`. Il conto chiude a **−32** a lg e
-**−161** a xs.
+⚠ Il **segnaposto dell'illustrazione** e' ora alla scatola giusta (193×125) ma resta un
+segnaposto: buco di library confermato e documentato in `SEGNALAZIONE-LIBRARY.md` §7.
 
-⚠ **L'illustrazione e' il pezzo grosso, e la pista in `SEGNALAZIONE-LIBRARY.md` era negativa.**
-Il kit usa cinque `ico-cloud-tracking-*` da **193×125**; `Badge-Reactive/Spedizioni` esiste ed e'
-pubblicata ma le sue 19 varianti sono badge di *servizio* **80×80**, nessuno stato. Buco
-confermato, documentato in `SEGNALAZIONE-LIBRARY.md` §7. Intanto il segnaposto va portato alla
-scatola giusta: **a lg non guida la riga, a xs si'** — lo stesso 24×24 costa 0 a lg e **149** a xs.
-
-Restano da misurare: l'altezza kit del `p.fs-large` che apre il blocco; se le altre sette pillole
-hanno la stessa scomposizione (la sesta e l'ottava hanno scarti di segno diverso, quindi almeno
-una ha una causa in piu'); e i blocchi 3 e 4 — dove il 4 **cambia segno** fra sm e md
-(−16 → +16), la firma consueta di un riflusso modellato alla banda sbagliata.
+**Cosa resta**: il resto del blocco 2 (−119 / −132 / −204 / −180) — cioe' le pillole 6, 7 e 8,
+che hanno **forme diverse fra loro** e vanno aperte una per una, piu' il `p.fs-large` e gli
+stacchi delle due `.row`; il blocco 3 (−271,64 / −24,55 / −16,55 / −16,55); e il blocco 4
+(−8 / −16 / **+16** / **+16**), che **cambia segno** fra sm e md.
 
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**
 

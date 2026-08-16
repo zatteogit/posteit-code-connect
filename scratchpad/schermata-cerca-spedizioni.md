@@ -118,3 +118,55 @@ confermato e documentato in `SEGNALAZIONE-LIBRARY.md` §7.
 3. Il blocco 3 e il blocco 4 non sono ancora scomposti: valgono insieme
    −279,64 / −40,55 / −0,55 / −0,55 e il blocco 4 **cambia segno** fra sm e md (−16 → +16),
    che è di solito la firma di un riflusso modellato alla banda sbagliata.
+
+
+## Le cinque pillole di tracking, chiuse (16/08) — Σ 2265,28 → 956,28
+
+Delta **−1203,64 / −356,55 / −204,55 / −180,55 → −398,64 / −172,55 / −204,55 / −180,55**.
+Cancello: **192 bande su 196 ferme**, e la variazione del totale (**+1309**) coincide alla
+cifra con quella della sola `cerca-spedizioni` — nulla d'altro si è mosso.
+
+Le cinque pillole rendono ora **270 · 270 · 270 · 270 · 270** a md e lg (il kit al pixel) e
+**407 · 407 · 407 · 407 · 431** a xs contro 407 · 407 · 406 · 411 · 436. I cinque difetti
+misurati sono diventati cinque scritture, ognuna col nome del nodo che porta la causa:
+
+| difetto | portatore in Figma |
+|---|---|
+| titolo 20 → 24 | stile `body/medium/regular` (il `.kind` è **16/24**, non 14/20) |
+| stacco dopo la riga: 16 → 4 da sm | `itemSpacing` del wrap = 4, **più** `paddingTop: 12` sulla riga, così il primo stacco resta 16 |
+| bottone 24 → 32 | `paddingBottom: 8` del **wrap** (il `margin-bottom` del `.btn`, che resta dentro) |
+| gap `progress` → `p`: 8 → 16 | `paddingTop: 8` sul frame `p` (8 del gap + 8) |
+| `mb-3` della `col-sm-9` | `paddingBottom: 16` della riga (da sm); **a xs è il gap fra le due colonne** |
+
+> **Due stacchi diversi in un auto-layout con un solo `itemSpacing` si fanno col gap PICCOLO
+> più un padding sul figlio grande.** Il kit dà 16 dopo il titolo e 4 dopo la riga centrale (è
+> `mb-3 mb-sm-1`): gap 4 e `paddingTop: 12` sulla riga danno 16 e 4. Il contrario — gap 16 e un
+> padding negativo — non esiste.
+
+> **Lo stesso `margin-bottom` di un `<p>` cade dentro o fuori a seconda che la colonna
+> galleggi.** Da sm la `col-sm-9` è floated, quindi il margine resta e la colonna misura 128;
+> a xs non galleggia, il margine esce e **collassa col `mb-3`** (max(8,16) = 16), quindi la
+> colonna misura 144 e i 16 diventano il gap fra le due colonne impilate. È lo stesso
+> meccanismo dell'`h1` di `bacheca`, in un altro punto.
+
+> **Un `FILL` orizzontale su un figlio ne porta con sé uno verticale, e in un genitore che
+> hugga collassa.** Messa la `col-sm-9` a `FILL` per la larghezza, è diventata alta **1**: la
+> riga rendeva 136 invece di 285. Due correzioni, non una — `layoutSizingVertical = 'HUG'` sul
+> figlio **e** `primaryAxisSizingMode = 'AUTO'` sulla riga, che era rimasta `FIXED` a 136.
+
+**Residui dichiarati a xs**: le pillole 3, 4 e 5 rendono 407 · 407 · 431 contro 406 · 411 · 436.
+Sono differenze di **contenuto** — il testo va a capo in un punto diverso perché le stringhe non
+coincidono — non di modello.
+
+## Cosa resta
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco 2, il resto (pillole 6·7·8 + `p.fs-large` + gli stacchi delle due `.row`) | −119 | −132 | −204 | −180 |
+| blocco 3 (multiwrap) | −271,64 | −24,55 | −16,55 | −16,55 |
+| blocco 4 (link utili) | −8 | −16 | **+16** | **+16** |
+
+Le tre pillole restanti hanno **forme diverse** fra loro e da quelle di tracking (misurate: la
+sesta è due `col-sm-12` di 134+177 a lg e 260+270 a xs; la settima non ha colonne a quel
+livello; l'ottava ha una `col-xs-12` da 44), quindi vanno aperte una per una. Il blocco 4
+**cambia segno** fra sm e md, la firma consueta di un riflusso modellato alla banda sbagliata.
