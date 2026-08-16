@@ -188,3 +188,23 @@ trovare.*
 ⚠ Resta aperta, e ora è un'altra voce: **`home` modella un blocco del kit come due**, e il
 testo del primo («Cosa stai cercando?») nel kit non compare su `home` — è di `cerca`. Fondere i
 due blocchi è un lavoro di composizione, da fare nel giro della schermata `home` (Σ 9859).
+
+### Il «contenuto segnaposto divergente» era una sola pagina (16/08)
+
+Chiusa l'ultima delle tre voci aperte, e anche questa si è ridotta misurando.
+
+- **`a02`**: divergenza vera. Il kit dà `h2.content-heading` = «**Scegli l'opzione**»
+  (`scheda-concept-a02-elenco-np.shtml`), Figma diceva «L'offerta» come le altre dieci concept.
+  Corretto sulle quattro bande e rimessa la rampa **cross**, che il join per testo gli aveva
+  tolto proprio perché il testo non combaciava. Altezze: **invariate** (il titolo sta su una
+  riga in entrambi i casi).
+- **`landing` e `premium`**: **nessuna divergenza**. «Main pills Lead» e «Scopri di più» sono
+  esattamente il testo del kit — ma lì il kit ha un `<h2>` **senza nessuna classe**, non un
+  `.content-heading`. Il join per testo li aveva riportati a `heading/medium`, ed era la cosa
+  giusta: dentro un blocco pop quello stile rende quel che rende il kit. A mentire era **solo
+  il nome del nodo**, rinominato sui 16 (2 nodi × 2 pagine × 4 bande).
+
+> **Una voce di backlog nata da un join eredita i difetti del join.** «Contenuto segnaposto
+> divergente su `a02`, `landing`, `premium`» sembrava una lista di tre pagine da riportare al
+> kit: erano una pagina con un testo sbagliato e due con un **nome di nodo** sbagliato, cioè
+> due difetti di natura diversa che il join non sa distinguere perché guarda una cosa sola.
