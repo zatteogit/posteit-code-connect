@@ -18,10 +18,10 @@ cerca-mappa	lg	1200	1753
 cerca-mappa	md	1024	1775
 cerca-mappa	sm	768	1603
 cerca-mappa	xs	414	1487
-cerca-mappa-risultati	lg	1200	1545
-cerca-mappa-risultati	md	1024	1525
-cerca-mappa-risultati	sm	768	1361
-cerca-mappa-risultati	xs	414	1875
+cerca-mappa-risultati	lg	1200	1670
+cerca-mappa-risultati	md	1024	1650
+cerca-mappa-risultati	sm	768	1470
+cerca-mappa-risultati	xs	414	1948
 cerca-risultati	lg	1200	2960
 cerca-risultati	md	1024	2970
 cerca-risultati	sm	768	2804
@@ -171,9 +171,9 @@ b05 · Concept B (Base)	md	1024	1919.1875
 b05 · Concept B (Base)	sm	768	1697
 b05 · Concept B (Base)	xs	414	2039
 scheda-default · Scheda prodotto	lg	1334	7839.3511
-scheda-default · Scheda prodotto	md	1024	8020.09
-scheda-default · Scheda prodotto	sm	768	8257.21
-scheda-default · Scheda prodotto	xs	414	10162.7
+scheda-default · Scheda prodotto	md	1024	8020.0938
+scheda-default · Scheda prodotto	sm	768	8257.2051
+scheda-default · Scheda prodotto	xs	414	10162.667
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115
@@ -189,8 +189,8 @@ glossario · Glossario	xs	414	2079
 serv-online-pagamenti	lg	1334	2956
 serv-online-pagamenti	md	1024	3008
 serv-online-pagamenti	sm	768	2967
-serv-online-pagamenti	xs	414	4808.99
+serv-online-pagamenti	xs	414	4808.9946
 serv-online-spedizioni	lg	1334	3134
 serv-online-spedizioni	md	1024	3180
 serv-online-spedizioni	sm	768	3457
-serv-online-spedizioni	xs	414	4864.99
+serv-online-spedizioni	xs	414	4864.9946

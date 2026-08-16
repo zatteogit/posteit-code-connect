@@ -1,31 +1,55 @@
 # Passaggio di consegne
 
-## Stato al 16/08 — dove sei, e da dove riparti
+## Stato al 16/08 (secondo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **530.847,4011**. **18 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **531.279,4015**. **19 schermate chiuse su 50**, tutte ferme.
 La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`) e
 coincide con la base. ⚠ **Rigenerare la base prima di scegliere la prossima schermata**: e' la
 cosa che in questo progetto marcisce piu' in fretta, e ha gia' fatto perdere tre giri.
 
-### In corso: `cerca-mappa-risultati` — Σ 940 → **432,06**
+### Chiusa: `cerca-mappa-risultati` — Σ 432 → **0,06**
 
-Delta **−73 / −109 / −125 / −125**. Diario:
+Delta **−0,0156 alle quattro bande**, cioe' il solo 0,02 della riga inline del track slick,
+dichiarato nella descrizione di `component/search-filter/padding-y`. Cancello: **187 bande su
+196 ferme** (le altre 5 differenze sono ≤0,04 e sono precisione — la base vecchia le teneva a
+due decimali). Diario completo, con tutte le misure:
 [`scratchpad/schermata-cerca-mappa-risultati.md`](scratchpad/schermata-cerca-mappa-risultati.md).
-Restano **due cause sole, entrambe gia' misurate** — chi riprende non deve rifare nessuna sonda:
 
-1. **Barra filtri, −5,02 costante.** Il kit la fa `3 + 35 + 3`: `padding: .1875rem 0` su
-   `.content-filter-button` e `.slick-list` (`assets-da/app/cerca/css/cerca.css:44`) attorno a
-   un `.btn-filter-search` alto **35**. Figma ha un bottone da 36 senza il padding.
-2. **Altezza delle card**, il resto. Figma le rende **220**, il kit **260 da sm** e
-   **252 · 210 · 252 · 210 a xs**. Sono due fatti distinti: a xs due card su quattro hanno
-   **40 in piu' di contenuto**; da sm interviene l'**equalizzazione JS** (`equalize-3`, spenta
-   a xs — comportamento gia' documentato in CLAUDE.md), che le porta tutte a 260. In Figma si
-   riproduce con `layoutSizingVertical: 'FILL'` sui figli.
+Le due cause previste erano quelle giuste, ma **la seconda aveva la diagnosi sbagliata**: non
+«40 in piu' di contenuto» ma un `<p class="mb-3">` col chip distanza — **26 di line box + 16 di
+margine = 42**, che e' esattamente lo scarto fra 252 e 210. E le card **non chiedevano una
+famiglia nuova**: sono `.panel-cards` nuda, che la cascata rende **identica** a
+`.panel-cards-default` (`core.css:9057` fa gia' cio' che fa `:9402`), quindi la famiglia era
+gia' `Card/simple/default` — estesa con `has tag` e `has second line`, booleani di default
+`false`, che e' il motivo per cui 187 bande non si muovono.
 
-⚠ Le larghezze della barra filtri stanno in **`cerca.css`, non in `core.css`**, e sono
-dichiarate per **banda chiusa** (`min-width … and max-width …`): non cascatano, ognuna va letta
-per se'. La tabella completa e' nel diario.
+Token creati, tutti con l'ancora in descrizione: `component/search-filter/{padding-y,
+button-height,track-width}`, `component/card/margin-bottom` (16·24·32·32),
+`component/button/margin-top` (8).
+
+### Il cancello visivo di quella schermata: una chiusa, tre aperte
+
+Blocchi 8×8 **9,09 / 7,88 / 6,98 / 6,01 %**. **Nessuno dei tre residui muove un'altezza**, e
+per questo nessuno era visibile prima dell'affiancamento. Sono misurati: chi li chiude non
+deve rifare nessuna sonda (numeri nel diario, sezione finale).
+
+1. **Le frecce slick della barra filtri.** Esistono al **solo sm** (a xs `prev` e' a x = −81,
+   fuori schermo, e `next` e' `display:none`; a md e lg **non stanno nel DOM**). Bottone 36×36,
+   cerchio `::before` **70% = 25,2** inset 15%, bordo 1px `#0047BB`, pieno `#E2E2E6` da
+   disabilitato + icona a `opacity .33` (`accessible-slick-theme.css:188-280`). A sm `prev`
+   x=22, `next` x=708 — ed e' anche la ragione del `margin-left: 50` del bottone «Filtri».
+2. **La spunta della chip selezionata sta dal lato sbagliato**: il kit la mette **in coda**,
+   `.atom/button-group/chip/multiple` la mette in testa e col glifo cerchiato. E' un difetto
+   **dell'atomo**, da misurare sui suoi consumatori e correggere in un giro suo.
+3. **I 24px di gutter della barra filtri.** La sua colonna porta **`p-0`**, quindi e' larga
+   quanto il box del container (414 · 744 · 803,33 · 970) e appartiene alla famiglia
+   `tech/grid/width/**container**`, non `content`. ⚠ Il carrier NON e' il `maxWidth` ma il
+   `padding 12/12` del `container` a monte: chiuderla vuol dire spostare quel gutter sulle
+   altre righe (la ricetta di `vol-01`), cioe' una scrittura su una main condivisa.
+
+⚠ Le misure della barra filtri stanno in **`cerca.css`, non in `core.css`**, e sono dichiarate
+per **banda chiusa** (`min-width … and max-width …`): non cascatano, ognuna va letta per se'.
 
 ### Voci di sistema chiuse in questi due giorni
 
@@ -54,7 +78,15 @@ per se'. La tabella completa e' nel diario.
 
 ### Le regole nuove, tutte in `CLAUDE.md`
 
-Le tre che serviranno per prime: **un `FILL` senza `minWidth` in una riga `WRAP` non impila,
+Le tre di questo giro: **in una riga `WRAP`, se OGNI figlio e' `FILL` sul counter axis niente
+definisce l'altezza della linea e la riga collassa** — il piu' alto deve restare `HUG`, ed e'
+anche il modello fedele dell'equalizzazione JS; **il `pop generic` non tocca `.panel-cards`**
+(la lista vera e' cinque classi, `core.css:14393`), quindi il pin `Typography Variant` sul
+blocco e' piu' largo del selettore del kit e va ristretto dove il kit non lo applica; **prima
+di costruire una famiglia per una classe «diversa», leggi la cascata** — due classi possono
+rendere identiche e la seconda essere ridondante.
+
+Le tre del giro precedente: **un `FILL` senza `minWidth` in una riga `WRAP` non impila,
 distribuisce** (il `minWidth` e' il carrier del riflusso, e si calcola come **intervallo** su
 tutte le bande insieme); **gli override d'istanza si ritrovano per nome, ma solo se i nomi
 coincidono NEL MOMENTO dello swap** — rinominarli dopo non li recupera; **un `use_figma` andato

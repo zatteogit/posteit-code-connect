@@ -27,3 +27,8 @@ output/
 # ogni giro è puro spreco: lo script salta i file già presenti se non gli si passa
 # `--rifai`. Versionarli no: il repo pesa già 98 MB.
 scratchpad/kit-render/
+
+# Stessa ragione per `scratchpad/figma-render/`: sono gli scatti dei frame Figma
+# scaricati da `get_screenshot` per l'affiancamento a scala 1. Si rigenerano in una
+# chiamata e valgono solo per il giro in cui sono stati presi.
+scratchpad/figma-render/

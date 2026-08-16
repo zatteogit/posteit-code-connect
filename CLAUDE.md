@@ -3025,3 +3025,61 @@ Costruite `component/section/heading-h4/{font-size,line-height,letter-spacing}` 
 
 ⚠ **I sei stili `heading/*` sono tutti senza descrizione**, quindi nessuna delle loro rampe è
 falsificabile contro il kit. `heading/small` è 20/**30** e non copre `.h4` (20/28).
+
+## `cerca-mappa-risultati` chiusa a Σ 0,06 (16/08) — e la cascata che salva un componente
+
+Diciannovesima schermata: **1948 · 1470 · 1650 · 1670**, delta −0,0156 alle quattro bande (il
+solo 0,02 della riga inline del track slick). Cancello: **187 bande su 196 ferme**. Dettaglio in
+[`scratchpad/schermata-cerca-mappa-risultati.md`](scratchpad/schermata-cerca-mappa-risultati.md).
+
+> **Prima di costruire una famiglia per una classe che «non c'è», leggi la cascata.** Le card
+> sono `class="panel panel-cards"` **nuda** — 4 istanze, una pagina sola — mentre la famiglia
+> Figma ha per ancora `.panel-cards-default:not(…)`. Sembrava un componente nuovo, e il conto
+> dei consumatori (uno) diceva pure di non farlo: stallo. Lo scioglie la cascata —
+> `.panel-cards .panel-footer` (`core.css:9057`) fa **esattamente** ciò che fa
+> `.panel-cards-default .panel-footer` (`:9402`), e ogni altra regola `-default` chiede una
+> classe in più. **Le due forme rendono identiche**, quindi la famiglia giusta era quella che
+> c'era già, e il `:not()` dell'ancora esclude i **fratelli**, non la forma base. *È il gemello
+> della regola «la famiglia giusta la decide la cascata, non il nome», applicata al caso in cui
+> la cascata dice che non c'è nessuna differenza da modellare.*
+
+> **In una riga `WRAP`, se OGNI figlio è `FILL` sul counter axis, niente definisce l'altezza
+> della linea e la riga collassa.** Messo il `FILL` su tutte e quattro le card per riprodurre
+> l'equalizzazione JS, la riga è passata da 568 a **109,5**. Va solo sulle **corte**: la più
+> alta resta `HUG` perché è lei a dettare la misura — ed è anche il modello **fedele**, perché
+> `doEqualize` scrive `min-height` pari al massimo delle altezze **naturali**, cioè deriva il
+> numero dall'elemento che non tocca. La catena è `istanza → wrap → panel → contenuto`, così lo
+> slack finisce nel blocco di testo e il footer resta in basso, come nel kit. È il gemello
+> esatto della regola del giro prima («un `FILL` senza `minWidth` non impila, distribuisce»):
+> **il `FILL` in un wrap ha bisogno di qualcuno che non sia `FILL`.**
+
+> **Il `pop generic` non tocca `.panel-cards`, e la nota che avevo scritto qui era troppo
+> larga.** La regola (`core.css:14393`) elenca cinque contenitori e basta —
+> `.panel-cards-detailed`, `.panel-cards-detailed-bg`, `.panel-cards-default-call`,
+> `.panel-cards-trendy`, `.main-pills` — non «`.panel-cards-*`». Conseguenza di sistema: **il
+> pin `Typography Variant = pop` sta sul blocco, quindi è più largo del selettore del kit**, e
+> ogni `heading/medium` dentro un blocco pop rampa a lg anche dove il kit non lo fa. Il rimedio
+> non è uno stile piatto nuovo: è pinnare `default` sul sottoalbero che il kit esclude, che è
+> l'informazione vera, con la ragione nel nome del nodo.
+
+> **Un difetto di 42px può avere la causa scritta nel markup.** Le consegne dicevano «due card
+> su quattro hanno 40 in più di contenuto»: sono **42**, ed è un `<p class="mb-3">` con dentro
+> `<span class="tag tag-info distance">` — **26** di line box (il chip è 24 dentro una riga
+> 16/24) **+ 16** di margine. *Un numero arrotondato in una consegna è un numero di cui nessuno
+> ha ancora trovato la causa.*
+
+**Fatti del kit da non ri-derivare.** `.panel-cards` ha `margin-bottom` **32 di base**
+(`core.css:8999`, quindi md e lg), **24 a sm in banda chiusa** (`:13596`+`:13787`) e **16 a xs**
+(`:12703`+`:13157`) — la rampa **non cascata**. In Figma il portatore è il `counterAxisSpacing`
+della riga **più il suo `paddingBottom`**: il margine dell'ultima riga conta, perché `.row` ha
+il clearfix di Bootstrap. La barra filtri è `3 + 35 + 3` — `.btn-filter-search { height:
+2.1875rem }` e `padding: .1875rem 0` su bottone e pista, entrambe in **`assets-da/app/cerca/
+css/cerca.css`** e per banda chiusa; la stessa regola dichiara un `margin-top: .375rem` che il
+kit **non rende**. La pista chip è **fissa e ritaglia** (515 · 680 · 850 da sm, fluida a xs).
+
+> **Il cancello visivo ha trovato tre residui a delta di altezza ZERO** — frecce slick assenti,
+> spunta della chip dal lato sbagliato, 24px di gutter sulla colonna `p-0` — cioè tre cose che
+> nessuna misura di altezza poteva vedere e che il confronto affiancato nomina in un colpo. E
+> la terza porta una regola sua: **legare il clamp non è cambiare la larghezza**. Il `maxWidth`
+> non decide niente se a monte c'è un `padding 12/12` che stringe; il carrier di `p-0` è quel
+> padding, non il token della colonna.

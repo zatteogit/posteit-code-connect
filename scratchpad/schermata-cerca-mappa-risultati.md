@@ -149,3 +149,147 @@ Delta residuo **−73 / −109 / −125 / −125**, e le cause sono due:
 
 Il passo successivo è misurare il contenuto delle quattro card del kit e capire i 40 mancanti,
 poi accendere l'equalizzazione da sm.
+
+## Chiusa il 16/08 — Σ 432 → **0,06**, e le due cause erano quelle scritte
+
+Delta **−0,0156 alle quattro bande** (Figma 1948 · 1470 · 1650 · 1670 contro il kit
+1948,0156 · 1470,0156 · 1650,0156 · 1670,0156): il residuo è **un numero solo**, lo 0,02
+della riga inline del track slick, dichiarato nella descrizione di
+`component/search-filter/padding-y`. Cancello: base rigenerata, **187 bande su 196 ferme**,
+le 18 schermate già chiuse tutte immobili. Le uniche righe mosse sono le quattro di questa
+schermata (+73 / +109 / +125 / +125); altre cinque differiscono di ≤0,04 e sono **precisione**
+— la base precedente le aveva salvate a due decimali.
+
+### 1. La barra filtri: `3 + 35 + 3`, e non 36
+
+Il kit la fa con due regole di **`assets-da/app/cerca/css/cerca.css`**, non di `core.css`:
+`.btn-filter-search { height: 2.1875rem }` (**35**, `:10-13`) e
+`.slick-slider .slick-list, .content-filter-button { padding: 0.1875rem 0 }` (**3**, `:43-46`).
+Figma aveva un bottone `Size=xs` da 36 e nessun padding. Creati due token con l'ancora in
+descrizione — `component/search-filter/padding-y` (alias a `spacing/padding/compact-block`) e
+`component/search-filter/button-height` = 35 — e applicati alle quattro bande: barra **41**
+ovunque.
+
+> **La stessa regola dichiara `margin-top: .375rem`, che il kit non rende**: il bottone sta a
+> 3px dal bordo, cioè al solo padding. Scritto nella descrizione del token, perché chi rilegge
+> il CSS lo troverebbe e lo aggiungerebbe.
+
+### 2. Le card: la cascata dice che la famiglia era già quella giusta
+
+Il markup dà **`class="panel panel-cards"` nuda** — 8 occorrenze in tutto il kit, **tutte su
+questa pagina** — mentre la famiglia Figma `Card/simple/default` ha per ancora
+`.panel-cards-default:not(…)`. Sembrava un componente da costruire. Non lo era:
+
+> **`.panel-cards .panel-footer` (`core.css:9057`) fa già esattamente ciò che fa
+> `.panel-cards-default .panel-footer` (`:9402`)** — `padding: 0`, fondo trasparente, niente
+> bordo, raggio 0 — e tutte le altre regole `-default` chiedono una classe in più
+> (`mode-center`, `-icon`, `-news`, `-call`). Le due forme **rendono identiche**, quindi la
+> famiglia giusta era quella che c'era già, e il `:not()` dell'ancora esclude i **fratelli**,
+> non la forma base. *Quando due classi modellano lo stesso elemento, guarda la regola in cui
+> una vince: qui non ne vince nessuna, perché dicono la stessa cosa.*
+
+Estesa con la convenzione che la famiglia usa già (`has CTA`, aggiunto il 07/08): due
+BOOLEAN **di default `false`** — `has tag` (la riga `p.mb-3` col chip distanza) e
+`has second line` (il secondo `<p>`) — più la TEXT property `p2`. Le 4 varianti restano
+204 · 220 · 204 · 220: **un booleano spento non costa niente**, ed è la ragione per cui
+187 bande non si muovono.
+
+**I 42px che mancavano non erano «40 di contenuto in più».** Le card 1 e 3 hanno un
+`<p class="mb-3">` con dentro `<span class="tag tag-info fs-extrasmall distance">`: il
+paragrafo misura **26** (line box inline: il chip è 24 dentro una riga 16/24) e il margine
+**16**. 26 + 16 = 42, che è esattamente lo scarto fra 252 e 210.
+
+L'aritmetica della card, che torna a tutte e quattro le bande:
+
+```
+card = 2 (bordo) + padding wrap (16 xs / 24 sm+) ×2
+     + heading 36 + 8
+     + [tag 24 + 18]            ← 18 = mb-3 16 + 2 di line box
+     + riga1 24 + 8 + riga2 24 + 24   ← 24 = mb-4 di .cards-content
+     + [8 + footer 36 + (8 a xs)]     ← 8 = margin-top del .btn (core.css:9118)
+xs alta 252 · xs bassa 210 · sm+ 260 (equalizzate)
+```
+
+Footer: `Size=xs` sul bottone (**36**, non i 52 di `Size=default` — lo stesso difetto di
+`cerca`), CTA circolare via `swapComponent` su `button/icon/on-light` `Type=primary, Size=xs`
+(**30×30**), riga a `SPACE_BETWEEN` perché nel kit la CTA è `pull-right`. Padding del gruppo:
+`component/button/margin-top` (8, creato) sopra e `component/button/group/margin` (8/0/0/0)
+sotto — la main tiene 16 perché somma `mt-2` + il margine del `.btn`, e **qui il `.btn-container`
+è nudo**.
+
+Riga: `counterAxisSpacing` **e** `paddingBottom` legati a `component/card/margin-bottom`
+(16 · 24 · 32 · 32, creato). Il padding inferiore serve perché **il margine dell'ultima riga
+conta**: `.row` ha il clearfix di Bootstrap. Righe risultanti **988 · 568 · 584 · 584**, il kit
+al pixel.
+
+### 3. Il titolo, e il pop che non arriva
+
+`h3.h2.cards-text-heading` è **24/36 bold a tutte e quattro le bande**, lg compreso, benché il
+blocco sia `display-pop`. La ragione sta nel selettore: `/* Pop generic */` (`core.css:14393`)
+elenca **`.panel-cards-detailed`, `.panel-cards-detailed-bg`, `.panel-cards-default-call`,
+`.panel-cards-trendy` e `.main-pills`** — e basta. `.panel-cards` non c'è.
+
+> **In Figma il pin `Typography Variant = pop` sta sul blocco, cioè è più largo del selettore
+> del kit.** Il rimedio non è un nuovo stile piatto: è pinnare `default` sulla **riga** delle
+> card, che è esattamente ciò che il kit dice («qui dentro il pop non si applica»), e usare
+> `heading/medium`, che la rampa ce l'ha già. Il nome del nodo lo dichiara.
+
+### 4. L'equalizzazione, e il collasso che l'ha insegnata
+
+Da sm il kit pareggia le card con `equalize-3` (a xs è spenta). In Figma si chiede col
+`layoutSizingVertical: 'FILL'` sui figli — ma applicato a **tutte e quattro** le card la riga
+è collassata a 109,5.
+
+> **In una riga `WRAP`, se ogni figlio è `FILL` sul counter axis, niente definisce l'altezza
+> della linea.** Il `FILL` va **solo sulle card corte**: la più alta deve restare `HUG`, perché
+> è lei a dettare la misura. Ed è anche il modello fedele — l'equalizzazione JS scrive
+> `min-height` pari al **massimo delle altezze naturali**, cioè deriva il numero dalla card che
+> non è stata toccata. Catena: istanza → `wrap` → `panel` → `p`, così lo slack finisce nel
+> contenuto e il footer resta in basso, come nel kit.
+
+L'esperimento che l'ha isolato è quello canonico di questo file: **una leva alla volta su una
+card sola**, rileggendo dopo ognuna.
+
+## Il cancello visivo, e i tre residui che nessuna altezza poteva vedere
+
+Blocchi 8×8: **9,09 / 7,88 / 6,98 / 6,01 %**. Affiancando a scala 1 sono emerse tre cose a
+**delta di altezza zero**. Una chiusa, due nominate e misurate.
+
+**Chiusa — la pista delle chip non ritagliava.** `.content-filter-slider` ha larghezza **fissa
+e per banda chiusa** (`cerca.css`: sm `32.1875rem` = 515, md `42.5rem` = 680, lg `53.125rem`
+= 850; a xs `calc(100% − 137)`, cioè fluida) e **taglia** le chip che non entrano. In Figma era
+`HUG` — 577,5 dentro un contenitore da 390, cioè uno sbordamento visibile senza bisogno del
+kit. Creato `component/search-filter/track-width` (legato da sm; a xs il portatore è il `FILL`,
+e la descrizione lo dice) + `clipsContent`. Ora Figma taglia «Cassette P» esattamente come il
+kit.
+
+**Aperta 1 — le frecce slick.** Esistono al **solo sm**: a xs `prev` è a `x = −81` (fuori
+schermo) e `next` è `display:none`; a **md e lg non stanno proprio nel DOM** (le chip entrano
+nella pista). Misure pronte, da `accessible-slick-theme.css:188-280`: bottone **36×36**,
+raggio 36, fondo e bordo trasparenti, `top: -43px` + `translate(0,-50%)`; il cerchio visibile è
+lo pseudo `::before`, **70% × 70% = 25,2**, inset 15% (5,4), bordo **1px #0047BB**, raggio 16,
+`z-index: -1`; da disabilitato il cerchio è **pieno #E2E2E6 con bordo #E2E2E6** e l'icona va a
+`opacity: 0.33`. Posizioni a sm: `prev` **x=22**, `next` **x=708** (contenitore x=12, w=744).
+È anche la ragione del `margin-left: 50` del bottone «Filtri» a sm — fa posto alla freccia,
+che è assoluta.
+
+**Aperta 2 — la spunta della chip selezionata sta dal lato sbagliato.** Il kit la mette **in
+coda** all'etichetta (spunta semplice); `.atom/button-group/chip/multiple` la mette **in testa**
+e col glifo cerchiato. È un difetto **dell'atomo**, non di questa schermata: va misurato sui
+suoi consumatori e corretto in un giro suo.
+
+**Aperta 3 — i 24px di gutter della barra filtri.** La colonna della barra è
+`col-md-10 col-md-push-1 col-structure **p-0**` (riga 106 del markup), quindi **è larga quanto
+il box del container**: 414 · 744 · 803,33 · 970. Figma la lega a
+`tech/grid/width/content/col-md-10` e rende 390 · 720 · 779 · 946 — la differenza è **il gutter
+pair**, ed è la stessa distinzione fra le due famiglie `tech/grid/width/{container,content}`.
+
+> **Legare il clamp non basta, e non è il carrier.** Il `maxWidth` non decide la larghezza: la
+> decide il `padding 12/12` del `container` a monte. Modellare `p-0` chiede di spostare quel
+> gutter dal contenitore alle **altre** righe (la ricetta di `vol-01`) — cioè una scrittura su
+> una main condivisa, non un legame. Per questo è dichiarata e non fatta.
+>
+> Nota che la riga delle **card** invece è giusta: sta dentro un `col-sm-12` annidato dentro la
+> colonna `p-0`, quindi il gutter torna e la sua larghezza è la famiglia `content`
+> (390 · 720 · 779 · 946). Le due righe hanno la stessa classe e **due famiglie diverse**, ed è
+> corretto.
