@@ -1,5 +1,67 @@
 # Passaggio di consegne
 
+## Stato al 16/08 — dove sei, e da dove riparti
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **530.847,4011**. **18 schermate chiuse su 50**, tutte ferme.
+La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`) e
+coincide con la base. ⚠ **Rigenerare la base prima di scegliere la prossima schermata**: e' la
+cosa che in questo progetto marcisce piu' in fretta, e ha gia' fatto perdere tre giri.
+
+### In corso: `cerca-mappa-risultati` — Σ 940 → **432,06**
+
+Delta **−73 / −109 / −125 / −125**. Diario:
+[`scratchpad/schermata-cerca-mappa-risultati.md`](scratchpad/schermata-cerca-mappa-risultati.md).
+Restano **due cause sole, entrambe gia' misurate** — chi riprende non deve rifare nessuna sonda:
+
+1. **Barra filtri, −5,02 costante.** Il kit la fa `3 + 35 + 3`: `padding: .1875rem 0` su
+   `.content-filter-button` e `.slick-list` (`assets-da/app/cerca/css/cerca.css:44`) attorno a
+   un `.btn-filter-search` alto **35**. Figma ha un bottone da 36 senza il padding.
+2. **Altezza delle card**, il resto. Figma le rende **220**, il kit **260 da sm** e
+   **252 · 210 · 252 · 210 a xs**. Sono due fatti distinti: a xs due card su quattro hanno
+   **40 in piu' di contenuto**; da sm interviene l'**equalizzazione JS** (`equalize-3`, spenta
+   a xs — comportamento gia' documentato in CLAUDE.md), che le porta tutte a 260. In Figma si
+   riproduce con `layoutSizingVertical: 'FILL'` sui figli.
+
+⚠ Le larghezze della barra filtri stanno in **`cerca.css`, non in `core.css`**, e sono
+dichiarate per **banda chiusa** (`min-width … and max-width …`): non cascatano, ognuna va letta
+per se'. La tabella completa e' nel diario.
+
+### Voci di sistema chiuse in questi due giorni
+
+- **`display-pop` sta sul BLOCCO, non sulla pagina** — 152 pin di pagina tolti, 200 pin di
+  blocco accesi, rampa **cross** di `.content-heading` costruita
+  (`component/section/heading`, 192 TEXT). `scratchpad/display-pop/RAPPORTO.md`.
+- **Quarta rampa** `.h4.content-heading` (solo `profilo`): `component/section/heading-h4` +
+  `typography/heading/weight/h4`.
+- **Censimento `display-pop` rifatto**: un blocco commentato non e' un blocco — 213 → 210.
+  Ora e' uno strumento, `tools/gate/censimento_display_pop.py`.
+- **`cerca-risultati` chiusa a Σ 0** (il `−1` era il `min-height: 1px` di ogni `.col-*` di
+  Bootstrap), con la foto della card stretch scalata come il kit (asse `scala` su
+  `.building-blocks/media/detailed/image/vertical`).
+
+### Aperte, nominate e misurate
+
+1. **`home` modella un blocco del kit come due**: il kit ha un solo `<div class="content">`
+   (righe 63-220) con dentro **sia la barra di ricerca sia le card «Servizi in evidenza»**;
+   Figma ne fa due. Il testo del primo («Cosa stai cercando?») su `home` nel kit non c'e' — e'
+   di `cerca`. Da fondere nel giro della schermata `home` (Σ 9859, la piu' lontana di tutte).
+2. **I sei stili `heading/*` sono senza descrizione**, quindi nessuna delle loro rampe e'
+   falsificabile contro il kit. `heading/small` e' 20/**30** e non copre `.h4` (20/28).
+3. **`brand`** ha sciolto +366 a sm di geometria stantia: difetto vecchio diventato visibile.
+4. **A xs la terza card di `cerca-risultati`** porta ancora una foto che il kit non le da'
+   (743×285); l'altezza e' comunque giusta.
+
+### Le regole nuove, tutte in `CLAUDE.md`
+
+Le tre che serviranno per prime: **un `FILL` senza `minWidth` in una riga `WRAP` non impila,
+distribuisce** (il `minWidth` e' il carrier del riflusso, e si calcola come **intervallo** su
+tutte le bande insieme); **gli override d'istanza si ritrovano per nome, ma solo se i nomi
+coincidono NEL MOMENTO dello swap** — rinominarli dopo non li recupera; **un `use_figma` andato
+in timeout PUO' aver applicato tutto**, quindi passate idempotenti e rilettura prima di
+ri-eseguire.
+
+
 ## Il giro del 15/08 (secondo): `display-pop` per BLOCCO — giro di sistema, 50 pagine
 
 **Cancello: 17 schermate chiuse su 17 FERME.** Checksum delle 196 altezze
