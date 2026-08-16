@@ -19,9 +19,22 @@ per 32 fa 160, cioe' quasi tutto il delta di lg. *Un delta identico su cinque el
 consecutivi e' un difetto solo, non cinque.* A xs il regime cambia (le stesse pillole passano
 da 270 a 407-436, cioe' rifluiscono) e va misurato a parte.
 
-Restano da misurare, prima di toccare: l'altezza kit del `p.fs-large` che apre il blocco, la
-composizione interna di UNA pillola corta, e i blocchi 3 e 4 — dove il 4 **cambia segno** fra
-sm e md (−16 → +16), la firma consueta di un riflusso modellato alla banda sbagliata.
+**La pillola e' scesa fino in fondo, e sono CINQUE difetti, non uno** (tabella nel diario): il
+titolo rende 24 e non 20; il gap dopo la riga centrale e' `mb-sm-1` = **4** da sm e non 16; il
+bottone porta un `margin-bottom: 8`; e dentro la riga centrale mancano il gap 16 fra `progress`
+e `p`, il margine finale del `p` e il `mb-3` della `col-sm-9`. Il conto chiude a **−32** a lg e
+**−161** a xs.
+
+⚠ **L'illustrazione e' il pezzo grosso, e la pista in `SEGNALAZIONE-LIBRARY.md` era negativa.**
+Il kit usa cinque `ico-cloud-tracking-*` da **193×125**; `Badge-Reactive/Spedizioni` esiste ed e'
+pubblicata ma le sue 19 varianti sono badge di *servizio* **80×80**, nessuno stato. Buco
+confermato, documentato in `SEGNALAZIONE-LIBRARY.md` §7. Intanto il segnaposto va portato alla
+scatola giusta: **a lg non guida la riga, a xs si'** — lo stesso 24×24 costa 0 a lg e **149** a xs.
+
+Restano da misurare: l'altezza kit del `p.fs-large` che apre il blocco; se le altre sette pillole
+hanno la stessa scomposizione (la sesta e l'ottava hanno scarti di segno diverso, quindi almeno
+una ha una causa in piu'); e i blocchi 3 e 4 — dove il 4 **cambia segno** fra sm e md
+(−16 → +16), la firma consueta di un riflusso modellato alla banda sbagliata.
 
 ### Chiusa: `bacheca` — Σ 1014,08 → **0**
 

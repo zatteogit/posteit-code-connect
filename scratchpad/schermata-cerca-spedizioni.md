@@ -58,11 +58,63 @@ Le otto pillole, kit contro Figma:
 diversi dentro lo stesso gruppo. E `Aiutaci a migliorare` è l'unica **più alta** in Figma
 (+20 a xs): un difetto di segno opposto in mezzo agli altri.
 
+## La pillola, scomposta fino in fondo — e sono CINQUE difetti, non uno
+
+Composizione della prima pillola («In Consegna»), kit contro Figma. Le due colonne di sinistra
+sono misurate dal DOM, la terza è la differenza:
+
+| pezzo | kit lg | Figma lg | Δ | causa |
+|---|---|---|---|---|
+| titolo (`col-sm-12.mb-3`) | 24 | 20 | −4 | il testo rende **16/24**; in Figma il TEXT è 20 |
+| gap (`mb-3`) | 16 | 16 | 0 | ✓ |
+| riga centrale | **144** | **112** | **−32** | vedi sotto |
+| gap (`mb-3 mb-sm-1`) | **4** | 16 | **+12** | è `mb-sm-1` da sm, non `mb-3` |
+| bottone (`col-sm-12`) | 32 | 24 | −8 | il `.btn` porta `margin-bottom: 8` |
+| **contenuto** | **220** | **188** | **−32** | |
+
+E la riga centrale:
+
+| | kit | Figma | Δ |
+|---|---|---|---|
+| `col-sm-9` | 128 | 112 | −16 |
+| — gap `progress` → `p` | **16** | 8 | −8 |
+| — margine finale del `p` | **8** | 0 | −8 |
+| `mb-3` della `col-sm-9` | **16** | 0 | −16 |
+| `col-sm-3` (illustrazione) | **125** | 24 (segnaposto) | non guida a lg |
+
+`(128 + 16) = 144` contro 112: **−32**, che chiude il conto della pillola.
+
+> **A lg l'illustrazione non guida, a xs sì — ed è lì che il difetto esplode.** A lg la riga è
+> `max(144, 125)` e i 125 dell'immagine sono coperti dalla colonna di testo; a xs le due colonne
+> si impilano e la riga diventa `160 + 125 = 285` contro i 136 di Figma. Lo stesso segnaposto da
+> 24×24 costa **0 a lg e 149 a xs**. *Un elemento che non guida a una banda non è un elemento
+> che non conta: conta all'altra.*
+
+Verifica del conto a xs: `24 + 16 + 285 + 16 + 32 = 373` (kit) contro `20 + 16 + 136 + 16 + 24 = 212`
+(Figma) → **−161**, cioè esattamente lo scarto misurato sulla pillola. E il secondo gap a xs è
+**16 in entrambi**, perché la classe è `mb-3 mb-sm-1`: sbagliato solo da sm.
+
+## L'illustrazione: la pista in `SEGNALAZIONE-LIBRARY.md` era negativa
+
+Il kit usa cinque `ico-cloud-tracking-*` (`in-consegna`, `in-transito`, `presa-in-carico`,
+`consegnata`, `riconsegna`) da **193×125**. La segnalazione portava una pista da riverificare —
+«`Badge-Reactive/Spedizioni` è pubblicata, probabile che uno sia adatto». **Verificata, e non lo
+è**: il set esiste, si importa, e le sue 19 varianti sono badge di *servizio* quadrati **80×80**
+(`ico-reactive-Spedisci`, `-Ricevi`, `-postel`…), nessuna delle quali è uno **stato**. Buco
+confermato e documentato in `SEGNALAZIONE-LIBRARY.md` §7.
+
+> Nel frattempo il segnaposto va portato alla **scatola giusta** (193×125): il buco è nel
+> *glifo*, non nella geometria, e lasciarlo a 24×24 fa sbagliare l'altezza di otto pillole su
+> quattro bande.
+
 ## Cosa manca ancora, prima di toccare
+
 
 1. L'altezza kit del `p.fs-large` che apre il blocco (la sonda non l'ha agganciato: il
    selettore va scopato meglio). In Figma è **56 a xs e 28 a lg**.
-2. La composizione interna di **una** pillola corta, per capire da dove vengono i 32.
+2. Se le altre sette pillole hanno la **stessa** scomposizione: la sesta e l'ottava hanno
+   scarti di segno e taglia diversi (+3 e +2 a lg, −90 e +20 a xs), quindi almeno una ha una
+   causa in più o in meno.
 3. Il blocco 3 e il blocco 4 non sono ancora scomposti: valgono insieme
    −279,64 / −40,55 / −0,55 / −0,55 e il blocco 4 **cambia segno** fra sm e md (−16 → +16),
    che è di solito la firma di un riflusso modellato alla banda sbagliata.

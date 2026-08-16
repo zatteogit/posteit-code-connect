@@ -68,7 +68,7 @@ file.**
 | **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
-| **`ico-cloud-tracking-*`** | `cerca-spedizioni` | ⚠ da riverificare: `Illustrazioni Web` **è pubblicata** e ha `Badge-Reactive/Spedizioni` (19 varianti). Probabile che uno sia adatto |
+| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **riverificata il 16/08: la pista era negativa, il buco è confermato** — v. §7 |
 
 ---
 
@@ -129,3 +129,36 @@ lì; altrimenti frame grigio.**
   cinque volte in ogni piede di 50 pagine, non leggeva come lacuna ma come guasto. *Un
   segnaposto deve dichiararsi, non gridare*: a 24×24 riempiva il cerchio e sembrava un
   fondo, a 20×20 lascia vedere l'anello blu e si legge per quello che è.
+
+
+---
+
+## 7. `ico-cloud-tracking-*` — cinque stati di tracking, buco confermato (16/08)
+
+Il kit rende cinque illustrazioni di **stato della spedizione** dentro le `main-pills` di
+`cerca-spedizioni`, come `<img class="img-responsive m-auto">` da **193×125**:
+
+`ico-cloud-tracking-in-consegna` · `-in-transito` · `-presa-in-carico` · `-consegnata` ·
+`-riconsegna` (e i rispettivi `@2x`).
+
+**La pista annotata in tabella era negativa, ed è stata verificata invece che ereditata.**
+`Badge-Reactive/Spedizioni` è pubblicato e importabile (`importComponentSetByKeyAsync` riesce),
+ma le sue **19 varianti sono un'altra famiglia**: badge di *servizio* quadrati **80×80**
+(`ico-reactive-Spedisci`, `-SpedisciLettera`, `-spedisciPacco`, `-Ricevi`, `-RitiroDigitale`,
+`-postel`, …). Nessuna è uno **stato** di tracking, e nessuna ha il formato 193×125.
+
+Una seconda ricerca sull'intenzione («illustrazione stato spedizione in consegna tracking») non
+trova nient'altro nella library: risponde `Puoi spedire e consegnare dove vuoi`, che è
+un'illustrazione editoriale.
+
+> **Una pista scritta in una tabella non è una verifica.** La riga diceva «probabile che uno sia
+> adatto» sulla base del *nome del set*; il set esiste davvero, è pubblicato davvero, e non
+> c'entra. Il costo di non controllare sarebbe stato mettere un badge di servizio da 80 al posto
+> di un'illustrazione di stato da 193×125 — cioè un glifo plausibile che nasconde la lacuna,
+> che è esattamente ciò che la regola del segnaposto esiste per evitare.
+
+**Chiesto a chi possiede la library**: cinque illustrazioni di stato tracking, 193×125,
+consegnate `@2x` come da `ASSET-GRAFICI.md`. Nel frattempo in Figma resta il segnaposto
+dichiarato (`SEGNAPOSTO ico-cloud-tracking-*`), che va però portato alla **scatola giusta**
+(193×125): il buco è nel *glifo*, non nella geometria, e lasciarlo a 24×24 fa sbagliare
+l'altezza di otto pillole su quattro bande.
