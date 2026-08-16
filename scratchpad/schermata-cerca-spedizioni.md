@@ -324,3 +324,78 @@ Contenuto
 
 Le prime due chiedono di misurare **gli altri consumatori** dei due componenti condivisi
 prima di toccarli: sono 3 e 10 pixel, e correggerli sulla main sposta pagine già chiuse.
+
+## Il cancello visivo, ed è lui che ha trovato le cose vere (16/08) — Σ 54,81 → 40,28
+
+Delta **+19,36 / −12,55 / +11,45 / +11,45 → −11,64 / −25,55 / −1,55 / −1,55**.
+Blocchi 8×8 **28,15 / 21,88 / 16,01 / 13,67 % → 27,21 / 21,70 / 11,64 / 10,26 %**.
+Cancello: **192 bande su 196 ferme**, e la variazione del totale (−70) coincide alla cifra
+con quella della sola schermata.
+
+### Pillola 8: `media-wizard` era la famiglia sbagliata, e ce n'era la prova nel kit
+
+L'affiancamento a scala 1 ha nominato in un colpo quello che nessun numero poteva dire: la
+pillola «Aiutaci a migliorare» rendeva **il contenuto di default del componente** —
+«Risparmia tempo! / Accedi ora con le tue credenziali…» con un **link** e l'illustrazione a
+**destra** — dove il kit dà «Partecipa al sondaggio / Miglioriamo insieme i servizi di Poste
+Italiane.» con un **bottone blu** e l'illustrazione a **sinistra**.
+
+La prova che decide non è il confronto: è che **`media-wizard` non compare in tutta la
+pagina**. Il kit qui ha una `.row.mt-4` di Bootstrap con `col-sm-3` (immagine) + `col-sm-9`
+(testo). E l'ancora del set lo conferma dall'altro lato: `.media.media-wizard` su
+`assistenza-recupero-credenziali` è `media-body` + `media-right`, cioè **testo a sinistra e
+immagine a destra** — lo specchio esatto di questa riga.
+
+> **Un componente può essere sbagliato pur rendendo un contenuto plausibile, e la regola
+> dell'ancora vale sul NODO come sulla famiglia.** Il conto delle istanze non lo trova (era
+> un'istanza sana di un main vivo), il cancello delle altezze nemmeno (sbagliava di 10 px su
+> 248). Lo trova la domanda «questa classe compare nel markup di questa pagina?».
+
+Ricostruita come il kit, con le misure prese dal DOM alle quattro bande — immagine
+`img-responsive` clampata dalla colonna (200×120 · 149,47×89,69 · 164,31×98,59 · 200×120),
+`box-editable-area` con `pt-2 pt-sm-0`, `btn-container.mt-2` con dentro il `.btn-xs`
+(8 + 36 + 8 = 52). **Pillola 8 esatta a tutte e quattro le bande** (368 · 248 · 248 · 248).
+
+### Pillola 7: il pixel che manca sempre, di nuovo
+
+`.panel-group-accordion .panel` dichiara **solo `border-bottom`** (`core.css:10670`), ed è
+esattamente ciò che l'item Figma modella. Il pixel in più del kit è il **bordo superiore
+trasparente** che Bootstrap mette su ogni `.panel` — lo stesso di `.panel-heading` già
+incontrato su `cerca-risultati-luoghi`. Modellato come 1px di `paddingTop`:
+
+| | kit | Figma prima | Figma ora |
+|---|---|---|---|
+| `.panel` | 42 | 45 (portava il padding di `.panel + .panel`) | **42** (pt 1) |
+| `.panel + .panel` | 45 | 45 | **45** (pt 2 = 1 di bordo + 1,008 di padding, pb 2) |
+
+> **Un errore e una compensazione possono dare il numero giusto su un elemento e sbagliato
+> sull'altro.** I 2/2 su entrambi gli item facevano *45* — cioè il valore esatto del secondo
+> panel — e sbagliavano il primo di 3. Prima di correggere un padding uguale su due fratelli,
+> chiedi se il kit li tratta uguale: qui `.panel + .panel` dice di no già nel selettore.
+
+### Due difetti a delta di altezza ZERO, che solo l'affiancamento vede
+
+- **La barra di avanzamento era GIALLA.** Le cinque `progress-bar` prendevano
+  `color/feedback/background/accent` (`#eedc00`) dal componente, ma il kit le colora **inline**,
+  `style="background-color: #0047bb"`, su tutti e cinque i `<div class="progress-bar">`.
+  Essendo inline è **editoriale per istanza**: ri-legate le 20 istanze (5 pillole × 4 bande) a
+  `color/feedback/background/info`, che è lo stesso ruolo nella stessa famiglia semantica.
+- **La riga dei risultati** è `text-center text-md-left` — centrata a xs e sm, a sinistra da md
+  — e il codice di spedizione è dentro uno `<strong>`. In Figma era allineata a sinistra ovunque
+  e tutta regolare.
+
+> **Le 196 altezze sono rimaste identiche alla cifra** (534.518,4715 prima e dopo). Un colore
+> sbagliato e un grassetto mancante non muovono un pixel: il cancello che li trova è uno solo.
+
+## Cosa resta
+
+| residuo | bande | causa |
+|---|---|---|
+| **pillola 5 −24** | solo sm | la colonna di testo rende 176 nel kit e 152 in Figma: una riga che va a capo a 520,5 di larghezza e non più su |
+| **pillola 6 −1** | tutte | il `text-field` rende 92 dove il kit dà 93 (la `label-container` è 28 contro 24 + 4 di margine) |
+| **pillole 3·4·5 −8**, float −1,64 | xs | stringhe diverse dal kit, e arrotondamento |
+
+E il **28 % / 22 % di blocchi accesi a xs e sm è in gran parte il segnaposto**: le cinque
+illustrazioni di tracking sono cinque riquadri 193×125 con picco 229 in un punto dove il kit
+disegna un'illustrazione piena. Con `ico-cloud-online` sono **sei** buchi di libreria su questa
+pagina sola (`SEGNALAZIONE-LIBRARY.md` §7 e §7-bis).

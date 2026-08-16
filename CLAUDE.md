@@ -3238,3 +3238,49 @@ Bootstrap. `.fw-semibold` è `font-weight: 600 !important` (`core.css:392`).
 > QUATTRO colonne siano alte uguale.** Un delta che va a capo allunga una colonna sola, e
 > `1484 = 53 × 28` su tutte e quattro è la prova che nessuna è andata a capo — a differenza
 > del conteggio dei `\n`, che il metodo conserva per costruzione.
+
+## Il cancello visivo trova la famiglia sbagliata, non solo il pixel (16/08)
+
+Secondo giro su `cerca-spedizioni`: Σ 54,81 → **40,28**, blocchi 8×8
+**28,15 / 21,88 / 16,01 / 13,67 % → 27,21 / 21,70 / 11,64 / 10,26 %**, **192 bande su 196
+ferme**. Le tre cose che ha trovato non erano nella lista dei residui, ed è questo il punto.
+
+> **Un componente può essere sbagliato pur rendendo un contenuto plausibile — e la regola
+> dell'ancora vale sul NODO come sulla famiglia.** La pillola «Aiutaci a migliorare» rendeva
+> il **contenuto di default** di `media-wizard` (illustrazione a destra, link, testo di
+> un'altra pagina) dove il kit ha una `.row` Bootstrap con `col-sm-3` immagine a sinistra e
+> `col-sm-9` testo con un `.btn-xs`. La prova che decide non è il confronto visivo: è che
+> **`media-wizard` non compare nel markup della pagina**, e che l'ancora del set
+> (`.media.media-wizard`, `media-body` + `media-right`) è lo **specchio** di questa riga. Il
+> conto delle istanze non lo trova (istanza sana di un main vivo), il cancello delle altezze
+> nemmeno (sbagliava di 10 su 248).
+
+> **Il caso peggiore della regola del segnaposto non è un buco lasciato aperto: è un buco
+> tappato con un'illustrazione VERA ma di un altro asset.** Lì stava `Risparmia tempo Copy`,
+> cioè `ico-cloud-risparmia-tempo` — remota, pubblicata, non ghost, non ricostruita: passa
+> ogni censimento sui legami. `ico-cloud-online` non è in libreria (cercata due volte, e la
+> ricerca risponde di nuovo con un **badge di servizio quadrato**): ora c'è il segnaposto
+> dichiarato. `SEGNALAZIONE-LIBRARY.md` §7-bis.
+
+> **Un errore e una compensazione danno il numero giusto su un elemento e sbagliato
+> sull'altro.** I due `.panel` dell'accordion avevano entrambi padding 2/2, cioè esattamente
+> `.panel + .panel` — giusto sul secondo, sbagliato di 3 sul primo. Il kit dichiara **solo
+> `border-bottom`** (`core.css:10670`) e il pixel in più è il **bordo superiore trasparente**
+> di Bootstrap, lo stesso già trovato su `.panel-heading`: modellato come 1px di `paddingTop`
+> (2 sul secondo = 1 di bordo + 1,008 di padding). *Prima di correggere un padding uguale su
+> due fratelli, chiedi se il kit li tratta uguale: qui il selettore lo dice già.*
+
+> **Le 196 altezze sono rimaste identiche ALLA CIFRA mentre due difetti veri si chiudevano.**
+> La `progress-bar` rendeva **gialla** (prendeva `color/feedback/background/accent` dal
+> componente) dove il kit la colora **inline** — `style="background-color: #0047bb"` su tutti
+> e cinque i `<div class="progress-bar">`, quindi **editoriale per istanza**: ri-legate le 20
+> istanze a `color/feedback/background/info`. E la riga dei risultati è
+> `text-center text-md-left` col codice dentro uno `<strong>`, in Figma allineata a sinistra
+> ovunque e tutta regolare. *Un colore sbagliato e un grassetto mancante non muovono un pixel:
+> il cancello che li trova è uno solo, ed è quello che si salta perché costa.*
+
+> **La percentuale di blocchi non è un voto, e su questa pagina lo dimostra il segnaposto.**
+> A xs resta al 27 % con la schermata quasi chiusa in altezza: cinque riquadri 193×125 con
+> picco 229 dove il kit disegna un'illustrazione piena. Sono **sei** buchi di libreria su
+> questa pagina sola — finché non arrivano, quel numero non scende, e non è un difetto del
+> file.

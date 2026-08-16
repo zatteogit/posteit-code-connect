@@ -69,6 +69,7 @@ file.**
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
 | **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **riverificata il 16/08: la pista era negativa, il buco è confermato** — v. §7 |
+| **`ico-cloud-online`** (200×120) | `cerca-spedizioni` | ✅ **aperta il 16/08** — v. §7-bis |
 
 ---
 
@@ -162,3 +163,27 @@ consegnate `@2x` come da `ASSET-GRAFICI.md`. Nel frattempo in Figma resta il seg
 dichiarato (`SEGNAPOSTO ico-cloud-tracking-*`), che va però portato alla **scatola giusta**
 (193×125): il buco è nel *glifo*, non nella geometria, e lasciarlo a 24×24 fa sbagliare
 l'altezza di otto pillole su quattro bande.
+### 7-bis. `ico-cloud-online` — sesta della stessa famiglia (16/08)
+
+Stessa pagina, stesso prefisso, stesso esito: **`ico-cloud-online.png` (200×120, `@2x`
+disponibile) non è in libreria.** Cercata due volte (`cloud online sondaggio` e
+`Illustrazioni Web ico-cloud`): la ricerca risponde `Badge-80x80/Info/Accesso servizi online
+avanzati` — di nuovo un **badge di servizio quadrato**, non un'illustrazione. Rende
+`.main-pills` «Aiutaci a migliorare» di `cerca-spedizioni`, colonna `col-xs-12 col-sm-3`,
+scalata dal `img-responsive`: 200×120 a xs e lg, 149,47×89,69 a sm, 164,31×98,59 a md.
+
+In Figma c'è ora il segnaposto dichiarato (`SEGNAPOSTO ico-cloud-online`), alla scatola giusta
+per banda.
+
+> **Il difetto non era il segnaposto: era un'illustrazione VERA al posto sbagliato.** Prima di
+> questo giro quel nodo portava `Risparmia tempo Copy`, cioè l'illustrazione remota di
+> `ico-cloud-risparmia-tempo` — l'asset di **un'altra pagina**, dentro un componente
+> (`media-wizard`) che su questa pagina il kit non usa. Un glifo plausibile e pubblicato passa
+> ogni censimento sui *legami* (l'istanza è remota, non è ghost, non è ricostruita) e ogni
+> cancello sulle *altezze*: lo trova solo il confronto affiancato. **È il caso peggiore della
+> regola del segnaposto — non un buco lasciato aperto, ma un buco tappato con la cosa
+> sbagliata.**
+
+**Chiesto a chi possiede la library**: `ico-cloud-online` (200×120, `@2x`), insieme alle cinque
+di tracking del §7.
+
