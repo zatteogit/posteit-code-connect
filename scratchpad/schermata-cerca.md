@@ -244,3 +244,44 @@ l'impaginazione, ed è il motivo per cui questo difetto era sopravvissuto a ogni
 > in Figma sta 1px a sinistra (sub-pixel del contenitore), quindi il `+` sembrava sbagliato di
 > 1 invece che di 2. È la stessa lezione della sagoma di `mode-reverse`: *verificare in
 > coordinate relative separa due difetti invece di sommarli.*
+
+## Lo stato aperto dell'accordion del piede, disegnato (16/08)
+
+Richiesta dell'utente. In Figma il `panel-collapse` **non esisteva**: il piede aveva solo lo
+stato chiuso, costruito a mano dentro la main del `Footer` (un FRAME `accordion-toggle` con
+`label` e `marker`, senza corpo). Ora c'è il set
+**`.building-blocks/footer/accordion-item`** (`14246:119148`) con `state = closed | open` e
+una property di testo `label`.
+
+Misure dal DOM su `cerca`, aprendo l'accordion con un click nella sonda — **identiche a xs e
+sm**, nessuna regola responsive:
+
+| | kit | Figma |
+|---|---|---|
+| pannello chiuso | 42 (il primo) / 45 dal secondo | **42 / 45** ✓ |
+| pannello aperto | **174** = 42 + 132 | **174** ✓ |
+| `.panel-body` | 132, `padding: 8px 0 16px` | **132** ✓ |
+| lista | 108 = 3 voci | **108** ✓ |
+| voce | **36** | **36** ✓ |
+| marker | `+` 30px chiuso, **`-` 40px** aperto | `019a-plus-m` / `020a-minus-m` |
+
+> **La voce è 36 e non 34, e la causa è la stessa già vista sul `.label-like`.** Il kit dà
+> `padding: 6px 0` (`core.css:12581`) attorno a un `<a>` di **14/22** (`:12585`): 6+22+6 = 34.
+> Ma l'`<a>` è **inline**, e la riga la detta lo **strut del `li`**, che eredita 16/24. In
+> Figma il padding è 7/7 — i 2 in più divisi come li divide l'half-leading — con la ragione
+> scritta nel nome del nodo.
+
+Il set è nato **clonando il pannello esistente** dalla main, non ricostruendolo: è il modo
+più economico di garantire che il chiuso resti identico. Poi i **10 pannelli** delle due
+varianti del `Footer` che hanno l'accordion (`area=pubblica`, xs e sm) sono diventati istanze,
+con l'etichetta passata come property e il padding per posizione (1/1 sul primo, 2/3 dal
+secondo) come override.
+
+Cancello: **196 altezze identiche alla cifra** (534.566,4715 prima e dopo), e il piede reso
+combacia con quello di prima.
+
+> **Un componente nuovo può finire fuori dal contenitore che ritaglia, e lo screenshot lo dice
+> con un numero strano.** Il set risultava largo **40** invece di 1560, e
+> `absoluteRenderBounds` era `null`: non era un difetto del componente, era che il contenitore
+> del piede ritaglia a 2648 e il set cominciava a 2608. I 40 erano *esattamente* la parte
+> dentro. Allargata la sezione e rimessi i margini a 80 su tutti e quattro i lati.
