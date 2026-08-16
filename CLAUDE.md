@@ -3122,3 +3122,35 @@ del heading) + 1 (bordo del pannello)`.
 > primo tile è 1px più basso del secondo (208/209, 102/103); a **sm sono identici** (225/225),
 > perché lì la classe non esiste. *Una regolarità che salta esattamente una banda ha una causa,
 > e qui la causa è un refuso.*
+
+## Tre partizioni su quattro consumatori non sono un asse (16/08, censimento del tile)
+
+Correzione a una voce che avevo scritto io stesso poche ore prima. Avevo chiuso il giro
+`bacheca` dicendo «a `Tile/Default` manca un asse di breakpoint, e la famiglia ha 64 istanze
+vive su 5 slug: il giro va aperto misurando quei consumatori». Misurati — kit renderizzato,
+5 pagine × 4 larghezze, altezza di `.tile-row`: `bacheca` **190 · 190 · 68 · 68** (riflette a
+**992**), `cerca-risultati-luoghi` **180 · 112 · 59 · 59**, `conti` e `carte`
+**231 · 138 · 69 · 69** (a **768**), `posteid` **0** — la classe c'è nel markup e non rende.
+
+> **Tre partizioni diverse su quattro consumatori vivi non sono un asse del componente: sono
+> quattro contenuti diversi.** Un asse su `Tile/Default` costringerebbe consumatori con soglie
+> diverse a condividerne una. Il riflusso è aritmetica Bootstrap sulle celle di una `.row.gx-3`
+> **annidata** dentro `.tile-col`, cioè **contenuto dello slot `Fields`, autorato in pagina** —
+> e a sm le celle valgono 12/12, 10/12 e 8/12 della colonna, quindi la seconda e la terza non
+> stanno sulla stessa linea e si impilano tutte e tre. *La domanda «manca un asse?» ha senso
+> solo dopo aver chiesto «a chi, e con quale soglia?».*
+
+> **Il `minWidth` non è sempre il carrier del riflusso: lo è solo se le celle sono uguali.**
+> Qui le quattro hanno larghezze diverse, e l'intervallo richiesto è **vuoto** — a xs servirebbe
+> `m > 153`, a md `m ≤ 190`, a sm `m > 287`. È il caso, già censito su 158 righe del kit, in cui
+> «`FILL` è sbagliato per costruzione»: si va di larghezze **fisse per banda**.
+
+> **La prova di fattibilità costa una chiamata e decide il piano.** Lo slot `Fields` è dentro
+> un'istanza, e la documentazione dice che il contenuto di uno slot in un'istanza è in sola
+> lettura. Per il contenuto **autorato in pagina** non è vero: creato un frame, spostatoci
+> dentro un figlio, ripristinato lo stato — riuscito, con le quattro altezze invariate. *Prima
+> di progettare attorno a un limite documentato, verifica che il limite valga nel tuo caso.*
+
+⚠ Trappola di sonda: su `bacheca` i `.panel-tile` **renderizzati sono quattro, non due** — il
+terzo e il quarto stanno nell'offcanvas e a md/lg misurano 224/225 perché il pannello è stretto.
+Una sonda non scopata a `main` li conta e fa sembrare che il tile non rifluisca affatto.

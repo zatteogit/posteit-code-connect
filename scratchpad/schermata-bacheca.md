@@ -112,3 +112,65 @@ esiste. È materiale da segnalazione al kit, non da modellare.
   25,64.
 - `.pagination-wrap` è `mt-5` (32) e `hide-xs`; `ul.pagination` 34,84 con `margin-bottom: 8`;
   le voci `.pagination a` hanno padding 6/6.
+
+## Il censimento dei consumatori cambia la diagnosi (16/08)
+
+La voce che avevo lasciato in consegna diceva «a `Tile/Default` manca un asse di breakpoint,
+e la famiglia ha 64 istanze vive su 5 slug: il giro va aperto misurando quei consumatori».
+Misurati — kit renderizzato, 5 pagine × 4 larghezze, altezza di `.tile-row`:
+
+| pagina | xs | sm | md | lg | partizione |
+|---|---|---|---|---|---|
+| `cerca-risultati-luoghi` | 180 | 112 | 59 | 59 | `xs \| sm \| md-lg` |
+| **`bacheca`** | **190** | **190** | **68** | **68** | **`xs-sm \| md-lg`** |
+| `conti` | 231 | 138 | 69 | 69 | `xs \| sm \| md-lg` |
+| `carte` | 231 | 138 | 69 | 69 | `xs \| sm \| md-lg` |
+| `posteid` | 0 | 0 | 0 | 0 | non renderizzato |
+
+> **Tre partizioni diverse su quattro consumatori vivi non sono un asse del componente: sono
+> quattro contenuti diversi.** `bacheca` rifluisce a **992**, le altre tre a **768** — e il
+> discriminante non è il tile, sono le classi Bootstrap delle celle *dentro* di esso. La
+> conclusione che avevo scritto («manca un asse di breakpoint a `Tile/Default`») era la
+> risposta giusta alla domanda sbagliata: un asse sulla famiglia costringerebbe quattro
+> consumatori con soglie diverse a condividerne una.
+
+**Dove sta davvero il riflusso.** Le quattro celle sono una `.row.gx-3` **annidata** dentro
+`.tile-col.flex-grow-2`, e le loro larghezze sono pura aritmetica Bootstrap sulla larghezza di
+quella colonna — non del container di pagina. Misurate:
+
+| banda | area campi | `col-xs-12 col-md-1` | `col-xs-12 col-sm-10 col-md-5` | `col-xs-12 col-sm-8 col-md-3` | `col-xs-12 col-sm-4 col-md-3` |
+|---|---|---|---|---|---|
+| xs 414 | 312,81 | 312,81 × **56** | 312,81 × **68** | 312,81 × **66** | nascosta |
+| sm 768 | 602,81 | 602,81 × 56 | **502,34** × 68 | **401,88** × 66 | nascosta |
+| md 1024 | 822,80 | **68,56** × **64** | **342,83** × 68 | **205,70** × 66 | **205,70** × **60** |
+| lg 1334 | 1022,80 | **85,23** × 64 | **426,17** × 68 | **255,70** × 66 | **255,70** × 60 |
+
+A sm le celle valgono 12/12, 10/12 e 8/12 di 602,81: la seconda e la terza **non stanno sulla
+stessa linea** (10 + 8 > 12), quindi si impilano tutte e tre → 56 + 68 + 66 = **190**. Da md
+sono 1 + 5 + 3 + 3 = 12 → una linea sola, e la riga vale `max(64, 68, 66, 60)` = **68**. È lo
+stesso numero misurato, ottenuto senza guardare l'altezza.
+
+Composizione delle celle, misurata: la cella ha `padding: 0 8` (il gutter di `gx-3`), il
+`.tile-wrap` dentro ha `padding: 8 0`. Da lì: cella 1 = 8 + form-group 52 + 8 = **68**;
+cella 2 = 8 + (box-rack 46 + `mt-1` 4) + 8 = **66**; cella 0 = icona 48 con `pt-0 pt-md-2`,
+cioè 48 + 8 = 56 a xs·sm e 8 + 48 + 8 = **64** da md.
+
+## La prova che rende meccanico il prossimo giro
+
+Lo slot `Fields` di `.building-blocks/tile/content` è **autorato in pagina**, e la domanda che
+decideva il piano era se ci si potesse scrivere. Provato in chiamata controllata su `bacheca lg`:
+creato un frame dentro lo slot, spostatoci dentro un figlio esistente, poi ripristinato lo stato
+di partenza — **riuscito, e le quattro altezze della pagina sono rimaste identiche**
+(867,14 · 890,98 · 904,84 · 916,84).
+
+> **Quindi il riflusso si costruisce in PAGINA, non nel componente**: un frame
+> `HORIZONTAL + WRAP` dentro lo slot, con le quattro celle a larghezza **fissa per banda** —
+> e fissa, non `FILL`, perché le celle hanno larghezze **diverse** fra loro: è il caso in cui
+> `FILL` è sbagliato per costruzione, e nessun `minWidth` unico può esprimerlo (a xs servirebbe
+> `m > 153`, a md `m ≤ 190`, ma a sm servirebbe `m > 287` — l'intervallo è vuoto).
+
+⚠ Due avvertenze per chi costruisce. **Su `bacheca` i `.panel-tile` renderizzati sono quattro,
+non due**: il terzo e il quarto stanno nell'offcanvas (`right-side-offcanvas-bacheca.html`) e a
+md/lg misurano 224/225 perché il pannello è stretto — una sonda non scopata a `main` li conta e
+falsa la partizione. E `posteid` porta la classe nel markup ma **rende 0**: non è un consumatore
+vivo, e vale la regola della forza dell'ancora.

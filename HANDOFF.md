@@ -14,18 +14,34 @@ Delta **−296,77 / −286,50 / −80 / −80**. Diario:
 Chiusi i **tre pezzi di pagina**, tutti al pixel: il `pt-3` del blocco (16), la barra strumenti
 (**49,64 · 49,64 · 52 · 52**) e la paginazione (**1 · 80,84 · 80,84 · 80,84**).
 
-Resta **una causa sola, interamente misurata** — e non e' di pagina: **il tile non rifluisce**.
-Nel kit le quattro celle del `.row.gx-3` dentro `.panel-tile` si impilano sotto 992 (riga
-**190**) e stanno in linea da md (riga **68**); in Figma `.building-blocks/tile/content` e'
-`HORIZONTAL NO_WRAP` e misura **48 a ogni banda**. La tabella delle celle per banda e la
-formula che ricostruisce il pannello dalla riga stanno nel diario.
+Resta **una causa sola, interamente misurata**: **il tile non rifluisce**. Nel kit le quattro
+celle del `.row.gx-3` dentro `.panel-tile` si impilano sotto 992 (riga **190**) e stanno in
+linea da md (riga **68**); in Figma `.building-blocks/tile/content` e' `HORIZONTAL NO_WRAP` e
+misura **48 a ogni banda**. La tabella delle celle per banda e la formula che ricostruisce il
+pannello dalla riga stanno nel diario.
 
-⚠ **E' un giro di componente, non di schermata.** `Tile/Default` (`10718:165`) e
-`.building-blocks/tile/content` (`10717:154`) hanno gli assi `layout` ed `expanded` e
-**nessun asse di breakpoint**; la famiglia ha **64 istanze vive su 5 slug** (`bacheca`,
-`conti`, `carte`, `cerca-risultati-luoghi`, `myposte-index`). Prima di toccare la main vanno
-misurati *quei* consumatori. Restano poi due code piccole su `bacheca`: il blocco 1
-(−8 / 0 / −24 / −24) e il blocco 2 (−5,77 / −2,5 / −17 / −17).
+⚠ **CORREZIONE, misurata subito dopo: NON e' un asse del componente.** Censiti i consumatori
+(kit renderizzato, 5 pagine × 4 larghezze), l'altezza di `.tile-row` da' **tre partizioni
+diverse**: `bacheca` riflette a **992** (190 · 190 · 68 · 68), `cerca-risultati-luoghi`,
+`conti` e `carte` a **768**, e `posteid` non rende affatto. Un asse su `Tile/Default`
+costringerebbe quattro consumatori con soglie diverse a condividerne una. Il riflusso e'
+aritmetica Bootstrap sulle celle di una `.row.gx-3` **annidata**, cioe' **contenuto dello slot
+`Fields`, autorato in pagina**.
+
+**La prova che rende meccanico il prossimo giro e' gia' fatta**: si puo' creare un frame dentro
+quello slot (provato su `bacheca lg`, con ripristino, e le 4 altezze sono rimaste identiche).
+Quindi si costruisce in pagina un frame `HORIZONTAL + WRAP` con le quattro celle a larghezza
+**fissa per banda** — fissa e non `FILL`, perche' le celle hanno larghezze diverse fra loro e
+nessun `minWidth` unico puo' esprimere il riflusso (a xs servirebbe `m > 153`, a md `m ≤ 190`,
+a sm `m > 287`: intervallo vuoto). La tabella completa delle 16 larghezze e delle 4 altezze per
+banda, e la composizione di ogni cella, sono nel diario.
+
+⚠ Due trappole per chi costruisce: su `bacheca` i `.panel-tile` renderizzati sono **quattro**
+(il terzo e il quarto stanno nell'offcanvas e falsano la partizione se la sonda non e' scopata
+a `main`), e `posteid` porta la classe ma **rende 0**.
+
+Restano poi due code piccole su `bacheca`: il blocco 1 (−8 / 0 / −24 / −24) e il blocco 2
+(−5,77 / −2,5 / −17 / −17).
 
 ⚠ **Difetto del KIT trovato di passaggio**, da segnalare e non da modellare: il primo tile
 porta `bordeer-sm-bottom-not` — classe **scritta male**. Si vede nel reso: a xs, md e lg il
