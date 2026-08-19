@@ -781,3 +781,41 @@ bande rendono **43,27**, e i blocchi `#content-filter` **67,27 · 75,27 · 75,27
 **Stato**: `carte` Σ 114,67 → **46,19** (+11,35 · +7,52 · −13,66 · −13,66), `conti` 56,25 →
 **40,32** (−10,66 · +18,34 · −5,66 · −5,66). I due −13,66 di `carte` e i due −5,66 di `conti`
 sono lo stesso residuo a md e lg, quindi una causa sola per pagina.
+
+## Il pin «abstract completamente sbagliato»: quattro difetti in un blocco (19/08)
+
+`carte` Σ 46,19 → **5,45** (−0,65 · −3,48 · −0,66 · −0,66). Il blocco rende ora
+**171 · 155 · 189 · 201**, il kit al pixel su tutte e quattro le bande.
+
+Il kit (`#content-abstract`, carte.shtml:39-79) ha **due righe**: la prima col breadcrumb in
+`col-sm-7`, la seconda con l'`h1` in `col-xs-12 col-sm-7` e il canale di accesso in
+`col-xs-12 col-sm-5` — cioe' l'ultimo accesso sta **accanto al titolo**, non accanto al
+breadcrumb. Figma lo metteva in fila col breadcrumb, e da li' seguivano tre errori
+indipendenti:
+
+| | kit | Figma prima |
+|---|---|---|
+| posizione dell'ultimo accesso | seconda riga, colonna destra | prima riga, accanto al breadcrumb |
+| corpo dell'ultimo accesso | `fs-small` = **14/20**, regular, due righe = 40 | `body/extrasmall/bold` 12/18 = 36 |
+| gap fra le righe | **0** (lo spazio lo porta il `padding-bottom: 8` del breadcrumb) | 24 a xs, 16 da sm |
+| larghezza dell'istanza | piena (414 · 768 · 1024 · 1334) | **360 · 768 · 992 · 1200** |
+
+> **Un'istanza piu' stretta del frame sposta tutto quello che contiene, e il `container`
+> dentro la centra su una misura sbagliata.** A lg il breadcrumb usciva a x 30 invece che a
+> 97: 67px, cioe' il difetto piu' visibile della pagina, e nessuna misura di ALTEZZA poteva
+> nominarlo. Portate le istanze a `FILL`, il container torna a 1164 a x 85 — la misura del
+> kit — su tutte e quattro le bande e su tutte e tre le pagine che condividono la famiglia.
+
+La colonna destra porta la larghezza legata a **`tech/grid/width/content/col-5`** (286 ·
+377,67 · 461) e quella sinistra e' `FILL`: la somma con l'`itemSpacing 24` da' esattamente il
+contenuto del container, che e' la stessa aritmetica delle due famiglie
+`tech/grid/width/{container,content}`. Il `margin-top: 24` da md dell'`h1` e l'`mt-md-4`
+dell'ultimo accesso sono il `paddingTop` delle due colonne nella sola variante `md`.
+
+> **`bacheca`, che condivide la famiglia ed e' a Σ 0, non si e' mossa di un pixel** — e' il
+> cancello che rende la correzione difendibile: il suo abstract non ha la colonna destra, e
+> la ristrutturazione non l'ha toccata.
+
+**Stato**: `carte` **5,45**, `conti` **44,68** (−22,66 · +7,34 · +7,34 · +7,34). Il +7,34
+uniforme su tre bande e' una causa sola, e la differenza con `carte` (che sulle stesse tre
+bande sta a −0,66) e' **esattamente 8**.
