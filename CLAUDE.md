@@ -4119,3 +4119,20 @@ Chiuse le quattro divergenze misurate il giorno prima. Dettaglio in
 
 Conto: `carte` Σ 2,61 → **2,00** e `conti` Σ 2,62 → **2,00** (si avvicinano); `bacheca`
 Σ 0 → **0,47** (si allontana di 0,16 per banda). Il suo Σ0 era ottenuto col debito nascosto.
+
+## Lo spazio prima dell'euro, e la regola che non c'è (19/08)
+
+Chiusa l'ultima voce di `carte`/`conti`: il kit scrive `-15,35&euro;` **senza spazio** sulle
+cinque righe di movimento, Figma rendeva `-15,35 €`. Corretti 40 TEXT (5 righe × 4 bande × 2
+pagine) in una passata, rilettura in call pulita a zero residui.
+
+> **Nella stessa pagina il kit usa entrambe le forme.** `24.800,00&euro;` è senza spazio,
+> `+ 0,00 &euro;` (quattro righe più giù, stesso file) ce l'ha. Quindi il difetto non era «il
+> kit non mette lo spazio»: era «queste cinque righe non ce l'hanno». Una passata fatta per
+> regola generale — cercare `\s€` e togliere ovunque — avrebbe rotto le altre. *Prima di
+> derivare una regola di contenuto da un caso, cerca il contro-esempio nello stesso file.*
+
+> **Le 196 altezze non si sono mosse di un centesimo** (546.504,0388 prima e dopo), ed era
+> prevedibile: il testo è allineato a destra in una colonna che il contenuto non guida. È la
+> firma della classe «difetto che nessuna misura può trovare» — e infatti a nominarlo è stato
+> il cancello visivo, non un numero.

@@ -95,8 +95,25 @@ il suo Σ0 era ottenuto col debito parcheggiato nel wrap, e adesso i pezzi sono 
 totale porta l'arrotondamento. È lo stesso baratto già fatto il 13/08 sul tile di
 `cerca-risultati-luoghi`: *una correzione giusta può allontanare il numero di pagina.*
 
-## 4. Aperte, misurate
+## 4. Lo spazio prima dell'euro — chiuso a costo zero (19/08)
 
-1. **Lo spazio prima dell'euro**: il kit scrive `-15,35&euro;` — **senza spazio** — e Figma
-   rende `-15,35 €`. Cinque righe × 4 bande, e lo stesso su `conti`.
-2. Le tre voci metriche del §3.
+Il kit scrive `-15,35&euro;`, **senza spazio**, su tutte e cinque le righe di movimento
+(`carte.shtml:998,1058,1119,1179,1238`; `conti.shtml:881,940,1000,1060,1119`); Figma rendeva
+`-15,35 €`. Corretti **40 TEXT** — 5 righe × 4 bande × 2 pagine — con una passata sola, zero
+mancanti, e rilettura in call pulita: `conSpazio: 0`, `senzaSpazio: 52`.
+
+I dodici che **non** vanno toccati sono `24.800,00€` e `24.735,00€` (`carte.shtml:345`,
+`conti.shtml:243,253`): erano già senza spazio. E nella stessa pagina il kit ha anche la forma
+**con** lo spazio — `+ 0,00 &euro;` alle righe 1352-1391 — quindi il difetto non è «il kit non
+mette mai lo spazio»: è che **queste cinque righe non ce l'hanno**. Una correzione fatta per
+regola generale invece che per riga avrebbe rotto le altre.
+
+> **Il cancello delle 196 altezze non si è mosso di un centesimo** — 546.504,0388 prima e
+> dopo — ed era prevedibile: il testo è allineato a destra in una colonna che il contenuto non
+> guida, quindi togliere ~4,4px di spazio non tocca nessuna scatola. È la firma della classe
+> «difetto che nessuna misura può trovare», e infatti a nominarlo è stato il cancello visivo.
+
+## 5. Aperte, misurate
+
+1. Le tre voci metriche del §3 (corpo, scatola della voce, gap) — chiuse; resta il **+0,16**
+   per riga, dichiarato lì.
