@@ -308,3 +308,19 @@ la campagna, e la già esistente `.atoms/carousel-b-item` dentro `.atoms/carouse
 Le otto varianti di `banner-campagna` montano ora un'istanza di `.atoms/carousel-dots` al posto
 del gruppo disegnato a mano. 196 altezze ferme, campagna e hero identiche al kit
 nell'affiancamento a scala 1.
+
+### Le slide raggruppate (19/08)
+
+Ultimo passo del giro: lo SLOT non contiene più i pezzi di una slide ma **una slide**.
+`.building-blocks/campaign-slide` (`position` × `breakpoint`, 8 varianti, con le property di
+testo) dentro `banner-campagna`, e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti)
+dentro `hero-homepage`. Le frecce sono uscite dalla slide e sono andate nel pannello in assoluto,
+com'è nel kit (fratelli di `.slick-list`, non figli di una slide).
+
+Per strada: le due varianti `md` di `banner-campagna` erano pinnate a `Responsive = sm`, e sono
+le stesse che avevano perso i riferimenti di testo e il legame delle frecce — tre difetti sullo
+stesso paio. E l'immagine della campagna, che le pagine tenevano come override di `fills`, è
+tornata **sulla main della slide** col file giusto per banda (`campaign-alfa-01a` a xs, `-01b`
+da sm), che è anche il posto in cui il kit la mette.
+
+196 altezze a delta 0 in ognuno dei passi.

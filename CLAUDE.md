@@ -3784,3 +3784,58 @@ perdere nulla, e le 196 altezze sono rimaste a `539.659,4715`.
 > creati sulla page di destinazione (`setCurrentPageAsync` + `appendChild` alla page) e solo
 > dopo combinati e spostati nel contenitore. L'errore è esplicito e la chiamata è transazionale:
 > non lascia componenti orfani in giro.
+
+## Le slide raggruppate: `campaign-slide` e `hero-slide` (19/08)
+
+Richiesta dell'utente: *«le slide dovrebbero essere gruppate, per slide appunto — building block o
+atoms da mettere nello slot»*, e *«stessa cosa per hero banner»*. Fatto: lo SLOT non contiene più
+i **pezzi** di una slide (colonna immagine + colonna testo), ma **una slide**.
+
+- **`.building-blocks/campaign-slide`** — `position` × `breakpoint`, 8 varianti, con le sue
+  property `title · lead · p · note · mostra-specifica`. Dentro lo SLOT `Slide` di
+  `banner-campagna` ci va **un'istanza**.
+- **`.building-blocks/hero-slide`** — `breakpoint` (xs · sm · sm-wide · md · md-wide · lg), 6
+  varianti, dentro lo SLOT `Slide` di `hero-homepage`.
+
+Struttura risultante della campagna, che è anche la struttura del kit:
+`panel` (dipinge e ritaglia) → `Slide` [SLOT] → `campaign-slide`; `carousel-arrows` assolute nel
+pannello; `slick-dots` assoluti **fuori** dal pannello. **196 altezze a delta 0.**
+
+> **Le frecce non appartengono alla slide, e il kit lo dice nell'albero.** In
+> `.campaign-alfa` i `button.slick-prev/next` sono **fratelli** di `.slick-list`, non figli di una
+> slide — e finché in Figma stavano dentro `content-wrap` erano irraggiungibili dal booleano del
+> pannello. Portate nel pannello in `ABSOLUTE` con vincolo `MAX/MAX`, coincidono col kit al pixel
+> alle quattro bande (destra 25, 17 a xs; fondo 21).
+
+> **Estrarre un sotto-albero in un componente gli fa perdere il modo, e il danno si vede su una
+> variabile di CLAMP.** Le sei slide dell'hero uscivano col `container` largo **767** su tutte e
+> sei: non era una larghezza sbagliata, era `maxWidth` legato a `tech/grid/width/container/col-12`
+> che al modo di default della collection (`xs`) vale **767**. Si ripara con
+> `setExplicitVariableModeForCollection` sulle varianti nuove, **copiando i modi dal set di
+> partenza** — che li aveva tutti e due (Responsive *e* la collection del tema).
+
+> **E lo stesso censimento ha trovato un pin sbagliato che c'era da prima**: le due varianti `md`
+> di `banner-campagna` erano pinnate a `Responsive = sm`. È la stessa coppia che aveva perso i
+> riferimenti di `title/lead/p/note` **e** il legame delle frecce a `has carousel`: tre difetti
+> indipendenti sullo stesso paio di varianti, cioè la firma di un rifacimento fatto male.
+
+> **`createComponentFromNode` non conserva il sizing del nodo dentro il nuovo set.** Le slide
+> uscivano `layoutSizingVertical: FILL` dentro il set (che è auto-layout) e collassavano a 58 o a
+> 100. Si ripara rileggendo la scatola **prima** e riscrivendola dopo — e va riletto anche il
+> sizing dei figli, perché un figlio `FILL` in un genitore appena creato collassa senza dire
+> niente.
+
+> **Un override d'immagine su un nodo che cambia profondità si perde.** Le pagine tenevano la foto
+> della campagna come override di `fills` su un nodo dentro `banner-campagna`; estraendo la slide
+> il percorso ha guadagnato un livello d'istanza e le otto pagine sono tornate al grigio del main.
+> Rimediato mettendo l'immagine **sulla main della slide** — che è anche il posto giusto, perché
+> nel kit l'asset è lo stesso su tutte le pagine e cambia solo **col breakpoint**
+> (`campaign-alfa-01a` a xs, `-01b` da sm, `<picture><source media>`). *Prima di spostare un nodo
+> di un livello, chiedi chi lo sta sovrascrivendo dall'esterno.*
+
+⚠ **Aperte, e nominate.** Le slide autorate **in pagina** (`home` e `banner` mettono la propria
+`slide-current` nello slot dell'hero) restano frame sciolti: sono contenuto editoriale diverso dal
+default, quindi convertirle in istanze del building block è un lavoro **per schermata**, non uno
+scambio meccanico. E su `hero-homepage` restano **sei property orfane da prima**
+(`has-cta`, `has-head-pill`, quattro `Pillole`): nessun nodo le referenzia — la CTA e le pillole
+sono governate dalle property dell'istanza annidata di `abstract-advantage`.
