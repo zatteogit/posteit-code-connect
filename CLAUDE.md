@@ -3864,3 +3864,66 @@ pagine. L'asset va sulla **main della slide**, col file per banda che il kit sce
 > nativamente **580×470** come `content-abstract-01`: il kit lo usa da 768 **fino a 1199** e lo
 > rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
 > sbaglia banda e misura insieme.
+
+## Il margine che non aveva casa, e la leva che scongela (19/08)
+
+Chiusa la riga sciolta del blocco 8 di `landing`/`premium`. Dettaglio e le sette leve provate
+in [`scratchpad/card-picture-mt2.md`](scratchpad/card-picture-mt2.md). Cancello: **196 altezze,
+189 ferme**, le due pagine toccate invariate, le 24 chiuse immobili.
+
+> **Rigenerare la base non è igiene: è il primo passo del giro.** Fra il nono e il decimo giro
+> il checksum è cambiato di **6.746,8** senza che io avessi scritto niente — `conti` e `carte`
+> erano state costruite dall'utente, e da Σ3085 e Σ3594 erano scese a **Σ2,61 e Σ2,62**. Con la
+> base vecchia `classifica.py` avrebbe mandato a lavorare su due schermate già chiuse, senza
+> che niente fallisse. *Il file vivo ha più di un autore.*
+
+> **Quando in CSS due margini si sommano su elementi diversi, in Figma serve il nodo che manca —
+> non un numero più grande.** Sopra il bottone di `Card/picture` il kit somma `mt-2` su
+> `.btn-container` e `margin-top: 8` sul `.btn` (`core.css:9118`). Il `button-group` di Figma
+> aveva già `paddingTop` (il margine del `.btn`) e `paddingBottom`
+> (`component/button/group/margin`): i due slot erano occupati, e sommare avrebbe reso
+> illeggibile quale margine è quale. Il wrapper mancante nel kit **ha un nome**, `.panel-footer`.
+> Costruito, con `paddingTop` su `utility/spacing/2`; e il `paddingTop` del button-group è
+> passato da `spacing/margin` (semantico generico) a **`component/button/margin-top`**, che ha
+> la stessa cifra e l'ancora giusta.
+
+> **Uno scarto costante su tre larghezze di colonna e quattro bande non è testo che va a capo.**
+> Le card erano **−8 ovunque**: 375/383/407/415 contro 383/391/415/423. Una causa sola, e la
+> costanza è ciò che lo dimostra prima di aprire il CSS.
+
+> **Un contenitore congelato al totale giusto è l'alibi perfetto — e la sua firma è la
+> distribuzione.** Il frame sciolto faceva `24 + 407 + 32 + 383 + 32 + 359 + 8 = 1245`, il kit
+> `415 + 24 + 391 + 24 + 367 + 24 = 1245`: **stesso totale, ogni pezzo sbagliato**, con le card
+> corte di 8 e i vuoti gonfiati di altrettanto. Nessun cancello di altezza poteva vederlo. Il
+> corollario operativo è che la conversione ad auto-layout è **neutra per costruzione** solo se
+> prima hai corretto il pezzo: se converti e basta, la pagina cala di 24.
+
+> **La leva minima per la geometria stantia non è sul nodo che misuri: è sul nodo che porta
+> l'altezza.** Fallite: round-trip di `primaryAxisSizingMode` sulla card e sulla cella,
+> `layoutMode` HORIZONTAL→VERTICAL, `visible` off/on, ri-toccare la main, e la perturbazione
+> della larghezza (che funziona **solo a xs**). Funziona ovunque il round-trip sul **`wrap`
+> interno della card**, cioè il frame la cui altezza cambia davvero quando il footer cresce:
+> tutti gli antenati la ereditano. *Cerca il nodo il cui valore è cambiato, non quello di cui
+> leggi il numero sbagliato.*
+
+> **Una scatola incoerente coi propri figli è sempre un ritaglio che aspetta.** Su `landing — sm`
+> le card congelate avevano il `wrap` esterno a 383 con dentro 218 di contenuto: il `wrap`
+> ritaglia, e il **bottone spariva dal render**. Le due letture che distinguono questo da un
+> arrotondamento innocuo sono `absoluteRenderBounds` (415 contro i 423 dei fratelli sani) e lo
+> screenshot — `absoluteBoundingBox` da solo dice la stessa cosa nei due casi.
+
+**Fatti del kit da non ri-derivare** (`cards-picture-01`, misurati dal DOM su 4 bande):
+`.panel-cards-picture` ha `margin-bottom` **16 a xs e 24 da sm** — *non* 32, che è
+`.panel-cards` generico; `.panel-footer` è **52** a sm·md·lg e **60** a xs; `.picture-wrap` è
+195 a tutte le bande. La cella vale `card + margin-bottom` e la riga è la somma delle linee
+**senza gap aggiuntivo**. `.row-space` dà `margin-top` 16·16·24·24 e `.row-fix` un
+`margin-bottom` **−16 a xs / −24 da sm** che **mangia il margin-bottom dell'ultima card**:
+in auto-layout è l'ultima riga a non portare il `paddingBottom`. Gli include
+`cards-picture-stretch-*` e `-mosaic-*` **non** hanno `mt-2`: sono altre famiglie, e la
+correzione non le tocca.
+
+> **Il gutter Bootstrap si esprime come `itemSpacing` quando i bordi esterni non ce l'hanno.**
+> `(1140 − 3×24)/4 = 267`, `(1140 − 2×24)/3 = 364`, `(1140 − 24)/2 = 558` — il kit al pixel,
+> senza ricostruire il margine negativo. E `col-sm-push-3` su una riga simmetrica **non è uno
+> scostamento, è un centraggio**: `primaryAxisAlignItems: CENTER` porta la terza cella a
+> `x = (720 − 348)/2 = 186`, il valore del kit.

@@ -48,14 +48,30 @@ IN_CORSO = set()
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {'menu': 'fuori dalla page'}
 
-FORM = {
-    'form-01', 'form-privacy', 'form-02', 'form-esito-01', 'vol-01', 'login', 'glossario',
-    'documentale', 'cerca', 'cerca-mappa', 'cerca-mappa-risultati', 'cerca-risultati',
-    'cerca-risultati-luoghi', 'cerca-spedizioni', 'assistenza-home', 'assistenza-chiamaci',
-    'assistenza-recupero-credenziali',
-}
-POST_LOGIN = {'profilo', 'bacheca', 'bacheca-messaggio', 'conti', 'carte',
-              'appuntamenti-home', 'myposte-index'}
+# ⚠ Le fasce NON si ri-elencano qui. `classifica.py` le deriva da
+# `scratchpad/censimento-form.json` (una schermata e' «con form» se ha controlli o un
+# `<form>`), e finche' questo file ne teneva una copia scritta a mano le due liste
+# divergevano in silenzio: il 19/08 `landing` e `premium` comparivano SOTTO
+# l'intestazione «— CON FORM —» (che viene da classifica.py) senza il marcatore `▸`
+# (che veniva dalla copia locale), cioe' la tavola contraddiceva se stessa in due
+# colonne adiacenti. Una lista duplicata a mano e' un secondo censimento che nessuno
+# rifa'. Si legge la stessa fonte.
+
+
+def _fasce():
+    """(form, post-login) dalla stessa fonte di classifica.py."""
+    import json as _json
+    p = RADICE / 'scratchpad' / 'censimento-form.json'
+    if not p.exists():
+        raise SystemExit('manca scratchpad/censimento-form.json: le fasce non sono derivabili')
+    d = [x for x in _json.loads(p.read_text()) if 'errore' not in x]
+    f = {x['nome'] for x in d
+         if x['controlli'] or x['form'] or x['nome'].startswith('form-') or x['nome'] == 'login'}
+    pl = {x['nome'] for x in d if x.get('postLogin')}
+    return f, pl
+
+
+FORM, POST_LOGIN = _fasce()
 
 
 def colonne():
