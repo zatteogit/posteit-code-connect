@@ -68,7 +68,8 @@ file.**
 | **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
-| **`ico-cloud-tracking-*`** | `cerca-spedizioni` | ⚠ da riverificare: `Illustrazioni Web` **è pubblicata** e ha `Badge-Reactive/Spedizioni` (19 varianti). Probabile che uno sia adatto |
+| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | 🔄 **equivalenti di libreria in uso dal 16/08** — v. §7 e §9 |
+| **`ico-cloud-online`** (200×120) | `cerca-spedizioni` | 🔄 **equivalente di libreria in uso dal 16/08** — v. §7-bis e §9 |
 
 ---
 
@@ -129,3 +130,121 @@ lì; altrimenti frame grigio.**
   cinque volte in ogni piede di 50 pagine, non leggeva come lacuna ma come guasto. *Un
   segnaposto deve dichiararsi, non gridare*: a 24×24 riempiva il cerchio e sembrava un
   fondo, a 20×20 lascia vedere l'anello blu e si legge per quello che è.
+
+
+---
+
+## 7. `ico-cloud-tracking-*` — cinque stati di tracking, buco confermato (16/08)
+
+Il kit rende cinque illustrazioni di **stato della spedizione** dentro le `main-pills` di
+`cerca-spedizioni`, come `<img class="img-responsive m-auto">` da **193×125**:
+
+`ico-cloud-tracking-in-consegna` · `-in-transito` · `-presa-in-carico` · `-consegnata` ·
+`-riconsegna` (e i rispettivi `@2x`).
+
+**La pista annotata in tabella era negativa, ed è stata verificata invece che ereditata.**
+`Badge-Reactive/Spedizioni` è pubblicato e importabile (`importComponentSetByKeyAsync` riesce),
+ma le sue **19 varianti sono un'altra famiglia**: badge di *servizio* quadrati **80×80**
+(`ico-reactive-Spedisci`, `-SpedisciLettera`, `-spedisciPacco`, `-Ricevi`, `-RitiroDigitale`,
+`-postel`, …). Nessuna è uno **stato** di tracking, e nessuna ha il formato 193×125.
+
+Una seconda ricerca sull'intenzione («illustrazione stato spedizione in consegna tracking») non
+trova nient'altro nella library: risponde `Puoi spedire e consegnare dove vuoi`, che è
+un'illustrazione editoriale.
+
+> **Una pista scritta in una tabella non è una verifica.** La riga diceva «probabile che uno sia
+> adatto» sulla base del *nome del set*; il set esiste davvero, è pubblicato davvero, e non
+> c'entra. Il costo di non controllare sarebbe stato mettere un badge di servizio da 80 al posto
+> di un'illustrazione di stato da 193×125 — cioè un glifo plausibile che nasconde la lacuna,
+> che è esattamente ciò che la regola del segnaposto esiste per evitare.
+
+**Chiesto a chi possiede la library**: cinque illustrazioni di stato tracking, 193×125,
+consegnate `@2x` come da `ASSET-GRAFICI.md`. Nel frattempo in Figma resta il segnaposto
+dichiarato (`SEGNAPOSTO ico-cloud-tracking-*`), che va però portato alla **scatola giusta**
+(193×125): il buco è nel *glifo*, non nella geometria, e lasciarlo a 24×24 fa sbagliare
+l'altezza di otto pillole su quattro bande.
+### 7-bis. `ico-cloud-online` — sesta della stessa famiglia (16/08)
+
+Stessa pagina, stesso prefisso, stesso esito: **`ico-cloud-online.png` (200×120, `@2x`
+disponibile) non è in libreria.** Cercata due volte (`cloud online sondaggio` e
+`Illustrazioni Web ico-cloud`): la ricerca risponde `Badge-80x80/Info/Accesso servizi online
+avanzati` — di nuovo un **badge di servizio quadrato**, non un'illustrazione. Rende
+`.main-pills` «Aiutaci a migliorare» di `cerca-spedizioni`, colonna `col-xs-12 col-sm-3`,
+scalata dal `img-responsive`: 200×120 a xs e lg, 149,47×89,69 a sm, 164,31×98,59 a md.
+
+In Figma c'è ora il segnaposto dichiarato (`SEGNAPOSTO ico-cloud-online`), alla scatola giusta
+per banda.
+
+> **Il difetto non era il segnaposto: era un'illustrazione VERA al posto sbagliato.** Prima di
+> questo giro quel nodo portava `Risparmia tempo Copy`, cioè l'illustrazione remota di
+> `ico-cloud-risparmia-tempo` — l'asset di **un'altra pagina**, dentro un componente
+> (`media-wizard`) che su questa pagina il kit non usa. Un glifo plausibile e pubblicato passa
+> ogni censimento sui *legami* (l'istanza è remota, non è ghost, non è ricostruita) e ogni
+> cancello sulle *altezze*: lo trova solo il confronto affiancato. **È il caso peggiore della
+> regola del segnaposto — non un buco lasciato aperto, ma un buco tappato con la cosa
+> sbagliata.**
+
+**Chiesto a chi possiede la library**: `ico-cloud-online` (200×120, `@2x`), insieme alle cinque
+di tracking del §7.
+
+
+## 9. Correzione: le illustrazioni c'erano, ed era la ricerca a non trovarle (16/08)
+
+⚠ **§7 e §7-bis vanno letti con questa in mano.** Avevo dichiarato `ico-cloud-tracking-*` e
+`ico-cloud-online` «assenti in libreria» sulla base di `search_design_system`, interrogato
+quattro volte con chiavi diverse: rispondeva sempre due risultati irrilevanti (un
+`Badge-80x80` e una card di un'altra library). **Camminando la pagina `🔸 Illustrazioni Web`
+del file `wh4cIS4loTocyflgpCl1ce` ci sono 22 set**, fra cui sette `Hero/*` con
+**oltre 150 illustrazioni, tutte 200×120** — la scatola del kit.
+
+> **Un «non esiste» ottenuto con uno strumento che non ha attivato nulla non è una prova.**
+> La regola era già scritta nel diario (il `forcePseudoState` che non attiva `:hover`) e l'ho
+> ripagata su un altro strumento: una ricerca semantica che risponde *qualcosa* è più
+> insidiosa di una che fallisce, perché il risultato irrilevante si legge come «il meglio che
+> c'è». Il controllo che discrimina costa una chiamata: **enumerare**, non cercare.
+
+### Cosa resta davvero da chiedere
+
+Le sei illustrazioni **esatte** del kit non ci sono: la library ha un'altra famiglia grafica
+(niente nuvola azzurra di sfondo, palette con i pacchi gialli invece che kraft, figura più
+piccola dentro la scatola). Su direttiva dell'utente sono state usate le **equivalenti**, con
+la scelta scritta nel nome del nodo:
+
+| asset del kit | equivalente di libreria | criterio |
+|---|---|---|
+| `ico-cloud-tracking-in-consegna` | `Hero/Corrispondenza e Spedizioni · ConsegnaPortalettere` | nome e soggetto coincidono |
+| `ico-cloud-tracking-in-transito` | `… · Tavola disegno 470 copia 14` (scooter del corriere) | l'unico mezzo in movimento del set |
+| `ico-cloud-tracking-presa-in-carico` | `… · PreparaSpedizione` | la spedizione presa in carico |
+| `ico-cloud-tracking-consegnata` | `… · PPdaTeRiceviOggettoConsegnato` | è lo stato «consegnato» nel vocabolario della library |
+| `ico-cloud-tracking-riconsegna` | `Hero/Servizi al Cittadino e Assistenza · Reclami` | l'unico stato «qualcosa da risolvere» |
+| `ico-cloud-online` | `Hero/Cross · PartecipaAlSondaggio` | **corrisponde all'`alt` del kit**, parola per parola |
+
+⚠ **Da segnalare comunque, e sono tre cose diverse.**
+1. Le sei illustrazioni **della famiglia `ico-cloud-*`** (nuvola azzurra) non sono in library:
+   o si consegnano, o si dichiara che la famiglia è deprecata e il kit va allineato.
+2. **Due varianti pubblicate hanno un nome di scarto**: `Tavola disegno 470 copia 14` e
+   `Tavola disegno 468 copia 15` in `Hero/Corrispondenza e Spedizioni`. Sono illustrazioni
+   vere e usabili, ma con quel nome non le trova nessuno — ed è anche il motivo per cui una
+   di loro è finita in uso qui senza poterla citare per quello che rappresenta.
+3. `PPdaTeRiceviOggettoConsegnato` rende un **locker PuntoPoste**, cioè una modalità di
+   consegna specifica: se serve un «consegnato» generico, in library non c'è.
+
+## §8 — `ico-generic-document`, l'icona delle card «Domande frequenti» (19/08)
+
+Il kit dà a `cards-default-icon-00b` un `background-image` da **160×160**,
+`assets-da/core/img/ico/ico-generic-document@2x.png`: un documento azzurro con simbolo € e una
+moneta d'oro, su cerchio `#F2F8FF`. In library **non c'è**.
+
+| asset del kit | equivalente di libreria | criterio |
+|---|---|---|
+| `ico-generic-document` | `Badge-80x80/Info/Carica documento · BG Color=Grigio` | documento neutro su cerchio pallido — la più vicina per soggetto e per fondo |
+
+Scartata `Badge-80x80/Info/Documenti`: le sue quattro varianti (`Fibra`, `Gas`, `SIM`, `Luce`)
+portano un **glifo di prodotto** sopra il documento, che qui non c'entra.
+
+⚠ **Il difetto che questa voce sostituisce era peggiore dell'assenza**: al suo posto c'era il
+**default** della property `Icon Type` del set — `Badge-80x80/Info/Prosegui in app`, un telefono
+viola — cioè un'illustrazione **vera, remota e pubblicata**, che passa ogni censimento sui
+legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.md`: *il caso
+peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
+un'illustrazione vera ma di un altro asset.*

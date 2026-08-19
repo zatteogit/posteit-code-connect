@@ -27,3 +27,17 @@ output/
 # ogni giro è puro spreco: lo script salta i file già presenti se non gli si passa
 # `--rifai`. Versionarli no: il repo pesa già 98 MB.
 scratchpad/kit-render/
+
+# Stessa ragione per `scratchpad/figma-render/`: sono gli scatti dei frame Figma
+# scaricati da `get_screenshot` per l'affiancamento a scala 1. Si rigenerano in una
+# chiamata e valgono solo per il giro in cui sono stati presi.
+scratchpad/figma-render/
+
+# I riquadri affiancati del cancello visivo sono PNG da decine di MB e si
+# rigenerano in un comando (`affianca.py`): nel repo restano i RAPPORTI .md,
+# che sono il verdetto, non l'immagine su cui si e' dato.
+scratchpad/gate-visivo/*/
+
+# I ritagli di controllo di una singola schermata: si rigenerano con due scatti,
+# e pesano decine di MB come quelli del gate visivo.
+scratchpad/verifica-blk2/

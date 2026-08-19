@@ -35,14 +35,15 @@ CHIUSE = {
     'a01', 'approfondimento', 'b04', 'b05', 'banner', 'cerca-risultati-luoghi',
     'form-02', 'form-esito-01', 'form-privacy', 'form-01', 'cerca-mappa',
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
-    'cerca-risultati',
+    'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',
+    'landing', 'premium',
 }
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: `b01`, `b02` e
 # `b03` sono aperte (Σ 12, 80, 38) ma nessuno le sta lavorando, e marcarne tre rende
 # il simbolo muto. Deve anche coincidere con la tavola sul canvas, che e' rigenerata
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
-IN_CORSO = {'cerca-mappa-risultati'}
+IN_CORSO = set()
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {'menu': 'fuori dalla page'}

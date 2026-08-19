@@ -1,31 +1,196 @@
 # Passaggio di consegne
 
-## Stato al 16/08 — dove sei, e da dove riparti
+## Stato al 19/08 (nono giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **530.847,4011**. **18 schermate chiuse su 50**, tutte ferme.
-La tavola Figma `STATO — ciclo per schermata` e' rigenerata (`tools/gate/tavola_stato.py`) e
-coincide con la base. ⚠ **Rigenerare la base prima di scegliere la prossima schermata**: e' la
-cosa che in questo progetto marcisce piu' in fretta, e ha gia' fatto perdere tre giri.
+checksum delle 196 altezze **539.659,4715**. **24 schermate chiuse su 50**, tutte ferme.
 
-### In corso: `cerca-mappa-risultati` — Σ 940 → **432,06**
+> **Il nono giro non ha chiuso una schermata nuova: ha riparato la STRUTTURA di due già chiuse**,
+> e il fatto che conta è che il checksum **non si è mai mosso** — 539.659,4715 prima del primo
+> intervento e dopo l'ultimo, passo per passo. Tutto quello che segue è stato trovato dall'utente
+> guardando, o da un invariante di coerenza; **nessun cancello numerico poteva vederlo.** È la
+> direttiva del 19/08 (*«attenzione alle cose che sfuggono alle misure ma non a una comparazione
+> visiva accurata»*) misurata in numeri.
 
-Delta **−73 / −109 / −125 / −125**. Diario:
+### Che cosa è stato fatto in questo giro (tutto su `landing` + `premium`)
+
+1. **Blocco 2 e blocco 6 ricostruiti in auto-layout.** Erano `layoutMode: 'NONE'` con l'altezza
+   **congelata al valore giusto del kit** e le celle posate in assoluto: nel blocco 2 le colonne
+   erano alte 634 dentro una riga da 458 e le card **sbordavano sul blocco successivo**; nel
+   blocco 6, a md, il titolo su due righe **si sovrapponeva al paragrafo**. Ora
+   `HORIZONTAL + WRAP`, celle `FILL` con `minWidth`, e riga · colonne · card combaciano col kit
+   alle quattro bande.
+2. **Il carosello della campagna.** Nel kit è `campaign-scroll` a produrre **frecce e puntini
+   insieme**; in Figma c'erano le frecce ovunque e i puntini da nessuna parte. Ora `has carousel`
+   accende entrambi, e i due blocchi che nel kit non sono caroselli non hanno né gli uni né gli
+   altri. Per far uscire i puntini 15px sotto il pannello, la superficie è passata dalla variante
+   a un nodo `panel` interno (il pannello **deve** ritagliare: se no la sua ombra si indebolisce).
+3. **Puntini componentizzati, con lo slot**: `.atom/carousel-dot` + `.atoms/carousel-dots` per la
+   campagna, e il frame `wrap` di `.atoms/carousel-b` convertito in SLOT `Dots` per la hero.
+4. **Slide raggruppate**: `.building-blocks/campaign-slide` (`position × breakpoint`, 8 varianti,
+   con le sue property di testo) e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti),
+   dentro gli SLOT `Slide`. Le frecce sono uscite dalla slide e sono andate nel pannello in
+   assoluto, come nel kit dove sono fratelli di `.slick-list`.
+5. **L'immagine dell'hero** sulla slide di default (la usano `landing`, `premium` e
+   `milano-cortina`), col file per banda del `<picture>`; **i punti elenco dell'accordion** da
+   «•» battuti nel testo a `List/Default family=check`.
+6. **L'icona delle card** del blocco 6: al posto del *default* della property (un telefono viola)
+   l'equivalente di libreria più vicina, dichiarata nel nome e in `SEGNALAZIONE-LIBRARY.md` §8.
+
+Cose nuove nel file: variabili `component/card/reactive/basic/pre-gap`,
+`component/card/row-group/margin-bottom`, due `tech/grid/width/content/recipe/*` e tre
+`tech/grid/wrap/*`; componenti `.atom/carousel-dot`, `.atoms/carousel-dots`,
+`.building-blocks/campaign-slide`, `.building-blocks/hero-slide`.
+
+### Il prossimo lavoro
+
+`tools/gate/classifica.py --form` (**sempre con `--form`**: senza, la testa della lista è di
+un'altra fascia). La fascia col form è chiusa fino ad `assistenza-home` (Σ 22,28); poi `carte`
+(3085) e `conti` (3594), che sono **scheletri**, e `home` (9923), `brand` (14077),
+`scheda-default` (14228).
+
+### Aperte, ri-misurate il 19/08 (non fidarsi delle versioni precedenti di questa lista)
+
+1. **La `row-group` del blocco 8 di `landing`/`premium` non è auto-layout**: censita ora,
+   `row row-space row-fix row-group` con **9 figli** e `layoutMode: 'NONE'`, 1140×1245 a lg e
+   390×3591 a xs. È l'ultima riga sciolta rimasta su queste due pagine (le altre due sono state
+   chiuse in questo giro). Il kit ha lì **tre** `.row.equalize-group`.
+2. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
+   SLOT dell'hero) restano frame sciolti: sono contenuto editoriale **diverso** dal default,
+   quindi convertirle in istanze di `.building-blocks/hero-slide` è un lavoro **per schermata**,
+   non uno scambio meccanico.
+3. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
+   nessun nodo le referenzia — CTA e pillole sono governate dalle property dell'istanza annidata
+   di `abstract-advantage`. Erano orfane **da prima** di questo giro.
+4. **Il segnaposto del Banner Campaign Alfa** resta un buco di libreria dichiarato
+   (`SEGNALAZIONE-LIBRARY.md`), come `ico-generic-document` (§8).
+
+> ⚠ **Voce 1 della lista vecchia CANCELLATA perché falsa**: «`banner-campagna` rende le frecce in
+> flusso a xs (+4,01 per card)». Misurato: portarle fuori flusso non ha mosso **nessuna** delle
+> 196 altezze. Era una diagnosi mai verificata.
+
+> ⚠ **E il censimento delle «altezze congelate» conta anche i `FILL`.** Su `landing lg` riporta
+> due `col-xs-12 col-sm-4` congelate: sono le due colonne corte messe in `FILL` per riprodurre
+> l'equalizzazione del kit — un figlio `FILL` ha `primaryAxisSizingMode: 'FIXED'`. Non sono un
+> difetto; chi rifà il censimento deve escluderle guardando `layoutSizingVertical`.
+
+### Chiusa: `landing` — Σ 2770 → **8**
+
+Ventitreesima schermata. **11536,98 · 7520 · 6341 · 6245** contro il kit: **sm, md e lg al
+pixel**, +8 a xs con la causa scritta. `premium`, che condivide otto blocchi su dieci, è
+scesa da Σ 2772 a **574** senza un intervento suo. Diario:
+[`scratchpad/schermata-landing.md`](scratchpad/schermata-landing.md).
+
+Cancello: 172 bande su 196 ferme al primo giro; le 22 schermate già chiuse **tutte immobili**,
+`banner` compresa (il suo hero ha cambiato portatore e il totale non si è mosso di un pixel).
+Le uniche altre mosse sono `home` e `milano-cortina`, entrambe **sopra** il kit, dove il +16
+corretto dell'hero allontana il numero.
+
+**Fatto**: `tone=lead` su `main-pills` (quinto valore, 20 varianti, 5 variabili e lo stile del
+paragrafo che il kit esclude dal `pop`); il **form del blocco 7 costruito** al posto del
+segnaposto (771 · 537 · 529 · 535); **sei blocchi su dieci** che non portavano il proprio
+`margin-bottom`; `component/abstract/hero/padding-bottom` = 53 sui sei main dell'hero.
+
+### Il prossimo lavoro
+
+`tools/gate/classifica.py --form` — la prima aperta della fascia col form è **`premium`**
+(Σ 574), che è già stata mezza chiusa di rimbalzo e ha gli stessi dieci blocchi di `landing`:
+è il giro più economico che ci sia.
+
+### Aperte, con la misura già fatta
+
+1. **Le card `Card/reactive/icon` del blocco 2 di `landing`**: l'illustrazione sta **sopra il
+   titolo**. Il kit dà `.picture-wrap` alto **160** con `margin-bottom: 24` e immagine
+   160×160; la card riserva **80** (un `Badge-80x80/Prodotti` invisibile) e l'illustrazione è
+   un **vettore incollato** fratello della card, che la copre per 56px. Due difetti in uno —
+   scatola sbagliata **e** violazione della regola «le illustrazioni sono istanze di main
+   remoti» — e la scatola sta dentro un'istanza, quindi non si scrive dall'esterno: chiede un
+   giro suo sulla famiglia.
+2. **`campaign-alfa-00` e `-02` rendono le frecce del carosello in flusso a xs**: +4,01
+   ciascuno, ed è l'unico residuo di altezza di `landing`. `has carousel` accende
+   `.atoms/carousel-arrows` dentro `content-wrap`; nel kit le frecce sono fuori flusso e la
+   card senza carosello non le ha affatto. La famiglia `banner-campagna` è condivisa da otto
+   pagine: va misurata prima di toccarla.
+3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
+   kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga di card è portato a mano
+   dall'altezza del frame, col perché scritto nel nome del nodo.
+
+### Chiusa: `cerca` — Σ 16 → **0**
+
+Ventiduesima schermata, **1871,99 · 1542 · 1730 · 1718**, delta +0 su tutte e quattro.
+Cancello: **195 bande su 196 ferme**. Diario:
+[`scratchpad/schermata-cerca.md`](scratchpad/schermata-cerca.md).
+
+Il residuo era archiviato come «quello dei float» e non lo era: **−8 tondi su due bande**.
+Stava tutto nella `ul.list-tailback` del blocco «link utili», modellata come
+`HORIZONTAL + WRAP` — che impagina per righe, mentre i float riempiono lo slot libero.
+Ricostruita a due colonne con la ripartizione misurata dalla `x`.
+
+### La prossima
+
+`classifica.py --form` mette in testa alla fascia col form, fra le aperte,
+**`assistenza-home`** (Σ 22,28) e poi le grosse (`landing`, `premium`, `conti`, `carte`).
+⚠ Eseguire **sempre con `--form`**: senza, l'ordine e' un altro e sembra quello giusto.
+
+### Chiusa: `bacheca` — Σ 1014,08 → **0**
+
+Ventesima schermata. **1163,91 · 1177,48 · 984,84 · 996,84** contro il kit, cioè residui
+sotto il centesimo di float. Cancello: **192 bande su 196 ferme**; blocchi 8x8
+**11,48 / 8,76 / 8,09 / 6,49 %**. Diario:
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
+
+Il grosso era **il riflusso del tile**, e il censimento dei 5 consumatori aveva rovesciato la
+diagnosi: non un asse di `Tile/Default` (tre partizioni diverse su quattro pagine vive) ma
+**contenuto dello slot `Fields`, autorato in pagina** — una `row gx-3` `HORIZONTAL + WRAP` con
+le celle a **frazioni della larghezza dello slot**, che e' il modello vero perche' Bootstrap e'
+proporzionale. Tile **208/209 · 225/225 · 102/103 · 102/103**, il kit al pixel.
+
+⚠ **Residuo dichiarato**: la freccia d'azione del tile sta accanto alla descrizione invece che
+in cima. L'allineamento del contenitore e' corretto; a posizionarla e' la sua scatola dentro
+lo slot `Actions`. Non muove nessuna altezza.
+
+### Chiusa nello stesso giro: `cerca-mappa-risultati` — Σ 432 → **0,06**
+
+Delta **−0,0156 alle quattro bande**, cioe' il solo 0,02 della riga inline del track slick,
+dichiarato nella descrizione di `component/search-filter/padding-y`. Cancello: **187 bande su
+196 ferme** (le altre 5 differenze sono ≤0,04 e sono precisione — la base vecchia le teneva a
+due decimali). Diario completo, con tutte le misure:
 [`scratchpad/schermata-cerca-mappa-risultati.md`](scratchpad/schermata-cerca-mappa-risultati.md).
-Restano **due cause sole, entrambe gia' misurate** — chi riprende non deve rifare nessuna sonda:
 
-1. **Barra filtri, −5,02 costante.** Il kit la fa `3 + 35 + 3`: `padding: .1875rem 0` su
-   `.content-filter-button` e `.slick-list` (`assets-da/app/cerca/css/cerca.css:44`) attorno a
-   un `.btn-filter-search` alto **35**. Figma ha un bottone da 36 senza il padding.
-2. **Altezza delle card**, il resto. Figma le rende **220**, il kit **260 da sm** e
-   **252 · 210 · 252 · 210 a xs**. Sono due fatti distinti: a xs due card su quattro hanno
-   **40 in piu' di contenuto**; da sm interviene l'**equalizzazione JS** (`equalize-3`, spenta
-   a xs — comportamento gia' documentato in CLAUDE.md), che le porta tutte a 260. In Figma si
-   riproduce con `layoutSizingVertical: 'FILL'` sui figli.
+Le due cause previste erano quelle giuste, ma **la seconda aveva la diagnosi sbagliata**: non
+«40 in piu' di contenuto» ma un `<p class="mb-3">` col chip distanza — **26 di line box + 16 di
+margine = 42**, che e' esattamente lo scarto fra 252 e 210. E le card **non chiedevano una
+famiglia nuova**: sono `.panel-cards` nuda, che la cascata rende **identica** a
+`.panel-cards-default` (`core.css:9057` fa gia' cio' che fa `:9402`), quindi la famiglia era
+gia' `Card/simple/default` — estesa con `has tag` e `has second line`, booleani di default
+`false`, che e' il motivo per cui 187 bande non si muovono.
 
-⚠ Le larghezze della barra filtri stanno in **`cerca.css`, non in `core.css`**, e sono
-dichiarate per **banda chiusa** (`min-width … and max-width …`): non cascatano, ognuna va letta
-per se'. La tabella completa e' nel diario.
+Token creati, tutti con l'ancora in descrizione: `component/search-filter/{padding-y,
+button-height,track-width}`, `component/card/margin-bottom` (16·24·32·32),
+`component/button/margin-top` (8).
+
+### Il cancello visivo di quella schermata: una chiusa, tre aperte
+
+Blocchi 8×8 **9,09 / 7,88 / 6,98 / 6,01 %**. **Nessuno dei tre residui muove un'altezza**, e
+per questo nessuno era visibile prima dell'affiancamento. Sono misurati: chi li chiude non
+deve rifare nessuna sonda (numeri nel diario, sezione finale).
+
+1. **Le frecce slick della barra filtri.** Esistono al **solo sm** (a xs `prev` e' a x = −81,
+   fuori schermo, e `next` e' `display:none`; a md e lg **non stanno nel DOM**). Bottone 36×36,
+   cerchio `::before` **70% = 25,2** inset 15%, bordo 1px `#0047BB`, pieno `#E2E2E6` da
+   disabilitato + icona a `opacity .33` (`accessible-slick-theme.css:188-280`). A sm `prev`
+   x=22, `next` x=708 — ed e' anche la ragione del `margin-left: 50` del bottone «Filtri».
+2. **La spunta della chip selezionata sta dal lato sbagliato**: il kit la mette **in coda**,
+   `.atom/button-group/chip/multiple` la mette in testa e col glifo cerchiato. E' un difetto
+   **dell'atomo**, da misurare sui suoi consumatori e correggere in un giro suo.
+3. **I 24px di gutter della barra filtri.** La sua colonna porta **`p-0`**, quindi e' larga
+   quanto il box del container (414 · 744 · 803,33 · 970) e appartiene alla famiglia
+   `tech/grid/width/**container**`, non `content`. ⚠ Il carrier NON e' il `maxWidth` ma il
+   `padding 12/12` del `container` a monte: chiuderla vuol dire spostare quel gutter sulle
+   altre righe (la ricetta di `vol-01`), cioe' una scrittura su una main condivisa.
+
+⚠ Le misure della barra filtri stanno in **`cerca.css`, non in `core.css`**, e sono dichiarate
+per **banda chiusa** (`min-width … and max-width …`): non cascatano, ognuna va letta per se'.
 
 ### Voci di sistema chiuse in questi due giorni
 
@@ -54,7 +219,15 @@ per se'. La tabella completa e' nel diario.
 
 ### Le regole nuove, tutte in `CLAUDE.md`
 
-Le tre che serviranno per prime: **un `FILL` senza `minWidth` in una riga `WRAP` non impila,
+Le tre di questo giro: **in una riga `WRAP`, se OGNI figlio e' `FILL` sul counter axis niente
+definisce l'altezza della linea e la riga collassa** — il piu' alto deve restare `HUG`, ed e'
+anche il modello fedele dell'equalizzazione JS; **il `pop generic` non tocca `.panel-cards`**
+(la lista vera e' cinque classi, `core.css:14393`), quindi il pin `Typography Variant` sul
+blocco e' piu' largo del selettore del kit e va ristretto dove il kit non lo applica; **prima
+di costruire una famiglia per una classe «diversa», leggi la cascata** — due classi possono
+rendere identiche e la seconda essere ridondante.
+
+Le tre del giro precedente: **un `FILL` senza `minWidth` in una riga `WRAP` non impila,
 distribuisce** (il `minWidth` e' il carrier del riflusso, e si calcola come **intervallo** su
 tutte le bande insieme); **gli override d'istanza si ritrovano per nome, ma solo se i nomi
 coincidono NEL MOMENTO dello swap** — rinominarli dopo non li recupera; **un `use_figma` andato
