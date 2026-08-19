@@ -3839,3 +3839,28 @@ default, quindi convertirle in istanze del building block è un lavoro **per sch
 scambio meccanico. E su `hero-homepage` restano **sei property orfane da prima**
 (`has-cta`, `has-head-pill`, quattro `Pillole`): nessun nodo le referenzia — la CTA e le pillole
 sono governate dalle property dell'istanza annidata di `abstract-advantage`.
+
+## Il totale giusto coi pezzi sbagliati (19/08, i punti elenco dell'accordion)
+
+I due punti elenco dell'accordion di `landing`/`premium` erano **TEXT col «•» battuto nella
+stringa**, alti 24, con `gap 8` e `paddingBottom 8` a comporre il 64 del kit. Il totale tornava,
+la composizione no: nel kit la voce di `.list-check` è **32** (4 + 24 + 4) e porta il disco giallo
+`#EEDC00` con `010a-check-m`. Sostituiti con `List/Default family=check` a due voci: **64 a
+sm·md·lg e 112 a xs** (dove ogni voce va a capo e vale 56), cioè il kit al pixel, e **196 altezze
+a delta 0**.
+
+> **Un numero giusto ottenuto con la struttura sbagliata è il difetto che sopravvive più a lungo,
+> perché ogni cancello numerico lo conferma.** Qui il totale era esatto a tutte e quattro le bande
+> e nessuna misura di altezza poteva vederlo; si vede guardando — un pallino tipografico al posto
+> della spunta — oppure scomponendo la voce (24 contro 32).
+
+**Dove sta l'immagine di una slide condivisa.** `landing`, `premium` e `milano-cortina` usano la
+slide di *default* di `hero-homepage`; solo `home` e `banner` autorano la propria nello slot. Il
+segnaposto della slide di default era ancora un rettangolo grigio — cioè metà fascia vuota su tre
+pagine. L'asset va sulla **main della slide**, col file per banda che il kit sceglie col
+`<picture>`.
+
+> **Il nome del file dichiara il breakpoint, non la misura.** `content-abstract-sm-01` è
+> nativamente **580×470** come `content-abstract-01`: il kit lo usa da 768 **fino a 1199** e lo
+> rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
+> sbaglia banda e misura insieme.

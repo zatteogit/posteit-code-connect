@@ -324,3 +324,26 @@ tornata **sulla main della slide** col file giusto per banda (`campaign-alfa-01a
 da sm), che è anche il posto in cui il kit la mette.
 
 196 altezze a delta 0 in ognuno dei passi.
+
+## Le due voci rimaste (19/08): l'immagine dell'hero e i punti elenco dell'accordion
+
+**L'hero non aveva l'immagine.** `landing`, `premium` e `milano-cortina` usano la slide di
+*default* di `hero-homepage` — solo `home` e `banner` autorano la propria — e su quella il nodo
+`SEGNAPOSTO — soggetto Concept B` era ancora un rettangolo grigio: metà destra della fascia
+vuota. Messo l'asset dalla page `Asset`, col file giusto per banda come nel `<picture>` del kit:
+`content-abstract-xs-01` a xs, **`content-abstract-sm-01` a sm E a md** (il kit passa a `-01`
+solo da 1200), `content-abstract-01` a lg.
+
+> **Il nome del file dice il breakpoint, non la misura.** `content-abstract-sm-01` è nativamente
+> **580×470**, come `-01`: a 768 il kit lo rende a 499,78×405 e a 1024 a 580×470. Le scatole del
+> segnaposto in Figma coincidevano già col reso del kit alle quattro bande — mancava solo la
+> vernice.
+
+**I punti elenco dell'accordion erano «•» battuti nel testo.** Due TEXT alti 24 con il pallino
+dentro la stringa, più un `gap` 8 e un `paddingBottom` 8 a fare il totale: 64, cioè il numero
+giusto costruito con i pezzi sbagliati. Sostituiti con `List/Default family=check` a due voci —
+disco giallo `#EEDC00` con `010a-check-m`, voce 32 (4+24+4) — e la scatola esce **64 a sm·md·lg
+e 112 a xs**, il kit al pixel, con le voci a **32** e **56** (a xs vanno a capo).
+
+Otto bande (landing + premium), **196 altezze a delta 0**, e il confronto affiancato a scala 1
+mostra le due liste sovrapponibili.
