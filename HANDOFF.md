@@ -1,5 +1,49 @@
 # Passaggio di consegne
 
+## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 562
+
+**Base**: checksum delle 196 altezze **536.219,0896**. Rigenerala **prima di qualunque
+decisione**: il file Figma ha piu' di un autore, e la sezione qui sotto racconta cosa costa
+non farlo.
+
+### Che cosa e' stato fatto
+
+1. **Lo spazio prima dell'euro** su `carte` e `conti` (l'ultima voce di `carte`): il kit
+   scrive `-15,35&euro;` **senza spazio** sulle cinque righe di movimento, Figma rendeva
+   `-15,35 €`. 40 TEXT corretti, **zero pixel di differenza** — e' la classe di difetto che
+   nessuna misura di altezza puo' vedere. ⚠ Nella stessa pagina il kit usa **entrambe** le
+   forme (`+ 0,00 &euro;` ce l'ha): una passata per regola generale avrebbe rotto le altre.
+
+2. **`home` aperta e portata da Σ 9923 a Σ 562** (+92 / −246 / −128 / −96). Diario completo in
+   [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md). Sei blocchi su nove chiusi
+   al pixel: Notizie e `content-main` (i due **caroselli** che Figma impilava),
+   `picture-stretch` (che portava un'intestazione **commentata via** nel kit), il trendy
+   spezzato nei due blocchi del kit, il blocco `content (pills basic)` **rimosso** perche' nel
+   kit non esiste, e il media object costruito con la pillola `tone=accent`.
+
+3. **`main-pills tone=accent` non aveva il bordo.** E' l'unica variante del set senza lo stroke
+   1px con `strokesIncludedInLayout`, mentre `default`, `xs-basic` (da sm) e `lead` ce l'hanno.
+   Il kit: `.main-pills-clear` mette `border-color: transparent` ma il bordo **resta e occupa
+   2px**. Effetto fuori da `home`: `assistenza-chiamaci` e `assistenza-recupero-credenziali`,
+   entrambe lontane dal kit di centinaia di pixel.
+
+### Da dove riparti
+
+**`home`, ultimo blocco: «Cerca spedizioni + Servizi in evidenza».** E' una **costruzione**,
+non una correzione, ed e' **gia' misurata per intero** — vedi
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md) §8: le cinque righe del kit con
+le loro altezze per banda, l'ordine che cambia fra xs·sm e md·lg, le due celle di R_cerca, la
+pillola con la searchbar, e la pista `.keybtn`. **Non ri-misurare**: i componenti
+`carousel-servizi` (`3514:50248`) e `.atom/carousel-servizio/sm-xs` (`3514:49867`) hanno gia'
+l'ancora di questa riga in descrizione, `home.shtml:117-121` compreso.
+
+Altre due voci aperte su `home`, piccole e nominate: la **slide della campagna a xs** (+44,02,
+contenuto) e il **+1** del `.main-pills-wrap` della campagna, misurato e non attribuito.
+
+Poi, per `classifica.py --form`: `brand` (Σ 14077) e `scheda-default` (Σ 14203,68).
+
+---
+
 ## Stato al 19/08 (decimo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,

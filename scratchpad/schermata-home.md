@@ -210,16 +210,72 @@ Esito: **419 · 427 · 427** a sm · md · lg, il kit al pixel. A **xs resta +44
 **slide**: Figma la rende 495,99 dove il kit ne da' 451,98. Non e' un margine, e' contenuto —
 il testo della slide di `home` a xs.
 
-## 8. Aperte, misurate
+## 8. Il blocco «Cerca spedizioni + Servizi in evidenza», misurato per intero
+
+E' l'ultimo aperto, ed e' una **costruzione**, non una correzione: quello che manca in Figma
+non esiste ancora come composizione. La misura pero' e' completa — il giro che lo chiude
+non deve ri-misurare niente.
+
+**Il kit ne fa UN blocco solo con cinque righe**, di cui due si escludono a vicenda:
+
+| riga | classe | xs | sm | md | lg |
+|---|---|---|---|---|---|
+| R_cerca (in testa) | `row mt-3 equalize-wrap equalize-wrap-1 **visible-md visible-lg**` | — | — | 240 | 216 |
+| R_head | `row` (h2 `.content-heading`) | 68 | 68 | 68 | 74 |
+| R_track | `row row-space equalize-group equalize-group-1` | 172 | 172 | 172 | 172 |
+| R_cta | `row` (`.btn-container-center`) | 44 | 36 | 36 | 36 |
+| R_cerca (in coda) | `row mt-3 equalize-wrap equalize-wrap-1 **visible-xs visible-sm**` | 454 | 356 | — | — |
+
+Ordine: **xs · sm** `[head, track, cta, cerca]`; **md · lg** `[cerca, head, track, cta]`.
+Margini fra le righe: `mt-3` = **16** su R_cerca a ogni banda; `.row-space` = **16 · 16 · 24 ·
+24** su R_track. Il conto chiude alla cifra: xs `68+16+172+44+16+454 = 770`;
+sm `68+16+172+36+16+356 = 664`; md `16+240+68+24+172+36 = 556`;
+lg `16+216+74+24+172+36 = 538`.
+
+**Dentro R_cerca** c'e' una `.row.row-space` (mt 16 · 16 · 24 · 24; a xs e sm anche `.row-fix`,
+che toglie il margine dell'ultima cella) con due celle:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.main-pills.obj-wrap` (`col-md-5`) | 390×140 | 720×156 | 377,66×**182** | 461×158 |
+| `.panel-cards-bg` (`col-xs-12 col-md-7`) | 390×282 | 720×160 | 538,33×184 | 655×160 |
+| `margin-bottom` di entrambe | 16 | 24 | 32 | 32 |
+
+⚠ Il **182 di md** non e' derivabile dal contenuto: il `.main-pills-wrap` misura **154 a sm,
+md e lg** (24 + 106 + 24) e 138 a xs, quindi la pillola dovrebbe essere 156 ovunque da sm.
+E' l'**equalizzazione JS** (`equalize-wrap-1`) a gonfiarla, e non pareggia le due celle
+(182 contro 184 a md, 158 contro 160 a lg, 156 contro 160 a sm): il bersaglio e' un nodo
+piu' dentro, non il pannello. **Si modellano i numeri misurati per banda.**
+
+**La pillola**: `.main-pills` bianca, raggio 8, bordo 1px, wrap con padding 16 (xs) / 24
+(sm+); dentro, `h3` **20/30** con `margin-bottom: 8` e una `.form-group.form-searchbar.mt-2`
+alta **60** (`margin-top: 8`), input bianco raggio **30**, bordo 1px, padding `8/60/8/32`.
+Contenuto = `30 + 8 + 8 + 60 = 106` a tutte e quattro le bande.
+
+**La pista dei servizi** e' `.slick-scroll` **164** + gli **8** di `margin-bottom` di
+`.slick-scroll-items-evidence` → 172. La voce e' `.keybtn.keybtn-large` (`core.css:12469`,
+`:12483`, `:12493`): larga **119 · 122 · 119 · 144**, alta 144, `margin: 4px 0`,
+`padding-top: 4`, raggio 8, etichetta **14/20 semibold** centrata, icona **80×80** in alto al
+centro (`background-size: 80px`, `background-position: center 0`), `padding: 92px 8px 8px`.
+
+> **E i componenti ci sono gia'.** `carousel-servizi` (set `3514:50248`, varianti
+> `breakpoint = xs | sm | md-lg`) e `.atom/carousel-servizio/sm-xs` (`3514:49867`) hanno
+> **l'ancora di questa riga scritta in descrizione**, `home.shtml:117-121` compreso. Prima di
+> costruire la pista, si istanzia quella.
+
+**Cosa c'e' in Figma oggi, e perche' non basta**: due blocchi al posto di uno.
+`content (Cerca spedizioni)` contiene un'istanza di **`abstract/search`** — che e' un'altra
+cosa: la sezione di ricerca di `cerca`, larga **1200 dentro una colonna da 1140**, con un
+prompt da 44. `content (Servizi in evidenza)` contiene l'intestazione e **due**
+`Card/bg/default`, che sono le due occorrenze di `cards-bg-02` (una per gruppo di bande):
+nel kit ne rende **una sola per banda**, e sta **dentro R_cerca**, non in un blocco suo.
+Mancano del tutto la pista dei servizi e la riga CTA «Vedi tutti».
+
+## 9. Aperte, misurate
 
 Σ **9923 → 562**, delta di pagina **+92 / −246 / −128 / −96**. Restano due voci:
 
-1. **Cerca spedizioni + Servizi in evidenza**: +48 / −246 / −128 / −96. Il kit ne fa **un
-   blocco solo** con cinque righe, di cui due si escludono a vicenda: `row mt-3 equalize-wrap
-   **visible-md visible-lg**` in testa (240 · 216 a md · lg) e `row mt-3 equalize-wrap
-   **visible-xs visible-sm**` in coda (454 · 356 a xs · sm) — la stessa pillola «Cerca
-   spedizioni» in due posizioni. In mezzo: intestazione (68 · 68 · 68 · 74), la pista dei
-   servizi (172 a tutte e quattro) e una riga di CTA (44 a xs, 36 altrove). Figma ne fa due
-   blocchi e rende la pillola **anche a xs e sm nella posizione di md**.
+1. **Cerca spedizioni + Servizi in evidenza**: +48 / −246 / −128 / −96 — misurato per
+   intero al §8, resta da costruire.
 2. **la slide della campagna a xs**: +44,02. Figma rende la slide **495,99** dove il kit
    ne da' 451,98 — differenza di contenuto, non di margine.
