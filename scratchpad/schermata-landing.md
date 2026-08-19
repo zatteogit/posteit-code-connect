@@ -296,3 +296,15 @@ incoerenza fra fratelli, e la ragione per cui a md le frecce comparivano dove il
 
 La slide è ora uno **SLOT `Slide`**, come nella hero. ⚠ Debito noto: `createSlot()` crea una
 property nuova per variante, quindi il set dichiara **otto** `Slide`.
+
+### I puntini componentizzati (19/08)
+
+Su richiesta dell'utente i puntini sono ora componenti con lo slot, e sono **due famiglie**:
+`.atom/carousel-dot` (`state = current | other`) dentro `.atoms/carousel-dots` (SLOT `Dots`) per
+la campagna, e la già esistente `.atoms/carousel-b-item` dentro `.atoms/carousel-b`, il cui frame
+`wrap` è diventato lo SLOT `Dots`, per la hero. La ragione per cui non sono una sola sta in
+`CLAUDE.md`: nascono da due fogli di stile diversi, e coincidono a xs per caso.
+
+Le otto varianti di `banner-campagna` montano ora un'istanza di `.atoms/carousel-dots` al posto
+del gruppo disegnato a mano. 196 altezze ferme, campagna e hero identiche al kit
+nell'affiancamento a scala 1.

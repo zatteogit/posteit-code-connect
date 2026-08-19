@@ -3750,3 +3750,37 @@ Il rilevatore che non chiede il kit ha trovato, nello stesso giro, tre difetti i
 > **Un `col-*-push-N` su una riga simmetrica non chiede un offset: è un centraggio.** La terza
 > cella di una riga `col-sm-6` × 3, sola sulla sua linea, con `primaryAxisAlignItems: CENTER` e
 > `maxWidth` alla ricetta esce a `x = (720−348)/2 = 186`, che è il valore del kit al pixel.
+
+## I puntini sono due famiglie, non una (19/08)
+
+Richiesta dell'utente: *«conviene componentizzare anche i dots (sia quelli campaign che quelli
+hero banner) e farli con gli slot»*. Fatto, e la prima cosa che il lavoro ha chiarito è che
+**non sono lo stesso oggetto**:
+
+| | `.atom/carousel-dot` + `.atoms/carousel-dots` | `.atoms/carousel-b-item` + `.atoms/carousel-b` |
+|---|---|---|
+| ancora | tema slick di **default** (`accessible-slick-theme.css`) | `#content-abstract-hero .slick-dots-hero-progressive` |
+| forma | pillola 28/16 × **13,19**, raggio 13,2 | barra con **riempimento di avanzamento** |
+| responsive | **no**: identica alle quattro bande | 13,2 a xs, 8 a sm-lg, 6 a md |
+| stato | `state = current \| other` | `state` × `completion` × `breakpoint` |
+
+A xs le due geometrie **coincidono** (16/28 × 13,2) — ed è il motivo per cui la tentazione di
+riusare la famiglia della hero è forte e sbagliata: coincidono a una banda su quattro, e solo
+perché lì il kit non ha ancora sovrascritto il tema del vendor.
+
+Entrambi i contenitori portano ora uno **SLOT `Dots`**: quanti puntini ci sono lo decide la
+pagina, non il componente. Sul contenitore della campagna lo slot è nato col componente; su
+`.atoms/carousel-b` il frame `wrap` è stato **convertito** in slot travasandogli i figli, con
+layout e sizing copiati prima — le cinque istanze dei puntini hanno cambiato genitore senza
+perdere nulla, e le 196 altezze sono rimaste a `539.659,4715`.
+
+> **Prima di riusare una famiglia, chiedi quale REGOLA CSS la produce.** Le due famiglie di
+> puntini nascono da due fogli diversi: una dal tema del vendor, l'altra da una regola del kit
+> che lo sovrascrive per il solo hero. Un asse `tipo` dentro una sola famiglia le avrebbe legate
+> a un'ancora falsa — e la responsività dell'una sarebbe diventata una property inerte
+> dell'altra.
+
+> **`combineAsVariants` vuole i nodi sulla STESSA PAGE del genitore**, quindi i componenti vanno
+> creati sulla page di destinazione (`setCurrentPageAsync` + `appendChild` alla page) e solo
+> dopo combinati e spostati nel contenitore. L'errore è esplicito e la chiamata è transazionale:
+> non lascia componenti orfani in giro.
