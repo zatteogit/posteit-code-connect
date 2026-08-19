@@ -1,6 +1,6 @@
 # Passaggio di consegne
 
-## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 562
+## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 0
 
 **Base**: checksum delle 196 altezze **536.219,0896**. Rigenerala **prima di qualunque
 decisione**: il file Figma ha piu' di un autore, e la sezione qui sotto racconta cosa costa
@@ -27,20 +27,30 @@ non farlo.
    2px**. Effetto fuori da `home`: `assistenza-chiamaci` e `assistenza-recupero-credenziali`,
    entrambe lontane dal kit di centinaia di pixel.
 
+4. **`home` chiusa a Σ 0**, cancello visivo compreso. L'ultimo blocco («Cerca spedizioni +
+   Servizi in evidenza») era una costruzione: nel kit e' UN blocco con cinque righe di cui due
+   si escludono a vicenda, e l'ordine cambia fra xs·sm e md·lg. E i **44 px** che restavano a
+   xs — con una causa gia' scritta e credibile, «contenuto della slide» — erano di
+   `tools/ssi_inline.py`: il lettore di attributi troncava `value="<h3 class=\"h2\">"` e il
+   titolo spariva dal render **senza rompere la pagina**. Riparato.
+
+5. **Tavola `STATO — ciclo per schermata` rigenerata**: 26 chiuse su 50, gate di igiene della
+   sezione a 80 sui quattro lati, verificata con lo screenshot (il conteggio dei `\n` non e'
+   una verifica).
+
 ### Da dove riparti
 
-**`home`, ultimo blocco: «Cerca spedizioni + Servizi in evidenza».** E' una **costruzione**,
-non una correzione, ed e' **gia' misurata per intero** — vedi
-[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md) §8: le cinque righe del kit con
-le loro altezze per banda, l'ordine che cambia fra xs·sm e md·lg, le due celle di R_cerca, la
-pillola con la searchbar, e la pista `.keybtn`. **Non ri-misurare**: i componenti
-`carousel-servizi` (`3514:50248`) e `.atom/carousel-servizio/sm-xs` (`3514:49867`) hanno gia'
-l'ancora di questa riga in descrizione, `home.shtml:117-121` compreso.
+`classifica.py --form` mette in cima, nella fascia col form, **`brand`** (Σ 14077) e
+**`scheda-default`** (Σ 14203,68) — le due schermate piu' lontane dal kit rimaste. Prima di
+sceglierne una, **rigenera la base**.
 
-Altre due voci aperte su `home`, piccole e nominate: la **slide della campagna a xs** (+44,02,
-contenuto) e il **+1** del `.main-pills-wrap` della campagna, misurato e non attribuito.
-
-Poi, per `classifica.py --form`: `brand` (Σ 14077) e `scheda-default` (Σ 14203,68).
+Aperte e nominate su `home`, tutte senza effetto sull'altezza:
+- il **+1** del `.main-pills-wrap` della campagna, misurato e non attribuito;
+- la **pista dei servizi parte 12 px piu' a destra** del kit (proprieta' di
+  `carousel-servizi`, condivisa con `myposte-index`, `conti` e `carte`);
+- le **`content-heading` centrate a xs** su altre pagine (`appuntamenti-home`, `landing`,
+  `premium`, `brand` in un censimento parziale). ⚠ La regola **non e' universale**: il kit usa
+  sei combinazioni di classe diverse e a xs la base e' `center`. Va misurato per intestazione.
 
 ---
 
