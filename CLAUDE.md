@@ -3426,3 +3426,51 @@ l'ombra e mette `border-color: transparent`, `:9541`: il bordo resta e vale 2px 
 **vettore incollato** fratello della card, quindi la copre per 56px. Sono due difetti in uno —
 la scatola sbagliata e la violazione della regola «le illustrazioni sono istanze di main
 remoti» — e chiedono un giro loro, perché la scatola sta dentro un'istanza.
+
+## `premium` chiusa a Σ 8 (19/08) — e il censimento della struttura dei frame
+
+Ventiquattresima schermata: **11812,98 · 7786 · 6761 · 6659**, sm·md·lg al pixel, stesso
+residuo dichiarato di `landing` a xs. **192 bande su 196 ferme**, le quattro mosse sono
+`premium` sola. Dettaglio in [`scratchpad/schermata-premium.md`](scratchpad/schermata-premium.md).
+
+Rilievo dell'utente: *«c'è molto da sistemare anche nella struttura dei frame»*. Misurato su
+tutti i 196 frame, contando **solo il contenuto autorato in pagina** — regola: *entrando in uno
+SLOT il contenuto è di pagina, entrando in un'ISTANZA torna a essere del main finché non si
+incontra un altro SLOT*. Su ~710 frame auto-layout per banda: **28 con l'altezza congelata**,
+10–13 con `layoutMode: NONE` e più di un figlio. **Dodici dei 28 su `premium` sola.**
+
+> **L'asse che porta l'altezza dipende dal `layoutMode`, e un censimento che guarda solo
+> `primaryAxisSizingMode` conta le larghezze.** Su un frame `VERTICAL` l'altezza è il primario,
+> su uno `HORIZONTAL` è il counter. Contando l'asse sbagliato uscivano **~145 frame per banda**
+> «congelati» su 710 — il 20 %, cioè un giro di sistema che non esiste. Contando quello giusto
+> sono 28, e la larghezza fissa (679 su 710) **è il modello del file**: le celle di griglia
+> hanno una larghezza per banda, per costruzione.
+
+> **Un'altezza fissa non è sempre un congelamento.** `slide-current`, `container`, `content` e
+> `graphic` dentro l'hero portano altezze che **il kit dichiara** (`.abstract-wrap` è
+> `height: 310` a xs, `min-height` 290/356 da sm): lì il `FIXED` è il modello. Le `col-*`
+> invece emulavano l'**equalizzazione** con lo stesso numero su tutte le celle — il «trucco per
+> banda» che il progetto scarta — e nascondevano **92px di contenuto per cella**: sciolte a
+> `HUG`, il naturale è saltato da 439 a 531. *Un totale che sale quando si toglie un
+> congelamento non è una regressione: è la misura che ricomincia a dire la verità.*
+
+> **Riportare blocchi da un'altra pagina è fedele solo se lo dice il markup, non le altezze.**
+> I dieci contributi di `landing` e `premium` coincidono a tutte e quattro le bande, il che è
+> già un indizio forte; la prova è il **diff degli include**, che differiscono in due righe sole
+> — `header-content-extra` e il footer — e in nessuna del `main`. Quattro blocchi riportati con
+> un clone, e le altezze escono esatte al primo colpo.
+
+**Il difetto che valeva sei pixel stava in una variabile.**
+`component/main-pills/heading/{font-size,line-height}` a lg aliasava
+`typography/heading/size/**large**`, che è **28 costante**; il kit dà 28/42 alla `h2` della
+pillola **solo sotto `.display-pop`** (`core.css:14393`). Ora aliasa il gemello
+pop-condizionato (`semantic/typography/heading/size/medium`).
+
+> **La correzione è mirata per costruzione**: dove il blocco è `pop` — quasi ovunque — il valore
+> reso non cambia di un pixel; cambia solo dove il kit il pop non ce l'ha. È il motivo per cui
+> 192 bande su 196 restano ferme mentre si tocca un token condiviso da tutte le pillole.
+
+> **Un pin che ripete il default della collection non fa niente, e sembra la correzione.** Avevo
+> messo `Typography Variant = default` sui quattro `content-main` di `premium` per chiudere i
+> −6: il default della collection *è* `default`. A spostare il numero è stata la variabile; i
+> quattro pin sono stati tolti.

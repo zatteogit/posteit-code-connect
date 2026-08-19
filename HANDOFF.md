@@ -3,9 +3,42 @@
 ## Stato al 19/08 (ottavo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **540.225,4715**. **23 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **539.659,4715**. **24 schermate chiuse su 50**, tutte ferme.
 La tavola Figma `STATO — ciclo per schermata` è rigenerata (`tools/gate/tavola_stato.py`) e
 verificata: le quattro colonne sono alte **1484 = 53 × 28**, cioè nessuna è andata a capo.
+
+### Chiuse in questo giro: `landing` (Σ 2770 → 8) e `premium` (Σ 2772 → 8)
+
+Le due pagine hanno gli **stessi dieci blocchi** nel kit — il diff degli include differisce in
+due righe sole, header e footer — e chiudono con lo stesso residuo dichiarato a xs.
+Diari: [`landing`](scratchpad/schermata-landing.md) · [`premium`](scratchpad/schermata-premium.md).
+
+Cancello dell'ultimo passo: **192 bande su 196 ferme**, le quattro mosse sono `premium` sola.
+
+### Il prossimo lavoro
+
+`tools/gate/classifica.py --form`. La fascia col form è ormai chiusa fino ad `assistenza-home`
+(Σ 22,28, l'ultima aperta con numeri piccoli); poi si scende a `carte` (3085) e `conti` (3594),
+che sono **scheletri**, e a `home` (9923), `brand` (14077), `scheda-default` (14228).
+
+### Aperte, con la misura già fatta
+
+1. **`banner-campagna` rende le frecce del carosello in flusso a xs** (+4,01 per card): è
+   l'unico residuo di altezza di `landing` **e** di `premium`. Nel kit `.atoms/carousel-arrows`
+   è fuori flusso, e sulla card senza carosello non c'è affatto. Otto pagine consumano la
+   famiglia: va misurata prima di toccarla.
+2. **Le card `Card/reactive/icon` del blocco 2 di `landing`**: l'illustrazione sta **sopra il
+   titolo**. Il kit dà `.picture-wrap` alto **160** con `margin-bottom: 24` e immagine 160×160;
+   la card riserva **80** (un `Badge-80x80/Prodotti` invisibile) e l'illustrazione è un
+   **vettore incollato** fratello della card, che la copre per 56px. Due difetti in uno —
+   scatola sbagliata **e** violazione della regola «le illustrazioni sono istanze di main
+   remoti» — e la scatola sta dentro un'istanza, quindi chiede un giro sulla famiglia.
+3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
+   kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga è portato a mano
+   dall'altezza del frame, col perché scritto nel nome del nodo.
+4. **Struttura dei frame**: restano **~16 altezze congelate per banda** fuori da `premium`
+   (`home` 8, `login` 2-3, `cerca-mappa`, `cerca-risultati`, `b0x`…). Il censimento è due
+   chiamate e sta nel diario di `premium`; la regola per non contare le larghezze è lì.
 
 ### Chiusa: `landing` — Σ 2770 → **8**
 
