@@ -4080,3 +4080,72 @@ precede; nel kit e' un margine, quindi fuori dal border box. La quantita' confro
 **`h + gap`**, non `h`. Con quella, «Operazioni veloci» e «Messaggio di errore» — che
 sembravano +32 — risultano esatti. La prova che la scomposizione e' giusta e' che **la somma
 dei delta per blocco torna alla cifra col delta di pagina** su tutte e otto le bande.
+
+## Sei rilievi visivi, zero altezze mosse (19/08) — `carte` e `conti` chiuse
+
+`carte` 114,67 → **2,61**, `conti` 56,25 → **2,62**, `bacheca` ferma a **0,00**: tutte e tre
+al solo residuo di float. Dettaglio in `scratchpad/schermata-carte.md`. Il punto del giro non
+sono i numeri: **nessuno dei difetti trovati muoveva un'altezza prima di essere corretto**, e
+li ha nominati tutti la comparazione visiva.
+
+- **Le frecce del carosello mancavano su ogni carosello del file.** slick le inietta a
+  runtime, quindi ci sono a tutte le bande; `.atoms/carousel-arrows` esisteva già e non era
+  mai stata messa. `top: -43px` (`-53` da 1200, `core.css:14459`) col `translateY(-50%)`.
+- **Un asse `Has Icon` + `Icon Type` su `.atom/tab/tab-item`**, col glifo **blu**: nel kit
+  `a svg { fill: #0047bb }`, quindi il token è quello dell'**icona interattiva**
+  (`color/interaction/default/icon/enabled`), non quello del testo (`color/text/accent`).
+- **`.scroll-content-x > ul` non va a capo: scorre** (`core.css:632`). ⚠ Correzione a un mio
+  giro precedente, che aveva tolto il ritaglio citando `core.css:10781`: `.list-inline-basic`
+  da sola non dichiara `overflow`, **l'antenato sì**. *Leggere il CSS dice cosa è POSSIBILE,
+  non cosa il kit RENDE* — qui in forma di selettore discendente.
+
+> **Una scatola `FIXED` sbaglia in due direzioni opposte con lo stesso valore.** 16 istanze di
+> `link/default` erano `FIXED 142`: la stessa misura rendeva un'etichetta da 111 «lontana 39»
+> dal bottone e una da 160 «sbordante di 18». Il rilevatore che le trova tutte in una riga è
+> `layoutSizingHorizontal === 'FIXED'` su un'istanza che dovrebbe huggare, non il confronto col
+> kit.
+
+> **`SCALE` scala la scatola, non il font.** Le quattro `cards-payment` sono un solo
+> `<svg viewBox="0 0 461 292">`; ridimensionando il frame a 360 coi vincoli `SCALE`, box e
+> posizioni si erano scalati e i corpi di testo erano rimasti a 24 → il numero di carta andava
+> a capo tre volte. Il kit rende l'svg a 389,97 (fattore 0,846) e i corpi a 20,30 / 13,54 /
+> 11,84. È il difetto **opposto** al vettore stirato di `landing`: lì l'inchiostro seguiva la
+> scatola, qui non la segue, e la scatola resta coerente con sé stessa — quindi nessuna misura
+> di altezza può vederlo.
+
+> **Un'istanza più stretta del frame sposta tutto quello che contiene.** `abstract/myposte-conti`
+> era larga 360 · 768 · 992 · 1200 su frame 414 · 768 · 1024 · 1334: a lg il breadcrumb usciva
+> a x 30 invece che a 97, cioè il difetto più visibile della pagina, e l'altezza era esatta.
+> E la `width` era **legata a `tech/viewport/min-width`**: finché il legame c'è,
+> `layoutSizingHorizontal = 'FILL'` non regge — al primo ricalcolo la variabile riscrive il
+> valore e il nodo torna `FIXED`. *La firma che distingue un legame da una scrittura persa è
+> che il valore **ritorna** invece di non cambiare mai, e si vede solo in un giro successivo.*
+
+> **`paragraphSpacing` vale 8 di default, e un `<br>` non è un paragrafo.** Un testo con
+> interlinea 24 la cui altezza non è multipla di 24 ha un paragrafo di troppo: la firma è
+> aritmetica e si legge senza il kit. Il `+8` di `conti` era archiviato da giorni come
+> «metriche del corsivo» — una spiegazione plausibile che non produce nessun numero.
+> ⚠ **La proprietà non si scrive su un TEXT dentro un'istanza, e la rilettura mente**:
+> scritto `0`, rilegge `0` e rende come 8. Il valore vero emerge solo **riscrivendo i
+> `characters`** (leggere i segmenti, riscrivere, ripristinare, poi `ps = 0`). Né il toggle di
+> `visible` né il round-trip di `counterAxisSizingMode` — le due leve della geometria stantia
+> — la sbloccano: *non era geometria stantia, era una scrittura che non arrivava e una lettura
+> che la confermava.*
+
+> **Una property che esiste e non pilota niente è peggio di una property che manca.**
+> `.atom/user` dichiarava `label = "Pierferdinando"` e nessuna delle due varianti la
+> referenziava: il TEXT diceva «Anna Rita» a codice fisso mentre il disco diceva «P». 24 bande
+> con header loggato rendevano la coppia incoerente, il pannello mostrava il valore giusto, e
+> chi lo impostava non vedeva cambiare nulla. Si trova solo leggendo
+> `componentPropertyReferences` sul nodo, mai dal valore.
+
+> **Prima di dire che un testo va a capo diversamente, fai la prova controllata.** Le etichette
+> di «Operazioni veloci» sembravano divergere; misurando i tre pezzi di stringa fuori tela
+> (`Bollette` 50,57 · `Bollette e` 62,34 · `pagamenti` 70,24) l'inchiostro di 70,24 è
+> «pagamenti», non «e pagamenti» — Figma spezza **esattamente dove spezza il kit**. Due numeri
+> plausibili non discriminano; un esperimento sì.
+
+> **Lo stesso difetto costa 2,83 a una banda e zero alle altre tre.** La `.payment-card` è
+> sbagliata a tutte e quattro, ma da md la sua colonna non è la più alta della riga.
+> Correggerla ovunque è ciò che rende la correzione una correzione: il numero si muove solo
+> dove deve, e le altre bande lo confermano restando ferme.
