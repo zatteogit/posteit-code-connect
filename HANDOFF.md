@@ -1,44 +1,78 @@
 # Passaggio di consegne
 
-## Stato al 19/08 (ottavo giro) — dove sei, e da dove riparti
+## Stato al 19/08 (nono giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
 checksum delle 196 altezze **539.659,4715**. **24 schermate chiuse su 50**, tutte ferme.
-La tavola Figma `STATO — ciclo per schermata` è rigenerata (`tools/gate/tavola_stato.py`) e
-verificata: le quattro colonne sono alte **1484 = 53 × 28**, cioè nessuna è andata a capo.
 
-### Chiuse in questo giro: `landing` (Σ 2770 → 8) e `premium` (Σ 2772 → 8)
+> **Il nono giro non ha chiuso una schermata nuova: ha riparato la STRUTTURA di due già chiuse**,
+> e il fatto che conta è che il checksum **non si è mai mosso** — 539.659,4715 prima del primo
+> intervento e dopo l'ultimo, passo per passo. Tutto quello che segue è stato trovato dall'utente
+> guardando, o da un invariante di coerenza; **nessun cancello numerico poteva vederlo.** È la
+> direttiva del 19/08 (*«attenzione alle cose che sfuggono alle misure ma non a una comparazione
+> visiva accurata»*) misurata in numeri.
 
-Le due pagine hanno gli **stessi dieci blocchi** nel kit — il diff degli include differisce in
-due righe sole, header e footer — e chiudono con lo stesso residuo dichiarato a xs.
-Diari: [`landing`](scratchpad/schermata-landing.md) · [`premium`](scratchpad/schermata-premium.md).
+### Che cosa è stato fatto in questo giro (tutto su `landing` + `premium`)
 
-Cancello dell'ultimo passo: **192 bande su 196 ferme**, le quattro mosse sono `premium` sola.
+1. **Blocco 2 e blocco 6 ricostruiti in auto-layout.** Erano `layoutMode: 'NONE'` con l'altezza
+   **congelata al valore giusto del kit** e le celle posate in assoluto: nel blocco 2 le colonne
+   erano alte 634 dentro una riga da 458 e le card **sbordavano sul blocco successivo**; nel
+   blocco 6, a md, il titolo su due righe **si sovrapponeva al paragrafo**. Ora
+   `HORIZONTAL + WRAP`, celle `FILL` con `minWidth`, e riga · colonne · card combaciano col kit
+   alle quattro bande.
+2. **Il carosello della campagna.** Nel kit è `campaign-scroll` a produrre **frecce e puntini
+   insieme**; in Figma c'erano le frecce ovunque e i puntini da nessuna parte. Ora `has carousel`
+   accende entrambi, e i due blocchi che nel kit non sono caroselli non hanno né gli uni né gli
+   altri. Per far uscire i puntini 15px sotto il pannello, la superficie è passata dalla variante
+   a un nodo `panel` interno (il pannello **deve** ritagliare: se no la sua ombra si indebolisce).
+3. **Puntini componentizzati, con lo slot**: `.atom/carousel-dot` + `.atoms/carousel-dots` per la
+   campagna, e il frame `wrap` di `.atoms/carousel-b` convertito in SLOT `Dots` per la hero.
+4. **Slide raggruppate**: `.building-blocks/campaign-slide` (`position × breakpoint`, 8 varianti,
+   con le sue property di testo) e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti),
+   dentro gli SLOT `Slide`. Le frecce sono uscite dalla slide e sono andate nel pannello in
+   assoluto, come nel kit dove sono fratelli di `.slick-list`.
+5. **L'immagine dell'hero** sulla slide di default (la usano `landing`, `premium` e
+   `milano-cortina`), col file per banda del `<picture>`; **i punti elenco dell'accordion** da
+   «•» battuti nel testo a `List/Default family=check`.
+6. **L'icona delle card** del blocco 6: al posto del *default* della property (un telefono viola)
+   l'equivalente di libreria più vicina, dichiarata nel nome e in `SEGNALAZIONE-LIBRARY.md` §8.
+
+Cose nuove nel file: variabili `component/card/reactive/basic/pre-gap`,
+`component/card/row-group/margin-bottom`, due `tech/grid/width/content/recipe/*` e tre
+`tech/grid/wrap/*`; componenti `.atom/carousel-dot`, `.atoms/carousel-dots`,
+`.building-blocks/campaign-slide`, `.building-blocks/hero-slide`.
 
 ### Il prossimo lavoro
 
-`tools/gate/classifica.py --form`. La fascia col form è ormai chiusa fino ad `assistenza-home`
-(Σ 22,28, l'ultima aperta con numeri piccoli); poi si scende a `carte` (3085) e `conti` (3594),
-che sono **scheletri**, e a `home` (9923), `brand` (14077), `scheda-default` (14228).
+`tools/gate/classifica.py --form` (**sempre con `--form`**: senza, la testa della lista è di
+un'altra fascia). La fascia col form è chiusa fino ad `assistenza-home` (Σ 22,28); poi `carte`
+(3085) e `conti` (3594), che sono **scheletri**, e `home` (9923), `brand` (14077),
+`scheda-default` (14228).
 
-### Aperte, con la misura già fatta
+### Aperte, ri-misurate il 19/08 (non fidarsi delle versioni precedenti di questa lista)
 
-1. **`banner-campagna` rende le frecce del carosello in flusso a xs** (+4,01 per card): è
-   l'unico residuo di altezza di `landing` **e** di `premium`. Nel kit `.atoms/carousel-arrows`
-   è fuori flusso, e sulla card senza carosello non c'è affatto. Otto pagine consumano la
-   famiglia: va misurata prima di toccarla.
-2. ✅ **CHIUSA il 19/08 — il blocco 2 di `landing` e `premium` ricostruito in auto-layout.**
-   La riga era `layoutMode: 'NONE'` con altezza FIXED pari a quella del kit e le colonne alte
-   **634 dentro una riga da 458**: le card sbordavano sopra il blocco successivo, e nessuna
-   misura di altezza poteva vederlo (checksum identico prima e dopo). Ora riga
-   `HORIZONTAL + WRAP`, colonne `FILL` + `minWidth 248`, illustrazione **dentro** la card via
-   `Image Type`, e riga · colonne · card · `panel-wrap` combaciano col kit alle quattro bande.
-3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
-   kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga è portato a mano
-   dall'altezza del frame, col perché scritto nel nome del nodo.
-4. **Struttura dei frame**: restano **~16 altezze congelate per banda** fuori da `premium`
-   (`home` 8, `login` 2-3, `cerca-mappa`, `cerca-risultati`, `b0x`…). Il censimento è due
-   chiamate e sta nel diario di `premium`; la regola per non contare le larghezze è lì.
+1. **La `row-group` del blocco 8 di `landing`/`premium` non è auto-layout**: censita ora,
+   `row row-space row-fix row-group` con **9 figli** e `layoutMode: 'NONE'`, 1140×1245 a lg e
+   390×3591 a xs. È l'ultima riga sciolta rimasta su queste due pagine (le altre due sono state
+   chiuse in questo giro). Il kit ha lì **tre** `.row.equalize-group`.
+2. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
+   SLOT dell'hero) restano frame sciolti: sono contenuto editoriale **diverso** dal default,
+   quindi convertirle in istanze di `.building-blocks/hero-slide` è un lavoro **per schermata**,
+   non uno scambio meccanico.
+3. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
+   nessun nodo le referenzia — CTA e pillole sono governate dalle property dell'istanza annidata
+   di `abstract-advantage`. Erano orfane **da prima** di questo giro.
+4. **Il segnaposto del Banner Campaign Alfa** resta un buco di libreria dichiarato
+   (`SEGNALAZIONE-LIBRARY.md`), come `ico-generic-document` (§8).
+
+> ⚠ **Voce 1 della lista vecchia CANCELLATA perché falsa**: «`banner-campagna` rende le frecce in
+> flusso a xs (+4,01 per card)». Misurato: portarle fuori flusso non ha mosso **nessuna** delle
+> 196 altezze. Era una diagnosi mai verificata.
+
+> ⚠ **E il censimento delle «altezze congelate» conta anche i `FILL`.** Su `landing lg` riporta
+> due `col-xs-12 col-sm-4` congelate: sono le due colonne corte messe in `FILL` per riprodurre
+> l'equalizzazione del kit — un figlio `FILL` ha `primaryAxisSizingMode: 'FIXED'`. Non sono un
+> difetto; chi rifà il censimento deve escluderle guardando `layoutSizingVertical`.
 
 ### Chiusa: `landing` — Σ 2770 → **8**
 
