@@ -4185,3 +4185,36 @@ altrove; la card e' `321×414 · 348×390 · 298×468 · 364×390` con gutter 24
 > Creare l'istanza del gruppo e poi iterare `slot.children` fallisce con «Node not found»
 > sul primo figlio. La forma che funziona e' **clonare un gruppo gia' corretto**: il clone
 > porta con se' gli override, cioe' gli ereditati spenti e il bottone giusto.
+
+## Il blocco commentato via, e il morsetto che si scrive (19/08, `home` a Σ 845)
+
+Chiusi altri quattro blocchi di `home`: `content-main` (le due forme, carosello a xs·sm e
+griglia mosaic da md), `picture-stretch`, il trendy spezzato nei **due** blocchi del kit, e
+la rimozione del blocco `content (pills basic)` che nel kit non esiste. Σ **4807 → 845**,
+delta di pagina −87 / −342 / −224 / −192. Cancello: 196 altezze, **195 ferme**.
+
+> **Un blocco commentato via nel markup e' materiale che qualcuno ha guardato e deciso di
+> NON rendere: in Figma diventa un difetto che nessun numero spiega.** L'intestazione «In
+> primo piano» del blocco `picture-stretch` sta in `home.shtml:220-232` dentro `<!-- -->`, e
+> chi ha costruito la pagina l'ha letta come contenuto. E' il difetto «un'intestazione
+> stampata due volte» che il cancello visivo dell'08/08 aveva nominato senza diagnosi. *La
+> regola dell'ancora vale sui commenti HTML come sul CSS morto.*
+
+> **Il `resize()` che non attecchisce e non solleva e' un morsetto — e qui si scrive.** Le
+> card della coppia trendy restavano larghe quanto la colonna e la riga andava a capo:
+> `minWidth === maxWidth`, che `overriddenFields` non elenca e che vanno interrogati per
+> nome. La nota di `a01` («non si scrivono da NESSUN punto dentro un'istanza») vale per la
+> **struttura interna** di un'istanza; su contenuto **autorato di pagina** si scrivono
+> benissimo. *Il discriminante non e' il tipo di nodo, e' chi possiede il nodo.*
+
+> **`counterAxisSpacing` pari al `margin-bottom` delle card riproduce il `.row-fix` senza un
+> numero inventato.** In una riga `WRAP` il gap fra le linee non compare dopo l'ultima: e'
+> esattamente cio' che il `margin-bottom` negativo della `.row-fix` ottiene in CSS
+> cancellando il margine dell'ultima riga di celle. Quattro card `col-xs-12 col-sm-6` escono
+> **984 · 790 · 790 · 408**, il kit al pixel.
+
+Fatti del kit da non ri-derivare su `#content-main`: `padding: 1px 0` sul blocco,
+`margin-top: 28` + `padding-top: 16` sul primo wrap, `padding-bottom: 32` sull'ultimo e
+`margin-bottom: 32` sull'ultimo **solo da md** (a xs e sm l'ultimo wrap e' il carosello, che
+non ce l'ha). Il `paddingBottom` della colonna a md e lg vale percio' `32 + 32 + 1 − 24` —
+un numero composto che va scritto, non lasciato come letterale muto.

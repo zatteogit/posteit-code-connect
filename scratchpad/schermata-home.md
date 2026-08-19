@@ -105,15 +105,87 @@ centrata con `button-group/default` e un `button/default/on-light` `Size=xs Type
 **195 ferme**, la sola `home` mossa, e il calo del totale (546.504,04 → 541.388,04)
 coincide alla cifra con la somma delle sue quattro bande.
 
-## 3. Aperte, misurate
+## 3. `content-main`: due forme, una per banda (19/08)
 
-1. **`content-main` (mosaic)**: +1936 / +665 / +556 / +596. Stessa classe di Notizie a
-   xs e sm (il kit ha due `.content-wrap`, uno `hidden-md hidden-lg slick-h-scroll` e uno
-   `hidden-xs hidden-sm` a griglia); Figma ne ha uno solo, a `WRAP`.
-2. **`content (pills basic)`**: blocco che nel kit non esiste, +74 / +98 / +106 / +108.
-3. **trendy**: Figma ne fa un blocco solo con tre card a tutta larghezza; il kit ha due
-   blocchi, il secondo con due `col-sm-6`.
-4. **picture-stretch ×4**: +372 / +124 / +124 / +122.
-5. **Cerca spedizioni**: in Figma e' visibile a xs e sm, nel kit la riga e'
-   `visible-md visible-lg`.
-6. **media object**: −146 / −63 / −63 / −63.
+Il kit ha **tre** `.content-wrap` dentro `#content-main`, e ne rende due per banda:
+l'intestazione, poi — a xs e sm — un `slick-h-scroll` di tre card (`hidden-md hidden-lg`),
+oppure — da md — la **griglia mosaic** (`hidden-xs hidden-sm`): a sinistra la card grande,
+a destra due `stretch` impilate. Figma ne aveva una sola, con **sei** card in un `WRAP`:
+l'unione delle due forme.
+
+Aritmetica del blocco, da non ri-derivare (`padding: 1px 0` del blocco,
+`margin-top: 28` + `padding-top: 16` sul primo wrap, `padding-bottom: 32` sull'ultimo,
+`margin-bottom: 32` sull'ultimo **solo da md**):
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco | 566 | 574 | 626 | 592 |
+| `paddingTop` della colonna (1+28+16) | 45 | 45 | 45 | 45 |
+| intestazione | 36 | 36 | 36 | 42 |
+| `paddingTop` della riga (8 + `.row-space`) | 24 | 24 | 32 | 32 |
+| riga | 428 | 436 | 472 | 432 |
+| `paddingBottom` della colonna | 33 | 33 | 41 | 41 |
+
+Il `paddingBottom` di md e lg e' `32 + 32 + 1 − 24`: i due 32 sono il padding e il margine
+dell'ultimo wrap, l'1 e' il padding del blocco, e i **−24** sono il `margin-bottom` negativo
+della `.row-fix`. Un numero composto cosi' va scritto, non lasciato come letterale muto.
+
+La pista di xs e sm e' la stessa forma di Notizie — `[pista, slick-dots]` con **gap 15** —
+e la griglia di md e lg e' due colonne `FILL` con `paddingBottom 24` (il `margin-bottom`
+delle card), che e' quanto basta perche' entrambe misurino 472 e 432.
+
+## 4. Il blocco che nel kit non esiste, e l'intestazione stampata due volte (19/08)
+
+- **`content (pills basic)` non ha ancora nel kit**: e' un `content-wrap (wizard)` con dentro
+  una `main-pills` larga **1164 dentro una colonna da 946** e un TEXT `...`. Il
+  `.main-pills-basic` del kit sta *dentro* il blocco della campagna e non e' un blocco suo.
+  Tolto dalle quattro bande: −74 / −98 / −106 / −108.
+- **Il blocco `picture-stretch` portava una `content-heading` «In primo piano» che il kit
+  ha COMMENTATO VIA** (`home.shtml:220-232`). Quella vera sta in `content-main`, ed e' resa
+  li'. E' il difetto «un'intestazione stampata due volte» che il cancello visivo dell'08/08
+  aveva gia' nominato senza diagnosi.
+
+> **Un blocco commentato via nel markup e' materiale che qualcuno ha guardato e deciso di
+> non rendere: in Figma diventa un difetto che nessun numero spiega.** Il kit lo tiene per
+> memoria, e chi ha costruito la pagina in Figma l'ha letto come contenuto. La regola
+> dell'ancora vale sui commenti HTML come sul CSS morto — *leggere il markup dice cosa e'
+> POSSIBILE, non cosa il kit RENDE*.
+
+Con l'intestazione via, il blocco e' la sola griglia `row row-fix row-group`: quattro card
+`col-xs-12 col-sm-6` in un `WRAP` con `itemSpacing 24` e **`counterAxisSpacing` pari al
+`margin-bottom` delle card** (16 · 24 · 24 · 24). Cosi' l'ultima riga non porta il margine —
+che e' esattamente quello che fa il `margin-bottom` negativo della `.row-fix` — e il conto
+esce **984 · 790 · 790 · 408** senza un numero inventato.
+
+## 5. Il trendy sono due blocchi, non uno (19/08)
+
+Il kit ha `cards-trendy-01` da sola in un blocco a tutta larghezza e `cards-trendy-02`+`-03`
+in un blocco a due `col-sm-6`. Figma ne faceva **un blocco solo con tre card a tutta
+larghezza**. Clonata l'istanza `content` e spartite le card: `content (trendy singola)`
+**534,61 · 384 · 392 · 392** e `content (trendy coppia)` **1041,22 · 549,53 · 577,69 · 652**,
+il kit al pixel.
+
+> **Il `resize()` che non attecchisce e non solleva era di nuovo un morsetto.** Le due card
+> della coppia restavano larghe 720 / 940 / 1140 e la riga andava a capo, quindi il blocco
+> usciva alto il doppio. `minWidth === maxWidth === larghezza della colonna` — e
+> `overriddenFields` non li elenca, quindi vanno **interrogati per nome**. Qui pero' si
+> scrivono: sono contenuto **autorato di pagina**, non struttura interna di un'istanza.
+> *La regola non e' «i morsetti non si scrivono»: e' «non si scrivono dentro un'istanza».*
+
+## 6. Aperte, misurate
+
+Σ **9923 → 845**, delta di pagina **−87 / −342 / −224 / −192**. Restano tre blocchi:
+
+1. **Cerca spedizioni + Servizi in evidenza**: +48 / −246 / −128 / −96. Il kit ne fa **un
+   blocco solo** con cinque righe, di cui due si escludono a vicenda: `row mt-3 equalize-wrap
+   **visible-md visible-lg**` in testa (240 · 216 a md · lg) e `row mt-3 equalize-wrap
+   **visible-xs visible-sm**` in coda (454 · 356 a xs · sm) — la stessa pillola «Cerca
+   spedizioni» in due posizioni. In mezzo: intestazione (68 · 68 · 68 · 74), la pista dei
+   servizi (172 a tutte e quattro) e una riga di CTA (44 a xs, 36 altrove). Figma ne fa due
+   blocchi e rende la pillola **anche a xs e sm nella posizione di md**.
+2. **campagna alfa**: +11 / −33 / −33 / −33. Mancano il `margin-bottom: 32` di
+   `.campaign-alfa` e **un pixel** che `.main-pills-basic` porta e che va ancora nominato; e
+   a xs il pannello della campagna in Figma e' **44,02 piu' alto** del kit (501,99 contro
+   457,97).
+3. **media object**: −146 / −63 / −63 / −63. Il kit da' al `.main-pills.main-pills-clear`
+   **229 a xs e 146** dalle altre bande; Figma ne rende **83** a tutte e quattro.
