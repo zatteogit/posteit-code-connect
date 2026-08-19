@@ -518,3 +518,63 @@ COMPONENT 48×32 più la scheda di catalogo nella forma delle altre.
 > risponde *«Property value is incompatible with component property type»*, e la key c'era ed
 > era valida. È la stessa trappola già scritta per `setProperties` su `Icon Type`: vale per
 > tutte e due le API, e conviene provarle in una chiamata di diagnosi invece di dedurlo.
+
+
+## Il pannello di riepilogo, costruito (19/08) — `box-summary/riepilogo`
+
+Il blocco `#content-main` di `carte` rendeva un **pannello di login** («Nome utente /
+giovannipaolo.quasimodo / Password / Cellulare») dove il kit ha il riepilogo della carta.
+Non era contenuto sbagliato per distrazione: era il **default della main**
+`Box summary/Default family=rack-cyan`, la cui ancora è il riepilogo di un *form*
+(`pills-light-genericform-summary.html`), non quello di un conto.
+
+Costruito **`box-summary/riepilogo`** (`14449:124501`, sezione Boxes) — la **forma C** del
+censimento `scratchpad/kit-misure-box-rack.md` — e messo sulle quattro bande di `carte`:
+**390×292 · 720×186 · 458×300 · 655×194**, il kit al pixel. Σ `carte` **498 → 198**, e le
+altre 192 bande ferme.
+
+Fatti del kit da non ri-derivare: padding **16/16/24/16**; riga del titolo **72 · 42 · 72 ·
+42** (l'`h2.h3.mt-1` è 20/30 con margini 4/8 e va a capo dove la colonna è stretta); stacco
+fra le due righe **16 · 16 · 24 · 24**, cioè `component/main/row-space/margin-top`, che
+esisteva già; `.shadow` è `2px 2px 8px 8px rgba(0,0,0,.05)` **senza media query**
+(`core.css:1490`), quindi `elevation/raised` e non `elevation/responsive`.
+
+> **Il padding inferiore è 8, non 24, e non è un errore.** La seconda riga porta `.row-fix`,
+> cioè un `margin-bottom: -16` che esce dal pannello e si sottrae al padding di 24. In
+> auto-layout un margine negativo non esiste: si scrive il netto. È la stessa conversione già
+> fatta su `cerca-spedizioni`, e va detta nella descrizione perché un 8 senza spiegazione si
+> legge come errore.
+
+> **La partizione delle due colonne NON è contigua**: affiancate a **sm e lg**, impilate a
+> **xs e md** — a md il pannello è stretto (458) perché sta accanto alla carta, a lg torna
+> largo. Non serve cambiare `layoutMode` per banda: con `HORIZONTAL + WRAP` e tre larghezze
+> per modo, la somma `col-1 + 24 + col-2` supera la larghezza del contenitore proprio a xs e
+> md, e l'impilamento esce **da sé**. È la ricetta già scritta («`HORIZONTAL` + `WRAP` +
+> `minWidth` dà la stessa geometria *e* il comportamento»), applicata a colonne di larghezza
+> diversa, dove il carrier è la `width` invece del `minWidth`.
+
+> **Un figlio ABSOLUTE non si accorge che il genitore è cresciuto.** Lo sfondo decorativo,
+> agganciato con `appendChild` prima che il pannello avesse la sua altezza, aveva una `y`
+> ferma al valore di quel momento: con vincolo `MAX` l'errore si è **propagato identico a
+> tutte e quattro le istanze** (92px sotto il fondo, quindi ritagliato via). `MAX` conserva la
+> distanza dal fondo — se quella distanza è sbagliata sul main, è sbagliata ovunque. Si scrive
+> `y = altezzaGenitore − altezzaNodo` **dopo** che il genitore ha finito di crescere.
+
+> **E lo sbaglio non si vedeva nei numeri**: il pannello misurava 194 e il kit pure. Lo ha
+> trovato l'affiancamento a scala 1 — l'illustrazione era ridotta a una fettina in fondo.
+
+Lo sfondo è modellato con quattro variabili per modo — `component/summary/bg/{width,height}`
+(180×108 a xs, 200×120 da sm) e `.../offset-{right,bottom}` (0/20 a xs, 8/16 da sm) — perché
+nel kit cambiano col breakpoint **sia** `background-size` **sia** `background-position`, e
+Figma non lega `x` e `y` a una variabile: il carrier è il padding di un contenitore ABSOLUTE
+ancorato in basso a destra.
+
+Creata anche **`utility/display/hidden-xs`** (false a xs, true da sm), che è la metà
+«nascondi» della coppia `hidden-*`/`visible-*` — 8 classi e 494 usi nelle 50 pagine, e finora
+senza nessun token. La porta l'etichetta del bottone «Nascondi saldi», che nel kit è uno
+`<span class="hidden-xs">`.
+
+⚠ **Resta `conti`**: stesso pannello, ma **quattro** campi in una griglia 2×2 (IBAN, Intestato
+a, Saldo disponibile, Saldo contabile) e scatola 462 · 274 · 282 · 282. Il componente è già
+pronto — i campi stanno in uno SLOT proprio perché il numero cambia per pagina — e va
+autorato lì.
