@@ -363,3 +363,63 @@ ha cinque `.panel-tile` — più nessuna paginazione.
 Su `conti` il residuo è **solo il `box-rack`**, che c'era già ed è corto di 41,64 · 8 · 16 ·
 16; su `carte` è il `box-rack` che manca del tutto. Le altre due voci — 1,64 dell'interno
 della nav-tabs e 0,02 della pillola — sono le stesse su entrambe.
+
+### 7. Il `box-rack`, e la descrizione che dichiarava un'ancora solo-demo
+
+Il censimento — questa volta **senza tetto di profondità**, e con la profondità massima
+raggiunta (**27**) e i tagli (**0**) nel risultato — dà **6 istanze su 3 pagine**:
+`myposte-index` 1, `conti` 3, `carte` 2.
+
+La misura kit-side dei consumatori (`scratchpad/kit-misure-box-rack.md`, 14 esemplari ×
+4 bande) dice però una cosa che il conteggio non poteva dire: **nel kit ci sono quattro
+forme distinte di `.box-rack`**, e questo set ne modellava **zero**. La sua descrizione lo
+diceva già, e nessuno l'aveva letta fino in fondo: *«Solo demo: nessuna pagina di produzione
+lo include»* — era ancorato a `pills-light-genericform-otherelements.html`, un include di
+galleria, e la geometria non combaciava con nessuna delle quattro forme vere.
+
+| forma | classi | dove | scatola xs · sm · md · lg |
+|---|---|---|---|
+| **A** informativo | `.flex.flex-row.box-cyan.{my-3\|mb-3}.gap-3` | index, `conti`/`carte` in Movimenti | **161,64 · 80 · 80 · 80** |
+| B carta di pagamento | `+ .py-3.py-sm-4`, icona 48, **mai colonna** | `conti`×2, `carte`×2 in `#content-main` | 80 · 96 · 96 · 96 |
+| C riepilogo hero | `.box-summary.box-bg.box-pattern-01.shadow` | `conti`, `carte` in testa | padding del root **azzerato** da `.box-rack.box-bg{padding:0}` |
+| D | `.box-summary.box-yellow` dentro `.panel-cards-service`, raggio 16 da `myp.css` | solo index | — |
+
+Rifatto sulla **Forma A**, che è quella di Movimenti: root `padding 16` sui quattro lati e
+`gap 16` (erano 0 e 0, col padding emulato dentro i figli), icona `4 + 24` (il wrap era
+largo 64), contenuto **colonna a xs e riga da 768** — la soglia è esattamente 768
+(`core.css:2650`) — e `align-items-start` a xs contro `-sm-center` da sm.
+
+> **La CTA era della famiglia sbagliata, e lo dice la cascata.** Era un
+> `button/text/on-light` (36 alto); nel kit è `<a class="btn btn-xs btn-default btn-link>`,
+> cioè **`link/default`** — `.btn-link` azzera padding e raggio e fissa `height: 1.5rem`
+> (`core.css:10322`). Il `.box-footer` misura **25,64** e non 24 perché quel link è
+> inline-block dentro un blocco: è la line box, ed è la stessa costante già pagata due
+> volte in questa schermata.
+
+> **E il testo era 14/20 dove il kit dà 16/24** — `body/small/regular` invece di
+> `body/medium/regular`. Il difetto non si vedeva nella scatola ma nel **numero di righe**:
+> con 14/20 il paragrafo stava su 1 riga a lg e 3 a xs, dove il kit ne fa 2 e 4. Corretto,
+> la scatola è uscita **161,64 · 80 · 80 · 80** senza toccare un solo numero di altezza —
+> è il conto che si chiude da sé quando la tipografia è giusta.
+
+### Esito del giro
+
+**Il blocco Movimenti è a −1,66 su tutte e otto le bande** (due pagine × quattro), e il
+residuo è nominato: **1,64** dell'interno della nav-tabs (`ul` con padding `4/0/24/0` e
+`li` a margine −1, contro i 74 del componente condiviso) e **0,02** della pillola del
+container-switch.
+
+| | prima | dopo |
+|---|---|---|
+| `carte` | Σ 3085 | **Σ 592,47** |
+| `conti` | Σ 3594,45 | **Σ 797,53** |
+| le due insieme | 6679 | **1390** |
+
+⚠ **`myposte-index` si è mossa di +9,44** (Σ 5150,56 → 5160): ha una Forma A anche lei, e la
+correzione della main l'ha raggiunta. È una schermata aperta e lontana, e il movimento è la
+main che diventa giusta — ma va detto, non scoperto dopo.
+
+⚠ **Le 4 istanze di Forma B** (`conti` e `carte`, blocchi `#content-main`) ora rendono la
+Forma A. Erano già sbagliate — la main non modellava nemmeno loro — e i due blocchi sono
+aperti, quindi nessuna schermata chiusa si muove; ma **la famiglia ha bisogno di un asse
+`forma`**, e le misure per costruirlo sono già in `scratchpad/kit-misure-box-rack.md`.
