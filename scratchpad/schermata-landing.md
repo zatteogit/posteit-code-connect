@@ -347,3 +347,85 @@ e 112 a xs**, il kit al pixel, con le voci a **32** e **56** (a xs vanno a capo)
 
 Otto bande (landing + premium), **196 altezze a delta 0**, e il confronto affiancato a scala 1
 mostra le due liste sovrapponibili.
+
+## Il cancello visivo di `landing`, eseguito su richiesta dell'utente (19/08)
+
+*«Mi raccomando fai verifica visiva accurata perché vedo delle cose su landing e altre che
+non vanno bene».* Fatto: kit renderizzato a 1334 contro il frame Figma, **stessa dimensione
+esatta (1334×6245)**, diff a blocchi 8×8 e affiancamento a scala 1.
+
+**Diff a blocchi: 15,02 % → 6,99 %.** Le 196 altezze **non si sono mosse di un pixel** in
+nessuno dei passi — cioè nessuno dei difetti sotto era visibile a un cancello numerico.
+
+### 1. Tutte le card picture dipingevano l'asset sbagliato
+
+Il kit dà `cards-picture-01.jpg` (fondo giallo, 743×195); Figma dipingeva un'altra foto
+(rosa). Censite **tutte** le istanze di `Card/picture/default` sui 196 frame: **100 su 100
+portavano lo stesso hash sbagliato** (`6e6bd066…`), su 4 pagine — `landing` 9, `premium` 9,
+`scheda-default` 4, `myposte-index` 3, per banda.
+
+La cascata degli asset ha risolto senza creare niente: **l'immagine giusta era già nella page
+`Asset`**, scheda `cards-picture-01`, hash `2d03acd9…`. Verificata affiancandola al file del
+kit prima di usarla. Corretti anche `myposte-index` (03 · 04 · 02, l'ordine del markup) e
+`scheda-default` (01 ×4).
+
+> **Il caso peggiore della regola del segnaposto, al plurale.** Il nodo si chiama
+> «SEGNAPOSTO — Card Picture estesa 743×195 · focus centro-alto 274×185 @ X204 Y0» e la
+> misura *è* quella giusta: la scatola, il nome e la focus area dichiarata coincidono con
+> `ASSET-GRAFICI.md` (p.39-40). A essere sbagliata era solo la vernice — e una vernice vera,
+> di un altro asset, passa ogni censimento sui legami.
+
+> **La geometria era già giusta e non andava toccata.** Il kit rende l'`<img>` a dimensione
+> naturale (743) **centrato** nel `.picture-wrap` che ritaglia — verificato a quattro bande e
+> tre larghezze di colonna: img.center == wrap.center al centesimo. In Figma il nodo è
+> 743×195 con `scaleMode: CROP` e `imageTransform` identità dentro un wrap che ritaglia: lo
+> stesso meccanismo. Bastava cambiare `imageHash`.
+
+⚠ **`myposte-index` ha 3 card dove il kit ne ha 4**: è un carosello `slick-h-scroll-items`
+con quattro `col-sm-4`, di cui tre visibili. Modellare le sole slide visibili è una scelta
+legittima, ma va detta — e la quarta (`cards-picture-01`) in Figma non c'è.
+
+### 2. Il form: due pattern di campo, e una mia mis-correzione
+
+Nel kit il blocco 7 di `landing` usa `forms-example-00.html`, cioè `.form-group` **semplice**:
+`label.control-label` 14/24 **sopra** la riga e a filo colonna (`padding-left: 0`), margine 4,
+input 40 con `padding-left: 8`, nota 12/18, `padding-bottom: 24`.
+
+Figma rendeva l'etichetta **33px più in basso e 8 rientrata** — cioè *dentro* l'input.
+Misurato col campionamento delle colonne di inchiostro, non a occhio: kit y 3710-3720 colonna
+**220**, Figma y 3743-3754 colonna **228** (il ritaglio ridotto mi aveva fatto stimare 8px di
+scarto orizzontale e basta, e il difetto vero era verticale).
+
+Causa: la property si chiama `label` ma su `content=none` è cablata sul nodo **`input-text`**,
+mentre `label-text` è spento. In tre varianti su quattro il nodo dentro l'input è perfino
+**chiamato `label`**.
+
+> ⚠ **E qui ho sbagliato, con la firma classica.** Ho letto l'incoerenza fra fratelli — 4
+> varianti con la label spenta contro 11 con la label accesa — e l'ho «corretta» accendendola
+> ovunque. Il controllo su un **secondo consumatore** l'ha smentita in un colpo: `form-01` usa
+> `.form-group.form-group-abs`, cioè la **label flottante**, che a riposo sta *dentro* il
+> campo — e la mia correzione la portava fuori su 68 istanze di cinque schermate chiuse.
+> `content=none` **modella `.form-group-abs`**, ed era giusto. Ripristinato.
+>
+> *L'incoerenza fra fratelli è un ottimo rilevatore e un pessimo giudice* — già scritto per
+> `button/text` il 14/08, ripagato qui. Il discriminante non è quante varianti si comportano
+> in un modo: è **quanti pattern ha il kit**. Il kit ne ha due, e distano molto più di un
+> pixel.
+
+**La forma giusta non chiedeva varianti nuove**: `content=placeholder` accende la label sopra
+e cabla l'input su `placeholder` — con `placeholder` **vuoto** dà esattamente
+`.form-group` vuoto. Applicato ai 3 campi × 4 bande × 2 pagine = **24 istanze**, altezze
+invariate (`label-container` è `FIXED 28`, quindi accendere o spegnere la label non muove
+niente).
+
+Resta corretta l'unica incoerenza vera: `state=default, feedback=valid, content=placeholder`
+aveva la label spenta dove tutte e tre le sorelle `content=placeholder` l'hanno accesa.
+
+### 3. Aperte, misurate
+
+1. **L'hero è 3-4px più in alto in Figma**: inchiostro del titolo bianco a `117..298` contro
+   `120..302` del kit. Il main è condiviso da **cinque pagine** (`home`, `banner`, `landing`,
+   `premium`, `milano-cortina`), quindi va misurato lì.
+2. **Le icone delle card «Domande frequenti»** restano il segnaposto grigio dichiarato
+   (`ico-generic-document`, `SEGNALAZIONE-LIBRARY.md` §8): nel kit sono blu col badge giallo.
+   È la voce che tiene alto il residuo di blocchi, e non è un difetto del file.

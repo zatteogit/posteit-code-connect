@@ -39,6 +39,26 @@ Chiusa la **voce 1** delle aperte: la `row row-space row-fix row-group` del bloc
    override → conversione → rilettura pulita: gli override sopravvivono e il figlio di slot è
    rimovibile. Esito sul vivo: **685 istanze su 685** su `SLOT`, zero slot vuoti, le 20 firme
    identiche, 196 altezze a **delta 0**.
+1-quater. **Cancello visivo su `landing`, su richiesta dell'utente** — diff a blocchi
+   **15,02 % → 6,99 %**, e le **196 altezze ferme in ogni passo**. Due difetti veri, nessuno
+   dei quali un cancello numerico poteva vedere:
+   - **tutte le card picture del file dipingevano l'asset sbagliato — 100 istanze su 100**
+     (`landing`, `premium`, `scheda-default`, `myposte-index`). L'immagine giusta era già
+     nella page `Asset`: bastava riusarne l'`imageHash`. Geometria e focus area erano già
+     corrette (`ASSET-GRAFICI.md` p.39-40);
+   - **il form di `landing` rendeva le etichette dentro il campo**: va su
+     `content=placeholder` con `placeholder` **vuoto**, non su `content=none` — che modella
+     `.form-group-abs`, la label flottante di `form-01`/`vol-01`.
+
+   > ⚠ **Ho sbagliato una volta e vale la pena leggerlo**: ho «corretto» `content=none`
+   > accendendo la label su tutte le varianti, e il controllo su un secondo consumatore
+   > (`form-01`) l'ha smentito subito. Il kit ha **due pattern di campo**, e l'incoerenza fra
+   > fratelli non lo sa. Ripristinato.
+
+   Aperte, misurate: l'**hero è 3-4px più in alto in Figma** (inchiostro 117..298 contro
+   120..302), e il main è condiviso da cinque pagine; **`myposte-index` ha 3 card picture dove
+   il kit ne ha 4** (carosello, tre slide visibili — scelta legittima ma da dichiarare).
+
 1-ter. **I margini del button-group cambiano col breakpoint — in due modi** (rilievo
    dell'utente). Misurati i 474 `.btn-container` del kit alle quattro larghezze
    (`tools/gate/sonda_btn_container.mjs`, nuovo): il **`margin-bottom`** è responsive su

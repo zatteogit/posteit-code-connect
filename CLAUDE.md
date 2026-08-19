@@ -4004,3 +4004,60 @@ dove il kit dà 24/24/32/32 — corrette, 4 righe su 196 mosse, le 24 chiuse fer
 > **E la domanda dell'utente era una previsione, non un ricordo da verificare.** Avevo appena
 > scritto 685 letterali dichiarandoli corretti perché il caso che avevo in mano (`mt-2`) era
 > costante. *Quando generalizzi da un caso, il campione è uno.*
+
+## Il cancello visivo su `landing`, e i due pattern di campo (19/08)
+
+Richiesta dell'utente: *«fai verifica visiva accurata perché vedo delle cose su landing e
+altre che non vanno bene»*. Diff a blocchi 8×8 **15,02 % → 6,99 %**, e le **196 altezze ferme
+in ogni passo**: nessuno dei difetti sotto era visibile a un cancello numerico.
+
+**Tutte le card picture del file dipingevano l'asset sbagliato — 100 istanze su 100**, su 4
+pagine, con lo stesso hash. Il kit dà `cards-picture-01.jpg` (743×195, fondo giallo); Figma
+una foto rosa di un altro componente. La **cascata degli asset** ha risolto senza creare
+niente: l'immagine giusta era già nella page `Asset` (scheda `cards-picture-01`), e bastava
+riusarne l'`imageHash`.
+
+> **Il caso peggiore della regola del segnaposto, al plurale.** Il nodo si chiama «SEGNAPOSTO
+> — Card Picture estesa 743×195 · focus centro-alto 274×185 @ X204 Y0» e **nome, scatola e
+> focus area coincidono con `ASSET-GRAFICI.md`** (p.39-40). A essere sbagliata era solo la
+> vernice — e una vernice *vera*, di un altro asset, passa ogni censimento sui legami.
+
+> **La geometria era già giusta e non andava toccata.** Il kit rende l'`<img>` a dimensione
+> naturale (743) **centrato** nel `.picture-wrap` che ritaglia (verificato: `img.center ==
+> wrap.center` a 4 bande × 3 larghezze di colonna); Figma ha un nodo 743×195 con `CROP` e
+> trasformazione identità dentro un wrap che ritaglia — lo stesso meccanismo. Cambiare la sola
+> `imageHash` è la correzione completa.
+
+### I due pattern di campo, e l'incoerenza fra fratelli che questa volta mentiva
+
+Il kit ha **due** forme di campo, e vanno tenute distinte:
+
+| | markup | label |
+|---|---|---|
+| `.form-group` | `forms-example-00` (landing) | **sopra** la riga, 14/24, a filo colonna |
+| `.form-group.form-group-abs` | `forms-vol-example-00` (form-01, vol-01…) | **flottante**: a riposo sta *dentro* il campo |
+
+In `text-field/text-field` la variante **`content=none` modella la seconda**: `label-text`
+spento e la property `label` cablata sul nodo `input-text`. Non è un errore di cablaggio.
+
+> ⚠ **E qui ho sbagliato, con la firma classica.** Ho letto l'incoerenza fra fratelli — 4
+> varianti con la label spenta contro 11 accese — e l'ho «corretta» accendendola ovunque. Il
+> controllo su un **secondo consumatore** l'ha smentita in un colpo: su `form-01` la label
+> usciva dal campo, su 68 istanze di cinque schermate **chiuse**. *L'incoerenza fra fratelli è
+> un ottimo rilevatore e un pessimo giudice* — il discriminante non è quante varianti si
+> comportano in un modo, è **quanti pattern ha il kit**.
+
+**La forma giusta non chiedeva varianti nuove**: `content=placeholder` accende la label sopra
+e cabla l'input su `placeholder`; con `placeholder` **vuoto** dà esattamente `.form-group`
+vuoto. `label-container` è `FIXED 28`, quindi accendere o spegnere la label **non muove
+niente** — ed è per questo che il difetto era sopravvissuto a ogni giro.
+
+Resta corretta l'unica incoerenza vera trovata dallo stesso rilevatore:
+`state=default, feedback=valid, content=placeholder` aveva la label spenta dove tutte e tre le
+sorelle `content=placeholder` l'hanno accesa.
+
+> **Un ritaglio ridotto misura la cosa sbagliata, di nuovo.** Guardando i due PNG affiancati
+> avevo stimato «label rientrata di ~16px». Il campionamento delle colonne di inchiostro dice
+> **+8 in orizzontale e +33 in verticale** — e il difetto era il secondo, cioè il testo scritto
+> in un altro nodo. *Il confronto visivo serve a scegliere dove misurare, mai a emettere il
+> verdetto.*
