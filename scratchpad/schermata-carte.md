@@ -329,3 +329,37 @@ La riga C chiede invece di stabilire **quale famiglia modella `.container-switch
 kit è `ul.list-inline-basic` con tre `label.switch.switch-round` da 35,03 × 35,02, e
 `.lever` in questo kit indica **due cose diverse** — il discriminante è l'antenato, non la
 classe. Sceglierla a occhio è il modo documentato di sbagliare famiglia.
+
+### 6. Il blocco portato su `conti`, e i `clipsContent` che nascevano accesi
+
+Rilievo dell'utente, arrivato mentre travasavo: *«occhio ai clip content»*. Aveva ragione,
+e il difetto era sistematico: **`figma.createAutoLayout()` nasce con `clipsContent: true`**.
+Ognuna delle righe, colonne, gruppi flex e `li` che avevo creato ritagliava — **20 frame
+per banda**, e fra questi la riga dei tile, che avrebbe tagliato le loro ombre. Nel kit
+righe e colonne non hanno `overflow`: ritagliano **solo `<main>` e `.slick-list`**
+(misurato l'08/08, `.row` `visible` 282/282 e `col-*` 403/403). Spenti tutti: **101 frame**
+sulle cinque bande toccate, zero residui.
+
+> **Un difetto che nasce dal costruttore non si vede rileggendo il proprio script**, perché
+> nello script non c'è: nessuna riga dice `clipsContent = true`. Si vede solo interrogando
+> il nodo — ed è la stessa classe dei 2.072 nodi ri-legati di agosto, dove a mentire era il
+> *default* e non la scrittura. Da qui in avanti, ogni frame creato in questo file va
+> dichiarato: `clipsContent = false` salvo prova contraria.
+
+Le quattro righe finite (`toolbar`, `filtri`, `Lista tile`, `pagination-wrap`) sono state
+**clonate su `conti`**, che nel kit ha lo stesso identico blocco — verificato confrontando
+i cinque tile campo per campo, non solo le altezze. Al loro posto c'erano quattro
+segnaposto: un `h2` sciolto, una toolbar fatta di **due TEXT** (con «⌕ Filtra» battuto nel
+testo), una riga filtri di **due TEXT**, e una **tabella di tre frame grezzi** dove il kit
+ha cinque `.panel-tile` — più nessuna paginazione.
+
+**Esito del giro sulle due pagine:**
+
+| | prima | dopo | residuo del blocco Movimenti |
+|---|---|---|---|
+| `carte` | Σ 3085 | **Σ 1082,67** | −179,30 · −97,66 · −97,66 · −97,66 |
+| `conti` | Σ 3594,45 | **Σ 956,09** | −43,30 · −9,66 · −17,66 · −17,66 |
+
+Su `conti` il residuo è **solo il `box-rack`**, che c'era già ed è corto di 41,64 · 8 · 16 ·
+16; su `carte` è il `box-rack` che manca del tutto. Le altre due voci — 1,64 dell'interno
+della nav-tabs e 0,02 della pillola — sono le stesse su entrambe.
