@@ -667,3 +667,117 @@ Spente le prime, centrata la riga.
 ⚠ Residuo nominato: `.pagination-wrap` rende **64,84** contro i **56,84** del kit a lg — 8px che
 non sono della paginazione (il blocco Movimenti resta a −1,66, quindi c'è una compensazione
 dentro lo stesso blocco).
+
+## Quattro rilievi visivi dell'utente, e nessuno muoveva un'altezza (19/08)
+
+Rilievi: *«mancano icone sui tab, filtri di ricerca è troppo lontano dalla sua icona, le
+label di operazioni veloci vanno a capo diversamente e mancano le frecce del carousel»*, poi
+*«le icone dei tab dovrebbero essere blu»*. Tre erano difetti veri, uno no — e il modo di
+saperlo non era guardare meglio, era misurare.
+
+- **Le frecce del carosello mancavano davvero.** slick le inietta a runtime su OGNI
+  carosello, quindi ci sono a tutte le bande: 36x36, `right: 68`/`24` dalla riga slick,
+  `top: -43` (`-53` da 1200, core.css:14459) col `translateY(-50%)`. Il componente esisteva
+  gia' — `.atoms/carousel-arrows` `active=next` — e non era mai stato messo. Aggiunto a
+  `carousel-servizi` (3 varianti) e al carosello `carte payment` di xs: x resa **310 · 652 ·
+  890 · 1145**, il kit al pixel.
+- **L'asse icona dei tab mancava, ed era gia' scritto nella descrizione del set** come 📐 dal
+  giro precedente. Costruito su `.atom/tab/tab-item`: `Has Icon` + `Icon Type`, gap 4, e il
+  glifo **blu** (`color/interaction/default/icon/enabled`) perche' nel kit `a svg { fill:
+  #0047bb }` — verificato con la sonda sia sul tab attivo sia sugli altri. Voce 47 → 48
+  (kit 48,64), barra 74 → 75 (kit 75,64).
+- **«Filtri di ricerca» era a 39px dal bottone invece che a 8**, e non per il gap: il gap
+  era gia' 8. L'istanza di `link/default` era **`FIXED` a 142** con dentro un testo da 111.
+  Censite tutte le `link/default` delle otto bande MyPoste: **16 su 32 erano FIXED 142**, e
+  l'altra meta' — «Cerca operazioni» — sbordava invece di stringere (ink 160 in una scatola
+  142). Portate a `HUG`: 111 · 40 · 160, contro i 110,17 · 39,17 · 159,17 del kit.
+
+> **Una scatola FIXED sbaglia in due direzioni opposte con lo stesso valore.** Le stesse
+> 142 unita' rendevano un'etichetta da 111 «lontana 39» e una da 160 «sbordante di 18»: il
+> difetto e' uno solo, e nessuna delle due descrizioni lo nomina. Il rilevatore che lo
+> trova in una riga e' `layoutSizingHorizontal === 'FIXED'` su un'istanza che dovrebbe
+> huggare, non il confronto con il kit.
+
+- **Le label di «Operazioni veloci» invece vanno a capo esattamente come nel kit.** Misurato
+  su entrambi i lati: il kit spezza «Bollette e / pagamenti» e «Ricariche / telefoniche», e
+  Figma fa lo stesso. Il sospetto nasceva da una lettura sbagliata dell'inchiostro (70,24 =
+  «pagamenti», non «e pagamenti»); la prova che decide e' una **prova controllata** — creare
+  i tre pezzi di stringa fuori tela e misurarne la larghezza (`Bollette` 50,57, `Bollette e`
+  62,34, `pagamenti` 70,24) — non il confronto di due numeri plausibili.
+
+## Il pin «pading sbagliato» era il glifo, non il padding (19/08)
+
+Geometria del `box-rack · Cerca operazioni` misurata su entrambi i lati: 1140x80 a lg,
+padding 16, colonna icona 28 (24 + il `margin-left: 4` di `.icon.ms-1`), gap 16, testo 904 e
+piede 160 — **tutto esatto**. A divergere era l'icona: `dettaglio/076a-description-m` (un
+documento) dove `carte.shtml:614` e `conti.shtml:497` dichiarano `042a-panorama-m`.
+
+> **Un glifo sbagliato a scatola uguale non muove nessun numero** — e' la stessa classe della
+> X dell'header e del `+` di `bacheca`. Qui pero' il carrier non c'era proprio: il nodo
+> `Description Icon` portava uno swap diretto **senza riferimento a property**. Aggiunta
+> `Icon Type` al set `box-message/rack/custom`, default `076a-description-m` (cosi' gli altri
+> consumatori non si muovono) e impostata a `042a-panorama-m` sulle otto bande.
+
+## Il pin «o fai override su tutto, o su niente»: una property inerte (19/08)
+
+`.atom/user` dichiara una property TEXT `label` con default **«Pierferdinando»** — il nome
+che il kit scrive in `navbar-content-default-logged.html:65` — e **nessuna delle due varianti
+la referenziava**: il TEXT portava «Anna Rita» a codice fisso, mentre l'iniziale nel disco
+diceva «P». Le 24 bande con header loggato rendevano tutte la coppia incoerente.
+
+> **Una property che esiste e non pilota niente e' peggio di una property che manca**: il
+> pannello la mostra col valore giusto, e chi la imposta non vede cambiare nulla. Si trova
+> solo leggendo `componentPropertyReferences` sul nodo, mai dal valore.
+
+Collegata su entrambe le varianti: l'etichetta rende ora **115** contro i 114,72 del kit, e
+il bottone utente **1076..1243** — la misura del kit al pixel (`.navbar-object.ms-1` x 1076,28
+w 166,72). A xs e sm il `label-wrap` era gia' spento da una variabile per modo, come il
+`sr-xs-only sr-sm-only` del kit.
+
+## Il pin «sbagliato» sulle carte di pagamento: un SVG scalato a meta' (19/08)
+
+`cards-payment-00..03` sono **un solo `<svg viewBox="0 0 461 292">`** ciascuna: testo e
+grafica stanno a coordinate fisse e scalano insieme. Il kit lo rende **389,97 x 247,02**
+(fattore 0,846), quindi i corpi diventano 24 → 20,30, 16 → 13,54, 14 → 11,84.
+
+In Figma qualcuno aveva ridimensionato il frame a **360** con le costanti `SCALE`: box e
+posizioni si erano scalati, **il corpo del testo no**. Risultato: `* * * * * * * * * * * *
+7890` andava a capo tre volte e «Data di scadenza» si sovrapponeva a «12 / 25».
+
+> **`SCALE` scala la scatola, non il font.** E' il difetto opposto a quello del vettore
+> stirato di `landing`: li' l'inchiostro seguiva la scatola, qui non la segue, e nessuna
+> misura di altezza poteva accorgersene perche' la scatola era coerente con se stessa.
+
+Rifatte le quattro carte a **390 x 247,03** con i corpi scalati e `WIDTH_AND_HEIGHT` sui
+testi, gap della pista **24** (il kit: card 390, passo 414), e ricomposto il blocco:
+`h2.content-heading` 36 + gap 24 + pista 268,03 + 8 = **336,03**, contro i 336,02 del kit.
+
+> **Il titolo era l'ultimo pezzo, e il nome del nodo lo nascondeva.** «Le tue carte» non
+> aveva **nessuno stile** e rendeva 28/42 dove il kit da' 24/36: si chiamava «Le tue carte»,
+> non «content-heading», quindi il giro di agosto che aveva applicato
+> `component/section/heading` a 192 TEXT non lo aveva visto. *Il join per nome sbaglia
+> sempre dalla stessa parte: per omissione.*
+
+Il blocco chiude il residuo dichiarato **−58,02 di `carte` a xs**; la schermata passa a
+**+11,35**, cioe' un difetto che il −58 mascherava e che ora e' visibile.
+
+## `.scroll-content-x > ul` non va a capo: scorre (19/08)
+
+Il selettore carta/conto andava a capo in Figma (fino a **141** di altezza a xs contro i
+43,27 del kit). La regola e' `.scroll-content-x > ul { overflow-x: auto; overflow-y: hidden;
+flex-wrap: nowrap; display: flex }` — **core.css:632**.
+
+> ⚠ **Correzione a un mio giro precedente.** Avevo tolto il `clipsContent` da questa stessa
+> riga scrivendo «il kit (core.css:10781) non dichiara nessun overflow»: `.list-inline-basic`
+> da sola no, ma **l'antenato `.scroll-content-x` si'**. E' l'errore che il progetto si
+> ripete da mesi — *leggere il CSS dice cosa e' POSSIBILE, non cosa il kit RENDE* — in forma
+> di selettore discendente: il discriminante non era la classe della riga, era chi la ospita.
+
+Rimesse a `NO_WRAP` + ritaglio, con `paddingBottom` **14,02** (2,02 di line box dell'inline-
+block, 4 di `margin-bottom` del `li`, 8 di `padding-bottom` della `ul`), tutte e otto le
+bande rendono **43,27**, e i blocchi `#content-filter` **67,27 · 75,27 · 75,27** (59,27 su
+`conti` a xs, dove il blocco non e' `hidden-xs`): il kit al pixel.
+
+**Stato**: `carte` Σ 114,67 → **46,19** (+11,35 · +7,52 · −13,66 · −13,66), `conti` 56,25 →
+**40,32** (−10,66 · +18,34 · −5,66 · −5,66). I due −13,66 di `carte` e i due −5,66 di `conti`
+sono lo stesso residuo a md e lg, quindi una causa sola per pagina.
