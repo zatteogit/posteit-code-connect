@@ -3474,3 +3474,49 @@ pop-condizionato (`semantic/typography/heading/size/medium`).
 > messo `Typography Variant = default` sui quattro `content-main` di `premium` per chiudere i
 > −6: il default della collection *è* `default`. A spostare il numero è stata la variabile; i
 > quattro pin sono stati tolti.
+
+## Due direttive dell'utente (19/08): il cancello visivo, e l'auto-layout contro gli stratagemmi del kit
+
+> **1. Attenzione alle cose che sfuggono alle misure ma non a una comparazione visiva
+> accurata.**
+> **2. Attenzione alle strutture che non implementano l'auto-layout come si dovrebbe su Figma,
+> per seguire troppo pedissequamente il kit HTML — che però ha i suoi stratagemmi.**
+
+Applicate subito al blocco 2 di `landing`/`premium`, e il conto è la prova migliore delle due
+regole messe insieme: **tre difetti corretti, 196 altezze ferme alla cifra** (539.659,4715
+prima e dopo) e il diff a blocchi da **27,12 % a 27,06 %**. Nessuno dei due cancelli numerici
+li vedeva; l'affiancamento a scala 1 li ha nominati tutti e tre in un colpo.
+
+- **L'illustrazione stava sopra il titolo.** Il vettore era fratello della card dentro un
+  `col-sm-4` **senza auto-layout**, sovrapposto per 56px. Ora la colonna è `VERTICAL` con
+  `itemSpacing 24` (`.panel-wrap-pre { margin-bottom: 1.5rem }`) e l'ordine [fascia, card].
+- **E il vettore era DEFORMATO.** L'SVG del kit è `160×160` (lo dichiara il suo `viewBox`); in
+  Figma il gruppo misurava **346,84 × 147,4** a lg, **283 × 147,4** a md, **213,44 × 147,4** a
+  sm — cioè era stato stirato alla larghezza della colonna, banda per banda. La fascia restava
+  160 comunque, quindi **nessuna altezza poteva accorgersene**, e a scala ridotta sembra solo
+  «un'illustrazione un po' più grande». *La prova non è l'occhio: è il `viewBox` del file.*
+- **La CTA era un bottone contornato con l'icona `+`.** Il kit dà `.btn.btn-xs.btn-default` con
+  `001b-arrow-forward-m` in testa — cioè `button/text/*`, fondo e bordo trasparenti (la regola
+  della cascata già scritta per il ghost `CTA`). Il `+` era il **default della property**, la
+  trappola già pagata su `bacheca`.
+
+> **Uno stratagemma del kit non va tradotto, va tradotto il suo RISULTATO.** `.picture-wrap` in
+> Figma era un `80×80` fisso con dentro un `Badge-80x80` — un numero al posto di un meccanismo.
+> Nel kit non c'è nessuna regola che fissi quella misura: l'`<img class="img-responsive">`
+> prende la dimensione naturale dell'asset e `margin: 0 auto` lo centra. La traduzione giusta è
+> **fascia a larghezza piena, altezza HUG, contenuto centrato** — che rende 160 con l'asset da
+> 160 e resterebbe giusta con un asset diverso.
+
+> **E il verso opposto: si può copiare uno stratagemma anche dal lato Figma.** Il corpo di
+> `Card/reactive/icon` è esposto come property **TEXT**, quindi una `ul.list-check` non è
+> rappresentabile — e su sei card qualcuno ha battuto i **«✓» come caratteri** dentro il testo.
+> Nel kit la spunta è un disco `#EEDC00` di 16px con sopra `010a-check-m.svg`
+> (`core.css:10833-10856`), e la famiglia `List/Default family=check` **la modella già bene**
+> (voce 32 = 4+24+4, rientro 16 di icona + 8 di gap). Per usarla serve uno SLOT al posto della
+> property: intervento di famiglia, 2 varianti e 10 istanze vive. Aperto e scritto nella
+> descrizione del set.
+
+**Censimento che le due regole si portano dietro** (v. anche il giro `premium`): su ~710 frame
+auto-layout di pagina per banda, **28 hanno l'altezza congelata** e **10–13 sono `layoutMode:
+NONE` con più di un figlio**. Quest'ultima classe è quasi tutta legittima (gli strati assoluti
+dell'hero); le eccezioni erano proprio i `col-sm-4` del blocco 2 e la `row-group` del blocco 8.
