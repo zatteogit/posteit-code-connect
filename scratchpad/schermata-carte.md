@@ -1,0 +1,229 @@
+# `carte` e `conti` — il blocco Movimenti, che è lo stesso blocco su due pagine
+
+Ventitreesimo/venticinquesimo giro del ciclo per schermata. Aperte insieme perché nel
+**kit sono la stessa pagina a meno di tre blocchi**, e il blocco che pesa è condiviso.
+
+## Perché si aprono insieme, e perché si comincia da Movimenti
+
+Blocchi `main > .content`, altezze kit (414 · 768 · 1024 · 1334):
+
+| | `carte` | `conti` |
+|---|---|---|
+| 1 `content display-pop` #content-abstract | 171 · 155 · 189 · 201 | **identico** |
+| 2 #content-filter | `hidden-xs` → **0** · 43,27 · 43,27 · 43,27 | 43,27 ×4 |
+| 3 box-advice danger | — | 218 · 122 · 122 · 98 |
+| 4 #content-main | 836,02 · 752,83 · 540 · 434 | 670 · 402 · 298 · 298 |
+| 5 Operazioni veloci | 276 · 268 · 276 · 282 | **identico** |
+| 6 **Movimenti** | 1828,14 · 1353,5 · 992,5 · 968,5 | **identico** |
+
+Tre blocchi su sei sono **letteralmente lo stesso markup** (verificato col diff
+whitespace-insensitive dei due `.shtml`): l'intestazione, «Operazioni veloci» e
+«Movimenti». Il delta di pagina si ripartisce così (Figma − kit):
+
+| blocco | carte xs/sm/md/lg | conti xs/sm/md/lg |
+|---|---|---|
+| 1 | +12 / +11 / −13 / −13 | +12 / +11 / −13 / −13 |
+| 2 | **+157** / +47,23 / +55,23 / +17,98 | +39,23 / +9,98 / +17,98 / +17,98 |
+| 3 | — | −8 / +48 / +32 / +32 |
+| 4 | −166,02 / −98,83 / −190 / −84 | −306 / −70 / −106 / −106 |
+| 5 | −38 / −4 / −4 / −4 | −38 / −4 / −4 / −4 |
+| 6 | **−1221,14 / −666,5 / −305,5 / −281,5** | **−1184,14 / −757,5 / −404,5 / −380,5** |
+
+**Movimenti da solo vale 5198 dei 6679 di Σ complessivo — il 78 %.** È il giro.
+
+> **Lo stesso blocco del kit è modellato in due modi diversi, e nessuno dei due è
+> quello giusto.** Su `carte` Movimenti è `nav-tabs + h2 + 5 Tile/Default + pagination`;
+> su `conti` è `nav-tabs + box-rack + h2 + toolbar + filtri + tabella`. Nel kit è **una
+> cosa sola**, e contiene *tutti* quei pezzi. Nessuna delle due pagine, presa da sola,
+> dice che l'altra esiste: la divergenza si vede solo mettendole accanto — ed è la stessa
+> forma già pagata su `cerca` («una pagina che corregge i propri difetti per override li
+> nasconde a tutte le altre»), qui col difetto ripartito invece che nascosto.
+
+## Il kit, misurato — spec del blocco Movimenti (non ri-derivare)
+
+`#content` → `.content-wrap` → `.container` → `.row` → `.col-sm-12` →
+`.default-nav-tabs-container.scroll-content-x` (**75,64** a tutte e quattro le bande),
+poi `.row > .col-xs-12 > .tab-content > #tab-movimenti`, che ha **cinque righe**:
+
+| riga | xs | sm | md | lg | margini (`my-*`) |
+|---|---|---|---|---|---|
+| A `.box-rack` «Cerca operazioni» | 177,64 | 96 | 96 | 96 | il box ha `mb-3` = 16 dentro la riga |
+| B toolbar (h2 + filtri) | 45 | 45 | 61 | 61 | `my-1 mt-sm-3` → mt 4·16·16·16, mb 4 |
+| C filtri (conteggio, download, switch) | 155,02 | 103,02 | 59,02 | 59,02 | `my-1 my-md-2` → 4·4·8·8 sopra e sotto |
+| D lista `.panel-tile` ×5 | 1222 | 861 | 540 | 516 | `my-3 my-md-2` → 16·16·8·8 |
+| E `.pagination-wrap` | 56,84 | 56,84 | 56,84 | 56,84 | — |
+
+`#tab-movimenti` = 1696,5 · 1213,86 · 852,86 · **828,86**, e l'aritmetica torna coi
+**margini adiacenti che collassano**: a lg `96 + 16 + 61 + 8 + 59,02 + 8 + 516 + 8 + 56,84
+= 828,86`.
+
+### A — `.box-rack flex flex-row box-cyan mb-3 gap-3`
+
+Padding **16** sui quattro lati, `gap: 16`, due `.box-wrap`: l'icona (larga **28**) e il
+contenuto. Da sm il secondo wrap è `row` + `justify-content-between` → paragrafo su due
+righe (**48**) e bottone a destra: box `16+48+16` = **80**, più `mb-3` = 96 di riga.
+A xs il wrap è `column`: paragrafo **96** (4 righe) + `mb 8` + `.box-footer` **25,64** →
+129,64, box **161,64**, riga 177,64.
+
+> Il 25,64 del piede non è il bottone: il `.btn` è alto 24 ed è **inline-block dentro un
+> blocco**, quindi la line box prende ascendente e discendente del 16/24 attorno alla
+> baseline. È lo stesso 25,64 già misurato su `bacheca`.
+
+Testo: «Visualizza le tue operazioni contabilizzate, eseguite o ancora in lavorazione e,
+infine, il dettaglio dei tuoi bonifici e Postagiro.» — CTA «Cerca operazioni» +
+`001b-arrow-forward-m`; icona di sinistra `042a-panorama-m`.
+
+### B — toolbar
+
+`.flex.align-items-center.justify-content-between`: `h2.mt-0` «Elenco movimenti»
+(**36**, `mb 8`) a sinistra; a destra `label.btn.btn-xs.btn-default.btn-link` (**24**,
+`mb 8`) col testo **«Filtra» a xs** (`.visible-xs`) e **«Filtri di ricerca» da sm**
+(`.hidden-xs`), più `button.btn.btn-cta.btn-secondary.btn-responsive.ms-2`
+(**36** a xs·sm, **52** da md) con `042a-panorama-m`.
+Altezza del gruppo destro = `max(24+8, btn+8)` → 44 a xs·sm, 60 da md; la riga aggiunge
+**1** perché la seconda `.col-xs-12` porta il `.collapse` chiuso, che rende 1 (il
+`min-height` di Bootstrap).
+
+### C — filtri
+
+Contenitore `flex-column flex-md-row … justify-content-md-between`: **colonna fino a sm,
+riga da md**. Due gruppi, ognuno `flex-column flex-sm-row`:
+
+- sinistro: `span.block-xs.me-3` «Numero movimenti: **243**» (24) + due
+  `button.btn.btn-xs.btn-default` «Scarica Excel» / «Scarica Pdf»
+  (`017a-file-download-m`, **36** alti, margine `4/0/8/0` a xs e `4/8/4/8` da sm) →
+  **72** a xs (colonna), **44** da sm (riga);
+- destro: `span#lbl-page-res-01.me-3` «Risultati per pagina» (24) + `.container-switch`
+  (**59,02**) → **83,02** a xs, **59,02** da sm.
+
+Il `.container-switch` è `ul.list-inline-basic` con padding `8/0/8/0` e tre
+`label.switch.switch-round.my-1` di **35,03 × 35,02** (margine 4 sopra e sotto,
+passo 47,53 → distacco 12,5 fra `li` inline-block): `8 + 4 + 35,02 + 4 + 8` = **59,02**.
+Valori **30 · 20 · 10**, attivo il **10**.
+
+Somma: xs `72 + 83,02` = 155,02; sm `44 + 59,02` = 103,02; md·lg `max(44; 59,02)` = 59,02.
+**La partizione è `xs | sm | md-lg`.**
+
+### D — cinque `.panel panel-tile`
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| altezze | 250 · 249 · 249 · 249 · **225** | 173 · 172 ×4 | 104 · 103 · 103 · **127** · 103 | 104 · 103 ×4 |
+
+`.panel-tile .panel-heading` è `16px 24px` e a xs `8px 16px`; il primo tile è **+1**
+perché `.panel-tile + .panel-tile { border-top: none }`. Dentro, `.tile-row > .tile-col >
+.row.gx-3` (margine −8) con **quattro celle**:
+
+| cella | classi | lg |
+|---|---|---|
+| descrizione | `col-xs-12 col-sm-12 col-md-6` | 553 |
+| data contabile | `col-xs-6 col-sm-4 col-md-2` | 184,33 |
+| data valuta | `col-xs-6 col-sm-4 col-md-2` | 184,33 |
+| importo | `col-xs-6 col-sm-4 col-md-2` + `.tile-wrap.text-md-right` | 184,33 |
+
+Ogni cella: `.tile-wrap` (padding `8/0/8/0`) → `.form-group` **53** = `span.label-like`
+(20) + `p.form-control-static` (24) + 9 di line box; a xs la prima cella va a capo e fa
+**77**. Riga = 69 a md·lg (una linea), 137 a sm (`12 + 4+4+4` → due linee), 231/207 a xs.
+
+Contenuto (verbatim, importo e descrizione in `fw-bold`):
+
+| # | etichetta | valore | data contabile | data valuta | importo |
+|---|---|---|---|---|---|
+| 1 | Pagamento Pos | Esercente Ortofrutticola Di Leo - Roma N.83682 | 18/06/2024 | 18/06/2024 | −15,35 € |
+| 2 | Stipendio/pensione | Retribuzione mensile Poste Italiane Mag 2024 | 27/05/2024 | 27/05/2024 | +1.680,35 € |
+| 3 | Pagamento POS | Pagamento POS Sale e Pepe Srl - Ladispoli(Rm) | 18/05/2024 | 18/05/2024 | −8,95 € |
+| 4 | Prelievo ATM | ATM Poste 28/04/2024 08.59 ATM N. 14 Ufficio Postale - Roma | 28/04/2024 | 28/04/2024 | −250,00 € |
+| 5 | Accredito Cashback ScontiPoste | Flusso Sconti 0022032620 - 00829034 | 14/06/2024 | 14/06/2024 | +24,03 € |
+
+> **Il contenuto dei tile di `carte` viene da un'altra schermata.** In Figma i cinque
+> `Tile/Default` portano «Denominazione fondo», «Valore quota», «BancoPosta MIX 3 —
+> Classe A», «Valore in patrimonio netto (in milioni di euro)»: è il tile di un **fondo
+> d'investimento**, non di un movimento di carta. Le istanze sono sane, i main sono vivi,
+> i legami ci sono: nessun censimento strutturale lo vede, e l'altezza lo vede solo di
+> striscio (66 contro 69). Lo vede il testo.
+
+### E — `.pagination-wrap`
+
+**56,84** a tutte e quattro le bande = `8` (margine della `ul`) + **34,84** (la voce) +
+`8` + **6** di line box degli `li` inline-block. Numeri già stabiliti su `bacheca`, dove
+erano stati messi in un `paddingBottom` del wrap col perché scritto nel nome del nodo.
+
+## Eseguito il 19/08 — la lista dei movimenti, e il difetto della base che ha scoperchiato
+
+### 1. `.building-blocks/tile/field` era corto di 23px, e i suoi consumatori stanno tutti qui
+
+Il building block modella `.tile-wrap` (lo dice la sua descrizione, con l'ancora su
+*questa* pagina) e rendeva **46** dove il kit dà **69**. Prima di toccarlo, il censimento:
+**100 istanze, tutte su `carte`, tutte dentro Movimenti** — nessun altro consumatore in
+tutto il file. Il raggio d'azione coincideva con la schermata su cui stavo lavorando,
+quindi si correggeva alla radice senza rischio.
+
+| | prima | dopo | perché |
+|---|---|---|---|
+| stile del Label | `body/small/regular` 14/**20** | **`component/form/label`** 14/**24** | `.label-like` è 14px e l'interlinea la eredita dal blocco: 24 |
+| `paddingBottom` del Label | 0 | **1** | la line box di uno `<span>` **inline** 14/24 dentro un blocco 16/24 è 24,75 → 25 |
+| `itemSpacing` | 2 | **4** | `.panel-tile .form-control-static { margin-top: .25rem }` (`core.css:5761`) |
+| padding del campo | 0 | **8/0/8/0** | `.tile-wrap` |
+
+`8 + 25 + 4 + 24 + 8` = **69**, il `.tile-wrap` del kit al pixel.
+
+### 2. Lo slot `Value` era `HUG`, e per questo il testo non andava mai a capo
+
+Corretti stili e padding, i tile restavano corti di **24 esatti** a xs (tutti e quattro
+i primi) e a md (il solo quarto). Un delta uguale a **una riga di testo** su un
+sottoinsieme che dipende dalla larghezza è la firma di un'andata a capo mancata, non di
+un valore sbagliato.
+
+Due cause in fila, e la prima nasconde la seconda:
+
+- il TEXT era `textAutoResize: 'WIDTH_AND_HEIGHT'`, che **ignora il `FILL`**;
+- messo `HEIGHT`, il testo continuava a non andare a capo perché lo **slot `Value` era
+  `HUG`** e cresceva oltre la cella (494 dentro un campo da 437). Sulla **main** lo slot
+  era già `FILL`: era un override d'istanza, e nessuna correzione al tier giusto poteva
+  toglierlo.
+
+> **Uno slot che hugga trasforma un contenitore in un righello.** Il campo dichiarava 437,
+> il testo ne misurava 494, e la geometria era internamente coerente in entrambi: nessuna
+> lettura del singolo nodo lo dice. Lo dice il confronto fra il campo e il suo contenuto —
+> la regola «il segnale è una relazione, non un numero».
+
+Contenuto riscritto per intero: i cinque tile portavano «Denominazione fondo», «Valore
+quota», «BancoPosta MIX 3 — Classe A», cioè il tile di un **fondo d'investimento** preso
+da un'altra schermata, e avevano **cinque** campi dove il kit ne ha quattro.
+
+**Esito: 20 tile su 20 a delta 0 alle quattro bande** — `250·249·249·249·225`,
+`173·172×4`, `104·103·103·127·103`, `104·103×4`. Le due andate a capo (la descrizione a
+xs, l'ATM a md) escono da sole: sono la prova che la larghezza è giusta, perché un punto
+di andata a capo non si azzecca col numero sbagliato.
+
+### 3. Il cancello non si muoveva, e non perché non fosse successo niente
+
+Dopo tutto questo il checksum delle 196 altezze era **identico alla cifra**. Il blocco
+misurava 1404 a xs (era 607) e il frame di pagina continuava a dire 2172.
+
+**I frame di pagina di tutta la sezione MyPoste — 24 su 196 — hanno
+`primaryAxisSizingMode: 'FIXED'`.** Dichiarano un'altezza e se la tengono mentre dentro
+cresce qualunque cosa. Rilevatore: la differenza fra il frame e il suo unico figlio.
+
+| | Δ (figlio − frame) |
+|---|---|
+| `bacheca` ×4 bande | **+32** ciascuna |
+| `carte` xs/sm/md/lg | +797 / +356 / +35 / +11 |
+| gli altri 16 | 0 |
+
+> **`bacheca` era dichiarata chiusa a Σ 0 e non lo era: è a Σ 128.** Il suo contenuto è
+> stato 32px più alto del suo box per tutto il tempo, a tutte e quattro le bande, e il
+> confronto col kit leggeva il box. Non è una misura imprecisa — è la misura di un'altra
+> quantità: *la somma di ciò che i contenitori dichiarano, non di ciò che contengono*,
+> cioè lo stesso difetto del blocco 2 di `landing`, qui però **dentro lo strumento che
+> giudica tutte le schermate**.
+
+Portati tutti e 24 ad `AUTO`: base **539.659,4715 → 540.986,4715**, e le altre **188
+bande ferme alla cifra**. `carte` scende da Σ 3085 a **Σ 1886**; `bacheca` compare a
+Σ 128. Guardia aggiunta a `tools/gate/dump_altezze.js`: il dump ora **si rifiuta**
+(`ok: false`) se un frame di pagina non contiene il proprio contenuto.
+
+> **Un cancello che non si muove ha due letture opposte** — «non è successo niente» e
+> «non lo sto misurando» — e costano l'una l'opposto dell'altra. A separarle non è
+> guardare meglio il numero: è un secondo rilevatore che non condivida la quantità col
+> primo.

@@ -1,0 +1,1530 @@
+{
+ "414": {
+  "#tab-movimenti > .row:nth-child(1)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 1458.66,
+    "w": 414,
+    "h": 177.64,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 1458.66,
+      "w": 414,
+      "h": 177.64,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 0,
+        "y": 1458.66,
+        "w": 414,
+        "h": 177.64,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-12",
+          "id": null,
+          "x": 0,
+          "y": 1458.66,
+          "w": 414,
+          "h": 161.64,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "box-rack flex flex-row box-cyan mb-3 gap-3",
+            "id": null,
+            "x": 12,
+            "y": 1458.66,
+            "w": 390,
+            "h": 161.64,
+            "m": "0/0/16/0",
+            "p": "16/16/16/16"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(2)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 mt-sm-3",
+    "id": null,
+    "x": 0,
+    "y": 1640.3,
+    "w": 414,
+    "h": 45,
+    "m": "4/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 1640.3,
+      "w": 414,
+      "h": 44,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex align-items-center justify-content-between",
+        "id": null,
+        "x": 12,
+        "y": 1640.3,
+        "w": 390,
+        "h": 44,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "h2",
+          "cls": "mt-0",
+          "id": null,
+          "x": 12,
+          "y": 1640.3,
+          "w": 211.23,
+          "h": 36,
+          "m": "0/0/8/0",
+          "p": "0/0/0/0",
+          "figli": []
+         },
+         {
+          "tag": "div",
+          "cls": "flex align-items-center justify-content-end",
+          "id": null,
+          "x": 318.83,
+          "y": 1640.3,
+          "w": 83.17,
+          "h": 44,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "label",
+            "cls": "btn btn-xs btn-default btn-link",
+            "id": null,
+            "x": 318.83,
+            "y": 1646.3,
+            "w": 39.17,
+            "h": 24,
+            "m": "0/0/8/0",
+            "p": "2/0/2/0"
+           },
+           {
+            "tag": "button",
+            "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+            "id": "filtriricercamov",
+            "x": 366,
+            "y": 1640.3,
+            "w": 36,
+            "h": 36,
+            "m": "0/0/8/8",
+            "p": "2/5/2/5"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 1684.3,
+      "w": 414,
+      "h": 1,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "collapse",
+        "id": "collapseFilter",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "row",
+          "id": null,
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "m": "0/-12/0/-12",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "col-xs-12",
+            "id": null,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "m": "0/0/0/0",
+            "p": "0/12/0/12"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(3)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 my-md-2",
+    "id": null,
+    "x": 0,
+    "y": 1689.3,
+    "w": 414,
+    "h": 155.02,
+    "m": "4/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 1689.3,
+      "w": 414,
+      "h": 155.02,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex flex-column flex-md-row align-items-start align-items-md-center justify-content-start justify-content-md-between",
+        "id": null,
+        "x": 12,
+        "y": 1689.3,
+        "w": 390,
+        "h": 155.02,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 12,
+          "y": 1689.3,
+          "w": 235.17,
+          "h": 72,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "block-xs me-3",
+            "id": null,
+            "x": 12,
+            "y": 1689.3,
+            "w": 182.48,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "flex align-items-center justify-content-sm-start",
+            "id": null,
+            "x": 12,
+            "y": 1713.3,
+            "w": 235.17,
+            "h": 48,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         },
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 12,
+          "y": 1761.3,
+          "w": 160.67,
+          "h": 83.02,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "me-3",
+            "id": "lbl-page-res-01",
+            "x": 12,
+            "y": 1761.3,
+            "w": 144.67,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "container-switch",
+            "id": null,
+            "x": 12,
+            "y": 1785.3,
+            "w": 130.09,
+            "h": 59.02,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(5)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 3098.31,
+    "w": 414,
+    "h": 56.84,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 0,
+      "y": 3098.31,
+      "w": 414,
+      "h": 56.84,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "pagination-wrap",
+        "id": null,
+        "x": 12,
+        "y": 3098.31,
+        "w": 390,
+        "h": 56.84,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "nav",
+          "cls": "text-center",
+          "id": null,
+          "x": 12,
+          "y": 3098.31,
+          "w": 390,
+          "h": 56.84,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "ul",
+            "cls": "pagination",
+            "id": null,
+            "x": 78.2,
+            "y": 3106.31,
+            "w": 257.58,
+            "h": 34.84,
+            "m": "8/0/8/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "768": {
+  "#tab-movimenti > .row:nth-child(1)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 1454.73,
+    "w": 744,
+    "h": 96,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 1454.73,
+      "w": 744,
+      "h": 96,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 12,
+        "y": 1454.73,
+        "w": 744,
+        "h": 96,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-12",
+          "id": null,
+          "x": 12,
+          "y": 1454.73,
+          "w": 744,
+          "h": 96,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "box-rack flex flex-row box-cyan mb-3 gap-3",
+            "id": null,
+            "x": 24,
+            "y": 1454.73,
+            "w": 720,
+            "h": 80,
+            "m": "0/0/16/0",
+            "p": "16/16/16/16"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(2)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 mt-sm-3",
+    "id": null,
+    "x": 12,
+    "y": 1566.73,
+    "w": 744,
+    "h": 45,
+    "m": "16/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 1566.73,
+      "w": 744,
+      "h": 44,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex align-items-center justify-content-between",
+        "id": null,
+        "x": 24,
+        "y": 1566.73,
+        "w": 720,
+        "h": 44,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "h2",
+          "cls": "mt-0",
+          "id": null,
+          "x": 24,
+          "y": 1566.73,
+          "w": 211.23,
+          "h": 36,
+          "m": "0/0/8/0",
+          "p": "0/0/0/0",
+          "figli": []
+         },
+         {
+          "tag": "div",
+          "cls": "flex align-items-center justify-content-end",
+          "id": null,
+          "x": 589.83,
+          "y": 1566.73,
+          "w": 154.17,
+          "h": 44,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "label",
+            "cls": "btn btn-xs btn-default btn-link",
+            "id": null,
+            "x": 589.83,
+            "y": 1572.73,
+            "w": 110.17,
+            "h": 24,
+            "m": "0/0/8/0",
+            "p": "2/0/2/0"
+           },
+           {
+            "tag": "button",
+            "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+            "id": "filtriricercamov",
+            "x": 708,
+            "y": 1566.73,
+            "w": 36,
+            "h": 36,
+            "m": "0/0/8/8",
+            "p": "2/5/2/5"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 1610.73,
+      "w": 744,
+      "h": 1,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "collapse",
+        "id": "collapseFilter",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "row",
+          "id": null,
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "m": "0/-12/0/-12",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "col-xs-12",
+            "id": null,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "m": "0/0/0/0",
+            "p": "0/12/0/12"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(3)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 my-md-2",
+    "id": null,
+    "x": 12,
+    "y": 1615.73,
+    "w": 744,
+    "h": 103.02,
+    "m": "4/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 1615.73,
+      "w": 744,
+      "h": 103.02,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex flex-column flex-md-row align-items-start align-items-md-center justify-content-start justify-content-md-between",
+        "id": null,
+        "x": 24,
+        "y": 1615.73,
+        "w": 720,
+        "h": 103.02,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 24,
+          "y": 1615.73,
+          "w": 465.66,
+          "h": 44,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "block-xs me-3",
+            "id": null,
+            "x": 24,
+            "y": 1625.73,
+            "w": 182.48,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "flex align-items-center justify-content-sm-start",
+            "id": null,
+            "x": 222.48,
+            "y": 1615.73,
+            "w": 267.17,
+            "h": 44,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         },
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 24,
+          "y": 1659.73,
+          "w": 290.77,
+          "h": 59.02,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "me-3",
+            "id": "lbl-page-res-01",
+            "x": 24,
+            "y": 1677.23,
+            "w": 144.67,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "container-switch",
+            "id": null,
+            "x": 184.67,
+            "y": 1659.73,
+            "w": 130.09,
+            "h": 59.02,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(5)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 12,
+    "y": 2611.75,
+    "w": 744,
+    "h": 56.84,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 12,
+      "y": 2611.75,
+      "w": 744,
+      "h": 56.84,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "pagination-wrap",
+        "id": null,
+        "x": 24,
+        "y": 2611.75,
+        "w": 720,
+        "h": 56.84,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "nav",
+          "cls": "text-center",
+          "id": null,
+          "x": 24,
+          "y": 2611.75,
+          "w": 720,
+          "h": 56.84,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "ul",
+            "cls": "pagination",
+            "id": null,
+            "x": 248.2,
+            "y": 2619.75,
+            "w": 271.58,
+            "h": 34.84,
+            "m": "8/0/8/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1024": {
+  "#tab-movimenti > .row:nth-child(1)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 1307.91,
+    "w": 964,
+    "h": 96,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 1307.91,
+      "w": 964,
+      "h": 96,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 30,
+        "y": 1307.91,
+        "w": 964,
+        "h": 96,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-12",
+          "id": null,
+          "x": 30,
+          "y": 1307.91,
+          "w": 964,
+          "h": 96,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "box-rack flex flex-row box-cyan mb-3 gap-3",
+            "id": null,
+            "x": 42,
+            "y": 1307.91,
+            "w": 940,
+            "h": 80,
+            "m": "0/0/16/0",
+            "p": "16/16/16/16"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(2)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 mt-sm-3",
+    "id": null,
+    "x": 30,
+    "y": 1419.91,
+    "w": 964,
+    "h": 61,
+    "m": "16/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 1419.91,
+      "w": 964,
+      "h": 60,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex align-items-center justify-content-between",
+        "id": null,
+        "x": 42,
+        "y": 1419.91,
+        "w": 940,
+        "h": 60,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "h2",
+          "cls": "mt-0",
+          "id": null,
+          "x": 42,
+          "y": 1427.91,
+          "w": 211.23,
+          "h": 36,
+          "m": "0/0/8/0",
+          "p": "0/0/0/0",
+          "figli": []
+         },
+         {
+          "tag": "div",
+          "cls": "flex align-items-center justify-content-end",
+          "id": null,
+          "x": 811.83,
+          "y": 1419.91,
+          "w": 170.17,
+          "h": 60,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "label",
+            "cls": "btn btn-xs btn-default btn-link",
+            "id": null,
+            "x": 811.83,
+            "y": 1433.91,
+            "w": 110.17,
+            "h": 24,
+            "m": "0/0/8/0",
+            "p": "2/0/2/0"
+           },
+           {
+            "tag": "button",
+            "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+            "id": "filtriricercamov",
+            "x": 930,
+            "y": 1419.91,
+            "w": 52,
+            "h": 52,
+            "m": "0/0/8/8",
+            "p": "2/13.008/2/13.008"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 1479.91,
+      "w": 964,
+      "h": 1,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "collapse",
+        "id": "collapseFilter",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "row",
+          "id": null,
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "m": "0/-12/0/-12",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "col-xs-12",
+            "id": null,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "m": "0/0/0/0",
+            "p": "0/12/0/12"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(3)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 my-md-2",
+    "id": null,
+    "x": 30,
+    "y": 1488.91,
+    "w": 964,
+    "h": 59.02,
+    "m": "8/-12/8/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 1488.91,
+      "w": 964,
+      "h": 59.02,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex flex-column flex-md-row align-items-start align-items-md-center justify-content-start justify-content-md-between",
+        "id": null,
+        "x": 42,
+        "y": 1488.91,
+        "w": 940,
+        "h": 59.02,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 42,
+          "y": 1496.41,
+          "w": 465.66,
+          "h": 44,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "block-xs me-3",
+            "id": null,
+            "x": 42,
+            "y": 1506.41,
+            "w": 182.48,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "flex align-items-center justify-content-sm-start",
+            "id": null,
+            "x": 240.48,
+            "y": 1496.41,
+            "w": 267.17,
+            "h": 44,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         },
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 691.23,
+          "y": 1488.91,
+          "w": 290.77,
+          "h": 59.02,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "me-3",
+            "id": "lbl-page-res-01",
+            "x": 691.23,
+            "y": 1506.41,
+            "w": 144.67,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "container-switch",
+            "id": null,
+            "x": 851.91,
+            "y": 1488.91,
+            "w": 130.09,
+            "h": 59.02,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(5)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 30,
+    "y": 2103.92,
+    "w": 964,
+    "h": 56.84,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 30,
+      "y": 2103.92,
+      "w": 964,
+      "h": 56.84,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "pagination-wrap",
+        "id": null,
+        "x": 42,
+        "y": 2103.92,
+        "w": 940,
+        "h": 56.84,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "nav",
+          "cls": "text-center",
+          "id": null,
+          "x": 42,
+          "y": 2103.92,
+          "w": 940,
+          "h": 56.84,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "ul",
+            "cls": "pagination",
+            "id": null,
+            "x": 376.2,
+            "y": 2111.92,
+            "w": 271.58,
+            "h": 34.84,
+            "m": "8/0/8/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "#tab-movimenti > .row:nth-child(1)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 85,
+    "y": 1219.91,
+    "w": 1164,
+    "h": 96,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 1219.91,
+      "w": 1164,
+      "h": 96,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "row",
+        "id": null,
+        "x": 85,
+        "y": 1219.91,
+        "w": 1164,
+        "h": 96,
+        "m": "0/-12/0/-12",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "col-sm-12",
+          "id": null,
+          "x": 85,
+          "y": 1219.91,
+          "w": 1164,
+          "h": 96,
+          "m": "0/0/0/0",
+          "p": "0/12/0/12",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "box-rack flex flex-row box-cyan mb-3 gap-3",
+            "id": null,
+            "x": 97,
+            "y": 1219.91,
+            "w": 1140,
+            "h": 80,
+            "m": "0/0/16/0",
+            "p": "16/16/16/16"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(2)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 mt-sm-3",
+    "id": null,
+    "x": 85,
+    "y": 1331.91,
+    "w": 1164,
+    "h": 61,
+    "m": "16/-12/4/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 1331.91,
+      "w": 1164,
+      "h": 60,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex align-items-center justify-content-between",
+        "id": null,
+        "x": 97,
+        "y": 1331.91,
+        "w": 1140,
+        "h": 60,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "h2",
+          "cls": "mt-0",
+          "id": null,
+          "x": 97,
+          "y": 1339.91,
+          "w": 211.23,
+          "h": 36,
+          "m": "0/0/8/0",
+          "p": "0/0/0/0",
+          "figli": []
+         },
+         {
+          "tag": "div",
+          "cls": "flex align-items-center justify-content-end",
+          "id": null,
+          "x": 1066.83,
+          "y": 1331.91,
+          "w": 170.17,
+          "h": 60,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "label",
+            "cls": "btn btn-xs btn-default btn-link",
+            "id": null,
+            "x": 1066.83,
+            "y": 1345.91,
+            "w": 110.17,
+            "h": 24,
+            "m": "0/0/8/0",
+            "p": "2/0/2/0"
+           },
+           {
+            "tag": "button",
+            "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+            "id": "filtriricercamov",
+            "x": 1185,
+            "y": 1331.91,
+            "w": 52,
+            "h": 52,
+            "m": "0/0/8/8",
+            "p": "2/13.008/2/13.008"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 1391.91,
+      "w": 1164,
+      "h": 1,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "collapse",
+        "id": "collapseFilter",
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "row",
+          "id": null,
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "m": "0/-12/0/-12",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "div",
+            "cls": "col-xs-12",
+            "id": null,
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "m": "0/0/0/0",
+            "p": "0/12/0/12"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(3)": [
+   {
+    "tag": "div",
+    "cls": "row my-1 my-md-2",
+    "id": null,
+    "x": 85,
+    "y": 1400.91,
+    "w": 1164,
+    "h": 59.02,
+    "m": "8/-12/8/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 1400.91,
+      "w": 1164,
+      "h": 59.02,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "flex flex-column flex-md-row align-items-start align-items-md-center justify-content-start justify-content-md-between",
+        "id": null,
+        "x": 97,
+        "y": 1400.91,
+        "w": 1140,
+        "h": 59.02,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 97,
+          "y": 1408.41,
+          "w": 465.66,
+          "h": 44,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "block-xs me-3",
+            "id": null,
+            "x": 97,
+            "y": 1418.41,
+            "w": 182.48,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "flex align-items-center justify-content-sm-start",
+            "id": null,
+            "x": 295.48,
+            "y": 1408.41,
+            "w": 267.17,
+            "h": 44,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         },
+         {
+          "tag": "div",
+          "cls": "flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-start",
+          "id": null,
+          "x": 946.23,
+          "y": 1400.91,
+          "w": 290.77,
+          "h": 59.02,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "span",
+            "cls": "me-3",
+            "id": "lbl-page-res-01",
+            "x": 946.23,
+            "y": 1418.41,
+            "w": 144.67,
+            "h": 24,
+            "m": "0/16/0/0",
+            "p": "0/0/0/0"
+           },
+           {
+            "tag": "div",
+            "cls": "container-switch",
+            "id": null,
+            "x": 1106.91,
+            "y": 1400.91,
+            "w": 130.09,
+            "h": 59.02,
+            "m": "0/0/0/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "#tab-movimenti > .row:nth-child(5)": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 85,
+    "y": 1991.92,
+    "w": 1164,
+    "h": 56.84,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "div",
+      "cls": "col-xs-12",
+      "id": null,
+      "x": 85,
+      "y": 1991.92,
+      "w": 1164,
+      "h": 56.84,
+      "m": "0/0/0/0",
+      "p": "0/12/0/12",
+      "figli": [
+       {
+        "tag": "div",
+        "cls": "pagination-wrap",
+        "id": null,
+        "x": 97,
+        "y": 1991.92,
+        "w": 1140,
+        "h": 56.84,
+        "m": "0/0/0/0",
+        "p": "0/0/0/0",
+        "figli": [
+         {
+          "tag": "nav",
+          "cls": "text-center",
+          "id": null,
+          "x": 97,
+          "y": 1991.92,
+          "w": 1140,
+          "h": 56.84,
+          "m": "0/0/0/0",
+          "p": "0/0/0/0",
+          "figli": [
+           {
+            "tag": "ul",
+            "cls": "pagination",
+            "id": null,
+            "x": 531.2,
+            "y": 1999.92,
+            "w": 271.58,
+            "h": 34.84,
+            "m": "8/0/8/0",
+            "p": "0/0/0/0"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}
