@@ -3693,3 +3693,60 @@ portata da `component/card/reactive/basic/pre-gap`. Il `margin-bottom: 32` del `
 **esce** dal pannello e collassa con quello del `.panel` (16/24): il netto è 32, ed è il
 `paddingBottom` della colonna. `.row-fix` vale **−16 a xs, −24 da sm**, che col `mb-4 mb-sm-5`
 del blocco (24/32) dà **8 a tutte e quattro le bande**.
+
+## La campagna: puntini, frecce e slide (19/08) — e perché la superficie ha dovuto cambiare nodo
+
+Rilievi dell'utente, tre in fila: *«quando presente il carousel, siano presenti anche i dot di
+scorrimento, come da kit»*, *«se non è presente il carosello, non ci sono nemmeno le frecce»*,
+*«le slide vanno previste con gli slot come fatto per la hero»*. Tutte e tre chiuse sul set
+`banner-campagna` (3416:10480), **196 altezze ferme alla cifra**.
+
+Fatti del kit da non ri-derivare (`scratchpad/sonda-campaign.mjs`, landing × 4 bande): è la
+classe **`campaign-scroll`** a produrre **frecce e puntini insieme** — `pills-campaign-alfa-00`
+e `-02` non la portano e non hanno né gli uni né gli altri. `ul.slick-dots` è **assoluta**, larga
+quanto il pannello, alta **24**, con top = **fondo del pannello + 15**; `li` margine `0 8` (gap
+**16**); il `button` è una pillola alta **13,19** di raggio **13,2**, larga **28** per la slide
+corrente (fondo e bordo `#0047BB`) e **16** per le altre (fondo bianco, bordo `#909194`). Escono
+dal pannello perché `.campaign-alfa.campaign-scroll` ha `overflow: initial` (`core.css:6801`).
+
+> **Quando un pezzo deve uscire da un contenitore che DEVE ritagliare, non si toglie il ritaglio:
+> si sposta la superficie.** Il pannello ritaglia per gli angoli tondi dell'immagine e porta
+> l'ombra — e `clipsContent: false` renderebbe la propria ombra come se lo spread fosse 0 (difetto
+> già pagato su `login`). La variante è quindi diventata un **guscio** che non dipinge e non
+> ritaglia, con la ricetta della superficie spostata su un nodo `panel` interno e i puntini
+> `ABSOLUTE` con vincolo `MAX` fuori dal pannello. Scatola invariata su tutte e otto le varianti.
+> ⚠ Nello spostare la superficie va spostato anche il **padding**: lasciarlo sul guscio conserva
+> il totale e sposta di 4px il bordo dipinto — cioè un difetto che nessuna altezza vede.
+
+> **Sei varianti su otto avevano le frecce legate al booleano e due no.** L'incoerenza fra
+> fratelli, di nuovo, e senza bisogno del kit: erano proprio le due `md`, cioè la banda in cui le
+> frecce comparivano dove il kit non le ha.
+
+> **`createSlot()` va bene anche su un nodo annidato**: lo slot nasce come figlio del COMPONENT e
+> si sposta dentro il nodo che serve, poi gli si copiano layout e sizing del frame che sostituisce
+> e ci si travasano i figli — i `componentPropertyReferences` dei discendenti sopravvivono al
+> cambio di genitore. Resta il debito noto: una property `Slide` per variante, **otto** in tutto.
+
+## L'incoerenza fra fratelli, tre volte in un giro (19/08)
+
+Il rilevatore che non chiede il kit ha trovato, nello stesso giro, tre difetti indipendenti:
+
+- **`Card/simple/icon`**: dieci varianti su dodici hanno il frame `heading` in `HUG`, **due in
+  `FIXED`** — ed erano le due che il blocco «Domande frequenti» usa. Un wrapper ad altezza fissa
+  attorno a un TEXT ad altezza automatica è un difetto per costruzione: a md il titolo va su due
+  righe e **si sovrappone al paragrafo**, mentre il totale del blocco torna.
+- **`banner-campagna`**: sei varianti su otto legano le frecce a `has carousel`, due no.
+- **`Card/reactive/icon`**: la variante `basic` aveva `padding 16/16` dove il kit dichiara
+  `padding: 0` (`core.css:9048`).
+
+> **La ricetta di larghezza e la soglia di wrap sono due variabili, non una.**
+> `tech/grid/width/content/recipe/*` dice **quanto una cella può essere larga** (si lega a
+> `maxWidth`); `tech/grid/wrap/*` dice **quando la riga va a capo** (si lega a `minWidth`).
+> Coincidono da sm in su e divergono a xs: la ricetta lì vale `content/col-12` = 743, cioè il
+> tetto della banda, e come `minWidth` sfonderebbe il container fluido; la soglia vale
+> `content/col-6`, che impila lo stesso senza sbordare. È la regola del censimento delle ricette
+> («il valore xs di una variabile di wrap è sempre `content/col-6`») messa in forma di token.
+
+> **Un `col-*-push-N` su una riga simmetrica non chiede un offset: è un centraggio.** La terza
+> cella di una riga `col-sm-6` × 3, sola sulla sua linea, con `primaryAxisAlignItems: CENTER` e
+> `maxWidth` alla ricetta esce a `x = (720−348)/2 = 186`, che è il valore del kit al pixel.

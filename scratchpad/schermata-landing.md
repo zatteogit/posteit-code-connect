@@ -222,3 +222,77 @@ altezze restano a **539.659,4715** — cioè il cancello, giustamente, non si ac
 - Il `.btn-container` del kit ha `mt-2` sulle due card laterali e **niente** su quella di mezzo:
   8px che in Figma sono `paddingTop` 16 contro 8 sul `button-group`. A xs entrambe prendono
   `paddingBottom 8` (`.btn-container` margin-bottom, `core.css:12744`).
+
+## Il blocco 6 e la campagna (19/08) — tre difetti che il cancello delle altezze non vede
+
+Stesso giro, stessa firma del blocco 2: **checksum delle 196 altezze invariato — 539.659,4715
+prima e dopo** — e tre difetti veri chiusi. È il conto della direttiva dell'utente sul controllo
+visivo, in numeri.
+
+### 1. La griglia 4+3+2 di «Domande frequenti»
+
+Le tre `.row.equalize-group` erano `layoutMode: 'NONE'` con altezza FIXED e le nove celle posate
+in assoluto. A md le prime tre card della prima riga erano **248 dove il kit dà 278**, quindi il
+titolo su due righe **si sovrapponeva al paragrafo**; il totale del blocco tornava lo stesso.
+
+Ricostruite in `HORIZONTAL + WRAP` con celle `FILL`, `itemSpacing 24` (il gutter),
+`counterAxisSpacing` e `paddingBottom` legati a `component/card/row-group/margin-bottom`
+(16·24·24·24, `core.css:9030` e `:13156`), `primaryAxisAlignItems: CENTER`. Esito contro il kit
+alle quattro bande: righe **896/672/448 · 496/496/248 · 302/248/224 · 272/248/224**, pannelli
+**208 · 224 · 278/224/200 · 248/224/200**. Delta 0 dappertutto.
+
+> **Il `col-sm-push-3` non chiede un offset: lo fa il centraggio.** La terza cella della seconda
+> riga, sola sulla sua linea a sm, con `primaryAxisAlignItems: CENTER` e `maxWidth` alla ricetta
+> esce a `x = (720−348)/2 = 186` — esattamente il valore del kit. Un push di 3 colonne su una
+> riga da 6+6 *è* un centraggio.
+
+Cinque variabili nuove, e la distinzione che le tiene separate: **la ricetta di larghezza dice
+quanto una cella può essere larga** (`tech/grid/width/content/recipe/*`, legata a `maxWidth`),
+**la soglia di wrap dice quando la riga va a capo** (`tech/grid/wrap/*`, legata a `minWidth`).
+Non sono la stessa variabile: a xs la ricetta vale `content/col-12` = 743, cioè il tetto della
+banda, e come `minWidth` sfonderebbe il container fluido; la soglia vale `content/col-6`, che
+impila lo stesso senza sbordare. È la regola già scritta nel censimento delle ricette, in forma
+di token.
+
+> **Dieci varianti su dodici avevano il frame `heading` in `HUG` e due in `FIXED`** — e le due
+> erano esattamente quelle che questo blocco usa (`mode=icon center, CTA-on-title=false`). Un
+> wrapper ad altezza fissa attorno a un TEXT ad altezza automatica è un difetto per costruzione:
+> il testo cresce e il contenitore no. L'incoerenza fra fratelli l'ha nominato senza il kit.
+
+### 2. L'icona delle card: un'equivalente di libreria, dichiarata
+
+Il kit dà `ico-generic-document@2x.png` (documento azzurro con moneta) su cerchio pallido; in
+Figma c'era il **default** della property `Icon Type`, `Badge-80x80/Info/Prosegui in app`, cioè
+un telefono viola — remoto e legale, ma di un altro asset: il caso peggiore già documentato,
+perché passa ogni censimento sui legami. In libreria l'asset esatto non c'è; l'equivalente più
+vicina è **`Badge-80x80/Info/Carica documento · Grigio`**, ora su tutte e 72 le istanze
+(9 card × 4 bande × 2 pagine) col nome che lo dichiara. `Badge-80x80/Info/Documenti` è stata
+scartata: le sue quattro varianti portano un glifo di prodotto (wifi, fiamma, SIM, lampadina).
+
+> **Lo swap si porta dietro gli override del nodo che sostituisce — seconda volta in un
+> giorno.** Dopo lo scambio i badge rendevano **gialli**: 36 istanze su 36 avevano `fills`
+> ereditati dal badge precedente. `resetOverrides()` sull'istanza foglia, e poi il nome.
+
+### 3. La campagna: puntini, frecce, e la slide come SLOT
+
+Nel kit `campaign-scroll` produce **frecce e puntini insieme**, e le campagne senza quella
+classe (`pills-campaign-alfa-00` e `-02`) non hanno né gli uni né le altre. In Figma tutti e tre
+i blocchi avevano le frecce e nessuno i puntini.
+
+Misure dei puntini dal DOM (`scratchpad/sonda-campaign.mjs`, landing × 4 bande): `ul.slick-dots`
+assoluta larga quanto il pannello, alta **24**, top = **fondo del pannello + 15**, contenuto
+centrato; `li` con margine `0 8` (gap **16**); il `button` è una pillola **13,19** di altezza e
+raggio **13,2**, larga **28** per la slide corrente (fondo e bordo `#0047BB`) e **16** per le
+altre (fondo bianco, bordo `#909194`).
+
+Perché serve un guscio: i puntini stanno **fuori** dal pannello, e il pannello **deve** ritagliare
+(l'immagine ha gli angoli tondi) e ha l'ombra — e un frame con `clipsContent: false` rende la
+propria ombra come se lo spread fosse 0. Quindi la superficie è passata dalla variante a un nodo
+`panel` interno, e la variante è diventata un guscio che non dipinge e non ritaglia. Scatola
+invariata su tutte e otto le varianti.
+
+Legate le frecce al booleano: **sei varianti su otto l'avevano già**, le due `md` no — l'ennesima
+incoerenza fra fratelli, e la ragione per cui a md le frecce comparivano dove il kit non le ha.
+
+La slide è ora uno **SLOT `Slide`**, come nella hero. ⚠ Debito noto: `createSlot()` crea una
+property nuova per variante, quindi il set dichiara **otto** `Slide`.
