@@ -1,37 +1,37 @@
-import { chromium } from 'playwright-core';
-import fs from 'fs';
-const EXE='/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
-const mapping=JSON.parse(fs.readFileSync('scratchpad/mappa-render.json','utf8'));
-const b=await chromium.launch({executablePath:EXE,args:['--no-sandbox']});
-const ctx=await b.newContext({viewport:{width:1200,height:900}});
-const out={}; const fails=[];
-for(const [file,rel] of Object.entries(mapping)){
-  const pg=await ctx.newPage();
-  try{
-    const r=await pg.goto('http://localhost:8077/'+file,{waitUntil:'domcontentloaded'});
-    if(!r||!r.ok()) throw new Error('HTTP '+(r&&r.status()));
-    await pg.waitForTimeout(150);
-    out[rel]=await pg.evaluate(()=>{
-      const q=s=>document.querySelector(s), qa=s=>[...document.querySelectorAll(s)];
-      const cls=e=>e?(typeof e.className==='string'?e.className:''):null;
-      return {
-        bodyId: document.body.id, bodyCls: document.body.className,
-        skip: qa('#skiplink a').map(a=>({t:a.textContent.replace(/\s+/g,' ').trim(),href:a.getAttribute('href')})),
-        header: q('header')?{cls:cls(q('header')),stickyWrap:!!q('header .sticky-wrap'),sitesMenu:!!q('#content-sites-menu')}:null,
-        main: q('main')?{id:q('main').id,tabindex:q('main').getAttribute('tabindex')}:null,
-        contents: qa('main > .content, main > div.content').map(c=>({id:c.id,cls:cls(c),wraps:[...c.children].filter(x=>cls(x).includes('content-wrap')).length})),
-        asides: qa('aside').map(a=>({label:a.getAttribute('aria-labelledby'),cls:cls(a),inner:[...a.querySelectorAll('.content')].map(c=>c.id||cls(c))})),
-        offcanvasIds: qa('[id$="-side"], .offcanvas, [class*=offcanvas]').map(e=>e.id).filter(Boolean),
-        footer: q('footer')?{id:q('footer').id,cls:cls(q('footer'))}:null,
-        pills: qa('.main-pills-wrap').length,
-        pillsIn: qa('#content-main .main-pills-wrap').length,
-        wrapsInMain: q('#content-main')?[...q('#content-main').children].map(c=>cls(c)):null
-      };
-    });
-  }catch(e){ fails.push([rel,String(e.message)]); }
-  await pg.close();
+// Scheletro di pagina: header, main, footer, e il documento.
+import { readdirSync, existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { execFileSync, spawn } from 'node:child_process'
+import { INIT_EAGER, attendiImmagini } from '../tools/gate/eager.mjs'
+const ROOT = new URL('..', import.meta.url).pathname
+const KIT = join(ROOT, 'kit_posteit_current')
+const PORTA = 8331
+const chrome = () => { for (const d of readdirSync('/opt/pw-browsers')) for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) if (existsSync(c)) return c; throw new Error('x') }
+const righe = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n').map(r => r.split('\t'))
+const { chromium } = await import('playwright-core')
+const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
+await new Promise(r => setTimeout(r, 800))
+const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox'] })
+const out = {}
+for (const P of process.argv.slice(2)) {
+  const riga = righe.find(([n]) => n === P)
+  const slug = `__sk_${P.replace(/\//g, '_')}.html`
+  execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), riga[1], slug], { cwd: ROOT })
+  out[P] = {}
+  for (const L of [414, 768, 1024, 1334]) {
+    const pg = await b.newPage({ viewport: { width: L, height: 1000 } })
+    await pg.addInitScript(INIT_EAGER)
+    await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 60000 })
+    await attendiImmagini(pg)
+    out[P][L] = await pg.evaluate(() => {
+      const r = n => Math.round(n * 100) / 100
+      const g = e => getComputedStyle(e)
+      const doc = Math.max(...[...document.body.children].map(e => e.getBoundingClientRect().bottom + scrollY))
+      const d = e => e ? { h: r(e.getBoundingClientRect().height), y: r(e.getBoundingClientRect().top + scrollY), m: `${g(e).marginTop}/${g(e).marginBottom}`, p: `${g(e).paddingTop}/${g(e).paddingBottom}` } : null
+      return { doc: r(doc), figliBody: [...document.body.children].map(e => ({ t: e.tagName.toLowerCase() + '.' + (typeof e.className === 'string' ? e.className.slice(0, 24) : ''), ...d(e) })) }
+    })
+    await pg.close()
+  }
 }
-await b.close();
-fs.writeFileSync('scratchpad/scheletro.json',JSON.stringify(out,null,1));
-console.log('misurate',Object.keys(out).length,'fallite',fails.length);
-fails.forEach(f=>console.log('FALLITA',f[0],f[1]));
+await b.close(); srv.kill()
+console.log(JSON.stringify(out, null, 1))
