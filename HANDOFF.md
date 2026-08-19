@@ -39,6 +39,21 @@ Chiusa la **voce 1** delle aperte: la `row row-space row-fix row-group` del bloc
    override → conversione → rilettura pulita: gli override sopravvivono e il figlio di slot è
    rimovibile. Esito sul vivo: **685 istanze su 685** su `SLOT`, zero slot vuoti, le 20 firme
    identiche, 196 altezze a **delta 0**.
+1-ter. **I margini del button-group cambiano col breakpoint — in due modi** (rilievo
+   dell'utente). Misurati i 474 `.btn-container` del kit alle quattro larghezze
+   (`tools/gate/sonda_btn_container.mjs`, nuovo): il **`margin-bottom`** è responsive su
+   **420** e Figma lo modella già bene con `component/button/group/margin`; il
+   **`margin-top`** lo è su **18**, perché l'utility del consumatore può essere una rampa
+   (`mt-md-3` → 8/8/24/24, `mt-3 mt-md-4` → 24/24/32/32, `mt-2 m-sm-0` → 16/8/8/8,
+   `mt-n3 mt-sm-n4` → −8/−16/−16/−16). Join col lato Figma: 6 già corrette, **`gamma` e
+   `serv-online-pagamenti` a 24 costante** dove il kit dà 24/24/32/32 → corrette, **+8 a md e
+   lg**, 4 righe su 196 mosse e le 24 chiuse ferme.
+
+   > ⚠ **Restano 5 pagine dove Figma non ha un `button-group/default` in quella posizione**
+   > (`vol-01`, `login`, `conti`, `cerca-risultati-luoghi`): là il `.btn-container` è
+   > modellato altrimenti. Non è un difetto di geometria — `cerca-risultati-luoghi` è a Σ0 —
+   > ma è un'incoerenza di modellazione da guardare quando toccherà a quelle schermate.
+
 2. **La riga sciolta era l'alibi del difetto.** Il frame congelato distribuiva
    `24 + 407 + 32 + 383 + 32 + 359 + 8 = 1245` dove il kit fa
    `415 + 24 + 391 + 24 + 367 + 24 = 1245`: **stesso totale, ogni pezzo sbagliato**. Convertita,

@@ -3971,3 +3971,36 @@ property nuovo a ogni chiamata → **quattro** property `Bottoni` (stesso debito
 e `banner-campagna`); e `setProperties` su figli di slot **ereditati** è mutuamente esclusivo
 fra fratelli, quindi chi scriverà sulle 685 istanze deve **materializzare** il contenuto prima,
 o scrivere `characters` direttamente.
+
+## I margini del button-group cambiano col breakpoint — ma in due modi, e uno solo era da correggere (19/08)
+
+Rilievo dell'utente: *«mi pare di ricordare che i margini dei button group cambiano a seconda
+del breakpoint»*. Vero, e la misura separa due meccanismi che un rilevatore ingenuo somma.
+Strumento nuovo: `tools/gate/sonda_btn_container.mjs` (474 `.btn-container` × 4 larghezze).
+
+| | su 474 | portatore | stato |
+|---|---|---|---|
+| `margin-bottom` 8 a xs / 0 da sm (`core.css:12744`) | **420** | `component/button/group/margin`, **per modo** | già giusto |
+| `margin-top` = `8 + utility`, con utility che può essere una rampa | **18** | **letterale, per banda** | 2 sbagliati |
+
+Le rampe misurate: `mt-md-3` → **8/8/24/24** (a01 a02 a06 b01 b02 scheda-default vol-01 menu);
+`mt-3 mt-md-4` → **24/24/32/32** (assistenza-home gamma login serv-online-pagamenti);
+`mt-2 m-sm-0` → **16/8/8/8** (cerca-risultati-luoghi ×4); `mt-n3 mt-sm-n4` → **−8/−16/−16/−16**
+(conti). Join col lato Figma: 6 già corrette, **`gamma` e `serv-online-pagamenti` a 24 costante**
+dove il kit dà 24/24/32/32 — corrette, 4 righe su 196 mosse, le 24 chiuse ferme.
+
+> **Un rilevatore che somma due meccanismi in un flag booleano riporta il più frequente e
+> nasconde quello su cui puoi agire.** Il mio primo conteggio diceva «423 su 474 cambiano col
+> breakpoint»: vero, e inutile — quel numero è il `margin-bottom`, che cambia su quasi tutti
+> per una regola sola e che Figma modella già bene. La domanda che valeva era l'altra, e la
+> risposta è **18**. *Si separano i meccanismi prima di contare, non dopo.*
+
+> **Un letterale per banda non è sbagliato per principio: è sbagliato quando nessuno lo
+> controlla.** Ogni banda è un frame a sé, quindi quattro letterali esprimono qualunque rampa —
+> e infatti sei su otto `mt-md-3` erano già a 8/8/24/24. Il difetto è che **nessun cancello se
+> ne accorge**: un `mt-md-4` mancante costa 8px su due bande, cioè esattamente la taglia che
+> passa sotto ogni misura di pagina. Il controllo è il **join kit ⇄ Figma per banda**.
+
+> **E la domanda dell'utente era una previsione, non un ricordo da verificare.** Avevo appena
+> scritto 685 letterali dichiarandoli corretti perché il caso che avevo in mano (`mt-2`) era
+> costante. *Quando generalizzi da un caso, il campione è uno.*

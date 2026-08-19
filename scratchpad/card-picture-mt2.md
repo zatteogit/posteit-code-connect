@@ -230,3 +230,49 @@ muove.
   resti** del `panel-footer`, **685 istanze su 685** con contenitore `SLOT` e **nessuno slot
   vuoto**; le 20 firme di contenuto del censimento «prima» ritrovate identiche nel «dopo»,
   swap a `button/icon/on-light` e bottoni nascosti compresi.
+
+## 5. «Mi pare che i margini cambino col breakpoint» — sì, in due modi diversi (19/08)
+
+Rilievo dell'utente sul giro appena chiuso. Avevo scritto il `paddingTop` del `button-group`
+come **letterale**, e un letterale non sa esprimere una rampa: se l'utility del consumatore è
+responsive, il valore è sbagliato su qualche banda. Misurati tutti i **474 `.btn-container`**
+del kit alle quattro larghezze — `tools/gate/sonda_btn_container.mjs`, nuovo.
+
+La risposta è sì, e i due meccanismi vanno tenuti separati perché hanno portatori diversi:
+
+| | quanti su 474 | portatore in Figma | stato |
+|---|---|---|---|
+| **`margin-bottom`** — 8 a xs, 0 da sm (`core.css:12744`) | **420** | `component/button/group/margin`, variabile **per modo** | ✅ già giusto |
+| **`margin-top`** — `8 + utility`, e l'utility può essere una rampa | **18** | letterale, **per banda** (ogni banda è un frame a sé) | ⚠ 2 sbagliati |
+
+Le 18 rampe, per firma:
+
+```
+mt-md-3        →  8/8/24/24        a01 a02 a06 b01 b02 scheda-default vol-01 menu
+mt-3 mt-md-4   →  24/24/32/32      assistenza-home gamma login serv-online-pagamenti
+mt-2 m-sm-0    →  16/8/8/8         cerca-risultati-luoghi (×4)
+mt-n3 mt-sm-n4 →  -8/-16/-16/-16   conti
+```
+
+Join col lato Figma sulle 13 pagine coinvolte: **6 già corrette** (tutte le `mt-md-3`, che
+rendono 8/8/24/24), **2 sbagliate** — `gamma` e `serv-online-pagamenti` avevano **24 costante**
+dove il kit dà `24/24/32/32`, cioè **−8 a md e lg**. Corrette. Le altre 5 pagine non hanno
+un'istanza di `button-group/default` in quella posizione: là il `.btn-container` è modellato
+altrimenti, ed è un'incoerenza di modellazione da guardare quando toccherà a quelle schermate,
+non un difetto di geometria (`cerca-risultati-luoghi` è a Σ0).
+
+> **Il conteggio grezzo del rilevatore diceva 423 su 474 «cambiano», ed era vero e inutile.**
+> Quel numero è dominato dal `margin-bottom`, che cambia su *quasi tutti* per una regola sola
+> del kit — e che Figma modella già bene con una variabile per modo. La domanda che valeva era
+> l'altra, e vale **18**. *Un rilevatore che somma due meccanismi in un flag booleano riporta
+> il più frequente e nasconde quello su cui puoi agire: si separano prima di contare.*
+
+> **Un letterale per banda non è sbagliato per principio — è sbagliato quando nessuno lo
+> controlla.** In Figma ogni banda è un frame distinto, quindi quattro letterali esprimono
+> qualunque rampa. Il difetto non è la forma, è che **nessun cancello se ne accorge**: un
+> `mt-md-4` mancante costa 8px a due bande su quattro, cioè esattamente la taglia che passa
+> sotto ogni misura di pagina. Il controllo è il join kit ⇄ Figma per banda, e ora c'è lo
+> strumento per rifarlo.
+
+Cancello: **4 righe mosse su 196**, tutte e quattro volute (`gamma` e `serv-online-pagamenti`
+a md e lg, +8 ciascuna). Le 24 schermate chiuse ferme.
