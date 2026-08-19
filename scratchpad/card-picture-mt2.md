@@ -39,27 +39,82 @@ Sopra il bottone il kit somma **due margini che stanno su elementi diversi**:
 Uno scarto **costante su tre larghezze di colonna diverse e quattro bande** non è testo che
 va a capo: è una causa sola.
 
-### Il portatore: un `panel-footer` che nel kit esiste e in Figma mancava
+### Il portatore — e qui avevo sbagliato due volte
 
-I due slot ovvi erano occupati — `paddingTop` porta il margine del `.btn`, `paddingBottom`
-porta `component/button/group/margin` (8 a xs, 0 da sm). Sommarli su un nodo solo avrebbe
-reso illeggibile quale margine è quale. È il caso in cui *«due fratelli che chiedono inset
-diversi sono un wrapper mancante, non una ragione per arrendersi»*: nel kit quel wrapper ha
-un nome, `.panel-footer`.
+**Prima versione (sbagliata), tenuta perché la correzione è la lezione.** I due slot ovvi
+sembravano occupati — `paddingTop` porta il margine del `.btn`, `paddingBottom` porta
+`component/button/group/margin` — e ne avevo concluso che servisse *«il wrapper mancante:
+nel kit quel nodo ha un nome, `.panel-footer`»*. Ho quindi costruito un FRAME `panel-footer`
+dentro le due varianti di `Card/picture`, con `paddingTop` legato a `utility/spacing/2`.
 
-Costruito su **entrambe** le varianti (`mode=default`, `mode=center` — e gli include
-corrispondenti, `cards-picture-0N` e `cards-picture-center-01`, portano tutti e due il
-`mt-2`): FRAME verticale, `paddingTop` legato a **`utility/spacing/2`**, dentro il
-`button-group`. Il `paddingTop` del button-group è passato da `spacing/margin` (il semantico
-generico) a **`component/button/margin-top`**, che ha la stessa cifra e l'ancora giusta —
-così i due 8 si leggono come due margini distinti.
+Rilievo dell'utente: **«button container c'è come simbolo. Andrebbe fatto per bene, con gli
+slot»**. Ed è vero due volte.
 
-> ⚠ Gli include `cards-picture-stretch-*` e `-mosaic-*` **non** hanno `mt-2`. Sono altre
-> famiglie: la correzione non li tocca, e chi le modellerà non deve copiarla.
+1. **`button-group/default` (9187:14807) *è* `.btn-container`** — lo dice la sua stessa
+   descrizione. Avevo avvolto in un frame grezzo il componente che modella esattamente
+   l'elemento di cui stavo cercando il portatore.
+2. **La convenzione per quel margine esisteva già, ed era popolata.** Censite le **685**
+   istanze sulle pagine d'esempio, il `paddingTop` del gruppo vale:
 
-Consumatori censiti camminando i 196 frame (non con `getInstancesAsync`, che su alberi con
-SLOT sbaglia in entrambe le direzioni): **100 istanze, 4 pagine** — `landing` 9, `premium` 9,
-`myposte-index` 3, `scheda-default` 4, per banda.
+   | valore | istanze | lettura |
+   |---|---|---|
+   | 8 | 469 | solo il `margin-top` del `.btn` |
+   | **16** | **89** | + `mt-2` |
+   | 24 | 49 | + `mt-3` |
+   | 32 | 17 | + `mt-4` |
+   | 0 | 61 | utility che annulla |
+
+   Cioè quel campo porta **`8 + l'utility del consumatore`**, per istanza, e lo fa già in
+   624 casi su 685. La card doveva semplicemente valere **16**, come le altre 89.
+
+> **«I due slot sono occupati» era una conclusione sui campi, non sui valori.** Guardando
+> `paddingTop = spacing/margin = 8` sulla main ho letto «questo campo significa il margine
+> del `.btn`, quindi è pieno». Ma il default di un campo non è il suo contratto: bastava
+> chiedere **che cosa ci scrivono i consumatori**, e la risposta era una distribuzione su
+> cinque valori che nomina il contratto da sola. *Un campo con un default sensato e 216
+> override non è occupato: è parametrico.*
+
+> **E il wrapper non era neutro.** Aggiungeva un nodo a una main con 100 istanze per
+> ottenere lo stesso numero che un letterale già usato da 89 fratelli otteneva senza
+> aggiungere niente — cioè introduceva un'eccezione in una famiglia coerente. È il gemello
+> di *«prima di costruire un pezzo che manca, guarda se la famiglia ce l'ha già in un'altra
+> variante»*, applicato a un campo invece che a una variante.
+
+**Fatto**: wrapper rimosso da entrambe le varianti, `paddingTop` del `button-group` a **16**
+con la ragione nella descrizione del set. Il letterale è deliberato: CSS **somma** due
+margini che stanno su elementi diversi e Figma lega un solo carrier a `paddingTop`, quindi
+non esiste un token che dica il vero — inventarne uno chiamandolo `utility/spacing/3` (16)
+sarebbe un'ancora falsa, perché quel 16 non è `mt-3`.
+
+### I bottoni sono contenuto: lo SLOT
+
+Il censimento dice anche *perché* lo slot serve. Su 171 istanze di un quarto delle bande le
+firme distinte sono **20**: 1 o 2 bottoni, tre famiglie diverse (`button/default/on-light`,
+`button/text/default`, **`button/icon/on-light`**) ed etichette per pagina. Oggi i
+consumatori ci arrivavano **nascondendo** un figlio della main — che è esattamente la
+«macchina di INSTANCE_SWAP e segnaposto nascosti che sta forzando», cioè il segnale che un
+componente voleva uno slot.
+
+Convertito il frame `row` in **SLOT `Bottoni`** su tutte e quattro le varianti, copiando
+layout, sizing, padding e i legami (`spacing/gap/sm` su `itemSpacing` e `counterAxisSpacing`),
+con `minChildren: 1` e `displayEmptyByDefault: false`.
+
+> **La domanda che decideva il piano non era «lo slot è il modello giusto» ma «gli override
+> di 685 istanze sopravvivono alla conversione».** Non l'ho dedotta: prova di fattibilità
+> costruita da fuori — main finto, istanza, etichetta sovrascritta e secondo bottone
+> nascosto, conversione del frame in slot, rilettura **in chiamata pulita**. Sopravvivono
+> tutti e due, e in più il figlio di slot in un'istanza è **rimovibile** (quello ereditato
+> no), che è la prova che la pagina lo governa davvero. Materiale di prova cancellato.
+
+> ⚠ **Debito accettato, non nascosto**: `createSlot()` genera un id di property nuovo a ogni
+> chiamata, quindi il set dichiara **quattro** property `Bottoni`. Dal Plugin API non c'è
+> modo di condividerne una fra varianti costruite a mano — stesso debito già pagato su
+> `main-pills` e `banner-campagna`. A runtime non costa niente; costa in lettura.
+
+> ⚠ **E una fragilità da sapere**: `setProperties` su figli di slot **ereditati** è mutuamente
+> esclusivo fra fratelli (ogni chiamata scarta gli override degli altri). Finché una pagina
+> non materializza il proprio contenuto, le 685 istanze stanno su contenuto ereditato: chi ci
+> scriverà sopra deve materializzare prima, o scrivere `characters` direttamente.
 
 ## 2. La riga sciolta, e perché il difetto era invisibile
 
@@ -171,3 +226,7 @@ muove.
 - **Le 24 schermate chiuse: tutte ferme.**
 - Screenshot di `landing — lg` e `premium — sm`: nove card, bottoni presenti, altezze pari
   dentro ogni riga, settima card centrata a sm.
+- Dopo la correzione del portatore e la conversione a slot: **196 altezze a delta 0**, **zero
+  resti** del `panel-footer`, **685 istanze su 685** con contenitore `SLOT` e **nessuno slot
+  vuoto**; le 20 firme di contenuto del censimento «prima» ritrovate identiche nel «dopo»,
+  swap a `button/icon/on-light` e bottoni nascosti compresi.

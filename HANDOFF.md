@@ -21,11 +21,24 @@ Chiusa la **voce 1** delle aperte: la `row row-space row-fix row-group` del bloc
 
 1. **`Card/picture` era corta di 8 px a tutte e quattro le bande.** Il kit somma sopra il
    bottone **due** margini che stanno su elementi diversi — `mt-2` su `.btn-container` e
-   `margin-top: 8` sul `.btn` (`core.css:9118`) — e in Figma ce n'era uno solo. Costruito il
-   nodo **`panel-footer`** (che nel kit esiste e in Figma mancava) su entrambe le varianti, con
-   `paddingTop` legato a `utility/spacing/2`; il `paddingTop` del `button-group` è passato da
-   `spacing/margin` a **`component/button/margin-top`**, così i due 8 si leggono come due
-   margini distinti. 100 istanze su 4 pagine.
+   `margin-top: 8` sul `.btn` (`core.css:9118`) — e in Figma ce n'era uno solo. Ora il
+   `paddingTop` del `button-group` della card vale **16**, come le altre 89 istanze che
+   portano `mt-2`. 100 istanze su 4 pagine.
+
+   > ⚠ **Prima avevo costruito un wrapper `panel-footer`, ed era sbagliato** — l'ha detto
+   > l'utente: `button-group/default` **è** `.btn-container`, e avevo avvolto in un frame
+   > grezzo il componente che modella l'elemento di cui cercavo il portatore. Il censimento
+   > delle **685** istanze mostra che quel `paddingTop` porta già **`8 + l'utility del
+   > consumatore`** (8→469, 16→89, 24→49, 32→17, 0→61). Wrapper rimosso.
+
+1-bis. **`button-group/default` ha ora lo SLOT `Bottoni`** (direttiva dell'utente: *«andrebbe
+   fatto per bene, con gli slot»*). I due bottoni erano figli fissi di un frame `row` e i
+   consumatori ne **nascondevano** uno; il censimento dà **20 firme di contenuto distinte** su
+   171 istanze, con tre famiglie di bottone diverse. Convertito su tutte e quattro le varianti,
+   geometria identica. Prima di eseguire, **positive control**: main finto → istanza →
+   override → conversione → rilettura pulita: gli override sopravvivono e il figlio di slot è
+   rimovibile. Esito sul vivo: **685 istanze su 685** su `SLOT`, zero slot vuoti, le 20 firme
+   identiche, 196 altezze a **delta 0**.
 2. **La riga sciolta era l'alibi del difetto.** Il frame congelato distribuiva
    `24 + 407 + 32 + 383 + 32 + 359 + 8 = 1245` dove il kit fa
    `415 + 24 + 391 + 24 + 367 + 24 = 1245`: **stesso totale, ogni pezzo sbagliato**. Convertita,
@@ -68,7 +81,13 @@ una conversione strutturale e il difetto dominante era un'altra cosa. È la quar
    nessun nodo le referenzia. Erano orfane da prima del nono giro.
 3. **Il segnaposto del Banner Campaign Alfa** resta un buco di libreria dichiarato
    (`SEGNALAZIONE-LIBRARY.md`), come `ico-generic-document` (§8).
-4. **Residuo dichiarato, `landing — lg`**: due istanze di card su nove tengono la scatola
+4. **Due debiti sullo SLOT di `button-group/default`**, scritti nella descrizione del set:
+   `createSlot()` genera un id di property nuovo a ogni chiamata, quindi il set dichiara
+   **quattro** property `Bottoni` (stesso debito di `main-pills` e `banner-campagna`); e
+   `setProperties` su figli di slot **ereditati** è mutuamente esclusivo fra fratelli, quindi
+   chi scriverà sulle 685 istanze deve **materializzare** il contenuto prima, oppure scrivere
+   `characters` direttamente.
+5. **Residuo dichiarato, `landing — lg`**: due istanze di card su nove tengono la scatola
    vecchia (383 e 359) mentre il loro `wrap` — il nodo che dipinge — è 391 e 367, giusto, e
    `absoluteRenderBounds` coincide coi fratelli sani. Riga, colonna e pagina sono esatte e lo
    screenshot lo conferma; **nessuna delle sette leve le muove**.
