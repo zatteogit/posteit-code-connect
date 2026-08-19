@@ -479,3 +479,42 @@ al nome della cella.
 `#content-filter` è `.hidden-xs` (`bootstrap.css:6672`): a 414 il kit rende **0**. In Figma
 rendeva **157**. Spento, con la ragione nel nome — era il `+157` che compariva nel primo
 censimento dei blocchi e che avevo archiviato come «da capire».
+
+
+## La forma B del box-rack, costruita (19/08)
+
+Le due righe «Carta di debito» / «Carta di credito» di `conti` e `carte` — **16 istanze** —
+rendevano la **forma A** (icona 24, contenuto che riflette a 768) dove il kit dà la **forma B**.
+Costruito **`box-message/rack/payment-card`** (`14447:124455`, sezione Boxes di Containment) e
+sostituite tutte e sedici: **80 a xs e 96 da sm**, larghezze `390 · 720 · 458 · 655` su `carte`
+e `390 · 348 · 297 · 364` su `conti` — il kit al pixel su tutte e otto le bande. Σ `carte`
+647 → **530**, `conti` 644 → **608**; le altre 188 bande ferme.
+
+> **Non è un asse di `box-message/rack/custom`, ed è la misura a dirlo.** Le due forme
+> condividono solo `.box-rack`. A ha icona 24 e **riflette a 768** (`.flex-sm-row`); B ha icona
+> **48** e non riflette a nessuna banda — «è una forma piatta», verificato sui figli alle
+> quattro larghezze. Un asse `forma` su `custom` avrebbe fatto ereditare a B l'asse
+> `breakpoint`, che per B non fa niente: **una property che dichiara una responsività che il
+> componente non ha è peggio della sua assenza** (lezione di `button-group/default`, ripagata).
+
+> **Il footer torna al pixel senza scrivere un numero.** Il kit dà `.box-footer` **28 × 25,64**.
+> Il 25,64 è la line box del `.btn-link`, la costante già pagata su `.pagination-wrap` e
+> `.tile-wrap`. Il 28 esce da solo mettendo `link/default` in `HUG` con l'etichetta **vuota**:
+> icona 24 + il gap 4 del link. *Quando un numero cade da sé da una struttura giusta, è la
+> struttura a essere confermata — non il numero a essere azzeccato.*
+
+> **L'altezza non la detta il contenuto ma l'icona.** `.box-body` misura 48 con due righe e 24
+> con una, e la scatola resta 80/96 in tutti e due i casi perché a comandare è l'icona da 48.
+> Per questo la seconda riga è un BOOLEAN e non una variante.
+
+**Asset, e la cascata applicata alla lettera.** «Carta di credito» usa `Carte/Circuiti`
+`Type=Mastercard` dalla library esterna — **48×32, che è esattamente la misura resa dal kit**
+(`payments-mastercard@2x.png` è 106×72 e `img-responsive` lo porta a 48 di larghezza). «Carta
+di debito» no: `payments-bp` **in library non c'è** (cercata il 19/08; l'unica famiglia vicina
+porta i circuiti, non la carta BancoPosta), quindi è stato **aggiunto alla page `Asset`** come
+COMPONENT 48×32 più la scheda di catalogo nella forma delle altre.
+
+> **`addComponentProperty` per un INSTANCE_SWAP vuole l'id del NODO, non la key** — con la key
+> risponde *«Property value is incompatible with component property type»*, e la key c'era ed
+> era valida. È la stessa trappola già scritta per `setProperties` su `Icon Type`: vale per
+> tutte e due le API, e conviene provarle in una chiamata di diagnosi invece di dedurlo.
