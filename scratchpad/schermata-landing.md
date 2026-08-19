@@ -1,7 +1,7 @@
 # `landing` — ventitreesima schermata del ciclo
 
 Base: `tools/gate/classifica.py --form`. Kit `11528,94 · 7520 · 6341 · 6245`.
-Σ|Δ| **2770 → 104** (`+24 / +8 / −72 / +0`). `premium`, che condivide otto blocchi su
+Σ|Δ| **2770 → 8** (`+8 / +0 / +0 / +0`): sm, md e lg al pixel. `premium`, che condivide otto blocchi su
 dieci, è scesa **2772 → 522** senza un solo intervento suo.
 
 ## La misura di partenza era stale, e non di poco
@@ -103,3 +103,47 @@ sono i margini 8/8 del `.btn` attorno ai 52 del bottone.
 - ⚠ **La `row-group` del blocco 8 non è auto-layout**: 9 celle in assoluto dove il kit ha
   **tre** `.row.equalize-group`. Il margine dell'ultima riga di card è portato a mano
   dall'altezza del frame, col perché nel nome. Da rifare in tre righe `WRAP`.
+
+
+## Chiusa a Σ 8 — il blocco 6 e la sovrapposizione che l'auto-layout non sa fare
+
+`11536,98 · 7520 · 6341 · 6245` contro `11528,94 · 7520 · 6341 · 6245`. Le tre bande alte
+sono **esatte**; il residuo di xs è dichiarato sotto.
+
+Il blocco `content-multiwrap mode-dark` chiudeva due difetti insieme:
+
+- a **md** le tre righe di card non portavano il `margin-top` di `.row-space` (24), che a xs,
+  sm e lg c'era: **−24 × 3 = −72**, e il carrier era già `component/main/row-space/margin-top`
+  su tre righe su quattro bande;
+- a **xs e sm** il blocco era 16 e 8 px **troppo alto**, e la causa non è nel blocco: è il
+  `margin-top: -32` del `.content-multiwrap` che lo segue.
+
+> **Due margini adiacenti che si fondono con segno opposto possono dare una somma NEGATIVA, e
+> allora il kit fa sovrapporre i due blocchi.** `mb` 16·24·32·32 più `mt` −32 fa −16 · −8 · 0 ·
+> 0: a xs il secondo blocco comincia **16px prima** che il primo finisca. Non si vede, perché
+> quei 16px cadono nel padding inferiore del primo, che è vuoto — ma nel flusso contano.
+> L'auto-layout non sovrappone: l'unico posto dove metterlo è il padding del blocco che
+> precede, che si accorcia di altrettanto. Il token lo dice
+> (`component/main/multiwrap/padding-bottom-prima-di-multiwrap`, 32 · 32 · 48 · 48) e porta in
+> descrizione la verifica: `2108 · 1332 · 882 · 858`.
+
+## Cancello visivo — tre cose che nessuna altezza poteva vedere
+
+Blocchi 8×8 **41,9 / 34,7 / 29,7 / 27,1 %**. La percentuale è alta perché metà delle immagini
+di questa pagina in Figma sono equivalenti di libreria o segnaposto: serve a dire **dove**
+guardare, non a dare un voto. L'affiancamento a scala 1 ha nominato:
+
+- ✅ hero e `main-pills-lead` **identici al kit**, pillola compresa (fondo, raggio 128, padding
+  56/96, corpo del paragrafo);
+- ⬜ **le tre card `Card/reactive/icon` del blocco 2 hanno l'illustrazione SOPRA il titolo.**
+  Il kit dà `.cards-wrap.panel-wrap-pre > .picture-wrap` alto **160** con `margin-bottom: 24`
+  e l'immagine 160×160 centrata; la card Figma riserva **80** (un `picture-wrap` con dentro un
+  `Badge-80x80/Prodotti` invisibile) e l'illustrazione è un **vettore incollato** di 160,
+  fratello della card dentro un `col-sm-4` senza auto-layout, quindi copre il titolo per 56px.
+  Due difetti in uno: la scatola sbagliata **e** la violazione della regola «le illustrazioni
+  sono istanze di main remoti». Chiede un giro suo, perché la scatola sta dentro un'istanza e
+  non si scrive dall'esterno.
+- ⬜ **`campaign-alfa-00` mostra le frecce del carosello** che nel kit non ci sono (l'asse
+  `has carousel` accende `.atoms/carousel-arrows` **in flusso** a xs, e lì vale i `+4,01` che
+  restano su due blocchi: è l'unico residuo di altezza della schermata). L'immagine è
+  un'equivalente di libreria, dichiarata.

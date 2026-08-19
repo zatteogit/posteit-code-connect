@@ -1,24 +1,52 @@
 # Passaggio di consegne
 
-## Stato al 16/08 (settimo giro) — dove sei, e da dove riparti
+## Stato al 19/08 (ottavo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **534.566,4715**. **22 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **540.225,4715**. **23 schermate chiuse su 50**, tutte ferme.
+La tavola Figma `STATO — ciclo per schermata` è rigenerata (`tools/gate/tavola_stato.py`) e
+verificata: le quattro colonne sono alte **1484 = 53 × 28**, cioè nessuna è andata a capo.
 
-### Chiusa: `cerca-spedizioni` — Σ 2265,28 → **8,28**
+### Chiusa: `landing` — Σ 2770 → **8**
 
-Ventunesima schermata. **6427 · 4458 · 4422 · 4424** contro il kit, delta
-**−3,64 / −1,55 / −1,55 / −1,55**; blocchi 8×8 **19,64 / 13,61 / 11,15 / 9,87 %**. Diario:
-[`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
+Ventitreesima schermata. **11536,98 · 7520 · 6341 · 6245** contro il kit: **sm, md e lg al
+pixel**, +8 a xs con la causa scritta. `premium`, che condivide otto blocchi su dieci, è
+scesa da Σ 2772 a **574** senza un intervento suo. Diario:
+[`scratchpad/schermata-landing.md`](scratchpad/schermata-landing.md).
 
-Blocchi 1 e 4 a **delta zero**. I due residui hanno la causa scritta: il `text-field` rende
-92 dove il `.form-group` del kit misura 93 (blocco 2, ×2 a xs), e la card del blocco 3 e'
-208,55 nel kit contro 208 in Figma.
+Cancello: 172 bande su 196 ferme al primo giro; le 22 schermate già chiuse **tutte immobili**,
+`banner` compresa (il suo hero ha cambiato portatore e il totale non si è mosso di un pixel).
+Le uniche altre mosse sono `home` e `milano-cortina`, entrambe **sopra** il kit, dove il +16
+corretto dell'hero allontana il numero.
 
-**Le sei illustrazioni sono equivalenti di libreria** (direttiva utente): la mappatura sta in
-`SEGNALAZIONE-LIBRARY.md` §9 e nel nome di ogni nodo. Restano da chiedere alla library la
-famiglia `ico-cloud-*` vera, due varianti pubblicate con un nome di scarto e un «consegnato»
-generico che non sia il locker PuntoPoste.
+**Fatto**: `tone=lead` su `main-pills` (quinto valore, 20 varianti, 5 variabili e lo stile del
+paragrafo che il kit esclude dal `pop`); il **form del blocco 7 costruito** al posto del
+segnaposto (771 · 537 · 529 · 535); **sei blocchi su dieci** che non portavano il proprio
+`margin-bottom`; `component/abstract/hero/padding-bottom` = 53 sui sei main dell'hero.
+
+### Il prossimo lavoro
+
+`tools/gate/classifica.py --form` — la prima aperta della fascia col form è **`premium`**
+(Σ 574), che è già stata mezza chiusa di rimbalzo e ha gli stessi dieci blocchi di `landing`:
+è il giro più economico che ci sia.
+
+### Aperte, con la misura già fatta
+
+1. **Le card `Card/reactive/icon` del blocco 2 di `landing`**: l'illustrazione sta **sopra il
+   titolo**. Il kit dà `.picture-wrap` alto **160** con `margin-bottom: 24` e immagine
+   160×160; la card riserva **80** (un `Badge-80x80/Prodotti` invisibile) e l'illustrazione è
+   un **vettore incollato** fratello della card, che la copre per 56px. Due difetti in uno —
+   scatola sbagliata **e** violazione della regola «le illustrazioni sono istanze di main
+   remoti» — e la scatola sta dentro un'istanza, quindi non si scrive dall'esterno: chiede un
+   giro suo sulla famiglia.
+2. **`campaign-alfa-00` e `-02` rendono le frecce del carosello in flusso a xs**: +4,01
+   ciascuno, ed è l'unico residuo di altezza di `landing`. `has carousel` accende
+   `.atoms/carousel-arrows` dentro `content-wrap`; nel kit le frecce sono fuori flusso e la
+   card senza carosello non le ha affatto. La famiglia `banner-campagna` è condivisa da otto
+   pagine: va misurata prima di toccarla.
+3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
+   kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga di card è portato a mano
+   dall'altezza del frame, col perché scritto nel nome del nodo.
 
 ### Chiusa: `cerca` — Σ 16 → **0**
 

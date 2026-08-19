@@ -3358,3 +3358,71 @@ bande su 196 ferme. Dettaglio in
 > verticale, `FILL` è diventato «dividetevi l'altezza» e sono collassate a 20 ciascuna. Si
 > rimettono a `HUG` **dopo** lo spostamento — e il sintomo (lista a 100 invece di 184) è
 > abbastanza grosso da non sfuggire, il che è una fortuna, non un merito.
+
+## `landing` chiusa a Σ 8 (19/08) — e la misura di partenza era stale
+
+Ventitreesima schermata: **11536,98 · 7520 · 6341 · 6245**, sm·md·lg al pixel. `premium`, che
+condivide otto blocchi su dieci, è scesa da Σ 2772 a 574 senza un intervento suo. Dettaglio in
+[`scratchpad/schermata-landing.md`](scratchpad/schermata-landing.md).
+
+> **Un delta per blocco letto su geometria stantia non è una misura imprecisa: è una lista di
+> lavori che non esistono.** Il primo censimento dei dieci blocchi dava `cards-picture` **5151**
+> contro i 3659 del kit e `accordion` 486 contro 970; la seconda lettura, sugli stessi nodi,
+> dice **−16** e **0**. Nessuno dei tre lavori che avevo in testa era reale.
+> `absoluteBoundingBox` sul frame di pagina **non** ricalcola i discendenti, e la camminata si
+> ferma lì: il rilevatore che serve non è leggere meglio, è **scrivere e rileggere**.
+
+**Il difetto dominante era uno solo, ripetuto sei volte**: sei blocchi su dieci non portavano
+il proprio `margin-bottom` — hero (16 costante), `mb-4 mb-sm-5` (`utility/spacing/4-sm-5`), le
+tre `campaign-alfa` e `cards-picture` (`component/main/section/margin-bottom`).
+
+**`tone=lead` costruito su `main-pills`** (quinto valore, 20 varianti): `.main-pills-lead` è
+fondo `#F2F8FF`, raggio **8rem = 128** da sm e 8 a xs (`core.css:9652`, `:13451`), padding del
+wrap **56/96** da sm e 16 a xs (`:9659`, `:13456`), bordo **1px trasparente** (`-clear` azzera
+l'ombra e mette `border-color: transparent`, `:9541`: il bordo resta e vale 2px di scatola).
+
+> **Il `<p>` di `.main-pills-lead` non può aliasare `typography/body/size/large`.** Quella
+> rampa a lg va a 24/36 sotto `pop`, e il kit **esclude esplicitamente** `.main-pills-lead` dal
+> pop (`core.css:14419`). Il solo portatore piatto a 20 è il **primitivo**: è un caso in cui la
+> regola «fra i candidati vince il semantico» va disattesa, e la ragione va nella descrizione.
+
+> ⚠ **`setProperties({tone: …})` PERDE il contenuto dello SLOT quando la variante di arrivo ha
+> una property SLOT diversa.** La nota vecchia («non perde il contenuto») valeva fra toni che
+> condividono la property; le varianti costruite con `createSlot()` hanno un id di property
+> nuovo, e otto pillole si sono svuotate **senza errore**. Va salvato prima e riappeso dopo.
+
+> ⚠ **Il round-trip `primaryAxisSizingMode` FIXED→AUTO su un'ISTANZA cancella i suoi
+> `boundVariables` di padding.** Serve a sciogliere la geometria stantia, non dà errore, e la
+> rilettura subito dopo mostra l'altezza giusta: il legame sparisce in silenzio. Su `landing`
+> ha tolto `component/main/section/margin-bottom` da due blocchi; su `premium`, che non era
+> nella passata, i legami sono intatti — ed è la **differenza fra i due** che l'ha nominato.
+
+> **Un'istanza con `primaryAxisSizingMode: FIXED` non segue il main.** I quattro hero di
+> `banner`, `landing`, `premium` e `milano-cortina` avevano l'altezza congelata: il padding
+> nuovo sul main è arrivato come **campo** (53) e non come **scatola** (507). `home`, che non
+> era congelata, è cresciuta subito. *Quando una scrittura sul main arriva all'istanza come
+> campo ma non come scatola, il sospettato è il sizing.*
+
+> **Il kit ha DUE pattern di campo, e distano un pixel.** `text-field/text-field` modella
+> `.form-group.form-group-abs` (label flottante, fuori flusso): `28 + 40 + 24 = 92`. Il
+> `.form-group` **semplice** ha la label in flusso e `display: inline-block`, quindi in una
+> line box da **25**, e misura **93** (113 con la nota). Avevo messo il +1 sul set: ha **rotto
+> tre schermate chiuse** (`form-01`, `form-02`, `vol-01`) e migliorato `cerca-spedizioni`.
+> Revocato, e messo come override d'istanza dove il kit ha la label in flusso. *Un +1 che
+> migliora una schermata e ne peggiora tre non è un valore sbagliato: è un pattern non
+> distinto.*
+
+> **Due margini adiacenti che si fondono con segno opposto possono dare una somma NEGATIVA, e
+> allora il kit fa SOVRAPPORRE i due blocchi.** `.content-multiwrap` ha `margin-top: -32`: col
+> `margin-bottom` del blocco precedente (16·24·32·32) la somma è −16 · −8 · 0 · 0, e a xs il
+> secondo blocco comincia 16px prima che il primo finisca. Non si vede — quei 16px cadono nel
+> padding inferiore del primo, che è vuoto — ma nel flusso contano. L'auto-layout non
+> sovrappone: l'unico posto dove metterlo è il padding del blocco che precede, che si accorcia
+> di altrettanto (`component/main/multiwrap/padding-bottom-prima-di-multiwrap`).
+
+⚠ **Aperto, e nominato dal cancello visivo**: le tre card del blocco 2 hanno l'illustrazione
+**sopra il titolo**. Il kit dà `.picture-wrap` alto **160** con `margin-bottom: 24` e immagine
+160×160; la card Figma riserva **80** (un `Badge-80x80` invisibile) e l'illustrazione è un
+**vettore incollato** fratello della card, quindi la copre per 56px. Sono due difetti in uno —
+la scatola sbagliata e la violazione della regola «le illustrazioni sono istanze di main
+remoti» — e chiedono un giro loro, perché la scatola sta dentro un'istanza.

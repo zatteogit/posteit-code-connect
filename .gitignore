@@ -32,3 +32,8 @@ scratchpad/kit-render/
 # scaricati da `get_screenshot` per l'affiancamento a scala 1. Si rigenerano in una
 # chiamata e valgono solo per il giro in cui sono stati presi.
 scratchpad/figma-render/
+
+# I riquadri affiancati del cancello visivo sono PNG da decine di MB e si
+# rigenerano in un comando (`affianca.py`): nel repo restano i RAPPORTI .md,
+# che sono il verdetto, non l'immagine su cui si e' dato.
+scratchpad/gate-visivo/*/
