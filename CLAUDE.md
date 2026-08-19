@@ -4136,3 +4136,52 @@ pagine) in una passata, rilettura in call pulita a zero residui.
 > prevedibile: il testo è allineato a destra in una colonna che il contenuto non guida. È la
 > firma della classe «difetto che nessuna misura può trovare» — e infatti a nominarlo è stato
 > il cancello visivo, non un numero.
+
+## `home` aperta: i caroselli impilati, e i figli ereditati di uno slot (19/08)
+
+Σ **9923 → 4807** col solo blocco Notizie, chiuso a **delta 0 alle quattro bande**
+(645 · 605 · 699 · 627). Diario e tabella dei dieci blocchi in
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md). Cancello: 196 altezze,
+**195 ferme**, e il calo del totale coincide alla cifra con le quattro bande di `home`.
+
+> **Figma ha dieci blocchi dove il kit ne ha nove, e l'aritmetica della scomposizione lo
+> nomina prima di aprire un solo nodo.** Allineando i contributi (altezza + margine) blocco
+> per blocco, la somma torna alla cifra a tutte e quattro le bande — e due pezzi soli,
+> Notizie e `content-main`, spiegano l'89 % del delta a xs. Sono **gli stessi due**: nel kit
+> sono `slick-h-scroll`, cioe' caroselli che mostrano una riga sola e **ritagliano**; in
+> Figma sono righe `WRAP` che impilano tutto. *Un carosello modellato come griglia non e' un
+> difetto di valore: e' l'unico modello in cui l'altezza cresce col numero di elementi.*
+
+Fatti del kit da non ri-derivare (`.content.slick-h-scroll` di `home`): la distanza fra la
+pista e i puntini e' **15 costante** alle quattro bande — ed e' esattamente cio' che la
+descrizione di `.atoms/carousel-dots`, scritta per la campagna, gia' dichiarava; il
+`.btn-container` della CTA misura **44 a xs** (36 + il `margin-bottom: 8` che
+`core.css:12744` da' solo a xs, e che resta dentro la `col-xs-12` perche' galleggia) e 36
+altrove; la card e' `321×414 · 348×390 · 298×468 · 364×390` con gutter 24.
+
+> **Prima di scegliere la famiglia di un bottone, campiona la vernice.**
+> `.btn.btn-xs.btn-secondary` sembra la coppia che la lezione del ghost `CTA` manda su
+> `button/text/*`, e invece rende **fondo bianco, bordo 1px `#0047BB`, raggio 30**: e' un
+> `button/default/on-light` `Type=secondary`. Con la famiglia giusta la larghezza esce
+> **196 contro i 195,52 del kit**, con quella sbagliata 187.
+
+> **Una sonda scopata al blocco invece che all'elemento misura l'oggetto sbagliato senza
+> errore.** `.content.slick-h-scroll .btn` pescava i bottoni **dentro le card**, non la CTA
+> del blocco: due bottoni veri, due misure plausibili, nessun fallimento. Il discriminante
+> era `.btn-container-center`.
+
+### Tre trappole dello SLOT, tutte pagate in questo giro
+
+> **I figli EREDITATI di uno slot non si rimuovono, ma si spengono.** `remove()` su un
+> figlio ereditato non solleva e non fa niente — un ciclo con `try/catch` riporta
+> `tolti: 0` e passa per riuscito. `visible = false` invece attecchisce.
+
+> **E per rileggerli devi disattivare `skipInvisibleInstanceChildren`**: dopo averli spenti,
+> `slot.children` ne restituiva uno solo, e la lettura successiva ha creduto che il bottone
+> appena creato fosse sparito. E' la trappola nota, in forma peggiore: e' il tuo stesso
+> spegnimento a far sparire i nodi.
+
+> **Una scrittura dentro uno slot appena creato invalida i fratelli nella STESSA call.**
+> Creare l'istanza del gruppo e poi iterare `slot.children` fallisce con «Node not found»
+> sul primo figlio. La forma che funziona e' **clonare un gruppo gia' corretto**: il clone
+> porta con se' gli override, cioe' gli ereditati spenti e il bottone giusto.
