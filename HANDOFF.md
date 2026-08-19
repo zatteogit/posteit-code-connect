@@ -1,77 +1,85 @@
 # Passaggio di consegne
 
-## Stato al 19/08 (decimo giro) — dove sei, e da dove riparti
+## Stato al 19/08 (undicesimo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **544.939,5101**. **23 schermate chiuse su 50**, tutte ferme.
+checksum delle 196 altezze **546.185,0296**. **23 schermate chiuse su 50**, tutte ferme.
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot
+(quattro colonne a 1484, nessun a-capo) — la sezione era andata a margine **−140** perché il
+diario è cresciuto, ed è il gate di igiene ad averlo trovato.
 
-### `carte` e `conti`: il blocco Movimenti chiuso a −1,66 su otto bande
-
-Nel kit sono **la stessa pagina a meno di tre blocchi** (diff whitespace-insensitive):
-intestazione, «Operazioni veloci» e «Movimenti» sono lo stesso markup, con le stesse
-altezze. **Movimenti valeva il 78 %** del delta delle due pagine, e in Figma era modellato
-in **due modi diversi e incompleti in entrambi** — `nav + h2 + 5 Tile + pagination` su
-`carte`, `nav + box-rack + h2 + toolbar + filtri + tabella` su `conti`: l'unione dei due è
-il kit, l'intersezione quasi niente.
-
-| | prima | dopo |
+| | inizio giro | fine giro |
 |---|---|---|
-| `carte` | Σ 3085 | **Σ 592,47** |
-| `conti` | Σ 3594,45 | **Σ 797,53** |
-| le due insieme | 6679 | **1390** |
+| `carte` | Σ 592,47 | **Σ 198** |
+| `conti` | Σ 797,53 | **Σ 211,10** |
 
-**Il blocco Movimenti è a −1,66 su tutte e otto le bande**, e il residuo è nominato: 1,64
-dell'interno della nav-tabs e 0,02 della pillola del container-switch. Spec completa,
-misurata dal DOM su quattro bande, in
-[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+### Che cosa è stato fatto
 
-### Quattro cose che il giro ha insegnato, e che valgono oltre queste due pagine
+1. **La forma B del box-rack.** Le due righe «Carta di debito / Carta di credito» di `conti` e
+   `carte` — **16 istanze** — rendevano la forma A (icona 24, contenuto che riflette a 768) dove
+   il kit dà icona **48** e nessun riflusso. Nuovo componente `box-message/rack/payment-card`:
+   **80 a xs e 96 da sm**, larghezze esatte su tutte e otto le bande.
+2. **Il pannello di riepilogo.** `#content-main` rendeva un pannello di **login** — che era il
+   *default della main* `Box summary/Default family=rack-cyan`, la cui ancora è il riepilogo di
+   un **form**, non di un conto. Costruito `box-summary/riepilogo` (la forma C del censimento)
+   con i campi in uno **SLOT**, perché il numero cambia per pagina: `carte` 2 campi
+   (292 · 186 · 300 · 194), `conti` 4 in griglia 2×2 (462 · 274 · 282 · 282). Il kit al pixel.
+3. **`.label-like` è 14/24, non 14/20.** Il building block `.building-blocks/summary/field`
+   portava `body/small/regular`; lo stile giusto (`component/form/label`) esisteva già a 14/24 e
+   non lo consumava nessuno. La descrizione del set diceva **già** «label-like 14/24»: era il
+   valore a mentire, non la documentazione.
+4. **Due difetti che non muovono un pixel**, trovati affiancando a scala 1: la freccia d'azione
+   del tile di `bacheca` (uno slot `ABSOLUTE` **ignora** `counterAxisAlignItems` — il carrier è
+   `constraints.vertical`, e la mia prima diagnosi era sbagliata) e l'**iniziale del bollino
+   utente**, che era `A` dove il kit scrive `P` su tutte le pagine con header loggato.
 
-1. **Un tetto di profondità è un filtro che non si dichiara.** Il censimento di
-   `.building-blocks/tile/field` diceva «100 istanze, tutte su `carte`» e su quella riga
-   avevo corretto la **main**. Aveva `if (p > 14) return`, e su `bacheca` quelle istanze
-   stanno a **profondità 16**: `bacheca` è cresciuta di 34 a tutte e quattro le bande. La
-   correzione era sbagliata anche di **tier** — il block modella la `.form-group`, non il
-   `.tile-wrap`, che su `bacheca` è un frame autorato in pagina, quindi il padding si
-   applicava due volte. Ritirata dalla main, rimessa sulle 80 istanze di `carte`.
-2. **I 24 frame di pagina di MyPoste avevano `primaryAxisSizingMode: FIXED`**: dichiaravano
-   un'altezza senza seguire il contenuto, ed è per questo che il danno era invisibile.
-   Portati ad `AUTO`; guardia in `tools/gate/dump_altezze.js` (`ok: false` + elenco
-   `sbordi`).
-3. **`figma.createAutoLayout()` nasce con `clipsContent: true`** — rilievo dell'utente. 101
-   frame di riga e colonna ritagliavano, fra cui quello dei tile, che avrebbe tagliato le
-   loro ombre; nel kit ritagliano **solo `<main>` e `.slick-list`**. Da qui in avanti ogni
-   frame creato va dichiarato `clipsContent = false` salvo prova contraria.
-4. **Una descrizione può dichiarare un'ancora solo-demo, e nessuno la legge fino in fondo.**
-   `box-message/rack/custom` diceva *«Solo demo: nessuna pagina di produzione lo include»*, e
-   nel kit ci sono **quattro forme distinte** di `.box-rack` (misure in
-   `scratchpad/kit-misure-box-rack.md`).
+### Cose nuove nel file
+
+Componenti `box-message/rack/payment-card`, `box-summary/riepilogo`, `payments-bp` (page
+`Asset`). Variabili `utility/display/hidden-xs`, `utility/spacing/n3-sm-n4`,
+`component/tile/row/actions-padding-top`, `component/summary/bg/{width,height,offset-right,offset-bottom}`,
+`component/summary/riepilogo/{wrap,col-1,col-2}-width`,
+`component/summary/riepilogo-conti/{wrap-width,col-1-width,col-2-width,iban-buttons-gap}`.
+Asset caricati: `payments-bp`, `bg-conti`.
+
+### Sei cose che il giro ha insegnato
+
+1. **Un figlio `ABSOLUTE` ignora l'allineamento del genitore.** L'incoerenza fra fratelli ha
+   indicato il nodo giusto e io ho corretto la proprietà sbagliata: portare
+   `counterAxisAlignItems` a `MIN` non ha mosso la freccia di un pixel. *La prima proprietà
+   divergente che leggi non è per forza quella che rende — cambiala e guarda se qualcosa si muove.*
+2. **Quando ciò che cambia col breakpoint è un ALLINEAMENTO, il carrier per-modo è il padding.**
+   Né `constraints` né `layoutAlign` sono legabili a una variabile. E `STRETCH` è la scelta
+   sbagliata quando vuoi che il valore **non** si adatti: ricalcola `y` e altezza sul genitore.
+3. **Un figlio `ABSOLUTE` non si accorge che il genitore è cresciuto**, e col vincolo `MAX`
+   l'errore si propaga **identico a tutte le istanze**. Lo sfondo del riepilogo stava 92px sotto
+   il fondo, quindi ritagliato via, mentre il pannello misurava esattamente il kit.
+4. **In auto-layout un `itemSpacing` NEGATIVO è lecito**, ed è l'unica forma che un margine
+   negativo può assumere: un padding non può esserlo.
+5. **`addComponentProperty` per un INSTANCE_SWAP vuole l'id del NODO, non la key** — la stessa
+   trappola già scritta per `setProperties`, e la key era valida.
+6. **Un `setBoundVariable` che non attecchisce non lo dice.** Su una cella che aveva anche
+   `itemSpacing` legato nello stesso ciclo, il legame di `width` non è mai stato scritto: la
+   cella portava a ogni banda il numero di lg, e a lg il numero era giusto. *Dopo aver legato una
+   variabile, controlla che il LEGAME ci sia — non che il numero torni.*
 
 ### Il prossimo lavoro, in ordine
 
-1. **I blocchi per-pagina di `carte` e `conti`** — le misure kit-side sono già fatte:
-   `scratchpad/kit-misure-carte-blocchi-2-3-4.md` e
-   `scratchpad/kit-misure-conti-blocchi-2-3-4.md`. Fra i due, `carte` è più vicina
-   (Σ 592,47 contro 797,53).
-2. **L'asse `forma` su `box-message/rack/custom`.** Il set ora modella la **Forma A**
-   (informativo: icona 24, colonna a xs e riga da 768, footer con link testuale). Servono
-   almeno la **Forma B** (`py-3 py-sm-4`, icona `.icon-48`, contenuto **sempre** riga,
-   footer di sola icona: 80 a xs e 96 da sm — il salto è esattamente il padding-y 16→24),
-   che ha **4 istanze** su `conti` e `carte` nei blocchi `#content-main` e che oggi rende la
-   A; e da valutare le forme C e D. Tutte misurate.
-3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1
-   fanno 75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine che
-   hanno le tab.
-
-> ⚠ **Due movimenti dichiarati su schermate aperte**: `myposte-index` +9,44 (Σ 5150,56 →
-> 5160: ha una Forma A anche lei, e la correzione della main l'ha raggiunta) e le 4 istanze
-> di Forma B, che ora rendono la A — erano già sbagliate, perché la main non modellava
-> nemmeno loro.
+1. **Il +91,32 di `conti` a sm.** Il pannello ora è giusto (274 contro i 168 di prima), e quel
+   +91 **era già lì, mascherato**: è la firma già documentata di un difetto e una compensazione.
+   Va cercato negli altri blocchi di `conti` a sm.
+2. **I blocchi per-pagina residui di `carte`** (−79,68 / −34,25 / −23,43 / −60,68). Misure
+   kit-side già fatte in `scratchpad/kit-misure-carte-blocchi-2-3-4.md`; resta da confrontare la
+   riga meta della testata («BancoPosta online — Internet Banking / Ultimo accesso»), che in
+   Figma sta sopra l'h1 e nel kit accanto.
+3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1 fanno
+   75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine con le tab.
+4. **Le forme C e D del box-rack** restano da valutare (D è solo su `myposte-index`, raggio 16
+   da `myp.css`).
 
 > ⚠ **Buco di famiglia, dichiarato**: `button/icon/on-light` ha `Size = default` (52) e `xs`
-> (30); il kit chiede **36**, la taglia di `.btn-responsive`, che `button/default/on-light`
-> ha e la famiglia icon-only no. A xs e sm il bottone della toolbar è un'istanza
-> `Size=default` ridimensionata, con la ragione nel nome del nodo.
+> (30); il kit chiede **36**, la taglia di `.btn-responsive`, che `button/default/on-light` ha e
+> la famiglia icon-only no.
 
 ---
 

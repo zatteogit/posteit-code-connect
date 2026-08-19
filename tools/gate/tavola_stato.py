@@ -43,7 +43,7 @@ CHIUSE = {
 # il simbolo muto. Deve anche coincidere con la tavola sul canvas, che e' rigenerata
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
-IN_CORSO = {'carte'}
+IN_CORSO = {'carte', 'conti'}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {'menu': 'fuori dalla page'}
