@@ -227,3 +227,62 @@ bande ferme alla cifra**. `carte` scende da Σ 3085 a **Σ 1886**; `bacheca` com
 > «non lo sto misurando» — e costano l'una l'opposto dell'altra. A separarle non è
 > guardare meglio il numero: è un secondo rilevatore che non condivida la quantità col
 > primo.
+
+### 4. Le righe del blocco ricomposte coi margini del kit
+
+`#tab-movimenti` è ora un auto-layout verticale a gap 0 in cui **ogni riga porta il
+proprio `margin-top` come `paddingTop`** — i margini adiacenti in CSS collassano, quindi
+il valore da scrivere è il massimo dei due, non la somma:
+
+| riga | xs | sm | md | lg | da |
+|---|---|---|---|---|---|
+| nav-tabs | 8 / 8 | 8 / 16 | 8 / 16 | 8 / 16 | `margin-top` della `ul` + `margin-bottom` del container |
+| B toolbar | 4 | 16 | 16 | 16 | `my-1 mt-sm-3` |
+| C filtri | 4 | 4 | 8 | 8 | `my-1 my-md-2` |
+| D lista | 16 | 16 | 8 | 8 | `my-3 my-md-2` |
+| E paginazione | 16 | 16 | 8 | 8 | idem, collassato col precedente |
+
+E la riga E porta **`8 + 32 + 16,84`**: gli 8 del `margin` della `ul`, la voce, e poi 8 di
+margine + 6 di line box degli `li` inline-block + 2,84 di differenza fra la voce del kit
+(34,84) e quella di Figma (32) — i tre scarti già stabiliti su `bacheca`.
+
+Costruita anche la **riga B** con i suoi tre pezzi: `h2` (36, `margin-bottom` 8), la label
+`.btn.btn-xs.btn-default.btn-link` — testo **«Filtra» a xs** e «Filtri di ricerca» da sm,
+che nel kit sono `.visible-xs`/`.hidden-xs` — e il bottone
+`.btn-cta.btn-secondary.btn-responsive` con `042a-panorama-m`. La riga porta un
+`paddingBottom: 1`, che è il `.collapse` chiuso (il `min-height` di ogni `.col-*` di
+Bootstrap). Esce **49 · 61 · 77 · 77**, il kit al pixel.
+
+> ⚠ **Buco di famiglia, dichiarato**: `button/icon/on-light` ha `Size = default` (52) e
+> `xs` (30), e il kit qui chiede **36** — la taglia di `.btn-responsive`, che
+> `button/default/on-light` ha e la famiglia icon-only no. A xs e sm il bottone è quindi
+> un'istanza `Size=default` ridimensionata, **con la ragione scritta nel nome del nodo**.
+> La correzione giusta è un valore `Size` in più sul set, e va misurata sui suoi
+> consumatori.
+
+**Stato del blocco: −338,30 · −204,66 · −164,66 · −164,66**, ed è tutto nominato:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| riga A `box-rack` | 177,64 | 96 | 96 | 96 |
+| riga C filtri | 159,02 | 107,02 | 67,02 | 67,02 |
+| interno della nav-tabs | 1,64 | 1,64 | 1,64 | 1,64 |
+| **somma** | **338,30** | **204,66** | **164,66** | **164,66** |
+
+`carte` passa da **Σ 3085 a Σ 1482,67**.
+
+### Perché la riga A non è stata costruita in questo giro
+
+Il `box-rack` esiste già in Figma (`box-message/rack/custom`, `breakpoint = xs |
+sm-md-lg`) e `conti` ne ha un'istanza proprio in questo blocco — ma rende **64/72/64/64**
+dove il kit dà **80 · 80 · 80 · 161,64**, e le differenze stanno nella **struttura interna
+dell'istanza** (il wrap dell'icona è largo 64 dove il kit dà 28; i padding sono
+`8/16/8/0` e `4/16/4/0` dove il kit dà 16 su tutti e quattro i lati), che dall'esterno non
+si scrive. Va corretta la main, e la main ha **consumatori su tre pagine** (`index`,
+`conti`, `carte`): nessuna chiusa, quindi si può fare — ma chiede il suo censimento,
+perché i cinque consumatori potrebbero modellare `.box-rack` diversi.
+
+La riga C chiede invece di stabilire **quale famiglia modella `.container-switch`**: nel
+kit è `ul.list-inline-basic` con tre `label.switch.switch-round` da 35,03 × 35,02, e
+`.lever` in questo kit indica **due cose diverse** — il discriminante è l'antenato, non la
+classe. Sceglierla a occhio è il modo documentato di sbagliare famiglia.

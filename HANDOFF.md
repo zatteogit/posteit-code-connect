@@ -1,5 +1,82 @@
 # Passaggio di consegne
 
+## Stato al 19/08 (decimo giro) — dove sei, e da dove riparti
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **541.397,8311** (era 539.659,4715: la differenza è il difetto
+qui sotto, non lavoro). **22 schermate chiuse su 50** — una in meno di ieri, e la riga che
+se n'è andata è quella che conta.
+
+### Il fatto del giro: `bacheca` era dichiarata chiusa e non lo era
+
+I **24 frame di pagina della sezione MyPoste** (`index`, `profilo`, `bacheca`,
+`bacheca-messaggio`, `conti`, `carte`) hanno `primaryAxisSizingMode: FIXED`: dichiarano
+un'altezza e **non seguono il contenuto**. Gli altri 172 sono `AUTO`.
+
+| | Δ (contenuto − frame), prima della correzione |
+|---|---|
+| `bacheca`, quattro bande | **+32** ciascuna |
+| `carte` xs/sm/md/lg | +797 / +356 / +35 / +11 |
+| gli altri 16 | 0 |
+
+`bacheca` è a **Σ 136** (+34 costante alle quattro bande, dopo che la geometria si è
+assestata), non a Σ 0: il suo contenuto è più alto del suo box da sempre, e il confronto
+col kit leggeva il box. **Il +34 è costante su tutte e quattro le bande, quindi ha una
+causa sola**, ancora da trovare — è il primo lavoro di chi riprende, e costa poco.
+
+Portati tutti e 24 ad `AUTO`; **188 bande su 196 ferme alla cifra**. Guardia aggiunta a
+`tools/gate/dump_altezze.js`: il dump restituisce ora `ok: false` e l'elenco `sbordi` se
+un frame di pagina non contiene il proprio contenuto.
+
+### `carte` e `conti`, aperte insieme — Σ 3085 → 1482,67 la prima
+
+Nel kit sono **la stessa pagina a meno di tre blocchi** (verificato col diff
+whitespace-insensitive): intestazione, «Operazioni veloci» e «Movimenti» sono lo stesso
+markup. **Movimenti vale il 78 %** del delta delle due pagine.
+
+Chiusa la sua parte grossa, la lista dei cinque `.panel-tile`: **20 tile su 20 a delta 0
+alle quattro bande**, comprese le due andate a capo (la descrizione a xs, l'ATM a md).
+Fatte anche la riga toolbar (49 · 61 · 77 · 77, il kit al pixel), la riga della
+paginazione, quella dei tile e i margini della nav-tabs.
+
+**Residuo del blocco: −338,30 · −204,66 · −164,66 · −164,66, e ogni pixel ha un nome** —
+riga A (`box-rack` «Cerca operazioni») 177,64 · 96 · 96 · 96, riga C (filtri) 159,02 ·
+107,02 · 67,02 · 67,02, interno della nav-tabs 1,64.
+
+Spec completa del blocco, misurata dal DOM su quattro bande:
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+Misure kit-side dei blocchi **per-pagina** (quelli che le due pagine non condividono):
+`scratchpad/kit-misure-carte-blocchi-2-3-4.md` e
+`scratchpad/kit-misure-conti-blocchi-2-3-4.md`.
+
+### Il prossimo lavoro, in ordine
+
+1. **`bacheca`, il +34 costante** — una causa sola, quattro bande, schermata piccola.
+2. **Riga A di Movimenti**: il `box-rack` esiste (`box-message/rack/custom`, `breakpoint =
+   xs | sm-md-lg`) e rende 64/72/64/64 dove il kit dà 80 · 80 · 80 · 161,64. Le differenze
+   stanno nella **struttura interna dell'istanza** (wrap dell'icona 64 dove il kit dà 28,
+   padding `8/16/8/0` dove il kit dà 16 su quattro lati), che dall'esterno non si scrive:
+   va corretta la main, che ha consumatori su **tre pagine** (`index`, `conti`, `carte`) —
+   nessuna chiusa, quindi si può fare, ma prima il censimento, perché i cinque consumatori
+   potrebbero modellare `.box-rack` diversi.
+3. **Riga C di Movimenti**: chiede di stabilire **quale famiglia modella
+   `.container-switch`** (tre `label.switch.switch-round` da 35,03 × 35,02 dentro
+   `ul.list-inline-basic`). In questo kit `.lever` indica **due cose diverse** e il
+   discriminante è l'antenato: sceglierla a occhio è il modo documentato di sbagliare
+   famiglia. Candidati da misurare: `square-control`, `toggle/single/switch`,
+   `.atom/button-group/chip/single`.
+4. **Poi il blocco Movimenti si copia su `conti`**, che nel kit ce l'ha identico: lì è
+   modellato come `box-rack + toolbar + filtri + tabella` (una **tabella** dove il kit ha
+   cinque `.panel-tile`, e senza paginazione).
+5. Poi i blocchi per-pagina, con le misure già pronte nei due file qui sopra.
+
+> ⚠ **Buco di famiglia, dichiarato**: `button/icon/on-light` ha `Size = default` (52) e
+> `xs` (30); il kit chiede **36**, la taglia di `.btn-responsive`, che
+> `button/default/on-light` ha e la famiglia icon-only no. A xs e sm il bottone della
+> toolbar è un'istanza `Size=default` ridimensionata, con la ragione nel nome del nodo.
+
+---
+
 ## Stato al 19/08 (nono giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,

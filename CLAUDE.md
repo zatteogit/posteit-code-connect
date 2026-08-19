@@ -3864,3 +3864,72 @@ pagine. L'asset va sulla **main della slide**, col file per banda che il kit sce
 > nativamente **580×470** come `content-abstract-01`: il kit lo usa da 768 **fino a 1199** e lo
 > rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
 > sbaglia banda e misura insieme.
+
+## Il cancello misurava la scatola, non il contenuto (19/08, `carte` e `bacheca`)
+
+**24 frame di pagina su 196 — tutta la sezione MyPoste — avevano
+`primaryAxisSizingMode: FIXED`**: dichiaravano un'altezza e non seguivano il contenuto.
+Gli altri 172 erano `AUTO`. Rilevatore, una riga: la differenza fra il frame e il suo
+unico figlio. `bacheca` sbordava di **32 a tutte e quattro le bande** ed era **dichiarata
+chiusa a Σ 0**; `carte` fino a 797. Portati ad `AUTO`, base 539.659,4715 → **541.397,8311**
+con 188 bande ferme alla cifra. Guardia in `dump_altezze.js`: `ok: false` + elenco
+`sbordi` se un frame non contiene ciò che c'è dentro.
+
+> **Un cancello che non si muove ha due letture opposte** — «non è successo niente» e
+> «non lo sto misurando» — e portano ad azioni opposte. A separarle non è guardare meglio
+> il numero: è un **secondo rilevatore che non condivida la quantità col primo**. Qui il
+> primo misurava un'altezza dichiarata e il secondo una relazione (contenitore ⇄
+> contenuto), ed è per questo che ha funzionato.
+
+> **È la forma estrema del difetto del blocco 2 di `landing`** — «la misura di pagina è la
+> somma di ciò che i contenitori DICHIARANO» — ma un piano più su: qui il contenitore che
+> mentiva era **il frame di pagina**, cioè l'unità su cui il ciclo giudica *tutte* le
+> schermate. Un difetto nello strumento di misura non si vede misurando.
+
+> **Il +34 residuo di `bacheca` è costante sulle quattro bande, quindi ha una causa
+> sola.** Un delta che non cambia col breakpoint non è la somma di difetti responsivi: è
+> un pezzo di altezza aggiunto sempre. Costa poco trovarlo, e va trovato prima di
+> rimetterla fra le chiuse.
+
+### `carte` ⇄ `conti`: lo stesso blocco modellato in due modi, e nessuno giusto
+
+Nel kit le due pagine sono **la stessa pagina a meno di tre blocchi** (diff
+whitespace-insensitive): intestazione, «Operazioni veloci» e «Movimenti» sono lo stesso
+markup, con le stesse altezze. In Figma «Movimenti» era `nav + h2 + 5 Tile + pagination`
+su `carte` e `nav + box-rack + h2 + toolbar + filtri + tabella` su `conti` — **l'unione
+dei due è il kit, l'intersezione è quasi niente**. Nessuna delle due pagine, presa da
+sola, dice che l'altra esiste.
+
+**Fatti del kit da non ri-derivare** (spec completa in `scratchpad/schermata-carte.md`):
+`#tab-movimenti` ha cinque righe con margini `my-1 mt-sm-3`, `my-1 my-md-2`, `my-3
+my-md-2`, e l'aritmetica torna **coi margini adiacenti che collassano**, non sommati; la
+riga della nav-tabs è `8` (margin-top della `ul`, che esce dal container senza padding) +
+75,64 + `8/16`; il `.pagination-wrap` è **56,84** = 8 + 34,84 + 8 + 6 di line box degli
+`li` inline-block; il `.tile-wrap` è **69** = 8 + 25 + 4 + 24 + 8.
+
+- **`.building-blocks/tile/field` rendeva 46 dove il kit dà 69**, e il censimento ha
+  deciso il tier: **100 istanze, tutte su `carte`** — il raggio d'azione coincideva con la
+  schermata, quindi correzione alla radice senza rischio. Label su
+  `component/form/label` (14/**24**, non `body/small/regular` 14/20), `paddingBottom: 1`
+  per la line box di uno `<span>` **inline** 14/24 dentro un blocco 16/24 (24,75 → 25),
+  `itemSpacing` 4 (`.panel-tile .form-control-static { margin-top: .25rem }`,
+  `core.css:5761`), padding `8/0/8/0` del `.tile-wrap`.
+
+> **Uno slot che hugga trasforma il contenitore in un righello.** Corretti stili e padding,
+> i tile restavano corti di **24 esatti** — una riga di testo — solo dove la larghezza
+> avrebbe mandato a capo. Due cause in fila, e la prima nasconde la seconda: il TEXT era
+> `textAutoResize: 'WIDTH_AND_HEIGHT'`, che **ignora il `FILL`**; e sotto, lo **slot
+> `Value` era `HUG` sull'istanza** (`FILL` sulla main) e cresceva oltre la cella — 494
+> dentro un campo da 437. Nessuna lettura del singolo nodo lo dice: campo e testo sono
+> internamente coerenti tutti e due. Lo dice il confronto **fra il campo e il suo
+> contenuto**.
+
+> **Un punto di andata a capo non si azzecca col numero sbagliato.** Le due righe in più
+> del kit — la descrizione a xs, l'ATM a md — sono uscite da sole quando le larghezze sono
+> diventate quelle giuste: è una prova più forte dell'altezza, che si può indovinare.
+
+> **Il contenuto segnaposto viene da un'altra schermata, non dal nulla.** I cinque tile di
+> `carte` portavano «Denominazione fondo», «Valore quota», «BancoPosta MIX 3 — Classe A»:
+> il tile di un **fondo d'investimento**, con **cinque** campi dove il kit ne ha quattro.
+> Istanze sane, main vivi, legami a posto — nessun censimento strutturale lo vede, e
+> l'altezza lo vede solo di striscio (66 contro 69). Lo vede il testo.
