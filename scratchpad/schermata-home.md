@@ -320,7 +320,38 @@ Riparato (`(?:\\.|[^"\\])*` piu' lo scarto delle sequenze di escape), il kit a 4
 **Esito: `home` a Σ 0** — 6702,82 · 5236,53 · 5569,69 · 5138 contro 6702,80 · 5236,53 ·
 5569,69 · 5138, cioe' 0,03 di float su quattro bande. Dalla Σ 9923 di stamattina.
 
-## 10. Aperte, misurate
+## 10. Il cancello visivo: tre difetti a delta di altezza zero (19/08)
+
+Chiusa in altezza, la schermata e' stata affiancata al kit a scala 1 (`blocchi.py` +
+riquadri a 414). Le guardie di forma passano su **entrambi i lati**: il kit 50 pagine su 50
+senza varianza (`home`: 24 immagini e 9 blocchi a tutte e quattro le bande), Figma **9 blocchi
+e 18 immagini** a tutte e quattro. Il confronto ha trovato tre difetti che **non muovono un
+pixel di altezza**, e li ha trovati tutti e tre in un riquadro:
+
+1. **Le `content-heading` erano centrate a xs.** Il kit: `.content-heading { text-align:
+   center }` sotto 768 (`core.css:12874`), **ma** `.mosaic-content .content-heading` e
+   `.slick-h-scroll .content-heading` tornano a **`left` con `padding-right: 116px`**
+   (`:12877`) — e su `home` tutte e quattro portano anche l'utility `text-left text-sm-center`,
+   che vince. I 116px non sono decorativi: sono **il posto delle frecce**.
+2. **I puntini del carosello mosaic erano sette.** Erano il clone di quelli di Notizie, che ha
+   sette card; il mosaic ne ha **tre**.
+3. **Le frecce del carosello servizi non si vedevano.** ⚠ `figma.createAutoLayout()` crea un
+   frame con **`clipsContent: true`**, e le frecce di `carousel-servizi` sono `ABSOLUTE`
+   **sopra** la scatola del componente (stanno nella riga dell'intestazione, che e' il motivo
+   dei 116px). Dieci righe nuove per banda ritagliavano; nel kit `.row` e `.col-*` **non hanno
+   `overflow`** — misurato 282/282 e 403/403 l'08/08. Tolto il ritaglio da tutte tranne la
+   `slick-list (pista)`, che ritaglia per contratto.
+
+> **Un frame appena creato ritaglia, e il difetto che produce non e' il suo.** Le frecce
+> c'erano, erano visibili, erano al posto giusto (`y` 880 dentro la riga 857-925) — e non
+> renderizzavano. Il `clipsContent: true` di default e' la trappola gemella di quella gia'
+> scritta per lo SLOT («nasce con un fill BIANCO»): un valore di default sensato per un frame
+> di composizione e sbagliato per una `.row` di Bootstrap.
+
+Il diff a blocchi resta al **45 %** a xs, e non e' un voto: la pagina ha **18 riempimenti
+immagine**, quasi tutti segnaposto dichiarati, e ognuno accende la sua area intera.
+
+## 11. Aperte, misurate
 
 Σ **9923 → 0**. Resta una voce sola, e non muove pixel:
 
@@ -329,5 +360,14 @@ Riparato (`(?:\\.|[^"\\])*` piu' lo scarto delle sequenze di escape), il kit a 4
    `bt=0 bb=0` e `padding: 0`. Misurato, modellato nel `paddingBottom` della colonna col nome
    che lo dichiara, **non attribuito**.
 
-Restano da fare i due controlli che non sono di altezza: le **guardie di forma** (numero di
-blocchi `main > .content` e di immagini alle quattro bande) e l'**affiancamento a scala 1**.
+2. **La pista dei servizi parte 12px piu' a destra del kit.** Le voci sono larghe 119 in
+   entrambi, ma nel kit la prima sta a `x=0` — la `.slick-list` esce dal container a
+   sinistra — e in Figma al bordo del contenuto. E' una proprieta' di `carousel-servizi`,
+   condivisa con `myposte-index`, `conti` e `carte`: si tocca in un giro suo.
+3. **Le `content-heading` centrate a xs non sono solo di `home`.** Un censimento parziale (5
+   sezioni su 15) trova `appuntamenti-home` 1, `landing` 3, `premium` 3, `brand` 5. Ma la
+   regola **non e' universale**: il kit usa sei combinazioni di classe diverse
+   (`content-heading` nuda 65 volte, `text-left text-sm-center` 20, `text-center` 16, …), e a
+   xs la base e' `center`. Va misurato per intestazione, non asserito per famiglia.
+
+Le guardie di forma e l'affiancamento a scala 1 sono **passati** (§10).

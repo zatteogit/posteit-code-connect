@@ -4283,3 +4283,32 @@ DOM del kit **non occupava nessuna riga**. Il kit scrive, una volta sola in tutt
 ⚠ **Corollario sul protocollo**: quando una schermata resta a un residuo **tondo** (44, non
 44,02 con la virgola dei float), il primo sospettato non e' il contenuto: e' la catena che
 produce il numero del kit. Il controllo costa una riga — leggere l'HTML assemblato.
+
+## Un frame appena creato RITAGLIA (19/08, cancello visivo di `home`)
+
+`home` chiusa anche sul lato visivo. Guardie di forma passate su **entrambi** i lati — il kit
+50 pagine su 50 senza varianza (`home`: 24 immagini e 9 blocchi alle quattro bande), Figma 9
+blocchi e 18 immagini alle quattro. L'affiancamento a scala 1 ha trovato **tre difetti a delta
+di altezza zero**, tutti nello stesso riquadro.
+
+> ⚠ **`figma.createAutoLayout()` crea un frame con `clipsContent: true`.** Le frecce di
+> `carousel-servizi` sono `ABSOLUTE` **sopra** la scatola del componente — stanno nella riga
+> dell'intestazione — ed erano visibili, al posto giusto (`y` 880 dentro la riga 857-925) e
+> **non renderizzavano**: le tagliava la riga che le conteneva. Nel kit `.row` e `.col-*` non
+> hanno `overflow` (282/282 e 403/403, misurato l'08/08). E' la trappola gemella di «uno SLOT
+> appena creato nasce con un fill BIANCO»: un default sensato per un frame di composizione e
+> sbagliato per una `.row` di Bootstrap. *Dopo ogni `createAutoLayout` che modella una riga o
+> una colonna, spegni il ritaglio.*
+
+Fatti del kit da non ri-derivare: sotto 768 `.content-heading` e' **`text-align: center`**
+(`core.css:12874`), **ma** `.mosaic-content .content-heading` e `.slick-h-scroll
+.content-heading` tornano a **`left` con `padding-right: 116px`** (`:12877`) — e i 116 non sono
+decorativi, sono **il posto delle frecce**. Sopra tutto questo vince l'utility `text-left
+text-sm-center`, che su `home` sta su tutte e quattro le intestazioni. ⚠ La regola **non e'
+universale**: nel kit convivono sei combinazioni di classe (`content-heading` nuda 65 volte,
+`text-left text-sm-center` 20, `text-center` 16, …), quindi l'allineamento si misura **per
+intestazione**, mai per famiglia.
+
+> **Il diff a blocchi resta al 45 % su una schermata chiusa al pixel**, e va detto ogni volta:
+> `home` ha **18 riempimenti immagine**, quasi tutti segnaposto dichiarati, e ognuno accende
+> la propria area intera. *La percentuale dice dove guardare, non quanto sei lontano.*
