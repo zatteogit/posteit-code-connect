@@ -819,3 +819,31 @@ dell'ultimo accesso sono il `paddingTop` delle due colonne nella sola variante `
 **Stato**: `carte` **5,45**, `conti` **44,68** (−22,66 · +7,34 · +7,34 · +7,34). Il +7,34
 uniforme su tre bande e' una causa sola, e la differenza con `carte` (che sulle stesse tre
 bande sta a −0,66) e' **esattamente 8**.
+
+## `paragraphSpacing` è 8 di default, e un `<br>` non è un paragrafo (19/08)
+
+Chiuso il residuo dichiarato «`conti` box-message +8 uniforme (metriche del corsivo)»: la
+causa non era il corsivo. Il `<p>` del messaggio ha un `<br>` in mezzo, che in Figma diventa
+`\n` — cioè un **paragrafo nuovo** — e `paragraphSpacing` vale **8** per default. Il testo
+rendeva `n×24 + 8` invece di `n×24`: 176 · 80 · 80 · 56 contro i 168 · 72 · 72 · 48 del kit.
+
+> **La firma è aritmetica, e si legge senza il kit**: un testo con interlinea 24 la cui
+> altezza non è multipla di 24 ha un paragrafo di troppo. Il `+8` era archiviato da giorni
+> come «metriche del corsivo», che è una spiegazione plausibile e non produce nessun numero.
+
+> ⚠ **`paragraphSpacing` non si scrive su un TEXT dentro un'istanza, e la rilettura mente.**
+> Scritto `0`, la proprietà *rileggeva* 0 nella stessa call e nelle successive — e il render
+> restava a 56. Il valore vero (8) è emerso solo **riscrivendo i `characters`**: dopo la
+> riscrittura la proprietà dichiara 8, e a quel punto la scrittura a 0 attecchisce. Il
+> round-trip `8 → 0` da solo non basta, e nemmeno il toggle di `visible` o il
+> `counterAxisSizingMode` del genitore — le due leve che sbloccano la geometria stantia. *Non
+> era geometria stantia: era una scrittura che non arrivava e una lettura che la confermava.*
+> Ricetta: leggere i segmenti, riscrivere i `characters`, ripristinare i segmenti, poi `ps = 0`.
+
+Corretto anche il **main**: sette varianti di `box-message/default/medium` avevano `ps = 8`
+sul TEXT `Message`. Lì è inerte (nessuna ha un `\n`), quindi le 19 varianti non si muovono di
+un pixel — ma è la ragione per cui ogni consumatore che ci mette un `<br>` eredita il difetto.
+
+**Stato**: `conti` 44,68 → **32,64**, e le tre bande da sm sono a **−0,66**, cioè il residuo
+di float già argomentato. Resta `conti` a xs, **−30,66**, tutto nel blocco «Riepilogo conto»
+(Figma 656 contro i 686 del kit).
