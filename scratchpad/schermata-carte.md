@@ -622,3 +622,48 @@ esatte al centesimo, Σ `conti` **592 → 211**.
 pannello ora è giusto (274 contro i 168 di prima): il +91 era già lì, mascherato da un pannello
 troppo corto. È la firma già documentata — *un difetto e una compensazione danno il numero
 giusto su un elemento e sbagliato sull'altro* — e va cercato negli altri blocchi di `conti` a sm.
+
+
+## Il ritaglio sui filtri e il colore della paginazione (19/08, rilievi dell'utente)
+
+Due cose che nessun cancello di altezza poteva vedere, e la prima ha corretto anche un numero.
+
+### `clipsContent` sui filtri iniziali
+
+Censimento col criterio dello SLOT — *entrando in un'ISTANZA il contenuto è del main, entrando
+in uno SLOT torna di pagina* — sui frame di `conti` e `carte`. Trovato `ul.list-inline-basic`
+che **ritaglia su tutte e otto le bande**: è la riga di chip del selettore conto, cioè
+esattamente i «filtri iniziali». Nel kit `.list-inline-basic` (`core.css:10781`) dichiara
+padding, margin e `list-style` e **nessun `overflow`**: non ritaglia.
+
+Spenti con la guardia già in uso — *solo dove nessun discendente sborda davvero* — e la guardia
+ha lavorato: ha **tenuto** il `slick-h-scroll` di `carte` a xs (che nel kit ritaglia davvero) e
+la cella che ospita la nota di lacuna, larga 675 e invisibile.
+
+> **Il ritaglio non era solo un difetto visivo: valeva 76px su `conti` a xs.** Tolto, la riga
+> dei chip è tornata alla sua altezza vera e la schermata è passata da Σ 109 a **56,25**. È il
+> gemello della lezione già scritta sui frame di pagina congelati: *un contenitore che nasconde
+> il proprio contenuto fa mentire ogni misura che si fermi a lui.*
+
+### La paginazione: il numero attivo era scuro su blu
+
+Il kit dà la voce attiva **bianca su `#0047BB`** e le altre **`#46474A`**; Figma rendeva
+**tutte** `#1a1c1e`, quindi il «2» attivo era quasi invisibile sul blu.
+
+> **Il componente era giusto e l'istanza no, ma NON per un override che `overrides` elenchi.**
+> `.atom/pagination/item` ha `state=active` con fondo `#0047bb` e testo legato a
+> `color/info/label/inverted`, e `state=default` legato a `color/neutral/30`: tutto corretto.
+> Sulle istanze `overrides` riportava solo `counterAxisSizingMode`/`primaryAxisSizingMode` — e
+> il testo era comunque `#1a1c1e`. La causa è che l'istanza porta un **legame diverso**:
+> `boundVariables.fills` puntava a `color/text/default` invece che alla variabile del main. *Un
+> legame sovrascritto non compare in `overrides`: si vede solo confrontando l'id della
+> variabile fra main e istanza.* Riallineate **56 voci su 8 bande**, ognuna alla variabile
+> della propria variante.
+
+E due differenze di contenuto trovate nello stesso ritaglio: le voci «Prima» e «Ultima» nel kit
+portano `class="hide"` (esistono nel markup e non si rendono), e il `<nav>` è `text-center`.
+Spente le prime, centrata la riga.
+
+⚠ Residuo nominato: `.pagination-wrap` rende **64,84** contro i **56,84** del kit a lg — 8px che
+non sono della paginazione (il blocco Movimenti resta a −1,66, quindi c'è una compensazione
+dentro lo stesso blocco).

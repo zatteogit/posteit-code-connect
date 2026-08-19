@@ -4046,3 +4046,37 @@ poteva vederlo.*
 per 3,3 MB, dopo `__render_*`, `__k1_/__k2_` e `__probe_*`. Ora e' in `.gitignore` con le altre
 cartelle di scatti. La regola resta quella gia' scritta li': **nel repo restano i RAPPORTI .md,
 che sono il verdetto, non l'immagine su cui si e' dato.**
+
+## Un legame sovrascritto non compare in `overrides` (19/08, la paginazione)
+
+Rilievo dell'utente. Il kit da' alla voce attiva della paginazione **bianco su `#0047BB`** e
+alle altre **`#46474A`**; Figma rendeva tutte `#1a1c1e`, quindi il numero attivo era quasi
+invisibile sul blu.
+
+> **Il componente era giusto e l'istanza no, e `overrides` diceva che non c'era nessun
+> override.** `.atom/pagination/item` ha `state=active` col testo legato a
+> `color/info/label/inverted` e `state=default` a `color/neutral/30`: corretti tutti e due.
+> Sulle istanze `overrides` elencava **solo** `counterAxisSizingMode` e `primaryAxisSizingMode`,
+> e il testo era comunque scuro. La causa: l'istanza porta un **legame diverso** —
+> `boundVariables.fills` puntava a `color/text/default`. *Un legame sovrascritto non compare
+> nell'elenco degli override: si vede solo confrontando l'ID della variabile fra main e
+> istanza.* Riallineate 56 voci su 8 bande. Si aggiunge a `minWidth`/`maxWidth`, che
+> `overriddenFields` non elenca (13/08): **l'elenco degli override e' incompleto per piu' di
+> una classe di proprieta', e non lo dichiara.**
+
+**E il `clipsContent` valeva 76 pixel.** Censimento col criterio dello SLOT — *entrando in
+un'ISTANZA il contenuto e' del main, entrando in uno SLOT torna di pagina* — su `conti` e
+`carte`: `ul.list-inline-basic`, la riga di chip del selettore conto, **ritagliava su tutte e
+otto le bande**, dove il kit (`core.css:10781`) non dichiara nessun `overflow`. Tolto con la
+guardia «solo dove nessun discendente sborda davvero» (che ha correttamente **tenuto** il
+`slick-h-scroll`, il quale nel kit ritaglia), `conti` e' passata da Σ 109 a **56,25**.
+
+> *Un contenitore che nasconde il proprio contenuto fa mentire ogni misura che si fermi a lui* —
+> stessa forma dei 24 frame di pagina congelati, un tier piu' giu'.
+
+**Il confronto fra ALTEZZE DI BLOCCO e' sbagliato, e per un giro mi ha mandato dietro difetti
+inesistenti.** In Figma il margine fra due blocchi vive dentro il `padding` del blocco che
+precede; nel kit e' un margine, quindi fuori dal border box. La quantita' confrontabile e'
+**`h + gap`**, non `h`. Con quella, «Operazioni veloci» e «Messaggio di errore» — che
+sembravano +32 — risultano esatti. La prova che la scomposizione e' giusta e' che **la somma
+dei delta per blocco torna alla cifra col delta di pagina** su tutte e otto le bande.
