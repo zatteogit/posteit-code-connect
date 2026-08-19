@@ -904,10 +904,76 @@ disinstalla ciò che non trova più**, quindi cancellare un file dal repo lascia
 snippet vivo in Dev Mode. È il modo in cui questo lavoro produce orfani dal lato
 pubblicato, e va fatto nello stesso passaggio.
 
-**266 template** — 173 sulla libreria più 93 icone — con `tsc --noEmit`,
-`figma connect parse` e i tre controlli di accordo puliti, e **tutti e 255 i
-bersagli che risolvono sul file vivo**. Misurato il 14/08 (§8 per i comandi). I
-template **non sono mai stati pubblicati** con `send_code_connect_mappings`.
+**274 template** — 181 sulla libreria più 93 icone — con `tsc --noEmit`,
+`figma connect parse` e i tre controlli di accordo puliti, e **tutti e 274 i
+bersagli che risolvono sul file vivo**. Rimisurato il **19/08** (§8 per i
+comandi). I template **non sono mai stati pubblicati** con
+`send_code_connect_mappings`.
+
+⚠ **E non sono nemmeno pubblicati con `npx figma connect publish`**: l'ultima
+pubblicazione è del 14/08, quindi gli otto template nuovi e i tre aggiornati del
+19/08 **non si vedono in Dev Mode**. La pubblicazione è una decisione, non un
+passo del giro.
+
+#### Il riallineamento del 19/08 — quattro giorni di lavoro grafico, due gate rossi
+
+Il giro sulla struttura (`landing`, `premium`, piede, caroselli) ha spostato
+componenti sotto ai template, e i controlli di accordo l'hanno detto **prima**
+di qualunque lettura a mano:
+
+| gate | difetto |
+|---|---|
+| `check_template_props` | `banner-campagna` leggeva `title`, `lead`, `p`, `note`: quattro property **non più dichiarate**, i testi sono passati nel pannello |
+| `check_template_enums` | `main-pills` non mappava `tone=lead`, nato col blocco `landing`/`premium`: **rendeva `undefined`** |
+
+Chiusi tutti e due, più la copertura: **otto template nuovi** — i cinque
+componenti nati in questi giorni (`.building-blocks/campaign-slide`,
+`.building-blocks/hero-slide`, `.building-blocks/footer/accordion-item`,
+`.atom/carousel-dot`, `.atoms/carousel-dots`), i due SVG di card reattiva
+(`ico-cloud-lettera`, `ico-cloud-raccomandata`) — e **tre aggiornati**
+(`banner-campagna` e `.atoms/carousel-b` passati agli SLOT, `main-pills` col
+quarto tono).
+
+> **Il conteggio dei puntini era cablato e nessun gate poteva vederlo.**
+> `.atoms/carousel-b` risolveva **cinque** istanze a indice fisso (`dotAt(0..4)`):
+> un carosello con sei pannelli ne perdeva uno in silenzio, uno con tre emetteva
+> due `<li>` vuoti. Ora è lo SLOT `Dots`. Un numero cablato non è un errore di
+> valore — è un errore di *forma*, e i controlli di accordo confrontano i nomi
+> delle property, non quanti figli ti aspetti.
+
+> **Una property può smettere di fare qualcosa senza che niente diventi rosso.**
+> Su `hero-homepage` ho letto i `componentPropertyReferences` di tutte e sei le
+> varianti: gli unici riferimenti vivi sono `Slide` (e `Dots`, che è
+> dell'istanza annidata). `has-cta#3657:2`, `has-head-pill#3657:3` e i quattro
+> `Pillole#13004:*` **non pilotano più nessun layer** — i loro nodi sono passati
+> dentro `.building-blocks/hero-slide`. Il template continua a leggerli, quindi
+> `check_template_props` è verde; `check_template_props_unread` non li vede
+> perché sono letti. **Sono morti e nessuno dei tre gate può dirlo**: si trova
+> solo interrogando la coerenza fra property dichiarate e riferimenti vivi. Voce
+> Figma-side aperta: vanno rimosse dal set, e nello stesso passaggio dal
+> template.
+
+#### La copertura ora è un comando: `tools/copertura_cc.mjs`
+
+`dump_component_props_rest.mjs` legge **solo i bersagli che il codice cita**, e
+per costruzione non può accorgersi di un componente nuovo — che è il modo in cui
+la copertura si perde. Il censimento del 14/08 era stato fatto a mano; ora è
+
+```
+FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs [fileKey]
+```
+
+Cammina ogni page con `/v1/files/:key/nodes?ids=<pageId>` **senza `depth`** (con
+`depth=6` il censimento del 14/08 perdeva nove componenti annidati, e non
+falliva: rispondeva un numero plausibile), si rifiuta se una page non torna, e
+scrive `scratchpad/copertura-cc.json` con l'ora. Prima corsa del 19/08: **186
+componenti e set vivi, 12 scoperti, 0 orfani**; dopo il giro restano i **5 su
+`.backup`**, che sono morti con la page.
+
+> ⚠ **Una fotografia di un file che qualcun altro sta scrivendo non è un
+> censimento.** Questo giro è stato fatto mentre un altro agente disegnava nel
+> file: i numeri valgono per l'ora stampata nel JSON, e vanno riletti prima di
+> concludere che manchi qualcosa.
 
 La page **Pagine** per scelta non diventa Code Connect: quegli elementi sono
 composizioni, non componenti, e in Figma sono diventati frame — la conversione è
@@ -1469,6 +1535,7 @@ npx figma connect parse
 node tools/check_template_props.mjs scratchpad/component-props.json
 node tools/check_template_enums.mjs
 node tools/check_template_props_unread.mjs             # censimento, non cancello
+FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs        # componenti vivi senza template
 ```
 
 I primi due comandi guardano la **forma** del codice; gli ultimi tre il suo **accordo con
@@ -1479,6 +1546,7 @@ Figma**, e ognuno vede un difetto che gli altri non vedono:
 | `check_template_props` | property **lette e non dichiarate** | `undefined` → markup rotto |
 | `check_template_enums` | valori di variante **non mappati**, chiavi **morte**, metodo sbagliato per il tipo | `undefined` → markup mutilato, **in silenzio** |
 | `check_template_props_unread` | property **dichiarate e mai lette** | non fallisce affatto: il codice ignora una capacità del componente |
+| `copertura_cc` | componenti **vivi senza template**, e template senza componente | non fallisce affatto: i primi quattro guardano solo ciò che il codice cita già |
 
 Il secondo termine del confronto sta in Figma, quindi il dump va **rigenerato prima** di
 ogni giro. Dal 14/08 lo fa `tools/dump_component_props_rest.mjs` via REST (serve un token di

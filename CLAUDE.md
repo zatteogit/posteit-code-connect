@@ -3871,3 +3871,37 @@ pagine. L'asset va sulla **main della slide**, col file per banda che il kit sce
 > nativamente **580×470** come `content-abstract-01`: il kit lo usa da 768 **fino a 1199** e lo
 > rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
 > sbaglia banda e misura insieme.
+
+## Code Connect: i gate vedono il drift, non il buco (19/08)
+
+Riallineamento dopo quattro giorni di lavoro grafico altrui: **274 template**, cinque
+controlli verdi, otto template nuovi e tre aggiornati. Dettaglio e comandi in `HANDOFF.md`
+§«Code Connect».
+
+> **Un controllo che legge solo ciò che il codice cita non può accorgersi di un componente
+> NUOVO.** `dump_component_props_rest.mjs` prende i bersagli dai `// url=` dei template:
+> per costruzione la sua copertura è «tutto quello che ho già mappato». Il buco lo trova
+> solo un censimento che parte dall'**altro lato** — `tools/copertura_cc.mjs`, che cammina
+> le page e sottrae i citati. Prima corsa: 186 vivi, **12 scoperti**.
+
+> **Le page si camminano SENZA `depth`.** Con `depth=6` il censimento del 14/08 perdeva
+> nove componenti annidati più a fondo, e non falliva: rispondeva un numero plausibile.
+
+> **Un numero cablato è un errore di forma, e nessun gate di property lo vede.**
+> `.atoms/carousel-b` risolveva **cinque** puntini a indice fisso: sei pannelli ne
+> perdevano uno in silenzio, tre ne emettevano due vuoti. I controlli di accordo
+> confrontano i **nomi** delle property, non quante istanze ti aspetti di trovare.
+
+> **Una property può smettere di pilotare qualcosa senza che niente diventi rosso.** Su
+> `hero-homepage`, dopo che il pannello è passato in `.building-blocks/hero-slide`, gli
+> unici `componentPropertyReferences` vivi nelle sei varianti sono `Slide` e `Dots`:
+> `has-cta`, `has-head-pill` e i quattro `Pillole` non toccano più nessun layer. Il
+> template li legge, quindi «letta e non dichiarata» tace; sono letti, quindi «dichiarata e
+> mai letta» tace. Si trovano **solo** confrontando le property dichiarate con i
+> riferimenti vivi, variante per variante.
+
+> **Il drift invece i gate lo prendono subito, e nomina la causa.** `banner-campagna`
+> leggeva quattro TEXT che non esistono più (i testi sono passati nel pannello, dentro lo
+> SLOT `Slide`) e `main-pills` non mappava `tone=lead`, nato col blocco di `landing`: il
+> primo avrebbe emesso `undefined` in quattro punti, il secondo una classe vuota. Nessuno
+> dei due si vede guardando Figma, e tutti e due si vedono eseguendo il giro.
