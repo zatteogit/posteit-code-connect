@@ -3520,3 +3520,54 @@ li vedeva; l'affiancamento a scala 1 li ha nominati tutti e tre in un colpo.
 auto-layout di pagina per banda, **28 hanno l'altezza congelata** e **10–13 sono `layoutMode:
 NONE` con più di un figlio**. Quest'ultima classe è quasi tutta legittima (gli strati assoluti
 dell'hero); le eccezioni erano proprio i `col-sm-4` del blocco 2 e la `row-group` del blocco 8.
+
+## La cascata degli asset (direttiva utente, 19/08) — e le fasce lette dal PNG
+
+> **Se è nel kit ed è nella library illustrazioni → usa la library. Se non è in library ma
+> è nella page `Asset` → usa quella. Se non è nemmeno nella page `Asset` → aggiungilo alla
+> page `Asset`.**
+
+Sostituisce il vecchio binomio «library o segnaposto»: il segnaposto dichiarato resta solo
+per ciò che non si può nemmeno ricavare dal kit. La page **`Asset`** (`13026:42229`) è un
+catalogo di 109 schede in 6 sezioni; le schede nuove si aggiungono nella forma delle altre —
+FRAME verticale, padding 12, gap 12, l'asset e una didascalia `nome / W×H`.
+
+Applicata subito a `ico-cloud-lettera` e `ico-cloud-raccomandata`, che il censimento del 16/08
+aveva già trovato **assenti in library** e che non erano nella page Asset: creati lì come
+**COMPONENT 160×160** (la scatola del `viewBox`), e le 24 illustrazioni di `landing`/`premium`
+sono ora **istanze**, non più vettori incollati.
+
+### Le fasce si leggono dai due PNG, con la stessa definizione
+
+`tools/gate/fasce_png.py`: per ogni riga `y` si guarda se la striscia orizzontale è di **una
+sola tinta**; le transizioni sono i bordi delle fasce, le righe non uniformi sono inchiostro.
+È una firma 1-D che i due lati producono in modo indipendente, e vede ciò che le altezze non
+vedono: **una fascia alta uguale col contenuto spostato dentro**.
+
+> **Un livello di scarto non è un difetto, e va dichiarato nello strumento.** Il fondo pagina
+> è `#FDFDFD` — 253/255 **esatti** nel token, verificato sul float — e l'export di Figma lo
+> rende **252**. È la stessa classe già decisa per l'ombra al 5 % («conta il kit»): il token
+> resta, e a divergere è il rasterizzatore. Senza la tolleranza di 1 livello, ogni corsa
+> riporterebbe l'intero fondo come difetto e **nasconderebbe quelli veri**.
+
+Trovati così, su `landing`, due difetti che nessun cancello numerico vedeva:
+
+- **i puntini del carosello 14px più in basso**, identici a lg e a sm — `.atoms/carousel-b` è
+  `ABSOLUTE` con vincolo `MAX` **dentro i sei main dell'hero**, quindi una correzione sola
+  vale per le cinque pagine che lo condividono. Dopo: `534..546 / 546..562 / 562..611 /
+  611..867 / 867..937` **identici al kit**;
+- **l'illustrazione delle card larga 139 dove il kit ne dà 146.**
+
+> **Il bounding box di un gruppo vettoriale non è il suo inchiostro, e la relazione fra i due
+> non è quella che sembra.** Portare il gruppo a 146 di larghezza rendeva **139**; a 153,35
+> rendeva 142; a 163,2 rendeva 150. La pendenza cambia (0,41 poi 0,81), quindi non si calcola:
+> si **interpola su misure del render**, ed è servito arrivare a 158,3 per ottenere i 146 del
+> kit. *Quando si scala un vettore per farne combaciare l'inchiostro, il valore da scrivere non
+> si deriva dalla scatola: si trova misurando ciò che esce.*
+
+> **E la correzione precedente aveva peggiorato ciò che stava correggendo.** Il gruppo era
+> `346,84 × 147,4`: stirato **solo in orizzontale**, con l'altezza già giusta. Forzarlo a
+> `160×160` — la scatola dichiarata dal `viewBox` — ha raddrizzato la larghezza e **deformato
+> il verticale**. È stata la firma delle fasce a dirlo, nello stesso giro in cui l'avevo
+> introdotto: *la scatola dell'SVG e l'inchiostro dell'SVG sono due cose diverse, e il kit
+> misura il secondo.*
