@@ -839,10 +839,17 @@ spiegato il bordo 0 a xs (`.table-bordered` dichiara 1px senza media query: o la
 pesca un'altra tabella, o lo spegne un antenato — `CSS.getMatchedStylesForNode` prima di
 costruire).
 
-## I commenti Figma si leggono (06/08, atto 117)
+## I commenti Figma si leggono (aggiornato 18/08, atto 117)
 
 Non dal Plugin API: stanno solo nella **REST** (`GET /v1/files/:key/comments`) e nessuno
-strumento MCP li espone. Stato al 06/08: **195 commenti, 159 radici, 104 risolte, 55 aperte.**
+strumento MCP li espone. Stato al 18/08: **337 commenti totali**, composti da **284 radici**
+(**181 risolte**, **103 aperte**) e **53 risposte**. Le 12 radici del 18/08 sono state
+proiettate sui nodi; diario: `scratchpad/commenti-figma-2026-08-18.md`.
+
+> **Aperto non vuol dire ancora azionabile.** Nel file convivono thread correnti e thread
+> storici rimasti tecnicamente aperti dopo che il design e' cambiato. Non si cancella e non
+> si marca risolto in massa: prima si verifica il nodo corrente e si conserva la distinzione
+> fra «da fare», «gia' corretto» e «richiesta smentita dal kit».
 
 > **Il pin non è ancorato al componente**: `client_meta` dà `node_id` (di solito un frame di
 > board) più `node_offset`. Per sapere di *cosa* parla, proietta il punto e prendi il nodo più
