@@ -3954,3 +3954,50 @@ riga della nav-tabs è `8` (margin-top della `ul`, che esce dal container senza 
 > il tile di un **fondo d'investimento**, con **cinque** campi dove il kit ne ha quattro.
 > Istanze sane, main vivi, legami a posto — nessun censimento strutturale lo vede, e
 > l'altezza lo vede solo di striscio (66 contro 69). Lo vede il testo.
+
+### `figma.createAutoLayout()` nasce ritagliando (19/08, rilievo dell'utente)
+
+**Ogni frame creato con `figma.createAutoLayout()` ha `clipsContent: true`.** Nel giro su
+Movimenti erano **20 per banda** — righe, colonne, gruppi flex, `li` — e fra questi quello
+della lista dei tile, che avrebbe tagliato le loro ombre. Nel kit ritagliano **solo
+`<main>` e `.slick-list`**: `.row` è `visible` 282/282 e `col-*` 403/403 (misurato l'08/08).
+Spenti su **101 frame**.
+
+> **Un difetto che nasce dal costruttore non si vede rileggendo il proprio script**, perché
+> nello script non c'è: nessuna riga dice `clipsContent = true`. Si vede solo interrogando
+> il nodo. È la stessa classe dei 2.072 nodi ri-legati di agosto, dove a mentire era il
+> **default** e non la scrittura. Regola: ogni frame creato in questo file va dichiarato
+> `clipsContent = false` salvo prova contraria.
+
+### Il `box-rack`, e una descrizione che dichiarava un'ancora solo-demo
+
+`box-message/rack/custom` aveva scritto in descrizione *«Solo demo: nessuna pagina di
+produzione lo include»* — ed era vero: era ancorato a un include di galleria, e la sua
+geometria non combaciava con **nessuna** delle forme di produzione. Nel kit `.box-rack` ha
+**quattro forme distinte** (misure in `scratchpad/kit-misure-box-rack.md`, 14 esemplari ×
+4 bande): **A** informativo (icona 24, colonna a xs e riga da **768**, footer con link
+testuale, 161,64 · 80 · 80 · 80), **B** carta di pagamento (`py-3 py-sm-4`, icona
+`.icon-48`, contenuto **sempre** riga, footer di sola icona, 80 · 96 · 96 · 96 — il salto è
+esattamente il padding-y 16→24), **C** riepilogo hero (`.box-bg` azzera il padding del root,
+`core.css:11158`), **D** solo su `myposte-index`, raggio 16 da `myp.css`.
+
+> **Il conteggio delle istanze dice quante ne tocchi, non quante COSE modellano.** Sei
+> istanze su tre pagine sembravano un consumatore solo con tre sedi; erano **due forme
+> diverse** che condividevano una main sbagliata per entrambe. La domanda che discrimina non
+> è «quante istanze» ma «quante combinazioni di classi distinte», e si risponde solo lato
+> kit.
+
+> **Un difetto tipografico invisibile nella scatola si vede nel NUMERO DI RIGHE.** Il testo
+> del box-rack era `body/small/regular` (14/20) dove il kit dà 16/24: a lg stava su **una**
+> riga contro le due del kit, a xs su tre contro quattro. Nessun numero di altezza era stato
+> scritto a mano — corretta la tipografia, la scatola è uscita **161,64 · 80 · 80 · 80** da
+> sé. *Quando una scatola è guidata dal contenuto, il modo di verificarla non è confrontarne
+> l'altezza ma contare le righe: un'altezza si azzecca col valore sbagliato, un punto di
+> andata a capo no.*
+
+> **Terza volta in un giro che la famiglia giusta la decide la cascata**: la CTA del
+> box-rack era `button/text/on-light` (36) dove il kit ha `<a class="btn btn-xs btn-default
+> btn-link>`, cioè `link/default` — `.btn-link` azzera padding e raggio e fissa
+> `height: 1.5rem` (`core.css:10322`). E il `.box-footer` misura **25,64** perché quel link
+> è inline-block dentro un blocco: la stessa costante di line box già pagata sul
+> `.pagination-wrap` e sul `.tile-wrap`.
