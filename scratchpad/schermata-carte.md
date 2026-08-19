@@ -280,16 +280,39 @@ Bootstrap). Esce **49 · 61 · 77 · 77**, il kit al pixel.
 > La correzione giusta è un valore `Size` in più sul set, e va misurata sui suoi
 > consumatori.
 
-**Stato del blocco: −338,30 · −204,66 · −164,66 · −164,66**, ed è tutto nominato:
+### 5. La riga C, e la famiglia che c'era già
+
+`.container-switch` non chiedeva un componente nuovo: la famiglia è
+**`.atom/button-group/chip/single`**, e a dirlo non è la forma ma **l'ancora scritta nella
+sua descrizione** — «Chip esclusiva (radio `.switch`/`.lever`, `core.css:5844-5911`)», cioè
+le stesse righe che stilano queste tre pillole. Ha già `shape = default | round`, e
+`round` è il caso qui (35 × 35 contro i 35,03 × 35,02 del kit).
+
+> **Il candidato che sembrava giusto era un altro.** `square-control` ha il nome e la forma
+> quadrata, ma la sua descrizione dice `.square-control` con `aspect-ratio: 4/3` e varianti
+> 168 × 126: è una **tessera**, non una pillola. In questo kit `.lever` indica due cose
+> diverse e il discriminante è l'antenato — sceglierla dalla forma sarebbe stato il modo
+> documentato di sbagliare famiglia. **Il modo giusto è leggere l'ancora dei candidati e
+> tenere quello che cita le stesse righe di CSS.**
+
+Costruita su quattro bande, coi due riflussi che il kit dichiara —
+`flex-column flex-md-row` sull'esterno (colonna fino a sm) e `flex-column flex-sm-row` sui
+due gruppi (colonna solo a xs). Esce **159 · 107 · 67 · 67** contro
+159,02 · 107,02 · 67,02 · 67,02: il residuo di 0,02 è la pillola, alta 35 dove il kit dà
+35,02. `.btn.btn-xs.btn-default` è `button/text/default` `Size=xs, Margin=none` (36), coi
+margini portati dal frame che lo avvolge (`mb-2 mt-1` a xs, `my-sm-1 mx-sm-2` da sm) —
+l'icona è `base/017a-file-download-m`, importata dalla library, non ridisegnata.
+
+**Stato del blocco: −179,30 · −97,66 · −97,66 · −97,66**, ed è tutto nominato:
 
 | | xs | sm | md | lg |
 |---|---|---|---|---|
 | riga A `box-rack` | 177,64 | 96 | 96 | 96 |
-| riga C filtri | 159,02 | 107,02 | 67,02 | 67,02 |
 | interno della nav-tabs | 1,64 | 1,64 | 1,64 | 1,64 |
-| **somma** | **338,30** | **204,66** | **164,66** | **164,66** |
+| pillola del container-switch | 0,02 | 0,02 | 0,02 | 0,02 |
+| **somma** | **179,30** | **97,66** | **97,66** | **97,66** |
 
-`carte` passa da **Σ 3085 a Σ 1482,67**.
+`carte` passa da **Σ 3085 a Σ 1082,67**.
 
 ### Perché la riga A non è stata costruita in questo giro
 

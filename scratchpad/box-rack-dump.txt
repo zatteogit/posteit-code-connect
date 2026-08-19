@@ -1,0 +1,73 @@
+### myposte
+-- idx 0 cls: box-rack flex flex-row box-cyan my-3 gap-3
+   w=414 W=390 H=113.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=57.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=940 H=57.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=1140 H=57.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+-- idx 1 cls: box-rack box-summary box-yellow mt-1
+   w=414 W=356 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=768 W=314 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1024 W=263.33 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1334 W=330 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+-- idx 2 cls: box-rack box-summary box-yellow mt-1
+   w=414 W=356 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=768 W=314 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1024 W=263.33 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1334 W=330 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+-- idx 3 cls: box-rack box-summary box-yellow mt-1
+   w=414 W=356 H=112 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=768 W=314 H=136 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1024 W=263.33 H=136 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1334 W=330 H=136 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+-- idx 4 cls: box-rack box-summary box-yellow mt-1
+   w=414 W=356 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=768 W=314 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1024 W=263.33 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1334 W=330 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+-- idx 5 cls: box-rack box-summary box-yellow mt-1
+   w=414 W=356 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=768 W=314 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1024 W=263.33 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+   w=1334 W=330 H=88 pad=16/16/16/16 gap=normal flexDir=row disp=block bg=rgb(255, 244, 126) radius=16px
+### conti
+-- idx 0 cls: box-summary box-rack box-cyan box-bg bg-config-default box-pattern box-pattern-01 shadow
+   w=414 W=390 H=462 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=274 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=618.66 H=282 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=752 H=282 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+-- idx 1 cls: box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3
+   w=414 W=390 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=348 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=297.33 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=364 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+-- idx 2 cls: box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3
+   w=414 W=390 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=348 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=297.33 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=364 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+-- idx 3 cls: box-rack flex flex-row box-cyan mb-3 gap-3
+   w=414 W=390 H=161.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=940 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=1140 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+### carte
+-- idx 0 cls: box-summary box-rack box-cyan box-bg bg-config-default box-pattern box-pattern-01 shadow
+   w=414 W=390 H=292 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=186 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=458 H=300 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=655 H=194 pad=0/0/0/0 gap=normal flexDir=row disp=block bg=rgb(242, 248, 255) radius=8px
+-- idx 1 cls: box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3
+   w=414 W=390 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=458 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=655 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+-- idx 2 cls: box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3
+   w=414 W=390 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=458 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=655 H=96 pad=24/16/24/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+-- idx 3 cls: box-rack flex flex-row box-cyan mb-3 gap-3
+   w=414 W=390 H=161.64 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=768 W=720 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1024 W=940 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
+   w=1334 W=1140 H=80 pad=16/16/16/16 gap=16px flexDir=row disp=flex bg=rgb(242, 248, 255) radius=8px
