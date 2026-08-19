@@ -3571,3 +3571,29 @@ Trovati così, su `landing`, due difetti che nessun cancello numerico vedeva:
 > il verticale**. È stata la firma delle fasce a dirlo, nello stesso giro in cui l'avevo
 > introdotto: *la scatola dell'SVG e l'inchiostro dell'SVG sono due cose diverse, e il kit
 > misura il secondo.*
+
+### Lo SLOT nelle card, e la lista che torna a essere una lista
+
+`Card/reactive/icon` ha ora lo SLOT **`Corpo`**, spento di default accanto alla property `p`.
+Chi ha bisogno di una lista accende lo slot, spegne il `p` e ci mette `List/Default
+family=check` — che era già fedele al kit (voce 32 = 4+24+4, rientro 16 di icona + 8 di gap,
+disco `#EEDC00` con sopra `010a-check-m.svg`, `core.css:10833-10856`). Le sei card di
+`landing`/`premium` non hanno più i «✓» battuti a mano.
+
+> **Il default spento è ciò che rende sicuro aggiungere uno slot a una famiglia viva.** Le
+> 196 altezze non si sono mosse di un pixel — né le due pagine toccate né le dieci istanze
+> della famiglia — perché un consumatore che non accende lo slot non vede nessuna differenza.
+
+> **Una scrittura dentro un'istanza annidata invalida anche la CAMMINATA, non solo gli id
+> raccolti prima.** Scrivere le tre voci in un ciclo falliva alla seconda con «Node not
+> found» *anche ricamminando dalla radice ri-fetchata a ogni giro*: il nodo trovato in quella
+> stessa call non è più risolvibile. La forma che funziona è **una chiamata per voce** — e
+> siccome `use_figma` è transazionale, i tentativi falliti non lasciano scritture a metà.
+
+> **Le voci di `List/Default` non si scrivono camminando fino al TEXT**: espongono `label` e
+> `show-meta` come property dell'istanza. Il kit non ha il meta, quindi va spento — e cercare
+> il TEXT invece della property è la ragione per cui i primi due tentativi sono falliti.
+
+Verifica della fedeltà, alla fine del giro: da sm in su le tre colonne rendono **594/594/594**
+(equalizzate) e a xs **522/578/522** (diverse) — che è esattamente il comportamento del kit,
+dove `doEqualize` **a xs è spenta**. Il modello non è stato imposto: è uscito da solo.
