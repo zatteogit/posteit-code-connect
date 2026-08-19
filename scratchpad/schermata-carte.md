@@ -874,3 +874,22 @@ riga misurava 42.
 **Stato del giro**: `conti` **2,64** e `carte` **5,45**, entrambe con tutte le bande a −0,66
 tranne `carte` a sm (−3,48: i −0,66 più il residuo dichiarato di 2,82 dell'SVG della card).
 `bacheca` resta a **0,00**.
+
+## Un legame su `width` riporta l'istanza a FIXED, e il difetto ricompare (19/08)
+
+Portate le istanze dell'abstract a `FILL`, il giro dopo `conti` era di nuovo larga **1200 su
+1334** e il breadcrumb di nuovo a x 30. Non era una scrittura persa: l'istanza aveva la
+`width` **legata a `tech/viewport/min-width`** — un token che non c'entra niente con la
+larghezza di un blocco a tutta banda — e al primo ricalcolo la variabile riscrive il valore e
+il nodo torna `FIXED`.
+
+> È la lezione di `vol-01` in forma nuova: *finché il legame c'è, `layoutSizingHorizontal =
+> FILL` non regge*. La firma che la distingue da una scrittura non arrivata è che il valore
+> **ritorna** invece di non cambiare mai — e la si vede solo rileggendo in un giro successivo,
+> non nella call che scrive.
+
+Tolto con `setBoundVariable('width', null)` su tutte e **12** le istanze della famiglia (9 lo
+avevano, comprese le 4 di `carte` che per ora rendevano giusto): container a
+**85+1164 · 30+964 · 12+744 · 0+414**, il kit al pixel. **196 altezze identiche alla cifra**
+— è una correzione di sola larghezza, e il cancello lo conferma. Blocchi 8x8 di `conti` a lg:
+8,88 % → **8,56 %**.
