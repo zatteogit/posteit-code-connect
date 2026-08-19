@@ -41,3 +41,9 @@ scratchpad/gate-visivo/*/
 # I ritagli di controllo di una singola schermata: si rigenerano con due scatti,
 # e pesano decine di MB come quelli del gate visivo.
 scratchpad/verifica-blk2/
+
+# Gli scatti del kit di una schermata singola (`scratchpad/gate-premium/*.png`):
+# stessa classe di `gate-visivo` e `verifica-blk2` — 7 MB per quattro bande, che
+# `scatta_pagine.mjs` rigenera dal kit, che e' versionato. Restano le MISURE
+# (`misure-ultima-corsa.json`), che sono il dato su cui si e' giudicato.
+scratchpad/gate-premium/*.png

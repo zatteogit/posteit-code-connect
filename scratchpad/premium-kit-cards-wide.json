@@ -1,0 +1,236 @@
+{
+ "1024": {
+  "main > .content:nth-of-type(9) .row.row-space.row-fix.row-group": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix row-group",
+    "id": null,
+    "x": 30,
+    "y": 4117,
+    "w": 964,
+    "h": 1269,
+    "m": "24/-12/-24/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(9) .row.equalize-group > [class*=\"col-\"]": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 30,
+    "y": 4117,
+    "w": 241,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 271,
+    "y": 4117,
+    "w": 241,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 512,
+    "y": 4117,
+    "w": 241,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 753,
+    "y": 4117,
+    "w": 241,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-4",
+    "id": null,
+    "x": 30,
+    "y": 4556,
+    "w": 321.33,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-4",
+    "id": null,
+    "x": 351.33,
+    "y": 4556,
+    "w": 321.33,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-sm-push-3 col-md-4 col-md-push-0",
+    "id": null,
+    "x": 672.66,
+    "y": 4556,
+    "w": 321.33,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6",
+    "id": null,
+    "x": 30,
+    "y": 4971,
+    "w": 482,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6",
+    "id": null,
+    "x": 512,
+    "y": 4971,
+    "w": 482,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "main > .content:nth-of-type(9) .row.row-space.row-fix.row-group": [
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix row-group",
+    "id": null,
+    "x": 85,
+    "y": 4081,
+    "w": 1164,
+    "h": 1245,
+    "m": "24/-12/-24/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main > .content:nth-of-type(9) .row.equalize-group > [class*=\"col-\"]": [
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 85,
+    "y": 4081,
+    "w": 291,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 376,
+    "y": 4081,
+    "w": 291,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 667,
+    "y": 4081,
+    "w": 291,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-3",
+    "id": null,
+    "x": 958,
+    "y": 4081,
+    "w": 291,
+    "h": 439,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-4",
+    "id": null,
+    "x": 85,
+    "y": 4520,
+    "w": 388,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-md-4",
+    "id": null,
+    "x": 473,
+    "y": 4520,
+    "w": 388,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6 col-sm-push-3 col-md-4 col-md-push-0",
+    "id": null,
+    "x": 861,
+    "y": 4520,
+    "w": 388,
+    "h": 415,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6",
+    "id": null,
+    "x": 85,
+    "y": 4935,
+    "w": 582,
+    "h": 391,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   },
+   {
+    "tag": "div",
+    "cls": "col-xs-12 col-sm-6",
+    "id": null,
+    "x": 667,
+    "y": 4935,
+    "w": 582,
+    "h": 391,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}
