@@ -63,12 +63,19 @@ def variabili(txt):
     # cioe' contiene un `>`. Con la classe negata la direttiva non combacia, e
     # `#echo` risponde «var mai impostata» — che sembra un difetto del kit.
     DIRETTIVA = re.compile(r'<!--#(\w+)(.*?)-->', re.S)
-    ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
+    # ⚠ E la classe negata non basta nemmeno DENTRO le virgolette: mod_include
+    # accetta `\"` come virgolella ESCAPED, e il kit se ne serve una volta sola —
+    # `home.shtml:296`, `value="<h3 class=\"h2\">"`. Con `[^"]*` il valore si
+    # tronca a `<h3 class=\` e la pagina emette `<h3 class=\Poste Guidare
+    # Sicuri</h3>`: il browser non rende nessuna riga per il titolo, la pagina
+    # resta valida, e i 44px che mancano si attribuiscono a Figma.
+    ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"((?:\\.|[^"\\])*)"')
+    SCAPPO = re.compile(r'\\(.)')
     while True:
         m = DIRETTIVA.search(txt, i)
         if not m:
             break
-        cmd, attr = m.group(1), dict(ATTR.findall(m.group(2)))
+        cmd, attr = m.group(1), {k: SCAPPO.sub(r'\1', v) for k, v in ATTR.findall(m.group(2))}
         if cmd == 'set' and 'var' in attr:
             val[attr['var']] = attr.get('value', '')
             sost = ''

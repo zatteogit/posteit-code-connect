@@ -4244,3 +4244,42 @@ sm · md · lg. Dettaglio in [`scratchpad/schermata-home.md`](scratchpad/scherma
 > `paddingBottom` del blocco campagna e' `32` (il `margin-bottom` di `.campaign-alfa`) **+1**
 > misurato sul `.main-pills-wrap` e non attribuito: il pannello e' `bt=0 bb=0` con
 > `padding: 0`, e `362 + 32` fa 394 contro i 395 del DOM. Dichiarato, non arrotondato via.
+
+## `home` chiusa a Σ 0 (19/08) — e i 44 px erano della sonda
+
+Dalla **Σ 9923** di stamattina a **Σ 0**: 6702,82 · 5236,53 · 5569,69 · 5138 contro il kit,
+0,03 di float su quattro bande. E' la schermata piu' grande del file. Diario completo in
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+L'ultimo blocco — «Cerca spedizioni + Servizi in evidenza» — era una **costruzione**: il kit
+ne fa uno solo con cinque righe di cui due si escludono a vicenda (`visible-md visible-lg` in
+testa, `visible-xs visible-sm` in coda), Figma ne faceva due e ci teneva dentro
+`abstract/search`, che e' la sezione di ricerca di `cerca` — larga **1200 dentro una colonna
+da 1140**.
+
+> **Il `counterAxisSpacing` e il `paddingBottom` sono lo stesso margine visto in due
+> regimi.** Le due celle hanno `margin-bottom` 16 · 24 · 32 · 32: dove si impilano e' il gap
+> fra le linee del `WRAP` (senza coda — cioe' cio' che fa la `.row-fix`), dove stanno su una
+> linea sola e' il `paddingBottom` della riga. Un modello solo, due portatori, zero numeri
+> inventati.
+
+### La riga di `ssi_inline.py` che e' costata due diagnosi
+
+Chiuso il blocco, restavano **+44,02 a xs** con una causa gia' scritta e credibile — «la
+slide della campagna, contenuto». Misurando pezzo per pezzo, Figma rendeva un titolo che nel
+DOM del kit **non occupava nessuna riga**. Il kit scrive, una volta sola in tutto il repo
+(`home.shtml:296`), `value="<h3 class=\"h2\">"`: `mod_include` tratta `\"` come virgoletta
+**escaped**, il mio lettore di attributi era `"([^"]*)"`, il valore si troncava a
+`<h3 class=\` e la pagina emetteva `<h3 class=\Poste Guidare Sicuri</h3>`.
+
+> **La firma e' la peggiore possibile: la pagina resta valida.** Il render riesce, l'altezza
+> e' plausibile, e la differenza si attribuisce a Figma. E' la **seconda** volta che questa
+> riga costa una diagnosi sbagliata: il 12/08 era la classe negata sulla *direttiva*
+> (`[^>]*?`, «var mai impostata»), oggi la stessa classe negata **dentro il valore**. *Un
+> residuo con una causa plausibile e' piu' pericoloso di uno senza causa, perche' nessuno lo
+> riapre.* Riparato il lettore, il kit a 414 passa da 6658,80 a **6702,80** — esattamente i
+> 44 px.
+
+⚠ **Corollario sul protocollo**: quando una schermata resta a un residuo **tondo** (44, non
+44,02 con la virgola dei float), il primo sospettato non e' il contenuto: e' la catena che
+produce il numero del kit. Il controllo costa una riga — leggere l'HTML assemblato.

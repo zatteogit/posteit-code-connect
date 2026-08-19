@@ -271,11 +271,63 @@ prompt da 44. `content (Servizi in evidenza)` contiene l'intestazione e **due**
 nel kit ne rende **una sola per banda**, e sta **dentro R_cerca**, non in un blocco suo.
 Mancano del tutto la pista dei servizi e la riga CTA «Vedi tutti».
 
-## 9. Aperte, misurate
+## 9. Il blocco costruito, e i 44 px che erano della sonda (19/08)
 
-Σ **9923 → 562**, delta di pagina **+92 / −246 / −128 / −96**. Restano due voci:
+Costruito il blocco secondo il §8: **786 · 688 · 588 · 570**, il kit al pixel. I due blocchi
+Figma sono diventati uno; `abstract/search` — che e' un'altra cosa, la sezione di ricerca di
+`cerca`, larga 1200 dentro una colonna da 1140 — e' stato tolto; la pillola e' ora una
+`main-pills tone=default` con dentro un `h3` `heading/small` (20/30) e un `text-field/search`
+(60), che misurano `30 + 16 + 60 = 106` di contenuto **a tutte e quattro le bande**, e la
+larghezza esce 356 · 670 · 327,66 · 411 — i numeri del kit. La pista dei servizi e'
+`carousel-servizi`, che gia' portava l'ancora di questa riga in descrizione.
 
-1. **Cerca spedizioni + Servizi in evidenza**: +48 / −246 / −128 / −96 — misurato per
-   intero al §8, resta da costruire.
-2. **la slide della campagna a xs**: +44,02. Figma rende la slide **495,99** dove il kit
-   ne da' 451,98 — differenza di contenuto, non di margine.
+> **Il `counterAxisSpacing` e il `paddingBottom` sono lo stesso margine visto in due
+> regimi.** Le due celle di R_cerca hanno `margin-bottom` 16 · 24 · 32 · 32: a xs e sm si
+> impilano e il margine e' il **gap fra le linee** del `WRAP` (senza coda: e' cio' che fa la
+> `.row-fix`); a md e lg stanno su una linea sola e lo stesso margine e' il **`paddingBottom`
+> della riga**. Un modello solo, due portatori, e nessun numero inventato.
+
+### E il residuo di 44 px non era di Figma: era della sonda
+
+Chiuso il blocco, `home` restava a **+44,02 a xs** e la causa sembrava scritta: «la slide
+della campagna, contenuto». Misurando le due slide pezzo per pezzo, la differenza era tutta
+nel blocco di testo — Figma 156, kit 112 — e Figma rendeva un titolo («Poste Guidare Sicuri»,
+36 + 8 di margine = **44**) che nel DOM del kit **non occupava nessuna riga**.
+
+La causa e' in `tools/ssi_inline.py`. Il kit scrive, una volta sola in tutto il repo
+(`home.shtml:296`):
+
+```
+<!--#set var="h-opn" value="<h3 class=\"h2\">" -->
+```
+
+`mod_include` tratta `\"` come una virgoletta **escaped** dentro il valore quotato; il mio
+lettore di attributi era `"([^"]*)"`, quindi il valore si troncava a `<h3 class=\` e la
+pagina assemblata emetteva `<h3 class=\Poste Guidare Sicuri</h3>`. Il browser lo digerisce,
+la pagina resta valida, e il titolo **non rende**.
+
+Riparato (`(?:\\.|[^"\\])*` piu' lo scarto delle sequenze di escape), il kit a 414 passa da
+**6658,80 a 6702,80** — esattamente i 44 px — e `home` chiude a **Σ 0**.
+
+> **E' la seconda volta che questa riga di codice costa una diagnosi sbagliata.** Il 12/08 la
+> classe negata `[^>]*?` sulla direttiva faceva rispondere «var mai impostata»; oggi la stessa
+> classe negata **dentro** il valore ha fatto sparire un titolo. La firma e' la peggiore
+> possibile: **la pagina resta valida**, il render riesce, l'altezza e' plausibile, e la
+> differenza si attribuisce a Figma — con tanto di causa scritta e credibile («contenuto della
+> slide»). *Un residuo con una causa plausibile e' piu' pericoloso di un residuo senza causa,
+> perche' nessuno lo riapre.*
+
+**Esito: `home` a Σ 0** — 6702,82 · 5236,53 · 5569,69 · 5138 contro 6702,80 · 5236,53 ·
+5569,69 · 5138, cioe' 0,03 di float su quattro bande. Dalla Σ 9923 di stamattina.
+
+## 10. Aperte, misurate
+
+Σ **9923 → 0**. Resta una voce sola, e non muove pixel:
+
+1. **il `+1` del `.main-pills-wrap` della campagna**: `.campaign-alfa` misura 362 con
+   `margin-bottom: 32` e il wrap che la contiene ne misura **395**, non 394. Il pannello ha
+   `bt=0 bb=0` e `padding: 0`. Misurato, modellato nel `paddingBottom` della colonna col nome
+   che lo dichiara, **non attribuito**.
+
+Restano da fare i due controlli che non sono di altezza: le **guardie di forma** (numero di
+blocchi `main > .content` e di immagini alle quattro bande) e l'**affiancamento a scala 1**.
