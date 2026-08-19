@@ -893,3 +893,25 @@ avevano, comprese le 4 di `carte` che per ora rendevano giusto): container a
 **85+1164 · 30+964 · 12+744 · 0+414**, il kit al pixel. **196 altezze identiche alla cifra**
 — è una correzione di sola larghezza, e il cancello lo conferma. Blocchi 8x8 di `conti` a lg:
 8,88 % → **8,56 %**.
+
+## `carte` chiusa a Σ 2,61 (19/08)
+
+**3459,51 · 2884,94 · 2377,11 · 2265,11** contro i **3460,16 · 2885,59 · 2377,77 · 2265,77**
+del kit: **−0,65 / −0,65 / −0,66 / −0,66**, cioè il residuo di float già argomentato, uguale
+su tutte e quattro le bande. Blocchi 8x8: **11,76 / 10,45 / 9,90 / 8,11 %** (erano 24,97 % a
+sm prima del giro). `conti` chiude a **2,62** con la stessa firma; `bacheca` resta a **0,00**.
+
+L'ultimo pezzo era la `.payment-card` del blocco «Carta e riepilogo»: il kit cappa l'svg a
+`max-width: 456`, quindi rende **455,98 × 288,83** dentro un `.payment-card` di **294,83** —
+i 6 in più sono la discesa della riga inline sotto l'svg, la stessa costante già trovata nel
+carosello di xs. Figma teneva l'svg alla sua misura nativa 461×292 e non aveva i 6.
+
+> **Lo stesso difetto costa 2,83 a una banda e zero alle altre tre**, perché da md la colonna
+> della card non è la più alta della riga. Correggerlo comunque su tutte e quattro è ciò che
+> rende la correzione una correzione e non una compensazione: il numero si muove solo dove
+> deve, e le altre bande lo confermano restando ferme.
+
+Delle sei note dell'utente sul file, cinque sono chiuse (icona del filtro, padding del
+box-rack → era il glifo, abstract, «esce fuori, spagina» → era il `link/default` FIXED, carte
+di pagamento, override del bollino utente). Nessuna delle sei muoveva un'altezza prima di
+essere trovata guardando.
