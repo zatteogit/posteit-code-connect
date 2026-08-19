@@ -1,0 +1,162 @@
+{
+ "414": {
+  "main #content-main .box-rack.flex.flex-row": [
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 12,
+    "y": 994.27,
+    "w": 390,
+    "h": 80,
+    "m": "0/0/16/0",
+    "p": "16/16/16/16"
+   },
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 12,
+    "y": 1090.27,
+    "w": 390,
+    "h": 80,
+    "m": "0/0/16/0",
+    "p": "16/16/16/16"
+   }
+  ],
+  "main #content-main > .content-wrap > .container > .row > *": [
+   {
+    "tag": "div",
+    "cls": "col-sm-12 col-structure",
+    "id": null,
+    "x": 0,
+    "y": 516.27,
+    "w": 414,
+    "h": 670,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "768": {
+  "main #content-main .box-rack.flex.flex-row": [
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 24,
+    "y": 722.27,
+    "w": 348,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   },
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 396,
+    "y": 722.27,
+    "w": 348,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   }
+  ],
+  "main #content-main > .content-wrap > .container > .row > *": [
+   {
+    "tag": "div",
+    "cls": "col-sm-12 col-structure",
+    "id": null,
+    "x": 12,
+    "y": 432.27,
+    "w": 744,
+    "h": 402,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1024": {
+  "main #content-main .box-rack.flex.flex-row": [
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 684.66,
+    "y": 482.27,
+    "w": 297.33,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   },
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 684.66,
+    "y": 594.27,
+    "w": 297.33,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   }
+  ],
+  "main #content-main > .content-wrap > .container > .row > *": [
+   {
+    "tag": "div",
+    "cls": "col-sm-12 col-structure",
+    "id": null,
+    "x": 30,
+    "y": 482.27,
+    "w": 964,
+    "h": 298,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "main #content-main .box-rack.flex.flex-row": [
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 873,
+    "y": 470.27,
+    "w": 364,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   },
+   {
+    "tag": "div",
+    "cls": "box-rack flex flex-row box-cyan mb-3 py-3 py-sm-4 gap-3",
+    "id": null,
+    "x": 873,
+    "y": 582.27,
+    "w": 364,
+    "h": 96,
+    "m": "0/0/16/0",
+    "p": "24/16/24/16"
+   }
+  ],
+  "main #content-main > .content-wrap > .container > .row > *": [
+   {
+    "tag": "div",
+    "cls": "col-sm-12 col-structure",
+    "id": null,
+    "x": 85,
+    "y": 470.27,
+    "w": 1164,
+    "h": 298,
+    "m": "0/0/0/0",
+    "p": "0/12/0/12"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}
