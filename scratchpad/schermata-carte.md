@@ -52,9 +52,48 @@ tiene il `min-width`, non il padding.
 voce (`#46474A` default, `#909194` disabled). **Restano 32×32**, quindi le 196 altezze non si
 muovono — verificato, delta 0.
 
-**Restano i primi tre**, e sono un giro loro perché muovono la geometria: portare la voce a
-34,84 significa **+2,84 per riga di paginazione** e quindi togliere lo `0,84` dai wrap che lo
-compensano (`carte`, `conti`, `bacheca`). Il numero è già tutto qui sopra.
+**Chiusi anche i primi tre il 19/08**, e la contabilità è questa:
+
+- creato lo stile **`component/pagination/item`** — 16 / 22,857 (il `line-height: 1.42857` di
+  Bootstrap), peso 400, letter-spacing normal. **Non** si riusa `body/small/regular`, che è
+  l'utility `.fs-small` **condivisa** (14/20) che la paginazione indossava per sbaglio; e non
+  si riusa `component/tab/label`, che ha gli **stessi numeri** ma un'altra ancora;
+- voce e control a **32,8 × 34,84** con `minWidth 32,8`, e fondo **bianco** sulle voci di
+  default (il kit dà `background-color: #fff` su `.pagination a`, dove Figma non aveva fill);
+- gap su **`component/pagination/gap`**, variabile per modo `4 · 6 · 6 · 6` — partizione
+  `xs | sm-md-lg`, misurata dal passo fra le voci (36,8 a xs, 38,8 da sm);
+- **il debito è tornato dove sta nel kit**: `paddingBottom` del wrap **16,84 → 14**, che è
+  `8` (margin-bottom della `ul`) + `6` (discesa della riga inline). Undici wrap su undici.
+
+### ⚠ Il residuo che resta, e perché non si chiude
+
+**+0,16 per riga di paginazione**, su 11 righe. La causa è precisa: il kit fa
+`22,857 (line-height) + 12 (padding) = 34,857`, che rende **34,84**; Figma **arrotonda la
+scatola di un TEXT** e la porta a **23**, quindi `23 + 12 = 35`.
+
+Le *main* sono a 34,84 esatti — li ho fissati. A rendere 35 sono le **istanze di pagina**, che
+portano un override di sizing `HUG` da prima: e `resize()` su un figlio dentro la **struttura
+interna di un'istanza** è il no-op silenzioso già documentato, quindi da lì non si scrive.
+L'unica leva sarebbe `resetOverrides()`, che però su `bacheca` spegnerebbe le voci «Prima» e
+«Ultima», che sono contenuto.
+
+> **Scelta dichiarata**: si tiene il padding a **14**, che è il valore del kit, e si nomina lo
+> 0,16 — invece di rimetterlo nel wrap. Rimettercelo sarebbe *esattamente* il modo in cui era
+> nato il debito da 2,84 che questo giro ha appena smontato: un residuo di componente
+> parcheggiato un tier più su, dove nessuno lo riconosce più come tale.
+
+### Il conto sulle tre consumatrici
+
+| | prima | dopo |
+|---|---|---|
+| `carte` | Σ 2,61 (−0,65 ×4) | **Σ 2,00** (−0,49 / −0,49 / −0,50 / −0,50) |
+| `conti` | Σ 2,62 (−0,66 ×4) | **Σ 2,00** (−0,50 ×4) |
+| `bacheca` | Σ 0 | **Σ 0,47** (+0 / +0,16 ×3) |
+
+`carte` e `conti` si **avvicinano** al kit; `bacheca` se ne allontana di 0,16 per banda —
+il suo Σ0 era ottenuto col debito parcheggiato nel wrap, e adesso i pezzi sono giusti e il
+totale porta l'arrotondamento. È lo stesso baratto già fatto il 13/08 sul tile di
+`cerca-risultati-luoghi`: *una correzione giusta può allontanare il numero di pagina.*
 
 ## 4. Aperte, misurate
 

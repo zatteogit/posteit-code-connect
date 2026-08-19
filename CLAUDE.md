@@ -4090,3 +4090,32 @@ geometria (+2,84 per riga) e vanno fatti **insieme** al ritiro dello `0,84` che 
 > 32 = 2,84) parcheggiato un tier più su nel giro `bacheca` del 16/08. Finché sta lì, il
 > residuo di pagina è **−0,66** e sembra un float — e non lo è: un residuo di float è una
 > frazione senza causa, questo ha la causa e l'indirizzo.
+
+## Il giro su `pagination`, e il residuo che una scatola di TEXT non lascia chiudere (19/08)
+
+Chiuse le quattro divergenze misurate il giorno prima. Dettaglio in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+- **Stile nuovo `component/pagination/item`** — 16 / 22,857, peso 400. La paginazione
+  indossava **`body/small/regular`**, cioè l'utility `.fs-small` **condivisa** (14/20): non si
+  modifica uno stile condiviso per far tornare un componente. E non si riusa
+  `component/tab/label`, che ha gli **stessi identici numeri** ma un'altra ancora.
+- Voce e control a **32,8 × 34,84**, `minWidth 32,8`, fondo **bianco** sulle voci di default.
+- Gap su **`component/pagination/gap`**, per modo `4 · 6 · 6 · 6`.
+- **Debito rimesso dove sta nel kit**: `paddingBottom` del wrap **16,84 → 14** = 8 (margin
+  della `ul`) + 6 (discesa della riga inline), su 11 wrap.
+
+> **La scatola di un TEXT si arrotonda, e questo mette un pavimento sotto la fedeltà.** Il kit
+> fa `22,857 + 12 = 34,857` → rende **34,84**; Figma porta la scatola del TEXT a **23**, quindi
+> HUG dà **35**. Le main si possono fissare a 34,84, le **istanze no**: portano un override di
+> sizing e `resize()` dentro la struttura interna di un'istanza è il no-op silenzioso già
+> noto. Resta **+0,16 per riga**, con la causa scritta.
+
+> **Non si rimette il residuo nel wrap, e la ragione è la storia di questo stesso numero.** Il
+> `paddingBottom: 16,84` era `14 + 2,84`, cioè il debito della voce parcheggiato un tier più
+> su nel giro `bacheca` del 16/08 — e per tre mesi ha fatto sembrare `carte` a «−0,66 di
+> float». Rimetterci dentro 0,16 significherebbe ricominciare da capo lo stesso occultamento.
+> *Un residuo di componente si tiene nel componente, dove chi legge lo riconosce.*
+
+Conto: `carte` Σ 2,61 → **2,00** e `conti` Σ 2,62 → **2,00** (si avvicinano); `bacheca`
+Σ 0 → **0,47** (si allontana di 0,16 per banda). Il suo Σ0 era ottenuto col debito nascosto.
