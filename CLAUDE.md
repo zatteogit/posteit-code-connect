@@ -4312,3 +4312,72 @@ intestazione**, mai per famiglia.
 > **Il diff a blocchi resta al 45 % su una schermata chiusa al pixel**, e va detto ogni volta:
 > `home` ha **18 riempimenti immagine**, quasi tutti segnaposto dichiarati, e ognuno accende
 > la propria area intera. *La percentuale dice dove guardare, non quanto sei lontano.*
+
+## `brand` chiusa a Σ 0,06 (19/08) — e i due blocchi che erano vuoti
+
+Ventisettesima schermata: **6489,24 · 5401,25 · 5617,25 · 5087,25**, dieci blocchi su
+dieci a delta 0, residuo di float. Cancello: **196 bande, 180 ferme, 16 mosse** (le 4 di
+`brand` più dodici a +2, §aperte). Dettaglio in
+[`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md).
+
+> **La famiglia giusta esisteva e non la usava nessuno.** Il blocco 0 montava
+> `abstract/default-12col` — titolo, sottotitolo, descrizione, bottone e onda, +198px che
+> il kit non ha — mentre in libreria c'era **`abstract/logo-Postepay+text`**, con in
+> descrizione `brand.shtml:54-71` e la frase «unica occorrenza del pattern in tutto il
+> kit», a **zero istanze**. Nessun censimento sui valori poteva trovarlo: entrambe le
+> famiglie sono sane, il legame c'era, il difetto era *quale* componente. Lo trova solo
+> l'ancora — e l'ancora era scritta, da mesi, sul componente giusto.
+
+> **Un'altezza che non torna con la somma dei suoi pezzi è un'equalizzazione, finché non
+> hai guardato il `min-height` calcolato.** La `.keybtn` di `brand` misura 124 di
+> contenuto e rende **144**, perché `equalizeCycle('.equalize-group','.keybtn')` la
+> pareggia con la `.keybtn-large` di un **altro blocco**: `equalize-group-1` compare due
+> volte nella stessa pagina (`brand.shtml:102` e `:180`). *Uno scope numerato non è per
+> forza una riga sola — la convenzione dell'autore regge quasi sempre, e qui no.*
+
+> **Il figlio EREDITATO di uno slot non si toglie prima di aver materializzato lo slot.**
+> Rimuoverlo e appendere il contenuto nella stessa chiamata **annulla tutto senza
+> fallire**: la rilettura mostra lo slot col solo default, e i nodi creati sono spariti.
+> La sequenza che funziona è *append (che materializza) → append → append → remove del
+> default*, col primo append **da solo** nella sua chiamata. Dopo, i figli sono normali e
+> `remove()` riesce. (Correzione alla nota vecchia «gli ereditati non si rimuovono, si
+> nascondono»: non si rimuovono **finché sono ereditati**.)
+
+> **`line-clamp` si modella con `maxLines`, non con un'altezza fissa.** `Card/picture/stretch`
+> ha `<p class="line-clamp-2 line-clamp-xs-3">`: con `maxLines` 2 (3 a xs) le quattro
+> varianti escono **234 · 383 · 383 · 188**, il kit al pixel, e restano corrette al
+> cambio di contenuto. Un'altezza congelata dà lo stesso numero e si rompe al primo testo
+> diverso.
+
+> **Il modello di una colonna di `<li>` perde i padding esterni, non i gap.** `tab/vertical`
+> stava a 376 dove il kit dà 382: item 40 + gap 8 riproduce il passo di 48 (3+2+3) ma non
+> il `padding-top` della **prima** `li` né il `padding-bottom` dell'**ultima**. Vanno come
+> padding del contenitore. È la stessa aritmetica del margine negativo di `.row-fix`, vista
+> dall'altro verso: *il primo e l'ultimo elemento di una lista non hanno un gap che li
+> preceda o li segua, e ciò che il CSS ci mette dentro va cercato altrove.*
+
+Fatti del kit da non ri-derivare. `.keybtn` (senza `-large`): `margin: 4px 0`,
+`padding: 4px 0 0 0`, wrap `padding: 92px 8px 8px 8px` con `background-size: **64px**`
+(`-large` cambia **solo** quel valore, `core.css:12469` e `:12493`) — 3 occorrenze in
+tutto il kit, tutte su `brand`. `.vertical-tab-content { min-height: 240px }` (`:10650`).
+`.select-cyan`: `#EEF0FF`, raggio 4, padding `2px 16px`, alto **44**, e compare **una
+volta sola** (`pills-light-infotabs.html`). `.campaign-alfa` ha `margin-bottom: 32` e la
+riga `.campaign-alfa-controls` che la segue rende **1px** (il `min-height` delle sue
+`.col-*`): il distacco vero sotto la campagna è **33**. `#content-abstract` di `brand` ha
+`margin: 0` a tutte e quattro le bande.
+
+> **Il corpo di una vetrina è contenuto, e due consumatori bastano a dimostrarlo.**
+> `pill-showcase` aveva `Heading + p + p + button-group` fissi; `pills-light-showcase-right`
+> ha tre `<p>` e nessun bottone, `-left` ha `<p>` + `<p class="fs-extrasmall">` + un
+> bottone. Nessuna variante può esprimerlo: è uno SLOT. Costo noto e accettato — sei
+> property `Corpo`, una per variante, perché `createSlot()` genera un id nuovo a ogni
+> chiamata.
+
+⚠ **Aperte e nominate**: dodici bande a **+2** su `bacheca xs`, `carte` sm·md·lg, `conti`
+e `hub-indice` — pagine che non condividono **nessuno** dei quattro componenti toccati
+(verificato per istanze), quindi il sospetto è geometria stantia sciolta dal ricalcolo,
+**non dimostrato**; le 16 card di `home` sono ad **altezza congelata** e hanno preso la
+correzione della main senza muoversi, cioè rendono il numero giusto col contenuto
+sbagliato; a `.atom/carousel-servizio/sm-xs` manca l'asse `size` (64 · 80 · 108) e la sua
+etichetta indossa `component/button/label/xs` (14/**30**) dove il kit dà 14/20, mentre
+`component/carousel/servizio/label` esiste già e non lo consuma nessuno.

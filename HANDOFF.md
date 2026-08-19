@@ -1,5 +1,67 @@
 # Passaggio di consegne
 
+## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
+
+**Base**: checksum delle 196 altezze **522.588,0901**. Rigenerala **prima di qualunque
+decisione** (`tools/gate/dump_altezze.js` in `use_figma` → `grezzo/figma.tsv` →
+`tools/gate/monta_altezze.py` → `tools/gate/classifica.py --form`): il file Figma ha piu'
+di un autore.
+
+### Che cosa e' stato fatto
+
+1. **`brand` chiusa**: 6489,24 · 5401,25 · 5617,25 · 5087,25 contro il kit
+   6489,2344 · 5401,2656 · 5617,2656 · 5087,2656 — **dieci blocchi su dieci a delta 0**.
+   Diario in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md).
+   I due blocchi grossi (infotabs e showcase) erano **vuoti**: dove il kit ha una pillola
+   intera Figma aveva una barra di linguette alta 74 e una vetrina con due paragrafi
+   generici.
+
+2. **Il blocco 0 montava la famiglia sbagliata.** `abstract/logo-Postepay+text` esisteva
+   in libreria con l'ancora `brand.shtml:54-71` scritta in descrizione, e aveva **zero
+   istanze**; `brand` usava `abstract/default-12col`, +198px di contenuto che il kit non
+   ha. Corretta anche la geometria della famiglia (gap 8, logo 32/44, sottotitolo su
+   `component/abstract/subtitle`).
+
+3. **Quattro correzioni di componente**, tutte con l'ancora misurata dal DOM:
+   `tab/vertical` 4 voci → **8** + padding 3/3 (382, la colonna del kit);
+   `pill-showcase` → SLOT **`Corpo`** al posto di `p + p + button-group` (i due include
+   del kit hanno corpi diversi) e gutter doppio tolto dalle varianti xs;
+   `Card/picture/stretch` → **un** bottone `.btn-xs` (36) invece di due `default` (52) e
+   `maxLines` 2/3 per il `line-clamp`;
+   `abstract/logo-Postepay+text` → geometria del kit.
+
+4. **Tavola `STATO — ciclo per schermata` rigenerata**: **27 chiuse su 50**, gate di
+   igiene a 80 sui quattro lati, verificata con lo screenshot e con l'invariante che
+   conta davvero — le **quattro colonne alte uguale** (1484 = 53 × 28), cioe' nessuna e'
+   andata a capo.
+
+### Da dove riparti
+
+`python3 tools/gate/classifica.py --form` — la prima aperta della fascia col form e'
+**`scheda-default` (Σ 14 203,68)**, che condivide con `brand` `pills-light-infotabs` e
+`pills-light-showcase-*`: i due componenti sono stati appena corretti, quindi parte di
+quel delta e' gia' modellato e va solo montato.
+
+⚠ **Prima di aprirla, chiudi le tre voci aperte** (dettaglio in
+`scratchpad/schermata-brand.md` §9):
+
+- **dodici bande a +2** su `bacheca xs`, `carte` sm·md·lg, `conti` ×4, `hub-indice` ×4 —
+  pagine che non condividono nessuno dei componenti toccati (verificato per istanze). Il
+  sospetto e' geometria stantia sciolta dal ricalcolo, **non dimostrato**: va misurato
+  blocco per blocco su `conti`, che e' la piu' regolare delle quattro;
+- le **16 card di `home`** sono `layoutSizingVertical: FIXED`: hanno preso la correzione
+  di `Card/picture/stretch` **senza muoversi**, cioe' rendono il numero giusto col
+  contenuto sbagliato. Da sbloccare misurando — `home` e' a Σ 0 e non si tocca al buio;
+- **`.atom/carousel-servizio/sm-xs`**: manca l'asse `size` (64 · 80 · 108, il kit li ha
+  tutti e tre) e l'etichetta indossa `component/button/label/xs` (14/**30**) dove il kit
+  da' 14/20 — e `component/carousel/servizio/label` esiste gia' e non lo consuma nessuno.
+  35 istanze, su schermate chiuse: si misura prima.
+
+E il **cancello visivo su `brand`** non e' stato eseguito: le altezze sono chiuse, la resa
+no.
+
+---
+
 ## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 0
 
 **Base**: checksum delle 196 altezze **536.219,0896**. Rigenerala **prima di qualunque

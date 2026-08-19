@@ -50,10 +50,10 @@ banner · Homepage con banner	lg	1334	866
 banner · Homepage con banner	md	1024	866
 banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	xs	414	1008
-hub-indice	lg	1334	1815.531
-hub-indice	md	1024	1772.7
-hub-indice	sm	768	1561.0632
-hub-indice	xs	414	2716.6355
+hub-indice	lg	1334	1817.531
+hub-indice	md	1024	1774.7
+hub-indice	sm	768	1563.0632
+hub-indice	xs	414	2718.6355
 hub-scheda	lg	1334	2946
 hub-scheda	md	1024	2946
 hub-scheda	sm	768	2817
@@ -86,26 +86,26 @@ profilo · Il tuo profilo	lg	1334	1434
 profilo · Il tuo profilo	md	1024	1528
 profilo · Il tuo profilo	sm	768	1633
 profilo · Il tuo profilo	xs	414	2257
-bacheca · Bacheca	lg	1334	997.0
-bacheca · Bacheca	md	1024	985.0
+bacheca · Bacheca	lg	1334	997
+bacheca · Bacheca	md	1024	985
 bacheca · Bacheca	sm	768	1177.64
-bacheca · Bacheca	xs	414	1163.91
+bacheca · Bacheca	xs	414	1165.91
 bacheca-messaggio · Messaggio	lg	1334	686
 bacheca-messaggio · Messaggio	md	1024	686
 bacheca-messaggio · Messaggio	sm	768	867
 bacheca-messaggio · Messaggio	xs	414	1097
-bpol/conti · Conti	lg	1334	2259.27
-bpol/conti · Conti	md	1024	2289.27
-bpol/conti · Conti	sm	768	2680.27
-bpol/conti · Conti	xs	414	3586.9099
-bpol/carte · Carte	lg	1334	2265.27
-bpol/carte · Carte	md	1024	2377.27
-bpol/carte · Carte	sm	768	2885.0999
+bpol/conti · Conti	lg	1334	2261.27
+bpol/conti · Conti	md	1024	2291.27
+bpol/conti · Conti	sm	768	2682.27
+bpol/conti · Conti	xs	414	3588.9099
+bpol/carte · Carte	lg	1334	2267.27
+bpol/carte · Carte	md	1024	2379.27
+bpol/carte · Carte	sm	768	2887.0999
 bpol/carte · Carte	xs	414	3459.6682
-brand · Pagina Brand	lg	1334	7181
-brand · Pagina Brand	md	1024	8263
-brand · Pagina Brand	sm	768	10051
-brand · Pagina Brand	xs	414	11176.9941
+brand · Pagina Brand	lg	1334	5087.25
+brand · Pagina Brand	md	1024	5617.25
+brand · Pagina Brand	sm	768	5401.25
+brand · Pagina Brand	xs	414	6489.2446
 a01 · Concept A (Elenco)	lg	1334	2080
 a01 · Concept A (Elenco)	md	1024	2025.1875
 a01 · Concept A (Elenco)	sm	768	1853
@@ -117,7 +117,7 @@ a02 · Concept A (Elenco, no prezzo)	xs	414	2359
 a03 · Concept A (Tabella)	lg	1334	2067
 a03 · Concept A (Tabella)	md	1024	1964.1875
 a03 · Concept A (Tabella)	sm	768	1790
-a03 · Concept A (Tabella)	xs	414	2422.0
+a03 · Concept A (Tabella)	xs	414	2422
 a04 · Concept A (Base)	lg	1334	1802
 a04 · Concept A (Base)	md	1024	1753.1875
 a04 · Concept A (Base)	sm	768	1607
@@ -174,23 +174,23 @@ serv-online-spedizioni	lg	1334	3134
 serv-online-spedizioni	md	1024	3180
 serv-online-spedizioni	sm	768	3457
 serv-online-spedizioni	xs	414	4864.9946
-form-01 · Form Funnel	xs	414	2594.2
-form-01 · Form Funnel	sm	768	1828.2
-form-01 · Form Funnel	md	1024	1863.2
 form-01 · Form Funnel	lg	1334	1875.2
-form-privacy · Form Funnel (privacy)	xs	414	3093
-form-privacy · Form Funnel (privacy)	sm	768	2299
-form-privacy · Form Funnel (privacy)	md	1024	2262
+form-01 · Form Funnel	md	1024	1863.2
+form-01 · Form Funnel	sm	768	1828.2
+form-01 · Form Funnel	xs	414	2594.2
 form-privacy · Form Funnel (privacy)	lg	1334	2274
-form-02 · Form Base	xs	414	1161
-form-02 · Form Base	sm	768	923
-form-02 · Form Base	md	1024	939.1875
+form-privacy · Form Funnel (privacy)	md	1024	2262
+form-privacy · Form Funnel (privacy)	sm	768	2299
+form-privacy · Form Funnel (privacy)	xs	414	3093
 form-02 · Form Base	lg	1334	966
-form-esito-01 · Form Esito	xs	414	802
-form-esito-01 · Form Esito	sm	768	824
-form-esito-01 · Form Esito	md	1024	989
+form-02 · Form Base	md	1024	939.1875
+form-02 · Form Base	sm	768	923
+form-02 · Form Base	xs	414	1161
 form-esito-01 · Form Esito	lg	1334	1001
-vol-01 · Vol Accordion	xs	414	2295
-vol-01 · Vol Accordion	sm	768	1671
-vol-01 · Vol Accordion	md	1024	1713
+form-esito-01 · Form Esito	md	1024	989
+form-esito-01 · Form Esito	sm	768	824
+form-esito-01 · Form Esito	xs	414	802
 vol-01 · Vol Accordion	lg	1334	1713
+vol-01 · Vol Accordion	md	1024	1713
+vol-01 · Vol Accordion	sm	768	1671
+vol-01 · Vol Accordion	xs	414	2295
