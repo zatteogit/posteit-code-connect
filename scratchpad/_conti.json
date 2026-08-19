@@ -1,0 +1,970 @@
+{
+ "414": {
+  "main .box-summary .box-body > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 16,
+    "y": 532.27,
+    "w": 382,
+    "h": 72,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 16,
+    "y": 620.27,
+    "w": 382,
+    "h": 358,
+    "m": "16/-12/-16/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main .box-summary .form-group": [
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 28,
+    "y": 620.27,
+    "w": 358,
+    "h": 76,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 28,
+    "y": 742.27,
+    "w": 358,
+    "h": 76,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 28,
+    "y": 818.27,
+    "w": 262.5,
+    "h": 80,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 28,
+    "y": 898.27,
+    "w": 262.5,
+    "h": 80,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   }
+  ],
+  "main .box-summary .form-group > *": [
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-iban",
+    "x": 28,
+    "y": 620.27,
+    "w": 358,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static overflow-break-word",
+    "id": null,
+    "x": 28,
+    "y": 648.27,
+    "w": 358,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-intestatario",
+    "x": 28,
+    "y": 742.27,
+    "w": 358,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 28,
+    "y": 770.27,
+    "w": 358,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-saldodisp",
+    "x": 28,
+    "y": 818.27,
+    "w": 262.5,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static fs-large fw-bold",
+    "id": null,
+    "x": 28,
+    "y": 846.27,
+    "w": 262.5,
+    "h": 28,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-saldocont",
+    "x": 28,
+    "y": 898.27,
+    "w": 262.5,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static fs-large fw-bold",
+    "id": null,
+    "x": 28,
+    "y": 926.27,
+    "w": 262.5,
+    "h": 28,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-intestatario-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-iban-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static overflow-break-word",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-bic-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-ritenuta-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-competenze-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-spese-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-int-credito",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-int-debito",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main .box-summary .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs m-0",
+    "id": null,
+    "x": 351.98,
+    "y": 532.27,
+    "w": 34,
+    "h": 30,
+    "m": "0/0/0/0",
+    "p": "2/0/2/0"
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "id": null,
+    "x": 28,
+    "y": 688.27,
+    "w": 30,
+    "h": 30,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0"
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs",
+    "id": null,
+    "x": 62.5,
+    "y": 688.27,
+    "w": 38,
+    "h": 30,
+    "m": "8/0/8/0",
+    "p": "2/4/2/4"
+   },
+   {
+    "tag": "a",
+    "cls": "btn btn-xs btn-default btn-link",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "main .box-summary .box-body > .row": [
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 101,
+    "y": 486.27,
+    "w": 744,
+    "h": 42,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row row-space row-fix",
+    "id": null,
+    "x": 101,
+    "y": 552.27,
+    "w": 744,
+    "h": 200,
+    "m": "24/-12/-16/-12",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "row",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/-12/0/-12",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main .box-summary .form-group": [
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 113,
+    "y": 552.27,
+    "w": 337.66,
+    "h": 76,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 474.66,
+    "y": 552.27,
+    "w": 234.33,
+    "h": 76,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 113,
+    "y": 672.27,
+    "w": 337.66,
+    "h": 80,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group",
+    "id": null,
+    "x": 474.66,
+    "y": 672.27,
+    "w": 234.33,
+    "h": 80,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   },
+   {
+    "tag": "div",
+    "cls": "form-group obj-wrap",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/24/0"
+   }
+  ],
+  "main .box-summary .form-group > *": [
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-iban",
+    "x": 113,
+    "y": 552.27,
+    "w": 337.66,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static overflow-break-word",
+    "id": null,
+    "x": 113,
+    "y": 580.27,
+    "w": 337.66,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-intestatario",
+    "x": 474.66,
+    "y": 552.27,
+    "w": 234.33,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 474.66,
+    "y": 580.27,
+    "w": 234.33,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-saldodisp",
+    "x": 113,
+    "y": 672.27,
+    "w": 337.66,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static fs-large fw-bold",
+    "id": null,
+    "x": 113,
+    "y": 700.27,
+    "w": 337.66,
+    "h": 28,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-saldocont",
+    "x": 474.66,
+    "y": 672.27,
+    "w": 234.33,
+    "h": 24,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static fs-large fw-bold",
+    "id": null,
+    "x": 474.66,
+    "y": 700.27,
+    "w": 234.33,
+    "h": 28,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-intestatario-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-iban-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static overflow-break-word",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-bic-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-ritenuta-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-competenze-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-spese-conto",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-int-credito",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "span",
+    "cls": "label-like stable",
+    "id": "label-int-debito",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/4/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "p",
+    "cls": "form-control-static",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "main .box-summary .btn": [
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs m-0",
+    "id": null,
+    "x": 699.95,
+    "y": 486.27,
+    "w": 133.05,
+    "h": 36,
+    "m": "0/0/0/0",
+    "p": "2/0/2/0"
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs me-sm-3",
+    "id": null,
+    "x": 113,
+    "y": 612.27,
+    "w": 94.13,
+    "h": 36,
+    "m": "8/16/8/0",
+    "p": "2/0/2/0"
+   },
+   {
+    "tag": "button",
+    "cls": "btn btn-default btn-xs",
+    "id": null,
+    "x": 227.63,
+    "y": 612.27,
+    "w": 77.38,
+    "h": 36,
+    "m": "8/0/8/0",
+    "p": "2/4/2/4"
+   },
+   {
+    "tag": "a",
+    "cls": "btn btn-xs btn-default btn-link",
+    "id": null,
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "m": "8/0/8/0",
+    "p": "2/0/2/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

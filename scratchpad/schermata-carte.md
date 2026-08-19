@@ -578,3 +578,47 @@ senza nessun token. La porta l'etichetta del bottone «Nascondi saldi», che nel
 a, Saldo disponibile, Saldo contabile) e scatola 462 · 274 · 282 · 282. Il componente è già
 pronto — i campi stanno in uno SLOT proprio perché il numero cambia per pagina — e va
 autorato lì.
+
+
+## `conti`: lo stesso pannello, quattro campi (19/08)
+
+Il componente era già pronto — i campi stanno in uno SLOT proprio perché il loro numero cambia
+per pagina — e `conti` lo riempie con **quattro** campi in una griglia 2×2 (IBAN + due bottoni,
+Intestato a, Saldo disponibile, Saldo contabile). Pannello **462 · 274 · 282 · 282**, celle
+esatte al centesimo, Σ `conti` **592 → 211**.
+
+> **Il padding inferiore del pannello NON è del componente: è una utility di pagina.**
+> `conti` scrive `box-wrap p-3` (16 su quattro lati), `carte` scrive `box-wrap p-3 pb-4` (24
+> sotto). Col `margin-bottom: -16` di `.row-fix` il netto è **0** per `conti` e **8** per
+> `carte`. Il valore comune va sulla main e la differenza resta override d'istanza — la regola
+> già scritta per `abstract-advantage` e le sue due consumatrici.
+
+> **In auto-layout un `itemSpacing` NEGATIVO è lecito, ed è l'unica forma che un margine
+> negativo può assumere.** Il `.btn-container` sotto l'IBAN porta `mt-n3 mt-sm-n4`, cioè −16 a
+> xs e −24 da sm: risale dentro il `padding-bottom` della `.form-group` sopra. Un padding non
+> può essere negativo, un gap sì. Modellato con `utility/spacing/n3-sm-n4`, che è la metà
+> negativa della scala dell'autore.
+
+> **Il gap fra i due bottoni non è un margine: sono due cose sommate.** `.me-sm-3` vale 16 da
+> 768 e 0 a xs, e i due `<button>` sono **inline-block** separati da uno spazio nel markup, che
+> a 14px Inter rende **4,47**. Il DOM dà 4,47 a xs e 20,47 da sm. È la stessa forma già vista
+> sui TEXT che huggano: uno spazio fra due inline-block è spaziatura di layout, non testo.
+
+> **Tre letture sbagliate in un giro, tutte per la stessa ragione: leggere nella call che
+> scrive.** La cella dell'IBAN ha dato 144 invece di 120 (il gap negativo «non applicato»), i
+> quattro campi hanno dato 216/100/132/132 (frame appena creati, ancora al default 100×100
+> perché non avevo scritto il sizing), e il pannello 430 invece di 282. In chiamata pulita:
+> 120, 120/76/80/80, 282. *Una geometria letta subito dopo la scrittura non è una misura: è il
+> valore di prima.*
+
+> **E un legame che non attecchisce non lo dice.** `setBoundVariable('width', …)` sulla cella
+> dell'IBAN — l'unica che aveva anche `itemSpacing` legato nello stesso ciclo — **non è mai
+> stato scritto**: `boundVariables.width` risultava assente su tutte e quattro le bande, e la
+> cella portava a ogni banda il numero di lg. Il difetto si vede solo interrogando il legame,
+> non il valore: a lg il valore era giusto. *Dopo aver legato una variabile, controlla che il
+> legame ci sia — non che il numero torni.*
+
+⚠ **Residuo nominato, e non è del pannello**: a sm `conti` passa da −14,68 a **+91,32**. Il
+pannello ora è giusto (274 contro i 168 di prima): il +91 era già lì, mascherato da un pannello
+troppo corto. È la firma già documentata — *un difetto e una compensazione danno il numero
+giusto su un elemento e sbagliato sull'altro* — e va cercato negli altri blocchi di `conti` a sm.
