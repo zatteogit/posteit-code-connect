@@ -4218,3 +4218,29 @@ Fatti del kit da non ri-derivare su `#content-main`: `padding: 1px 0` sul blocco
 `margin-bottom: 32` sull'ultimo **solo da md** (a xs e sm l'ultimo wrap e' il carosello, che
 non ce l'ha). Il `paddingBottom` della colonna a md e lg vale percio' `32 + 32 + 1 − 24` —
 un numero composto che va scritto, non lasciato come letterale muto.
+
+## `main-pills` accent non aveva il bordo, e uno SLOT rigenera gli id (19/08)
+
+`home` a Σ **562** (+92 / −246 / −128 / −96): chiusi il media object e la campagna a
+sm · md · lg. Dettaglio in [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+> **L'incoerenza fra fratelli dentro un set ha trovato un difetto di 2px per pillola.**
+> `tone=default`, `tone=xs-basic` (da sm) e `tone=lead` di `main-pills` portano uno stroke
+> 1px con `strokesIncludedInLayout: true`; **`tone=accent` non ne aveva nessuno**. Il kit
+> non lascia margine: `.main-pills-clear` mette `border-color: transparent`
+> (`core.css:9541`) e il bordo **resta, occupando 2px di scatola** — `bw=1px` sul DOM.
+> `tone=lead` aveva gia' la forma giusta (stroke a `opacity: 0`, incluso nel layout): non
+> c'era niente da progettare, solo da copiare dal fratello che l'aveva.
+
+> **Spostare un nodo dentro uno SLOT ne rigenera l'id, e `parent.children` resta stantio
+> nella STESSA call.** `riga.appendChild(media)` seguito da
+> `riga.children[0].layoutSizingHorizontal = 'FILL'` fallisce con «Node not found»: non solo
+> il riferimento raccolto prima, ma anche quello **appena riletto dal genitore**. La forma
+> che funziona e' spezzare in due call — una costruisce la struttura e sposta i nodi,
+> l'altra ci scrive sopra il sizing ricamminando. E' la stessa classe gia' pagata sui figli
+> di slot delle liste, vista dal lato del **contenitore** invece che del fratello.
+
+> **Un `+33` senza spiegazione si legge come errore, quindi va nel nome del nodo.** Il
+> `paddingBottom` del blocco campagna e' `32` (il `margin-bottom` di `.campaign-alfa`) **+1**
+> misurato sul `.main-pills-wrap` e non attribuito: il pannello e' `bt=0 bb=0` con
+> `padding: 0`, e `362 + 32` fa 394 contro i 395 del DOM. Dichiarato, non arrotondato via.

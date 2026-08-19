@@ -172,9 +172,47 @@ il kit al pixel.
 > scrivono: sono contenuto **autorato di pagina**, non struttura interna di un'istanza.
 > *La regola non e' «i morsetti non si scrivono»: e' «non si scrivono dentro un'istanza».*
 
-## 6. Aperte, misurate
+## 6. Il media object, e il bordo che `main-pills` accent non aveva (19/08)
 
-Σ **9923 → 845**, delta di pagina **−87 / −342 / −224 / −192**. Restano tre blocchi:
+Nel kit il blocco e' un `.main-pills.main-pills-clear.mode-light.bg-cyan` — cioe' la
+variante **`tone=accent`** — alto **229 · 146 · 146 · 146**, con dentro il media a sinistra
+e una `ul.list-arrow.list-arrow-large` a destra (`col-sm-7 col-md-6` + `col-sm-5 col-md-6`);
+a xs i due si impilano con `mt-3`. In Figma c'era **il solo media, nudo, 83 a tutte e
+quattro le bande**: mancavano il pannello e la lista.
+
+> **L'incoerenza fra fratelli dentro un set, di nuovo, e senza bisogno del kit.**
+> `tone=default`, `tone=xs-basic` (da sm) e `tone=lead` portano tutti uno stroke 1px con
+> `strokesIncludedInLayout: true`; **`tone=accent` non ne aveva nessuno**. Il kit non lascia
+> margine: `.main-pills-clear` mette `border-color: transparent` (`core.css:9541`), ma il
+> bordo **resta e occupa 2px di scatola** — misurato `bw=1px` sul DOM. `tone=lead` aveva
+> gia' la forma giusta (stroke a `opacity: 0`, incluso nel layout) e l'ho copiata.
+
+Il difetto valeva **2px per pillola accent** e si vedeva solo sommando: il blocco usciva
+243 · 168 · 176 · 176 contro i 245 · 170 · 178 · 178 del kit, cioe' **−2 a tutte e quattro
+le bande**, la firma di una costante. Effetto fuori da `home`: due pagine (`assistenza-chiamaci`,
+`assistenza-recupero-credenziali`), entrambe lontane dal kit di centinaia di pixel.
+
+> **Spostare un nodo dentro uno SLOT ne rigenera l'id, e `parent.children` resta stantio
+> nella stessa call.** `riga.appendChild(media)` seguito da `riga.children[0].layoutSizing…`
+> fallisce con «Node not found» — non solo il riferimento raccolto prima, ma anche quello
+> **appena riletto dal genitore**. La forma che funziona e' spezzare: una call costruisce la
+> struttura e sposta i nodi, la successiva ci scrive sopra il sizing ricamminando.
+
+## 7. La campagna: 32 di margine, 1 misurato, e 44 di contenuto (19/08)
+
+`.campaign-alfa` ha `margin-bottom: 32`, che in Figma non c'era; piu' **1px** che il
+`.main-pills-wrap` porta e che non ho saputo attribuire (il pannello e' `bt=0 bb=0` e
+`padding: 0`, e la somma `362 + 32` fa 394 contro i 395 misurati). I due stanno nel
+`paddingBottom` della colonna, col nome del nodo che li elenca — un 33 senza spiegazione si
+legge come errore.
+
+Esito: **419 · 427 · 427** a sm · md · lg, il kit al pixel. A **xs resta +44,02**, ed e' la
+**slide**: Figma la rende 495,99 dove il kit ne da' 451,98. Non e' un margine, e' contenuto —
+il testo della slide di `home` a xs.
+
+## 8. Aperte, misurate
+
+Σ **9923 → 562**, delta di pagina **+92 / −246 / −128 / −96**. Restano due voci:
 
 1. **Cerca spedizioni + Servizi in evidenza**: +48 / −246 / −128 / −96. Il kit ne fa **un
    blocco solo** con cinque righe, di cui due si escludono a vicenda: `row mt-3 equalize-wrap
@@ -183,9 +221,5 @@ il kit al pixel.
    spedizioni» in due posizioni. In mezzo: intestazione (68 · 68 · 68 · 74), la pista dei
    servizi (172 a tutte e quattro) e una riga di CTA (44 a xs, 36 altrove). Figma ne fa due
    blocchi e rende la pillola **anche a xs e sm nella posizione di md**.
-2. **campagna alfa**: +11 / −33 / −33 / −33. Mancano il `margin-bottom: 32` di
-   `.campaign-alfa` e **un pixel** che `.main-pills-basic` porta e che va ancora nominato; e
-   a xs il pannello della campagna in Figma e' **44,02 piu' alto** del kit (501,99 contro
-   457,97).
-3. **media object**: −146 / −63 / −63 / −63. Il kit da' al `.main-pills.main-pills-clear`
-   **229 a xs e 146** dalle altre bande; Figma ne rende **83** a tutte e quattro.
+2. **la slide della campagna a xs**: +44,02. Figma rende la slide **495,99** dove il kit
+   ne da' 451,98 — differenza di contenuto, non di margine.
