@@ -285,6 +285,60 @@ Portatori: `component/hero/heading/margin-top` (esisteva già) e
 > Sul bottone della searchbar vinceva lo **swap sul nodo**; sul bottone d'azione del tile
 > vinceva la **property**. È la stessa lezione della X dell'header, vista dai due lati.
 
-**Residuo dichiarato**: la freccia d'azione sta verticalmente accanto alla descrizione invece
-che in cima alla prima riga. L'allineamento del contenitore è corretto (`MIN` sotto 992); a
-posizionarla è la sua scatola dentro lo slot `Actions`. Non muove nessuna altezza.
+### La freccia d'azione, chiusa (19/08) — e la prima diagnosi era sbagliata
+
+Chiuso il residuo qui sopra, che era anche scritto male. Avevo attribuito la freccia centrata a
+`counterAxisAlignItems: CENTER` sulla variante `layout=selectable` di
+`.building-blocks/tile/content`, contro il `MIN` dei fratelli, e l'avevo portata a MIN: la
+freccia non si è mossa di un pixel, perché **quella proprietà non la governa**. Lo slot
+`Actions` è `layoutPositioning: ABSOLUTE` in tutte e tre le varianti, e un figlio assoluto
+ignora l'allineamento del genitore. Il carrier vero è il suo **`constraints.vertical`**, che su
+`selectable` valeva `CENTER` dove i due fratelli hanno `MIN`.
+
+> **L'incoerenza fra fratelli aveva ragione sull'oggetto e io ho sbagliato la proprietà.** Il
+> rilevatore ha indicato il nodo giusto — è la quarta volta in questo file che trova un difetto
+> senza bisogno del kit — ma la prima proprietà divergente che si legge non è per forza quella
+> che rende. La prova che discrimina costa una riga: **cambiarla e guardare se qualcosa si
+> muove.** Non si è mossa, e quello era il dato.
+
+**Misura del kit** (`bacheca`, DOM, quattro larghezze). Il `.tile-col-addon` porta
+`align-content-start align-content-md-center`: la freccia sta **in cima a xs e sm** e
+**centrata da 992**. L'svg 24×24 sta a **9,64** dal bordo della `.tile-row` a xs·sm e a
+**22,81** a md·lg, cioè `(68 − 41,64)/2 + 9,64`. Non è un valore, è una rampa per modo — e a xs
+la colonna è per giunta fuori flusso (`position:absolute; top:0`, `core.css:6719`).
+
+**Modellato** con `component/tile/row/actions-padding-top` = **6,64 · 6,64 · 19,81 · 19,81**
+(lo slot è 30×30 e il glifo ci sta dentro a +3) sul `paddingTop` dello slot, vincolo verticale
+riportato a `MIN` e `y = 0`. Verificato in chiamata pulita: scostamento del glifo a **delta 0
+sulle 8 istanze**, e le 196 altezze identiche alla cifra (**545.120,5101** prima e dopo).
+
+> **Il padding è l'unico carrier per-modo quando l'alignment è la cosa che cambia col
+> breakpoint.** Né `constraints` né `layoutAlign` sono legabili a una variabile, e nessuno dei
+> due si esprime per modo. È lo stesso ragionamento già fatto per le posizioni di `hero/intro`
+> («Figma non lega `x` e `y` a una variabile»): si sposta la domanda su una proprietà che una
+> variabile sa portare.
+
+> **`STRETCH`, provato prima, ricalcola `y` e altezza in funzione del genitore.** Sul main
+> (righe da 48/118) sembrava giusto; sulle istanze — righe da 190 e 68 — dava scostamenti di
+> **52,23** e **−22**, cioè la freccia sopra il bordo della riga. Con `MIN` la `y` resta quella
+> del main e il padding fa tutto il lavoro. *Un vincolo che «adatta» è la scelta sbagliata
+> quando ciò che vuoi è che il valore NON si adatti.*
+
+> E la trappola già nota, ripagata: **`constraints` non è sovrascrivibile su un'istanza**
+> (*«cannot be overridden in an instance: vertical-constraint»*). Si corregge sul main o da
+> nessuna parte — e siccome `use_figma` è transazionale, il tentativo di scriverlo
+> sull'istanza non ha lasciato niente a metà.
+
+### L'iniziale del bollino utente: `A` dove il kit dice `P` (19/08)
+
+Trovata affiancando la testata a scala 1, e vale per **tutte** le pagine con header loggato. Il
+kit scrive la lettera a mano in due include — `header-content-fedbar-logged.html:81` e
+`navbar-content-default-logged.html:61`, `<span class="fw-semibold" aria-hidden="true">P</span>`
+— perché l'utente di prova è «Pierferdinando». In Figma era `A`, autorata in **un punto solo**
+(le due varianti di `.atom/user`, `11496:4953` e `6693:95495`); l'header e le 200 bande la
+ereditano.
+
+> **È contenuto, non un valore di sistema**, e per questo nessun censimento strutturale lo
+> trova: l'istanza è sana, il main è vivo, lo stile di testo è quello giusto, e la scatola non
+> cambia di un pixel perché `A` e `P` sono larghe uguale a Inter Semi Bold 16. Terza cosa in
+> questa schermata che si vede **solo guardando**, dopo le icone e il testo segnaposto.

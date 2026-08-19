@@ -78,13 +78,13 @@ login	lg	1200	1285
 login	md	1024	1309
 login	sm	768	1295
 login	xs	414	1445
-index · MyPoste (area clienti)	xs	414	4210.6396
+index · MyPoste (area clienti)	xs	414	4240.6396
 profilo · Il tuo profilo	xs	414	2257
 bacheca · Bacheca	xs	414	1163.91
 bacheca-messaggio · Messaggio	xs	414	1097
 bpol/conti · Conti	xs	414	3306.26
 bpol/carte · Carte	xs	414	3315.76
-index · MyPoste (area clienti)	sm	768	3609.6399
+index · MyPoste (area clienti)	sm	768	3645.6399
 profilo · Il tuo profilo	sm	768	1633
 bacheca · Bacheca	sm	768	1177.48
 bacheca-messaggio · Messaggio	sm	768	867
@@ -96,7 +96,7 @@ bacheca · Bacheca	md	1024	984.84
 bacheca-messaggio · Messaggio	md	1024	686
 bpol/conti · Conti	md	1024	2163.0898
 bpol/carte · Carte	md	1024	2182.3398
-index · MyPoste (area clienti)	lg	1334	2763.6399
+index · MyPoste (area clienti)	lg	1334	2807.6399
 profilo · Il tuo profilo	lg	1334	1434
 bacheca · Bacheca	lg	1334	996.84
 bacheca-messaggio · Messaggio	lg	1334	686

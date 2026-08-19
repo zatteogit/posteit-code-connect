@@ -4001,3 +4001,48 @@ esattamente il padding-y 16→24), **C** riepilogo hero (`.box-bg` azzera il pad
 > `height: 1.5rem` (`core.css:10322`). E il `.box-footer` misura **25,64** perché quel link
 > è inline-block dentro un blocco: la stessa costante di line box già pagata sul
 > `.pagination-wrap` e sul `.tile-wrap`.
+
+## Un figlio ABSOLUTE ignora l'allineamento del genitore (19/08, la freccia di `bacheca`)
+
+Chiuso il residuo della freccia d'azione del tile: **delta 0 sulle 8 istanze**, **196 altezze
+identiche alla cifra** (545.120,5101 prima e dopo). Dettaglio in
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
+
+Fatto del kit da non ri-derivare: il `.tile-col-addon` porta `align-content-start
+align-content-md-center`, quindi la freccia sta **in cima a xs e sm** e **centrata da 992**;
+l'svg 24×24 e' a **9,64** dal bordo della `.tile-row` sotto 992 e a **22,81** sopra
+(`(68 − 41,64)/2 + 9,64`). A xs la colonna e' per giunta fuori flusso (`position:absolute;
+top:0`, `core.css:6719`).
+
+> **L'incoerenza fra fratelli ha indicato il nodo giusto e io ho corretto la proprieta'
+> sbagliata.** Avevo letto `counterAxisAlignItems: CENTER` contro il `MIN` dei fratelli e
+> l'avevo portata a MIN: la freccia non si e' mossa di un pixel. Lo slot e' `ABSOLUTE`, e **un
+> figlio assoluto ignora `counterAxisAlignItems`**: il carrier e' il suo `constraints.vertical`,
+> che divergeva allo stesso modo. *La prima proprieta' divergente che leggi non e' per forza
+> quella che rende — e la prova che discrimina costa una riga: cambiala e guarda se qualcosa si
+> muove. Non si e' mossa, e quello era il dato.*
+
+> **Quando cio' che cambia col breakpoint e' un ALLINEAMENTO, il carrier per-modo e' il
+> padding.** Ne' `constraints` ne' `layoutAlign` sono legabili a una variabile o esprimibili per
+> modo. Si sposta la domanda su una proprieta' che una variabile sa portare —
+> `component/tile/row/actions-padding-top` (6,64 · 6,64 · 19,81 · 19,81) — con vincolo `MIN` e
+> `y = 0`. E' la stessa mossa gia' fatta per le posizioni di `hero/intro` («Figma non lega `x` e
+> `y` a una variabile»).
+
+> **Il vincolo `STRETCH` ricalcola `y` e altezza in funzione del genitore, quindi e' la scelta
+> sbagliata quando vuoi che il valore NON si adatti.** Sul main (righe da 48/118) sembrava
+> giusto; sulle istanze — righe da 190 e 68 — dava scostamenti di **52,23** e **−22**, cioe' la
+> freccia sopra il bordo della riga. Con `MIN` la `y` resta quella del main.
+
+**E l'iniziale del bollino utente era `A` dove il kit dice `P`** — su tutte le pagine con header
+loggato. Il kit la scrive a mano in due include (`header-content-fedbar-logged.html:81`,
+`navbar-content-default-logged.html:61`) perche' l'utente di prova e' «Pierferdinando»; in Figma
+era autorata in un punto solo, le due varianti di `.atom/user`. *E' contenuto, non un valore di
+sistema: l'istanza e' sana, il main e' vivo, lo stile e' quello giusto, e `A` e `P` sono larghe
+uguale a Inter Semi Bold 16 — quindi nessun censimento strutturale e nessun cancello di altezza
+poteva vederlo.*
+
+⚠ **Quarta volta che un artefatto di misura entra nel repo**: `scratchpad/affiancate/`, 13 PNG
+per 3,3 MB, dopo `__render_*`, `__k1_/__k2_` e `__probe_*`. Ora e' in `.gitignore` con le altre
+cartelle di scatti. La regola resta quella gia' scritta li': **nel repo restano i RAPPORTI .md,
+che sono il verdetto, non l'immagine su cui si e' dato.**
