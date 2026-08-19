@@ -1,5 +1,105 @@
 # Passaggio di consegne
 
+## Stato al 19/08 (dodicesimo giro) — dove sei, e da dove riparti
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **546.406,2785**. **25 schermate chiuse su 50**, nessuna in corso.
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot (quattro
+colonne a 1484, nessun a-capo, margini della sezione `[80,80,80,80]`).
+
+| | inizio giro | fine giro |
+|---|---|---|
+| `carte` | Σ 114,67 | **Σ 2,61** |
+| `conti` | Σ 56,25 | **Σ 2,62** |
+| `bacheca` | 0 | **0** |
+
+Tutte e tre rendono `−0,65 / −0,65 / −0,66 / −0,66` contro il kit: è il **solo residuo di
+float** già argomentato, uguale su tutte le bande. Blocchi 8x8 di `carte`:
+**11,76 / 10,45 / 9,90 / 8,11 %** (a sm era 24,97 %).
+
+> **Il giro è nato da sei rilievi visivi dell'utente, e nessuno dei difetti trovati muoveva
+> un'altezza prima di essere corretto.** Il conto è quello che conta più dei Σ: le frecce del
+> carosello mancavano su *ogni* carosello del file, i tab non avevano icone, un'istanza larga
+> 1200 su 1334 spostava il breadcrumb di 67px, e un SVG scalato a metà mandava a capo il numero
+> di carta tre volte. Nessun cancello numerico poteva vederli.
+
+### Che cosa è stato fatto
+
+1. **Frecce del carosello.** slick le inietta a runtime, quindi ci sono a tutte le bande;
+   `.atoms/carousel-arrows` esisteva già e non era mai stata messa. Aggiunte a `carousel-servizi`
+   (3 varianti, con `slick-list` come nodo che ritaglia e la coppia `ABSOLUTE` fuori dal box) e al
+   carosello `carte payment` di xs: x resa **310 · 652 · 890 · 1145**, il kit al pixel.
+2. **Asse icona su `.atom/tab/tab-item`** — `Has Icon` (default `false`) + `Icon Type`, gap 4, col
+   glifo **blu** (`color/interaction/default/icon/enabled`, perché nel kit `a svg { fill: #0047bb }`).
+   Acceso su `carte` e `conti`; `documentale` e `glossario` restano senza, come il loro markup.
+3. **`.scroll-content-x > ul` non va a capo: scorre** (`core.css:632`). ⚠ Correzione a un mio giro
+   precedente: avevo tolto il ritaglio citando `core.css:10781`, ma `.list-inline-basic` da sola
+   non dichiara `overflow` — **l'antenato sì**. Otto righe di chip a **43,27**, blocchi
+   `#content-filter` a **67,27 · 75,27 · 75,27** (59,27 su `conti` a xs, dove non è `hidden-xs`).
+4. **`abstract/myposte-conti` rifatto.** Il pin diceva «completamente sbagliato» ed erano quattro
+   difetti insieme: l'ultimo accesso in fila col breadcrumb invece che accanto all'`h1`, corpo
+   12/18 bold invece di 14/20 regular, gap fra le righe che il kit non ha, e le istanze più
+   strette del frame. Ora **171 · 155 · 189 · 201**, e `bacheca` — che condivide la famiglia — non
+   si è mossa di un pixel.
+5. **Le quattro `cards-payment`** riportate alla scala del kit (390×247,03 a xs, 455,98×288,83 da
+   sm) coi corpi di testo scalati; il blocco «Le tue carte» chiude a **336,03** contro 336,02.
+6. **`paragraphSpacing` a 0** sul box-message di `conti` e sulle 7 varianti del main.
+7. **La property `label` di `.atom/user`** collegata al TEXT: 24 bande con header loggato
+   rendevano «Anna Rita» col disco «P».
+8. **Il titolo del riepilogo di `conti` a xs** ora va a capo come nel kit (colonna 294,33), e la
+   `.payment-card` di `carte` rende 455,98×288,83 con i 6 della riga inline.
+
+### Cose nuove nel file
+
+Property `Has Icon` + `Icon Type` su `.atom/tab/tab-item`, `Icon Type` su
+`box-message/rack/custom`; variabile `component/carousel/servizi/arrows-offset-top` (0·0·10·0);
+`carousel-servizi` ristrutturato con un figlio `slick-list` che ritaglia. Descrizioni riscritte
+sui tre set toccati.
+
+### Sette cose che il giro ha insegnato
+
+1. **Una scatola `FIXED` sbaglia in due direzioni opposte con lo stesso valore.** 16 istanze di
+   `link/default` erano `FIXED 142`: la stessa misura rendeva un'etichetta da 111 «lontana 39» dal
+   bottone e una da 160 «sbordante di 18». Il rilevatore è `layoutSizingHorizontal === 'FIXED'` su
+   un'istanza che dovrebbe huggare, non il confronto col kit.
+2. **Un legame su `width` riporta l'istanza a `FIXED`.** `abstract/myposte-conti` aveva la `width`
+   legata a `tech/viewport/min-width`: finché c'è, `FILL` non regge. *La firma che lo distingue da
+   una scrittura persa è che il valore **ritorna**, e si vede solo in un giro successivo.*
+3. **`paragraphSpacing` vale 8 di default, e un `<br>` non è un paragrafo.** Un testo con
+   interlinea 24 la cui altezza non è multipla di 24 ha un paragrafo di troppo. ⚠ La proprietà
+   **non si scrive** su un TEXT dentro un'istanza e la rilettura conferma il valore scritto: il
+   valore vero emerge solo **riscrivendo i `characters`**.
+4. **`SCALE` scala la scatola, non il font.** È il difetto opposto al vettore stirato di `landing`:
+   lì l'inchiostro seguiva la scatola, qui non la segue e la scatola resta coerente con sé stessa.
+5. **Una property che esiste e non pilota niente è peggio di una property che manca**: il pannello
+   mostra il valore giusto e chi lo imposta non vede cambiare nulla. Si trova solo leggendo
+   `componentPropertyReferences` sul nodo, mai dal valore.
+6. **Prima di dire che un testo va a capo diversamente, fai la prova controllata.** Le label di
+   «Operazioni veloci» sembravano divergere: misurando i pezzi di stringa fuori tela, Figma spezza
+   **esattamente dove spezza il kit**. Due numeri plausibili non discriminano.
+7. **Lo stesso difetto costa 2,83 a una banda e zero alle altre tre.** La `.payment-card` è
+   sbagliata ovunque, ma da md la sua colonna non è la più alta della riga.
+
+### Il prossimo lavoro, in ordine
+
+1. **`tools/gate/classifica.py --form`** (sempre con `--form`). La fascia col form è ora chiusa
+   fino ad **`assistenza-home` (Σ 22,28)**, che è la prima aperta; poi `home` (9923), `brand`
+   (14077), `scheda-default` (14228).
+2. **L'asse `forma` sul box-rack** — misure kit-side pronte in `scratchpad/kit-misure-box-rack.md`;
+   la C e la D restano da valutare (D è solo su `myposte-index`, raggio 16 da `myp.css`).
+3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1 fanno
+   75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine con le tab.
+4. **I 4px di scarto orizzontale** delle voci del carosello «Operazioni veloci»: nel kit la riga
+   slick ha il margine negativo della `.row` (−12) e la `.slick-list` un padding di 8, quindi le
+   voci partono a `container − 4`; in Figma la pista comincia al bordo del contenuto. Dichiarato,
+   non corretto — non muove nessuna altezza.
+
+> ⚠ **Buco di famiglia, ancora aperto**: `button/icon/on-light` ha `Size = default` (52) e `xs`
+> (30); il kit chiede **36**, la taglia di `.btn-responsive`, che `button/default/on-light` ha e la
+> famiglia icon-only no.
+
+---
+
 ## Stato al 19/08 (undicesimo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
