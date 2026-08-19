@@ -4061,3 +4061,32 @@ sorelle `content=placeholder` l'hanno accesa.
 > **+8 in orizzontale e +33 in verticale** — e il difetto era il secondo, cioè il testo scritto
 > in un altro nodo. *Il confronto visivo serve a scegliere dove misurare, mai a emettere il
 > verdetto.*
+
+## `carte`: la struttura si verifica sugli scostamenti, non sulle altezze (19/08)
+
+Il kit tiene i margini **fra** i blocchi, Figma li ripiega **dentro**: confrontare le altezze
+blocco per blocco dà `+32` ovunque e non significa niente. Il confronto che decide è quello
+degli **scostamenti cumulativi** dalla cima di `main` — e su `carte` coincidono col kit a
+tutte e quattro le bande. Dettaglio in [`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+> **Un blocco può non chiamarsi come la sua classe.** `#content-abstract` in Figma è l'istanza
+> `abstract/myposte-conti`: un censimento che cerca i figli il cui nome comincia per `content`
+> ne trova **quattro su cinque** e non fallisce. È la terza volta che il selettore per nome
+> trova oggetti diversi su pagine diverse.
+
+**Il componente `pagination` diverge dal kit in quattro punti**, misurati su `carte` a 1334 e
+414 (`ul.pagination > li > a`): corpo **16/22,857** contro 14/20; voce **32,8 × 34,84** contro
+32×32; gap **6 a lg / 4 a xs** contro 4 letterale; e prev/next che nel kit è una **pillola
+identica alla voce con un TEXT `«`** (glifo 8,64 × 20) mentre in Figma era un frame **senza
+padding né raggio con un'icona vettoriale 24×24**.
+
+Chiuso il quarto — il glifo — perché è l'unico a rischio zero: il control ha ora la scatola
+dell'item e resta **32×32**, quindi delta 0 sulle 196 altezze. Gli altri tre muovono la
+geometria (+2,84 per riga) e vanno fatti **insieme** al ritiro dello `0,84` che i wrap di
+`carte`, `conti` e `bacheca` usano per compensarli.
+
+> **Una compensazione messa nel posto sbagliato si riconosce dal decimale.** Il `paddingBottom`
+> di `16,84` sul `pagination-wrap` non è una misura del kit: è il debito dell'atomo (34,84 −
+> 32 = 2,84) parcheggiato un tier più su nel giro `bacheca` del 16/08. Finché sta lì, il
+> residuo di pagina è **−0,66** e sembra un float — e non lo è: un residuo di float è una
+> frazione senza causa, questo ha la causa e l'indirizzo.
