@@ -3,72 +3,72 @@
 ## Stato al 19/08 (decimo giro) — dove sei, e da dove riparti
 
 **Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **541.397,8311** (era 539.659,4715: la differenza è il difetto
-qui sotto, non lavoro). **22 schermate chiuse su 50** — una in meno di ieri, e la riga che
-se n'è andata è quella che conta.
-
-### Il fatto del giro: `bacheca` era dichiarata chiusa e non lo era
-
-I **24 frame di pagina della sezione MyPoste** (`index`, `profilo`, `bacheca`,
-`bacheca-messaggio`, `conti`, `carte`) hanno `primaryAxisSizingMode: FIXED`: dichiarano
-un'altezza e **non seguono il contenuto**. Gli altri 172 sono `AUTO`.
-
-| | Δ (contenuto − frame), prima della correzione |
-|---|---|
-| `bacheca`, quattro bande | **+32** ciascuna |
-| `carte` xs/sm/md/lg | +797 / +356 / +35 / +11 |
-| gli altri 16 | 0 |
-
-`bacheca` è a **Σ 136** (+34 costante alle quattro bande, dopo che la geometria si è
-assestata), non a Σ 0: il suo contenuto è più alto del suo box da sempre, e il confronto
-col kit leggeva il box. **Il +34 è costante su tutte e quattro le bande, quindi ha una
-causa sola**, ancora da trovare — è il primo lavoro di chi riprende, e costa poco.
-
-Portati tutti e 24 ad `AUTO`; **188 bande su 196 ferme alla cifra**. Guardia aggiunta a
-`tools/gate/dump_altezze.js`: il dump restituisce ora `ok: false` e l'elenco `sbordi` se
-un frame di pagina non contiene il proprio contenuto.
+checksum delle 196 altezze **541.261,8311** (era 539.659,4715, e la differenza è tutta
+`carte`). **23 schermate chiuse su 50**, tutte ferme.
 
 ### `carte` e `conti`, aperte insieme — Σ 3085 → 1482,67 la prima
 
 Nel kit sono **la stessa pagina a meno di tre blocchi** (verificato col diff
 whitespace-insensitive): intestazione, «Operazioni veloci» e «Movimenti» sono lo stesso
-markup. **Movimenti vale il 78 %** del delta delle due pagine.
+markup. **Movimenti vale il 78 %** del delta delle due pagine, e in Figma era modellato in
+**due modi diversi e incompleti in entrambi** — `nav + h2 + 5 Tile + pagination` su
+`carte`, `nav + box-rack + h2 + toolbar + filtri + tabella` su `conti`. L'unione dei due è
+il kit; l'intersezione è quasi niente.
 
-Chiusa la sua parte grossa, la lista dei cinque `.panel-tile`: **20 tile su 20 a delta 0
-alle quattro bande**, comprese le due andate a capo (la descrizione a xs, l'ATM a md).
-Fatte anche la riga toolbar (49 · 61 · 77 · 77, il kit al pixel), la riga della
-paginazione, quella dei tile e i margini della nav-tabs.
+Chiusa la parte grossa, la lista dei cinque `.panel-tile`: **20 tile su 20 a delta 0 alle
+quattro bande**, comprese le due andate a capo (la descrizione a xs, l'ATM a md), che sono
+la prova che le larghezze sono giuste — un punto di andata a capo non si azzecca col
+numero sbagliato. Fatte anche la riga toolbar (**49 · 61 · 77 · 77**, il kit al pixel), la
+riga della paginazione, quella dei tile e i margini della nav-tabs.
 
 **Residuo del blocco: −338,30 · −204,66 · −164,66 · −164,66, e ogni pixel ha un nome** —
 riga A (`box-rack` «Cerca operazioni») 177,64 · 96 · 96 · 96, riga C (filtri) 159,02 ·
 107,02 · 67,02 · 67,02, interno della nav-tabs 1,64.
 
 Spec completa del blocco, misurata dal DOM su quattro bande:
-[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
-Misure kit-side dei blocchi **per-pagina** (quelli che le due pagine non condividono):
-`scratchpad/kit-misure-carte-blocchi-2-3-4.md` e
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md). Misure kit-side dei
+blocchi **per-pagina**: `scratchpad/kit-misure-carte-blocchi-2-3-4.md` e
 `scratchpad/kit-misure-conti-blocchi-2-3-4.md`.
+
+### Il difetto di sistema del giro: i frame di pagina che non seguono il contenuto
+
+I **24 frame di pagina della sezione MyPoste** (`index`, `profilo`, `bacheca`,
+`bacheca-messaggio`, `conti`, `carte`) avevano `primaryAxisSizingMode: FIXED`: dichiaravano
+un'altezza e **non seguivano il contenuto**; gli altri 172 erano `AUTO`. Portati tutti ad
+`AUTO`. Guardia aggiunta a `tools/gate/dump_altezze.js`: `ok: false` più l'elenco `sbordi`
+se un frame non contiene ciò che ha dentro.
+
+> ⚠ **E la prima cosa che il rilevatore nuovo ha trovato è stata una regressione mia**, non
+> un difetto vecchio — vale la pena leggerla, perché la trappola è riutilizzabile. Avevo
+> corretto `.building-blocks/tile/field` sulla **main** dopo un censimento che diceva «100
+> istanze, tutte su `carte`». Il censimento aveva un **tetto di profondità** (`p > 14`) e
+> su `bacheca` quelle istanze stanno a **profondità 16**: ha risposto un numero invece di
+> dire «ho smesso di scendere», e su quel numero poggiava l'unica ragione per cui toccare
+> la main sembrava sicuro. La correzione era anche **sbagliata di tier** — il building
+> block modella la `.form-group`, non il `.tile-wrap`, e su `bacheca` il `.tile-wrap` è un
+> frame autorato in pagina, quindi il padding si applicava due volte. Ritirata dalla main,
+> rimessa sulle 80 istanze di `carte`: `bacheca` è di nuovo a **Σ 0**, ora con la scatola
+> che segue davvero il contenuto.
 
 ### Il prossimo lavoro, in ordine
 
-1. **`bacheca`, il +34 costante** — una causa sola, quattro bande, schermata piccola.
-2. **Riga A di Movimenti**: il `box-rack` esiste (`box-message/rack/custom`, `breakpoint =
+1. **Riga A di Movimenti**: il `box-rack` esiste (`box-message/rack/custom`, `breakpoint =
    xs | sm-md-lg`) e rende 64/72/64/64 dove il kit dà 80 · 80 · 80 · 161,64. Le differenze
    stanno nella **struttura interna dell'istanza** (wrap dell'icona 64 dove il kit dà 28,
    padding `8/16/8/0` dove il kit dà 16 su quattro lati), che dall'esterno non si scrive:
    va corretta la main, che ha consumatori su **tre pagine** (`index`, `conti`, `carte`) —
-   nessuna chiusa, quindi si può fare, ma prima il censimento, perché i cinque consumatori
-   potrebbero modellare `.box-rack` diversi.
-3. **Riga C di Movimenti**: chiede di stabilire **quale famiglia modella
+   nessuna chiusa, quindi si può fare, ma **prima il censimento, e senza tetto di
+   profondità**, perché i consumatori potrebbero modellare `.box-rack` diversi.
+2. **Riga C di Movimenti**: chiede di stabilire **quale famiglia modella
    `.container-switch`** (tre `label.switch.switch-round` da 35,03 × 35,02 dentro
    `ul.list-inline-basic`). In questo kit `.lever` indica **due cose diverse** e il
    discriminante è l'antenato: sceglierla a occhio è il modo documentato di sbagliare
    famiglia. Candidati da misurare: `square-control`, `toggle/single/switch`,
    `.atom/button-group/chip/single`.
-4. **Poi il blocco Movimenti si copia su `conti`**, che nel kit ce l'ha identico: lì è
+3. **Poi il blocco Movimenti si copia su `conti`**, che nel kit ce l'ha identico: lì è
    modellato come `box-rack + toolbar + filtri + tabella` (una **tabella** dove il kit ha
    cinque `.panel-tile`, e senza paginazione).
-5. Poi i blocchi per-pagina, con le misure già pronte nei due file qui sopra.
+4. Poi i blocchi per-pagina, con le misure già pronte nei due file qui sopra.
 
 > ⚠ **Buco di famiglia, dichiarato**: `button/icon/on-light` ha `Size = default` (52) e
 > `xs` (30); il kit chiede **36**, la taglia di `.btn-responsive`, che

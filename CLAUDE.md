@@ -3865,31 +3865,55 @@ pagine. L'asset va sulla **main della slide**, col file per banda che il kit sce
 > rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
 > sbaglia banda e misura insieme.
 
-## Il cancello misurava la scatola, non il contenuto (19/08, `carte` e `bacheca`)
+## Il cancello misurava la scatola, non il contenuto (19/08, `carte`)
 
 **24 frame di pagina su 196 — tutta la sezione MyPoste — avevano
 `primaryAxisSizingMode: FIXED`**: dichiaravano un'altezza e non seguivano il contenuto.
 Gli altri 172 erano `AUTO`. Rilevatore, una riga: la differenza fra il frame e il suo
-unico figlio. `bacheca` sbordava di **32 a tutte e quattro le bande** ed era **dichiarata
-chiusa a Σ 0**; `carte` fino a 797. Portati ad `AUTO`, base 539.659,4715 → **541.397,8311**
-con 188 bande ferme alla cifra. Guardia in `dump_altezze.js`: `ok: false` + elenco
-`sbordi` se un frame non contiene ciò che c'è dentro.
+unico figlio. Portati ad `AUTO`; guardia in `dump_altezze.js` (`ok: false` + elenco
+`sbordi`).
 
 > **Un cancello che non si muove ha due letture opposte** — «non è successo niente» e
 > «non lo sto misurando» — e portano ad azioni opposte. A separarle non è guardare meglio
 > il numero: è un **secondo rilevatore che non condivida la quantità col primo**. Qui il
 > primo misurava un'altezza dichiarata e il secondo una relazione (contenitore ⇄
-> contenuto), ed è per questo che ha funzionato.
+> contenuto).
 
 > **È la forma estrema del difetto del blocco 2 di `landing`** — «la misura di pagina è la
-> somma di ciò che i contenitori DICHIARANO» — ma un piano più su: qui il contenitore che
+> somma di ciò che i contenitori DICHIARANO» — ma un piano più su: il contenitore che
 > mentiva era **il frame di pagina**, cioè l'unità su cui il ciclo giudica *tutte* le
 > schermate. Un difetto nello strumento di misura non si vede misurando.
 
-> **Il +34 residuo di `bacheca` è costante sulle quattro bande, quindi ha una causa
-> sola.** Un delta che non cambia col breakpoint non è la somma di difetti responsivi: è
-> un pezzo di altezza aggiunto sempre. Costa poco trovarlo, e va trovato prima di
-> rimetterla fra le chiuse.
+### Un tetto di profondità è un filtro che non si dichiara
+
+La prima cosa che il rilevatore nuovo ha trovato non è stato un difetto vecchio: è stata
+**una regressione appena introdotta**, che il frame congelato stava nascondendo. Vale la
+pena della catena intera, perché ogni anello è riutilizzabile.
+
+1. Il censimento di `.building-blocks/tile/field` diceva **«100 istanze, tutte su
+   `carte`»**, e su quella riga ho deciso che correggere la **main** era sicuro.
+2. Il censimento aveva `if (p > 14) return`. Su `bacheca` quelle istanze stanno a
+   **profondità 16** (frame → page-shell → main → slot → blocco → slot → content-wrap →
+   container → slot → `Tile/Default` → slot → `tile/content` → slot `Fields` → `row gx-3`
+   → cella → `tile-wrap` → campo). **Non ha detto «ho smesso di scendere»: ha detto un
+   numero.**
+3. `bacheca` è cresciuta di **34 a tutte e quattro le bande** e nessuna misura lo ha
+   detto, perché il suo frame era `FIXED`.
+4. La forma del numero era la prova: **+34 costante su quattro bande è una causa sola**, e
+   una causa sola comparsa proprio nel giro in cui si è toccato un building block
+   condiviso non è un difetto preesistente. L'avevo scritto in consegna come tale, ed era
+   falso.
+
+> **La correzione era sbagliata anche di tier, e si vede solo col SECONDO consumatore
+> davanti.** Il building block modella la `.form-group`, non il `.tile-wrap`: su `bacheca`
+> il `.tile-wrap` è un frame **autorato in pagina**, quindi il padding finiva applicato due
+> volte (8+8+53+8+8 = 85 dove il kit dà 68). E le due pagine hanno **label diverse** —
+> `.label-like` 14px su `carte`, `span.stable.fw-bold` 16px su `bacheca` — che rendono la
+> stessa line box da 24 per due ragioni diverse: il `+1` di arrotondamento vale per la
+> prima e non per la seconda. *Un componente con un consumatore solo non insegna dov'è il
+> suo confine; col secondo, il confine si vede in una misura.*
+
+Ritirata dalla main e messa sulle 80 istanze di `carte`, dove il consumatore è uno e noto.
 
 ### `carte` ⇄ `conti`: lo stesso blocco modellato in due modi, e nessuno giusto
 
@@ -3907,13 +3931,10 @@ riga della nav-tabs è `8` (margin-top della `ul`, che esce dal container senza 
 75,64 + `8/16`; il `.pagination-wrap` è **56,84** = 8 + 34,84 + 8 + 6 di line box degli
 `li` inline-block; il `.tile-wrap` è **69** = 8 + 25 + 4 + 24 + 8.
 
-- **`.building-blocks/tile/field` rendeva 46 dove il kit dà 69**, e il censimento ha
-  deciso il tier: **100 istanze, tutte su `carte`** — il raggio d'azione coincideva con la
-  schermata, quindi correzione alla radice senza rischio. Label su
-  `component/form/label` (14/**24**, non `body/small/regular` 14/20), `paddingBottom: 1`
-  per la line box di uno `<span>` **inline** 14/24 dentro un blocco 16/24 (24,75 → 25),
-  `itemSpacing` 4 (`.panel-tile .form-control-static { margin-top: .25rem }`,
-  `core.css:5761`), padding `8/0/8/0` del `.tile-wrap`.
+- **Il `.tile-wrap` di `carte` è 69** = 8 + 25 + 4 + 24 + 8: la line box di uno `<span>`
+  **inline** 14/24 dentro un blocco 16/24 vale 24,75 → 25, il 4 è
+  `.panel-tile .form-control-static { margin-top: .25rem }` (`core.css:5761`), gli 8 sono
+  il padding del `.tile-wrap`. In Figma sta sulle **istanze**, non sulla main — v. sopra.
 
 > **Uno slot che hugga trasforma il contenitore in un righello.** Corretti stili e padding,
 > i tile restavano corti di **24 esatti** — una riga di testo — solo dove la larghezza

@@ -1,0 +1,258 @@
+{
+ "414": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 123,
+    "m": "0/0/0/0",
+    "p": "24/0/16/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content mb-2 mb-sm-4",
+    "id": "content-filter",
+    "x": 0,
+    "y": 175,
+    "w": 414,
+    "h": 192.27,
+    "m": "0/0/8/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content pt-3",
+    "id": "content-main",
+    "x": 0,
+    "y": 375.27,
+    "w": 414,
+    "h": 523.64,
+    "m": "0/0/0/0",
+    "p": "16/0/40/0"
+   }
+  ],
+  "header": [
+   {
+    "tag": "header",
+    "cls": "sticky",
+    "id": null,
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "footer": [
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 898.91,
+    "w": 414,
+    "h": 265,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 155,
+    "m": "0/0/0/0",
+    "p": "40/0/32/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content mb-2 mb-sm-4",
+    "id": "content-filter",
+    "x": 0,
+    "y": 219,
+    "w": 768,
+    "h": 121,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content pt-3",
+    "id": "content-main",
+    "x": 0,
+    "y": 364,
+    "w": 768,
+    "h": 636.48,
+    "m": "0/0/0/0",
+    "p": "16/0/40/0"
+   }
+  ],
+  "header": [
+   {
+    "tag": "header",
+    "cls": "sticky",
+    "id": null,
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "footer": [
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 1000.48,
+    "w": 768,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 189,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content mb-2 mb-sm-4",
+    "id": "content-filter",
+    "x": 0,
+    "y": 253,
+    "w": 1024,
+    "h": 137,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content pt-3",
+    "id": "content-main",
+    "x": 0,
+    "y": 414,
+    "w": 1024,
+    "h": 393.84,
+    "m": "0/0/0/0",
+    "p": "16/0/40/0"
+   }
+  ],
+  "header": [
+   {
+    "tag": "header",
+    "cls": "sticky",
+    "id": null,
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "footer": [
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 807.84,
+    "w": 1024,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 201,
+    "m": "0/0/0/0",
+    "p": "40/0/40/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content mb-2 mb-sm-4",
+    "id": "content-filter",
+    "x": 0,
+    "y": 265,
+    "w": 1334,
+    "h": 137,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content pt-3",
+    "id": "content-main",
+    "x": 0,
+    "y": 426,
+    "w": 1334,
+    "h": 393.84,
+    "m": "0/0/0/0",
+    "p": "16/0/40/0"
+   }
+  ],
+  "header": [
+   {
+    "tag": "header",
+    "cls": "sticky",
+    "id": null,
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 0,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "footer": [
+   {
+    "tag": "footer",
+    "cls": "",
+    "id": "footer",
+    "x": 0,
+    "y": 819.84,
+    "w": 1334,
+    "h": 177,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

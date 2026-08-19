@@ -35,12 +35,9 @@ CHIUSE = {
     'a01', 'approfondimento', 'b04', 'b05', 'banner', 'cerca-risultati-luoghi',
     'form-02', 'form-esito-01', 'form-privacy', 'form-01', 'cerca-mappa',
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
-    'cerca-risultati', 'cerca-mappa-risultati', 'cerca-spedizioni',
+    'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',
     'landing', 'premium',
 }
-# ⚠ `bacheca` NON e' piu' fra le chiuse: era dichiarata a Sigma 0 misurando un frame con
-# l'altezza congelata (19/08). Il suo contenuto e' 34px piu' alto del suo box a TUTTE e
-# quattro le bande, quindi e' a Sigma 136, con una causa sola ancora da trovare.
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: `b01`, `b02` e
 # `b03` sono aperte (Σ 12, 80, 38) ma nessuno le sta lavorando, e marcarne tre rende
 # il simbolo muto. Deve anche coincidere con la tavola sul canvas, che e' rigenerata

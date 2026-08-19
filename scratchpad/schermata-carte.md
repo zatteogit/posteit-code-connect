@@ -204,29 +204,49 @@ misurava 1404 a xs (era 607) e il frame di pagina continuava a dire 2172.
 **I frame di pagina di tutta la sezione MyPoste — 24 su 196 — hanno
 `primaryAxisSizingMode: 'FIXED'`.** Dichiarano un'altezza e se la tengono mentre dentro
 cresce qualunque cosa. Rilevatore: la differenza fra il frame e il suo unico figlio.
-
-| | Δ (figlio − frame) |
-|---|---|
-| `bacheca` ×4 bande | **+32** ciascuna |
-| `carte` xs/sm/md/lg | +797 / +356 / +35 / +11 |
-| gli altri 16 | 0 |
-
-> **`bacheca` era dichiarata chiusa a Σ 0 e non lo era: è a Σ 128.** Il suo contenuto è
-> stato 32px più alto del suo box per tutto il tempo, a tutte e quattro le bande, e il
-> confronto col kit leggeva il box. Non è una misura imprecisa — è la misura di un'altra
-> quantità: *la somma di ciò che i contenitori dichiarano, non di ciò che contengono*,
-> cioè lo stesso difetto del blocco 2 di `landing`, qui però **dentro lo strumento che
-> giudica tutte le schermate**.
-
-Portati tutti e 24 ad `AUTO`: base **539.659,4715 → 540.986,4715**, e le altre **188
-bande ferme alla cifra**. `carte` scende da Σ 3085 a **Σ 1886**; `bacheca` compare a
-Σ 128. Guardia aggiunta a `tools/gate/dump_altezze.js`: il dump ora **si rifiuta**
-(`ok: false`) se un frame di pagina non contiene il proprio contenuto.
+Portati tutti e 24 ad `AUTO`.
 
 > **Un cancello che non si muove ha due letture opposte** — «non è successo niente» e
 > «non lo sto misurando» — e costano l'una l'opposto dell'altra. A separarle non è
 > guardare meglio il numero: è un secondo rilevatore che non condivida la quantità col
-> primo.
+> primo. Qui il primo misurava un'altezza dichiarata, il secondo una **relazione**
+> (contenitore ⇄ contenuto).
+
+### 4. E la prima cosa che il rilevatore nuovo ha trovato è stata una mia regressione
+
+Sbloccati i frame, `bacheca` — chiusa a Σ 0 da tre giorni — usciva **+34 a tutte e
+quattro le bande**. Ho scritto in consegna che era un difetto preesistente che il frame
+congelato nascondeva. **Falso, e la prova che era falso stava nella forma del numero**:
++34 costante su quattro bande è *una causa sola*, e una causa sola comparsa proprio nel
+giro in cui avevo toccato un building block condiviso non è una coincidenza.
+
+Il difetto era il mio censimento. Aveva un tetto di profondità (`if (p > 14) return`), e
+su `bacheca` le istanze di `.building-blocks/tile/field` stanno a **profondità 16**:
+frame → page-shell → main → slot → blocco → slot → content-wrap → container → slot →
+`Tile/Default` → slot → `tile/content` → slot `Fields` → `row gx-3` → cella → `tile-wrap`
+→ campo. Il censimento ha risposto **«100 istanze, tutte su `carte`»** senza fallire, e su
+quella riga ho deciso di correggere la main.
+
+> **Un tetto di profondità è un filtro che non si dichiara.** Il censimento non ha detto
+> «ho smesso di scendere»: ha detto un numero. Ed era il numero su cui poggiava l'unica
+> ragione per cui la correzione alla radice sembrava sicura.
+
+E la correzione era anche **sbagliata di tier**, il che si vede solo avendo il secondo
+consumatore davanti: il building block modella la `.form-group`, non il `.tile-wrap`. Su
+`bacheca` il `.tile-wrap` è un frame **autorato in pagina**, quindi mettere il suo padding
+dentro il campo lo applicava **due volte** (8+8+53+8+8 = 85 dove il kit dà 68). E le due
+pagine hanno label diverse — `.label-like` **14px** su `carte`, `span.stable.fw-bold`
+**16px** su `bacheca` — che rendono la stessa line box da 24 per due ragioni diverse: il
+`+1` di arrotondamento vale per la prima e non per la seconda.
+
+Ritirata dalla main (padding 0, gap 2, label su `body/small/regular`, niente `+1`) e
+rimessa sulle **80 istanze di `carte`**, dove il consumatore è uno solo e noto:
+`bacheca` torna a **delta 0 su quattro bande** — ora con la scatola che segue davvero il
+contenuto — e i 20 tile di `carte` restano a delta 0.
+
+Base: **539.659,4715 → 541.261,8311**, e la differenza è tutta `carte`. Guardia aggiunta a
+`tools/gate/dump_altezze.js`: il dump restituisce `ok: false` e l'elenco `sbordi` se un
+frame di pagina non contiene il proprio contenuto.
 
 ### 4. Le righe del blocco ricomposte coi margini del kit
 
