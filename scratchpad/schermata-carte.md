@@ -423,3 +423,59 @@ main che diventa giusta — ma va detto, non scoperto dopo.
 Forma A. Erano già sbagliate — la main non modellava nemmeno loro — e i due blocchi sono
 aperti, quindi nessuna schermata chiusa si muove; ma **la famiglia ha bisogno di un asse
 `forma`**, e le misure per costruirlo sono già in `scratchpad/kit-misure-box-rack.md`.
+
+## Il cancello visivo, e le tre cose che nessun numero diceva (19/08)
+
+Affiancamento a scala 1 alle quattro bande (`tools/gate/scatta_pagine.mjs --fermo` +
+`tools/gate/affianca.py`). Il blocco Movimenti regge il confronto; il resto della pagina no,
+e i tre difetti più vistosi **non muovevano nessuna altezza in modo leggibile**.
+
+### 1. «Operazioni veloci»: otto icone identiche e cinque etichette sbagliate
+
+Il carosello rendeva **otto volte la stessa lampadina gialla** e, dalla quinta voce in poi,
+otto volte «Preventivo Luce e Gas». Il kit ha **dieci voci** con **quattro icone che
+ciclano** (`ico-generic-sim` · `-risparmio` · `-document` · `-ppay`), e le stesse dieci voci
+compaiono **identiche su `carte`, `conti` e `myposte-index`**: la correzione va sulla main —
+una volta per tre pagine.
+
+Le quattro `ico-generic-*` non sono in library col loro nome; scelte le **equivalenti**,
+guardandole invece di dedurle dal nome (le ho affiancate in uno scatto prima di decidere):
+
+| kit | equivalente di libreria | perché |
+|---|---|---|
+| `ico-generic-sim` | `Badge-80x80/Prodotti Type=SIM` | stessa SIM viola, disegno quasi identico |
+| `ico-generic-document` | `Badge-80x80/Operazioni Type=Bollette-Pagamenti` | stesso documento azzurro con € e moneta |
+| `ico-generic-risparmio` | `Badge-80x80/Operazioni Type=Rendimenti` | moneta € con freccia verde |
+| `ico-generic-ppay` | `Badge-80x80/Operazioni Type=Ricarica-Postepay` | carta Postepay gialla |
+
+> **Il nome della variante non è il criterio: lo è il disegno.** `Type=Risparmio Postale`
+> sembrava l'equivalente ovvia di `ico-generic-risparmio` — è un **salvadanaio**, dove il kit
+> ha una moneta con le frecce. La scelta si fa affiancando gli scatti; il nome serve a
+> restringere i candidati, non a chiudere.
+
+Geometria rifatta sulla misura del kit: voce **144 di altezza a tutte le bande**
+(l'equalizzazione JS è `equalize-forced`, quindi non si spegne a xs), **gap 0** — nel kit le
+voci sono adiacenti, passo x = larghezza della voce — e larghezza per modo
+**119 · 122 · 119 · 144**, che è `.slick-track / 10`. Quest'ultima è una **variabile per
+modo** e non una variante, perché **md e lg divergono dentro la stessa variante** del set,
+che partiziona il *numero* di voci (4 · 6 · 8) e non la loro misura.
+
+L'aritmetica del blocco chiude su tutte e quattro le bande:
+`h2 (36·36·36·42) + 8 + row-space (16·16·24·24) + slick 164 + 8 + btn 36 + (8 a xs)` =
+**276 · 268 · 276 · 282**. Il `.slick-scroll` è **164** = 4 + 144 + 4 + 8 + 4, cioè i margini
+di `.keybtn` e il `margin-bottom` del `<p>`. **Blocco a delta 0 su tutte e otto le bande.**
+
+### 2. Una nota di lavoro che renderizzava nella pagina
+
+Su tutte e quattro le bande di `carte` c'era un TEXT visibile — *«⚠ .payment-card
+(myp.css:82-89): è un SVG statico senza CSS proprio nel kit, e non ha famiglia Figma. Non
+disegnata.»* — dentro la cella del riepilogo. È informazione giusta nel posto sbagliato: una
+dichiarazione va nel **nome del nodo** (o nella descrizione del componente), non nel
+contenuto, altrimenti finisce nello screenshot che si consegna. Spenta, e il testo è passato
+al nome della cella.
+
+### 3. Il selettore carta a xs, che il kit non rende
+
+`#content-filter` è `.hidden-xs` (`bootstrap.css:6672`): a 414 il kit rende **0**. In Figma
+rendeva **157**. Spento, con la ragione nel nome — era il `+157` che compariva nel primo
+censimento dei blocchi e che avevo archiviato come «da capire».
