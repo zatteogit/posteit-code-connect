@@ -847,3 +847,30 @@ un pixel — ma è la ragione per cui ogni consumatore che ci mette un `<br>` er
 **Stato**: `conti` 44,68 → **32,64**, e le tre bande da sm sono a **−0,66**, cioè il residuo
 di float già argomentato. Resta `conti` a xs, **−30,66**, tutto nel blocco «Riepilogo conto»
 (Figma 656 contro i 686 del kit).
+
+## `conti` chiusa a Σ 2,64 (19/08) — il titolo che non andava a capo
+
+Ultimo residuo di `conti`: **−30,66 a xs**, tutto nel blocco «Riepilogo conto». Il difetto
+era una **larghezza**, e produceva un numero a una banda sola.
+
+Il kit dà alla riga del titolo del `box-summary` due colonne — `col-xs-10` (contenuto
+**294,33**) col titolo e `col-xs-2` (contenuto **39,67**) col bottone «Nascondi saldi»
+allineato a destra. A 294,33 «Conto BancoPosta 000398268» va a capo, e la riga misura
+`4 + 30 + 30 + 8 = 72`. In Figma la colonna era **308** — il titolo stava su una riga e la
+riga misurava 42.
+
+> **I 13,67 che mancavano non sono un numero magico: sono `.btn-container-right`.** La
+> colonna del bottone è larga 39,67 e il bottone ne occupa 26; il kit lo allinea a destra,
+> quindi lo spazio in più sta **a sinistra**, cioè è un `paddingLeft`. Modellarlo come
+> padding invece che come larghezza è l'unica strada percorribile — `resize()` su un figlio
+> d'istanza è un no-op silenzioso — ed è anche quella fedele.
+
+> ⚠ **E il padding da solo non bastava**: la colonna era `layoutSizingHorizontal: FIXED` a
+> 26, quindi il padding c'era e non allargava niente. La rilettura in call pulita lo dice in
+> una riga (`pad: [0,0,0,13.67]`, `w: 26`), la rilettura nella stessa call della scrittura
+> no. Messa a `HUG`: 39,67, la colonna del titolo scende a 294,33, il titolo va a capo e il
+> `box-summary` chiude a **462**, il kit al pixel.
+
+**Stato del giro**: `conti` **2,64** e `carte` **5,45**, entrambe con tutte le bande a −0,66
+tranne `carte` a sm (−3,48: i −0,66 più il residuo dichiarato di 2,82 dell'SVG della card).
+`bacheca` resta a **0,00**.
