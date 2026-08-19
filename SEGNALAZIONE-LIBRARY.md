@@ -228,3 +228,23 @@ la scelta scritta nel nome del nodo:
    di loro è finita in uso qui senza poterla citare per quello che rappresenta.
 3. `PPdaTeRiceviOggettoConsegnato` rende un **locker PuntoPoste**, cioè una modalità di
    consegna specifica: se serve un «consegnato» generico, in library non c'è.
+
+## §8 — `ico-generic-document`, l'icona delle card «Domande frequenti» (19/08)
+
+Il kit dà a `cards-default-icon-00b` un `background-image` da **160×160**,
+`assets-da/core/img/ico/ico-generic-document@2x.png`: un documento azzurro con simbolo € e una
+moneta d'oro, su cerchio `#F2F8FF`. In library **non c'è**.
+
+| asset del kit | equivalente di libreria | criterio |
+|---|---|---|
+| `ico-generic-document` | `Badge-80x80/Info/Carica documento · BG Color=Grigio` | documento neutro su cerchio pallido — la più vicina per soggetto e per fondo |
+
+Scartata `Badge-80x80/Info/Documenti`: le sue quattro varianti (`Fibra`, `Gas`, `SIM`, `Luce`)
+portano un **glifo di prodotto** sopra il documento, che qui non c'entra.
+
+⚠ **Il difetto che questa voce sostituisce era peggiore dell'assenza**: al suo posto c'era il
+**default** della property `Icon Type` del set — `Badge-80x80/Info/Prosegui in app`, un telefono
+viola — cioè un'illustrazione **vera, remota e pubblicata**, che passa ogni censimento sui
+legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.md`: *il caso
+peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
+un'illustrazione vera ma di un altro asset.*
