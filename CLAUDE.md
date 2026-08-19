@@ -3635,3 +3635,61 @@ TEXT che hanno il «•» battuto nel testo**, alti 24 dove il kit dà 32 a voce
 **−16**. Il blocco però è a delta 0, il che significa che c'è **un +16 compensativo** dentro lo
 stesso blocco: chiuderla vuol dire trovarlo. È la stessa classe della `list-check` delle card,
 e ora ha il numero.
+
+## Un contenitore congelato al valore giusto è un alibi perfetto (19/08, blocco 2 di `landing`)
+
+Rilievo dell'utente su uno screenshot: le card del blocco 2 **sbordavano** e la fascia del
+blocco successivo cominciava sopra la lista. Le 196 altezze dicevano delta 0, e continuano a
+dirlo **anche dopo la correzione** — checksum `539.659,4715` identico alla cifra prima e dopo.
+Dettaglio in [`scratchpad/schermata-landing.md`](scratchpad/schermata-landing.md).
+
+La riga era `layoutMode: 'NONE'` con **altezza FIXED pari a quella del kit** e le tre colonne
+posate in assoluto, alte **634 dentro una riga da 458**. Ricostruita in `HORIZONTAL` + `WRAP`,
+colonne `FILL` + `minWidth 248` + padding `12/12` + `paddingBottom 32`, illustrazione **dentro**
+la card via `Image Type`, `container` a padding 0 (il gutter torna sulle colonne), blocco a
+`paddingBottom 8`: riga · colonne · card · `panel-wrap` **combaciano col kit alle quattro
+bande**, su `landing` e su `premium`.
+
+> **La misura di pagina è la somma di ciò che i contenitori DICHIARANO, non di ciò che
+> contengono.** Un frame senza auto-layout, congelato al numero giusto, rende ogni cancello di
+> altezza cieco per costruzione: il difetto esce dal fondo e si somma al blocco dopo, dove
+> nessuna aritmetica lo cerca. È la forma estrema della direttiva dell'utente — *attenzione
+> alle cose che sfuggono alle misure ma non a una comparazione visiva accurata* — ed è anche il
+> motivo per cui «segue troppo pedissequamente il kit» e «non usa l'auto-layout» sono lo stesso
+> difetto: la riga era stata modellata copiando i numeri del kit invece del suo meccanismo.
+
+> **Tre numeri uguali fra loro non sono una verifica.** Avevo chiuso il giro precedente
+> scrivendo «le tre colonne rendono 594/594/594, cioè l'equalizzazione del kit»: l'uguaglianza
+> era vera e il **valore** sbagliato di 152 (il kit dà 482). Una proprietà interna dice che il
+> meccanismo c'è, mai che il numero è giusto — il confronto col kit non era stato fatto.
+
+**Tre fatti API nuovi, tutti pagati qui.**
+
+> **`resize()` su un'ISTANZA annidata nella struttura interna di un'altra istanza è un no-op
+> silenzioso.** Correzione a quanto avevo scritto su `approfondimento` («le istanze invece si
+> ridimensionano»): il discriminante non è il **tipo** di nodo ma se il nodo è **autorato di
+> pagina** oppure parte della struttura interna di un'istanza. L'illustrazione scambiata restava
+> 80×80 e la rilettura in call pulita lo confermava; l'unica uscita è cambiare la misura **sulla
+> main**.
+
+> **La scatola stantia dentro un'istanza si sblocca dal FIGLIO, non dal frame.** Tre leve
+> provate su tre gemelle nella stessa call: `layoutSizingVertical` `FIXED→HUG` **no**,
+> `visible` off/on **sul frame** **no**, `visible` off/on **sul figlio** + `counterAxisSizingMode
+> = 'AUTO'` **sì** (224 → 160). Il round-trip sul frame ricalcola il frame; a essere stantio era
+> il contributo del figlio.
+
+> **Uno swap si porta dietro gli override del nodo che sostituisce.** Messa l'illustrazione al
+> posto del `Badge-80x80`, la macchia di fondo — `#F2F8FF` sulla main — rendeva **`#EEDC00`**,
+> cioè il giallo dell'`Oval` del badge, rimappato **per nome**. Geometria perfetta, valori della
+> main perfetti, `boundVariables` puliti: il difetto sta solo negli `overrides` dell'istanza
+> foglia, e si toglie con `resetOverrides()` su quella (mai sul genitore). *Dopo ogni
+> `setProperties` di un INSTANCE_SWAP, guarda la vernice.*
+
+**Fatti del kit da non ri-derivare.** `.panel-cards.panel-cards-basic .panel-wrap` ha
+**`padding: 0`** (`core.css:9048`) e la card non ha né bordo né fondo né ombra (`:9038`), con
+`overflow: visible` — la main Figma aveva `16/16`. `.panel-wrap-pre` ha `margin-bottom` **24**
+(`:9200`) e **16 nella banda chiusa sm** (`:13794`): partizione **non contigua** `24·16·24·24`,
+portata da `component/card/reactive/basic/pre-gap`. Il `margin-bottom: 32` del `.panel-wrap`
+**esce** dal pannello e collassa con quello del `.panel` (16/24): il netto è 32, ed è il
+`paddingBottom` della colonna. `.row-fix` vale **−16 a xs, −24 da sm**, che col `mb-4 mb-sm-5`
+del blocco (24/32) dà **8 a tutte e quattro le bande**.

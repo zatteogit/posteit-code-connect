@@ -171,3 +171,54 @@ Chiusi nello stesso giro, tutti a **196 altezze ferme alla cifra**:
 Verifica che il modello è quello giusto e non un numero azzeccato: da sm in su le tre colonne
 del blocco 2 rendono **594/594/594** e a xs **522/578/522** — l'equalizzazione del kit, che a
 xs è spenta.
+
+## Il blocco 2 ricostruito in auto-layout (19/08) — e la verifica che non verificava
+
+⚠ **Correzione al paragrafo qui sopra.** «Da sm in su le tre colonne rendono 594/594/594, cioè
+l'equalizzazione del kit» era falso: il kit dà **482 · 466 · 442** alle tre bande, e 594 era il
+numero di una colonna alta 152px di troppo. Il confronto non c'era — avevo letto tre numeri
+uguali fra loro e chiamato «equalizzazione» la loro uguaglianza, senza chiedere al kit quale
+fosse il valore. *Tre numeri uguali sono una proprietà interna: dicono che le colonne si
+pareggiano, non che si pareggiano al valore giusto.*
+
+Il difetto vero l'ha visto l'utente in uno screenshot: le card **sbordavano dal blocco** e la
+fascia gialla del blocco 3 cominciava sopra la lista della card di mezzo.
+
+### Perché nessun numero poteva trovarlo
+
+La riga era `layoutMode: 'NONE'` con **altezza FIXED pari a quella del kit** e le tre colonne
+posate in assoluto, alte 634 dentro una riga da 458. Il blocco misurava giusto, la pagina
+misurava giusto, le 196 altezze non si muovevano — e l'eccedenza usciva dal fondo. **Un
+contenitore congelato al valore giusto è un alibi perfetto**: la misura di pagina è la somma di
+ciò che il contenitore *dichiara*, non di ciò che contiene.
+
+### La ricostruzione
+
+| | prima | dopo |
+|---|---|---|
+| riga | `NONE`, altezza FIXED | **`HORIZONTAL` + `WRAP`**, FILL/HUG, gap 0 |
+| colonne | 224 in assoluto, gap 24 | **FILL** + `minWidth 248` + padding `12/12`, `paddingBottom 32` |
+| illustrazione | vettore fratello della card, sopra di essa | **dentro la card**, via `Image Type` |
+| `container` | padding `12/12` | **0**, e il gutter torna sulle colonne |
+| blocco | `paddingBottom` 32 | **8** |
+| equalizzazione | nessuna (tutte FIXED) | colonna più alta **HUG**, le altre **FILL**; a xs tutte HUG |
+
+Esito, contro il kit alle quattro bande: riga **414×1166 · 744×482 · 964×466 · 1164×442**,
+colonne **370/426/370 · 482 · 466 · 442**, card **338/394/338 · 450 · 434 · 410**, `panel-wrap`
+**154/210/154 · 194/274/194 · 170/250/170 · 170/226/170**. Delta **0 dappertutto**, e le 196
+altezze restano a **539.659,4715** — cioè il cancello, giustamente, non si accorge di niente.
+
+### Fatti del kit da non ri-derivare
+
+- `.panel-cards.panel-cards-basic .panel-wrap { padding: 0 }` (`core.css:9048`) e la card non ha
+  né bordo né fondo né ombra (`:9038`), `overflow: visible`. La main Figma aveva `16/16`.
+- `.panel-wrap-pre` ha `margin-bottom` **24** (`core.css:9200`) e **16 nella banda chiusa sm**
+  (`:13794`): partizione **non contigua** `24 · 16 · 24 · 24` →
+  `component/card/reactive/basic/pre-gap`.
+- Il `margin-bottom: 32` del `.panel-wrap` **esce dal pannello** e collassa col `margin-bottom`
+  del `.panel` (16/24): il netto è **32**, ed è il `paddingBottom` della colonna.
+- `.row-fix` porta `margin-bottom` **−16 a xs, −24 da sm**, che col `mb-4 mb-sm-5` (24/32) del
+  blocco dà **8 a tutte e quattro le bande**.
+- Il `.btn-container` del kit ha `mt-2` sulle due card laterali e **niente** su quella di mezzo:
+  8px che in Figma sono `paddingTop` 16 contro 8 sul `button-group`. A xs entrambe prendono
+  `paddingBottom 8` (`.btn-container` margin-bottom, `core.css:12744`).

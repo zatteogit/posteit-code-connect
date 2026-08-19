@@ -37,3 +37,7 @@ scratchpad/figma-render/
 # rigenerano in un comando (`affianca.py`): nel repo restano i RAPPORTI .md,
 # che sono il verdetto, non l'immagine su cui si e' dato.
 scratchpad/gate-visivo/*/
+
+# I ritagli di controllo di una singola schermata: si rigenerano con due scatti,
+# e pesano decine di MB come quelli del gate visivo.
+scratchpad/verifica-blk2/

@@ -27,12 +27,12 @@ che sono **scheletri**, e a `home` (9923), `brand` (14077), `scheda-default` (14
    l'unico residuo di altezza di `landing` **e** di `premium`. Nel kit `.atoms/carousel-arrows`
    è fuori flusso, e sulla card senza carosello non c'è affatto. Otto pagine consumano la
    famiglia: va misurata prima di toccarla.
-2. **Le card `Card/reactive/icon` del blocco 2 di `landing`**: l'illustrazione sta **sopra il
-   titolo**. Il kit dà `.picture-wrap` alto **160** con `margin-bottom: 24` e immagine 160×160;
-   la card riserva **80** (un `Badge-80x80/Prodotti` invisibile) e l'illustrazione è un
-   **vettore incollato** fratello della card, che la copre per 56px. Due difetti in uno —
-   scatola sbagliata **e** violazione della regola «le illustrazioni sono istanze di main
-   remoti» — e la scatola sta dentro un'istanza, quindi chiede un giro sulla famiglia.
+2. ✅ **CHIUSA il 19/08 — il blocco 2 di `landing` e `premium` ricostruito in auto-layout.**
+   La riga era `layoutMode: 'NONE'` con altezza FIXED pari a quella del kit e le colonne alte
+   **634 dentro una riga da 458**: le card sbordavano sopra il blocco successivo, e nessuna
+   misura di altezza poteva vederlo (checksum identico prima e dopo). Ora riga
+   `HORIZONTAL + WRAP`, colonne `FILL` + `minWidth 248`, illustrazione **dentro** la card via
+   `Image Type`, e riga · colonne · card · `panel-wrap` combaciano col kit alle quattro bande.
 3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
    kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga è portato a mano
    dall'altezza del frame, col perché scritto nel nome del nodo.
