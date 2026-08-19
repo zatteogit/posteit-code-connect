@@ -147,3 +147,27 @@ guardare, non a dare un voto. L'affiancamento a scala 1 ha nominato:
   `has carousel` accende `.atoms/carousel-arrows` **in flusso** a xs, e lì vale i `+4,01` che
   restano su due blocchi: è l'unico residuo di altezza della schermata). L'immagine è
   un'equivalente di libreria, dichiarata.
+
+
+## Il giro sulle spaziature delle fasce (19/08)
+
+Le altezze erano a delta 0 e il difetto era **dentro le fasce**. Trovato contando i pixel
+quasi-bianchi per riga dentro il blocco `content-multiwrap mode-dark`: le tre righe di card
+erano **40px più in alto**, con 40 di avanzo in fondo. Il kit distribuisce così: 32 sopra la
+`h2`, 8 sotto, 24 di `.row-space` sopra le righe — e il piede resta 0 · 0 · 8 · 8, cioè a xs e
+sm il blocco finisce dove comincia il successivo. Dopo: **delta 0 su tutte le transizioni**.
+
+Chiusi nello stesso giro, tutti a **196 altezze ferme alla cifra**:
+
+- i **puntini del carosello** erano 14px più in basso, sui sei main dell'hero (5 pagine);
+- l'**illustrazione** delle card era larga 139 dove il kit ne dà 146 — la larghezza del gruppo
+  si è trovata **interpolando su tre misure del render** (158,3), perché il bounding box di un
+  gruppo vettoriale non è il suo inchiostro;
+- le due illustrazioni sono ora **istanze** di componenti nella page `Asset`, secondo la
+  cascata «library → page Asset → si aggiunge alla page Asset»;
+- la `ul.list-check` delle card usa `List/Default family=check` dentro il nuovo SLOT `Corpo`;
+- i due bottoni del form hanno le etichette del kit («Annulla», «Conferma i tuoi dati»).
+
+Verifica che il modello è quello giusto e non un numero azzeccato: da sm in su le tre colonne
+del blocco 2 rendono **594/594/594** e a xs **522/578/522** — l'equalizzazione del kit, che a
+xs è spenta.

@@ -3597,3 +3597,41 @@ disco `#EEDC00` con sopra `010a-check-m.svg`, `core.css:10833-10856`). Le sei ca
 Verifica della fedeltà, alla fine del giro: da sm in su le tre colonne rendono **594/594/594**
 (equalizzate) e a xs **522/578/522** (diverse) — che è esattamente il comportamento del kit,
 dove `doEqualize` **a xs è spenta**. Il modello non è stato imposto: è uscito da solo.
+
+### Le spaziature fra le fasce si misurano contando i pixel, non guardando
+
+Rilievo dell'utente: *«sistema le spaziature fra le fasce prima di chiudere»*. Le altezze dei
+blocchi erano già a delta 0, quindi il difetto era **dentro**: stessa scatola, contenuto
+distribuito diversamente. La firma delle fasce riga-per-riga non lo trova nel blocco
+`content-multiwrap mode-dark`, perché le card lo rendono **non uniforme** su tutta l'altezza.
+
+> **Quando la firma delle tinte non discrimina, si cambia il predicato, non lo strumento.** Al
+> posto di «questa riga è di una sola tinta» si conta **quanti pixel quasi-bianchi** ci sono
+> nella striscia: le righe sopra il 15 % sono card, e le transizioni danno i bordi orizzontali.
+> Con quel predicato il difetto è uscito in una riga: **le tre righe di card 40px più in alto**,
+> con 40 di avanzo in fondo.
+
+I 40 erano due errori sommati, entrambi di distribuzione:
+
+| | kit | Figma prima |
+|---|---|---|
+| sopra la `h2` del blocco | **32** (`.content-wrap` padding-top) | 24 |
+| sotto la `h2` | **8** (margin-bottom) | 0 |
+| sopra le righe di card | **24** (`.row-space` margin-top) | 0 |
+| piede del blocco | 8 | 48 |
+
+Rimessi a posto i primi tre, il piede si ricalcola come **residuo** — e il residuo dice una cosa
+vera: `component/main/multiwrap/padding-bottom-prima-di-multiwrap` va a **0 · 0 · 8 · 8**, cioè
+a xs e sm il blocco dark finisce **esattamente dove comincia il successivo**, che è la
+sovrapposizione già documentata. Dopo: **delta 0 su tutte le transizioni** del blocco.
+
+> **E un difetto trovato guardando era mio.** I due bottoni del form che avevo costruito
+> portavano le etichette di default (`+ Button`, `→ Button`) dove il kit dà «Annulla»
+> (`.btn-secondary`) e «Conferma i tuoi dati» (`.btn-primary`), senza icona. Costruire un pezzo
+> nuovo e non guardarlo è lo stesso errore di non guardare un pezzo vecchio.
+
+⚠ **Aperta, con la misura**: nell'accordion del blocco 9 la `ul.list-check` è resa con **due
+TEXT che hanno il «•» battuto nel testo**, alti 24 dove il kit dà 32 a voce (4+24+4) — quindi
+**−16**. Il blocco però è a delta 0, il che significa che c'è **un +16 compensativo** dentro lo
+stesso blocco: chiuderla vuol dire trovarlo. È la stessa classe della `list-check` delle card,
+e ora ha il numero.
