@@ -2,7 +2,7 @@
 
 ## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
 
-**Base**: checksum delle 196 altezze **522.588,0901**. Rigenerala **prima di qualunque
+**Base**: checksum delle 196 altezze **521.911,931**. Rigenerala **prima di qualunque
 decisione** (`tools/gate/dump_altezze.js` in `use_figma` → `grezzo/figma.tsv` →
 `tools/gate/monta_altezze.py` → `tools/gate/classifica.py --form`): il file Figma ha piu'
 di un autore.
@@ -38,17 +38,24 @@ di un autore.
 ### Da dove riparti
 
 `python3 tools/gate/classifica.py --form` — la prima aperta della fascia col form e'
-**`scheda-default` (Σ 14 203,68)**, che condivide con `brand` `pills-light-infotabs` e
+**`scheda-default` (Σ 14 863,68)**, che condivide con `brand` `pills-light-infotabs` e
 `pills-light-showcase-*`: i due componenti sono stati appena corretti, quindi parte di
-quel delta e' gia' modellato e va solo montato.
+quel delta e' gia' modellato e va solo montato. ⚠ Il suo Σ e' salito di 660 **perche' le
+sue 8 istanze di `pill-showcase` hanno perso il corpo segnaposto** quando quello e'
+diventato uno SLOT: il contenuto va autorato, ed e' proprio il lavoro che la schermata
+chiede.
 
 ⚠ **Prima di aprirla, chiudi le tre voci aperte** (dettaglio in
 `scratchpad/schermata-brand.md` §9):
 
-- **dodici bande a +2** su `bacheca xs`, `carte` sm·md·lg, `conti` ×4, `hub-indice` ×4 —
-  pagine che non condividono nessuno dei componenti toccati (verificato per istanze). Il
-  sospetto e' geometria stantia sciolta dal ricalcolo, **non dimostrato**: va misurato
-  blocco per blocco su `conti`, che e' la piu' regolare delle quattro;
+- ~~dodici bande a +2~~ **chiusa**: era `link/lever`, corretto in un giro precedente da
+  29,25 a 31,25 con una verifica fatta su geometria stantia. I contenitori
+  `ul.list-inline-basic` di `conti`, `carte` e `bacheca` compensavano il vecchio valore
+  con un `paddingBottom` di **14,02** (= 43,27 − 29,25, un numero che nel kit non esiste);
+  rimesso al **12** del kit (`ul` padding 4/4/8/4 + `margin -4/-4/0/-4`, `<li>` margin
+  0/4/4/0). `bacheca` 2,47 → **0,48**, `carte` 5 → **2**, `conti` 6 → **2,06**.
+  ⚠ Resta `hub-indice` a +2: il suo contenitore non aveva compensazione, e il suo valore
+  del kit non e' stato misurato;
 - le **16 card di `home`** sono `layoutSizingVertical: FIXED`: hanno preso la correzione
   di `Card/picture/stretch` **senza muoversi**, cioe' rendono il numero giusto col
   contenuto sbagliato. Da sbloccare misurando — `home` e' a Σ 0 e non si tocca al buio;

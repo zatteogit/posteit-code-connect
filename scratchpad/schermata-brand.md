@@ -186,10 +186,25 @@ E le larghezze: i tre blocchi `col-md-10 col-md-push-1` avevano lo scostamento a
 
 ## 9. Aperte, misurate
 
-1. **Dodici bande a +2 su pagine non toccate** — `bacheca xs`, `carte` sm·md·lg, `conti`
-   ×4, `hub-indice` ×4. Non condividono nessuno dei quattro componenti toccati oggi
-   (verificato per istanze). Il sospetto è geometria stantia sciolta dal ricalcolo, ma
-   **non è dimostrato**: va misurato blocco per blocco su `conti` prima di chiamarlo così.
+1. ~~Dodici bande a +2 su pagine non toccate~~ **CHIUSA nello stesso giro, e la causa
+   non era il ricalcolo.** L'intersezione dei componenti delle quattro pagine dà **una
+   riga sola che le accomuna: `link/lever`** — corretto da 29,25 a **31,25** in un giro
+   *precedente*, dove la verifica «nessuna pagina si è mossa» era stata fatta su
+   geometria stantia. Il +2 è esattamente quella crescita, emersa quando il ricalcolo
+   l'ha propagata.
+
+   > **Il valore giusto ha fatto saltare fuori la compensazione che lo nascondeva.** I
+   > contenitori `ul.list-inline-basic` di `conti`, `carte` e `bacheca` avevano
+   > `paddingBottom` **14,02** — un numero che non sta da nessuna parte nel kit, e che è
+   > esattamente `43,27 − 29,25`, cioè il debito del lever parcheggiato un tier più su.
+   > Il kit dà `ul` `padding 4/4/8/4` con `margin -4/-4/0/-4` e `<li>` `margin 0 4 4 0`:
+   > il netto sotto la voce è **4 + 8 = 12** e sopra `−4 + 4 = 0`. Rimesso a 12,
+   > `#content-filter` esce **43,25** contro i 43,27 del kit. `bacheca` 2,47 → **0,48**,
+   > `carte` 5 → **2**, `conti` 6 → **2,06**.
+
+   ⚠ Resta `hub-indice` (+2 su quattro bande): il suo contenitore dei lever ha padding 0,
+   quindi non aveva compensazione — il suo delta va misurato col kit, e la schermata è
+   comunque a Σ 463.
 2. **Le 16 card di `home` sono ad altezza congelata** (`FIXED`), quindi la correzione di
    `Card/picture/stretch` non le ha toccate: rendono il numero giusto con dentro il
    contenuto sbagliato. Da sbloccare misurando, in un giro suo — `home` è chiusa a Σ 0 e
@@ -200,3 +215,19 @@ E le larghezze: i tre blocchi `col-md-10 col-md-push-1` avevano lo scostamento a
    variante — è il costo noto di `createSlot()`, che genera un id nuovo a ogni chiamata.
 5. Il **cancello visivo** (affiancamento a scala 1) non è ancora stato eseguito su
    `brand`: le altezze sono chiuse, la resa no.
+
+## 10. Due trappole di misura pagate a fine giro
+
+> **Un dump preso subito dopo una raffica di scritture legge un layout che si sta ancora
+> assestando.** Il primo ri-dump dava `brand — lg` a **5007,25** e `scheda-default` a tre
+> valori diversi da quelli veri; una chiamata dopo, sugli stessi nodi, `brand` era di
+> nuovo **5087,25** (108 + 4382,25 + 597, che è anche l'aritmetica delle sue parti). Non
+> fallisce e non si dichiara: produce un TSV valido con dentro un fotogramma. *Il
+> `absoluteBoundingBox` forza il ricalcolo del nodo che interroghi, non lo aspetta.*
+
+> **E a smascherarlo è stata la guardia sulla somma, non l'occhio.** Avevo patchato a mano
+> le otto righe che sapevo cambiate e confrontato il totale con quello riportato da Figma:
+> **divergeva di 740**. È esattamente la regola già scritta — *spezzare la chiamata è
+> legittimo, ricucire due risposte a mano no* — in una forma che vale la pena aggiungere:
+> **il confronto col totale rende il taglio a mano sicuro**, perché una riga dimenticata
+> non passa.

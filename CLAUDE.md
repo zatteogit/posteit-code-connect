@@ -4373,10 +4373,27 @@ riga `.campaign-alfa-controls` che la segue rende **1px** (il `min-height` delle
 > property `Corpo`, una per variante, perché `createSlot()` genera un id nuovo a ogni
 > chiamata.
 
-⚠ **Aperte e nominate**: dodici bande a **+2** su `bacheca xs`, `carte` sm·md·lg, `conti`
-e `hub-indice` — pagine che non condividono **nessuno** dei quattro componenti toccati
-(verificato per istanze), quindi il sospetto è geometria stantia sciolta dal ricalcolo,
-**non dimostrato**; le 16 card di `home` sono ad **altezza congelata** e hanno preso la
+> **Il +2 che è comparso su dodici bande non era il ricalcolo: era una compensazione che
+> il valore giusto ha fatto saltare fuori.** `bacheca`, `carte`, `conti` e `hub-indice`
+> non condividono nessuno dei componenti toccati, e l'intersezione dei loro alberi dà una
+> riga sola: **`link/lever`**, portato da 29,25 a 31,25 in un giro precedente, dove la
+> verifica «nessuna pagina si è mossa» era stata fatta su geometria stantia. I contenitori
+> `ul.list-inline-basic` avevano `paddingBottom` **14,02** — che nel kit non esiste, ed è
+> esattamente `43,27 − 29,25`. Il kit dà `ul` `padding 4/4/8/4` con `margin -4/-4/0/-4` e
+> `<li>` `margin 0 4 4 0`: netto **12** sotto e **0** sopra. Rimesso a 12, `bacheca` va da
+> 2,47 a **0,48**, `carte` da 5 a **2**, `conti` da 6 a **2,06**. *Un padding con due
+> decimali su una scala di 4 non è una misura: è un debito parcheggiato.*
+
+> **Un dump preso subito dopo una raffica di scritture legge un layout che si sta ancora
+> assestando.** Il primo ri-dump dava `brand — lg` a 5007,25; una chiamata dopo, sugli
+> stessi nodi, **5087,25** — che è anche la somma delle sue parti (108 + 4382,25 + 597).
+> Non fallisce: produce un TSV valido con dentro un fotogramma. A smascherarlo è stata la
+> **guardia sulla somma** — avevo patchato a mano le righe che sapevo cambiate e il totale
+> divergeva di 740. *Ricucire due risposte a mano resta vietato; confrontare il totale è
+> ciò che rende sicuro un taglio dichiarato.*
+
+⚠ **Aperte e nominate**: `hub-indice` resta a +2 (il suo contenitore dei lever non aveva
+compensazione, e il valore del kit non è stato misurato); le 16 card di `home` sono ad **altezza congelata** e hanno preso la
 correzione della main senza muoversi, cioè rendono il numero giusto col contenuto
 sbagliato; a `.atom/carousel-servizio/sm-xs` manca l'asse `size` (64 · 80 · 108) e la sua
 etichetta indossa `component/button/label/xs` (14/**30**) dove il kit dà 14/20, mentre
