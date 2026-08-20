@@ -24,6 +24,7 @@ await figma.setCurrentPageAsync(page);
 const BANDE = ['xs', 'sm', 'md', 'lg'];
 const righe = [];
 const stantie = [];
+const frames = [];
 (function cammina(n) {
   const m = /^(.*) — (xs|sm|md|lg)$/.exec(n.name || '');
   if (m && n.width && n.height) {
@@ -37,10 +38,29 @@ const stantie = [];
     const h = n.absoluteBoundingBox ? n.absoluteBoundingBox.height : n.height;
     if (Math.abs(h - n.height) > 0.001) stantie.push(m[1] + ' — ' + m[2]);
     righe.push(m[1] + '\t' + m[2] + '\t' + n.width + '\t' + (Math.round(h * 10000) / 10000));
+    frames.push(n);
     return; // un frame di pagina non ne contiene un altro
   }
   if (n.children) for (const c of n.children) cammina(c);
 })(page);
+
+// GUARDIA SULLO SBORDAMENTO (aggiunta il 19/08). Un frame di pagina con
+// `primaryAxisSizingMode: 'FIXED'` NON segue il proprio contenuto: dichiara
+// un'altezza e se la tiene mentre dentro cresce qualunque cosa. Ventiquattro
+// frame su 196 — tutta la sezione MyPoste — stavano cosi', e due schermate ci
+// sbordavano dentro: `bacheca`, DICHIARATA CHIUSA A SIGMA 0, era in realta' 32
+// piu' alta del suo box a tutte e quattro le bande, e `carte` fino a 797. La
+// misura non era imprecisa: misurava la scatola invece del contenuto, cioe'
+// esattamente il difetto gia' pagato sul blocco 2 di `landing`. Il rilevatore
+// e' la differenza fra il frame e il suo unico figlio, e costa una riga.
+const sbordi = [];
+for (const f of frames) {
+  const fig = (f.children && f.children[0] && f.children[0].absoluteBoundingBox)
+    ? f.children[0].absoluteBoundingBox.height : null;
+  const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
+  if (fig !== null && Math.abs(fig - h) > 0.01)
+    sbordi.push(f.name + ' Δ=' + (Math.round((fig - h) * 100) / 100) + ' (' + f.primaryAxisSizingMode + ')');
+}
 
 // guardia: ogni pagina deve avere tutte e quattro le bande, altrimenti la
 // ricorsione ha saltato un ramo e il TSV mente per omissione.
@@ -58,6 +78,6 @@ const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
 const ATTESI = 200;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
-return { n: righe.length, attesi: ATTESI, ok: righe.length === ATTESI,
-         pagine: Object.keys(per).length, monche, stantie,
+return { n: righe.length, attesi: ATTESI, ok: righe.length === ATTESI && sbordi.length === 0,
+         pagine: Object.keys(per).length, monche, stantie, sbordi,
          somma: Math.round(somma * 10000) / 10000, tsv: righe.join('\n') };

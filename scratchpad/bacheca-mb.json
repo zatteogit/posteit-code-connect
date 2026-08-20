@@ -1,0 +1,38 @@
+{
+ "414": {
+  ".message-board > *": {
+   "nessuno": true
+  },
+  ".message-board .panel-tile": {
+   "nessuno": true
+  },
+  ".message-board .pagination-wrap": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  ".message-board > *": {
+   "nessuno": true
+  },
+  ".message-board .panel-tile": {
+   "nessuno": true
+  },
+  ".message-board .pagination-wrap": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  ".message-board > *": {
+   "nessuno": true
+  },
+  ".message-board .panel-tile": {
+   "nessuno": true
+  },
+  ".message-board .pagination-wrap": {
+   "nessuno": true
+  },
+  "__fermo": "nessun carosello"
+ }
+}

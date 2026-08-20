@@ -4666,3 +4666,288 @@ controlli verdi, otto template nuovi e tre aggiornati. Dettaglio e comandi in `H
 > SLOT `Slide`) e `main-pills` non mappava `tone=lead`, nato col blocco di `landing`: il
 > primo avrebbe emesso `undefined` in quattro punti, il secondo una classe vuota. Nessuno
 > dei due si vede guardando Figma, e tutti e due si vedono eseguendo il giro.
+
+## Il cancello misurava la scatola, non il contenuto (19/08, `carte`)
+
+**24 frame di pagina su 196 — tutta la sezione MyPoste — avevano
+`primaryAxisSizingMode: FIXED`**: dichiaravano un'altezza e non seguivano il contenuto.
+Gli altri 172 erano `AUTO`. Rilevatore, una riga: la differenza fra il frame e il suo
+unico figlio. Portati ad `AUTO`; guardia in `dump_altezze.js` (`ok: false` + elenco
+`sbordi`).
+
+> **Un cancello che non si muove ha due letture opposte** — «non è successo niente» e
+> «non lo sto misurando» — e portano ad azioni opposte. A separarle non è guardare meglio
+> il numero: è un **secondo rilevatore che non condivida la quantità col primo**. Qui il
+> primo misurava un'altezza dichiarata e il secondo una relazione (contenitore ⇄
+> contenuto).
+
+> **È la forma estrema del difetto del blocco 2 di `landing`** — «la misura di pagina è la
+> somma di ciò che i contenitori DICHIARANO» — ma un piano più su: il contenitore che
+> mentiva era **il frame di pagina**, cioè l'unità su cui il ciclo giudica *tutte* le
+> schermate. Un difetto nello strumento di misura non si vede misurando.
+
+### Un tetto di profondità è un filtro che non si dichiara
+
+La prima cosa che il rilevatore nuovo ha trovato non è stato un difetto vecchio: è stata
+**una regressione appena introdotta**, che il frame congelato stava nascondendo. Vale la
+pena della catena intera, perché ogni anello è riutilizzabile.
+
+1. Il censimento di `.building-blocks/tile/field` diceva **«100 istanze, tutte su
+   `carte`»**, e su quella riga ho deciso che correggere la **main** era sicuro.
+2. Il censimento aveva `if (p > 14) return`. Su `bacheca` quelle istanze stanno a
+   **profondità 16** (frame → page-shell → main → slot → blocco → slot → content-wrap →
+   container → slot → `Tile/Default` → slot → `tile/content` → slot `Fields` → `row gx-3`
+   → cella → `tile-wrap` → campo). **Non ha detto «ho smesso di scendere»: ha detto un
+   numero.**
+3. `bacheca` è cresciuta di **34 a tutte e quattro le bande** e nessuna misura lo ha
+   detto, perché il suo frame era `FIXED`.
+4. La forma del numero era la prova: **+34 costante su quattro bande è una causa sola**, e
+   una causa sola comparsa proprio nel giro in cui si è toccato un building block
+   condiviso non è un difetto preesistente. L'avevo scritto in consegna come tale, ed era
+   falso.
+
+> **La correzione era sbagliata anche di tier, e si vede solo col SECONDO consumatore
+> davanti.** Il building block modella la `.form-group`, non il `.tile-wrap`: su `bacheca`
+> il `.tile-wrap` è un frame **autorato in pagina**, quindi il padding finiva applicato due
+> volte (8+8+53+8+8 = 85 dove il kit dà 68). E le due pagine hanno **label diverse** —
+> `.label-like` 14px su `carte`, `span.stable.fw-bold` 16px su `bacheca` — che rendono la
+> stessa line box da 24 per due ragioni diverse: il `+1` di arrotondamento vale per la
+> prima e non per la seconda. *Un componente con un consumatore solo non insegna dov'è il
+> suo confine; col secondo, il confine si vede in una misura.*
+
+Ritirata dalla main e messa sulle 80 istanze di `carte`, dove il consumatore è uno e noto.
+
+### `carte` ⇄ `conti`: lo stesso blocco modellato in due modi, e nessuno giusto
+
+Nel kit le due pagine sono **la stessa pagina a meno di tre blocchi** (diff
+whitespace-insensitive): intestazione, «Operazioni veloci» e «Movimenti» sono lo stesso
+markup, con le stesse altezze. In Figma «Movimenti» era `nav + h2 + 5 Tile + pagination`
+su `carte` e `nav + box-rack + h2 + toolbar + filtri + tabella` su `conti` — **l'unione
+dei due è il kit, l'intersezione è quasi niente**. Nessuna delle due pagine, presa da
+sola, dice che l'altra esiste.
+
+**Fatti del kit da non ri-derivare** (spec completa in `scratchpad/schermata-carte.md`):
+`#tab-movimenti` ha cinque righe con margini `my-1 mt-sm-3`, `my-1 my-md-2`, `my-3
+my-md-2`, e l'aritmetica torna **coi margini adiacenti che collassano**, non sommati; la
+riga della nav-tabs è `8` (margin-top della `ul`, che esce dal container senza padding) +
+75,64 + `8/16`; il `.pagination-wrap` è **56,84** = 8 + 34,84 + 8 + 6 di line box degli
+`li` inline-block; il `.tile-wrap` è **69** = 8 + 25 + 4 + 24 + 8.
+
+- **Il `.tile-wrap` di `carte` è 69** = 8 + 25 + 4 + 24 + 8: la line box di uno `<span>`
+  **inline** 14/24 dentro un blocco 16/24 vale 24,75 → 25, il 4 è
+  `.panel-tile .form-control-static { margin-top: .25rem }` (`core.css:5761`), gli 8 sono
+  il padding del `.tile-wrap`. In Figma sta sulle **istanze**, non sulla main — v. sopra.
+
+> **Uno slot che hugga trasforma il contenitore in un righello.** Corretti stili e padding,
+> i tile restavano corti di **24 esatti** — una riga di testo — solo dove la larghezza
+> avrebbe mandato a capo. Due cause in fila, e la prima nasconde la seconda: il TEXT era
+> `textAutoResize: 'WIDTH_AND_HEIGHT'`, che **ignora il `FILL`**; e sotto, lo **slot
+> `Value` era `HUG` sull'istanza** (`FILL` sulla main) e cresceva oltre la cella — 494
+> dentro un campo da 437. Nessuna lettura del singolo nodo lo dice: campo e testo sono
+> internamente coerenti tutti e due. Lo dice il confronto **fra il campo e il suo
+> contenuto**.
+
+> **Un punto di andata a capo non si azzecca col numero sbagliato.** Le due righe in più
+> del kit — la descrizione a xs, l'ATM a md — sono uscite da sole quando le larghezze sono
+> diventate quelle giuste: è una prova più forte dell'altezza, che si può indovinare.
+
+> **Il contenuto segnaposto viene da un'altra schermata, non dal nulla.** I cinque tile di
+> `carte` portavano «Denominazione fondo», «Valore quota», «BancoPosta MIX 3 — Classe A»:
+> il tile di un **fondo d'investimento**, con **cinque** campi dove il kit ne ha quattro.
+> Istanze sane, main vivi, legami a posto — nessun censimento strutturale lo vede, e
+> l'altezza lo vede solo di striscio (66 contro 69). Lo vede il testo.
+
+### `figma.createAutoLayout()` nasce ritagliando (19/08, rilievo dell'utente)
+
+**Ogni frame creato con `figma.createAutoLayout()` ha `clipsContent: true`.** Nel giro su
+Movimenti erano **20 per banda** — righe, colonne, gruppi flex, `li` — e fra questi quello
+della lista dei tile, che avrebbe tagliato le loro ombre. Nel kit ritagliano **solo
+`<main>` e `.slick-list`**: `.row` è `visible` 282/282 e `col-*` 403/403 (misurato l'08/08).
+Spenti su **101 frame**.
+
+> **Un difetto che nasce dal costruttore non si vede rileggendo il proprio script**, perché
+> nello script non c'è: nessuna riga dice `clipsContent = true`. Si vede solo interrogando
+> il nodo. È la stessa classe dei 2.072 nodi ri-legati di agosto, dove a mentire era il
+> **default** e non la scrittura. Regola: ogni frame creato in questo file va dichiarato
+> `clipsContent = false` salvo prova contraria.
+
+### Il `box-rack`, e una descrizione che dichiarava un'ancora solo-demo
+
+`box-message/rack/custom` aveva scritto in descrizione *«Solo demo: nessuna pagina di
+produzione lo include»* — ed era vero: era ancorato a un include di galleria, e la sua
+geometria non combaciava con **nessuna** delle forme di produzione. Nel kit `.box-rack` ha
+**quattro forme distinte** (misure in `scratchpad/kit-misure-box-rack.md`, 14 esemplari ×
+4 bande): **A** informativo (icona 24, colonna a xs e riga da **768**, footer con link
+testuale, 161,64 · 80 · 80 · 80), **B** carta di pagamento (`py-3 py-sm-4`, icona
+`.icon-48`, contenuto **sempre** riga, footer di sola icona, 80 · 96 · 96 · 96 — il salto è
+esattamente il padding-y 16→24), **C** riepilogo hero (`.box-bg` azzera il padding del root,
+`core.css:11158`), **D** solo su `myposte-index`, raggio 16 da `myp.css`.
+
+> **Il conteggio delle istanze dice quante ne tocchi, non quante COSE modellano.** Sei
+> istanze su tre pagine sembravano un consumatore solo con tre sedi; erano **due forme
+> diverse** che condividevano una main sbagliata per entrambe. La domanda che discrimina non
+> è «quante istanze» ma «quante combinazioni di classi distinte», e si risponde solo lato
+> kit.
+
+> **Un difetto tipografico invisibile nella scatola si vede nel NUMERO DI RIGHE.** Il testo
+> del box-rack era `body/small/regular` (14/20) dove il kit dà 16/24: a lg stava su **una**
+> riga contro le due del kit, a xs su tre contro quattro. Nessun numero di altezza era stato
+> scritto a mano — corretta la tipografia, la scatola è uscita **161,64 · 80 · 80 · 80** da
+> sé. *Quando una scatola è guidata dal contenuto, il modo di verificarla non è confrontarne
+> l'altezza ma contare le righe: un'altezza si azzecca col valore sbagliato, un punto di
+> andata a capo no.*
+
+> **Terza volta in un giro che la famiglia giusta la decide la cascata**: la CTA del
+> box-rack era `button/text/on-light` (36) dove il kit ha `<a class="btn btn-xs btn-default
+> btn-link>`, cioè `link/default` — `.btn-link` azzera padding e raggio e fissa
+> `height: 1.5rem` (`core.css:10322`). E il `.box-footer` misura **25,64** perché quel link
+> è inline-block dentro un blocco: la stessa costante di line box già pagata sul
+> `.pagination-wrap` e sul `.tile-wrap`.
+
+## Un figlio ABSOLUTE ignora l'allineamento del genitore (19/08, la freccia di `bacheca`)
+
+Chiuso il residuo della freccia d'azione del tile: **delta 0 sulle 8 istanze**, **196 altezze
+identiche alla cifra** (545.120,5101 prima e dopo). Dettaglio in
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
+
+Fatto del kit da non ri-derivare: il `.tile-col-addon` porta `align-content-start
+align-content-md-center`, quindi la freccia sta **in cima a xs e sm** e **centrata da 992**;
+l'svg 24×24 e' a **9,64** dal bordo della `.tile-row` sotto 992 e a **22,81** sopra
+(`(68 − 41,64)/2 + 9,64`). A xs la colonna e' per giunta fuori flusso (`position:absolute;
+top:0`, `core.css:6719`).
+
+> **L'incoerenza fra fratelli ha indicato il nodo giusto e io ho corretto la proprieta'
+> sbagliata.** Avevo letto `counterAxisAlignItems: CENTER` contro il `MIN` dei fratelli e
+> l'avevo portata a MIN: la freccia non si e' mossa di un pixel. Lo slot e' `ABSOLUTE`, e **un
+> figlio assoluto ignora `counterAxisAlignItems`**: il carrier e' il suo `constraints.vertical`,
+> che divergeva allo stesso modo. *La prima proprieta' divergente che leggi non e' per forza
+> quella che rende — e la prova che discrimina costa una riga: cambiala e guarda se qualcosa si
+> muove. Non si e' mossa, e quello era il dato.*
+
+> **Quando cio' che cambia col breakpoint e' un ALLINEAMENTO, il carrier per-modo e' il
+> padding.** Ne' `constraints` ne' `layoutAlign` sono legabili a una variabile o esprimibili per
+> modo. Si sposta la domanda su una proprieta' che una variabile sa portare —
+> `component/tile/row/actions-padding-top` (6,64 · 6,64 · 19,81 · 19,81) — con vincolo `MIN` e
+> `y = 0`. E' la stessa mossa gia' fatta per le posizioni di `hero/intro` («Figma non lega `x` e
+> `y` a una variabile»).
+
+> **Il vincolo `STRETCH` ricalcola `y` e altezza in funzione del genitore, quindi e' la scelta
+> sbagliata quando vuoi che il valore NON si adatti.** Sul main (righe da 48/118) sembrava
+> giusto; sulle istanze — righe da 190 e 68 — dava scostamenti di **52,23** e **−22**, cioe' la
+> freccia sopra il bordo della riga. Con `MIN` la `y` resta quella del main.
+
+**E l'iniziale del bollino utente era `A` dove il kit dice `P`** — su tutte le pagine con header
+loggato. Il kit la scrive a mano in due include (`header-content-fedbar-logged.html:81`,
+`navbar-content-default-logged.html:61`) perche' l'utente di prova e' «Pierferdinando»; in Figma
+era autorata in un punto solo, le due varianti di `.atom/user`. *E' contenuto, non un valore di
+sistema: l'istanza e' sana, il main e' vivo, lo stile e' quello giusto, e `A` e `P` sono larghe
+uguale a Inter Semi Bold 16 — quindi nessun censimento strutturale e nessun cancello di altezza
+poteva vederlo.*
+
+⚠ **Quarta volta che un artefatto di misura entra nel repo**: `scratchpad/affiancate/`, 13 PNG
+per 3,3 MB, dopo `__render_*`, `__k1_/__k2_` e `__probe_*`. Ora e' in `.gitignore` con le altre
+cartelle di scatti. La regola resta quella gia' scritta li': **nel repo restano i RAPPORTI .md,
+che sono il verdetto, non l'immagine su cui si e' dato.**
+
+## Un legame sovrascritto non compare in `overrides` (19/08, la paginazione)
+
+Rilievo dell'utente. Il kit da' alla voce attiva della paginazione **bianco su `#0047BB`** e
+alle altre **`#46474A`**; Figma rendeva tutte `#1a1c1e`, quindi il numero attivo era quasi
+invisibile sul blu.
+
+> **Il componente era giusto e l'istanza no, e `overrides` diceva che non c'era nessun
+> override.** `.atom/pagination/item` ha `state=active` col testo legato a
+> `color/info/label/inverted` e `state=default` a `color/neutral/30`: corretti tutti e due.
+> Sulle istanze `overrides` elencava **solo** `counterAxisSizingMode` e `primaryAxisSizingMode`,
+> e il testo era comunque scuro. La causa: l'istanza porta un **legame diverso** —
+> `boundVariables.fills` puntava a `color/text/default`. *Un legame sovrascritto non compare
+> nell'elenco degli override: si vede solo confrontando l'ID della variabile fra main e
+> istanza.* Riallineate 56 voci su 8 bande. Si aggiunge a `minWidth`/`maxWidth`, che
+> `overriddenFields` non elenca (13/08): **l'elenco degli override e' incompleto per piu' di
+> una classe di proprieta', e non lo dichiara.**
+
+**E il `clipsContent` valeva 76 pixel.** Censimento col criterio dello SLOT — *entrando in
+un'ISTANZA il contenuto e' del main, entrando in uno SLOT torna di pagina* — su `conti` e
+`carte`: `ul.list-inline-basic`, la riga di chip del selettore conto, **ritagliava su tutte e
+otto le bande**, dove il kit (`core.css:10781`) non dichiara nessun `overflow`. Tolto con la
+guardia «solo dove nessun discendente sborda davvero» (che ha correttamente **tenuto** il
+`slick-h-scroll`, il quale nel kit ritaglia), `conti` e' passata da Σ 109 a **56,25**.
+
+> *Un contenitore che nasconde il proprio contenuto fa mentire ogni misura che si fermi a lui* —
+> stessa forma dei 24 frame di pagina congelati, un tier piu' giu'.
+
+**Il confronto fra ALTEZZE DI BLOCCO e' sbagliato, e per un giro mi ha mandato dietro difetti
+inesistenti.** In Figma il margine fra due blocchi vive dentro il `padding` del blocco che
+precede; nel kit e' un margine, quindi fuori dal border box. La quantita' confrontabile e'
+**`h + gap`**, non `h`. Con quella, «Operazioni veloci» e «Messaggio di errore» — che
+sembravano +32 — risultano esatti. La prova che la scomposizione e' giusta e' che **la somma
+dei delta per blocco torna alla cifra col delta di pagina** su tutte e otto le bande.
+
+## Sei rilievi visivi, zero altezze mosse (19/08) — `carte` e `conti` chiuse
+
+`carte` 114,67 → **2,61**, `conti` 56,25 → **2,62**, `bacheca` ferma a **0,00**: tutte e tre
+al solo residuo di float. Dettaglio in `scratchpad/schermata-carte.md`. Il punto del giro non
+sono i numeri: **nessuno dei difetti trovati muoveva un'altezza prima di essere corretto**, e
+li ha nominati tutti la comparazione visiva.
+
+- **Le frecce del carosello mancavano su ogni carosello del file.** slick le inietta a
+  runtime, quindi ci sono a tutte le bande; `.atoms/carousel-arrows` esisteva già e non era
+  mai stata messa. `top: -43px` (`-53` da 1200, `core.css:14459`) col `translateY(-50%)`.
+- **Un asse `Has Icon` + `Icon Type` su `.atom/tab/tab-item`**, col glifo **blu**: nel kit
+  `a svg { fill: #0047bb }`, quindi il token è quello dell'**icona interattiva**
+  (`color/interaction/default/icon/enabled`), non quello del testo (`color/text/accent`).
+- **`.scroll-content-x > ul` non va a capo: scorre** (`core.css:632`). ⚠ Correzione a un mio
+  giro precedente, che aveva tolto il ritaglio citando `core.css:10781`: `.list-inline-basic`
+  da sola non dichiara `overflow`, **l'antenato sì**. *Leggere il CSS dice cosa è POSSIBILE,
+  non cosa il kit RENDE* — qui in forma di selettore discendente.
+
+> **Una scatola `FIXED` sbaglia in due direzioni opposte con lo stesso valore.** 16 istanze di
+> `link/default` erano `FIXED 142`: la stessa misura rendeva un'etichetta da 111 «lontana 39»
+> dal bottone e una da 160 «sbordante di 18». Il rilevatore che le trova tutte in una riga è
+> `layoutSizingHorizontal === 'FIXED'` su un'istanza che dovrebbe huggare, non il confronto col
+> kit.
+
+> **`SCALE` scala la scatola, non il font.** Le quattro `cards-payment` sono un solo
+> `<svg viewBox="0 0 461 292">`; ridimensionando il frame a 360 coi vincoli `SCALE`, box e
+> posizioni si erano scalati e i corpi di testo erano rimasti a 24 → il numero di carta andava
+> a capo tre volte. Il kit rende l'svg a 389,97 (fattore 0,846) e i corpi a 20,30 / 13,54 /
+> 11,84. È il difetto **opposto** al vettore stirato di `landing`: lì l'inchiostro seguiva la
+> scatola, qui non la segue, e la scatola resta coerente con sé stessa — quindi nessuna misura
+> di altezza può vederlo.
+
+> **Un'istanza più stretta del frame sposta tutto quello che contiene.** `abstract/myposte-conti`
+> era larga 360 · 768 · 992 · 1200 su frame 414 · 768 · 1024 · 1334: a lg il breadcrumb usciva
+> a x 30 invece che a 97, cioè il difetto più visibile della pagina, e l'altezza era esatta.
+> E la `width` era **legata a `tech/viewport/min-width`**: finché il legame c'è,
+> `layoutSizingHorizontal = 'FILL'` non regge — al primo ricalcolo la variabile riscrive il
+> valore e il nodo torna `FIXED`. *La firma che distingue un legame da una scrittura persa è
+> che il valore **ritorna** invece di non cambiare mai, e si vede solo in un giro successivo.*
+
+> **`paragraphSpacing` vale 8 di default, e un `<br>` non è un paragrafo.** Un testo con
+> interlinea 24 la cui altezza non è multipla di 24 ha un paragrafo di troppo: la firma è
+> aritmetica e si legge senza il kit. Il `+8` di `conti` era archiviato da giorni come
+> «metriche del corsivo» — una spiegazione plausibile che non produce nessun numero.
+> ⚠ **La proprietà non si scrive su un TEXT dentro un'istanza, e la rilettura mente**:
+> scritto `0`, rilegge `0` e rende come 8. Il valore vero emerge solo **riscrivendo i
+> `characters`** (leggere i segmenti, riscrivere, ripristinare, poi `ps = 0`). Né il toggle di
+> `visible` né il round-trip di `counterAxisSizingMode` — le due leve della geometria stantia
+> — la sbloccano: *non era geometria stantia, era una scrittura che non arrivava e una lettura
+> che la confermava.*
+
+> **Una property che esiste e non pilota niente è peggio di una property che manca.**
+> `.atom/user` dichiarava `label = "Pierferdinando"` e nessuna delle due varianti la
+> referenziava: il TEXT diceva «Anna Rita» a codice fisso mentre il disco diceva «P». 24 bande
+> con header loggato rendevano la coppia incoerente, il pannello mostrava il valore giusto, e
+> chi lo impostava non vedeva cambiare nulla. Si trova solo leggendo
+> `componentPropertyReferences` sul nodo, mai dal valore.
+
+> **Prima di dire che un testo va a capo diversamente, fai la prova controllata.** Le etichette
+> di «Operazioni veloci» sembravano divergere; misurando i tre pezzi di stringa fuori tela
+> (`Bollette` 50,57 · `Bollette e` 62,34 · `pagamenti` 70,24) l'inchiostro di 70,24 è
+> «pagamenti», non «e pagamenti» — Figma spezza **esattamente dove spezza il kit**. Due numeri
+> plausibili non discriminano; un esperimento sì.
+
+> **Lo stesso difetto costa 2,83 a una banda e zero alle altre tre.** La `.payment-card` è
+> sbagliata a tutte e quattro, ma da md la sua colonna non è la più alta della riga.
+> Correggerla ovunque è ciò che rende la correzione una correzione: il numero si muove solo
+> dove deve, e le altre bande lo confermano restando ferme.

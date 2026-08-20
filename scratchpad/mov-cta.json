@@ -1,0 +1,48 @@
+{
+ "414": {
+  "#filtriricercamov": [
+   {
+    "tag": "button",
+    "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+    "id": "filtriricercamov",
+    "x": 366,
+    "y": 1640.3,
+    "w": 36,
+    "h": 36,
+    "m": "0/0/8/8",
+    "p": "2/5/2/5",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "borderColor": "rgb(0, 71, 187)",
+    "borderTopWidth": "1px",
+    "borderRadius": "30px",
+    "color": "rgb(0, 71, 187)",
+    "width": "36px",
+    "height": "36px"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "#filtriricercamov": [
+   {
+    "tag": "button",
+    "cls": "btn btn-cta btn-secondary btn-responsive collapsed ms-2",
+    "id": "filtriricercamov",
+    "x": 1185,
+    "y": 1331.91,
+    "w": 52,
+    "h": 52,
+    "m": "0/0/8/8",
+    "p": "2/13.008/2/13.008",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "borderColor": "rgb(0, 71, 187)",
+    "borderTopWidth": "1px",
+    "borderRadius": "30px",
+    "color": "rgb(0, 71, 187)",
+    "width": "52px",
+    "height": "52px"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}
