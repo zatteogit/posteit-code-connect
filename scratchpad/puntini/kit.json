@@ -1,0 +1,906 @@
+{
+ "home": {
+  "414": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 732
+   },
+   {
+    "blocco": 2,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-4 equalize-forc",
+    "puntini": 3,
+    "slide": 3,
+    "reso": true,
+    "y": 2080
+   },
+   {
+    "blocco": 3,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2661.97
+   },
+   {
+    "blocco": 8,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 7,
+    "slide": 7,
+    "reso": true,
+    "y": 6045.8
+   }
+  ],
+  "768": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 519
+   },
+   {
+    "blocco": 2,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-4 equalize-forc",
+    "puntini": 2,
+    "slide": 3,
+    "reso": true,
+    "y": 1779
+   },
+   {
+    "blocco": 3,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2229
+   },
+   {
+    "blocco": 8,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 4,
+    "slide": 7,
+    "reso": true,
+    "y": 4685.53
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   },
+   {
+    "blocco": 3,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2254
+   },
+   {
+    "blocco": 8,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 3,
+    "slide": 7,
+    "reso": true,
+    "y": 4856.69
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   },
+   {
+    "blocco": 3,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2202
+   },
+   {
+    "blocco": 8,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 3,
+    "slide": 7,
+    "reso": true,
+    "y": 4425
+   }
+  ]
+ },
+ "banner": {
+  "414": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 688
+   }
+  ],
+  "768": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 519
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   }
+  ]
+ },
+ "menu": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "gamma": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "brand": {
+  "414": [
+   {
+    "blocco": 1,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 772.97
+   },
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 7,
+    "slide": 7,
+    "reso": true,
+    "y": 5832.23
+   }
+  ],
+  "768": [
+   {
+    "blocco": 1,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 661
+   },
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 4,
+    "slide": 7,
+    "reso": true,
+    "y": 4850.27
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 1,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 701
+   },
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 3,
+    "slide": 7,
+    "reso": true,
+    "y": 4904.27
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 1,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 709
+   },
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-3 slick-initial",
+    "puntini": 3,
+    "slide": 7,
+    "reso": true,
+    "y": 4374.27
+   }
+  ]
+ },
+ "scheda-default": {
+  "414": [
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 11,
+    "slide": 11,
+    "reso": true,
+    "y": 8043
+   },
+   {
+    "blocco": 16,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 14222.94
+   }
+  ],
+  "768": [
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 6,
+    "slide": 11,
+    "reso": true,
+    "y": 5874.69
+   },
+   {
+    "blocco": 16,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 9808.69
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 4,
+    "slide": 11,
+    "reso": true,
+    "y": 5913.78
+   },
+   {
+    "blocco": 16,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 9190.78
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 9,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 4,
+    "slide": 11,
+    "reso": true,
+    "y": 5869.59
+   },
+   {
+    "blocco": 16,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 9136.59
+   }
+  ]
+ },
+ "approfondimento": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "documentale": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "glossario": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "a01": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "a02": {
+  "414": [
+   {
+    "blocco": 1,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 4,
+    "slide": 4,
+    "reso": true,
+    "y": 1755
+   }
+  ],
+  "768": [
+   {
+    "blocco": 1,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 1487
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 1,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 1659.19
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 1,
+    "carosello": "row slick-h-scroll-items slick-initialized slick-slider slick-dotted",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 1620
+   }
+  ]
+ },
+ "a03": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "a04": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "a05": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "a06": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "b01": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "b02": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "b03": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "b04": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "b05": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "form-01": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "form-privacy": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "form-02": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "form-esito-01": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "vol-01": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "myposte-index": {
+  "414": [
+   {
+    "blocco": 7,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-1 slick-initial",
+    "puntini": 4,
+    "slide": 4,
+    "reso": true,
+    "y": 4241.64
+   }
+  ],
+  "768": [
+   {
+    "blocco": 7,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-1 slick-initial",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 3772.64
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 7,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-1 slick-initial",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 3454.64
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 7,
+    "carosello": "row slick-h-scroll-items equalize-group equalize-group-1 slick-initial",
+    "puntini": 2,
+    "slide": 4,
+    "reso": true,
+    "y": 3478.64
+   }
+  ]
+ },
+ "profilo": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "bacheca": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "bacheca-messaggio": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "conti": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "carte": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "serv-online-pagamenti": {
+  "414": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2475.34
+   }
+  ],
+  "768": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 1723
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 1649
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 1579
+   }
+  ]
+ },
+ "serv-online-spedizioni": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "assistenza-home": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "assistenza-chiamaci": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "assistenza-recupero-credenziali": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "cerca": {
+  "414": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 826.97
+   }
+  ],
+  "768": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 723
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 741
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 2,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 761
+   }
+  ]
+ },
+ "cerca-mappa": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "cerca-mappa-risultati": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "cerca-risultati": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "cerca-risultati-luoghi": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "cerca-spedizioni": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "hub-indice": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "hub-scheda": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "appuntamenti-home": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "landing": {
+  "414": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 688
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 3705.94
+   }
+  ],
+  "768": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 475
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2503
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 540
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2564
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 540
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2546
+   }
+  ]
+ },
+ "premium": {
+  "414": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 688
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 3705.94
+   }
+  ],
+  "768": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 475
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2503
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 540
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2564
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 540
+   },
+   {
+    "blocco": 5,
+    "carosello": "campaign-alfa campaign-alfa-left campaign-scroll slick-initialized sli",
+    "puntini": 2,
+    "slide": 2,
+    "reso": true,
+    "y": 2540
+   }
+  ]
+ },
+ "posteid": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ },
+ "milano-cortina": {
+  "414": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 732
+   }
+  ],
+  "768": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 519
+   }
+  ],
+  "1024": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   }
+  ],
+  "1334": [
+   {
+    "blocco": 0,
+    "carosello": null,
+    "puntini": 5,
+    "slide": null,
+    "reso": true,
+    "y": 584
+   }
+  ]
+ },
+ "login": {
+  "414": [],
+  "768": [],
+  "1024": [],
+  "1334": []
+ }
+}
