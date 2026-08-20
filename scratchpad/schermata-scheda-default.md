@@ -125,3 +125,62 @@ della pillola.
 > clone si porta dietro l'override `height, primaryAxisSizingMode, width` della voce da cui
 > nasce. Si sciolgono rimettendo `layoutSizingVertical = 'HUG'`, e la firma è che
 > l'incoerenza segue **la provenienza del clone**, non la posizione.
+
+## 6. I wizard, e la famiglia sbagliata (20/08)
+
+Chiusi i blocchi **5** (`wizard-01`), **17** (`wizard-02`) e **16** (`campaign-alfa-01`).
+Σ **12 613,68 → 3 893,40** — le altre 192 bande sommano **esattamente** al valore di
+prima (532 882,2112 contro 524 161,931 + il movimento della sola `scheda-default`).
+
+> **`.pattern/card/wizard` non è la famiglia di `pills-light-wizard-*`.** Modella
+> `cards-wizard-01.html` — titolo, testo, link e illustrazione **a destra** dentro un
+> `.panel-cards`. Gli include `pills-light-wizard-0N` sono un'altra cosa: `h2` e poi N
+> `.row` da `col-sm-3` (illustrazione) + `col-sm-9` (`h3`, `p`, `.btn-container`). Il
+> nome combacia, l'ancora no — ed è la terza volta in questo file che «comporre con la
+> famiglia sbagliata non si vede nella struttura». Qui la sostanza è che **non esiste una
+> famiglia**: è griglia Bootstrap, cioè contenuto di pagina.
+
+**Fatti del kit da non ri-derivare.** L'`img.img-responsive` è 200×120 naturali e
+`max-width: 100%`: sta a 200×120 a xs e lg, e scende a **149,47×89,69** a sm e
+**164,31×98,59** a md, cioè la larghezza di contenuto della `col-sm-3`. La
+`.box-editable-area` di questi wizard è `clearfix`, quindi **il `margin-bottom`
+dell'ultimo figlio resta dentro** (nel blocco 2 invece esce); ha `pt-2 pt-sm-0`, cioè
+`paddingTop` 8 a xs e 0 da sm. Il `.btn-container` dentro `.main-pills` misura **52**
+(8 + 36 + 8): `core.css:9112` azzera il `margin-bottom` del `.btn` **solo dentro
+`.panel-cards`**, e la variante `responsive=true, layout=inline` di
+`button-group/default` porta `paddingBottom 0` proprio per quel caso — qui va rimesso a 8.
+
+> **I blocchi 17 e 18 non sono `display-pop`, e i loro `h2` lo dicono.** Nel markup sono
+> `class="content"` nudo: a lg il titolo resta **36** e il corpo **24**, dove in una
+> pillola pop sarebbero 42 e 26. La verifica costa una riga — se il titolo esce 44 di
+> riga, il pin non c'è ed è giusto così.
+
+> **Il `<h2 class="content-heading">Lorem ipsum title</h2>` dei blocchi 17 e 18 è
+> COMMENTATO VIA nel kit**, e in Figma era un TEXT vero. Stessa classe del blocco
+> commentato di `home`: la regola dell'ancora vale sui commenti HTML.
+
+> **Cambiare `layoutMode` reinterpreta il sizing dei figli.** Portando le righe wizard da
+> `HORIZONTAL` a `VERTICAL` per impilare le colonne a xs, il `FILL` orizzontale (che è
+> `layoutGrow = 1`) è diventato «dividetevi l'altezza»: le colonne uscivano 242 e 28.
+> Vanno riscritti **tutti e due** gli assi dopo il cambio. E la riga resta con l'altezza
+> **congelata** (`primaryAxisSizingMode: FIXED`) finché non la si rimette ad `AUTO`: dava
+> 148 con dentro 198 di contenuto, cioè un numero incompatibile con i suoi stessi figli.
+
+> **Clonare l'istanza di una famiglia con asse `breakpoint` porta con sé la banda della
+> sorgente.** La pillola di `wizard-02` copiata da lg in xs rendeva il padding 24 invece
+> di 16: 340 di contenuto invece di 356, e il `<p>` andava a capo. Non dà errore e la
+> geometria resta plausibile — si vede solo confrontando la **larghezza** col kit.
+
+**`campaign-alfa-01` è l'unico carosello della pagina**, e vale **+33**: il
+`margin-bottom: 32` di `.campaign-alfa.campaign-scroll` più il pixel della riga
+`.campaign-alfa-controls`, che rende 1. In Figma `has carousel` era `true` su tutti e tre
+i blocchi campagna; nel kit `pills-campaign-alfa-00` e `-02` non hanno `campaign-scroll`,
+quindi niente frecce e niente puntini. Corretto: `false` sui due, `true` sul terzo, e il
+33 come `paddingBottom` della colonna.
+
+⚠ **Aperta, misurata**: i tre blocchi campagna restano a **+4,01 a xs**. Il portatore è il
+`paddingBottom: 4` del nodo `panel` sulla main di `banner-campagna` — il
+`margin-bottom: 4` di `.slick-list`, che nel kit esiste **solo dove slick è
+inizializzato** e da sm se lo mangia il `max-height: 362`. Il carrier giusto è un nodo
+gated da `has carousel` sulla variante xs della main, ma la main è condivisa da 8 pagine
+fra cui `landing` e `premium`, che sono **chiuse**: va fatto misurando anche loro.
