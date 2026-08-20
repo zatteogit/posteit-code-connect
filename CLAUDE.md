@@ -5240,3 +5240,57 @@ regolabile**. L'API espone `textDecorationOffset`, `textDecorationThickness`,
 > **Gli spazi doppi: l'HTML li collassa, Figma no.** Il sorgente del kit ha due spazi dopo
 > un `</strong>` e il browser ne rende uno; il TEXT di Figma li rendeva entrambi. Il difetto
 > è di contenuto, non di modello — e non muove nessuna altezza.
+
+
+## `serv-online-pagamenti` chiusa a Σ 0,05 (20/08) — e due difetti di sistema che nessun numero vede
+
+Ventinovesima schermata: **4020,3945 · 2978 · 3066 · 2954**, delta +0,05 a xs e 0 alle altre
+tre; blocchi 8×8 **14,37 / 8,10 / 7,78 / 5,85 %**. Dettaglio in
+[`scratchpad/schermata-serv-online-pagamenti.md`](scratchpad/schermata-serv-online-pagamenti.md).
+
+> **`paragraphSpacing` non è una proprietà tipografica: è il `margin-bottom` fra due `<p>`
+> accorpati in un solo TEXT.** Il file lo modella così di proposito — `body/medium/regular` lo
+> lega a `typography/body/paragraph-spacing/medium` = 8, che è proprio quel margine, ed è
+> l'unico dei cinque stili `body/*` ad averlo. Qui il kit ha **un `<p>` solo con un `<br>`
+> dentro**, e un `<br>` non è un paragrafo; in Figma un a capo lo è sempre, quindi il
+> discriminante deve stare **nello stile**. Creato `component/abstract/advantage/body`,
+> gemello con `paragraphSpacing: 0`. Il campo **non si sovrascrive sul nodo**: verificato in
+> chiamata controllata, scriverlo porta `textStyleId` a stringa vuota — butta via l'intero
+> stile lasciando i valori giusti, cioè la firma che nessuna misura di geometria trova.
+> Censimento prima di decidere: **1183 nodi** su quello stile, **15** con più di un paragrafo,
+> e su tre pagine chiuse gli 8 sono corretti (sono `<p>` veri).
+
+> **Uno stile giusto per un'ancora e sbagliato per un'altra rende identico su tre bande su
+> quattro.** `component/section/body` dichiara in descrizione la propria ancora
+> (`.box-editable-area p` sotto `display-pop`) e rampa a 18/26 a lg; `.abstract-advantage p` è
+> **16/24 a tutte e quattro le bande**. A xs e md i due valori coincidono, quindi il difetto
+> compariva a **una banda sola** — e su quella si legge come residuo.
+
+> **La fedbar rientrava di 10px su OGNI pagina che ce l'ha, e le altezze non lo dicevano.** Il
+> kit lo scrive come margine negativo sul wrapper — `#content-fedbar .content-fedbar-wrap
+> { margin: 0 -6px 0 -10px }` sotto 768 (`core.css:12715`) e nella banda chiusa 768-991
+> (`:13736`), mentre da 992 vale `margin: 0 -6px 0 0` (`:8221`). Misurato dal DOM su tre
+> pagine: il `.fedbar-wrap` collassato sta a **x=2 a 414** e **x=14 a 768**. Creato
+> `component/header/fedbar/padding-left` (2 · 2 · alias `tech/grid/margin` · alias) sulle due
+> varianti `area=public`: **2 · 14 · 42 · 97**, il kit al pixel, **zero altezze mosse**.
+
+> **Concept A ritagliava l'immagine che nel kit sborda.** Tutte e 14 le varianti di
+> `hero/intro` avevano `clipsContent: true`; il kit dà `overflow: visible` a `concept-a` e
+> `concept-a mode-promo` e `hidden` solo a `concept-b`. Corrette le 9 varianti A, lasciate le
+> 5 B — e anche qui il cancello delle altezze non si muove di un pixel.
+
+> **Il `min-height` dell'equalizzazione spiega perché lo stesso difetto vale 0,55 a xs e 1
+> alle altre bande.** Le card erano 128 dove il kit dà 128,55, perché la line box del titolo è
+> 30,55 (uno `<span class="icon">` inline dentro l'`<a>`). Dove `doEqualize` lavora — sm md lg
+> — il kit scrive `ceil` del naturale, cioè 169 · 193 · 169; a xs l'equalizzazione è **spenta**
+> e il difetto si somma otto volte.
+
+> **Lo `swapComponent` si porta dietro il `fills` del nodo che sostituisce, e l'icona non
+> renderizza pur essendo `visible` con `absoluteRenderBounds` pieni.** Le 32 icone delle card
+> avevano un SOLID bianco `visible: false` ereditato dal `Badge-80x80`, che vince sul fill
+> IMAGE del main. `resetOverrides()` sulla foglia — mai sul genitore.
+
+> **Terza volta in questa sessione che un ritaglio ridotto mostra un difetto inesistente.**
+> «L'header è traslato di 6px» era il separatore del mio affiancamento; «manca la
+> sottolineatura blu di `Privati`» è falso — campionata, è `(0,71,187)` a y 41·42·43 in
+> entrambi. Il confronto visivo sceglie dove misurare, non emette il verdetto.

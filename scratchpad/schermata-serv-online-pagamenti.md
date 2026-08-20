@@ -183,3 +183,126 @@ contenuti di lunghezza diversa.
 > residuo piccolo su una pagina da 6700. È il conteggio delle righe di copy — sette contro
 > cinque — a nominare la causa in un colpo. *Un'altezza si azzecca col valore sbagliato, un
 > punto di andata a capo no.*
+
+---
+
+# Chiusa a Σ 0,05 (20/08) — e il cancello visivo ha trovato quattro cose che i numeri non vedono
+
+**4020,3945 · 2978 · 3066 · 2954** contro il kit **4020,3438 · 2978 · 3066 · 2954**: delta
++0,05 a xs e **0 alle altre tre**. Diff a blocchi 8×8 **14,37 / 8,10 / 7,78 / 5,85 %**.
+Cancello: 200 frame con ricalcolo forzato, **una sola schermata mossa** in tutto il giro dei
+numeri, e **zero** nel giro visivo.
+
+## I tre difetti del blocco 0, uno per banda
+
+| banda | difetto | Δ |
+|---|---|---|
+| sm | il `<p>` dell'advantage **mancava** | −104 |
+| md | il `<p>` non aveva il suo `margin-bottom: 8` | −8 |
+| lg | il `<p>` era reso **18/26** | +22 |
+
+> **Uno stile giusto per un'ancora e sbagliato per un'altra rende identico su tre bande su
+> quattro.** Il `<p>` indossava `component/section/body`, la cui descrizione dichiara l'ancora:
+> `.display-pop .main-pills .box-editable-area p` — cioè un altro elemento. Quello stile rampa
+> a 18/26 a lg; `.abstract-advantage p` è **16/24 a tutte e quattro le bande** (misurato dal
+> DOM). A xs e md i due coincidono, quindi il difetto compariva a **una banda sola** — e su
+> quella sembrava un residuo.
+
+**Creato `component/abstract/advantage/body`**, gemello di `body/medium/regular` salvo
+`paragraphSpacing: 0`. Il perché è il punto:
+
+> **`paragraphSpacing` in Figma non è una proprietà tipografica: è il `margin-bottom` fra due
+> `<p>` accorpati in un solo TEXT.** Il file lo modella così di proposito — il valore è legato
+> a `typography/body/paragraph-spacing/medium` = 8, cioè proprio quel margine. Qui però il kit
+> ha **un `<p>` solo con un `<br>` dentro** (`serv-online-pagamenti.shtml:94`), e un `<br>`
+> non è un paragrafo. In Figma un a capo è sempre un paragrafo, quindi il discriminante deve
+> stare nello stile.
+
+> **E non si sovrascrive il campo sul nodo.** Verificato in chiamata controllata: scrivere
+> `paragraphSpacing = 0` porta `textStyleId` a **stringa vuota** — butta via l'intero stile,
+> lasciando i valori giusti. È la firma peggiore, perché nessuna misura di geometria se ne
+> accorge. Censimento del raggio d'azione prima di decidere: **1183 nodi** su
+> `body/medium/regular`, e solo **15** hanno più di un paragrafo (`landing` 4, `premium` 4,
+> `login` 4, questa pagina 3). Sulle prime tre — chiuse — gli 8 sono giusti: sono `<p>` veri.
+
+## Il blocco 3: quattro cause, e l'aritmetica torna su quattro bande
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| h2 su `heading/large` (28/42) invece di `component/main-pills/heading` | +6 | +6 | +6 | 0 |
+| mancano il `margin-bottom` 8 dell'h2 e il 20 della `.panel-group` | −28 | −28 | −28 | −28 |
+| l'accordion è più alto | +24 | +56 | +16 | +52 |
+| **somma** | **+2** | **+34** | **−6** | **+24** |
+
+Dentro il pannello aperto: il `box-editable-area` aveva `gap 16` dove i margini adiacenti del
+kit collassano a **8**, e lo slot `Content` `paddingBottom 40` dove il kit dà **24** (16 del
+`.panel-body` più gli 8 di coda dell'ultimo `<p>`, che restano dentro).
+
+> **Il pop della pillola ha un'eccezione, ed è scritta nel selettore.**
+> `:has(.panel-group-accordion)` esclude questa pillola dal pop, quindi il corpo resta 16/24
+> anche a lg. In Figma non c'è modo di esprimerlo dentro lo stile: si **pinna
+> `Typography Variant = default` sul sottoalbero che il kit esclude**, con la ragione nel nome
+> del nodo. È la forma già decisa su `cerca-mappa-risultati`.
+
+**E la colonna era larga «riga meno col-1»**, cioè il push sottratto dalla larghezza invece di
+essere applicato come scostamento. Il modello giusto era già in casa (`banner`, 13/08):
+`maxWidth` su `tech/grid/width/content/col-md-10` + `paddingLeft` su
+`tech/grid/width/container/col-md-push-1`. Dopo: **390 · 720 · 779 · 946** e push
+**0 · 0 · 80 · 97**, il kit al pixel, e **nessun numero nuovo**.
+
+## Le card: 0,55 per card, e la causa è uno `<span>` inline
+
+Le card erano **128** dove il kit dà **128,55**. La line box del titolo è 30,55 con
+`line-height: 30`, perché dentro l'`<a>` c'è uno `<span class="icon">` con l'svg della freccia:
+è la classe già scritta — *un `<span>` inline alza la line box più del proprio font*. Portata
+sulle **6 varianti `CTA-on-title=true`** di `Card/simple/icon` come `paddingBottom: 8,55` sul
+frame `heading`, con la causa nel nome del nodo.
+
+Dove il kit **equalizza** (sm · md · lg) le card prendono il `min-height` che `doEqualize`
+scrive, cioè `ceil` del naturale: **169 · 193 · 169**. A xs l'equalizzazione è spenta e non c'è
+nessun `min-height` — ed è il motivo per cui a xs il difetto valeva 8×0,55 e alle altre bande
+1 per riga.
+
+> **Il censimento che autorizza la correzione non è quello delle istanze, è il cancello.**
+> Toccare 6 varianti di una famiglia con 76 istanze poteva muovere pagine chiuse; il cancello
+> profondo dice che si è mossa **solo questa schermata**, e il delta della somma coincide alla
+> cifra col suo.
+
+## Il cancello visivo: quattro difetti a delta di altezza ZERO
+
+1. **L'hero dipingeva la foto di un altro asset** — una donna col telefono dove il kit ha
+   `content-abstract-02.png`, l'illustrazione del divano. Cascata degli asset: era **già nella
+   page `Asset`**, quindi secondo gradino, nessun asset nuovo. Diff a xs 21,40 % → 14,39 %.
+2. **Le 32 icone delle card non renderizzavano pur essendo `visible`, 64×64, con
+   `absoluteRenderBounds` pieni.** Lo `swapComponent` si era portato dietro il `fills` del
+   `Badge-80x80` che sostituiva — un SOLID bianco `visible: false` — che vince sul fill IMAGE
+   del main. `resetOverrides()` sulla foglia. *È il gemello del giallo di `landing`: dopo ogni
+   `setProperties` di un INSTANCE_SWAP, guarda la vernice.*
+3. **Il titolo delle card scriveva sulla property che quella variante non legge**
+   (`heading (solo CTA-on-title=false)`), quindi rendeva il default «Card simple icon». Con
+   `CTA-on-title=true` il titolo è un'istanza di `link/default` dentro `heading`.
+4. **Il bottone dell'hero diceva «Acquista online»** dove il kit dice «Accedi», e a xs era
+   allineato a sinistra dove il kit lo centra (`btn-container text-center text-sm-left`) —
+   e a decidere l'allineamento è lo **SLOT**, non il gruppo.
+
+## Due difetti di sistema, trovati qui e chiusi qui
+
+> **La fedbar rientrava di 10px su ogni pagina che ce l'ha.** Il kit non lo scrive come
+> padding ma come margine negativo sul wrapper — `#content-fedbar .content-fedbar-wrap
+> { margin: 0 -6px 0 -10px }` sotto 768 (`core.css:12715`) e nella banda chiusa 768-991
+> (`:13736`), mentre da 992 vale la regola base `margin: 0 -6px 0 0` (`:8221`). Misurato dal
+> DOM su tre pagine: il `.fedbar-wrap` collassato sta a **x=2 a 414** e **x=14 a 768**, cioè
+> il bordo del contenuto meno 10. Creato `component/header/fedbar/padding-left`
+> (2 · 2 · alias a `tech/grid/margin` · alias) e legato alle due varianti `area=public`.
+> Dopo: **2 · 14 · 42 · 97**, il kit al pixel, su tre pagine diverse e **zero altezze mosse**.
+
+> **Concept A ritagliava l'immagine che nel kit sborda.** Le 14 varianti di `hero/intro`
+> avevano `clipsContent: true`; il kit dà `overflow: visible` a `concept-a` e
+> `concept-a mode-promo`, e `hidden` solo a `concept-b` (misurato su `serv-online-pagamenti`,
+> `a01`, `a06`, `b01`). Corrette le 9 varianti A, lasciate le 5 B. Diff a md 8,26 % → 7,78 %.
+
+> **Terza volta in questa sessione che un ritaglio ridotto mi fa vedere un difetto che non
+> c'è.** Avevo letto «l'header di Figma è traslato in basso di 6px» — era il separatore rosso
+> del mio affiancamento — e «manca la sottolineatura blu di `Privati`»: campionata, è
+> `(0, 71, 187)` a y 41·42·43 **in entrambi**. Il confronto visivo serve a scegliere dove
+> misurare, mai a emettere il verdetto.
