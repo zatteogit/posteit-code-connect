@@ -63,12 +63,23 @@ def variabili(txt):
     # cioe' contiene un `>`. Con la classe negata la direttiva non combacia, e
     # `#echo` risponde «var mai impostata» — che sembra un difetto del kit.
     DIRETTIVA = re.compile(r'<!--#(\w+)(.*?)-->', re.S)
-    ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"([^"]*)"')
+    # ⚠ `"([^"]*)"` NON va bene: in SSI il valore e' fra virgolette e le
+    # virgolette INTERNE si scrivono `\\"`. Il kit lo fa proprio dove serve —
+    # `<!--#set var="h-opn" value="<h3 class=\\"h2\\">" -->` — e con la classe
+    # negata la cattura si ferma alla prima `\\"`: h-opn diventava `<h3 class=\\`,
+    # cioe' un tag ROTTO. Il browser ci fa un `<h3>` con attributi spazzatura,
+    # il titolo sparisce dentro l'attributo e i due `<p>` finiscono DENTRO l'h3.
+    # Costo misurato (20/08): il blocco campagna di `home` a xs rendeva 490,97
+    # invece di 534,99, cioe' i 44px che stavo per addebitare a Figma. Stessa
+    # classe del difetto del 12/08 — **la pagina resta valida**, le altezze sono
+    # plausibili, e la differenza si attribuisce al file di design.
+    ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"((?:[^"\\]|\\.)*)"')
+    disescape = lambda v: re.sub(r'\\(.)', r'\1', v)
     while True:
         m = DIRETTIVA.search(txt, i)
         if not m:
             break
-        cmd, attr = m.group(1), dict(ATTR.findall(m.group(2)))
+        cmd, attr = m.group(1), {k: disescape(v) for k, v in ATTR.findall(m.group(2))}
         if cmd == 'set' and 'var' in attr:
             val[attr['var']] = attr.get('value', '')
             sost = ''
