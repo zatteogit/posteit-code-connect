@@ -53,7 +53,7 @@ IN_CORSO = set()
 SENZA_GATE = {'premium', 'conti'}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
-ASSENTI = {'menu': 'fuori dalla page'}
+ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente
 
 # ⚠ Le fasce NON si ri-elencano qui. `classifica.py` le deriva da
 # `scratchpad/censimento-form.json` (una schermata e' «con form» se ha controlli o un

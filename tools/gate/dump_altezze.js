@@ -51,9 +51,11 @@ const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
 // guardia sul TOTALE ATTESO. `monche` non basta: una schermata che sparisce
 // per intero non e' monca, e' assente — il 14/08 il dump ha perso `menu` (4
 // righe su 200) con `monche` vuoto, cioe' senza che niente lo dicesse. Il
-// numero atteso e' 196 finche' `menu` sta fuori dalla page (decisione utente,
-// 14/08); va rialzato a 200 quando rientra.
-const ATTESI = 196;
+// numero atteso: 200 da quando `menu` e' rientrata nella page (20/08). Era 196
+// mentre stava fuori — e la deroga aveva gia' pagato il suo prezzo, perche' una
+// schermata che sparisce per intero non e' «monca», e' assente, e senza questo
+// totale il dump la perde in silenzio.
+const ATTESI = 200;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
 return { n: righe.length, attesi: ATTESI, ok: righe.length === ATTESI,

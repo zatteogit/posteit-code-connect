@@ -68,3 +68,32 @@ del documento**. La pagina sotto è una Concept B con tre blocchi di `main`
 
 ⚠ Quindi `menu` si costruisce come **pagina normale + uno strato assoluto** sopra, non come
 variante di un'altra schermata.
+
+## `menu` costruita (20/08) — ed era `b01` con un velo sopra
+
+> **Il diff del `main` e le altezze del kit dicono la stessa cosa, e la dicono in due modi
+> indipendenti.** `menu.shtml` e `scheda-concept-b01-elenco.shtml` hanno il `main` identico —
+> tre differenze in tutto, tutte in un attributo `title=` o in un a capo del sorgente, nessuna
+> che renda — e il kit le misura **2261 · 1809 · 1979,1875 · 2034 a entrambe**. `menu` *è* b01
+> più il drilldown: costruita clonandone il gruppo, non da zero.
+
+Costo del non averlo cercato: la riga `menu` della tavola portava **Σ 508** (+58 / −132 / −138
+/ −180), numeri **riportati** dalla base perché la schermata non era sulla page. Il valore vero
+è **Σ 12**, cioè il residuo di b01 — e non c'era niente da costruire di nuovo. *Un numero
+riportato è un numero di cui nessuno ha verificato l'ipotesi che lo genera.*
+
+Il drilldown è un **velo assoluto**, non un blocco: `#content-menu` è `position: fixed`, `top`
+= altezza della testata (96 a xs, 108 da sm), altezza = **viewport** (1000), fondo
+**`rgba(0,0,0,.5)`** — è lo scrim — e le colonne bianche dentro sono alte quanto la banda
+visibile (**904 · 892 · 892 · 892**). Non contribuisce all'altezza del documento, e infatti i
+quattro frame non si sono mossi di un pixel aggiungendolo.
+
+Costruito `drilldown/menu` (`breakpoint = xs-sm | md-lg`) sopra il `drilldown/layer` che c'era
+già: **a xs e sm il kit rende UN solo strato** (gli altri due sono `display:none`, `w=0 h=0`),
+**da md ne rende TRE** affiancati (321,33 a md; 388/387/386 a lg). Non è una differenza di
+misura, è una differenza di struttura, e nessuna variabile per modo la sa portare.
+
+⚠ **Residuo dichiarato**: i tre strati portano ancora il contenuto di default del `layer` (stesso
+titolo e stesse quattro voci ×3). Il kit dà «Il mondo Poste» → «Conti e invio denaro» →
+«Operazioni», con quattro `.drilldown-section-obj` per strato (114 · 96/56 · 564 · 242/218 a
+md/lg) e un `.drilldown-section-separator` sul secondo. I titoli sono a posto, le voci no.
