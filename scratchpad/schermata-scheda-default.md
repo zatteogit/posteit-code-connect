@@ -365,3 +365,31 @@ markup dice `mode-center mode-icon` **senza** `panel-cards-basic`, cioè
 
 Aggiunto alla page `Asset`, per cascata, `ico-generic-placeholder` (COMPONENT 64×64 dal
 `@2x` del kit).
+
+## 13. `infotabs`: mancava il pannello, e a xs manca la nav (20/08)
+
+Blocco 4 a **472 · 524 · 532 · 538**, il kit al pixel. Σ **383,55 → 142,36**; base
+536 578,0656, le altre 192 bande identiche alla cifra.
+
+Due difetti, e il primo era invisibile all'altezza:
+
+> **Il `.tab-content` non c'era affatto, e da sm il totale tornava lo stesso.** Figma teneva
+> nella pillola la sola istanza di `tab/vertical` (la colonna dei tab, 382). Nel kit le due
+> colonne stanno affiancate — `col-sm-4` nav e `col-sm-8` pannello, con
+> `min-height: 240` sul pannello — quindi da sm **la nav è la più alta e il pannello non
+> compare in nessun numero**. Mancava il contenuto, non l'altezza.
+
+> **A xs le due colonne si scambiano il posto, non si impilano.** La nav è `hidden-xs` e
+> rende **0**; al suo posto compare un `select` `visible-xs` alto 44 dentro un
+> `.form-group.mt-0` con `padding-bottom: 24` — cioè 68 — e il pannello vale 294. Il
+> blocco a xs è `68 + 294 = 362`, non `382`, ed è da lì che venivano i 20 px di troppo.
+
+Mancava anche l'`h2` «Come attivarla» sopra i tab (36 · 44 · 44 · 50 con il suo
+`margin-bottom: 8`, e un `mt-4` = 24 sulla colonna dei tab, che in Figma è l'`itemSpacing`
+dello slot `Content` della pillola).
+
+**Fatti del kit da non ri-derivare.** L'`ul.nav` ha `margin-right: -8`, quindi la colonna
+`col-sm-4` misura `contenuto − 24` e la lista ne sborda di 8: nel modello a larghezza di
+contenuto la nav è **282,66 · 227,11 · 207,33** (lg · md · sm) e il pannello è `FILL`.
+`.select-cyan` è `#EEF0FF`, raggio 4, padding `2/16`, alto **44**, e compare **una volta
+sola in tutto il kit** — paga l'override, non una famiglia.
