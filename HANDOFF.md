@@ -1,5 +1,65 @@
 # Passaggio di consegne
 
+## Stato al 20/08 (quindicesimo giro) — le tre PR riunite, e `landing`/`premium` a Σ 0
+
+**Base**: 200 frame, checksum **544.762,8527**. **27 schermate chiuse su 50.**
+Rigenerala **prima di qualunque decisione** — il file Figma ha più di un autore, e in questo
+giro se n'è avuta la prova più netta:
+
+    tools/gate/dump_altezze.js  incollato in use_figma   →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### 1 · Le tre PR aperte sono state riunite
+
+`#39` (`carte`/`conti`), `#40` (Code Connect), `#41` (`home`/`brand`/`scheda-default`, la page
+rifatta, i drawer) partivano **tutte da `main`** e lavoravano **sullo stesso file Figma**.
+Il lavoro nel file c'è una volta sola; a divergere erano i documenti che lo raccontano —
+`CLAUDE.md`, `HANDOFF.md`, la base delle altezze, `tavola_stato.py`, e `schermata-carte.md`,
+che esisteva su due rami con contenuto diverso.
+
+Risolti tenendo **entrambi i lati** ovunque il contenuto fosse additivo; per la base, **nessuno
+dei tre valori** (546.406 · 546.502 · 544.790) era quello corrente: si è ri-dumpato dal file
+vivo. I titoli di `HANDOFF.md` che vengono da #39 portano ora il marcatore `· PR #39`, perché
+le due sessioni avevano numerato i propri giri per conto loro e i numeri collidono.
+
+### 2 · `landing` e `premium` chiuse a Σ 0 — un difetto di famiglia contato tre volte
+
+Il residuo dichiarato di `+8 a xs` stava in tre diari (`landing`, `premium`,
+`scheda-default`) con **lo stesso numero**, e l'unità — **+4 per istanza** — diceva che il
+portatore era per-istanza. È il `margin-bottom: 4` della `.slick-list`
+(`accessible-slick-theme.css:129`), che nel kit **esiste solo dove slick si inizializza**:
+`.campaign-alfa` senza `campaign-scroll` rende **497,98**, con **501,97**; da sm il
+`max-height: 362px` mangia la differenza. In Figma quel 4 era `paddingBottom` **fisso** del
+nodo `panel` sulle due varianti `xs`, quindi arrivava anche alle **7 istanze su 14** senza
+carosello. Ora è un **nodo di 4px** con `visible` legato a `has carousel`.
+
+Cancello: **196 bande su 200 ferme**, somma **−28 = 7 × 4 alla cifra**. `home`, `brand` e
+`cerca` (chiuse) usano `-04`, cioè il carosello: non potevano muoversi, ed era una previsione
+fatta prima di scrivere, non una speranza.
+
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot: quattro
+colonne a **1456 = 52 × 28**, nessun a-capo, margini della sezione `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+`python3 tools/gate/classifica.py --grappolo`. In testa **`scheda-default`** (Σ 12), che è il
+mozzo del grappolo: resta `+6 / −2 / −2 / −2` sulla card comparison (`content` 638/622/710/638
+contro il kit 632/624/712/640) — misure nel diario, §16. Poi `serv-online-pagamenti` (859,65)
+e `serv-online-spedizioni` (1225,92), che condividono `campaign-alfa` e `accordion-more`.
+
+### Aperte
+
+Le liste delle tre PR restano valide e non sono state ri-misurate in questo giro: vanno
+ri-censite prima di eseguirle (è la regola scritta). Le due che questo giro tocca da vicino:
+
+1. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
+   SLOT dell'hero) restano frame sciolti — lavoro per schermata, non scambio meccanico.
+2. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
+   nessun nodo le referenzia, e i template Code Connect le leggono (§ Code Connect di #40).
+
+---
+
 ## Stato al 20/08 (quattordicesimo giro) — l'ordine, la page, i drawer
 
 **Base**: la page e' tornata a **200 frame** (`menu` e' rientrata), checksum

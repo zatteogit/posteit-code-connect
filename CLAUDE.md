@@ -4951,3 +4951,67 @@ li ha nominati tutti la comparazione visiva.
 > sbagliata a tutte e quattro, ma da md la sua colonna non è la più alta della riga.
 > Correggerla ovunque è ciò che rende la correzione una correzione: il numero si muove solo
 > dove deve, e le altre bande lo confermano restando ferme.
+
+## Un residuo dichiarato tre volte con lo stesso numero è un difetto di famiglia (20/08)
+
+`landing` e `premium` chiuse a **Σ 0**, `scheda-default` da 20 a **12**,
+`serv-online-spedizioni` −4: **196 bande su 200 ferme**, somma −28 = 7 × 4 **alla cifra**.
+
+Fatti del kit da non ri-derivare (`.campaign-alfa`, misurato sul DOM di `landing` alle
+quattro bande): senza `campaign-scroll` il pannello rende **497,98**, con `campaign-scroll`
+**501,97**, e la differenza è tutta il `margin-bottom: 4` della **`.slick-list`**
+(`accessible-slick-theme.css:129`), che esiste solo dove slick si inizializza — `495,97 + 4
++ 2` di bordo. Da sm in su il `max-height: 362px` (`core.css:6801`) mangia la differenza e
+**le due forme coincidono**: l'errore vive a una banda sola. Chi usa quale: `-01` `-03` `-04`
+hanno il carosello, `-00` e `-02` no.
+
+> **Tre schermate che dichiarano lo stesso residuo con lo stesso numero non sono tre residui:
+> sono un difetto di famiglia contato tre volte.** `landing` +8, `premium` +8,
+> `scheda-default` +8 — e l'unità, **+4 per istanza**, dice pure che il portatore è
+> per-istanza e non per-pagina. Erano archiviati in tre diari come «la card di Figma è
+> modellata sull'altezza del carosello», che è la descrizione giusta di un difetto che nessuno
+> aveva ancora attribuito a un nodo.
+
+> **Una presenza condizionata non si esprime con un padding.** Il 4 stava come
+> `paddingBottom` fisso del nodo `panel` sulle due varianti `xs`, quindi arrivava anche alle
+> **7 istanze su 14** che il carosello non ce l'hanno. Figma non lega un padding a una
+> property BOOLEAN, e nascondere il *wrapper* porterebbe via anche il contenuto: il carrier è
+> un **nodo di 4px** dentro il pannello con `visible` legato a `has carousel`, `itemSpacing`
+> del pannello portato a 0 e la ragione (regola CSS compresa) scritta nel nome del nodo. È la
+> stessa forma già usata per le frecce e i puntini, che su quel booleano stavano già.
+
+> **Il censimento che ha deciso l'intervento non è quello delle altezze: è quello dei
+> consumatori con il loro valore di property.** 14 istanze a xs, `car:true` sette e
+> `car:false` sette, **tutte a 501,99** e **nessuna con override di padding**: da lì si sa in
+> anticipo che la correzione sulla main arriva a tutte e sette e non tocca le altre sette.
+> `home`, `brand` e `cerca` — chiuse — usano `-04`, cioè il carosello: **non potevano
+> muoversi**, ed era una previsione, non una speranza.
+
+> ⚠ **Camminare i 200 frame di pagina in una `use_figma` va in timeout** anche solo per
+> raccogliere gli id (peggio con `skipInvisibleInstanceChildren = false`). Si spezza in due:
+> una chiamata che raccoglie **gli id** dei frame che interessano, una seconda che scende
+> **solo in quelli**, risolvendoli con `getNodeByIdAsync`.
+
+## Tre sessioni, un file Figma, tre basi (20/08)
+
+Riunite sul repo le tre PR aperte — **#39** (`carte`/`conti`), **#40** (Code Connect), **#41**
+(`home`/`brand`/`scheda-default`, la page rifatta, i drawer) — che lavoravano **in parallelo
+sullo stesso file Figma** partendo tutte da `main`.
+
+> **Il file vivo è la sorgente condivisa; il repo no.** Le tre PR non erano in conflitto sul
+> *lavoro* — che nel file c'è tutto e una volta sola — ma su come lo **raccontano**:
+> `CLAUDE.md`, `HANDOFF.md`, la base delle altezze e `tavola_stato.py`. Il conflitto è
+> **strutturale, non accidentale**, e la conseguenza pratica è che la base va **rigenerata dal
+> file vivo** e non presa da nessuno dei tre rami: le tre ne portavano tre versioni
+> (546.406, 546.502, 544.790) e **nessuna era quella corrente**.
+
+> **La numerazione dei giri non sopravvive al parallelismo.** Due sessioni hanno contato
+> «undicesimo» e «dodicesimo» ognuna per sé, e al merge i titoli collidono. Ciò che ordina è
+> la **data** e, dove serve, il **checksum della base**: le voci di `HANDOFF.md` che vengono
+> dal ramo di #39 portano ora il marcatore `· PR #39`.
+
+> **Due diari della stessa schermata non sono un doppione da risolvere scegliendo.**
+> `scratchpad/schermata-carte.md` esisteva su entrambi i rami con contenuto diverso — uno ha
+> chiuso `carte` e `conti` insieme dal blocco Movimenti, l'altro ne ha verificato la struttura
+> e ha nominato il difetto di `pagination`. Tenuti tutti e due, con in testa il commento che
+> dice perché sono due.

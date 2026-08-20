@@ -509,3 +509,15 @@ quelle.
 modellate in un altro modo. È la prima verifica del nuovo ordine per grappolo, e dice che la
 parentela *del kit* non implica la parentela *in Figma* — il grappolo indica dove guardare, non
 cosa è già condiviso.
+
+## §17 — chiuso il residuo dei due blocchi campagna (20/08)
+
+**Σ 20 → 12** (`+6 / −2 / −2 / −2`). I `+4,01 ×2` che il §16 lasciava aperti — «il
+`margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
+`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+quelle» — sono chiusi, e le due gemelle sono andate a **Σ 0** invece di muoversi in male.
+Misura e correzione in [`schermata-landing.md`](schermata-landing.md), sezione del 20/08.
+
+`scheda-default` usa `-00` + `-02` (senza carosello) + `-01` (con): due istanze × 4 = gli 8px
+esatti. **Resta solo il residuo della card comparison**: `content` 638/622/710/638 contro
+632/624/712/640 del kit, cioè `+6 / −2 / −2 / −2` — ed è l'unico difetto della schermata.

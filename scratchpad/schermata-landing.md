@@ -429,3 +429,31 @@ aveva la label spenta dove tutte e tre le sorelle `content=placeholder` l'hanno 
 2. **Le icone delle card «Domande frequenti»** restano il segnaposto grigio dichiarato
    (`ico-generic-document`, `SEGNALAZIONE-LIBRARY.md` §8): nel kit sono blu col badge giallo.
    È la voce che tiene alto il residuo di blocchi, e non è un difetto del file.
+
+## Chiusa a Σ 0 (20/08) — il residuo di xs era il margine della `.slick-list`
+
+`11528,98 · 7520 · 6341 · 6245` contro `11528,94 · 7520 · 6341 · 6245`: **delta +0 alle
+quattro bande**. `premium` idem, senza un intervento suo. Cancello: **196 bande su 200 ferme**.
+
+Il residuo che questo diario dichiarava — «`campaign-alfa-00` e `-02` a xs, `+4,01` ciascuno:
+la card di Figma è modellata sull'altezza del **carosello** (501,97), che nel kit è solo di
+`-01`» — aveva **il locus giusto e nessun nodo attribuito**. Il nodo è il `paddingBottom: 4`
+del `panel` sulle due varianti `xs` di `banner-campagna`.
+
+Misura kit (`sonda_dom.mjs --pagina=landing`, `.campaign-alfa` e `.campaign-alfa .slick-list`
+alle quattro bande):
+
+| | xs 414 | sm 768 | md 1024 | lg 1334 |
+|---|---|---|---|---|
+| `campaign-alfa` senza `campaign-scroll` (`-00`, `-02`) | **497,98** | 362 | 362 | 362 |
+| `campaign-alfa` con `campaign-scroll` (`-01`) | **501,97** | 362 | 362 | 362 |
+| `.slick-list` (solo col carosello) | 495,97 + `mb 4` | 366 + `mb 4` | idem | idem |
+
+`501,97 = 495,97 + 4 + 2` (il bordo 1px per lato, `strokesIncludedInLayout`). Da sm il
+`max-height: 362px` di `.campaign-alfa.campaign-scroll` (`core.css:6801`) taglia i 366+4 a
+362 e **le due forme coincidono**: per questo il difetto viveva a una banda sola.
+
+Correzione sulla main, non sulla pagina: `panel.paddingBottom` 4 → **0**,
+`panel.itemSpacing` 8 → **0**, e un nodo di **4px** in coda al pannello con
+`componentPropertyReferences.visible = 'has carousel'`. Il nome del nodo porta la regola CSS e
+i due numeri, perché un 4 senza spiegazione si legge come errore.
