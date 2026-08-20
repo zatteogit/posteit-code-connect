@@ -9,9 +9,19 @@ ATTENZIONE alle tre sezioni che tengono `lg` a 1200 e non a 1334 (Assistenza,
 Cerca, Login): il confronto va fatto alla larghezza del FRAME, non alla banda.
 Un delta calcolato a 1334 su un frame da 1200 e' un numero senza significato.
 
-PRIORITA' (direttive utente, 12/08): con `--form` l'ordine e' a tre fasce —
-prima le schermate con un **form**, poi le attivita' **post login**, poi il
-resto — e dentro ogni fascia vale sempre la distanza dal kit.
+PRIORITA'. Due direttive, e la seconda sostituisce la prima.
+
+- 12/08, `--form`: tre fasce — prima le schermate con un **form**, poi le
+  attivita' **post login**, poi il resto — e dentro ogni fascia la distanza dal
+  kit.
+- 20/08, `--grappolo`: l'ordine e' per **grappolo di condivisione**, partendo
+  dal MOZZO. Le aperte non sono casi indipendenti: correggere
+  `cards-comparison-01` su `scheda-default` chiude lo stesso blocco su `a02`, e
+  con l'ordine a fasce quella parentela non si vede. Il grappolo lo misura
+  `tools/gate/condivisione.py` sugli include SSI del `main`; qui si ordina.
+
+I due flag si escludono: `--grappolo` vince, e l'appartenenza alle fasce resta
+STAMPATA (il marcatore ▸ / ●) perche' e' un'informazione, non piu' un ordine.
 
 Nessuna delle due appartenenze si decide a occhio: le dice
 `scratchpad/censimento-form.json`, prodotto da `scratchpad/censimento-form.py`.
@@ -35,6 +45,10 @@ LG1200 = {'assistenza-home', 'assistenza-chiamaci', 'assistenza-recupero-credenz
           'cerca', 'cerca-mappa', 'cerca-mappa-risultati', 'cerca-risultati',
           'cerca-risultati-luoghi', 'cerca-spedizioni', 'login'}
 PER_FORM = '--form' in sys.argv
+PER_GRAPPOLO = '--grappolo' in sys.argv
+# `--grappolo` ha bisogno delle fasce per STAMPARLE, quindi accende il censimento
+if PER_GRAPPOLO:
+    PER_FORM = True
 
 
 def gruppi():
@@ -74,12 +88,43 @@ for n, f in fig.items():
         mancanti.append((n, kv)); continue
     d = [f[i] - kv[i] for i in range(4)]
     righe.append((sum(abs(x) for x in d), n, d, kv, f))
-# fascia (form → post login → resto), poi la distanza dal kit
-righe.sort(key=lambda r: (fascia(r[1]), r[0]))
+if PER_GRAPPOLO:
+    # ordine per grappolo: le CHIUSE non entrano nel calcolo — un grappolo si
+    # misura su cio' che resta da fare, altrimenti il mozzo lo detta chi ha gia'
+    # finito. «Chiusa» e' un GIUDIZIO (numeri + cancello visivo), non una soglia:
+    # si legge dall'unico posto che lo tiene, `tavola_stato.CHIUSE`. Una soglia
+    # numerica qui sarebbe un secondo elenco che diverge in silenzio dal primo —
+    # l'errore gia' pagato il 19/08 con la copia locale delle fasce.
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from condivisione import mappa as _mappa, ordine as _ordine
+    from tavola_stato import CHIUSE as _CHIUSE
+    _sig = {r[1]: r[0] for r in righe}
+    _aperte = [n for n in _sig if n not in _CHIUSE]
+    _ord = _ordine(_mappa(), _aperte, _sig)
+    _pos = {n: i for i, n in enumerate(_ord)}
+    # chiuse in coda, per distanza; aperte nell'ordine del grappolo
+    righe.sort(key=lambda r: (0, _pos[r[1]]) if r[1] in _pos else (1, r[0]))
+else:
+    # fascia (form → post login → resto), poi la distanza dal kit
+    righe.sort(key=lambda r: (fascia(r[1]), r[0]))
 print('%-34s %-9s %-30s %s' % ('pagina', 'somma|Δ|', 'delta xs/sm/md/lg', 'kit xs/sm/md/lg'))
 gruppo = None
+if PER_GRAPPOLO:
+    print('— da fare, per GRAPPOLO (dal mozzo) —')
 for s, n, d, kv, f in righe:
     g = fascia(n)
+    if PER_GRAPPOLO:
+        if (n in _pos) != (gruppo != 'chiuse') and gruppo is not None:
+            pass
+        if n not in _pos and gruppo != 'chiuse':
+            print('— chiuse (giudizio: numeri + cancello visivo), per distanza —')
+            gruppo = 'chiuse'
+        print('%-34s %-9s %-30s %s' % (
+            ('▸ ' if n in FORM else ('● ' if n in POSTLOGIN else '  ')) + n,
+            f'{s:.0f}' if abs(s - round(s)) < 0.05 else f'{s:.2f}',
+            '/'.join((f'{x:+.0f}' if abs(x - round(x)) < 0.05 else f'{x:+.2f}') for x in d),
+            '/'.join(map(str, kv))))
+        continue
     if PER_FORM and g != gruppo:
         print(ETICHETTA[g])
         gruppo = g

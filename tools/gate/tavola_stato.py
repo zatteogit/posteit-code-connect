@@ -44,6 +44,13 @@ CHIUSE = {
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = set()
+# ⚠ chiuse SUI NUMERI ma col cancello visivo EREDITATO dalla gemella invece che
+# eseguito: `premium` si e' appoggiata al gate di `landing` (otto blocchi su dieci
+# in comune) e `conti` a quello di `carte`. Ereditare un gate non e' eseguirlo —
+# il gate trova proprio le cose che i numeri non vedono, e due pagine identiche
+# nei numeri possono differire in una vernice. Marcate `✅⚠` finche' non lo
+# passano, e vanno rimesse in coda alla lista dei lavori.
+SENZA_GATE = {'premium', 'conti'}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {'menu': 'fuori dalla page'}
@@ -75,38 +82,46 @@ FORM, POST_LOGIN = _fasce()
 
 
 def colonne():
-    # `--form` E' OBBLIGATORIO: la priorita' dell'utente e' a tre fasce (form → post
-    # login → il resto) e solo DENTRO la fascia vale la distanza dal kit. Il 14/08 la
-    # tavola era stata rigenerata senza, cioe' ordinata per Sigma globale: contraddiceva
-    # la sua stessa legenda, e faceva sembrare `b01` la prossima quando la prima aperta
-    # della fascia col form era `cerca-risultati`.
-    out = subprocess.run([sys.executable, str(RADICE / 'tools/gate/classifica.py'), '--form'],
+    # `--grappolo` E' OBBLIGATORIO (direttiva 20/08, sostituisce `--form`): l'ordine
+    # e' per grappolo di condivisione, dal mozzo. L'appartenenza alle tre fasce resta
+    # STAMPATA (▸ / ●) perche' e' un'informazione, ma non ordina piu'.
+    # ⚠ Il flag va passato SEMPRE: il 14/08 la tavola era stata rigenerata senza
+    # `--form`, cioe' ordinata per Sigma globale, e contraddiceva la propria legenda.
+    # Uno strumento con la priorita' dentro, invocato senza l'opzione che la accende,
+    # non da' un ordine sbagliato: ne da' uno diverso che sembra quello giusto.
+    out = subprocess.run([sys.executable, str(RADICE / 'tools/gate/classifica.py'), '--grappolo'],
                          capture_output=True, text=True, check=True).stdout
     st, no, de, si = [], [], [], []
     fasce = 0
     for r in out.strip().split('\n')[1:]:
         if not r.strip():
             continue
-        if r.lstrip().startswith('—'):                 # intestazione di fascia
+        if r.lstrip().startswith('—'):                 # intestazione di banda
             fasce += 1
             st.append('')
             no.append(r.strip().upper())
             de.append('')
             si.append('')
             continue
-        campi = r.split()
+        # con `--grappolo` classifica.py antepone il marcatore di fascia al nome:
+        # lo si toglie qui e lo si riscrive sotto, perche' la fonte del marcatore
+        # deve restare UNA (il censimento), non due stringhe che possono divergere
+        campi = r.replace('▸ ', '').replace('● ', '').split()
         # `classifica.py` stampa pagina · somma · delta · kit, tutti senza spazi interni
         if len(campi) != 4:
             raise SystemExit(f'riga non interpretabile ({len(campi)} campi): {r!r}')
         nome, sigma, delta, _kit = campi
-        st.append('✅' if nome in CHIUSE else ('🔄' if nome in IN_CORSO else '⬜'))
+        st.append('✅⚠' if nome in SENZA_GATE
+                  else '✅' if nome in CHIUSE
+                  else '🔄' if nome in IN_CORSO else '⬜')
         pre = '▸ ' if nome in FORM else ('● ' if nome in POST_LOGIN else '')
         suf = f'  ({ASSENTI[nome]})' if nome in ASSENTI else ''
         no.append(pre + nome + suf)
         de.append(delta.replace('/', ' / ').replace('.', ','))
         si.append(sigma.replace('.', ','))
-    if fasce != 3:
-        raise SystemExit(f'attese 3 fasce, trovate {fasce}: `--form` non ha prodotto le bande')
+    if fasce != 2:
+        raise SystemExit(f'attese 2 bande (da fare / chiuse), trovate {fasce}: '
+                         '`--grappolo` non ha prodotto le intestazioni')
     if not (len(st) == len(no) == len(de) == len(si)):
         raise SystemExit('colonne di lunghezza diversa')
     return st, no, de, si
