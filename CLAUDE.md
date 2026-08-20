@@ -4438,3 +4438,81 @@ Figma lo fanno l'icona e l'`itemSpacing`, non il padding; `.panel-cards-default-
 `mode-xs-center mode-sm-center`, cioè icona in alto centrata fino a 991 e a sinistra da md;
 `cards-picture-stretch-02.html` sceglie `02a` a xs **e a lg** e `02b` fra 768 e 1199 (il
 `<img src>` di fallback è `02a`).
+
+## `scheda-default`, da Σ 14 863 a Σ 1 755 (20/08) — dieci blocchi su diciannove
+
+Diario in [`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md).
+Nessun blocco spiegava la maggioranza del delta — non è il caso di `home`, dove due caroselli
+facevano l'89 %: qui il difetto era **distribuito, ed era contenuto mancante**. La
+scomposizione non serviva a diagnosticare, serviva a dire **in che ordine montare**.
+
+> **La `.box-editable-area` non ha un `gap`: ne ha due, e la sua struttura è quella dei
+> gruppi.** Le spaziature del kit nascono da margini adiacenti che collassano —
+> `h2 mb 8` / `h3 mt 24 mb 8` / `p mb 8` / `ul m 8/8` — quindi `max(prev.mb, next.mt)` vale
+> **24 prima di ogni `h3`** e **8 dappertutto**. Non è un `itemSpacing`: è **un contenitore a
+> gap 24 di gruppi a gap 8**, ognuno aperto da un `h3`. Un `itemSpacing` piatto regge una sola
+> ancora, e qui ne convivono due.
+
+> **Il float si modella spezzando il testo, e il punto di rottura si MISURA — chiedendolo a
+> Figma.** Un `<p class="clearfix">` con `<img class="pull-left">` a xs rende 3 righe accanto
+> all'immagine e 4 sotto (il blocco flottante è alto 71, cioè meno di tre righe da 24). Con la
+> sola riga orizzontale usciva **216 contro 168**. Il punto di rottura non si indovina: un TEXT
+> di prova largo quanto la colonna, prefissi di parola crescenti, il primo che supera 3 righe —
+> parola 11, e le due parti danno 72 + 96 = **168, il kit alla cifra**.
+
+> **Il `pop` della pillola ha un'eccezione scritta nell'ancora.** Dentro
+> `.main-pills:has(.panel-group-accordion)` il pop **non** si applica: il corpo dei pannelli
+> resta 16/24 anche a lg. E i blocchi `class="content"` nudi (senza `display-pop`) hanno `h2`
+> **36** e corpo **24** a lg: se il titolo esce con la riga da 44 il pin non c'è, ed è giusto.
+
+> **Le voci clonate dentro uno slot ereditano la geometria congelata della sorgente.** Quattro
+> pannelli d'accordion su sette rendevano 49 invece di 45 con gli stessi identici campi: il
+> clone si porta dietro l'override `height, primaryAxisSizingMode, width` della voce da cui
+> nasce. L'incoerenza segue **la provenienza del clone**, non la posizione.
+
+> **`.pattern/card/wizard` non è la famiglia di `pills-light-wizard-*`.** Modella
+> `cards-wizard-01.html` (illustrazione a destra dentro un `.panel-cards`); gli include
+> `pills-light-wizard-0N` sono `h2` + N `.row` da `col-sm-3|4` immagine + `col-sm-9|8` testo,
+> cioè **griglia Bootstrap**, cioè contenuto di pagina. Il nome combacia, l'ancora no.
+
+> **Cambiare `layoutMode` reinterpreta il sizing dei figli.** Portando una riga da
+> `HORIZONTAL` a `VERTICAL` per impilare le colonne a xs, il `FILL` orizzontale — che è
+> `layoutGrow = 1` — diventa «dividetevi l'altezza»: le colonne uscivano 242 e 28. Vanno
+> riscritti **tutti e due** gli assi dopo il cambio, e la riga resta con l'altezza **congelata**
+> finché non si rimette `primaryAxisSizingMode = 'AUTO'`.
+
+> **Clonare l'istanza di una famiglia con asse `breakpoint` porta con sé la banda della
+> sorgente.** Una pillola copiata da lg in xs rendeva padding 24 invece di 16 — 340 di
+> contenuto invece di 356, e il testo andava a capo. Non dà errore e la geometria resta
+> plausibile: si vede solo confrontando la **larghezza** col kit.
+
+> **Una famiglia con zero consumatori si adatta, non si aggira.** `Card/bg/stretch` modellava
+> solo `cards-bg-02` (lista di link) e non aveva **nessuna** istanza viva: le ho aggiunto uno
+> SLOT `Corpo` spento di default invece di costruire la card a mano nella pagina. Prima di
+> decidere se toccare una famiglia, il conto dei consumatori è la misura che decide — e
+> `getInstancesAsync` va letto sapendo che conta due volte i nodi negli slot.
+
+> **`setProperties({breakpoint})` su una variante con una property SLOT diversa SVUOTA lo slot,
+> e non fallisce.** `componentProperties` mostra due `Corpo`, uno per variante, e quello
+> d'arrivo è vuoto. Si riautora clonando dall'altra banda.
+
+**Fatti del kit da non ri-derivare.** Il pannello chiuso di un accordion misura **45**
+(2 + toggle 40 + 2 + 1 di bordo), l'aperto `1 + 40 + collapse`; il `.panel-body` è
+`padding 8/0/16/0` e il margine di coda del suo box aggiunge 8, quindi lo slot `Content` della
+voce va a **8/0/24/0** con gap 8; la `.panel-group` porta il `margin-bottom: 20` di Bootstrap.
+L'`img.img-responsive` degli wizard è 200×120 naturali e `max-width: 100%`, quindi scende alla
+larghezza di contenuto della colonna. Il `.btn-container` dentro `.main-pills` misura **52**:
+`core.css:9112` azzera il `margin-bottom` del `.btn` **solo dentro `.panel-cards`**, e la
+variante `responsive=true, layout=inline` di `button-group/default` porta `paddingBottom 0`
+proprio per quel caso. `pills-campaign-alfa-01` è l'unico dei tre a essere un carosello
+(`campaign-scroll`) e vale **+33**: `margin-bottom: 32` di `.campaign-alfa` più il pixel della
+riga `.campaign-alfa-controls`. Il `.panel-cards-bg` **contiene** i margini dei figli del
+`.panel-body` e **li lascia uscire** dal `.panel-footer`.
+
+> **Il `<h2 class="content-heading">Lorem ipsum title</h2>` di due blocchi è COMMENTATO VIA nel
+> kit**, e in Figma era un TEXT vero: stessa classe del blocco commentato di `home`. La regola
+> dell'ancora vale sui commenti HTML come sul CSS morto.
+
+> **Il morsetto, terza volta.** Una card usciva **471 di larghezza dentro una colonna da 380** e
+> `layoutSizingHorizontal = 'FILL'` non attecchiva: `minWidth 471` / `maxWidth 472` sulla main.
+> Non compaiono in `overriddenFields`; su un'istanza autorata in pagina si azzerano (`= null`).

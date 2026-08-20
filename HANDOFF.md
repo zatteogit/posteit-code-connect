@@ -1,80 +1,60 @@
 # Passaggio di consegne
 
-## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
+## Stato al 20/08 (tredicesimo giro) — `scheda-default` da Σ 14 863 a Σ 1 755
 
-**Base**: checksum delle 196 altezze **521.911,931**. Rigenerala **prima di qualunque
+**Base**: checksum delle 196 altezze **535.020,2112**. Rigenerala **prima di qualunque
 decisione** (`tools/gate/dump_altezze.js` in `use_figma` → `grezzo/figma.tsv` →
 `tools/gate/monta_altezze.py` → `tools/gate/classifica.py --form`): il file Figma ha piu'
 di un autore.
 
 ### Che cosa e' stato fatto
 
-1. **`brand` chiusa**: 6489,24 · 5401,25 · 5617,25 · 5087,25 contro il kit
-   6489,2344 · 5401,2656 · 5617,2656 · 5087,2656 — **dieci blocchi su dieci a delta 0**.
-   Diario in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md).
-   I due blocchi grossi (infotabs e showcase) erano **vuoti**: dove il kit ha una pillola
-   intera Figma aveva una barra di linguette alta 74 e una vetrina con due paragrafi
-   generici.
+`scheda-default` ha **19 blocchi** e nessuno spiegava la maggioranza del delta: il difetto
+era **distribuito, ed era contenuto mancante**. Chiusi a delta 0 su tutte e quattro le
+bande **dieci blocchi su diciannove** — 2 (`content-main`), 5 (`wizard-01`), 6 e 7 (le due
+vetrine), 8 (`accordion-more`), 10 (`description-01`), 11 (`usefull-link`), 16
+(`campaign-alfa-01`), 17 (`wizard-02`), 18 (`wizard-03` + `cards-bg-01`).
+Diario completo in
+[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md).
 
-2. **Il blocco 0 montava la famiglia sbagliata.** `abstract/logo-Postepay+text` esisteva
-   in libreria con l'ancora `brand.shtml:54-71` scritta in descrizione, e aveva **zero
-   istanze**; `brand` usava `abstract/default-12col`, +198px di contenuto che il kit non
-   ha. Corretta anche la geometria della famiglia (gap 8, logo 32/44, sottotitolo su
-   `component/abstract/subtitle`).
+Delta di pagina: **−1268,27 / −279,79 / −116,10 / −91,24**. Le altre 192 bande **non si
+sono mosse in nessuno dei quattro giri** (verificato ogni volta con la somma del dump).
 
-3. **Quattro correzioni di componente**, tutte con l'ancora misurata dal DOM:
-   `tab/vertical` 4 voci → **8** + padding 3/3 (382, la colonna del kit);
-   `pill-showcase` → SLOT **`Corpo`** al posto di `p + p + button-group` (i due include
-   del kit hanno corpi diversi) e gutter doppio tolto dalle varianti xs;
-   `Card/picture/stretch` → **un** bottone `.btn-xs` (36) invece di due `default` (52) e
-   `maxLines` 2/3 per il `line-clamp`;
-   `abstract/logo-Postepay+text` → geometria del kit.
+### Quel che resta su `scheda-default`, in ordine di taglia
 
-4. **Tavola `STATO — ciclo per schermata` rigenerata**: **27 chiuse su 50**, gate di
-   igiene a 80 sui quattro lati, verificata con lo screenshot e con l'invariante che
-   conta davvero — le **quattro colonne alte uguale** (1484 = 53 × 28), cioe' nessuna e'
-   andata a capo.
+| blocco | Δ xs / sm / md / lg | che cos'e' |
+|---|---|---|
+| 13 | −458,5 / +26,8 / +6,02 / +30,21 | `reactive-basic` ×4 |
+| 15 | −447 / −141 / +92 / +68 | `cards-picture` ×4 |
+| 3 | −173,81 / +59,41 / +62,89 / +11,14 | `cards-reactive-03` ×3 in `content-multiwrap` |
+| 9 | −105 / −89 / −185 / −113 | carosello `cards-comparison-01` ×11 |
+| 0 | −48 / −52 / −16 / −16 | `content-abstract concept-a` |
+| 4 | −40 / −68 / −68 / −74 | `infotabs` |
+| 1 | −4 / −16 / −8 / +2,41 | avviso |
+| 12 · 14 · 16 | +4,01 a xs | il `paddingBottom: 4` di `banner-campagna` (v. sotto) |
 
-### Da dove riparti
+### Voci aperte, misurate, da non ri-misurare
 
-`python3 tools/gate/classifica.py --form` — la prima aperta della fascia col form e'
-**`scheda-default` (Σ 14 863,68)**, che condivide con `brand` `pills-light-infotabs` e
-`pills-light-showcase-*`: i due componenti sono stati appena corretti, quindi parte di
-quel delta e' gia' modellato e va solo montato. ⚠ Il suo Σ e' salito di 660 **perche' le
-sue 8 istanze di `pill-showcase` hanno perso il corpo segnaposto** quando quello e'
-diventato uno SLOT: il contenuto va autorato, ed e' proprio il lavoro che la schermata
-chiede.
+1. **`banner-campagna` porta `paddingBottom: 4` sul nodo `panel` della main**, cioe' il
+   `margin-bottom: 4` di `.slick-list`. Nel kit quel margine esiste **solo dove slick e'
+   inizializzato** (`campaign-scroll`, cioe' `pills-campaign-alfa-01`) e da sm se lo mangia
+   il `max-height: 362`. Costa **+4,01 a xs** su tutti e tre i blocchi campagna di
+   `scheda-default`. Il carrier giusto e' un nodo gated da `has carousel` sulla variante xs
+   della main — ma la main e' condivisa da 8 pagine fra cui `landing` e `premium`, che sono
+   **chiuse**: va fatto misurando anche loro.
+2. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`. Non
+   compare in `overriddenFields`; sulle istanze di pagina si azzera, ma la main andrebbe
+   ripulita (la famiglia ha **zero** consumatori oltre a questa pagina).
+3. Restano le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad
+   altezza congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`,
+   `hub-indice` a +2.
 
-⚠ **Prima di aprirla, chiudi le tre voci aperte** (dettaglio in
-`scratchpad/schermata-brand.md` §9):
+## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
 
-- ~~dodici bande a +2~~ **chiusa**: era `link/lever`, corretto in un giro precedente da
-  29,25 a 31,25 con una verifica fatta su geometria stantia. I contenitori
-  `ul.list-inline-basic` di `conti`, `carte` e `bacheca` compensavano il vecchio valore
-  con un `paddingBottom` di **14,02** (= 43,27 − 29,25, un numero che nel kit non esiste);
-  rimesso al **12** del kit (`ul` padding 4/4/8/4 + `margin -4/-4/0/-4`, `<li>` margin
-  0/4/4/0). `bacheca` 2,47 → **0,48**, `carte` 5 → **2**, `conti` 6 → **2,06**.
-  ⚠ Resta `hub-indice` a +2: il suo contenitore non aveva compensazione, e il suo valore
-  del kit non e' stato misurato;
-- le **16 card di `home`** sono `layoutSizingVertical: FIXED`: hanno preso la correzione
-  di `Card/picture/stretch` **senza muoversi**, cioe' rendono il numero giusto col
-  contenuto sbagliato. Da sbloccare misurando — `home` e' a Σ 0 e non si tocca al buio;
-- **`.atom/carousel-servizio/sm-xs`**: manca l'asse `size` (64 · 80 · 108, il kit li ha
-  tutti e tre) e l'etichetta indossa `component/button/label/xs` (14/**30**) dove il kit
-  da' 14/20 — e `component/carousel/servizio/label` esiste gia' e non lo consuma nessuno.
-  35 istanze, su schermate chiuse: si misura prima.
-
-**Il cancello visivo su `brand` e' stato eseguito** (20/08): diff a blocchi
-**21,1 / 14,1 / 13,6 / 11,7 %**, e le 196 altezze **a checksum invariato** — sei difetti,
-nessuno visibile a una misura. Il piu' grosso: le card di «Servizi online utili»
-dichiaravano 145 con dentro 336 (variante `CTA-on-title=false` dove il kit da' il
-titolo-link), e le due card di `content-main` dipingevano l'omonimo di **un'altra cartella**
-(`bancoposta/cards-detailed-bg-01a` invece di `postepay/`). Dettaglio in
-`scratchpad/schermata-brand.md` §11; residui dichiarati li' (marchio Postepay, icona
-`ico-generic-risparmio` — `SEGNALAZIONE-LIBRARY.md` §9 — e gli stili di intervallo dentro i
-TEXT).
-
----
+Dieci blocchi su dieci a delta 0, piu' il cancello visivo (sei difetti a checksum
+invariato). Il dettaglio sta in `CLAUDE.md` (§«`brand` chiusa a Σ 0,06» e §«Il cancello
+visivo su `brand`») e in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md);
+le tre voci lasciate aperte sono elencate nel §9 di quel diario e richiamate qui sopra.
 
 ## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 0
 
