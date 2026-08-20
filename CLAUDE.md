@@ -5155,3 +5155,88 @@ Fatto del kit da non ri-derivare: le utility `border-{xs|sm|md|lg}-{lato}` sono
 > contorno di un controllo spento, non un filetto divisorio. ⚠ E un colore costante non ha
 > asse di breakpoint: sta in `Semantic`, non in `Responsive` accanto alle `utility/spacing/*`,
 > che sono rampe per modo.
+
+## Il render che arriva dalla cache, e il bordo trasparente di Bootstrap (20/08)
+
+Secondo giro del cancello visivo su `scheda-default`: **lg 8,47 → 7,81 %**, **xs 15,50 →
+12,86 %**, e le **200 altezze identiche a ogni passo**. Dodici correzioni, zero pixel di
+pagina: è la direttiva del 19/08 in forma di conto.
+
+> ⚠ **`get_screenshot` può servire un render dalla CACHE, e la firma è un conteggio
+> identico alla cifra.** Due URL diversi hanno restituito lo stesso PNG (14438 blocchi
+> accesi, stesse regioni, stesse somme) mentre il file era già cambiato; ci ho costruito
+> sopra la diagnosi «la correzione non è arrivata» e stavo per disfarla. Si forza un render
+> nuovo cambiando `maxDimension` — ma **più grande del naturale**, perché uno più piccolo
+> SCALA (chiesti 16253 su 16254 naturali: la pagina esce riscalata dello 0,006 %, ogni
+> glifo si sposta di un sub-pixel e il diff sale invece di scendere). Il controllo che
+> discrimina non è il totale ma il **confronto riga per riga a scorrimento**: il minimo a
+> `dy = 0` dice che i due lati sono allineati.
+
+> **Il `.panel` di Bootstrap ha `border: 1px solid transparent` su QUATTRO lati.** Il kit
+> colora solo il fondo (`core.css:10670`) e lascia trasparenti gli altri tre, ma tutti e
+> quattro **occupano scatola**: `.panel` 896 di fuori, `.panel-body` **894 a x+1**. In Figma
+> il sopra era già modellato come `paddingTop: 1` — e i lati no, quindi il contenuto usciva
+> 2px più largo e ogni glifo di due paragrafi era 1px a sinistra. Aggiunto
+> `paddingLeft/Right: 1` alle 5 varianti di `.building-blocks/accordion/item` (**198
+> istanze**): 200 altezze ferme, nessun testo andato a capo diversamente. *Un bordo
+> trasparente è un bordo: si vede solo misurando il figlio.*
+
+### Le sottolineature si regolano, e la calibrazione si misura sul render
+
+Indicazione dell'utente: **in Figma la posizione della sottolineatura del testo è
+regolabile**. L'API espone `textDecorationOffset`, `textDecorationThickness`,
+`textDecorationStyle`, `textDecorationSkipInk` sul nodo *e* sui range
+(`setRangeTextDecorationOffset`); su uno STILE i campi esistono ma valgono `null`.
+
+- **`AUTO` disegna ≈0,21em sotto la baseline, Chromium ≈0,07em**: su Inter 14 sono **2px**,
+  e a scatola invariata nessun cancello di altezza li vede. In `PIXELS` il valore *è* la
+  distanza sotto la baseline.
+- **La calibrazione fine non segue l'em, segue dove cade la baseline del nodo**: 1 px a
+  14/20, 0,6 a 16/24, 0,3 a 18/26. Si misura sul render, non si deriva.
+- **In PERCENT la linea cade a metà pixel.** Il breadcrumb aveva `10,6 %` di 14 = 1,484: la
+  sottolineatura usciva a y 167,5 e Figma la spalmava su **due righe grigie** invece di una
+  nera. Il kit disegna un 1px netto.
+- ⚠ **Le istanze portano un override di RANGE che la main non scavalca**: corretta la main,
+  le 208 istanze del breadcrumb restavano a 10,6 % — il range style viaggia con i
+  `characters` sovrascritti. Passata idempotente a taglio interlacciato, ripetuta finché
+  `visti = 0` (ogni giro ne perde qualcuno, perché scrivere dentro un'istanza annidata
+  rigenera gli id dei fratelli).
+
+> **La regione che avevo classificato «antialiasing di testo» era una sottolineatura.** Il
+> `<p>` a lg dava scatola esatta al centesimo (`3673,59` contro `3673,60`, h 208 contro
+> 208) e l'avevo chiusa come rasterizzazione pura: dentro c'era un link con la
+> sottolineatura **3,3px più in basso**. *Una banda sottile di differenza sotto una riga di
+> testo somiglia all'antialiasing, e non lo è.*
+
+### Tre regole di posa, e una guardia che ha preso un nodo di troppo
+
+> **L'allineamento del kit non è una proprietà del componente: è il `text-align`
+> EREDITATO.** `btn-container clearfix` e `btn-container mt-2` sono **centrati** perché
+> stanno dentro `.box-editable-area.text-center`: una passata fatta sui nomi di classe li
+> manca tutti e due. La mappa giusta è quella misurata dal DOM.
+
+> **Su 80 gruppi, 76 avevano già lo slot a `CENTER` e rendevano comunque a sinistra**: a
+> spostare il bottone era la **larghezza FIXED del contenitore** (209 dentro una colonna da
+> 356). Prima di scrivere un allineamento, confronta la scatola.
+
+> **Il `paddingTop` di un gruppo si calcola dalla y del `.btn` misurata nel kit, e il
+> `paddingBottom` si riduce di altrettanto**: così la posizione si corregge e l'altezza del
+> gruppo non cambia — che è ciò che rende la correzione sicura su una schermata chiusa.
+
+> ⚠ **Una guardia di arrotondamento con tolleranza ha preso un nodo in più.** Cercavo i
+> quattro padding usciti a `15,99` e ho scritto `Math.abs(padT − 15.99) < 0.05`: ha
+> agganciato anche un nodo che valeva **16 esatto**, e gli ho cambiato il `paddingBottom`.
+> Costo: **8px persi su una schermata a Σ 0,06**, e tutto quello sotto salito di 8 — cioè
+> venti falsi «bottone 8px più in alto» nella verifica successiva. L'ha trovato il cancello
+> delle 200 altezze in un colpo (`delta −8,0002`). *Quando si arrotonda un valore appena
+> scritto, il bersaglio è la LISTA di nodi che hai appena toccato, non un predicato sul
+> valore.*
+
+> **Un'illustrazione ancorata `MAX` non tradisce il difetto: si sposta col contenitore.**
+> Avevo letto «si è mossa col testo, quindi è nel flusso»: era `ABSOLUTE`, e a muoversi era
+> il wrap intero. La prova che discrimina è leggere `layoutPositioning`, non guardare chi si
+> muove.
+
+> **Gli spazi doppi: l'HTML li collassa, Figma no.** Il sorgente del kit ha due spazi dopo
+> un `</strong>` e il browser ne rende uno; il TEXT di Figma li rendeva entrambi. Il difetto
+> è di contenuto, non di modello — e non muove nessuna altezza.

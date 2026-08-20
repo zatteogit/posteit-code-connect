@@ -887,3 +887,31 @@ da 356**, che non era un problema di allineamento ma di scatola.
 | lg | `4296..4368` · `4448..4520` | 23734 · 21666 | due paragrafi **interi spostati di 1px a sinistra** |
 | lg | `3744..4024` | 7408 | la foto, di nuovo |
 | xs | `11056..11104` | 6827 | il bottone «Button label», ~2px più in basso |
+
+### §21-bis — Secondo tempo: la scatola, non l'allineamento
+
+- **Le due `pill-showcase` a xs**: l'immagine 743×285 era ancorata in **fondo** al wrap
+  (`y = −10`, vincolo `MAX`) su tutte e sei le varianti `preview=mobile`; il kit la ancora
+  in **cima** e ne taglia i 10px sotto (`core.css:13402`, `top: 0`; wrap `height: 275`,
+  `:13397`). A xs la regola è incondizionata, quindi l'asse `focus` **non morde**.
+- **I bottoni erano 8px più in alto** in dodici gruppi (4 a xs, 4+4+4 a sm/md/lg): il
+  `paddingTop` del gruppo portava solo gli 8 del `.btn` e non l'`mt-2`/`mt-3` del
+  consumatore. Corretto **calcolando il padding dalla y del `.btn` misurata nel kit** e
+  togliendo altrettanto al `paddingBottom`, così l'altezza del gruppo non cambia: `8/8 →
+  16/0` e `8/16 → 16/8`, h invariata a 52 e 60.
+- **Il `.panel` di Bootstrap ha `border: 1px solid transparent` su QUATTRO lati.** Il kit
+  colora solo il fondo (`core.css:10670`, `#C6C6C9`) e lascia gli altri tre trasparenti, ma
+  tutti e quattro occupano scatola: `.panel` 896 di fuori, `.panel-body` **894 a x+1**. In
+  Figma il sopra era modellato come `paddingTop: 1` e i lati mancavano — due paragrafi
+  interi resi 1px a sinistra e 2px più larghi. Aggiunto `paddingLeft/Right: 1` alle 5
+  varianti di `.building-blocks/accordion/item` (**198 istanze**): **200 altezze ferme**,
+  nessun testo è andato a capo diversamente.
+- **Lo spazio doppio dopo lo `</strong>`**: nel sorgente del kit ci sono due spazi, e
+  **l'HTML li collassa**. Figma li rendeva entrambi. Tolti su quattro bande.
+
+Diff a blocchi dopo il secondo tempo: **lg 8,47 % → 7,81 %**, **xs 15,50 % → 12,86 %**,
+200 altezze a `544.762,8525` (il float della base) a ogni passo.
+
+⚠ **Regioni ancora accese**: la foto `cards-comparison` (lg `3744..4024`, xs `5200..5472`)
+— ritaglio/scala diversi, da confrontare con la focus area di `ASSET-GRAFICI.md`; e una
+manciata di righe di testo sotto 6000 di somma.
