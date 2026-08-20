@@ -184,3 +184,46 @@ quindi niente frecce e niente puntini. Corretto: `false` sui due, `true` sul ter
 inizializzato** e da sm se lo mangia il `max-height: 362`. Il carrier giusto è un nodo
 gated da `has carousel` sulla variante xs della main, ma la main è condivisa da 8 pagine
 fra cui `landing` e `premium`, che sono **chiuse**: va fatto misurando anche loro.
+
+## 7. Il blocco 18: due colonne equalizzate, e una famiglia senza consumatori (20/08)
+
+Chiuso il blocco 18 (`wizard-03` + `cards-bg-01`) a **1072 · 518 · 494 · 494**, il kit al
+pixel. Σ **3 893,40 → 2 305,40**; base rigenerata, somma 534 470,2112 — le altre 192 bande
+**identiche alla cifra**.
+
+Il blocco è una `.row.equalize-wrap.equalize-wrap-3` con `col-sm-7` (pillola wizard) e
+`col-sm-5` (card bg). Da sm le due colonne sono **equalizzate dal JS**, cioè in Figma
+`layoutSizingVertical: 'FILL'` **sulla più corta** — la card, che naturalmente misura 406
+di wrap contro i 452 della pillola. A xs l'equalizzazione è spenta e la card vale la sua
+altezza naturale, **330**: è l'unica banda in cui il contenuto della card conta, ed è per
+questo che va costruito bene lì.
+
+> **Una famiglia con zero consumatori si adatta, non si aggira.** `Card/bg/stretch`
+> modellava solo `cards-bg-02` (una lista di link) e non ha nessuna istanza viva:
+> `getInstancesAsync` ne trovava **due, tutte e due la mia**. Aggiunto uno SLOT `Corpo`
+> spento di default — la forma già usata per `Card/reactive/icon` il 19/08 — invece di
+> costruire la card a mano nella pagina. Costo: due property `Corpo`, una per variante,
+> perché `createSlot()` genera un id nuovo a ogni chiamata.
+
+> **`setProperties({breakpoint})` su una variante con una property SLOT diversa SVUOTA lo
+> slot, e non fallisce.** Passando la card da `sm` a `xs` il corpo appena autorato è
+> sparito: `componentProperties` mostra **due** `Corpo` e quello della variante d'arrivo è
+> vuoto. Si riautora clonando dall'altra banda. È la stessa trappola pagata su `main-pills`
+> in `landing`, qui in forma più pulita perché l'ho vista subito.
+
+> **Il morsetto, terza volta.** La card usciva **471 di larghezza dentro una colonna da
+> 380**, e `layoutSizingHorizontal = 'FILL'` non attecchiva. `minWidth = 471`,
+> `maxWidth = 472` sulla main: non compaiono in `overriddenFields` e si vedono solo
+> interrogandoli per nome. Su un'istanza autorata in pagina si azzerano (`= null`).
+
+**Fatti del kit da non ri-derivare.** Il `.panel-cards-bg` naturale è
+`padding-top + h2 36 + 8 + panel-body + 8 + panel-footer + 8 + padding-bottom`, dove il
+padding del wrap è `16/16/130/16` a xs e `24/24/160/24` da sm — quei 130/160 sono lo spazio
+riservato al `background-image`. Il `panel-body` **contiene** i margini dei suoi figli
+(`h3` `mt-2 mt-sm-4` e `p` `mb-8`), quindi vale 78 a xs e 118 da sm; il `.panel-footer`
+invece **li lascia uscire**, e i due 8 del `.btn` diventano il distacco sopra e sotto.
+
+**La colonna del wizard-03 è `col-sm-4` / `col-sm-8`** (non 3/9 come `wizard-01`), e
+l'immagine scende a **147,91 · 115,48 · 103,98** di larghezza secondo la banda; il
+`.btn-container` della prima riga sta **fuori** dalla `.box-editable-area` e senza `mt-2`,
+quello della seconda dentro la colonna con `mt-2`.
