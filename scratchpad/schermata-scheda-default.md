@@ -393,3 +393,21 @@ dello slot `Content` della pillola).
 contenuto la nav è **282,66 · 227,11 · 207,33** (lg · md · sm) e il pannello è `FILL`.
 `.select-cyan` è `#EEF0FF`, raggio 4, padding `2/16`, alto **44**, e compare **una volta
 sola in tutto il kit** — paga l'override, non una famiglia.
+
+## 14. L'hero: il `pt-3` che mancava, e quel che resta dentro l'advantage (20/08)
+
+Blocco 0 (`content-abstract concept-a`) da **−48 / −52 / −16 / −16** a
+**−32 / −36 / 0 / 0**: md e lg sono il kit al pixel. Σ **142,36 → 110,36**; base
+536 642,0656, le altre 192 bande identiche alla cifra.
+
+Il pezzo mancante era **il `pt-3` dell'`.abstract-advantage`** — `padding-top: 16`, cioè
+`utility/spacing/3` — che a md e lg era l'unico difetto del blocco. Le altezze del kit
+tornano alla cifra: `24 (margin-top dell'h1, che esce da .abstract) + 136 + 8 (margin-bottom
+del sottotitolo) + 276 = 444`.
+
+⚠ **Residuo misurato, a xs e sm**: dentro `.building-blocks/abstract-advantage` la variante
+usata sotto md rende **`Voci` 176 + gap 16 + riga 102 = 294** dove il kit dà
+**lista 192 + prezzo 134 = 326** (a sm: 152 + 16 + 102 = 270 contro 168 + 138 = 306). Sono
+due cose insieme — la lista è corta di 16 e la riga prezzo/bottone di 32 — più un gap di 16
+che nel kit non c'è, perché le celle Bootstrap si impilano senza distacco. È contenuto del
+building block, non della pagina.
