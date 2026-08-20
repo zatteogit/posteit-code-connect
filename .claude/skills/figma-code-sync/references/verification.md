@@ -136,6 +136,65 @@ const bbox = svg.getBBox()          // in viewBox units
 `box-sizing: border-box` is required, or padding adds to the box instead of
 insetting the glyph.
 
+## The rendered-image gate
+
+A geometry signature proves the boxes match. It cannot see a wrong colour, a
+wrong asset, an underline 2px low, or content pinned to the wrong end of a
+container that happens to be the right size. For those, render both sides at
+**scale 1** and diff them in blocks. Everything below is about not being lied
+to by the render itself.
+
+**A screenshot API can serve you a cached render.** Two different asset URLs
+returned the same image while the file had already changed, and the tell was a
+metric identical *to the digit* — same lit-block count, same regions, same
+sums. The natural reading ("my change didn't land") is the opposite of the
+truth, and acting on it undoes correct work. Force a fresh render by changing
+the request: a different `maxDimension` is enough.
+
+**But ask for one LARGER than natural, never smaller.** A cap below the node's
+natural size rescales the whole page — 16253 requested on 16254 natural moved
+every glyph by a sub-pixel and the diff went *up* while the file was getting
+closer. A cap above natural does not enlarge, so it is the safe way to bust the
+cache. Read `original_width`/`original_height` from the response and compare
+with the returned `width`/`height`: if they differ, the image is scaled and is
+not a scale-1 gate.
+
+**The check that discriminates is a sliding-offset comparison**, not a total.
+Sample a band of rows on both sides at offsets `-10…+10` and sum the absolute
+difference: a clean minimum at `dy = 0` says the two sides are aligned; a
+minimum elsewhere gives you the offset in pixels, for free, before you open a
+single node.
+
+```python
+def diff(dy):                       # kit rows vs render rows, shifted by dy
+    return sum(abs(a - b)
+               for y in range(y0, y1, 4) for x in range(x0, x1, 4)
+               for a, b in zip(kit[x, y], fig[x, y + dy]))
+```
+
+**Rank regions by the SUM of the difference, not by area.** A wide faint band is
+antialiasing; a small saturated one is a defect. And the percentage of lit blocks
+is not a score: it is not comparable between pages of different density — a
+text-heavy page lights every antialiased glyph. It says *where* to look.
+
+**A thin band under a line of text is not automatically antialiasing.** It is
+also exactly what a wrong underline offset looks like, and the box measures
+identical to the hundredth either way.
+
+## Rounding a value you just wrote
+
+When a pass computes values from a measurement they come out as `15.99`, not
+`16`. Rounding them afterwards is right — but **target the list of nodes you
+just touched, not a predicate on the value**. A guard written as
+`abs(padding - 15.99) < 0.05` also matched a node that legitimately held `16`,
+and changed its other padding: 8px lost on a screen that was already at zero,
+and every element below it shifted, which then showed up as twenty false
+"element 8px too high" in the next verification.
+
+The cheap protection is that the height gate catches it in one line — a total
+that moves by exactly `-8.0002` is not a rounding artefact. Run it after every
+pass, not at the end of the session.
+
 ## What not to do
 
 - **Do not measure with a scrolled viewport.** It is the most common way to get a
@@ -144,3 +203,7 @@ insetting the glyph.
   differences and invents others.
 - **Do not trust a tool result over a measurement.** A write API can report
   success and change nothing (see the `maxWidth` trap). The census is the truth.
+- **Do not read a metric identical to the digit as "nothing changed".** It is
+  equally the signature of a stale render, a stale dump, or a probe measuring
+  the wrong object. Two readings that agree validate each other only if they do
+  not share the instrument.

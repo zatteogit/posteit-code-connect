@@ -135,4 +135,28 @@ Contents:
   no external reference to be judged, and the platform's own conventions
   (e.g. CSS `border-box`) often say which one is right.
 - **A commented-out rule describes a state the code does not render** — a
-  Figma state modelled from it is an invented state, not a wrong value.
+  Figma state modelled from it is an invented state, not a wrong value. When
+  what is commented out is a **layout** rule the cost is a whole structure, not
+  a value: a `display:flex` + `align-items:center` pair sitting inside `/* */`
+  left the block a plain block with an absolutely-positioned icon, and the
+  design file modelled the flex row nobody renders. Grep for the selector, then
+  check whether the match is inside a comment.
+- **A transparent border is still a border.** Framework defaults declare things
+  like `border: 1px solid transparent` and the project colours one side: all
+  four still occupy box, so the child is 2px narrower and 1px inset on each
+  axis. Nothing in the parent's rendered colour says so — the evidence is the
+  **child's** measured box against the parent's.
+- **Alignment is often inherited, not declared.** `text-align` on an ancestor
+  centres inline children that carry no alignment class of their own, so a pass
+  that classifies by class name misses exactly the inherited cases. Measure the
+  rendered offset (ink left vs ink right inside the content box) and classify
+  from that.
+- **HTML collapses runs of whitespace; a design tool does not.** Two spaces in
+  the markup render as one and copy across as two. The class is invisible to
+  every geometry gate on a hugging text and shows as a wrong gap in the image
+  diff.
+- **When two assets of the same family behave differently, compare their native
+  dimensions before reading the CSS.** A rule like `img { width: 310px }` is a
+  no-op on the asset that is natively 310 wide and a 2px stretch on its sibling
+  at 308 — same rule, same family, one visibly off. The design file that stores
+  each asset at its natural size is wrong for the second one only.

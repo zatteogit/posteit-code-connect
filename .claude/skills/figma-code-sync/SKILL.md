@@ -117,6 +117,13 @@ evidence.
 3. **Re-census** identically. The delta is the report.
 4. **Prove nothing broke** with a geometry signature
    ([verification.md](references/verification.md)), not a glance.
+5. **Then look**, with both sides rendered at scale 1 and diffed in blocks.
+   Step 4 proves the boxes match; it is blind to a wrong asset, a wrong
+   colour, an underline 2px low, and content pinned to the wrong end of a
+   container that is the right size. A round of twenty such fixes can leave
+   the geometry signature identical to the digit — which is the point, not a
+   reason to skip the step. → [verification.md](references/verification.md),
+   "The rendered-image gate"
 
 Guards around the loop:
 
@@ -706,7 +713,7 @@ ratchet/perimeter model, guards). From this side:
 | **[board-hygiene.md](references/board-hygiene.md)** | **Run before declaring any round done.** The tidy gate at section *and* page level, margin-as-overflow-detector, normalise-then-reflow, uniform backgrounds |
 | [framework-map.md](references/framework-map.md) | Token locations per framework, the breakpoint cross-reference, per-framework friction with Figma |
 | [token-architecture.md](references/token-architecture.md) | Tiers, naming, theming, typography/motion semantics, styles vs variables, plan limits, DTCG conformance |
-| [verification.md](references/verification.md) | Geometry-signature probes, before/after via stash, overflow/clipping detection, proving a zero-shift refactor |
+| [verification.md](references/verification.md) | Geometry-signature probes, before/after via stash, overflow/clipping detection, proving a zero-shift refactor, the rendered-image gate (cached and rescaled renders, sliding-offset alignment) |
 | [census-recipes.md](references/census-recipes.md) | Ready-made read-only `use_figma` scripts: off-grid spacing, tier skips, detached instances, token inventory |
 | [component-parity.md](references/component-parity.md) | Variant/prop parity, the override census, detached-instance and instance:frame ratios |
 | [library-surface.md](references/library-surface.md) | Target lock; Public vs Internal; Assets-panel naming; documentation lanes; safe mutation order |
