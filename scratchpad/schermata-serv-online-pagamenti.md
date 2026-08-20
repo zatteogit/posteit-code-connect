@@ -152,5 +152,34 @@ compensato.
 **Il padding di 1px resta**: senza, `home` sta a 6234,76, cioè **468 sotto il kit** invece di
 34,73. Una correzione che avvicina di 434 non si disfa perché scopre ciò che copriva.
 
-⚠ Prossimo lavoro su `home`: le due `Card/trendy/stretch` del blocco 6 a xs, con le misure
-del kit qui sopra.
+### E le due card erano larghe 232 dentro una cella da 390
+
+Chiuso. `Card/trendy/stretch` (set **8752:19673**) **non ha l'asse `breakpoint`** — ha solo
+`theme = light | dark` — e le sue due istanze su `home` erano **larghe 232 dentro una cella
+da 390**. Non è un difetto di spaziatura né di tipografia: con 232 di scatola la colonna di
+testo vale 198 invece di 356, e la copia va a capo **sette volte invece di cinque**. Le due
+misure sbagliate in direzioni opposte (+10,62 e −45,38) erano lo stesso difetto letto su due
+contenuti di lunghezza diversa.
+
+`resize(390, h)` su tutte e due:
+
+| | prima | dopo | kit |
+|---|---|---|---|
+| card 1 | 232 × 529,23 | **390 × 518,62** | 518,61 |
+| card 2 | 232 × 445,23 | **390 × 490,62** | 490,61 |
+
+`home` torna a **6702,8408 · 5236,5386 · 5569,6924 · 5138** contro il kit
+**6702,7969 · 5236,5313 · 5569,6875 · 5138** — Σ **0,06**, cioè chiusa. Cancello: 200 frame,
+**una sola riga mossa**, ed è `home` a xs.
+
+> **Una famiglia senza asse `breakpoint` non è una famiglia che non riflusce: è una famiglia
+> a cui la larghezza la deve dare il consumatore.** `Card/trendy/single` l'asse ce l'ha,
+> `Card/trendy/stretch` no — e l'incoerenza fra le due sorelle è il segnale che qui la
+> larghezza è responsabilità di chi la monta. Le due istanze la portavano da un'altra banda,
+> e nessuna proprietà del componente era sbagliata.
+
+> **Il difetto si vede nel NUMERO DI RIGHE, non nell'altezza.** Le due card sbagliavano di
+> +10 e −45: nessuno dei due numeri suggerisce «larghezza», e sommati fanno −35, cioè un
+> residuo piccolo su una pagina da 6700. È il conteggio delle righe di copy — sette contro
+> cinque — a nominare la causa in un colpo. *Un'altezza si azzecca col valore sbagliato, un
+> punto di andata a capo no.*
