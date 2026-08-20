@@ -166,10 +166,10 @@ login	lg	1200	1285
 login	md	1024	1309
 login	sm	768	1295
 login	xs	414	1445
-serv-online-pagamenti	lg	1334	2997
-serv-online-pagamenti	md	1024	3049
-serv-online-pagamenti	sm	768	2904
-serv-online-pagamenti	xs	414	4017.9946
+serv-online-pagamenti	lg	1334	2954
+serv-online-pagamenti	md	1024	3066
+serv-online-pagamenti	sm	768	2978
+serv-online-pagamenti	xs	414	4020.3945
 serv-online-spedizioni	lg	1334	3134
 serv-online-spedizioni	md	1024	3180
 serv-online-spedizioni	sm	768	3457
