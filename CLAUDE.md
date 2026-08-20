@@ -5105,3 +5105,53 @@ Diff a blocchi 8×8 **19,65 / 17,4 / 16,1 / 14,6 % → 16,56 / 11,18 / 10,19 / 8
 > `figma.variables.setBoundVariableForPaint` e passata a `setRangeFills` **tiene** — su
 > contenuto di pagina. Misure dal DOM: `<a>` peso 400 `#0047BB` sottolineato, `<strong>` peso
 > **700** col colore invariato.
+
+## L'allineamento che il pannello mostra e non governa (20/08)
+
+Secondo giro del cancello visivo su `scheda-default`: blocchi 8×8
+**16,56 / 11,18 / 10,19 / 8,96 % → 15,80 / 10,63 / 9,73 / 8,47 %**, **200 altezze invariate**.
+Dettaglio in [`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md) §20.
+
+> **In `button-group/default` l'allineamento del GRUPPO è inerte: a decidere è lo SLOT.** Il
+> gruppo dichiara `primaryAxisAlignItems: CENTER`, ma lo slot `Bottoni` è `MIN` **e `FILL`** —
+> riempie il gruppo, quindi vince lui, e ogni bottone `inline` del file rende **a sinistra**.
+> È la firma peggiore: il pannello mostra un valore che non governa niente, e chi legge il
+> componente crede che sia già centrato. Il carrier vero si scrive sull'istanza (verificato
+> con un esperimento: scritto, riletto in call pulita, ha tenuto).
+
+> **Uno scarto COSTANTE dentro una riga è un allineamento, e il numero lo dimostra.** −86 su
+> tutte e tre le card comparison, −72 su tutte e quattro le reactive: sono esattamente
+> `(314 − 142)/2` e `(267 − 123)/2`, cioè l'aritmetica del centraggio. Non serve il kit per
+> sospettarlo — serve per sapere in che verso correggere.
+
+> **La misura che ha impedito la correzione sbagliata, e vale più della correzione.** La
+> tentazione era riparare il modello sulla main (slot a `HUG`, così l'allineamento del gruppo
+> torna a governare) — su **685 istanze**. `tools/gate/sonda_btn_align.mjs` misura il reso su
+> 50 pagine × 4 bande confrontando il centro del bottone col centro del suo `.btn-container`:
+> **453 contenitori, 294 a sinistra a tutte e quattro le bande, 92 centrati**, 67 misti. Nel
+> kit l'allineamento **non è del componente**: è il `text-align` ereditato, cioè lo decide il
+> consumatore. La resa attuale è *accidentalmente giusta per la maggioranza*, e una passata in
+> blocco avrebbe mosso 92 casi giusti insieme a quelli sbagliati. Corretto solo dove il kit lo
+> dice per contratto (`btn-container-center`, `mode-center`); il resto è una voce di sistema.
+
+> **Una property ORFANA con `defaultValue: true` è una bomba a orologeria.** `has border` su
+> `.building-blocks/advantage-detail-spec/contenitore` non è referenziata da nessun nodo: il
+> nodo `border` esiste, ha lo stroke giusto, ed è `visible: false` a mano. Cablarla accenderebbe
+> un bordo su **ogni** istanza della famiglia — e nel kit 21 occorrenze su 36 non ce l'hanno.
+> Si trova solo leggendo `componentPropertyReferences` sui nodi, mai dal valore.
+
+> **E il nodo `border` era il morsetto di `a01`, ritrovato**: largo 32 con
+> `minWidth = maxWidth = 32`. Accenderlo ha portato la card da 138 a **162** a md, col testo a
+> capo. La forma giusta è quella già scritta qui: **un bordo non è un fratello, è una proprietà
+> del box che porta il padding** — `stroke` sul lato, `INSIDE`, `strokesIncludedInLayout: true`,
+> sul nodo `content`. Con quella la scatola torna al kit al centesimo.
+
+Fatto del kit da non ri-derivare: le utility `border-{xs|sm|md|lg}-{lato}` sono
+**1px `#C6C6C9`**, e ora hanno il loro token **`utility/border/color`** (alias di
+`color/gray/80`, collection `Semantic`).
+
+> **L'unica variabile con quel valore e un nome da bordo era
+> `color/interaction/control/border/disabled`**: valore giusto, **ruolo sbagliato** — è il
+> contorno di un controllo spento, non un filetto divisorio. ⚠ E un colore costante non ha
+> asse di breakpoint: sta in `Semantic`, non in `Responsive` accanto alle `utility/spacing/*`,
+> che sono rampe per modo.

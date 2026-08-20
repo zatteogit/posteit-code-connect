@@ -690,3 +690,80 @@ mentire erano le **16 istanze**, che portavano un `fills` sovrascritto e **legat
 | lg | `y 5720..5783` · `7736..7783` · `9600..9751` | 599 · 497 · 467 | i `.btn-container` (picco 167-169): scostamento piccolo e costante, da misurare per colonne d'inchiostro |
 | lg | `y 368..503` | 454 | la testata dell'abstract |
 | xs | `y 5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |
+
+## §20 — l'allineamento dei bottoni, e il bordo che nessuno aveva cablato (20/08)
+
+Secondo giro del cancello visivo: **16,56 / 11,18 / 10,19 / 8,96 % → 15,80 / 10,63 / 9,73 /
+8,47 %**, con le **200 altezze invariate** (delta −0,0002, il rumore dei float).
+
+### 1 · I bottoni erano allineati a sinistra dove il kit li centra
+
+Il campionamento delle colonne d'inchiostro l'ha nominato con una firma che non lascia
+scampo: **uno scarto costante dentro la riga** — −86 su tutte e tre le card comparison, −72
+su tutte e quattro le reactive. E i due numeri sono l'aritmetica del centraggio:
+`(314 − 142)/2 = 86` e `(267 − 123)/2 = 72`.
+
+> **In `button-group/default` l'allineamento del gruppo è INERTE, e il pannello mostra un
+> valore che non governa niente.** Il gruppo dichiara `primaryAxisAlignItems: CENTER`, ma lo
+> SLOT `Bottoni` è `MIN` **e `FILL`**: riempie il gruppo, quindi è lui a decidere, e ogni
+> bottone `inline` del file rende **a sinistra**. È la firma peggiore — chi legge il
+> componente crede che sia già centrato.
+
+**Il carrier vero è lo slot, e si scrive sull'istanza** (verificato con un esperimento:
+scritto `CENTER`, riletto in call pulita, ha tenuto). Corretto sulle **main** che lo devono
+centrare per contratto del kit: `Card/comparison/default` (`btn-container-center` nel markup)
+e le due varianti di `Card/reactive/icon` (`mode-center` → `text-align: center` sul
+`.panel-cards`, e il `.btn` è un inline-block).
+
+> **La misura che ha impedito la correzione sbagliata.** La tentazione era portare lo slot a
+> `HUG` sulla main di `button-group/default`, così che l'allineamento del gruppo tornasse a
+> governare — una riparazione di modello, su **685 istanze**. Nuovo strumento
+> `tools/gate/sonda_btn_align.mjs` (50 pagine × 4 bande, confronto fra il centro del bottone
+> e il centro del suo `.btn-container`): **453 contenitori, 294 a sinistra a tutte e quattro
+> le bande e 92 centrati**, più 67 misti. Nel kit l'allineamento **non è del componente**: è
+> il `text-align` ereditato, cioè lo decide il consumatore. Quindi la resa attuale — tutti a
+> sinistra — è *accidentalmente giusta per la maggioranza*, e una riparazione in blocco
+> avrebbe mosso 92 casi giusti insieme a quelli sbagliati. Voce di sistema aperta, non
+> eseguita al buio.
+
+### 2 · Il `border-md-left` dell'advantage-detail-spec: una property orfana e un morsetto
+
+Il kit dà a `.advantage-detail-spec` (hero di `scheda-default`)
+`py-1 ps-md-4 border-md-left`: **1px `#C6C6C9` a sinistra e 24 di padding, solo da md**.
+Misurato: la scatola rende `12/183` · `24/193` · `416,88/163,44` · `549,66/202,33`, e il
+bordo compare **solo a md e lg**.
+
+In Figma la scatola era già esatta a tutte e quattro le bande, il `paddingLeft: 24` c'era —
+e il bordo **non si vedeva**:
+
+> **`has border` è una property ORFANA: nessun nodo la referenzia.** Il nodo `border` esiste,
+> ha lo stroke giusto (`#C6C6C9`) ed è `visible: false` a mano. La property è per giunta
+> `defaultValue: true`, quindi cablarla accenderebbe un bordo su **ogni** istanza della
+> famiglia — e nel kit 21 occorrenze su 36 il bordo non ce l'hanno. Cablarla è un giro di
+> famiglia, non una riga: **aperto e nominato, non eseguito**.
+
+> **E il nodo `border` è il morsetto già documentato per `a01`: largo 32 con
+> `minWidth = maxWidth = 32`.** Accendendolo, la card è passata da 138 a **162** a md — il
+> testo andava a capo. La forma giusta è quella già scritta in questo progetto: **il bordo
+> non è un fratello, è una proprietà del box che porta il padding** — `stroke` sul lato,
+> `INSIDE`, `strokesIncludedInLayout: true`, sul nodo `content`. Con quella, la scatola torna
+> `183 · 193 · 163,4 · 202,3` contro `183 · 193 · 163,44 · 202,33` del kit.
+
+Creata **`utility/border/color`** (alias di `color/gray/80` = #C6C6C9) nella collection
+`Semantic`, con l'ancora delle utility `border-*`.
+
+> **L'unica variabile #C6C6C9 con un nome da bordo era `color/interaction/control/border/disabled`.**
+> Valore giusto, **ruolo sbagliato**: è il contorno di un controllo spento, non un filetto
+> divisorio. Legarci il bordo sarebbe stato il difetto che nessun censimento sui valori
+> trova. ⚠ La variabile era nata in `Responsive` (dove vivono le `utility/spacing/*`, che
+> però sono rampe per modo): un colore costante non ha asse di breakpoint, e sta in
+> `Semantic`.
+
+### ⚠ Regioni ancora accese
+
+| banda | regione | blocchi | che cos'è |
+|---|---|---|---|
+| lg · sm | `3672..4143` · `3576..4151` | 2360 · 2146 | il `<p>` della seconda pill-showcase: picco 239 → **100,8**, resta l'andata a capo |
+| lg | `9600..9751` | 467 | la pillola «Aiutaci a migliorare»: il bottone è **46px più in basso** che nel kit. Misure del kit già fatte (`cards-bg-01`: heading dy 25 h 36, body dy 69, `h3` `mt-2 mt-sm-4`, footer dy 195 h 44, `panel-wrap` padding `24/24/160/24`) |
+| lg | `368..503` | 454 | il blocco prezzo: il bordo ora c'è, resta **1px di scarto verticale** sulle righe della lista |
+| xs | `5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |

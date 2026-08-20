@@ -1,5 +1,51 @@
 # Passaggio di consegne
 
+## Stato al 20/08 (diciottesimo giro) — `scheda-default`, secondo giro del cancello visivo
+
+**Base**: 200 frame, checksum **544.762,8527**, invariato per tutto il giro. **27 schermate
+chiuse su 50**; `scheda-default` è a **Σ 0,06** sui numeri e il cancello visivo prosegue.
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### Che cosa è stato fatto
+
+Diff a blocchi 8×8 di `scheda-default`: **16,56 / 11,18 / 10,19 / 8,96 % → 15,80 / 10,63 /
+9,73 / 8,47 %**, con le 200 altezze invariate.
+
+1. **I bottoni erano a sinistra dove il kit li centra** (card comparison e card reactive).
+   In `button-group/default` l'allineamento del **gruppo è inerte**: a decidere è lo SLOT
+   `Bottoni`, che è `MIN` + `FILL`. Corretto sulle main che il kit centra per contratto.
+2. **Il `border-md-left` dell'advantage-detail-spec** non si vedeva: `has border` è una
+   property **orfana** (nessun nodo la referenzia) e il nodo `border` è il **morsetto da
+   32px** già documentato per `a01`. Rifatto con la ricetta giusta — stroke sul lato del nodo
+   che porta il padding — e creato **`utility/border/color`** (#C6C6C9).
+
+Strumento nuovo: **`tools/gate/sonda_btn_align.mjs`**, che misura sul reso se il contenuto di
+un `.btn-container` è a sinistra o centrato. Prima corsa, 50 pagine × 4 bande: **453
+contenitori, 294 a sinistra, 92 centrati**, 67 misti.
+
+### Aperte, di sistema (misurate, NON eseguite)
+
+1. **Lo slot di `button-group/default` andrebbe a `HUG`**, così l'allineamento del gruppo
+   torna a governare — ma sono **685 istanze** e il censimento dice che la maggioranza va a
+   sinistra, cioè la resa attuale è accidentalmente giusta. Da fare come giro di famiglia,
+   con il join kit ⇄ Figma per consumatore.
+2. **`has border` va cablata** su `.building-blocks/advantage-detail-spec/contenitore`, e il
+   suo `defaultValue` portato da `true` a `false`: nel kit 21 occorrenze su 36 il bordo non ce
+   l'hanno. Le classi in gioco sono `border-md-left` (8), `border-sm-left` (3),
+   `border-xs-bottom border-sm-bottom` (4), più i padding `ps-md-4` / `ps-md-5` / `ps-sm-4`.
+
+### Il prossimo lavoro
+
+Finire il cancello visivo di `scheda-default` — regioni con banda, coordinate e blocchi nel
+diario §20. La più grossa è il `<p>` della seconda pill-showcase (lg e sm), poi la pillola
+«Aiutaci a migliorare» (bottone 46px più in basso, misure del kit già fatte) e le due
+`pill-showcase` a xs. Poi il grappolo: `serv-online-pagamenti` e `serv-online-spedizioni`.
+
+---
+
 ## Stato al 20/08 (diciassettesimo giro) — il cancello visivo di `scheda-default`
 
 **Base**: 200 frame, checksum **544.762,8527** — invariato per tutto il giro. **27 schermate
