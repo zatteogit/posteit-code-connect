@@ -767,3 +767,123 @@ Creata **`utility/border/color`** (alias di `color/gray/80` = #C6C6C9) nella col
 | lg | `9600..9751` | 467 | la pillola «Aiutaci a migliorare»: il bottone è **46px più in basso** che nel kit. Misure del kit già fatte (`cards-bg-01`: heading dy 25 h 36, body dy 69, `h3` `mt-2 mt-sm-4`, footer dy 195 h 44, `panel-wrap` padding `24/24/160/24`) |
 | lg | `368..503` | 454 | il blocco prezzo: il bordo ora c'è, resta **1px di scarto verticale** sulle righe della lista |
 | xs | `5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |
+
+---
+
+## §21 — Il cancello visivo, secondo giro: sette difetti, zero pixel (20/08)
+
+Diff a blocchi 8×8: **lg 8,47 % → 8,07 %**, **xs 15,50 % → 13,94 %**. Le **200 altezze
+identiche alla cifra a ogni passo** (`544.762,8527` prima e dopo), quindi nessuno dei
+difetti sotto era visibile a un cancello numerico.
+
+### 1. Il contenuto della card era ancorato in FONDO
+
+`Card/bg/stretch` aveva `primaryAxisAlignItems: MAX` su tutte e due le varianti: quando
+l'equalizzazione stira la card (`col-sm-5` FILL) lo slack andava **sopra** il contenuto,
+e tutto scendeva di 46px a scatola invariata. Il kit non lascia margine — il `.panel-wrap`
+è un blocco normale, quindi il contenuto sta in cima e lo slack in fondo, dove il
+`padding-bottom: 160` tiene lo sfondo. Portato a `MIN`, e il `wrap` a `V:FILL` sulle
+istanze (la `min-height` che l'equalizzazione JS scrive sul `.obj-wrap`) — **non sulla
+main**, dove la card hugga e il cappio `FILL dentro HUG` congelerebbe l'altezza.
+
+Dopo: heading `9491,6`, body `9535,6`, `h3` `9559,6`, footer `9661,6`, bottone `9669,6` —
+il kit al centesimo a tutte e quattro le bande.
+
+> **Un'illustrazione ancorata `MAX` non tradisce il difetto: si sposta col contenitore.**
+> Avevo letto «l'illustrazione si è mossa con il testo, quindi è nel flusso»: era già
+> `ABSOLUTE` con vincolo `MAX`, e a muoversi era il **wrap** intero. La prova che
+> discrimina non è guardare chi si muove, è leggere `layoutPositioning`.
+
+Corretto per strada l'inset dell'illustrazione sulla variante `sm`, che portava i valori di
+`xs` (8/16 invece di 24/24): il kit dà `background-position: right 24px bottom 24px` da sm
+in su e `right 8px bottom 16px` a xs (`core.css:9299`, `:13327`).
+
+### 2. `ico-cloud-scrivi`, terzo gradino della cascata
+
+Il fondo della card dipingeva **un'altra illustrazione della library** (persona con matita
+grigia, ombra a terra, niente nuvola) dove il kit ha `ico-cloud-scrivi@2x.png` — nuvola
+`#F2F8FF`, matita gialla con punta blu, maglia beige. Cercato in library: **non c'è**.
+Cercato nella page `Asset`: non c'era. Aggiunto lì come COMPONENT **200×120** (la misura di
+`background-size: 200px` sul naturale 400×240), `scaleMode: FIT`, accanto ai gemelli
+`ico-cloud-online`, `-consulente`, `-ufficio-postale` già presenti.
+
+### 3. L'illustrazione «Partecipa al sondaggio» era il PT dell'ufficio postale
+
+Quattro nodi (uno per banda) dipingevano `ico-cloud-ufficio-postale` dove il markup dice
+`ico-cloud-online`. Corretto scambiando l'`imageHash`. ⚠ I portatori sono **FRAME con un
+fill immagine**, non istanze del catalogo: è una convenzione di tutto il file
+(`img.img-responsive m-auto`), e convertirla è un lavoro di sistema, non di questa
+schermata.
+
+### 4. Il `box-message` modellava un `display:flex` che il kit ha commentato via
+
+Il kit dichiara `display:flex` su `.box-messages-small` e `align-items:center` sul
+`.box-body` **dentro un commento** (`core.css:11332-11341`): il contenitore è un blocco con
+`padding: .5rem .5rem .5rem 3.15rem` e `min-height: 3.35rem` (`:11399`), e l'icona è
+**assoluta** a `top:10 left:10` (`:11414`). In Figma l'icona era già assoluta, ma il
+contenitore aveva `counterAxisAlignItems: CENTER`: con l'icona da 32 e il corpo da 28 il
+testo scendeva di `(32−28)/2 = 2` … in realtà di **4,8**, perché il centraggio si calcola
+sull'altezza del contenitore (53,6 − 16 = 37,6). Portato a `MIN` sulle 4 varianti del set.
+
+### 5. Le sottolineature: Figma le disegna 2px più in basso del browser
+
+**Indicazione dell'utente: in Figma la posizione della sottolineatura è regolabile.** Lo è,
+e la differenza è sistematica: `textDecorationOffset: AUTO` rende **≈0,21em sotto la
+baseline**, Chromium ≈0,07em. Su Inter 14 sono **2px**, e a scatola invariata nessun
+cancello di altezza li vede.
+
+| dove | corpo | prima | dopo | reso |
+|---|---|---|---|---|
+| `box-message` (link) | 14/20 | AUTO | **1 px** | kit 697, Figma 697 ✓ |
+| `p` di `Card/comparison` | 18/26 | AUTO | **0,3 px** | kit 3720, Figma 3720 ✓ |
+| `p` di `Card/comparison` | 16/24 | AUTO | 0,6 px | xs/sm/md |
+| `.atom/breadcrumbs-item` | 14/24 | 10,6 **%** | **1 px** | 208 nodi su 50 pagine |
+
+> **Il valore in PERCENT faceva cadere la linea a metà pixel.** 10,6 % di 14 = 1,484: la
+> sottolineatura usciva a y 167,5 e Figma la spalmava su **due righe grigie** invece di una
+> nera. Il kit disegna un 1px netto. La calibrazione fine (0,3 a 18px, 0,6 a 16px, 1 a
+> 14px) non segue l'em: segue **dove cade la baseline del nodo**, e si misura sul render.
+
+> **La regione che avevo classificato «antialiasing di testo» conteneva proprio questo.**
+> §19 dava il `<p>` a lg y 3673,59 h 208 contro 3673,60 h 208 e concludeva «rasterizzazione
+> pura»: la scatola era esatta e dentro c'era un link con la sottolineatura 3,3px più in
+> basso. *Una banda sottile di differenza sotto una riga di testo somiglia
+> all'antialiasing, e non lo è.*
+
+> **Le istanze portano un override di RANGE che la main non scavalca.** Corretta la main del
+> breadcrumb, le 208 istanze restavano a 10,6 %: il range style viaggia con i `characters`
+> sovrascritti. Riscritte con quattro passate a taglio interlacciato (`PARTE = [quale,
+> quante]`) più due di rastrello; ogni passata perde qualche nodo perché **scrivere dentro
+> un'istanza annidata rigenera gli id dei fratelli**, quindi la passata è idempotente e si
+> ripete finché `visti = 0`. Verifica in call pulita: **0 residui, 111 a 1px** sulla metà
+> campionata.
+
+### 6. Gli allineamenti: la classe non basta, si misura il reso
+
+Il kit allinea i `.btn` col `text-align` **ereditato**, non con una proprietà del
+componente: `btn-container clearfix` a y 3921 e `btn-container mt-2` a 5102 sono **centrati**
+perché stanno dentro `.box-editable-area.text-center`. Una passata fatta sui nomi di classe
+li avrebbe mancati tutti e due. La mappa giusta è quella misurata dal DOM
+(`tools/gate/sonda_btn_align.mjs` per la classificazione, una sonda `y → text-align` per la
+posa).
+
+Corretti a xs: **10 titoli** (`.main-pills h2` è `center` a xs e `start` da sm — tranne le
+tre `.area-heading`), **6 `box-editable-area`** (`text-center text-sm-left`), **2
+`content-heading`** su tutte e quattro le bande (`Vantaggi` è `center` sempre, `Scegli
+l'opzione` `text-left text-sm-center`), e **un `btn-container` largo 209 dentro una colonna
+da 356**, che non era un problema di allineamento ma di scatola.
+
+> **Il carrier dell'allineamento è lo SLOT, e a volte non è l'allineamento.** Su 80 gruppi,
+> 76 avevano già lo slot a `CENTER` e rendevano comunque a sinistra: a spostare il bottone
+> era la **larghezza FIXED del contenitore**. Prima di scrivere un allineamento, confronta
+> la scatola.
+
+### ⚠ Regioni ancora accese (aggiornate)
+
+| banda | regione | somma | che cos'è |
+|---|---|---|---|
+| xs | `5200..5472` | 26015 | la foto `cards-comparison`: **ritaglio/scala diversi** |
+| xs | `4616..4832` · `4688..4776` | 13210 · 13721 | il mockup del telefono: stessa classe |
+| lg | `4296..4368` · `4448..4520` | 23734 · 21666 | due paragrafi **interi spostati di 1px a sinistra** |
+| lg | `3744..4024` | 7408 | la foto, di nuovo |
+| xs | `11056..11104` | 6827 | il bottone «Button label», ~2px più in basso |
