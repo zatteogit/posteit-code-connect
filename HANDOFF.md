@@ -1,48 +1,75 @@
 # Passaggio di consegne
 
-## Stato al 20/08 (diciottesimo giro) — `scheda-default`, secondo giro del cancello visivo
+## Stato al 20/08 (diciannovesimo giro) — `scheda-default` CHIUSA
 
-**Base**: 200 frame, checksum **544.762,8527**, invariato per tutto il giro. **27 schermate
-chiuse su 50**; `scheda-default` è a **Σ 0,06** sui numeri e il cancello visivo prosegue.
+**Base**: 200 frame, checksum **544.762,8527**, invariato per tutto il giro — e sono state
+corrette **una ventina di cose vere**. **28 schermate chiuse su 50**.
 
     tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
     python3 tools/gate/monta_altezze.py
     python3 tools/gate/classifica.py --grappolo
+    python3 tools/gate/tavola_stato.py        # e si incollano le 4 colonne nella tavola Figma
 
-### Che cosa è stato fatto
+`scheda-default` chiude a **Σ 0,06** sui numeri e col cancello visivo eseguito su **tutte e
+quattro le bande**: blocchi 8×8 **7,59 / 9,21 / 8,71 / 12,46 %** (partiva da 8,47 a lg e
+15,50 a xs). Ogni regione sopra 6500 di somma è stata classificata e chiusa; quelle rimaste
+sono righe di testo le cui bande d'inchiostro **coincidono riga per riga**, cioè
+rasterizzazione orizzontale.
 
-Diff a blocchi 8×8 di `scheda-default`: **16,56 / 11,18 / 10,19 / 8,96 % → 15,80 / 10,63 /
-9,73 / 8,47 %**, con le 200 altezze invariate.
+### Che cosa è stato fatto — e nessuna di queste muoveva un pixel di pagina
 
-1. **I bottoni erano a sinistra dove il kit li centra** (card comparison e card reactive).
-   In `button-group/default` l'allineamento del **gruppo è inerte**: a decidere è lo SLOT
-   `Bottoni`, che è `MIN` + `FILL`. Corretto sulle main che il kit centra per contratto.
-2. **Il `border-md-left` dell'advantage-detail-spec** non si vedeva: `has border` è una
-   property **orfana** (nessun nodo la referenzia) e il nodo `border` è il **morsetto da
-   32px** già documentato per `a01`. Rifatto con la ricetta giusta — stroke sul lato del nodo
-   che porta il padding — e creato **`utility/border/color`** (#C6C6C9).
+| # | difetto | dove |
+|---|---|---|
+| 1 | contenuto della card ancorato in **fondo** (`primaryAxisAlignItems: MAX`), 46px di scarto | `Card/bg/stretch` |
+| 2 | `ico-cloud-scrivi` **assente** dalla library e dalla page `Asset` | terzo gradino della cascata |
+| 3 | 4 nodi dipingevano `ico-cloud-ufficio-postale` dove il kit dice `-online` | `img.img-responsive` |
+| 4 | il kit ha il `display:flex` **commentato via**, quindi il corpo sta in cima | `box-message/default/small` |
+| 5 | sottolineature **2px più in basso** (AUTO ≈0,21em, Chromium ≈0,07em) | 4 famiglie, 208 nodi su 50 pagine |
+| 6 | allineamenti dedotti dalle classi invece che misurati | 10 titoli + 6 blocchi + 2 intestazioni |
+| 7 | immagine `pill-showcase` ancorata in fondo invece che in cima a xs | 6 varianti |
+| 8 | 12 gruppi di bottoni **8px più in alto** (manca l'`mt-*` nel `paddingTop`) | 4 bande |
+| 9 | il `.panel` di Bootstrap ha **border 1px trasparente su 4 lati** | `accordion/item`, 198 istanze |
+| 10 | spazio doppio dopo lo `</strong>` (l'HTML lo collassa, Figma no) | 4 bande |
+| 11 | `pills-showcase-02a` è nativamente **308×650** e il kit lo forza a `width: 310` | `.atom/pill-showcase/image` |
 
-Strumento nuovo: **`tools/gate/sonda_btn_align.mjs`**, che misura sul reso se il contenuto di
-un `.btn-container` è a sinistra o centrato. Prima corsa, 50 pagine × 4 bande: **453
-contenitori, 294 a sinistra, 92 centrati**, 67 misti.
+Scritte due ancore che mancavano: l'asse `focus` di `.atom/pill-showcase/image` **è**
+`mode-img-{top,middle,bottom}` (`core.css:3312-3324`, da 768; a xs è inerte), e la ricetta
+del bordo trasparente sul `.panel`.
+
+⚠ **Il token del bordo è stato spostato in `component/`** (indicazione dell'utente):
+`utility/border/color` era **orfano** — creato nel giro precedente e mai applicato — ed è ora
+`component/advantage-detail-spec/border-color`, nella collection `Component`.
 
 ### Aperte, di sistema (misurate, NON eseguite)
 
 1. **Lo slot di `button-group/default` andrebbe a `HUG`**, così l'allineamento del gruppo
    torna a governare — ma sono **685 istanze** e il censimento dice che la maggioranza va a
    sinistra, cioè la resa attuale è accidentalmente giusta. Da fare come giro di famiglia,
-   con il join kit ⇄ Figma per consumatore.
+   con il join kit ⇄ Figma per consumatore (`tools/gate/sonda_btn_align.mjs`).
 2. **`has border` va cablata** su `.building-blocks/advantage-detail-spec/contenitore`, e il
    suo `defaultValue` portato da `true` a `false`: nel kit 21 occorrenze su 36 il bordo non ce
    l'hanno. Le classi in gioco sono `border-md-left` (8), `border-sm-left` (3),
    `border-xs-bottom border-sm-bottom` (4), più i padding `ps-md-4` / `ps-md-5` / `ps-sm-4`.
+   Il token è pronto (`component/advantage-detail-spec/border-color`).
+3. **I portatori di illustrazione sono FRAME con un fill immagine**, non istanze del catalogo
+   (`img.img-responsive m-auto`, convenzione di tutto il file). Convertirli è un giro di
+   sistema: finché restano così, un'illustrazione sbagliata passa ogni censimento sui legami.
 
 ### Il prossimo lavoro
 
-Finire il cancello visivo di `scheda-default` — regioni con banda, coordinate e blocchi nel
-diario §20. La più grossa è il `<p>` della seconda pill-showcase (lg e sm), poi la pillola
-«Aiutaci a migliorare» (bottone 46px più in basso, misure del kit già fatte) e le due
-`pill-showcase` a xs. Poi il grappolo: `serv-online-pagamenti` e `serv-online-spedizioni`.
+`python3 tools/gate/classifica.py --grappolo`. Chiuso il mozzo, il grappolo continua con
+**`serv-online-pagamenti`** (Σ 859,65) e **`serv-online-spedizioni`** (Σ 1225,92), che
+condividono `campaign-alfa` e `accordion-more` con `scheda-default` — e quindi ereditano le
+correzioni di questo giro: **ri-misurarle prima di aprirle**, la Σ in tavola è di ieri per
+tutto ciò che non si è mosso in altezza.
+
+⚠ Due cose da sapere prima di eseguire il cancello visivo:
+
+- **`get_screenshot` può servire un render dalla CACHE**, e la firma è un conteggio di
+  blocchi identico alla cifra. Si forza cambiando `maxDimension`, ma **più grande del
+  naturale** (uno più piccolo SCALA e il diff peggiora invece di migliorare).
+- **Il `.gitignore` copre `scratchpad/affiancate/`**: i PNG di lavoro non entrano nel repo,
+  ci entrano i rapporti.
 
 ---
 
