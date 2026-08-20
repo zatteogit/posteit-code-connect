@@ -915,3 +915,28 @@ Diff a blocchi dopo il secondo tempo: **lg 8,47 % → 7,81 %**, **xs 15,50 % →
 ⚠ **Regioni ancora accese**: la foto `cards-comparison` (lg `3744..4024`, xs `5200..5472`)
 — ritaglio/scala diversi, da confrontare con la focus area di `ASSET-GRAFICI.md`; e una
 manciata di righe di testo sotto 6000 di somma.
+
+### §21-ter — L'asse `focus` è `mode-img-*`, e un JPG che il kit stira
+
+**Diff a blocchi: lg 8,47 % → 7,59 %, xs 15,50 % → 12,46 %.** 200 altezze a
+`544.762,8525` a ogni passo.
+
+> **L'asse `focus` di `.atom/pill-showcase/image` non è la focus area del documento asset:
+> è `mode-img-{top,middle,bottom}` del kit** (`core.css:3312-3324`). Da **768** in su la
+> classe sul `.main-pills` decide se l'immagine si ancora in alto, al centro o in basso
+> dentro un `.picture-wrap` più corto di lei; sotto 768 le tre regole **non esistono**
+> (`min-width: 768`) e vale il `top: 0` di `:13402`, quindi a xs l'asse è inerte. Su
+> `scheda-default` la prima pillola è `mode-img-bottom` e la seconda `mode-img-top`, e le
+> due istanze Figma erano già `focus=bottom` e `focus=top`: il modello era giusto e senza
+> ancora scritta. Ora l'ancora c'è.
+
+> **Un JPG che il kit stira di 2px non è un ritaglio diverso: è una scatola diversa.**
+> `pills-showcase-02a.jpg` è nativamente **308×650**; `img { width: 310px }`
+> (`core.css:9630`) lo porta a **310 × 654,22**. Figma lo teneva al naturale, e sull'intera
+> foto ogni pixel era spostato — picco 67 su 280×256, cioè abbastanza da vedersi e troppo
+> poco da sospettare un errore di modello. Il gemello `01a` è nativamente 310×650 e infatti
+> combaciava. *Quando due asset della stessa famiglia si comportano diversamente, guarda le
+> dimensioni native prima del CSS.*
+
+Dopo: le **otto scatole** (wrap e immagine, due pillole × quattro bande) combaciano col kit
+al centesimo. Le regioni rimaste sono tutte righe di testo sotto 6400 di somma.
