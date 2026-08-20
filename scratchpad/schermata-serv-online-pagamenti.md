@@ -105,3 +105,52 @@ lavorazione.
 
 Più il residuo uniforme del blocco 1 (−4,38 / −4 / −3 / −3), che è l'accumulo
 dell'arrotondamento della card (0,55 per card a xs).
+
+---
+
+## Appendice — `home` non era stata rotta: era stata chiusa su geometria non assestata
+
+Il giro ha lasciato `home` fuori dalle chiuse, e la prima diagnosi («l'ho rotta col padding
+dell'accordion») era sbagliata. La catena, con i numeri:
+
+| lettura | `home` xs |
+|---|---|
+| base di stamattina | 6702,82 |
+| subito dopo il padding dell'accordion (cancello) | 6702,82 |
+| poco dopo, senza scritture in mezzo | 6728,21 |
+| poi | 6637,92 |
+| prova controllata a padding 0 | 6234,76 |
+| padding ripristinato | 6637,92 |
+| **con ricalcolo forzato a due livelli** | **6668,07** |
+| kit | **6702,80** |
+
+Sei numeri per lo stesso nodo, e nessuna scrittura fra il secondo e il quarto. Il valore
+buono è l'ultimo, ed è **−34,73**: `home` è a Σ 34,74, non a 66,88 e non a 0.
+
+La scomposizione per blocco lo localizza in un blocco solo — **`content (trendy coppia)`**,
+1006,46 contro i 1041,22 del kit — e dentro quello nelle due `Card/trendy/stretch`:
+
+| | kit | Figma | Δ |
+|---|---|---|---|
+| card 1 | 518,61 | 529,23 | **+10,62** |
+| card 2 | 490,61 | 445,23 | **−45,38** |
+
+e la causa è **strutturale, non di spaziatura**: il kit dà `panel-wrap` **248/220**
+(heading 44 + body 172/144 + padding 32) e `picture-wrap` **268,61**; Figma dà `Panel Wrap`
+**368/284** (Heading 80, Copy 204/120, button-group 52) e una fascia immagine di **161/161**.
+Il testo è alto 120 di troppo e l'immagine 107 di meno. Niente di tutto questo ha a che
+vedere con l'accordion: è un difetto che c'era già e che la geometria non assestata teneva
+compensato.
+
+> **Una schermata dichiarata chiusa su una lettura non assestata non era chiusa.** Il
+> cancello non ha mancato il movimento: ha letto un numero che in quel momento era ancora
+> vero. La differenza pratica è tutta nella conclusione — «l'ho rotta io, disfa» contro «era
+> già così, misura» — e le due portano a azioni opposte. Il modo di non sbagliarla è il
+> ricalcolo forzato prima di leggere, e la prova controllata (togli, misura, rimetti) prima
+> di attribuire una causa.
+
+**Il padding di 1px resta**: senza, `home` sta a 6234,76, cioè **468 sotto il kit** invece di
+34,73. Una correzione che avvicina di 434 non si disfa perché scopre ciò che copriva.
+
+⚠ Prossimo lavoro su `home`: le due `Card/trendy/stretch` del blocco 6 a xs, con le misure
+del kit qui sopra.
