@@ -227,3 +227,27 @@ invece **li lascia uscire**, e i due 8 del `.btn` diventano il distacco sopra e 
 l'immagine scende a **147,91 · 115,48 · 103,98** di larghezza secondo la banda; il
 `.btn-container` della prima riga sta **fuori** dalla `.box-editable-area` e senza `mt-2`,
 quello della seconda dentro la colonna con `mt-2`.
+
+## 8. «Link utili»: i float, per la terza volta (20/08)
+
+Blocco 11 a **446 · 318 · 334 · 308**, il kit al pixel. Σ **2 305,40 → 1 755,40**; somma
+delle 196 bande 535 020,2112, con le altre 192 identiche alla cifra.
+
+È la lista a due colonne già incontrata su `cerca` e `assistenza-home`, e la ripartizione
+**si legge dalla `x` delle voci**, non si deduce: a sm e md la colonna sinistra prende
+`0,3,5,7,9` e la destra `1,2,4,6,8` (la prima voce va a capo e occupa due righe); a lg,
+dove tutte le voci sono alte uguale, l'alternanza torna pari/dispari. A xs le `li` non
+sono `col-sm-6` e la lista è **una colonna sola** di dieci voci.
+
+E il corollario di `cerca`, ripagato: fra la prima voce (56) e la successiva della stessa
+colonna ci sono **8px** che nessuna delle due colonne spiega — il float scende sotto
+l'**ultimo piazzato**, che sta nell'altra colonna. Sono un `paddingBottom` di `4 + 8` sulla
+prima voce, con la causa nel nome del nodo.
+
+**Fatti del kit da non ri-derivare.** `.list-tailback.list-arrow.list-arrow-large li` ha
+`padding: 4px 12px 4px 40px` e la `ul` un `margin: 16px -12px 0` — cioè i 12 di gutter
+stanno **dentro** il padding della voce, e nel modello a larghezza di contenuto la voce
+porta `padding-left 28` (40 − 12) con l'icona da 24 e un `itemSpacing` di **4**. Il
+`fw-semibold` è `body/medium/semibold`, non il `regular` di `List/Default`. La `col-md-12`
+del titolo **galleggia solo da md**: sotto, il `margin-bottom` dell'`h2` esce e collassa
+col `margin-top: 16` della `ul` (netto 16); da md resta dentro e i due si sommano (24).
