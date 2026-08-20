@@ -195,6 +195,30 @@ The cheap protection is that the height gate catches it in one line — a total
 that moves by exactly `-8.0002` is not a rounding artefact. Run it after every
 pass, not at the end of the session.
 
+## When the gate reads a number that is true and not yet final
+
+A page-level gate reads the page frame. A change deep inside a shared component
+reflows its consumers, but the *frame's* box is not necessarily recomputed at
+that moment: the gate returns the old number, and it is not wrong — it is
+reading a layout that has not settled. Two calls later the same frame reads
+something else, and the natural conclusion ("someone else edited the file") is
+false.
+
+The signature is three different readings of the same node with no write in
+between. A 1px padding added to a component with ~200 instances reported an
+unchanged total immediately, then moved one page by 400px once the tree was
+touched again.
+
+**Force the recompute before you read**: walk two levels into every frame and
+read a descendant's box, then read the frames. Two settled readings that agree
+are the proof; one is not. And when a shared-component pass is involved, treat
+the gate immediately after it as provisional until you have re-read.
+
+**A correction can be right and still move a page away from the target.** Do not
+undo it on that evidence alone — measure the alternative. Here removing the
+padding moved the page 400px *further* from the reference, which is what settled
+that the padding stays and the page goes back on the work list.
+
 ## What not to do
 
 - **Do not measure with a scrolled viewport.** It is the most common way to get a
