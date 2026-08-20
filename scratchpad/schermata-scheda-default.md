@@ -617,3 +617,76 @@ diff a blocchi 8×8 sta a **19,65 / 17,4 / 16,1 / 14,6 %** e la sola regione gi�
 prezzo dell'advantage (contenuto segnaposto: «Advantage / 7,00 € / Lorem ipsum dolet» dove il
 kit dà «A partire da / 250 mila€ / fino al 31/12/2016», e «Acquista online» invece di
 «Spedisci online»).
+
+## §19 — il cancello visivo: sei difetti, e le altezze non si sono mosse (20/08)
+
+Diff a blocchi 8×8 **19,65 / 17,4 / 16,1 / 14,6 % → 16,56 / 11,18 / 10,19 / 8,96 %**: da sm in
+su è **sotto la soglia del 12 %**. Le 200 altezze **identiche alla cifra** a ogni passo — nessuno
+dei sei difetti sotto muoveva un pixel.
+
+### 1 · Frecce e puntini del carosello comparison
+
+Costruiti con le misure del §18: `.atoms/carousel-arrows` variante **`active=next`** (la prima
+slide è attiva, quindi `prev` è disabilitata) `ABSOLUTE` nella riga del titolo a
+`x = larghezza contenuto − 92` e `y = −1 · −1 · +7 · +3`; `.atoms/carousel-dots` `ABSOLUTE`
+nella `col-sm-12` a `y = altezza card + 23`, largo quanto il contenuto, con **11 · 6 · 4 · 4**
+puntini (il numero di **pagine**, non di card). Verificato: il primo puntino cade a `x` 508 · 552
+· 584 dal bordo del contenuto, cioè il kit al pixel.
+
+> **Un selettore per nome misura l'oggetto sbagliato anche DENTRO una pagina sola.** La prima
+> verifica cercava `carousel-dots` camminando il frame e riportava «2 puntini» su tutte e quattro
+> le bande: aveva trovato i puntini di **un altro carosello** della stessa pagina, perché la
+> ricorsione assegnava senza fermarsi. È la regola già scritta per le pagine diverse, in forma
+> più stretta — e la firma era che il numero era lo **stesso a tutte e quattro le bande**, dove
+> il kit ne chiede quattro diversi.
+
+### 2 · Il prezzo dell'advantage: contenuto e colore
+
+Il kit (`scheda-default.shtml:105-140`) dà `price-info` **«A partire da»**, `price-detail`
+**250 · mila · €**, `previous-offer` **8,99€** barrato, `price-subinfo`
+**«fino al 31/12/2016»**, bottone **«Spedisci online»**. Figma portava «Advantage / 7,00 € /
+Lorem ipsum dolet / Acquista online».
+
+E il `<p class="price-detail **text-emphasis**">` è **blu**: l'asse `color` del set esisteva già
+e le quattro istanze stavano su `default`. Portate su **`accent`**, che colora esattamente
+`Units`/`Cents`/`Currency` (#0047BB) e lascia scuri `Info`/`Discount`/`Subinfo` — cioè il
+`.text-emphasis` del kit. I sei testi hanno attraversato il cambio di variante **senza perdersi**
+(verificato prima e dopo): i nomi dei nodi delle due varianti erano già stati allineati.
+
+### 3 · L'immagine della prima `pill-showcase`
+
+`pills-light-showcase-left.html` dà `pills-showcase-01b` a xs e `01a` da sm; Figma ne portava
+un'altra su tutte e quattro le bande. Le due schede erano **già nella page `Asset`**: solo uno
+scambio di `imageHash`.
+
+### 4 · Il link e il grassetto della seconda `pill-showcase`
+
+`pills-light-showcase-right.html` ha, dentro il `<p>`, un `<a>` (**#0047BB, sottolineato**, peso
+400) e uno `<strong>` (**peso 700**, colore invariato) — misurati dal DOM. In Figma il paragrafo
+era un unico segmento Regular. Applicati come **range**: `setRangeTextDecoration` +
+`setRangeFills` con una vernice **ri-legata a `color/interaction/default/label/enabled`**
+(costruita con `setBoundVariableForPaint`, perché `setRangeBoundVariable` non accetta `fills`), e
+`setRangeFontName` per il grassetto. Altezza invariata alle quattro bande.
+
+### 5 · La macchia gialla dell'illustrazione — un override, non un asset sbagliato
+
+Le quattro `Card/reactive/icon` rendevano `ico-cloud-lettera` con una **macchia gialla**
+(`#EEDC00`) dove l'SVG del kit ha `#F2F8FF`. L'asset era giusto: campionando la **main** nella
+page `Asset` i colori coincidono con l'SVG uno per uno, e nel file non c'è **nessun giallo**. A
+mentire erano le **16 istanze**, che portavano un `fills` sovrascritto e **legato a
+`color/feedback/background/accent`** — il residuo di quando lì stava un segnaposto. Chiuso con
+`resetOverrides()` sulla singola istanza dell'illustrazione (mai sul genitore).
+
+> **La prova che discrimina non è guardare l'illustrazione: è guardare la MAIN e l'istanza
+> separatamente.** Un asset con un colore sbagliato e un'istanza che lo sovrascrive rendono
+> identici; solo il confronto fra i due dice quale dei due riparare, e qui la main non andava
+> toccata.
+
+### ⚠ Regioni ancora accese, per il prossimo giro
+
+| banda | regione | blocchi | che cos'è |
+|---|---|---|---|
+| lg | `y 3672..4143` | 2360 | il `<p>` della seconda showcase: picco sceso da 239 a **100,8** dopo link e grassetto — resta da capire se è andata a capo diversa o solo antialiasing |
+| lg | `y 5720..5783` · `7736..7783` · `9600..9751` | 599 · 497 · 467 | i `.btn-container` (picco 167-169): scostamento piccolo e costante, da misurare per colonne d'inchiostro |
+| lg | `y 368..503` | 454 | la testata dell'abstract |
+| xs | `y 5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |

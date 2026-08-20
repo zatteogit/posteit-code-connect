@@ -1,5 +1,43 @@
 # Passaggio di consegne
 
+## Stato al 20/08 (diciassettesimo giro) — il cancello visivo di `scheda-default`
+
+**Base**: 200 frame, checksum **544.762,8527** — invariato per tutto il giro. **27 schermate
+chiuse su 50**; `scheda-default` è a **Σ 0,06** sui numeri e il cancello visivo è a metà.
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### Che cosa è stato fatto
+
+Diff a blocchi 8×8 di `scheda-default`: **19,65 / 17,4 / 16,1 / 14,6 % → 16,56 / 11,18 / 10,19
+/ 8,96 %** — da sm in su sotto la soglia del 12 %. **Sei difetti, e nessuno muoveva un pixel**:
+
+1. **frecce e puntini** del carosello comparison (`active=next`, e **11 · 6 · 4 · 4** puntini,
+   che è il numero di *pagine*);
+2. il **prezzo dell'advantage**: i testi del kit («A partire da / 250 mila € / fino al
+   31/12/2016», «Spedisci online») e l'asse **`color=accent`**, che esisteva già ed è il
+   `.text-emphasis` del kit;
+3. l'**immagine della prima `pill-showcase`** (`01b` a xs, `01a` da sm — le schede erano già
+   nella page `Asset`);
+4. il **link e il grassetto** nel `<p>` della seconda showcase, come range con la vernice
+   ri-legata a `color/interaction/default/label/enabled`;
+5. la **macchia gialla** delle quattro `ico-cloud-lettera`: non l'asset ma **16 override**
+   d'istanza legati a `color/feedback/background/accent`, chiusi con `resetOverrides()`.
+
+### Il prossimo lavoro
+
+Finire il cancello visivo di `scheda-default`. Le regioni ancora accese sono elencate nel
+diario §19 con banda, coordinate e numero di blocchi — la più grossa è il `<p>` della seconda
+showcase a lg (picco già sceso da 239 a 100,8), poi i `.btn-container` (scostamento piccolo e
+costante, da misurare per colonne d'inchiostro) e le due `pill-showcase` a xs.
+
+Poi il grappolo: `serv-online-pagamenti` (859,65) e `serv-online-spedizioni` (1225,92), che
+condividono `campaign-alfa` e `accordion-more` col mozzo.
+
+---
+
 ## Stato al 20/08 (sedicesimo giro) — `scheda-default` a Σ 0,06 sui numeri
 
 **Base**: 200 frame, checksum **544.762,8527** (invariato: le correzioni di questo giro non

@@ -5066,3 +5066,42 @@ Fatti del kit da non ri-derivare (`.offer-box`, `core.css:11576`): `inline-block
 > **`postepay/cards-comparison`** — col percorso nel nome, perché la cartella fa parte
 > dell'identità dell'asset (stesso nome, foto diverse in `postepay/`, `bancoposta/`,
 > `generic/`).
+
+## Il cancello visivo di `scheda-default`: sei difetti, zero pixel (20/08)
+
+Diff a blocchi 8×8 **19,65 / 17,4 / 16,1 / 14,6 % → 16,56 / 11,18 / 10,19 / 8,96 %**, con le
+**200 altezze identiche alla cifra a ogni passo**. Dettaglio in
+[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md) §19.
+
+> **Un selettore per nome misura l'oggetto sbagliato anche DENTRO una pagina sola.** La verifica
+> dei puntini cercava `carousel-dots` camminando il frame e ne riportava **2 su tutte e quattro
+> le bande**: aveva trovato quelli di un **altro carosello** della stessa pagina, perché la
+> ricorsione assegnava senza fermarsi al primo. La firma che l'ha smascherata non è il valore ma
+> la sua **costanza**: il kit chiede 11 · 6 · 4 · 4, quattro numeri diversi, e un numero uguale
+> ovunque non poteva venire dall'oggetto giusto.
+
+> **Il numero dei puntini è il numero di PAGINE, non di card.** 11 card che entrano 1 · 2 · 3 ·
+> 3 per volta danno **11 · 6 · 4 · 4** puntini. È l'unico posto del modello dove il conteggio
+> dipende dalla larghezza *e* dal contenuto insieme, quindi non c'è variabile che lo porti: si
+> autora per banda.
+
+> **Un asset con un colore sbagliato e un'istanza che lo sovrascrive rendono identici: a
+> distinguerli è guardare la MAIN e l'istanza separatamente.** Le `ico-cloud-lettera` di
+> `scheda-default` avevano una macchia **gialla** dove l'SVG del kit ha `#F2F8FF` — e nel file
+> SVG non c'è **nessun giallo**. Campionata la main nella page `Asset`: colori esatti, uno per
+> uno. A mentire erano le **16 istanze**, con un `fills` sovrascritto e legato a
+> `color/feedback/background/accent`, residuo di quando lì stava un segnaposto. Si chiude con
+> `resetOverrides()` sull'istanza dell'illustrazione — e la main non andava toccata.
+
+> **Un asse che esiste già batte qualunque correzione di valore.** Il prezzo dell'advantage era
+> nero dove il kit lo vuole blu (`.price-detail.text-emphasis`, `core.css:444`): il set aveva
+> **già** `color = default | accent`, e `accent` colora esattamente `Units`/`Cents`/`Currency`
+> lasciando scuri `Info`/`Discount`/`Subinfo`. I sei testi hanno attraversato il cambio di
+> variante senza perdersi — perché i nomi dei nodi delle due varianti erano stati allineati in
+> un giro precedente. *Quella nota valeva un'ora di lavoro oggi.*
+
+> **Il testo ricco (`<a>` e `<strong>` dentro un `<p>`) si fa con i range, e il colore del link
+> si lega comunque.** `setRangeBoundVariable` non accetta `fills`, ma una vernice costruita con
+> `figma.variables.setBoundVariableForPaint` e passata a `setRangeFills` **tiene** — su
+> contenuto di pagina. Misure dal DOM: `<a>` peso 400 `#0047BB` sottolineato, `<strong>` peso
+> **700** col colore invariato.
