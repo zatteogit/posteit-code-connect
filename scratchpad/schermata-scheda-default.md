@@ -411,3 +411,53 @@ usata sotto md rende **`Voci` 176 + gap 16 + riga 102 = 294** dove il kit dà
 due cose insieme — la lista è corta di 16 e la riga prezzo/bottone di 32 — più un gap di 16
 che nel kit non c'è, perché le celle Bootstrap si impilano senza distacco. È contenuto del
 building block, non della pagina.
+
+## §15 — blocco 1 (`avviso`) e blocco 0 (hero) chiusi (20/08)
+
+`scheda-default` **132,06** (+26 / +34 / −54 / +18). Restano il blocco 9 (carosello
+`cards-comparison-01` ×11) e i due blocchi campagna a +4,01 a xs.
+
+### Il blocco 0 (hero, `content-abstract concept-a`) — 776 · 516 · 530,19 · 557, il kit al pixel
+
+Tre correzioni, e la terza si vedeva a una banda sola:
+
+- `paddingTop` di `abstract-advantage` legato a `utility/spacing/3` (il `pt-3` del kit):
+  da sola chiude md e lg;
+- property `has regular price` a `true` sull'istanza di
+  `.building-blocks/advantage-detail-spec/contenitore`: accende il frame `discount-info`
+  (32) e lo spec passa 102 → 134, la misura del kit;
+- `discount-info.paddingTop = 8` da sm (`my-1 mt-sm-2`: margin-top 4 a xs, 8 da sm) →
+  spec 138 a sm, e cadono gli ultimi 4px.
+
+### Il blocco 1 (`avviso`) — 108 · 88 · 88 · 77,6 contro il kit 108 · 88 · 88 · 77,59
+
+Fatti del kit da non ri-derivare (`.box-messages.box-messages-small`, `core.css:11399-11417`):
+padding **`0.5rem 0.5rem 0.5rem 3.15rem`** = 8/8/8/**50,4**, `margin-bottom: 24`, `border: 0`,
+fondo `#fff`, **`min-height: 3.35rem`** = 53,6 — ed è il minimo, non il contenuto, a fare
+l'altezza a lg (il contenuto ne chiede 44). L'icona è **`position: absolute` a `top:10
+left:10`** (`:11414`), quindi **non contribuisce all'altezza**: il padding-left di 50,4 è il
+posto che le si fa. Il corpo è `.box-body fs-small pt-2` — **14/20**, con 8 di padding-top —
+in tutte e due le occorrenze del kit (`scheda-default` e `posteid`), quindi è della famiglia,
+non della pagina.
+
+Figma sbagliava quattro cose insieme e le prime tre si annullavano a metà: l'icona **in
+flusso** (che a lg imponeva 32 dove il kit ne mette 0), il corpo a **16/24** invece di 14/20,
+il `pt-2` assente e nessun `min-height`. Corretto sul **main** (4 varianti, `2230:23164`):
+padding 8/8/8/50,4 · `minHeight` 53,6 · `Icon` in `layoutPositioning: 'ABSOLUTE'` a (10,10)
+con vincoli MIN/MIN · `paddingTop: 8` su `Txt + CTA` · stile `body/small/regular`.
+
+> **Un modello che mette in flusso ciò che il CSS mette fuori flusso sbaglia l'altezza solo
+> dove il contenuto è corto.** Con tre righe di testo (xs) l'icona da 32 non è il massimo e
+> non si vede; con una riga (lg) comanda lei, e il difetto vale 8px. La firma è che l'errore
+> **cresce quando il contenuto si accorcia** — l'opposto di quello che si va a cercare.
+
+> **Il `margin-bottom` del blocco e il `.row-fix` si annullano, quindi il `paddingBottom` è
+> quello del BOX.** Il blocco portava 16 · 24 · 32 · 32 (il proprio margine) e il conto non
+> tornava a nessuna banda; il valore giusto è **24 su tutte e quattro** — il `mb-4` della
+> `.box-advice` — perché `.row-fix` porta esattamente `−(margine del blocco)`. Legato a
+> `utility/spacing/4`. A md e lg il difetto era **negativo** (il blocco è 8px più corto del
+> suo contenuto): una sovrapposizione, non uno spazio.
+
+Il testo era ancora quello di default della main («Messaggio, con bottone, utilizzando
+col-xs-12…»): sostituito con quello del kit, col primo pezzo sottolineato e `#0047BB` —
+ed è **il numero di righe** (3 · 2 · 2 · 1) a chiudere le quattro bande, non l'altezza.

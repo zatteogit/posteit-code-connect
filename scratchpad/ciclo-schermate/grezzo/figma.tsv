@@ -6,10 +6,10 @@ assistenza-chiamaci	lg	1200	2839
 assistenza-chiamaci	md	1024	2833
 assistenza-chiamaci	sm	768	2589
 assistenza-chiamaci	xs	414	3117
-assistenza-recupero-credenziali	lg	1200	1088.0
-assistenza-recupero-credenziali	md	1024	1060.0
-assistenza-recupero-credenziali	sm	768	1009.0
-assistenza-recupero-credenziali	xs	414	1185.0
+assistenza-recupero-credenziali	lg	1200	1088
+assistenza-recupero-credenziali	md	1024	1060
+assistenza-recupero-credenziali	sm	768	1009
+assistenza-recupero-credenziali	xs	414	1185
 cerca	lg	1200	1718
 cerca	md	1024	1730
 cerca	sm	768	1542
@@ -74,10 +74,6 @@ milano-cortina	lg	1334	1473
 milano-cortina	md	1024	1473
 milano-cortina	sm	768	1642.4445
 milano-cortina	xs	414	1837.4445
-login	lg	1200	1285
-login	md	1024	1309
-login	sm	768	1295
-login	xs	414	1445
 index · MyPoste (area clienti)	lg	1334	2815.6399
 index · MyPoste (area clienti)	md	1024	2831.6399
 index · MyPoste (area clienti)	sm	768	3661.6399
@@ -150,10 +146,10 @@ b05 · Concept B (Base)	lg	1334	1946
 b05 · Concept B (Base)	md	1024	1919.1875
 b05 · Concept B (Base)	sm	768	1697
 b05 · Concept B (Base)	xs	414	2039
-scheda-default · Scheda prodotto	lg	1334	10578.0
-scheda-default · Scheda prodotto	md	1024	10549.7773
-scheda-default · Scheda prodotto	sm	768	11065.6904
-scheda-default · Scheda prodotto	xs	414	16243.9844
+scheda-default · Scheda prodotto	lg	1334	10575.5996
+scheda-default · Scheda prodotto	md	1024	10557.7773
+scheda-default · Scheda prodotto	sm	768	11117.6904
+scheda-default · Scheda prodotto	xs	414	16279.9844
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115
@@ -166,6 +162,10 @@ glossario · Glossario	lg	1334	1760
 glossario · Glossario	md	1024	1781.1875
 glossario · Glossario	sm	768	1715
 glossario · Glossario	xs	414	2079
+login	lg	1200	1285
+login	md	1024	1309
+login	sm	768	1295
+login	xs	414	1445
 serv-online-pagamenti	lg	1334	2964
 serv-online-pagamenti	md	1024	3016
 serv-online-pagamenti	sm	768	2967
