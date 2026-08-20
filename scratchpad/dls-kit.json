@@ -1,0 +1,1074 @@
+[
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards default",
+  "include": [
+   "cards-default-00"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards default icon",
+  "include": [
+   "cards-default-icon-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-icon",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "icon",
+   "panel-body",
+   "cards-content"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards default icon (Center mode)",
+  "include": [
+   "cards-default-icon-04"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-icon",
+   "mode-center",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "icon",
+   "panel-body",
+   "cards-content"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards default icon (Right mode - Large mode)",
+  "include": [
+   "cards-default-icon-08"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-icon",
+   "mode-right",
+   "mode-large",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "icon",
+   "panel-body",
+   "cards-content"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Picture",
+  "include": [
+   "cards-picture-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-picture",
+   "cards-wrap",
+   "picture-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Picture (Stretch mode)",
+  "include": [
+   "cards-picture-stretch-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-picture",
+   "mode-lg-stretch",
+   "mode-xs-stretch",
+   "cards-wrap",
+   "picture-wrap",
+   "picture-wrap-left",
+   "panel-wrap",
+   "panel-wrap-right",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "line-clamp",
+   "line-clamp-2",
+   "line-clamp-xs-3",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Picture (Center mode)",
+  "include": [
+   "cards-picture-center-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-picture",
+   "mode-center",
+   "cards-wrap",
+   "picture-wrap",
+   "picture-wrap-left",
+   "panel-wrap",
+   "panel-wrap-right",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Reactive (default state)",
+  "include": [
+   "cards-reactive-02"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-reactive",
+   "cards-wrap",
+   "panel-wrap-pre",
+   "picture-wrap",
+   "img-responsive",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "icon",
+   "panel-body",
+   "cards-content"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Reactive (Center mode)",
+  "include": [
+   "cards-reactive-04"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-reactive",
+   "mode-center",
+   "cards-wrap",
+   "panel-wrap-pre",
+   "picture-wrap",
+   "img-responsive",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Reactive (Center mode, Icon mode)",
+  "include": [
+   "cards-reactive-03"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-reactive",
+   "mode-center",
+   "mode-icon",
+   "cards-wrap",
+   "panel-wrap-pre",
+   "picture-wrap",
+   "img-responsive",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn-container-center",
+   "btn",
+   "btn-primary",
+   "btn-xs"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Reactive (Center mode, Icon mode)",
+  "include": [
+   "cards-reactive-07"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-reactive",
+   "mode-center",
+   "mode-icon",
+   "cards-wrap",
+   "panel-wrap-pre",
+   "picture-wrap",
+   "equalize-2",
+   "img-responsive",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "sr-only",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn-container-center",
+   "btn",
+   "btn-primary",
+   "btn-responsive"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Reactive (Center mode, Icon mode, Basic)",
+  "include": [
+   "cards-reactive-basic-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-basic",
+   "panel-cards-reactive",
+   "mode-icon",
+   "mode-center",
+   "cards-wrap",
+   "panel-wrap-pre",
+   "picture-wrap",
+   "img-responsive",
+   "panel-wrap",
+   "panel-heading",
+   "h3",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn-container-center",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Detailed",
+  "include": [
+   "cards-detailed-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-detailed",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-body",
+   "cards-content",
+   "h2",
+   "cards-text-heading",
+   "advantage-detail",
+   "list-check",
+   "list-spaced",
+   "advantage-detail-spec",
+   "my-md-2",
+   "ps-sm-4",
+   "ps-md-5",
+   "border-sm-left",
+   "price-info",
+   "fs-small",
+   "price-detail",
+   "price-value",
+   "price-supvalue",
+   "price-currency",
+   "price-subinfo",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Detailed Recommended",
+  "include": [
+   "cards-detailed-recommended-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-recommended",
+   "panel-cards-detailed",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-body",
+   "h2",
+   "cards-text-heading",
+   "tag",
+   "fs-extrasmall",
+   "cards-content",
+   "advantage-detail",
+   "list-check",
+   "list-spaced",
+   "advantage-detail-spec",
+   "my-md-2",
+   "ps-sm-4",
+   "ps-md-5",
+   "border-sm-left",
+   "price-info",
+   "fs-small",
+   "price-detail",
+   "price-value",
+   "price-supvalue",
+   "price-currency",
+   "inline-block",
+   "relative",
+   "my-1",
+   "fw-regular",
+   "previous-offer",
+   "price-subinfo",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Detailed-BG",
+  "include": [
+   "cards-detailed-bg-02"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-detailed-bg",
+   "mode-img-bottom",
+   "picture-wrap",
+   "cards-wrap",
+   "picture-wrap-left",
+   "panel-wrap",
+   "panel-wrap-right",
+   "panel-body",
+   "h2",
+   "cards-text-heading",
+   "cards-content",
+   "advantage-detail",
+   "list-check",
+   "list-spaced",
+   "advantage-detail-spec",
+   "my-md-2",
+   "ps-md-5",
+   "border-md-left",
+   "price-detail",
+   "price-value",
+   "price-value-text",
+   "price-subinfo",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Detailed-BG (Stretch mode)",
+  "include": [
+   "cards-detailed-bg-stretched-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-detailed-bg",
+   "mode-img-top",
+   "mode-stretch",
+   "picture-wrap",
+   "cards-wrap",
+   "picture-wrap-left",
+   "panel-wrap",
+   "panel-wrap-right",
+   "panel-body",
+   "h2",
+   "cards-text-heading",
+   "cards-content",
+   "box-editable-area",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Detailed Levelrange",
+  "include": [
+   "cards-detailed-levelrange-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-detailed",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-body",
+   "h2",
+   "cards-text-heading",
+   "cards-content",
+   "advantage-detail",
+   "list-check",
+   "list-spaced",
+   "advantage-detail-spec",
+   "my-md-2",
+   "ps-sm-4",
+   "ps-md-5",
+   "border-sm-left",
+   "level-detail",
+   "level-spec",
+   "fs-small",
+   "fw-semibold",
+   "level-info",
+   "level-range",
+   "list-inline",
+   "level-value",
+   "active",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Appuntamento up",
+  "include": [
+   "cards-default-appuntamento-up"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-up",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "panel-heading-subinfo",
+   "kind",
+   "relative",
+   "abs",
+   "abs-top",
+   "abs-right",
+   "tag",
+   "tag-info",
+   "fs-extrasmall",
+   "distance",
+   "border-xs-bottom",
+   "border-sm-bottom",
+   "h2",
+   "cards-text-heading",
+   "inline",
+   "panel-body",
+   "cards-content",
+   "equalize-3",
+   "list-unstyled",
+   "list-inline",
+   "icon",
+   "icon-black",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "btn-secondary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Appuntamento consulente",
+  "include": [
+   "cards-default-appuntamento-consulente"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-up",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "panel-heading-subinfo",
+   "kind",
+   "relative",
+   "abs",
+   "abs-top",
+   "abs-right",
+   "border-xs-bottom",
+   "border-sm-bottom",
+   "h2",
+   "cards-text-heading",
+   "inline",
+   "panel-body",
+   "cards-content",
+   "equalize-3",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards News",
+  "include": [
+   "cards-default-news"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-basic",
+   "panel-cards-default",
+   "panel-cards-default-news",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "panel-heading-subinfo",
+   "news-date",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Trendy (singola)",
+  "include": [
+   "cards-trendy-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-trendy",
+   "mode-dark",
+   "panel-cards-clear",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "h2",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "fs-large",
+   "fw-regular",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "icon",
+   "picture-wrap"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Trendy (Stretch mode)",
+  "include": [
+   "cards-trendy-03"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-trendy",
+   "mode-stretch",
+   "mode-dark",
+   "panel-cards-clear",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "h2",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "fs-large",
+   "fw-regular",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "icon",
+   "picture-wrap"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Bg (config-default)",
+  "include": [
+   "cards-bg-00"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-bg",
+   "bg-config-default",
+   "cards-wrap",
+   "panel-wrap",
+   "obj-wrap",
+   "panel-heading",
+   "h3",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "list-arrow",
+   "list-arrow-large",
+   "fw-semibold"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Bg (Flush mode)",
+  "include": [
+   "cards-bg-02"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-bg",
+   "mode-flush",
+   "bg-config-default",
+   "cards-wrap",
+   "panel-wrap",
+   "obj-wrap",
+   "panel-heading",
+   "h3",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "list-arrow",
+   "list-arrow-large",
+   "fw-semibold"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Bg (Config-default - Stretch mode)",
+  "include": [
+   "cards-bg-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-bg",
+   "mode-stretch",
+   "bg-config-default",
+   "cards-wrap",
+   "panel-wrap",
+   "obj-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Bg (Config-01)",
+  "include": [
+   "cards-bg-04"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-bg",
+   "mode-ctaset",
+   "bg-config-01",
+   "cards-pattern",
+   "cards-pattern-01",
+   "cards-wrap",
+   "panel-wrap",
+   "obj-wrap",
+   "panel-heading",
+   "h3",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "btn-link",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Bg (Config-01 - Stretch mode)",
+  "include": [
+   "cards-bg-03"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-bg",
+   "mode-stretch",
+   "mode-ctaset",
+   "bg-config-01",
+   "cards-pattern",
+   "cards-pattern-02",
+   "myp-mixedcard",
+   "equalize-height",
+   "equalize-height-forced",
+   "cards-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "h4",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "panel-footer",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "btn-link",
+   "stretched-link",
+   "icon"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Comparison (Center mode)",
+  "include": [
+   "cards-comparison-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-picture",
+   "panel-cards-comparison",
+   "mode-center",
+   "cards-wrap",
+   "picture-wrap",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "cards-content",
+   "panel-body",
+   "offer-box",
+   "previous-offer",
+   "offer-value",
+   "list-check",
+   "btn-container",
+   "btn-container-center",
+   "btn",
+   "btn-responsive",
+   "btn-primary",
+   "fs-small"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Call",
+  "include": [
+   "cards-default-call-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-default",
+   "panel-cards-default-call",
+   "cards-wrap",
+   "panel-wrap",
+   "cards-content",
+   "obj-wrap",
+   "panel-heading",
+   "h2",
+   "cards-text-heading",
+   "panel-body",
+   "border-sm-left",
+   "ps-0",
+   "ps-sm-1",
+   "callnumber-elem",
+   "icon",
+   "img-responsive"
+  ]
+ },
+ {
+  "pagina": "ui-elements-cards",
+  "titolo": "Cards Wizard",
+  "include": [
+   "cards-wizard-01"
+  ],
+  "classi": [
+   "panel",
+   "panel-cards",
+   "panel-cards-wizard",
+   "panel-wrap",
+   "panel-heading",
+   "cards-text-heading",
+   "panel-body",
+   "cards-content",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-default",
+   "btn-link",
+   "icon",
+   "img-responsive"
+  ]
+ },
+ {
+  "pagina": "ui-elements-components",
+  "titolo": "Banner di campagna (Left , Carousel)",
+  "include": [
+   "pills-campaign-alfa-01"
+  ],
+  "classi": [
+   "campaign-alfa",
+   "campaign-alfa-left",
+   "campaign-scroll",
+   "campaign-alfa-element",
+   "campaign-alfa-element-wrap",
+   "picture-wrap",
+   "img-responsive",
+   "campaign-text-wrap",
+   "box-editable-area",
+   "fs-large",
+   "fs-small",
+   "btn-container",
+   "my-3",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "fs-extrasmall",
+   "disclaimer",
+   "campaign-alfa-controls",
+   "controls-wrap",
+   "relative",
+   "campaign-slick-dots",
+   "campaign-arrows"
+  ]
+ },
+ {
+  "pagina": "ui-elements-components",
+  "titolo": "Banner di campagna (Right)",
+  "include": [
+   "pills-campaign-alfa-02"
+  ],
+  "classi": [
+   "campaign-alfa",
+   "campaign-alfa-right",
+   "campaign-alfa-element",
+   "campaign-alfa-element-wrap",
+   "picture-wrap",
+   "img-responsive",
+   "campaign-text-wrap",
+   "box-editable-area",
+   "fs-large",
+   "fs-small",
+   "btn-container",
+   "my-3",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "fs-extrasmall",
+   "disclaimer"
+  ]
+ },
+ {
+  "pagina": "ui-elements-components",
+  "titolo": "Pills Showcase - Vetrina (Left)",
+  "include": [
+   "pills-light-showcase-left"
+  ],
+  "classi": [
+   "showcase-wrap",
+   "picture-wrap",
+   "picture-wrap-left",
+   "box-editable-area",
+   "fs-extrasmall",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary"
+  ]
+ },
+ {
+  "pagina": "ui-elements-components",
+  "titolo": "Pills Showcase - Vetrina (Right)",
+  "include": [
+   "pills-light-showcase-right"
+  ],
+  "classi": [
+   "showcase-wrap",
+   "picture-wrap",
+   "picture-wrap-right",
+   "box-editable-area"
+  ]
+ },
+ {
+  "pagina": "ui-elements-applicative-components",
+  "titolo": "Cosa ti serve per richiedere Postepay Digital",
+  "include": [],
+  "classi": []
+ },
+ {
+  "pagina": "ui-elements-applicative-components",
+  "titolo": "Identit&agrave; SPID Pi&ugrave; rapido",
+  "include": [],
+  "classi": []
+ },
+ {
+  "pagina": "ui-elements-applicative-components",
+  "titolo": "Oppure",
+  "include": [
+   "pills-light-wizard-05",
+   "pills-light-wizard-05",
+   "pills-light-wizard-04",
+   "pills-light-wizard-04",
+   "pills-light-genericform-wizard-01",
+   "pills-light-genericform-tile"
+  ],
+  "classi": [
+   "media",
+   "media-wizard",
+   "media-body",
+   "media-wrap",
+   "media-right",
+   "media-wrap-small",
+   "media-object",
+   "img-responsive",
+   "btn-container",
+   "btn",
+   "btn-xs",
+   "btn-primary",
+   "form-group",
+   "form-group-abs",
+   "control-label",
+   "input-group",
+   "form-control",
+   "input-group-addon",
+   "icon",
+   "note",
+   "disabled",
+   "input-group-addon-disabled",
+   "area-heading",
+   "box-editable-area",
+   "my-3",
+   "panel",
+   "panel-tile",
+   "panel-heading",
+   "tile-row",
+   "tile-col",
+   "gx-3",
+   "tile-wrap",
+   "label-like",
+   "stable",
+   "form-control-static",
+   "fw-bold",
+   "separator",
+   "panel-group",
+   "panel-group-unique",
+   "panel-group-accordion",
+   "my-2",
+   "my-0",
+   "my-sm-2",
+   "sr-only",
+   "tag",
+   "tag-danger",
+   "fs-small",
+   "tile-col-addon",
+   "btn-default",
+   "btn-link",
+   "collapsed",
+   "show-more",
+   "panel-collapse",
+   "collapse",
+   "nojs-block",
+   "panel-body",
+   "box-summary",
+   "box-body",
+   "icon-48",
+   "tag-success",
+   "form-check",
+   "tag-warning",
+   "box-rack",
+   "bg-cyan",
+   "inline-block",
+   "pe-5",
+   "list-file",
+   "list-black",
+   "list-file-excel"
+  ]
+ }
+]

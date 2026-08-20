@@ -4516,3 +4516,52 @@ riga `.campaign-alfa-controls`. Il `.panel-cards-bg` **contiene** i margini dei 
 > **Il morsetto, terza volta.** Una card usciva **471 di larghezza dentro una colonna da 380** e
 > `layoutSizingHorizontal = 'FILL'` non attecchiva: `minWidth 471` / `maxWidth 472` sulla main.
 > Non compaiono in `overriddenFields`; su un'istanza autorata in pagina si azzerano (`= null`).
+
+
+## L'ordine e la partizione sono due domande diverse, e il kit risponde a una sola (20/08)
+
+Direttiva dell'utente, in tre pezzi: *«conviene fare vicine pagine che hanno cose in comune»*,
+*«nel kit le pagine di esempio sono raggruppate nello showcase»*, e lo scopo —
+**tenere quello che nel kit c'è, eliminare ciò che nel kit non c'è, e rivedere l'ordine di
+esecuzione in modo che sia intelligente.**
+
+- **La partizione della page la decide il kit.** `index.shtml` («Pagine esemplificative -
+  Poste.it») ha tredici titoli, e sono esattamente le sezioni che la page già aveva. Avevo
+  misurato i grappoli di condivisione e ci avevo ridisegnato sopra i confini — gamma dentro
+  brand, hub dentro scheda, appuntamenti dentro assistenza: **annullato**. Vale anche l'ordine
+  *dentro* la sezione, che nella vetrina concept è `a01 a02 a05 a03 a04 a06 · b01 b02 b04 b03 b05`
+  e non quello alfabetico.
+- **L'ordine di LAVORO no**: quello non sta nel kit, e lì la misura decide. `--grappolo` in
+  `classifica.py` (grafo da `tools/gate/condivisione.py`, sugli include SSI del `main`) ordina
+  per grappolo partendo dal **mozzo**, e dentro il grappolo sceglie ogni volta la pagina che
+  condivide di più con le già chiuse. **`scheda-default` ha grado 13 su 50**: è il mozzo, e i
+  due blocchi che gli restavano — `cards-comparison-01` e `pills-campaign-alfa-01/02` — sono
+  proprio quelli condivisi con `a02` e coi due `serv-online`.
+
+> **Un censimento che collassa tutto in una componente connessa non ha partizionato niente.**
+> Sulla soglia «≥1 include in comune» 18 pagine su 50 formano un grappolo solo, perché la
+> relazione è transitiva e `content-hero-00` sta su cinque pagine. Il numero che serve non è la
+> componente connessa: è il **grado** (chi condivide con quante altre) e il **peso** dell'arco.
+
+> **Il kit ha DUE vocabolari per lo stesso oggetto e non coincidono sempre**: il nome umano
+> della vetrina («Cards Picture (Stretch mode)») e quello di codice della cascata
+> (`.panel-cards-picture.mode-lg-stretch`). Le descrizioni Figma portano solo il secondo.
+> Servono tutti e due — il primo è il nome con cui si cerca la cosa, il secondo è ciò che si
+> misura — e **dove divergono la divergenza è il dato**. Censimento in `scratchpad/dls-kit.md`,
+> rigenerabile con `tools/gate/dls.py`.
+
+**Forma della page, dopo il giro**: fila unica a y=0, gutter 200, margine 80 su quattro lati,
+page da (0,0), zero materiale sciolto, zero sbordamenti; ogni pagina è un **gruppo** delle sue
+quattro bande (ordine xs · sm · md · lg) dentro una **colonna** di sezione — il modello che
+`Form` e `MyPoste` già usavano, e che porta la sezione concept da 44 260 px di larghezza a
+3 900. Lo stato di ogni pagina sta nel **nome del gruppo** (`⬜ a02 · …`), non più in
+un'etichetta sciolta. **196 frame, checksum identico alla cifra**: il riordino non ha mosso un
+pixel — ed è la sola verifica che conta.
+
+⚠ **`menu` non esiste in Figma** (cercato in tutto il file): la sua riga nella tavola STATO
+porta i numeri riportati dalla base, non una misura. È nel kit, sezione Homepage, ed è il
+drawer aperto: va costruita.
+
+⚠ **`premium` e `conti` sono chiuse sui numeri col cancello visivo EREDITATO** dalla gemella
+(`landing` e `carte`) invece che eseguito. Ereditare un gate non è eseguirlo — il gate trova
+proprio le cose che i numeri non vedono. Marcate `✅⚠` nella tavola e in `tavola_stato.SENZA_GATE`.
