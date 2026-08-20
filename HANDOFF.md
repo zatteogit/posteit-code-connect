@@ -1,5 +1,51 @@
 # Passaggio di consegne
 
+## Stato al 20/08 (sedicesimo giro) — `scheda-default` a Σ 0,06 sui numeri
+
+**Base**: 200 frame, checksum **544.762,8527** (invariato: le correzioni di questo giro non
+muovono un pixel). **27 schermate chiuse su 50** più `scheda-default` chiusa **sui numeri** e
+aperta sul cancello visivo.
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### Che cosa è stato fatto
+
+**`scheda-default` Σ 12 → 0,06**, tutto sulla card comparison, e in due parti.
+
+1. **I numeri.** L'`.atom/offer-box` era `FIXED 64` su tutte e due le varianti dove il kit dà
+   **56** e **66** (`.offer-box` ha `line-height: 20px`, e solo la prima riga di `offer-value`
+   è 24/30). Creati `component/pricing/offer-box/line` (16/20) e la variabile
+   `component/pricing/offer-box/line-height` — **non** si toccava
+   `component/pricing/discount`, che ha 67 consumatori e un'altra ancora. E a xs il
+   `paddingBottom` del `button-group` è stato **scollegato** da
+   `component/button/group/margin`: in CSS quel margine collassa col `mt-3` che segue, in
+   auto-layout si sommerebbe.
+2. **Quattro difetti a delta di altezza ZERO**, tutti trovati dall'affiancamento: il carosello
+   mostrava **una** card dove il kit ne mostra **tre** (il ritaglio stava sulla traccia invece
+   che sulla finestra — nuova variabile `component/carousel/h-scroll/viewport-width`);
+   l'immagine era di un altro asset (ora `postepay/cards-comparison` nella page `Asset`, e le
+   **44 istanze** la sovrascrivevano tutte); `ut lorem` e `+ Button` al posto dei testi del
+   kit; il `previous-offer` non barrato.
+
+### Il prossimo lavoro
+
+**`scheda-default`, cancello visivo**: la card comparison è chiusa, restano da guardare gli
+**altri diciotto blocchi**. Diff a blocchi 8×8 **19,65 / 17,4 / 16,1 / 14,6 %**. Due voci già
+misurate e pronte da eseguire, nel diario §18:
+
+1. **Frecce e puntini** del carosello comparison — tabella completa delle posizioni per banda,
+   frecce 36×36 gap 8 a `fine contenuto − 92`, puntini **11 · 6 · 4 · 4** a **23 px** sotto la
+   card. Vanno `ABSOLUTE`, perché il blocco è già a delta 0.
+2. Il **prezzo dell'advantage** porta contenuto segnaposto («Advantage / 7,00 € / Lorem ipsum
+   dolet» dove il kit dà «A partire da / 250 mila€ / fino al 31/12/2016»; «Acquista online»
+   invece di «Spedisci online»).
+
+Poi il grappolo: `serv-online-pagamenti` (859,65) e `serv-online-spedizioni` (1225,92).
+
+---
+
 ## Stato al 20/08 (quindicesimo giro) — le tre PR riunite, e `landing`/`premium` a Σ 0
 
 **Base**: 200 frame, checksum **544.762,8527**. **27 schermate chiuse su 50.**

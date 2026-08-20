@@ -521,3 +521,99 @@ Misura e correzione in [`schermata-landing.md`](schermata-landing.md), sezione d
 `scheda-default` usa `-00` + `-02` (senza carosello) + `-01` (con): due istanze × 4 = gli 8px
 esatti. **Resta solo il residuo della card comparison**: `content` 638/622/710/638 contro
 632/624/712/640 del kit, cioè `+6 / −2 / −2 / −2` — ed è l'unico difetto della schermata.
+
+## §18 — la card comparison a delta 0, e quattro difetti che nessuna altezza vedeva (20/08)
+
+**Σ 12 → 0,06**: `16253,98 · 11083,69 · 10611,78 · 10557,60` contro
+`16253,94 · 11083,69 · 10611,78 · 10557,59`. La card è a **delta 0 su tutte e quattro le
+bande**, pezzo per pezzo — `card`, `content`, `row`, `heading` — e tutte e 11 sono identiche.
+
+### Il residuo era in due punti, e la scomposizione li ha separati
+
+Kit `panel-wrap` **632 · 624 · 712 · 640** = `padding (16/24) + heading (94·94·118·94) + 16 +
+panel-body (490·466·530·482) + padding`. In Figma `heading`, padding e gap 16 erano **esatti**:
+tutto il difetto stava nel `row`, ed era **due difetti indipendenti**.
+
+| | Figma prima | kit | causa |
+|---|---|---|---|
+| `cards-content` | 392 · 368 · 416 · 368 | 394 · 370 · 418 · 370 | l'`offer-box` |
+| regione bottone + nota **a xs** | 104 | 96 | il `paddingBottom` del `button-group` |
+
+**1 · L'`offer-box` era 64 e 64 dove il kit dà 56 e 66.** `.offer-box` dichiara
+`line-height: 20px` (`core.css:11576`) e vale per tutto il suo contenuto; le due righe di
+`previous-offer` sono 16/20 (box `8+40+8 = 56`) e in `offer-value` solo la **prima** è 24/30
+(`.offer-box.offer-value span`, `:11618`), la seconda è 16/20 (box `8+30+20+8 = 66`). Figma
+portava `component/pricing/discount` (16/**24**) e `body/medium/regular` (16/**24**), e i due
+main erano per giunta **`primaryAxisSizingMode: FIXED` a 64** — cioè `type=offer` conteneva 70
+di contenuto in una scatola da 64.
+
+> **Le due scatole sono diverse apposta, e il contenitore lo sapeva già.** Nel kit i due
+> inline-block stanno su una line box di **74** con il più basso centrato (`dy = 5`, misurato):
+> in Figma `counterAxisAlignItems: CENTER` + `paddingBottom: 8` sul frame `offer-boxes` davano
+> **già** 74 e dy 5 — appena i due atomi hanno preso l'altezza giusta, il contenitore è uscito
+> esatto senza toccarlo. *Un modello giusto con gli ingredienti sbagliati non si vede finché
+> non correggi gli ingredienti.*
+
+> **Non si correggeva `component/pricing/discount`: ha 67 consumatori e un'altra ancora** — è
+> il `.price-detail` di `.building-blocks/advantage-detail-spec`. Creato
+> `component/pricing/offer-box/line` (16/20) con la variabile
+> `component/pricing/offer-box/line-height` = 20, perché l'accoppiata 16/20 **non ha un nome
+> nella scala semantica** e legare il primitivo salterebbe un tier. È la stessa forma di
+> `cart/title/line-height`.
+
+**2 · A xs il `margin-bottom` del `.btn-container` è inghiottito dal `mt-3` che segue.** In CSS
+i due margini adiacenti collassano al **massimo** (`max(8, 16) = 16`); in auto-layout si
+sommerebbero (`8 + gap 8 + paddingTop 8 = 24`). Il `paddingBottom` del `button-group` era
+legato a `component/button/group/margin` (8 a xs): **scollegato e messo a 0**, con la ragione
+nel nome del nodo. È la regola già scritta per `my-3` sul `.btn-container`, vista dall'altro
+lato.
+
+### E poi quattro difetti a delta di altezza ZERO
+
+Il cancello delle 200 altezze è rimasto **identico alla cifra** mentre si chiudevano:
+
+1. **Il carosello mostrava UNA card dove il kit ne mostra tre.** Il frame `slick-track`
+   ritagliava alla larghezza di **una card** (364 a lg). Nel kit a ritagliare è la
+   `.slick-list`, che è larga **contenuto + 36** — `margin: -8px -6px` (`core.css:12694`) su una
+   `.row` che porta già −12 di gutter. Creato
+   `component/carousel/h-scroll/viewport-width` (408 · 738 · 958 · 1158 = contenuto + 18, il
+   solo bordo che conta perché a sinistra la traccia comincia dove comincia il contenuto).
+   Card visibili dopo: **1 · 2 · 3 · 3**, il kit. ⚠ A **md** i 18 px sono ciò che fa entrare la
+   **terza** card (686 + 298 = 984 < 1000): con un ritaglio alla sola larghezza di contenuto se
+   ne vedrebbero due.
+2. **L'immagine era di un altro asset.** Il kit dà
+   `postepay/cards-comparison.jpg` (743×195, fondo giallo); Figma un segnaposto grigio con
+   sopra il rettangolo della focus area, che **aveva uno stroke** e quindi disegnava. Asset
+   caricato e aggiunto alla page `Asset` come `postepay/cards-comparison` (la cartella fa parte
+   dell'identità), poi applicato alla main **e alle 44 istanze**, che lo sovrascrivevano tutte.
+3. **`ut lorem` al posto di `al mese`**, e **`+ Button` al posto di `Button label`** — dove il
+   kit non ha nessuna icona. ⚠ Le istanze di **md e lg** tenevano l'etichetta vecchia per
+   override: la correzione sulla main è arrivata a xs e sm e non a loro. *Dopo una correzione
+   sulla main, la verifica è leggere tutte e quattro le bande* — seconda volta su questa stessa
+   card.
+4. **Il `previous-offer` non era barrato.** Nel kit è un `<del>`, quindi `line-through` di
+   default su tutte e due le righe.
+
+### ⚠ Aperto su questo blocco, con le misure già fatte
+
+Mancano **frecce e puntini** del carosello. Misurati dal DOM, relativi alla cima del blocco:
+
+| | heading dy | prev dy | list dy | card dy | dots dy | blocco h |
+|---|---|---|---|---|---|---|
+| xs | 45 | 44 | 97 | 105 | 957 | 1038 |
+| sm | 45 | 44 | 97 | 105 | 949 | 1030 |
+| md | 45 | 52 | 105 | 113 | 1045 | 1126 |
+| lg | 45 | 48 | 111 | 119 | 979 | 1060 |
+
+Frecce **36×36 con gap 8**, e il bordo destro della seconda cade a `fine contenuto − 12`
+(quindi `prev.x = fine contenuto − 92`, verificato alle quattro bande). Puntini: fascia alta
+**24**, bottone **13,19** alto, **28** largo per la pagina corrente e **16** per le altre, gap
+**16**, centrati sulla riga; il numero è il numero di **pagine** del carosello — **11 · 6 · 4 ·
+4**. La fascia dei puntini sta a **23 px sotto il fondo della card, costante alle quattro
+bande**. Vanno messi in `layoutPositioning: 'ABSOLUTE'`, perché il blocco è già a delta 0.
+
+Restano inoltre da guardare, sul lato visivo, gli **altri diciotto blocchi** della schermata: il
+diff a blocchi 8×8 sta a **19,65 / 17,4 / 16,1 / 14,6 %** e la sola regione già nominata è il
+prezzo dell'advantage (contenuto segnaposto: «Advantage / 7,00 € / Lorem ipsum dolet» dove il
+kit dà «A partire da / 250 mila€ / fino al 31/12/2016», e «Acquista online» invece di
+«Spedisci online»).

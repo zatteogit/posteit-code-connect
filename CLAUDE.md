@@ -5015,3 +5015,54 @@ sullo stesso file Figma** partendo tutte da `main`.
 > chiuso `carte` e `conti` insieme dal blocco Movimenti, l'altro ne ha verificato la struttura
 > e ha nominato il difetto di `pagination`. Tenuti tutti e due, con in testa il commento che
 > dice perché sono due.
+
+## La card comparison a delta 0, e il ritaglio che mostrava una card su tre (20/08)
+
+`scheda-default` — la schermata più grande del file, 19 blocchi e 16 254 px a xs — chiude i
+numeri a **Σ 0,06**. Dettaglio in
+[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md) §18.
+
+Fatti del kit da non ri-derivare (`.offer-box`, `core.css:11576`): `inline-block`, padding
+`8 16`, raggio 8, `margin-bottom: 8`, **`line-height: 20px`**, `vertical-align: middle`;
+`.offer-box.previous-offer` fondo **bianco** (`:11591`) ed è un `<del>`, quindi **barrato**;
+`.offer-box.offer-value span` è **24/30 grassetto** (`:11618`). Ne escono due scatole
+**diverse** — 56 e 66 — su una line box di **74** col più basso centrato (dy 5). E
+`.slick-h-scroll .slick-list` ha `margin: -8px -6px` + `padding: 8px 6px 15px 6px`
+(`:12694`): il suo ritaglio è largo **contenuto + 36**, cioè 18 per lato oltre il contenuto.
+
+> **Un `FIXED` su un atomo non congela una misura: ne congela una sbagliata, e sotto continua a
+> esserci contenuto che non ci sta.** I due `.atom/offer-box` erano `primaryAxisSizingMode:
+> FIXED` a 64 tutti e due, mentre il contenuto di `type=offer` ne chiedeva 70. Il difetto non
+> era «l'altezza è sbagliata di 2»: era che **nessuna delle due misurava il proprio
+> contenuto**, e il numero uguale su due varianti che nel kit sono diverse era il segnale.
+
+> **Un modello giusto con gli ingredienti sbagliati non si vede finché non correggi gli
+> ingredienti.** Il contenitore `offer-boxes` aveva già `CENTER` + `paddingBottom 8`, cioè
+> esattamente la line box del kit (74) e il suo scarto di centratura (5). È uscito esatto **da
+> sé** appena i due atomi hanno preso 56 e 66 — e finché erano 64 e 64 sembrava sbagliato anche
+> lui.
+
+> **In CSS due margini adiacenti collassano al massimo; in auto-layout si sommano.** A xs il
+> `margin-bottom: 8` del `.btn-container` e il `mt-3` (16) del blocco che segue rendono **16**;
+> Figma faceva `8 + gap 8 + paddingTop 8 = 24`. Il portatore va **scollegato** dal token
+> (`component/button/group/margin`), non compensato altrove: è la stessa regola già scritta per
+> `my-3`, vista dall'altro lato.
+
+> **Il ritaglio di un carosello non sta sulla traccia: sta sulla finestra.** Il frame
+> `slick-track` ritagliava alla larghezza di **una card**, quindi la pagina mostrava una card
+> dove il kit ne mostra tre — con le altre dieci vive nell'albero e le altezze tutte giuste.
+> Nessun cancello numerico può vederlo. La finestra vera è la `.slick-list`, e i **18 px** per
+> lato che sporge non sono decorativi: **a md sono ciò che fa entrare la terza card**
+> (686 + 298 = 984 < 1000).
+
+> **Le 200 altezze sono rimaste identiche alla cifra mentre si chiudevano quattro difetti
+> veri**: il ritaglio, l'immagine di un altro asset (con la focus area che *aveva uno stroke* e
+> disegnava sopra), il contenuto segnaposto e il barrato mancante. È la direttiva del 19/08 in
+> forma di conto — e la seconda volta su questa stessa card che una correzione sulla main
+> arriva a due bande e non alle altre due, perché md e lg tenevano l'override.
+
+> **La cascata degli asset ha funzionato al terzo gradino.** `cards-comparison` non è in
+> library e non era nella page `Asset`: caricato e aggiunto lì come
+> **`postepay/cards-comparison`** — col percorso nel nome, perché la cartella fa parte
+> dell'identità dell'asset (stesso nome, foto diverse in `postepay/`, `bancoposta/`,
+> `generic/`).
