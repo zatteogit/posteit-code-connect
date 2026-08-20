@@ -5294,3 +5294,54 @@ tre; blocchi 8×8 **14,37 / 8,10 / 7,78 / 5,85 %**. Dettaglio in
 > «L'header è traslato di 6px» era il separatore del mio affiancamento; «manca la
 > sottolineatura blu di `Privati`» è falso — campionata, è `(0,71,187)` a y 41·42·43 in
 > entrambi. Il confronto visivo sceglie dove misurare, non emette il verdetto.
+
+
+## `serv-online-spedizioni` chiusa a Σ 0 (20/08) — la gemella, e il nero puro su 617 TEXT
+
+Trentesima schermata: **4220,0947 · 3062 · 3103 · 3021**, cinque blocchi su cinque a delta 0,
+diff a blocchi a xs **17,82 % → 13,59 %**. Dettaglio in
+[`scratchpad/schermata-serv-online-spedizioni.md`](scratchpad/schermata-serv-online-spedizioni.md).
+
+> **Quando due schermate condividono un include, il profilo del delta è la firma di quel pezzo,
+> non della pagina.** Il blocco accordion aveva **+2 / +34 / −6 / +24**, cioè il numero identico
+> della gemella prima delle correzioni, e le stesse quattro cause. Riconoscere la firma vale un
+> giro intero: la diagnosi era già scritta e restava solo da eseguire.
+
+> **`setProperties` che cambia una VARIANTE nella stessa chiamata azzera le property di testo.**
+> Scritti `Size`, `Has Icon` e `Label Text` insieme, `Size` attecchisce e le etichette tornano al
+> default — senza errore, e il risultato riporta «32 tocchi». Si vede solo rileggendo. Serve **una
+> chiamata per la variante e una per il testo**, e la seconda va ripetuta finché non riporta zero
+> (qui 16 + 16, perché scrivere dentro un'istanza annidata rigenera gli id dei fratelli).
+
+> **Il wrap è venuto da sé, ed è la verifica.** A sm il kit impila i due bottoni perché «Button
+> label» e «Lorem ipsum» non stanno in 218; con le etichette al default stavano affiancati.
+> Scritte quelle giuste, il `.btn-container` è passato a **52 · 88 · 44 · 44** senza toccare il
+> layout. *Un punto di andata a capo non si azzecca col contenuto sbagliato.*
+
+> **Due margini identici, due esiti opposti, e a decidere è il GENITORE.** Lo stesso
+> `h2.content-heading` con `margin: 24/0/8/0` sta in due blocchi della stessa pagina: nel primo
+> il genitore è una `.row` (clearfix ⇒ BFC) e il `margin-bottom` resta dentro, sommandosi al
+> `margin-top` della `.row-space`; nel secondo è una `col-sm-12`, che sotto 768 **non galleggia**,
+> quindi il margine esce e collassa — `max(8,16) = 16`. Togliere il padding a tutti e due porta il
+> primo a −8.
+
+> **Una `width` legata e un `maxWidth` legato non sono la stessa cosa, e il nome del nodo non
+> distingue.** Su 320 nodi chiamati `col-md-10`: 88 col legame giusto, 138 senza, 81 con un
+> `maxWidth` diverso e **13 con la `width` legata a `content/col-10`** — l'unica firma sbagliata,
+> perché congela la larghezza invece di limitarla, e a sm dà 596 dove il kit vuole 720 (l'infisso
+> `md` non si applica sotto 992). Erano su `home`, `assistenza-chiamaci` e
+> `assistenza-recupero-credenziali`. Il difetto su `home` era **invisibile perché la geometria era
+> stantia**: è emerso solo col ricalcolo forzato, travestito da regressione del giro in corso.
+
+> **Il nero puro del testo si smentisce dal lato KIT, non contando i nodi.** 617 TEXT su 31 pagine
+> rendevano `#000000` con un `fills` SOLID non legato (`scheda-default` da sola 157). La prova che
+> autorizza la passata è che **`#000` compare una volta sola in tutto `core.css`** (riga 5607) e
+> non è testo di pagina: è il fondo di un segnaposto. Legati tutti a `color/text/default` con la
+> guardia «un solo paint, SOLID, visibile, non legato» — **zero altezze mosse**, perché un colore
+> non impagina, e quindi nessun cancello numerico poteva vederli.
+
+> **Il `+0,55` della line box vale solo dove c'è lo `<span>` inline, e questa pagina lo dimostra.**
+> `cards-default-icon-01` ha il titolo dentro un `<a>` con l'icona (30,55) e nessun bottone
+> (`CTA-on-title=true`); `-02` ha il titolo **nudo** (30) e due `.btn-xs` (`CTA-on-title=false`).
+> La pagina usa tutte e due, e la correzione messa sulle sole varianti `true` è mirata per
+> costruzione.
