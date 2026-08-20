@@ -4565,3 +4565,64 @@ drawer aperto: va costruita.
 ⚠ **`premium` e `conti` sono chiuse sui numeri col cancello visivo EREDITATO** dalla gemella
 (`landing` e `carte`) invece che eseguito. Ereditare un gate non è eseguirlo — il gate trova
 proprio le cose che i numeri non vedono. Marcate `✅⚠` nella tavola e in `tavola_stato.SENZA_GATE`.
+
+
+## Ciò che nasce spento non lo vede nessun cancello (20/08) — `scratchpad/censimento-stati-nascosti.md`
+
+Rilievo dell'utente: «manca `menu` col drawer aperto», «mettiamo anche gli altri drawer»,
+«cerchiamo anche altre cose che possono esserci sfuggite perché chiuse di default», «anche
+hover, pressed ecc.». Le tre misure di questo progetto — le 200 altezze, il diff a blocchi, le
+fasce — guardano il DOM **come nasce**: tutto ciò che il kit dichiara e non rende al primo
+paint è invisibile a tutte e tre insieme.
+
+Strumento: **`sonda_dom.mjs --js=<espressione>`**, valutata nella pagina prima di misurare e
+**dopo** aver spento le transizioni (accenderla prima misura un fotogramma dell'apertura).
+
+**I cinque drawer.** Quattro `.side-offcanvas` (`sites` a sinistra su 31 pagine, `assistenza`
+su 53, `profilo` su 14, `bacheca` su 8) più il **`drilldown-menu`**, che non è un
+`.side-offcanvas`: sta in `<header>`, è `fixed` a tutto schermo e vive su `menu.shtml` sola.
+Guscio: **548** (a xs `calc(100vw−24)`), padding **84/24/24/48** (60/0/24/24 a xs), `obj`
+distanziati 32 (24 a xs), `h2.title-large` 28/42 con mb 32/24.
+
+> **Il kit ha DUE menu e non sono la stessa cosa.** Il **drilldown** affianca le colonne (una
+> a xs·sm, **tre** da md — differenza di *struttura*, che nessuna variabile per modo sa
+> portare); il **menu a pannelli** (`#siti-navigazione .menu-navigazione`) le **sostituisce**
+> (`.offcanvas-panel`: `translateX(±488px)` + `height 0`), con un `.back-side-panel` per
+> tornare su. Modellarne uno solo lascia fuori 31 pagine.
+
+> **Uno stato dentro uno stato.** Il drawer chiuso conteneva un pannello chiuso: il livello 1
+> di `sites` («Business», 3 voci) rende **0** finché non lo si apre. In Figma i due pannelli
+> stanno **tutti e due nell'albero**, come nel markup, con due booleani — perché **Figma non
+> sa legare un nodo alla NEGAZIONE di un booleano**. Il vincolo è dell'API, non del modello.
+
+> **`menu` era `b01`.** Il `main` delle due pagine differisce in tre righe, tutte in un
+> attributo `title=` o in un a capo, e il kit le misura **identiche alle quattro bande**. La
+> riga della tavola portava **Σ 508 riportato**; il valore misurato è **Σ 12**. *Un numero
+> riportato è un numero di cui nessuno ha verificato l'ipotesi che lo genera* — e qui
+> l'ipotesi «è una schermata da costruire» era falsa.
+
+**Fatti del censimento, da non ri-derivare.** `#overlay` sta su **49 pagine su 50** e **non
+esiste in nessun markup** (lo crea `overlayCreate()`), `#1A1C1E @ .5`; il `.modal-backdrop` di
+Bootstrap, stesse pagine e stesso z-index, è `#000000 @ .5` — **due scrim per lo stesso
+ruolo**. **325 pannelli d'accordion chiusi** contro 58 aperti (nel solo piede 660 px sepolti
+per pagina a xs·sm). **45 tab non attive su 51**, su `glossario` 984 px a xs. **151 skip link**
+(`opacity 0` → 1 al focus, 239,55×40) che non muovono un pixel: li vede solo il cancello
+visivo. Il **ring di focus è UNO** per tutto il kit (`3px solid #E47701`, `core.css:1367`) e si
+accende **solo da tastiera**; delle 422 regole d'interazione l'unica che **sposta il layout** è
+`.form-control:focus`, `border-bottom` 1 → 2 px.
+
+> **`.icon-round-white` è letteralmente `background:#fff`**, quindi il disco di chiusura di
+> `bacheca` su un pannello bianco **non si vede**. Cambia la *scatola* (32 invece di 24), non
+> il colore. Va scritto, perché un disco bianco su bianco si legge come un difetto e qualcuno
+> lo «corregge» dipingendolo.
+
+⚠ **Tre difetti del kit da segnalare e non da modellare**: le quattro funzioni che aprono il
+livello 1 del drawer sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su 31
+pagine, comportamento assente; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"`
+e l'elemento esiste su **una sola**; `#content-cart` esiste su una pagina ed è nascosto,
+mentre Figma ha `header/cart-bar` completo di token e stili.
+
+> **Due conteggi diversi non sono una contraddizione se i predicati sono diversi.** Ho scritto
+> «cinque drawer» contando `.side-offcanvas` **più** il drilldown; il censimento dice «quattro,
+> 4 id distinti» contando i soli `.side-offcanvas`. Nessuno dei due è sbagliato — ma un numero
+> senza il suo predicato lo diventa appena qualcun altro lo rilegge.

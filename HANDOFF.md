@@ -1,53 +1,84 @@
 # Passaggio di consegne
 
-## Stato al 20/08 (tredicesimo giro) — `scheda-default` da Σ 14 863 a Σ 1 755
+## Stato al 20/08 (quattordicesimo giro) — l'ordine, la page, i drawer
 
-**Base**: checksum delle 196 altezze **535.020,2112**. Rigenerala **prima di qualunque
-decisione** (`tools/gate/dump_altezze.js` in `use_figma` → `grezzo/figma.tsv` →
-`tools/gate/monta_altezze.py` → `tools/gate/classifica.py --form`): il file Figma ha piu'
-di un autore.
+**Base**: la page e' tornata a **200 frame** (`menu` e' rientrata), checksum
+**544.790,8527**. Rigenerala **prima di qualunque decisione** — il file Figma ha piu' di un
+autore:
 
-### Che cosa e' stato fatto
+    tools/gate/dump_altezze.js  incollato in use_figma   →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
 
-`scheda-default` ha **19 blocchi** e nessuno spiegava la maggioranza del delta: il difetto
-era **distribuito, ed era contenuto mancante**. Chiusi a delta 0 su tutte e quattro le
-bande **dieci blocchi su diciannove** — 2 (`content-main`), 5 (`wizard-01`), 6 e 7 (le due
-vetrine), 8 (`accordion-more`), 10 (`description-01`), 11 (`usefull-link`), 16
-(`campaign-alfa-01`), 17 (`wizard-02`), 18 (`wizard-03` + `cards-bg-01`).
-Diario completo in
-[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md).
+⚠ **`--grappolo`, non piu' `--form`.** L'ordine e' cambiato (direttiva 20/08) e sta in
+codice, non in memoria; `tavola_stato.py` lo passa da se' e si rifiuta se non trova le due
+bande. La ragione e le prove in `PIANO-SCHERMATE.md` §«Ordine — per GRAPPOLO».
 
-Delta di pagina: **−1268,27 / −279,79 / −116,10 / −91,24**. Le altre 192 bande **non si
-sono mosse in nessuno dei quattro giri** (verificato ogni volta con la somma del dump).
+### Che cosa e' stato fatto in questo giro
 
-### Quel che resta su `scheda-default`, in ordine di taglia
+**1 · L'ordine di lavoro.** Le aperte non sono casi indipendenti: `tools/gate/condivisione.py`
+misura la condivisione sugli include SSI del `main` e `classifica.py --grappolo` ordina dal
+**mozzo**. `scheda-default` ha **grado 13 su 50**: e' il mozzo, e i due blocchi che gli
+restavano erano proprio quelli condivisi.
 
-| blocco | Δ xs / sm / md / lg | che cos'e' |
+**2 · La page «Pagine di esempio».** Era su cinque file sfalsate, con una sezione a
+**x = −16681** e due **piu' corte del proprio contenuto**. Ora: fila unica a y=0, gutter 200,
+margine 80 su quattro lati, page da (0,0), zero materiale sciolto, zero sbordamenti. Ogni
+pagina e' un **gruppo** delle sue quattro bande (xs → lg) dentro una **colonna** di sezione;
+lo stato sta nel **nome del gruppo**, non piu' in un'etichetta sciolta. **196 frame,
+checksum identico alla cifra**: il riordino non ha mosso un pixel.
+⚠ I confini delle sezioni **non sono un'invenzione**: sono i tredici titoli di
+`index.shtml` («Pagine esemplificative - Poste.it»), ordine del kit compreso — dentro la
+sezione concept e' `a01 a02 a05 a03 a04 a06 · b01 b02 b04 b03 b05`. Avevo prima raggruppato
+per grappolo misurato: **la fedelta' batte la partizione inventata.**
+
+**3 · `scheda-default` Σ 132 → 20** (+14 / −2 / −2 / −2), 192 bande ferme. Chiusi il blocco 0
+(hero) e il blocco 1 (avviso), e ricostruito il blocco 9 (le 11 card comparison).
+
+**4 · I drawer.** Il kit ne ha **cinque**: quattro `.side-offcanvas` piu' il `drilldown-menu`.
+Nascono **chiusi su tutte e 50 le pagine**, quindi nessuna misura statica li vede.
+`sonda_dom.mjs` ha ora **`--js=<espressione>`** per accendere uno stato dinamico prima di
+misurare. `Offcanvas/Default` passa da 2 a **4 varianti**; nasce
+`.atom/menu-navigazione/item`; assemblata la composita `drilldown/menu`.
+
+**5 · `menu` costruita** — ed **era `b01`**: stesso `main` a meno di tre righe che non
+rendono, stesse altezze del kit alle quattro bande. Il drilldown e' un **velo assoluto**
+(`position: fixed`, scrim `rgba(0,0,0,.5)`) che non contribuisce all'altezza. La sua riga
+portava **Σ 508 riportato**; il valore misurato e' **Σ 12**, cioe' il residuo di b01.
+
+**6 · Due censimenti nuovi**, da usare come materiale, non da rifare:
+`scratchpad/dls-kit.md` (la classificazione del kit, 34 elementi nominati dall'autore) e
+`scratchpad/censimento-stati-nascosti.md` (509 righe: stati chiusi di default e stati
+d'interazione, misurati).
+
+### Quel che resta, in ordine
+
+| # | lavoro | dove |
 |---|---|---|
-| 13 | −458,5 / +26,8 / +6,02 / +30,21 | `reactive-basic` ×4 |
-| 15 | −447 / −141 / +92 / +68 | `cards-picture` ×4 |
-| 3 | −173,81 / +59,41 / +62,89 / +11,14 | `cards-reactive-03` ×3 in `content-multiwrap` |
-| 9 | −105 / −89 / −185 / −113 | carosello `cards-comparison-01` ×11 |
-| 0 | −48 / −52 / −16 / −16 | `content-abstract concept-a` |
-| 4 | −40 / −68 / −68 / −74 | `infotabs` |
-| 1 | −4 / −16 / −8 / +2,41 | avviso |
-| 12 · 14 · 16 | +4,01 a xs | il `paddingBottom: 4` di `banner-campagna` (v. sotto) |
+| 1 | **finire `scheda-default`** (Σ 20): residuo card comparison −2 sm·md·lg / +6 xs, e i due blocchi campagna a +4,01 a xs | `scratchpad/schermata-scheda-default.md` §16 |
+| 2 | **`serv-online-pagamenti`** (Σ 860) e **`-spedizioni`** (Σ 1230): condividono `campaign-alfa-01/02` e `accordion-more` con `scheda-default` | grappolo, subito dopo il mozzo |
+| 3 | **il contenuto dei tre strati del drilldown** (titoli fatti, voci no) | `scratchpad/drawer-kit.md` |
+| 4 | **cancello visivo su `premium` e `conti`**, che sono `✅⚠` — chiuse sui numeri col gate **ereditato** dalla gemella | `tavola_stato.SENZA_GATE` |
+| 5 | **join DLS ⇄ Figma**: due nomi in ogni descrizione (quello della vetrina e l'ancora di codice) | `scratchpad/dls-kit.md` |
+| 6 | gli stati nascosti che valgono di piu': accordion chiusi (**325 pannelli**), tab non attive (**45 su 51**), skip link (**151**) | `scratchpad/censimento-stati-nascosti.md` |
 
 ### Voci aperte, misurate, da non ri-misurare
 
 1. **`banner-campagna` porta `paddingBottom: 4` sul nodo `panel` della main**, cioe' il
    `margin-bottom: 4` di `.slick-list`. Nel kit quel margine esiste **solo dove slick e'
-   inizializzato** (`campaign-scroll`, cioe' `pills-campaign-alfa-01`) e da sm se lo mangia
-   il `max-height: 362`. Costa **+4,01 a xs** su tutti e tre i blocchi campagna di
-   `scheda-default`. Il carrier giusto e' un nodo gated da `has carousel` sulla variante xs
-   della main — ma la main e' condivisa da 8 pagine fra cui `landing` e `premium`, che sono
-   **chiuse**: va fatto misurando anche loro.
-2. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`. Non
-   compare in `overriddenFields`; sulle istanze di pagina si azzera, ma la main andrebbe
-   ripulita (la famiglia ha **zero** consumatori oltre a questa pagina).
-3. Restano le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad
-   altezza congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`,
-   `hub-indice` a +2.
+   inizializzato** e da sm se lo mangia il `max-height: 362`: costa **+4,01 a xs** sui tre
+   blocchi campagna. Il carrier giusto e' un nodo gated da `has carousel` sulla variante xs
+   — ma la main e' condivisa da 8 pagine fra cui `landing` e `premium`, che sono **chiuse**:
+   va fatto misurando anche loro.
+2. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`, che
+   `overriddenFields` non elenca.
+3. Le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad altezza
+   congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`, `hub-indice` a +2.
+4. **Difetti del kit da segnalare, non da modellare**: le funzioni che aprono il livello 1
+   del menu a pannelli sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su
+   31 pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento
+   esiste su **una sola**; `#overlay` (`#1A1C1E @ .5`) e `.modal-backdrop` (`#000000 @ .5`)
+   sono due scrim diversi per lo stesso ruolo allo stesso z-index.
 
 ## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
 
