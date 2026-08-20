@@ -306,3 +306,33 @@ sm e 4 a md è vuoto.
 > xs vengono da `component/button/group/margin` (8 a xs, 0 da sm) che il componente porta
 > già. Se non avessi guardato, avrei archiviato come «giusto» un numero che poteva essere
 > giusto per compensazione.
+
+## 11. Il carosello comparison: la struttura del `content-multiwrap-pattern` (20/08)
+
+Blocco 9 da **−105 / −89 / −185 / −113** a **+18 / +34 / −54 / +18**. Σ **931,93 →
+423,93**; base 536 351,6858, le altre 192 bande identiche alla cifra.
+
+Il difetto **non era nelle card**: era che il blocco non portava i margini che il pattern
+dichiara. Il conto, a lg, torna alla cifra sommando cinque pezzi mancanti — `+28` di
+`margin-top` del primo `.content-wrap`, `+32` di `margin-bottom` dell'ultimo, `+8` di
+`margin-bottom` dell'`h2`, `+24` di `margin-top` della `.row-space`, `+32` di
+`margin-bottom` della `.slick-h-scroll-items` — meno gli 11 di troppo delle card.
+
+> **In CSS sono margini del primo e dell'ultimo figlio; in Figma sono padding del
+> contenitore che li tiene.** `component/main/multiwrap/first-margin-top` (28) e
+> `last-margin-bottom` (32) esistevano da tempo, con i valori giusti, **e non li consumava
+> nessuno**: il posto dove legarli è lo SLOT `Wrap` del blocco, non il blocco stesso — il
+> cui `paddingTop`/`paddingBottom` è già occupato da `padding-y` e `padding-bottom`.
+
+**Fatti del kit da non ri-derivare.** La `.slick-h-scroll-items` rende **slide + 7**: la
+`.slick-list` ha `padding: 8px 6px 15px 6px` e la slide ne sborda, quindi la riga non vale
+né la lista (860 a lg) né la slide (837) ma 844. E la riga porta un `margin-bottom: 32`
+che finisce nel `paddingBottom` della `col-sm-12`. Le slide sono larghe **321 · 348 · 298 ·
+364**: il numero di card visibili cambia con la banda e non è deducibile dalla griglia.
+
+⚠ **Residuo dichiarato**: le 11 card `Card/comparison/default` sono **larghe giuste e alte
+sbagliate** — 855 a tutte le bande contro 829 · 821 · 909 · 837 del kit. La loro geometria
+interna è congelata (il `wrap` resta 274 con la card a 364) e non riflette la larghezza;
+`layoutSizingHorizontal = 'FILL'` sul wrap **collassa la card a 1 px di larghezza e 5553 di
+altezza**, quindi la leva non è quella. È il prossimo lavoro del blocco, e vale
++18 / +34 / −54 / +18.
