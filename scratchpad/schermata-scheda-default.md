@@ -251,3 +251,36 @@ porta `padding-left 28` (40 − 12) con l'icona da 24 e un `itemSpacing` di **4*
 `fw-semibold` è `body/medium/semibold`, non il `regular` di `List/Default`. La `col-md-12`
 del titolo **galleggia solo da md**: sotto, il `margin-bottom` dell'`h2` esce e collassa
 col `margin-top: 16` della `ul` (netto 16); da md resta dentro e i due si sommano (24).
+
+## 9. Le quattro card reattive: la famiglia, il footer e la soglia di wrap (20/08)
+
+Blocco 13 (`cards-reactive-basic-01` ×4) a **1564 · 840 · 510 · 492**, il kit al pixel.
+Σ **1 755,40 → 1 359,93**; base 535 415,6858, le altre 192 bande identiche alla cifra.
+
+Le card erano istanze di **`Card/reactive/default`** dove il markup dice
+`panel-cards-basic panel-cards-reactive **mode-icon** mode-center`, cioè
+`Card/reactive/icon` variante `mode=center basic`. Scambiate con `swapComponent`, poi
+contenuto del kit (titolo, paragrafo, un solo `.btn-xs` «Button label»,
+`ico-cloud-lettera` al posto del `Badge-80x80`) e la card è uscita **354 a lg** al primo
+colpo.
+
+> **Il `.btn-container` di queste card misura 44, e il `.panel-footer` che lo contiene 52 —
+> ma 60 a xs.** I due 8 stanno su elementi diversi: `margin-top: 8` del `.btn` (che vale
+> ovunque) e `margin-bottom: 8` del `.btn-container` (`core.css:12744`, **solo a xs**). In
+> Figma: `paddingTop 8` sempre, `paddingBottom` **8 da sm e 16 a xs**. Valeva esattamente
+> gli 8 px che mancavano alle quattro card di xs.
+
+> **La soglia di wrap qui è disgiunta per banda, e non è un difetto del modello.** Perché il
+> `WRAP` dia 2 card per linea a sm (720 di contenuto) serve `minWidth > 224`; perché ne dia 4
+> a md (940) serve `minWidth ≤ 217`. L'intervallo è **vuoto**: è il caso già censito su 158
+> righe del kit in cui «`FILL` è sbagliato per costruzione», e si risolve con un `minWidth`
+> **per banda** — 360 · 348 · 211 · 267 — perché ogni banda è un frame a sé.
+
+**Fatti del kit da non ri-derivare.** Il `margin-bottom: 32` del `.panel-wrap` **esce** dalla
+card (`.panel-cards-basic` non ha padding) e collassa col `margin-bottom: 16/24` del
+`.panel`: il netto è **32**, che in Figma è il `counterAxisSpacing` della riga; il
+`paddingBottom` della riga è `32 − il margine negativo della .row-fix` (16 a xs, 24 da sm),
+cioè **16 · 8 · 8 · 8**. L'`h2.content-heading` ha `margin: 24 0 8` e la sua riga li
+**contiene** (68 a xs·sm·md, 74 a lg dove il titolo è 42 per la regola *pop cross*, che non
+è condizionata a `.display-pop`); il distacco fino alla riga di card è il `margin-top` di
+`.row-space`, cioè `component/main/row-space/margin-top` legato all'`itemSpacing` dello slot.
