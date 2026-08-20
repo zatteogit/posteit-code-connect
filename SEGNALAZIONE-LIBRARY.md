@@ -248,3 +248,21 @@ viola — cioè un'illustrazione **vera, remota e pubblicata**, che passa ogni c
 legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.md`: *il caso
 peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
 un'illustrazione vera ma di un altro asset.*
+
+## §9 — `ico-generic-risparmio`, l'icona dei `.keybtn` di `brand` (20/08)
+
+Il kit dà ai tre `.keybtn` di `brand` (`brand.shtml:193-215`, «Paga · Spedisci · Vieni in
+Poste») un `background-image` a **64px**, `assets-da/core/img/ico/ico-generic-risparmio@2x.png`:
+monete verdi col simbolo €. In library **non c'è**.
+
+| asset del kit | equivalente di libreria | criterio |
+|---|---|---|
+| `ico-generic-risparmio` | `Badge-80x80/Prodotti Type=Risparmio Postale`, ridimensionata a 64×64 | è l'unica il cui **nome** corrisponde al soggetto; il disegno però è un salvadanaio arancione, non le monete verdi |
+
+⚠ **L'equivalenza qui è debole e va detto**: nome uguale, disegno diverso. Il confronto a
+scala 1 lo mostra subito — dove il kit ha tre icone verdi Figma ne ha tre arancioni — e la
+scelta è scritta nel nome dei tre nodi, così si cambia in un click quando l'asset vero arriva.
+
+La **stessa** illustrazione del kit compare anche nella pista «Servizi in evidenza» (voce
+`Invio pacchi`), dove Figma rende un cerchio giallo con una freccia verde: è lo stesso buco,
+visto da un'altra famiglia.

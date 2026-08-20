@@ -4398,3 +4398,43 @@ correzione della main senza muoversi, cioè rendono il numero giusto col contenu
 sbagliato; a `.atom/carousel-servizio/sm-xs` manca l'asse `size` (64 · 80 · 108) e la sua
 etichetta indossa `component/button/label/xs` (14/**30**) dove il kit dà 14/20, mentre
 `component/carousel/servizio/label` esiste già e non lo consuma nessuno.
+
+## Il cancello visivo su `brand` (20/08) — sei difetti a checksum invariato
+
+Diff a blocchi 8×8 **21,1 / 14,1 / 13,6 / 11,7 %** (a lg si parte da 17,3), e le **196
+altezze a 521.911,931 prima e dopo**: ogni difetto del giro era invisibile al cancello
+numerico. Dettaglio in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md) §11.
+
+> **Il nome di un file non identifica un asset: la CARTELLA fa parte dell'identità.**
+> `cards-detailed-bg-01a.jpg` esiste in `postepay/`, `bancoposta/` e (per la famiglia
+> `cards-picture`) `generic/`, con **fotografie diverse**. La page `Asset` ne teneva una
+> scheda sola, presa da `bancoposta/`, e `brand` — che nel markup punta a `postepay/` —
+> dipingeva una coppia col portatile dove il kit ha una carta Postepay su fondo giallo. È
+> il difetto «un buco tappato con un'illustrazione vera ma di un altro asset», aggravato:
+> a sbagliare era il **catalogo**, non il consumatore. Rimedio: le schede della page
+> `Asset` portano ora il **percorso** nel nome, non il solo file.
+
+> **`doEqualize` arrotonda per ECCESSO** (`utilita.js:317`,
+> `Math.ceil(getBoundingClientRect().height)`) e scrive il massimo come `min-height`: dove
+> il kit equalizza, rende fino a **1px più del contenuto** (249 · 169 · 145 contro
+> 248,55 · 168,55 · 144,55). In Figma l'auto-layout somma esatto, quindi ogni gruppo
+> equalizzato è più corto **per costruzione**. Si riproduce con `minHeight` sull'elemento —
+> che è letteralmente ciò che il kit scrive — non congelando l'altezza.
+
+> **Una scatola che dichiara il numero giusto e contiene il doppio non ritaglia: si
+> sovrappone.** Le card di «Servizi online utili» dichiaravano 145 (il valore del kit) con
+> dentro un `wrap` da 336 e `absoluteRenderBounds` 368: il di più finiva **sopra il blocco
+> successivo**, e le altezze di pagina tornavano tutte. La causa era la variante —
+> `CTA-on-title=false` (col bottone) dove il kit dà il titolo-link e nessun bottone.
+
+> **Un override di pagina sopravvive alla correzione del main, e lo fa in silenzio.** Le 32
+> istanze di `Card/picture/stretch` portavano un `fills` con una terza fotografia:
+> correggere il main non ne muoveva nessuna. *Prima di dichiarare risolto un difetto di
+> vernice sul main, conta quante istanze lo sovrascrivono.*
+
+Fatti del kit da non ri-derivare: `.panel-cards .panel-wrap` è **16 a xs e 24 da sm** — il
+`padding-left: 104` di `.panel-cards-default-icon` è `24 + icona 64 + gap 16`, quindi in
+Figma lo fanno l'icona e l'`itemSpacing`, non il padding; `.panel-cards-default-icon` è
+`mode-xs-center mode-sm-center`, cioè icona in alto centrata fino a 991 e a sinistra da md;
+`cards-picture-stretch-02.html` sceglie `02a` a xs **e a lg** e `02b` fra 768 e 1199 (il
+`<img src>` di fallback è `02a`).

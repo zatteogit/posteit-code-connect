@@ -213,8 +213,7 @@ E le larghezze: i tre blocchi `col-md-10 col-md-push-1` avevano lo scostamento a
    indossa lo stile dei bottoni (14/30 invece di 14/20). 35 istanze, su schermate chiuse.
 4. **Debito di property**: `pill-showcase` ha ora **sei** property `Corpo`, una per
    variante — è il costo noto di `createSlot()`, che genera un id nuovo a ogni chiamata.
-5. Il **cancello visivo** (affiancamento a scala 1) non è ancora stato eseguito su
-   `brand`: le altezze sono chiuse, la resa no.
+5. ~~Il cancello visivo non è ancora stato eseguito~~ **ESEGUITO, §11.**
 
 ## 10. Due trappole di misura pagate a fine giro
 
@@ -231,3 +230,77 @@ E le larghezze: i tre blocchi `col-md-10 col-md-push-1` avevano lo scostamento a
 > legittimo, ricucire due risposte a mano no* — in una forma che vale la pena aggiungere:
 > **il confronto col totale rende il taglio a mano sicuro**, perché una riga dimenticata
 > non passa.
+
+## 11. Il cancello visivo: sei difetti, e le 196 altezze non si muovono di un centesimo
+
+Diff a blocchi 8×8 contro il kit renderizzato alla stessa larghezza:
+**21,1 / 14,1 / 13,6 / 11,7 %** (a lg si parte da 17,3). Checksum delle 196 altezze
+**521.911,931 prima e dopo**: *ogni difetto di questo paragrafo era invisibile al cancello
+numerico.*
+
+### La card che dichiarava 145 e ne conteneva 336
+
+Le tre card di «Servizi online utili» erano montate su **`CTA-on-title=false`** — la variante
+col bottone — dove il kit dà `<h3><a class="stretched-link">Paga<icona></a></h3>`, cioè **il
+titolo È il link e il bottone non esiste**. È la stessa diagnosi già fatta su
+`cerca-risultati`, con lo stesso set, dal lato opposto.
+
+> **La scatola era giusta e il contenuto usciva dal fondo.** L'istanza dichiarava 145 (il
+> valore del kit) con dentro un `wrap` da **336**: `absoluteRenderBounds` 368. Non ritagliava
+> nessuno, quindi il di più finiva **sopra il blocco successivo** — e le altezze di pagina
+> tornavano tutte. *Una scatola incoerente coi propri figli è sempre un ritaglio che aspetta,
+> e quando non ritaglia nessuno è un contenuto che si sovrappone.*
+
+E il padding: `Card/simple/icon` aveva **16 letterale su tutte e dodici le varianti**, dove il
+kit dà **16 a xs e 24 da sm** (misurato su `brand` e su `cerca-risultati`: `.panel-wrap`
+`16/112/16/16` a 414, `24/112/24/24` a 1334). Legato a
+`component/card/default/panel-padding`, che esisteva già. Il `padding-left: 104` del kit non
+è padding: è `24 + icona 64 + gap 16`, e in Figma lo fanno l'icona e l'`itemSpacing`.
+
+> **`doEqualize` arrotonda per ECCESSO.** `utilita.js:317` fa
+> `Math.ceil(getBoundingClientRect().height)` e scrive il massimo come `min-height`: il kit
+> rende **249 · 169 · 145** dove l'altezza naturale è 248,55 · 168,55 · 144,55. In Figma
+> l'auto-layout somma esatto, quindi ogni gruppo equalizzato è fino a 1px più corto — **per
+> costruzione**. Riprodotto con `minHeight` sulle card, che è letteralmente ciò che il kit
+> scrive: blocco a **357 · 293 · 275**, il kit alla cifra.
+
+### Il nome del file non identifica l'asset: la CARTELLA fa parte dell'identità
+
+Le due card di `content-main` dipingevano **una coppia col portatile** dove il kit ha una
+**carta Postepay su fondo giallo**. L'immagine non era un segnaposto: veniva dalla scheda
+`cards-detailed-bg-01a@2x` della page `Asset`, che è **`bancoposta/`**. Il kit di `brand` usa
+`postepay/cards-detailed-bg-01a.jpg` — stesso nome, altra cartella, altra fotografia (nel kit
+lo stesso nome esiste in `postepay/`, `bancoposta/` e `generic/`).
+
+Caricati i due file veri (`upload_assets`), aggiunte due schede alla page `Asset` col
+**percorso nel nome** e rinominate le due preesistenti in `bancoposta/…`. È la forma peggiore
+del difetto già descritto: *un buco tappato con un'illustrazione vera ma di un altro asset* —
+qui aggravata dal fatto che a sbagliare era il **catalogo**, non il consumatore.
+
+### Un override di pagina che sopravvive alla correzione del main
+
+Le 32 istanze di `Card/picture/stretch` (16 su `brand`, 16 su `home`) portavano un
+**override di `fills`** con una terza fotografia: correggere il main non le muoveva. Rimesse
+tutte e 32 sull'asset del kit — `generic/cards-picture-02a.jpg` a xs e lg, `-02b.jpg` fra 768
+e 1199, che è la partizione del `<picture>` (`max-width: 767` → 02a, `max-width: 1199` → 02b,
+`<img src>` → 02a).
+
+### Il resto, che è contenuto
+
+- le due card di `content-main`: titolo **«Poste Lorem ipsum»**, le tre voci vere della
+  `list-check` (senza `meta`, che il kit non ha), lo spec prezzo da `type=value` a
+  **`type=word` `color=accent`** — cioè `price-value-text` + `text-emphasis` — con «Gratuita»
+  e «fino al 31/12/2023», e i bottoni «Spedisci online» / «Scopri di più»;
+- le 16 card picture: etichetta **«Lorem ipsum eius»** al posto di «Button», corretta sul
+  **main**, quindi valida anche per `home` che usa lo stesso include.
+
+### Residui dichiarati
+
+1. Il **marchio Postepay**: il kit rende `logo-postepay-brand.png`, la library ha un vettore
+   con un disegno diverso (corsivo). Stessa classe già dichiarata per il marchio della navbar.
+2. Le tre **icone dei `.keybtn`** e la voce `Invio pacchi` del carosello: il kit usa
+   `ico-generic-risparmio` (monete verdi), la library ha solo un salvadanaio arancione.
+   Equivalenza dichiarata nel nome dei nodi e in `SEGNALAZIONE-LIBRARY.md` §9.
+3. I **link dentro il testo** (`homepage poste.it`, `non consectetur nibh interdum`) e il
+   grassetto di `Pellentesque quis`: sono stili di intervallo dentro un TEXT, e la loro
+   scrittura è la trappola già documentata (`textRangeFills`).

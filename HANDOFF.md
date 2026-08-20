@@ -64,8 +64,15 @@ chiede.
   da' 14/20 — e `component/carousel/servizio/label` esiste gia' e non lo consuma nessuno.
   35 istanze, su schermate chiuse: si misura prima.
 
-E il **cancello visivo su `brand`** non e' stato eseguito: le altezze sono chiuse, la resa
-no.
+**Il cancello visivo su `brand` e' stato eseguito** (20/08): diff a blocchi
+**21,1 / 14,1 / 13,6 / 11,7 %**, e le 196 altezze **a checksum invariato** — sei difetti,
+nessuno visibile a una misura. Il piu' grosso: le card di «Servizi online utili»
+dichiaravano 145 con dentro 336 (variante `CTA-on-title=false` dove il kit da' il
+titolo-link), e le due card di `content-main` dipingevano l'omonimo di **un'altra cartella**
+(`bancoposta/cards-detailed-bg-01a` invece di `postepay/`). Dettaglio in
+`scratchpad/schermata-brand.md` §11; residui dichiarati li' (marchio Postepay, icona
+`ico-generic-risparmio` — `SEGNALAZIONE-LIBRARY.md` §9 — e gli stili di intervallo dentro i
+TEXT).
 
 ---
 
