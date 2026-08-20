@@ -336,3 +336,32 @@ interna è congelata (il `wrap` resta 274 con la card a 364) e non riflette la l
 `layoutSizingHorizontal = 'FILL'` sul wrap **collassa la card a 1 px di larghezza e 5553 di
 altezza**, quindi la leva non è quella. È il prossimo lavoro del blocco, e vale
 +18 / +34 / −54 / +18.
+
+## 12. `cards-reactive-03`: la stessa struttura, e un'icona che si ridimensiona solo sulla main (20/08)
+
+Blocco 3 a **974 · 502 · 494 · 500**, il kit al pixel. Σ **423,93 → 383,55**; base
+536 328,0656, e la somma torna alla cifra con le sole due pagine attese in movimento.
+
+Stessa ricetta di `content-multiwrap-pattern` del blocco 9 (i due margini del primo e
+dell'ultimo `.content-wrap` come padding dello SLOT `Wrap`, l'8 dell'`h2`, il `margin-top`
+della `.row-space`), più la famiglia giusta: le card erano `Card/reactive/default` dove il
+markup dice `mode-center mode-icon` **senza** `panel-cards-basic`, cioè
+`Card/reactive/icon` variante **`mode=center`**.
+
+> **In una card `icon` non-basic i due padding verticali stanno su nodi diversi, e in Figma
+> erano sullo stesso.** Il kit: `margin-top: 24` sul `.picture-wrap` (che il
+> `.panel-wrap-pre` lascia uscire, quindi vale **24 a tutte le bande**) e `padding: 16/24`
+> sul `.panel-wrap` (che è `component/card/default/panel-padding`). In Figma il wrap esterno
+> portava 16/24 e il `panel-wrap` niente: a sm e md i due numeri coincidono e il totale
+> tornava **per caso**; a xs sono scambiati e la card usciva **260 contro 252**.
+
+> **Un'istanza dentro la struttura interna di un'altra istanza non si ridimensiona, e la
+> leva è la main.** Il `Badge-80x80` restava 80 sotto `resize()`, sotto
+> `layoutSizingVertical` e dopo lo `swapComponent`; nessun morsetto — è il no-op silenzioso
+> già noto. Portato a **64** sulla main di `mode=center`, che ha **due** consumatori
+> (`scheda-default` e `assistenza-recupero-credenziali`) — e i due includono **lo stesso
+> file**, `cards-reactive-03.html`, quindi la correzione è giusta per entrambi.
+> `assistenza-recupero-credenziali` è scesa da Σ 394 a **362** senza toccarla.
+
+Aggiunto alla page `Asset`, per cascata, `ico-generic-placeholder` (COMPONENT 64×64 dal
+`@2x` del kit).

@@ -6,10 +6,10 @@ assistenza-chiamaci	lg	1200	2839
 assistenza-chiamaci	md	1024	2833
 assistenza-chiamaci	sm	768	2589
 assistenza-chiamaci	xs	414	3117
-assistenza-recupero-credenziali	lg	1200	1104
-assistenza-recupero-credenziali	md	1024	1076
-assistenza-recupero-credenziali	sm	768	1025
-assistenza-recupero-credenziali	xs	414	1201
+assistenza-recupero-credenziali	lg	1200	1088.0
+assistenza-recupero-credenziali	md	1024	1060.0
+assistenza-recupero-credenziali	sm	768	1009.0
+assistenza-recupero-credenziali	xs	414	1185.0
 cerca	lg	1200	1718
 cerca	md	1024	1730
 cerca	sm	768	1542
@@ -150,10 +150,10 @@ b05 · Concept B (Base)	lg	1334	1946
 b05 · Concept B (Base)	md	1024	1919.1875
 b05 · Concept B (Base)	sm	768	1697
 b05 · Concept B (Base)	xs	414	2039
-scheda-default · Scheda prodotto	lg	1334	10499.1406
-scheda-default · Scheda prodotto	md	1024	10528.6641
-scheda-default · Scheda prodotto	sm	768	11041.0967
-scheda-default · Scheda prodotto	xs	414	16014.1709
+scheda-default · Scheda prodotto	lg	1334	10488.0
+scheda-default · Scheda prodotto	md	1024	10465.7773
+scheda-default · Scheda prodotto	sm	768	10981.6904
+scheda-default · Scheda prodotto	xs	414	16187.9844
 approfondimento · Approfondimento	lg	1334	2338
 approfondimento · Approfondimento	md	1024	2297.1875
 approfondimento · Approfondimento	sm	768	2115
