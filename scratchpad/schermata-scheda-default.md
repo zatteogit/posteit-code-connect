@@ -461,3 +461,51 @@ con vincoli MIN/MIN · `paddingTop: 8` su `Txt + CTA` · stile `body/small/regul
 Il testo era ancora quello di default della main («Messaggio, con bottone, utilizzando
 col-xs-12…»): sostituito con quello del kit, col primo pezzo sottolineato e `#0047BB` —
 ed è **il numero di righe** (3 · 2 · 2 · 1) a chiudere le quattro bande, non l'altezza.
+
+## §16 — il blocco 9 (11 card comparison): il morsetto, e il main che nessuno guardava (20/08)
+
+`scheda-default` **Σ 132 → 20** (+14 / −2 / −2 / −2). Le altre 192 bande ferme alla cifra.
+
+> **La card non era alta 855: era LARGA 272 con un morsetto.** `minWidth`/`maxWidth = 274` su
+> tutte e 44 le istanze, e `overriddenFields` non li elenca — la card *sembrava* congelata in
+> altezza mentre in realtà huggava al testo di una larghezza sbagliata. Il kit dà alla card la
+> larghezza della **slide** (321 · 348 · 298 · 364), che è anche la larghezza del `slick-track`
+> in Figma: il numero giusto era già lì accanto, nel fratello. Tolto il morsetto
+> (`c.maxWidth = null` — si scrive, perché il contenuto è **autorato di pagina**) e messa la
+> larghezza della traccia, il difetto è cambiato natura: da «altezza sbagliata» a «contenuto
+> mancante», che è tutt'altro lavoro.
+
+Fatti del kit da non ri-derivare (`cards-comparison-01.html`, misurati su 4 larghezze):
+card = **2 (bordo) + 195 (picture) + panel-wrap**, con `panel-wrap` padding **16 a xs, 24 da sm**
+(`component/card/default/panel-padding`, esisteva e non era legato); `heading` = h3 30 + mb 8 +
+p (48·48·72·48) + mb 8 = **94 · 94 · 118 · 94**; `.list-check` **5 voci**, 184 a tutte le bande
+(la prima va a capo: 56 + 32×4); **un solo bottone**, `.btn.btn-responsive.btn-primary`
+(36 a xs·sm, 52 da md); `.panel-body > .row` = **490 · 466 · 530 · 482**.
+
+Correzioni sulla main `Card/comparison/default` (389:2257), condivisa con `a02`:
+padding legato al token per modo · `heading` gap 8 → **0** (il kit ha *un* margine, non due) ·
+i testi del kit al posto dei Lorem ipsum · `responsive=true` sul `button-group` · secondo
+bottone spento.
+
+> **Un `resetOverrides()` su un'istanza annidata può essere la correzione, non la scorciatoia.**
+> La `List/Default` dentro ogni card portava **2 voci col `meta` acceso** che nessuno aveva
+> chiesto: erano override d'istanza che scavalcavano lo slot della main. Resettandoli entrano le
+> 5 voci del kit e la lista esce **184**, cioè la `ul` del kit al pixel. Il segnale che l'ha
+> nominato è che gli id dei figli ereditati **non corrispondevano** a quelli dello slot della
+> main — due popolazioni diverse dietro la stessa apparenza.
+
+> **La stessa correzione sulla main arriva a una banda e non alle altre.** Il secondo bottone
+> spento sulla main è arrivato alle card di `xs` e `sm` e **non** a quelle di `md` e `lg`, che lo
+> tenevano acceso per override: a md valeva **+52** (il gruppo andava a capo). *Dopo una
+> correzione sulla main, la verifica non è «l'ho scritta»: è leggere tutte e quattro le bande.*
+
+**Residuo dichiarato**: **−2 a sm · md · lg** e **+6 a xs** sulla card (`content` 638/622/710/638
+contro 632/624/712/640), più i **+4,01 ×2** dei due blocchi campagna a xs — che sono il
+`margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
+`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+quelle.
+
+⚠ **`a02` non si è mossa di un pixel** pur condividendo `cards-comparison-01`: le sue card sono
+modellate in un altro modo. È la prima verifica del nuovo ordine per grappolo, e dice che la
+parentela *del kit* non implica la parentela *in Figma* — il grappolo indica dove guardare, non
+cosa è già condiviso.
