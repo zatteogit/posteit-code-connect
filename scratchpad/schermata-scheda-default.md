@@ -284,3 +284,25 @@ cioè **16 · 8 · 8 · 8**. L'`h2.content-heading` ha `margin: 24 0 8` e la sua
 **contiene** (68 a xs·sm·md, 74 a lg dove il titolo è 42 per la regola *pop cross*, che non
 è condizionata a `.display-pop`); il distacco fino alla riga di card è il `margin-top` di
 `.row-space`, cioè `component/main/row-space/margin-top` legato all'`itemSpacing` dello slot.
+
+## 10. Le quattro `cards-picture`: stesso difetto, stessa forma (20/08)
+
+Blocco 15 a **1680 · 914 · 539 · 545**, il kit al pixel. Σ **1 359,93 → 931,93**; base
+535 843,6858, le altre 192 bande identiche alla cifra.
+
+Difetto gemello del blocco 13, e la ricetta è la stessa: contenuto del kit (titolo, il
+paragrafo vero, **un solo** `.btn-xs` al posto dei due `Size=default` di default) e la card
+esce **415 a lg** al primo colpo, con `wrap` 218 spartito 38 · 80 · 52 come il kit.
+
+La riga è un `WRAP` con `counterAxisSpacing` = il `margin-bottom` della card
+(**16 a xs, 24 da sm**) e `paddingBottom 0`, perché il margine negativo della `.row-fix`
+mangia esattamente quello dell'ultima riga di celle. Soglia di wrap per banda —
+`minWidth` **360 · 348 · 211 · 267** — perché anche qui l'intervallo che darebbe 2 celle a
+sm e 4 a md è vuoto.
+
+> **Il totale giusto va scomposto anche quando torna.** A xs la card è uscita 383 come il
+> kit *senza* che io toccassi il piede, e la tentazione era fermarsi lì. Scomposta:
+> 38 · 56 · 60 contro 30+8 · 56 · 60 del kit — combacia parte per parte, e i 60 del piede a
+> xs vengono da `component/button/group/margin` (8 a xs, 0 da sm) che il componente porta
+> già. Se non avessi guardato, avrei archiviato come «giusto» un numero che poteva essere
+> giusto per compensazione.
