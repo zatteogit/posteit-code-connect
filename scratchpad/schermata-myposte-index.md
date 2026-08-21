@@ -144,17 +144,58 @@ qui esce e collassa col `row-space`, mentre gli 8 da modellare sono quelli del `
 > sm e md, zero a xs e lg. *Un padding messo un livello troppo su è invisibile esattamente
 > nella banda in cui le colonne non convivono.*
 
-## 5. Stato
+## 5. Il carosello «Potrebbe interessarti»: 608 · 624 · 640 · 646
+
+Il kit ne fa un `slick-h-scroll-items` con **quattro** slide `Card/picture` che ritaglia alla
+finestra; Figma ne faceva una griglia di **tre** card che a xs impilava. Ricostruito con la
+ricetta che il file usa già sul carosello Notizie di `home` — `row row-space` verticale con
+**gap 15** (che è il `padding-bottom` della `.slick-list`), dentro una **pista orizzontale che
+ritaglia**, e sotto i `slick-dots`. Contributi del kit alla cifra alle quattro bande.
+
+> **Prima di inventare un modello per un carosello, cerca il carosello che il file ha già
+> modellato.** La ricetta di `home` porta con sé il numero che non avrei indovinato: i 15px fra
+> pista e puntini non sono una spaziatura di design, sono il `padding-bottom: 15px` della
+> `.slick-list` del vendor.
+
+**E il difetto grosso non era della pagina: era della main `Card/picture`.** Lo slot `Bottoni`
+del suo `button-group` mostrava **i due bottoni di default ereditati** e il primo a
+`Size=default` (52) dove il kit dà un solo `.btn.btn-xs` (36). Censimento prima di scrivere:
+**88 istanze di pagina su 88 lo sovrascrivevano già** (`1 bottone, size=xs`), 125 istanze di
+board no, e sui frame di pagina l'unica consumatrice non allineata era `myposte-index`.
+
+> **Quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non è una scelta
+> editoriale: è la firma di una main sbagliata.** Il censimento che decide non conta le istanze,
+> conta **quante di esse dicono la stessa cosa contro il main** — 88 su 88.
+
+> **E il `paddingBottom` andava LEGATO, non azzerato.** L'avevo messo a `0` letterale perché a lg
+> il kit dà 52: `landing` e `premium` a xs sono scese di 80 ciascuna. Il valore giusto è
+> `component/button/group/margin` — 8 a xs, 0 da sm, cioè il `margin-bottom` del `.btn-container`
+> (`core.css:12744`). Legandolo, le due schermate non solo sono tornate al loro numero: sono
+> andate **a delta 0 contro il kit**, dove prima stavano a +8. *Un residuo di 8px su due
+> schermate chiuse si è chiuso da sé nel momento in cui il token ha preso il posto del
+> letterale.*
+
+## 6. Stato
 
 | banda | kit | Figma | delta |
 |---|---|---|---|
-| xs | 5411,64 | 6044,64 | **+633** |
-| sm | 4598,64 | 5235,64 | **+637** |
-| md | 4280,64 | 4081,64 | **−199** |
-| lg | 4304,64 | 4065,64 | **−239** |
+| xs | 5411,64 | 5221,64 | **−190** |
+| sm | 4598,64 | 4779,64 | **+181** |
+| md | 4280,64 | 4028,64 | **−252** |
+| lg | 4304,64 | 4072,64 | **−232** |
 
-La scomposizione per blocco torna alla cifra col delta di pagina a tutte e quattro le bande.
-Il blocco dominante è ora **«Potrebbe interessarti»** (+823 / +456 / +53 / −7): nel kit è un
-**carosello** `slick-h-scroll-items` con **quattro** slide `Card/picture` (321·348·298·364 ×
-383·391) che ritaglia alla finestra, in Figma è una griglia di **tre** card che a xs impila.
-È la stessa classe di difetto già chiusa su `home`.
+Σ **5002 → 855**. Due blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
+delta di pagina a tutte e quattro le bande. I residui per blocco:
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| abstract | −16 | −24 | −30 | −8 |
+| Operazioni veloci | −24 | −16 | −16 | −16 |
+| Le tue attività | −45 | −35 | −19 | −43 |
+| In evidenza | −13 | **+170** | −45 | −23 |
+| Il tuo patrimonio | −56 | −56 | −64 | −64 |
+| Il mondo Poste | **0** | **0** | **0** | **0** |
+| Per i dipendenti | −56 | +60 | −40 | −40 |
+| Potrebbe interessarti | **0** | **0** | **0** | **0** |
+| Aiutaci a migliorare | −40 | −58 | −58 | −58 |
+| Profilo finanziario | +60 | +140 | +20 | +20 |
