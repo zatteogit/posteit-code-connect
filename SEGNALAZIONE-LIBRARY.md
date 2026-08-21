@@ -248,3 +248,26 @@ viola — cioè un'illustrazione **vera, remota e pubblicata**, che passa ogni c
 legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.md`: *il caso
 peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
 un'illustrazione vera ma di un altro asset.*
+
+## §10 — `ico-consulente`, il cerchio giallo che la library non ha (21/08)
+
+`.pattern/card/appointment/consultant` (card «Con il tuo consulente» di `appuntamenti-home`)
+usa `ico-consulente.png` / `@2x`, **102×102**, reso a **56×56** dentro
+`span.abs.abs-top.abs-right`.
+
+Il soggetto **c'è ed è esatto**: `Badge-80x80/Info/Consulente` sulla library illustrazioni è
+lo stesso busto. A mancare è **il fondo**: il kit ha il cerchio **giallo**, e il set espone
+`BG Color = Default · Grigio · Rosso · Verde · Viola` — **nessun giallo**.
+
+| kit | equivalente montato | perché |
+|---|---|---|
+| `ico-consulente` (busto su cerchio giallo) | `Badge-80x80/Info/Consulente · BG Color=Default` | soggetto identico, fondo lilla: è l'unica differenza, e il giallo non è offerto |
+
+Scelta dichiarata nel nome del nodo
+(`ico-consulente → Badge-80x80/Info/Consulente BG=Default (equivalente di libreria)`) e nella
+descrizione del main, così è auditabile e si cambia in un click il giorno in cui il giallo
+arriva.
+
+> **Richiesta alla library**: aggiungere il valore `Giallo` al `BG Color` di
+> `Badge-80x80/Info/Consulente` — non un'illustrazione nuova, un modo in più su un set che
+> esiste già. È la forma più economica in cui questo buco si può chiudere.
