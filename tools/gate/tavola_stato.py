@@ -44,7 +44,7 @@ CHIUSE = {
 # il simbolo muto. Deve anche coincidere con la tavola sul canvas, che e' rigenerata
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
-IN_CORSO = set()
+IN_CORSO = {'myposte-index'}
 # ⚠ chiuse SUI NUMERI ma col cancello visivo EREDITATO dalla gemella invece che
 # eseguito: `premium` si e' appoggiata al gate di `landing` (otto blocchi su dieci
 # in comune) e `conti` a quello di `carte`. Ereditare un gate non e' eseguirlo —

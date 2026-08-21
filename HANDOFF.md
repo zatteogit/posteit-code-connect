@@ -1,5 +1,72 @@
 # Passaggio di consegne
 
+## Stato al 21/08 (secondo giro) — `myposte-index` IN CORSO: Σ 5002 → 727
+
+**Base**: 200 frame, checksum **548.862,6792**. **30 schermate chiuse su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo   # ⚠ SEMPRE con --grappolo (direttiva 20/08)
+    python3 tools/gate/tavola_stato.py            # e si incollano le 4 colonne nella tavola Figma
+
+Diario: [`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+Delta di pagina **−134 / +237 / −188 / −168**; **tre blocchi su dieci a delta 0** e la
+scomposizione che torna alla cifra col delta di pagina a tutte e quattro le bande.
+
+### Che cosa e' stato fatto
+
+1. **«Il mondo Poste» (era l'86 % del delta) a 1928 · 1654 · 1352 · 1358**, il contributo del
+   kit alla cifra: chiusa la riga delle dieci `Card/service`, l'equalizzazione delle etichette
+   del `box-summary`, il `.btn-container` che mancava sotto l'intestazione, e il
+   `margin-bottom` dell'`h2` spostato sulla colonna che lo trattiene.
+2. **«Potrebbe interessarti» a 608 · 624 · 640 · 646**: era una griglia di tre card che a xs
+   impilava, il kit e' un carosello di **quattro** slide che ritaglia. Ricostruito con la
+   ricetta gia' usata sul carosello Notizie di `home`.
+3. **La main `Card/picture` corretta al tier giusto**: mostrava i **due bottoni ereditati**
+   dallo slot e `Size=default` dove il kit da' un solo `.btn-xs`. Censimento prima di
+   scrivere: **88 istanze di pagina su 88 lo sovrascrivevano gia'**.
+4. **«Il tuo patrimonio» a 221,64 · 173,64 · 189,64 · 195,64**: mancavano quattro margini
+   adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`). Ricostruito l'albero
+   del kit, un frame per margine, ognuno col suo token.
+
+### Aperte su `myposte-index` (misurate, NON eseguite) — §8 del diario
+
+- **«In evidenza»** (−13 / **+170** / −45 / −23): terzo carosello della pagina, **tre** slide
+  (414 · 744 · 482 · 582) alte 363 · 188 · 210 · 188, senza puntini. Figma ne ha due, in una
+  riga che non ritaglia. Le card 2 e 3 sono **`Card/bg/config-01-stretch`**, che esiste gia' e
+  porta in descrizione l'ancora di *questa* pagina.
+- **«Aiutaci a migliorare»** (−40 / −58 ×3): dentro c'e' un'istanza di **`media-wizard`**, che
+  nel markup della pagina **non compare** — stesso difetto gia' chiuso su `cerca-spedizioni`.
+  L'illustrazione e' `ico-cloud-online.png`, assente dalla library: per la cascata degli asset
+  va aggiunta alla page `Asset`.
+- Restano `abstract`, `Operazioni veloci`, `Le tue attivita'`, `Per i dipendenti`,
+  `Profilo finanziario`.
+
+### Aperte, di sistema
+
+1. **`absoluteBoundingBox` sul frame di pagina NON scioglie una scatola stantia piu' in
+   basso.** Il dump ha riportato `myposte-index — lg` a 4202,28 con dentro 163,64 di
+   contenuto; leggere i discendenti (o il round-trip del `primaryAxisSizingMode` sulla catena)
+   lo rimette a 4136,64. Il dump della base ora **scende di qualche livello in ogni frame**
+   prima di leggerlo; `tools/gate/dump_altezze.js` va allineato.
+2. **`layoutSizingHorizontal` e' un no-op silenzioso su un nodo invisibile**, e il giro
+   accendi-scrivi-rispegni lascia la scatola alla misura ACCESA (si scioglie sulla main col
+   `resize()` a un valore diverso).
+3. Restano le voci del 21/08 mattina: `bacheca-messaggio` con l'hero senza titolo; la guardia
+   delle immagini che non copre i `background-image` (gia' dichiarata in
+   `tools/gate/misura_forma.mjs`); la didascalia «12 asset» della page `Asset` che ne ha 26.
+4. E le tre del 20/08: lo slot di `button-group/default` a `HUG` (685 istanze), `has border`
+   da cablare su `advantage-detail-spec/contenitore`, i portatori di illustrazione che sono
+   FRAME con un fill invece di istanze del catalogo.
+
+### Il prossimo lavoro
+
+Finire `myposte-index` partendo da **«In evidenza»** e **«Aiutaci a migliorare»**, che valgono
+insieme piu' della meta' del residuo, poi il cancello visivo.
+
+⚠ Prima di riaprirla, **rigenerare la base**: e' il primo passo del giro, e il file vivo ha
+piu' di un autore.
+
 ## Stato al 21/08 — `profilo` CHIUSA, trentesima; apre la fascia POST LOGIN
 
 **Base**: 200 frame, checksum **544.113,6788**, rigenerata dal file vivo a inizio giro

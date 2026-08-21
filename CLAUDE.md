@@ -5568,3 +5568,71 @@ ricomincia a dire la verità*, e il dato è già mezza diagnosi per il suo giro.
 e il secondo gradino della cascata bastava. E la didascalia di «Illustrazioni, mappe e UI» dichiara
 **12 asset** dove la griglia ne ha **26** — conteggio già stale prima di questo giro, lasciato
 com'è per non aggiungere un secondo numero non verificato.
+
+## Un no-op che dipende dalla visibilità, e una main che 88 consumatori smentivano (21/08)
+
+Giro su `myposte-index` (fascia post login): Σ **5002 → 727**, tre blocchi su dieci a delta 0,
+**30 schermate chiuse tutte ferme**. Diario in
+[`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+
+> **`layoutSizingHorizontal` scritto su un nodo INVISIBILE è un no-op silenzioso.** Non
+> solleva, non cambia niente, e la rilettura nella stessa chiamata riporta il valore vecchio.
+> Si aggiunge alla lista dei no-op (`resize` dentro la struttura interna di un'istanza,
+> `layoutMode` su un figlio d'istanza), ma con un discriminante nuovo: non è *dove* sta il
+> nodo, è **se renderizza**. Figma non impagina ciò che non vede — vale per le scritture di
+> layout come per le letture di geometria.
+
+> **E il rimedio ovvio ha un corollario costoso: accendere, scrivere e rispegnere lascia la
+> scatola alla misura ACCESA.** Le due main di `Card/service` sono rimaste 214 col corpo
+> spento (dovevano essere 114) e le dieci istanze con loro. Nessuna delle tre leve solite
+> (round-trip del sizing, `visible` off/on, giro della property) la scioglie **sull'istanza**:
+> si scioglie **sulla main**, con `resize()` a un valore *diverso* seguito dal ritorno ad
+> `AUTO`, e da lì scende a tutte.
+
+> **Quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non è una scelta
+> editoriale: è la firma di una main sbagliata.** Lo slot `Bottoni` di `Card/picture` mostrava
+> i **due bottoni di default ereditati** e il primo a `Size=default` dove il kit dà un solo
+> `.btn.btn-xs`. Il censimento che decide non conta le istanze, conta **quante dicono la stessa
+> cosa contro il main**: 88 istanze di pagina su 88 (`1 bottone, size=xs`), e sui frame di
+> pagina l'unica consumatrice non allineata era la schermata che stavo aprendo.
+
+> **Un valore che il kit fa variare col breakpoint va LEGATO, non scelto sulla banda che stai
+> guardando.** Avevo messo il `paddingBottom` del gruppo a `0` letterale perché a lg il kit dà
+> 52: `landing` e `premium` a xs sono scese di 80 ciascuna (10 card × 8) e due schermate chiuse
+> sono uscite dal loro numero. Il portatore è `component/button/group/margin` — 8 a xs, 0 da
+> sm, il `margin-bottom` del `.btn-container` (`core.css:12744`).
+
+> ⚠ **E su quello mi sono auto-smentito nello stesso giro**: avevo scritto che il legame le
+> aveva portate «a delta 0 dove prima stavano a +8». Il +8 veniva dal **diario** di `landing`
+> (11536,98), che è un numero vecchio; la **base** diceva 11528,98, cioè già esatto. Il legame
+> non ha migliorato niente: ha rimesso a posto ciò che il letterale aveva rotto. *Un confronto
+> si fa contro la base rigenerata, mai contro il numero che ci si ricorda.*
+
+> **`absoluteBoundingBox` sul frame di pagina non scioglie una scatola stantia più in basso.**
+> Forza il ricalcolo del nodo che interroghi, non di un discendente: il padre allora somma un
+> numero vecchio **senza fallire**. `myposte-index — lg` è uscita 4202,28 con dentro 163,64 di
+> contenuto; la lettura successiva, che era scesa nell'albero, ha detto 4136,64. `dump_altezze.js`
+> ora **scende di qualche livello in ogni frame** prima di leggerlo. È la terza forma dello
+> stesso difetto (dopo `n.height` stantio e i frame di pagina `FIXED`), e la firma è sempre la
+> stessa: *un contenitore che dichiara un numero che i suoi figli non fanno.*
+
+> **Prima di inventare un modello per un carosello, cerca il carosello che il file ha già
+> modellato.** La ricetta di `home` (`row row-space` verticale con **gap 15**, pista orizzontale
+> che ritaglia, `slick-dots`) porta con sé il numero che non avrei indovinato: i 15px fra pista
+> e puntini non sono una spaziatura di design, sono il `padding-bottom: 15px` della `.slick-list`
+> del vendor.
+
+> **Un margine per frame, e ogni frame porta il suo token.** In «Il tuo patrimonio» mancavano
+> quattro margini adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`): la
+> tentazione era un solo `paddingTop` da 32 o 40, cioè un numero composto che nessun token può
+> portare e che chi lo rilegge non sa scomporre. Due frame — la `.row-space` e la colonna col
+> `my-3` — sono esattamente l'albero del kit, e ognuno tiene un legame vero.
+
+**Fatti del kit da non ri-derivare** (`myposte/index.shtml`): `.panel-cards-service` compare su
+una pagina sola, dieci volte, raggio **12**, `min-height: 168` da sm; il `box-summary` ha **uno o
+due** `.form-group` e «due campi» **non si deduce dall'altezza** (con etichette a una riga il box
+misura 88 come a un campo solo); `equalizeCycle('.equalize-wrap', '.obj-wrap')` con
+`equalize-forced` pareggia le etichette **anche a xs**, e in Figma è `FILL` verticale sul campo
+corto con l'alto lasciato `HUG`. I tre caroselli della pagina hanno slide 345·372·322·388
+(«Potrebbe interessarti», 4 slide, 2 puntini da sm e 4 a xs) e 414·744·482·582 («In evidenza»,
+3 slide, nessun puntino).

@@ -18,6 +18,15 @@
 //   2) salva il TSV in `scratchpad/ciclo-schermate/grezzo/figma.tsv`
 //   3) python3 tools/gate/monta_altezze.py
 
+// ⚠ E `absoluteBoundingBox` SUL FRAME DI PAGINA NON BASTA (trovato il 21/08 su
+// `myposte-index`). Forza il ricalcolo del nodo che interroghi, non di un
+// discendente la cui scatola e' stantia: il padre allora somma un numero vecchio
+// senza fallire — la pagina e' uscita 4202,28 con dentro 163,64 di contenuto, e la
+// lettura successiva, che era scesa nell'albero, ha detto 4136,64. Rimedio: prima
+// di leggere il frame si SCENDE (bastano un po' di livelli e i primi figli), che e'
+// cio' che chiede il layout dei discendenti. Il totale resta la guardia che lo
+// verifica.
+
 const page = await figma.getNodeByIdAsync('11039:77203');
 await figma.setCurrentPageAsync(page);
 
@@ -53,6 +62,23 @@ const frames = [];
 // misura non era imprecisa: misurava la scatola invece del contenuto, cioe'
 // esattamente il difetto gia' pagato sul blocco 2 di `landing`. Il rilevatore
 // e' la differenza fra il frame e il suo unico figlio, e costa una riga.
+// il giro che scioglie la geometria stantia: si tocca l'abb dei discendenti prima
+// di leggere quello del frame (v. la nota in testa)
+for (const f of frames) {
+  const q = [f]; let d = 0;
+  while (q.length && d < 400) {
+    const x = q.shift(); d++;
+    void x.absoluteBoundingBox;
+    if (x.children && x.children.length && d < 60) for (const c of x.children.slice(0, 3)) q.push(c);
+  }
+}
+righe.length = 0;
+for (const f of frames) {
+  const m = /^(.*) — (xs|sm|md|lg)$/.exec(f.name);
+  const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
+  righe.push(m[1] + '\t' + m[2] + '\t' + f.width + '\t' + (Math.round(h * 10000) / 10000));
+}
+
 const sbordi = [];
 for (const f of frames) {
   const fig = (f.children && f.children[0] && f.children[0].absoluteBoundingBox)
