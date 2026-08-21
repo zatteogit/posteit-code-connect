@@ -18,7 +18,7 @@ pagina su tutte e quattro le bande). Il quadro:
 | **Il mondo Poste** | **−1780** | **−1558** | **−1248** | **−1248** |
 | Per i dipendenti | −56 | +60 | −40 | −40 |
 | Potrebbe interessarti | **+823** | +456 | +53 | −7 |
-| Aiutaci a migliorare | −40 | −58 | −58 | −58 |
+| Aiutaci a migliorare | **0** | **0** | **0** | **0** |
 | Profilo finanziario | +60 | +140 | +20 | +20 |
 
 **«Il mondo Poste» da solo vale l'86 % del delta a lg**, e la causa era dichiarata: una nota
@@ -203,16 +203,44 @@ il contributo del kit alla cifra.
 > somma un numero vecchio senza fallire.* Il dump della base ora scende di qualche livello in
 > ogni frame prima di leggerlo, e il totale è la guardia che lo verifica.
 
-## 7. Stato
+## 7. «Aiutaci a migliorare»: il `media-wizard` che non sta nel markup, seconda volta
+
+Delta −40 / −58 / −58 / −58, chiuso a **384 · 272 · 280 · 280**, il contributo del kit alla
+cifra. Dentro la pillola c'era un'istanza di **`media-wizard`**, che nel markup di questa pagina
+**non compare** — è lo stesso difetto già chiuso su `cerca-spedizioni`, e la prova che decide non
+è il confronto visivo ma il fatto che la classe non c'è. Al suo posto l'albero del kit:
+`.row` con l'`h2` (36 + mb 8) e `.row.mt-4` (margin-top 24) con `col-sm-3` immagine e `col-sm-9`
+testo (`box-editable-area` 70 = h3 30 + 8 + p 24 + 8, poi `.btn-container.mt-2` da 52).
+
+> **La cascata degli asset si RILEGGE prima di dichiarare un buco.** Il diario di
+> `cerca-spedizioni` diceva che `ico-cloud-online` non è in library e va lasciato a segnaposto;
+> nel frattempo qualcuno l'ha **aggiunto alla page `Asset`** (200×120, con la didascalia «PNG del
+> kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale` e `-scrivi`. La regola prevede
+> esattamente questo secondo gradino, e qui bastava usarlo. *Una voce di segnalazione invecchia
+> come una voce di backlog: si ri-verifica prima di eseguirla.* (Da aggiornare in
+> `SEGNALAZIONE-LIBRARY.md` §7-bis.)
+
+> **`img-responsive` non è una scatola, è un tetto.** L'immagine è 200×120 naturali con
+> `max-width: 100%`: a sm e md la colonna è più stretta (149,47 e 164,31) e l'immagine **scala**
+> — 89,69 e 98,59 di altezza, che è ciò che rende la colonna sinistra più bassa di quella di
+> destra. Sono numeri del kit, non stime: ogni banda è un frame a sé e li porta espliciti.
+
+> ⚠ **`setProperties` che cambia una VARIANTE va da solo nella chiamata, e va RILETTO.** Scritti
+> `Size` e `Type` insieme, `Type` attecchisce e `Size` torna al default — senza errore. È la
+> forma speculare della trappola già scritta («cambiare una variante azzera le property di
+> testo»), e qui è costata due giri: il gruppo restava 68 invece di 52 su una banda su quattro,
+> cioè il difetto che passa inosservato perché *quasi* tutto è giusto.
+
+## 8. Stato
 
 | banda | kit | Figma | delta |
 |---|---|---|---|
-| xs | 5411,64 | 5277,64 | **−134** |
-| sm | 4598,64 | 4835,64 | **+237** |
-| md | 4280,64 | 4092,64 | **−188** |
-| lg | 4304,64 | 4136,64 | **−168** |
+| xs | 5411,64 | 5317,64 | **−94** |
+| sm | 4598,64 | 4893,64 | **+295** |
+| md | 4280,64 | 4150,64 | **−130** |
+| lg | 4304,64 | 4194,64 | **−110** |
 
-Σ **5002 → 727**, e le **30 schermate chiuse sono tutte ferme al loro numero**. **Tre** blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
+Σ **5002 → 629**, e le **30 schermate chiuse sono tutte ferme al loro numero**. **Quattro** blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
 delta di pagina a tutte e quattro le bande. I residui per blocco:
 
 | blocco | xs | sm | md | lg |
@@ -225,10 +253,10 @@ delta di pagina a tutte e quattro le bande. I residui per blocco:
 | Il mondo Poste | **0** | **0** | **0** | **0** |
 | Per i dipendenti | −56 | +60 | −40 | −40 |
 | Potrebbe interessarti | **0** | **0** | **0** | **0** |
-| Aiutaci a migliorare | −40 | −58 | −58 | −58 |
+| Aiutaci a migliorare | **0** | **0** | **0** | **0** |
 | Profilo finanziario | +60 | +140 | +20 | +20 |
 
-## 8. Le due voci nominate per il prossimo giro
+## 9. Le voci nominate per il prossimo giro
 
 - **«In evidenza» (−13 / +170 / −45 / −23)** è il terzo carosello della pagina
   (`slick-h-scroll-item-double-optdevice-fullspace`): **tre** slide larghe 414 · 744 · 482 · 582
@@ -238,11 +266,8 @@ delta di pagina a tutte e quattro le bande. I residui per blocco:
   seconda e la terza sono `panel-cards-bg mode-stretch bg-config-01`, cioè **`Card/bg/config-01-stretch`**,
   che esiste già e porta in descrizione l'ancora di *questa* pagina. Le tre sono equalizzate
   con `equalize-height-forced`, quindi alte uguali a tutte e quattro le bande.
-- **«Aiutaci a migliorare» (−40 / −58 / −58 / −58)** è la stessa pillola già corretta su
-  `cerca-spedizioni`: dentro c'è un'istanza di **`media-wizard`**, che nel markup di questa
-  pagina **non compare**. Il kit ha `.main-pills-wrap` → `.row` con `h2` (36 + mb 8) e
-  `.row.mt-4` (margin-top 24) con `col-sm-3` immagine 200×120 e `col-sm-9` testo
-  (`box-editable-area` h3 30 + 8 + p 24 + 8 = 70, poi `.btn-container.mt-2` da 52) → contenuto
-  **198**, pillola **248** a lg. L'illustrazione è `ico-cloud-online.png`, **assente dalla
-  library** (SEGNALAZIONE-LIBRARY §7-bis): per la cascata degli asset va aggiunta alla page
-  `Asset` e istanziata da lì.
+- ⚠ E una misura in più su **`Card/bg/config-01-stretch`**, presa aprendola: il suo `wrap` ha
+  `paddingRight 24` **oltre** alla colonna `img-wrap` da 240, mentre nel kit il 240 **è** il
+  `padding-right` (`padding: 24px 240px 24px 24px`). A 558 di larghezza il pannello di testo
+  esce quindi 270 contro i 292 del kit. La famiglia ha **zero istanze**, quindi si corregge sul
+  componente senza toccare nessun consumatore.

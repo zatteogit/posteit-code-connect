@@ -69,7 +69,7 @@ file.**
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
 | **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | 🔄 **equivalenti di libreria in uso dal 16/08** — v. §7 e §9 |
-| **`ico-cloud-online`** (200×120) | `cerca-spedizioni` | 🔄 **equivalente di libreria in uso dal 16/08** — v. §7-bis e §9 |
+| **`ico-cloud-online`** (200×120) | `cerca-spedizioni`, `myposte-index` | ✅ **nella page `Asset` dal 21/08** (200×120, «PNG del kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale`, `-scrivi`: la cascata degli asset è risolta al **secondo** gradino, non serve più l'equivalente. Resta aperta verso la library. — v. §7-bis e §9 |
 
 ---
 

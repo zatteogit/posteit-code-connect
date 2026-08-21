@@ -1,8 +1,8 @@
 # Passaggio di consegne
 
-## Stato al 21/08 (secondo giro) — `myposte-index` IN CORSO: Σ 5002 → 727
+## Stato al 21/08 (secondo giro) — `myposte-index` IN CORSO: Σ 5002 → 629
 
-**Base**: 200 frame, checksum **548.862,6792**. **30 schermate chiuse su 50, tutte ferme.**
+**Base**: 200 frame, checksum **549.076,6789**. **30 schermate chiuse su 50, tutte ferme.**
 
     tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
     python3 tools/gate/monta_altezze.py
@@ -10,7 +10,7 @@
     python3 tools/gate/tavola_stato.py            # e si incollano le 4 colonne nella tavola Figma
 
 Diario: [`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
-Delta di pagina **−134 / +237 / −188 / −168**; **tre blocchi su dieci a delta 0** e la
+Delta di pagina **−94 / +295 / −130 / −110**; **quattro blocchi su dieci a delta 0** e la
 scomposizione che torna alla cifra col delta di pagina a tutte e quattro le bande.
 
 ### Che cosa e' stato fatto
@@ -28,6 +28,11 @@ scomposizione che torna alla cifra col delta di pagina a tutte e quattro le band
 4. **«Il tuo patrimonio» a 221,64 · 173,64 · 189,64 · 195,64**: mancavano quattro margini
    adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`). Ricostruito l'albero
    del kit, un frame per margine, ognuno col suo token.
+5. **«Aiutaci a migliorare» a 384 · 272 · 280 · 280**: dentro c'era un'istanza di
+   **`media-wizard`**, che nel markup della pagina **non compare** — stesso difetto gia' chiuso
+   su `cerca-spedizioni`. Ricostruito l'albero del kit; l'illustrazione `ico-cloud-online`
+   **era gia' nella page `Asset`** (la segnalazione di library che la dava per mancante era
+   invecchiata) ed e' arrivata come istanza.
 
 ### Aperte su `myposte-index` (misurate, NON eseguite) — §8 del diario
 
@@ -35,10 +40,10 @@ scomposizione che torna alla cifra col delta di pagina a tutte e quattro le band
   (414 · 744 · 482 · 582) alte 363 · 188 · 210 · 188, senza puntini. Figma ne ha due, in una
   riga che non ritaglia. Le card 2 e 3 sono **`Card/bg/config-01-stretch`**, che esiste gia' e
   porta in descrizione l'ancora di *questa* pagina.
-- **«Aiutaci a migliorare»** (−40 / −58 ×3): dentro c'e' un'istanza di **`media-wizard`**, che
-  nel markup della pagina **non compare** — stesso difetto gia' chiuso su `cerca-spedizioni`.
-  L'illustrazione e' `ico-cloud-online.png`, assente dalla library: per la cascata degli asset
-  va aggiunta alla page `Asset`.
+- ⚠ **`Card/bg/config-01-stretch` ha il padding doppio**: il suo `wrap` porta
+  `paddingRight 24` **oltre** alla colonna `img-wrap` da 240, mentre nel kit il 240 *e'* il
+  `padding-right`. A 558 il pannello di testo esce 270 contro i 292 del kit. **Zero istanze**:
+  si corregge sul componente senza toccare nessun consumatore.
 - Restano `abstract`, `Operazioni veloci`, `Le tue attivita'`, `Per i dipendenti`,
   `Profilo finanziario`.
 
@@ -52,6 +57,9 @@ scomposizione che torna alla cifra col delta di pagina a tutte e quattro le band
 2. **`layoutSizingHorizontal` e' un no-op silenzioso su un nodo invisibile**, e il giro
    accendi-scrivi-rispegni lascia la scatola alla misura ACCESA (si scioglie sulla main col
    `resize()` a un valore diverso).
+2-bis. **`setProperties` che cambia una VARIANTE va da solo nella chiamata**: scritti `Size` e
+   `Type` insieme, `Type` attecchisce e `Size` torna al default, senza errore. Va sempre
+   riletto.
 3. Restano le voci del 21/08 mattina: `bacheca-messaggio` con l'hero senza titolo; la guardia
    delle immagini che non copre i `background-image` (gia' dichiarata in
    `tools/gate/misura_forma.mjs`); la didascalia «12 asset» della page `Asset` che ne ha 26.
@@ -61,8 +69,12 @@ scomposizione che torna alla cifra col delta di pagina a tutte e quattro le band
 
 ### Il prossimo lavoro
 
-Finire `myposte-index` partendo da **«In evidenza»** e **«Aiutaci a migliorare»**, che valgono
-insieme piu' della meta' del residuo, poi il cancello visivo.
+Finire `myposte-index` partendo da **«In evidenza»** (da sola +170 a sm, cioe' il grosso del
+residuo), poi i cinque blocchi minori e il cancello visivo.
+
+⚠ **Un'altra sessione lavora sullo stesso file**: il PR **#44** («Base rigenerata dopo il
+merge: 31 chiuse su 50») e' aperto in parallelo. Prima di riaprire, rigenerare la base e
+confrontare le liste delle chiuse.
 
 ⚠ Prima di riaprirla, **rigenerare la base**: e' il primo passo del giro, e il file vivo ha
 piu' di un autore.
