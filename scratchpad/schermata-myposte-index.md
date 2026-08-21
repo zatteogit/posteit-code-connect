@@ -460,3 +460,75 @@ dopo ognuna**.
 Delta di pagina **−81 / +125 / −85 / −87**. Per blocco: `abstract` −24 (xs) e −16/−24/−8,
 `Operazioni veloci` −24/−16/−16/−16, `Le tue attività` −45/−35/−19/−43, `Per i dipendenti`
 −56/+60/−40/−40, `Profilo finanziario` +60/+140/+20/+20.
+
+## 12. «Profilo finanziario» a delta 0 sulle quattro bande (21/08)
+
+Blocco **424 · 272 · 256 · 256**, il contributo del kit alla cifra (era +60 / +140 / +20 / +20).
+Carta **368 · 208 · 184 · 184**, anch'essa al pixel. Base **548.987,6789 → 548.747,6789**: il calo
+è **−240**, cioè la somma dei quattro delta di questa schermata e nient'altro (guardia sul
+checksum del TSV). Σ **378 → 368**.
+
+`cards-bg-04` è `.panel-cards-bg.mode-ctaset.bg-config-01.cards-pattern.cards-pattern-01` —
+**senza `mode-stretch`**, quindi una regola diversa da quella di `cards-bg-03`
+(`core.css:9316` invece di `:9324`) e il pattern `-01` invece del `-02`. La famiglia è
+`Card/bg/config-01`, e il censimento sui 200 frame dice **4 istanze vive, tutte qui**: come nel
+kit, dove `cards-bg-04` compare su `myposte-index` e sulla sola demo `ui-elements-cards`.
+
+### Quattro difetti, e il quarto teneva in piedi il conto degli altri
+
+1. **A sm la carta era impilata** (immagine sotto, 160 di banda) dove il kit la vuole
+   **affiancata**: `padding-right: 240` da sm. Da sola valeva ~+136.
+2. **Il `padding-right` È la banda dell'immagine** — 240 a sm, **280** da md; a xs è il
+   `padding-bottom: 160`. Figma sommava 24 di padding **più** la banda. Stesso difetto già
+   chiuso su `Card/bg/config-01-stretch`, e stessa forma: il pannello di testo esce 24 stretto.
+3. **Il gap dopo il titolo era 16** dove l'`h2.h3` porta `margin-bottom: 8`; e al frame `p`
+   mancava il `margin-bottom: 8` del `<p>`.
+4. **Mancava il `margin-bottom` della carta** (16 · 24 · 32 · 32): il token
+   `component/card/margin-bottom` esisteva già con quei valori esatti, legato al `paddingBottom`
+   dello slot `Contenuto` — che non dipinge, quindi è il portatore giusto per un margine.
+
+> **Il quarto difetto stava mascherando il secondo, e a sm il blocco tornava per caso.** Con la
+> carta +24 e il margine −24 il delta di blocco a sm era **0** mentre nessuno dei due pezzi era
+> giusto. È la firma già scritta qui — *un delta di blocco è la somma di difetti che si
+> annullano* — e il controllo che la rompe è confrontare **carta e blocco separatamente**.
+
+### Il morsetto, terza volta in due giri
+
+Chiusi i primi tre, la carta a sm restava **+6** con `content` esatto a 158 e il nodo `img` a
+164 invece di 158. Non era geometria stantia: `primaryAxisSizingMode = 'AUTO'` non la muoveva, e
+`overriddenFields` elencava `height` senza spiegare da dove venisse.
+
+> ⚠ **Era un `minHeight` sulla VARIANTE** — 214 a xs·sm, 160 a md·lg — che non compare in
+> `overriddenFields` e che si vede solo interrogandolo per nome. Tolto, le quattro carte sono
+> uscite ai valori del kit. Si aggiunge ai due morsetti già pagati: il `minWidth`/`maxWidth` di
+> `a01` e il `maxWidth` per variante di `Card/picture/stretch` (che il clone si portava dietro).
+
+> **E il valore giusto esisteva, su un altro nodo.** Il kit dichiara
+> `.panel-cards-bg .panel-wrap { min-height: 166px }` (`core.css:9299-9303`): sta sul **wrap**,
+> non sulla carta, e qui non morde a nessuna banda (366 · 206 · 182 · 182). Rimesso lì con
+> l'ancora nella descrizione del set, perché al posto suo non ci si rimetta un numero arbitrario.
+
+### Il cancello visivo
+
+Diff a blocchi 8×8: **16,49 % a lg**, **27,41 % a xs** — e il confronto a scorrimento dice che
+**nessuno scostamento (dx, dy) fra −3 e +3 riduce la differenza** su titolo, paragrafo e CTA:
+sono allineati al pixel, il residuo è antialiasing di rasterizzatore.
+
+> **Un ritaglio ridotto mi ha fatto vedere un'illustrazione più grande che non lo era.**
+> Affiancando i due PNG a scala 1 la figura di Figma sembrava più grande e più bassa; misurando
+> l'inchiostro per **saturazione** (per non contare il pattern azzurrino) escono `1011,30 →
+> 121×120` nel kit e `1011,30 → 120×119` in Figma. Stessa posizione, stessa misura, un pixel di
+> rasterizzazione. *Il confronto visivo sceglie dove misurare, mai cosa concludere.*
+
+Fatti del kit da non ri-derivare: `bg-risparmio@2x` è `230px auto` a `right 50px center` da md,
+`200px` a `right 16px center` a sm, `auto 130px` a `center bottom 8px` a xs; il pattern
+`cards-pattern-01` è `bg-pattern-cards-service-01.png` (1140×434) a **`0% 0%`** — in alto a
+sinistra, perché solo il `-02` dichiara `background-position: bottom right` — e a xs diventa
+`-xs-01` (767×200) a `50% 100%`. La CTA è `.btn.btn-xs.btn-default.btn-link`, cioè
+`link/default` alta 24, dentro un `.btn-container.mt-2` (8).
+
+### Residuo della schermata
+
+Delta di pagina **−141 / −15 / −105 / −107**, Σ 368, e ora **tutti i residui sono negativi**:
+`abstract` −16/−24/−30/−8 · `Operazioni veloci` −24/−16/−16/−16 · `Le tue attività`
+−45/−35/−19/−43 · `Per i dipendenti` −56/+60/−40/−40.

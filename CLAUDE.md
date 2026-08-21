@@ -5777,3 +5777,51 @@ Ricetta (terza volta nel file, dopo `home` e «Potrebbe interessarti»):
 > materiale di documentazione: `mosaic-stretch` lo tiene spento, `Card/picture/stretch` lo aveva
 > `true` su tutte e otto le varianti, quindi si vedeva anche su `home` e `brand`. *Incoerenza
 > fra fratelli dentro famiglie gemelle: non serve il kit per trovarla, e nessun numero la vede.*
+
+## Il morsetto è una classe, non tre casi (21/08, «Profilo finanziario»)
+
+Terzo caso in due giri, e ogni volta la firma è la stessa: **una geometria che non si lascia
+scrivere e campi che tornano tutti**. Il denominatore comune è che **`overriddenFields` non
+elenca `minWidth`, `maxWidth`, `minHeight`, `maxHeight`**: si vedono solo interrogandoli per
+nome.
+
+| dove | valore | effetto |
+|---|---|---|
+| `a01`, nodo `border` d'istanza | `minWidth = maxWidth = 32` | larghezza inscrivibile |
+| `Card/picture/stretch`, per variante | `maxWidth` 743 · 472 · 619 · 752 | una slide restava **472 in una pista da 720 con l'altezza giusta** |
+| `Card/bg/config-01`, per variante | `minHeight` 214 · 214 · 160 · 160 | la carta sm restava a +6 |
+
+> **Un morsetto senza ragione scritta è peggio di un valore sbagliato**, perché sopravvive a
+> ogni censimento e perché il clone se lo porta dietro. Quando la geometria non si muove e i
+> campi tornano, chiedi `minWidth`/`maxWidth`/`minHeight`/`maxHeight` **prima** di dare la
+> colpa al ricalcolo — e quando ne togli uno, cerca il valore che il kit dichiara davvero: qui
+> era **166 sul `.panel-wrap`** (`core.css:9299-9303`), non 214 sulla carta, e non morde a
+> nessuna banda. Rimetterlo al posto giusto con l'ancora è ciò che impedisce che ci torni un
+> numero arbitrario.
+
+### Due difetti che si annullano danno un blocco a delta zero
+
+A sm la carta era **+24** e il suo `margin-bottom` **−24**: il delta di blocco era **0** con
+entrambi i pezzi sbagliati. È la regola già scritta — *un delta di blocco è la somma di difetti
+che si annullano* — e il controllo che la rompe non costa niente: **confrontare la carta e il
+blocco separatamente**, non solo il totale.
+
+### `bg-config-01` con e senza `mode-stretch` sono due regole, non due stati
+
+`cards-bg-03` è `.mode-stretch` (`core.css:9324`, `padding-right: 240`, immagine `200px` a
+`right 8px bottom 8px`), `cards-bg-04` **non lo è** (`:9316`, `padding-right: 280`, immagine
+`230px` a `right 50px center`) — e portano pattern diversi (`cards-pattern-02` contro `-01`).
+In tutt'e due **il `padding-right` È la banda dell'immagine**: si modella come frame, non si
+somma al padding del wrap. E il pattern `-01` sta a **`0% 0%`**, in alto a sinistra, perché solo
+il `-02` dichiara `background-position: bottom right` (`myp.css:65-71`).
+
+> **Cambiare `layoutMode` reinterpreta il sizing dei figli, e lascia dietro override
+> d'istanza.** Portando la variante sm da `VERTICAL` a `HORIZONTAL` sono usciti `HUG/FIXED` sulla
+> variante e `FIXED/FILL` sul `card-content` dell'istanza: campi che nessuno ha scritto e che
+> nessun confronto col kit spiega. Dopo un cambio di `layoutMode` si riscrivono **tutti e due**
+> gli assi, sulla main **e** sulle istanze.
+
+> **Il confronto a scorrimento distingue «testo diverso» da «testo spostato», e qui ha chiuso il
+> giro.** Su titolo, paragrafo e CTA nessun `(dx, dy)` fra −3 e +3 riduce la differenza: sono
+> allineati al pixel e il 16,5 % di blocchi accesi è antialiasing di rasterizzatore. Senza quel
+> controllo la percentuale si legge come un difetto aperto.

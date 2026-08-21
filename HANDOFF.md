@@ -1,5 +1,65 @@
 # Passaggio di consegne
 
+## Stato al 21/08 (quarto giro) — `myposte-index`: due blocchi chiusi, Σ 629 → 368
+
+**Base**: 200 frame, checksum **548.747,6789**. **30 schermate chiuse su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+Delta di pagina **−141 / −15 / −105 / −107**. Diario: `scratchpad/schermata-myposte-index.md`
+§11 (In evidenza) e §12 (Profilo finanziario).
+
+### Che cosa è stato fatto in questo giro
+
+**«Profilo finanziario» a 424 · 272 · 256 · 256** (era +60 / +140 / +20 / +20), carta
+**368 · 208 · 184 · 184**. `cards-bg-04` è `bg-config-01` **senza** `mode-stretch`, quindi
+un'altra regola (`core.css:9316`) e il pattern `-01`; `Card/bg/config-01` ha **4 istanze vive,
+tutte qui**. Quattro difetti: a sm la carta era impilata dove il kit la affianca; il
+`padding-right` **È** la banda dell'immagine (240 a sm, 280 da md) e Figma lo sommava; il gap
+dopo il titolo era 16 dove l'`h2.h3` dà 8, e al `p` mancava il suo `margin-bottom`; mancava il
+`margin-bottom` della carta (token `component/card/margin-bottom`, già esistente).
+
+⚠ **Il quarto difetto mascherava il secondo**: a sm carta +24 e margine −24 davano un blocco a
+delta **0** con entrambi i pezzi sbagliati. Il controllo che lo rompe è confrontare carta e
+blocco **separatamente**.
+
+⚠ **Terzo morsetto in due giri**: un `minHeight` **sulla variante** (214 a xs·sm, 160 a md·lg)
+che `overriddenFields` non elenca e che teneva la carta sm a +6. Il valore vero del kit è **166
+sul `.panel-wrap`** (`core.css:9299-9303`), dove non morde mai: rimesso lì con l'ancora, perché
+al posto suo non ci si rimetta un numero arbitrario.
+
+Cancello visivo: blocchi 8×8 **16,49 % a lg** e **27,41 % a xs**, e il confronto a scorrimento
+dice che nessun `(dx, dy)` fra −3 e +3 riduce la differenza su titolo, paragrafo e CTA — sono
+allineati al pixel, il residuo è antialiasing.
+
+### Aperte su `myposte-index` (misurate, NON eseguite)
+
+Tutti i residui sono ora **negativi** (Figma più corta del kit): `abstract` −16/−24/−30/−8 ·
+`Operazioni veloci` −24/−16/−16/−16 · `Le tue attività` −45/−35/−19/−43 · `Per i dipendenti`
+−56/+60/−40/−40.
+
+### Aperte, di sistema
+
+1. **`maxLines` su un TEXT non attecchisce** in `Card/picture/stretch`: scritto `2`, rilegge
+   `null` subito. Il clamp è stato messo come **altezza fissa del TEXT** dentro un frame che
+   cresce. Da capire se serve `textTruncation` prima.
+2. **I morsetti `min`/`maxWidth`/`minHeight` sulle varianti** sono ormai una classe: tre casi in
+   due giri, nessuno visibile in `overriddenFields`. Varrebbe un censimento dedicato.
+3. **`.pattern/card/picture/mosaic-stretch` è quasi un doppione** di `Card/picture/stretch` con
+   l'asse `layout`: differisce per la CTA e per la classe `mosaic-wrap`. Da valutare.
+4. Restano le voci del 21/08 mattina: `bacheca-messaggio` con l'hero senza titolo; la guardia
+   delle immagini che non copre i `background-image`; la didascalia «12 asset» della page `Asset`
+   che ne ha 26; e le tre del 20/08 (slot di `button-group/default` a `HUG`, `has border` da
+   cablare, portatori di illustrazione che sono FRAME invece di istanze del catalogo).
+
+### Il prossimo lavoro
+
+Finire `myposte-index` con i quattro blocchi minori — il più grosso è **`Le tue attività`**
+(−45/−35/−19/−43) — poi `bacheca-messaggio` (Σ 5172).
+
 ## Stato al 21/08 (terzo giro) — `myposte-index`: «In evidenza» CHIUSA, Σ 629 → 378
 
 **Base**: 200 frame, checksum **548.987,6789** (era 549.076,6789 a inizio giro; il calo è
