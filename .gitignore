@@ -52,3 +52,9 @@ scratchpad/*-sm-*.png
 scratchpad/*-md-*.png
 scratchpad/*-lg-*.png
 scratchpad/aff-*.png
+
+# Cartella dei ritagli usa e getta con nome libero. Le convenzioni sopra coprono
+# solo i nomi regolari; un ritaglio battuto al volo (`sd-a.png`, `ck-hdr.png`) non
+# le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
+# un posto dove metterli.
+scratchpad/tmp/
