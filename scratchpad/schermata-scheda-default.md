@@ -84,7 +84,7 @@ letterale rimasto, quello del `box-messages`, è stato legato nello stesso giro)
 
 > **La domanda «testo diverso o testo spostato?» ha una risposta meccanica.** Per ogni
 > regione si cerca lo scostamento `(dx,dy)` che minimizza la differenza
-> (`scratchpad/tmp/shift.py`): se esiste un `dy = ±1` che la dimezza, è rasterizzazione; se
+> (`tools/gate/scostamento.py`): se esiste un `dy = ±1` che la dimezza, è rasterizzazione; se
 > nessuno scostamento la abbassa, è contenuto. Delle otto regioni in cima alla classifica,
 > sei erano `dy=+1` e due erano i link.
 

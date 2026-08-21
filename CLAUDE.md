@@ -3877,7 +3877,7 @@ dell'utente del 19/08 in forma quantitativa.
 
 > **«Testo diverso» e «testo spostato di un pixel» si distinguono meccanicamente.** Per ogni
 > regione accesa si cerca lo scostamento `(dx,dy)` che minimizza la differenza
-> (`scratchpad/tmp/shift.py`): se esiste un `dy = ±1` che la dimezza è rasterizzazione; se
+> (`tools/gate/scostamento.py`): se esiste un `dy = ±1` che la dimezza è rasterizzazione; se
 > nessuno la abbassa è contenuto; e se il `dx` che minimizza **cambia riga per riga**, è un
 > **allineamento** (testo centrato letto come allineato a sinistra), non un margine. Delle otto
 > regioni in cima al diff a lg, sei erano `dy=+1` e due erano link non stilati.
