@@ -172,3 +172,33 @@ bande**. Corretti entrambi i versi. 200 altezze ferme.
 > titolo era giusto per un'altra ragione, e il fatto che *lui* fosse a posto rendeva la pillola
 > plausibile a colpo d'occhio. Il rilevatore che li separa non è l'occhio: è che uno scostamento
 > **costante** è un margine e uno **variabile riga per riga** è un allineamento.
+
+## Il prezzo: una rampa che tre misure concordi avevano negato
+
+Terza cosa nominata dal diff a regioni a xs, e la più istruttiva. `250 mila €` in Figma era
+identico a xs e a lg; il kit lo rimpicciolisce a xs:
+
+| | xs | sm · md · lg |
+|---|---|---|
+| `.price-detail .price-value` | **36**/34 | 40/34 |
+| `.price-supvalue` e `.price-currency` | **20**/26 | 24/26 |
+
+`core.css:11696·11704·11719` e la media query `max-width: 767px` a `:13128-13146`. Misurato dal
+DOM su **sei pagine** (`scheda-default`, `a01`, `a06`, `b01`, `gamma`, `cerca-risultati`,
+`menu`) × 4 bande, senza eccezioni. Le interlinee **non** variano.
+
+> **Tre misure concordi non dicono niente su una rampa se condividono la banda.** La
+> descrizione di `component/pricing/price-cent/font-size` diceva «**24, non responsive**» e
+> portava la sua prova: «misurato sul DOM in TRE contesti» — `vol-01`, `a0…`, e un terzo. Tutti
+> e tre **a lg**. È la stessa forma dell'errore già pagato sul marchio dell'header («una misura
+> fatta dove due errori si annullano conferma qualunque cosa»), qui in versione temporale: una
+> misura ripetuta *nella banda in cui la rampa è piatta* non può falsificarla.
+
+> **E la rampa del carrello è un'altra, e va lasciata dov'è.** `.abstract-cart` dà 20/26 a
+> **tutto** a xs *e* sm, poi la base da md (`core.css:6738`, `:6761`). Non consuma questi token
+> — verificato: dei 200 frame, gli 8 slug che usano `component/pricing/detail-{unit,cent}` non
+> includono `vol-01`. Due ancore diverse restano due token.
+
+Corretti i due `font-size` al solo modo xs. **200 altezze ferme alla cifra** (le interlinee non
+cambiano, e la riga è una sola), larghezze rese **70 · 40 · 14** a xs contro le **68,86 · 43,88
+· 13,59** del kit. Diff a blocchi a xs **11,23 % → 11,19 %**.
