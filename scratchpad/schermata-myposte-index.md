@@ -99,9 +99,62 @@ sarebbe `#1A1C1E`). Sono 26 livelli su un glifo di 28,8px. **Non si sovrascrive*
 direttiva dice che le icone arrivano dalla library come istanze di main remoti, e forzare il
 colore su ogni istanza è esattamente ciò che quella regola vieta.
 
-## 4. Stato
+## 4. Il blocco chiuso sulle quattro bande: 1928 · 1654 · 1352 · 1358
 
-**Blocco «Il mondo Poste» a lg: 1358, il contributo del kit alla cifra** (era 110).
-`myposte-index — lg` da 2817,64 a **4065,64** (kit 4304,64): da −1487 a **−239**.
+Il contributo del kit alla cifra a tutte e quattro le bande (blocco + margin-bottom).
+Tre difetti indipendenti oltre alla riga di card, e ognuno ha una regola dentro.
 
-Da fare: replicare la riga sulle bande xs · sm · md, poi gli altri nove blocchi.
+> **Un `layoutSizingHorizontal` scritto su un nodo INVISIBILE è un no-op silenzioso.** Il
+> secondo campo del `box-rack` e il wrapper `cards-content` sono governati da un booleano e
+> nascono spenti: `c.layoutSizingHorizontal = 'FILL'` non solleva, non cambia niente, e la
+> rilettura nella stessa chiamata riporta `FIXED`. Si accende il nodo, si scrive, lo si
+> rispegne. *Figma non impagina ciò che non renderizza — vale per le scritture di layout come
+> per le letture di geometria.*
+
+> **E il corollario costoso: accendere e rispegnere lascia la scatola alla misura ACCESA.**
+> Dopo quel giro le due main erano 214 con il corpo spento (dovevano essere 114), e le dieci
+> istanze con loro. Nessuna delle tre leve solite (round-trip del sizing, `visible` off/on,
+> giro della property) la scioglie **sull'istanza**: si scioglie **sulla main**, col
+> `resize()` a un valore diverso seguito dal ritorno ad `AUTO`, e da lì scende a tutte.
+
+> **L'equalizzazione delle etichette del kit è `FILL` verticale, e qui serve solo dove ci
+> sono due campi.** `equalizeCycle('.equalize-wrap', '.obj-wrap')` con `equalize-forced`
+> pareggia le due `label-like` di «Servizi al cittadino» — «Spid» e «PEC (Posta elettronica
+> certificata)» — e quindi allinea in basso i due valori. In Figma: campo corto a `FILL`
+> verticale, etichetta a `FILL` verticale, campo alto lasciato `HUG` perché è lui a dettare
+> la misura. Risultato **238 a xs e box 136 da sm**, il kit al pixel, e i due valori alla
+> stessa `y`. *Sulla main resterebbero HUG entrambe: la riga collasserebbe se ogni figlio
+> fosse `FILL` — l'equalizzazione va sull'istanza che ha due campi, non sulla famiglia.*
+
+> **«Ha due campi» non si deduce dall'altezza del box.** «Risparmio postale» ha due campi
+> (`Libretti`, `Buoni`) e il box misura 88 come le card a un campo, perché le etichette
+> stanno su una riga sola. Contare i `.form-group` è l'unica lettura che discrimina.
+
+**Il `.btn-container` mancava del tutto.** La CTA «Mostra dettagli» stava nuda dentro la
+`col-4`, alta 24 dove il kit dà **40** — `.btn-container` con il `margin: 8` sopra e sotto del
+`.btn`. Messa l'istanza di `button-group/default` (`responsive=true, layout=inline`), col link
+dentro lo SLOT, allineamento a destra **sullo slot** (nel gruppo è inerte) e `paddingBottom` 8
+scollegato da `component/button/group/margin` — quel token è il margine del *contenitore*, che
+qui esce e collassa col `row-space`, mentre gli 8 da modellare sono quelli del `.btn`.
+
+> **Il `margin-bottom` di un titolo appartiene alla colonna che galleggia, non alla riga.**
+> Gli 8 dell'`h2` erano `paddingBottom` della riga d'intestazione: a xs, dove le colonne si
+> impilano, il totale tornava lo stesso; da sm, dove galleggiano, la riga vale
+> `max(col-8, col-4)` e il kit dà **44** contro i 48 di Figma. Spostati sulla `col-8`: −4 a
+> sm e md, zero a xs e lg. *Un padding messo un livello troppo su è invisibile esattamente
+> nella banda in cui le colonne non convivono.*
+
+## 5. Stato
+
+| banda | kit | Figma | delta |
+|---|---|---|---|
+| xs | 5411,64 | 6044,64 | **+633** |
+| sm | 4598,64 | 5235,64 | **+637** |
+| md | 4280,64 | 4081,64 | **−199** |
+| lg | 4304,64 | 4065,64 | **−239** |
+
+La scomposizione per blocco torna alla cifra col delta di pagina a tutte e quattro le bande.
+Il blocco dominante è ora **«Potrebbe interessarti»** (+823 / +456 / +53 / −7): nel kit è un
+**carosello** `slick-h-scroll-items` con **quattro** slide `Card/picture` (321·348·298·364 ×
+383·391) che ritaglia alla finestra, in Figma è una griglia di **tre** card che a xs impila.
+È la stessa classe di difetto già chiusa su `home`.
