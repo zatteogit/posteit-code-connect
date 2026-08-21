@@ -14,7 +14,7 @@ pagina su tutte e quattro le bande). Il quadro:
 | Operazioni veloci | −24 | −16 | −16 | −16 |
 | Le tue attività | −45 | −35 | −19 | −43 |
 | In evidenza | −13 | **+170** | −45 | −23 |
-| Il tuo patrimonio | −56 | −56 | −64 | −64 |
+| Il tuo patrimonio | **0** | **0** | **0** | **0** |
 | **Il mondo Poste** | **−1780** | **−1558** | **−1248** | **−1248** |
 | Per i dipendenti | −56 | +60 | −40 | −40 |
 | Potrebbe interessarti | **+823** | +456 | +53 | −7 |
@@ -168,23 +168,51 @@ board no, e sui frame di pagina l'unica consumatrice non allineata era `myposte-
 > conta **quante di esse dicono la stessa cosa contro il main** — 88 su 88.
 
 > **E il `paddingBottom` andava LEGATO, non azzerato.** L'avevo messo a `0` letterale perché a lg
-> il kit dà 52: `landing` e `premium` a xs sono scese di 80 ciascuna. Il valore giusto è
+> il kit dà 52: `landing` e `premium` a xs sono scese di **80 ciascuna**, cioè 10 card × 8, e
+> due schermate chiuse sono uscite dal loro numero. Il valore giusto è
 > `component/button/group/margin` — 8 a xs, 0 da sm, cioè il `margin-bottom` del `.btn-container`
-> (`core.css:12744`). Legandolo, le due schermate non solo sono tornate al loro numero: sono
-> andate **a delta 0 contro il kit**, dove prima stavano a +8. *Un residuo di 8px su due
-> schermate chiuse si è chiuso da sé nel momento in cui il token ha preso il posto del
-> letterale.*
+> (`core.css:12744`). Legandolo, sono tornate esatte.
 
-## 6. Stato
+> ⚠ **Correzione a me stesso, nello stesso giro.** Avevo scritto qui che il legame le aveva
+> portate «a delta 0 dove prima stavano a +8»: **falso**. Il +8 veniva dal diario di `landing`
+> (11536,98), che è un numero vecchio; la **base** diceva 11528,98, cioè già esatto. Il legame
+> non ha migliorato niente — ha *rimesso a posto* quello che il letterale aveva rotto. *Un
+> confronto va fatto contro la base rigenerata, mai contro il numero che si ricorda.*
+
+## 6. «Il tuo patrimonio»: l'albero del kit, e quattro margini che nessuno portava
+
+Delta **−56 / −56 / −64 / −64**, cioè quasi costante: la firma di una causa sola. Erano
+**quattro margini adiacenti** che in Figma non aveva nessuno — il `margin-bottom: 8` dell'`h2`,
+il `margin-top` della `.row-space` (16 · 16 · 24 · 24) e i due 16 del `my-3` sul `.box-rack`.
+Ricostruito l'albero del kit — `Contenuto` con `itemSpacing 8`, un `row row-space` col
+`paddingTop` legato a `component/main/row-space/margin-top`, e dentro un `col-sm-12` che porta
+il `my-3` legato a `utility/spacing/3` — il blocco esce **221,64 · 173,64 · 189,64 · 195,64**,
+il contributo del kit alla cifra.
+
+> **Un margine per frame, e ogni frame porta il suo token.** La tentazione era un solo
+> `paddingTop` da 32 (16 + 16) o 40 (24 + 16): un numero composto che nessun token può portare
+> e che chi lo rilegge non sa scomporre. Due frame — uno per la `.row-space`, uno per la
+> colonna col `my-3` — sono esattamente l'albero del kit, e ognuno tiene un legame vero.
+
+> ⚠ **E il dump ha letto la scatola vecchia proprio su questo blocco.** Subito dopo le
+> scritture, `absoluteBoundingBox` sul frame di pagina dava `myposte-index — lg` a **4202,28**
+> con dentro un blocco da 261,28 che dichiarava 229,28 e conteneva 163,64. Non si scioglie
+> leggendo il frame: si scioglie **scendendo**, cioè leggendo i discendenti (o col round-trip
+> del `primaryAxisSizingMode` su tutta la catena). *`absoluteBoundingBox` forza il ricalcolo
+> del nodo che interroghi, non di un discendente la cui scatola è stantia: il padre allora
+> somma un numero vecchio senza fallire.* Il dump della base ora scende di qualche livello in
+> ogni frame prima di leggerlo, e il totale è la guardia che lo verifica.
+
+## 7. Stato
 
 | banda | kit | Figma | delta |
 |---|---|---|---|
-| xs | 5411,64 | 5221,64 | **−190** |
-| sm | 4598,64 | 4779,64 | **+181** |
-| md | 4280,64 | 4028,64 | **−252** |
-| lg | 4304,64 | 4072,64 | **−232** |
+| xs | 5411,64 | 5277,64 | **−134** |
+| sm | 4598,64 | 4835,64 | **+237** |
+| md | 4280,64 | 4092,64 | **−188** |
+| lg | 4304,64 | 4136,64 | **−168** |
 
-Σ **5002 → 855**. Due blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
+Σ **5002 → 727**, e le **30 schermate chiuse sono tutte ferme al loro numero**. **Tre** blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
 delta di pagina a tutte e quattro le bande. I residui per blocco:
 
 | blocco | xs | sm | md | lg |
@@ -193,9 +221,28 @@ delta di pagina a tutte e quattro le bande. I residui per blocco:
 | Operazioni veloci | −24 | −16 | −16 | −16 |
 | Le tue attività | −45 | −35 | −19 | −43 |
 | In evidenza | −13 | **+170** | −45 | −23 |
-| Il tuo patrimonio | −56 | −56 | −64 | −64 |
+| Il tuo patrimonio | **0** | **0** | **0** | **0** |
 | Il mondo Poste | **0** | **0** | **0** | **0** |
 | Per i dipendenti | −56 | +60 | −40 | −40 |
 | Potrebbe interessarti | **0** | **0** | **0** | **0** |
 | Aiutaci a migliorare | −40 | −58 | −58 | −58 |
 | Profilo finanziario | +60 | +140 | +20 | +20 |
+
+## 8. Le due voci nominate per il prossimo giro
+
+- **«In evidenza» (−13 / +170 / −45 / −23)** è il terzo carosello della pagina
+  (`slick-h-scroll-item-double-optdevice-fullspace`): **tre** slide larghe 414 · 744 · 482 · 582
+  (card 390 · 720 · 458 · 558) alte 363 · 188 · 210 · 188, senza puntini, con la pista che
+  ritaglia e le frecce assolute sopra l'intestazione. Figma ne ha **due**, in una riga che non
+  ritaglia e che a xs impila. La prima è `.pattern/card/picture/mosaic-stretch` (giusta); la
+  seconda e la terza sono `panel-cards-bg mode-stretch bg-config-01`, cioè **`Card/bg/config-01-stretch`**,
+  che esiste già e porta in descrizione l'ancora di *questa* pagina. Le tre sono equalizzate
+  con `equalize-height-forced`, quindi alte uguali a tutte e quattro le bande.
+- **«Aiutaci a migliorare» (−40 / −58 / −58 / −58)** è la stessa pillola già corretta su
+  `cerca-spedizioni`: dentro c'è un'istanza di **`media-wizard`**, che nel markup di questa
+  pagina **non compare**. Il kit ha `.main-pills-wrap` → `.row` con `h2` (36 + mb 8) e
+  `.row.mt-4` (margin-top 24) con `col-sm-3` immagine 200×120 e `col-sm-9` testo
+  (`box-editable-area` h3 30 + 8 + p 24 + 8 = 70, poi `.btn-container.mt-2` da 52) → contenuto
+  **198**, pillola **248** a lg. L'illustrazione è `ico-cloud-online.png`, **assente dalla
+  library** (SEGNALAZIONE-LIBRARY §7-bis): per la cascata degli asset va aggiunta alla page
+  `Asset` e istanziata da lì.
