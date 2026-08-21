@@ -1,0 +1,66 @@
+{
+ "414": {
+  "#content-abstract .breadcrumb": [
+   {
+    "tag": "ol",
+    "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+    "id": null,
+    "x": 12,
+    "y": 76,
+    "w": 390,
+    "h": 33,
+    "m": "0/0/0/0",
+    "p": "0/0/8/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#content-abstract .breadcrumb": [
+   {
+    "tag": "ol",
+    "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+    "id": null,
+    "x": 24,
+    "y": 104,
+    "w": 410,
+    "h": 33,
+    "m": "0/0/0/0",
+    "p": "0/0/8/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-abstract .breadcrumb": [
+   {
+    "tag": "ol",
+    "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+    "id": null,
+    "x": 42,
+    "y": 104,
+    "w": 618.66,
+    "h": 33,
+    "m": "0/0/0/0",
+    "p": "0/0/8/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-abstract .breadcrumb": [
+   {
+    "tag": "ol",
+    "cls": "breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b",
+    "id": null,
+    "x": 97,
+    "y": 104,
+    "w": 752,
+    "h": 33,
+    "m": "0/0/0/0",
+    "p": "0/0/8/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

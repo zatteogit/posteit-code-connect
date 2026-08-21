@@ -1,35 +1,35 @@
-// La breadcrumb: colore e decorazione di ogni voce, in contesto chiaro e in .mode-dark.
-import { readdirSync, existsSync } from 'node:fs'; import { join } from 'node:path'
+// Chi decide che la .breadcrumb rende 0 a xs? CSS.getMatchedStylesForNode.
+import { INIT_EAGER, attendiImmagini } from '/home/user/posteit-code-connect/tools/gate/eager.mjs'
+import { trovaChromium } from '/home/user/posteit-code-connect/tools/gate/chromium.mjs'
 import { execFileSync, spawn } from 'node:child_process'
-const ROOT = new URL('..', import.meta.url).pathname, KIT = join(ROOT, 'kit_posteit_current'), PORTA = 8173
-function chr() { for (const d of readdirSync('/opt/pw-browsers')) for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')]) if (existsSync(c)) return c }
+import { readFileSync } from 'node:fs'
+const ROOT='/home/user/posteit-code-connect/'
+const righe = readFileSync(ROOT+'scratchpad/pagine.tsv','utf8').trim().split('\n').map(r=>r.split('\t'))
 const { chromium } = await import('playwright-core')
-const s = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' }); await new Promise(r => setTimeout(r, 700))
-const b = await chromium.launch({ executablePath: chr(), args: ['--no-sandbox'] })
-for (const nome of ['scheda-concept-b01-elenco','scheda-concept-a01-elenco','scheda-concept-b04-boxed','home']) {
-  const slug = '__gate_bc_' + nome + '.html'
-  try { execFileSync('python3', [join(ROOT,'tools','ssi_inline.py'), '/pages/posteit/' + nome + '.shtml', slug], { cwd: ROOT }) } catch { continue }
-  for (const larghezza of [1200, 375]) {
-    const pg = await b.newPage({ viewport: { width: larghezza, height: 900 } })
-    await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle' })
-    const r = await pg.evaluate(() => {
-      const bc = document.querySelector('.breadcrumb'); if (!bc) return null
-      const dark = !!bc.closest('.mode-dark')
-      const voci = Array.from(bc.querySelectorAll('li')).map((li, i) => {
-        const a = li.querySelector('a'), sp = li.querySelector('span')
-        const el = a || sp; if (!el) return null
-        const c = getComputedStyle(el), rb = el.getBoundingClientRect()
-        const bef = getComputedStyle(li, '::before')
-        return { i, tag: el.tagName.toLowerCase(), attivo: li.classList.contains('active'),
-          testo: el.textContent.trim().slice(0, 18), colore: c.color, deco: c.textDecorationLine, font: c.fontSize + '/' + c.lineHeight + ' w' + c.fontWeight, ls: c.letterSpacing,
-          reso: !!(rb.width && rb.height), sep: bef.content && bef.content !== 'none' ? bef.content : null }
-      }).filter(Boolean)
-      return { dark, classiBc: bc.className, voci }
+const srv = spawn('python3',['-m','http.server','8231'],{cwd:ROOT+'kit_posteit_current',stdio:'ignore'})
+await new Promise(r=>setTimeout(r,800))
+const b = await chromium.launch({executablePath:trovaChromium(),args:['--no-sandbox']})
+for (const p of ['profilo','glossario']) {
+  const riga = righe.find(([n])=>n===p)
+  const slug = `__bc_${p}.html`
+  execFileSync('python3',[ROOT+'tools/ssi_inline.py',riga[1],slug],{cwd:ROOT})
+  const pg = await b.newPage({viewport:{width:414,height:1000},deviceScaleFactor:1})
+  await pg.addInitScript(INIT_EAGER)
+  await pg.goto(`http://127.0.0.1:8231/${slug}`,{waitUntil:'networkidle'})
+  await attendiImmagini(pg)
+  const r = await pg.evaluate(() => {
+    const ol = document.querySelector('#content-abstract .breadcrumb')
+    if (!ol) return 'nessuna ol'
+    const cs = getComputedStyle(ol)
+    const lis = [...ol.querySelectorAll('li')].map(li => {
+      const c = getComputedStyle(li)
+      return `li.${li.className||'(nessuna)'} display=${c.display} h=${li.getBoundingClientRect().height} txt="${li.textContent.trim().slice(0,30)}"`
     })
-    await pg.close()
-    if (r) { console.log('\n== ' + nome + ' @ ' + larghezza + (r.dark ? '  [MODE-DARK]' : '  [chiaro]'))
-      r.voci.forEach(x => console.log('   ' + JSON.stringify(x))) }
-    else console.log('\n== ' + nome + ' @ ' + larghezza + ' : nessuna breadcrumb')
-  }
+    return { olDisplay: cs.display, olH: ol.getBoundingClientRect().height,
+             olPad: cs.padding, olMargin: cs.margin, olOverflow: cs.overflow, lis }
+  })
+  console.log('===', p, '@414 ===')
+  console.log(JSON.stringify(r,null,1))
+  await pg.close()
 }
-await b.close(); s.kill()
+await b.close(); srv.kill()

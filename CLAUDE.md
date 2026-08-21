@@ -5475,3 +5475,214 @@ di lavoro documentato.
 tool MCP GitHub espone la cancellazione di un ref (`create_branch` sì, delete no). I 13 rami
 mergiati e i 2 superati vanno cancellati dall'interfaccia GitHub o da una macchina senza
 proxy.
+
+## Una property che non pilota niente, e la guardia che non copre i background (21/08, `profilo`)
+
+`profilo` chiusa a **Σ 0** — trentesima, e la prima della fascia **post login**: quella «con
+form» è tutta chiusa. Dettaglio in
+[`scratchpad/schermata-profilo.md`](scratchpad/schermata-profilo.md). Il delta di pagina stava
+tutto in `main` e tutto in **un blocco solo**, che si è poi diviso in due difetti indipendenti.
+
+> **Il discriminante di una classe può essere l'ANTENATO, e allora tutte le classi coincidono.**
+> Il breadcrumb dell'hero ha classi **identiche su otto pagine** (`breadcrumb
+> breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b`) e a xs·sm rende **0 su sei**
+> e **33 su due**: a decidere è la colonna che lo contiene — `col-sm-7 **hidden-sm hidden-xs**`
+> sulle sei, nuda sulle altre due. La firma è che **ogni `li` rende 0**, compresi quelli senza
+> `data-trim`, mentre `getComputedStyle` sulla `ol` continua a dichiarare `display: block` e
+> `padding-bottom: 8px`: solo il `getBoundingClientRect` dice 0, perché un antenato è
+> `display: none`. Avevo cominciato a leggere le regole `*-trim-*`, che toccano gli `span`
+> intermedi e non c'entrano niente.
+
+> **Una property BOOLEAN può esistere, essere impostata a `true`, e non avere un nodo da
+> accendere.** `abstract/default-12col` dichiara `has breadcrumb` (default `true`) e le varianti
+> `xs` e `sm` **non contenevano il nodo**: non nascosto, assente. È la firma già pagata su
+> `.atom/user` e su `has border` — il pannello mostra il valore giusto, chi lo imposta non vede
+> cambiare nulla, e nessuna lettura presa da sola lo dice. Si trova **solo** confrontando le
+> property dichiarate con i `componentPropertyReferences` **variante per variante**.
+
+> **L'ordine delle scritture è ciò che rende mirata una correzione su una main condivisa.**
+> Prima `has breadcrumb = false` sulle **12 istanze xs·sm** delle sei pagine che nel kit lo
+> nascondono — oggi un no-op, perché il nodo non c'è — e **poi** il nodo nelle varianti. Così le
+> quattro schermate chiuse che condividono la main non si muovono di un pixel, ed è una
+> previsione, non una speranza: il censimento diceva in anticipo chi chiedeva cosa.
+
+**Fatti del kit da non ri-derivare.** `#content-abstract.concept-app.mode-reverse` ha
+`padding-bottom: 64` **e** `margin-bottom: 32` (`core.css:8690`, senza media query); a xs
+`.mode-xs-basic` li porta a **16 e 0** (`:12921`) e mette il fondo trasparente. Delle **dieci**
+pagine che consumano `abstract/default-12col`, `mode-reverse` ce l'ha **solo `profilo`** →
+override d'istanza. L'`h1` dell'hero prende `margin-top: 24` **solo da md**, quindi il gap fra
+breadcrumb e titolo è **0 a xs·sm e 24 da md**. L'illustrazione è un **`background-image` di
+`myp.css`** (`.concept-app.profile`, `bg-profilo-web-d@2x.png` 636×352 reso **318×176**), a
+`right 0·16·97` e `bottom 12·12·4`, **spenta a xs**. Il pattern di `mode-reverse` è
+`bg-pattern-content-01-white` (3300×100) in una banda **alta 28** ancorata al fondo del blocco,
+`background-position: 50% 0%` — cioè un altro oggetto rispetto al `content-pattern` già
+modellato, che è alto 120, sta **sotto** il blocco e porta l'asset cyan.
+
+> **Una guardia di forma può passare su ENTRAMBI i lati e non dire niente.** Il conteggio delle
+> immagini dà **0 alle quattro bande nel kit** perché conta gli `<img>` del DOM, e l'illustrazione
+> dell'hero è un background CSS. L'ipotesi della guardia — `<picture><source>` scambia il *file*,
+> non il numero di elementi — **non vale per i background**, che il breakpoint accende e spegne.
+> Corollario operativo: su una pagina con un background per banda, una varianza del conteggio in
+> Figma (qui 0 · 2 · 2 · 2) è **attesa**, non un difetto.
+
+> **Il LINE SEPARATOR è il `<br>` di Figma, e non è un paragrafo.** Un `\n` fa scattare il
+> `paragraphSpacing` dello stile (8 su `body/medium/regular`): il `<br class="visible-xs">` del
+> kit sarebbe uscito 56 invece di 48, e l'unico rimedio sarebbe stato scrivere
+> `paragraphSpacing` sul nodo — cioè **buttare via l'intero stile**. Con `U+2028`: altezza
+> identica prima e dopo, `textStyleId` conservato.
+
+> **Correzione a me stesso, nello stesso giro in cui l'ho commessa: la verifica confermava
+> perché misurava la quantità che avevo usato per costruire.** Avevo messo il `margin-bottom` 32
+> nel `paddingBottom` del blocco; l'aritmetica delle altezze tornava alle quattro bande **e** il
+> controllo programmatico di `right`/`bottom` dell'illustrazione dava i valori esatti del kit.
+> Era sbagliata lo stesso — quel blocco **dipinge**, quindi il fondo azzurro si allungava di 32 e
+> l'illustrazione ancorata `MAX` scendeva con lui. «`bottom` rispetto al box Figma» e «`bottom`
+> rispetto al border box del kit» sono **due quantità diverse** appena il box Figma contiene un
+> margine, e nessuna misura interna a Figma può accorgersene: l'ha nominato l'affiancamento, che
+> confronta i due lati. *La regola «il margine di un blocco che dipinge non sta nel suo padding»
+> era già scritta qui, e non mi ha fermato perché avevo una verifica verde.*
+
+> **Un consumatore solo, e comunque un componente.** L'anello di completamento era un'istanza di
+> `progress-bar-circle`, ancorato al bollino della **testata**; il kit di `profilo` ha un SVG
+> inline 50×50 con anello **completo** a gradiente `#3f51b5` e cifra **nera bold**. La regola di
+> `cerca-risultati-luoghi` («non costruire una famiglia per un consumatore») vale quando il
+> **guscio esiste già**: qui non esisteva niente di adatto e l'alternativa erano quattro copie a
+> mano. Il modello è stato **campionato**, non dedotto — 12 angoli sul render, rampa di opacità
+> lineare 0→1 in senso orario da ore 12, scarto ≤0,04 su 11 punti; il dodicesimo cade sulla
+> discontinuità, e campionando a 354/358/2/6° i due lati coincidono in entrambi.
+
+> **Ho ribattuto a mano un dato prodotto dalla macchina, di nuovo.** Trascrivendo le quattro
+> colonne della tavola STATO ne ho perse due righe su cinquantadue, e il conteggio dei `\n` non
+> l'ha detto: **la verifica è che le quattro colonne siano alte uguale** (1456). Rimedio:
+> generare il letterale JS da `tavola_stato.py` con `JSON.stringify` e incollarlo verbatim, con
+> una guardia `if (righe !== 52) throw` **prima** di scrivere.
+
+⚠ **`bacheca-messaggio` è passata da Σ 4722 a Σ 5173, e non è una regressione.** Le sue istanze
+dell'hero erano **congelate all'altezza della main**; toccare la main le ha sciolte, e sotto c'era
+che il frame `title + subtitlexx` è **`visible: false` a tutte e quattro le bande** — l'hero di
+quella pagina non ha titolo. *Un totale che sale quando si toglie un congelamento è la misura che
+ricomincia a dire la verità*, e il dato è già mezza diagnosi per il suo giro.
+
+⚠ **Una ricerca in catalogo va fatta su tutta la page `Asset`, non su una sezione.**
+`bg-pattern-content-01-white` risultava assente perché guardavo «Pattern decorativi»: era altrove,
+e il secondo gradino della cascata bastava. E la didascalia di «Illustrazioni, mappe e UI» dichiara
+**12 asset** dove la griglia ne ha **26** — conteggio già stale prima di questo giro, lasciato
+com'è per non aggiungere un secondo numero non verificato.
+
+## Un no-op che dipende dalla visibilità, e una main che 88 consumatori smentivano (21/08)
+
+Giro su `myposte-index` (fascia post login): Σ **5002 → 727**, tre blocchi su dieci a delta 0,
+**30 schermate chiuse tutte ferme**. Diario in
+[`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+
+> **`layoutSizingHorizontal` scritto su un nodo INVISIBILE è un no-op silenzioso.** Non
+> solleva, non cambia niente, e la rilettura nella stessa chiamata riporta il valore vecchio.
+> Si aggiunge alla lista dei no-op (`resize` dentro la struttura interna di un'istanza,
+> `layoutMode` su un figlio d'istanza), ma con un discriminante nuovo: non è *dove* sta il
+> nodo, è **se renderizza**. Figma non impagina ciò che non vede — vale per le scritture di
+> layout come per le letture di geometria.
+
+> **E il rimedio ovvio ha un corollario costoso: accendere, scrivere e rispegnere lascia la
+> scatola alla misura ACCESA.** Le due main di `Card/service` sono rimaste 214 col corpo
+> spento (dovevano essere 114) e le dieci istanze con loro. Nessuna delle tre leve solite
+> (round-trip del sizing, `visible` off/on, giro della property) la scioglie **sull'istanza**:
+> si scioglie **sulla main**, con `resize()` a un valore *diverso* seguito dal ritorno ad
+> `AUTO`, e da lì scende a tutte.
+
+> **Quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non è una scelta
+> editoriale: è la firma di una main sbagliata.** Lo slot `Bottoni` di `Card/picture` mostrava
+> i **due bottoni di default ereditati** e il primo a `Size=default` dove il kit dà un solo
+> `.btn.btn-xs`. Il censimento che decide non conta le istanze, conta **quante dicono la stessa
+> cosa contro il main**: 88 istanze di pagina su 88 (`1 bottone, size=xs`), e sui frame di
+> pagina l'unica consumatrice non allineata era la schermata che stavo aprendo.
+
+> **Un valore che il kit fa variare col breakpoint va LEGATO, non scelto sulla banda che stai
+> guardando.** Avevo messo il `paddingBottom` del gruppo a `0` letterale perché a lg il kit dà
+> 52: `landing` e `premium` a xs sono scese di 80 ciascuna (10 card × 8) e due schermate chiuse
+> sono uscite dal loro numero. Il portatore è `component/button/group/margin` — 8 a xs, 0 da
+> sm, il `margin-bottom` del `.btn-container` (`core.css:12744`).
+
+> ⚠ **E su quello mi sono auto-smentito nello stesso giro**: avevo scritto che il legame le
+> aveva portate «a delta 0 dove prima stavano a +8». Il +8 veniva dal **diario** di `landing`
+> (11536,98), che è un numero vecchio; la **base** diceva 11528,98, cioè già esatto. Il legame
+> non ha migliorato niente: ha rimesso a posto ciò che il letterale aveva rotto. *Un confronto
+> si fa contro la base rigenerata, mai contro il numero che ci si ricorda.*
+
+> **`absoluteBoundingBox` sul frame di pagina non scioglie una scatola stantia più in basso.**
+> Forza il ricalcolo del nodo che interroghi, non di un discendente: il padre allora somma un
+> numero vecchio **senza fallire**. `myposte-index — lg` è uscita 4202,28 con dentro 163,64 di
+> contenuto; la lettura successiva, che era scesa nell'albero, ha detto 4136,64. `dump_altezze.js`
+> ora **scende di qualche livello in ogni frame** prima di leggerlo. È la terza forma dello
+> stesso difetto (dopo `n.height` stantio e i frame di pagina `FIXED`), e la firma è sempre la
+> stessa: *un contenitore che dichiara un numero che i suoi figli non fanno.*
+
+> **Prima di inventare un modello per un carosello, cerca il carosello che il file ha già
+> modellato.** La ricetta di `home` (`row row-space` verticale con **gap 15**, pista orizzontale
+> che ritaglia, `slick-dots`) porta con sé il numero che non avrei indovinato: i 15px fra pista
+> e puntini non sono una spaziatura di design, sono il `padding-bottom: 15px` della `.slick-list`
+> del vendor.
+
+> **Un margine per frame, e ogni frame porta il suo token.** In «Il tuo patrimonio» mancavano
+> quattro margini adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`): la
+> tentazione era un solo `paddingTop` da 32 o 40, cioè un numero composto che nessun token può
+> portare e che chi lo rilegge non sa scomporre. Due frame — la `.row-space` e la colonna col
+> `my-3` — sono esattamente l'albero del kit, e ognuno tiene un legame vero.
+
+**Fatti del kit da non ri-derivare** (`myposte/index.shtml`): `.panel-cards-service` compare su
+una pagina sola, dieci volte, raggio **12**, `min-height: 168` da sm; il `box-summary` ha **uno o
+due** `.form-group` e «due campi» **non si deduce dall'altezza** (con etichette a una riga il box
+misura 88 come a un campo solo); `equalizeCycle('.equalize-wrap', '.obj-wrap')` con
+`equalize-forced` pareggia le etichette **anche a xs**, e in Figma è `FILL` verticale sul campo
+corto con l'alto lasciato `HUG`. I tre caroselli della pagina hanno slide 345·372·322·388
+(«Potrebbe interessarti», 4 slide, 2 puntini da sm e 4 a xs) e 414·744·482·582 («In evidenza»,
+3 slide, nessun puntino).
+
+## Lo slot che «non huggava», e le tre ragioni sbagliate (21/08)
+
+Ripreso su richiesta dell'utente il modello a SLOT che il giro su `Card/service` aveva
+abbandonato. La nota che avevo lasciato — «uno SLOT non hugga il proprio contenuto» — era
+falsa, e anche l'ipotesi con cui volevo sostituirla.
+
+> **`createSlot()` restituisce un nodo con `layoutMode: NONE`, e un nodo senza auto-layout non
+> hugga.** Non è una proprietà degli SLOT. L'errore lo dice per esteso — *«HUG can only be set
+> on auto-layout frames or text children of auto-layout frames»* — e io ci avevo letto un
+> limite del tipo di nodo. La prova che discrimina non è ripetere la scrittura: è che nel file
+> **esistono slot che leggono `sizV: HUG`** (quello di `button-group`), cioè un contro-esempio
+> interno che smentiva la mia regola da settimane. *Quando una regola che hai scritto tu
+> contraddice un nodo che è già nel file, ha ragione il nodo.*
+
+> **E la seconda ipotesi era sbagliata quanto la prima.** Avevo pensato al no-op silenzioso sui
+> nodi invisibili scoperto lo stesso giorno: l'esperimento con lo slot **acceso** dà lo stesso
+> errore. Una spiegazione nuova che spiega il sintomo non è per questo la causa — e l'unico
+> modo di saperlo era l'esperimento controllato, una variabile alla volta, su materiale
+> usa-e-getta.
+
+> **Il doppio carrier non è un errore di stile: il motore lo VIETA.** `componentPropertyReferences`
+> su un figlio di slot risponde *«Cannot set component property references on slot sublayer»*.
+> Dentro uno slot il contenuto è contenuto: la regola «una property è la garanzia, il nome è la
+> rete» qui è applicata da Figma. Le property, invece, si cancellano senza storie e le
+> referenze cadono con loro.
+
+**Il censimento che autorizza uno slot conta le FIRME di contenuto, non le istanze.** Su
+`Card/service`: dieci card, cinque col riepilogo, **cinque firme distinte** (uno o due
+`.form-group`, testi diversi). La forma a property costringeva a tenere un secondo campo
+nascosto e ad accenderlo con un booleano — la macchina di segnaposto nascosti già criticata su
+`button-group`. Tolte cinque property (9 → 6).
+
+**Tre trappole dell'autorazione, tutte pagate.** Il primo `append` che materializza lo slot
+**deve stare da solo nella sua chiamata** (era già scritto qui, e l'ho saltato tre volte);
+**`findOne` non vede il nodo SLOT su due card su dieci** e in modo intermittente — non è la
+regola nota su `findAll`, qui sfugge lo slot stesso, e la ricorsione esplicita lo trova su
+tutte; e **una camminata che parte da una page non caricata restituisce `children` parziali**,
+per cui la stessa identica funzione trova la riga in una chiamata e no in quella dopo.
+
+> **Indicizzare una riga per posizione è la scrittura più fragile che ci sia.** Tre card di xs
+> hanno ricevuto il contenuto di un'altra: ogni chiamata aveva riportato successo e il testo
+> scritto era giusto — **sbagliato era il bersaglio**. Si indirizza per una chiave stabile (qui
+> il titolo) e si verifica con una tabella `chiave → atteso`, mai con l'ordine dei figli.
+
+**Il cancello**: 200 altezze **identiche alla cifra**, 549.076,6789 prima e dopo, con le 40
+card al valore del kit e zero divergenze di contenuto. *Un cambio di carrier si verifica dal
+fatto che NON muove niente* — ed è nello stesso giro che è venuto fuori un difetto di contenuto
+che nessuna altezza vedeva: il modello a property portava «Saldo totale» e «Linea fibra» dove
+il kit dà **«Saldo»** e **«Linea»**.

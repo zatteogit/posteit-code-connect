@@ -1,5 +1,156 @@
 # Passaggio di consegne
 
+## Stato al 21/08 (secondo giro) — `myposte-index` IN CORSO: Σ 5002 → 629
+
+**Base**: 200 frame, checksum **549.076,6789**. **30 schermate chiuse su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo   # ⚠ SEMPRE con --grappolo (direttiva 20/08)
+    python3 tools/gate/tavola_stato.py            # e si incollano le 4 colonne nella tavola Figma
+
+Diario: [`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+Delta di pagina **−94 / +295 / −130 / −110**; **quattro blocchi su dieci a delta 0** e la
+scomposizione che torna alla cifra col delta di pagina a tutte e quattro le bande.
+
+### Che cosa e' stato fatto
+
+1. **«Il mondo Poste» (era l'86 % del delta) a 1928 · 1654 · 1352 · 1358**, il contributo del
+   kit alla cifra: chiusa la riga delle dieci `Card/service`, l'equalizzazione delle etichette
+   del `box-summary`, il `.btn-container` che mancava sotto l'intestazione, e il
+   `margin-bottom` dell'`h2` spostato sulla colonna che lo trattiene.
+2. **«Potrebbe interessarti» a 608 · 624 · 640 · 646**: era una griglia di tre card che a xs
+   impilava, il kit e' un carosello di **quattro** slide che ritaglia. Ricostruito con la
+   ricetta gia' usata sul carosello Notizie di `home`.
+3. **La main `Card/picture` corretta al tier giusto**: mostrava i **due bottoni ereditati**
+   dallo slot e `Size=default` dove il kit da' un solo `.btn-xs`. Censimento prima di
+   scrivere: **88 istanze di pagina su 88 lo sovrascrivevano gia'**.
+4. **«Il tuo patrimonio» a 221,64 · 173,64 · 189,64 · 195,64**: mancavano quattro margini
+   adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`). Ricostruito l'albero
+   del kit, un frame per margine, ognuno col suo token.
+5. **Il corpo di `Card/service` e' passato a SLOT** (ripreso su richiesta dell'utente): la nota
+   «uno SLOT non hugga» era falsa — `createSlot()` da' un nodo senza auto-layout, ed e' quello
+   a non huggare. Tolte cinque property (9 → 6), venti card riautorate col contenuto del kit,
+   **200 altezze identiche alla cifra**.
+6. **«Aiutaci a migliorare» a 384 · 272 · 280 · 280**: dentro c'era un'istanza di
+   **`media-wizard`**, che nel markup della pagina **non compare** — stesso difetto gia' chiuso
+   su `cerca-spedizioni`. Ricostruito l'albero del kit; l'illustrazione `ico-cloud-online`
+   **era gia' nella page `Asset`** (la segnalazione di library che la dava per mancante era
+   invecchiata) ed e' arrivata come istanza.
+
+### Aperte su `myposte-index` (misurate, NON eseguite) — §8 del diario
+
+- **«In evidenza»** (−13 / **+170** / −45 / −23): terzo carosello della pagina, **tre** slide
+  (414 · 744 · 482 · 582) alte 363 · 188 · 210 · 188, senza puntini. Figma ne ha due, in una
+  riga che non ritaglia. Le card 2 e 3 sono **`Card/bg/config-01-stretch`**, che esiste gia' e
+  porta in descrizione l'ancora di *questa* pagina.
+- ⚠ **`Card/bg/config-01-stretch` ha il padding doppio**: il suo `wrap` porta
+  `paddingRight 24` **oltre** alla colonna `img-wrap` da 240, mentre nel kit il 240 *e'* il
+  `padding-right`. A 558 il pannello di testo esce 270 contro i 292 del kit. **Zero istanze**:
+  si corregge sul componente senza toccare nessun consumatore.
+- Restano `abstract`, `Operazioni veloci`, `Le tue attivita'`, `Per i dipendenti`,
+  `Profilo finanziario`.
+
+### Aperte, di sistema
+
+1. **`absoluteBoundingBox` sul frame di pagina NON scioglie una scatola stantia piu' in
+   basso.** Il dump ha riportato `myposte-index — lg` a 4202,28 con dentro 163,64 di
+   contenuto; leggere i discendenti (o il round-trip del `primaryAxisSizingMode` sulla catena)
+   lo rimette a 4136,64. Il dump della base ora **scende di qualche livello in ogni frame**
+   prima di leggerlo; `tools/gate/dump_altezze.js` va allineato.
+2. **`layoutSizingHorizontal` e' un no-op silenzioso su un nodo invisibile**, e il giro
+   accendi-scrivi-rispegni lascia la scatola alla misura ACCESA (si scioglie sulla main col
+   `resize()` a un valore diverso).
+2-bis. **`setProperties` che cambia una VARIANTE va da solo nella chiamata**: scritti `Size` e
+   `Type` insieme, `Type` attecchisce e `Size` torna al default, senza errore. Va sempre
+   riletto.
+3. Restano le voci del 21/08 mattina: `bacheca-messaggio` con l'hero senza titolo; la guardia
+   delle immagini che non copre i `background-image` (gia' dichiarata in
+   `tools/gate/misura_forma.mjs`); la didascalia «12 asset» della page `Asset` che ne ha 26.
+4. E le tre del 20/08: lo slot di `button-group/default` a `HUG` (685 istanze), `has border`
+   da cablare su `advantage-detail-spec/contenitore`, i portatori di illustrazione che sono
+   FRAME con un fill invece di istanze del catalogo.
+
+### Il prossimo lavoro
+
+Finire `myposte-index` partendo da **«In evidenza»** (da sola +170 a sm, cioe' il grosso del
+residuo), poi i cinque blocchi minori e il cancello visivo.
+
+⚠ **Un'altra sessione lavora sullo stesso file**: il PR **#44** («Base rigenerata dopo il
+merge: 31 chiuse su 50») e' aperto in parallelo. Prima di riaprire, rigenerare la base e
+confrontare le liste delle chiuse.
+
+⚠ Prima di riaprirla, **rigenerare la base**: e' il primo passo del giro, e il file vivo ha
+piu' di un autore.
+
+## Stato al 21/08 — `profilo` CHIUSA, trentesima; apre la fascia POST LOGIN
+
+**Base**: 200 frame, checksum **544.113,6788**, rigenerata dal file vivo a inizio giro
+(544.321,6788) e poi **invariata per tutto il cancello visivo**. **30 schermate chiuse su 50.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorita' e' a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+`profilo` chiude a **Σ 0** (2653 · 2005 · 1735 · 1726, il kit alla cifra) e col cancello
+visivo eseguito su tutte e quattro le bande: blocchi 8×8 **11,04 / 10,03 / 9,10 / 6,72 % →
+10,05 / 7,91 / 7,24 / 5,45 %**. Diario: `scratchpad/schermata-profilo.md`.
+
+**La fascia «con form» e' interamente chiusa**, quindi si e' passati alla seconda:
+`classifica.py --form` la ordina, e dentro la fascia decide la distanza dal kit.
+
+### Che cosa e' stato fatto
+
+Sui numeri, due difetti in un blocco solo (`abstract/default-12col`, −33/−97/−56/−56):
+
+1. **`has breadcrumb` non pilotava niente**: la property esiste con default `true`, ma nelle
+   varianti `xs` e `sm` **il nodo non esisteva**. Aggiunto e cablato.
+2. **Il `paddingBottom` di `mode-reverse`** (64 + 32 di margine): `profilo` e' l'unica delle
+   **dieci** consumatrici ad avere quella classe → override d'istanza, non main.
+
+Col cancello visivo, **sei difetti a delta di altezza zero**: l'illustrazione dell'hero
+mancante (un `background-image` di `myp.css`, non un `<img>`), il pattern `::after` di
+`mode-reverse`, l'anello di completamento (era la famiglia della TESTATA), il grassetto di
+`<strong>`, un punto di troppo, e il titolo centrato a xs dove il kit lo vuole a sinistra.
+
+### Aperte, di sistema (misurate, NON eseguite)
+
+1. **`bacheca-messaggio` e' scesa da Σ 4722 a Σ 5173** — e non e' una regressione: le sue
+   istanze dell'hero erano **congelate all'altezza della main**, e toccare la main le ha
+   sciolte. Sotto c'era che il frame `title + subtitlexx` e' **`visible: false` a tutte e
+   quattro le bande**: l'hero di quella pagina non ha titolo. Il dato e' pronto per il suo
+   giro.
+2. **La guardia delle immagini non copre i background CSS.** Conta gli `<img>`, e la sua
+   ipotesi (`<picture><source>` scambia il file senza cambiare il numero di elementi) non vale
+   per un `background-image` che il breakpoint accende e spegne. Su `profilo` il kit da' 0 a
+   tutte e quattro le bande e Figma 0 · 2 · 2 · 2, **correttamente**. Da dichiarare nello
+   strumento.
+3. **La sezione «Illustrazioni, mappe e UI» della page `Asset` dichiara «12 asset» e ne ha
+   26** — il conteggio in didascalia era gia' stale prima di questo giro. Non toccato per non
+   metterci un secondo numero non verificato.
+4. Restano le tre voci di sistema del 20/08: lo slot di `button-group/default` a `HUG`
+   (685 istanze), `has border` da cablare su `advantage-detail-spec/contenitore`, e i
+   portatori di illustrazione che sono FRAME con un fill invece di istanze del catalogo.
+
+### Il prossimo lavoro
+
+`python3 tools/gate/classifica.py --form`. La fascia **post login** continua con
+**`myposte-index`** (Σ 5002) e **`bacheca-messaggio`** (Σ 5173) — che condividono l'hero e per
+cui il punto 1 qui sopra e' gia' mezza diagnosi.
+
+⚠ Prima di aprirle, **rigenerare la base**: e' il primo passo del giro, e il file vivo ha piu'
+di un autore.
+
+---
+
+> ⚠ **La sezione qui sopra e' la piu' recente e i suoi numeri di base sono quelli validi.**
+> Quella che segue viene dalla **sessione parallela** (PR #44) ed e' stata scritta prima: le
+> sue misure restano vere per tutto tranne le tre schermate toccate dopo — `profilo`,
+> `myposte-index` e `bacheca-messaggio` — quindi il suo checksum **543.296,6788** e' un
+> fotogramma superato, non un numero sbagliato. Le altre 190 righe delle due basi coincidono
+> alla cifra, `menu` compreso: la differenza *e'* il lavoro fatto in mezzo.
+
 ## Stato al 21/08 — PR #41 MERGIATO, e il file ha due autori
 
 ⚠ **Leggi questo prima di tutto.** Il PR #41 e' stato **mergiato** in `main`, e nello stesso
@@ -95,10 +246,6 @@ di default e stati d'interazione, misurati).
    pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento esiste
    su **una sola**; `#overlay` (`#1A1C1E @ .5`) e `.modal-backdrop` (`#000000 @ .5`) sono due
    scrim diversi per lo stesso ruolo allo stesso z-index.
-
-> ⚠ Le sezioni sotto questa vengono dalla **sessione parallela** e descrivono lavoro
-> gia' su `main`. Restano perche' portano le misure; ma i **numeri di base** validi sono
-> quelli di questa sezione, che e' la piu' recente ed e' stata rimisurata dal file vivo.
 
 ## Stato al 20/08 (diciannovesimo giro) — `scheda-default` CHIUSA
 

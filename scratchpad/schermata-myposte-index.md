@@ -1,0 +1,337 @@
+# Schermata `myposte-index` — il giro (21/08)
+
+Fascia **post login**, seconda schermata dopo `profilo`. Base di partenza **544.113,6788**
+(200 frame, zero stantie, zero sbordi), Σ 5002 con delta −1147 / −921 / −1447 / −1487.
+
+## 1. La scomposizione: un blocco spiega l'86 %
+
+Dieci blocchi per banda, e l'aritmetica torna alla cifra (Σ dei delta di blocco = delta di
+pagina su tutte e quattro le bande). Il quadro:
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| abstract | −16 | −24 | −30 | −8 |
+| Operazioni veloci | −24 | −16 | −16 | −16 |
+| Le tue attività | −45 | −35 | −19 | −43 |
+| In evidenza | −13 | **+170** | −45 | −23 |
+| Il tuo patrimonio | **0** | **0** | **0** | **0** |
+| **Il mondo Poste** | **−1780** | **−1558** | **−1248** | **−1248** |
+| Per i dipendenti | −56 | +60 | −40 | −40 |
+| Potrebbe interessarti | **+823** | +456 | +53 | −7 |
+| Aiutaci a migliorare | **0** | **0** | **0** | **0** |
+| Profilo finanziario | +60 | +140 | +20 | +20 |
+
+**«Il mondo Poste» da solo vale l'86 % del delta a lg**, e la causa era dichiarata: una nota
+nel blocco diceva «⚠ 10 × `.dashboard-item > .panel.panel-cards.panel-cards-service...`:
+nessuna famiglia Figma corrispondente. Non disegnati — la lacuna resta visibile invece di
+essere coperta da una card plausibile ma sbagliata».
+
+> **Una lacuna dichiarata è il contrario di un difetto nascosto.** Il blocco rendeva 110
+> contro i 1358 del kit, e nessuno avrebbe potuto scambiarlo per un errore di valore: la
+> nota diceva *cosa* mancava e *perché* non era stato coperto. È la regola del segnaposto
+> applicata a un componente intero.
+
+## 2. Costruita la famiglia `Card/service`
+
+Misura sul DOM di tutte e dieci le card × quattro larghezze
+(`scratchpad/kit-cards-service.json`, sonda `sonda-cards-service.mjs`). Fatti da non
+ri-derivare:
+
+- **`.panel-cards-service`** (`myp.css:19-58`, banda xs `:96-107`) compare **su una pagina
+  sola** del kit, dieci volte;
+- raggio **12** — fuori dalla scala del file (0·4·8·16·24·32);
+- `panel-wrap` padding **16**, `min-height: 168` da sm (`auto` a xs);
+- `panel-heading`: `h3.cards-text-heading` **20/30 peso 600** (16 a xs) + icona tonda
+  **48** (32 a xs) col glifo a **28,8**;
+- icona tonda: `#FFF47E` sulle gialle, `#F2F8FF` sulle bianche, **trasparente a xs**;
+- `panel-footer`: padding 0, fondo trasparente, `.btn-link` alto 24 + il `margin-top: 8`
+  che il `.btn` porta sempre → **32**;
+- superficie: bordo **`#E2E2E6` senza ombra a xs**, **`#F3F3F3` con ombra `2 2 r8 s8` al
+  5 % da sm** — cioè **esattamente la ricetta della superficie** già in uso nel file
+  (`semantic/elevation/responsive/border-color` + stile `elevation/responsive`);
+- box del corpo: `.box-rack.box-summary` **88** alto, padding 16, raggio **16**, `#FFF47E`,
+  con `margin: 4px 0 8px`.
+
+**Un asse solo, il tono** (`accent` | `default`): tutto il resto risponde al breakpoint
+**per modo** — icona, min-height, corpo del titolo, spaziatura del corpo sono variabili di
+`Responsive`. Nove token nuovi e uno stile (`component/card/service/*`).
+
+> **L'unica cosa che avrebbe chiesto un asse è un ALLINEAMENTO, e non è legabile.** Il kit
+> allinea il titolo in alto a xs (`align-items-top`) e al centro da sm. Ma a xs l'icona (32)
+> domina la line box del titolo (30), quindi **l'altezza non cambia**: il costo è 1px di
+> posizione del testo su una banda. Dichiarato nella descrizione invece di raddoppiare le
+> varianti.
+
+> **Il `min-height: 168` del CSS e i 294 resi sono due cose diverse, e solo la prima è del
+> componente.** Le dieci card rendono 294 da sm perché `doEqualize` scrive il massimo del
+> gruppo `.equalize-height` — e quel gruppo **attraversa più blocchi della pagina**, quindi
+> 294 non è l'altezza naturale di nessuna delle dieci. Il componente porta 168 (per modo, 0
+> a xs); il 294 sta sulle **istanze**, che è letteralmente dove il kit lo scrive.
+
+> **`itemSpacing: 24` con celle a frazione dà le card del kit alla cifra.** `(1140−48)/3 =
+> 364` a lg, `(940−48)/3 = 297,33` a md, `(720−24)/2 = 348` a sm, `390` a xs: sono i quattro
+> numeri misurati. Il gutter Bootstrap si esprime come gap quando i bordi esterni non ce
+> l'hanno, e qui non ce l'hanno.
+
+> **`counterAxisSpacing` riproduce `.row-fix` senza numeri negativi.** Il kit dà alla card
+> `margin-bottom` 16/24 e alla riga un `margin-bottom` **negativo identico**, che cancella
+> il margine dell'ultima riga di celle. In un `WRAP` il gap fra le linee non compare dopo
+> l'ultima: stesso risultato, nessun numero inventato. Riga a **1252** contro i 1276 del kit,
+> che è esattamente il contributo effettivo (1276 − 24).
+
+## 3. Il colore dei glifi — segnalazione dell'utente, confermata dal campionamento
+
+Tutti e dieci i glifi rendevano **verde `#006D36`**. La causa è la trappola già scritta —
+*uno swap si porta dietro gli override del nodo che sostituisce* — ma in una forma peggiore:
+il glifo era stato **clonato da un'istanza esistente** (`dettaglio/010a-check-m`, una spunta
+di successo, verde per il suo contesto) ed era finito **nella main**. Da lì lo swap lo ha
+propagato a tutte e dieci.
+
+> **Clonare un'icona per averne una remota semina il colore del contesto di partenza.** La
+> geometria era giusta, la main era remota, la property funzionava, e ogni censimento sui
+> legami passava: `overrides` sul glifo elencava `fillStyleId+fills`, e nient'altro lo
+> diceva. Chiuso con `resetOverrides()` sulla foglia — main e dieci istanze — che riporta il
+> **fill nativo della library**.
+
+⚠ **Residuo dichiarato**: il nativo della library è **`#1A1A1A`**, il kit rende **`#000000`**
+(l'SVG del kit non dichiara `fill`, quindi prende il nero di default; il `currentColor`
+sarebbe `#1A1C1E`). Sono 26 livelli su un glifo di 28,8px. **Non si sovrascrive**: la
+direttiva dice che le icone arrivano dalla library come istanze di main remoti, e forzare il
+colore su ogni istanza è esattamente ciò che quella regola vieta.
+
+## 4. Il blocco chiuso sulle quattro bande: 1928 · 1654 · 1352 · 1358
+
+Il contributo del kit alla cifra a tutte e quattro le bande (blocco + margin-bottom).
+Tre difetti indipendenti oltre alla riga di card, e ognuno ha una regola dentro.
+
+> **Un `layoutSizingHorizontal` scritto su un nodo INVISIBILE è un no-op silenzioso.** Il
+> secondo campo del `box-rack` e il wrapper `cards-content` sono governati da un booleano e
+> nascono spenti: `c.layoutSizingHorizontal = 'FILL'` non solleva, non cambia niente, e la
+> rilettura nella stessa chiamata riporta `FIXED`. Si accende il nodo, si scrive, lo si
+> rispegne. *Figma non impagina ciò che non renderizza — vale per le scritture di layout come
+> per le letture di geometria.*
+
+> **E il corollario costoso: accendere e rispegnere lascia la scatola alla misura ACCESA.**
+> Dopo quel giro le due main erano 214 con il corpo spento (dovevano essere 114), e le dieci
+> istanze con loro. Nessuna delle tre leve solite (round-trip del sizing, `visible` off/on,
+> giro della property) la scioglie **sull'istanza**: si scioglie **sulla main**, col
+> `resize()` a un valore diverso seguito dal ritorno ad `AUTO`, e da lì scende a tutte.
+
+> **L'equalizzazione delle etichette del kit è `FILL` verticale, e qui serve solo dove ci
+> sono due campi.** `equalizeCycle('.equalize-wrap', '.obj-wrap')` con `equalize-forced`
+> pareggia le due `label-like` di «Servizi al cittadino» — «Spid» e «PEC (Posta elettronica
+> certificata)» — e quindi allinea in basso i due valori. In Figma: campo corto a `FILL`
+> verticale, etichetta a `FILL` verticale, campo alto lasciato `HUG` perché è lui a dettare
+> la misura. Risultato **238 a xs e box 136 da sm**, il kit al pixel, e i due valori alla
+> stessa `y`. *Sulla main resterebbero HUG entrambe: la riga collasserebbe se ogni figlio
+> fosse `FILL` — l'equalizzazione va sull'istanza che ha due campi, non sulla famiglia.*
+
+> **«Ha due campi» non si deduce dall'altezza del box.** «Risparmio postale» ha due campi
+> (`Libretti`, `Buoni`) e il box misura 88 come le card a un campo, perché le etichette
+> stanno su una riga sola. Contare i `.form-group` è l'unica lettura che discrimina.
+
+**Il `.btn-container` mancava del tutto.** La CTA «Mostra dettagli» stava nuda dentro la
+`col-4`, alta 24 dove il kit dà **40** — `.btn-container` con il `margin: 8` sopra e sotto del
+`.btn`. Messa l'istanza di `button-group/default` (`responsive=true, layout=inline`), col link
+dentro lo SLOT, allineamento a destra **sullo slot** (nel gruppo è inerte) e `paddingBottom` 8
+scollegato da `component/button/group/margin` — quel token è il margine del *contenitore*, che
+qui esce e collassa col `row-space`, mentre gli 8 da modellare sono quelli del `.btn`.
+
+> **Il `margin-bottom` di un titolo appartiene alla colonna che galleggia, non alla riga.**
+> Gli 8 dell'`h2` erano `paddingBottom` della riga d'intestazione: a xs, dove le colonne si
+> impilano, il totale tornava lo stesso; da sm, dove galleggiano, la riga vale
+> `max(col-8, col-4)` e il kit dà **44** contro i 48 di Figma. Spostati sulla `col-8`: −4 a
+> sm e md, zero a xs e lg. *Un padding messo un livello troppo su è invisibile esattamente
+> nella banda in cui le colonne non convivono.*
+
+## 5. Il carosello «Potrebbe interessarti»: 608 · 624 · 640 · 646
+
+Il kit ne fa un `slick-h-scroll-items` con **quattro** slide `Card/picture` che ritaglia alla
+finestra; Figma ne faceva una griglia di **tre** card che a xs impilava. Ricostruito con la
+ricetta che il file usa già sul carosello Notizie di `home` — `row row-space` verticale con
+**gap 15** (che è il `padding-bottom` della `.slick-list`), dentro una **pista orizzontale che
+ritaglia**, e sotto i `slick-dots`. Contributi del kit alla cifra alle quattro bande.
+
+> **Prima di inventare un modello per un carosello, cerca il carosello che il file ha già
+> modellato.** La ricetta di `home` porta con sé il numero che non avrei indovinato: i 15px fra
+> pista e puntini non sono una spaziatura di design, sono il `padding-bottom: 15px` della
+> `.slick-list` del vendor.
+
+**E il difetto grosso non era della pagina: era della main `Card/picture`.** Lo slot `Bottoni`
+del suo `button-group` mostrava **i due bottoni di default ereditati** e il primo a
+`Size=default` (52) dove il kit dà un solo `.btn.btn-xs` (36). Censimento prima di scrivere:
+**88 istanze di pagina su 88 lo sovrascrivevano già** (`1 bottone, size=xs`), 125 istanze di
+board no, e sui frame di pagina l'unica consumatrice non allineata era `myposte-index`.
+
+> **Quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non è una scelta
+> editoriale: è la firma di una main sbagliata.** Il censimento che decide non conta le istanze,
+> conta **quante di esse dicono la stessa cosa contro il main** — 88 su 88.
+
+> **E il `paddingBottom` andava LEGATO, non azzerato.** L'avevo messo a `0` letterale perché a lg
+> il kit dà 52: `landing` e `premium` a xs sono scese di **80 ciascuna**, cioè 10 card × 8, e
+> due schermate chiuse sono uscite dal loro numero. Il valore giusto è
+> `component/button/group/margin` — 8 a xs, 0 da sm, cioè il `margin-bottom` del `.btn-container`
+> (`core.css:12744`). Legandolo, sono tornate esatte.
+
+> ⚠ **Correzione a me stesso, nello stesso giro.** Avevo scritto qui che il legame le aveva
+> portate «a delta 0 dove prima stavano a +8»: **falso**. Il +8 veniva dal diario di `landing`
+> (11536,98), che è un numero vecchio; la **base** diceva 11528,98, cioè già esatto. Il legame
+> non ha migliorato niente — ha *rimesso a posto* quello che il letterale aveva rotto. *Un
+> confronto va fatto contro la base rigenerata, mai contro il numero che si ricorda.*
+
+## 6. «Il tuo patrimonio»: l'albero del kit, e quattro margini che nessuno portava
+
+Delta **−56 / −56 / −64 / −64**, cioè quasi costante: la firma di una causa sola. Erano
+**quattro margini adiacenti** che in Figma non aveva nessuno — il `margin-bottom: 8` dell'`h2`,
+il `margin-top` della `.row-space` (16 · 16 · 24 · 24) e i due 16 del `my-3` sul `.box-rack`.
+Ricostruito l'albero del kit — `Contenuto` con `itemSpacing 8`, un `row row-space` col
+`paddingTop` legato a `component/main/row-space/margin-top`, e dentro un `col-sm-12` che porta
+il `my-3` legato a `utility/spacing/3` — il blocco esce **221,64 · 173,64 · 189,64 · 195,64**,
+il contributo del kit alla cifra.
+
+> **Un margine per frame, e ogni frame porta il suo token.** La tentazione era un solo
+> `paddingTop` da 32 (16 + 16) o 40 (24 + 16): un numero composto che nessun token può portare
+> e che chi lo rilegge non sa scomporre. Due frame — uno per la `.row-space`, uno per la
+> colonna col `my-3` — sono esattamente l'albero del kit, e ognuno tiene un legame vero.
+
+> ⚠ **E il dump ha letto la scatola vecchia proprio su questo blocco.** Subito dopo le
+> scritture, `absoluteBoundingBox` sul frame di pagina dava `myposte-index — lg` a **4202,28**
+> con dentro un blocco da 261,28 che dichiarava 229,28 e conteneva 163,64. Non si scioglie
+> leggendo il frame: si scioglie **scendendo**, cioè leggendo i discendenti (o col round-trip
+> del `primaryAxisSizingMode` su tutta la catena). *`absoluteBoundingBox` forza il ricalcolo
+> del nodo che interroghi, non di un discendente la cui scatola è stantia: il padre allora
+> somma un numero vecchio senza fallire.* Il dump della base ora scende di qualche livello in
+> ogni frame prima di leggerlo, e il totale è la guardia che lo verifica.
+
+## 7. «Aiutaci a migliorare»: il `media-wizard` che non sta nel markup, seconda volta
+
+Delta −40 / −58 / −58 / −58, chiuso a **384 · 272 · 280 · 280**, il contributo del kit alla
+cifra. Dentro la pillola c'era un'istanza di **`media-wizard`**, che nel markup di questa pagina
+**non compare** — è lo stesso difetto già chiuso su `cerca-spedizioni`, e la prova che decide non
+è il confronto visivo ma il fatto che la classe non c'è. Al suo posto l'albero del kit:
+`.row` con l'`h2` (36 + mb 8) e `.row.mt-4` (margin-top 24) con `col-sm-3` immagine e `col-sm-9`
+testo (`box-editable-area` 70 = h3 30 + 8 + p 24 + 8, poi `.btn-container.mt-2` da 52).
+
+> **La cascata degli asset si RILEGGE prima di dichiarare un buco.** Il diario di
+> `cerca-spedizioni` diceva che `ico-cloud-online` non è in library e va lasciato a segnaposto;
+> nel frattempo qualcuno l'ha **aggiunto alla page `Asset`** (200×120, con la didascalia «PNG del
+> kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale` e `-scrivi`. La regola prevede
+> esattamente questo secondo gradino, e qui bastava usarlo. *Una voce di segnalazione invecchia
+> come una voce di backlog: si ri-verifica prima di eseguirla.* (Da aggiornare in
+> `SEGNALAZIONE-LIBRARY.md` §7-bis.)
+
+> **`img-responsive` non è una scatola, è un tetto.** L'immagine è 200×120 naturali con
+> `max-width: 100%`: a sm e md la colonna è più stretta (149,47 e 164,31) e l'immagine **scala**
+> — 89,69 e 98,59 di altezza, che è ciò che rende la colonna sinistra più bassa di quella di
+> destra. Sono numeri del kit, non stime: ogni banda è un frame a sé e li porta espliciti.
+
+> ⚠ **`setProperties` che cambia una VARIANTE va da solo nella chiamata, e va RILETTO.** Scritti
+> `Size` e `Type` insieme, `Type` attecchisce e `Size` torna al default — senza errore. È la
+> forma speculare della trappola già scritta («cambiare una variante azzera le property di
+> testo»), e qui è costata due giri: il gruppo restava 68 invece di 52 su una banda su quattro,
+> cioè il difetto che passa inosservato perché *quasi* tutto è giusto.
+
+## 8. Stato
+
+| banda | kit | Figma | delta |
+|---|---|---|---|
+| xs | 5411,64 | 5317,64 | **−94** |
+| sm | 4598,64 | 4893,64 | **+295** |
+| md | 4280,64 | 4150,64 | **−130** |
+| lg | 4304,64 | 4194,64 | **−110** |
+
+Σ **5002 → 629**, e le **30 schermate chiuse sono tutte ferme al loro numero**. **Quattro** blocchi su dieci sono a delta 0; la scomposizione torna alla cifra col
+delta di pagina a tutte e quattro le bande. I residui per blocco:
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| abstract | −16 | −24 | −30 | −8 |
+| Operazioni veloci | −24 | −16 | −16 | −16 |
+| Le tue attività | −45 | −35 | −19 | −43 |
+| In evidenza | −13 | **+170** | −45 | −23 |
+| Il tuo patrimonio | **0** | **0** | **0** | **0** |
+| Il mondo Poste | **0** | **0** | **0** | **0** |
+| Per i dipendenti | −56 | +60 | −40 | −40 |
+| Potrebbe interessarti | **0** | **0** | **0** | **0** |
+| Aiutaci a migliorare | **0** | **0** | **0** | **0** |
+| Profilo finanziario | +60 | +140 | +20 | +20 |
+
+## 9. Il corpo del box a SLOT — e la regola che avevo scritto era sbagliata per una terza ragione
+
+Ripreso su richiesta dell'utente. Il primo giro aveva abbandonato lo slot con questa nota:
+«uno SLOT non hugga il proprio contenuto, `layoutSizingVertical = 'HUG'` viene rifiutato».
+L'ipotesi nuova era che fosse il no-op sui nodi invisibili scoperto oggi. **Erano sbagliate
+tutte e due.**
+
+> **L'esperimento controllato ha smentito me due volte.** Con lo slot VISIBILE l'errore c'è
+> lo stesso, ed è esplicito: *«HUG can only be set on auto-layout frames or text children of
+> auto-layout frames»*. Ma nel file esistono slot che leggono `sizV: HUG` — quello di
+> `button-group`. La causa vera stava già scritta in `CLAUDE.md` due righe più in là:
+> **`createSlot()` restituisce un nodo senza auto-layout**. Dato il `layoutMode`, lo slot
+> hugga e il componente lo segue (200 → 57,64 → 95,64 con due figli e gap 8). *Il messaggio
+> d'errore diceva la verità e io ci avevo letto una proprietà degli SLOT che non esiste.*
+
+Convertito: il `box-rack` resta il nodo che **dipinge** (fill, raggio 16, padding 16) e i campi
+diventano lo SLOT **`Campi`** col gap 8 di `.row.gx-2`. Via cinque property — `has second
+field`, `label 1`, `valore 1`, `label 2`, `valore 2`: **da 9 a 6**. `has summary` resta, perché
+è una presenza, non contenuto.
+
+> **Il doppio carrier non è un errore di stile: Figma lo VIETA.** Volevo togliere a mano i
+> `componentPropertyReferences` dai testi finiti nello slot e la scrittura si è rifiutata —
+> *«Cannot set component property references on slot sublayer»*. È la regola «una property è la
+> garanzia, il nome è la rete» applicata dal motore: dentro uno slot il contenuto è contenuto, e
+> basta. (Le property si cancellano invece senza storie, e le referenze cadono con loro.)
+
+**Il censimento che autorizza lo slot** non conta le istanze, conta le **firme di contenuto**:
+dieci card, **cinque** boxate, con **cinque firme distinte** (uno o due `.form-group`, testi
+diversi). La forma a property costringeva a tenere un secondo campo nascosto e ad accenderlo con
+un booleano — la macchina di segnaposto nascosti già criticata su `button-group`.
+
+### Il prezzo, e le tre trappole dell'autorazione
+
+Venti card da riautorare (5 boxate × 4 bande), e la sequenza **non si lascia raggruppare**:
+
+1. **il primo `append` che materializza lo slot deve stare DA SOLO nella sua chiamata** — era
+   già scritto nel file e l'ho saltato, pagandolo tre volte; la rimozione dell'ereditato viene
+   dopo, in una chiamata successiva;
+2. **`findOne` non vede lo SLOT su due card su dieci** e lo vede sulle altre otto. Non è la
+   regola nota «`findAll` non attraversa gli SLOT»: qui a sfuggire è il **nodo slot stesso**, e
+   in modo intermittente. La ricorsione esplicita lo trova su tutte e dieci;
+3. **una camminata che parte da una page non caricata restituisce `children` parziali.** Senza
+   `await page.loadAsync()` la stessa identica funzione trovava la riga in una chiamata e no in
+   quella dopo — e questa è la trappola che è costata di più (sotto).
+
+> **Indicizzare una riga per posizione è la scrittura più fragile che ci sia.** Su xs tre card
+> hanno ricevuto il contenuto sbagliato — «Conti» si è preso Spid/PEC, «Carte Postepay» e
+> «Servizi al cittadino» sono rimaste al default — perché `riga.children[i]` non puntava a ciò
+> che credevo. Ogni singola chiamata aveva riportato successo, e il contenuto scritto era
+> giusto: **sbagliato era il bersaglio**. Rifatto indirizzando la card per **titolo**, che è
+> l'unica chiave stabile, e verificato con una tabella `titolo → contenuto atteso` invece che
+> con l'ordine.
+
+**Correzione di contenuto trovata per strada**: il modello a property portava «Saldo totale» e
+«Linea fibra» dove il kit dà **«Saldo»** e **«Linea»** — sbagliato su tre card × quattro bande,
+e invisibile a qualunque misura di altezza.
+
+### Il cancello
+
+**Le 200 altezze sono identiche alla cifra prima e dopo: 549.076,6789.** Le 40 card rendono
+214 · 214 · 238 · 214 · 214 · 114×5 a xs e 294 da sm, i box 88 · 88 · 112 · 88 · 88 a xs e
+88 · 88 · 136 · 88 · 88 da sm, e una tabella `titolo → contenuto` riporta **zero divergenze**
+su tutte e quattro le bande. *Un cambio di carrier si verifica dal fatto che NON muove niente.*
+
+## 10. Le voci nominate per il prossimo giro
+
+- **«In evidenza» (−13 / +170 / −45 / −23)** è il terzo carosello della pagina
+  (`slick-h-scroll-item-double-optdevice-fullspace`): **tre** slide larghe 414 · 744 · 482 · 582
+  (card 390 · 720 · 458 · 558) alte 363 · 188 · 210 · 188, senza puntini, con la pista che
+  ritaglia e le frecce assolute sopra l'intestazione. Figma ne ha **due**, in una riga che non
+  ritaglia e che a xs impila. La prima è `.pattern/card/picture/mosaic-stretch` (giusta); la
+  seconda e la terza sono `panel-cards-bg mode-stretch bg-config-01`, cioè **`Card/bg/config-01-stretch`**,
+  che esiste già e porta in descrizione l'ancora di *questa* pagina. Le tre sono equalizzate
+  con `equalize-height-forced`, quindi alte uguali a tutte e quattro le bande.
+- ⚠ E una misura in più su **`Card/bg/config-01-stretch`**, presa aprendola: il suo `wrap` ha
+  `paddingRight 24` **oltre** alla colonna `img-wrap` da 240, mentre nel kit il 240 **è** il
+  `padding-right` (`padding: 24px 240px 24px 24px`). A 558 di larghezza il pannello di testo
+  esce quindi 270 contro i 292 del kit. La famiglia ha **zero istanze**, quindi si corregge sul
+  componente senza toccare nessun consumatore.
