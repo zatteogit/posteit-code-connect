@@ -271,3 +271,32 @@ arriva.
 > **Richiesta alla library**: aggiungere il valore `Giallo` al `BG Color` di
 > `Badge-80x80/Info/Consulente` — non un'illustrazione nuova, un modo in più su un set che
 > esiste già. È la forma più economica in cui questo buco si può chiudere.
+
+## §11 — `ico-generic-risparmio`, e due equivalenti dove serviva l'asset (21/08)
+
+`.keybtn-wrap` su `brand` porta `ico-generic-risparmio@2x.png` (naturale 160×160) **sette
+volte**: quattro a **80** (`.keybtn-large`) e tre a **64** (`.keybtn`).
+
+In library non esiste — cercati `risparmio`, `salvadanaio`, `moneta`, `euro`: tornano solo
+`Cashback` e `Badge-Reactive/Monete Spese e Pagamenti`, altri disegni. Al suo posto c'erano
+**due equivalenti dichiarate diverse per lo stesso asset**:
+
+| dove | equivalente montata | resa |
+|---|---|---|
+| Servizi online utili (×3) | `Badge-80x80/Prodotti · Type=Risparmio Postale` | un salvadanaio |
+| Servizi in evidenza + catalogo (×9 sulle 4 bande) | `Badge-80x80/Operazioni · Type=Rendimenti` | un disco giallo con freccia |
+
+Entrambe erano dichiarate nel nome del nodo, quindi **la regola era stata seguita** — ma la
+cascata del 19/08 la supera: *se non è in library e non è nella page `Asset`, si aggiunge alla
+page `Asset`*. Fatto: `ico-generic-risparmio` è ora un COMPONENT 80×80 sulla page `Asset`, e le
+dodici istanze lo montano alla scatola del kit (80 o 64).
+
+> **Due equivalenti diverse per lo stesso asset sono il segnale che l'asset serviva davvero.**
+> Finché la scelta è una, si legge come una decisione; quando lo stesso file del kit viene
+> tappato in due modi in due blocchi della stessa pagina, quello che manca non è un'alternativa
+> migliore — è l'originale.
+
+> **Richiesta alla library**: `ico-generic-risparmio` come illustrazione a sé. È della stessa
+> famiglia piatta di `ico-generic-sim`, `-document`, `-ppay`, che sul kit convivono nello
+> stesso carosello: oggi di quella famiglia la library non ha nulla, e ogni pagina che la usa
+> paga un'equivalente.
