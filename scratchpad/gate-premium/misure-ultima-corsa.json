@@ -1,0 +1,286 @@
+[
+ {
+  "nome": "premium",
+  "larghezza": 414,
+  "fermato": "ok in 1 giri | slide correnti 0,0",
+  "immaginiAZero": [],
+  "doc": 11804.9375,
+  "docScroll": 11805,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 11211.94
+  },
+  "footer": {
+   "h": 541
+  },
+  "nImg": 23,
+  "nContent": 10,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 665
+   },
+   {
+    "cls": "content",
+    "id": "content-main",
+    "h": 238
+   },
+   {
+    "cls": "content mb-4 mb-sm-5",
+    "id": null,
+    "h": 1150
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 497.98
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 497.98
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 534.97
+   },
+   {
+    "cls": "content content-multiwrap mode-dark",
+    "id": null,
+    "h": 2124
+   },
+   {
+    "cls": "content content-multiwrap",
+    "id": null,
+    "h": 755
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 3659
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 970
+   }
+  ]
+ },
+ {
+  "nome": "premium",
+  "larghezza": 768,
+  "fermato": "ok in 1 giri | slide correnti 0,0",
+  "immaginiAZero": [],
+  "doc": 7786,
+  "docScroll": 7786,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 7279
+  },
+  "footer": {
+   "h": 443
+  },
+  "nImg": 23,
+  "nContent": 10,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 442
+   },
+   {
+    "cls": "content",
+    "id": "content-main",
+    "h": 318
+   },
+   {
+    "cls": "content mb-4 mb-sm-5",
+    "id": null,
+    "h": 458
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content content-multiwrap mode-dark",
+    "id": null,
+    "h": 1340
+   },
+   {
+    "cls": "content content-multiwrap",
+    "id": null,
+    "h": 513
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 2135
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 770
+   }
+  ]
+ },
+ {
+  "nome": "premium",
+  "larghezza": 1024,
+  "fermato": "ok in 1 giri | slide correnti 0,0",
+  "immaginiAZero": [],
+  "doc": 6761,
+  "docScroll": 6761,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 6100
+  },
+  "footer": {
+   "h": 597
+  },
+  "nImg": 23,
+  "nContent": 10,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": "content-main",
+    "h": 306
+   },
+   {
+    "cls": "content mb-4 mb-sm-5",
+    "id": null,
+    "h": 442
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content content-multiwrap mode-dark",
+    "id": null,
+    "h": 882
+   },
+   {
+    "cls": "content content-multiwrap",
+    "id": null,
+    "h": 497
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 1337
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 770
+   }
+  ]
+ },
+ {
+  "nome": "premium",
+  "larghezza": 1334,
+  "fermato": "ok in 1 giri | slide correnti 0,0",
+  "immaginiAZero": [],
+  "doc": 6659,
+  "docScroll": 6659,
+  "header": {
+   "h": 0
+  },
+  "main": {
+   "h": 5998
+  },
+  "footer": {
+   "h": 597
+  },
+  "nImg": 23,
+  "nContent": 10,
+  "blocchi": [
+   {
+    "cls": "content content-multiwrap",
+    "id": "content-abstract-hero",
+    "h": 507
+   },
+   {
+    "cls": "content",
+    "id": "content-main",
+    "h": 306
+   },
+   {
+    "cls": "content mb-4 mb-sm-5",
+    "id": null,
+    "h": 418
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 362
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 395
+   },
+   {
+    "cls": "content content-multiwrap mode-dark",
+    "id": null,
+    "h": 858
+   },
+   {
+    "cls": "content content-multiwrap",
+    "id": null,
+    "h": 503
+   },
+   {
+    "cls": "content",
+    "id": null,
+    "h": 1319
+   },
+   {
+    "cls": "content display-pop",
+    "id": null,
+    "h": 728
+   }
+  ]
+ }
+]

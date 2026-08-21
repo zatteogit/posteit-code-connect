@@ -58,3 +58,9 @@ scratchpad/aff-*.png
 # le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
 # un posto dove metterli.
 scratchpad/tmp/
+
+# Gli scatti del kit di una schermata singola (`scratchpad/gate-premium/*.png`):
+# stessa classe di `gate-visivo` e `verifica-blk2` — 7 MB per quattro bande, che
+# `scatta_pagine.mjs` rigenera dal kit, che e' versionato. Restano le MISURE
+# (`misure-ultima-corsa.json`), che sono il dato su cui si e' giudicato.
+scratchpad/gate-premium/*.png

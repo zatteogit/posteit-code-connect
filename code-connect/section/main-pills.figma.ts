@@ -32,11 +32,26 @@ const content = instance.getSlot('Content')
 //
 // (Fino al 15/08 questo template mappava `default` su `xs-basic`: sbagliato, e
 // il numero che lo smentisce è il fondo bianco a xs, che `xs-basic` non ha.)
+//
+// `lead` e' la QUARTA forma, arrivata col giro su `landing`/`premium` (16/08).
+// Nel kit e' `.main-pills.main-pills-lead` (core.css 9652-9666, e 13451-13462
+// per xs): fondo `#f2f8ff` proprio — non `bg-cyan` — raggio **8rem** che a xs
+// torna `.5rem`, wrap con padding `3.5rem 6rem` (16 a xs) e i `<p>` a 20/28
+// (16/24 a xs). Nel markup compare **sempre accoppiata a `main-pills-clear`**
+// (`landing.shtml:83`, `premium.shtml:71`, due occorrenze in tutto il kit), che
+// spegne ombra e bordo: la regola dell'ancora vale sulla combinazione, quindi la
+// emetto tutta e due.
+//
+// ⚠ E' anche una delle tre escluse dal `pop`:
+// `.display-pop .main-pills:not(.main-pills-collection-link, .main-pills-lead,
+// :has(.panel-group-accordion))` (core.css 14419 e 14425) — dentro una pillola
+// `lead` i `<p>` e le `li` NON salgono a 18/26 a lg.
 const toneClass = instance.getEnum('tone', {
   default: '',
   'xs-basic': 'main-pills-xs-basic',
   basic: 'main-pills-basic',
   accent: 'main-pills-clear bg-cyan',
+  lead: 'main-pills-lead main-pills-clear',
 })
 
 // `separator` è un MODIFICATORE, non un tono, ed è per questo che in Figma è un

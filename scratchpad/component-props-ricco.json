@@ -699,6 +699,13 @@
       "center",
       "center-bottom"
      ]
+    },
+    "scala": {
+     "type": "VARIANT",
+     "options": [
+      "1",
+      "stretch"
+     ]
     }
    }
   },
@@ -1122,6 +1129,14 @@
      "type": "INSTANCE_SWAP",
      "options": null
     },
+    "Corpo#14349:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Corpo#14349:3": {
+     "type": "SLOT",
+     "options": null
+    },
     "mode": {
      "type": "VARIANT",
      "options": [
@@ -1145,6 +1160,18 @@
     },
     "has CTA#12604:0": {
      "type": "BOOLEAN",
+     "options": null
+    },
+    "has tag#14153:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "has second line#14153:5": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "p2#14153:10": {
+     "type": "TEXT",
      "options": null
     },
     "mode": {
@@ -3478,6 +3505,19 @@
     }
    }
   },
+  "14378:122149": {
+   "name": ".atom/carousel-dot",
+   "type": "COMPONENT_SET",
+   "props": {
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "current",
+      "other"
+     ]
+    }
+   }
+  },
   "3514:49867": {
    "name": ".atom/carousel-servizio/sm-xs",
    "type": "COMPONENT",
@@ -3644,6 +3684,18 @@
    "name": ".atoms/carousel-b",
    "type": "COMPONENT_SET",
    "props": {
+    "Dots#14378:1": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Dots#14378:5": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Dots#14378:9": {
+     "type": "SLOT",
+     "options": null
+    },
     "breakpoint": {
      "type": "VARIANT",
      "options": [
@@ -3651,6 +3703,16 @@
       "xs",
       "md"
      ]
+    }
+   }
+  },
+  "14378:122150": {
+   "name": ".atoms/carousel-dots",
+   "type": "COMPONENT",
+   "props": {
+    "Dots#14378:0": {
+     "type": "SLOT",
+     "options": null
     }
    }
   },
@@ -3683,24 +3745,36 @@
      "type": "BOOLEAN",
      "options": null
     },
-    "title#6254:0": {
-     "type": "TEXT",
+    "Slide#14377:0": {
+     "type": "SLOT",
      "options": null
     },
-    "lead#6254:5": {
-     "type": "TEXT",
+    "Slide#14377:9": {
+     "type": "SLOT",
      "options": null
     },
-    "p#6254:10": {
-     "type": "TEXT",
+    "Slide#14377:18": {
+     "type": "SLOT",
      "options": null
     },
-    "note#6254:15": {
-     "type": "TEXT",
+    "Slide#14377:27": {
+     "type": "SLOT",
      "options": null
     },
-    "mostra-specifica#13053:13": {
-     "type": "BOOLEAN",
+    "Slide#14377:36": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Slide#14377:45": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Slide#14377:54": {
+     "type": "SLOT",
+     "options": null
+    },
+    "Slide#14377:63": {
+     "type": "SLOT",
      "options": null
     },
     "position": {
@@ -3762,6 +3836,86 @@
       "sm",
       "lg",
       "md"
+     ]
+    }
+   }
+  },
+  "14381:122266": {
+   "name": ".building-blocks/campaign-slide",
+   "type": "COMPONENT_SET",
+   "props": {
+    "title#14381:45": {
+     "type": "TEXT",
+     "options": null
+    },
+    "lead#14381:54": {
+     "type": "TEXT",
+     "options": null
+    },
+    "p#14381:63": {
+     "type": "TEXT",
+     "options": null
+    },
+    "note#14381:72": {
+     "type": "TEXT",
+     "options": null
+    },
+    "mostra-specifica#14381:81": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "position": {
+     "type": "VARIANT",
+     "options": [
+      "left",
+      "right"
+     ]
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "xs",
+      "sm",
+      "lg",
+      "md"
+     ]
+    }
+   }
+  },
+  "14246:119148": {
+   "name": ".building-blocks/footer/accordion-item",
+   "type": "COMPONENT_SET",
+   "props": {
+    "label#14246:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Voci#14250:0": {
+     "type": "SLOT",
+     "options": null
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "closed",
+      "open"
+     ]
+    }
+   }
+  },
+  "14384:5688": {
+   "name": ".building-blocks/hero-slide",
+   "type": "COMPONENT_SET",
+   "props": {
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "xs",
+      "sm",
+      "sm-wide",
+      "md",
+      "md-wide",
+      "lg"
      ]
     }
    }
@@ -3973,6 +4127,16 @@
     }
    }
   },
+  "14344:1971": {
+   "name": "ico-cloud-lettera",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "14344:2127": {
+   "name": "ico-cloud-raccomandata",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "11765:3880": {
    "name": "main-pills",
    "type": "COMPONENT_SET",
@@ -4007,7 +4171,8 @@
       "default",
       "accent",
       "basic",
-      "xs-basic"
+      "xs-basic",
+      "lead"
      ]
     },
     "breakpoint": {
@@ -4028,6 +4193,13 @@
     "has-button#2781:0": {
      "type": "BOOLEAN",
      "options": null
+    },
+    "layout": {
+     "type": "VARIANT",
+     "options": [
+      "media",
+      "grid"
+     ]
     },
     "breakpoint": {
      "type": "VARIANT",

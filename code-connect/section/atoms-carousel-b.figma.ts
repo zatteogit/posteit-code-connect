@@ -38,23 +38,19 @@ const breakpoint = instance.getEnum('breakpoint', {
   md: '',
 })
 
-// I puntini sono istanze figlie ripetute di `.atoms/carousel-b-item`, già
-// mappato: le risolvo per id Code Connect. `executeTemplate()` torna
-// `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate con `+`
-// o `.join()`.
-const dots = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atoms-carousel-b-item',
-)
-
-function dotAt(index: number) {
-  const dot = dots[index]
-  if (dot && dot.type === 'INSTANCE') {
-    return dot.executeTemplate().example
-  }
-  return ''
-}
-
-const dotList = Array.from({ length: 5 }, (_unused, index) => dotAt(index))
+// I puntini stanno in uno SLOT `Dots` dal 19/08, e prima erano risolti a
+// CINQUE INDICI FISSI (`dotAt(0..4)`): un carosello con sei pannelli ne perdeva
+// uno in silenzio, e uno con tre emetteva due `<li>` vuoti. Quanti puntini ci
+// sono lo decide quante slide ha il carosello, cioè la pagina — che è
+// esattamente ciò che uno slot esprime e un elenco di indici no.
+// `getSlot` torna `ResultSection[]`: si interpola, mai concatenato con `+` o
+// `.join()`.
+//
+// ⚠ Il set dichiara `Dots` TRE volte, una per variante di breakpoint: è il
+// debito noto di `createSlot()` (un `clone()` degrada lo SLOT a FRAME, quindi
+// ogni variante ha il suo slot e il suo id di property). A runtime non è
+// ambiguo, perché un'istanza risolve una variante sola.
+const dots = instance.getSlot('Dots')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) IL BOTTONE DI PAUSA NON USA L'ICONA DELLO SPRITE. Il componente dichiara
@@ -78,10 +74,10 @@ const dotList = Array.from({ length: 5 }, (_unused, index) => dotAt(index))
 //    puntini (`position: absolute`, _campaign.scss 349-354). Lo emetto insieme ai
 //    puntini perché è così che il componente Figma lo disegna, ma la posizione
 //    reale nel DOM è un'altra.
-// 3) IL NUMERO DI PUNTINI È FISSO NEL DISEGNO — e in realtà non è nemmeno una
-//    scelta: dipende da quanti pannelli ha il carosello. Risolvo fino a cinque
-//    istanze. Non serve uno slot: serve che il componente non modelli affatto i
-//    puntini, perché li conta slick.
+// 3) ✅ CHIUSO il 19/08 — il numero di puntini non è più cablato: `Dots` è uno
+//    SLOT e il puntino è `.atoms/carousel-b-item`. Resta vero il fondo della
+//    vecchia nota: nel kit i puntini non stanno nel markup, li conta e li
+//    disegna slick. Il componente li modella perché il disegno deve mostrarli.
 // 4) IL NOME È OPACO. `.atoms/carousel-b` non dice che è la barra dei controlli
 //    dell'hero: "b" distingue questo carosello da un altro, ma solo per chi
 //    conosce la convenzione. Da rinominare, per esempio `hero/carousel-controls`.
@@ -99,7 +95,7 @@ export default {
                 <div class="relative">
                   <button type="button" class="slick-autoplay-toggle-button"><span class="slick-pause-icon" aria-hidden="true"></span><span class="slick-pause-text slick-sr-only">Metti in pausa il carosello</span></button>
                   <div id="slick-dots-hero" class="slick-dots-hero-progressive">
-                    <ul class="slick-dots">${dotList}</ul>
+                    <ul class="slick-dots">${dots}</ul>
                   </div>
                 </div>
               </div>
