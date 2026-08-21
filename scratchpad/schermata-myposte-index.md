@@ -532,3 +532,112 @@ sinistra, perché solo il `-02` dichiara `background-position: bottom right` —
 Delta di pagina **−141 / −15 / −105 / −107**, Σ 368, e ora **tutti i residui sono negativi**:
 `abstract` −16/−24/−30/−8 · `Operazioni veloci` −24/−16/−16/−16 · `Le tue attività`
 −45/−35/−19/−43 · `Per i dipendenti` −56/+60/−40/−40.
+
+---
+
+## Blocco «Per i dipendenti» a delta 0 (21/08)
+
+Kit **214 · 178 · 158 · 164** (contributo col `margin-bottom` del `.content`: 230 · 202 · 190 · 196);
+Figma stava a 174 · 262 · 150 · 156, cioè **−56 / +60 / −40 / −40**. Chiuso a **delta 0 alle quattro
+bande**. Composizione del kit, da non ri-derivare:
+
+| pezzo | valore |
+|---|---|
+| `h2.content-heading` `margin-top` | **24** (`core.css:248-256`; qui l'`h2` **non ha `mt-0`**) |
+| altezza `h2` | 36 · 36 · 36 · 42 |
+| `h2` `margin-bottom` | 8 |
+| `.row-space` `margin-top` | 16 · 16 · 24 · 24 |
+| `.box-frame.box-yellow` | **130 · 94 · 66 · 66** |
+
+I margini dell'`h2` **restano dentro la `.row`** a tutte e quattro le bande: il clearfix di
+Bootstrap (`.row:before/:after { display: table }`) impedisce il collasso verso l'esterno, e
+infatti la riga d'intestazione misura `24 + 36 + 8 = 68` (74 a lg) su tutte.
+
+### Il componente era quello dell'INTESTAZIONE della stessa pagina
+
+Il blocco montava **`box-message/head-my-poste`**, la cui ancora scritta è
+`myposte/index.shtml:**58-86**` — cioè il box del **consulente finanziario** in testa alla pagina,
+un altro elemento. Il box giusto è `.box-frame` in forma di riga, cioè **`box-message/frame`
+`type=H`** — che già portava, parola per parola, il contenuto di questa riga («Il tuo Cedolino»,
+«Il tuo cedolino e le comunicazioni aziendali ora sono sulla intranet»).
+
+> **Un componente sbagliato può rendere un contenuto plausibile, e a smentirlo è l'ancora, non
+> l'occhio.** Le due famiglie modellano lo stesso `.box-frame` e differiscono solo per contenuto;
+> usare quella dell'intestazione rendeva **falsa la sua descrizione**, che è il modo in cui questo
+> file resta misurabile. È la stessa classe di `media-wizard` su `cerca-spedizioni`.
+
+> **«Solo demo» era falso, e il censimento lo dice in una riga.** La descrizione di
+> `box-message/frame` dichiarava «nessuna pagina di produzione lo include»: `.box-frame` sta in
+> produzione su `myposte/index.shtml` in **cinque** punti (58, 212, 247, 283, 1036). Il censimento
+> completo dei consumatori Figma dei due set — camminata sui 200 frame, taglio interlacciato in due
+> parti — dà **16 istanze vive, tutte su `myposte-index`**: per banda una `head-my-poste`
+> (l'intestazione, giusta), due `frame type=V` (dove il kit ne ha **tre**) e una `head-my-poste`
+> di troppo (questa riga). Metà della diagnosi del blocco «Le tue attività» è arrivata da qui.
+
+### La geometria delle quattro varianti `type=H`
+
+Ricostruita sul kit: radice `HORIZONTAL` con `minHeight 66` (`min-height: 4.125rem`), fondo bianco
+(`background-color: #fff !important` — il `.box-yellow` colora **solo la barra**), bordo 1px
+`INSIDE` con `strokesIncludedInLayout`, raggio 8; barra `::before` larga **50 a xs e 66 da sm**,
+`FILL` in altezza, raggio `8 0 0 8`, icona **30** (`1.875rem`) a `paddingLeft` 19,2 (9,6 a xs) e
+centrata in verticale; colonna `Txt + CTA` con i due `.box-wrap` **appiattiti** nei suoi padding —
+`12/16/12/16` a xs (dove `.box-wrap` ha padding 0) e `8/24/8/24` da sm (16 del box + 8 del wrap),
+gap 4 a xs (`mt-1` della CTA) e 16 da sm. Esito **130 · 94 · 66 · 66**, il kit al pixel.
+
+> **La CTA non era della famiglia giusta, e lo dice la cascata.** Il kit scrive
+> `.btn.btn-xs.btn-default.**btn-link**`, e `core.css:10322` azzera padding e raggio e fissa
+> `height: 1.5rem` → **`link/default`, 24 alto**, non `button/text` a 36. È la lezione del ghost
+> `CTA`, ripetuta: *la famiglia giusta la decide la regola in cui una classe vince, non il nome.*
+
+Due divergenze fra produzione e galleria, scritte nella descrizione del set: la demo ha
+`.box-body fs-small` (14/20) e `.btn-xs.btn-default` senza `btn-link`. Il main porta la forma di
+produzione. Residuo dichiarato: da md il kit fa **restringere** titolo e testo insieme
+(`flex-shrink`), quindi a md il titolo va su due righe; Figma non sa esprimere uno shrink
+proporzionale e lo lascia su una. L'altezza non cambia — a md e lg comanda il `min-height`.
+
+**Cancello**: base 548.747,6789 → 548.823,6789, **+76 = 56+60+40+40 alla cifra**, nessun'altra
+pagina mossa.
+
+---
+
+## Blocco «Le tue attività» a delta 0 (21/08) — il carosello che aveva due slide su tre
+
+Kit **245 · 249 · 241 · 247**, Figma 200 · 214 · 222 · 204 → **−45 / −35 / −19 / −43**, il residuo
+più grosso della schermata. Chiuso a **delta 0 alle quattro bande**. Il blocco è
+`.content.slick-h-scroll`, cioè un **carosello slick**, e in Figma era una `.row` a due colonne.
+
+Composizione del kit, da non ri-derivare: l'`h2` qui ha **`mt-0`** (nessun margine sopra, 8 sotto,
+riga 44 · 44 · 44 · 50); `.row-space` porta `margin-top` 16 · 16 · 24 · 24 **e `margin-bottom` 8**;
+la `.row-space` misura **box + 7**, dove il 7 è il `padding-bottom: 15` della `.slick-list` del
+vendor meno il suo `margin-bottom: -8`; le slide sono **345 · 372 · 482 · 582** e i box
+**321 · 348 · 458 · 558** (gutter 24); le frecce sono 36×36 con gap 8, ancorate a **12 dal bordo
+destro del contenuto** e con il centro a `top: -43px` dal bordo della riga (**−53 da 1200**).
+
+### `type=V`, ricostruito
+
+Aveva la barra dell'icona **dentro** la colonna di testo, tre livelli di wrapper chiamati tutti
+`txt`, l'icona **calendario** dove il kit dà `005a-info-m`, e la CTA a 36. Rifatto sullo stesso
+scheletro di `type=H`, con la colonna in verticale: `Txt + CTA` padding `12/16/12/16` a xs e
+`8/24/8/24` da sm, gap **4 a xs** (`mt-1`) e **8 da sm** (il `padding-bottom: 0` che
+`.box-frame.flex-column .box-wrap:has(+ .box-wrap)` mette al primo wrap, più gli 8 del secondo).
+Esito **154 · 150 · 126 · 126**.
+
+> **`SPACE_BETWEEN` azzera il gap quando il frame hugga.** Volevo esprimere l'equalizzazione
+> «il corpo cresce, la CTA resta in basso» con l'allineamento del contenitore: a scatola huggata
+> Figma **ignora `itemSpacing`** e il box usciva 150 invece di 154 (e 142 invece di 150). Il gap
+> torna con `MIN`, e la crescita va chiesta al figlio.
+
+> **E chiederla al figlio sul MAIN collassa tutto.** Messo `layoutSizingVertical: 'FILL'` sul
+> `box-body` dentro un `Txt + CTA` a sua volta `FILL` dentro una radice che **hugga**, il box è
+> sceso a **66** — cioè al proprio `minHeight`. È il cappio già documentato (`FILL` dentro `HUG`),
+> e la conseguenza operativa è che l'equalizzazione **non è del componente**: è dell'istanza, dove
+> `Txt + CTA` ha finalmente un'altezza vera. Sul main il corpo resta `HUG`.
+
+L'equalizzazione (`equalize-wrap-11 equalize-forced`, quindi **accesa anche a xs**) è resa con
+`FILL` verticale sulle due slide corte e `HUG` sulla più alta — che è sempre la prima — più `FILL`
+sul loro `box-body`, così lo spazio in più finisce nel testo e le tre CTA restano alla **stessa y**
+(116 · 116 · 92 · 92), come nel kit.
+
+**Cancello**: base 548.823,6789 → 548.965,6789, **+142 = 45+35+19+43 alla cifra**, nessun'altra
+pagina mossa. Σ della schermata **368 → 292 → 150**; restano `abstract` (−16/−24/−30/−8) e
+`Operazioni veloci` (−24/−16/−16/−16).
