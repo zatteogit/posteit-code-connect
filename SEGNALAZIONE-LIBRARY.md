@@ -249,20 +249,89 @@ legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.
 peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
 un'illustrazione vera ma di un altro asset.*
 
-## §9 — `ico-generic-risparmio`, l'icona dei `.keybtn` di `brand` (20/08)
+## §9 — `ico-generic-risparmio` → **assorbita da §11** (21/08)
 
-Il kit dà ai tre `.keybtn` di `brand` (`brand.shtml:193-215`, «Paga · Spedisci · Vieni in
-Poste») un `background-image` a **64px**, `assets-da/core/img/ico/ico-generic-risparmio@2x.png`:
-monete verdi col simbolo €. In library **non c'è**.
+Questa voce chiedeva l'asset dei tre `.keybtn` di `brand` proponendo
+`Badge-80x80/Prodotti Type=Risparmio Postale` come equivalente debole (nome giusto,
+disegno diverso). **§11 la supera**: ha censito lo stesso file del kit in **sette**
+punti invece di tre, ha trovato che al suo posto convivevano **due** equivalenti
+diverse, e ha applicato la cascata degli asset creando `ico-generic-risparmio` come
+COMPONENT sulla page `Asset`. Il numero resta per non rinumerare §10-§12.
 
-| asset del kit | equivalente di libreria | criterio |
+> **Due sessioni hanno aperto la stessa voce a un giorno di distanza, e la seconda
+> aveva ragione.** Non e' un doppione da tenere due volte: e' la prova che l'asset
+> serviva davvero — la stessa conclusione che §11 trae dalle due equivalenti.
+
+## §10 — `ico-consulente`, il cerchio giallo che la library non ha (21/08)
+
+`.pattern/card/appointment/consultant` (card «Con il tuo consulente» di `appuntamenti-home`)
+usa `ico-consulente.png` / `@2x`, **102×102**, reso a **56×56** dentro
+`span.abs.abs-top.abs-right`.
+
+Il soggetto **c'è ed è esatto**: `Badge-80x80/Info/Consulente` sulla library illustrazioni è
+lo stesso busto. A mancare è **il fondo**: il kit ha il cerchio **giallo**, e il set espone
+`BG Color = Default · Grigio · Rosso · Verde · Viola` — **nessun giallo**.
+
+| kit | equivalente montato | perché |
 |---|---|---|
-| `ico-generic-risparmio` | `Badge-80x80/Prodotti Type=Risparmio Postale`, ridimensionata a 64×64 | è l'unica il cui **nome** corrisponde al soggetto; il disegno però è un salvadanaio arancione, non le monete verdi |
+| `ico-consulente` (busto su cerchio giallo) | `Badge-80x80/Info/Consulente · BG Color=Default` | soggetto identico, fondo lilla: è l'unica differenza, e il giallo non è offerto |
 
-⚠ **L'equivalenza qui è debole e va detto**: nome uguale, disegno diverso. Il confronto a
-scala 1 lo mostra subito — dove il kit ha tre icone verdi Figma ne ha tre arancioni — e la
-scelta è scritta nel nome dei tre nodi, così si cambia in un click quando l'asset vero arriva.
+Scelta dichiarata nel nome del nodo
+(`ico-consulente → Badge-80x80/Info/Consulente BG=Default (equivalente di libreria)`) e nella
+descrizione del main, così è auditabile e si cambia in un click il giorno in cui il giallo
+arriva.
 
-La **stessa** illustrazione del kit compare anche nella pista «Servizi in evidenza» (voce
-`Invio pacchi`), dove Figma rende un cerchio giallo con una freccia verde: è lo stesso buco,
-visto da un'altra famiglia.
+> **Richiesta alla library**: aggiungere il valore `Giallo` al `BG Color` di
+> `Badge-80x80/Info/Consulente` — non un'illustrazione nuova, un modo in più su un set che
+> esiste già. È la forma più economica in cui questo buco si può chiudere.
+
+## §11 — `ico-generic-risparmio`, e due equivalenti dove serviva l'asset (21/08)
+
+`.keybtn-wrap` su `brand` porta `ico-generic-risparmio@2x.png` (naturale 160×160) **sette
+volte**: quattro a **80** (`.keybtn-large`) e tre a **64** (`.keybtn`).
+
+In library non esiste — cercati `risparmio`, `salvadanaio`, `moneta`, `euro`: tornano solo
+`Cashback` e `Badge-Reactive/Monete Spese e Pagamenti`, altri disegni. Al suo posto c'erano
+**due equivalenti dichiarate diverse per lo stesso asset**:
+
+| dove | equivalente montata | resa |
+|---|---|---|
+| Servizi online utili (×3) | `Badge-80x80/Prodotti · Type=Risparmio Postale` | un salvadanaio |
+| Servizi in evidenza + catalogo (×9 sulle 4 bande) | `Badge-80x80/Operazioni · Type=Rendimenti` | un disco giallo con freccia |
+
+Entrambe erano dichiarate nel nome del nodo, quindi **la regola era stata seguita** — ma la
+cascata del 19/08 la supera: *se non è in library e non è nella page `Asset`, si aggiunge alla
+page `Asset`*. Fatto: `ico-generic-risparmio` è ora un COMPONENT 80×80 sulla page `Asset`, e le
+dodici istanze lo montano alla scatola del kit (80 o 64).
+
+> **Due equivalenti diverse per lo stesso asset sono il segnale che l'asset serviva davvero.**
+> Finché la scelta è una, si legge come una decisione; quando lo stesso file del kit viene
+> tappato in due modi in due blocchi della stessa pagina, quello che manca non è un'alternativa
+> migliore — è l'originale.
+
+> **Richiesta alla library**: `ico-generic-risparmio` come illustrazione a sé. È della stessa
+> famiglia piatta di `ico-generic-sim`, `-document`, `-ppay`, che sul kit convivono nello
+> stesso carosello: oggi di quella famiglia la library non ha nulla, e ogni pagina che la usa
+> paga un'equivalente.
+
+## §12 — `logo-postepay-brand`, e il logo giusto del brand sbagliato (21/08)
+
+`#content-abstract` di `brand.shtml:62` rende `<img class="h-brand-standard">` con
+`assets-da/core/img/loghi/logo-postepay-brand@2x.png` (naturale 410×87): la parola **dritta**,
+in due pesi. È l'unica occorrenza del pattern in tutto il kit.
+
+In library non c'è. Cercati `Postepay`, `Loghi`, `wordmark`, `marchio`: tornano
+`Carta postepay` (il logotipo **corsivo** del prodotto carta) e `Poste Italiane`. Al suo posto
+stava proprio `Carta postepay · brand=postepay`.
+
+> **Avere *un* logo di quel brand non è avere *quel* logo.** L'equivalente era remota,
+> pubblicata, non ghost e semanticamente vicina — passa ogni censimento sui legami. A tradirla
+> è il **rapporto d'aspetto**: 4,90 contro i 4,659 del kit, cioè 8px più larga a lg a parità di
+> altezza. È la stessa firma già annotata su `component/header/logo/width` per il marchio della
+> navbar.
+
+Aggiunto `logo-postepay-brand` alla page `Asset` (COMPONENT 205×44; il kit lo rende 205×44 da sm
+e 149,08×32 a xs) e montato sulle quattro varianti di `abstract/logo-Postepay+text`.
+
+> **Richiesta alla library**: il **marchio istituzionale Postepay** (dritto, due pesi), distinto
+> dal logotipo di prodotto `Carta postepay`. Sono due marchi diversi e la library ne ha uno solo.

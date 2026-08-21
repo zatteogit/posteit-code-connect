@@ -64,11 +64,15 @@ def variabili(txt):
     # `#echo` risponde «var mai impostata» — che sembra un difetto del kit.
     DIRETTIVA = re.compile(r'<!--#(\w+)(.*?)-->', re.S)
     # ⚠ E la classe negata non basta nemmeno DENTRO le virgolette: mod_include
-    # accetta `\"` come virgolella ESCAPED, e il kit se ne serve una volta sola —
-    # `home.shtml:296`, `value="<h3 class=\"h2\">"`. Con `[^"]*` il valore si
-    # tronca a `<h3 class=\` e la pagina emette `<h3 class=\Poste Guidare
-    # Sicuri</h3>`: il browser non rende nessuna riga per il titolo, la pagina
-    # resta valida, e i 44px che mancano si attribuiscono a Figma.
+    # accetta `\"` come virgoletta ESCAPED, e il kit se ne serve una volta sola —
+    # `home.shtml:296`, `value="<h3 class=\"h2\">"`. Con `[^"]*` la cattura si
+    # ferma alla prima `\"`: h-opn diventa `<h3 class=\`, cioe' un tag ROTTO — il
+    # browser ci fa un `<h3>` con attributi spazzatura, il titolo sparisce dentro
+    # l'attributo e i due `<p>` finiscono DENTRO l'h3.
+    # Costo misurato (20/08): il blocco campagna di `home` a xs rendeva 490,97
+    # invece di 534,99, cioe' i 44px che stavo per addebitare a Figma. Stessa
+    # classe del difetto del 12/08 — **la pagina resta valida**, le altezze sono
+    # plausibili, e la differenza si attribuisce al file di design.
     ATTR = re.compile(r'(\w[\w-]*)\s*=\s*"((?:\\.|[^"\\])*)"')
     SCAPPO = re.compile(r'\\(.)')
     while True:
