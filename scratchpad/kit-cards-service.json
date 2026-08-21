@@ -1,0 +1,3886 @@
+{
+ "414": {
+  "blocco": {
+   "x": 0,
+   "y": 1572.64,
+   "w": 414,
+   "h": 1912
+  },
+  "riga": {
+   "x": 0,
+   "y": 1572.64,
+   "w": 414,
+   "h": 1912
+  },
+  "celle": [
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 1676.64,
+     "w": 414,
+     "h": 230
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 12,
+     "y": 1676.64,
+     "w": 390,
+     "h": 214
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 1677.64,
+     "w": 388,
+     "h": 212,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 1693.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 1725.64,
+     "w": 356,
+     "h": 116,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 1733.64,
+      "w": 356,
+      "h": 100,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 1841.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Conti",
+     "x": 29,
+     "y": 1693.64,
+     "w": 41.64,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 1693.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 1695.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 29,
+     "y": 1737.64,
+     "w": 356,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 1849.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 1906.64,
+     "w": 414,
+     "h": 230
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 12,
+     "y": 1906.64,
+     "w": 390,
+     "h": 214
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 1907.64,
+     "w": 388,
+     "h": 212,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 1923.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 1955.64,
+     "w": 356,
+     "h": 116,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 1963.64,
+      "w": 356,
+      "h": 100,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 2071.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Carte Postepay",
+     "x": 29,
+     "y": 1923.64,
+     "w": 119.59,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 1923.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 1925.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 29,
+     "y": 1967.64,
+     "w": 356,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 2079.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 2136.64,
+     "w": 414,
+     "h": 254
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 12,
+     "y": 2136.64,
+     "w": 390,
+     "h": 238
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 2137.64,
+     "w": 388,
+     "h": 236,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 2153.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 2185.64,
+     "w": 356,
+     "h": 140,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 2193.64,
+      "w": 356,
+      "h": 124,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 2325.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Servizi al\n                                                                        cittadino",
+     "x": 29,
+     "y": 2153.64,
+     "w": 142.84,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 2153.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 2155.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 29,
+     "y": 2197.64,
+     "w": 356,
+     "h": 112,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 2333.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 2390.64,
+     "w": 414,
+     "h": 230
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 12,
+     "y": 2390.64,
+     "w": 390,
+     "h": 214
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 2391.64,
+     "w": 388,
+     "h": 212,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 2407.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 2439.64,
+     "w": 356,
+     "h": 116,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 2447.64,
+      "w": 356,
+      "h": 100,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 2555.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Telefonia",
+     "x": 29,
+     "y": 2407.64,
+     "w": 70.98,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 2407.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 2409.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 29,
+     "y": 2451.64,
+     "w": 356,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 2563.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 2620.64,
+     "w": 414,
+     "h": 230
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 12,
+     "y": 2620.64,
+     "w": 390,
+     "h": 214
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 2621.64,
+     "w": 388,
+     "h": 212,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 2637.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 2669.64,
+     "w": 356,
+     "h": 116,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 2677.64,
+      "w": 356,
+      "h": 100,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 2785.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Risparmio postale",
+     "x": 29,
+     "y": 2637.64,
+     "w": 138.56,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 2637.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 2639.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 29,
+     "y": 2681.64,
+     "w": 356,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 2793.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 2850.64,
+     "w": 414,
+     "h": 130
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow ",
+    "card": {
+     "x": 12,
+     "y": 2850.64,
+     "w": 390,
+     "h": 114
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 2851.64,
+     "w": 388,
+     "h": 112,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 2867.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 2899.64,
+     "w": 356,
+     "h": 16,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 2907.64,
+      "w": 356,
+      "h": 0,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 2915.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Posta e pacchi",
+     "x": 29,
+     "y": 2867.64,
+     "w": 113.03,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 2867.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 2869.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 29,
+     "y": 2923.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 2980.64,
+     "w": 414,
+     "h": 130
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 12,
+     "y": 2980.64,
+     "w": 390,
+     "h": 114
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 2981.64,
+     "w": 388,
+     "h": 112,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 2997.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 3029.64,
+     "w": 356,
+     "h": 16,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 3037.64,
+      "w": 356,
+      "h": 0,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 3045.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Assicurazioni",
+     "x": 29,
+     "y": 2997.64,
+     "w": 104.34,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 2997.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 2999.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 29,
+     "y": 3053.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 3110.64,
+     "w": 414,
+     "h": 130
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 12,
+     "y": 3110.64,
+     "w": 390,
+     "h": 114
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 3111.64,
+     "w": 388,
+     "h": 112,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 3127.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 3159.64,
+     "w": 356,
+     "h": 16,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 3167.64,
+      "w": 356,
+      "h": 0,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 3175.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Finanziamenti",
+     "x": 29,
+     "y": 3127.64,
+     "w": 108.45,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 3127.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 3129.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 29,
+     "y": 3183.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 3240.64,
+     "w": 414,
+     "h": 130
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 12,
+     "y": 3240.64,
+     "w": 390,
+     "h": 114
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 3241.64,
+     "w": 388,
+     "h": 112,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 3257.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 3289.64,
+     "w": 356,
+     "h": 16,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 3297.64,
+      "w": 356,
+      "h": 0,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 3305.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Energia",
+     "x": 29,
+     "y": 3257.64,
+     "w": 58.31,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 3257.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 3259.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 29,
+     "y": 3313.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 0,
+     "y": 3370.64,
+     "w": 414,
+     "h": 130
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 12,
+     "y": 3370.64,
+     "w": 390,
+     "h": 114
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(226, 226, 230)",
+    "ombra": "none",
+    "wrap": {
+     "x": 13,
+     "y": 3371.64,
+     "w": 388,
+     "h": 112,
+     "pad": "16px",
+     "minH": "0px"
+    },
+    "head": {
+     "x": 29,
+     "y": 3387.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 29,
+     "y": 3419.64,
+     "w": 356,
+     "h": 16,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 29,
+      "y": 3427.64,
+      "w": 356,
+      "h": 0,
+      "m": "8px 0px"
+     }
+    ],
+    "foot": {
+     "x": 29,
+     "y": 3435.64,
+     "w": 356,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Investimenti",
+     "x": 29,
+     "y": 3387.64,
+     "w": 95.13,
+     "h": 32,
+     "fs": "16px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 353,
+     "y": 3387.64,
+     "w": 32,
+     "h": 32,
+     "bg": "rgba(0, 0, 0, 0)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 354.59,
+     "y": 3389.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 29,
+     "y": 3443.64,
+     "w": 123.97,
+     "h": 24
+    }
+   }
+  ]
+ },
+ "768": {
+  "blocco": {
+   "x": 0,
+   "y": 1397.64,
+   "w": 768,
+   "h": 1630
+  },
+  "riga": {
+   "x": 12,
+   "y": 1397.64,
+   "w": 744,
+   "h": 1630
+  },
+  "celle": [
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 12,
+     "y": 1461.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 24,
+     "y": 1461.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 25,
+     "y": 1462.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 41,
+     "y": 1478.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 41,
+     "y": 1526.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 41,
+      "y": 1542.64,
+      "w": 314,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 41,
+     "y": 1706.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Conti",
+     "x": 41,
+     "y": 1487.64,
+     "w": 52.05,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 307,
+     "y": 1478.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 316.59,
+     "y": 1488.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 41,
+     "y": 1546.64,
+     "w": 314,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 41,
+     "y": 1714.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 384,
+     "y": 1461.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 396,
+     "y": 1461.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 397,
+     "y": 1462.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 413,
+     "y": 1478.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 413,
+     "y": 1526.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 413,
+      "y": 1542.64,
+      "w": 314,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 413,
+     "y": 1706.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Carte Postepay",
+     "x": 413,
+     "y": 1487.64,
+     "w": 149.5,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 679,
+     "y": 1478.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 688.59,
+     "y": 1488.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 413,
+     "y": 1546.64,
+     "w": 314,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 413,
+     "y": 1714.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 12,
+     "y": 1779.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 24,
+     "y": 1779.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 25,
+     "y": 1780.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 41,
+     "y": 1796.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 41,
+     "y": 1844.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 41,
+      "y": 1860.64,
+      "w": 314,
+      "h": 148,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 41,
+     "y": 2024.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Servizi al\n                                                                        cittadino",
+     "x": 41,
+     "y": 1805.64,
+     "w": 178.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 307,
+     "y": 1796.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 316.59,
+     "y": 1806.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 41,
+     "y": 1864.64,
+     "w": 314,
+     "h": 136,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 41,
+     "y": 2032.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 384,
+     "y": 1779.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 396,
+     "y": 1779.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 397,
+     "y": 1780.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 413,
+     "y": 1796.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 413,
+     "y": 1844.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 413,
+      "y": 1860.64,
+      "w": 314,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 413,
+     "y": 2024.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Telefonia",
+     "x": 413,
+     "y": 1805.64,
+     "w": 88.72,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 679,
+     "y": 1796.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 688.59,
+     "y": 1806.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 413,
+     "y": 1864.64,
+     "w": 314,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 413,
+     "y": 2032.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 12,
+     "y": 2097.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 24,
+     "y": 2097.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 25,
+     "y": 2098.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 41,
+     "y": 2114.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 41,
+     "y": 2162.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 41,
+      "y": 2178.64,
+      "w": 314,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 41,
+     "y": 2342.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Risparmio postale",
+     "x": 41,
+     "y": 2123.64,
+     "w": 173.2,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 307,
+     "y": 2114.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 316.59,
+     "y": 2124.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 41,
+     "y": 2182.64,
+     "w": 314,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 41,
+     "y": 2350.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 384,
+     "y": 2097.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow ",
+    "card": {
+     "x": 396,
+     "y": 2097.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 397,
+     "y": 2098.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 413,
+     "y": 2114.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 413,
+     "y": 2162.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 413,
+      "y": 2178.64,
+      "w": 314,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 413,
+     "y": 2342.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Posta e pacchi",
+     "x": 413,
+     "y": 2123.64,
+     "w": 141.28,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 679,
+     "y": 2114.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 688.59,
+     "y": 2124.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 413,
+     "y": 2350.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 12,
+     "y": 2415.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 24,
+     "y": 2415.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 25,
+     "y": 2416.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 41,
+     "y": 2432.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 41,
+     "y": 2480.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 41,
+      "y": 2496.64,
+      "w": 314,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 41,
+     "y": 2660.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Assicurazioni",
+     "x": 41,
+     "y": 2441.64,
+     "w": 130.44,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 307,
+     "y": 2432.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 316.59,
+     "y": 2442.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 41,
+     "y": 2668.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 384,
+     "y": 2415.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 396,
+     "y": 2415.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 397,
+     "y": 2416.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 413,
+     "y": 2432.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 413,
+     "y": 2480.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 413,
+      "y": 2496.64,
+      "w": 314,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 413,
+     "y": 2660.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Finanziamenti",
+     "x": 413,
+     "y": 2441.64,
+     "w": 135.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 679,
+     "y": 2432.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 688.59,
+     "y": 2442.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 413,
+     "y": 2668.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 12,
+     "y": 2733.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 24,
+     "y": 2733.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 25,
+     "y": 2734.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 41,
+     "y": 2750.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 41,
+     "y": 2798.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 41,
+      "y": 2814.64,
+      "w": 314,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 41,
+     "y": 2978.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Energia",
+     "x": 41,
+     "y": 2759.64,
+     "w": 72.89,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 307,
+     "y": 2750.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 316.59,
+     "y": 2760.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 41,
+     "y": 2986.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 384,
+     "y": 2733.64,
+     "w": 372,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 396,
+     "y": 2733.64,
+     "w": 348,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 397,
+     "y": 2734.64,
+     "w": 346,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 413,
+     "y": 2750.64,
+     "w": 314,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 413,
+     "y": 2798.64,
+     "w": 314,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 413,
+      "y": 2814.64,
+      "w": 314,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 413,
+     "y": 2978.64,
+     "w": 314,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Investimenti",
+     "x": 413,
+     "y": 2759.64,
+     "w": 118.91,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 679,
+     "y": 2750.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 688.59,
+     "y": 2760.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 413,
+     "y": 2986.64,
+     "w": 123.97,
+     "h": 24
+    }
+   }
+  ]
+ },
+ "1024": {
+  "blocco": {
+   "x": 0,
+   "y": 1385.64,
+   "w": 1024,
+   "h": 1320
+  },
+  "riga": {
+   "x": 30,
+   "y": 1385.64,
+   "w": 964,
+   "h": 1320
+  },
+  "celle": [
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 30,
+     "y": 1457.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 42,
+     "y": 1457.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 43,
+     "y": 1458.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 59,
+     "y": 1474.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 59,
+     "y": 1522.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 59,
+      "y": 1538.64,
+      "w": 263.33,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 59,
+     "y": 1702.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Conti",
+     "x": 59,
+     "y": 1483.64,
+     "w": 52.05,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 274.33,
+     "y": 1474.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 283.92,
+     "y": 1484.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 59,
+     "y": 1542.64,
+     "w": 263.33,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 59,
+     "y": 1710.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 351.33,
+     "y": 1457.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 363.33,
+     "y": 1457.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 364.33,
+     "y": 1458.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 380.33,
+     "y": 1474.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 380.33,
+     "y": 1522.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 380.33,
+      "y": 1538.64,
+      "w": 263.33,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 380.33,
+     "y": 1702.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Carte Postepay",
+     "x": 380.33,
+     "y": 1483.64,
+     "w": 149.5,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 595.66,
+     "y": 1474.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 605.25,
+     "y": 1484.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 380.33,
+     "y": 1542.64,
+     "w": 263.33,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 380.33,
+     "y": 1710.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 672.66,
+     "y": 1457.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 684.66,
+     "y": 1457.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 685.66,
+     "y": 1458.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 701.66,
+     "y": 1474.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 701.66,
+     "y": 1522.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 701.66,
+      "y": 1538.64,
+      "w": 263.33,
+      "h": 148,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 701.66,
+     "y": 1702.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Servizi al\n                                                                        cittadino",
+     "x": 701.66,
+     "y": 1483.64,
+     "w": 178.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 916.98,
+     "y": 1474.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 926.58,
+     "y": 1484.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 701.66,
+     "y": 1542.64,
+     "w": 263.33,
+     "h": 136,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 701.66,
+     "y": 1710.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 30,
+     "y": 1775.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 42,
+     "y": 1775.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 43,
+     "y": 1776.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 59,
+     "y": 1792.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 59,
+     "y": 1840.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 59,
+      "y": 1856.64,
+      "w": 263.33,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 59,
+     "y": 2020.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Telefonia",
+     "x": 59,
+     "y": 1801.64,
+     "w": 88.72,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 274.33,
+     "y": 1792.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 283.92,
+     "y": 1802.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 59,
+     "y": 1860.64,
+     "w": 263.33,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 59,
+     "y": 2028.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 351.33,
+     "y": 1775.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 363.33,
+     "y": 1775.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 364.33,
+     "y": 1776.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 380.33,
+     "y": 1792.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 380.33,
+     "y": 1840.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 380.33,
+      "y": 1856.64,
+      "w": 263.33,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 380.33,
+     "y": 2020.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Risparmio postale",
+     "x": 380.33,
+     "y": 1801.64,
+     "w": 173.2,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 595.66,
+     "y": 1792.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 605.25,
+     "y": 1802.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 380.33,
+     "y": 1860.64,
+     "w": 263.33,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 380.33,
+     "y": 2028.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 672.66,
+     "y": 1775.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow ",
+    "card": {
+     "x": 684.66,
+     "y": 1775.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 685.66,
+     "y": 1776.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 701.66,
+     "y": 1792.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 701.66,
+     "y": 1840.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 701.66,
+      "y": 1856.64,
+      "w": 263.33,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 701.66,
+     "y": 2020.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Posta e pacchi",
+     "x": 701.66,
+     "y": 1801.64,
+     "w": 141.28,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 916.98,
+     "y": 1792.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 926.58,
+     "y": 1802.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 701.66,
+     "y": 2028.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 30,
+     "y": 2093.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 42,
+     "y": 2093.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 43,
+     "y": 2094.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 59,
+     "y": 2110.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 59,
+     "y": 2158.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 59,
+      "y": 2174.64,
+      "w": 263.33,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 59,
+     "y": 2338.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Assicurazioni",
+     "x": 59,
+     "y": 2119.64,
+     "w": 130.44,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 274.33,
+     "y": 2110.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 283.92,
+     "y": 2120.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 59,
+     "y": 2346.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 351.33,
+     "y": 2093.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 363.33,
+     "y": 2093.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 364.33,
+     "y": 2094.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 380.33,
+     "y": 2110.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 380.33,
+     "y": 2158.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 380.33,
+      "y": 2174.64,
+      "w": 263.33,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 380.33,
+     "y": 2338.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Finanziamenti",
+     "x": 380.33,
+     "y": 2119.64,
+     "w": 135.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 595.66,
+     "y": 2110.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 605.25,
+     "y": 2120.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 380.33,
+     "y": 2346.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 672.66,
+     "y": 2093.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 684.66,
+     "y": 2093.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 685.66,
+     "y": 2094.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 701.66,
+     "y": 2110.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 701.66,
+     "y": 2158.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 701.66,
+      "y": 2174.64,
+      "w": 263.33,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 701.66,
+     "y": 2338.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Energia",
+     "x": 701.66,
+     "y": 2119.64,
+     "w": 72.89,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 916.98,
+     "y": 2110.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 926.58,
+     "y": 2120.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 701.66,
+     "y": 2346.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 30,
+     "y": 2411.64,
+     "w": 321.33,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 42,
+     "y": 2411.64,
+     "w": 297.33,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 43,
+     "y": 2412.64,
+     "w": 295.33,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 59,
+     "y": 2428.64,
+     "w": 263.33,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 59,
+     "y": 2476.64,
+     "w": 263.33,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 59,
+      "y": 2492.64,
+      "w": 263.33,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 59,
+     "y": 2656.64,
+     "w": 263.33,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Investimenti",
+     "x": 59,
+     "y": 2437.64,
+     "w": 118.91,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 274.33,
+     "y": 2428.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 283.92,
+     "y": 2438.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 59,
+     "y": 2664.64,
+     "w": 123.97,
+     "h": 24
+    }
+   }
+  ]
+ },
+ "1334": {
+  "blocco": {
+   "x": 0,
+   "y": 1391.64,
+   "w": 1334,
+   "h": 1326
+  },
+  "riga": {
+   "x": 85,
+   "y": 1391.64,
+   "w": 1164,
+   "h": 1326
+  },
+  "celle": [
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 85,
+     "y": 1469.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 97,
+     "y": 1469.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 98,
+     "y": 1470.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 114,
+     "y": 1486.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 114,
+     "y": 1534.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 114,
+      "y": 1550.64,
+      "w": 330,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 114,
+     "y": 1714.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Conti",
+     "x": 114,
+     "y": 1495.64,
+     "w": 52.05,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 396,
+     "y": 1486.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 405.59,
+     "y": 1496.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 114,
+     "y": 1554.64,
+     "w": 330,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 114,
+     "y": 1722.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 473,
+     "y": 1469.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 485,
+     "y": 1469.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 486,
+     "y": 1470.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 502,
+     "y": 1486.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 502,
+     "y": 1534.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 502,
+      "y": 1550.64,
+      "w": 330,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 502,
+     "y": 1714.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Carte Postepay",
+     "x": 502,
+     "y": 1495.64,
+     "w": 149.5,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 784,
+     "y": 1486.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 793.59,
+     "y": 1496.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 502,
+     "y": 1554.64,
+     "w": 330,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 502,
+     "y": 1722.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 861,
+     "y": 1469.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 873,
+     "y": 1469.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 874,
+     "y": 1470.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 890,
+     "y": 1486.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 890,
+     "y": 1534.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 890,
+      "y": 1550.64,
+      "w": 330,
+      "h": 148,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 890,
+     "y": 1714.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Servizi al\n                                                                        cittadino",
+     "x": 890,
+     "y": 1495.64,
+     "w": 178.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 1172,
+     "y": 1486.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 1181.59,
+     "y": 1496.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 890,
+     "y": 1554.64,
+     "w": 330,
+     "h": 136,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 890,
+     "y": 1722.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 85,
+     "y": 1787.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 97,
+     "y": 1787.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 98,
+     "y": 1788.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 114,
+     "y": 1804.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 114,
+     "y": 1852.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 114,
+      "y": 1868.64,
+      "w": 330,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 114,
+     "y": 2032.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Telefonia",
+     "x": 114,
+     "y": 1813.64,
+     "w": 88.72,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 396,
+     "y": 1804.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 405.59,
+     "y": 1814.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 114,
+     "y": 1872.64,
+     "w": 330,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 114,
+     "y": 2040.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 473,
+     "y": 1787.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow",
+    "card": {
+     "x": 485,
+     "y": 1787.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 486,
+     "y": 1788.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 502,
+     "y": 1804.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 502,
+     "y": 1852.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 502,
+      "y": 1868.64,
+      "w": 330,
+      "h": 100,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 502,
+     "y": 2032.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Risparmio postale",
+     "x": 502,
+     "y": 1813.64,
+     "w": 173.2,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 784,
+     "y": 1804.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 793.59,
+     "y": 1814.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": {
+     "cls": "box-rack box-summary box-yellow mt-1",
+     "x": 502,
+     "y": 1872.64,
+     "w": 330,
+     "h": 88,
+     "pad": "16px",
+     "radius": "16px",
+     "bg": "rgb(255, 244, 126)"
+    },
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 502,
+     "y": 2040.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 861,
+     "y": 1787.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset bg-yellow ",
+    "card": {
+     "x": 873,
+     "y": 1787.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(238, 220, 0)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 874,
+     "y": 1788.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 890,
+     "y": 1804.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 890,
+     "y": 1852.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 890,
+      "y": 1868.64,
+      "w": 330,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 890,
+     "y": 2032.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Posta e pacchi",
+     "x": 890,
+     "y": 1813.64,
+     "w": 141.28,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 1172,
+     "y": 1804.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(255, 244, 126)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 1181.59,
+     "y": 1814.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Vedi dettaglio Lorem ipsum",
+     "x": 890,
+     "y": 2040.64,
+     "w": 135.36,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 85,
+     "y": 2105.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 97,
+     "y": 2105.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 98,
+     "y": 2106.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 114,
+     "y": 2122.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 114,
+     "y": 2170.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 114,
+      "y": 2186.64,
+      "w": 330,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 114,
+     "y": 2350.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Assicurazioni",
+     "x": 114,
+     "y": 2131.64,
+     "w": 130.44,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 396,
+     "y": 2122.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 405.59,
+     "y": 2132.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 114,
+     "y": 2358.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 473,
+     "y": 2105.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 485,
+     "y": 2105.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 486,
+     "y": 2106.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 502,
+     "y": 2122.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 502,
+     "y": 2170.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 502,
+      "y": 2186.64,
+      "w": 330,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 502,
+     "y": 2350.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Finanziamenti",
+     "x": 502,
+     "y": 2131.64,
+     "w": 135.56,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 784,
+     "y": 2122.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 793.59,
+     "y": 2132.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 502,
+     "y": 2358.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 861,
+     "y": 2105.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 873,
+     "y": 2105.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 874,
+     "y": 2106.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 890,
+     "y": 2122.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 890,
+     "y": 2170.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 890,
+      "y": 2186.64,
+      "w": 330,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 890,
+     "y": 2350.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Energia",
+     "x": 890,
+     "y": 2131.64,
+     "w": 72.89,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 1172,
+     "y": 2122.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 1181.59,
+     "y": 2132.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 890,
+     "y": 2358.64,
+     "w": 123.97,
+     "h": 24
+    }
+   },
+   {
+    "cellaCls": "col-xs-12 col-sm-6 col-md-4",
+    "cella": {
+     "x": 85,
+     "y": 2423.64,
+     "w": 388,
+     "h": 318
+    },
+    "cls": "panel panel-cards panel-cards-service mode-ctaset",
+    "card": {
+     "x": 97,
+     "y": 2423.64,
+     "w": 364,
+     "h": 294
+    },
+    "bg": "rgb(255, 255, 255)",
+    "radius": "12px",
+    "bordo": "1px rgb(243, 243, 243)",
+    "ombra": "rgba(0, 0, 0, 0.05) 2px 2px 8px 8px",
+    "wrap": {
+     "x": 98,
+     "y": 2424.64,
+     "w": 362,
+     "h": 292,
+     "pad": "16px",
+     "minH": "168px"
+    },
+    "head": {
+     "x": 114,
+     "y": 2440.64,
+     "w": 330,
+     "h": 48,
+     "pad": "0px"
+    },
+    "body": {
+     "x": 114,
+     "y": 2488.64,
+     "w": 330,
+     "h": 180,
+     "pad": "0px",
+     "m": "0px"
+    },
+    "contenuto": [
+     {
+      "cls": "cards-content my-2 my-sm-3",
+      "x": 114,
+      "y": 2504.64,
+      "w": 330,
+      "h": 0,
+      "m": "16px 0px"
+     }
+    ],
+    "foot": {
+     "x": 114,
+     "y": 2668.64,
+     "w": 330,
+     "h": 32,
+     "pad": "0px"
+    },
+    "h3": {
+     "txt": "Investimenti",
+     "x": 114,
+     "y": 2449.64,
+     "w": 118.91,
+     "h": 30,
+     "fs": "20px/30px",
+     "fw": "600"
+    },
+    "ico": {
+     "x": 396,
+     "y": 2440.64,
+     "w": 48,
+     "h": 48,
+     "bg": "rgb(242, 248, 255)",
+     "radius": "50%"
+    },
+    "svg": {
+     "x": 405.59,
+     "y": 2450.23,
+     "w": 28.8,
+     "h": 28.8
+    },
+    "box": null,
+    "cta": {
+     "txt": "Scopri di più Lorem ipsum",
+     "x": 114,
+     "y": 2676.64,
+     "w": 123.97,
+     "h": 24
+    }
+   }
+  ]
+ }
+}

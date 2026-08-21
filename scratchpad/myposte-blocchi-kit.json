@@ -1,0 +1,462 @@
+{
+ "414": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 52,
+    "w": 414,
+    "h": 276,
+    "m": "0/0/32/0",
+    "p": "24/0/64/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 360,
+    "w": 414,
+    "h": 276,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 652,
+    "w": 414,
+    "h": 229,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 897,
+    "w": 414,
+    "h": 438,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 1351,
+    "w": 414,
+    "h": 205.64,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 1572.64,
+    "w": 414,
+    "h": 1912,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3500.64,
+    "w": 414,
+    "h": 214,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 3730.64,
+    "w": 414,
+    "h": 592,
+    "m": "0/0/16/0",
+    "p": "1/0/1/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 4338.64,
+    "w": 414,
+    "h": 368,
+    "m": "0/0/16/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 4722.64,
+    "w": 414,
+    "h": 424,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "768": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 300,
+    "m": "0/0/32/0",
+    "p": "40/0/64/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 396,
+    "w": 768,
+    "h": 268,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 688,
+    "w": 768,
+    "h": 225,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 937,
+    "w": 768,
+    "h": 263,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 1224,
+    "w": 768,
+    "h": 149.64,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 1397.64,
+    "w": 768,
+    "h": 1630,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3051.64,
+    "w": 768,
+    "h": 178,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 3253.64,
+    "w": 768,
+    "h": 600,
+    "m": "0/0/24/0",
+    "p": "1/0/1/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3877.64,
+    "w": 768,
+    "h": 248,
+    "m": "0/0/24/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 4149.64,
+    "w": 768,
+    "h": 272,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1024": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 226,
+    "m": "0/0/32/0",
+    "p": "40/0/64/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 322,
+    "w": 1024,
+    "h": 276,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 630,
+    "w": 1024,
+    "h": 209,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 871,
+    "w": 1024,
+    "h": 293,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 1196,
+    "w": 1024,
+    "h": 157.64,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 1385.64,
+    "w": 1024,
+    "h": 1320,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 2737.64,
+    "w": 1024,
+    "h": 158,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 2927.64,
+    "w": 1024,
+    "h": 608,
+    "m": "0/0/32/0",
+    "p": "1/0/1/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3567.64,
+    "w": 1024,
+    "h": 248,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3847.64,
+    "w": 1024,
+    "h": 256,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "main > .content": [
+   {
+    "tag": "div",
+    "cls": "content concept-app mode-reverse content-pattern pattern-01 display-pop",
+    "id": "content-abstract",
+    "x": 0,
+    "y": 64,
+    "w": 1334,
+    "h": 230,
+    "m": "0/0/32/0",
+    "p": "40/0/64/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 326,
+    "w": 1334,
+    "h": 282,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 640,
+    "w": 1334,
+    "h": 215,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 887,
+    "w": 1334,
+    "h": 277,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 1196,
+    "w": 1334,
+    "h": 163.64,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": "content-main",
+    "x": 0,
+    "y": 1391.64,
+    "w": 1334,
+    "h": 1326,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 2749.64,
+    "w": 1334,
+    "h": 164,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content content-multiwrap content-multiwrap-pattern pattern-01 slick-h-scroll",
+    "id": null,
+    "x": 0,
+    "y": 2945.64,
+    "w": 1334,
+    "h": 614,
+    "m": "0/0/32/0",
+    "p": "1/0/1/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3591.64,
+    "w": 1334,
+    "h": 248,
+    "m": "0/0/32/0",
+    "p": "0/0/0/0"
+   },
+   {
+    "tag": "div",
+    "cls": "content",
+    "id": null,
+    "x": 0,
+    "y": 3871.64,
+    "w": 1334,
+    "h": 256,
+    "m": "0/0/0/0",
+    "p": "0/0/40/0"
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}
