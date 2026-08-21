@@ -335,3 +335,128 @@ su tutte e quattro le bande. *Un cambio di carrier si verifica dal fatto che NON
   `padding-right` (`padding: 24px 240px 24px 24px`). A 558 di larghezza il pannello di testo
   esce quindi 270 contro i 292 del kit. La famiglia ha **zero istanze**, quindi si corregge sul
   componente senza toccare nessun consumatore.
+
+## 11. «In evidenza» a delta 0 sulle quattro bande (21/08, secondo giro)
+
+Base rigenerata a inizio giro: **549.076,6789**, identica a quella di consegna (200 frame,
+zero stantie, zero sbordi) — nessun altro autore aveva toccato il file.
+
+Blocco **454 · 287 · 325 · 309**, il contributo del kit alla cifra (era −13 / +170 / −45 / −23);
+`myposte-index` da Σ **629 a Σ 378**, e le **196 bande restanti identiche alla cifra** a ogni
+passo. Il totale del file: 549.076,6789 → **548.987,6789**, cioè −89 = la somma dei quattro
+delta di questa sola schermata.
+
+### Che cos'era
+
+Il kit fa un `slick-h-scroll-item-double-optdevice-fullspace`: **tre** slide
+(`cards-picture-stretch-00` + `cards-bg-03` ×2), `slidesToShow` **2 da 992** e 1 sotto
+(`poste-it.js:242`), pista che ritaglia, frecce iniettate a runtime, nessun puntino
+(`dots: false`). Figma ne aveva **due**, tutt'e due `mosaic-stretch`, in una `row` senza
+ritaglio che a xs **sbordava di 354px** (744 di contenuto in un container da 390).
+
+### Il modello della riga, e i due margini che hanno un nome
+
+    row row-space (slick-slider)   paddingTop = component/main/row-space/margin-top (16·16·24·24)
+                                   paddingBottom = 8  ← .slick-slider (accessible-slick-theme.css:36)
+      slick-list (pista)  CLIP     paddingBottom = 7  ← netto del padding 8/6/15/6 e dei
+                          gap 24     margini -8/-6/-8/-6 del kit (core.css:12694)
+        3 slide 390 · 720 · 458 · 558
+
+L'aritmetica chiude alle quattro bande: `heading + 8 + mt + (traccia + 7) + 8 + margin del
+.content`. Le larghezze escono dal gutter senza inventare numeri: a md `458+24+458 = 940` e a
+lg `558+24+558 = 1140` riempiono **esattamente** il contenuto, cioè le due slide che il kit
+mostra.
+
+> **I due margini nominabili tengono ognuno il suo portatore; la coppia che si annulla si
+> ripiega sul nodo che la possiede.** Il `padding 8/…/15` e il `margin -8/…/-8` della
+> `.slick-list` sono dello stesso elemento e si cancellano a 0 sopra e 7 sotto: metterli come
+> due numeri separati avrebbe richiesto un `paddingTop` negativo, che non esiste. Il netto sta
+> sul nodo, con la regola CSS scritta nel nome.
+
+### L'asse che mancava: `layout = stretch | stacked`
+
+`cards-picture-stretch-00` ha **`mode-sm-stretch mode-md-stretch mode-lg-stretch`**, cioè
+impila solo a xs. Nessuna delle due famiglie Figma lo rendeva: `.pattern/card/picture/mosaic-stretch`
+è `md+lg` (`cards-picture-stretch-mosaic-01`, home) e `Card/picture/stretch` è `xs+lg`
+(`cards-picture-stretch-01/02`, ui-elements/brand/home).
+
+> **Le quattro `mode-<banda>-stretch` sono regole in BANDA CHIUSA** — `core.css` 13265 (xs),
+> 13842 (sm), 14143 (md), 14302 (lg): **ogni banda stringe o impila per conto suo**, e non
+> cascatano. Quindi non sono tre partizioni da enumerare: sono **una domanda indipendente per
+> banda**, cioè un asse ortogonale al `breakpoint`. E **tutte e otto le combinazioni esistono
+> nel kit**, fra i tre include — l'asse non è speculativo.
+
+Aggiunto `layout` a **`Card/picture/stretch`** (la famiglia pubblica, la cui ancora *è*
+`.panel-cards-picture` + `mode-*-stretch`): le 4 varianti esistenti rinominate col valore che
+già rendevano, 4 complementi costruiti per clone. **Le 32 istanze di `home` e `brand` non si
+sono mosse di un pixel**: rinominare una variante non ne cambia l'id, e i padding sono già
+legati **per modo**, quindi al clone basta il modo giusto.
+
+### Cinque difetti di famiglia, trovati misurando
+
+1. **`min-height: 186px` su `.picture-wrap-left`** (in tutte e quattro le bande) è ciò che dà
+   l'altezza naturale alla picture card: senza, la carta usciva 168 invece di 188. Messo sulle
+   4 varianti `stretch`.
+2. **Il `<p>` porta `margin: 0 0 8px`** (`core.css:7795`) e il frame `p` non lo aveva. Aggiunto
+   su entrambe le famiglie. ⚠ Il clamp del paragrafo è portato dal **`maxHeight` del frame**:
+   aggiungere il padding senza alzare il tetto si sarebbe mangiato una riga.
+3. **Il clamp era mal calibrato**: 62 dove `.line-clamp-2` dà 2×24 e 54 non è multiplo di
+   nessuna interlinea. Portato a 2 righe (3 a xs, `.line-clamp-xs-3`).
+4. **`.cards-content` ha `mb-1`**, cioè gap **4**, non 8.
+5. **`.h4` del kit è 20/28** (`core.css:317-322`) e la bg card indossava `heading/small`, che
+   modella l'`h3` ed è 20/**30**. Creato lo stile **`heading/h4`** coi tre token
+   `typography/heading/{size,line-height,letter-spacing}/h4` accanto al `weight/h4` che
+   esisteva già dal 16/08 — chiude la voce aperta in `CLAUDE.md`.
+
+Dopo le cinque, le altezze **naturali** delle carte coincidono col kit voce per voce —
+`188/186/186`, `206/210/210`, `188/186/186` — che è una prova più forte del totale: un totale
+si azzecca col numero sbagliato, tre naturali diversi per banda no. L'equalizzazione
+(`equalize-height-forced`) è resa con `FILL` sulle corte e `HUG` sulla più alta.
+
+### Il cancello visivo: sei correzioni, zero pixel
+
+Diff a blocchi 8×8 a lg **21,24 % → 16,50 %**, e le 200 altezze **identiche alla cifra prima e
+dopo ognuna**.
+
+- **Il rettangolo dashed della «SPECIFICA FOCUS» era acceso** su tutte e 8 le varianti di
+  `Card/picture/stretch` (`mostra-specifica = true`), quindi si vedeva anche su `home` e
+  `brand`. `mosaic-stretch` lo tiene spento: *incoerenza fra fratelli*, e non serviva il kit
+  per vederla.
+- **Mancava il secondo fondo della carta.** `.panel-cards.cards-pattern.cards-pattern-02`
+  (`myp.css:69`) è un `background-image` **sulla carta**, sotto quello del `.panel-wrap`: due
+  fondi impilati. Asset già nella page `Asset`, riusato per `imageHash` —
+  `bg-pattern-cards-service-02` 1140×434 a grandezza naturale, `bottom right`, e a xs
+  `-xs-01` 767×200 `bottom center` (`myp.css:109`).
+- **`bg-risparmio@2x` non era da nessuna parte**: terzo gradino della cascata degli asset —
+  caricato e aggiunto alla page `Asset` (griglia «Card e pill»), poi dipinto al posto
+  dell'illustrazione di libreria `Hero/Conti Carte e Finanziamenti`, con le
+  `background-position` del CSS come vincoli (`right 16 center` a sm, `right 8 bottom 8` a
+  md·lg, `center bottom 8` a xs).
+- **La picture card dipingeva `cards-picture-02a/02b`**, cioè l'asset di `brand`: il kit dà
+  `01b` a xs e `01a` da sm. Override d'istanza, perché la main serve anche brand/home.
+- **Mancavano le frecce.** ⚠ Il loro `top` (−43, −53 a lg) è relativo al **box della `.row`**,
+  che in Figma **ingloba il `margin-top` come padding**: la `y` giusta è
+  `paddingTop + (top − 18)`, non `top − 18`. Prima versione 24px troppo in alto.
+- **La CTA stava 12px troppo in alto**: nel kit `.panel-body` è `display:flex; flex:1 1 0%` e
+  **assorbe lo spazio**, spingendo il piede in basso. Riprodotto stirando la colonna di testo
+  (`FILL`) e facendo crescere il frame `p`. ⚠ `maxLines` sul TEXT **non attecchisce** (scritto
+  2, rilegge `null`), quindi il clamp è passato dall'`maxHeight` del frame all'**altezza fissa
+  del TEXT**: così il frame può crescere e il testo resta a due righe. Dopo: CTA a **25 dal
+  fondo della carta** alle quattro bande, il valore del kit.
+
+### Altri fatti da non ri-derivare
+
+- Il `padding-right` di `.panel-cards-bg.bg-config-01.mode-stretch .panel-wrap` **È** la banda
+  dell'immagine — 240 (sm, lg) e 180 (md) — non 24 + 240: `Card/bg/config-01-stretch` li
+  sommava e il pannello di testo usciva 24 stretto. A xs lo stesso vale per il
+  `padding-bottom: 160`.
+- **`maxWidth` per variante**: `Card/picture/stretch` porta un morsetto su ogni variante (743 ·
+  472 · 619 · 752) e il clone se l'è portato dietro, per cui una slide restava 472 dentro una
+  pista da 720 **con l'altezza giusta**. Nessuna misura di altezza poteva vederlo; si azzera
+  sull'istanza, che è contenuto di pagina.
+
+### Restano aperte su questa schermata
+
+Delta di pagina **−81 / +125 / −85 / −87**. Per blocco: `abstract` −24 (xs) e −16/−24/−8,
+`Operazioni veloci` −24/−16/−16/−16, `Le tue attività` −45/−35/−19/−43, `Per i dipendenti`
+−56/+60/−40/−40, `Profilo finanziario` +60/+140/+20/+20.
