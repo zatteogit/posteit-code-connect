@@ -761,3 +761,85 @@ che i quattro compensatori valevano esattamente quello che il main adesso porta.
 
 Cancello finale: 200 frame, somma **549.115,6789** = quella di partenza più i **78** di
 `myposte-index`, nessun'altra pagina mossa, nessuno sbordamento, nessuna riga stantia.
+
+---
+
+## Il cancello visivo, e sei commenti dell'utente (21/08)
+
+Sei rilievi sul file vivo, tutti su `myposte-index`, e il conto che li tiene insieme è che
+**le 200 altezze non si sono mosse di un centesimo** (549.115,6789 prima e dopo): nessuno dei
+sei era visibile a un cancello numerico. È la direttiva del 19/08 in forma di misura.
+
+### 1. «perché queste frecce hanno allineamento diverso dalle altre più in basso?»
+
+**+12 esatti su tutte e quattro le bande.** Le frecce di `carousel-servizi` sono ancorate a 24
+dal bordo destro del **componente**, che è largo quanto il `.container` — cioè 12 più in là del
+contenuto. Misura assoluta sul frame di pagina: kit **310 · 652 · 890 · 1145**, le tre piste
+costruite a mano identiche, quelle del componente **322 · 664 · 902 · 1157**.
+
+> **L'incoerenza fra fratelli l'ha vista l'utente prima di qualunque sonda, e la misura ha detto
+> in una riga chi dei due sbagliava.** Le due collocazioni tornavano entrambe sull'aritmetica
+> *interna* (−61 dal bordo della riga, 12 dal bordo destro): a discriminare è la coordinata
+> **assoluta**, l'unica confrontabile col kit.
+
+### 2. «sistemare allineamento contenuti»
+
+`Title` e `Details` del `box-frame` erano `FILL` in verticale con `textAlignVertical: CENTER`:
+quando l'equalizzazione allunga il corpo, il testo si centrava nello spazio in più invece di
+restare in alto. Ora `HUG` + `TOP` sulle quattro varianti `type=V`.
+
+### 3. «sistemare link» — e 4. «sistemare padding»
+
+Il link del `btn-container-right` portava l'**etichetta di default** («Link») e la freccia in
+coda; il kit (`index.shtml:419`) dà `016a-visibility-off-m` **in testa** e «Nascondi saldo» —
+lo stato reso, perché lo `span[data-obj="collapsed"]` è `display:none`. E **tutti gli undici**
+`link/default` della pagina erano `FIXED 142` con dentro fino a 160 di contenuto: portati a
+`HUG`.
+
+### 5. «testo tagliato» → il line-clamp col troncamento nativo
+
+Il modello era sbagliato due volte: l'ellissi era un **frame finto nel flusso** sotto il testo
+(per questo sbordava), e il clamp era un'**altezza fissa** mentre `.line-clamp` è un
+**massimo**. Ora `maxHeight` sul TEXT (48, 72 a xs) + `textTruncation: 'ENDING'`, che è il
+line-clamp nativo di Figma; i 16 frame `ellissi` sono spariti da tutto il file.
+
+> ⚠ **`maxLines` non è il portatore, e non lo dice.** Scritto, si rilegge `null`. Quello che
+> funziona è `textTruncation = 'ENDING'` — che come effetto collaterale porta `textAutoResize`
+> a `TRUNCATE` — su un TEXT con un'altezza **limitata**: fissa oppure, ed è la forma giusta,
+> `maxHeight`. Con l'altezza fissa ogni card prende l'altezza piena del clamp anche col testo
+> corto (costo misurato: **+24** su una card di `myposte`); con `maxHeight` cresce col contenuto
+> e tronca solo oltre, cioè `-webkit-line-clamp`.
+
+> **E avevo tolto un valore del kit credendolo un mio espediente.** Il `padding-right: 15`
+> sul `p` non era lo spazio che *io* riservavo all'ellissi finta: è di `core.css:449`, dove
+> `.line-clamp` è `text-align: justify` + `padding-right: 15px` e il `:before` col
+> `content: "..."` è **assoluto a `right: 0`** — cioè il kit dipinge i puntini *dentro* quel
+> padding. Toltolo, il testo diventava 15px più largo e andava a capo un'altra parola più in
+> là. Residuo dichiarato: il kit tiene il «...» nel padding, Figma dentro la riga, quindi
+> tronca due caratteri prima.
+
+### 6. «icona diversa»
+
+Il bottone del box consulente portava **`019a-plus-m`**, il default della property. Il kit dà
+`001b-arrow-forward-m`. E non bastava la property: sul nodo c'era uno `swapComponent` diretto,
+che vince — scritti **tutti e due** i portatori e riletto in chiamata pulita.
+
+### «i clip content tagliano le ombre» — e nel kit lo spazio ce l'ha il vendor
+
+Le piste dei caroselli ritagliano (devono: nascondono le slide oltre la banda), e ritagliando
+tagliavano l'**ombra** delle card. Nel kit non succede perché `.slick-list` porta
+`padding: 8px 6px 15px 6px` **con `margin: -8px -6px`**: il padding è lo spazio in cui l'ombra
+respira, il margine negativo lo restituisce al flusso. Misurato a md: `.slick-list` è
+**contenuto + 36** (6 suoi + 12 della `.row`) a `contenuto − 18`.
+
+In Figma: pista `FIXED` a **contenuto + 36**, centrata in una riga che **non** ritaglia, padding
+`8/18/15/18`; il margine negativo verticale si sottrae dalla riga con
+`component/carousel/slick-list/row-margin-top` (8 · 8 · 16 · 16 = il `row-space` margin-top meno
+gli 8). Piste a **426 · 756 · 976 · 1176**, il kit al pixel, card ferme al bordo del contenuto,
+**altezze invariate**.
+
+> **Un `gap` che modellava lo stesso padding l'ha contato due volte.** Spostato il
+> `padding-bottom: 15` del vendor nella pista, i 15 fra pista e puntini — che erano *quello*
+> stesso valore — sono diventati un doppione: +15 su `Potrebbe interessarti`, e solo lì, perché
+> è l'unico dei tre caroselli con i puntini in flusso. *Quando si sposta un valore in un nodo
+> nuovo, il primo posto in cui cercare il doppione è il fratello che lo stava già portando.*
