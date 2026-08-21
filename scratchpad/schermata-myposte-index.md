@@ -641,3 +641,123 @@ sul loro `box-body`, così lo spazio in più finisce nel testo e le tre CTA rest
 **Cancello**: base 548.823,6789 → 548.965,6789, **+142 = 45+35+19+43 alla cifra**, nessun'altra
 pagina mossa. Σ della schermata **368 → 292 → 150**; restano `abstract` (−16/−24/−30/−8) e
 `Operazioni veloci` (−24/−16/−16/−16).
+
+---
+
+## `myposte-index` chiusa a Σ 0 (21/08) — gli ultimi due blocchi, e cinque pagine che nascondevano lo stesso 8
+
+**5411,6401 · 4598,6401 · 4280,6396 · 4304,6396** contro un kit di 5411,6406 · 4598,6406 ·
+4280,6406 · 4304,6406: residuo **0,0005 · 0,0005 · 0,001 · 0,001**, cioè float. Trentunesima
+schermata, e la prima della fascia post login dopo `profilo`.
+
+### «Operazioni veloci» (kit 292 · 292 · 308 · 314, era −24 / −16 / −16 / −16)
+
+Uno scarto quasi costante, e infatti **tre cause da 8** che si sommano solo a xs:
+
+| | causa | portatore |
+|---|---|---|
+| tutte le bande | `h2.content-heading` `margin-bottom: 8` (qui l'`h2` ha **`mt-0`**, quindi niente sopra) | `component/main/heading/margin-bottom` |
+| tutte le bande | `.slick-slider { margin-bottom: 8px }` — `accessible-slick-theme.css:36` | `paddingBottom` del main `carousel-servizi`: 16 → **24** |
+| solo xs | `.btn-container { margin-bottom: 8 }` (`core.css:12744`), e il `.btn` ha `m-0` | `component/button/group/margin` (8·0·0·0) |
+
+> **Un gap di slot si applica fra OGNI coppia di figli, e questo slot ne ha tre.** Messo il
+> `margin-bottom` dell'`h2` come `itemSpacing` del `Contenuto`, il blocco è cresciuto di **16**
+> invece che di 8: lo stesso valore cadeva anche fra il carosello e la CTA, dove il kit non ha
+> niente. Il margine è dell'`h2`, e nel kit sta dentro la sua `.row`: si modella con un frame
+> `row (h2)` che porta il `paddingBottom`. La forma «slot con paddingTop + gap» regge solo con
+> **due** figli — che è il caso di «Per i dipendenti», ed è per questo che lì aveva funzionato.
+
+> ⚠ **Il vendor dichiara `margin-bottom: 8` sulla `.slick-slider` e `32` sulla
+> `.slick-slider.slick-dotted`** (`accessible-slick-theme.css:36-39`). Vale per ogni carosello
+> del kit: dove i puntini non ci sono è 8, dove ci sono è 32. È il gemello del già noto
+> `.slick-slider .slick-list { margin-bottom: 4px }` (`:129`).
+
+L'ultimo residuo era **geometria stantia**: a xs l'istanza del carosello misurava 180 dove il
+suo main ne dichiarava 188, con padding identico. Sciolta col round-trip di
+`counterAxisSizingMode` — *su un frame orizzontale l'altezza è il counter axis*.
+
+### `abstract` (kit 308 · 332 · 258 · 262, era −16 / −24 / −30 / −8)
+
+Cinque cause, e la scomposizione le separa tutte:
+
+1. **Il blocco non portava il proprio `margin-bottom: 32`** (`#content-abstract.concept-app.mode-reverse`,
+   `core.css:8690`, senza media query). Creato `component/abstract/concept-app/margin-bottom` e
+   messo come **`paddingTop` del blocco successivo** — perché questo blocco **dipinge** (fondo
+   azzurro di `mode-reverse`) e il padding cadrebbe dentro la vernice. È la regola già pagata su
+   `profilo` e su Concept B.
+2. **Due stili di testo sbagliati**: `span.title-small` è **20/30** (`heading/small`) e
+   `span.fs-small` **14/20** (`body/small/regular`); Figma li rendeva con rampe responsive che
+   davano 36/42 e 28/36/56.
+3. **A sm il kit non mostra il «Ciao» separato**: `span.title-small` è `hidden-xs hidden-sm`, e
+   il saluto sta dentro il `.h1` (`visible-sm-inline`). La variante `sm` aveva i due testi
+   separati come md e lg.
+4. **Il gap del container non è uno solo**: `.abstract-wrap` ha `mt-4 mt-sm-6` (24 · 40), ma a md
+   e lg le colonne sono **affiancate** — lì quel margine non è il gap fra le due, è il
+   `padding-top` della colonna del box, e il gap è il gutter (24). Costruita la colonna
+   `col-md-5` con `paddingTop` legato a `utility/spacing/4-sm-6`.
+5. **Il box del consulente è 90 a xs e 82 da sm**, e la famiglia ne aveva una misura sola.
+
+> **Quando una famiglia partiziona per un motivo e il kit ne ha un altro, la variabile per modo
+> risolve senza toccare le varianti.** `box-message/head-my-poste` divide `md-xs` / `lg-sm`
+> perché l'etichetta della CTA è `hidden-xs hidden-md`: una partizione **giusta**, e non quella
+> che serve alla geometria (la barra `::before` è 50 a xs e 66 da sm, il padding verticale 12 e
+> 8). Aggiungere una variante avrebbe rotto l'asse esistente; due variabili per modo —
+> `component/box-frame/bar-width` e `component/box-frame/padding-y` — legate su **entrambe** le
+> varianti lo risolvono, perché l'istanza risolve al modo del frame di pagina che la contiene.
+
+> **Il `+4` sotto il blocco del saluto non è una spaziatura: è una line box.** `span.fs-small`
+> è **inline** dentro un blocco 16/24, quindi la sua riga misura 24 e non 20. Lo porta un
+> `paddingBottom: 4` col nome del nodo che lo dice — la stessa costante già pagata su
+> `.form-group`, `.pagination-wrap` e `.tile-wrap`.
+
+### La regressione che ha nominato il difetto vero: `carousel-servizi` ha VENTI istanze, non quattro
+
+Portato il `margin-bottom: 8` della `.slick-slider` sul main, il cancello ha riportato **+8 su
+sette bande di altre pagine** — `home md`, `conti` e `carte` a sm·md·lg. Il conto tornava alla
+cifra (56 = 7 × 8), quindi la causa era una sola.
+
+> **`getInstancesAsync()` non conta le istanze che stanno su una page non caricata, e non lo
+> dice.** Il censimento dei consumatori di `carousel-servizi` aveva risposto «1 su Pagine di
+> esempio, il resto GHOST», e su quel numero avevo deciso che correggere il main era sicuro.
+> Camminando i 200 frame le istanze vive sono **venti, su cinque pagine** — `home`,
+> `myposte-index`, `conti`, `carte`, `brand`. È la stessa trappola già scritta («sbaglia in
+> entrambe le direzioni»), in una forma nuova e peggiore: qui non sovrastima, **sottostima di
+> cinque volte**, e il numero è abbastanza piccolo da sembrare una conferma.
+
+> **E la regressione ha trovato un difetto di sistema che nessuna schermata poteva vedere: la
+> stessa regola del vendor era modellata in TRE modi diversi su cinque pagine.**
+> `myposte-index` non ce l'aveva affatto; `home` e `brand` la portavano come `paddingBottom` di
+> un wrapper `row row-space (pista servizi)`; `conti` e `carte` la nascondevano dentro il
+> `paddingTop: 8` del proprio `btn-container` — dove il kit non ne ha nessuno, perché il `.btn`
+> ha `m-0`. Tutte e quattro le pagine rendevano il numero giusto, quindi **erano chiuse e
+> restavano chiuse**: il difetto si vede solo quando il portatore corretto arriva sul main e i
+> compensatori diventano doppioni.
+
+Tolti i quattro compensatori, le quattro pagine tornano al **valore esatto di prima**
+(`home` 6702,8408 · 5236,5386 · 5569,6924 · 5138; `brand`, `conti` e `carte` idem) e il totale
+delle 200 altezze si muove **solo** dei 78 di `myposte-index`. *Un cambio di portatore si
+verifica dal fatto che non muove niente — e qui il fatto che non muova niente è anche la prova
+che i quattro compensatori valevano esattamente quello che il main adesso porta.*
+
+> ⚠ **Metà delle venti istanze era stantia.** Dopo la correzione sette bande erano cresciute e
+> tredici no: quelle ferme rendevano ancora 180/188 invece di 188/196. Togliere il compensatore
+> a una banda stantia la fa **calare** di 8 — che è come `conti xs`, `carte xs` e `home xs`
+> sono uscite momentaneamente sotto il kit. Il round-trip di `counterAxisSizingMode` su tutte
+> e venti le ha allineate. *Quando si sposta un valore da un tier all'altro, il ricalcolo va
+> forzato su tutti i consumatori prima di leggere il cancello, non solo su quelli che si sono
+> mossi da soli.*
+
+### Il conto della schermata
+
+| | Σ |
+|---|---|
+| apertura (21/08) | 629 |
+| dopo «In evidenza» | 540 |
+| dopo «Profilo finanziario» | 368 |
+| dopo «Per i dipendenti» | 292 |
+| dopo «Le tue attività» | 150 |
+| dopo «Operazioni veloci» | 78 |
+| dopo `abstract` | **0** |
+
+Cancello finale: 200 frame, somma **549.115,6789** = quella di partenza più i **78** di
+`myposte-index`, nessun'altra pagina mossa, nessuno sbordamento, nessuna riga stantia.

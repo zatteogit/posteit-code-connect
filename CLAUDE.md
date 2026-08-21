@@ -5825,3 +5825,64 @@ il `-02` dichiara `background-position: bottom right` (`myp.css:65-71`).
 > giro.** Su titolo, paragrafo e CTA nessun `(dx, dy)` fra −3 e +3 riduce la differenza: sono
 > allineati al pixel e il 16,5 % di blocchi accesi è antialiasing di rasterizzatore. Senza quel
 > controllo la percentuale si legge come un difetto aperto.
+
+## `myposte-index` chiusa a Σ 0 (21/08) — e lo stesso 8 nascosto in tre modi su cinque pagine
+
+Trentunesima schermata: **5411,64 · 4598,64 · 4280,64 · 4304,64**, residuo 0,0005÷0,001 di float.
+Σ 629 → 540 → 368 → 292 → 150 → 78 → **0**. Diario in
+[`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+
+**Fatti del kit da non ri-derivare.** `.slick-slider { margin-bottom: 8px }` e
+`.slick-slider.slick-dotted { margin-bottom: 32px }` (`accessible-slick-theme.css:36-39`):
+vale per **ogni** carosello del kit, ed è il gemello del già noto
+`.slick-slider .slick-list { margin-bottom: 4px }` (`:129`). `.box-frame` è **bianco**
+(`background-color: #fff !important`, `core.css:11199`) e il colore di `.box-yellow`/`.box-cyan`
+lo prende solo la barra `::before`, larga **4.125rem = 66** e **3.125rem = 50 sotto 768**
+(`:11215`, `:13089`), con `min-height: 4.125rem = 66` sul box e icona **1.875rem = 30**.
+`#content-abstract.concept-app.mode-reverse` porta `margin-bottom: 32` **e** `padding-bottom: 64`
+(`:8690`). `span.title-small` è 20/30 (`heading/small`) ed è `hidden-xs hidden-sm`.
+
+> **Un gap di slot si applica fra OGNI coppia di figli.** La ricetta «`paddingTop` sullo slot +
+> `itemSpacing` = margine dell'`h2`» regge con **due** figli; con tre lo stesso valore cade anche
+> dove il kit non ha niente. Il margine è dell'`h2`, e nel kit sta dentro la sua `.row`: si
+> modella con un frame che porta il `paddingBottom`. *Una ricetta che ha funzionato sul blocco
+> precedente non è per questo la ricetta: chiedi quanti figli ha il contenitore.*
+
+> **Quando una famiglia partiziona per un motivo e il kit ne ha un altro, la variabile per modo
+> risolve senza toccare le varianti.** `box-message/head-my-poste` divide `md-xs` / `lg-sm`
+> perché l'etichetta della CTA è `hidden-xs hidden-md` — partizione **giusta**, e diversa da
+> quella che serve alla geometria (barra 50 a xs, padding 12 contro 8). Aggiungere una variante
+> avrebbe rotto l'asse esistente; due variabili per modo legate su **entrambe** le varianti
+> risolvono, perché l'istanza legge il modo del frame di pagina che la contiene.
+
+### `getInstancesAsync()` non conta le istanze sulle page non caricate, e sottostima di cinque volte
+
+Il censimento dei consumatori di `carousel-servizi` aveva risposto «**1** su Pagine di esempio,
+il resto GHOST», e su quel numero avevo deciso che correggere il main era sicuro. Camminando i
+200 frame le istanze vive sono **venti, su cinque pagine** — `home`, `myposte-index`, `conti`,
+`carte`, `brand`. Costo: **+8 su sette bande di quattro schermate chiuse**, scoperto solo dal
+cancello.
+
+> È la trappola già scritta («sbaglia in entrambe le direzioni») in una forma nuova e peggiore:
+> qui non sovrastima, **sottostima**, e il numero è abbastanza piccolo da sembrare una conferma.
+> *Prima di toccare un main, il conto dei consumatori si fa camminando i frame di pagina — mai
+> con `getInstancesAsync`, che dipende da quali page sono caricate in quel momento.*
+
+### E la regressione ha nominato un difetto che nessuna schermata poteva vedere
+
+La stessa regola del vendor era modellata in **tre modi diversi** su cinque pagine:
+`myposte-index` non ce l'aveva; `home` e `brand` la portavano come `paddingBottom` di un wrapper;
+`conti` e `carte` la nascondevano nel `paddingTop: 8` del proprio `btn-container` — dove il kit
+non ne ha nessuno, perché il `.btn` ha `m-0`. Tutte e quattro rendevano il numero giusto, quindi
+**erano chiuse e restavano chiuse**.
+
+> **Un difetto di modello con quattro compensatori corretti è invisibile per costruzione: si
+> vede solo quando il portatore giusto arriva sul main e i compensatori diventano doppioni.**
+> Tolti, le quattro pagine tornano al **valore esatto di prima** e il totale delle 200 altezze
+> si muove solo dei 78 della schermata su cui stavo lavorando — che è insieme la verifica del
+> cambio di portatore e la prova che i compensatori valevano esattamente quello.
+
+> ⚠ **Metà delle venti istanze era stantia**, quindi togliere il compensatore a una banda non
+> ancora ricalcolata la fa **calare** di 8. Quando si sposta un valore da un tier all'altro, il
+> ricalcolo (`counterAxisSizingMode` FIXED→AUTO) va forzato su **tutti** i consumatori prima di
+> leggere il cancello, non solo su quelli che si sono mossi da soli.
