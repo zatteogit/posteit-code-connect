@@ -1,0 +1,66 @@
+{
+ "414": {
+  "#content-main #main > *": [
+   {
+    "tag": "div",
+    "cls": "",
+    "id": "message-board",
+    "x": 12,
+    "y": 391.27,
+    "w": 390,
+    "h": 467.64,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "768": {
+  "#content-main #main > *": [
+   {
+    "tag": "div",
+    "cls": "",
+    "id": "message-board",
+    "x": 24,
+    "y": 380,
+    "w": 720,
+    "h": 580.48,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1024": {
+  "#content-main #main > *": [
+   {
+    "tag": "div",
+    "cls": "",
+    "id": "message-board",
+    "x": 42,
+    "y": 430,
+    "w": 940,
+    "h": 337.84,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ },
+ "1334": {
+  "#content-main #main > *": [
+   {
+    "tag": "div",
+    "cls": "",
+    "id": "message-board",
+    "x": 97,
+    "y": 442,
+    "w": 1140,
+    "h": 337.84,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0"
+   }
+  ],
+  "__fermo": "nessun carosello"
+ }
+}

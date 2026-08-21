@@ -41,6 +41,16 @@ const SEL = arg('sel', '').split('|@|').filter(Boolean)
 const STILI = arg('stili', '').split(',').filter(Boolean)
 const FIGLI = Number(arg('figli', 0))
 const JSONOUT = arg('json', '')
+// `--js=<espressione>` viene valutata NELLA PAGINA subito prima di misurare, e
+// serve agli STATI DINAMICI. Il kit ne ha parecchi che nel markup nascono spenti
+// e che nessuna misura statica puo' vedere: i cinque drawer (`.side-offcanvas`
+// nasce con `side-offcanvas-close` su tutte e 50 le pagine), la testata scrolled,
+// i pannelli dell'accordion. La regola del progetto e' gia' scritta — «gli stati
+// sticky esistono solo scrollando» — e questo e' il gancio che la rende eseguibile
+// senza scrivere una sonda nuova ogni volta (una sonda parallela e' un secondo
+// protocollo che diverge in silenzio dal primo).
+//   es. --js="document.querySelectorAll('.side-offcanvas').forEach(e=>e.classList.remove('side-offcanvas-close'))"
+const JS = arg('js', '')
 if (!PAGINA || !SEL.length) { console.error("USO: --pagina=slug --sel='a|@|b' [--stili=...] [--figli=N]"); process.exit(2) }
 
 
@@ -82,6 +92,9 @@ for (const L of LARG) {
   if (fermo === 'NON FERMATO') throw new Error(`${PAGINA}@${L}: carosello non fissabile — la misura non sarebbe riproducibile`)
   await pg.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })
   await pg.waitForTimeout(400)
+  // lo stato dinamico si accende DOPO aver spento le transizioni, altrimenti si
+  // misura un fotogramma dell'apertura invece dello stato aperto
+  if (JS) { await pg.evaluate(JS); await pg.waitForTimeout(200) }
 
   esito[L] = await pg.evaluate(([SEL, STILI, FIGLI]) => {
     const r2 = n => Math.round(n * 100) / 100

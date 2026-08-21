@@ -1,3 +1,383 @@
+# Schermata `home` — diario del ciclo per schermata
+
+Kit: `pages/posteit/home.shtml`. Frame Figma: `home · Homepage — {xs,sm,md,lg}`
+(`12704:65514`, `12704:82266`, `12704:91959`, `12603:56132`), page «Pagine di esempio».
+Aperta il 19/08 con Σ **9923** — la piu' lontana dal kit fra le schermate con form.
+
+## 1. La scomposizione, e i dieci blocchi contro nove
+
+Testata e piede combaciano al pixel (96/108/108/108 e 541/443/597/597): **tutto il
+delta sta in `main`**. Il kit rende **nove** blocchi `main > .content`, Figma ne ha
+**dieci** — e non e' un blocco in piu' a caso: Figma spezza in due il blocco che nel kit
+contiene sia «Cerca spedizioni» (una `.row.visible-md.visible-lg`) sia «Servizi in
+evidenza», e in fondo tiene un `content (pills basic)` che nel kit **non esiste**
+(`.main-pills-basic` sta *dentro* il blocco della campagna, non e' un blocco suo).
+
+Allineamento e delta di partenza (contributo = altezza + margine, cioe' cio' che il
+blocco porta al flusso):
+
+| kit | Figma | xs | sm | md | lg |
+|---|---|---|---|---|---|
+| hero (`content-multiwrap`) | 0 `hero-homepage` | 0 | 0 | 0 | 0 |
+| `content` (Cerca sped. + Servizi) | 1+2 | +48 | −246 | −128 | −96 |
+| `content-main` (mosaic) | 3 | **+1936** | +665 | +556 | +596 |
+| `content` (campagna alfa) | 4 | +11 | −33 | −33 | −33 |
+| `content` (picture-stretch ×4) | 5 | +372 | +124 | +124 | +122 |
+| `content` (trendy-01) + `content` (trendy-02/03) | 6 | +204 | +232 | +204 | +130 |
+| — | 7 `pills basic` | +74 | +98 | +106 | +108 |
+| `content` (media object) | 8 | −146 | −63 | −63 | −63 |
+| `content slick-h-scroll` (Notizie) | 9 | **+2481** | +1207 | +675 | +753 |
+| **Σ** | | **+4980** | **+1984** | **+1441** | **+1517** |
+
+L'aritmetica torna alla cifra a tutte e quattro le bande, e questo e' il cancello della
+scomposizione: due dei nove pezzi — Notizie e content-main — spiegano da soli l'89 % del
+delta a xs. Sono **gli stessi due**: nel kit sono caroselli `slick-h-scroll`, in Figma
+righe `WRAP` che impilano le card.
+
+## 2. Notizie — chiuso a delta 0 alle quattro bande (19/08)
+
+Il modello del kit, misurato dal DOM (`sonda_dom.mjs`) e da non ri-derivare:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco | **645** | **605** | **699** | **627** |
+| `margin-top` della `.content-heading` | 24 | 24 | 24 | 24 |
+| `.content-heading` | 36 | 36 | 36 | 42 |
+| suo `margin-bottom` + `.row-space` `margin-top` | 8+16 | 8+16 | 8+24 | 8+24 |
+| pista (`.slick-track`) | 422 | 390 | 468 | 390 |
+| card (`.panel-cards`) | 321×414 | 348×390 | 298×468 | 364×390 |
+| gutter fra le card | 24 | 24 | 24 | 24 |
+| **distacco pista → puntini** | **15** | 15 | 15 | 15 |
+| `ul.slick-dots` | 24 | 24 | 24 | 24 |
+| `.row-space` `margin-top` della CTA | 16 | 16 | 24 | 24 |
+| `.btn-container.btn-container-center` | **44** | 36 | 36 | 36 |
+| `padding-bottom` del blocco | 40 | 40 | 40 | 40 |
+
+I 44 di xs sono 36 + il `margin-bottom: 8` che `.btn-container` ha **solo a xs**
+(`core.css:12744`) e che resta dentro la `col-xs-12` perche' quella galleggia.
+
+Il **15** e' costante alle quattro bande, ed e' esattamente cio' che la descrizione di
+`.atoms/carousel-dots` gia' dichiarava («va posata 15px SOTTO il fondo del pannello»):
+il componente dei puntini costruito il 19/08 per la campagna serve questo carosello
+senza una riga di lavoro in piu' — stesso tema slick di default, stessi 28/16 × 13,19,
+stesso gap 16.
+
+**In Figma**: la `row row-space` diventa il contenitore verticale `[pista, slick-dots]`
+con `itemSpacing 15`; la pista e' `HORIZONTAL` + `NO_WRAP` + **`clipsContent`**, altezza
+fissa; le 7 card sono `FIXED` alle misure del kit. Sotto, una `row row-space (CTA)`
+centrata con `button-group/default` e un `button/default/on-light` `Size=xs Type=secondary`.
+
+> **La CTA non e' un bottone di testo, ed e' il campionamento della vernice a dirlo.**
+> `.btn.btn-xs.btn-secondary.m-0` sembra parente di `.btn-xs.btn-default` — la coppia che
+> la lezione del ghost `CTA` mandava su `button/text/*` — ma rende **fondo bianco, bordo
+> 1px `#0047BB`, raggio 30**, cioe' un secondario contornato. Avevo gia' istanziato
+> `button/text/default` quando l'ho misurato: 196 contro 195,52 di larghezza col
+> componente giusto, 187 con quello sbagliato. *Prima di scegliere la famiglia, campiona
+> il colore: due bottoni con la stessa classe base possono stare in due famiglie diverse.*
+
+> **Una sonda scopata al blocco e non all'elemento misura l'oggetto sbagliato senza
+> errore.** `.content.slick-h-scroll .btn` pescava i bottoni **dentro le card di
+> notizia** (131,61 × 36, padding 2/0, trasparenti) e non la CTA del blocco (195,52 × 36,
+> padding 2/20, bianca col bordo blu). Due bottoni veri, misure plausibili entrambe, e il
+> selettore non fallisce: il discriminante e' stato `.btn-container-center`.
+
+### Tre trappole dello SLOT, pagate qui
+
+> **I figli EREDITATI di uno slot non si rimuovono, ma si spengono.** `remove()` su un
+> figlio ereditato di `button-group/default` non solleva e non fa niente — il mio ciclo
+> con `try/catch` ha riportato `tolti: 0` e sarebbe passato per riuscito. `visible = false`
+> invece attecchisce. La conseguenza pratica e' che un gruppo con **un** bottone si
+> costruisce spegnendo i due ereditati e appendendo il proprio.
+
+> **E per leggerli devi prima disattivare `skipInvisibleInstanceChildren`.** Dopo averli
+> spenti, `slot.children` ne restituiva **uno**: la lettura successiva ha creduto che il
+> mio bottone fosse sparito. E' la trappola gia' scritta per `layout/page-shell`, qui in
+> forma piu' cattiva perche' e' il tuo stesso spegnimento a farli sparire.
+
+> **Una scrittura dentro uno slot appena creato invalida i fratelli nella STESSA call.**
+> Creare l'istanza del gruppo e poi iterare `slot.children` fallisce con «Node not found»
+> sul primo figlio. La forma che funziona e' **clonare un gruppo gia' corretto**: il clone
+> porta con se' gli override, cioe' i due ereditati spenti e il bottone giusto. Le bande
+> xs, sm e md sono state fatte cosi', clonando quella di lg.
+
+**Esito**: blocco **645 · 605 · 699 · 627**, il kit al pixel; pagina 11638,99 · 7221 ·
+7011 · 6655 → **9157,99 · 6014 · 6336 · 5902**; Σ **9923 → 4807**. Cancello: 196 altezze,
+**195 ferme**, la sola `home` mossa, e il calo del totale (546.504,04 → 541.388,04)
+coincide alla cifra con la somma delle sue quattro bande.
+
+## 3. `content-main`: due forme, una per banda (19/08)
+
+Il kit ha **tre** `.content-wrap` dentro `#content-main`, e ne rende due per banda:
+l'intestazione, poi — a xs e sm — un `slick-h-scroll` di tre card (`hidden-md hidden-lg`),
+oppure — da md — la **griglia mosaic** (`hidden-xs hidden-sm`): a sinistra la card grande,
+a destra due `stretch` impilate. Figma ne aveva una sola, con **sei** card in un `WRAP`:
+l'unione delle due forme.
+
+Aritmetica del blocco, da non ri-derivare (`padding: 1px 0` del blocco,
+`margin-top: 28` + `padding-top: 16` sul primo wrap, `padding-bottom: 32` sull'ultimo,
+`margin-bottom: 32` sull'ultimo **solo da md**):
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| blocco | 566 | 574 | 626 | 592 |
+| `paddingTop` della colonna (1+28+16) | 45 | 45 | 45 | 45 |
+| intestazione | 36 | 36 | 36 | 42 |
+| `paddingTop` della riga (8 + `.row-space`) | 24 | 24 | 32 | 32 |
+| riga | 428 | 436 | 472 | 432 |
+| `paddingBottom` della colonna | 33 | 33 | 41 | 41 |
+
+Il `paddingBottom` di md e lg e' `32 + 32 + 1 − 24`: i due 32 sono il padding e il margine
+dell'ultimo wrap, l'1 e' il padding del blocco, e i **−24** sono il `margin-bottom` negativo
+della `.row-fix`. Un numero composto cosi' va scritto, non lasciato come letterale muto.
+
+La pista di xs e sm e' la stessa forma di Notizie — `[pista, slick-dots]` con **gap 15** —
+e la griglia di md e lg e' due colonne `FILL` con `paddingBottom 24` (il `margin-bottom`
+delle card), che e' quanto basta perche' entrambe misurino 472 e 432.
+
+## 4. Il blocco che nel kit non esiste, e l'intestazione stampata due volte (19/08)
+
+- **`content (pills basic)` non ha ancora nel kit**: e' un `content-wrap (wizard)` con dentro
+  una `main-pills` larga **1164 dentro una colonna da 946** e un TEXT `...`. Il
+  `.main-pills-basic` del kit sta *dentro* il blocco della campagna e non e' un blocco suo.
+  Tolto dalle quattro bande: −74 / −98 / −106 / −108.
+- **Il blocco `picture-stretch` portava una `content-heading` «In primo piano» che il kit
+  ha COMMENTATO VIA** (`home.shtml:220-232`). Quella vera sta in `content-main`, ed e' resa
+  li'. E' il difetto «un'intestazione stampata due volte» che il cancello visivo dell'08/08
+  aveva gia' nominato senza diagnosi.
+
+> **Un blocco commentato via nel markup e' materiale che qualcuno ha guardato e deciso di
+> non rendere: in Figma diventa un difetto che nessun numero spiega.** Il kit lo tiene per
+> memoria, e chi ha costruito la pagina in Figma l'ha letto come contenuto. La regola
+> dell'ancora vale sui commenti HTML come sul CSS morto — *leggere il markup dice cosa e'
+> POSSIBILE, non cosa il kit RENDE*.
+
+Con l'intestazione via, il blocco e' la sola griglia `row row-fix row-group`: quattro card
+`col-xs-12 col-sm-6` in un `WRAP` con `itemSpacing 24` e **`counterAxisSpacing` pari al
+`margin-bottom` delle card** (16 · 24 · 24 · 24). Cosi' l'ultima riga non porta il margine —
+che e' esattamente quello che fa il `margin-bottom` negativo della `.row-fix` — e il conto
+esce **984 · 790 · 790 · 408** senza un numero inventato.
+
+## 5. Il trendy sono due blocchi, non uno (19/08)
+
+Il kit ha `cards-trendy-01` da sola in un blocco a tutta larghezza e `cards-trendy-02`+`-03`
+in un blocco a due `col-sm-6`. Figma ne faceva **un blocco solo con tre card a tutta
+larghezza**. Clonata l'istanza `content` e spartite le card: `content (trendy singola)`
+**534,61 · 384 · 392 · 392** e `content (trendy coppia)` **1041,22 · 549,53 · 577,69 · 652**,
+il kit al pixel.
+
+> **Il `resize()` che non attecchisce e non solleva era di nuovo un morsetto.** Le due card
+> della coppia restavano larghe 720 / 940 / 1140 e la riga andava a capo, quindi il blocco
+> usciva alto il doppio. `minWidth === maxWidth === larghezza della colonna` — e
+> `overriddenFields` non li elenca, quindi vanno **interrogati per nome**. Qui pero' si
+> scrivono: sono contenuto **autorato di pagina**, non struttura interna di un'istanza.
+> *La regola non e' «i morsetti non si scrivono»: e' «non si scrivono dentro un'istanza».*
+
+## 6. Il media object, e il bordo che `main-pills` accent non aveva (19/08)
+
+Nel kit il blocco e' un `.main-pills.main-pills-clear.mode-light.bg-cyan` — cioe' la
+variante **`tone=accent`** — alto **229 · 146 · 146 · 146**, con dentro il media a sinistra
+e una `ul.list-arrow.list-arrow-large` a destra (`col-sm-7 col-md-6` + `col-sm-5 col-md-6`);
+a xs i due si impilano con `mt-3`. In Figma c'era **il solo media, nudo, 83 a tutte e
+quattro le bande**: mancavano il pannello e la lista.
+
+> **L'incoerenza fra fratelli dentro un set, di nuovo, e senza bisogno del kit.**
+> `tone=default`, `tone=xs-basic` (da sm) e `tone=lead` portano tutti uno stroke 1px con
+> `strokesIncludedInLayout: true`; **`tone=accent` non ne aveva nessuno**. Il kit non lascia
+> margine: `.main-pills-clear` mette `border-color: transparent` (`core.css:9541`), ma il
+> bordo **resta e occupa 2px di scatola** — misurato `bw=1px` sul DOM. `tone=lead` aveva
+> gia' la forma giusta (stroke a `opacity: 0`, incluso nel layout) e l'ho copiata.
+
+Il difetto valeva **2px per pillola accent** e si vedeva solo sommando: il blocco usciva
+243 · 168 · 176 · 176 contro i 245 · 170 · 178 · 178 del kit, cioe' **−2 a tutte e quattro
+le bande**, la firma di una costante. Effetto fuori da `home`: due pagine (`assistenza-chiamaci`,
+`assistenza-recupero-credenziali`), entrambe lontane dal kit di centinaia di pixel.
+
+> **Spostare un nodo dentro uno SLOT ne rigenera l'id, e `parent.children` resta stantio
+> nella stessa call.** `riga.appendChild(media)` seguito da `riga.children[0].layoutSizing…`
+> fallisce con «Node not found» — non solo il riferimento raccolto prima, ma anche quello
+> **appena riletto dal genitore**. La forma che funziona e' spezzare: una call costruisce la
+> struttura e sposta i nodi, la successiva ci scrive sopra il sizing ricamminando.
+
+## 7. La campagna: 32 di margine, 1 misurato, e 44 di contenuto (19/08)
+
+`.campaign-alfa` ha `margin-bottom: 32`, che in Figma non c'era; piu' **1px** che il
+`.main-pills-wrap` porta e che non ho saputo attribuire (il pannello e' `bt=0 bb=0` e
+`padding: 0`, e la somma `362 + 32` fa 394 contro i 395 misurati). I due stanno nel
+`paddingBottom` della colonna, col nome del nodo che li elenca — un 33 senza spiegazione si
+legge come errore.
+
+Esito: **419 · 427 · 427** a sm · md · lg, il kit al pixel. A **xs resta +44,02**, ed e' la
+**slide**: Figma la rende 495,99 dove il kit ne da' 451,98. Non e' un margine, e' contenuto —
+il testo della slide di `home` a xs.
+
+## 8. Il blocco «Cerca spedizioni + Servizi in evidenza», misurato per intero
+
+E' l'ultimo aperto, ed e' una **costruzione**, non una correzione: quello che manca in Figma
+non esiste ancora come composizione. La misura pero' e' completa — il giro che lo chiude
+non deve ri-misurare niente.
+
+**Il kit ne fa UN blocco solo con cinque righe**, di cui due si escludono a vicenda:
+
+| riga | classe | xs | sm | md | lg |
+|---|---|---|---|---|---|
+| R_cerca (in testa) | `row mt-3 equalize-wrap equalize-wrap-1 **visible-md visible-lg**` | — | — | 240 | 216 |
+| R_head | `row` (h2 `.content-heading`) | 68 | 68 | 68 | 74 |
+| R_track | `row row-space equalize-group equalize-group-1` | 172 | 172 | 172 | 172 |
+| R_cta | `row` (`.btn-container-center`) | 44 | 36 | 36 | 36 |
+| R_cerca (in coda) | `row mt-3 equalize-wrap equalize-wrap-1 **visible-xs visible-sm**` | 454 | 356 | — | — |
+
+Ordine: **xs · sm** `[head, track, cta, cerca]`; **md · lg** `[cerca, head, track, cta]`.
+Margini fra le righe: `mt-3` = **16** su R_cerca a ogni banda; `.row-space` = **16 · 16 · 24 ·
+24** su R_track. Il conto chiude alla cifra: xs `68+16+172+44+16+454 = 770`;
+sm `68+16+172+36+16+356 = 664`; md `16+240+68+24+172+36 = 556`;
+lg `16+216+74+24+172+36 = 538`.
+
+**Dentro R_cerca** c'e' una `.row.row-space` (mt 16 · 16 · 24 · 24; a xs e sm anche `.row-fix`,
+che toglie il margine dell'ultima cella) con due celle:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `.main-pills.obj-wrap` (`col-md-5`) | 390×140 | 720×156 | 377,66×**182** | 461×158 |
+| `.panel-cards-bg` (`col-xs-12 col-md-7`) | 390×282 | 720×160 | 538,33×184 | 655×160 |
+| `margin-bottom` di entrambe | 16 | 24 | 32 | 32 |
+
+⚠ Il **182 di md** non e' derivabile dal contenuto: il `.main-pills-wrap` misura **154 a sm,
+md e lg** (24 + 106 + 24) e 138 a xs, quindi la pillola dovrebbe essere 156 ovunque da sm.
+E' l'**equalizzazione JS** (`equalize-wrap-1`) a gonfiarla, e non pareggia le due celle
+(182 contro 184 a md, 158 contro 160 a lg, 156 contro 160 a sm): il bersaglio e' un nodo
+piu' dentro, non il pannello. **Si modellano i numeri misurati per banda.**
+
+**La pillola**: `.main-pills` bianca, raggio 8, bordo 1px, wrap con padding 16 (xs) / 24
+(sm+); dentro, `h3` **20/30** con `margin-bottom: 8` e una `.form-group.form-searchbar.mt-2`
+alta **60** (`margin-top: 8`), input bianco raggio **30**, bordo 1px, padding `8/60/8/32`.
+Contenuto = `30 + 8 + 8 + 60 = 106` a tutte e quattro le bande.
+
+**La pista dei servizi** e' `.slick-scroll` **164** + gli **8** di `margin-bottom` di
+`.slick-scroll-items-evidence` → 172. La voce e' `.keybtn.keybtn-large` (`core.css:12469`,
+`:12483`, `:12493`): larga **119 · 122 · 119 · 144**, alta 144, `margin: 4px 0`,
+`padding-top: 4`, raggio 8, etichetta **14/20 semibold** centrata, icona **80×80** in alto al
+centro (`background-size: 80px`, `background-position: center 0`), `padding: 92px 8px 8px`.
+
+> **E i componenti ci sono gia'.** `carousel-servizi` (set `3514:50248`, varianti
+> `breakpoint = xs | sm | md-lg`) e `.atom/carousel-servizio/sm-xs` (`3514:49867`) hanno
+> **l'ancora di questa riga scritta in descrizione**, `home.shtml:117-121` compreso. Prima di
+> costruire la pista, si istanzia quella.
+
+**Cosa c'e' in Figma oggi, e perche' non basta**: due blocchi al posto di uno.
+`content (Cerca spedizioni)` contiene un'istanza di **`abstract/search`** — che e' un'altra
+cosa: la sezione di ricerca di `cerca`, larga **1200 dentro una colonna da 1140**, con un
+prompt da 44. `content (Servizi in evidenza)` contiene l'intestazione e **due**
+`Card/bg/default`, che sono le due occorrenze di `cards-bg-02` (una per gruppo di bande):
+nel kit ne rende **una sola per banda**, e sta **dentro R_cerca**, non in un blocco suo.
+Mancano del tutto la pista dei servizi e la riga CTA «Vedi tutti».
+
+## 9. Il blocco costruito, e i 44 px che erano della sonda (19/08)
+
+Costruito il blocco secondo il §8: **786 · 688 · 588 · 570**, il kit al pixel. I due blocchi
+Figma sono diventati uno; `abstract/search` — che e' un'altra cosa, la sezione di ricerca di
+`cerca`, larga 1200 dentro una colonna da 1140 — e' stato tolto; la pillola e' ora una
+`main-pills tone=default` con dentro un `h3` `heading/small` (20/30) e un `text-field/search`
+(60), che misurano `30 + 16 + 60 = 106` di contenuto **a tutte e quattro le bande**, e la
+larghezza esce 356 · 670 · 327,66 · 411 — i numeri del kit. La pista dei servizi e'
+`carousel-servizi`, che gia' portava l'ancora di questa riga in descrizione.
+
+> **Il `counterAxisSpacing` e il `paddingBottom` sono lo stesso margine visto in due
+> regimi.** Le due celle di R_cerca hanno `margin-bottom` 16 · 24 · 32 · 32: a xs e sm si
+> impilano e il margine e' il **gap fra le linee** del `WRAP` (senza coda: e' cio' che fa la
+> `.row-fix`); a md e lg stanno su una linea sola e lo stesso margine e' il **`paddingBottom`
+> della riga**. Un modello solo, due portatori, e nessun numero inventato.
+
+### E il residuo di 44 px non era di Figma: era della sonda
+
+Chiuso il blocco, `home` restava a **+44,02 a xs** e la causa sembrava scritta: «la slide
+della campagna, contenuto». Misurando le due slide pezzo per pezzo, la differenza era tutta
+nel blocco di testo — Figma 156, kit 112 — e Figma rendeva un titolo («Poste Guidare Sicuri»,
+36 + 8 di margine = **44**) che nel DOM del kit **non occupava nessuna riga**.
+
+La causa e' in `tools/ssi_inline.py`. Il kit scrive, una volta sola in tutto il repo
+(`home.shtml:296`):
+
+```
+<!--#set var="h-opn" value="<h3 class=\"h2\">" -->
+```
+
+`mod_include` tratta `\"` come una virgoletta **escaped** dentro il valore quotato; il mio
+lettore di attributi era `"([^"]*)"`, quindi il valore si troncava a `<h3 class=\` e la
+pagina assemblata emetteva `<h3 class=\Poste Guidare Sicuri</h3>`. Il browser lo digerisce,
+la pagina resta valida, e il titolo **non rende**.
+
+Riparato (`(?:\\.|[^"\\])*` piu' lo scarto delle sequenze di escape), il kit a 414 passa da
+**6658,80 a 6702,80** — esattamente i 44 px — e `home` chiude a **Σ 0**.
+
+> **E' la seconda volta che questa riga di codice costa una diagnosi sbagliata.** Il 12/08 la
+> classe negata `[^>]*?` sulla direttiva faceva rispondere «var mai impostata»; oggi la stessa
+> classe negata **dentro** il valore ha fatto sparire un titolo. La firma e' la peggiore
+> possibile: **la pagina resta valida**, il render riesce, l'altezza e' plausibile, e la
+> differenza si attribuisce a Figma — con tanto di causa scritta e credibile («contenuto della
+> slide»). *Un residuo con una causa plausibile e' piu' pericoloso di un residuo senza causa,
+> perche' nessuno lo riapre.*
+
+**Esito: `home` a Σ 0** — 6702,82 · 5236,53 · 5569,69 · 5138 contro 6702,80 · 5236,53 ·
+5569,69 · 5138, cioe' 0,03 di float su quattro bande. Dalla Σ 9923 di stamattina.
+
+## 10. Il cancello visivo: tre difetti a delta di altezza zero (19/08)
+
+Chiusa in altezza, la schermata e' stata affiancata al kit a scala 1 (`blocchi.py` +
+riquadri a 414). Le guardie di forma passano su **entrambi i lati**: il kit 50 pagine su 50
+senza varianza (`home`: 24 immagini e 9 blocchi a tutte e quattro le bande), Figma **9 blocchi
+e 18 immagini** a tutte e quattro. Il confronto ha trovato tre difetti che **non muovono un
+pixel di altezza**, e li ha trovati tutti e tre in un riquadro:
+
+1. **Le `content-heading` erano centrate a xs.** Il kit: `.content-heading { text-align:
+   center }` sotto 768 (`core.css:12874`), **ma** `.mosaic-content .content-heading` e
+   `.slick-h-scroll .content-heading` tornano a **`left` con `padding-right: 116px`**
+   (`:12877`) — e su `home` tutte e quattro portano anche l'utility `text-left text-sm-center`,
+   che vince. I 116px non sono decorativi: sono **il posto delle frecce**.
+2. **I puntini del carosello mosaic erano sette.** Erano il clone di quelli di Notizie, che ha
+   sette card; il mosaic ne ha **tre**.
+3. **Le frecce del carosello servizi non si vedevano.** ⚠ `figma.createAutoLayout()` crea un
+   frame con **`clipsContent: true`**, e le frecce di `carousel-servizi` sono `ABSOLUTE`
+   **sopra** la scatola del componente (stanno nella riga dell'intestazione, che e' il motivo
+   dei 116px). Dieci righe nuove per banda ritagliavano; nel kit `.row` e `.col-*` **non hanno
+   `overflow`** — misurato 282/282 e 403/403 l'08/08. Tolto il ritaglio da tutte tranne la
+   `slick-list (pista)`, che ritaglia per contratto.
+
+> **Un frame appena creato ritaglia, e il difetto che produce non e' il suo.** Le frecce
+> c'erano, erano visibili, erano al posto giusto (`y` 880 dentro la riga 857-925) — e non
+> renderizzavano. Il `clipsContent: true` di default e' la trappola gemella di quella gia'
+> scritta per lo SLOT («nasce con un fill BIANCO»): un valore di default sensato per un frame
+> di composizione e sbagliato per una `.row` di Bootstrap.
+
+Il diff a blocchi resta al **45 %** a xs, e non e' un voto: la pagina ha **18 riempimenti
+immagine**, quasi tutti segnaposto dichiarati, e ognuno accende la sua area intera.
+
+## 11. Aperte, misurate
+
+Σ **9923 → 0**. Resta una voce sola, e non muove pixel:
+
+1. **il `+1` del `.main-pills-wrap` della campagna**: `.campaign-alfa` misura 362 con
+   `margin-bottom: 32` e il wrap che la contiene ne misura **395**, non 394. Il pannello ha
+   `bt=0 bb=0` e `padding: 0`. Misurato, modellato nel `paddingBottom` della colonna col nome
+   che lo dichiara, **non attribuito**.
+
+2. **La pista dei servizi parte 12px piu' a destra del kit.** Le voci sono larghe 119 in
+   entrambi, ma nel kit la prima sta a `x=0` — la `.slick-list` esce dal container a
+   sinistra — e in Figma al bordo del contenuto. E' una proprieta' di `carousel-servizi`,
+   condivisa con `myposte-index`, `conti` e `carte`: si tocca in un giro suo.
+3. **Le `content-heading` centrate a xs non sono solo di `home`.** Un censimento parziale (5
+   sezioni su 15) trova `appuntamenti-home` 1, `landing` 3, `premium` 3, `brand` 5. Ma la
+   regola **non e' universale**: il kit usa sei combinazioni di classe diverse
+   (`content-heading` nuda 65 volte, `text-left text-sm-center` 20, `text-center` 16, …), e a
+   xs la base e' `center`. Va misurato per intestazione, non asserito per famiglia.
+
+Le guardie di forma e l'affiancamento a scala 1 sono **passati** (§10).
+
+---
+
+> Da qui in giù il giro successivo, arrivato per un altro ramo. I due diari sono stati
+> scritti in parallelo sullo stesso file Figma e si sono riuniti col merge del 21/08:
+> l'ordine è cronologico, e nessuna delle due metà supera l'altra.
+
 # `home` — le card picture, il clamp e gli asset del kit (20/08)
 
 Giro aperto su richiesta dell'utente: *«il clamp non è quello del kit, alcune card non hanno

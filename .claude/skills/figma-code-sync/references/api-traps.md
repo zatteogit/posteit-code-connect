@@ -48,6 +48,8 @@ next call **is** the result.
 | Slot constraints | `minChildren`/`maxChildren`/`allowPreferredValuesOnly` never throw or block — violations only appear in `slot.limitViolations`. They live in `slotSettings`, a nested object on the property definition (not on the SLOT node); a partial object merges; `null` = no limit. |
 | Cloning a variant that contains a SLOT yields a FRAME | Render, previews and swaps all still work; it surfaces only in `componentPropertyDefinitions` counts. Re-create with `component.createSlot()` and **run the property census after every variant clone**. |
 | `textRangeFills` beats `fills` | A range-level colour binding wins over the node's, and no write API names it. Re-assigning `characters` collapses range styling onto the node — read the string, write it back. |
+| `textDecorationOffset: AUTO` is not the browser's underline | The design tool draws it ≈0.21em below the baseline, Chromium ≈0.07em — 2px apart at 14px, at unchanged box, so no geometry gate sees it. Settable per node and per range (`setRangeTextDecorationOffset`), together with `textDecorationThickness`/`Style`/`SkipInk`; on a **text style** the fields read `null`. In `PIXELS` the value *is* the distance below the baseline. |
+| A range style survives on the instance and ignores the main | Fixing `textDecorationOffset` (or any range field) on the main leaves every instance whose `characters` were overridden untouched: the range styling travelled with the override. The repointing loop is idempotent and must run until it reports zero — each pass loses the siblings of whatever it just wrote (§4). |
 | A mode pinned on a VARIANT beats a mode pinned on an ancestor | Pinning freezes every instance to that mode wherever placed. Acceptable only where the variant covers a single band; a multi-band variant stays unpinned (read the board through previews) or gets split. |
 | `createSlot()` per variant mints its own property | On a set, calling it on each variant produces N identically-named slot properties. Create one, then point every other variant's SLOT node at the same key via `componentPropertyReferences = { slotContentId }`, delete the orphans. When the API has no operation, **read a component in the file that already does it**. |
 | `slot.clone()` | Returns a `FrameNode` — slot-ness only exists inside its parent component. |
@@ -126,6 +128,15 @@ retry is safe.
 - **Never conclude "the API doesn't support X" from a skill's index.** Open
   the reference or grep the generated `plugin-api-standalone.d.ts` — it cannot
   lag.
+- **A child that moves with its container does not prove it is in flow.** An
+  `ABSOLUTE` child anchored `MAX` travels with the parent exactly like an
+  in-flow one; the reading that discriminates is `layoutPositioning`, not the
+  observed movement. Cost of the wrong reading: hunting the offset in the
+  child while it lives in the parent.
+- **`FILL` on the only child of a `HUG` parent is the frozen-height loop.**
+  Where the platform's own layout stretches a child (a script writing
+  `min-height`, a flex `stretch`), model it as `FILL` **on the instance**,
+  whose parent is fixed — never on the main, where the parent hugs.
 
 ## 4. What "one call" actually means
 

@@ -1,0 +1,60 @@
+{
+ "414": {
+  "#main > .row > div:nth-of-type(3) .box-body": [
+   {
+    "tag": "div",
+    "cls": "box-body",
+    "id": null,
+    "x": 92,
+    "y": 1118.27,
+    "w": 121.3,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "span",
+      "cls": "fw-bold block",
+      "id": null,
+      "x": 92,
+      "y": 1118.27,
+      "w": 121.3,
+      "h": 24,
+      "m": "0/0/0/0",
+      "p": "0/0/0/0"
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ },
+ "1334": {
+  "#main > .row > div:nth-of-type(3) .box-body": [
+   {
+    "tag": "div",
+    "cls": "box-body",
+    "id": null,
+    "x": 953,
+    "y": 618.27,
+    "w": 121.3,
+    "h": 24,
+    "m": "0/0/0/0",
+    "p": "0/0/0/0",
+    "figli": [
+     {
+      "tag": "span",
+      "cls": "fw-bold block",
+      "id": null,
+      "x": 953,
+      "y": 618.27,
+      "w": 121.3,
+      "h": 24,
+      "m": "0/0/0/0",
+      "p": "0/0/0/0"
+     }
+    ]
+   }
+  ],
+  "__fermo": "slide 0 in 1 giri"
+ }
+}

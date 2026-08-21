@@ -1,78 +1,675 @@
 # Passaggio di consegne
 
-## Stato al 19/08 (nono giro) — dove sei, e da dove riparti
+## Stato al 20/08 (diciannovesimo giro) — `scheda-default` CHIUSA
 
-**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
-checksum delle 196 altezze **539.659,4715**. **24 schermate chiuse su 50**, tutte ferme.
+**Base**: 200 frame, checksum **544.762,8527**, invariato per tutto il giro — e sono state
+corrette **una ventina di cose vere**. **28 schermate chiuse su 50**.
 
-> **Il nono giro non ha chiuso una schermata nuova: ha riparato la STRUTTURA di due già chiuse**,
-> e il fatto che conta è che il checksum **non si è mai mosso** — 539.659,4715 prima del primo
-> intervento e dopo l'ultimo, passo per passo. Tutto quello che segue è stato trovato dall'utente
-> guardando, o da un invariante di coerenza; **nessun cancello numerico poteva vederlo.** È la
-> direttiva del 19/08 (*«attenzione alle cose che sfuggono alle misure ma non a una comparazione
-> visiva accurata»*) misurata in numeri.
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+    python3 tools/gate/tavola_stato.py        # e si incollano le 4 colonne nella tavola Figma
 
-### Che cosa è stato fatto in questo giro (tutto su `landing` + `premium`)
+`scheda-default` chiude a **Σ 0,06** sui numeri e col cancello visivo eseguito su **tutte e
+quattro le bande**: blocchi 8×8 **7,59 / 9,21 / 8,71 / 12,46 %** (partiva da 8,47 a lg e
+15,50 a xs). Ogni regione sopra 6500 di somma è stata classificata e chiusa; quelle rimaste
+sono righe di testo le cui bande d'inchiostro **coincidono riga per riga**, cioè
+rasterizzazione orizzontale.
 
-1. **Blocco 2 e blocco 6 ricostruiti in auto-layout.** Erano `layoutMode: 'NONE'` con l'altezza
-   **congelata al valore giusto del kit** e le celle posate in assoluto: nel blocco 2 le colonne
-   erano alte 634 dentro una riga da 458 e le card **sbordavano sul blocco successivo**; nel
-   blocco 6, a md, il titolo su due righe **si sovrapponeva al paragrafo**. Ora
-   `HORIZONTAL + WRAP`, celle `FILL` con `minWidth`, e riga · colonne · card combaciano col kit
-   alle quattro bande.
-2. **Il carosello della campagna.** Nel kit è `campaign-scroll` a produrre **frecce e puntini
-   insieme**; in Figma c'erano le frecce ovunque e i puntini da nessuna parte. Ora `has carousel`
-   accende entrambi, e i due blocchi che nel kit non sono caroselli non hanno né gli uni né gli
-   altri. Per far uscire i puntini 15px sotto il pannello, la superficie è passata dalla variante
-   a un nodo `panel` interno (il pannello **deve** ritagliare: se no la sua ombra si indebolisce).
-3. **Puntini componentizzati, con lo slot**: `.atom/carousel-dot` + `.atoms/carousel-dots` per la
-   campagna, e il frame `wrap` di `.atoms/carousel-b` convertito in SLOT `Dots` per la hero.
-4. **Slide raggruppate**: `.building-blocks/campaign-slide` (`position × breakpoint`, 8 varianti,
-   con le sue property di testo) e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti),
-   dentro gli SLOT `Slide`. Le frecce sono uscite dalla slide e sono andate nel pannello in
-   assoluto, come nel kit dove sono fratelli di `.slick-list`.
-5. **L'immagine dell'hero** sulla slide di default (la usano `landing`, `premium` e
-   `milano-cortina`), col file per banda del `<picture>`; **i punti elenco dell'accordion** da
-   «•» battuti nel testo a `List/Default family=check`.
-6. **L'icona delle card** del blocco 6: al posto del *default* della property (un telefono viola)
-   l'equivalente di libreria più vicina, dichiarata nel nome e in `SEGNALAZIONE-LIBRARY.md` §8.
+### Che cosa è stato fatto — e nessuna di queste muoveva un pixel di pagina
 
-Cose nuove nel file: variabili `component/card/reactive/basic/pre-gap`,
-`component/card/row-group/margin-bottom`, due `tech/grid/width/content/recipe/*` e tre
-`tech/grid/wrap/*`; componenti `.atom/carousel-dot`, `.atoms/carousel-dots`,
-`.building-blocks/campaign-slide`, `.building-blocks/hero-slide`.
+| # | difetto | dove |
+|---|---|---|
+| 1 | contenuto della card ancorato in **fondo** (`primaryAxisAlignItems: MAX`), 46px di scarto | `Card/bg/stretch` |
+| 2 | `ico-cloud-scrivi` **assente** dalla library e dalla page `Asset` | terzo gradino della cascata |
+| 3 | 4 nodi dipingevano `ico-cloud-ufficio-postale` dove il kit dice `-online` | `img.img-responsive` |
+| 4 | il kit ha il `display:flex` **commentato via**, quindi il corpo sta in cima | `box-message/default/small` |
+| 5 | sottolineature **2px più in basso** (AUTO ≈0,21em, Chromium ≈0,07em) | 4 famiglie, 208 nodi su 50 pagine |
+| 6 | allineamenti dedotti dalle classi invece che misurati | 10 titoli + 6 blocchi + 2 intestazioni |
+| 7 | immagine `pill-showcase` ancorata in fondo invece che in cima a xs | 6 varianti |
+| 8 | 12 gruppi di bottoni **8px più in alto** (manca l'`mt-*` nel `paddingTop`) | 4 bande |
+| 9 | il `.panel` di Bootstrap ha **border 1px trasparente su 4 lati** | `accordion/item`, 198 istanze |
+| 10 | spazio doppio dopo lo `</strong>` (l'HTML lo collassa, Figma no) | 4 bande |
+| 11 | `pills-showcase-02a` è nativamente **308×650** e il kit lo forza a `width: 310` | `.atom/pill-showcase/image` |
+
+Scritte due ancore che mancavano: l'asse `focus` di `.atom/pill-showcase/image` **è**
+`mode-img-{top,middle,bottom}` (`core.css:3312-3324`, da 768; a xs è inerte), e la ricetta
+del bordo trasparente sul `.panel`.
+
+⚠ **Il token del bordo è stato spostato in `component/`** (indicazione dell'utente):
+`utility/border/color` era **orfano** — creato nel giro precedente e mai applicato — ed è ora
+`component/advantage-detail-spec/border-color`, nella collection `Component`.
+
+### Aperte, di sistema (misurate, NON eseguite)
+
+1. **Lo slot di `button-group/default` andrebbe a `HUG`**, così l'allineamento del gruppo
+   torna a governare — ma sono **685 istanze** e il censimento dice che la maggioranza va a
+   sinistra, cioè la resa attuale è accidentalmente giusta. Da fare come giro di famiglia,
+   con il join kit ⇄ Figma per consumatore (`tools/gate/sonda_btn_align.mjs`).
+2. **`has border` va cablata** su `.building-blocks/advantage-detail-spec/contenitore`, e il
+   suo `defaultValue` portato da `true` a `false`: nel kit 21 occorrenze su 36 il bordo non ce
+   l'hanno. Le classi in gioco sono `border-md-left` (8), `border-sm-left` (3),
+   `border-xs-bottom border-sm-bottom` (4), più i padding `ps-md-4` / `ps-md-5` / `ps-sm-4`.
+   Il token è pronto (`component/advantage-detail-spec/border-color`).
+3. **I portatori di illustrazione sono FRAME con un fill immagine**, non istanze del catalogo
+   (`img.img-responsive m-auto`, convenzione di tutto il file). Convertirli è un giro di
+   sistema: finché restano così, un'illustrazione sbagliata passa ogni censimento sui legami.
 
 ### Il prossimo lavoro
 
-`tools/gate/classifica.py --form` (**sempre con `--form`**: senza, la testa della lista è di
-un'altra fascia). La fascia col form è chiusa fino ad `assistenza-home` (Σ 22,28); poi `carte`
-(3085) e `conti` (3594), che sono **scheletri**, e `home` (9923), `brand` (14077),
-`scheda-default` (14228).
+`python3 tools/gate/classifica.py --grappolo`. Chiuso il mozzo, il grappolo continua con
+**`serv-online-pagamenti`** (Σ 859,65) e **`serv-online-spedizioni`** (Σ 1225,92), che
+condividono `campaign-alfa` e `accordion-more` con `scheda-default` — e quindi ereditano le
+correzioni di questo giro: **ri-misurarle prima di aprirle**, la Σ in tavola è di ieri per
+tutto ciò che non si è mosso in altezza.
 
-### Aperte, ri-misurate il 19/08 (non fidarsi delle versioni precedenti di questa lista)
+⚠ Due cose da sapere prima di eseguire il cancello visivo:
 
-1. **La `row-group` del blocco 8 di `landing`/`premium` non è auto-layout**: censita ora,
-   `row row-space row-fix row-group` con **9 figli** e `layoutMode: 'NONE'`, 1140×1245 a lg e
-   390×3591 a xs. È l'ultima riga sciolta rimasta su queste due pagine (le altre due sono state
-   chiuse in questo giro). Il kit ha lì **tre** `.row.equalize-group`.
-2. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
-   SLOT dell'hero) restano frame sciolti: sono contenuto editoriale **diverso** dal default,
-   quindi convertirle in istanze di `.building-blocks/hero-slide` è un lavoro **per schermata**,
-   non uno scambio meccanico.
-3. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
-   nessun nodo le referenzia — CTA e pillole sono governate dalle property dell'istanza annidata
-   di `abstract-advantage`. Erano orfane **da prima** di questo giro.
-4. **Il segnaposto del Banner Campaign Alfa** resta un buco di libreria dichiarato
+- **`get_screenshot` può servire un render dalla CACHE**, e la firma è un conteggio di
+  blocchi identico alla cifra. Si forza cambiando `maxDimension`, ma **più grande del
+  naturale** (uno più piccolo SCALA e il diff peggiora invece di migliorare).
+- **Il `.gitignore` copre `scratchpad/affiancate/`**: i PNG di lavoro non entrano nel repo,
+  ci entrano i rapporti.
+
+---
+
+## Stato al 20/08 (diciassettesimo giro) — il cancello visivo di `scheda-default`
+
+**Base**: 200 frame, checksum **544.762,8527** — invariato per tutto il giro. **27 schermate
+chiuse su 50**; `scheda-default` è a **Σ 0,06** sui numeri e il cancello visivo è a metà.
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### Che cosa è stato fatto
+
+Diff a blocchi 8×8 di `scheda-default`: **19,65 / 17,4 / 16,1 / 14,6 % → 16,56 / 11,18 / 10,19
+/ 8,96 %** — da sm in su sotto la soglia del 12 %. **Sei difetti, e nessuno muoveva un pixel**:
+
+1. **frecce e puntini** del carosello comparison (`active=next`, e **11 · 6 · 4 · 4** puntini,
+   che è il numero di *pagine*);
+2. il **prezzo dell'advantage**: i testi del kit («A partire da / 250 mila € / fino al
+   31/12/2016», «Spedisci online») e l'asse **`color=accent`**, che esisteva già ed è il
+   `.text-emphasis` del kit;
+3. l'**immagine della prima `pill-showcase`** (`01b` a xs, `01a` da sm — le schede erano già
+   nella page `Asset`);
+4. il **link e il grassetto** nel `<p>` della seconda showcase, come range con la vernice
+   ri-legata a `color/interaction/default/label/enabled`;
+5. la **macchia gialla** delle quattro `ico-cloud-lettera`: non l'asset ma **16 override**
+   d'istanza legati a `color/feedback/background/accent`, chiusi con `resetOverrides()`.
+
+### Il prossimo lavoro
+
+Finire il cancello visivo di `scheda-default`. Le regioni ancora accese sono elencate nel
+diario §19 con banda, coordinate e numero di blocchi — la più grossa è il `<p>` della seconda
+showcase a lg (picco già sceso da 239 a 100,8), poi i `.btn-container` (scostamento piccolo e
+costante, da misurare per colonne d'inchiostro) e le due `pill-showcase` a xs.
+
+Poi il grappolo: `serv-online-pagamenti` (859,65) e `serv-online-spedizioni` (1225,92), che
+condividono `campaign-alfa` e `accordion-more` col mozzo.
+
+---
+
+## Stato al 20/08 (sedicesimo giro) — `scheda-default` a Σ 0,06 sui numeri
+
+**Base**: 200 frame, checksum **544.762,8527** (invariato: le correzioni di questo giro non
+muovono un pixel). **27 schermate chiuse su 50** più `scheda-default` chiusa **sui numeri** e
+aperta sul cancello visivo.
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### Che cosa è stato fatto
+
+**`scheda-default` Σ 12 → 0,06**, tutto sulla card comparison, e in due parti.
+
+1. **I numeri.** L'`.atom/offer-box` era `FIXED 64` su tutte e due le varianti dove il kit dà
+   **56** e **66** (`.offer-box` ha `line-height: 20px`, e solo la prima riga di `offer-value`
+   è 24/30). Creati `component/pricing/offer-box/line` (16/20) e la variabile
+   `component/pricing/offer-box/line-height` — **non** si toccava
+   `component/pricing/discount`, che ha 67 consumatori e un'altra ancora. E a xs il
+   `paddingBottom` del `button-group` è stato **scollegato** da
+   `component/button/group/margin`: in CSS quel margine collassa col `mt-3` che segue, in
+   auto-layout si sommerebbe.
+2. **Quattro difetti a delta di altezza ZERO**, tutti trovati dall'affiancamento: il carosello
+   mostrava **una** card dove il kit ne mostra **tre** (il ritaglio stava sulla traccia invece
+   che sulla finestra — nuova variabile `component/carousel/h-scroll/viewport-width`);
+   l'immagine era di un altro asset (ora `postepay/cards-comparison` nella page `Asset`, e le
+   **44 istanze** la sovrascrivevano tutte); `ut lorem` e `+ Button` al posto dei testi del
+   kit; il `previous-offer` non barrato.
+
+### Il prossimo lavoro
+
+**`scheda-default`, cancello visivo**: la card comparison è chiusa, restano da guardare gli
+**altri diciotto blocchi**. Diff a blocchi 8×8 **19,65 / 17,4 / 16,1 / 14,6 %**. Due voci già
+misurate e pronte da eseguire, nel diario §18:
+
+1. **Frecce e puntini** del carosello comparison — tabella completa delle posizioni per banda,
+   frecce 36×36 gap 8 a `fine contenuto − 92`, puntini **11 · 6 · 4 · 4** a **23 px** sotto la
+   card. Vanno `ABSOLUTE`, perché il blocco è già a delta 0.
+2. Il **prezzo dell'advantage** porta contenuto segnaposto («Advantage / 7,00 € / Lorem ipsum
+   dolet» dove il kit dà «A partire da / 250 mila€ / fino al 31/12/2016»; «Acquista online»
+   invece di «Spedisci online»).
+
+Poi il grappolo: `serv-online-pagamenti` (859,65) e `serv-online-spedizioni` (1225,92).
+
+---
+
+## Stato al 20/08 (quindicesimo giro) — le tre PR riunite, e `landing`/`premium` a Σ 0
+
+**Base**: 200 frame, checksum **544.762,8527**. **27 schermate chiuse su 50.**
+Rigenerala **prima di qualunque decisione** — il file Figma ha più di un autore, e in questo
+giro se n'è avuta la prova più netta:
+
+    tools/gate/dump_altezze.js  incollato in use_figma   →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+### 1 · Le tre PR aperte sono state riunite
+
+`#39` (`carte`/`conti`), `#40` (Code Connect), `#41` (`home`/`brand`/`scheda-default`, la page
+rifatta, i drawer) partivano **tutte da `main`** e lavoravano **sullo stesso file Figma**.
+Il lavoro nel file c'è una volta sola; a divergere erano i documenti che lo raccontano —
+`CLAUDE.md`, `HANDOFF.md`, la base delle altezze, `tavola_stato.py`, e `schermata-carte.md`,
+che esisteva su due rami con contenuto diverso.
+
+Risolti tenendo **entrambi i lati** ovunque il contenuto fosse additivo; per la base, **nessuno
+dei tre valori** (546.406 · 546.502 · 544.790) era quello corrente: si è ri-dumpato dal file
+vivo. I titoli di `HANDOFF.md` che vengono da #39 portano ora il marcatore `· PR #39`, perché
+le due sessioni avevano numerato i propri giri per conto loro e i numeri collidono.
+
+### 2 · `landing` e `premium` chiuse a Σ 0 — un difetto di famiglia contato tre volte
+
+Il residuo dichiarato di `+8 a xs` stava in tre diari (`landing`, `premium`,
+`scheda-default`) con **lo stesso numero**, e l'unità — **+4 per istanza** — diceva che il
+portatore era per-istanza. È il `margin-bottom: 4` della `.slick-list`
+(`accessible-slick-theme.css:129`), che nel kit **esiste solo dove slick si inizializza**:
+`.campaign-alfa` senza `campaign-scroll` rende **497,98**, con **501,97**; da sm il
+`max-height: 362px` mangia la differenza. In Figma quel 4 era `paddingBottom` **fisso** del
+nodo `panel` sulle due varianti `xs`, quindi arrivava anche alle **7 istanze su 14** senza
+carosello. Ora è un **nodo di 4px** con `visible` legato a `has carousel`.
+
+Cancello: **196 bande su 200 ferme**, somma **−28 = 7 × 4 alla cifra**. `home`, `brand` e
+`cerca` (chiuse) usano `-04`, cioè il carosello: non potevano muoversi, ed era una previsione
+fatta prima di scrivere, non una speranza.
+
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot: quattro
+colonne a **1456 = 52 × 28**, nessun a-capo, margini della sezione `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+`python3 tools/gate/classifica.py --grappolo`. In testa **`scheda-default`** (Σ 12), che è il
+mozzo del grappolo: resta `+6 / −2 / −2 / −2` sulla card comparison (`content` 638/622/710/638
+contro il kit 632/624/712/640) — misure nel diario, §16. Poi `serv-online-pagamenti` (859,65)
+e `serv-online-spedizioni` (1225,92), che condividono `campaign-alfa` e `accordion-more`.
+
+### Aperte
+
+Le liste delle tre PR restano valide e non sono state ri-misurate in questo giro: vanno
+ri-censite prima di eseguirle (è la regola scritta). Le due che questo giro tocca da vicino:
+
+1. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
+   SLOT dell'hero) restano frame sciolti — lavoro per schermata, non scambio meccanico.
+2. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
+   nessun nodo le referenzia, e i template Code Connect le leggono (§ Code Connect di #40).
+
+---
+
+## Stato al 20/08 (quattordicesimo giro) — l'ordine, la page, i drawer
+
+**Base**: la page e' tornata a **200 frame** (`menu` e' rientrata), checksum
+**544.790,8527**. Rigenerala **prima di qualunque decisione** — il file Figma ha piu' di un
+autore:
+
+    tools/gate/dump_altezze.js  incollato in use_figma   →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --grappolo
+
+⚠ **`--grappolo`, non piu' `--form`.** L'ordine e' cambiato (direttiva 20/08) e sta in
+codice, non in memoria; `tavola_stato.py` lo passa da se' e si rifiuta se non trova le due
+bande. La ragione e le prove in `PIANO-SCHERMATE.md` §«Ordine — per GRAPPOLO».
+
+### Che cosa e' stato fatto in questo giro
+
+**1 · L'ordine di lavoro.** Le aperte non sono casi indipendenti: `tools/gate/condivisione.py`
+misura la condivisione sugli include SSI del `main` e `classifica.py --grappolo` ordina dal
+**mozzo**. `scheda-default` ha **grado 13 su 50**: e' il mozzo, e i due blocchi che gli
+restavano erano proprio quelli condivisi.
+
+**2 · La page «Pagine di esempio».** Era su cinque file sfalsate, con una sezione a
+**x = −16681** e due **piu' corte del proprio contenuto**. Ora: fila unica a y=0, gutter 200,
+margine 80 su quattro lati, page da (0,0), zero materiale sciolto, zero sbordamenti. Ogni
+pagina e' un **gruppo** delle sue quattro bande (xs → lg) dentro una **colonna** di sezione;
+lo stato sta nel **nome del gruppo**, non piu' in un'etichetta sciolta. **196 frame,
+checksum identico alla cifra**: il riordino non ha mosso un pixel.
+⚠ I confini delle sezioni **non sono un'invenzione**: sono i tredici titoli di
+`index.shtml` («Pagine esemplificative - Poste.it»), ordine del kit compreso — dentro la
+sezione concept e' `a01 a02 a05 a03 a04 a06 · b01 b02 b04 b03 b05`. Avevo prima raggruppato
+per grappolo misurato: **la fedelta' batte la partizione inventata.**
+
+**3 · `scheda-default` Σ 132 → 20** (+14 / −2 / −2 / −2), 192 bande ferme. Chiusi il blocco 0
+(hero) e il blocco 1 (avviso), e ricostruito il blocco 9 (le 11 card comparison).
+
+**4 · I drawer.** Il kit ne ha **cinque**: quattro `.side-offcanvas` piu' il `drilldown-menu`.
+Nascono **chiusi su tutte e 50 le pagine**, quindi nessuna misura statica li vede.
+`sonda_dom.mjs` ha ora **`--js=<espressione>`** per accendere uno stato dinamico prima di
+misurare. `Offcanvas/Default` passa da 2 a **4 varianti**; nasce
+`.atom/menu-navigazione/item`; assemblata la composita `drilldown/menu`.
+
+**5 · `menu` costruita** — ed **era `b01`**: stesso `main` a meno di tre righe che non
+rendono, stesse altezze del kit alle quattro bande. Il drilldown e' un **velo assoluto**
+(`position: fixed`, scrim `rgba(0,0,0,.5)`) che non contribuisce all'altezza. La sua riga
+portava **Σ 508 riportato**; il valore misurato e' **Σ 12**, cioe' il residuo di b01.
+
+**6 · Due censimenti nuovi**, da usare come materiale, non da rifare:
+`scratchpad/dls-kit.md` (la classificazione del kit, 34 elementi nominati dall'autore) e
+`scratchpad/censimento-stati-nascosti.md` (509 righe: stati chiusi di default e stati
+d'interazione, misurati).
+
+### Quel che resta, in ordine
+
+| # | lavoro | dove |
+|---|---|---|
+| 1 | **finire `scheda-default`** (Σ 20): residuo card comparison −2 sm·md·lg / +6 xs, e i due blocchi campagna a +4,01 a xs | `scratchpad/schermata-scheda-default.md` §16 |
+| 2 | **`serv-online-pagamenti`** (Σ 860) e **`-spedizioni`** (Σ 1230): condividono `campaign-alfa-01/02` e `accordion-more` con `scheda-default` | grappolo, subito dopo il mozzo |
+| 3 | **il contenuto dei tre strati del drilldown** (titoli fatti, voci no) | `scratchpad/drawer-kit.md` |
+| 4 | **cancello visivo su `premium` e `conti`**, che sono `✅⚠` — chiuse sui numeri col gate **ereditato** dalla gemella | `tavola_stato.SENZA_GATE` |
+| 5 | **join DLS ⇄ Figma**: due nomi in ogni descrizione (quello della vetrina e l'ancora di codice) | `scratchpad/dls-kit.md` |
+| 6 | gli stati nascosti che valgono di piu': accordion chiusi (**325 pannelli**), tab non attive (**45 su 51**), skip link (**151**) | `scratchpad/censimento-stati-nascosti.md` |
+
+### Voci aperte, misurate, da non ri-misurare
+
+1. **`banner-campagna` porta `paddingBottom: 4` sul nodo `panel` della main**, cioe' il
+   `margin-bottom: 4` di `.slick-list`. Nel kit quel margine esiste **solo dove slick e'
+   inizializzato** e da sm se lo mangia il `max-height: 362`: costa **+4,01 a xs** sui tre
+   blocchi campagna. Il carrier giusto e' un nodo gated da `has carousel` sulla variante xs
+   — ma la main e' condivisa da 8 pagine fra cui `landing` e `premium`, che sono **chiuse**:
+   va fatto misurando anche loro.
+2. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`, che
+   `overriddenFields` non elenca.
+3. Le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad altezza
+   congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`, `hub-indice` a +2.
+4. **Difetti del kit da segnalare, non da modellare**: le funzioni che aprono il livello 1
+   del menu a pannelli sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su
+   31 pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento
+   esiste su **una sola**; `#overlay` (`#1A1C1E @ .5`) e `.modal-backdrop` (`#000000 @ .5`)
+   sono due scrim diversi per lo stesso ruolo allo stesso z-index.
+
+## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
+
+Dieci blocchi su dieci a delta 0, piu' il cancello visivo (sei difetti a checksum
+invariato). Il dettaglio sta in `CLAUDE.md` (§«`brand` chiusa a Σ 0,06» e §«Il cancello
+visivo su `brand`») e in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md);
+le tre voci lasciate aperte sono elencate nel §9 di quel diario e richiamate qui sopra.
+
+## Stato al 19/08 (undicesimo giro) — `home` da Σ 9923 a Σ 0
+
+**Base**: checksum delle 196 altezze **536.219,0896**. Rigenerala **prima di qualunque
+decisione**: il file Figma ha piu' di un autore, e la sezione qui sotto racconta cosa costa
+non farlo.
+
+### Che cosa e' stato fatto
+
+1. **Lo spazio prima dell'euro** su `carte` e `conti` (l'ultima voce di `carte`): il kit
+   scrive `-15,35&euro;` **senza spazio** sulle cinque righe di movimento, Figma rendeva
+   `-15,35 €`. 40 TEXT corretti, **zero pixel di differenza** — e' la classe di difetto che
+   nessuna misura di altezza puo' vedere. ⚠ Nella stessa pagina il kit usa **entrambe** le
+   forme (`+ 0,00 &euro;` ce l'ha): una passata per regola generale avrebbe rotto le altre.
+
+2. **`home` aperta e portata da Σ 9923 a Σ 562** (+92 / −246 / −128 / −96). Diario completo in
+   [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md). Sei blocchi su nove chiusi
+   al pixel: Notizie e `content-main` (i due **caroselli** che Figma impilava),
+   `picture-stretch` (che portava un'intestazione **commentata via** nel kit), il trendy
+   spezzato nei due blocchi del kit, il blocco `content (pills basic)` **rimosso** perche' nel
+   kit non esiste, e il media object costruito con la pillola `tone=accent`.
+
+3. **`main-pills tone=accent` non aveva il bordo.** E' l'unica variante del set senza lo stroke
+   1px con `strokesIncludedInLayout`, mentre `default`, `xs-basic` (da sm) e `lead` ce l'hanno.
+   Il kit: `.main-pills-clear` mette `border-color: transparent` ma il bordo **resta e occupa
+   2px**. Effetto fuori da `home`: `assistenza-chiamaci` e `assistenza-recupero-credenziali`,
+   entrambe lontane dal kit di centinaia di pixel.
+
+4. **`home` chiusa a Σ 0**, cancello visivo compreso. L'ultimo blocco («Cerca spedizioni +
+   Servizi in evidenza») era una costruzione: nel kit e' UN blocco con cinque righe di cui due
+   si escludono a vicenda, e l'ordine cambia fra xs·sm e md·lg. E i **44 px** che restavano a
+   xs — con una causa gia' scritta e credibile, «contenuto della slide» — erano di
+   `tools/ssi_inline.py`: il lettore di attributi troncava `value="<h3 class=\"h2\">"` e il
+   titolo spariva dal render **senza rompere la pagina**. Riparato.
+
+5. **Tavola `STATO — ciclo per schermata` rigenerata**: 26 chiuse su 50, gate di igiene della
+   sezione a 80 sui quattro lati, verificata con lo screenshot (il conteggio dei `\n` non e'
+   una verifica).
+
+### Da dove riparti
+
+`classifica.py --form` mette in cima, nella fascia col form, **`brand`** (Σ 14077) e
+**`scheda-default`** (Σ 14203,68) — le due schermate piu' lontane dal kit rimaste. Prima di
+sceglierne una, **rigenera la base**.
+
+Aperte e nominate su `home`, tutte senza effetto sull'altezza:
+- il **+1** del `.main-pills-wrap` della campagna, misurato e non attribuito;
+- la **pista dei servizi parte 12 px piu' a destra** del kit (proprieta' di
+  `carousel-servizi`, condivisa con `myposte-index`, `conti` e `carte`);
+- le **`content-heading` centrate a xs** su altre pagine (`appuntamenti-home`, `landing`,
+  `premium`, `brand` in un censimento parziale). ⚠ La regola **non e' universale**: il kit usa
+  sei combinazioni di classe diverse e a xs la base e' `center`. Va misurato per intestazione.
+
+## Stato al 19/08 (dodicesimo giro · PR #39) — `carte` e `conti` chiuse
+
+> ⚠ **La numerazione dei giri si biforca qui.** Dal 19/08 due sessioni hanno lavorato in parallelo sullo **stesso file Figma** e hanno contato i propri giri per conto loro: le voci marcate «· PR #39» vengono dal ramo `claude/continue-work-agents-jkibr1`, le altre da `claude/continua-il-lavoro-z6kqwy`. Riunite al merge del 20/08. Il numero del giro non è un ordinamento globale — lo è la **data** e, dove serve, il checksum della base.
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **546.406,2785**. **25 schermate chiuse su 50**, nessuna in corso.
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot (quattro
+colonne a 1484, nessun a-capo, margini della sezione `[80,80,80,80]`).
+
+| | inizio giro | fine giro |
+|---|---|---|
+| `carte` | Σ 114,67 | **Σ 2,61** |
+| `conti` | Σ 56,25 | **Σ 2,62** |
+| `bacheca` | 0 | **0** |
+
+Tutte e tre rendono `−0,65 / −0,65 / −0,66 / −0,66` contro il kit: è il **solo residuo di
+float** già argomentato, uguale su tutte le bande. Blocchi 8x8 di `carte`:
+**11,76 / 10,45 / 9,90 / 8,11 %** (a sm era 24,97 %).
+
+> **Il giro è nato da sei rilievi visivi dell'utente, e nessuno dei difetti trovati muoveva
+> un'altezza prima di essere corretto.** Il conto è quello che conta più dei Σ: le frecce del
+> carosello mancavano su *ogni* carosello del file, i tab non avevano icone, un'istanza larga
+> 1200 su 1334 spostava il breadcrumb di 67px, e un SVG scalato a metà mandava a capo il numero
+> di carta tre volte. Nessun cancello numerico poteva vederli.
+
+### Che cosa è stato fatto
+
+1. **Frecce del carosello.** slick le inietta a runtime, quindi ci sono a tutte le bande;
+   `.atoms/carousel-arrows` esisteva già e non era mai stata messa. Aggiunte a `carousel-servizi`
+   (3 varianti, con `slick-list` come nodo che ritaglia e la coppia `ABSOLUTE` fuori dal box) e al
+   carosello `carte payment` di xs: x resa **310 · 652 · 890 · 1145**, il kit al pixel.
+2. **Asse icona su `.atom/tab/tab-item`** — `Has Icon` (default `false`) + `Icon Type`, gap 4, col
+   glifo **blu** (`color/interaction/default/icon/enabled`, perché nel kit `a svg { fill: #0047bb }`).
+   Acceso su `carte` e `conti`; `documentale` e `glossario` restano senza, come il loro markup.
+3. **`.scroll-content-x > ul` non va a capo: scorre** (`core.css:632`). ⚠ Correzione a un mio giro
+   precedente: avevo tolto il ritaglio citando `core.css:10781`, ma `.list-inline-basic` da sola
+   non dichiara `overflow` — **l'antenato sì**. Otto righe di chip a **43,27**, blocchi
+   `#content-filter` a **67,27 · 75,27 · 75,27** (59,27 su `conti` a xs, dove non è `hidden-xs`).
+4. **`abstract/myposte-conti` rifatto.** Il pin diceva «completamente sbagliato» ed erano quattro
+   difetti insieme: l'ultimo accesso in fila col breadcrumb invece che accanto all'`h1`, corpo
+   12/18 bold invece di 14/20 regular, gap fra le righe che il kit non ha, e le istanze più
+   strette del frame. Ora **171 · 155 · 189 · 201**, e `bacheca` — che condivide la famiglia — non
+   si è mossa di un pixel.
+5. **Le quattro `cards-payment`** riportate alla scala del kit (390×247,03 a xs, 455,98×288,83 da
+   sm) coi corpi di testo scalati; il blocco «Le tue carte» chiude a **336,03** contro 336,02.
+6. **`paragraphSpacing` a 0** sul box-message di `conti` e sulle 7 varianti del main.
+7. **La property `label` di `.atom/user`** collegata al TEXT: 24 bande con header loggato
+   rendevano «Anna Rita» col disco «P».
+8. **Il titolo del riepilogo di `conti` a xs** ora va a capo come nel kit (colonna 294,33), e la
+   `.payment-card` di `carte` rende 455,98×288,83 con i 6 della riga inline.
+
+### Cose nuove nel file
+
+Property `Has Icon` + `Icon Type` su `.atom/tab/tab-item`, `Icon Type` su
+`box-message/rack/custom`; variabile `component/carousel/servizi/arrows-offset-top` (0·0·10·0);
+`carousel-servizi` ristrutturato con un figlio `slick-list` che ritaglia. Descrizioni riscritte
+sui tre set toccati.
+
+### Sette cose che il giro ha insegnato
+
+1. **Una scatola `FIXED` sbaglia in due direzioni opposte con lo stesso valore.** 16 istanze di
+   `link/default` erano `FIXED 142`: la stessa misura rendeva un'etichetta da 111 «lontana 39» dal
+   bottone e una da 160 «sbordante di 18». Il rilevatore è `layoutSizingHorizontal === 'FIXED'` su
+   un'istanza che dovrebbe huggare, non il confronto col kit.
+2. **Un legame su `width` riporta l'istanza a `FIXED`.** `abstract/myposte-conti` aveva la `width`
+   legata a `tech/viewport/min-width`: finché c'è, `FILL` non regge. *La firma che lo distingue da
+   una scrittura persa è che il valore **ritorna**, e si vede solo in un giro successivo.*
+3. **`paragraphSpacing` vale 8 di default, e un `<br>` non è un paragrafo.** Un testo con
+   interlinea 24 la cui altezza non è multipla di 24 ha un paragrafo di troppo. ⚠ La proprietà
+   **non si scrive** su un TEXT dentro un'istanza e la rilettura conferma il valore scritto: il
+   valore vero emerge solo **riscrivendo i `characters`**.
+4. **`SCALE` scala la scatola, non il font.** È il difetto opposto al vettore stirato di `landing`:
+   lì l'inchiostro seguiva la scatola, qui non la segue e la scatola resta coerente con sé stessa.
+5. **Una property che esiste e non pilota niente è peggio di una property che manca**: il pannello
+   mostra il valore giusto e chi lo imposta non vede cambiare nulla. Si trova solo leggendo
+   `componentPropertyReferences` sul nodo, mai dal valore.
+6. **Prima di dire che un testo va a capo diversamente, fai la prova controllata.** Le label di
+   «Operazioni veloci» sembravano divergere: misurando i pezzi di stringa fuori tela, Figma spezza
+   **esattamente dove spezza il kit**. Due numeri plausibili non discriminano.
+7. **Lo stesso difetto costa 2,83 a una banda e zero alle altre tre.** La `.payment-card` è
+   sbagliata ovunque, ma da md la sua colonna non è la più alta della riga.
+
+### Il prossimo lavoro, in ordine
+
+1. **`tools/gate/classifica.py --form`** (sempre con `--form`). La fascia col form è ora chiusa
+   fino ad **`assistenza-home` (Σ 22,28)**, che è la prima aperta; poi `home` (9923), `brand`
+   (14077), `scheda-default` (14228).
+2. **L'asse `forma` sul box-rack** — misure kit-side pronte in `scratchpad/kit-misure-box-rack.md`;
+   la C e la D restano da valutare (D è solo su `myposte-index`, raggio 16 da `myp.css`).
+3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1 fanno
+   75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine con le tab.
+4. **I 4px di scarto orizzontale** delle voci del carosello «Operazioni veloci»: nel kit la riga
+   slick ha il margine negativo della `.row` (−12) e la `.slick-list` un padding di 8, quindi le
+   voci partono a `container − 4`; in Figma la pista comincia al bordo del contenuto. Dichiarato,
+   non corretto — non muove nessuna altezza.
+
+> ⚠ **Buco di famiglia, ancora aperto**: `button/icon/on-light` ha `Size = default` (52) e `xs`
+> (30); il kit chiede **36**, la taglia di `.btn-responsive`, che `button/default/on-light` ha e la
+> famiglia icon-only no.
+
+---
+
+## Stato al 19/08 (undicesimo giro · PR #39) — dove sei, e da dove riparti
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **546.185,0296**. **23 schermate chiuse su 50**, tutte ferme.
+Tavola Figma `STATO — ciclo per schermata` rigenerata e verificata con lo screenshot
+(quattro colonne a 1484, nessun a-capo) — la sezione era andata a margine **−140** perché il
+diario è cresciuto, ed è il gate di igiene ad averlo trovato.
+
+| | inizio giro | fine giro |
+|---|---|---|
+| `carte` | Σ 592,47 | **Σ 198** |
+| `conti` | Σ 797,53 | **Σ 211,10** |
+
+### Che cosa è stato fatto
+
+1. **La forma B del box-rack.** Le due righe «Carta di debito / Carta di credito» di `conti` e
+   `carte` — **16 istanze** — rendevano la forma A (icona 24, contenuto che riflette a 768) dove
+   il kit dà icona **48** e nessun riflusso. Nuovo componente `box-message/rack/payment-card`:
+   **80 a xs e 96 da sm**, larghezze esatte su tutte e otto le bande.
+2. **Il pannello di riepilogo.** `#content-main` rendeva un pannello di **login** — che era il
+   *default della main* `Box summary/Default family=rack-cyan`, la cui ancora è il riepilogo di
+   un **form**, non di un conto. Costruito `box-summary/riepilogo` (la forma C del censimento)
+   con i campi in uno **SLOT**, perché il numero cambia per pagina: `carte` 2 campi
+   (292 · 186 · 300 · 194), `conti` 4 in griglia 2×2 (462 · 274 · 282 · 282). Il kit al pixel.
+3. **`.label-like` è 14/24, non 14/20.** Il building block `.building-blocks/summary/field`
+   portava `body/small/regular`; lo stile giusto (`component/form/label`) esisteva già a 14/24 e
+   non lo consumava nessuno. La descrizione del set diceva **già** «label-like 14/24»: era il
+   valore a mentire, non la documentazione.
+4. **Due difetti che non muovono un pixel**, trovati affiancando a scala 1: la freccia d'azione
+   del tile di `bacheca` (uno slot `ABSOLUTE` **ignora** `counterAxisAlignItems` — il carrier è
+   `constraints.vertical`, e la mia prima diagnosi era sbagliata) e l'**iniziale del bollino
+   utente**, che era `A` dove il kit scrive `P` su tutte le pagine con header loggato.
+
+### Cose nuove nel file
+
+Componenti `box-message/rack/payment-card`, `box-summary/riepilogo`, `payments-bp` (page
+`Asset`). Variabili `utility/display/hidden-xs`, `utility/spacing/n3-sm-n4`,
+`component/tile/row/actions-padding-top`, `component/summary/bg/{width,height,offset-right,offset-bottom}`,
+`component/summary/riepilogo/{wrap,col-1,col-2}-width`,
+`component/summary/riepilogo-conti/{wrap-width,col-1-width,col-2-width,iban-buttons-gap}`.
+Asset caricati: `payments-bp`, `bg-conti`.
+
+### Sei cose che il giro ha insegnato
+
+1. **Un figlio `ABSOLUTE` ignora l'allineamento del genitore.** L'incoerenza fra fratelli ha
+   indicato il nodo giusto e io ho corretto la proprietà sbagliata: portare
+   `counterAxisAlignItems` a `MIN` non ha mosso la freccia di un pixel. *La prima proprietà
+   divergente che leggi non è per forza quella che rende — cambiala e guarda se qualcosa si muove.*
+2. **Quando ciò che cambia col breakpoint è un ALLINEAMENTO, il carrier per-modo è il padding.**
+   Né `constraints` né `layoutAlign` sono legabili a una variabile. E `STRETCH` è la scelta
+   sbagliata quando vuoi che il valore **non** si adatti: ricalcola `y` e altezza sul genitore.
+3. **Un figlio `ABSOLUTE` non si accorge che il genitore è cresciuto**, e col vincolo `MAX`
+   l'errore si propaga **identico a tutte le istanze**. Lo sfondo del riepilogo stava 92px sotto
+   il fondo, quindi ritagliato via, mentre il pannello misurava esattamente il kit.
+4. **In auto-layout un `itemSpacing` NEGATIVO è lecito**, ed è l'unica forma che un margine
+   negativo può assumere: un padding non può esserlo.
+5. **`addComponentProperty` per un INSTANCE_SWAP vuole l'id del NODO, non la key** — la stessa
+   trappola già scritta per `setProperties`, e la key era valida.
+6. **Un `setBoundVariable` che non attecchisce non lo dice.** Su una cella che aveva anche
+   `itemSpacing` legato nello stesso ciclo, il legame di `width` non è mai stato scritto: la
+   cella portava a ogni banda il numero di lg, e a lg il numero era giusto. *Dopo aver legato una
+   variabile, controlla che il LEGAME ci sia — non che il numero torni.*
+
+### Il prossimo lavoro, in ordine
+
+1. **Il +91,32 di `conti` a sm.** Il pannello ora è giusto (274 contro i 168 di prima), e quel
+   +91 **era già lì, mascherato**: è la firma già documentata di un difetto e una compensazione.
+   Va cercato negli altri blocchi di `conti` a sm.
+2. **I blocchi per-pagina residui di `carte`** (−79,68 / −34,25 / −23,43 / −60,68). Misure
+   kit-side già fatte in `scratchpad/kit-misure-carte-blocchi-2-3-4.md`; resta da confrontare la
+   riga meta della testata («BancoPosta online — Internet Banking / Ultimo accesso»), che in
+   Figma sta sopra l'h1 e nel kit accanto.
+3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1 fanno
+   75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine con le tab.
+4. **Le forme C e D del box-rack** restano da valutare (D è solo su `myposte-index`, raggio 16
+   da `myp.css`).
+
+> ⚠ **Buco di famiglia, dichiarato**: `button/icon/on-light` ha `Size = default` (52) e `xs`
+> (30); il kit chiede **36**, la taglia di `.btn-responsive`, che `button/default/on-light` ha e
+> la famiglia icon-only no.
+
+---
+
+## Stato al 19/08 (decimo giro) — dove sei, e da dove riparti
+
+**Base**: `scratchpad/ciclo-schermate/grezzo/figma.tsv` → `tools/gate/monta_altezze.py`,
+checksum delle 196 altezze **546.486,2785**. **24 schermate chiuse su 50**, tutte ferme.
+
+> ⚠ **Il checksum è cambiato di 6.746,8 rispetto al nono giro senza che io avessi scritto
+> niente**: `conti` e `carte` — le due «scheletro» in cima alla fascia col form — sono state
+> **costruite dall'utente** fra i due giri, e sono passate da Σ 3085 e Σ 3594 a **Σ 2,61 e
+> Σ 2,62** (−0,65 costante alle quattro bande, la firma dei float). *Rigenerare la base è il
+> primo passo del giro, non un'igiene: senza, `classifica.py` avrebbe mandato a lavorare su
+> due schermate già chiuse.*
+
+### Che cosa è stato fatto in questo giro
+
+Chiusa la **voce 1** delle aperte: la `row row-space row-fix row-group` del blocco 8 di
+`landing`/`premium` — 9 celle in assoluto dove il kit ha **tre** `.row.equalize-group` — è ora
+`HORIZONTAL + WRAP` con la ricetta del blocco 6. Ma la misura ha trovato prima un difetto di
+**famiglia**, e i due andavano fatti insieme:
+
+1. **`Card/picture` era corta di 8 px a tutte e quattro le bande.** Il kit somma sopra il
+   bottone **due** margini che stanno su elementi diversi — `mt-2` su `.btn-container` e
+   `margin-top: 8` sul `.btn` (`core.css:9118`) — e in Figma ce n'era uno solo. Ora il
+   `paddingTop` del `button-group` della card vale **16**, come le altre 89 istanze che
+   portano `mt-2`. 100 istanze su 4 pagine.
+
+   > ⚠ **Prima avevo costruito un wrapper `panel-footer`, ed era sbagliato** — l'ha detto
+   > l'utente: `button-group/default` **è** `.btn-container`, e avevo avvolto in un frame
+   > grezzo il componente che modella l'elemento di cui cercavo il portatore. Il censimento
+   > delle **685** istanze mostra che quel `paddingTop` porta già **`8 + l'utility del
+   > consumatore`** (8→469, 16→89, 24→49, 32→17, 0→61). Wrapper rimosso.
+
+1-bis. **`button-group/default` ha ora lo SLOT `Bottoni`** (direttiva dell'utente: *«andrebbe
+   fatto per bene, con gli slot»*). I due bottoni erano figli fissi di un frame `row` e i
+   consumatori ne **nascondevano** uno; il censimento dà **20 firme di contenuto distinte** su
+   171 istanze, con tre famiglie di bottone diverse. Convertito su tutte e quattro le varianti,
+   geometria identica. Prima di eseguire, **positive control**: main finto → istanza →
+   override → conversione → rilettura pulita: gli override sopravvivono e il figlio di slot è
+   rimovibile. Esito sul vivo: **685 istanze su 685** su `SLOT`, zero slot vuoti, le 20 firme
+   identiche, 196 altezze a **delta 0**.
+1-quater. **Cancello visivo su `landing`, su richiesta dell'utente** — diff a blocchi
+   **15,02 % → 6,99 %**, e le **196 altezze ferme in ogni passo**. Due difetti veri, nessuno
+   dei quali un cancello numerico poteva vedere:
+   - **tutte le card picture del file dipingevano l'asset sbagliato — 100 istanze su 100**
+     (`landing`, `premium`, `scheda-default`, `myposte-index`). L'immagine giusta era già
+     nella page `Asset`: bastava riusarne l'`imageHash`. Geometria e focus area erano già
+     corrette (`ASSET-GRAFICI.md` p.39-40);
+   - **il form di `landing` rendeva le etichette dentro il campo**: va su
+     `content=placeholder` con `placeholder` **vuoto**, non su `content=none` — che modella
+     `.form-group-abs`, la label flottante di `form-01`/`vol-01`.
+
+   > ⚠ **Ho sbagliato una volta e vale la pena leggerlo**: ho «corretto» `content=none`
+   > accendendo la label su tutte le varianti, e il controllo su un secondo consumatore
+   > (`form-01`) l'ha smentito subito. Il kit ha **due pattern di campo**, e l'incoerenza fra
+   > fratelli non lo sa. Ripristinato.
+
+   Aperte, misurate: l'**hero è 3-4px più in alto in Figma** (inchiostro 117..298 contro
+   120..302), e il main è condiviso da cinque pagine; **`myposte-index` ha 3 card picture dove
+   il kit ne ha 4** (carosello, tre slide visibili — scelta legittima ma da dichiarare).
+
+1-ter. **I margini del button-group cambiano col breakpoint — in due modi** (rilievo
+   dell'utente). Misurati i 474 `.btn-container` del kit alle quattro larghezze
+   (`tools/gate/sonda_btn_container.mjs`, nuovo): il **`margin-bottom`** è responsive su
+   **420** e Figma lo modella già bene con `component/button/group/margin`; il
+   **`margin-top`** lo è su **18**, perché l'utility del consumatore può essere una rampa
+   (`mt-md-3` → 8/8/24/24, `mt-3 mt-md-4` → 24/24/32/32, `mt-2 m-sm-0` → 16/8/8/8,
+   `mt-n3 mt-sm-n4` → −8/−16/−16/−16). Join col lato Figma: 6 già corrette, **`gamma` e
+   `serv-online-pagamenti` a 24 costante** dove il kit dà 24/24/32/32 → corrette, **+8 a md e
+   lg**, 4 righe su 196 mosse e le 24 chiuse ferme.
+
+   > ⚠ **Restano 5 pagine dove Figma non ha un `button-group/default` in quella posizione**
+   > (`vol-01`, `login`, `conti`, `cerca-risultati-luoghi`): là il `.btn-container` è
+   > modellato altrimenti. Non è un difetto di geometria — `cerca-risultati-luoghi` è a Σ0 —
+   > ma è un'incoerenza di modellazione da guardare quando toccherà a quelle schermate.
+
+2. **La riga sciolta era l'alibi del difetto.** Il frame congelato distribuiva
+   `24 + 407 + 32 + 383 + 32 + 359 + 8 = 1245` dove il kit fa
+   `415 + 24 + 391 + 24 + 367 + 24 = 1245`: **stesso totale, ogni pezzo sbagliato**. Convertita,
+   la riga è neutra per costruzione — i 24 di `.row-space` passano dal vuoto interno al
+   `paddingTop`, e l'ultima riga non porta il `margin-bottom` della card perché lo annulla il
+   margine negativo di `.row-fix`.
+3. **Propagazione completata** su `myposte-index` e `scheda-default`, dove le card erano
+   rimaste congelate e su `landing — sm` **ritagliavano via il bottone** (il `wrap` esterno
+   ritaglia: una scatola incoerente coi propri figli è sempre un ritaglio che aspetta).
+
+Dettaglio, misure del kit e le sette leve provate per scongelare la geometria:
+[`scratchpad/card-picture-mt2.md`](scratchpad/card-picture-mt2.md).
+
+**Cancello**: 196 altezze, **189 ferme**; `landing` e `premium` invariate a tutte e quattro le
+bande; le 24 chiuse tutte immobili. Le 7 mosse sono le due pagine che consumano la card e non
+erano al kit — `myposte-index` Σ 5078 → **5022**, `scheda-default` Σ 14227,68 → **14203,68**,
+entrambe *sotto* il kit, quindi gli 8 le avvicinano.
+
+### Il prossimo lavoro
+
+`tools/gate/classifica.py --form` (**sempre con `--form`**). Nella fascia col form le tre
+grosse aperte sono **`home`** (Σ 9923), **`brand`** (Σ 14077) e **`scheda-default`**
+(Σ 14203,68).
+
+⚠ `carte` (Σ 2,61) e `conti` (Σ 2,62) sono **costruite ma non chiuse**: il residuo è −0,65
+costante alle quattro bande, cioè la firma dei float, ma su di loro **non è ancora passato il
+cancello del ciclo** (diff a blocchi 8×8 e affiancamento a scala 1) e non hanno un diario. Sono
+il giro più economico disponibile — e per questo non le ho marcate chiuse nella tavola STATO:
+lo stato è un giudizio, e quel giudizio chiede la verifica visiva.
+
+⚠ Prima di aprirne una, **ri-misurare la voce**: in questo giro la voce di backlog descriveva
+una conversione strutturale e il difetto dominante era un'altra cosa. È la quarta volta.
+
+### Aperte
+
+1. **Le slide autorate in pagina** (`home` e `banner` mettono la propria `slide-current` nello
+   SLOT dell'hero) restano frame sciolti: contenuto editoriale **diverso** dal default, quindi
+   convertirle in istanze di `.building-blocks/hero-slide` è un lavoro **per schermata**.
+2. **Sei property orfane su `hero-homepage`** (`has-cta`, `has-head-pill`, quattro `Pillole`):
+   nessun nodo le referenzia. Erano orfane da prima del nono giro.
+3. **Il segnaposto del Banner Campaign Alfa** resta un buco di libreria dichiarato
    (`SEGNALAZIONE-LIBRARY.md`), come `ico-generic-document` (§8).
+4. **Due debiti sullo SLOT di `button-group/default`**, scritti nella descrizione del set:
+   `createSlot()` genera un id di property nuovo a ogni chiamata, quindi il set dichiara
+   **quattro** property `Bottoni` (stesso debito di `main-pills` e `banner-campagna`); e
+   `setProperties` su figli di slot **ereditati** è mutuamente esclusivo fra fratelli, quindi
+   chi scriverà sulle 685 istanze deve **materializzare** il contenuto prima, oppure scrivere
+   `characters` direttamente.
+5. **Residuo dichiarato, `landing — lg`**: due istanze di card su nove tengono la scatola
+   vecchia (383 e 359) mentre il loro `wrap` — il nodo che dipinge — è 391 e 367, giusto, e
+   `absoluteRenderBounds` coincide coi fratelli sani. Riga, colonna e pagina sono esatte e lo
+   screenshot lo conferma; **nessuna delle sette leve le muove**.
 
-> ⚠ **Voce 1 della lista vecchia CANCELLATA perché falsa**: «`banner-campagna` rende le frecce in
-> flusso a xs (+4,01 per card)». Misurato: portarle fuori flusso non ha mosso **nessuna** delle
-> 196 altezze. Era una diagnosi mai verificata.
-
-> ⚠ **E il censimento delle «altezze congelate» conta anche i `FILL`.** Su `landing lg` riporta
-> due `col-xs-12 col-sm-4` congelate: sono le due colonne corte messe in `FILL` per riprodurre
-> l'equalizzazione del kit — un figlio `FILL` ha `primaryAxisSizingMode: 'FIXED'`. Non sono un
-> difetto; chi rifà il censimento deve escluderle guardando `layoutSizingVertical`.
+> ⚠ **Il censimento delle «altezze congelate» conta anche i `FILL`**: un figlio `FILL` ha
+> `primaryAxisSizingMode: 'FIXED'`. Chi lo rifà deve escluderli guardando `layoutSizingVertical`.
 
 ### Chiusa: `landing` — Σ 2770 → **8**
 

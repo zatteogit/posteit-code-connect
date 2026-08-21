@@ -26,7 +26,7 @@ BANDE = ['xs', 'sm', 'md', 'lg']
 # esattamente il modo in cui una base invecchia. La deroga porta avanti i
 # valori dell'ultima base e li DICHIARA: un numero riportato senza dire da dove
 # viene e' peggio di un numero mancante.
-FUORI_PAGE = set()   # 'menu' e' rientrato nella page il 20/08
+FUORI_PAGE = set()   # `menu` e' rientrata il 20/08: nessuna schermata fuori dalla page
 
 
 def chiave(nome):

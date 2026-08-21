@@ -180,11 +180,47 @@ tiene `col-xs-12 col-md-8` anche quando il prezzo non c'è — la cella misura 4
 > Figma il contenitore ridistribuisce. La correzione è sulla variante `elenco-np` di
 > `.building-blocks/abstract-advantage`, non sulle pagine.
 
-## Ordine — tre fasce, poi la distanza
+## Ordine — per GRAPPOLO, dal mozzo (20/08, sostituisce le tre fasce)
+
+⚠ **Questa sezione sostituisce quella sulle tre fasce**, che resta qui sotto perché il
+marcatore `▸`/`●` si stampa ancora ed è un'informazione. Non ordina più.
+
+Direttiva dell'utente (20/08): *«conviene fare vicine pagine che hanno cose in comune»*. Le
+schermate aperte **non sono casi indipendenti**: correggere `cards-comparison-01` su
+`scheda-default` chiude lo stesso blocco su `a02`, e con l'ordine a fasce quella parentela
+non si vede. L'ordine si rigenera con:
+
+    python3 tools/gate/classifica.py --grappolo
+
+Il grappolo lo misura `tools/gate/condivisione.py` sugli **include SSI del `main`** — che è
+ciò che in Figma diventa un blocco, quindi due pagine che includono lo stesso file hanno per
+forza lo stesso blocco. Testata e piede sono esclusi: stanno su tutte e 50 e non
+discriminano. Dentro il grappolo si parte dal **mozzo** (grado più alto) e poi si sceglie
+ogni volta la pagina che condivide di più con le già chiuse; a parità, la più vicina al kit.
+
+> **Un censimento che collassa tutto in una componente connessa non ha partizionato niente.**
+> Sulla soglia «≥1 include in comune» 18 pagine su 50 formano un grappolo solo, perché la
+> relazione è transitiva. Il numero che serve non è la componente connessa: è il **grado** e
+> il **peso** dell'arco.
+
+⚠ **Limite dichiarato**: il censimento è un **limite inferiore**. Le pagine concept non
+condividono nessun include — il loro advantage è markup inline — eppure condividono le
+famiglie Figma `hero/intro` e `abstract-advantage`. «Nessun include in comune» non vuol dire
+«niente in comune».
+
+⚠ **E la parentela del kit non implica quella di Figma**: chiudendo il carosello comparison
+di `scheda-default`, `a02` **non si è mossa di un pixel** — le sue card sono modellate in un
+altro modo. Il grappolo dice **dove guardare**, non che cosa è già condiviso.
+
+`scheda-default` ha **grado 13 su 50**: è il mozzo, ed è per questo che si finisce lì.
+
+---
+
+## Ordine — tre fasce, poi la distanza (12/08, superata dal grappolo)
 
 Direttive dell'utente (12/08): **prima le schermate che contengono un form (o simili)**, e
-**poi le attività «post login», tipo i conti.** L'ordine è quindi a tre fasce, e si
-rigenera con `python3 tools/gate/classifica.py --form`:
+**poi le attività «post login», tipo i conti.** L'ordine era a tre fasce, e si
+rigenerava con `python3 tools/gate/classifica.py --form`:
 
 | fascia | quante | come si riconosce |
 |---|---|---|
