@@ -36,7 +36,7 @@ CHIUSE = {
     'form-02', 'form-esito-01', 'form-privacy', 'form-01', 'cerca-mappa',
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
     'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',
-    'landing', 'premium',
+    'landing', 'premium', 'appuntamenti-home', 'home', 'brand', 'scheda-default',
 }
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: `b01`, `b02` e
 # `b03` sono aperte (Σ 12, 80, 38) ma nessuno le sta lavorando, e marcarne tre rende

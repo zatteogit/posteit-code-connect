@@ -41,3 +41,20 @@ scratchpad/gate-visivo/*/
 # I ritagli di controllo di una singola schermata: si rigenerano con due scatti,
 # e pesano decine di MB come quelli del gate visivo.
 scratchpad/verifica-blk2/
+
+# Ritagli di confronto affiancato: si rigenerano in un secondo dai due render e
+# pesano quanto gli scatti. Il glob copre la convenzione `<slug>-<banda>-<zona>.png`
+# usata da chi affianca a mano nello scratchpad. Due volte in un giorno sono finiti
+# in un commit — quando un artefatto usa e getta ha un nome regolare, la regola va
+# nel gitignore, non nella memoria di chi committa.
+scratchpad/*-xs-*.png
+scratchpad/*-sm-*.png
+scratchpad/*-md-*.png
+scratchpad/*-lg-*.png
+scratchpad/aff-*.png
+
+# Cartella dei ritagli usa e getta con nome libero. Le convenzioni sopra coprono
+# solo i nomi regolari; un ritaglio battuto al volo (`sd-a.png`, `ck-hdr.png`) non
+# le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
+# un posto dove metterli.
+scratchpad/tmp/

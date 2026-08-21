@@ -1,39 +1,38 @@
-// Altezze dei blocchi `main > .content` di una pagina del kit, alle bande date.
-// Sonda generica: serve a localizzare in quale blocco cade un delta di pagina.
-import { readdirSync, existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
-import { execFileSync, spawn } from 'node:child_process'
+// Decompone una pagina del kit nei suoi blocchi `main > .content` alle quattro
+// bande. E' il passo che il delta di pagina non sa fare: una schermata a Sigma 0
+// puo' avere blocchi sbagliati che si annullano.
+// USO: node scratchpad/sonda-blocchi.mjs <file-inline> [porta]
+import { chromium } from 'playwright-core'
+import { trovaChromium } from '../tools/gate/chromium.mjs'
 import { INIT_EAGER, attendiImmagini } from '../tools/gate/eager.mjs'
-const ROOT = new URL('..', import.meta.url).pathname
-const KIT = join(ROOT, 'kit_posteit_current')
-const arg = (k, d) => (process.argv.find(a => a.startsWith(`--${k}=`)) || `=${d}`).split('=').slice(1).join('=')
-const PORTA = Number(arg('porta', 8301)), PAGINA = arg('pagina', 'form-01')
-const LARG = arg('larghezze', '414').split(',').map(Number)
-const chrome = () => { for (const d of readdirSync('/opt/pw-browsers'))
-  for (const c of [join('/opt/pw-browsers', d, 'chrome-linux', 'chrome'), join('/opt/pw-browsers', d, 'chrome-linux', 'headless_shell')])
-    if (existsSync(c)) return c; throw new Error('Chromium non trovato') }
-const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n').map(r => r.split('\t')).find(([n]) => n === PAGINA)
-if (!riga) throw new Error(`${PAGINA} assente da pagine.tsv`)
-const slug = `__bl_${PAGINA}.html`
-execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), riga[1], slug], { cwd: ROOT })
-const { chromium } = await import('playwright-core')
-const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
-await new Promise(r => setTimeout(r, 800))
-const b = await chromium.launch({ executablePath: chrome(), args: ['--no-sandbox'] })
-for (const L of LARG) {
-  const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
-  await pg.addInitScript(INIT_EAGER)
-  await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
-  await attendiImmagini(pg)
-  const r = await pg.evaluate(() => {
-    const r2 = n => Math.round(n * 100) / 100, g = e => getComputedStyle(e)
-    const m = s => [s.marginTop, s.marginBottom].map(v => parseFloat(v) || 0).join('/')
-    return [...document.querySelectorAll('main > .content, main > [class*=content]')].map(e =>
-      ({ cls: String(e.className).trim().slice(0, 46), h: r2(e.getBoundingClientRect().height), m: m(g(e)) }))
+import { spawn } from 'node:child_process'
+const FILE = process.argv[2]
+const PORTA = Number(process.argv[3] || 8211)
+const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: '/home/user/posteit-code-connect/kit_posteit_current/', stdio: 'ignore' })
+await new Promise(r => setTimeout(r, 900))
+const b = await chromium.launch({ executablePath: trovaChromium() })
+const out = {}
+for (const w of [414, 768, 1024, 1334]) {
+  const p = await b.newPage({ viewport: { width: w, height: 1000 } })
+  await p.addInitScript(INIT_EAGER)
+  await p.goto(`http://127.0.0.1:${PORTA}/${FILE}`, { waitUntil: 'networkidle' })
+  await attendiImmagini(p)
+  out[w] = await p.evaluate(() => {
+    const R = n => ({ h: +n.getBoundingClientRect().height.toFixed(4), y: +n.getBoundingClientRect().top.toFixed(4) })
+    const doc = [...document.body.children].reduce((a, n) => Math.max(a, n.getBoundingClientRect().bottom), 0)
+    return {
+      doc: +doc.toFixed(4),
+      header: (() => { const h = document.querySelector('header, #header'); return h ? R(h) : null })(),
+      footer: (() => { const h = document.querySelector('#footer, footer'); return h ? R(h) : null })(),
+      blocchi: [...document.querySelectorAll('main > .content')].map((n, i) => ({
+        i, cls: n.className, ...R(n),
+        mt: getComputedStyle(n).marginTop, mb: getComputedStyle(n).marginBottom,
+        conMargine: +(n.getBoundingClientRect().height + parseFloat(getComputedStyle(n).marginBottom)).toFixed(4)
+      })),
+      img: document.querySelectorAll('main img').length
+    }
   })
-  console.log(`=== ${PAGINA} ${L} ===`)
-  for (const x of r) console.log(`  ${String(x.h).padStart(9)}  m=${x.m}  ${x.cls}`)
-  console.log('  totale blocchi+margini: ' + r.reduce((s, x) => s + x.h + x.m.split('/').reduce((a, v) => a + Number(v), 0), 0))
-  await pg.close()
+  await p.close()
 }
 await b.close(); srv.kill()
+console.log(JSON.stringify(out))
