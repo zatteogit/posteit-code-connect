@@ -5434,3 +5434,44 @@ l'onda**, perché il suo `content-main` non porta i `component/main/multiwrap/*`
 azzurra occupa tutti i 592 dove il kit ne dà **530** (29 di bianco sopra, 33 sotto), col totale
 che torna perché il contenuto interno è 62 più alto. Due errori che si annullano, su una
 schermata dichiarata chiusa.
+
+## Cinque rami aperti, riuniti in main (21/08) — e la raccomandazione che stavo per eseguire era sbagliata
+
+Repo allineato a GitHub, **un solo ramo (`main`)**, zero PR aperte. Ma il fatto che vale la
+pena tenere non è il risultato: è che la mia raccomandazione — *«chiuderle senza mergiare,
+tranne #40, perché il loro perimetro è già stato rifatto»* — avrebbe buttato via due giorni
+di lavoro documentato.
+
+> **Il numero di commit non in `main` dice quanto un ramo diverge, non quanto è già stato
+> rifatto altrove.** #42 aveva 83 commit fuori da main e io li avevo letti come «storia
+> parallela di roba già riscritta». Aperto il contenuto: **dodici sezioni di `CLAUDE.md` che
+> main non aveva** (`carte`, `conti`, le due `serv-online`, il cancello visivo di
+> `scheda-default` del 20/08, il censimento degli stati nascosti), `--grappolo` in
+> `classifica.py`, la guardia sullo sbordamento in `dump_altezze.js`, quattro file della
+> skill. *La sovrapposizione fra due rami si legge solo aprendo i file: nessuna statistica
+> di `git` la misura.*
+
+> **E #42 conteneva #39 e #41 per intero** (`rev-list --count #42..#39` = 0). Prima di
+> chiudere N rami come «superati», la domanda economica non è quanti sono: è **quale li
+> contiene**. Uno solo da mergiare, due che si chiudono da sé — GitHub li marca *merged*
+> appena la loro testa diventa antenata della base, senza toccarli.
+
+> **La testa che `list_pull_requests` mostra può non essere la testa del ramo.** Ho mergiato
+> `1f9ecf98`, la testa dell'elenco; il ramo era già a `3f74824`, spinto **quaranta minuti
+> prima** da una seconda sessione che aveva mergiato main dentro il ramo e rigenerato la
+> base dal file vivo. Si rifetcha **prima** di mergiare, e si confronta con quello che
+> l'elenco dice. Si aggiunge alla voce già scritta qui sopra (`merged: false` su un PR
+> merged): *l'endpoint di lista non è una fotografia del ramo.*
+
+> **Due sessioni che risolvono lo stesso conflitto danno due risoluzioni, e non si sceglie a
+> occhio.** Sui nove file in conflitto al secondo giro ho confrontato le due versioni riga
+> per riga (`comm` sui file ordinati): identiche su cinque, identiche *come insieme* su
+> `tavola_stato.py`, e migliore la loro su `SEGNALAZIONE-LIBRARY.md`, dove il §9 diventa un
+> rimando al §11 invece di restare una voce doppia. **Il conto delle righe presenti in una
+> sola delle due è la misura che decide** — e costa un comando.
+
+**Resta fuori dalla mia portata**: la cancellazione dei rami remoti. `git push origin
+--delete` risponde **403** dal proxy su ogni ramo, anche completamente mergiato, e nessun
+tool MCP GitHub espone la cancellazione di un ref (`create_branch` sì, delete no). I 13 rami
+mergiati e i 2 superati vanno cancellati dall'interfaccia GitHub o da una macchina senza
+proxy.

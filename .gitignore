@@ -42,6 +42,20 @@ scratchpad/gate-visivo/*/
 # e pesano decine di MB come quelli del gate visivo.
 scratchpad/verifica-blk2/
 
+# Gli scatti del kit di una schermata singola (`scratchpad/gate-premium/*.png`):
+# stessa classe di `gate-visivo` e `verifica-blk2` — 7 MB per quattro bande, che
+# `scatta_pagine.mjs` rigenera dal kit, che e' versionato. Restano le MISURE
+# (`misure-ultima-corsa.json`), che sono il dato su cui si e' giudicato.
+scratchpad/gate-premium/*.png
+# Stessa ragione, e stessa classe di errore, per `scratchpad/affiancate/`: sono i
+# ritagli affiancati kit⇄Figma di una schermata, si rigenerano con `affianca.py`
+# in un comando e 13 file avevano gia' preso 3,3 MB. E' la quarta volta che un
+# artefatto di misura entra nel repo — dopo `__render_*`, `__k1_/__k2_` e
+# `__probe_*` — e la regola resta quella scritta sopra per il gate visivo: nel
+# repo restano i RAPPORTI .md, che sono il verdetto, non l'immagine su cui si e'
+# dato.
+scratchpad/affiancate/
+
 # Ritagli di confronto affiancato: si rigenerano in un secondo dai due render e
 # pesano quanto gli scatti. Il glob copre la convenzione `<slug>-<banda>-<zona>.png`
 # usata da chi affianca a mano nello scratchpad. Due volte in un giorno sono finiti
@@ -58,17 +72,3 @@ scratchpad/aff-*.png
 # le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
 # un posto dove metterli.
 scratchpad/tmp/
-
-# Gli scatti del kit di una schermata singola (`scratchpad/gate-premium/*.png`):
-# stessa classe di `gate-visivo` e `verifica-blk2` — 7 MB per quattro bande, che
-# `scatta_pagine.mjs` rigenera dal kit, che e' versionato. Restano le MISURE
-# (`misure-ultima-corsa.json`), che sono il dato su cui si e' giudicato.
-scratchpad/gate-premium/*.png
-# Stessa ragione, e stessa classe di errore, per `scratchpad/affiancate/`: sono i
-# ritagli affiancati kit⇄Figma di una schermata, si rigenerano con `affianca.py`
-# in un comando e 13 file avevano gia' preso 3,3 MB. E' la quarta volta che un
-# artefatto di misura entra nel repo — dopo `__render_*`, `__k1_/__k2_` e
-# `__probe_*` — e la regola resta quella scritta sopra per il gate visivo: nel
-# repo restano i RAPPORTI .md, che sono il verdetto, non l'immagine su cui si e'
-# dato.
-scratchpad/affiancate/

@@ -249,27 +249,18 @@ legami e rende una cosa che il kit non ha. È il caso già descritto in `CLAUDE.
 peggiore della regola del segnaposto non è un buco lasciato aperto, è un buco tappato con
 un'illustrazione vera ma di un altro asset.*
 
-## §9 — `ico-generic-risparmio`, l'icona dei `.keybtn` di `brand` (20/08)
+## §9 — `ico-generic-risparmio` → **assorbita da §11** (21/08)
 
-Il kit dà ai tre `.keybtn` di `brand` (`brand.shtml:193-215`, «Paga · Spedisci · Vieni in
-Poste») un `background-image` a **64px**, `assets-da/core/img/ico/ico-generic-risparmio@2x.png`:
-monete verdi col simbolo €. In library **non c'è**.
+Questa voce chiedeva l'asset dei tre `.keybtn` di `brand` proponendo
+`Badge-80x80/Prodotti Type=Risparmio Postale` come equivalente debole (nome giusto,
+disegno diverso). **§11 la supera**: ha censito lo stesso file del kit in **sette**
+punti invece di tre, ha trovato che al suo posto convivevano **due** equivalenti
+diverse, e ha applicato la cascata degli asset creando `ico-generic-risparmio` come
+COMPONENT sulla page `Asset`. Il numero resta per non rinumerare §10-§12.
 
-| asset del kit | equivalente di libreria | criterio |
-|---|---|---|
-| `ico-generic-risparmio` | `Badge-80x80/Prodotti Type=Risparmio Postale`, ridimensionata a 64×64 | è l'unica il cui **nome** corrisponde al soggetto; il disegno però è un salvadanaio arancione, non le monete verdi |
-
-⚠ **L'equivalenza qui è debole e va detto**: nome uguale, disegno diverso. Il confronto a
-scala 1 lo mostra subito — dove il kit ha tre icone verdi Figma ne ha tre arancioni — e la
-scelta è scritta nel nome dei tre nodi, così si cambia in un click quando l'asset vero arriva.
-
-La **stessa** illustrazione del kit compare anche nella pista «Servizi in evidenza» (voce
-`Invio pacchi`), dove Figma rende un cerchio giallo con una freccia verde: è lo stesso buco,
-visto da un'altra famiglia.
-
-> ⚠ **Superata dal §11 (21/08)**: l'asset e' stato aggiunto alla page `Asset` secondo la
-> cascata del 19/08, e le dodici istanze lo montano. Questa voce resta perche' e' la
-> segnalazione alla library, che non e' chiusa: il buco in libreria c'e' ancora.
+> **Due sessioni hanno aperto la stessa voce a un giorno di distanza, e la seconda
+> aveva ragione.** Non e' un doppione da tenere due volte: e' la prova che l'asset
+> serviva davvero — la stessa conclusione che §11 trae dalle due equivalenti.
 
 ## §10 — `ico-consulente`, il cerchio giallo che la library non ha (21/08)
 

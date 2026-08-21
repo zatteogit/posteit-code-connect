@@ -1045,9 +1045,7 @@ regola generale invece che per riga avrebbe rotto le altre.
 
 ---
 
-> Da qui in giù il giro successivo, arrivato per un altro ramo. I due diari sono stati
-> scritti in parallelo sullo stesso file Figma e si sono riuniti col merge del 21/08:
-> l'ordine è cronologico, e nessuna delle due metà supera l'altra.
+<!-- ══ secondo diario: sessione parallela (ramo di #43), riunito al merge del 21/08 ══ -->
 
 # `carte` — aperta il 21/08
 

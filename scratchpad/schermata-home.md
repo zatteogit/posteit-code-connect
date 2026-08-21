@@ -1,3 +1,13 @@
+<!-- ⚠ Due diari indipendenti della STESSA schermata, scritti da due sessioni che
+     lavoravano in parallelo sullo STESSO file Figma vivo, riuniti al merge di #43
+     (21/08). Non sono un doppione da risolvere scegliendo: il lavoro nel file c'e'
+     una volta sola, a divergere e' il RACCONTO — ognuno e' entrato da un blocco
+     diverso e ha nominato difetti che l'altro non ha visto. Si tengono tutti e due,
+     in ordine di arrivo, e la seconda parte e' quella piu' recente.
+     Regola di lettura: dove i due danno numeri diversi per la stessa quantita', ha
+     ragione la MISURA piu' recente, non il diario piu' lungo — e la base va comunque
+     rigenerata dal file vivo prima di fidarsene. -->
+
 # Schermata `home` — diario del ciclo per schermata
 
 Kit: `pages/posteit/home.shtml`. Frame Figma: `home · Homepage — {xs,sm,md,lg}`
@@ -374,9 +384,7 @@ Le guardie di forma e l'affiancamento a scala 1 sono **passati** (§10).
 
 ---
 
-> Da qui in giù il giro successivo, arrivato per un altro ramo. I due diari sono stati
-> scritti in parallelo sullo stesso file Figma e si sono riuniti col merge del 21/08:
-> l'ordine è cronologico, e nessuna delle due metà supera l'altra.
+<!-- ══ secondo diario: sessione parallela (ramo di #43), riunito al merge del 21/08 ══ -->
 
 # `home` — le card picture, il clamp e gli asset del kit (20/08)
 
