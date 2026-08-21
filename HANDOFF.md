@@ -28,7 +28,11 @@ scomposizione che torna alla cifra col delta di pagina a tutte e quattro le band
 4. **«Il tuo patrimonio» a 221,64 · 173,64 · 189,64 · 195,64**: mancavano quattro margini
    adiacenti (`h2` mb 8, `row-space` margin-top, i due 16 del `my-3`). Ricostruito l'albero
    del kit, un frame per margine, ognuno col suo token.
-5. **«Aiutaci a migliorare» a 384 · 272 · 280 · 280**: dentro c'era un'istanza di
+5. **Il corpo di `Card/service` e' passato a SLOT** (ripreso su richiesta dell'utente): la nota
+   «uno SLOT non hugga» era falsa — `createSlot()` da' un nodo senza auto-layout, ed e' quello
+   a non huggare. Tolte cinque property (9 → 6), venti card riautorate col contenuto del kit,
+   **200 altezze identiche alla cifra**.
+6. **«Aiutaci a migliorare» a 384 · 272 · 280 · 280**: dentro c'era un'istanza di
    **`media-wizard`**, che nel markup della pagina **non compare** — stesso difetto gia' chiuso
    su `cerca-spedizioni`. Ricostruito l'albero del kit; l'illustrazione `ico-cloud-online`
    **era gia' nella page `Asset`** (la segnalazione di library che la dava per mancante era

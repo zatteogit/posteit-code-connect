@@ -5636,3 +5636,53 @@ misura 88 come a un campo solo); `equalizeCycle('.equalize-wrap', '.obj-wrap')` 
 corto con l'alto lasciato `HUG`. I tre caroselli della pagina hanno slide 345·372·322·388
 («Potrebbe interessarti», 4 slide, 2 puntini da sm e 4 a xs) e 414·744·482·582 («In evidenza»,
 3 slide, nessun puntino).
+
+## Lo slot che «non huggava», e le tre ragioni sbagliate (21/08)
+
+Ripreso su richiesta dell'utente il modello a SLOT che il giro su `Card/service` aveva
+abbandonato. La nota che avevo lasciato — «uno SLOT non hugga il proprio contenuto» — era
+falsa, e anche l'ipotesi con cui volevo sostituirla.
+
+> **`createSlot()` restituisce un nodo con `layoutMode: NONE`, e un nodo senza auto-layout non
+> hugga.** Non è una proprietà degli SLOT. L'errore lo dice per esteso — *«HUG can only be set
+> on auto-layout frames or text children of auto-layout frames»* — e io ci avevo letto un
+> limite del tipo di nodo. La prova che discrimina non è ripetere la scrittura: è che nel file
+> **esistono slot che leggono `sizV: HUG`** (quello di `button-group`), cioè un contro-esempio
+> interno che smentiva la mia regola da settimane. *Quando una regola che hai scritto tu
+> contraddice un nodo che è già nel file, ha ragione il nodo.*
+
+> **E la seconda ipotesi era sbagliata quanto la prima.** Avevo pensato al no-op silenzioso sui
+> nodi invisibili scoperto lo stesso giorno: l'esperimento con lo slot **acceso** dà lo stesso
+> errore. Una spiegazione nuova che spiega il sintomo non è per questo la causa — e l'unico
+> modo di saperlo era l'esperimento controllato, una variabile alla volta, su materiale
+> usa-e-getta.
+
+> **Il doppio carrier non è un errore di stile: il motore lo VIETA.** `componentPropertyReferences`
+> su un figlio di slot risponde *«Cannot set component property references on slot sublayer»*.
+> Dentro uno slot il contenuto è contenuto: la regola «una property è la garanzia, il nome è la
+> rete» qui è applicata da Figma. Le property, invece, si cancellano senza storie e le
+> referenze cadono con loro.
+
+**Il censimento che autorizza uno slot conta le FIRME di contenuto, non le istanze.** Su
+`Card/service`: dieci card, cinque col riepilogo, **cinque firme distinte** (uno o due
+`.form-group`, testi diversi). La forma a property costringeva a tenere un secondo campo
+nascosto e ad accenderlo con un booleano — la macchina di segnaposto nascosti già criticata su
+`button-group`. Tolte cinque property (9 → 6).
+
+**Tre trappole dell'autorazione, tutte pagate.** Il primo `append` che materializza lo slot
+**deve stare da solo nella sua chiamata** (era già scritto qui, e l'ho saltato tre volte);
+**`findOne` non vede il nodo SLOT su due card su dieci** e in modo intermittente — non è la
+regola nota su `findAll`, qui sfugge lo slot stesso, e la ricorsione esplicita lo trova su
+tutte; e **una camminata che parte da una page non caricata restituisce `children` parziali**,
+per cui la stessa identica funzione trova la riga in una chiamata e no in quella dopo.
+
+> **Indicizzare una riga per posizione è la scrittura più fragile che ci sia.** Tre card di xs
+> hanno ricevuto il contenuto di un'altra: ogni chiamata aveva riportato successo e il testo
+> scritto era giusto — **sbagliato era il bersaglio**. Si indirizza per una chiave stabile (qui
+> il titolo) e si verifica con una tabella `chiave → atteso`, mai con l'ordine dei figli.
+
+**Il cancello**: 200 altezze **identiche alla cifra**, 549.076,6789 prima e dopo, con le 40
+card al valore del kit e zero divergenze di contenuto. *Un cambio di carrier si verifica dal
+fatto che NON muove niente* — ed è nello stesso giro che è venuto fuori un difetto di contenuto
+che nessuna altezza vedeva: il modello a property portava «Saldo totale» e «Linea fibra» dove
+il kit dà **«Saldo»** e **«Linea»**.

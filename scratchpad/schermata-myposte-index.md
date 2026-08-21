@@ -256,7 +256,71 @@ delta di pagina a tutte e quattro le bande. I residui per blocco:
 | Aiutaci a migliorare | **0** | **0** | **0** | **0** |
 | Profilo finanziario | +60 | +140 | +20 | +20 |
 
-## 9. Le voci nominate per il prossimo giro
+## 9. Il corpo del box a SLOT — e la regola che avevo scritto era sbagliata per una terza ragione
+
+Ripreso su richiesta dell'utente. Il primo giro aveva abbandonato lo slot con questa nota:
+«uno SLOT non hugga il proprio contenuto, `layoutSizingVertical = 'HUG'` viene rifiutato».
+L'ipotesi nuova era che fosse il no-op sui nodi invisibili scoperto oggi. **Erano sbagliate
+tutte e due.**
+
+> **L'esperimento controllato ha smentito me due volte.** Con lo slot VISIBILE l'errore c'è
+> lo stesso, ed è esplicito: *«HUG can only be set on auto-layout frames or text children of
+> auto-layout frames»*. Ma nel file esistono slot che leggono `sizV: HUG` — quello di
+> `button-group`. La causa vera stava già scritta in `CLAUDE.md` due righe più in là:
+> **`createSlot()` restituisce un nodo senza auto-layout**. Dato il `layoutMode`, lo slot
+> hugga e il componente lo segue (200 → 57,64 → 95,64 con due figli e gap 8). *Il messaggio
+> d'errore diceva la verità e io ci avevo letto una proprietà degli SLOT che non esiste.*
+
+Convertito: il `box-rack` resta il nodo che **dipinge** (fill, raggio 16, padding 16) e i campi
+diventano lo SLOT **`Campi`** col gap 8 di `.row.gx-2`. Via cinque property — `has second
+field`, `label 1`, `valore 1`, `label 2`, `valore 2`: **da 9 a 6**. `has summary` resta, perché
+è una presenza, non contenuto.
+
+> **Il doppio carrier non è un errore di stile: Figma lo VIETA.** Volevo togliere a mano i
+> `componentPropertyReferences` dai testi finiti nello slot e la scrittura si è rifiutata —
+> *«Cannot set component property references on slot sublayer»*. È la regola «una property è la
+> garanzia, il nome è la rete» applicata dal motore: dentro uno slot il contenuto è contenuto, e
+> basta. (Le property si cancellano invece senza storie, e le referenze cadono con loro.)
+
+**Il censimento che autorizza lo slot** non conta le istanze, conta le **firme di contenuto**:
+dieci card, **cinque** boxate, con **cinque firme distinte** (uno o due `.form-group`, testi
+diversi). La forma a property costringeva a tenere un secondo campo nascosto e ad accenderlo con
+un booleano — la macchina di segnaposto nascosti già criticata su `button-group`.
+
+### Il prezzo, e le tre trappole dell'autorazione
+
+Venti card da riautorare (5 boxate × 4 bande), e la sequenza **non si lascia raggruppare**:
+
+1. **il primo `append` che materializza lo slot deve stare DA SOLO nella sua chiamata** — era
+   già scritto nel file e l'ho saltato, pagandolo tre volte; la rimozione dell'ereditato viene
+   dopo, in una chiamata successiva;
+2. **`findOne` non vede lo SLOT su due card su dieci** e lo vede sulle altre otto. Non è la
+   regola nota «`findAll` non attraversa gli SLOT»: qui a sfuggire è il **nodo slot stesso**, e
+   in modo intermittente. La ricorsione esplicita lo trova su tutte e dieci;
+3. **una camminata che parte da una page non caricata restituisce `children` parziali.** Senza
+   `await page.loadAsync()` la stessa identica funzione trovava la riga in una chiamata e no in
+   quella dopo — e questa è la trappola che è costata di più (sotto).
+
+> **Indicizzare una riga per posizione è la scrittura più fragile che ci sia.** Su xs tre card
+> hanno ricevuto il contenuto sbagliato — «Conti» si è preso Spid/PEC, «Carte Postepay» e
+> «Servizi al cittadino» sono rimaste al default — perché `riga.children[i]` non puntava a ciò
+> che credevo. Ogni singola chiamata aveva riportato successo, e il contenuto scritto era
+> giusto: **sbagliato era il bersaglio**. Rifatto indirizzando la card per **titolo**, che è
+> l'unica chiave stabile, e verificato con una tabella `titolo → contenuto atteso` invece che
+> con l'ordine.
+
+**Correzione di contenuto trovata per strada**: il modello a property portava «Saldo totale» e
+«Linea fibra» dove il kit dà **«Saldo»** e **«Linea»** — sbagliato su tre card × quattro bande,
+e invisibile a qualunque misura di altezza.
+
+### Il cancello
+
+**Le 200 altezze sono identiche alla cifra prima e dopo: 549.076,6789.** Le 40 card rendono
+214 · 214 · 238 · 214 · 214 · 114×5 a xs e 294 da sm, i box 88 · 88 · 112 · 88 · 88 a xs e
+88 · 88 · 136 · 88 · 88 da sm, e una tabella `titolo → contenuto` riporta **zero divergenze**
+su tutte e quattro le bande. *Un cambio di carrier si verifica dal fatto che NON muove niente.*
+
+## 10. Le voci nominate per il prossimo giro
 
 - **«In evidenza» (−13 / +170 / −45 / −23)** è il terzo carosello della pagina
   (`slick-h-scroll-item-double-optdevice-fullspace`): **tre** slide larghe 414 · 744 · 482 · 582
