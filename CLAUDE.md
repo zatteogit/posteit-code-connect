@@ -3864,3 +3864,92 @@ pagine. L'asset va sulla **main della slide**, col file per banda che il kit sce
 > nativamente **580×470** come `content-abstract-01`: il kit lo usa da 768 **fino a 1199** e lo
 > rende a 499,78×405 a sm e a 580×470 a md. Chi mappa il suffisso `-sm-` su «l'asset piccolo»
 > sbaglia banda e misura insieme.
+
+## `scheda-default` chiusa a Σ 0,06 (21/08) — sei difetti, zero pixel di altezza
+
+Ventottesima schermata: **16253,98 · 11083,69 · 10611,78 · 10557,60**, il kit al pixel; blocchi
+8×8 da **12,11 / 8,83 / 8,54 / 7,36 %** a **10,67 / 8,45 / 8,32 / 7,25 %**. Dettaglio in
+[`scratchpad/schermata-scheda-default.md`](scratchpad/schermata-scheda-default.md). Il fatto
+che tiene insieme il giro: **il cancello delle 200 altezze è rimasto fermo alla cifra
+(539.215,4912) dopo ognuno dei sei interventi.** Nessuno dei difetti era visibile a una misura
+di geometria, e tutti e sei sono stati nominati dal confronto affiancato — è la direttiva
+dell'utente del 19/08 in forma quantitativa.
+
+> **«Testo diverso» e «testo spostato di un pixel» si distinguono meccanicamente.** Per ogni
+> regione accesa si cerca lo scostamento `(dx,dy)` che minimizza la differenza
+> (`scratchpad/tmp/shift.py`): se esiste un `dy = ±1` che la dimezza è rasterizzazione; se
+> nessuno la abbassa è contenuto; e se il `dx` che minimizza **cambia riga per riga**, è un
+> **allineamento** (testo centrato letto come allineato a sinistra), non un margine. Delle otto
+> regioni in cima al diff a lg, sei erano `dy=+1` e due erano link non stilati.
+
+**Fatti del kit da non ri-derivare.**
+- **`.box-messages` non ha ombra, in nessuna delle sue forme.** Il blocco `box-shadow` di
+  `.box-messages-small` è **commentato** (`core.css:11402-11409`) e la regola base non ne
+  dichiara nessuna: `box-shadow: none` su tutte e cinque le pagine del kit che la usano
+  (`scheda-default`, `form-01`, `vol-01`, `posteid`, `conti`) × 4 bande. È la **terza eccezione**
+  alla ricetta della superficie, dopo la tabella (`border-collapse`) e i controlli `text-field/*`:
+  un pannello che dipinge fondo e raggio **senza elevazione**. E `-small` vince su `box-info|
+  warning|danger|success` per ordine di sorgente, quindi lo `state` cambia **solo l'icona**.
+- **`.content-multiwrap.content-multiwrap-pattern` ha un PAIO di onde**, `::before` del primo
+  `.content-wrap` e `::after` dell'ultimo (`core.css:8157-8194`): 28 alte, larghe quanto la banda,
+  `bg-pattern-content-0N-cyan.png` (3300×**100**) a grandezza naturale, `50% 0%` e `50% 100%`.
+  **Nessuna varianza di banda, e a xs il kit NON le spegne** — a differenza di
+  `#content-abstract.concept-app.content-pattern` (asset 3300×**800**, alta 120, spenta a xs).
+  Undici blocchi su dieci pagine: `home` (pattern-02), `scheda-default` ×2, `a01`–`a06`,
+  `myposte/index`, `bacheca-messaggio`.
+- **`.main-pills-showcase` centra il corpo a xs**: `.box-editable-area` e `.btn-container` sono
+  `center` sotto 768 e `start` da sm (`core.css:13383`). Vale sulle due sole pagine che hanno la
+  pillola (`scheda-default` ×2, `brand` ×1).
+- **`.price-detail` rimpicciolisce a xs**: `.price-value` **36**/34 e `.price-supvalue` ·
+  `.price-currency` **20**/26, contro 40/34 e 24/26 da sm (`core.css:13128-13146`). Le interlinee
+  non variano. La rampa di `.abstract-cart` è **un'altra** (20/26 su tutto a xs *e* sm,
+  `:6738`/`:6761`) e non condivide i token.
+- **I link inline del corpo sono `#0047BB` + `underline`, peso 400**, stesso corpo del paragrafo.
+  In Figma si scrivono come **intervalli** (`setRangeFills` + `setRangeTextDecoration`) col paint
+  ri-legato a **`color/interaction/default/label/enabled`**.
+
+> **Prima di modellare un ruolo, chiedi chi lo porta già — e guarda se i precedenti concordano.**
+> Il file aveva due link inline fatti bene, in **due modi diversi**: uno col blu letterale, uno
+> legato al semantico. L'incoerenza fra fratelli dice quale dei due è il modello senza bisogno
+> del kit — è il legato, perché è l'unico che sopravvive a un cambio di palette.
+
+> **La scatola di un asset e il suo inchiostro sono due cose diverse, e il kit misura il
+> secondo.** Due difetti dello stesso stampo in un giro: l'illustrazione `ico-cloud-lettera` era
+> un COMPONENT 160×160 come il suo `viewBox` — scatola giusta — col vettore dentro **stirato del
+> 3,8 %** (158,3 contro i 152,46 che `getBBox()` sul `<g>` dell'SVG dichiara al centesimo); e il
+> marchio del piede era scalato sulla **scatola** della main remota (148×20) invece che sul suo
+> inchiostro (146,66×18,99), col risultato di renderne 117 dove il PNG del kit — 128×16 **con 2px
+> trasparenti per lato** — ne rende 124. *Nessun censimento dimensionale trova questa classe: la
+> scatola è quella giusta.*
+
+> **Una misura guidata dal LAYOUT propaga alle istanze; una scritta con `resize()` su un'istanza
+> annidata dentro un componente no.** Sul marchio del piede: quattro varianti su sei si sono
+> corrette dando al `wrap-logo` il padding che lascia esattamente la misura voluta e mettendo
+> l'istanza a `FILL`; le due col wrap **fluido** (marchio centrato) non si lasciano correggere —
+> `resize()` propaga la **scatola** e non la **vernice** (l'istanza legge 125,13 e il render dà
+> 117), `FILL` + `maxWidth` idem, e un box fisso interposto funziona sulla main ma fa **crescere
+> di 0,85 due schermate chiuse**. Riportate indietro; voce aperta con la misura. *Quando una
+> scrittura sulla main arriva all'istanza come scatola ma non come resa, il carrier sbagliato è
+> la resize.*
+
+> **Il cancello delle 200 altezze non dice solo «non è cambiato niente»: la sua cifra decimale
+> dice CHI si è mosso.** Un delta di **+1,7019** su 539.215 ha nominato in un colpo
+> `cerca-mappa` e `cerca-risultati-luoghi` — `+0,85 × 2`, cioè esattamente l'altezza in più del
+> marchio, sulle due schermate chiuse che usano la variante toccata.
+
+> ⚠ **`absoluteRenderBounds` di un vettore dentro un'istanza scalata è inaffidabile**, e non si
+> sblocca: resta al valore vecchio dopo `visible` off/on, dopo `resetOverrides()`, dopo
+> `swapComponent` sulla stessa main e dopo un `resize` (che su un'istanza appartenente alla
+> struttura interna di un'altra istanza è un **no-op silenzioso**). Il giudice è il raster.
+
+> ⚠ **E il raster di `get_screenshot` può essere in cache anche con `image_url` diverso**:
+> verificato con due md5 identici su due URL diversi. Quando conta, si rasterizza il nodo al
+> momento (`await node.screenshot()`) oppure si misura il nodo. *Un diff che non si muove non
+> prova che il file non si sia mosso: prova che il PNG è lo stesso.*
+
+⚠ **Aperte da questo giro.** Il marchio del piede a **xs** è 117 contro 124 su tutte e 50 le
+pagine. E `home` è l'undicesima pagina con `.content-multiwrap-pattern` ma **non ha preso
+l'onda**, perché il suo `content-main` non porta i `component/main/multiwrap/*`: la fascia
+azzurra occupa tutti i 592 dove il kit ne dà **530** (29 di bianco sopra, 33 sotto), col totale
+che torna perché il contenuto interno è 62 più alto. Due errori che si annullano, su una
+schermata dichiarata chiusa.
