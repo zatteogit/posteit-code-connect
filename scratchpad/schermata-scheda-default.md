@@ -202,3 +202,29 @@ DOM su **sei pagine** (`scheda-default`, `a01`, `a06`, `b01`, `gamma`, `cerca-ri
 Corretti i due `font-size` al solo modo xs. **200 altezze ferme alla cifra** (le interlinee non
 cambiano, e la riga è una sola), larghezze rese **70 · 40 · 14** a xs contro le **68,86 · 43,88
 · 13,59** del kit. Diff a blocchi a xs **11,23 % → 11,19 %**.
+
+## L'illustrazione: la scatola era giusta e l'inchiostro no
+
+Quattro delle sei regioni in cima al diff a xs erano la stessa illustrazione ripetuta
+(`ico-cloud-lettera`, le card reactive). La **scatola** combaciava al pixel — `picture-wrap`
+390, istanza 160×160 a `dx = 115`, cioè centrata come nel kit — e a divergere era
+**l'inchiostro**: il gruppo vettoriale dentro il componente misurava `158,3 × 148` a `(3,85, 6)`
+dove l'SVG del kit dichiara `152,46 × 147,4` a `(4, 6)`.
+
+Il valore giusto non si stima: `getBBox()` sul `<g>` dell'SVG, letto in Chromium, lo dà al
+centesimo. Portati i due gruppi (`ico-cloud-lettera` e `ico-cloud-raccomandata`, entrambi
+COMPONENT della page `Asset`) a quella scatola. Verifica **empirica** sul render, che è il
+giudice: l'inchiostro dell'illustrazione sulla pagina è ora `x 131..275, y 10038..10184` — la
+**stessa identica** bbox del kit. Diff a blocchi a xs **11,19 % → 10,66 %**, 200 altezze ferme.
+
+> **Un'importazione SVG può stirare il disegno senza sbagliare la scatola.** Il componente era
+> 160×160 come il `viewBox`, e ogni censimento dimensionale lo dava per giusto; a essere
+> deformato era il contenuto, del 3,8 % in orizzontale. È il gemello del difetto di `landing`
+> («il bounding box di un gruppo vettoriale non è il suo inchiostro»), visto dall'altro lato:
+> lì la scatola era sbagliata e l'inchiostro andava trovato per interpolazione, qui la scatola
+> era giusta e l'inchiostro **è dichiarato dal file**.
+
+> **`x` e `y` di un nodo sono RELATIVE al genitore, e `absoluteBoundingBox` no.** Scrivendo
+> `g.x = bb.x + spec.x` con `bb` assoluto ho spedito i due gruppi a `dx 505` e `dy 9463`. Non è
+> un errore di calcolo: è aver letto in un sistema di coordinate e scritto nell'altro. Si
+> riconosce subito perché il numero è assurdo — ed è l'unica ragione per cui non è costato nulla.
