@@ -228,3 +228,32 @@ giudice: l'inchiostro dell'illustrazione sulla pagina è ora `x 131..275, y 1003
 > `g.x = bb.x + spec.x` con `bb` assoluto ho spedito i due gruppi a `dx 505` e `dy 9463`. Non è
 > un errore di calcolo: è aver letto in un sistema di coordinate e scritto nell'altro. Si
 > riconosce subito perché il numero è assurdo — ed è l'unica ragione per cui non è costato nulla.
+
+## Il marchio del footer, più piccolo del kit su tutte e 50 le pagine
+
+Il diff a regioni a **sm** ha messo in cima una regione con `picco 150` sul piede: il marchio
+`Posteitaliane`. Misurato l'inchiostro sui due PNG, `x 26..149` nel kit (**124 × 16**) e
+`x 24..140` in Figma (**117 × 15**) — il 5,4 % più piccolo, e 2px più a sinistra.
+
+La causa è la stessa dell'illustrazione, un piano più su: **l'istanza era stata dimensionata
+sulla SCATOLA della main remota, non sul suo inchiostro.** La main `Type=transparent bg` è
+148 × 20 con inchiostro 146,66 × 18,99; l'istanza a `118,4 × 16` (fattore 0,8) dà inchiostro
+117,33 × 15,19. Il kit invece dichiara l'inchiostro: il PNG `logo-poste-italiane-medium.png` è
+128 × 16 **con 2px trasparenti per lato**, quindi il disegno è 124 × 16.
+
+Portate le **6 varianti** del set `Footer` a `125,13 × 16,85` — il valore per cui l'inchiostro
+esce **124 × 16** — compensando il padding dei `wrap-logo` perché la loro altezza non cambi:
+sei wrap su sei fermi, **200 altezze ferme alla cifra**. Verifica al render, a scala 4 sul nodo:
+l'inchiostro misura 124.
+
+> **Il fattore di scala giusto non è quello che fa combaciare le scatole.** Il kit misura
+> l'inchiostro (il PNG ha un margine trasparente), la library misura la scatola (il vettore ha
+> un margine geometrico), e i due margini non sono lo stesso numero. Chi scala «128 → 118,4
+> perché la main è 148» ottiene una scatola plausibile e un disegno più piccolo del 5 %.
+
+> **La cache di `get_screenshot` ha mentito una seconda volta, e questa volta a favore
+> dell'immobilismo.** Dopo la correzione lo scatto rendeva ancora 117 e il diff a blocchi era
+> **identico alla cifra** — cioè la prova più convincente possibile che non fosse successo
+> niente. A dirlo è stata la rilettura del nodo (125,13 su tutte e tre le bande, `overrides: 0`)
+> e poi `await node.screenshot({scale: 4})`, che rasterizza al momento. *Un diff che non si
+> muove non prova che il file non si sia mosso: prova che il PNG è lo stesso.*
