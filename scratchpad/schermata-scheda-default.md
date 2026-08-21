@@ -1,4 +1,4 @@
-# `scheda-default` — aperta il 21/08
+# `scheda-default` — chiusa il 21/08 a Σ 0,06
 
 La pagina più grande del file (16.254 a xs, 19 blocchi) e mai aperta prima. Come `brand`,
 **tutti i blocchi sono già a delta zero**:
@@ -285,3 +285,29 @@ piede è 117 dove il kit dà 124, su tutte le 50 pagine.
 > non serve solo a dire «non è cambiato niente»: la sua cifra decimale dice *quali due pagine* si
 > sono mosse e di quanto — qui `+0,85 × 2`, cioè esattamente l'altezza in più del marchio, su
 > due delle tre pagine che usano la variante `pubblica xs`.
+
+## Chiusura
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| altezza | 16253,98 | 11083,69 | 10611,78 | 10557,60 |
+| kit | 16253,94 | 11083,69 | 10611,78 | 10557,59 |
+| Δ | +0,05 | +0 | −0 | +0 |
+| blocchi 8×8 | **12,11 → 10,67 %** | **8,83 → 8,45 %** | **8,54 → 8,32 %** | **7,36 → 7,25 %** |
+
+**Σ\|Δ\| 0,06**, cioè il kit al pixel su tutte e quattro le bande. Cancello delle 200 altezze
+fermo alla cifra (539.215,4912) dopo ognuno dei sei interventi — che è il fatto centrale di
+questo giro: **nessuno dei difetti trovati muoveva un pixel di altezza**, e nessuno sarebbe stato
+trovato da una misura di geometria.
+
+Residui dichiarati, tutti misurati:
+1. **Antialiasing del testo**, che su una pagina lunga 16.000px domina il diff a blocchi. Il
+   discriminante è meccanico: per ogni regione si cerca lo scostamento che minimizza la
+   differenza — se esiste un `dy = ±1` che la dimezza è rasterizzazione, se nessuno la abbassa è
+   contenuto.
+2. **±2px sui paragrafi centrati** della pillola showcase: a scatola identica, Figma e Chromium
+   centrano una riga in punti che distano fino a 2px, e lo scostamento **cambia riga per riga**.
+3. **Il marchio del piede a xs**, 117 contro 124 (v. sopra: la correzione non propaga, ed è una
+   voce di sistema, non di questa schermata).
+4. **La foto della pillola showcase a md**, che differisce di ~2px nel crop interno a scatola
+   uguale (regione larga e tenue, `picco 44`).
