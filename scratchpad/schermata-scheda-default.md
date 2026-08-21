@@ -115,3 +115,60 @@ non ne dichiara nessuna. Tolto lo stile `elevation/responsive` dalle 4 varianti 
 ⚠ Aperta di passaggio: il kit dà **due** `.box-messages.box-messages-small` a `posteid`, e in
 Figma quella schermata ne ha **zero istanze**. Non è di questo giro — `posteid` non è aperta —
 ma il numero c'è.
+
+## L'onda che mancava a dieci pagine (21/08)
+
+Il confronto delle fasce ha nominato una seconda banda: dove il kit sfuma il blocco azzurro
+nel bianco con un'**onda**, Figma taglia dritto. È il paio di pseudo-elementi di
+`.content-multiwrap.content-multiwrap-pattern` (`core.css:8157-8194`), e in Figma **non
+esisteva affatto**.
+
+> **Prima di riusare una famiglia, chiedi quale REGOLA CSS la produce.** `.atom/content-pattern`
+> c'era già e sembrava la stessa cosa: è un'altra regola
+> (`#content-abstract.concept-app.content-pattern::after`), un altro asset
+> (`bg-pattern-cyan-0N.png`, 3300×**800**, contro `bg-pattern-content-0N-cyan.png`, 3300×**100**)
+> e un'altra altezza (**120** contro **28**). E c'è una differenza di forma che decide gli assi:
+> quella è un pezzo solo sotto la fascia, questa è un **paio** — sopra e sotto il blocco.
+
+Costruito **`.atom/content-multiwrap-pattern`** (`15136:5866`, page Section), assi
+`pattern` (01 · 02) × `bordo` (top · bottom) = 4 varianti, con la costruzione già collaudata su
+`.atom/content-pattern/reverse`: box alto 28 che ritaglia, dentro il PNG a grandezza naturale
+col vincolo **CENTER** in orizzontale (che *è* `background-position: center`) e MIN/MAX in
+verticale (che è `top` / `bottom`).
+
+Misura dal DOM su `scheda-default` a 414·768·1024·1334: **nessuna varianza di banda** — 28 di
+altezza, larghi quanto la banda, `50% 0%` e `50% 100%`, `background-size: auto`, sempre. A
+differenza di `.atom/content-pattern`, a xs il kit **non** li spegne.
+
+Posate **88 istanze** — 11 blocchi × 2 onde × 4 bande — su `scheda-default` (×2), `a01`–`a06`,
+`myposte-index`, `bacheca-messaggio`, in `layoutPositioning: ABSOLUTE` dentro lo slot `Wrap`,
+con vincolo verticale MIN (`y = 0`) e MAX (`y = altezzaSlot − 32`). **200 altezze ferme alla
+cifra**: sono fuori flusso per costruzione, ed è esattamente il motivo per cui la loro assenza
+è sopravvissuta a ogni cancello numerico da agosto.
+
+> ⚠ **`home` è l'undicesima pagina e non ha preso l'onda, perché il suo blocco non è
+> modellato.** Il suo `content-main` non porta i `component/main/multiwrap/*` e la fascia
+> azzurra occupa **tutti i 592** dove il kit ne dà **530** (29 di bianco sopra, 33 sotto). Il
+> totale del blocco torna lo stesso — 592 in entrambi — perché il contenuto interno è 62 più
+> alto: due errori che si annullano. Le onde lì cadrebbero **dentro** l'azzurro, quindi la voce
+> resta aperta con la misura, e l'onda si posa dopo. `home` è dichiarata chiusa a Σ 0,06.
+
+## Le pillole showcase: centrate a xs, e non era il titolo
+
+Il diff a **regioni** a xs ha messo in cima otto righe di testo con uno scostamento orizzontale
+che **cambia riga per riga** (dx −7, −3, −3): la firma di un testo *centrato* letto come
+allineato a sinistra, non di un margine sbagliato.
+
+`core.css:13383`, dentro `@media (max-width: 767px)`:
+`.main-pills.main-pills-showcase .box-editable-area, … .btn-container { text-align: center }`.
+Misurato su entrambe le pagine che hanno la pillola (`scheda-default` ×2, `brand` ×1) alle
+quattro bande: **center a xs, start da sm**, senza eccezioni.
+
+In Figma il **titolo** era già centrato — lo copre la regola `.main-pills h2` già nota — ma gli
+**8 paragrafi** erano a sinistra a xs, e il **`btn-container` era centrato a tutte e quattro le
+bande**. Corretti entrambi i versi. 200 altezze ferme.
+
+> **Una regola che centra un blocco intero non si vede dove il blocco ha un elemento solo.** Il
+> titolo era giusto per un'altra ragione, e il fatto che *lui* fosse a posto rendeva la pillola
+> plausibile a colpo d'occhio. Il rilevatore che li separa non è l'occhio: è che uno scostamento
+> **costante** è un margine e uno **variabile riga per riga** è un allineamento.
