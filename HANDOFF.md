@@ -217,85 +217,96 @@ ri-censite prima di eseguirle (è la regola scritta). Le due che questo giro toc
 
 ---
 
-## Stato al 20/08 (quattordicesimo giro) — l'ordine, la page, i drawer
+## Stato al 21/08 — PR #41 MERGIATO, e il file ha due autori
 
-**Base**: la page e' tornata a **200 frame** (`menu` e' rientrata), checksum
-**544.790,8527**. Rigenerala **prima di qualunque decisione** — il file Figma ha piu' di un
-autore:
+⚠ **Leggi questo prima di tutto.** Il PR #41 e' stato **mergiato** in `main`, e nello stesso
+periodo un'altra sessione ha mergiato #40, #42 e #43. Il ramo `claude/continua-il-lavoro-z6kqwy`
+e' stato riportato in avanti fino a `main` (fast-forward): **non ci sono commit locali non
+mergiati**. Ogni lavoro nuovo e' un PR nuovo.
+
+**Base rigenerata dal file vivo il 21/08**: **200 frame su 200**, 50 pagine, zero monche,
+checksum **543.296,6788**. Non fidarti di nessun numero scritto prima di questa riga —
+`conti`, `carte`, `scheda-default`, `serv-online-*` e `appuntamenti-home` sono state chiuse
+dall'altra sessione mentre questa lavorava.
 
     tools/gate/dump_altezze.js  incollato in use_figma   →  scratchpad/ciclo-schermate/grezzo/figma.tsv
     python3 tools/gate/monta_altezze.py
     python3 tools/gate/classifica.py --grappolo
 
-⚠ **`--grappolo`, non piu' `--form`.** L'ordine e' cambiato (direttiva 20/08) e sta in
-codice, non in memoria; `tavola_stato.py` lo passa da se' e si rifiuta se non trova le due
-bande. La ragione e le prove in `PIANO-SCHERMATE.md` §«Ordine — per GRAPPOLO».
+> **La prova di merge che regge non e' una sola.** Il webhook diceva `outcome: merged`, ma
+> `git log origin/main | grep '(#41)'` **non trova niente** — perche' questo merge e' un
+> *merge commit* e il numero non finisce nel soggetto. A confermarlo sono state le altre due:
+> `git merge-base --is-ancestor <head> origin/main` (vera qui, falsa su uno squash) e la
+> presenza dei file (`git show origin/main:tools/gate/condivisione.py`). *Una prova scritta
+> contro un solo modo di mergiare vale finche' non cambia la strategia di merge* — e' scritto
+> in CLAUDE.md, e questo giro l'ha ripagato al contrario: li' aveva fallito l'antenato, qui il
+> numero.
 
-### Che cosa e' stato fatto in questo giro
+### Stato reale: 31 chiuse su 50
 
-**1 · L'ordine di lavoro.** Le aperte non sono casi indipendenti: `tools/gate/condivisione.py`
-misura la condivisione sugli include SSI del `main` e `classifica.py --grappolo` ordina dal
-**mozzo**. `scheda-default` ha **grado 13 su 50**: e' il mozzo, e i due blocchi che gli
-restavano erano proprio quelli condivisi.
+Testa della coda, `classifica.py --grappolo`:
 
-**2 · La page «Pagine di esempio».** Era su cinque file sfalsate, con una sezione a
-**x = −16681** e due **piu' corte del proprio contenuto**. Ora: fila unica a y=0, gutter 200,
-margine 80 su quattro lati, page da (0,0), zero materiale sciolto, zero sbordamenti. Ogni
-pagina e' un **gruppo** delle sue quattro bande (xs → lg) dentro una **colonna** di sezione;
-lo stato sta nel **nome del gruppo**, non piu' in un'etichetta sciolta. **196 frame,
-checksum identico alla cifra**: il riordino non ha mosso un pixel.
-⚠ I confini delle sezioni **non sono un'invenzione**: sono i tredici titoli di
-`index.shtml` («Pagine esemplificative - Poste.it»), ordine del kit compreso — dentro la
-sezione concept e' `a01 a02 a05 a03 a04 a06 · b01 b02 b04 b03 b05`. Avevo prima raggruppato
-per grappolo misurato: **la fedelta' batte la partizione inventata.**
+| Σ | schermata | |
+|---:|---|---|
+| 5002 | `myposte-index` | ● post login |
+| 4723 | `bacheca-messaggio` | ● |
+| 2373 | `gamma` | |
+| 2348 | `posteid` | |
+| 1665 | `assistenza-chiamaci` | |
+| 1530 | `a02` | condivide `cards-comparison-01` con `scheda-default` |
+| 1483 | `hub-scheda` | |
+| 1267 | `profilo` | ● |
+| 762 | `milano-cortina` | |
+| 463 | `hub-indice` | |
+| 338-340 | `a03` `a04` `a05` `a06` `assistenza-recupero-credenziali` | |
+| 12-80 | `b01` `b02` `b03` `menu` | |
 
-**3 · `scheda-default` Σ 132 → 20** (+14 / −2 / −2 / −2), 192 bande ferme. Chiusi il blocco 0
-(hero) e il blocco 1 (avviso), e ricostruito il blocco 9 (le 11 card comparison).
+### Che cosa ha lasciato questa sessione (tutto gia' su `main`)
 
-**4 · I drawer.** Il kit ne ha **cinque**: quattro `.side-offcanvas` piu' il `drilldown-menu`.
-Nascono **chiusi su tutte e 50 le pagine**, quindi nessuna misura statica li vede.
-`sonda_dom.mjs` ha ora **`--js=<espressione>`** per accendere uno stato dinamico prima di
-misurare. `Offcanvas/Default` passa da 2 a **4 varianti**; nasce
+**1 · L'ordine di lavoro e' per GRAPPOLO, dal mozzo.** `tools/gate/condivisione.py` misura la
+condivisione sugli include SSI del `main`; `classifica.py --grappolo` ordina. `tavola_stato.py`
+passa il flag da se' e si rifiuta se non trova le bande. Ragione e limiti in
+`PIANO-SCHERMATE.md` §«Ordine — per GRAPPOLO».
+
+**2 · La page «Pagine di esempio» e' in fila unica**: y=0, gutter 200, margine 80 sui quattro
+lati, page da (0,0), zero materiale sciolto, zero sbordamenti. Ogni pagina e' un **gruppo**
+delle sue quattro bande dentro una **colonna** di sezione; lo stato sta nel nome del gruppo.
+I confini delle sezioni sono i **tredici titoli di `index.shtml`**, ordine del kit compreso.
+
+**3 · I drawer.** `sonda_dom.mjs --js=<espressione>` accende uno stato dinamico prima di
+misurare. `Offcanvas/Default` ha ora **4 varianti** (aggiunte `sites` e `bacheca`), con il
+**menu a pannelli** completo dei due livelli e del `back-side-panel`; nasce
 `.atom/menu-navigazione/item`; assemblata la composita `drilldown/menu`.
 
-**5 · `menu` costruita** — ed **era `b01`**: stesso `main` a meno di tre righe che non
-rendono, stesse altezze del kit alle quattro bande. Il drilldown e' un **velo assoluto**
-(`position: fixed`, scrim `rgba(0,0,0,.5)`) che non contribuisce all'altezza. La sua riga
-portava **Σ 508 riportato**; il valore misurato e' **Σ 12**, cioe' il residuo di b01.
+**4 · `menu` costruita** — ed **era `b01`** (stesso `main`, stesse altezze del kit): il
+drilldown e' un velo assoluto che non contribuisce all'altezza. La page e' tornata a **200
+frame**, `ATTESI` e `FUORI_PAGE` aggiornati.
 
-**6 · Due censimenti nuovi**, da usare come materiale, non da rifare:
-`scratchpad/dls-kit.md` (la classificazione del kit, 34 elementi nominati dall'autore) e
-`scratchpad/censimento-stati-nascosti.md` (509 righe: stati chiusi di default e stati
-d'interazione, misurati).
+**5 · Due censimenti nuovi**: `scratchpad/dls-kit.md` (34 elementi nominati dal kit nel box
+«Design language system») e `scratchpad/censimento-stati-nascosti.md` (509 righe: stati chiusi
+di default e stati d'interazione, misurati).
 
-### Quel che resta, in ordine
+### Quel che resta
 
 | # | lavoro | dove |
 |---|---|---|
-| 1 | **finire `scheda-default`** (Σ 20): residuo card comparison −2 sm·md·lg / +6 xs, e i due blocchi campagna a +4,01 a xs | `scratchpad/schermata-scheda-default.md` §16 |
-| 2 | **`serv-online-pagamenti`** (Σ 860) e **`-spedizioni`** (Σ 1230): condividono `campaign-alfa-01/02` e `accordion-more` con `scheda-default` | grappolo, subito dopo il mozzo |
-| 3 | **il contenuto dei tre strati del drilldown** (titoli fatti, voci no) | `scratchpad/drawer-kit.md` |
-| 4 | **cancello visivo su `premium` e `conti`**, che sono `✅⚠` — chiuse sui numeri col gate **ereditato** dalla gemella | `tavola_stato.SENZA_GATE` |
-| 5 | **join DLS ⇄ Figma**: due nomi in ogni descrizione (quello della vetrina e l'ancora di codice) | `scratchpad/dls-kit.md` |
-| 6 | gli stati nascosti che valgono di piu': accordion chiusi (**325 pannelli**), tab non attive (**45 su 51**), skip link (**151**) | `scratchpad/censimento-stati-nascosti.md` |
+| 1 | scendere il grappolo dalla testa: `myposte-index`, `bacheca-messaggio`, `gamma`… | `classifica.py --grappolo` |
+| 2 | **il contenuto dei tre strati del drilldown** (titoli fatti, voci no) | `scratchpad/drawer-kit.md` |
+| 3 | **cancello visivo su `premium` e `conti`**: `✅⚠`, gate **ereditato** dalla gemella | `tavola_stato.SENZA_GATE` |
+| 4 | **join DLS ⇄ Figma**: due nomi in ogni descrizione | `scratchpad/dls-kit.md` |
+| 5 | stati nascosti che pesano: accordion chiusi (**325**), tab non attive (**45 su 51**), skip link (**151**) | `scratchpad/censimento-stati-nascosti.md` |
 
 ### Voci aperte, misurate, da non ri-misurare
 
-1. **`banner-campagna` porta `paddingBottom: 4` sul nodo `panel` della main**, cioe' il
-   `margin-bottom: 4` di `.slick-list`. Nel kit quel margine esiste **solo dove slick e'
-   inizializzato** e da sm se lo mangia il `max-height: 362`: costa **+4,01 a xs** sui tre
-   blocchi campagna. Il carrier giusto e' un nodo gated da `has carousel` sulla variante xs
-   — ma la main e' condivisa da 8 pagine fra cui `landing` e `premium`, che sono **chiuse**:
-   va fatto misurando anche loro.
-2. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`, che
+1. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`, che
    `overriddenFields` non elenca.
-3. Le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad altezza
+2. Le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad altezza
    congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`, `hub-indice` a +2.
-4. **Difetti del kit da segnalare, non da modellare**: le funzioni che aprono il livello 1
-   del menu a pannelli sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su
-   31 pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento
-   esiste su **una sola**; `#overlay` (`#1A1C1E @ .5`) e `.modal-backdrop` (`#000000 @ .5`)
-   sono due scrim diversi per lo stesso ruolo allo stesso z-index.
+3. **Difetti del kit da segnalare, non da modellare**: le funzioni che aprono il livello 1 del
+   menu a pannelli sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su 31
+   pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento esiste
+   su **una sola**; `#overlay` (`#1A1C1E @ .5`) e `.modal-backdrop` (`#000000 @ .5`) sono due
+   scrim diversi per lo stesso ruolo allo stesso z-index.
 
 ## Stato al 19/08 (dodicesimo giro) — `brand` da Σ 14 077 a Σ 0,06
 
