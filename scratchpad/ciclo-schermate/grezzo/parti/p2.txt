@@ -1,0 +1,50 @@
+assistenza-home\tmd\t1024\t4092.1001
+assistenza-chiamaci\tmd\t1024\t2833
+assistenza-recupero-credenziali\tmd\t1024\t1060
+cerca\tmd\t1024\t1730
+cerca-mappa\tmd\t1024\t1775
+cerca-mappa-risultati\tmd\t1024\t1650
+cerca-risultati\tmd\t1024\t2970
+cerca-risultati-luoghi\tmd\t1024\t1855
+cerca-spedizioni\tmd\t1024\t4423.5498
+gamma · Gamma prodotto\tmd\t1024\t4084
+appuntamenti-home\tmd\t1024\t1188.55
+home · Homepage\tmd\t1024\t5569.6924
+banner · Homepage con banner\tmd\t1024\t866
+menu · Menu (drilldown aperto)\tmd\t1024\t1000
+hub-indice\tmd\t1024\t1774.7
+hub-scheda\tmd\t1024\t2946
+landing\tmd\t1024\t6341
+premium\tmd\t1024\t6761
+posteid\tmd\t1024\t781
+milano-cortina\tmd\t1024\t1473
+index · MyPoste (area clienti)\tmd\t1024\t2833.6399
+profilo · Il tuo profilo\tmd\t1024\t1528
+bacheca · Bacheca\tmd\t1024\t985
+bacheca-messaggio · Messaggio\tmd\t1024\t686
+bpol/conti · Conti\tmd\t1024\t2289.25
+bpol/carte · Carte\tmd\t1024\t2377.25
+brand · Pagina Brand\tmd\t1024\t5617.25
+a01 · Concept A (Elenco)\tmd\t1024\t2025.1875
+a02 · Concept A (Elenco, no prezzo)\tmd\t1024\t1897.1875
+a05 · Concept A (Boxed)\tmd\t1024\t1879.1875
+a03 · Concept A (Tabella)\tmd\t1024\t1964.1875
+a04 · Concept A (Base)\tmd\t1024\t1753.1875
+a06 · Concept A (Promo)\tmd\t1024\t1945.1875
+b01 · Concept B (Elenco)\tmd\t1024\t1979.1875
+b02 · Concept B (Elenco, no prezzo)\tmd\t1024\t1955.1875
+b04 · Concept B (Boxed)\tmd\t1024\t1919.1875
+b03 · Concept B (Tabella)\tmd\t1024\t1978.1875
+b05 · Concept B (Base)\tmd\t1024\t1919.1875
+scheda-default · Scheda prodotto\tmd\t1024\t10611.7773
+approfondimento · Approfondimento\tmd\t1024\t2297.1875
+documentale · Documentale\tmd\t1024\t1824.2
+glossario · Glossario\tmd\t1024\t1781.1875
+login\tmd\t1024\t1309
+serv-online-pagamenti\tmd\t1024\t3066
+serv-online-spedizioni\tmd\t1024\t3103
+form-01 · Form Funnel\tmd\t1024\t1863.2
+form-privacy · Form Funnel (privacy)\tmd\t1024\t2262
+form-02 · Form Base\tmd\t1024\t939.1875
+form-esito-01 · Form Esito\tmd\t1024\t989
+vol-01 · Vol Accordion\tmd\t1024\t1713
