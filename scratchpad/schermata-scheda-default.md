@@ -311,3 +311,39 @@ Residui dichiarati, tutti misurati:
    voce di sistema, non di questa schermata).
 4. **La foto della pillola showcase a md**, che differisce di ~2px nel crop interno a scatola
    uguale (regione larga e tenue, `picco 44`).
+
+## Il quadratino dell'icona del `box-message` (21/08, rilievo dell'utente)
+
+*«Mi sembra che icona e suo colore di sfondo non coincidono.»* Misurato, ed erano **tre** cose,
+tutte sul quadratino `.icon.icon-small-square` di `box-message/default/small`.
+
+| | kit | Figma prima |
+|---|---|---|
+| fondo, `state=info` | **`#DAE2FF`** (`core.css:11447`) | **`#F2F8FF`** — il ciano di pagina, via `color/feedback/surface/info-light` |
+| fondo, gli altri tre stati | `#FFE9E5` · `#FFF0E5` · `#EFF9EC` | ✅ giusti, e legati ai fratelli `color/feedback/surface/{error,warning,success}` |
+| raggio | `border-radius: 20%` di 32 = **6,4** (`core.css:7898`) | **4** su tutte e quattro |
+| glifo | scatola **24**, inchiostro reso **20** | scatola **19,2**, inchiostro **16** |
+
+> **Tre fratelli su quattro erano giusti, e il quarto sbagliava.** L'incoerenza dentro il set
+> nomina il difetto *e* il token: gli altri tre usano `color/feedback/surface/{error,warning,
+> success}`, quindi quello che manca è `color/feedback/surface/info` — che esiste, vale
+> `#DAE2FF`, e non lo consumava nessuno. Chi aveva scelto `…/info-light` aveva preso un token
+> **plausibile** (è pure «info») col valore della pagina, non quello del messaggio.
+
+> **E il glifo era piccolo per un motivo che non si vede guardando il numero.** La scatola era
+> 19,2 invece di 24 — ma l'inchiostro della libreria è l'83 % della scatola *come nel kit*
+> (16/19,2 e 20/24 sono lo stesso rapporto), quindi portare la scatola a 24 porta l'inchiostro
+> a 20 e chiude il difetto senza toccare l'icona. Il rapporto giusto è la prova che la libreria
+> ha il glifo giusto: a sbagliare era solo la misura in cui era stato messo.
+
+⚠ **E il glifo ha richiesto la stessa leva del marchio del piede**: un `resize()` sull'istanza
+dell'icona ha spostato la **scatola** e non la **vernice** — l'inchiostro è rimasto 16, in alto a
+sinistra invece che centrato. Ha funzionato dare l'**auto-layout** al quadratino (`HORIZONTAL`,
+`CENTER`/`CENTER`, padding 4, 32×32 fisso) con l'icona a `FILL`, cioè far calcolare la misura al
+layout. I 1-2 `VECTOR` residui di ogni variante — spenti, retaggio di quando il glifo non era
+un'istanza — sono passati in `ABSOLUTE` per non entrare nel flusso.
+
+200 altezze ferme alla cifra. Fondo verificato sul render di pagina (quadratino `#DAE2FF`,
+32×32, alla stessa `x,y` del kit); glifo verificato sul render **del nodo**, perché il raster di
+pagina di `get_screenshot` è tornato con **lo stesso md5** su due URL diversi — la cache già
+documentata oggi.
