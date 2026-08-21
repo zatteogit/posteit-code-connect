@@ -47,3 +47,71 @@ La freccia del `<select>` di «Come attivarla», che qui **mancava del tutto** (
 
 Le altre regioni in cima alla classifica sono spostamenti sub-pixel (l'illustrazione del
 wizard, ~4px in orizzontale) e antialiasing di testo: vanno misurate prima di chiamarle difetti.
+
+## I link inline del corpo: 11 nel kit, 2 in Figma (21/08)
+
+Il diff a blocchi a lg ha messo in cima due righe di testo dove il kit rende un **link**
+(blu `#0047BB` + sottolineatura) e Figma un testo corrente nero. Censito il kit
+(`scratchpad/sonda-link-inline.mjs`): **11 link inline del corpo**, tutti `#0047BB` +
+`underline`, peso 400, stesso corpo del paragrafo che li contiene. In Figma erano **2**.
+
+| | kit | Figma prima |
+|---|---|---|
+| `Nuove condizioni economiche` (box-messages) | blu, sottolineato | ✅ ma con blu **letterale** |
+| `non consectetur nibh interdum` | blu, sottolineato | ✅ legato a `color/interaction/default/label/enabled` |
+| gli altri **9** | blu, sottolineato | ❌ nero, senza sottolineatura |
+
+Scritti come **intervalli di testo** (`setRangeFills` + `setRangeTextDecoration`) su 7 nodi
+per banda, col paint **ri-legato** a `color/interaction/default/label/enabled` — che è il
+portatore già usato dall'unico dei due esemplari fatti bene. Verifica in chiamata pulita:
+**11 intervalli blu e sottolineati per banda su tutte e quattro**, e tutti legati (l'unico
+letterale rimasto, quello del `box-messages`, è stato legato nello stesso giro).
+
+**Cancello: 200 altezze, Σ 539.215,4913 — identica alla cifra prima e dopo.**
+
+> **Prima di modellare un ruolo, chiedi chi lo porta già — e guarda se i due precedenti
+> concordano.** Il file aveva due link inline fatti bene e li aveva fatti in **due modi
+> diversi**: uno col blu letterale, uno legato al semantico. L'incoerenza fra fratelli dice
+> quale dei due è il modello, senza bisogno del kit — ed è il legato, perché è l'unico che
+> sopravvive a un cambio di palette.
+
+> **Un difetto che non muove nessuna altezza non è un difetto piccolo: è un difetto che
+> nessuna misura poteva trovare.** Nove link su undici erano testo nero in una libreria che
+> il cancello delle 200 altezze certifica ferma alla cifra, e che il diff a blocchi accendeva
+> come «antialiasing di testo» insieme a tutte le altre righe della pagina. Lo ha nominato il
+> **ritaglio affiancato a scala 1**, che è l'unico strumento che distingue *testo diverso* da
+> *testo spostato di un pixel*.
+
+> **La domanda «testo diverso o testo spostato?» ha una risposta meccanica.** Per ogni
+> regione si cerca lo scostamento `(dx,dy)` che minimizza la differenza
+> (`scratchpad/tmp/shift.py`): se esiste un `dy = ±1` che la dimezza, è rasterizzazione; se
+> nessuno scostamento la abbassa, è contenuto. Delle otto regioni in cima alla classifica,
+> sei erano `dy=+1` e due erano i link.
+
+## L'ombra che il kit dichiara e non rende
+
+Il confronto delle **fasce** (`tools/gate/fasce_png.py`) — non le altezze, non i blocchi — ha
+nominato una banda dove Figma dipinge un pannello con bordo e ombra e il kit lascia il fondo
+pagina: il `box-message` dell'avviso «Nuove condizioni economiche».
+
+Misura dal DOM su **tutte e cinque le pagine del kit che usano `.box-messages`**
+(`scheda-default`, `form-01`, `vol-01`, `posteid`, `conti`) × 4 bande: **`box-shadow: none`
+su tutte, sempre.** Il CSS lo dice due volte — il blocco `box-shadow` di
+`.box-messages.box-messages-small` è **commentato** (`core.css:11402-11409`) e la regola base
+non ne dichiara nessuna. Tolto lo stile `elevation/responsive` dalle 4 varianti di
+`box-message/default/small` (`2230:23164`), con l'ancora scritta nella descrizione del set.
+**200 altezze ferme alla cifra**; la fascia `623..675` combacia ora al pixel.
+
+> **La ricetta della superficie non è universale, e questa è la terza eccezione.** Dopo la
+> tabella (`border-collapse: separate`) e i controlli di `text-field/*`, il `box-message`:
+> dipinge un fondo e un raggio **senza elevazione**. Applicargliela è un errore di *ruolo*,
+> e nessun censimento sui valori lo trova — lo stile è quello giusto, applicato dove non va.
+
+> **Il resto della famiglia non aveva il difetto, e questo è un dato.** Delle 27 varianti
+> `box-message/*` del file solo le 4 di `small` portavano l'ombra: `medium` e `large` sono
+> gusci trasparenti che dipingono più in basso. *Prima di allargare una correzione a una
+> famiglia, censisci la famiglia: qui il raggio d'azione era un quarto di quello che sembrava.*
+
+⚠ Aperta di passaggio: il kit dà **due** `.box-messages.box-messages-small` a `posteid`, e in
+Figma quella schermata ne ha **zero istanze**. Non è di questo giro — `posteid` non è aperta —
+ma il numero c'è.
