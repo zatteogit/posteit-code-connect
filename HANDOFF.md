@@ -1,5 +1,66 @@
 # Passaggio di consegne
 
+## Stato al 21/08 — `profilo` CHIUSA, trentesima; apre la fascia POST LOGIN
+
+**Base**: 200 frame, checksum **544.113,6788**, rigenerata dal file vivo a inizio giro
+(544.321,6788) e poi **invariata per tutto il cancello visivo**. **30 schermate chiuse su 50.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorita' e' a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+`profilo` chiude a **Σ 0** (2653 · 2005 · 1735 · 1726, il kit alla cifra) e col cancello
+visivo eseguito su tutte e quattro le bande: blocchi 8×8 **11,04 / 10,03 / 9,10 / 6,72 % →
+10,05 / 7,91 / 7,24 / 5,45 %**. Diario: `scratchpad/schermata-profilo.md`.
+
+**La fascia «con form» e' interamente chiusa**, quindi si e' passati alla seconda:
+`classifica.py --form` la ordina, e dentro la fascia decide la distanza dal kit.
+
+### Che cosa e' stato fatto
+
+Sui numeri, due difetti in un blocco solo (`abstract/default-12col`, −33/−97/−56/−56):
+
+1. **`has breadcrumb` non pilotava niente**: la property esiste con default `true`, ma nelle
+   varianti `xs` e `sm` **il nodo non esisteva**. Aggiunto e cablato.
+2. **Il `paddingBottom` di `mode-reverse`** (64 + 32 di margine): `profilo` e' l'unica delle
+   **dieci** consumatrici ad avere quella classe → override d'istanza, non main.
+
+Col cancello visivo, **sei difetti a delta di altezza zero**: l'illustrazione dell'hero
+mancante (un `background-image` di `myp.css`, non un `<img>`), il pattern `::after` di
+`mode-reverse`, l'anello di completamento (era la famiglia della TESTATA), il grassetto di
+`<strong>`, un punto di troppo, e il titolo centrato a xs dove il kit lo vuole a sinistra.
+
+### Aperte, di sistema (misurate, NON eseguite)
+
+1. **`bacheca-messaggio` e' scesa da Σ 4722 a Σ 5173** — e non e' una regressione: le sue
+   istanze dell'hero erano **congelate all'altezza della main**, e toccare la main le ha
+   sciolte. Sotto c'era che il frame `title + subtitlexx` e' **`visible: false` a tutte e
+   quattro le bande**: l'hero di quella pagina non ha titolo. Il dato e' pronto per il suo
+   giro.
+2. **La guardia delle immagini non copre i background CSS.** Conta gli `<img>`, e la sua
+   ipotesi (`<picture><source>` scambia il file senza cambiare il numero di elementi) non vale
+   per un `background-image` che il breakpoint accende e spegne. Su `profilo` il kit da' 0 a
+   tutte e quattro le bande e Figma 0 · 2 · 2 · 2, **correttamente**. Da dichiarare nello
+   strumento.
+3. **La sezione «Illustrazioni, mappe e UI» della page `Asset` dichiara «12 asset» e ne ha
+   26** — il conteggio in didascalia era gia' stale prima di questo giro. Non toccato per non
+   metterci un secondo numero non verificato.
+4. Restano le tre voci di sistema del 20/08: lo slot di `button-group/default` a `HUG`
+   (685 istanze), `has border` da cablare su `advantage-detail-spec/contenitore`, e i
+   portatori di illustrazione che sono FRAME con un fill invece di istanze del catalogo.
+
+### Il prossimo lavoro
+
+`python3 tools/gate/classifica.py --form`. La fascia **post login** continua con
+**`myposte-index`** (Σ 5002) e **`bacheca-messaggio`** (Σ 5173) — che condividono l'hero e per
+cui il punto 1 qui sopra e' gia' mezza diagnosi.
+
+⚠ Prima di aprirle, **rigenerare la base**: e' il primo passo del giro, e il file vivo ha piu'
+di un autore.
+
+---
+
 ## Stato al 20/08 (diciannovesimo giro) — `scheda-default` CHIUSA
 
 **Base**: 200 frame, checksum **544.762,8527**, invariato per tutto il giro — e sono state

@@ -121,3 +121,142 @@ giro; il dato è già pronto lì.
 Lato kit, `profilo` le passa: **4 blocchi `main > .content` e 0 immagini** a tutte e
 quattro le bande, e `doc` = 2653 · 2005 · 1735 · 1726 — cioè la stessa quantità che il
 dump Figma riporta, misurata da due catene indipendenti.
+
+---
+
+## 6. Il cancello visivo — sei difetti, e le 200 altezze non si sono mosse di un pixel
+
+Diff a blocchi 8×8: **11,04 / 10,03 / 9,10 / 6,72 % → 10,05 / 7,91 / 7,24 / 5,45 %**, con il
+checksum delle 200 bande **identico alla cifra (544.113,6788) prima e dopo**. Nessuno dei sei
+difetti sotto era visibile a una misura di geometria: li ha nominati tutti l'affiancamento a
+scala 1.
+
+### 6.1 L'illustrazione dell'hero mancava, e la guardia delle immagini non poteva vederla
+
+Nel kit `profilo` ha un'illustrazione in basso a destra dell'hero. **Non è un `<img>`**: è un
+`background-image` di `myp.css` — `.concept-app.profile`, asset `bg-profilo-web-d@2x.png`
+nativo **636×352** reso a **318×176** (`background-size: 318px`), con
+`background-position: right calc((100vw − X)/2) bottom Y`. Misurato dal DOM:
+
+| banda | right | bottom | nota |
+|---|---|---|---|
+| xs | — | — | `#content-abstract.profile { background-image: none }` |
+| sm | 0 | 12 | `X = 768` |
+| md | 16 | 12 | `X = 992` |
+| lg | 97 | 4 | `X = 1140` |
+
+⚠ Le tre X non sono un sistema: due sono **breakpoint** (768, 992) e la terza è la **larghezza
+di contenuto** a lg (1140). È un'incoerenza dell'autore del kit, quindi i tre offset restano
+letterali con la formula scritta nel nome del nodo.
+
+> **Una guardia di forma può passare su entrambi i lati e non dire niente.** Il conteggio
+> delle immagini dà **0 su tutte e quattro le bande nel kit**, perché la guardia conta gli
+> `<img>` del DOM e questo è un background CSS. La guardia vale per la sua ipotesi —
+> `<picture><source>` scambia il file senza cambiare il numero di elementi — e i background
+> non la rispettano: il breakpoint li **accende e spegne**. Corollario: su una pagina con un
+> background per banda, la varianza del conteggio in Figma (qui 0 · 2 · 2 · 2) è attesa, non
+> un difetto.
+
+Portato con la ricetta già usata per `content-pattern`: nodo `ABSOLUTE` con vincoli `MAX/MAX`
+nelle varianti sm·md·lg + un BOOLEAN **`bg-profilo` di default `false`**, così le altre nove
+consumatrici non vedono niente. A xs il nodo **non si aggiunge**, come per `content-pattern`.
+
+### 6.2 Il pattern di `mode-reverse` è un altro oggetto
+
+Il kit dà a `#content-abstract.concept-app.mode-reverse.content-pattern::after` una banda
+**alta 28**, larga quanto la viewport, ancorata al **fondo del blocco** (`bottom: 0`), con
+`bg-pattern-content-01-white.png` (3300×100) a grandezza naturale, `background-position: 50% 0%`
+— quindi ritagliata a 28 dei suoi 100. A xs `display: none`.
+
+Il nodo `content-pattern ::after` già modellato è la forma **non-reverse**: alto **120**, sotto
+il blocco (`bottom: -120`), con l'asset **cyan**. Non è lo stesso oggetto e non è un valore
+nuovo dell'asse `pattern`: sono due regole CSS diverse. Nodo e BOOLEAN dedicati
+(`content-pattern-reverse`, default `false`).
+
+**Cascata degli asset**: `bg-profilo-web-d@2x` non era né in library né nella page `Asset` →
+terzo gradino, caricato e catalogato nella sezione «Illustrazioni, mappe e UI».
+`bg-pattern-content-01-white` **c'era già** → secondo gradino, riusato per `imageHash`.
+⚠ La mia prima ricerca lo dava per assente perché guardavo la sola sezione «Pattern
+decorativi»: era in un'altra. *Una ricerca in catalogo va fatta su tutta la page.*
+
+### 6.3 L'anello: la famiglia giusta non era quella che c'era
+
+Il nodo portava un'istanza di **`progress-bar-circle`**, la cui descrizione dichiara l'ancora:
+`.icon-circle-progress` della **testata** (`core.css:8352-8388`, disco bianco 32, anello
+`#0047BB` da 0 a 270°). Qui il kit ha un **SVG inline 50×50** (`profilo.shtml:96-124`) con due
+`<path>` a gradiente su `currentColor #3f51b5` che coprono il cerchio **intero**, e la cifra in
+**nero bold 14**. Due ancore diverse, due oggetti.
+
+Il modello non è stato dedotto ma **campionato**: 12 angoli sul render del kit danno una rampa
+di opacità **lineare da 0 a 1 in senso orario partendo da ore 12**, cioè un gradiente conico.
+Costruito `.atom/profile-completion-ring` (ellisse 46,15 + stroke 3,85 `CENTER` = scatola 50,
+`GRADIENT_ANGULAR` con `gradientTransform [[0,-1,1],[1,0,0]]` per portare l'inizio da ore 3 a
+ore 12). Verifica: **scarto ≤ 0,04 su 11 punti su 12**; il dodicesimo cade sulla
+discontinuità, e campionando a 354/358/2/6° i due lati coincidono in entrambi.
+
+> **Un consumatore solo, e comunque un componente.** La regola di `cerca-risultati-luoghi`
+> («non costruire una famiglia per un consumatore») vale quando il **guscio esiste già**: qui
+> non esisteva niente di adatto, e le alternative erano quattro copie a mano. Un COMPONENT
+> con l'ancora in descrizione costa uno ed è falsificabile.
+
+⚠ `getInstancesAsync` diceva **8 istanze** su `state=100%`: sono **4**, contate due volte
+perché vivono nello slot di un'istanza. La trappola è già scritta, e va riletta ogni volta che
+un conteggio decide un intervento.
+
+### 6.4 Contenuto, e un a capo che non è un paragrafo
+
+- **grassetto mancante**: il kit ha `<strong>levellum ROBUR (100%)</strong>`, peso **700**,
+  colore invariato. Applicato come **range** (`setRangeFontName`), che non butta via lo stile;
+- **un punto di troppo**: il kit finisce con «registrarum res», senza punto, su tutte e quattro;
+- **il `<br class="visible-xs">`**: a xs il kit va a capo *prima* di «levellum». Reso con
+  **U+2028 LINE SEPARATOR**, non con `\n`.
+
+> **Il LINE SEPARATOR è il `<br>` di Figma.** Un `\n` è un paragrafo nuovo e si porta dietro
+> il `paragraphSpacing` dello stile (qui 8, su `body/medium/regular`), che avrebbe fatto 56
+> dove il kit dà 48; l'unica uscita sarebbe stata scrivere `paragraphSpacing` sul nodo, cioè
+> **buttare via l'intero stile**. Con ` `: altezza **48 prima e dopo**, `textStyleId`
+> conservato, `paragraphSpacing` intatto a 8.
+
+### 6.5 L'allineamento del titolo a xs — misurato su tutti i consumatori, non dedotto
+
+A xs il kit allinea l'`h1` dell'hero **a sinistra su due pagine e al centro su sette**:
+
+| | xs | sm · md · lg |
+|---|---|---|
+| **`profilo`**, **`assistenza-recupero-credenziali`** (le due `concept-app`) | `left` | `start` |
+| hub-indice, hub-scheda, posteid, appuntamenti-home, approfondimento, documentale, glossario | `center` | `start` |
+
+`#content-abstract .abstract-heading` è `center` a xs, e `.concept-app` lo **riporta a `left`**
+(`core.css:12898`, ripetuto in `myp.css`). La variante `xs` a `CENTER` è quindi **giusta per
+sette consumatori su nove**: la correzione è un override d'istanza sulle due `concept-app`.
+
+### 6.6 La correzione sbagliata che avevo appena fatto, e la verifica che la confermava
+
+Avevo messo il `margin-bottom: 32` di `mode-reverse` nel **`paddingBottom` del blocco** (96 =
+64 + 32). L'aritmetica delle altezze tornava a tutte e quattro le bande, e la verifica
+programmatica di `right`/`bottom` dell'illustrazione dava **esattamente i valori del kit**.
+Era sbagliata lo stesso: **quel blocco dipinge `#F2F8FF`**, quindi il fondo azzurro si
+allungava di 32 e l'illustrazione ancorata `MAX` scendeva con lui.
+
+> **La verifica confermava perché misurava la stessa quantità che avevo usato per
+> costruire.** «`bottom` rispetto al box Figma» e «`bottom` rispetto al border box del kit»
+> sono due quantità diverse appena il box Figma contiene un margine, e nessuna misura interna
+> a Figma può accorgersene. A nominarlo è stato l'affiancamento, che confronta i **due lati**.
+
+Rimediato con la regola già scritta: il margine è ora `paddingTop` del blocco successivo, che
+**non dipinge**. La somma non cambia — hero 187·213·225 (il border box del kit) e blocco 2
+121·129·156 — quindi le altezze di pagina restano a Σ 0 e il fondo azzurro finisce dove deve.
+
+### 6.7 Quello che resta, misurato
+
+Le regioni ancora accese hanno picchi 22-92 e sono state verificate una per una:
+
+- **header** (`y 16..47`, picco 81,8): il marchio è **190 nel kit e 192 in Figma** — due pixel,
+  cioè rasterizzazione. A occhio ne avevo stimati tredici;
+- **blocco 3** (`y 448..495`): le transizioni di inchiostro combaciano a ≤1px (97/164/172/173/
+  176/177/185… identiche);
+- **xs**: primo inchiostro a delta **0** su anello, testo e nome; 1px sul titolo. Lo
+  scostamento che «vedevo» era il separatore rosso del mio stesso affiancamento.
+
+*Terza volta in questo giro che un ritaglio ridotto mostra un difetto inesistente: il confronto
+visivo sceglie dove misurare, il verdetto lo dà il campionamento.*

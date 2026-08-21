@@ -5475,3 +5475,96 @@ di lavoro documentato.
 tool MCP GitHub espone la cancellazione di un ref (`create_branch` sì, delete no). I 13 rami
 mergiati e i 2 superati vanno cancellati dall'interfaccia GitHub o da una macchina senza
 proxy.
+
+## Una property che non pilota niente, e la guardia che non copre i background (21/08, `profilo`)
+
+`profilo` chiusa a **Σ 0** — trentesima, e la prima della fascia **post login**: quella «con
+form» è tutta chiusa. Dettaglio in
+[`scratchpad/schermata-profilo.md`](scratchpad/schermata-profilo.md). Il delta di pagina stava
+tutto in `main` e tutto in **un blocco solo**, che si è poi diviso in due difetti indipendenti.
+
+> **Il discriminante di una classe può essere l'ANTENATO, e allora tutte le classi coincidono.**
+> Il breadcrumb dell'hero ha classi **identiche su otto pagine** (`breadcrumb
+> breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b`) e a xs·sm rende **0 su sei**
+> e **33 su due**: a decidere è la colonna che lo contiene — `col-sm-7 **hidden-sm hidden-xs**`
+> sulle sei, nuda sulle altre due. La firma è che **ogni `li` rende 0**, compresi quelli senza
+> `data-trim`, mentre `getComputedStyle` sulla `ol` continua a dichiarare `display: block` e
+> `padding-bottom: 8px`: solo il `getBoundingClientRect` dice 0, perché un antenato è
+> `display: none`. Avevo cominciato a leggere le regole `*-trim-*`, che toccano gli `span`
+> intermedi e non c'entrano niente.
+
+> **Una property BOOLEAN può esistere, essere impostata a `true`, e non avere un nodo da
+> accendere.** `abstract/default-12col` dichiara `has breadcrumb` (default `true`) e le varianti
+> `xs` e `sm` **non contenevano il nodo**: non nascosto, assente. È la firma già pagata su
+> `.atom/user` e su `has border` — il pannello mostra il valore giusto, chi lo imposta non vede
+> cambiare nulla, e nessuna lettura presa da sola lo dice. Si trova **solo** confrontando le
+> property dichiarate con i `componentPropertyReferences` **variante per variante**.
+
+> **L'ordine delle scritture è ciò che rende mirata una correzione su una main condivisa.**
+> Prima `has breadcrumb = false` sulle **12 istanze xs·sm** delle sei pagine che nel kit lo
+> nascondono — oggi un no-op, perché il nodo non c'è — e **poi** il nodo nelle varianti. Così le
+> quattro schermate chiuse che condividono la main non si muovono di un pixel, ed è una
+> previsione, non una speranza: il censimento diceva in anticipo chi chiedeva cosa.
+
+**Fatti del kit da non ri-derivare.** `#content-abstract.concept-app.mode-reverse` ha
+`padding-bottom: 64` **e** `margin-bottom: 32` (`core.css:8690`, senza media query); a xs
+`.mode-xs-basic` li porta a **16 e 0** (`:12921`) e mette il fondo trasparente. Delle **dieci**
+pagine che consumano `abstract/default-12col`, `mode-reverse` ce l'ha **solo `profilo`** →
+override d'istanza. L'`h1` dell'hero prende `margin-top: 24` **solo da md**, quindi il gap fra
+breadcrumb e titolo è **0 a xs·sm e 24 da md**. L'illustrazione è un **`background-image` di
+`myp.css`** (`.concept-app.profile`, `bg-profilo-web-d@2x.png` 636×352 reso **318×176**), a
+`right 0·16·97` e `bottom 12·12·4`, **spenta a xs**. Il pattern di `mode-reverse` è
+`bg-pattern-content-01-white` (3300×100) in una banda **alta 28** ancorata al fondo del blocco,
+`background-position: 50% 0%` — cioè un altro oggetto rispetto al `content-pattern` già
+modellato, che è alto 120, sta **sotto** il blocco e porta l'asset cyan.
+
+> **Una guardia di forma può passare su ENTRAMBI i lati e non dire niente.** Il conteggio delle
+> immagini dà **0 alle quattro bande nel kit** perché conta gli `<img>` del DOM, e l'illustrazione
+> dell'hero è un background CSS. L'ipotesi della guardia — `<picture><source>` scambia il *file*,
+> non il numero di elementi — **non vale per i background**, che il breakpoint accende e spegne.
+> Corollario operativo: su una pagina con un background per banda, una varianza del conteggio in
+> Figma (qui 0 · 2 · 2 · 2) è **attesa**, non un difetto.
+
+> **Il LINE SEPARATOR è il `<br>` di Figma, e non è un paragrafo.** Un `\n` fa scattare il
+> `paragraphSpacing` dello stile (8 su `body/medium/regular`): il `<br class="visible-xs">` del
+> kit sarebbe uscito 56 invece di 48, e l'unico rimedio sarebbe stato scrivere
+> `paragraphSpacing` sul nodo — cioè **buttare via l'intero stile**. Con `U+2028`: altezza
+> identica prima e dopo, `textStyleId` conservato.
+
+> **Correzione a me stesso, nello stesso giro in cui l'ho commessa: la verifica confermava
+> perché misurava la quantità che avevo usato per costruire.** Avevo messo il `margin-bottom` 32
+> nel `paddingBottom` del blocco; l'aritmetica delle altezze tornava alle quattro bande **e** il
+> controllo programmatico di `right`/`bottom` dell'illustrazione dava i valori esatti del kit.
+> Era sbagliata lo stesso — quel blocco **dipinge**, quindi il fondo azzurro si allungava di 32 e
+> l'illustrazione ancorata `MAX` scendeva con lui. «`bottom` rispetto al box Figma» e «`bottom`
+> rispetto al border box del kit» sono **due quantità diverse** appena il box Figma contiene un
+> margine, e nessuna misura interna a Figma può accorgersene: l'ha nominato l'affiancamento, che
+> confronta i due lati. *La regola «il margine di un blocco che dipinge non sta nel suo padding»
+> era già scritta qui, e non mi ha fermato perché avevo una verifica verde.*
+
+> **Un consumatore solo, e comunque un componente.** L'anello di completamento era un'istanza di
+> `progress-bar-circle`, ancorato al bollino della **testata**; il kit di `profilo` ha un SVG
+> inline 50×50 con anello **completo** a gradiente `#3f51b5` e cifra **nera bold**. La regola di
+> `cerca-risultati-luoghi` («non costruire una famiglia per un consumatore») vale quando il
+> **guscio esiste già**: qui non esisteva niente di adatto e l'alternativa erano quattro copie a
+> mano. Il modello è stato **campionato**, non dedotto — 12 angoli sul render, rampa di opacità
+> lineare 0→1 in senso orario da ore 12, scarto ≤0,04 su 11 punti; il dodicesimo cade sulla
+> discontinuità, e campionando a 354/358/2/6° i due lati coincidono in entrambi.
+
+> **Ho ribattuto a mano un dato prodotto dalla macchina, di nuovo.** Trascrivendo le quattro
+> colonne della tavola STATO ne ho perse due righe su cinquantadue, e il conteggio dei `\n` non
+> l'ha detto: **la verifica è che le quattro colonne siano alte uguale** (1456). Rimedio:
+> generare il letterale JS da `tavola_stato.py` con `JSON.stringify` e incollarlo verbatim, con
+> una guardia `if (righe !== 52) throw` **prima** di scrivere.
+
+⚠ **`bacheca-messaggio` è passata da Σ 4722 a Σ 5173, e non è una regressione.** Le sue istanze
+dell'hero erano **congelate all'altezza della main**; toccare la main le ha sciolte, e sotto c'era
+che il frame `title + subtitlexx` è **`visible: false` a tutte e quattro le bande** — l'hero di
+quella pagina non ha titolo. *Un totale che sale quando si toglie un congelamento è la misura che
+ricomincia a dire la verità*, e il dato è già mezza diagnosi per il suo giro.
+
+⚠ **Una ricerca in catalogo va fatta su tutta la page `Asset`, non su una sezione.**
+`bg-pattern-content-01-white` risultava assente perché guardavo «Pattern decorativi»: era altrove,
+e il secondo gradino della cascata bastava. E la didascalia di «Illustrazioni, mappe e UI» dichiara
+**12 asset** dove la griglia ne ha **26** — conteggio già stale prima di questo giro, lasciato
+com'è per non aggiungere un secondo numero non verificato.

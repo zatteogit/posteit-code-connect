@@ -10,6 +10,17 @@
 // confronto assoluto kit-contro-Figma invece NON vale — nel kit le `ico-*.png`
 // sono <img>, in Figma sono istanze vettoriali della library remota.
 //
+// ⚠ LIMITE DI (b), trovato il 21/08 su `profilo`: la guardia conta gli <img> del
+// DOM, e la sua ipotesi non copre i `background-image`, che il breakpoint ACCENDE
+// E SPEGNE. Su `profilo` l'illustrazione dell'hero è `myp.css .concept-app.profile`
+// con `background-image: none` a xs, e il `::after` di `mode-reverse` è `display:
+// none` a xs: il kit riporta 0 immagini a tutte e quattro le bande — la guardia
+// passa — mentre in Figma quei due strati sono nodi veri e il conteggio esce
+// 0 · 2 · 2 · 2. La varianza lì è ATTESA, non un difetto. Quindi: quando (b)
+// accusa un frame, prima di aprire una voce si guarda se il kit ha un background
+// per banda su quella pagina; e una pagina in cui il kit rende 0 immagini a tutte
+// le bande NON è per forza una pagina senza immagini.
+//
 // Costa una corsa del browser e nessuno screenshot, quindi si può rifare sempre.
 // USO: node tools/gate/misura_forma.mjs [--out=FILE] [--larghezze=414,768,1024,1334]
 import { readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'

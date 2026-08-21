@@ -37,7 +37,7 @@ CHIUSE = {
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
     'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',
     'landing', 'premium', 'carte', 'conti', 'brand', 'scheda-default', 'home',
-    'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home',
+    'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo',
 }
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: `b01`, `b02` e
 # `b03` sono aperte (Σ 12, 80, 38) ma nessuno le sta lavorando, e marcarne tre rende
