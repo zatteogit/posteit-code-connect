@@ -11,7 +11,7 @@ gamma · Gamma prodotto	xs	414	6160
 appuntamenti-home	xs	414	1933.65
 home · Homepage	xs	414	6702.8408
 banner · Homepage con banner	xs	414	1008
-menu · Menu (drilldown aperto)	xs	414	988
+menu · Menu (drilldown aperto)	xs	414	2251
 hub-indice	xs	414	2718.6355
 hub-scheda	xs	414	3057
 landing	xs	414	11528.9844
@@ -61,7 +61,7 @@ gamma · Gamma prodotto	sm	768	4341
 appuntamenti-home	sm	768	1710.1
 home · Homepage	sm	768	5236.5386
 banner · Homepage con banner	sm	768	793
-menu · Menu (drilldown aperto)	sm	768	1000
+menu · Menu (drilldown aperto)	sm	768	1807
 hub-indice	sm	768	1563.0632
 hub-scheda	sm	768	2817
 landing	sm	768	7520
@@ -111,7 +111,7 @@ gamma · Gamma prodotto	md	1024	4084
 appuntamenti-home	md	1024	1188.55
 home · Homepage	md	1024	5569.6924
 banner · Homepage con banner	md	1024	866
-menu · Menu (drilldown aperto)	md	1024	1000
+menu · Menu (drilldown aperto)	md	1024	1979.1875
 hub-indice	md	1024	1774.7
 hub-scheda	md	1024	2946
 landing	md	1024	6341
@@ -161,7 +161,7 @@ gamma · Gamma prodotto	lg	1334	4092
 appuntamenti-home	lg	1334	1214.55
 home · Homepage	lg	1334	5138
 banner · Homepage con banner	lg	1334	866
-menu · Menu (drilldown aperto)	lg	1334	1002
+menu · Menu (drilldown aperto)	lg	1334	2034
 hub-indice	lg	1334	1817.531
 hub-scheda	lg	1334	2946
 landing	lg	1334	6245
