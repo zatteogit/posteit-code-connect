@@ -300,3 +300,25 @@ dodici istanze lo montano alla scatola del kit (80 o 64).
 > famiglia piatta di `ico-generic-sim`, `-document`, `-ppay`, che sul kit convivono nello
 > stesso carosello: oggi di quella famiglia la library non ha nulla, e ogni pagina che la usa
 > paga un'equivalente.
+
+## §12 — `logo-postepay-brand`, e il logo giusto del brand sbagliato (21/08)
+
+`#content-abstract` di `brand.shtml:62` rende `<img class="h-brand-standard">` con
+`assets-da/core/img/loghi/logo-postepay-brand@2x.png` (naturale 410×87): la parola **dritta**,
+in due pesi. È l'unica occorrenza del pattern in tutto il kit.
+
+In library non c'è. Cercati `Postepay`, `Loghi`, `wordmark`, `marchio`: tornano
+`Carta postepay` (il logotipo **corsivo** del prodotto carta) e `Poste Italiane`. Al suo posto
+stava proprio `Carta postepay · brand=postepay`.
+
+> **Avere *un* logo di quel brand non è avere *quel* logo.** L'equivalente era remota,
+> pubblicata, non ghost e semanticamente vicina — passa ogni censimento sui legami. A tradirla
+> è il **rapporto d'aspetto**: 4,90 contro i 4,659 del kit, cioè 8px più larga a lg a parità di
+> altezza. È la stessa firma già annotata su `component/header/logo/width` per il marchio della
+> navbar.
+
+Aggiunto `logo-postepay-brand` alla page `Asset` (COMPONENT 205×44; il kit lo rende 205×44 da sm
+e 149,08×32 a xs) e montato sulle quattro varianti di `abstract/logo-Postepay+text`.
+
+> **Richiesta alla library**: il **marchio istituzionale Postepay** (dritto, due pesi), distinto
+> dal logotipo di prodotto `Carta postepay`. Sono due marchi diversi e la library ne ha uno solo.

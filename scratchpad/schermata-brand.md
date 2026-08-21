@@ -13,8 +13,7 @@ Prima schermata aperta con **tutti i blocchi già a delta zero**. I dieci blocch
 > *in altezza*. Tutti e sette i difetti trovati sono invisibili a qualunque misura di
 > geometria: il cancello che li trova è uno solo, ed è l'affiancamento a scala 1.
 
-Diff a blocchi 8×8 a xs: **21,19 % → 20,71 %** (il grosso di ciò che resta è il marchio e le
-frecce, ancora aperti).
+Diff a blocchi 8×8 a xs: **21,19 % → 20,33 %** in due giri; a lg 12,20 % → 12,06 %.
 
 ## Chiusi
 
@@ -76,9 +75,40 @@ Fatti del kit da non ri-derivare: `.keybtn-wrap` è alto **120** con `padding-to
 `background-position: 50% 0` e `background-size` **80 su `.keybtn-large`, 64 su `.keybtn`** —
 la misura cambia con la classe, **non col breakpoint**; l'etichetta è 14/20 centrata.
 
+## Chiusi nel secondo giro: il marchio e le frecce
+
+**Il marchio Postepay.** Il kit usa `logo-postepay-brand.png` — la parola in due pesi, dritta;
+Figma montava `Carta postepay · brand=postepay`, che è il logotipo **corsivo del prodotto
+carta**. In library il marchio dritto non c'è (cercati `Postepay`, `Loghi`, `wordmark`): tornano
+solo `Carta postepay` e `Poste Italiane`. Aggiunto alla page `Asset` per la cascata e montato
+sulle quattro varianti del set.
+
+> **Avere *un* logo di quel brand non è avere *quel* logo.** L'equivalente montata era remota,
+> pubblicata, non ghost e semanticamente vicina: passa ogni censimento sui legami. A tradirla è
+> il **rapporto d'aspetto** — 4,90 contro i 4,659 del kit — che a lg la rendeva 8px più larga a
+> parità di altezza. È la stessa firma già scritta per il marchio della navbar.
+
+**Le frecce di «Notizie».** Il kit ne rende due, 36×36 con gap 8, e la coppia sta **12 prima del
+bordo destro del contenuto** a tutte e quattro le bande (misurato: 310/652/890/1145). In Figma
+non c'erano — e il nome del nodo dell'intestazione, `content-heading (padding-right 116: il posto
+delle frecce)`, dice che lo spazio era stato riservato e le frecce mai messe. Aggiunte come
+istanze `ABSOLUTE` con vincolo `MAX/MIN`: **delta 0 su x e y alle quattro bande**.
+
+**Il sottotitolo dell'abstract**, trovato per strada: `color/neutral/30` (#46474A) dove il kit dà
+**#1A1C1E** su tutte e quattro le bande — un grigio attenuato al posto del colore di testo di
+default. E il suo contenitore era 336 a xs in un'istanza da 390.
+
+> **Un `minWidth` sulla main è un morsetto che `FILL` non batte, e da dentro l'istanza non si
+> scrive.** Dopo aver messo il container a `FILL`, md è passato da 992 a 940 e **sm è rimasto a
+> 744**: stessa scrittura, stesso round-trip, due esiti. La differenza era un `minWidth: 744`
+> ereditato dalla main — che `overriddenFields` non elenca e che si vede **solo interrogandolo
+> per nome**. *Quando la stessa leva funziona su una banda e non sull'altra, la banda ferma ha un
+> vincolo in più, non meno propagazione.*
+
 ## Restano aperti
 
-- **Il marchio Postepay** del blocco 0: il kit rende la parola in due pesi (`Poste` bold blu +
-  `pay` grigio), Figma un logotipo corsivo. Va cercato in `Loghi` sulla library.
-- **Le frecce del carosello «Notizie»**: il kit ne rende due (misurate a x 310 e 354 a 414),
-  Figma nessuna — ci sono solo i puntini.
+- La pista del carosello «Notizie» è più larga del kit (la prima card finisce a ~350 invece di
+  ~325 a xs): è la stessa classe già chiusa su `home`, dove `.slick-list` vale la scatola del
+  `.container` e non il suo contenuto.
+- **Di sistema**: le 11 intestazioni `.main-pills h2` allineate a sinistra a xs (v. sopra).
+
