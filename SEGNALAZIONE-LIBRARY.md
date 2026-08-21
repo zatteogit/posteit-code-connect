@@ -335,3 +335,25 @@ e 149,08×32 a xs) e montato sulle quattro varianti di `abstract/logo-Postepay+t
 
 > **Richiesta alla library**: il **marchio istituzionale Postepay** (dritto, due pesi), distinto
 > dal logotipo di prodotto `Carta postepay`. Sono due marchi diversi e la library ne ha uno solo.
+
+## §13 — l'icona del pin mappa, segnalata tre volte dall'utente (21/08)
+
+Tre commenti Figma distinti — su `cerca-risultati-luoghi — md`, `cerca-risultati-luoghi — xs`
+e `cerca-mappa — xs` — puntano allo **stesso nodo**: `tile-wrap > SEGNAPOSTO ico-pin (asset
+raster)`. È il segnaposto del pin della mappa dentro il `.panel-tile` del risultato.
+
+> **Tre pin su tre pagine diverse che convergono sullo stesso segnaposto sono la misura del
+> buco, non tre osservazioni.** Il segnaposto è dichiarato e sta facendo il suo lavoro — si
+> vede — ma finché resta, tre schermate su cinquanta rendono un rettangolo dove il kit
+> disegna un'icona.
+
+Per la **cascata degli asset** (library → page `Asset` → aggiungila alla page `Asset`) il
+gradino giusto è il terzo: l'icona va importata dal kit e messa nella page `Asset` **una
+volta**, così la prendono tutte e tre le pagine. ⚠ La scheda va nominata col **percorso**,
+non col solo nome del file: la cartella fa parte dell'identità dell'asset (lezione di
+`cards-detailed-bg-01a.jpg`, che esiste in `postepay/`, `bancoposta/` e `generic/` con
+fotografie diverse).
+
+> **Richiesta alla library**: il **pin della mappa** come icona pubblicata. Oggi non è né in
+> `Icone Web` né in `Icone App`, e le tre pagine che ne hanno bisogno sono proprio quelle
+> della ricerca luoghi.
