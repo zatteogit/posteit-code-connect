@@ -125,3 +125,60 @@ Sul carosello «Servizi in evidenza» il difetto era più grosso e valeva anche 
 - Il campaign banner «PosteMobile» rende un viola pieno dove il kit ha un gradiente.
 - L'icona del blocco «media object» a sm non è quella del kit (valigetta contro valigetta con
   disco giallo e lucchetto).
+
+## Secondo giro (21/08): ciò che il cancello visivo trova e nessun'altezza vede
+
+Diff a blocchi 8×8 **15,6 / 11,2 / 11,1 / 10,0 % → 8,44 / 9,41 / ~8,3 / 7,27 %**, con le
+**200 altezze ferme alla cifra** (542.969,1287 prima e dopo) e tutte le schermate chiuse a
+Δ≈0 — `assistenza-chiamaci`, che condivide `Media/Default`, esattamente a **0**.
+
+> **Un ritaglio ridotto mi ha fatto scrivere due voci di backlog false.** Avevo lasciato
+> aperte «il banner campagna rende un viola pieno dove il kit ha un gradiente» e «la CTA
+> dell'hero è allineata a destra nel kit». Campionando la colonna x=740 il gradiente è
+> **identico riga per riga** (127,0,217 → 88,0,151): la voce non esisteva. E la CTA non è a
+> destra, è **centrata** (`.btn-container.text-xs-center.text-sm-left`): a destra ce l'aveva
+> messa il bordo del ritaglio. *Terza e quarta voce ri-misurata che cambia causa in due
+> giorni: la lista si scrive per ricordare dove guardare, non cosa è vero.*
+
+**La CTA dell'hero a xs.** Stessa firma di «Vedi tutti»: il `btn-container` è `CENTER`, ma il
+suo SLOT è `MIN` e il bottone resta a sinistra. Centrato lo slot **solo a xs** (kit
+`133,7 · 24 · 42 · 97`, Figma `133,5 · 24 · 42 · 97`). ⚠ Non si corregge sul main
+`abstract-advantage`: la classe è **per consumatore** — l'hero e Concept B ce l'hanno,
+Concept A no (`btn-container mt-md-3`, allineato a sinistra a tutte le bande).
+
+**L'icona del media object.** Il kit usa `ico-generic-business@2x.png` (182×166, reso
+**91×83**); Figma aveva un `Badge-80x80/Info/Consulente` remoto, cioè un'equivalente di
+library di misura diversa. Aggiunto l'asset alla page `Asset` (cascata del 19/08) e messo sul
+main a 91×83 — posizione e scatola combaciano col kit alle quattro bande. ⚠ L'icona è
+**editoriale per consumatore** (`assistenza-chiamaci` usa `ico-cloud-call-me` e
+`ico-cloud-risparmia-tempo`): il default vale per `home`, gli altri vanno scambiati
+sull'istanza e i loro asset aggiunti.
+
+**La card news, due difetti in fila.**
+
+> **La scatola di uno `<span>` inline non entra nell'altezza del suo blocco.**
+> `.panel-heading-subinfo` misura **24** (la line box), mentre lo `<span class="news-date">`
+> ne misura 30 perché ha un `padding-bottom: 8` che stacca il filetto giallo. Figma sommava
+> tutto e faceva 34, e il `mb-4` era modellato come gap 16 invece di 24. Rimessi: subinfo
+> **FIXED 24** con `clipsContent: false` (il filetto deve continuare a vedersi) e gap **24**.
+> Il `panel-heading` torna a 138, il titolo a 5648,8 e il paragrafo a 5746,8 — il kit al
+> decimo.
+
+> **`\n` in Figma apre un PARAGRAFO, e ci somma il `paragraphSpacing` dello stile.** Il kit
+> ha un `<br>`, cioè un a capo di RIGA: `body/medium/regular` porta `paragraphSpacing: 8`, e
+> quegli 8 comparivano in mezzo al testo — le prime sei righe combaciavano e le ultime tre
+> erano spostate di 8. Il carattere giusto è **U+2028 (LINE SEPARATOR)**, che va a capo senza
+> aprire un paragrafo: il `p` passa da 248 a 240 sul main e da 224 a **216** in pagina, cioè
+> il valore del kit. ⚠ Il testo sta in una component property, quindi si scrive con
+> `editComponentProperty(..., {defaultValue})`, non sul TEXT; e **il carattere letterale
+> spezza il parser** dello script — va scritto `String.fromCharCode(0x2028)`.
+
+**Il ritaglio dell'immagine mosaic a xs, e come si esprime un `object-fit: fill`.** Il kit
+rende l'`<img>` **743×228** in una finestra alta 185: l'asset è 743×**195**, quindi è
+**stirato**, non ritagliato in proporzione. Il frame che porta l'immagine sta dentro
+un'istanza del building block `media/picture/image` e **`resize()` è un no-op silenzioso**
+(nessun errore, la rilettura dà il valore vecchio). La leva che resta è il **paint**, che
+sulle istanze si sovrascrive: `scaleMode: 'CROP'` con `imageTransform [[1,0,0],[0,195/228,0]]`
+— il frame intero mostra i primi 195/228 dell'immagine, e la finestra visibile ne mostra i
+primi 185/228, che è esattamente il kit. Da sola questa correzione vale **2,25 punti** di
+blocchi accesi a xs.
