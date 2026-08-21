@@ -57,3 +57,40 @@ Regioni ancora in cima, misurate e classificate:
 > Figma usa la ricetta dichiarata di `link/default` — TEXT che hugga (e tronca lo spazio finale)
 > più un `itemSpacing: 4` che lo rimpiazza — ma qui i due non si equivalgono. La famiglia ha
 > molti consumatori: va misurata su **tutti**, non corretta su una pagina.
+
+## La riga dei filtri: due gruppi che nel kit sono centrati e in Figma no
+
+Il diff a lg metteva in cima «Numero movimenti: 243» (`picco 105`) e «Risultati per pagina»
+(`picco 93`), e lo scostamento **non si chiudeva** con nessuna traslazione: `dy = −5` lasciava
+la differenza a 36. Non era una posizione, era un **allineamento**.
+
+Misura relativa al blocco `Movimenti`, a lg:
+
+| | kit | Figma prima |
+|---|---|---|
+| «Numero movimenti: 243» | dy **298,14** | dy **290** |
+| «Risultati per pagina» | dy **298,14** | dy **297,5** |
+
+> **L'incoerenza sta dentro Figma, e si vede senza il kit**: i due testi della stessa riga erano
+> a due `dy` diversi. Nel kit sono allo stesso pixel perché il wrap è
+> `flex-row + align-items: center` e i due gruppi (alti 44 e 59) si centrano; in Figma il wrap
+> aveva `counterAxisAlignItems: MIN`, quindi il gruppo corto restava attaccato in alto.
+
+⚠ E vale **solo da md**: sotto 992 il wrap del kit è `flex-column` (`align-items: start`), e in
+Figma è già `VERTICAL`. Applicato `CENTER` alle **4 bande md·lg** di `carte` e `conti`: i figli
+escono a `7,5` e `0` dal bordo interno della riga, cioè i numeri del kit. 200 altezze ferme.
+
+## Aperta, misurata: il pillolino di «Risultati per pagina» è 2px troppo largo
+
+Il kit dà a `ul.container-switch` **130,09 × 59,02** costante alle quattro bande, con tre `a` di
+**35,03 × 35,02** — cerchi — e un passo di **47,53** fra i `li` (8 di margine + 4,5 dello spazio
+fra due `inline-block`).
+
+Figma: `ul` **136**, tre chip **37 × 35**, gap **12,5**. Il **gap è modellato bene** (8 + 4,5); a
+sbagliare è il chip, 37 invece di 35,03 — e il suo `wrap` è **35 × 33**, cioè un'ellisse dove il
+kit ha un cerchio. Totale: 3 × 1,97 = **5,91** di troppo, che è esattamente lo scarto misurato
+sulla `x` di «Risultati per pagina» (−6,23).
+
+Non corretto qui: il chip è `.atom/button-group/chip/single`, un set di **8 varianti** la cui
+ancora è il `.btn-group`, non `.container-switch`. Due ancore diverse restano due cose: prima di
+toccarlo va misurato `.container-switch` dal kit e deciso se è la stessa famiglia.
