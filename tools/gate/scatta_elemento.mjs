@@ -16,7 +16,7 @@
 import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
-import { INIT_EAGER, attendiImmagini } from './eager.mjs'
+import { preparaPagina, attendiImmagini } from './eager.mjs'
 import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
@@ -45,7 +45,7 @@ await new Promise(r => setTimeout(r, 700))
 const br = await chromium.launch({ executablePath: trovaChromium() })
 try {
   const pg = await br.newPage({ viewport: { width: LARG, height: 1000 }, deviceScaleFactor: SCALA })
-  await pg.addInitScript(INIT_EAGER)
+  await preparaPagina(pg)
   await pg.goto(`http://127.0.0.1:${PORTA}/${slug}`, { waitUntil: 'networkidle' })
   await attendiImmagini(pg)
   await pg.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })

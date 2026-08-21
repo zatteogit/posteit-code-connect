@@ -53,3 +53,87 @@ export async function attendiImmagini(pg, msMax = 8000) {
       .map(i => i.getAttribute('src'));
   }, msMax);
 }
+
+// SERVE LE IMMAGINI SEGNAPOSTO DI HOST ESTERNI.
+//
+// PERCHE' ESISTE (21/08). `bacheca-messaggio.shtml:115` ha
+// `<img src="//fakeimg.pl/1090x300" class="img-responsive mb-5">`: un
+// segnaposto servito da un host ESTERNO, unica occorrenza in tutto il kit. In
+// questo container la rete non c'e', l'immagine resta a `naturalWidth === 0` e
+// `img-responsive` la fa collassare all'altezza della riga di alt — **16
+// invece di 300**. La sonda restituisce comunque un numero dal DOM, cioe'
+// nella forma di prova di cui il progetto si fida di piu': le altezze del kit
+// per quella pagina erano corte di **82 · 168 · 229 · 284** e nessuno lo
+// diceva, perche' `attendiImmagini()` scrive l'avviso su stderr e chi misura
+// lo redirige.
+//
+// Il segnaposto DICHIARA la sua misura nell'URL (`/1090x300`), quindi si puo'
+// generare in locale: un PNG di quelle dimensioni. Cosi' la misura torna
+// riproducibile e non dipende dalla rete — che e' il requisito, non un
+// dettaglio: uno strumento che non si rialza da un container pulito non e'
+// rieseguibile.
+//
+// ⚠ IL PROTOCOLLO-LEZIONE, pagato scrivendo questa funzione. Il primo collaudo
+// diceva `serviti: []` e sembrava che la rotta non scattasse. Scattava: il
+// collaudo caricava il markup con `setContent`, cioe' su `about:blank`, dove un
+// URL **protocol-relative** (`//host/...`) si risolve contro `about:` e non
+// produce nessuna richiesta http da intercettare. Servita la stessa pagina da
+// `http://localhost`, la rotta risponde e l'immagine misura 1090×300. *Un
+// collaudo che non riproduce il trasporto del caso reale non collauda niente.*
+//
+// ⚠ Il PNG e' un rettangolo grigio: serve all'IMPAGINAZIONE, non al confronto
+// visivo. Nel diff a blocchi quell'area va letta come segnaposto, come le altre.
+export async function serviSegnaposto(bersaglio) {
+  const serviti = [];
+  // `bersaglio` puo' essere una Page o un BrowserContext: `route` ha la stessa
+  // firma sui due, e le sonde di questo repo creano le pagine in tutt'e due i modi.
+  await bersaglio.route(/fakeimg\.pl/, async (route) => {
+    const m = /\/(\d+)x(\d+)/.exec(route.request().url());
+    const [w, h] = m ? [Number(m[1]), Number(m[2])] : [1, 1];
+    serviti.push(`${w}x${h}`);
+    route.fulfill({ status: 200, contentType: 'image/png', body: pngGrigio(w, h) });
+  });
+  return serviti;
+}
+
+// L'UNICO PUNTO D'INGRESSO CHE LE SONDE DEVONO CHIAMARE.
+//
+// Le due preparazioni — togliere `loading="lazy"` e servire i segnaposto
+// esterni — sono due meta' dello stesso requisito («ogni <img> deve avere una
+// dimensione naturale prima di misurare») e tenerle separate significa che una
+// sonda nuova puo' installarne una e dimenticare l'altra **senza fallire**. E'
+// la stessa forma di difetto che questo file documenta due volte. Una funzione
+// sola non lo rende impossibile, ma lo rende visibile in una riga.
+export async function preparaPagina(pg) {
+  await pg.addInitScript(INIT_EAGER);
+  return await serviSegnaposto(pg);
+}
+
+// PNG minimo senza dipendenze: una sola riga di filtro per scanline, zlib
+// "stored" (nessuna compressione), CRC32 calcolato a mano.
+function pngGrigio(w, h, tinta = 0xdd) {
+  const crcTab = (() => { const t = new Int32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c; }
+    return t; })();
+  const crc = (b) => { let c = -1; for (const x of b) c = crcTab[(c ^ x) & 0xff] ^ (c >>> 8); return (c ^ -1) >>> 0; };
+  const be = (n) => Buffer.from([n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255]);
+  const chunk = (tipo, dati) => {
+    const t = Buffer.from(tipo, 'ascii');
+    return Buffer.concat([be(dati.length), t, dati, be(crc(Buffer.concat([t, dati])))]);
+  };
+  const ihdr = Buffer.concat([be(w), be(h), Buffer.from([8, 2, 0, 0, 0])]); // 8 bit, RGB
+  const riga = Buffer.concat([Buffer.from([0]), Buffer.alloc(w * 3, tinta)]);
+  const grezzo = Buffer.concat(Array.from({ length: h }, () => riga));
+  // zlib stream con blocchi "stored" (BTYPE=00): niente dipendenze, niente compressione
+  const blocchi = [];
+  for (let i = 0; i < grezzo.length; i += 65535) {
+    const p = grezzo.subarray(i, i + 65535), ultimo = i + 65535 >= grezzo.length;
+    blocchi.push(Buffer.from([ultimo ? 1 : 0, p.length & 255, p.length >>> 8, ~p.length & 255, (~p.length >>> 8) & 255]), p);
+  }
+  let a = 1, b = 0;
+  for (const x of grezzo) { a = (a + x) % 65521; b = (b + a) % 65521; }
+  const zlib = Buffer.concat([Buffer.from([0x78, 0x01]), ...blocchi, be((b << 16) | a)]);
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+                        chunk('IHDR', ihdr), chunk('IDAT', zlib), chunk('IEND', Buffer.alloc(0))]);
+}

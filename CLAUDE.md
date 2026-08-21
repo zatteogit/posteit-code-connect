@@ -5886,3 +5886,49 @@ non ne ha nessuno, perché il `.btn` ha `m-0`. Tutte e quattro rendevano il nume
 > ancora ricalcolata la fa **calare** di 8. Quando si sposta un valore da un tier all'altro, il
 > ricalcolo (`counterAxisSizingMode` FIXED→AUTO) va forzato su **tutti** i consumatori prima di
 > leggere il cancello, non solo su quelli che si sono mossi da soli.
+
+## L'immagine che sta su un altro server, e il numero che nessuno contesta (21/08)
+
+`bacheca-messaggio.shtml:117` ha `<img src="//fakeimg.pl/1090x300?font=noto" class="img-responsive mb-5">`:
+un segnaposto servito da un **host esterno**, unica occorrenza in tutto il kit. In questo
+container la rete non c'e', l'immagine resta a `naturalWidth === 0` e `img-responsive` la fa
+collassare alla riga di alt — **16 invece di 300**. Le altezze del kit per quella pagina erano
+corte di **82 · 168 · 229 · 284** (2645,19 · 1917,19 · 1793,19 · 1703,19 contro i veri
+2727,16 · 2085,58 · 2022,14 · 1987,19), e il Σ della schermata da 5172,75 sale a **5936,06**.
+
+Rimedio in `tools/gate/eager.mjs`: il segnaposto **dichiara la sua misura nell'URL**, quindi si
+genera in locale — `serviSegnaposto()` intercetta la richiesta e serve un PNG di quelle
+dimensioni (nessuna dipendenza: chunk PNG a mano, zlib "stored"). Censite tutte le risorse
+esterne del kit: `fakeimg.pl` su **una pagina sola**; gli altri due host sono un `<iframe>`
+YouTube e un `<video>` Azure, tutti e due in `pills-light-content-video-*`, e non toccano
+l'impaginazione (`padding-bottom: 56,25%`).
+
+> **Un numero preso dal DOM e' nella forma di prova di cui questo progetto si fida di piu', ed
+> e' esattamente per questo che un difetto di rete ci passa dentro.** Nessuna guardia ha
+> fallito: `attendiImmagini()` l'avviso lo scriveva, su **stderr**, e chi misura redirige
+> stderr. Un avviso che non ferma niente e' un avviso che non esiste.
+
+> **Un collaudo che non riproduce il TRASPORTO del caso reale non collauda niente.** Il primo
+> collaudo di `serviSegnaposto` diceva `serviti: []` e sembrava che la rotta non scattasse:
+> caricava il markup con `setContent`, cioe' su `about:blank`, dove un URL
+> **protocol-relative** (`//host/...`) si risolve contro `about:` e non produce nessuna
+> richiesta http da intercettare. Servita la stessa pagina da `http://localhost`, la rotta
+> risponde e l'immagine misura 1090×300. *Stavo per dichiarare rotto il rimedio e cercarne un
+> altro, con la diagnosi «Playwright non intercetta gli URL senza schema».*
+
+> **Le due preparazioni sono meta' dello stesso requisito, quindi diventano una funzione
+> sola.** `INIT_EAGER` (togliere `loading="lazy"`) e `serviSegnaposto` (servire gli esterni)
+> rispondono tutte e due a «ogni `<img>` deve avere una dimensione naturale prima di
+> misurare»: tenerle separate significa che una sonda nuova ne installa una e dimentica
+> l'altra **senza fallire**. Ora c'e' `preparaPagina(pg)`, ed e' quello che chiamano tutte e
+> **sette** le sonde.
+
+> ⚠ **E `scatta_pagine.mjs` misurava le altezze in ogni corsa e le scriveva solo con
+> `--solo-misure`.** Una corsa `--rifai` rigenerava i PNG, stampava i numeri nuovi a schermo e
+> li **buttava**: l'immagine si aggiornava e la base no. E' la forma piu' pura del difetto gia'
+> pagato tre volte — *una base non marcisce quando la si scrive, marcisce quando si scrive
+> altrove*. Ora il blocco di fusione e' incondizionato: **se la misura c'e', si scrive.**
+
+**Cancello**: rimisurate tutte e 50 le pagine col protocollo nuovo — **210 righe, 0 mosse**
+oltre alle 4 di `bacheca-messaggio`. Cioe' il canale unico non ha cambiato nulla, e nessun'altra
+pagina dipendeva dalla rete.

@@ -28,7 +28,7 @@
 import { readdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
-import { INIT_EAGER, attendiImmagini } from './eager.mjs'
+import { preparaPagina, attendiImmagini } from './eager.mjs'
 import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
@@ -68,7 +68,7 @@ const esito = {}
 
 for (const L of LARG) {
   const pg = await b.newPage({ viewport: { width: L, height: 1000 }, deviceScaleFactor: 1 })
-  await pg.addInitScript(INIT_EAGER)
+  await preparaPagina(pg)
   await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
   const zero = await attendiImmagini(pg)
   if (zero.length) process.stderr.write(`⚠ ${PAGINA}@${L}: ${zero.length} immagini a 0x0 → ${zero.slice(0, 3).join(' ')}\n`)
