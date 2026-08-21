@@ -241,10 +241,27 @@ sulla SCATOLA della main remota, non sul suo inchiostro.** La main `Type=transpa
 117,33 × 15,19. Il kit invece dichiara l'inchiostro: il PNG `logo-poste-italiane-medium.png` è
 128 × 16 **con 2px trasparenti per lato**, quindi il disegno è 124 × 16.
 
-Portate le **6 varianti** del set `Footer` a `125,13 × 16,85` — il valore per cui l'inchiostro
-esce **124 × 16** — compensando il padding dei `wrap-logo` perché la loro altezza non cambi:
-sei wrap su sei fermi, **200 altezze ferme alla cifra**. Verifica al render, a scala 4 sul nodo:
-l'inchiostro misura 124.
+Corrette **4 varianti su 6** del set `Footer` (`pubblica sm` e `md`, `privata sm` e `md`):
+l'istanza va a `125,13 × 16,85` — il valore per cui l'inchiostro esce **124 × 16** — e il
+`wrap-logo` le lascia esattamente quella larghezza col padding, compensando in verticale perché
+l'altezza non cambi. Verifica sul render di pagina a sm: **123 contro i 124 del kit**, cioè
+combacia a meno dell'antialiasing. **200 altezze ferme alla cifra.**
+
+⚠ **Le due varianti `xs` sono state RIPORTATE INDIETRO, ed è la parte istruttiva.** Lì il wrap è
+fluido (743, marchio centrato), quindi la misura non si può guidare col padding; provate le altre
+due strade e fallite entrambe:
+- **`resize()` sull'istanza**: la scatola propaga (l'istanza di pagina legge 125,13) ma la
+  **vernice no** — il render resta 117. Non è la cache: due scatti con md5 diversi danno lo stesso
+  numero, e `absoluteRenderBounds` del vettore resta 117,33 dopo `visible` off/on, dopo
+  `resetOverrides()`, dopo `swapComponent` sulla stessa main e dopo un `resize` sull'istanza (che
+  è un **no-op**: l'istanza è struttura interna di `Footer`).
+- **`FILL` + `maxWidth` sul wrap fluido**: stesso esito.
+- **un `logo-box` fisso dentro il wrap**: funziona sulla main e fa **crescere di 0,85 due
+  schermate chiuse** (`cerca-mappa` e `cerca-risultati-luoghi`, che usano proprio la variante
+  `pubblica xs` e il cui `wrap-logo` sull'istanza resta `HUG` mentre sulla main è `FIXED`).
+
+Ripristinate a `118,4 × 16`, Σ torna alla cifra. **Voce aperta con la misura**: a xs il marchio del
+piede è 117 dove il kit dà 124, su tutte le 50 pagine.
 
 > **Il fattore di scala giusto non è quello che fa combaciare le scatole.** Il kit misura
 > l'inchiostro (il PNG ha un margine trasparente), la library misura la scatola (il vettore ha
@@ -257,3 +274,14 @@ l'inchiostro misura 124.
 > niente. A dirlo è stata la rilettura del nodo (125,13 su tutte e tre le bande, `overrides: 0`)
 > e poi `await node.screenshot({scale: 4})`, che rasterizza al momento. *Un diff che non si
 > muove non prova che il file non si sia mosso: prova che il PNG è lo stesso.*
+
+> **Una misura guidata dal LAYOUT propaga alle istanze; una scritta con `resize()` su un'istanza
+> annidata dentro un componente no.** È la differenza fra le quattro varianti che si sono
+> corrette e le due che non si lasciano correggere, e vale come regola generale: quando una
+> scrittura sulla main arriva all'istanza come *scatola* ma non come *resa*, il carrier
+> sbagliato è la resize — si cerca il modo di far calcolare quella misura all'auto-layout.
+
+> **Un delta di 1,7 su 539.215 ha nominato due schermate chiuse.** Il cancello delle 200 altezze
+> non serve solo a dire «non è cambiato niente»: la sua cifra decimale dice *quali due pagine* si
+> sono mosse e di quanto — qui `+0,85 × 2`, cioè esattamente l'altezza in più del marchio, su
+> due delle tre pagine che usano la variante `pubblica xs`.
