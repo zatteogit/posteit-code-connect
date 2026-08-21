@@ -136,3 +136,44 @@ Due difetti diversi sullo stesso pattern, e il secondo si vedeva solo cercandolo
 ⚠ Nota di sonda: `.select-wrapper` **non compare in nessun CSS del kit** — né in `core.css` né
 nei fogli d'app. La geometria si legge solo dal DOM renderizzato, che è poi la regola generale
 di questo progetto.
+
+## La pista del carosello «Notizie», e il token che mancava
+
+Chiusa. Pista e prima card ora coincidono col kit alle quattro bande:
+
+| | kit | Figma prima | Figma dopo |
+|---|---|---|---|
+| xs | 414 @ 0, card a 12 | 390 @ 12 | **414 @ 0, card a 12** |
+| sm | 744 @ 12, card a 24 | 720 @ 24 | **744 @ 12, card a 24** |
+| md | 964 @ 30, card a 42 | 940 @ 42 | **964 @ 30, card a 42** |
+| lg | 1164 @ 85, card a 97 | 1140 @ 97 | **1164 @ 85, card a 97** |
+
+> **Il passo era già esatto: sbagliava solo dove la pista TAGLIA.** Le card erano 321 · 348 ·
+> 298 · 364 con gap 24, cioè un passo di 345 · 372 · 322 · 388 — il passo delle slide del kit,
+> al pixel, a tutte e quattro le bande. A divergere era la larghezza della pista, e quindi
+> quanto della card successiva si vede: 45px invece di 57 a xs. *Un carosello si può sbagliare
+> nella finestra senza sbagliare in nessuno dei suoi contenuti.*
+
+**Il modello del kit**: `.slick-list` è larga quanto la **scatola del `.container`** e non
+quanto il suo contenuto — `margin: -8px -6px` + `padding: 8px 6px 15px`, che si annullano — e le
+slide partono dal bordo del container, con il `col` interno che rientra di 12. Cioè il kit taglia
+il carosello ai bordi del **container**, non della colonna.
+
+**La ricetta per farlo in Figma esisteva già su `home`** e non l'avevo riconosciuta:
+`minWidth` = `maxWidth` legati a un token di larghezza, su un figlio la cui colonna ha
+`counterAxisAlignItems: CENTER`. Il figlio sborda **simmetricamente** di 12 per lato e cade
+esattamente sul container. È l'emulazione del margine negativo che Figma non ha.
+
+> **Il token giusto non c'era, e la guardia me l'ha detto prima di scrivere.** Avevo puntato
+> `tech/grid/width/container/col-12`: a xs vale **767**, non 414, perché a xs il container del
+> kit è *fluido* e quel token porta il tetto della banda. Il gemello `tech/viewport/default-width`
+> è giusto a xs (414) e sbagliato da sm (768 contro 744). Nessuno dei due da solo, e nessun altro
+> token del file, vale 414 · 744 · 964 · 1164.
+> Creato **`tech/container/rendered-width`** come **alias per modo** — viewport a xs, scatola del
+> container da sm — quindi **nessun numero nuovo**: segue da sola le ribasature della griglia.
+
+⚠ **Restano ~8 caroselli `.slick-h-scroll` con la stessa firma**, su `home` (2), `index`,
+`carte`, `scheda-default`, `a02`. Il token ora c'è; la passata va fatta **misurando ogni
+carosello**, perché non tutti tagliano al container: quello di «Servizi in evidenza» su `home` è
+legato a `tech/viewport/default-width`, cioè taglia al **viewport**, e va verificato contro il
+kit prima di uniformarlo.

@@ -50,10 +50,10 @@ banner · Homepage con banner	xs	414	1008
 banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	md	1024	866
 banner · Homepage con banner	lg	1334	866
-menu · Menu (drilldown aperto)	xs	414	2251
-menu · Menu (drilldown aperto)	sm	768	1807
-menu · Menu (drilldown aperto)	md	1024	1979.1875
-menu · Menu (drilldown aperto)	lg	1334	2034
+menu · Menu (drilldown aperto)	xs	414	988
+menu · Menu (drilldown aperto)	sm	768	1000
+menu · Menu (drilldown aperto)	md	1024	1000
+menu · Menu (drilldown aperto)	lg	1334	1002
 hub-indice	xs	414	2718.6355
 hub-indice	sm	768	1563.0632
 hub-indice	md	1024	1774.7
