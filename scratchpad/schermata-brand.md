@@ -112,3 +112,27 @@ default. E il suo contenitore era 336 a xs in un'istanza da 390.
   `.container` e non il suo contenuto.
 - **Di sistema**: le 11 intestazioni `.main-pills h2` allineate a sinistra a xs (v. sopra).
 
+
+## La freccia del select di «Come attivarla» (rilievo dell'utente)
+
+Il kit non la disegna come elemento: è un **`background-image` sul `<select>` stesso** —
+`007a-expand-more-m.svg`, `background-size: 20px`, `background-position: 100% 50%`. Cioè
+**20×20, a filo del bordo destro del select e centrata in verticale**. Nel wrapper da 356×44
+(padding `2px 16px`) cade a **(320, 12)**.
+
+Due difetti diversi sullo stesso pattern, e il secondo si vedeva solo cercandolo:
+
+| | prima | dopo |
+|---|---|---|
+| `brand` xs | **24×24 a y 29** — sbordava di 9px sotto il box | 20×20 a (320, 12) |
+| `scheda-default` xs | **la freccia non c'era affatto** | 20×20 a (320, 12) |
+
+> **La classe è quella già vista sulle bande: due consumatori dello stesso include, due difetti
+> opposti.** Su `brand` la freccia c'era ed era sbagliata, su `scheda-default` mancava — e
+> nessuno dei due muove un pixel di altezza, perché il wrapper è alto 44 per conto suo e
+> l'icona è assoluta. Il `select` è `visible-xs`, quindi esiste **solo a xs**: cercarlo alle
+> altre bande dà zero e sembra che il pattern non ci sia.
+
+⚠ Nota di sonda: `.select-wrapper` **non compare in nessun CSS del kit** — né in `core.css` né
+nei fogli d'app. La geometria si legge solo dal DOM renderizzato, che è poi la regola generale
+di questo progetto.
