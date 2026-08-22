@@ -1,7 +1,8 @@
 # `gamma` — diario del giro
 
 Aperta il 22/08 come mozzo del grappolo «da fare» (Σ 2373, +1088 · +737 · +271 · +277).
-Dopo il primo giro: **Σ 1006** (+474 · +422 · +50 · +60).
+Primo giro: **Σ 1006**. Secondo (Link utili + I vantaggi): **Σ 316**. Terzo (le tre card
+`details-content`): **Σ 284** (−84 · −20 · −112 · −68).
 
 ## 1. La scomposizione, che chiude a tutte e quattro le bande
 
@@ -107,3 +108,77 @@ difetti di scatola:
 ### `hero/intro` a xs
 
 −52. Le altre tre bande sono esatte.
+
+
+## 4. Secondo giro (22/08) — «Link utili» era un doppione, e «I vantaggi» una larghezza
+
+Dettaglio nel messaggio di commit. In sintesi:
+
+- **«Link utili» non era il blocco del kit**: era una copia byte per byte di «I vantaggi»
+  (stesso `box-editable-area`, stessi tre gruppi, stessi testi). Sostituito clonando il
+  blocco di `assistenza-home`, che ha l'ancora giusta. **470 · 334 · 342 · 316**, il kit al
+  pixel.
+- **Il −8 di sm e md** dichiarato residuo il 13/08 su `assistenza-home` e `cerca` era stato
+  chiuso su `cerca` e `scheda-default` senza aggiornare la nota. Il censimento sui quattro
+  consumatori lo dice in una riga (pillola 430/294/302/276 nel kit): `assistenza-home` era
+  l'unica fuori. Chiusa: **Σ 22,28 → 1,57**.
+- **«I vantaggi»**: `col-sm-*` dove il kit dice `col-md-*`, `width` legata a
+  `content/col-10` invece di `maxWidth` su `content/col-md-10`, pillola FIXED 1164 in una
+  colonna da 946. Corretta la larghezza, sono emersi due difetti che nascondeva: l'`h2`
+  «I vantaggi» **mancava**, e le voci `list-check` non prendevano il pop di lg.
+  **848 · 608 · 616 · 644**, il kit al pixel.
+
+## 5. Terzo giro (22/08) — le tre card `details-content`
+
+La famiglia ha **12 istanze e un solo consumatore** (gamma): censita camminando i 200
+frame, non con `getInstancesAsync`. Quindi si correggono le main.
+
+| | kit xs/sm/md/lg | Figma prima | Figma dopo |
+|---|---|---|---|
+| card 1 `cards-detailed-recommended-01` | 384/284/292/298 | 368/360/308/314 | **384/284/292/298** |
+| card 2 `cards-detailed-01` | 316/254/260/266 | 368/360/308/314 | **316/254/260/266** |
+| card 3 `cards-detailed-levelrange-01` | 358/294/258/266 | 368/360/308/314 | 316/254/260/266 |
+
+Otto difetti, tutti nelle main:
+
+1. **`minHeight: 260` su tutte e otto le varianti** — il morsetto, quarta volta. Il kit non
+   dichiara nessun `min-height` su `.panel-cards-detailed` (che per giunta **non ha nessuna
+   regola CSS propria**). Non compare in `overriddenFields`: si vede solo interrogandolo per
+   nome.
+2. **`wrap` con `paddingRight: 0`** dove gli altri tre lati hanno 24 → il contenuto usciva
+   24 più largo.
+3. **`panel` con gap 8 uniforme**: nel kit gli 8 sono il `margin-bottom` dell'`h3`, e fra la
+   riga lista/spec e i bottoni non c'è nessuno stacco (il `mt-2` sta dentro la cella del
+   bottone). Gap a 0 e `paddingBottom 8` sulla riga del titolo.
+4. **La riga lista/spec aveva gap 8 e i gutter come `paddingRight` delle colonne**: è un
+   gutter Bootstrap da **24** fra `col-sm-8` e `col-sm-4`, e le due colonne misurano in
+   contenuto (spec fissa 207,33 · 280,66 · 347,33).
+5. **`List/Default` senza i margini della `ul.list-check.mb-1`** (8 sopra, 4 sotto).
+6. **Il `discount-info` acceso anche su `recommended=no`**: il `previous-offer` (il prezzo
+   barrato) sta **solo** su `cards-detailed-recommended-01`, e vale 32 costanti.
+7. **I bottoni erano `Size=default` (52) dove il kit dà `.btn-xs` (36)** — lo stesso difetto
+   già trovato su `cerca`. E il `button-group` chiede `paddingTop 16`, che è il `mt-2` del
+   `.btn-container` (8) più il `margin-top` del `.btn` (8): la ricetta già scritta per
+   `Card/picture`.
+8. **A xs la colonna della lista aveva un gutter di 16 a destra** dove la colonna è piena.
+
+> **Il testo segnaposto stava sulle ISTANZE, e la correzione della main non lo tocca.**
+> Scritte le voci del kit sulle otto main, le dodici istanze continuavano a rendere «Lorem
+> ipsum dolet sicut amet sint simplicitur» — e a xs quel testo va a capo due volte dove
+> quello del kit ne va una sola. `resetOverrides()` sull'istanza di `List/Default` dentro
+> ogni card lo scioglie in una riga, e a xs la card 2 è passata da 340 a **316**, il kit
+> esatto.
+
+> **Il `.tag` è inline dentro l'`h3`, quindi occupa una line box da 36, non la propria
+> altezza.** A xs il titolo va a capo e il tag finisce sulla seconda riga: con il tag alto
+> 28 e un gap verticale di 12 la riga usciva 76 invece di 72. Con `paddingTop 8 /
+> paddingBottom 4` sul contenitore del tag (36) e gap verticale 0, la riga è esatta — **e
+> alle altre tre bande non cambia niente**, perché lì il tag sta sulla stessa riga del
+> titolo e `max(36, 36) = 36`.
+
+> **`has-tags` era `true` su tutte e dodici le istanze.** Nel kit il tag «Consigliato da
+> Poste» sta solo su `cards-detailed-recommended-01`: sulle card 2 e 3 mandava il titolo a
+> capo a xs. Il difetto era invisibile alle altre bande.
+
+**Resta**: la card 3 (widget `level-range` al posto del prezzo, e la prima voce di lista con
+il link in coda) e le due `Card/detailed/bg`, che a md e lg sono corte di 114 e 68.
