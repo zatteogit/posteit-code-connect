@@ -52,7 +52,7 @@ IN_CORSO = set()
 # il gate trova proprio le cose che i numeri non vedono, e due pagine identiche
 # nei numeri possono differire in una vernice. Marcate `✅⚠` finche' non lo
 # passano, e vanno rimesse in coda alla lista dei lavori.
-SENZA_GATE = {'premium', 'conti', 'myposte-index', 'bacheca-messaggio'}
+SENZA_GATE = {'premium', 'conti', 'myposte-index'}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente

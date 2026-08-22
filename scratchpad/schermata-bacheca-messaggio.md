@@ -170,3 +170,77 @@ dichiarava 390 dove i figli chiedevano 413, cioè i **23 di padding del vendor**
 > tornava; questo lo ha visto solo perché il dump forza `absoluteBoundingBox` sui
 > discendenti. *Un cancello che passa non prova che il file sia a posto: prova che a quel
 > momento le scatole dicevano quello.*
+
+## 6. Il cancello visivo — tre difetti, zero pixel (22/08)
+
+Diff a blocchi 8×8: **xs 23,66 → 22,82 %**, **sm 18,37 → 17,70 %**, **md 12,67 %**,
+**lg 9,57 → 8,91 %**. Le 200 altezze restano a **555.051,7888 alla cifra** dopo ognuno dei
+tre interventi, e gli invarianti di forma sono costanti alle quattro bande (2 blocchi,
+2 riempimenti immagine) come nel kit.
+
+### Il gruppo bottoni rendeva i due bottoni EREDITATI dello slot
+
+Costruendo il DEM avevo istanziato `button-group/default` e **non avevo autorato il suo
+slot**: la pagina mostrava i due bottoni di default del componente, con le etichette di
+default e allineati a sinistra, dove il kit ha **un** `.btn.btn-responsive.btn-primary`
+«Scopri di più» centrato. Materializzato lo slot (append da solo nella sua chiamata),
+tolti i due ereditati, `Has Icon = false` — il kit non dà icona a questo bottone.
+
+Esito: **126×36** a xs·sm e **146×52** a md·lg, centrato a x 594 a lg. Il kit dà 125,97 /
+145,97 e x 594,02.
+
+> **Il diff a blocchi lo aveva nominato e lo scostamento lo ha classificato in una riga**:
+> nella regione y 1096..1159 nessun `(dx, dy)` fra −3 e +3 abbassava la differenza — 62,10
+> piatta. *Uno scarto che non migliora con nessuno scorrimento è contenuto, non
+> rasterizzazione.*
+
+### A xs e sm il breadcrumb portava le etichette di DEFAULT del componente
+
+«Home privati / Livello → Foglia» invece di «My Poste / Bacheca → Messaggio». A md e lg le
+etichette erano giuste e i **`title`** no. Corretti su tutte e quattro le bande.
+
+> ⚠ **Scrivere dentro un'istanza annidata invalida i fratelli, e ri-risolvere non basta.**
+> `getNodeByIdAsync` su un figlio di SLOT dentro un'istanza torna **null**, quindi la
+> ricetta «ricamminare per trovare, ri-risolvere per usare» qui non si applica: la forma
+> che funziona è **una scrittura per chiamata**, camminando fresco ogni volta. Tre voci ×
+> quattro bande = tre chiamate, una per indice.
+
+### `trim` era una property che dichiarava una cosa e ne rendeva un'altra
+
+`.breadcrumb-xs-trim-a` porta **due** regole, e il censimento del 06/08 ne aveva vista una:
+
+| regola | rende? |
+|---|---|
+| `li + li:not(:last-child) span[data-trim=trim] { text-indent: -9999px }` | **mai** — nel kit nessuno di quegli span ha l'attributo (censito il 06/08, confermato) |
+| `li + li:not(:last-child) a::after { content: "..." }` (`core.css:13049`) | **sempre**, perché non chiede `data-trim` |
+
+Il set `.atom/breadcrumbs-item` modellava la prima — un frame `label-clamp` che non fa
+niente — e la sua descrizione dichiarava «TRIM-A NON RENDE MAI NEL KIT». Aggiunti i puntini
+alle quattro varianti `trim=true` e riscritta la descrizione.
+
+> **Il raggio d'azione è una pagina sola, e ci vogliono due filtri in fila per vederlo.**
+> Le 38 pagine col breadcrumb portano **tutte** la stessa combinazione di classi — sembra
+> sistemico. Ma in **33** il breadcrumb sta in un contenitore `hidden-xs hidden-sm` e a xs
+> rende **0** (misurato su `scheda-default`, `glossario`, `approfondimento`); delle 5 che lo
+> mostrano — tutte MyPoste — una sola ha **tre** voci. *Prima di dimensionare un lavoro sul
+> numero di pagine che portano una classe, chiedi su quante quella classe fa qualcosa.*
+
+### Residui dichiarati
+
+- **i puntini rendono 13 in Figma e 15,69 nel kit** (l'`<a>` della voce di mezzo misura
+  74,03 con lo `<span>` a 58,34): 4,33 contro 5,23 per punto a Inter 14 Semi Bold. Le
+  lettere invece combaciano — «Bacheca» 59 contro 58,34 — quindi non è il corpo né il peso.
+  Conseguenza: «Messaggio» parte 4 px prima del kit a xs e sm;
+- **−1,16 sulla seconda voce a tutte e quattro le bande**, cioè la spaziatura accumulata dei
+  separatori. Costante, quindi una causa sola;
+- il resto delle regioni accese è antialiasing: `dy = ±1` dimezza la differenza su testata,
+  `h2` e paragrafi (diff medio 6-13), e il 22,8 % di xs è la densità della pagina — 1573 px
+  di testo su 2727. *La percentuale non è un voto e non è confrontabile fra pagine.*
+
+> **E un difetto che non c'era.** L'invariante delle immagini dava 2 a xs contro 4 alle
+> altre bande — varianza dove il kit è costante, cioè un difetto per costruzione. Erano i
+> tre strati `content-pattern` di `abstract/default-12col`, tutti con `visible: false` e
+> `absoluteRenderBounds: null`: li contavo perché la sonda gira con
+> `skipInvisibleInstanceChildren = false` e la mia guardia guardava la visibilità del
+> **nodo**, non quella **effettiva** (nodo più ogni antenato). Con la guardia giusta:
+> 2 · 2 · 2 · 2.
