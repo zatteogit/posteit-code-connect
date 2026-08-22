@@ -256,3 +256,43 @@ Correzioni, tutte sulle **istanze** (la famiglia ha 24 istanze: gamma 12, `cerca
 
 **Resta**: la card 3 (widget `level-range`, da costruire) e la card 4
 (`cards-detailed-bg-03`, che ha specifiche *boxed* e una nota al posto di lista e prezzo).
+
+
+## 8. Che cosa resta, e perché nessuna delle due cose è una correzione di valore
+
+Dopo il quinto giro `gamma` è a **Σ 86** (−32 · −20 · −20 · −14), e i due residui sono
+**costruzioni**, non aggiustamenti.
+
+### La card 3 — manca la famiglia `level-range`
+
+`cards-detailed-levelrange-01` mette al posto del prezzo un `level-detail`:
+`p.level-spec` + `p.level-info` + `ul.level-range.list-inline` con **sette** `li.level-value`,
+il quarto `active`. Kit: card **358 / 294 / 258 / 266**, Figma 316 / 254 / 260 / 266.
+Cercata in tutto il file: **non esiste nessuna famiglia `level` o `range`**. Va costruita
+(era già in `PIANO.md` come `.atom/level-range/value`, «pronta da costruire»).
+Le manca anche la prima voce di lista, che nel kit porta in coda un link e va a capo.
+
+### La card 4 — `Card/detailed/bg` non ha uno SLOT, e ne ha bisogno
+
+`cards-detailed-bg-03` ha un corpo **diverso** da `-bg-01`: un `<p>`, poi tre
+`advantage-detail-spec-boxed` in un `col-md-10 col-lg-8` e una nota `fs-extrasmall`, al
+posto della `list-check` e del prezzo. Kit **637 / 368 / 324 / 312**, Figma 647/388/302/298.
+
+Il `Content` del set è **struttura interna fissa** (`Heading`, `row [col lista | col spec]`,
+`row [col bottoni]`): dall'istanza non si aggiunge né si toglie un nodo, si può solo
+nascondere e scambiare. Quindi non è un lavoro di contenuto: la famiglia chiede uno **SLOT
+per il corpo**, come `Card/reactive/icon` e `Card/bg/stretch`. Il censimento che lo
+autorizza è quello delle **firme di contenuto**: 24 istanze su tre schermate (gamma 12,
+`cerca-risultati` 4, `brand` 8) e almeno due forme di corpo — ⚠ e due delle tre schermate
+sono **chiuse**, quindi lo slot va aggiunto **spento di default**, che è la forma già usata
+per rendere sicuro l'intervento su una famiglia viva.
+
+Misure del kit per quando si farà (`advantage-detail` = `<p>` + `row mt-2`):
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| riga del `<p>` | 56 | 56 | 32 | 32 |
+| `row mt-2` (3 boxed + nota) | 160 | 158 | 138 | 120 |
+| `advantage-detail` | 224 | 222 | 178 | 160 |
+| colonna bottoni | 60 | 52 | 52 | 52 |
+| titolo | 44 | 44 | 44 | 50 |

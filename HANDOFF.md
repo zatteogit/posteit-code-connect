@@ -1,18 +1,19 @@
 # Passaggio di consegne
 
-## Stato al 22/08 — `gamma` aperta e portata da Σ 2373 a Σ 232
+## Stato al 22/08 — `gamma` aperta e portata da Σ 2373 a Σ 86
 
-**Base**: 200 frame, checksum **552.462,7888**. **34 schermate chiuse su 50, tutte ferme.**
+**Base**: 200 frame, checksum **552.608,7888**. **34 schermate chiuse su 50, tutte ferme.**
 
     tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
     python3 tools/gate/monta_altezze.py
     python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
     python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
 
-Delta di pagina **−32 / −20 / −112 / −68**. Diario: `scratchpad/schermata-gamma.md`.
+Delta di pagina **−32 / −20 / −20 / −14**. Diario: `scratchpad/schermata-gamma.md`.
 Chiusi in questo giro: **«Link utili»**, **«I vantaggi»**, le tre card
-`.building-blocks/card/details-content` (cards 1 e 2 al pixel) e **l'hero**
-(562 · 262 · 345 · 373, il kit alle quattro bande).
+`.building-blocks/card/details-content` (cards 1 e 2 al pixel), **l'hero**
+(562 · 262 · 345 · 373) e la **card 5** (647 · 388 · 394 · 352) — tutti il kit alle
+quattro bande.
 
 Chiusa di conseguenza anche **`assistenza-home`**: Σ 22,28 → **1,57**, perché il «−8 di sm e
 md» dichiarato residuo il 13/08 era il buco di clearing dei float, già modellato su `cerca` e
@@ -25,15 +26,13 @@ md» dichiarato residuo il 13/08 era il buco di clearing dei float, già modella
    file non esiste nessuna famiglia `level-range`, va costruita** — e (b) la prima voce di
    lista, che nel kit porta in coda un link (`link a voce accordion in altra pagina`) e va a
    capo.
-2. **Le due `Card/detailed/bg`** (card 4 `cards-detailed-bg-03`, card 5 `cards-detailed-bg-01`):
-   kit **637/368/324/312** e **647/388/394/352**, Figma **647/388/302/298** per entrambe.
-   xs e sm della card 5 sono già esatti. Il difetto è a md e lg, ed è contenuto:
-   - il titolo va a capo nel `col-md-4` (kit 72, Figma 36);
-   - la lista ha **quattro** voci nel kit e tre in Figma (kit `advantage-detail` 212 a md,
-     200 a lg; Figma 156 e 144);
-   - il `discount-info` è acceso e nel kit non c'è (−32).
-   ⚠ La famiglia ha **24 istanze**: gamma 12, `cerca-risultati` 4, `brand` 8 — e le ultime due
-   schermate sono **chiuse**. Si lavora sulle istanze di gamma, non sulla main.
+2. **La card 4** (`cards-detailed-bg-03`): kit **637 / 368 / 324 / 312**, Figma
+   647 / 388 / 302 / 298. Ha un corpo **diverso** da `-bg-01`: un `<p>`, tre
+   `advantage-detail-spec-boxed` e una nota, al posto di `list-check` + prezzo. Il `Content`
+   di `Card/detailed/bg` e' **struttura interna fissa**: dall'istanza non si aggiunge ne' si
+   toglie un nodo. **La famiglia chiede uno SLOT per il corpo**, spento di default — ⚠ ha 24
+   istanze su tre schermate e due delle tre (`cerca-risultati`, `brand`) sono chiuse.
+   Le misure del kit sono nel diario, §8.
 3. **Il cancello visivo**, non ancora eseguito su gamma.
 
 ## Stato al 21/08 (quarto giro) — `myposte-index`: due blocchi chiusi, Σ 629 → 368
