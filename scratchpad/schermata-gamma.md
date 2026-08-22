@@ -333,3 +333,98 @@ Quattro difetti veri, tutti negli atomi:
 > hanno preso (lista 114 a lg) e la card 3 no: le sue tre voci erano diventate copie locali
 > quando le avevo scritto il testo. Si vede solo confrontando lo **stile risolto** fra
 > istanze sorelle.
+
+## 10. La card 4, e lo SLOT che non huggava perché nasceva senza auto-layout
+
+Ultimo blocco. `cards-detailed-bg-03` è l'unica delle cinque card con un **corpo**
+(`.advantage-detail`: un `<p>`, tre `advantage-detail-spec-boxed` in riga, una nota), e in
+Figma `Card/detailed/bg` non aveva dove metterlo: la riga che il main destinava al contenuto
+è una `row` di specifiche che questa card non ha. Aggiunto uno **SLOT `Corpo`** spento di
+default alle 8 varianti, e autorato il corpo dentro, banda per banda.
+
+Misure del kit (DOM, 4 larghezze) — non ri-derivare:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| `col-sm-12` col `<p>` | 56 = 48 + 8 | 56 | 32 = 24 + 8 | 32 |
+| `.row.mt-2` | 160 | 158 | 138 | 120 |
+| ├ `advantage-specs` | 94 = 78 + 16 (`mb-3`) | 106 = 98 + 8 (`mb-sm-2`) | 86 = 78 + 8 | 86 |
+| └ col nota | 66 = 4 + 54 + 8 | 52 = 8 + 36 + 8 | 52 | 34 = 8 + 18 + 8 |
+| `advantage-detail` | 224 | 222 | 178 | 160 |
+| **pannello** | **637** | **368** | **324** | **312** |
+
+Gli 8 fra il `<p>` e la riga sono il `mt-2` e stanno come `itemSpacing` di
+`advantage-detail`; i box sono istanze di `.building-blocks/advantage-detail-spec/boxed`
+`FILL` in larghezza con gap 8 e padding **5/5** a xs, **17/5** da sm (4+1 e 16+1: il pixel è
+il bordo) — la stessa ricetta che `home`, `banner`, `landing`, `premium`, `milano-cortina` e
+`a05` già usavano, letta dal censimento invece che inventata.
+
+> **`createSlot()` restituisce un nodo con `layoutMode: NONE`, e un nodo senza auto-layout non
+> hugga**: lo slot restava alto 100 col contenuto che ne usciva. L'errore lo dice per esteso
+> (*«HUG can only be set on auto-layout frames»*), e la prima volta ci avevo letto un limite
+> del tipo SLOT. Non lo è: nel file esistono già slot in `HUG` (quello di `button-group`).
+
+> ⚠ **`layoutMode` su uno SLOT d'istanza è un no-op silenzioso, come su ogni figlio della
+> struttura interna di un'istanza — ma il PADDING no.** La scrittura del layout va sulle main
+> (8 varianti, `visible` acceso e rispento attorno alla scrittura, perché su un nodo invisibile
+> anche quella sarebbe un no-op); il `paddingLeft/Right: 12` che restituisce il gutter della
+> colonna si scrive invece sull'istanza, e attecchisce.
+
+> **Il difetto che chiudeva la card non era nel corpo: era una riga residua.** A xs e sm la
+> `row` del `.btn-container` conteneva ancora un `advantage-detail-spec/contenitore` — il
+> modello vecchio della specifica — affiancato ai bottoni, e valeva **+78 / +86**. A md e lg
+> quella riga era già solo il bottone. *L'incoerenza fra bande della stessa pagina è un
+> rilevatore che non chiede il kit*, ed era l'ultimo passo.
+
+**Esito: 5072 · 3604 · 3813 · 3815, il kit al pixel — Σ 0.** Cancello: 200 altezze,
+196 bande ferme, le 4 mosse sono gamma.
+
+## 11. Il cancello visivo: dieci difetti, zero pixel
+
+Diff a blocchi 8×8 **26,49 / 21,09 / 18,35 / 16,07 % → 13,69 / 10,97 / 8,64 / 8,22 %**, e le
+**200 altezze identiche alla cifra prima e dopo** (552.694,7888). È la direttiva del 19/08 in
+forma di conto: nessuno dei dieci difetti era visibile a un cancello numerico.
+
+1. **L'hero dipingeva `generic/content-abstract-01`, il kit dà `postepay/`.** Il nome del file
+   è lo stesso in **tre cartelle** (`generic` 24 usi, `postemobile` 3, `postepay` 3) e le
+   fotografie sono diverse. La page `Asset` ne teneva **una scheda sola, senza cartella nel
+   nome**, e conteneva la **postemobile** (580×470; le altre due sono 526×526 — è la misura a
+   dirlo, e lo screenshot della scheda a confermarlo). Rinominata `postemobile/…`, caricate e
+   catalogate `postepay/…` e `generic/…`. *La cartella fa parte dell'identità dell'asset* —
+   stessa lezione del 20/08 su `cards-detailed-bg-01a`, qui su un catalogo che aveva **una
+   voce per tre asset**.
+2. **Le card 4 e 5 dipingevano il segnaposto** dove il kit dà `bancoposta/cards-detailed-bg-01a`
+   (310×500, da sm) e `-01b` (743×285, a xs); la card 6 — quella dentro il `.collapse` chiuso,
+   che non renderizza — è `postepay/`, e ora lo dice.
+3. **Tutti e dieci i bottoni delle card dicevano «Button»**, e il primario portava
+   `019a-plus-m` dove il kit non ha nessuna icona. Corretto sulle **main**
+   (`Card/detailed/bg` e `.building-blocks/card/details-content`), non sulle istanze: i tre
+   consumatori del kit — `gamma`, `brand` (`bg-02`), `cerca-risultati` (`bg-stretched-*`) —
+   dicono **tutti** «Spedisci online» e «→ Scopri di più». *Quando ogni consumatore corretto
+   sovrascriverebbe la stessa cosa, il tier è la main.*
+4. **L'hero a md e lg** aveva lo stesso difetto (il `+` sul primario, e il secondario con il
+   `+` invece della freccia) mentre a xs e sm era già giusto — ma lì la main
+   (`.building-blocks/abstract-advantage`) è condivisa da tutte le concept, quindi la
+   correzione è **override d'istanza**.
+5. **Il titolo della card 4** era «Card Detailed», il default del main.
+6. **Il blocco prezzo della card 5** era «Advantage / 7,00€ / Lorem ipsum dolet» contro
+   «A partire da / 9,00€ / (iva inclusa)».
+7. **I quattro `<strong>` della lista della card 5** non erano in grassetto.
+8. **Quattro link inline** (`link a voce accordion in altra pagina` nella card 3; «Poste
+   Delivery Web», «servizi Instant», «Cerca Spedizioni» in «I vantaggi») erano testo corrente:
+   ora sono range col fill legato a `color/interaction/default/label/enabled` e sottolineati.
+9. **«Mostra altri» portava la freccia** dove il kit dà `019a-plus-m` (`gamma.shtml:163`).
+10. **`.content-heading` era allineata a sinistra a xs**, dove `core.css:12874` la centra
+    (misurato: `text-align: center` a 414, `start` da 768).
+
+> **Le scritture di RANGE non invalidano i fratelli; quelle di property e di `characters` sì.**
+> I quattro grassetti e i quattro link sono passati in una chiamata sola per banda; le
+> etichette dei bottoni hanno chiesto **una scrittura per variante per giro** — e nemmeno un
+> percorso di indici ri-risolto con `getNodeByIdAsync` a ogni livello sopravvive alla prima
+> scrittura. La forma che regge è *una scrittura per sottoalbero indipendente*, ripetuta
+> finché il conteggio dei pendenti va a zero.
+
+> **Il crop delle immagini sembrava sbagliato e non lo era.** Nel PNG affiancato e ridotto le
+> facce di Figma sembravano più grandi; misurato, il nodo 743×285 sta a **x = −178** dentro un
+> wrap da 388 e il kit mette l'`<img>` a **−177,5**. *Uno scarto visto in un ritaglio ridotto
+> non è una misura* — mezzo pixel, e la firma delle colonne di inchiostro lo conferma.

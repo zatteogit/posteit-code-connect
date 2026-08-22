@@ -1,34 +1,46 @@
 # Passaggio di consegne
 
-## Stato al 22/08 — `gamma` aperta e portata da Σ 2373 a Σ 66
+## Stato al 22/08 — `gamma` chiusa a Σ 0, cancello visivo compreso
 
-**Base**: 200 frame, checksum **552.688,7888**. **34 schermate chiuse su 50, tutte ferme.**
+**Base**: 200 frame, checksum **552.694,7888**. **35 schermate chiuse su 50, tutte ferme.**
 
     tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
     python3 tools/gate/monta_altezze.py
     python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
     python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
 
-Delta di pagina **+10 / +20 / −22 / −14**. Diario: `scratchpad/schermata-gamma.md`.
+`gamma` da **Σ 2373** a **Σ 0**: 5072 · 3604 · 3813 · 3815, il kit al pixel alle quattro
+bande. Diff a blocchi 8×8 **26,49 / 21,09 / 18,35 / 16,07 % → 13,69 / 10,97 / 8,64 / 8,22 %**.
+Diario completo in `scratchpad/schermata-gamma.md`; il cancello visivo è il §11.
+
 Chiusi in questo giro: **«Link utili»**, **«I vantaggi»**, le tre card
-`.building-blocks/card/details-content` (cards 1 e 2 al pixel), **l'hero**
-(562 · 262 · 345 · 373), la **card 5** (647 · 388 · 394 · 352) e la **card 3**
-(358 · 294 · 258 · 266) — tutti il kit alle quattro bande.
+`.building-blocks/card/details-content`, **l'hero**, la **card 5**, la **card 3** e infine la
+**card 4** — che ha richiesto uno **SLOT `Corpo`** nuovo sulle 8 varianti di
+`Card/detailed/bg` (spento di default, quindi le altre 22 istanze non si muovono).
 
 Chiusa di conseguenza anche **`assistenza-home`**: Σ 22,28 → **1,57**, perché il «−8 di sm e
 md» dichiarato residuo il 13/08 era il buco di clearing dei float, già modellato su `cerca` e
 `scheda-default` e mai riportato lì.
 
-### Che cosa resta su `gamma`, misurato
+### Che cosa il cancello visivo ha trovato, e che cosa resta
 
-1. **La card 4** (`cards-detailed-bg-03`): kit **637 / 368 / 324 / 312**, Figma
-   647 / 388 / 302 / 298. Ha un corpo **diverso** da `-bg-01`: un `<p>`, tre
-   `advantage-detail-spec-boxed` e una nota, al posto di `list-check` + prezzo. Il `Content`
-   di `Card/detailed/bg` e' **struttura interna fissa**: dall'istanza non si aggiunge ne' si
-   toglie un nodo. **La famiglia chiede uno SLOT per il corpo**, spento di default — ⚠ ha 24
-   istanze su tre schermate e due delle tre (`cerca-risultati`, `brand`) sono chiuse.
-   Le misure del kit sono nel diario, §8.
-2. **Il cancello visivo**, non ancora eseguito su gamma.
+Dieci difetti, **zero pixel di altezza** (200 frame identici alla cifra prima e dopo).
+L'elenco è nel diario §11; i due che valgono oltre `gamma`:
+
+- **La page `Asset` aveva UNA scheda per TRE asset**: `content-abstract-01` esiste in
+  `generic/` (24 usi), `postemobile/` (3) e `postepay/` (3) con fotografie diverse, e la
+  scheda unica — senza cartella nel nome — conteneva la postemobile. Rinominata, e caricate le
+  altre due. Vale la pena censire **tutte** le schede della page `Asset` per lo stesso difetto.
+- **Le etichette dei bottoni delle card stavano nelle main**, non nelle istanze: i tre
+  consumatori del kit dicono tutti «Spedisci online» e «→ Scopri di più».
+
+Restano, non toccate in questo giro:
+
+1. **`premium`, `conti`, `myposte-index`**: chiuse sui numeri col cancello visivo **ereditato**
+   dalla gemella invece che eseguito (`✅⚠` nella tavola, `tavola_stato.SENZA_GATE`).
+2. **Il censimento della page `Asset`** di cui sopra.
+3. La prossima schermata la decide `classifica.py --form --grappolo`: la fascia «da fare» parte
+   da **`posteid`** (Σ 2348), ed è tutta nella terza fascia.
 
 ## Stato al 21/08 (quarto giro) — `myposte-index`: due blocchi chiusi, Σ 629 → 368
 

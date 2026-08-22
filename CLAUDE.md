@@ -5932,3 +5932,67 @@ l'impaginazione (`padding-bottom: 56,25%`).
 **Cancello**: rimisurate tutte e 50 le pagine col protocollo nuovo — **210 righe, 0 mosse**
 oltre alle 4 di `bacheca-messaggio`. Cioe' il canale unico non ha cambiato nulla, e nessun'altra
 pagina dipendeva dalla rete.
+
+## `gamma` chiusa a Σ 0 (22/08) — lo slot che nasce senza auto-layout, e il catalogo con una voce per tre asset
+
+Trentacinquesima schermata: **5072 · 3604 · 3813 · 3815**, il kit al pixel alle quattro bande,
+da Σ 2373. Diff a blocchi 8×8 **26,49 / 21,09 / 18,35 / 16,07 % → 13,69 / 10,97 / 8,64 /
+8,22 %**, con le **200 altezze identiche alla cifra prima e dopo il giro visivo**. Dettaglio
+in [`scratchpad/schermata-gamma.md`](scratchpad/schermata-gamma.md).
+
+> **`createSlot()` restituisce un nodo con `layoutMode: NONE`, e un nodo senza auto-layout non
+> hugga.** Non è un limite del tipo SLOT — l'errore lo dice per esteso (*«HUG can only be set
+> on auto-layout frames»*) e nel file esistono già slot in `HUG` (quello di `button-group`).
+> *Quando una regola che hai scritto tu contraddice un nodo che è già nel file, ha ragione il
+> nodo.*
+
+> **`layoutMode` su uno SLOT d'istanza è un no-op silenzioso; il PADDING no.** Il layout dello
+> slot si scrive sulle **main** (accendendo e rispegnendo `visible` attorno alla scrittura,
+> perché su un nodo invisibile anche quella sarebbe un no-op), il padding sull'istanza. Il
+> discriminante non è il nodo, è la proprietà: si aggiunge alla lista con `min-size`,
+> `stack-positioning`, `relative-transform` e `resize()`.
+
+> **Le scritture di RANGE non invalidano i fratelli; quelle di property e di `characters` sì.**
+> Otto grassetti e sedici range di link sono passati in una chiamata per banda; le etichette
+> dei bottoni hanno chiesto **una scrittura per sottoalbero indipendente per giro** — e non
+> basta ricamminare: nemmeno un percorso di **indici** ri-risolto con `getNodeByIdAsync` a ogni
+> livello sopravvive alla prima scrittura, perché `getNodeByIdAsync(SET)` restituisce comunque
+> un albero in cache. La forma che regge è: una scrittura per variante, ripetuta finché il
+> conteggio dei pendenti va a zero.
+
+> **La page `Asset` aveva UNA scheda per TRE asset.** `content-abstract-01` esiste in
+> `generic/` (24 usi), `postemobile/` (3) e `postepay/` (3) con **fotografie diverse**, e la
+> scheda unica — senza cartella nel nome — conteneva la postemobile; `gamma` dipingeva la
+> generic e il kit vuole la postepay. Il discriminante è la **misura** (580×470 contro
+> 526×526), confermata dallo screenshot della scheda. È la regola del 20/08 — *la cartella fa
+> parte dell'identità dell'asset* — vista dal lato del catalogo invece che del consumatore: qui
+> non era un consumatore a sbagliare asset, era il catalogo a non poter distinguere. ⚠ Voce
+> aperta: censire tutte le schede della page `Asset` per lo stesso difetto.
+
+> **Un tetto di profondità è un filtro che non si dichiara, per la seconda volta.** Avevo
+> scritto «non esiste nessuna famiglia `level` o `range` in tutto il file»: la mia ricerca
+> aveva `if (d > 3) return` e i due componenti stanno a profondità 5 su Containment. Non ha
+> fallito, ha risposto «niente» — come il `depth=6` del censimento Code Connect del 19/08. E la
+> famiglia ce l'aveva già in un'altra variante: `advantage-detail-spec/contenitore` ha
+> `type=level`, coi padding giusti.
+
+> **Il difetto che chiudeva la card 4 non era nel corpo che stavo costruendo: era una riga
+> residua.** A xs e sm la `row` del `.btn-container` conteneva ancora il `contenitore` del
+> modello vecchio affiancato ai bottoni, e valeva **+78 / +86**; a md e lg quella riga era già
+> solo il bottone. *L'incoerenza fra bande della stessa pagina è un rilevatore che non chiede
+> il kit.*
+
+> **Uno scarto visto in un ritaglio ridotto non è una misura, di nuovo.** Le fotografie delle
+> card sembravano più zoomate in Figma; misurato, il nodo 743×285 sta a **x = −178** dentro un
+> wrap da 388 e il kit mette l'`<img>` a **−177,5**. Mezzo pixel.
+
+**Fatti del kit da non ri-derivare** (`cards-detailed-bg-03`, DOM × 4 larghezze): il corpo è
+`col-sm-12 (p)` **56 · 56 · 32 · 32** (48/24 di testo + gli 8 del `margin-bottom` del `<p>`) +
+`.row.mt-2` **160 · 158 · 138 · 120**, dentro cui `advantage-specs` vale **94 · 106 · 86 · 86**
+(box + `mb-3`/`mb-sm-2`) e la colonna della nota **66 · 52 · 52 · 34** (`mt-1`/`mt-sm-2` + testo
++ 8). Il box `advantage-detail-spec-boxed` ha padding **4/4 a xs**, **16/4 da sm**
+(`core.css:11629`, `:13118`) — in Figma 5 e 17, perché il bordo di 1px entra nella scatola — e
+i tre si **pareggiano in altezza** (`flex: 1 1 0`), che in Figma è `FILL` verticale **sui più
+bassi** e `HUG` sul più alto. Il primario delle card e dell'hero è `.btn-primary` **senza
+icona**; il secondario è `.btn-default` con `001b-arrow-forward-m`; lo `.show-more` porta
+`019a-plus-m`. E `.content-heading` nuda è **`text-align: center` a xs** (`core.css:12874`).
