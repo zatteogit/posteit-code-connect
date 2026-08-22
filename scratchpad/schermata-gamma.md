@@ -2,7 +2,7 @@
 
 Aperta il 22/08 come mozzo del grappolo «da fare» (Σ 2373, +1088 · +737 · +271 · +277).
 Primo giro: **Σ 1006**. Secondo (Link utili + I vantaggi): **Σ 316**. Terzo (le tre card
-`details-content`): **Σ 284** (−84 · −20 · −112 · −68).
+`details-content`): **Σ 284**. Quarto (l'hero): **Σ 232** (−32 · −20 · −112 · −68).
 
 ## 1. La scomposizione, che chiude a tutte e quattro le bande
 
@@ -182,3 +182,38 @@ Otto difetti, tutti nelle main:
 
 **Resta**: la card 3 (widget `level-range` al posto del prezzo, e la prima voce di lista con
 il link in coda) e le due `Card/detailed/bg`, che a md e lg sono corte di 114 e 68.
+
+
+## 6. Quarto giro (22/08) — l'hero, e il bottone che era spento
+
+Hero a **562 · 262 · 345 · 373**, il kit al pixel alle quattro bande (a xs era 510).
+
+Il difetto era tutto nel `btn-container` dell'`abstract-advantage`, e sono tre cose
+diverse che nessuna misura di altezza separava:
+
+1. **Il secondo bottone era `visible: false`** su xs, sm, md e lg. Nel kit ce ne sono
+   due (`Spedisci online` e `Scopri di più`). A md e lg il gruppo tornava lo stesso
+   perché i due bottoni stanno affiancati; a xs no, perché lì si impilano.
+2. **`responsive` era `false`**: il kit dà `.btn-responsive`, cioè **36 a xs·sm e 52 da
+   md**, e il secondo bottone rendeva 52 ovunque.
+3. **A xs mancava `layout=stacked`**: il kit avvolge ogni bottone in uno
+   `<span class="block-xs">`, che sotto 768 diventa `display:block`. È l'ultima delle
+   tre pagine che il giro del 14/08 aveva lasciato da montare (`a03`, `b01`, `gamma`).
+
+I padding del gruppo portano l'aritmetica del kit, e sono diversi per banda perché
+l'utility lo è: `pt = utility + margin-top del .btn (8)` → **16 · 24 · 32 · 32**
+(`mt-3 mt-md-4` più gli 8), `pb = margin-bottom del .btn` → 8. A xs la variante
+`stacked` porta già dentro i margini dei due bottoni (104), quindi lì il `pt` è il solo
+`mt-3` (16) e il `pb` è il `margin-bottom` del `.btn-container` (8): 16 + 104 + 8 = 128,
+il valore del kit.
+
+> **Una `use_figma` che solleva NON applica niente** — vale anche a metà di un ciclo.
+> Un batch che scriveva quattro bande è morto sulla terza, e le due scritture già fatte
+> sono tornate indietro: la verifica successiva mostrava `responsive=false` su sm dove
+> il log del batch diceva di averlo scritto. *Il log di un batch transazionale non è la
+> prova che la scrittura è avvenuta: la prova è la rilettura in chiamata pulita.*
+
+> **Dopo una scrittura in un'istanza annidata non si salva nemmeno il percorso a
+> indici.** Il ciclo che aveva funzionato sulle card (ri-fetch del SET a ogni giro)
+> qui fallisce: `getNodeByIdAsync` del FRAME restituisce un albero i cui figli di slot
+> non risolvono più. Si scrive **una banda per chiamata**.
