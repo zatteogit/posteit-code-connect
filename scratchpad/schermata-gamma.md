@@ -2,8 +2,8 @@
 
 Aperta il 22/08 come mozzo del grappolo «da fare» (Σ 2373, +1088 · +737 · +271 · +277).
 Primo giro: **Σ 1006**. Secondo (Link utili + I vantaggi): **Σ 316**. Terzo (le tre card
-`details-content`): **Σ 284**. Quarto (l'hero): **Σ 232**. Quinto (la card 5):
-**Σ 86** (−32 · −20 · −20 · −14).
+`details-content`): **Σ 284**. Quarto (l'hero): **Σ 232**. Quinto (la card 5): **Σ 86**.
+Sesto (la card 3): **Σ 66** (+10 · +20 · −22 · −14) — resta la sola card 4.
 
 ## 1. La scomposizione, che chiude a tutte e quattro le bande
 
@@ -263,15 +263,6 @@ Correzioni, tutte sulle **istanze** (la famiglia ha 24 istanze: gamma 12, `cerca
 Dopo il quinto giro `gamma` è a **Σ 86** (−32 · −20 · −20 · −14), e i due residui sono
 **costruzioni**, non aggiustamenti.
 
-### La card 3 — manca la famiglia `level-range`
-
-`cards-detailed-levelrange-01` mette al posto del prezzo un `level-detail`:
-`p.level-spec` + `p.level-info` + `ul.level-range.list-inline` con **sette** `li.level-value`,
-il quarto `active`. Kit: card **358 / 294 / 258 / 266**, Figma 316 / 254 / 260 / 266.
-Cercata in tutto il file: **non esiste nessuna famiglia `level` o `range`**. Va costruita
-(era già in `PIANO.md` come `.atom/level-range/value`, «pronta da costruire»).
-Le manca anche la prima voce di lista, che nel kit porta in coda un link e va a capo.
-
 ### La card 4 — `Card/detailed/bg` non ha uno SLOT, e ne ha bisogno
 
 `cards-detailed-bg-03` ha un corpo **diverso** da `-bg-01`: un `<p>`, poi tre
@@ -296,3 +287,49 @@ Misure del kit per quando si farà (`advantage-detail` = `<p>` + `row mt-2`):
 | `advantage-detail` | 224 | 222 | 178 | 160 |
 | colonna bottoni | 60 | 52 | 52 | 52 |
 | titolo | 44 | 44 | 44 | 50 |
+
+
+## 9. La card 3 (22/08) — la famiglia c'era, e la ricerca che diceva di no aveva un tetto
+
+**358 · 294 · 258 · 266**, il kit alle quattro bande.
+
+> ⚠ **Avevo scritto «non esiste nessuna famiglia `level` o `range` in tutto il file», ed era
+> falso: la mia ricerca aveva `if (d > 3) return`.** `.atom/level-range/value` (COMPONENT_SET)
+> e `.building-blocks/level-range` stanno su **Containment**, sotto
+> `Cards / Tier — Atoms / Families`, cioè a profondità 5. *Un tetto di profondità è un filtro
+> che non si dichiara*: non ha fallito, ha risposto «niente». È lo stesso difetto già pagato
+> il 19/08 sul censimento Code Connect con `depth=6`.
+
+> **E la famiglia ce l'aveva già in un'altra variante, per la terza volta.**
+> `.building-blocks/advantage-detail-spec/contenitore` ha un asse `type` con nove valori, e
+> uno è **`level`** — `title` + `subtitle` + un'istanza di `.building-blocks/level-range`, con
+> i padding già giusti. La card non chiedeva di costruire: chiedeva `setProperties({type:
+> 'level'})`.
+
+Quattro difetti veri, tutti negli atomi:
+
+1. **Il cerchio giallo occupava spazio.** Nel kit è un `::before` **assoluto** 26×26
+   (`core.css:10972-10986`, `top: 0; left: 50%; translate(-50%)`), quindi non entra nel
+   flusso: la voce misura `padding + cifra`. In Figma era un frame `Level` con fondo giallo
+   che *huggava* il testo — la voce attiva usciva 40 di larghezza dove il kit ne dà 26,66.
+   Rifatto come ELLIPSE in `layoutPositioning: 'ABSOLUTE'` con `constraints CENTER/MIN`.
+2. **La tipografia era 16/24 dove il kit dà `fs-small` (14/20)**, e la voce attiva era `Bold`
+   dove il kit dice `font-weight: 600`. Creato lo stile mancante **`body/small/semibold`** —
+   la famiglia `body/small/*` aveva regular e bold e non il semibold, e il kit lo usa **due
+   volte in questo stesso widget** (`p.level-spec.fs-small.fw-semibold` e la voce `active`).
+3. **La scala aveva cinque voci invece di sette**, e non numerate: il kit dà 1..7 col **4**
+   attivo (`cards-detailed-levelrange-01.html:28-39`). Rifatta sia sul building block sia
+   sull'istanza dentro `type=level`, che ne aveva una copia autorata.
+4. **Lo SLOT `numbers` era `HUG`, quindi non andava a capo mai.** A sm il kit manda la scala
+   su **due righe** (6 + 1) e la colonna passa da 108 a 132 — è il difetto che vale 24 pixel
+   su quella banda. Un `WRAP` dentro un contenitore che hugga cresce e basta: va messo `FILL`.
+
+> **Le due variabili del padding esistevano già e risolvevano bene**
+> (`component/level-range/value/padding-x` 3·8·8·8 e `-active` 5·8·8·8, `core.css:13464` e
+> `:13468`): a sbagliare non era il valore, era la scatola che lo conteneva.
+
+> ⚠ **Scrivere l'etichetta di una voce EREDITATA materializza lo slot, e il contenuto si
+> congela allo stato di quel momento.** Cambiato lo stile sulle otto main, le card 1 e 2 lo
+> hanno preso (lista 114 a lg) e la card 3 no: le sue tre voci erano diventate copie locali
+> quando le avevo scritto il testo. Si vede solo confrontando lo **stile risolto** fra
+> istanze sorelle.
