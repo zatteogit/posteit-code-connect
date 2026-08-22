@@ -2,7 +2,8 @@
 
 Aperta il 22/08 come mozzo del grappolo «da fare» (Σ 2373, +1088 · +737 · +271 · +277).
 Primo giro: **Σ 1006**. Secondo (Link utili + I vantaggi): **Σ 316**. Terzo (le tre card
-`details-content`): **Σ 284**. Quarto (l'hero): **Σ 232** (−32 · −20 · −112 · −68).
+`details-content`): **Σ 284**. Quarto (l'hero): **Σ 232**. Quinto (la card 5):
+**Σ 86** (−32 · −20 · −20 · −14).
 
 ## 1. La scomposizione, che chiude a tutte e quattro le bande
 
@@ -217,3 +218,41 @@ il valore del kit.
 > indici.** Il ciclo che aveva funzionato sulle card (ri-fetch del SET a ogni giro)
 > qui fallisce: `getNodeByIdAsync` del FRAME restituisce un albero i cui figli di slot
 > non risolvono più. Si scrive **una banda per chiamata**.
+
+
+## 7. Quinto giro (22/08) — la card 5, e i due errori che si annullavano a xs
+
+`cards-detailed-bg-01` a **647 · 388 · 394 · 352**, il kit alle quattro bande (era
+647 · 388 · 302 · 298).
+
+> **A xs e sm la card era già «esatta», e non lo era: erano due errori da 32 che si
+> annullavano.** Il kit ha **quattro** voci di `list-check` e Figma tre (−32); il kit non ha
+> il `previous-offer` e Figma sì (+32). A xs le due colonne stanno su righe diverse, quindi
+> il totale tornava; a md e lg no, perché lì la lista e lo spec sono affiancati e a comandare
+> è il **massimo**, non la somma. *Un errore compensato non è un errore piccolo: è un errore
+> che si vede a una banda sola, e non è quella su cui guardi.*
+
+Correzioni, tutte sulle **istanze** (la famiglia ha 24 istanze: gamma 12, `cerca-risultati` 4,
+`brand` 8, e le ultime due schermate sono chiuse):
+
+1. `discount-info` spento (il `previous-offer` non è in `cards-detailed-bg-01`);
+2. **quarta voce** aggiunta alla lista (clone della terza) e i quattro testi del kit;
+3. titolo «Conto bancoposta Base» — che nel `col-md-4` va a capo, ed è il +36 dell'intestazione
+   a md;
+4. le voci portate a **`component/section/body`**: `core.css:14429` dà 18/26 a lg anche a
+   `.display-pop .panel-cards-detailed-bg .list-check li`, e lo stile lo dichiara già.
+
+> ⚠ **Il selettore «ogni TEXT che si chiama `Label`» prende anche l'etichetta del TAG.** Il
+> `.atom/tag` ha un figlio `Label`, e la passata gliel'ha messo il corpo del testo (24 → 32).
+> Il rimedio NON è `setTextStyleIdAsync('')`, che stacca lo stile e lascia i valori — è
+> `resetOverrides()` sull'istanza del tag, che ripristina quello della main.
+
+> **La geometria stantia di una voce di lista non si scioglie dal contenitore.** Round-trip su
+> `counterAxisSizingMode` dell'item: niente. Quello che funziona è
+> `primaryAxisSizingMode` sul frame **`Content`** (che è verticale, quindi lì il primario *è*
+> l'altezza) più `layoutSizingVertical` FIXED→HUG sull'item. Una voce restava a 32 con dentro
+> un testo da 26 e padding 4/4 — cioè 2px, che sono esattamente il residuo che teneva la card
+> a 350 invece di 352.
+
+**Resta**: la card 3 (widget `level-range`, da costruire) e la card 4
+(`cards-detailed-bg-03`, che ha specifiche *boxed* e una nota al posto di lista e prezzo).
