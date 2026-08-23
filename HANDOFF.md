@@ -1,5 +1,27 @@
 # Passaggio di consegne
 
+## Stato al 23/08 — `assistenza-chiamaci` chiusa a Σ 0, cancello visivo compreso
+
+`assistenza-chiamaci` è passata da **Σ 1665** a **Σ 0**. Kit e Figma:
+**3726 · 2935 · 3183 · 3199**. Il dump completo trova **200/200 frame**, 50
+pagine, zero monche, zero geometrie stantie e zero sbordamenti; nessuna chiusa
+è stata riaperta. Diff a blocchi 8×8: **6,73 / 6,16 / 8,35 / 7,36 %**. Diario:
+`scratchpad/schermata-assistenza-chiamaci.md`.
+
+Corretto `Card/call/default` con tipografia responsive e geometria naturale;
+la BOOLEAN esistente `has second contact` porta il ramo opzionale. Creato
+`.building-blocks/accordion/rich-body` (`15595:5262`) dentro lo SLOT `Content`
+degli item aperti. Aggiunto alla page `Asset` l'editoriale esatto
+`ico-cloud-assistenza-01` (`15600:46`) e riusato `ico-cloud-online`
+(`14743:115287`). A xs la griglia card usa la variabile esistente
+`component/main/card-grid/row-gap` e il media object collassa verticalmente,
+come Bootstrap nel kit.
+
+I tre commenti noti (due label di lista e `h2.content-heading`) sono coperti ma
+restano aperti: mancano id REST e token per risolverli verificabilmente.
+Prossima priorità live per grappolo: **`a02` (Σ 1530)**, poi
+**`hub-scheda` (Σ 1483,47)**.
+
 ## Stato al 23/08 — `posteid` chiusa a Σ 1,43, cancello visivo compreso
 
 `posteid` è passata da **Σ 1944,0313** a **Σ 1,4313**. Kit:
@@ -22,9 +44,9 @@ simmetrici. Le variabili BOOLEAN della collection `Responsive` continuano a
 governare collapsed/extended, ricerca, azioni ed etichette per modo.
 
 Il commento «**da rivedere tutta**» è coperto dal rifacimento ma resta aperto:
-nessun tool disponibile espone i commenti Figma e manca il token REST. Prossima
-priorità per grappolo: **`assistenza-chiamaci` (Σ 1665)**, con tre pin noti su
-due `list/item > Label` e `h2.content-heading`.
+nessun tool disponibile espone i commenti Figma e manca il token REST. La
+priorità successiva di quel giro era `assistenza-chiamaci`, ora chiusa nel
+paragrafo sopra.
 
 ## Stato al 22/08 — `gamma` chiusa a Σ 0, cancello visivo compreso
 

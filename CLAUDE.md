@@ -6006,3 +6006,31 @@ i tre si **pareggiano in altezza** (`flex: 1 1 0`), che in Figma è `FILL` verti
 bassi** e `HUG` sul più alto. Il primario delle card e dell'hero è `.btn-primary` **senza
 icona**; il secondario è `.btn-default` con `001b-arrow-forward-m`; lo `.show-more` porta
 `019a-plus-m`. E `.content-heading` nuda è **`text-align: center` a xs** (`core.css:12874`).
+
+## `assistenza-chiamaci` chiusa a Σ 0 (23/08) — slot ricco, booleano opzionale e colonne che collassano
+
+Trentasettesima schermata: **3726 · 2935 · 3183 · 3199**, da Σ 1665 a **0**.
+Dump globale **200/200**, zero monche, stantie e sbordamenti; diff a blocchi
+8×8 **6,73 / 6,16 / 8,35 / 7,36 %**. Diario in
+[`scratchpad/schermata-assistenza-chiamaci.md`](scratchpad/schermata-assistenza-chiamaci.md).
+
+> **Un accordion aperto non richiede una nuova variante se la variante ha già uno SLOT.**
+> Il placeholder del primo item valeva 24 px, ma il kit chiedeva un corpo ricco responsive da
+> 488 · 272 · 272 · 224. Creato un solo `.building-blocks/accordion/rich-body` con paragrafi e
+> due `list/item` check, poi inserito nello SLOT `Content`: i pannelli diventano 562 · 346 ·
+> 346 · 298 senza duplicare il set accordion.
+
+> **La BOOLEAN va sul ramo che esiste solo in quella casistica.** In `Card/call/default` gli
+> 8 px mancanti da sm in su appartenevano al secondo contatto, non alla card: il portatore è
+> il ramo governato da `has second contact`. Una correzione sulla card intera avrebbe mosso
+> anche le istanze a contatto singolo.
+
+> **Quando Bootstrap collassa le colonne, il difetto non è l'altezza del pill ma il suo asse.**
+> A xs il media object restava `HORIZONTAL` in due colonne da 166 px: le label andavano a capo
+> e il pill usciva 51 px più corto. `VERTICAL` + `FILL` + gap 16 produce 83 + 16 + 96 = 195,
+> cioè il DOM voce per voce; nessun clamp e nessun padding compensatorio.
+
+> **Un asset swap conserva il canvas dello slot, non necessariamente la misura visibile del
+> raster.** Il carrier comune 200×128 con fill `FIT` rende l'assistenza 181×128 e l'online
+> 200×120. È il modo stabile per due asset editoriali con rapporti diversi dentro la stessa
+> property `INSTANCE_SWAP`.
