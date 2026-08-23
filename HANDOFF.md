@@ -1,5 +1,33 @@
 # Passaggio di consegne
 
+## Stato al 23/08 — `a02` chiusa a Σ 0, carosello e hero riallineati
+
+`a02 · Concept A (Elenco, no prezzo)` è passata da **Σ 1530** a **Σ 0**.
+Kit e Figma: **2475 · 2125 · 2451,1875 · 2412**. Il dump completo trova
+**200/200 frame**, 50 pagine, zero monche, zero geometrie stantie e zero
+sbordamenti; checksum **557.832,3888**. Diario:
+`scratchpad/schermata-a02.md`.
+
+Il difetto dominante non era un blocco semplicemente assente: il consumer
+mostrava il contenuto di «L'offerta» dentro una scatola quasi della stessa
+altezza. È stato sostituito con la composizione `slick-h-scroll` già validata
+su `scheda-default`, riusando `Card/comparison/default`, offer box, frecce e
+puntini. Il consumer è stato poi ricondotto al markup reale di `a02`: **4 card**
+e puntinazione **4/2/2/2**. Nessun nuovo componente o asse di variante.
+
+Nell'hero sono stati ripristinati il testo integrale della prima voce,
+`Spedisci online` e il margine responsive lista→CTA a xs/sm. Il margine
+inferiore `.content` (16/24/32/32) era contato due volte fra carosello e blocco
+successivo: rimosso solo sull'istanza di pagina. La main
+`Card/comparison/default` ora conserva la barratura anche su «al mese» nel
+ramo `previous-offer`, come il `<del>` del kit.
+
+Il gate visivo server-side conferma stessa struttura, contenuti e asset. Le
+sole differenze macroscopiche nei PNG del kit sono lo stato temporale del
+carosello (slide/dot attivi) e il pulsante torna-su iniettato a runtime, non
+divergenze del consumer statico. Prossima priorità live per grappolo:
+**`hub-scheda` (Σ 1483,47)**.
+
 ## Stato al 23/08 — `assistenza-chiamaci` chiusa a Σ 0, cancello visivo compreso
 
 `assistenza-chiamaci` è passata da **Σ 1665** a **Σ 0**. Kit e Figma:

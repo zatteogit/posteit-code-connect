@@ -6034,3 +6034,29 @@ Dump globale **200/200**, zero monche, stantie e sbordamenti; diff a blocchi
 > raster.** Il carrier comune 200×128 con fill `FIT` rende l'assistenza 181×128 e l'online
 > 200×120. È il modo stabile per due asset editoriali con rapporti diversi dentro la stessa
 > property `INSTANCE_SWAP`.
+
+## `a02` chiusa a Σ 0 (23/08) — contenuto sbagliato quasi isometrico e cardinalità del consumer
+
+Trentottesima schermata: **2475 · 2125 · 2451,1875 · 2412**, da Σ 1530 a **0**.
+Dump globale **200/200**, zero monche, stantie e sbordamenti; checksum
+**557.832,3888**. Dettaglio in
+[`scratchpad/schermata-a02.md`](scratchpad/schermata-a02.md).
+
+> **Un'intera sezione può mancare con un delta piccolo se al suo posto c'è una scatola quasi
+> isometrica.** `a02` saltava visivamente «Scegli l'opzione», ma il consumer di «L'offerta»
+> occupava 962/652/596/618 px: la pagina non denunciava il buco con mille pixel di delta. La
+> diagnosi è venuta dall'albero e dall'affiancamento, non dalla somma.
+
+> **Riusare il blocco non significa ereditarne la cardinalità demo.** La composizione
+> `slick-h-scroll` di `scheda-default` aveva 11 card nel catalogo; il markup `a02` ne dichiara
+> quattro. Clonato il tier riusabile, il consumer è stato ridotto a 4 card e puntini
+> 4/2/2/2, lasciando intatti `Card/comparison/default`, frecce e offer box.
+
+> **Il margine fra due `.content` si conta una volta.** Il wrapper riusato portava
+> 16/24/32/32 px nel proprio `paddingBottom`, ma il blocco successivo rappresentava già la
+> separazione della cascata. Togliere quel solo contributo sull'istanza ha chiuso esattamente
+> le quattro bande; nessun clamp e nessuna modifica della main `layout/content`.
+
+> **Un `<del>` su due righe è una proprietà del ramo condiviso.** La variante
+> `previous-offer` barrava `4€` ma il carrier annidato della Card azzerava la decorazione su
+> «al mese». Corretto l'override dentro la main `Card/comparison/default`, non le 16 istanze.
