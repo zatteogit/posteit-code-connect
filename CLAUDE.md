@@ -6060,3 +6060,30 @@ Dump globale **200/200**, zero monche, stantie e sbordamenti; checksum
 > **Un `<del>` su due righe è una proprietà del ramo condiviso.** La variante
 > `previous-offer` barrava `4€` ma il carrier annidato della Card azzerava la decorazione su
 > «al mese». Corretto l'override dentro la main `Card/comparison/default`, non le 16 istanze.
+
+## `hub-scheda` chiusa a Σ 0 (23/08) — famiglia mancante, video booleani e visibilità header
+
+Trentanovesima schermata: **2984,5 · 3314,5 · 3296,9688 · 3508,5**, da
+Σ 1483,4688 a **0**. Dump globale **200/200**, zero monche, stantie e
+sbordamenti; checksum **559.170,8576**. Dettaglio in
+[`scratchpad/schermata-hub-scheda.md`](scratchpad/schermata-hub-scheda.md).
+
+> **Un segnaposto nominato «nessuna famiglia Figma» non va stirato fino al numero.** L'hero
+> da 116/124/132/132 rappresentava un carosello double da 412/724,75/415,5/415,5: creata
+> `hero/content-double`, con quattro varianti e le property editoriali. Il fotogramma statico
+> del GIF è una rappresentazione documentata dello stato runtime, non un asset inventato.
+
+> **Play e controlli sono presenze ortogonali, quindi BOOLEAN sulla main.** `Embed/Video`
+> espone `show-play=true` e `show-controls=false` per default. Il consumer YouTube eredita;
+> il video base inverte i due valori. Nessuna seconda famiglia e nessun override strutturale.
+
+> **Una classe `col-md-*` non restringe a sm.** La colonna editoriale da 596 px era una
+> lettura anticipata del breakpoint: il kit resta a 720 fino a md. La stessa diagnosi vale
+> per il video, che segue il 16:9 della larghezza effettiva e non una quota fissa di 360 px.
+
+> **Nascondere un'azione non significa rimuovere il suo frame di bilanciamento.** L'audit di
+> landing, premium e PosteID conferma che `show-menu`, `show-search`, `show-assistance` e le
+> variabili `Responsive` bastano. I frame laterali restano vivi e si spengono solo i loro
+> contenuti, così il logo rimane centrato. Il drawer assistenza può restare montato e chiuso:
+> trigger e presenza del pannello sono stati diversi. Dettaglio in
+> [`scratchpad/visibilita-header-landing-iniziative.md`](scratchpad/visibilita-header-landing-iniziative.md).

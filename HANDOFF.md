@@ -1,5 +1,37 @@
 # Passaggio di consegne
 
+## Stato al 23/08 — `hub-scheda` chiusa a Σ 0; audit visibilità completato
+
+`hub-scheda` è passata da **Σ 1483,4688** a **Σ 0**. Kit e Figma:
+**2984,5 · 3314,5 · 3296,9688 · 3508,5**. Il dump completo trova
+**200/200 frame**, 50 pagine, zero monche, zero geometrie stantie e zero
+sbordamenti; checksum **559.170,8576**. Diario:
+`scratchpad/schermata-hub-scheda.md`.
+
+Creato il set `hero/content-double` (`15631:5930`) con quattro breakpoint,
+perché il consumer portava un segnaposto e non esisteva una famiglia
+equivalente. La main `Embed/Video` (`11302:10471`) espone ora le BOOLEAN
+retrocompatibili `show-play` e `show-controls`; YouTube e video base usano le
+due combinazioni senza duplicare il componente. Corretti anche rapporto 16:9,
+colonne sm/md, trascrizione e barra social.
+
+La tavola Figma è rigenerata: `a02`, `assistenza-chiamaci` e `hub-scheda` sono
+fra le chiuse; 52 righe, Delta senza wrap e margini sezione 80 px verificati
+su screenshot. Prossima priorità per grappolo: **`milano-cortina` (Σ 761,89)**,
+poi **`hub-indice` (Σ 463,26)**.
+
+Audit header in `scratchpad/visibilita-header-landing-iniziative.md`: landing e
+premium riusano la stessa navbar; PosteID spegne menu, ricerca e assistenza ma
+mantiene visibili i frame laterali vuoti. Il drawer assistenza può restare
+montato e chiuso: la sua presenza è indipendente dal trigger. Nessuna nuova
+famiglia iniziative necessaria; bastano BOOLEAN di istanza e variabili
+responsive esistenti.
+
+Audit commenti: i tre pin noti su `assistenza-chiamaci` ricadono nelle aree già
+corrette (`Card/call/default`, item lista e `h2.content-heading`). Non emerge un
+difetto statico residuo; la risoluzione formale dei thread richiede però gli ID
+REST dei commenti, non disponibili nel tool corrente.
+
 ## Stato al 23/08 — `a02` chiusa a Σ 0, carosello e hero riallineati
 
 `a02 · Concept A (Elenco, no prezzo)` è passata da **Σ 1530** a **Σ 0**.
