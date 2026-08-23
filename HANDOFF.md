@@ -1,23 +1,30 @@
 # Passaggio di consegne
 
-## Stato al 23/08 — `posteid`: corretta la base, fase 0 completata
+## Stato al 23/08 — `posteid` chiusa a Σ 1,43, cancello visivo compreso
 
-La prossima schermata resta **`posteid`**, ma la distanza reale è **Σ 1944,0313**, non
-2348. Il renderer SSI serviva il documento assemblato dalla root e perdeva il CSS locale
-`css/posteid.css` (404): `tools/ssi_inline.py` ora conserva con `<base>` la directory URL
-della pagina sorgente. Nuovo kit: **1811,4531 · 1484,8594 · 1125,8594 · 1121,8594**;
-Figma: 1139 · 879 · 781 · 801; delta: **−672,4531 · −605,8594 · −344,8594 ·
-−320,8594**. Diario: `scratchpad/schermata-posteid.md`.
-La rigenerazione completa ha chiuso **200 render, zero errori e zero variazioni** fuori
-da queste quattro righe.
+`posteid` è passata da **Σ 1944,0313** a **Σ 1,4313**. Kit:
+**1811,4531 · 1484,8594 · 1125,8594 · 1121,8594**; Figma:
+**1811,2 · 1484,2 · 1125,6 · 1121,6**; delta:
+**−0,2531 · −0,6594 · −0,2594 · −0,2594**. Il dump completo trova
+**200/200 frame, zero monche e zero sbordamenti**. Gate a blocchi 8×8:
+**8,88 / 7,27 / 7,07 / 6,58 %**. Diario completo:
+`scratchpad/schermata-posteid.md`.
 
-Il commento aperto pertinente è «**da rivedere tutta**». Il censimento read-only conferma
-che i frame contengono due `Card/simple/default` segnaposto e omettono i due messaggi di
-stato e l'accordion «Le tue credenziali SPID». La fase 0 di libreria propone di comporre la
-pagina con `Launcher`, `Card/service` + `.building-blocks/summary/field`,
-`box-message/default/small` e `Accordion/Default` pills. Unico gap minimo: esporre il testo
-`Message` su `box-message/default/small`, mantenendo invariati i default. Nessuna mutazione
-Figma è stata ancora eseguita.
+Creati i set `Card/posteid-data` (`15560:5337`) e
+`Accordion/posteid-credentials` (`15564:5371`); esposta la TEXT
+`Message#15551:0` su `box-message/default/small`. Le quattro pagine riusano
+componenti vivi e asset remoti esatti, senza placeholder.
+
+L'header condiviso non è stato duplicato: aggiunte tre BOOLEAN retrocompatibili
+`show-menu`, `show-search`, `show-assistance`, tutte `true` di default. Nelle sole
+quattro istanze PosteID sono `false`; i frame laterali restano visibili e
+simmetrici. Le variabili BOOLEAN della collection `Responsive` continuano a
+governare collapsed/extended, ricerca, azioni ed etichette per modo.
+
+Il commento «**da rivedere tutta**» è coperto dal rifacimento ma resta aperto:
+nessun tool disponibile espone i commenti Figma e manca il token REST. Prossima
+priorità per grappolo: **`assistenza-chiamaci` (Σ 1665)**, con tre pin noti su
+due `list/item > Label` e `h2.content-heading`.
 
 ## Stato al 22/08 — `gamma` chiusa a Σ 0, cancello visivo compreso
 

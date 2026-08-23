@@ -296,7 +296,8 @@ esiste nel kit, non *quanti componenti* debbano rappresentarla.
 ## Nodi Figma chiave
 
 - **`header` set 2889:15493** — rifatto dall'utente il 31/07 come famiglia unica:
-  `area` (public/my/vol) × `logged-user` × `sticky-cta` + booleano `show-top-bar`
+  `area` (public/my/vol) × `logged-user` × `sticky-cta` + booleani `show-top-bar`,
+  `show-menu`, `show-search`, `show-assistance`
   (che copre l'ambito landing). 5 varianti; `header/pubblica`, `header/privata`,
   `header/VOL`, `header/landing` sono ora **ghost** (parent null) e
   `.building-blocks/header/notifications-alert` è cancellato.
@@ -317,6 +318,15 @@ esiste nel kit, non *quanti componenti* debbano rappresentarla.
   con `createVariableAlias` — stessa forma di `component/button/group/responsive-size`);
   `header/cart-bar` set **11465:333** coi 4 token `Component:cart/*` e i 2 stili
   `component/cart/title{,-strong}` (16/20, 400 e 700).
+- Le BOOLEAN di componente e le BOOLEAN responsive hanno ruoli diversi e si
+  compongono: le prime sono master switch d'istanza (`true` di default), le
+  seconde governano i modi `xs/sm/md/lg` (`show-collapsed-menu`,
+  `show-extended-menu`, `show-search`, `show-actions`, label help). Per un
+  header senza azioni, come PosteID, si spengono i **contenuti** con le property
+  e si lasciano vivi i frame laterali: nascondere `left`/`right` rompe la
+  simmetria che centra il marchio. Non legare `show-assistance` alle notifiche:
+  due istanze notification conservano «Assistenza» come vecchio label interno,
+  ma l'icona remota è `notifications-m` e non sono assistenza.
 - Il **modo esplicito sta sul SET**, non sulle varianti: un componente estratto
   o clonato fuori da un set perde il modo e rende al **default della
   collection, che è `xs`** — rimetterlo sempre a mano.
