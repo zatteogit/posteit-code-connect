@@ -13,6 +13,20 @@ diagnosi, che stanno nei file `scratchpad/schermata-<nome>.md`.
 | `figma-altezze.json` | altezza dei **200 frame di pagina** su «Pagine di esempio», nell'ordine `xs · sm · md · lg`. **Si rigenera**, non si scrive a mano: `tools/gate/dump_altezze.js` → `grezzo/figma.tsv` → `tools/gate/monta_altezze.py` |
 | `tools/gate/classifica.py` | la differenza fra i due, ordinata. È il modo di **scegliere** la schermata successiva |
 
+## ⚠ Il quarto difetto: le risorse relative cambiavano base URL
+
+`ssi_inline.py` assembla la pagina in un file temporaneo nella root del kit. Gli URL
+relativi del documento, però, appartengono alla directory della pagina chiamante: spostare
+il file senza conservarne la base li cambia in silenzio. `posteid.shtml` include
+`css/posteid.css`; nel vecchio gate diventava `/css/posteid.css` (**404**) invece di
+`/pages/posteit-area/iniziative/posteid/css/posteid.css`.
+
+La pagina continuava a rendere e restituiva numeri plausibili, ma senza il CSS locale:
+`posteid` misurava 1904,4531 · 1577,8594 · 1234,8594 · 1230,8594. Ora il documento
+assemblato riceve un `<base>` derivato dalla pagina sorgente e misura **1811,4531 ·
+1484,8594 · 1125,8594 · 1121,8594**. Una scansione dei sorgenti conferma che, fra le 50
+pagine, questo è l'unico asset di pagina con URL relativo.
+
 ## ⚠ Il terzo difetto della base: era compilata a mano, e invecchiava in silenzio
 
 Il 13/08 `figma-altezze.json` era **stale su quattro pagine** — `a01`, `a06`, `b01` e

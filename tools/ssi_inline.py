@@ -16,7 +16,7 @@ niente: sono un difetto del kit (`milano-cortina.shtml:48` include un file che
 non esiste), e la pagina va misurata lo stesso. La differenza e' che quelli
 vengono ELENCATI su stderr, quindi non passano inosservati.
 """
-import re, sys, os
+import html, re, sys, os
 
 ROOT = os.environ.get(
     "KIT_ROOT",
@@ -103,6 +103,24 @@ if not os.path.exists(sorgente):
              f"(i path del kit partono da /pages/… — «posteit/home.shtml» non e' «/pages/posteit/home.shtml»)")
 
 testo, senzavalore = variabili(inline(page))
+
+# Il file assemblato viene scritto nella root del kit, ma il browser deve
+# continuare a risolvere le risorse relative dalla directory della pagina
+# originale. Senza questa base, per esempio `posteid.shtml` chiede
+# `css/posteid.css`: servendo `__gate_pag_posteid.html` dalla root la richiesta
+# diventa `/css/posteid.css` (404) invece di
+# `/pages/posteit-area/iniziative/posteid/css/posteid.css`. La pagina resta
+# valida e produce misure plausibili, ma senza il proprio CSS locale.
+#
+# È la semantica del documento SSI originale: gli include sono espansi dentro
+# la pagina, quindi anche i loro URL relativi si risolvono rispetto alla URL
+# della pagina chiamante, non rispetto al file incluso né al file temporaneo.
+base = os.path.dirname('/' + page.lstrip('/')).rstrip('/') + '/'
+tag_base = f'<base href="{html.escape(base, quote=True)}">'
+testo, n_head = re.subn(r'(<head\b[^>]*>)', rf'\1\n  {tag_base}', testo, count=1, flags=re.I)
+if n_head != 1:
+    sys.exit(f"ssi_inline: <head> non trovato o ambiguo in {page}")
+
 open(os.path.join(ROOT, out), "w", encoding="utf-8").write(testo)
 for m in mancanti:
     print(f"ssi_inline: include mancante nel kit: {m}", file=sys.stderr)

@@ -1,5 +1,24 @@
 # Passaggio di consegne
 
+## Stato al 23/08 — `posteid`: corretta la base, fase 0 completata
+
+La prossima schermata resta **`posteid`**, ma la distanza reale è **Σ 1944,0313**, non
+2348. Il renderer SSI serviva il documento assemblato dalla root e perdeva il CSS locale
+`css/posteid.css` (404): `tools/ssi_inline.py` ora conserva con `<base>` la directory URL
+della pagina sorgente. Nuovo kit: **1811,4531 · 1484,8594 · 1125,8594 · 1121,8594**;
+Figma: 1139 · 879 · 781 · 801; delta: **−672,4531 · −605,8594 · −344,8594 ·
+−320,8594**. Diario: `scratchpad/schermata-posteid.md`.
+La rigenerazione completa ha chiuso **200 render, zero errori e zero variazioni** fuori
+da queste quattro righe.
+
+Il commento aperto pertinente è «**da rivedere tutta**». Il censimento read-only conferma
+che i frame contengono due `Card/simple/default` segnaposto e omettono i due messaggi di
+stato e l'accordion «Le tue credenziali SPID». La fase 0 di libreria propone di comporre la
+pagina con `Launcher`, `Card/service` + `.building-blocks/summary/field`,
+`box-message/default/small` e `Accordion/Default` pills. Unico gap minimo: esporre il testo
+`Message` su `box-message/default/small`, mantenendo invariati i default. Nessuna mutazione
+Figma è stata ancora eseguita.
+
 ## Stato al 22/08 — `gamma` chiusa a Σ 0, cancello visivo compreso
 
 **Base**: 200 frame, checksum **552.694,7888**. **35 schermate chiuse su 50, tutte ferme.**
@@ -2516,4 +2535,3 @@ La skill `figma-code-sync` è versionata in `.claude/skills/figma-code-sync/`. �
   e' un colore sbagliato: si vede solo guardando. Bordo gia' campionato su `form-02` a lg;
   serve il campionamento per 2 pattern x 4 bande e poi il vettore, come per l'ellisse di
   Concept A.
-
