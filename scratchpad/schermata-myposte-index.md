@@ -335,3 +335,511 @@ su tutte e quattro le bande. *Un cambio di carrier si verifica dal fatto che NON
   `padding-right` (`padding: 24px 240px 24px 24px`). A 558 di larghezza il pannello di testo
   esce quindi 270 contro i 292 del kit. La famiglia ha **zero istanze**, quindi si corregge sul
   componente senza toccare nessun consumatore.
+
+## 11. «In evidenza» a delta 0 sulle quattro bande (21/08, secondo giro)
+
+Base rigenerata a inizio giro: **549.076,6789**, identica a quella di consegna (200 frame,
+zero stantie, zero sbordi) — nessun altro autore aveva toccato il file.
+
+Blocco **454 · 287 · 325 · 309**, il contributo del kit alla cifra (era −13 / +170 / −45 / −23);
+`myposte-index` da Σ **629 a Σ 378**, e le **196 bande restanti identiche alla cifra** a ogni
+passo. Il totale del file: 549.076,6789 → **548.987,6789**, cioè −89 = la somma dei quattro
+delta di questa sola schermata.
+
+### Che cos'era
+
+Il kit fa un `slick-h-scroll-item-double-optdevice-fullspace`: **tre** slide
+(`cards-picture-stretch-00` + `cards-bg-03` ×2), `slidesToShow` **2 da 992** e 1 sotto
+(`poste-it.js:242`), pista che ritaglia, frecce iniettate a runtime, nessun puntino
+(`dots: false`). Figma ne aveva **due**, tutt'e due `mosaic-stretch`, in una `row` senza
+ritaglio che a xs **sbordava di 354px** (744 di contenuto in un container da 390).
+
+### Il modello della riga, e i due margini che hanno un nome
+
+    row row-space (slick-slider)   paddingTop = component/main/row-space/margin-top (16·16·24·24)
+                                   paddingBottom = 8  ← .slick-slider (accessible-slick-theme.css:36)
+      slick-list (pista)  CLIP     paddingBottom = 7  ← netto del padding 8/6/15/6 e dei
+                          gap 24     margini -8/-6/-8/-6 del kit (core.css:12694)
+        3 slide 390 · 720 · 458 · 558
+
+L'aritmetica chiude alle quattro bande: `heading + 8 + mt + (traccia + 7) + 8 + margin del
+.content`. Le larghezze escono dal gutter senza inventare numeri: a md `458+24+458 = 940` e a
+lg `558+24+558 = 1140` riempiono **esattamente** il contenuto, cioè le due slide che il kit
+mostra.
+
+> **I due margini nominabili tengono ognuno il suo portatore; la coppia che si annulla si
+> ripiega sul nodo che la possiede.** Il `padding 8/…/15` e il `margin -8/…/-8` della
+> `.slick-list` sono dello stesso elemento e si cancellano a 0 sopra e 7 sotto: metterli come
+> due numeri separati avrebbe richiesto un `paddingTop` negativo, che non esiste. Il netto sta
+> sul nodo, con la regola CSS scritta nel nome.
+
+### L'asse che mancava: `layout = stretch | stacked`
+
+`cards-picture-stretch-00` ha **`mode-sm-stretch mode-md-stretch mode-lg-stretch`**, cioè
+impila solo a xs. Nessuna delle due famiglie Figma lo rendeva: `.pattern/card/picture/mosaic-stretch`
+è `md+lg` (`cards-picture-stretch-mosaic-01`, home) e `Card/picture/stretch` è `xs+lg`
+(`cards-picture-stretch-01/02`, ui-elements/brand/home).
+
+> **Le quattro `mode-<banda>-stretch` sono regole in BANDA CHIUSA** — `core.css` 13265 (xs),
+> 13842 (sm), 14143 (md), 14302 (lg): **ogni banda stringe o impila per conto suo**, e non
+> cascatano. Quindi non sono tre partizioni da enumerare: sono **una domanda indipendente per
+> banda**, cioè un asse ortogonale al `breakpoint`. E **tutte e otto le combinazioni esistono
+> nel kit**, fra i tre include — l'asse non è speculativo.
+
+Aggiunto `layout` a **`Card/picture/stretch`** (la famiglia pubblica, la cui ancora *è*
+`.panel-cards-picture` + `mode-*-stretch`): le 4 varianti esistenti rinominate col valore che
+già rendevano, 4 complementi costruiti per clone. **Le 32 istanze di `home` e `brand` non si
+sono mosse di un pixel**: rinominare una variante non ne cambia l'id, e i padding sono già
+legati **per modo**, quindi al clone basta il modo giusto.
+
+### Cinque difetti di famiglia, trovati misurando
+
+1. **`min-height: 186px` su `.picture-wrap-left`** (in tutte e quattro le bande) è ciò che dà
+   l'altezza naturale alla picture card: senza, la carta usciva 168 invece di 188. Messo sulle
+   4 varianti `stretch`.
+2. **Il `<p>` porta `margin: 0 0 8px`** (`core.css:7795`) e il frame `p` non lo aveva. Aggiunto
+   su entrambe le famiglie. ⚠ Il clamp del paragrafo è portato dal **`maxHeight` del frame**:
+   aggiungere il padding senza alzare il tetto si sarebbe mangiato una riga.
+3. **Il clamp era mal calibrato**: 62 dove `.line-clamp-2` dà 2×24 e 54 non è multiplo di
+   nessuna interlinea. Portato a 2 righe (3 a xs, `.line-clamp-xs-3`).
+4. **`.cards-content` ha `mb-1`**, cioè gap **4**, non 8.
+5. **`.h4` del kit è 20/28** (`core.css:317-322`) e la bg card indossava `heading/small`, che
+   modella l'`h3` ed è 20/**30**. Creato lo stile **`heading/h4`** coi tre token
+   `typography/heading/{size,line-height,letter-spacing}/h4` accanto al `weight/h4` che
+   esisteva già dal 16/08 — chiude la voce aperta in `CLAUDE.md`.
+
+Dopo le cinque, le altezze **naturali** delle carte coincidono col kit voce per voce —
+`188/186/186`, `206/210/210`, `188/186/186` — che è una prova più forte del totale: un totale
+si azzecca col numero sbagliato, tre naturali diversi per banda no. L'equalizzazione
+(`equalize-height-forced`) è resa con `FILL` sulle corte e `HUG` sulla più alta.
+
+### Il cancello visivo: sei correzioni, zero pixel
+
+Diff a blocchi 8×8 a lg **21,24 % → 16,50 %**, e le 200 altezze **identiche alla cifra prima e
+dopo ognuna**.
+
+- **Il rettangolo dashed della «SPECIFICA FOCUS» era acceso** su tutte e 8 le varianti di
+  `Card/picture/stretch` (`mostra-specifica = true`), quindi si vedeva anche su `home` e
+  `brand`. `mosaic-stretch` lo tiene spento: *incoerenza fra fratelli*, e non serviva il kit
+  per vederla.
+- **Mancava il secondo fondo della carta.** `.panel-cards.cards-pattern.cards-pattern-02`
+  (`myp.css:69`) è un `background-image` **sulla carta**, sotto quello del `.panel-wrap`: due
+  fondi impilati. Asset già nella page `Asset`, riusato per `imageHash` —
+  `bg-pattern-cards-service-02` 1140×434 a grandezza naturale, `bottom right`, e a xs
+  `-xs-01` 767×200 `bottom center` (`myp.css:109`).
+- **`bg-risparmio@2x` non era da nessuna parte**: terzo gradino della cascata degli asset —
+  caricato e aggiunto alla page `Asset` (griglia «Card e pill»), poi dipinto al posto
+  dell'illustrazione di libreria `Hero/Conti Carte e Finanziamenti`, con le
+  `background-position` del CSS come vincoli (`right 16 center` a sm, `right 8 bottom 8` a
+  md·lg, `center bottom 8` a xs).
+- **La picture card dipingeva `cards-picture-02a/02b`**, cioè l'asset di `brand`: il kit dà
+  `01b` a xs e `01a` da sm. Override d'istanza, perché la main serve anche brand/home.
+- **Mancavano le frecce.** ⚠ Il loro `top` (−43, −53 a lg) è relativo al **box della `.row`**,
+  che in Figma **ingloba il `margin-top` come padding**: la `y` giusta è
+  `paddingTop + (top − 18)`, non `top − 18`. Prima versione 24px troppo in alto.
+- **La CTA stava 12px troppo in alto**: nel kit `.panel-body` è `display:flex; flex:1 1 0%` e
+  **assorbe lo spazio**, spingendo il piede in basso. Riprodotto stirando la colonna di testo
+  (`FILL`) e facendo crescere il frame `p`. ⚠ `maxLines` sul TEXT **non attecchisce** (scritto
+  2, rilegge `null`), quindi il clamp è passato dall'`maxHeight` del frame all'**altezza fissa
+  del TEXT**: così il frame può crescere e il testo resta a due righe. Dopo: CTA a **25 dal
+  fondo della carta** alle quattro bande, il valore del kit.
+
+### Altri fatti da non ri-derivare
+
+- Il `padding-right` di `.panel-cards-bg.bg-config-01.mode-stretch .panel-wrap` **È** la banda
+  dell'immagine — 240 (sm, lg) e 180 (md) — non 24 + 240: `Card/bg/config-01-stretch` li
+  sommava e il pannello di testo usciva 24 stretto. A xs lo stesso vale per il
+  `padding-bottom: 160`.
+- **`maxWidth` per variante**: `Card/picture/stretch` porta un morsetto su ogni variante (743 ·
+  472 · 619 · 752) e il clone se l'è portato dietro, per cui una slide restava 472 dentro una
+  pista da 720 **con l'altezza giusta**. Nessuna misura di altezza poteva vederlo; si azzera
+  sull'istanza, che è contenuto di pagina.
+
+### Restano aperte su questa schermata
+
+Delta di pagina **−81 / +125 / −85 / −87**. Per blocco: `abstract` −24 (xs) e −16/−24/−8,
+`Operazioni veloci` −24/−16/−16/−16, `Le tue attività` −45/−35/−19/−43, `Per i dipendenti`
+−56/+60/−40/−40, `Profilo finanziario` +60/+140/+20/+20.
+
+## 12. «Profilo finanziario» a delta 0 sulle quattro bande (21/08)
+
+Blocco **424 · 272 · 256 · 256**, il contributo del kit alla cifra (era +60 / +140 / +20 / +20).
+Carta **368 · 208 · 184 · 184**, anch'essa al pixel. Base **548.987,6789 → 548.747,6789**: il calo
+è **−240**, cioè la somma dei quattro delta di questa schermata e nient'altro (guardia sul
+checksum del TSV). Σ **378 → 368**.
+
+`cards-bg-04` è `.panel-cards-bg.mode-ctaset.bg-config-01.cards-pattern.cards-pattern-01` —
+**senza `mode-stretch`**, quindi una regola diversa da quella di `cards-bg-03`
+(`core.css:9316` invece di `:9324`) e il pattern `-01` invece del `-02`. La famiglia è
+`Card/bg/config-01`, e il censimento sui 200 frame dice **4 istanze vive, tutte qui**: come nel
+kit, dove `cards-bg-04` compare su `myposte-index` e sulla sola demo `ui-elements-cards`.
+
+### Quattro difetti, e il quarto teneva in piedi il conto degli altri
+
+1. **A sm la carta era impilata** (immagine sotto, 160 di banda) dove il kit la vuole
+   **affiancata**: `padding-right: 240` da sm. Da sola valeva ~+136.
+2. **Il `padding-right` È la banda dell'immagine** — 240 a sm, **280** da md; a xs è il
+   `padding-bottom: 160`. Figma sommava 24 di padding **più** la banda. Stesso difetto già
+   chiuso su `Card/bg/config-01-stretch`, e stessa forma: il pannello di testo esce 24 stretto.
+3. **Il gap dopo il titolo era 16** dove l'`h2.h3` porta `margin-bottom: 8`; e al frame `p`
+   mancava il `margin-bottom: 8` del `<p>`.
+4. **Mancava il `margin-bottom` della carta** (16 · 24 · 32 · 32): il token
+   `component/card/margin-bottom` esisteva già con quei valori esatti, legato al `paddingBottom`
+   dello slot `Contenuto` — che non dipinge, quindi è il portatore giusto per un margine.
+
+> **Il quarto difetto stava mascherando il secondo, e a sm il blocco tornava per caso.** Con la
+> carta +24 e il margine −24 il delta di blocco a sm era **0** mentre nessuno dei due pezzi era
+> giusto. È la firma già scritta qui — *un delta di blocco è la somma di difetti che si
+> annullano* — e il controllo che la rompe è confrontare **carta e blocco separatamente**.
+
+### Il morsetto, terza volta in due giri
+
+Chiusi i primi tre, la carta a sm restava **+6** con `content` esatto a 158 e il nodo `img` a
+164 invece di 158. Non era geometria stantia: `primaryAxisSizingMode = 'AUTO'` non la muoveva, e
+`overriddenFields` elencava `height` senza spiegare da dove venisse.
+
+> ⚠ **Era un `minHeight` sulla VARIANTE** — 214 a xs·sm, 160 a md·lg — che non compare in
+> `overriddenFields` e che si vede solo interrogandolo per nome. Tolto, le quattro carte sono
+> uscite ai valori del kit. Si aggiunge ai due morsetti già pagati: il `minWidth`/`maxWidth` di
+> `a01` e il `maxWidth` per variante di `Card/picture/stretch` (che il clone si portava dietro).
+
+> **E il valore giusto esisteva, su un altro nodo.** Il kit dichiara
+> `.panel-cards-bg .panel-wrap { min-height: 166px }` (`core.css:9299-9303`): sta sul **wrap**,
+> non sulla carta, e qui non morde a nessuna banda (366 · 206 · 182 · 182). Rimesso lì con
+> l'ancora nella descrizione del set, perché al posto suo non ci si rimetta un numero arbitrario.
+
+### Il cancello visivo
+
+Diff a blocchi 8×8: **16,49 % a lg**, **27,41 % a xs** — e il confronto a scorrimento dice che
+**nessuno scostamento (dx, dy) fra −3 e +3 riduce la differenza** su titolo, paragrafo e CTA:
+sono allineati al pixel, il residuo è antialiasing di rasterizzatore.
+
+> **Un ritaglio ridotto mi ha fatto vedere un'illustrazione più grande che non lo era.**
+> Affiancando i due PNG a scala 1 la figura di Figma sembrava più grande e più bassa; misurando
+> l'inchiostro per **saturazione** (per non contare il pattern azzurrino) escono `1011,30 →
+> 121×120` nel kit e `1011,30 → 120×119` in Figma. Stessa posizione, stessa misura, un pixel di
+> rasterizzazione. *Il confronto visivo sceglie dove misurare, mai cosa concludere.*
+
+Fatti del kit da non ri-derivare: `bg-risparmio@2x` è `230px auto` a `right 50px center` da md,
+`200px` a `right 16px center` a sm, `auto 130px` a `center bottom 8px` a xs; il pattern
+`cards-pattern-01` è `bg-pattern-cards-service-01.png` (1140×434) a **`0% 0%`** — in alto a
+sinistra, perché solo il `-02` dichiara `background-position: bottom right` — e a xs diventa
+`-xs-01` (767×200) a `50% 100%`. La CTA è `.btn.btn-xs.btn-default.btn-link`, cioè
+`link/default` alta 24, dentro un `.btn-container.mt-2` (8).
+
+### Residuo della schermata
+
+Delta di pagina **−141 / −15 / −105 / −107**, Σ 368, e ora **tutti i residui sono negativi**:
+`abstract` −16/−24/−30/−8 · `Operazioni veloci` −24/−16/−16/−16 · `Le tue attività`
+−45/−35/−19/−43 · `Per i dipendenti` −56/+60/−40/−40.
+
+---
+
+## Blocco «Per i dipendenti» a delta 0 (21/08)
+
+Kit **214 · 178 · 158 · 164** (contributo col `margin-bottom` del `.content`: 230 · 202 · 190 · 196);
+Figma stava a 174 · 262 · 150 · 156, cioè **−56 / +60 / −40 / −40**. Chiuso a **delta 0 alle quattro
+bande**. Composizione del kit, da non ri-derivare:
+
+| pezzo | valore |
+|---|---|
+| `h2.content-heading` `margin-top` | **24** (`core.css:248-256`; qui l'`h2` **non ha `mt-0`**) |
+| altezza `h2` | 36 · 36 · 36 · 42 |
+| `h2` `margin-bottom` | 8 |
+| `.row-space` `margin-top` | 16 · 16 · 24 · 24 |
+| `.box-frame.box-yellow` | **130 · 94 · 66 · 66** |
+
+I margini dell'`h2` **restano dentro la `.row`** a tutte e quattro le bande: il clearfix di
+Bootstrap (`.row:before/:after { display: table }`) impedisce il collasso verso l'esterno, e
+infatti la riga d'intestazione misura `24 + 36 + 8 = 68` (74 a lg) su tutte.
+
+### Il componente era quello dell'INTESTAZIONE della stessa pagina
+
+Il blocco montava **`box-message/head-my-poste`**, la cui ancora scritta è
+`myposte/index.shtml:**58-86**` — cioè il box del **consulente finanziario** in testa alla pagina,
+un altro elemento. Il box giusto è `.box-frame` in forma di riga, cioè **`box-message/frame`
+`type=H`** — che già portava, parola per parola, il contenuto di questa riga («Il tuo Cedolino»,
+«Il tuo cedolino e le comunicazioni aziendali ora sono sulla intranet»).
+
+> **Un componente sbagliato può rendere un contenuto plausibile, e a smentirlo è l'ancora, non
+> l'occhio.** Le due famiglie modellano lo stesso `.box-frame` e differiscono solo per contenuto;
+> usare quella dell'intestazione rendeva **falsa la sua descrizione**, che è il modo in cui questo
+> file resta misurabile. È la stessa classe di `media-wizard` su `cerca-spedizioni`.
+
+> **«Solo demo» era falso, e il censimento lo dice in una riga.** La descrizione di
+> `box-message/frame` dichiarava «nessuna pagina di produzione lo include»: `.box-frame` sta in
+> produzione su `myposte/index.shtml` in **cinque** punti (58, 212, 247, 283, 1036). Il censimento
+> completo dei consumatori Figma dei due set — camminata sui 200 frame, taglio interlacciato in due
+> parti — dà **16 istanze vive, tutte su `myposte-index`**: per banda una `head-my-poste`
+> (l'intestazione, giusta), due `frame type=V` (dove il kit ne ha **tre**) e una `head-my-poste`
+> di troppo (questa riga). Metà della diagnosi del blocco «Le tue attività» è arrivata da qui.
+
+### La geometria delle quattro varianti `type=H`
+
+Ricostruita sul kit: radice `HORIZONTAL` con `minHeight 66` (`min-height: 4.125rem`), fondo bianco
+(`background-color: #fff !important` — il `.box-yellow` colora **solo la barra**), bordo 1px
+`INSIDE` con `strokesIncludedInLayout`, raggio 8; barra `::before` larga **50 a xs e 66 da sm**,
+`FILL` in altezza, raggio `8 0 0 8`, icona **30** (`1.875rem`) a `paddingLeft` 19,2 (9,6 a xs) e
+centrata in verticale; colonna `Txt + CTA` con i due `.box-wrap` **appiattiti** nei suoi padding —
+`12/16/12/16` a xs (dove `.box-wrap` ha padding 0) e `8/24/8/24` da sm (16 del box + 8 del wrap),
+gap 4 a xs (`mt-1` della CTA) e 16 da sm. Esito **130 · 94 · 66 · 66**, il kit al pixel.
+
+> **La CTA non era della famiglia giusta, e lo dice la cascata.** Il kit scrive
+> `.btn.btn-xs.btn-default.**btn-link**`, e `core.css:10322` azzera padding e raggio e fissa
+> `height: 1.5rem` → **`link/default`, 24 alto**, non `button/text` a 36. È la lezione del ghost
+> `CTA`, ripetuta: *la famiglia giusta la decide la regola in cui una classe vince, non il nome.*
+
+Due divergenze fra produzione e galleria, scritte nella descrizione del set: la demo ha
+`.box-body fs-small` (14/20) e `.btn-xs.btn-default` senza `btn-link`. Il main porta la forma di
+produzione. Residuo dichiarato: da md il kit fa **restringere** titolo e testo insieme
+(`flex-shrink`), quindi a md il titolo va su due righe; Figma non sa esprimere uno shrink
+proporzionale e lo lascia su una. L'altezza non cambia — a md e lg comanda il `min-height`.
+
+**Cancello**: base 548.747,6789 → 548.823,6789, **+76 = 56+60+40+40 alla cifra**, nessun'altra
+pagina mossa.
+
+---
+
+## Blocco «Le tue attività» a delta 0 (21/08) — il carosello che aveva due slide su tre
+
+Kit **245 · 249 · 241 · 247**, Figma 200 · 214 · 222 · 204 → **−45 / −35 / −19 / −43**, il residuo
+più grosso della schermata. Chiuso a **delta 0 alle quattro bande**. Il blocco è
+`.content.slick-h-scroll`, cioè un **carosello slick**, e in Figma era una `.row` a due colonne.
+
+Composizione del kit, da non ri-derivare: l'`h2` qui ha **`mt-0`** (nessun margine sopra, 8 sotto,
+riga 44 · 44 · 44 · 50); `.row-space` porta `margin-top` 16 · 16 · 24 · 24 **e `margin-bottom` 8**;
+la `.row-space` misura **box + 7**, dove il 7 è il `padding-bottom: 15` della `.slick-list` del
+vendor meno il suo `margin-bottom: -8`; le slide sono **345 · 372 · 482 · 582** e i box
+**321 · 348 · 458 · 558** (gutter 24); le frecce sono 36×36 con gap 8, ancorate a **12 dal bordo
+destro del contenuto** e con il centro a `top: -43px` dal bordo della riga (**−53 da 1200**).
+
+### `type=V`, ricostruito
+
+Aveva la barra dell'icona **dentro** la colonna di testo, tre livelli di wrapper chiamati tutti
+`txt`, l'icona **calendario** dove il kit dà `005a-info-m`, e la CTA a 36. Rifatto sullo stesso
+scheletro di `type=H`, con la colonna in verticale: `Txt + CTA` padding `12/16/12/16` a xs e
+`8/24/8/24` da sm, gap **4 a xs** (`mt-1`) e **8 da sm** (il `padding-bottom: 0` che
+`.box-frame.flex-column .box-wrap:has(+ .box-wrap)` mette al primo wrap, più gli 8 del secondo).
+Esito **154 · 150 · 126 · 126**.
+
+> **`SPACE_BETWEEN` azzera il gap quando il frame hugga.** Volevo esprimere l'equalizzazione
+> «il corpo cresce, la CTA resta in basso» con l'allineamento del contenitore: a scatola huggata
+> Figma **ignora `itemSpacing`** e il box usciva 150 invece di 154 (e 142 invece di 150). Il gap
+> torna con `MIN`, e la crescita va chiesta al figlio.
+
+> **E chiederla al figlio sul MAIN collassa tutto.** Messo `layoutSizingVertical: 'FILL'` sul
+> `box-body` dentro un `Txt + CTA` a sua volta `FILL` dentro una radice che **hugga**, il box è
+> sceso a **66** — cioè al proprio `minHeight`. È il cappio già documentato (`FILL` dentro `HUG`),
+> e la conseguenza operativa è che l'equalizzazione **non è del componente**: è dell'istanza, dove
+> `Txt + CTA` ha finalmente un'altezza vera. Sul main il corpo resta `HUG`.
+
+L'equalizzazione (`equalize-wrap-11 equalize-forced`, quindi **accesa anche a xs**) è resa con
+`FILL` verticale sulle due slide corte e `HUG` sulla più alta — che è sempre la prima — più `FILL`
+sul loro `box-body`, così lo spazio in più finisce nel testo e le tre CTA restano alla **stessa y**
+(116 · 116 · 92 · 92), come nel kit.
+
+**Cancello**: base 548.823,6789 → 548.965,6789, **+142 = 45+35+19+43 alla cifra**, nessun'altra
+pagina mossa. Σ della schermata **368 → 292 → 150**; restano `abstract` (−16/−24/−30/−8) e
+`Operazioni veloci` (−24/−16/−16/−16).
+
+---
+
+## `myposte-index` chiusa a Σ 0 (21/08) — gli ultimi due blocchi, e cinque pagine che nascondevano lo stesso 8
+
+**5411,6401 · 4598,6401 · 4280,6396 · 4304,6396** contro un kit di 5411,6406 · 4598,6406 ·
+4280,6406 · 4304,6406: residuo **0,0005 · 0,0005 · 0,001 · 0,001**, cioè float. Trentunesima
+schermata, e la prima della fascia post login dopo `profilo`.
+
+### «Operazioni veloci» (kit 292 · 292 · 308 · 314, era −24 / −16 / −16 / −16)
+
+Uno scarto quasi costante, e infatti **tre cause da 8** che si sommano solo a xs:
+
+| | causa | portatore |
+|---|---|---|
+| tutte le bande | `h2.content-heading` `margin-bottom: 8` (qui l'`h2` ha **`mt-0`**, quindi niente sopra) | `component/main/heading/margin-bottom` |
+| tutte le bande | `.slick-slider { margin-bottom: 8px }` — `accessible-slick-theme.css:36` | `paddingBottom` del main `carousel-servizi`: 16 → **24** |
+| solo xs | `.btn-container { margin-bottom: 8 }` (`core.css:12744`), e il `.btn` ha `m-0` | `component/button/group/margin` (8·0·0·0) |
+
+> **Un gap di slot si applica fra OGNI coppia di figli, e questo slot ne ha tre.** Messo il
+> `margin-bottom` dell'`h2` come `itemSpacing` del `Contenuto`, il blocco è cresciuto di **16**
+> invece che di 8: lo stesso valore cadeva anche fra il carosello e la CTA, dove il kit non ha
+> niente. Il margine è dell'`h2`, e nel kit sta dentro la sua `.row`: si modella con un frame
+> `row (h2)` che porta il `paddingBottom`. La forma «slot con paddingTop + gap» regge solo con
+> **due** figli — che è il caso di «Per i dipendenti», ed è per questo che lì aveva funzionato.
+
+> ⚠ **Il vendor dichiara `margin-bottom: 8` sulla `.slick-slider` e `32` sulla
+> `.slick-slider.slick-dotted`** (`accessible-slick-theme.css:36-39`). Vale per ogni carosello
+> del kit: dove i puntini non ci sono è 8, dove ci sono è 32. È il gemello del già noto
+> `.slick-slider .slick-list { margin-bottom: 4px }` (`:129`).
+
+L'ultimo residuo era **geometria stantia**: a xs l'istanza del carosello misurava 180 dove il
+suo main ne dichiarava 188, con padding identico. Sciolta col round-trip di
+`counterAxisSizingMode` — *su un frame orizzontale l'altezza è il counter axis*.
+
+### `abstract` (kit 308 · 332 · 258 · 262, era −16 / −24 / −30 / −8)
+
+Cinque cause, e la scomposizione le separa tutte:
+
+1. **Il blocco non portava il proprio `margin-bottom: 32`** (`#content-abstract.concept-app.mode-reverse`,
+   `core.css:8690`, senza media query). Creato `component/abstract/concept-app/margin-bottom` e
+   messo come **`paddingTop` del blocco successivo** — perché questo blocco **dipinge** (fondo
+   azzurro di `mode-reverse`) e il padding cadrebbe dentro la vernice. È la regola già pagata su
+   `profilo` e su Concept B.
+2. **Due stili di testo sbagliati**: `span.title-small` è **20/30** (`heading/small`) e
+   `span.fs-small` **14/20** (`body/small/regular`); Figma li rendeva con rampe responsive che
+   davano 36/42 e 28/36/56.
+3. **A sm il kit non mostra il «Ciao» separato**: `span.title-small` è `hidden-xs hidden-sm`, e
+   il saluto sta dentro il `.h1` (`visible-sm-inline`). La variante `sm` aveva i due testi
+   separati come md e lg.
+4. **Il gap del container non è uno solo**: `.abstract-wrap` ha `mt-4 mt-sm-6` (24 · 40), ma a md
+   e lg le colonne sono **affiancate** — lì quel margine non è il gap fra le due, è il
+   `padding-top` della colonna del box, e il gap è il gutter (24). Costruita la colonna
+   `col-md-5` con `paddingTop` legato a `utility/spacing/4-sm-6`.
+5. **Il box del consulente è 90 a xs e 82 da sm**, e la famiglia ne aveva una misura sola.
+
+> **Quando una famiglia partiziona per un motivo e il kit ne ha un altro, la variabile per modo
+> risolve senza toccare le varianti.** `box-message/head-my-poste` divide `md-xs` / `lg-sm`
+> perché l'etichetta della CTA è `hidden-xs hidden-md`: una partizione **giusta**, e non quella
+> che serve alla geometria (la barra `::before` è 50 a xs e 66 da sm, il padding verticale 12 e
+> 8). Aggiungere una variante avrebbe rotto l'asse esistente; due variabili per modo —
+> `component/box-frame/bar-width` e `component/box-frame/padding-y` — legate su **entrambe** le
+> varianti lo risolvono, perché l'istanza risolve al modo del frame di pagina che la contiene.
+
+> **Il `+4` sotto il blocco del saluto non è una spaziatura: è una line box.** `span.fs-small`
+> è **inline** dentro un blocco 16/24, quindi la sua riga misura 24 e non 20. Lo porta un
+> `paddingBottom: 4` col nome del nodo che lo dice — la stessa costante già pagata su
+> `.form-group`, `.pagination-wrap` e `.tile-wrap`.
+
+### La regressione che ha nominato il difetto vero: `carousel-servizi` ha VENTI istanze, non quattro
+
+Portato il `margin-bottom: 8` della `.slick-slider` sul main, il cancello ha riportato **+8 su
+sette bande di altre pagine** — `home md`, `conti` e `carte` a sm·md·lg. Il conto tornava alla
+cifra (56 = 7 × 8), quindi la causa era una sola.
+
+> **`getInstancesAsync()` non conta le istanze che stanno su una page non caricata, e non lo
+> dice.** Il censimento dei consumatori di `carousel-servizi` aveva risposto «1 su Pagine di
+> esempio, il resto GHOST», e su quel numero avevo deciso che correggere il main era sicuro.
+> Camminando i 200 frame le istanze vive sono **venti, su cinque pagine** — `home`,
+> `myposte-index`, `conti`, `carte`, `brand`. È la stessa trappola già scritta («sbaglia in
+> entrambe le direzioni»), in una forma nuova e peggiore: qui non sovrastima, **sottostima di
+> cinque volte**, e il numero è abbastanza piccolo da sembrare una conferma.
+
+> **E la regressione ha trovato un difetto di sistema che nessuna schermata poteva vedere: la
+> stessa regola del vendor era modellata in TRE modi diversi su cinque pagine.**
+> `myposte-index` non ce l'aveva affatto; `home` e `brand` la portavano come `paddingBottom` di
+> un wrapper `row row-space (pista servizi)`; `conti` e `carte` la nascondevano dentro il
+> `paddingTop: 8` del proprio `btn-container` — dove il kit non ne ha nessuno, perché il `.btn`
+> ha `m-0`. Tutte e quattro le pagine rendevano il numero giusto, quindi **erano chiuse e
+> restavano chiuse**: il difetto si vede solo quando il portatore corretto arriva sul main e i
+> compensatori diventano doppioni.
+
+Tolti i quattro compensatori, le quattro pagine tornano al **valore esatto di prima**
+(`home` 6702,8408 · 5236,5386 · 5569,6924 · 5138; `brand`, `conti` e `carte` idem) e il totale
+delle 200 altezze si muove **solo** dei 78 di `myposte-index`. *Un cambio di portatore si
+verifica dal fatto che non muove niente — e qui il fatto che non muova niente è anche la prova
+che i quattro compensatori valevano esattamente quello che il main adesso porta.*
+
+> ⚠ **Metà delle venti istanze era stantia.** Dopo la correzione sette bande erano cresciute e
+> tredici no: quelle ferme rendevano ancora 180/188 invece di 188/196. Togliere il compensatore
+> a una banda stantia la fa **calare** di 8 — che è come `conti xs`, `carte xs` e `home xs`
+> sono uscite momentaneamente sotto il kit. Il round-trip di `counterAxisSizingMode` su tutte
+> e venti le ha allineate. *Quando si sposta un valore da un tier all'altro, il ricalcolo va
+> forzato su tutti i consumatori prima di leggere il cancello, non solo su quelli che si sono
+> mossi da soli.*
+
+### Il conto della schermata
+
+| | Σ |
+|---|---|
+| apertura (21/08) | 629 |
+| dopo «In evidenza» | 540 |
+| dopo «Profilo finanziario» | 368 |
+| dopo «Per i dipendenti» | 292 |
+| dopo «Le tue attività» | 150 |
+| dopo «Operazioni veloci» | 78 |
+| dopo `abstract` | **0** |
+
+Cancello finale: 200 frame, somma **549.115,6789** = quella di partenza più i **78** di
+`myposte-index`, nessun'altra pagina mossa, nessuno sbordamento, nessuna riga stantia.
+
+---
+
+## Il cancello visivo, e sei commenti dell'utente (21/08)
+
+Sei rilievi sul file vivo, tutti su `myposte-index`, e il conto che li tiene insieme è che
+**le 200 altezze non si sono mosse di un centesimo** (549.115,6789 prima e dopo): nessuno dei
+sei era visibile a un cancello numerico. È la direttiva del 19/08 in forma di misura.
+
+### 1. «perché queste frecce hanno allineamento diverso dalle altre più in basso?»
+
+**+12 esatti su tutte e quattro le bande.** Le frecce di `carousel-servizi` sono ancorate a 24
+dal bordo destro del **componente**, che è largo quanto il `.container` — cioè 12 più in là del
+contenuto. Misura assoluta sul frame di pagina: kit **310 · 652 · 890 · 1145**, le tre piste
+costruite a mano identiche, quelle del componente **322 · 664 · 902 · 1157**.
+
+> **L'incoerenza fra fratelli l'ha vista l'utente prima di qualunque sonda, e la misura ha detto
+> in una riga chi dei due sbagliava.** Le due collocazioni tornavano entrambe sull'aritmetica
+> *interna* (−61 dal bordo della riga, 12 dal bordo destro): a discriminare è la coordinata
+> **assoluta**, l'unica confrontabile col kit.
+
+### 2. «sistemare allineamento contenuti»
+
+`Title` e `Details` del `box-frame` erano `FILL` in verticale con `textAlignVertical: CENTER`:
+quando l'equalizzazione allunga il corpo, il testo si centrava nello spazio in più invece di
+restare in alto. Ora `HUG` + `TOP` sulle quattro varianti `type=V`.
+
+### 3. «sistemare link» — e 4. «sistemare padding»
+
+Il link del `btn-container-right` portava l'**etichetta di default** («Link») e la freccia in
+coda; il kit (`index.shtml:419`) dà `016a-visibility-off-m` **in testa** e «Nascondi saldo» —
+lo stato reso, perché lo `span[data-obj="collapsed"]` è `display:none`. E **tutti gli undici**
+`link/default` della pagina erano `FIXED 142` con dentro fino a 160 di contenuto: portati a
+`HUG`.
+
+### 5. «testo tagliato» → il line-clamp col troncamento nativo
+
+Il modello era sbagliato due volte: l'ellissi era un **frame finto nel flusso** sotto il testo
+(per questo sbordava), e il clamp era un'**altezza fissa** mentre `.line-clamp` è un
+**massimo**. Ora `maxHeight` sul TEXT (48, 72 a xs) + `textTruncation: 'ENDING'`, che è il
+line-clamp nativo di Figma; i 16 frame `ellissi` sono spariti da tutto il file.
+
+> ⚠ **`maxLines` non è il portatore, e non lo dice.** Scritto, si rilegge `null`. Quello che
+> funziona è `textTruncation = 'ENDING'` — che come effetto collaterale porta `textAutoResize`
+> a `TRUNCATE` — su un TEXT con un'altezza **limitata**: fissa oppure, ed è la forma giusta,
+> `maxHeight`. Con l'altezza fissa ogni card prende l'altezza piena del clamp anche col testo
+> corto (costo misurato: **+24** su una card di `myposte`); con `maxHeight` cresce col contenuto
+> e tronca solo oltre, cioè `-webkit-line-clamp`.
+
+> **E avevo tolto un valore del kit credendolo un mio espediente.** Il `padding-right: 15`
+> sul `p` non era lo spazio che *io* riservavo all'ellissi finta: è di `core.css:449`, dove
+> `.line-clamp` è `text-align: justify` + `padding-right: 15px` e il `:before` col
+> `content: "..."` è **assoluto a `right: 0`** — cioè il kit dipinge i puntini *dentro* quel
+> padding. Toltolo, il testo diventava 15px più largo e andava a capo un'altra parola più in
+> là. Residuo dichiarato: il kit tiene il «...» nel padding, Figma dentro la riga, quindi
+> tronca due caratteri prima.
+
+### 6. «icona diversa»
+
+Il bottone del box consulente portava **`019a-plus-m`**, il default della property. Il kit dà
+`001b-arrow-forward-m`. E non bastava la property: sul nodo c'era uno `swapComponent` diretto,
+che vince — scritti **tutti e due** i portatori e riletto in chiamata pulita.
+
+### «i clip content tagliano le ombre» — e nel kit lo spazio ce l'ha il vendor
+
+Le piste dei caroselli ritagliano (devono: nascondono le slide oltre la banda), e ritagliando
+tagliavano l'**ombra** delle card. Nel kit non succede perché `.slick-list` porta
+`padding: 8px 6px 15px 6px` **con `margin: -8px -6px`**: il padding è lo spazio in cui l'ombra
+respira, il margine negativo lo restituisce al flusso. Misurato a md: `.slick-list` è
+**contenuto + 36** (6 suoi + 12 della `.row`) a `contenuto − 18`.
+
+In Figma: pista `FIXED` a **contenuto + 36**, centrata in una riga che **non** ritaglia, padding
+`8/18/15/18`; il margine negativo verticale si sottrae dalla riga con
+`component/carousel/slick-list/row-margin-top` (8 · 8 · 16 · 16 = il `row-space` margin-top meno
+gli 8). Piste a **426 · 756 · 976 · 1176**, il kit al pixel, card ferme al bordo del contenuto,
+**altezze invariate**.
+
+> **Un `gap` che modellava lo stesso padding l'ha contato due volte.** Spostato il
+> `padding-bottom: 15` del vendor nella pista, i 15 fra pista e puntini — che erano *quello*
+> stesso valore — sono diventati un doppione: +15 su `Potrebbe interessarti`, e solo lì, perché
+> è l'unico dei tre caroselli con i puntini in flusso. *Quando si sposta un valore in un nodo
+> nuovo, il primo posto in cui cercare il doppione è il fratello che lo stava già portando.*

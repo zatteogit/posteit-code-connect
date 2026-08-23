@@ -1,5 +1,169 @@
 # Passaggio di consegne
 
+## Stato al 22/08 — `gamma` chiusa a Σ 0, cancello visivo compreso
+
+**Base**: 200 frame, checksum **552.694,7888**. **35 schermate chiuse su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+`gamma` da **Σ 2373** a **Σ 0**: 5072 · 3604 · 3813 · 3815, il kit al pixel alle quattro
+bande. Diff a blocchi 8×8 **26,49 / 21,09 / 18,35 / 16,07 % → 13,69 / 10,97 / 8,64 / 8,22 %**.
+Diario completo in `scratchpad/schermata-gamma.md`; il cancello visivo è il §11.
+
+Chiusi in questo giro: **«Link utili»**, **«I vantaggi»**, le tre card
+`.building-blocks/card/details-content`, **l'hero**, la **card 5**, la **card 3** e infine la
+**card 4** — che ha richiesto uno **SLOT `Corpo`** nuovo sulle 8 varianti di
+`Card/detailed/bg` (spento di default, quindi le altre 22 istanze non si muovono).
+
+Chiusa di conseguenza anche **`assistenza-home`**: Σ 22,28 → **1,57**, perché il «−8 di sm e
+md» dichiarato residuo il 13/08 era il buco di clearing dei float, già modellato su `cerca` e
+`scheda-default` e mai riportato lì.
+
+### Che cosa il cancello visivo ha trovato, e che cosa resta
+
+Dieci difetti, **zero pixel di altezza** (200 frame identici alla cifra prima e dopo).
+L'elenco è nel diario §11; i due che valgono oltre `gamma`:
+
+- **La page `Asset` aveva UNA scheda per TRE asset**: `content-abstract-01` esiste in
+  `generic/` (24 usi), `postemobile/` (3) e `postepay/` (3) con fotografie diverse, e la
+  scheda unica — senza cartella nel nome — conteneva la postemobile. Rinominata, e caricate le
+  altre due. Vale la pena censire **tutte** le schede della page `Asset` per lo stesso difetto.
+- **Le etichette dei bottoni delle card stavano nelle main**, non nelle istanze: i tre
+  consumatori del kit dicono tutti «Spedisci online» e «→ Scopri di più».
+
+Restano, non toccate in questo giro:
+
+1. **`premium`, `conti`, `myposte-index`**: chiuse sui numeri col cancello visivo **ereditato**
+   dalla gemella invece che eseguito (`✅⚠` nella tavola, `tavola_stato.SENZA_GATE`).
+2. **Il censimento della page `Asset`** di cui sopra.
+3. La prossima schermata la decide `classifica.py --form --grappolo`: la fascia «da fare» parte
+   da **`posteid`** (Σ 2348), ed è tutta nella terza fascia.
+
+## Stato al 21/08 (quarto giro) — `myposte-index`: due blocchi chiusi, Σ 629 → 368
+
+**Base**: 200 frame, checksum **548.747,6789**. **30 schermate chiuse su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+Delta di pagina **−141 / −15 / −105 / −107**. Diario: `scratchpad/schermata-myposte-index.md`
+§11 (In evidenza) e §12 (Profilo finanziario).
+
+### Che cosa è stato fatto in questo giro
+
+**«Profilo finanziario» a 424 · 272 · 256 · 256** (era +60 / +140 / +20 / +20), carta
+**368 · 208 · 184 · 184**. `cards-bg-04` è `bg-config-01` **senza** `mode-stretch`, quindi
+un'altra regola (`core.css:9316`) e il pattern `-01`; `Card/bg/config-01` ha **4 istanze vive,
+tutte qui**. Quattro difetti: a sm la carta era impilata dove il kit la affianca; il
+`padding-right` **È** la banda dell'immagine (240 a sm, 280 da md) e Figma lo sommava; il gap
+dopo il titolo era 16 dove l'`h2.h3` dà 8, e al `p` mancava il suo `margin-bottom`; mancava il
+`margin-bottom` della carta (token `component/card/margin-bottom`, già esistente).
+
+⚠ **Il quarto difetto mascherava il secondo**: a sm carta +24 e margine −24 davano un blocco a
+delta **0** con entrambi i pezzi sbagliati. Il controllo che lo rompe è confrontare carta e
+blocco **separatamente**.
+
+⚠ **Terzo morsetto in due giri**: un `minHeight` **sulla variante** (214 a xs·sm, 160 a md·lg)
+che `overriddenFields` non elenca e che teneva la carta sm a +6. Il valore vero del kit è **166
+sul `.panel-wrap`** (`core.css:9299-9303`), dove non morde mai: rimesso lì con l'ancora, perché
+al posto suo non ci si rimetta un numero arbitrario.
+
+Cancello visivo: blocchi 8×8 **16,49 % a lg** e **27,41 % a xs**, e il confronto a scorrimento
+dice che nessun `(dx, dy)` fra −3 e +3 riduce la differenza su titolo, paragrafo e CTA — sono
+allineati al pixel, il residuo è antialiasing.
+
+### Aperte su `myposte-index` (misurate, NON eseguite)
+
+Tutti i residui sono ora **negativi** (Figma più corta del kit): `abstract` −16/−24/−30/−8 ·
+`Operazioni veloci` −24/−16/−16/−16 · `Le tue attività` −45/−35/−19/−43 · `Per i dipendenti`
+−56/+60/−40/−40.
+
+### Aperte, di sistema
+
+1. **`maxLines` su un TEXT non attecchisce** in `Card/picture/stretch`: scritto `2`, rilegge
+   `null` subito. Il clamp è stato messo come **altezza fissa del TEXT** dentro un frame che
+   cresce. Da capire se serve `textTruncation` prima.
+2. **I morsetti `min`/`maxWidth`/`minHeight` sulle varianti** sono ormai una classe: tre casi in
+   due giri, nessuno visibile in `overriddenFields`. Varrebbe un censimento dedicato.
+3. **`.pattern/card/picture/mosaic-stretch` è quasi un doppione** di `Card/picture/stretch` con
+   l'asse `layout`: differisce per la CTA e per la classe `mosaic-wrap`. Da valutare.
+4. Restano le voci del 21/08 mattina: `bacheca-messaggio` con l'hero senza titolo; la guardia
+   delle immagini che non copre i `background-image`; la didascalia «12 asset» della page `Asset`
+   che ne ha 26; e le tre del 20/08 (slot di `button-group/default` a `HUG`, `has border` da
+   cablare, portatori di illustrazione che sono FRAME invece di istanze del catalogo).
+
+### Il prossimo lavoro
+
+Finire `myposte-index` con i quattro blocchi minori — il più grosso è **`Le tue attività`**
+(−45/−35/−19/−43) — poi `bacheca-messaggio` (Σ 5172).
+
+## Stato al 21/08 (terzo giro) — `myposte-index`: «In evidenza» CHIUSA, Σ 629 → 378
+
+**Base**: 200 frame, checksum **548.987,6789** (era 549.076,6789 a inizio giro; il calo è
+−89, cioè la somma dei quattro delta di `myposte-index` e nient'altro). **30 schermate chiuse
+su 50, tutte ferme.**
+
+    tools/gate/dump_altezze.js  in use_figma  →  scratchpad/ciclo-schermate/grezzo/figma.tsv
+    python3 tools/gate/monta_altezze.py
+    python3 tools/gate/classifica.py --form      # ⚠ SEMPRE con --form: la priorità è a fasce
+    python3 tools/gate/tavola_stato.py           # e si incollano le 4 colonne nella tavola Figma
+
+Diario: [`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md) §11.
+Delta di pagina **−81 / +125 / −85 / −87**.
+
+### Che cosa è stato fatto
+
+1. **«In evidenza» a 454 · 287 · 325 · 309**, il kit alla cifra (era −13 / +170 / −45 / −23):
+   era una `row` di **due** card senza ritaglio che a xs sbordava di 354px; il kit è un
+   carosello di **tre** slide con `slidesToShow` 2 da 992.
+2. **Asse `layout = stretch | stacked` su `Card/picture/stretch`** (4 → 8 varianti). Le
+   quattro `mode-<banda>-stretch` del kit sono regole in **banda chiusa**: ogni banda impila o
+   affianca per conto suo, e **tutte e otto le combinazioni esistono** fra i tre include. Le 32
+   istanze di `home` e `brand` non si sono mosse.
+3. **Cinque difetti di famiglia** trovati misurando: `min-height: 186` sulla colonna immagine;
+   il `margin-bottom: 8` del `<p>`; il clamp mal calibrato (62 dove `.line-clamp-2` dà 48); il
+   gap `.mb-1` = 4; e l'`h4` a 20/28 — da cui lo stile nuovo **`heading/h4`** coi tre token
+   `typography/heading/{size,line-height,letter-spacing}/h4`.
+4. **`Card/bg/config-01-stretch`**: il `padding-right` del kit **È** la banda dell'immagine
+   (240 · 180 · 240), non 24 + 240. Zero istanze, correzione a costo zero.
+5. **Cancello visivo, sei correzioni a zero pixel** (diff a blocchi lg 21,24 % → 16,50 %): la
+   specifica focus dashed accesa su tutte e 8 le varianti (si vedeva anche su home e brand), il
+   fondo `cards-pattern-02` mancante, `bg-risparmio@2x` caricato nella page `Asset` (terzo
+   gradino della cascata), l'asset `01a/01b` al posto di quello di brand, le frecce slick, e la
+   CTA 12px alta perché il `.panel-body` del kit è `flex: 1 1 0%`.
+
+### Aperte su `myposte-index` (misurate, NON eseguite)
+
+`abstract` −16/−24/−30/−8 · `Operazioni veloci` −24/−16/−16/−16 · `Le tue attività`
+−45/−35/−19/−43 · `Per i dipendenti` −56/+60/−40/−40 · `Profilo finanziario` +60/+140/+20/+20.
+
+### Aperte, di sistema (nuove di questo giro)
+
+1. **`maxLines` su un TEXT non attecchisce** in questa famiglia: scritto `2`, rilegge `null`
+   subito. Il clamp è stato messo come **altezza fissa del TEXT** dentro un frame che cresce.
+   Da capire se serve `textTruncation` prima.
+2. **`Card/picture/stretch` porta un `maxWidth` per variante** (743 · 472 · 619 · 752) di cui
+   nessuno ha scritto la ragione, e il clone se lo porta dietro: una slide restava 472 dentro
+   una pista da 720 **con l'altezza giusta**. Da misurare kit-side o da togliere.
+3. **`.pattern/card/picture/mosaic-stretch` è ora quasi un doppione** di
+   `Card/picture/stretch` con l'asse `layout`: differisce per la CTA (`.btn-default` senza
+   `.btn-link`) e per la classe `mosaic-wrap`. Da valutare se collassarle.
+4. Restano le voci del 21/08: `bacheca-messaggio` con l'hero senza titolo; la guardia delle
+   immagini che non copre i `background-image`; la didascalia «12 asset» della page `Asset` che
+   ne ha 26; e le tre del 20/08 (slot di `button-group/default` a `HUG`, `has border` da
+   cablare, portatori di illustrazione che sono FRAME invece di istanze del catalogo).
+
+### Il prossimo lavoro
+
+`python3 tools/gate/classifica.py --form`. La fascia **post login**: finire `myposte-index`
+partendo da **`Profilo finanziario`** (+140 a sm, il pezzo più grosso del residuo), poi
+`bacheca-messaggio` (Σ 5172, e il punto 4 è già mezza diagnosi).
+
 ## Stato al 21/08 (secondo giro) — `myposte-index` IN CORSO: Σ 5002 → 629
 
 **Base**: 200 frame, checksum **549.076,6789**. **30 schermate chiuse su 50, tutte ferme.**

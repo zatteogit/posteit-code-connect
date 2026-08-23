@@ -116,6 +116,14 @@ markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guar
 5. `pills-light-accordion-more copia.html` è un duplicato byte-identico.
 6. `payment-card` non ha **nessuna** regola in `core.css` (solo SVG in `myp.css`, che è
    app, non libreria).
+7. **`.show-details`** (`myposte/index.shtml:420`, il toggle «Mostra saldo / Nascondi
+   saldo» in testa a «Il mondo Poste») è un **bersaglio senza handler**: la classe non
+   compare in nessun JS né in nessun CSS del kit — solo in quel markup. Il bottone non ha
+   nemmeno `data-toggle`, quindi la classe `.collapsed` che governa i due `span[data-obj]`
+   (`core.css:7947-7956`) non viene mai messa: la regola `:not(.collapsed)` vince per
+   sempre, e il controllo resta **congelato** sullo stato «Nascondi saldo». È il gemello
+   rovesciato del difetto 3 — lì un handler senza bersaglio, qui un bersaglio senza
+   handler. In Figma è modellato per come **rende**, che è l'unica cosa misurabile.
 
 ---
 

@@ -1,7 +1,7 @@
 {
  "home": {
   "414": {
-   "doc": 6683,
+   "doc": 6703,
    "nImg": 24,
    "nContent": 9,
    "blocchi": [
@@ -23,7 +23,7 @@
     {
      "cls": "content display-pop",
      "id": null,
-     "h": 514.97
+     "h": 534.97
     },
     {
      "cls": "content display-pop",
@@ -481,7 +481,7 @@
  },
  "brand": {
   "414": {
-   "doc": 6469,
+   "doc": 6489,
    "nImg": 10,
    "nContent": 10,
    "blocchi": [
@@ -493,7 +493,7 @@
     {
      "cls": "content display-pop",
      "id": null,
-     "h": 530.97
+     "h": 550.97
     },
     {
      "cls": "content",
@@ -4141,7 +4141,7 @@
  },
  "cerca": {
   "414": {
-   "doc": 1852,
+   "doc": 1872,
    "nImg": 2,
    "nContent": 4,
    "blocchi": [
@@ -4158,7 +4158,7 @@
     {
      "cls": "content display-pop",
      "id": null,
-     "h": 530.97
+     "h": 550.97
     },
     {
      "cls": "content",

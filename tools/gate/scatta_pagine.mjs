@@ -30,7 +30,7 @@
 import { readdirSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { execFileSync, spawn } from 'node:child_process'
-import { INIT_EAGER, attendiImmagini } from './eager.mjs'
+import { preparaPagina, attendiImmagini } from './eager.mjs'
 import { trovaChromium } from './chromium.mjs'
 
 const ROOT = new URL('../..', import.meta.url).pathname
@@ -83,7 +83,7 @@ for (const [nome, path] of pagine) {
         // questo kit muove l'hero — non serve piu'. ⚠ Non basta ridefinire la
         // proprieta' `loading`: il browser legge l'ATTRIBUTO. Ragione,
         // costo e verifica in `eager.mjs`.
-        await pg.addInitScript(INIT_EAGER)
+        await preparaPagina(pg)
       }
       await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
       if (FERMO) {
@@ -192,10 +192,17 @@ await b.close(); srv.kill()
 // il rapporto di questa esecuzione, non un rimpiazzo di quello completo: uno
 // script che salta i già fatti ha per forza un esito parziale
 writeFileSync(join(OUT, esito.length ? 'misure-ultima-corsa.json' : 'misure-vuoto.json'), JSON.stringify(esito, null, 1))
-if (SOLO_MISURE) {
+{
   // le righe di `kit-altezze.tsv` che questa corsa ha rimisurato: si FONDONO con
   // quelle esistenti, mai sostituite in blocco (una corsa su `--pagine=a,b`
-  // cancellerebbe le altre 48)
+  // cancellerebbe le altre 48).
+  //
+  // ⚠ FINO AL 21/08 QUESTO BLOCCO ERA DIETRO `if (SOLO_MISURE)`. Una corsa
+  // `--rifai` misurava le altezze con lo stesso identico protocollo, le
+  // stampava a schermo e poi le BUTTAVA: il PNG si aggiornava e il numero no.
+  // Cioe' la forma piu' pura del difetto che questo progetto ha gia' pagato tre
+  // volte — una base che non marcisce quando la si scrive, ma quando si scrive
+  // altrove. Se la misura c'e', si scrive.
   const TSV = join(ROOT, 'scratchpad', 'ciclo-schermate', 'kit-altezze.tsv')
   const righe = new Map()
   if (existsSync(TSV)) for (const r of readFileSync(TSV, 'utf8').trim().split('\n')) {
