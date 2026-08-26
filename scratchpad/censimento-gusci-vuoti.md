@@ -72,3 +72,35 @@ e' persa. Ricostruirla chiede il kit, pagina per pagina. Quindi:
 ⚠ Due nomi vanno verificati prima di toccarli, perche' potrebbero essere strutturali e non
 gusci: **`left`** (18) e **`col`** (3). `Track` (32) invece e' un difetto certo: la pista
 della progress bar senza fill non disegna la barra.
+
+## Primo giro di chiusura (26/08) — 76 su 459, checksum invariato
+
+Chiuse le tre pagine che i commenti nominavano: **`assistenza-home`** (28
+`btn-secondary btn-ellipsis`), **`cerca-mappa`** (36 `.atom/button-group/chip/single`)
+e **`cerca-mappa-risultati`** (12 `.atom/button-group/chip/multiple`). Ogni guscio
+sostituito da un'istanza del componente che il suo nome dichiarava, con l'etichetta
+letta dal markup del kit della sua pagina.
+
+**Le 200 altezze sono rimaste identiche alla cifra — 557.250,8827 prima e dopo.** E'
+la dimostrazione della classe: il guscio occupava la scatola giusta, quindi nessun
+cancello numerico poteva vederlo, e riempirlo non muove un pixel.
+
+> **La larghezza del guscio e' la verifica gratuita.** Ogni guscio portava la
+> larghezza che il kit rende (`128 · 199 · 141 · 174 · 153 · 144 · 121 · 117 · 118`
+> su `cerca-mappa`); l'istanza ricostruita dall'etichetta e dal padding del componente
+> esce **identica al decimo**, `234,5` compreso — la chip selezionata, larga di quanto
+> serve al segno di spunta. Un'altezza si azzecca col valore sbagliato; nove larghezze
+> diverse che tornano tutte, no.
+
+> ⚠ **`shape=round` non e' «la pillola», e' la chip CIRCOLARE.** Su
+> `.atom/button-group/chip/single` la variante `round` ha `padding 2/2` (38×35, la chip
+> di una lettera sola) e `default` ha `padding 2/20` — che e' proprio la pillola del kit
+> (`.switch/.lever`, `core.css:5844-5911`, raggio 999 sul wrap). Scelta `round` per il
+> nome, le nove chip sono uscite **36px piu' strette ciascuna**. Il controllo che l'ha
+> smascherata non e' il nome della variante ma il confronto con la larghezza del guscio.
+
+Restano **383 gusci su 23 pagine**: `cerca-spedizioni` 48, `bpol/conti` 44,
+`bpol/carte` 44, `bacheca` 42, `brand` 28, `home` 23, `form-privacy` 20, `login` 19,
+`vol-01` 19, `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16, `index` 12,
+`profilo` 8, `form-01` 8, `form-02` 7, `cerca-risultati` 4, `gamma` 4, `landing` 4,
+`premium` 4, `documentale` 4, `glossario` 4, `form-esito-01` 3, `a02` 2.
