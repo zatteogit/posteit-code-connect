@@ -579,3 +579,60 @@ Nomi di campo visti in uso: `OPACITY`, `TRANSLATION_X`, `TRANSLATION_Y`, `SCALE_
 **La timeline è del GRUPPO, non della scheda**: le schede di «Pannelli e overlay» condividono
 `15825:7`, durata 3,6s — una scheda nuova si inserisce dentro quella durata, non ne crea una
 propria. E `setTimelineDuration` vuole l'**id** della timeline come primo argomento.
+
+---
+
+# «Stare alti, categorizzare, poi gli esempi» (direttiva utente, 26/08)
+
+Principio editoriale per una page di fondamenta. Applicandolo, le sezioni di token lo
+rispettavano già — **primitiva → semantica → componente** è esattamente quella forma — e due
+punti no:
+
+## Motion non aveva fondamenta
+
+Undici gruppi di esempi e **zero livello alto**: nessun repertorio di easing, nessuna scala di
+durate. Ogni scheda dichiarava i suoi numeri ad hoc, quindi il lettore poteva imparare *come si
+muove il carosello* ma non *come si muove il sistema*. Costruiti due blocchi prima degli
+esempi, coi valori misurati e non inventati:
+
+**Easing — cinque curve, ed è un repertorio chiuso** (conteggio delle occorrenze in `core.css`).
+Ogni riga disegna la curva **dai suoi quattro numeri**, quindi non può mentire:
+
+| curva | CSS | usi | ruolo |
+|---|---|---|---|
+| `linear` | `linear` | 31 | il tempo non si piega: cicli infiniti, avanzamento, dissolvenza di Bootstrap |
+| `ease-in-out` | `ease-in-out` | 18 | le slide che entrano ed escono dai caroselli |
+| `ease-out` | `ease-out` | 16 | ciò che risponde a un gesto: controlli di form, drawer |
+| `ease` | default del CSS | 4 | dove nessuno ha scelto: toggle, accordion, pannelli |
+| `out-quart` | `cubic-bezier(.165 .84 .44 1)` | 4 | una sola cosa in tutto il kit: il ripple |
+
+**Durate — il kit non ha una scala, ha tre REGIMI**, e la durata si sceglie dicendo a quale
+regime appartiene il movimento:
+
+| regime | intervallo | gradini misurati |
+|---|---|---|
+| **Risposta** | ≤ 0,5s, transizioni CSS | 0,1 · 0,15 · 0,2 · 0,25 · 0,3 · 0,35 · 0,4 · 0,5 |
+| **Ingresso e uscita** | 0,5–1,5s, keyframes e JS | 0,5 · 0,7 · 1 · 1,1 · 1,5 |
+| **Ambiente** | 3–45s, cicli infiniti, sempre `linear` | 3 · 4 · 7 · 11 · 12 · 15 · 18 · 20 · 25 · 35 · 45 |
+
+> **Il fatto categoriale è la ragione dei confini, non i numeri.** Sotto i 100ms non si percepisce
+> come movimento e sopra i 500ms si percepisce come attesa: è per questo che le transizioni
+> stanno in una banda e le animazioni in un'altra. E un ciclo infinito è **sempre** `linear`,
+> perché con un easing pulserebbe. Gli 8s dell'auto-play stanno fuori da tutti e tre: sono
+> un'**attesa**, non un movimento.
+
+Ordine della sezione, ora: intro → istruzioni → **Fondamenta (Easing · Durate)** → dieci gruppi
+di esempi → **appendice** («Che cosa NON c'è, e perché»), che prima stava in testa ed è
+materiale da coda.
+
+## Il blocco delle utility era una tabella senza grammatica
+
+Quarantuno righe enumerate e nessuna regola davanti: il caso peggiore di «esempi senza
+categoria», e l'avevo costruito io. Ora il testo dice **come si legge un nome** prima di
+elencarli — *«si leggono da sinistra: il primo numero vale da xs, ogni infisso dice da quale
+breakpoint il valore cambia — `utility/spacing/3-sm-4-md-0` è 16 a xs, 24 da sm, 0 da md»* — e
+distingue le **7 costanti** (il valore non cambia mai) dalle **34 rampe** (cambia col
+breakpoint). Corretto anche il conteggio, che diceva 33.
+
+**Cancello dopo il giro**: origine (0,0), otto sezioni a `y=0`, gutter 80, zero margini
+negativi, **zero sovrapposizioni dentro ogni sezione**, zero stili `.doc/*` orfani.

@@ -6206,3 +6206,31 @@ Campi visti: `OPACITY`, `TRANSLATION_X`, `TRANSLATION_Y`, `SCALE_XY`, `STROKE_WE
 `BACKGROUND_COLOR`; valore `{type:'FLOAT'|'VECTOR', value}`; posizione in **secondi**.
 ⚠ **La timeline è del GRUPPO, non della scheda**: le tre schede di «Pannelli e overlay»
 condividono `15825:7` a 3,6s, e una scheda nuova si inserisce in quella durata.
+
+
+## Come si struttura una page di fondamenta (direttiva utente, 26/08)
+
+> **Stare il più possibile alti, categorizzare, e poi fare gli esempi.**
+
+Non è una nota di stile: è il criterio che distingue una **fondamenta** da un **catalogo**. Le
+sezioni di token lo rispettavano già — `primitiva → semantica → componente` *è* quella forma —
+e i due punti che non lo rispettavano erano quelli costruiti guardando il kit invece del
+sistema.
+
+- **Motion aveva undici gruppi di esempi e nessun livello alto.** Aggiunti prima degli esempi:
+  **Easing**, cinque curve con la loro frequenza in `core.css` e il ruolo di ciascuna (ed è un
+  **repertorio chiuso**: un movimento nuovo ne sceglie una, non ne inventa una sesta), ognuna
+  **disegnata dai suoi quattro numeri** invece che illustrata; e **Durate**, che non è una scala
+  ma **tre regimi** — risposta ≤0,5s (transizioni CSS), ingresso/uscita 0,5–1,5s (keyframes e
+  JS), ambiente 3–45s (cicli infiniti, sempre `linear`). Gli 8s dell'auto-play stanno fuori da
+  tutti e tre: sono un'attesa. La nota «che cosa NON c'è» è passata dalla testa alla **coda**:
+  è appendice, non premessa.
+- **Il blocco `utility/spacing` era 41 righe senza una regola davanti** — esempi senza
+  categoria, e l'avevo costruito io lo stesso giorno. Ora la grammatica del nome viene prima
+  dell'elenco, e le 7 costanti sono distinte dalle 34 rampe.
+
+> **Il livello alto non è un riassunto degli esempi: è la ragione dei loro confini.** «Sotto i
+> 100ms non si percepisce come movimento, sopra i 500ms si percepisce come attesa» spiega
+> perché esistono due bande; «un ciclo con easing pulsa» spiega perché l'ambiente è sempre
+> `linear`. Senza quelle frasi la tavola elenca numeri; con quelle, insegna a sceglierne di
+> nuovi — che è il lavoro di una fondamenta.
