@@ -7015,3 +7015,65 @@ di scaricamento, e finche' non e' scritto nessuno sa che si possono togliere.*
 > rilevatore e' il confronto delle `x` dei campioni **rimasti**, prima e dopo: una riga su
 > settanta. Rimesso lo spazio (uno `Spacer` dichiarato) e non il contenuto, e fessure a
 > larghezza fissa cosi' la posizione non dipende da quante colonne restano.
+
+## Il selettore decide la gravità, non il nome dello stato (26/08)
+
+Richiesta dell'utente: *«Hover: mettila comunque e segnalalo. Ps ma sicuro che hover sia una
+violazione WCAG?»* — e la seconda metà ha smentito la prima prima che la eseguissi. Dettaglio
+in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §23.
+
+**Fatti da non ri-derivare.** `a:hover, a:focus { color: #4270e4; text-decoration: underline }`
+(`core.css:153-155`) rende **4,4975 sul bianco puro** e **4,42 sul `#FDFDFD` del `body`** —
+non 3,79, che avevo scritto io. `#0047bb` a riposo fa 8,02 · 7,88 · 7,50 · **5,68** su bianco,
+fondo pagina, `#F2F8FF` e giallo navbar.
+
+> **Una contraddizione fra due righe adiacenti non si trova rileggendo.** Il diario diceva
+> «4,50 tondo è il meglio disponibile» e, nella frase dopo, «vale 3,79 sul bianco»: stesso
+> colore, stesso fondo, due numeri. Ci sono passato sopra due volte. L'ha aperta una domanda
+> dell'utente su un'**altra** cosa — *«sicuro che hover sia una violazione?»* — e la verifica
+> che l'ha chiusa è la regola già scritta qui: quando due numeri litigano si fa una **terza**
+> misura indipendente. Qui la funzione WCAG nuova ha riprodotto alla cifra il **5,68** che la
+> sonda del kit aveva prodotto per conto suo, e da lì il 3,79 era insalvabile.
+
+> **Quando si giudica l'applicabilità di un criterio a uno stato, si legge il SELETTORE, non
+> il nome che gli hai dato tu.** Avevo catalogato la voce come «il blu del passaggio del
+> mouse», e su hover l'obiezione dell'utente è fondata: WCAG valuta il contenuto *presentato*,
+> e uno stato raggiungibile col solo mouse è argomentabile da anni. Ma la dichiarazione è una
+> sola per **due** stati, e su `:focus` non c'è margine — è lo stato in cui legge chi naviga da
+> tastiera, e nessuna delle cinque eccezioni di SC 1.4.3 lo copre. Il peso della voce stava
+> nello stato che non avevo guardato. (**SC 1.4.1 invece regge**: la stessa regola porta la
+> sottolineatura, quindi il colore non è mai l'unico veicolo.)
+
+> **Venticinque decimillesimi cambiano la diagnosi, non solo il numero.** Sul bianco il colore
+> manca la soglia per 0,0025: sembra scelto *per* fare 4,5, ed è il `#FDFDFD` del `body` a
+> spingerlo sotto. Il difetto nasce dalla **coppia**, non dal colore — e infatti una delle due
+> strade (lasciar distinguere lo stato dalla sottolineatura che c'è già) non chiede di toccare
+> la palette.
+
+> **Un campione che DIMOSTRA una coppia sotto soglia va dichiarato nel gate, non contato.** Il
+> campione «Aa» è 18px Medium — non è testo grande, quindi la sua soglia è 4,5 e la riga la
+> fallisce di proposito. È la stessa classe dei testi a opacità 0 dell'utente: intenzionali,
+> non difetti. La dichiarazione sta **nel nome del nodo**, che è dove in questo file vivono le
+> ragioni, e il gate la legge risalendo gli antenati. Dopo: **1.739 testi, 8 nascosti, 10
+> dimostrativi, 0 sotto soglia non dichiarati.**
+
+> ⚠ **L'altezza della SECTION non segue quella del suo frame.** Aggiunte tre righe, il frame è
+> passato da 4494 a 4683 e la sezione è rimasta dov'era: margine inferiore **−189**, cioè un
+> blocco fuori dai bordi, senza che nessuna scrittura fallisca. La convenzione della fila
+> Foundations è `section.height === frame.height` — la rispettano 5 sezioni su 9, e Color e
+> Spacing hanno 38 e 42 di residuo stantio. *Il gate d'igiene va rieseguito dopo ogni scrittura
+> che cambia un'altezza, non a fine giro.*
+
+> **Il rapporto stampato in una tavola di contrasto si ricalcola dai colori RISOLTI, dentro lo
+> script che li scrive.** La guardia si è rifiutata al primo colpo perché
+> `color/display/surface/default` è un alias e `valuesByMode[0]` non risolve a un colore: la
+> chiamata è transazionale, quindi non era stato scritto niente. L'API giusta è
+> `variable.resolveForConsumer(nodo)`. Residuo dichiarato: Figma tiene i colori in float e il
+> round-trip dà **4,4972** dove l'esadecimale del kit dà **4,4975** — in tavola sta il numero
+> del kit, che è la sorgente.
+
+> ⚠ **`figma.setPluginData` non esiste in questo runtime** (*«only private plugins on web»*):
+> serve `setSharedPluginData(namespace, key, value)`. E un `use_figma` che risponde *«Plugin
+> execution failed due to an internal error»* **può aver applicato tutto** — è successo qui, e
+> la rilettura in chiamata pulita l'ha detto. Vale la regola già scritta per il timeout:
+> rileggere lo stato prima di ri-eseguire.

@@ -154,12 +154,22 @@ renderizzato su 50 pagine, non letti dal CSS.
     di focus è commentato). Quindi oggi nessuna animazione del kit risponde alla preferenza di
     sistema, comprese quelle in ciclo infinito delle bolle di Concept B.
 
-12. **Il blu del passaggio del mouse sui link sta sotto la soglia di contrasto.**
-    `a:hover, a:focus { color: #4270e4 }` (`core.css:153-155`) rende **3,79:1 sul bianco**,
-    contro il 4,5 che WCAG 2.2 chiede al testo corrente. È l’unico colore di testo del kit
-    che non regge, e non compare in nessun censimento statico perché lo stato di hover non
-    si vede in una pagina ferma. Lo stesso valore è usato come fondo su `.switch ... :hover`
-    e `.link-lever:hover`, dove la soglia è 3 e regge.
+12. **Il blu di hover e fuoco dei link manca la soglia di contrasto per un’inezia.**
+    `a:hover, a:focus { color: #4270e4 }` (`core.css:153-155`) rende **4,4975 sul bianco puro**
+    e **4,42 sul `#FDFDFD` del `body`**, contro il 4,5 che SC 1.4.3 chiede al testo corrente.
+    Sul bianco manca per **25 decimillesimi**: il colore è quasi certamente stato scelto *per*
+    fare 4,5, ed è il fondo pagina a spingerlo sotto — quindi il difetto nasce dalla coppia,
+    non dal colore.
+    È l’unico colore di testo del kit che non regge, e non compare in nessun censimento
+    statico perché né hover né fuoco si vedono in una pagina ferma.
+    **Il peso sta in `:focus`, non in hover.** Su hover l’applicabilità è discussa — WCAG
+    valuta il contenuto *presentato*, e uno stato transitorio raggiungibile col solo mouse
+    è argomentabile; ma nessuna delle cinque eccezioni di SC 1.4.3 lo copre, e la pratica
+    corrente lo tratta come vincolante. Su `:focus` non c’è margine: è lo stato in cui legge
+    chi naviga da tastiera. **SC 1.4.1 invece regge**, perché la stessa dichiarazione porta
+    `text-decoration: underline`: il colore non è mai l’unico veicolo.
+    Lo stesso valore è usato come fondo su `.switch … :hover` e `.link-lever:hover`, dove
+    la soglia è 3 e regge.
 
 ## 3. Figma, in numeri
 

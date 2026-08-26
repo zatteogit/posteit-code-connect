@@ -2020,12 +2020,30 @@ soglia**. Ora **2**. Le cause, in ordine di taglia:
 > valore del token — 18 nodi che prima passavano. Il fondo scuro va sul **campione**, non
 > sulla riga: un chip di 8 px di padding, e le altezze non si muovono di mezzo pixel.
 
-> **Il residuo irriducibile è un colore, non una tavola.** `#4270E4` — il blu del passaggio
-> del mouse sui link — non arriva a 4,5 né contro il bianco né contro il nero: **4,50 tondo**
-> è il meglio disponibile. Nel kit quel colore è `a:hover` e vale **3,79 sul bianco**: è
-> l'unico colore di testo della libreria che non regge, ed è invisibile a ogni censimento
-> statico perché lo stato di hover non esiste in una pagina ferma. Voce in `CENSIMENTO.md`
-> e riga dichiarata nella sezione.
+> **Il residuo irriducibile è un colore, non una tavola.** `#4270E4` — il blu di hover e
+> fuoco dei link — non arriva a 4,5 né contro il bianco né contro il nero: sul bianco puro
+> fa **4,4975**, cioè manca la soglia per **25 decimillesimi**, e sul `#FDFDFD` del `body`
+> scende a **4,42**. È l'unico colore di testo della libreria che non regge, ed è invisibile
+> a ogni censimento statico perché né hover né fuoco esistono in una pagina ferma. Voce in
+> `CENSIMENTO.md` e riga dichiarata nella sezione.
+
+> ⚠ **CORREZIONE (26/08). Il 3,79 che avevo scritto qui era sbagliato, e la sua smentita era
+> nella riga sopra.** Le due frasi consecutive di questo stesso paragrafo dicevano «4,50 tondo
+> è il meglio disponibile» e «vale 3,79 sul bianco» — sullo stesso colore, contro lo stesso
+> fondo — e per due giri non ho letto l'una accanto all'altra. Il valore vero è **4,4975**;
+> ricalcolato con una funzione validata contro un numero che la sonda aveva prodotto per conto
+> suo (blu su giallo = **5,68**, riprodotto alla cifra), che è la terza misura indipendente che
+> la regola del progetto chiede quando due numeri litigano. *Una contraddizione fra due righe
+> adiacenti non si trova rileggendo: si trova quando qualcuno chiede «sicuro?».*
+
+> **E la domanda che l'ha aperta era un'altra: hover è davvero una violazione?** Non del tutto,
+> e la risposta sta nel selettore — la dichiarazione è `a:hover, **a:focus**`. Su `:focus` non
+> c'è margine (è lo stato in cui legge chi naviga da tastiera, e nessuna delle cinque eccezioni
+> di SC 1.4.3 lo copre); su hover l'applicabilità è discussa da anni, perché WCAG valuta il
+> contenuto *presentato* e uno stato raggiungibile col solo mouse è argomentabile — ma nessuna
+> esenzione scritta lo copre e la pratica corrente lo tratta come vincolante. **SC 1.4.1 invece
+> regge**: la stessa dichiarazione porta `text-decoration: underline`, quindi il colore non è
+> mai l'unico veicolo. *Il peso della voce sta nello stato che non avevo guardato.*
 
 ### 4. «Sulla tipografia: vanno specificati gli altri parametri, e va reso evidente il carattere»
 
@@ -2089,7 +2107,7 @@ invece di contarlo fra i difetti. Senza quella guardia, una scelta editoriale si
 come una lista di lavori.
 
 Gate dopo il ripristino: **1.799 testi, 79 nascosti dichiarati, 2 sotto soglia** — e i due
-sono sempre il blu di `a:hover`, che non ha un valore migliore disponibile.
+sono sempre il blu di `a:hover, a:focus`, che non ha un valore migliore disponibile.
 
 ### §22-ter — «Puoi toglierli in realtà»
 
@@ -2118,3 +2136,66 @@ dichiarati · altezza della sezione **invariata** (12.752).
 > precedente avevo acceso 87 opacità senza registrare quali: irreversibile per costruzione, e
 > ne ho potute ripristinare 71. Qui l'elenco di ciò che stavo per togliere è stato stampato
 > **prima** di toglierlo, e una rimozione con l'elenco davanti si rifà in un comando.
+
+### §23 — «Mettila comunque e segnalalo. Ps ma sicuro che hover sia una violazione?»
+
+Due richieste in una riga, e la seconda ha smentito la prima prima che la eseguissi.
+
+**Il numero era mio, ed era sbagliato.** La voce diceva **3,79 sul bianco**; il valore vero è
+**4,4975** sul bianco puro e **4,42** sul `#FDFDFD` del `body`. Ricalcolato con una funzione
+WCAG validata contro un numero che la sonda del kit aveva prodotto per conto suo — blu su
+giallo = **5,68**, riprodotto alla cifra — che è la terza misura indipendente che la regola
+del progetto chiede quando due numeri litigano.
+
+> **La smentita era già scritta, due righe sopra, nello stesso paragrafo.** §22 diceva «4,50
+> tondo è il meglio disponibile» e, nella frase seguente, «nel kit vale 3,79 sul bianco» —
+> stesso colore, stesso fondo, due numeri diversi. Ci sono passato sopra due volte rileggendo.
+> *Una contraddizione fra righe adiacenti non si trova rileggendo: si trova quando qualcuno
+> chiede «sicuro?».*
+
+**E la domanda era fondata: hover, da solo, sarebbe discutibile.** Ma la dichiarazione è
+`a:hover, **a:focus** { color: #4270e4; text-decoration: underline }` (`core.css:153-155`):
+una regola sola per due stati.
+
+| | applicabilità |
+|---|---|
+| `:focus` | **nessun margine** — è lo stato in cui legge chi naviga da tastiera, e nessuna delle cinque eccezioni di SC 1.4.3 (testo grande, incidentale, componente inattivo, decorativo, logotipo) lo copre |
+| `:hover` | **discussa** — WCAG valuta il contenuto *presentato*, e uno stato raggiungibile col solo mouse è argomentabile; ma nessuna esenzione scritta lo copre, e la pratica corrente lo tratta come vincolante |
+| SC 1.4.1 | **regge** — la stessa dichiarazione porta `text-decoration: underline`, quindi il colore non è mai l'unico veicolo |
+
+> **Il peso della voce stava nello stato che non avevo guardato.** Avevo scritto «il blu del
+> passaggio del mouse», e il selettore diceva anche `:focus` da sempre. *Quando si giudica
+> l'applicabilità di un criterio a uno stato, si legge il selettore, non il nome che gli hai
+> dato tu.*
+
+**Sul bianco manca per venticinque decimillesimi**, e questo cambia la lettura: il colore
+sembra scelto *per* fare 4,5, ed è il `#FDFDFD` del `body` a spingerlo sotto. Il difetto
+nasce dalla **coppia**, non dal colore — e infatti la seconda strada (lasciar fare alla
+sottolineatura) non chiede di toccare la palette.
+
+**Costruito**: gruppo `SOTTO SOGLIA · l'unica coppia di testo del sistema che non regge` in
+coda al blocco Colore, due righe (`color/blue/50 · senza ruolo semantico` su
+`surface/default` = 4,4975 e su `surface/page` = 4,42), e la nota in prosa riscritta col
+numero giusto e col peso su `:focus`.
+
+> **Un campione che DIMOSTRA una coppia sotto soglia va dichiarato nel gate, non contato.**
+> Il campione «Aa» è 18px Medium, cioè non è testo grande: la sua soglia è 4,5 e la riga la
+> fallisce **di proposito**. È la stessa classe dei testi a opacità 0 — intenzionali, non
+> difetti — e la dichiarazione sta **nel nome del nodo** (`Contenuto — DIMOSTRA la coppia
+> sotto soglia, escluso dal gate di contrasto`), che è dove in questo file vivono le ragioni.
+> Gate dopo: **1.739 testi, 8 nascosti dichiarati, 10 dimostrativi dichiarati, 0 sotto soglia
+> non dichiarati.**
+
+> **L'altezza della SECTION non segue il suo frame, e allungare un blocco la fa sbordare in
+> silenzio.** Aggiunte le righe, il frame è passato da 4494 a 4683 e la sezione è rimasta a
+> 4494: margine inferiore **−189**, cioè un blocco fuori dai bordi. Nessuna scrittura
+> fallisce. La convenzione della fila è `section.height === frame.height` (5 sezioni su 9 la
+> rispettano alla cifra; Color e Spacing hanno 38 e 42 di residuo stantio). *Il gate della
+> tavola va rieseguito dopo ogni scrittura che cambia un'altezza, non a fine giro.*
+
+> **Il rapporto stampato in tavola si ricalcola dai colori RISOLTI, e la guardia ha fermato
+> la prima scrittura.** `color/display/surface/default` è un alias: `valuesByMode[0]` non
+> risolve a un colore e la guardia si è rifiutata — la chiamata è transazionale, quindi non
+> era stato scritto niente. L'API che risolve nel contesto è `variable.resolveForConsumer(nodo)`.
+> Residuo dichiarato: Figma tiene i colori in float e il round-trip dà **4,4972** dove
+> l'esadecimale del kit dà **4,4975**; in tavola sta il numero del kit, che è la sorgente.
