@@ -49,9 +49,15 @@ CHIUSE = {
 RIAPERTE_NUMERI = {
     'myposte-index', 'gamma',
     'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
-    'cerca-mappa-risultati', 'bacheca',
+    'cerca-mappa-risultati',
     'serv-online-spedizioni',
 }
+# `bacheca` richiusa il 26/08: Sigma 252,48 -> 0,48. L'hero portava un bottone che il kit
+# non ha (52 + 32 di gap = gli 84 esatti che mancavano a sm, md e lg), gia' spento sui due
+# fratelli e rimasto acceso solo lui. Cancello visivo ESEGUITO (12,09 / 7,64 / 7,62 /
+# 5,90 %): paginazione riallineata a sinistra e icone della barra strumenti portate in coda
+# — e quest'ultima ha scoperto che le due varianti `trailing` di `link/default` non
+# referenziavano ne `Icon Type` ne `Focus Ring` (6 referenze cablate).
 # `glossario` richiusa il 26/08: Sigma 320,62 -> 0,62 (+0,16 alle quattro bande, float)
 # E cancello visivo ESEGUITO (13,87 / 8,92 / 8,81 / 8,44 %). Una referenza mancante: la
 # property `has CTA` di `simple/default` non era cablata a nessun nodo, quindi le 16 istanze

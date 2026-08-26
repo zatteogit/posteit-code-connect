@@ -6467,3 +6467,37 @@ utility flex, e la sua altezza viene dalla riga.
 52,83 · 52,42 · 53,64 del kit): su 22 voci l'arrotondamento accumula ~7px e la `V` non entra
 più nel ritaglio. È il pavimento già dichiarato per la paginazione, e si chiuderebbe solo con
 26 larghezze fisse frazionarie per banda.
+
+## Un asse che nessuno usava, e i riferimenti che gli mancavano (26/08, `bacheca`)
+
+Σ **252,48 → 0,48**, diff a blocchi **12,09 / 7,64 / 7,62 / 5,90 %**, dump 200/200 `ok:true`
+con la somma scesa di **252 esatti** — nessun'altra pagina mossa. Dettaglio in
+[`scratchpad/schermata-bacheca.md`](scratchpad/schermata-bacheca.md).
+
+> **Un delta che risparmia esattamente una banda è un elemento che a quella banda non c'è.**
+> `-0 / +84,16 / +84,16 / +84,16`: l'hero portava un `button/default/on-light` (52 + 32 di
+> gap = 84) che il kit non ha, e la variante xs non lo contiene affatto. Gli altri due
+> fratelli dello stesso contenitore — `list-inline-basic` e `Search Container` — erano
+> **già spenti sull'istanza**: era rimasto acceso solo lui. *Quando in un gruppo di nodi
+> facoltativi tutti sono spenti tranne uno, la domanda non è se quello serva: è perché è
+> sopravvissuto.*
+
+> **Cambiare un asse ha scoperto che l'asse era mezzo cablato.** Portando i tre link della
+> barra strumenti da `Icon Position=leading` a `trailing` — il kit scrive
+> `<button>Etichetta <span class="icon ms-1">…` su tutte le bande — i glifi sono diventati
+> **frecce**, mentre `componentProperties` continuava a dichiarare gli id giusti. Non era un
+> reset: nelle due varianti **`trailing`** di `link/default` **nessun nodo referenziava
+> `Icon Type`**, né `Focus Ring`; le due `leading` avevano tutti e tre i riferimenti. Sei
+> referenze mancanti, e la firma è la stessa di `has CTA`: la property esiste, è impostata
+> giusta, e non pilota niente. *L'incoerenza fra varianti sorelle si legge in una tabella e
+> non chiede il kit.*
+
+> **Il censimento dice in anticipo che il cablaggio è un no-op per gli altri.** Fra le
+> istanze `trailing` vive, `assistenza-home`, `profilo` e `myposte-index` hanno tutte
+> `Icon Type` uguale al **default** del set: per loro attivare la referenza non cambia
+> niente. Solo `bacheca` chiedeva glifi diversi, ed è l'unica che si è mossa.
+
+Fatti del kit da non ri-derivare: `.pagination-wrap` è `text-align: start` e la sua `ul` sta
+al bordo del contenuto (`x = 24 · 42 · 97`) — **non centrata**; le icone dei `.btn-link`
+della barra strumenti sono **in coda** con `ms-1` (4px); `#content-abstract` di `bacheca`
+contiene **solo** la riga del breadcrumb e quella del titolo.
