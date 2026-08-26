@@ -6665,3 +6665,60 @@ divide lo spazio libero fra i figli `FILL` in parti **uguali**, le proporzioni n
 esprimibili, e `minWidth`/`maxWidth`/`resize()` non si scrivono dentro un'istanza: il carrier
 è una variabile per modo sulla main di `detailed/bg`, che ha **44 istanze**. È un giro di
 famiglia, non di schermata.
+
+## `gamma` chiusa a Σ 0 (26/08) — il punto di andata a capo come prova
+
+**5072 · 3604 · 3813 · 3815**, il kit al pixel; blocchi 8×8 **13,94 / 11,29 / 8,88 / 8,38 %**;
+il totale delle 200 altezze si è mosso di **+84 esatti**, cioè il solo Σ di `gamma`. Nessun
+commento aperto sul nodo (passo 0 del ciclo). Dettaglio in
+[`scratchpad/schermata-gamma.md`](scratchpad/schermata-gamma.md).
+
+Il delta `-52 / -16 / -8 / -8` si è diviso in **due** cause, e la scomposizione per blocchi le
+ha nominate prima di aprire un nodo: l'hero (−52 a xs, −8 a md·lg) e una card sola di
+`content-main` a sm (−16).
+
+> **Il punto di andata a capo è la prova; l'altezza è il sintomo.** I sette pallini della scala
+> di rischio stavano su una riga sola a sm dove il kit ne fa due. Non ho scritto nessun numero
+> di altezza: corretti il corpo del testo (`body/small` 14/20 → **`body/medium`** 16/24, che è
+> ciò che il kit eredita, perché lo `span` del `li.level-value` non ha classe di corpo) e il
+> sizing, la seconda riga è comparsa da sé — e a md·lg, dove la colonna è più larga, non si è
+> mosso niente. *Un'altezza si azzecca col valore sbagliato, un punto di andata a capo no.*
+
+> **Un TEXT in `FILL` dentro un contenitore che hugga collassa a 1px.** Cinque pallini su sette
+> rendevano 16 di larghezza — cioè il solo padding — e il difetto è invisibile a ogni censimento
+> sui valori: il testo c'è, il carattere è giusto, la property `value` porta la cifra. Si vede
+> solo confrontando la larghezza del TEXT con quella del suo contenuto.
+
+> ⚠ **Scrivere `layoutSizingHorizontal` NON invalida i fratelli; `setProperties` sì.** Le 28
+> pillole si sono corrette in **una** chiamata; le etichette dei bottoni hanno chiesto una
+> ri-camminata per ogni scrittura. La differenza non è il nodo, è la **proprietà** — ed è la
+> prima volta che il costo di una passata si può prevedere prima di lanciarla.
+
+> ⚠ E fra i due c'è un terzo caso, la **scatola stantia del TEXT**: portato il testo a `HUG`,
+> la pillola restava 16 con dentro 10px di testo. La leva è il round-trip dei `characters`
+> (`c + ' '` e poi `c`), che forza il ri-calcolo — e poi, separatamente,
+> `layoutSizingHorizontal = 'HUG'` sulla **pillola**, che portava un override `FIXED` suo.
+
+> ⚠ **`setProperties` che cambia una VARIANTE svuota lo SLOT quando la variante d'arrivo ha una
+> property SLOT diversa.** Passando `button-group/default` a `layout=stacked` il gruppo ha perso
+> il secondo bottone *e* le etichette appena scritte: quel set ha una property `Bottoni` **per
+> variante** (il debito noto di `createSlot()`). Si scrive **prima** la variante, **poi** il
+> contenuto — e vale per ogni famiglia con slot per variante (`main-pills`, `banner-campagna`).
+
+> **Le variabili giuste c'erano già, e a scavalcarle erano le istanze.**
+> `component/level-range/value/padding-x` (3·8·8·8) e `…-active` (5·8·8·8) erano state costruite
+> il 06/08, per modo e con l'ancora in descrizione; le 28 istanze le sovrascrivevano con un 8/8
+> letterale, quindi a xs il padding era sbagliato e nessuno se ne accorgeva. *Prima di
+> ri-progettare un carrier, guarda se il difetto è che qualcuno lo sta scavalcando.*
+
+Fatti del kit da non ri-derivare: `.level-range > li.level-value` ha `padding: 0 .5rem` di base
+e **`0 3px` a xs** (`core.css:13464`), **`0 5px` a xs per `.active`** (`:13468`); il pallino
+giallo è un `::before` **assoluto** 26×26 `#EEDC00` raggio 16 (`:10972`), che non occupa spazio;
+il testo è 16/24, peso 600 sull'attivo. L'hero di `gamma` ha un breadcrumb
+`col-sm-7 hidden-sm hidden-xs` alto **33**, quindi presente solo da md. E `.advantage-detail-spec`
+è `pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left`: padding `16/0/0/0` a xs, `16/0/0/24` a
+sm, `4/0/4/32` con `margin: 8px 0` da md — il filetto sinistro esiste **solo da sm**.
+
+**Terza pagina con lo stesso difetto del `.btn-container`**: `paddingTop` 24 costante dove
+`mt-3 mt-md-4` chiede **24·24·32·32**. E `gamma` era una delle tre pagine rimaste da montare
+sull'asse `layout=stacked` (`.block-xs`, costruito il 14/08): restano `a03` e `b01`.

@@ -47,7 +47,7 @@ CHIUSE = {
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
-    'myposte-index', 'gamma',
+    'myposte-index',
     'documentale', 'profilo',
     'cerca-mappa-risultati',
 }
@@ -106,6 +106,15 @@ RIAPERTE_NUMERI = {
 # (era `Risparmia tempo`, il kit da' `ico-cloud-online`, ora nella page Asset), la card
 # «Elementum» con l'icona e la taglia sbagliate (`Icon size=large` esisteva gia'), due h2
 # non centrate a xs e il media-wizard a lg disallineato di 6px.
+# `gamma` richiusa il 26/08: Sigma 84 -> 0 (5072 · 3604 · 3813 · 3815, il kit al pixel) E
+# cancello visivo ESEGUITO (13,94 / 11,29 / 8,88 / 8,38 %). Due cause sole. L'hero: il kit da'
+# DUE `.btn-responsive` dentro due `span.block-xs` e Figma ne aveva uno solo, inline anche a xs,
+# col `paddingTop` a 24 costante dove `mt-3 mt-md-4` chiede 24·24·32·32 — `gamma` era una delle
+# tre pagine rimaste da montare sull'asse `layout=stacked` costruito il 14/08. E i pallini della
+# scala di rischio: `.atom/level-range/value` vestiva `body/small` (14/20) dove il kit da' 16/24,
+# col TEXT in `FILL` dentro una pillola che hugga (collassava a 1px) e le istanze che
+# sovrascrivevano a 8/8 il padding per modo gia' corretto dal 06/08. Con le larghezze giuste i
+# sette pallini vanno a capo da soli a sm: nessun numero di altezza scritto a mano.
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
