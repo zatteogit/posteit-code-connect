@@ -6826,3 +6826,26 @@ tutto il kit sono tre e **tutti editoriali**: `#161684` dentro `ico-cloud-raccom
 > (`color/orange/focus`) non ha bisogno di un campione tutto suo se il **semantico che lo
 > consuma è già in tavola** e ne mostra il valore: basta toglierlo dalla rampa. Una riga intera
 > per un campione solo è peggio del difetto che correggeva.
+
+## Un commento che contesta un NOME si chiude censendo il nome (26/08)
+
+Ricontrollo dei commenti di Foundations a fine giro: **75 aperte in tutto il file, quattro su
+Foundations**, e sono le stesse che avevo gia' lavorato — le altre due (viola, `focus` fuori
+scala) sono uscite dall'elenco perche' i loro nodi sono stati cancellati e i thread risolti.
+*«Sei lavorati» e «quattro aperti» non sono due conti in disaccordo: sono lo stesso insieme in
+due momenti* — e la differenza fra i due, non il numero, e' il dato.
+
+> **Rinominare il blocco e lasciare il sommario e' correggere l'esempio e non la categoria.** Il
+> commento chiedeva *«se questi non sono responsive perche' sono nella sezione utility
+> responsive?»*; avevo rinominato il blocco in `Utility` e messo la role-label sui sette
+> costanti, ma il **cappello della sezione** conteneva ancora la parola esatta — ed e' la prima
+> riga che si legge aprendo la sezione. Chi riapre il thread la trova li' e conclude, con
+> ragione, che non e' stato fatto niente. *Quando un commento contesta un NOME, il censimento da
+> fare e' di tutte le occorrenze di quel nome nella sezione, non del nodo su cui e' appuntato il
+> pin.*
+
+> **Un pin non e' un indirizzo stabile.** Due dei sei thread non erano piu' interrogabili per
+> nodo, perche' il nodo non c'e' piu': `getNodeByIdAsync` risponde `null` e la proiezione del
+> pin non da' niente. Su 40 nodi con un commento aperto, **20 non risolvono**. Un censimento dei
+> commenti che si aspetta di trovare il nodo sotto ogni pin perde meta' della popolazione senza
+> fallire — la chiave che regge e' l'**id del commento**, non quello del nodo.
