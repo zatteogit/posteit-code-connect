@@ -45,20 +45,28 @@ figli**. Predicato che li trova senza il kit — frame visibile, senza figli, se
 e senza stroke, > 8×8 — e ne trova **459 su 33 pagine**. Censimento e conto per pagina
 in `scratchpad/censimento-gusci-vuoti.md`.
 
-Chiusi i 76 delle tre pagine segnalate (`assistenza-home` 28, `cerca-mappa` 36,
-`cerca-mappa-risultati` 12), **con le 200 altezze identiche alla cifra prima e dopo**
-(557.250,8827). La larghezza del guscio e' la verifica gratuita: l'istanza ricostruita
-dall'etichetta del kit esce identica al decimo, `234,5` compreso.
+Chiusi **224** in giornata, su sette pagine: `assistenza-home` 28, `cerca-mappa` 36,
+`cerca-mappa-risultati` 12, `bpol/conti` 44, `bpol/carte` 44, `cerca-spedizioni` 28,
+`bacheca` 32. **Le 200 altezze sono identiche alla cifra prima e dopo** (557.250,8827):
+il guscio occupava la scatola giusta, ed e' per questo che la classe e' sopravvissuta a
+ogni cancello numerico.
 
-⚠ `shape=round` su `.atom/button-group/chip/single` e' la chip **circolare** (pad 2/2),
-non la pillola: quella e' `shape=default` (pad 2/20).
+La larghezza del guscio e' la verifica gratuita, ma quella che DECIDE e' il kit:
+`show-more` 178 contro 177,39, «Richiedi» 112 contro 111,55, i cinque lever di `bacheca`
+74·91·86·75·83 contro 73,02·90,27·85,70·74,86·82,30, «Scarica Pdf» 115 contro 115,03.
 
-**Restano 383 gusci su 23 pagine**: `cerca-spedizioni` 48, `bpol/conti` 44,
-`bpol/carte` 44, `bacheca` 42, `brand` 28, `home` 23, `form-privacy` 20, `login` 19,
-`vol-01` 19, `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16, `index` 12,
-`profilo` 8, `form-01` 8, `form-02` 7, e nove pagine con 2÷4. Il nome dice **quale**
-componente ci va, mai **con che etichetta**: quella si rilegge dal kit, pagina per
-pagina.
+**Restano 205 gusci veri su 20 pagine** — il predicato grezzo ne conta 237, ma **32 sono
+`Track`**, il distanziatore strutturale della progress bar, primo falso positivo
+dichiarato (`left` 18 e `col` 3 restano da guardare allo stesso modo). I piu' grossi:
+`brand` 28, `home` 23, `login` 19, `form-privacy` 16, `cerca-risultati-luoghi` 16,
+`bacheca-messaggio` 16, `vol-01` 15, `index` 12, `bacheca` 12.
+
+Il nome dice **quale** componente ci va, mai **con che etichetta**: quella si rilegge dal
+kit, pagina per pagina. Trappole gia' pagate e scritte in
+`scratchpad/censimento-gusci-vuoti.md`: `setProperties({'Icon Type'})` non cambia il
+glifo (serve anche `swapComponent`); un'istanza appena inserita puo' nascere `FIXED` alla
+larghezza della main; un guscio **invisibile** sostituito torna **visibile**; e il secondo
+`.btn` di una riga prende 4px di padding per lato.
 
 ### Commenti Figma
 
