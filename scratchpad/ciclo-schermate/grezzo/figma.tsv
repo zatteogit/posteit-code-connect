@@ -45,7 +45,7 @@ appuntamenti-home	lg	1334	1214.55
 home · Homepage	xs	414	6702.8408
 home · Homepage	sm	768	5236.5386
 home · Homepage	md	1024	5608.6924
-home · Homepage	lg	1334	5221.9229
+home · Homepage	lg	1334	5197
 banner · Homepage con banner	xs	414	1008
 banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	md	1024	866
@@ -62,14 +62,14 @@ hub-scheda	xs	414	2984.5
 hub-scheda	sm	768	3314.5
 hub-scheda	md	1024	3296.9688
 hub-scheda	lg	1334	3508.5
-landing	xs	414	11462.9844
-landing	sm	768	7478
-landing	md	1024	6319
-landing	lg	1334	6227
-premium	xs	414	11738.9844
-premium	sm	768	7744
-premium	md	1024	6739
-premium	lg	1334	6637
+landing	xs	414	11552.9844
+landing	sm	768	7528
+landing	md	1024	6349
+landing	lg	1334	6253
+premium	xs	414	11828.9844
+premium	sm	768	7794
+premium	md	1024	6769
+premium	lg	1334	6667
 posteid	xs	414	1811.2
 posteid	sm	768	1490.2
 posteid	md	1024	1125.6
@@ -78,10 +78,10 @@ milano-cortina	xs	414	1791
 milano-cortina	sm	768	1193
 milano-cortina	md	1024	1366
 milano-cortina	lg	1334	1366
-index · MyPoste (area clienti)	xs	414	5395.6401
-index · MyPoste (area clienti)	sm	768	4588.6401
-index · MyPoste (area clienti)	md	1024	4282.6396
-index · MyPoste (area clienti)	lg	1334	4294.6396
+index · MyPoste (area clienti)	xs	414	5405.6401
+index · MyPoste (area clienti)	sm	768	4598.6401
+index · MyPoste (area clienti)	md	1024	4292.6396
+index · MyPoste (area clienti)	lg	1334	4304.6396
 profilo · Il tuo profilo	xs	414	2793
 profilo · Il tuo profilo	sm	768	2005
 profilo · Il tuo profilo	md	1024	1735
@@ -150,10 +150,10 @@ b05 · Concept B (Base)	xs	414	2039
 b05 · Concept B (Base)	sm	768	1697
 b05 · Concept B (Base)	md	1024	1919.1875
 b05 · Concept B (Base)	lg	1334	1946
-scheda-default · Scheda prodotto	xs	414	16213.9844
-scheda-default · Scheda prodotto	sm	768	11063.6904
-scheda-default · Scheda prodotto	md	1024	10601.7773
-scheda-default · Scheda prodotto	lg	1334	10547.5996
+scheda-default · Scheda prodotto	xs	414	16253.9844
+scheda-default · Scheda prodotto	sm	768	11083.6904
+scheda-default · Scheda prodotto	md	1024	10611.7773
+scheda-default · Scheda prodotto	lg	1334	10557.5996
 approfondimento · Approfondimento	xs	414	2451
 approfondimento · Approfondimento	sm	768	2115
 approfondimento · Approfondimento	md	1024	2297.1875
