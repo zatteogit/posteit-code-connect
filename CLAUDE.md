@@ -6911,3 +6911,41 @@ tavola STATO è stata riscritta al **secondo tentativo**, poco dopo (gruppo di `
 > rigenerazione è stata un solo passo meccanico e il lavoro perso è stato zero. Con lo stato
 > tenuto solo sul canvas, il giro si sarebbe interrotto a metà con i due portatori divergenti e
 > nessun modo di sapere quale avesse ragione.
+
+## Il cancello visivo di `home` (26/08) — tre difetti a checksum invariato, e uno aperto
+
+Diff a blocchi 8×8 **16,54 / 12,17 / 8,52 / 7,12 % → 16,16 / 12,14 / 8,49 / 6,82 %**, con le
+**200 altezze ferme a 555.652,88 alla cifra** per tutto il giro. Dettaglio in
+[`scratchpad/schermata-home-gate.md`](scratchpad/schermata-home-gate.md).
+
+> **La cascata degli asset era già stata percorsa per un'altra pagina, e nessuno l'aveva
+> riportata qui.** Le otto voci del carosello servizi montavano **equivalenti di libreria
+> dichiarate**; per due dei quattro file del kit l'asset vero era **già nella page `Asset`** —
+> `ico-generic-risparmio` (creato da §11 il 21/08 per i `.keybtn` di `brand`) e
+> `ico-generic-document`. Scambiati 16 nodi. *Un asset aggiunto alla page `Asset` chiude il
+> buco solo per i consumatori che qualcuno va a ricablare.* Restano `sim` e `ppay`, che nella
+> page `Asset` non ci sono: terzo gradino della cascata, da fare.
+
+> **Uno scarto COSTANTE sulle otto icone è uno spostamento, non un contenuto diverso.** Il
+> campionamento delle colonne d'inchiostro dava **−7/−8 su tutte e otto**: la `.slick-list` del
+> carosello ha `padding: 0 8` da sm in su (**0 a xs**) e in Figma era 0 ovunque. Dopo, la prima
+> voce sta a 20 / 38 / 93 contro i 20 / 38 / 93 del kit; le larghezze erano già giuste.
+
+> **Due pin di tema in conflitto, e quello che vinceva stava sul figlio.** Le card
+> `panel-cards-trendy.mode-dark` non avevano il pin `Theme = dark`; messo, una CTA su due
+> restava nera perché il bottone dentro (`button/text/on-concept`) aveva un pin **`Theme =
+> light` proprio**. Corretti tutti e due. La card `-02`, che nel kit **non** è `mode-dark`, è
+> stata saltata dalla guardia e resta nera — com'è giusto.
+
+> ⚠ **Un campo letto col nome sbagliato non dà errore: dà `undefined`.** La mia sonda faceva
+> `coll.modes.find(m => m.id === v)` dove la chiave è **`modeId`**, e per due giri ho creduto
+> che il pin puntasse a una collection non locale — il difetto dei 17 componenti in backlog dal
+> 01/08. Era un banale `light` sulla collection viva. *Un «non trovato» che nasce da una chiave
+> sbagliata manda a cercare una causa più esotica di quella vera.*
+
+⚠ **Aperto, con la misura**: le quattro `cards-picture-stretch-02` a xs mostrano **due righe**
+dove il kit ne dà tre (`line-clamp-xs-3`). Il TEXT è alto 72 e porta `maxHeight: 72` — il clamp
+è modellato giusto — ma il contenitore `p` è **50** con `clipsContent` e `FILL`, quindi taglia
+(`absoluteRenderBounds` 44). Va portato a `HUG`, previa misura kit-side della card: la card
+cresce di 22 e `home` è a Σ 0,06. Per questo `home` **resta ⬜**: il cancello è stato eseguito,
+non superato.
