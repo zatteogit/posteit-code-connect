@@ -47,12 +47,16 @@ CHIUSE = {
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
-    'myposte-index', 'assistenza-chiamaci', 'form-privacy', 'gamma',
+    'myposte-index', 'assistenza-chiamaci', 'gamma',
     'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
-    'cerca-mappa-risultati', 'bacheca', 'brand', 'assistenza-home',
-    'scheda-default', 'glossario', 'landing', 'premium',
-    'serv-online-spedizioni',
+    'cerca-mappa-risultati', 'bacheca', 'assistenza-home',
+    'glossario', 'serv-online-spedizioni',
 }
+# Richiuse SUI NUMERI il 26/08 dopo la rigenerazione della base e la correzione
+# della card picture (`.atom/media/picture/image` 185 -> 195): `scheda-default`
+# Sigma 0,06, `landing` e `premium` Sigma 0, `brand` Sigma 0,06, `form-privacy`
+# Sigma 0. Non tornano fra le ✅ piene: il cancello VISIVO non e' stato rieseguito
+# in quel giro, e ereditare un gate non e' eseguirlo — vanno in SENZA_GATE.
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
@@ -72,13 +76,18 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    'scheda-default', 'posteid', 'carte', 'conti', 'form-01', 'form-privacy',
-    'landing', 'premium',
+    # il giro aperto e' quello dei GUSCI VUOTI (scratchpad/censimento-gusci-vuoti.md):
+    # 459 -> 295. Chiusi su `assistenza-home`, `cerca-mappa`, `cerca-mappa-risultati`,
+    # `conti` e `carte`; le prossime sono `cerca-spedizioni` (48) e `bacheca` (42).
+    'carte', 'conti', 'assistenza-home', 'cerca-mappa-risultati',
+    'cerca-spedizioni', 'bacheca',
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
 # sette chiuse residue e' ancora in attesa del cancello a quattro bande.
-SENZA_GATE = set()
+SENZA_GATE = {
+    'scheda-default', 'landing', 'premium', 'brand', 'form-privacy',
+}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente
@@ -121,15 +130,29 @@ def colonne():
                          capture_output=True, text=True, check=True).stdout
     st, no, de, si = [], [], [], []
     fasce = 0
+    tagliate = False
     for r in out.strip().split('\n')[1:]:
         if not r.strip():
             continue
         if r.lstrip().startswith('—'):                 # intestazione di banda
             fasce += 1
+            tagliate = 'tagliate' in r
             st.append('')
             no.append(r.strip().upper())
             de.append('')
             si.append('')
+            continue
+        if tagliate:
+            # Le schermate TAGLIATE DI PROPOSITO non hanno un delta: il confronto col kit
+            # misura il DOCUMENTO, e su un frame tagliato al viewport darebbe un numero
+            # enorme che non e' un difetto. La riga resta — la tavola deve avere tutte e 50
+            # le schermate — e porta ✂ con la ragione al posto dei numeri.
+            campi = r.split()
+            nome = campi[0]
+            st.append('✂')
+            no.append(('▸ ' if nome in FORM else ('● ' if nome in POST_LOGIN else '')) + nome)
+            de.append('tagliata al viewport')
+            si.append('—')
             continue
         # con `--grappolo` classifica.py antepone il marcatore di fascia al nome:
         # lo si toglie qui e lo si riscrive sotto, perche' la fonte del marcatore
@@ -147,8 +170,8 @@ def colonne():
         no.append(pre + nome + suf)
         de.append(delta.replace('/', ' / ').replace('.', ','))
         si.append(sigma.replace('.', ','))
-    if fasce != 2:
-        raise SystemExit(f'attese 2 bande (da fare / chiuse), trovate {fasce}: '
+    if fasce != 3:
+        raise SystemExit(f'attese 3 bande (da fare / chiuse / tagliate), trovate {fasce}: '
                          '`--grappolo` non ha prodotto le intestazioni')
     if not (len(st) == len(no) == len(de) == len(si)):
         raise SystemExit('colonne di lunghezza diversa')
@@ -160,7 +183,7 @@ if __name__ == '__main__':
     piu_lungo = max(de, key=len)
     print(f'# {len(st)} righe · chiuse verificate {st.count("✅")} '
           f'· gate da rivalidare {st.count("✅⚠")} · in corso {st.count("🔄")} '
-          f'· da fare {st.count("⬜")}')
+          f'· da fare {st.count("⬜")} · tagliate {st.count("✂")}')
     print(f'# delta piu\' lungo: {len(piu_lungo)} caratteri — «{piu_lungo}»')
     print('# ⚠ la colonna Delta NON deve andare a capo: verificare con uno screenshot,')
     print('#   e rimettere il margine inferiore della sezione a 80.')
