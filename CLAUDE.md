@@ -6148,3 +6148,85 @@ alle misure ma non a una comparazione visiva accurata.*
 ⚠ **Il predicato ora risponde vuoto, e non vuol dire che non ci siano piu' segnaposto.** Restano
 fuori per costruzione i nodi con un fill o uno stroke, quelli sotto 8x8, quelli **invisibili** e le
 quattro classi dichiarate. *Un censimento chiuso e' la fine di quella domanda, non della ricerca.*
+
+## Un default sbagliato lo denuncia chi lo sovrascrive (26/08, le chip)
+
+Commento dell'utente: *«le icone qui sono da togliere?»*, pin sull'icona guida di
+`.atom/button-group/chip/single`. **No**: il kit ce l'ha e lo showcase la nomina — «Radio
+switch» / «Radio switch **with icon**», «Checkbox switch» / «Checkbox switch **with icon**»
+(`pills-light-genericform-otherelements.html`). Il BOOLEAN `Has icon` è il carrier giusto.
+Sbagliato era tutto il resto. Dettaglio in
+[`scratchpad/bottoni-fondo-scuro-e-chip.md`](scratchpad/bottoni-fondo-scuro-e-chip.md).
+
+Fatti del kit da non ri-derivare (`core.css:5843-5911`, **niente varia col breakpoint**):
+altezza **35,02**, padding **2/20**, raggio **30**, bordo 1px `#0047BB`, testo
+**14/29,008 peso 600**; icona guida **24×24 con `margin-right: 8`**, fill uguale al colore
+dell'etichetta; `.switch-round` = `min-width: 2.19rem`, padding 2, testo centrato, nessuna
+icona. E la sostituzione che il modello non aveva: spuntando un **checkbox** il kit
+**spegne** l'icona guida (`:5908`) e mette il ✓ al suo posto —
+`padding-left: calc(3.5rem − .5px)` = **55,5** = 20 di padding + 24 di ✓ + **11,5** di gap.
+
+> **Quando ogni consumatore corretto sovrascrive la stessa cosa, l'override non è una scelta
+> editoriale: è la firma di una main sbagliata.** `Has icon` era `true` di default e **125
+> consumatori su 125** lo scrivevano a `false`. Il difetto non è che qualcuno sbagliasse: è
+> che ogni consumatore nuovo nasceva con un'icona che il kit non ha.
+
+> **Il difetto che si VEDEVA era il glifo, non la presenza.** L'icona guida era
+> `010a-check-m`, cioè lo stesso disegno del `:checked` del checkbox: su una chip
+> `Selected=true` si legge come «il radio ha il flag», e sul radio il kit non lo inietta mai
+> (`:5884`, scopata a `input[type=checkbox]`). I portatori erano **due e in disaccordo** — la
+> property diceva `000a-placeholder-c`, il nodo portava uno `swapComponent` sul check, e
+> vince il nodo. È la trappola della X dell'header, di nuovo.
+
+> **Il selettore per nome trova oggetti diversi in famiglie gemelle — terza volta in questa
+> sessione.** Cercando un nodo chiamato `icon`, il censimento ha concluso che `multiple`
+> avesse una property **orfana**: falso, il nodo c'è e si chiama come l'icona
+> (`dettaglio/062a-my-location-m`). L'unica cosa vera di quella diagnosi — che su
+> `Checked=true` il nodo manca — non era un difetto ma **il kit**.
+
+## «On light» non è una famiglia: è un tema (26/08, i bottoni su fondo scuro)
+
+Commento dell'utente: *«rivedere questa cosa dei bottoni su sfondo scuro… anche le categorie
+/on-light che poi hanno mode dark… non è chiaro»*. Il **meccanismo era già giusto**, il
+**nome** dice il falso, e il **ripple** era sbagliato in due famiglie su tre. Cancello: 200
+altezze a **557.152,8827 prima e dopo ogni passo**.
+
+**Il kit non ha classi «on light» e «on dark»**: ha le **stesse** classi
+(`.btn-primary` · `.btn-secondary` · `.btn-default`) la cui vernice la commuta un **antenato**
+`.mode-light` / `.mode-dark` (`core.css:10069-10086`) — cioè esattamente un tema, che è
+quello che la collection `Theme` modella. La prova è una riga della stessa pagina: su
+`landing` a 1334 `btn btn-responsive btn-primary` rende `#FFF` su `#0047BB` fuori e
+**`#0047BB` su `#FFF`** dentro `.mode-dark`. Stessa classe, due antenati, unica variabile — e
+Figma con `Theme=dark` **combacia**.
+
+Contratto completo, e due cose che il modello non aveva: in scuro **hover e active di primary
+e secondary tornano al fondo `#4270E4`** con testo bianco (la regola `.mode-dark` tocca solo
+`color` e `box-shadow`, il fondo resta quello di `.btn-*:hover`, `:10146-10157`), e
+`.btn-default` in scuro **acquista** un bordo bianco su hover/focus/active (`:10260-10275`).
+
+**Il ripple** (`core.css:712-752`, iniettato da `poste-it.js:560-594` su `mouseup`): anello
+140×140, bordo 20, `opacity: 0` a riposo. `.ripple` base è **`#FFF` a entrambi i temi**;
+**solo** `.btn-default > .ripple` vale `#4270E4`, che diventa `#5D5E61` dentro
+`.concept-b`/`.panel-cards-trendy` non scuri e `#FFF` sotto `.mode-dark`. Il JS lo esclude da
+`.btn-cta`, `.btn-link`, `.back-side-panel`, `[disabled]`, `[readonly]`.
+
+> **L'incoerenza fra fratelli ha nominato il difetto senza il kit, e il kit ha detto quale dei
+> due era giusto — era quello che sembrava l'eccezione.** Dentro `button/default`, sei
+> varianti `secondary` portavano `#4270E4` e sei `primary` `#FFFFFF`. Il valore corretto è il
+> **bianco**, cioè quello di minoranza.
+
+> **Il modello era già corretto sulla PRESENZA, e nessuno l'aveva scritto.** Nessun ripple
+> sulle `State=disabled`, nessuno su `link/default`, nessuno su `button/icon`: sono
+> esattamente le esclusioni del JS. Una coincidenza fra modello e kit che non sta in nessuna
+> descrizione è indistinguibile da una coincidenza — e il primo che «pulisce» la rompe.
+
+Creata `Theme · component/button/ripple` (`#4270E4` chiaro / `#FFF` scuro). **Non eseguito**,
+e proposto nel thread: togliere `/on-light` ai due set. Non cambia gli id — istanze e template
+Code Connect legano per `url=` — ma cascata su **~20 file di `code-connect/`** col vecchio nome
+nel percorso, e lasciarli farebbe divergere i due vocabolari, che è il difetto che si sta
+correggendo. È una decisione di vocabolario del design system.
+
+> **`button/text/on-concept` non è un tema e va tenuta separata**: la sua ancora è
+> `.concept-b:not(.mode-dark) .btn-default` (`:10064`), cioè il ramo **non scuro** dentro
+> concept-b — un antenato, non una modalità di colore. Per questo il suo ripple è `#5D5E61`
+> **costante**.
