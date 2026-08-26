@@ -1661,3 +1661,42 @@ sei vettori blu che restano sono le curve del blocco `Easing`, cioè annotazione
 Sul ripple, la seconda richiesta: il cursore restava acceso per metà animazione. Ora la
 dissolvenza chiude a **b+1,15**, cioè 0,15s dopo la fine del tocco e appena dopo la partenza
 dell'anello (b+1), invece di b+1,6.
+
+### §19-ter — Il ritorno a riposo va fatto al buio, e «al buio» lo dice l'opacità
+
+Terzo rilievo sullo stesso cursore: *«c'è ancora qualcosa che non va sul cursore di card
+scroll»*. C'era, ed era **la mia correzione precedente**.
+
+La prima guardia contro la deriva usava come àncora *«il keyframe successivo che torna a
+zero»*, e ci metteva la tenuta un millesimo prima. Su `forward tap` quel keyframe stava a
+**4,15** — che è **esattamente l'istante in cui l'opacità torna a 1**. Risultato: il cursore
+**riappariva sulla freccia**, si teletrasportava a riposo e rifaceva il viaggio. Un difetto
+peggiore di quello che avevo corretto, e con la stessa firma: un movimento che non c'entra col
+gesto.
+
+> **La finestra invisibile è un fatto della traccia OPACITY, non della distanza fra due
+> keyframe.** «Il buco è lungo» è un *proxy* della cosa che serve sapere — *«qui il cursore non
+> si vede»* — e un proxy sbagliato mette lo scatto nel punto peggiore possibile. L'àncora giusta
+> è il **primo istante in cui l'opacità raggiunge 0** dopo il gesto.
+
+Ora ogni cursore ha la stessa forma: `rest → target` (il gesto), **tenuta sul bersaglio fino
+allo spegnimento**, scatto di un millesimo a riposo, e poi piatto fino alla comparsa successiva.
+Esempio, `forward tap`:
+`0,1=0 · 0,45=56 · 0,9=56 · 0,901=0 · 4,15=0 · 4,5=56 · 4,95=56 · 4,951=0 …`
+
+**E la guardia va riscritta con lo stesso criterio**, perché quella vecchia — «segnala i tratti
+più lunghi di 1,2s» — lasciava passare la deriva del cursore della freccia hero, che dura 0,9s.
+La regola che tiene non ha soglie:
+
+> **Un tratto il cui valore torna a 0 deve essere uno scatto di ≤2ms, e i suoi due estremi
+> devono stare a opacità ≈0.** Tutto il resto è un gesto, e un gesto finisce su un bersaglio,
+> non a riposo.
+
+Con quella: **5 cursori corretti** (ripple, i tre del carosello, back-to-top) più quello della
+freccia hero che la soglia vecchia non vedeva, e ogni gesto rimasto appeso chiuso dallo
+spegnimento. Due keyframe erano finiti a **14,001** su un gruppo che dura 14 — riportati dentro
+invece che persi, perché oltre la durata la traccia si tronca in silenzio.
+
+Cancello finale: gutter `40×5`, un bordo solo a 104, **zero** keyframe oltre la durata (ultimo
+esattamente su 14 · 40 · 5,8), **zero** ritorni lenti, **zero** scatti visibili, **zero** stati
+a riposo disallineati.

@@ -6752,3 +6752,28 @@ avevo invertiti entrambi nella stessa sessione:
 > non in `mode-dark`** (`core.css:745-748`). Un bottone chiaro con l'anello grigio non è una
 > concessione al wireframe: è la seconda riga del CSS. *Quando una richiesta di stile sembra
 > contro la fedeltà, cerca il caso del kit che le dà ragione — spesso c'è.*
+
+## Il ritorno a riposo va fatto al buio, e «al buio» lo dice l'opacità (26/08)
+
+Terzo rilievo dell'utente sullo stesso cursore, e il colpevole era **la mia correzione
+precedente**. La guardia contro la deriva ancorava la tenuta a *«il keyframe successivo che
+torna a zero, meno un millesimo»*: su quel cursore quel keyframe stava **esattamente
+nell'istante in cui l'opacità torna a 1**, quindi il cursore riappariva sul bersaglio, si
+teletrasportava a riposo e rifaceva il viaggio.
+
+> **La finestra invisibile è un fatto della traccia OPACITY, non della distanza fra due
+> keyframe.** «Il buco è lungo» è un proxy di *«qui il cursore non si vede»*, e un proxy
+> sbagliato mette lo scatto nel punto peggiore possibile. L'àncora è il **primo istante in cui
+> l'opacità raggiunge 0** dopo il gesto.
+
+Forma canonica di ogni cursore: `rest → target` (il gesto), **tenuta sul bersaglio fino allo
+spegnimento**, scatto di 1ms a riposo, piatto fino alla comparsa successiva.
+
+> **E la guardia si scrive senza soglie.** Quella vecchia («segnala i tratti più lunghi di
+> 1,2s») lasciava passare una deriva da 0,9s. La regola che tiene: **un tratto il cui valore
+> torna a 0 dev'essere uno scatto di ≤2ms, e i suoi due estremi devono stare a opacità ≈0** —
+> tutto il resto è un gesto, e un gesto finisce su un bersaglio, non a riposo. *Una soglia
+> numerica in una guardia è quasi sempre il sintomo di un invariante non ancora trovato.*
+
+⚠ Chiudendo i gesti appesi due keyframe sono finiti a **14,001** su un gruppo che dura 14:
+riportati dentro invece che persi, perché **oltre la durata la traccia si tronca in silenzio**.
