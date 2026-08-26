@@ -37,7 +37,7 @@ dichiarati in `classifica.py` (fuori classifica, con la ragione stampata) e in
 *Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
 passa.*
 
-### La classe dei gusci vuoti — 459, di cui 76 chiusi
+### La classe dei gusci vuoti — CHIUSA: 362 riempiti, 0 residui su 200 frame
 
 I due commenti Figma di stamattina («sparito il contenuto», «scomparsi...») puntavano
 allo stesso oggetto: **un FRAME col nome di un componente, la scatola giusta e zero
@@ -55,11 +55,28 @@ La larghezza del guscio e' la verifica gratuita, ma quella che DECIDE e' il kit:
 `show-more` 178 contro 177,39, «Richiedi» 112 contro 111,55, i cinque lever di `bacheca`
 74·91·86·75·83 contro 73,02·90,27·85,70·74,86·82,30, «Scarica Pdf» 115 contro 115,03.
 
-**Restano 205 gusci veri su 20 pagine** — il predicato grezzo ne conta 237, ma **32 sono
-`Track`**, il distanziatore strutturale della progress bar, primo falso positivo
-dichiarato (`left` 18 e `col` 3 restano da guardare allo stesso modo). I piu' grossi:
-`brand` 28, `home` 23, `login` 19, `form-privacy` 16, `cerca-risultati-luoghi` 16,
-`bacheca-messaggio` 16, `vol-01` 15, `index` 12, `bacheca` 12.
+**Chiusi gli altri 138 nella seconda meta' del 26/08**, e il censimento finale — a taglio
+interlacciato su **200 frame su 200** — riporta **residui `{}`** in entrambe le meta'. Il
+checksum delle altezze e' rimasto **557.250,8827 a ogni singolo passo dei nove**.
+
+| passo | pagine | nodi |
+|---|---|---|
+| 1 | `trendy/single` + `trendy/stretch` (**mains**), `home` | 18 |
+| 2 | `login`, `form-privacy` | 28 |
+| 3 | `cerca-risultati-luoghi`, `bacheca-messaggio`, `vol-01` | 44 |
+| 4 | `bacheca`, `myposte-index` | 24 |
+| 5 | `profilo`, `landing`, `premium`, `form-02`, `gamma`, `glossario`, `documentale`, `cerca-risultati`, `a02` | 38 |
+
+**Falsi positivi dichiarati** (esclusi dal predicato, ognuno guardato prima): `Track` 32
+(la pista della progress bar, che dipinge dal genitore), `left` 18 (il gruppo di sinistra
+della testata, vuoto per centrare il marchio), `col` 3 (il distanziatore che da' meta'
+pannello al trendy), piu' i nodi il cui **nome dichiara** di essere uno spazio. `left` e
+`col` si sono qualificati con la stessa prova, che non chiede il kit: **mancano entrambi a
+xs**, cioe' esattamente dove il modello non li richiede.
+
+⚠ Il predicato ora risponde vuoto e **non vuol dire che non ci siano piu' segnaposto**:
+restano fuori per costruzione i nodi con un fill o uno stroke, quelli sotto 8x8, quelli
+**invisibili** e le classi dichiarate.
 
 Il nome dice **quale** componente ci va, mai **con che etichetta**: quella si rilegge dal
 kit, pagina per pagina. Trappole gia' pagate e scritte in
