@@ -85,6 +85,28 @@ glifo (serve anche `swapComponent`); un'istanza appena inserita puo' nascere `FI
 larghezza della main; un guscio **invisibile** sostituito torna **visibile**; e il secondo
 `.btn` di una riga prende 4px di padding per lato.
 
+### `home` chiusa a Σ 0,06 — il ritaglio del mosaic che mancava a md e lg
+
+Commento Figma **1900181395** («check altezze», pin su `home` a md): la pagina era a
+**+39 a md e +59 a lg**, Σ 98,06. Tutto il delta nel blocco 2 (`content-main`, il mosaic),
+e dentro il blocco una causa sola: `picture/mosaic` (`417:4370`) ha una variante per
+breakpoint, e `xs`/`sm` avevano `.atom/media/picture/image` in `FIXED` a **185** mentre
+`md`/`lg` erano rimaste in `HUG` sull'altezza **naturale dell'asset (275)**, dove il kit
+ritaglia a **236** e **216** (`core.css:13318`, `:13906`).
+
+Fissate le due: `home` md 5608,6924 → **5569,6924**, lg 5197 → **5138**, cioè il kit
+(5569,6875 / 5138). Nient'altro si è mosso — le 200 altezze passano da 557.250,8827 a
+**557.152,8827**, e la differenza è esattamente `39 + 59`. Diario in
+`scratchpad/schermata-home.md`.
+
+*Due varianti dello stesso set con due regimi di sizing sono un'incoerenza fra fratelli, e
+non chiede il kit per essere vista: il kit serve solo a dire quali due numeri mettere.*
+
+Rigenerata di conseguenza la tavola Figma **STATO** (53 righe · 7 chiuse verificate ·
+5 gate da rivalidare · 6 in corso · 31 da fare · 1 tagliata), con le quattro colonne alte
+**1484** — l'invariante che prova che nessuna è andata a capo — e il gate di igiene della
+sezione a `[80, 80, 80, 80]`.
+
 ### Commenti Figma
 
 **74 thread aperti** su 351 radici. I 14 dal 23/08 in poi sono proiettati sui nodi;
