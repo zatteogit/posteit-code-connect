@@ -187,7 +187,9 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
-  2. tutte le sezioni a `y=0`, fila unica, gutter **200**, ordine alfabetico
+  2. tutte le sezioni a `y=0`, fila unica, gutter **dichiarato dal file**
+     (`.Documentation:section/gap` = **80**; Foundations lo rispetta, `Card` sta a 76 —
+     la regola vecchia diceva 200 ed era stale), ordine alfabetico
      (eccezioni dichiarate: Foundations va in ordine di **lettura**; **«Deprecati» va
      in coda alla fila** — una sezione di scarto in mezzo si legge come materiale vivo);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
@@ -6087,3 +6089,75 @@ sbordamenti; checksum **559.170,8576**. Dettaglio in
 > contenuti, così il logo rimane centrato. Il drawer assistenza può restare montato e chiuso:
 > trigger e presenza del pannello sono stati diversi. Dettaglio in
 > [`scratchpad/visibilita-header-landing-iniziative.md`](scratchpad/visibilita-header-landing-iniziative.md).
+
+## La page Foundations: verificata e corretta (26/08) — `scratchpad/verifica-foundations.md`
+
+Direttiva dell'utente: **verificare la page Foundations incrociando lo showcase del kit dove
+serve, ma considerando che è una pagina che parla di DESIGN**; poi **fare le correzioni, usando
+collection e stili dedicati alla documentazione**, e **a fine lavoro cancellare le variabili e
+gli stili di documentazione non più necessari.**
+
+Il criterio non è quindi il cancello di fedeltà al kit ma i tre della documentazione: **è vera?
+è completa? può divergere?** Il kit entra solo dove la tavola afferma qualcosa sul codice.
+
+**Reggevano già**: i 41 campioni primitivi di colore (legati, esadecimali esatti), le 112 righe
+semantiche e tematiche (verificate col token risolto: 2 sole divergenze, entrambe sulle ombre e
+per disegno), tutte e 17 le rampe tipografiche nei modi `xs`/`md`/`lg+pop`, il conteggio «63
+stili per componente», e Motion — che è fatta con **animazioni keyframe native** e riproduce il
+ripple fino alla `cubic-bezier(.165,.84,.44,1)` del kit.
+
+**I due difetti che contavano.**
+
+> **La tabella col-N era calcolata sul Bootstrap di serie.** Dichiarava `col-12` = 743 · 726 ·
+> 946 · 1146; il kit ha container **744 · 964 · 1164** → contenuto 720 · 940 · 1140. I numeri
+> erano `750/970/1170 − 24`, cioè i container **stock di Bootstrap 3**, non quelli custom di
+> questo kit. Sopra ci si sommava un errore di famiglia: la divisione **con** gutter presentata
+> sotto l'etichetta «Larghezza *Contenuto*». 27 celle su 28 divergevano. È l'errore già scritto
+> qui per la scala delle utility, in versione speculare: *verificato contro la doc invece che
+> contro il kit.*
+
+> **I campioni avevano smesso di legare il token.** Su Spacing, Radius, Stroke ed Elevation
+> nessun campione legava il valore che documentava (barre a 3× e a 2× il valore, ombre
+> letterali); in Color legavano i fondi e non testi, icone, bordi e ombre. I valori erano giusti
+> *quel giorno*: a essere andata persa era la proprietà «non può divergere» che la tavola
+> precedente aveva. Ora legano tutti — 124 su 124 in Color, e la tavola Typography ha il **modo
+> esplicito per colonna** con lo stile vero applicato, quindi i campioni si risolvono da soli.
+
+**Fatti del kit da non ri-derivare, emersi dal giro.** Il ripple è `1100ms`
+`cubic-bezier(.165,.84,.44,1)` e anima anche `border-width` 20→0 (`core.css:712`, un **anello**
+non un disco); hero e campagna sono slick in `fade` a **speed 1000** (i 500 sono i caroselli di
+card) con `autoplaySpeed 8000` solo nell'hero; il drawer è `0.4s ease-out` (`core.css:12011`);
+il toggle è `left .3s ease` (`:6002`), la floating label `0.2s ease-out` (`:4865`), la progress
+`width .1s linear` (`:6544`); il back-to-top è jQuery `fadeIn(1000)`/`fadeOut('slow')`
+(`poste-it.js:89`), non 250ms — quelli sono dello sticky header (`:8393`); **nel kit non esiste
+nessuna classe skeleton**, e **nessuna ombra con blur 24**: l'unica di produzione è
+`2px 2px 8px 8px rgba(0,0,0,.05)`.
+
+**La corsia della documentazione, ora costruita.** `.Documentation` sale a 57 variabili con una
+scala tipografica propria — **alias alle primitive di prodotto dove esistono**, letterali solo
+per ciò che il prodotto non ha (i corpi 9·10·11·13, l'interlinea 16 e il **peso Medium**, che
+sta lì apposta per non entrare nella scala vera) — più i ruoli di colore del cartiglio
+(`text/*`, `swatch/backdrop`, `accent/xs·sm·md·lg`). E **26 stili `.doc/*`** legati a quelle
+variabili. TEXT senza stile: **1.154 → 172**, e i 172 sono dichiarati (80 sono il contenuto
+simulato delle schede Motion, 87 i gemelli invisibili ora stilati… v. diario).
+
+> **Un cambio di carrier si verifica dal fatto che NON muove niente**, ed è successo tre volte:
+> 813 stili applicati al cartiglio con otto sezioni ferme alla cifra; 87 gemelli invisibili
+> stilati con la tavola Typography ferma a 12.151; 124 campioni di colore legati con la resa
+> identica al token su 112 righe su 112.
+
+> **Un campionario può essere vincolato dalla propria scatola, e allora il legame non basta.**
+> `radius/4` dichiarava 32 e disegnava **28**: Figma clampa il raggio a metà del lato minore e
+> il quadrato era alto 56. È servito portarlo a 64 perché il token legato si vedesse davvero.
+
+> **Il censimento per page accusa i sani — e la pulizia è dove si paga.** Dodici variabili di
+> `.Documentation` risultavano a zero consumatori su Foundations; otto sono usate su Action,
+> Card, Data display e Feedback (47 legami la sola `section/spacing/default`). Cancellarne una
+> sola è stato il risultato giusto: `section/color/surface/main`, il grigio delle sezioni, oggi
+> tutte bianche. Le tre che restano a zero **per costruzione** (`section/gap` — Figma non lega
+> la distanza fra due SECTION — e i due `meta/document-version*`) sono state **descritte**
+> invece che cancellate, così il prossimo censimento non le ri-accusa.
+
+> **E il gutter dichiarato in questo file era stale**: la regola diceva 200, il file dice
+> `.Documentation:section/gap` = **80** (Foundations lo rispetta, `Card` sta a 76). Corretta la
+> regola, non la page.

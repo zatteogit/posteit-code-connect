@@ -299,3 +299,161 @@ sul codice. I due controlli che hanno prodotto i risultati forti:
 > chiare, e non era mai sceso al nodo `Swatch`. Il predicato giusto (`n.name === 'Swatch'`)
 > ribalta la conclusione. Ed è servito **guardare lo screenshot** per capire che quel grigio
 > era una decisione di design e non un segnaposto.
+
+---
+
+# Correzioni eseguite (26/08)
+
+Tutte le voci di §2–§7 sono state eseguite sul file, con la direttiva dell'utente:
+**usare collection e stili dedicati alla documentazione dove necessario**, e a fine lavoro
+**eliminare variabili e stili di documentazione non più necessari.**
+
+## 0. La corsia della documentazione, costruita
+
+Il cartiglio della tavola non aveva un livello proprio: 1.154 TEXT senza stile e dieci grigi
+diversi scritti a mano. Ora ha il suo tier, dentro le due corsie che il file già riserva al
+materiale di servizio (`.Documentation` per le variabili, un prefisso col punto per gli stili):
+
+- **`.Documentation` +30 variabili**: `typography/{font-family, size/9·10·11·12·13·14·18,
+  line-height/16·20·22·32, weight/regular·medium·semibold·bold}` — **alias alle primitive di
+  prodotto dove esistono**, letterali solo dove non esistono (i corpi 9-10-11-13, l'interlinea
+  16 e il **peso Medium, che il sistema di prodotto non ha**: sta lì apposta, per non farlo
+  entrare nella scala vera). Più 11 colori di ruolo (`text/*`, `swatch/backdrop`, `accent/xs·sm·md·lg`).
+- **26 stili `.doc/*`**, ognuno legato a quelle variabili e con la descrizione che dice a cosa
+  serve e che non è tipografia di prodotto.
+
+> **Il `swatch/backdrop` è chrome, e va detto.** Il grigio `#D5D5D5` dietro ogni riga di colore
+> sembrava un segnaposto: serve a rendere visibili le superfici bianche, senza il quale
+> `surface/default` sarebbe invisibile. Ora è un token con quella ragione nella descrizione.
+
+> **E i quattro colori di banda non sono colori di feedback.** Verde, arancio e rosso nelle
+> tavole di griglia leggevano come `success`/`warning`/`error` del sistema. Sono
+> `accent/sm·md·lg` in `.Documentation`, con scritto che sono decorazione della tavola.
+
+## 1. La tabella col-N, ricostruita sui token
+
+28 celle su 28 riscritte da `tech/grid/width/content/col-N`, intestazioni comprese, barre
+ridisegnate in scala 0,2982× (la più lunga resta lg col-12). Il sottotitolo dice ora **quale
+famiglia** mostra (contenuto, al netto del gutter di 24), quali sono i container del kit
+(744 · 964 · 1164, fluido a xs) e dove sta la colonna col gutter incluso.
+**Cancello: le 28 celle coincidono col token, verificate in chiamata separata.**
+
+## 2. Le colonne: 12 a ogni banda
+
+Il demo mostrava 4 · 6 · 12 · 12. Ora 12 su tutte e quattro, con le barre a `FILL` e il gutter
+in proporzione alla banda (`24 × scala`), e il sottotitolo dice che col breakpoint cambia la
+larghezza della colonna, non il loro numero.
+
+## 3. `elevation/overlay` rimosso, e i due livelli veri legati
+
+Card tolta. Al suo posto una nota che dichiara *perché* non c'è (nessun effect style, nessun
+token, e nel kit nessuna ombra con blur 24) e che **le sue due primitive esistono senza
+consumatori**. `elevation/raised` indossa ora lo **stile d'effetto vero**; `elevation/flat`
+porta lo stroke legato a `elevation/flat/border-color`; le quattro card responsive hanno il
+**modo della banda appuntato** e lo stile `elevation/responsive`, quindi flat a xs e raised da
+sm si risolvono da sole invece di essere disegnate a mano.
+
+## 4. Le didascalie Motion, riscritte sul kit
+
+Diciassette testi, ognuno con l'ancora (`core.css:riga`, `poste-it.js:riga`):
+
+| gruppo | prima | ora |
+|---|---|---|
+| Feedback di interazione | «ease-out · 1.1s · scale, opacity» | `cubic-bezier(.165,.84,.44,1)` · 1,1s · scale, opacity, **border-width** |
+| Carousel | «400–500ms» | **1s** hero e campagna (cross-fade), 0,5s i caroselli di card, auto-play 8s solo nell'hero |
+| Interazioni form | «150–200ms» | 0,2s la label, **0,3s** il toggle, 0,1s la pista del range |
+| Navigazione a scroll | «200–300ms» | 0,25s lo sticky header, **1s** il back-to-top |
+| Feedback contestuale | «ease-out 200–300ms» | linear 0,15s il popover; lo scorrimento dei tab è JS, senza transizione |
+| Caricamento contenuti | «200–400ms» | il lazy loading non ha transizione; **lo skeleton è dichiarato una PROPOSTA** — nel kit non esiste |
+
+E tre attribuzioni corrette: `fadeInLeft 0.7s` non è il carosello campagna (è l'utility
+`.animation-fadeToRight`), il drawer è `ease-out` e non `ease`, il ripple anima anche il bordo.
+
+## 5. I campioni legano il token
+
+È la voce che rende la tavola incapace di divergere, ed era quella persa.
+
+| dove | prima | ora |
+|---|---|---|
+| Spacing, scala primitiva | 14 barre disegnate **3× il valore**, zero legami | 14 barre **1:1** con `width` legata alla primitiva |
+| Spacing, semantici | 19 barre 1:1, zero legami | 19 barre con `height` legata al token |
+| Radius | 7 quadrati a mano, `radius/4` disegnato **28 invece di 32** | 7 quadrati **80×64** coi quattro raggi legati; 4 semantici idem |
+| Stroke | 5 linee disegnate **2× il valore** | 5 linee **1:1** con `height` legata; 3 semantiche idem |
+| Elevation | 3 ombre letterali | stile d'effetto vero + modo per banda |
+| Color | 46 su 124 legati | **124 su 124** — i bordi sullo `stroke`, le ombre sul colore dell'effetto, le «Aa» e le icone sul `fills` |
+| Typography | 0 campioni vivi | **modo esplicito per colonna** (xs · md · lg+pop) e lo **stile vero applicato**: i 22 campioni visibili della scala, i 69 dei 63 stili di componente e gli 87 gemelli invisibili |
+
+> **Il cancello di questo passo è che non muove niente.** 813 stili applicati al cartiglio e
+> otto sezioni ferme alla cifra; 87 gemelli invisibili stilati e la tavola Typography ferma a
+> 12.151. Se un valore fosse stato sbagliato, la scatola si sarebbe mossa.
+
+> **Un difetto che si vede solo legando.** `radius/4` dichiarava 32 e disegnava 28, perché
+> Figma clampa il raggio a metà del lato minore e il quadrato era alto 56. Legare il token non
+> bastava: è servito portare il campione a 64 di altezza. *Un campionario può essere vincolato
+> dalla propria scatola, e allora il legame da solo non lo salva.*
+
+## 6. Copertura chiusa
+
+- **19 primitive di colore** che mancavano: `orange/focus` e le due `white/overlay-*` aggiunte
+  alle rampe esistenti; due rampe nuove **Purple** (il viola della selezione) e **Transparent**
+  (i tre trasparenti, su fondo grigio perché si vedano); un blocco **Gradient** coi sei
+  `component/hero/concept-b/bg-0N`, che sono **gli unici paint style del file** e non erano
+  documentati da nessuna parte.
+  > Due delle mancanti erano i bersagli degli alias di `color/accessibility/border/{focus,selection}`,
+  > documentati sulla stessa tavola: la catena si interrompeva a metà pagina.
+- **2 ruoli semantici**: `color/list/check-surface` e `color/tile/details-surface`, in un blocco
+  «Altri ruoli».
+- **Theme**: ogni riga ha ora **due campioni**, light e dark, col modo appuntato sul campione —
+  e le 13 didascalie dicono entrambi i bersagli invece del solo light.
+- **`heading/small-hover`**: la settima intestazione, che mancava.
+- **`utility/spacing/*`**: il blocco che il sottotitolo prometteva e che non c'era. 7 costanti +
+  34 rampe, con i quattro valori per banda e la primitiva d'arrivo; in testa la nota che **non è
+  la scala di Bootstrap** (passo 5 = 32 contro 48, passo 6 inesistente).
+- Corretto il nome di uno stile sulla tavola: `component/card/phone-number-link` →
+  **`component/card/call/phone-number-link`**, che è come si chiama davvero.
+
+## 7. Igiene
+
+Le sette sezioni sbordavano di 6px: ora **zero margini negativi** su tutte e otto. Origine
+(0,0), tutte a `y=0`, gutter **80** uniforme (= `.Documentation:section/gap`), zero materiale
+sciolto. Corretti i nomi con lo slash (`spacing/1/4` → `spacing/1-4`, 8 testi), il refuso
+«elemtni», e il cartiglio «COMPONENTE» sulla tabella dei token di caso specifico, che sono
+**semantici**.
+
+## 8. La pulizia, e perché ha cancellato una variabile sola
+
+Censimento dei consumatori di ogni variabile e stile di documentazione su **tutte le page**
+(nodi, stili, alias entranti). Esito: **26 stili `.doc/*` su 26 hanno consumatori**, e delle
+57 variabili di `.Documentation` una sola era davvero morta.
+
+> **Il censimento per page accusa i sani.** Su Foundations dodici variabili risultavano a zero
+> consumatori. Otto di quelle — i sette `tier/*` e `section/spacing/default` — sono usate su
+> **Action, Card, Data display e Feedback**: 47 legami la sola `section/spacing/default`.
+> Cancellarle sarebbe stata la classe di errore che questo progetto ha già pagato. *«Zero
+> riferimenti» è un'affermazione sui portatori che hai interrogato, e su Figma anche sulle page
+> che hai caricato.*
+
+Cancellata **`section/color/surface/main`** (`#EEEEEE`, il fondo grigio delle sezioni: oggi
+sono tutte bianche, zero legami su tutte le page). Tenute e **descritte** le tre che restano a
+zero per costruzione: `section/gap` (Figma non lega la distanza fra due SECTION — è la forma
+scritta di una convenzione, e il cancello la verifica misurando le x) e i due `meta/document-version*`
+(metadato della library, da stampare sulla Cover). Ora la loro descrizione dice perché sono
+lì, così il prossimo censimento non le ri-accusa.
+
+## 9. Che cosa resta, dichiarato
+
+- **80 TEXT senza stile dentro Motion**: sono il contenuto delle schede, cioè bottoni, card e
+  drawer **simulati** a corpi liberi (17px, 15px, 34px). Non sono campioni di un token: sono
+  l'illustrazione di un componente in movimento. Dargli uno stile di prodotto sarebbe falso e
+  uno di documentazione pure. Restano letterali, e la ragione è questa.
+- **33 testi del cartiglio con un colore fuori dai ruoli** (#999999, #666666, #3366CC…): sono
+  one-off dentro le schede Motion e i badge di banda.
+- **La tabella col-N resta scritta a mano**, perché `characters` non si lega a una variabile
+  FLOAT. Mitigazione: il sottotitolo nomina il token, quindi il numero è falsificabile in un
+  click. È l'unico punto della tavola che può ancora divergere in silenzio.
+- **Le due primitive `effect/drop-shadow/offset-y/2` e `blur/2`** restano senza consumatore: o
+  si costruisce il livello overlay (semantici + stile + ancora nel kit), o si ritirano. La nota
+  sulla tavola lo dice.
+- **Il cartiglio porta tre scuri vicini** (`text/default` nero 90%, `text/heading` #333,
+  `text/strong` #1F1F1F): probabilmente uno è di troppo, ma collassarli cambia il disegno della
+  tavola ed è una decisione di chi la disegna. Scritto nelle descrizioni.
