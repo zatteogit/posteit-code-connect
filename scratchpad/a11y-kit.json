@@ -1,0 +1,1860 @@
+{
+ "coppie": [
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 20,
+   "peso": 600,
+   "n": 1535,
+   "pagine": 47,
+   "rapporto": 17.09,
+   "aa": true,
+   "aaa": true,
+   "es": "Cerca spedizioni"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#eedc00",
+   "grande": false,
+   "px": 16,
+   "peso": 400,
+   "n": 1304,
+   "pagine": 49,
+   "rapporto": 12.1,
+   "aa": true,
+   "aaa": true,
+   "es": "Lorem ipsum"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#f2f8ff",
+   "grande": false,
+   "px": 16,
+   "peso": 600,
+   "n": 600,
+   "pagine": 50,
+   "rapporto": 15.99,
+   "aa": true,
+   "aaa": true,
+   "es": "Privati\n      \n        \n          lorem "
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 14,
+   "peso": 600,
+   "n": 458,
+   "pagine": 30,
+   "rapporto": 8.02,
+   "aa": true,
+   "aaa": true,
+   "es": "Acquista online"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 20,
+   "peso": 600,
+   "n": 331,
+   "pagine": 28,
+   "rapporto": 16.8,
+   "aa": true,
+   "aaa": true,
+   "es": "Convenienza e velocità"
+  },
+  {
+   "testo": "#ffffff",
+   "fondo": "#0047bb",
+   "grande": false,
+   "px": 14,
+   "peso": 600,
+   "n": 315,
+   "pagine": 40,
+   "rapporto": 8.02,
+   "aa": true,
+   "aaa": true,
+   "es": "Scopri l'offerta"
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#f2f8ff",
+   "grande": false,
+   "px": 16,
+   "peso": 600,
+   "n": 196,
+   "pagine": 50,
+   "rapporto": 7.5,
+   "aa": true,
+   "aaa": true,
+   "es": "Professionisti ed imprese"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#ffffff",
+   "grande": true,
+   "px": 22,
+   "peso": 700,
+   "n": 142,
+   "pagine": 26,
+   "rapporto": 17.09,
+   "aa": true,
+   "aaa": true,
+   "es": "Operazioni"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#f2f8ff",
+   "grande": true,
+   "px": 24,
+   "peso": 700,
+   "n": 117,
+   "pagine": 27,
+   "rapporto": 15.99,
+   "aa": true,
+   "aaa": true,
+   "es": "In primo piano"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#fdfdfd",
+   "grande": true,
+   "px": 24,
+   "peso": 700,
+   "n": 111,
+   "pagine": 30,
+   "rapporto": 16.8,
+   "aa": true,
+   "aaa": true,
+   "es": "L'offerta"
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 16,
+   "peso": 400,
+   "n": 97,
+   "pagine": 19,
+   "rapporto": 7.88,
+   "aa": true,
+   "aaa": true,
+   "es": "Poste Delivery Web"
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#f2f8ff",
+   "grande": true,
+   "px": 24,
+   "peso": 700,
+   "n": 33,
+   "pagine": 3,
+   "rapporto": 7.5,
+   "aa": true,
+   "aaa": true,
+   "es": "3€"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#f5f5f7",
+   "grande": false,
+   "px": 16,
+   "peso": 700,
+   "n": 32,
+   "pagine": 2,
+   "rapporto": 15.7,
+   "aa": true,
+   "aaa": true,
+   "es": "Importo da trasferire (in euro)"
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#fdfdfd",
+   "grande": true,
+   "px": 24,
+   "peso": 600,
+   "n": 20,
+   "pagine": 3,
+   "rapporto": 7.88,
+   "aa": true,
+   "aaa": true,
+   "es": ",99"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#ffe9e5",
+   "grande": false,
+   "px": 16,
+   "peso": 400,
+   "n": 20,
+   "pagine": 3,
+   "rapporto": 14.68,
+   "aa": true,
+   "aaa": true,
+   "es": "Messaggio breve, con bottone, utilizzand"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#fff47e",
+   "grande": false,
+   "px": 14,
+   "peso": 400,
+   "n": 14,
+   "pagine": 1,
+   "rapporto": 15.05,
+   "aa": true,
+   "aaa": true,
+   "es": "Saldo\n                                  "
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#eedc00",
+   "grande": false,
+   "px": 16,
+   "peso": 600,
+   "n": 12,
+   "pagine": 1,
+   "rapporto": 5.68,
+   "aa": true,
+   "aaa": false,
+   "es": "Vedi\n                                   "
+  },
+  {
+   "testo": "#5d5e61",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 12,
+   "peso": 400,
+   "n": 11,
+   "pagine": 2,
+   "rapporto": 6.37,
+   "aa": true,
+   "aaa": false,
+   "es": "Lorem ipsum dolor sit"
+  },
+  {
+   "testo": "#5d5e61",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 12,
+   "peso": 400,
+   "n": 11,
+   "pagine": 5,
+   "rapporto": 6.48,
+   "aa": true,
+   "aaa": false,
+   "es": "Lorem ipsum dolor sit"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#eff9ec",
+   "grande": false,
+   "px": 12,
+   "peso": 600,
+   "n": 10,
+   "pagine": 1,
+   "rapporto": 15.81,
+   "aa": true,
+   "aaa": true,
+   "es": "Verificato"
+  },
+  {
+   "testo": "#5d5e61",
+   "fondo": "#f2f8ff",
+   "grande": false,
+   "px": 16,
+   "peso": 600,
+   "n": 10,
+   "pagine": 1,
+   "rapporto": 6.07,
+   "aa": true,
+   "aaa": false,
+   "es": "22/10/2024"
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#dbe8f8",
+   "grande": false,
+   "px": 16,
+   "peso": 600,
+   "n": 9,
+   "pagine": 1,
+   "rapporto": 6.46,
+   "aa": true,
+   "aaa": false,
+   "es": "Bonifico SEPA"
+  },
+  {
+   "testo": "#555555",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 16,
+   "peso": 400,
+   "n": 9,
+   "pagine": 5,
+   "rapporto": 7.46,
+   "aa": true,
+   "aaa": true,
+   "es": "+39"
+  },
+  {
+   "testo": "#006d36",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 16,
+   "peso": 700,
+   "n": 8,
+   "pagine": 2,
+   "rapporto": 6.48,
+   "aa": true,
+   "aaa": false,
+   "es": "+1.680,35€"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#dae2ff",
+   "grande": false,
+   "px": 12,
+   "peso": 600,
+   "n": 6,
+   "pagine": 2,
+   "rapporto": 13.27,
+   "aa": true,
+   "aaa": true,
+   "es": "3% di\n                                  "
+  },
+  {
+   "testo": "#0047bb",
+   "fondo": "#ffffff",
+   "grande": true,
+   "px": 24,
+   "peso": 600,
+   "n": 5,
+   "pagine": 2,
+   "rapporto": 8.02,
+   "aa": true,
+   "aaa": true,
+   "es": ",00"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#fff47e",
+   "grande": true,
+   "px": 20,
+   "peso": 700,
+   "n": 4,
+   "pagine": 1,
+   "rapporto": 15.05,
+   "aa": true,
+   "aaa": true,
+   "es": "15.430,20€"
+  },
+  {
+   "testo": "#ba1b1b",
+   "fondo": "#ffffff",
+   "grande": false,
+   "px": 14,
+   "peso": 400,
+   "n": 3,
+   "pagine": 2,
+   "rapporto": 6.44,
+   "aa": true,
+   "aaa": false,
+   "es": "Errore - Cognome"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#eedc00",
+   "grande": true,
+   "px": 24,
+   "peso": 700,
+   "n": 3,
+   "pagine": 2,
+   "rapporto": 12.1,
+   "aa": true,
+   "aaa": true,
+   "es": "Account creato con successo"
+  },
+  {
+   "testo": "#3f51b5",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 14,
+   "peso": 700,
+   "n": 2,
+   "pagine": 1,
+   "rapporto": 6.76,
+   "aa": true,
+   "aaa": false,
+   "es": "100%"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#fff0e5",
+   "grande": false,
+   "px": 12,
+   "peso": 600,
+   "n": 2,
+   "pagine": 1,
+   "rapporto": 15.34,
+   "aa": true,
+   "aaa": true,
+   "es": "Non presente"
+  },
+  {
+   "testo": "#1a1c1e",
+   "fondo": "#dbe8f8",
+   "grande": true,
+   "px": 22,
+   "peso": 700,
+   "n": 1,
+   "pagine": 1,
+   "rapporto": 13.76,
+   "aa": true,
+   "aaa": true,
+   "es": "Operazioni"
+  },
+  {
+   "testo": "#ba1b1b",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 14,
+   "peso": 400,
+   "n": 1,
+   "pagine": 1,
+   "rapporto": 6.33,
+   "aa": true,
+   "aaa": false,
+   "es": "Errore - Cognome"
+  },
+  {
+   "testo": "#555555",
+   "fondo": "#fdfdfd",
+   "grande": false,
+   "px": 16,
+   "peso": 400,
+   "n": 1,
+   "pagine": 1,
+   "rapporto": 7.33,
+   "aa": true,
+   "aaa": true,
+   "es": "+39"
+  }
+ ],
+ "focus": {
+  "home": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "banner": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 38,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "menu": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "gamma": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "brand": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "scheda-default": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "approfondimento": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "documentale": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "glossario": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a01": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a02": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a03": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a04": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a05": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "a06": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "b01": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "b02": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "b03": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "b04": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "b05": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "form-01": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "form-privacy": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 28,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 11,
+    "es": [
+     "input[checkbox].",
+     "input[checkbox].",
+     "input[checkbox]."
+    ]
+   }
+  },
+  "form-02": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 38,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "form-esito-01": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 38,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "vol-01": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 36,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: solid 3px rgb(228, 119, 1) off:8px": {
+    "n": 3,
+    "es": [
+     "a.accordion-toggle",
+     "a.accordion-toggle collapsed",
+     "a.accordion-toggle"
+    ]
+   }
+  },
+  "myposte-index": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 30,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "::after :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 10,
+    "es": [
+     "a.btn btn-xs btn-default btn-link stretched-link",
+     "a.btn btn-xs btn-default btn-link stretched-link",
+     "a.btn btn-xs btn-default btn-link stretched-link"
+    ]
+   }
+  },
+  "profilo": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "bacheca": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 37,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 2,
+    "es": [
+     "input[checkbox].",
+     "input[checkbox]."
+    ]
+   }
+  },
+  "bacheca-messaggio": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "conti": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 37,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "::after :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 2,
+    "es": [
+     "a.btn btn-xs btn-default btn-link m-0 stretched-link",
+     "a.btn btn-xs btn-default btn-link m-0 stretched-link"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 1,
+    "es": [
+     "input[radio]."
+    ]
+   }
+  },
+  "carte": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 37,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "::after :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 2,
+    "es": [
+     "a.btn btn-xs btn-default btn-link m-0 stretched-link",
+     "a.btn btn-xs btn-default btn-link m-0 stretched-link"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 1,
+    "es": [
+     "input[radio]."
+    ]
+   }
+  },
+  "serv-online-pagamenti": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "serv-online-spedizioni": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "assistenza-home": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "assistenza-chiamaci": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "assistenza-recupero-credenziali": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "cerca": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "cerca-mappa": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 37,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 2,
+    "es": [
+     "input[radio].",
+     "input[radio]."
+    ]
+   }
+  },
+  "cerca-mappa-risultati": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 38,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 1,
+    "es": [
+     "input[checkbox]."
+    ]
+   }
+  },
+  "cerca-risultati": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "cerca-risultati-luoghi": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "cerca-spedizioni": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "hub-indice": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "hub-scheda": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "appuntamenti-home": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "landing": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "premium": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 40,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "posteid": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 36,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: solid 3px rgb(228, 119, 1) off:8px": {
+    "n": 2,
+    "es": [
+     "a.accordion-toggle collapsed",
+     "a.accordion-toggle collapsed"
+    ]
+   }
+  },
+  "milano-cortina": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 39,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   }
+  },
+  "login": {
+   "se :: solid 3px rgb(228, 119, 1) off:0px": {
+    "n": 36,
+    "es": [
+     "a.skip-link sr-only-focusable-abs",
+     "button[submit].skip-link sr-only-focusable-abs",
+     "a.skip-link sr-only-focusable-abs"
+    ]
+   },
+   "se :: auto 5px rgb(16, 16, 16) off:-2px": {
+    "n": 2,
+    "es": [
+     "input[checkbox].",
+     "input[checkbox]."
+    ]
+   }
+  }
+ },
+ "corpi": {
+  "12": 80,
+  "14": 2008,
+  "16": 2295,
+  "18": 218,
+  "20": 400,
+  "22": 6,
+  "24": 270,
+  "28": 119,
+  "32": 4,
+  "36": 2,
+  "40": 3,
+  "48": 24,
+  "13.6": 4
+ },
+ "bersagli": {
+  "totale": 4194,
+  "sotto24": 1356,
+  "inline": 1092,
+  "spaziati": 264,
+  "bocciati": 0,
+  "esempi": [],
+  "campionePiccoli": [
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 28,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 38,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 143,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "a",
+    "cls": "text-decoration-none",
+    "w": 320.7,
+    "h": 20,
+    "inline": true,
+    "vicino": 64.6,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 28,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 38,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 338.7,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 28,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 38,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 215,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "a",
+    "cls": "fw-semibold",
+    "w": 195.4,
+    "h": 20,
+    "inline": true,
+    "vicino": 32.3,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "a",
+    "cls": "fw-semibold",
+    "w": 204.1,
+    "h": 20,
+    "inline": true,
+    "vicino": 54.2,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "a",
+    "cls": "fw-semibold",
+    "w": 116.6,
+    "h": 20,
+    "inline": true,
+    "vicino": 229.1,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 28,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 38,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "w": 16,
+    "h": 13.2,
+    "inline": false,
+    "vicino": 32,
+    "pagina": "home",
+    "L": 414
+   }
+  ]
+ },
+ "saltate": [],
+ "esclusi": [
+  {
+   "tag": "span",
+   "cls": "sr-xs-only sr-sm-only sr-md-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Assistenza",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "fedbar-object-login sr-xs-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Area personale",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-xs-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Menu di navigazione",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "di navigazione",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Cerca",
+   "pagina": "home"
+  },
+  {
+   "tag": "h1",
+   "cls": "sr-only",
+   "px": 28,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Poste.it Homepage",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-pause-text slick-sr-only",
+   "px": 16,
+   "col": "rgb(0, 71, 187)",
+   "w": 1,
+   "h": 1,
+   "t": "Metti in pausa il carosello",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 3",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 4",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 5",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "label",
+   "cls": "control-label sr-only",
+   "px": 14,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Cerca lorem ipsum dixit",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 3",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "di navigazione",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Cerca",
+   "pagina": "home"
+  },
+  {
+   "tag": "h1",
+   "cls": "sr-only",
+   "px": 36,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Poste.it Homepage",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-pause-text slick-sr-only",
+   "px": 16,
+   "col": "rgb(0, 71, 187)",
+   "w": 1,
+   "h": 1,
+   "t": "Metti in pausa il carosello",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 3",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 4",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 5",
+   "pagina": "home"
+  },
+  {
+   "tag": "label",
+   "cls": "control-label sr-only",
+   "px": 14,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Cerca in Poste Italiane",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Precedente",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 16,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Successiva",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 1",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 2",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "slick-sr-only",
+   "px": 0,
+   "col": "rgba(0, 0, 0, 0)",
+   "w": 1,
+   "h": 1,
+   "t": "Vai alla slide 3",
+   "pagina": "home"
+  },
+  {
+   "tag": "h2",
+   "cls": "sr-only",
+   "px": 24,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Lorem ipsum footer titulum",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(255, 255, 255)",
+   "w": 1,
+   "h": 1,
+   "t": "Facebook",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(255, 255, 255)",
+   "w": 1,
+   "h": 1,
+   "t": "Twitter",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(255, 255, 255)",
+   "w": 1,
+   "h": 1,
+   "t": "Linkedin",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(255, 255, 255)",
+   "w": 1,
+   "h": 1,
+   "t": "Youtube",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-only",
+   "px": 16,
+   "col": "rgb(255, 255, 255)",
+   "w": 1,
+   "h": 1,
+   "t": "Instagram",
+   "pagina": "home"
+  },
+  {
+   "tag": "span",
+   "cls": "sr-xs-only",
+   "px": 16,
+   "col": "rgb(26, 28, 30)",
+   "w": 1,
+   "h": 1,
+   "t": "Menu di navigazione",
+   "pagina": "banner"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+ssi_inline: #echo su una var mai impostata: st-var
+ssi_inline: include mancante nel kit: /includes-da/navigation/left-side-offcanvas.html
+{
+ "coppie": 34,
+ "bocciate": 0,
+ "bersagli": 4194,
+ "sotto24": 1356,
+ "bocciati": 0,
+ "corpi": "12 13.6 14 16 18 20 22 24 28 32 36 40 48",
+ "saltate": 0
+}

@@ -1822,3 +1822,126 @@ nuove del 26/08 su «Pagine di esempio»** (`12603:27577`, `12634:52209`, `14272
 sembra ci siano ancora problemi»*, *«sborda ancora»*, *«qui non manca qualcosa?»*, più *«icona
 ancora sbagliata»*) e **due su Action** (`15831:1441` bottoni su fondo scuro, `15831:1455` icone
 da togliere). Non toccate: sono di un altro perimetro.
+
+## §21 — La sezione Accessibility (26/08)
+
+Direttiva dell'utente: *«aggiungiamo una sezione accessibilità, improntata agli accorgimenti
+di design, secondo le regole vigenti e secondo quanto previsto in kit»*. Due criteri, e vanno
+tenuti tutti e due: la norma dice **che cosa** va garantito, il kit dice **con che cosa** —
+e dove il kit non ha niente non si inventa un token, si dichiara la misura.
+
+**Sezione `Accessibility` 16264:333**, page Foundations, x 11200 (in coda a Motion, gutter
+80), 1320 × 3722, otto blocchi. Costruita clonando la shell di `Stroke`, così eredita i
+legami (`section/color/surface/default`, `section/padding/*`, `divider/padding/inline`) e le
+convenzioni di riga invece di ri-derivarle.
+
+### Lo strumento: `tools/gate/sonda_a11y.mjs`
+
+50 pagine servite e renderizzate a 414 e 1334 col protocollo di `sonda_dom.mjs` (eager,
+niente scroll, carosello fermo, transizioni spente **dopo** il carosello). Raccoglie quattro
+cose: le coppie testo/fondo **effettive** con conteggio, i bersagli interattivi, l'anello di
+focus tabulando 40 volte per pagina, e i corpi di testo resi.
+
+### Che cosa dice il kit, misurato
+
+| | |
+|---|---|
+| coppie di colore rese | **34**, nessuna sotto AA; 25 anche AAA, 9 ferme ad AA |
+| coppia più stretta | `color/text/accent` su `color/display/surface/brand` — **5,68** |
+| bersagli | **4.194**, di cui 1.356 sotto 24×24 → 1.092 in linea, 264 spaziati, **0 bocciati** |
+| anello di focus | **1.984 tabulazioni, 0 senza anello**; 3px `#E47701`, quattro portatori |
+| nome accessibile | **213 controlli su 213**: 206 `<label for>`, 7 `aria-*`, zero senza |
+| link rapidi | `nav#skiplink` con tre voci su **55 pagine su 55** |
+| alternative testuali | 198 `<img>`: 180 descrittive, 17 `alt=""` decorative, 1 senza (il segnaposto di rete) |
+| `h1` | 48 pagine con uno, 5 con due, 1 con nessuno |
+| corpi di testo | 12 · 13,6 · 14 · 16 · 18 · 20 · 22 · 24 · 28 · 32 · 36 · 40 · 48 |
+
+### Le cinque lezioni del giro
+
+> **Il testo per soli lettori di schermo non è un difetto di contrasto, e senza una guardia
+> che lo escluda la sonda ne inventa cinque.** Il kit lo produce in tre modi — puntino slick
+> (`font-size:0; color:transparent`), etichetta della freccia (`.slick-sr-only`), `.sr-only`
+> di Bootstrap (`clip: rect(0,0,0,0)`) — e tutti e tre danno una coppia colore==fondo, cioè
+> **rapporto 1,00**: il numero più allarmante possibile, su testo che SC 1.4.3 esclude
+> esplicitamente. La guardia esiste solo se dichiara **che cosa ha scartato**: senza il
+> campione degli esclusi non è falsificabile, ed è come non averla.
+
+> **SC 2.5.8 ha due esenzioni, e senza di loro il verdetto si ribalta.** Contando la sola
+> scatola, 1.356 bersagli su 4.194 sono «troppo piccoli» e il rapporto chiede di ridisegnare
+> ogni carosello del kit. Con l'esenzione **in linea** (1.092) e quella di **spaziatura** —
+> un cerchio di 24 centrato sul bersaglio che non tocca quello del vicino (264, i puntini:
+> 16 di larghezza e 16 di gap fanno 32 fra i centri) — i bocciati sono **zero**. Le esenzioni
+> non sono cavilli: sono parte del criterio, e un censimento che le ignora produce un numero
+> falso con l'aria di essere rigoroso.
+
+> **L'anello di focus non sta sull'elemento che ha il fuoco, e cercarlo lì produce difetti
+> che non esistono.** Il kit lo mette su **quattro** portatori: l'elemento stesso (1.936 su
+> 1.984), il suo `::after` (18 — `a.stretched-link` ha `outline:none` perché l'anello va sulla
+> lastra che copre la card), il `<label>` **fratello** (15) e lo `<span>.lever` (9), perché
+> checkbox, radio e switch sono `opacity: 0` e il segnale deve andare su ciò che si vede. Tre
+> letture successive hanno accusato il kit di 9, 20 e 10 controlli «senza anello»: erano tutte
+> e tre la mia sonda. *Il portatore lo decide chi si vede, non chi ha il fuoco.*
+
+> **Un anello dell'user-agent su un nodo invisibile ha larghezza e colore, e vince la ricerca
+> del portatore.** `auto 5px rgb(16,16,16)` su un `input` `opacity:0` è un anello che nessuno
+> vedrà mai, e senza una guardia sulla resa (nodo **e antenati**) batte il portatore vero
+> prima ancora che lo si guardi. È il gemello del `clipsContent` che tagliava le ombre altrui:
+> una proprietà che si legge bene e non disegna niente.
+
+> **Ho letto un fotogramma della transizione, di nuovo — e questa volta con il cascade
+> davanti.** `getComputedStyle` sull'etichetta di una checkbox a fuoco dava `solid 0px
+> currentColor` mentre `CSS.getMatchedStylesForNode` elencava `outline: #e47701 solid 3px`
+> applicato: il valore stava interpolando da 0 a 3, e il numero intermedio era plausibile.
+> Ha chiuso la questione il **campionamento pixel** — 1.626 pixel arancioni attorno
+> all'etichetta. *Quando la cascata e il valore calcolato non concordano, non ha ragione
+> nessuno dei due: si guarda il raster.*
+
+E una trappola di strumento, nuova: **in Chromium recente anche una `CSSStyleRule` ha
+`cssRules`** (lista vuota, per il CSS annidato). Uno scanner che discrimina «regola contenitore
+vs regola di stile» su quel campo **salta ogni regola senza fallire** e risponde «nessuna regola
+corrisponde» su un selettore che corrisponde. Si discrimina su `selectorText`.
+
+### Che cosa la sezione contiene, e perché in quest'ordine
+
+Il criterio dell'utente per Foundations — *stare il più possibile alti, categorizzare, poi
+fare gli esempi* — qui vale doppio, perché una sezione di accessibilità scritta come elenco di
+esempi diventa una checklist e smette di insegnare a decidere.
+
+1. **Il livello di conformità** — WCAG 2.2 AA come riferimento operativo, e il confine: cinque
+   cose le decide il design, tutto il resto lo decide il markup e in Figma non ha un portatore.
+2. **Le cinque decisioni** — contrasto · focus · bersaglio · movimento · testo che non si vede,
+   ognuna col criterio e col meccanismo del kit.
+3. **Contrasto** — 11 coppie di ruolo, campione + rapporto + livello.
+4. **Focus** — l'anello reso in tre stati, i quattro portatori, il contrasto dell'anello.
+5. **Bersaglio** — i puntini col cerchio di esenzione disegnato.
+6. **Il testo che non si vede** — nome accessibile, `.sr-only`, link rapidi, `alt`, `h1`.
+7. **Movimento e selezione** — SC 2.2.2, SC 2.3.1, `prefers-reduced-motion`, `::selection`.
+
+**Due token nuovi**, e nascono perché il kit ce l'ha: `color/accessibility/surface/selection`
+(→ `color/yellow/87`) e `color/accessibility/label/selection` (→ `color/black/10`), cioè la
+coppia di `::selection` (`core.css:654`), rapporto 12,10. Chiude la voce lasciata aperta il
+26/08. Guardia prima di legare: si verifica che il primitivo valga davvero ciò che il kit
+dichiara, altrimenti si rifiuta.
+
+### Il cancello, e il controllo che rende la tabella non falsificabile
+
+Igiene: **zero sbordamenti, zero TEXT senza stile, zero frame che ritagliano, zero nodi
+invisibili**; margine `[70, 40, 40, 40]` come le sorelle, gutter di fila 80 su tutte e nove le
+sezioni, tutte a `y = 0`.
+
+E un controllo che vale più di tutti: per ognuna delle 11 righe di contrasto si rilegge il
+**colore risolto** del campione e del suo «Aa» lungo la catena di alias, si **ricalcola** il
+rapporto WCAG e lo si confronta col numero stampato e col livello dichiarato. **11 su 11
+tornano al centesimo.** La tabella non può divergere: se qualcuno cambia un token, il campione
+si muove e il ricalcolo lo dice.
+
+> **Un difetto trovato guardando, che nessun cancello vedeva.** Un occhiello lungo 348px in
+> una colonna da 280 non va a capo — `.doc/eyebrow` è `WIDTH_AND_HEIGHT` — e **invade la
+> colonna della prosa**, coprendone l'inizio. Non sborda dalla sezione, quindi il gate di
+> igiene lo approva; la convenzione ereditata da `Stroke` regge solo finché le etichette sono
+> corte, e nessuno l'aveva mai messa alla prova. Corretti tutti e 29 gli occhielli a `HEIGHT`
+> + `FILL`: i corti non si muovono di un pixel, il lungo va a capo.
+
+Residuo dichiarato: gli accenti erano stati scritti come apostrofo (`conformita'`, `e'`,
+`piu'`) — 36 nodi corretti e 15 rinominati, zero residui. *Su una tavola pubblicata un accento
+sbagliato non è un dettaglio: è la prima cosa che si vede e l'ultima che qualcuno segnala.*

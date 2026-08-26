@@ -134,6 +134,26 @@ markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guar
    è un difetto che si legge come una feature, ed è costato un nodo Figma modellato a 296 in un
    viewport da 320.
 
+---
+
+**Trovati costruendo la sezione Accessibility di Foundations (26/08).** Misurati dal DOM
+renderizzato su 50 pagine, non letti dal CSS.
+
+9. **Cinque pagine hanno DUE `<h1>`, una non ne ha nessuno.** `form-01`, `form-02`,
+   `form-esito-01`, `form-privacy` e `vol-01` portano un `h1.sr-only` («Modulo di richiesta —
+   Lorem ipsum») **più** l'`h1` visibile della pagina; `bacheca-messaggio.shtml` non ne ha
+   alcuno. Le altre 48 su 54 ne hanno esattamente uno. L'`h1` nascosto esiste per dare un
+   titolo alle pagine che non lo mostrano: dove il titolo visibile c'è, è un doppione.
+10. **L'unica `<img>` senza `alt` di tutto il kit** è il segnaposto esterno di
+    `bacheca-messaggio.shtml:117` (`//fakeimg.pl/1090x300`), che è già il difetto 8-bis della
+    rete. Le altre 197 sono a posto: 180 con alternativa descrittiva e 17 con `alt=""` perché
+    decorative — che è la scelta giusta, non una dimenticanza.
+11. **`prefers-reduced-motion` è dichiarata una volta e non spegne niente.** `core.css:6514`
+    la usa per azzerare la `transition` del pomello di `input[type=range]` — che è una
+    transizione **senza stato d'arrivo** (`:active` rimette lo stesso colore, il `box-shadow`
+    di focus è commentato). Quindi oggi nessuna animazione del kit risponde alla preferenza di
+    sistema, comprese quelle in ciclo infinito delle bolle di Concept B.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.
