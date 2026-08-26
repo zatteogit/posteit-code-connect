@@ -6416,3 +6416,54 @@ utility flex, e la sua altezza viene dalla riga.
 > di questa pagina** — che è esattamente ciò che la voce aperta chiedeva (*un join per nodo,
 > non una passata*), perché nella stessa pagina convivono `h2` centrate e `h2` a sinistra e a
 > discriminare è il breakpoint.
+
+## Una referenza mancante vale 320px (26/08, `glossario` chiusa a Σ 0,62)
+
+Σ **320,62 → 0,62** (+0,16 identico alle quattro bande, float), diff a blocchi
+**13,87 / 8,92 / 8,81 / 8,44 %** (lg partiva da 11,93), 200 altezze `ok:true`. Dettaglio in
+[`scratchpad/schermata-glossario.md`](scratchpad/schermata-glossario.md).
+
+> **Il profilo del delta era già mezza diagnosi.** `+240,16 / +0,16 / +0,16 / +80,16`: due
+> bande esatte e due no. Un difetto che c'è a tutte le bande e si vede a due sole è quasi
+> sempre assorbito da un clamp o da un'equalizzazione — qui erano le card, che a sm e md il
+> kit pareggia a un massimo di gruppo abbastanza alto da mangiarsi i 60px di troppo.
+
+> **Una property che esiste, è impostata giusta e non pilota niente — quarta volta, e questa
+> valeva 320 pixel.** `has CTA` su `simple/default` era `false` su tutte e 16 le istanze di
+> `glossario` (che nel kit non ha CTA) e **nessun nodo la referenziava**: i
+> `componentPropertyReferences` del `button-group/default` erano `{}` su tutte e quattro le
+> varianti. Il pannello mostrava il valore giusto, chi lo aveva impostato non vedeva cambiare
+> nulla, e ogni censimento sui valori confermava che era a posto. Si trova **solo**
+> confrontando le property dichiarate con i riferimenti vivi, nodo per nodo.
+
+> **Il censimento che autorizza la correzione non conta le istanze: conta chi chiede cosa.**
+> 72 istanze vive su quattro consumatori — `assistenza-home` 20, `profilo` 20,
+> `cerca-mappa-risultati` 16 (tutte `true`) e `glossario` 16 (tutte `false`) — e il kit
+> concorda voce per voce. Da lì si sa **prima di scrivere** che il cablaggio tocca una pagina
+> sola: le altre tre non si sono mosse di un pixel e il totale è calato di **esattamente
+> 320**, cioè il Σ di `glossario`. E le card sono uscite ai valori del kit senza toccarle,
+> comprese le quattro naturali diverse a xs dove `doEqualize` è spenta: *il modello era già
+> giusto, mancava una referenza.*
+
+> **Un `.row-space` che esce dal proprio contenitore non ha un nodo dove stare.** Il
+> `<div class="row row-space row-fix row-group">` del `.tab-pane.active` porta un
+> `margin-top` (16 a xs·sm, 24 da md) che **esce da `.tab-content`** — nessun padding, nessun
+> bordo — e cade fra la striscia dei tab e le card. In Figma non c'era, e il totale tornava
+> lo stesso: le card stavano **24px troppo in alto** con la pagina a delta 0. Si sposta come
+> `paddingTop` della riga delle card, e in cambio la colonna perde il suo `paddingBottom` —
+> nel kit il `mb-3` di `.tab-content` cade **fuori** dal box della `col-structure`, che
+> infatti misura 8px meno del proprio contenuto.
+
+> ⚠ **Aggiungere un padding a una riga `counterAxisSizingMode: FIXED` non la allunga: la
+> schiaccia dentro.** A sm e md il totale è calato di 16 e 24 senza che niente fallisse. E
+> portarla a `HUG` non basta, perché con **tutte** le card in `FILL` verticale niente
+> definisce l'altezza della linea di un `WRAP`. Il modello fedele è quello che il kit
+> **scrive davvero**: `doEqualize` mette un `min-height` pari al massimo del gruppo su ogni
+> pannello. Card in `HUG` + `minHeight` e riga in `HUG` — totali esatti, card ai valori del
+> kit, e nessuna scatola congelata.
+
+**Residuo dichiarato, e ha un nome noto**: la striscia dei tab mostra **21 lettere invece di
+22**. Le voci sono `HUG` e Figma arrotonda in su la scatola di ogni TEXT (53 · 53 · 54 contro
+52,83 · 52,42 · 53,64 del kit): su 22 voci l'arrotondamento accumula ~7px e la `V` non entra
+più nel ritaglio. È il pavimento già dichiarato per la paginazione, e si chiuderebbe solo con
+26 larghezze fisse frazionarie per banda.

@@ -50,8 +50,15 @@ RIAPERTE_NUMERI = {
     'myposte-index', 'gamma',
     'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
     'cerca-mappa-risultati', 'bacheca',
-    'glossario', 'serv-online-spedizioni',
+    'serv-online-spedizioni',
 }
+# `glossario` richiusa il 26/08: Sigma 320,62 -> 0,62 (+0,16 alle quattro bande, float)
+# E cancello visivo ESEGUITO (13,87 / 8,92 / 8,81 / 8,44 %). Una referenza mancante: la
+# property `has CTA` di `simple/default` non era cablata a nessun nodo, quindi le 16 istanze
+# che la mettevano a `false` rendevano comunque il button-group — 60px per card. Corretto
+# anche il `.row-space` del pannello attivo (le card stavano 24px troppo in alto a totale
+# invariato) e sciolte due righe con l'altezza congelata, rimpiazzate dal `min-height` che
+# `doEqualize` scrive davvero.
 # `assistenza-chiamaci` richiusa il 26/08 (secondo giro): Sigma 0 alle quattro bande
 # (3726 · 2935 · 3183 · 3199, il kit al pixel) E cancello visivo ESEGUITO — sei difetti
 # corretti a checksum INVARIATO ALLA CIFRA (556.492,8827): la colonna dell'illustrazione
@@ -95,7 +102,7 @@ IN_CORSO = {
     # compreso); la correzione della card `simple/default` ha mosso verso il kit anche
     # `cerca-mappa-risultati` (239,94 -> 79,94), `profilo` (140 -> 60) e `glossario`
     # (416,62 -> 320,62), che sono le prossime.
-    'cerca-mappa-risultati', 'profilo', 'glossario',
+    'cerca-mappa-risultati', 'profilo',
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
