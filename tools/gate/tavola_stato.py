@@ -48,8 +48,21 @@ CHIUSE = {
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
     'myposte-index',
-    'documentale', 'profilo',
+    'profilo',
 }
+# `documentale` RICHIUSA il 26/08: Sigma 68,33 -> 0,68 (+0,17 identico alle quattro bande).
+# Una causa sola: le quattro voci `box-rack` della lista fogli informativi avevano il
+# `box-body` in HUG e il testo FIXED a 623 dentro un contenitore da 388 — il testo non
+# andava a capo, e ogni voce era 16 piu' bassa. Con `FILL` le altezze escono da se' ai
+# valori del kit (78/98/78/78 a xs, 98 a sm·md, 78 a lg), che sono anche le altezze
+# NATURALI dell'equalizzazione: a xs `doEqualize` e' spenta e le quattro voci restano
+# diverse. Cancello visivo ESEGUITO: 12,74 / 8,49 / 7,32 / 6,38 % -> 12,35 / 8,49 / 7,32
+# / 6,38 %, e ha trovato la searchbar senza `col-xs-push-1 col-xs-10` (a xs la riga da 414
+# vuole una colonna da 345 centrata, contenuto 321: reso come padding 34,5 per lato sullo
+# slot, x 46,5 contro i 46,48 del kit).
+# Il residuo +0,17 ha la causa misurata: il `li` della striscia tab e' 46,844 nel kit e 47
+# in Figma — la scatola di un TEXT si arrotonda a intero (22,844 -> 23), il pavimento gia'
+# dichiarato per la paginazione e per `glossario`.
 # `cerca-mappa-risultati` RICHIUSA il 26/08: Sigma 79,94 -> 0 (1948 · 1470 · 1650 · 1670,
 # il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel piede delle 16
 # card: 16 dove il kit da' 8 — `.panel-footer > .btn-container.clearfix` non porta nessuna

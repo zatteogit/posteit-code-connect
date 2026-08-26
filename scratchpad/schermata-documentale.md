@@ -206,3 +206,152 @@ E un difetto di tipografia trovato per strada, sul componente: il titolo del fil
 **16/24** dove `.list-file` porta `fs-sm`, cioè **14/20** (`core.css:11076`). Applicato lo
 stile `body/small/regular` sul main `box-message/rack/file` (**39 istanze**): la voce passa
 da 86 a 78, e su quattro voci sono 32px.
+
+---
+
+# Richiusa il 26/08 — Σ 68,33 → **0,68**
+
+**1870,8 · 1599,2 · 1824,2 · 1812,2** contro il kit 1870,625 · 1599,0313 · 1824,0313 ·
+1812,0313: **+0,17 identico alle quattro bande**, cioè una causa sola e misurata. Diff a
+blocchi 8×8 **12,74 / 8,49 / 7,32 / 6,38 % → 12,35 / 8,49 / 7,32 / 6,38 %**, checksum delle
+200 altezze **+68 esatti** e nessun'altra pagina mossa.
+
+## Passo 0 — i commenti aperti
+
+Nessuno su questa schermata. Il pin più vicino (`1897083575`, «verificare correttezza
+equalizzazione», sul Container della sezione «Scheda prodotto e pagine di supporto») proiettato
+sui frame di pagina cade su **`glossario — sm`** a (296, 834), non qui.
+
+> Il pin non è ancorato al componente: `client_meta` dà `node_id` + `node_offset`, e per sapere
+> di *cosa* parla si proietta il punto e si prende il frame che lo contiene. Su un Container
+> alto 23.208 px, «vicino per numerazione» non vuol dire niente.
+
+## La scomposizione: tre blocchi, e il difetto sta tutto nel terzo a xs
+
+Testa (`mainY`) **96 · 108 · 108 · 108** identica ai due lati. Contributi dei blocchi
+(altezza + margine kit, contro altezza + `paddingTop` Figma):
+
+| blocco | kit xs | Figma xs | Δ |
+|---|---|---|---|
+| 1 `content-abstract display-pop` | 238 | 238 | 0 |
+| 2 `content` (ricerca) | 92 + mb 16 | 92 + pt 16 | 0 |
+| 3 `content` (fogli informativi) | **887,63** | **819,8** | **−67,83** |
+
+Dentro il terzo, l'aritmetica chiude di nuovo: riga tab, riga titolo e `panel-group` — e il
+`panel-group` porta tutto il delta. Dentro ancora: `box-editable-area` 72 ✓, `link` ✓, e la
+**`ul.list-file`** a **316,8** contro i **384,78** del kit.
+
+## ⚠ Era una REGRESSIONE, non un difetto mai corretto
+
+Il giro precedente aveva chiuso questa stessa lista — «rifatta con la ricetta del progetto…
+`minWidth` legato a `tech/grid/width/content/col-6`… applicato lo stile `body/small/regular`
+sul main» — e la pagina misurava **1870,8 · 1599,2 · 1824,2 · 1812,2**, cioè *esattamente* i
+numeri di oggi. Fra quel giro e questo è tornata a **1802,8** a xs: gli override d'istanza
+(`layoutGrow`, `primaryAxisSizingMode`, `textAutoResize`, `textStyleId`) sono ricomparsi sulle
+quattro voci.
+
+> **Un diario che dichiara chiusa una schermata non dice che lo sia ancora.** Il file vivo ha
+> più di un autore, e una correzione fatta sulle **istanze** invece che sulla main non ha
+> nessuna difesa contro un giro successivo che le ritocca. La difesa è la base rigenerata: è
+> lei ad aver riaperto la voce, non un sospetto.
+
+## La causa: il testo non andava a capo
+
+Le quattro voci `box-rack` avevano il `box-body` in **`HUG`** e il TEXT in **`FIXED` a 623**
+dentro un contenitore da 388: il testo stava su **una riga sola** e ogni voce era **16 più
+bassa** (62 invece di 78). La main `Box-message/rack/file` era **corretta** (`FILL/HUG` su
+entrambi, `textAutoResize: HEIGHT`): a divergere erano gli **override d'istanza** —
+`layoutGrow, primaryAxisSizingMode` sul body e `layoutGrow, textAutoResize, textStyleId` sul
+TEXT.
+
+Rimessi a `FILL`, le altezze escono **da sé** ai valori del kit:
+
+| | xs | sm | md | lg |
+|---|---|---|---|---|
+| voci | **78 / 98 / 78 / 78** | 98 × 4 | 98 × 4 | 78 × 4 |
+
+> **Le altezze naturali che coincidono col kit voce per voce sono una prova più forte del
+> totale.** A xs `doEqualize` è **spenta** e le quattro voci restano diverse (78/98/78/78); da
+> sm il kit le pareggia e vengono tutte uguali. Il modello non è stato imposto: è uscito da
+> solo appena il testo ha potuto andare a capo — e un punto di andata a capo non si azzecca col
+> valore sbagliato.
+
+> **Non era geometria stantia, ed è la prima cosa che ho provato.** Il round-trip del sizing sul
+> `box-body` ha portato la sua larghezza da 658 a 356 ma **la voce è rimasta 62**: il TEXT aveva
+> un override suo. Due override sullo stesso ramo, e correggerne uno solo lascia il numero
+> identico — cioè la firma di «la leva non ha funzionato», che è falsa.
+
+## Fatti del kit da non ri-derivare
+
+- `.box-rack.box-cyan`: **padding 16 su quattro lati**, fondo `#F2F8FF`, raggio 8, **nessun
+  bordo**, `display: block`; `.box-body` senza padding; il link è **14/20 peso 400 `#1A1C1E`**
+  con `padding: 3px 0 3px 35px` (i 35 sono il posto dell'icona, un `::before` assoluto).
+  Costanti alle quattro bande. Voce = 16 + testo + 16.
+- `li.col-sm-6` della lista: padding `0 12`, **`margin-bottom: 17,6`** tranne l'ultimo,
+  `min-height: 1px`.
+- La searchbar: **`.form-searchbar .form-control`** (`core.css:5122`) è **una regola sola** per
+  tutto il kit — `height: 60`, `border: 1px #909194`, `border-radius: 30`,
+  `padding: 8px 60px 8px 32px`; il bottone è **assoluto** a `right: 4, top: 4`, 52×52.
+- La striscia tab: `ul` `padding 4/0/24/0` e `li` con **`margin-bottom: -1px`**, quindi
+  `4 + 46,844 − 1 + 24 = 73,844`. In Figma il −1 è già dentro il padding dello slot (`4/23`), ed
+  è la traduzione giusta.
+
+## `col-xs-push-1 col-xs-10`: il push simmetrico è un padding
+
+Il cancello visivo ha nominato la searchbar: a xs il kit la stringe. Il markup dà
+`col-xs-push-1 col-xs-10 col-sm-push-0 col-sm-12`, cioè a xs una colonna da **10/12 con push
+1/12** dentro una `.row` che vale **414** (il box del contenitore più i due gutter negativi):
+345 di colonna, **321** di contenuto, e a destra restano **34,5** come a sinistra.
+
+> **Un `col-*-push-N` su una riga simmetrica non è un offset: è un centraggio** — regola già
+> scritta, e qui si riduce a un `paddingLeft = paddingRight = 34,5` sullo slot, con la colonna a
+> `FILL`. Risultato x **46,5** w **321** contro i **46,48 / 321** del kit.
+>
+> ⚠ Il numero è un letterale, e va detto perché: a xs il container del kit è **fluido**, quindi
+> i token `tech/grid/width/container/col-*` — che hanno per base il tetto della banda (767) —
+> darebbero `col-1 = 63,9`, non 34,5. La ragione sta nel nome del nodo.
+
+## Il residuo +0,17, con la causa
+
+`li` della striscia tab: **46,844** nel kit, **47** in Figma. Dentro, `label` ha padding 12/12 e
+il TEXT è 22,844 → Figma lo arrotonda a **23**. È il pavimento già dichiarato per la
+paginazione (`carte`) e per `glossario`: *la scatola di un TEXT si arrotonda a intero*. Ci si
+aggiunge lo `Horizontal Divider` a **1,01** contro 1.
+
+## Aperta, con la misura: il placeholder della searchbar è 3px troppo a destra
+
+`text-field/search` somma `padding 4` sul root e `padding 32` sul `Text Container` → il testo
+comincia a **36** dal bordo esterno; il kit dà **1 di bordo + 32 di padding = 33**. Il modello
+fedele è quello del kit: bordo nel layout, bottone **assoluto** a `right 4` (nel kit lo è), e i
+32 di padding sul testo.
+
+**Non eseguito qui**: la famiglia ha **97 istanze** (91 `state=default`, 6 `filled`), quindi è
+un giro suo — e la regola dice che un difetto dell'atomo si misura sui suoi consumatori prima
+di toccarlo. Nessuna altezza cambia: si vede solo affiancando.
+
+## Le regioni residue del gate, verificate una per una
+
+Con `scostamento.py`: `dy=+1` che dimezza la differenza (rasterizzazione) sulle regioni del
+titolo, del sottotitolo e del corpo a lg; `dx=0, dy=0` con diff medio fra 3,8 e 12,7
+(antialiasing di testo) su tutte le altre. L'unica con uno scostamento vero è la searchbar
+(`dx=+3`), cioè la voce aperta qui sopra.
+
+> Il fondo azzurrino `#F4F8FF` sotto l'hero è il **pattern di pagina**, e c'è su tutti e due i
+> lati: campionato `(244,248,255)` in entrambi. Non è una fascia mancante.
+
+## Coda del giro: i due portatori dello stato divergevano su 21 pagine
+
+Lo stato di ogni schermata vive in **due** posti — il marcatore nel nome del gruppo sulla page
+«Pagine di esempio» e la tavola STATO, che si rigenera da `tools/gate/tavola_stato.py`.
+Confrontati: **21 divergenze su 50**, in tutt'e due i versi (`assistenza-chiamaci`, `gamma`,
+`hub-indice`, le due `serv-online` avevano ⬜ ed erano chiuse; `home`, `a01`, `b04`, `b05`,
+`carte`, `conti`, `form-01`, `vol-01`, `cerca-spedizioni`, `cerca-risultati-luoghi` avevano ✅
+ed erano state riaperte dal giro visivo del 25/08).
+
+Rigenerati dai medesimi insiemi di `tavola_stato.py`: ora **18 ✅ · 5 ✅⚠ · 1 🔄 · 25 ⬜ · 1 ✂**
+su entrambi i lati, e il conto coincide col riepilogo della tavola.
+
+> **Un marcatore scritto a mano è una cache dello stato, e una cache che non si rigenera
+> diverge.** Il file lo dice già per le etichette dei token («non hand-edit: regenerate labels
+> from the actual bindings»); qui la stessa regola vale per il nome di un gruppo. Il costo della
+> divergenza non è estetico: apri il file, vedi ✅ su `home` e concludi che è chiusa.

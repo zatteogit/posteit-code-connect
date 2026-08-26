@@ -6790,3 +6790,70 @@ Chiuse anche le altre due voci del 16/08: le frecce slick a sm ci sono già; e l
 `col-md-10 col-md-push-1 p-0` portava il push **due volte** (`counterAxisAlignItems: CENTER`
 *più* un `paddingLeft` legato) — riportata a `MIN` + `container/col-md-10` + `paddingLeft` su
 `tech/grid/width/container/col-md-push-1`, col gutter 12/12 rimesso sulla riga **interna**.
+
+## Un override d'istanza che impedisce l'andata a capo (26/08, `documentale` a Σ 0,68)
+
+**1870,8 · 1599,2 · 1824,2 · 1812,2** contro il kit 1870,625 · 1599,0313 · 1824,0313 ·
+1812,0313: **+0,17 identico alle quattro bande**, cioè una causa sola e misurata. Diff a
+blocchi **12,74 / 8,49 / 7,32 / 6,38 % → 12,35 / 8,49 / 7,32 / 6,38 %**, base **+68 esatti** e
+nessun'altra pagina mossa. Dettaglio in
+[`scratchpad/schermata-documentale.md`](scratchpad/schermata-documentale.md).
+
+> **Il difetto era un testo che non andava a capo, e la main era corretta.** Le quattro voci
+> `box-rack` avevano il `box-body` in `HUG` e il TEXT in `FIXED` a 623 dentro un contenitore da
+> 388: una riga sola invece di due o tre, e ogni voce **16 più bassa**. `Box-message/rack/file`
+> dichiara `FILL/HUG` su entrambi con `textAutoResize: HEIGHT` — a divergere erano gli
+> **override d'istanza** (`layoutGrow, primaryAxisSizingMode` sul body; `layoutGrow,
+> textAutoResize, textStyleId` sul TEXT).
+
+> ⚠ **Ed era una REGRESSIONE.** Il giro precedente su questa schermata aveva già rifatto la
+> lista con la ricetta del progetto (`minWidth` su `tech/grid/width/content/col-6`, stile
+> `body/small/regular` sul main) e chiuso la pagina a **1870,8 · 1599,2 · 1824,2 · 1812,2** —
+> gli stessi numeri di oggi. Fra i due giri gli override d'istanza sono ricomparsi. *Un diario
+> che dichiara chiusa una schermata non dice che lo sia ancora: il file vivo ha più di un
+> autore, e una correzione fatta sulle istanze invece che sulla main non ha nessuna difesa. È
+> la base rigenerata ad aver riaperto la voce, non un sospetto.*
+
+> **Due override sullo stesso ramo, e correggerne uno solo lascia il numero identico.** Il
+> round-trip del sizing sul `box-body` ha portato la larghezza da 658 a 356 e la voce è rimasta
+> **62**: sembrava «la leva non ha funzionato», ed era «la leva ha funzionato e sotto c'è un
+> secondo override». La misura che discrimina è la larghezza del **TEXT**, non l'altezza della
+> voce.
+
+> **Le altezze naturali che coincidono col kit voce per voce sono una prova più forte del
+> totale.** Rimesso il `FILL`, le voci escono 78/98/78/78 a xs (dove `doEqualize` è **spenta** e
+> restano diverse) e 98·98·98·98 a sm·md, 78×4 a lg — cioè il kit, senza scrivere un solo
+> numero di altezza.
+
+> **Un `col-*-push-N` su una riga simmetrica è un padding, e a xs il numero è per forza un
+> letterale.** La searchbar a xs sta in `col-xs-push-1 col-xs-10` dentro una `.row` che vale
+> **414** (box del contenitore più i due gutter negativi): colonna 345, contenuto **321**, e
+> **34,5** liberi per lato. Reso come `paddingLeft = paddingRight = 34,5` sullo slot, x 46,5
+> contro i 46,48 del kit. ⚠ I token `tech/grid/width/container/col-*` non servono: a xs hanno
+> per base il **tetto della banda** (767), quindi `col-1` varrebbe 63,9. La ragione sta nel nome
+> del nodo.
+
+Fatti del kit da non ri-derivare: `.box-rack.box-cyan` ha **padding 16 su quattro lati**, fondo
+`#F2F8FF`, raggio 8, **nessun bordo**, e il link è 14/20 peso 400 con `padding: 3px 0 3px 35px`
+(i 35 sono il posto dell'icona, un `::before` assoluto) — costanti alle quattro bande; il `li`
+della lista porta `margin-bottom: 17,6` tranne l'ultimo. **`.form-searchbar .form-control` è una
+regola sola per tutto il kit** (`core.css:5122`): h 60, bordo 1px `#909194`, raggio 30,
+`padding: 8px 60px 8px 32px`, col bottone **assoluto** a `right: 4, top: 4`.
+
+⚠ **Aperta, con la misura**: il placeholder di `text-field/search` comincia a **36** dal bordo
+(root `pad 4` + Text Container `pad 32`) dove il kit dà **33** (bordo 1 + padding 32). È un
+difetto di famiglia — **97 istanze** — e nessuna altezza lo vede.
+
+### I due portatori dello stato divergevano su 21 pagine su 50
+
+Lo stato di ogni schermata vive nel **marcatore del nome del gruppo** e nella **tavola STATO**,
+che si rigenera da `tools/gate/tavola_stato.py`. Confrontati: 21 divergenze, in tutt'e due i
+versi — `assistenza-chiamaci`, `gamma`, `hub-indice` e le due `serv-online` portavano ⬜ ed erano
+chiuse; `home`, `a01`, `b04`, `b05`, `carte`, `conti`, `form-01`, `vol-01`, `cerca-spedizioni` e
+`cerca-risultati-luoghi` portavano ✅ ed erano state riaperte dal giro visivo del 25/08.
+Rigenerati dagli stessi insiemi: **18 ✅ · 5 ✅⚠ · 1 🔄 · 25 ⬜ · 1 ✂** su entrambi i lati.
+
+> **Un marcatore scritto a mano è una cache dello stato, e una cache che non si rigenera
+> diverge.** La regola era già scritta per le etichette dei token («non hand-edit: regenerate
+> from the actual bindings»); vale identica per il nome di un gruppo. Il costo non è estetico:
+> apri il file, vedi ✅ su `home`, e concludi che è chiusa.
