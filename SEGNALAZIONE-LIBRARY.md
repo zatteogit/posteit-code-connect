@@ -96,11 +96,28 @@ e servono **solo** a verificare che il marchio nuovo renda la stessa figura.
 > rendevano la f, la X, l'in, la fotocamera e il play, coi tracciati dello sprite del
 > kit. La violazione era **di sola provenienza**, e vale da sola.
 
-## 2. Badge «Crescere sostenibili» — aperta
+## 2. Badge «Crescere sostenibili» — **CHIUSA il 26/08: non è un buco, è una censura voluta**
 
-Piede di ogni pagina. Ora è un frame grigio 152×49 dichiarato, in **sei** main del
-piede (`Section`). Il cancello visivo lo aveva elencato come difetto perché guarda il
-PNG e non il nome del nodo: non lo è, è un segnaposto.
+Piede di ogni pagina: un frame grigio 152×49 in **sei** main del piede (`Section`).
+**Il marchio è DEPRECATO e il grigio è deliberato** (decisione dell'utente, 26/08): non
+va chiesto alla library, non va aggiunto alla page `Asset`, non va colmato. La ragione è
+ora scritta nel **nome dei sei nodi** e nella **descrizione del set `Footer`**.
+
+> **Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
+> passa** — ed è successo esattamente questo. Il cancello visivo del 26/08 ha letto il
+> rettangolo grigio come un buco di libreria, ha percorso la cascata degli asset fino al
+> terzo gradino (non in library, non nella page `Asset` → aggiungilo), caricato l'`@2x`,
+> creato il componente e sostituito i sei segnaposto. Revocato appena l'utente lo ha
+> detto. Il nome del nodo diceva «SEGNAPOSTO», che è la parola che *invita* a colmarlo:
+> mancava «deprecato».
+
+⚠ **Difetto del kit trovato di passaggio, da segnalare a chi possiede il kit e NON da
+modellare.** I due file dell'`srcset` portano **due claim diversi**:
+`crescere-sostenibili.png` (1x, 152×49) dice **«Per un 2030 a zero emissioni»**,
+`crescere-sostenibili@2x.png` (303×97) dice **«Per un 2030 carbon neutral»**. A densità 2
+il kit serve una versione **vecchia** del marchio. Trovato caricando l'@2x — la versione
+che questo progetto porta sempre in Figma — e vedendola rendere un claim che il render a
+densità 1 non ha.
 
 ## 3. `login` — chiusa in parte
 

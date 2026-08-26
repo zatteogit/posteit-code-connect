@@ -6305,3 +6305,50 @@ CTA, 20 etichette di bottone, 20 allineamenti e 20 coppie di virgolette.
 > entrambi). E i chip delle FAQ *sembravano* più leggeri in Figma: le larghezze sono
 > 265 · 566 · 419 … contro 264,88 · 565,5 · 418,88 del kit — un font più leggero darebbe scatole
 > più strette, quindi il peso è quello giusto.
+
+## Il grigio deliberato, e il gradino della cascata che non andava salito (26/08)
+
+Rilievo dell'utente: **«il logo crescere sostenibili è stato volutamente "censurato" perché
+deprecato»**. Il rettangolo grigio 152×49 nel piede di tutte e 50 le pagine **non è un
+segnaposto da colmare**: è una decisione. Ripristinato, con la ragione scritta nel nome dei
+sei nodi e nella descrizione del set `Footer`; `SEGNALAZIONE-LIBRARY.md` §2 chiusa.
+
+> **Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
+> passa** — la regola era già scritta qui (per il taglio di `menu`) e me l'ha applicata
+> addosso il cancello visivo. Ha letto il grigio come un buco di libreria, ha percorso la
+> **cascata degli asset** fino al terzo gradino (non in library sui 2932 componenti, non
+> nella page `Asset` → aggiungilo), caricato l'`@2x`, creato il componente e sostituito i sei
+> segnaposto. Tutto corretto per procedura, e sbagliato. **La cascata degli asset presuppone
+> che l'assenza sia un buco**: non ha un gradino zero che chieda «e se fosse voluta?».
+
+> **La parola nel nome del nodo decideva l'esito.** Diceva «SEGNAPOSTO», che è esattamente il
+> termine che *invita* a colmarlo — è il vocabolario di una classe di difetti aperti. Mancava
+> «deprecato», cioè l'unica parola che avrebbe fermato la cascata. *Quando si dichiara un
+> valore deliberato, la dichiarazione deve nominare la DECISIONE, non lo stato.*
+
+⚠ **Difetto del kit trovato di passaggio, da segnalare e non da modellare**: i due file
+dell'`srcset` portano **due claim diversi** — `crescere-sostenibili.png` (1x) dice «Per un
+2030 **a zero emissioni**», `crescere-sostenibili@2x.png` dice «Per un 2030 **carbon
+neutral**». A densità 2 il kit serve una versione vecchia del marchio. Si è visto solo perché
+questo progetto porta in Figma sempre l'**@2x**: il render a densità 1 non lo mostra.
+
+## A xs la `h2` di `main-pills` è centrata, e l'allineamento si misura per INTESTAZIONE (26/08)
+
+`.main-pills h2, .main-pills .h2 { text-align: center }` dentro `@media (max-width:767px)`
+(`core.css:13375`), con l'eccezione `.area-heading`, che resta a sinistra (`:13379`).
+
+Il censimento Figma ne ha accusate **33 a xs**, e una passata in blocco ne avrebbe rotte
+parecchie: sono **9** i difetti veri. A discriminare non è la famiglia, è **la singola
+intestazione** — misurata sul DOM a 414, pagina per pagina:
+
+- `.text-left`, `.area-heading`, `h3` → il kit le lascia **a sinistra**, e Figma era già giusto
+  (`cerca-spedizioni` ×5, `bacheca-messaggio`, `form-privacy` ×2, `profilo`);
+- `landing`, `premium`, `home`, `assistenza-chiamaci` hanno `h2` **center e left nella stessa
+  pagina**: lì serve un join per nodo, non una passata — lasciate aperte;
+- corrette le nove verificate: `cerca`, `cerca-risultati`, `cerca-spedizioni` ×2, `gamma`,
+  `hub-scheda` ×4. **200 altezze ferme alla cifra**: un allineamento non muove la scatola.
+
+> **Un censimento che accusa un terzo della popolazione sta descrivendo il suo predicato, non
+> il file** — già scritto qui l'08/08 sulla fedbar, e ripagato: il mio predicato era «TEXT il
+> cui nome contiene h2/heading/title», e prendeva i titoli delle card, i `document-title` e le
+> `.area-heading`. Il valore del censimento non è stato trovare i 33, è stato ridurli a 9.
