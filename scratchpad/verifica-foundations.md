@@ -394,13 +394,16 @@ E tre attribuzioni corrette: `fadeInLeft 0.7s` non è il carosello campagna (è 
 
 ## 6. Copertura chiusa
 
-- **19 primitive di colore** che mancavano: `orange/focus` e le due `white/overlay-*` aggiunte
-  alle rampe esistenti; due rampe nuove **Purple** (il viola della selezione) e **Transparent**
-  (i tre trasparenti, su fondo grigio perché si vedano); un blocco **Gradient** coi sei
-  `component/hero/concept-b/bg-0N`, che sono **gli unici paint style del file** e non erano
-  documentati da nessuna parte.
+- **7 primitive di colore** che mancavano davvero: `orange/focus` e le due `white/overlay-*`
+  aggiunte alle rampe esistenti; due rampe nuove **Purple** (il viola della selezione) e
+  **Transparent** (i tre trasparenti, su fondo grigio perché si vedano).
   > Due delle mancanti erano i bersagli degli alias di `color/accessibility/border/{focus,selection}`,
   > documentati sulla stessa tavola: la catena si interrompeva a metà pagina.
+- **I 12 primitivi di gradiente e i 6 paint style restano FUORI, per decisione dell'utente**
+  (26/08): *«i gradienti sono solo esempi, non li inserirei»*. Sono i fondi editoriali di
+  Concept B, non fondamenta della palette — il blocco che avevo costruito è stato rimosso.
+  ⚠ Questo cambia la natura della voce: da **buco di copertura** a **esclusione dichiarata**.
+  Non va riaperta al prossimo censimento; sta scritta qui e in `CLAUDE.md`.
 - **2 ruoli semantici**: `color/list/check-surface` e `color/tile/details-surface`, in un blocco
   «Altri ruoli».
 - **Theme**: ogni riga ha ora **due campioni**, light e dark, col modo appuntato sul campione —

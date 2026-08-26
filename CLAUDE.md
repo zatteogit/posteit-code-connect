@@ -6161,3 +6161,11 @@ simulato delle schede Motion, 87 i gemelli invisibili ora stilati… v. diario).
 > **E il gutter dichiarato in questo file era stale**: la regola diceva 200, il file dice
 > `.Documentation:section/gap` = **80** (Foundations lo rispetta, `Card` sta a 76). Corretta la
 > regola, non la page.
+
+> **I gradienti non stanno in Foundations, e la ragione è di categoria** (decisione dell'utente,
+> 26/08: *«i gradienti sono solo esempi, non li inserirei»*). I 12 primitivi
+> `color/gradient/bg-color-custom-0N/{from,to}` e i 6 paint style
+> `component/hero/concept-b/bg-0N` sono **fondi editoriali di Concept B**, non fondamenta della
+> palette: un censimento di copertura li segnalerà come mancanti ogni volta, ed è
+> un'**esclusione dichiarata**, non un buco. *Non tutto ciò che è nel sistema appartiene alle
+> fondamenta: la domanda non è «esiste?» ma «è una fondamenta?».*
