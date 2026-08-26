@@ -1,5 +1,72 @@
 # Passaggio di consegne
 
+## Stato al 26/08 — base rigenerata, mozzo chiuso, e la classe dei gusci vuoti
+
+**La base era stale in entrambe le direzioni**: `grezzo/figma.tsv` e
+`figma-altezze.json` non coincidevano fra loro, e nessuno dei due col file vivo.
+Rigenerata (200/200 frame, 50 pagine, zero monche/stantie/sbordamenti).
+*Rigenerare la base non e' igiene: e' il primo passo del giro, e saltarlo manda a
+lavorare su numeri di ieri.*
+
+**Un difetto solo spiegava quattro regressioni.** Dentro le due varianti di
+`picture/default` l'istanza `.atom/media/picture/image` era **185** con il proprio
+figlio e il main dell'atomo a **195** — una scatola piu' corta del contenuto, che
+ritagliava; il kit da' `.picture-wrap` = 195 alle quattro bande. Le 26 istanze di
+pagina avevano geometria stantia: si sciolgono con un toggle `visible` **sul blocco
+che le contiene** (l'unica di quattro leve provate che attecchisce).
+
+| | prima | dopo |
+|---|---|---|
+| `scheda-default` (il mozzo) | Σ 79,95 | **Σ 0,06** |
+| `landing` | Σ 148 | **Σ 0** |
+| `premium` | Σ 152 | **Σ 0** |
+| `myposte-index` | Σ 38 | Σ 18 |
+| `home` | Σ 123 | Σ 98 |
+
+Su `landing`/`premium` restavano due residui: la card `reactive` **centrale** non porta
+`.btn-container mt-2` (piede 52/44, non 60/52 — e le sette di `scheda-default`, che
+`mt-2` ce l'hanno, non vanno toccate); e a xs l'ultima riga di card teneva il proprio
+margine dove a sm/md/lg e' gia' 0 (il `.row-fix`).
+
+**Il taglio di `menu` e' una scelta dell'utente, ora dichiarata.** I 4 frame sono
+`FIXED` all'altezza del viewport con `clipsContent` perche' il drilldown e'
+`position: fixed`: sotto, la pagina resterebbe scoperta. Li avevo riportati ad `AUTO`
+leggendoli come il difetto «frame di pagina FIXED» del 19/08. Ripristinati, e
+dichiarati in `classifica.py` (fuori classifica, con la ragione stampata) e in
+`dump_altezze.js` (fuori dalla guardia sullo sbordamento).
+*Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
+passa.*
+
+### La classe dei gusci vuoti — 459, di cui 76 chiusi
+
+I due commenti Figma di stamattina («sparito il contenuto», «scomparsi...») puntavano
+allo stesso oggetto: **un FRAME col nome di un componente, la scatola giusta e zero
+figli**. Predicato che li trova senza il kit — frame visibile, senza figli, senza fill
+e senza stroke, > 8×8 — e ne trova **459 su 33 pagine**. Censimento e conto per pagina
+in `scratchpad/censimento-gusci-vuoti.md`.
+
+Chiusi i 76 delle tre pagine segnalate (`assistenza-home` 28, `cerca-mappa` 36,
+`cerca-mappa-risultati` 12), **con le 200 altezze identiche alla cifra prima e dopo**
+(557.250,8827). La larghezza del guscio e' la verifica gratuita: l'istanza ricostruita
+dall'etichetta del kit esce identica al decimo, `234,5` compreso.
+
+⚠ `shape=round` su `.atom/button-group/chip/single` e' la chip **circolare** (pad 2/2),
+non la pillola: quella e' `shape=default` (pad 2/20).
+
+**Restano 383 gusci su 23 pagine**: `cerca-spedizioni` 48, `bpol/conti` 44,
+`bpol/carte` 44, `bacheca` 42, `brand` 28, `home` 23, `form-privacy` 20, `login` 19,
+`vol-01` 19, `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16, `index` 12,
+`profilo` 8, `form-01` 8, `form-02` 7, e nove pagine con 2÷4. Il nome dice **quale**
+componente ci va, mai **con che etichetta**: quella si rilegge dal kit, pagina per
+pagina.
+
+### Commenti Figma
+
+**74 thread aperti** su 351 radici. I 14 dal 23/08 in poi sono proiettati sui nodi;
+i due di stamattina sono chiusi e hanno la risposta nel thread. La lettura chiede
+`FIGMA_TOKEN` nell'ambiente (`GET /v1/files/:key/comments`): nessun tool MCP li espone.
+
+
 ## Stato al 23/08 — `hub-scheda` chiusa a Σ 0; audit visibilità completato
 
 `hub-scheda` è passata da **Σ 1483,4688** a **Σ 0**. Kit e Figma:
