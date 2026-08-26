@@ -6574,3 +6574,64 @@ linear** con lo stop al 50 % (opacità a 1 a metà). Back-to-top: `fadeIn(1000)`
 > ripple 6 → 8 cicli (periodo 2,1s), carosello con una quarta passata replicando la finestra
 > `[4,05 · 8,10)` a `+8,10`, tracking bar con la coda a 18 (`forwards`). *Riempire replicando
 > un periodo misurato non inventa nessun tempo; allungare le durate lo farebbe.*
+
+## Otto rilievi sulle schede Motion (26/08) — e la nota sulle frecce dell'hero era sbagliata
+
+Dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §16.
+Nasce il blocco **`Fondamenta — Dichiarato e non reso`** in coda alla sezione: nove righe di
+CSS e JS che descrivono un movimento che il kit non rende mai.
+
+**Fatti del kit da non ri-derivare.**
+
+- ⚠ **Correzione a questo file: `.hero-arrows` ESISTE.** La nota «nel kit le frecce non si
+  rendono affatto» riguardava **`.hero-h-scroll-controls`**, un altro contenitore. Le frecce
+  dell'hero sono **36×36, raggio 4, fondo trasparente, a 8px dal bordo, `top: 40px`**
+  (`core.css:7127-7180`) e rendono a **414 e 1334**; a 768 e 1024 le spengono **tre media
+  query strette** — `768-818`, `992-1042`, `1200-1250` (`:7475-7492`). *Partizione non
+  contigua, e la larghezza su cui avevo misurato la prima volta cadeva dentro una delle tre.*
+- **Il drawer mobile è 100vw, non `calc(100vw − 24px)`**: il kit dichiara il `calc`
+  (`core.css:12834`) ma **la riga immediatamente precedente è `width: 100% !important`** e
+  vince. Misurato dal DOM su `menu`: a 414 rende **414**; a 768 e 1334 rende 548 con padding
+  `84/24/24/48`, a xs `60/0/24/24`. *Un `!important` sulla riga sbagliata è un difetto che si
+  legge come una feature.*
+- **Il campo di form**: `.form-control` 40 alto, `padding: 0 8`, `border-bottom: 1px #909194`;
+  al focus **2px `#0047bb`** (`core.css:4949-4954`), con la sola transizione di **colore**
+  (0,15s, da Bootstrap) e lo spessore che scatta. Il bordo cresce **verso l'alto** — in CSS sta
+  dentro il box e il fondo non si muove: in Figma servono `HEIGHT` **e** `TRANSLATION_Y = −1`.
+  La label flottante va anche a **`left: 0`** (`:4874`), non solo in alto.
+- **Il kit non si ramifica sul dispositivo di input, e nessun hover è animato.**
+  `@media (hover: hover)`, `(pointer: coarse)` e `(pointer: fine)` **non compaiono mai** in
+  `core.css`; e il censimento sui blocchi di regola dà **zero** regole `:hover` che dichiarino
+  una `transition` e **zero** selettori con `transition` che abbiano anche una variante
+  `:hover`. Quindi una distinzione mouse/touch su Motion modellerebbe una differenza che il kit
+  non ha. *Quello che paga è che il GLIFO corrisponda al gesto — un pallino dove c'è un tocco,
+  un mouse con la rotella dove c'è uno scroll: è leggibilità, non fedeltà.*
+- **La banda del regime «Risposta» è 0,1 – 0,6s.** Lo **0,6s è vero** (il carosello Bootstrap
+  di `content-hero-double-01`, l'unica pagina che usa `.carousel` invece di slick); lo **0,5s
+  no** — le due occorrenze in `core.css` sono transizioni senza bersaglio; e il terzo 0,6s,
+  quello di Bootstrap sulla progress bar, il kit **lo riscrive a 0,1s** (`:6544`).
+
+**Tre regole di metodo.**
+
+> **Un difetto che si vede su N−1 casi su N e non sull'ultimo non è casuale: la differenza fra
+> l'ultimo e gli altri è che dopo di lui non c'è niente.** I cursori derivavano all'indietro
+> fra la fine del gesto e il tap successivo, perché fra due keyframe Figma interpola la retta,
+> non «quello che hai scritto»; l'ultimo tap non aveva un keyframe dopo e restava fermo — ed
+> era l'unico che si vedeva bene. Rimedio generico: una **tenuta** al valore raggiunto e il
+> ritorno a zero come scatto di un millesimo mentre l'opacità è già 0. Sei cursori su sedici,
+> cioè esattamente quelli con più di un gesto.
+
+> **La durata della coorte decide quali casi una scheda può mostrare.** Con due slide il loop
+> chiude solo se le transizioni sono in numero **pari** e l'ultima cade **sulla fine** della
+> timeline: a 18s con due transizioni entrambe le attese erano costrette a 8s, cioè entrambe
+> automatiche, e la pressione manuale della freccia non era esprimibile. A 14s le attese
+> diventano 4 e 8 e il caso manuale entra **senza inventare un tempo**.
+> ⚠ Accorciando la durata vanno **disfatti** i riempimenti fatti per quella lunga: un keyframe
+> oltre la durata non dà errore, la traccia viene troncata e il nodo resta all'ultimo valore
+> raggiunto, poi salta al loop. Guardia: zero keyframe oltre la durata, e l'ultimo di ogni
+> gruppo esattamente sulla sua durata.
+
+> **Togliere una scheda toglie anche la prova che l'ha resa sbagliata.** Il cambio di tab non
+> ha nessuna transizione nel kit, quindi la scheda va via — ma la misura che lo dimostra va
+> scritta dove qualcuno la ritrovi, altrimenti la si riscopre costruendola una seconda volta.
+> È il motivo del blocco `Dichiarato e non reso`, e la sua prima voce.

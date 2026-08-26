@@ -1284,3 +1284,137 @@ Rilettura in chiamata pulita di tutte le tracce toccate: **18 su 18 ai valori de
 18s, screenshot del gruppo `Risposta` invariato nella struttura. Le cinque didascalie che ora
 dicono qualcosa di più (blink, back-to-top, toggle, tab, tracking) sono state riscritte con la riga
 di CSS che le regge.
+
+---
+
+## §16 — Otto rilievi sulle schede Motion (26/08)
+
+Rilievi dell'utente, tutti sul comportamento delle schede. Sette erano difetti veri, uno era
+una domanda a cui la misura risponde «non serve». In coda alla sezione nasce il blocco
+**`Fondamenta — Dichiarato e non reso`**, che raccoglie le nove righe di CSS e JS che
+descrivono un movimento che il kit non rende mai.
+
+### 1. «Se il tab non ha animazione, togliamolo»
+
+Fatto. La scheda `Transient feedback` perde la metà tab e diventa **`Motion / Popover`**, che
+è l'unica delle due che il kit anima davvero (`.fade` di Bootstrap, 0,15s linear). La misura
+che l'aveva giustificata — l'indicatore è un `::after` sul `<li>` attivo senza `transition`, e
+i `.tab-pane` del kit non portano **mai** `.fade` — non va persa insieme alla scheda: è la
+prima voce del blocco nuovo.
+
+> **Togliere una scheda toglie anche la prova che l'ha resa sbagliata.** L'assenza va scritta
+> dove qualcuno la ritrovi, altrimenti la si riscopre costruendola una seconda volta.
+
+### 2. Il cursore del ripple, e perché l'ultimo del ciclo sembrava più naturale
+
+L'osservazione era esatta e conteneva la diagnosi. Con sei tap, ogni `TRANSLATION_X` andava
+`(b+0,15) = 0 → (b+0,7) = −100` e il keyframe successivo era quello del **tap dopo**, a
+`b+2,25 = 0`: fra 0,7 e 1,6 — cioè mentre il cursore era ancora visibile — Figma lo
+interpolava **all'indietro**. L'ultimo tap non aveva un keyframe successivo, quindi restava
+fermo: per questo era l'unico che si vedeva bene.
+
+Rimedio generico, applicato a tutti i cursori della sezione: dopo la fine del gesto una
+**tenuta** al valore raggiunto, e il ritorno a zero diventa uno scatto di un millesimo mentre
+l'opacità è già 0. **Sei cursori su sedici** avevano la deriva — ripple, i tre di
+`Carousel variants`, back-to-top e lo scroll dello sticky: cioè esattamente quelli con più di
+un gesto. Gli altri dieci ne hanno uno solo e l'ultimo keyframe li teneva fermi per costruzione.
+
+> **Un difetto che si vede su N−1 casi su N e non sull'ultimo non è casuale: la differenza fra
+> l'ultimo e gli altri è che dopo di lui non c'è niente.** Nell'interpolazione di keyframe il
+> valore fra due keyframe non è «quello che hai scritto», è la retta fra i due — e l'ultimo
+> keyframe è l'unico che tiene.
+
+### 3. Mouse contro touch: misurato, e non si costruisce
+
+La domanda è se distinguere puntatore e dito abbia senso «per l'hover». Due misure sul kit
+rispondono di no:
+
+- **`@media (hover: hover)`, `(pointer: coarse)` e `(pointer: fine)` non compaiono mai** in
+  `core.css`. Il kit non si ramifica sul dispositivo di input.
+- **Nessuno stato `:hover` è animato**: zero regole `:hover` che dichiarino una `transition`,
+  e zero selettori che dichiarino una `transition` e abbiano anche una variante `:hover`
+  (censimento sui blocchi di regola di `core.css`). Ogni cambiamento di hover in questo kit
+  è istantaneo.
+
+Quindi una distinzione mouse/touch su Motion modellerebbe una differenza che il kit non ha —
+lo stesso difetto dell'indicatore di tab che scivolava. **Quello che paga è un'altra cosa: che
+il glifo corrisponda al gesto**, ed è il punto 4. È leggibilità, non fedeltà.
+
+### 4. Lo sticky header si scorre, non si tocca
+
+Il cursore era il solito pallino da tap. Sostituito con un **mouse con la rotella** — corpo
+22×34 raggio 11 con tratto 1,5, rotella 2×7 — che porta le stesse tracce di prima più una
+rotella che scorre in giù mentre la pagina sale e in su quando torna. Il gesto ora si legge
+senza didascalia.
+
+### 5. Il campo di form: caret e sottolineatura
+
+Misure dal DOM su `form-01` (`.form-group.form-group-abs`): input **40 alto**, `padding: 0 8`,
+`border-bottom: 1px #909194`; al focus **`border-width: 2px`** e **`border-color: #0047bb`**
+(`core.css:4949-4954`), con la sola transizione di *colore* (0,15s, da Bootstrap) e lo
+spessore che scatta. La label flottante va anche a **`left: 0`** (`core.css:4874`), non solo
+in alto.
+
+Corretti: il caret stava a **16px dal bordo e 3px sopra il campo**, ora è a `padding-left: 8`
+e centrato nei 40; la sottolineatura era **`#595959` letterale** ed è `#909194`, con la
+transizione al focus che la porta a 2px `#0047bb` **crescendo verso l'alto** — in CSS il bordo
+sta dentro il box e il fondo non si muove, quindi in Figma servono due tracce, `HEIGHT` e
+`TRANSLATION_Y = −1`.
+
+### 6. I −24px del drawer mobile: dichiarati, mai resi
+
+Il kit scrive `width: calc(100vw − 24px)` (`core.css:12834`) — ma **la riga immediatamente
+precedente è `width: 100% !important`**, e vince. Misurato dal DOM su `menu`: a 414 il drawer
+rende **414**, a 768 e 1334 rende 548 con padding `84/24/24/48` (a xs `60/0/24/24`). Il nodo
+Figma era largo giusto e **nominato sbagliato**; ora il nome dice quale delle due righe rende.
+
+> **Un `!important` messo sulla riga sbagliata è un difetto che si legge come una feature.**
+> Chi legge il CSS trova il `calc`, ci crede, e modella 24px che nessuno vede.
+
+### 7. L'hero: la righina nera, e le frecce che il kit ha davvero
+
+Il riempimento dei due indicatori partiva da **1px** e lasciava una scaglia scura nel dot
+vuoto: portato a 0 nei keyframe **e nello stato statico** (Figma accetta 0,01, che è
+invisibile).
+
+E le frecce: la nota che avevo scritto in `CLAUDE.md` — *«nel kit le frecce non si rendono
+affatto»* — riguardava **`.hero-h-scroll-controls`**, un altro contenitore. `.hero-arrows`
+esiste, e il DOM lo dimostra: **36×36, raggio 4, fondo trasparente, a 8px dal bordo,
+`top: 40px`** — reso a **414 e a 1334**, spento a 768 e 1024 da **tre media query strette**
+(`768-818`, `992-1042`, `1200-1250`, `core.css:7475-7492`). Una partizione non contigua, e la
+banda su cui avevo misurato la prima volta cadeva dentro una delle tre.
+
+La scheda ora mostra **due transizioni con innesco diverso**: a 4s la pressione della freccia
+destra — con l'indicatore che **riparte da zero a metà corsa**, che è ciò che fa slick
+riavviando l'autoplay — e a 13s la transizione automatica dopo un'attesa piena di 8s. Il
+gruppo torna a **14s**, e il conto chiude: `4 + 1 + 8 + 1 = 14`, quindi l'ultima transizione
+finisce esattamente sul punto di loop, con la slide A e i due indicatori a zero.
+
+> **Con due slide il loop chiude solo se le transizioni sono in numero pari E l'ultima cade
+> sulla fine della timeline.** A 18s con due transizioni entrambe le attese erano costrette a
+> 8s, cioè entrambe automatiche: la pressione manuale non era esprimibile. Accorciando a 14 le
+> attese diventano 4 e 8 e il caso manuale entra senza inventare un tempo. *La durata della
+> coorte non è un parametro estetico: decide quali casi la scheda può mostrare.*
+
+⚠ E la conseguenza da non dimenticare: tornando da 18 a 14 vanno **disfatti i riempimenti**
+aggiunti per i 18 — 8 cicli di ripple, la quarta passata dei caroselli, la coda della tracking
+bar. Restare oltre la durata non dà errore: la traccia viene semplicemente troncata e il nodo
+resta all'ultimo valore raggiunto, poi salta al loop. Guardia in coda al giro: **zero keyframe
+oltre la durata su tutti e tre i gruppi**, e l'ultimo keyframe di ognuno cade esattamente sulla
+sua durata (14 · 40 · 5,8).
+
+### 8. Il regime «Risposta» si contraddiceva
+
+Titolo *«sotto il mezzo secondo»*, nota *«≤ 0,6s … sopra i 500ms si percepisce come attesa»*.
+Verificato: **lo 0,6s è vero** — è il carosello Bootstrap di `content-hero-double-01`, l'unica
+pagina del kit che usa `.carousel` invece di slick. **Lo 0,5s no**: le due occorrenze in
+`core.css` sono l'icona delle frecce dell'hero (`:hover` cambia solo `cursor`) e il pannello
+del drilldown (le funzioni che lo aprono sono commentate) — due transizioni senza bersaglio.
+E il terzo 0,6s, quello di Bootstrap sulla progress bar, **il kit lo riscrive a 0,1s**.
+
+Titolo → **«Risposta — la transizione fra due stati»**, banda → **0,1 – 0,6s**, scala →
+`0,1 · 0,15 · 0,2 · 0,25 · 0,3 · 0,35 · 0,4 · 0,6`, e la soglia percettiva resta scritta
+insieme all'unico valore del kit che la supera.
+
+> **Quando un fatto misurato contraddice una regola scritta, si scrive il fatto e si nomina
+> l'eccezione — non si aggiusta il numero per far tornare la frase.**
