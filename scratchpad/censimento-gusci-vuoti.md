@@ -292,6 +292,42 @@ contro 174,05/196,91, e le **otto frecce d'azione** dei tile. Su `myposte-index`
 > misura ha corretto etichetta **e** icona (`016a-visibility-off-m`). *La regola dell'ancora vale
 > sugli stati come sulle classi.*
 
-**Restano ~40 gusci veri**, su 11 pagine: `profilo`, `form-01`, `form-02`, `gamma`, `landing`,
-`premium`, `documentale`, `glossario`, `cerca-risultati`, `form-esito-01`, `a02` — i conti vanno
-rifatti pagina per pagina, al netto delle esclusioni dichiarate.
+### Coda: le undici pagine piccole, e la chiusura
+
+Ultimi **38**, e con questi il predicato non trova **piu' niente**: censimento finale su
+**200 frame su 200**, a taglio interlacciato (`PARTE = [0,2]` e `[1,2]`), **residui: `{}`**
+in entrambe le meta'.
+
+| pagina | gusci | contenuto, contro il kit |
+|---|---|---|
+| `profilo` | 8 | due `link/default` con freccia **in coda**: «Gestorum nominem» **181** contro 180,11, «Datus tuum gestorum» **196** contro 195,67 |
+| `landing` + `premium` | 8 | «Annulla» **109** contro 108,36 e «Conferma i tuoi dati» **202** contro 201,8 |
+| `form-02` | 4 | «Prosegui» **390/119** contro 390/118,19 |
+| `gamma` · `glossario` | 8 | `show-more`: «Mostra altri» + `019a-plus-m`, **117** contro 116,41 |
+| `documentale` | 4 | «Mostra altri risultati» **180** contro 179,11 |
+| `cerca-risultati` | 4 | «Mostra altri» **148/167** contro 147,36/166,41 — qui e' un `.btn-responsive`, non un link |
+| `a02` | 2 | «Spedisci online» **168** contro 167,36 |
+
+**Conto del giro: 138 nodi riempiti in nove passi, e le 200 altezze ferme a 557.250,8827 —
+identiche alla cifra a ogni singolo passo.**
+
+> **Un guscio riempito con l'etichetta sbagliata si vede nella LARGHEZZA, e il controllo e'
+> gratis.** Su `a02` avevo scritto «Prosegui» per analogia con `form-02` e `vol-01`: e' uscito
+> **119** dove il kit da' **167,36**. Non serviva guardare — il confronto con la misura del kit,
+> stampato accanto a ogni scrittura, lo ha nominato subito. L'etichetta vera («Spedisci online»)
+> stava in un file che non avevo aperto perche' avevo cercato `a02.shtml`, che non esiste: la
+> pagina e' `scheda-concept-a02-elenco-np.shtml`, e la mappa slug -> file sta in
+> `scratchpad/pagine.tsv`. *Lo slug del ciclo non e' il nome del file, ed e' scritto da qualche
+> parte: cercarlo costa meno che dedurlo.*
+
+> **Il gap di un contenitore vuoto e' un valore che nessuno ha scelto.** I `btn-container-left`
+> di `landing` e `premium` avevano `itemSpacing: 4` — invisibile finche' dentro non c'era
+> niente. Il kit da' `margin-right: 8` al `.btn-secondary`, quindi 8. Corretto sui 8
+> contenitori, con la ragione nel nome del nodo. *Riempire un guscio rende misurabili anche le
+> proprieta' del guscio.*
+
+⚠ **Il predicato ora risponde vuoto, e questo non vuol dire che non ci siano piu' segnaposto.**
+Restano fuori per costruzione: i nodi con un fill o uno stroke (che il predicato scarta), quelli
+sotto 8x8, quelli **invisibili**, e le quattro classi dichiarate (`Track`, `left`, `col`, i
+distanziatori che si nominano). Un censimento chiuso e' la fine di *questa* domanda, non della
+ricerca.

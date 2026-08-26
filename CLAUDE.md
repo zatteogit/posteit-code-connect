@@ -6087,3 +6087,64 @@ sbordamenti; checksum **559.170,8576**. Dettaglio in
 > contenuti, così il logo rimane centrato. Il drawer assistenza può restare montato e chiuso:
 > trigger e presenza del pannello sono stati diversi. Dettaglio in
 > [`scratchpad/visibilita-header-landing-iniziative.md`](scratchpad/visibilita-header-landing-iniziative.md).
+
+## I gusci vuoti: 138 riempiti, e la classe si chiude (26/08)
+
+Un **guscio vuoto** e' un `FRAME` visibile, senza figli, senza fill e senza stroke, piu' grande di
+8x8: il posto di un bottone o di un link che nessuno ha mai messo. Ha **gia' la scatola giusta** —
+per questo le 200 altezze non lo vedono, il diff a blocchi quasi (non c'e' inchiostro da
+confrontare) e le fasce per niente. Censimento, prove e diario in
+[`scratchpad/censimento-gusci-vuoti.md`](scratchpad/censimento-gusci-vuoti.md).
+
+**Conto finale: 138 nodi riempiti in nove passi, 200 frame su 200 senza residui, e il checksum
+delle altezze fermo a 557.250,8827 — identico alla cifra a ogni passo.** Ogni larghezza entro
+0,6px dal kit. E' la direttiva del 19/08 in forma di conto: *attenzione alle cose che sfuggono
+alle misure ma non a una comparazione visiva accurata.*
+
+> **Un rifiuto di `insertChild` e' una diagnosi, non un ostacolo.** *«New parent is an instance
+> or is inside of an instance»* sui tre `button/text/on-concept` di `home` diceva che quei gusci
+> non erano contenuto di pagina: stavano nelle **main** di `trendy/single` e `trendy/stretch`, e
+> il censimento per pagina li vedeva **attraverso** l'istanza. Cercati nel set, erano su tutte e
+> dieci le varianti: una correzione sola. ⚠ E il rifiuto ha annullato l'intera chiamata — che
+> riempiva anche gli otto gusci di `home` — facendoli sembrare falliti per una ragione loro.
+> *Un errore in fondo a uno script transazionale non e' un errore di cio' che sta in fondo.*
+
+> **Un guscio puo' essere PORTANTE, e allora riempirlo bene sposta cio' che gli sta intorno.** La
+> freccia d'azione del tile di `bacheca` stava in un frame **30x30** — la misura di
+> `button/icon/on-light Size=xs` — dove il kit da' **24x24**
+> (`.btn.btn-xs.btn-default.btn-link.m-0`). Messa l'icona vera, la scatola e' scesa a 24 e il
+> glifo si e' alzato di 3px: `component/tile/row/actions-padding-top` valeva **6,64 / 19,81**,
+> cioe' i **9,64 / 22,81** misurati dal DOM **meno la centratura del 24 dentro il 30**. Il
+> compenso non era scritto da nessuna parte, e la descrizione del token dichiarava i valori del
+> kit — cioe' mentiva sul proprio contenuto. Ritarato, con la ragione in descrizione; consumatori
+> verificati **prima**: solo gli 8 slot di `bacheca`.
+
+> **Il markup dice quale span esiste, il DOM quale si vede.** Il bottone `show-details` di
+> `myposte-index` contiene «Mostra saldo» (`data-obj="collapsed"`) e «Nascondi saldo»
+> (`data-obj="in"`); leggendo il file dall'alto si prende il primo, che al render misura **0x0**.
+> Il visibile e' il secondo, **146,75**, con l'occhio **chiuso** (`016a-visibility-off-m`). *La
+> regola dell'ancora vale sugli stati come sulle classi* — e la stessa struttura a due span sta
+> su `gamma`, `glossario`, `documentale` e `cerca-risultati`, dove pero' la classe `collapsed` c'e'
+> e a rendere e' il primo.
+
+> **Due falsi positivi nuovi si sono dichiarati con la stessa prova, e non e' il kit: e' la banda
+> che il nodo SALTA.** `left` (18 nodi, il gruppo di sinistra della testata che resta vuoto per
+> centrare il marchio) e `col` (3, il distanziatore che da' meta' pannello al trendy) **mancano
+> entrambi a xs** — esattamente dove il modello non li chiede (`show-left-group` e' `false`, e la
+> colonna passa a `col-xs-12`). Un guscio per dimenticanza c'e' a tutte e quattro le bande, perche'
+> nasce da una composizione ripetuta. *La partizione per banda discrimina senza aprire il CSS.*
+
+> **Una `componentKey` costava 15k token e adesso costa un `grep`.** `search_design_system`
+> restituisce, accanto al componente, decine di variabili e stili non richiesti. La library icone
+> espone tutto in una chiamata REST (`GET /v1/files/:key/components`, **2932 componenti**): ora
+> sta in `scratchpad/ciclo-schermate/chiavi-icone.tsv` e si interroga con
+> `tools/gate/chiavi_icone.py <pezzo di nome>` (`--rifai` per ricaricare). E' un **cache**: chi non
+> trova un nome ricarica, non conclude che l'icona non esista.
+
+> **Lo slug del ciclo non e' il nome del file.** `a02` sta in
+> `pages/posteit/scheda-concept-a02-elenco-np.shtml`, e la mappa e' `scratchpad/pagine.tsv`.
+> Cercare `a02.shtml` non trova niente e **non fallisce**: si conclude che la pagina non esista.
+
+⚠ **Il predicato ora risponde vuoto, e non vuol dire che non ci siano piu' segnaposto.** Restano
+fuori per costruzione i nodi con un fill o uno stroke, quelli sotto 8x8, quelli **invisibili** e le
+quattro classi dichiarate. *Un censimento chiuso e' la fine di quella domanda, non della ricerca.*
