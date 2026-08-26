@@ -1,0 +1,159 @@
+{
+ "pagina": "carte",
+ "larghezze": [
+  1334
+ ],
+ "controllo": {
+  "stato": "OK",
+  "selettore": ".list-arrow li a",
+  "larghezza": 1334,
+  "riposo": "rgb(0, 71, 187)",
+  "hoverForzato": "rgb(66, 112, 228)",
+  "hoverMouse": "fuori viewport",
+  "mouseConcorda": false
+ },
+ "stili": [
+  "color",
+  "backgroundColor",
+  "borderBottomWidth",
+  "borderBottomColor",
+  "borderTopWidth",
+  "borderRadius",
+  "outlineWidth",
+  "outlineColor",
+  "outlineOffset",
+  "outlineStyle",
+  "textDecorationLine",
+  "opacity",
+  "zIndex",
+  "fontSize",
+  "lineHeight",
+  "transform",
+  "visibility"
+ ],
+ "pseudo": [],
+ "su": null,
+ "esito": {
+  "1334": {
+   ".form-control[disabled]": {
+    "nessuno": true
+   },
+   ".pagination > li.active > a": {
+    "n": 1,
+    "campioni": [
+     {
+      "i": 0,
+      "classi": "",
+      "riposo": {
+       "w": 32.8,
+       "h": 34.84,
+       "x": 611.8,
+       "y": 1999.92,
+       "self": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(0, 71, 187)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "0px",
+        "borderRadius": "8px",
+        "outlineWidth": "0px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "textDecorationLine": "none",
+        "opacity": "1",
+        "zIndex": "3",
+        "fontSize": "16px",
+        "lineHeight": "22.8571px",
+        "transform": "none",
+        "visibility": "visible"
+       }
+      },
+      "hover": {
+       "w": 32.8,
+       "h": 34.84,
+       "x": 611.8,
+       "y": 1999.92,
+       "self": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(0, 71, 187)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "0px",
+        "borderRadius": "8px",
+        "outlineWidth": "0px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "textDecorationLine": "none",
+        "opacity": "1",
+        "zIndex": "3",
+        "fontSize": "16px",
+        "lineHeight": "22.8571px",
+        "transform": "none",
+        "visibility": "visible"
+       }
+      },
+      "hoverMouse": {
+       "fuoriViewport": true
+      },
+      "focus": {
+       "w": 32.8,
+       "h": 34.84,
+       "x": 611.8,
+       "y": 733.92,
+       "self": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(0, 71, 187)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(51, 122, 183)",
+        "borderTopWidth": "0px",
+        "borderRadius": "8px",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(228, 119, 1)",
+        "outlineOffset": "0px",
+        "outlineStyle": "solid",
+        "textDecorationLine": "none",
+        "opacity": "1",
+        "zIndex": "3",
+        "fontSize": "16px",
+        "lineHeight": "22.8571px",
+        "transform": "none",
+        "visibility": "visible"
+       }
+      },
+      "active": {
+       "w": 32.8,
+       "h": 34.84,
+       "x": 611.8,
+       "y": 733.92,
+       "self": {
+        "color": "rgb(255, 255, 255)",
+        "backgroundColor": "rgb(0, 71, 187)",
+        "borderBottomWidth": "0px",
+        "borderBottomColor": "rgb(255, 255, 255)",
+        "borderTopWidth": "0px",
+        "borderRadius": "8px",
+        "outlineWidth": "0px",
+        "outlineColor": "rgb(255, 255, 255)",
+        "outlineOffset": "0px",
+        "outlineStyle": "none",
+        "textDecorationLine": "none",
+        "opacity": "1",
+        "zIndex": "3",
+        "fontSize": "16px",
+        "lineHeight": "22.8571px",
+        "transform": "none",
+        "visibility": "visible"
+       }
+      },
+      "focalizzabile": true
+     }
+    ]
+   },
+   ".form-control[readonly]": {
+    "nessuno": true
+   }
+  }
+ }
+}

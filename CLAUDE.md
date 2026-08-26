@@ -6247,3 +6247,51 @@ consumava nessuno).
 > 64. L'anello è ancorato a `top: 0` e sta **dietro** l'icona (`z-index: -1`), quindi il suo
 > arco superiore è coperto dal disco — la resa del kit. *La verifica che discrimina non è
 > guardare meglio: è leggere le misure dei figli.*
+
+### Il join dei VALORI sugli stati: sette famiglie, due sbagliate (26/08)
+
+Il rilevatore delle collisioni prova che nessuno stato e' *vuoto*; non prova che renda la cosa
+giusta. Aperte le famiglie rimaste: **`text-field`/`select`/`text-area`, `carousel-arrow`,
+`pagination/item`, `tab/tab-item`, `table/row` sono corrette**; `list/item` e
+`list/content-item` no. Cancello: **200 frame, delta 0**. Dettaglio in
+[`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md) §5-quater.
+
+> **Il difetto era la regola del CONTENITORE sbagliato.** `.atom/list/content-item` dipingeva
+> su hover un fondo `#f2f8ff` che nel kit esiste — ma appartiene al **drilldown**
+> (`.drilldown-menu-content … li:hover`, core.css:12293), non a `.menu-navigazione`, che e'
+> l'ancora dichiarata della famiglia. Il kit li' da' `#4270E4` + underline e **nessun fondo**
+> (core.css:12432). Il `selected` invece era giusto: anche menu-navigazione ha
+> `li.menu-item-active` con quel fondo.
+
+> **Un fondo di hover sta quasi sempre sull'ANTENATO, e va misurato li'.** Forzando `:hover`
+> sull'`<a>` il fondo non compariva, e la conclusione «Figma inventa» era giusta **per caso**:
+> la prova che regge e' misurare il `<li>` — dove il fondo *non* cambia mentre `li:hover a`
+> cambia colore.
+
+> ⚠ **La propagazione degli stili fra varianti NON e' universale: va provata per famiglia.**
+> Su `link/default` una `setTextStyleIdAsync` su un'etichetta cambiava tutte e sei; su
+> `list/item` — stesso nome di layer, 17 varianti — **non propaga affatto**. La regola che
+> avevo scritto e' piu' stretta di quanto pensassi. Il test e' controllato: una scrittura, una
+> rilettura in call pulita, si conta quante varianti si sono mosse. ⚠ E il predicato va scelto
+> bene: il mio primo contatore diceva «propagato» perche' trovava due varianti sottolineate,
+> e la seconda lo era **da prima**.
+
+> **La underline si porta con uno STILE, e il file ne aveva gia' due, uno per peso** —
+> `component/link/medium-hover` (16/24 Semi Bold) e `component/list/item-link` (16/24
+> Regular). Ogni hover e' stata appaiata alla gemella `default` per leggerne il peso: metriche
+> identiche, zero movimento.
+
+> **`.form-control:focus` NON muove il layout**, contro il mio stesso sospetto: il campo resta
+> **40** col bordo a 2px, perche' e' border-box. L'unico stato del kit che poteva spostare le
+> altezze non le sposta.
+
+> **Due forme di freccia, e campionarne una sola da' un negativo falso.** «`.slick-prev` hover:
+> nessuna differenza» era la freccia dell'**hero** (`::before` 36x36, raggio 48); quella dei
+> caroselli normali (25,19, raggio 16) su hover prende `#4270E4` e `.slick-disabled` `#E2E2E6`.
+
+Fatti del kit da non ri-derivare: `.form-control:focus` = bordo inferiore 1→2px e
+`#909194`→`#0047BB` (`color/neutral/60` → `color/interaction/default/border/enabled`);
+`.table-hover tbody tr:hover` = `#F5F5F7`; `.pagination > li > a:hover` = bianco su `#4270E4`,
+`.active` bianco su `#0047BB`, `:focus` fondo `#EEEEEE`; le voci di `.nav-tabs` sono `#0047BB`
+**attive e non**; `.menu-navigazione … li a` e' **16/24 peso 600** e il `li` ha padding 8/0/8/28.
+⚠ I campi `disabled` e `readonly` hanno **zero occorrenze** nel markup delle 50 pagine.

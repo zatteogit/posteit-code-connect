@@ -1,6 +1,6 @@
 import json,sys
 CH=('color','backgroundColor','textDecorationLine','outlineWidth','outlineColor','borderRadius',
-    'borderBottomWidth','borderBottomColor','opacity','transform','fontSize')
+    'borderBottomWidth','borderBottomColor','borderTopWidth','opacity','transform','fontSize')
 def r(file,nmax=3):
     d=json.load(open(file))
     print(f"\n##### {file}  su={d.get('su')}  controllo={d['controllo']['stato']}")
@@ -10,7 +10,8 @@ def r(file,nmax=3):
             print(f"  [{L}] {sel}: n={rr['n']}")
             for c in rr['campioni'][:nmax]:
                 if c.get('nonReso'): print(f"    #{c['i']} NON RESO"); continue
-                b=c['riposo']; print(f"    #{c['i']} «{c.get('classi')}» base color={b['self']['color']} bg={b['self']['backgroundColor']}")
+                b=c['riposo']
+                print(f"    #{c['i']} «{c.get('classi')}» box {b['w']}x{b['h']} color={b['self']['color']} bg={b['self']['backgroundColor']} bb={b['self']['borderBottomWidth']} {b['self']['borderBottomColor']}")
                 for st in ('hover','focus','active'):
                     v=c.get(st)
                     if not v: print(f"       {st}: —"); continue
