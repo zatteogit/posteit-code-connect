@@ -48,8 +48,17 @@ CHIUSE = {
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
     'myposte-index',
-    'profilo',
 }
+# `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
+# Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
+# perche' la CTA era un `button/default/on-light Size=xs` (36) mentre il kit da'
+# `.btn.btn-xs.btn-default.btn-link` (24), cioe' `link/default` — la lezione del ghost CTA,
+# ripagata. 12 per card x 5 = 60. Lo swap sull'istanza EREDITATA dello slot funziona.
+# Passo 0: il commento aperto sul nodo (1901184259, «colore icona sbagliato») puntava al Vector
+# dentro `icon-wrap` di un `link/default`, legato a `🎨 Illu_Cross/Nero` invece che al blu del
+# link; la main era corretta, erano override d'istanza. 16 vettori rilegati, zero altezze mosse.
+# ⚠ Il cancello VISIVO e' stato eseguito (10,77 / 8,38 / 7,56 / 5,68 %) ma la tavola sul canvas
+# NON e' stata riscritta in quel giro: limite di chiamate Figma MCP raggiunto a fine giro.
 # `documentale` RICHIUSA il 26/08: Sigma 68,33 -> 0,68 (+0,17 identico alle quattro bande).
 # Una causa sola: le quattro voci `box-rack` della lista fogli informativi avevano il
 # `box-body` in HUG e il testo FIXED a 623 dentro un contenitore da 388 — il testo non
@@ -157,12 +166,12 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
+    # (nessuna: `profilo` chiusa il 26/08)
     # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
     # live del 25/08. Chiusa `assistenza-home` (Sigma 300,87 -> 1,57, cancello visivo
     # compreso); la correzione della card `simple/default` ha mosso verso il kit anche
     # `cerca-mappa-risultati` (239,94 -> 79,94), `profilo` (140 -> 60) e `glossario`
     # (416,62 -> 320,62), che sono le prossime.
-    'profilo',
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle

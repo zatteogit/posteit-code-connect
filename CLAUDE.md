@@ -6857,3 +6857,51 @@ Rigenerati dagli stessi insiemi: **18 ✅ · 5 ✅⚠ · 1 🔄 · 25 ⬜ · 1 �
 > diverge.** La regola era già scritta per le etichette dei token («non hand-edit: regenerate
 > from the actual bindings»); vale identica per il nome di un gruppo. Il costo non è estetico:
 > apri il file, vedi ✅ su `home`, e concludi che è chiusa.
+
+## Il pin che puntava al Vector giusto (26/08, `profilo` richiusa a Σ 0)
+
+**2653 · 2005 · 1735 · 1726**, il kit al pixel; diff a blocchi **10,77 / 8,38 / 7,56 / 5,68 %**,
+base **−60 esatti**. Dettaglio in
+[`scratchpad/schermata-profilo-2.md`](scratchpad/schermata-profilo-2.md).
+
+> **Passo 0, e il commento aveva ragione fino al nodo.** «Colore icona sbagliato» era pinnato sul
+> Container della sezione MyPoste; proiettato, cade su `profilo — lg` e il nodo più piccolo che
+> contiene il punto è il **`Vector` dentro `icon-wrap`** di un `link/default`. L'icona era legata
+> a **`🎨 Illu_Cross/Nero`** — il colore che l'icona remota si porta dietro — invece che al blu
+> del link; la **main è corretta** (tutte e sei le varianti legano `color/interaction/default/
+> icon/enabled`), a divergere erano gli override d'istanza. Il kit dà `fill: rgb(0,71,187)` a
+> tutte e quattro le bande, cioè lo stesso `color` del link.
+
+> **Un colore non impagina**: 16 vettori rilegati, **zero altezze mosse**. La classe sopravvive a
+> ogni cancello numerico e si trova solo confrontando l'**id della variabile** con quello della
+> main — mai il valore. Censita su tutti i 200 frame: tocca anche `bacheca` (24) e `login` (8),
+> che sono chiuse e vanno guardate nel loro giro, non a scatola chiusa.
+
+> **La famiglia giusta la decide la cascata, non il nome — ripagata su una card.** Le cinque card
+> di `content-main` erano 262 dove il kit dà 250: la CTA era `button/default/on-light Size=xs`
+> (36) mentre il markup dice `.btn.btn-xs.btn-default.btn-link`, cioè **`link/default`** (24) —
+> `.btn-link` azzera padding e raggio e fissa `height: 1.5rem`. 12 per card × 5 = **60**, cioè
+> tutto il delta della schermata.
+
+> **Lo `swapComponent` funziona sull'istanza EREDITATA di uno slot**, senza materializzarlo e
+> senza toccare le altre 52 istanze della famiglia — che il kit vuole diverse (`assistenza-home`
+> un `.btn-xs.btn-primary`, `cerca-mappa-risultati` due bottoni, `glossario` nessuno). *Il tipo
+> di CTA è per pagina: sta nello slot, non sulla main.*
+
+> ⚠ **Una `use_figma` che risponde «internal error» PUÒ aver applicato tutto.** La passata sulle
+> property è morta con un errore interno; la ri-esecuzione ha risposto `gia` su tutte e cinque le
+> card di xs, e le altre tre bande erano già scritte. Si aggiunge al timeout già noto: *dopo un
+> errore si rilegge lo stato, non si ri-esegue alla cieca* — ed è la ragione per cui ogni passata
+> va scritta idempotente.
+
+Fatti del kit da non ri-derivare: la card `.panel-cards-default` di `profilo` ha `cards-wrap`
+padding **16/16** a xs e 24/24 da sm, `panel-heading` 72 (h3 30 + mb 8 + tag 24 con mt 2 e mb 8),
+`panel-body.mt-3` 80 con `margin-top` 16, e `panel-footer` **48 a xs / 40 da sm** — la differenza
+è il `margin-bottom: 8` che `core.css:12744` dà al `.btn-container` **solo a xs**. La riga è
+`row-group myp row-fix` con `margin-bottom: -16`, cioè in auto-layout `counterAxisSpacing 16`
+senza coda.
+
+⚠ **Il limite di chiamate Figma MCP si esaurisce**, e questo giro l'ha raggiunto alla fine: la
+tavola STATO sul canvas **non è stata riscritta** (`tavola_stato.py` sì, 19 chiuse verificate).
+Finché non lo è, i due portatori dello stato divergono di una riga — il difetto chiuso il giorno
+prima. È il primo passo del prossimo giro.
