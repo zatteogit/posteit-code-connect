@@ -1342,10 +1342,16 @@ il glifo corrisponda al gesto**, ed è il punto 4. È leggibilità, non fedeltà
 
 ### 4. Lo sticky header si scorre, non si tocca
 
-Il cursore era il solito pallino da tap. Sostituito con un **mouse con la rotella** — corpo
-22×34 raggio 11 con tratto 1,5, rotella 2×7 — che porta le stesse tracce di prima più una
-rotella che scorre in giù mentre la pagina sale e in su quando torna. Il gesto ora si legge
-senza didascalia.
+Il cursore era il solito pallino da tap. Sostituito con un **mouse con la rotella**, e alla
+seconda passata portato alla forma standard su rilievo dell'utente: **40×60** (contro i 32×32
+dei pallini da tap), corpo 36×56 raggio 18 con tratto 2, rotella 4×12; **il mouse resta
+fermo**, centrato nel viewport, e a muoversi è solo la rotella — tre passate in giù mentre la
+pagina scorre, ferma nell'attesa, tre in su al ritorno.
+
+> **Un glifo che si sposta insieme a ciò che indica non indica niente.** Nella prima versione
+> il mouse portava la stessa traslazione della pagina: leggibile come «qualcosa scende», non
+> come «qualcuno scorre». L'indicazione standard è l'opposto — il dispositivo è il punto fermo
+> e il movimento è tutto nella rotella.
 
 ### 5. Il campo di form: caret e sottolineatura
 
