@@ -6849,3 +6849,77 @@ due momenti* — e la differenza fra i due, non il numero, e' il dato.
 > pin non da' niente. Su 40 nodi con un commento aperto, **20 non risolvono**. Un censimento dei
 > commenti che si aspetta di trovare il nodo sotto ogni pin perde meta' della popolazione senza
 > fallire — la chiave che regge e' l'**id del commento**, non quello del nodo.
+
+## La sezione Accessibility, e i tre censimenti che accusavano la sonda (26/08)
+
+Direttiva dell'utente: **una sezione accessibilita', improntata agli accorgimenti di design,
+secondo le regole vigenti e secondo quanto previsto in kit.** Due criteri insieme: la norma
+dice *che cosa*, il kit dice *con che cosa*, e dove il kit non ha niente si dichiara la misura
+invece di inventare un token. Sezione `Accessibility` **16264:333** (x 11200, 1320x3722, otto
+blocchi); sonda `tools/gate/sonda_a11y.mjs`; rapporto in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §21.
+
+**Fatti del kit da non ri-derivare** (50 pagine x 414 e 1334, dal DOM): **34** coppie
+testo/fondo rese, **nessuna sotto AA** (25 anche AAA; la piu' stretta e' blu su giallo,
+**5,68**); **4.194** bersagli, 1.356 sotto 24x24 e **zero** bocciati; **1.984** tabulazioni,
+**zero** senza anello; **213 controlli su 213** hanno un nome accessibile (206 `<label for>`,
+7 `aria-*`); `nav#skiplink` con tre voci su **55 pagine su 55**; 198 `<img>` con 180
+alternative descrittive, 17 `alt=""` decorative e 1 sola senza; `h1` unico su 48 pagine su 54.
+`::selection` e' **`#EEDC00` con testo `#1A1C1E`** (`core.css:654`) e il kit **non ha nessun
+bordo di selezione** — ora sono `color/accessibility/{surface,label}/selection`.
+
+> **Il testo per soli lettori di schermo non e' un difetto di contrasto, e senza guardia la
+> sonda ne inventa cinque.** Il kit lo produce in tre modi (`font-size:0; color:transparent`
+> sul puntino slick, `.slick-sr-only` sulla freccia, `clip: rect(0,0,0,0)` di Bootstrap) e
+> tutti e tre danno colore==fondo, cioe' **rapporto 1,00** — il numero piu' allarmante
+> possibile, su testo che SC 1.4.3 **esclude**. E una guardia che scarta senza dire *che cosa*
+> ha scartato non e' falsificabile: il campione degli esclusi e' la sua unica prova.
+
+> **SC 2.5.8 ha due esenzioni, e senza di loro il verdetto si ribalta.** Sulla sola scatola i
+> bersagli «troppo piccoli» sono 1.356 su 4.194 e il rapporto chiede di ridisegnare ogni
+> carosello. Con l'esenzione **in linea** (1.092) e quella di **spaziatura** — un cerchio di 24
+> centrato sul bersaglio che non tocca quello del vicino: i puntini sono 16 con gap 16, cioe'
+> **32 fra i centri** — i bocciati sono **zero**. Le esenzioni sono parte del criterio: un
+> censimento che le ignora produce un numero falso con l'aria di essere rigoroso.
+
+> **L'anello di focus non sta sull'elemento che ha il fuoco.** Quattro portatori: l'elemento
+> (1.936), il suo `::after` (18 — `a.stretched-link` ha `outline:none` perche' l'anello va
+> sulla lastra che copre la card, `core.css:1357`), il `<label>` **fratello** (15) e lo
+> `<span>.lever` (9), perche' checkbox, radio e switch sono `opacity:0` e il segnale deve
+> andare su cio' che si vede. Tre letture successive hanno accusato il kit di 9, 20 e 10
+> controlli «senza anello»: erano tutte e tre la mia sonda. *Il portatore lo decide chi si
+> vede, non chi ha il fuoco.*
+
+> **Un anello dell'user-agent su un nodo invisibile ha larghezza e colore, e vince la ricerca
+> del portatore.** `auto 5px rgb(16,16,16)` su un `input` `opacity:0` non lo vedra' mai
+> nessuno, e senza una guardia sulla **resa** (nodo e antenati) batte il portatore vero prima
+> che lo si guardi.
+
+> **`e.focus()` da script NON attiva `:focus-visible`, quindi misura il caso MOUSE — dove il
+> kit spegne l'anello di proposito** (`outline-color: transparent !important` sul ramo
+> `:not(:focus-visible)`, piu' la classe `.focus-mouse` che `utilita.js:691` aggiunge quando il
+> fuoco arriva da un mousedown). L'unico innesco valido e' la pressione di Tab.
+
+> **Cascata e valore calcolato in disaccordo: non ha ragione nessuno dei due.**
+> `getComputedStyle` dava `solid 0px currentColor` mentre `CSS.getMatchedStylesForNode`
+> elencava `outline: #e47701 solid 3px` applicato — stavo leggendo un **fotogramma della
+> transizione**, e il numero intermedio era plausibile. Ha chiuso la questione il
+> campionamento pixel: 1.626 pixel arancioni attorno all'etichetta.
+
+> ⚠ **In Chromium recente anche una `CSSStyleRule` ha `cssRules`** (lista vuota, per il CSS
+> annidato). Uno scanner che discrimina «regola contenitore vs regola di stile» su quel campo
+> **salta ogni regola senza fallire**, e risponde «nessuna regola corrisponde» su un selettore
+> che corrisponde. Si discrimina su `selectorText`.
+
+> **Il controllo che rende una tabella di documentazione non falsificabile e' il ricalcolo.**
+> Per ognuna delle 11 righe di contrasto si rilegge il colore **risolto** del campione e del
+> suo «Aa» lungo la catena di alias, si ricalcola il rapporto WCAG e lo si confronta col numero
+> stampato *e* col livello dichiarato: 11 su 11 al centesimo. Se qualcuno cambia un token il
+> campione si muove e il ricalcolo lo dice — che e' un gradino oltre «i campioni legano il
+> token».
+
+> **Un occhiello lungo non sborda dalla sezione: invade il fratello.** `.doc/eyebrow` e'
+> `WIDTH_AND_HEIGHT`, quindi non va a capo; un'etichetta da 348px in una colonna da 280 copre
+> l'inizio della prosa e il gate di igiene la approva, perche' dentro la sezione ci sta. La
+> convenzione ereditata regge finche' le etichette sono corte, e nessuno l'aveva messa alla
+> prova. Corretti tutti e 29 a `HEIGHT` + `FILL`: i corti non si muovono di un pixel.
