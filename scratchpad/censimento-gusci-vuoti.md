@@ -405,3 +405,56 @@ Corretto: le main `picture/default` e `reactive/icon` portano ora l'etichetta de
 > usciva **120** invece di 112. Il kit da' `padding: 2px 0` — nessun margine orizzontale — quindi la
 > variante giusta e' `Margin=none`. Un asse che si legge come «spaziatura esterna» qui e' larghezza
 > del bottone.
+
+## La barra filtri di `cerca-mappa` (26/08) — «check arrows e sfumatura»
+
+Il commento chiedeva di controllare frecce e sfumatura; il giro ne ha trovate **quattro** cose, e
+la prima l'aveva mancata il mio stesso censimento.
+
+> ⚠ **Il pavimento `> 8x8` del predicato nasconde i gusci COLLASSATI.** Il bottone «Filtri» era un
+> `FRAME:button/default/on-light` **1x35**: vuoto, visibile, senza fill — un guscio a tutti gli
+> effetti, invisibile al censimento perche' largo 1px. Rifatta la passata con il predicato
+> complementare (`(w<8 && h>8) || (h<8 && w>8)`) su 200 frame su 200: **8 gusci collassati veri**
+> (il «Filtri» su `cerca-mappa` e `cerca-mappa-risultati`, quattro bande ciascuno). Tutti gli altri
+> hit sono **distanziatori che si dichiarano nel nome** (`slick-list margin-bottom (4 …)`,
+> `col-sm-12 (.collapse chiuso: resta 1px…)`, `cart-detail (riga vuota, 1px)`). *Un predicato con
+> una soglia e' un predicato con un punto cieco, e la soglia va interrogata, non solo dichiarata.*
+
+Fatti del kit da non ri-derivare (`assets-da/app/cerca/css/cerca.css`, misurati dal DOM a 4 bande):
+
+| | xs (<768) | sm | md | lg |
+|---|---|---|---|---|
+| `.container-slider-search` | 414 @0 | 744 @12 | 803,33 @110,33 | 970 @115 |
+| `.content-filter-button` | 110, margini 10/10 | 100, margini **50**/10 | 100, 0/10 | 100, 0/10 |
+| `.content-filter-slider` | `calc(100% − 137)` = 277 | 515 | 680 | 850 |
+| `.slick-prev` (36x36) | fuori schermo | left −150 | −180 | −198 |
+| `.slick-next` (36x36) | **display:none** | right −57 | −82 | −98 |
+| `::after` (40x35) | **display:none** | right **50**, top 3 | right 0, top **0** | right 0, top 3 |
+
+Il bottone e' `.btn.btn-xs.btn-secondary` + `063a-map-m` a **100,03 x 35** — 35, non i 36 di
+`Size=xs`, perche' `.btn-filter-search` dichiara `height: 2.1875rem`.
+
+> **Le due sfumature sono legate allo STATO delle frecce, non al breakpoint.**
+> `:has(.slick-prev.slick-disabled)::before { display: none }`: al caricamento la prev e'
+> disabilitata, quindi **la sfumatura sinistra non si rende mai** nello stato di default. Modellare
+> «due sfumature simmetriche» sarebbe stato ragionevole e sbagliato.
+
+> **Su `cerca-mappa-risultati` le frecce esistono a sm e basta**, perche' le sue **tre** chip
+> stanno in 680 e slick non le crea; e le sfumature non ci sono a nessuna banda, spente da
+> `.content-slider-item-selected`. *Lo stesso blocco su due pagine rende diverso, e il
+> discriminante e' il contenuto, non la classe.*
+
+> **`col-md-push-1` su una `col-md-10` E' la centratura**, e sommarci un `paddingLeft` la conta
+> due volte. `cerca-mappa` centrava e usciva giusta; `cerca-mappa-risultati` centrava **e** aveva
+> il padding legato a `container/col-md-push-1`, e finiva 28,5px piu' a destra. Tolto il padding,
+> tenuta la centratura, con la ragione nel nome del nodo.
+
+Creata **`tech/grid/width/container/col-md-10`** (alias `container/col-12` a xs·sm,
+`container/col-10` da md), gemella di `content/col-md-10` e `container/col-md-push-1`: la colonna
+era legata a `container/col-10` a tutte le bande e a sm rendeva **620** dove il kit da' **744**.
+E il `p-0` e' stato modellato azzerando il padding del `container` del blocco, cosi' il box della
+colonna coincide con quello del container (+24).
+
+**Esito**: pista a **130 · 172 · 220,5 · 225** contro 130 · 172 · 220,33 · 225 e larghezze
+277 · 515 · 680 · 850 esatte; frecce e sfumatura al pixel su tutte le bande che le hanno; **200
+altezze a delta 0** e le due schermate chiuse ferme.
