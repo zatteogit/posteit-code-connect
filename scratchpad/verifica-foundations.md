@@ -972,3 +972,132 @@ Assegnazione, dove la didascalia ne dichiara più di una: si prende **la prima**
 del movimento principale del gruppo — `ease-out` il drawer per «Pannelli e overlay»,
 `ease-out` la floating label per «Interazioni form», `ease` la transizione delle slide per
 «Carousel».
+
+---
+
+# 14. Motion, revisione di contenuto (26/08) — tre rilievi dell'utente, una causa comune
+
+*«range è da sistemare… progresso e tracking mostrano due animazioni che non hanno nulla a che
+vedere fra loro… se metti le carousel variants nello stesso gruppo dell'hero carousel dovrai
+aspettare 60 secondi prima di vedere il loop.»*
+
+Il terzo rilievo nomina il meccanismo che spiega anche il secondo: **la coorte di timeline è il
+GRUPPO**, non la scheda. Quindi la durata la detta la scheda più lunga, e il raggruppamento —
+che sembrava una scelta editoriale — governa i tempi.
+
+| coorte, prima | durata dichiarata | schede | fine reale | tempo morto |
+|---|---|---|---|---|
+| Sfondi animati | **60s** | background · particelle | 28 / 60 | **32s** |
+| Carousel | **14s** | hero · variants | 14 / 4,05 | **~10s** |
+| Feedback di interazione | **2,1s** | ripple | 2,1 | — |
+
+E c'era di peggio: dopo lo spostamento delle schede, la coorte «Ingresso» **dichiarava 2,1s
+mentre le sue schede arrivavano a 14** — cioè metà del contenuto veniva tagliato.
+
+## 14.1 Il range non ha nessuna animazione nel kit
+
+| | kit | scheda |
+|---|---|---|
+| pista | `0.2rem` → **3,19px** | 4 |
+| riempimento | `0.4rem` → **6,4px**, larghezza scritta dal JS **senza transizione** | 6, animato |
+| pomello | 24×24, **`border: 0`** | stroke animato 4→6→4 |
+| anello di focus | `box-shadow` **commentato** (`core.css:6378-6386`) | è quello che lo stroke simulava |
+| «0,1s la pista del range» | **non esiste**: `.form-range-track` non dichiara transizioni | scritto in didascalia |
+
+La sola transizione dichiarata — `background-color, border-color, box-shadow 0,15s` sul pomello
+— **non ha uno stato d'arrivo**: `:active` rimette lo stesso `#0047bb` del riposo, `:hover`
+cambia solo il cursore, il `box-shadow` è commentato, il bordo è 0. **Quarta occorrenza** della
+classe «transizione senza bersaglio» su questa page. Scheda rimossa.
+
+## 14.2 Progresso e tracking erano tre regimi in una scheda
+
+- `.progress-bar` — `width .1s linear` (`core.css:6544`): **risposta** a un valore che cambia.
+- `enlargeWidth 4s ease-out` — e il kit lo usa **solo** su `.tracking-wrap .progress-bar`
+  (`core.css:11896`): **ingresso**, una volta sola al caricamento.
+- il lampeggio del pallino attivo di `.steps` — 3s ease-in-out **infinite**: **ambiente**.
+
+Tre schede, una per regime. E la barra di avanzamento era disegnata come **una spazzata di
+0,8s** dove il kit dà 0,1s: riscritta come una serie di scatti da 0,1s con le pause in mezzo,
+che è ciò che una transizione su `width` produce davvero.
+
+## 14.3 La riorganizzazione: gruppi = regimi
+
+Scelta dell'utente. I nove gruppi per famiglia UI diventano tre per regime — gli stessi che il
+blocco `Fondamenta — Durate` già dichiarava, quindi gli esempi ora seguono la categorizzazione
+invece di contraddirla.
+
+| gruppo | coorte | schede | fermo peggiore |
+|---|---|---|---|
+| **Risposta** — segue un gesto | 5,8s | drawer · modal · accordion · form · progress bar · sticky · popover | 2,2s |
+| **Ingresso e uscita** — entra o esce da solo | 14s | ripple · hero · carousel variants · tracking bar · back-to-top | 2,0s |
+| **Ambiente** — non finisce mai | 40s | intro B background · particelle · stepper blink | 1,0s |
+
+Il tempo morto peggiore passa da **32s a 2,2s**. Dove una scheda era più corta della coorte, la
+sua sequenza si **ripete** invece di congelarsi — il che è anche più fedele, perché nel kit
+quelle animazioni sono `infinite`.
+
+`Scroll navigation` è stata spezzata anche lei: lo sticky header è risposta (0,25s), il
+back-to-top è uscita (1s, jQuery swing).
+
+## 14.4 La miniatura di easing scende sulla scheda
+
+Su un gruppo per regime una curva sola sarebbe sbagliata per costruzione — un regime attraversa
+più curve. Le miniature sono passate dalle intestazioni alle **15 schede**, ognuna con la
+propria: `out-quart` il ripple, `linear` la progress bar, `ease` l'accordion (`.collapsing` non
+dichiara la curva, quindi prende il default), `ease-out` il modale (`bootstrap.css:5870`),
+**`swing`** il back-to-top — quest'ultima campionata nel tempo, perché è un coseno.
+
+## 14.5 Quello che la misura ha smentito, e la lezione
+
+Leggendo il CSS avevo concluso che le regole `nth-child` delle bolle **ridichiarano `animation`
+senza durata**, e che la shorthand la rimette a `0s` — cioè che sei span su dieci **non si
+animano affatto**. Aritmetica giusta, conclusione falsa: il DOM dice che le durate ci sono, e
+sono **per span**.
+
+| span | 1 | 2 | 3 | 4 | 5 | 6 | 7-10 |
+|---|---|---|---|---|---|---|---|
+| durata | 25s | **12s** | **20s** | **18s** | **12s** | **15s** | 25s |
+| delay | 3s | 2s | 4s | 2s | 4s | 3s | 0s |
+
+Il gruppo `-02`/`-03` (le particelle) è invece omogeneo: **tutti gli span a 25s**, delay
+`0·2·4·0·0·3·7·15·2·0`. Da lì esce il numero che serviva: il ciclo completo del gruppo è
+**25 + 15 = 40s**, non 60 — ed è per questo che la coorte Ambiente ora vale 40.
+
+> **Un `grep` sulle shorthand non legge la cascata.** La regola sta in una dichiarazione
+> `animation-duration` separata che il mio pattern non catturava, e la conclusione «sei span
+> fermi» era abbastanza clamorosa da meritare una misura invece di una riga di rapporto.
+> ⚠ E la sonda ovvia non serviva: `sonda_dom.mjs` **inietta `animation: none !important`** per
+> congelare la pagina prima di misurare, quindi rispondeva `animationName: none` su tutto.
+> *Uno strumento che spegne la quantità che vuoi misurare non dà un dato sbagliato: ne dà uno
+> vuoto, che si legge come una conferma.*
+
+## 14.6 L'API dei keyframe, ricavata dagli errori
+
+Non è nell'indice; il messaggio di validazione la elenca per intero.
+
+```
+node.applyManualKeyframeTrack(campo, { keyframes: [...] })
+
+campo = { type: 'PROPERTY', name: <enum> }
+        enum: CORNER_RADIUS · STROKE_WEIGHT · STACK_SPACING · STACK_PADDING_{LEFT,TOP,RIGHT,BOTTOM}
+              WIDTH · HEIGHT · RECTANGLE_{TOP_LEFT,TOP_RIGHT,BOTTOM_LEFT,BOTTOM_RIGHT}_CORNER_RADIUS
+              BORDER_{TOP,BOTTOM,LEFT,RIGHT}_WEIGHT · STACK_COUNTER_SPACING · OPACITY
+              GRID_ROW_GAP · GRID_COLUMN_GAP · TRANSLATION_{X,Y,XY} · ROTATION
+              SCALE_{X,Y,XY} · PATH_TRIM_{START,END}
+campo = { type: 'INDEXED_ITEM', collection: 'fills'|'effects', index: N }   ← i colori
+```
+
+`node.timelines` → `[{id, duration}]`, **una sola**, quella del frame di gruppo che lo contiene;
+`node.setTimelineDuration(id, s)` la cambia. `manualKeyframeTracks` è chiavato **per proprietà**
+(e per `fills` ha un secondo livello per indice di vernice) — non per timeline, che è la ragione
+per cui `Object.values(...).length` su di esso legge zero sulle tracce di colore.
+
+> **Due controlli positivi hanno reso sicura tutta la ristrutturazione, e costano due chiamate.**
+> I keyframe sopravvivono a un cambio di gruppo (cambia solo l'id della timeline) e a `clone()`
+> — verificato spostando e clonando una scheda vera, rileggendo la firma e rimettendo a posto.
+> Senza, avrei progettato attorno a un limite immaginario o rotto quindici schede.
+
+> **Un clamp che «porta dentro» una pista la appiattisce.** Tagliando le particelle a 28s, 16
+> piste restavano con meno di due keyframe e le ho forzate a `[0, 28]`: così una si perde il
+> delay e il ciclo, e diventa una deriva lenta invece di un'animazione. Le ho ricostruite dai
+> **numeri del kit** (`[delay, delay+25]`), che è l'unica fonte che sapeva dove andavano.

@@ -6387,3 +6387,72 @@ un'altra curva. Dettaglio in
 
 Esito: nove su nove combaciano con la curva che dichiarano, scarto **0**. `ease-in-out` non è
 più la miniatura di nessun gruppo — resta nella tavola Easing, dove il kit la usa 18 volte.
+
+## La coorte di timeline è il GRUPPO, e quindi il raggruppamento governa i tempi (26/08)
+
+Tre rilievi dell'utente su Motion — il range da sistemare, `Progresso e tracking` che mostra due
+animazioni senza rapporto, e la scheda corta che aspetta la lunga prima di ripartire — hanno una
+causa comune: **la timeline appartiene al frame di gruppo**, quindi la durata la detta la scheda
+più lunga e il raggruppamento, che sembra editoriale, è tecnico. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §14.
+
+**Fatto**: i nove gruppi per famiglia UI diventano **tre per regime** — gli stessi che il blocco
+`Fondamenta — Durate` già dichiarava. Risposta (coorte 5,8s) · Ingresso e uscita (14s) ·
+Ambiente (40s). Il tempo morto peggiore passa da **32s a 2,2s**, e dove una scheda è più corta
+della coorte la sua sequenza **si ripete** invece di congelarsi — più fedele, perché nel kit
+quelle animazioni sono `infinite`. La miniatura di easing è scesa dal gruppo alla **scheda**: su
+un gruppo per regime una curva sola è sbagliata per costruzione.
+
+> **Il `range` non ha nessuna animazione resa nel kit.** La sola transizione dichiarata sul
+> pomello (`background-color, border-color, box-shadow 0,15s`) **non ha uno stato d'arrivo**:
+> `:active` rimette lo stesso `#0047bb`, `:hover` cambia solo il cursore, il `box-shadow` di
+> focus è **commentato** (`core.css:6378-6386`) e `border: 0`. La pista (`.form-range-track`) la
+> scrive il JS senza transizione. Quarta occorrenza della classe «transizione senza bersaglio»,
+> dopo `.panel-cards:hover`, `.picture-wrap` e le frecce dell'hero. Scheda rimossa.
+
+**Fatti del kit da non ri-derivare** — le bolle di Concept B, misurate sul DOM:
+
+| span | 1 | 2 | 3 | 4 | 5 | 6 | 7-10 |
+|---|---|---|---|---|---|---|---|
+| `-01` durata | 25s | **12s** | **20s** | **18s** | **12s** | **15s** | 25s |
+| `-01` delay | 3s | 2s | 4s | 2s | 4s | 3s | 0s |
+
+Il gruppo `-02`/`-03` (particelle, `animate-DownUp`) è omogeneo: **tutti a 25s**, delay
+`0·2·4·0·0·3·7·15·2·0`. Ciclo completo del gruppo **25 + 15 = 40s**. Il periodo comune di `-01`
+è invece lcm(25,12,20,18,15) = **900s**: *una durata di loop finita per un ambiente è una
+scelta, non un fatto*, e va dichiarata.
+
+> **Un grep sulle shorthand non legge la cascata, e la conclusione era clamorosa.** Dal CSS
+> avevo dedotto che le regole `nth-child` ridichiarano `animation` senza durata — la shorthand
+> la rimette a `0s` — quindi che sei span su dieci **non si animano affatto**. Falso: le durate
+> stanno in dichiarazioni `animation-duration` separate che il pattern non catturava.
+> ⚠ E la sonda ovvia non serviva: `sonda_dom.mjs` **inietta `animation: none !important`** per
+> congelare la pagina prima di misurare, e rispondeva `animationName: none` su tutto. *Uno
+> strumento che spegne la quantità che vuoi misurare non dà un dato sbagliato: ne dà uno vuoto,
+> che si legge come una conferma.*
+
+**L'API dei keyframe, ricavata dal messaggio di validazione** (non è nell'indice):
+
+```
+node.applyManualKeyframeTrack(campo, { keyframes: [{easing, value, timelinePosition}] })
+  campo = { type: 'PROPERTY', name: <enum> }
+     CORNER_RADIUS · STROKE_WEIGHT · STACK_SPACING · STACK_PADDING_{LEFT,TOP,RIGHT,BOTTOM} ·
+     WIDTH · HEIGHT · RECTANGLE_*_CORNER_RADIUS · BORDER_{TOP,BOTTOM,LEFT,RIGHT}_WEIGHT ·
+     STACK_COUNTER_SPACING · OPACITY · GRID_{ROW,COLUMN}_GAP · TRANSLATION_{X,Y,XY} ·
+     ROTATION · SCALE_{X,Y,XY} · PATH_TRIM_{START,END}
+  campo = { type: 'INDEXED_ITEM', collection: 'fills'|'effects', index: N }    ← i colori
+node.timelines → [{id, duration}]   ·   node.setTimelineDuration(id, secondi)
+```
+
+`manualKeyframeTracks` è chiavato **per proprietà**, e per `fills` ha un secondo livello per
+indice di vernice — non per timeline: per questo `Object.values(...)` su di esso legge zero
+sulle tracce di colore, e un censimento che si ferma lì dichiara «nessuna animazione».
+
+> **Due controlli positivi hanno reso sicura tutta la ristrutturazione, e costano due chiamate.**
+> I keyframe sopravvivono a un cambio di gruppo (cambia solo l'id della timeline) e a `clone()`
+> — verificato spostando e clonando una scheda vera, rileggendo la firma e rimettendo a posto.
+
+> **Un clamp che «porta dentro» una pista la appiattisce.** Tagliando le particelle a 28s, 16
+> piste restavano con meno di due keyframe e le ho forzate a `[0, 28]`: così si perde il delay e
+> il ciclo, e resta una deriva lenta al posto dell'animazione. Ricostruite dai **numeri del
+> kit** (`[delay, delay+25]`), che era l'unica fonte che sapesse dove andavano.
