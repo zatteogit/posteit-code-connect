@@ -247,7 +247,27 @@ Elenco dichiarato dei nomi esclusi dal predicato: **`Track`** (32), **`left`** (
 (3), e i nodi il cui nome dichiara gia' di essere uno spazio (`separator (spazio: 8 padding +
 8 banda)`).
 
-**Restano 145 gusci veri**, su 15 pagine: `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16,
-`vol-01` 15, `index` 12, `bacheca` 12, `profilo` 8, `form-01` 8, `form-02` 7, `gamma` 4,
-`landing` 4, `premium` 4, `documentale` 4, `glossario` 4, `cerca-risultati` 4,
-`form-esito-01` 3, `a02` 2.
+### Seconda meta' del giro: altri 44
+
+| pagina | gusci | esito |
+|---|---|---|
+| `cerca-risultati-luoghi` | 16 | quattro `.btn.btn-xs.btn-primary` «Dettaglio» per banda, **104** contro 103,69, costante alle quattro |
+| `bacheca-messaggio` | 16 | tre CTA icona `.btn-cta.btn-md` **52x52** (`036a-delete-m`, `076a-description-m`, `017a-file-download-m`) e «Scopri di piu'» **126/146** contro 125,97/145,97 |
+| `vol-01` | 12 | «Avanti» **85** contro 84,58, «Prosegui» **390/119** contro 390/118,19, «Salva e continua dopo» **390/249** contro 390/248,5 |
+
+⚠ Il conto di `vol-01` era **15** e i gusci veri sono **12**: gli altri tre erano `left`. Un
+totale di censimento invecchia appena si allunga l'elenco delle esclusioni — si ricensisce
+prima di aprire una pagina, non si riusa il numero della tabella.
+
+> **Una `componentKey` costava 15k token e adesso costa un `grep`.** L'unico modo che avevo di
+> risolvere il nome di un'icona era `search_design_system`, che accanto al componente
+> restituisce decine di variabili e stili non richiesti. La library espone tutto in una
+> chiamata REST (`GET /v1/files/:key/components`, **2932 componenti**): ora sta in
+> `scratchpad/ciclo-schermate/chiavi-icone.tsv` e si interroga con
+> `tools/gate/chiavi_icone.py <pezzo di nome>`. E' un **cache**, non una verita': chi non
+> trova un nome ricarica (`--rifai`), non conclude che l'icona non esista.
+
+**Restano 66 gusci veri**, su 13 pagine: `index` 12, `bacheca` 12, `profilo` 8, `form-01` 8,
+`form-02` 7, `gamma` 4, `landing` 4, `premium` 4, `documentale` 4, `glossario` 4,
+`cerca-risultati` 4, `form-esito-01` 3, `a02` 2 — al netto delle esclusioni dichiarate, che
+vanno ricontate pagina per pagina.
