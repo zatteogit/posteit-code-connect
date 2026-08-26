@@ -1418,3 +1418,58 @@ insieme all'unico valore del kit che la supera.
 
 > **Quando un fatto misurato contraddice una regola scritta, si scrive il fatto e si nomina
 > l'eccezione — non si aggiusta il numero per far tornare la frase.**
+
+---
+
+## §17 — Due bordi e due sovrapposizioni (26/08)
+
+Rilievo dell'utente, uno screenshot: il titolo `Risposta — la transizione fra due stati`
+scritto **sopra** le card del blocco `Durate`.
+
+**Il numero l'avevo già calcolato e l'ho archiviato.** Nel censimento dei blocchi fatto un'ora
+prima c'era scritto, riga per riga, `Fondamenta — Durate 993–1472` e
+`Risposta — … 1424–4995`: **48px di sovrapposizione**, e nel mio ragionamento la frase era
+«overlapping? … Let me not trust». Il gate di igiene di `CLAUDE.md` elenca al punto 4 *«zero
+sovrapposizioni fra fratelli»* — avevo la regola e avevo il numero, e non ho eseguito il
+controllo.
+
+Censimento completo dei gutter della sezione:
+
+| fra | gap |
+|---|---|
+| Motion instructions → Easing | 40 |
+| Easing → Durate | 40 |
+| **Durate → Risposta** | **−48** |
+| Risposta → Ingresso e uscita | 27 |
+| **Ingresso e uscita → Ambiente** | **−8** |
+| Ambiente → Dichiarato e non reso | 27 |
+
+Due sovrapposizioni e tre gutter diversi: i blocchi non erano impilati da una regola, erano
+stati **posati a mano** e le altezze sono cresciute sotto — `Risposta` quando ne ho riscritto
+la nota lunga, `Ingresso` quando la didascalia dell'hero si è allungata. Ri-impilati i sei
+blocchi di contenuto con gutter **40** uniforme (l'unico valore pulito già presente): gap
+`40 · 40 · 40 · 40 · 40`, **zero sovrapposizioni**.
+
+> **Un numero che contraddice un invariante non si spiega, si verifica.** «Overlapping?» seguito
+> da «non mi fido di questo conto» è la forma in cui un difetto misurato sopravvive: il costo di
+> guardare era una riga di aritmetica, il costo di non guardare è stato che l'ha visto l'utente.
+> *Un gate citato non è un gate eseguito* — questa volta non era nemmeno citato: era calcolato.
+
+> **E la causa non era la posa, era il modello.** Una SECTION non ha auto-layout, quindi la
+> colonna dei blocchi è una convenzione che nessuno applica: ogni volta che un blocco cresce, i
+> successivi vanno rispostati a mano. Finché resta così, il controllo dei gutter va rifatto
+> **dopo ogni scrittura che cambia un'altezza**, non a fine giro.
+
+### Il secondo difetto, che si vedeva nello stesso ritaglio
+
+Guardando la giunzione appena riparata: i tre blocchi **`Fondamenta —`** allineavano il titolo a
+**80** e i tre **regimi** a **104** — insieme al titolo della sezione, che è il bordo vero.
+Preesistente (`Easing` e `Durate` erano già così, e l'appendice l'ha ereditato clonando
+`Durate`), quindi nessuna misura di questo giro poteva trovarlo: due famiglie internamente
+coerenti, due bordi sinistri sulla stessa tavola.
+
+Portato il padding orizzontale dei tre `Fondamenta` da 40 a **64**: nove titoli su nove a 104,
+altezze invariate (468 · 479 · 429), nessun testo che va a capo diversamente.
+
+Corretto per strada il titolo del regime Ambiente, che diceva **«non finisce»** mentre il frame
+dichiara «non finisce mai».

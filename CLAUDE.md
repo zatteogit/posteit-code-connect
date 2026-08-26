@@ -6635,3 +6635,27 @@ CSS e JS che descrivono un movimento che il kit non rende mai.
 > ha nessuna transizione nel kit, quindi la scheda va via — ma la misura che lo dimostra va
 > scritta dove qualcuno la ritrovi, altrimenti la si riscopre costruendola una seconda volta.
 > È il motivo del blocco `Dichiarato e non reso`, e la sua prima voce.
+
+## Un numero che contraddice un invariante non si spiega, si verifica (26/08)
+
+Rilievo dell'utente su Motion: il titolo di un regime scritto **sopra** le card del blocco
+precedente. **Il numero l'avevo calcolato un'ora prima e archiviato**: il censimento dei
+blocchi diceva `Durate 993–1472` e `Risposta 1424–4995`, cioè **−48**, e il mio ragionamento
+era «overlapping? … non mi fido di questo conto». Il gate di igiene di questo file elenca al
+punto 4 *«zero sovrapposizioni fra fratelli»*: avevo la regola **e** il numero.
+
+Censite tutte le giunzioni: **due sovrapposizioni** (−48 e −8) e **tre gutter diversi**
+(40, 27, 27). I blocchi non erano impilati da una regola: erano posati a mano, e le altezze
+sono cresciute sotto quando ho riscritto due testi lunghi. Ri-impilati a gutter 40 uniforme.
+
+> **Una SECTION non ha auto-layout, quindi la colonna dei suoi blocchi è una convenzione che
+> nessuno applica.** Ogni scrittura che cambia un'altezza può aprire una sovrapposizione più
+> in basso, e non fallisce niente. Finché la sezione resta così, il controllo dei gutter va
+> rifatto **dopo ogni scrittura**, non a fine giro — ed è un conto di due righe:
+> `figli ordinati per y`, `gap = y[i] − fine[i−1]`, tutti uguali e positivi.
+
+> **Il secondo difetto si vedeva nello stesso ritaglio, ed era preesistente.** I tre blocchi
+> `Fondamenta —` allineavano il titolo a **80**, i tre regimi (e il titolo della sezione, che
+> è il bordo vero) a **104**. Due famiglie internamente coerenti, due bordi sinistri sulla
+> stessa tavola: nessuna misura *dentro* una famiglia poteva trovarlo. Padding orizzontale dei
+> `Fondamenta` da 40 a 64 → nove titoli su nove a 104, altezze invariate.
