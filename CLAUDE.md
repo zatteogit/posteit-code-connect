@@ -6456,3 +6456,29 @@ sulle tracce di colore, e un censimento che si ferma lì dichiara «nessuna anim
 > piste restavano con meno di due keyframe e le ho forzate a `[0, 28]`: così si perde il delay e
 > il ciclo, e resta una deriva lenta al posto dell'animazione. Ricostruite dai **numeri del
 > kit** (`[delay, delay+25]`), che era l'unica fonte che sapesse dove andavano.
+
+## Un nome che descrive un asse diverso da quello su cui hai partizionato (26/08)
+
+Rilievo dell'utente: *«secondo quale criterio il ripple non segue un gesto?»* Nessuno — il
+ripple parte da un **mouseup** (`poste-it.js:583`) e il back-to-top da uno **scroll** (`:89`),
+quindi «Ingresso e uscita — entra o esce da solo» era **falso per due schede su cinque**.
+L'errore non era nel raggruppamento ma nel nome, e nasceva dal blocco `Fondamenta — Durate`,
+dove quella frase era stata scritta un giro prima e da lì propagata.
+
+**La partizione regge; a separare i tre regimi non è chi li innesca ma quanto durano:**
+Risposta ≤0,6s, una **transizione fra due stati**, troppo breve per essere guardata e si ferma
+dove la lasci; Ingresso e uscita 0,5–4s, **keyframes a iterazione singola** che percorrono un
+arco intero e arrivano in fondo qualunque cosa succeda; Ambiente, cicli infiniti. L'innesco è
+**ortogonale**, e ora sta nelle didascalie delle schede, nella forma
+`che cosa lo innesca › meccanismo e durata › ancora nel kit`.
+
+> **Un nome che descrive un asse diverso da quello su cui hai partizionato è peggio di un nome
+> generico**: la partizione resta giusta, ma chi la legge ne deduce una regola falsa e la
+> applica al caso dopo. Non lo scopri rileggendo il nome — lo scopre qualcuno che chiede
+> «secondo quale criterio?» del caso che non ci sta.
+
+> **Una guardia sull'indicizzazione che rifiuta batte un `continue` che tira dritto.** La
+> passata sulle didascalie cercava la scheda per **testo del titolo** e non trovava le tre di
+> Ambiente («Intro B · background geometrico» contro la chiave «Intro B background»): con un
+> `if (!k) continue` avrei riscritto dodici schede su quindici lasciando tre didascalie vecchie
+> in mezzo alle nuove. Si indicizza per **nome di nodo**, con la guardia sul numero atteso.

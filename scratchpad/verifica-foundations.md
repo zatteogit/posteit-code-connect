@@ -1101,3 +1101,37 @@ per cui `Object.values(...).length` su di esso legge zero sulle tracce di colore
 > piste restavano con meno di due keyframe e le ho forzate a `[0, 28]`: così una si perde il
 > delay e il ciclo, e diventa una deriva lenta invece di un'animazione. Le ho ricostruite dai
 > **numeri del kit** (`[delay, delay+25]`), che è l'unica fonte che sapeva dove andavano.
+
+## 14.7 Correzione, subito dopo: i regimi erano nominati sull'asse sbagliato
+
+Rilievo dell'utente: *«secondo quale criterio il ripple non segue un gesto?»* Nessuno — il
+ripple parte da un **mouseup** (`poste-it.js:583`), e il back-to-top da uno **scroll**
+(`:89`). Quindi «entra o esce da solo» era **falso per due schede su cinque**, e l'errore non
+nasceva dal raggruppamento: nasceva dal blocco `Fondamenta — Durate`, dove quella frase l'avevo
+scritta io nel giro precedente e da lì l'ho propagata nei nomi dei gruppi.
+
+**La partizione è giusta, il nome no.** Quello che separa davvero i tre gruppi non è *chi* li
+innesca — è quanto durano, e cosa questo fa alla percezione:
+
+| | | |
+|---|---|---|
+| **Risposta** | ≤ 0,6s, transizione fra due stati | troppo breve per essere guardata: si legge come la conseguenza di ciò che è appena successo, e si ferma dove la lasci |
+| **Ingresso e uscita** | 0,5 – 4s, keyframes a iterazione singola | abbastanza lunga da seguirla con l'occhio, e **percorre un arco intero**: una volta partita arriva in fondo |
+| **Ambiente** | cicli infiniti | non finisce |
+
+L'innesco è **ortogonale** e va detto, perché è l'informazione che il nome del gruppo non porta
+più. Le quindici didascalie hanno ora la forma **`che cosa lo innesca › meccanismo e durata ›
+ancora nel kit`** — «Click, sul mouseup», «Lo scroll oltre la soglia», «Il caricamento della
+pagina», «Niente: parte al caricamento e non finisce».
+
+> **Un nome che descrive un asse diverso da quello su cui hai partizionato è peggio di un nome
+> generico**: la partizione regge, ma chi la legge deduce una regola falsa e la applica al caso
+> successivo. E il modo di scoprirlo non è rileggere il nome — è che qualcuno chieda «secondo
+> quale criterio?» del caso che non ci sta.
+
+> **La guardia sull'indicizzazione ha rifiutato invece di scrivere a metà.** La prima passata
+> sulle didascalie cercava la scheda per **testo del titolo** e non trovava le tre di Ambiente
+> («Intro B · background geometrico» contro la chiave «Intro B background»): con un `if (!k)
+> continue` avrei riscritto dodici schede su quindici e lasciato tre didascalie vecchie in
+> mezzo alle nuove. Indicizzate per **nome di nodo**, che è stabile, con la guardia sul numero
+> atteso.
