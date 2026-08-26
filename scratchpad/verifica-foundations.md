@@ -1700,3 +1700,85 @@ invece che persi, perché oltre la durata la traccia si tronca in silenzio.
 Cancello finale: gutter `40×5`, un bordo solo a 104, **zero** keyframe oltre la durata (ultimo
 esattamente su 14 · 40 · 5,8), **zero** ritorni lenti, **zero** scatti visibili, **zero** stati
 a riposo disallineati.
+
+---
+
+## §20 — I sei commenti aperti su Foundations (26/08)
+
+Letti dalla REST (`GET /v1/files/:key/comments`, l'unico posto dove stanno: né il Plugin API né
+gli strumenti MCP li espongono — verificato, `fetch` non esiste nel sandbox del plugin e
+`figma` non ha nessuna chiave di commenti). **475 commenti, 362 radici, 77 aperte**; proiettando
+i pin sui nodi, **sei** cadono su Foundations, tutte del 26/08.
+
+### 1 · Color — «mettiamolo a parte» (campione `focus` nella rampa arancione)
+
+`color/orange/focus` = **`#E47701`**, l'anello di focus del kit (`outline: 3px solid`,
+`core.css:1367`). Non è un gradino di una scala: è un valore singolo con un ruolo proprio, e
+stava fra il 95 e il 20 della rampa. Nuova riga **`Ramp — Fuori scala`** dopo Navy.
+
+⚠ Stessa forma, non segnalata: **`Ramp — White`** mescola il numerico `100` con
+`overlay-80`/`overlay-90`.
+
+### 2 · Color — «il purple non mi sembra sia usato nel kit… se confermi, lo togliamo»
+
+**Confermato, e tolto.** Censimento su **tutto** il kit (CSS, markup, JS, SVG — non solo i
+fogli di stile, perché i fondi di Concept B sono gradienti dentro asset): `#9200DC` **non
+compare mai**. Gli unici viola del kit sono tre, tutti **editoriali**: `#161684` dentro
+l'illustrazione `ico-cloud-raccomandata`, e `#7f00d9`/`#580097`, i due stop di
+`bg-gradient-7f00d9-580097.svg` (fondo PosteMobile) — e i gradienti sono già un'esclusione
+dichiarata di questa tavola.
+
+E il ruolo che lo consumava modellava una cosa che il kit non ha: **`::selection` è un FONDO
+`#EEDC00` con testo `#1A1C1E`** (`core.css:649-657`), non un bordo. Rimossi il primitivo
+`color/purple/30`, il semantico `color/accessibility/border/selection` e le due righe: zero
+consumatori fuori da questa tavola (gli unici due legami erano i campioni che li documentavano).
+
+⚠ **Aperta, e non costruita di mia iniziativa**: il kit *ha* `::selection`, quindi un ruolo
+`color/accessibility/background/selection` → giallo sarebbe fedele. Decisione di chi possiede
+il sistema.
+
+### 3 e 6 · Radius e Stroke — «avvicinare queste label»
+
+Il badge `RESPONSIVE` finiva al bordo destro della riga, a ~700px dal valore che qualifica,
+perché la cella del valore era **`FILL`** e si mangiava lo spazio. Portata a **`HUG`**: il badge
+ora sta 12px dopo il valore. Tre righe in tutto (2 su Radius, 1 su Stroke) — l'inizio della
+colonna del valore non si muove, perché la colonna del nome è `FIXED 280`.
+
+### 4 · Spacing — «se questi non sono responsive perché sono nella sezione utility responsive?»
+
+Perché il blocco teneva **sette costanti e trentatré rampe sotto un titolo solo**, e il titolo
+diceva «responsive». Il blocco si chiama ora **`Utility`**, l'introduzione distingue i due
+gruppi, e le sette costanti hanno la loro etichetta di ruolo (`Costanti · lo stesso valore a
+ogni banda`) con la stessa forma che il blocco semantico usa già. Le rampe l'avevano già
+(`sotto-intestazione rampe`, con le colonne XS/SM/MD/LG): l'etichetta che avevo aggiunto lì era
+un doppione, ed è stata tolta.
+
+### 5 · Spacing — il check, e la mediazione da dichiarare
+
+**Check**: **18 token semantici** `spacing/(padding|gap)/*` più `spacing/margin`, e **tutti
+hanno consumatori** — nessuno morto, nessuno sulla tavola che il file non usi. `spacing/margin`
+da solo ha **1270** legami di nodo.
+
+**Mediazione**, ora scritta nell'introduzione del blocco: *il kit ha `padding` e `margin`, Figma
+ha `padding` e `gap`, e non si corrispondono uno a uno.* Il padding passa diretto; il `gap` di
+Figma **in CSS non esiste** (nel kit la distanza fra elementi in fila è un `margin` del figlio o
+il gutter della griglia); il `margin` del kit **in Figma non esiste** e diventa padding del
+contenitore **oppure** gap della riga — e la scelta ha una regola, non è di gusto: **se il nodo
+che emette il margine dipinge, il padding cadrebbe dentro la vernice**, quindi il portatore è il
+padding del nodo adiacente. Più il fatto che due margini adiacenti in CSS **collassano** e in
+auto-layout **si sommano**: dove il kit li fa collassare si scrive `max(a,b)`, non `a+b`.
+
+> **Un commento che chiede «confermi?» chiede una misura, non un'opinione** — e la misura va
+> fatta col perimetro giusto. Il grep sui soli CSS diceva «zero viola in tutto il kit», ed era
+> una risposta sbagliata data con sicurezza: i viola ci sono, in tre asset. La risposta giusta
+> non è «non c'è», è **«c'è in tre punti, tutti editoriali, e nessuno è un colore di UI»** —
+> che porta alla stessa conclusione ma la regge.
+
+> **Un pin non dice di cosa parla.** `client_meta` dà un `node_id` (quasi sempre il frame di
+> sezione) e un `node_offset`: si proietta il punto e si prende **il nodo più piccolo che lo
+> contiene**. Su sei commenti, sei bersagli diversi da quello pinnato.
+
+⚠ **E il file ha più di un autore.** La prima riga `Ramp — Fuori scala` è stata creata,
+verificata nel log della scrittura, e alla rilettura in chiamata pulita **non esisteva più** —
+insieme al campione che ci avevo spostato dentro. Ricostruita in una chiamata sua e riletta in
+un'altra. *Una scrittura confermata dal proprio log non è una scrittura verificata.*

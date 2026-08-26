@@ -6777,3 +6777,44 @@ spegnimento**, scatto di 1ms a riposo, piatto fino alla comparsa successiva.
 
 ⚠ Chiudendo i gesti appesi due keyframe sono finiti a **14,001** su un gruppo che dura 14:
 riportati dentro invece che persi, perché **oltre la durata la traccia si tronca in silenzio**.
+
+## I sei commenti aperti su Foundations (26/08)
+
+Letti dalla REST — l'unico posto dove stanno, e ora è **verificato** e non solo tramandato:
+nel sandbox del plugin `fetch` **non esiste** e `figma` non ha nessuna chiave di commenti o
+annotazioni; nessuno strumento MCP li espone. Serve `FIGMA_TOKEN`. Stato: **475 commenti, 362
+radici, 77 aperte**, di cui **sei** su Foundations. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §20.
+
+**Fatti del kit da non ri-derivare.** `::selection` è un **fondo `#EEDC00`** con testo
+`#1A1C1E` (`core.css:649-657`): il kit **non ha nessun bordo di selezione**. I soli viola di
+tutto il kit sono tre e **tutti editoriali**: `#161684` dentro `ico-cloud-raccomandata.svg`, e
+`#7f00d9`/`#580097`, i due stop di `bg-gradient-7f00d9-580097.svg` (fondo PosteMobile);
+**`#9200DC` non compare mai**. `color/orange/focus` = `#E47701` è l'anello di focus
+(`core.css:1367`), cioè un valore singolo con un ruolo proprio, non un gradino di scala.
+
+> **Un commento che chiede «confermi?» chiede una misura, non un'opinione — e il perimetro
+> della misura decide la risposta.** Il grep sui soli CSS rispondeva «zero viola in tutto il
+> kit»: sbagliato, e detto con sicurezza. I viola ci sono, in tre asset. La risposta che regge
+> non è «non c'è», è «c'è in tre punti, tutti editoriali, e nessuno è un colore di UI».
+
+> **Un pin di commento non dice di cosa parla.** `client_meta` dà un `node_id` — quasi sempre
+> il frame di sezione — più un `node_offset`: si proietta il punto e si prende **il nodo più
+> piccolo che lo contiene**. Su sei commenti, sei bersagli diversi da quello pinnato.
+
+> **Una cella `FILL` in una riga di documentazione spinge l'ultimo elemento al bordo.** Il badge
+> `RESPONSIVE` finiva a ~700px dal valore che qualifica: la cella del valore era `FILL` e si
+> mangiava lo spazio. `HUG` la rimette accanto, e la colonna non si sposta perché quella del
+> nome è `FIXED`.
+
+> **La mediazione fra i due sistemi di spaziatura va DICHIARATA, non lasciata al lettore.** Il
+> kit ha `padding` e `margin`, Figma ha `padding` e `gap`, e non si corrispondono uno a uno: il
+> `gap` di Figma in CSS non esiste, il `margin` del kit in Figma non esiste. Il margine diventa
+> padding del contenitore **oppure** gap della riga, e la regola è quella già pagata più volte
+> qui — **se il nodo che emette il margine dipinge, il padding cadrebbe dentro la vernice**.
+> Più: due margini adiacenti in CSS **collassano**, in auto-layout **si sommano**.
+
+⚠ **Il file ha più di un autore, e una scrittura confermata dal proprio log non è verificata.**
+La riga `Ramp — Fuori scala` è stata creata, il log l'ha confermata, e alla rilettura in
+chiamata pulita **non esisteva più** — col campione che ci avevo spostato dentro. Ricostruita e
+riletta in due chiamate separate.
