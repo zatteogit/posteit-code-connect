@@ -460,3 +460,74 @@ lì, così il prossimo censimento non le ri-accusa.
 - **Il cartiglio porta tre scuri vicini** (`text/default` nero 90%, `text/heading` #333,
   `text/strong` #1F1F1F): probabilmente uno è di troppo, ma collassarli cambia il disegno della
   tavola ed è una decisione di chi la disegna. Scritto nelle descrizioni.
+
+---
+
+# Motion riflette tutte le animazioni del kit? (26/08) — no, e il censimento dice quali
+
+Domanda dell'utente. Non l'avevo verificato: nel giro precedente avevo corretto le didascalie
+di ciò che c'era, mai censito il kit contro le schede. Fatto ora, e ha prodotto **una mia
+correzione da disfare**.
+
+## L'errore che avevo commesso io
+
+Avevo «corretto» la didascalia del carosello togliendo *«fadeInLeft 0.7s (campaign)»* perché
+`grep animation-fadeToRight` sul **markup** dava zero file. Quelle classi le aggiunge il **JS**
+al cambio slide:
+
+```
+poste-it.js:442-447   hero:      .abstract-wrap  → animation-fadeFromRight  (fadeOutLeft 700ms)
+                                 picture img     → animation-zooming        (zooming 500ms)
+poste-it.js:550-553   campagna:  .picture-wrap   → animation-fadeToRight    (fadeInLeft 700ms)
+                                                 → animation-fadeToLeft     (fadeInRight 700ms)
+```
+
+La didascalia originale era **vera** e io l'ho sostituita con una mezza verità. Ripristinata,
+insieme al «text slideOut» dell'hero che avevo tolto per la stessa ragione.
+
+> **La regola dell'ancora dice «CSS di base, CSS d'app, vendor, TUTTI i markup, JS, stringhe di
+> contenuto e stati dinamici», e io mi ero fermato al markup.** Un `grep` che torna a zero è una
+> prova solo se ha guardato dove la cosa può stare — e in questo kit le animazioni di carosello
+> stanno per definizione nel JS, perché dipendono da quale slide entra. *Un «non esiste»
+> ottenuto con uno strumento che non poteva trovarlo non è una prova*, ed è la terza volta che
+> questo progetto lo paga.
+
+## Il censimento
+
+Lato kit: **23 `@keyframes`** in `core.css` + 13 `transition` + le animazioni guidate dal JS
+(slick, jQuery, collapse, scroll). Lato Figma: **10 timeline, 111 nodi animati**, e i nodi
+portano l'ancora nel nome (`span:nth-child(4) · animate-move-04 · triangle`,
+`Outgoing text · fadeOutLeft`, `.collapsing · animated height`, `enlargeWidth · 4s`,
+`Vertical step 2 · active blink`).
+
+**Coperte — 20 meccanismi su 20 fra quelli che il kit rende davvero**: `pulse` del ripple;
+`animate-move-01…07` + `animate-opacity` + `animate-radius` (25s, e le schede modellano anche
+i **quattro span che cadono sulla regola base e si sovrappongono**); `animate-DownUp`;
+`fadeOutLeft` e `zooming` dell'hero; `fadeInLeft`/`fadeInRight` di campaign-alfa; `fadeIn 4s`
+del `picture-pattern`; slick 1000/500/8000; `.side-offcanvas` 0,4s; `.modal.fade` e il
+backdrop; `.collapsing` 0,35s; il lazy loading; floating label, toggle e range; `.progress-bar`
+0,1s; `enlargeWidth`; `blink` dello step attivo; sticky header 0,25s; back-to-top; `.fade` del
+popover; lo scorrimento dei tab.
+
+**Non coperte — 5, tutte vive nel kit:**
+
+| meccanismo | dove | perché conta |
+|---|---|---|
+| `fadeInUp 1s ease-in-out` | `.animation-fadeInUp` — `cards-detailed-bg-03`, `content-hero-00` | è l'unica animazione **d'ingresso di un blocco** del kit |
+| hover della card | `.panel-cards { transition: all .25s }` (`core.css:9019`) | è l'interazione più frequente del sito |
+| zoom dell'immagine in hover | `.panel-cards .picture-wrap { all .25s }` (`:9094`) | coppia della precedente |
+| hover delle frecce dell'hero | `.hero-arrows .slick-prev-icon { all .5s }` (`:7144`) | mezzo secondo, la transizione più lenta del kit |
+| pannelli del menu che si sostituiscono | `.offcanvas-panel { .5s 0s }` (`:12443`) | il drawer c'è, il **drilldown fra i suoi livelli** no |
+
+**Assenti a ragione, ma non dichiarate**: `scrollDown`, `ScrollUp` (`.animation-ScrollDown/Up`:
+zero nel markup **e** zero nel JS), `animationPatternAbstract-01` (mai usata nemmeno nel CSS) e
+`progress-bar-stripes` (di Bootstrap). Sono **CSS morto**, e la tavola non deve rappresentarle —
+ma dovrebbe dirlo, come già fa per lo skeleton.
+
+**In Motion e non nel kit**: solo lo **skeleton**, già dichiarato proposta nel giro precedente.
+
+> **Il conto onesto è quindi: Motion copre tutto ciò che il kit rende, tranne gli stati di
+> HOVER.** Quattro delle cinque mancanti sono transizioni di hover, e la quinta è un'animazione
+> d'ingresso. Non è una lacuna casuale: è una **categoria** che manca — la tavola documenta il
+> movimento *autonomo* (caroselli, sfondi, caricamenti) e non quello *provocato dal puntatore*.
+> Detto così, diventa una decisione da prendere, non una lista da spuntare.
