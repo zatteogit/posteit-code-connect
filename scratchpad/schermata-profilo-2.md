@@ -90,9 +90,17 @@ Con `scostamento.py` a lg: `dx=-1 dy=-1` sulla testata (diff 11,01), `dx=0 dy=0`
 fra 5,04 e 14,01 sulle altre — antialiasing e sub-pixel, nessuno scostamento vero. Il link
 «Gestorum nominem →» ora è blu con la freccia blu su entrambi i lati.
 
-## ⚠ Resta da fare
+## La tavola, riscritta al secondo tentativo
 
-La **tavola STATO sul canvas non è stata riscritta**: il limite di chiamate Figma MCP è stato
-raggiunto a fine giro. `tools/gate/tavola_stato.py` è aggiornato (19 chiuse verificate), quindi
-la rigenerazione è un solo passo meccanico al prossimo giro — ma finché non è fatta i **due
-portatori dello stato divergono di una riga**, che è esattamente il difetto chiuso ieri.
+Il primo tentativo si è fermato sul **limite di chiamate Figma MCP**, raggiunto a fine giro.
+Ripreso poco dopo: gruppo di `profilo` da `🔄` a `✅`, quattro colonne riscritte (1484 = 53 × 28
+ciascuna, cioè nessuna è andata a capo) e gate di igiene della sezione `[80, 80, 80, 80]`.
+
+I due portatori dello stato tornano a concordare: **19 ✅ · 5 ✅⚠ · 25 ⬜ · 1 ✂**, che è anche
+il riepilogo di `tavola_stato.py`.
+
+> **Un limite di quota è una pausa, non un fallimento — a patto che la sorgente sia già
+> scritta.** `tavola_stato.py` era aggiornato prima che la quota finisse, quindi la
+> rigenerazione è stata un solo passo meccanico: il lavoro perso è stato zero. Se avessi tenuto
+> lo stato solo sul canvas, il giro si sarebbe interrotto a metà con i due portatori divergenti
+> e nessun modo di sapere quale avesse ragione.

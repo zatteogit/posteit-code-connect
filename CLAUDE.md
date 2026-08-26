@@ -6902,6 +6902,12 @@ padding **16/16** a xs e 24/24 da sm, `panel-heading` 72 (h3 30 + mb 8 + tag 24 
 senza coda.
 
 ⚠ **Il limite di chiamate Figma MCP si esaurisce**, e questo giro l'ha raggiunto alla fine: la
-tavola STATO sul canvas **non è stata riscritta** (`tavola_stato.py` sì, 19 chiuse verificate).
-Finché non lo è, i due portatori dello stato divergono di una riga — il difetto chiuso il giorno
-prima. È il primo passo del prossimo giro.
+tavola STATO è stata riscritta al **secondo tentativo**, poco dopo (gruppo di `profilo` da `🔄` a
+`✅`, quattro colonne a 1484, margini `[80,80,80,80]`). I due portatori concordano di nuovo:
+**19 ✅ · 5 ✅⚠ · 25 ⬜ · 1 ✂**.
+
+> **Un limite di quota è una pausa, non un fallimento — a patto che la sorgente sia già
+> scritta.** `tavola_stato.py` era aggiornato prima che la quota finisse, quindi la
+> rigenerazione è stata un solo passo meccanico e il lavoro perso è stato zero. Con lo stato
+> tenuto solo sul canvas, il giro si sarebbe interrotto a metà con i due portatori divergenti e
+> nessun modo di sapere quale avesse ragione.
