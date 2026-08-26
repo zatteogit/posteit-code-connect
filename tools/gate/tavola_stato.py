@@ -48,10 +48,16 @@ CHIUSE = {
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
     'myposte-index', 'gamma',
-    'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
+    'documentale', 'cerca-risultati', 'profilo',
     'cerca-mappa-risultati',
     'serv-online-spedizioni',
 }
+# `serv-online-pagamenti` richiusa il 26/08: Sigma 16,05 -> 0,05. Il `paddingTop` del
+# `.btn-container` dell'advantage portava solo l'utility (24) e non gli 8 del `.btn`: -8 a
+# md e lg, e tutto il resto della pagina scivolava con lui. Cancello visivo ESEGUITO
+# (15,71 / 9,01 / 8,40 / 6,12 %), e ha nominato il nero puro dei paragrafi — classe di
+# sistema richiusa su tutti i 200 frame (~310 TEXT legati a `color/text/default`, 16.574
+# TEXT censiti a residuo zero, +16 di movimento totale cioe' solo questa schermata).
 # `bacheca` richiusa il 26/08: Sigma 252,48 -> 0,48. L'hero portava un bottone che il kit
 # non ha (52 + 32 di gap = gli 84 esatti che mancavano a sm, md e lg), gia' spento sui due
 # fratelli e rimasto acceso solo lui. Cancello visivo ESEGUITO (12,09 / 7,64 / 7,62 /

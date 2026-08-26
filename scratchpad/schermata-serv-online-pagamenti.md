@@ -306,3 +306,67 @@ nessun `min-height` — ed è il motivo per cui a xs il difetto valeva 8×0,55 e
 > del mio affiancamento — e «manca la sottolineatura blu di `Privati`»: campionata, è
 > `(0, 71, 187)` a y 41·42·43 **in entrambi**. Il confronto visivo serve a scegliere dove
 > misurare, mai a emettere il verdetto.
+
+---
+
+## Riapertura e richiusura (26/08) — Σ 16,05 → 0,05
+
+Delta `+0,05 / +0 / **-8** / **-8**`: due bande esatte e due corte dello stesso numero.
+
+La scomposizione lo ha ridotto a una causa in due passi. Confrontando le **y** dei quattro
+blocchi (che è il confronto non ambiguo, perché Figma ripiega il margine fra blocchi nel
+`paddingBottom` del precedente):
+
+| banda | abstract | content-main | campagna | accordion |
+|---|---|---|---|---|
+| xs · sm | 96 / 108 ✔ | 718 / 490 ✔ | ✔ | ✔ |
+| md | 108 ✔ | **513** (kit 521) | **1264** (1272) | **1691** (1699) |
+| lg | 108 ✔ | **509** (517) | **1194** (1202) | **1621** (1629) |
+
+Tutto scivola di 8 a partire dal primo blocco: **l'hero è 8 corto a md e lg** (405/401
+contro 413/409) e nient'altro diverge.
+
+Dentro l'hero, il `.btn-container` dell'`.abstract-advantage`. Misure dal DOM:
+
+| banda | `margin-top` del container | altezza del container | colonna |
+|---|---|---|---|
+| xs | 16 | 52 | 52 (+ mt 16 + mb 8 fuori) |
+| sm | 16 | 52 | 68 |
+| md · lg | **24** | **68** | **92** |
+
+Il container è 52 a xs·sm e 68 da md perché il `.btn` è 36 e poi 52
+(`component/button/group/responsive-size`), più i suoi 8+8 di margine. In Figma il
+`paddingTop` di quel nodo porta **il margine dell'utility più gli 8 del `.btn`**: 16+8 = 24
+a xs·sm (giusto) e 24+8 = **32** da md, dove c'era 24. Corretto sulle due istanze: +8 a md
+e lg, e la pagina chiude a **4020,3945 · 2978 · 3066 · 2954** contro il kit
+4020,3438 · 2978 · 3066 · 2954.
+
+## Il cancello visivo, e il nero puro che restava
+
+Diff a blocchi 8×8 **15,71 / 9,01 / 8,40 / 6,12 %**. L'unica differenza non-rasterizzazione
+trovata affiancando a scala 1: il corpo dei paragrafi era **`#000000` puro** dove il kit
+rende `#1A1C1E`. Campionato sui due PNG: kit `(26,28,30)`, Figma `(0,0,0)`.
+
+È la classe già chiusa in blocco il 20/08 su 617 TEXT, e ne erano rimasti. Rifatto il
+censimento su **tutti i 200 frame**: ~310 nodi con un `fills` SOLID nero **non legato**, su
+20 schermate. Legati tutti a `color/text/default` (alias di `color/black/10` = `#1A1C1E`),
+con la guardia «un solo paint, SOLID, visibile, non legato».
+
+Verifica finale: **16.574 TEXT su 200 frame, zero residui**, e il totale delle 200 altezze
+si è mosso di **+16 esatti** — cioè i soli due `+8` di questa schermata. *Un colore non
+impagina*, quindi la passata è per costruzione invisibile al cancello numerico: è l'unico
+motivo per cui era sopravvissuta.
+
+⚠ **Trappola API ripagata**: una lista di nodi raccolta prima delle scritture si invalida —
+scrivere `fills` dentro un'istanza annidata rigenera gli id dei fratelli, e il nodo raccolto
+non risponde più nemmeno a `.name`. La forma che regge è **raccogliere gli id, poi
+ri-risolvere con `getNodeByIdAsync` immediatamente prima di ogni scrittura** e ri-verificare
+il predicato. E una `use_figma` andata in timeout **aveva applicato quasi tutto**: il modo di
+saperlo non è indovinare, è ri-censire.
+
+## Residui dichiarati
+
+- **+0,05 a xs**: float.
+- **Il marchio del piede** è il grigio dichiarato (logo deprecato, censura voluta).
+- **xs resta al 15,71 %**: banda da 414 e pagina da 4020, quasi tutta testo — ogni regione
+  in cima al diff ha il minimo a `dy=+1`, cioè rasterizzazione.

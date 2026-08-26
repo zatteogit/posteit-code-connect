@@ -6501,3 +6501,46 @@ Fatti del kit da non ri-derivare: `.pagination-wrap` è `text-align: start` e la
 al bordo del contenuto (`x = 24 · 42 · 97`) — **non centrata**; le icone dei `.btn-link`
 della barra strumenti sono **in coda** con `ms-1` (4px); `#content-abstract` di `bacheca`
 contiene **solo** la riga del breadcrumb e quella del titolo.
+
+## Un padding che porta un margine solo su due (26/08, `serv-online-pagamenti` chiusa a Σ 0,05)
+
+Delta `+0,05 / +0 / −8 / −8`, e il confronto delle **y** dei quattro blocchi lo riduce a una
+causa in un passo: a md e lg tutto scivola di 8 **a partire dal primo blocco**, cioè l'hero è
+8 corto e nient'altro diverge. Dettaglio in
+[`scratchpad/schermata-serv-online-pagamenti.md`](scratchpad/schermata-serv-online-pagamenti.md).
+
+> **Il `paddingTop` di un `.btn-container` porta DUE margini, e uno dei due è responsive.**
+> Sono l'utility del contenitore *più* il `margin-top: 8` del `.btn`. Qui il DOM dà
+> `margin-top` **16 a xs·sm e 24 da md**, quindi il portatore vale 24 · 24 · **32 · 32**;
+> Figma ne aveva 24 a tutte e quattro, cioè giusto dove i due addendi facevano 24 per caso e
+> sbagliato dove l'utility sale. *Un letterale per banda esprime qualunque rampa e non ha
+> nessun cancello: il controllo è il join kit ⇄ Figma banda per banda.* (E l'altezza del
+> container segue il `.btn`: 52 a xs·sm e **68** da md, perché il bottone passa da 36 a 52.)
+
+> **Confronta le `y`, non le altezze, quando i due lati mettono i margini in posti diversi.**
+> Figma ripiega il margine fra due blocchi nel `paddingBottom` del precedente, quindi le
+> altezze di blocco non sono confrontabili; le `y` sì, e nominano subito **quale** blocco
+> introduce lo scarto.
+
+### Il nero puro del testo: la classe si richiude su tutti i 200 frame
+
+Il cancello visivo ha trovato una sola differenza non-rasterizzazione, e non era di questa
+schermata: il corpo dei paragrafi rendeva **`#000000` puro** dove il kit dà `#1A1C1E`
+(campionato sui due PNG: `(26,28,30)` contro `(0,0,0)`). È la classe già chiusa in blocco il
+20/08 su 617 TEXT — ne erano rimasti, e il censimento rifatto su tutti i 200 frame ne ha
+trovati **~310 su 20 schermate**. Legati a `color/text/default` (alias di `color/black/10`),
+con la guardia «un solo paint, SOLID, visibile, **non legato**».
+
+- Verifica: **16.574 TEXT su 200 frame, zero residui**, e il totale delle 200 altezze si è
+  mosso di **+16 esatti**, cioè i soli due `+8` di questa schermata. *Un colore non impagina*
+  — ed è per questo che la classe sopravvive a ogni cancello numerico e ricompare.
+
+> ⚠ **Una lista di nodi raccolta prima delle scritture si invalida anche scrivendo `fills`.**
+> Scrivere dentro un'istanza annidata rigenera gli id dei fratelli, e il nodo raccolto non
+> risponde più nemmeno a `.name` — l'errore arriva dal `catch` che prova a stamparne il nome.
+> La forma che regge è **raccogliere gli id, poi ri-risolvere con `getNodeByIdAsync`
+> immediatamente prima di ogni scrittura**, ri-verificando il predicato.
+
+> ⚠ **E una `use_figma` andata in timeout aveva applicato quasi tutto**: dei ~150 bersagli
+> della sua parte ne restavano 10. Il modo di saperlo non è indovinare né ri-eseguire alla
+> cieca — è **ri-censire**, che è anche ciò che rende sicura una passata idempotente.
