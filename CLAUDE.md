@@ -6482,3 +6482,11 @@ arco intero e arrivano in fondo qualunque cosa succeda; Ambiente, cicli infiniti
 > Ambiente («Intro B · background geometrico» contro la chiave «Intro B background»): con un
 > `if (!k) continue` avrei riscritto dodici schede su quindici lasciando tre didascalie vecchie
 > in mezzo alle nuove. Si indicizza per **nome di nodo**, con la guardia sul numero atteso.
+
+> **In un frame senza auto-layout una decorazione si posa a coordinate, e nessuno la ferma**
+> (26/08, le miniature di easing di Motion). Messa la miniatura a `x = 1008` con margine destro
+> 40 — simmetrico al sinistro, quindi «giusto» — senza guardare che il sottotitolo è largo 1000
+> da `x = 40`: **32px di sovrapposizione su tutte e quindici le schede**, visibile solo sulle
+> tre in cui il testo va a capo. Le stesse miniature dentro una riga auto-layout non avrebbero
+> potuto sovrapporsi a niente. Il controllo costa una riga — `testo.x + testo.width − mini.x` —
+> e va fatto **quando si posa**, non quando qualcuno lo vede.

@@ -1135,3 +1135,20 @@ pagina», «Niente: parte al caricamento e non finisce».
 > continue` avrei riscritto dodici schede su quindici e lasciato tre didascalie vecchie in
 > mezzo alle nuove. Indicizzate per **nome di nodo**, che è stabile, con la guardia sul numero
 > atteso.
+
+## 14.8 La miniatura copriva il sottotitolo
+
+Rilievo dell'utente. Le schede sono `layoutMode: NONE` con i figli posati in assoluto: ho messo
+la miniatura a `x = 1008` (64 di larghezza, margine destro 40, simmetrico al sinistro) senza
+guardare che il sottotitolo è largo **1000 da x = 40**, cioè arriva a 1040. **Sovrapposizione di
+32px su tutte e quindici**, e sulle tre schede il cui testo va a capo il difetto si vedeva.
+
+Sottotitoli portati a **944** = 1008 − 40 − 24 di gutter. Dopo: ogni sottotitolo finisce 24px
+prima della miniatura, e il distacco minimo dal contenuto sotto è **10px** (una sola scheda,
+`Transient feedback`, ha avuto bisogno di 12px di respiro in più).
+
+> **In un frame senza auto-layout una decorazione si posa a coordinate, e nessuno la ferma.**
+> Le stesse quindici miniature dentro una riga auto-layout non avrebbero potuto sovrapporsi a
+> niente: il difetto è la conseguenza diretta della scelta di tenere le schede in assoluto. Il
+> controllo che lo trova costa una riga — `testo.x + testo.width − miniatura.x` — e va fatto
+> **quando si posa**, non quando qualcuno lo vede.
