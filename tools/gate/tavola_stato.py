@@ -48,7 +48,7 @@ CHIUSE = {
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
     'myposte-index', 'gamma',
-    'documentale', 'cerca-risultati', 'profilo',
+    'documentale', 'profilo',
     'cerca-mappa-risultati',
 }
 # `serv-online-spedizioni` richiusa il 26/08: Sigma 192 -> 0,02. Le 8 CTA per banda delle
@@ -92,6 +92,20 @@ RIAPERTE_NUMERI = {
 # Sigma 0,06, `landing` e `premium` Sigma 0, `brand` Sigma 0,06, `form-privacy`
 # Sigma 0. Non tornano fra le ✅ piene: il cancello VISIVO non e' stato rieseguito
 # in quel giro, e ereditare un gate non e' eseguirlo — vanno in SENZA_GATE.
+# `cerca-risultati` richiusa il 26/08: Sigma 104 -> 0 (3839 · 2804 · 2970 · 2960, il kit al
+# pixel) E cancello visivo ESEGUITO alle quattro bande — 15,60 / 12,06 / 8,97 / 9,02 % ->
+# 14,40 / 9,08 / 6,57 / 6,02 %, con il checksum delle 200 altezze fermo a 555.640,8827
+# durante TUTTO il giro visivo. Prima di chiudere sono stati letti i commenti Figma sul
+# nodo (direttiva utente del 26/08): l'unico aperto — «img?», 21/08 — puntava alla cosa
+# giusta, e sotto c'erano tre difetti veri. Lo scostamento della foto e' un `left` del kit
+# (-10/-3/-6) che Figma risolveva con una centratura, giusta per caso solo sulla variante
+# non-stretch: ora e' `component/card/detailed/picture-shift`, per modo. La card senza
+# <picture> lascia nel kit i 200px vuoti A DESTRA (nuovo booleano `mostra-spazio` su
+# `detailed/bg-stretch`, default false). E il testo era centrato nella riga invece che
+# ancorato in alto. Il gate visivo ha poi trovato l'illustrazione del sondaggio scambiata
+# (era `Risparmia tempo`, il kit da' `ico-cloud-online`, ora nella page Asset), la card
+# «Elementum» con l'icona e la taglia sbagliate (`Icon size=large` esisteva gia'), due h2
+# non centrate a xs e il media-wizard a lg disallineato di 6px.
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:

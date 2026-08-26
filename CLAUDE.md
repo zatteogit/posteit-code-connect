@@ -6582,3 +6582,86 @@ il nome dice dove sta **l'immagine**, non il testo — `-right` mette
 destra. `pills-campaign-alfa-01` è `-left`, `-02` è `-right`. In Figma è la property
 `position` di `banner-campagna`, e l'istanza era `left` su tutte e quattro le bande: **una
 regione da 6047 blocchi** nel diff, e **zero pixel** di differenza in altezza.
+
+## Prima di chiudere una schermata si leggono i commenti aperti (26/08)
+
+Direttiva dell'utente. I commenti Figma non stanno nel Plugin API — solo nella REST — e ora
+c'è **`tools/gate/commenti.py`** (`--aperti`, `--nodi`, `--json`; il token si passa in
+ambiente, mai su file tracciato). Il pin dà `client_meta.node_id` + `node_offset`: per sapere
+di *cosa* parla si proietta il punto e si prende il nodo più piccolo che lo contiene.
+Stato al 26/08: **475 commenti**, 362 radici (**77 aperte**), 113 risposte.
+
+> **Una mia risposta di quattro giorni fa era già superata dalle regole del progetto.** Il
+> thread «img?» su `cerca-risultati` era stato chiuso con «è un buco di library dichiarato»;
+> la **cascata degli asset** del 19/08 dice che se non è in library ma è nella page `Asset` si
+> usa quella, e le schede c'erano. *Un thread aperto non è solo una domanda in sospeso: è una
+> voce da ri-misurare contro le regole di oggi* — e sotto ce n'erano tre difetti veri.
+
+## `cerca-risultati` chiusa a Σ 0 (26/08) — due meccanismi che davano lo stesso numero
+
+**3839 · 2804 · 2970 · 2960**, il kit al pixel; blocchi 8×8 **15,60 / 12,06 / 8,97 / 9,02 %
+→ 14,40 / 9,08 / 6,57 / 6,02 %**, col checksum delle 200 altezze **fermo a 555.640,8827
+durante tutto il giro visivo**. Dettaglio in
+[`scratchpad/schermata-cerca-risultati.md`](scratchpad/schermata-cerca-risultati.md).
+
+> **Due meccanismi che danno lo stesso numero su una variante non sono lo stesso
+> meccanismo.** Il kit sposta la foto delle detailed-bg con un `left` sul `<picture>` —
+> **−10 a sm** (`core.css:13807`), **−3 a md** (`:14100`), **−6 a lg** (`:14361`), 0 a xs, e
+> vale per *tutte* le card della famiglia. Figma lo otteneva con un vincolo **`CENTER`**: su
+> `scala=1` (immagine 310 in colonne 291·304·298) la centratura dà proprio −9,5 / −3 / −6,
+> cioè i valori del kit **per caso**; su `scala=stretch` (210 in 200) darebbe −5 e stava a 0.
+> Il carrier giusto è il valore che il CSS scrive, non quello che lo riproduce in un caso.
+
+> **`x` non è legabile a una variabile, quindi un offset per modo si converte in un padding —
+> e il padding non può essere negativo.** Si ancora la foto al valore **più negativo** (−10
+> costante) dentro un frame interno e si mette la differenza sul `paddingLeft` per modo
+> (`component/card/detailed/picture-shift` = 0 · 0 · 7 · 4). È la conversione già usata per le
+> posizioni di `hero/intro`, con in più la scelta della costante.
+> ⚠ Convertendo una variante a auto-layout il root passa a **HUG**: la colonna è cresciuta da
+> 200 a 210·217·214 con la geometria interna giusta. `primaryAxisSizingMode` e
+> `counterAxisSizingMode` a `FIXED` la rimettono.
+
+> **Spegnere un'immagine non è togliere la sua colonna, e il lato in cui lo spazio avanza
+> cambia.** `.panel-wrap-right` resta `calc(100% − 200px)` anche senza `<picture>` (518 · 738
+> · 938 misurati) **e il pannello è flex**: con un figlio solo il testo si piazza in testa e i
+> 200px avanzano **a destra**. Figma teneva la colonna vuota a sinistra e spingeva il testo di
+> 200px con l'altezza giusta — quindi nessun cancello numerico poteva vederlo. Figma non lega
+> un nodo alla **negazione** di un BOOLEAN: servono due property (`col-picture.visible` su
+> `mostra-immagine`, un `col-spazio` di 200 dopo il pannello su un **`mostra-spazio`** nuovo,
+> default `false` così nessun consumatore con immagine si muove).
+
+> ⚠ **`resetOverrides()` dopo uno `swapComponent` su un'istanza annidata ANNULLA lo swap**:
+> lo swap *è* un override. La prima passata sull'illustrazione del sondaggio è tornata
+> indietro in silenzio, e la rilettura in call pulita diceva ancora la main vecchia. La
+> guardia che serve è rileggere `mainComponent` **in una seconda chiamata**, non nella stessa.
+
+Fatti del kit da non ri-derivare. `.panel-cards-default-icon.mode-right.mode-large`:
+`background-size: 80px`, `background-position: calc(100% − 16px) 16px` (24 da sm), padding
+`16px 112px 16px 16px` (24/112/24/24 da sm) — cioè **padding-right 16 + icona 80 + gutter
+16**, e in auto-layout si scrive così, non come 112 di padding. `.price-supvalue` ha
+`padding: 0 2px` a **tutte** le bande su questa pagina (l'azzeramento a xs·sm è di
+`.abstract-cart`, che qui non c'è). La `.h2.content-heading` nuda è **centrata a xs**
+(`core.css:12874`). Il `<picture>` di `.picture-wrap-left` è `position: absolute` e la sua
+colonna `overflow: hidden`, quindi l'immagine sborda e viene ritagliata: in Figma è un frame
+che ritaglia con dentro un nodo più grande.
+
+> **Il gate visivo ha trovato l'ennesimo asset «vero ma di un'altra cosa»**: l'illustrazione
+> del sondaggio era `Risparmia tempo Copy` — remota, pubblicata, non ghost — dove il kit dà
+> `ico-cloud-online@2x`. Il 16/08 quell'asset non era in library e si era messo un segnaposto
+> dichiarato; oggi è nella page `Asset`, quindi la cascata si chiude al **secondo** gradino.
+> *Una voce di segnalazione va ri-misurata prima di eseguirla: il gradino della cascata che
+> risponde può essere cambiato.*
+
+> **E la variante che serviva esisteva già.** La card «Elementum» aveva l'icona sbagliata *e*
+> la taglia sbagliata (`Icon size=default`, 64): il set `simple/icon` porta da sempre
+> `Icon size=large` con la colonna a 80 e il testo a 560, cioè esattamente il `mode-large` del
+> kit. Dopo: pannello **388×258 · 718×202 · 938×178 · 1138×178** e testo
+> **260 · 582 · 802 · 1002**, alla cifra. ⚠ `setProperties` che cambia una VARIANTE azzera le
+> property di testo: variante in una chiamata, testi e icona nella successiva.
+
+**Residuo dichiarato**: a sm la riga prezzo/CTA è divisa **50/50** dove il kit dà `col-sm-3` +
+`col-sm-4` (149,5 e 207,3 con 24 di gutter), quindi i bottoni partono 18px più a destra. Figma
+divide lo spazio libero fra i figli `FILL` in parti **uguali**, le proporzioni non sono
+esprimibili, e `minWidth`/`maxWidth`/`resize()` non si scrivono dentro un'istanza: il carrier
+è una variabile per modo sulla main di `detailed/bg`, che ha **44 istanze**. È un giro di
+famiglia, non di schermata.

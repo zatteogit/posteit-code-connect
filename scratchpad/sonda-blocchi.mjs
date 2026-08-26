@@ -18,6 +18,7 @@ for (const w of LARG) {
   const pg = await b.newPage({ viewport: { width: w, height: 1000 }, deviceScaleFactor: 1 });
   await preparaPagina(pg);
   if (process.env.SEL) await pg.addInitScript(`window.__SEL=${JSON.stringify(process.env.SEL)}`);
+  if (process.env.DEEP) await pg.addInitScript(`window.__DEEP=${Number(process.env.DEEP)}`);
   await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 });
   const r = await pg.evaluate(() => {
     const main = document.querySelector('main');
@@ -39,7 +40,7 @@ for (const w of LARG) {
         dett.push({ id: c.id || '', cls: String(c.className).slice(0, 44), tag: c.tagName,
           d, h: +b.height.toFixed(2), y: +b.top.toFixed(2), mt: s.marginTop, mb: s.marginBottom,
           pt: s.paddingTop, pb: s.paddingBottom, disp: s.display });
-        if (d < 3) rec(c, d + 1); } })(root, 0); }
+        if (d < (window.__DEEP||3)) rec(c, d + 1); } })(root, 0); }
     return { doc: +fondo.toFixed(2), main: +mb.height.toFixed(2), mainY: +mb.top.toFixed(2), blocchi, dett };
   });
   out.push({ w, ...r });
