@@ -1,0 +1,301 @@
+# Verifica della page Foundations (26/08)
+
+Criterio adottato, su indicazione dell'utente: **è una page che parla di DESIGN**, quindi non
+si giudica col cancello di fedeltà al kit (parità di pixel con una schermata), ma con i tre
+criteri della documentazione:
+
+1. **è vera?** — ogni numero, nome e alias scritto sulla tavola corrisponde al token vivo;
+2. **è completa?** — copre tutto ciò che il sistema contiene;
+3. **può divergere?** — un campione che *lega* il proprio token non può mentire domani; uno
+   che lo *ricopia* mente al primo cambio di valore.
+
+Il kit è stato incrociato **solo dove la tavola fa un'affermazione sul codice**: griglia,
+container, elevazione, motion. Per tutto il resto la sorgente di verità sono le variabili e
+gli stili del file.
+
+Perimetro: page `Foundations` (2141:5002), 8 sezioni, **3.522 nodi**, 0 componenti, 0 istanze.
+
+---
+
+## 1. Che cosa è stato fatto — e regge
+
+La page è stata **rifatta da zero**: 8 sezioni larghe 1320, fila unica a `y=0`, gutter 80,
+sfondo bianco uniforme, zero materiale sciolto, template identico per tutte
+(`_Status` → `Divider` → `Content` → gruppi). Ordine di lettura: Color · Typography ·
+Breakpoint/Grid & Layout · Spacing · Radius · Stroke · Elevation · **Motion** (nuova).
+
+**Il layout della tavola è tokenizzato.** La collection privata `.Documentation` (27
+variabili) porta `section/padding/*`, `content/padding/*`, `content/gap`, `divider/padding`,
+`status/padding`, `swatch/corner-radius`, `tier/*`, `section/gap = 80`. È esattamente il
+livello che la skill chiama *«the template's own layout is a token layer»*, ed è fatto bene.
+
+**Color — i valori sono veri.** Verifica automatica su **112 righe** semantiche e tematiche,
+confrontando la resa del campione *e* la didascalia (`→ alias  #HEX`) col valore risolto del
+token: **2 sole divergenze**, entrambe sulle righe drop-shadow, dove il campione mostra
+legittimamente un'ombra invece di una tinta. Le 41 pastiglie primitive sono **tutte legate**
+al proprio token e le esadecimali scritte a mano coincidono una per una.
+Copertura semantica completa: neutral 12/12, text 4/4, display 16/16, interaction 34/34,
+feedback 27/27, info 10/10, accessibility 2/2, effect 2/2, elevation 4/4, Theme 13/13.
+
+**Typography — la rampa è esatta.** Risolti gli stili nei modi `xs`, `md` e `lg + pop` e
+confrontati con le didascalie: **corpo, interlinea e peso combaciano su tutte e 6 le
+intestazioni e tutti e 11 gli stili di testo**, compresi i tre che rampano col `pop`
+(`heading/extralarge` 28/42 → 36/44 → 48/56, `heading/medium` 24/36 → 28/42, `body/large`
+20/28 → 24/36). Anche il conteggio dichiarato è verificato: **63 stili `component/*`** su 81
+totali (81 = 63 + 7 heading + 11 body).
+
+**Spacing · Radius · Stroke — nomi e valori combaciano** con `.Primitives` e `Semantic`:
+scala 14 step `0·2·4·8·12·16·24·32·40·48·64·80·96·112`, i tre ruoli `padding`/`gap`/`margin`
+con gli alias giusti, `measure/3·10·11` al posto loro, 7 raggi + 4 semantici, 5 spessori + 3
+semantici. Le dichiarazioni di conteggio nei sottotitoli («14 step · 3 ruoli», «7 primitivi e
+4 token semantici», «5 primitivi e 3 token semantici») sono tutte vere.
+
+**Motion è costruita bene.** Non sono mockup: sono **animazioni keyframe native di Figma**
+(timeline cohort, 2,1 s in loop), e i nodi portano l'ancora nel nome —
+`.ripple · @keyframes pulse`. Il ripple riproduce il kit **fino alla curva**:
+`cubic-bezier(0.165, 0.84, 0.44, 1)`, opacità 0 → 0,6 → 0, scale 0 → 1,5, border-width 20 → 0
+(`core.css:712-753`, `poste-it.js:588`). Verificate vere anche: drawer 548 px e
+`transition: 0.4s` (`core.css:11997`, `:12011`), accordion 350 ms (`.collapsing` di
+Bootstrap), sticky header `all 0.25s` (`core.css:8393`), floating label `0.2s ease-out`
+(`:4865`), progress `width 0.1s linear` (`:6544`), slick `speed: 500` + `autoplaySpeed: 8000`
+(`poste-it.js:191-405`).
+
+---
+
+## 2. Il difetto di sistema: i campioni hanno smesso di legare il token
+
+`PIANO.md` registra, della Foundations precedente: *«**Ogni campione lega il proprio token** —
+le barre di Spacing hanno `width` legata, i quadrati di Radius i quattro raggi, le linee di
+Stroke lo `strokeTopWeight`, Elevation applica gli effect style veri. Un campionario con
+numeri scritti a mano è una bugia che aspetta di succedere; questo non può divergere.»*
+
+**Quella proprietà non c'è più.** Censimento dei legami per sezione (nodi con
+`boundVariables` non vuoto):
+
+| sezione | nodi | con legame | che cosa è legato |
+|---|---|---|---|
+| Spacing | 306 | 14 | solo il **layout della tavola** (padding di sezione, tipografia dei titoli) |
+| Radius | 117 | 15 | idem |
+| Stroke | 69 | 12 | idem |
+| Elevation | 73 | 16 | idem |
+
+Cioè: **nessuno dei campioni di Spacing, Radius, Stroke ed Elevation lega il token che
+documenta.** Le barre, i quadrati, le linee e le ombre sono geometria scritta a mano.
+
+In Color la situazione è a metà: legano le pastiglie **primitive** (41) e i ruoli di
+**superficie/sfondo** (46) e 4 Theme; **non** legano ~78 campioni — la rampa `Semantic —
+Neutral` (12, letterali accanto ai primitivi che invece legano), i quattro `Aa` di
+`Semantic — Testo`, 13 icone, 12 etichette, **20 bordi disegnati con uno stroke letterale**,
+4 ombre e 9 righe di Theme. La regolarità è precisa: **lega chi ha ruolo di fondo, non lega
+chi ha ruolo di testo, icona, bordo o ombra.**
+
+> **Oggi non si vede, ed è questo il punto.** Ho verificato i valori uno per uno e sono
+> giusti: la tavola è vera *adesso*. Il difetto non è un numero sbagliato, è che il numero
+> non è più *tenuto* da niente — e il costo si paga alla prima ribasatura di un token, in
+> silenzio, su una tavola che nessun cancello di questo progetto misura.
+
+**Elevation è il caso limite**: le tre card di livello portano una `DROP_SHADOW` **letterale**
+invece di applicare lo stile d'effetto `elevation/raised`, che esiste. Lo stesso vale per le
+tre card `SM/MD/LG` del blocco Responsive.
+
+---
+
+## 3. Il difetto di merito più grave: la tabella col-N è calcolata sul Bootstrap di serie
+
+La tavola «Larghezza Contenuto (col-N)» dichiara, per banda, `col-12` =
+**743 · 726 · 946 · 1146**.
+
+Il kit dà `.container` **744 · 964 · 1164** (`vendor/bootstrap/css/bootstrap.css:1584-1604`,
+padding 12+12), quindi contenuto **720 · 940 · 1140** — ed è esattamente ciò che portano le
+variabili `tech/grid/width/content/col-12` (743 a xs, poi 720 · 940 · 1140).
+
+I numeri della tavola vengono da un'altra parte:
+
+```
+750 − 24 = 726      970 − 24 = 946      1170 − 24 = 1146
+```
+
+**750 / 970 / 1170 sono i container di serie di Bootstrap 3**, non quelli di questo kit, che
+è custom. È lo stesso errore già pagato una volta sulla scala delle utility, e che `CLAUDE.md`
+descrive alla lettera: *«chi la verifica contro la doc di Bootstrap trova `-5` sbagliato di
+16px e apre una voce che non esiste»* — qui in versione speculare, verificato **contro la doc
+invece che contro il kit**.
+
+Sopra ci si somma un secondo errore, di famiglia. I valori per colonna sono
+`(N/12) × col-12`, cioè la divisione **con gutter** — la famiglia `container` —, presentata
+sotto l'intestazione «Larghezza **Contenuto**». Il contenuto vero è `container − 24`.
+
+| | tavola | `tech/grid/width/content/*` |
+|---|---|---|
+| xs col-1 · col-6 | 62 · 372 | **40 · 360** |
+| sm col-1 · col-6 · col-12 | 61 · 363 · 726 | **38 · 348 · 720** |
+| md col-1 · col-6 · col-12 | 79 · 473 · 946 | **56 · 458 · 940** |
+| lg col-1 · col-6 · col-12 | 96 · 573 · 1146 | **73 · 558 · 1140** |
+
+**27 celle su 28 divergono**; l'unica giusta è `xs col-12 = 743`, e lo è per coincidenza.
+
+⚠ È la tavola che un designer copia per dimensionare una colonna: è la voce da chiudere per
+prima.
+
+---
+
+## 4. Le altre affermazioni false, in ordine di peso
+
+### 4.1 Il numero di colonne: 4 / 6 / 12 / 12
+Il demo «Breakpoint & Griglia» disegna **4 colonne a xs e 6 a sm**. Bootstrap 3 ha **12
+colonne a ogni banda** — `.col-xs-1…12` esistono tutte — e la stessa tavola, dieci centimetri
+più sotto, elenca `col-12` a xs. Anche il sottotitolo della sezione dice «griglia a **12
+colonne**». Il 4/6/12/12 è `tech/grid/column-count/simplified`, che è una griglia di
+*prototipazione*, non quella del kit. Margin 12 e gutter 24 sono invece corretti
+(`tech/grid/margin` → `spacing/3-2`, `tech/grid/gutter-width` → `spacing/3`).
+
+### 4.2 `elevation/overlay` non esiste
+La tavola documenta un terzo livello — «Ombra più intensa: offset 0×3, blur 24. Per dialog,
+tooltip, popover» — mentre il proprio sottotitolo dice «**2** livelli semantici (flat,
+raised)». Nel file gli stili d'effetto sono due (`elevation/raised`, `elevation/responsive`) e
+i token semantici sono `elevation/flat/*` e `elevation/raised/*`: **`overlay` non c'è.**
+Nel kit non esiste **nessuna** ombra con blur 24: l'unica di produzione è
+`2px 2px 8px 8px rgba(0,0,0,.05)` (38 occorrenze), più `0px 1px 4px 0px rgba(0,0,0,.05)` e la
+`1px 1px 5px 0px rgba(50,50,50,.65)` del back-to-top.
+
+> Il livello è **mezzo costruito, e il file lo dice**: `effect/drop-shadow/offset-y/2` (3) e
+> `effect/drop-shadow/blur/2` (24) esistono in `.Primitives` e **non hanno nessun consumatore
+> semantico**. Sono le primitive dell'overlay. O si chiude il livello (semantici + stile
+> d'effetto + ancora nel kit), o si toglie la card e si ritirano le due primitive.
+
+### 4.3 Motion — le didascalie di gruppo schiacciano due meccanismi in un intervallo
+Le card sono fedeli; a divergere è la riga di riepilogo «Easing · Durata · Proprietà», che
+riporta l'intervallo di **uno** dei due meccanismi del gruppo. In tre casi su undici il valore
+vero cade **fuori** dall'intervallo dichiarato:
+
+| gruppo | dichiarato | misurato nel kit |
+|---|---|---|
+| Carousel | 400–500 ms | hero e campagna sono `fade: true, **speed: 1000**` (`poste-it.js:416`, `:537`); i 500 sono solo i caroselli di card |
+| Interazioni form | 150–200 ms | il toggle è `left **0.3s** ease` (`core.css:6002`); i 200 sono la floating label |
+| Navigazione a scroll | 200–300 ms | il back-to-top è `fadeIn(**1000**)` / `fadeOut('slow')` = 600 (`poste-it.js:89-102`); i 250 sono lo sticky header |
+
+Più tre attribuzioni da correggere:
+- «fadeInLeft 0.7s (campaign)» — `fadeInLeft 700ms` è l'utility `.animation-fadeToRight`
+  (`core.css:689`), non il carosello campagna, che è uno slick in **fade a 1000 ms**;
+- ripple «Easing: ease-out» — è `cubic-bezier(.165,.84,.44,1)`, e le proprietà animate sono
+  tre, non due: manca `border-width` (20 → 0), che è ciò che rende l'effetto un **anello**;
+- drawer «Easing: ease» — è `0.4s 0s **ease-out**`.
+
+⚠ E un fatto di sistema: **non esiste nessun token di motion nel file**. Nessuna variabile di
+durata o easing in nessuna collection. Motion è l'unica fondamenta documentata senza il
+proprio livello di token.
+
+### 4.4 I nomi con lo slash al posto del trattino
+La tavola Spacing scrive `spacing/1/4`, `spacing/1/2`, `spacing/3/2`; le variabili si chiamano
+`spacing/1-4`, `spacing/1-2`, `spacing/3-2`. In Figma lo slash è il separatore di cartella,
+quindi `spacing/1/4` **è un percorso diverso e non esiste**: chi lo cerca nel picker non trova
+niente. ~11 occorrenze fra scala primitiva e frecce dei semantici. Radius scrive invece
+`radius/0-5`, corretto — l'incoerenza è **dentro la stessa page**.
+
+---
+
+## 5. Buchi di copertura
+
+| dove | manca |
+|---|---|
+| Color, primitive | **19 su 60**: i 12 `color/gradient/bg-color-custom-0N/{from,to}`, `color/purple/30`, `color/orange/focus`, `color/transparent/{dark/1,dark/2,full/0}`, `color/white/overlay-{80,90}` |
+| Color, semantici | `color/list/check-surface`, `color/tile/details-surface` |
+| Color, stili | i **6 paint style** `component/hero/concept-b/bg-0N` (gli unici paint style del file, i gradienti di Concept B) |
+| Color, Theme | la collection ha **due modi** e la tavola mostra **una colonna**: light/dark non è confrontabile |
+| Typography | `heading/small-hover` (6 intestazioni documentate su 7) |
+| Spacing | l'intera famiglia **`utility/spacing/*`** — 7 costanti + 33 rampe responsive — mentre il sottotitolo promette «spacing responsive per componente … 4 breakpoint» |
+
+> Due delle primitive mancanti non sono neutre: **`color/orange/focus` e `color/purple/30`
+> sono i bersagli degli alias di `color/accessibility/border/{focus,selection}`**, che la
+> stessa tavola documenta due gruppi più sotto. La catena si interrompe a metà pagina.
+
+---
+
+## 6. Igiene della tavola
+
+- **7 sezioni su 8 sbordano di 6 px in basso**: margini `[0, 0, −6, 0]`. Il frame contenitore
+  hugga (es. Color 9485) dentro una SECTION rimasta al valore vecchio (9479). Un margine
+  negativo *è* uno sbordamento: si risolve ridimensionando le sezioni.
+- **Due convenzioni interne**: Motion tiene il contenuto sciolto nella SECTION con margini
+  `[70, 40, 40, 40]`; le altre sette lo avvolgono in un frame unico a margine 0, che porta il
+  padding dentro di sé. Una delle due va scelta.
+- **Gutter**: 80 su Foundations (= `.Documentation:section/gap`), **76** su `Card`.
+  `CLAUDE.md` dichiara ancora **200**: la regola di governo è stale, e va riportata a 80.
+- Il grigio di riga `#D5D5D5` (giusto come scelta — serve a far vedere le superfici chiare) è
+  **letterale e fuori da entrambe le collection**: dovrebbe stare in `.Documentation` accanto
+  a `section/color/*`.
+
+### 6.1 I testi senza stile
+**1.154 TEXT su 1.230 (93,8 %) non portano nessun text style.**
+
+| sezione | TEXT | senza stile |
+|---|---|---|
+| Typography | 372 | 368 |
+| Color | 341 | 332 |
+| Motion | 140 | 114 |
+| Breakpoint/Grid | 165 | 155 |
+| Spacing | 102 | 95 |
+| Radius | 49 | 42 |
+| Elevation | 36 | 28 |
+| Stroke | 25 | 20 |
+
+Portano lo stile solo i titoli `_Status` / `Content` / testata di gruppo. `PIANO.md` registra,
+della tavola precedente: *«Verificato dopo il redesign: **893 nodi di testo, 0 senza style**»*.
+
+Il caso peggiore è la **tavola Typography stessa**: ogni campione «Poste» ha `fontSize` e
+`lineHeight` scritti a mano invece di indossare lo stile che sta documentando. È la tavola in
+cui la catena `TEXT → stile → variabile` dovrebbe essere dimostrata, non aggirata.
+
+> Nota: qui non serve inquinare gli stili di prodotto. Basta una manciata di stili di
+> **corsia documentale** (`.doc/label`, `.doc/caption`, `.doc/mono`), come `.Documentation` fa
+> già per le variabili — la stessa leva, applicata all'altro portatore.
+
+---
+
+## 7. Residui minori, misurati
+
+- **Le barre di Spacing sono disegnate 3× il valore** (2 → 6, 8 → 24, 112 → 336) e quelle di
+  Stroke **2×** (0,5 → 1, 8 → 16). Nessuna delle due scale è dichiarata sulla tavola. La barra
+  di `spacing/0` disegna **4 px** dove il valore è 0.
+- **`radius/4` mostra un raggio di 28** dove dichiara 32: Figma clampa il raggio a metà del
+  lato minore e il quadrato è alto 56. Per mostrare 32 il campione dev'essere alto ≥ 64.
+  (`radius/full` a 28 è invece corretto: è il clamp.)
+- Le quattro righe della tabella «COMPONENTE — token per situazione specifica» in Spacing sono
+  token **Semantic** (`spacing/padding/compact-block`, `compact-inline`, `pill-inline`,
+  `spacing/gap/media`), non di tier componente. Il cartiglio dichiara il tier sbagliato.
+- Refuso: «Come 6 **elemtni** (es. card)…» in Wrap Patterns.
+- La tavola usa verde, arancio, rosso e viola come colori decorativi delle bande e dei pattern:
+  sono i colori di **feedback** e di **selezione** del sistema, usati qui senza il loro ruolo.
+  Su una page che insegna i ruoli semantici è un messaggio contraddittorio.
+
+---
+
+## 8. Ordine consigliato
+
+1. **La tabella col-N** (§3) — è l'unica voce che produce lavoro sbagliato a valle.
+2. **Le colonne 4/6/12/12** (§4.1) e **`elevation/overlay`** (§4.2) — due affermazioni false
+   sul sistema, entrambe chiudibili in una passata.
+3. **Ri-legare i campioni** (§2) — Spacing, Radius, Stroke, Elevation e i ~78 di Color.
+   È l'unico intervento che impedisce alla tavola di ri-divergere da sola.
+4. **Le didascalie Motion** (§4.3) e i **nomi con lo slash** (§4.4).
+5. **Sbordamento di 6 px, convenzione di Motion, gutter** (§6).
+6. **Copertura** (§5) e **stili di testo** (§6.1).
+
+## 9. Come è stata fatta questa verifica
+
+Tutto lato Figma con `use_figma` in sola lettura; il kit interrogato solo per le affermazioni
+sul codice. I due controlli che hanno prodotto i risultati forti:
+
+- **Il test di verità sul colore**: per ogni riga il cui *nome del nodo* è un nome di token,
+  risolvere il token nel modo giusto (Theme → `light`) seguendo la catena di alias, e
+  confrontarlo con la resa del campione **e** con la didascalia. 112 righe, 2 divergenze.
+- **Il test di verità sulla tipografia**: risolvere `fontSize`/`lineHeight`/`fontWeight` di
+  ogni text style nei modi `xs`, `md` e `lg + pop` e confrontarli con le didascalie. 17 stili
+  di scala, 0 divergenze.
+
+> **Un censimento che misura il nodo sbagliato accusa i sani.** La prima passata sul colore
+> ha riportato «124 campioni semantici tutti grigi `#D5D5D5`, nessuno legato»: aveva preso il
+> **frame di riga**, il cui grigio è la vernice di fondo che serve a far vedere le superfici
+> chiare, e non era mai sceso al nodo `Swatch`. Il predicato giusto (`n.name === 'Swatch'`)
+> ribalta la conclusione. Ed è servito **guardare lo screenshot** per capire che quel grigio
+> era una decisione di design e non un segnaposto.
