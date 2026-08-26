@@ -6213,3 +6213,37 @@ duecentesima è una correzione (sotto).
 > sul numero giusto — quindi `profilo` non era a Σ 0 a xs, era **+60**, e la base ne
 > dichiarava un terzo valore ancora (`figma-altezze.json`: 2793). *Un delta inatteso si
 > giudica contro il kit, non contro il baseline: il baseline può essere il difetto.*
+
+### `.atom/carousel-servizio/sm-xs` portata al kit (26/08)
+
+Cancello: **200 frame, delta 0**, e le cinque consumatrici (`home`, `brand`, `myposte-index`,
+`conti`, `carte`) ferme alla cifra. Fatti del kit da non ri-derivare: `.keybtn` rende **144**
+alle quattro bande; composizione `padding-top 4` del `.keybtn` + `[icona + gap + etichetta +
+8]` del wrap, con **icona + gap = 92 costante** — `-large` sposta 16px dal gap all'icona
+(80+12) rispetto alla forma nuda (64+28) e **il totale non cambia**. Etichetta **14/20 peso
+600** (`component/carousel/servizio/label`, che esisteva con l'ancora giusta e non la
+consumava nessuno).
+
+> **Un difetto del main mascherato dalla geometria stantia delle istanze non è innocuo: è una
+> bomba a orologeria.** Il main diceva **168** (etichetta su `component/button/label/xs`,
+> 14/**30**) e le 35 istanze rendevano **144**, cioè il kit. Le cinque pagine combaciavano col
+> kit *mentre il modello sbagliava*, quindi nessun cancello poteva vederlo — e il primo giro di
+> ricalcolo avrebbe aggiunto 24px per voce, fino a 192 per pagina, su cinque pagine chiuse. La
+> prova che la correzione è giusta è **doppia**: il main scende a 144 **e** il cancello resta a
+> delta 0.
+
+> ⚠ **L'asse ha DUE valori, non tre**: la voce di backlog chiedeva «64 · 80 · 108», ma
+> `.keybtn-extralarge` è **CSS morto** (zero occorrenze nel markup delle 50 pagine, già
+> nell'elenco delle regole senza ancora). *Una voce di backlog con dei numeri dentro va
+> ri-censita prima di eseguirla* — terza volta.
+
+> **Con l'`HUG` la forma nuda cambiava il numero di righe**: icona 64 → larghezza 80 →
+> l'etichetta va a capo una volta in più → 164 invece di 144. Nel kit `.keybtn` è
+> `display: block`, quindi la larghezza è quella della **colonna**: la misura del main è solo
+> un riferimento e va fissa.
+
+> **E ho letto male un render, per la terza volta.** L'anello di hover sembrava tagliato e
+> avevo concluso che `resize()` non scalasse l'artwork del badge: falso, i figli erano già a
+> 64. L'anello è ancorato a `top: 0` e sta **dietro** l'icona (`z-index: -1`), quindi il suo
+> arco superiore è coperto dal disco — la resa del kit. *La verifica che discrimina non è
+> guardare meglio: è leggere le misure dei figli.*
