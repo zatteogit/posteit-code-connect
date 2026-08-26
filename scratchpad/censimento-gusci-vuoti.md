@@ -331,3 +331,52 @@ Restano fuori per costruzione: i nodi con un fill o uno stroke (che il predicato
 sotto 8x8, quelli **invisibili**, e le quattro classi dichiarate (`Track`, `left`, `col`, i
 distanziatori che si nominano). Un censimento chiuso e' la fine di *questa* domanda, non della
 ricerca.
+
+## Coda: i commenti che la chiusura dei gusci ha reso leggibili (26/08)
+
+Chiusi i gusci, due dei commenti aperti dell'utente sono diventati misurabili.
+
+### «check numero dots (vale ovunque)» — un difetto su 70
+
+Censimento kit (`tools/gate/puntini_kit.mjs`, 50 pagine x 4 bande) contro i 200 frame: il numero
+di puntini e' il numero di **pagine** del carosello, non di card. **Combaciano quasi tutti** — hero
+5 su tutte e 20 le bande di `banner`/`home`/`landing`/`premium`/`milano-cortina`, `scheda-default`
+11/6/4/4, `brand` 2,7 / 2,4 / 2,3 / 2,3, `home` 3,2,7 / 2,2,4 / 2,3 / 2,3, `a02` 4/2/2/2.
+
+Un solo difetto: **`myposte-index` a xs aveva 2 puntini dove il kit ne rende 4** («Potrebbe
+interessarti», 4 slide e una visibile sotto 768). Corretto.
+
+> **Il nome di `mainComponent` e' il nome della VARIANTE, non del set.** Filtrando su
+> `mainComponent.name` il censimento non trovava **nessun** puntino dell'hero: la sua main si chiama
+> `breakpoint=sm-lg`. Il confronto giusto e' `mainComponent.parent.name` quando il parent e' un
+> `COMPONENT_SET`. Non fallisce — risponde «assente», che su un censimento di completezza e' la
+> risposta piu' pericolosa.
+
+> **I figli EREDITATI di uno slot non si clonano.** Per aggiungere i due puntini mancanti,
+> `clone()` sul figlio ereditato fallisce con «Node not found» anche ri-risolvendo l'id. Si crea
+> un'istanza della sua **main** e la si appende: il primo `append` materializza lo slot e
+> **rigenera gli id dei fratelli**, quindi il secondo va in una chiamata a parte.
+
+### «icona ancora sbagliata» — e i due carrier non si comportano allo stesso modo
+
+Il kit da' `001b-arrow-forward-m` in coda al «Contatta» di `myposte-index`
+(`myposte/index.shtml:75-84`). La **main** di `box-message/head-my-poste` ce l'aveva gia' giusta su
+entrambe le varianti: a portare il `+` erano gli **override delle istanze di pagina** — sm e lg sul
+`button/text/on-concept`, xs e md sul `button/icon/on-light`.
+
+> **La regola dei due carrier vale, ma non allo stesso modo per tutte le famiglie.** Su
+> `button/text/default` (form-privacy) la sola `setProperties({'Icon Type'})` aveva cambiato anche
+> il nodo; su `button/icon/on-light` (bacheca-messaggio) **no**: property giusta, glifo ancora al
+> `+`, su 12 nodi. E la rilettura che lo dice non e' quella della property — e' quella del
+> `mainComponent` dell'istanza annidata. *Si scrivono tutti e due e si rilegge il NODO, sempre.*
+
+> **Un censimento sul glifo va filtrato su `Has Icon`.** La prima passata trovava **509** bottoni col
+> `+` su meta' dei frame: quasi tutti hanno `Has Icon=false`, cioe' il `+` e' il default della
+> property e non disegna niente. Filtrando sull'icona accesa il numero crolla, e i casi veri
+> saltano fuori. *Contare i portatori non e' contare cio' che si vede.*
+
+⚠ Aperti, misurati: il «Contatta» rende **30x30** a xs e md dove il kit da' **34x30**; e le CTA
+delle card di `landing`/`premium` (`Card/reactive/icon` e `Card/picture/default`) portano l'etichetta
+di default «Button» col `+` dove il kit da' **«Button label» senza icona, 123,27x36**
+(`cards-reactive-basic-01`, `cards-picture-01`) e, sulla card di mezzo, `.btn-xs.btn-default` con la
+freccia a **111,27**. Sono **main condivise**: il conto dei consumatori va fatto prima.
