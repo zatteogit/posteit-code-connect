@@ -1203,3 +1203,84 @@ dichiarata (Accordion 650 → 554, Carousel variants 650 → 524).
 > schiacciato il contenuto a 300px di scheda (il viewport da 390 dentro un `esempi` rimasto a
 > 100) — e il ritaglio è la trappola già scritta qui per le righe di `home`. Ogni frame creato
 > in questo file va dichiarato `clipsContent = false` e portato a `HUG` sui due assi.
+
+---
+
+## §15 — Le animazioni di esempio contro i keyframe del kit (26/08)
+
+Domanda dell'utente: *«le animazioni di esempio sono fattivamente quanto espresso in kit?»*
+Fino a questo giro avevo verificato le **didascalie** contro il kit, mai i **valori dei
+keyframe**. Estratti tutti i `@keyframes` e le `transition` di produzione, dumpate le 15 schede
+traccia per traccia, confrontate. **Risposta: in larga parte sì, ma no.** Dodici scarti, otto
+sostanziali.
+
+### Quello che era già fedele
+
+Modal (backdrop 0,15s linear + `translateY −84,5 = −25%` in 0,3s), Accordion (`height` 0,35s
+`.collapsing`), Side drawer (0,4s ease-out, −548px), pomello del toggle (`left 0.3s ease`, corsa
+16px), carosello card (`speed: 500`), struttura del ripple (ciclo 1,1s, stop al 3 %, scale 0→1,5,
+opacity 0→0,6→0), particelle (ciclo 25s coi delay del kit `0·2·4·0·0·3·7·15·2·0`), progress bar
+(`width 0.1s linear`), `fadeOutLeft` dell'hero (0,7s) e `zooming` (0,5s).
+
+### I dodici scarti, e la correzione
+
+| # | scheda | Figma prima | kit | ancora |
+|---|---|---|---|---|
+| 1 | Stepper blink | `#404040 ⇄ #fff` | **`#0047bb` ⇄ `#fff`** (il bordo resta blu) | `core.css:923`, `:11978` |
+| 2 | Back-to-top | 0,5s in e out | **fadeIn(1000) = 1s**, **fadeOut('slow') = 600ms** | `poste-it.js:89-102` |
+| 3 | Hero carousel | battuta 7 e 6s | **`autoplaySpeed: 8000`** → ciclo 9s | `poste-it.js:403-416` |
+| 4 | Tracking bar | `width` parte da **1** | **20** — `.progress-bar { min-width: 1.25rem }` | `core.css:6552` |
+| 5 | Floating label | `scale 0,7` | **0,875** (`font-size: .875rem` da 1rem) | `core.css:4870` |
+| 6 | Sticky header | 0,7s / 1,0s | **0,25s** | `core.css:8393` |
+| 7 | Carousel variants | `fadeInLeft` 0,49s + stagger inventato | **700ms**, nessuno stagger | `core.css:689` |
+| 8 | Transient feedback | indicatore che **scivola** 0,4s, etichette e contenuti in dissolvenza | **nessuna transizione**: l'indicatore è un `::after` sul `<li>` attivo e i `.tab-pane` del kit non portano **mai** `.fade` | `core.css:10510` |
+| 9 | Ripple | `border-width` con plateau fino al 3 %, fine a 0,01; easing ease-out generico | 20 → 0 **lineare su tutta la durata** (il 3 % muove solo l'opacità), easing **out-quart** `(.165,.84,.44,1)` | `core.css:712-739` |
+| 10 | Toggle pista | `#e2e2e2 → #474747` | **`#e2e2e6` → `#dae2ff`**, e il pomello `#fff → #0047bb` in `0.1s ease` | `core.css:5985`, `:6018-6023` |
+| 11 | Side drawer mobile | traccia `WIDTH 296 → 320,74 → 320` | nessun riscontro: `calc(100vw − 24px)` è costante | — |
+| 12 | Popover | `opacity 0,95` | **1** — il kit non dichiara nessuna opacità | `core.css:9811` |
+
+Più due dettagli chiusi di conseguenza: il `picture-pattern` dell'hero aveva una dissolvenza
+propria di 4s che nel kit non c'è (la fa già la slide che lo contiene), e `zooming` non aveva lo
+**stop al 50 %** (dove l'opacità arriva a 1 e poi resta piatta).
+
+### Il battito dell'hero costringe la coorte
+
+Il ciclo del kit è **8s di attesa + 1s di crossfade = 9s**, e la timeline è del **gruppo**: per
+farci stare due cicli esatti il gruppo `Ingresso e uscita` è passato da **14 a 18s**. Perché la
+coda morta non tornasse a crescere — che è la ragione per cui i gruppi erano stati rifatti — le
+altre schede sono state riempite con lo **stesso passo che già avevano**: ripple da 6 a **8 cicli**
+(periodo 2,1s), carosello con una **quarta passata** replicando la finestra `[4,05 · 8,10)` a
+`+8,10`, tracking bar con la coda a 18 (`forwards`: nel kit resta piena). Resta ferma solo la
+back-to-top negli ultimi 4,2s, ed è quello che fa anche il kit.
+
+> **Verificare le didascalie non è verificare le animazioni, e la didascalia giusta rende lo
+> scarto invisibile.** Quella dell'hero diceva già `Auto-play, ogni 8s › Cross-fade 1s`: era
+> **corretta**, e i keyframe sotto battevano a 7 e a 6 secondi. Chi legge la scheda legge la frase
+> e conferma; chi la guarda non ha un cronometro. L'unico controllo che discrimina è il confronto
+> **numero contro numero**, e va fatto sui keyframe, non sul testo che li descrive.
+
+> **Un valore inventato che sta nella stessa classe di quello vero è il più difficile da vedere.**
+> `scale 0,7` per la floating label è plausibile (una label che rimpicciolisce), e il vero è
+> `0,875`; `#474747` per la pista del toggle è plausibile (uno switch che si «accende» scuro), e il
+> vero è `#dae2ff`, cioè un azzurro. Nessuna misura di geometria e nessun censimento dei legami
+> possono trovarli: la scheda non impagina niente e i nodi non hanno legami sbagliati. Si trovano
+> **solo** rileggendo il CSS accanto ai keyframe.
+
+> **Il dettaglio che si legge come una svista di grafica era una svista di kit.** Il ripple stava
+> su un `btn-default` bianco con il tratto grigio; nel kit `.ripple` ha `border-color: #fff`
+> (`core.css:739`) e si accende su **ogni** `.btn` tranne `btn-cta`, `btn-link`, `back-side-panel`,
+> `disabled` e `readonly` — quindi anche sui `.btn-default`, dove essendo bianco su fondo
+> trasparente **non si vede**. Il caso che il kit rende leggibile è `.btn-primary`: bersaglio
+> portato a blu, tratto a bianco. *Modellare un caso in cui il kit non rende nulla non è fedeltà: è
+> copiare il numero e perdere il fenomeno.*
+
+> **`applyManualKeyframeTrack(campo, {keyframes: []})` CANCELLA la traccia.** È il modo di togliere
+> un'animazione senza toccare il nodo — usato due volte qui (la `WIDTH` del drawer mobile e
+> l'opacità del pattern dell'hero).
+
+### Cancello
+
+Rilettura in chiamata pulita di tutte le tracce toccate: **18 su 18 ai valori del kit**, gruppo a
+18s, screenshot del gruppo `Risposta` invariato nella struttura. Le cinque didascalie che ora
+dicono qualcosa di più (blink, back-to-top, toggle, tab, tracking) sono state riscritte con la riga
+di CSS che le regge.

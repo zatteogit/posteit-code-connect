@@ -6520,3 +6520,57 @@ andava da 10 a 58px, il padding inferiore da 32 a 144 — e l'altezza della sche
 > schiacciato una scheda a 300px (un viewport da 390 dentro un `esempi` rimasto a 100). Il
 > ritaglio è la trappola già scritta qui per le righe di `home`: ogni frame creato in questo
 > file va dichiarato `clipsContent = false` e portato a `HUG` sui due assi.
+
+## Le didascalie erano giuste e i keyframe no (26/08)
+
+Domanda dell'utente: *«le animazioni di esempio sono fattivamente quanto espresso in kit?»*
+Avevo verificato le **didascalie** contro il kit, mai i **valori**. Dodici scarti, otto
+sostanziali; dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §15.
+
+Fatti del kit da non ri-derivare. `.ripple`: `1100ms cubic-bezier(.165,.84,.44,1)`,
+`border-width: 20px`, **`border-color: #fff`**, e si accende su **ogni `.btn`** tranne
+`btn-cta`, `btn-link`, `back-side-panel`, `disabled`, `readonly` (`poste-it.js:559-583`).
+`@keyframes blink` è `#0047bb ⇄ #fff` sul **background** dello `span.step-number` (il bordo
+resta blu per la regola `.active`). `.toggles` pista **`#e2e2e6` → `#dae2ff`** in
+`0.3s ease`, pomello `#fff → #0047bb` in `0.1s ease`, corsa `left −1px → 1rem` in `0.3s ease`
+(`core.css:5985-6023`). Floating label: `font-size: .875rem` da 1rem = **scala 0,875**, non
+0,7. `.progress-bar { min-width: 1.25rem }` = **20px**, quindi `enlargeWidth` da `width: 0`
+parte da 20 e non da 0. `fadeInLeft`/`fadeOutLeft` **700ms ease-in-out**, `zooming` **500ms
+linear** con lo stop al 50 % (opacità a 1 a metà). Back-to-top: `fadeIn(1000)` = 1s e
+`fadeOut('slow')` = **600ms**. Hero slick: `autoplaySpeed: 8000` + `speed: 1000` → ciclo **9s**.
+
+> **Verificare la didascalia non è verificare l'animazione, e una didascalia giusta rende lo
+> scarto invisibile.** Quella dell'hero diceva già «Auto-play, ogni 8s › Cross-fade 1s» ed era
+> **corretta**, mentre i keyframe sotto battevano a 7 e a 6 secondi. Chi legge la scheda legge
+> la frase e conferma; chi la guarda non ha un cronometro. L'unico controllo che discrimina è
+> numero contro numero, sui keyframe, non sul testo che li descrive.
+
+> **Un valore inventato che sta nella stessa classe di quello vero è il più difficile da
+> vedere.** `scale 0,7` per la label è plausibile (una label che rimpicciolisce) e il vero è
+> `0,875`; `#474747` per la pista del toggle è plausibile (uno switch che si accende scuro) e
+> il vero è `#dae2ff`, cioè un azzurro. Nessuna misura di geometria e nessun censimento dei
+> legami li trova: la scheda non impagina niente e i nodi non hanno legami sbagliati.
+
+> **Nel kit il cambio di tab non ha NESSUNA transizione**, e la scheda ne mostrava tre.
+> L'indicatore è un `::after` sul `<li>` attivo (`core.css:10510`, nessuna `transition`),
+> l'etichetta cambia peso con `.active`, e i `.tab-pane` del kit **non portano mai `.fade`**
+> — verificato su tutte le occorrenze del markup. Tre tracce portate a scambio discreto. *È la
+> classe «transizione senza bersaglio» vista dal lato opposto: qui il bersaglio c'è e la
+> transizione no.*
+
+> **Modellare un caso in cui il kit non rende nulla non è fedeltà.** Il ripple stava su un
+> `btn-default` bianco con il tratto grigio. Il kit lo dà bianco su *ogni* `.btn`, quindi sui
+> `.btn-default` (fondo trasparente) è invisibile: il caso leggibile è `.btn-primary`.
+> Bersaglio portato a blu, tratto a bianco — il numero era già giusto, si perdeva il fenomeno.
+
+> **`applyManualKeyframeTrack(campo, {keyframes: []})` CANCELLA la traccia.** È il modo di
+> togliere un'animazione senza toccare il nodo.
+
+> **Il battito del kit costringe la durata della coorte, perché la timeline è del GRUPPO.** Il
+> ciclo hero è 8+1 = 9s: per farcene stare due esatti il gruppo `Ingresso e uscita` è passato
+> da 14 a **18s**. Perché la coda morta non tornasse a crescere — la ragione per cui i gruppi
+> erano stati rifatti — le altre schede sono state riempite **col passo che già avevano**:
+> ripple 6 → 8 cicli (periodo 2,1s), carosello con una quarta passata replicando la finestra
+> `[4,05 · 8,10)` a `+8,10`, tracking bar con la coda a 18 (`forwards`). *Riempire replicando
+> un periodo misurato non inventa nessun tempo; allungare le durate lo farebbe.*
