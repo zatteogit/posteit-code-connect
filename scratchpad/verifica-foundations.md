@@ -765,3 +765,141 @@ su sette intervalli.
   decidere se ricrearlo (le utility `border-*` del kit sono 1px `#C6C6C9` su 72 usi) o se
   correggere la voce.
 - **19 stili `.doc/*` con `lineHeight: AUTO`** — inerte finché il testo non va a capo.
+
+---
+
+# 12. La regola del kit applicata alla tavola (26/08)
+
+Direttiva dell'utente: **ciò che non è nel kit non va scritto qui.** Quindi gli spessori che
+il kit rende si mettono, quelli che non rende si tolgono — e lo stesso vale per Motion.
+
+## 12.1 La misura: il grep diceva un'altra cosa
+
+Il §11 aveva censito gli spessori con un `grep` sui CSS. Rifatto **sul DOM renderizzato** —
+`tools/gate/sonda_stroke.mjs`, 50 pagine × 4 larghezze, più un passaggio che mette davvero a
+fuoco gli elementi perché il ring esiste solo da focus:
+
+| tipo | valore | occorrenze | pagine | che cos'è |
+|---|---|---|---|---|
+| border | **1** | 16.351 | 50 | il bordo del kit |
+| border | **2** | 71 | 7 | focus dei campi, filetto del viewport tabelle |
+| border | **4** | 672 | 9 | l'anello delle forme animate di Concept B |
+| border | **8** | 6 | 3 | `.separator` |
+| outline | **3** | 2.625 | 50 | il ring di focus |
+| border | 50 · 100 | 112 · 56 | 9 | ⛔ il triangolo: la proprietà `border` usata per **disegnare una forma** |
+| outline | 5 | 35 | 7 | ⛔ il default dello user agent, non del kit |
+| svg-stroke | 3,846 · 3,847 | 4 · 4 | 1 | ⛔ un `<path>` inline di una pagina sola |
+
+**0,5 non compare mai** (le due `.5px` di tutto il kit sono correzioni di `padding` in una
+`calc`), e **1,5 nemmeno**: i sette `stroke-width="1.5"` che il grep trovava stanno **dentro
+lo sprite delle icone**, che il DOM non raggiunge — sono disegno vettoriale, non un bordo di
+layout.
+
+> **Il grep e il DOM hanno dato due inventari diversi, e la differenza non era il rumore: era
+> il fenomeno.** Il grep dava «1,5 · 3 · 4 mancanti, 0,5 di troppo»; il DOM dà 1,5 **fuori
+> perimetro** e aggiunge che il 4 non è dove pensavo (l'anello delle bolle, non il pallino di
+> `.steps`) e che 50 e 100 esistono e vanno rifiutati per una ragione **di categoria**, non di
+> valore. *Un grep dice cosa è possibile; il DOM dice cosa il kit rende — e su una tavola che
+> insegna, la differenza è tutta.*
+
+## 12.2 La scala, rifatta
+
+`0 · 1 · 2 · 3 · 4 · 8` — sei valori, esattamente quelli misurati.
+
+- **Tolto `stroke/1` = 0,5px.** Consumatori in tutto il file: **uno**, il suo stesso campione
+  su Foundations. Verificato camminando tutte e 18 le page prima di cancellare.
+- **Aggiunti 3 e 4.** Il 3 ha anche il suo semantico, **`stroke/focus-ring`**, gemello di
+  `color/accessibility/border/focus` che ne portava già il colore. Il 4 no: non ha ancora un
+  ruolo, e *un legame inventato nasconderebbe il buco invece di colmarlo*.
+- **Rinominati per VALORE** (`stroke/2`→`stroke/1`, `stroke/3`→`stroke/2`, `stroke/4`→`stroke/8`),
+  in ordine decrescente perché i nomi d'arrivo erano occupati.
+
+> **Perché per valore e non per indice, che è la convenzione delle scale sorelle.** `spacing`
+> e `radius` sono scale **moltiplicative** su base 8: lì l'indice porta informazione. Gli
+> spessori sono sei valori senza passo, e un indice non direbbe niente — peggio, con
+> `0 · 1 · 2 · 3 · 4 · 8` l'indice coinciderebbe col valore **cinque volte su sei**, che è
+> esattamente il contratto che regge quasi sempre e tradisce chi lo verifica su un campione.
+> La ragione sta nella descrizione di tutti e sei.
+
+> **Le didascalie erano la copia stantia di un nome appena cambiato.** Dopo la rinomina il
+> pannello semantico continuava a dire «1px → stroke/2». Non si correggono a mano: si
+> **rigenerano dal legame del campione**, risolvendo l'alias. È la regola già scritta nella
+> skill, e serve tutte le volte che si rinomina.
+
+**Tolta la nota «Che cosa NON c'è»**: la scala ora *è* ciò che il kit rende, e una tavola che
+elenca assenze scrive nel file cose che nel kit non ci sono.
+
+## 12.3 Motion: due schede tolte, una curva aggiunta
+
+**Tolto `Motion / Menu panels`** — la scheda che avevo costruito il 26/08 come «l'unica cosa
+che a Motion mancava». La transizione `.offcanvas-panel` (translateX ±488 + height 0, 0,5s)
+esiste nel CSS e **nessuno la innesca**: `navSideMenu`, `menuPanelOpn`, `menuBack` e
+`menuReset` sono commentate per intero (`utilita.js` 494-560).
+
+> **Avevo verificato che CSS e markup c'erano, e non che qualcuno li accendesse.** È la classe
+> `ctrl-btn-*` — *un handler senza bersaglio* — vista dall'altro lato: **una transizione senza
+> nessuno che cambi lo stato**. Il controllo che la trova non è leggere il CSS: è cercare chi
+> scrive la classe, e poi guardare se quel codice è vivo.
+
+**Tolto il gruppo `Caricamento contenuti`**: lo skeleton era dichiarato nella scheda stessa
+come «una PROPOSTA di design — nel kit non esiste nessuna classe skeleton», e il lazy loading
+(66 immagini) **non ha transizione**, l'immagine appare. Un gruppo di Motion in cui metà è una
+proposta e metà non è movimento.
+
+**Tolta la nota delle assenze**, per la stessa ragione dell'omologa di Stroke.
+
+**Aggiunta la sesta curva: `swing`.** Il repertorio CSS è chiuso e verificato — su *tutti* i
+CSS del kit ci sono esattamente cinque timing function, e bootstrap non ne introduce una sesta
+— ma otto animazioni del kit sono **jQuery `.animate()` senza easing esplicito**, cioè `swing`:
+la dissolvenza del back-to-top, quattro scroll dolci, l'altezza del carosello Bootstrap. Tutte
+e otto verificate come **codice vivo**, non commentato. È un **coseno, non una bezier**
+(`0,5 − cos(πt)/2`), quindi il diagramma è **campionato in 24 segmenti**: approssimarlo con
+una bezier disegnerebbe un'altra curva con l'aria di essere quella giusta.
+
+## 12.4 I diagrammi: esatti, e la verifica costa una riga
+
+Ricalcolate le cinque curve CSS dai numeri e confrontate coi vettori sulla tavola. Nel box
+104×40 con la `y` invertita, `cubic-bezier(x₁,y₁,x₂,y₂)` è
+`M 0 40 C 104x₁ 40−40y₁ 104x₂ 40−40y₂ 104 0`:
+
+| curva | atteso | sulla tavola | |
+|---|---|---|---|
+| `linear` | `M 0 40 L 104 0` | idem | ✅ |
+| `ease-in-out` (.42 0 .58 1) | `C 43,68 40 · 60,32 0` | idem | ✅ |
+| `ease-out` (0 0 .58 1) | `C 0 40 · 60,32 0` | idem | ✅ |
+| `ease` (.25 .1 .25 1) | `C 26 36 · 26 0` | idem | ✅ |
+| `out-quart` (.165 .84 .44 1) | `C 17,16 6,4 · 45,76 0` | idem | ✅ |
+
+E le frequenze dichiarate — 31 · 18 · 16 · 4 · 4 — combaciano **alla cifra** col conteggio su
+`core.css`.
+
+## 12.5 Le durate erano sbagliate in tre punti
+
+| dichiarato | misurato |
+|---|---|
+| Ambiente «3 · 4 · **7** · 11 …» | **7s è un `animation-delay`, non una durata** |
+| «Sotto ci sono i valori che compaiono in **core.css**» | 0,35s (accordion) e 0,6s (carosello double) sono di **bootstrap.css** |
+| Ambiente «**Sempre** linear» | il lampeggio del pallino attivo di `.steps` è **3s ease-in-out infinite** (`core.css:11984`), e `.steps` è reso da `cerca-spedizioni` |
+| Ingresso e uscita «0,5 – 1,5s» | mancavano **2s e 4s** — il `fadeIn` del pattern di sfondo di Concept B |
+
+> **Nella forma abbreviata `animation: 4s ease-out 0s 1 fadeIn` il primo tempo è la durata e il
+> secondo il delay, e un censimento che li somma inventa valori che non esistono.** È il motivo
+> per cui la lista «ambiente» conteneva un 7 che nessuna animazione dura: 7s è lo sfasamento di
+> una bolla. Lo strumento ora li separa, e la tavola lo dice.
+
+## 12.6 Un difetto pre-esistente, trovato dal cancello degli sbordamenti
+
+Le nove didascalie `Info` dei gruppi di Motion sono `WIDTH_AND_HEIGHT`: le due più lunghe
+uscivano dalla tavola di **160** e **811** px. Portate tutte a larghezza fissa 1032 e
+`textAutoResize: 'HEIGHT'`.
+
+> **La prima correzione le ha allargate invece di stringerle**: `layoutSizingHorizontal = 'FILL'`
+> su un testo dentro un frame che *hugga* non vincola niente — fa crescere il frame. Vincola il
+> genitore, poi il figlio; e dove il genitore non ha auto-layout, l'unica leva è `resize()`.
+
+> **E l'ultimo «sbordamento» non lo era**: un'ellisse di mockup che esce di 344px dal suo
+> viewport, il quale **ritaglia**. `absoluteBoundingBox` ignora il ritaglio, `absoluteRenderBounds`
+> no — ed è la seconda lettura a dire se un nodo esce davvero dalla tavola.
+
+**Cancello**: Stroke 53 TEXT / 0 senza stile / 0 sbordamenti; Motion 169 TEXT / 0 sbordamenti
+*veri*; page da (0,0), 8 sezioni a `y=0`, gutter **80** su sette intervalli.

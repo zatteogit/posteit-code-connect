@@ -87,3 +87,4 @@ scratchpad/validazione-chiuse-*/**/*.png
 # il controllo del 26/08. Stessa ragione di `affiancate/` e `gate-premium/`: nel
 # repo resta il RAPPORTO, che è il verdetto, non l'immagine su cui si è dato.
 scratchpad/stroke/*.png
+scratchpad/stroke/*.log

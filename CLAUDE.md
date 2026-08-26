@@ -6286,3 +6286,74 @@ la tavola ora lo **dichiara**, nella forma già usata per Motion.
 > fermava ai semantici** — dichiarava 8 token su 13, e fra i 5 taciuti c'era l'unico della
 > famiglia che risponde al breakpoint (`component/table/viewport/border-width`, 1 a xs e 0 da
 > sm). *Il fatto notevole di una famiglia è spesso proprio quello che la tavola omette.*
+
+## Ciò che non è nel kit non va scritto in Foundations (direttiva utente, 26/08)
+
+> **Il concetto è: ciò che non è nel kit non va scritto qui. Se ci sono degli stroke così
+> ampi li mettiamo, altrimenti no. Stessa cosa in Motion: se non ci sono quelle cose nel kit,
+> togliamole.**
+
+È la regola dell'ancora applicata alla tavola invece che alla libreria, e ha due conseguenze
+simmetriche che vanno lette insieme: si **aggiunge** ciò che il kit rende e non c'è, e si
+**toglie** ciò che c'è e il kit non rende — comprese le note che *elencano* le assenze, perché
+anche quelle scrivono nel file cose che nel kit non ci sono. Eseguita su Stroke e Motion;
+dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §12.
+
+**Inventario degli spessori, dal DOM renderizzato — questo sostituisce quello del §11, che era
+un grep.** `tools/gate/sonda_stroke.mjs`, 50 pagine × 4 larghezze, più un passaggio che mette
+davvero a fuoco gli elementi perché il ring esiste solo da focus: **1** (16.351 lati, 50
+pagine) · **2** (71, 7) · **4** (672, 9 — l'anello delle forme animate di Concept B) · **8**
+(6, 3) · **3** di `outline-width` (2.625, 50 — il ring di focus). Rifiutati per **categoria**,
+non per valore: **50 e 100**, che sono la proprietà `border` usata per *disegnare un
+triangolo*; l'**outline 5** dello user agent; il **3,846** di un `<path>` inline di una pagina
+sola. **0,5 non compare mai** e **1,5 nemmeno** — i sette `stroke-width="1.5"` stanno **dentro
+lo sprite delle icone**, che il DOM non raggiunge.
+
+> **Il grep e il DOM danno due inventari diversi, e la differenza non è rumore: è il
+> fenomeno.** Il grep diceva «mancano 1,5 · 3 · 4, avanza 0,5»; il DOM dice che 1,5 è **fuori
+> perimetro**, che il 4 non è dove pensavo, e che esistono due valori da rifiutare per una
+> ragione di categoria. *Su una tavola che insegna, «cosa è possibile» e «cosa il kit rende»
+> non sono la stessa domanda.*
+
+**La scala ora è `0 · 1 · 2 · 3 · 4 · 8`**, rinominata **per valore** e non per indice: le
+sorelle `spacing` e `radius` sono scale **moltiplicative** su base 8, dove l'indice porta
+informazione; gli spessori sono sei valori senza passo, e con questa scala l'indice
+coinciderebbe col valore **cinque volte su sei** — cioè il contratto che regge quasi sempre e
+tradisce chi lo verifica su un campione. Nato anche `stroke/focus-ring` (→ 3), gemello di
+`color/accessibility/border/focus`, che il colore lo portava già; il 4 resta senza semantico
+perché non ha ancora un ruolo, e **un legame inventato nasconderebbe il buco invece di
+colmarlo**.
+
+> **Una transizione senza nessuno che cambi lo stato è la classe `ctrl-btn-*` vista
+> dall'altro lato.** Avevo costruito la scheda `Motion / Menu panels` come «l'unica cosa che a
+> Motion mancava»: la transizione `.offcanvas-panel` (translateX ±488 + height 0, 0,5s) esiste
+> nel CSS, il markup c'è su 31 pagine, e **nessuno la innesca** — `navSideMenu`,
+> `menuPanelOpn`, `menuBack` e `menuReset` sono commentate per intero (`utilita.js` 494-560).
+> Avevo verificato che CSS e markup ci fossero, non che quel codice fosse vivo. *Il controllo
+> che la trova è cercare chi scrive la classe, e poi guardare se quella riga è dentro un
+> commento.*
+
+**Easing: i cinque diagrammi sono esatti, e c'è una sesta curva.** Ricalcolate le bezier dai
+numeri CSS (`M 0 40 C 104x₁ 40−40y₁ 104x₂ 40−40y₂ 104 0` nel box 104×40 con la `y`
+invertita): `linear`, `ease-in-out`, `ease-out`, `ease`, `out-quart` combaciano tutte, e le
+frequenze dichiarate — 31 · 18 · 16 · 4 · 4 — combaciano alla cifra con `core.css`. Il
+repertorio **CSS** è chiuso su *tutti* i fogli del kit, bootstrap compreso. Ma otto animazioni
+sono **jQuery `.animate()` senza easing esplicito**, cioè **`swing`** — back-to-top, quattro
+scroll dolci, l'altezza del carosello Bootstrap — tutte e otto verificate come codice vivo. È
+un **coseno, non una bezier** (`0,5 − cos(πt)/2`): il diagramma va **campionato**, perché
+approssimarlo con una bezier disegnerebbe un'altra curva con l'aria di essere quella giusta.
+
+> **Nella forma abbreviata `animation: 4s ease-out 0s 1 fadeIn` il primo tempo è la durata e
+> il secondo il delay, e un censimento che li somma inventa valori che non esistono.** Il
+> blocco Durate elencava un **7s** fra le durate d'ambiente: 7s è lo **sfasamento** di una
+> bolla, non la durata di niente. Nello stesso giro sono cadute altre due affermazioni: i
+> valori «di core.css» comprendevano 0,35s e 0,6s, che sono di **bootstrap**; e «ambiente
+> sempre linear» è falso — il lampeggio del pallino attivo di `.steps` è **3s ease-in-out
+> infinite** (`core.css:11984`), e `.steps` è reso da `cerca-spedizioni`.
+
+> **`layoutSizingHorizontal = 'FILL'` su un testo dentro un frame che HUGGA non lo vincola: fa
+> crescere il frame.** Le nove didascalie `Info` di Motion sono `WIDTH_AND_HEIGHT` e le due più
+> lunghe uscivano dalla tavola di 160 e 811px; la prima correzione le ha **allargate**. Si
+> vincola il genitore, poi il figlio — e dove il genitore non ha auto-layout, l'unica leva è
+> `resize()`. E l'ultimo «sbordamento» non lo era: `absoluteBoundingBox` **ignora il ritaglio**,
+> `absoluteRenderBounds` no, ed è la seconda a dire se un nodo esce davvero.
