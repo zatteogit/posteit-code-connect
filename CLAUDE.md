@@ -6295,3 +6295,30 @@ Fatti del kit da non ri-derivare: `.form-control:focus` = bordo inferiore 1→2p
 `.active` bianco su `#0047BB`, `:focus` fondo `#EEEEEE`; le voci di `.nav-tabs` sono `#0047BB`
 **attive e non**; `.menu-navigazione … li a` e' **16/24 peso 600** e il `li` ha padding 8/0/8/28.
 ⚠ I campi `disabled` e `readonly` hanno **zero occorrenze** nel markup delle 50 pagine.
+
+### Gli stati cablati nel prototipo (26/08)
+
+`setReactionsAsync` sulle varianti, `ON_HOVER` / `ON_PRESS` con `navigation: 'CHANGE_TO'`.
+Il file ne aveva gia' ~48 fatte a mano e **proprio per questo disomogenee** (`button/icon`
+completo, `button/text/*` solo a `Size=xs`, `link/default` una variante su due, e una variante
+di `button/default` col `press` ma senza hover). Aggiunte **36**; su Action la copertura e' ora
+**69 su 69**. Dettaglio in [`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md)
+§5-quinquies.
+
+> **La regola del cablaggio e' quella dell'ancora, applicata al prototipo: il collegamento
+> resta DENTRO il gruppo**, cioe' cambia `State` e nient'altro. Cablati solo `hover` e
+> `pressed`, che sono stati del puntatore; `active`, `selected`, `open`, `disabled` no — nel
+> kit li muove il JS, e legarli a un `ON_CLICK` sarebbe inventare un comportamento.
+
+> ⚠ **`setReactionsAsync` SOSTITUISCE l'intero array**, quindi ogni scrittura deve ricomporre
+> l'esistente. Ma la fusione ingenua — «salta se questa destinazione c'e' gia'» — lascia
+> sopravvivere una destinazione **sbagliata** come secondo trigger: la prima passata ha creato
+> due `ON_HOVER` sulla stessa variante. La guardia che li trova non conta i duplicati, guarda
+> il **gruppo**: una reazione di stato che cambia anche un'altra property e' fuori contratto
+> per costruzione. Cosi' sono emersi due errori preesistenti su
+> `.atom/button-group/chip/single`, dove l'hover di una chip selezionata la mostrava
+> **deselezionata**.
+
+> **`ON_HOVER` e `ON_PRESS` sono trigger «while»**: Figma torna da se' alla variante di
+> partenza all'uscita o al rilascio — cablare il ritorno sarebbe rumore. E **il focus resta
+> fuori**: non esiste un trigger `ON_FOCUS`, quindi la BOOLEAN `Focus Ring` si accende a mano.
