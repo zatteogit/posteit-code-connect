@@ -104,3 +104,52 @@ Restano **383 gusci su 23 pagine**: `cerca-spedizioni` 48, `bpol/conti` 44,
 `vol-01` 19, `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16, `index` 12,
 `profilo` 8, `form-01` 8, `form-02` 7, `cerca-risultati` 4, `gamma` 4, `landing` 4,
 `premium` 4, `documentale` 4, `glossario` 4, `form-esito-01` 3, `a02` 2.
+
+## Secondo giro (26/08) — `conti` e `carte` svuotate della classe, 459 → 295
+
+Chiusi gli **88** gusci delle due pagine bpol (11 per banda ciascuna). Il checksum delle
+200 altezze **non si e' mosso di un centesimo** in tutto il giro: 557.250,8827 prima dei
+76 di `assistenza-home`/`cerca-mappa*` e dopo gli 88 di `conti`/`carte`.
+
+| guscio | quante | componente | esito |
+|---|---|---|---|
+| `link/lever` | 24 | `link/lever` `State=active` sul primo, `enabled` sugli altri | larghezze **esatte** al centesimo |
+| `.atom/button-group/chip/single` | 24 | `shape=round`, terza `Selected=true` (il `checked` del markup) | 37×35 = guscio |
+| `button/text/default` (Scarica Excel/Pdf) | 16 | `Size=xs, Margin=none`, icona `017a-file-download-m` | 121 e 115 contro 120,14 e 115,03 |
+| `link/default` (Filtra / Filtri di ricerca) | 8 | `Has Icon=false`, etichetta per banda | 40 e 111 contro 39,17 e 110,17 |
+| `button/icon/on-light` (CTA filtri) | 8 | `Type=secondary`, icona `042a-panorama-m` | 36 a xs·sm, 52 da md |
+| Condividi · Copia (solo `conti`) | 8 | **due famiglie**: `button/icon/on-light` a xs, `button/text/default` da sm | 30/38 e 95/78, il kit al decimo |
+
+> **La stessa cosa cambia famiglia col breakpoint, e va bene cosi'.** `Condividi` e `Copia`
+> hanno l'etichetta `hidden-xs`: a xs il kit rende **solo l'icona** in una scatola alta 30,
+> da sm icona + testo in una alta 36. `button/text/default` non ha un booleano per spegnere
+> l'etichetta — quel caso e' **`button/icon/on-light`**. Ogni banda e' un frame a se', quindi
+> montare due famiglie diverse non e' un compromesso: e' il modello.
+
+> ⚠ **Due carrier per l'icona, di nuovo.** `setProperties({'Icon Type…': id})` sul bottone
+> **non cambia il glifo**: l'istanza interna continua a rendere il default `019a-plus-m`.
+> Si scrive la property *e* si fa `swapComponent` sul nodo, e si rilegge. E' la stessa
+> trappola gia' pagata sulla X dell'header (13/08) e su `bacheca` (16/08).
+
+> ⚠ **Un'istanza appena inserita puo' nascere `FIXED` alla larghezza della main.** Le otto
+> `link/default` sono uscite **142** — la larghezza del componente — con l'etichetta gia'
+> giusta: il cablaggio di `Has Icon` era corretto e il difetto era il sizing. Messe a `HUG`
+> sono andate a **40 / 111**, cioe' il kit. *Prima di sospettare il cablaggio di una property,
+> guarda `layoutSizingHorizontal`.*
+
+> **Il divario di 8px su «Scarica Pdf» era del kit, e ha una causa scritta.** Il guscio dava
+> 107 e il kit 115,03: la differenza e' `padding: 4px` per lato, che
+> `.btn + .btn-xs.btn-default:not(.btn-cta)` (`core.css:9974`) da' al **secondo** `.btn` della
+> riga — la regola posizionale gia' documentata il 05/08. Vale anche per `Copia`, secondo
+> della sua riga. *Un residuo costante fra due fratelli identici e' quasi sempre una regola
+> che guarda la posizione.*
+
+⚠ Residuo dichiarato: `.atom/button-group/chip/single` rende **37** dove il kit da' **35,03**
+(2px), e `button/icon/on-light` non ha una misura da **36** — ha solo 52 e 30 — quindi il CTA
+filtri a xs·sm e' fissato sull'istanza, con la ragione nel nome del nodo.
+
+**Restano 295 gusci su 21 pagine**: `cerca-spedizioni` 48, `bacheca` 42, `brand` 28,
+`home` 23, `form-privacy` 20, `login` 19, `vol-01` 19, `cerca-risultati-luoghi` 16,
+`bacheca-messaggio` 16, `index` 12, `profilo` 8, `form-01` 8, `form-02` 7, `gamma` 4,
+`landing` 4, `premium` 4, `documentale` 4, `glossario` 4, `cerca-risultati` 4,
+`form-esito-01` 3, `a02` 2.
