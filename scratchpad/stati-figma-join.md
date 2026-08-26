@@ -180,11 +180,9 @@ baseline: il drilldown aperto e' piu' alto del suo frame per costruzione.
 
 ## 6. Aperte, con la misura gia' fatta
 
-- **`#overlay`** — lo scrim che `overlayCreate()` inietta su **49 pagine su 50**
-  (`#1A1C1E @ .5`, z 1040, `utilita.js:421-443`) non ha nessun nodo in Figma. E accanto vive
-  il `.modal-backdrop` di Bootstrap, **`#000000 @ .5`**, stesso z-index e stesso ruolo: due
-  scrim per la stessa cosa. Prima di modellarlo va deciso quale dei due e' il valore, ed e'
-  una decisione, non una misura — il kit dice due cose diverse.
+- ✅ **`#overlay`** — chiuso al §5-bis: modellati tutti e due i veli.
+- ⚠ **La underline di `hover` su `link/default`**, persa nel giro del `focus` e non
+  ripristinabile via script (§5-bis). Un gesto nell'interfaccia.
 - **`.atom/carousel-servizio/sm-xs`**: manca l'asse `size` (64 · 80 · 108) — gia' in
   backlog — e ora anche l'anello di hover dovra' seguirlo (72 per `.keybtn`, 88 per
   `-large`). E l'etichetta indossa `component/button/label/xs` (14/**30**) dove il kit da'

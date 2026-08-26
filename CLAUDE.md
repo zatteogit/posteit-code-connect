@@ -6164,3 +6164,52 @@ sono su `.keybtn-wrap.keybtn-large::after` e nel markup il modificatore sta sul 
 > ⚠ `strokesIncludedInLayout` **non si scrive su un frame con `layoutMode: NONE`** — e su un
 > anello serve `false`, che e' gia' il default: la riga era solo rumore, ed e' costata una
 > chiamata.
+
+### Secondo giro, direttiva «ciò che è nel kit, mettilo» (26/08)
+
+Costruito il set **`scrim`** (page Overlay), `tipo = offcanvas | modal`, coi token semantici
+`color/display/overlay/{scrim,backdrop}`. Ritirato lo stato `focus` di `link/default` dopo
+averlo costruito e misurato. Cancello: **199 righe su 200 identiche alla cifra**, e la
+duecentesima è una correzione (sotto).
+
+> **«Quale dei due è il valore» era una domanda mal posta.** Il kit non dichiara un velo
+> ambiguo: ne rende **due** — `#overlay` `#1a1c1e` (core.css:12121, iniettato da
+> `overlayCreate()` su 49 pagine) e `.modal-backdrop` `#000000` (bootstrap.css:5901, 2
+> pagine), stesso `inset: 0` e stesso z-index 1040. La lettura fedele non è scegliere: è
+> modellarli tutti e due e tenere la segnalazione che due veli per lo stesso ruolo sono un
+> difetto **del kit**. In tutti e due l'`opacity: .5` sta sull'ELEMENTO, non nel colore:
+> in Figma nodo a `opacity 0.5` e fill sul colore pieno — si modella il meccanismo.
+
+> ⚠ **La decorazione del testo NON è per variante quando le etichette hanno lo stesso nome
+> di layer.** Figma propaga la modifica di un layer alle varianti sorelle: su `link/default`
+> **una** `setTextStyleIdAsync` su **una** etichetta cambia **tutte e sei** — verificato in
+> call pulita, mentre la lettura in-call dice il contrario. Falliti, in quest'ordine:
+> scrittura sul nodo, sul range, riscrittura dei `characters`, ricostruzione del nodo TEXT da
+> zero, scollegamento dalla property `Label Text`. Il test che chiude la diagnosi è quello
+> **d'ordine** — scrivere le sottolineate per prime e le altre per ultime: se l'ultima
+> scrittura vince per tutte, la condivisione è strutturale. I **legami di fill** invece sono
+> per nodo e funzionano: colore sì, decorazione no.
+
+> **Corollario: `focus` su `link/default` non è rappresentabile**, perché differisce da
+> `enabled` per la sola underline — senza, sarebbe uno stato dichiarato che non rende niente,
+> cioè il difetto trovato su `navbar/object` lo stesso giorno. Costruito e ritirato. Costo
+> dichiarato: la underline di `hover` è andata persa e non si rimette via script (riscriverla
+> la porterebbe su `enabled`, cioè su 50 pagine); si rimette a mano dall'interfaccia, dove la
+> propagazione non scatta.
+
+> **Misurare prima di costruire ha ristretto il lavoro da cinque famiglie a una.** Il `focus`
+> del kit è distinto solo su `.btn-link`: su `.btn-primary`/`.btn-secondary` e su
+> `.btn-default` (Size=default) rende come l'hover, e su `.btn-xs.btn-default` rende come
+> l'enabled (la underline la porta il solo `:hover`, core.css:10287). Lì «hover + Focus Ring»
+> e «enabled + Focus Ring» erano già esatti, e non serviva nessuna variante nuova.
+
+> **E stavo per «correggere» una famiglia sana.** La prima lettura di `button/text/default`
+> diceva `enabled` e `hover` identici: misurava il **nodo variante** invece del `wrap`, che è
+> il nodo che dipinge. Letto il wrap, la famiglia è completa e giusta — bordo `#0047BB` su
+> hover a `Size=default`, underline a `Size=xs`, `border-pressed` su pressed.
+
+> **Il cancello ha corretto una schermata dichiarata chiusa.** `profilo — xs` è passata da
+> 2713 a **2653**, che è **il valore del kit**: non una regressione ma la pagina che arriva
+> sul numero giusto — quindi `profilo` non era a Σ 0 a xs, era **+60**, e la base ne
+> dichiarava un terzo valore ancora (`figma-altezze.json`: 2793). *Un delta inatteso si
+> giudica contro il kit, non contro il baseline: il baseline può essere il difetto.*
