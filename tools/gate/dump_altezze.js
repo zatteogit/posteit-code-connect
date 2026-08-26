@@ -79,8 +79,17 @@ for (const f of frames) {
   righe.push(m[1] + '\t' + m[2] + '\t' + f.width + '\t' + (Math.round(h * 10000) / 10000));
 }
 
+// SCHERMATE TAGLIATE DI PROPOSITO (decisione dell'utente, 26/08). `menu` rende il
+// drilldown, che nel kit copre dal fondo della testata al fondo del VIEWPORT: sotto,
+// la pagina resta scoperta. La scelta e' stata tagliare il frame al viewport
+// (`primaryAxisSizingMode: FIXED` + `clipsContent`). La guardia sullo sbordamento
+// deve saperlo, altrimenti riporta `ok: false` per sempre — e il 26/08 il taglio e'
+// stato scambiato per il difetto «frame di pagina FIXED» del 19/08 e disfatto.
+const TAGLIATE = /^menu · /;
+
 const sbordi = [];
 for (const f of frames) {
+  if (TAGLIATE.test(f.name)) continue;
   const fig = (f.children && f.children[0] && f.children[0].absoluteBoundingBox)
     ? f.children[0].absoluteBoundingBox.height : null;
   const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
