@@ -198,3 +198,56 @@ corretto**: qui e' un distanziatore.
 > (`core.css:9974`). Con quello va a 92, e i 3,5 che restano sono metriche di testo — lo
 > stesso residuo di «Segna come letto» (164 contro 167,03) e «Dal piu' recente» (145 contro
 > 148,22), che secondi non sono.
+
+## Quarto giro (26/08) — le mains di `trendy`, e altri due falsi positivi dichiarati
+
+Altri **46** nodi chiusi, e le **200 altezze restano a 557.250,8827, identiche alla cifra**
+prima e dopo ogni passo. E' il conto che rende leggibile la classe: un guscio ha *gia'* la
+scatola giusta, quindi riempirlo non muove un pixel e **nessun cancello numerico puo'
+accorgersi ne' del difetto ne' della correzione**.
+
+| dove | nodi | esito |
+|---|---|---|
+| `trendy/single` + `trendy/stretch` (**mains**) | 10 | CTA `button/text/on-concept` `Size=xs`, «Scopri l'offerta» + `001b-arrow-forward-m` → **130** contro i 130,16 del kit |
+| `home` | 8 | due `.btn.btn-xs.btn-secondary.m-0` per banda: «Vedi tutti» **104** contro 103,69, «Vai alla sezione notizie» **196** contro 195,52 |
+| `login` | 16 | due `link/default` («Registrati» **103** contro 102,44, «Hai dimenticato le tue credenziali?» **294** contro 293,78) e due `.btn-responsive` («Accedi» **89/104** contro 88,84/103,53, «Accedi con PosteID» **174/201** contro 173,55/200,33) |
+| `form-privacy` | 12 | «Conferma i tuoi dati» **390/202** contro 390/201,8, «Indietro» **390/110** contro 390/109,69, «Salva e continua dopo» **390/249** contro 390/248,5 (`button/text/default` + `047a-inventory-m`) |
+
+> **`insertChild` che si rifiuta con «New parent is an instance or is inside of an instance»
+> dice DOVE sta il guscio, non che non si possa riempire.** I tre `button/text/on-concept` di
+> `home` non erano contenuto di pagina: stavano nelle **mains** di `trendy/single` e
+> `trendy/stretch`, e il censimento per pagina li vedeva perche' li vede attraverso l'istanza.
+> Il rifiuto e' stato la diagnosi: cercati nel set, erano su **tutte e dieci le varianti**, e
+> una correzione sola le ha chiuse tutte. *Quando una scrittura di pagina viene respinta,
+> chiedi a chi appartiene il nodo prima di cercare un'altra leva.*
+
+> ⚠ **E il rifiuto e' costato l'intera chiamata.** `use_figma` e' transazionale: lo script
+> riempiva i gusci di `home` *e* poi quelli del trendy, e l'errore sull'ultimo ha annullato
+> anche i primi otto — che sembravano falliti per una ragione loro. *Un errore in fondo a uno
+> script non e' un errore di cio' che sta in fondo.*
+
+### Altri due falsi positivi, verificati come `Track`
+
+- **`left`** (18 nodi, header, sm·md·lg e **mai a xs**). E' il gruppo di sinistra della testata,
+  che su `login`, `form-*` e le pagine slim non ha contenuto: il frame resta vivo **apposta**,
+  perche' nasconderlo rompe la simmetria che centra il marchio (regola scritta in `CLAUDE.md`
+  il 31/07). Che sia assente a xs e' la conferma: li' `component/header/main/show-left-group`
+  e' `false`, quindi non c'e' niente da bilanciare.
+- **`col`** (3 nodi, `trendy/single`, sm·md·lg). E' il distanziatore che da' meta' pannello al
+  contenuto: nel kit ogni `.row` del trendy ha un solo `col-sm-6` e l'altra meta' e' vuota. E
+  anche qui **manca a xs**, dove il kit passa a `col-xs-12`.
+
+> **Due falsi positivi su tre condividono la stessa prova, e non e' il kit: e' la banda che il
+> nodo salta.** Un guscio per dimenticanza c'e' a tutte e quattro le bande, perche' nasce da
+> una composizione ripetuta; un distanziatore deliberato compare **esattamente dove il modello
+> lo richiede** e sparisce dove non serve. La partizione per banda e' un discriminante che si
+> calcola **senza aprire il CSS**, e va guardata prima di andare a misurare.
+
+Elenco dichiarato dei nomi esclusi dal predicato: **`Track`** (32), **`left`** (18), **`col`**
+(3), e i nodi il cui nome dichiara gia' di essere uno spazio (`separator (spazio: 8 padding +
+8 banda)`).
+
+**Restano 145 gusci veri**, su 15 pagine: `cerca-risultati-luoghi` 16, `bacheca-messaggio` 16,
+`vol-01` 15, `index` 12, `bacheca` 12, `profilo` 8, `form-01` 8, `form-02` 7, `gamma` 4,
+`landing` 4, `premium` 4, `documentale` 4, `glossario` 4, `cerca-risultati` 4,
+`form-esito-01` 3, `a02` 2.
