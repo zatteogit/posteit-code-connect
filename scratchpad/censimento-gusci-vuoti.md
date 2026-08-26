@@ -380,3 +380,28 @@ delle card di `landing`/`premium` (`Card/reactive/icon` e `Card/picture/default`
 di default «Button» col `+` dove il kit da' **«Button label» senza icona, 123,27x36**
 (`cards-reactive-basic-01`, `cards-picture-01`) e, sulla card di mezzo, `.btn-xs.btn-default` con la
 freccia a **111,27**. Sono **main condivise**: il conto dei consumatori va fatto prima.
+
+### Le CTA delle card: «Button» col `+` dove il kit ha «Button label» senza icona
+
+Trovate dal censimento del `+` (sopra), su `landing` e `premium`. Il kit:
+
+| include | bottone | reso |
+|---|---|---|
+| `cards-reactive-basic-01` (card 1 e 3) | `.btn.btn-xs.btn-primary` «Button label», **niente icona** | **123,27 x 36** |
+| `cards-reactive-basic-02` (card 2) | `.btn.btn-xs.btn-default` + `001b-arrow-forward-m` in testa, «Button label» | **111,27 x 36** |
+| `cards-picture-01` | `.btn.btn-xs.btn-primary` «Button label», niente icona | **123,27 x 36** |
+
+Corretto: le main `picture/default` e `reactive/icon` portano ora l'etichetta del kit senza icona; su
+`landing` e `premium` le tre card reactive per banda sono a **124 · 112 · 124** contro
+123,27 · 111,27 · 123,27. **200 altezze a delta 0** dopo ognuno dei tre passi.
+
+> **Correggere la main non basta quando l'istanza ha un override, e il censimento non lo dice.** Le
+> card di `landing` portavano `Has Icon=true`, `Label Text=Button` e `Size=xs` **sull'istanza**: dopo
+> aver corretto `reactive/icon` non si e' mossa una virgola, e la larghezza restava 116. Le card
+> `picture/default` invece ereditavano, e la stessa correzione le ha sistemate tutte. *Prima di
+> decidere il tier, leggi le property dell'ISTANZA, non solo quelle della main.*
+
+> **Il `Margin` di `button/text/*` vale 8px di larghezza**, e con `Margin=default` la card di mezzo
+> usciva **120** invece di 112. Il kit da' `padding: 2px 0` — nessun margine orizzontale — quindi la
+> variante giusta e' `Margin=none`. Un asse che si legge come «spaziatura esterna» qui e' larghezza
+> del bottone.
