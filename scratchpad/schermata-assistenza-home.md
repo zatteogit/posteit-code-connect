@@ -566,3 +566,93 @@ ma una conclusione scritta dal lato #26 va corretta.
 Conseguenza operativa, già in `HANDOFF.md`: al check-in di una PR, **controllare sempre se
 `main` è avanzato e mergiarlo**. Il 13/08 alle ~19:40 e alle ~04:55 del 14/08 la PR #26 era
 `dirty` proprio per questo, e il conflitto era ogni volta su questo file.
+
+## Riapertura del 26/08: Σ 300,87 → 1,57, e due difetti soli
+
+La fotografia live del 25/08 aveva riaperto la schermata (era chiusa a Σ 22,28 il 13/08).
+La scomposizione a due livelli l'ha ridotta a **due cause**, e nessuna delle due era di
+questa pagina: una è di una **famiglia di card con 72 istanze**, l'altra è un padding
+d'istanza a due bande su quattro.
+
+**Livello 1 — testata e piede combaciano, tutto il delta è in `main`.** Testata 96·108·108·108
+e piede 541·443·597·597, il kit al pixel: quindi il delta di pagina
+(+82,02 / +48,65 / +145,10 / +25,10) sta tutto dentro `main`.
+
+**Livello 2 — sei blocchi, e uno spiega il 100 %.**
+
+| blocco | xs | sm | md | lg |
+|---|---|---|---|---|
+| 0 hero `concept-a` | 0 | 0 | **−8** | **−8** |
+| 1 multiwrap `hidden-xs` | 0 | 0 | 0 | 0 |
+| 2 «Contatta l'assistenza» | +0,01 | −0,90 | −0,45 | −0,45 |
+| 3 **`content-main`** | **+80** | **+48** | **+152** | **+32** |
+| 4 multiwrap «Altri servizi» | +1,01 | +0,55 | +0,55 | +0,55 |
+| 5 `display-pop` | 0 | 0 | 0 | 0 |
+
+### Il blocco 3: un difetto di famiglia, non di pagina
+
+Dentro `content-main` le due prime righe (`h2` 68·68·68·74 e searchbar 84) sono **esatte**;
+tutto sta nella riga delle card. E lì l'aritmetica torna alla cifra a tutte e quattro le bande:
+la card `simple/default` è **+16 a xs, sm e lg** e **+76 a md**, e le righe di card sono 5 · 3 · 2 · 2.
+`5×16 = 80`, `3×16 = 48`, `2×76 = 152`, `2×16 = 32`.
+
+La causa: lo SLOT `Bottoni` mostrava **i due bottoni di default ereditati** — `Label Text = «Button»`,
+`Size = default` (52), `Has Icon = true` — dove il kit dà **un solo `.btn.btn-xs.btn-primary` senza
+icona** («Vedi tutto n_0N»). A md i due non stanno affiancati in 247px e vanno a capo: 52+8+52 = 112
+invece di 36, cioè i +76.
+
+> **Quando ogni consumatore mostra la stessa cosa e nessuno la vuole, il difetto è del main.**
+> Censite **72 istanze su 4 pagine** (`assistenza-home`, `cerca-mappa-risultati`, `profilo`,
+> `glossario`) camminando i 200 frame a taglio interlacciato: **una firma sola**, identica su tutte
+> e 72 — i due bottoni di default. Nessun consumatore aveva mai autorato lo slot. È la firma già
+> pagata su `Card/picture`, con il segno opposto: là 88 istanze su 88 **sovrascrivevano** la stessa
+> cosa, qui 72 su 72 **subiscono** la stessa cosa.
+
+> **E i quattro consumatori vogliono quattro CTA diverse**, quindi lo SLOT è il carrier giusto e il
+> contenuto è per pagina: `assistenza-home` un `.btn-xs.btn-primary`; `glossario` **nessuna CTA**;
+> `profilo` un `.btn-xs.btn-default.btn-link` con `001b-arrow-forward-m`; `cerca-mappa-risultati`
+> **due**, `.btn-xs.btn-secondary` + `.btn-cta.btn-xs.btn-primary.pull-right`. Ciò che accomuna tutti
+> e quattro è **`.btn-xs`**: per questo il default della main è ora *un* bottone `Size=xs`, senza
+> icona. Le altre tre pagine si sono mosse **verso** il kit senza toccarle —
+> `cerca-mappa-risultati` 239,94 → **79,94**, `profilo` 140 → **60**, `glossario` 416,62 → **320,62**.
+
+> ⚠ **La correzione sulla main non ha mosso NIENTE finché non si è forzato il ricalcolo.** L'istanza
+> della card leggeva già 510 (il valore del kit) mentre la pagina continuava a dire 3949,10: la
+> geometria stantia stava **sopra** la card. La leva che scioglie è un tocco in **sola lettura** di
+> `absoluteBoundingBox` su tutto il sottoalbero (16 livelli): il round-trip di
+> `primaryAxisSizingMode` è una **scrittura**, e scrivere dentro un'istanza annidata rigenera gli id
+> dei fratelli — la prima corsa è morta con «Node with id … not found» a metà camminata.
+
+### Il blocco 0: il `margin-top` del `.btn` che manca a md e lg
+
+`abstract-advantage` misurava 84 dove il kit dà 92, e **solo a md e lg**. Il `btn-container` aveva
+`paddingTop 24`; il kit dà `mt-3 mt-md-4`, cioè 24 di utility **più** gli 8 del `margin-top` del
+`.btn` (`core.css:9118`) = **32**. A xs (24 = 16+8) e a sm (24 = 16+8) il valore era già giusto:
+la banda dove il difetto morde è quella dove l'utility cambia, e chi ha scritto i quattro letterali
+ha copiato il valore di sm su md e lg senza aggiungere l'utility nuova.
+
+> **Un letterale per banda esprime qualunque rampa e non ha nessun cancello.** È la stessa classe già
+> nominata sui `.btn-container` il 19/08: *«un `mt-md-4` mancante costa 8px su due bande, cioè
+> esattamente la taglia che passa sotto ogni misura di pagina»*.
+
+### Il pixel del wrap `.sr-only`
+
+La somma dei sei blocchi supera `main` di **1 esatto a tutte e quattro le bande** — una costante, cioè
+una causa sola. È il primo `.content-wrap` di «Altri servizi», che porta `class="… sr-only"`: Bootstrap
+gli dà **`margin: -1px`**, e la regola `.content-wrap { position: relative }` **batte** l'`absolute` di
+`.sr-only`, quindi il wrap **è in flusso** e il suo `margin-top` negativo esce dal blocco. Misurato: il
+blocco 4 comincia a 2619 dove il precedente finisce (col margine) a 2620.
+
+L'auto-layout non sovrappone: il portatore è il `paddingBottom` del blocco **precedente**, che si
+accorcia di altrettanto (24 → 23 a xs, 32 → 31 da sm) — la stessa ricetta già usata per il
+`margin-top: -32` di `.content-multiwrap`, con la ragione scritta nel nome del nodo.
+
+> **`.sr-only` con `position: relative` non è invisibile al layout: è invisibile e basta.** Un
+> elemento nascosto ai vedenti che però **occupa 32px di flusso e ne toglie 1** è il tipo di dettaglio
+> che nessuno cerca, perché il nome dice «non si vede».
+
+**Esito: 4619,30 · 4569,65 · 4100,10 · 3924,10 contro 4618,28 · 4570 · 4100 · 3924.**
+Delta **+1,02 / −0,35 / +0,10 / +0,10**, Σ **1,57**. Quattro blocchi su sei a delta 0; i due residui
+sono frazioni di line box sulle card icona (Figma porta ≈+0,5 per card: a xs le due si impilano e
+fanno +1,01, da sm ne comanda una sola e fa +0,55). **196 bande su 200 ferme**, e le quattro mosse
+sono `assistenza-home`.

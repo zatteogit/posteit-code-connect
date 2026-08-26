@@ -1,7 +1,7 @@
-assistenza-home	xs	414	4700.2998
-assistenza-home	sm	768	4618.6499
-assistenza-home	md	1024	4245.1001
-assistenza-home	lg	1200	3949.1001
+assistenza-home	xs	414	4619.3
+assistenza-home	sm	768	4569.65
+assistenza-home	md	1024	4100.1
+assistenza-home	lg	1200	3924.1
 assistenza-chiamaci	xs	414	3726
 assistenza-chiamaci	sm	768	2959
 assistenza-chiamaci	md	1024	3183
@@ -18,10 +18,10 @@ cerca-mappa	xs	414	1487
 cerca-mappa	sm	768	1603
 cerca-mappa	md	1024	1775
 cerca-mappa	lg	1200	1753
-cerca-mappa-risultati	xs	414	2044
-cerca-mappa-risultati	sm	768	1518
-cerca-mappa-risultati	md	1024	1698
-cerca-mappa-risultati	lg	1200	1718
+cerca-mappa-risultati	xs	414	1980
+cerca-mappa-risultati	sm	768	1486
+cerca-mappa-risultati	md	1024	1666
+cerca-mappa-risultati	lg	1200	1686
 cerca-risultati	xs	414	3871
 cerca-risultati	sm	768	2828
 cerca-risultati	md	1024	2994
@@ -82,7 +82,7 @@ index · MyPoste (area clienti)	xs	414	5405.6401
 index · MyPoste (area clienti)	sm	768	4598.6401
 index · MyPoste (area clienti)	md	1024	4292.6396
 index · MyPoste (area clienti)	lg	1334	4304.6396
-profilo · Il tuo profilo	xs	414	2793
+profilo · Il tuo profilo	xs	414	2713
 profilo · Il tuo profilo	sm	768	2005
 profilo · Il tuo profilo	md	1024	1735
 profilo · Il tuo profilo	lg	1334	1726
@@ -162,10 +162,10 @@ documentale · Documentale	xs	414	1802.8
 documentale · Documentale	sm	768	1599.2
 documentale · Documentale	md	1024	1824.2
 documentale · Documentale	lg	1334	1812.2
-glossario · Glossario	xs	414	2383
+glossario · Glossario	xs	414	2319
 glossario · Glossario	sm	768	1715
 glossario · Glossario	md	1024	1781.1875
-glossario · Glossario	lg	1334	1872
+glossario · Glossario	lg	1334	1840
 login	xs	414	1445
 login	sm	768	1295
 login	md	1024	1309
