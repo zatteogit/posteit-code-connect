@@ -153,3 +153,48 @@ filtri a xs·sm e' fissato sull'istanza, con la ragione nel nome del nodo.
 `bacheca-messaggio` 16, `index` 12, `profilo` 8, `form-01` 8, `form-02` 7, `gamma` 4,
 `landing` 4, `premium` 4, `documentale` 4, `glossario` 4, `cerca-risultati` 4,
 `form-esito-01` 3, `a02` 2.
+
+## Terzo giro (26/08) — `cerca-spedizioni` e `bacheca`, e il primo falso positivo
+
+Altri **60** gusci chiusi. Totale del giorno: **224**. Il predicato grezzo passa da 459 a
+**237**, ma 32 di quelli non sono gusci (sotto) → **205 veri**, su 20 pagine.
+
+| pagina | gusci | esito |
+|---|---|---|
+| `cerca-spedizioni` | 28 | 5 `show-more` per banda (`link/default` + `019a-plus-m`, «Dettagli spedizione») e 2 bottoni pieni («Richiedi» 52, «Partecipa» 36) |
+| `bacheca` | 32 | 5 `link/lever` per banda (Tutti · Da fare · Novità · Altro · Avvisi) e 3 link d'azione con icona (`036a-delete-m`, `083a-mail-m`, `051a-forum-m`) |
+
+Larghezze contro il kit: `show-more` **178** contro 177,39; «Richiedi» **112** contro 111,55;
+«Partecipa» **107** contro 106,95; i cinque lever **74·91·86·75·83** contro
+73,02·90,27·85,70·74,86·82,30. Le 200 altezze restano a **557.250,8827**.
+
+### ⚠ Il primo falso positivo del predicato: `Track`
+
+I 32 nodi chiamati **`Track`** dentro `div.progress.progress-rounded` **non sono gusci**:
+sono il frame strutturale largo quanto la pista, e a dipingere e' il **genitore**
+(`#EEF0FF`, il colore che il kit da' a `.progress.progress-rounded`); il segmento blu vive
+nello SLOT `Segments` accanto. Un frame senza figli, senza fill e senza stroke **puo' essere
+corretto**: qui e' un distanziatore.
+
+> **Un predicato che descrive la firma di un difetto descrive anche i sosia di quella
+> firma.** Il rimedio non e' raffinare il predicato — «e' strutturale» non e' una proprieta'
+> leggibile — ma tenere un elenco **dichiarato** di nomi esclusi, che si allunga solo dopo
+> aver guardato il nodo. Da verificare allo stesso modo, prima di toccarli: `left` (18) e
+> `col` (3).
+
+⚠ Aperto, trovato di passaggio: il raggio della pista e' **8** in Figma e **24** nel kit.
+
+### Due errori miei, e come si sono visti
+
+> **Un guscio invisibile sostituito da un'istanza torna VISIBILE.** «Segna come letto» e'
+> `hidden-xs hidden-sm` (il kit lo nasconde sotto 992) e in Figma il guscio era spento: la
+> mia istanza e' nata accesa, cioe' ho aggiunto un bottone dove il kit non ne ha. Le altezze
+> non si sono mosse — il bottone e' inline — quindi **nessun cancello numerico lo avrebbe
+> detto**. Si vede solo rileggendo `visible` prima e dopo. *Chi sostituisce un nodo eredita
+> anche i suoi stati, non solo la sua scatola.*
+
+> **La regola posizionale del `.btn`, terza volta.** «Elimina» usciva 84 contro i 95,55 del
+> kit; e' il **secondo** `.btn` della riga, quindi prende `padding: 4px` per lato
+> (`core.css:9974`). Con quello va a 92, e i 3,5 che restano sono metriche di testo — lo
+> stesso residuo di «Segna come letto» (164 contro 167,03) e «Dal piu' recente» (145 contro
+> 148,22), che secondi non sono.
