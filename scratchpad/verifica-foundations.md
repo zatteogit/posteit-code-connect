@@ -2199,3 +2199,70 @@ numero giusto e col peso su `:focus`.
 > era stato scritto niente. L'API che risolve nel contesto è `variable.resolveForConsumer(nodo)`.
 > Residuo dichiarato: Figma tiene i colori in float e il round-trip dà **4,4972** dove
 > l'esadecimale del kit dà **4,4975**; in tavola sta il numero del kit, che è la sorgente.
+
+### §24 — «Focus però ha anche il ring»
+
+Rilievo dell'utente, ed è quello che ha aperto il reperto più grosso della sessione.
+
+**Ha ragione sul fatto**: `a:focus:not(.stretched-link)` prende `outline: 3px solid #E47701`
+(`core.css:1370`), spento per il fuoco da mouse (`:not(:focus-visible)` e `.focus-mouse`).
+Quindi l'anello c'è **esattamente** nel caso da tastiera, cioè quello che avevo chiamato non
+discutibile.
+
+**Ma l'anello risponde ad altri criteri.** SC 2.4.7 («il fuoco si vede») e SC 1.4.1 («il
+colore non è l'unico veicolo») sono soddisfatti dall'anello; **SC 1.4.3 no**, perché riguarda
+il *leggere le lettere* e un contorno attorno a una parola non alza il contrasto della parola.
+Il verdetto sul testo non cambia.
+
+> **Quello che cambia è la correzione, ed è un miglioramento vero.** Se l'anello segnala già
+> il fuoco, la schiaritura del testo **su `:focus` è ridondante**. Separando il selettore —
+> `:focus` che resta a `#0047bb` (7,88), la schiaritura che sopravvive per il solo `:hover` —
+> cade la metà **non discutibile** del difetto senza toccare la palette, e resta esposto solo
+> il caso su cui l'applicabilità è argomentabile. Nessuna delle due strade che avevo scritto
+> ci arrivava: le avevo dedotte dal colore, non dallo stato.
+
+### E la domanda ha trovato un difetto più grosso di quello che stavamo discutendo
+
+Se l'anello è il portatore del segnale, allora **il segnale ha una soglia sua** — SC 1.4.11,
+3:1 contro il colore adiacente. Non l'avevo mai misurata: `sonda_a11y.mjs` contava la
+**presenza** dell'anello (1.984 tabulazioni, 0 senza) e mai il suo contrasto.
+
+Estesa la sonda a leggere anche **su cosa poggia** l'anello — e la sottigliezza che decide è
+che un `outline` si disegna **fuori** dal border box, quindi il colore adiacente non è quello
+dell'elemento a fuoco ma quello del primo antenato che dipinge. Misurato su 50 pagine × 2
+larghezze, **1.995 anelli**, `outline-offset: 0` su 1.992:
+
+| fondo | rapporto | anelli | |
+|---|---|---|---|
+| `#FFFFFF` | **3,03** | 859 | ✓ |
+| `#FDFDFD` | 2,98 | 421 | ✗ |
+| `#EEDC00` | **2,14** | 300 | ✗ |
+| `#F2F8FF` | 2,83 | 275 | ✗ |
+| `#0047BB` | 2,65 | 132 | ✗ |
+| `#EEF0FF` · `#FFE9E5` | 2,67 · 2,60 | 8 | ✗ |
+
+**1.136 su 1.995 — il 57% — sotto la soglia.** Voce 13 di `CENSIMENTO.md`.
+
+> **La stessa firma del difetto 12, su un valore indipendente.** L'anello fa **3,03 sul
+> bianco puro** e scende sotto ovunque; il blu di hover fa **4,4975 sul bianco puro** e scende
+> a 4,42 sul `#FDFDFD`. Due colori diversi, due criteri diversi, e tutti e due tarati contro
+> un fondo **che il corpo del documento non usa**. *Quando due valori indipendenti mancano la
+> loro soglia della stessa frazione, il sospettato non è nessuno dei due: è il fondo su cui
+> sono stati calibrati.*
+
+> **La tavola lo diceva già, e senza numeri era invendicabile.** Il blocco Focus portava
+> «l'arancione ha 3,03 contro il bianco, appena sopra la soglia, e scende sotto su tutte le
+> altre superfici»: la frase era **giusta e calcolata**, mai misurata, e non diceva quanto
+> spesso il caso si presenti — che è l'informazione che decide se il rimedio serve. Ora porta
+> i quattro rapporti e il fatto che più della metà degli anelli del kit ci cade dentro. *Una
+> frase vera senza il suo numero non è falsificabile e non è azionabile: sono due difetti in
+> uno.*
+
+> **E il rimedio la libreria ce l'ha già**: un filo bianco fra il controllo e l'anello, il
+> modello del cursore della barra di scorrimento, che è il terzo esempio del blocco. Nel kit
+> è applicato a **3 anelli su 1.995** — gli unici con `outline-offset: 8px`.
+
+> ⚠ **La sezione era sbordata di nuovo, per UNA riga di testo.** Riscritta la frase, il frame
+> è passato da 4683 a 4699 e la SECTION è rimasta indietro di 16. Seconda volta in due giri.
+> *Il gate d'igiene non è una cosa di fine giro: è la riga dopo ogni scrittura che tocca
+> un'altezza.*

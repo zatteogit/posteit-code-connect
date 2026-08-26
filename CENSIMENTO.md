@@ -170,6 +170,37 @@ renderizzato su 50 pagine, non letti dal CSS.
     `text-decoration: underline`: il colore non è mai l’unico veicolo.
     Lo stesso valore è usato come fondo su `.switch … :hover` e `.link-lever:hover`, dove
     la soglia è 3 e regge.
+    **C’è una terza strada, ed è migliore delle due che avevo scritto.** Su `:focus` il kit
+    disegna già l’anello arancione (`a:focus:not(.stretched-link)`, `core.css:1370`), quindi
+    lì il cambio di colore è **ridondante**: il fuoco si vede dall’anello, non dal blu più
+    chiaro. Separando il selettore — `:focus` che resta a `#0047bb` (7,88) e la schiaritura
+    che sopravvive per il solo `:hover` — cade la metà non discutibile del difetto **senza
+    toccare la palette**, e resta esposto solo il caso su cui l’applicabilità è argomentabile.
+    Nota: il ring **non** salva SC 1.4.3, che riguarda il leggere le lettere; risponde a
+    SC 2.4.7 e a SC 1.4.1. Cambia la correzione, non il verdetto.
+
+13. **L’anello di fuoco non arriva a 3:1 su nessuna superficie tranne il bianco puro.**
+    `outline: 3px solid #E47701` (`core.css:1363-1391`) è l’unico indicatore di fuoco del
+    kit, e SC 1.4.11 chiede **3:1** contro il colore adiacente. Misurato sul reso, 50 pagine
+    × 2 larghezze, mettendo a fuoco da **tastiera** ogni interattivo — **1.995 anelli**, tutti
+    con `outline-offset: 0`, cioè a filo dell’elemento:
+
+    | fondo dietro l’anello | rapporto | anelli | |
+    |---|---|---|---|
+    | `#FFFFFF` — card e pannelli | **3,03** | 859 | ✓ |
+    | `#FDFDFD` — corpo del documento | 2,98 | 421 | ✗ |
+    | `#EEDC00` — giallo del marchio | **2,14** | 300 | ✗ |
+    | `#F2F8FF` — azzurro di servizio | 2,83 | 275 | ✗ |
+    | `#0047BB` — blu | 2,65 | 132 | ✗ |
+    | `#EEF0FF` · `#FFE9E5` | 2,67 · 2,60 | 8 | ✗ |
+
+    **1.136 anelli su 1.995 — il 57% — stanno sotto la soglia**, e il caso peggiore è la
+    barra del marchio. Il 3,03 sul bianco dice che il colore è stato calibrato **contro il
+    bianco puro**: è la stessa firma del difetto 12, dove `#4270e4` fa 4,4975 sul bianco e
+    scende a 4,42 sul `#FDFDFD` del `body`. Due valori indipendenti, tutti e due tarati su un
+    fondo che il kit non usa.
+    La libreria conosce già il rimedio — un filo bianco fra il controllo e l’anello, come sul
+    cursore della barra di scorrimento — e nel kit lo applica a **3 anelli su 1.995**.
 
 ## 3. Figma, in numeri
 

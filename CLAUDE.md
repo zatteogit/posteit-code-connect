@@ -7077,3 +7077,58 @@ fondo pagina, `#F2F8FF` e giallo navbar.
 > execution failed due to an internal error»* **può aver applicato tutto** — è successo qui, e
 > la rilettura in chiamata pulita l'ha detto. Vale la regola già scritta per il timeout:
 > rileggere lo stato prima di ri-eseguire.
+
+## Il portatore del segnale ha una soglia sua (26/08) — «Focus però ha anche il ring»
+
+Rilievo dell'utente sul giro precedente, e ha aperto il reperto più grosso della sessione.
+Dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §24.
+
+**Fatti del kit da non ri-derivare.** `a:focus:not(.stretched-link)` prende
+`outline: 3px solid #E47701` (`core.css:1363-1391`), spento per il fuoco da mouse
+(`:not(:focus-visible)` e `.focus-mouse`): l'anello c'è **esattamente** nel caso da tastiera.
+Misurato sul reso mettendo a fuoco da **tastiera** ogni interattivo, 50 pagine × 2 larghezze:
+**1.995 anelli**, `outline-offset: 0` su 1.992, e i rapporti contro il fondo dietro sono
+**3,03** su `#FFFFFF` (859) · 2,98 su `#FDFDFD` (421) · **2,14** su `#EEDC00` (300) · 2,83 su
+`#F2F8FF` (275) · 2,65 su `#0047BB` (132) · 2,67 e 2,60 sugli ultimi due (8). **1.136 su
+1.995, il 57%, sotto il 3:1 che SC 1.4.11 chiede a un indicatore di fuoco.**
+
+> **Un anello di fuoco risponde a criteri diversi da quelli del testo che circonda, e il
+> primo riflesso li confonde.** SC 2.4.7 e SC 1.4.1 sono soddisfatti dall'anello; **SC 1.4.3
+> no**, perché riguarda il *leggere le lettere* — un contorno attorno a una parola non alza
+> il contrasto della parola. Il verdetto sul testo non cambia.
+
+> **Ma cambia la correzione, e in meglio.** Se l'anello segnala già il fuoco, la schiaritura
+> del testo su `:focus` è **ridondante**: separando il selettore (`:focus` che resta a
+> `#0047bb`, la schiaritura per il solo `:hover`) cade la metà non discutibile del difetto
+> **senza toccare la palette**. Nessuna delle due strade che avevo scritto ci arrivava, perché
+> le avevo dedotte dal **colore** invece che dallo **stato**. *Chiedi sempre che cos'altro
+> porta lo stesso segnale: se qualcosa lo porta già, il tuo portatore è di troppo, e togliere
+> è più economico che correggere.*
+
+> **Se il portatore del segnale è un altro elemento, quell'elemento ha una soglia sua — e
+> quella non l'avevo mai misurata.** `sonda_a11y.mjs` contava la **presenza** dell'anello
+> (1.984 tabulazioni, 0 senza) e mai il suo contrasto: un censimento che verifica «c'è» non
+> verifica «si vede». La domanda dell'utente è arrivata dallo stesso buco.
+
+> **Un `outline` si disegna FUORI dal border box**, quindi il colore adiacente non è quello
+> dell'elemento a fuoco ma quello del **primo antenato che dipinge**. Leggere il fondo
+> dell'elemento darebbe il blu del bottone dove l'anello sta in realtà sulla card bianca
+> dietro — e con `outline-offset: 0` i colori adiacenti sono due, il bordo dell'elemento e il
+> fondo esterno.
+
+> **Quando due valori indipendenti mancano la loro soglia della stessa frazione, il sospettato
+> non è nessuno dei due: è il fondo su cui sono stati calibrati.** L'anello fa **3,03 sul
+> bianco puro** e scende sotto ovunque; il blu di hover fa **4,4975 sul bianco puro** e scende
+> a 4,42 sul `#FDFDFD`. Due colori diversi, due criteri diversi (1.4.11 e 1.4.3), tutti e due
+> tarati contro un bianco **che il corpo del documento non usa**.
+
+> **Una frase vera senza il suo numero non è falsificabile e non è azionabile: sono due
+> difetti in uno.** Il blocco Focus diceva già «l'arancione ha 3,03 contro il bianco e scende
+> sotto su tutte le altre superfici» — giusta, e **calcolata**, mai misurata; e non diceva
+> quanto spesso il caso si presenti, che è l'informazione che decide se il rimedio serve. Il
+> rimedio la libreria ce l'ha (un filo bianco fra controllo e anello, il modello del cursore
+> della barra di scorrimento) e il kit lo applica a **3 anelli su 1.995**.
+
+> ⚠ **La sezione è sbordata di nuovo per UNA riga di testo** — frame da 4683 a 4699, SECTION
+> indietro di 16, seconda volta in due giri. *Il gate d'igiene non è una cosa di fine giro: è
+> la riga dopo ogni scrittura che tocca un'altezza.*

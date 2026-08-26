@@ -39,7 +39,7 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, s
 await new Promise(r => setTimeout(r, 800))
 const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 
-const RACCOLTA = { coppie: {}, bersagli: [], focus: {}, corpi: {}, saltate: [], esclusi: [], nonTesto: {}, suImmagine: 0 }
+const RACCOLTA = { coppie: {}, bersagli: [], focus: {}, anelloContrasto: {}, corpi: {}, saltate: [], esclusi: [], nonTesto: {}, suImmagine: 0 }
 
 for (const [nome, path] of PAGINE) {
   const slug = `__a11y_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
@@ -291,24 +291,40 @@ for (const [nome, path] of PAGINE) {
           //      `+ .square-control-button`);
           //   4. un ANTENATO o un suo discendente — `.box-rack:has(...) .box-wrap::before`.
           // Percio' si cerca in tutto il contenitore di controllo, pseudo compresi.
-          const cand = [['se', leggi(e)], ['::after', leggi(e, '::after')]]
+          const cand = [['se', leggi(e), e], ['::after', leggi(e, '::after'), e]]
           const f = e.nextElementSibling
-          if (f) { cand.push(['fratello ' + f.tagName.toLowerCase(), leggi(f)]); cand.push(['fratello ::before', leggi(f, '::before')]) }
+          if (f) { cand.push(['fratello ' + f.tagName.toLowerCase(), leggi(f), f]); cand.push(['fratello ::before', leggi(f, '::before'), f]) }
           const cont = e.closest('.box-rack, .form-check, .switch, .toggles, .square-control')
           if (cont) for (const n of cont.querySelectorAll('*')) {
             if (n === e || n === f) continue
             for (const ps of [null, '::before', '::after'])
-              cand.push(['contenitore ' + n.tagName.toLowerCase() + (ps || ''), leggi(n, ps)])
+              cand.push(['contenitore ' + n.tagName.toLowerCase() + (ps || ''), leggi(n, ps), n])
           }
           const vinc = cand.find(c => c[1].vale && /rgb\(228, 119, 1\)/.test(c[1].col))
             || cand.find(c => c[1].vale)
           const ombra = getComputedStyle(e).boxShadow
           const b = e.getBoundingClientRect()
+          // ⚠ un `outline` si disegna FUORI dal border box: il colore adiacente non e'
+          // quello dell'elemento a fuoco ma quello del primo ANTENATO che dipinge.
+          // Leggere il fondo dell'elemento darebbe il blu del bottone dove l'anello
+          // sta in realta' sulla card bianca dietro.
+          const dietro = n => {
+            for (let x = n && n.parentElement; x; x = x.parentElement) {
+              const c = getComputedStyle(x).backgroundColor
+              const m = c.match(/rgba?\(([^)]+)\)/)
+              if (!m) continue
+              const v = m[1].split(',').map(Number)
+              if (v.length < 4 || v[3] > 0.95) return `rgb(${v[0]}, ${v[1]}, ${v[2]})`
+            }
+            return 'rgb(255, 255, 255)'
+          }
           return { tag: e.tagName.toLowerCase(), tipo: e.type || null,
             cls: String(e.className || '').slice(0, 50),
             portatore: vinc ? vinc[0] : (ombra !== 'none' ? 'box-shadow' : 'NESSUNO'),
             anello: vinc ? `${vinc[1].sty} ${vinc[1].w}px ${vinc[1].col} off:${vinc[1].off}`
                          : (ombra !== 'none' ? ombra.slice(0, 60) : '—'),
+            colore: vinc ? vinc[1].col : null,
+            fondo: vinc ? dietro(vinc[2]) : null,
             w: Math.round(b.width), h: Math.round(b.height) }
         })
         if (!a) continue
@@ -316,6 +332,14 @@ for (const [nome, path] of PAGINE) {
         if (!anelli[k]) anelli[k] = { n: 0, es: [] }
         anelli[k].n++
         if (anelli[k].es.length < 3) anelli[k].es.push(`${a.tag}${a.tipo ? '[' + a.tipo + ']' : ''}.${a.cls}`)
+        // SC 1.4.11: l'indicatore di fuoco chiede 3:1 contro il colore adiacente.
+        // Finora la sonda misurava la PRESENZA dell'anello e mai il suo contrasto.
+        if (a.colore && a.fondo) {
+          const kk = `${a.colore} su ${a.fondo}`
+          if (!RACCOLTA.anelloContrasto[kk]) RACCOLTA.anelloContrasto[kk] = { n: 0, pagine: new Set() }
+          RACCOLTA.anelloContrasto[kk].n++
+          RACCOLTA.anelloContrasto[kk].pagine.add(nome)
+        }
       }
       RACCOLTA.focus[nome] = anelli
     }
@@ -348,6 +372,16 @@ const nonTesto = Object.entries(RACCOLTA.nonTesto).map(([k, v]) => {
 const piccoli = RACCOLTA.bersagli.filter(t => t.w < 24 || t.h < 24)
 const bocciati = piccoli.filter(t => !t.inline && t.vicino < 24)
 writeFileSync(JSONOUT || 'scratchpad/a11y-kit.json', JSON.stringify({
+  anelli: (() => {
+    const lin = c => (c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    const Lum = s => { const [r, g, b] = s.match(/\d+/g).map(Number); return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b) }
+    return Object.entries(RACCOLTA.anelloContrasto).map(([k, v]) => {
+      const [fg, bg] = k.split(' su ')
+      const [x, y] = [Lum(fg), Lum(bg)].sort((p, q) => q - p)
+      const r = (x + 0.05) / (y + 0.05)
+      return { coppia: k, occorrenze: v.n, pagine: v.pagine.size, rapporto: +r.toFixed(2), passa: r >= 3 }
+    }).sort((a, b) => b.occorrenze - a.occorrenze)
+  })(),
   coppie, nonTesto, suImmagine: RACCOLTA.suImmagine, focus: RACCOLTA.focus, corpi: RACCOLTA.corpi,
   bersagli: { totale: RACCOLTA.bersagli.length, sotto24: piccoli.length,
     inline: piccoli.filter(t => t.inline).length, spaziati: piccoli.filter(t => !t.inline && t.vicino >= 24).length,
