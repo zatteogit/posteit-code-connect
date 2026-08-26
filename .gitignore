@@ -82,3 +82,8 @@ scratchpad/validazione-chiuse-*/**/*.png
 
 # Stato locale di Playwright CLI: sessioni, profili e cache della macchina.
 .playwright-cli/
+
+# `scratchpad/stroke/` — gli scatti della sezione Stroke di Foundations, presi per
+# il controllo del 26/08. Stessa ragione di `affiancate/` e `gate-premium/`: nel
+# repo resta il RAPPORTO, che è il verdetto, non l'immagine su cui si è dato.
+scratchpad/stroke/*.png

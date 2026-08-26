@@ -636,3 +636,132 @@ breakpoint). Corretto anche il conteggio, che diceva 33.
 
 **Cancello dopo il giro**: origine (0,0), otto sezioni a `y=0`, gutter 80, zero margini
 negativi, **zero sovrapposizioni dentro ogni sezione**, zero stili `.doc/*` orfani.
+
+---
+
+# 11. Controllo su **Stroke** (26/08)
+
+Sezione `15781:9`. Verificata coi tre criteri della documentazione — *è vera? è completa?
+può divergere?* — e col kit interrogato solo dove la tavola afferma qualcosa sul codice.
+
+## 11.1 Che cosa reggeva
+
+**I sette campioni legano il proprio token, 1:1, e i valori sono esatti.** Risolti i token e
+confrontati con le didascalie, riga per riga:
+
+| campione | lega | valore risolto | didascalia | |
+|---|---|---|---|---|
+| `stroke/1` | `stroke/1` | 0,5 | «0.5px» | ✅ |
+| `stroke/2` | `stroke/2` | 1 | «1px» | ✅ |
+| `stroke/3` | `stroke/3` | 2 | «2px» | ✅ |
+| `stroke/4` | `stroke/4` | 8 | «8px» | ✅ |
+| `stroke/default` | `stroke/default` | →`stroke/2` = 1 | «1px → stroke/2» | ✅ |
+| `stroke/strong` | `stroke/strong` | →`stroke/3` = 2 | «2px → stroke/3» | ✅ |
+| `stroke/section` | `stroke/section` | →`stroke/4` = 8 | «8px → stroke/4» | ✅ |
+
+`stroke/0` non ha campione e rende `—`: **è la scelta giusta**, e corregge il difetto §7
+(«la barra di `spacing/0` disegna 4px dove il valore è 0»). 25 TEXT su 25 con stile.
+
+## 11.2 I quattro difetti trovati
+
+**a. Nessun tier di componente — ed è l'unica delle quattro sezioni di misura a non averlo.**
+L'incoerenza fra fratelli lo dice senza bisogno del kit: `Radius` ha il gruppo `Component`,
+`Spacing` ha `Utility responsive`, `Elevation` ha `Responsive`, **`Stroke` si fermava ai
+semantici**. E i token di componente ci sono, cinque:
+
+| token | catena |
+|---|---|
+| `component/accordion/item/border-width` | → `stroke/default` (1px) |
+| `component/divider/separator/border-width` | → `stroke/section` (8px) |
+| `component/table/border-width` | → `stroke/default` (1px) |
+| `component/tile/border-width` | → `stroke/default` (1px) |
+| `component/table/viewport/border-width` | **xs 1 · sm–lg 0** — l'unico che varia |
+
+Cioè la tavola dichiarava **8 token su 13**, e lasciava fuori l'unico che risponde al
+breakpoint — che è proprio il fatto notevole della famiglia.
+
+**b. La scala copre quattro degli otto spessori che il kit rende.** Censimento sui CSS di
+produzione (`core.css`, `myp.css`, `cerca.css`, bootstrap, slick) e sugli `stroke-width` di
+SVG e markup:
+
+| valore | dove, nel kit | token |
+|---|---|---|
+| 0 | azzeramenti | `stroke/0` ✅ |
+| **0,5** | **mai — zero occorrenze in tutti i CSS** | `stroke/1` — passo senza consumatore |
+| 1 | 76 regole + 20 `stroke-width` | `stroke/2` → `stroke/default` ✅ |
+| **1,5** | 7 `stroke-width` negli SVG | — |
+| 2 | 22 regole + 9 `stroke-width` | `stroke/3` → `stroke/strong` ✅ |
+| **3** | 5 regole, `outline-width` del ring di focus (`core.css` 1365 · 1390 · 1438 · 1452 · 10403) | — |
+| **4** | anello del pallino `.steps`, `border: .25rem solid #c6c6c9` (`core.css:11961`) | — |
+| 8 | 2 regole + 1 `stroke-width` | `stroke/4` → `stroke/section` ✅ |
+
+Il sottotitolo diceva «5 primitivi (0–8px) e 3 token semantici» e si leggeva come l'insieme
+completo degli spessori di bordo del sistema. Non lo è.
+
+**c. Sette inchiostri letterali** — `#333333`, che nella corsia documentale è il valore di
+`text/heading`: **valore giusto, ruolo sbagliato**. Allargando il censimento agli altri
+campionari: **31 inchiostri non legati** in tutto (Spacing 13 e Radius 11 in `#4d80e5`, un blu
+che **non corrisponde a nessuna variabile del file**), più **17 fondi `#f8f8f8`** anch'essi
+letterali, su cinque sezioni.
+
+**d. Nessun livello alto.** La sezione elencava cinque numeri e non diceva la regola che ogni
+superficie del sistema segue — `strokeAlign: INSIDE` + `strokesIncludedInLayout: true`, cioè
+il `border-box`. Era tutta esempi, che è esattamente ciò che la direttiva del 26/08 chiede di
+non fare («stare il più possibile alti, categorizzare, e poi fare gli esempi»).
+
+## 11.3 Che cosa è stato fatto
+
+1. **Gruppo `Component`** costruito clonando la convenzione di `Radius` (colonna 280 fissa
+   `.doc/eyebrow` + colonna FILL, badge `RESPONSIVE`), 5 righe.
+2. **Blocco alto `Come si disegna un bordo`**, prima degli esempi, con quattro regole: il
+   bordo sta *dentro* la scatola; tre portatori separati (spessore · colore · allineamento);
+   lo spessore non è responsive (12 su 13); un bordo trasparente è un bordo.
+3. **Nota di coda `Che cosa NON c'è, e perché`**, con la tabella di §11.2b: le tre assenze e
+   il passo senza consumatore, **misurati e dichiarati** invece che colmati inventando token.
+   Stessa forma della nota di Motion.
+4. **Legami**: creati `.Documentation:swatch/ink` (#4d80e5, campioni di *misura*),
+   `swatch/rule` (#333333, campioni di *bordo*) e `section/color/surface/muted` (#f8f8f8) —
+   **31 + 17 = 48 nodi legati**, colore identico, nessun pixel mosso.
+5. **`.doc/prose`** (11/16, interlinea *dichiarata*): `.doc/label` ha `lineHeight: AUTO`, che
+   va bene per un'etichetta di una riga ed è stretta per la prosa. 13 testi.
+6. Sottotitolo di sezione riscritto; i 7 campioni rinominati `campione — <token>` (si
+   chiamavano `Divider`/`Spacer`, che per un campione d'inchiostro è fuorviante).
+
+**Cancello**: sezione 942 → **2048**; 58 TEXT, **0 senza stile**; **0 sbordamenti**; 7
+campioni su 7 con token e inchiostro legati; page da (0,0), 8 sezioni a `y=0`, gutter **80**
+su sette intervalli.
+
+## 11.4 Tre cose che valgono oltre la sezione
+
+> **Una guardia sulle citazioni impedisce di pubblicare un'affermazione falsa.** Avevo
+> scritto in tavola che il colore del bordo lo porta `utility/border/color`, perché è quello
+> che dice `CLAUDE.md` (voce del 20/08: «ora hanno il loro token `utility/border/color`, alias
+> di `color/gray/80`»). **Quella variabile nel file non c'è**: lo spazio `utility/` contiene
+> solo spaziature e un `display/hidden-xs`, e l'unico portatore di `color/gray/80` con un nome
+> da bordo è `component/advantage-detail-spec/border-color` — cioè un token di *componente*
+> con dentro un ruolo di *utility*. Il controllo costa una riga (`vars.some(v => v.name === n)`
+> su ogni token nominato) e va eseguito **prima** di scrivere, non dopo: su una tavola di
+> documentazione un token inventato è indistinguibile da uno vero.
+
+> **Una differenza fra fratelli può essere deliberata, e allora si dichiara invece di
+> uniformarla.** I 31 inchiostri erano di due colori: il blu su barre e quadrati, il grigio
+> scuro sulle linee. La tentazione era una passata sola; il vincolo che la produrrebbe di
+> proposito però c'è — *una linea che sta per un bordo si legge come bordo solo se non è
+> colorata*. Due token, non uno, con la ragione scritta in entrambe le descrizioni.
+
+> **`.doc/label` ha l'interlinea `AUTO`, e nessuno se n'era accorto perché nessuno l'aveva mai
+> mandata a capo.** Su `Radius` e `Spacing` le descrizioni stanno tutte su una riga: il difetto
+> non esiste finché il testo non wrappa. È il gemello tipografico del «difetto che si vede solo
+> scrivendogli accanto» — e la firma è la stessa, un valore non dichiarato che regge per
+> coincidenza del contenuto. ⚠ Restano `AUTO` **19 stili `.doc/*` su 26**: qui è stato aperto
+> `.doc/prose` invece di correggere `.doc/label`, perché dichiararne l'interlinea muoverebbe la
+> scatola di ogni etichetta della page.
+
+## 11.5 Aperte, misurate, non decise
+
+- **Tre spessori senza token** (1,5 · 3 · 4) e **un passo senza consumatore** (0,5). Aggiungere
+  gradini alla scala è una decisione di sistema, non una correzione: la tavola ora li dichiara.
+- **`utility/border/color` non esiste** malgrado `CLAUDE.md` lo dia per creato il 20/08. Da
+  decidere se ricrearlo (le utility `border-*` del kit sono 1px `#C6C6C9` su 72 usi) o se
+  correggere la voce.
+- **19 stili `.doc/*` con `lineHeight: AUTO`** — inerte finché il testo non va a capo.

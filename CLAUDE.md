@@ -6234,3 +6234,55 @@ sistema.
 > perché esistono due bande; «un ciclo con easing pulsa» spiega perché l'ambiente è sempre
 > `linear`. Senza quelle frasi la tavola elenca numeri; con quelle, insegna a sceglierne di
 > nuovi — che è il lavoro di una fondamenta.
+
+## Il controllo su Stroke, e il token che la mia stessa memoria dava per creato (26/08)
+
+Sezione Stroke di Foundations verificata e corretta; dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §11. I sette
+campioni legavano già il token giusto coi valori esatti — quello che mancava era tutto
+intorno.
+
+**Inventario degli spessori del kit, da non ri-derivare** (censimento sui CSS di produzione e
+sugli `stroke-width` di SVG e markup): **0** (azzeramenti) · **1** (76 regole + 20 SVG) ·
+**1,5** (7 SVG) · **2** (22 regole + 9 SVG) · **3** (`outline-width` del ring di focus,
+`core.css` 1365 · 1390 · 1438 · 1452 · 10403) · **4** (anello del pallino `.steps`,
+`border: .25rem solid #c6c6c9`, `core.css:11961`) · **8** (2 regole + 1 SVG). Il **2px è il
+focus dei campi** (`border-width: 2px`, `core.css:4953` e sorelle), il **3px è il ring**: sono
+due cose diverse, e in CSS solo la prima occupa spazio. **`0,5px` non compare mai** — le due
+occorrenze di `.5px` in tutto il kit sono correzioni di `padding` in una `calc`.
+
+Ne discende che la scala Figma (`0 · 0,5 · 1 · 2 · 8`) **copre quattro degli otto spessori che
+il kit rende** e tiene un passo che nessuno consuma. Non è stato colmato inventando gradini:
+la tavola ora lo **dichiara**, nella forma già usata per Motion.
+
+> **Una guardia sulle citazioni impedisce di pubblicare un'affermazione falsa — e qui ha
+> smentito questo stesso file.** Stavo per scrivere in tavola che il colore del bordo lo porta
+> **`utility/border/color`**, perché è quello che dice la voce del 20/08 qui sopra. **Quella
+> variabile non esiste**: lo spazio `utility/` contiene solo spaziature e un
+> `display/hidden-xs`, e l'unico portatore di `color/gray/80` con un nome da bordo è
+> `component/advantage-detail-spec/border-color` — un token di *componente* con dentro un ruolo
+> di *utility*. Il controllo è una riga (`vars.some(v => v.name === n)` su ogni token nominato)
+> e va eseguito **prima** di scrivere: su una tavola di documentazione un token inventato è
+> indistinguibile da uno vero, e nessun cancello di geometria lo vede. *Una voce di memoria che
+> dà per fatta una scrittura in Figma è una previsione, non una misura.*
+
+> **Una differenza fra fratelli può essere deliberata, e allora si dichiara invece di
+> uniformarla.** I 31 inchiostri dei campionari erano di due colori — blu su barre e quadrati
+> di Spacing e Radius, grigio scuro sulle linee di Stroke — tutti letterali. La passata unica
+> era la tentazione; il vincolo che produrrebbe la differenza di proposito però esiste (*una
+> linea che sta per un bordo si legge come bordo solo se non è colorata*). Due token,
+> `.Documentation:swatch/ink` e `swatch/rule`, con la ragione in entrambe le descrizioni — più
+> `section/color/surface/muted` per i 17 fondi `#f8f8f8`. **48 nodi legati, zero pixel mossi.**
+
+> **`.doc/label` ha `lineHeight: AUTO`, e il difetto non esisteva finché nessuno mandava a capo
+> quel testo.** Su Radius e Spacing le descrizioni stanno tutte su una riga; alla prima riga di
+> prosa l'interlinea a 11px stringe. Aperto `.doc/prose` (11/**16**, interlinea dichiarata)
+> invece di correggere `.doc/label`, che muoverebbe la scatola di ogni etichetta della page.
+> ⚠ Restano **19 stili `.doc/*` su 26** con `AUTO`: inerti allo stesso modo, e per la stessa
+> ragione.
+
+> **L'incoerenza fra fratelli ha trovato anche il difetto di struttura.** `Radius` ha un gruppo
+> `Component`, `Spacing` ha `Utility responsive`, `Elevation` ha `Responsive`; **Stroke si
+> fermava ai semantici** — dichiarava 8 token su 13, e fra i 5 taciuti c'era l'unico della
+> famiglia che risponde al breakpoint (`component/table/viewport/border-width`, 1 a xs e 0 da
+> sm). *Il fatto notevole di una famiglia è spesso proprio quello che la tavola omette.*
