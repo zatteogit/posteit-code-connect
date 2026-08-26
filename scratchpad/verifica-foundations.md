@@ -1945,3 +1945,108 @@ si muove e il ricalcolo lo dice.
 Residuo dichiarato: gli accenti erano stati scritti come apostrofo (`conformita'`, `e'`,
 `piu'`) — 36 nodi corretti e 15 rinominati, zero residui. *Su una tavola pubblicata un accento
 sbagliato non è un dettaglio: è la prima cosa che si vede e l'ultima che qualcuno segnala.*
+
+## §22 — Il taglio dei contenuti, le coppie vere, e il contrasto delle tavole (26/08)
+
+Tre rilievi dell'utente nello stesso giro, e il primo smentisce una mia misura.
+
+### 1. «Non credo che le combinazioni di colore elencate siano tutte quelle usate nel kit»
+
+Vero due volte. Ne mostravo **11 su 34**, e il censimento stesso era incompleto per
+costruzione: misurava **solo il testo**, **solo allo stato di riposo**, e **saltava chi sta
+su un gradiente**. Allargata la sonda (`--solo=focus` a parte, ora accende i cinque drawer,
+i 325 pannelli d'accordion chiusi e le 45 tab non attive prima di misurare, conta le coppie
+**non testuali** e dichiara i testi su immagine):
+
+| | prima | dopo |
+|---|---|---|
+| coppie di testo | 34 | 34 (le stesse: la palette è davvero così stretta) |
+| bersagli | 4.194 | **7.100** — gli stati chiusi contenevano quasi tremila controlli |
+| coppie **non testuali** (bordi, icone) | non misurate | **49**, di cui 12 sotto 3:1 |
+| testi su gradiente o foto | nascosti dalla guardia | **1.634**, dichiarati non calcolabili |
+
+In tavola ci sono ora **tutte e 26 le coppie di colore distinte**, raggruppate per ruolo
+(contenuto · interazione · servizio · feedback), ognuna col campione che lega i due token e
+col rapporto ricalcolato.
+
+> **Le dodici coppie non testuali sotto 3:1 non sono dodici difetti.** Sono filetti fra le
+> sezioni e bordi di card: SC 1.4.11 vale per ciò che serve a **identificare** un componente
+> o il suo stato, e una card si riconosce dall'ombra e dal contenuto. L'unico bordo che
+> identifica un controllo e sta al limite è quello del puntino non attivo del carosello, a
+> **2,95**. Un censimento che li conta tutti come difetti chiede di ridisegnare metà libreria.
+
+### 2. «Il taglio è decisamente da rivedere: a volte fin troppo tecnica, a volte entra nel merito di quello che si dovrebbe fare»
+
+L'audit del mio stesso testo, riga per riga: **5 righe parlavano del metodo di misura**
+(«la sonda è tools/gate/sonda_a11y.mjs…», «quello che il conteggio nudo direbbe»), **12
+portavano l'ancora nel codice in chiaro** (`utilita.js:691`, `core.css:1466-1487`,
+`clip: rect(0,0,0,0)`, `<label for>`), **6 prescrivevano un processo** («prima di costruire,
+chiedi…»). Riscritta per intero.
+
+> **Il criterio: ogni riga risponde a «che cosa ha deciso il design system», non a «come lo
+> so» né a «che cosa dovresti fare tu».** L'ancora nel codice resta — nella **descrizione**
+> del token e della sezione, dove è verificabile e non occupa lo schermo. La provenienza
+> della misura scende a una riga sola. Sei blocchi invece di otto: *Le cinque decisioni ·
+> Colore · Focus · Bersaglio · Testo · Movimento e selezione.*
+
+Esempio del cambio di registro, sulla stessa cosa:
+
+| prima | dopo |
+|---|---|
+| «Il kit lo decide due volte: con `:focus-visible` in CSS e con la classe `.focus-mouse` che il JS aggiunge quando il fuoco arriva da un mousedown (`utilita.js:691`)» | «L'anello si accende quando il fuoco arriva dalla tastiera e resta spento quando arriva dal mouse: chi ha appena cliccato sa già dove si trova.» |
+| «18 sul suo `::after` (`a.stretched-link`, che ha `outline:none`…); 15 sul `<label>` FRATELLO e 9 sullo `<span>.lever`, perché checkbox e radio sono `opacity:0`» | «Nei controlli in cui l'elemento che riceve il fuoco è nascosto — caselle di spunta, scelte singole, interruttori — l'anello si disegna intorno all'etichetta o alla levetta, cioè intorno alla forma che l'utente riconosce come il controllo.» |
+
+### 3. «Anche nelle tavole di Foundations i contrasti devono essere rispettati ;)»
+
+Censiti tutti i **1.799 testi** delle nove sezioni contro il fondo effettivo: **490 sotto
+soglia**. Ora **2**. Le cause, in ordine di taglia:
+
+| causa | nodi | correzione |
+|---|---|---|
+| `text/caption` = `#A6A6A6` (2,43 sul bianco) | 163 | → **`#6E6E6E`**, 5,10 sul bianco e 4,55 sul fondo grigio peggiore |
+| `text/eyebrow` = `#737373` (4,24 sui blocchi grigi) | 126 | → **`#6E6E6E`** |
+| testo **attenuato con l'opacità** invece che col colore | 270 + 70 | opacità a 1 e colore dal token |
+| grigi letterali (`#999`, `#8c8c8c`, `#808080`, `#a6a6a6`) | 71 | legati a `text/caption` |
+| i quattro accenti di banda, come testo 10px e come fondo di badge | 32 + 28 | luminosità abbassata a tinta e saturazione invariate |
+| campioni «Aa» di token chiari sul fondo grigio dei campionari | 10 | chip proprio, chiaro o scuro secondo il token |
+
+> **Il modo di attenuare un testo non è l'opacità, è il colore.** Un `#000000` al 40 % su un
+> fondo grigio rende `#808080` e vale **2,70**, e nessun token lo dichiara: il valore scritto
+> è nero, il valore visto è grigio, e ogni censimento sui colori legati dice che va bene.
+> Erano 340 nodi, in due sezioni diverse, e nessuno l'aveva mai visto.
+
+> **La correzione al posto sbagliato ne rompe un'altra.** Scurendo la riga intera per
+> rendere leggibile il campione «Aa» di un token chiaro, sono finiti sul nero il nome e il
+> valore del token — 18 nodi che prima passavano. Il fondo scuro va sul **campione**, non
+> sulla riga: un chip di 8 px di padding, e le altezze non si muovono di mezzo pixel.
+
+> **Il residuo irriducibile è un colore, non una tavola.** `#4270E4` — il blu del passaggio
+> del mouse sui link — non arriva a 4,5 né contro il bianco né contro il nero: **4,50 tondo**
+> è il meglio disponibile. Nel kit quel colore è `a:hover` e vale **3,79 sul bianco**: è
+> l'unico colore di testo della libreria che non regge, ed è invisibile a ogni censimento
+> statico perché lo stato di hover non esiste in una pagina ferma. Voce in `CENSIMENTO.md`
+> e riga dichiarata nella sezione.
+
+### 4. «Sulla tipografia: vanno specificati gli altri parametri, e va reso evidente il carattere»
+
+Due difetti veri, trovati misurando prima di scrivere.
+
+- **87 campioni erano dipinti a opacità 0.** Ogni riga di «Stili per componente» mostrava
+  nome e specifica e **nessun esemplare**: la parola «Poste» c'era, invisibile. Ora i 156
+  campioni della sezione si vedono tutti.
+- **La specifica dichiarava tre parametri su sette.** Diceva peso, corpo e interlinea in px e
+  rem; taceva **spaziatura fra le lettere** (che varia: 0 · 0,16 · 0,17 · 0,19 · 0,24 · 0,3 ·
+  0,6 · −0,16 · −0,6), **spazio fra i paragrafi**, **maiuscolo**, **sottolineato**, **barrato**.
+  Le 68 righe sono ora **rigenerate dallo stile**, quindi non possono divergere.
+
+Nuovo blocco **«Il carattere»**, in testa alla sezione, coi quattro tagli mostrati a corpo 34.
+Fatti misurati sul kit: `font-family: "Inter", sans-serif` sul corpo del documento, peso 400,
+colore `color/text/default` (`core.css:138-142`); **nove tagli caricati** via `@font-face`
+(Thin 100 → Black 900, `.ttf`, `font-display: swap`, `text-rendering: optimizeLegibility`) di
+cui **quattro in uso** negli 81 stili — Semi Bold 32, Regular 28, Bold 19, Italic 2; la misura
+più diffusa nelle pagine è **16** (5.272 occorrenze), poi 14 (3.017) e 20 (938); **le cifre
+tabulari non sono attivate** (nessun `font-feature-settings` in tutto il kit).
+
+> **Cinque tagli su nove non sono usati da nessuno stile e da nessuna regola.** Sono peso di
+> scaricamento, non scelte tipografiche — e finché non è scritto da qualche parte, nessuno
+> sa che si possono togliere.
