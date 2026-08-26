@@ -6230,3 +6230,78 @@ correggendo. È una decisione di vocabolario del design system.
 > `.concept-b:not(.mode-dark) .btn-default` (`:10064`), cioè il ramo **non scuro** dentro
 > concept-b — un antenato, non una modalità di colore. Per questo il suo ripple è `#5D5E61`
 > **costante**.
+
+## Quando ogni consumatore SUBISCE la stessa cosa (26/08, `assistenza-home` Σ 300,87 → 1,57)
+
+Trentaseiesima schermata: **4619,30 · 4569,65 · 4100,10 · 3924,10** contro il kit
+4618,28 · 4570 · 4100 · 3924; quattro blocchi su sei a delta 0, diff a blocchi
+**14,46 / 10,82 / 9,72 / 7,82 %**, e il cancello visivo eseguito alle quattro bande.
+Dettaglio in [`scratchpad/schermata-assistenza-home.md`](scratchpad/schermata-assistenza-home.md).
+
+La scomposizione a due livelli ha ridotto tutto a **due cause**, e nessuna era di questa
+pagina: testata e piede combaciavano al pixel, e dei sei blocchi `content-main` ne spiegava
+il **100 %** (+80 / +48 / +152 / +32).
+
+> **Quando ogni consumatore SUBISCE la stessa cosa, il difetto è del main — ed è il gemello
+> del caso in cui ogni consumatore la SOVRASCRIVE.** Lo SLOT `Bottoni` di `simple/default`
+> mostrava i **due bottoni di default ereditati** (`Label Text = «Button»`, `Size = default`,
+> con icona) dove il kit dà **un solo `.btn.btn-xs.btn-primary` senza icona`. Censite **72
+> istanze su 4 pagine** camminando i 200 frame: **una firma sola**, identica su tutte e 72 —
+> nessuno aveva mai autorato lo slot. Su `Card/picture` erano 88 su 88 a *sovrascrivere*; qui
+> 72 su 72 a *subire*. Le due firme sono opposte e vogliono la stessa conclusione.
+
+> **E i quattro consumatori vogliono quattro CTA diverse**, il che conferma lo slot come
+> carrier e mette il contenuto in pagina: `assistenza-home` un `.btn-xs.btn-primary`;
+> `glossario` **nessuna**; `profilo` un `.btn-xs.btn-default.btn-link` con la freccia;
+> `cerca-mappa-risultati` **due**. Ciò che accomuna tutti e quattro è **`.btn-xs`**, e quello
+> è il default giusto: le altre tre pagine si sono mosse **verso** il kit senza toccarle
+> (`cerca-mappa-risultati` 239,94 → 79,94, `profilo` 140 → 60, `glossario` 416,62 → 320,62).
+> L'aritmetica lo diceva prima di scrivere: card +16 a xs·sm·lg e +76 a md, righe 5 · 3 · 2 · 2.
+
+> ⚠ **La correzione sulla main non ha mosso NIENTE finché non si è forzato il ricalcolo, e la
+> geometria stantia stava SOPRA il nodo corretto.** L'istanza della card leggeva già 510 (il
+> valore del kit) mentre la pagina diceva ancora 3949,10. La leva è un tocco in **sola lettura**
+> di `absoluteBoundingBox` su tutto il sottoalbero (16 livelli): il round-trip di
+> `primaryAxisSizingMode` è una **scrittura**, e scrivere dentro un'istanza annidata rigenera
+> gli id dei fratelli — la prima corsa è morta a metà camminata con «Node with id … not found».
+
+**Fatti del kit da non ri-derivare.** `.btn-container-xs-left .btn { float: left }`
+(`core.css:12751`, dentro `@media (max-width:767px)`) **vince** sul `text-align: center` del
+contenitore: `btn-container-xs-left btn-container-center` è **sinistra a xs e centro da sm**.
+Il `.btn-container` di `.abstract-advantage` porta `mt-3 mt-md-4`, cioè 16·16·24·24 di utility
+**più** gli 8 del `margin-top` del `.btn` → `paddingTop` 24·24·**32·32**. E il primo
+`.content-wrap` di un `.content-multiwrap` con `class="… sr-only"` porta il **`margin: -1px`**
+di Bootstrap ed **è in flusso**, perché `.content-wrap { position: relative }` batte l'`absolute`
+di `.sr-only`: il blocco comincia 1px prima del previsto, a tutte e quattro le bande.
+
+> **`.sr-only` con `position: relative` non è invisibile al layout: è invisibile e basta.** Un
+> elemento nascosto ai vedenti che **occupa 32px di flusso e ne toglie 1** è il tipo di dettaglio
+> che nessuno cerca, perché il nome dice «non si vede». In auto-layout il portatore è il
+> `paddingBottom` del blocco **precedente**, che si accorcia di altrettanto — la ricetta già usata
+> per il `margin-top: -32` di `.content-multiwrap`.
+
+> **Un letterale per banda esprime qualunque rampa e non ha nessun cancello.** I quattro
+> `paddingTop` del `btn-container` erano 24·24·24·24: giusti a xs e sm (16+8) e sbagliati a md e
+> lg, dove l'utility passa a `mt-md-4`. Chi li ha scritti ha copiato il valore di sm senza
+> aggiungere l'utility nuova, ed è la stessa classe già nominata il 19/08 sui `.btn-container`.
+
+### Il cancello visivo: sei difetti, checksum invariato alla cifra
+
+**556.516,8827 prima e dopo l'intero giro**, mentre si correggevano 24 titoli, 4 etichette di
+CTA, 20 etichette di bottone, 20 allineamenti e 20 coppie di virgolette.
+
+> **Un `btn-container` con DUE utility di allineamento non è centrato né a sinistra: è l'uno e
+> poi l'altro.** Avevo centrato tutte e quattro le bande e il diff a xs è **salito** da 14,58 a
+> 17,03: *la correzione giusta a metà è una regressione*, e la misura che lo dice è la posizione
+> del bottone (x=29 in un container 29..385 a 414; 126,77 in 49..347 a 768).
+
+> **Un carattere non è un dettaglio tipografico quando lo sceglie il browser.** Il kit scrive
+> `<q>…</q>` **senza virgolette**: le mette il rasterizzatore secondo la lingua del documento, e
+> in italiano sono i **caporali** `«»`. Figma aveva le doppie alte (U+201C/U+201D), cioè quello
+> che si ottiene copiando il testo *reso* altrove o scrivendolo a mano.
+
+> **Prima di archiviare una banda come «antialiasing», misurala.** La testata aveva picco 101,7
+> e sembrava un difetto: righe e colonne d'inchiostro sono **identiche** (9..47 e 43..48 in
+> entrambi). E i chip delle FAQ *sembravano* più leggeri in Figma: le larghezze sono
+> 265 · 566 · 419 … contro 264,88 · 565,5 · 418,88 del kit — un font più leggero darebbe scatole
+> più strette, quindi il peso è quello giusto.
