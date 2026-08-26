@@ -1714,10 +1714,18 @@ i pin sui nodi, **sei** cadono su Foundations, tutte del 26/08.
 
 `color/orange/focus` = **`#E47701`**, l'anello di focus del kit (`outline: 3px solid`,
 `core.css:1367`). Non è un gradino di una scala: è un valore singolo con un ruolo proprio, e
-stava fra il 95 e il 20 della rampa. Nuova riga **`Ramp — Fuori scala`** dopo Navy.
+stava fra il 95 e il 20 della rampa.
 
-⚠ Stessa forma, non segnalata: **`Ramp — White`** mescola il numerico `100` con
-`overlay-80`/`overlay-90`.
+**Chiusa dall'utente, e la sua soluzione è migliore della mia.** Io avevo costruito una riga
+`Ramp — Fuori scala` per ospitare il campione; l'utente l'ha tolta. Ha ragione: quel valore
+**è già documentato** dove conta, nel gruppo **Semantic — Accessibilità**, dove la riga
+`color/accessibility/border/focus` risolve `→ color/orange/focus  #E47701`. Un campione
+primitivo per un valore il cui unico ruolo è già in tavola è un **doppione**, e una riga intera
+per un campione solo è peggio del difetto che correggeva.
+
+⚠ Stessa forma, e ora si sa come si chiude: **`Ramp — White`** mescola il numerico `100` con
+`overlay-80`/`overlay-90` — che però *non* hanno un semantico che li documenti altrove, quindi
+lì il campione serve.
 
 ### 2 · Color — «il purple non mi sembra sia usato nel kit… se confermi, lo togliamo»
 
@@ -1778,7 +1786,10 @@ auto-layout **si sommano**: dove il kit li fa collassare si scrive `max(a,b)`, n
 > sezione) e un `node_offset`: si proietta il punto e si prende **il nodo più piccolo che lo
 > contiene**. Su sei commenti, sei bersagli diversi da quello pinnato.
 
-⚠ **E il file ha più di un autore.** La prima riga `Ramp — Fuori scala` è stata creata,
-verificata nel log della scrittura, e alla rilettura in chiamata pulita **non esisteva più** —
-insieme al campione che ci avevo spostato dentro. Ricostruita in una chiamata sua e riletta in
-un'altra. *Una scrittura confermata dal proprio log non è una scrittura verificata.*
+> **Prima di ricostruire qualcosa che è sparito, chiedi PERCHÉ è sparito.** La riga
+> `Ramp — Fuori scala` è stata creata, confermata dal log della scrittura, e alla rilettura in
+> chiamata pulita non c'era più. Ho letto la sparizione come una scrittura persa — il file ha
+> più di un autore, è successo altre volte — e l'ho ricostruita. Era invece una **decisione
+> dell'utente**, che l'aveva tolta perché il campione era un doppione. Ricostruendo ho disfatto
+> una scelta, e la diagnosi «scrittura persa» me l'ha resa invisibile: *un'ipotesi che spiega la
+> sparizione non è una ragione per annullarla.* Il costo di chiedere era una riga.

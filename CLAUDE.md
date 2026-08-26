@@ -6814,7 +6814,15 @@ tutto il kit sono tre e **tutti editoriali**: `#161684` dentro `ico-cloud-raccom
 > qui — **se il nodo che emette il margine dipinge, il padding cadrebbe dentro la vernice**.
 > Più: due margini adiacenti in CSS **collassano**, in auto-layout **si sommano**.
 
-⚠ **Il file ha più di un autore, e una scrittura confermata dal proprio log non è verificata.**
-La riga `Ramp — Fuori scala` è stata creata, il log l'ha confermata, e alla rilettura in
-chiamata pulita **non esisteva più** — col campione che ci avevo spostato dentro. Ricostruita e
-riletta in due chiamate separate.
+> **Prima di ricostruire qualcosa che è sparito, chiedi PERCHÉ è sparito.** Una riga creata e
+> confermata dal log della scrittura, alla rilettura in chiamata pulita non c'era più. Ho letto
+> la sparizione come una scrittura persa — il file ha più di un autore, è già successo — e l'ho
+> ricostruita. Era una **decisione dell'utente**, che l'aveva tolta perché il campione
+> duplicava un valore già documentato dal suo semantico. Ricostruendo ho disfatto una scelta, e
+> la diagnosi «scrittura persa» me l'ha resa invisibile: *un'ipotesi che spiega la sparizione
+> non è una ragione per annullarla.* Il costo di chiedere era una riga.
+
+> **E la soluzione dell'utente era migliore della mia.** Un primitivo con un ruolo proprio
+> (`color/orange/focus`) non ha bisogno di un campione tutto suo se il **semantico che lo
+> consuma è già in tavola** e ne mostra il valore: basta toglierlo dalla rampa. Una riga intera
+> per un campione solo è peggio del difetto che correggeva.
