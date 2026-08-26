@@ -47,11 +47,18 @@ CHIUSE = {
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
 RIAPERTE_NUMERI = {
-    'myposte-index', 'assistenza-chiamaci', 'gamma',
+    'myposte-index', 'gamma',
     'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
     'cerca-mappa-risultati', 'bacheca',
     'glossario', 'serv-online-spedizioni',
 }
+# `assistenza-chiamaci` richiusa il 26/08 (secondo giro): Sigma 0 alle quattro bande
+# (3726 · 2935 · 3183 · 3199, il kit al pixel) E cancello visivo ESEGUITO — sei difetti
+# corretti a checksum INVARIATO ALLA CIFRA (556.492,8827): la colonna dell'illustrazione
+# FIXED che mascherava 8px di testo, un morsetto `minHeight` senza ragione scritta, un
+# `fills` sovrascritto che spegneva un'illustrazione, il filetto modellato come fratello
+# invece che come stroke del box col padding, lo split col-8/col-4 dove il kit da'
+# col-9/col-3 a lg, e la `h2` di `main-pills` non centrata a xs. Torna fra le ✅ piene.
 # `assistenza-home` richiusa il 26/08: Sigma 300,87 -> 1,57 (quattro blocchi su sei a
 # delta 0, i due residui sono frazioni di line box) E cancello visivo ESEGUITO alle
 # quattro bande — sei difetti di contenuto e allineamento corretti a checksum invariato.
@@ -65,9 +72,12 @@ CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
 # cambiano contenuti, CTA, asset semantici, tipografia o comportamento responsive.
+# `cerca` richiusa il 26/08: cancello visivo ESEGUITO alle quattro bande
+# (8,68 / 6,53 / 6,19 / 5,45 %), un solo difetto trovato — la h2 di `main-pills`
+# centrata a xs — e ogni altra regione verificata come rasterizzazione.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
-    'posteid', 'cerca', 'cerca-risultati-luoghi', 'cerca-spedizioni',
+    'posteid', 'cerca-risultati-luoghi', 'cerca-spedizioni',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio', 'carte', 'conti', 'form-01', 'home',
     'hub-scheda', 'vol-01',

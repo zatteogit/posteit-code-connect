@@ -6352,3 +6352,67 @@ intestazione** — misurata sul DOM a 414, pagina per pagina:
 > il file** — già scritto qui l'08/08 sulla fedbar, e ripagato: il mio predicato era «TEXT il
 > cui nome contiene h2/heading/title», e prendeva i titoli delle card, i `document-title` e le
 > `.area-heading`. Il valore del censimento non è stato trovare i 33, è stato ridurli a 9.
+
+## Il filetto non è un fratello, e il compensatore era una colonna (26/08, `assistenza-chiamaci`)
+
+Secondo giro sulla schermata: **Σ 0** (3726 · 2935 · 3183 · 3199, il kit al pixel) e diff a
+blocchi 8×8 da **11,92 / — / 8,47 / 8,54 %** a **11,75 / 9,25 / 8,36 / 7,96 %**, con il
+**checksum delle 200 altezze fermo a 556.492,8827 prima e dopo ognuna delle sei
+correzioni**. Nessuna era visibile a un cancello numerico; le ha nominate tutte
+l'affiancamento a scala 1. Dettaglio in
+[`scratchpad/schermata-assistenza-chiamaci.md`](scratchpad/schermata-assistenza-chiamaci.md).
+
+> **Con `scaleMode: FIT` una scatola sola serve due asset di rapporto diverso, ciascuno alla
+> sua misura naturale.** Avevo aperto il giro convinto che servissero due scatole — 181×128 e
+> 200×120 — perché due asset con proporzioni diverse condividono **un solo nodo** che le
+> pagine scambiano, e la scatola non può seguire lo swap. È falso: `FIT` letterboxa, quindi
+> l'inchiostro esce esatto per costruzione, ed è anche il modello del kit (`img-responsive` a
+> dimensione naturale dentro un `.obj-wrap` `justify-content-center align-items-center`). *A
+> essere sbagliato non era mai stato il nodo dell'immagine: era il contenitore.*
+
+> **Una colonna `FIXED` al valore giusto è il compensatore perfetto, e si smaschera
+> sciogliendola.** La colonna dell'illustrazione era `sizV: FIXED 144`, cioè esattamente
+> l'altezza che il kit dà a `cards-default-call-01` — e in quella card *dettava* la riga,
+> nascondendo che la colonna di TESTO era 8 corta. Nella card gemella, dove il testo è più
+> alto, lo stesso `FIXED` inchiodava l'illustrazione **62px sopra** il punto del kit. Portata
+> a `FILL` + `CENTER` (che è ciò che il kit fa: `.obj-wrap` è alto quanto la riga), la card
+> è **scesa** a 186 — e quel calo era la misura che ricominciava a dire la verità.
+
+> **Gli 8 mancanti erano già modellati sul fratello.** Il `<p>` di `.cards-content` porta un
+> `margin-bottom: 8` che **esce** dalla `col-sm-8` (galleggia, quindi è un BFC) e la porta a
+> 92: in Figma la **riga 2** aveva il `paddingBottom: 8`, la riga 1 no. *L'incoerenza fra
+> fratelli dentro lo stesso componente ha trovato il quinto difetto in una settimana, e
+> nessuna volta ha avuto bisogno del kit per aprire il caso.*
+
+> **Il gutter fra il contenuto e un filetto di colonna è 12, non 24.** In CSS `border-left` e
+> `padding-left` stanno sullo **stesso** elemento: il filetto è al bordo del *padding box*
+> della colonna, cioè a `contenuto + 12` (il `padding-right` della colonna che precede), e gli
+> altri 12 stanno **dopo** il filetto. Modellato come frame fratello largo 12 con stroke
+> `OUTSIDE`, il filetto usciva 12 a destra — misurato al pixel, kit 512 contro Figma 524.
+> Rifatto con la ricetta già scritta per `a01` (**stroke sul lato, `INSIDE`,
+> `strokesIncludedInLayout: true`, sul nodo che porta il padding**) più `itemSpacing: 12`
+> sulla riga: dopo, 513 contro 512. Gli otto frame `border` portavano anche
+> `minWidth = maxWidth = 12`, cioè il morsetto per l'ennesima volta.
+
+> **Quarto morsetto, e la firma non cambia**: `minHeight: 154` senza ragione scritta sulla
+> colonna di testo a lg — il valore giusto raggiunto per la strada sbagliata, che teneva in
+> piedi una somma di figli che faceva 146. Quando una geometria non si lascia scrivere e tutti
+> i campi tornano, si chiedono `minWidth`/`maxWidth`/`minHeight`/`maxHeight` **per nome**:
+> `overriddenFields` non li elenca, mai.
+
+Fatti del kit da non ri-derivare. **`.border-sm-left` è dentro `@media (min-width: 768px)`**
+(`core.css:2628` + `:2773`): a xs il filetto **non esiste**, e nemmeno il rientro di 12 che
+gli stava accanto — le due `col-xs-12` sono impilate e allineate. Le due colonne della riga
+contatto sono `col-sm-8 col-lg-9` e `col-sm-4 col-lg-3`, quindi **a lg lo split è 9/3**
+(602,63 / 183,88 a 1200) e non 8/4: Figma dava 534/255, ~68px di differenza che nessuna
+altezza poteva vedere perché a cambiare è una ripartizione orizzontale in una riga la cui
+altezza la detta il testo. `.obj-wrap` **non ha nessuna regola CSS**: è un `div` nudo con le
+utility flex, e la sua altezza viene dalla riga.
+
+> **La `h2` di `main-pills` è centrata a xs, e la voce si chiude un nodo alla volta.**
+> `core.css:13375`. Misurato dal DOM alle quattro larghezze: `h1.abstract-heading`,
+> `h2.content-heading` e la `h2` dentro `.main-pills-wrap` sono tutte e tre **`center` a xs** e
+> `start` da 768. Le prime due lo erano già; la terza no, ed è stata corretta **sul solo nodo
+> di questa pagina** — che è esattamente ciò che la voce aperta chiedeva (*un join per nodo,
+> non una passata*), perché nella stessa pagina convivono `h2` centrate e `h2` a sinistra e a
+> discriminare è il breakpoint.
