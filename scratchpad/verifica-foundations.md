@@ -2090,3 +2090,31 @@ come una lista di lavori.
 
 Gate dopo il ripristino: **1.799 testi, 79 nascosti dichiarati, 2 sotto soglia** — e i due
 sono sempre il blu di `a:hover`, che non ha un valore migliore disponibile.
+
+### §22-ter — «Puoi toglierli in realtà»
+
+Decisione dell'utente: le colonne che ripetono una specifica già mostrata non vanno
+nascoste, vanno **rimosse**. Tolte **69 colonne** su 70 righe di stile — l'elenco completo
+(riga · colonna · contenuto) è nel commit, ed è l'undo che al giro prima non avevo.
+
+Il criterio è quello dell'utente, non mio: *una colonna la cui specifica resa — peso ·
+corpo · interlinea · spaziatura · maiuscolo · decorazione — ripete una già mostrata nella
+stessa riga non porta informazione.* Le righe il cui campione non è la parola «Poste» ma il
+testo del componente (`1.234,56`, `,99`, `24`, `€/mese`, `per 12 mesi`) erano sfuggite al
+primo criterio, che cercava «Poste»: incluse.
+
+**Cancello**: 0 duplicati residui · 0 testi nascosti con l'opacità · 0 frame vuoti non
+dichiarati · altezza della sezione **invariata** (12.752).
+
+> **Togliere una colonna `FILL` non lascia un buco: ridistribuisce.** Su `heading/medium` la
+> colonna rimossa stava **in mezzo**, e le due successive sono scivolate a sinistra di 152px,
+> uscendo dall'allineamento con tutte le altre righe. Il conto che l'ha trovato è quello che
+> confronta le `x` dei campioni **rimasti** prima e dopo: **una riga su settanta**. Rimesso
+> lo **spazio** (uno `Spacer` dichiarato nel nome) e non il contenuto, e portate le tre
+> fessure a 304 fisse come nella riga di riferimento — così la posizione non dipende più da
+> quante colonne sono rimaste.
+
+> **Il verbale prima della scrittura è l'unica differenza fra i due giri.** Al giro
+> precedente avevo acceso 87 opacità senza registrare quali: irreversibile per costruzione, e
+> ne ho potute ripristinare 71. Qui l'elenco di ciò che stavo per togliere è stato stampato
+> **prima** di toglierlo, e una rimozione con l'elenco davanti si rifà in un comando.

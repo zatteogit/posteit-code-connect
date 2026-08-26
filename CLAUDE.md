@@ -7007,3 +7007,11 @@ Regular 28, Bold 19, Italic 2; corpo piu' diffuso **16** (5.272), poi 14 (3.017)
 **nessun `font-feature-settings` in tutto il kit**, quindi le cifre tabulari di Inter non sono
 attivate. *Cinque tagli su nove non sono usati da nessuno stile e da nessuna regola: sono peso
 di scaricamento, e finche' non e' scritto nessuno sa che si possono togliere.*
+
+> **Seguito, stesso giorno**: decisione dell'utente — quelle colonne non vanno nascoste,
+> vanno **rimosse**. Tolte 69 colonne su 70 righe, con l'elenco stampato **prima** della
+> scrittura. ⚠ **Togliere una colonna `FILL` non lascia un buco: ridistribuisce** — su una
+> riga la colonna rimossa stava in mezzo e le due successive sono scivolate di 152px. Il
+> rilevatore e' il confronto delle `x` dei campioni **rimasti**, prima e dopo: una riga su
+> settanta. Rimesso lo spazio (uno `Spacer` dichiarato) e non il contenuto, e fessure a
+> larghezza fissa cosi' la posizione non dipende da quante colonne restano.
