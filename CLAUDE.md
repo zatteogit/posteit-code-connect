@@ -6659,3 +6659,25 @@ sono cresciute sotto quando ho riscritto due testi lunghi. Ri-impilati a gutter 
 > è il bordo vero) a **104**. Due famiglie internamente coerenti, due bordi sinistri sulla
 > stessa tavola: nessuna misura *dentro* una famiglia poteva trovarlo. Padding orizzontale dei
 > `Fondamenta` da 40 a 64 → nove titoli su nove a 104, altezze invariate.
+
+## La posa di un cursore non si scrive, si deriva (26/08)
+
+Rilievo dell'utente: centrando il contenuto di una scheda il bersaglio si è spostato e il
+cursore no. Vale per tutti: **ogni cursore è un figlio `ABSOLUTE` della card con x/y scritti a
+mano**, mentre il bersaglio vive dentro un contenitore auto-layout. Qualunque riflusso — un
+centraggio, una didascalia che guadagna una riga — sposta il bersaglio e lascia il cursore dov'è.
+**Non fallisce niente**: l'animazione gira, il cursore si muove, e indica il vuoto.
+
+> **La guardia non ha bisogno di sapere quale sia il bersaglio.** Si proietta il punto d'arrivo
+> (centro a riposo + la prima traslazione non nulla) e si prende il **nodo più piccolo che lo
+> contiene**: se è un bottone, una freccia, un innesco, va bene; se è lo sfondo della card o il
+> contenitore stesso, il cursore è fuori mira. Su 17 cursori ne ha trovati **due**, e uno dei
+> due l'avevo rotto **nella stessa chiamata** in cui l'avevo costruito — calcolata la posa dalla
+> geometria, poi allungata la didascalia, e la card è cresciuta di 20px sotto il valore appena
+> fissato. Lo scarto era esattamente una riga di testo.
+
+> **Un glifo che si sposta insieme a ciò che indica non indica niente.** Il mouse dello sticky
+> header portava la stessa traslazione della pagina: si leggeva come «qualcosa scende», non come
+> «qualcuno scorre». L'indicazione standard è l'opposto — il dispositivo è il punto fermo e il
+> movimento sta tutto nella rotella. E la sua posizione si **calcola dai figli** (il corridoio
+> fra il bordo del contenuto e il bordo del viewport), non si sceglie a occhio.

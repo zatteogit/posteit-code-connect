@@ -1479,3 +1479,43 @@ altezze invariate (468 · 479 · 429), nessun testo che va a capo diversamente.
 
 Corretto per strada il titolo del regime Ambiente, che diceva **«non finisce»** mentre il frame
 dichiara «non finisce mai».
+
+
+---
+
+## §18 — Un cursore ancorato alla card perde la mira a ogni riflusso (26/08)
+
+Rilievo dell'utente: *«popover si è spostato (ora è centrato) ma il cursore no»*. Esatto, e la
+causa vale per tutti e diciassette: **ogni cursore è un figlio `ABSOLUTE` della card con x/y
+scritti a mano**, mentre il bersaglio vive dentro `esempi`, che è auto-layout. Qualunque cosa
+faccia riflusso — centrare il contenuto, una didascalia che guadagna una riga — sposta il
+bersaglio e lascia il cursore dov'era. **Non fallisce niente**: l'animazione continua a girare,
+il cursore si muove, e semplicemente indica il vuoto.
+
+Il controllo che li trova tutti in un colpo non ha bisogno di sapere quale sia il bersaglio:
+si proietta il **punto d'arrivo** (centro a riposo + la prima traslazione non nulla) e si
+prende il **nodo più piccolo che lo contiene**. Se è un bottone, una freccia, un innesco, va
+bene; se è lo sfondo della card o il contenitore, il cursore è fuori mira.
+
+Su 17 cursori, **due**:
+
+| cursore | atterrava su | causa |
+|---|---|---|
+| `Popover · popover` | 244px a destra dell'innesco | il centraggio di `esempi` dopo la rimozione dei tab |
+| `Hero carousel · arrow tap` | `FRAME Slide outgoing` | la didascalia cresciuta di una riga **nella stessa chiamata** in cui avevo calcolato la posa |
+
+Riportati sul bersaglio ricalcolando la posa dall'`absoluteBoundingBox` **vivo**: centro a
+riposo = centro del bersaglio − traslazione. Dopo: **zero fuori mira**.
+
+> **La posa di un cursore non si scrive, si deriva.** Un numero copiato da una lettura fatta
+> prima di una scrittura è stantio nel momento in cui lo scrivi — e qui l'ho fatto nella
+> **stessa chiamata**: ho calcolato la posizione della freccia, poi ho allungato la didascalia,
+> e la card è cresciuta di 20px sotto il valore che avevo appena fissato. Lo scarto era
+> esattamente una riga di testo.
+
+### Il mouse dello sticky header a lato
+
+Secondo rilievo: portarlo di fianco al contenuto invece che sopra. Collocato nel **corridoio
+fra il bordo destro delle righe di pagina e il bordo del viewport** — calcolato dai figli, non
+scelto a occhio: `x = destra delle righe + (viewport − destra − larghezza)/2`, e centrato in
+verticale sulla banda delle righe. Restano 15px per lato.
