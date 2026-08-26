@@ -6357,3 +6357,33 @@ approssimarlo con una bezier disegnerebbe un'altra curva con l'aria di essere qu
 > vincola il genitore, poi il figlio — e dove il genitore non ha auto-layout, l'unica leva è
 > `resize()`. E l'ultimo «sbordamento» non lo era: `absoluteBoundingBox` **ignora il ritaglio**,
 > `absoluteRenderBounds` no, ed è la seconda a dire se un nodo esce davvero.
+
+## Quattro geometrie, nove nomi: la firma separa «disegnato male» da «al posto sbagliato» (26/08)
+
+Rilievo dell'utente: *«Feedback di interazione ha easing cubic-bezier, Sfondi animati linear…
+hanno lo stesso diagramma?»* Sì — e i due gruppi dichiaravano due curve opposte. Ogni gruppo di
+Motion porta una miniatura 64×64 con **17 pallini**, e **cinque su nove** portavano quella di
+un'altra curva. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §13.
+
+> **Raggruppare per FIRMA GEOMETRICA invece che per nome dice in una riga che lavoro hai
+> davanti.** Nove miniature, **quattro geometrie distinte** — e ognuna combacia con la propria
+> curva a **rms 0,0001**. Quindi nessuna era disegnata male: mancava la striscia di `out-quart`
+> e le altre erano state pescate «a occhio» fra le quattro disponibili. Le due diagnosi portano
+> a lavori diversi — ridisegnare nove, contro costruirne una e spostarne quattro — e il
+> controllo che le separa costa una chiamata.
+
+> **La regola di campionamento si ricava dai pezzi che ci sono, non si inventa.** I 17 pallini
+> non sono equispaziati né nel tempo né lungo la curva: sono campionati sul **parametro della
+> bezier** (`t = i/16`), posati a `x = 4,5 + 52·x(t)` e `y = 56,5 − 52·y(t)` nel riquadro 64×64
+> — verificato sul primo punto di una striscia esistente e ritrovato esatto al centesimo. Con un
+> campionamento uniforme nel tempo la striscia nuova sarebbe stata **plausibile e diversa da
+> tutte le altre**, cioè il difetto che nessuno verifica.
+
+> **Dove la didascalia dichiara più di una curva, la miniatura prende la prima** — il movimento
+> principale del gruppo: `ease-out` il drawer, `ease-out` la floating label, `ease` la
+> transizione delle slide. Una miniatura sola per un gruppo con tre easing è lossy per
+> costruzione, e va detto quale delle tre sta mostrando.
+
+Esito: nove su nove combaciano con la curva che dichiarano, scarto **0**. `ease-in-out` non è
+più la miniatura di nessun gruppo — resta nella tavola Easing, dove il kit la usa 18 volte.

@@ -903,3 +903,72 @@ uscivano dalla tavola di **160** e **811** px. Portate tutte a larghezza fissa 1
 
 **Cancello**: Stroke 53 TEXT / 0 senza stile / 0 sbordamenti; Motion 169 TEXT / 0 sbordamenti
 *veri*; page da (0,0), 8 sezioni a `y=0`, gutter **80** su sette intervalli.
+
+---
+
+# 13. Le miniature di easing dei gruppi (26/08) — rilievo dell'utente
+
+*«Feedback di interazione ha easing cubic-bezier, Sfondi animati linear e… hanno lo stesso
+diagramma?»* Sì, e la domanda ne ha aperte due.
+
+Ogni gruppo di Motion porta accanto al titolo una **miniatura 64×64 con 17 pallini** — non una
+curva tracciata, una striscia di punti. Censite tutte e nove:
+
+| gruppo | miniatura | la didascalia dichiarava | |
+|---|---|---|---|
+| Feedback di interazione | `ease-out` | **cubic-bezier(.165 .84 .44 1)** = out-quart | ✗ |
+| Sfondi animati | `ease-out` | **linear** | ✗ |
+| Carousel | `ease-in-out` | **ease** (slick) | ✗ |
+| Pannelli e overlay | `ease-out` | ease-out il drawer | ✅ |
+| Espansione contenuto | `ease-in-out` | **ease** | ✗ |
+| Interazioni form | `ease-out` | ease-out la label | ✅ |
+| Progresso e tracking | `linear` | linear | ✅ |
+| Navigazione a scroll | `ease` | ease | ✅ |
+| Feedback contestuale | `ease-out` | **linear** | ✗ |
+
+**Cinque gruppi su nove portavano la striscia sbagliata**, e `Feedback di interazione` e
+`Sfondi animati` — i due che l'utente ha messo a confronto — avevano davvero **lo stesso
+identico disegno**, pur dichiarando due curve opposte.
+
+## 13.1 Ma le geometrie erano giuste: il difetto era l'assegnazione
+
+Prima di ridisegnare, ho chiesto **quante geometrie distinte** ci fossero e a quale curva
+corrispondessero: quattro, e ognuna combacia con la propria curva a **rms 0,0001**.
+
+| geometria | usata da | combacia con |
+|---|---|---|
+| A | 5 gruppi | `ease-out` (0, 0, .58, 1) |
+| B | 2 gruppi | `ease-in-out` (.42, 0, .58, 1) |
+| C | 1 gruppo | `linear` |
+| D | 1 gruppo | `ease` (.25, .1, .25, 1) |
+
+Cioè: **nessuna striscia era disegnata male, e nessuna striscia esisteva per `out-quart`.**
+Chi ha composto i gruppi ha pescato dalle quattro disponibili quella che sembrava plausibile.
+
+> **La differenza fra «il disegno è sbagliato» e «il disegno è al posto sbagliato» decide che
+> lavoro fai.** Nel primo caso ridisegni nove miniature; nel secondo ne costruisci **una** e
+> ne sposti quattro. Il controllo che le separa è raggruppare per **firma geometrica** invece
+> che per nome: quattro firme su nove nomi dice subito che il problema non è il disegno.
+
+## 13.2 La convenzione di campionamento, ricavata invece che inventata
+
+I 17 pallini non sono equispaziati, né nel tempo né lungo la curva: sono campionati sul
+**parametro della bezier**, `t = i/16`, e posati a
+`x = 4,5 + 52·x(t)` · `y = 56,5 − 52·y(t)` nel riquadro 64×64. Ricavata verificando la
+striscia esistente di `ease-out` sul primo punto e ritrovandola esatta al centesimo.
+
+> **Prima di aggiungere un pezzo a una famiglia, si ricava la regola dei pezzi che ci sono.**
+> Con un campionamento uniforme nel tempo la striglia nuova sarebbe stata *plausibile* e
+> diversa da tutte le altre — cioè il difetto peggiore, perché nessuno lo verifica.
+
+## 13.3 Fatto
+
+Tutte e nove ridisegnate **dalla curva che la loro didascalia dichiara**, con lo scarto
+massimo dal valore atteso a **0** su tutte e nove. `out-quart` esiste ora come quinta striscia;
+`ease-in-out` non è più usata da nessun gruppo — resta nella tavola Easing, dove il kit la
+usa 18 volte.
+
+Assegnazione, dove la didascalia ne dichiara più di una: si prende **la prima**, cioè quella
+del movimento principale del gruppo — `ease-out` il drawer per «Pannelli e overlay»,
+`ease-out` la floating label per «Interazioni form», `ease` la transizione delle slide per
+«Carousel».
