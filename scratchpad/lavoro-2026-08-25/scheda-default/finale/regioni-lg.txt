@@ -1,0 +1,11 @@
+1643 regioni accese; le prime 8 per somma:
+   1  x 96..264  y 560..624  (168x64)  blocchi  155  picco 169  somma 19228
+   2  x 784..896  y 9624..9712  (112x88)  blocchi  123  picco 169  somma 12640
+   3  x 168..296  y 7736..7784  (128x48)  blocchi   85  picco 154  somma 6994
+   4  x 744..880  y 7736..7784  (136x48)  blocchi   87  picco 154  somma 6990
+   5  x 1040..1168  y 7736..7784  (128x48)  blocchi   84  picco 154  somma 6985
+   6  x 456..584  y 7736..7784  (128x48)  blocchi   84  picco 155  somma 6984
+   7  x 608..728  y 1944..1992  (120x48)  blocchi   76  picco 163  somma 6659
+   8  x 992..1120  y 1944..1992  (128x48)  blocchi   78  picco 169  somma 6659
+
+foglio: scratchpad/lavoro-2026-08-25/scheda-default/finale/regioni-lg.png  (208x1624)

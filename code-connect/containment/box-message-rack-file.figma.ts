@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12377-10458
 // source=kit_posteit_current/pages/posteit-area/private/myposte/bacheca.shtml
-// component=box-message/rack/file
+// component=Box-message/rack/file
 import figma from 'figma'
 
 // Il riquadro azzurro con dentro l'allegato scaricabile.

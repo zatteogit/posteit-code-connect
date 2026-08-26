@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11302-10471
 // source=kit_posteit_current/includes-da/object/pills-light-content-video-basic.html
-// component=Embed/Video
+// component=Embed/video
 import figma from 'figma'
 
 // Il contenitore a rapporto fisso di un video. È Bootstrap puro

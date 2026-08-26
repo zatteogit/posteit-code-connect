@@ -1,0 +1,11 @@
+1365 regioni accese; le prime 8 per somma:
+   1  x 144..272  y 11056..11104  (128x48)  blocchi   85  picco 143  somma 6800
+   2  x 144..272  y 10312..10368  (128x56)  blocchi   92  picco 157  somma 6778
+   3  x 144..272  y 11424..11472  (128x48)  blocchi   82  picco 166  somma 6776
+   4  x 144..272  y 10688..10736  (128x48)  blocchi   77  picco 167  somma 6768
+   5  x 144..272  y 2696..2744  (128x48)  blocchi   75  picco 169  somma 6419
+   6  x 144..272  y 2432..2480  (128x48)  blocchi   69  picco 169  somma 6398
+   7  x 144..272  y 2968..3016  (128x48)  blocchi   69  picco 169  somma 6398
+   8  x 32..376  y 5632..5648  (344x16)  blocchi   84  picco 116  somma 5831
+
+foglio: scratchpad/lavoro-2026-08-25/scheda-default/finale/regioni-xs.png  (384x1464)

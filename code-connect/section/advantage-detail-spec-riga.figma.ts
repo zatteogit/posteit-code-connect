@@ -41,14 +41,14 @@ const type = instance.getEnum('type', {
 })
 
 // Il valore cambia forma con il tipo. `2-row` usa due <span class="block">, di
-// cui il secondo più piccolo; `price` affianca il prezzo precedente barrato a
-// quello corrente — vedi DIVERGENZE punto 3.
+// cui il secondo più piccolo; `price` affianca il prezzo precedente barrato al
+// prezzo corrente, scomposto negli stessi tre elementi del kit.
 let valueMarkup = figma.code`<span>Valore</span>`
 
 if (type === '2-row') {
   valueMarkup = figma.code`<span class="block">Valore</span><span class="fs-extrasmall block">Dettaglio</span>`
 } else if (type === 'price') {
-  valueMarkup = figma.code`<div class="inline-block pull-left me-3 relative"><p class="fw-regular mb-0 previous-offer"><s>10&euro;</s></p></div><p class="fs-medium fw-bold mb-0 text-emphasis">6,99&euro;</p>`
+  valueMarkup = figma.code`<div class="clearfix"><div class="inline-block pull-left me-3 relative"><p class="fw-regular mb-0 previous-offer"><del>8,99&euro;</del></p></div><div class="inline-block pull-left"><p class="price-detail"><span class="price-value">6</span><span class="price-supvalue">,99</span><span class="price-currency">&euro;</span></p></div></div>`
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
@@ -62,11 +62,9 @@ if (type === '2-row') {
 //    sull'ultima. Servirebbe una BOOLEAN `last`, oppure — meglio — la regola va
 //    spostata nel CSS con `:last-child`.
 // 3) `price` NON È UNO STESSO ELEMENTO CON UN VALORE DIVERSO. Cambia struttura:
-//    due blocchi affiancati invece di uno, con il prezzo precedente in un
-//    `<s>` dentro `.previous-offer`. È di fatto una riga diversa, e il CSS lo
-//    conferma (`#content-abstract .abstract-advantage.abstract-advantage-list
-//    .advantage-detail-spec .previous-offer s`, _base-element.scss 1384). Se
-//    resta una variante, va documentato.
+//    due blocchi affiancati invece di uno. Figma e questo template ora modellano
+//    esplicitamente prezzo precedente, unità, decimali e valuta; resta una
+//    variante strutturale e non un semplice cambio di testo.
 // 4) NESSUN TESTO HA UNA PROPERTY: né l'etichetta, né il valore, né il prezzo.
 //    Emetto segnaposto. Sono l'intero contenuto della riga.
 // 5) `.abstract-advantage-list-item` funziona SOLO dentro

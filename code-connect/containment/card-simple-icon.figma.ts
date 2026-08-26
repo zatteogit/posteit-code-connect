@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=250-3377
 // source=kit_posteit_current/includes-da/object/cards-default-icon-00a.html
-// component=Card/simple/icon
+// component=simple/icon
 import figma from 'figma'
 
 const instance = figma.selectedInstance

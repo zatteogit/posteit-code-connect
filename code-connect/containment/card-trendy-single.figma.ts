@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=454-4286
 // source=kit_posteit_current/includes-da/object/cards-trendy-01.html
-// component=card/trendy/single
+// component=trendy/single
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -1,0 +1,11 @@
+1895 regioni accese; le prime 8 per somma:
+   1  x 240..392  y 448..496  (152x48)  blocchi  106  picco 169  somma 11655
+   2  x 504..632  y 7672..7728  (128x56)  blocchi   94  picco 161  somma 6968
+   3  x 136..264  y 7672..7728  (128x56)  blocchi   93  picco 161  somma 6939
+   4  x 504..632  y 8056..8104  (128x48)  blocchi   79  picco 167  somma 6883
+   5  x 136..264  y 8056..8104  (128x48)  blocchi   79  picco 167  somma 6882
+   6  x 72..200  y 1896..1952  (128x56)  blocchi   85  picco 168  somma 6471
+   7  x 320..448  y 1896..1952  (128x56)  blocchi   85  picco 168  somma 6471
+   8  x 568..696  y 1896..1952  (128x56)  blocchi   85  picco 168  somma 6471
+
+foglio: scratchpad/lavoro-2026-08-25/scheda-default/finale/regioni-sm.png  (192x1592)

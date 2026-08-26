@@ -2,6 +2,10 @@
  "_nota": "Dump delle property DICHIARATE dai componenti citati dai template Code Connect. Prodotto da tools/dump_component_props_rest.mjs sui fileKey letti dalle intestazioni `// url=`. Rigenerare NELLO STESSO COMMIT di ogni cambio di property in Figma: un controllo che confronta il codice con una fotografia invecchia con la fotografia. Gli id che non compaiono qui sono quelli che Figma non risolve piu', e li nomina check_template_props.mjs.",
  "props": {
   "h5vaYJomRGgEPKXR1LsfYu": {
+   "15960:4452": [],
+   "15959:4455": [
+    "label#15959:1"
+   ],
    "9187:14846": [
     "Has icon#2250:7",
     "Label#9091:0",
@@ -35,6 +39,10 @@
     "Selection"
    ],
    "9187:14807": [
+    "Bottoni#14575:0",
+    "Bottoni#14575:5",
+    "Bottoni#14575:10",
+    "Bottoni#14575:15",
     "responsive",
     "layout"
    ],
@@ -98,6 +106,10 @@
     "Items#10712:5",
     "presentation"
    ],
+   "15564:5371": [
+    "breakpoint"
+   ],
+   "15595:5262": [],
    "631:4648": [
     "has subinfo#2497:0",
     "has info#2497:6",
@@ -130,8 +142,17 @@
     "type"
    ],
    "12377:10458": [],
+   "14447:124455": [
+    "Logo#14447:1",
+    "riga-1#14447:2",
+    "riga-2#14447:3",
+    "mostra-riga-2#14447:4"
+   ],
    "11305:81027": [
     "family"
+   ],
+   "14449:124501": [
+    "Campi#14449:0"
    ],
    "10711:86": [
     "label#10711:10",
@@ -204,6 +225,8 @@
    "9403:14532": [
     "heading#9403:0",
     "Image Type#9403:4",
+    "Corpo#14752:0",
+    "Corpo#14752:3",
     "breakpoint"
    ],
    "633:9270": [
@@ -213,7 +236,12 @@
     "breakpoint"
    ],
    "389:2257": [
-    "mostra-specifica#13053:0"
+    "mostra-specifica#13053:0",
+    "title#15020:0",
+    "p#15020:1",
+    "lista-intro#15020:2",
+    "lista-nota#15020:3",
+    "note#15020:4"
    ],
    "8752:19308": [
     "heading#8752:0",
@@ -224,6 +252,14 @@
    ],
    "9187:19182": [
     "heading#8820:0",
+    "Corpo#15508:0",
+    "Corpo#15508:9",
+    "Corpo#15508:18",
+    "Corpo#15508:27",
+    "Corpo#15508:36",
+    "Corpo#15508:45",
+    "Corpo#15508:54",
+    "Corpo#15508:63",
     "breakpoint",
     "recommended"
    ],
@@ -235,6 +271,11 @@
    "417:4584": [
     "heading#4:0",
     "p#4:3",
+    "breakpoint",
+    "layout"
+   ],
+   "15560:5337": [
+    "kind",
     "breakpoint"
    ],
    "184:2583": [
@@ -252,6 +293,14 @@
     "Corpo#14349:0",
     "Corpo#14349:3",
     "mode"
+   ],
+   "15239:116013": [
+    "titolo#15239:1",
+    "icona#15239:4",
+    "has summary#15254:0",
+    "Campi#15299:0",
+    "Campi#15299:3",
+    "tone"
    ],
    "8762:177038": [
     "heading#8762:0",
@@ -275,15 +324,20 @@
     "heading#521:47",
     "p#521:64",
     "note#9107:5",
+    "mostra-note#14934:0",
     "breakpoint",
     "background-color"
    ],
    "8752:19673": [
     "heading#8752:3",
     "p#8752:4",
+    "mostra-note#14933:0",
     "theme"
    ],
-   "11302:10471": [],
+   "11302:10471": [
+    "show-play#15643:2",
+    "show-controls#15643:3"
+   ],
    "12135:10807": [],
    "12135:10803": [],
    "11301:80983": [
@@ -295,14 +349,25 @@
     "heading"
    ],
    "9403:88381": [
-    "Image Type#9403:5"
+    "Image Type#9403:5",
+    "label#15018:3",
+    "heading#15018:4",
+    "address#15018:5"
    ],
    "8775:196883": [
     "Icon 3 Type#9141:216",
     "Icon 2 Type#9141:219",
-    "Icon 1 Type#9141:222"
+    "Icon 1 Type#9141:222",
+    "label#15018:0",
+    "heading#15018:1",
+    "address#15018:2"
    ],
-   "8847:27602": [],
+   "8847:27602": [
+    "data#15013:0",
+    "heading#15013:1",
+    "p#15013:2",
+    "Corpo#15014:0"
+   ],
    "8820:28885": [
     "heading#4:0",
     "p#4:3",
@@ -441,9 +506,11 @@
    ],
    "2242:7701": [
     "has-CTA#2228:21",
+    "Icon Type#14497:0",
     "breakpoint"
    ],
    "2230:23164": [
+    "Message#15551:0",
     "state"
    ],
    "2250:6299": [
@@ -456,6 +523,9 @@
    "11861:10755": [
     "Text#11861:2",
     "state"
+   ],
+   "15217:208": [
+    "label#15218:0"
    ],
    "2480:27177": [
     "state"
@@ -476,6 +546,21 @@
    ],
    "2354:8649": [],
    "11668:221": [],
+   "15600:46": [],
+   "14743:115444": [],
+   "14743:115287": [],
+   "14865:46": [],
+   "14743:115601": [],
+   "15065:118102": [],
+   "15073:116999": [],
+   "15103:46": [],
+   "14935:117859": [],
+   "14772:116894": [],
+   "15110:116489": [],
+   "15103:49": [],
+   "15112:116438": [],
+   "14447:124451": [],
+   "14480:38": [],
    "5111:88023": [
     "status",
     "feedback",
@@ -621,6 +706,8 @@
    ],
    "2442:24159": [],
    "2442:24153": [
+    "Has Icon#14492:0",
+    "Icon Type#14492:3",
     "tab state"
    ],
    "11314:454": [
@@ -643,6 +730,9 @@
    ],
    "11317:460": [],
    "11317:464": [],
+   "14812:1547": [
+    "breakpoint"
+   ],
    "11465:333": [
     "label#11465:0",
     "product#11465:1",
@@ -652,7 +742,12 @@
     "items#10598:2",
     "breakpoint"
    ],
+   "14808:117170": [
+    "state"
+   ],
    "11315:81023": [
+    "mostra-pannello-0#14819:0",
+    "mostra-pannello-1#14819:5",
     "header"
    ],
    "2250:10427": [
@@ -690,6 +785,8 @@
     "has button#3155:0",
     "has second button#4049:0",
     "content-pattern#13803:5",
+    "bg-profilo#15216:0",
+    "content-pattern-reverse#15221:0",
     "breakpoint"
    ],
    "4289:38891": [
@@ -751,9 +848,8 @@
    "3132:45865": [
     "type"
    ],
-   "13835:5270": [
-    "gruppo"
-   ],
+   "13834:5249": [],
+   "13835:5249": [],
    "14378:122149": [
     "state"
    ],
@@ -821,6 +917,7 @@
     "Righe#12500:252",
     "has-cta#13055:21",
     "nota#13911:0",
+    "list-col-md-8#15908:0",
     "template",
     "breakpoint"
    ],
@@ -844,6 +941,10 @@
    "3514:50248": [
     "breakpoint"
    ],
+   "15136:5866": [
+    "pattern",
+    "bordo"
+   ],
    "2724:29160": [
     "breakpoint"
    ],
@@ -858,9 +959,18 @@
    ],
    "2889:15493": [
     "show-top-bar#11496:6",
+    "show-menu#15577:0",
+    "show-search#15577:6",
+    "show-assistance#15579:0",
     "logged-user",
     "area",
     "sticky-cta"
+   ],
+   "15631:5930": [
+    "Heading#15631:0",
+    "Body#15631:5",
+    "Eyebrow#15631:10",
+    "breakpoint"
    ],
    "3657:96423": [
     "has-cta#3657:2",
@@ -898,7 +1008,8 @@
    "11760:2736": [
     "has-button#2781:0",
     "layout",
-    "breakpoint"
+    "breakpoint",
+    "image-size"
    ],
    "2438:28389": [
     "has-secondary-button#2757:0",
@@ -907,7 +1018,12 @@
    ],
    "645:11491": [
     "Title#645:63",
-    "p#6290:0",
+    "Corpo#14697:0",
+    "Corpo#14697:7",
+    "Corpo#14697:14",
+    "Corpo#14697:21",
+    "Corpo#14697:28",
+    "Corpo#14697:35",
     "breakpoint",
     "picture-position"
    ],

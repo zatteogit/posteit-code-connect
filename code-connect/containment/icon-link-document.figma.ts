@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12135-10803
 // source=kit_posteit_current/pages/posteit-area/form-generic/form-privacy.shtml
-// component=.icon/link/document
+// component=.atom/icon/link/document
 import figma from 'figma'
 
 // Il glifo documento del link di file, **blu**.

@@ -180,6 +180,28 @@ tiene `col-xs-12 col-md-8` anche quando il prezzo non c'è — la cella misura 4
 > Figma il contenitore ridistribuisce. La correzione è sulla variante `elenco-np` di
 > `.building-blocks/abstract-advantage`, non sulle pagine.
 
+### Chiuso il 25/08 — la regola condivisa aveva un'eccezione di pagina
+
+Il residuo è stato chiuso senza regredire `a02`, che condivide `template=elenco-np` ma nel
+kit usa davvero la lista a larghezza piena. A xs·sm il main recupera il `mb-3` da 16; a
+md·lg una property booleana `list-col-md-8`, predefinita spenta e accesa solo su `b02`,
+mantiene la lista a 8/12 e lascia vuota la cella del prezzo. Esito:
+**2209 / 1757 / 1979,1875 / 2034**, delta **0 / 0 / 0 / 0**. Cancello visivo completo
+alle quattro bande e dump globale **200/200**, zero monche e zero sbordi. Diario:
+[`scratchpad/schermata-b02.md`](scratchpad/schermata-b02.md).
+
+### `b01` chiusa il 25/08 — la seconda CTA era contenuto del consumer
+
+Il residuo −10 / −2 / 0 / 0 non era tipografia: `b01` ha due CTA, mentre `a01`
+ne ha una sola, e nel frame mancava «Scopri di più». Il consumer usa ora lo
+stesso `button-group/default` già presente nel design system: `layout=stacked`
+con gap 16 a xs·sm, affiancato con gap 4 a md·lg. Il `mode dark` impostato a
+mano sull'istanza da Matteo resta la sorgente e non viene sovrascritto. Esito:
+**2261 / 1809 / 1979,1875 / 2034**, delta **0 / 0 / 0 / 0** e cancello visivo
+completo alle quattro bande. `menu` raggiunge le stesse misure, ma resta aperta:
+il frame mostra il drilldown “Il mondo Poste”, mentre il kit live mostra
+“Operazioni”. Diario: [`scratchpad/schermata-b01.md`](scratchpad/schermata-b01.md).
+
 ## Ordine — per GRAPPOLO, dal mozzo (20/08, sostituisce le tre fasce)
 
 ⚠ **Questa sezione sostituisce quella sulle tre fasce**, che resta qui sotto perché il
@@ -740,4 +762,3 @@ contesto — concept **102**, concept+promo **134/138**, card detailed **138/138
 
 ⚠ Il testo qui sopra è di quando `a01` era parcheggiata: **è stata chiusa a Σ0 il 13/08**
 (`scratchpad/schermata-a01.md`), e il residuo di `content-main` che dichiara non c'è più.
-

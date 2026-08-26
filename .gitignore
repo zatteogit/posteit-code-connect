@@ -72,3 +72,13 @@ scratchpad/aff-*.png
 # le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
 # un posto dove metterli.
 scratchpad/tmp/
+
+# Fotografie e ritagli prodotti dalla rivalidazione per data: sono export Figma
+# e fogli di confronto rigenerabili. Restano versionati i rapporti Markdown e i
+# dati JSON/TSV, non i PNG (oltre 100 MB per un singolo giro).
+scratchpad/fotografia-chiuse-*/
+scratchpad/lavoro-*/**/*.png
+scratchpad/validazione-chiuse-*/**/*.png
+
+# Stato locale di Playwright CLI: sessioni, profili e cache della macchina.
+.playwright-cli/

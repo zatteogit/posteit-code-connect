@@ -6,7 +6,7 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 const title = instance.getString('Title')
-const paragraph = instance.getString('p')
+const corpo = instance.getSlot('Corpo')
 
 // La vetrina: immagine a tutta altezza da un lato, testo dall'altro. Nel kit i
 // due blocchi sono FRATELLI, non annidati (pills-light-showcase-left.html):
@@ -85,7 +85,7 @@ export default {
           <div class="col-xs-12">
             <div class="box-editable-area clearfix">
               <h2>${title}</h2>
-              <p>${paragraph}</p>
+              ${corpo}
               <p class="fs-extrasmall">Nota informativa.</p>
             </div>
             <div class="btn-container mt-2 clearfix">

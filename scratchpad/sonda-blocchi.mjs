@@ -6,9 +6,11 @@ import { chromium } from 'playwright-core'
 import { trovaChromium } from '../tools/gate/chromium.mjs'
 import { INIT_EAGER, attendiImmagini } from '../tools/gate/eager.mjs'
 import { spawn } from 'node:child_process'
+import { join } from 'node:path'
 const FILE = process.argv[2]
 const PORTA = Number(process.argv[3] || 8211)
-const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: '/home/user/posteit-code-connect/kit_posteit_current/', stdio: 'ignore' })
+const ROOT = new URL('..', import.meta.url).pathname
+const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: join(ROOT, 'kit_posteit_current'), stdio: 'ignore' })
 await new Promise(r => setTimeout(r, 900))
 const b = await chromium.launch({ executablePath: trovaChromium() })
 const out = {}

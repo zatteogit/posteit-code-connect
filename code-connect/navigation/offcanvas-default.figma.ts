@@ -24,6 +24,8 @@ const instance = figma.selectedInstance
 const header = instance.getEnum('header', {
   default: 'default',
   profilo: 'profilo',
+  sites: 'sites',
+  bacheca: 'bacheca',
 })
 const isProfilo = header === 'profilo'
 

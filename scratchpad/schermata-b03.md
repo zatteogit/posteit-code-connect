@@ -278,3 +278,52 @@ main (`p.fs-extrasmall`, 12/18, `mt-1 mt-sm-2` = 4/8), con `a03` che la sovrascr
 - Pillola **658 · 514 · 466 · 488** e titolo **44 · 44 · 44 · 50** contro il kit: delta 0,
   su tutte e cinque.
 - **Non chiusa**: manca il passo 4-5 (cancello visivo), che ha senso solo dopo la causa E.
+
+---
+
+## Chiusura del 25/08 — Σ 68 → 0
+
+Ripresa la schermata sullo stato corrente, il residuo era ormai solo xs:
+Figma **2184 · 1784 · 1982,1875 · 2085**, kit
+**2252 · 1784 · 1982,1875 · 2085**. La causa era il gruppo CTA: la variante xs
+era ancora `responsive=false, layout=inline`, mentre il kit avvolge entrambi i
+bottoni in `span.block-xs`.
+
+La variante xs di `button-group/default` ora usa `responsive=true,
+layout=stacked`, conserva entrambe le CTA e misura **128px** inclusi i margini
+16/8; la seconda CTA usa `001b-arrow-forward-m` e la label
+`Acquista con operatore`. La stessa correzione condivisa porta anche `a03` xs
+da 2308 a **2368**, quindi a Δ0 numerico su tutte le bande; `a03` resta però
+aperta finché non passa il proprio cancello visivo.
+
+La riga prezzo non è più un testo piatto. È stata ricostruita riusando i tre
+nodi canonici di `.building-blocks/advantage-detail-spec/contenitore`:
+
+| parte | xs | sm · md · lg | interlinea |
+|---|---:|---:|---:|
+| unità `6` | 36 | 40 | 34 |
+| decimali `,99` | 20 | 24 | 26 |
+| valuta `€` | 20 | 24 | 26 |
+
+Le variabili responsive restano quelle canoniche; la riga conserva altezza
+**50px** e le quattro pagine b03 restano esatte. Anche le tre CTA non-xs, che
+nel file di esempio mostravano ancora il placeholder `Button`, sono state
+impostate a `Acquista con operatore`.
+
+### Cancello finale
+
+- Figma: **2252 · 1784 · 1982,1875 · 2085**.
+- Kit DOM: **2252 · 1784 · 1982,1875 · 2085**.
+- Delta: **0 · 0 · 0 · 0**, Σ **0**.
+- Dump globale: **200/200** frame, 50 pagine, nessuna pagina monca, nessun
+  contenuto in sbordo e nessuna geometria stantia.
+- Confronto visivo eseguito a 414, 768, 1024 e 1334. Restano solo residui
+  dichiarati che non alterano la struttura: l'animazione del kit è viva mentre
+  Figma mostra il fotogramma dichiarato, il logo sostenibilità è remoto e il
+  back-to-top è runtime. Il text-button del design system usa ancora il token
+  action blu dove il kit applica `btn-default`; il Code Connect emette il markup
+  neutro del kit e il disallineamento va risolto nel componente, non con un
+  override scollegato nella schermata.
+
+`b03` è quindi chiusa sul ciclo per schermata; la prossima attività si sceglie
+dalla classifica rigenerata, non da questo report.

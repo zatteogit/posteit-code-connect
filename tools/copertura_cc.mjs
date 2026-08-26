@@ -104,25 +104,35 @@ if (lette !== pagine.length) {
 
 const idVivi = new Set(vivi.map((v) => v.id))
 const scoperti = vivi.filter((v) => !citati.has(v.id))
+const isArchivio = (v) => /^(?:\.|archive\b|archivio\b|backup\b)/i.test(v.page.trim())
+const scopertiProduttivi = scoperti.filter((v) => !isArchivio(v))
+const scopertiArchivio = scoperti.filter(isArchivio)
 const orfani = [...citati].filter(([id]) => !idVivi.has(id))
 
 const esito = {
   _nota:
-    'Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scoperti» = componenti vivi senza ' +
-    'template; «orfani» = template che puntano a un nodo che non e\' piu\' un componente vivo su questo ' +
-    'fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.',
+    'Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi ' +
+    'senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati ' +
+    'solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che ' +
+    'puntano a un nodo che non e\' piu\' un componente vivo sul fileKey. Fotografia: se qualcuno sta ' +
+    'disegnando nel file, va riletta.',
   fileKey: FILE_KEY,
   quando: new Date().toISOString(),
   pagine: pagine.length,
   vivi: vivi.length,
   citati: citati.size,
+  coperturaProduttivaCompleta: scopertiProduttivi.length === 0 && orfani.length === 0,
   scoperti,
+  scopertiProduttivi,
+  scopertiArchivio,
   orfani: orfani.map(([id, file]) => ({ id, file })),
 }
 writeFileSync(join(ROOT, 'scratchpad/copertura-cc.json'), JSON.stringify(esito, null, 1) + '\n')
 
 console.log(`pagine: ${pagine.length} — componenti e set vivi: ${vivi.length} — citati dal codice: ${citati.size}`)
-console.log(`SCOPERTI (vivi senza template): ${scoperti.length}`)
-for (const s of scoperti) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
+console.log(`SCOPERTI PRODUTTIVI (vivi senza template): ${scopertiProduttivi.length}`)
+for (const s of scopertiProduttivi) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
+console.log(`SCOPERTI IN ARCHIVIO (censiti, esclusi dal gate produttivo): ${scopertiArchivio.length}`)
+for (const s of scopertiArchivio) console.log(`  ${s.page.padEnd(22)} ${s.id.padEnd(14)} ${s.name}`)
 console.log(`ORFANI (template senza componente vivo): ${orfani.length}`)
 for (const [id, file] of orfani) console.log(`  ${id.padEnd(14)} ${file}`)

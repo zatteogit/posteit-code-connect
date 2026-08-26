@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=184-2583
 // source=kit_posteit_current/includes-da/object/cards-reactive-01.html
-// component=card/reactive/default
+// component=reactive/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -123,6 +123,6 @@ export default {
   id: 'card-reactive-default',
   metadata: {
     nestable: true,
-    props: { mode, ctaOnHeading },
+    props: { mode, ctaOnHeading, hasCtas },
   },
 }

@@ -27,6 +27,14 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
+// `wizard-04` usa il wrapper illustrativo standard; `wizard-05` aggiunge
+// `.media-wrap-small`. A xs il CSS rende comunque il wrapper fluido e conserva
+// la dimensione naturale 200x120 dell'asset; da sm la classe lo porta a 130x78.
+const imageSize = instance.getEnum('image-size', {
+  large: 'media-wrap',
+  small: 'media-wrap media-wrap-small',
+})
+
 const ICO = '/assets-da/core/img/ico'
 
 // Nel kit la CTA sta in una colonna sua (`col-xs-12 col-sm-3`) accanto al testo
@@ -39,22 +47,17 @@ const buttonBlock = hasButton
   : ''
 
 // DIVERGENZE FIGMA/CODICE residue.
-// 1) L'ILLUSTRAZIONE HA DUE TAGLIE E NON SONO MODELLATE. Il kit ha
-//    `.media-wrap` (215px, wizard-04) e `.media-wrap-small` (130px, wizard-05),
-//    che è la differenza fra i due include: in Figma non c'è nessuna variante.
-//    Emetto la taglia grande. Serve una VARIANT `image-size`.
-// 2) `has-button` CAMBIA ANCHE LA LARGHEZZA DEL TESTO. Senza il bottone, la
+// 1) `has-button` CAMBIA ANCHE LA LARGHEZZA DEL TESTO. Senza il bottone, la
 //    colonna del testo dovrebbe prendere tutte e dodici le colonne invece di
 //    nove — cosa che nel kit non si vede, perché wizard-05 (quello senza
 //    bottone) ha una struttura diversa e non una colonna vuota. Gestisco il caso
 //    esplicitamente, ma è una regola implicita che andrebbe documentata.
-// 3) NESSUN TESTO HA UNA PROPERTY: titolo, paragrafo, label della CTA. Emetto
+// 2) NESSUN TESTO HA UNA PROPERTY: titolo, paragrafo, label della CTA. Emetto
 //    segnaposto.
-// 4) L'ILLUSTRAZIONE È CABLATA. `ico-cloud-risparmia-tempo` è nel markup e non
-//    ha property in Figma, dove la dipendenza dichiarata è
-//    `Risparmia tempo Copy` — un componente di libreria esterna il cui nome
-//    contiene per di più il suffisso "Copy", segno di un duplicato mai
-//    rinominato. Va sostituito con una property o un'istanza pulita.
+// 3) L'ILLUSTRAZIONE È CABLATA. Le varianti `small` usano ora il componente
+//    locale fedele a `ico-cloud-risparmia-tempo`; le `large` conservano ancora
+//    la dipendenza remota `Risparmia tempo Copy`. Una futura INSTANCE_SWAP
+//    renderebbe esplicita la scelta dell'asset anche nel template.
 export default {
   example: figma.code`
     <div class="media media-wizard">
@@ -68,7 +71,7 @@ export default {
         </div>
       </div>
       <div class="media-right">
-        <div class="media-wrap">
+        <div class="${imageSize}">
           <img loading="lazy" class="media-object img-responsive" src="${ICO}/ico-cloud-risparmia-tempo.png" srcset="${ICO}/ico-cloud-risparmia-tempo@2x.png 2x" alt="">
         </div>
       </div>
@@ -77,6 +80,6 @@ export default {
   id: 'media-wizard',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasButton },
+    props: { breakpoint, hasButton, imageSize },
   },
 }

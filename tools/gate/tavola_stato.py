@@ -38,21 +38,47 @@ CHIUSE = {
     'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',
     'landing', 'premium', 'carte', 'conti', 'brand', 'scheda-default', 'home',
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
-    'myposte-index', 'gamma', 'assistenza-chiamaci', 'a02', 'hub-scheda',
+    'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
+    'a02', 'a03', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
 }
-# 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: `b01`, `b02` e
-# `b03` sono aperte (Σ 12, 80, 38) ma nessuno le sta lavorando, e marcarne tre rende
-# il simbolo muto. Deve anche coincidere con la tavola sul canvas, che e' rigenerata
+# La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
+# queste 17 pagine: il delta corrente va da Sigma16 a Sigma1536, quindi non
+# possono restare nella banda «chiuse» in attesa del solo controllo visivo.
+# Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
+# lo stato corrente che alimenta classifica e tavola, non la storia.
+RIAPERTE_NUMERI = {
+    'myposte-index', 'assistenza-chiamaci', 'form-privacy', 'gamma',
+    'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
+    'cerca-mappa-risultati', 'bacheca', 'brand', 'assistenza-home',
+    'scheda-default', 'glossario', 'landing', 'premium',
+    'serv-online-spedizioni',
+}
+CHIUSE -= RIAPERTE_NUMERI
+# Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
+# sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
+# cambiano contenuti, CTA, asset semantici, tipografia o comportamento responsive.
+RIAPERTE_VISIVO = {
+    'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
+    'posteid', 'cerca', 'cerca-risultati-luoghi', 'cerca-spedizioni',
+    'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
+    'bacheca-messaggio', 'carte', 'conti', 'form-01', 'home',
+    'hub-scheda', 'vol-01',
+}
+CHIUSE -= RIAPERTE_VISIVO
+# 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
+# aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`
+# è chiusa dal 25/08; gli esempi storici qui non devono duplicare la classifica.
+# Deve anche coincidere con la tavola sul canvas, che e' rigenerata
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
-IN_CORSO = set()
-# ⚠ chiuse SUI NUMERI ma col cancello visivo EREDITATO dalla gemella invece che
-# eseguito: `premium` si e' appoggiata al gate di `landing` (otto blocchi su dieci
-# in comune) e `conti` a quello di `carte`. Ereditare un gate non e' eseguirlo —
-# il gate trova proprio le cose che i numeri non vedono, e due pagine identiche
-# nei numeri possono differire in una vernice. Marcate `✅⚠` finche' non lo
-# passano, e vanno rimesse in coda alla lista dei lavori.
-SENZA_GATE = {'premium', 'conti', 'myposte-index'}
+IN_CORSO = {
+    'scheda-default', 'posteid', 'carte', 'conti', 'form-01', 'form-privacy',
+    'landing', 'premium',
+}
+# ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
+# del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
+# sette chiuse residue e' ancora in attesa del cancello a quattro bande.
+SENZA_GATE = set()
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente
@@ -132,7 +158,8 @@ def colonne():
 if __name__ == '__main__':
     st, no, de, si = colonne()
     piu_lungo = max(de, key=len)
-    print(f'# {len(st)} righe · chiuse {st.count("✅")} · in corso {st.count("🔄")} '
+    print(f'# {len(st)} righe · chiuse verificate {st.count("✅")} '
+          f'· gate da rivalidare {st.count("✅⚠")} · in corso {st.count("🔄")} '
           f'· da fare {st.count("⬜")}')
     print(f'# delta piu\' lungo: {len(piu_lungo)} caratteri — «{piu_lungo}»')
     print('# ⚠ la colonna Delta NON deve andare a capo: verificare con uno screenshot,')

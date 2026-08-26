@@ -37,11 +37,18 @@ sotto Gestione appuntamenti, perché lì il kit lo usa davvero e altrove no.
 
 ## Hub content — Indice (hub-indice)
 
-| gravità | banda/e | blocco | kit | figma |
-|---|---|---|---|---|
-| media | xs/sm/md/lg | 2 card su 5 (le ultime) | titolo-link "Vieni in Poste →" | etichetta segnaposto di default "Card Reactive" |
-| media | xs/sm/md/lg | prime 3 card "Lorem ipsum" | solo titolo + testo, nessun CTA | bottone "+ Button" e link "Button" aggiunti, non presenti nel kit |
-| bassa | xs/sm/md/lg | immagine di sfondo delle card | "RC Auto" ripetuta su tutte le card | altra immagine placeholder ("React!") ripetuta su tutte — pattern coerente, soggetto diverso |
+**CHIUSA il 25/08/2026.** Cancello visivo eseguito a scala 1 su xs/sm/md/lg;
+altezze Figma **2611,2813 / 1907,25 / 1769,25 / 1811,25**, coincidenti col
+render del kit.
+
+- le prime tre card non mostrano più CTA, come `cards-reactive-01.html`;
+- le ultime due rendono `Vieni in Poste →`, collegando il testo alla property
+  `heading` e usando l'icona trailing;
+- la fascia `Tutti / Consigliati`, prima composta da placeholder vuoti, usa ora
+  due istanze reali `link/lever` negli stati active/enabled;
+- immagini, ordine, testi, griglia responsive e spaziature coincidono. Resta
+  ammesso il solo segnaposto asset del marchio di sostenibilità nel footer,
+  sistemico nella library e già dichiarato dal cancello.
 
 ## Hub content — Scheda (hub-scheda)
 

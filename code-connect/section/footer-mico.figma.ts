@@ -7,22 +7,16 @@ const instance = figma.selectedInstance
 
 // Il footer nella versione con la partnership Milano Cortina 2026. Rispetto al
 // `Footer` standard cambia l'IMPAGINAZIONE della prima riga: le colonne di link
-// occupano `col-sm-6 col-md-9` a SINISTRA e il blocco logo + social + partnership
-// sta a destra (footer-content-info-milano-cortina.html righe 4-5 e 178-238),
-// mentre nel footer normale il logo è a sinistra in `col-md-2` e le colonne a
-// destra in `col-md-10`. È uno scambio di posizione, non un componente diverso —
-// vedi DIVERGENZE punto 1.
+// occupano `col-sm-6 col-md-9` a SINISTRA e il blocco social + partnership sta a
+// destra (footer-content-info-milano-cortina.html righe 4-5 e 178-238), mentre
+// nel footer normale il logo Poste è a sinistra e le colonne a destra.
 //
 // Il blocco che lo distingue davvero è `.partnership-area` con il logo olimpico
 // (righe 232-236).
 //
-// `area` e `breakpoint` hanno gli stessi valori e gli stessi limiti del `Footer`
-// standard, **compreso lo stesso difetto già corretto lì**: una versione
-// precedente mappava `info`/`extra`/`main`, che in Figma non esistono, quindi
-// `getEnum` restituiva `undefined` per qualunque variante. I valori reali sono
-// `pubblica` e `privata-dispositive-VOL-preventivatori`.
-// Tutti i valori sono mappati: un valore non mappato diventerebbe `undefined`
-// a runtime.
+// `area` e `breakpoint` hanno gli stessi valori del `Footer` standard. Nel set
+// MiCo l'area pubblica rende fascia informativa + coda; l'area privata mantiene
+// soltanto la coda, perché la fascia di partnership è contenuto pubblico.
 const area = instance.getEnum('area', {
   pubblica: 'pubblica',
   'privata-dispositive-VOL-preventivatori': 'privata',
@@ -58,29 +52,9 @@ const s4 = socialAt(3)
 const s5 = socialAt(4)
 
 const MICO_LOGO = '/assets-da/publisher/logo-milano-cortina-2026.png'
+const LOGHI = '/assets-da/core/img/loghi'
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NON È UN FOOTER DIVERSO. Rispetto a `Footer` cambiano solo la larghezza e
-//    l'ordine delle due colonne della prima riga, più il blocco
-//    `.partnership-area`. Con una BOOLEAN `has-partnership` e una VARIANT per la
-//    disposizione, i due componenti collasserebbero in uno — evitando che una
-//    modifica al footer vada fatta due volte.
-// 2) IL LOGO DEL PARTNER È CABLATO. `logo-milano-cortina-2026.png` è scritto nel
-//    markup e non ha nessuna property: un footer di partnership serve proprio a
-//    cambiare quel logo. Servono property TEXT per `src` e `alt`, e per l'URL.
-// 3) IL PATH DEL LOGO NEL KIT CONTIENE UN A CAPO. L'attributo è
-//    `src="/assets-da/publisher/logo-milano-cortina-2026.png\n                        "`
-//    (riga 234): un ritorno a capo dentro il valore. I browser lo tollerano, ma è
-//    un errore di formattazione da correggere nel kit. Lo emetto pulito.
-// 4) `target="_blank"` senza `rel="noopener"` sul link al sito olimpico, come già
-//    sui link social. Aggiungo `rel="noopener noreferrer"` e segnalo che va
-//    aggiunto anche al kit.
-// 5) Valgono anche qui i punti 2, 3, 4 e 6 di footer.figma.ts: le colonne di link
-//    diventano un accordion sotto sm con markup duplicato, non hanno property, e
-//    il back-to-top non è modellato.
-export default {
-  example: figma.code`
-    <footer id="footer">
+const infoBlock = figma.code`
       <div class="content content-footer content-footer-info">
         <div class="content-wrap">
           <div class="container">
@@ -109,9 +83,48 @@ export default {
             </div>
           </div>
         </div>
-      </div>
-    </footer>
-  `,
+      </div>`
+
+const extraBlock = figma.code`
+      <div class="content content-footer content-footer-extra">
+        <div class="content-wrap">
+          <div class="container">
+            <div class="row my-4">
+              <div class="col-sm-4">
+                <div class="text-xs-center text-md-left clearfix">
+                  <a class="pull-sm-left" href="#" title="Sostenibilit&agrave;"><img loading="lazy" src="${LOGHI}/crescere-sostenibili.png" srcset="${LOGHI}/crescere-sostenibili@2x.png 2x" alt="Crescere Sostenibili"></a>
+                </div>
+              </div>
+              <div class="col-sm-8">
+                <div class="clearfix">
+                  <div class="base-footer mt-3 mt-sm-0">
+                    <div class="clearfix">
+                      <ul class="list-unstyled pull-sm-right">
+                        <li><span class="block fs-small text-xs-center text-sm-right">&copy; Poste Italiane 2025 - Partita iva : 01114601006</span></li>
+                        <li><a class="block fs-small text-xs-center text-sm-right" href="#" title="Preferenze Cookie">Preferenze Cookie</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`
+
+const body = area === 'privata' ? extraBlock : figma.code`${infoBlock}${extraBlock}`
+
+// DIVERGENZE FIGMA/CODICE RESIDUE.
+// 1) Le colonne di link diventano un accordion sotto sm nel kit, con markup
+//    duplicato. Il template emette la forma desktop finché quel contenuto non è
+//    esposto come slot/property nel componente.
+// 2) Il logo partnership è specifico di questa famiglia e non è parametrizzato.
+// 3) Il kit contiene un ritorno a capo nel valore `src` del logo e apre il link
+//    esterno senza `rel="noopener"`; qui il path è normalizzato e il `rel` è
+//    presente.
+// 4) Il back-to-top del kit non è modellato nel componente.
+export default {
+  example: figma.code`<footer id="footer">${body}</footer>`,
   id: 'footer-mico',
   metadata: {
     nestable: true,

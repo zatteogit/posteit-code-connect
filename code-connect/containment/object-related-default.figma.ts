@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11304-10483
 // source=kit_posteit_current/includes-da/object/object-related-03.html
-// component=Object related/Default
+// component=Object-related/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
