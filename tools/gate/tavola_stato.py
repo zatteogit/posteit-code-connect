@@ -49,8 +49,15 @@ CHIUSE = {
 RIAPERTE_NUMERI = {
     'myposte-index',
     'documentale', 'profilo',
-    'cerca-mappa-risultati',
 }
+# `cerca-mappa-risultati` RICHIUSA il 26/08: Sigma 79,94 -> 0 (1948 · 1470 · 1650 · 1670,
+# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel piede delle 16
+# card: 16 dove il kit da' 8 — `.panel-footer > .btn-container.clearfix` non porta nessuna
+# utility `mt-*`, quindi l'unico contributo e' il `margin-top: 8` del `.btn`.
+# Cancello visivo ESEGUITO alle quattro bande: 13,99 / 9,36 / 9,68 / 8,55 %
+# -> 9,14 / 7,24 / 7,02 / 5,75 %, con le 200 altezze ferme a 555.644,8827 alla cifra
+# durante tutto il giro. Chiuse anche le tre voci aperte del 16/08 (frecce slick, lato
+# della spunta, gutter della barra filtri).
 # `serv-online-spedizioni` richiusa il 26/08: Sigma 192 -> 0,02. Le 8 CTA per banda delle
 # card di content-main erano `Size=default` (52) col contenuto di default dello slot, dove
 # il kit da' due `.btn-xs` (36) con etichette proprie: +16/+32/+16/+16 per card. Cancello
@@ -142,7 +149,7 @@ IN_CORSO = {
     # compreso); la correzione della card `simple/default` ha mosso verso il kit anche
     # `cerca-mappa-risultati` (239,94 -> 79,94), `profilo` (140 -> 60) e `glossario`
     # (416,62 -> 320,62), che sono le prossime.
-    'cerca-mappa-risultati', 'profilo',
+    'profilo',
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle

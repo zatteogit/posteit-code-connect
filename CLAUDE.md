@@ -6722,3 +6722,71 @@ sm, `4/0/4/32` con `margin: 8px 0` da md — il filetto sinistro esiste **solo d
 **Terza pagina con lo stesso difetto del `.btn-container`**: `paddingTop` 24 costante dove
 `mt-3 mt-md-4` chiede **24·24·32·32**. E `gamma` era una delle tre pagine rimaste da montare
 sull'asse `layout=stacked` (`.block-xs`, costruito il 14/08): restano `a03` e `b01`.
+
+## Ho corretto la famiglia sbagliata prima di quella giusta (26/08, `cerca-mappa-risultati` richiusa a Σ 0)
+
+**1948 · 1470 · 1650 · 1670**, il kit al pixel; diff a blocchi 8×8 da **13,99 / 9,36 / 9,68 /
+8,55 %** a **9,14 / 7,24 / 7,02 / 5,75 %**, con le **200 altezze ferme a 555.644,8827 alla
+cifra** per tutto il giro visivo. Chiuse anche le tre voci lasciate aperte il 16/08. Dettaglio
+in [`scratchpad/schermata-cerca-mappa-risultati.md`](scratchpad/schermata-cerca-mappa-risultati.md).
+
+Il numero era una causa sola ripetuta 16 volte: il `paddingTop` del `button-group` nel piede
+delle card valeva 16 dove il kit dà **8** — `.panel-footer > .btn-container.clearfix` non porta
+nessuna utility `mt-*`, quindi l'unico contributo è il `margin-top: 8` del `.btn`
+(`core.css:9118`).
+
+> **La regola dell'ancora vale sulla FAMIGLIA Figma prima che sulla classe del kit, e sceglierla
+> per nome costa un giro intero.** Il lato della spunta era un difetto vero; ho censito le classi
+> del kit, cercato «chip» in Figma, trovato `.atom/button-group/chip/single` e ci ho costruito due
+> varianti — su una famiglia che nel kit **non ha mai la spunta**, perché
+> `.switch input[type=checkbox]:checked + .lever::after` (`core.css:5881`) è scopata al
+> **checkbox** e `single` è il radio. A dirmelo non è stato il kit ma **il nodo della pagina**: le
+> sue istanze non appartenevano a quel set (`chip/multiple`). *Il set sbagliato accetta la
+> scrittura senza protestare*: prima di aggiungere una variante, interroga il `mainComponent` di
+> un'istanza reale.
+
+> **Il lato di un elemento può essere una classe del componente, e allora è un valore dell'asse,
+> non uno stato.** `.switch-right` sposta il ✓ da sinistra a destra
+> (`core.css:5899-5907`) e in Figma non aveva carrier; l'asse `Checked` **esisteva già con un
+> solo valore**, cioè la firma nota della property che non pilota niente. Esteso a
+> **`false | left | right`**: rinominare `true` → `left` non muove nessuna istanza (l'id della
+> variante non cambia) e `right` nasce per clone **invertendo l'ordine dei figli** — il modello
+> tiene il ✓ nel flusso con `gap 11,5`, e `20 + 24 + 11,5 = 55,5` è la stessa aritmetica del
+> `padding-left: calc(3.5rem − .5px)` del kit: nessun numero nuovo, nessun nodo assoluto.
+
+Censimento del kit che ha deciso la forma (tutte le pagine, esclusi gli artefatti `__*.html`):
+`.switch` checkbox `:checked` **2** — solo la demo `pills-light-genericform-otherelements`;
+`.switch-right` checkbox `:checked` **2** — demo + `cerca-mappa-risultati`, l'unica di
+produzione; `.switch` radio `:checked` **2** (nessun ✓); `.switch-round` radio `:checked` **2**
+(`carte`, `conti`, nessun ✓). Il ✓ **non varia col breakpoint**. Il template Code Connect ora
+mappa tre valori ed emette `switch-right` **solo** per `right` — prima lo emetteva sempre, che
+è falso per la demo, dove il kit usa entrambe le forme.
+
+> ⚠ **Un render preso subito dopo una scrittura può fotografare un layout a metà assestamento —
+> e quel PNG finisce in cache.** Dopo lo scambio delle chip il render mostrava **due spunte e il
+> testo doppiato**, con la terza chip sovrapposta alla seconda, mentre l'API dava già la
+> geometria pulita (x `0 / 182 / 424,5`, gap 8, zero sovrapposizioni); due richieste con
+> `maxDimension` diverso hanno restituito lo **stesso md5**. Si scioglie col round-trip di
+> `counterAxisSizingMode` sul contenitore più un tocco in sola lettura del sottoalbero, e poi
+> serve un `maxDimension` mai usato. *Un PNG incoerente con la geometria che l'API dichiara non
+> è un difetto del file: è un fotogramma.* Si aggiunge alla nota già scritta sulla cache, che
+> diceva solo «può servire un render vecchio».
+
+> **Lo scostamento separa «testo diverso» da «testo spostato», e qui ha diviso il lavoro in
+> due.** Sulle regioni residue a xs il minimo restava a `dx=0, dy=0` con diff medio **62** e
+> **39** — contenuto, ed era `<strong>Abbigliamento</strong>` reso regolare su 16 TEXT; su
+> un'altra `dy=+1` dimezzava la differenza (18 → 7,8), cioè rasterizzazione. Senza quel
+> controllo le tre regioni si leggono tutte allo stesso modo, e in entrambi i versi si sbaglia.
+
+> **Un «manca» misurato su una pagina sola è una domanda sul selettore, non sul componente.** Il
+> commento aperto («non sfuma?») chiedeva la sfumatura della pista chip: su **questa** pagina il
+> kit la spegne — il wrapper porta `content-slider-item-selected` e `cerca.css:89-92` mette
+> `display: none` sui due pseudo, senza media query. La gemella `cerca-mappa`, che quella classe
+> non ha, sfuma davvero, e Figma la modella già. Le due pagine condividono la pista e
+> differiscono per una classe sull'**antenato**: senza guardare quale delle due si sta
+> misurando, la stessa osservazione produce due verdetti opposti.
+
+Chiuse anche le altre due voci del 16/08: le frecce slick a sm ci sono già; e la barra filtri
+`col-md-10 col-md-push-1 p-0` portava il push **due volte** (`counterAxisAlignItems: CENTER`
+*più* un `paddingLeft` legato) — riportata a `MIN` + `container/col-md-10` + `paddingLeft` su
+`tech/grid/width/container/col-md-push-1`, col gutter 12/12 rimesso sulla riga **interna**.

@@ -293,3 +293,121 @@ pair**, ed è la stessa distinzione fra le due famiglie `tech/grid/width/{contai
 > colonna `p-0`, quindi il gutter torna e la sua larghezza è la famiglia `content`
 > (390 · 720 · 779 · 946). Le due righe hanno la stessa classe e **due famiglie diverse**, ed è
 > corretto.
+
+---
+
+## Richiusa il 26/08 — Σ 79,94 → **0**, e le tre voci aperte chiuse tutte
+
+**1948 · 1470 · 1650 · 1670**, il kit al pixel alle quattro bande. Diff a blocchi 8×8
+**13,99 / 9,36 / 9,68 / 8,55 % → 9,14 / 7,24 / 7,02 / 5,75 %**, e le **200 altezze ferme a
+555.644,8827 alla cifra** per tutto il giro visivo: nessuno dei difetti sotto era visibile a
+un cancello numerico.
+
+### Passo 0 — il commento aperto, e la risposta è «nessuna modifica»
+
+Thread `1895653929` «non sfuma?», sulla pista delle chip. Misurato dal DOM alle quattro
+larghezze: su **questa** pagina la sfumatura non deve esserci, e a spegnerla è il kit. Il
+wrapper porta `content-slider-item-selected`, e `cerca.css:89-92` fa
+`.content-slider-item-selected .slick-scroll-filter::before, ::after { display: none }` —
+senza media query, quindi a tutte e quattro le bande. La gemella `cerca-mappa`, che quella
+classe non ce l'ha, sfuma davvero (`::after` 40×35, gradiente 90°, spento a xs da
+`cerca.css:104-109`) e Figma la modella già. Risposto sul thread.
+
+> **Un «manca» misurato su una pagina sola è una domanda sul selettore, non sul componente.**
+> Le due pagine condividono la pista e differiscono per una classe sull'antenato: senza
+> guardare *quale* delle due si sta misurando, la stessa osservazione produce due verdetti
+> opposti.
+
+### Il numero: 16 volte lo stesso `paddingTop`
+
+Tutto il delta stava nel piede delle card. Il `button-group` aveva `paddingTop: 16` dove il
+kit dà **8**: `.panel-footer > .btn-container.clearfix` **non porta nessuna utility `mt-*`**,
+quindi l'unico contributo è il `margin-top: 8` del `.btn` (`core.css:9118`). Applicato ai 16
+gruppi (4 card × 4 bande): −80 sulla base, e nessun'altra pagina si è mossa.
+
+### Aperta 1 — le frecce slick: già chiuse
+
+Il render a sm le mostra su tutti e due i lati, con la disabilitata grigia a sinistra e
+l'attiva a destra, alla stessa `y` del kit.
+
+### Aperta 2 — il lato della spunta: era un asse che mancava, e la famiglia era un'altra
+
+Il difetto era vero e la voce aperta indicava **la famiglia sbagliata**. Le chip di questa
+pagina sono `.atom/button-group/chip/multiple`, non `/single`: le due famiglie modellano il
+**tipo di input**, e il kit le separa esattamente lì —
+`.switch input[type=checkbox]:checked + .lever::after` (`core.css:5881`) è scopata al
+**checkbox**, quindi sul radio il ✓ non compare mai. Il modello Figma era giusto in
+intenzione e la descrizione di `single` lo dichiarava già.
+
+> **Ho corretto la famiglia sbagliata prima di quella giusta, e la ragione è che ho scelto per
+> NOME.** Ho censito le classi del kit, ho cercato «chip» in Figma, ho trovato `single` e ci ho
+> costruito due varianti. A dirmi l'errore non è stato il kit ma il **nodo della pagina**: le
+> sue istanze non appartenevano a quel set. È la regola già scritta — *la famiglia giusta la
+> decide la cascata, non il nome* — nella forma in cui costa di più, perché il set sbagliato
+> accetta la scrittura senza protestare. Le due varianti sono state rimosse (zero istanze).
+
+Il difetto vero: nel kit il lato del ✓ è la classe **`.switch-right`**, cioè un modificatore
+**del componente** e non uno stato, e in Figma non aveva carrier. L'asse `Checked` esisteva già
+— con **un solo valore** (`false` su `single`, `false|true` su `multiple`), che è la firma nota
+della property che non pilota niente. Esteso a **`false | left | right`**:
+
+| valore | ancora | padding del lever | ✓ |
+|---|---|---|---|
+| `left` | `.switch input[type=checkbox]:checked + .lever` (`core.css:5881-5896`) | `2 / 20 / 2 / 55,5` | `::after` 24×24 a `left: 20, top: 4` |
+| `right` | `.switch.switch-right …` (`core.css:5899-5907`) | `2 / 55,5 / 2 / 20` | a `right: 20`, `left: auto` |
+
+Rinominare `true` → `left` non ha mosso nessuna istanza (l'id della variante non cambia), e
+`right` è nato per clone **invertendo l'ordine dei figli**: il modello Figma tiene il ✓ **nel
+flusso** con `gap 11,5`, e `20 + 24 + 11,5 = 55,5` è la stessa aritmetica del padding del kit —
+nessun numero nuovo, nessun nodo assoluto. Le 4 istanze della pagina puntate su `right`; le 6
+istanze `left` altrove non si sono mosse. Template Code Connect aggiornato: `Checked` mappa tre
+valori ed emette `switch-right` **solo** per `right` (prima lo emetteva sempre, che è falso per
+la demo, dove il kit usa entrambe le forme).
+
+**Censimento del kit che ha deciso la forma** (tutte le pagine, esclusi gli artefatti
+`__*.html`): `.switch` checkbox `:checked` **2** (solo la demo `pills-light-genericform-otherelements`);
+`.switch-right` checkbox `:checked` **2** (demo + questa pagina, l'unica di produzione);
+`.switch` radio `:checked` **2** (demo, nessun ✓); `.switch-round` radio `:checked` **2**
+(`carte`, `conti`, nessun ✓). Il ✓ **non varia col breakpoint** — misurato a 414/768/1024/1200,
+padding `2/55,5/2/20` e `::after` 24 a `right: 20` identici.
+
+### Aperta 3 — il gutter della barra filtri: chiuso
+
+`col-md-10 col-md-push-1 p-0` era legata a `content/col-md-10` e portava il push **due volte**
+(`counterAxisAlignItems: CENTER` *più* un `paddingLeft` legato). Riportata a `MIN` +
+`container/col-md-10` + `paddingLeft` su `tech/grid/width/container/col-md-push-1`, col gutter
+12/12 rimesso sulla riga **interna** delle card. Card x/w a `12/390 · 24/348 · 122/377,5 ·
+127/461` contro il kit `12/390 · 24/348 · 122,3/377,7 · 127/461`.
+
+### Il cancello visivo, e il grassetto che nessuna altezza vedeva
+
+- **La CTA delle card**: `Type=primary` con l'etichetta di default «Button» dove il kit dà
+  `.btn.btn-xs.btn-secondary` «Dettaglio» — contorno, non pieno.
+- **Il `+` tondo mancava**: il kit ha un secondo `<a class="btn btn-cta btn-xs btn-primary
+  pull-right">` con `019a-plus-m`. Aggiunto alla main `simple/default` dietro un BOOLEAN nuovo
+  `has icon CTA`, **default `false`**, così le altre 56 istanze della famiglia non si muovono;
+  acceso sulle 16 di questa pagina, con lo slot `Bottoni` a `SPACE_BETWEEN`.
+- **`<strong>Abbigliamento</strong>`** (righe 176, 220, 267, 311 del markup) era regolare in
+  Figma su tutti e 16 i TEXT. Corretto con `setRangeFontName`.
+
+> **Lo scostamento separa «testo diverso» da «testo spostato», e qui ha diviso il lavoro in
+> due.** Sulle regioni residue a xs il minimo restava a `dx=0, dy=0` con diff medio **62** e
+> **39** — cioè contenuto, ed era il grassetto; su un'altra `dy=+1` dimezzava la differenza
+> (18 → 7,8), cioè rasterizzazione. Senza quel controllo le tre regioni si leggono tutte come
+> «antialiasing» oppure tutte come difetti.
+
+> ⚠ **Un render preso subito dopo una scrittura può fotografare un layout a metà assestamento
+> — e quel PNG finisce in cache.** Dopo lo scambio delle chip il render mostrava **due spunte e
+> il testo doppiato**, con la terza chip sovrapposta alla seconda, mentre l'API dava già la
+> geometria pulita (x `0 / 182 / 424,5`, gap 8, nessuna sovrapposizione). Due richieste con
+> `maxDimension` diverso hanno restituito lo **stesso md5**. Si scioglie con il round-trip di
+> `counterAxisSizingMode` sul contenitore più un tocco in sola lettura del sottoalbero, e poi
+> serve un `maxDimension` mai usato. *Un PNG incoerente con la geometria che l'API dichiara non
+> è un difetto del file: è un fotogramma.*
+
+### Residui dichiarati
+
+Il **logo «Crescere sostenibili» del piede** è il rettangolo grigio **voluto** (censura del
+marchio deprecato, decisione dell'utente del 26/08): è la regione più grossa del diff a tutte
+e quattro le bande e non va colmata. Tutto il resto è antialiasing di testo e il pavimento
+noto dell'arrotondamento delle scatole dei TEXT (chip 174 contro 173,42, 234,5 contro 233,75).
