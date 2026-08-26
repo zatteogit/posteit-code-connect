@@ -6087,3 +6087,80 @@ sbordamenti; checksum **559.170,8576**. Dettaglio in
 > contenuti, così il logo rimane centrato. Il drawer assistenza può restare montato e chiuso:
 > trigger e presenza del pannello sono stati diversi. Dettaglio in
 > [`scratchpad/visibilita-header-landing-iniziative.md`](scratchpad/visibilita-header-landing-iniziative.md).
+
+## Gli stati d'interazione: quattro buchi in un modello quasi completo (26/08)
+
+Richiesta dell'utente: **cercare tutti gli stati del kit (hover ecc.) e implementare quelli
+che in Figma non ci sono.** Il lato kit era gia' censito il 20/08; mancava il join col lato
+Figma. Rapporto in [`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md).
+Cancello: **200 frame, checksum `555.712,8827` identico alla cifra** prima e dopo — uno
+stato nuovo che nasce spento *deve* lasciare fermo ogni pixel, e un delta ≠ 0 sarebbe stato
+la prova di uno stato modellato dentro il flusso invece che sopra.
+
+**Il lato Figma era molto piu' avanti della lista d'attacco del 20/08**: 17 famiglie con
+`Focus Ring`, le quattro `button/*` complete, `Modal`, `Offcanvas` coi due pannelli,
+`.atom/skip-link`, i filetti di scorrimento, `link/lever`, `table/row`, i puntini. Il lavoro
+non era «implementare gli stati» ma trovare i quattro buchi rimasti. Fatti: `State=pressed`
+su `link/default` (+ la sua `hover` era legata a `label/**enabled**`); asse `State` su
+`.atom/carousel-servizio/sm-xs` (`.keybtn`) con l'anello di `.keybtn-wrap::after`; la
+underline di hover su `navbar/object`; **69 anelli di focus su 15 famiglie** focalizzabili
+che non l'avevano.
+
+> **La sonda che un censimento chiede a fine documento va scritta, o il censimento dopo la
+> riscrive diversa.** `tools/gate/sonda_stati.mjs` misura hover/focus/active a N larghezze
+> col protocollo del progetto, e **si rifiuta** (uscita 3) se il controllo positivo non
+> reagisce. Ha subito trovato tre errori nel censimento che la chiedeva.
+
+> **Il nodo che porta la pseudo-classe e il nodo che cambia non sono lo stesso** — in questo
+> kit e' la regola, non l'eccezione: `.keybtn:hover .keybtn-wrap::after`,
+> `.navbar-object:hover span:nth-child(2)::after`. Forzare `:hover` sul nodo *misurato*
+> restituisce «nessuna differenza», che e' un negativo falso e non si smaschera rileggendo
+> il rapporto. Da qui `--su=<antenato>`: con `--su='.keybtn'` lo stesso nodo passa da
+> «NESSUNA DIFFERENZA» a undici proprieta' mosse.
+
+> ⚠ **Correzione: `forcePseudoState` accende `:hover` benissimo.** Il 20/08 avevo scritto il
+> contrario e ci avevo costruito sopra l'obbligo del mouse vero. A non reagire era il
+> **controllo**, perche' `.stretched-link::after` copre la card e intercetta il puntatore:
+> *il negativo era del trasporto, non del meccanismo*. I due non sono ridondanti — il
+> forzato accende l'elemento **che hai chiesto**, il mouse quello **che sta sopra**, e la
+> loro differenza e' un dato. Il forzato e' anche l'unico che funziona **sotto la piega**,
+> dove il mouse misurerebbe un altro elemento senza fallire perche' il protocollo vieta lo
+> scroll.
+
+> **Tre varianti identiche alla cifra sono uno stato dichiarato che non rende niente**, e
+> nessuna lettura presa da sola lo dice. `navbar/object` aveva `enabled|hover|pressed` con
+> gli alberi uguali campo per campo: la `hover` non portava la barra 2px del kit e la
+> `pressed` era **inventata** (`.navbar-object:active` non cambia nulla). Costruita la
+> prima, ritirata la seconda. Stessa firma di `.atom/user` e di `has border`.
+
+> **Una famiglia senza consumatori non produce nessun numero, quindi nessun cancello la
+> guarda.** `navbar/object` ha **0 istanze**, e con lo stato mancante nascondeva anche
+> l'etichetta su `component/button/label/md` (16/**46**) invece di
+> `component/header/slim/label` (16/32, creato il 13/08 *per questa ancora*) e il padding
+> 6/10 assente: scatola 46 dove il kit da' **44**. Corretto nello stesso giro perche' a
+> rischio zero — e la guardia nello script si rifiuta se le istanze non sono 0.
+
+Fatti del kit da non ri-derivare. `.btn.btn-link`: riposo `#0047BB`, hover **`#4270E4`** +
+underline, focus colore *enabled* + underline + anello, active **`#00297A`** — e **l'icona
+non cambia colore in nessuno stato**, quindi `icon/hover` e `icon/pressed` che aliasano il
+primitivo di `icon/enabled` sono **fedeli, non un difetto**. `.keybtn-wrap::after` e' un
+cerchio `opacity: 0` a riposo (non rende, quindi invisibile ai tre cancelli) che su hover
+**e su focus insieme** (core.css:12538 e :12547 dichiarano le due pseudo-classi nella stessa
+regola) diventa `opacity: 1`, bordo `1px #4270E4`, **88** per `.keybtn-large` e **72** per il
+`.keybtn` nudo; ⚠ a riposo resta **64 in entrambe le forme**, perche' le regole di dimensione
+sono su `.keybtn-wrap.keybtn-large::after` e nel markup il modificatore sta sul `.keybtn`,
+**non sul wrap**. `.navbar-object:hover` → barra **2px `#1A1C1E`**, `bottom: 2`, `right: 0`,
+`width: calc(100% - 8px)` (core.css:8556): in Figma un frame `ABSOLUTE` con vincolo
+**STRETCH**, cosi' segue l'etichetta invece di congelare i 44px misurati.
+`.stretched-link` **non chiede una famiglia sua**: e' `.btn.btn-link` piu' un `::after`
+**trasparente** esteso alla card — area di click, non resa.
+
+> **Il ring di focus resta la voce col miglior rapporto copertura/costo**, ed e' un valore
+> solo: `outline: 3px #E47701` su tutto il kit, acceso **solo da tastiera** (ogni selettore
+> e' `:focus:not(.focus-mouse)`, e `.focus-mouse` la mette il JS al `mousedown`,
+> `utilita.js:694-700`). Chi lo misura cliccando non vede niente. In Figma e' un frame
+> `focus-ring` `ABSOLUTE` a `-3/-3`, scatola `+6`, stroke 3 `INSIDE` su
+> `color/accessibility/border/focus`, spento e pilotato da una BOOLEAN.
+> ⚠ `strokesIncludedInLayout` **non si scrive su un frame con `layoutMode: NONE`** — e su un
+> anello serve `false`, che e' gia' il default: la riga era solo rumore, ed e' costata una
+> chiamata.
