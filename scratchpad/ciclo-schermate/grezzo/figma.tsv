@@ -35,7 +35,7 @@ cerca-spedizioni	sm	768	4459.5498
 cerca-spedizioni	md	1024	4423.5498
 cerca-spedizioni	lg	1200	4425.5498
 gamma · Gamma prodotto	xs	414	5020
-gamma · Gamma prodotto	sm	768	3604
+gamma · Gamma prodotto	sm	768	3588
 gamma · Gamma prodotto	md	1024	3805
 gamma · Gamma prodotto	lg	1334	3807
 appuntamenti-home	xs	414	1933.65
@@ -44,8 +44,8 @@ appuntamenti-home	md	1024	1188.55
 appuntamenti-home	lg	1334	1214.55
 home · Homepage	xs	414	6702.8408
 home · Homepage	sm	768	5236.5386
-home · Homepage	md	1024	5569.6924
-home · Homepage	lg	1334	5138
+home · Homepage	md	1024	5608.6924
+home · Homepage	lg	1334	5221.9229
 banner · Homepage con banner	xs	414	1008
 banner · Homepage con banner	sm	768	793
 banner · Homepage con banner	md	1024	866
@@ -62,14 +62,14 @@ hub-scheda	xs	414	2984.5
 hub-scheda	sm	768	3314.5
 hub-scheda	md	1024	3296.9688
 hub-scheda	lg	1334	3508.5
-landing	xs	414	11696.9844
-landing	sm	768	7656
-landing	md	1024	6657
-landing	lg	1334	6501
-premium	xs	414	11972.9844
-premium	sm	768	7922
-premium	md	1024	7077
-premium	lg	1334	6915
+landing	xs	414	11462.9844
+landing	sm	768	7478
+landing	md	1024	6319
+landing	lg	1334	6227
+premium	xs	414	11738.9844
+premium	sm	768	7744
+premium	md	1024	6739
+premium	lg	1334	6637
 posteid	xs	414	1811.2
 posteid	sm	768	1490.2
 posteid	md	1024	1125.6
@@ -78,10 +78,10 @@ milano-cortina	xs	414	1791
 milano-cortina	sm	768	1193
 milano-cortina	md	1024	1366
 milano-cortina	lg	1334	1366
-index · MyPoste (area clienti)	xs	414	5415.6401
-index · MyPoste (area clienti)	sm	768	4598.6401
-index · MyPoste (area clienti)	md	1024	4292.6396
-index · MyPoste (area clienti)	lg	1334	4304.6396
+index · MyPoste (area clienti)	xs	414	5395.6401
+index · MyPoste (area clienti)	sm	768	4588.6401
+index · MyPoste (area clienti)	md	1024	4282.6396
+index · MyPoste (area clienti)	lg	1334	4294.6396
 profilo · Il tuo profilo	xs	414	2793
 profilo · Il tuo profilo	sm	768	2005
 profilo · Il tuo profilo	md	1024	1735
@@ -103,9 +103,9 @@ bpol/carte · Carte	sm	768	2885.0801
 bpol/carte · Carte	md	1024	2377.25
 bpol/carte · Carte	lg	1334	2265.25
 brand · Pagina Brand	xs	414	6489.2446
-brand · Pagina Brand	sm	768	5650.25
+brand · Pagina Brand	sm	768	5401.25
 brand · Pagina Brand	md	1024	5617.25
-brand · Pagina Brand	lg	1334	5134.7998
+brand · Pagina Brand	lg	1334	5087.25
 a01 · Concept A (Elenco)	xs	414	2323
 a01 · Concept A (Elenco)	sm	768	1853
 a01 · Concept A (Elenco)	md	1024	2025.1875
@@ -150,10 +150,10 @@ b05 · Concept B (Base)	xs	414	2039
 b05 · Concept B (Base)	sm	768	1697
 b05 · Concept B (Base)	md	1024	1919.1875
 b05 · Concept B (Base)	lg	1334	1946
-scheda-default · Scheda prodotto	xs	414	16307.9844
-scheda-default · Scheda prodotto	sm	768	11167.6904
-scheda-default · Scheda prodotto	md	1024	10747.7773
-scheda-default · Scheda prodotto	lg	1334	10633.5996
+scheda-default · Scheda prodotto	xs	414	16213.9844
+scheda-default · Scheda prodotto	sm	768	11063.6904
+scheda-default · Scheda prodotto	md	1024	10601.7773
+scheda-default · Scheda prodotto	lg	1334	10547.5996
 approfondimento · Approfondimento	xs	414	2451
 approfondimento · Approfondimento	sm	768	2115
 approfondimento · Approfondimento	md	1024	2297.1875
@@ -172,17 +172,17 @@ login	md	1024	1309
 login	lg	1200	1285
 serv-online-pagamenti	xs	414	4020.3945
 serv-online-pagamenti	sm	768	2978
-serv-online-pagamenti	md	1024	3272.6499
-serv-online-pagamenti	lg	1334	2944.1001
+serv-online-pagamenti	md	1024	3058
+serv-online-pagamenti	lg	1334	2946
 serv-online-spedizioni	xs	414	4284.0947
-serv-online-spedizioni	sm	768	4039
-serv-online-spedizioni	md	1024	3326.55
-serv-online-spedizioni	lg	1334	3292.55
+serv-online-spedizioni	sm	768	3126
+serv-online-spedizioni	md	1024	3135
+serv-online-spedizioni	lg	1334	3053
 form-01 · Form Funnel	xs	414	2594.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2
 form-01 · Form Funnel	lg	1334	1875.2
-form-privacy · Form Funnel (privacy)	xs	414	3045
+form-privacy · Form Funnel (privacy)	xs	414	3093
 form-privacy · Form Funnel (privacy)	sm	768	2299
 form-privacy · Form Funnel (privacy)	md	1024	2262
 form-privacy · Form Funnel (privacy)	lg	1334	2274
