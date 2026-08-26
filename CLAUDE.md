@@ -6923,3 +6923,74 @@ bordo di selezione** — ora sono `color/accessibility/{surface,label}/selection
 > l'inizio della prosa e il gate di igiene la approva, perche' dentro la sezione ci sta. La
 > convenzione ereditata regge finche' le etichette sono corte, e nessuno l'aveva messa alla
 > prova. Corretti tutti e 29 a `HEIGHT` + `FILL`: i corti non si muovono di un pixel.
+
+## Il registro di una tavola di design, e il contrasto delle tavole stesse (26/08)
+
+Tre rilievi dell'utente su Foundations, e valgono oltre la sezione.
+
+> **«Deve essere una pagina dove consultare e comprendere le decisioni di DESIGN.»** Il
+> criterio che ne esce e' una riga: **ogni frase risponde a «che cosa ha deciso il design
+> system», non a «come lo so» ne' a «che cosa dovresti fare tu».** L'audit del mio testo dava
+> 5 righe sul metodo di misura, 12 con l'ancora nel codice in chiaro (`utilita.js:691`,
+> `clip: rect(0,0,0,0)`), 6 che prescrivevano un processo. L'ancora resta — **nella
+> descrizione** del token e della sezione, dove e' verificabile e non occupa lo schermo.
+
+> **Un elenco parziale su una tavola di consultazione e' un elenco sbagliato.** Mostravo 11
+> coppie di colore su 34 e le avevo scelte «le piu' interessanti»: chi consulta chiede *posso
+> accostare questi due?*, e la risposta deve esserci. Ora ci sono tutte e 26 le coppie
+> distinte, raggruppate per ruolo.
+
+**Il censimento del contrasto era incompleto per costruzione**: misurava solo il testo, solo
+allo stato di riposo, e saltava chi sta su un gradiente. Allargato: gli **stati chiusi**
+(drawer, accordion, tab) contenevano quasi **tremila bersagli** che non avevo mai contato
+(4.194 → 7.100); le coppie **non testuali** (bordi e icone, SC 1.4.11) sono **49** e non erano
+misurate; i testi su foto o gradiente sono **1.634**, e vanno **dichiarati non calcolabili**
+invece che nascosti da una guardia.
+
+> **Le dodici coppie non testuali sotto 3:1 non sono dodici difetti.** SC 1.4.11 vale per cio'
+> che serve a **identificare** un componente o il suo stato: filetti e bordi di card sono
+> decorativi, e la card si riconosce dall'ombra. L'unico bordo che identifica un controllo e
+> sta al limite e' quello del puntino non attivo del carosello, a 2,95.
+
+### Il contrasto delle tavole di documentazione: 490 testi su 1.799 erano sotto soglia
+
+> **Il modo di attenuare un testo non e' l'opacita', e' il colore.** Un `#000000` al 40 % su
+> fondo grigio rende `#808080` e vale **2,70** — il valore scritto e' nero, il valore visto e'
+> grigio, e **ogni censimento sui colori legati dice che va bene**. Erano 340 nodi in due
+> sezioni diverse. Le altre cause: `text/caption` a `#A6A6A6` (2,43 sul bianco, 163 nodi),
+> `text/eyebrow` a `#737373` (4,24 sui blocchi grigi, 126), i quattro accenti di banda usati
+> come testo a 10px e come fondo di badge (60).
+
+> **La correzione al posto sbagliato ne rompe un'altra.** Scurendo la riga intera per rendere
+> leggibile il campione «Aa» di un token chiaro, nome e valore del token sono finiti sul nero:
+> 18 nodi che prima passavano. Il fondo scuro va sul **campione**, non sulla riga.
+
+> **Il residuo irriducibile e' un colore, non una tavola.** `#4270E4` (il blu di `a:hover`,
+> `core.css:153-155`) non arriva a 4,5 ne' contro il bianco ne' contro il nero: 4,50 tondo e'
+> il meglio disponibile, e **nel kit vale 3,79 sul bianco**. E' l'unico colore di testo della
+> libreria che non regge, ed e' invisibile a ogni censimento statico perche' lo stato di hover
+> non esiste in una pagina ferma.
+
+> ⚠ **Tre volte in un giro la mia sonda ha accusato il file.** «87 testi bianchi su bianco» —
+> erano campioni dipinti a **opacita' 0**, e il blend con l'opacita' li faceva coincidere col
+> fondo. «Nessun anello di focus» — era il portatore. «Zero viola nel kit» — era il perimetro.
+> Il controllo che le ha smentite tutte e tre e' lo stesso: **interrogare il nodo, non la
+> statistica.** E `Object.values(v.valuesByMode)[0]` risolve al PRIMO modo, non a quello in
+> vigore: l'API che risolve nel contesto e' **`variable.resolveForConsumer(nodo)`**.
+
+### Tipografia: due difetti che la richiesta ha fatto emergere
+
+> **87 campioni erano dipinti a opacita' 0.** Ogni riga di «Stili per componente» mostrava
+> nome e specifica e nessun esemplare: la parola c'era, invisibile. E **la specifica
+> dichiarava tre parametri su sette** — taceva spaziatura fra le lettere (che varia da −0,6 a
+> +0,6), spazio fra i paragrafi, maiuscolo, sottolineato, barrato. Le 68 righe si
+> **rigenerano dallo stile**, quindi non possono divergere.
+
+**Fatti del carattere, da non ri-derivare**: `font-family: "Inter", sans-serif` sul corpo del
+documento, peso 400, colore `color/text/default` (`core.css:138-142`); **nove tagli caricati**
+via `@font-face` (Thin 100 → Black 900, `.ttf`, `font-display: swap`,
+`text-rendering: optimizeLegibility`) di cui **quattro in uso** negli 81 stili — Semi Bold 32,
+Regular 28, Bold 19, Italic 2; corpo piu' diffuso **16** (5.272), poi 14 (3.017) e 20 (938);
+**nessun `font-feature-settings` in tutto il kit**, quindi le cifre tabulari di Inter non sono
+attivate. *Cinque tagli su nove non sono usati da nessuno stile e da nessuna regola: sono peso
+di scaricamento, e finche' non e' scritto nessuno sa che si possono togliere.*
