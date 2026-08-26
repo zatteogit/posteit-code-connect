@@ -1115,8 +1115,8 @@ innesca — è quanto durano, e cosa questo fa alla percezione:
 
 | | | |
 |---|---|---|
-| **Risposta** | ≤ 0,6s, transizione fra due stati | troppo breve per essere guardata: si legge come la conseguenza di ciò che è appena successo, e si ferma dove la lasci |
-| **Ingresso e uscita** | 0,5 – 4s, keyframes a iterazione singola | abbastanza lunga da seguirla con l'occhio, e **percorre un arco intero**: una volta partita arriva in fondo |
+| **Risposta** | ≤ 0,6s, transizione fra due stati | troppo breve perché l’occhio la segua: non percepisci il movimento, percepisci che qualcosa è cambiato — e si ferma dove la lasci |
+| **Ingresso e uscita** | 0,5 – 4s, keyframes a iterazione singola | abbastanza lunga perché l’occhio la segua dall’inizio alla fine, e **percorre un arco intero**: una volta partita arriva in fondo |
 | **Ambiente** | cicli infiniti | non finisce |
 
 L'innesco è **ortogonale** e va detto, perché è l'informazione che il nome del gruppo non porta

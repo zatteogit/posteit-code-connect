@@ -6466,8 +6466,8 @@ L'errore non era nel raggruppamento ma nel nome, e nasceva dal blocco `Fondament
 dove quella frase era stata scritta un giro prima e da lì propagata.
 
 **La partizione regge; a separare i tre regimi non è chi li innesca ma quanto durano:**
-Risposta ≤0,6s, una **transizione fra due stati**, troppo breve per essere guardata e si ferma
-dove la lasci; Ingresso e uscita 0,5–4s, **keyframes a iterazione singola** che percorrono un
+Risposta ≤0,6s, una **transizione fra due stati**, troppo breve perché l’occhio la segua — non
+percepisci il movimento, percepisci che qualcosa è cambiato — e si ferma dove la lasci; Ingresso e uscita 0,5–4s, **keyframes a iterazione singola** che percorrono un
 arco intero e arrivano in fondo qualunque cosa succeda; Ambiente, cicli infiniti. L'innesco è
 **ortogonale**, e ora sta nelle didascalie delle schede, nella forma
 `che cosa lo innesca › meccanismo e durata › ancora nel kit`.
