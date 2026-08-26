@@ -267,7 +267,31 @@ prima di aprire una pagina, non si riusa il numero della tabella.
 > `tools/gate/chiavi_icone.py <pezzo di nome>`. E' un **cache**, non una verita': chi non
 > trova un nome ricarica (`--rifai`), non conclude che l'icona non esista.
 
-**Restano 66 gusci veri**, su 13 pagine: `index` 12, `bacheca` 12, `profilo` 8, `form-01` 8,
-`form-02` 7, `gamma` 4, `landing` 4, `premium` 4, `documentale` 4, `glossario` 4,
-`cerca-risultati` 4, `form-esito-01` 3, `a02` 2 — al netto delle esclusioni dichiarate, che
-vanno ricontate pagina per pagina.
+### Terza parte: `bacheca` e `myposte-index`, e un compenso che esce allo scoperto
+
+Altri **24**. Su `bacheca`: «Applica e cerca» (`.btn-responsive` + `025a-search-m`) **175/197**
+contro 174,05/196,91, e le **otto frecce d'azione** dei tile. Su `myposte-index`: «Vedi tutti»
+**104** contro 103,69, «Partecipa» **107** contro 106,95, e il link `show-details` **147** contro
+146,75.
+
+> **Un guscio puo' essere PORTANTE, e allora riempirlo bene sposta cio' che stava intorno.** La
+> freccia del tile stava in un frame **30x30** — la misura di `button/icon/on-light Size=xs` — e
+> il kit da' **24x24** (`.btn.btn-xs.btn-default.btn-link.m-0`). Messa l'icona alla sua misura
+> vera, la scatola e' scesa a 24 e il glifo si e' alzato di 3px: perche'
+> `component/tile/row/actions-padding-top` valeva **6,64 / 19,81**, cioe' i **9,64 / 22,81**
+> misurati dal DOM **meno la centratura del 24 dentro il 30**. Il compenso non era scritto da
+> nessuna parte — ne' nel nome del nodo ne' nella descrizione del token, che anzi dichiarava i
+> valori del kit. Ritarato a 9,64 / 22,81, con la ragione in descrizione; consumatori: **solo gli
+> 8 slot di `bacheca`**, verificato prima di toccarlo. Dopo: dy **9,64 · 9,64 · 22,81 · 22,81**,
+> il kit alle quattro bande.
+
+> **Il markup dice quale span esiste, il DOM quale si vede.** Il bottone `show-details` di
+> `myposte-index` ne contiene due — `data-obj="collapsed"` con «Mostra saldo» e `data-obj="in"`
+> con «Nascondi saldo» — e leggendo il file dall'alto si prende il primo. Reso: il primo misura
+> **0x0** e il secondo **146,75**. Avevo gia' scritto «Mostra saldo» con l'occhio aperto; la
+> misura ha corretto etichetta **e** icona (`016a-visibility-off-m`). *La regola dell'ancora vale
+> sugli stati come sulle classi.*
+
+**Restano ~40 gusci veri**, su 11 pagine: `profilo`, `form-01`, `form-02`, `gamma`, `landing`,
+`premium`, `documentale`, `glossario`, `cerca-risultati`, `form-esito-01`, `a02` — i conti vanno
+rifatti pagina per pagina, al netto delle esclusioni dichiarate.
