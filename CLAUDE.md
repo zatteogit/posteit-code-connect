@@ -6728,3 +6728,27 @@ bianco (`core.css:745-752`).
 > **Uno strato flottante va anche disegnato sopra.** La punta del popover finiva dietro il disco
 > bianco della ⓘ perché il popover stava **prima** dell'innesco nell'ordine dei figli. La
 > geometria era giusta, l'ordine no — e l'ordine non lo dice nessuna misura.
+
+## I due strati di una tavola di documentazione (26/08)
+
+Rilievo dell'utente, dopo che avevo messo i cursori in bianco e nero: *«parlavo degli elementi
+UI in b/n, non del cursore che andava bene blu!!»*. La tavola Motion ha **due strati** e li
+avevo invertiti entrambi nella stessa sessione:
+
+| strato | che cos'è | colore |
+|---|---|---|
+| **UI simulata** | finti bottoni, card, pannelli, dot, campi | **scala di grigi** |
+| **annotazione** | cursori, curve di easing, didascalie | **blu** |
+
+> **Su un wireframe la fedeltà di colore non è fedeltà, è rumore.** Avevo dipinto la UI coi
+> valori veri del kit — bottone `#0047bb`, dot attivo `#0047bb`, lampeggio `#0047bb`, pista del
+> toggle `#dae2ff` — e poi, per togliere la confusione che ne nasceva, avevo tolto il blu
+> **all'annotazione**. Quelle card grigie non sono le card vere e nessuno lo pretende: il blu è
+> il colore di ciò che **parla della** pagina, non di ciò che **è** la pagina. **Il colore vero
+> sta nella didascalia**, dove è verificabile; la forma porta il movimento, il testo il valore.
+
+> **E il ripple in bianco e nero è diventato PIÙ fedele.** Il kit ha due casi: anello bianco sui
+> bottoni colorati, e **`#5d5e61` su `.btn-default` dentro `.concept-b`/`.panel-cards-trendy`
+> non in `mode-dark`** (`core.css:745-748`). Un bottone chiaro con l'anello grigio non è una
+> concessione al wireframe: è la seconda riga del CSS. *Quando una richiesta di stile sembra
+> contro la fedeltà, cerca il caso del kit che le dà ragione — spesso c'è.*

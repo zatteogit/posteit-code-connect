@@ -1619,3 +1619,45 @@ non lo si innesca.
 Blocchi: gutter `40 40 40 40`, zero sovrapposizioni, nove titoli su nove a 104. Keyframe: zero
 oltre la durata sui tre gruppi, ultimo esattamente su 14 · 40 · 5,8. Cursori: **17 su 17** sul
 bersaglio, **zero derive** su traslazione e opacità. Stato a riposo: **zero disallineati**.
+
+### §19-bis — I due strati della tavola, che avevo invertito
+
+Rilievo dell'utente, in due tempi: prima *«sul ripple … era meglio quando era in b/n così non
+si confondeva»*, poi — dopo che avevo messo **i cursori** in bianco e nero — *«parlavo degli
+elementi UI in b/n, non del cursore che andava bene blu!!»*.
+
+Aveva ragione, e la lettura giusta rende ovvio tutto il resto. La tavola Motion ha **due
+strati**:
+
+| strato | che cos'è | colore |
+|---|---|---|
+| **UI simulata** | i finti bottoni, card, pannelli, dot, campi | **scala di grigi** |
+| **annotazione** | i cursori, le curve di easing, le didascalie e i loro rimandi | **blu** |
+
+Il blu è il colore di ciò che **parla della** pagina, non di ciò che **è** la pagina. Io li
+avevo scambiati tutti e due nella stessa sessione: avevo colorato la UI coi valori veri del kit
+(il bottone `#0047bb`, il dot attivo `#0047bb`, il lampeggio `#0047bb`, la pista del toggle
+`#dae2ff`, la sottolineatura al focus `#0047bb`) e poi, per togliere la confusione che ne
+nasceva, avevo tolto il blu **all'annotazione**.
+
+> **Su un wireframe la fedeltà di colore non è fedeltà, è rumore.** Quelle card grigie non sono
+> le card vere e nessuno lo pretende; dipingere di blu il solo bottone perché nel kit è blu non
+> avvicina la tavola al kit — la rende incoerente con sé stessa, e mangia il colore che serviva
+> a distinguere l'annotazione. **Il colore vero sta nella didascalia**, dove è verificabile:
+> «background-color #0047bb ⇄ #fff», «pista 0,3s ease #e2e2e6 → #dae2ff». La forma porta il
+> movimento, il testo porta il valore.
+
+Rimessi: 17 cursori in blu (`#0047bb` al 20% con tratto 2px, e il mouse dello sticky header con
+tratto e rotella blu); e in grigio il bottone del ripple, i sei dot dei due caroselli
+(93 keyframe rimappati), il lampeggio dello stepper (40), la pista e il pomello del toggle (7),
+la sottolineatura al focus (1). Censimento finale: **zero blu sulla UI simulata**, e gli unici
+sei vettori blu che restano sono le curve del blocco `Easing`, cioè annotazione.
+
+> **E il ripple in bianco e nero è diventato PIÙ fedele, non meno.** Il kit ha due casi: bianco
+> sui bottoni colorati, e **`#5d5e61` su `.btn-default` dentro `.concept-b`/`.panel-cards-trendy`
+> non in `mode-dark`** (`core.css:745-748`). Un bottone chiaro con l'anello grigio non è una
+> concessione al wireframe: è la seconda riga del CSS.
+
+Sul ripple, la seconda richiesta: il cursore restava acceso per metà animazione. Ora la
+dissolvenza chiude a **b+1,15**, cioè 0,15s dopo la fine del tocco e appena dopo la partenza
+dell'anello (b+1), invece di b+1,6.
