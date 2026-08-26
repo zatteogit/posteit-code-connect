@@ -6980,11 +6980,24 @@ invece che nascosti da una guardia.
 
 ### Tipografia: due difetti che la richiesta ha fatto emergere
 
-> **87 campioni erano dipinti a opacita' 0.** Ogni riga di «Stili per componente» mostrava
-> nome e specifica e nessun esemplare: la parola c'era, invisibile. E **la specifica
-> dichiarava tre parametri su sette** — taceva spaziatura fra le lettere (che varia da −0,6 a
-> +0,6), spazio fra i paragrafi, maiuscolo, sottolineato, barrato. Le 68 righe si
-> **rigenerano dallo stile**, quindi non possono divergere.
+> ⚠ **«87 campioni erano dipinti a opacita' 0» — e le aveva messe l'utente.** Nascondevano
+> le colonne che **ripetono una specifica gia' mostrata nella stessa riga**: dove uno stile
+> non cambia fra le bande, il secondo campione non porta informazione. Le avevo accese tutte
+> leggendole come un difetto; ripristinate 71 su 87, perche' **non avevo registrato lo stato
+> di partenza** — che e' una regola scritta da me in questo stesso file. *Un difetto
+> sistematico e pulito e' quasi sempre una decisione: 87 nodi a opacita' esattamente 0, tutti
+> nello stesso ruolo, tutti in una sezione sola. La domanda non e' «e' un difetto?» ma «quale
+> regola lo produrrebbe di proposito?».* E' la **seconda volta in un giorno** che tratto una
+> scelta editoriale dell'utente come un difetto.
+>
+> Vero invece il resto: **la specifica dichiarava tre parametri su sette** — taceva
+> spaziatura fra le lettere (che varia da −0,6 a +0,6), spazio fra i paragrafi, maiuscolo,
+> sottolineato, barrato. Le 68 righe si **rigenerano dallo stile**, quindi non possono
+> divergere.
+
+> **Un testo a opacita' 0 e' nascosto di proposito, non un fallimento di contrasto.** Il gate
+> lo esclude e lo **dichiara** (79 su 1.799), invece di contarlo fra i difetti: senza quella
+> guardia una scelta editoriale si presenta come una lista di lavori.
 
 **Fatti del carattere, da non ri-derivare**: `font-family: "Inter", sans-serif` sul corpo del
 documento, peso 400, colore `color/text/default` (`core.css:138-142`); **nove tagli caricati**

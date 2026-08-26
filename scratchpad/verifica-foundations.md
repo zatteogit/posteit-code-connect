@@ -2031,9 +2031,10 @@ soglia**. Ora **2**. Le cause, in ordine di taglia:
 
 Due difetti veri, trovati misurando prima di scrivere.
 
-- **87 campioni erano dipinti a opacità 0.** Ogni riga di «Stili per componente» mostrava
-  nome e specifica e **nessun esemplare**: la parola «Poste» c'era, invisibile. Ora i 156
-  campioni della sezione si vedono tutti.
+- ~~**87 campioni erano dipinti a opacità 0**, quindi invisibili.~~ **CORREZIONE, e la
+  correzione è dell'utente**: quelle opacità **le aveva messe lui**, perché ripetere la
+  stessa specifica in una colonna che non cambia è ridondante. Non era un difetto: era la
+  scelta di non mostrare due volte lo stesso campione. Le ho accese tutte, e vanno rimesse.
 - **La specifica dichiarava tre parametri su sette.** Diceva peso, corpo e interlinea in px e
   rem; taceva **spaziatura fra le lettere** (che varia: 0 · 0,16 · 0,17 · 0,19 · 0,24 · 0,3 ·
   0,6 · −0,16 · −0,6), **spazio fra i paragrafi**, **maiuscolo**, **sottolineato**, **barrato**.
@@ -2050,3 +2051,42 @@ tabulari non sono attivate** (nessun `font-feature-settings` in tutto il kit).
 > **Cinque tagli su nove non sono usati da nessuno stile e da nessuna regola.** Sono peso di
 > scaricamento, non scelte tipografiche — e finché non è scritto da qualche parte, nessuno
 > sa che si possono togliere.
+
+### §22-bis — «I valori a opacità zero li ho messi io»
+
+Rilievo dell'utente, ed è la **seconda volta in un giorno** che tratto una sua scelta
+editoriale come un difetto (la prima era `Ramp — Fuori scala`). Le 87 opacità a zero della
+sezione Typography nascondevano le colonne che **ripetono una specifica già mostrata nella
+stessa riga**: dove uno stile non cambia fra le bande, il secondo campione non porta
+informazione.
+
+**Ripristinati 71 su 87.** La regola è ricostruibile — una colonna la cui specifica resa
+(peso · corpo · interlinea · spaziatura · maiuscolo · decorazione) ripete una già vista nella
+riga — e nasconderla non può togliere niente a nessuno. **I 16 che restano non li so
+collocare**: nessuno dei criteri provati arriva a 87.
+
+| criterio | ricostruisce |
+|---|---|
+| campione duplicato per `styleId + corpo` | 59 |
+| colonna duplicata, chiave `styleId` | 61 |
+| colonna duplicata, chiave **specifica resa** | 61 |
+| + le righe il cui campione **non è la parola «Poste»** (`1.234,56`, `,99`, `24`) | **71** |
+
+> **Non avevo registrato lo stato di partenza, ed è una regola scritta da me in questo
+> stesso file**: *«Stampa lo stato di partenza» non è igiene, è l'undo.* Una passata che
+> tocca 87 nodi senza stampare il loro valore precedente è irreversibile per costruzione, e
+> il costo si paga esattamente quando si scopre che quei nodi non erano un difetto.
+
+> **Un difetto sistematico e pulito è quasi sempre una decisione.** 87 nodi a opacità
+> **esattamente 0**, tutti nello stesso ruolo (il secondo campione di una riga), tutti in
+> una sola sezione: nessun errore si distribuisce così. La firma di una scelta editoriale è
+> la sua regolarità, e va letta come tale **prima** di correggerla — la domanda da farsi non
+> è «è un difetto?» ma «quale regola lo produrrebbe di proposito?».
+
+**Conseguenza sulla sonda**: un testo dipinto a opacità 0 è **nascosto di proposito**, non un
+fallimento di contrasto. Il gate ora lo esclude e lo **dichiara** — `nascostiEsclusi: 79` —
+invece di contarlo fra i difetti. Senza quella guardia, una scelta editoriale si presenta
+come una lista di lavori.
+
+Gate dopo il ripristino: **1.799 testi, 79 nascosti dichiarati, 2 sotto soglia** — e i due
+sono sempre il blu di `a:hover`, che non ha un valore migliore disponibile.
