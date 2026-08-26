@@ -6322,3 +6322,65 @@ di `button/default` col `press` ma senza hover). Aggiunte **36**; su Action la c
 > **`ON_HOVER` e `ON_PRESS` sono trigger «while»**: Figma torna da se' alla variante di
 > partenza all'uscita o al rilascio — cablare il ritorno sarebbe rumore. E **il focus resta
 > fuori**: non esiste un trigger `ON_FOCUS`, quindi la BOOLEAN `Focus Ring` si accende a mano.
+
+## Uno pseudo-elemento invisibile a riposo è uno stato non ancora misurato (26/08)
+
+Rilievo dell'utente: *«mi sembra che ci siano stati anche sulle card e sui carousel»*.
+Misurato: **sulle card aveva ragione — nessuna delle 36 famiglie della page `Card` aveva un
+solo stato** — sui caroselli a metà. Dettaglio in
+[`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md) §7.
+
+> **`.stretched-link::after` non è «area di click, non resa».** Il censimento del 20/08
+> l'aveva archiviato così, e il fatto era giusto: a riposo il pseudo-elemento che copre la
+> card è **trasparente**. Sbagliata era la domanda — descriveva il **riposo** e concludeva
+> sull'**hover**. Misurato in hover, `core.css:9146` gli mette **1px `#4270E4` su tutti e
+> quattro i lati**, cioè un filetto che traccia il perimetro della card; e
+> `a.stretched-link:focus::after` (`:1371`) mette l'anello di focus **attorno alla CARD, non
+> attorno al link**. Su `.panel-cards-service.mode-ctaset` il kit lo ribadisce spegnendo
+> l'anello sui figli e riaccendendolo sull'`::after` (`:1449`).
+
+> **L'insetto dell'overlay dipende dal BORDO del pannello, perché l'`::after` si posiziona
+> sul suo PADDING box.** Pannello bordato → `x=1, y=0, w=W, h=H+1`; pannello senza bordo →
+> `x=0, y=−1, w=W+2, h=H+3`. Due regole con la causa scritta, non un numero per famiglia da
+> ricordare. Consumatori misurati **dal DOM**: `.stretched-link` compare in 5 include, e due
+> non li include nessuna pagina — `service` (myposte-index ×10, raggio 12),
+> `bg/config-01-stretch` (×2), `simple/icon` (brand ×3), `Box-message/rack/payment-card`
+> (conti ×2, carte ×2, **senza bordo**).
+
+> **Quando l'interazione AGGIUNGE un sovrapposto, il carrier è una BOOLEAN, non un asse.**
+> 19 varianti, **38 overlay**, zero varianti nuove: raddoppiare le 12 di `simple/icon` per
+> una presenza sarebbe la macchina di segnaposto già criticata su `button-group`. È lo stesso
+> modello del `Focus Ring` — FRAME `ABSOLUTE`, vincoli `STRETCH`, spento di default — e per
+> questo **non muove un pixel**. Limite dichiarato: una BOOLEAN non si cabla nel prototipo.
+
+> **Un asse che esiste non è un asse completo, e il rilevatore delle collisioni non lo vede.**
+> `.atom/carousel-dot` aveva `state = current | other | **hover**`: l'hover come terzo valore
+> dell'asse dell'**identità**, largo 16. Ma `.slick-dots li button:hover` è `!important` e
+> vale anche sull'attivo **senza toccare la larghezza**, quindi il puntino attivo in hover —
+> largo **28** — non era esprimibile. Le tre varianti erano diverse fra loro alla cifra
+> (nessuna collisione) e l'hover c'era (nessun buco nel join): la domanda che discrimina non
+> è «l'hover esiste?» ma **«per ogni valore dell'identità, esiste il suo hover?»**.
+> Ristrutturato in `state × hover`, 4 varianti; i rename preservano gli id, **236 istanze su
+> 236 sopravvivono**, e la variante rinominata ne aveva 0.
+
+**Quello che invece era già giusto, e che va scritto per non ri-misurarlo**:
+`.atoms/carousel-arrow` è **completa**, compreso il glifo che in hover passa **da blu a
+bianco** (`001b-arrow-forward-m-primary33.svg` → `-neutral100.svg`) — la mia verifica del
+giro prima l'aveva registrato a metà. ⚠ E quell'hover vale **solo per i caroselli ordinari**:
+`#content-abstract-hero .hero-arrows` lo annulla (`core.css:7175`). `.atoms/carousel-b-item`
+è completa perché **l'hover cancella il gradiente di avanzamento**, quindi una sola variante
+copre ogni `completion`. `.slick-autoplay-toggle-button` **non ha hover**: l'`opacity .75 → 1`
+del vendor è già annullata a monte, misurato identico su `self` e `::before` — resta il solo
+anello, e modellare quell'hover sarebbe lo stato vuoto già ritirato su `navbar/object`.
+
+⚠ **Due cose aperte che questo giro ha trovato e non ha chiuso.** I quattro frame di
+`menu · Menu (drilldown aperto)` **sbordano** (contenuto più alto della scatola di
+1525 · 615 · 955 · 700): è la classe che la guardia sullo sbordamento esiste per prendere, e
+il cancello riporta `ok: false` per quello. E la base delle 200 altezze era **stale di 47
+righe** rispetto a `grezzo/figma.tsv` di `6cbe0f6`: rigenerata: nessuna riga mossa appartiene
+alle famiglie toccate qui.
+
+> **Terza volta che ribatto a mano un TSV della macchina e ci metto un errore** (`form-esito-01
+> — md` da 989 a 939,1875). L'ha preso la **guardia sulla somma**, non la rilettura: 557 328,47
+> contro 557 378,2825. Il totale si confronta sempre, anche quando «si vede» che le righe ci
+> sono tutte.

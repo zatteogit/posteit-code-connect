@@ -206,3 +206,114 @@ node tools/gate/sonda_stati.mjs --pagina=cerca \
 ```
 
 Rapporti in `scratchpad/stati-*.json`.
+
+---
+
+## §7 — Card e caroselli (26/08): il rilievo dell'utente era giusto sulle card, mezzo sui caroselli
+
+> *«Mi sembra che ci siano stati anche sulle card e sui carousel»*
+
+Misurato prima di rispondere, con `tools/gate/sonda_stati.mjs`. **Sulle card aveva
+ragione: nessuna delle 36 famiglie della page `Card` aveva un solo stato.** Sui caroselli
+aveva ragione a metà — gli stati c'erano già, ma uno dei quattro atomi non sapeva
+esprimere metà del proprio hover.
+
+### Le card: `.stretched-link` non è area di click, è lo stato hover della CARD
+
+`.stretched-link::after` (`core.css:9135`) è un pseudo-elemento **trasparente** che copre
+l'intera card. A riposo non rende niente — ed è per questo che il censimento del 20/08 l'ha
+archiviato come *«area di click, non resa»*. Misurato **in hover**, rende:
+
+| | riposo | hover | focus (tastiera) |
+|---|---|---|---|
+| bordo | nessuno | **1px `#4270E4`** su tutti e quattro i lati | nessuno |
+| anello | nessuno | nessuno | **outline 3px `#E47701`** |
+| scatola | `W−2 × H` | `W × H+1` | invariata |
+
+cioè **un filetto blu che traccia il perimetro della card** e, da tastiera, **l'anello di
+focus attorno alla CARD e non attorno al link** (`a.stretched-link:focus::after`,
+`core.css:1371`). Su `.panel-cards-service.mode-ctaset` il kit lo dice due volte, spegnendo
+l'anello sui figli e riaccendendolo sull'`::after` (`core.css:1449`).
+
+> **Un pseudo-elemento invisibile a riposo non è «niente»: è uno stato che non hai ancora
+> misurato.** La classificazione del 20/08 non era sbagliata sui fatti — a riposo l'`::after`
+> è davvero trasparente — era sbagliata sulla **domanda**: descriveva il riposo e concludeva
+> sull'hover. È lo stesso errore, in forma nuova, del «non esiste ottenuto con uno strumento
+> che non ha attivato nulla».
+
+**I consumatori, misurati dal DOM** (non dedotti dal markup: `.stretched-link` compare in 5
+include ma due non li include nessuno):
+
+| kit | famiglia Figma | dove | raggio | pannello |
+|---|---|---|---|---|
+| `.panel-cards-service.mode-ctaset` | **`service`** | myposte-index ×10 | 12 | bordato |
+| `.panel-cards-bg.mode-stretch.bg-config-01` | **`bg/config-01-stretch`** | myposte-index ×2 | 8 | bordato |
+| `.panel-cards-default-icon` | **`simple/icon`** | brand ×3 | 8 | bordato |
+| `.box-rack.box-cyan` | **`Box-message/rack/payment-card`** | conti ×2, carte ×2 | 8 | **senza bordo** |
+
+**19 varianti, 38 overlay**, col modello già in uso nel file per il `Focus Ring`: un FRAME
+`ABSOLUTE` con vincoli `STRETCH/STRETCH`, spento di default, pilotato da una BOOLEAN —
+`Hover Border` (1px, `color/interaction/default/border/hover`) e `Focus Ring` (3px,
+`color/accessibility/border/focus`). Nessuna variante nuova: raddoppiare le 12 di
+`simple/icon` per una presenza sarebbe stata la macchina di segnaposto già criticata su
+`button-group`, e nel kit l'hover **aggiunge un sovrapposto**, non cambia la card.
+
+> **Gli insetti non sono uguali per tutte e quattro, e la causa è misurabile: l'`::after` si
+> posiziona sul PADDING box del pannello.** Dove il pannello ha un bordo 1px l'`::after` parte
+> rientrato di 1 e in hover cresce fino a `W` (`x=1, y=0, w=W, h=H+1`); dove il bordo non c'è
+> parte a filo e cresce oltre (`x=0, y=−1, w=W+2, h=H+3`). Due regole, ognuna con la sua
+> causa scritta nel nome del nodo — non un valore per famiglia da ricordare a memoria.
+
+### I caroselli: due atomi già giusti, uno incompleto, uno che non rende nulla
+
+- **`.atoms/carousel-arrow` — completa e corretta**, compreso ciò che la mia verifica del
+  giro precedente aveva registrato a metà: in hover **il glifo passa da blu a bianco**
+  (`001b-arrow-forward-m-primary33.svg` → `-neutral100.svg`), e il file lo aveva già.
+  ⚠ E l'hover vale **solo per i caroselli ordinari**: `#content-abstract-hero .hero-arrows`
+  lo annulla (`core.css:7175`), quindi le frecce dell'hero non hanno nessuno stato.
+- **`.atoms/carousel-b-item` (puntini hero) — completa.** L'hover **cancella il gradiente di
+  avanzamento** e mette un `#4270E4` pieno, quindi rende identico a qualunque `completion`:
+  una sola variante di hover copre tutti i casi, e non è un'approssimazione.
+- **`.atom/carousel-dot` — difetto vero, corretto.** `state = current | other | **hover**`
+  metteva l'hover come **terzo valore dell'asse dell'identità**, largo 16: il puntino
+  **attivo** in hover — che nel kit resta largo **28** — non era esprimibile.
+  `.slick-dots li button:hover` è `!important` e batte sia `li button` sia
+  `li.slick-active button`, quindi vale per tutti e due **senza toccare la larghezza**.
+  Ristrutturato in `state = current|other` × `hover = no|yes`, **4 varianti**;
+  i tre rename preservano gli id, quindi **236 istanze su 236 sopravvivono** (78 + 158,
+  93 vive sulle pagine d'esempio) e la variante `hover` che ho rinominato ne aveva **0**.
+  Cablato `ON_HOVER` dentro il gruppo su entrambe le identità; i due `ON_CLICK`
+  preesistenti (`other → current`) sono stati **conservati**, non riscritti.
+- **`.slick-autoplay-toggle-button` — l'hover del vendor non rende niente.** `opacity .75 → 1`
+  è già annullato a monte: misurato, hover e riposo sono identici su `self` e su `::before`.
+  Resta il solo anello di focus. Dichiarato, non modellato — uno stato che non rende è
+  esattamente il difetto trovato su `navbar/object`.
+
+> **Un asse che esiste non è un asse completo, e il rilevatore delle collisioni non lo vede.**
+> Le tre varianti del puntino erano diverse fra loro alla cifra, quindi nessuna collisione;
+> il `hover` c'era, quindi nessun buco nel join degli assi. La domanda che discrimina non è
+> «l'hover esiste?» ma **«per ogni valore dell'identità, esiste il suo hover?»** — e la
+> risposta era no per metà della famiglia.
+
+### Cancello
+
+**200 frame su 200, 50 pagine, zero geometrie stantie.** Gli overlay nascono spenti e le
+scatole delle 19 varianti sono identiche a quelle lette *prima* della scrittura
+(`service` 364×114, `bg/config-01-stretch` xs 743×358, `simple/icon` 690×128,55,
+`rack/payment-card` 690×80): la prova che sono inerti sta lì, non nel totale.
+
+⚠ **La base era stale di 47 righe su 200** rispetto a `grezzo/figma.tsv`, che risale a
+`6cbe0f6` — la base di questo PR. Rigenerata. Nessuna delle 47 righe è delle famiglie
+toccate qui, e `brand` (che consuma `simple/icon`) **non è fra le righe mosse**: il suo
+Σ 296 è di lato kit, non di lato Figma.
+
+⚠ **E il cancello riporta `ok: false` per un difetto che non è di questo giro**: i quattro
+frame di `menu · Menu (drilldown aperto)` **sbordano** — contenuto più alto della scatola
+di 1525 · 615 · 955 · 700. È esattamente la classe che la guardia sullo sbordamento è stata
+scritta per prendere (frame di pagina che dichiara un'altezza e non segue il contenuto), ed
+è aperta.
+
+> **Terza volta che ribatto a mano un TSV prodotto dalla macchina e ci metto un errore.**
+> `form-esito-01 — md` da 989 a 939,1875. L'ha preso la **guardia sulla somma** in un colpo
+> (557 328,47 contro 557 378,2825): è quella la ragione per cui il totale va confrontato
+> sempre, anche quando «si vede» che le righe ci sono tutte.
