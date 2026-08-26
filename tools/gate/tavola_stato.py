@@ -49,9 +49,13 @@ CHIUSE = {
 RIAPERTE_NUMERI = {
     'myposte-index', 'assistenza-chiamaci', 'gamma',
     'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
-    'cerca-mappa-risultati', 'bacheca', 'assistenza-home',
+    'cerca-mappa-risultati', 'bacheca',
     'glossario', 'serv-online-spedizioni',
 }
+# `assistenza-home` richiusa il 26/08: Sigma 300,87 -> 1,57 (quattro blocchi su sei a
+# delta 0, i due residui sono frazioni di line box) E cancello visivo ESEGUITO alle
+# quattro bande — sei difetti di contenuto e allineamento corretti a checksum invariato.
+# Per questo torna fra le ✅ piene e non fra le SENZA_GATE.
 # Richiuse SUI NUMERI il 26/08 dopo la rigenerazione della base e la correzione
 # della card picture (`.atom/media/picture/image` 185 -> 195): `scheda-default`
 # Sigma 0,06, `landing` e `premium` Sigma 0, `brand` Sigma 0,06, `form-privacy`
@@ -76,11 +80,12 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    # il giro aperto e' quello dei GUSCI VUOTI (scratchpad/censimento-gusci-vuoti.md):
-    # 459 -> 295. Chiusi su `assistenza-home`, `cerca-mappa`, `cerca-mappa-risultati`,
-    # `conti` e `carte`; le prossime sono `cerca-spedizioni` (48) e `bacheca` (42).
-    'carte', 'conti', 'assistenza-home', 'cerca-mappa-risultati',
-    'cerca-spedizioni', 'bacheca',
+    # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
+    # live del 25/08. Chiusa `assistenza-home` (Sigma 300,87 -> 1,57, cancello visivo
+    # compreso); la correzione della card `simple/default` ha mosso verso il kit anche
+    # `cerca-mappa-risultati` (239,94 -> 79,94), `profilo` (140 -> 60) e `glossario`
+    # (416,62 -> 320,62), che sono le prossime.
+    'cerca-mappa-risultati', 'profilo', 'glossario',
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
