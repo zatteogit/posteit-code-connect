@@ -1519,3 +1519,103 @@ Secondo rilievo: portarlo di fianco al contenuto invece che sopra. Collocato nel
 fra il bordo destro delle righe di pagina e il bordo del viewport** — calcolato dai figli, non
 scelto a occhio: `x = destra delle righe + (viewport − destra − larghezza)/2`, e centrato in
 verticale sulla banda delle righe. Restano 15px per lato.
+
+---
+
+## §19 — Il giro dei rilievi minuti (26/08)
+
+Sei rilievi dell'utente in fila. Nessuno muove un'altezza; il cancello che li trova è
+guardare, e in un caso **guardare il fotogramma fermo**.
+
+### La freccia del popover: era sotto l'icona
+
+Era un **fratello** del popover con una traccia d'opacità propria, e stava **prima**
+dell'innesco nell'ordine dei figli: essendo il popover uno strato flottante, la punta finiva
+**dietro il disco bianco della ⓘ**. Ora è **figlio del popover** (quindi eredita la
+dissolvenza, senza traccia propria), il popover è in coda ai figli del viewport (cioè in cima),
+`clipsContent: false` perché la punta sporge, e la punta è sovrapposta di 1px al corpo per non
+lasciare la cucitura di antialiasing.
+
+> ⚠ **Un nodo ruotato ha `x`/`y` sull'origine NON trasformata.** La punta è un `POLYGON`
+> ruotato di 180°: scrivendole `x = 92` la scatola resa finiva a 76, cioè spostata di
+> esattamente la sua larghezza. Si posa **per delta sulla scatola resa**
+> (`x += desiderato − absoluteBoundingBox`), mai scrivendo la coordinata calcolata. E la
+> rilettura di `absoluteBoundingBox` **nella stessa chiamata della scrittura è stantia**:
+> conferma il valore vecchio, quindi il controllo va fatto in una call pulita.
+
+### I −24px del drawer: non li avevo risolti, li avevo documentati
+
+Rilievo dell'utente, giusto. Il nodo era **296 in un viewport da 320**, cioè modellava proprio
+il `calc(100vw − 24px)` che il kit **non rende** — lo batte il `width: 100% !important` che lo
+precede. Portato a **320**, e il difetto del kit è ora una voce in
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team», che è il posto dove i difetti del kit
+vivono. *Rinominare un nodo non è correggerlo, e una nota sulla tavola non è una segnalazione.*
+
+### «Dichiarato e non reso»: via
+
+Decisione dell'utente. Sulla tavola sta solo ciò che il kit rende — la stessa direttiva che nel
+giro 3 aveva già fatto togliere una nota analoga, e che avevo disatteso ricostruendola. Le nove
+misure restano dove servono: qui e in `CLAUDE.md`.
+
+### «Niente:» non era un innesco
+
+I tre sottotitoli d'ambiente cominciavano con *«Niente: parte al caricamento…»* — un buco
+riempito con una parola, che si legge come una frase rotta. Un innesco ce l'hanno tutti e tre:
+**il caricamento della pagina** per le due animazioni di sfondo, **il passo che diventa attivo**
+per il lampeggio dello stepper. Il «non finisce» è del meccanismo, non dell'innesco, e sta nella
+metà giusta della didascalia.
+
+### I dot dei caroselli: un'ellisse dove il vendor dà una pillola, e un reset che non esiste
+
+`accessible-slick-theme.css:158-183` non lascia margine: `.slick-dots li button` è
+**16 × 13,2 con `border-radius: .825rem` = 13,2**, bordo `1px #909194`, fondo bianco; l'attivo
+è **28** con fondo e bordo `#0047bb`; `li { margin: 0 8px }` → **gap 16**. E **non c'è nessuna
+`transition`**: il cambio è **istantaneo**.
+
+Da lì entrambe le osservazioni:
+
+- *«bruttini con quell'ellisse»* — erano `ELLIPSE`, e un'ellisse allargata a 20×8 è una lente,
+  non una pillola. Rifatti come `RECTANGLE` con raggio metà altezza.
+- *«comportamento strano al reset»* — la larghezza era animata fra keyframe lontani, quindi fra
+  una slide e l'altra il dot **tornava indietro interpolando** per tre secondi. Ora il cambio è
+  discreto (uno scatto di un millesimo), come nel vendor.
+
+Con tre dot solo il secondo e il terzo si spostano quando l'attivo cambia (il totale resta 92):
+la posizione è una `TRANSLATION_X` discreta di −12, non un riflusso di auto-layout — che in
+riproduzione non è garantito.
+
+> **`applyManualKeyframeTrack` accetta `{type:'INDEXED_ITEM', collection:'strokes', index:0}`.**
+> Il messaggio di validazione elencava solo `fills` ed `effects`; provato, funziona — e serve,
+> perché nel kit il dot attivo cambia **fondo e bordo** insieme.
+
+### Il ripple: tre differenze, e la più vistosa si vedeva a fermo
+
+L'utente non sapeva dire cosa, «perché è un'animazione molto rapida». Erano tre, e nessuna nei
+numeri dei keyframe (che erano già esatti: `scale 0→1,5`, `opacity 0→0,6@3%→0`,
+`border-width 20→0`, 1100ms out-quart, `strokeAlign INSIDE`, bottone che ritaglia con
+`.btn { overflow: hidden }`):
+
+1. **Lo stato a riposo.** `.ripple` ha `opacity: 0` nella regola base; il nodo Figma stava a
+   **1**, quindi a tavola ferma c'era un arco bianco da 20px **sopra l'etichetta**.
+2. **L'ordine di disegno.** `poste-it.js:583` appende lo `<span class="ripple">` come **ultimo
+   figlio** del `.btn`: essendo assoluto dipinge **sopra** il testo. In Figma stava per primo.
+3. **L'origine.** `relX`/`relY` vengono dal puntatore: il ripple nasce **dove si clicca**, non
+   al centro. Spostato a un punto plausibile del bottone, col cursore che ci atterra sopra —
+   suggerimento dell'utente, e più fedele.
+
+E il primo ha aperto un censimento: **stato a riposo contro primo fotogramma**, su tutta la
+sezione. **18 nodi disallineati** — il ripple, il modal e il suo backdrop, i due overlay dei
+drawer, tutte e dieci le bolle, il bottone back-to-top, il cursore di scroll, l'immagine in
+entrata dell'hero. Tutti mostravano, a tavola ferma, uno stato che nel kit non si vede finché
+non lo si innesca.
+
+> **Un fotogramma fermo è uno stato, e va confrontato come tutti gli altri.** Il controllo è di
+> due righe — `node.opacity` contro il valore del primo keyframe della sua traccia `OPACITY` —
+> e nessuna misura di geometria, nessun censimento dei legami e nessun confronto di keyframe
+> poteva trovarlo: i valori animati erano tutti giusti.
+
+### Cancello
+
+Blocchi: gutter `40 40 40 40`, zero sovrapposizioni, nove titoli su nove a 104. Keyframe: zero
+oltre la durata sui tre gruppi, ultimo esattamente su 14 · 40 · 5,8. Cursori: **17 su 17** sul
+bersaglio, **zero derive** su traslazione e opacità. Stato a riposo: **zero disallineati**.

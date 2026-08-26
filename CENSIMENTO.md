@@ -127,6 +127,13 @@ markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guar
 
 ---
 
+8. **Il `calc` del drawer mobile è sconfitto dal proprio `!important`.** `core.css:12832-12836`
+   dichiara, in quest'ordine, `width: 100% !important` e poi `width: calc(100vw - 24px)`: la
+   seconda riga non ha `!important` e **perde**. Misurato dal DOM su `menu` a 414: il pannello
+   rende **414**, cioè il viewport pieno, non 390. Chi legge il CSS trova il `calc` e ci crede —
+   è un difetto che si legge come una feature, ed è costato un nodo Figma modellato a 296 in un
+   viewport da 320.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.

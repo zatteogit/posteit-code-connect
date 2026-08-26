@@ -6681,3 +6681,50 @@ centraggio, una didascalia che guadagna una riga — sposta il bersaglio e lasci
 > «qualcuno scorre». L'indicazione standard è l'opposto — il dispositivo è il punto fermo e il
 > movimento sta tutto nella rotella. E la sua posizione si **calcola dai figli** (il corridoio
 > fra il bordo del contenuto e il bordo del viewport), non si sceglie a occhio.
+
+## Un fotogramma fermo è uno stato (26/08) — e cinque rilievi che nessun numero vede
+
+Giro di rilievi dell'utente su Motion. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §19.
+
+**Fatti del kit da non ri-derivare.** `.slick-dots li button`
+(`accessible-slick-theme.css:158-183`) è **16 × 13,2, `border-radius: .825rem` = 13,2**, bordo
+`1px #909194`, fondo bianco; l'attivo è **28** con fondo e bordo `#0047bb`; `li { margin: 0 8px }`
+→ gap **16**. **Nessuna `transition`: il cambio è istantaneo.** `.btn { overflow: hidden }`
+(`core.css:724`), quindi il ripple è **ritagliato dal bottone**; `.ripple` ha `opacity: 0` nella
+regola base e `poste-it.js:583` lo appende come **ultimo figlio** del `.btn`, quindi dipinge
+**sopra** l'etichetta e nasce **dove si clicca** (`relX`/`relY`). Su `.btn-default` dentro
+`.concept-b`/`.panel-cards-trendy` non in `mode-dark` il bordo del ripple è **`#5d5e61`**, non
+bianco (`core.css:745-752`).
+
+> **Un fotogramma fermo è uno stato, e va confrontato come tutti gli altri.** Il ripple mostrava
+> a tavola ferma un arco bianco da 20px sopra l'etichetta, perché il nodo aveva `opacity: 1`
+> mentre il suo primo keyframe è 0. Il censimento che ne esce è di due righe — `node.opacity`
+> contro il primo keyframe della sua traccia `OPACITY` — e ha trovato **18 nodi**: il modal e il
+> suo backdrop, i due overlay dei drawer, tutte e dieci le bolle, il back-to-top. Tutti
+> mostravano fermi uno stato che nel kit non si vede finché non lo si innesca, e **nessuna
+> misura di geometria o di keyframe poteva vederlo**: i valori animati erano giusti.
+
+> **Rinominare un nodo non è correggerlo.** Sul drawer mobile avevo scritto la diagnosi nel nome
+> e lasciato il nodo a **296 dentro un viewport da 320** — cioè modellando proprio il
+> `calc(100vw − 24px)` che il kit non rende. Un difetto del kit va **nel posto dove vivono i
+> difetti del kit** (`CENSIMENTO.md`), e il modello va corretto.
+
+> **Interpolare una proprietà che il kit cambia di scatto produce un «reset strano».** I dot dei
+> caroselli animavano la larghezza fra keyframe lontani, quindi fra una slide e l'altra tornavano
+> indietro interpolando per tre secondi. Il vendor non dichiara nessuna `transition`: il cambio è
+> discreto. *Prima di animare una proprietà, chiedi se il kit la anima.*
+
+> **`applyManualKeyframeTrack` accetta `{type:'INDEXED_ITEM', collection:'strokes', index:0}`**,
+> anche se il messaggio di validazione elenca solo `fills` ed `effects`. Serve dove un elemento
+> cambia fondo **e** bordo insieme, come il dot attivo.
+
+> ⚠ **Un nodo ruotato ha `x`/`y` sull'origine NON trasformata.** La punta del popover è un
+> `POLYGON` ruotato di 180°: scrivendole la coordinata calcolata, la scatola resa finiva spostata
+> di esattamente la sua larghezza. Si posa **per delta sulla scatola resa**. E la rilettura di
+> `absoluteBoundingBox` **nella stessa chiamata della scrittura è stantia**: conferma il valore
+> vecchio.
+
+> **Uno strato flottante va anche disegnato sopra.** La punta del popover finiva dietro il disco
+> bianco della ⓘ perché il popover stava **prima** dell'innesco nell'ordine dei figli. La
+> geometria era giusta, l'ordine no — e l'ordine non lo dice nessuna misura.
