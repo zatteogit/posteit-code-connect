@@ -50,8 +50,13 @@ RIAPERTE_NUMERI = {
     'myposte-index', 'gamma',
     'documentale', 'cerca-risultati', 'profilo',
     'cerca-mappa-risultati',
-    'serv-online-spedizioni',
 }
+# `serv-online-spedizioni` richiusa il 26/08: Sigma 192 -> 0,02. Le 8 CTA per banda delle
+# card di content-main erano `Size=default` (52) col contenuto di default dello slot, dove
+# il kit da' due `.btn-xs` (36) con etichette proprie: +16/+32/+16/+16 per card. Cancello
+# visivo ESEGUITO (13,94 / 8,12 / 7,83 / 6,33 %), e ha trovato la campagna SPECCHIATA —
+# l'include e' `pills-campaign-alfa-02`, cioe' `campaign-alfa-right` (immagine a destra), e
+# l'istanza era `position=left` su tutte e quattro le bande.
 # `serv-online-pagamenti` richiusa il 26/08: Sigma 16,05 -> 0,05. Il `paddingTop` del
 # `.btn-container` dell'advantage portava solo l'utility (24) e non gli 8 del `.btn`: -8 a
 # md e lg, e tutto il resto della pagina scivolava con lui. Cancello visivo ESEGUITO

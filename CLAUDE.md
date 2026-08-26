@@ -6544,3 +6544,41 @@ con la guardia «un solo paint, SOLID, visibile, **non legato**».
 > ⚠ **E una `use_figma` andata in timeout aveva applicato quasi tutto**: dei ~150 bersagli
 > della sua parte ne restavano 10. Il modo di saperlo non è indovinare né ri-eseguire alla
 > cieca — è **ri-censire**, che è anche ciò che rende sicura una passata idempotente.
+
+## Il contenuto di default di uno slot, e la campagna specchiata (26/08, `serv-online-spedizioni`)
+
+Σ **192 → 0,02**, diff a blocchi **13,94 / 8,12 / 7,83 / 6,33 %** (lg partiva da 15,32),
+somma delle 200 altezze scesa di **−192 esatti**. Dettaglio in
+[`scratchpad/schermata-serv-online-spedizioni.md`](scratchpad/schermata-serv-online-spedizioni.md).
+
+> **Confronta le `y` dei blocchi e il difetto si localizza in un passo.** `+64/+64/+32/+32`
+> con i primi due blocchi al posto giusto e gli altri tre spostati dello stesso numero: la
+> causa è **dentro il secondo blocco**, ed è una sola. Le altezze di blocco non lo dicono,
+> perché i due lati mettono i margini in posti diversi.
+
+> **Un `minHeight` giusto che non morde è la firma di un contenuto troppo alto.** Le card
+> portavano `minHeight` 304 · 236 · 212 — esattamente i valori del kit, cioè il `min-height`
+> che `doEqualize` scrive davvero — e rendevano 336 · 252 · 228. Il modello era corretto; a
+> scavalcarlo era il contenuto. *Prima di ritarare un clamp, guarda se è il contenuto a
+> superarlo.*
+
+> **Il contenuto di default di uno slot è un difetto che nessun consumatore ha mai scelto.**
+> Le 8 CTA per banda erano `Size=default` (52) con `Label Text: "Button"` — mai autorate —
+> dove il kit dà due `.btn-xs` (36) con etichette proprie e l'icona solo sul secondo. È la
+> stessa firma già vista su `Card/picture` (88 istanze che *sovrascrivono*) e su
+> `simple/default` (72 che *subiscono*): qui nessuno aveva autorato, e il default costava
+> +16 per card.
+
+> **La prova controllata è costata una chiamata e ha smentito il rischio che stavo per
+> pagare.** `banner-campagna` ha una property SLOT `Slide` **per variante** (otto), e la
+> regola già scritta dice che `setProperties` su una variante con una property SLOT diversa
+> **svuota lo slot**. Cambiando `position` lo slot è sopravvissuto col contenuto intatto, e
+> la `campaign-slide` dentro ha seguito il `position` da sola. *Un limite documentato va
+> verificato nel proprio caso prima di progettarci attorno.*
+
+**Fatto del kit da non ri-derivare**: nelle classi `campaign-alfa-left` / `campaign-alfa-right`
+il nome dice dove sta **l'immagine**, non il testo — `-right` mette
+`.campaign-text-wrap { float: left }` (`core.css:6826`), quindi testo a sinistra e immagine a
+destra. `pills-campaign-alfa-01` è `-left`, `-02` è `-right`. In Figma è la property
+`position` di `banner-campagna`, e l'istanza era `left` su tutte e quattro le bande: **una
+regione da 6047 blocchi** nel diff, e **zero pixel** di differenza in altezza.
