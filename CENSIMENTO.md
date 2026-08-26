@@ -154,6 +154,13 @@ renderizzato su 50 pagine, non letti dal CSS.
     di focus è commentato). Quindi oggi nessuna animazione del kit risponde alla preferenza di
     sistema, comprese quelle in ciclo infinito delle bolle di Concept B.
 
+12. **Il blu del passaggio del mouse sui link sta sotto la soglia di contrasto.**
+    `a:hover, a:focus { color: #4270e4 }` (`core.css:153-155`) rende **3,79:1 sul bianco**,
+    contro il 4,5 che WCAG 2.2 chiede al testo corrente. È l’unico colore di testo del kit
+    che non regge, e non compare in nessun censimento statico perché lo stato di hover non
+    si vede in una pagina ferma. Lo stesso valore è usato come fondo su `.switch ... :hover`
+    e `.link-lever:hover`, dove la soglia è 3 e regge.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.

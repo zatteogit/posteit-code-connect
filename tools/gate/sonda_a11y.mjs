@@ -39,7 +39,7 @@ const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, s
 await new Promise(r => setTimeout(r, 800))
 const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] })
 
-const RACCOLTA = { coppie: {}, bersagli: [], focus: {}, corpi: {}, saltate: [], esclusi: [] }
+const RACCOLTA = { coppie: {}, bersagli: [], focus: {}, corpi: {}, saltate: [], esclusi: [], nonTesto: {}, suImmagine: 0 }
 
 for (const [nome, path] of PAGINE) {
   const slug = `__a11y_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
@@ -67,6 +67,19 @@ for (const [nome, path] of PAGINE) {
       }
     })
     await pg.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })
+    // GLI STATI CHE NASCONO SPENTI. Un censimento del contrasto fatto sul solo
+    // stato di riposo salta cio' che il kit dichiara e non rende al primo paint:
+    // i cinque drawer, 325 pannelli d'accordion chiusi, 45 tab non attive, i
+    // link rapidi. Sono superfici e testi veri, con coppie di colore proprie —
+    // il fondo di un drawer non e' quello della pagina. Si accendono DOPO aver
+    // spento le transizioni, altrimenti si misura un fotogramma dell'apertura.
+    await pg.evaluate(() => {
+      document.querySelectorAll('.side-offcanvas').forEach(e => e.classList.remove('side-offcanvas-close'))
+      document.querySelectorAll('.collapse').forEach(e => e.classList.add('in'))
+      document.querySelectorAll('.tab-pane').forEach(e => e.classList.add('active', 'in'))
+      document.querySelectorAll('#drilldown-menu').forEach(e => { e.style.display = 'block'; e.classList.add('open') })
+      document.querySelectorAll('.sr-only-focusable-abs').forEach(e => { e.style.opacity = '1'; e.style.zIndex = '1044' })
+    })
     await pg.waitForTimeout(250)
 
     const r = SOLO === 'focus' ? { coppie: {}, bersagli: [], corpi: {}, esclusi: [] } : await pg.evaluate(() => {
@@ -96,7 +109,8 @@ for (const [nome, path] of PAGINE) {
       }
       const hex = c => '#' + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('')
 
-      const coppie = {}, bersagli = [], corpi = {}, esclusi = []
+      const coppie = {}, bersagli = [], corpi = {}, esclusi = [], nonTesto = {}
+      let suImmagine = 0
       const visibile = el => {
         const b = el.getBoundingClientRect()
         if (b.width < 1 || b.height < 1) return false
@@ -141,7 +155,10 @@ for (const [nome, path] of PAGINE) {
           continue
         }
         const s = getComputedStyle(el)
-        const f = fondo(el); if (!f) continue
+        const f = fondo(el)
+        // un testo su gradiente o su fotografia non ha UN fondo: il rapporto non
+        // e' calcolabile, e va contato invece che nascosto
+        if (!f) { suImmagine++; continue }
         const t = num(s.color)
         const tc = t.a >= 1 ? t : { r: t.r * t.a + f.r * (1 - t.a), g: t.g * t.a + f.g * (1 - t.a), b: t.b * t.a + f.b * (1 - t.a) }
         const px = parseFloat(s.fontSize), w = parseInt(s.fontWeight) || 400
@@ -150,6 +167,36 @@ for (const [nome, path] of PAGINE) {
         if (!coppie[k]) coppie[k] = { n: 0, es: el.textContent.trim().slice(0, 40), px, w }
         coppie[k].n++
         corpi[px] = (corpi[px] || 0) + 1
+      }
+      // NON TESTO — SC 1.4.11: bordi e icone che identificano un componente o
+      // uno stato chiedono 3:1 contro il colore adiacente. Non compaiono in
+      // nessun censimento del testo, e sono meta' del criterio.
+      const fondoDi = el => { const p = el.parentElement; return p ? fondo(p) : { r: 255, g: 255, b: 255 } }
+      for (const el of document.querySelectorAll('body *')) {
+        if (!visibile(el)) continue
+        const s = getComputedStyle(el)
+        const f = fondoDi(el); if (!f) continue
+        // bordi: un lato basta, e si prende il piu' spesso che dipinge
+        for (const lato of ['Top', 'Right', 'Bottom', 'Left']) {
+          const w = parseFloat(s['border' + lato + 'Width']) || 0
+          if (w < 0.5 || s['border' + lato + 'Style'] === 'none') continue
+          const c = num(s['border' + lato + 'Color']); if (c.a < 0.05) continue
+          const cc = c.a >= 1 ? c : { r: c.r * c.a + f.r * (1 - c.a), g: c.g * c.a + f.g * (1 - c.a), b: c.b * c.a + f.b * (1 - c.a) }
+          const k = `bordo|${hex(cc)}|${hex(f)}`
+          if (!nonTesto[k]) nonTesto[k] = { n: 0, es: (el.tagName + '.' + String(el.className || '')).slice(0, 44) }
+          nonTesto[k].n++
+          break
+        }
+        // icone: gli <svg use> del kit prendono il fill dal `color` dell'antenato
+        if (el.tagName.toLowerCase() === 'svg') {
+          const c = num(s.fill && s.fill !== 'none' ? s.fill : s.color)
+          if (c.a >= 0.05) {
+            const cc = c.a >= 1 ? c : { r: c.r * c.a + f.r * (1 - c.a), g: c.g * c.a + f.g * (1 - c.a), b: c.b * c.a + f.b * (1 - c.a) }
+            const k = `icona|${hex(cc)}|${hex(f)}`
+            if (!nonTesto[k]) nonTesto[k] = { n: 0, es: (el.parentElement ? el.parentElement.className : '') .slice(0, 44) }
+            nonTesto[k].n++
+          }
+        }
       }
       // BERSAGLI: SC 2.5.8 Target Size (Minimum) 24x24
       const SEL = 'a[href],button,input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"]),[role=button]'
@@ -180,7 +227,7 @@ for (const [nome, path] of PAGINE) {
         delete t.cx; delete t.cy
         bersagli.push(t)
       }
-      return { coppie, bersagli, corpi, esclusi }
+      return { coppie, bersagli, corpi, esclusi, nonTesto, suImmagine }
     })
 
     for (const [k, v] of Object.entries(r.coppie)) {
@@ -191,6 +238,12 @@ for (const [nome, path] of PAGINE) {
     for (const t of r.bersagli) RACCOLTA.bersagli.push({ ...t, pagina: nome, L })
     for (const e of r.esclusi) if (RACCOLTA.esclusi.length < 60) RACCOLTA.esclusi.push({ ...e, pagina: nome })
     for (const [px, n] of Object.entries(r.corpi)) RACCOLTA.corpi[px] = (RACCOLTA.corpi[px] || 0) + n
+    RACCOLTA.suImmagine += r.suImmagine || 0
+    for (const [k, v] of Object.entries(r.nonTesto || {})) {
+      if (!RACCOLTA.nonTesto[k]) RACCOLTA.nonTesto[k] = { n: 0, es: v.es, pagine: [] }
+      RACCOLTA.nonTesto[k].n += v.n
+      if (!RACCOLTA.nonTesto[k].pagine.includes(nome)) RACCOLTA.nonTesto[k].pagine.push(nome)
+    }
 
     if (FOCUS && !RACCOLTA.focus[nome]) {
       // il focus da TASTIERA: `.focus-mouse` e `:focus-visible` distinguono il
@@ -287,10 +340,15 @@ const coppie = Object.entries(RACCOLTA.coppie).map(([k, v]) => {
     pagine: v.pagine.length, rapporto: r, aa: r >= soglia, aaa: r >= (grande === 'L' ? 4.5 : 7), es: v.es }
 }).sort((a, b) => b.n - a.n)
 
+const nonTesto = Object.entries(RACCOLTA.nonTesto).map(([k, v]) => {
+  const [tipo, ink, bg] = k.split('|')
+  const r = Math.round(rapporto(ink, bg) * 100) / 100
+  return { tipo, ink, bg, n: v.n, pagine: v.pagine.length, rapporto: r, aa: r >= 3, es: v.es }
+}).sort((a, b) => b.n - a.n);
 const piccoli = RACCOLTA.bersagli.filter(t => t.w < 24 || t.h < 24)
 const bocciati = piccoli.filter(t => !t.inline && t.vicino < 24)
 writeFileSync(JSONOUT || 'scratchpad/a11y-kit.json', JSON.stringify({
-  coppie, focus: RACCOLTA.focus, corpi: RACCOLTA.corpi,
+  coppie, nonTesto, suImmagine: RACCOLTA.suImmagine, focus: RACCOLTA.focus, corpi: RACCOLTA.corpi,
   bersagli: { totale: RACCOLTA.bersagli.length, sotto24: piccoli.length,
     inline: piccoli.filter(t => t.inline).length, spaziati: piccoli.filter(t => !t.inline && t.vicino >= 24).length,
     bocciati: bocciati.length, esempi: bocciati.slice(0, 40), campionePiccoli: piccoli.slice(0, 20) },
@@ -298,6 +356,7 @@ writeFileSync(JSONOUT || 'scratchpad/a11y-kit.json', JSON.stringify({
 }, null, 1))
 console.log(JSON.stringify({
   coppie: coppie.length, bocciate: coppie.filter(c => !c.aa).length,
+  nonTesto: nonTesto.length, nonTestoBocciate: nonTesto.filter(c => !c.aa).length, suImmagine: RACCOLTA.suImmagine,
   bersagli: RACCOLTA.bersagli.length, sotto24: piccoli.length, bocciati: bocciati.length,
   corpi: Object.keys(RACCOLTA.corpi).sort((a, b) => a - b).join(' '),
   saltate: RACCOLTA.saltate.length,
