@@ -656,3 +656,48 @@ Delta **+1,02 / −0,35 / +0,10 / +0,10**, Σ **1,57**. Quattro blocchi su sei a
 sono frazioni di line box sulle card icona (Figma porta ≈+0,5 per card: a xs le due si impilano e
 fanno +1,01, da sm ne comanda una sola e fa +0,55). **196 bande su 200 ferme**, e le quattro mosse
 sono `assistenza-home`.
+
+### Il cancello visivo (26/08): sei difetti, e le 200 altezze ferme alla cifra
+
+Diff a blocchi 8×8 **17,03 / 10,82 / 9,72 / 9,07 % → 14,46 / 10,82 / 9,72 / 7,82 %**, e il
+checksum delle 200 altezze **556.516,8827 prima e dopo l'intero giro**. Nessuno dei sei
+difetti era visibile a un cancello numerico: è la direttiva del 19/08 in forma di conto.
+
+| | Figma | kit |
+|---|---|---|
+| CTA dell'hero | «Acquista online» | **«Chatta con l'assistente digitale»** |
+| titoli delle card icona (blocco 2) | Lorem · **Card simple icon** · Scrivi · **Card simple icon** | Lorem · **Chatta** · Scrivi · **Vieni in Poste** |
+| titoli delle card icona (blocco 4, ×2) | **Card simple icon** | **Lorem ipsum** |
+| bottoni delle 5 card (blocco 3) | «Button» | **«Vedi tutto n_01…n_05»** |
+| allineamento di quei bottoni | sinistra ovunque | **sinistra a xs, centro da sm** |
+| `h2` di `main-pills` a xs | sinistra | **centrata** (`core.css:13375`) |
+| virgolette del `<q>` | `“…”` (U+201C/D) | **`«…»`** — le rende il browser in italiano |
+
+> **Un `btn-container` con DUE utility di allineamento non è centrato né a sinistra: è l'uno e
+> poi l'altro.** Il kit dà `btn-container-xs-left btn-container-center`: a xs
+> `.btn-container-xs-left .btn { float: left }` (`core.css:12751`) vince sul `text-align: center`
+> del contenitore, da sm resta il centraggio. Misurato: il bottone sta a x=29 dentro un container
+> 29..385 a 414, e a 126,77 dentro 49..347 a 768. Avevo centrato tutte e quattro le bande e il
+> cancello xs è **salito** da 14,58 a 17,03: la correzione giusta a metà è una regressione.
+
+> **L'incoerenza fra fratelli ha trovato l'ultimo difetto senza il kit.** Su venti
+> `button-group` di `content-main`, **diciannove** erano `FILL` e uno — la prima card a lg —
+> `HUG` a **656 dentro una card da 364**: il bottone usciva 170px a destra del suo posto. La
+> scatola era incoerente col proprio genitore, e questo si legge senza aprire il kit.
+
+> **Un carattere non è un dettaglio tipografico quando lo sceglie il browser.** Il kit scrive
+> `<q>associareb il numero…</q>` e non mette nessuna virgoletta: le mette il rasterizzatore
+> secondo la lingua del documento, e in italiano sono i **caporali**. Figma aveva le doppie
+> alte — cioè quello che si ottiene copiando il testo *reso* da un browser configurato in
+> un'altra lingua, o scrivendolo a mano.
+
+**Due regioni verificate e archiviate come rasterizzazione, non come difetto**: la testata
+(picco 101,7, ma righe e colonne d'inchiostro **identiche** — 9..47 e 43..48 in entrambi) e il
+piede. E i chip delle FAQ, che *sembravano* più leggeri in Figma: le larghezze sono
+265 · 566 · 419 · 385 · 471 · 492 · 693 contro 264,88 · 565,5 · 418,88 … del kit, cioè **il peso
+è quello giusto** — un font più leggero darebbe scatole più strette.
+
+> **Il confronto a scorrimento separa «testo diverso» da «testo spostato», e qui ha salvato due
+> falsi allarmi.** Sulla banda y 280..303 un `dy=+1` porta la differenza da 24,69 a **8,79**:
+> rasterizzazione. Sulla banda y 416..471 nessuno scostamento fra −4 e +4 la abbassa (79
+> ovunque): contenuto — ed era la CTA con l'etichetta di un'altra pagina.
