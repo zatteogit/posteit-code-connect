@@ -151,11 +151,17 @@ CHIUSE -= RIAPERTE_NUMERI
 # `cerca` richiusa il 26/08: cancello visivo ESEGUITO alle quattro bande
 # (8,68 / 6,53 / 6,19 / 5,45 %), un solo difetto trovato — la h2 di `main-pills`
 # centrata a xs — e ogni altra regione verificata come rasterizzazione.
+# `home` richiusa il 26/08: cancello visivo eseguito e SUPERATO alle quattro bande
+# (13,19 / 10,97 / 8,45 / 6,57 %), quattro difetti chiusi a checksum invariato — il
+# clamp `.line-clamp` portato su `maxLines`, lo stiramento a 228 dell'immagine mosaic
+# a xs, il `ms-2` del media object, e l'asset sbagliato dietro `cards-picture-01b`.
+# A xs il 44 % dei blocchi accesi e' UNA fotografia (rasterizzazione, allineata a
+# dx0/dy0): al netto di quella la schermata sta al 7,4 %.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'posteid', 'cerca-risultati-luoghi', 'cerca-spedizioni',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
-    'bacheca-messaggio', 'carte', 'conti', 'form-01', 'home',
+    'bacheca-messaggio', 'carte', 'conti', 'form-01',
     'hub-scheda', 'vol-01',
 }
 CHIUSE -= RIAPERTE_VISIVO

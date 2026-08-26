@@ -102,3 +102,147 @@ cosa falsa: si chiude quando quel residuo è misurato e risolto.
 Il diff resta alto a xs (**16,16 %**) per la ragione già scritta il 19/08: `home` ha **18
 riempimenti immagine**, quasi tutti segnaposto dichiarati, e ognuno accende la propria area
 intera. *La percentuale dice dove guardare, non quanto sei lontano.*
+
+---
+
+# Secondo giro (26/08) — `home` chiusa: quattro difetti, checksum invariato
+
+Diff a blocchi 8×8 **16,16 / 12,14 / 8,49 / 6,82 % → 13,19 / 10,97 / 8,45 / 6,57 %**, con le
+**200 altezze ferme a 555.652,8827 alla cifra** dopo ognuna delle quattro correzioni. Σ resta
+**0,06** (residuo di float, +0,0439 / +0,0073 / +0,0049 / 0).
+
+## 1. Il clamp: da `maxHeight` emulato a `maxLines` nativo
+
+Misura kit-side (`.equalize-group-2 .panel-cards-picture .cards-content p`, 4 larghezze):
+
+| banda | corpo | `p` | `max-height` | righe rese |
+|---|---|---|---|---|
+| xs 414 | 16/24 | 72 | 72 | **3** |
+| sm 768 | 16/24 | 48 | 48 | 2 |
+| md 1024 | 16/24 | 48 | 48 | 2 |
+| lg 1334 | **18/26** | **52** | **54** | 2 |
+
+A lg il kit scrive due regole `#homepage`-scopate (`core.css:14433` e `:14443`, dentro
+`@media (min-width:1200px)`): corpo `1.125rem/1.625rem` e `.line-clamp-2 { max-height: 3.375rem }`.
+In Figma i due token c'erano già nella forma canonica del `pop` — `Responsive` con l'alias a
+`Typography Variant` **solo nella colonna `lg`** — quindi il TEXT risolveva 18/26 correttamente.
+Sbagliato era il clamp: `maxHeight: 48` con interlinea 26 lascia entrare **una riga sola**
+(48 < 52), e infatti l'inchiostro misurava 17,59.
+
+Portati tutti e otto i `picture/stretch` da `maxHeight` a **`maxLines`** (3 a xs, 2 altrove).
+Dopo, su `home`: TEXT 72 / 48 / 48 / **52** e inchiostro 63,45 / 39,45 / 39,64 / **43,39** —
+il kit al pixel. Le card sono `FIXED`, quindi zero altezze mosse.
+
+> **Prima di progettare un'emulazione, cerca la proprietà che nomina la cosa.** `.line-clamp-2`
+> vuol dire «due righe»: il kit lo emula con `max-height` perché il CSS lì non ha di meglio,
+> Figma ha `maxLines`. Il modello a `maxHeight` è corretto solo finché l'interlinea non cambia
+> — e a lg cambia. La prova che il file lo sapeva già: il TEXT `title` accanto, nella stessa
+> card, usa `maxLines: 2`. *L'incoerenza fra fratelli era dentro lo stesso componente.*
+
+## 2. L'immagine mosaic a xs è STIRATA, e `FILL` non sa stirare
+
+`.mosaic-content .panel-cards-picture .picture-wrap picture img { height: 228px }` sotto 767
+(`core.css:13315`), `195px` fra 768 e 991 (`:13903`); il `.picture-wrap` è **185** a entrambe.
+L'`<img>` è 743×195 di natura, quindi a xs il kit la rende **743×228** con `object-fit: fill`,
+cioè **distorta del 17 %**, centrata (x = −212) e ritagliata a 185.
+
+Figma la rendeva con `scaleMode: FILL` su un frame 319×195: orizzontale giusto (la fetta
+centrale a 1:1), verticale sbagliato. `FILL` conserva il rapporto e non può stirare; l'unico
+carrier è **`CROP` con un `imageTransform`**, che mappa una fetta dell'immagine sull'intero
+frame e quindi *può* essere anisotropo:
+
+    imageTransform = [[w, 0, x], [0, h, y]]      // rettangolo di crop in coordinate normalizzate
+    w = 319/743 = 0,429341     x = 212/743 = 0,285330
+    h = 195/228 = 0,855263     y = 0
+
+Applicato alle varianti `breakpoint=xs` di `picture/mosaic` e `picture/mosaic-stretch`. La
+regione del diff passa da «nessuno scostamento la abbassa, 17,24» a **3,26 a dx0/dy0**, cioè
+rumore di rasterizzazione.
+
+> **Il valore giusto e il carrier giusto sono due domande diverse — e qui il valore c'era già.**
+> Il nodo portava `imageTransform: [[1,0,0],[0,0.8552631735801697,0]]`, e 0,8552631 **è**
+> 195/228: qualcuno aveva misurato lo stiramento e scritto la componente verticale. Ma con
+> `scaleMode: FILL` l'`imageTransform` è **ignorato**, quindi la misura giusta stava lì inerte,
+> e il nome del nodo lo dichiarava pure («reso 743×228 (object-fit: fill a xs)»). *Una diagnosi
+> completa parcheggiata sul carrier sbagliato è indistinguibile da un difetto mai visto.*
+
+## 3. Il `ms-2` del media object: 8px che nessun censimento dei valori trova
+
+L'`h2` «Cliente Business??» partiva a **136** dove il kit la mette a **144**. Non era il gap del
+media object (Figma 91 + 16 = 136, e il kit dà `.media-object` 91 + `.media-left` `padding-right`
+16 = body a 136: identici): dentro `.media-body` il kit ha un **`<div class="ms-2">`** che avvolge
+titolo e testo (`pills-light-media-object-01.html:31`), cioè `margin-left: 8`.
+
+E il `media-body` era `HUG` a **227** a tutte e quattro le bande, dove il kit lo dà fluido
+(249 / 273,83 / 245,66 / 329). Portato a `FILL` coi figli `FILL` e `paddingLeft` legato a
+**`utility/spacing/2`**: 249 / 273,83 / **245,50** / 329 — delta 0, salvo −0,16 a md (il float
+della griglia). Titolo e testo a 241 / 265,83 / 237,50 / 321.
+
+`ms-2` compare in **un include solo** su quattro che usano `.media-body`, quindi il carrier è
+l'**override d'istanza**, non la main.
+
+## 4. `cards-picture-01b` dipingeva un'altra fotografia
+
+Il secondo riquadro del carosello «In primo piano» a sm mostrava due persone a braccia aperte
+dove il kit ha un primo piano. Prova, non impressione: **ricerca a finestra scorrevole** del
+riquadro reso dentro il file `generic/cards-picture-01b.jpg` — il kit combacia a `(200,2)` con
+diff **3,70** (e (743−346)/2 = 198,5), il render Figma non combacia in nessuna posizione (**37,19**
+il migliore). Cercata su tutti i 279 asset del kit: nessun file scende sotto 35.
+
+La **cascata degli asset** si è chiusa al secondo gradino — la page `Asset` ha la scheda
+`cards-picture-01b` con l'hash giusto (`b1d6971381…`), diverso da quello che le due varianti
+usavano (`6e6bd06608…`). Dopo lo scambio: figma **9,95** contro il kit **9,92** sullo stesso
+ritaglio. sm da 12,05 a **10,97 %**.
+
+> **Un asset vero ma di un'altra cosa passa ogni censimento sui legami** — il nodo si chiama
+> `cards-picture-01b`, porta la scatola 743×195 e la focus area di `ASSET-GRAFICI.md`, e il fill
+> è un'immagine pubblicata. A sbagliare è solo *quale* immagine, e lo dice il confronto col file.
+
+## Che cosa resta acceso, e perché non è un difetto
+
+- **xs, regione y 3696..4215 (2469 blocchi su 5629, il 44 % del diff)**: la fotografia blu di
+  «Poste Delivery Web». Lo scostamento minimo è a **dx0 dy0 con diff 8,92** — allineata al
+  pixel: è rumore di rasterizzazione su una foto grande. Al netto di quella regione, xs sta al
+  **7,4 %**.
+- **il marchio «Crescere sostenibili» del piede** (114 + 60 blocchi): rettangolo grigio
+  **deliberato** (decisione utente del 26/08), non un buco.
+- **sm, il paragrafo delle card `picture/stretch`** (608 + 398 blocchi): il kit manda «esigenze?»
+  a capo e lo taglia col `...` di `.line-clamp:before`, Figma lo tiene su due righe. Misurato:
+  la stringa `affidabile per gestire le tue esigenze?` è larga **283,03** in Chromium contro una
+  scatola di **283** (298 − 15 di `padding-right`). **Tre centesimi di pixel** decidono l'andata a
+  capo. Figma la misura appena più stretta e la fa entrare. Residuo dichiarato: l'unico modo di
+  riprodurlo sarebbe restringere la scatola di 1px, cioè falsificare un'ancora
+  (`.line-clamp { padding-right: 15px }`) per un difetto che non muove un pixel di altezza.
+
+Allineamento e alignment del TEXT sono già quelli del kit (`JUSTIFIED`, larghezza 283, `maxLines: 2`,
+`textTruncation: ENDING`): non c'era niente da correggere, e verificarlo è servito a non
+correggere niente.
+
+## Il dump che ha inventato sette movimenti
+
+Al giro di verifica finale `dump_altezze.js` ha riportato **+1.725,4** sul totale, con sette
+bande mosse su **tre schermate chiuse** — `brand` +249 a sm e +47,55 a lg,
+`serv-online-pagamenti` +214,65 a md, `serv-online-spedizioni` +849 a sm — e `ok: true`,
+`stantie: []`, `sbordi: []`.
+
+Nessuna delle tre si era mossa. La camminata che scioglie la geometria stantia toccava
+`absoluteBoundingBox` sui **primi tre figli** di ognuno dei **primi sessanta** nodi: un
+campione. Su un albero ricalcolato solo in parte, `absoluteBoundingBox` del frame somma
+sottoalberi freschi e sottoalberi stantii — e il numero che esce non è né il vecchio né il
+nuovo, è **un fotogramma**. Rimisurate con la camminata completa (~1050 nodi a frame), tutte e
+sette sono tornate al valore di prima e il checksum a **555.652,8827**.
+
+La prova indipendente che non erano mie: `serv-online-pagamenti` e `serv-online-spedizioni`
+non contengono **nessuna** istanza dei tre set toccati in questa sessione — censimento sui loro
+frame, `{}`.
+
+Rimedio in codice: `dump_altezze.js` cammina ora **fino alle foglie** e si spezza col **taglio
+interlacciato** (`PARTE`/`PARTI`, quattro corse da 50 righe), che `unisci_altezze.py` già sapeva
+ricucire — il file esisteva e descriveva un dump che non era mai stato scritto. Le guardie sulla
+copertura e sui duplicati sono passate lì, dove hanno senso: col taglio interlacciato le quattro
+bande di una schermata finiscono in parti diverse.
+
+> **Una guardia che confronta `n.height` con `absoluteBoundingBox` non può vedere questo
+> difetto: è il campione stesso a rendere l'abb fresco e `n.height` stantio.** Le due quantità
+> divergono *per costruzione* dopo la camminata parziale, quindi la guardia tace proprio quando
+> il numero è peggiore.

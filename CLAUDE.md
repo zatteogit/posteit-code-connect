@@ -6949,3 +6949,85 @@ dove il kit ne dà tre (`line-clamp-xs-3`). Il TEXT è alto 72 e porta `maxHeigh
 (`absoluteRenderBounds` 44). Va portato a `HUG`, previa misura kit-side della card: la card
 cresce di 22 e `home` è a Σ 0,06. Per questo `home` **resta ⬜**: il cancello è stato eseguito,
 non superato.
+
+## `home` chiusa (26/08) — il valore giusto sul carrier sbagliato, quattro volte
+
+Trentaduesima schermata, e la più grande dopo `scheda-default`: Σ **0,06**, diff a blocchi 8×8
+**16,16 / 12,14 / 8,49 / 6,82 % → 13,19 / 10,97 / 8,45 / 6,57 %**, con le **200 altezze ferme a
+555.652,8827 alla cifra dopo ognuna delle quattro correzioni**. Dettaglio in
+[`scratchpad/schermata-home-gate.md`](scratchpad/schermata-home-gate.md).
+
+> **Prima di progettare un'emulazione, cerca la proprietà che nomina la cosa — e il file la
+> usava già nel nodo accanto.** `.line-clamp-2` vuol dire «due righe», e il kit lo emula con
+> `max-height` perché il CSS lì non ha di meglio; Figma ha **`maxLines`**. Il modello a
+> `maxHeight` regge finché l'interlinea non cambia, e a lg cambia: sotto `#homepage
+> .display-pop` il corpo va a 18/26 (`core.css:14433`) e il clamp a **54** (`:14443`), mentre
+> Figma teneva 48 — con interlinea 26 ci entra **una riga sola**. Portati gli otto
+> `picture/stretch` a `maxLines` (3 a xs, 2 altrove), il TEXT esce 72 · 48 · 48 · **52**, il kit
+> al pixel. Il `title` della stessa card usava `maxLines` da sempre: *l'incoerenza fra fratelli
+> stava dentro il componente.*
+
+> **Il valore giusto e il carrier giusto sono due domande diverse, e una diagnosi completa
+> parcheggiata sul carrier sbagliato è indistinguibile da un difetto mai visto.** A xs il kit
+> **stira** l'immagine dei mosaic: `.mosaic-content … picture img { height: 228px }`
+> (`core.css:13315`) su un'immagine 743×195 con `object-fit: fill`, dentro un `.picture-wrap`
+> da 185. Il nodo Figma portava `imageTransform [[1,0,0],[0,0.8552631735801697,0]]` — e
+> 0,8552631 **è** 195/228 — col nome che dichiarava «reso 743×228 (object-fit: fill a xs)». Ma
+> `scaleMode` era `FILL`, che **ignora l'`imageTransform`**: misura giusta, scritta, inerte.
+> `FILL` conserva il rapporto e non sa stirare; l'unico carrier è **`CROP`**, che mappa un
+> rettangolo dell'immagine sull'intero frame e quindi può essere anisotropo:
+> `[[w,0,x],[0,h,y]]` con `w = 319/743`, `x = 212/743`, `h = 195/228`, `y = 0`. La regione passa
+> da «nessuno scostamento la abbassa, 17,24» a **3,26 a dx0/dy0**. ⚠ La componente orizzontale
+> è una **frazione**, quindi vale solo alla larghezza per cui è calcolata: va scritta nel nome
+> del nodo insieme alla regola CSS.
+
+> **Un asset vero ma di un'altra cosa passa ogni censimento sui legami — e si smaschera con una
+> ricerca a finestra scorrevole.** Il nodo `cards-picture-01b` aveva scatola, focus area e un
+> fill immagine pubblicato: tutto sano tranne *quale* immagine. Prova: il riquadro reso dal kit
+> combacia col file `generic/cards-picture-01b.jpg` alla finestra `(200,2)` con diff **3,70**;
+> quello di Figma non combacia in **nessuna** delle 398 posizioni (37,19 la migliore), né in
+> nessuno dei 279 asset del kit. La cascata si è chiusa al **secondo gradino**: la page `Asset`
+> aveva la scheda giusta con un hash diverso. Dopo: **9,95 contro 9,92**, e sm da 12,05 a 10,97 %.
+
+> **Il `ms-2` è un `<div>` che nessuna scatola dichiara.** Dentro `.media-body` il kit avvolge
+> titolo e testo in un `<div class="ms-2">` (margin-left 8) — presente in **un include su
+> quattro** fra quelli che usano `.media-body`, quindi override d'istanza e non main. Insieme,
+> il `media-body` era `HUG` a 227 dove il kit lo dà fluido: portato a `FILL` + `paddingLeft`
+> legato a `utility/spacing/2`, esce **249 · 273,83 · 245,50 · 329** contro
+> 249 · 273,83 · 245,66 · 329.
+
+**Che cosa resta acceso, e perché non è un difetto.** A xs **il 44 % dei blocchi è una
+fotografia sola** (la banda blu di «Poste Delivery Web»), allineata a `dx0 dy0` con diff 8,92:
+rasterizzazione. Al netto, xs sta al **7,4 %**. Poi il marchio «Crescere sostenibili», che è un
+grigio **deliberato**. E a sm il paragrafo delle card: la stringa `affidabile per gestire le tue
+esigenze?` è larga **283,03** in Chromium contro una scatola di **283** — *tre centesimi di
+pixel* decidono l'andata a capo, Figma la misura appena più stretta e la fa entrare. Residuo
+dichiarato: riprodurlo vorrebbe dire falsificare l'ancora `.line-clamp { padding-right: 15px }`
+per un difetto che non muove un pixel di altezza.
+
+### Il dump che ha inventato sette movimenti (e il rimedio)
+
+Al giro finale `dump_altezze.js` ha riportato **+1.725,4** sul totale, sette bande mosse su
+**tre schermate chiuse** (`brand` +249 a sm, `serv-online-spedizioni` +849 a sm, …), con
+`ok: true`, `stantie: []`, `sbordi: []`. **Nessuna si era mossa.**
+
+> **Un ricalcolo a campione non è un ricalcolo: produce un FOTOGRAMMA.** La camminata che
+> scioglie la geometria stantia toccava `absoluteBoundingBox` sui **primi tre figli** di ognuno
+> dei **primi sessanta** nodi. Su un albero ricalcolato a metà, l'`absoluteBoundingBox` del
+> frame somma sottoalberi freschi e sottoalberi stantii, e il numero che esce non è né il
+> vecchio né il nuovo. Con la camminata **completa** (~1050 nodi a frame) tutte e sette sono
+> tornate al valore di prima e il checksum a 555.652,8827.
+
+> **E la guardia che avrebbe dovuto vederlo non poteva, per costruzione**: confronta `n.height`
+> con l'`absoluteBoundingBox`, cioè le due quantità che il campione stesso rende una stantia e
+> l'altra fresca. Tace proprio quando il numero è peggiore. La prova indipendente è stata
+> un'altra: le due `serv-online-*` non contengono **nessuna** istanza dei tre set toccati nel
+> giro — censimento sui loro frame, `{}`. *Quando un cancello accusa una schermata che non
+> condivide niente con ciò che hai scritto, il sospettato è il cancello.*
+
+Rimedio in codice: `dump_altezze.js` cammina ora fino alle foglie e si spezza col **taglio
+interlacciato** (`PARTE`/`PARTI`, quattro corse da 50 righe) — che `unisci_altezze.py` sapeva già
+ricucire, con le guardie su totale, copertura e duplicati. ⚠ Quel file **descriveva un dump che
+non era mai stato scritto**: la cartella `grezzo/parti/` era vuota e il dump non aveva il taglio.
+*Uno strumento di supporto che documenta un meccanismo assente è una promessa che nessuno
+verifica finché non costa una diagnosi.*

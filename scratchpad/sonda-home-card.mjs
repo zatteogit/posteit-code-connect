@@ -14,13 +14,24 @@ for (const w of [414, 768, 1024, 1334]) {
   await preparaPagina(pg);
   await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 60000 });
   const r = await pg.evaluate(() => {
-    const c = document.querySelector('.panel-cards-picture.mode-lg-stretch, .panel-cards-picture');
+    const grp = document.querySelector('.equalize-group-2');
+    if (!grp) return null;
+    const c = grp.querySelector('.panel-cards-picture');
     if (!c) return null;
     const g = (e) => { if (!e) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect();
-      return {h:+r.height.toFixed(2), w:+r.width.toFixed(2), of: s.overflow, wc: s.webkitLineClamp, mh: s.maxHeight, d: s.display}; };
+      return {h:+r.height.toFixed(2), w:+r.width.toFixed(2), fs:s.fontSize, lh:s.lineHeight,
+              mh: s.maxHeight, wc: s.webkitLineClamp, of: s.overflow}; };
     const p = c.querySelector('.cards-content p');
-    return {card: g(c), wrap: g(c.querySelector('.panel-wrap')), content: g(c.querySelector('.cards-content')),
-      p: g(p), pcls: p ? p.className : null, foot: g(c.querySelector('.panel-footer'))};
+    // conta le righe rese con un Range
+    let righe = null;
+    if (p) { const rg = document.createRange(); rg.selectNodeContents(p);
+      const rects = [...rg.getClientRects()].map(r => +r.top.toFixed(1));
+      righe = new Set(rects).size; }
+    const t = c.querySelector('.panel-heading h3, .panel-heading .h3, .panel-heading');
+    return {card: g(c), head: g(c.querySelector('.panel-heading')),
+      body: g(c.querySelector('.panel-body')), content: g(c.querySelector('.cards-content')),
+      p: g(p), pcls: p ? p.className : null, righe, testo: p ? p.textContent.trim().slice(0,60) : null,
+      foot: g(c.querySelector('.panel-footer'))};
   });
   console.log(w + ' ' + JSON.stringify(r));
   await pg.close();
