@@ -6169,3 +6169,40 @@ simulato delle schede Motion, 87 i gemelli invisibili ora stilati… v. diario).
 > palette: un censimento di copertura li segnalerà come mancanti ogni volta, ed è
 > un'**esclusione dichiarata**, non un buco. *Non tutto ciò che è nel sistema appartiene alle
 > fondamenta: la domanda non è «esiste?» ma «è una fondamenta?».*
+
+
+## Motion contro il kit: una `transition` non è un'animazione (26/08)
+
+Censimento della sezione Motion contro le animazioni del kit, su domanda dell'utente. Esito:
+**Motion copre tutto ciò che il kit rende tranne una cosa** — la transizione fra i livelli del
+menu drilldown (`.offcanvas-panel`, `translateX(±488)` + `height 0`, 0,5s, `core.css:12443`),
+ora costruita come scheda `Motion / Menu panels`.
+
+> **Un `grep` sul solo markup non trova le animazioni di un carosello, perché stanno nel JS.**
+> Avevo «corretto» una didascalia togliendo *«fadeInLeft 0.7s (campaign)»* perché
+> `animation-fadeToRight` dava zero file: quelle classi le aggiunge `poste-it.js` al cambio
+> slide (442-447 per l'hero — `fadeOutLeft` sul testo e `zooming` sull'immagine —, 550-553 per
+> campaign-alfa). La didascalia originale era vera e l'ho sostituita con una mezza verità.
+> La regola dell'ancora elenca «CSS, vendor, TUTTI i markup, **JS**, stati dinamici»: mi ero
+> fermato al primo.
+
+> **E una `transition` senza uno stato d'arrivo non anima niente.** Delle cinque lacune che
+> avevo elencato, **quattro non esistono**: `fadeInUp` nel markup sta dentro un **commento
+> HTML**; `.panel-cards:hover` **non esiste** in tutto `core.css`, quindi il suo
+> `transition: all .25s` non ha dove andare (idem `.picture-wrap`); il `:hover` delle frecce
+> dell'hero cambia solo `cursor`. È la classe di `ctrl-btn-*` — *un handler senza bersaglio* —
+> in versione CSS. **Elencare le `transition` e chiamarle «animazioni» è misurare il
+> dichiarato invece dell'effettivo.**
+
+Sulla tavola c'è ora la nota **«Che cosa NON c'è, e perché»**: sei animazioni che il kit
+possiede e non rende mai (`scrollDown`, `ScrollUp`, `animationPatternAbstract-01`,
+`progress-bar-stripes`, `fadeInUp`, i due hover senza bersaglio) sono dichiarate assenti, così
+l'assenza è una scelta scritta e non una dimenticanza da riscoprire.
+
+**API dei keyframe (non è nell'indice, si scopre dagli errori):**
+`node.applyManualKeyframeTrack({type:'PROPERTY', name:'TRANSLATION_X'}, {keyframes:[…]})` — il
+primo argomento **è** il campo, il secondo è un **oggetto** con `keyframes`, non un array.
+Campi visti: `OPACITY`, `TRANSLATION_X`, `TRANSLATION_Y`, `SCALE_XY`, `STROKE_WEIGHT`, `WIDTH`,
+`BACKGROUND_COLOR`; valore `{type:'FLOAT'|'VECTOR', value}`; posizione in **secondi**.
+⚠ **La timeline è del GRUPPO, non della scheda**: le tre schede di «Pannelli e overlay»
+condividono `15825:7` a 3,6s, e una scheda nuova si inserisce in quella durata.

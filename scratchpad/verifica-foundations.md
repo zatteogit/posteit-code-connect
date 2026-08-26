@@ -526,8 +526,56 @@ ma dovrebbe dirlo, come già fa per lo skeleton.
 
 **In Motion e non nel kit**: solo lo **skeleton**, già dichiarato proposta nel giro precedente.
 
-> **Il conto onesto è quindi: Motion copre tutto ciò che il kit rende, tranne gli stati di
-> HOVER.** Quattro delle cinque mancanti sono transizioni di hover, e la quinta è un'animazione
-> d'ingresso. Non è una lacuna casuale: è una **categoria** che manca — la tavola documenta il
-> movimento *autonomo* (caroselli, sfondi, caricamenti) e non quello *provocato dal puntatore*.
-> Detto così, diventa una decisione da prendere, non una lista da spuntare.
+## ⚠ Correzione: quattro delle cinque «mancanti» non esistono
+
+Ho scritto sopra che mancavano cinque meccanismi e che erano «una categoria, gli stati di
+hover». **Falso, e per la stessa ragione di prima**: avevo elencato le dichiarazioni CSS senza
+chiedermi se avessero un bersaglio. Verificate una per una:
+
+| candidata | verdetto |
+|---|---|
+| `fadeInUp 1s` | nel markup sta **dentro un commento HTML** (`<!-- animation-fadeInUp … -->`): non gira mai |
+| `.panel-cards { transition: all .25s }` | **`.panel-cards:hover` non esiste** — zero regole in tutto `core.css`: una transizione senza uno stato d'arrivo |
+| `.panel-cards .picture-wrap { all .25s }` | idem |
+| frecce dell'hero `{ all .5s }` | il `:hover` cambia solo `cursor: pointer` e il `::before`; l'elemento con la transizione non lo tocca nessuno |
+| **`.offcanvas-panel { .5s }`** | **viva** — `translateX(±488)` + `height 0`, su tre include di navigazione |
+
+> **È la stessa classe di difetto già registrata in `CLAUDE.md` per `ctrl-btn-*`: un handler
+> senza bersaglio.** Qui in versione CSS — una `transition` è una dichiarazione *condizionale*,
+> e senza una seconda regola che cambi un valore non anima niente. Elencare le `transition` e
+> chiamarle «animazioni del kit» è misurare il dichiarato invece dell'effettivo, che è
+> esattamente l'errore contro cui questo file mette in guardia da mesi.
+
+**Quindi il conto vero è uno: manca la transizione fra i livelli del menu drilldown**, che è
+un oggetto diverso dal drawer che scorre (quello c'è) — i pannelli si **sostituiscono**.
+
+## La scheda costruita
+
+`Motion / Menu panels`, nel gruppo «Pannelli e overlay»: il pannello uscente va a **−488**,
+quello entrante viene da **+488**, entrambi in **0,5s** con l'easing `ease` di default del CSS,
+e il pannello nascosto è invisibile finché non scorre (nel kit ha `height: 0`, quindi non
+sfuma: scatta). Il drawer ritaglia, come `.side-offcanvas { overflow: hidden }`.
+
+E sulla tavola c'è ora la nota **«Che cosa NON c'è, e perché»**, che dichiara le sei animazioni
+che il kit possiede e non rende — così l'assenza è una scelta scritta e non una dimenticanza da
+riscoprire al prossimo censimento.
+
+## L'API dei keyframe, per la prossima volta
+
+Non è documentata nell'indice: si scopre per tentativi guidati dai messaggi di errore.
+
+```js
+node.applyManualKeyframeTrack(
+  { type: 'PROPERTY', name: 'TRANSLATION_X' },        // il primo argomento È il campo
+  { keyframes: [                                      // e il secondo un OGGETTO, non un array
+      { easing: { type: 'LINEAR' },  value: { type: 'FLOAT', value: 0 },    timelinePosition: 1.0 },
+      { easing: { type: 'CUSTOM_CUBIC_BEZIER',
+                  easingFunctionCubicBezier: { x1:.25, y1:.1, x2:.25, y2:1 } },
+        value: { type: 'FLOAT', value: -488 },        timelinePosition: 1.5 } ] });
+```
+
+Nomi di campo visti in uso: `OPACITY`, `TRANSLATION_X`, `TRANSLATION_Y`, `SCALE_XY`,
+`STROKE_WEIGHT`, `WIDTH`, `BACKGROUND_COLOR`. Il valore è `{type:'FLOAT'|'VECTOR', value}`.
+**La timeline è del GRUPPO, non della scheda**: le schede di «Pannelli e overlay» condividono
+`15825:7`, durata 3,6s — una scheda nuova si inserisce dentro quella durata, non ne crea una
+propria. E `setTimelineDuration` vuole l'**id** della timeline come primo argomento.
