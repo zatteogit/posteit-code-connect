@@ -1152,3 +1152,54 @@ prima della miniatura, e il distacco minimo dal contenuto sotto è **10px** (una
 > niente: il difetto è la conseguenza diretta della scelta di tenere le schede in assoluto. Il
 > controllo che lo trova costa una riga — `testo.x + testo.width − miniatura.x` — e va fatto
 > **quando si posa**, non quando qualcuno lo vede.
+
+## 14.9 Auto-layout dove è opportuno — e dove no
+
+Direttiva dell'utente, che è anche una regola già scritta in `CLAUDE.md`: *auto-layout finché è
+possibile; un frame posizionato in assoluto è l'eccezione da giustificare.* Il difetto di §14.8
+ne era la conseguenza diretta.
+
+Censimento su tutta la page: **87 frame senza auto-layout** con più di un figlio — 78 in Motion,
+2 in Color, 7 in Breakpoint. La domanda non è quanti, è **quali sono l'eccezione giustificata**:
+
+| resta assoluto | perché |
+|---|---|
+| le **stage** e i **viewport** delle animazioni | i figli si sovrappongono e vengono mossi per traslazione; l'auto-layout combatterebbe col keyframe |
+| i **binari** dei caroselli, gli `objgroup` delle bolle | stessa ragione: la posizione *è* il dato animato |
+| le **15 miniature di easing** | 17 pallini a coordinate calcolate dalla curva |
+| i sei schemi di **wrap** di Breakpoint | sono diagrammi: le celle devono cadere esattamente sulle colonne della griglia |
+| i due **`Swatch`** di overlay in Color | rettangoli sovrapposti, che è come si mostra una traslucenza |
+
+**Convertite le 15 schede di Motion**, che sono l'unico posto dove il contenuto cambia e dove
+il difetto è nato. Modello:
+
+```
+scheda   VERTICAL, padding 28/40/40/40, gap 32, HUG in altezza
+  ├ testata  HORIZONTAL, gap 24, FILL
+  │   ├ testi  VERTICAL, gap 4, FILL      → Titolo + sottotitolo (FILL)
+  │   └ miniatura di easing  64×64        ← NEL FLUSSO
+  ├ esempi   HORIZONTAL (o VERTICAL di righe, dove ce ne sono due)
+  └ ABSOLUTE: cursori, caret, puntini      ← decorazioni, dentro un genitore auto-layout
+```
+
+**La miniatura entra nel flusso**: è questo a rendere la sovrapposizione impossibile, non un
+numero più prudente. Lo scarto fra sottotitolo e miniatura è ora **−24 su tutte e quindici**,
+cioè il gutter, e non è più un valore da mantenere a mano.
+
+Ne è uscita anche la normalizzazione di due ritmi che erano arbitrari: il distacco fra
+sottotitolo ed esempio andava da **10 a 58** px a seconda della scheda, e il padding inferiore
+da **32 a 144**. Ora 32 e 40 per tutte, e l'altezza della scheda è **derivata** invece che
+dichiarata (Accordion 650 → 554, Carousel variants 650 → 524).
+
+> **`layoutPositioning = 'ABSOLUTE'` impostato DOPO che il genitore è diventato auto-layout
+> perde la posizione del figlio.** Il cursore della scheda di controllo è finito a `x = 40`:
+> quando il frame passa ad auto-layout i figli vengono impilati, e dichiararli assoluti dopo
+> li lascia dove l'impilamento li ha messi. Si cattura `x`/`y` **prima**, si converte, e si
+> riscrive la posizione — spostata del **delta del contenuto**, perché i cursori puntano a
+> qualcosa dentro il viewport e devono seguirlo. È la stessa forma di «stampa lo stato di
+> partenza: non è igiene, è l'undo».
+
+> ⚠ **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIANDO.** I primi wrapper hanno
+> schiacciato il contenuto a 300px di scheda (il viewport da 390 dentro un `esempi` rimasto a
+> 100) — e il ritaglio è la trappola già scritta qui per le righe di `home`. Ogni frame creato
+> in questo file va dichiarato `clipsContent = false` e portato a `HUG` sui due assi.

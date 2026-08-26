@@ -6490,3 +6490,33 @@ arco intero e arrivano in fondo qualunque cosa succeda; Ambiente, cicli infiniti
 > tre in cui il testo va a capo. Le stesse miniature dentro una riga auto-layout non avrebbero
 > potuto sovrapporsi a niente. Il controllo costa una riga — `testo.x + testo.width − mini.x` —
 > e va fatto **quando si posa**, non quando qualcuno lo vede.
+
+## Auto-layout dove è opportuno, e la lista di dove non lo è (26/08)
+
+Direttiva dell'utente, che è anche la regola già scritta in questo file. Censite **87 frame
+senza auto-layout** con più di un figlio sulla page Foundations; la domanda non è quanti sono,
+è **quali sono l'eccezione giustificata**. Restano assoluti, e la ragione va scritta: le
+**stage** e i **viewport** delle animazioni (i figli si sovrappongono e li muove un keyframe —
+l'auto-layout combatterebbe con la traslazione), i **binari** dei caroselli e gli `objgroup`
+delle bolle (la posizione *è* il dato animato), le **miniature di easing** (17 pallini a
+coordinate calcolate), i **diagrammi di wrap** di Breakpoint (le celle devono cadere sulle
+colonne della griglia) e i due `Swatch` di overlay in Color (rettangoli sovrapposti).
+
+Convertite le **15 schede di Motion**, che sono l'unico posto dove il contenuto cambia — e dove
+il difetto era nato: `scheda VERTICAL(28/40/40/40, gap 32, HUG)` → `testata HORIZONTAL(gap 24)`
+→ `[testi VERTICAL(gap 4) | miniatura]` + `esempi` + i cursori in `ABSOLUTE`. **La miniatura
+entra nel FLUSSO**: è questo a rendere la sovrapposizione impossibile, non un numero più
+prudente. Sono caduti da soli due ritmi arbitrari — il distacco fra sottotitolo ed esempio
+andava da 10 a 58px, il padding inferiore da 32 a 144 — e l'altezza della scheda è ora
+**derivata** invece che dichiarata.
+
+> **`layoutPositioning = 'ABSOLUTE'` impostato DOPO che il genitore è diventato auto-layout
+> perde la posizione del figlio.** Il cursore della scheda di controllo è finito a `x = 40`:
+> la conversione impila i figli, e dichiararli assoluti dopo li lascia dove l'impilamento li ha
+> messi. Si cattura `x`/`y` **prima**, si converte, e si riscrive la posizione **spostata del
+> delta del contenuto** — i cursori puntano a qualcosa dentro il viewport e devono seguirlo.
+
+> ⚠ **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIANDO.** I primi wrapper hanno
+> schiacciato una scheda a 300px (un viewport da 390 dentro un `esempi` rimasto a 100). Il
+> ritaglio è la trappola già scritta qui per le righe di `home`: ogni frame creato in questo
+> file va dichiarato `clipsContent = false` e portato a `HUG` sui due assi.
