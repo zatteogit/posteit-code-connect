@@ -1793,3 +1793,32 @@ auto-layout **si sommano**: dove il kit li fa collassare si scrive `max(a,b)`, n
 > dell'utente**, che l'aveva tolta perché il campione era un doppione. Ricostruendo ho disfatto
 > una scelta, e la diagnosi «scrittura persa» me l'ha resa invisibile: *un'ipotesi che spiega la
 > sparizione non è una ragione per annullarla.* Il costo di chiedere era una riga.
+
+### §20-bis — Ricontrollo dei sei, e il sommario che ripeteva la parola contestata
+
+Ri-letta la REST a fine giro: **475 commenti, 362 radici, 75 aperte**, e su Foundations ne
+restano **quattro**, su tre nodi — esattamente i quattro che avevo lavorato senza chiuderli.
+Le altre due (il viola, il `focus` fuori scala) **non sono più nell'elenco delle aperte**: i
+loro nodi sono stati cancellati e i thread risolti. Quindi «sei lavorati» e «quattro aperti»
+sono lo stesso insieme visto in due momenti, non due conti in disaccordo.
+
+| commento | nodo | stato verificato nel file |
+|---|---|---|
+| «avvicinare queste label» | `15824:14` Radius | badge `RESPONSIVE` a **HUG**, x 381 e 419 dentro `Contenuto` (era spinto a ~1100) |
+| «avvicinare» | `15824:15` Stroke | idem, x 621 |
+| «se questi non sono responsive perché sono nella sezione *utility responsive*?» | `15824:13` Spacing | blocco rinominato **`Utility`**, role-label `Costanti · lo stesso valore a ogni banda` prima dei sette |
+| «fai un check che siano gli unici usati… mediazione padding+margin ⇄ padding+gap» | `15824:13` Spacing | censimento dei consumatori scritto in `15749:116`, con la mediazione dichiarata |
+
+> **Rinominare il blocco e lasciare il sommario è correggere l'esempio e non la categoria.** Il
+> cappello della sezione diceva ancora *«…e utility responsive»* — cioè **la parola esatta del
+> commento**, e la prima riga che si legge aprendo la sezione. Chi riapre il thread la trova lì
+> e conclude, giustamente, che non è stato fatto niente. Corretto in `Scala primitiva, token
+> semantici (padding · gap · margin) e **utility**.`; il conteggio che segue («7 costanti e 34
+> rampe») porta già la distinzione. *Quando un commento contesta un NOME, il censimento da fare
+> è di tutte le occorrenze di quel nome nella sezione, non del nodo su cui è appuntato il pin.*
+
+**Fuori Foundations, e fuori dalla richiesta**: nella stessa lettura sono comparse **tre radici
+nuove del 26/08 su «Pagine di esempio»** (`12603:27577`, `12634:52209`, `14272:107472` — *«mi
+sembra ci siano ancora problemi»*, *«sborda ancora»*, *«qui non manca qualcosa?»*, più *«icona
+ancora sbagliata»*) e **due su Action** (`15831:1441` bottoni su fondo scuro, `15831:1455` icone
+da togliere). Non toccate: sono di un altro perimetro.
