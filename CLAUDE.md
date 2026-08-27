@@ -7031,3 +7031,66 @@ ricucire, con le guardie su totale, copertura e duplicati. ⚠ Quel file **descr
 non era mai stato scritto**: la cartella `grezzo/parti/` era vuota e il dump non aveva il taglio.
 *Uno strumento di supporto che documenta un meccanismo assente è una promessa che nessuno
 verifica finché non costa una diagnosi.*
+
+## `milano-cortina` chiusa (27/08) — lo stesso +26 composto da pezzi diversi
+
+Trentatreesima schermata: **1765 · 1167 · 1366 · 1366**, il kit al pixel; diff a blocchi 8×8
+**16,53 / 11,34 / 14,14 / 11,21 % → 6,92 / 5,14 / 6,00 / 5,25 %**; base 555.652,8827 →
+**555.600,8827**, cioè **−52 esatti**, tutto e solo questa schermata. Dettaglio in
+[`scratchpad/schermata-milano-cortina.md`](scratchpad/schermata-milano-cortina.md).
+Passo 0: 68 commenti aperti sul file, **nessuno** su questa schermata (i 12 pin recenti
+proiettati cadono altrove).
+
+`main` era giusto a tutte e quattro le bande: **il delta stava tutto nel piede**, e
+`Footer-MiCo` ha **un consumatore solo** — verificato camminando i 200 frame, non con
+`getInstancesAsync`.
+
+> **Lo stesso +26 su due bande non è lo stesso difetto.** A xs veniva da `10 − 2 + 18`
+> (intestazione 30 invece di 20, gap 14 invece di 16, padding-bottom 18 invece di 0); a sm da
+> `10 + 26 − 10` (intestazione, `social-bar` che non azzera il padding con `p-sm-0`, gap 14
+> invece di 24). Cercare *un* difetto da 26 non lo avrebbe trovato, e correggere solo la banda
+> che avevo in mano avrebbe lasciato l'altra sbagliata **con lo stesso numero**.
+
+> **L'intestazione di colonna vestiva `component/button/label/xs`** (14/**30**) dove il kit dà
+> `.h6` **14/20 ls 0,17** (`core.css:332`, `:284`) — e lo stile giusto,
+> `component/footer/column-heading`, **esisteva già con l'ancora in descrizione e zero
+> consumatori**. È il terzo caso identico dopo la voce di fedbar (09/08) e la barra slim di
+> `.navbar-object` (13/08): *comporre con la famiglia sbagliata non si vede nella struttura, si
+> vede nel corpo del testo* — qui nell'interlinea, e solo dove la colonna non è la più alta.
+
+> **A md le tre colonne di link erano `FIXED 468` con dentro 382 · 408 · 382.** Il numero
+> giusto **dichiarato**, non derivato: l'alibi perfetto, per la terza volta in questo progetto
+> (blocco 2 di `landing`, riga di `card-picture`, ora il piede). Con le spaziature del kit —
+> `padding-top` 24 (gli 8 di `mt-2` più i 16 di `margin-top` dell'`h3`), gap 8 sotto
+> l'intestazione, **32** fra una lista e l'intestazione successiva (i margini 32 e 16 che
+> collassano), `padding-bottom` 32 — e le colonne a `HUG`, escono **432 · 468 · 456 · 348**, il
+> kit alla cifra, e la riga *deriva* 468.
+
+> **Una voce di lista è 14/22 in una line box da 24, e il difetto compare solo quando il testo
+> va a capo.** L'`a` del piede è 14/22 (`core.css:12585`) dentro un `li` **16/24** con
+> `padding: 6px 0`: **un elemento inline non accorcia la riga del blocco che lo contiene**.
+> Figma usava `body/small/regular` (14/20) con padding 8/8 — su una voce a una riga i due
+> modelli danno **lo stesso 36**, su quella a due righe **56 contro 60**. Creato
+> `component/footer/link` = 14/**24** ls 0, con la ragione dell'interlinea in descrizione,
+> altrimenti il primo che la «corregge» a 22 rompe di nuovo le voci lunghe.
+
+> ⚠ **Scritto sul main, il NOME propaga e la VERNICE no.** Il badge Milano Cortina era un
+> segnaposto grigio; l'asset era già nella page `Asset` (cascata chiusa al secondo gradino).
+> Dopo la correzione sul main il nodo si chiamava già `logo-milano-cortina-2026 …` e dipingeva
+> ancora grigio: le quattro istanze di pagina portavano un **override `fills`**. Il render lo
+> ha detto senza equivoci — diff a blocchi **identico alla cifra** prima e dopo. *Quando una
+> correzione sul main non muove un pixel, il sospettato non è la propagazione: è l'override.*
+
+**Fatti del kit da non ri-derivare**: `h6, .h6` = 14/20 ls 0,17 peso 600, `margin: 16px 0 8px`;
+`ul.social-bar` ha `padding: 10px 0` (`core.css:11531`), che `pt-3` porta a 16/10 e `p-sm-0`
+azzera; `.social-bar-container` ha `margin-bottom` **16 a xs** e **24 da sm**; la nota
+dell'hero è `<p class="fs-extrasmall … mt-1 mt-sm-2">` con margini **4/8 a xs** e **8/8 da sm**
+(`content-hero-00.html:67`) — in Figma era `padding [16, 0]`, stesso totale e distribuzione
+sbagliata, corretta a 8/8 sulle cinque varianti da sm di `.building-blocks/hero-slide` **ad
+altezza invariata**.
+
+⚠ **Aperta, con la misura**: la nota dell'hero **a xs**. Il kit dà cella **36** con i margini
+4/8 che **escono** (a xs la `col-sm-12` non galleggia), Figma dà `nota-wrap` **56** con
+`padding [20,0]` — e la colonna di testo dell'hero è `height: 310` **dichiarata dal kit**,
+quindi la differenza non muove la pagina e il diff non la illumina. Va misurata insieme al
+resto della colonna xs.

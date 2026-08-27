@@ -17,7 +17,7 @@ hub-scheda	sm	768	3314.5
 landing	sm	768	7520
 premium	sm	768	7786
 posteid	sm	768	1490.2
-milano-cortina	sm	768	1193
+milano-cortina	sm	768	1167
 index · MyPoste (area clienti)	sm	768	4598.6401
 profilo · Il tuo profilo	sm	768	2005
 bacheca · Bacheca	sm	768	1177.64

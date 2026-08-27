@@ -40,6 +40,7 @@ CHIUSE = {
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
     'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
     'a02', 'a03', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
+    'milano-cortina',
 }
 # La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
 # queste 17 pagine: il delta corrente va da Sigma16 a Sigma1536, quindi non
@@ -157,6 +158,16 @@ CHIUSE -= RIAPERTE_NUMERI
 # a xs, il `ms-2` del media object, e l'asset sbagliato dietro `cards-picture-01b`.
 # A xs il 44 % dei blocchi accesi e' UNA fotografia (rasterizzazione, allineata a
 # dx0/dy0): al netto di quella la schermata sta al 7,4 %.
+# `milano-cortina` chiusa il 27/08: Sigma 52 -> 0 (1765 · 1167 · 1366 · 1366, il kit al
+# pixel) e cancello visivo ESEGUITO alle quattro bande, 16,53/11,34/14,14/11,21 % ->
+# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel piede — `Footer-MiCo`, che ha un
+# consumatore solo — e valeva +26 a xs e sm con pezzi DIVERSI: l'intestazione di colonna
+# vestiva `component/button/label/xs` (14/30) invece di `component/footer/column-heading`
+# (14/20, che esisteva e non usava nessuno), la `social-bar` non azzerava il padding a sm
+# (`p-sm-0`), e il gap col marchio era 14 dove il kit da' 16 a xs e 24 da sm. A md le tre
+# colonne di link erano FIXED 468 con dentro 382/408/382: il numero giusto DICHIARATO, non
+# derivato. E il badge Milano Cortina era un segnaposto grigio con un override `fills`
+# sulle istanze di pagina, che ha fatto sembrare inefficace la correzione sul main.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'posteid', 'cerca-risultati-luoghi', 'cerca-spedizioni',
