@@ -9851,6 +9851,82 @@ cartiglio**, col titolo come TEXT nudo Semi Bold 24 `#000000`.
 > testo da 16px, mentre `#1a1c1e` rende 16,0. *Fra due valori in disaccordo, il più recente
 > è un indizio di intenzione, non una prova di correttezza: la prova è la misura.*
 
-Pronta e **non eseguita** perché tocca la stessa scala: `_Status`
-(«UI LIBRARY - POSTE.IT», Bold 12 / lh 18 / `#0047bb`, 11 nodi su due page) è l'unica
-popolazione uniforme in ruolo, metrica e colore.
+## L'arredo unificato: quattro generazioni su una (27/08)
+
+Direttiva dell'utente — *«uniformiamo come possibile»*. Le quattro generazioni di arredo
+delle page di libreria convergono sulla più curata, **Foundations**, e ciò che restava di
+divergente è tokenizzato. Esito: **nove page su dieci a ZERO** (nessun TEXT sciolto senza
+stile, nessun colore letterale); Foundations resta a 53, tutti **dichiarati** — 47 sono la
+UI *simulata* dentro le schede Motion, 4 i campioni dei tagli di Inter, 1 il campione «Aa»
+di un colore. Dettaglio in
+[`scratchpad/arredo-documentazione.md`](scratchpad/arredo-documentazione.md).
+
+**Cancello**: le quattro parti del dump identiche **riga per riga** al baseline dopo ognuno
+degli otto passi — FNV `ccec9be` · `a7a84647` · `1fca469c` · `bbd1dd61`, **555 630,4052**.
+
+> **Un text style di Figma NON porta il fill, e questa è la ragione per cui una passata di
+> stili non chiude un difetto di colore.** I 61 titoli di cartiglio avevano lo stile giusto
+> e il colore ancora letterale, e il censimento «senza stile» diceva zero. Nel file
+> **nessuna** delle 24 variabili di colore della corsia doc è consumata da uno stile: tutti
+> e ~1.500 i legami sono **sul nodo**. Le due domande — «che metriche ha?» e «da dove viene
+> il colore?» — hanno due carrier diversi e vanno contate separate.
+
+> **La generazione di riferimento non è la più recente: è la più curata — e anche lei aveva
+> un difetto di tier.** Foundations vestiva il proprio timbro, titolo e sottotitolo con
+> `body/extrasmall/bold`, `heading/large` e `body/medium/regular`, cioè **stili DI
+> PRODOTTO**: l'arredo cavalcava la rampa del kit, quindi una correzione tipografica al
+> prodotto muoveva la documentazione e viceversa. Le metriche erano giuste, il carrier no.
+
+**Scala dei quasi-neri: sei valori → tre.** `ink/strong` #1a1c1e · `ink/muted` #595959 ·
+`ink/faint` #6e6e6e, coi dieci ruoli di testo che ci aliasano sopra (1.300 nodi).
+`#000000` non era una scelta (il default di Figma; `#000` compare **una volta** in tutto
+`core.css`, come fondo di un segnaposto); `#1f1f1f` e `#333333` erano a un gradino da
+`#1a1c1e`. E **`#737373` — il valore della generazione più recente — non è stato adottato**:
+su `#f2f8ff` rende **4,39**, sotto il 4,5 che SC 1.4.3 chiede a 16px. *Fra due valori in
+disaccordo, il più recente è un indizio di intenzione, non una prova di correttezza.*
+
+**Il tier è un vocabolario con DUE presentazioni.** `tier/<public|internal|example>/{surface,
+border,pill,label}` per il **cartiglio** (74 blocchi su Card, Containment, Action, Section —
+il colore codifica il livello); `tier/lane/*` per la **corsia** (Data display, Feedback —
+neutra, il livello lo dice l'etichetta). I due token vecchi si chiamavano `tier/surface` e
+`tier/border-color`: dicevano «tier» senza dire *quale presentazione*, ed è per questo che
+nessuno si era accorto che le due famiglie non parlavano della stessa cosa. Le tre
+divergenze note si sono chiuse **per costruzione**, legando i token del livello.
+
+> **Un invariante verificato sull'esistente è ciò che permette di COSTRUIRE senza
+> indovinare.** «L'etichetta della pill è derivabile dal nome del set» (`.atom/*` → ATOM,
+> `.building-blocks/*` → BUILDING BLOCK, senza punto → COMPONENTE) regge su **61 cartigli su
+> 61**: da lì i 13 blocchi della generazione vecchia di Section sono stati ricostruiti col
+> cartiglio senza scegliere niente a mano — e l'invariante ha anche trovato **due
+> mal-etichettati**, due `.atom/*` che nel nome del blocco si dichiaravano COMPONENTE.
+
+> **Un selettore per PREFISSO di contenitore si mangia l'intestazione di page.** Su Asset il
+> contenitore delle sezioni è `Asset / <nome>` e quello della testata è `Asset / Intestazione`:
+> `/^Asset \//` li prende tutti e due, e il titolo di page è stato declassato a titolo di
+> sezione. Non fallisce — il conteggio esce 7 dove le sezioni sono 6, ed è quell'uno di troppo
+> il solo segnale.
+
+> **L'hue che porta informazione non si collassa.** Le 13 tinte d'accento ad hoc di
+> Foundations sono diventate **quattro** ruoli (`accent/info` #0f52e0, `warning` #994000,
+> `success` #2e7d45, `notice` #bd268b), non uno: nelle tavole il colore *è* la tassonomia —
+> verde BODY contro blu HEADING, magenta GAP contro blu MARGIN/PADDING. Si collassano i sette
+> blu che dicono la stessa cosa, non i quattro ruoli che dicono cose diverse.
+
+> **Il discriminante fra arredo e contenuto simulato è «porta uno stile».** La passata sui
+> colori di Foundations ha legato solo i nodi già stilati (263), lasciando intatti i 57
+> senza stile — che sono la UI simulata delle schede Motion, materiale che *imita il
+> prodotto* e non deve indossare gli stili della documentazione. Un predicato sul valore del
+> colore li avrebbe presi tutti.
+
+**Altre unificazioni dello stesso giro**: titolo di page **28 · 32 · 40 → 28**; sottotitolo
+di sezione **16 · 15 → 16**; didascalia di scheda su Asset **12 · 14 → 12**; titolo di
+sezione **28 → 24**, che è la metrica di Foundations, Layout e Feedback e restituisce la
+gerarchia (page 28 > sezione 24); e un timbro che diceva **«LIBRERIA UI - POSTE.IT»** dove
+gli altri diciannove dicono «UI LIBRARY - POSTE.IT».
+
+⚠ **Restano due cose, e non sono arredo.** Le schede Motion vestono ancora `heading/small`
+— stile di prodotto — sul titolo; e la UI simulata usa dieci grigi diversi: unificarla
+vorrebbe dire decidere se la simulazione debba usare i colori del kit o restare una scala
+di grigi neutra. La presentazione **a corsia** e quella **a cartiglio** restano due:
+unificarle è una scelta di layout, non di colore, e ora costa una riga perché il
+vocabolario è comune.
