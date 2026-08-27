@@ -99,3 +99,13 @@ cifra — **555.630,4052 prima e dopo**.
 
 Più i **46** thread aperti del 2024-2025 il cui nodo non risolve più (`getNodeByIdAsync → null`):
 pin su nodi cancellati o rifatti. «Aperto» lì non vuol dire azionabile.
+
+
+## Terzo giro (27/08 sera) — i due commenti nuovi
+
+| commento | esito |
+|---|---|
+| **questo dovrebbe essere bianco** (`b01 — xs`) | vero. Il kit dà `mode-dark` a `#content-abstract` di `b01` e `menu`, e `.mode-dark .btn-default` rende **#FFFFFF** (misurato `rgb(255,255,255)` a 414 e 1334; `b03`, che è `mode-light`, dà `rgb(26,28,30)`). Otto istanze portavano un **legame proprio** verso `interaction/label-on-fill` / `icon-on-fill` — i token del bottone **pieno**, giusti su `b02` che usa `.btn-primary`, sbagliati su un `.btn-default` trasparente. Riallineate alla main (`Theme/text`). Render: testo bianco alle righe **513..527 su entrambi i lati**. |
+| **disallineato** (`b01 — md`, pin sulla sottolineatura di «Pacchi») | **è così anche nel kit.** Sottolineature alle righe 167 e 168 **in entrambi**; glifi entro 1px su tutti e sette i gruppi. È il `vertical-align: middle` del trim-B: il `<li>` passa da 24 a 25,19 e lo span da y 149 a 150,19. ⚠ In Figma quel 25,19 nasce dalla scatola del TEXT con `maxLines: 1`, cioè da un meccanismo **diverso**: coincidenza dichiarata nella descrizione. Decisione rimandata all'utente — allinearlo sarebbe una scelta contro il kit. |
+
+**Cancello**: quattro somme di parte identiche — **555.630,4052**.

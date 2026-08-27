@@ -9547,3 +9547,51 @@ istanze seguono (verificato su 36); ma **`clone()` di una variante perde i
 nodo**, non per posizione — un percorso di indici sbaglia bersaglio e l'errore che ne esce
 (*«Cannot attach 'TEXT' component property reference on a node that does not accept references
 of that type»*) non nomina la causa.
+
+## I token del bottone PIENO su un bottone trasparente (27/08, `b01` e `menu`)
+
+Commento: «questo dovrebbe essere bianco», sulla CTA dell'hero di `b01`. Il kit dà
+`#content-abstract` di `b01` (e di `menu`, che *è* `b01`) la classe **`mode-dark`**, e
+`.mode-dark .btn-default` rende **`#ffffff`** — il **caso 3** dei tre di `.btn-default`
+(`core.css:10057-10085`). Misurato: `rgb(255,255,255)` su `b01` e `menu` a 414 e 1334, contro
+`rgb(26,28,30)` su `b03`, che è `mode-light`.
+
+La main di `button/text/on-intro` lega già **`Theme/text`** (#1A1C1E chiaro / **#FFFFFF** scuro) e
+`hero/intro` ha già il pin `Theme = dark`. A rendere blu erano **8 istanze** (4 bande × 2 pagine)
+con un **legame proprio** verso `interaction/label-on-fill` e `interaction/icon-on-fill`, che in
+`dark` valgono #0047BB.
+
+> **Sono i token del bottone PIENO, e su `b02` sono giusti.** `b02` è l'altra Concept B
+> `mode-dark` e lì il kit usa davvero `.btn-primary`: fondo bianco, etichetta blu, `rgb(0,71,187)`
+> — cioè esattamente quei due token. Qualcuno ha copiato la coppia del pieno su un bottone
+> **trasparente**. *Un token può essere giusto sul fratello e sbagliato qui: il discriminante non
+> è il tema, è se il bottone ha un fondo.*
+
+> ⚠ **E la descrizione del set diceva «il caso 3 non è modellato in Figma» — falso, ed è
+> probabilmente ciò che ha portato a cercare il bianco fra i token `on-fill`.** Il caso 3 *è*
+> modellato: è il modo `dark` della collection `Theme`, nessuna variante nuova. Riscritta.
+> *Una nota sbagliata in una descrizione non resta ferma: qualcuno la usa.*
+
+Terza volta che un **legame d'istanza divergente** produce un difetto: non compare in
+`overrides`, si vede solo confrontando l'**id della variabile** fra istanza e main.
+
+## Uno scalino di 1px che è del kit (27/08, il breadcrumb di `b01 — md`)
+
+Commento: «disallineato», col pin **sulla sottolineatura di «Pacchi»**. Campionati i due render
+a scala 1: sottolineatura di «Home privati» alla riga **167 in entrambi**, quella di «Pacchi»
+alla **168 in entrambi**; gruppi orizzontali dei glifi entro **1px** su tutti e sette.
+
+La causa nel kit è il **trim-B**: `-md-trim-b` dà allo `<span>` di mezzo `display: inline-block;
+vertical-align: middle`, e un inline-block alto 24 dentro una line box da 24 si posa **1,19px più
+in basso** — il `<li>` sale da 24 a **25,19** e lo span da `y 149` a `y 150,19`. Le tre voci del
+kit stanno a 152 (la prima è `inline`, quindi la sua scatola è il glifo) · **150,19** · 149; in
+Figma 149 · **150,19** · 149.
+
+> ⚠ **Stesso numero, causa diversa: è una coincidenza, e va dichiarata.** In Figma il 25,19 nasce
+> dalla scatola del TEXT con `maxLines: 1`, non da un `vertical-align`. Per la regola già scritta
+> qui — *un modello che rende il numero giusto per una coincidenza non è verificato, è non ancora
+> smentito* — la coincidenza sta ora nella descrizione del set invece di passare per modello.
+
+> **Quando la misura dice che il difetto è del kit, la decisione torna a chi possiede il
+> sistema.** Allinearlo sarebbe una scelta *contro* il kit: si riporta il numero e si chiede,
+> non si corregge d'ufficio.
