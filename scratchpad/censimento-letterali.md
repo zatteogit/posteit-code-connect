@@ -115,3 +115,66 @@ quattro diagnosi sbagliate (`a01`, `Card/picture/stretch`, `Card/bg/config-01`,
 4. **Le spaziature** → per famiglia, dentro il giro di quella famiglia. 2646 nodi non sono una
    passata: sono il lavoro di fondo di tutta la fase.
 5. **I morsetti delle tabelle** → non correggerli, **scriverli** nella descrizione dei due set.
+
+---
+
+## Eseguito il 27/08: i due colori senza token, e uno dei due non era un buco
+
+Localizzati i nodi prima di decidere — ed è servito, perché ha diviso in due una lista che
+sembrava omogenea.
+
+### `1a1c1f` (59) e `b9ccec` (52) sono il CARTIGLIO, non i componenti
+
+I 59 nodi `1a1c1f` sono TEXT chiamati come il componente, tutti sullo stesso percorso —
+`blocco — COMPONENTE · X > Frame 1 > testata` — e i 52 `b9ccec` sono il `filo` colorato e lo
+stroke degli stessi blocchi. **Nessuno dei due sta dentro un componente**: sono l'intestazione
+del cartiglio di documentazione, ripetuta a mano su ogni blocco di Card, Containment e Action.
+
+Quindi non è un difetto di resa: è la **corsia `.Documentation` che si ferma a Foundations**,
+vista dal lato del colore. Va nella passata dell'arredo, non in quella dei componenti.
+
+### `ff0000` — buco vero, chiuso
+
+Due ELLIPSE `icon-alert` dentro `header`, **9,6 × 9,6**: `0.6rem` esatti, cioè il kit al
+centesimo. Il kit lo scrive a `core.css:7935` come **`background-color: red`** — la *parola
+chiave CSS*, non un colore di palette; è l'unica occorrenza in tutto `core.css`, ed è per
+questo che nessuna ricerca per esadecimale lo trovava.
+
+Creati, con l'ancora in descrizione:
+- `.Primitives::color/red/notification` = `#FF0000`, **fuori dalla rampa** e nominato per
+  ruolo invece che per gradino — il precedente in questo stesso file è `color/orange/focus`,
+  che sta lì per la stessa ragione. La rampa dei rossi del design system è
+  `color/red/40 = #ba1b1b`, che è un altro colore e un altro ruolo;
+- `Semantic::color/feedback/background/notification`, alias del primo, con scritto che il
+  bordo 1px del pallino **non gli appartiene**: lo dà il contesto (`#eedc00` in navbar,
+  `#f2f8ff` in fedbar, `core.css:7939-7945`).
+
+Legate le due ellissi. **Zero-render per costruzione**: stesso colore, cambia solo il carrier.
+
+### `047b42` — non era un buco, era un valore sbagliato
+
+Due VECTOR (`success indicator (kit pseudo-element)` in `Password/requirement`,
+`input-state-success` in `.building-blocks/list/file/item`). Il verde di successo del kit è
+**`#006d36`** — dieci occorrenze in `core.css`, di cui tre come `fill:` su SVG (7828, 11396,
+11426), che è esattamente questo caso — e Figma ce l'ha già due volte
+(`color/green/40`, `color/feedback/icon/success`). `#047b42` **non compare nel kit**.
+
+Legati a `color/feedback/icon/success`. ⚠ Questa **cambia il colore reso**: è una correzione
+di fedeltà verso il kit, non un no-op, e va detto.
+
+> **La stessa lista conteneva un buco e un difetto, e li distingue solo la ricerca kit-side.**
+> `ff0000` non c'era come esadecimale ma c'era come parola chiave; `047b42` non c'era affatto.
+> Il controllo che rende leggibile quel «non c'era» è il **positivo**: `#1a1c1e` compare 61
+> volte in `core.css`, quindi la grep funziona e l'assenza è una prova, non un selettore rotto.
+
+### Il cancello
+
+**200 frame su 200, `ok: true` su tutte e quattro le parti, zero stantie, zero sbordi**, e le
+quattro somme di parte **identiche alla cifra** a quelle in repo:
+`167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197` → **555 630,4052**, prima e dopo.
+
+⚠ **Trovato di passaggio, e non toccato**: `scratchpad/ciclo-schermate/figma-altezze.tsv` è
+**vuoto** (0 byte), mentre `grezzo/figma.tsv` e le quattro parti sono fresche di oggi. La
+catena si è fermata fra `unisci_altezze.py` e `monta_altezze.py`. È base derivata del ciclo
+per schermata, quindi si riporta e non si riscrive — ma è esattamente il difetto che il 13/08
+aveva fatto ordinare le 50 schermate su numeri vecchi.
