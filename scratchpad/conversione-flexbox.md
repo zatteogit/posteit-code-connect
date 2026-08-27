@@ -188,6 +188,33 @@ di controllo su `documentale`, `bacheca-messaggio`, `profilo`, `glossario`:
 > «tutti i tratti non inclusi nel layout»: prenderebbe le 38 celle e romperebbe
 > `approfondimento`.*
 
+## Feedback — ventuno nodi, e i residui si separano in due cause
+
+**Ventuno** `wrap` con tratto `OUTSIDE`: sedici bottoni dentro `box-message`
+(141/113×**34** → 143/115×**36**) e **i quattro pannelli** di
+`box-message/default/large`, che sono passati da 585×**216** a 585×**220** — +4,
+cioe' 2 del proprio bordo piu' 2 del bottone che contengono. La `width` non si
+muove perche' il pannello e' `FILL`.
+
+Costo sulle pagine: `form-01 — xs` e `vol-01 — xs` erano scese di 2; riconciliate
+(20 frame, 3.477 tocchi, **0 residui**) sono tornate al baseline. **Somma
+555.624,4053, Δ −6,00** — di nuovo i tre residui e nient'altro.
+
+> **E ora i tre si separano in due cause diverse, misurate.** Interrogati i tratti
+> `OUTSIDE` rimasti dentro ciascuno:
+> · `vol-01 — sm` e `vol-01 — md` ne hanno ancora due ciascuno, e vengono **tutti
+>   da `header` (page Navigation)**: si chiudono quando converti quella.
+> · `scheda-default — lg` ne ha **zero**, e resta comunque a −2. Testata (108) e
+>   piede (597) coincidono con tre altre pagine lg che sono al baseline, quindi il
+>   difetto e' dentro `main` (9850,6). Riconciliato anche sui 186 nodi col gap
+>   legato, ripristinando il legame: **non si muove, quindi non e' stantio.**
+>   Voce aperta a se', non piu' «aspetta Navigation».
+
+> **Un residuo che si comporta come un altro non e' lo stesso residuo.** Per tre
+> giri i tre −2 sono stati trattati come un blocco perche' avevano lo stesso
+> numero; a separarli e' bastato chiedere *da dove viene il tratto* invece di
+> *quanto vale il delta*.
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
