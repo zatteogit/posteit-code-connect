@@ -258,6 +258,23 @@ le altre tre sono identiche alla cifra. Un cambio di motore non rimuove nodi: e'
 una modifica di contenuto su quel frame, non un difetto della conversione. Voce
 aperta, con la misura.
 
+## Overlay — dodici nodi, zero effetto sulle pagine
+
+**Dodici** `wrap` con tratto `OUTSIDE`, tutti bottoni dentro `Modal`:
+93/156×**50** → 95/158×**52**. Somma invariata a **555.628,4053, Δ −2,00**: le
+pagine d'esempio non montano `Modal`, quindi la conversione di questa page non
+poteva costare niente — ed e' quello che il cancello dice.
+
+> ⚠ **`OUTSIDE` + `strokesIncludedInLayout: TRUE` non occupa scatola.** E' una
+> combinazione che compare solo qui — dodici frame `button/default/on-light` che
+> avvolgono i wrap, con un tratto bianco 1px legato a variabile — e la prova e'
+> diretta: prima della correzione huggavano un figlio da 50 e misuravano **50**;
+> dopo huggano un figlio da 52 e misurano **52**, non 54. Quindi il flag conta
+> solo per `INSIDE` (e `CENTER`), e la ricetta di questo file — *`INSIDE` +
+> `strokesIncludedInLayout: true` **e'** il `border-box`* — non ha un gemello
+> speculare dal lato esterno. Chi legge `incl=true` e ne deduce «occupa» sbaglia
+> in un caso su due.
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
