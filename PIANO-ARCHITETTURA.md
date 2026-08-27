@@ -237,3 +237,53 @@ Figma e dalle esigenze reali di designer e sviluppatori.
 Se una soluzione è elegante ma peggiora il lavoro quotidiano, non è la soluzione giusta. Se è
 comoda in Figma ma rompe il rapporto col prodotto reale, non è la soluzione giusta. Se una
 struttura esiste solo per motivi storici e si può migliorare senza regressioni, si migliora.
+
+---
+
+## 23. Aggiunta alla direttiva (27/08): i valori letterali
+
+> **Ho trovato tantissimi valori letterali, non al tier giusto e a volte non legati a nessun
+> token.**
+
+Sono **tre difetti diversi**, e vanno tenuti distinti perché hanno tre correzioni diverse:
+
+| classe | che cos'è | correzione |
+|---|---|---|
+| **letterale con token disponibile** | il valore è scritto a mano e un token con quel valore *e quel ruolo* esiste | legare |
+| **letterale senza token** | nessun token porta quel ruolo | creare il semantico e legare — **mai legare a un token che ha il valore giusto e il ruolo sbagliato**, che è il difetto peggiore perché nessun censimento sui valori lo trova |
+| **legato al tier sbagliato** | il legame c'è, ma punta a un primitivo dove esiste il semantico, o al token di un altro componente | ricablare per **ruolo** |
+
+E una quarta classe che non è un difetto e va dichiarata: **il letterale legittimo**, cioè il
+valore che il kit somma da due elementi diversi e che nessun token può portare da solo (il
+`paddingTop` di `button-group`, 8 del `.btn` più l'utility del consumatore). Lì la
+correzione è **scrivere la somma nella descrizione**, non inventare un token.
+
+### Le trappole già pagate su questa classe (08/08, `TOKEN-LAYOUT.md`)
+
+Da non ri-scoprire, perché ognuna ha prodotto un numero plausibile e sbagliato:
+
+- **`boundVariables` non ha i nomi aggregati.** Il legame sta sotto
+  `topLeftRadius`…`bottomRightRadius` e `strokeTopWeight`…`strokeRightWeight`, **mai** sotto
+  `cornerRadius`/`strokeWeight`. Un censimento che interroga il nome aggregato conta come
+  letterale ogni nodo già legato: **21.390 invece di ~420**.
+- **Si misura l'EFFETTIVO, non il dichiarato.** Figma mette `strokeWeight = 1` di default su
+  ogni frame, `strokes` vuoto compreso: due terzi dei «letterali» non disegnano niente.
+- **La tipografia ha come portatore lo STILE.** Un TEXT con `textStyleId` non è letterale
+  anche se i suoi numeri non sono legati — e viceversa, sovrascrivere una proprietà dopo
+  aver applicato uno stile **butta via l'intero stile** lasciando i valori giusti, che è la
+  firma che nessuna misura di geometria trova.
+- **Le spaziature sì che sono letterali davvero**, e lì `boundVariables` usa il nome proprio,
+  quindi il conteggio regge. Ma **non sono automatizzabili**: `itemSpacing = 16` ha quattro
+  candidati e la scelta dipende dal ruolo. Si fa per famiglia, misurando il kit.
+- **Il tier va misurato al netto della popolazione legittima.** I primitivi legati ai nodi
+  erano 78; 63 stanno solo su Foundations, che i primitivi li documenta di mestiere. Il
+  numero vero è 15.
+
+### Dove vive il letterale conta quanto il letterale
+
+Un valore scritto a mano **in una main** si propaga a ogni istanza: si corregge un tier più
+giù e vale per tutti i consumatori insieme. Lo stesso valore **autorato in pagina** è
+contenuto, e correggerlo sulla pagina lascia il difetto dov'era. Ogni censimento di questa
+classe deve separare i due, con la regola già scritta: *entrando in uno SLOT il contenuto è
+di pagina, entrando in un'ISTANZA torna a essere del main finché non si incontra un altro
+slot.*
