@@ -9505,3 +9505,45 @@ grassetti come range**, il `.btn-container` e la nota legale in corsivo.
 
 ⚠ Difetto del kit trovato di passaggio: `spacer-xs-top-40 spacer-xs-bottom-40` sul
 `.DEM_contenuto` sono **CSS morto** — nessuna regola in tutto il kit, `padding 0` a ogni banda.
+
+## I trim del breadcrumb sono DUE, e la property ne modellava uno (27/08)
+
+Commento: «rendere ellipsis kit secondo proprietà figma». L'asse `trim` di
+`.atom/breadcrumbs-item` era **booleano** e rendeva una troncatura
+(`textTruncation: ENDING` su un `label-clamp`). Il kit ne ha **due**, e tutte e tre le classi
+sono scopate a `li + li:not(:last-child)` — mai la prima voce, mai la corrente:
+
+| | che cosa fa | chiede `data-trim`? |
+|---|---|---|
+| **trim-A** (`-xs-trim-a`, `-sm-trim-a`, `core.css:8946 · 13049 · 13910`) | `a::after { content: "..." }` **appende** tre punti dopo l'etichetta, che resta intera | **no** |
+| **trim-B** (`-md-trim-b`, `core.css:8963 · 13063 · 13924`) | lo `<span>` diventa `inline-block; vertical-align: middle; max-width: 60px; text-overflow: ellipsis` | **sì** |
+
+Asse ora **`false | dots | clamp`**. Chi usa cosa, censito su markup e DOM: `data-trim="trim"`
+sta su **16 pagine**, dove il breadcrumb rende **0×0 sotto 992** e da md vale il B (su `a01` a
+1024 lo span è `max-width 60px`, largo 45,33 e alto 24, e il `<li>` sale a **25,19**; a 1334
+torna `inline` e il `<li>` a 24 — il contenitore fa **34,19 a md** e **33 a lg**);
+**`bacheca-messaggio` non ha `data-trim`** ed è l'unica pagina il cui breadcrumb rende a
+xs/sm, cioè l'unica consumatrice di `dots` (l'`<a>` di mezzo passa da 58,34 a **74,03**, +15,69
+di soli puntini, e lo `<span>` non cambia mai).
+
+> **Ho sostituito il clamp coi puntini, e il cancello ha nominato l'errore prima che lo vedessi
+> io: 15 bande a md, ognuna −1,1875.** È esattamente il `<li>` che passa da 25,19 a 24. **Le due
+> trim non sono alternative, convivono su pagine diverse** — e una property booleana non poteva
+> dirlo, perché costringe a scegliere quale delle due significa `true`.
+
+> ⚠ **CORREZIONE a due note di questo file.** Il censimento del 06/08 diceva «`trim-a` non rende
+> mai»: falso — `a::after` **non chiede** `data-trim` e rende sempre. La nota del 22/08 diceva
+> «nel kit nessuno di questi span porta l'attributo»: vero per `bacheca-messaggio`, **falso per
+> le altre 16**. Erano state scritte guardando *una* pagina.
+
+> **Residuo dichiarato**: Figma rende «...» a **13** dove Chromium ne rende **15,69** — è
+> l'avanzamento del punto in due **build diverse di Inter** (0,286em contro 0,373em): il kit
+> carica il proprio `.ttf` via `@font-face`, Figma usa il suo. Non si corregge senza congelare
+> una scatola, e sta nel nome del nodo.
+
+⚠ Trappola API: **rinominare il valore di un asse variante non cambia gli id**, quindi le
+istanze seguono (verificato su 36); ma **`clone()` di una variante perde i
+`componentPropertyReferences` dei discendenti**, e il ripristino va indicizzato **per nome di
+nodo**, non per posizione — un percorso di indici sbaglia bersaglio e l'errore che ne esce
+(*«Cannot attach 'TEXT' component property reference on a node that does not accept references
+of that type»*) non nomina la causa.
