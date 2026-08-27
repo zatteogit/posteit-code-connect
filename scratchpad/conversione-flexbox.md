@@ -1,0 +1,129 @@
+# La conversione all'auto-layout «CSS Flexbox» (27/08)
+
+Aggiornamento Figma: l'auto-layout diventa flexbox. L'utente converte **una page
+per volta** dall'interfaccia e da' il via; qui si fotografa prima, si misura dopo,
+e si ripara.
+
+## Perche' non posso convertire io
+
+**Il Plugin API non espone nessuna proprieta' di versione dell'auto-layout.**
+Scaricate tutte e 131 le chiavi di un frame auto-layout: niente. Provati
+`layoutVersion`, `flexbox`, `usesFlexbox`, `layoutFlexbox`, `cssFlexbox`,
+`autoLayoutVersion`, `layoutEngine`, `isFlexbox`, `flexboxEnabled` → tutti
+*«no such property … on FRAME node»*; e nel global `figma` niente che contenga
+`flex` o `version`. Quindi non posso ne' convertire **ne' leggere quali frame
+sono gia' convertiti**.
+
+## La fotografia, e perche' le 200 altezze non bastano
+
+E' la lezione piu' ripetuta di questo repo — *un contenitore congelato al totale
+giusto e' l'alibi perfetto* (blocco 2 di `landing`, riga di `card-picture`, piede
+di `milano-cortina`). Un cambio di motore rompe **dentro, a totale invariato**.
+
+- `tools/gate/dump_geometria_nodi.js` — per ogni frame di pagina, camminata
+  completa dei discendenti (che forza il ricalcolo) e, per ogni nodo, la scatola
+  **relativa al frame** al centesimo, ridotta a `n · Σw · Σh · FNV-1a`.
+- `tools/gate/confronta_geometria.py` — dice **quali frame** si sono mossi.
+- Fotografia «prima» in `scratchpad/ciclo-schermate/geometria/prima/`:
+  **200 frame, 85.452 nodi**. Controllo positivo: confrontata con se' stessa,
+  200 identici e 0 mossi.
+
+## Cover, Foundations, Action — il primo giro
+
+Cover e Foundations: niente da notare (utente). **Action ha mosso 42 frame su 50
+nella sola parte 0, tutti in accorciamento, con Δnodi = 0** — non struttura:
+geometria che si e' ristretta.
+
+### La causa: la semantica dello stroke
+
+Prova controllata su una variante di `button/text/default` (scritta, letta,
+**ripristinata**):
+
+| stato | scatola | inchiostro |
+|---|---|---|
+| `OUTSIDE` + `strokesIncludedInLayout: false` (come esce dalla conversione) | **128×50** | 128×50 |
+| `INSIDE` + `strokesIncludedInLayout: true` (la ricetta di questo file) | **130×52** | 130×52 |
+
+Cioe': **prima un tratto `OUTSIDE` non incluso nel layout OCCUPAVA scatola, ora
+no.** La conversione e' semanticamente corretta lato CSS (un tratto esterno e' un
+`outline`, e un `outline` non occupa spazio); a poggiare sul vecchio motore era il
+file. La ricetta gia' scritta qui — *`strokeAlign INSIDE` +
+`strokesIncludedInLayout: true` **e'** il `border-box`* — e' anche quella fedele:
+in CSS `.btn` ha un `border` dentro un documento `border-box` e, huggando in
+altezza, rende `contenuto + padding + bordo`.
+
+**196 `wrap` corretti su Action**, e ogni famiglia e' tornata al valore del kit
+senza scrivere un solo numero:
+
+| famiglia | prima | dopo | kit |
+|---|---|---|---|
+| `button/*` `Size=default` | 50 | **52** | 52 |
+| `button/*` `Size=xs` | 34 | **36** | 36 |
+| `button/icon` | 28 · 50 | **30 · 52** | — |
+| chip (`single`, `multiple`, `button-group/chip`) | 33 | **35** | 35,02 |
+| `link/lever` | 29,25 | **31,25** | 31,25 |
+
+> **Il valore del kit uscito da se' su cinque famiglie insieme e' la prova che la
+> causa era una sola.** `link/lever` da solo basterebbe: il diario dice «portato a
+> **31,25**» e la conversione l'aveva riportato a 29,25.
+
+## La riconciliazione, e la leva che NON va usata
+
+Corretti i main, le istanze in pagina prendono il valore nuovo nei **campi** ma
+non nella **scatola**, e nessuna LETTURA la smuove (misurato su `a04 — xs`: per
+id, senza camminata, 2115; dopo una scrittura di perturbazione **2117**, il kit).
+
+⚠ **Il round-trip `AUTO → FIXED → AUTO` sul sizing e' la leva SBAGLIATA, e ha
+prodotto esattamente il difetto che doveva togliere.** Le due scritture
+consecutive sullo stesso oggetto, dentro un'istanza, **non sono atomiche**: la
+prima passa, la seconda viene scartata **in silenzio**, e la rilettura *nella
+stessa call* conferma il valore che non e' stato scritto. Il nodo resta `FIXED`
+all'altezza **catturata**, che e' quella di un layout a meta' assestamento:
+
+| dove | nodo | rimasto | il kit dice | costo |
+|---|---|---|---|---|
+| `cerca — xs`, `landing`, `home`, `brand`, `scheda-default`, `serv-online-pagamenti` | `picture-wrap` | FIXED **359,03** | 187,99 | +171 a pagina, ×3 su `landing` |
+| `a02 — xs`, `scheda-default — xs` | `Content` | FIXED **24** | 48 (due righe) | −24: la seconda riga sparisce |
+
+Cioe' **in tutte e due le direzioni**: un contenitore piu' grande del contenuto
+(l'alibi) e uno piu' piccolo (che ritaglia una riga di testo).
+
+> **La leva che tiene: perturbare `itemSpacing` di 0,01 e rimetterlo.** Non tocca
+> mai un sizing mode, quindi non puo' congelare niente; e se la seconda scrittura
+> cadesse, il residuo sarebbe 0,01 — dichiarato, non una scatola bloccata. Provata
+> su `login — xs`: 1443 → **1445** (il baseline), `residui: 0`. Su tutte e dieci le
+> parti: **~22.200 tocchi, 0 residui**.
+
+> ⚠ **E si saltano i nodi col gap legato a una variabile: scrivere `itemSpacing`
+> su un frame dentro un'istanza CANCELLA il legame.** Verificato in prova
+> controllata (`VariableID:9197:20990` → `null`). Dove serve comunque, la forma e'
+> **salva l'id → perturba → `setBoundVariable('itemSpacing', variabile)`**.
+
+## Il cancello
+
+**200 altezze contro il baseline pre-conversione: 197 tornate, 3 fuori.**
+
+| frame | baseline | ora | Δ |
+|---|---|---|---|
+| `vol-01 · Vol Accordion — sm` | 1671 | 1669 | −2 |
+| `vol-01 · Vol Accordion — md` | 1713 | 1711 | −2 |
+| `scheda-default · Scheda prodotto — lg` | 10557,60 | 10555,60 | −2 |
+
+I `wrap` ancora `OUTSIDE/false` di quei frame vengono da **`header` (Navigation)** e
+**`box-message/default/medium` (Feedback)** — due page **non ancora convertite**.
+La voce si chiude quando l'utente le converte e si applica li' la stessa ricetta.
+
+> **E la prova che il cambio di motore NON e' di file ma di frame**: `banner — xs`
+> e' a 1008, cioe' al baseline, e contiene l'header. Se il nuovo motore valesse
+> ovunque, il suo `wrap` avrebbe perso 2px come tutti gli altri.
+
+## Ricetta per la prossima page che converti
+
+1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
+   vecchia — una base scritta prima di altre scritture non e' una base;
+2. converti;
+3. censisci i `wrap` con un tratto **`OUTSIDE` + `incl=false`** su quella page e
+   portali a **`INSIDE` + `incl=true`**, verificando che ogni famiglia torni al
+   valore del kit;
+4. `riconcilia_geometria.js` × 10 (leva `itemSpacing`);
+5. cancello: 200 altezze contro `scratchpad/ciclo-schermate/grezzo/parti/`.
