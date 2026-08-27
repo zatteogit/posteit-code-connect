@@ -160,3 +160,64 @@ va a capo meno, e **24 nodi si muovono**.
 Quindi non è una pulizia di morsetti: è una correzione di **fedeltà a xs**, e
 `banner-campagna` è consumata da **otto pagine**, diverse delle quali chiuse. Va fatta dentro
 il ciclo per schermata, dove il delta si verifica contro il kit banda per banda — non qui.
+
+## Quarto giro: 253 → 166, e la differenza fra «residuo» e «modello» (27/08)
+
+| | valore |
+|---|---:|
+| morsetti **non legati** | **166** (136 mordono · 30 inerti) |
+| morsetti **legati** a variabile (carrier responsive sani) | 594 |
+| partenza del giro | 657 |
+
+### Documentati, non rimossi — quattro famiglie in cui il morsetto È il modello
+
+Il valore era già giusto e ancorato: mancava la ragione scritta, che è ciò che distingue un
+modello da una trappola.
+
+| famiglia | morsetto | ancora |
+|---|---|---|
+| `.atom/pagination/item` · `/control` | `minWidth: 32,8` | la voce del kit misura **32,8 × 34,84** (DOM su `carte`, 1334 e 414) |
+| `.atom/steps/item` | `minHeight: 70` su `step-content` | `min-height: 4.375rem`, `core.css:11934` |
+| `pill-showcase` | `minHeight: 270` su `panel-wrap` | `min-height: 270px !important`, `core.css:9578` e `:9601` |
+| `text-area/text-area` | `minHeight` → **151,06** | `rows="6"` + `min-height: 0`, misurato dal DOM |
+
+Le note portano il marcatore **📐 MORSETTO DOCUMENTATO**, così la prossima passata di
+pulizia le riconosce e le salta invece di doverle ri-misurare.
+
+### Rimossi — 87 residui, con il rollback che li ha separati dai portanti
+
+Passata sulle tredici famiglie di Card e poi su tutte le altre page, con la stessa guardia:
+fotografia, rimozione dei soli **inerti**, seconda fotografia, ripristino se qualcosa si
+muove.
+
+`call/default` **18** · `detailed/bg` 13 · `detailed/bg-stretch` 10 · `.building-blocks/details-content` 8 ·
+`picture/mosaic` 7 · `Box-message/frame` 6 · `picture/stretch` 5 · `bg/config-01{,-stretch}` 4+4 ·
+`cosa-ti-serve` 4 · `.atom/list/content-item` 3 · `bg/default` 2 · `picture/mosaic-stretch` 2 ·
+`hero-homepage` 1.
+
+**Nessuna famiglia ha mosso un nodo, e il cancello delle 200 altezze è identico alla cifra** —
+che qui non è scontato: `simple/icon` ha 165 istanze, `picture/default` 220, `picture/stretch`
+66, `call/default` 32. La guardia misura dentro il set; il cancello misura sulle pagine, ed è
+il secondo a rendere sicura la passata.
+
+> **Un morsetto inerte dentro il main può mordere su un'istanza dove il contenuto è diverso.**
+> È la ragione per cui la guardia locale non basta e il cancello non è una formalità: la
+> misura che autorizza la rimozione è quella sulle 200 bande, non quella sulla variante.
+
+> **Su `call/default` la stessa famiglia aveva un residuo e un modello, e a distinguerli è il
+> nodo.** `minHeight: 144` è l'altezza dell'illustrazione: sul segnaposto **morde** ed è il
+> modello; copiato su radice, `wrap` e `row` era inerte, ed era residuo. Un censimento per
+> valore li avrebbe trattati allo stesso modo; uno per nodo li separa.
+
+⚠ E resta un'incoerenza fra fratelli da misurare: la radice di `call/default` porta
+`minHeight: 144` su xs · sm · md e **166** su lg. Il 166 è il `min-height` di `.panel-wrap`
+(`core.css:9303`), che appartiene a un'altra famiglia di card: o il kit lo dà anche a questa,
+o è un valore migrato da un copia-incolla.
+
+### Che cosa resta, e a chi tocca
+
+Dei 166: **21 sono l'arredo sciolto di Foundations** (tela di documentazione, non componenti),
+**32 sono `campaign-slide`** (diagnosi completa, esecuzione dentro il ciclo per schermata
+perché muove otto pagine), **27 sono le quattro famiglie già documentate**. Gli **86 restanti**
+sono su nove famiglie di Card e chiedono una misura kit-side ciascuna: è lavoro per famiglia,
+non una passata.
