@@ -74,13 +74,21 @@ ogni bersaglio è un elemento, mai un contenitore.
 **Cancello del giro**: 200/200 frame, zero sbordi/stantie, quattro somme di parte identiche alla
 cifra — **555.630,4052 prima e dopo**.
 
+## Secondo giro, stesso giorno
+
+| commento | esito |
+|---|---|
+| **sborda ancora** | sbordava **a sm**, non nel video: `col-md-10 col-md-push-1` legata alle gemelle **senza** infisso (`content/col-10` = 596 a sm, `component/main/col-push-1/offset` = 62). Colonna 596 con dentro una `main-pills` FIXED 720 → 124px di sbordo con l'altezza giusta. Ricablate su `content/col-md-10` e `container/col-md-push-1`: **390 · 720 · 779 · 946**, push **0 · 0 · 80 · 97**, zero sbordi, altezze ferme. |
+| **verificare correttezza equalizzazione** | numeri esatti (`minHeight` assente a xs, **312 · 240 · 216** da sm — il `min-height` che `doEqualize` scrive). Difetto **inerte** a xs: card `FILL` in una riga WRAP, che rendeva bene solo perché ogni card sta da sola sulla linea. Portate a `HUG`. |
+| **qui non manca qualcosa?** | non manca niente: il grigio **è** il kit (`//fakeimg.pl/1090x300`, unica occorrenza). ⚠ Il `#DDDDDD` era la tinta del **nostro** generatore locale, non del servizio: scritto nel nome del nodo su tutte e quattro le bande. `.DEM_contenuto` 1573,97 (kit) contro 1574 (Figma), sei `<p>` coi grassetti come range. |
+
+**Cancello dopo il secondo giro**: quattro somme di parte di nuovo identiche —
+167.922,6424 · 130.124,0096 · 129.016,3335 · 128.567,4197 = **555.630,4052**.
+
 ## Restano aperti (proiettati, non ancora lavorati)
 
 | commento | dove cade il pin |
 |---|---|
-| sborda ancora | `hub-scheda — sm`, `content (video youtube)` → `row row-fix` |
-| qui non manca qualcosa? | `bacheca-messaggio — xs`, `SEGNAPOSTO — img //fakeimg.pl/1090x300` |
-| verificare correttezza equalizzazione | `glossario — sm`, `panel-cards-default` → `p` |
 | unificare | ancora non risolve |
 | rendere ellipsis kit secondo proprietà figma | Navigation · `breadcrumbs` |
 | integrare varianti arancioni | Feedback · `Form - Message` |

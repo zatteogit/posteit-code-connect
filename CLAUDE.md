@@ -9451,3 +9451,57 @@ la pagina leggibile, non fa entrare l'asset nel design system.* `SEGNALAZIONE-LI
 colore, due cambi di famiglia e 45 istanze di asset: **zero pixel**. È la direttiva del 19/08 in
 forma di conto — *attenzione alle cose che sfuggono alle misure ma non a una comparazione visiva
 accurata*, e stavolta a nominarle sono stati i commenti dell'utente.
+
+## Un `col-*-md-*` legato al gemello senza infisso sborda a sm (27/08, `hub-scheda`)
+
+Commento: «sborda ancora». Sbordava, e la causa era **a sm**, non nel video su cui cadeva il
+pin. Il markup è `col-md-10 col-md-push-1 col-structure` (`hub-scheda.shtml:107,128,147,166`)
+e **l'infisso `md` non si applica sotto 992**: misurato dal DOM, a 768 la colonna sta a `x=12`
+ed è larga **744** (tutta la riga), da 992 vale `x=110,33 · w=803,33`.
+
+In Figma erano legate le variabili **senza** infisso — `maxWidth` su
+`tech/grid/width/content/col-10` (596 a sm) e `paddingLeft` della riga su
+`component/main/col-push-1/offset` (62 a sm). A sm: colonna **596** con dentro una `main-pills`
+**FIXED 720**, cioè **124px di sbordo con l'altezza giusta**. Ricablate sulle due gemelle per
+modo, che esistevano già con l'ancora in descrizione: **390 · 720 · 779 · 946**, push
+**0 · 0 · 80 · 97**, zero sbordi, altezze ferme (la pillola era già larga 720, usciva e basta).
+
+> ⚠ **`component/main/col-push-1/offset` (0/62/80/97) è un doppione «di comodo» di
+> `container/col-md-push-1` col valore di sm sbagliato, e sta su 118 nodi in 16 schermate.**
+> Non ricablabile in blocco: alcuni consumatori possono essere `col-sm-push-*`, dove il 62 a sm
+> è giusto. Si fa per schermata, leggendo il markup — è la stessa forma della regola già scritta
+> per `col-md-10`: *una classe Bootstrap con l'infisso di breakpoint è un alias per modo*, e il
+> difetto non è mai il numero, è **dove** si applica.
+
+## Un modello che rende il numero giusto per coincidenza non è verificato (27/08, `glossario`)
+
+Commento: «verificare correttezza equalizzazione». I numeri erano già esatti — `minHeight`
+**assente a xs** (dove `doEqualize` è spenta) e **312 · 240 · 216** a sm·md·lg, cioè alla cifra
+il `min-height` che il JS scrive — e il carrier era quello giusto.
+
+Il difetto era **inerte, e a xs**: le quattro card erano `layoutSizingVertical: FILL` dentro una
+riga `HORIZONTAL + WRAP`. Rendevano bene solo perché a 390 ogni card sta **da sola sulla propria
+linea**, quindi «riempi la linea» coincide col naturale. Ma `FILL` lì *dice* «pareggiati coi
+vicini» esattamente dove il kit l'equalizzazione la spegne: due card sulla stessa linea si
+sarebbero pareggiate. Portate a `HUG` — 248 · 176 · 224 · 200 prima e dopo.
+
+> **Un modello che rende il numero giusto per una coincidenza di larghezza non è verificato: è
+> non ancora smentito.** Il rilevatore non è la misura (che torna), è la domanda «questa
+> proprietà che cosa direbbe se la larghezza cambiasse?».
+
+## Il segnaposto era del kit, e il grigio era nostro (27/08, `bacheca-messaggio`)
+
+Commento: «qui non manca qualcosa?», sul rettangolo grigio dentro il contenuto DEM. Non manca
+niente: `bacheca-messaggio.shtml:117` scrive `<img src="//fakeimg.pl/1090x300?font=noto">`, un
+segnaposto servito da un **host esterno** — unica occorrenza in tutto il kit. `.DEM_contenuto`
+misura **1573,97** nel kit a 414 e **1574** in Figma; ci sono tutti e sei i `<p>` **coi
+grassetti come range**, il `.btn-container` e la nota legale in corsivo.
+
+> **Il `#DDDDDD` non veniva da fakeimg.pl: è la tinta del NOSTRO generatore locale**
+> (`tools/gate/eager.mjs`, che intercetta la richiesta perché in container la rete non c'è).
+> Una coincidenza che nessuno aveva scritto da nessuna parte, e che rendeva il nodo
+> indistinguibile da un asset mancante. Ora sta nel nome, con la ragione: la scritta «1090x300»
+> che il servizio stampa dentro è **del servizio**, non del design, e non si riproduce.
+
+⚠ Difetto del kit trovato di passaggio: `spacer-xs-top-40 spacer-xs-bottom-40` sul
+`.DEM_contenuto` sono **CSS morto** — nessuna regola in tutto il kit, `padding 0` a ogni banda.
