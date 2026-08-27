@@ -1,5 +1,18 @@
 # Censimento degli stati nascosti e degli stati d'interazione (20/08)
 
+> ⚠ **RIMISURATO IL 26/08 — tre voci di questo documento sono smentite.** Il giro che le ha
+> trovate, e il join col lato Figma, stanno in
+> [`stati-figma-join.md`](stati-figma-join.md); la sonda che questo censimento chiedeva a
+> §Riproducibilita' ora esiste ed e' `tools/gate/sonda_stati.mjs`.
+>
+> 1. **«`forcePseudoState` basta per `:focus`, non per `:hover`» e' falso**: il forzato muove
+>    il controllo positivo esattamente come il mouse. A fallire col mouse era il controllo,
+>    perche' `.stretched-link::after` gli sta sopra e intercetta il puntatore.
+> 2. **`.fedbar-object` su `:hover` cambia colore** (`#1A1C1E` → `#0047BB`, core.css:8264),
+>    dove la tabella §3.1 dice «nessuna».
+> 3. **`.pi-targetarea` non muove nessuna geometria** su hover/active: solo l'anello di
+>    focus, dove la tabella §3 la elenca fra le voci `GEO`.
+
 **Perché.** Ogni misura di questo progetto — le 196 altezze, il diff a blocchi, le fasce —
 guarda il DOM **come nasce**. Tutto ciò che il kit dichiara ma non rende al primo paint è
 invisibile a tutti e tre i cancelli insieme. I cinque drawer erano in questa classe; questo

@@ -7241,3 +7241,564 @@ larghezze (402 · 744 · 981,98 · 1237); in Figma il frame si chiamava già
 > Avevo letto «due commenti su `myposte-index — sm`» dall'elenco raggruppato: i tre thread
 > condividono il `node_id` del **gruppo di pagina**, che contiene sei schermate. Proiettati,
 > gli altri due sono di `bacheca-messaggio` e di `profilo`.
+
+## Gli stati d'interazione: quattro buchi in un modello quasi completo (26/08)
+
+Richiesta dell'utente: **cercare tutti gli stati del kit (hover ecc.) e implementare quelli
+che in Figma non ci sono.** Il lato kit era gia' censito il 20/08; mancava il join col lato
+Figma. Rapporto in [`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md).
+Cancello: **200 frame, checksum `555.712,8827` identico alla cifra** prima e dopo — uno
+stato nuovo che nasce spento *deve* lasciare fermo ogni pixel, e un delta ≠ 0 sarebbe stato
+la prova di uno stato modellato dentro il flusso invece che sopra.
+
+**Il lato Figma era molto piu' avanti della lista d'attacco del 20/08**: 17 famiglie con
+`Focus Ring`, le quattro `button/*` complete, `Modal`, `Offcanvas` coi due pannelli,
+`.atom/skip-link`, i filetti di scorrimento, `link/lever`, `table/row`, i puntini. Il lavoro
+non era «implementare gli stati» ma trovare i quattro buchi rimasti. Fatti: `State=pressed`
+su `link/default` (+ la sua `hover` era legata a `label/**enabled**`); asse `State` su
+`.atom/carousel-servizio/sm-xs` (`.keybtn`) con l'anello di `.keybtn-wrap::after`; la
+underline di hover su `navbar/object`; **69 anelli di focus su 15 famiglie** focalizzabili
+che non l'avevano.
+
+> **La sonda che un censimento chiede a fine documento va scritta, o il censimento dopo la
+> riscrive diversa.** `tools/gate/sonda_stati.mjs` misura hover/focus/active a N larghezze
+> col protocollo del progetto, e **si rifiuta** (uscita 3) se il controllo positivo non
+> reagisce. Ha subito trovato tre errori nel censimento che la chiedeva.
+
+> **Il nodo che porta la pseudo-classe e il nodo che cambia non sono lo stesso** — in questo
+> kit e' la regola, non l'eccezione: `.keybtn:hover .keybtn-wrap::after`,
+> `.navbar-object:hover span:nth-child(2)::after`. Forzare `:hover` sul nodo *misurato*
+> restituisce «nessuna differenza», che e' un negativo falso e non si smaschera rileggendo
+> il rapporto. Da qui `--su=<antenato>`: con `--su='.keybtn'` lo stesso nodo passa da
+> «NESSUNA DIFFERENZA» a undici proprieta' mosse.
+
+> ⚠ **Correzione: `forcePseudoState` accende `:hover` benissimo.** Il 20/08 avevo scritto il
+> contrario e ci avevo costruito sopra l'obbligo del mouse vero. A non reagire era il
+> **controllo**, perche' `.stretched-link::after` copre la card e intercetta il puntatore:
+> *il negativo era del trasporto, non del meccanismo*. I due non sono ridondanti — il
+> forzato accende l'elemento **che hai chiesto**, il mouse quello **che sta sopra**, e la
+> loro differenza e' un dato. Il forzato e' anche l'unico che funziona **sotto la piega**,
+> dove il mouse misurerebbe un altro elemento senza fallire perche' il protocollo vieta lo
+> scroll.
+
+> **Tre varianti identiche alla cifra sono uno stato dichiarato che non rende niente**, e
+> nessuna lettura presa da sola lo dice. `navbar/object` aveva `enabled|hover|pressed` con
+> gli alberi uguali campo per campo: la `hover` non portava la barra 2px del kit e la
+> `pressed` era **inventata** (`.navbar-object:active` non cambia nulla). Costruita la
+> prima, ritirata la seconda. Stessa firma di `.atom/user` e di `has border`.
+
+> **Una famiglia senza consumatori non produce nessun numero, quindi nessun cancello la
+> guarda.** `navbar/object` ha **0 istanze**, e con lo stato mancante nascondeva anche
+> l'etichetta su `component/button/label/md` (16/**46**) invece di
+> `component/header/slim/label` (16/32, creato il 13/08 *per questa ancora*) e il padding
+> 6/10 assente: scatola 46 dove il kit da' **44**. Corretto nello stesso giro perche' a
+> rischio zero — e la guardia nello script si rifiuta se le istanze non sono 0.
+
+Fatti del kit da non ri-derivare. `.btn.btn-link`: riposo `#0047BB`, hover **`#4270E4`** +
+underline, focus colore *enabled* + underline + anello, active **`#00297A`** — e **l'icona
+non cambia colore in nessuno stato**, quindi `icon/hover` e `icon/pressed` che aliasano il
+primitivo di `icon/enabled` sono **fedeli, non un difetto**. `.keybtn-wrap::after` e' un
+cerchio `opacity: 0` a riposo (non rende, quindi invisibile ai tre cancelli) che su hover
+**e su focus insieme** (core.css:12538 e :12547 dichiarano le due pseudo-classi nella stessa
+regola) diventa `opacity: 1`, bordo `1px #4270E4`, **88** per `.keybtn-large` e **72** per il
+`.keybtn` nudo; ⚠ a riposo resta **64 in entrambe le forme**, perche' le regole di dimensione
+sono su `.keybtn-wrap.keybtn-large::after` e nel markup il modificatore sta sul `.keybtn`,
+**non sul wrap**. `.navbar-object:hover` → barra **2px `#1A1C1E`**, `bottom: 2`, `right: 0`,
+`width: calc(100% - 8px)` (core.css:8556): in Figma un frame `ABSOLUTE` con vincolo
+**STRETCH**, cosi' segue l'etichetta invece di congelare i 44px misurati.
+`.stretched-link` **non chiede una famiglia sua**: e' `.btn.btn-link` piu' un `::after`
+**trasparente** esteso alla card — area di click, non resa.
+
+> **Il ring di focus resta la voce col miglior rapporto copertura/costo**, ed e' un valore
+> solo: `outline: 3px #E47701` su tutto il kit, acceso **solo da tastiera** (ogni selettore
+> e' `:focus:not(.focus-mouse)`, e `.focus-mouse` la mette il JS al `mousedown`,
+> `utilita.js:694-700`). Chi lo misura cliccando non vede niente. In Figma e' un frame
+> `focus-ring` `ABSOLUTE` a `-3/-3`, scatola `+6`, stroke 3 `INSIDE` su
+> `color/accessibility/border/focus`, spento e pilotato da una BOOLEAN.
+> ⚠ `strokesIncludedInLayout` **non si scrive su un frame con `layoutMode: NONE`** — e su un
+> anello serve `false`, che e' gia' il default: la riga era solo rumore, ed e' costata una
+> chiamata.
+
+### Secondo giro, direttiva «ciò che è nel kit, mettilo» (26/08)
+
+Costruito il set **`scrim`** (page Overlay), `tipo = offcanvas | modal`, coi token semantici
+`color/display/overlay/{scrim,backdrop}`. Ritirato lo stato `focus` di `link/default` dopo
+averlo costruito e misurato. Cancello: **199 righe su 200 identiche alla cifra**, e la
+duecentesima è una correzione (sotto).
+
+> **«Quale dei due è il valore» era una domanda mal posta.** Il kit non dichiara un velo
+> ambiguo: ne rende **due** — `#overlay` `#1a1c1e` (core.css:12121, iniettato da
+> `overlayCreate()` su 49 pagine) e `.modal-backdrop` `#000000` (bootstrap.css:5901, 2
+> pagine), stesso `inset: 0` e stesso z-index 1040. La lettura fedele non è scegliere: è
+> modellarli tutti e due e tenere la segnalazione che due veli per lo stesso ruolo sono un
+> difetto **del kit**. In tutti e due l'`opacity: .5` sta sull'ELEMENTO, non nel colore:
+> in Figma nodo a `opacity 0.5` e fill sul colore pieno — si modella il meccanismo.
+
+> ⚠ **La decorazione del testo NON è per variante quando le etichette hanno lo stesso nome
+> di layer.** Figma propaga la modifica di un layer alle varianti sorelle: su `link/default`
+> **una** `setTextStyleIdAsync` su **una** etichetta cambia **tutte e sei** — verificato in
+> call pulita, mentre la lettura in-call dice il contrario. Falliti, in quest'ordine:
+> scrittura sul nodo, sul range, riscrittura dei `characters`, ricostruzione del nodo TEXT da
+> zero, scollegamento dalla property `Label Text`. Il test che chiude la diagnosi è quello
+> **d'ordine** — scrivere le sottolineate per prime e le altre per ultime: se l'ultima
+> scrittura vince per tutte, la condivisione è strutturale. I **legami di fill** invece sono
+> per nodo e funzionano: colore sì, decorazione no.
+
+> **Corollario: `focus` su `link/default` non è rappresentabile**, perché differisce da
+> `enabled` per la sola underline — senza, sarebbe uno stato dichiarato che non rende niente,
+> cioè il difetto trovato su `navbar/object` lo stesso giorno. Costruito e ritirato. Costo
+> dichiarato: la underline di `hover` è andata persa e non si rimette via script (riscriverla
+> la porterebbe su `enabled`, cioè su 50 pagine); si rimette a mano dall'interfaccia, dove la
+> propagazione non scatta.
+
+> **Misurare prima di costruire ha ristretto il lavoro da cinque famiglie a una.** Il `focus`
+> del kit è distinto solo su `.btn-link`: su `.btn-primary`/`.btn-secondary` e su
+> `.btn-default` (Size=default) rende come l'hover, e su `.btn-xs.btn-default` rende come
+> l'enabled (la underline la porta il solo `:hover`, core.css:10287). Lì «hover + Focus Ring»
+> e «enabled + Focus Ring» erano già esatti, e non serviva nessuna variante nuova.
+
+> **E stavo per «correggere» una famiglia sana.** La prima lettura di `button/text/default`
+> diceva `enabled` e `hover` identici: misurava il **nodo variante** invece del `wrap`, che è
+> il nodo che dipinge. Letto il wrap, la famiglia è completa e giusta — bordo `#0047BB` su
+> hover a `Size=default`, underline a `Size=xs`, `border-pressed` su pressed.
+
+> **Il cancello ha corretto una schermata dichiarata chiusa.** `profilo — xs` è passata da
+> 2713 a **2653**, che è **il valore del kit**: non una regressione ma la pagina che arriva
+> sul numero giusto — quindi `profilo` non era a Σ 0 a xs, era **+60**, e la base ne
+> dichiarava un terzo valore ancora (`figma-altezze.json`: 2793). *Un delta inatteso si
+> giudica contro il kit, non contro il baseline: il baseline può essere il difetto.*
+
+### `.atom/carousel-servizio/sm-xs` portata al kit (26/08)
+
+Cancello: **200 frame, delta 0**, e le cinque consumatrici (`home`, `brand`, `myposte-index`,
+`conti`, `carte`) ferme alla cifra. Fatti del kit da non ri-derivare: `.keybtn` rende **144**
+alle quattro bande; composizione `padding-top 4` del `.keybtn` + `[icona + gap + etichetta +
+8]` del wrap, con **icona + gap = 92 costante** — `-large` sposta 16px dal gap all'icona
+(80+12) rispetto alla forma nuda (64+28) e **il totale non cambia**. Etichetta **14/20 peso
+600** (`component/carousel/servizio/label`, che esisteva con l'ancora giusta e non la
+consumava nessuno).
+
+> **Un difetto del main mascherato dalla geometria stantia delle istanze non è innocuo: è una
+> bomba a orologeria.** Il main diceva **168** (etichetta su `component/button/label/xs`,
+> 14/**30**) e le 35 istanze rendevano **144**, cioè il kit. Le cinque pagine combaciavano col
+> kit *mentre il modello sbagliava*, quindi nessun cancello poteva vederlo — e il primo giro di
+> ricalcolo avrebbe aggiunto 24px per voce, fino a 192 per pagina, su cinque pagine chiuse. La
+> prova che la correzione è giusta è **doppia**: il main scende a 144 **e** il cancello resta a
+> delta 0.
+
+> ⚠ **L'asse ha DUE valori, non tre**: la voce di backlog chiedeva «64 · 80 · 108», ma
+> `.keybtn-extralarge` è **CSS morto** (zero occorrenze nel markup delle 50 pagine, già
+> nell'elenco delle regole senza ancora). *Una voce di backlog con dei numeri dentro va
+> ri-censita prima di eseguirla* — terza volta.
+
+> **Con l'`HUG` la forma nuda cambiava il numero di righe**: icona 64 → larghezza 80 →
+> l'etichetta va a capo una volta in più → 164 invece di 144. Nel kit `.keybtn` è
+> `display: block`, quindi la larghezza è quella della **colonna**: la misura del main è solo
+> un riferimento e va fissa.
+
+> **E ho letto male un render, per la terza volta.** L'anello di hover sembrava tagliato e
+> avevo concluso che `resize()` non scalasse l'artwork del badge: falso, i figli erano già a
+> 64. L'anello è ancorato a `top: 0` e sta **dietro** l'icona (`z-index: -1`), quindi il suo
+> arco superiore è coperto dal disco — la resa del kit. *La verifica che discrimina non è
+> guardare meglio: è leggere le misure dei figli.*
+
+### Il join dei VALORI sugli stati: sette famiglie, due sbagliate (26/08)
+
+Il rilevatore delle collisioni prova che nessuno stato e' *vuoto*; non prova che renda la cosa
+giusta. Aperte le famiglie rimaste: **`text-field`/`select`/`text-area`, `carousel-arrow`,
+`pagination/item`, `tab/tab-item`, `table/row` sono corrette**; `list/item` e
+`list/content-item` no. Cancello: **200 frame, delta 0**. Dettaglio in
+[`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md) §5-quater.
+
+> **Il difetto era la regola del CONTENITORE sbagliato.** `.atom/list/content-item` dipingeva
+> su hover un fondo `#f2f8ff` che nel kit esiste — ma appartiene al **drilldown**
+> (`.drilldown-menu-content … li:hover`, core.css:12293), non a `.menu-navigazione`, che e'
+> l'ancora dichiarata della famiglia. Il kit li' da' `#4270E4` + underline e **nessun fondo**
+> (core.css:12432). Il `selected` invece era giusto: anche menu-navigazione ha
+> `li.menu-item-active` con quel fondo.
+
+> **Un fondo di hover sta quasi sempre sull'ANTENATO, e va misurato li'.** Forzando `:hover`
+> sull'`<a>` il fondo non compariva, e la conclusione «Figma inventa» era giusta **per caso**:
+> la prova che regge e' misurare il `<li>` — dove il fondo *non* cambia mentre `li:hover a`
+> cambia colore.
+
+> ⚠ **La propagazione degli stili fra varianti NON e' universale: va provata per famiglia.**
+> Su `link/default` una `setTextStyleIdAsync` su un'etichetta cambiava tutte e sei; su
+> `list/item` — stesso nome di layer, 17 varianti — **non propaga affatto**. La regola che
+> avevo scritto e' piu' stretta di quanto pensassi. Il test e' controllato: una scrittura, una
+> rilettura in call pulita, si conta quante varianti si sono mosse. ⚠ E il predicato va scelto
+> bene: il mio primo contatore diceva «propagato» perche' trovava due varianti sottolineate,
+> e la seconda lo era **da prima**.
+
+> **La underline si porta con uno STILE, e il file ne aveva gia' due, uno per peso** —
+> `component/link/medium-hover` (16/24 Semi Bold) e `component/list/item-link` (16/24
+> Regular). Ogni hover e' stata appaiata alla gemella `default` per leggerne il peso: metriche
+> identiche, zero movimento.
+
+> **`.form-control:focus` NON muove il layout**, contro il mio stesso sospetto: il campo resta
+> **40** col bordo a 2px, perche' e' border-box. L'unico stato del kit che poteva spostare le
+> altezze non le sposta.
+
+> **Due forme di freccia, e campionarne una sola da' un negativo falso.** «`.slick-prev` hover:
+> nessuna differenza» era la freccia dell'**hero** (`::before` 36x36, raggio 48); quella dei
+> caroselli normali (25,19, raggio 16) su hover prende `#4270E4` e `.slick-disabled` `#E2E2E6`.
+
+Fatti del kit da non ri-derivare: `.form-control:focus` = bordo inferiore 1→2px e
+`#909194`→`#0047BB` (`color/neutral/60` → `color/interaction/default/border/enabled`);
+`.table-hover tbody tr:hover` = `#F5F5F7`; `.pagination > li > a:hover` = bianco su `#4270E4`,
+`.active` bianco su `#0047BB`, `:focus` fondo `#EEEEEE`; le voci di `.nav-tabs` sono `#0047BB`
+**attive e non**; `.menu-navigazione … li a` e' **16/24 peso 600** e il `li` ha padding 8/0/8/28.
+⚠ I campi `disabled` e `readonly` hanno **zero occorrenze** nel markup delle 50 pagine.
+
+### Gli stati cablati nel prototipo (26/08)
+
+`setReactionsAsync` sulle varianti, `ON_HOVER` / `ON_PRESS` con `navigation: 'CHANGE_TO'`.
+Il file ne aveva gia' ~48 fatte a mano e **proprio per questo disomogenee** (`button/icon`
+completo, `button/text/*` solo a `Size=xs`, `link/default` una variante su due, e una variante
+di `button/default` col `press` ma senza hover). Aggiunte **36**; su Action la copertura e' ora
+**69 su 69**. Dettaglio in [`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md)
+§5-quinquies.
+
+> **La regola del cablaggio e' quella dell'ancora, applicata al prototipo: il collegamento
+> resta DENTRO il gruppo**, cioe' cambia `State` e nient'altro. Cablati solo `hover` e
+> `pressed`, che sono stati del puntatore; `active`, `selected`, `open`, `disabled` no — nel
+> kit li muove il JS, e legarli a un `ON_CLICK` sarebbe inventare un comportamento.
+
+> ⚠ **`setReactionsAsync` SOSTITUISCE l'intero array**, quindi ogni scrittura deve ricomporre
+> l'esistente. Ma la fusione ingenua — «salta se questa destinazione c'e' gia'» — lascia
+> sopravvivere una destinazione **sbagliata** come secondo trigger: la prima passata ha creato
+> due `ON_HOVER` sulla stessa variante. La guardia che li trova non conta i duplicati, guarda
+> il **gruppo**: una reazione di stato che cambia anche un'altra property e' fuori contratto
+> per costruzione. Cosi' sono emersi due errori preesistenti su
+> `.atom/button-group/chip/single`, dove l'hover di una chip selezionata la mostrava
+> **deselezionata**.
+
+> **`ON_HOVER` e `ON_PRESS` sono trigger «while»**: Figma torna da se' alla variante di
+> partenza all'uscita o al rilascio — cablare il ritorno sarebbe rumore. E **il focus resta
+> fuori**: non esiste un trigger `ON_FOCUS`, quindi la BOOLEAN `Focus Ring` si accende a mano.
+
+## Uno pseudo-elemento invisibile a riposo è uno stato non ancora misurato (26/08)
+
+Rilievo dell'utente: *«mi sembra che ci siano stati anche sulle card e sui carousel»*.
+Misurato: **sulle card aveva ragione — nessuna delle 36 famiglie della page `Card` aveva un
+solo stato** — sui caroselli a metà. Dettaglio in
+[`scratchpad/stati-figma-join.md`](scratchpad/stati-figma-join.md) §7.
+
+> **`.stretched-link::after` non è «area di click, non resa».** Il censimento del 20/08
+> l'aveva archiviato così, e il fatto era giusto: a riposo il pseudo-elemento che copre la
+> card è **trasparente**. Sbagliata era la domanda — descriveva il **riposo** e concludeva
+> sull'**hover**. Misurato in hover, `core.css:9146` gli mette **1px `#4270E4` su tutti e
+> quattro i lati**, cioè un filetto che traccia il perimetro della card; e
+> `a.stretched-link:focus::after` (`:1371`) mette l'anello di focus **attorno alla CARD, non
+> attorno al link**. Su `.panel-cards-service.mode-ctaset` il kit lo ribadisce spegnendo
+> l'anello sui figli e riaccendendolo sull'`::after` (`:1449`).
+
+> **L'insetto dell'overlay dipende dal BORDO del pannello, perché l'`::after` si posiziona
+> sul suo PADDING box.** Pannello bordato → `x=1, y=0, w=W, h=H+1`; pannello senza bordo →
+> `x=0, y=−1, w=W+2, h=H+3`. Due regole con la causa scritta, non un numero per famiglia da
+> ricordare. Consumatori misurati **dal DOM**: `.stretched-link` compare in 5 include, e due
+> non li include nessuna pagina — `service` (myposte-index ×10, raggio 12),
+> `bg/config-01-stretch` (×2), `simple/icon` (brand ×3), `Box-message/rack/payment-card`
+> (conti ×2, carte ×2, **senza bordo**).
+
+> **Quando l'interazione AGGIUNGE un sovrapposto, il carrier è una BOOLEAN, non un asse.**
+> 19 varianti, **38 overlay**, zero varianti nuove: raddoppiare le 12 di `simple/icon` per
+> una presenza sarebbe la macchina di segnaposto già criticata su `button-group`. È lo stesso
+> modello del `Focus Ring` — FRAME `ABSOLUTE`, vincoli `STRETCH`, spento di default — e per
+> questo **non muove un pixel**. Limite dichiarato: una BOOLEAN non si cabla nel prototipo.
+
+> **Un asse che esiste non è un asse completo, e il rilevatore delle collisioni non lo vede.**
+> `.atom/carousel-dot` aveva `state = current | other | **hover**`: l'hover come terzo valore
+> dell'asse dell'**identità**, largo 16. Ma `.slick-dots li button:hover` è `!important` e
+> vale anche sull'attivo **senza toccare la larghezza**, quindi il puntino attivo in hover —
+> largo **28** — non era esprimibile. Le tre varianti erano diverse fra loro alla cifra
+> (nessuna collisione) e l'hover c'era (nessun buco nel join): la domanda che discrimina non
+> è «l'hover esiste?» ma **«per ogni valore dell'identità, esiste il suo hover?»**.
+> Ristrutturato in `state × hover`, 4 varianti; i rename preservano gli id, **236 istanze su
+> 236 sopravvivono**, e la variante rinominata ne aveva 0.
+
+**Quello che invece era già giusto, e che va scritto per non ri-misurarlo**:
+`.atoms/carousel-arrow` è **completa**, compreso il glifo che in hover passa **da blu a
+bianco** (`001b-arrow-forward-m-primary33.svg` → `-neutral100.svg`) — la mia verifica del
+giro prima l'aveva registrato a metà. ⚠ E quell'hover vale **solo per i caroselli ordinari**:
+`#content-abstract-hero .hero-arrows` lo annulla (`core.css:7175`). `.atoms/carousel-b-item`
+è completa perché **l'hover cancella il gradiente di avanzamento**, quindi una sola variante
+copre ogni `completion`. `.slick-autoplay-toggle-button` **non ha hover**: l'`opacity .75 → 1`
+del vendor è già annullata a monte, misurato identico su `self` e `::before` — resta il solo
+anello, e modellare quell'hover sarebbe lo stato vuoto già ritirato su `navbar/object`.
+
+⚠ **Due cose aperte che questo giro ha trovato e non ha chiuso.** I quattro frame di
+`menu · Menu (drilldown aperto)` **sbordano** (contenuto più alto della scatola di
+1525 · 615 · 955 · 700): è la classe che la guardia sullo sbordamento esiste per prendere, e
+il cancello riporta `ok: false` per quello. E la base delle 200 altezze era **stale di 47
+righe** rispetto a `grezzo/figma.tsv` di `6cbe0f6`: rigenerata: nessuna riga mossa appartiene
+alle famiglie toccate qui.
+
+> **Terza volta che ribatto a mano un TSV della macchina e ci metto un errore** (`form-esito-01
+> — md` da 989 a 939,1875). L'ha preso la **guardia sulla somma**, non la rilettura: 557 328,47
+> contro 557 378,2825. Il totale si confronta sempre, anche quando «si vede» che le righe ci
+> sono tutte.
+
+## La tavola di copertura degli stati (27/08) — `scratchpad/copertura-stati.md`
+
+Alla domanda «gli stati ci sono tutti?» non si poteva rispondere con un numero: le due metà
+del censimento esistevano da giorni e non erano mai state **unite**. Fatta la giunzione —
+lato kit (20/08, 422 regole filtrate con la regola dell'ancora) × lato Figma (194 famiglie,
+262 assi variante) — con il **residuo esplicito**: **24 bersagli coperti, 4 residui nominati.**
+
+> **Il predicato che discrimina non è «l'hover esiste?» ma «per ogni valore dell'identità,
+> esiste il suo hover?»** — cioè `X.identità:hover` è una **terza** resa? Misurato su quattro
+> famiglie che ne avevano la firma (`pagination/item`, `tab/tab-item`, `link/lever`,
+> `tab/vertical-item`): **in tutte e quattro `.active` batte `:hover` nella cascata**, le rese
+> sono mutuamente esclusive, e `hover` come valore dello stesso asse è **corretto**. Il
+> puntino era l'eccezione — lì l'hover è `!important` e vale anche sull'attivo. *Un
+> rilevatore strutturale non basta: la stessa forma d'asse è giusta in quattro casi e
+> sbagliata in uno, e a decidere è il kit. Un censimento fatto solo sulla forma avrebbe
+> proposto cinque rifacimenti, quattro dei quali avrebbero peggiorato il file.*
+
+**I due buchi veri, costruiti**: `.atom/top-menu-action` (`.fedbar-object`, 37 pagine —
+`#1A1C1E → #0047BB` su **etichetta e icona**, perché l'svg segue `currentColor`) e
+`.atom/tab/tab-item` (`.nav-tabs > li > a`, `#0047BB → #4270E4`). Nessuna geometria, quindi
+nessun cancello numerico poteva vederli.
+
+> ⚠ **Il predicato sul NOME dell'asse è la trappola, e mi ha fatto scrivere una cosa falsa.**
+> La prima passata cercava `^state=` e ha mancato `.atom/tab/tab-item`, il cui asse si chiama
+> **`tab state`**: ne avevo concluso «non modella l'attivo», e l'attivo c'era. Nel file gli
+> assi si chiamano in **83 modi diversi** (`Checked`, `Selected`, `status`, `tab state`,
+> `toggle-position`, …): si filtra sui **valori**, mai sul nome.
+
+**E il giro ha sciolto geometria stantia su quattro schermate che la base dava per derivate**:
+`serv-online-spedizioni` Σ1216 → **0**, `brand` 297 → **0**, `serv-online-pagamenti` 217 → **0**,
+`milano-cortina` 52 → **0**. Nove righe mosse, −1777,40, tutte **esattamente sul valore del
+kit**; il ciclo passa da **13 schermate aperte a 9**.
+
+> **Un totale che si muove dopo una scrittura che non può muovere pixel è geometria stantia
+> che si scioglie, e va letto contro il KIT, non contro il baseline.** Un'ora prima avevo
+> riportato quelle quattro come «derivate, causa da attribuire»: la causa era che nessuno le
+> aveva più ricalcolate. *Una deriva rispetto al baseline e una scatola non ricalcolata
+> producono lo stesso numero, e si distinguono solo confrontando col kit.*
+
+⚠ Residui nominati (dettaglio in `copertura-stati.md` §3): `.pi-targetarea` — il §3 del 20/08
+la dà `GEO` e il rilievo dello stesso giorno dice «non muove nessuna geometria», e le due
+voci **si contraddicono**; `.building-blocks/list/item` — `first`/`rest` (bordo del `<li>`) e
+`hover` (colore dell'`<a>`) sono ortogonali, quindi «prima voce in hover» non è esprimibile;
+`.atom/list/content-item` e `.atom/menu-navigazione/item` dichiarano **la stessa ancora** e
+solo la prima ha l'hover — doppione da sciogliere, non buco; `.carousel-indicators` è il
+carosello di Bootstrap, da chiudere con la regola dell'ancora.
+
+## `.pi-targetarea`: la contraddizione sciolta, e il token che ha il nome giusto (27/08)
+
+Il §3 del censimento del 20/08 dava `.pi-targetarea` (la navigazione della fedbar, 37 pagine)
+come `GEO`; un rilievo dello **stesso documento** diceva «non muove nessuna geometria: solo
+l'anello di focus». Misurato dal DOM, `self` e `::after`, voce attiva e non: **ha ragione il
+rilievo**. L'hover è `#1A1C1E → #0047BB` e nient'altro.
+
+> **Le proprietà che il §3 chiamava `GEO` sono quelle dell'`::after` di `.active`** —
+> `bottom −2,8`, `height 3`, `left 0`, raggio 8/8/0/0: la sottolineatura della voce corrente,
+> attribuita all'hover. E `background: none; border: none; text-decoration: none`
+> (`core.css:8293-8299`) è dichiarato **identico per la base e per hover/focus**: è un reset,
+> non un cambiamento. *Due voci dello stesso censimento che si contraddicono si sciolgono
+> misurando, e la perdente non è quella scritta peggio: è quella dedotta dai SELETTORI invece
+> che dal reso.*
+
+**Due sospetti aperti dal dump e smentiti dalla misura**, che valgono più della correzione:
+
+- **la quarta variante che «manca» è giusta che manchi.** `.atom/top-menu-item` è
+  `active × state` con **tre** varianti: `active=true, state=hover` non esiste, e il kit dice
+  che è corretto — la voce attiva **non fa hover**, come `pagination`, `nav-tabs` e
+  `link-lever`. Un set incompleto non è per forza un buco.
+- **`active-indicator` non è «acceso su tutte le varianti»**: è `visible: true` in tutte e tre
+  ma governato dall'**opacità** (0 / 0 / 1), e sul reso solo la voce attiva mostra i 74×3.
+  *`visible` e `absoluteRenderBounds` non rispondono alla stessa domanda, e un censimento che
+  legge il primo accusa un meccanismo sano.*
+
+**Il difetto vero era il colore**: `state=hover` dipingeva `#4270E4`, legato a
+`color/interaction/default/label/**hover**`, dove il kit dà `#0047BB`. Rilegato a
+`.../label/enabled`; allineata anche la `y` del chevron (13 → 10), che divergeva dai fratelli.
+
+> **Nella fedbar l'hover PROMUOVE un'etichetta neutra a `#0047BB`; non porta un'etichetta già
+> blu a `#4270E4`.** Vale per `.pi-targetarea` (navigazione) e per `.fedbar-object` (azioni),
+> corretti lo stesso giorno con lo stesso valore. È il contrario della regola generale del kit,
+> e per questo **il token «ovvio» è quello sbagliato**: `label/hover` ha il nome giusto e il
+> valore sbagliato per questa ancora.
+
+Copertura: **25 bersagli coperti, 3 residui**. Cancello 200/200, delta −0,0001.
+
+⚠ **Confine di sessione (direttiva utente, 27/08): un'altra sessione lavora sulle schermate,
+questa si attiene agli STATI.** Il cancello delle 200 altezze si esegue in **sola lettura** —
+niente scritture sotto `scratchpad/ciclo-schermate/`, che è base derivata e appartiene a chi
+possiede il ciclo. Se un giro sugli stati muove delle righe, si riporta il fatto invece di
+aggiornare la base.
+
+## I tre residui chiusi, e due difetti trovati guardando (27/08)
+
+Copertura degli stati: **28 bersagli su 28, zero residui** (`scratchpad/copertura-stati.md`).
+Cancello 200/200 in sola lettura, delta −0,0001.
+
+> **Un caso «non esprimibile» va misurato prima di costruirlo.** Su
+> `.building-blocks/list/item`, `first`/`rest` (bordo del `<li>`) e `hover` (colore
+> dell'`<a>`) stanno su nodi diversi, quindi «prima voce in hover» sembrava mancante.
+> Misurato: **l'hover rende identico su `first` e su `rest`**, e nessuno dei due `li` cambia.
+> La combinazione non ha una resa propria — nessuna variante da costruire. *La firma
+> strutturale di un buco non è il buco.*
+
+> **Due regole di hover su nodi diversi si compongono, e misurarne una sola dà il risultato
+> sbagliato.** Nel menu di navigazione `li:hover a` (`core.css:12392`) porta il solo colore e
+> vale **anche sull'attiva**; `li:not(.menu-item-active) a:hover` (`:12432`) aggiunge la
+> underline e la esclude. Forzando la pseudo-classe su un nodo solo se ne vede una — il CDP
+> non la propaga agli antenati. Composte: non attiva → `#4270E4` + underline; **attiva →
+> `#4270E4` senza underline**, cioè una terza resa. `.atom/menu-navigazione/item` è passata a
+> `state = default|active` × **`hover = no|yes`** — le «4 varianti» che la sua stessa
+> descrizione prometteva.
+
+> **Il doppione erano due cose diverse, e una portava un'ancora FALSA.**
+> `.atom/menu-navigazione/item` misura **428×40 raggio 8** (il kit) e vive nell'offcanvas;
+> `.atom/list/content-item` misura 111×40 raggio 0, ha **30 istanze su 33 orfane**, e
+> dichiarava in descrizione l'ancora `.menu-navigazione`. Corretta. ⚠ E va detto: la
+> correzione dell'hover del 26/08 su quella famiglia era stata decisa sulla forza dell'ancora
+> falsa — il valore resta difendibile, la giustificazione no.
+
+> **`.carousel-indicators` non era morta: `content-hero-double-01.html` è incluso da
+> `hub-scheda`.** Misurato: attivo 12×12 pieno bianco, default 10×10 contornato con
+> `margin: 1` (stessa scatola di 12), raggio 10, numero nascosto da `text-indent: -999px`, e
+> **hover IDENTICO** — nessuno stato d'interazione. Costruito `.atom/carousel-indicator`.
+> ⚠ Non composto in `hero/content-double` (che porta solo le frecce): tocca la geometria di
+> `hub-scheda`, e spetta a chi possiede la schermata.
+
+### La verifica visiva su `.atom/carousel-servizio` (richiesta dall'utente)
+
+Affiancato il render Figma allo scatto del kit (`brand`, 1334, dsf 2). Due difetti che
+**nessun cancello numerico poteva vedere**, tutti e due sull'etichetta:
+
+| | kit (misurato dal reso) | Figma |
+|---|---|---|
+| a riposo | **`#1A1C1E`** | `#000000` ✗ |
+| in hover | `#4270E4` **+ underline** | `#4270E4`, senza underline ✗ |
+
+> **Il CSS diceva metà della verità, e il reso l'altra metà.** `.keybtn { color: #1a1c1e }`
+> e le regole di hover toccano **solo `.keybtn-wrap::after`** — da cui «l'hover non cambia
+> l'etichetta». Falso: `.keybtn` è un **`<a>`**, quindi eredita l'`a:hover` generico, che
+> porta colore *e* underline. *Leggere il CSS dice cosa è POSSIBILE, non cosa il kit RENDE —
+> e qui la regola che vince non è nel blocco che stai leggendo.*
+
+> **Il nero puro, di nuovo.** `#000000` sull'etichetta è la stessa classe già chiusa su 617
+> TEXT il 20/08: `#000` compare **una volta sola** in tutto `core.css` e non è testo di
+> pagina. Un valore che nessun censimento di geometria trova.
+
+Allineato anche il testo di default («Preventivo Luce e Gas» → «Preventivo luce e gas», che
+è la stringa del kit). ⚠ Trovato di passaggio e **non chiuso**: l'etichetta di
+`.atom/carousel-servizio` **non è esposta come property** — i consumatori possono cambiarla
+solo per override diretto.
+
+### ⚠ E la verifica visiva l'avevo fatta male: l'anello di hover era sfalsato (27/08)
+
+Rilievo dell'utente — *«non vedi che il cerchio in hover è completamente sballato?»* — e aveva
+ragione. Avevo guardato il render, verificato **colore e underline**, e dato per buono
+l'anello senza misurarne la posizione.
+
+Il difetto, misurato: in `size=default` il badge è **64 dentro una colonna da 80** e la
+variante aveva `counterAxisAlignItems: MIN` → centro del badge a **40**, centro dell'anello a
+**48**. Otto pixel di scarto, e solo su quella taglia — in `size=large` il badge è 80, cioè
+tutta la colonna, quindi `MIN` e `CENTER` danno lo stesso risultato **e il difetto è
+invisibile**. Corretto portando tutte e quattro le varianti a `CENTER`, che è ciò che il kit
+fa (`.keybtn-wrap { text-align: center }`, `background-position: 50% 0`).
+
+Geometria del kit, misurata sul reso (`brand`, 1334) — da non ri-derivare:
+
+| | valore |
+|---|---|
+| `.keybtn` | 144×144, `padding: 4px 0 0 0` → il `.keybtn-wrap` parte a **y=4** |
+| icona | `background-size` 80 (large) / 64, `background-position: 50% 0` → centrata, **top = 0** rispetto al wrap |
+| anello (`::after`) | 88 / 72, `top: 0` **sul `.keybtn`** (il wrap è `static`), `left: 50%` + `translate(-50%)`, raggio 50%, `z-index: -1` → **concentrico con l'icona** |
+
+> ⚠ **CORREZIONE, stesso giorno: anello e icona SONO concentrici, e la nota che avevo
+> scritto qui era falsa.** Avevo dedotto «top-allineati, l'anello sporge solo in basso»
+> assumendo che l'`::after` si posizionasse sul `.keybtn-wrap`. **Non è così: il wrap è
+> `position: static`**, quindi il contenitore dell'`::after` è `.keybtn` (`position: relative`)
+> e il suo `top: 0` cade al bordo del `.keybtn`, mentre l'icona parte a **y=4**, dopo il
+> `padding: 4px 0 0 0`. Misurato: icona 4..84 (centro **44**), anello 0..88 (centro **44**) —
+> e a `size=default` icona 4..68 (centro 36), anello 0..72 (centro 36).
+>
+> *Prima di dire dove sta un elemento assoluto, chiedi quale antenato è posizionato.* Il
+> `top: 0` non è mai «zero rispetto al genitore che leggi»: è zero rispetto al primo antenato
+> con `position` diverso da `static`, e qui saltava un livello — con un errore di esattamente
+> il `padding-top` che stava in mezzo.
+
+> **Un allineamento sbagliato in un auto-layout si vede solo quando il figlio è più stretto
+> della colonna.** `MIN` invece di `CENTER` era già lì e non produceva nessun sintomo finché
+> la taglia `default` (badge 64 in colonna 80) non l'ha reso visibile. È la firma di un
+> difetto che nasce corretto per coincidenza: la variante grande lo maschera.
+
+> **E la lezione sul metodo: «verifica visiva» non vuol dire «guarda il render».** Avevo
+> confrontato ciò che stavo cercando (colore, underline) e accettato il resto. Il controllo
+> che mancava costa una riga — leggere `x`, `width` e il centro di ogni figlio e confrontarli
+> col kit — ed è quello che ha nominato il difetto in un colpo.
+
+## La passata visiva sulle famiglie con stati (27/08) — `scratchpad/copertura-stati.md` §6
+
+57 set con un asse di stato o `Focus Ring`, cinque firme (contenitore · assoluto ·
+centraggio · nero puro · stato vuoto). **4 difetti veri corretti** — e **tre firme su
+cinque avevano un difetto dentro**, ognuna delle quali stava per produrre una
+«correzione» su una famiglia sana. È il conto che conta: il rilevatore ha trovato più
+errori in sé stesso che nel file.
+
+> **Un rilevatore che scarta la RADICE dichiara identiche due varianti che differiscono
+> solo lì.** La firma «stato vuoto» faceva `firma(v).slice(1)` per non confrontare il
+> *nome* della variante — che porta l'asse, quindi differisce sempre — e buttava via con
+> quello anche fill, stroke e raggio del nodo variante. Sono uscite tre famiglie «con lo
+> stato vuoto», **tutte e tre corrette al kit**: `.atom/slider-item` (pomello `#0047BB` →
+> `#ADB5BD` sul disabilitato), `toggle/element/checkbox-radio` (`#E2E2E6`/`#C6C6C9` sul
+> non selezionato disabilitato, `core.css:5426-5440` e `:5519-5532`) e
+> `.atoms/carousel-b-item` (hover `#4270E4`). Si ripara tenendo la radice e sostituendone
+> il **nome** con `(ROOT)`. Rifatta così: 5 candidati, e il kit dice che tutti e cinque
+> sono giusti — **zero stati vuoti in tutto il file**.
+
+> **Il colore GREZZO di un fill legato non è quello che rende.** La firma «nero puro»
+> leggeva `n.fills[].color` e accusava **352 TEXT**: 348 erano legati a
+> `color/neutral/10`, che è un ALIAS e vale **#1A1C1E**. Il raw è il valore che c'era
+> prima del legame. È il gemello esatto della nota già scritta per gli effetti
+> (*«`style.effects` legge i valori grezzi, non quelli risolti»*), applicata ai fill: un
+> censimento di colore su nodi legati **non si fa sul paint**, si fa risolvendo la
+> variabile.
+
+> **Un tratto con `opacity: 0` È il `border-color: transparent` del kit**, e filtrare su
+> `visible !== false` non lo vede: 24 `wrap` di `button/text/*` uscivano con un tratto
+> `#000000` o `#FFFFFF` ed erano la resa giusta di `.btn-default`.
+
+> **Il focus ring sta sulla variante la cui VERNICE coincide con quella del focus**, e
+> questa regola sola spiega dodici «buchi» inesistenti. In Figma il focus si compone come
+> *variante + `Focus Ring`*: dove il kit fa rendere il focus **come l'hover**
+> (`.btn-primary`, `.btn-secondary`, e `.btn-default` non-`.btn-xs` — misurato su b03:
+> bordo `#1A1C1E` + outline) il ring va su `hover` e su `enabled` **non ci va**; dove lo
+> fa rendere **come l'enabled** (`.btn-xs.btn-default`, `core.css:10275-10285`) il ring
+> va su `enabled`, e infatti c'è. Un censimento che chiede «tutte le varianti hanno il
+> ring?» accusa il modello giusto.
+
+> **Una chip selezionata non fa hover, e lo decide l'ORDINE DI SORGENTE.**
+> `.switch input + span.lever:hover` (`core.css:5856`) e `.switch input:checked + span.lever`
+> (`:5864`) hanno la stessa specificità **(0,3,2)**: vince la seconda perché viene dopo.
+> Misurato dal DOM: sulla chip spunta l'hover dà **NESSUNA** differenza, su quella non
+> spunta ne dà quattro. E le chip **non hanno il ring del kit**: il focus va sull'`input`
+> 13×13 `absolute` e disegna l'**outline di default dell'UA** (`auto 5px #101010`, offset
+> −2), non il `3px #E47701` di `core.css:1367` — modellarlo sarebbe inventare uno stato.
+
+**Corretti**: `toggle/single/checkbox-radio` (`wrap` **16 → 18** su 2 varianti su 16, dove
+il segno da 18 sbordava di 1px per lato; `text.gap` **0 → 4** su 1 su 16),
+`Card/service` (2 TEXT `#000000` **letterale** → `color/neutral/10`), `abstract/vol`
+(4 TEXT del breadcrumb con un **legame d'istanza divergente dal main** → `Theme/text`),
+`text-field/text-field` (`feedback=valid, content=placeholder` aveva il `paddingLeft 0`
+del pattern `content=none` contro gli 8 delle tre sorelle; **0 consumatori**).
+
+⚠ **`tools/gate/sonda_stati.mjs` accetta ora `--percorso=/pages/...`.**
+`scratchpad/pagine.tsv` elenca le 50 pagine di **produzione**, ed è la base del ciclo per
+schermata; ma le chip `.switch/.lever`, `file-upload` e `Modal` rendono **solo** su una
+pagina di galleria, e senza l'opzione non erano misurabili con lo strumento — chi le
+verificava ripiegava sulla lettura del CSS, che dice cosa è *possibile*, non cosa il kit
+*rende*. Le due prove più forti di questo giro vengono da lì.
+
+⚠ **Il cancello dà 555.594,8827 contro i 555.600,8827 dell'ultima lettura: −6 che non è
+di questa sessione.** La sola variante toccata con una superficie geometrica ha **zero
+istanze**, e le altre due scritture allargano in **orizzontale**, cioè possono solo far
+crescere un'altezza. Un'altra sessione sta lavorando sulle schermate (confine dichiarato
+dall'utente il 27/08), e il ciclo per schermata resta suo: qui si **riporta** il delta,
+non si aggiorna la base.
