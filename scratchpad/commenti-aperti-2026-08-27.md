@@ -1,0 +1,61 @@
+# I commenti aperti, proiettati sui nodi (27/08)
+
+Stato REST: **491 commenti · 372 radici (62 aperte, 310 risolte) · 119 risposte**.
+Su `brand` sono tutti **risolti** (per questo la proiezione non ne trovava).
+
+> **Un pin non è un indirizzo stabile, e qui il conto è netto**: dei 62 aperti, **~15 hanno
+> un'ancora che esiste ancora**; per gli altri `getNodeByIdAsync` risponde `null`. Sono pin
+> del 2024-2025 su nodi cancellati o rifatti — «aperto» lì non vuol dire azionabile, vuol dire
+> che nessuno ha mai chiuso il thread.
+
+## Vivi, proiettati sulla schermata o sul componente
+
+| data | testo | dove cade il pin |
+|---|---|---|
+| 27/08 | **1.6s cursore spostato** | Foundations · `Motion / Form interactions`, nodo `cursor · toggle` — **CHIUSO**, v. sotto |
+| 27/08 | check border color | Containment · `Box-message/frame` variante `type=H, breakpoint=xs`, nodo `Txt + CTA` |
+| 27/08 | supporto o card wizard?? | Card · `blocco — COMPONENTE · support` |
+| 26/08 | colore icona sbagliato | `index · MyPoste (area clienti) — sm`, rel (703, 261) |
+| 26/08 | importare placeholder del qr | `login — lg`, rel (871, 663) |
+| 26/08 | sborda ancora | `hub-scheda — sm`, rel (738, 2146) |
+| 26/08 | qui non manca qualcosa? | `bacheca-messaggio · Messaggio — xs`, rel (228, 516) |
+| 25/08 | unificare | ancora non risolve |
+| 24/08 | rendere ellipsis kit secondo proprietà figma | Navigation · `breadcrumbs` |
+| 24/08 | integrare varianti arancioni | Feedback · `Form - Message` |
+| 24/08 | verificare correttezza equalizzazione | `glossario · Glossario — sm`, rel (296, 787) |
+| 21/08 | importare illu kit | `cerca-mappa — xs`, rel (37, 757) |
+| 18/08 | questi è giusto che stiano qui? | Section · `applicative` |
+| 06/08 | queste anteprime? … showcase per gli altri elementi che cambiano al mode | Navigation · `Headers`, `anteprima — xs 375` |
+| 06/08 | questo sta qui sotto, non dovrebbe stare sopra? | Input · `toggles` |
+| 06/08 | la label andrebbe differenziata (glossario) | Action · `Button Groups` |
+
+## Chiuso: «1.6s cursore spostato»
+
+Il pin cadeva su **`cursor · toggle`** della scheda `Motion / Form interactions`. La guardia
+già costruita — *proietta il punto d'arrivo e prendi il nodo più piccolo che lo contiene; se è
+il contenitore, il cursore è fuori mira* — ha trovato **tre** difetti, non uno:
+
+| cursore | prima | dopo |
+|---|---|---|
+| `cursor · input focus` | atterrava su `Floating label example [FRAME]` (lo sfondo dell'esempio) | `Input final UI [FRAME]` |
+| `cursor · toggle` | atterrava su `Toggle and segmented [FRAME]` | `Toggle thumb [RECTANGLE]` |
+| `cursor · tap simulation` (Accordion) | secondo bersaglio su `Accordion viewport [FRAME]` | `Second panel heading [FRAME]` |
+
+E **due comparse senza gesto**: `cursor · toggle` aveva l'opacità che lo accendeva due volte
+(1,7-2,8 e 4,7-5,4) con **un solo** gesto — alla seconda appariva fermo a riposo e faceva il
+tap nel vuoto; il cursore dell'accordion raggiungeva il secondo bersaglio **solo al buio** (fra
+1,701 e 1,851) e durante la sua seconda comparsa stava a riposo.
+
+Forma canonica applicata a tutti: `rest → target` dentro la finestra di opacità, tenuta sul
+bersaglio fino allo spegnimento, **scatto di 1 ms a riposo al buio**.
+
+**Verifica finale, su tutti e 11 i cursori**: `comparse == gesti`, **0 derive** (ogni ritorno a
+0 è uno scatto ≤2 ms con opacità ≈0 agli estremi), **0 keyframe oltre la durata** (5,8 s), e
+ogni bersaglio è un elemento, mai un contenitore.
+
+> **Il commento diceva un tempo, non un nodo — e il tempo era la prova.** A 1,6 s l'opacità di
+> `cursor · toggle` è a metà (sale da 1,5 a 1,7) e il cursore è ancora a riposo: si vede
+> comparire **dove non deve stare**. È la stessa forma degli altri cursori, quindi il difetto
+> non era la comparsa: era che il gesto, quando parte, va sul contenitore invece che sul
+> pomello. *Una guardia che chiede «su cosa atterra» risponde a un commento che parla di
+> quando.*

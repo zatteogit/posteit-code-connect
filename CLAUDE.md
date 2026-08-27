@@ -9297,3 +9297,39 @@ un'equivalente di libreria dichiarata nel nome dove l'asset vero ora esiste — 
 `ppay` 30, `document` 100, `risparmio` 27, su sei pagine. `ico-generic-sim` e
 `ico-generic-ppay` sono stati creati nella page `Asset` (terzo gradino della cascata) e i 17
 nodi di `brand` sostituiti a misura invariata.
+
+## I commenti aperti: 62, di cui ~15 vivi (27/08)
+
+Con `FIGMA_TOKEN` in ambiente: **491 commenti · 372 radici (62 aperte) · 119 risposte**.
+Quadro completo e proiezione sui nodi in
+[`scratchpad/commenti-aperti-2026-08-27.md`](scratchpad/commenti-aperti-2026-08-27.md).
+
+> **Il conto che conta non è 62 ma 15.** Per gli altri `getNodeByIdAsync` sull'ancora risponde
+> `null`: sono pin del 2024-2025 su nodi cancellati o rifatti. «Aperto» lì non vuol dire
+> azionabile, vuol dire che nessuno ha mai chiuso il thread — ed è la ragione per cui il passo 0
+> va fatto **proiettando**, non leggendo l'elenco.
+
+> **La proiezione va fatta dai FIGLI della page, non dalla page.** Una PAGE non ha
+> `absoluteBoundingBox`, quindi una ricerca che parte da lì esce al primo confronto e risponde
+> «nessun nodo» su tutti i pin — che si legge come «i commenti non sono su questa schermata».
+
+### Chiuso: «1.6s cursore spostato» — e il commento parlava di un tempo, non di un nodo
+
+Il pin cadeva su `cursor · toggle` di `Motion / Form interactions`. La guardia già scritta —
+*proietta il punto d'arrivo e prendi il nodo più piccolo che lo contiene; se è il contenitore,
+il cursore è fuori mira* — ha trovato **tre** cursori fuori mira su undici (`input focus` e
+`toggle` in quella scheda, il secondo bersaglio dell'accordion) e **due comparse senza gesto**:
+un cursore che l'opacità accende due volte con un solo gesto appare fermo a riposo e fa il tap
+nel vuoto.
+
+> **A 1,6 s l'opacità di quel cursore è a metà e la traslazione è ancora zero: si vede comparire
+> dove non deve stare.** È la stessa forma di tutti gli altri, quindi il difetto non era la
+> comparsa — era che il gesto, quando parte, atterra sul **contenitore** invece che sul pomello.
+> *Una guardia che chiede «su cosa atterra» risponde a un commento che parla di quando.*
+
+Verifica finale su tutti e 11: `comparse == gesti`, **0 derive** (ogni ritorno a riposo è uno
+scatto ≤2 ms con opacità ≈0 agli estremi), **0 keyframe oltre la durata**, e ogni bersaglio è un
+elemento, mai un contenitore.
+
+⚠ **Il token non si scrive su file tracciato**, e `commenti.py` lo dice già: si passa in
+ambiente alla singola chiamata.
