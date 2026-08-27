@@ -8865,3 +8865,59 @@ Misurato sul reso mettendo a fuoco da **tastiera** ogni interattivo, 50 pagine �
 > ⚠ **La sezione è sbordata di nuovo per UNA riga di testo** — frame da 4683 a 4699, SECTION
 > indietro di 16, seconda volta in due giri. *Il gate d'igiene non è una cosa di fine giro: è
 > la riga dopo ogni scrittura che tocca un'altezza.*
+
+## Rifare una property azzera ogni override: le 129 etichette di `link/default` (27/08)
+
+L'utente ha rifatto la property di testo di `link/default` perché non riusciva a tenere il
+testo pilotato dalla property **e** dargli colore e sottolineatura diversi per stato. Tutte
+le **129** istanze vive sono tornate al default `Link`, e su alcune l'icona è diventata
+nera. Ripristino e prove in
+[`scratchpad/link-etichette-ripristino.md`](scratchpad/link-etichette-ripristino.md).
+
+> **Il muro non è la property, è il RANGE — e la prova costa una chiamata.** Un set
+> usa-e-getta con una property TEXT sola e `textDecoration` + `fills` **sul nodo** delle due
+> varianti: l'override del testo arriva e la variante `hover` resta sottolineata e blu. Era
+> già scritto in due punti («sovrascrivere una proprietà dopo `setTextStyleIdAsync` butta
+> via l'INTERO stile», «`setRangeFills` viene annullata sulle main dentro un
+> COMPONENT_SET») e nessuno dei due lo diceva in forma **positiva**: *lo stile del NODO
+> sopravvive a un override di `characters`, quello del RANGE no*, perché gli indici dei
+> segmenti non corrispondono più alla stringa nuova.
+
+> **Il join fra kit e Figma sono le COORDINATE, e su questo file sono la stessa quantità.**
+> I frame sono renderizzati alle larghezze del kit, quindi `x` e `y` relativi al frame
+> coincidono alla cifra (verificato su `profilo`: sette voci su sette). Con `|Δy| ≤ 8` e
+> costo `10·|Δy| + |Δx|`, 129 istanze su 129 si sono abbinate. *Ciò che non si abbina è un
+> dato, non un errore del join*: le 15 voci di `myposte-index` che restano fuori sono
+> `.btn-link` che Figma modella con altre famiglie, e un join che le avesse assorbite
+> avrebbe scritto etichette a caso.
+
+> **Un censimento sul kit che risponde ZERO su quattro pagine che l'elemento ce l'hanno è
+> il selettore, non il kit.** `a.btn.btn-xs.btn-default.btn-link` perdeva i **`<button>`** —
+> `collapsed show-more` (14 occorrenze) e `show-details`. È la lezione di `Is Link` del
+> 05/08 vista dal lato del censimento; e ⚠ **la descrizione del set dichiara ancora
+> `a.btn…`**, cioè manda chi verifica dalla parte sbagliata.
+
+> **`element.textContent` non è il testo reso.** Un `.btn-link` d'accordion contiene
+> `data-obj="collapsed"` e `data-obj="in"`, uno solo visibile, più il `<title>` dell'SVG:
+> usciva «Dettagli spedizione Dettagli spedizione ZA123456789IT Nascondi dettagli
+> spedizione Nascondi dettagli spedizione». Si cammina sui nodi di testo e si scarta ciò che
+> non rende — *il markup dice quale span esiste, il DOM quale si vede*, applicato al
+> **contenuto** invece che alla presenza.
+
+> **Un legame sovrascritto non compare in `overrides` — terza volta.** Le icone nere di
+> `bacheca` portavano `🎨 Illu_Cross/Nero` (remota), quella di `login` un `#000000`
+> letterale, e tre di `myposte-index` un token blu di ruolo sbagliato. La main era corretta
+> su tutte e sei le varianti. Si vede solo confrontando l'**id della variabile** fra istanza
+> e main; 258 vettori riallineati.
+
+> **Il cancello è che NON muove niente: 555.594,8827 identico alla cifra** dopo 129
+> etichette e 258 vettori. Un'etichetta che hugga dentro una cella che non è guidata da lei
+> non sposta un pixel, e un colore non impagina — ed è esattamente per questo che l'intera
+> classe era invisibile a tutte e tre le misure del ciclo.
+
+⚠ **Aperta, e nominata dal join**: su `profilo` le voci centrali della griglia card stanno
+**30px più in alto** che nel kit a sm, md e lg, e l'ultima riga torna allineata — due difetti
+che si compensano dentro una schermata dichiarata a **Σ 0**; a md e lg le due card di una
+stessa riga non sono nemmeno allineate fra loro (1439 e 1469 dove il kit dà 1469 a entrambe).
+E su `assistenza-home` cinque titoli di card sono istanze di `link/default` mentre il kit lì
+ha un `<a>` dentro `<h3 class="cards-text-heading">`, che l'ancora del set non copre.
