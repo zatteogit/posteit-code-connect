@@ -1,0 +1,117 @@
+# Censimento dei valori letterali (27/08)
+
+Nasce dall'aggiunta alla direttiva: *«tantissimi valori letterali, non al tier giusto e a
+volte non legati a nessun token»*. Vero, e sono **tre popolazioni diverse** che chiedono tre
+azioni diverse — la parte utile del censimento è separarle.
+
+Strumento: `tools/gate/censimento_letterali.js`. Perimetro: le **10 page di libreria**.
+Fuori dal perimetro e dichiarate: **Foundations** (è la tavola che documenta i valori, i
+letterali lì sono il contenuto), **Asset** (catalogo), **Pagine di esempio** (censite l'08/08:
+272 letterali su 222 frame grezzi e **zero override numerici sulle istanze**), **.backup**
+(dichiarata inesistente).
+
+## Il conto
+
+| classe | Section | Card | Input | Contain. | Feedback | Navig. | Action | Data d. | Overlay | Layout | **tot** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| spaziatura | 638 | 635 | 453 | 326 | 193 | 139 | 92 | 72 | 57 | 41 | **2646** |
+| colore | 157 | 291 | 44 | 320 | 29 | 80 | 147 | 7 | 39 | 4 | **1118** |
+| raggio | 139 | 147 | 127 | 109 | 34 | 95 | 68 | 32 | 17 | 20 | **788** |
+| morsetto | 74 | 150 | 15 | 10 | 10 | 11 | 0 | **366** | 0 | 0 | **636** |
+| stroke | 59 | 121 | 119 | 60 | 8 | 58 | 95 | 23 | 1 | 14 | **558** |
+| tipografia | 37 | 69 | 0 | 103 | 8 | 9 | 38 | 0 | 0 | 0 | **264** |
+
+**6010 letterali** — contati **per nodo**, non per campo, e solo dove il valore **disegna**.
+
+## Due correzioni al predicato, e valgono più del numero
+
+La prima corsa dava **2288 raggi e 1803 stroke sulla sola Section**. Erano due artefatti
+sommati:
+
+1. **contavo i quattro angoli e i quattro lati come quattro letterali** invece di uno per
+   nodo — un fattore 4 secco;
+2. **scendevo dentro le istanze**, quindi attribuivo a Section i colori dei vettori delle
+   illustrazioni remote e il contenuto ereditato dai main. Su 7746 nodi di Section, **5742
+   stanno dentro un'istanza**: tre quarti del conteggio non era di quella page.
+
+> *Il contenuto di un'istanza va censito dove vive il suo main.* Fa eccezione il contenuto
+> degli **SLOT**, che è autorato sul posto — e infatti il predicato accende il flag su
+> `INSTANCE` e lo spegne su `SLOT`, che è la stessa regola già scritta per il tier.
+
+⚠ E la calibrazione contro il giro dell'08/08 **non torna**, va detto: allora le spaziature
+erano 2162 su Section e 1558 su Containment, oggi 638 e 326. Non è il file ad essere
+migliorato: è il predicato ad essere un altro (per nodo, fuori dalle istanze). *Due numeri
+prodotti da due predicati diversi non si confrontano*, e chiamarlo un miglioramento sarebbe
+la firma peggiore.
+
+## 1. Il colore si divide in tre, e solo un terzo è un difetto del design system
+
+Indicizzando **per valore** contro i 70 token di colore del file:
+
+**(a) Letterali con il token già disponibile → legare.** `ffffff`, `000000`, `0047bb`,
+`f2f8ff`, `4270e4`, `f5f5f7`, `e2e2e6`, `eedc00`, `909194`, `46474a`, `eef0ff`, `1a1c1e`.
+Il nero puro resta la classe più ostinata del file — chiusa tre volte (20/08, 26/08, 27/08)
+sulle 200 bande delle pagine, e **mai sulle page di libreria**: 39 su Action, 61 su Card, 60
+su Containment, 65 su Section, 22 su Overlay.
+
+**(b) Arredo di Figma e materiale incollato → non è design system.** `9747ff` (il viola dei
+segnaposto di Figma) con la sua famiglia `ddd5fb` · `f7f5ff` · `7a5af8` · `8a38f5`, più
+`b9ccec` (75 occorrenze) e una dozzina di grigi generici — `4b5563` (Tailwind gray-600),
+`d9d9d9` (il fill di default di un rettangolo Figma), `737373`, `959595`, `e0e0e0`, `f6f6f6`,
+`cdd1d8`, `e3e3e6`, `ebe9e9`, `cbcfd6`, `f7f7f7`, `e5e5e5`. **Nessuno di questi ha un token,
+e nessuno deve averlo**: sono la mobilia delle page di libreria.
+
+**(c) Buchi veri → creare il semantico.**
+- **`ff0000`** — il badge notifiche dell'header. Il kit lo dichiara (`#FF0000`, bordo 1px
+  `#EEDC00`), Figma non ha un token per lui.
+- **`1a1c1f`, 59 occorrenze** — a **un livello di distanza** da `1a1c1e`, che è il colore del
+  testo del kit e ha il token. È il difetto «due grigi a un valore di distanza» in forma
+  pura: nessun censimento indicizzato per valore lo trova, perché il valore *non* è quello
+  del token. Da misurare: refuso da correggere, o colore vero senza ruolo.
+- `047b42` (verde, Containment) e `f6dfc4` (Action): da leggere contro il kit.
+
+## 2. La corsia di documentazione esiste, ed è stata costruita su una page sola
+
+Il 26/08 Foundations è passata da **1154 TEXT senza stile a 172**, con 26 stili `.doc/*` e 57
+variabili `.Documentation`. Le altre nove page di libreria **non hanno avuto quel giro**, e si
+vede nel conto: dei 264 TEXT senza stile, **201 sono `(sciolto)`**, cioè arredo di page — 94
+su Containment, 69 su Card, 38 su Action. Stessa cosa per il colore: **almeno 610 letterali su
+1118 sono su materiale sciolto.**
+
+> Non è un difetto dei componenti: è che la corsia della documentazione si ferma a
+> Foundations. Ed è la classe più economica di tutte — **zero rischio sulla resa dei
+> componenti**, perché tocca solo la mobilia.
+
+## 3. La spaziatura è la classe più grande e la meno automatizzabile
+
+2646 nodi, e la regola dell'08/08 regge: `itemSpacing = 16` ha quattro token candidati e la
+scelta dipende dal **ruolo**. Si fa **per famiglia, misurando il kit** — mai in blocco. I
+concentrati: `text-field/text-field` 157, `box-message/default/medium` 101, `Footer-MiCo` 68,
+`.building-blocks/campaign-slide` 65, `call/default` 64, `text-area/text-area` 61.
+
+## 4. I morsetti: 366 su Data display, e 348 sono due set
+
+`.building-blocks/table/row-bordered` **180** e `.building-blocks/table/row` **168** sono
+`minWidth`/`maxWidth` non legati sulle celle. Il file lo ha già argomentato — *«ogni tabella
+con colonne non uguali chiede il proprio set di riga, finché non si trova di meglio»*, perché
+Figma divide lo spazio libero in parti **uguali** e le proporzioni di `table-layout: auto` non
+sono esprimibili. Quindi **non sono un difetto**, sono un modello dichiarato — ma la
+dichiarazione sta in un diario, non nella descrizione dei due set.
+
+⚠ E i morsetti restano la classe che **`overriddenFields` non elenca**: ha già prodotto
+quattro diagnosi sbagliate (`a01`, `Card/picture/stretch`, `Card/bg/config-01`,
+`assistenza-chiamaci`). Un morsetto senza ragione scritta sopravvive a ogni censimento.
+
+## Che fare, in ordine di rapporto valore/rischio
+
+1. **L'arredo delle nove page** → corsia `.Documentation` + stili `.doc/*`, come Foundations.
+   Non tocca nessun componente, quindi il cancello delle 200 altezze non può muoversi.
+2. **Il nero puro e i letterali con token disponibile sulle main** → legare per ruolo. Un
+   colore non impagina: il cancello resta fermo per costruzione, e la verifica è che resti
+   fermo.
+3. **I tre buchi veri** (`ff0000`, `1a1c1f`, `047b42`) → misurare il kit, creare il semantico
+   col ruolo giusto. *Mai legare a un token che ha il valore giusto e il ruolo sbagliato* — è
+   il difetto che nessun censimento sui valori trova.
+4. **Le spaziature** → per famiglia, dentro il giro di quella famiglia. 2646 nodi non sono una
+   passata: sono il lavoro di fondo di tutta la fase.
+5. **I morsetti delle tabelle** → non correggerli, **scriverli** nella descrizione dei due set.
