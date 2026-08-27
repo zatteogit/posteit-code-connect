@@ -266,3 +266,80 @@ d'inchiostro coincidono a 0** su tutte le bande misurate.
 - ⚠ **Queste quattro pagine non usano `button-group/default`**: il `.btn-container` è un
   FRAME grezzo, e ogni bottone è avvolto in un altro FRAME **grezzo che porta il nome del
   componente**. È materiale da ricondurre al componente, ed è un giro suo.
+
+## 27/08, seguito — l'asse `Full Width At Xs`, e la BOOLEAN orfana che c'era già
+
+Direttiva dell'utente: *«secondo me per i button andrebbe prevista la variante»*. Giusta —
+l'override d'istanza dei nove bottoni era invisibile a qualunque censimento, ed era la voce
+che avevo lasciato aperta. Costruendola è venuto fuori che **l'intenzione era già scritta
+nel file**.
+
+### `button/default/on-light` dichiarava già `Full Width At Xs`, e non pilotava niente
+
+La property esisteva come **BOOLEAN**, default `false`. Censite tutte e 16 le varianti:
+**zero `componentPropertyReferences`** che la citino, e `wrap` a `HUG` su tutte. È la
+**sesta** occorrenza in questo progetto della classe «una property che esiste, è impostata
+giusta e non pilota niente» — dopo `.atom/user`, `has border`, `has CTA`, `Icon Type` di
+`link/default` e `heading` di `simple/icon`.
+
+E `button/text/default` — che serve al `.btn-default` del kit — la property non ce l'aveva
+affatto.
+
+> **Una BOOLEAN di componente non poteva funzionare, e la ragione è meccanica**: pilota
+> `visible`, `characters` e `mainComponent`, **non `layoutSizingHorizontal`**. Per il sizing
+> l'unico portatore che Figma offre è la **variante**. Chi ha dichiarato quella property
+> aveva individuato il fatto del kit e scelto il carrier che non poteva portarlo.
+
+### La forma dell'asse
+
+`Full Width At Xs = false | true`, **ortogonale a `Size`** — e non è una scelta di eleganza,
+è il kit: `includes-da/header/header-content-extra.html:13` combina **`.btn-xs` con
+`.btn-xs-expand`** sullo stesso bottone. Come valore di `Size` la combinazione sarebbe
+inesprimibile.
+
+| set | varianti | riferimenti per metà |
+|---|---|---|
+| `button/default/on-light` | 16 → **32** | 59 / 59 |
+| `button/text/default` | 16 → **32** | 51 / 51 |
+
+Metà `false` tutte `HUG`, metà `true` tutte `FILL`. Il nome resta quello che la BOOLEAN
+aveva già: è il nome della classe del kit, e porta l'ancora con sé.
+
+### Le due cose che hanno reso sicura l'operazione
+
+> **Rinominare una variante non ne cambia l'id.** Le 32 istanze esistenti puntano ai nodi
+> rinominati (`…, Full Width At Xs=false`) e non se ne sono accorte: **le quattro somme di
+> parte del dump sono identiche alla cifra** dopo aver aggiunto un asse a due delle famiglie
+> più usate del file.
+
+> **`clone()` perde i `componentPropertyReferences` dei discendenti**, quindi ogni clone li
+> ha ripristinati copiandoli dalla sorgente **per percorso** (`indice:nome`), con la guardia
+> `rimessi === attesi.size` che si rifiuta. Il conto finale per metà — 59/59 e 51/51 — è la
+> prova che nessun legame property⇄nodo è andato perso.
+
+### Lo scambio sulle nove istanze
+
+> **La trappola nota morde solo quando variante e testo si scrivono NELLA STESSA chiamata.**
+> La nota dice «`setProperties` che cambia una VARIANTE azzera le property di testo»:
+> scrivendo **solo** `Full Width At Xs` in una chiamata separata, etichette, `Has Icon`,
+> `Is Link` e `Icon Type` sono sopravvissuti tutti e nove — verificato contro la cattura
+> fatta prima.
+
+> **E l'override di `wrap` non è sopravvissuto allo scambio**, che è quello che si vuole:
+> provato riportando un'istanza a `=false`, `wrap` legge `HUG`, cioè segue il main. Non
+> resta un forzante nascosto che renderebbe `=false` una bugia. (Il `resa: 390` letto
+> nella stessa call era la rilettura stantia, non un residuo.)
+
+### Esito
+
+Resa **390 su tutti e nove** (kit 390), diff a blocchi a xs **17,14 %** e bottoni a
+`12..401` in entrambi — **identico al risultato ottenuto con l'override**, che è la verifica
+giusta di un cambio di portatore: *non deve muovere niente*. Cancello: 200/200 frame, quattro
+somme di parte invariate alla cifra.
+
+L'ancora sta ora nella **descrizione di tutti e due i set**, con i consumatori censiti e la
+nota sulla BOOLEAN sostituita.
+
+⚠ **Resta aperta** l'altra voce: queste quattro pagine **non usano `button-group/default`** —
+il `.btn-container` è un FRAME grezzo e ogni bottone è avvolto in un altro FRAME grezzo che
+porta il nome del componente.

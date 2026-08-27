@@ -9082,3 +9082,54 @@ d'istanza su nove nodi, invisibile a qualunque censimento, e la classe può rico
 consumatore nuovo senza che niente lo dica; e queste quattro pagine **non usano
 `button-group/default`** (il `.btn-container` è un FRAME grezzo, e ogni bottone è avvolto in
 un altro FRAME grezzo **che porta il nome del componente**).
+
+### Seguito (27/08): l'asse `Full Width At Xs`, e la property che c'era già
+
+Direttiva dell'utente: *«per i button andrebbe prevista la variante»*. Costruendola è venuto
+fuori che **l'intenzione era già scritta nel file**: `button/default/on-light` dichiarava
+`Full Width At Xs` come **BOOLEAN**, default `false`, e **zero nodi la referenziavano** su
+tutte e 16 le varianti. Sesta occorrenza della classe «una property che esiste, è impostata
+giusta e non pilota niente» — dopo `.atom/user`, `has border`, `has CTA`, `Icon Type` di
+`link/default`, `heading` di `simple/icon`.
+
+> **Non poteva funzionare, e la ragione è meccanica: una BOOLEAN di componente pilota
+> `visible`, `characters` e `mainComponent` — non `layoutSizingHorizontal`.** Per una
+> differenza di **sizing** l'unico portatore che Figma offre è la **variante**. Chi l'aveva
+> dichiarata aveva individuato il fatto del kit e scelto il carrier che non poteva portarlo.
+> *Quando una property sembra orfana per disattenzione, chiedi prima se il suo tipo era in
+> grado di fare la cosa: a volte l'orfana è la diagnosi, non il difetto.*
+
+**L'asse è `Full Width At Xs = false | true`, ortogonale a `Size`** — e non per eleganza:
+`includes-da/header/header-content-extra.html:13` combina **`.btn-xs` con `.btn-xs-expand`**
+sullo stesso bottone, quindi come *valore* di `Size` la combinazione sarebbe inesprimibile.
+`button/default/on-light` 16 → **32** varianti, `button/text/default` 16 → **32**; metà
+`false` tutte `HUG`, metà `true` tutte `FILL`.
+
+> **Aggiungere un asse a una famiglia con centinaia di istanze è sicuro perché rinominare
+> una variante non ne cambia l'id.** Le esistenti puntano ai nodi rinominati
+> (`…, Full Width At Xs=false`) e non se ne accorgono: **le quattro somme di parte del dump
+> sono rimaste identiche alla cifra** dopo aver toccato due delle famiglie più usate del
+> file. È la stessa proprietà già sfruttata per `Card/picture/stretch` il 21/08.
+
+> **`clone()` perde i `componentPropertyReferences` dei discendenti**: ogni clone li ha
+> ripristinati copiandoli dalla sorgente **per percorso** (`indice:nome`), con la guardia
+> `rimessi === attesi.size` che si rifiuta. Il conto per metà — **59/59** e **51/51** — è la
+> prova che nessun legame property⇄nodo è andato perso, e va contato, non guardato.
+
+> **La trappola di `setProperties` morde solo quando variante e testo si scrivono NELLA
+> STESSA chiamata.** La nota vecchia («cambia una VARIANTE azzera le property di testo») è
+> vera in quella forma: scrivendo **solo** la variante in una chiamata separata, etichette,
+> `Has Icon`, `Is Link` e `Icon Type` sono sopravvissuti su tutte e nove le istanze —
+> verificato contro una cattura fatta prima.
+
+> **E l'override d'istanza che il portatore sostituisce non sopravvive allo scambio**, che è
+> esattamente quello che si vuole: riportando un'istanza a `=false`, `wrap` legge `HUG`,
+> cioè segue il main — non resta un forzante nascosto che renderebbe `=false` una bugia. La
+> prova va letta in una **call pulita**: il `resa: 390` letto nella stessa call della
+> scrittura era la rilettura stantia.
+
+**Il cancello di un cambio di portatore è che NON muove niente**: resa 390 su tutti e nove
+(kit 390), diff a blocchi **17,14 %** e bottoni a `12..401` in entrambi — **identici al
+risultato ottenuto con l'override**. L'ancora (`.btn-xs-expand`, `core.css:13477`, la banda,
+i consumatori censiti sul reso, la nota sulla BOOLEAN sostituita) sta ora nella descrizione
+di tutti e due i set.

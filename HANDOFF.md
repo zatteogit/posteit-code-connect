@@ -36,10 +36,15 @@ Tavola STATO rigenerata: **25 chiuse verificate · 4 col gate da rivalidare · 2
 
 ### Aperte da questo giro
 
-- ⚠ **`.btn-xs-expand` non ha un carrier**: la correzione e' un override d'istanza su nove
-  nodi, invisibile a qualunque censimento. Il kit la applica per bottone e solo a xs, quindi
-  un asse di variante sulla famiglia bottoni sarebbe sproporzionato — ma finche' non c'e', la
-  classe puo' ricomparire su un consumatore nuovo senza che niente lo dica.
+- ✅ **`.btn-xs-expand` ha ora il suo carrier** (direttiva dell'utente: «per i button
+  andrebbe prevista la variante»). Asse **`Full Width At Xs = false | true`** su
+  `button/default/on-light` e `button/text/default`, 16 -> **32** varianti ciascuno, metà
+  `false` `HUG` e metà `true` `FILL`. E' ortogonale a `Size` perche' il kit combina `.btn-xs`
+  con `.btn-xs-expand` (`header-content-extra.html:13`). Le nove istanze sono passate dalla
+  variante, e l'override che avevano non sopravvive allo scambio (verificato).
+  ⚠ Scoperto costruendolo: `button/default/on-light` **dichiarava gia'** `Full Width At Xs`
+  come **BOOLEAN orfana** — zero riferimenti su 16 varianti. Non poteva funzionare: una
+  BOOLEAN pilota `visible`, non `layoutSizingHorizontal`. Sostituita dall'asse.
 - ⚠ **Quattro pagine non usano `button-group/default`**: il `.btn-container` e' un FRAME
   grezzo e ogni bottone e' avvolto in un altro FRAME grezzo **che porta il nome del
   componente**. Materiale da ricondurre al componente: e' un giro suo.
