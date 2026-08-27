@@ -187,7 +187,9 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   page** — perché il secondo è quello che si dimentica. Cancello di accettazione,
   misurato e non guardato:
   1. la page **parte da `(0,0)`**;
-  2. tutte le sezioni a `y=0`, fila unica, gutter **200**, ordine alfabetico
+  2. tutte le sezioni a `y=0`, fila unica, gutter **dichiarato dal file**
+     (`.Documentation:section/gap` = **80**; Foundations lo rispetta, `Card` sta a 76 —
+     la regola vecchia diceva 200 ed era stale), ordine alfabetico
      (eccezioni dichiarate: Foundations va in ordine di **lettura**; **«Deprecati» va
      in coda alla fila** — una sezione di scarto in mezzo si legge come materiale vivo);
   3. **zero materiale sciolto** al primo livello — tutto dentro una SECTION;
@@ -1660,7 +1662,25 @@ posizione.
 
 ## PR e routine
 
-PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
+> ⛔ **Niente check-in periodici sui PR di questo repo** (direttiva utente, 27/08).
+> Non programmare `send_later` né altre Routine per ricontrollare un PR, e non ri-armarne
+> uno che trovi vivo: cancellalo. La regola generale — «i webhook non coprono tutto, quindi
+> programma un auto-richiamo» — qui **non paga**: il repo non ha CI configurata
+> (`get_check_runs` risponde 0 e non è un difetto), il revisore è uno solo, e in due mesi
+> nessun check-in ha mai trovato qualcosa di azionabile. Se un PR va seguito, lo dirà
+> l'utente.
+>
+> ⚠ **Cancellare un trigger non basta se la sessione che lo ha creato è ancora viva**: al
+> risveglio se ne arma un altro, e il ciclo riparte con un id nuovo. Il 27/08 ne sono stati
+> cancellati due della stessa sessione a poche ore di distanza. La catena si spezza solo
+> togliendo quello **con `next_run_at` nel futuro** — e questa riga è ciò che impedisce alla
+> sessione successiva di ricrearlo.
+>
+> Le Routine di sessioni finite muoiono da sole (`ended_reason: auto_disabled_session_gone`),
+> quindi non serve ripulire la coda: si guarda solo chi ha `enabled: true` e una prossima
+> corsa.
+
+Storia (non più attiva). PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
@@ -7802,3 +7822,1046 @@ istanze**, e le altre due scritture allargano in **orizzontale**, cioè possono 
 crescere un'altezza. Un'altra sessione sta lavorando sulle schermate (confine dichiarato
 dall'utente il 27/08), e il ciclo per schermata resta suo: qui si **riporta** il delta,
 non si aggiorna la base.
+
+## La page Foundations: verificata e corretta (26/08) — `scratchpad/verifica-foundations.md`
+
+Direttiva dell'utente: **verificare la page Foundations incrociando lo showcase del kit dove
+serve, ma considerando che è una pagina che parla di DESIGN**; poi **fare le correzioni, usando
+collection e stili dedicati alla documentazione**, e **a fine lavoro cancellare le variabili e
+gli stili di documentazione non più necessari.**
+
+Il criterio non è quindi il cancello di fedeltà al kit ma i tre della documentazione: **è vera?
+è completa? può divergere?** Il kit entra solo dove la tavola afferma qualcosa sul codice.
+
+**Reggevano già**: i 41 campioni primitivi di colore (legati, esadecimali esatti), le 112 righe
+semantiche e tematiche (verificate col token risolto: 2 sole divergenze, entrambe sulle ombre e
+per disegno), tutte e 17 le rampe tipografiche nei modi `xs`/`md`/`lg+pop`, il conteggio «63
+stili per componente», e Motion — che è fatta con **animazioni keyframe native** e riproduce il
+ripple fino alla `cubic-bezier(.165,.84,.44,1)` del kit.
+
+**I due difetti che contavano.**
+
+> **La tabella col-N era calcolata sul Bootstrap di serie.** Dichiarava `col-12` = 743 · 726 ·
+> 946 · 1146; il kit ha container **744 · 964 · 1164** → contenuto 720 · 940 · 1140. I numeri
+> erano `750/970/1170 − 24`, cioè i container **stock di Bootstrap 3**, non quelli custom di
+> questo kit. Sopra ci si sommava un errore di famiglia: la divisione **con** gutter presentata
+> sotto l'etichetta «Larghezza *Contenuto*». 27 celle su 28 divergevano. È l'errore già scritto
+> qui per la scala delle utility, in versione speculare: *verificato contro la doc invece che
+> contro il kit.*
+
+> **I campioni avevano smesso di legare il token.** Su Spacing, Radius, Stroke ed Elevation
+> nessun campione legava il valore che documentava (barre a 3× e a 2× il valore, ombre
+> letterali); in Color legavano i fondi e non testi, icone, bordi e ombre. I valori erano giusti
+> *quel giorno*: a essere andata persa era la proprietà «non può divergere» che la tavola
+> precedente aveva. Ora legano tutti — 124 su 124 in Color, e la tavola Typography ha il **modo
+> esplicito per colonna** con lo stile vero applicato, quindi i campioni si risolvono da soli.
+
+**Fatti del kit da non ri-derivare, emersi dal giro.** Il ripple è `1100ms`
+`cubic-bezier(.165,.84,.44,1)` e anima anche `border-width` 20→0 (`core.css:712`, un **anello**
+non un disco); hero e campagna sono slick in `fade` a **speed 1000** (i 500 sono i caroselli di
+card) con `autoplaySpeed 8000` solo nell'hero; il drawer è `0.4s ease-out` (`core.css:12011`);
+il toggle è `left .3s ease` (`:6002`), la floating label `0.2s ease-out` (`:4865`), la progress
+`width .1s linear` (`:6544`); il back-to-top è jQuery `fadeIn(1000)`/`fadeOut('slow')`
+(`poste-it.js:89`), non 250ms — quelli sono dello sticky header (`:8393`); **nel kit non esiste
+nessuna classe skeleton**, e **nessuna ombra con blur 24**: l'unica di produzione è
+`2px 2px 8px 8px rgba(0,0,0,.05)`.
+
+**La corsia della documentazione, ora costruita.** `.Documentation` sale a 57 variabili con una
+scala tipografica propria — **alias alle primitive di prodotto dove esistono**, letterali solo
+per ciò che il prodotto non ha (i corpi 9·10·11·13, l'interlinea 16 e il **peso Medium**, che
+sta lì apposta per non entrare nella scala vera) — più i ruoli di colore del cartiglio
+(`text/*`, `swatch/backdrop`, `accent/xs·sm·md·lg`). E **26 stili `.doc/*`** legati a quelle
+variabili. TEXT senza stile: **1.154 → 172**, e i 172 sono dichiarati (80 sono il contenuto
+simulato delle schede Motion, 87 i gemelli invisibili ora stilati… v. diario).
+
+> **Un cambio di carrier si verifica dal fatto che NON muove niente**, ed è successo tre volte:
+> 813 stili applicati al cartiglio con otto sezioni ferme alla cifra; 87 gemelli invisibili
+> stilati con la tavola Typography ferma a 12.151; 124 campioni di colore legati con la resa
+> identica al token su 112 righe su 112.
+
+> **Un campionario può essere vincolato dalla propria scatola, e allora il legame non basta.**
+> `radius/4` dichiarava 32 e disegnava **28**: Figma clampa il raggio a metà del lato minore e
+> il quadrato era alto 56. È servito portarlo a 64 perché il token legato si vedesse davvero.
+
+> **Il censimento per page accusa i sani — e la pulizia è dove si paga.** Dodici variabili di
+> `.Documentation` risultavano a zero consumatori su Foundations; otto sono usate su Action,
+> Card, Data display e Feedback (47 legami la sola `section/spacing/default`). Cancellarne una
+> sola è stato il risultato giusto: `section/color/surface/main`, il grigio delle sezioni, oggi
+> tutte bianche. Le tre che restano a zero **per costruzione** (`section/gap` — Figma non lega
+> la distanza fra due SECTION — e i due `meta/document-version*`) sono state **descritte**
+> invece che cancellate, così il prossimo censimento non le ri-accusa.
+
+> **E il gutter dichiarato in questo file era stale**: la regola diceva 200, il file dice
+> `.Documentation:section/gap` = **80** (Foundations lo rispetta, `Card` sta a 76). Corretta la
+> regola, non la page.
+
+> **I gradienti non stanno in Foundations, e la ragione è di categoria** (decisione dell'utente,
+> 26/08: *«i gradienti sono solo esempi, non li inserirei»*). I 12 primitivi
+> `color/gradient/bg-color-custom-0N/{from,to}` e i 6 paint style
+> `component/hero/concept-b/bg-0N` sono **fondi editoriali di Concept B**, non fondamenta della
+> palette: un censimento di copertura li segnalerà come mancanti ogni volta, ed è
+> un'**esclusione dichiarata**, non un buco. *Non tutto ciò che è nel sistema appartiene alle
+> fondamenta: la domanda non è «esiste?» ma «è una fondamenta?».*
+
+
+## Motion contro il kit: una `transition` non è un'animazione (26/08)
+
+Censimento della sezione Motion contro le animazioni del kit, su domanda dell'utente. Esito:
+**Motion copre tutto ciò che il kit rende tranne una cosa** — la transizione fra i livelli del
+menu drilldown (`.offcanvas-panel`, `translateX(±488)` + `height 0`, 0,5s, `core.css:12443`),
+ora costruita come scheda `Motion / Menu panels`.
+
+> **Un `grep` sul solo markup non trova le animazioni di un carosello, perché stanno nel JS.**
+> Avevo «corretto» una didascalia togliendo *«fadeInLeft 0.7s (campaign)»* perché
+> `animation-fadeToRight` dava zero file: quelle classi le aggiunge `poste-it.js` al cambio
+> slide (442-447 per l'hero — `fadeOutLeft` sul testo e `zooming` sull'immagine —, 550-553 per
+> campaign-alfa). La didascalia originale era vera e l'ho sostituita con una mezza verità.
+> La regola dell'ancora elenca «CSS, vendor, TUTTI i markup, **JS**, stati dinamici»: mi ero
+> fermato al primo.
+
+> **E una `transition` senza uno stato d'arrivo non anima niente.** Delle cinque lacune che
+> avevo elencato, **quattro non esistono**: `fadeInUp` nel markup sta dentro un **commento
+> HTML**; `.panel-cards:hover` **non esiste** in tutto `core.css`, quindi il suo
+> `transition: all .25s` non ha dove andare (idem `.picture-wrap`); il `:hover` delle frecce
+> dell'hero cambia solo `cursor`. È la classe di `ctrl-btn-*` — *un handler senza bersaglio* —
+> in versione CSS. **Elencare le `transition` e chiamarle «animazioni» è misurare il
+> dichiarato invece dell'effettivo.**
+
+Sulla tavola c'è ora la nota **«Che cosa NON c'è, e perché»**: sei animazioni che il kit
+possiede e non rende mai (`scrollDown`, `ScrollUp`, `animationPatternAbstract-01`,
+`progress-bar-stripes`, `fadeInUp`, i due hover senza bersaglio) sono dichiarate assenti, così
+l'assenza è una scelta scritta e non una dimenticanza da riscoprire.
+
+**API dei keyframe (non è nell'indice, si scopre dagli errori):**
+`node.applyManualKeyframeTrack({type:'PROPERTY', name:'TRANSLATION_X'}, {keyframes:[…]})` — il
+primo argomento **è** il campo, il secondo è un **oggetto** con `keyframes`, non un array.
+Campi visti: `OPACITY`, `TRANSLATION_X`, `TRANSLATION_Y`, `SCALE_XY`, `STROKE_WEIGHT`, `WIDTH`,
+`BACKGROUND_COLOR`; valore `{type:'FLOAT'|'VECTOR', value}`; posizione in **secondi**.
+⚠ **La timeline è del GRUPPO, non della scheda**: le tre schede di «Pannelli e overlay»
+condividono `15825:7` a 3,6s, e una scheda nuova si inserisce in quella durata.
+
+
+## Come si struttura una page di fondamenta (direttiva utente, 26/08)
+
+> **Stare il più possibile alti, categorizzare, e poi fare gli esempi.**
+
+Non è una nota di stile: è il criterio che distingue una **fondamenta** da un **catalogo**. Le
+sezioni di token lo rispettavano già — `primitiva → semantica → componente` *è* quella forma —
+e i due punti che non lo rispettavano erano quelli costruiti guardando il kit invece del
+sistema.
+
+- **Motion aveva undici gruppi di esempi e nessun livello alto.** Aggiunti prima degli esempi:
+  **Easing**, cinque curve con la loro frequenza in `core.css` e il ruolo di ciascuna (ed è un
+  **repertorio chiuso**: un movimento nuovo ne sceglie una, non ne inventa una sesta), ognuna
+  **disegnata dai suoi quattro numeri** invece che illustrata; e **Durate**, che non è una scala
+  ma **tre regimi** — risposta ≤0,5s (transizioni CSS), ingresso/uscita 0,5–1,5s (keyframes e
+  JS), ambiente 3–45s (cicli infiniti, sempre `linear`). Gli 8s dell'auto-play stanno fuori da
+  tutti e tre: sono un'attesa. La nota «che cosa NON c'è» è passata dalla testa alla **coda**:
+  è appendice, non premessa.
+- **Il blocco `utility/spacing` era 41 righe senza una regola davanti** — esempi senza
+  categoria, e l'avevo costruito io lo stesso giorno. Ora la grammatica del nome viene prima
+  dell'elenco, e le 7 costanti sono distinte dalle 34 rampe.
+
+> **Il livello alto non è un riassunto degli esempi: è la ragione dei loro confini.** «Sotto i
+> 100ms non si percepisce come movimento, sopra i 500ms si percepisce come attesa» spiega
+> perché esistono due bande; «un ciclo con easing pulsa» spiega perché l'ambiente è sempre
+> `linear`. Senza quelle frasi la tavola elenca numeri; con quelle, insegna a sceglierne di
+> nuovi — che è il lavoro di una fondamenta.
+
+## Il controllo su Stroke, e il token che la mia stessa memoria dava per creato (26/08)
+
+Sezione Stroke di Foundations verificata e corretta; dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §11. I sette
+campioni legavano già il token giusto coi valori esatti — quello che mancava era tutto
+intorno.
+
+**Inventario degli spessori del kit, da non ri-derivare** (censimento sui CSS di produzione e
+sugli `stroke-width` di SVG e markup): **0** (azzeramenti) · **1** (76 regole + 20 SVG) ·
+**1,5** (7 SVG) · **2** (22 regole + 9 SVG) · **3** (`outline-width` del ring di focus,
+`core.css` 1365 · 1390 · 1438 · 1452 · 10403) · **4** (anello del pallino `.steps`,
+`border: .25rem solid #c6c6c9`, `core.css:11961`) · **8** (2 regole + 1 SVG). Il **2px è il
+focus dei campi** (`border-width: 2px`, `core.css:4953` e sorelle), il **3px è il ring**: sono
+due cose diverse, e in CSS solo la prima occupa spazio. **`0,5px` non compare mai** — le due
+occorrenze di `.5px` in tutto il kit sono correzioni di `padding` in una `calc`.
+
+Ne discende che la scala Figma (`0 · 0,5 · 1 · 2 · 8`) **copre quattro degli otto spessori che
+il kit rende** e tiene un passo che nessuno consuma. Non è stato colmato inventando gradini:
+la tavola ora lo **dichiara**, nella forma già usata per Motion.
+
+> **Una guardia sulle citazioni impedisce di pubblicare un'affermazione falsa — e qui ha
+> smentito questo stesso file.** Stavo per scrivere in tavola che il colore del bordo lo porta
+> **`utility/border/color`**, perché è quello che dice la voce del 20/08 qui sopra. **Quella
+> variabile non esiste**: lo spazio `utility/` contiene solo spaziature e un
+> `display/hidden-xs`, e l'unico portatore di `color/gray/80` con un nome da bordo è
+> `component/advantage-detail-spec/border-color` — un token di *componente* con dentro un ruolo
+> di *utility*. Il controllo è una riga (`vars.some(v => v.name === n)` su ogni token nominato)
+> e va eseguito **prima** di scrivere: su una tavola di documentazione un token inventato è
+> indistinguibile da uno vero, e nessun cancello di geometria lo vede. *Una voce di memoria che
+> dà per fatta una scrittura in Figma è una previsione, non una misura.*
+
+> **Una differenza fra fratelli può essere deliberata, e allora si dichiara invece di
+> uniformarla.** I 31 inchiostri dei campionari erano di due colori — blu su barre e quadrati
+> di Spacing e Radius, grigio scuro sulle linee di Stroke — tutti letterali. La passata unica
+> era la tentazione; il vincolo che produrrebbe la differenza di proposito però esiste (*una
+> linea che sta per un bordo si legge come bordo solo se non è colorata*). Due token,
+> `.Documentation:swatch/ink` e `swatch/rule`, con la ragione in entrambe le descrizioni — più
+> `section/color/surface/muted` per i 17 fondi `#f8f8f8`. **48 nodi legati, zero pixel mossi.**
+
+> **`.doc/label` ha `lineHeight: AUTO`, e il difetto non esisteva finché nessuno mandava a capo
+> quel testo.** Su Radius e Spacing le descrizioni stanno tutte su una riga; alla prima riga di
+> prosa l'interlinea a 11px stringe. Aperto `.doc/prose` (11/**16**, interlinea dichiarata)
+> invece di correggere `.doc/label`, che muoverebbe la scatola di ogni etichetta della page.
+> ⚠ Restano **19 stili `.doc/*` su 26** con `AUTO`: inerti allo stesso modo, e per la stessa
+> ragione.
+
+> **L'incoerenza fra fratelli ha trovato anche il difetto di struttura.** `Radius` ha un gruppo
+> `Component`, `Spacing` ha `Utility responsive`, `Elevation` ha `Responsive`; **Stroke si
+> fermava ai semantici** — dichiarava 8 token su 13, e fra i 5 taciuti c'era l'unico della
+> famiglia che risponde al breakpoint (`component/table/viewport/border-width`, 1 a xs e 0 da
+> sm). *Il fatto notevole di una famiglia è spesso proprio quello che la tavola omette.*
+
+## Ciò che non è nel kit non va scritto in Foundations (direttiva utente, 26/08)
+
+> **Il concetto è: ciò che non è nel kit non va scritto qui. Se ci sono degli stroke così
+> ampi li mettiamo, altrimenti no. Stessa cosa in Motion: se non ci sono quelle cose nel kit,
+> togliamole.**
+
+È la regola dell'ancora applicata alla tavola invece che alla libreria, e ha due conseguenze
+simmetriche che vanno lette insieme: si **aggiunge** ciò che il kit rende e non c'è, e si
+**toglie** ciò che c'è e il kit non rende — comprese le note che *elencano* le assenze, perché
+anche quelle scrivono nel file cose che nel kit non ci sono. Eseguita su Stroke e Motion;
+dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §12.
+
+**Inventario degli spessori, dal DOM renderizzato — questo sostituisce quello del §11, che era
+un grep.** `tools/gate/sonda_stroke.mjs`, 50 pagine × 4 larghezze, più un passaggio che mette
+davvero a fuoco gli elementi perché il ring esiste solo da focus: **1** (16.351 lati, 50
+pagine) · **2** (71, 7) · **4** (672, 9 — l'anello delle forme animate di Concept B) · **8**
+(6, 3) · **3** di `outline-width` (2.625, 50 — il ring di focus). Rifiutati per **categoria**,
+non per valore: **50 e 100**, che sono la proprietà `border` usata per *disegnare un
+triangolo*; l'**outline 5** dello user agent; il **3,846** di un `<path>` inline di una pagina
+sola. **0,5 non compare mai** e **1,5 nemmeno** — i sette `stroke-width="1.5"` stanno **dentro
+lo sprite delle icone**, che il DOM non raggiunge.
+
+> **Il grep e il DOM danno due inventari diversi, e la differenza non è rumore: è il
+> fenomeno.** Il grep diceva «mancano 1,5 · 3 · 4, avanza 0,5»; il DOM dice che 1,5 è **fuori
+> perimetro**, che il 4 non è dove pensavo, e che esistono due valori da rifiutare per una
+> ragione di categoria. *Su una tavola che insegna, «cosa è possibile» e «cosa il kit rende»
+> non sono la stessa domanda.*
+
+**La scala ora è `0 · 1 · 2 · 3 · 4 · 8`**, rinominata **per valore** e non per indice: le
+sorelle `spacing` e `radius` sono scale **moltiplicative** su base 8, dove l'indice porta
+informazione; gli spessori sono sei valori senza passo, e con questa scala l'indice
+coinciderebbe col valore **cinque volte su sei** — cioè il contratto che regge quasi sempre e
+tradisce chi lo verifica su un campione. Nato anche `stroke/focus-ring` (→ 3), gemello di
+`color/accessibility/border/focus`, che il colore lo portava già; il 4 resta senza semantico
+perché non ha ancora un ruolo, e **un legame inventato nasconderebbe il buco invece di
+colmarlo**.
+
+> **Una transizione senza nessuno che cambi lo stato è la classe `ctrl-btn-*` vista
+> dall'altro lato.** Avevo costruito la scheda `Motion / Menu panels` come «l'unica cosa che a
+> Motion mancava»: la transizione `.offcanvas-panel` (translateX ±488 + height 0, 0,5s) esiste
+> nel CSS, il markup c'è su 31 pagine, e **nessuno la innesca** — `navSideMenu`,
+> `menuPanelOpn`, `menuBack` e `menuReset` sono commentate per intero (`utilita.js` 494-560).
+> Avevo verificato che CSS e markup ci fossero, non che quel codice fosse vivo. *Il controllo
+> che la trova è cercare chi scrive la classe, e poi guardare se quella riga è dentro un
+> commento.*
+
+**Easing: i cinque diagrammi sono esatti, e c'è una sesta curva.** Ricalcolate le bezier dai
+numeri CSS (`M 0 40 C 104x₁ 40−40y₁ 104x₂ 40−40y₂ 104 0` nel box 104×40 con la `y`
+invertita): `linear`, `ease-in-out`, `ease-out`, `ease`, `out-quart` combaciano tutte, e le
+frequenze dichiarate — 31 · 18 · 16 · 4 · 4 — combaciano alla cifra con `core.css`. Il
+repertorio **CSS** è chiuso su *tutti* i fogli del kit, bootstrap compreso. Ma otto animazioni
+sono **jQuery `.animate()` senza easing esplicito**, cioè **`swing`** — back-to-top, quattro
+scroll dolci, l'altezza del carosello Bootstrap — tutte e otto verificate come codice vivo. È
+un **coseno, non una bezier** (`0,5 − cos(πt)/2`): il diagramma va **campionato**, perché
+approssimarlo con una bezier disegnerebbe un'altra curva con l'aria di essere quella giusta.
+
+> **Nella forma abbreviata `animation: 4s ease-out 0s 1 fadeIn` il primo tempo è la durata e
+> il secondo il delay, e un censimento che li somma inventa valori che non esistono.** Il
+> blocco Durate elencava un **7s** fra le durate d'ambiente: 7s è lo **sfasamento** di una
+> bolla, non la durata di niente. Nello stesso giro sono cadute altre due affermazioni: i
+> valori «di core.css» comprendevano 0,35s e 0,6s, che sono di **bootstrap**; e «ambiente
+> sempre linear» è falso — il lampeggio del pallino attivo di `.steps` è **3s ease-in-out
+> infinite** (`core.css:11984`), e `.steps` è reso da `cerca-spedizioni`.
+
+> **`layoutSizingHorizontal = 'FILL'` su un testo dentro un frame che HUGGA non lo vincola: fa
+> crescere il frame.** Le nove didascalie `Info` di Motion sono `WIDTH_AND_HEIGHT` e le due più
+> lunghe uscivano dalla tavola di 160 e 811px; la prima correzione le ha **allargate**. Si
+> vincola il genitore, poi il figlio — e dove il genitore non ha auto-layout, l'unica leva è
+> `resize()`. E l'ultimo «sbordamento» non lo era: `absoluteBoundingBox` **ignora il ritaglio**,
+> `absoluteRenderBounds` no, ed è la seconda a dire se un nodo esce davvero.
+
+## Quattro geometrie, nove nomi: la firma separa «disegnato male» da «al posto sbagliato» (26/08)
+
+Rilievo dell'utente: *«Feedback di interazione ha easing cubic-bezier, Sfondi animati linear…
+hanno lo stesso diagramma?»* Sì — e i due gruppi dichiaravano due curve opposte. Ogni gruppo di
+Motion porta una miniatura 64×64 con **17 pallini**, e **cinque su nove** portavano quella di
+un'altra curva. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §13.
+
+> **Raggruppare per FIRMA GEOMETRICA invece che per nome dice in una riga che lavoro hai
+> davanti.** Nove miniature, **quattro geometrie distinte** — e ognuna combacia con la propria
+> curva a **rms 0,0001**. Quindi nessuna era disegnata male: mancava la striscia di `out-quart`
+> e le altre erano state pescate «a occhio» fra le quattro disponibili. Le due diagnosi portano
+> a lavori diversi — ridisegnare nove, contro costruirne una e spostarne quattro — e il
+> controllo che le separa costa una chiamata.
+
+> **La regola di campionamento si ricava dai pezzi che ci sono, non si inventa.** I 17 pallini
+> non sono equispaziati né nel tempo né lungo la curva: sono campionati sul **parametro della
+> bezier** (`t = i/16`), posati a `x = 4,5 + 52·x(t)` e `y = 56,5 − 52·y(t)` nel riquadro 64×64
+> — verificato sul primo punto di una striscia esistente e ritrovato esatto al centesimo. Con un
+> campionamento uniforme nel tempo la striscia nuova sarebbe stata **plausibile e diversa da
+> tutte le altre**, cioè il difetto che nessuno verifica.
+
+> **Dove la didascalia dichiara più di una curva, la miniatura prende la prima** — il movimento
+> principale del gruppo: `ease-out` il drawer, `ease-out` la floating label, `ease` la
+> transizione delle slide. Una miniatura sola per un gruppo con tre easing è lossy per
+> costruzione, e va detto quale delle tre sta mostrando.
+
+Esito: nove su nove combaciano con la curva che dichiarano, scarto **0**. `ease-in-out` non è
+più la miniatura di nessun gruppo — resta nella tavola Easing, dove il kit la usa 18 volte.
+
+## La coorte di timeline è il GRUPPO, e quindi il raggruppamento governa i tempi (26/08)
+
+Tre rilievi dell'utente su Motion — il range da sistemare, `Progresso e tracking` che mostra due
+animazioni senza rapporto, e la scheda corta che aspetta la lunga prima di ripartire — hanno una
+causa comune: **la timeline appartiene al frame di gruppo**, quindi la durata la detta la scheda
+più lunga e il raggruppamento, che sembra editoriale, è tecnico. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §14.
+
+**Fatto**: i nove gruppi per famiglia UI diventano **tre per regime** — gli stessi che il blocco
+`Fondamenta — Durate` già dichiarava. Risposta (coorte 5,8s) · Ingresso e uscita (14s) ·
+Ambiente (40s). Il tempo morto peggiore passa da **32s a 2,2s**, e dove una scheda è più corta
+della coorte la sua sequenza **si ripete** invece di congelarsi — più fedele, perché nel kit
+quelle animazioni sono `infinite`. La miniatura di easing è scesa dal gruppo alla **scheda**: su
+un gruppo per regime una curva sola è sbagliata per costruzione.
+
+> **Il `range` non ha nessuna animazione resa nel kit.** La sola transizione dichiarata sul
+> pomello (`background-color, border-color, box-shadow 0,15s`) **non ha uno stato d'arrivo**:
+> `:active` rimette lo stesso `#0047bb`, `:hover` cambia solo il cursore, il `box-shadow` di
+> focus è **commentato** (`core.css:6378-6386`) e `border: 0`. La pista (`.form-range-track`) la
+> scrive il JS senza transizione. Quarta occorrenza della classe «transizione senza bersaglio»,
+> dopo `.panel-cards:hover`, `.picture-wrap` e le frecce dell'hero. Scheda rimossa.
+
+**Fatti del kit da non ri-derivare** — le bolle di Concept B, misurate sul DOM:
+
+| span | 1 | 2 | 3 | 4 | 5 | 6 | 7-10 |
+|---|---|---|---|---|---|---|---|
+| `-01` durata | 25s | **12s** | **20s** | **18s** | **12s** | **15s** | 25s |
+| `-01` delay | 3s | 2s | 4s | 2s | 4s | 3s | 0s |
+
+Il gruppo `-02`/`-03` (particelle, `animate-DownUp`) è omogeneo: **tutti a 25s**, delay
+`0·2·4·0·0·3·7·15·2·0`. Ciclo completo del gruppo **25 + 15 = 40s**. Il periodo comune di `-01`
+è invece lcm(25,12,20,18,15) = **900s**: *una durata di loop finita per un ambiente è una
+scelta, non un fatto*, e va dichiarata.
+
+> **Un grep sulle shorthand non legge la cascata, e la conclusione era clamorosa.** Dal CSS
+> avevo dedotto che le regole `nth-child` ridichiarano `animation` senza durata — la shorthand
+> la rimette a `0s` — quindi che sei span su dieci **non si animano affatto**. Falso: le durate
+> stanno in dichiarazioni `animation-duration` separate che il pattern non catturava.
+> ⚠ E la sonda ovvia non serviva: `sonda_dom.mjs` **inietta `animation: none !important`** per
+> congelare la pagina prima di misurare, e rispondeva `animationName: none` su tutto. *Uno
+> strumento che spegne la quantità che vuoi misurare non dà un dato sbagliato: ne dà uno vuoto,
+> che si legge come una conferma.*
+
+**L'API dei keyframe, ricavata dal messaggio di validazione** (non è nell'indice):
+
+```
+node.applyManualKeyframeTrack(campo, { keyframes: [{easing, value, timelinePosition}] })
+  campo = { type: 'PROPERTY', name: <enum> }
+     CORNER_RADIUS · STROKE_WEIGHT · STACK_SPACING · STACK_PADDING_{LEFT,TOP,RIGHT,BOTTOM} ·
+     WIDTH · HEIGHT · RECTANGLE_*_CORNER_RADIUS · BORDER_{TOP,BOTTOM,LEFT,RIGHT}_WEIGHT ·
+     STACK_COUNTER_SPACING · OPACITY · GRID_{ROW,COLUMN}_GAP · TRANSLATION_{X,Y,XY} ·
+     ROTATION · SCALE_{X,Y,XY} · PATH_TRIM_{START,END}
+  campo = { type: 'INDEXED_ITEM', collection: 'fills'|'effects', index: N }    ← i colori
+node.timelines → [{id, duration}]   ·   node.setTimelineDuration(id, secondi)
+```
+
+`manualKeyframeTracks` è chiavato **per proprietà**, e per `fills` ha un secondo livello per
+indice di vernice — non per timeline: per questo `Object.values(...)` su di esso legge zero
+sulle tracce di colore, e un censimento che si ferma lì dichiara «nessuna animazione».
+
+> **Due controlli positivi hanno reso sicura tutta la ristrutturazione, e costano due chiamate.**
+> I keyframe sopravvivono a un cambio di gruppo (cambia solo l'id della timeline) e a `clone()`
+> — verificato spostando e clonando una scheda vera, rileggendo la firma e rimettendo a posto.
+
+> **Un clamp che «porta dentro» una pista la appiattisce.** Tagliando le particelle a 28s, 16
+> piste restavano con meno di due keyframe e le ho forzate a `[0, 28]`: così si perde il delay e
+> il ciclo, e resta una deriva lenta al posto dell'animazione. Ricostruite dai **numeri del
+> kit** (`[delay, delay+25]`), che era l'unica fonte che sapesse dove andavano.
+
+## Un nome che descrive un asse diverso da quello su cui hai partizionato (26/08)
+
+Rilievo dell'utente: *«secondo quale criterio il ripple non segue un gesto?»* Nessuno — il
+ripple parte da un **mouseup** (`poste-it.js:583`) e il back-to-top da uno **scroll** (`:89`),
+quindi «Ingresso e uscita — entra o esce da solo» era **falso per due schede su cinque**.
+L'errore non era nel raggruppamento ma nel nome, e nasceva dal blocco `Fondamenta — Durate`,
+dove quella frase era stata scritta un giro prima e da lì propagata.
+
+**La partizione regge; a separare i tre regimi non è chi li innesca ma quanto durano:**
+Risposta ≤0,6s, una **transizione fra due stati**, troppo breve perché l’occhio la segua — non
+percepisci il movimento, percepisci che qualcosa è cambiato — e si ferma dove la lasci; Ingresso e uscita 0,5–4s, **keyframes a iterazione singola** che percorrono un
+arco intero e arrivano in fondo qualunque cosa succeda; Ambiente, cicli infiniti. L'innesco è
+**ortogonale**, e ora sta nelle didascalie delle schede, nella forma
+`che cosa lo innesca › meccanismo e durata › ancora nel kit`.
+
+> **Un nome che descrive un asse diverso da quello su cui hai partizionato è peggio di un nome
+> generico**: la partizione resta giusta, ma chi la legge ne deduce una regola falsa e la
+> applica al caso dopo. Non lo scopri rileggendo il nome — lo scopre qualcuno che chiede
+> «secondo quale criterio?» del caso che non ci sta.
+
+> **Una guardia sull'indicizzazione che rifiuta batte un `continue` che tira dritto.** La
+> passata sulle didascalie cercava la scheda per **testo del titolo** e non trovava le tre di
+> Ambiente («Intro B · background geometrico» contro la chiave «Intro B background»): con un
+> `if (!k) continue` avrei riscritto dodici schede su quindici lasciando tre didascalie vecchie
+> in mezzo alle nuove. Si indicizza per **nome di nodo**, con la guardia sul numero atteso.
+
+> **In un frame senza auto-layout una decorazione si posa a coordinate, e nessuno la ferma**
+> (26/08, le miniature di easing di Motion). Messa la miniatura a `x = 1008` con margine destro
+> 40 — simmetrico al sinistro, quindi «giusto» — senza guardare che il sottotitolo è largo 1000
+> da `x = 40`: **32px di sovrapposizione su tutte e quindici le schede**, visibile solo sulle
+> tre in cui il testo va a capo. Le stesse miniature dentro una riga auto-layout non avrebbero
+> potuto sovrapporsi a niente. Il controllo costa una riga — `testo.x + testo.width − mini.x` —
+> e va fatto **quando si posa**, non quando qualcuno lo vede.
+
+## Auto-layout dove è opportuno, e la lista di dove non lo è (26/08)
+
+Direttiva dell'utente, che è anche la regola già scritta in questo file. Censite **87 frame
+senza auto-layout** con più di un figlio sulla page Foundations; la domanda non è quanti sono,
+è **quali sono l'eccezione giustificata**. Restano assoluti, e la ragione va scritta: le
+**stage** e i **viewport** delle animazioni (i figli si sovrappongono e li muove un keyframe —
+l'auto-layout combatterebbe con la traslazione), i **binari** dei caroselli e gli `objgroup`
+delle bolle (la posizione *è* il dato animato), le **miniature di easing** (17 pallini a
+coordinate calcolate), i **diagrammi di wrap** di Breakpoint (le celle devono cadere sulle
+colonne della griglia) e i due `Swatch` di overlay in Color (rettangoli sovrapposti).
+
+Convertite le **15 schede di Motion**, che sono l'unico posto dove il contenuto cambia — e dove
+il difetto era nato: `scheda VERTICAL(28/40/40/40, gap 32, HUG)` → `testata HORIZONTAL(gap 24)`
+→ `[testi VERTICAL(gap 4) | miniatura]` + `esempi` + i cursori in `ABSOLUTE`. **La miniatura
+entra nel FLUSSO**: è questo a rendere la sovrapposizione impossibile, non un numero più
+prudente. Sono caduti da soli due ritmi arbitrari — il distacco fra sottotitolo ed esempio
+andava da 10 a 58px, il padding inferiore da 32 a 144 — e l'altezza della scheda è ora
+**derivata** invece che dichiarata.
+
+> **`layoutPositioning = 'ABSOLUTE'` impostato DOPO che il genitore è diventato auto-layout
+> perde la posizione del figlio.** Il cursore della scheda di controllo è finito a `x = 40`:
+> la conversione impila i figli, e dichiararli assoluti dopo li lascia dove l'impilamento li ha
+> messi. Si cattura `x`/`y` **prima**, si converte, e si riscrive la posizione **spostata del
+> delta del contenuto** — i cursori puntano a qualcosa dentro il viewport e devono seguirlo.
+
+> ⚠ **`figma.createFrame()` nasce `FIXED 100×100` e RITAGLIANDO.** I primi wrapper hanno
+> schiacciato una scheda a 300px (un viewport da 390 dentro un `esempi` rimasto a 100). Il
+> ritaglio è la trappola già scritta qui per le righe di `home`: ogni frame creato in questo
+> file va dichiarato `clipsContent = false` e portato a `HUG` sui due assi.
+
+## Le didascalie erano giuste e i keyframe no (26/08)
+
+Domanda dell'utente: *«le animazioni di esempio sono fattivamente quanto espresso in kit?»*
+Avevo verificato le **didascalie** contro il kit, mai i **valori**. Dodici scarti, otto
+sostanziali; dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §15.
+
+Fatti del kit da non ri-derivare. `.ripple`: `1100ms cubic-bezier(.165,.84,.44,1)`,
+`border-width: 20px`, **`border-color: #fff`**, e si accende su **ogni `.btn`** tranne
+`btn-cta`, `btn-link`, `back-side-panel`, `disabled`, `readonly` (`poste-it.js:559-583`).
+`@keyframes blink` è `#0047bb ⇄ #fff` sul **background** dello `span.step-number` (il bordo
+resta blu per la regola `.active`). `.toggles` pista **`#e2e2e6` → `#dae2ff`** in
+`0.3s ease`, pomello `#fff → #0047bb` in `0.1s ease`, corsa `left −1px → 1rem` in `0.3s ease`
+(`core.css:5985-6023`). Floating label: `font-size: .875rem` da 1rem = **scala 0,875**, non
+0,7. `.progress-bar { min-width: 1.25rem }` = **20px**, quindi `enlargeWidth` da `width: 0`
+parte da 20 e non da 0. `fadeInLeft`/`fadeOutLeft` **700ms ease-in-out**, `zooming` **500ms
+linear** con lo stop al 50 % (opacità a 1 a metà). Back-to-top: `fadeIn(1000)` = 1s e
+`fadeOut('slow')` = **600ms**. Hero slick: `autoplaySpeed: 8000` + `speed: 1000` → ciclo **9s**.
+
+> **Verificare la didascalia non è verificare l'animazione, e una didascalia giusta rende lo
+> scarto invisibile.** Quella dell'hero diceva già «Auto-play, ogni 8s › Cross-fade 1s» ed era
+> **corretta**, mentre i keyframe sotto battevano a 7 e a 6 secondi. Chi legge la scheda legge
+> la frase e conferma; chi la guarda non ha un cronometro. L'unico controllo che discrimina è
+> numero contro numero, sui keyframe, non sul testo che li descrive.
+
+> **Un valore inventato che sta nella stessa classe di quello vero è il più difficile da
+> vedere.** `scale 0,7` per la label è plausibile (una label che rimpicciolisce) e il vero è
+> `0,875`; `#474747` per la pista del toggle è plausibile (uno switch che si accende scuro) e
+> il vero è `#dae2ff`, cioè un azzurro. Nessuna misura di geometria e nessun censimento dei
+> legami li trova: la scheda non impagina niente e i nodi non hanno legami sbagliati.
+
+> **Nel kit il cambio di tab non ha NESSUNA transizione**, e la scheda ne mostrava tre.
+> L'indicatore è un `::after` sul `<li>` attivo (`core.css:10510`, nessuna `transition`),
+> l'etichetta cambia peso con `.active`, e i `.tab-pane` del kit **non portano mai `.fade`**
+> — verificato su tutte le occorrenze del markup. Tre tracce portate a scambio discreto. *È la
+> classe «transizione senza bersaglio» vista dal lato opposto: qui il bersaglio c'è e la
+> transizione no.*
+
+> **Modellare un caso in cui il kit non rende nulla non è fedeltà.** Il ripple stava su un
+> `btn-default` bianco con il tratto grigio. Il kit lo dà bianco su *ogni* `.btn`, quindi sui
+> `.btn-default` (fondo trasparente) è invisibile: il caso leggibile è `.btn-primary`.
+> Bersaglio portato a blu, tratto a bianco — il numero era già giusto, si perdeva il fenomeno.
+
+> **`applyManualKeyframeTrack(campo, {keyframes: []})` CANCELLA la traccia.** È il modo di
+> togliere un'animazione senza toccare il nodo.
+
+> **Il battito del kit costringe la durata della coorte, perché la timeline è del GRUPPO.** Il
+> ciclo hero è 8+1 = 9s: per farcene stare due esatti il gruppo `Ingresso e uscita` è passato
+> da 14 a **18s**. Perché la coda morta non tornasse a crescere — la ragione per cui i gruppi
+> erano stati rifatti — le altre schede sono state riempite **col passo che già avevano**:
+> ripple 6 → 8 cicli (periodo 2,1s), carosello con una quarta passata replicando la finestra
+> `[4,05 · 8,10)` a `+8,10`, tracking bar con la coda a 18 (`forwards`). *Riempire replicando
+> un periodo misurato non inventa nessun tempo; allungare le durate lo farebbe.*
+
+## Otto rilievi sulle schede Motion (26/08) — e la nota sulle frecce dell'hero era sbagliata
+
+Dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §16.
+Nasce il blocco **`Fondamenta — Dichiarato e non reso`** in coda alla sezione: nove righe di
+CSS e JS che descrivono un movimento che il kit non rende mai.
+
+**Fatti del kit da non ri-derivare.**
+
+- ⚠ **Correzione a questo file: `.hero-arrows` ESISTE.** La nota «nel kit le frecce non si
+  rendono affatto» riguardava **`.hero-h-scroll-controls`**, un altro contenitore. Le frecce
+  dell'hero sono **36×36, raggio 4, fondo trasparente, a 8px dal bordo, `top: 40px`**
+  (`core.css:7127-7180`) e rendono a **414 e 1334**; a 768 e 1024 le spengono **tre media
+  query strette** — `768-818`, `992-1042`, `1200-1250` (`:7475-7492`). *Partizione non
+  contigua, e la larghezza su cui avevo misurato la prima volta cadeva dentro una delle tre.*
+- **Il drawer mobile è 100vw, non `calc(100vw − 24px)`**: il kit dichiara il `calc`
+  (`core.css:12834`) ma **la riga immediatamente precedente è `width: 100% !important`** e
+  vince. Misurato dal DOM su `menu`: a 414 rende **414**; a 768 e 1334 rende 548 con padding
+  `84/24/24/48`, a xs `60/0/24/24`. *Un `!important` sulla riga sbagliata è un difetto che si
+  legge come una feature.*
+- **Il campo di form**: `.form-control` 40 alto, `padding: 0 8`, `border-bottom: 1px #909194`;
+  al focus **2px `#0047bb`** (`core.css:4949-4954`), con la sola transizione di **colore**
+  (0,15s, da Bootstrap) e lo spessore che scatta. Il bordo cresce **verso l'alto** — in CSS sta
+  dentro il box e il fondo non si muove: in Figma servono `HEIGHT` **e** `TRANSLATION_Y = −1`.
+  La label flottante va anche a **`left: 0`** (`:4874`), non solo in alto.
+- **Il kit non si ramifica sul dispositivo di input, e nessun hover è animato.**
+  `@media (hover: hover)`, `(pointer: coarse)` e `(pointer: fine)` **non compaiono mai** in
+  `core.css`; e il censimento sui blocchi di regola dà **zero** regole `:hover` che dichiarino
+  una `transition` e **zero** selettori con `transition` che abbiano anche una variante
+  `:hover`. Quindi una distinzione mouse/touch su Motion modellerebbe una differenza che il kit
+  non ha. *Quello che paga è che il GLIFO corrisponda al gesto — un pallino dove c'è un tocco,
+  un mouse con la rotella dove c'è uno scroll: è leggibilità, non fedeltà.*
+- **La banda del regime «Risposta» è 0,1 – 0,6s.** Lo **0,6s è vero** (il carosello Bootstrap
+  di `content-hero-double-01`, l'unica pagina che usa `.carousel` invece di slick); lo **0,5s
+  no** — le due occorrenze in `core.css` sono transizioni senza bersaglio; e il terzo 0,6s,
+  quello di Bootstrap sulla progress bar, il kit **lo riscrive a 0,1s** (`:6544`).
+
+**Tre regole di metodo.**
+
+> **Un difetto che si vede su N−1 casi su N e non sull'ultimo non è casuale: la differenza fra
+> l'ultimo e gli altri è che dopo di lui non c'è niente.** I cursori derivavano all'indietro
+> fra la fine del gesto e il tap successivo, perché fra due keyframe Figma interpola la retta,
+> non «quello che hai scritto»; l'ultimo tap non aveva un keyframe dopo e restava fermo — ed
+> era l'unico che si vedeva bene. Rimedio generico: una **tenuta** al valore raggiunto e il
+> ritorno a zero come scatto di un millesimo mentre l'opacità è già 0. Sei cursori su sedici,
+> cioè esattamente quelli con più di un gesto.
+
+> **La durata della coorte decide quali casi una scheda può mostrare.** Con due slide il loop
+> chiude solo se le transizioni sono in numero **pari** e l'ultima cade **sulla fine** della
+> timeline: a 18s con due transizioni entrambe le attese erano costrette a 8s, cioè entrambe
+> automatiche, e la pressione manuale della freccia non era esprimibile. A 14s le attese
+> diventano 4 e 8 e il caso manuale entra **senza inventare un tempo**.
+> ⚠ Accorciando la durata vanno **disfatti** i riempimenti fatti per quella lunga: un keyframe
+> oltre la durata non dà errore, la traccia viene troncata e il nodo resta all'ultimo valore
+> raggiunto, poi salta al loop. Guardia: zero keyframe oltre la durata, e l'ultimo di ogni
+> gruppo esattamente sulla sua durata.
+
+> **Togliere una scheda toglie anche la prova che l'ha resa sbagliata.** Il cambio di tab non
+> ha nessuna transizione nel kit, quindi la scheda va via — ma la misura che lo dimostra va
+> scritta dove qualcuno la ritrovi, altrimenti la si riscopre costruendola una seconda volta.
+> È il motivo del blocco `Dichiarato e non reso`, e la sua prima voce.
+
+## Un numero che contraddice un invariante non si spiega, si verifica (26/08)
+
+Rilievo dell'utente su Motion: il titolo di un regime scritto **sopra** le card del blocco
+precedente. **Il numero l'avevo calcolato un'ora prima e archiviato**: il censimento dei
+blocchi diceva `Durate 993–1472` e `Risposta 1424–4995`, cioè **−48**, e il mio ragionamento
+era «overlapping? … non mi fido di questo conto». Il gate di igiene di questo file elenca al
+punto 4 *«zero sovrapposizioni fra fratelli»*: avevo la regola **e** il numero.
+
+Censite tutte le giunzioni: **due sovrapposizioni** (−48 e −8) e **tre gutter diversi**
+(40, 27, 27). I blocchi non erano impilati da una regola: erano posati a mano, e le altezze
+sono cresciute sotto quando ho riscritto due testi lunghi. Ri-impilati a gutter 40 uniforme.
+
+> **Una SECTION non ha auto-layout, quindi la colonna dei suoi blocchi è una convenzione che
+> nessuno applica.** Ogni scrittura che cambia un'altezza può aprire una sovrapposizione più
+> in basso, e non fallisce niente. Finché la sezione resta così, il controllo dei gutter va
+> rifatto **dopo ogni scrittura**, non a fine giro — ed è un conto di due righe:
+> `figli ordinati per y`, `gap = y[i] − fine[i−1]`, tutti uguali e positivi.
+
+> **Il secondo difetto si vedeva nello stesso ritaglio, ed era preesistente.** I tre blocchi
+> `Fondamenta —` allineavano il titolo a **80**, i tre regimi (e il titolo della sezione, che
+> è il bordo vero) a **104**. Due famiglie internamente coerenti, due bordi sinistri sulla
+> stessa tavola: nessuna misura *dentro* una famiglia poteva trovarlo. Padding orizzontale dei
+> `Fondamenta` da 40 a 64 → nove titoli su nove a 104, altezze invariate.
+
+## La posa di un cursore non si scrive, si deriva (26/08)
+
+Rilievo dell'utente: centrando il contenuto di una scheda il bersaglio si è spostato e il
+cursore no. Vale per tutti: **ogni cursore è un figlio `ABSOLUTE` della card con x/y scritti a
+mano**, mentre il bersaglio vive dentro un contenitore auto-layout. Qualunque riflusso — un
+centraggio, una didascalia che guadagna una riga — sposta il bersaglio e lascia il cursore dov'è.
+**Non fallisce niente**: l'animazione gira, il cursore si muove, e indica il vuoto.
+
+> **La guardia non ha bisogno di sapere quale sia il bersaglio.** Si proietta il punto d'arrivo
+> (centro a riposo + la prima traslazione non nulla) e si prende il **nodo più piccolo che lo
+> contiene**: se è un bottone, una freccia, un innesco, va bene; se è lo sfondo della card o il
+> contenitore stesso, il cursore è fuori mira. Su 17 cursori ne ha trovati **due**, e uno dei
+> due l'avevo rotto **nella stessa chiamata** in cui l'avevo costruito — calcolata la posa dalla
+> geometria, poi allungata la didascalia, e la card è cresciuta di 20px sotto il valore appena
+> fissato. Lo scarto era esattamente una riga di testo.
+
+> **Un glifo che si sposta insieme a ciò che indica non indica niente.** Il mouse dello sticky
+> header portava la stessa traslazione della pagina: si leggeva come «qualcosa scende», non come
+> «qualcuno scorre». L'indicazione standard è l'opposto — il dispositivo è il punto fermo e il
+> movimento sta tutto nella rotella. E la sua posizione si **calcola dai figli** (il corridoio
+> fra il bordo del contenuto e il bordo del viewport), non si sceglie a occhio.
+
+## Un fotogramma fermo è uno stato (26/08) — e cinque rilievi che nessun numero vede
+
+Giro di rilievi dell'utente su Motion. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §19.
+
+**Fatti del kit da non ri-derivare.** `.slick-dots li button`
+(`accessible-slick-theme.css:158-183`) è **16 × 13,2, `border-radius: .825rem` = 13,2**, bordo
+`1px #909194`, fondo bianco; l'attivo è **28** con fondo e bordo `#0047bb`; `li { margin: 0 8px }`
+→ gap **16**. **Nessuna `transition`: il cambio è istantaneo.** `.btn { overflow: hidden }`
+(`core.css:724`), quindi il ripple è **ritagliato dal bottone**; `.ripple` ha `opacity: 0` nella
+regola base e `poste-it.js:583` lo appende come **ultimo figlio** del `.btn`, quindi dipinge
+**sopra** l'etichetta e nasce **dove si clicca** (`relX`/`relY`). Su `.btn-default` dentro
+`.concept-b`/`.panel-cards-trendy` non in `mode-dark` il bordo del ripple è **`#5d5e61`**, non
+bianco (`core.css:745-752`).
+
+> **Un fotogramma fermo è uno stato, e va confrontato come tutti gli altri.** Il ripple mostrava
+> a tavola ferma un arco bianco da 20px sopra l'etichetta, perché il nodo aveva `opacity: 1`
+> mentre il suo primo keyframe è 0. Il censimento che ne esce è di due righe — `node.opacity`
+> contro il primo keyframe della sua traccia `OPACITY` — e ha trovato **18 nodi**: il modal e il
+> suo backdrop, i due overlay dei drawer, tutte e dieci le bolle, il back-to-top. Tutti
+> mostravano fermi uno stato che nel kit non si vede finché non lo si innesca, e **nessuna
+> misura di geometria o di keyframe poteva vederlo**: i valori animati erano giusti.
+
+> **Rinominare un nodo non è correggerlo.** Sul drawer mobile avevo scritto la diagnosi nel nome
+> e lasciato il nodo a **296 dentro un viewport da 320** — cioè modellando proprio il
+> `calc(100vw − 24px)` che il kit non rende. Un difetto del kit va **nel posto dove vivono i
+> difetti del kit** (`CENSIMENTO.md`), e il modello va corretto.
+
+> **Interpolare una proprietà che il kit cambia di scatto produce un «reset strano».** I dot dei
+> caroselli animavano la larghezza fra keyframe lontani, quindi fra una slide e l'altra tornavano
+> indietro interpolando per tre secondi. Il vendor non dichiara nessuna `transition`: il cambio è
+> discreto. *Prima di animare una proprietà, chiedi se il kit la anima.*
+
+> **`applyManualKeyframeTrack` accetta `{type:'INDEXED_ITEM', collection:'strokes', index:0}`**,
+> anche se il messaggio di validazione elenca solo `fills` ed `effects`. Serve dove un elemento
+> cambia fondo **e** bordo insieme, come il dot attivo.
+
+> ⚠ **Un nodo ruotato ha `x`/`y` sull'origine NON trasformata.** La punta del popover è un
+> `POLYGON` ruotato di 180°: scrivendole la coordinata calcolata, la scatola resa finiva spostata
+> di esattamente la sua larghezza. Si posa **per delta sulla scatola resa**. E la rilettura di
+> `absoluteBoundingBox` **nella stessa chiamata della scrittura è stantia**: conferma il valore
+> vecchio.
+
+> **Uno strato flottante va anche disegnato sopra.** La punta del popover finiva dietro il disco
+> bianco della ⓘ perché il popover stava **prima** dell'innesco nell'ordine dei figli. La
+> geometria era giusta, l'ordine no — e l'ordine non lo dice nessuna misura.
+
+## I due strati di una tavola di documentazione (26/08)
+
+Rilievo dell'utente, dopo che avevo messo i cursori in bianco e nero: *«parlavo degli elementi
+UI in b/n, non del cursore che andava bene blu!!»*. La tavola Motion ha **due strati** e li
+avevo invertiti entrambi nella stessa sessione:
+
+| strato | che cos'è | colore |
+|---|---|---|
+| **UI simulata** | finti bottoni, card, pannelli, dot, campi | **scala di grigi** |
+| **annotazione** | cursori, curve di easing, didascalie | **blu** |
+
+> **Su un wireframe la fedeltà di colore non è fedeltà, è rumore.** Avevo dipinto la UI coi
+> valori veri del kit — bottone `#0047bb`, dot attivo `#0047bb`, lampeggio `#0047bb`, pista del
+> toggle `#dae2ff` — e poi, per togliere la confusione che ne nasceva, avevo tolto il blu
+> **all'annotazione**. Quelle card grigie non sono le card vere e nessuno lo pretende: il blu è
+> il colore di ciò che **parla della** pagina, non di ciò che **è** la pagina. **Il colore vero
+> sta nella didascalia**, dove è verificabile; la forma porta il movimento, il testo il valore.
+
+> **E il ripple in bianco e nero è diventato PIÙ fedele.** Il kit ha due casi: anello bianco sui
+> bottoni colorati, e **`#5d5e61` su `.btn-default` dentro `.concept-b`/`.panel-cards-trendy`
+> non in `mode-dark`** (`core.css:745-748`). Un bottone chiaro con l'anello grigio non è una
+> concessione al wireframe: è la seconda riga del CSS. *Quando una richiesta di stile sembra
+> contro la fedeltà, cerca il caso del kit che le dà ragione — spesso c'è.*
+
+## Il ritorno a riposo va fatto al buio, e «al buio» lo dice l'opacità (26/08)
+
+Terzo rilievo dell'utente sullo stesso cursore, e il colpevole era **la mia correzione
+precedente**. La guardia contro la deriva ancorava la tenuta a *«il keyframe successivo che
+torna a zero, meno un millesimo»*: su quel cursore quel keyframe stava **esattamente
+nell'istante in cui l'opacità torna a 1**, quindi il cursore riappariva sul bersaglio, si
+teletrasportava a riposo e rifaceva il viaggio.
+
+> **La finestra invisibile è un fatto della traccia OPACITY, non della distanza fra due
+> keyframe.** «Il buco è lungo» è un proxy di *«qui il cursore non si vede»*, e un proxy
+> sbagliato mette lo scatto nel punto peggiore possibile. L'àncora è il **primo istante in cui
+> l'opacità raggiunge 0** dopo il gesto.
+
+Forma canonica di ogni cursore: `rest → target` (il gesto), **tenuta sul bersaglio fino allo
+spegnimento**, scatto di 1ms a riposo, piatto fino alla comparsa successiva.
+
+> **E la guardia si scrive senza soglie.** Quella vecchia («segnala i tratti più lunghi di
+> 1,2s») lasciava passare una deriva da 0,9s. La regola che tiene: **un tratto il cui valore
+> torna a 0 dev'essere uno scatto di ≤2ms, e i suoi due estremi devono stare a opacità ≈0** —
+> tutto il resto è un gesto, e un gesto finisce su un bersaglio, non a riposo. *Una soglia
+> numerica in una guardia è quasi sempre il sintomo di un invariante non ancora trovato.*
+
+⚠ Chiudendo i gesti appesi due keyframe sono finiti a **14,001** su un gruppo che dura 14:
+riportati dentro invece che persi, perché **oltre la durata la traccia si tronca in silenzio**.
+
+## I sei commenti aperti su Foundations (26/08)
+
+Letti dalla REST — l'unico posto dove stanno, e ora è **verificato** e non solo tramandato:
+nel sandbox del plugin `fetch` **non esiste** e `figma` non ha nessuna chiave di commenti o
+annotazioni; nessuno strumento MCP li espone. Serve `FIGMA_TOKEN`. Stato: **475 commenti, 362
+radici, 77 aperte**, di cui **sei** su Foundations. Dettaglio in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §20.
+
+**Fatti del kit da non ri-derivare.** `::selection` è un **fondo `#EEDC00`** con testo
+`#1A1C1E` (`core.css:649-657`): il kit **non ha nessun bordo di selezione**. I soli viola di
+tutto il kit sono tre e **tutti editoriali**: `#161684` dentro `ico-cloud-raccomandata.svg`, e
+`#7f00d9`/`#580097`, i due stop di `bg-gradient-7f00d9-580097.svg` (fondo PosteMobile);
+**`#9200DC` non compare mai**. `color/orange/focus` = `#E47701` è l'anello di focus
+(`core.css:1367`), cioè un valore singolo con un ruolo proprio, non un gradino di scala.
+
+> **Un commento che chiede «confermi?» chiede una misura, non un'opinione — e il perimetro
+> della misura decide la risposta.** Il grep sui soli CSS rispondeva «zero viola in tutto il
+> kit»: sbagliato, e detto con sicurezza. I viola ci sono, in tre asset. La risposta che regge
+> non è «non c'è», è «c'è in tre punti, tutti editoriali, e nessuno è un colore di UI».
+
+> **Un pin di commento non dice di cosa parla.** `client_meta` dà un `node_id` — quasi sempre
+> il frame di sezione — più un `node_offset`: si proietta il punto e si prende **il nodo più
+> piccolo che lo contiene**. Su sei commenti, sei bersagli diversi da quello pinnato.
+
+> **Una cella `FILL` in una riga di documentazione spinge l'ultimo elemento al bordo.** Il badge
+> `RESPONSIVE` finiva a ~700px dal valore che qualifica: la cella del valore era `FILL` e si
+> mangiava lo spazio. `HUG` la rimette accanto, e la colonna non si sposta perché quella del
+> nome è `FIXED`.
+
+> **La mediazione fra i due sistemi di spaziatura va DICHIARATA, non lasciata al lettore.** Il
+> kit ha `padding` e `margin`, Figma ha `padding` e `gap`, e non si corrispondono uno a uno: il
+> `gap` di Figma in CSS non esiste, il `margin` del kit in Figma non esiste. Il margine diventa
+> padding del contenitore **oppure** gap della riga, e la regola è quella già pagata più volte
+> qui — **se il nodo che emette il margine dipinge, il padding cadrebbe dentro la vernice**.
+> Più: due margini adiacenti in CSS **collassano**, in auto-layout **si sommano**.
+
+> **Prima di ricostruire qualcosa che è sparito, chiedi PERCHÉ è sparito.** Una riga creata e
+> confermata dal log della scrittura, alla rilettura in chiamata pulita non c'era più. Ho letto
+> la sparizione come una scrittura persa — il file ha più di un autore, è già successo — e l'ho
+> ricostruita. Era una **decisione dell'utente**, che l'aveva tolta perché il campione
+> duplicava un valore già documentato dal suo semantico. Ricostruendo ho disfatto una scelta, e
+> la diagnosi «scrittura persa» me l'ha resa invisibile: *un'ipotesi che spiega la sparizione
+> non è una ragione per annullarla.* Il costo di chiedere era una riga.
+
+> **E la soluzione dell'utente era migliore della mia.** Un primitivo con un ruolo proprio
+> (`color/orange/focus`) non ha bisogno di un campione tutto suo se il **semantico che lo
+> consuma è già in tavola** e ne mostra il valore: basta toglierlo dalla rampa. Una riga intera
+> per un campione solo è peggio del difetto che correggeva.
+
+## Un commento che contesta un NOME si chiude censendo il nome (26/08)
+
+Ricontrollo dei commenti di Foundations a fine giro: **75 aperte in tutto il file, quattro su
+Foundations**, e sono le stesse che avevo gia' lavorato — le altre due (viola, `focus` fuori
+scala) sono uscite dall'elenco perche' i loro nodi sono stati cancellati e i thread risolti.
+*«Sei lavorati» e «quattro aperti» non sono due conti in disaccordo: sono lo stesso insieme in
+due momenti* — e la differenza fra i due, non il numero, e' il dato.
+
+> **Rinominare il blocco e lasciare il sommario e' correggere l'esempio e non la categoria.** Il
+> commento chiedeva *«se questi non sono responsive perche' sono nella sezione utility
+> responsive?»*; avevo rinominato il blocco in `Utility` e messo la role-label sui sette
+> costanti, ma il **cappello della sezione** conteneva ancora la parola esatta — ed e' la prima
+> riga che si legge aprendo la sezione. Chi riapre il thread la trova li' e conclude, con
+> ragione, che non e' stato fatto niente. *Quando un commento contesta un NOME, il censimento da
+> fare e' di tutte le occorrenze di quel nome nella sezione, non del nodo su cui e' appuntato il
+> pin.*
+
+> **Un pin non e' un indirizzo stabile.** Due dei sei thread non erano piu' interrogabili per
+> nodo, perche' il nodo non c'e' piu': `getNodeByIdAsync` risponde `null` e la proiezione del
+> pin non da' niente. Su 40 nodi con un commento aperto, **20 non risolvono**. Un censimento dei
+> commenti che si aspetta di trovare il nodo sotto ogni pin perde meta' della popolazione senza
+> fallire — la chiave che regge e' l'**id del commento**, non quello del nodo.
+
+## La sezione Accessibility, e i tre censimenti che accusavano la sonda (26/08)
+
+Direttiva dell'utente: **una sezione accessibilita', improntata agli accorgimenti di design,
+secondo le regole vigenti e secondo quanto previsto in kit.** Due criteri insieme: la norma
+dice *che cosa*, il kit dice *con che cosa*, e dove il kit non ha niente si dichiara la misura
+invece di inventare un token. Sezione `Accessibility` **16264:333** (x 11200, 1320x3722, otto
+blocchi); sonda `tools/gate/sonda_a11y.mjs`; rapporto in
+[`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §21.
+
+**Fatti del kit da non ri-derivare** (50 pagine x 414 e 1334, dal DOM): **34** coppie
+testo/fondo rese, **nessuna sotto AA** (25 anche AAA; la piu' stretta e' blu su giallo,
+**5,68**); **4.194** bersagli, 1.356 sotto 24x24 e **zero** bocciati; **1.984** tabulazioni,
+**zero** senza anello; **213 controlli su 213** hanno un nome accessibile (206 `<label for>`,
+7 `aria-*`); `nav#skiplink` con tre voci su **55 pagine su 55**; 198 `<img>` con 180
+alternative descrittive, 17 `alt=""` decorative e 1 sola senza; `h1` unico su 48 pagine su 54.
+`::selection` e' **`#EEDC00` con testo `#1A1C1E`** (`core.css:654`) e il kit **non ha nessun
+bordo di selezione** — ora sono `color/accessibility/{surface,label}/selection`.
+
+> **Il testo per soli lettori di schermo non e' un difetto di contrasto, e senza guardia la
+> sonda ne inventa cinque.** Il kit lo produce in tre modi (`font-size:0; color:transparent`
+> sul puntino slick, `.slick-sr-only` sulla freccia, `clip: rect(0,0,0,0)` di Bootstrap) e
+> tutti e tre danno colore==fondo, cioe' **rapporto 1,00** — il numero piu' allarmante
+> possibile, su testo che SC 1.4.3 **esclude**. E una guardia che scarta senza dire *che cosa*
+> ha scartato non e' falsificabile: il campione degli esclusi e' la sua unica prova.
+
+> **SC 2.5.8 ha due esenzioni, e senza di loro il verdetto si ribalta.** Sulla sola scatola i
+> bersagli «troppo piccoli» sono 1.356 su 4.194 e il rapporto chiede di ridisegnare ogni
+> carosello. Con l'esenzione **in linea** (1.092) e quella di **spaziatura** — un cerchio di 24
+> centrato sul bersaglio che non tocca quello del vicino: i puntini sono 16 con gap 16, cioe'
+> **32 fra i centri** — i bocciati sono **zero**. Le esenzioni sono parte del criterio: un
+> censimento che le ignora produce un numero falso con l'aria di essere rigoroso.
+
+> **L'anello di focus non sta sull'elemento che ha il fuoco.** Quattro portatori: l'elemento
+> (1.936), il suo `::after` (18 — `a.stretched-link` ha `outline:none` perche' l'anello va
+> sulla lastra che copre la card, `core.css:1357`), il `<label>` **fratello** (15) e lo
+> `<span>.lever` (9), perche' checkbox, radio e switch sono `opacity:0` e il segnale deve
+> andare su cio' che si vede. Tre letture successive hanno accusato il kit di 9, 20 e 10
+> controlli «senza anello»: erano tutte e tre la mia sonda. *Il portatore lo decide chi si
+> vede, non chi ha il fuoco.*
+
+> **Un anello dell'user-agent su un nodo invisibile ha larghezza e colore, e vince la ricerca
+> del portatore.** `auto 5px rgb(16,16,16)` su un `input` `opacity:0` non lo vedra' mai
+> nessuno, e senza una guardia sulla **resa** (nodo e antenati) batte il portatore vero prima
+> che lo si guardi.
+
+> **`e.focus()` da script NON attiva `:focus-visible`, quindi misura il caso MOUSE — dove il
+> kit spegne l'anello di proposito** (`outline-color: transparent !important` sul ramo
+> `:not(:focus-visible)`, piu' la classe `.focus-mouse` che `utilita.js:691` aggiunge quando il
+> fuoco arriva da un mousedown). L'unico innesco valido e' la pressione di Tab.
+
+> **Cascata e valore calcolato in disaccordo: non ha ragione nessuno dei due.**
+> `getComputedStyle` dava `solid 0px currentColor` mentre `CSS.getMatchedStylesForNode`
+> elencava `outline: #e47701 solid 3px` applicato — stavo leggendo un **fotogramma della
+> transizione**, e il numero intermedio era plausibile. Ha chiuso la questione il
+> campionamento pixel: 1.626 pixel arancioni attorno all'etichetta.
+
+> ⚠ **In Chromium recente anche una `CSSStyleRule` ha `cssRules`** (lista vuota, per il CSS
+> annidato). Uno scanner che discrimina «regola contenitore vs regola di stile» su quel campo
+> **salta ogni regola senza fallire**, e risponde «nessuna regola corrisponde» su un selettore
+> che corrisponde. Si discrimina su `selectorText`.
+
+> **Il controllo che rende una tabella di documentazione non falsificabile e' il ricalcolo.**
+> Per ognuna delle 11 righe di contrasto si rilegge il colore **risolto** del campione e del
+> suo «Aa» lungo la catena di alias, si ricalcola il rapporto WCAG e lo si confronta col numero
+> stampato *e* col livello dichiarato: 11 su 11 al centesimo. Se qualcuno cambia un token il
+> campione si muove e il ricalcolo lo dice — che e' un gradino oltre «i campioni legano il
+> token».
+
+> **Un occhiello lungo non sborda dalla sezione: invade il fratello.** `.doc/eyebrow` e'
+> `WIDTH_AND_HEIGHT`, quindi non va a capo; un'etichetta da 348px in una colonna da 280 copre
+> l'inizio della prosa e il gate di igiene la approva, perche' dentro la sezione ci sta. La
+> convenzione ereditata regge finche' le etichette sono corte, e nessuno l'aveva messa alla
+> prova. Corretti tutti e 29 a `HEIGHT` + `FILL`: i corti non si muovono di un pixel.
+
+## Il registro di una tavola di design, e il contrasto delle tavole stesse (26/08)
+
+Tre rilievi dell'utente su Foundations, e valgono oltre la sezione.
+
+> **«Deve essere una pagina dove consultare e comprendere le decisioni di DESIGN.»** Il
+> criterio che ne esce e' una riga: **ogni frase risponde a «che cosa ha deciso il design
+> system», non a «come lo so» ne' a «che cosa dovresti fare tu».** L'audit del mio testo dava
+> 5 righe sul metodo di misura, 12 con l'ancora nel codice in chiaro (`utilita.js:691`,
+> `clip: rect(0,0,0,0)`), 6 che prescrivevano un processo. L'ancora resta — **nella
+> descrizione** del token e della sezione, dove e' verificabile e non occupa lo schermo.
+
+> **Un elenco parziale su una tavola di consultazione e' un elenco sbagliato.** Mostravo 11
+> coppie di colore su 34 e le avevo scelte «le piu' interessanti»: chi consulta chiede *posso
+> accostare questi due?*, e la risposta deve esserci. Ora ci sono tutte e 26 le coppie
+> distinte, raggruppate per ruolo.
+
+**Il censimento del contrasto era incompleto per costruzione**: misurava solo il testo, solo
+allo stato di riposo, e saltava chi sta su un gradiente. Allargato: gli **stati chiusi**
+(drawer, accordion, tab) contenevano quasi **tremila bersagli** che non avevo mai contato
+(4.194 → 7.100); le coppie **non testuali** (bordi e icone, SC 1.4.11) sono **49** e non erano
+misurate; i testi su foto o gradiente sono **1.634**, e vanno **dichiarati non calcolabili**
+invece che nascosti da una guardia.
+
+> **Le dodici coppie non testuali sotto 3:1 non sono dodici difetti.** SC 1.4.11 vale per cio'
+> che serve a **identificare** un componente o il suo stato: filetti e bordi di card sono
+> decorativi, e la card si riconosce dall'ombra. L'unico bordo che identifica un controllo e
+> sta al limite e' quello del puntino non attivo del carosello, a 2,95.
+
+### Il contrasto delle tavole di documentazione: 490 testi su 1.799 erano sotto soglia
+
+> **Il modo di attenuare un testo non e' l'opacita', e' il colore.** Un `#000000` al 40 % su
+> fondo grigio rende `#808080` e vale **2,70** — il valore scritto e' nero, il valore visto e'
+> grigio, e **ogni censimento sui colori legati dice che va bene**. Erano 340 nodi in due
+> sezioni diverse. Le altre cause: `text/caption` a `#A6A6A6` (2,43 sul bianco, 163 nodi),
+> `text/eyebrow` a `#737373` (4,24 sui blocchi grigi, 126), i quattro accenti di banda usati
+> come testo a 10px e come fondo di badge (60).
+
+> **La correzione al posto sbagliato ne rompe un'altra.** Scurendo la riga intera per rendere
+> leggibile il campione «Aa» di un token chiaro, nome e valore del token sono finiti sul nero:
+> 18 nodi che prima passavano. Il fondo scuro va sul **campione**, non sulla riga.
+
+> **Il residuo irriducibile e' un colore, non una tavola.** `#4270E4` (il blu di `a:hover`,
+> `core.css:153-155`) non arriva a 4,5 ne' contro il bianco ne' contro il nero: 4,50 tondo e'
+> il meglio disponibile, e **nel kit vale 3,79 sul bianco**. E' l'unico colore di testo della
+> libreria che non regge, ed e' invisibile a ogni censimento statico perche' lo stato di hover
+> non esiste in una pagina ferma.
+
+> ⚠ **Tre volte in un giro la mia sonda ha accusato il file.** «87 testi bianchi su bianco» —
+> erano campioni dipinti a **opacita' 0**, e il blend con l'opacita' li faceva coincidere col
+> fondo. «Nessun anello di focus» — era il portatore. «Zero viola nel kit» — era il perimetro.
+> Il controllo che le ha smentite tutte e tre e' lo stesso: **interrogare il nodo, non la
+> statistica.** E `Object.values(v.valuesByMode)[0]` risolve al PRIMO modo, non a quello in
+> vigore: l'API che risolve nel contesto e' **`variable.resolveForConsumer(nodo)`**.
+
+### Tipografia: due difetti che la richiesta ha fatto emergere
+
+> ⚠ **«87 campioni erano dipinti a opacita' 0» — e le aveva messe l'utente.** Nascondevano
+> le colonne che **ripetono una specifica gia' mostrata nella stessa riga**: dove uno stile
+> non cambia fra le bande, il secondo campione non porta informazione. Le avevo accese tutte
+> leggendole come un difetto; ripristinate 71 su 87, perche' **non avevo registrato lo stato
+> di partenza** — che e' una regola scritta da me in questo stesso file. *Un difetto
+> sistematico e pulito e' quasi sempre una decisione: 87 nodi a opacita' esattamente 0, tutti
+> nello stesso ruolo, tutti in una sezione sola. La domanda non e' «e' un difetto?» ma «quale
+> regola lo produrrebbe di proposito?».* E' la **seconda volta in un giorno** che tratto una
+> scelta editoriale dell'utente come un difetto.
+>
+> Vero invece il resto: **la specifica dichiarava tre parametri su sette** — taceva
+> spaziatura fra le lettere (che varia da −0,6 a +0,6), spazio fra i paragrafi, maiuscolo,
+> sottolineato, barrato. Le 68 righe si **rigenerano dallo stile**, quindi non possono
+> divergere.
+
+> **Un testo a opacita' 0 e' nascosto di proposito, non un fallimento di contrasto.** Il gate
+> lo esclude e lo **dichiara** (79 su 1.799), invece di contarlo fra i difetti: senza quella
+> guardia una scelta editoriale si presenta come una lista di lavori.
+
+**Fatti del carattere, da non ri-derivare**: `font-family: "Inter", sans-serif` sul corpo del
+documento, peso 400, colore `color/text/default` (`core.css:138-142`); **nove tagli caricati**
+via `@font-face` (Thin 100 → Black 900, `.ttf`, `font-display: swap`,
+`text-rendering: optimizeLegibility`) di cui **quattro in uso** negli 81 stili — Semi Bold 32,
+Regular 28, Bold 19, Italic 2; corpo piu' diffuso **16** (5.272), poi 14 (3.017) e 20 (938);
+**nessun `font-feature-settings` in tutto il kit**, quindi le cifre tabulari di Inter non sono
+attivate. *Cinque tagli su nove non sono usati da nessuno stile e da nessuna regola: sono peso
+di scaricamento, e finche' non e' scritto nessuno sa che si possono togliere.*
+
+> **Seguito, stesso giorno**: decisione dell'utente — quelle colonne non vanno nascoste,
+> vanno **rimosse**. Tolte 69 colonne su 70 righe, con l'elenco stampato **prima** della
+> scrittura. ⚠ **Togliere una colonna `FILL` non lascia un buco: ridistribuisce** — su una
+> riga la colonna rimossa stava in mezzo e le due successive sono scivolate di 152px. Il
+> rilevatore e' il confronto delle `x` dei campioni **rimasti**, prima e dopo: una riga su
+> settanta. Rimesso lo spazio (uno `Spacer` dichiarato) e non il contenuto, e fessure a
+> larghezza fissa cosi' la posizione non dipende da quante colonne restano.
+
+## Il selettore decide la gravità, non il nome dello stato (26/08)
+
+Richiesta dell'utente: *«Hover: mettila comunque e segnalalo. Ps ma sicuro che hover sia una
+violazione WCAG?»* — e la seconda metà ha smentito la prima prima che la eseguissi. Dettaglio
+in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §23.
+
+**Fatti da non ri-derivare.** `a:hover, a:focus { color: #4270e4; text-decoration: underline }`
+(`core.css:153-155`) rende **4,4975 sul bianco puro** e **4,42 sul `#FDFDFD` del `body`** —
+non 3,79, che avevo scritto io. `#0047bb` a riposo fa 8,02 · 7,88 · 7,50 · **5,68** su bianco,
+fondo pagina, `#F2F8FF` e giallo navbar.
+
+> **Una contraddizione fra due righe adiacenti non si trova rileggendo.** Il diario diceva
+> «4,50 tondo è il meglio disponibile» e, nella frase dopo, «vale 3,79 sul bianco»: stesso
+> colore, stesso fondo, due numeri. Ci sono passato sopra due volte. L'ha aperta una domanda
+> dell'utente su un'**altra** cosa — *«sicuro che hover sia una violazione?»* — e la verifica
+> che l'ha chiusa è la regola già scritta qui: quando due numeri litigano si fa una **terza**
+> misura indipendente. Qui la funzione WCAG nuova ha riprodotto alla cifra il **5,68** che la
+> sonda del kit aveva prodotto per conto suo, e da lì il 3,79 era insalvabile.
+
+> **Quando si giudica l'applicabilità di un criterio a uno stato, si legge il SELETTORE, non
+> il nome che gli hai dato tu.** Avevo catalogato la voce come «il blu del passaggio del
+> mouse», e su hover l'obiezione dell'utente è fondata: WCAG valuta il contenuto *presentato*,
+> e uno stato raggiungibile col solo mouse è argomentabile da anni. Ma la dichiarazione è una
+> sola per **due** stati, e su `:focus` non c'è margine — è lo stato in cui legge chi naviga da
+> tastiera, e nessuna delle cinque eccezioni di SC 1.4.3 lo copre. Il peso della voce stava
+> nello stato che non avevo guardato. (**SC 1.4.1 invece regge**: la stessa regola porta la
+> sottolineatura, quindi il colore non è mai l'unico veicolo.)
+
+> **Venticinque decimillesimi cambiano la diagnosi, non solo il numero.** Sul bianco il colore
+> manca la soglia per 0,0025: sembra scelto *per* fare 4,5, ed è il `#FDFDFD` del `body` a
+> spingerlo sotto. Il difetto nasce dalla **coppia**, non dal colore — e infatti una delle due
+> strade (lasciar distinguere lo stato dalla sottolineatura che c'è già) non chiede di toccare
+> la palette.
+
+> **Un campione che DIMOSTRA una coppia sotto soglia va dichiarato nel gate, non contato.** Il
+> campione «Aa» è 18px Medium — non è testo grande, quindi la sua soglia è 4,5 e la riga la
+> fallisce di proposito. È la stessa classe dei testi a opacità 0 dell'utente: intenzionali,
+> non difetti. La dichiarazione sta **nel nome del nodo**, che è dove in questo file vivono le
+> ragioni, e il gate la legge risalendo gli antenati. Dopo: **1.739 testi, 8 nascosti, 10
+> dimostrativi, 0 sotto soglia non dichiarati.**
+
+> ⚠ **L'altezza della SECTION non segue quella del suo frame.** Aggiunte tre righe, il frame è
+> passato da 4494 a 4683 e la sezione è rimasta dov'era: margine inferiore **−189**, cioè un
+> blocco fuori dai bordi, senza che nessuna scrittura fallisca. La convenzione della fila
+> Foundations è `section.height === frame.height` — la rispettano 5 sezioni su 9, e Color e
+> Spacing hanno 38 e 42 di residuo stantio. *Il gate d'igiene va rieseguito dopo ogni scrittura
+> che cambia un'altezza, non a fine giro.*
+
+> **Il rapporto stampato in una tavola di contrasto si ricalcola dai colori RISOLTI, dentro lo
+> script che li scrive.** La guardia si è rifiutata al primo colpo perché
+> `color/display/surface/default` è un alias e `valuesByMode[0]` non risolve a un colore: la
+> chiamata è transazionale, quindi non era stato scritto niente. L'API giusta è
+> `variable.resolveForConsumer(nodo)`. Residuo dichiarato: Figma tiene i colori in float e il
+> round-trip dà **4,4972** dove l'esadecimale del kit dà **4,4975** — in tavola sta il numero
+> del kit, che è la sorgente.
+
+> ⚠ **`figma.setPluginData` non esiste in questo runtime** (*«only private plugins on web»*):
+> serve `setSharedPluginData(namespace, key, value)`. E un `use_figma` che risponde *«Plugin
+> execution failed due to an internal error»* **può aver applicato tutto** — è successo qui, e
+> la rilettura in chiamata pulita l'ha detto. Vale la regola già scritta per il timeout:
+> rileggere lo stato prima di ri-eseguire.
+
+## Il portatore del segnale ha una soglia sua (26/08) — «Focus però ha anche il ring»
+
+Rilievo dell'utente sul giro precedente, e ha aperto il reperto più grosso della sessione.
+Dettaglio in [`scratchpad/verifica-foundations.md`](scratchpad/verifica-foundations.md) §24.
+
+**Fatti del kit da non ri-derivare.** `a:focus:not(.stretched-link)` prende
+`outline: 3px solid #E47701` (`core.css:1363-1391`), spento per il fuoco da mouse
+(`:not(:focus-visible)` e `.focus-mouse`): l'anello c'è **esattamente** nel caso da tastiera.
+Misurato sul reso mettendo a fuoco da **tastiera** ogni interattivo, 50 pagine × 2 larghezze:
+**1.995 anelli**, `outline-offset: 0` su 1.992, e i rapporti contro il fondo dietro sono
+**3,03** su `#FFFFFF` (859) · 2,98 su `#FDFDFD` (421) · **2,14** su `#EEDC00` (300) · 2,83 su
+`#F2F8FF` (275) · 2,65 su `#0047BB` (132) · 2,67 e 2,60 sugli ultimi due (8). **1.136 su
+1.995, il 57%, sotto il 3:1 che SC 1.4.11 chiede a un indicatore di fuoco.**
+
+> **Un anello di fuoco risponde a criteri diversi da quelli del testo che circonda, e il
+> primo riflesso li confonde.** SC 2.4.7 e SC 1.4.1 sono soddisfatti dall'anello; **SC 1.4.3
+> no**, perché riguarda il *leggere le lettere* — un contorno attorno a una parola non alza
+> il contrasto della parola. Il verdetto sul testo non cambia.
+
+> **Ma cambia la correzione, e in meglio.** Se l'anello segnala già il fuoco, la schiaritura
+> del testo su `:focus` è **ridondante**: separando il selettore (`:focus` che resta a
+> `#0047bb`, la schiaritura per il solo `:hover`) cade la metà non discutibile del difetto
+> **senza toccare la palette**. Nessuna delle due strade che avevo scritto ci arrivava, perché
+> le avevo dedotte dal **colore** invece che dallo **stato**. *Chiedi sempre che cos'altro
+> porta lo stesso segnale: se qualcosa lo porta già, il tuo portatore è di troppo, e togliere
+> è più economico che correggere.*
+
+> **Se il portatore del segnale è un altro elemento, quell'elemento ha una soglia sua — e
+> quella non l'avevo mai misurata.** `sonda_a11y.mjs` contava la **presenza** dell'anello
+> (1.984 tabulazioni, 0 senza) e mai il suo contrasto: un censimento che verifica «c'è» non
+> verifica «si vede». La domanda dell'utente è arrivata dallo stesso buco.
+
+> **Un `outline` si disegna FUORI dal border box**, quindi il colore adiacente non è quello
+> dell'elemento a fuoco ma quello del **primo antenato che dipinge**. Leggere il fondo
+> dell'elemento darebbe il blu del bottone dove l'anello sta in realtà sulla card bianca
+> dietro — e con `outline-offset: 0` i colori adiacenti sono due, il bordo dell'elemento e il
+> fondo esterno.
+
+> **Quando due valori indipendenti mancano la loro soglia della stessa frazione, il sospettato
+> non è nessuno dei due: è il fondo su cui sono stati calibrati.** L'anello fa **3,03 sul
+> bianco puro** e scende sotto ovunque; il blu di hover fa **4,4975 sul bianco puro** e scende
+> a 4,42 sul `#FDFDFD`. Due colori diversi, due criteri diversi (1.4.11 e 1.4.3), tutti e due
+> tarati contro un bianco **che il corpo del documento non usa**.
+
+> **Una frase vera senza il suo numero non è falsificabile e non è azionabile: sono due
+> difetti in uno.** Il blocco Focus diceva già «l'arancione ha 3,03 contro il bianco e scende
+> sotto su tutte le altre superfici» — giusta, e **calcolata**, mai misurata; e non diceva
+> quanto spesso il caso si presenti, che è l'informazione che decide se il rimedio serve. Il
+> rimedio la libreria ce l'ha (un filo bianco fra controllo e anello, il modello del cursore
+> della barra di scorrimento) e il kit lo applica a **3 anelli su 1.995**.
+
+> ⚠ **La sezione è sbordata di nuovo per UNA riga di testo** — frame da 4683 a 4699, SECTION
+> indietro di 16, seconda volta in due giri. *Il gate d'igiene non è una cosa di fine giro: è
+> la riga dopo ogni scrittura che tocca un'altezza.*

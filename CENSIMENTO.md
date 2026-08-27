@@ -127,6 +127,81 @@ markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guar
 
 ---
 
+8. **Il `calc` del drawer mobile è sconfitto dal proprio `!important`.** `core.css:12832-12836`
+   dichiara, in quest'ordine, `width: 100% !important` e poi `width: calc(100vw - 24px)`: la
+   seconda riga non ha `!important` e **perde**. Misurato dal DOM su `menu` a 414: il pannello
+   rende **414**, cioè il viewport pieno, non 390. Chi legge il CSS trova il `calc` e ci crede —
+   è un difetto che si legge come una feature, ed è costato un nodo Figma modellato a 296 in un
+   viewport da 320.
+
+---
+
+**Trovati costruendo la sezione Accessibility di Foundations (26/08).** Misurati dal DOM
+renderizzato su 50 pagine, non letti dal CSS.
+
+9. **Cinque pagine hanno DUE `<h1>`, una non ne ha nessuno.** `form-01`, `form-02`,
+   `form-esito-01`, `form-privacy` e `vol-01` portano un `h1.sr-only` («Modulo di richiesta —
+   Lorem ipsum») **più** l'`h1` visibile della pagina; `bacheca-messaggio.shtml` non ne ha
+   alcuno. Le altre 48 su 54 ne hanno esattamente uno. L'`h1` nascosto esiste per dare un
+   titolo alle pagine che non lo mostrano: dove il titolo visibile c'è, è un doppione.
+10. **L'unica `<img>` senza `alt` di tutto il kit** è il segnaposto esterno di
+    `bacheca-messaggio.shtml:117` (`//fakeimg.pl/1090x300`), che è già il difetto 8-bis della
+    rete. Le altre 197 sono a posto: 180 con alternativa descrittiva e 17 con `alt=""` perché
+    decorative — che è la scelta giusta, non una dimenticanza.
+11. **`prefers-reduced-motion` è dichiarata una volta e non spegne niente.** `core.css:6514`
+    la usa per azzerare la `transition` del pomello di `input[type=range]` — che è una
+    transizione **senza stato d'arrivo** (`:active` rimette lo stesso colore, il `box-shadow`
+    di focus è commentato). Quindi oggi nessuna animazione del kit risponde alla preferenza di
+    sistema, comprese quelle in ciclo infinito delle bolle di Concept B.
+
+12. **Il blu di hover e fuoco dei link manca la soglia di contrasto per un’inezia.**
+    `a:hover, a:focus { color: #4270e4 }` (`core.css:153-155`) rende **4,4975 sul bianco puro**
+    e **4,42 sul `#FDFDFD` del `body`**, contro il 4,5 che SC 1.4.3 chiede al testo corrente.
+    Sul bianco manca per **25 decimillesimi**: il colore è quasi certamente stato scelto *per*
+    fare 4,5, ed è il fondo pagina a spingerlo sotto — quindi il difetto nasce dalla coppia,
+    non dal colore.
+    È l’unico colore di testo del kit che non regge, e non compare in nessun censimento
+    statico perché né hover né fuoco si vedono in una pagina ferma.
+    **Il peso sta in `:focus`, non in hover.** Su hover l’applicabilità è discussa — WCAG
+    valuta il contenuto *presentato*, e uno stato transitorio raggiungibile col solo mouse
+    è argomentabile; ma nessuna delle cinque eccezioni di SC 1.4.3 lo copre, e la pratica
+    corrente lo tratta come vincolante. Su `:focus` non c’è margine: è lo stato in cui legge
+    chi naviga da tastiera. **SC 1.4.1 invece regge**, perché la stessa dichiarazione porta
+    `text-decoration: underline`: il colore non è mai l’unico veicolo.
+    Lo stesso valore è usato come fondo su `.switch … :hover` e `.link-lever:hover`, dove
+    la soglia è 3 e regge.
+    **C’è una terza strada, ed è migliore delle due che avevo scritto.** Su `:focus` il kit
+    disegna già l’anello arancione (`a:focus:not(.stretched-link)`, `core.css:1370`), quindi
+    lì il cambio di colore è **ridondante**: il fuoco si vede dall’anello, non dal blu più
+    chiaro. Separando il selettore — `:focus` che resta a `#0047bb` (7,88) e la schiaritura
+    che sopravvive per il solo `:hover` — cade la metà non discutibile del difetto **senza
+    toccare la palette**, e resta esposto solo il caso su cui l’applicabilità è argomentabile.
+    Nota: il ring **non** salva SC 1.4.3, che riguarda il leggere le lettere; risponde a
+    SC 2.4.7 e a SC 1.4.1. Cambia la correzione, non il verdetto.
+
+13. **L’anello di fuoco non arriva a 3:1 su nessuna superficie tranne il bianco puro.**
+    `outline: 3px solid #E47701` (`core.css:1363-1391`) è l’unico indicatore di fuoco del
+    kit, e SC 1.4.11 chiede **3:1** contro il colore adiacente. Misurato sul reso, 50 pagine
+    × 2 larghezze, mettendo a fuoco da **tastiera** ogni interattivo — **1.995 anelli**, tutti
+    con `outline-offset: 0`, cioè a filo dell’elemento:
+
+    | fondo dietro l’anello | rapporto | anelli | |
+    |---|---|---|---|
+    | `#FFFFFF` — card e pannelli | **3,03** | 859 | ✓ |
+    | `#FDFDFD` — corpo del documento | 2,98 | 421 | ✗ |
+    | `#EEDC00` — giallo del marchio | **2,14** | 300 | ✗ |
+    | `#F2F8FF` — azzurro di servizio | 2,83 | 275 | ✗ |
+    | `#0047BB` — blu | 2,65 | 132 | ✗ |
+    | `#EEF0FF` · `#FFE9E5` | 2,67 · 2,60 | 8 | ✗ |
+
+    **1.136 anelli su 1.995 — il 57% — stanno sotto la soglia**, e il caso peggiore è la
+    barra del marchio. Il 3,03 sul bianco dice che il colore è stato calibrato **contro il
+    bianco puro**: è la stessa firma del difetto 12, dove `#4270e4` fa 4,4975 sul bianco e
+    scende a 4,42 sul `#FDFDFD` del `body`. Due valori indipendenti, tutti e due tarati su un
+    fondo che il kit non usa.
+    La libreria conosce già il rimedio — un filo bianco fra il controllo e l’anello, come sul
+    cursore della barra di scorrimento — e nel kit lo applica a **3 anelli su 1.995**.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.
