@@ -160,3 +160,109 @@ difetto del kit da segnalare, non da riprodurre.
   non tutti questo).
 - 📐 **`glossario`**: la barra tab rende **75** invece di 74 e il margine sotto è 8 a tutte
   le bande dove il kit dà 8 a xs e **16 da sm**. È la sua schermata, non questa.
+
+## 27/08 — cancello visivo ESEGUITO: i bottoni non si allargavano a xs
+
+La schermata era `✅⚠`, cioè chiusa sui numeri col cancello visivo **ereditato, non
+eseguito**. Σ era e resta **0** (3093 · 2299 · 2262 · 2274, il kit al pixel); il gate ha
+trovato un difetto che **nessun numero poteva vedere**, ed era di quattro schermate.
+
+### Il difetto
+
+A xs i tre bottoni del `.btn-container` rendono **390** — l'intera larghezza del contenuto
+— e in Figma rendevano 202 / 110 / 247.
+
+L'ancora è **`.btn-xs-expand`** (`core.css:13477`, dentro `@media (max-width: 767px)`):
+
+```
+width: 100%;  text-align: center;  display: block;
+margin-left: 0 !important;  margin-right: 0 !important;
+overflow: hidden;  text-overflow: ellipsis;
+```
+
+Misurato dal DOM su questa pagina alle quattro larghezze — **la classe vale solo a xs**:
+
+| banda | bottone 1 | bottone 2 | bottone 3 |
+|---|---:|---:|---:|
+| **xs** | **390** | **390** | **390** |
+| sm · md · lg | 201,8 | 109,69 | 248,5 |
+
+Cioè Figma a xs rendeva le larghezze di **sm+**: l'espansione mancava del tutto.
+
+### Perché nessuna misura lo vedeva
+
+`.btn-xs-expand` cambia la **larghezza**, non l'altezza: il bottone resta 52, il
+contenitore verticale resta 188, la pagina resta 3093. Il cancello delle 200 altezze è
+cieco per costruzione — e lo ha confermato la correzione, che ha lasciato **le quattro
+somme di parte identiche alla cifra**.
+
+E il diff a blocchi lo mostrava appena: 18,56 % prima, 17,14 % dopo. Su una banda stretta e
+densa di testo la percentuale è dominata dall'antialiasing, non dalla geometria. **L'ha
+trovato guardando la pagina affiancata a scala 1.**
+
+### Dove stava, e la leva
+
+La struttura in Figma è `btn-container → FRAME → INSTANCE (390, FILL) → wrap`. **L'istanza
+era già larga 390**: a essere `HUG` era il **`wrap` interno, cioè il nodo che dipinge la
+pillola**. Prova controllata su un bottone (scritto, letto, ripristinato): `wrap` a `FILL`
+dà **388 + 2 di bordo = 390** e l'etichetta esce centrata a 195 = 390/2, che è il
+`text-align: center` della stessa regola. Nessun numero inventato.
+
+> **Una scatola giusta un livello sopra nasconde quella sbagliata un livello sotto.**
+> Chiunque avesse letto la larghezza dell'*istanza* avrebbe trovato 390 e concluso che il
+> bottone era a posto. Il nodo da misurare è quello che **dipinge**, e i due non
+> coincidono.
+
+### Raggio d'azione: quattro schermate, non una
+
+`.btn-xs-expand` compare in 8 file del kit. Il censimento **sul reso** (non sul markup) ne
+scarta due: su `carte` e `conti` gli elementi con quella classe misurano **0×0**, cioè non
+si rendono a xs. I consumatori veri sono **nove bottoni su quattro schermate**:
+
+| schermata | bottoni | etichette |
+|---|---:|---|
+| `form-01` | 3 | Conferma i tuoi dati · Indietro · Salva e continua dopo |
+| `form-02` | 1 | Prosegui |
+| `form-privacy` | 3 | Conferma i tuoi dati · Indietro · Salva e continua dopo |
+| `vol-01` | 2 | Prosegui · Salva e continua dopo |
+
+Corretti tutti e nove: lasciarne tre sbagliati sapendolo sarebbe stato peggio che uscire
+dal perimetro della schermata, e la correzione è **provabilmente neutra sull'altezza**.
+
+> ⚠ **Il censimento ha evitato un errore vero.** `vol-01` ha **due** `btn-container` a xs, e
+> il secondo — «Avanti», dentro l'accordion — nel markup **non porta la classe**. Un
+> selettore su `btn-container` l'avrebbe allargato; quello che tiene è `btn-container-flow`,
+> che è la classe che i quattro consumatori condividono.
+
+> **Tre dei nove non muovono un pixel visibile**, e non è una ragione per saltarli: sono i
+> `.btn-default`, che hanno **fondo trasparente**, quindi di loro si vede solo l'etichetta,
+> già centrata. La scatola però era 247 invece di 390 — differenza di area cliccabile, che
+> un render non mostra.
+
+### Esito
+
+Larghezza resa **390 su tutti e nove** (kit 390), `wrap` a `FILL`, altezza 52, frame ai
+valori di base. Cancello: **200/200 frame, le quattro somme di parte identiche alla cifra**
+(167922,6424 · 130124,0096 · 129016,3335 · 128527,4197), zero monche, zero stantie, zero
+sbordamenti. Sul PNG: bottoni a `12..401` in **entrambi**, dove prima Figma dava 106..307 e
+152..261.
+
+### Che cosa resta acceso, e perché non è un difetto
+
+Il 17,14 % a xs è **antialiasing di rasterizzatore**: lo scatto del kit usa
+**antialiasing sub-pixel** (Chromium), l'export di Figma **in scala di grigi**. Campionando
+la stessa riga di testo, il kit porta pixel `(40,77,148)` e `(153,84,43)` — le frange
+colorate del sub-pixel — accanto al `(26,28,30)` dominante; Figma porta solo grigi attorno
+allo stesso `(26,28,30)`. **Il colore del testo è lo stesso in tutti e due.** È la ragione
+per cui il confronto a scorrimento trova `dx=+1` uniforme su ogni regione mentre i **bordi
+d'inchiostro coincidono a 0** su tutte le bande misurate.
+
+### Aperte, nominate
+
+- ⚠ **`.btn-xs-expand` non ha un carrier**: la correzione è un override d'istanza su nove
+  nodi, invisibile a qualunque censimento. Il kit la applica **per bottone e solo a xs**,
+  quindi un asse di variante sulla famiglia bottoni sarebbe sproporzionato — ma finché non
+  c'è, la classe può ricomparire su un consumatore nuovo senza che niente lo dica.
+- ⚠ **Queste quattro pagine non usano `button-group/default`**: il `.btn-container` è un
+  FRAME grezzo, e ogni bottone è avvolto in un altro FRAME **grezzo che porta il nome del
+  componente**. È materiale da ricondurre al componente, ed è un giro suo.

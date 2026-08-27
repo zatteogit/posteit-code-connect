@@ -9014,3 +9014,71 @@ mano nell'interfaccia.
 > **persiste fra una chiamata e l'altra**, quindi un `cat >> CLAUDE.md` scritto dopo un `cd`
 > dimenticato finisce in `scratchpad/CLAUDE.md`. Non fallisce, e il file sbagliato è
 > plausibile. I percorsi di scrittura si scrivono **assoluti**.
+
+## Il nodo che dipinge non è il nodo che misuri (27/08, `form-privacy` e `.btn-xs-expand`)
+
+`form-privacy` era **`✅⚠`**: chiusa sui numeri col cancello visivo **ereditato, non
+eseguito**. Σ era e resta **0**. Eseguito il gate, ha trovato un difetto che nessun numero
+poteva vedere — e non di una schermata, di **quattro**. Diario in
+[`scratchpad/schermata-form-privacy.md`](scratchpad/schermata-form-privacy.md).
+
+**Fatto del kit da non ri-derivare.** `.btn-xs-expand` (`core.css:13477`, dentro
+`@media (max-width: 767px)`) dà al bottone `width: 100%` + `text-align: center` +
+`display: block` e azzera i margini con `!important`. Vale **solo a xs**: misurato su
+`form-privacy`, i tre bottoni del `.btn-container` rendono **390 · 390 · 390** a xs e
+**201,8 · 109,69 · 248,5** a sm·md·lg. Figma a xs rendeva le larghezze di **sm+**.
+
+> **Una scatola giusta un livello sopra nasconde quella sbagliata un livello sotto.** La
+> struttura è `btn-container → FRAME → INSTANCE → wrap`, e **l'istanza era già larga 390**:
+> a essere `HUG` era il `wrap` interno, cioè **il nodo che dipinge la pillola**. Chi avesse
+> letto la larghezza dell'istanza avrebbe trovato il numero del kit e chiuso il caso. *Il
+> nodo da misurare è quello che dipinge, e i due non coincidono.*
+
+> **Un difetto di sola LARGHEZZA è invisibile all'intero cancello numerico, per
+> costruzione.** Il bottone resta alto 52, il contenitore verticale 188, la pagina 3093 — e
+> infatti dopo la correzione **le quattro somme di parte sono identiche alla cifra**. Anche
+> il diff a blocchi lo mostrava appena (18,56 → 17,14 %): su una banda stretta e densa di
+> testo la percentuale è dominata dall'antialiasing. L'ha trovato **guardare la pagina**.
+
+> **Il censimento dei consumatori si fa sul RESO, non sul markup.** `.btn-xs-expand` compare
+> in 8 file del kit; su `carte` e `conti` gli elementi che la portano misurano **0×0** a xs,
+> cioè non si rendono. I consumatori veri sono **nove bottoni su quattro schermate**
+> (`form-01` 3, `form-02` 1, `form-privacy` 3, `vol-01` 2) — e tre delle quattro erano già
+> passate dal ciclo.
+
+> ⚠ **E il censimento ha evitato un errore vero.** `vol-01` ha **due** `btn-container` a xs,
+> e il secondo — «Avanti», dentro l'accordion — nel markup **non porta la classe**. Un
+> selettore su `btn-container` l'avrebbe allargato; quello che tiene è `btn-container-flow`,
+> la classe che i quattro consumatori condividono. *Prima di applicare una correzione per
+> nome di nodo, elenca i candidati e confrontali col markup.*
+
+> **Tre dei nove non muovono un pixel visibile, e non è una ragione per saltarli**: sono i
+> `.btn-default`, a fondo trasparente, di cui si vede solo l'etichetta — già centrata. La
+> scatola però era 247 invece di 390: area cliccabile, che nessun render mostra.
+
+**La leva**, trovata con una prova controllata (scritta, letta, **ripristinata**):
+`wrap.layoutSizingHorizontal = 'FILL'` dà `388 + 2 di bordo = 390` e l'etichetta esce
+centrata a `195 = 390/2`, che è il `text-align: center` della stessa regola del kit.
+Nessun numero inventato.
+
+### L'antialiasing sub-pixel del kit contro quello in scala di grigi di Figma
+
+Il residuo del 17 % a xs non è un difetto, ed è utile saperne la forma: **lo scatto del kit
+usa antialiasing SUB-PIXEL** (Chromium), **l'export di Figma è in scala di grigi**.
+Campionando la stessa riga di testo, il kit porta pixel `(40,77,148)` e `(153,84,43)` — le
+frange colorate — accanto al `(26,28,30)` dominante; Figma porta solo grigi attorno allo
+stesso `(26,28,30)`. **Il colore del testo è identico nei due.**
+
+> È la ragione per cui su una pagina di solo testo il confronto a scorrimento trova
+> `dx=+1` **uniforme su ogni regione** mentre i **bordi d'inchiostro coincidono a 0**: il
+> `+1` è il posizionamento sub-pixel dei glifi dentro la stessa scatola, non uno
+> spostamento. *Un `dx` costante su tutte le regioni si verifica misurando i bordi
+> d'inchiostro, non accettandolo come spostamento.* E conferma, dal lato della causa, la
+> regola già scritta il 06/08: **uno screenshot ridotto non è una misura di colore** — qui
+> le frange facevano sembrare **blu** un'etichetta che è `#1A1C1E`.
+
+⚠ **Aperte, nominate**: `.btn-xs-expand` **non ha un carrier** — la correzione è un override
+d'istanza su nove nodi, invisibile a qualunque censimento, e la classe può ricomparire su un
+consumatore nuovo senza che niente lo dica; e queste quattro pagine **non usano
+`button-group/default`** (il `.btn-container` è un FRAME grezzo, e ogni bottone è avvolto in
+un altro FRAME grezzo **che porta il nome del componente**).

@@ -1,5 +1,49 @@
 # Passaggio di consegne
 
+## Stato al 27/08 (secondo giro) — `form-privacy` col cancello visivo ESEGUITO
+
+La prima delle cinque `✅⚠` e' chiusa davvero. Sigma era e resta **0**, e il gate ha trovato
+un difetto che **nessun numero poteva vedere**: a xs i tre bottoni del `.btn-container`
+rendono **390** (tutta la larghezza del contenuto) e Figma dava **202 / 110 / 247**.
+
+Ancora: **`.btn-xs-expand`** (`core.css:13477`, dentro `@media (max-width: 767px)`),
+`width: 100%` + `text-align: center`. Vale **solo a xs** — da sm in su il kit da'
+201,8 / 109,69 / 248,5. In Figma **l'istanza era gia' larga 390**: a essere `HUG` era il
+`wrap` interno, cioe' il nodo che **dipinge** la pillola.
+
+**Non era una schermata sola.** Censimento dei consumatori **sul reso** (non sul markup):
+`.btn-xs-expand` compare in 8 file del kit, ma su `carte` e `conti` quegli elementi misurano
+**0x0** a xs. I consumatori veri sono **nove bottoni su quattro schermate** — `form-01` 3,
+`form-02` 1, `form-privacy` 3, `vol-01` 2 — e sono stati corretti tutti e nove: lasciarne
+tre sbagliati sapendolo sarebbe stato peggio che uscire dal perimetro, e la correzione e'
+**provabilmente neutra sull'altezza**.
+
+Cancello: **200/200 frame**, e le quattro somme di parte **identiche alla cifra**
+(167922,6424 · 130124,0096 · 129016,3335 · 128527,4197) — zero pixel mossi mentre nove
+bottoni si correggevano. Diario: `scratchpad/schermata-form-privacy.md`.
+
+Tavola STATO rigenerata: **25 chiuse verificate · 4 col gate da rivalidare · 20 da fare ·
+1 tagliata**.
+
+### Il prossimo lavoro
+
+1. **Le 4 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium`, `brand`. Stesso motivo di
+   `form-privacy` — gate ereditato, non eseguito.
+2. **Le 20 `⬜`**, nell'ordine per grappolo della tavola. ⚠ `form-01`, `form-02` e `vol-01`
+   hanno gia' ricevuto la correzione dei bottoni ma **devono comunque il proprio gate**: il
+   difetto trovato qui era su di loro e nessuno l'aveva visto.
+3. **Due voci aperte e misurate** su `profilo` e `assistenza-home` (v. sotto).
+
+### Aperte da questo giro
+
+- ⚠ **`.btn-xs-expand` non ha un carrier**: la correzione e' un override d'istanza su nove
+  nodi, invisibile a qualunque censimento. Il kit la applica per bottone e solo a xs, quindi
+  un asse di variante sulla famiglia bottoni sarebbe sproporzionato — ma finche' non c'e', la
+  classe puo' ricomparire su un consumatore nuovo senza che niente lo dica.
+- ⚠ **Quattro pagine non usano `button-group/default`**: il `.btn-container` e' un FRAME
+  grezzo e ogni bottone e' avvolto in un altro FRAME grezzo **che porta il nome del
+  componente**. Materiale da ricondurre al componente: e' un giro suo.
+
 ## Stato al 27/08 — `posteid` chiusa, e il ciclo non ha piu' delta veri
 
 **Base rigenerata dal file vivo** (200/200 frame, zero monche, zero stantie, zero

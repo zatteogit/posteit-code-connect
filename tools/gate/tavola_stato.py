@@ -240,8 +240,18 @@ IN_CORSO = {
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
 # sette chiuse residue e' ancora in attesa del cancello a quattro bande.
+# `form-privacy` esce dalle SENZA_GATE il 27/08: cancello visivo ESEGUITO alle quattro
+# bande. Sigma era e resta 0, e il gate ha trovato un difetto che nessun numero poteva
+# vedere: a xs i tre bottoni del `.btn-container` rendono 390 (tutta la larghezza del
+# contenuto) e Figma dava 202/110/247. L'ancora e' `.btn-xs-expand` (core.css:13477,
+# dentro `@media (max-width: 767px)`): `width: 100%` + `text-align: center`. In Figma
+# l'ISTANZA era gia' 390: a essere HUG era il `wrap` interno, cioe' il nodo che DIPINGE.
+# Corretti nove bottoni su QUATTRO schermate (form-01 3, form-02 1, form-privacy 3,
+# vol-01 2) — i consumatori veri, censiti sul reso: su `carte` e `conti` gli elementi con
+# quella classe misurano 0x0. Le quattro somme di parte del dump sono rimaste identiche
+# alla cifra. Diario: `scratchpad/schermata-form-privacy.md`.
 SENZA_GATE = {
-    'scheda-default', 'landing', 'premium', 'brand', 'form-privacy',
+    'scheda-default', 'landing', 'premium', 'brand',
 }
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
