@@ -1,0 +1,128 @@
+# La famiglia `header`, chiusa sul lato variabili (27/08)
+
+Primo giro del **ciclo per famiglia**: invece di una classe di difetto su 232 famiglie, una
+famiglia sola portata a termine — token orfani, rampe, vocabolario, descrizioni.
+
+Set `header` **2889:15493** (page Navigation, sezione Headers), 5 varianti
+(`logged-user` x `area` x `sticky-cta`) + 4 BOOLEAN d'istanza, con le 4 colonne di anteprima
+per modo. E' la famiglia piu' larga del file: **sta su tutte e 50 le pagine**.
+
+## Il conto
+
+| | prima | dopo |
+|---|---:|---:|
+| token `component/header/*` | 28 | 28 |
+| **vivi** (almeno un consumatore) | 18 | **20** |
+| **orfani non dichiarati** | 10 | **0** |
+| deprecati con la ragione scritta | 0 | **8** |
+
+Cancello: 200 frame, quattro somme di parte **identiche alla cifra**
+(167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**), zero sbordi,
+zero stantie. *Una famiglia si chiude senza muovere un pixel: tutto quello che c'era da
+cambiare era invisibile alle altezze.*
+
+## Che cosa era rotto, e non lo diceva nessuna misura
+
+### Tre etichette nascoste a mano dove il kit ne governa la banda
+
+Il set aveva **due generazioni al proprio interno**, e si distinguono dal portatore:
+
+| variante | azioni della fedbar | etichetta «Assistenza» |
+|---|---|---|
+| `logged-user=no, area=public` | istanze di `.atom/top-menu-action` | **property `label`** legata ✓ |
+| `logged-user=yes, area=public` · `area=my` | FRAME copiati dall'atomo | `visible: false` **a mano** ✗ |
+| `area=vol` (slim) | FRAME | `visible: false` **a mano** ✗ |
+
+Cablate tutte e tre. Effetto: a lg la fedbar loggata mostra «Assistenza» come nel kit, e a md
+la barra slim mostra la sua. **Zero pixel di altezza** — la testata e' alta 64 fissi, quindi
+nessun cancello numerico poteva vedere il difetto.
+
+### `cta/label` era il caso da manuale, e non era cablato
+
+`CLAUDE.md` cita `component/header/cta/label` da agosto come *la* forma raccomandata per
+«cambia col breakpoint ma non e' struttura»: STRING per modo legata alla property. Il TEXT
+della barra CTA diceva **«Invia ora» a codice fisso**, cioe' il valore di xs a tutte le bande;
+il kit ha DUE bottoni, `hidden-xs` («Invia il tuo Pacco») e `visible-xs` («Invia ora»)
+(`header-content-extra.html:11-12`). Legato `characters`.
+
+> **Il token piu' citato del file era a zero consumatori.** Non e' un caso isolato: e' la
+> stessa firma di `component/button/group/responsive-size`, anch'esso citato come forma
+> esemplare e anch'esso orfano. *Quando un token e' documentato come esempio, nessuno controlla
+> che sia usato — la documentazione fa da prova.*
+
+### E una rampa sbagliata, che ho anche sbagliato a correggere
+
+La prima correzione ha portato **tutti** i nomi utente su `fedbar/show-login-label` (da sm).
+Sbagliato per meta': il kit ha **due** regole, e le pagine le usano in esclusiva.
+
+| dove | classe | banda | pagine |
+|---|---|---|---|
+| fedbar loggata | `fedbar-object-login sr-xs-only` | da **sm** | `appuntamenti-home` (1) |
+| navbar loggata | `navbar-object-login sr-xs-only sr-sm-only` | da **md** | `myposte/*` (6) |
+
+Misurato dal DOM su `appuntamenti-home`: il `.fedbar-object` del nome utente rende **114,72
+gia' a 768**. E `myposte/index` **non include nessuna fedbar** — solo
+`navbar-content-default-logged.html` — quindi il suo `.atom/user` sta nella navbar e segue
+l'altra regola. Rimesso `area=my` sul token della navbar.
+
+> **Due token con la stessa forma e valori quasi uguali non sono un doppione finche' non hai
+> guardato QUALE include li rende.** F/T/T/T e F/F/T/T differiscono di una banda sola: la
+> tentazione di unificarli e' forte, e sarebbe sbagliata su sei pagine su sette. Il
+> discriminante non e' il valore ne' il nome — e' la lista degli include della pagina.
+
+### I due «Assistenza» che erano «Bacheca»
+
+Due TEXT sui bottoni notifiche portavano ancora l'etichetta vecchia. Nel kit quel bottone dice
+**«Bacheca»** con `sr-only`, cioe' non si vede mai. Corretti, e il nome del nodo ora lo dice —
+altrimenti il prossimo censimento delle etichette nascoste li ricabla.
+
+> ⚠ E il mio predicato ha preso un nodo di troppo: **il TEXT dentro `.atom/top-menu-action`,
+> che e' un'istanza**, dove il testo viene dalla property `Etichetta`. Scriverne i `characters`
+> crea un override che scavalca la property. Ripristinato. *Un predicato «TEXT senza legame di
+> `visible`» non distingue «etichetta vecchia rimasta li'» da «etichetta governata da un altro
+> carrier»: prima di scrivere su un TEXT, guarda se sta dentro un'istanza.*
+
+## Le otto deprecate, e perche'
+
+| token | superata da | ragione |
+|---|---|---|
+| `top/show-label-help` | `show-assistenza-label` | stessi valori, doppione fra generazioni |
+| `top/show-label-login` | `fedbar/show-login-label` | stessi valori |
+| `main/show-back` | `slim/show-action-back` | stessi valori, gia' cablata |
+| `main/show-label-menu` | `main/show-{collapsed,extended}-menu` | il Menu cambia **forma**, non nasconde un'etichetta |
+| `menu-icon/bg` | la struttura a due rami | a xs il cerchio non c'e', da sm lo dipinge un semantico |
+| `main/logo-height` | `logo/width` | l'altezza del marchio e' derivata: legarla lo deformerebbe |
+| `slim/show-label-notify` | — | **senza ancora nel kit**, e i quattro modi valgono `false` |
+| `top/show-bar-from-sm` | property `show-top-bar` | **una pagina su 37** (`banner.shtml:22`): scelta per pagina, non per modo |
+
+Nessuna cancellata: la library e' pubblicata, quindi «zero consumatori in questo file» non e'
+«zero consumatori» — la guardia che autorizzerebbe (`hiddenFromPublishing`) qui non vale.
+
+## Due rinomine, e il criterio
+
+- `fedbar/show-assistenza-label` → **`show-assistenza-label`**. Non appartiene a una barra: e'
+  **letteralmente la stessa tripla di classi** (`sr-xs-only sr-sm-only sr-md-only`) nella
+  fedbar e nella navbar loggata. Un nome che nomina la barra sarebbe falso in meta' dei casi.
+- `top/show-label-user` → **`main/show-label-user`**. Stava nel gruppo della fedbar (`top/`) e
+  descrive la navbar (`main/`), con la rampa della navbar.
+
+> **Il gruppo nel nome di un token e' un'affermazione verificabile, e queste due erano false.**
+> Chi cerca la regola della navbar sotto `main/` non trovava niente e ne creava una nuova — che
+> e' esattamente come nascono i doppioni che questo stesso giro ha deprecato.
+
+## ⚠ Aperta: `header` non ha un template Code Connect
+
+E' la famiglia su tutte e 50 le pagine, e in `code-connect/navigation/` non c'e'
+`header.figma.ts` — ci sono `header-cart-bar`, `atom-top-menu-action`, `offcanvas-default`,
+ma non la testata. La mappa degli include e' pronta:
+
+| variante | fedbar | navbar |
+|---|---|---|
+| `logged-user=no, area=public` | `header-content-fedbar.html` (36 pagine) | `navbar-content-default.html` (35) |
+| `logged-user=yes, area=public` | `header-content-fedbar-logged.html` (1) | `navbar-content-default.html` |
+| `logged-user=yes, area=my` | — | `navbar-content-default-logged.html` (6) |
+| `logged-user=no, area=vol` | — | `navbar-content-app-flusso.html` (2) |
+| `sticky-cta=yes` | + `header-content-extra.html` (14) | |
+
+⚠ `navbar-content-iniziative.html` non e' incluso da **nessuna** pagina: e' un include morto,
+gia' nella classe censita il 01/08.

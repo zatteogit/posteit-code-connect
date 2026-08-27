@@ -9988,3 +9988,65 @@ alla cifra al baseline (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,
 **555 630,4052**), e le tre schermate al kit al pixel — `brand` 6489,24 · 5401,25 · 5617,25 ·
 5087,25, `serv-online-pagamenti` 4020,39 · 2978 · 3066 · 2954, `assistenza-chiamaci` 3726 ·
 2935 · 3183 · 3199.
+
+## Il ciclo per famiglia: `header` chiusa sul lato variabili (27/08)
+
+Cambio d'asse: non più una classe di difetto su 232 famiglie, ma **una famiglia portata a
+termine** — token orfani, rampe, vocabolario, descrizioni. Prima: `header` (set 2889:15493,
+su tutte e 50 le pagine). Dettaglio in
+[`scratchpad/famiglia-header.md`](scratchpad/famiglia-header.md).
+
+**28 token: 18 → 20 vivi, 10 → 0 orfani non dichiarati, 8 deprecati con la ragione scritta.**
+Cancello: quattro somme di parte identiche alla cifra (555 630,4052). *Una famiglia si chiude
+senza muovere un pixel: tutto ciò che c'era da cambiare era invisibile alle altezze.*
+
+> **Il set aveva DUE generazioni al proprio interno, e si distinguono dal portatore.** Nella
+> variante `logged-user=no, area=public` le azioni della fedbar sono **istanze** di
+> `.atom/top-menu-action` con la property `label` legata; nelle varianti loggate e nella slim
+> sono **FRAME copiati dall'atomo**, con l'etichetta spenta **a mano**. Il render sbagliava a
+> lg su ogni pagina loggata, e nessun cancello numerico poteva vederlo — la testata è alta 64
+> fissi. Le due orfane `top/show-label-{help,login}` erano i nomi della prima generazione.
+
+> **Il token più citato di questo file era a zero consumatori.** `component/header/cta/label`
+> è citato da agosto come *la* forma raccomandata per «cambia col breakpoint ma non è
+> struttura» (STRING per modo legata alla property), e il TEXT della barra CTA diceva **«Invia
+> ora» a codice fisso** — il valore di xs a tutte le bande, dove il kit ha due bottoni
+> `hidden-xs`/`visible-xs` (`header-content-extra.html:11-12`). Stessa firma di
+> `component/button/group/responsive-size`, anch'esso citato come esemplare e anch'esso orfano.
+> *Quando un token è documentato come esempio, nessuno controlla che sia usato: la
+> documentazione fa da prova.*
+
+> **Due token con la stessa forma e valori quasi uguali non sono un doppione finché non hai
+> guardato QUALE include li rende** — e la mia prima correzione era sbagliata su sei pagine su
+> sette. Il nome utente ha **due** regole nel kit: fedbar loggata `fedbar-object-login
+> sr-xs-only` → da **sm** (misurato 114,72 a 768 su `appuntamenti-home`); navbar loggata
+> `navbar-object-login sr-xs-only sr-sm-only` → da **md**. E le pagine le usano in esclusiva:
+> `myposte/*` **non include nessuna fedbar**, `appuntamenti-home` è l'unica col fedbar loggato.
+> F/T/T/T e F/F/T/T differiscono di una banda sola, e unificarli era la mossa ovvia.
+
+> **Il gruppo nel nome di un token è un'affermazione verificabile, e due erano false.**
+> `fedbar/show-assistenza-label` → **`show-assistenza-label`**: non è di una barra, è
+> letteralmente la stessa tripla `sr-xs-only sr-sm-only sr-md-only` nella fedbar *e* nella
+> navbar loggata (la slim ha invece la sua, `sr-xs-only sr-sm-only`, da md — seconda ancora,
+> non convergenza). `top/show-label-user` → **`main/show-label-user`**: stava nel gruppo della
+> fedbar e descrive la navbar. *Chi cerca la regola della navbar sotto `main/` non la trovava e
+> ne creava una nuova — è così che nascono i doppioni che questo stesso giro ha deprecato.*
+
+> ⚠ **Un predicato «TEXT senza legame di `visible`» non distingue un'etichetta vecchia da una
+> governata da un altro carrier.** Correggendo i due «Assistenza» rimasti sui bottoni notifiche
+> (nel kit dicono **«Bacheca»**, con `sr-only`, quindi non si vedono mai) ho preso anche il
+> TEXT dentro `.atom/top-menu-action`, che è un'**istanza** e prende il testo dalla property
+> `Etichetta`: scriverne i `characters` crea un override che scavalca la property. Ripristinato.
+> *Prima di scrivere su un TEXT, guarda se sta dentro un'istanza.*
+
+**Fatti del kit da non ri-derivare** (mappa include ⇄ varianti, con i consumatori):
+`header-content-fedbar.html` 36 pagine · `-logged` **1** (`appuntamenti-home`) ·
+`navbar-content-default.html` 35 · `-logged` **6** (`myposte/*`) · `navbar-content-app.html` 4 ·
+`-app-flusso` 2 (`vol-01`, `login`) · `-landing` 2 · `header-content-extra.html` 14 ·
+`navbar-content-carrello.html` 1. ⚠ `navbar-content-iniziative.html` **non è incluso da nessuna
+pagina**. Il `#content-fedbar` porta `hidden-xs` su **una pagina su 37** (`banner.shtml:22`) —
+è una scelta per pagina, non per modo, ed è la ragione per cui `top/show-bar-from-sm` è stata
+ritirata invece che cablata.
+
+⚠ **Aperta**: `header` — la famiglia che sta su tutte e 50 le pagine — **non ha un template
+Code Connect**. La mappa include ⇄ variante qui sopra è ciò che serve per scriverlo.
