@@ -1662,7 +1662,25 @@ posizione.
 
 ## PR e routine
 
-PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
+> ⛔ **Niente check-in periodici sui PR di questo repo** (direttiva utente, 27/08).
+> Non programmare `send_later` né altre Routine per ricontrollare un PR, e non ri-armarne
+> uno che trovi vivo: cancellalo. La regola generale — «i webhook non coprono tutto, quindi
+> programma un auto-richiamo» — qui **non paga**: il repo non ha CI configurata
+> (`get_check_runs` risponde 0 e non è un difetto), il revisore è uno solo, e in due mesi
+> nessun check-in ha mai trovato qualcosa di azionabile. Se un PR va seguito, lo dirà
+> l'utente.
+>
+> ⚠ **Cancellare un trigger non basta se la sessione che lo ha creato è ancora viva**: al
+> risveglio se ne arma un altro, e il ciclo riparte con un id nuovo. Il 27/08 ne sono stati
+> cancellati due della stessa sessione a poche ore di distanza. La catena si spezza solo
+> togliendo quello **con `next_run_at` nel futuro** — e questa riga è ciò che impedisce alla
+> sessione successiva di ricrearlo.
+>
+> Le Routine di sessioni finite muoiono da sole (`ended_reason: auto_disabled_session_gone`),
+> quindi non serve ripulire la coda: si guarda solo chi ha `enabled: true` e una prossima
+> corsa.
+
+Storia (non più attiva). PR #7 su `claude/resume-work-agents-3q32so`: check-in orario via
 `send_later` (silenzioso se nulla cambia; body solo ai traguardi; stop a
 merge/close). File temporanei `__render_*.html` mai committati (gitignore);
 lo stop hook impone l'albero pulito.
