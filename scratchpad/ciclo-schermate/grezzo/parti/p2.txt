@@ -18,7 +18,7 @@ landing	md	1024	6341
 premium	md	1024	6761
 posteid	md	1024	1125.6
 milano-cortina	md	1024	1366
-index · MyPoste (area clienti)	md	1024	4292.6396
+index · MyPoste (area clienti)	md	1024	4280.6396
 profilo · Il tuo profilo	md	1024	1735
 bacheca · Bacheca	md	1024	985
 bacheca-messaggio · Messaggio	md	1024	2022.1499

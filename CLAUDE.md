@@ -7167,3 +7167,77 @@ consumabili, non parte del design system.
 un titolo cablato); e la freccia della lista è **1px più a destra** in Figma (58 contro 57 a
 lg) perché il glifo remoto ha inset 3 e larghezza 9,75 dove il kit ne scala uno da 24 a 16
 con inset 2,67 e larghezza 10,25 — è l'icona di libreria, che non si ridisegna.
+
+## `myposte-index` chiusa a Σ 0 (27/08) — e il pin del modo ha ancora superstiti
+
+Trentacinquesima schermata: **5411,64 · 4598,64 · 4280,64 · 4304,64**, il kit al pixel;
+blocchi 8×8 **13,12 / 10,78 / 10,51 / 8,74 % → 8,96 / 7,52 / 6,86 / 5,40 %**, con **tutta
+la metà visiva del giro — testi, allineamenti, quattro fotografie — a ZERO pixel mossi**.
+Le 200 altezze da 555.600,8827 a **555.594,8827**: si è mossa solo questa schermata (+6 a
+xs, −12 a md). Dettaglio in
+[`scratchpad/schermata-myposte-index.md`](scratchpad/schermata-myposte-index.md).
+
+**I numeri erano due cause, e nessuna delle due era di questa pagina.**
+
+> **La classe «pin del modo che contraddice la propria pagina» ha ancora superstiti, e
+> stanno DENTRO le istanze.** Il censimento del 14/08 ne aveva tolti 57 camminando i frame;
+> l'istanza `box-message/head-my-poste` del frame **xs** dichiarava `Responsive = md` ed era
+> rimasta. Tre difetti da un pin solo — barra colorata **66** invece di 50, `padding-y` **8**
+> invece di 12, box **82 invece di 90** — e due dei tre invisibili a qualunque misura di
+> altezza. I token (`component/box-frame/bar-width` 50·66·66·66 e il padding 12·8·8·8)
+> **esistevano già coi valori giusti**: a sbagliare era il modo in cui venivano risolti.
+> Censiti tutti i pin discordi delle quattro bande: **7**, e sei erano inerti — tolti lo
+> stesso, perché *un pin che ripete l'antenato non ha ragione di esistere, e finché esiste
+> la classe può ricomparire*.
+
+> **La lezione del ghost CTA, ripagata per la seconda volta in due giorni.** In
+> `bg/config-01-stretch` e nella `picture/stretch` del carosello «In evidenza» la CTA era
+> `button/text/default Size=xs` (**36**) dove `cards-bg-03.html` e
+> `cards-picture-stretch-00.html` danno `.btn.btn-xs.btn-default.btn-link` (**24**,
+> `core.css:10322`), cioè `link/default`. ⚠ E il tier è diverso fra le due: sulla card bg la
+> correzione va sulla **main** (consumatore unico), sulla picture sull'**istanza**, perché
+> `cards-picture-stretch-01` e `-02` — quelli che `home` e `brand` usano — hanno
+> `.btn.btn-xs.btn-default` **senza** `.btn-link`, e lì i 36 sono giusti. *Prima di
+> correggere una main, chiedi se i consumatori vogliono davvero la stessa cosa.*
+
+**Il cancello visivo ha poi trovato sei difetti di contenuto, tutti a checksum invariato**:
+le quattro fotografie delle card picture (cascata degli asset chiusa al **terzo** gradino,
+create nella page `Asset` con l'@2x del kit), tre centrature a xs, e una regressione.
+
+> **Una MIA nota dichiarava un fatto del kit che il kit non dice.** Il diario del 21/08
+> scriveva «il kit dà "Saldo" e "Linea"» e su quella riga una correzione precedente aveva
+> accorciato le etichette; il markup ha `>Saldo\n totale</span>` e `>Linea\n fibra</span>`.
+> La «correzione» **aveva introdotto** il difetto. *Una nota è una traccia di dove guardare,
+> non una fonte: il kit si rilegge.*
+
+> **Ho cambiato due proprietà nella stessa passata e ho rotto md.** Insieme al bottone ho
+> ridimensionato l'immagine della card picture usando `mainComponent.height` come bersaglio
+> senza verificare che fosse il numero giusto: a xs la `resize` è stata un **no-op
+> silenzioso**, a md ha portato la card da 210 a 188. La leva giusta è
+> `layoutSizingVertical` — `FILL` dove la riga detta l'altezza, `HUG` a xs, dove il wrap era
+> `FIXED 185` e ritagliava 195 di contenuto.
+
+> **Ordinare per `x` ha selezionato i nodi sbagliati.** Assegnando le quattro fotografie
+> alle card, le due onde `bg-pattern-content-01-cyan` — larghe 3300 — si ordinavano per
+> prime a xs, sm e md e si sono prese la vernice. Ripristinate da nome e hash della banda
+> **lg**, che il difetto non aveva toccato, e rifatta l'assegnazione con un filtro
+> `width < 1000`. *Una banda risparmiata da un errore è anche l'unica copia buona che hai.*
+
+**Passo 0, e la correzione che ne è uscita.** 67 radici aperte sul file; tre pin stanno sul
+gruppo `MyPoste — pagine` e **uno solo cade su questa schermata** — «la posizione di questo
+comando è corretta?», sulla `col-4` di «Il mondo Poste» a sm. Aveva ragione: nel kit il
+comando sta in `.btn-container.btn-container-right`, cioè allineato a **destra**, col bordo
+destro del bottone sul bordo destro del contenuto della colonna a tutte e quattro le
+larghezze (402 · 744 · 981,98 · 1237); in Figma il frame si chiamava già
+`btn-container btn-container-right` **ed era `primaryAxisAlignItems: MIN`**.
+
+> **Il nome del nodo dichiarava l'ancora e il nodo non la seguiva** — il gemello esatto di
+> «il nome di un nodo non è un'ancora» (13/08), visto dall'altro verso. In tutti e due i
+> casi il nodo è internamente coerente, quindi nessun censimento sui valori vede niente; a
+> nominarlo è stato un essere umano che guardava. Corretto sulle quattro bande, **200
+> altezze ferme a 555.594,8827** riletta col dump interlacciato completo.
+
+> **La proiezione del pin è la misura; il raggruppamento per `node_id` è solo un indice.**
+> Avevo letto «due commenti su `myposte-index — sm`» dall'elenco raggruppato: i tre thread
+> condividono il `node_id` del **gruppo di pagina**, che contiene sei schermate. Proiettati,
+> gli altri due sono di `bacheca-messaggio` e di `profilo`.

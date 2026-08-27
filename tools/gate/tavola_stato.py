@@ -47,9 +47,7 @@ CHIUSE = {
 # possono restare nella banda «chiuse» in attesa del solo controllo visivo.
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
-RIAPERTE_NUMERI = {
-    'myposte-index',
-}
+RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
 # `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
 # Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
 # perche' la CTA era un `button/default/on-light Size=xs` (36) mentre il kit da'
@@ -145,6 +143,24 @@ RIAPERTE_NUMERI = {
 # col TEXT in `FILL` dentro una pillola che hugga (collassava a 1px) e le istanze che
 # sovrascrivevano a 8/8 il padding per modo gia' corretto dal 06/08. Con le larghezze giuste i
 # sette pallini vanno a capo da soli a sm: nessun numero di altezza scritto a mano.
+# `myposte-index` richiusa il 27/08: Sigma 18 -> 0 (5411,64 · 4598,64 · 4280,64 ·
+# 4304,64, il kit al pixel) E cancello visivo ESEGUITO alle quattro bande —
+# 13,12 / 10,78 / 10,51 / 8,74 % -> 8,96 / 7,52 / 6,86 / 5,40 %, con TUTTA la meta'
+# visiva del giro (testi, allineamenti, quattro fotografie) a ZERO pixel mossi.
+# Passo 0: due commenti aperti sul nodo, tutti e due sulla banda sm.
+# I numeri erano due cause sole, e nessuna delle due era di questa pagina:
+#  - il `box-message/head-my-poste` di xs portava un pin `Responsive = md` — la classe
+#    del 14/08 ha ancora superstiti DENTRO le istanze, dove il censimento di allora
+#    non era sceso: la barra colorata usciva 66 invece di 50 e il padding 8 invece
+#    di 12 (+6 a xs);
+#  - la CTA delle card di «Il tuo patrimonio» era `button/default/on-light Size=xs`
+#    (36) dove il markup dice `.btn.btn-xs.btn-default.btn-link`, cioe' `link/default`
+#    (24): la lezione del ghost CTA, ripagata per la seconda volta in due giorni (-12 a md).
+# Il cancello visivo ha poi trovato sei difetti di contenuto: le quattro fotografie
+# delle card picture (cascata degli asset chiusa al TERZO gradino, create nella page
+# `Asset` con l'@2x del kit), tre centrature a xs, e la regressione «Saldo»/«Linea»
+# introdotta da una MIA nota del 21/08 che dichiarava un fatto del kit che il kit non
+# dice (il markup ha `>Saldo\n totale</span>`).
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
