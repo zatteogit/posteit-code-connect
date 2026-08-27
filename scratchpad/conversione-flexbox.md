@@ -168,6 +168,26 @@ stesso: 28 → **30**, 34 → **36**, gli stessi valori a cui e' tornata Action.
 > perche' i bottoni non erano mai stati portati alla ricetta; Card 11; Containment
 > 8, e tutti fuori dalle main.
 
+## Data display — quattro nodi, e la tabella non si tocca
+
+**Quattro** `wrap` con tratto `OUTSIDE`, tutti lo stesso bottone «Scarica» di
+`.building-blocks/list/item` (`family=applfunction`): 140×**34** → 142×**36**.
+Cancello invariato — somma 555.624,4053, Δ **−6,00** esatti — e riconciliazione
+di controllo su `documentale`, `bacheca-messaggio`, `profilo`, `glossario`:
+**1.225 tocchi, 0 mossi, 0 residui**.
+
+> ⚠ **E qui la ricetta ha un'eccezione che il file dichiara gia'.** Le celle di
+> tabella sono **`INSIDE` + `strokesIncludedInLayout: FALSE` di proposito**: una
+> tabella `border-collapse: collapse` e' asimmetrica — il filetto aggiunge
+> all'ALTEZZA della riga e non toglie nulla alla LARGHEZZA della cella, perche' i
+> filetti verticali sono condivisi col vicino — e con `true` su entrambi gli assi
+> la cella perdeva **mezzo pixel** e l'intestazione andava a capo (giro
+> `approfondimento`). Il censimento non le tocca perche' cerca `OUTSIDE`, e il
+> motivo per cui restano corrette e' che un tratto `INSIDE` non ha mai occupato
+> scatola: il cambio di motore non le riguarda. *Non allargare il predicato a
+> «tutti i tratti non inclusi nel layout»: prenderebbe le 38 celle e romperebbe
+> `approfondimento`.*
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
