@@ -7094,3 +7094,76 @@ altezza invariata**.
 `padding [20,0]` — e la colonna di testo dell'hero è `height: 310` **dichiarata dal kit**,
 quindi la differenza non muove la pagina e il diff non la illumina. Va misurata insieme al
 resto della colonna xs.
+
+## `cerca-spedizioni`, il cancello visivo (27/08) — sette difetti a checksum invariato
+
+Trentaquattresima chiusa. Σ era **già 0 dal 16/08**: la schermata stava fra le ⬜ perché
+mancava il cancello *visivo*. Blocchi 8×8 **13,30 / 10,90 / 8,79 / 7,00 % → 9,61 / 8,91 /
+6,84 / 5,25 %**, e il **checksum delle 200 altezze fermo a 555.600,8827 alla cifra dopo
+ognuno dei sette interventi**. Dettaglio in
+[`scratchpad/schermata-cerca-spedizioni.md`](scratchpad/schermata-cerca-spedizioni.md).
+
+**Passo 0**: 68 radici aperte sul file, **una sola** su questa schermata — «posizione
+freccia?» (21/08) — e aveva ragione fino al nodo. Risposta scritta nel thread.
+
+Fatti del kit da non ri-derivare. **`.progress-bar` rende 20px, sempre**: Bootstrap gli dà
+`width: 0%`, la pagina scrive solo `style="max-width: 85%"` — inerte su un elemento largo
+0 — e a reggerlo è il `min-width: 1.25rem` di `core.css:6552`; le cinque barre dichiarano
+85/55/20/100/100 % e rendono **tutte 20** alle quattro bande. **`.list-arrow li::before` è
+assoluto a `top: 8; left: 0`** (`:10884-10895`), box 24×24 con `background-size: 16px`;
+`.list-check` uguale (`:10833`), `.list-arrow-large` a `top: 4` (`:10931`). Le cinque
+illustrazioni tracking rendono alla misura naturale @1x (193×125 · 194×125 · 183×124 ·
+183×129 · 199×130). `.panel-cards-default-icon .cards-wrap`: `background-size: 64px`,
+`background-position: 50% 24px` (16 a xs), padding `104/24/24/24` (96/16/16 a xs) — e le
+tre card sono include **diversi** (`cards-default-icon-04/06/07`).
+
+> **Una property che non pilota niente, e il template che leggeva un'istanza inesistente:
+> due sintomi, una causa.** `simple/icon` dichiarava `heading (solo CTA-on-title=false)`, e
+> la condizione nel nome era **vera**: sulle sei varianti `CTA-on-title=true` il titolo
+> stava in un **FRAME staccato chiamato «link/default»** il cui TEXT non aveva nessun
+> `componentPropertyReferences`. Quindi **19 istanze su 5 pagine** — tre delle quali su
+> schermate chiuse — rendevano tutte il default «Card simple icon»; e
+> `card-simple-icon.figma.ts`, che il titolo lo cercava con
+> `findConnectedInstance('link-default')`, non trovava nessuna ISTANZA ed emetteva
+> un'etichetta **vuota**. Cablato il TEXT alla property, la condizione è caduta e la
+> property si chiama `heading`. **16 istanze su 19 avevano già il valore giusto** e sono
+> diventate corrette da sole — cioè il difetto era di carrier, non di contenuto.
+
+> **Lo `swapComponent` si porta dietro il `fills` del nodo che sostituisce — e la mia
+> guardia non lo vedeva.** Le tre icone assistenza, messe al posto di un `Badge-80x80`,
+> hanno ereditato un `fills: [{SOLID, visible:false}]` che **copre** il fill IMAGE del
+> main: le card sono uscite **vuote**. La verifica scritta subito dopo lo swap filtrava i
+> soli fill `IMAGE` visibili e, non trovandone, ripiegava sui `mainFills` — cioè rispondeva
+> «24 su 24 giuste» proprio nel caso in cui erano sbagliate. *Una guardia che ignora la
+> classe di override che stai cercando non è una guardia.* Rimedio:
+> `n.fills = JSON.parse(JSON.stringify(mainComponent.fills))` — **non** `resetOverrides()`,
+> che annulla anche lo swap.
+
+> **Il conteggio dei blocchi può restare identico mentre la composizione cambia.** Corretto
+> l'allineamento delle colonne immagine, il diff a sm è rimasto a **4766 blocchi su 4766** —
+> ma la lista delle regioni è un'altra: le tre da 267/309/316 blocchi con picco 216/190/166
+> (le illustrazioni disallineate di 24px) **sono sparite**, e il picco massimo è sceso da
+> 216 a 170. Il totale è una somma, non una firma: a dire se una scrittura è arrivata è la
+> **posizione dell'inchiostro** (righe 518..597 → 494..574, quelle del kit), non la
+> percentuale.
+
+> **Tre volte nello stesso giro l'occhio ha visto un difetto che non c'era**: l'illustrazione
+> a sm «più grande» (colonne d'inchiostro 589 contro 590, cioè 1px), la barra di avanzamento
+> a xs «più lunga» (29..48 su entrambi i lati, cioè 20 esatti), il bottone «Partecipa» «più
+> piccolo» (107×36 contro i 106,95×36 del kit).
+
+> **Le colonne Bootstrap galleggiano, quindi si allineano in CIMA.** Le righe delle card
+> tracking avevano `counterAxisAlignItems: CENTER`: l'illustrazione scendeva di
+> `(riga − colonna)/2` — 24px a sm, 9,5 a lg — con l'altezza di pagina esatta, perché
+> `max(figli)` non cambia. Nel kit `.col-sm-3` e `.col-sm-9` partono **dalla stessa `y`**.
+
+Chiusa di conseguenza **`SEGNALAZIONE-LIBRARY.md` §7**: le cinque illustrazioni tracking e
+due delle tre `ico-generic-*` sono ora nella page `Asset` (terzo gradino della cascata), con
+la richiesta alla library che **resta aperta** — una copia nella page `Asset` le rende
+consumabili, non parte del design system.
+
+⚠ **Aperte, con la misura**: le tre card `simple/icon` di `brand` portano ancora
+`heading = "Card simple icon"` (ora si vede che è il default, prima era indistinguibile da
+un titolo cablato); e la freccia della lista è **1px più a destra** in Figma (58 contro 57 a
+lg) perché il glifo remoto ha inset 3 e larghezza 9,75 dove il kit ne scala uno da 24 a 16
+con inset 2,67 e larghezza 10,25 — è l'icona di libreria, che non si ridisegna.

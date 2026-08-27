@@ -68,7 +68,7 @@ file.**
 | **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
-| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | 🔄 **equivalenti di libreria in uso dal 16/08** — v. §7 e §9 |
+| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **chiusa il 27/08 dalla page `Asset`** — v. §7 |
 | **`ico-cloud-online`** (200×120) | `cerca-spedizioni`, `myposte-index` | ✅ **nella page `Asset` dal 21/08** (200×120, «PNG del kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale`, `-scrivi`: la cascata degli asset è risolta al **secondo** gradino, non serve più l'equivalente. Resta aperta verso la library. — v. §7-bis e §9 |
 
 ---
@@ -151,7 +151,27 @@ lì; altrimenti frame grigio.**
 
 ---
 
-## 7. `ico-cloud-tracking-*` — cinque stati di tracking, buco confermato (16/08)
+## 7. `ico-cloud-tracking-*` — **CHIUSA il 27/08 dalla page `Asset`** (aperta il 16/08)
+
+> **Chiusa dal terzo gradino della cascata degli asset** (direttiva utente del 19/08:
+> *se non è in library ma è nella page `Asset` → usa quella; se non è nemmeno lì →
+> aggiungila*). Le cinque illustrazioni sono state create nella page `Asset` come
+> COMPONENT alla misura naturale @1x — **193×125 · 194×125 · 183×124 · 183×129 ·
+> 199×130** (in-consegna · in-transito · presa-in-carico · consegnata · riconsegna) —
+> col PNG **@2x** del kit caricato come fill `FIT`, e le 20 istanze di
+> `cerca-spedizioni` ci puntano. Gli equivalenti di libreria (`ConsegnaPortalettere`,
+> `Tavola disegno 470`, `PreparaSpedizione`, `PPdaTeRiceviOggettoConsegnato`,
+> `Reclami`) **non sono più in uso**.
+>
+> ⚠ **La richiesta alla library resta aperta**: l'asset vero non c'è, e una copia nella
+> page `Asset` la rende consumabile senza renderla parte del design system. Quando le
+> cinque illustrazioni entreranno in library, le istanze vanno ripuntate lì.
+>
+> ⚠ Nello stesso giro, per la stessa ragione: **`ico-generic-chiamaci` (64×64)** e
+> **`ico-generic-vieniinposte` (64×65)**, le icone di due delle tre card assistenza —
+> la terza (`ico-generic-scrivici`) era già nella page `Asset` dal 21/08.
+
+### Storia della segnalazione (16/08)
 
 Il kit rende cinque illustrazioni di **stato della spedizione** dentro le `main-pills` di
 `cerca-spedizioni`, come `<img class="img-responsive m-auto">` da **193×125**:

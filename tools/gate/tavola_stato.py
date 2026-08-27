@@ -168,9 +168,25 @@ CHIUSE -= RIAPERTE_NUMERI
 # colonne di link erano FIXED 468 con dentro 382/408/382: il numero giusto DICHIARATO, non
 # derivato. E il badge Milano Cortina era un segnaposto grigio con un override `fills`
 # sulle istanze di pagina, che ha fatto sembrare inefficace la correzione sul main.
+# `cerca-spedizioni` richiusa il 27/08: Sigma era gia' 0 dal 16/08 — stava fra le ⬜
+# perche' mancava il cancello VISIVO, ed e' quello che questo giro ha eseguito.
+# Blocchi 8x8 13,30 / 10,90 / 8,79 / 7,00 % -> 9,61 / 8,91 / 6,84 / 5,25 %, col
+# checksum delle 200 altezze FERMO A 555.600,8827 alla cifra dopo ognuno dei sette
+# interventi. Passo 0: un solo commento aperto sul nodo («posizione freccia?», 21/08)
+# e aveva ragione — la freccia di `.building-blocks/list/item family=arrow` era
+# centrata verticalmente dove il kit la tiene in cima (`::before` assoluto a top 8,
+# core.css:10884). Gli altri sei: la barra di avanzamento (il kit rende 20px COSTANTI,
+# `min-width` di core.css:6552 su un elemento largo 0 — il `max-width: 85%` della
+# pagina e' inerte), l'icona `+` di «Dettagli spedizione» al posto della freccia,
+# `has-trailing-icon` acceso sui due campi del form, le cinque illustrazioni tracking
+# portate dalla page `Asset` (terzo gradino della cascata: create li' con l'@2x del
+# kit), il titolo delle card assistenza — property non cablata sulle varianti
+# `CTA-on-title=true`, 19 istanze su 5 pagine che rendevano tutte «Card simple icon»,
+# e lo stesso difetto faceva emettere al template Code Connect un'etichetta vuota —
+# e la colonna immagine centrata in verticale dove il kit ha colonne che galleggiano.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
-    'posteid', 'cerca-risultati-luoghi', 'cerca-spedizioni',
+    'posteid', 'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio', 'carte', 'conti', 'form-01',
     'hub-scheda', 'vol-01',
