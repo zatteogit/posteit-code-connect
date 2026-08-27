@@ -1,5 +1,47 @@
 # Passaggio di consegne
 
+## Stato al 27/08 (quarto giro) — `brand` chiusa, e la classe che muove le schermate chiuse
+
+**`brand` Sigma 0,06** (6489,24 · 5401,25 · 5617,25 · 5087,25, il kit ±0,02) con cancello
+visivo ESEGUITO (lg 11,97 % -> 10,98 %). **`serv-online-spedizioni` Sigma 0.** Base
+rigenerata: checksum **555.630,4052**, 196 righe su 200 identiche.
+
+### La classe (tre schermate chiuse mosse in un giorno, una causa sola)
+
+Celle di griglia con `layoutSizingHorizontal: FIXED` alla larghezza della **main** invece che
+`FILL`. **Un `FIXED` che coincide col kit e' indistinguibile da uno sbagliato finche' nessuno
+ricalcola**: al primo ricalcolo la cella torna al numero scritto e la riga va a capo dove il
+kit non lo fa. La correzione non e' rimettere il valore, e' **togliere il numero**.
+
+- `brand`: card di «Servizi online utili» a 232 -> `FILL` = 224 · 297,33 · 364; card del
+  carosello Notizie a 232 -> 364 a lg.
+- `serv-online-spedizioni`: card `col-xs-12 col-sm-6` a 360 -> `FILL` + i due token canonici
+  (`tech/grid/wrap/xs-1-sm-2` su `minWidth`, `…/recipe/xs-12-sm-6` su `maxWidth`).
+- `home`: difetto nel SET `picture/stretch` (4 varianti `stacked` con l'immagine `FIXED 185`
+  su un figlio da 195; 3 `stretch` su 4 col `wrap` esterno `FILL`). Corretto il set, xs/sm/md
+  tornano esatte e gli altri due consumatori non si muovono.
+
+⚠ **Il 26/08 avevo archiviato questi stessi numeri (+249 e +849) come artefatto della sonda.**
+Sono ricomparsi identici e il kit dice che erano veri.
+
+### Il prossimo lavoro
+
+1. **`home` lg, +40**: causa misurata nel blocco mosaic — card 448 contro 408, stretch 212
+   contro 204, `paddingTop` 32 contro 24, `paddingBottom` 24 che il `.row-fix` cancella. E' un
+   giro sul set `picture/mosaic`.
+2. **Le 3 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium` (gate ereditato).
+3. **In coda, dai rilievi dell'utente**:
+   - *alcune card rendono lo stato **hover*** (bordo blu, link sottolineato): censire su 200
+     frame le istanze con l'overlay `.stretched-link` acceso o la variante di stato != enabled;
+   - *le animazioni **Motion** di Foundations vanno riportate tali e quali al kit su tutti i
+     main e le istanze* — «attualmente c'e' qualcosa (es. i bottoni) ma non e' fatto bene».
+4. **177 nodi** con un'equivalente di libreria dove l'asset vero esiste (`sim` 20, `ppay` 30,
+   `document` 100, `risparmio` 27) su sei pagine: da fare nei rispettivi giri.
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non e' in questo ambiente, i commenti stanno solo
+nella REST (verificato anche dal plugin: nessuna chiave di commenti, nessun `fetch`). Il
+commento lasciato dall'utente su `brand` non e' stato letto.
+
 ## Stato al 27/08 (terzo giro) — le varianti nuove erano invisibili, ed erano due ritagli
 
 Rilievo dell'utente: *«forse non le vedo le varianti perche' clippate dal contenitore?»*.

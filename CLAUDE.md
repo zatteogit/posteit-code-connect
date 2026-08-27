@@ -9232,3 +9232,68 @@ mosso un pixel.
 > 4280,64 senza che nessuno abbia toccato quei frame. Erano un fotogramma di un file che un
 > altro autore stava scrivendo, e la scelta di **non** scriverle nella base era quella giusta:
 > *una riga che non sai spiegare non si scrive nella base, si riporta.*
+
+## Un `FIXED` che coincide col kit è un difetto che aspetta il ricalcolo (27/08)
+
+Tre schermate **dichiarate chiuse** si sono mosse in un giorno — `brand` (+249 sm, +47,53 lg),
+`serv-online-spedizioni` (+849 sm, +136 md, +184 lg) e `home` — e la causa è **una sola**:
+celle di griglia con `layoutSizingHorizontal: FIXED` alla larghezza della **main** invece che
+`FILL`. Diari in [`scratchpad/schermata-brand.md`](scratchpad/schermata-brand.md) e
+[`scratchpad/schermata-serv-online-spedizioni.md`](scratchpad/schermata-serv-online-spedizioni.md).
+
+> **Un `FIXED` che coincide col valore del kit è indistinguibile da uno sbagliato finché
+> nessuno ricalcola.** Le card di `brand` erano `232` (la larghezza della main) e la pagina
+> rendeva il numero giusto: il valore veniva da una scatola non ricalcolata, non dal modello.
+> Al primo ricalcolo la cella torna a ciò che le è scritto e la riga va a capo dove il kit non
+> lo fa. Con `FILL` quello stato **non esiste**, quindi la correzione non è «rimettere 224»: è
+> **togliere il numero**. E le altezze vengono da sé — 249 · 169 · 145 su `brand`, senza
+> scriverne una.
+
+> **La conversione a `FILL` porta con sé la propria verifica.** Dove il valore era già giusto
+> (`brand` a md: 297,33) la conversione è **neutra**, e questo prova che ciò che si è mosso a
+> sm e lg è il difetto e non la scrittura. *Una correzione che non muove il caso sano è più
+> credibile di una che muove tutto.*
+
+> ⚠ **E il 26/08 avevo chiuso questi stessi numeri chiamandoli un artefatto della sonda.** La
+> nota diceva: «dopo una scrittura su un `imageHash` il dump ha riportato sette bande mosse su
+> tre schermate chiuse — `brand` +249 a sm, `serv-online-spedizioni` +849 — rimisurate con la
+> camminata completa erano ferme». Sono ricomparsi **identici** e il confronto col kit dice che
+> il difetto era vero. *Due numeri che ritornano uguali a giorni di distanza non sono rumore: e
+> la spiegazione che li fa sparire senza toccare niente è la prima da sospettare.*
+
+> **Il tier lo decide il censimento delle varianti, non l'istanza che hai in mano.** Su
+> `picture/stretch` (8 varianti, 3 consumatori) il difetto era **nel set**: 4 varianti
+> `stacked` con l'immagine `FIXED 185` su un figlio da 195, e 3 `stretch` su 4 col `wrap`
+> esterno `FILL`. L'**incoerenza fra fratelli** (la quarta `stretch` era `HUG`) nomina il
+> difetto senza il kit; il kit dice poi quale dei due è giusto. Corretto il set, tre bande di
+> `home` sono tornate esatte e gli altri due consumatori non si sono mossi di un pixel.
+
+> **I token della ricetta esistevano già, e cercarli costa meno che inventarli.**
+> `tech/grid/wrap/xs-1-sm-2` (su `minWidth`) + `tech/grid/width/content/recipe/xs-12-sm-6` (su
+> `maxWidth`) sono la coppia dichiarata per `col-xs-12 col-sm-6`, con l'ancora in descrizione:
+> le card escono `(riga − gutter)/2` a ogni banda senza un numero nuovo.
+
+> **Il cappio `FILL` dentro `HUG` ritaglia invece di adattare.** Il contenitore `p` della card
+> era `FILL` in un `wrap` `HUG`: riceveva 50 mentre il TEXT — con `maxLines: 3`, cioè il
+> modello giusto — ne chiedeva 72. A **xs** l'assorbimento non serve (`doEqualize` è spenta,
+> l'altezza *è* il contenuto), quindi il carrier corretto è `HUG`.
+
+> **Lo stesso difetto è invisibile su un consumatore che l'ha congelato.** Su `home` la card
+> era `FIXED 234`, cioè il valore giusto, e nessun cancello poteva vederla; su `brand` era
+> `HUG` e mostrava 204. *Togliere il congelamento e vedere che il numero non cambia è la
+> verifica che il modello, non il numero, è tornato onesto.*
+
+**Fatti del kit da non ri-derivare.** Su `brand` convivono **due famiglie incrociate** di
+`.content-heading`: con `text-left text-sm-center` è **left a xs e center da sm**; **nuda** è
+**center a xs e `start` da sm** (`core.css:12874`). Le card di «Servizi online utili» sono
+`col-xs-12 col-sm-4` → 224 · 297,33 · 364; le slide del carosello Notizie sono
+**345 · 372 · 322 · 388** (card = slide − 24) e la pista `.slick-list` misura
+**426 · 756 · 976 · 1176** a `x = −6 · 6 · 24 · 79`, cioè **contenuto + 12** (`margin: -8 -6` +
+`padding: 8 6 15 6`) — non la scatola del `.container`. `.panel-cards-picture` in `stacked` ha
+`.picture-wrap` **195** (card 383) e in `stretch` a lg **190** con `.panel-wrap` 190 (card 192).
+
+⚠ **Censimento aperto, con i numeri**: sulle 200 bande restano **177 nodi** con
+un'equivalente di libreria dichiarata nel nome dove l'asset vero ora esiste — `sim` 20,
+`ppay` 30, `document` 100, `risparmio` 27, su sei pagine. `ico-generic-sim` e
+`ico-generic-ppay` sono stati creati nella page `Asset` (terzo gradino della cascata) e i 17
+nodi di `brand` sostituiti a misura invariata.

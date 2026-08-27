@@ -215,7 +215,14 @@ CHIUSE -= RIAPERTE_NUMERI
 # `posteID@2x.png` e' 342x96 e a 172 di larghezza rende **48,2807** — l'istanza remota
 # stava alla sua scatola arrotondata 172x48. Cancello: 200/200, ogni parte del dump mossa
 # SOLO del delta di `posteid`. Diario: `scratchpad/schermata-posteid.md`.
+# `home` riaperta il 27/08: +40 a lg, causa MISURATA e localizzata nel blocco mosaic
+# («content-main / In primo piano»). Il kit da' la riga a 432 — colonna mosaic con una card
+# da 408, colonna stretch con due card da 204 e gap 24 — mentre Figma ha card 448 e 212, un
+# `paddingTop` di 32 dove il kit da' 24, e un `paddingBottom` di 24 che nel kit il
+# `margin-bottom: -24` della `.row-fix` CANCELLA. E' un giro sul set `picture/mosaic`, non
+# su `home`: le altre tre bande sono tornate esatte correggendo `picture/stretch`.
 RIAPERTE_VISIVO = {
+    'home',
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
@@ -250,8 +257,18 @@ IN_CORSO = {
 # vol-01 2) — i consumatori veri, censiti sul reso: su `carte` e `conti` gli elementi con
 # quella classe misurano 0x0. Le quattro somme di parte del dump sono rimaste identiche
 # alla cifra. Diario: `scratchpad/schermata-form-privacy.md`.
+# `brand` esce dalle SENZA_GATE il 27/08: cancello visivo ESEGUITO alle quattro bande, e
+# il numero era tornato fuori posto (+249 a sm, +47,53 a lg) per un difetto LATENTE — le
+# card di «Servizi online utili» erano `FIXED 232` (la larghezza della main) dove il kit
+# le vuole a un terzo della riga, e la larghezza sbagliata le mandava a capo. Portate a
+# `FILL`, escono 224 · 297,33 · 364 e le ALTEZZE vengono da se' (249 · 169 · 145). Il gate
+# ha poi trovato quattro difetti che nessun numero vedeva: «Scopri la nostra offerta»
+# centrata da sm (il kit la da' `start`, e il gemello «Catalogo prodotti» era gia' giusto),
+# le card del carosello Notizie a 232 invece di 364 a lg, i titoli delle tre `simple/icon`
+# al DEFAULT della property, e 17 icone che portavano un'equivalente di libreria dove
+# l'asset vero ora esiste. Diario: `scratchpad/schermata-brand.md`.
 SENZA_GATE = {
-    'scheda-default', 'landing', 'premium', 'brand',
+    'scheda-default', 'landing', 'premium',
 }
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
