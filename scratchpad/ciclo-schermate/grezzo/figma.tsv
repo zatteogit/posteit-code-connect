@@ -74,8 +74,8 @@ posteid	xs	414	1811.2
 posteid	sm	768	1490.2
 posteid	md	1024	1125.6
 posteid	lg	1334	1121.6
-milano-cortina	xs	414	1791
-milano-cortina	sm	768	1193
+milano-cortina	xs	414	1765
+milano-cortina	sm	768	1167
 milano-cortina	md	1024	1366
 milano-cortina	lg	1334	1366
 index · MyPoste (area clienti)	xs	414	5405.6401
@@ -103,9 +103,9 @@ bpol/carte · Carte	sm	768	2885.0801
 bpol/carte · Carte	md	1024	2377.25
 bpol/carte · Carte	lg	1334	2265.25
 brand · Pagina Brand	xs	414	6489.2446
-brand · Pagina Brand	sm	768	5650.25
+brand · Pagina Brand	sm	768	5401.25
 brand · Pagina Brand	md	1024	5617.25
-brand · Pagina Brand	lg	1334	5134.7998
+brand · Pagina Brand	lg	1334	5087.25
 a01 · Concept A (Elenco)	xs	414	2323
 a01 · Concept A (Elenco)	sm	768	1853
 a01 · Concept A (Elenco)	md	1024	2025.1875
@@ -172,12 +172,12 @@ login	md	1024	1309
 login	lg	1200	1285
 serv-online-pagamenti	xs	414	4020.3945
 serv-online-pagamenti	sm	768	2978
-serv-online-pagamenti	md	1024	3280.6499
-serv-online-pagamenti	lg	1334	2952.1001
+serv-online-pagamenti	md	1024	3066
+serv-online-pagamenti	lg	1334	2954
 serv-online-spedizioni	xs	414	4220.0947
-serv-online-spedizioni	sm	768	3911
-serv-online-spedizioni	md	1024	3262.55
-serv-online-spedizioni	lg	1334	3228.55
+serv-online-spedizioni	sm	768	3062
+serv-online-spedizioni	md	1024	3103
+serv-online-spedizioni	lg	1334	3021
 form-01 · Form Funnel	xs	414	2594.2
 form-01 · Form Funnel	sm	768	1828.2
 form-01 · Form Funnel	md	1024	1863.2

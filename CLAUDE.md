@@ -6384,3 +6384,50 @@ alle famiglie toccate qui.
 > — md` da 989 a 939,1875). L'ha preso la **guardia sulla somma**, non la rilettura: 557 328,47
 > contro 557 378,2825. Il totale si confronta sempre, anche quando «si vede» che le righe ci
 > sono tutte.
+
+## La tavola di copertura degli stati (27/08) — `scratchpad/copertura-stati.md`
+
+Alla domanda «gli stati ci sono tutti?» non si poteva rispondere con un numero: le due metà
+del censimento esistevano da giorni e non erano mai state **unite**. Fatta la giunzione —
+lato kit (20/08, 422 regole filtrate con la regola dell'ancora) × lato Figma (194 famiglie,
+262 assi variante) — con il **residuo esplicito**: **24 bersagli coperti, 4 residui nominati.**
+
+> **Il predicato che discrimina non è «l'hover esiste?» ma «per ogni valore dell'identità,
+> esiste il suo hover?»** — cioè `X.identità:hover` è una **terza** resa? Misurato su quattro
+> famiglie che ne avevano la firma (`pagination/item`, `tab/tab-item`, `link/lever`,
+> `tab/vertical-item`): **in tutte e quattro `.active` batte `:hover` nella cascata**, le rese
+> sono mutuamente esclusive, e `hover` come valore dello stesso asse è **corretto**. Il
+> puntino era l'eccezione — lì l'hover è `!important` e vale anche sull'attivo. *Un
+> rilevatore strutturale non basta: la stessa forma d'asse è giusta in quattro casi e
+> sbagliata in uno, e a decidere è il kit. Un censimento fatto solo sulla forma avrebbe
+> proposto cinque rifacimenti, quattro dei quali avrebbero peggiorato il file.*
+
+**I due buchi veri, costruiti**: `.atom/top-menu-action` (`.fedbar-object`, 37 pagine —
+`#1A1C1E → #0047BB` su **etichetta e icona**, perché l'svg segue `currentColor`) e
+`.atom/tab/tab-item` (`.nav-tabs > li > a`, `#0047BB → #4270E4`). Nessuna geometria, quindi
+nessun cancello numerico poteva vederli.
+
+> ⚠ **Il predicato sul NOME dell'asse è la trappola, e mi ha fatto scrivere una cosa falsa.**
+> La prima passata cercava `^state=` e ha mancato `.atom/tab/tab-item`, il cui asse si chiama
+> **`tab state`**: ne avevo concluso «non modella l'attivo», e l'attivo c'era. Nel file gli
+> assi si chiamano in **83 modi diversi** (`Checked`, `Selected`, `status`, `tab state`,
+> `toggle-position`, …): si filtra sui **valori**, mai sul nome.
+
+**E il giro ha sciolto geometria stantia su quattro schermate che la base dava per derivate**:
+`serv-online-spedizioni` Σ1216 → **0**, `brand` 297 → **0**, `serv-online-pagamenti` 217 → **0**,
+`milano-cortina` 52 → **0**. Nove righe mosse, −1777,40, tutte **esattamente sul valore del
+kit**; il ciclo passa da **13 schermate aperte a 9**.
+
+> **Un totale che si muove dopo una scrittura che non può muovere pixel è geometria stantia
+> che si scioglie, e va letto contro il KIT, non contro il baseline.** Un'ora prima avevo
+> riportato quelle quattro come «derivate, causa da attribuire»: la causa era che nessuno le
+> aveva più ricalcolate. *Una deriva rispetto al baseline e una scatola non ricalcolata
+> producono lo stesso numero, e si distinguono solo confrontando col kit.*
+
+⚠ Residui nominati (dettaglio in `copertura-stati.md` §3): `.pi-targetarea` — il §3 del 20/08
+la dà `GEO` e il rilievo dello stesso giorno dice «non muove nessuna geometria», e le due
+voci **si contraddicono**; `.building-blocks/list/item` — `first`/`rest` (bordo del `<li>`) e
+`hover` (colore dell'`<a>`) sono ortogonali, quindi «prima voce in hover» non è esprimibile;
+`.atom/list/content-item` e `.atom/menu-navigazione/item` dichiarano **la stessa ancora** e
+solo la prima ha l'hover — doppione da sciogliere, non buco; `.carousel-indicators` è il
+carosello di Bootstrap, da chiudere con la regola dell'ancora.
