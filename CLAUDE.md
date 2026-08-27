@@ -9133,3 +9133,50 @@ sullo stesso bottone, quindi come *valore* di `Size` la combinazione sarebbe ine
 risultato ottenuto con l'override**. L'ancora (`.btn-xs-expand`, `core.css:13477`, la banda,
 i consumatori censiti sul reso, la nota sulla BOOLEAN sostituita) sta ora nella descrizione
 di tutti e due i set.
+
+### Chi DECIDE una proprietà e chi la può PORTARE sono due domande diverse (27/08)
+
+Due proposte dell'utente sul portatore di `.btn-xs-expand` — *«varianti del contenitore,
+vedendo se è sempre quello»* e *«se è solo xs, forse un component set a parte»* — misurate
+prima di rispondere. Sonda: `scratchpad/sonda-btn-container-expand.mjs`.
+
+**La premessa del contenitore regge**: su 50 pagine, i sei `.btn-container` che hanno
+`.btn-xs-expand` ce l'hanno su **tutti** i loro bottoni — **zero contenitori misti**. È
+davvero una proprietà del gruppo.
+
+> **Ma non è deducibile dalla classe del contenitore, e la scorciatoia era pronta.** Stavo
+> per concludere «è sempre `btn-container-xs-center`, quindi lo decide la classe»: sei file
+> portano quella classe con **zero** `btn-xs-expand` (i tre `pills-light-wizard`,
+> `cerca-risultati`, `a02`, `b02`). *Una correlazione perfetta su sei casi si verifica
+> cercando l'implicazione inversa, non contando ancora gli stessi sei.*
+
+> **E il contenitore non può portarla comunque.** L'ipotesi economica — `wrap` sempre `FILL`
+> sulla main, e a decidere è il sizing dell'istanza, che il contenitore controlla — è
+> **falsa**, misurata in chiamata pulita: con `wrap` a `FILL`, l'istanza portata a **`HUG`
+> resta 390**. Il figlio `FILL` rende il vincolo degenere e Figma tiene la larghezza. Quindi
+> la distinzione deve stare **dentro** il componente: un contenitore decide il sizing delle
+> istanze del proprio slot, ma non raggiunge il `wrap` interno del bottone, e un componente
+> non può impostare le *property* di istanze che la pagina ha messo nel suo slot.
+>
+> *Chi decide una proprietà e chi la può portare hanno risposte diverse, e solo la seconda è
+> vincolata dal motore.*
+
+**Sull'errore delle matrici incomplete**, verificato col prodotto cartesiano contro le
+varianti presenti: `button/default/on-light` è **completo** (32/32) e lo era prima (16/16);
+`button/text/default` era **già** parziale per costruzione (16 su 32 — realizza solo le
+combinazioni che il codice usa, la pratica dichiarata di questo file) ed è ora 32 su 64, cioè
+la stessa forma raddoppiata. **Ogni combinazione preesistente ha il suo gemello `true`**: la
+condizione «asse usato solo su alcune varianti» non è stata introdotta.
+
+Un **set a parte** sarebbe invece la famiglia parallela che questo file scarta per la ragione
+economica già scritta — *con N famiglie ogni fix dal kit si paga N volte* — e non
+risolverebbe niente che l'asse non risolva.
+
+> ⚠ **Due timeout di fila su uno script leggero in sola lettura sono un segnale sul FILE, non
+> sullo script**: qualcuno lo sta scrivendo. Nello stesso giro il dump ha riportato
+> `cerca-spedizioni — lg` a **100** e `index · MyPoste — md` a **630** mentre le altre 98
+> righe erano identiche alla cifra — comprese md e lg delle quattro schermate appena
+> toccate. Una modifica di componente colpisce **tutte** le bande, non una banda di due
+> schermate scorrelate: quei due valori **non sono stati scritti nella base**, e i frame non
+> sono stati toccati. *Un censimento su un file che qualcun altro sta scrivendo non è un
+> censimento* — e la prova che discrimina è quali righe NON si sono mosse.

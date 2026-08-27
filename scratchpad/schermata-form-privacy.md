@@ -343,3 +343,79 @@ nota sulla BOOLEAN sostituita.
 ⚠ **Resta aperta** l'altra voce: queste quattro pagine **non usano `button-group/default`** —
 il `.btn-container` è un FRAME grezzo e ogni bottone è avvolto in un altro FRAME grezzo che
 porta il nome del componente.
+
+## 27/08, terzo tempo — perché il portatore NON può stare sul contenitore
+
+Due proposte dell'utente, tutte e due ragionevoli, tutte e due misurate prima di rispondere:
+*«l'altra possibilità è creare delle varianti del contenitore, vedendo ovviamente se è sempre
+quello»* e *«se è solo xs, forse converrebbe un component set a parte, perché in Figma mettere
+un asse e usarlo solo su alcune varianti viene segnalato come errore»*.
+
+### 1. «Se è sempre quello» — sì, ed è la premessa giusta
+
+Sonda `scratchpad/sonda-btn-container-expand.mjs` (50 pagine × 414, per ogni
+`[class*=btn-container]` conta i `.btn` e quanti portano `.btn-xs-expand`):
+
+| schermata | contenitore | btn | con expand |
+|---|---|---:|---:|
+| form-01 | `btn-container btn-container-xs-center btn-container-flow` | 3 | 3 |
+| form-privacy | idem | 3 | 3 |
+| form-02 | idem | 1 | 1 |
+| vol-01 | idem | 2 | 2 |
+| conti | `btn-container btn-container-xs-center clearfix` | 2 | 2 *(resi 0)* |
+| carte | idem | 2 | 2 *(resi 0)* |
+
+**Contenitori misti: zero.** La classe è sempre su *tutti* i bottoni del contenitore, quindi
+è davvero una proprietà del gruppo — la premessa regge.
+
+### 2. Ma non è deducibile dalla classe del contenitore
+
+La scorciatoia che stavo per prendere («è sempre `btn-container-xs-center`, quindi lo decide
+la classe») è **falsa**: sei file portano `btn-container-xs-center` con **zero**
+`btn-xs-expand` — `pills-light-wizard-01/02/03`, `cerca-risultati`, `a02`, `b02`. È una
+scelta editoriale per contenitore, non una conseguenza della classe.
+
+### 3. E il contenitore non può portarla comunque — questo è il fatto che decide
+
+L'ipotesi economica era: `wrap` sempre `FILL` sulla main, e a decidere è il sizing
+dell'**istanza**, che il contenitore controlla. Zero varianti nuove.
+
+Provata, con la lettura in **chiamata pulita** (tre chiamate: scrivi, leggi, ripristina):
+
+| | prima | istanza portata a `HUG` |
+|---|---|---|
+| `layoutSizingHorizontal` istanza | FILL | **HUG** |
+| larghezza resa | 390 | **390** |
+| `wrap` | FILL 388 | FILL 388 |
+
+**Con `wrap` a `FILL`, l'istanza a `HUG` non hugga.** Il figlio `FILL` rende il vincolo
+degenere e Figma tiene la larghezza. Quindi la distinzione **deve** stare dentro il
+componente: un contenitore può decidere il sizing delle istanze nel proprio slot, ma non
+raggiunge il `wrap` interno del bottone — e un componente non può impostare le *property* di
+istanze che la pagina ha messo nel suo slot.
+
+> **Una proprietà che è «del gruppo» nel kit non è per questo esprimibile sul gruppo in
+> Figma.** Le due domande — *chi la decide* e *chi la può portare* — hanno risposte diverse, e
+> solo la seconda è vincolata dal motore.
+
+### 4. L'asse non introduce nessuna matrice incompleta
+
+Verificato calcolando il prodotto cartesiano contro le varianti presenti:
+
+| set | assi | varianti | possibili | mancanti | era già parziale? | ogni combinazione ha il gemello |
+|---|---|---:|---:|---:|---|---|
+| `button/default/on-light` | Size(2)×Type(2)×State(4)×FW(2) | 32 | 32 | **0** | no (era 16/16) | ✅ |
+| `button/text/default` | Size(2)×Margin(2)×State(4)×IconPos(2)×FW(2) | 32 | 64 | 32 | **sì** (era 16/32) | ✅ |
+
+`button/default/on-light` è **completo**, prima e dopo. `button/text/default` era **già**
+parziale per costruzione — realizza solo le combinazioni che il codice usa, che è la pratica
+dichiarata di questo file — e l'asse nuovo ne ha raddoppiato la forma **senza aggiungere
+buchi relativi**: ogni combinazione preesistente ha il suo gemello `true`. La condizione «asse
+usato solo su alcune varianti» non è stata introdotta da questa modifica.
+
+### 5. Perché non un set a parte
+
+Sarebbe la **famiglia parallela** che questo file scarta per una ragione economica scritta:
+*«con N famiglie ogni fix dal kit si paga N volte»*. Un `button/…/expand` andrebbe tenuto
+allineato a mano su colori, stati, ripple, focus ring e ogni futura correzione del bottone —
+e non risolverebbe niente che l'asse non risolva, visto che la matrice è a posto.
