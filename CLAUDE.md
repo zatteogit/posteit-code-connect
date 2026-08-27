@@ -6475,3 +6475,63 @@ questa si attiene agli STATI.** Il cancello delle 200 altezze si esegue in **sol
 niente scritture sotto `scratchpad/ciclo-schermate/`, che è base derivata e appartiene a chi
 possiede il ciclo. Se un giro sugli stati muove delle righe, si riporta il fatto invece di
 aggiornare la base.
+
+## I tre residui chiusi, e due difetti trovati guardando (27/08)
+
+Copertura degli stati: **28 bersagli su 28, zero residui** (`scratchpad/copertura-stati.md`).
+Cancello 200/200 in sola lettura, delta −0,0001.
+
+> **Un caso «non esprimibile» va misurato prima di costruirlo.** Su
+> `.building-blocks/list/item`, `first`/`rest` (bordo del `<li>`) e `hover` (colore
+> dell'`<a>`) stanno su nodi diversi, quindi «prima voce in hover» sembrava mancante.
+> Misurato: **l'hover rende identico su `first` e su `rest`**, e nessuno dei due `li` cambia.
+> La combinazione non ha una resa propria — nessuna variante da costruire. *La firma
+> strutturale di un buco non è il buco.*
+
+> **Due regole di hover su nodi diversi si compongono, e misurarne una sola dà il risultato
+> sbagliato.** Nel menu di navigazione `li:hover a` (`core.css:12392`) porta il solo colore e
+> vale **anche sull'attiva**; `li:not(.menu-item-active) a:hover` (`:12432`) aggiunge la
+> underline e la esclude. Forzando la pseudo-classe su un nodo solo se ne vede una — il CDP
+> non la propaga agli antenati. Composte: non attiva → `#4270E4` + underline; **attiva →
+> `#4270E4` senza underline**, cioè una terza resa. `.atom/menu-navigazione/item` è passata a
+> `state = default|active` × **`hover = no|yes`** — le «4 varianti» che la sua stessa
+> descrizione prometteva.
+
+> **Il doppione erano due cose diverse, e una portava un'ancora FALSA.**
+> `.atom/menu-navigazione/item` misura **428×40 raggio 8** (il kit) e vive nell'offcanvas;
+> `.atom/list/content-item` misura 111×40 raggio 0, ha **30 istanze su 33 orfane**, e
+> dichiarava in descrizione l'ancora `.menu-navigazione`. Corretta. ⚠ E va detto: la
+> correzione dell'hover del 26/08 su quella famiglia era stata decisa sulla forza dell'ancora
+> falsa — il valore resta difendibile, la giustificazione no.
+
+> **`.carousel-indicators` non era morta: `content-hero-double-01.html` è incluso da
+> `hub-scheda`.** Misurato: attivo 12×12 pieno bianco, default 10×10 contornato con
+> `margin: 1` (stessa scatola di 12), raggio 10, numero nascosto da `text-indent: -999px`, e
+> **hover IDENTICO** — nessuno stato d'interazione. Costruito `.atom/carousel-indicator`.
+> ⚠ Non composto in `hero/content-double` (che porta solo le frecce): tocca la geometria di
+> `hub-scheda`, e spetta a chi possiede la schermata.
+
+### La verifica visiva su `.atom/carousel-servizio` (richiesta dall'utente)
+
+Affiancato il render Figma allo scatto del kit (`brand`, 1334, dsf 2). Due difetti che
+**nessun cancello numerico poteva vedere**, tutti e due sull'etichetta:
+
+| | kit (misurato dal reso) | Figma |
+|---|---|---|
+| a riposo | **`#1A1C1E`** | `#000000` ✗ |
+| in hover | `#4270E4` **+ underline** | `#4270E4`, senza underline ✗ |
+
+> **Il CSS diceva metà della verità, e il reso l'altra metà.** `.keybtn { color: #1a1c1e }`
+> e le regole di hover toccano **solo `.keybtn-wrap::after`** — da cui «l'hover non cambia
+> l'etichetta». Falso: `.keybtn` è un **`<a>`**, quindi eredita l'`a:hover` generico, che
+> porta colore *e* underline. *Leggere il CSS dice cosa è POSSIBILE, non cosa il kit RENDE —
+> e qui la regola che vince non è nel blocco che stai leggendo.*
+
+> **Il nero puro, di nuovo.** `#000000` sull'etichetta è la stessa classe già chiusa su 617
+> TEXT il 20/08: `#000` compare **una volta sola** in tutto `core.css` e non è testo di
+> pagina. Un valore che nessun censimento di geometria trova.
+
+Allineato anche il testo di default («Preventivo Luce e Gas» → «Preventivo luce e gas», che
+è la stringa del kit). ⚠ Trovato di passaggio e **non chiuso**: l'etichetta di
+`.atom/carousel-servizio` **non è esposta come property** — i consumatori possono cambiarla
+solo per override diretto.

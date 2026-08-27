@@ -35,7 +35,7 @@ descrizioni delle famiglie.
 | 14 | `.fedbar-object` — `#1A1C1E → #0047BB` | 37 | `.atom/top-menu-action` `State=enabled\|hover` | ✅ **costruito ora** |
 | 15 | `.navbar-object` `GEO` | 49 | `navbar/object` `State=enabled\|hover` | ✅ (giro 1) |
 | 16 | `.accordion-toggle` `:focus` | 50 | `.building-blocks/accordion/item` + `Focus Ring` | ✅ |
-| 17 | `.list-arrow li a` | 50 | `.building-blocks/list/item` `state=default\|hover\|first\|rest` | ⚠ **§3.2** |
+| 17 | `.list-arrow li a` | 50 | `.building-blocks/list/item` `state=default\|hover\|first\|rest` | ✅ **§3.2** — hover identico su `first` e `rest` |
 | 18 | `.slick-prev` / `.slick-next` | 50 | `.atoms/carousel-arrow` `state=enabled\|hover\|disabled` | ✅ — glifo blu→**bianco** compreso |
 | 19 | `.slick-autoplay-toggle-button` | 50 | — | ✅ — **l'hover non rende nulla** (misurato: identico a riposo su `self` e `::before`) |
 | 20 | `.nav-tabs > li > a` — `#0047BB → #4270E4` | 6 | `.atom/tab/tab-item` `tab state=default\|selected\|hover` | ✅ **costruito ora** |
@@ -43,12 +43,12 @@ descrizioni delle famiglie.
 | 22 | `.tab-content > .active` | 6 | struttura, non stato | — |
 | 23 | `.level-value` `GEO` | 1 | `.atom/level-range/value` `state=active\|default` | ✅ |
 | 24 | `span[data-trim=trim]` `GEO` | 50 markup | `.atom/breadcrumbs-item` | ✅ — il kit **non rende mai** `trim-a` (06/08) |
-| 25 | `.carousel-indicators .active` | 1 | — | ⚠ carosello Bootstrap, non slick — da verificare |
+| 25 | `.carousel-indicators .active` — **nessun hover** | 1 | `.atom/carousel-indicator` `state=active\|default` | ✅ **costruito §3.4** |
 | 26 | `.form-group:not(…)` | 28 | `text-field/*` | ✅ |
 | 27 | `tr` / `td` / `th` | 2 | `.building-blocks/table/row{,-bordered}` `state=default\|hover` | ✅ |
-| 28 | drilldown / menu-navigazione — hover sul `li` | 31 | `.atom/list/content-item` · `.building-blocks/drilldown/item` | ✅ · ⚠ **§3.3** |
+| 28 | `.menu-navigazione … li` — hover su attiva **e** non attiva | 31 | `.atom/menu-navigazione/item` `state=default\|active × hover=no\|yes` | ✅ **§3.3** |
 
-**Conto: 25 coperte, 3 residui nominati.**
+**Conto: 28 coperte, 0 residui.**
 
 ---
 
@@ -123,25 +123,60 @@ divergeva dai fratelli senza ragione.
 > generale del kit, e per questo il token «ovvio» è quello sbagliato: `label/hover` ha il nome
 > giusto e il valore sbagliato per questa ancora.
 
-### 3.2 `.building-blocks/list/item` — `first`/`rest` e `hover` stanno su nodi diversi
-`hover` è colore + underline sull'`<a>`; `first`/`rest` è il **bordo superiore del `<li>`**
-(`.list-bordered`). Sono ortogonali, quindi «prima voce, in hover» non è esprimibile — è
-la firma del puntino, con una conseguenza minore (nessuna geometria). Misurato: hover
-rende **identico** su `first` e su `rest`, quindi oggi si esprime scegliendo `hover` e
-perdendo il solo bordo.
+### 3.2 `.building-blocks/list/item` — CHIUSA: il caso non esprimibile non esiste
 
-### 3.3 Due famiglie sulla stessa ancora
-`.atom/list/content-item` (`default|hover|selected`) e `.atom/menu-navigazione/item`
-(`default|active`, **senza hover**) dichiarano entrambe `.menu-navigazione … li`
-(core.css 12361-12440). La prima è completa, la seconda no. Non è un buco di copertura —
-è un **doppione** da sciogliere: o le due modellano nodi diversi (`li` contro `a`) e le
-descrizioni devono dirlo, oppure una va ritirata.
+`first`/`rest` è il bordo superiore del `<li>` (`.list-bordered`), `hover` è colore + underline
+sull'`<a>`: nodi diversi, quindi in teoria «prima voce, in hover» non è selezionabile. Misurato
+su `assistenza-home` a 1334: **l'hover rende identico su `first` e su `rest`**
+(`ident.hover vs base.hover: IDENTICI`), e nessuno dei due `li` cambia in hover. La
+combinazione mancante non ha una resa propria: si ottiene scegliendo `hover`, e ciò che si
+perde è solo il bordo — che appartiene alla voce, non allo stato. **Nessuna variante da
+costruire.**
 
-### 3.4 `.carousel-indicators` — 1 pagina
-È il carosello **di Bootstrap**, non slick. Non risulta reso; da chiudere con la regola
-dell'ancora.
+### 3.3 Il doppione — CHIUSO: erano due cose diverse, e una portava un'ancora falsa
 
----
+Misurato dal DOM (`home`, drawer aperto) e dalle istanze:
+
+| | `.atom/menu-navigazione/item` | `.atom/list/content-item` |
+|---|---|---|
+| scatola | **428×40, raggio 8** — il kit | 111×40, raggio 0 |
+| dove vive | offcanvas: `side-offcanvas-obj < offcanvas-panel «I nostri siti» < header=sites` | `list/content`, page Navigation |
+| istanze | 8, tutte vive | 33, di cui **30 orfane** |
+
+La prima **è** la voce del menu; la seconda è un atomo di lista generico che portava in
+descrizione l'ancora `.menu-navigazione` — **falsa**. Corrette le descrizioni; e va detto che
+la correzione dell'hover del 26/08 su `list/content-item` era stata decisa sulla forza di
+quell'ancora falsa (il valore resta difendibile, la giustificazione no).
+
+**E l'asse era davvero misto.** Misurando l'hover forzato sul `li` e sull'`a` separatamente,
+poi componendo:
+
+| | riposo | con il puntatore sopra |
+|---|---|---|
+| non attiva | `#0047BB` | **`#4270E4` + underline** |
+| attiva | `#0047BB`, fondo `#F2F8FF`, pallino `•` | **`#4270E4`**, senza underline, fondo e pallino invariati |
+
+«Attiva + hover» è una terza resa: `state = default\|active` × **`hover = no\|yes`**, 4 varianti
+— che è anche ciò che la descrizione della famiglia prometteva («SPEC-NAVIGATION.md § 2, riga
+*Le 4 varianti*»). Legati anche i due `#0047bb` letterali a `color/text/accent`.
+
+> **Due regole di hover su nodi diversi si compongono, e misurarne una sola dà il risultato
+> sbagliato.** `li:hover a` (`core.css:12392`) porta il solo colore e vale anche sull'attiva;
+> `li:not(.menu-item-active) a:hover` (`:12432`) aggiunge la underline e la esclude. Forzando
+> la pseudo-classe su un nodo solo se ne vede una: il CDP non la propaga agli antenati.
+
+### 3.4 `.carousel-indicators` — CHIUSA: l'ancora è viva, e la famiglia mancava
+
+Non è morta: `content-hero-double-01.html` è incluso da **`hub-scheda`**, e i tre puntini
+rendono. Misurato a 1334: `ul` assoluta, `bottom: 20`, centrata, `text-align: center`, alta 1
+(i `li` sono inline-block e sbordano); **attivo 12×12** fondo bianco bordo 1px bianco raggio 10;
+**default 10×10** trasparente bordo 1px bianco, `margin: 1` — cioè la stessa scatola di 12. Il
+numero dentro non si rende (`text-indent: -999px`). **Hover misurato IDENTICO** su entrambe:
+nessuno stato d'interazione, solo l'anello di focus.
+
+Costruito **`.atom/carousel-indicator`** (`state = active | default` + `Focus Ring`), page
+Section. ⚠ **Non composto** in `hero/content-double`, che oggi porta solo le frecce prev/next:
+la composizione tocca la geometria di `hub-scheda` e spetta a chi possiede quella schermata.
 
 ## 4. Come si rigenera il lato Figma
 
