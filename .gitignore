@@ -82,3 +82,9 @@ scratchpad/validazione-chiuse-*/**/*.png
 
 # Stato locale di Playwright CLI: sessioni, profili e cache della macchina.
 .playwright-cli/
+
+# dump usa-e-getta delle sonde di stato: nel repo restano i rapporti .md
+scratchpad/st-*.json
+scratchpad/stati-*.json
+!scratchpad/stati-figma-join.md
+scratchpad/_*
