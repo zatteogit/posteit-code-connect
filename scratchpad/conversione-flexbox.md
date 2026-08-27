@@ -297,9 +297,9 @@ da convertire. Censimento su **tutte e 18 le page**, tratti `OUTSIDE` su FRAME:
 4 (Data display) + 21 (Feedback) + 43 (Navigation) + 12 (Overlay) = **295 `wrap`**
 portati alla ricetta `INSIDE` + `strokesIncludedInLayout: true`.
 
-**Cancello finale**: somma delle 200 altezze **555.628,4053** contro un baseline
-di 555.630,4052 → **Δ −2,00**, un frame solo: `scheda-default — lg`, che non e'
-della conversione (quattro nodi in meno su quella sola banda, v. sopra).
+**Cancello finale**: **200 bande su 200 al baseline** — somma **555.630,4053**
+contro 555.630,4052, **Δ 0,0001**. (Ci e' voluta una correzione in piu': v. il
+paragrafo sui «quattro nodi spariti», che erano miei.)
 
 ### Che cosa e' migliorato, e che cosa no — detto con precisione
 
@@ -332,6 +332,43 @@ Conseguenze concrete, non teoriche:
 ieri quei 295 nodi rendevano bene per una ragione che non esiste piu': se la
 conversione non fosse arrivata, il difetto sarebbe rimasto invisibile e il primo
 che avesse toccato un padding avrebbe avuto un risultato incomprensibile.
+
+### I quattro nodi «spariti»: non erano cancellati, ed ero stato io
+
+`scheda-default — lg` e' tornata a **10557,5996** e il conteggio nodi delle
+quattro bande combacia con la fotografia alla cifra (2543 · 2560 · 2661 ·
+**2662**). **Cancello finale: 200 su 200 al baseline, somma 555.630,4053 contro
+555.630,4052 → Δ 0,0001.**
+
+Il colpevole era **un `wrap` con `visible: false`** — il bottone «Scopri di piu»
+di una `main-pills`, spento. E l'ha spento **la mia stessa leva di prova**: fra i
+tentativi di sciogliere la geometria stantia avevo provato
+`n.visible = false; n.visible = true` sui tre frame residui, e **la seconda
+scrittura e' caduta** — la stessa non-atomicita' che aveva lasciato dei nodi
+`FIXED`. Su un frame di 2662 nodi, un bottone spento vale −2 di pagina.
+
+> ⚠ **`figma.skipInvisibleInstanceChildren` vale `true` per DEFAULT in questo
+> runtime, non `false` come dice la documentazione.** E' questo che ha reso il
+> difetto irriconoscibile: il censimento della geometria non setta il flag,
+> quindi il sottoalbero spento **spariva dal conteggio** e la firma diceva
+> «quattro nodi in meno» — cioe' *cancellati*, che e' una diagnosi diversa e
+> manda a cercare un'altra cosa. Con `skipInvisibleInstanceChildren = false` il
+> nodo c'e', ed e' `visible: false`.
+
+> **Tre levasu tre hanno la stessa non-atomicita', e la lezione e' una sola: in
+> un'istanza, due scritture consecutive sulla stessa proprieta' non sono
+> garantite.** Round-trip del sizing → nodo lasciato `FIXED`; round-trip di
+> `visible` → nodo lasciato **spento**; round-trip di `itemSpacing` → l'unico che
+> ha retto (0 residui su ~22.000 tocchi), e non per fortuna: e' l'unica delle tre
+> in cui **il valore di ritorno e' un numero che si puo' RILEGGERE e confrontare**,
+> mentre `FIXED`/`AUTO` e `true`/`false` si rileggono stantii nella stessa call.
+> *Se una leva di perturbazione non ha una verifica leggibile, non e' una leva: e'
+> una scommessa.*
+
+> **E la firma «un nodo sparito» va sempre letta due volte.** La prima diagnosi —
+> «quattro nodi cancellati, non e' la conversione» — era giusta nella conclusione
+> (non era la conversione) e sbagliata nella causa (non erano cancellati), e mi
+> ha fatto chiudere il giro attribuendo a un altro autore una cosa mia.
 
 ## Ricetta per la prossima page che converti
 
