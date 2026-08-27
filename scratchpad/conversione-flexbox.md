@@ -146,6 +146,28 @@ seconda riga.
 > proprio. *La taglia della riparazione non dipende dalla page: dipende da quanti
 > nodi di quella page dipingono un bordo su una scatola che hugga.*
 
+## Containment — immune, e la ragione e' scritta in CLAUDE.md
+
+**Otto** `wrap` con tratto `OUTSIDE`, e **nessuna delle 200 bande si e' mossa**:
+somma 555.624,4053, cioe' Δ −6,00 esatti, i tre residui gia' noti e nient'altro.
+Riconciliazione di controllo sulle cinque schermate che consumano i componenti
+toccati (`documentale`, `bacheca`, `bacheca-messaggio`, `conti`, `carte`):
+**1.720 tocchi, 0 mossi, 0 residui** — non c'era niente di stantio.
+
+Gli otto sono **materiale di tavola autorato su Containment** (i tre bottoni
+`Actions` del tile, il `.btn-xs` «Nascondi saldi», i quattro `button/download*`
+delle voci file), non nodi dentro le main che le pagine consumano. Corretti lo
+stesso: 28 → **30**, 34 → **36**, gli stessi valori a cui e' tornata Action.
+
+> **Containment era immune perche' la ricetta della superficie era gia' quella
+> giusta.** Il giro dell'08/08 aveva portato **88 pannelli** a
+> `strokeAlign INSIDE` + `strokesIncludedInLayout: true`, che *e'* il
+> `border-box`: quei nodi non poggiavano sul vecchio motore, quindi il cambio non
+> li tocca. Il conto per page non misura la sua complessita' — misura **quanti
+> suoi nodi dipingevano un bordo con la ricetta sbagliata**. Action ne aveva 196
+> perche' i bottoni non erano mai stati portati alla ricetta; Card 11; Containment
+> 8, e tutti fuori dalle main.
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
