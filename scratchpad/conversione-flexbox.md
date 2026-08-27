@@ -117,6 +117,35 @@ La voce si chiude quando l'utente le converte e si applica li' la stessa ricetta
 > e' a 1008, cioe' al baseline, e contiene l'header. Se il nuovo motore valesse
 > ovunque, il suo `wrap` avrebbe perso 2px come tutti gli altri.
 
+## Card — la ricetta ha funzionato al primo colpo
+
+Undici `wrap` con tratto `OUTSIDE`/`incl=false`, contro i 196 di Action, e sono
+**esattamente** i quattro componenti che avevano mosso le schermate:
+
+| set | n | prima | dopo |
+|---|---|---|---|
+| `comparison/default` | 1 | 272×897 | **272×899** |
+| `posteid/data` · CTA | 8 | 291/307×**34** | 293/309×**36** |
+| `appointment/office` | 1 | 393×313 | **393×315** |
+| `appointment/consultant` | 1 | 393×241 | **393×243** |
+
+Il join si chiude da se': le schermate uscite dal baseline erano `a02` e
+`scheda-default` (comparison), `posteid` (posteid/data) e `appuntamenti-home`
+(appointment) — **nessun'altra**. Riconciliate col solo `itemSpacing` (16+4 frame,
+3.581 tocchi, **0 residui**), sono tornate tutte al valore di prima; `a02 — xs`
+e `scheda-default — xs` con un salto di **+26**, cioe' i −2 del bordo piu' i −24
+della prima voce di ogni card comparison, che a 32 invece di 56 perdeva la
+seconda riga.
+
+**Cancello: somma delle 200 altezze 555.624,4053 contro un baseline di
+555.630,4052 → Δ −6,00 esatti**, cioe' i tre residui gia' noti e nient'altro.
+
+> **Undici bersagli invece di centonovantasei, e il conto era prevedibile prima
+> di misurare**: su Action vive la famiglia dei bottoni, che sta ovunque; su Card
+> il tratto `OUTSIDE` ce l'hanno solo i quattro componenti che disegnano un bordo
+> proprio. *La taglia della riparazione non dipende dalla page: dipende da quanti
+> nodi di quella page dipingono un bordo su una scatola che hugga.*
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
