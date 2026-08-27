@@ -126,3 +126,50 @@ ma non la testata. La mappa degli include e' pronta:
 
 ⚠ `navbar-content-iniziative.html` non e' incluso da **nessuna** pagina: e' un include morto,
 gia' nella classe censita il 01/08.
+
+## Il template Code Connect: c'era, e cercandolo nella cartella sbagliata avevo concluso di no
+
+⚠ **Ho scritto un `code-connect/navigation/header.figma.ts` da zero, e ne esisteva già uno in
+`code-connect/section/header.figma.ts`** — stesso `node-id`, stesso `id: 'header'`. Il mio
+`grep -rl header code-connect` aveva elencato i file che *contengono* la parola, poi avevo
+listato `code-connect/navigation/` e concluso «non c'è». È la quarta volta in questo repo che
+**il selettore per nome trova oggetti diversi da quelli che cerchi**, e la prima in cui il
+costo è aver scritto un doppione: due file con lo stesso `id` sarebbero stati un difetto vero.
+Il duplicato è stato cancellato e il lavoro **fuso** in quello esistente, che ha la storia.
+
+Il template c'era e **descriveva la testata a metà**: leggeva 4 property su 7 ed emetteva la
+**stessa navbar per tutti e tre gli ambiti**, cioè disegnava la pubblica anche per `my` e per
+il flusso. Le sue stesse DIVERGENZE lo dicevano — punti 4 («manca la ricerca»), 5 («il secondo
+`.fedbar-wrap` non viene emesso») e 6 («l'ambito `my` ha un'altra voce a sinistra») — ed erano
+lì da settimane.
+
+> **Una lista di divergenze scritta bene è un backlog, e questo lo dimostra: le tre voci
+> aperte erano esattamente le tre cose da fare.** Chiuse tutte e tre, più `<header>` senza
+> `sticky` per il flusso e le tre triple `sr-*-only` misurate.
+
+`npx tsc --noEmit` pulito; `check_template_props_unread` non lamenta più property non lette.
+
+## ⚠ I due dump delle property sono STALE, e i gate mentono di conseguenza
+
+`node tools/check_template_props.mjs` e `check_template_enums.mjs` riportano tre problemi, e
+**tutti e tre sono la fotografia invecchiata, non il codice**. Verificati dal vivo il 27/08:
+
+| il dump dice | il file dice | chi ha ragione |
+|---|---|---|
+| `chip/multiple` `Checked: [false, true]` | `[false, left, right]` | il file (esteso il 26/08) |
+| `breadcrumbs-item` `trim: [false, true]` | `[false, clamp, dots]` | il file (esteso il 27/08) |
+| `simple/icon` `heading (solo CTA-on-title=false)` | `heading` | il file (cablata il 27/08) |
+
+Rigenerarli chiede **`FIGMA_TOKEN` nell'ambiente**, che questa sessione non ha
+(`tools/dump_component_props_rest.mjs`). ⚠ E **non si trascrivono a mano** dai risultati di
+`use_figma`: è la mossa che questo repo ha già pagato tre volte
+(*«ho ri-digitato a mano un TSV prodotto dalla macchina e ci ho messo dentro un errore»*).
+Il primo comando del prossimo giro con token è:
+
+    FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
+
+> **Trovato di passaggio, e non chiuso**: `.atom/button-group/chip/single` ha `Checked` con
+> **un valore solo** (`[false]`). È la firma già censita — una property che dichiara una
+> distinzione che il componente non ha — ed è corretta nella sostanza (il segno di spunta è
+> `input[type=checkbox]:checked`, quindi esiste solo su `multiple`, che è il checkbox; `single`
+> è il radio). L'asse va **tolto**, non esteso, e vale il giro della famiglia chip.
