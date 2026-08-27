@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2930-20443
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=Footer
+// component=footer
 import figma from 'figma'
 
 const instance = figma.selectedInstance
