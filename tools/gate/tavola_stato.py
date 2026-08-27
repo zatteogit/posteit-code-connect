@@ -200,9 +200,24 @@ CHIUSE -= RIAPERTE_NUMERI
 # `CTA-on-title=true`, 19 istanze su 5 pagine che rendevano tutte «Card simple icon»,
 # e lo stesso difetto faceva emettere al template Code Connect un'etichetta vuota —
 # e la colonna immagine centrata in verticale dove il kit ha colonne che galleggiano.
+# `posteid` RICHIUSA il 27/08, cancello visivo compreso: Sigma 6,11 -> 0,09.
+# Lo scarto di +5,34 a sm era dichiarato INTENZIONALE («Figma rappresenta l'intento del
+# markup»: le due card portate alla stessa altezza, perche' nel kit `doEqualize` scrive
+# `min-height: 369` e poi il titolo Operatore rifluisce a 374,59 senza che nessuno
+# ripareggi). La premessa era falsa: misurato a cache fredda, calda e calda-2, il kit
+# rende **369 / 374,59** e il documento **1484,8594** in tutte e tre le corse, alla cifra
+# — non dipende dal caricamento dei font, e non e' un fotogramma (dopo `doEqualize`
+# nessuno tocca piu' quel valore). E il numero che Figma portava non era nemmeno quello
+# dell'intento: l'equalizzazione RI-ESEGUITA a font pronti da' 375/375 -> 1491,27, non
+# 1490,2. Le card sono tornate `HUG` col `min-height` che il kit scrive letteralmente
+# (369 a sm/lg, 393 a md); a lg e' servito togliere il `FILL` verticale della `col-md-7`.
+# Residuo nominato e chiuso: la fascia PosteID rendeva 64 contro i 64,27 del kit, perche'
+# `posteID@2x.png` e' 342x96 e a 172 di larghezza rende **48,2807** — l'istanza remota
+# stava alla sua scatola arrotondata 172x48. Cancello: 200/200, ogni parte del dump mossa
+# SOLO del delta di `posteid`. Diario: `scratchpad/schermata-posteid.md`.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
-    'posteid', 'cerca-risultati-luoghi',
+    'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio', 'carte', 'conti', 'form-01',
     'hub-scheda', 'vol-01',

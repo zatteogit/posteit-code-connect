@@ -1,5 +1,66 @@
 # Passaggio di consegne
 
+## Stato al 27/08 — `posteid` chiusa, e il ciclo non ha piu' delta veri
+
+**Base rigenerata dal file vivo** (200/200 frame, zero monche, zero stantie, zero
+sbordamenti): checksum **555.590,4052**. Rigenerarla e' il primo passo del giro, e questa
+volta ha confermato che il file non si era mosso dall'ultima lettura del 27/08.
+
+**`posteid` era l'unica schermata con un delta numerico vero** — Sigma 6,11, tutto in un
++5,34 a sm — ed e' chiusa a **Sigma 0,09** (+0 alle quattro bande), **cancello visivo
+compreso**. Lo scarto era dichiarato *intenzionale* dal giro del 25/08 («Figma rappresenta
+l'intento del markup»), e la premessa era falsa: misurato a cache fredda, calda e calda-2,
+il kit rende **369 / 374,59** e il documento **1484,8594** in tutte e tre le corse, alla
+cifra. Dettaglio e lezioni in `CLAUDE.md` (sezione del 27/08) e
+`scratchpad/schermata-posteid.md`.
+
+### Dove sei
+
+`classifica.py --grappolo` non ha piu' nessuna schermata con un delta che chieda lavoro:
+
+| schermata | Sigma | causa, gia' scritta |
+|---|---|---|
+| `vol-01` | 3,63 | −0,91 x4, residuo dichiarato |
+| `conti` | 2,06 | debito dell'atomo `pagination` (+0,16/riga) |
+| `carte` | 2 | idem |
+| `appuntamenti-home` | 1,81 | |
+| `assistenza-home` | 1,57 | |
+| tutte le altre | ≤ 1 | float |
+
+Quindi **il lavoro che resta non e' numerico**. La tavola STATO (rigenerata, 53 righe,
+quattro colonne a 1484, margini `[80,80,80,80]`) dice: **24 chiuse verificate · 5 col
+cancello visivo da rivalidare · 20 da fare · 1 tagliata**.
+
+### Il prossimo lavoro, in ordine
+
+1. **Le 5 con il gate da rivalidare** (`✅⚠`): `scheda-default`, `landing`, `premium`,
+   `brand`, `form-privacy`. Sono chiuse sui numeri e il cancello visivo e' stato
+   **ereditato, non eseguito** — e questo giro ricorda perche' conta: su `posteid` il
+   numero era a posto in tre bande su quattro mentre il modello era sbagliato in tutte e
+   quattro.
+2. **Le 20 `⬜`**, nell'ordine per grappolo che la tavola gia' stampa (`carte`, `conti`,
+   `form-01`, `vol-01`, `appuntamenti-home`, `bacheca-messaggio`, poi i concept). Per
+   quasi tutte serve **solo** il cancello visivo: i numeri ci sono gia'.
+3. **Due voci aperte e misurate**, dal giro del 27/08 su `link/default`: su `profilo` le
+   voci centrali della griglia card stanno **30px piu' in alto** che nel kit a sm, md e lg
+   e l'ultima riga torna allineata (due difetti che si compensano dentro una schermata a
+   Sigma 0; a md e lg le due card della stessa riga non sono nemmeno allineate fra loro,
+   1439 e 1469 dove il kit da' 1469 a entrambe); e su `assistenza-home` cinque titoli di
+   card sono istanze di `link/default` dove il kit ha un `<a>` dentro
+   `<h3 class="cards-text-heading">`, che l'ancora del set non copre.
+
+### Due cose da sapere prima di ripartire
+
+- ⚠ **`FIGMA_TOKEN` non era nell'ambiente**, quindi il **passo 0 (commenti aperti) non e'
+  stato eseguito** in questa sessione. `tools/gate/commenti.py` li prende dalla REST e
+  nessun tool MCP li espone: se il token c'e', il passo 0 va rifatto prima di aprire la
+  prossima schermata. Restano noti come aperti almeno il thread «da rivedere tutta» su
+  `posteid` (coperto dal lavoro, da chiudere a mano) e i ~74 censiti il 26/08.
+- **Il container parte senza dipendenze**: `npm install` e `pip install -r
+  requirements.txt` prima di qualunque sonda, altrimenti `playwright-core`, `PIL` e
+  `numpy` mancano e la catena di misura muore prima di misurare.
+
+
 ## Stato al 26/08 — base rigenerata, mozzo chiuso, e la classe dei gusci vuoti
 
 **La base era stale in entrambe le direzioni**: `grezzo/figma.tsv` e

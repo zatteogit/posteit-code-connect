@@ -71,6 +71,12 @@ scratchpad/aff-*.png
 # solo i nomi regolari; un ritaglio battuto al volo (`sd-a.png`, `ck-hdr.png`) non
 # le rispetta e finisce in un commit. La regola durevole non e' un altro glob: e'
 # un posto dove metterli.
+#
+# 27/08: successo di nuovo, con `tavola-stato.png` e `tavola-crop.png` — lo
+# screenshot che VERIFICA la tavola STATO (tavola_stato.py dice, giustamente, che
+# «la verifica e' lo screenshot»). Erano gia' in staging quando il conto dei file
+# li ha resi visibili. Quello scatto e' usa-e-getta come gli altri: va in
+# `scratchpad/tmp/`, non accanto ai rapporti.
 scratchpad/tmp/
 
 # Fotografie e ritagli prodotti dalla rivalidazione per data: sono export Figma

@@ -8921,3 +8921,96 @@ che si compensano dentro una schermata dichiarata a **Σ 0**; a md e lg le due c
 stessa riga non sono nemmeno allineate fra loro (1439 e 1469 dove il kit dà 1469 a entrambe).
 E su `assistenza-home` cinque titoli di card sono istanze di `link/default` mentre il kit lì
 ha un `<a>` dentro `<h3 class="cards-text-heading">`, che l'ancora del set non copre.
+
+## Una divergenza dichiarata va confrontata con la cosa che dichiara (27/08, `posteid`)
+
+`posteid` era l'unica delle 50 schermate con un delta numerico vero: **Σ 6,11**, tutto in un
+**+5,34 a sm**, e il giro del 25/08 l'aveva chiuso come **intenzionale** — «nel kit
+`doEqualize` salva `min-height: 369px`, poi il titolo Operatore rifluisce e la sua card cresce
+a 374,59: la dichiarazione di equalizzazione resta inefficace, Figma rappresenta **l'intento
+del markup**». Ora è **Σ 0,09**, +0 alle quattro bande. Diario in
+[`scratchpad/schermata-posteid.md`](scratchpad/schermata-posteid.md).
+
+> **Se la ragione di una divergenza è «è una corsa temporale», il controllo che la smentisce è
+> cambiare ciò da cui la corsa dipenderebbe.** Qui i font: misurato a cache **fredda**,
+> **calda** e **calda una seconda volta**, il kit rende **369 / 374,59** e il documento
+> **1484,8594** — tre corse identiche alla cifra, `document.fonts.status` a `loaded` in tutte e
+> tre. E non è un fotogramma: dopo che `doEqualize` ha scritto il `min-height` nessuno lo
+> ritocca più, quindi 369/374,59 **è** lo stato finale della pagina, quello che vede ogni
+> visitatore. Il transitorio stava *dentro* la misura di `doEqualize`, non nella resa. Sonda:
+> `scratchpad/sonda-posteid-equalize.mjs`.
+
+> **E il numero che Figma portava non era nemmeno quello dell'intento.** L'intento —
+> l'equalizzazione **ri-eseguita** a font pronti — dà **375 / 375 → 1491,27**; Figma dava
+> 374,6 / 374,6 → 1490,2. *Prima di accettare uno scostamento dichiarato, calcola il valore
+> della cosa che dichiara di rappresentare: se non combacia con nessuno dei due, la
+> dichiarazione non descrive nessuna decisione.*
+
+**Fatti del kit da non ri-derivare** (`doEqualize`, `utilita.js:315`, che prende `Math.max` di
+`Math.ceil(height)`):
+
+| banda | naturale org. | naturale oper. | `min-height` scritto | reso |
+|---|---:|---:|---:|---|
+| xs | 584,59 | 433,59 | — (a xs è **spenta**) | 584,59 / 433,59 |
+| sm | 368,59 | 374,59 | **369** = ceil(368,59) | **369 / 374,59** |
+| md | 392,59 | 398,59 | **393** | **393 / 398,59** |
+| lg | 368,59 | 374,59 | **369** | **369 / 374,59** |
+
+Cioè: quando l'equalizzazione gira, **entrambe** le card sono ≤ 368,59; il titolo Operatore
+rifluisce dopo, la sua card cresce di 5,594 e nessuno ripareggia. **Il kit rende due card
+disuguali, per costruzione.** Costa altezza di pagina a **sm sola** perché lì sono impilate; a
+md e lg stanno affiancate e la riga vale `max`, quindi alzare la prima non muove nulla — ed è
+il motivo per cui il difetto si vedeva a una banda su quattro.
+
+Riprodotto con **`minHeight` sull'elemento** — che è letteralmente ciò che il kit scrive, e la
+ricetta già scritta qui per `doEqualize` — invece di congelare l'altezza. A lg è servito
+togliere anche il `FILL` verticale della `col-md-7`, che stirava la card all'altezza della riga
+(il «trucco per banda» che questo file scarta).
+
+> ⚠ **`minHeight` SI SCRIVE sulle istanze dentro uno SLOT di pagina.** La nota «*cannot be
+> overridden in an instance: min-size*» vale per la **struttura interna** di un'istanza; le card
+> di `posteid` sono contenuto autorato nello slot di `layout/page-shell` e la scrittura passa
+> senza storie. È la conferma, sul campo `min-size`, della regola già misurata il 16/08 per
+> `layoutMode`/`minWidth`/`maxWidth`. *Il discriminante non è il tipo di nodo né la profondità:
+> è chi possiede il nodo.*
+
+> **A xs le due card erano `FIXED` al valore GIUSTO**, e portarle a `HUG` non ha mosso un pixel.
+> Non è un no-op inutile: un `FIXED` al numero giusto è l'alibi che questo progetto ha già
+> pagato tre volte (blocco 2 di `landing`, la riga di `card-picture`, il piede di
+> `milano-cortina`). Il modello ora è onesto a tutte e quattro le bande.
+
+### Il residuo si è chiuso perché è stato nominato, non perché era piccolo
+
+Chiuse le card restava **−0,26 identico alle quattro bande** — una causa sola, e la
+scomposizione per blocco la nomina in una riga: la **fascia PosteID** rende **64,27** nel kit e
+**64** in Figma; gli altri due blocchi combaciano.
+
+> **Il logo `posteID@2x.png` è 342×96**, quindi a 172 di larghezza — la misura che il kit gli dà
+> — rende **48,2807**, e la colonna `py-2` fa `8 + 48,28 + 8 = 64,28`. In Figma l'istanza remota
+> stava alla sua scatola **arrotondata** 172×48. *La scatola è quella del kit, non quella
+> dell'asset* — la regola scritta per gli equivalenti di libreria vale identica per l'asset
+> esatto, e 0,27 di arrotondamento su un logo resta un numero che nessuno spiega finché non lo
+> si misura.
+
+**Cancello**: 200/200 frame, zero monche, zero stantie, zero sbordamenti, e **ognuna delle
+quattro parti del dump si è mossa solo del delta di `posteid`** — nient'altro nel file
+(555.594,8827 → 555.590,4052). Il cancello visivo dà **12,78 / 8,38 / 8,04 / 7,01 %** senza
+nessuna differenza di contenuto: il confronto a scorrimento trova minimi fra −3 e +3 su tutte le
+regioni in testa, il titolo dell'hero a lg ha **inchiostro largo 770 in entrambi** (un pixel di
+scarto), e la **firma delle fasce** conferma la correzione con un metodo che non guarda le
+altezze — fondo della prima card 697 (kit) contro 698 (Figma), stacco a 705 in entrambi.
+
+> **Il 12,78 % a xs non è un difetto**: le regioni più accese, guardate a scala 1, hanno
+> contenuto identico — compreso il refuso **del kit** «Dati dell'**dell'**Organizzazione», che
+> Figma riproduce fedelmente. *La percentuale dice dove guardare, non quanto sei lontano*, e su
+> una banda stretta e densa di testo parte alta per costruzione.
+
+⚠ **Passo 0 non eseguibile in questa sessione**: `FIGMA_TOKEN` non è nell'ambiente, quindi i
+commenti aperti non si leggono (`tools/gate/commenti.py` li prende dalla REST, e nessun tool MCP
+li espone). Il thread «da rivedere tutta» su `posteid` risulta aperto dal 23/08 e va chiuso a
+mano nell'interfaccia.
+
+> ⚠ **E una nota di igiene pagata in questo stesso giro**: la working directory di Bash
+> **persiste fra una chiamata e l'altra**, quindi un `cat >> CLAUDE.md` scritto dopo un `cd`
+> dimenticato finisce in `scratchpad/CLAUDE.md`. Non fallisce, e il file sbagliato è
+> plausibile. I percorsi di scrittura si scrivono **assoluti**.
