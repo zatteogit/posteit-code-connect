@@ -31,7 +31,7 @@ descrizioni delle famiglie.
 | 10 | `.link-lever` `GEO` | 5 | `link/lever` `State=enabled\|hover\|active` | ✅ — l'attiva **non fa hover** (misurato) |
 | 11 | `.keybtn` `GEO` | 5 | `.atom/carousel-servizio/sm-xs` `State=enabled\|hover` | ✅ (giro 1) |
 | 12 | `.stretched-link` `GEO` | 4 | `service` · `bg/config-01-stretch` · `simple/icon` · `Box-message/rack/payment-card` — `Hover Border` + `Focus Ring` | ✅ (giro 4) |
-| 13 | `.pi-targetarea` `GEO` | 37 | — | ⚠ **§3.1** |
+| 13 | `.pi-targetarea` — `#1A1C1E → #0047BB`, **nessuna geometria** | 37 | `.atom/top-menu-item` `active=false\|true × state=default\|hover` | ✅ **chiusa §3.1** |
 | 14 | `.fedbar-object` — `#1A1C1E → #0047BB` | 37 | `.atom/top-menu-action` `State=enabled\|hover` | ✅ **costruito ora** |
 | 15 | `.navbar-object` `GEO` | 49 | `navbar/object` `State=enabled\|hover` | ✅ (giro 1) |
 | 16 | `.accordion-toggle` `:focus` | 50 | `.building-blocks/accordion/item` + `Focus Ring` | ✅ |
@@ -48,7 +48,7 @@ descrizioni delle famiglie.
 | 27 | `tr` / `td` / `th` | 2 | `.building-blocks/table/row{,-bordered}` `state=default\|hover` | ✅ |
 | 28 | drilldown / menu-navigazione — hover sul `li` | 31 | `.atom/list/content-item` · `.building-blocks/drilldown/item` | ✅ · ⚠ **§3.3** |
 
-**Conto: 24 coperte, 4 residui nominati.**
+**Conto: 25 coperte, 3 residui nominati.**
 
 ---
 
@@ -83,11 +83,45 @@ sull'attivo.
 
 ## 3. I residui, nominati
 
-### 3.1 `.pi-targetarea` — 37 pagine, nessuna famiglia identificata
-Il §3 del 20/08 la dà con `GEO` (`border`, `bottom`, `height`, `left`, `padding`), ma il
-suo rilievo dello stesso giorno dice **«non muove nessuna geometria: solo l'anello di
-focus»**. Le due voci si contraddicono e non è stato deciso quale valga. Da rimisurare
-prima di decidere se chiede una famiglia.
+### 3.1 `.pi-targetarea` — CHIUSA (27/08): aveva ragione il rilievo, non la tabella
+
+Misurato dal DOM su `home` a 1334, `self` e `::after`, sulle voci attiva e non attiva:
+
+| | hover | focus (tastiera) | `::after` |
+|---|---|---|---|
+| voce **non attiva** | `#1A1C1E → #0047BB`, **nient'altro** | anello 3px + stesso colore | **identico** |
+| voce **attiva** | **identica a sé stessa** | solo l'anello | sottolineatura 3px `#0047BB`, `bottom −2,8`, raggio 8/8/0/0 |
+
+**L'hover non muove nessuna geometria.** Le proprietà che il §3 del 20/08 elencava come
+`GEO` — `border`, `bottom`, `height`, `left`, `padding` — sono quelle dell'**`::after` di
+`.active`**, non dello stato d'interazione: il censimento aveva attribuito il pseudo-elemento
+della voce corrente all'hover. Il `background: none; border: none; text-decoration: none` di
+`core.css:8293-8299` è dichiarato **identico per la base e per hover/focus**: è un reset, non
+un cambiamento, e chi legge solo l'elenco dei selettori lo conta come una differenza.
+
+> **Due voci dello stesso censimento che si contraddicono si sciolgono misurando, e la
+> perdente non è quella scritta peggio: è quella dedotta dai SELETTORI invece che dal reso.**
+
+**Due sospetti aperti dal dump e smentiti dalla misura**, che valgono più della correzione:
+
+- **la quarta variante che «manca» è giusta che manchi.** Il set è `active × state` con **tre**
+  varianti: `active=true, state=hover` non c'è, e il kit dice che è corretto — la voce attiva
+  **non fa hover**. È la stessa cascata di `pagination`, `nav-tabs` e `link-lever`.
+- **l'`active-indicator` non è «acceso su tutte»**: è visibile in tutte e tre le varianti ma
+  governato dall'**opacità** (0 su `active=false`, 1 su `active=true`), e sul reso solo la voce
+  attiva mostra i 74×3. *`visible: true` e `absoluteRenderBounds` non rispondono alla stessa
+  domanda, e un censimento che legge `visible` accusa un meccanismo sano.*
+
+**Il difetto vero era uno solo, ed era il colore**: `state=hover` dipingeva `#4270E4` (legato a
+`color/interaction/default/label/hover`) dove il kit dà **`#0047BB`**. Rilegato a
+`color/interaction/default/label/enabled`. Allineata anche la `y` del chevron (13 → 10), che
+divergeva dai fratelli senza ragione.
+
+> **Nella fedbar l'hover PROMUOVE un'etichetta neutra a `#0047BB`; non porta un'etichetta già
+> blu a `#4270E4`.** Vale per `.pi-targetarea` (la navigazione) e per `.fedbar-object` (le
+> azioni), corretto lo stesso giorno con lo stesso valore. È il contrario della regola
+> generale del kit, e per questo il token «ovvio» è quello sbagliato: `label/hover` ha il nome
+> giusto e il valore sbagliato per questa ancora.
 
 ### 3.2 `.building-blocks/list/item` — `first`/`rest` e `hover` stanno su nodi diversi
 `hover` è colore + underline sull'`<a>`; `first`/`rest` è il **bordo superiore del `<li>`**

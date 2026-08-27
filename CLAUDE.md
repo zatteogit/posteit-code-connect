@@ -6431,3 +6431,47 @@ voci **si contraddicono**; `.building-blocks/list/item` — `first`/`rest` (bord
 `.atom/list/content-item` e `.atom/menu-navigazione/item` dichiarano **la stessa ancora** e
 solo la prima ha l'hover — doppione da sciogliere, non buco; `.carousel-indicators` è il
 carosello di Bootstrap, da chiudere con la regola dell'ancora.
+
+## `.pi-targetarea`: la contraddizione sciolta, e il token che ha il nome giusto (27/08)
+
+Il §3 del censimento del 20/08 dava `.pi-targetarea` (la navigazione della fedbar, 37 pagine)
+come `GEO`; un rilievo dello **stesso documento** diceva «non muove nessuna geometria: solo
+l'anello di focus». Misurato dal DOM, `self` e `::after`, voce attiva e non: **ha ragione il
+rilievo**. L'hover è `#1A1C1E → #0047BB` e nient'altro.
+
+> **Le proprietà che il §3 chiamava `GEO` sono quelle dell'`::after` di `.active`** —
+> `bottom −2,8`, `height 3`, `left 0`, raggio 8/8/0/0: la sottolineatura della voce corrente,
+> attribuita all'hover. E `background: none; border: none; text-decoration: none`
+> (`core.css:8293-8299`) è dichiarato **identico per la base e per hover/focus**: è un reset,
+> non un cambiamento. *Due voci dello stesso censimento che si contraddicono si sciolgono
+> misurando, e la perdente non è quella scritta peggio: è quella dedotta dai SELETTORI invece
+> che dal reso.*
+
+**Due sospetti aperti dal dump e smentiti dalla misura**, che valgono più della correzione:
+
+- **la quarta variante che «manca» è giusta che manchi.** `.atom/top-menu-item` è
+  `active × state` con **tre** varianti: `active=true, state=hover` non esiste, e il kit dice
+  che è corretto — la voce attiva **non fa hover**, come `pagination`, `nav-tabs` e
+  `link-lever`. Un set incompleto non è per forza un buco.
+- **`active-indicator` non è «acceso su tutte le varianti»**: è `visible: true` in tutte e tre
+  ma governato dall'**opacità** (0 / 0 / 1), e sul reso solo la voce attiva mostra i 74×3.
+  *`visible` e `absoluteRenderBounds` non rispondono alla stessa domanda, e un censimento che
+  legge il primo accusa un meccanismo sano.*
+
+**Il difetto vero era il colore**: `state=hover` dipingeva `#4270E4`, legato a
+`color/interaction/default/label/**hover**`, dove il kit dà `#0047BB`. Rilegato a
+`.../label/enabled`; allineata anche la `y` del chevron (13 → 10), che divergeva dai fratelli.
+
+> **Nella fedbar l'hover PROMUOVE un'etichetta neutra a `#0047BB`; non porta un'etichetta già
+> blu a `#4270E4`.** Vale per `.pi-targetarea` (navigazione) e per `.fedbar-object` (azioni),
+> corretti lo stesso giorno con lo stesso valore. È il contrario della regola generale del kit,
+> e per questo **il token «ovvio» è quello sbagliato**: `label/hover` ha il nome giusto e il
+> valore sbagliato per questa ancora.
+
+Copertura: **25 bersagli coperti, 3 residui**. Cancello 200/200, delta −0,0001.
+
+⚠ **Confine di sessione (direttiva utente, 27/08): un'altra sessione lavora sulle schermate,
+questa si attiene agli STATI.** Il cancello delle 200 altezze si esegue in **sola lettura** —
+niente scritture sotto `scratchpad/ciclo-schermate/`, che è base derivata e appartiene a chi
+possiede il ciclo. Se un giro sugli stati muove delle righe, si riporta il fatto invece di
+aggiornare la base.
