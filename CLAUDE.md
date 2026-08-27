@@ -6555,12 +6555,20 @@ Geometria del kit, misurata sul reso (`brand`, 1334) — da non ri-derivare:
 |---|---|
 | `.keybtn` | 144×144, `padding: 4px 0 0 0` → il `.keybtn-wrap` parte a **y=4** |
 | icona | `background-size` 80 (large) / 64, `background-position: 50% 0` → centrata, **top = 0** rispetto al wrap |
-| anello (`::after`) | 88 / 72, `top: 0`, `left: 50%` + `translate(-50%)`, raggio 50%, `z-index: -1` |
+| anello (`::after`) | 88 / 72, `top: 0` **sul `.keybtn`** (il wrap è `static`), `left: 50%` + `translate(-50%)`, raggio 50%, `z-index: -1` → **concentrico con l'icona** |
 
-> **Anello e icona NON sono concentrici: condividono il centro X e il `top`.** L'anello è 8
-> più grande e sporge **solo in basso** (centro Y a 44 contro 40). Chi lo modella «centrato
-> sull'icona» sbaglia di 4px in verticale — e chi, come me, guarda il render senza misurare,
-> non se ne accorge in nessuno dei due sensi.
+> ⚠ **CORREZIONE, stesso giorno: anello e icona SONO concentrici, e la nota che avevo
+> scritto qui era falsa.** Avevo dedotto «top-allineati, l'anello sporge solo in basso»
+> assumendo che l'`::after` si posizionasse sul `.keybtn-wrap`. **Non è così: il wrap è
+> `position: static`**, quindi il contenitore dell'`::after` è `.keybtn` (`position: relative`)
+> e il suo `top: 0` cade al bordo del `.keybtn`, mentre l'icona parte a **y=4**, dopo il
+> `padding: 4px 0 0 0`. Misurato: icona 4..84 (centro **44**), anello 0..88 (centro **44**) —
+> e a `size=default` icona 4..68 (centro 36), anello 0..72 (centro 36).
+>
+> *Prima di dire dove sta un elemento assoluto, chiedi quale antenato è posizionato.* Il
+> `top: 0` non è mai «zero rispetto al genitore che leggi»: è zero rispetto al primo antenato
+> con `position` diverso da `static`, e qui saltava un livello — con un errore di esattamente
+> il `padding-top` che stava in mezzo.
 
 > **Un allineamento sbagliato in un auto-layout si vede solo quando il figlio è più stretto
 > della colonna.** `MIN` invece di `CENTER` era già lì e non produceva nessun sintomo finché
