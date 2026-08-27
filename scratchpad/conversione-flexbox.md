@@ -275,6 +275,64 @@ poteva costare niente — ed e' quello che il cancello dice.
 > speculare dal lato esterno. Chi legge `incl=true` e ne deduce «occupa» sbaglia
 > in un caso su due.
 
+## Chiusura — il censimento finale, e i due superstiti sono giusti
+
+Le page rimanenti (Input, Section, Layout, Asset, `.backup`) non avevano niente
+da convertire. Censimento su **tutte e 18 le page**, tratti `OUTSIDE` su FRAME:
+
+| | `OUTSIDE`/`incl=false` | `OUTSIDE`/`incl=true` |
+|---|---|---|
+| Cover · Action · Card · Containment · Data display · Feedback · Input · Navigation · Section · Layout · Asset · Pagine di esempio | **0** | 0 |
+| Overlay | 0 | 12 (i frame che avvolgono i bottoni di `Modal`) |
+| **Foundations** | **2** | 0 |
+
+> **E i due superstiti sono esattamente i due nodi in cui `OUTSIDE` +
+> `incl=false` e' la semantica GIUSTA**: stanno nella sezione **Focus**, e sono
+> `bottone 140×44` e `distacco bianco 142×46` — i due campioni che mostrano
+> l'anello di fuoco. In CSS un `outline` **non occupa spazio**, quindi li' il
+> comportamento nuovo del motore e' quello fedele e non c'e' niente da correggere.
+> *Il censimento si chiude con due eccezioni che non sono eccezioni.*
+
+**Conto della riparazione**: 196 (Action) + 11 (Card) + 8 (Containment) +
+4 (Data display) + 21 (Feedback) + 43 (Navigation) + 12 (Overlay) = **295 `wrap`**
+portati alla ricetta `INSIDE` + `strokesIncludedInLayout: true`.
+
+**Cancello finale**: somma delle 200 altezze **555.628,4053** contro un baseline
+di 555.630,4052 → **Δ −2,00**, un frame solo: `scheda-default — lg`, che non e'
+della conversione (quattro nodi in meno su quella sola banda, v. sopra).
+
+### Che cosa e' migliorato, e che cosa no — detto con precisione
+
+**Le misure non sono migliorate: sono tornate dov'erano.** Il baseline era gia'
+il valore del kit su 197 bande su 200, e la riparazione lo ha ripristinato. Chi
+si aspetta un guadagno di fedelta' *dimensionale* da questo giro non lo trova, e
+sarebbe strano il contrario.
+
+**Quello che e' migliorato e' il MODELLO, e non e' poco.** Prima il numero giusto
+usciva da un comportamento del vecchio motore — un tratto disegnato **fuori** dal
+box che pero' veniva contato nel box. In CSS un `border` sta **dentro** il border
+box, il fondo ci passa sotto (`background-clip: border-box`) e l'elemento hugga a
+`contenuto + padding + bordo`: cioe' esattamente `INSIDE` +
+`strokesIncludedInLayout: true`, che e' la ricetta che questo file aveva gia'
+scritto per i pannelli nell'agosto e che **295 nodi non seguivano**. Ora la
+seguono tutti.
+
+Conseguenze concrete, non teoriche:
+- **il fondo arriva sotto il bordo**, come in CSS. Prima il fill copriva 50 e il
+  bordo era un anello in piu' fuori; ora il fill copre 52 e il bordo ci sta
+  dentro. Sui bottoni pieni non cambia nulla, sui contornati cambia dove finisce
+  il bianco;
+- **il raggio non e' piu' gonfiato di 1px.** Un tratto `OUTSIDE` su una pillola di
+  raggio 30 disegna un anello di raggio **31**; `INSIDE` lo disegna a 30, che e'
+  il valore del kit;
+- **la ricetta e' unica.** Pannelli, card, bottoni, chip e link ora si stilano
+  tutti allo stesso modo, che era gia' la regola scritta e non era vera.
+
+*Il guadagno e' che il numero giusto adesso viene dal meccanismo giusto.* Fino a
+ieri quei 295 nodi rendevano bene per una ragione che non esiste piu': se la
+conversione non fosse arrivata, il difetto sarebbe rimasto invisibile e il primo
+che avesse toccato un padding avrebbe avuto un risultato incomprensibile.
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
