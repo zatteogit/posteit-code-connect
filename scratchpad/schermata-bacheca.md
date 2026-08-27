@@ -342,3 +342,59 @@ ereditano.
 > trova: l'istanza è sana, il main è vivo, lo stile di testo è quello giusto, e la scatola non
 > cambia di un pixel perché `A` e `P` sono larghe uguale a Inter Semi Bold 16. Terza cosa in
 > questa schermata che si vede **solo guardando**, dopo le icone e il testo segnaposto.
+
+---
+
+## Riapertura e richiusura (26/08) — Σ 252,48 → 0,48
+
+La fotografia live del 25/08 aveva riaperto la schermata con un delta
+`-0 / +84,16 / +84,16 / +84,16`: **xs esatta e le altre tre fuori dello stesso numero**,
+cioè un difetto che non esiste a xs.
+
+Scomposizione in blocchi, e la causa esce al primo passo:
+
+| blocco | kit (sm · md · lg) | Figma (prima) |
+|---|---|---|
+| `#content-abstract` | 155 · 189 · 201 | **239 · 273 · 285** |
+| `#content-filter` (+ `mb-sm-4`) | 145 · 161 · 161 | 145 · 161 · 161 ✔ |
+| `#content-main` | 636,48 · 393,84 · 393,84 | +0,16 ✔ |
+
+Dentro l'hero, un figlio in più: **`button/default/on-light` alto 52, con un gap di 32
+dal contenitore** — 84 esatti. Il markup del kit non lascia margine: `#content-abstract`
+di `bacheca` ha **solo** la riga del breadcrumb e quella del titolo, nient'altro. Il nodo
+è nella main `abstract/myposte-bacheca` insieme a `list-inline-basic` e `Search Container`,
+che l'istanza **spegneva già entrambi**: era rimasto acceso solo lui. Spento sulle tre
+istanze (a xs la variante non ce l'ha), l'hero esce a **155 · 189 · 201**, il kit al pixel.
+
+## Il cancello visivo: due difetti a delta zero
+
+Diff a blocchi 8×8 **12,09 / 7,64 / 7,62 / 5,90 %** (lg partiva da 6,33), con le altezze
+ferme.
+
+- **La paginazione era centrata, il kit la allinea a sinistra.** `.pagination-wrap` è
+  `text-align: start` e la `ul` sta a `x = 24 · 42 · 97`, cioè al bordo del contenuto.
+  In Figma `primaryAxisAlignItems` era `CENTER` su sm, md e lg (a xs era già `MIN`).
+- **Le icone della barra strumenti erano in testa, il kit le mette in coda.** Il markup è
+  `<button …>Segna come letto <span class="icon ms-1">…</span></button>` — etichetta e poi
+  icona, con 4px di `margin-left` — e il DOM lo conferma su tutte le bande dove i link si
+  vedono. `link/default` ha l'asse `Icon Position`: le tre istanze erano su `leading`.
+
+> **E cambiare l'asse ha scoperto un difetto della famiglia.** Messo `trailing`, i tre link
+> hanno cominciato a rendere **la freccia** al posto di busta, cestino e finestra — mentre
+> `componentProperties` continuava a dichiarare gli id giusti (`083a-mail-m`,
+> `036a-delete-m`, `051a-forum-m`). Non era un reset: nelle due varianti **`trailing`** di
+> `link/default` **nessun nodo referenziava `Icon Type`**, né `Focus Ring`. Le due `leading`
+> avevano tutti e tre i riferimenti; le `trailing` zero. Cablati (6 referenze), i glifi
+> escono corretti — verificato risolvendo la main di ogni istanza icona, non guardando il
+> PNG.
+>
+> Censimento prima di scrivere: fra le istanze `trailing` vive, `assistenza-home`, `profilo`
+> e `myposte-index` hanno tutte `Icon Type = 10528:15153`, che è **anche il default** — per
+> loro il cablaggio è un no-op, ed è quello che il cancello conferma.
+
+## Esito
+
+**1163,89 · 1177,64 · 985 · 997** contro il kit 1163,91 · 1177,48 · 984,84 · 996,84:
+**−0,02 / +0,16 / +0,16 / +0,16**. Dump 200/200 `ok:true`, somma 556.172,8827 →
+**555.920,8827**, cioè **−252 esatti** = il Σ di questa schermata: nessun'altra pagina si è
+mossa.

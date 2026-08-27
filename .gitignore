@@ -88,3 +88,9 @@ scratchpad/validazione-chiuse-*/**/*.png
 # repo resta il RAPPORTO, che è il verdetto, non l'immagine su cui si è dato.
 scratchpad/stroke/*.png
 scratchpad/stroke/*.log
+
+# dump usa-e-getta delle sonde di stato: nel repo restano i rapporti .md
+scratchpad/st-*.json
+scratchpad/stati-*.json
+!scratchpad/stati-figma-join.md
+scratchpad/_*

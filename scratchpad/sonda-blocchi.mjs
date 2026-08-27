@@ -1,40 +1,50 @@
-// Decompone una pagina del kit nei suoi blocchi `main > .content` alle quattro
-// bande. E' il passo che il delta di pagina non sa fare: una schermata a Sigma 0
-// puo' avere blocchi sbagliati che si annullano.
-// USO: node scratchpad/sonda-blocchi.mjs <file-inline> [porta]
-import { chromium } from 'playwright-core'
-import { trovaChromium } from '../tools/gate/chromium.mjs'
-import { INIT_EAGER, attendiImmagini } from '../tools/gate/eager.mjs'
-import { spawn } from 'node:child_process'
-import { join } from 'node:path'
-const FILE = process.argv[2]
-const PORTA = Number(process.argv[3] || 8211)
-const ROOT = new URL('..', import.meta.url).pathname
-const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: join(ROOT, 'kit_posteit_current'), stdio: 'ignore' })
-await new Promise(r => setTimeout(r, 900))
-const b = await chromium.launch({ executablePath: trovaChromium() })
-const out = {}
-for (const w of [414, 768, 1024, 1334]) {
-  const p = await b.newPage({ viewport: { width: w, height: 1000 } })
-  await p.addInitScript(INIT_EAGER)
-  await p.goto(`http://127.0.0.1:${PORTA}/${FILE}`, { waitUntil: 'networkidle' })
-  await attendiImmagini(p)
-  out[w] = await p.evaluate(() => {
-    const R = n => ({ h: +n.getBoundingClientRect().height.toFixed(4), y: +n.getBoundingClientRect().top.toFixed(4) })
-    const doc = [...document.body.children].reduce((a, n) => Math.max(a, n.getBoundingClientRect().bottom), 0)
-    return {
-      doc: +doc.toFixed(4),
-      header: (() => { const h = document.querySelector('header, #header'); return h ? R(h) : null })(),
-      footer: (() => { const h = document.querySelector('#footer, footer'); return h ? R(h) : null })(),
-      blocchi: [...document.querySelectorAll('main > .content')].map((n, i) => ({
-        i, cls: n.className, ...R(n),
-        mt: getComputedStyle(n).marginTop, mb: getComputedStyle(n).marginBottom,
-        conMargine: +(n.getBoundingClientRect().height + parseFloat(getComputedStyle(n).marginBottom)).toFixed(4)
-      })),
-      img: document.querySelectorAll('main img').length
-    }
-  })
-  await p.close()
+// Scomposizione di una schermata in blocchi `main > .content`, lato kit.
+// USO: node scratchpad/sonda-blocchi.mjs <percorso-shtml> [larghezze separate da virgola]
+import { spawn, execFileSync } from 'node:child_process';
+import { join } from 'node:path';
+import { trovaChromium } from '/home/user/posteit-code-connect/tools/gate/chromium.mjs';
+import { preparaPagina } from '/home/user/posteit-code-connect/tools/gate/eager.mjs';
+const ROOT = '/home/user/posteit-code-connect', KIT = join(ROOT, 'kit_posteit_current');
+const PATH = process.argv[2];
+const LARG = (process.argv[3] || '414,768,1024,1200').split(',').map(Number);
+const PORTA = 8907, slug = '__sonda_blocchi.html';
+execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), PATH, slug], { cwd: ROOT });
+const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' });
+await new Promise(r => setTimeout(r, 900));
+const { chromium } = await import('playwright-core');
+const b = await chromium.launch({ executablePath: trovaChromium(), args: ['--no-sandbox'] });
+const out = [];
+for (const w of LARG) {
+  const pg = await b.newPage({ viewport: { width: w, height: 1000 }, deviceScaleFactor: 1 });
+  await preparaPagina(pg);
+  if (process.env.SEL) await pg.addInitScript(`window.__SEL=${JSON.stringify(process.env.SEL)}`);
+  if (process.env.DEEP) await pg.addInitScript(`window.__DEEP=${Number(process.env.DEEP)}`);
+  await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 });
+  const r = await pg.evaluate(() => {
+    const main = document.querySelector('main');
+    const mb = main.getBoundingClientRect();
+    const blocchi = [...main.children].map(c => {
+      const b = c.getBoundingClientRect(), s = getComputedStyle(c);
+      return { id: c.id || '', cls: String(c.className).slice(0, 40),
+        h: +b.height.toFixed(2), y: +b.top.toFixed(2),
+        mt: s.marginTop, mb: s.marginBottom, pt: s.paddingTop, pb: s.paddingBottom };
+    });
+    // fondo vero del documento: bordo inferiore piu' basso fra i figli del body
+    let fondo = 0;
+    for (const c of document.body.children) { const b = c.getBoundingClientRect();
+      if (getComputedStyle(c).position !== 'fixed') fondo = Math.max(fondo, b.bottom); }
+    const dett = [];
+    const sel = window.__SEL;
+    if (sel) { const root = document.querySelector(sel);
+      if (root) (function rec(el, d) { for (const c of el.children) { const b = c.getBoundingClientRect(), s = getComputedStyle(c);
+        dett.push({ id: c.id || '', cls: String(c.className).slice(0, 44), tag: c.tagName,
+          d, h: +b.height.toFixed(2), y: +b.top.toFixed(2), mt: s.marginTop, mb: s.marginBottom,
+          pt: s.paddingTop, pb: s.paddingBottom, disp: s.display });
+        if (d < (window.__DEEP||3)) rec(c, d + 1); } })(root, 0); }
+    return { doc: +fondo.toFixed(2), main: +mb.height.toFixed(2), mainY: +mb.top.toFixed(2), blocchi, dett };
+  });
+  out.push({ w, ...r });
+  await pg.close();
 }
-await b.close(); srv.kill()
-console.log(JSON.stringify(out))
+await b.close(); srv.kill();
+console.log(JSON.stringify(out, null, 1));

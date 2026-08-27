@@ -5,12 +5,16 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// ⚠ Il nome della property porta la condizione: sulle varianti `CTA-on-title=true`
-// il titolo NON è questo TEXT ma l'etichetta del `link/default` annidato, letta più
-// sotto con `link.getString('Label Text')`. Rinominata in Figma l'08/08 perché
-// scriverla sulle varianti `true` non dà errore e non cambia niente — segnalato tre
-// volte per tre strade indipendenti.
-const heading = instance.getString('heading (solo CTA-on-title=false)')
+// La property governa il titolo in ENTRAMBE le varianti dell'asse `CTA-on-title`.
+// Fino al 27/08 si chiamava `heading (solo CTA-on-title=false)` e la condizione nel
+// nome era vera: sulle varianti `true` il titolo stava in un FRAME staccato chiamato
+// «link/default» il cui TEXT non aveva nessun `componentPropertyReferences`, quindi
+// tutte e 19 le istanze del file rendevano il default «Card simple icon» — e questo
+// template, che il titolo lo cercava con `findConnectedInstance('link-default')`, non
+// trovava nessuna ISTANZA e emetteva un'etichetta vuota. Due sintomi, una causa.
+// Cablato il TEXT alla property sulle sei varianti `true`, la condizione e' caduta e
+// la property e' stata rinominata `heading`.
+const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
 
 // `mode` posiziona l'icona di sfondo del `.panel-wrap`.
@@ -74,11 +78,14 @@ const hasIconSwap = !!iconSwap && iconSwap.type === 'INSTANCE'
 // riuso label e icona, senza hardcodare nulla. NON eseguo però il suo template:
 // vedi DIVERGENZE 2 (nel kit il CTA sul titolo è `.stretched-link` dentro l'<h3>,
 // non un `.btn.btn-link`).
+// ⚠ L'etichetta NON si legge piu' da qui: il nodo «link/default» delle varianti
+// `CTA-on-title=true` e' un FRAME staccato, quindi `findConnectedInstance` non lo
+// trova e `ctaLabel` restava vuota. Il titolo e' `heading` (v. sopra); l'istanza
+// resta interrogata solo per l'ICONA, se e quando tornera' a essere un'istanza.
 const link = instance.findConnectedInstance('link-default')
-let ctaLabel = ''
+const ctaLabel = heading
 let ctaIconCode
 if (link && link.type === 'INSTANCE') {
-  ctaLabel = link.getString('Label Text')
   // La freccia del CTA è l'INSTANCE_SWAP `Icon Type` del link: la eseguo così
   // l'id dello sprite arriva dal componente icona mappato e non da una costante
   // scritta a mano. Il wrapper `<span class="icon">` lo mette il genitore

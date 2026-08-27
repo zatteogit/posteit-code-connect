@@ -14,9 +14,11 @@
 // nome finisce con ' — <banda>'.
 //
 // USO
-//   1) incolla in `use_figma` (fileKey h5vaYJomRGgEPKXR1LsfYu)
-//   2) salva il TSV in `scratchpad/ciclo-schermate/grezzo/figma.tsv`
-//   3) python3 tools/gate/monta_altezze.py
+//   1) incolla in `use_figma` (fileKey h5vaYJomRGgEPKXR1LsfYu) QUATTRO volte,
+//      cambiando `PARTE` da 0 a 3 (il taglio e' interlacciato: v. sotto)
+//   2) salva ogni `tsv` in `scratchpad/ciclo-schermate/grezzo/parti/p<PARTE>.txt`
+//   3) python3 tools/gate/unisci_altezze.py   (si rifiuta se il taglio non torna)
+//   4) python3 tools/gate/monta_altezze.py
 
 // ⚠ E `absoluteBoundingBox` SUL FRAME DI PAGINA NON BASTA (trovato il 21/08 su
 // `myposte-index`). Forza il ricalcolo del nodo che interroghi, non di un
@@ -62,25 +64,51 @@ const frames = [];
 // misura non era imprecisa: misurava la scatola invece del contenuto, cioe'
 // esattamente il difetto gia' pagato sul blocco 2 di `landing`. Il rilevatore
 // e' la differenza fra il frame e il suo unico figlio, e costa una riga.
-// il giro che scioglie la geometria stantia: si tocca l'abb dei discendenti prima
-// di leggere quello del frame (v. la nota in testa)
-for (const f of frames) {
+// ⚠ IL RICALCOLO VA FINO ALLE FOGLIE, E UN CAMPIONE NON BASTA (26/08). La
+// versione precedente toccava `absoluteBoundingBox` sui primi TRE figli di
+// ognuno dei primi 60 nodi: un campione. Su un albero solo in parte ricalcolato
+// `absoluteBoundingBox` del frame somma sottoalberi freschi e sottoalberi
+// stantii, e il numero che ne esce non e' ne' il vecchio ne' il nuovo — e'
+// UN FOTOGRAMMA. Costo reale: dopo una scrittura su un `imageHash` (che non
+// tocca il layout) il dump ha riportato SETTE bande mosse su TRE schermate
+// chiuse — `brand` +249 a sm, `serv-online-spedizioni` +849 — con `ok: true`,
+// `stantie: []` e `sbordi: []`. Rimisurate con la camminata COMPLETA, tutte e
+// sette erano ferme al valore di prima. Nessuna guardia poteva vederlo: la
+// coerenza fra `n.height` e l'abb e' cio' che il campione stesso rompe.
+//
+// La camminata completa (~1050 nodi per frame, ~210k in tutto) non sta in una
+// sola `use_figma`: si spezza col TAGLIO INTERLACCIATO, e `unisci_altezze.py`
+// si rifiuta se manca una parte o se il totale non torna.
+const PARTE = 0, PARTI = 4;   // [quale, quante] — cambiare `PARTE` a ogni corsa
+const miei = frames.filter((_, i) => i % PARTI === PARTE);
+const troppoGrandi = [];
+for (const f of miei) {
   const q = [f]; let d = 0;
-  while (q.length && d < 400) {
+  while (q.length && d < 20000) {
     const x = q.shift(); d++;
     void x.absoluteBoundingBox;
-    if (x.children && x.children.length && d < 60) for (const c of x.children.slice(0, 3)) q.push(c);
+    if (x.children) for (const c of x.children) q.push(c);
   }
+  if (q.length) troppoGrandi.push(f.name + ' (' + d + ' nodi visitati, ' + q.length + ' in coda)');
 }
 righe.length = 0;
-for (const f of frames) {
+for (const f of miei) {
   const m = /^(.*) — (xs|sm|md|lg)$/.exec(f.name);
   const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
   righe.push(m[1] + '\t' + m[2] + '\t' + f.width + '\t' + (Math.round(h * 10000) / 10000));
 }
 
+// SCHERMATE TAGLIATE DI PROPOSITO (decisione dell'utente, 26/08). `menu` rende il
+// drilldown, che nel kit copre dal fondo della testata al fondo del VIEWPORT: sotto,
+// la pagina resta scoperta. La scelta e' stata tagliare il frame al viewport
+// (`primaryAxisSizingMode: FIXED` + `clipsContent`). La guardia sullo sbordamento
+// deve saperlo, altrimenti riporta `ok: false` per sempre — e il 26/08 il taglio e'
+// stato scambiato per il difetto «frame di pagina FIXED» del 19/08 e disfatto.
+const TAGLIATE = /^menu · /;
+
 const sbordi = [];
-for (const f of frames) {
+for (const f of miei) {
+  if (TAGLIATE.test(f.name)) continue;
   const fig = (f.children && f.children[0] && f.children[0].absoluteBoundingBox)
     ? f.children[0].absoluteBoundingBox.height : null;
   const h = f.absoluteBoundingBox ? f.absoluteBoundingBox.height : f.height;
@@ -88,11 +116,10 @@ for (const f of frames) {
     sbordi.push(f.name + ' Δ=' + (Math.round((fig - h) * 100) / 100) + ' (' + f.primaryAxisSizingMode + ')');
 }
 
-// guardia: ogni pagina deve avere tutte e quattro le bande, altrimenti la
-// ricorsione ha saltato un ramo e il TSV mente per omissione.
-const per = {};
-for (const r of righe) { const [p, b] = r.split('\t'); (per[p] = per[p] || []).push(b); }
-const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
+// La guardia sulla COPERTURA (quattro bande per schermata) e quella sui DUPLICATI
+// non stanno piu' qui: col taglio interlacciato le bande di una stessa schermata
+// finiscono in parti diverse, quindi l'unico posto dove sono verificabili e' il
+// TSV ricucito — le fa `unisci_altezze.py`, che si rifiuta se non tornano.
 
 // guardia sul TOTALE ATTESO. `monche` non basta: una schermata che sparisce
 // per intero non e' monca, e' assente — il 14/08 il dump ha perso `menu` (4
@@ -104,6 +131,12 @@ const monche = Object.entries(per).filter(([, b]) => b.length !== 4);
 const ATTESI = 200;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
-return { n: righe.length, attesi: ATTESI, ok: righe.length === ATTESI && sbordi.length === 0,
-         pagine: Object.keys(per).length, monche, stantie, sbordi,
-         somma: Math.round(somma * 10000) / 10000, tsv: righe.join('\n') };
+// ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una
+// stessa schermata fra parti diverse. La copertura la verifica `unisci_altezze.py`
+// sul TSV ricucito, che e' anche il posto dove il totale ha senso.
+return { parte: PARTE, parti: PARTI, n: righe.length, attesi: ATTESI,
+         attesiParte: ATTESI / PARTI,
+         ok: righe.length === ATTESI / PARTI && sbordi.length === 0 && troppoGrandi.length === 0,
+         frameTotali: frames.length, stantie: stantie.filter(x => miei.some(f => f.name === x)),
+         sbordi, troppoGrandi,
+         sommaParte: Math.round(somma * 10000) / 10000, tsv: righe.join('\n') };

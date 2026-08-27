@@ -13,8 +13,11 @@ const label = instance.getString('Label')
 // cerca-mappa-risultati.shtml righe 131-140.
 //
 // `.switch-right` sposta la spunta a DESTRA dell'etichetta
-// (`.switch.switch-right input[type="checkbox"]:checked+.lever`, _forms.scss
-// 1135-1145): è la forma usata nel kit, quindi la emetto.
+// (`.switch.switch-right input[type="checkbox"]:checked+.lever`,
+// core.css:5899-5907). Dal 26/08 il lato è un VALORE dell'asse `Checked`
+// (`false | left | right`), perché nel kit è una classe del componente e non
+// uno stato: `left` è la forma base, `right` è quella di
+// cerca-mappa-risultati. La classe si emette solo per `right`.
 
 // `Selected` e `Checked` SONO LO STESSO STATO NEL CODICE — vedi DIVERGENZE
 // punto 1. Entrambe le varianti sono mappate; il markup usa il loro OR, perché
@@ -26,10 +29,14 @@ const selected = instance.getEnum('Selected', {
 
 const checked = instance.getEnum('Checked', {
   false: false,
-  true: true,
+  left: 'left',
+  right: 'right',
 })
 
 const isChecked = Boolean(selected) || Boolean(checked)
+
+// La classe modificatore esiste solo per la spunta a destra.
+const sideClass = checked === 'right' ? ' switch-right' : ''
 
 // `State` non ha classi: hover è la pseudo-classe
 // `.switch input + span.lever:hover` (_forms.scss 1092-1098).
@@ -59,10 +66,9 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //    delle due è vera e segnalo che le varianti vanno collassate in una sola.
 // 2) L'ICONA SPARISCE QUANDO IL CHIP È SELEZIONATO: `.switch
 //    input[type='checkbox']:checked + .lever .icon { display: none }`
-//    (_forms.scss 1147-1149). È il CSS che libera lo spazio per la spunta.
-//    In Figma la combinazione `Has icon=true` + `Checked=true` mostra invece
-//    entrambi: quella variante non è realizzabile. Emetto comunque l'icona —
-//    è nel markup, il CSS la nasconde — ma il disegno va corretto.
+//    (core.css:5908). È il CSS che libera lo spazio per la spunta. Le varianti
+//    `Checked=left|right` di Figma NON contengono più il nodo dell'icona guida,
+//    quindi il disegno segue il kit; il markup la conserva (il CSS la nasconde).
 // 3) `id` e `name` sono per-istanza e non hanno property in Figma: li emetto
 //    come segnaposto `chip-01`. Sui checkbox ogni opzione ha un `name` proprio
 //    (cerca-mappa-risultati.shtml usa `options-choose01`, `02`, `03`), quindi
@@ -70,7 +76,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // 4) Nel kit il chip è un `<label>` che AVVOLGE l'input, con `for` che punta
 //    all'id dell'input stesso: ridondante ma è l'idioma del DLS.
 export default {
-  example: figma.code`<label class="relative switch switch-right" for="chip-01"><input type="checkbox" name="chip-01" id="chip-01"${
+  example: figma.code`<label class="relative switch${sideClass}" for="chip-01"><input type="checkbox" name="chip-01" id="chip-01"${
     isChecked ? ' checked' : ''
   }><span class="lever">${iconMarkup}${label}</span></label>`,
   id: 'atom-button-group-chip-multiple',

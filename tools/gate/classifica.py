@@ -44,6 +44,20 @@ D = os.path.join(R, 'scratchpad', 'ciclo-schermate')
 LG1200 = {'assistenza-home', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
           'cerca', 'cerca-mappa', 'cerca-mappa-risultati', 'cerca-risultati',
           'cerca-risultati-luoghi', 'cerca-spedizioni', 'login'}
+# SCHERMATE TAGLIATE DI PROPOSITO (decisione dell'utente, 26/08). `menu` rende il
+# drilldown, che nel kit e' `position: fixed` e copre dal fondo della testata al
+# fondo del VIEWPORT: sotto, la pagina continua e resta scoperta. Su una tavola
+# statica le due cose non stanno insieme — «o copri tutto col bianco o va
+# tagliato» — e la scelta e' stata il taglio, con `primaryAxisSizingMode: FIXED`
+# all'altezza del viewport e `clipsContent`.
+#
+# Il confronto col kit misura il DOCUMENTO, quindi su una schermata tagliata da'
+# un delta enorme che non e' un difetto. Va escluso dalla classifica e DETTO: il
+# 26/08 il taglio e' stato scambiato per il difetto «frame di pagina FIXED» gia'
+# censito il 19/08 e disfatto. Un valore deliberato che non si dichiara viene
+# ripristinato dal primo cancello che passa.
+TAGLIATE = {'menu': 'drilldown a tutto schermo: il frame e\' tagliato al viewport'}
+
 PER_FORM = '--form' in sys.argv
 PER_GRAPPOLO = '--grappolo' in sys.argv
 # `--grappolo` ha bisogno delle fasce per STAMPARLE, quindi accende il censimento
@@ -79,13 +93,15 @@ for r in open(os.path.join(D, 'kit-altezze.tsv')):
     # correzione puo' chiudere.
     kit.setdefault(n, {})[int(w)] = float(h)
 
-righe, mancanti = [], []
+righe, mancanti, tagliate = [], [], []
 for n, f in fig.items():
     lgw = 1200 if n in LG1200 else 1334
     k = kit.get(n, {})
     kv = [k.get(414), k.get(768), k.get(1024), k.get(lgw)]
     if any(v is None for v in kv):
         mancanti.append((n, kv)); continue
+    if n in TAGLIATE:
+        tagliate.append((n, TAGLIATE[n], f)); continue
     d = [f[i] - kv[i] for i in range(4)]
     righe.append((sum(abs(x) for x in d), n, d, kv, f))
 if PER_GRAPPOLO:
@@ -133,6 +149,10 @@ for s, n, d, kv, f in righe:
     fmt = lambda x: f'{x:+.0f}' if abs(x - round(x)) < 0.05 else f'{x:+.2f}'
     print('%-34s %-9s %-30s %s' % (n, f'{s:.0f}' if abs(s - round(s)) < 0.05 else f'{s:.2f}',
                                    '/'.join(fmt(x) for x in d), '/'.join(map(str, kv))))
+if tagliate:
+    print('\n— tagliate di proposito, fuori classifica —')
+    for n, perche, f in tagliate:
+        print('  %-32s %-52s %s' % (n, perche, '/'.join(str(x) for x in f)))
 if mancanti:
     print('\n⚠ senza misura kit (rendere prima gli scatti):')
     for n, kv in mancanti: print('  %-34s %s' % (n, kv))
