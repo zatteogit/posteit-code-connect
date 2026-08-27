@@ -457,3 +457,35 @@ Correzione sulla main, non sulla pagina: `panel.paddingBottom` 4 → **0**,
 `panel.itemSpacing` 8 → **0**, e un nodo di **4px** in coda al pannello con
 `componentPropertyReferences.visible = 'has carousel'`. Il nome del nodo porta la regola CSS e
 i due numeri, perché un 4 senza spiegazione si legge come errore.
+
+## Richiusura del 26/08 — due difetti, e tutti e due invisibili a chi guarda un totale
+
+Rimisurata dal file vivo, `landing` era a **Σ 148** (−66 / −42 / −22 / −18) e `premium` a
+**Σ 152**. Dopo la correzione della card picture (v. `schermata-scheda-default.md`) restavano
+**+24 / +8 / +8 / +8** su entrambe, e la scomposizione nei dieci blocchi ha diviso quel numero
+in due cause indipendenti: **+8 al blocco 2** a tutte e quattro le bande e **+16 al blocco 8**
+a xs sola. Otto blocchi su dieci a delta zero.
+
+**Il blocco 2, e la card che non porta l'utility.** Le tre `Card/reactive/icon` hanno lo stesso
+piede in Figma — `pT8/pB16` a xs, `pT8/pB8` da sm — ma il kit gliene da' due diversi: la prima
+e la terza hanno `.btn-container ... mt-2` e misurano **60 · 52**, la **centrale non ce l'ha** e
+misura **52 · 44** (8 del `margin-top` del `.btn` + 36 + 8 del `.btn-container` che solo a xs
+porta il `margin-bottom`, `core.css:12744`). Corretto il `paddingBottom` sulla sola card
+centrale, 8 istanze — 2 pagine × 4 bande.
+
+> **Lo stesso valore e' giusto su una pagina e sbagliato su quella accanto, e il censimento da
+> solo non lo dice.** Le 24 istanze di `reactive/*` sui 200 frame hanno tutte identico
+> `pT8/pB16` a xs: una passata «uniformiamo» le avrebbe lasciate come sono, e una passata
+> «correggiamo» avrebbe rotto le **sette** di `scheda-default`, che quel valore ce l'hanno
+> giusto perche' li' tutte e sette portano `mt-2`. Il discriminante non e' il componente ne' il
+> valore: e' **l'utility che il consumatore scrive nel markup**, e si legge solo dal kit.
+
+**Il blocco 8, e l'ultima riga che tiene il proprio margine.** La pista delle nove card picture
+e' un frame verticale di tre sotto-righe, ognuna col `margin-bottom` della card come
+`paddingBottom`. A **sm, md e lg** l'ultima sotto-riga ha `paddingBottom: 0` — che e' il
+`.row-fix` del kit, il margine negativo che mangia il margine dell'ultima riga. A **xs** no: 16
+in piu'. *L'incoerenza fra bande della stessa pagina e' un rilevatore che non chiede il kit*, ed
+e' la terza volta che chiude un residuo in questo file.
+
+Esito: `landing` **11528,98 · 7520 · 6341 · 6245** e `premium` **11804,98 · 7786 · 6761 · 6659**,
+il kit al pixel alle quattro bande (0,04 di float a xs). **Σ 0** su entrambe.

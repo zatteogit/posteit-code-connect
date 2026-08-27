@@ -570,3 +570,41 @@ sulle istanze si sovrascrive: `scaleMode: 'CROP'` con `imageTransform [[1,0,0],[
 — il frame intero mostra i primi 195/228 dell'immagine, e la finestra visibile ne mostra i
 primi 185/228, che è esattamente il kit. Da sola questa correzione vale **2,25 punti** di
 blocchi accesi a xs.
+
+## `home` chiusa a Σ 0,06 (26/08) — il ritaglio del mosaic che mancava a md e lg
+
+Rilievo dell'utente, commento Figma 1900181395: **«check altezze»**, con il pin su `home` a md.
+La pagina era a **+39 a md e +59 a lg**, ferma a Σ 98,06 con xs e sm già esatti.
+
+La scomposizione blocco per blocco ha messo tutto il delta nel blocco 2 (`content-main`, il
+mosaic); dentro il blocco, la causa è una sola. `picture/mosaic` (`417:4370`) è un
+`COMPONENT_SET` con **una variante per breakpoint**: `xs` e `sm` avevano
+`.atom/media/picture/image` fissato a **185** (l'altezza del `.mosaic-picture-wrap` del kit),
+`md` e `lg` erano rimaste in `HUG` sull'altezza **naturale dell'asset, 275**, dove il kit
+ritaglia a **236** e **216** (`core.css:13318` e `:13906`).
+
+```js
+const ALT = {'breakpoint=md': 236, 'breakpoint=lg': 216};
+const set = await figma.getNodeByIdAsync('417:4370');
+for (const v of set.children) {
+  const h = ALT[v.name]; if (!h) continue;
+  const img = v.children[0].children.find(c => /picture\/image/.test(c.name));
+  img.layoutSizingVertical = 'FIXED';
+  img.resize(img.width, h);
+}
+```
+
+Esito: `home` md **5608,6924 → 5569,6924** e lg **5197 → 5138**, cioè i 5569,6875 e 5138 del
+kit. Nient'altro si è mosso: il totale delle 200 altezze passa da 557.250,8827 a
+**557.152,8827**, e la differenza è esattamente `39 + 59`.
+
+> **Due varianti dello stesso set con due regimi di sizing sono un'incoerenza fra fratelli, e
+> non chiede il kit per essere vista.** Due varianti in `FIXED` a un valore misurato e due in
+> `HUG` sull'altezza naturale dell'asset: il kit è servito solo a dire **quali due numeri**
+> mettere nelle seconde. È la stessa forma già pagata su `Card/simple/icon` (dieci in `HUG`,
+> due in `FIXED`) e su `banner-campagna` (sei varianti col booleano cablato, due no).
+
+> **Un delta che compare solo alle due bande larghe è una scatola che a xs e sm era già
+> clampata.** A xs e sm il ritaglio c'era; a md e lg no, e l'asset ci metteva la propria
+> altezza naturale. Un difetto che risparmia esattamente le bande dove un clamp morde non è
+> un valore sbagliato: è un clamp che manca.

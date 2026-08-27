@@ -40,28 +40,171 @@ CHIUSE = {
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
     'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
     'a02', 'a03', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
+    'milano-cortina',
 }
 # La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
 # queste 17 pagine: il delta corrente va da Sigma16 a Sigma1536, quindi non
 # possono restare nella banda «chiuse» in attesa del solo controllo visivo.
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
-RIAPERTE_NUMERI = {
-    'myposte-index', 'assistenza-chiamaci', 'form-privacy', 'gamma',
-    'documentale', 'cerca-risultati', 'profilo', 'serv-online-pagamenti',
-    'cerca-mappa-risultati', 'bacheca', 'brand', 'assistenza-home',
-    'scheda-default', 'glossario', 'landing', 'premium',
-    'serv-online-spedizioni',
-}
+RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
+# `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
+# Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
+# perche' la CTA era un `button/default/on-light Size=xs` (36) mentre il kit da'
+# `.btn.btn-xs.btn-default.btn-link` (24), cioe' `link/default` — la lezione del ghost CTA,
+# ripagata. 12 per card x 5 = 60. Lo swap sull'istanza EREDITATA dello slot funziona.
+# Passo 0: il commento aperto sul nodo (1901184259, «colore icona sbagliato») puntava al Vector
+# dentro `icon-wrap` di un `link/default`, legato a `🎨 Illu_Cross/Nero` invece che al blu del
+# link; la main era corretta, erano override d'istanza. 16 vettori rilegati, zero altezze mosse.
+# ⚠ Il cancello VISIVO e' stato eseguito (10,77 / 8,38 / 7,56 / 5,68 %) ma la tavola sul canvas
+# NON e' stata riscritta in quel giro: limite di chiamate Figma MCP raggiunto a fine giro.
+# `documentale` RICHIUSA il 26/08: Sigma 68,33 -> 0,68 (+0,17 identico alle quattro bande).
+# Una causa sola: le quattro voci `box-rack` della lista fogli informativi avevano il
+# `box-body` in HUG e il testo FIXED a 623 dentro un contenitore da 388 — il testo non
+# andava a capo, e ogni voce era 16 piu' bassa. Con `FILL` le altezze escono da se' ai
+# valori del kit (78/98/78/78 a xs, 98 a sm·md, 78 a lg), che sono anche le altezze
+# NATURALI dell'equalizzazione: a xs `doEqualize` e' spenta e le quattro voci restano
+# diverse. Cancello visivo ESEGUITO: 12,74 / 8,49 / 7,32 / 6,38 % -> 12,35 / 8,49 / 7,32
+# / 6,38 %, e ha trovato la searchbar senza `col-xs-push-1 col-xs-10` (a xs la riga da 414
+# vuole una colonna da 345 centrata, contenuto 321: reso come padding 34,5 per lato sullo
+# slot, x 46,5 contro i 46,48 del kit).
+# Il residuo +0,17 ha la causa misurata: il `li` della striscia tab e' 46,844 nel kit e 47
+# in Figma — la scatola di un TEXT si arrotonda a intero (22,844 -> 23), il pavimento gia'
+# dichiarato per la paginazione e per `glossario`.
+# `cerca-mappa-risultati` RICHIUSA il 26/08: Sigma 79,94 -> 0 (1948 · 1470 · 1650 · 1670,
+# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel piede delle 16
+# card: 16 dove il kit da' 8 — `.panel-footer > .btn-container.clearfix` non porta nessuna
+# utility `mt-*`, quindi l'unico contributo e' il `margin-top: 8` del `.btn`.
+# Cancello visivo ESEGUITO alle quattro bande: 13,99 / 9,36 / 9,68 / 8,55 %
+# -> 9,14 / 7,24 / 7,02 / 5,75 %, con le 200 altezze ferme a 555.644,8827 alla cifra
+# durante tutto il giro. Chiuse anche le tre voci aperte del 16/08 (frecce slick, lato
+# della spunta, gutter della barra filtri).
+# `serv-online-spedizioni` richiusa il 26/08: Sigma 192 -> 0,02. Le 8 CTA per banda delle
+# card di content-main erano `Size=default` (52) col contenuto di default dello slot, dove
+# il kit da' due `.btn-xs` (36) con etichette proprie: +16/+32/+16/+16 per card. Cancello
+# visivo ESEGUITO (13,94 / 8,12 / 7,83 / 6,33 %), e ha trovato la campagna SPECCHIATA —
+# l'include e' `pills-campaign-alfa-02`, cioe' `campaign-alfa-right` (immagine a destra), e
+# l'istanza era `position=left` su tutte e quattro le bande.
+# `serv-online-pagamenti` richiusa il 26/08: Sigma 16,05 -> 0,05. Il `paddingTop` del
+# `.btn-container` dell'advantage portava solo l'utility (24) e non gli 8 del `.btn`: -8 a
+# md e lg, e tutto il resto della pagina scivolava con lui. Cancello visivo ESEGUITO
+# (15,71 / 9,01 / 8,40 / 6,12 %), e ha nominato il nero puro dei paragrafi — classe di
+# sistema richiusa su tutti i 200 frame (~310 TEXT legati a `color/text/default`, 16.574
+# TEXT censiti a residuo zero, +16 di movimento totale cioe' solo questa schermata).
+# `bacheca` richiusa il 26/08: Sigma 252,48 -> 0,48. L'hero portava un bottone che il kit
+# non ha (52 + 32 di gap = gli 84 esatti che mancavano a sm, md e lg), gia' spento sui due
+# fratelli e rimasto acceso solo lui. Cancello visivo ESEGUITO (12,09 / 7,64 / 7,62 /
+# 5,90 %): paginazione riallineata a sinistra e icone della barra strumenti portate in coda
+# — e quest'ultima ha scoperto che le due varianti `trailing` di `link/default` non
+# referenziavano ne `Icon Type` ne `Focus Ring` (6 referenze cablate).
+# `glossario` richiusa il 26/08: Sigma 320,62 -> 0,62 (+0,16 alle quattro bande, float)
+# E cancello visivo ESEGUITO (13,87 / 8,92 / 8,81 / 8,44 %). Una referenza mancante: la
+# property `has CTA` di `simple/default` non era cablata a nessun nodo, quindi le 16 istanze
+# che la mettevano a `false` rendevano comunque il button-group — 60px per card. Corretto
+# anche il `.row-space` del pannello attivo (le card stavano 24px troppo in alto a totale
+# invariato) e sciolte due righe con l'altezza congelata, rimpiazzate dal `min-height` che
+# `doEqualize` scrive davvero.
+# `assistenza-chiamaci` richiusa il 26/08 (secondo giro): Sigma 0 alle quattro bande
+# (3726 · 2935 · 3183 · 3199, il kit al pixel) E cancello visivo ESEGUITO — sei difetti
+# corretti a checksum INVARIATO ALLA CIFRA (556.492,8827): la colonna dell'illustrazione
+# FIXED che mascherava 8px di testo, un morsetto `minHeight` senza ragione scritta, un
+# `fills` sovrascritto che spegneva un'illustrazione, il filetto modellato come fratello
+# invece che come stroke del box col padding, lo split col-8/col-4 dove il kit da'
+# col-9/col-3 a lg, e la `h2` di `main-pills` non centrata a xs. Torna fra le ✅ piene.
+# `assistenza-home` richiusa il 26/08: Sigma 300,87 -> 1,57 (quattro blocchi su sei a
+# delta 0, i due residui sono frazioni di line box) E cancello visivo ESEGUITO alle
+# quattro bande — sei difetti di contenuto e allineamento corretti a checksum invariato.
+# Per questo torna fra le ✅ piene e non fra le SENZA_GATE.
+# Richiuse SUI NUMERI il 26/08 dopo la rigenerazione della base e la correzione
+# della card picture (`.atom/media/picture/image` 185 -> 195): `scheda-default`
+# Sigma 0,06, `landing` e `premium` Sigma 0, `brand` Sigma 0,06, `form-privacy`
+# Sigma 0. Non tornano fra le ✅ piene: il cancello VISIVO non e' stato rieseguito
+# in quel giro, e ereditare un gate non e' eseguirlo — vanno in SENZA_GATE.
+# `cerca-risultati` richiusa il 26/08: Sigma 104 -> 0 (3839 · 2804 · 2970 · 2960, il kit al
+# pixel) E cancello visivo ESEGUITO alle quattro bande — 15,60 / 12,06 / 8,97 / 9,02 % ->
+# 14,40 / 9,08 / 6,57 / 6,02 %, con il checksum delle 200 altezze fermo a 555.640,8827
+# durante TUTTO il giro visivo. Prima di chiudere sono stati letti i commenti Figma sul
+# nodo (direttiva utente del 26/08): l'unico aperto — «img?», 21/08 — puntava alla cosa
+# giusta, e sotto c'erano tre difetti veri. Lo scostamento della foto e' un `left` del kit
+# (-10/-3/-6) che Figma risolveva con una centratura, giusta per caso solo sulla variante
+# non-stretch: ora e' `component/card/detailed/picture-shift`, per modo. La card senza
+# <picture> lascia nel kit i 200px vuoti A DESTRA (nuovo booleano `mostra-spazio` su
+# `detailed/bg-stretch`, default false). E il testo era centrato nella riga invece che
+# ancorato in alto. Il gate visivo ha poi trovato l'illustrazione del sondaggio scambiata
+# (era `Risparmia tempo`, il kit da' `ico-cloud-online`, ora nella page Asset), la card
+# «Elementum» con l'icona e la taglia sbagliate (`Icon size=large` esisteva gia'), due h2
+# non centrate a xs e il media-wizard a lg disallineato di 6px.
+# `gamma` richiusa il 26/08: Sigma 84 -> 0 (5072 · 3604 · 3813 · 3815, il kit al pixel) E
+# cancello visivo ESEGUITO (13,94 / 11,29 / 8,88 / 8,38 %). Due cause sole. L'hero: il kit da'
+# DUE `.btn-responsive` dentro due `span.block-xs` e Figma ne aveva uno solo, inline anche a xs,
+# col `paddingTop` a 24 costante dove `mt-3 mt-md-4` chiede 24·24·32·32 — `gamma` era una delle
+# tre pagine rimaste da montare sull'asse `layout=stacked` costruito il 14/08. E i pallini della
+# scala di rischio: `.atom/level-range/value` vestiva `body/small` (14/20) dove il kit da' 16/24,
+# col TEXT in `FILL` dentro una pillola che hugga (collassava a 1px) e le istanze che
+# sovrascrivevano a 8/8 il padding per modo gia' corretto dal 06/08. Con le larghezze giuste i
+# sette pallini vanno a capo da soli a sm: nessun numero di altezza scritto a mano.
+# `myposte-index` richiusa il 27/08: Sigma 18 -> 0 (5411,64 · 4598,64 · 4280,64 ·
+# 4304,64, il kit al pixel) E cancello visivo ESEGUITO alle quattro bande —
+# 13,12 / 10,78 / 10,51 / 8,74 % -> 8,96 / 7,52 / 6,86 / 5,40 %, con TUTTA la meta'
+# visiva del giro (testi, allineamenti, quattro fotografie) a ZERO pixel mossi.
+# Passo 0: due commenti aperti sul nodo, tutti e due sulla banda sm.
+# I numeri erano due cause sole, e nessuna delle due era di questa pagina:
+#  - il `box-message/head-my-poste` di xs portava un pin `Responsive = md` — la classe
+#    del 14/08 ha ancora superstiti DENTRO le istanze, dove il censimento di allora
+#    non era sceso: la barra colorata usciva 66 invece di 50 e il padding 8 invece
+#    di 12 (+6 a xs);
+#  - la CTA delle card di «Il tuo patrimonio» era `button/default/on-light Size=xs`
+#    (36) dove il markup dice `.btn.btn-xs.btn-default.btn-link`, cioe' `link/default`
+#    (24): la lezione del ghost CTA, ripagata per la seconda volta in due giorni (-12 a md).
+# Il cancello visivo ha poi trovato sei difetti di contenuto: le quattro fotografie
+# delle card picture (cascata degli asset chiusa al TERZO gradino, create nella page
+# `Asset` con l'@2x del kit), tre centrature a xs, e la regressione «Saldo»/«Linea»
+# introdotta da una MIA nota del 21/08 che dichiarava un fatto del kit che il kit non
+# dice (il markup ha `>Saldo\n totale</span>`).
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:
 # cambiano contenuti, CTA, asset semantici, tipografia o comportamento responsive.
+# `cerca` richiusa il 26/08: cancello visivo ESEGUITO alle quattro bande
+# (8,68 / 6,53 / 6,19 / 5,45 %), un solo difetto trovato — la h2 di `main-pills`
+# centrata a xs — e ogni altra regione verificata come rasterizzazione.
+# `home` richiusa il 26/08: cancello visivo eseguito e SUPERATO alle quattro bande
+# (13,19 / 10,97 / 8,45 / 6,57 %), quattro difetti chiusi a checksum invariato — il
+# clamp `.line-clamp` portato su `maxLines`, lo stiramento a 228 dell'immagine mosaic
+# a xs, il `ms-2` del media object, e l'asset sbagliato dietro `cards-picture-01b`.
+# A xs il 44 % dei blocchi accesi e' UNA fotografia (rasterizzazione, allineata a
+# dx0/dy0): al netto di quella la schermata sta al 7,4 %.
+# `milano-cortina` chiusa il 27/08: Sigma 52 -> 0 (1765 · 1167 · 1366 · 1366, il kit al
+# pixel) e cancello visivo ESEGUITO alle quattro bande, 16,53/11,34/14,14/11,21 % ->
+# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel piede — `Footer-MiCo`, che ha un
+# consumatore solo — e valeva +26 a xs e sm con pezzi DIVERSI: l'intestazione di colonna
+# vestiva `component/button/label/xs` (14/30) invece di `component/footer/column-heading`
+# (14/20, che esisteva e non usava nessuno), la `social-bar` non azzerava il padding a sm
+# (`p-sm-0`), e il gap col marchio era 14 dove il kit da' 16 a xs e 24 da sm. A md le tre
+# colonne di link erano FIXED 468 con dentro 382/408/382: il numero giusto DICHIARATO, non
+# derivato. E il badge Milano Cortina era un segnaposto grigio con un override `fills`
+# sulle istanze di pagina, che ha fatto sembrare inefficace la correzione sul main.
+# `cerca-spedizioni` richiusa il 27/08: Sigma era gia' 0 dal 16/08 — stava fra le ⬜
+# perche' mancava il cancello VISIVO, ed e' quello che questo giro ha eseguito.
+# Blocchi 8x8 13,30 / 10,90 / 8,79 / 7,00 % -> 9,61 / 8,91 / 6,84 / 5,25 %, col
+# checksum delle 200 altezze FERMO A 555.600,8827 alla cifra dopo ognuno dei sette
+# interventi. Passo 0: un solo commento aperto sul nodo («posizione freccia?», 21/08)
+# e aveva ragione — la freccia di `.building-blocks/list/item family=arrow` era
+# centrata verticalmente dove il kit la tiene in cima (`::before` assoluto a top 8,
+# core.css:10884). Gli altri sei: la barra di avanzamento (il kit rende 20px COSTANTI,
+# `min-width` di core.css:6552 su un elemento largo 0 — il `max-width: 85%` della
+# pagina e' inerte), l'icona `+` di «Dettagli spedizione» al posto della freccia,
+# `has-trailing-icon` acceso sui due campi del form, le cinque illustrazioni tracking
+# portate dalla page `Asset` (terzo gradino della cascata: create li' con l'@2x del
+# kit), il titolo delle card assistenza — property non cablata sulle varianti
+# `CTA-on-title=true`, 19 istanze su 5 pagine che rendevano tutte «Card simple icon»,
+# e lo stesso difetto faceva emettere al template Code Connect un'etichetta vuota —
+# e la colonna immagine centrata in verticale dove il kit ha colonne che galleggiano.
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
-    'posteid', 'cerca', 'cerca-risultati-luoghi', 'cerca-spedizioni',
+    'posteid', 'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
-    'bacheca-messaggio', 'carte', 'conti', 'form-01', 'home',
+    'bacheca-messaggio', 'carte', 'conti', 'form-01',
     'hub-scheda', 'vol-01',
 }
 CHIUSE -= RIAPERTE_VISIVO
@@ -72,13 +215,19 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    'scheda-default', 'posteid', 'carte', 'conti', 'form-01', 'form-privacy',
-    'landing', 'premium',
+    # (nessuna: `profilo` chiusa il 26/08)
+    # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
+    # live del 25/08. Chiusa `assistenza-home` (Sigma 300,87 -> 1,57, cancello visivo
+    # compreso); la correzione della card `simple/default` ha mosso verso il kit anche
+    # `cerca-mappa-risultati` (239,94 -> 79,94), `profilo` (140 -> 60) e `glossario`
+    # (416,62 -> 320,62), che sono le prossime.
 }
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
 # sette chiuse residue e' ancora in attesa del cancello a quattro bande.
-SENZA_GATE = set()
+SENZA_GATE = {
+    'scheda-default', 'landing', 'premium', 'brand', 'form-privacy',
+}
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo
 ASSENTI = {}   # `menu` e' rientrata nella page il 20/08: nessuna schermata assente
@@ -121,15 +270,29 @@ def colonne():
                          capture_output=True, text=True, check=True).stdout
     st, no, de, si = [], [], [], []
     fasce = 0
+    tagliate = False
     for r in out.strip().split('\n')[1:]:
         if not r.strip():
             continue
         if r.lstrip().startswith('—'):                 # intestazione di banda
             fasce += 1
+            tagliate = 'tagliate' in r
             st.append('')
             no.append(r.strip().upper())
             de.append('')
             si.append('')
+            continue
+        if tagliate:
+            # Le schermate TAGLIATE DI PROPOSITO non hanno un delta: il confronto col kit
+            # misura il DOCUMENTO, e su un frame tagliato al viewport darebbe un numero
+            # enorme che non e' un difetto. La riga resta — la tavola deve avere tutte e 50
+            # le schermate — e porta ✂ con la ragione al posto dei numeri.
+            campi = r.split()
+            nome = campi[0]
+            st.append('✂')
+            no.append(('▸ ' if nome in FORM else ('● ' if nome in POST_LOGIN else '')) + nome)
+            de.append('tagliata al viewport')
+            si.append('—')
             continue
         # con `--grappolo` classifica.py antepone il marcatore di fascia al nome:
         # lo si toglie qui e lo si riscrive sotto, perche' la fonte del marcatore
@@ -147,8 +310,8 @@ def colonne():
         no.append(pre + nome + suf)
         de.append(delta.replace('/', ' / ').replace('.', ','))
         si.append(sigma.replace('.', ','))
-    if fasce != 2:
-        raise SystemExit(f'attese 2 bande (da fare / chiuse), trovate {fasce}: '
+    if fasce != 3:
+        raise SystemExit(f'attese 3 bande (da fare / chiuse / tagliate), trovate {fasce}: '
                          '`--grappolo` non ha prodotto le intestazioni')
     if not (len(st) == len(no) == len(de) == len(si)):
         raise SystemExit('colonne di lunghezza diversa')
@@ -160,7 +323,7 @@ if __name__ == '__main__':
     piu_lungo = max(de, key=len)
     print(f'# {len(st)} righe · chiuse verificate {st.count("✅")} '
           f'· gate da rivalidare {st.count("✅⚠")} · in corso {st.count("🔄")} '
-          f'· da fare {st.count("⬜")}')
+          f'· da fare {st.count("⬜")} · tagliate {st.count("✂")}')
     print(f'# delta piu\' lungo: {len(piu_lungo)} caratteri — «{piu_lungo}»')
     print('# ⚠ la colonna Delta NON deve andare a capo: verificare con uno screenshot,')
     print('#   e rimettere il margine inferiore della sezione a 80.')

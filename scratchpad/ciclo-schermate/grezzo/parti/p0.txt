@@ -1,50 +1,50 @@
-assistenza-home\txs\t414\t4619.2998
-assistenza-chiamaci\txs\t414\t3117
-assistenza-recupero-credenziali\txs\t414\t1209
-cerca\txs\t414\t1871.9946
-cerca-mappa\txs\t414\t1487
-cerca-mappa-risultati\txs\t414\t1948
-cerca-risultati\txs\t414\t3839
-cerca-risultati-luoghi\txs\t414\t2131
-cerca-spedizioni\txs\t414\t6430.6499
-gamma · Gamma prodotto\txs\t414\t6160
-appuntamenti-home\txs\t414\t1933.65
-home · Homepage\txs\t414\t6702.8408
-banner · Homepage con banner\txs\t414\t1008
-menu · Menu (drilldown aperto)\txs\t414\t2251
-hub-indice\txs\t414\t2718.6355
-hub-scheda\txs\t414\t3057
-landing\txs\t414\t11528.9844
-premium\txs\t414\t11804.9844
-posteid\txs\t414\t1139
-milano-cortina\txs\t414\t1837.4445
-index · MyPoste (area clienti)\txs\t414\t4264.6396
-profilo · Il tuo profilo\txs\t414\t2257
-bacheca · Bacheca\txs\t414\t1163.89
-bacheca-messaggio · Messaggio\txs\t414\t1097
-bpol/conti · Conti\txs\t414\t3586.8901
-bpol/carte · Carte\txs\t414\t3459.6682
-brand · Pagina Brand\txs\t414\t6489.2446
-a01 · Concept A (Elenco)\txs\t414\t2323
-a02 · Concept A (Elenco, no prezzo)\txs\t414\t2359
-a05 · Concept A (Boxed)\txs\t414\t2297
-a03 · Concept A (Tabella)\txs\t414\t2422
-a04 · Concept A (Base)\txs\t414\t2235
-a06 · Concept A (Promo)\txs\t414\t2453
-b01 · Concept B (Elenco)\txs\t414\t2251
-b02 · Concept B (Elenco, no prezzo)\txs\t414\t2193
-b04 · Concept B (Boxed)\txs\t414\t2135
-b03 · Concept B (Tabella)\txs\t414\t2224
-b05 · Concept B (Base)\txs\t414\t2039
-scheda-default · Scheda prodotto\txs\t414\t16253.9844
-approfondimento · Approfondimento\txs\t414\t2451
-documentale · Documentale\txs\t414\t1870.8
-glossario · Glossario\txs\t414\t2079
-login\txs\t414\t1445
-serv-online-pagamenti\txs\t414\t4020.3945
-serv-online-spedizioni\txs\t414\t4220.0947
-form-01 · Form Funnel\txs\t414\t2594.2
-form-privacy · Form Funnel (privacy)\txs\t414\t3093
-form-02 · Form Base\txs\t414\t1161
-form-esito-01 · Form Esito\txs\t414\t802
-vol-01 · Vol Accordion\txs\t414\t2295
+assistenza-home	xs	414	4619.2998
+assistenza-chiamaci	xs	414	3726
+assistenza-recupero-credenziali	xs	414	1441
+cerca	xs	414	1871.9946
+cerca-mappa	xs	414	1487
+cerca-mappa-risultati	xs	414	1948
+cerca-risultati	xs	414	3839
+cerca-risultati-luoghi	xs	414	2131
+cerca-spedizioni	xs	414	6430.6499
+gamma · Gamma prodotto	xs	414	5072
+appuntamenti-home	xs	414	1933.65
+home · Homepage	xs	414	6702.8408
+banner · Homepage con banner	xs	414	1008
+menu · Menu (drilldown aperto)	xs	414	736
+hub-indice	xs	414	2611.2813
+hub-scheda	xs	414	2984.5
+landing	xs	414	11528.9844
+premium	xs	414	11804.9844
+posteid	xs	414	1811.2
+milano-cortina	xs	414	1765
+index · MyPoste (area clienti)	xs	414	5411.6401
+profilo · Il tuo profilo	xs	414	2653
+bacheca · Bacheca	xs	414	1163.89
+bacheca-messaggio · Messaggio	xs	414	2727.1699
+bpol/conti · Conti	xs	414	3586.8901
+bpol/carte · Carte	xs	414	3459.6682
+brand · Pagina Brand	xs	414	6489.2446
+a01 · Concept A (Elenco)	xs	414	2323
+a02 · Concept A (Elenco, no prezzo)	xs	414	2475
+a05 · Concept A (Boxed)	xs	414	2179
+a03 · Concept A (Tabella)	xs	414	2368
+a04 · Concept A (Base)	xs	414	2117
+a06 · Concept A (Promo)	xs	414	2335
+b01 · Concept B (Elenco)	xs	414	2261
+b02 · Concept B (Elenco, no prezzo)	xs	414	2209
+b04 · Concept B (Boxed)	xs	414	2135
+b03 · Concept B (Tabella)	xs	414	2252
+b05 · Concept B (Base)	xs	414	2039
+scheda-default · Scheda prodotto	xs	414	16253.9844
+approfondimento · Approfondimento	xs	414	2451
+documentale · Documentale	xs	414	1870.8
+glossario · Glossario	xs	414	2079
+login	xs	414	1445
+serv-online-pagamenti	xs	414	4020.3945
+serv-online-spedizioni	xs	414	4220.0947
+form-01 · Form Funnel	xs	414	2594.2
+form-privacy · Form Funnel (privacy)	xs	414	3093
+form-02 · Form Base	xs	414	1161
+form-esito-01 · Form Esito	xs	414	802
+vol-01 · Vol Accordion	xs	414	2295

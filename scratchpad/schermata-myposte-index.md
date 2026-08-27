@@ -843,3 +843,146 @@ gli 8). Piste a **426 · 756 · 976 · 1176**, il kit al pixel, card ferme al bo
 > stesso valore — sono diventati un doppione: +15 su `Potrebbe interessarti`, e solo lì, perché
 > è l'unico dei tre caroselli con i puntini in flusso. *Quando si sposta un valore in un nodo
 > nuovo, il primo posto in cui cercare il doppione è il fratello che lo stava già portando.*
+
+---
+
+## Terzo giro (27/08) — Σ 18 → 0, e il cancello visivo
+
+**Esito.** Altezze **5411,64 · 4598,64 · 4280,64 · 4304,64**, il kit al pixel; blocchi 8×8
+**13,12 / 10,78 / 10,51 / 8,74 % → 8,96 / 7,52 / 6,86 / 5,40 %**. Le 200 altezze sono
+passate da 555.600,8827 a **555.594,8827** — cioè si è mossa **solo** questa schermata
+(+6 a xs, −12 a md) — e tutta la seconda metà del giro (contenuti, allineamenti, foto)
+è a **zero pixel**.
+
+### Passo 0 — i commenti aperti
+
+67 radici aperte sul file. Tre pin stanno sul gruppo `MyPoste — pagine`; proiettandoli e
+prendendo il nodo più piccolo che li contiene, **uno solo cade su `myposte-index`** — «la
+posizione di questo comando è corretta?» (27/08, id `1901185185`), sulla `col-4` della riga
+intestazione di «Il mondo Poste», banda **sm**. Gli altri due sono di altre schermate:
+«qui non manca qualcosa?» è dentro `bacheca-messaggio — xs`, «colore icona sbagliato» è il
+thread di `profilo` già lavorato il 26/08.
+
+> **La proiezione del pin è la misura, il raggruppamento per `node_id` è solo un indice.**
+> Avevo scritto «due cadono su `myposte-index — sm`» leggendo l'elenco raggruppato: i tre
+> thread condividono il `node_id` del **gruppo di pagina**, che contiene sei schermate.
+> Il `node_id` di un commento dice a quale nodo è agganciato il pin, non di che cosa parla —
+> ed è esattamente la ragione per cui questo progetto la proiezione la fa sempre.
+
+**Risposto e chiuso il 27/08.** Il commento aveva ragione fino al nodo. Nel kit il comando
+sta in `.btn-container.btn-container-right` dentro la `col-sm-4`, quindi è allineato a
+**destra**: misurato dal DOM alle quattro larghezze, il bordo destro del bottone coincide
+sempre col bordo destro del contenuto della colonna — **402** su 414, **744** su 768,
+**981,98** su 1024, **1237** su 1334 (cioè `col.right − 12`). In Figma il frame si chiamava
+già `btn-container btn-container-right` **ed era `primaryAxisAlignItems: MIN`**: il comando
+usciva a sinistra su tutte e quattro le bande.
+
+> **Il nome del nodo dichiarava l'ancora e il nodo non la seguiva.** È il gemello del
+> difetto «il nome di un nodo non è un'ancora» (13/08, `content-heading` su
+> `cerca-risultati`), visto dall'altro verso: lì il nome dichiarava un'ancora che il kit non
+> dà, qui dichiara quella giusta e la proprietà non la rispetta. In tutti e due i casi
+> nessun censimento sui valori può vedere niente — il nodo è internamente coerente — e a
+> nominarlo è stato un essere umano che guardava.
+
+Corretto a `MAX` sulle quattro bande: bordo destro del bottone a **390 / 224 / 297 / 364**
+relativi, cioè il bordo del contenitore, e le **200 altezze ferme a 555.594,8827** riletta
+col dump interlacciato completo (`ok: true`, zero stantie, zero sbordi). *Un allineamento
+non muove la scatola* — ed è per questo che il difetto era sopravvissuto a ogni giro
+numerico, compreso quello di stamattina su questa stessa schermata.
+
+### La parte numerica: due cause, e l'aritmetica le nomina da sola
+
+Scomponendo i dieci blocchi `main > .content` e confrontando **`h + mb` (kit) contro `h`
+(Figma)**, i delta si concentrano in tre righe e la somma torna alla cifra su entrambe le
+bande fuori posto:
+
+| | xs | md |
+|---|---|---|
+| blocco 0 `abstract/my-poste` | −40 | −32 |
+| blocco 1 «Operazioni veloci» | +32 | +32 |
+| blocco 3 «In evidenza» | +2 | +12 |
+| **totale** | **−6** | **+12** |
+
+Il ±32 fra blocco 0 e 1 non è un difetto: è il `margin-bottom` del blocco che **dipinge**,
+messo — correttamente — come `paddingTop` del blocco successivo. Restano due cause.
+
+**1. Il pin del modo che contraddice la propria pagina.** L'istanza
+`box-message/head-my-poste` del frame **xs** dichiarava `Responsive = md`: la barra gialla
+usciva **66** invece di 50 e il `padding-y` **8** invece di 12, cioè il box **82 invece di
+90**. Tre difetti da un pin solo, e due dei tre invisibili a qualunque misura di altezza.
+Il kit: `.box-frame` è `1 + 12 + 64 + 12 + 1 = 90` a xs e `1 + 0 + 80 + 0 + 1 = 82` da sm
+(`component/box-frame/bar-width` 50·66·66·66 e `padding-y` 12·8·8·8 **esistevano già, coi
+valori giusti**). Censiti tutti i pin discordi delle quattro bande: **7** — questo più sei
+`Box-message/frame` pinnati a `lg` su sm e md, tutti e sei **inerti** (geometria identica
+prima e dopo) e tolti lo stesso.
+
+**2. Il bottone della card, di nuovo la lezione del ghost CTA.** In `bg/config-01-stretch`
+e nella `picture/stretch` del carosello «In evidenza» la CTA era `button/text/default
+Size=xs` (**36**) dove `cards-bg-03.html` e `cards-picture-stretch-00.html` danno
+`.btn.btn-xs.btn-default.btn-link` (**24**, `core.css:10322`), cioè `link/default` — +12
+per card. ⚠ Sulla card bg la correzione va sulla **main** (consumatore unico:
+`myposte-index`); sulla picture va sull'**istanza**, perché `cards-picture-stretch-01` e
+`-02`, che `home` e `brand` usano, hanno `.btn.btn-xs.btn-default` **senza** `.btn-link`,
+quindi lì i 36 sono giusti.
+
+> **Ho cambiato due cose insieme e ho rotto md.** Nella stessa passata del bottone ho
+> ridimensionato l'immagine della card picture usando `mainComponent.height` come bersaglio,
+> senza verificare che fosse il numero giusto: a xs la `resize` è stata un **no-op
+> silenzioso** (nodo dentro la struttura interna di un'istanza) e a md ha congelato
+> l'immagine a 186 dove ne stava 208, portando la card da 210 a 188. Ripristinato il
+> `layoutSizingVertical: FILL` della main. *Una passata che cambia due proprietà non ha un
+> «prima» leggibile per nessuna delle due.*
+
+> **La leva che ha chiuso xs è `HUG`, non `resize`.** L'immagine era `FIXED 185` con dentro
+> un contenuto di **195** — cioè ritagliava. `resize()` non attecchisce, `layoutSizingVertical
+> = 'HUG'` sì, e il nodo va a 195, che è la misura naturale dell'asset a xs
+> (`cards-picture-01b`, 743×195). ⚠ Il numero è **per consumatore**: `home` a xs dà 185 sulla
+> stessa variante, perché la sua colonna è larga 319 e l'asset è un altro.
+
+### Il cancello visivo: sei difetti di contenuto, zero pixel
+
+Il diff a blocchi ha nominato le regioni; il **censimento dei testi** (kit contro Figma, in
+ordine di lettura) le ha ridotte a una lista:
+
+| kit | Figma | dove |
+|---|---|---|
+| Roberta Bianchi | Anna Rita Aversano | consulente |
+| **Saldo totale** ×2 · **Linea fibra** | Saldo · Linea | box del patrimonio |
+| Scopri i dati del bonifico · Dettaglio · Riprendi | «Scopri i dettagli» ×3 | Le tue attività |
+| Consulta le offerte · Lorem ipsum ×2 | Lorem ipsum eius · Link ×2 | In evidenza |
+| **Scopri di più** ×4 | Vedi dettaglio | Assicurazioni · Finanziamenti · Energia · Investimenti |
+
+> ⚠ **«Saldo totale» e «Linea fibra» erano una REGRESSIONE, e l'aveva introdotta una mia
+> nota.** Il diario del 21/08 dichiarava «il modello a property portava «Saldo totale» e
+> «Linea fibra» dove il kit dà **«Saldo»** e **«Linea»**»: falso. Il markup dice
+> `>Saldo\n totale</span>` e `>Linea\n fibra</span>` — un nodo di testo solo, spezzato su due
+> righe di sorgente, che rende «Saldo totale». *Una nota che afferma un fatto del kit senza
+> citare la riga di markup è un'ipotesi, e la correzione che ne discende è un difetto.*
+
+**Le quattro foto di «Potrebbe interessarti»**: il kit usa `myposte/cards-picture-03`,
+`-04`, `-02` e `postepay/cards-picture-01` — **quattro fotografie diverse**, tutte 743×195 —
+e Figma ne ripeteva due. Terzo gradino della cascata: create quattro schede nella page
+`Asset` (col **percorso** nel nome, perché la cartella fa parte dell'identità) e riusati i
+quattro `imageHash`.
+
+> ⚠ **Ordinare per `x` ha messo per primi i due PATTERN.** Il blocco è un `content-multiwrap`
+> e le sue due onde `bg-pattern-content-01-cyan` sono larghe **3300** con una `x` molto
+> negativa: a xs, sm e md hanno preso i primi due posti dell'ordinamento e si sono prese le
+> foto delle card. Ripristinate leggendo nome e hash dal frame **lg**, che l'ordinamento non
+> aveva sbagliato, e rifatta l'assegnazione filtrando per `width < 1000`. *Un ordinamento
+> geometrico ha bisogno del predicato che dice quali nodi sono in gara.*
+
+**Tre centrature a xs**: `h2.content-heading` è `text-align: center` sotto 768
+(`core.css:12874`) — «Il tuo patrimonio», «Il mondo Poste», «Per i dipendenti» erano a
+sinistra — e il `.btn-container-xs-center` del sondaggio aveva `primaryAxisAlignItems: MIN`
+(bottone a x 29 invece di 154). Le prime tre stavano già bene sui blocchi dentro
+`slick-h-scroll`, dove il kit **non** centra.
+
+### Residuo dichiarato, misurato
+
+I **puntini** del carosello «Potrebbe interessarti» stanno **7px più in alto** in Figma
+(righe d'inchiostro 3476..3488 contro 3483..3496 a lg). Nel kit `ul.slick-dots` è
+`position: absolute; top: 414px` e cade 8px sotto il fondo della pista, sbordando dal
+padding box del `.content-wrap`; in Figma è nel flusso, subito dopo la pista con gap 0.
+Metterla `ABSOLUTE` toglierebbe 24 al flusso e chiede una compensazione: è un intervento
+sulla **famiglia carosello**, non un numero di questa schermata. 20 blocchi su 3089 a xs.
