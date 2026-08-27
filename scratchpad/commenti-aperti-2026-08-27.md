@@ -59,3 +59,35 @@ ogni bersaglio è un elemento, mai un contenitore.
 > non era la comparsa: era che il gesto, quando parte, va sul contenitore invece che sul
 > pomello. *Una guardia che chiede «su cosa atterra» risponde a un commento che parla di
 > quando.*
+
+
+## Lavorati e chiusi il 27/08 (risposta scritta nel thread)
+
+| commento | esito |
+|---|---|
+| **check border color** | difetto vero, e **più grande del pin**: i paint legati il cui grezzo diverge dal risolto **rendono il grezzo**. 8 stroke di `Box-message/frame` (nero invece di `#E2E2E6`), 366 testi di Data display (nero puro invece di `#1A1C1E`), 6 righe tabella, 1 `.atom/tag` (grigio invece del giallo). **381 → 0 su tutto il file.** |
+| **supporto o card wizard??** | card wizard. `support/default` → `wizard/default`, sezione, blocco, titolo e `// component=` del template. Il kit dice «Cards Wizard» in vetrina e `.panel-cards-wizard` nella cascata; «support» era il contesto (pannello Assistenza), non il nome. |
+| **colore icona sbagliato** | famiglia sbagliata: `button/text/on-intro` (etichetta neutra, caso `concept-b`) dove il kit dà il caso base **blu**. Swap a `button/text/default` sulla **main** `box-message/head-my-poste breakpoint=lg-sm` + le 2 istanze che portavano l'override sul solo label. |
+| **importare placeholder del qr** | terzo gradino della cascata: `qr-login` 240×240 + i due launcher `login-bp`/`login-pp` 72×72 creati nella page `Asset`, **9** segnaposto sostituiti su `login`. Richiesta alla library viva. |
+| **importare illu kit** | i pin erano **tre** (`ico-pin-pt` 35×43, `ico-pin-puntoposte` 35×43, `ico-pin-locker` **34×42**), non uno. Tre COMPONENT nella page `Asset`, **36** segnaposto sostituiti su `cerca-mappa` e `cerca-risultati-luoghi`. Chiude anche i due pin gemelli su `cerca-risultati-luoghi`. |
+
+**Cancello del giro**: 200/200 frame, zero sbordi/stantie, quattro somme di parte identiche alla
+cifra — **555.630,4052 prima e dopo**.
+
+## Restano aperti (proiettati, non ancora lavorati)
+
+| commento | dove cade il pin |
+|---|---|
+| sborda ancora | `hub-scheda — sm`, `content (video youtube)` → `row row-fix` |
+| qui non manca qualcosa? | `bacheca-messaggio — xs`, `SEGNAPOSTO — img //fakeimg.pl/1090x300` |
+| verificare correttezza equalizzazione | `glossario — sm`, `panel-cards-default` → `p` |
+| unificare | ancora non risolve |
+| rendere ellipsis kit secondo proprietà figma | Navigation · `breadcrumbs` |
+| integrare varianti arancioni | Feedback · `Form - Message` |
+| questi è giusto che stiano qui? | Section · `applicative` |
+| queste anteprime? … showcase | Navigation · `Headers`, `anteprima — xs 375` |
+| questo sta qui sotto, non dovrebbe stare sopra? | Input · `toggles` |
+| la label andrebbe differenziata (glossario) | Action · `Button Groups` |
+
+Più i **46** thread aperti del 2024-2025 il cui nodo non risolve più (`getNodeByIdAsync → null`):
+pin su nodi cancellati o rifatti. «Aperto» lì non vuol dire azionabile.

@@ -9333,3 +9333,121 @@ elemento, mai un contenitore.
 
 ⚠ **Il token non si scrive su file tracciato**, e `commenti.py` lo dice già: si passa in
 ambiente alla singola chiamata.
+
+## Il colore GREZZO di un paint legato è quello che RENDE (27/08)
+
+Rilievo dell'utente in un commento Figma: «check border color», pinnato sul bordo destro di
+`Box-message/frame` `type=H, breakpoint=xs`. Il bordo era **già legato** a
+`color/display/border/default`, che risolve a `#E2E2E6` — e il kit dà `1px solid #e2e2e6`
+costante (`core.css:11198`; misurato dal DOM su `myposte-index` a 414/768/1024/1334:
+`rgb(226,226,230)` a tutte e quattro). Ogni lettura dell'API diceva che era a posto.
+
+**Renderizzava nero.** Campionato il PNG a scala 1 dentro il frame genitore, i quattro lati
+erano `(0,0,0)`: il **grezzo** del paint. Legame ben formato sul paint *e* sul nodo
+(`boundVariables.strokes: [VARIABLE_ALIAS]`), variabile locale, catena di alias sana
+(`color/display/border/default → color/gray/90 = #E2E2E6`), collection viva con un modo solo.
+
+> **Il rilevatore è «paint legato in cui grezzo ≠ risolto», e nessun censimento fatto finora
+> poteva trovarlo.** Quelli sui **letterali** filtravano i paint *non legati* per costruzione;
+> quelli sui **valori** leggono il risolto e lo trovano giusto; quelli sulle **geometrie** non
+> vedono un colore. È il gemello esatto della nota già scritta per gli effetti — *«`style.effects`
+> legge i valori grezzi, non quelli risolti»* — ribaltata: qui è il **render** a leggere il
+> grezzo, e l'API a mostrare il risolto.
+
+Passato su tutto il file: **381 casi, ora zero.**
+
+| dove | n | firma | che cosa rendeva |
+|---|---|---|---|
+| `Box-message/frame`, gli 8 stroke | 8 | `#000000 → #E2E2E6` | bordo **nero** |
+| Data display, testi | 366 | `color/neutral/10`, `#000000 → #1A1C1E` | **nero puro** |
+| Data display, righe tabella | 6 | `color/neutral/97`, `#FFFFFF → #F5F5F7` | bianco |
+| `.atom/tag` `tone=recommended` | 1 | `color/feedback/background/accent`, `#F2F2F2 → #EEDC00` | **grigio invece del giallo** |
+
+Corretti riscrivendo il grezzo col valore risolto e ri-legando con `setBoundVariableForPaint`.
+Verificato sul render (bordo `(226,226,230)` sui quattro lati; il testo di Data display dava
+`(0,0,0)` sui pixel più scuri). Le altre sette page e i 200 frame di pagina: **0 divergenze su
+~40.000 paint legati esaminati**.
+
+> **E il «nero puro» era la stessa classe che tornava per la terza volta.** Le due passate
+> precedenti (20/08 e 26/08) avevano chiuso ~930 TEXT con la guardia «un solo paint, SOLID,
+> visibile, **non legato**»: i 366 di Data display avevano il legame, quindi erano invisibili a
+> quella guardia **per costruzione**. *Quando una classe di difetti ricompare dopo essere stata
+> chiusa, il sospettato non è chi l'ha riaperta: è il predicato che l'ha chiusa.*
+
+## Il nome Figma era l'unico dei tre vocabolari a dire un'altra cosa (27/08)
+
+Commento: «supporto o card wizard??» sul blocco `support` della page Card. Risposta: **card
+wizard**, e il file la sapeva già in due punti su tre. La vetrina del kit dice «Cards Wizard»
+(`ui-elements-cards.shtml:1267`), la cascata `.panel-cards-wizard`, la descrizione del set
+apriva con «Card wizard:», e il template Code Connect si chiama `pattern-card-wizard`. Solo il
+**nome Figma** diceva `support`.
+
+> **«Support» non era arbitrario: era il CONTESTO, non il componente.** La copia di produzione
+> vive nel pannello Assistenza (`includes-da/navigation/right-side-offcanvas.html:112,155,198`,
+> incluso da ~50 pagine), e da lì il nome. Ma nessuna classe né titolo del kit dice «support»:
+> *il posto in cui un componente viene usato non è il suo nome*, e chi lo battezza così lo rende
+> irreperibile a chi parte dal markup.
+
+Rinominati set (`support/default` → **`wizard/default`**), sezione, blocco e titolo, più la riga
+`// component=` del template. Rinominare non cambia gli id, quindi istanze e template (che legano
+per `url=`) non se ne accorgono. La ragione sta nella descrizione del set.
+
+## La famiglia sbagliata si vede dal colore, e l'override corregge metà sintomo (27/08)
+
+Commento: «colore icona sbagliato» su `index · MyPoste — sm`. Il pin cadeva sul `Vector` del
+bottone «Contatta» dentro `box-message/head-my-poste` `breakpoint=lg-sm`. Il bottone era
+un'istanza di **`button/text/on-intro`**, che modella il **caso 2** di `.btn-default` — dentro
+`.concept-b` o `.panel-cards-trendy`, etichetta **neutra** `#1a1c1e`. Nel kit quel bottone è
+`a.btn.btn-xs.btn-default.m-0` dentro un `.box-frame`: nessun antenato concept-b, quindi **caso
+1**, cioè **blu**. Misurato: `color: rgb(0,71,187)` sull'`<a>` e `fill: rgb(0,71,187)` sull'svg
+(segue `currentColor`) a tutte e quattro le larghezze.
+
+> **La firma è che qualcuno aveva già corretto METÀ del sintomo.** Sull'istanza l'etichetta
+> portava un override blu (`color/text/accent`) e l'icona era rimasta neutra: due portatori dello
+> stesso colore, uno solo aggiustato a mano. *Un override che ripara un pezzo di un difetto è la
+> prova che il difetto sta un tier più su* — e correggere il solo `Vector`, che è ciò che il
+> commento chiedeva, avrebbe lasciato in piedi la famiglia sbagliata.
+
+Swap a `button/text/default` **sulla main**, più le due istanze di pagina che portavano
+l'override. L'altro ramo (`breakpoint=md-xs`) era già giusto: `button/icon Type=tertiary Size=xs`
+30×30 blu, e a xs·md il kit nasconde l'etichetta (`hidden-xs hidden-md`) rendendo 34×30.
+Censimento dei 22 consumatori vivi di `on-intro` prima di scrivere: `home` ×12 e `menu`/`b01` ×8
+sono **corretti** (trendy e concept-b), i due sbagliati erano solo i «Contatta».
+
+> **`base/001b-arrow-forward-m` non è un ghost.** L'avevo sospettata per analogia con la X
+> dell'header (`base/009a-close-small` → variante di `dettaglio`): nella library dei 2932
+> componenti **non esiste** nessun `dettaglio/001b-arrow-forward-m`, e `base/` è il suo spazio di
+> nomi legittimo. *`mainComponent.parent === null` su un componente remoto non prova niente da
+> solo: si guarda il catalogo.*
+
+## La cascata degli asset, terzo gradino ×6 (27/08)
+
+Chiusi due commenti di importazione, e in tutti e due i casi il buco era più largo del pin.
+
+**`login`** — «importare placeholder del qr». `.Asset/Web/QRcode` esiste in library e **non è
+pubblicato**, quindi non è istanziabile; nella page `Asset` non c'era. Colmati anche i due
+launcher sotto, che stavano nella stessa condizione (`.Launcher · Type=pp` non pubblicato;
+**nessun** launcher BancoPosta in library). Tre COMPONENT nuovi — `qr-login` 240×240,
+`login-bp` e `login-pp` 72×72, tutti dall'@2x — e **9** segnaposto sostituiti (3 asset × 3 bande;
+a xs la colonna è `hidden`).
+
+**`cerca-mappa` / `cerca-risultati-luoghi`** — «importare illu kit». Il segnaposto era **uno** e
+il kit rende **tre** pin: `ico-pin-pt` 35×43, `ico-pin-puntoposte` 35×43, `ico-pin-locker`
+**34×42** (che compare tre volte nella legenda). Tre COMPONENT nuovi e **36** segnaposto
+sostituiti.
+
+> **Un segnaposto solo per tre asset diversi non è un'approssimazione: è una domanda mai posta.**
+> Il nodo si chiamava «ico-pin» al singolare su tutti e cinque i posti della legenda — e la
+> legenda è esattamente il blocco in cui il kit **distingue** i tre pin. Il segnaposto cancellava
+> l'unica informazione che quel blocco esiste per dare.
+
+⚠ **La segnalazione alla library resta viva su tutti e sei.** *Una copia nella page `Asset` rende
+la pagina leggibile, non fa entrare l'asset nel design system.* `SEGNALAZIONE-LIBRARY.md` §3 e
+§13 aggiornate.
+
+**Cancello di tutto il giro**: 200 frame su 200, `ok: true`, zero sbordi, zero stantie, e le
+**quattro somme di parte identiche alla cifra** (167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.567,4197 → **555.630,4052**), con p0 confrontata riga per riga col baseline. 381 legami di
+colore, due cambi di famiglia e 45 istanze di asset: **zero pixel**. È la direttiva del 19/08 in
+forma di conto — *attenzione alle cose che sfuggono alle misure ma non a una comparazione visiva
+accurata*, e stavolta a nominarle sono stati i commenti dell'utente.
