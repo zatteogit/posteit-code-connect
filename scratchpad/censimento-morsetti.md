@@ -42,51 +42,67 @@ senza, il primo che rifà una variante col clone se li riporta dietro.
 > tabella la risposta è no, e la prova è una riga di CSS; sulle altre famiglie va cercata
 > famiglia per famiglia, ed è il motivo per cui la passata si ferma qui.
 
-## I 310 rimasti, classificati
+## Secondo giro: 310 → 253, e la guardia che ripristina da sola
 
-**Mordono (148)** — sono load-bearing, e vanno o legati a un token o documentati:
+Passata su cinque famiglie con la stessa forma — **fotografia della geometria, rimozione,
+seconda fotografia, e ripristino automatico se qualcosa si è mosso.** È la guardia che rende
+la scrittura sicura senza sapere in anticipo quale morsetto sia portante.
 
-| famiglia | campo | n |
-|---|---|---:|
-| `.building-blocks/campaign-slide` | maxWidth | 16 |
-| `text-area/text-area` | minHeight | 15 |
-| Foundations (arredo sciolto) | maxWidth · minHeight | 15 |
-| `Card/bg/default` | maxWidth | 10 |
-| `Card/picture/stretch` | maxWidth | 7 |
-| `Card/trendy/single` · `.atom/steps/item` · `pill-showcase` | minHeight | 6 ciascuno |
-| `.atom/pagination/{item,control}` | minWidth | 4 + 4 |
-| altri 14 set | — | ≤4 |
+| famiglia | esito |
+|---|---|
+| `.building-blocks/advantage-detail-spec/contenitore` | **18 tolti**, 0 mossi |
+| `Footer-MiCo` | **12 tolti**, 0 mossi |
+| `Footer` | **9 tolti**, 0 mossi |
+| `pill-showcase` | **14 tolti**, 0 mossi (il `minHeight: 270` **resta**: ha l'ancora, `core.css:9578`) |
+| `.building-blocks/campaign-slide` | 32 **ripristinati** — 24 nodi si erano mossi |
+| `cosa-ti-serve` | 8 ripristinati, poi risolti in altro modo (sotto) |
 
-**Non mordono (162)** — inerti oggi, quindi trappole: il valore non si vede, ma il clone se
-lo porta e mordono al primo cambio di contenuto.
+I 53 tolti erano tutti `maxWidth` **frazionari senza ancora** — 305,66 · 314,33 · 299,33 ·
+429,33 — su TEXT che rendono 76, 180, 243 o 271: residuo di geometrie precedenti, inerti di
+oltre cento pixel, invisibili a ogni misura e pronti a mordere al primo cambio di larghezza.
+Il kit non dichiara `max-width` né su `.price-*` / `.level-*` (`core.css:11624-11700`,
+`:10954-10989`) né sulle voci del piede.
 
-| famiglia | campo | n |
-|---|---|---:|
-| `.building-blocks/advantage-detail-spec/contenitore` | maxWidth (305,66 · 314,33) | 18 |
-| `.building-blocks/campaign-slide` | maxWidth (590 · 448) | 16 |
-| `Footer-MiCo` · `Footer` | maxWidth | 12 + 9 |
-| `.building-blocks/details-content` | maxWidth | 8 |
-| `Card/detailed/bg` · `/bg-stretch` | maxWidth · minHeight | 7 + 6 + 6 + 4 |
-| `Card/call/default` | minHeight · maxHeight · maxWidth | 7 + 7 + 4 |
-| altri | — | ≤6 |
+> **La guardia che ripristina è più utile della diagnosi che la precede.** Su
+> `campaign-slide` avevo la spiegazione giusta — le larghezze del kit sono **derivate**,
+> `calc(100% − 350|456|500px)` (`core.css:6806`, `:7360`, `:7426`), quindi il carrier fedele
+> è la colonna immagine e i cap sui testi sono un'emulazione — e la conclusione operativa
+> sbagliata: quei cap oggi **portano** il layout, e toglierli muove 24 nodi. Il ripristino
+> automatico ha trasformato un errore in una riga di rapporto.
 
-⚠ I due valori di `advantage-detail-spec/contenitore` — **305,66** e **314,33** — hanno la
-forma di frazioni di colonna, e per quel componente il file ha già
-`component/abstract/advantage/price-width` e `.../specs-max-width` con la rampa per modo:
-nessuno dei due però vale 305,66. È la voce da aprire per prima, perché è insieme la più
-numerosa e quella in cui il carrier giusto probabilmente esiste già.
+## `cosa-ti-serve`: la larghezza legata, e il token di clamp che non può fare da tela
 
-## Le descrizioni: il censimento del 01/08 era stale
+Le quattro varianti portavano la larghezza come coppia `minWidth`/`maxWidth` letterale, e
+**lg era l'outlier**: 1164, la misura del `.container` CON i gutter, dove xs · sm · md
+portavano quella del **contenuto** (336 · 720 · 940). Il set ha **zero istanze** e la sua
+ancora è una composizione solo-demo, quindi correggerlo non costa nulla.
 
-`CENSIMENTO.md` dichiarava **68 famiglie senza descrizione**. Rimisurato: **232 set, 2 senza
-descrizione** (i due `.atom/animation-objgroup`, ora scritte), **3 senza una classe** — di cui
-due sono contratti dichiarati (`.atom/top-menu-item` «CONTRATTO DI INTEGRAZIONE», `popover`
-«DOCUMENTARY») e il terzo, `List/Default`, nominava le sette classi **senza il punto**, quindi
-nessun censimento per classe le trovava. Corretto.
+Ogni variante ha già il **modo esplicito** sulla collection `Responsive`, quindi una
+variabile per modo si risolve per variante: sm · md · lg legano ora
+`tech/grid/width/content/col-12` (720 · 940 · **1140**) e i morsetti spariscono.
 
-Restano **86 descrizioni senza una riga di CSS**, di cui **29 su Asset**, dove una scheda di
-catalogo non ha una riga di CSS da citare: il numero vero è 57.
+> ⚠ **Ma a xs quel token non può essere la larghezza, e a dirlo è l'incoerenza fra fratelli
+> — sulla MIA stessa correzione.** `content/col-12` a xs vale **743**, che è il *tetto della
+> banda* (a xs il container del kit è fluido, quindi il token è un clamp), e una tela xs
+> larga 743 sarebbe **più larga della sm (720)**. Un token di clamp non può fare da tela. La
+> variante xs porta quindi un letterale **366** = `tech/container/default-width` (390, il
+> dispositivo su cui si prototipa) meno i 12+12 di gutter, con la ragione scritta: il carrier
+> misto è la conseguenza della fluidità, non un'incoerenza.
 
-> *Una voce di backlog con un numero dentro va ri-censita prima di eseguirla* — quarta volta.
-> Qui il numero era 68 e la realtà 2, e la differenza è un mese di lavoro fatto da qualcun
-> altro senza che la voce se ne accorgesse.
+## I 253 rimasti
+
+**136 mordono · 117 no.** Le famiglie in testa, e che cosa serve a ciascuna:
+
+| famiglia | n | che cosa chiede |
+|---|---:|---|
+| `.building-blocks/campaign-slide` | 32 | il modello: colonna immagine FIXED 350·456·500 + colonna testo FILL, invece dei cap 590/448 sui testi |
+| `Card/call/default` | 25 | misura kit-side (la descrizione già SPIEGA i suoi) |
+| Foundations (arredo sciolto) | 21 | è la tela della documentazione, non un componente |
+| `text-area/text-area` | 15 | `minHeight: 72` — il kit ha `min-height: 100px` a `core.css:5602`, da verificare |
+| `Card/detailed/bg` · `/bg-stretch` | 24 | misura kit-side |
+| `Card/bg/default` · `picture/stretch` · `picture/mosaic{,-stretch}` | 45 | idem |
+| `.building-blocks/details-content` · `Box-message/frame` | 16 | idem |
+
+Il metodo è quello che ha funzionato due volte: **cercare la regola del kit, e solo dopo
+decidere fra legare, tenere documentando e togliere.** La guardia col ripristino rende ogni
+tentativo reversibile a costo zero.
