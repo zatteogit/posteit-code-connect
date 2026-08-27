@@ -215,6 +215,49 @@ Costo sulle pagine: `form-01 — xs` e `vol-01 — xs` erano scese di 2; riconci
 > numero; a separarli e' bastato chiedere *da dove viene il tratto* invece di
 > *quanto vale il delta*.
 
+## Navigation — chiude vol-01, e il terzo residuo cambia natura
+
+**Quarantatre** `wrap` con tratto `OUTSIDE`, tutti dentro `header` o autorati
+sulla page: 24×**28** → 26×**30** (×27), 116×34 → 118×36 (×4), 98×34 → 100×36
+(×5), 118×36 → 120×38 (×5), 82×36 → 84×38 (×2).
+
+**`vol-01 — sm` e `vol-01 — md` sono tornate al baseline** (1671 e 1713), come la
+previsione diceva. Somma **555.628,4053, Δ −2,00**.
+
+> ⚠ **La propagazione dopo una correzione di main puo' chiedere una chiamata in
+> piu', e nel frattempo la misura mente.** Subito dopo il fix, `vol-01` risultava
+> ancora a −2 e la riconciliazione riportava **0 mossi**; il nodo colpevole,
+> trovato col diff `md` contro `lg` (il kit li da' **identici**, 1713,9063 tutti e
+> due), era un `button/default` a **34 contro 36**. Una chiamata dopo lo stesso
+> nodo leggeva 36 su entrambe le bande e le due pagine erano al valore giusto,
+> **senza che avessi scritto niente**. E' la lezione gia' scritta per il
+> fotogramma, in forma di protocollo: *dopo aver corretto una main, la verifica va
+> fatta in una chiamata SUCCESSIVA a quella che ripara.*
+
+> **E il diff fra due bande che il kit dichiara uguali e' il rilevatore piu'
+> economico che ci sia.** Non serve il kit nodo per nodo: basta camminare le due
+> bande in parallelo con lo stesso percorso di indici e cercare dove divergono. Ha
+> nominato il bottone in un colpo, alla profondita' 4 di `panel-body`.
+
+### Il terzo residuo NON e' della conversione
+
+`scheda-default — lg` resta a **−2** e ha **zero** tratti `OUTSIDE`; testata (108)
+e piede (597) coincidono con tre altre pagine `lg` al baseline; riconciliata anche
+sui nodi col gap legato, non si muove. La firma di geometria contro la fotografia
+«prima» dice un'altra cosa:
+
+| | nodi ora | nodi prima | Δ |
+|---|---|---|---|
+| xs | 2543 | 2543 | **0** |
+| sm | 2560 | 2560 | **0** |
+| md | 2661 | 2661 | **0** |
+| **lg** | **2658** | **2662** | **−4** |
+
+**Quattro nodi sono spariti da quella sola banda** (Σh −185,02, Σw −337), mentre
+le altre tre sono identiche alla cifra. Un cambio di motore non rimuove nodi: e'
+una modifica di contenuto su quel frame, non un difetto della conversione. Voce
+aperta, con la misura.
+
 ## Ricetta per la prossima page che converti
 
 1. `dump_geometria_nodi.js` × 4 (o le 200 altezze) **prima**, se la fotografia e'
