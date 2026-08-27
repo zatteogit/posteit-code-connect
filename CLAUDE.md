@@ -6535,3 +6535,39 @@ Allineato anche il testo di default («Preventivo Luce e Gas» → «Preventivo 
 è la stringa del kit). ⚠ Trovato di passaggio e **non chiuso**: l'etichetta di
 `.atom/carousel-servizio` **non è esposta come property** — i consumatori possono cambiarla
 solo per override diretto.
+
+### ⚠ E la verifica visiva l'avevo fatta male: l'anello di hover era sfalsato (27/08)
+
+Rilievo dell'utente — *«non vedi che il cerchio in hover è completamente sballato?»* — e aveva
+ragione. Avevo guardato il render, verificato **colore e underline**, e dato per buono
+l'anello senza misurarne la posizione.
+
+Il difetto, misurato: in `size=default` il badge è **64 dentro una colonna da 80** e la
+variante aveva `counterAxisAlignItems: MIN` → centro del badge a **40**, centro dell'anello a
+**48**. Otto pixel di scarto, e solo su quella taglia — in `size=large` il badge è 80, cioè
+tutta la colonna, quindi `MIN` e `CENTER` danno lo stesso risultato **e il difetto è
+invisibile**. Corretto portando tutte e quattro le varianti a `CENTER`, che è ciò che il kit
+fa (`.keybtn-wrap { text-align: center }`, `background-position: 50% 0`).
+
+Geometria del kit, misurata sul reso (`brand`, 1334) — da non ri-derivare:
+
+| | valore |
+|---|---|
+| `.keybtn` | 144×144, `padding: 4px 0 0 0` → il `.keybtn-wrap` parte a **y=4** |
+| icona | `background-size` 80 (large) / 64, `background-position: 50% 0` → centrata, **top = 0** rispetto al wrap |
+| anello (`::after`) | 88 / 72, `top: 0`, `left: 50%` + `translate(-50%)`, raggio 50%, `z-index: -1` |
+
+> **Anello e icona NON sono concentrici: condividono il centro X e il `top`.** L'anello è 8
+> più grande e sporge **solo in basso** (centro Y a 44 contro 40). Chi lo modella «centrato
+> sull'icona» sbaglia di 4px in verticale — e chi, come me, guarda il render senza misurare,
+> non se ne accorge in nessuno dei due sensi.
+
+> **Un allineamento sbagliato in un auto-layout si vede solo quando il figlio è più stretto
+> della colonna.** `MIN` invece di `CENTER` era già lì e non produceva nessun sintomo finché
+> la taglia `default` (badge 64 in colonna 80) non l'ha reso visibile. È la firma di un
+> difetto che nasce corretto per coincidenza: la variante grande lo maschera.
+
+> **E la lezione sul metodo: «verifica visiva» non vuol dire «guarda il render».** Avevo
+> confrontato ciò che stavo cercando (colore, underline) e accettato il resto. Il controllo
+> che mancava costa una riga — leggere `x`, `width` e il centro di ogni figlio e confrontarli
+> col kit — ed è quello che ha nominato il difetto in un colpo.
