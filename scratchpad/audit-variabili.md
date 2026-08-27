@@ -153,3 +153,53 @@ legano.
 - **coerenza dei nomi dei layer fra varianti sorelle** (la prova del multi-edit);
 - **grafo dei componenti**: tier, fan-in, annidamento verso l'alto;
 - **ricorrenze nelle pagine esempio** — le ricette candidate a diventare componenti con slot.
+
+---
+
+## Eseguito il 27/08: `.Personas` rimossa (decisione dell'utente)
+
+> *«Togliamo personas, lo rifaremo per bene in altro file.»*
+
+**399 variabili in meno: 1276 → 877**, e la collection passa da 9 a 8. Schema conservato in
+[`scratchpad/personas-schema.md`](personas-schema.md) — la **tassonomia**, non i valori: quelli
+erano dati di prototipazione per due persone e vanno riscelti, non recuperati (e restano nella
+cronologia versioni del file).
+
+### Le guardie, ri-eseguite immediatamente prima della `remove()`
+
+Non fidandosi del censimento di un'ora prima, dentro la stessa chiamata che cancella:
+
+- `hiddenFromPublishing === true` — **è la guardia che rende sicura la cancellazione su una
+  libreria pubblicata**: una collection privata non è esposta ai file consumatori, quindi
+  «zero consumatori qui» *è* zero consumatori. Senza quel flag mi sarei fermato;
+- `remote !== true`; esattamente **399** variabili; **zero alias entranti** da fuori; **zero
+  stili** che la usino; **zero pin di modo** su qualunque page. Ognuna solleva e la chiamata è
+  transazionale, quindi un solo controllo fallito avrebbe lasciato il file intatto.
+
+### Il cancello
+
+**200 frame su 200, `ok: true` su tutte e quattro le parti**, zero stantie, zero sbordi, e le
+quattro somme **identiche alla cifra**: `167 922,6424 · 130 124,0096 · 129 016,3335 ·
+128 567,4197` → **555 630,4052**, prima e dopo.
+
+### Due cose da dichiarare
+
+⚠ **Una variabile su 399 aveva un legame di nodo**, e non l'ho localizzata: trovarla avrebbe
+richiesto di ricamminare tutte le page. Era una STRING, quindi al più legava i `characters` di
+un TEXT — e se il testo fosse cambiato il cancello delle altezze l'avrebbe detto. **Residuo
+dichiarato**: da qualche parte può restare un legame a un id morto, invisibile alla resa. È la
+classe «deleted-but-still-bound», e si troverà al prossimo censimento che cerchi legami a id
+non più vivi.
+
+⚠ **La chiamata di verifica che cercava proprio quei legami è andata in timeout**: camminava
+«Pagine di esempio» per intero, che è la trappola già scritta. Va spezzata col taglio
+interlacciato come tutto il resto su quella page.
+
+### Perché va rifatta, e non solo spostata
+
+La tassonomia mostra due difetti d'impianto che un semplice trasloco si porterebbe dietro:
+**ogni campo esisteva due volte** (il valore e la sua `-label`, e le etichette non variano fra
+Anna e Salvatore — quindi non hanno ragione di stare in una collection per modo), e **lo stesso
+indirizzo era modellato sei volte** (`billing`, `domicile`, `residence`, `shipping`,
+`workplace`, `UP/favorite/address`). Da lì i 399. I campi *veri* per persona sono sull'ordine
+dei 120.

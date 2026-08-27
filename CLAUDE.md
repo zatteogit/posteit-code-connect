@@ -9701,3 +9701,106 @@ di 1px (un tratto `OUTSIDE` su una pillola di raggio 30 disegna un anello di
 raggio **31**), e la ricetta della superficie e' finalmente **unica** su pannelli,
 card, bottoni, chip e link. *Il numero giusto adesso viene dal meccanismo giusto*
 — fino a ieri quei 295 nodi rendevano bene per una ragione che non esiste piu'.
+
+## La fase architetturale, e i tre censimenti che la aprono (27/08)
+
+Direttiva in **`PIANO-ARCHITETTURA.md`** (22 sezioni + §23 sui letterali). Non è più
+riallineamento della resa: è riordino del sistema — variant contro variabile, tassonomia,
+naming, slot, pulizia del debito. La gerarchia in caso di conflitto: **(1) non alterare la resa
+validata, (2) il kit resta sorgente di verità, (3) ergonomia Figma, (4) migliorare davvero, non
+conservare per inerzia.** *Audace sull'architettura, prudente sulla resa.*
+
+### Gli assi: `tools/gate/censimento_assi.js`, e la domanda che decide il portatore
+
+Per ogni component set, asse per asse: **tenendo fissi tutti gli altri assi, questo asse cambia
+la STRUTTURA?** Se no ed è deciso dal *contesto* (breakpoint, tema) → variabile per modo. Se no
+ma è deciso *per istanza* (`Size`, `State`, `Type`) → **la variant resta l'unico portatore**,
+perché una variabile Figma non si sceglie per istanza. Se sì → variant giustificata.
+
+Esito su **195 set di 10 page**: gli assi `breakpoint` sono **quasi tutti giustificati** — su
+~45, **tre soli** sono strutturalmente invarianti (`wizard/default`, `.atoms/carousel-b-item`,
+`abstract/search`) più quattro parziali. *Il numero che sposta la stima non è 45, è 3.* E **23
+set hanno una firma strutturale sola su 86 varianti**: è una misura di **coerenza**, non una
+lista di collassi.
+
+> ⚠ **La prima firma includeva il NOME DELLA RADICE**, che in una variante porta gli assi
+> (`Size=default, Type=primary, …`): ogni variante risultava unica **per costruzione** e il
+> censimento assolveva qualunque file gli si desse. Si tiene la radice e se ne sostituisce il
+> **nome** con `(ROOT)` — scartarla del tutto è l'errore opposto, già pagato il 27/08.
+
+### Le variabili: i tre carrier, e la popolazione legittima
+
+Alias fra variabili · stili · legami di nodo, su tutto il file. I legami di nodo si raccolgono
+come **bitmap sull'indice ordinato degli id** — 320 caratteri per page invece di 32 kb, con
+guardia sulla lunghezza. «Pagine di esempio» va in timeout se camminata intera: taglio
+interlacciato 4+4+4+3 su 15 figli.
+
+> **I salti di tier passano da 78 a 15 escludendo Foundations**, che i primitivi li documenta di
+> mestiere. *Prima di chiamare difetto una regolarità, cerca la popolazione legittima che
+> condivide quella struttura* — qui era un'intera page, e senza escluderla il rapporto avrebbe
+> ordinato di ricablare 63 campioni corretti. Dei 15: **dieci** hanno un semantico (ma con più
+> candidati — `spacing/1` ne ha sette — quindi la scelta è di **ruolo** e non è automatizzabile),
+> quattro sono i gradienti già dichiarati fuori dalle fondamenta, uno è un buco vero.
+
+⚠ **26 rampe `utility/spacing/*` su 33 non hanno un solo legame.** Non è inventario morto: il
+kit quelle utility le usa 2799 volte. È **cablaggio non finito**, e le due letture dello stesso
+zero — «togliamola» contro «colleghiamola» — si distinguono **solo guardando il kit**.
+
+### I letterali: 6010, e sono tre popolazioni
+
+`tools/gate/censimento_letterali.js`, coi sette predicati e la ragione di ognuno in testa.
+Spaziatura 2646 · colore 1118 · raggio 788 · morsetto 636 · stroke 558 · tipografia 264.
+
+> ⚠ **Il predicato v1 sovracontava di quattro volte in due modi**: contava i quattro angoli e i
+> quattro lati come quattro letterali invece di uno **per nodo**, e **scendeva dentro le
+> istanze** — su 7746 nodi di Section **5742 stanno dentro un'istanza**, quindi tre quarti del
+> conteggio non era di quella page. *Il contenuto di un'istanza si censisce dove vive il suo
+> main*; fa eccezione lo SLOT, che è autorato sul posto.
+
+⚠ E **non si confronta con i numeri dell'08/08** (2162 spaziature su Section contro 638): non è
+il file migliorato, è il predicato che è un altro.
+
+**Il colore si divide in tre, e solo un terzo è un difetto del design system**: quelli che il
+token ce l'hanno già (nero puro compreso — chiuso tre volte sulle 200 bande, **mai sulle page di
+libreria**, dove ce ne sono 247); **l'arredo di Figma e il materiale incollato** (`9747ff` coi
+suoi `ddd5fb`/`f7f5ff`/`7a5af8`/`8a38f5`, `d9d9d9` che è il fill di default di un rettangolo,
+`4b5563` che è Tailwind gray-600 — **nessuno di questi deve avere un token**); e i buchi veri.
+
+> **Il 55 % dei letterali di colore e il 76 % di quelli tipografici stanno su materiale
+> SCIOLTO**, cioè l'arredo delle page. Il 26/08 Foundations è passata da 1154 TEXT senza stile a
+> 172 costruendo la corsia `.doc/*`; **le altre nove page non hanno mai avuto quel giro**. Fino a
+> che il cartiglio è letterale, ogni censimento di colore sulle page di libreria è dominato dalla
+> mobilia.
+
+### I due colori senza token, e uno dei due non era un buco
+
+- **`ff0000`** — due ELLIPSE `icon-alert` nell'header, **9,6 × 9,6** = `0.6rem` esatti. Il kit lo
+  scrive `background-color: red` (`core.css:7935`), **la parola chiave CSS**: unica occorrenza in
+  tutto `core.css`, ed è la ragione per cui nessuna ricerca per esadecimale lo trovava. Creati
+  `color/red/notification` — **fuori dalla rampa e nominato per ruolo**, col precedente
+  `color/orange/focus` che sta lì per la stessa ragione — e il semantico che lo aliasa, con
+  scritto che **il bordo del pallino non gli appartiene**: lo dà il contesto (`#eedc00` in
+  navbar, `#f2f8ff` in fedbar).
+- **`047b42`** — non era un buco, era **un valore sbagliato**: il verde di successo del kit è
+  `#006d36` (dieci occorrenze, tre come `fill:` su SVG) e Figma ce l'aveva già. Legati a
+  `color/feedback/icon/success`. ⚠ Questa **cambia il colore reso**.
+
+> **La stessa lista conteneva un buco e un difetto, e li distingue solo la ricerca kit-side.** Il
+> controllo che rende leggibile un «non c'è» è il **positivo**: `#1a1c1e` compare **61 volte** in
+> `core.css`, quindi la grep funziona e l'assenza è una prova, non un selettore rotto.
+
+### `.Personas` rimossa (decisione dell'utente, 27/08)
+
+**399 variabili, 1276 → 877.** Era privata (`hiddenFromPublishing: true`), zero alias entranti,
+zero stili, zero pin di modo, **una sola** variabile legata a un nodo. Schema in
+`scratchpad/personas-schema.md`; va rifatta in un altro file, e non traslocata — ogni campo
+esisteva due volte (valore e `-label`, e le etichette non variano fra i due modi) e lo stesso
+indirizzo era modellato **sei volte**.
+
+> **Su una libreria pubblicata la guardia che autorizza una cancellazione è
+> `hiddenFromPublishing`**, non il conteggio dei consumatori: solo per una collection privata
+> «zero consumatori in questo file» *è* zero consumatori.
+
+⚠ **Trappola API nuova**: `node.layoutGrids` **solleva** su un nodo SECTION invece di rispondere
+`undefined`, e con lui ogni campo che quel tipo non ha. Ogni lettura di censimento passa da un
+`get(n,p)` con try/catch.
