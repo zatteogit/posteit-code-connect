@@ -9595,3 +9595,109 @@ Figma 149 · **150,19** · 149.
 > **Quando la misura dice che il difetto è del kit, la decisione torna a chi possiede il
 > sistema.** Allinearlo sarebbe una scelta *contro* il kit: si riporta il numero e si chiede,
 > non si corregge d'ufficio.
+
+## La conversione all'auto-layout «CSS Flexbox» (27/08) — `scratchpad/conversione-flexbox.md`
+
+L'utente ha convertito page per page dall'interfaccia; io ho fotografato prima,
+misurato dopo e riparato. **Esito: 295 `wrap` portati alla ricetta, censimento
+finale a zero su tutte e 18 le page, 200 bande su 200 al baseline** (somma
+555.630,4053 contro 555.630,4052).
+
+- **Il Plugin API non espone nessuna proprieta' di versione dell'auto-layout** —
+  131 chiavi di un frame scaricate, nove nomi plausibili provati, tutti *«no such
+  property»*. Non si converte via script e **non si legge nemmeno quali frame
+  siano gia' convertiti**: la conversione e' dell'interfaccia.
+- **Che cosa cambia: un tratto `OUTSIDE` con `strokesIncludedInLayout: false`
+  PRIMA occupava scatola, ora no.** E' corretto lato CSS (un tratto esterno e' un
+  `outline`); a poggiare sul vecchio motore era il file. Prova controllata:
+  `OUTSIDE/false` → 128×50, `INSIDE/true` → **130×52**, il valore del kit.
+  La ricetta della superficie gia' scritta qui — *`INSIDE` +
+  `strokesIncludedInLayout: true` **e'** il `border-box`* — e' anche l'unica
+  fedele, e 295 nodi non la seguivano.
+- ⚠ **`OUTSIDE` + `incl: true` NON occupa** (misurato su Overlay: il frame
+  huggava 50 e dava 50, ora hugga 52 e da' 52). Il flag conta solo per `INSIDE`
+  e `CENTER`: **non c'e' un gemello speculare dal lato esterno.**
+- **Il conto per page non misura la sua complessita', misura quanti suoi nodi
+  dipingevano un bordo con la ricetta sbagliata**: Action 196 (i bottoni non
+  erano mai stati portati alla ricetta), Navigation 43, Feedback 21, Overlay 12,
+  Card 11, Containment 8 (immune: gli 88 pannelli erano gia' a posto dall'08/08),
+  Data display 4. Input, Section, Layout, Asset: niente da convertire.
+- **Le celle di tabella restano `INSIDE` + `incl: false` di proposito** —
+  `border-collapse` e' asimmetrico, con `true` la cella perde mezzo pixel e
+  l'intestazione va a capo (lezione di `approfondimento`). Il predicato del
+  censimento cerca **`OUTSIDE`**, e va tenuto stretto: allargarlo a «tutti i
+  tratti non inclusi» prenderebbe quelle 38 celle.
+- **Gli unici due superstiti del censimento finale sono giusti**: stanno nella
+  sezione **Focus** di Foundations e sono i campioni dell'anello di fuoco, dove
+  `OUTSIDE`/non-incluso *e'* la semantica di un `outline`.
+
+### La riconciliazione, e le tre leve (due sono trappole)
+
+Corretta una main, le istanze prendono il valore nuovo nei **campi** e non nella
+**scatola**, e **nessuna lettura la smuove**: serve una scrittura di
+perturbazione. Misurato su `a04 — xs`: per id, senza camminata, 2115; dopo la
+perturbazione **2117**, il kit.
+
+> ⚠ **Dentro un'istanza, due scritture consecutive sulla stessa proprieta' non
+> sono garantite: la prima passa, la seconda cade in silenzio, e la rilettura
+> nella stessa call CONFERMA il valore che non e' stato scritto.** Le tre leve
+> provate, e il loro esito:
+> - `primaryAxisSizingMode` `AUTO→FIXED→AUTO`: **lascia il nodo `FIXED`
+>   all'altezza catturata a meta' assestamento**. Costo: `picture-wrap` a 359,03
+>   dove il kit dice 187,99 (+171 a pagina, ×3 su `landing`) e `Content` a 24 con
+>   dentro un TEXT da 48 (−24, la seconda riga sparisce). Cioe' il rimedio
+>   produceva **l'alibi che doveva togliere, in tutte e due le direzioni**.
+> - `visible` `false→true`: **lascia il nodo spento**. Un bottone spento su
+>   `scheda-default — lg` e' costato −2 a pagina e una diagnosi sbagliata (sotto).
+> - `itemSpacing` **+0,01 e ritorno**: l'unica che regge — ~22.000 tocchi, **0
+>   residui**. E non per fortuna: e' l'unica il cui valore di ritorno e' **un
+>   numero rileggibile e confrontabile**, mentre `FIXED`/`AUTO` e `true`/`false`
+>   si rileggono stantii. *Se una leva di perturbazione non ha una verifica
+>   leggibile, non e' una leva: e' una scommessa.*
+> ⚠ E si **saltano i nodi col gap legato a una variabile**: scrivere `itemSpacing`
+> su un frame dentro un'istanza **cancella il legame** (verificato). Dove serve
+> comunque: salva l'id → perturba → `setBoundVariable('itemSpacing', variabile)`.
+
+Strumenti: `tools/gate/riconcilia_geometria.js` (la leva, a taglio interlacciato),
+`tools/gate/dump_geometria_nodi.js` + `confronta_geometria.py` (la fotografia
+nodo per nodo, in `scratchpad/ciclo-schermate/geometria/` — cartella **tracciata**,
+perche' un undo che muore col container non e' un undo).
+
+### Tre regole di misura pagate in questo giro
+
+> **Le 200 altezze non bastano per un cambio di motore.** E' la lezione piu'
+> ripetuta del repo — *un contenitore congelato al totale giusto e' l'alibi
+> perfetto* — e un cambio di motore rompe esattamente li': **dentro, a totale
+> invariato**. Serve la fotografia **nodo per nodo** (scatola relativa al frame,
+> ridotta a `n · Σw · Σh · FNV-1a`).
+
+> **Dopo aver corretto una main, la verifica va fatta in una chiamata SUCCESSIVA
+> a quella che ripara.** Su `vol-01` il fix sembrava non essere arrivato — la
+> riconciliazione dava `0 mossi` e il nodo leggeva 34 — e una chiamata dopo lo
+> stesso nodo leggeva 36 e le due bande erano al baseline **senza che avessi
+> scritto niente**.
+
+> **Il diff fra due bande che il kit dichiara UGUALI e' il rilevatore piu'
+> economico che ci sia.** `vol-01 md` e `lg` valgono entrambe 1713,9063:
+> camminandole in parallelo con lo stesso percorso di indici, il colpevole
+> (`button/default` a 34 contro 36) e' uscito alla profondita' 4 di `panel-body`,
+> senza confrontare niente col kit.
+
+> ⚠ **`figma.skipInvisibleInstanceChildren` vale `true` per DEFAULT in questo
+> runtime, non `false` come dice la documentazione.** Costo reale: il censimento
+> della geometria non setta il flag, quindi un sottoalbero spento **spariva dal
+> conteggio** e la firma diceva «quattro nodi in meno» — cioe' *cancellati*, che
+> e' una diagnosi diversa e manda a cercare un'altra cosa. Erano invisibili, e li
+> avevo spenti io con la leva `visible`. *Una prima diagnosi puo' essere giusta
+> nella conclusione («non e' la conversione») e sbagliata nella causa, e la
+> seconda meta' e' quella che decide dove vai a cercare.*
+
+### Che cosa e' migliorato, e che cosa no
+
+**Le misure non sono migliorate: sono tornate dov'erano** — il baseline era gia'
+il valore del kit. **A migliorare e' il modello**: il fondo ora arriva sotto il
+bordo come in CSS (`background-clip: border-box`), il raggio non e' piu' gonfiato
+di 1px (un tratto `OUTSIDE` su una pillola di raggio 30 disegna un anello di
+raggio **31**), e la ricetta della superficie e' finalmente **unica** su pannelli,
+card, bottoni, chip e link. *Il numero giusto adesso viene dal meccanismo giusto*
+— fino a ieri quei 295 nodi rendevano bene per una ragione che non esiste piu'.

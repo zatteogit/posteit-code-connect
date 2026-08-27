@@ -32,6 +32,16 @@
 //
 // ⚠ Il taglio interlacciato e' obbligatorio: la camminata completa dei 200
 // frame non sta in una sola chiamata (~210k nodi).
+//
+// ⚠ E LA FOTOGRAFIA NON VEDE CIO' CHE E' SPENTO.
+// `figma.skipInvisibleInstanceChildren` vale **true per default in questo
+// runtime** (non `false` come dice la documentazione), quindi un sottoalbero
+// `visible: false` dentro un'istanza sparisce dal conteggio. Costo reale, 27/08:
+// un `wrap` spento per sbaglio su `scheda-default — lg` ha fatto dire alla firma
+// «quattro nodi in meno», cioe' CANCELLATI — una diagnosi diversa, che manda a
+// cercare un'altra cosa. Se il confronto riporta un Δn negativo, il primo
+// controllo e' rifare la camminata con `figma.skipInvisibleInstanceChildren =
+// false`: se i nodi ricompaiono, non sono spariti, sono spenti.
 
 const PARTE = 0, PARTI = 4, ATTESI = 200;
 const DETTAGLIO = null;   // metti il nome di un frame per averne le righe
