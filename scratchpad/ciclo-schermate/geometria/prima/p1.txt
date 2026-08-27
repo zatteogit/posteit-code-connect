@@ -1,0 +1,50 @@
+assistenza-home — sm	577	159899.55	82326.36	3d3b6415
+assistenza-chiamaci — sm	381	135730.74	57916.96	6a5b4301
+assistenza-recupero-credenziali — sm	180	52057.74	15596.93	edc51232
+cerca — sm	263	78628.34	32342.06	f1a166b0
+cerca-mappa — sm	216	61437.66	17771.99	cd34ea0f
+cerca-mappa-risultati — sm	265	67723.05	23984.31	202fcb7c
+cerca-risultati — sm	374	116681.7	46228.75	79bbf56b
+cerca-risultati-luoghi — sm	262	92285.38	28368.33	37215f38
+cerca-spedizioni — sm	608	160157.59	82028.72	63497f94
+gamma · Gamma prodotto — sm	629	173141.46	79842.3	f6f3ba
+appuntamenti-home — sm	237	69383.43	26622.17	c259911a
+home · Homepage — sm	758	222120.59	123754.69	aebf1e2
+banner · Homepage con banner — sm	115	37036.37	19066.22	93cd4976
+menu · Menu (drilldown aperto) — sm	290	89851.2	31021.19	dd5818e
+hub-indice — sm	197	64582.74	36397.46	3c7231e1
+hub-scheda — sm	217	87151.25	48519.81	da0b4d28
+landing — sm	1278	242795.65	154425.44	15d55f39
+premium — sm	1309	257983.15	157136.96	2fe2e649
+posteid — sm	224	65227.2	23091.64	7533d693
+milano-cortina — sm	177	49609.31	23753.63	9016eff1
+index · MyPoste (area clienti) — sm	755	192801.87	82593.24	fed826c9
+profilo · Il tuo profilo — sm	243	71861.15	30751.76	a2db5380
+bacheca · Bacheca — sm	241	55794.53	17840.19	1d8beac9
+bacheca-messaggio · Messaggio — sm	175	57967.44	30422.07	43f8ab39
+bpol/conti · Conti — sm	594	139256.3	48296.86	34aad16a
+bpol/carte · Carte — sm	619	135951.44	53195.16	34f4240d
+brand · Pagina Brand — sm	748	215003.92	119057.56	4e75759f
+a01 · Concept A (Elenco) — sm	254	87302.22	26652.93	8cf563d4
+a02 · Concept A (Elenco, no prezzo) — sm	511	126753.42	50893.82	6504a818
+a05 · Concept A (Boxed) — sm	221	82556.83	24743.69	13741bd9
+a03 · Concept A (Tabella) — sm	235	85197.48	26271.07	a914cb2c
+a04 · Concept A (Base) — sm	209	80204.86	23101.69	2cd6a5b7
+a06 · Concept A (Promo) — sm	256	87532.22	27268.93	2f17172
+b01 · Concept B (Elenco) — sm	269	84968.08	29417.31	11b5acf
+b02 · Concept B (Elenco, no prezzo) — sm	258	82904.5	29002.93	1d7ffd02
+b04 · Concept B (Boxed) — sm	229	79590.07	26791.69	6b93c003
+b03 · Concept B (Tabella) — sm	243	82230.72	28123.07	87fa3a93
+b05 · Concept B (Base) — sm	206	77338.04	22725.69	94fad3ed
+scheda-default · Scheda prodotto — sm	2560	548409.53	281873.14	5cc9d39b
+approfondimento · Approfondimento — sm	208	86719.5	41772.45	50e1f962
+documentale · Documentale — sm	230	80581.58	31114.39	aecc0085
+glossario · Glossario — sm	261	66079.88	35702.04	146cc15c
+login — sm	227	55071.92	33478.14	6524e335
+serv-online-pagamenti — sm	399	119090.9	61448.79	8cd6b18
+serv-online-spedizioni — sm	399	123900.9	65106.6	182fe34c
+form-01 · Form Funnel — sm	230	81737.54	29577.15	898ce24e
+form-privacy · Form Funnel (privacy) — sm	233	77488.52	37414.29	2faf2e8d
+form-02 · Form Base — sm	110	44142.33	12937.69	4353b330
+form-esito-01 · Form Esito — sm	121	26063.65	11040.9	ea25d49a
+vol-01 · Vol Accordion — sm	218	68627.94	26606.8	20a1ffbe
