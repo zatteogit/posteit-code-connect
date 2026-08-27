@@ -419,3 +419,56 @@ Sarebbe la **famiglia parallela** che questo file scarta per una ragione economi
 *«con N famiglie ogni fix dal kit si paga N volte»*. Un `button/…/expand` andrebbe tenuto
 allineato a mano su colori, stati, ripple, focus ring e ogni futura correzione del bottone —
 e non risolverebbe niente che l'asse non risolva, visto che la matrice è a posto.
+
+### 6. Le varianti nuove non si vedevano — ed era un ritaglio, due tier più su (27/08)
+
+Rilievo dell'utente: *«forse non le vedo le varianti perché clippate dal contenitore?»*. Sì, e
+la catena aveva **due** anelli, entrambi introdotti dalla mia costruzione dell'asse.
+
+**Primo anello — la cella della griglia.** I due set sono `layoutMode: 'GRID'`, 4 righe × 4
+colonne, una variante per cella. `clone()` + `appendChild()` copia anche
+`gridRowAnchorIndex`/`gridColumnAnchorIndex`: i 16 cloni sono finiti **nella stessa cella
+della sorgente**, sovrapposti al pixel. Il conto delle celle uniche era 16 su 32 figli, e
+nessuna delle mie verifiche lo guardava — erano tutte strutturali (numero di varianti,
+riferimenti di property, sizing del `wrap`) o rese attraverso le istanze di pagina.
+
+Rimedio: `gridRowCount = 8` (previo `resize` in altezza, perché le righe sono `FLEX 1` e in
+una scatola `FIXED` otto righe si stringerebbero a 26px), poi
+`figlio.setGridChildPosition(riga + 4, colonna)` — le `=false` restano nelle righe 0-3, le
+`=true` vanno nelle 4-7, stessa colonna. Dopo: 32 celle uniche, zero sovrapposizioni
+geometriche fra fratelli, zero nodi fuori dai bordi.
+
+| | `button/default/on-light` | `button/text/default` |
+|---|---|---|
+| scatola | 675 × 363 → **675 × 670** | 674 × 363 → **674 × 670** |
+| griglia | 4×4 → **8×4** | 4×4 → **8×4** |
+| celle uniche | 16 → **32** | 16 → **32** |
+
+**Secondo anello — il contenitore che ritaglia.** Sistemata la griglia, `on-light` continuava
+a rendere **427** invece di 670, con 8 varianti a `absoluteRenderBounds === null`. Non era un
+valore: quelle 8 avevano ogni campo identico ai gemelli `=false` che rendevano, e
+`hover, FW=true`, di forma identica, rendeva. Il numero lo ha detto: il set sta a `y = 564`,
+`564 + 427 = 991`, ed è **esattamente il fondo dell'antenato `corpo`**, che ha
+`clipsContent: true`, è `HORIZONTAL`, e aveva `counterAxisSizingMode: 'FIXED'` a **491**
+mentre il suo contenuto era già a **774**. Portato ad `AUTO`, `corpo` è passato a 798 e il set
+rende 670 con tutte e 32 le varianti visibili.
+
+`button/text/default` non aveva il difetto perché il suo `corpo` era già capiente — cioè la
+stessa modifica ha prodotto due esiti opposti su due set gemelli, e il discriminante non stava
+nei set.
+
+**Gate d'igiene, che la crescita aveva sporcato.** Sulla page `Action` due sezioni sbordavano:
+`Buttons` a **−558** (di cui 307 aggiunti da me) e `Links` a **−64**, preesistente. Portate
+all'altezza del contenuto con `resizeWithoutConstraints`. Dopo: tre sezioni a `y = 0`, fila
+unica, gutter **76** uniforme (la convenzione di questa page, non gli 80 di Foundations),
+margini `[0,0,0,0]` su tutte e tre, zero sovrapposizioni, zero materiale sciolto.
+
+**Cancello**: 200 frame su 200, quattro parti `ok: true`, zero stantie, zero sbordi, e le
+quattro parti del dump **identiche riga per riga** a quelle in repo — checksum
+**555.590,4052** prima e dopo. Aggiungere un asse a due delle famiglie più usate del file non
+ha mosso un pixel.
+
+⚠ E le due righe anomale dell'ultimo giro — `cerca-spedizioni — lg` a 100 e
+`index · MyPoste — md` a 630 — sono rientrate da sole ai loro valori (4425,55 e 4280,64) senza
+che nessuno abbia toccato quei frame. Erano un fotogramma di un file che qualcun altro stava
+scrivendo: la scelta di **non** scriverle nella base era quella giusta.

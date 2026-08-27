@@ -1,5 +1,46 @@
 # Passaggio di consegne
 
+## Stato al 27/08 (terzo giro) — le varianti nuove erano invisibili, ed erano due ritagli
+
+Rilievo dell'utente: *«forse non le vedo le varianti perche' clippate dal contenitore?»*.
+Vero, e con **due** anelli, tutti e due introdotti dalla costruzione dell'asse
+`Full Width At Xs` del giro precedente.
+
+1. **La cella della griglia.** I due set sono `layoutMode: 'GRID'` 4x4, una variante per
+   cella; `clone()` copia `gridRowAnchorIndex`/`gridColumnAnchorIndex`, quindi i 16 cloni
+   sono finiti **nella stessa cella della sorgente**, sovrapposti al pixel. Estesa la
+   griglia a **8x4** (`gridRowCount = 8` dopo il `resize` in altezza, perche' le righe sono
+   `FLEX 1`) e riposizionati con `figlio.setGridChildPosition(riga + 4, colonna)`: le
+   `=false` nelle righe 0-3, le `=true` nelle 4-7. Scatola **363 -> 670** su entrambi.
+2. **Il contenitore che ritaglia.** `on-light` rendeva ancora **427** con 8 varianti a
+   `absoluteRenderBounds === null`. Il numero lo dice: il set sta a `y = 564` e
+   `564 + 427 = 991`, il fondo esatto dell'antenato **`corpo`** — `clipsContent: true`,
+   `HORIZONTAL`, altezza (counter) `FIXED` a **491** con contenuto a **774**. Portato ad
+   `AUTO` -> 798, e il set rende 670 con tutte e 32 le varianti visibili.
+
+**Gate d'igiene**, sporcato dalla crescita di 307px per set: sulla page `Action` `Buttons`
+sbordava di **-558** (307 di questo giro, 251 preesistenti) e `Links` di **-64**,
+preesistente. Portate all'altezza del contenuto: tre sezioni a `y = 0`, gutter **76**
+uniforme (la convenzione di `Action`), margini `[0,0,0,0]` su tutte e tre.
+
+**Cancello: 200/200 frame, quattro parti `ok: true`, zero stantie, zero sbordi, e le quattro
+parti del dump IDENTICHE riga per riga a quelle in repo** — checksum **555.590,4052** prima
+e dopo. Diario: `scratchpad/schermata-form-privacy.md` §6.
+
+⚠ **Le due righe anomale del giro precedente si sono smentite da sole**:
+`cerca-spedizioni — lg` (100) e `index · MyPoste — md` (630) sono rientrate a **4425,55** e
+**4280,64** senza che nessuno abbia toccato quei frame. Erano un fotogramma di un file che un
+altro autore stava scrivendo, e non scriverle nella base era la scelta giusta. **La domanda
+all'utente su quei due frame non serve piu'.**
+
+### Il prossimo lavoro (invariato)
+
+1. Le 4 `✅⚠` rimaste: `scheda-default`, `landing`, `premium`, `brand` — gate ereditato, non
+   eseguito.
+2. Le 20 `⬜`, nell'ordine per grappolo. ⚠ `form-01`, `form-02` e `vol-01` hanno gia' preso
+   la correzione dei bottoni ma devono comunque il **proprio** gate.
+3. Le due voci aperte e misurate su `profilo` e `assistenza-home`.
+
 ## Stato al 27/08 (secondo giro) — `form-privacy` col cancello visivo ESEGUITO
 
 La prima delle cinque `✅⚠` e' chiusa davvero. Sigma era e resta **0**, e il gate ha trovato

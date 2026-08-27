@@ -9180,3 +9180,55 @@ risolverebbe niente che l'asse non risolva.
 > schermate scorrelate: quei due valori **non sono stati scritti nella base**, e i frame non
 > sono stati toccati. *Un censimento su un file che qualcun altro sta scrivendo non è un
 > censimento* — e la prova che discrimina è quali righe NON si sono mosse.
+
+## `clone()` in una griglia eredita la CELLA, e il ritaglio sta due tier più su (27/08)
+
+Rilievo dell'utente: *«forse non le vedo le varianti perché clippate dal contenitore?»* — e
+aveva ragione sul meccanismo prima che io avessi guardato. Dettaglio in
+[`scratchpad/schermata-form-privacy.md`](scratchpad/schermata-form-privacy.md) §6. Cancello:
+**200 frame su 200, le quattro parti del dump identiche riga per riga a quelle in repo,
+checksum 555.590,4052** — aggiungere un asse a due delle famiglie più usate del file non ha
+mosso un pixel.
+
+> **I set di questo file sono `layoutMode: 'GRID'`, e `clone()` copia
+> `gridRowAnchorIndex`/`gridColumnAnchorIndex`.** I 16 cloni sono finiti nella **stessa cella**
+> della sorgente, sovrapposti al pixel: invisibili, e senza che niente fallisse. Tutte le mie
+> verifiche erano strutturali — 32 varianti, riferimenti di property 59/59 e 51/51, sizing del
+> `wrap` — o rese **attraverso le istanze di pagina**, che risolvono una variante alla volta e
+> quindi non vedono mai la tavola. *Un censimento che interroga il componente non guarda il
+> canvas, e la sovrapposizione è una proprietà del canvas.* Il rilevatore costa una riga:
+> celle uniche contro numero di figli.
+
+> **La griglia si estende in due passi, e l'ordine conta.** `gridRowSizes` è vincolato a
+> `gridRowCount` (*«Grid track sizes must be the same length as the grid row count»*), quindi
+> si alza prima il conteggio; e siccome le righe sono `FLEX 1` dentro una scatola `FIXED`, va
+> fatto il `resize` in altezza **prima**, altrimenti otto righe si stringono nello spazio di
+> quattro. E `setGridChildPosition(riga, colonna)` è un metodo del **FIGLIO**: chiamarlo sul
+> set con il figlio come primo argomento dà *«Property "rowIndex" failed validation: Expected
+> number, received object»*, che è l'errore che nomina la firma giusta.
+
+> **Un `absoluteRenderBounds === null` su un nodo `visible: true` coi campi identici al
+> gemello che rende non è un valore sbagliato: è un ritaglio, e il numero dice dove.** Otto
+> varianti non rendevano e il set si fermava a 427 su 670. `564 + 427 = 991`, cioè **il fondo
+> esatto dell'antenato `corpo`** — `clipsContent: true`, `HORIZONTAL`, con l'altezza (il
+> **counter**) `FIXED` a 491 mentre il contenuto era a 774. Né il round-trip del `resize` né il
+> toggle di `visible` lo sciolgono, perché non era geometria stantia: era un contenitore che
+> dichiarava meno dei suoi figli. *Prima di dare la colpa al ricalcolo, cerca l'antenato che
+> ritaglia e confronta la sua altezza col naturale dei figli — e su un frame orizzontale
+> l'asse da guardare è il counter.*
+
+> **La stessa modifica ha prodotto due esiti opposti su due set gemelli, e il discriminante non
+> stava nei set.** `button/text/default` non aveva il difetto perché il suo `corpo` era già
+> abbastanza alto per altre ragioni. Correggere solo il set che si vede rotto avrebbe lasciato
+> in piedi la causa, pronta a mordere al prossimo componente che cresce in quella colonna.
+
+> ⚠ **E il gate d'igiene va rieseguito subito, perché la crescita lo sporca.** I due set sono
+> cresciuti di 307px ciascuno e sulla page `Action` due sezioni sbordavano: `Buttons` a −558
+> (307 miei, 251 preesistenti) e `Links` a −64, che non avevo causato io. La convenzione di
+> `Action` non è quella di Foundations: frame a filo, margini `[0,0,0,0]`, gutter **76**.
+
+> ⚠ **Le due righe anomale del giro precedente si sono smentite da sole.**
+> `cerca-spedizioni — lg` (100) e `index · MyPoste — md` (630) sono rientrate a 4425,55 e
+> 4280,64 senza che nessuno abbia toccato quei frame. Erano un fotogramma di un file che un
+> altro autore stava scrivendo, e la scelta di **non** scriverle nella base era quella giusta:
+> *una riga che non sai spiegare non si scrive nella base, si riporta.*
