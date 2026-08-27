@@ -9804,3 +9804,53 @@ indirizzo era modellato **sei volte**.
 ⚠ **Trappola API nuova**: `node.layoutGrids` **solleva** su un nodo SECTION invece di rispondere
 `undefined`, e con lui ogni campo che quel tipo non ha. Ogni lettura di censimento passa da un
 `get(n,p)` con try/catch.
+
+## La corsia della documentazione, e il tetto che risponde «niente» (27/08)
+
+Arredo delle page di libreria: **122 TEXT dei cartigli portati a stile** su 61 cartigli in
+quattro page (Card 23, Containment 26, Action 10, Section 2) — pill su `.doc/tag-bold`,
+titolo su `.doc/block-title`, creato per l'occasione insieme a
+`.Documentation::typography/size/15` e `text/block-title` = `#1a1c1e`. Censimento completo
+e decisioni aperte in
+[`scratchpad/arredo-documentazione.md`](scratchpad/arredo-documentazione.md).
+
+**Cancello**: le quattro parti del dump identiche **riga per riga** al baseline — non solo
+la somma ma l'**FNV** di ogni parte (`ccec9be` · `a7a84647` · `1fca469c` · `bbd1dd61`),
+totale 555 630,4052. *Su una passata che tocca solo l'arredo il cancello non può muoversi:
+è la prova più forte disponibile, e confrontare l'hash invece della somma la rende
+insensibile a due errori che si compensano.*
+
+> **Il tetto di profondità di una camminata è un filtro che non si dichiara — terza volta,
+> dopo `depth=6` del censimento Code Connect e `d>14` di `tile/field`.** La prima passata
+> cercava i cartigli con `d <= 3` e ha risposto `testateTrovate: 0` su tutte e quattro le
+> page: non un errore, un **no-op** che si legge come «non c'era niente da fare». Le testate
+> stanno a profondità **5** (page > SECTION > container > `blocco` > `Frame 1` > `testata`)
+> e **6** su un cartiglio di Section. Il confine giusto non è la profondità, è il **tipo**:
+> ci si ferma su `INSTANCE`, che è ciò che davvero separa l'arredo dal materiale.
+
+**Fatti dell'arredo da non ri-derivare** (censimento sui TEXT sciolti senza stile, esclusi
+istanze, componenti e set): Data display, Feedback, Input e Layout sono **a zero**;
+Foundations è al 96 %; **Asset ha 172 TEXT e nessuno stile**. Il `desc` del cartiglio è
+Regular 16/AUTO su tutte e tre le page e **il colore no** — `#000000` su Card e Containment
+(49 nodi), `#737373` su Action (9). Il titolo di page è **Bold 32 · 28 · 40** su tre page
+per lo stesso ruolo; il sottotitolo di sezione **16 su Action e 15 su Asset**; la didascalia
+di catalogo **12 per 122 schede e 14 per 34**. Section ha ancora **13 blocchi senza
+cartiglio**, col titolo come TEXT nudo Semi Bold 24 `#000000`.
+
+> **Il nero puro sta anche nei token della corsia doc, ed è il motivo per cui la passata si
+> ferma qui.** `text/default`, `text/faint`, `text/muted`, `text/on-swatch` e
+> `section/color/border/main` valgono tutti e cinque `#000000`: cinque **ruoli** su un
+> valore che nessuno ha scelto, accanto a `#1f1f1f`, `#333333`, `#595959`, `#1a1c1e` e
+> `#6e6e6e` senza una scala dichiarata. Legare l'arredo prima di aver deciso la scala
+> **cementa l'incoerenza**: un token creato adesso rende definitiva una differenza che
+> nessuno ha ancora scelto, e ogni censimento successivo la legge come voluta.
+
+> **E il colore «nuovo» non è per forza quello giusto.** La tentazione era portare i 49
+> `#000000` sul `#737373` che la generazione più recente (Action) usa: su `#f2f8ff`, il
+> fondo del cartiglio, `#737373` rende **4,39** — sotto il 4,5 che SC 1.4.3 chiede a un
+> testo da 16px, mentre `#1a1c1e` rende 16,0. *Fra due valori in disaccordo, il più recente
+> è un indizio di intenzione, non una prova di correttezza: la prova è la misura.*
+
+Pronta e **non eseguita** perché tocca la stessa scala: `_Status`
+(«UI LIBRARY - POSTE.IT», Bold 12 / lh 18 / `#0047bb`, 11 nodi su due page) è l'unica
+popolazione uniforme in ruolo, metrica e colore.
