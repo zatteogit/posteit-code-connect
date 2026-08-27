@@ -88,16 +88,31 @@ const BASE = ['color', 'backgroundColor', 'borderBottomWidth', 'borderBottomColo
   'textDecorationLine', 'opacity', 'zIndex', 'fontSize', 'lineHeight', 'transform', 'visibility']
 const STILI = [...new Set([...BASE, ...arg('stili', '').split(',').filter(Boolean)])]
 
-if (!PAGINA || !SEL.length) {
-  console.error("USO: --pagina=slug --sel='.classe' [--pseudo=::after] [--stili=...] [--larghezze=...]")
+// `--percorso=/pages/...`: misura una pagina che NON sta in `scratchpad/pagine.tsv`.
+// Quel file elenca le 50 pagine di PRODUZIONE, ed e' la base del ciclo per
+// schermata; ma la direttiva del 04/08 dice che «tutto cio' che il kit rende,
+// demo comprese, va in Figma nella forma corretta», e ci sono famiglie —
+// le chip `.switch/.lever`, `file-upload`, `Modal` — la cui unica resa sta su
+// una pagina di galleria. Senza questa opzione quelle famiglie non sono
+// misurabili con lo strumento, e chi le verifica ripiega sulla LETTURA del CSS:
+// che dice cosa e' POSSIBILE, non cosa il kit RENDE.
+const PERCORSO = arg('percorso', '')
+
+if ((!PAGINA && !PERCORSO) || !SEL.length) {
+  console.error("USO: --pagina=slug|--percorso=/pages/... --sel='.classe' [--pseudo=::after] [--stili=...] [--larghezze=...]")
   process.exit(2)
 }
 
-const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n')
-  .map(r => r.split('\t')).find(([n]) => n === PAGINA)
-if (!riga) throw new Error(`pagina «${PAGINA}» assente da scratchpad/pagine.tsv`)
-const slug = `__stati_${PAGINA.replace(/[^a-z0-9]/gi, '_')}.html`
-execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), riga[1], slug], { cwd: ROOT })
+let sorgente = PERCORSO
+if (!sorgente) {
+  const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n')
+    .map(r => r.split('\t')).find(([n]) => n === PAGINA)
+  if (!riga) throw new Error(`pagina «${PAGINA}» assente da scratchpad/pagine.tsv (per una demo usa --percorso=)`)
+  sorgente = riga[1]
+}
+const nome = PAGINA || sorgente.replace(/^.*\//, '').replace(/\.s?html$/, '')
+const slug = `__stati_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
+execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), sorgente, slug], { cwd: ROOT })
 
 const { chromium } = await import('playwright-core')
 const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
@@ -247,7 +262,7 @@ for (const L of LARG) {
 }
 await b.close(); srv.kill()
 
-const rapporto = { pagina: PAGINA, larghezze: LARG, controllo: esitoControllo, stili: STILI, pseudo: PSEUDO, su: SU || null, esito }
+const rapporto = { pagina: PAGINA || sorgente, larghezze: LARG, controllo: esitoControllo, stili: STILI, pseudo: PSEUDO, su: SU || null, esito }
 if (JSONOUT) writeFileSync(JSONOUT, JSON.stringify(rapporto, null, 1))
 console.log(JSON.stringify(rapporto, null, 1))
 

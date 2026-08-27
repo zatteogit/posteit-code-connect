@@ -220,3 +220,123 @@ valore del kit**. Il totale scende da 557 378,2825 a **555 600,8827**.
 > stantia che si scioglie, e va letto contro il KIT, non contro il baseline.** Un'ora prima
 > avevo riportato quelle quattro schermate come «derivate, causa da attribuire»: la causa
 > era che nessuno le aveva più ricalcolate. Il ciclo passa da **13 schermate aperte a 9**.
+
+---
+
+## 6. La passata visiva sulle famiglie con stati (27/08)
+
+Richiesta dell'utente: *«sì, lancia la passata visiva»*, dopo che quattro difetti di
+`.atom/carousel-servizio` — il cerchio di hover sfalsato di 8px, poi non concentrico —
+erano stati trovati **guardando**, non misurando. Il controllo proposto e approvato:
+*per ogni variante, centro e scatola di ogni figlio, confrontati fra le varianti dello
+stesso set*.
+
+**Perimetro**: 57 COMPONENT_SET con un asse che porta uno stato d'interazione vero o una
+property `Focus Ring`. ⚠ Il filtro largo (che accetta anche `default` come valore di
+stato) ne dà **72** e ci mette dentro `main-pills`, `Modal`, `Card/bg`: `default` non è
+uno stato, è il nome che quasi ogni asse dà al suo primo valore.
+
+**Cinque firme**: contenitore (proprietà di layout su cui una minoranza ≤30% dissente),
+assoluto (figli `ABSOLUTE` a `(x,y)` divergenti), centraggio, nero puro, stato vuoto
+(varianti che differiscono solo per l'asse di stato e hanno la stessa firma di render).
+
+### Esito: 4 difetti veri, e tre firme su cinque avevano un difetto DENTRO
+
+| famiglia | difetto | correzione |
+|---|---|---|
+| `toggle/single/checkbox-radio` | `wrap` **16** con dentro un segno da **18** su 2 varianti su 16 (`state=enabled, error=false, selected=false`) — il segno sborda di 1px per lato | wrap → 18 |
+| `toggle/single/checkbox-radio` | `text.gap` **0** su 1 variante su 16 (`radio, selected=true`), 4 sulle altre 15 | gap → 4 |
+| `Card/service` | 2 TEXT `h3.cards-text-heading` **`#000000` letterale** | legati a `color/neutral/10` |
+| `abstract/vol` | 4 TEXT del breadcrumb (`Arrow`, `Separator`) con un **legame d'istanza divergente** dal main | rilegati a `Theme/text` |
+| `text-field/text-field` | `state=default, feedback=valid, content=placeholder` con `input-text` a `paddingLeft 0` come il pattern `content=none`, contro gli 8 delle tre sorelle `content=placeholder` | padL → 8 (**0 consumatori**) |
+
+Cancello: **200/200**, zero monche, zero stantie, gli unici sbordamenti sono i quattro
+frame di `menu · Menu (drilldown aperto)`, già aperti. ⚠ La somma è **555.594,8827**
+contro i 555.600,8827 dell'ultima lettura di questa sessione: **−6 che non è mio** — la
+sola variante toccata con una superficie geometrica (`text-field valid/placeholder`) ha
+**zero istanze**, e le altre due scritture allargano in orizzontale, cioè possono solo
+far *crescere* un'altezza, mai calare. Un'altra sessione sta lavorando sulle schermate.
+
+### Le tre firme che avevano un difetto dentro — e ognuna stava per produrre una «correzione» su una famiglia sana
+
+> **Un rilevatore che scarta la RADICE dichiara identiche due varianti che differiscono
+> solo lì.** La firma «stato vuoto» faceva `firma(v).slice(1)` per non confrontare il
+> *nome* della variante (che porta l'asse, quindi differisce sempre) — e così buttava via
+> anche fill, stroke e raggio del nodo variante. Tre famiglie sono uscite «con lo stato
+> vuoto» ed erano **tutte e tre corrette al kit**: `.atom/slider-item` (pomello
+> `#0047BB` → `#ADB5BD`), `toggle/element/checkbox-radio` (`#E2E2E6`/`#C6C6C9` sul non
+> selezionato disabilitato) e `.atoms/carousel-b-item` (hover `#4270E4`, che il tema del
+> vendor impone con `!important` sopra lo stile inline del JS). La correzione è tenere la
+> radice e sostituirne il **nome** con `(ROOT)`. Rifatta così: **5 candidati, e il kit
+> dice che tutti e cinque sono giusti.**
+
+> **Il colore GREZZO di un fill legato non è quello che rende.** La firma «nero puro»
+> leggeva `n.fills[].color` e accusava **352 TEXT**: 348 erano legati a
+> `color/neutral/10`, che è un ALIAS e vale **#1A1C1E**. Il raw resta il valore che c'era
+> prima del legame, ed è aritmeticamente nero solo per caso. È il gemello esatto della
+> nota già scritta per gli effetti (*«`style.effects` legge i valori grezzi, non quelli
+> risolti»*), applicata ai fill. I neri veri erano **4**: 2 letterali su `Card/service` e
+> 2 legati a `color/neutral/0` — che è nero davvero, e ha già la sua voce aperta (1887
+> vettori d'icona).
+
+> **Un tratto con `opacity: 0` È il `border-color: transparent` del kit.** Filtrare su
+> `visible !== false` non basta: 24 `wrap` di `button/text/*` uscivano con un tratto
+> `#000000` o `#FFFFFF` e sono la resa giusta del bordo trasparente di `.btn-default`.
+> Che il colore sotto la trasparenza sia bianco su una famiglia e nero su un'altra è
+> cosmetico, e non si vede in nessun render.
+
+### La regola del focus ring, che spiega dodici «buchi» inesistenti
+
+Il ring manca su `State=enabled` in 4 varianti di `button/default/on-light`, 6 di
+`button/icon/on-light` e 1 ciascuna di `button/text/{default,on-concept}`. **Non è un
+buco: è il modello.** Il focus in Figma si compone come *variante + `Focus Ring`*, quindi
+il ring deve stare sulla variante **la cui vernice coincide con quella del focus**:
+
+| kit | focus rende come | variante che porta il ring |
+|---|---|---|
+| `.btn-primary` · `.btn-secondary` | hover | `hover` |
+| `.btn-default` **non** `.btn-xs` (misurato su b03: bordo `#1A1C1E` + outline) | hover | `hover` |
+| `.btn-xs.btn-default` (`core.css:10275-10285`: `:focus` → trasparente/trasparente) | enabled | `enabled` — e infatti ce l'ha |
+
+Verificato che `link/default` ce l'ha su tutte e sei perché lì il focus è uno stato a sé.
+
+### Quattro negativi provati, non assunti
+
+- **Una chip selezionata non fa hover.** `.switch input + span.lever:hover` e
+  `.switch input:checked + span.lever` hanno la **stessa specificità** (0,3,2) e vince
+  l'ordine di sorgente, che dà ragione a `:checked` (`core.css:5864` contro `:5856`).
+  Misurato dal DOM su `ui-elements-form`: sulla chip spunta l'hover dà **NESSUNA**
+  differenza, su quella non spunta ne dà quattro. Quindi `Selected=true` con
+  `enabled ≡ hover` è fedele, su tutte e due le famiglie di chip.
+- **Le chip non hanno il ring del kit.** Il focus va sull'`input` (13×13, `absolute`) e
+  disegna l'**outline di default dell'UA** — `auto 5px #101010`, offset −2 — non il
+  `3px #E47701` di `core.css:1367`. Modellarlo sarebbe inventare uno stato.
+- **`.btn-xs.btn-default:active` è identico a enabled** (`core.css:10275-10285` mette
+  `:active`, `.active`, `:hover`, `:focus` nella stessa regola a trasparente/trasparente;
+  solo `:hover` aggiunge la sottolineatura). Quindi `enabled ≡ pressed` su
+  `button/text/on-concept` a `Size=xs` è fedele.
+- **`.concept-b:not(.mode-dark) .btn-default`: hover e active rendono lo stesso**
+  (bordo `#1A1C1E`), quindi anche `hover ≡ pressed` a `Size=default` è fedele.
+
+### Segnalati e non toccati (chiedono una misura kit-side che è del ciclo per schermata)
+
+- `.building-blocks/table/row-bordered`: `Cell 1`/`Cell 2` con `paddingBottom` **25**
+  sulle 6 varianti `columns=2` e **24** sulle 24 restanti — è il pixel del
+  `border-collapse` già documentato su `approfondimento`, e va deciso per famiglia.
+- `text-field/search` `state=filled`: il bottone icona è `wrap 28×28` con padding 0 e il
+  glifo di **default** (`019a-plus-m`) dove i fratelli hanno `50×50`, padding 11 e
+  `025a-search-m`. È la trappola del «default della property» già pagata su `bacheca`.
+- `slider` `state=default, value=0`: `clipsContent` invertito su due nodi e
+  `progress indicator` a `x = −11` contro lo 0 delle altre tre varianti.
+- `simple/icon` (Card): `col` con `cornerRadius 8` sulle 4 varianti `CTA-on-title=true`.
+
+### Lo strumento
+
+`tools/gate/sonda_stati.mjs` accetta ora **`--percorso=/pages/...`**, per misurare una
+pagina che non sta in `scratchpad/pagine.tsv`. Quel file elenca le 50 di **produzione**,
+ed è la base del ciclo per schermata; ma la direttiva del 04/08 dice che *tutto ciò che il
+kit rende, demo comprese, va in Figma nella forma corretta*, e le chip `.switch/.lever`,
+`file-upload` e `Modal` rendono **solo** su una pagina di galleria. Senza l'opzione quelle
+famiglie non erano misurabili con lo strumento, e chi le verificava ripiegava sulla
+**lettura del CSS** — che dice cosa è possibile, non cosa il kit rende. Le due prove più
+forti di questo giro (la chip spunta che non fa hover, il ring UA) vengono da lì.

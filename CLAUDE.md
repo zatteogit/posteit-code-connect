@@ -6579,3 +6579,72 @@ Geometria del kit, misurata sul reso (`brand`, 1334) — da non ri-derivare:
 > confrontato ciò che stavo cercando (colore, underline) e accettato il resto. Il controllo
 > che mancava costa una riga — leggere `x`, `width` e il centro di ogni figlio e confrontarli
 > col kit — ed è quello che ha nominato il difetto in un colpo.
+
+## La passata visiva sulle famiglie con stati (27/08) — `scratchpad/copertura-stati.md` §6
+
+57 set con un asse di stato o `Focus Ring`, cinque firme (contenitore · assoluto ·
+centraggio · nero puro · stato vuoto). **4 difetti veri corretti** — e **tre firme su
+cinque avevano un difetto dentro**, ognuna delle quali stava per produrre una
+«correzione» su una famiglia sana. È il conto che conta: il rilevatore ha trovato più
+errori in sé stesso che nel file.
+
+> **Un rilevatore che scarta la RADICE dichiara identiche due varianti che differiscono
+> solo lì.** La firma «stato vuoto» faceva `firma(v).slice(1)` per non confrontare il
+> *nome* della variante — che porta l'asse, quindi differisce sempre — e buttava via con
+> quello anche fill, stroke e raggio del nodo variante. Sono uscite tre famiglie «con lo
+> stato vuoto», **tutte e tre corrette al kit**: `.atom/slider-item` (pomello `#0047BB` →
+> `#ADB5BD` sul disabilitato), `toggle/element/checkbox-radio` (`#E2E2E6`/`#C6C6C9` sul
+> non selezionato disabilitato, `core.css:5426-5440` e `:5519-5532`) e
+> `.atoms/carousel-b-item` (hover `#4270E4`). Si ripara tenendo la radice e sostituendone
+> il **nome** con `(ROOT)`. Rifatta così: 5 candidati, e il kit dice che tutti e cinque
+> sono giusti — **zero stati vuoti in tutto il file**.
+
+> **Il colore GREZZO di un fill legato non è quello che rende.** La firma «nero puro»
+> leggeva `n.fills[].color` e accusava **352 TEXT**: 348 erano legati a
+> `color/neutral/10`, che è un ALIAS e vale **#1A1C1E**. Il raw è il valore che c'era
+> prima del legame. È il gemello esatto della nota già scritta per gli effetti
+> (*«`style.effects` legge i valori grezzi, non quelli risolti»*), applicata ai fill: un
+> censimento di colore su nodi legati **non si fa sul paint**, si fa risolvendo la
+> variabile.
+
+> **Un tratto con `opacity: 0` È il `border-color: transparent` del kit**, e filtrare su
+> `visible !== false` non lo vede: 24 `wrap` di `button/text/*` uscivano con un tratto
+> `#000000` o `#FFFFFF` ed erano la resa giusta di `.btn-default`.
+
+> **Il focus ring sta sulla variante la cui VERNICE coincide con quella del focus**, e
+> questa regola sola spiega dodici «buchi» inesistenti. In Figma il focus si compone come
+> *variante + `Focus Ring`*: dove il kit fa rendere il focus **come l'hover**
+> (`.btn-primary`, `.btn-secondary`, e `.btn-default` non-`.btn-xs` — misurato su b03:
+> bordo `#1A1C1E` + outline) il ring va su `hover` e su `enabled` **non ci va**; dove lo
+> fa rendere **come l'enabled** (`.btn-xs.btn-default`, `core.css:10275-10285`) il ring
+> va su `enabled`, e infatti c'è. Un censimento che chiede «tutte le varianti hanno il
+> ring?» accusa il modello giusto.
+
+> **Una chip selezionata non fa hover, e lo decide l'ORDINE DI SORGENTE.**
+> `.switch input + span.lever:hover` (`core.css:5856`) e `.switch input:checked + span.lever`
+> (`:5864`) hanno la stessa specificità **(0,3,2)**: vince la seconda perché viene dopo.
+> Misurato dal DOM: sulla chip spunta l'hover dà **NESSUNA** differenza, su quella non
+> spunta ne dà quattro. E le chip **non hanno il ring del kit**: il focus va sull'`input`
+> 13×13 `absolute` e disegna l'**outline di default dell'UA** (`auto 5px #101010`, offset
+> −2), non il `3px #E47701` di `core.css:1367` — modellarlo sarebbe inventare uno stato.
+
+**Corretti**: `toggle/single/checkbox-radio` (`wrap` **16 → 18** su 2 varianti su 16, dove
+il segno da 18 sbordava di 1px per lato; `text.gap` **0 → 4** su 1 su 16),
+`Card/service` (2 TEXT `#000000` **letterale** → `color/neutral/10`), `abstract/vol`
+(4 TEXT del breadcrumb con un **legame d'istanza divergente dal main** → `Theme/text`),
+`text-field/text-field` (`feedback=valid, content=placeholder` aveva il `paddingLeft 0`
+del pattern `content=none` contro gli 8 delle tre sorelle; **0 consumatori**).
+
+⚠ **`tools/gate/sonda_stati.mjs` accetta ora `--percorso=/pages/...`.**
+`scratchpad/pagine.tsv` elenca le 50 pagine di **produzione**, ed è la base del ciclo per
+schermata; ma le chip `.switch/.lever`, `file-upload` e `Modal` rendono **solo** su una
+pagina di galleria, e senza l'opzione non erano misurabili con lo strumento — chi le
+verificava ripiegava sulla lettura del CSS, che dice cosa è *possibile*, non cosa il kit
+*rende*. Le due prove più forti di questo giro vengono da lì.
+
+⚠ **Il cancello dà 555.594,8827 contro i 555.600,8827 dell'ultima lettura: −6 che non è
+di questa sessione.** La sola variante toccata con una superficie geometrica ha **zero
+istanze**, e le altre due scritture allargano in **orizzontale**, cioè possono solo far
+crescere un'altezza. Un'altra sessione sta lavorando sulle schermate (confine dichiarato
+dall'utente il 27/08), e il ciclo per schermata resta suo: qui si **riporta** il delta,
+non si aggiorna la base.
