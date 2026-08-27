@@ -9930,3 +9930,61 @@ vorrebbe dire decidere se la simulazione debba usare i colori del kit o restare 
 di grigi neutra. La presentazione **a corsia** e quella **a cartiglio** restano due:
 unificarle è una scelta di layout, non di colore, e ora costa una riga perché il
 vocabolario è comune.
+
+## `FILL` senza `minWidth` distribuisce, e il predicato giusto è la classe Bootstrap (27/08)
+
+Regressione introdotta e chiusa nello stesso giro; dettaglio e tabelle in
+[`scratchpad/censimento-morsetti.md`](scratchpad/censimento-morsetti.md). Il cancello ha
+smesso di stare fermo su **cinque righe di tre schermate chiuse** — `brand` sm −322 e lg
+−290, `serv-online-pagamenti` md **+909,55** e lg **+981,55**, `assistenza-chiamaci` sm −16.
+
+> **La deriva non era una: erano due classi di segno opposto, e il totale le sommava a
+> +493,30.** Nessuna somma poteva dirlo. Le separa la **scomposizione per blocco contro il
+> kit**, che in un passo mette tutto il Δ di `brand` in `content-main (Catalogo prodotti)` e
+> tutto quello di `serv-online-pagamenti` in `content-main`.
+
+> **Il difetto grosso era mio, e la sua diagnosi «zero righe agganciate» era falsa.** Una
+> passata «le celle `FIXED` e larghe uguale di una riga `WRAP` vanno a `FILL`» aveva
+> riportato zero e l'avevo archiviata come non applicata: aveva agganciato quattro righe. Su
+> `serv-online-pagamenti` le otto card sono finite **tutte su una linea a 96,5** col testo a
+> capo fino a 1536 di altezza; su `brand` le due `col-xs-12` che il kit impila si sono messe
+> **affiancate a metà riga**.
+
+> **Il predicato che avrebbe evitato tutto è la classe Bootstrap, non la forma del nodo.**
+> «Figli tutti `FIXED` e larghi uguale» descrive tanto tre `col-sm-4` (dove `FILL` è giusto e
+> dà esattamente la larghezza del kit) quanto due `col-xs-12` (dove `FILL` è la rovina). In
+> Figma le due righe sono indistinguibili; a separarle c'è solo il kit. Ripristinato
+> calcolando la cella dalla riga — `(larghezza − gutter × (perLinea − 1)) / perLinea`, con
+> `perLinea` letto dal markup — mai scrivendo un numero.
+
+**E i −16 di `assistenza-chiamaci` erano un morsetto tolto che nascondeva un difetto di
+modello.** `card/call/default breakpoint=sm` aveva un'**incoerenza fra fratelli dentro la
+stessa variante**: la prima riga di contatto senza il `paddingBottom: 8` che la seconda — e
+tutta la variante `md` — hanno, compensata da un `gap` 16 al posto di 8 e da un `Heading`
+senza il suo `padding-bottom`.
+
+> **Due errori che si annullano su un caso e restano sull'altro.** Con *due* contatti i due
+> modelli danno lo stesso numero (`36+16+84+16+116 = 44+8+92+8+116 = 268`), quindi
+> `cards-default-call-02` era esatta e nessun confronto su di lei vedeva niente. Il difetto
+> compare **solo** sulla card a un contatto, dove i due 16 diventano uno: 136 contro i 144
+> del kit. È per questo che il `minHeight: 144` sulla radice sembrava un valore corretto:
+> teneva in piedi il caso in cui il modello sbagliava. *Un clamp che regge un modello
+> sbagliato non si ripristina: si corregge il modello.*
+
+> ⚠ **Il `gap` era un override d'istanza, e la correzione della main è arrivata a metà.**
+> Le quattro istanze hanno preso `Heading` e riga 1 e **non** il gap: la pagina è salita a
+> 2983 (+48 invece di +16) prima di scendere a 2935 quando l'override è stato tolto. *Una
+> correzione che arriva a metà non è parziale: produce un terzo numero, che non è né il prima
+> né il dopo, e che si legge come una diagnosi sbagliata.*
+
+Fatti del kit da non ri-derivare (`.equalize-wrap-1` di `assistenza-chiamaci`, **identici a
+sm e md**): colonna di testo **144** = `panel-heading 36` + `h3 margin-bottom 8` +
+`row mt-2 8` + riga di contatto **92** (= `h4 28` + 8 + testo 48 + 8); card **194**. Con due
+contatti + 8 + **116** = 268, card **318**. La colonna dell'illustrazione è
+`col-md-3 hidden-sm hidden-xs`, quindi **a sm non esiste** e l'altezza la detta il testo.
+
+**Cancello**: 200 frame su 200, zero sbordi e zero stantie, quattro somme di parte identiche
+alla cifra al baseline (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 =
+**555 630,4052**), e le tre schermate al kit al pixel — `brand` 6489,24 · 5401,25 · 5617,25 ·
+5087,25, `serv-online-pagamenti` 4020,39 · 2978 · 3066 · 2954, `assistenza-chiamaci` 3726 ·
+2935 · 3183 · 3199.

@@ -221,3 +221,85 @@ Dei 166: **21 sono l'arredo sciolto di Foundations** (tela di documentazione, no
 perché muove otto pagine), **27 sono le quattro famiglie già documentate**. Gli **86 restanti**
 sono su nove famiglie di Card e chiedono una misura kit-side ciascuna: è lavoro per famiglia,
 non una passata.
+
+---
+
+## La regressione del giro morsetti, e la sua causa vera (27/08)
+
+Dopo il giro sui morsetti il cancello ha smesso di stare fermo: **cinque righe su tre
+schermate chiuse**, tutte fuori dal kit.
+
+| schermata | banda | kit | letto | Δ |
+|---|---|---:|---:|---:|
+| `brand` | sm | 5401,25 | 5079,25 | −322 |
+| `brand` | lg | 5087,25 | 4797,25 | −290 |
+| `serv-online-pagamenti` | md | 3066 | 3975,55 | **+909,55** |
+| `serv-online-pagamenti` | lg | 2954 | 3935,55 | **+981,55** |
+| `assistenza-chiamaci` | sm | 2935 | 2919 | −16 |
+
+**Non erano i morsetti: erano quattro righe che avevo convertito da `FIXED` a `FILL`.**
+Il tentativo di riparazione del giro precedente («le celle di una riga `WRAP` con figli
+tutti `FIXED` e larghi uguale dovrebbero essere `FILL`») aveva riportato «zero righe» e
+l'avevo archiviato come non applicato. Aveva invece agganciato quattro righe, e in tutte
+e quattro il predicato era sbagliato.
+
+> **Un `FILL` senza `minWidth` non impila: distribuisce.** È scritto in CLAUDE.md da
+> agosto, ed è esattamente il difetto che ho introdotto. Su
+> `serv-online-pagamenti` le otto card `col-xs-12 col-sm-6 col-md-4` sono finite tutte
+> **su una linea sola a 96,5 di larghezza** (940 − 7×24, diviso 8), col testo che andava
+> a capo fino a 1536 di altezza: +909 su una pagina. Su `brand` le due card
+> `col-xs-12` del catalogo, che il kit impila a tutta larghezza, si sono messe
+> **affiancate a metà riga**: −322.
+
+> **E il verso dell'errore era opposto nelle due schermate, il che ha reso la deriva
+> illeggibile come somma.** Il totale si muoveva di +493,30 — la differenza fra un
+> difetto che allunga e uno che accorcia — e nessuna somma poteva dire che erano due
+> classi diverse. A separarle è stata la **scomposizione per blocco contro il kit**, che
+> in un passo ha detto che tutto il Δ di `brand` stava in `content-main (Catalogo
+> prodotti)` e tutto quello di `serv-online-pagamenti` in `content-main`.
+
+**Ripristinato il modello che le bande NON toccate già usavano** — la larghezza si
+calcola dalla riga, non si scrive: `(larghezza riga − gutter × (perLinea − 1)) / perLinea`,
+con `perLinea` letto dal markup (`col-xs-12` → 1, `col-md-4` → 3). Le quattro schermate
+sono tornate al kit al pixel: `brand` 5401,25 · 5617,25 · 5087,25,
+`serv-online-pagamenti` 2978 · 3066 · 2954.
+
+> **Il predicato che avrebbe evitato tutto è la classe Bootstrap, non la forma del nodo.**
+> «Figli tutti `FIXED` e larghi uguale» descrive tanto una riga di tre `col-sm-4` (dove
+> `FILL` è giusto e dà esattamente la larghezza del kit) quanto una riga di due
+> `col-xs-12` (dove `FILL` è la rovina). La forma in Figma è la stessa; a distinguerle
+> c'è solo il kit.
+
+### `assistenza-chiamaci`: i −16, e questi sì erano un morsetto tolto
+
+La causa era davvero il giro sui morsetti — ma il morsetto **nascondeva** un difetto di
+modello, e toglierlo l'ha fatto emergere. `card/call/default breakpoint=sm` aveva una
+**incoerenza fra fratelli dentro la stessa variante**: la prima riga di contatto senza il
+`paddingBottom: 8` che la seconda (e tutta la variante `md`) hanno.
+
+Kit, misurato dal DOM su `.equalize-wrap-1` a 768 e 1024 — **identico alle due bande**:
+`panel-heading 36` + `h3 margin-bottom 8` + `row mt-2 8` + `row 92` = **144** di colonna
+di testo, card **194**. Con due contatti: + `8` + `116` = 268, card **318**.
+
+| | Heading | gap | riga 1 | riga 2 |
+|---|---|---|---|---|
+| `breakpoint=md` (fedele) | 44 (pb 8) | 8 | 92 (pb 8) | 92 |
+| `breakpoint=sm` (prima) | 36 (pb 0) | 16 | **84** (pb 0) | 92 |
+
+> **Due errori che si annullano su un caso e restano su un altro.** Con *due* righe di
+> contatto i modelli danno lo stesso numero — `36+16+84+16+116 = 44+8+92+8+116 = 268` —
+> quindi `cards-default-call-02` era esatta e nessun confronto su di lei poteva vedere
+> niente. Il difetto compare **solo** sulla card a un contatto, dove i due 16 diventano
+> uno solo: `36+16+84 = 136` contro i 144 del kit. È la ragione per cui il `minHeight`
+> 144 sulla radice sembrava un valore corretto: teneva in piedi il caso in cui il modello
+> sbagliava.
+
+⚠ **E il gap 16 era un override d'istanza, non solo un valore della main.** Corretta la
+main, le quattro istanze hanno preso `Heading` e riga 1 e **non** il gap: la pagina è
+salita a 2983 (+48 invece di +16) prima di scendere a **2935** quando l'override è stato
+tolto sulle quattro istanze. *Una correzione sulla main che arriva a metà non è una
+correzione parziale: è un terzo numero, che non è né il prima né il dopo.*
+
+**Cancello finale**: 200 frame su 200, `ok: true`, zero sbordi, zero stantie, e le quattro
+somme di parte **identiche alla cifra** al baseline —
+167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**.
