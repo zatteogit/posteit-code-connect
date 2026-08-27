@@ -124,10 +124,18 @@ densità 1 non ha.
 | asset | esito |
 |---|---|
 | `posteID@1x.png` 172×48 | ✅ **risolto**: è `Loghi · PosteID abilitato a SPID · Version=default`, identico. Scambiato su tutte e 4 le bande |
-| `pp@1x.png` 72×72 | ⏳ classe PUBBLICARE |
-| `qr-login.png` 240×240 | ⏳ classe PUBBLICARE |
-| `bp@1x.png` 72×72 | ⏳ classe CREARE |
+| `pp@1x.png` 72×72 | ✅ **colmato dalla page `Asset`** (27/08) — la richiesta alla library **resta aperta**: `.Launcher · Type=pp` esiste e non è pubblicato |
+| `qr-login.png` 240×240 | ✅ **colmato dalla page `Asset`** (27/08) — richiesta aperta: `.Asset/Web/QRcode` esiste e non è pubblicato |
+| `bp@1x.png` 72×72 | ✅ **colmato dalla page `Asset`** (27/08) — richiesta aperta: nessun launcher BancoPosta in library |
 | `business-account.svg` 20×20 | ⏳ classe CREARE |
+
+> **27/08 — terzo gradino della cascata, e non chiude la segnalazione.** I tre asset sono ora
+> COMPONENT nella page `Asset` (`qr-login` 240×240, `login-bp` e `login-pp` 72×72, tutti caricati
+> dall'@2x del kit) e le **nove** istanze delle tre bande di `login` non sono più frame grigi.
+> *Una copia nella page `Asset` rende la pagina leggibile, non fa entrare l'asset nel design
+> system*: finché la library non pubblica, le tre righe qui sopra restano richieste vive.
+> Geometria invariata su tutte e nove — `img.qr-login` 298·408·508 × 288 e i due `p.text-center`
+> 298·408·508 × 120 prima e dopo.
 
 ---
 
@@ -394,3 +402,27 @@ fotografie diverse).
 > **Richiesta alla library**: il **pin della mappa** come icona pubblicata. Oggi non è né in
 > `Icone Web` né in `Icone App`, e le tre pagine che ne hanno bisogno sono proprio quelle
 > della ricerca luoghi.
+
+### ✅ Eseguito il 27/08 — e i pin erano **tre**, non uno
+
+Il segnaposto era **uno solo** e il kit ne rende **tre**, che è la parte che nessuno aveva
+misurato: `ico-pin-pt` 35×43 («Ufficio Postale»), `ico-pin-puntoposte` 35×43 («Punto Poste»)
+e `ico-pin-locker` **34×42** («Punto Poste Locker», che compare **tre volte** nella legenda).
+Il locker è l'unico a non essere 35×43 — un pixel in meno per lato, ed è del kit, non un
+arrotondamento.
+
+Creati i tre COMPONENT nella page `Asset` (sezione «Illustrazioni, mappe e UI»), caricati
+dall'@2x. Sostituiti **36** segnaposto: `cerca-mappa` 5 per banda (pt · puntoposte · locker ×3,
+`cerca-mappa.shtml:218-235`) e `cerca-risultati-luoghi` 4 per banda (tutti `ico-pin-pt`,
+`cerca-risultati-luoghi.shtml:141,179,217,255`). **Geometria invariata su tutti e 36** — i
+`li.text-note` restano 163 · 145 · 200 e i `tile-wrap` non si muovono — e le 200 altezze del
+cancello sono identiche alla cifra (555.630,4052 prima e dopo).
+
+> **Un segnaposto solo per tre asset diversi non è un'approssimazione: è una domanda mai
+> posta.** Il nome del nodo diceva «ico-pin» al singolare su tutti e cinque i posti della
+> legenda, e la legenda è proprio il punto in cui il kit **distingue** i tre pin — cioè il
+> segnaposto cancellava l'unica informazione che quel blocco esiste per dare.
+
+⚠ La richiesta alla library **resta viva**: i tre pin non sono né in `Icone Web` né in
+`Icone App`, e una copia nella page `Asset` rende la pagina leggibile, non fa entrare
+l'asset nel design system.

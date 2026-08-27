@@ -16,7 +16,7 @@ hub-indice	xs	414	2611.2813
 hub-scheda	xs	414	2984.5
 landing	xs	414	11528.9844
 premium	xs	414	11804.9844
-posteid	xs	414	1811.2
+posteid	xs	414	1811.4807
 milano-cortina	xs	414	1765
 index · MyPoste (area clienti)	xs	414	5411.6401
 profilo · Il tuo profilo	xs	414	2653

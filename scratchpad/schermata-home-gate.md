@@ -246,3 +246,54 @@ bande di una schermata finiscono in parti diverse.
 > difetto: è il campione stesso a rendere l'abb fresco e `n.height` stantio.** Le due quantità
 > divergono *per costruzione* dopo la camminata parziale, quindi la guardia tace proprio quando
 > il numero è peggiore.
+
+## 27/08 — `home` riaperta: tre bande richiuse correggendo il SET, lg resta a +40
+
+L'utente ha lavorato su `home` (*«ho toccato anch'io un po' la home»*) e ha chiesto di
+sistemare quel che non era venuto bene. Il dump dava **−20 / −20 / +32** su sm/md/lg.
+
+### Il difetto era nel set, non nelle istanze (e l'utente l'aveva previsto)
+
+Censite tutte e otto le varianti di **`picture/stretch`** (`417:4584`):
+
+| gruppo | difetto | effetto |
+|---|---|---|
+| 4 varianti `stacked` | immagine `FIXED 185` con dentro un figlio da **195** | ritaglia 10px |
+| 3 `stretch` su 4 (`xs` no) | `wrap` esterno `FILL` invece di `HUG` | ritaglia il contenuto |
+
+Il kit: `.picture-wrap` è **195** a sm/md (card 383) e **190** a lg con `.panel-wrap` 190
+(card 192). Corretto sul set — immagine `HUG` sulle `stacked`, `wrap` `HUG` sulle `stretch` —
+**home xs/sm/md tornano esatte** (6702,84 · 5236,54 · 5569,69 contro il kit
+6702,80 · 5236,53 · 5569,69) e `brand` e `index · MyPoste`, gli altri due consumatori, **non
+si muovono di un pixel**.
+
+> **L'incoerenza fra fratelli dentro il set nomina il difetto senza il kit**: `xs/stretch`
+> aveva il `wrap` in `HUG` e le altre tre `stretch` in `FILL`; il kit dice poi quale dei due
+> è giusto.
+
+### E il `p` che ritagliava, con la stessa firma di sempre
+
+Su `xs/stretch` il contenitore `p` era **`FILL` dentro un `wrap` `HUG`**: riceveva 50 mentre
+il TEXT (con `maxLines: 3`, il modello giusto) ne chiedeva 72, e **ritagliava**. Portato a
+`HUG` — a xs `doEqualize` è **spenta**, quindi l'altezza *è* il contenuto e l'assorbimento non
+serve. Su `brand` le card sono passate da 204 a **234**, il kit.
+
+> **Su `home` lo stesso difetto era invisibile perché la card era `FIXED 234`, cioè congelata
+> al valore giusto** — l'alibi già documentato tre volte in questo progetto. Tolto il
+> congelamento, la card resta 234 e la pagina non si muove: è così che si verifica che il
+> modello, e non il numero, è tornato onesto.
+
+### ⚠ Aperto: `home lg` +40, ed è il blocco mosaic
+
+Causa **misurata e localizzata** in `content-main (In primo piano)`. Il kit dà la riga a
+**432**:
+
+| | kit | Figma |
+|---|---|---|
+| card colonna mosaic | **408** (216 di picture + 190 di panel + 2 di bordo) | 448 |
+| card colonna stretch (×2) | **204** con gap 24 → colonna 432 | 212 → colonna 448 |
+| riga: spazio sopra | `margin-top: 24` | `paddingTop: 32` |
+| riga: spazio sotto | il `margin-bottom: -24` della `.row-fix` **cancella** il margine dell'ultima card | `paddingBottom: 24` sulle colonne |
+
+È un giro sul set **`picture/mosaic`** / `picture/mosaic-stretch`, non su `home`: va misurato
+il set contro il kit come si è fatto per `picture/stretch`.

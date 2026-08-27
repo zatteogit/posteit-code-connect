@@ -16,7 +16,7 @@ hub-indice	md	1024	1769.25
 hub-scheda	md	1024	3296.9688
 landing	md	1024	6341
 premium	md	1024	6761
-posteid	md	1024	1125.6
+posteid	md	1024	1125.8806
 milano-cortina	md	1024	1366
 index · MyPoste (area clienti)	md	1024	4280.6396
 profilo · Il tuo profilo	md	1024	1735

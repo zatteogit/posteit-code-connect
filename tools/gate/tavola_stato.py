@@ -200,9 +200,31 @@ CHIUSE -= RIAPERTE_NUMERI
 # `CTA-on-title=true`, 19 istanze su 5 pagine che rendevano tutte «Card simple icon»,
 # e lo stesso difetto faceva emettere al template Code Connect un'etichetta vuota —
 # e la colonna immagine centrata in verticale dove il kit ha colonne che galleggiano.
+# `posteid` RICHIUSA il 27/08, cancello visivo compreso: Sigma 6,11 -> 0,09.
+# Lo scarto di +5,34 a sm era dichiarato INTENZIONALE («Figma rappresenta l'intento del
+# markup»: le due card portate alla stessa altezza, perche' nel kit `doEqualize` scrive
+# `min-height: 369` e poi il titolo Operatore rifluisce a 374,59 senza che nessuno
+# ripareggi). La premessa era falsa: misurato a cache fredda, calda e calda-2, il kit
+# rende **369 / 374,59** e il documento **1484,8594** in tutte e tre le corse, alla cifra
+# — non dipende dal caricamento dei font, e non e' un fotogramma (dopo `doEqualize`
+# nessuno tocca piu' quel valore). E il numero che Figma portava non era nemmeno quello
+# dell'intento: l'equalizzazione RI-ESEGUITA a font pronti da' 375/375 -> 1491,27, non
+# 1490,2. Le card sono tornate `HUG` col `min-height` che il kit scrive letteralmente
+# (369 a sm/lg, 393 a md); a lg e' servito togliere il `FILL` verticale della `col-md-7`.
+# Residuo nominato e chiuso: la fascia PosteID rendeva 64 contro i 64,27 del kit, perche'
+# `posteID@2x.png` e' 342x96 e a 172 di larghezza rende **48,2807** — l'istanza remota
+# stava alla sua scatola arrotondata 172x48. Cancello: 200/200, ogni parte del dump mossa
+# SOLO del delta di `posteid`. Diario: `scratchpad/schermata-posteid.md`.
+# `home` riaperta il 27/08: +40 a lg, causa MISURATA e localizzata nel blocco mosaic
+# («content-main / In primo piano»). Il kit da' la riga a 432 — colonna mosaic con una card
+# da 408, colonna stretch con due card da 204 e gap 24 — mentre Figma ha card 448 e 212, un
+# `paddingTop` di 32 dove il kit da' 24, e un `paddingBottom` di 24 che nel kit il
+# `margin-bottom: -24` della `.row-fix` CANCELLA. E' un giro sul set `picture/mosaic`, non
+# su `home`: le altre tre bande sono tornate esatte correggendo `picture/stretch`.
 RIAPERTE_VISIVO = {
+    'home',
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
-    'posteid', 'cerca-risultati-luoghi',
+    'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio', 'carte', 'conti', 'form-01',
     'hub-scheda', 'vol-01',
@@ -225,8 +247,28 @@ IN_CORSO = {
 # ⚠ chiuse SUI NUMERI ma con cancello visivo da rivalidare. La fotografia live
 # del 25/08 e' stata riletta integralmente contro il kit invariato: nessuna delle
 # sette chiuse residue e' ancora in attesa del cancello a quattro bande.
+# `form-privacy` esce dalle SENZA_GATE il 27/08: cancello visivo ESEGUITO alle quattro
+# bande. Sigma era e resta 0, e il gate ha trovato un difetto che nessun numero poteva
+# vedere: a xs i tre bottoni del `.btn-container` rendono 390 (tutta la larghezza del
+# contenuto) e Figma dava 202/110/247. L'ancora e' `.btn-xs-expand` (core.css:13477,
+# dentro `@media (max-width: 767px)`): `width: 100%` + `text-align: center`. In Figma
+# l'ISTANZA era gia' 390: a essere HUG era il `wrap` interno, cioe' il nodo che DIPINGE.
+# Corretti nove bottoni su QUATTRO schermate (form-01 3, form-02 1, form-privacy 3,
+# vol-01 2) — i consumatori veri, censiti sul reso: su `carte` e `conti` gli elementi con
+# quella classe misurano 0x0. Le quattro somme di parte del dump sono rimaste identiche
+# alla cifra. Diario: `scratchpad/schermata-form-privacy.md`.
+# `brand` esce dalle SENZA_GATE il 27/08: cancello visivo ESEGUITO alle quattro bande, e
+# il numero era tornato fuori posto (+249 a sm, +47,53 a lg) per un difetto LATENTE — le
+# card di «Servizi online utili» erano `FIXED 232` (la larghezza della main) dove il kit
+# le vuole a un terzo della riga, e la larghezza sbagliata le mandava a capo. Portate a
+# `FILL`, escono 224 · 297,33 · 364 e le ALTEZZE vengono da se' (249 · 169 · 145). Il gate
+# ha poi trovato quattro difetti che nessun numero vedeva: «Scopri la nostra offerta»
+# centrata da sm (il kit la da' `start`, e il gemello «Catalogo prodotti» era gia' giusto),
+# le card del carosello Notizie a 232 invece di 364 a lg, i titoli delle tre `simple/icon`
+# al DEFAULT della property, e 17 icone che portavano un'equivalente di libreria dove
+# l'asset vero ora esiste. Diario: `scratchpad/schermata-brand.md`.
 SENZA_GATE = {
-    'scheda-default', 'landing', 'premium', 'brand', 'form-privacy',
+    'scheda-default', 'landing', 'premium',
 }
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo

@@ -498,3 +498,96 @@ esattamente sul container. È l'emulazione del margine negativo che Figma non ha
 carosello**, perché non tutti tagliano al container: quello di «Servizi in evidenza» su `home` è
 legato a `tech/viewport/default-width`, cioè taglia al **viewport**, e va verificato contro il
 kit prima di uniformarlo.
+
+## ⚠ In coda (rilievo dell'utente, 27/08): alcune card rendono lo stato HOVER
+
+Nelle schermate inviate dall'utente si vedono card con **bordo blu 1px**, **link sottolineato**
+e il tooltip del `title`: è lo stato `:hover` di `.stretched-link`, non quello a riposo.
+
+L'ancora è già misurata (26/08, `scratchpad/stati-figma-join.md` §7): a riposo lo pseudo-elemento
+che copre la card è **trasparente**; in hover `core.css:9146` gli mette **1px `#4270E4` su tutti
+e quattro i lati**, e `a.stretched-link:focus::after` (`:1371`) mette l'anello di focus attorno
+alla **card**, non attorno al link. Il carrier in Figma è la BOOLEAN dell'overlay aggiunta lo
+stesso giorno su 19 varianti (38 overlay), **spenta di default**.
+
+Quindi il sospetto è che su alcune istanze quella BOOLEAN sia **accesa**, o che la variante
+montata sia `hover`. Da censire su tutti i 200 frame: nodi il cui overlay è visibile, o istanze
+su una variante di stato diversa da `enabled`. Le card nelle immagini sembrano di MyPoste
+(`Conti`, `Assicurazioni`, `Finanziamenti`) e una `Card/reactive`.
+
+Non toccato in questo giro: è un censimento di sistema, non un difetto di `brand`.
+
+## `brand` chiusa a Σ 0,06 (27/08) — il numero era tornato fuori posto, e la causa era latente
+
+Rilievo dell'utente: *«rivedi brand che si è mossa»*. Vero: **+249 a sm e +47,53 a lg** contro
+una base che la dava a delta 0 poche ore prima. Chiusa a **6489,24 · 5401,25 · 5617,25 ·
+5087,25** (il kit ±0,02), e il cancello visivo a lg è passato da **11,97 % a 10,98 %**.
+
+⚠ **Passo 0 non eseguito**: `FIGMA_TOKEN` non è in questo ambiente e i commenti stanno solo
+nella REST — verificato anche dal plugin (`figma` non ha nessuna chiave di commenti, `fetch`
+non esiste). Il commento lasciato dall'utente su `brand` non è stato letto.
+
+### 1. Il difetto era una LARGHEZZA, e a xs/md non si vedeva
+
+Il delta si è ridotto a **un blocco solo** — «Servizi online utili» — con la scomposizione:
+le altre nove combaciano alla cifra.
+
+| | Figma card | kit card | blocco Figma | blocco kit |
+|---|---|---|---|---|
+| sm | **232** | **224** | 606 | 357 |
+| md | 297,33 ✅ | 297,33 | 293 | 293 |
+| lg | **232** | **364** | 322,55 | 275 |
+
+Le card sono `col-xs-12 col-sm-4`, cioè **un terzo della riga**; erano `FIXED 232` — la
+larghezza della **main**. A md il numero coincideva per caso. A sm 3×232+48 = 744 > 720 e la
+terza andava a capo, raddoppiando il blocco.
+
+Portate a **`FILL`** — la ricetta del progetto per tre colonne pari — escono
+**224 · 297,33 · 364**, il kit alla cifra, e **le altezze vengono da sé** (249 · 169 · 145)
+senza scrivere un solo numero di altezza.
+
+> **Un `FIXED` che coincide col kit è indistinguibile da uno sbagliato finché nessuno
+> ricalcola.** Il valore giusto era il risultato di una scatola non ricalcolata, non del
+> modello: al primo ricalcolo la cella torna alla larghezza che qualcuno le ha scritto. Con
+> `FILL` quello stato non esiste — ed è per questo che la correzione non è «rimettere 224»
+> ma «togliere il numero».
+
+> **E md non si è mossa portandola a `FILL`.** È la verifica gratuita: dove il valore era
+> già giusto la conversione è neutra, quindi ciò che si è mosso a sm e lg è il difetto.
+
+### 2. Il carosello «Notizie», stesso numero
+
+Le slide del kit sono **345 · 372 · 322 · 388** (card = slide − 24). Figma dava
+321 · 348 · 298 a xs/sm/md — il kit al pixel — e **232 a lg**. Portate a 364: le card escono a
+**97, 485, 873 × 364 × 390**, cioè il kit. Il passo era già giusto: sbagliava solo la larghezza.
+
+### 3. Quattro difetti che nessun numero vedeva
+
+Il cancello visivo, con le **200 altezze ferme alla cifra** a ogni passo:
+
+- **«Scopri la nostra offerta» centrata da sm in su.** Il kit ha su questa pagina **due
+  famiglie incrociate** di intestazione: `content-heading text-left text-sm-center` (left a
+  xs, center da sm — «Servizi in evidenza», «Servizi online utili», «Notizie») e
+  `content-heading` **nuda** (center a xs, `start` da sm — «Catalogo prodotti», «Scopri la
+  nostra offerta»). Quattro su cinque erano giuste, e il gemello con la **stessa classe** era
+  fra quelle: *incoerenza fra fratelli nella stessa pagina, che non chiede il kit.*
+- **I titoli delle tre `simple/icon` erano il DEFAULT della property** («Card simple icon»
+  invece di «Paga») — la voce aperta il 27/08 su `cerca-spedizioni`, chiusa qui.
+- **L'icona di quelle card era un badge viola remoto** dove il kit dà `ico-generic-document`.
+- **17 nodi portavano un'equivalente di libreria** dichiarata nel nome (`ico-generic-sim →
+  SIM (equivalente…)`) dove l'asset vero ora esiste.
+
+### 4. La cascata degli asset, chiusa al terzo gradino
+
+`ico-generic-sim` e `ico-generic-ppay` non sono in library **e non erano nella page `Asset`**:
+creati lì come COMPONENT 80×80 dagli `@2x` del kit (160×160 naturali), con l'ancora in
+descrizione. Sono i due che la voce aperta su `home` (26/08) dava come mancanti.
+
+⚠ **Censimento completo, da eseguire nei rispettivi giri**: sulle 200 bande restano **177
+nodi** con un'equivalente dove l'asset vero esiste — `sim` 20, `ppay` 30, `document` 100,
+`risparmio` 27, su `home`, `landing`, `premium`, `index · MyPoste`, `conti`, `carte`. Su
+`brand` sono stati sostituiti tutti (17), a **misura invariata** (80×80 e 64×64).
+
+> **Lo `swapComponent` si porta dietro i `fills` del nodo che sostituisce** — la trappola già
+> pagata: dopo lo swap si riallinea con `n.fills = JSON.parse(JSON.stringify(main.fills))`,
+> **non** con `resetOverrides()`, che annullerebbe lo swap stesso.

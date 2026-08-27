@@ -1,5 +1,198 @@
 # Passaggio di consegne
 
+## Stato al 27/08 (quarto giro) — `brand` chiusa, e la classe che muove le schermate chiuse
+
+**`brand` Sigma 0,06** (6489,24 · 5401,25 · 5617,25 · 5087,25, il kit ±0,02) con cancello
+visivo ESEGUITO (lg 11,97 % -> 10,98 %). **`serv-online-spedizioni` Sigma 0.** Base
+rigenerata: checksum **555.630,4052**, 196 righe su 200 identiche.
+
+### La classe (tre schermate chiuse mosse in un giorno, una causa sola)
+
+Celle di griglia con `layoutSizingHorizontal: FIXED` alla larghezza della **main** invece che
+`FILL`. **Un `FIXED` che coincide col kit e' indistinguibile da uno sbagliato finche' nessuno
+ricalcola**: al primo ricalcolo la cella torna al numero scritto e la riga va a capo dove il
+kit non lo fa. La correzione non e' rimettere il valore, e' **togliere il numero**.
+
+- `brand`: card di «Servizi online utili» a 232 -> `FILL` = 224 · 297,33 · 364; card del
+  carosello Notizie a 232 -> 364 a lg.
+- `serv-online-spedizioni`: card `col-xs-12 col-sm-6` a 360 -> `FILL` + i due token canonici
+  (`tech/grid/wrap/xs-1-sm-2` su `minWidth`, `…/recipe/xs-12-sm-6` su `maxWidth`).
+- `home`: difetto nel SET `picture/stretch` (4 varianti `stacked` con l'immagine `FIXED 185`
+  su un figlio da 195; 3 `stretch` su 4 col `wrap` esterno `FILL`). Corretto il set, xs/sm/md
+  tornano esatte e gli altri due consumatori non si muovono.
+
+⚠ **Il 26/08 avevo archiviato questi stessi numeri (+249 e +849) come artefatto della sonda.**
+Sono ricomparsi identici e il kit dice che erano veri.
+
+### Il prossimo lavoro
+
+1. **`home` lg, +40**: causa misurata nel blocco mosaic — card 448 contro 408, stretch 212
+   contro 204, `paddingTop` 32 contro 24, `paddingBottom` 24 che il `.row-fix` cancella. E' un
+   giro sul set `picture/mosaic`.
+2. **Le 3 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium` (gate ereditato).
+3. **In coda, dai rilievi dell'utente**:
+   - *alcune card rendono lo stato **hover*** (bordo blu, link sottolineato): censire su 200
+     frame le istanze con l'overlay `.stretched-link` acceso o la variante di stato != enabled;
+   - *le animazioni **Motion** di Foundations vanno riportate tali e quali al kit su tutti i
+     main e le istanze* — «attualmente c'e' qualcosa (es. i bottoni) ma non e' fatto bene».
+4. **177 nodi** con un'equivalente di libreria dove l'asset vero esiste (`sim` 20, `ppay` 30,
+   `document` 100, `risparmio` 27) su sei pagine: da fare nei rispettivi giri.
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non e' in questo ambiente, i commenti stanno solo
+nella REST (verificato anche dal plugin: nessuna chiave di commenti, nessun `fetch`). Il
+commento lasciato dall'utente su `brand` non e' stato letto.
+
+## Stato al 27/08 (terzo giro) — le varianti nuove erano invisibili, ed erano due ritagli
+
+Rilievo dell'utente: *«forse non le vedo le varianti perche' clippate dal contenitore?»*.
+Vero, e con **due** anelli, tutti e due introdotti dalla costruzione dell'asse
+`Full Width At Xs` del giro precedente.
+
+1. **La cella della griglia.** I due set sono `layoutMode: 'GRID'` 4x4, una variante per
+   cella; `clone()` copia `gridRowAnchorIndex`/`gridColumnAnchorIndex`, quindi i 16 cloni
+   sono finiti **nella stessa cella della sorgente**, sovrapposti al pixel. Estesa la
+   griglia a **8x4** (`gridRowCount = 8` dopo il `resize` in altezza, perche' le righe sono
+   `FLEX 1`) e riposizionati con `figlio.setGridChildPosition(riga + 4, colonna)`: le
+   `=false` nelle righe 0-3, le `=true` nelle 4-7. Scatola **363 -> 670** su entrambi.
+2. **Il contenitore che ritaglia.** `on-light` rendeva ancora **427** con 8 varianti a
+   `absoluteRenderBounds === null`. Il numero lo dice: il set sta a `y = 564` e
+   `564 + 427 = 991`, il fondo esatto dell'antenato **`corpo`** — `clipsContent: true`,
+   `HORIZONTAL`, altezza (counter) `FIXED` a **491** con contenuto a **774**. Portato ad
+   `AUTO` -> 798, e il set rende 670 con tutte e 32 le varianti visibili.
+
+**Gate d'igiene**, sporcato dalla crescita di 307px per set: sulla page `Action` `Buttons`
+sbordava di **-558** (307 di questo giro, 251 preesistenti) e `Links` di **-64**,
+preesistente. Portate all'altezza del contenuto: tre sezioni a `y = 0`, gutter **76**
+uniforme (la convenzione di `Action`), margini `[0,0,0,0]` su tutte e tre.
+
+**Cancello: 200/200 frame, quattro parti `ok: true`, zero stantie, zero sbordi, e le quattro
+parti del dump IDENTICHE riga per riga a quelle in repo** — checksum **555.590,4052** prima
+e dopo. Diario: `scratchpad/schermata-form-privacy.md` §6.
+
+⚠ **Le due righe anomale del giro precedente si sono smentite da sole**:
+`cerca-spedizioni — lg` (100) e `index · MyPoste — md` (630) sono rientrate a **4425,55** e
+**4280,64** senza che nessuno abbia toccato quei frame. Erano un fotogramma di un file che un
+altro autore stava scrivendo, e non scriverle nella base era la scelta giusta. **La domanda
+all'utente su quei due frame non serve piu'.**
+
+### Il prossimo lavoro (invariato)
+
+1. Le 4 `✅⚠` rimaste: `scheda-default`, `landing`, `premium`, `brand` — gate ereditato, non
+   eseguito.
+2. Le 20 `⬜`, nell'ordine per grappolo. ⚠ `form-01`, `form-02` e `vol-01` hanno gia' preso
+   la correzione dei bottoni ma devono comunque il **proprio** gate.
+3. Le due voci aperte e misurate su `profilo` e `assistenza-home`.
+
+## Stato al 27/08 (secondo giro) — `form-privacy` col cancello visivo ESEGUITO
+
+La prima delle cinque `✅⚠` e' chiusa davvero. Sigma era e resta **0**, e il gate ha trovato
+un difetto che **nessun numero poteva vedere**: a xs i tre bottoni del `.btn-container`
+rendono **390** (tutta la larghezza del contenuto) e Figma dava **202 / 110 / 247**.
+
+Ancora: **`.btn-xs-expand`** (`core.css:13477`, dentro `@media (max-width: 767px)`),
+`width: 100%` + `text-align: center`. Vale **solo a xs** — da sm in su il kit da'
+201,8 / 109,69 / 248,5. In Figma **l'istanza era gia' larga 390**: a essere `HUG` era il
+`wrap` interno, cioe' il nodo che **dipinge** la pillola.
+
+**Non era una schermata sola.** Censimento dei consumatori **sul reso** (non sul markup):
+`.btn-xs-expand` compare in 8 file del kit, ma su `carte` e `conti` quegli elementi misurano
+**0x0** a xs. I consumatori veri sono **nove bottoni su quattro schermate** — `form-01` 3,
+`form-02` 1, `form-privacy` 3, `vol-01` 2 — e sono stati corretti tutti e nove: lasciarne
+tre sbagliati sapendolo sarebbe stato peggio che uscire dal perimetro, e la correzione e'
+**provabilmente neutra sull'altezza**.
+
+Cancello: **200/200 frame**, e le quattro somme di parte **identiche alla cifra**
+(167922,6424 · 130124,0096 · 129016,3335 · 128527,4197) — zero pixel mossi mentre nove
+bottoni si correggevano. Diario: `scratchpad/schermata-form-privacy.md`.
+
+Tavola STATO rigenerata: **25 chiuse verificate · 4 col gate da rivalidare · 20 da fare ·
+1 tagliata**.
+
+### Il prossimo lavoro
+
+1. **Le 4 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium`, `brand`. Stesso motivo di
+   `form-privacy` — gate ereditato, non eseguito.
+2. **Le 20 `⬜`**, nell'ordine per grappolo della tavola. ⚠ `form-01`, `form-02` e `vol-01`
+   hanno gia' ricevuto la correzione dei bottoni ma **devono comunque il proprio gate**: il
+   difetto trovato qui era su di loro e nessuno l'aveva visto.
+3. **Due voci aperte e misurate** su `profilo` e `assistenza-home` (v. sotto).
+
+### Aperte da questo giro
+
+- ✅ **`.btn-xs-expand` ha ora il suo carrier** (direttiva dell'utente: «per i button
+  andrebbe prevista la variante»). Asse **`Full Width At Xs = false | true`** su
+  `button/default/on-light` e `button/text/default`, 16 -> **32** varianti ciascuno, metà
+  `false` `HUG` e metà `true` `FILL`. E' ortogonale a `Size` perche' il kit combina `.btn-xs`
+  con `.btn-xs-expand` (`header-content-extra.html:13`). Le nove istanze sono passate dalla
+  variante, e l'override che avevano non sopravvive allo scambio (verificato).
+  ⚠ Scoperto costruendolo: `button/default/on-light` **dichiarava gia'** `Full Width At Xs`
+  come **BOOLEAN orfana** — zero riferimenti su 16 varianti. Non poteva funzionare: una
+  BOOLEAN pilota `visible`, non `layoutSizingHorizontal`. Sostituita dall'asse.
+- ⚠ **Quattro pagine non usano `button-group/default`**: il `.btn-container` e' un FRAME
+  grezzo e ogni bottone e' avvolto in un altro FRAME grezzo **che porta il nome del
+  componente**. Materiale da ricondurre al componente: e' un giro suo.
+
+## Stato al 27/08 — `posteid` chiusa, e il ciclo non ha piu' delta veri
+
+**Base rigenerata dal file vivo** (200/200 frame, zero monche, zero stantie, zero
+sbordamenti): checksum **555.590,4052**. Rigenerarla e' il primo passo del giro, e questa
+volta ha confermato che il file non si era mosso dall'ultima lettura del 27/08.
+
+**`posteid` era l'unica schermata con un delta numerico vero** — Sigma 6,11, tutto in un
++5,34 a sm — ed e' chiusa a **Sigma 0,09** (+0 alle quattro bande), **cancello visivo
+compreso**. Lo scarto era dichiarato *intenzionale* dal giro del 25/08 («Figma rappresenta
+l'intento del markup»), e la premessa era falsa: misurato a cache fredda, calda e calda-2,
+il kit rende **369 / 374,59** e il documento **1484,8594** in tutte e tre le corse, alla
+cifra. Dettaglio e lezioni in `CLAUDE.md` (sezione del 27/08) e
+`scratchpad/schermata-posteid.md`.
+
+### Dove sei
+
+`classifica.py --grappolo` non ha piu' nessuna schermata con un delta che chieda lavoro:
+
+| schermata | Sigma | causa, gia' scritta |
+|---|---|---|
+| `vol-01` | 3,63 | −0,91 x4, residuo dichiarato |
+| `conti` | 2,06 | debito dell'atomo `pagination` (+0,16/riga) |
+| `carte` | 2 | idem |
+| `appuntamenti-home` | 1,81 | |
+| `assistenza-home` | 1,57 | |
+| tutte le altre | ≤ 1 | float |
+
+Quindi **il lavoro che resta non e' numerico**. La tavola STATO (rigenerata, 53 righe,
+quattro colonne a 1484, margini `[80,80,80,80]`) dice: **24 chiuse verificate · 5 col
+cancello visivo da rivalidare · 20 da fare · 1 tagliata**.
+
+### Il prossimo lavoro, in ordine
+
+1. **Le 5 con il gate da rivalidare** (`✅⚠`): `scheda-default`, `landing`, `premium`,
+   `brand`, `form-privacy`. Sono chiuse sui numeri e il cancello visivo e' stato
+   **ereditato, non eseguito** — e questo giro ricorda perche' conta: su `posteid` il
+   numero era a posto in tre bande su quattro mentre il modello era sbagliato in tutte e
+   quattro.
+2. **Le 20 `⬜`**, nell'ordine per grappolo che la tavola gia' stampa (`carte`, `conti`,
+   `form-01`, `vol-01`, `appuntamenti-home`, `bacheca-messaggio`, poi i concept). Per
+   quasi tutte serve **solo** il cancello visivo: i numeri ci sono gia'.
+3. **Due voci aperte e misurate**, dal giro del 27/08 su `link/default`: su `profilo` le
+   voci centrali della griglia card stanno **30px piu' in alto** che nel kit a sm, md e lg
+   e l'ultima riga torna allineata (due difetti che si compensano dentro una schermata a
+   Sigma 0; a md e lg le due card della stessa riga non sono nemmeno allineate fra loro,
+   1439 e 1469 dove il kit da' 1469 a entrambe); e su `assistenza-home` cinque titoli di
+   card sono istanze di `link/default` dove il kit ha un `<a>` dentro
+   `<h3 class="cards-text-heading">`, che l'ancora del set non copre.
+
+### Due cose da sapere prima di ripartire
+
+- ⚠ **`FIGMA_TOKEN` non era nell'ambiente**, quindi il **passo 0 (commenti aperti) non e'
+  stato eseguito** in questa sessione. `tools/gate/commenti.py` li prende dalla REST e
+  nessun tool MCP li espone: se il token c'e', il passo 0 va rifatto prima di aprire la
+  prossima schermata. Restano noti come aperti almeno il thread «da rivedere tutta» su
+  `posteid` (coperto dal lavoro, da chiudere a mano) e i ~74 censiti il 26/08.
+- **Il container parte senza dipendenze**: `npm install` e `pip install -r
+  requirements.txt` prima di qualunque sonda, altrimenti `playwright-core`, `PIL` e
+  `numpy` mancano e la catena di misura muore prima di misurare.
+
+
 ## Stato al 26/08 — base rigenerata, mozzo chiuso, e la classe dei gusci vuoti
 
 **La base era stale in entrambe le direzioni**: `grezzo/figma.tsv` e

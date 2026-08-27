@@ -197,3 +197,42 @@ altezze 555.936,8827 → **555.744,8827**, cioè **−192 esatti** = il Σ di qu
 - **La fotografia dell'hero a xs** accende 218 blocchi con picco 42: **non è un crop
   diverso** — il cerchio combacia entro 1px su quattro righe e la maglietta gialla è alla
   stessa `x` (213..243 su entrambi). È la ri-codifica del raster.
+
+## 27/08 — il «fotogramma» del 26/08 era un difetto vero, e valeva 849 px
+
+Rilievo dell'utente: *«serv-online-spedizioni si è mossa»*. **+849 / +136 / +184** su sm/md/lg
+contro una base che la dava a Σ 0. Richiusa a **4220,09 · 3062 · 3103 · 3021**, il kit alla
+cifra su tutte e quattro.
+
+> ⚠ **Il +849 a sm è ESATTAMENTE il numero che il 26/08 avevo archiviato come artefatto.**
+> La nota diceva: «dopo una scrittura su un `imageHash` il dump ha riportato sette bande mosse
+> su tre schermate chiuse — `brand` +249 a sm, `serv-online-spedizioni` +849 — rimisurate con
+> la camminata completa, tutte e sette erano ferme». Sono ricomparsi identici, con la
+> camminata completa, e questa volta la misura contro il **kit** dice che il difetto è reale.
+> *Due numeri che ricompaiono identici a giorni di distanza non sono rumore: quella diagnosi
+> ha chiuso un difetto vero chiamandolo artefatto della sonda.*
+
+Il delta si è ridotto a **due blocchi** e a **una causa sola**: le card `col-xs-12 col-sm-6`
+di `content-main` e di «funzionalità» erano `FIXED 360` a tutte e tre le bande (360 è la
+larghezza della main), quindi a sm ne entrava **una per riga** invece di due e a md/lg due
+invece che alla larghezza giusta.
+
+| | card Figma | card kit | blocco `content-main` | blocco «funzionalità» |
+|---|---:|---:|---|---|
+| sm | 360 | **348** | 1396 → 740 | 470 → 277 |
+| md | 360 | **458** | 756 → 620 | 269 ✅ |
+| lg | 360 | **558** | 762 → 578 | 275 ✅ |
+
+**I due token canonici esistevano già** — `tech/grid/wrap/xs-1-sm-2` su `minWidth` e
+`tech/grid/width/content/recipe/xs-12-sm-6` su `maxWidth`, che è la coppia dichiarata per
+`col-xs-12 col-sm-6`. Con `FILL` + i due legami le card escono **390 · 348 · 458 · 558**, cioè
+`(riga − gutter)/2`, e le altezze vengono da sé.
+
+> ⚠ **La chiamata è andata in timeout e aveva applicato TUTTO.** La regola già scritta —
+> *dopo un timeout si rilegge lo stato, non si ri-esegue* — ha evitato di scrivere due volte.
+
+⚠ Censimento di contorno: su 100 frame ci sono **44 righe `WRAP` con tutti i figli `FIXED` e
+nessun `minWidth` legato**. La maggior parte è legittima (celle di contenuto diverso: i
+`Fields` dei tile, le `row gx-3`), quindi il predicato da solo non discrimina — a distinguere
+è il confronto col kit, cioè il ciclo per schermata. Ma è la firma della classe che ha mosso
+due schermate chiuse in un giorno.

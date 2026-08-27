@@ -186,3 +186,123 @@ Il thread «**da rivedere tutta**» è coperto dal lavoro, ma resta aperto nel f
 le interfacce Figma disponibili espongono creazione/lettura/eliminazione dei
 commenti, non la risoluzione del thread. Va chiuso manualmente nell'interfaccia
 Figma senza cancellarlo.
+
+## 27/08 — l'equalizzazione non era una corsa: Σ 6,11 → 0,09
+
+Il giro precedente aveva chiuso la schermata dichiarando **intenzionale** lo scarto di
++5,34 a sm: *«la misura nel browser ha individuato una corsa temporale nel kit … la
+dichiarazione di equalizzazione resta inefficace di circa 5,6 px»*, e Figma rappresentava
+**l'intento del markup** portando la card Organizzazione all'altezza della card Operatore.
+
+**La premessa era falsa, e il controllo che la smentisce costa una sonda.** Se fosse una
+corsa, il risultato dipenderebbe da quando arrivano i font. Non dipende:
+
+| corsa (`scratchpad/sonda-posteid-equalize.mjs`, 768) | carte | documento |
+|---|---|---|
+| cache **fredda** | 369 / 374,59 | **1484,8594** |
+| cache **calda** | 369 / 374,59 | **1484,8594** |
+| cache calda, 2ª volta | 369 / 374,59 | **1484,8594** |
+| equalizzazione **ri-eseguita** a font pronti | 375 / 375 | 1491,2656 |
+
+Tre corse identiche alla cifra, `document.fonts.status === 'loaded'` in tutte e tre. Quello
+che il kit rende è **369 / 374,59**, sempre, e non è un fotogramma: dopo che `doEqualize` ha
+scritto il `min-height` nessuno lo ritocca più, quindi è lo stato finale della pagina.
+
+E il valore che Figma portava non era nemmeno quello dell'intento: l'intento — cioè
+l'equalizzazione ri-eseguita — dà **375 / 375 → 1491,27**, mentre Figma dava 374,6 / 374,6
+→ 1490,2. *Una divergenza dichiarata va confrontata con la cosa che dichiara di
+rappresentare: questa non combaciava con nessuna delle due.*
+
+### Che cosa fa `doEqualize`, misurato
+
+`utilita.js:315` prende `Math.max` di `Math.ceil(height)` — quindi se ha scritto **369** al
+momento in cui è girato **entrambe** le card erano ≤ 368,59. Le naturali, col `min-height`
+tolto:
+
+| banda | naturale org. | naturale oper. | `min-height` scritto | reso |
+|---|---:|---:|---:|---|
+| xs | 584,59 | 433,59 | — (a xs è **spenta**) | 584,59 / 433,59 |
+| sm | 368,59 | 374,59 | **369** = ceil(368,59) | **369 / 374,59** |
+| md | 392,59 | 398,59 | **393** = ceil(392,59) | **393 / 398,59** |
+| lg | 368,59 | 374,59 | **369** | **369 / 374,59** |
+
+Il titolo Operatore rifluisce **dopo** che l'equalizzazione è girata, la sua card cresce di
+5,594 e nessuno ripareggia. Il kit rende due card **disuguali**, per costruzione.
+
+Costa altezza di pagina a **sm sola** perché lì le card sono impilate (369+24+374,59+24);
+a md e lg stanno affiancate e la riga vale `max`, quindi alzare la prima non muove nulla —
+ed è la ragione per cui il difetto si vedeva a una banda su quattro.
+
+### Correzione
+
+Le due card tornano `HUG` con il **`min-height` che il kit scrive letteralmente** — che è
+anche ciò che CLAUDE.md prescrive per `doEqualize` («si riproduce con `minHeight`
+sull'elemento, non congelando l'altezza»). A lg è servito togliere anche il `FILL`
+verticale della `col-md-7`, che stirava la card all'altezza della riga.
+
+| banda | carte prima | carte dopo | kit |
+|---|---|---|---|
+| xs | 584,6 / 433,6 (`FIXED`) | 584,6 / 433,6 (`HUG`) | 584,59 / 433,59 |
+| sm | 374,6 / 374,6 | **369 / 374,6** | 369 / 374,59 |
+| md | 398,6 / 398,6 | **393 / 398,6** | 393 / 398,59 |
+| lg | 374,6 / 374,6 | **369 / 374,6** | 369 / 374,59 |
+
+⚠ A xs le due card erano `FIXED` **al valore giusto**: portarle a `HUG` non ha mosso un
+pixel (verificato prima/dopo nella stessa chiamata) — ma un `FIXED` al numero giusto è
+l'alibi che questo progetto ha già pagato tre volte, e ora il modello è onesto a tutte e
+quattro le bande.
+
+> **`minHeight` SI SCRIVE sulle istanze dentro uno SLOT di pagina.** La nota «cannot be
+> overridden in an instance: min-size» vale per la struttura interna di un'istanza; qui le
+> card sono contenuto autorato nello slot di `layout/page-shell` e la scrittura passa. È la
+> conferma, sul campo `min-size`, della regola già misurata il 16/08 per `layoutMode`.
+
+### Il residuo, nominato: la fascia PosteID
+
+Chiuse le card restava **−0,26 identico alle quattro bande**, cioè una causa sola. La
+scomposizione per blocco la nomina in una riga:
+
+| blocco | kit | Figma | Δ |
+|---|---|---|---|
+| fascia PosteID | **64,27** | **64** | **−0,27** |
+| `#content-abstract` | 154 · 158 · 168 · 188 | idem | 0 |
+| `#content-main` | 1276,19 · 1021,59 · 652,59 · 628,59 | +0,01 | +0,01 |
+
+Il logo `posteID@2x.png` è **342×96**: a 172 di larghezza — la misura che il kit gli dà —
+rende **48,2807**, non 48, e la colonna `py-2` fa `8 + 48,28 + 8 = 64,28`. In Figma
+l'istanza remota stava alla sua scatola arrotondata 172×48. Portata a **172 × 48,2807**:
+*la scatola è quella del kit, non quella dell'asset*.
+
+### Esito
+
+| banda | kit | Figma | Δ |
+|---|---:|---:|---:|
+| xs | 1811,4531 | 1811,4807 | +0,028 |
+| sm | 1484,8594 | 1484,8806 | +0,021 |
+| md | 1125,8594 | 1125,8806 | +0,021 |
+| lg | 1121,8594 | 1121,8806 | +0,021 |
+
+**Σ|Δ| = 6,11 → 0,09**, il pavimento dei float. Cancello: **200/200 frame**, zero monche,
+zero stantie, zero sbordamenti; ognuna delle quattro parti del dump si è mossa **solo** del
+delta di `posteid` — nient'altro nel file si è mosso. Checksum 555.594,8827 → **555.590,4052**.
+
+### Cancello visivo
+
+Blocchi 8×8: **12,78 / 8,38 / 8,04 / 7,01 %**. Nessuna differenza di contenuto:
+
+- il **confronto a scorrimento** dà minimi a `dx,dy` fra −3 e +3 su tutte le regioni in
+  testa al diff, con residui da antialiasing;
+- il titolo dell'hero a lg ha **inchiostro largo 770 in entrambi** (kit x99..869, Figma
+  x98..868): stessa stringa, stesso corpo, un pixel di scarto;
+- la **firma delle fasce** a sm conferma la correzione con un metodo indipendente
+  dall'altezza — fondo della prima card 697 (kit) contro 698 (Figma), stacco a 705 in
+  entrambi, fondo della seconda 1096 contro 1097. Prima della correzione la prima card
+  finiva ~5,6 più in basso.
+
+Il 12,78 % a xs è densità di testo su una banda stretta, non un difetto: le tre regioni più
+accese, guardate a scala 1, hanno contenuto identico — compreso il refuso **del kit**
+«Dati dell'**dell'**Organizzazione», che Figma riproduce fedelmente.
+
+⚠ **Passo 0 non eseguito**: `FIGMA_TOKEN` non è nell'ambiente di questa sessione, quindi i
+commenti aperti non sono leggibili. Il thread «da rivedere tutta» risulta ancora aperto dal
+giro del 23/08 e va chiuso a mano nell'interfaccia.
