@@ -202,14 +202,15 @@ renderizzato su 50 pagine, non letti dal CSS.
     La libreria conosce già il rimedio — un filo bianco fra il controllo e l’anello, come sul
     cursore della barra di scorrimento — e nel kit lo applica a **3 anelli su 1.995**.
 
-14. **Il background di Card Trendy ha la focus area dal lato che il CSS taglia.**
-    `ASSET-GRAFICI.md` p.53 dichiara l'asset **1138×1138 con focus area in basso a SINISTRA**
-    (334×360); `.panel-cards-trendy` lo posiziona con `background-position: 100% 100%`, cioè
-    ancorato in basso a **destra**, e `background-size: auto`, cioè mai scalato. Sotto lg la
-    card è più stretta dell'asset, quindi il taglio cade **sulla sinistra** — proprio dove sta
-    la focus: 199 px persi a md (ne restano 135 su 334), 419 a sm, 749 a xs. A lg (card 1140)
-    l'immagine entra intera. Documento e CSS si contraddicono, e nessuno dei due è sbagliato
-    da solo: o l'asset consegna la focus a destra, o il CSS ancora a sinistra.
+14. **La didascalia della focus area di Card Trendy contraddice il proprio disegno.**
+    `docs/Posteit_assetGrafici_agenzie_20072026.pdf` p.53 scrive «Area focus: **basso sx**
+    334*360 px», e il diagramma accanto disegna quel rettangolo **a filo dell'angolo in basso
+    a DESTRA** del quadrato 1138×1138 (misurato sul PDF: distanza dal bordo destro **0**, dal
+    bordo basso **0**). Ha ragione il disegno, e lo conferma il CSS: `.panel-cards-trendy`
+    ancora lo sfondo con `background-position: 100% 100%`, quindi la focus è esattamente la
+    parte che sopravvive a ogni banda (la card più stretta è 390 > 334). È un refuso di due
+    lettere in una linea guida di consegna, ma manda l'agenzia a comporre l'asset dal lato
+    sbagliato — e chi verifica il codice contro il documento apre un conflitto che non esiste.
 
 ## 3. Figma, in numeri
 

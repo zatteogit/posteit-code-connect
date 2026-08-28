@@ -10460,7 +10460,15 @@ decorativo `ABSOLUTE` non può muovere un'altezza, ed è esattamente la classe d
 cancello numerico non vede. La misura, la ragione e l'avvertimento sul 1140 stanno ora nella
 descrizione dei due set e di `.atom/media/trendy/background`, e nel nome dei nodi.
 
-⚠ **Tensione fra documento e CSS, da segnalare e non da modellare**: `ASSET-GRAFICI.md` p.53
-dà alla focus area del background trendy la posizione **basso-sinistra** (334×360), e il CSS
-ancora a **destra** — quindi sotto lg il taglio mangia proprio la focus (a md ne restano 135
-su 334). Il kit rende così: la fedeltà non è in discussione, il difetto è del kit.
+> **La didascalia di una slide e il suo disegno si contraddicevano, e ha ragione il disegno.**
+> Avevo aperto una «tensione fra documento e CSS»: p.53 scrive «Area focus: **basso sx**
+> 334*360» e il CSS ancora a destra, quindi sotto lg il taglio avrebbe mangiato proprio la
+> focus. Il rilievo dell'utente — *«a me torna che il focus fosse a destra»* — ha mandato a
+> rileggere il **diagramma** invece della didascalia: il rettangolo 334×360 è disegnato **a
+> filo dell'angolo in basso a DESTRA** (misurato sul PDF: distanza dal bordo destro 0, dal
+> bordo basso 0). Documento e CSS **concordano**: la focus è esattamente la parte che
+> `background-position: 100% 100%` conserva a ogni banda, perché la card più stretta è 390 >
+> 334. Il conflitto era un refuso di due lettere, e la mia sintesi aveva trascritto la
+> didascalia. *Quando una specifica ha una didascalia e un disegno, sono due sorgenti: se
+> divergono vince quella che il codice conferma, e la sintesi deve dire quale delle due ha
+> letto.* Refuso registrato in `CENSIMENTO.md` §14 (difetto della linea guida, non del kit).
