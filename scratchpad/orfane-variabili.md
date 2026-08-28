@@ -65,3 +65,47 @@ Alcune hanno già una storia scritta altrove in questo repo:
 una libreria pubblicata la guardia che autorizza è `hiddenFromPublishing` — che qui non vale:
 queste collection sono pubblicate, quindi «zero consumatori in questo file» non è «zero
 consumatori».
+
+---
+
+## ⚠ CORREZIONE (27/08): il censimento leggeva un carrier solo, e due orfane erano false
+
+Questo rapporto contava tre carrier — alias fra variabili, legami da uno stile, legami di
+nodo (`node.boundVariables`) — e **ne mancava un quarto**: gli **alias su PROPERTY**, cioè
+`instance.componentProperties[k].boundVariables.value` (che compare anche in forma aggregata
+sotto `node.boundVariables.componentProperties`).
+
+È la trappola già scritta in `CLAUDE.md` il 06/08 — *«un censimento che guarda un carrier solo
+accusa chi usa quello migliore»* — e questo rapporto ci è caduto dentro esattamente come il
+predecessore che quella nota descriveva.
+
+**Perimetro dell'errore, misurato**: su tutte le page di libreria (31.307 nodi) e su tutti i
+200 frame di pagina (85.446 nodi), le variabili consumate **solo** per quel carrier sono
+**quattro**:
+
+| variabile | dove | conto |
+|---|---|---|
+| `component/button/group/responsive-size` | property `Size` delle istanze nello slot `Bottoni` | 4 nel set + ~68 sulle pagine |
+| `component/header/top/show-bar-from-sm` | property `show-top-bar` dell'header, sui 4 frame di `banner` | 4 |
+| `component/header/show-assistenza-label` | property `label` di `.atom/top-menu-action` | 5 |
+| `component/header/fedbar/show-login-label` | idem | 5 |
+
+Le prime due erano **nell'elenco delle 104 orfane**, e sono false. Le altre due non lo erano
+(hanno anche legami di nodo).
+
+> **`component/button/group/responsive-size` era il caso che questo rapporto segnalava come
+> «il segnale più interessante dei 54»** — «citata più volte come *la* forma raccomandata …
+> che sia a zero consumatori è il segnale più interessante». Il segnale era vero e puntava
+> alla cosa sbagliata: non era il file ad aver abbandonato la forma raccomandata, era il
+> censimento a non saperla leggere. *Quando un rapporto trova sorprendente proprio il caso
+> esemplare, il primo sospettato è il predicato.*
+
+> **`component/header/top/show-bar-from-sm` era stata DEPRECATA su quel dato**, il 27/08, con
+> la motivazione «portatore sbagliato: è una scelta per pagina, non per modo». La scelta *è*
+> per pagina — una su 37 — ma il modo in cui la pagina la esprime è proprio l'alias del token
+> per modo sulla property d'istanza, cioè la composizione «BOOLEAN di componente × BOOLEAN
+> responsive» che `CLAUDE.md` documenta. Deprecazione revocata, con la storia scritta nella
+> descrizione.
+
+**Conto rivisto: 104 → 102 orfane**, di cui 55 dichiarate per costruzione e **52** che
+chiedono una decisione per famiglia.
