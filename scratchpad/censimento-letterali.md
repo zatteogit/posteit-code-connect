@@ -89,14 +89,37 @@ scelta dipende dal **ruolo**. Si fa **per famiglia, misurando il kit** — mai i
 concentrati: `text-field/text-field` 157, `box-message/default/medium` 101, `Footer-MiCo` 68,
 `.building-blocks/campaign-slide` 65, `call/default` 64, `text-area/text-area` 61.
 
-## 4. I morsetti: 366 su Data display, e 348 sono due set
+## 4. I morsetti: 366 su Data display, e la diagnosi era sbagliata due volte
 
-`.building-blocks/table/row-bordered` **180** e `.building-blocks/table/row` **168** sono
-`minWidth`/`maxWidth` non legati sulle celle. Il file lo ha già argomentato — *«ogni tabella
-con colonne non uguali chiede il proprio set di riga, finché non si trova di meglio»*, perché
-Figma divide lo spazio libero in parti **uguali** e le proporzioni di `table-layout: auto` non
-sono esprimibili. Quindi **non sono un difetto**, sono un modello dichiarato — ma la
-dichiarazione sta in un diario, non nella descrizione dei due set.
+⚠ **Riletto il 28/08: questo paragrafo, come era scritto, diceva il falso.** Diceva che i 366
+erano `minWidth`/`maxWidth` sulle celle e che portavano le proporzioni di `table-layout: auto`,
+quindi «non sono un difetto, sono un modello dichiarato». Erano invece **`minHeight: 51`**,
+senza ancora e senza ragione scritta, e **inerti**: il kit dà alla cella `padding: 24px` +
+`line-height: 1.5rem` (`core.css:11860-11870`), quindi una cella a una riga misura
+`24+24+24 = 72` e il pavimento a 51 non poteva mordere. Mordeva un caso solo — la cella vuota,
+dove avrebbe tenuto 51 contro i 48 del kit.
+
+**Erano già stati rimossi il 27/08**, con la guardia «solo dove il morsetto non morde»: righe
+**72** (73 su `row-bordered`, il pixel del `border-collapse`) e celle **72** prima e dopo, 200
+altezze identiche alla cifra. La ragione è scritta in tutte e tre le descrizioni dei set, con
+il divieto di ri-aggiungerli.
+
+E le **larghezze** proporzionali non erano portate dai morsetti: le porta una **variabile per
+modo legata alla `width`** della cella, sulla main, con l'ultima cella `FILL` — misurato sui
+consumatori vivi il 28/08. `row-bordered columns=2` (approfondimento) lega
+`component/table/column/label-width` = 280,17 · 309,88 · 337,36 · 414,56, cioè il 46,27 %
+costante; `row-cap` (cerca-risultati-luoghi) lega i tre `component/table/cap/col-N-width`, e
+rende 312,56 / 382,17 / 217,2 / 228,07 a lg, cioè il 27,42 / 33,52 / 19,05 / 20,00 % del kit.
+Nessuna delle due tabelle vive è regredita a colonne uguali; l'equipartizione che si vede sulle
+main è il default della variante, non la resa.
+
+> **Un censimento che conta quanti morsetti ci sono, e non QUALE campo e se morde, produce la
+> conclusione opposta a quella giusta.** Qui ha trasformato un difetto inerte da rimuovere in
+> un «modello dichiarato da documentare», e la voce è sopravvissuta un giorno intero perché il
+> numero — 366, concentrato su due set — era coerente con la spiegazione sbagliata. La regola
+> che l'avrebbe evitata era già scritta il 28/08 sui morsetti di Card (*«il predicato che
+> ordina il lavoro non è "è un letterale": è "morde"»*), e non l'avevo applicata all'indietro
+> alla mia stessa lista.
 
 ⚠ E i morsetti restano la classe che **`overriddenFields` non elenca**: ha già prodotto
 quattro diagnosi sbagliate (`a01`, `Card/picture/stretch`, `Card/bg/config-01`,
@@ -114,7 +137,9 @@ quattro diagnosi sbagliate (`a01`, `Card/picture/stretch`, `Card/bg/config-01`,
    il difetto che nessun censimento sui valori trova.
 4. **Le spaziature** → per famiglia, dentro il giro di quella famiglia. 2646 nodi non sono una
    passata: sono il lavoro di fondo di tutta la fase.
-5. **I morsetti delle tabelle** → non correggerli, **scriverli** nella descrizione dei due set.
+5. ~~**I morsetti delle tabelle** → non correggerli, **scriverli** nella descrizione dei due
+   set.~~ **CHIUSA il 27/08, e con l'azione opposta**: erano `minHeight` inerti e sono stati
+   **rimossi**, con la ragione scritta nelle descrizioni. V. §4, riscritto il 28/08.
 
 ---
 

@@ -10814,3 +10814,40 @@ immagine di `wizard/default`. Cancello identico alla cifra su tutte e quattro le
 > la page `Card` ha risposto **zero component set**: stanno a profondità **8-9**. Non
 > fallisce, risponde «non c'è» — e la conclusione ovvia («l'ho rinominato male ieri») manda a
 > cercare tutt'altro.
+
+## Un censimento che conta i morsetti e non guarda il CAMPO conclude l'opposto (28/08)
+
+La voce 5 del piano letterali diceva: *«i morsetti delle tabelle non si correggono, si
+**scrivono** nella descrizione dei due set»* — 366 su Data display, «`minWidth`/`maxWidth`
+sulle celle, che portano le proporzioni di `table-layout: auto`, quindi un modello dichiarato».
+Ri-misurata prima di eseguirla, **era falsa su tutti e tre i punti**, e l'azione giusta era
+quella opposta — già eseguita il giorno prima.
+
+- Erano **`minHeight: 51`**, senza ancora e senza ragione scritta, e **inerti**: il kit dà alla
+  cella `padding: 24px` + `line-height: 1.5rem` (`core.css:11860-11870`), quindi una cella a
+  una riga misura **72** e il pavimento a 51 non poteva mordere. L'unico caso in cui mordeva è
+  la cella vuota, dove teneva 51 contro i 48 del kit.
+- Erano già stati **rimossi il 27/08**, con la ragione e il divieto di ri-aggiungerli scritti
+  in tutte e tre le descrizioni dei set.
+- Le **larghezze** proporzionali non le portavano loro. Le porta una **variabile per modo
+  legata alla `width` della cella, sulla main, con l'ultima cella `FILL`** — che è esattamente
+  il carrier che il file aveva previsto quando aveva scritto *«l'unico carrier possibile è una
+  variabile per modo su una main»*. Misurato sui consumatori vivi: `row-bordered columns=2` di
+  `approfondimento` lega `component/table/column/label-width` (280,17 · 309,88 · 337,36 ·
+  414,56 = il **46,27 %** costante) e `row-cap` di `cerca-risultati-luoghi` lega i tre
+  `component/table/cap/col-N-width`, rendendo 312,56 / 382,17 / 217,2 / 228,07 a lg, cioè il
+  27,42 / 33,52 / 19,05 / 20,00 % del kit. **Nessuna tabella viva è a colonne uguali.**
+
+> **L'equipartizione che si vede aprendo il set NON è la resa.** La prima variante di
+> `.building-blocks/table/row` mostra sei celle a 133,33 — il default della variante, con tutte
+> le celle `FILL` — e da lì avevo concluso una regressione a `table-layout: fixed`. Sui frame di
+> pagina le stesse celle escono proporzionali, perché il legame vive sulle varianti che i
+> consumatori usano davvero. *Una main si legge per capire il modello, mai per giudicare la
+> resa: le due cose divergono per costruzione ogni volta che il carrier è per variante.*
+
+> **Il predicato che ordina il lavoro è «morde», non «è un letterale» — e vale all'indietro
+> sulle proprie liste.** La regola era stata scritta poche ore prima sui morsetti di Card, e non
+> l'avevo applicata alla voce che avevo in coda. Il numero — 366, concentrato su due set — era
+> coerente con la spiegazione sbagliata, ed è questo che l'ha tenuta in piedi: *una lista di
+> lavori scritta su un conteggio va ri-misurata prima di eseguirla*, quinta volta in questo
+> file.
