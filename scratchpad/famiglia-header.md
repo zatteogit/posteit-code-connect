@@ -213,3 +213,59 @@ arrivate ai template**, quasi tutte mie, delle ultime due settimane.
 identica in 22 combinazioni su 23. Corretta anche l'apertura della descrizione del
 set, che diceva **`a.btn.btn-xs…`**: quell'`a` e' proprio l'affermazione che la
 misura del 05/08 smentisce, e mandava chi verifica dalla parte sbagliata.
+
+## La copertura, chiusa a 232 su 232 (28/08)
+
+Chiuse le sei derive, `copertura_cc.mjs` — il censimento fatto dall'ALTRO lato,
+che cammina le page e sottrae i citati — ha riportato **22 scoperti produttivi**.
+Venti erano la page `Asset`, cresciuta di venti componenti in due settimane
+(cascata degli asset, terzo gradino) senza che nessuno scrivesse i template; due
+erano componenti costruiti in questa stessa sessione, `scrim` (26/08) e
+`.atom/carousel-indicator` (27/08).
+
+> **Un censimento che parte dal codice non puo' vedere un componente NUOVO — e la
+> forma piu' comune del buco e' proprio quella.** `dump_component_props_rest.mjs`
+> prende i bersagli dai `// url=`, quindi la sua copertura e' «tutto quello che ho
+> gia' mappato»: e' verde per costruzione. Il buco lo trova solo il censimento che
+> parte dalle page.
+
+Scritti 22 template, tutti col markup **misurato dal kit**, non dedotto. Tre cose
+che il giro ha nominato e che non erano nella lista di partenza:
+
+- **Quattro asset su venti non sono `<img>`**: `ico-generic-{sim,ppay,chiamaci,vieniinposte}`
+  sono `background-image` INLINE (sullo `.keybtn-wrap` i primi due, sul
+  `.cards-wrap.panel-wrap` gli altri) e sono serviti **solo in @2x** — nessun
+  `srcset`, nessun fallback di densita', nessun testo alternativo. Il template
+  emette l'attributo `style`, che e' quello che il kit scrive davvero. Stessa
+  divergenza gia' dichiarata su `.atom/carousel-servizio`.
+- **`qr-login` sta nel kit in DUE versioni divergenti**, e quella con due attributi
+  `class` (il secondo lo ignora il parser) vive in `pills-light-login.html`, che
+  **nessuna pagina include**. Il template emette la forma di produzione,
+  `login.shtml:179`. *La regola dell'ancora vale sugli include come sulle classi.*
+- **I due launcher hanno un nome in Figma e un altro nel kit**: `login-bp`/`login-pp`
+  contro `bp@1x.png`/`pp@1x.png`. Chi cerca il file dal nome del componente non lo
+  trova.
+
+### E `.atom/carousel-indicator` modella un elemento che il kit NON DIPINGE
+
+Scrivendone il template la misura si e' rovesciata. L'`<ol class="carousel-indicators
+**sr-only**">` (content-hero-double-01.html:137) e' `position:absolute` con
+`clip: rect(0,0,0,0)`, `height: 1px`, `overflow: hidden`, `margin-left: -400,19`:
+i pallini esistono per i lettori di schermo e **non rendono un pixel**.
+
+> **Gli stili calcolati di un elemento ritagliato sono giusti come valori e non
+> sono un rendering.** Il 27/08 avevo misurato 12x12 pieno bianco e 10x10
+> contornato e li avevo scritti come resa; erano `getComputedStyle` su nodi che il
+> clip cancella. E la firma era nella riga che avevo scritto io: «la ul e' alta 1
+> (i li sono inline-block e sbordano)» — l'altezza 1 non erano i figli che
+> sbordano, **era il clip**, cioe' la prova che avevo in mano e ho letto come un
+> dettaglio di impaginazione. Corretta la descrizione del set; il template emette
+> il markup vero, `sr-only` compreso, perche' emettere il solo `<li>` farebbe
+> credere il contrario a chi copia lo snippet.
+
+Il set resta (ha zero istanze e non va composto in `hero/content-double`) e va
+nel blocco «Dichiarato e non reso» di Foundations, accanto alle nove righe gia'
+censite il 26/08.
+
+**Copertura: 232 su 232, zero scoperti produttivi, zero orfani.** I cinque
+scoperti in `.backup` sono archivio, esclusi dal gate per costruzione.
