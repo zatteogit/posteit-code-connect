@@ -202,6 +202,16 @@ renderizzato su 50 pagine, non letti dal CSS.
     La libreria conosce già il rimedio — un filo bianco fra il controllo e l’anello, come sul
     cursore della barra di scorrimento — e nel kit lo applica a **3 anelli su 1.995**.
 
+14. **La didascalia della focus area di Card Trendy contraddice il proprio disegno.**
+    `docs/Posteit_assetGrafici_agenzie_20072026.pdf` p.53 scrive «Area focus: **basso sx**
+    334*360 px», e il diagramma accanto disegna quel rettangolo **a filo dell'angolo in basso
+    a DESTRA** del quadrato 1138×1138 (misurato sul PDF: distanza dal bordo destro **0**, dal
+    bordo basso **0**). Ha ragione il disegno, e lo conferma il CSS: `.panel-cards-trendy`
+    ancora lo sfondo con `background-position: 100% 100%`, quindi la focus è esattamente la
+    parte che sopravvive a ogni banda (la card più stretta è 390 > 334). È un refuso di due
+    lettere in una linea guida di consegna, ma manda l'agenzia a comporre l'asset dal lato
+    sbagliato — e chi verifica il codice contro il documento apre un conflitto che non esiste.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.

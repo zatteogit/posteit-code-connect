@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=7153-133065
 // source=kit_posteit_current/includes-da/footer/footer-content-info-milano-cortina.html
-// component=Footer-MiCo
+// component=footer/milano-cortina
 import figma from 'figma'
 
 const instance = figma.selectedInstance

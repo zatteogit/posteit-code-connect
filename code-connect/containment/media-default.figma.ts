@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11301-80983
 // source=kit_posteit_current/includes-da/object/pills-light-media-object-01.html
-// component=Media/default
+// component=media/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance

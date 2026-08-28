@@ -5,60 +5,74 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// I due bottoni non sono INSTANCE_SWAP ma istanze figlie fisse del gruppo.
-// Li risolvo per id Code Connect invece che per nome layer, così il template
-// non si rompe se in Figma il layer viene rinominato.
-const primary = instance.findConnectedInstance('button-default-on-light')
-let primaryCode
-if (primary && primary.type === 'INSTANCE') {
-  primaryCode = primary.executeTemplate().example
-}
+// `.btn-container` — il contenitore dei bottoni di fine blocco. Nel kit non ha
+// quasi CSS proprio: due margini (`core.css:9118` dà 8px sopra ogni `.btn`,
+// `:12744` dà 8px sotto al container **solo a xs**) e tutto il resto lo fanno le
+// utility che la pagina gli scrive addosso — `clearfix`, `mt-*`, `text-xs-center`,
+// `btn-container-center`, `btn-container-right`, `block-xs` sui figli.
+//
+// ⚠ I BOTTONI SONO UNO SLOT dal 19/08, non due istanze figlie fisse. Il
+// censimento che ha deciso il cambio: su un quarto delle bande, 171 istanze
+// producevano **20 firme di contenuto distinte** — uno o due bottoni, tre
+// famiglie diverse (`button/default`, `button/text/default`, `button/icon`),
+// etichette per pagina. Quante ce ne sono, di che famiglia e con che etichetta
+// lo decide la PAGINA. `getSlot` torna un `ResultSection[]`: va solo
+// interpolato, mai concatenato con `+` o `.join()`.
+const bottoni = instance.getSlot('Bottoni')
 
-const textButton = instance.findConnectedInstance('button-text-on-white')
-let textButtonCode
-if (textButton && textButton.type === 'INSTANCE') {
-  textButtonCode = textButton.executeTemplate().example
-}
-
-// NOTA: in Figma `responsive` è una variante del gruppo, ma nel kit la classe
-// corrispondente (`btn-responsive`, media query riga 6393) va sul singolo .btn,
-// non sul contenitore. Un template genitore non può iniettare classi
-// nell'output dei figli, quindi il valore viene solo esposto in metadata.props.
+// `responsive` = i bottoni portano `.btn-responsive` (36 a xs e sm, 52 da md,
+// `core.css` media query :6393). ⚠ La classe va sul singolo `.btn`, non sul
+// contenitore, e un template genitore non può iniettare classi nell'output dei
+// figli: in Figma la stessa rampa è portata dalla property `Size` delle istanze
+// nello slot, legata a `component/button/group/responsive-size` (STRING per modo:
+// `xs` fino a sm, `default` da md). Il figlio emette quindi `btn-xs` dove il kit
+// scrive `btn-responsive` — stessa altezza, classe diversa. Vedi DIVERGENZE 2.
 const responsive = instance.getEnum('responsive', {
   false: false,
   true: true,
 })
 
-// `layout` NON HA UNA CLASSE SUL CONTENITORE, e cercarla in `.btn-container` non
-// dà niente: nel kit le uniche regole di quel contenitore sono i margini
-// (`core.css:9118-9128`, 8px sopra ogni `.btn`), e i bottoni stanno affiancati
-// perché `.btn` è `inline-block`. L'impilamento lo fa **un wrapper per
-// bottone**: `<span class="block-xs">`, che è `display: block !important` sotto
-// 767 (`core.css:2449-2451`) — 22 occorrenze nel kit, sempre attorno a un
-// singolo `.btn`.
-// Ne discendono due cose. La prima: `stacked` si emette avvolgendo, non
-// aggiungendo una classe al gruppo. La seconda, che è il limite vero: il
-// wrapper impila **solo sotto 768**, quindi `layout=stacked` in Figma descrive
-// una resa che nel kit vale a xs e non alle altre bande. Vedi DIVERGENZE.
+// `layout` NON HA UNA CLASSE SUL CONTENITORE: i bottoni stanno affiancati perché
+// `.btn` è `inline-block`, e a impilarli è **un wrapper per bottone** —
+// `<span class="block-xs">`, `display: block !important` sotto 767
+// (`core.css:2449`). Nel kit sono 22 occorrenze, sempre attorno a un singolo
+// `.btn`; i consumatori veri sono le **5 pagine con due span** (`a03`, `b01`,
+// `b03`, `gamma`, `menu`): le altre 16 ne hanno uno solo, che diventa a tutta
+// larghezza e non impila niente, perché non ha con chi.
 const layout = instance.getEnum('layout', {
   inline: 'inline',
   stacked: 'stacked',
 })
 const impila = layout === 'stacked'
-const avvolgi = (codice: unknown) => (impila ? figma.code`<span class="block-xs">${codice}</span>` : codice)
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `layout=stacked` NON È UNO STATO STABILE, è una banda. Il `block-xs` che
+// 1) `layout=stacked` NON È UNO STATO STABILE, È UNA BANDA. Il `block-xs` che
 //    impila vale solo sotto 767: da sm i due bottoni tornano affiancati comunque.
 //    In Figma `layout` è un asse senza breakpoint, quindi una variante `stacked`
-//    guardata a lg descrive una resa che il kit non ha. O l'asse diventa
-//    responsive, o va detto sul componente che vale a xs.
-// 2) `responsive` HA LO STESSO PROBLEMA AL CONTRARIO: la classe `btn-responsive`
-//    (`core.css` media query :6393) va sul singolo `.btn`, non sul contenitore, e
-//    un template genitore non può iniettare classi nell'output dei figli. Il
-//    valore resta esposto in metadata.props e basta.
+//    guardata a lg descrive una resa che il kit non ha — e infatti i consumatori
+//    la montano sulla sola banda xs. O l'asse diventa responsive, o va detto sul
+//    componente che vale a xs.
+// 2) IL WRAPPER È PER BOTTONE, LO SLOT È UNO SOLO. `getSlot` restituisce il
+//    contenuto in blocco, quindi non posso avvolgere ogni figlio nel suo
+//    `<span class="block-xs">`: emetto il wrapper attorno all'insieme e lo
+//    dichiaro qui. Per emetterlo bottone per bottone servirebbe uno slot che
+//    esponga i figli singolarmente, oppure il wrapper come componente a sé.
+// 3) `.btn-responsive` CONTRO `Size` (vedi sopra): la rampa è la stessa, la
+//    classe emessa no. Chiuderla vuol dire far emettere `btn-responsive` al
+//    figlio quando il genitore è `responsive=true` — cioè un'informazione che
+//    oggi il figlio non riceve.
+// 4) LE UTILITY DEL CONTENITORE NON HANNO PROPERTY. `clearfix`, `mt-*`,
+//    `text-xs-center`, `btn-container-center|right` sono la metà del
+//    comportamento di questo elemento e in Figma sono padding e allineamenti
+//    scritti sull'istanza. Emetto `clearfix`, che è la più frequente.
+//    ⚠ Misurato il 20/08 su 453 contenitori × 4 bande: **294 allineati a
+//    sinistra a tutte e quattro le bande, 92 centrati, 67 misti** — nel kit
+//    l'allineamento non è del componente, è il `text-align` ereditato, cioè lo
+//    decide il consumatore.
 export default {
-  example: figma.code`<div class="btn-container clearfix">${avvolgi(primaryCode)}${avvolgi(textButtonCode)}</div>`,
+  example: impila
+    ? figma.code`<div class="btn-container clearfix"><span class="block-xs">${bottoni}</span></div>`
+    : figma.code`<div class="btn-container clearfix">${bottoni}</div>`,
   id: 'button-group-default',
   metadata: {
     nestable: true,

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9175-59572
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/default/on-light
+// component=button/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -55,10 +55,19 @@ if (icon && icon.type === 'INSTANCE') {
 // con la differenza che qui il ramo perso non è mezzo componente ma un
 // modificatore, e che nessuno dei due gate di allora lo vedeva: `parse` guarda
 // la forma del file, `tsc` tratta i nomi di property come stringhe.
-// Rimessa come `Full Width At Xs#13965:0`, BOOLEAN non visiva con default
-// `false` — stessa forma di `Is Link` e `Truncate Label`, che è l'idioma di
-// questo file per «modificatore che agisce sul contenitore».
-const fullWidthAtXs = instance.getBoolean('Full Width At Xs')
+// ⚠ E IL 27/08 HA CAMBIATO TIPO: da BOOLEAN a **asse VARIANTE**, perché una
+// BOOLEAN di componente pilota `visible`, `characters` e `mainComponent` — non
+// `layoutSizingHorizontal`. Per una differenza di SIZING l'unico portatore che
+// Figma offre è la variante, e le 16 varianti sono diventate 32 (il `wrap` è
+// `HUG` sulle `false` e `FILL` sulle `true`). Chi l'aveva dichiarata BOOLEAN
+// aveva individuato il fatto del kit e scelto il carrier che non poteva
+// portarlo: l'orfana era la diagnosi, non il difetto.
+// Per il template cambia solo il metodo — `getBoolean` su un asse variante
+// restituisce `undefined`, cioè di nuovo la classe mai emessa.
+const fullWidthAtXs = instance.getEnum('Full Width At Xs', {
+  false: false,
+  true: true,
+})
 
 // `btn-ellipsis` (`core.css:9990`) è `max-width: 100%` + `overflow: hidden` +
 // `text-overflow: ellipsis`. Misurato in un contenitore da 200px: senza la

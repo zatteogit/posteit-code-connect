@@ -427,7 +427,36 @@ cancello sono identiche alla cifra (555.630,4052 prima e dopo).
 `Icone App`, e una copia nella page `Asset` rende la pagina leggibile, non fa entrare
 l'asset nel design system.
 
-## 14. Il marchio TG Poste (28/08)
+## §14 — `.box-messages` inverte l'etichetta di `.btn-primary` in hover (28/08)
+
+**Difetto del kit, contestuale, da correggere lato HTML — non modellato in Figma.**
+
+Dentro un `.box-messages` (`-large` o `-medium`) la regola
+
+```css
+.box-messages-large.box-messages a:hover,
+.box-messages-medium.box-messages a:hover { color: #0047bb; }
+```
+
+ha specificità **(0,3,1)** e batte `.btn-primary:hover { color: #fff }` (0,2,0). Il
+risultato, misurato sul DOM di `form-01`@1334 con `CSS.getMatchedStylesForNode`:
+
+| | fondo | etichetta | icona |
+|---|---|---|---|
+| `.btn-primary` a riposo | `#0047BB` | `#FFFFFF` | `#FFFFFF` |
+| **`.btn-primary:hover` dentro `.box-messages`** | **`#4270E4`** | **`#0047BB`** | **`#FFFFFF`** |
+| `.btn-primary:hover` altrove | `#4270E4` | `#FFFFFF` | `#FFFFFF` |
+
+Cioè **blu su blu** — contrasto ≈ 1,7:1, sotto ogni soglia — e per giunta con
+l'icona che resta bianca, perché la regola `.btn-primary:hover svg { fill: #fff }`
+non viene toccata: nello stesso bottone convivono due colori per lo stesso ruolo.
+
+La correzione appartiene al kit: la regola dei link di `.box-messages` deve
+escludere i `.btn` (`a:not(.btn):hover`), come già fa `.panel-cards .cards-content
+a:not(.btn)` a `core.css:160`. **In Figma non si modella**: è un effetto del
+contesto, non uno stato della famiglia, e una variante che lo riproducesse
+renderebbe permanente un difetto.
+## §15 — Il marchio TG Poste (28/08)
 
 Il kit rende `logo-tg-poste@2x.png` (226×82) in due punti — il marchio di fedbar
 (`includes-da/header/header-content-fedbar.html:29` e la gemella `-logged`) — e la

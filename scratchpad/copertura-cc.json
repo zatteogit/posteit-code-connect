@@ -1,10 +1,10 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-08-25T07:13:17.287Z",
- "pagine": 17,
- "vivi": 213,
- "citati": 208,
+ "quando": "2026-08-28T05:50:50.736Z",
+ "pagine": 18,
+ "vivi": 237,
+ "citati": 232,
  "coperturaProduttivaCompleta": true,
  "scoperti": [
   {

@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-const label = instance.getString('Label Text')
+const label = instance.getString('Label')
 
 // Nel kit il link ha UNA SOLA dimensione: `.btn.btn-link` (riga 2949) ha
 // specificità 0,2,0 e viene dopo `.btn-xs` (riga 2578, 0,1,0), quindi
@@ -15,9 +15,13 @@ const label = instance.getString('Label Text')
 // stata rimossa dalla libreria: il set ora ha il solo asse `State`.
 
 // hover nel kit è la pseudo-classe `.btn.btn-link:hover` (underline): nessuna classe.
+// `pressed` (#00297A) e' un terzo colore, non una terza classe: come hover,
+// nel kit e' la pseudo-classe `.btn.btn-link:active`. Mappato perche' una
+// variante viva non mappata diventa `undefined` a runtime.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
+  pressed: '',
 })
 
 // Le due posizioni condividono un unico INSTANCE_SWAP `Icon Type`.

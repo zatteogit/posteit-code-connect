@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3159-56454
 // source=kit_posteit_current/pages/posteit/scheda-concept-a05-boxed.shtml
-// component=.building-blocks/advantage-detail-spec/boxed
+// component=building-blocks/advantage-detail-spec/boxed
 import figma from 'figma'
 
 const instance = figma.selectedInstance
