@@ -10945,3 +10945,86 @@ questa la classe col miglior rapporto valore/rischio della fase.
   solo markup, e la resa delle due card appuntamento è quella di `.panel-cards-default`. Chi
   la cerca in `core.css` non la trova e conclude che l'ancora sia sbagliata; ora è scritto
   che non lo è.
+## La page `Extra`: due oggetti di produzione che nel kit non ci sono (28/08)
+
+Richiesta: cercare nel kit il bottone «Guarda il TGPoste», il player PIP del TGPoste e il
+banner dei cookie, e ricostruirli su una page `extra`. **Nel kit non c'è nessuno dei tre**
+— e la parte utile della ricerca è cosa c'è al loro posto, perché è quello che fa sembrare
+che la risposta esista. Diario, misure e prove in
+[`scratchpad/extra/RAPPORTO.md`](scratchpad/extra/RAPPORTO.md).
+
+- «TG Poste» nel kit è **il marchio in fedbar** (`header-content-fedbar.html:29`, con la
+  voce testuale accanto **commentata via**), una voce del drawer siti, e basta.
+- Il **banner cookie** nel kit è il solo link «Preferenze Cookie» del piede
+  (`footer-content-extra.html:15`). Il banner è un widget **TrustArc**
+  (`domain=posteitaliane.com`, `noticeType=bb`) iniettato da Adobe Launch: nel markup di
+  poste.it esistono solo i due contenitori vuoti, `#consent_blackbar` in cima al `<body>`
+  e `#teconsent` nel piede.
+- Il **player PIP non esiste**, in nessuno dei tre posti. Su tgposte.poste.it il video è
+  un iframe di terze parti (`tgposte-service.postestreamhub.net/acn_player`). *Ciò che
+  flotta su poste.it è il bottone, non un player* — ed è quasi certamente l'origine del
+  ricordo.
+
+> **Due oggetti che flottano insieme non hanno lo stesso perimetro.** Il bottone TG Poste
+> sta **sulla sola home** (modulo `test-tgposte`); il banner cookie sta su **tutte** le
+> pagine, **404 comprese**. Verificato su cinque URL, e costa un `grep` per pagina: senza,
+> si costruisce un componente dichiarandolo globale quando ha un consumatore solo.
+
+Misure dal DOM su riproduzione locale, quattro larghezze (non ri-derivare): il bottone è
+**238,95 × 52 identico alle quattro bande** (nessun asse responsive) — radius 30, padding
+2/24 + bordo 1px, ombra `1px 1px 5px rgba(50,50,50,.65)`, logo 92,67×32 (inchiostro
+82,67×30), etichetta 16/46 Semi Bold `#222427`; il banner cookie è **518 · 325 · 277 ·
+253**, fluido e **in flusso** in cima al documento, con `#trustarc-banner-overlay` nero al
+30 % fisso dietro.
+
+> **`resize()` su un'istanza di icona non scala il vettore se il vettore ha vincoli
+> `CENTER`.** Il `play_circle` di libreria ha un `Vector` 20×20 con
+> `constraints: CENTER/CENTER` dentro un componente 24: allargare l'istanza a 30 **ricentra
+> il glifo e lo lascia a 20**. Non solleva, e la scatola cambia davvero — quindi nessuna
+> misura di scatola può vederlo, e il render dà un'icona più piccola del kit (21 contro 26
+> di inchiostro). La leva è **`rescale()`** sull'istanza riportata alla sua misura naturale:
+> `resize(24,24)` + `rescale(1.25)` → box 30, vettore 25, il kit alla cifra.
+
+> **Dopo un cambio di `layoutMode` non basta riscrivere il sizing: cambia QUALE asse è il
+> primario.** Portata a `VERTICAL` la riga dei bottoni del banner, i due figli si sono
+> impilati alle `y` giuste e la riga continuava a dichiarare l'altezza che aveva da
+> orizzontale (61 invece di 110), con la pagina a 469 invece di 518. **Non era geometria
+> stantia**: né la perturbazione dell'`itemSpacing` né il round-trip di
+> `counterAxisSizingMode` la scioglievano, perché su un frame verticale l'altezza la governa
+> `primaryAxisSizingMode`. Riscritti entrambi, la pagina è uscita a 518 alla cifra. *Quando
+> una leva di sblocco non funziona, chiedi se il campo che stai perturbando è ancora quello
+> che porta la quantità.*
+
+> **Il doc root di una riproduzione locale è un parametro della misura.** `core.min.css`
+> dichiara le facce Inter con URL **assoluti dalla radice del sito**
+> (`/assets-da/core/fonts/inter/…`): servendo una cartella diversa da
+> `kit_posteit_current`, il carattere non si carica, il browser ripiega sul sans-serif di
+> sistema e **ogni numero esce diverso senza che niente fallisca** — il bottone 238,69
+> invece di 238,95, il banner a xs **470 invece di 518**, cioè due righe di testo in meno.
+> È successo spostando le sonde dentro il repo, e a smascherarlo è stato solo il confronto
+> con i numeri di prima. `scratchpad/extra/riproduzione.mjs` copia la riproduzione in
+> `kit_posteit_current/__extra/` e la ripulisce dopo.
+
+> **Un widget di terze parti ha una tipografia che non è quella del sistema, e va detto
+> invece di forzato.** Titolo 18/24 e corpo 15/24 del banner non stanno nella scala del
+> kit: gli stili `component/cookie-banner/{title,body,button}` portano valori **letterali
+> dichiarati in descrizione**. Stessa scelta per il fondo `#EEDC00` del bottone TG Poste,
+> che resta letterale perché fra i sei semantici che valgono quel colore **nessuno ha il
+> ruolo «fondo interattivo accent»** — legare a un ruolo sbagliato nasconderebbe il buco.
+
+> **La sottolineatura si calibra sul render, non si deriva.** `textDecorationOffset: AUTO`
+> metteva i link del banner a 372 dove Chromium li mette a 370; in `PIXELS` a 2 usciva 371,
+> a **1** esce 370. Vale sul nodo e sull'intervallo (`setRangeTextDecorationOffset`).
+
+Cancelli: **200 altezze delle Pagine di esempio ferme alla cifra** (555.630,4052, quattro
+parti identiche al baseline); igiene della page `Extra` a `[80,80,80,80]` su entrambe le
+sezioni; cancello visivo a scala 1 — bottone **7,47 %** di blocchi, banner **11,52 %** a lg
+e 17,40 % a xs, con i residui classificati per scostamento (minimo a `(0,0)` sul paragrafo
+e sui bottoni: antialiasing, non contenuto).
+
+⚠ **Chatbot: cercato e non modellato, per decisione dell'utente in corsa.** Il pallino di
+chat, il tooltip e il pannello «Parla con Poste Italiane» sono il widget **S2S** di
+`widget.poste.it/cloud/js/custom.js`, caricato da Launch (`[BOT] - Assistente Digitale`)
+secondo una mappa per URL; nel kit `assets-custom/oneweb-js/chatbot.js` si limita ad
+aprirlo da `#btn-chatbot`. Non è stato scritto niente in Figma. Scritto qui perché la
+prossima ricerca non ricominci da zero.

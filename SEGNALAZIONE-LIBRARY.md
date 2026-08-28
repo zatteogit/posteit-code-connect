@@ -456,3 +456,22 @@ escludere i `.btn` (`a:not(.btn):hover`), come già fa `.panel-cards .cards-cont
 a:not(.btn)` a `core.css:160`. **In Figma non si modella**: è un effetto del
 contesto, non uno stato della famiglia, e una variante che lo riproducesse
 renderebbe permanente un difetto.
+## §15 — Il marchio TG Poste (28/08)
+
+Il kit rende `logo-tg-poste@2x.png` (226×82) in due punti — il marchio di fedbar
+(`includes-da/header/header-content-fedbar.html:29` e la gemella `-logged`) — e la
+produzione lo rende un terzo, dentro il bottone flottante «Guarda il TG Poste»
+(`assets-custom/img/logo-tg-poste-2x.png`, **byte-identico**: stesso md5).
+
+In library non c'è. Cercato sui 2932 componenti pubblicati: ci sono
+`app=TGPoste, mode=light` e `mode=dark`, che sono l'**icona applicazione** — il quadrato
+con gli angoli tondi e le due lettere — non il **marchio orizzontale** con «TG» in
+riquadro bianco e «Poste» accanto. Sono due asset diversi con lo stesso nome parlato, e
+la differenza si vede solo guardandoli: 48×48 quadrato contro 226×82.
+
+> **Richiesta alla library**: il marchio TG Poste orizzontale fra i `Loghi`.
+
+Terzo gradino della cascata eseguito: creato `logo-tg-poste` 226×82 nella page `Asset`
+(sezione «Illustrazioni, mappe e UI»), dal PNG del kit. ⚠ Come sempre, una copia nella
+page `Asset` rende la pagina leggibile e **non** fa entrare l'asset nel design system: la
+richiesta resta viva.
