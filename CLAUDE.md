@@ -10567,3 +10567,55 @@ bottom right` (`:9466`), è la conferma testuale dell'ancoraggio che avevo misur
 Cancello: **200 frame, quattro parti identiche alla cifra** (167 922,6424 · 130 124,0096 ·
 129 016,3335 · 128 567,4197 = **555 630,4052**), zero sbordi — un fill sotto un'immagine opaca
 non muove niente, e infatti l'unica cosa che cambia è il pixel di perimetro.
+
+## Un pin di modo su una variante che copre DUE bande è sbagliato per costruzione (28/08)
+
+Ripreso il ciclo architetturale dalle quattro voci lasciate aperte sui morsetti. Erano la punta
+di un'altra popolazione: i morsetti sulla **radice di una variante**, che non sono un residuo
+ma una convenzione — **51 set hanno un asse `breakpoint`, 32 portano un morsetto di radice, 19
+no**, su 171 varianti. Dettaglio in
+[`scratchpad/censimento-morsetti.md`](scratchpad/censimento-morsetti.md).
+
+> **Sono DUE convenzioni con gli stessi campi, e il predicato ingenuo le confonde.** Una
+> dichiara la **banda del viewport** (`360..767 · 768..991 · 992..1199 · 1200..9999`: gli
+> `abstract/*`, `hero-homepage`, `modal`, `footer`); l'altra la **larghezza di colonna**
+> (`336..743 · 348..720 · 458..940 · 558..1140`: `bg/*`, `picture/*`, `trendy/single`,
+> `banner-campagna`). Il mio primo censimento confrontava ogni `minWidth` coi confini di banda
+> e accusava sette set di avere «minW 348 sotto la banda 768»: stava confrontando la larghezza
+> di una colonna con la larghezza di uno schermo. *Un censimento che accusa un terzo della
+> popolazione sta descrivendo il suo predicato* — terza volta, e stavolta la popolazione
+> legittima non era una page ma **una seconda convenzione dentro lo stesso campo**.
+
+> **Il predicato che ordina il lavoro resta «morde», non «è letterale».** Camminati i 200
+> frame: **603 istanze vive dei 32 set, 10 morsi, tutti dello stesso componente.** Nove sono
+> il modello *giusto* — nel kit `.slick-list` è larga quanto la **scatola** del `.container`
+> (contenuto + 24) e sborda di 12 per lato, perché la `.row` che la contiene ha `margin: 0
+> -12`; misurato su `brand`, `.slick-scroll` 390 · 720 · 940 · 1140 e `.slick-list`
+> **414 · 744 · 964 · 1164** a `x` = contenuto − 12.
+
+**Il decimo era un difetto da 200px.** La variante `md-lg` di `carousel-servizi` copre due
+bande in cui quella larghezza **diverge** (964 e 1164); il morsetto è legato a
+`tech/grid/width/container/col-12`, che i due valori li porta già, ma la variante pinnava
+**`Responsive = lg`** — quindi risolveva 1164 sempre, e le cinque istanze a md (`home`,
+`myposte-index`, `brand`, `carte`, `conti`) rendevano **1164 dentro 940**.
+
+> **Un pin di modo su una variante che copre più di una banda non può essere giusto: qualunque
+> modo scelga, sbaglia su tutte le bande tranne una.** È il gemello della classe già chiusa il
+> 14/08 («il pin del modo che contraddice la propria pagina»), in una forma che quel
+> censimento non poteva vedere: lì il pin contraddiceva il frame che lo conteneva, qui
+> contraddice **il proprio nome**. Il rilevatore è di una riga e non chiede il kit: *una
+> variante il cui nome elenca due bande non deve pinnare un modo.*
+
+Tolto il pin: le cinque istanze passano a **964**, il kit al pixel, i morsi vanno a **0**, e le
+quattro parti del cancello restano identiche alla cifra (**555 630,4052**) — una larghezza non
+muove le altezze, ed è esattamente la ragione per cui 200px di sbordo erano sopravvissuti a
+ogni cancello numerico su tre schermate dichiarate chiuse.
+
+⚠ Costo dichiarato nella descrizione del set: senza pin la variante rende sulla tela al modo di
+**default della collection** (`xs`), quindi 767 con le voci ritagliate. Le sorelle `xs` e `sm`
+il pin lo tengono, perché coprono una banda sola.
+
+⚠ Aperte e nominate (nessuna morde, quindi sono voci di coerenza): la **sentinella `9999`**
+come «nessun tetto» su 4 set, dove `null` direbbe la stessa cosa senza mentire; **intervalli
+duplicati fra sorelle** (`hero-homepage` `md` e `md-wide` valgono entrambe 992..1199, quindi il
+morsetto non le discrimina); **convenzione parziale** su 4 set; **`sizH` misto fra sorelle** su 6.

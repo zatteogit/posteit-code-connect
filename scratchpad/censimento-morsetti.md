@@ -303,3 +303,65 @@ correzione parziale: è un terzo numero, che non è né il prima né il dopo.*
 **Cancello finale**: 200 frame su 200, `ok: true`, zero sbordi, zero stantie, e le quattro
 somme di parte **identiche alla cifra** al baseline —
 167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**.
+
+---
+
+## I morsetti sulle RADICI delle varianti (28/08) — 603 istanze, 10 morsi, un componente
+
+Il giro precedente aveva censito i morsetti sui **discendenti**. Le quattro voci rimaste
+nominate (`hero-homepage maxW 818`, `registrazione-prelogin maxW 1199`,
+`posteid-credentials minH 100` ×2) si sono rivelate la punta di un'altra popolazione: i
+morsetti sulla **radice di una variante**, che non sono un residuo ma una **convenzione**.
+
+**51 set hanno un asse `breakpoint`; 32 portano un morsetto di radice, 19 no.** Su 171
+varianti.
+
+### Sono DUE convenzioni, e il predicato ingenuo le confonde
+
+| | che cosa dichiara | valori tipici | chi la usa |
+|---|---|---|---|
+| **A · banda del viewport** | la larghezza di schermo che la variante copre | `360..767 · 768..991 · 992..1199 · 1200..9999` | `abstract/*`, `hero-homepage`, `hero/intro`, `modal`, `footer*` |
+| **B · larghezza di colonna** | la cella di griglia in cui la variante sta | `336..743 · 348..720 · 458..940 · 558..1140` | `bg/*`, `picture/*`, `detailed/*`, `trendy/single`, `call/default`, `banner-campagna` |
+
+Il primo censimento confrontava ogni `minWidth` coi confini di banda del viewport e riportava
+«`sm`: minW 348 sotto la banda (768)» su **sette set**: falsi positivi per costruzione — stava
+confrontando la larghezza di una colonna con la larghezza di uno schermo. *Un censimento che
+accusa un terzo della popolazione sta descrivendo il suo predicato, non il file.*
+
+### Il dato che decide non è «è letterale» ma «morde»
+
+Camminati i 200 frame di pagina in quattro parti: **603 istanze vive** dei 32 set. Un morsetto
+morde quando la larghezza resa coincide col morsetto **e** il contenitore offrirebbe altro
+spazio (o meno, per il `min`). Risultato: **10 morsi, tutti di `carousel-servizi`**, e tutti
+nel verso `min` — la pista è più larga del suo contenitore.
+
+Nove dei dieci sono **il modello giusto**: nel kit `.slick-list` è larga quanto la **scatola**
+del `.container` (contenuto + 24) e sborda di 12 per lato, perché la `.row` che la contiene ha
+`margin: 0 -12`. Misurato dal DOM su `brand`: `.slick-scroll` **390 · 720 · 940 · 1140**,
+`.slick-list` **414 · 744 · 964 · 1164** a `x` = contenuto − 12.
+
+### Il decimo era un difetto da 200px, e la causa è il pin del modo
+
+La variante `md-lg` copre **due bande in cui quella larghezza diverge** (964 e 1164). Il
+morsetto è legato a `tech/grid/width/container/col-12`, che i due valori li porta già — ma la
+variante pinnava **`Responsive = lg`**, quindi risolveva 1164 sempre. Le cinque istanze a md
+(`home`, `myposte-index`, `brand`, `carte`, `conti`) rendevano **1164 dentro 940**: 200px di
+sbordo con l'altezza giusta.
+
+Tolto il pin: le cinque passano a **964**, il kit al pixel, e i morsi vanno a **0**. Cancello
+200 altezze identico alla cifra (555 630,4052) — una larghezza non muove le altezze, ed è la
+ragione per cui il difetto era sopravvissuto a tutti i cancelli.
+
+### Che cosa resta aperto, e non è urgente
+
+- **Sentinella `9999`** come «nessun tetto» su 4 set (`hero-homepage`, `abstract/login`,
+  `abstract/logo-Postepay+text`, `abstract/registrazione-prelogin`). È un numero magico dove
+  `null` direbbe la stessa cosa senza mentire.
+- **Intervalli duplicati fra varianti sorelle** (`hero-homepage` `md` e `md-wide` valgono
+  entrambe 992..1199): il morsetto non discrimina le due, quindi non è lui a decidere quale si
+  usa. Da capire se le due varianti hanno ancora una ragione.
+- **Convenzione parziale**: `abstract/default-6col` (3 varianti su 4), `pill-showcase` (2 su
+  6), `banner-campagna` (6 su 8), `accordion/posteid-credentials` (2 su 4).
+- **`sizH` misto fra sorelle** su 6 set — `FILL` su alcune varianti e `FIXED` su altre dello
+  stesso set. È l'incoerenza fra fratelli, il rilevatore che non chiede il kit.
+- **Nessuno dei quattro morde**, quindi sono voci di coerenza, non di resa.
