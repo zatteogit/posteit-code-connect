@@ -365,3 +365,32 @@ ragione per cui il difetto era sopravvissuto a tutti i cancelli.
 - **`sizH` misto fra sorelle** su 6 set — `FILL` su alcune varianti e `FIXED` su altre dello
   stesso set. È l'incoerenza fra fratelli, il rilevatore che non chiede il kit.
 - **Nessuno dei quattro morde**, quindi sono voci di coerenza, non di resa.
+
+## Sentinella e finestre, chiuse (28/08)
+
+**La sentinella `9999` è sparita**: quattro varianti `lg` (`hero-homepage`, `abstract/login`,
+`abstract/registrazione-prelogin`, `abstract/logo-Postepay+text`) portavano `maxWidth: 9999`
+per dire «nessun tetto». Messo `null`: le quattro larghezze restano identiche — era inerte, e
+il numero magico mentiva solo a chi lo legge.
+
+**`hero-homepage`: i morsetti non seguivano le finestre che la descrizione del set dichiara.**
+Le sei varianti mappano le tre finestre strette in cui `core.css:7474-7492` spegne le frecce
+del carosello — misurate dal DOM su `banner` a 12 larghezze e già scritte in descrizione dal
+12/08. I numeri no:
+
+| variante | finestra dichiarata | morsetto prima | dopo |
+|---|---|---|---|
+| xs | ≤767 | 360..767 | ✓ |
+| sm | 768–818 | 768..818 | ✓ |
+| sm-wide | 819–991 | **null**..991 | **819**..991 |
+| md | 992–1042 | 992..**1199** | 992..**1042** |
+| md-wide | 1043–1199 | **992**..1199 | **1043**..1199 |
+| lg | ≥1200 | 1200..9999 | 1200..**null** |
+
+Portata anche `md` da `FIXED` a `FILL` come le sue cinque sorelle. **Sei larghezze ferme,
+cancello identico alla cifra.**
+
+> **La descrizione conteneva la misura giusta e i campi non la seguivano.** Non è il caso di
+> «una descrizione che promette una rampa che il valore non ha»: qui la descrizione era esatta,
+> completa e datata, e nessuno aveva riportato i suoi numeri nei morsetti. *Una misura scritta
+> in prosa e non messa in un campo è una misura che il file non usa.*

@@ -10619,3 +10619,24 @@ il pin lo tengono, perché coprono una banda sola.
 come «nessun tetto» su 4 set, dove `null` direbbe la stessa cosa senza mentire; **intervalli
 duplicati fra sorelle** (`hero-homepage` `md` e `md-wide` valgono entrambe 992..1199, quindi il
 morsetto non le discrimina); **convenzione parziale** su 4 set; **`sizH` misto fra sorelle** su 6.
+
+### La sentinella e le finestre di `hero-homepage` (28/08)
+
+Chiuse due delle quattro voci lasciate aperte dal censimento delle radici. Cancello identico
+alla cifra su tutte e quattro le parti; sei larghezze ferme.
+
+**Sentinella `9999` → `null`** su quattro varianti `lg`. Era inerte (nessun contenitore è largo
+9999) e le larghezze non si muovono: un numero magico che mentiva solo a chi lo legge.
+
+**`hero-homepage`: la descrizione conteneva la misura giusta e i campi non la seguivano.** Le
+sei varianti mappano le tre finestre strette in cui `core.css:7474-7492` spegne le frecce del
+carosello (768–818, 992–1042, 1200–1250), misurate dal DOM su `banner` a 12 larghezze e scritte
+in descrizione dal 12/08. I morsetti dicevano altro: `sm-wide` senza `minWidth`, `md` con tetto
+1199 invece di 1042, `md-wide` con base 992 invece di 1043 — cioè `md` e `md-wide` dichiaravano
+**lo stesso intervallo**, che è la firma con cui il censimento le ha trovate.
+
+> **Non è il caso di «una descrizione che promette una rampa che il valore non ha»: qui la
+> descrizione era esatta, completa e datata, e nessuno aveva riportato i suoi numeri nei
+> campi.** *Una misura scritta in prosa e non messa in un campo è una misura che il file non
+> usa* — e il rilevatore che la trova non ha bisogno del kit: due varianti sorelle che
+> dichiarano lo stesso intervallo non possono essere discriminate da quell'intervallo.
