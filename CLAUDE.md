@@ -11028,3 +11028,57 @@ chat, il tooltip e il pannello «Parla con Poste Italiane» sono il widget **S2S
 secondo una mappa per URL; nel kit `assets-custom/oneweb-js/chatbot.js` si limita ad
 aprirlo da `#btn-chatbot`. Non è stato scritto niente in Figma. Scritto qui perché la
 prossima ricerca non ricominci da zero.
+
+## L'equalizzazione del mosaic sono DUE funzioni, e il 26 è un vincolo (28/08, `home` a Σ 0,06)
+
+`home` chiusa: **6702,84 · 5236,54 · 5569,69 · 5138** contro il kit 6702,80 · 5236,53 ·
+5569,69 · 5138. Il +40 a lg stava tutto in un blocco (`content-main`, il mosaic) e dentro il
+blocco in **una riga sola**. Dettaglio in
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+**Fatto del kit da non ri-derivare.** `start-script.js:32` →
+`equalizeCycle('.equalize-mosaic-wrap', '.mosaic-wrap', mosaicPictureHeight)` fa due cose:
+`doEqualize` pareggia i **tre** `.mosaic-wrap` — il `panel-wrap` della card grande *e* i due
+`panel-wrap-right` delle affiancate — a `P` = max dei naturali; poi `mosaicPictureHeight`
+(`utilita.js:371-379`) scrive sulla `.mosaic-picture-wrap` `min-height = P + 26`. Da cui
+card grande `2P+28`, card affiancata `P+2`, colonna 1 `2P+52`, colonna 2 `2(P+2)+48 = 2P+52`.
+`P` = **210 a md** (comanda la card grande: il suo `<p>` è `line-clamp-3` e in una colonna da
+458 va su tre righe; le affiancate ne chiedono 186) e **190 a lg** (i tre naturali coincidono).
+
+> **Il 26 non è un'altezza: è il numero che rende uguali le due colonne** — `2·2 + 24 − 2`.
+> Chi lo legge come una misura lo cerca nel CSS e non lo trova; chi lo legge come vincolo
+> capisce perché la riga chiude per ogni `P`. Il giro del 26/08 aveva scritto 236 e 216 come
+> letterali: numeri giusti, ragione mancante — e senza la ragione il giro dopo non sa se
+> ricalcolarli.
+
+> **Un `FIXED` copiato dalla banda accanto è l'alibi perfetto due volte, e la firma è che a
+> muoversi è il nodo GIUSTO.** A lg le due colonne erano tutte e due `FILL` e a guidare
+> restava il **210 congelato** nel `wrap` delle card affiancate, cioè il valore di md:
+> `212+24+212+24 = 472`. La card grande aveva già dentro i valori esatti (picture 216,
+> pannello 190 in `HUG`) e usciva 448 **perché si adeguava**. Cercare il difetto dove si vede
+> il numero sbagliato porta al nodo sano.
+
+La correzione non contiene **nessun numero**: colonna 1 `HUG` (guida), colonna 2 `FILL`, le due
+card affiancate `FILL` in verticale — cioè l'equalizzazione, nella forma che il file usa già.
+A **md** la stessa forma è **zero pixel** (504 · 472 · 472, card 448 · 212 · 212 identiche):
+là il 210 congelato *era* il valore equalizzato, quindi il difetto era di meccanismo e si vede
+solo cambiando banda. Cancello: 200/200, `ok: true`, zero stantie e zero sbordi, parti 0·1·2
+identiche alla cifra e **solo la parte 3 mossa, di −40 esatti** (totale **555.590,4052**).
+
+> **Correzione a una mia voce di backlog: delle tre cause che elencava, due non esistevano.**
+> «`paddingTop` 32 dove il kit dà 24» è falso — il 32 è `margin-bottom: 8` della `h2` più
+> `margin-top: 24` della `.row-space`, due margini che non collassano perché il primo è dentro
+> una colonna che galleggia; e il `paddingBottom` di coda vale 41 = `−24 (.row-fix) + 32 + 32
+> + 1`, esatto anche lui. *Quinta volta che una voce ri-misurata prima di eseguirla cambia il
+> conto delle cause* — e qui le due false erano numeri letti senza il loro meccanismo.
+
+⚠ **Limite dichiarato nella descrizione dei due set**: con la colonna 1 in `HUG` il driver è il
+naturale della card **grande**, non il massimo dei tre. Sui consumatori vivi coincidono; se una
+card affiancata diventasse la più alta, il kit alzerebbe anche la grande e Figma no. E il
+**210 che le varianti md/lg portano nel `wrap` è l'altezza autorata, non un contratto**: sulle
+istanze di pagina quel nodo è `FILL`.
+
+⚠ Corretta anche l'ancora dichiarata di `picture/mosaic-stretch`, che citava
+**`.panel-cards-picture-stretch`** — la stessa classe **CSS morta** già trovata il 27/08 su
+`Card/picture/stretch` (la regola esiste, `core.css:9101` e `:9109`, e nessun markup la porta).
+L'ancora viva è `.panel-cards-picture` + `mode-{md,lg}-stretch`.

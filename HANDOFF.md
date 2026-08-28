@@ -1,5 +1,56 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (secondo giro) — `home` chiusa, e il mosaic aveva un meccanismo, non un numero
+
+`home` a **Σ 0,06** (6702,84 · 5236,54 · 5569,69 · **5138**, il kit alla cifra). Cancello delle
+200 altezze **555.590,4052**: parti 0·1·2 identiche al baseline, **solo la parte 3 mossa, di
+−40 esatti**, `ok: true` su tutte e quattro, zero stantie e zero sbordi. Diario:
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+### Che cosa era, e perché la voce di backlog diceva tre cause invece di una
+
+La scomposizione blocco per blocco contro il kit mette **tutto** il +40 in `content-main`
+(il mosaic) e **md è esatta su tutti e nove i blocchi**. Dentro il blocco, `padding-top` (45),
+intestazione (42), stacco intestazione⇄riga (32) e `padding-bottom` (41) sono esatti: a
+divergere è la **sola riga**, 472 contro 432.
+
+Il meccanismo del kit —
+`equalizeCycle('.equalize-mosaic-wrap', '.mosaic-wrap', mosaicPictureHeight)` — pareggia i
+**tre** pannelli a `P` = max dei naturali e poi scrive sulla picture della card grande
+`min-height = P + 26`. Da cui colonna 1 `2P+52` e colonna 2 `2(P+2)+48 = 2P+52`: **il 26 non è
+un'altezza, è il vincolo che rende uguali le due colonne**. `P` = 210 a md, 190 a lg.
+
+Il difetto: a lg **le due colonne erano tutte e due `FILL`** e a guidare restava il 210
+congelato nel `wrap` delle card affiancate — il valore di md. La card grande, che aveva già
+dentro i numeri giusti, si adeguava a 448. Corretto **senza scrivere nessun numero**: colonna 1
+`HUG`, colonna 2 `FILL`, le due affiancate `FILL` in verticale. A md la stessa forma è **zero
+pixel**.
+
+⚠ Delle tre cause che la voce elencava (card, `paddingTop` 32 contro 24, `paddingBottom` di
+troppo) **due non esistevano**: il 32 è `mb 8` della `h2` + `mt 24` della `.row-space`, e il 41
+di coda è `−24 (.row-fix) + 32 + 32 + 1`. *Quinta volta che una voce ri-misurata prima di
+eseguirla cambia il conto delle cause.*
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**, non
+   eseguito. È la fascia più vicina a chiudere.
+2. **Le 20 `⬜`**, nell'ordine per grappolo (`classifica.py --grappolo`). In testa `carte`,
+   `conti`, `form-01`, `vol-01`, e le due post-login `appuntamenti-home` e `bacheca-messaggio`.
+3. **Architettura §6 — il naming.** 23 famiglie con `default` nel nome mentre `default` è anche
+   un valore di sette assi vivi; quattro con la maiuscola. ⚠ **Chiede una decisione
+   dell'utente**: è vocabolario di design system, non una misura.
+4. **Architettura §2 e §3** — 8 assi a valore unico e 3 matrici non confrontabili, da leggere
+   **contro i template Code Connect**, che metà di quei casi li documentano già.
+5. **Piano letterali §4** — le 2646 spaziature: lavoro di fondo di ogni giro di famiglia.
+6. **Dai rilievi dell'utente, ancora aperti**: alcune card rendono lo stato **hover**; le
+   animazioni **Motion** di Foundations da riportare tali e quali al kit su main e istanze;
+   i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste (`sim` 20,
+   `ppay` 30, `document` 100, `risparmio` 27, su sei pagine).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in questo ambiente e i commenti stanno solo
+nella REST — i thread aperti su queste schermate non sono stati letti.
+
 ## Stato al 28/08 — la fase architetturale, e tre liste di lavori che erano sbagliate
 
 Il ciclo per schermata **non e' stato toccato**: cancello delle 200 altezze

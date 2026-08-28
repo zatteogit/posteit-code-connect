@@ -215,14 +215,26 @@ CHIUSE -= RIAPERTE_NUMERI
 # `posteID@2x.png` e' 342x96 e a 172 di larghezza rende **48,2807** — l'istanza remota
 # stava alla sua scatola arrotondata 172x48. Cancello: 200/200, ogni parte del dump mossa
 # SOLO del delta di `posteid`. Diario: `scratchpad/schermata-posteid.md`.
-# `home` riaperta il 27/08: +40 a lg, causa MISURATA e localizzata nel blocco mosaic
-# («content-main / In primo piano»). Il kit da' la riga a 432 — colonna mosaic con una card
-# da 408, colonna stretch con due card da 204 e gap 24 — mentre Figma ha card 448 e 212, un
-# `paddingTop` di 32 dove il kit da' 24, e un `paddingBottom` di 24 che nel kit il
-# `margin-bottom: -24` della `.row-fix` CANCELLA. E' un giro sul set `picture/mosaic`, non
-# su `home`: le altre tre bande sono tornate esatte correggendo `picture/stretch`.
+# `home` RICHIUSA il 28/08: Sigma 40,06 -> 0,06, e il +40 stava tutto in un blocco solo
+# («content-main / In primo piano»). La voce del 27/08 diceva anche `paddingTop` 32 contro 24
+# e un `paddingBottom` di troppo: MISURATI, quei due sono ESATTI — lo stacco intestazione/riga
+# e' 8 (margin-bottom della h2) + 24 (margin-top della .row-space) = 32, e il 41 di coda e'
+# -24 (.row-fix) +32 +32 +1. A divergere era la sola riga: 472 contro 432.
+# Il meccanismo del kit e' `equalizeCycle('.equalize-mosaic-wrap', '.mosaic-wrap',
+# mosaicPictureHeight)`: doEqualize pareggia i TRE pannelli a P = max dei naturali, poi
+# mosaicPictureHeight scrive sulla picture della card grande `min-height = P + 26`. Da cui
+# colonna 1 = 2P+52 e colonna 2 = 2(P+2)+48 = 2P+52: il 26 non e' un'altezza, e' il vincolo
+# che rende uguali le due colonne. P vale 210 a md e 190 a lg (misurato dal DOM).
+# Il difetto: a lg le due colonne erano tutte e due `FILL` e a guidare restava il **210
+# congelato** nel wrap delle card affiancate, cioe' il valore di md — 212+24+212+24 = 472.
+# La card grande, che aveva gia' dentro i valori giusti (picture 216, pannello 190), si
+# adeguava a 448 per FILL. Corretto SENZA numeri, sui soli modi di sizing: colonna 1 HUG
+# (guida), colonna 2 FILL, le due card affiancate FILL in verticale — cioe' l'equalizzazione.
+# A md la stessa forma e' zero pixel (504/472/448/212/212 identici). Cancello: 200/200,
+# `ok: true` sulle quattro parti, zero stantie e zero sbordi, e SOLO la parte 3 mossa, di
+# -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
+# affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'home',
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
