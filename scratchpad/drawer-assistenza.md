@@ -331,3 +331,45 @@ shell, nel main un placeholder»*, *«alziamo il viewport per far vedere tutto i
   sotto misura, e il nome del nodo lo dice.
 - Ogni banda è alta `max(1000, contenuto del drawer, contenuto dello shell)`: assistenza sale a
   **1312** a xs (= 60 + 1228 + 24, il kit) e 1216 da sm, così il drawer si vede per intero.
+
+## 10. `bacheca` e `profilo` composti — tutti e quattro al kit alla cifra (28/08)
+
+| drawer | xs | sm · md · lg |
+|---|---:|---:|
+| assistenza | 342 × **1228** | 428 × **1108** |
+| bacheca | 342 × **609** | 428 × **599** |
+| profilo | 342 × **541,20** | 428 × **573,20** (kit 541,19 / 573,19) |
+| sites | 342 × **298** + 214 | 428 × **314** + 230 |
+
+Cancello: **200/200 frame, quattro parti identiche alla cifra** (555 630,4052).
+
+**Fatti del kit da non ri-derivare.**
+
+- `bacheca`: riga titolo **118 a xs** (h2 42 + `mb-2` 8, poi `btn-container` 52 + `mb` 16, impilati) e
+  **68 da sm** (affiancati, `col-sm-6` × 2, e l'`mb-sm-4` porta il margine dell'h2 a 24). In Figma
+  è una riga `HORIZONTAL + WRAP` con `minWidth 190`: il riflusso esce da sé, senza un asse.
+- Toolbar **50** = riga 34 + `mb` 16; i due `.btn-xs.btn-default.mb-0.pb-0` sono **34** (36 meno il
+  `pb-0`) e larghi `etichetta + 32` — il `<span class="icon ms-1">` porta `margin: 0 4`, cioè **4 di
+  gap e 4 di coda**. Con gap 4 e `paddingRight 4` escono 83 e 136 contro 82,61 e 135,69.
+- Tile: `tile/default layout=fluid` porta già il padding per modo (8/16 a xs, 16/24 da sm). Colonna
+  **190** = riga icona 56 + testo 68 + allegato 66; la colonna è **292** = 308 − 16 di
+  `margin-right`, e l'addon è **`ABSOLUTE`** perché a xs il kit lo mette fuori flusso
+  (`core.css:6719`). Il box-rack è **46** perché la voce `list-file` è alta 30, non 24.
+- `profilo`: `obj1` 64 = `p` 24 + `btn-container` 40; box-summary **365,19 / 373,19**; `obj3` 40.
+  Dentro il box: form-group **76** (span 24 + 4 + p 24 + `padding-bottom` 24), lista **225,19**
+  (tre `li` da 58 con `margin-bottom` 17,6, l'ultimo no, + 16), CTA **48 a xs e 40 da sm**.
+
+> **Il `paddingBottom` di un box può non essere il suo padding.** Dentro il box-summary c'è una
+> `.row.row-fix` con `margin-bottom: -16`, che se lo mangia: il padding inferiore reso è
+> `padding − 16`, cioè **0 a xs e 8 da sm**. Due token che vanno letti insieme
+> (`component/offcanvas/summary/padding` e `…/padding-bottom`), con la ragione in descrizione —
+> un 8 da solo si legge come un numero scelto.
+
+> **Il terzo blocco del box è 48 a xs e 40 da sm, e non è contenuto: è il `margin-bottom` che
+> `.btn-container` ha solo a xs** (`core.css:12744`). Legato a `component/button/group/margin`,
+> che quella rampa la porta già — l'ho scoperto perché a sm il totale usciva **+8**, cioè
+> esattamente il margine che a sm non c'è.
+
+> **Il primo tile di `bacheca` è 1px più basso**, e la causa è un refuso del kit:
+> `bordeer-sm-bottom-not`, scritta male, quindi vale solo `border-xs-bottom-not`. Reso 208/224
+> contro 209/225 del secondo, riprodotto con `strokeBottomWeight = 0`.
