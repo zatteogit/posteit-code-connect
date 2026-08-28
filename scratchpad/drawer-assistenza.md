@@ -300,3 +300,34 @@ l'arrotondamento della scatola di un TEXT che hugga, il pavimento già dichiarat
 paginazione. **Zero altezze mosse**, perché il link è alto 24 comunque: è un difetto che nessun
 cancello numerico poteva vedere, e si vede solo guardando tre bottoni della stessa larghezza
 con tre etichette diverse.
+
+## 9. `sites` chiuso, e lo shell completo (28/08)
+
+`sites` era già giusto nelle voci e nell'ordine — «Privati · Premium · **Business** (button) · Chi
+siamo · TG Poste» nel pannello 0, tre voci nel pannello 1 — e nelle altezze delle voci: `li` 40
+con `margin: 2 0` che collassano, cioè **5×40 + 4×2 = 208** e **3×40 + 2×2 = 124**, il kit alla
+cifra. Mancava la coda: `itemSpacing` e `paddingBottom` dei due slot legati a
+`component/offcanvas/obj-gap`. Dopo: **342×298 | 342×214** a xs e **428×314 | 428×230** da sm.
+
+> **Un nodo che accetta `HUG` e `FIXED` ma rifiuta `FILL`, con `layoutAlign` già `STRETCH`, è
+> corrotto — non stantio.** Il pannello 1 aveva **tutti i campi identici** al pannello 0
+> (align, grow, positioning, vincoli, nessun morsetto, stesso genitore) e restava 390 dentro un
+> contenitore da 476. Falliti: `FILL` diretto, il round-trip di `layoutAlign`, il passaggio per
+> `HUG`, la perturbazione dell'`itemSpacing` sul genitore, il `resize` (che prende, ma congela).
+> L'ha chiuso **ricostruire il frame** e spostarci dentro lo SLOT — che sopravvive al cambio di
+> genitore. *Quando due proprietà dello stesso nodo si contraddicono e nessuna leva le riconcilia,
+> il nodo va rifatto, non convinto.*
+
+### Lo shell: header a FILL, piede e segnaposto
+
+Rilievi dell'utente: *«gli header dovrebbero essere in fill»*, *«mettiamo anche il footer nello
+shell, nel main un placeholder»*, *«alziamo il viewport per far vedere tutto il contenuto»*.
+
+- Gli header erano **767 a xs** — la larghezza al modo di default della collection — perché
+  nati `HUG` dentro uno slot che non li vincolava. A `FILL` prendono 414 · 768 · 1024 · 1200.
+- Piede: `footer area=pubblica` per assistenza e sites, `area=privata-…` per profilo e bacheca,
+  con `breakpoint` xs · sm · md · **md a lg** (il set non ha la banda lg).
+- Nel `Contenuto` un segnaposto dichiarato: la pagina dietro il drawer è un **fondale**, non è
+  sotto misura, e il nome del nodo lo dice.
+- Ogni banda è alta `max(1000, contenuto del drawer, contenuto dello shell)`: assistenza sale a
+  **1312** a xs (= 60 + 1228 + 24, il kit) e 1216 da sm, così il drawer si vede per intero.
