@@ -10232,3 +10232,68 @@ riproducesse renderebbe permanente un difetto.
 > non nomina né `btn` né `primary`. L'ha nominata `CSS.getMatchedStylesForNode` con lo stato
 > forzato, che elenca le regole **nell'ordine in cui la cascata le applica** — l'ultima è
 > la risposta.
+
+## La ricetta del pannello applicata a `main` (28/08) — `scratchpad/famiglia-main.md`
+
+Ciclo per famiglia, `component/main/*`: 30 variabili, **8 deprecate · 1 cablata · 1
+ricetta rimessa a posto altrove**. Cancello: le quattro parti del dump identiche alla
+cifra (**555 630,4052**), zero sbordi.
+
+> **Sei token su otto erano la ricetta del PANNELLO applicata al contenitore di pagina.**
+> Raggio 8 da sm, bordo grigio da sm, ombra `raised` da sm, niente a xs: riga per riga, la
+> superficie di una card, sul nodo `main`. I valori sono internamente coerenti — per questo
+> nessun censimento sui *valori* poteva vederli — e a condannarli è stata l'**ancora**: il
+> DOM dà `0px` di raggio, `0px` di bordo, `none` di ombra e `0px` di margine orizzontale su
+> **36 campioni** (4 pagine × 2 larghezze), e in `core.css` le uniche tre righe che nominano
+> `.content` sono i suoi margini.
+
+> **La firma che chiude il caso non è che i valori siano strani: è che siano PLAUSIBILI e
+> nella stessa combinazione di un'altra famiglia.** Il grigio da sm era **`#F0F0F3`**, cioè
+> lo stesso valore sbagliato di un gradino già rimosso il 01/08 come
+> `component/card/default/border-color`. Due token di famiglie diverse che portano lo stesso
+> errore vengono dalla stessa generazione, e si condannano insieme.
+
+> **Un token orfano può esserlo perché il suo consumatore è nato dopo.**
+> `component/main/multiwrap/pattern-band-height` (28, `core.css:8157-8173`) dichiarava in
+> descrizione che «la fascia decorativa **non è ancora disegnata**»: falso dal 19/08, quando
+> le onde sono state costruite come `.atom/content-multiwrap-pattern` — con un **28
+> letterale**. Il difetto non era nel token né nel componente: era che il secondo è nato
+> senza sapere del primo, e la descrizione del primo continuava a dichiarare un'assenza
+> finita.
+
+### `section/shadow`: l'unica con consumatori, ed erano loro a sbagliare
+
+Non era fra le otto perché aveva **dodici legami** — le sei varianti di `pill-showcase`
+(`.main-pills.main-pills-showcase`), che portavano un'ombra **letterale** (raggio 8, spread
+8, **offset 0,0**) col solo *colore* legato al token. Il kit su `brand` dà la ricetta
+standard: a xs nessuna ombra + bordo `#E2E2E6`, da sm `rgba(0,0,0,.05) **2px 2px** 8px 8px`
++ bordo `#F3F3F3`. Applicato lo stile condiviso **`elevation/responsive`**; il token è
+rimasto orfano ed è stato deprecato con gli altri sette.
+
+> **Un'ombra letterale non è solo un modello sbagliato: nasconde un valore sbagliato.**
+> L'offset era `0,0` dove il kit dà `2,2`, e nessuna misura di geometria poteva vederlo — un
+> ombra non impagina. Adottando lo stile il difetto si è chiuso **come effetto collaterale**,
+> che è il modo in cui un carrier condiviso ripaga sé stesso.
+
+> ⚠ **E per un attimo lo stile è sembrato vuoto.** `elevation/responsive` legge
+> `r0 s0 0,0 trasparente`, perché tutti e cinque i campi sono legati a variabili e
+> `style.effects` restituisce i valori **grezzi**: la trappola già scritta l'08/08, ripassata
+> sopra. Uno stile non si giudica dai suoi `effects`.
+
+**Censimento delle ombre letterali** (DROP_SHADOW senza `effectStyleId`, page di libreria):
+restano quattro gruppi — 29 sciolti su Foundations (arredo della documentazione), 10 su
+`modal` (è l'ombra di Bootstrap, valore del kit), 1 su Section (decorazione) e **1 su
+`wizard/default`**, corretto. `outcome` e `banner-campagna` — le altre due voci aperte
+l'08/08 — non ne hanno più: erano state portate allo stile senza che la voce venisse chiusa.
+
+> **Il bordo di xs era legato al token COSTANTE dove il kit è responsive.** Su
+> `wizard/default` la variante xs usava `color/display/border/default` e la sorella sm il
+> gemello responsive: siccome ogni variante pinna il proprio modo, **tutte e due rendono il
+> numero giusto**. A divergere era il *significato* — e un token costante su una proprietà
+> che il kit fa variare è la firma di chi ha scelto il valore invece del ruolo.
+
+**Fatto del kit da non ri-derivare**: `.panel-cards-wizard` **non ha nessuna regola in
+`core.css`** — la sua superficie è quella di `.panel-cards` (`:8999-9012`), che a xs
+`.panel-cards:not(.panel-cards-basic)` porta a `box-shadow: none` + bordo `#E2E2E6`
+(`:13160-13167`). `.panel-cards-basic` è **escluso** da quella regola e non dipinge
+(`:9038`), quindi le sue varianti restano senza bordo e senza ombra a tutte le bande.
