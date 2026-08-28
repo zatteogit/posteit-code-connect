@@ -10297,3 +10297,65 @@ l'08/08 — non ne hanno più: erano state portate allo stile senza che la voce 
 `.panel-cards:not(.panel-cards-basic)` porta a `box-shadow: none` + bordo `#E2E2E6`
 (`:13160-13167`). `.panel-cards-basic` è **escluso** da quella regola e non dipinge
 (`:9038`), quindi le sue varianti restano senza bordo e senza ombra a tutte le bande.
+
+## Deprecata vuol dire cancellata (direttiva utente, 28/08)
+
+> **Se una cosa è deprecata, la tengo nel diario ma la elimino da Figma.**
+
+Sostituisce la prassi precedente, scritta il 26/08 su `hero/scheda-prodotto/*` e ripetuta sui
+token di `main` — «nessuna cancellata: la library è pubblicata, quindi *zero consumatori in
+questo file* non è zero consumatori». Il rischio che quella prassi proteggeva resta reale, e
+la mitigazione è la stessa che rendeva sicura la sezione «Deprecati»: il **censimento sui
+quattro carrier prima di cancellare**, non la sopravvivenza del nodo. Eseguito su 27 variabili
+(21 già marcate `⛔ DEPRECATA` + 6 nuove): alias fra variabili **0**, legami da stile **0**,
+`node.boundVariables` e alias su property su **146.008 nodi** (31.307 di libreria + 114.701 di
+«Pagine di esempio» in quattro parti interlacciate, `skipInvisibleInstanceChildren = false`)
+**0**. Variabili locali **906 → 879**, cancello a delta zero. Diario in
+[`scratchpad/orfane-stato-28-08.md`](scratchpad/orfane-stato-28-08.md) §terzo giro.
+
+> **Un fatto vero del kit non basta a salvare un token: serve una proprietà Figma che SIA
+> quella quantità.** Tre delle sei nuove hanno un'ancora corretta e nessun carrier possibile,
+> e la ragione è diversa ogni volta. `card/call/number/has-border-left`: il `border-sm-left`
+> del kit c'è, ma la presenza la porta già la **variante** — `call/default` partiziona per
+> `breakpoint`, e `xs` non ha i due `col-fixed` bordati mentre le altre tre sì. `form/row/gap`:
+> da sm **è** `tech/grid/gutter-width`, e lo `0` a xs non descrive un gap ma il fatto che le
+> colonne si **impilano** — che in Figma è layout (`WRAP`), non un valore, e legato a
+> `itemSpacing` azzererebbe il gap *verticale*. `footer/logo/height`: il `wrap-logo` è lo
+> *slot*, non il logo, e a `pubblica` hugga — l'altezza è **derivata**, che è la resa giusta.
+> Cancellarle non perde nessuna misura: la misura vive dove è portata.
+
+> **La regola del tier vale in due direzioni, e il secondo verso è quello che nessun
+> censimento guarda.** Un censimento delle orfane chiede *«chi consuma questo token»*; quello
+> che ha trovato i tre difetti veri di questo giro chiede l'opposto — *«il nodo che questo
+> token descrive, a che cosa è legato adesso?»*. `component/button/margin-top` (8) doveva
+> servire un `paddingTop` legato a **`spacing/margin`**, un primitivo;
+> `component/advantage-detail-spec/border-color` un `strokes` legato a **`color/neutral/80`**,
+> primitivo. Tutti e due portavano il numero giusto, quindi nessuna misura di resa poteva
+> vederli: a essere sbagliato era il **livello**. Cablati (2 varianti e 9 varianti), più
+> `component/message/panel-padding` sul `wrap` di 23 varianti di `box-message` — che era
+> letterale — e `component/cerca/filter/button-width` sui quattro `content-filter-button` di
+> `cerca-mappa`, che erano `FIXED` coi numeri giusti e nessun legame.
+
+> ⚠ **Un `use_figma` andato in timeout aveva applicato TUTTO** — quarta occorrenza. La
+> rilettura in chiamata pulita ha trovato i quattro `content-filter-button` già cablati.
+> Dopo un timeout si rilegge lo stato, non si ri-esegue.
+
+**Fatti del kit da non ri-derivare.** `.box-messages` ha padding **24 verticale costante** alle
+quattro bande (56 orizzontale su `-large`, 44 su `-medium` per la ricetta del gutter già
+documentata su `vol-01`); `-small` è un'altra cosa (8/8/8/50,4) e non lo consuma.
+`.content-filter-button` è **110 a xs e 100 da sm** (`assets-da/app/cerca/css/cerca.css:99-103`
+e `:126-182`). `component/feedback/message/max-width` **non ha ancora**: `max-width` non compare
+mai su `.box-messages` in tutto il CSS del kit e il DOM rende `none` su 5 pagine × 4 larghezze —
+la larghezza è fluida e segue la colonna.
+
+⚠ **Aperta, con la misura**: `component/advantage-detail-spec/boxed/padding-y` (4·16·16·16). Il
+set `boxed` **non ha un asse `breakpoint`**, quindi la variabile per modo sarebbe il carrier
+giusto; ma il nodo porta `17/5` con `strokesIncludedInLayout: false`, cioè i 16/4 del kit **più
+il pixel di bordo sommato a mano**. La forma giusta è la ricetta della superficie (`INSIDE` +
+`strokesIncludedInLayout: true`, padding esatti, totale invariato) — ma a xs il valore attuale
+è **26px più alto del kit**, quindi la correzione muove la resa e chiede prima la misura dei
+consumatori (`b04`, `b05`, `a05`). E sul `contenitore` convivono **tre portatori** della stessa
+presenza: il nodo `border` spento con un `maxWidth: 1` residuo del morsetto, il suo `visible`
+legato a `component/card/detailed/advantage-has-border-left` — un token di un'**altra
+famiglia** — e la property orfana `has border`, che ha default `true` e accenderebbe un bordo
+su ogni istanza (il kit ne ha 21 su 36 senza).

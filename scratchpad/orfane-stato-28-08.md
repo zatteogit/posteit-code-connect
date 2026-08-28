@@ -134,3 +134,90 @@ parallelo mentre le scritture restano serializzate. Rapporti in
 **ha un consumatore** ma, misurato, **nessuna regola `.list-file` dichiara un `min-height`**:
 l'unico `min-height: 1px` osservato è quello che Bootstrap dà a `col-*`. È un caso diverso
 dalle orfane — un nodo che porta un valore inventato — e va chiuso guardando il nodo.
+
+## Terzo giro: le undici con ancora misurata, e la cancellazione (28/08)
+
+**Direttiva dell'utente, 28/08: una cosa deprecata resta nel DIARIO e si CANCELLA da Figma.**
+Sostituisce la prassi precedente («nessuna cancellata: la library è pubblicata, quindi zero
+consumatori in questo file non è zero consumatori»). ⚠ Il rischio che quella prassi
+proteggeva resta reale — un file a valle può legare una variabile che qui è orfana — e la
+mitigazione è il **censimento sui quattro carrier prima di ogni cancellazione**, che è ciò
+che si è fatto qui.
+
+**Variabili locali: 906 → 879.**
+
+### Il censimento di sicurezza, prima di cancellare
+
+Quattro carrier, su tutto il file, per tutte e 27 le variabili insieme:
+
+| carrier | dove | esito |
+|---|---|---|
+| alias fra variabili | tutte le locali | **0** |
+| legami da stile | text · paint · effect · grid | **0** |
+| `node.boundVariables` | 17 page di libreria, **31.307 nodi** | **0** |
+| `node.boundVariables` + `componentProperties[].boundVariables.value` | «Pagine di esempio», **114.701 nodi** in 4 parti interlacciate | **0** |
+
+`skipInvisibleInstanceChildren = false` in tutte e quattro le camminate, e la guardia sulla
+copertura (15 sezioni su 15) dentro il risultato. Totale: **146.008 nodi**, zero consumatori.
+
+### Le sei nuove, e la misura che le condanna
+
+| token | valori | ragione |
+|---|---|---|
+| `feedback/message/max-width` | 607·397·615·620 | **nessuna ancora**: `max-width` non compare mai su `.box-messages` né sulle sue varianti in tutto il CSS del kit, e il DOM rende `none` su 5 pagine × 4 larghezze. La larghezza è fluida e segue la colonna. ⚠ E i valori non sono nemmeno monotoni (sm 397 < xs 607) |
+| `card/call/number/has-border-left` | false·true·true·true | il **fatto è vero** (`border-sm-left` sulla `col-sm-4` del numero, da 768) ma è **già portato dalla variante**: `call/default` partiziona per `breakpoint`, e `xs` non ha i due `col-fixed` bordati mentre `sm`/`md`/`lg` sì. Secondo portatore della stessa presenza |
+| `button/container/responsive-size-xs` | true·true·false·false | descrivono «la riga compatta» e «la riga standard» di un gruppo bottoni: **quella coppia di righe non esiste**. `button-group/default` ha uno SLOT solo, e la differenza responsive la portano l'asse variante `responsive` e `component/button/group/responsive-size` sulla property `Size`. Erano già `deleted-still-bound` e furono *ricreate* il 30/07 |
+| `button/container/responsive-size-md` | false·false·true·true | idem |
+| `form/row/gap` | 0·24·24·24 | da sm **è** `tech/grid/gutter-width` (che aliasa un valore solo ai quattro modi, cioè 24 costante): doppione. E lo `0` a xs non descrive un gap — descrive che le colonne si **impilano**, che in Figma è un fatto di layout (`WRAP`/`VERTICAL`), non un valore: legato a `itemSpacing` azzererebbe il gap *verticale* |
+| `footer/logo/height` | 16 | è l'altezza naturale del PNG, e **nessuna proprietà Figma è quella quantità**: il `wrap-logo` è lo *slot*, non il logo — a `pubblica` hugga in altezza (derivata, giusta così), a `privata` è legato a `component/footer/main/logo-slot-height`, che è un'altra cosa. Il fatto sopravvive nella descrizione di `component/footer/logo/width` («128x16»), che è viva e cablata |
+
+> **Un fatto vero del kit non basta a salvare un token: serve una proprietà Figma che SIA
+> quella quantità.** Tre delle sei — `has-border-left`, `form/row/gap`, `footer/logo/height` —
+> hanno un'ancora corretta e nessun carrier possibile: la presenza la porta già la variante,
+> il gutter lo porta già `tech/grid`, e l'altezza del marchio la deriva l'`HUG`. Cancellarle
+> non perde nessuna misura, perché la misura vive dove è portata.
+
+### E tre erano difetti di TIER, non orfane
+
+Leggendo a *che cosa* fosse legato il nodo che avrebbero dovuto servire, tre token sono
+diventati vivi al posto di un **primitivo**:
+
+| token | il nodo era legato a | ora |
+|---|---|---|
+| `component/button/margin-top` (8) | `spacing/margin` — primitivo | `paddingTop` delle due varianti `layout=inline` di `button-group/default` |
+| `component/advantage-detail-spec/border-color` (→ #C6C6C9) | `color/neutral/80` — primitivo | `strokes` del nodo `border` su tutte e **9** le varianti di `contenitore` |
+| `component/message/panel-padding` (24) | niente: letterale | `paddingTop`/`paddingBottom` del `wrap` su **23 varianti** di `box-message/default/large` e `/medium` |
+
+> **La regola del tier vale in tutte e due le direzioni, e il secondo verso è quello che
+> nessun censimento guarda.** Un censimento delle orfane chiede «chi consuma questo token»;
+> quello che trova i tre difetti chiede l'opposto — «il nodo che questo token descrive, a che
+> cosa è legato *adesso*». `spacing/margin` e `color/neutral/80` portano i numeri giusti, e
+> per questo nessuna misura di resa poteva vederli: a essere sbagliato era il **livello**.
+
+E una quarta, cablata su contenuto di pagina: **`component/cerca/filter/button-width`**
+(110·100·100·100, `assets-da/app/cerca/css/cerca.css:99-103` e `:126-182`) sui quattro nodi
+`content-filter-button` di `cerca-mappa` — erano `FIXED` con i numeri giusti e nessun legame.
+
+### Aperte, con la misura
+
+- **`component/advantage-detail-spec/boxed/padding-y`** (4·16·16·16) — il set `boxed` **non
+  ha un asse `breakpoint`**, quindi una variabile per modo sarebbe il carrier giusto; ma il
+  nodo porta `17/5` con `strokesIncludedInLayout: false`, cioè i 16/4 del kit **più il pixel
+  di bordo**, sommato a mano. Cablare come sta darebbe 16 e perderebbe il +1. La forma giusta
+  è la ricetta della superficie (`INSIDE` + `strokesIncludedInLayout: true`, padding 4/16
+  esatti, totale invariato) — ma a xs il valore attuale è **26px più alto del kit** su tutte e
+  quattro le bande, quindi la correzione **muove la resa** e chiede la misura dei consumatori
+  (`b04`, `b05`, `a05`) prima di essere eseguita.
+- **`.building-blocks/advantage-detail-spec/contenitore`**: il nodo `border` è `visible: false`
+  su tutte e 9 le varianti, il suo `visible` è legato a **`component/card/detailed/advantage-has-border-left`**
+  — un token di un'**altra famiglia** — e la property `has border` (default `true`) è orfana,
+  con un `maxWidth: 1` residuo del morsetto. Tre portatori per una presenza sola, e cablare
+  `has border` accenderebbe un bordo su ogni istanza (il kit ne ha 21 su 36 senza).
+- **`content-filter-slider`** su `cerca-mappa`: la `width` è legata a sm·md·lg e **non a xs**
+  (277 letterale). Incoerenza fra bande dello stesso nodo.
+
+### Cancello
+
+**200 frame su 200**, zero monche, zero stantie, zero sbordi, e le quattro parti **identiche
+alla cifra**: 167.922,6424 · 130.124,0096 · 129.016,3335 · 128.567,4197 = **555.630,4052**.
+23 padding, 9 stroke, 2 padding di gruppo, 4 larghezze e 27 cancellazioni: **zero pixel.**
