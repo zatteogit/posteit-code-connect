@@ -109,3 +109,78 @@ il compensatore sposterebbe tre schermate chiuse. È il prossimo giro, e la misu
 > **L'incoerenza fra bande della stessa pagina è il rilevatore che non chiede il kit**: su
 > `home` i puntini stanno a gap 15 a xs e a gap 0 da sm. Una delle due è sbagliata per
 > costruzione, e quale lo dice il kit — tutte e due.
+
+## 4-bis. I puntini posati: la compensazione era dentro la riga, e vale 8px (28/08)
+
+Ripreso il giro che il §4 aveva lasciato aperto di proposito. La domanda era «dove sta il
+compensatore che rende `home`, `brand` e `index · MyPoste` a Σ ≈ 0 se i puntini in flusso
+occupano 24px (39 con la coda del gap) che il kit non ha?». **Non c'era nessun compensatore
+altrove: sta dentro la riga stessa**, e il difetto vero è dieci volte più piccolo di quanto la
+voce lasciasse credere.
+
+### La misura
+
+Kit, dal DOM su `home`, `brand`, `myposte-index` alle quattro larghezze
+(`tools/gate/sonda_dom.mjs`, protocollo fermo):
+
+| | invariante | casi |
+|---|---|---|
+| posizione | `dots.y = slickList.y + slickList.h + **8**` | **14 su 14** |
+| flusso | `rowSpace.h = slickList.h + **16**` | 14 su 14 |
+| posizione CSS | `ul.slick-dots { position: absolute }` | sempre |
+
+Da cui la regola senza numeri per banda: **`row.bottom = slickList.bottom + 24`**, quindi il
+fondo dei puntini sta **16px sopra il fondo della riga** e i puntini **sbordano di 8**. I 24
+sono `.slick-slider.slick-dotted { margin-bottom: 32 }` meno il `margin-bottom: -8` della lista.
+
+### Perché il totale tornava
+
+Le 14 istanze in flusso occupavano **esattamente** quei 24. Cioè il modello sbagliato metteva
+la cosa giusta nel posto sbagliato: il blocco chiudeva al pixel (verificato blocco per blocco
+su `home` — nove blocchi su nove, `y` e `h` identici al kit) e i puntini rendevano **8px più
+in alto**. Le sei righe con `gap 15` non facevano eccezione: lì la *pista* è modellata senza il
+padding del vendor, quindi 15 + 8 = 23 di scarto dalla scatola del frame, e lo scarto dal box
+CSS resta 8.
+
+### Fatto
+
+14 istanze a `layoutPositioning: 'ABSOLUTE'`, vincolo **MAX**, `y = row.height − 16`, col
+`paddingBottom` della riga aumentato di `gap + 24` per tenerla alla stessa altezza.
+
+- **Ogni riga invariata**: `hPrima === hDopo` su 14 su 14, con la guardia che si rifiuta.
+- **Ogni puntino spostato di +8 esatti**, e la `y` risultante combacia col kit: 14 su 14,
+  residui ≤ 0,04 (float).
+- **Cancello**: 200 frame su 200, `ok: true`, zero monche, zero stantie, zero sbordamenti;
+  le quattro parti a **167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 =
+  555 590,4052**, la p0 confrontata **riga per riga** col baseline e identica.
+
+La regola sta ora nella descrizione di `atom/carousel-dots`, con le **due** pose distinte
+(campagna a −15 dal pannello, carosello a +8 dalla lista) e il perché non vanno in flusso.
+
+> **«Manca il compensatore» e «il compensatore è dentro» portano a due lavori diversi, e la
+> voce di backlog aveva scelto il primo.** Cercare fuori dal blocco 39px che non esistono è
+> costato zero solo perché la prima cosa misurata è stata il blocco: nove blocchi su nove
+> identici al kit dicono, in un passo, che la compensazione è interna. *Prima di cercare una
+> compensazione altrove, chiudi il contenitore più piccolo che contiene il difetto.*
+
+> **Un difetto che sta interamente dentro una scatola giusta non è piccolo: è invisibile a
+> tutti e tre i cancelli numerici.** Le altezze non lo vedono (la riga è giusta), le fasce non
+> lo vedono (i puntini non toccano i due bordi), il diff a blocchi lo annega
+> nell'antialiasing. Lo vede solo il confronto della `y` con quella del kit — e per farlo
+> bisogna sapere che cosa confrontare, che è ciò che l'invariante serve a stabilire.
+
+> **Un `gap` che vale 15 su sei righe e 0 sulle altre otto non è una scelta: è la firma di due
+> modelli.** L'incoerenza fra bande della stessa pagina (`home` a gap 15 a xs e 0 da sm) è
+> quella che aveva aperto il caso il 28/08, e non chiedeva il kit. Il kit ha detto quale dei
+> due fosse giusto: **nessuno dei due**.
+
+⚠ **Aperta, e nominata dalla stessa misura**: la **pista `slick-list` è modellata in due modi**.
+Otto righe la modellano come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); sei —
+`home xs` ×2 e tutte e quattro le bande di `brand` — la modellano **senza il padding del
+vendor**, quindi 23px più corta, e **tre di quelle non ritagliano affatto** (`home xs` ×2,
+`brand xs`) dove nel kit la `.slick-list` è uno dei due soli elementi che ritagliano. Costo:
+le ombre delle card vengono tagliate dove il ritaglio c'è al box sbagliato, e i vetrini fuori
+schermo sbordano dove non c'è. La correzione è a geometria invariata — padding 8/15 alla
+pista, `paddingTop −8` e `paddingBottom −15` alla riga — ma **cambia il render** (il ritaglio
+nasconde contenuto che oggi si vede), quindi va misurata prima la larghezza, che nelle sei è
+modellata in un terzo modo ancora (`0/12/0/12` su brand contro `8/18/15/18` su myposte).

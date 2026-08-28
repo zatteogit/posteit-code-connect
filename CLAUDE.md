@@ -11137,3 +11137,55 @@ e quattro le bande.
 
 ⚠ **Il token si passa in ambiente alla singola chiamata, mai su file tracciato.** E `commenti.py`
 **legge soltanto**: le risposte ai thread vanno scritte a mano nell'interfaccia.
+
+## Il compensatore era dentro la riga, e valeva 8 (28/08, i puntini dei caroselli)
+
+Chiusa la voce che il giro precedente aveva lasciato aperta di proposito: «14 istanze di
+`carousel-dots` in flusso occupano 24px (39 col gap) che nel kit non esistono, e le tre
+schermate sono a Σ ≈ 0, quindi c'è una compensazione altrove». **Non c'era**: stava dentro la
+riga, e il difetto vero era un decimo di quello descritto. Dettaglio in
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md) §4-bis.
+
+**Fatti del kit da non ri-derivare** (DOM su `home`, `brand`, `myposte-index` × 4 larghezze):
+`ul.slick-dots` è **`position: absolute` sempre**; `dots.y = slickList.y + slickList.h + **8**`
+(**14 casi su 14** — slick scrive `top: <altezza della lista>` e la lista parte 8px sopra lo
+slider per il suo `margin-top: -8`); e `rowSpace.h = slickList.h + **16**`. Da cui la regola
+senza numeri per banda: `row.bottom = slickList.bottom + 24`, quindi **il fondo dei puntini sta
+16px sopra il fondo della riga e i puntini sbordano di 8**. I 24 sono
+`.slick-slider.slick-dotted { margin-bottom: 32 }` meno il `margin-bottom: -8` della lista.
+
+> **I 24 dei puntini in flusso occupavano ESATTAMENTE i 24 che il kit lascia sotto la lista.**
+> Per questo il blocco chiudeva al pixel — nove blocchi su nove di `home` con `y` e `h`
+> identici al kit — e i puntini rendevano 8px più in alto. *Il modello sbagliato metteva la
+> cosa giusta nel posto sbagliato*, che è la forma di difetto che nessun cancello di altezza
+> può vedere: la riga è giusta, e ciò che è spostato sta tutto dentro.
+
+> **«Manca il compensatore» e «il compensatore è dentro» sono due lavori diversi, e la voce di
+> backlog aveva scelto il primo.** Cercare fuori dal blocco 39px che non esistono è costato
+> zero solo perché la prima cosa misurata è stata il blocco. *Prima di cercare una
+> compensazione altrove, chiudi il contenitore più piccolo che contiene il difetto* — nove
+> confronti di blocco l'hanno detto in un passo.
+
+> **In flusso quella posa non è esprimibile, ed è la ragione dell'`ABSOLUTE`.** I puntini
+> devono sbordare la riga di 8: in flusso o si perde lo scarto o la riga cresce. Il vincolo è
+> **MAX** e non MIN, perché la costante è il `paddingBottom` (24) mentre il `paddingTop` è il
+> margine responsive della `.row-space`.
+
+Fatto: 14 istanze ad `ABSOLUTE`/`MAX` con `y = row.height − 16` e il `paddingBottom` della riga
+aumentato di `gap + 24`. **Ogni riga invariata** (guardia `hPrima === hDopo`, 14 su 14), ogni
+puntino spostato di **+8 esatti**, e la `y` risultante combacia col kit su tutti e 14 (residui
+≤ 0,04 di float). Cancello: 200 frame, quattro parti a **555 590,4052**, la p0 confrontata riga
+per riga col baseline.
+
+> **La verifica che vale non è il raster: è la `y` contro il kit.** Un raster di 14 puntini
+> spostati di 8px annega nell'antialiasing del diff a blocchi; il confronto numero-contro-numero
+> chiude in una chiamata e dice anche di quanto si è sbagliato.
+
+⚠ **Aperta, e nominata dalla stessa misura: la pista `slick-list` è modellata in DUE modi.**
+Otto righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); sei — `home xs` ×2 e
+tutte e quattro le bande di `brand` — **senza il padding del vendor**, quindi 23px più corte, e
+**tre di quelle non ritagliano affatto** dove nel kit `.slick-list` è uno dei due soli elementi
+che ritagliano. La correzione è a geometria invariata (padding 8/15 alla pista, `−8`/`−15` alla
+riga) ma **cambia il render**, perché il ritaglio nasconde contenuto che oggi si vede: va
+misurata prima la larghezza, che in quelle sei è modellata in un terzo modo ancora
+(`0/12/0/12` su brand contro `8/18/15/18` su myposte).

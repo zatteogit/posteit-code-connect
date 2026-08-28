@@ -1,5 +1,47 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (quarto giro) — i puntini posati, e la compensazione era dentro la riga
+
+Chiusa la voce che il terzo giro aveva lasciato aperta di proposito. **Non c'era nessun
+compensatore altrove**: stava dentro la riga, e il difetto vero era 8px, non 39. Diario in
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md) §4-bis.
+
+| | misura |
+|---|---|
+| invariante del kit | `dots.y = slickList.y + slickList.h + **8**` — **14 su 14**, tutte le bande, tutte e tre le pagine |
+| flusso | `rowSpace.h = slickList.h + **16**` → il fondo dei puntini sta **16 sopra il fondo della riga**, e sbordano di 8 |
+| perché il totale tornava | i 24 dei puntini in flusso occupavano **esattamente** i 24 che il kit lascia sotto la lista (`.slick-slider.slick-dotted { margin-bottom: 32 }` meno il `-8` della lista) |
+
+Fatto: 14 istanze ad `ABSOLUTE`, vincolo **MAX**, `y = row.height − 16`, col `paddingBottom`
+della riga aumentato di `gap + 24`. **Ogni riga invariata** (guardia `hPrima === hDopo`, 14/14),
+ogni puntino **+8 esatti**, e la `y` risultante **combacia col kit su tutti e 14** (residui
+≤ 0,04 di float). La regola, con le due pose distinte (campagna a −15 dal pannello, carosello a
++8 dalla lista) e il perché non vanno in flusso, sta nella descrizione di `atom/carousel-dots`.
+
+**Cancello**: 200/200 frame, `ok: true` sulle quattro parti, zero monche, zero stantie, zero
+sbordi; somme **167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = 555.590,4052**,
+identiche alla cifra al baseline, con la p0 confrontata **riga per riga**.
+
+### Il prossimo lavoro
+
+1. ⚠ **La pista `slick-list` è modellata in DUE modi** — nominata da questa stessa misura. Otto
+   righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); sei — `home xs` ×2 e
+   tutte e quattro le bande di `brand` — **senza il padding del vendor**, quindi 23px più corte,
+   e **tre non ritagliano affatto** (`home xs` ×2, `brand xs`) dove nel kit `.slick-list` è uno
+   dei due soli elementi che ritagliano. Correzione a geometria invariata (padding 8/15 alla
+   pista, `−8`/`−15` alla riga) ma **cambia il render**: prima va misurata la larghezza, che in
+   quelle sei è modellata in un terzo modo ancora (`0/12/0/12` su brand contro `8/18/15/18` su
+   myposte).
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
+   `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations; i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (terzo giro) — i quattro commenti aperti, letti e lavorati
 
 Passo 0 finalmente eseguibile (token in ambiente): **514 commenti · 379 radici, 56 aperte**;
@@ -25,8 +67,7 @@ fuori dalla propria scheda, zero nodi sciolti, zero sovrapposizioni.
 
 ### Il prossimo lavoro
 
-1. **I puntini dei caroselli**: portare le 14 istanze in flusso ad `ABSOLUTE`, dopo aver
-   trovato il compensatore sulle tre schermate chiuse.
+1. ~~I puntini dei caroselli~~ — **chiuso nel quarto giro** (v. in cima).
 2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
 3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
    `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.
