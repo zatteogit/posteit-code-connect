@@ -311,3 +311,26 @@ così nessuno lo lega per sbaglio. Resa: 277 · 515 · 680 · 850, il kit al pix
 
 **Cancello: 200 su 200, quattro parti identiche alla cifra** (167.922,6424 · 130.124,0096 ·
 129.016,3335 · 128.567,4197 = 555.630,4052), zero stantie e zero sbordi.
+
+### E la quarta voce non era un difetto: era la mia ricerca
+
+`component/list-file/item-min-height` (0·98·98·78) era rimasta aperta con la nota «ha un
+consumatore ma **nessuna regola `.list-file` dichiara un `min-height`**: un nodo che porta un
+valore inventato». Rimisurata: il token è **corretto e consumato** — 12 nodi
+`li list-file-pdf col-sm-6` su `documentale` a sm, md e lg — e la sua descrizione **diceva già
+l'ancora**, che è `doEqualize`.
+
+> **Ho cercato una regola CSS dove l'ancora è JavaScript, e l'assenza me l'ha confermata.**
+> `.list-file`, il suo `li` e il `.box-rack` annidato non dichiarano nessun `min-height` in
+> tutto `core.css` — vero, e irrilevante: lo scrive `equalizeCycle('.equalize-wrap',
+> '.box-rack .box-body')` (`start-script.js:29`) sui tre `equalize-wrap-N` di
+> `documentale.shtml`. *Un «non esiste» ottenuto con uno strumento che non può vedere il
+> meccanismo non è una prova* — è la stessa forma dell'errore già pagato su `:hover`, e questa
+> volta l'ho commesso sul CSS contro il JS.
+
+Corretta la **descrizione**, che era imprecisa proprio dove mi ha sviato: diceva «lo scope è
+`equalize-wrap-1` sulle quattro voci di `.list-file`», mentre l'elemento equalizzato è il
+**`.box-body` dentro il `.box-rack`** (in Figma il valore sta sul `li`, che lo contiene, e la
+resa è la stessa) e gli scope sono **tre**. Aggiunto l'avvertimento che è un valore **per
+gruppo** — `doEqualize` scrive il massimo delle altezze naturali di quel gruppo — e non una
+costante della famiglia.
