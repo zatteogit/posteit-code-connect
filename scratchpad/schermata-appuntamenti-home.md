@@ -134,3 +134,48 @@ la banda chiude a **+0**.
 `Card/simple/icon` **non espone il titolo** quando `CTA-on-title=true`: sta sull'etichetta del
 `link/default` annidato, e ogni consumatore deve entrarci. Vale per tutte le pagine che usano
 quella variante, non solo per questa.
+
+## Le tre icone della card ufficio: colore e passo (28/08)
+
+Rilievo dell'utente sull'affiancamento a xs — *«le icone hanno colore e gap diverso»*. Vero
+tutti e due, e nessuno dei due muoveva un pixel di altezza: la riga è alta 28 in ogni caso e
+la colonna che la contiene è `FILL`.
+
+**Il kit** (`cards-default-appuntamento-up.html`, misurato dal DOM a 414 e 1334 — **identico
+alle due bande**):
+
+| | valore | ancora |
+|---|---|---|
+| colore del glifo | **`#1A1C1E`** | `.icon.icon-black svg { fill: #1a1c1e }`, `core.css:7886` |
+| `<li>` | **34** = `padding: 0 5px` + icona 24 | `.list-inline > li` |
+| spazio fra due `<li>` | **4,5** (whitespace fra due inline-block) | — |
+| passo icona ⇄ icona | **38,5** | 34 + 4,5 |
+| `ul.list-inline` | **111** = 5 + 24 + 14,5 + 24 + 14,5 + 24 + 5 | `margin-left: -5`, `pull-right` |
+| bordo destro della `ul` | = bordo destro del contenuto della `col-xs-5` | l'ultima icona resta **5** dentro |
+
+**Figma prima**: glifo `#5D5E61` legato a **`color/text/hint`**, `wrap` con `gap 4` e padding
+`2/2` → larghezza 84, passo **28**. Dopo: `gap 14,5`, padding `5/5` → **111**, passo **38,5**,
+glifo `#1A1C1E` legato a `color/interaction/default/icon/neutral`. Quattro bande su quattro,
+verificate in chiamata pulita; altezze **1933,65 · 1710,10 · 1188,55 · 1214,55**, cioè
+invariate (Σ resta 1,81, il residuo di `doEqualize` già argomentato).
+
+> **Il token sbagliato lo era due volte: per valore e per AMBITO.** `color/text/hint` dichiara
+> in descrizione «Ambiti: **TEXT_FILL**» ed era legato a tre `VECTOR`. Il gemello giusto
+> esisteva già con l'ancora nel nome — `color/interaction/default/icon/neutral`, #1A1C1E,
+> «Ambiti: SHAPE_FILL, STROKE_COLOR» — e non lo consumava nessuno. *Prima di modellare un
+> ruolo, chiedi chi lo porta già*: qui non c'era niente da creare, e lo scope del token
+> dichiarava da solo che il legame era fuori posto.
+
+> **Il colore è propagato dalla main, il gap no — e la firma è proprio questa asimmetria.**
+> Corretti tutti e tre i valori sulla main, alla rilettura il padding era arrivato (wrap 90) e
+> l'`itemSpacing` era ancora 4. Non è geometria stantia: le quattro istanze portano un
+> **override di `itemSpacing`** su quel nodo, invisibile perché coincideva col valore della
+> main. Si vede solo in `instance.overrides`, e si ripara **scrivendo il valore della main**
+> sull'istanza — azzerare non toglie l'override, lo crea.
+
+> **Il censimento che dice se è un caso o una classe costa una chiamata.** `VECTOR` legati a
+> `color/text/hint` in tutto il file: **8** — i 3 di questa card e **5 sui `Close button` dei
+> modali** (`Overlay`). Quei cinque sono un'altra ancora e non sono stati toccati: nel kit il
+> glifo del `button.close` non ha nessuna classe di colore, e `.icon svg` (`core.css:7806`)
+> dichiara solo `height` e `width` — quindi rende al **nero di default dell'UA**, `#000000`.
+> Né `#5D5E61` né `#1A1C1E`: da misurare sul modale, che rende solo sulla pagina di galleria.

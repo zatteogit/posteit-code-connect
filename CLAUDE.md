@@ -11460,3 +11460,45 @@ Recuperate come **15-26**, ognuna ri-verificata sul kit prima di scriverla.
 > (`navbar-content-landing`) = **37 pagine**, ma il grep ingenuo ne trova **3 file** — sono
 > include. *Il numero che serve a chi riceve la segnalazione è quello delle pagine rese, e non
 > è quello che il grep restituisce.*
+
+## Il token sbagliato lo dichiarava da sé, nel proprio AMBITO (28/08)
+
+Rilievo dell'utente sull'affiancamento di `appuntamenti-home` a xs: *«le icone hanno colore e
+gap diverso»*. Vero tutti e due, e **nessuno dei due muoveva un pixel** — la riga è alta 28 in
+entrambi i casi e la colonna che la contiene è `FILL`, quindi il cancello delle altezze non
+poteva vederli (Σ resta 1,81, il residuo di `doEqualize` già argomentato). Dettaglio in
+[`scratchpad/schermata-appuntamenti-home.md`](scratchpad/schermata-appuntamenti-home.md).
+
+**Fatti del kit da non ri-derivare** (`cards-default-appuntamento-up.html`, DOM a 414 e 1334,
+**identici alle due bande**): glifo **`#1A1C1E`** (`.icon.icon-black svg`, `core.css:7886`);
+`<li>` **34** = `padding: 0 5px` + icona 24; **4,5** di whitespace fra due inline-block →
+passo icona ⇄ icona **38,5**; `ul.list-inline` **111** = `5 + 24 + 14,5 + 24 + 14,5 + 24 + 5`,
+col bordo destro sul contenuto della colonna e l'ultima icona **5** dentro.
+
+> **Il token sbagliato lo era due volte, e la seconda la dichiarava lui stesso.** I tre
+> `VECTOR` erano legati a **`color/text/hint`** (`#5D5E61`), la cui descrizione dice «Ambiti:
+> **TEXT_FILL**»: un token di testo su una forma. Il gemello giusto esisteva già con l'ancora
+> nel nome — `color/interaction/default/icon/neutral`, `#1A1C1E`, «Ambiti: SHAPE_FILL,
+> STROKE_COLOR» — e non lo consumava nessuno. *Prima di modellare un ruolo, chiedi chi lo porta
+> già*; e quando un legame sembra sbagliato, **lo scope del token è la prova più economica**,
+> perché non chiede il kit.
+
+> **Il colore è propagato dalla main e il gap no: l'asimmetria È la firma dell'override.**
+> Corretti i tre valori sulla main, alla rilettura il padding era arrivato (wrap 84 → 90) e
+> l'`itemSpacing` era ancora 4. Non era geometria stantia — le quattro istanze portano un
+> override di `itemSpacing` su quel nodo, **invisibile perché coincideva col valore della
+> main**. Si vede solo in `instance.overrides`, e si ripara scrivendo il *valore della main*
+> sull'istanza: azzerare non toglie l'override, lo crea. *Quando di due scritture sulla stessa
+> main una propaga e l'altra no, il sospettato non è la propagazione ma il campo.*
+
+> **Il censimento che dice se è un caso o una classe costa una chiamata.** `VECTOR` legati a
+> `color/text/hint` in tutto il file: **8** — i 3 di questa card e **5 sui `Close button` dei
+> modali**. Quei cinque **non sono stati toccati**: sono un'altra ancora, e nel kit il glifo
+> del `button.close` non ha nessuna classe di colore, quindi rende al **nero di default
+> dell'UA**. Né `#5D5E61` né `#1A1C1E`: un terzo valore, da misurare sul modale — che rende
+> solo sulla pagina di galleria. *Correggere il secondo gruppo con la misura del primo sarebbe
+> stato il difetto che questo giro stava chiudendo.*
+
+E ne esce una voce per il team HTML (`CENSIMENTO.md` **27**): `.icon svg` (`core.css:7806`)
+non dichiara nessun `fill`, quindi **un'icona senza modificatore di colore rende `#000000`** —
+misurato sui quattro `button.close` dei drawer, presenti su quasi tutte le 50 pagine.

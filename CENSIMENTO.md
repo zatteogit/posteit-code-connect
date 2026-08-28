@@ -310,6 +310,19 @@ altrove: *un fatto vero che non sta nel campo giusto è un fatto che il sistema 
     `SEGNALAZIONE-LIBRARY.md §14`, dove era stato archiviato per errore: è un difetto del
     **kit**, non un buco della library.
 
+27. **Un'icona senza classe di colore rende al NERO DI DEFAULT del browser.** `.icon svg`
+    (`core.css:7806`) dichiara solo `height` e `width`; il colore lo danno i modificatori
+    (`.icon-black` → `#1a1c1e` a `:7886`, `.icon-blue`, e le regole dei bottoni). Dove non ce
+    n'è nessuno il glifo cade sul `fill` iniziale dell'UA, cioè **`#000000`** — un valore che
+    in tutto `core.css` compare **una volta sola**, e non come colore d'inchiostro. Misurato
+    dal DOM su `appuntamenti-home` a 414 e 1334: i **quattro `button.close`** dei drawer
+    (`left-side-offcanvas-sites`, `right-side-offcanvas`, `-profilo`, `-bacheca`, quindi su
+    quasi tutte le 50 pagine) rendono `rgb(0, 0, 0)` a entrambe le larghezze. Non è un difetto
+    di resa vistoso — il nero puro e il `#1A1C1E` si distinguono a fatica — ma è l'unico
+    inchiostro del kit che nessuno ha scelto, e chi lo porta in un design system ci mette un
+    colore fuori palette. ⚠ Il conto è dei soli `button.close`: il censimento di **tutte** le
+    `.icon` senza modificatore non è stato fatto.
+
 ## 3. Figma, in numeri
 
 201 famiglie (SET + componenti non-variante) su 9 page.
