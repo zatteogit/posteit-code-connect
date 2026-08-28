@@ -1,5 +1,40 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (undicesimo giro) — `bacheca-messaggio` chiusa
+
+**Tavola STATO: 32 chiuse verificate · 3 gate da rivalidare · 14 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi.
+
+I tre giri di oggi, tutti a **zero pixel di altezza**:
+
+| giro | schermata | che cosa ha trovato il gate |
+|---|---|---|
+| 9 | archivio | dodici difetti del kit che vivevano solo in prosa dentro `CLAUDE.md` → `CENSIMENTO.md` 15-26 |
+| 10 | `appuntamenti-home` | icone della card ufficio (token di TESTO su un VECTOR, passo 28 contro 38,5); avatar del consulente (equivalente di libreria 56×56 contro `ico-consulente` 51×51); titolo del blocco assistenza 8px più in basso — ricetta di `.content-multiwrap-PATTERN` su un multiwrap che non lo è, corretta anche su `landing` e `premium` |
+| 11 | `bacheca-messaggio` | il `.btn-container` del DEM allineato a sinistra dove `btn-container-center` centra |
+
+### Il prossimo lavoro
+
+1. **Le 14 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — quello che manca è il **cancello visivo**, passi 4 e 5. In testa
+   `a01`, poi il resto della fascia concept (`a02`–`a06`, `b01`–`b05`),
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+6. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint` — altra
+   ancora, e nel kit quel glifo rende al **nero di default dell'UA** (`CENSIMENTO.md` 27).
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
 ## Stato al 28/08 (ottavo giro) — `vol-01` chiusa, e il segnaposto che aveva una sorgente
 
 Trentesima schermata col cancello visivo **eseguito**. Blocchi 8×8
