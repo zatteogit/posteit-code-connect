@@ -21,8 +21,8 @@ const fields = instance.findConnectedInstances(
   (node) => node.codeConnectId() === 'building-blocks-summary-field',
 )
 const cta =
-  instance.findConnectedInstance('button-text-on-white') ??
-  instance.findConnectedInstance('button-text-on-light')
+  instance.findConnectedInstance('button-text-default') ??
+  instance.findConnectedInstance('button-text-on-intro')
 
 function connectedExample(node: any) {
   if (node && node.type === 'INSTANCE') {

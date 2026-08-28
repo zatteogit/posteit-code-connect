@@ -1,6 +1,6 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9225-20778
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9175-60198
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/text/on-intro
+// component=button/text/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -19,12 +19,11 @@ const marginClass = instance.getEnum('Margin', {
   none: 'm-0',
 })
 
-// Il set non ha il valore `disabled`: nel kit questa famiglia (il .btn-default
-// dentro .concept-b / .panel-cards-trendy) non ha uno stato disabilitato.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
   pressed: '',
+  disabled: 'disabled',
 })
 
 const iconPosition = instance.getEnum('Icon Position', {
@@ -78,17 +77,6 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
   .filter(Boolean)
   .join(' ')
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`on-light` e `on-white` producono lo stesso codice, vanno unificati~~
-//    **FALSA, corretta il 15/08** — vedi la nota in testa al file. Le classi
-//    emesse coincidono, il colore reso no, e a deciderlo è l'antenato.
-//    Fino ad allora questo template e button-text-on-white.figma.ts restano
-//    volutamente gemelli — non è una svista.
-// 2) Vale anche qui la nota di `button/default/on-dark`: la famiglia
-//    on-white / on-light / on-dark è una tassonomia di CONTESTO applicata al
-//    componente sbagliato. Nel CSS il contesto è `.mode-light` / `.mode-dark`
-//    sulla sezione (11 occorrenze di `content-wrap … mode-light` nel kit),
-//    mai una classe sul bottone.
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
 // false emette <button type="button">. Non e' un asse variante perche' non
 // cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
@@ -113,9 +101,9 @@ export default {
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
       }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
-  id: 'button-text-on-light',
+  id: 'button-text-default',
   metadata: {
     nestable: true,
-    props: { size: sizeClass, state: stateClass, iconPosition, mode: 'light', element: isLink ? 'a' : 'button' },
+    props: { size: sizeClass, state: stateClass, iconPosition, element: isLink ? 'a' : 'button' },
   },
 }

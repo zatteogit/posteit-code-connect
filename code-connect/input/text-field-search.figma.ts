@@ -37,7 +37,7 @@ const isFilled = instance.getEnum('state', {
 // risolvo per id Code Connect invece di riscriverlo. `findConnectedInstance`
 // torna un ErrorHandle truthy in caso di fallimento, non `null`: per questo il
 // controllo è su `type === 'INSTANCE'`.
-const searchButton = instance.findConnectedInstance('button-icon-on-light')
+const searchButton = instance.findConnectedInstance('button-icon')
 let searchButtonCode
 if (searchButton && searchButton.type === 'INSTANCE') {
   searchButtonCode = searchButton.executeTemplate().example

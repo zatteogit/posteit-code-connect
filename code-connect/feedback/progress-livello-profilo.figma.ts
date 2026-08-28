@@ -51,7 +51,7 @@ if (circle && circle.type === 'INSTANCE') {
 //    valori sono segnaposto e vanno ricuciti in integrazione.
 // 5) `.obj-label` non ha nessuna regola CSS propria: è agganciata dal CSS solo
 //    per posizione (`> span:nth-child(2)`). Stesso problema già documentato in
-//    button-text-on-brand.figma.ts, punto 3.
+//    navbar-object.figma.ts, punto 3.
 export default {
   example: figma.code`<button class="navbar-object offcanvas-toggle ms-1" aria-labelledby="profilo-01" aria-controls="menu-profilo" aria-expanded="false" aria-haspopup="true" data-menu-pnl="panel-profilo-default">${circleCode}<span class="obj-label"><span id="profilo-01" class="navbar-object-login sr-xs-only sr-sm-only" title="profilo di Nome">Nome</span></span></button>`,
   id: 'progress-livello-profilo',

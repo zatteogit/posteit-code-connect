@@ -73,8 +73,8 @@ const ctaTabella = figma.code`
 const ctaGroup = hasCta ? instance.findConnectedInstance('button-group-default') : null
 const secondaryCta =
   ctaGroup && ctaGroup.type === 'INSTANCE'
-    ? ctaGroup.findConnectedInstance('button-text-on-light') ||
-      ctaGroup.findConnectedInstance('button-text-on-white')
+    ? ctaGroup.findConnectedInstance('button-text-on-intro') ||
+      ctaGroup.findConnectedInstance('button-text-default')
     : null
 let secondaryCtaCode
 if (secondaryCta && secondaryCta.type === 'INSTANCE') {
