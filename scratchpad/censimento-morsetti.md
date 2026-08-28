@@ -394,3 +394,45 @@ cancello identico alla cifra.**
 > «una descrizione che promette una rampa che il valore non ha»: qui la descrizione era esatta,
 > completa e datata, e nessuno aveva riportato i suoi numeri nei morsetti. *Una misura scritta
 > in prosa e non messa in un campo è una misura che il file non usa.*
+
+## `sizH` misto fra sorelle: due corretti, quattro dichiarati (28/08)
+
+Sei set avevano varianti sorelle con `layoutSizingHorizontal` diverso. Misurate le istanze
+vive prima di toccare: **sul `footer` le 25 istanze a md rendono tutte 1024 = larghezza del
+frame, in `FILL`**, quindi il `FIXED` della main *non morde*. È igiene di modello, non di resa
+— ma è la stessa firma che il 27/08 aveva morso su `md` di `hero-homepage`, e costa zero.
+
+Corretti i due casi in cui una sola variante divergeva dalla maggioranza delle sorelle:
+
+| set | variante | prima | dopo |
+|---|---|---|---|
+| `footer` | `pubblica, md` | `FIXED`, `992..null`, 1033 | `FILL`, `992..1199`, **1027** |
+| `carousel-servizi` | `xs` | `FIXED` | `FILL` (min=max già congelava) |
+
+Il footer `pubblica, md` era anche l'unico senza tetto mentre la gemella `privata, md` ha
+`992..1199`: allineato. Dopo, le due gemelle misurano 1027 entrambe.
+
+**Non toccati, e la ragione è il verso dell'errore.** `abstract/registrazione-prelogin`
+(2 FILL / 2 FIXED), `abstract/logo-Postepay+text` (xs `HUG`, tre `FIXED`) e
+`progress-livello-profilo` (1 / 1) non hanno una maggioranza, e la famiglia `abstract/*` è
+`FIXED` quasi ovunque: uniformarli vorrebbe dire portare `FILL` → `FIXED`, cioè **congelare**,
+che è il verso che in questo file produce gli alibi. Restano dichiarati.
+
+> **Il criterio che ha deciso non è la simmetria ma il verso: `FIXED` → `FILL` sblocca e si
+> verifica da sé (la larghezza o resta o va al valore della cella); `FILL` → `FIXED` congela, e
+> un congelamento al valore giusto è indistinguibile da uno sbagliato finché nessuno ricalcola.**
+
+## La convenzione NON viene completata, e questa è la conclusione
+
+Quattro set hanno la convenzione a metà (`abstract/default-6col` 3/4, `pill-showcase` 2/6,
+`banner-campagna` 6/8, `accordion/posteid-credentials` 2/4). **Non sono stati completati.**
+
+La misura dice perché: su **603 istanze vive** il morsetto di radice ha morso **10 volte**, e
+nove erano un fatto del kit da portare (lo sbordo della pista del carosello). Altrove è
+**documentazione**: dichiara in quale banda o colonna la variante vive. Utile da leggere, e mai
+esercitata. Completarla sui quattro parziali sarebbe simmetria estetica; estenderla ai 19 set
+che non ce l'hanno e funzionano, di più.
+
+Resta invece **utile il rilevatore**: due sorelle che dichiarano lo stesso intervallo, o una
+sola che diverge nel sizing, sono incoerenze che si leggono senza il kit — ed è così che sono
+usciti i 200px di `carousel-servizi` e le tre finestre di `hero-homepage`.

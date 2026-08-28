@@ -10640,3 +10640,31 @@ in descrizione dal 12/08. I morsetti dicevano altro: `sm-wide` senza `minWidth`,
 > campi.** *Una misura scritta in prosa e non messa in un campo è una misura che il file non
 > usa* — e il rilevatore che la trova non ha bisogno del kit: due varianti sorelle che
 > dichiarano lo stesso intervallo non possono essere discriminate da quell'intervallo.
+
+### `sizH` misto fra sorelle, e perché la convenzione dei morsetti non si completa (28/08)
+
+Chiuse le ultime due voci del censimento delle radici. Cancello identico alla cifra.
+
+Sei set avevano varianti sorelle con `layoutSizingHorizontal` diverso. **Misurate le istanze
+prima di toccare**: sul `footer` — il componente con più consumatori del file — le 25 istanze a
+md rendono tutte **1024 = larghezza del frame, in `FILL`**, quindi il `FIXED` della main non
+morde. Corretti i due casi con una maggioranza chiara (`footer pubblica, md` → `FILL` +
+`992..1199` come la gemella `privata`; `carousel-servizi xs` → `FILL`), lasciati e dichiarati i
+quattro senza.
+
+> **Il criterio non è la simmetria, è il verso: `FIXED` → `FILL` sblocca e si verifica da sé;
+> `FILL` → `FIXED` congela, e un congelamento al valore giusto è indistinguibile da uno
+> sbagliato finché nessuno ricalcola.** Per questo gli `abstract/*` — dove la famiglia è
+> `FIXED` e la maggioranza mancherebbe — restano come sono.
+
+**E la convenzione dei morsetti di radice non viene completata.** Quattro set la portano a metà;
+la misura dice perché lasciarli: su **603 istanze vive il morsetto ha morso 10 volte**, nove
+delle quali per portare un fatto del kit (lo sbordo della pista del carosello). Altrove è
+documentazione — utile da leggere, mai esercitata. Completarla sui parziali sarebbe simmetria
+estetica; estenderla ai 19 set che non ce l'hanno e funzionano, di più.
+
+> **Resta utile il RILEVATORE, non la convenzione.** Due sorelle che dichiarano lo stesso
+> intervallo, o una sola che diverge nel sizing, sono incoerenze leggibili senza il kit — ed è
+> così che sono usciti i 200px di `carousel-servizi` e le tre finestre di `hero-homepage`.
+> *Un censimento può valere per le domande che sa porre anche quando la risposta è «non fare
+> niente».*
