@@ -373,3 +373,54 @@ Cancello: **200/200 frame, quattro parti identiche alla cifra** (555 630,4052).
 > **Il primo tile di `bacheca` è 1px più basso**, e la causa è un refuso del kit:
 > `bordeer-sm-bottom-not`, scritta male, quindi vale solo `border-xs-bottom-not`. Reso 208/224
 > contro 209/225 del secondo, riprodotto con `strokeBottomWeight = 0`.
+
+## 11. I quattro drawer sono un componente solo (28/08)
+
+Richiesta dell'utente: *«una volta costruiti, valuta se i drawer si possono unire come
+componente, mettendo i giusti slot»*. La valutazione è un censimento, non un'opinione — ecco
+tutto ciò che distingueva le quattro varianti:
+
+| | assistenza | bacheca | profilo | sites |
+|---|---|---|---|---|
+| blocco fisso intro | – | – | **sì** | – |
+| contenuto | slot | slot | slot | **due** pannelli |
+| `back-side-panel` | – | – | – | **sì** (spento) |
+| chiusura | icona 24 | **disco 32** | icona 24 | icona 24 |
+| lato | destra | destra | destra | **sinistra** |
+
+> **Ogni differenza è una PRESENZA o un CONTENUTO — nessuna è una domanda indipendente.** Per
+> la regola di questo file (*domande indipendenti → assi variante; presenza → booleano; solo ciò
+> che resta è variante*), `header` non era un asse: erano **quattro nomi per quattro
+> composizioni**. E il lato non è nemmeno del componente — lo decide chi lo posa.
+
+Esito: **4 varianti → 1 componente**, `offcanvas/default` (11315:454), con
+`mostra-intro · mostra-pannello-1 · mostra-back · chiusura-icona · chiusura-disco` e due SLOT
+(`Contenuto`, `Pannello 1`). Il contenuto del pannello 0 di sites è diventato
+`.building-blocks/offcanvas/sites-panel-0`, come gli altri tre.
+
+**Il debito degli slot si è chiuso da sé**: il set aveva **8 property di cui 5 slot** — tre
+`Contenuto` e due `Pannello`, perché `createSlot()` conia un id nuovo a ogni chiamata e ogni
+variante ne voleva uno. Il componente unico ne ha **7, di cui 2 slot**, ciascuno una volta sola.
+
+**Due booleani per la X, e la ragione è del motore**: `chiusura-icona` (default `true`) e
+`chiusura-disco` (default `false`) sono due perché **Figma non sa legare un nodo alla NEGAZIONE
+di un booleano** — la stessa ragione per cui i due pannelli del drilldown stanno tutti e due
+nell'albero.
+
+**Cancello**: 16 istanze su 16 puntano al componente unico, i contenuti restano al kit alla
+cifra (342×1228 / 428×1108 · 342×609 / 428×599 · 342×541,20 / 428×573,20 · 342×298 / 428×314) e
+le **200 altezze sono identiche alla cifra** su tutte e quattro le parti.
+
+> ⚠ **Le property stanno sul SET, non sulla variante**: `addComponentProperty` su una variante
+> risponde *«Can only set component property definitions on a product component»*. Va estratto
+> prima il componente. E `createSlot()` invece funziona dalla variante — l'id finisce sul set.
+
+> **Estraendo una variante da un set, il componente eredita TUTTE le property del set**, comprese
+> quelle che non usa: qui 8, di cui 6 orfane. Si tolgono confrontando le dichiarate coi
+> `componentPropertyReferences` vivi — l'unico modo di vederle, perché dal valore non si
+> distinguono.
+
+> **Lo `swapComponent` ha conservato il contenuto autorato negli slot** di bacheca e profilo, pur
+> cambiando l'id della property: Figma lo ritrova **per nome**, come per gli override. Solo
+> `sites` è andato riautorato, perché il suo contenuto stava nel default del componente e non
+> sull'istanza. *Prima di preventivare un rifacimento, prova lo swap su un caso.*
