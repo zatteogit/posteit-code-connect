@@ -1,5 +1,49 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (quinto giro) — `carte` chiusa col cancello visivo, e tre difetti a zero pixel
+
+`carte` stava fra le **`✅⚠`**: chiusa sui numeri (Σ 2,00) col cancello visivo **ereditato** da
+`conti`, mai eseguito. Eseguito alle quattro bande — e ne sono usciti tre difetti, **nessuno
+visibile a un cancello numerico**. Diario in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+| difetto | dove | n |
+|---|---|---|
+| property **`Label` orfana** su metà famiglia: le 4 varianti `shape=round` di `.atom/button-group/chip/single` non la referenziano, quindi le chip di «Risultati per pagina» rendono il default del set invece di 10 · 20 · 50 | main | 4 varianti |
+| `Icon Type = 019a-plus-m`, cioè il **default della property**, dove il kit dà `017a-file-download-m` («Scarica lista movimenti») | `carte`, `conti` × 4 bande | 16 |
+| **equivalenti di libreria** dove l'asset vero è ormai nella page `Asset` — `document` 93 · `risparmio` 27 · `ppay` 24 · `sim` 16 | 6 schermate | **160** |
+
+Blocchi 8×8 **10,99 / — / — / 7,23 % → 10,76 / 8,94 / 8,42 / 6,94 %**; **200 altezze identiche
+alla cifra** dopo ognuna delle tre correzioni (167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**, p0 confrontata riga per riga col baseline).
+
+**Chiude il censimento aperto il 27/08**: 177 nodi con un'equivalente dichiarata nel nome, 17
+chiusi su `brand` e 160 qui — e il conto atteso è stato anche la guardia.
+
+⚠ **`conti` resta `✅⚠`**, benché abbia ricevuto le stesse tre correzioni (condivide i blocchi):
+il suo cancello visivo non è stato eseguito, e *ereditare un gate non è eseguirlo*.
+
+**Tavola STATO rigenerata** da `tools/gate/tavola_stato.py`: **27 chiuse verificate · 3 gate da
+rivalidare · 19 da fare · 1 tagliata**. Le quattro colonne sono alte **1484** tutte e quattro —
+che è la verifica (un delta che va a capo allunga la sua colonna), non il conteggio delle righe,
+che il metodo conserva per costruzione — e i margini della sezione sono `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **`conti`, cancello visivo** — ha già i tre fix di `carte`, manca l'esecuzione. È anche il
+   modo più economico di chiudere una `✅⚠`.
+2. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con la
+   ragione (v. quarto giro, qui sotto).
+3. **Le 3 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+4. **Le 19 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `form-01`, `vol-01`,
+   `conti`, poi `appuntamenti-home` e `bacheca-messaggio`.
+5. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+6. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (quarto giro) — i puntini posati, e la compensazione era dentro la riga
 
 Chiusa la voce che il terzo giro aveva lasciato aperta di proposito. **Non c'era nessun

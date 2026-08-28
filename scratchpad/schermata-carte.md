@@ -1143,3 +1143,54 @@ sulla `x` di «Risultati per pagina» (−6,23).
 Non corretto qui: il chip è `.atom/button-group/chip/single`, un set di **8 varianti** la cui
 ancora è il `.btn-group`, non `.container-switch`. Due ancore diverse restano due cose: prima di
 toccarlo va misurato `.container-switch` dal kit e deciso se è la stessa famiglia.
+
+---
+
+## Il cancello visivo di `carte`, eseguito (28/08) — tre difetti, zero pixel
+
+`carte` stava fra le `✅⚠`: chiusa sui numeri (Σ 2,00) col cancello visivo **ereditato** da
+`conti`, mai eseguito. Eseguito alle quattro bande: blocchi 8×8 **10,99 / — / — / 7,23 % →
+10,76 / 8,94 / 8,42 / 6,94 %**, e le **200 altezze identiche alla cifra prima e dopo ognuna
+delle tre correzioni** (555 590,4052, quattro parti confrontate riga per riga col baseline).
+Nessuno dei tre era visibile a un cancello numerico.
+
+### 1. La property `Label` orfana sulle chip tonde
+
+`.atom/button-group/chip/single` dichiara `Label`, e nelle quattro varianti **`shape=round`**
+nessun TEXT la referenziava: le tre chip di «Risultati per pagina» rendevano il **default del
+set** invece di 10 · 20 · 50. Le quattro `shape=default` il riferimento ce l'avevano — quindi
+il difetto era di **metà famiglia**, e si vede solo confrontando le property dichiarate coi
+`componentPropertyReferences` **variante per variante**.
+
+Settima occorrenza della classe «una property che esiste, è impostata giusta e non pilota
+niente», dopo `.atom/user`, `has border`, `has CTA`, `Icon Type` di `link/default`, `heading`
+di `simple/icon` e `Full Width At Xs`. La firma è sempre la stessa: il pannello mostra il
+valore giusto, chi lo imposta non vede cambiare nulla, e **nessuna lettura presa da sola lo
+dice**.
+
+### 2. Il `+` al posto della freccia di scaricamento
+
+Sedici `button/text/default` (4 bande × 2 pagine) portavano `Icon Type = 019a-plus-m`, che è
+il **default della property**, dove il kit dà `017a-file-download-m` sul bottone «Scarica
+lista movimenti». È la trappola già pagata su `bacheca` — *il default di una property è
+indistinguibile da una scelta finché non lo confronti col markup*.
+
+### 3. Le 160 equivalenti di libreria dove l'asset vero esiste
+
+Il censimento aperto il 27/08 contava **177 nodi** con un'equivalente dichiarata nel nome
+mentre l'asset vero è ora nella page `Asset`; 17 erano stati chiusi su `brand`. Gli altri
+**160**: `document` 93 · `risparmio` 27 · `ppay` 24 · `sim` 16, su `carte`, `conti`,
+`myposte-index`, `home`, `bacheca` e `profilo`. Scambiati con lo `swapComponent` sul main
+della page `Asset` e rinominati `<chiave>@2x — asset del kit, dalla page Asset`, così la
+prossima passata non li riconta.
+
+> **La cascata degli asset si percorre una volta e va ri-percorsa per ogni consumatore.**
+> L'asset era stato creato nella page `Asset` giorni prima, per un'altra schermata: chiudere
+> il buco lì non ricabla nessuno: *un asset aggiunto alla page `Asset` chiude il buco solo per
+> i consumatori che qualcuno va a ricablare* — ed è per questo che il censimento va tenuto,
+> non l'atto di creazione.
+
+> **Il conto atteso era già scritto e ha fatto da guardia.** 177 meno i 17 di `brand` fa 160,
+> ed è esattamente quello che la passata ha toccato: quando un censimento precedente dà un
+> numero, ri-eseguirlo è la verifica più economica che esista — se la passata ne avesse
+> toccati 158 o 163, il residuo sarebbe stato la domanda da porre.

@@ -11282,3 +11282,35 @@ genitore**: **8** per i caroselli `slick-h-scroll` e **39** per la campagna (15 
 pannello + 24 di altezza). Due famiglie, due numeri, nessun terzo valore — su **78 nodi su 78**,
 tutti `ABSOLUTE`, `x 0`, larghezza uguale al genitore, `STRETCH/MAX`. Cancello identico alla
 cifra (**555 590,4052**).
+
+## Metà famiglia con la property cablata e metà no (28/08, `carte` chiusa)
+
+`carte` era `✅⚠` — chiusa sui numeri, cancello visivo **ereditato** da `conti`. Eseguito:
+blocchi 8×8 **10,99 / — / — / 7,23 % → 10,76 / 8,94 / 8,42 / 6,94 %**, e le **200 altezze
+identiche alla cifra dopo ognuna delle tre correzioni** (555 590,4052). Dettaglio in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+> **Settima property che esiste, è impostata giusta e non pilota niente — e stavolta era
+> cablata su METÀ famiglia.** `.atom/button-group/chip/single` dichiara `Label`: le quattro
+> varianti `shape=default` la referenziano, le quattro **`shape=round`** no, quindi le tre
+> chip di «Risultati per pagina» rendevano il default del set invece di 10 · 20 · 50. Un
+> censimento che interroga *il set* la trova cablata; si vede solo confrontando le property
+> dichiarate coi `componentPropertyReferences` **variante per variante**. *L'incoerenza fra
+> varianti sorelle è il rilevatore, e non chiede il kit.*
+
+> **Il default di una property è indistinguibile da una scelta finché non lo confronti col
+> markup.** Sedici bottoni «Scarica lista movimenti» portavano `Icon Type = 019a-plus-m`,
+> cioè il default, dove il kit dà `017a-file-download-m` — la stessa firma già pagata su
+> `bacheca`.
+
+> **Un asset aggiunto alla page `Asset` chiude il buco solo per i consumatori che qualcuno va
+> a ricablare.** Il censimento del 27/08 contava **177** nodi con un'equivalente di libreria
+> dichiarata nel nome mentre l'asset vero era ormai in catalogo; 17 chiusi su `brand`, gli
+> altri **160** (`document` 93 · `risparmio` 27 · `ppay` 24 · `sim` 16) su sei schermate.
+> *La cascata degli asset si percorre per consumatore, non per asset* — e il conto atteso
+> (177 − 17 = 160) è stato anche la guardia: un residuo diverso sarebbe stato la domanda.
+
+> **`carte` esce dalle `✅⚠` e `conti` no, benché abbia ricevuto le stesse tre correzioni**:
+> condivide i blocchi, quindi ha preso i fix, ma il suo cancello visivo non è stato eseguito.
+> *Ereditare un gate non è eseguirlo* — è la ragione per cui esiste la marca, e vale anche
+> quando le due pagine sono lo stesso markup a meno di tre blocchi.

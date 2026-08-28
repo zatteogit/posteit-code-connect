@@ -238,9 +238,20 @@ RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
-    'bacheca-messaggio', 'carte', 'conti', 'form-01',
+    'bacheca-messaggio', 'conti', 'form-01',
     'hub-scheda', 'vol-01',
 }
+# `carte` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
+# bande (blocchi 8x8 10,76 / 8,94 / 8,42 / 6,94 %, affiancamento a scala 1 su xs e lg).
+# Tre difetti trovati e corretti, tutti e tre a ZERO pixel: le tre chip «Risultati per
+# pagina» rendevano `C` perche' la property `Label` era ORFANA sulle quattro varianti
+# `shape=round` (le quattro `shape=default` la referenziavano); i due bottoni Scarica
+# portavano `019a-plus-m` — il default del set — dove il kit dichiara
+# `017a-file-download-m`; e le otto icone di «Operazioni veloci» erano equivalenti di
+# libreria dichiarate, sostituite con gli asset veri della page Asset.
+# ⚠ `conti` ha ricevuto le stesse tre correzioni (condivide i blocchi) ma il suo
+# cancello visivo NON e' stato eseguito: ereditare un gate non e' eseguirlo, quindi
+# resta qui.
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`
