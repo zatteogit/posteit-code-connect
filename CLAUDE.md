@@ -10517,3 +10517,53 @@ sarebbe a colonna 0, e la ricerca lo scarta.
 `scratchpad/ciclo-schermate/kit-altezze.tsv`, che è base derivata del ciclo per schermata e in
 questa sessione è **in sola lettura**. La riga aggiunta (`home 767`) è stata ripristinata con
 `git checkout`. L'opzione `--out` sposta i PNG, **non** il TSV.
+
+### Il filo scuro ai bordi è del kit, e Figma non lo aveva (28/08)
+
+Rilievo dell'utente su uno screenshot **del kit**: *«vedo queste righe nere ai bordi»*. Ci
+sono, sono del kit, ed è **corretto** che ci siano — ma la misura ha trovato il difetto dal
+lato opposto a quello sospettato.
+
+Campionati i pixel del bordo, kit e Figma, sulle tre card trendy di `home`:
+
+| | sinistra | destra | basso |
+|---|---|---|---|
+| kit, `single dark` a lg | **`#00297A`** | **`#00297A`** | **`#00297A`** |
+| kit, a xs · sm · md | immagine (sborda) | `#00297A` | `#00297A` |
+| Figma, **prima** | bianco | bianco | trasparente |
+
+È il `background-color` che si vede là dove l'immagine non arriva: `background-origin:
+padding-box` la posiziona nel padding box, `background-clip: border-box` lascia il colore sotto
+il bordo di 1px trasparente. A **lg** la card è 1140 e l'asset 1138, quindi il filo compare su
+**tre** lati; sotto lg l'asset sborda a sinistra e restano destra e basso. Ancore:
+`.panel-cards-trendy { background-color: #e2e2e6 }` (`core.css:9468`) e
+`.mode-dark { background-color: #00297a }` (`:9478`) — e la riga sopra, `background-position:
+bottom right` (`:9466`), è la conferma testuale dell'ancoraggio che avevo misurato.
+
+> **Le dieci varianti trendy non avevano NESSUN fill: tutta la superficie la dipingeva
+> l'immagine.** Regge finché l'immagine copre tutto, e nel kit non copre mai del tutto —
+> per costruzione, non per accidente. Creati `component/card/trendy/surface-{light,dark}`
+> (alias di `color/gray/90` e `color/blue/20`) e legati ai `fills` delle dieci varianti: dopo,
+> i bordi rendono `(0,41,122)` e `(226,226,230)` **identici al kit** su tutti e tre i lati.
+
+> **L'asse è `background-color`/`theme` VARIANTE, quindi il carrier non può essere una
+> variabile per modo `Theme`**: entrambe le varianti risolverebbero al modo del contenitore e
+> renderebbero lo stesso colore. Due costanti in `Component`, una per variante — è la forma
+> dei fratelli `component/card/service/surface-accent`.
+
+> ⚠ **E la trappola del 27/08 era in agguato a due righe di distanza.** La prima scrittura
+> costruiva il paint con `figma.util.solidPaint('#FFFFFF')` e ci legava sopra la variabile: il
+> **render legge il grezzo**, quindi il bordo sarebbe uscito **bianco** con ogni lettura
+> dell'API che diceva «legato al token giusto». Riscritto il grezzo con
+> `tok.resolveForConsumer(nodo).value` prima di legare, e verificato sul raster — che è l'unico
+> giudice di questa classe.
+
+> **Il difetto stava esattamente dove la mia verifica precedente non guardava.** Avevo
+> confrontato strisce di sfondo larghe 60px a partire da `x+2`, cioè **saltando i due pixel di
+> bordo** — e avevo concluso «nessun taglio» a 0,001 di scarto, che era vero e incompleto. *Una
+> striscia di controllo che comincia dopo il bordo non può vedere un difetto di bordo: il
+> perimetro va campionato a parte, pixel per pixel.*
+
+Cancello: **200 frame, quattro parti identiche alla cifra** (167 922,6424 · 130 124,0096 ·
+129 016,3335 · 128 567,4197 = **555 630,4052**), zero sbordi — un fill sotto un'immagine opaca
+non muove niente, e infatti l'unica cosa che cambia è il pixel di perimetro.
