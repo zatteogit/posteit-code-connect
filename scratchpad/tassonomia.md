@@ -190,3 +190,57 @@ nove `// component=` riallineati, e le quattro parti del dump identiche alla cif
 - **~29 set col punto che nessuna pagina istanzia**: interni per davvero, niente da fare.
 - **`.pattern/page-background`**, categoria con un membro solo, e i **37 asset senza
   prefisso** che falsano di un quarto il conteggio dei «pubblici»: due scelte ancora aperte.
+
+## Il discriminante trovato: dove vive l'ultimo segmento dell'id (28/08)
+
+Le ventinove rimaste non chiedevano un giudizio, chiedevano **una misura che il giro
+precedente non aveva**. La domanda è: *le istanze che una pagina contiene, ce le ha messe la
+pagina o sono arrivate col main?*
+
+**Il test.** L'id di un'istanza annidata è `I<catena di istanze>;<id locale>`. Si risolve
+l'**ultimo segmento** e si risale la catena dei genitori:
+
+| esito | significato |
+|---|---|
+| arriva a una **PAGE di libreria** | il nodo vive dentro un COMPONENT → **EREDITATO** |
+| non arriva a nessuna PAGE (o arriva a «Pagine di esempio») | è contenuto **AUTORATO** nello slot |
+
+Verificato prima su due casi noti: il `boxed` di `milano-cortina` (che sappiamo ereditato da
+`abstract-advantage`) risolve su `Section` dentro `COMPONENT: template=boxed`; quello di
+`gamma` (autorato nello slot `Corpo` di `Card/detailed/bg`) ha una catena che si ferma a
+`FRAME: Corpo` e non raggiunge nessuna page.
+
+> ⚠ **Il test ovvio non funziona.** Avevo provato prima la **scrittura a vuoto** (`n.name =
+> n.name`): passa su tutti e due, perché `name` è un campo sovrascrivibile anche sui figli
+> ereditati. Il rifiuto che avevo osservato ieri era di `setBoundVariable`, cioè **di quella
+> proprietà**, non dell'ereditarietà. *Un rifiuto osservato su una proprietà non è una
+> proprietà del nodo finché non lo provi su un'altra.*
+
+## L'esito: 59 set col punto istanziati dalle pagine, 30 autorati e 29 no
+
+**30 hanno almeno un'istanza autorata** — cioè un consumatore ce le ha messe — e per la regola
+«il punto vuol dire interno» sono **pubbliche**. **29 sono solo ereditate**: il consumatore non
+le raggiunge mai, e il punto è corretto.
+
+| autorati (A) / ereditati (E) | |
+|---|---|
+| `atom/offer-box` A120 · `atom/content-multiwrap-pattern` A88 · `building-blocks/campaign-slide` A56 · `building-blocks/table/row-bordered` A32 · `atom/level-range/value` A28 · `advantage-detail-spec/riga` A24 · `building-blocks/hero-slide` A17 · `table/row-cap` A16 · `chip/multiple` A12 · `details-content` A12 · `table/figcaption` A8 · `accordion-header/closed/lg` A8 · `accordion/rich-body` A4 · `icon/link/document` A4 · `profile-completion-ring` A4 · `divider/separator` A4 · `table/responsive-viewport` A2 | **E = 0**: autorati e basta |
+| `abstract-advantage` A67/E21 · `carousel-arrows` A31/E76 · `atom/tag` A28/E92 · `advantage-detail-spec/contenitore` A24/E40 · `summary/field` A16/E20 · `advantage-detail-spec/boxed` A12/E84 · `carousel-arrow` A10/E214 · `carousel-b-item` A5/E95 | **misti**, e restano pubblici |
+
+> **Misto non è un caso incerto: è la normalità di un building block.** Un componente può
+> essere *composto dentro altri* **e** *messo direttamente da una pagina*, e il numero degli
+> ereditati non dice nulla contro il fatto che almeno un consumatore lo raggiunga. La domanda
+> del punto è «serve al consumatore?», non «quanto spesso».
+
+**Eseguito: 25 rinomine** — i 30 meno i cinque `.assets/*`, che appartengono all'altra
+decisione aperta (il prefisso `.assets/` non dice «privato», dice una categoria, e va deciso
+insieme ai 37 asset senza prefisso). Famiglie col punto: **69 → 44** su 232.
+
+**Cancello**: `tsc` pulito, gate enum senza drift, gate property 325 template e nessuna letta
+non dichiarata, 25 `// component=` riallineati con zero residui, e le quattro parti del dump
+identiche alla cifra (555 630,4052).
+
+> **I gate Code Connect chiavano per `url=`, cioè per id, quindi una rinomina è invisibile
+> a due dei tre.** L'unico che la vede è quello sui nomi dichiarati, ed è per questo che la
+> cascata sui `// component=` va fatta nello stesso commit: un template che dichiara un nome
+> che non esiste più non rompe niente **e non lo dice nessuno**.
