@@ -235,11 +235,32 @@ CHIUSE -= RIAPERTE_NUMERI
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
+    'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `a01` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 12,02 / 9,28 / 9,00 / 8,73 %, affiancamento a scala 1 su xs e lg). Era a
+# Sigma 0 sui numeri. Due difetti di CONTENUTO, tutti e due a ZERO pixel di altezza.
+# (1) L'etichetta della CTA dell'hero: «Acquista online» dove il kit dice «Spedisci
+# online». Non e' libera — censite le 11 concept, `Spedisci online` sta su a01, a02, a06
+# e b02, `Acquista online` sulle altre sette; corretta su a01, a02 e a06 (12 bande) e
+# verificata su 44 frame su 44 col valore atteso per pagina.
+# (2) I tre link inline di `pills-light-description-02.html` — «Poste Delivery Web»,
+# «servizi Instant», «Cerca Spedizioni» — resi come testo corrente su NOVE pagine su
+# undici. Scritti come intervalli (`setRangeFills` col paint ri-legato a
+# `color/interaction/default/label/enabled` + `setRangeTextDecoration`), 3 tocchi per
+# banda su 40 frame. ⚠ La SECONDA occorrenza di «Poste Delivery Web» non e' un link e il
+# ciclo non la tocca (`indexOf` senza continuazione).
+# Il modello non andava progettato: `a03`, `gamma` e `scheda-default` lo avevano gia' —
+# e le ultime due consumano un include DIVERSO (`description-01`) con le stesse frasi,
+# quindi il grep sul solo `-02` ne perdeva due, entrambe schermate chiuse.
+# 200 altezze identiche alla cifra (555.590,4052), `ok: true`, zero stantie e zero sbordi.
+# Residuo dichiarato: `a01` e' quasi tutta prosa, e nessuna delle sedici regioni in testa
+# al diff e' contenuto — l'intestazione minimizza a (0,0) con diff 6,09, il corpo a dy=+1
+# con la differenza che si dimezza. E' l'antialiasing sub-pixel del kit contro quello in
+# scala di grigi di Figma.
 # `carte` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
 # bande (blocchi 8x8 10,76 / 8,94 / 8,42 / 6,94 %, affiancamento a scala 1 su xs e lg).
 # Tre difetti trovati e corretti, tutti e tre a ZERO pixel: le tre chip «Risultati per

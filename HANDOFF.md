@@ -1,5 +1,54 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (dodicesimo giro) — `a01` chiusa
+
+**Tavola STATO: 33 chiuse verificate · 3 gate da rivalidare · 13 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi — **identica alla cifra** prima e dopo
+il giro.
+
+`a01` era a Σ 0 sui numeri e restava `⬜` perché il gate visivo non era stato eseguito.
+Eseguito alle quattro bande (blocchi 8×8 **12,02 / 9,28 / 9,00 / 8,73 %**), ha trovato due
+difetti di **contenuto**, tutti e due a zero pixel:
+
+| difetto | raggio d'azione |
+|---|---|
+| etichetta CTA dell'hero: «Acquista online» dove il kit dice **«Spedisci online»** | `a01`, `a02`, `a06` (12 bande); censite tutte e 11 le concept, verificate 44 frame su 44 |
+| i tre link inline di `pills-light-description-02.html` resi come testo corrente | **9 pagine su 11** × 4 bande = 36 frame, 3 tocchi ciascuno |
+
+Il modello non andava progettato: `a03`, `gamma` e `scheda-default` lo avevano già — e le
+ultime due consumano un include **diverso** (`description-01`) con le stesse frasi, quindi un
+grep sul solo `-02` ne perdeva due, entrambe schermate chiuse.
+
+### Il prossimo lavoro
+
+1. **Le 13 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — quello che manca è il **cancello visivo**, passi 4 e 5. In testa
+   `a02`, poi il resto della fascia concept (`a03`–`a06`, `b01`–`b05`),
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+   ⚠ Su `a02`, aperta e misurata: porta le tre frasi dei link in Figma e nel kit **non ha
+   nessuno dei tre include**. I due TEXT hanno `absoluteRenderBounds === null` (un antenato è
+   spento), quindi non rendono e il suo Σ 0 è intatto — è materiale morto dentro un
+   `main-pills` invisibile, da togliere in quel giro.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto). Per decisione dell'utente: prima si misura il **+8 a xs**
+   che non ha ancora una causa, poi si decide.
+4. **Architettura §2 e §3** contro i template Code Connect, e le 2646 spaziature del piano
+   letterali. (§6 naming: **fatto** — i cinque file di `code-connect/action/` rinominati e
+   allineati.)
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+6. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint` — altra
+   ancora, e nel kit quel glifo rende al **nero di default dell'UA** (`CENSIMENTO.md` 27).
+7. `copertura_cc.mjs` riporta **10 componenti produttivi scoperti** (le schede nuove della
+   page `Asset` e i componenti di `Extra`) e 1 template orfano — rilevato, non chiuso.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
 ## Stato al 28/08 (undicesimo giro) — `bacheca-messaggio` chiusa
 
 **Tavola STATO: 32 chiuse verificate · 3 gate da rivalidare · 14 da fare · 1 tagliata.**

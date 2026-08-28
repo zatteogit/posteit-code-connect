@@ -11591,3 +11591,58 @@ altezze invariate. Censimento su tutti i 200 frame: **zero altri** `btn-containe
 > che l'asset sia giusto.
 
 **Passo 0**: 55 radici aperte sul file, proiettate tutte — nessuna cade su questa schermata.
+
+## Il modello lo aveva già la minoranza (28/08, `a01` chiusa)
+
+Trentasettesima schermata col cancello visivo eseguito. Σ era **0** dal giro sui numeri;
+mancava il gate. Blocchi 8×8 **12,02 / 9,28 / 9,00 / 8,73 %**, e le **200 altezze identiche
+alla cifra** prima e dopo (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 =
+**555 590,4052**). Dettaglio in
+[`scratchpad/schermata-a01.md`](scratchpad/schermata-a01.md) §cancello visivo.
+
+Due difetti, tutti e due di **contenuto** e tutti e due a zero pixel.
+
+> **Prima di progettare come si modella una cosa, cerca chi la modella già bene — e qui la
+> minoranza corretta era il contratto.** I tre link inline di
+> `pills-light-description-02.html` (`Poste Delivery Web`, `servizi Instant`,
+> `Cerca Spedizioni`, resi `#0047BB` sottolineati) erano testo corrente su **nove pagine su
+> undici**; `a03` li aveva giusti, e con lui `gamma` e `scheda-default`, che consumano un
+> include **diverso** con le stesse frasi. Non c'era niente da decidere: si copiava. *Il
+> rilevatore è l'incoerenza fra consumatori dello stesso include, e non chiede il kit.*
+
+> **Il conteggio dei consumatori si fa sul kit, e un grep sull'include che hai in mano ne
+> perde due — entrambe schermate chiuse.** Le tre frasi vivono in **tre** include
+> (`pills-light-description{,-01,-02}.html`): fermarsi al primo lascia fuori `gamma` e
+> `scheda-default`. Una correzione parziale su una famiglia condivisa è indistinguibile da
+> una sbagliata.
+
+> **Un'etichetta di CTA non è libera: è una partizione, e va censita prima di scriverla.** Il
+> kit dà **«Spedisci online»** a `a01`, `a02`, `a06` e `b02` e «Acquista online» alle altre
+> sette concept. Corretta su tre pagine e **verificata su 44 frame su 44** col valore atteso
+> per pagina — che è anche il modo di scoprire che le altre 41 erano già giuste.
+
+> ⚠ **La seconda occorrenza di «Poste Delivery Web» NON è un link, e a garantirlo è la forma
+> del ciclo.** `indexOf(fr)` senza continuazione tocca solo la prima; un
+> `while (i >= 0) i = indexOf(fr, i + 1)` avrebbe sottolineato anche il testo corrente su 40
+> frame, **senza muovere un pixel e senza fallire**. Quando si scrive per intervalli, il
+> numero di tocchi atteso è parte della guardia.
+
+> **Nessuna delle sedici regioni in testa al diff è contenuto, e a dirlo è lo scostamento.**
+> L'intestazione minimizza a **`(0,0)`** con diff 6,09; il corpo a **`dy=+1`**, con la
+> differenza che si dimezza (14,80 → 7,02; 12,44 → 4,82; 13,52 → 4,18). I bordi d'inchiostro
+> delle quattro regioni di testo coincidono entro 1–2 px e i punti di andata a capo sono gli
+> stessi. `a01` è quasi tutta prosa, quindi il diff parte alto per costruzione —
+> l'antialiasing **sub-pixel** del kit contro quello in **scala di grigi** di Figma.
+
+> ⚠ **Il predicato `^content` prende anche lo SLOT `Content`.** La guardia di forma dava 18
+> blocchi a md·lg contro 17 a xs·sm, cioè una varianza che non esiste: il nodo in più si
+> chiama `Content` ed è la property di uno slot. Il confine di un censimento di blocchi è il
+> **nome del blocco del kit**, non qualunque nodo che cominci per «content». Con quello:
+> Figma 2 nominati più l'hero (che si chiama `hero/intro`, non `content-abstract`),
+> invariante alle quattro bande, e le altezze tornano col margine ripiegato — `content-main`
+> 828 + 16 = **844** a xs e 672 + 32 = **704** a lg.
+
+⚠ **Aperta, e nominata dal censimento**: `a02` porta le tre frasi in Figma e nel kit **non ha
+nessuno dei tre include**. I due TEXT hanno `absoluteRenderBounds === null` — un antenato è
+spento — quindi non rendono e il suo Σ 0 resta intatto: è materiale morto dentro un
+`main-pills` invisibile. Va tolto nel giro di `a02`, che è la prossima del grappolo.
