@@ -10721,3 +10721,45 @@ la cancellazione delle dieci e la rinomina delle cinque.
 scritta **idempotente** — cammina, scambia quel che riesce, ripeti finché un giro non ne fa
 più. Ha chiuso in **2 giri** ogni volta, con zero falliti; e la stessa forma è servita come
 verifica finale, perché una passata idempotente che riporta zero *è* il censimento dei residui.
+
+## Quattro varianti identiche tenute distinte dal solo pin del modo (28/08, `abstract/search`)
+
+Secondo dei tre set col `breakpoint` sospetto invariante: **4 varianti → 1**, e qui il collasso
+non ha richiesto **nessuna variabile nuova**.
+
+Le quattro erano identiche: stessi 12 nodi, stesso layout, stesso stile di testo, e **gli
+stessi legami sugli stessi nodi** — `paddingTop`/`Bottom` su `component/abstract/search/{row/
+margin-top, form/padding-bottom}`, il `container` su `tech/grid/margin` e
+`tech/container/{min,max}-width`, `col-structure` e `col-field` sui `component/abstract/search/*`,
+il titolo sullo stile responsive `heading/extralarge`. A distinguerle c'era **solo il pin del
+modo**: ognuna ne pinnava uno e gli stessi legami risolvevano numeri diversi.
+
+> **Un asse variante i cui valori si distinguono solo per il modo pinnato non è un modello: è
+> un'anteprima messa dentro il componente.** Il file ha già la convenzione per le anteprime —
+> le colonne per modo — e lì stanno bene; dentro il set moltiplicano le varianti senza
+> aggiungere informazione, e il costo si paga a ogni correzione, quattro volte.
+
+Tolto il pin dalla superstite, l'istanza risolve al modo del frame. Verificato sulle **24
+istanze** (6 pagine del gruppo Cerca × 4 bande): 414 · 768 · 1024 · 1200, `col-structure`
+390 · 720 · 779,33 · 946, corpo del titolo **28 · 28 · 36 · 48** — identiche a prima, e le 200
+altezze ferme alla cifra.
+
+> **Il 48 a lg non c'era sulla main e non è un difetto**: sulla tela la variante rende al modo
+> `default` di `Typography Variant`, nelle pagine il blocco pinna `pop`, e `heading/extralarge`
+> a lg in `pop` vale 48. *Una main e la sua istanza possono rendere due numeri diversi senza
+> che nessuno dei due sia sbagliato: il modo di una seconda collection lo decide il contesto.*
+
+**L'incoerenza fra sorelle ha ripulito due residui nello stesso giro**: la `width` legata a
+`tech/viewport/default-width` sulla **sola** variante `sm`, e il `minWidth` letterale del
+text-field (336 / null / 642 / 776 fra le quattro), ridondante perché `col-field` porta già il
+`maxWidth` legato.
+
+⚠ **Un COMPONENT_SET esige la sintassi `chiave=valore` sul nome di ogni variante, anche quando
+ne resta una sola.** Rinominata `responsive` nuda, il set va in *«Component set has existing
+errors»* e ogni lettura di `componentPropertyDefinitions` solleva. La variante si chiama
+`breakpoint=responsive`, e il valore dichiara che il componente vale a tutte le bande.
+
+> **E la chiamata che ha sollevato ha annullato TUTTO, cancellazioni comprese.** La rilettura
+> mostrava le quattro varianti ancora al loro posto: `use_figma` è transazionale anche quando
+> l'errore arriva alla fine, dopo scritture riuscite. È il verso giusto in cui fallire — ma
+> vale la regola gemella già scritta: *dopo un errore si rilegge lo stato, non si ri-esegue.*
