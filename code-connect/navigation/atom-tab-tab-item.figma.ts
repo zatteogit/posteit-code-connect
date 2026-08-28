@@ -13,11 +13,16 @@ const instance = figma.selectedInstance
 // l'indicatore blu, disegnato dallo pseudo-elemento
 // `.default-nav-tabs>li.active::after` (_base-element.scss 3139-3149): non c'è
 // nessun elemento "linea" da aggiungere — vedi atom-tab-line.figma.ts.
-// Entrambi i valori sono mappati: un valore non mappato diventerebbe `undefined`
-// a runtime.
+// Tutti e tre i valori sono mappati: un valore non mappato diventerebbe
+// `undefined` a runtime.
+// `hover` (aggiunto in Figma il 27/08) e' la pseudo-classe `.nav-tabs > li > a:hover`
+// (#0047BB -> #4270E4): non ha classe, e non e' `active` — nella cascata
+// `.active` batte `:hover`, quindi le due rese si escludono ed e' corretto che
+// stiano sullo stesso asse.
 const isActive = instance.getEnum('tab state', {
   default: false,
   selected: true,
+  hover: false,
 })
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

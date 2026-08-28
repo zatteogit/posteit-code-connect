@@ -173,3 +173,43 @@ Il primo comando del prossimo giro con token è:
 > distinzione che il componente non ha — ed è corretta nella sostanza (il segno di spunta è
 > `input[type=checkbox]:checked`, quindi esiste solo su `multiple`, che è il checkbox; `single`
 > è il radio). L'asse va **tolto**, non esteso, e vale il giro della famiglia chip.
+
+## Il drift Code Connect, chiuso coi dump veri (28/08)
+
+Rigenerati `component-props*.json` col token (303 bersagli, 0 non risolti), i due
+gate hanno smesso di tacere e hanno riportato **sei derive e quattro nomi stale**.
+Tutte e dieci hanno la stessa causa: **modifiche di design arrivate in Figma e mai
+arrivate ai template**, quasi tutte mie, delle ultime due settimane.
+
+| template | deriva | quando l'ho introdotta |
+|---|---|---|
+| `link-default` | legge `Label Text`, la property si chiama **`Label`** | rifacimento della property di testo, 27/08 (utente) |
+| `link-default` | `State` non mappava `pressed` | — |
+| `link-default` | legge `Is Link`, **non piu' dichiarata** | idem 27/08 |
+| `button-default-on-light` | `getBoolean('Full Width At Xs')` su un **asse VARIANT** | 27/08, quando la BOOLEAN e' diventata variante |
+| `button-text-on-brand` (= `navbar/object`) | `State` mappava `pressed`, **morto** | ritiro dello stato vuoto, 26/08 |
+| `button-text-on-light` (= `button/text/on-intro`) | `State` mappava `disabled`, **morto** | — |
+| `atom-tab-tab-item` | `tab state` non mappava `hover` | costruito il 27/08 |
+| tre `// component=` | `button/default/on-light`, `button/icon/on-light`, `button/text/on-concept` | rinomine dei set |
+| `atom-carousel-servizio-sm-xs` | `// url=` puntava a una **VARIANTE** | — |
+
+> **Un gate che legge un dump stale non e' silenzioso: e' verde.** I dump erano
+> fermi da giorni perche' `dump_component_props_rest.mjs` chiede il token, e senza
+> token il giro si salta. Il costo non e' teorico: `getBoolean` su un asse variante
+> restituisce `undefined`, cioe' la classe `btn-xs-expand` **non veniva emessa mai**
+> — esattamente il difetto che il 14/08 era gia' costato un giro, ricomparso per la
+> stessa ragione (il portatore cambia, il template no) e nascosto dallo stesso
+> silenzio (`tsc` tratta i nomi di property come stringhe).
+
+> **Il `// url=` che punta a una VARIANTE mappa una variante sola.** `3514:49867` e'
+> `size=large, State=enabled`, non il set: la mappatura non valeva per `size=default`
+> ne' per `hover`. Ora punta a `16317:4312` `.atom/carousel-servizio` — e il
+> censimento rifatto dice che era **l'unico** dei 303 in quella condizione (i 152
+> `PUNTA A COMPONENT` sono componenti senza varianti, che un set non ce l'hanno).
+
+**`Is Link` ripristinata su `link/default`** (`Is Link#17149:0`, BOOLEAN default
+`true`). E' l'idioma delle altre sette famiglie che emettono `.btn`, misurato il
+05/08: il tag non e' fisso — 50 `<a>` e 22 `<button>` di produzione — e la resa e'
+identica in 22 combinazioni su 23. Corretta anche l'apertura della descrizione del
+set, che diceva **`a.btn.btn-xs…`**: quell'`a` e' proprio l'affermazione che la
+misura del 05/08 smentisce, e mandava chi verifica dalla parte sbagliata.

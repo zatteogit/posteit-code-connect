@@ -18,12 +18,14 @@ const hasLabel = instance.getBoolean('Has Label')
 // hover/pressed nel kit sono pseudo-classi CSS — l'underline in hover è
 // `#content-navbar .navbar .nav>li .navbar-object:hover span:nth-child(2)::after`
 // (_base-element.scss 1106-1114) — quindi non hanno classe dedicata.
-// Questo set NON ha il valore `disabled`, coerentemente col kit: gli oggetti
-// della navbar non hanno uno stato disabilitato.
+// Questo set NON ha `disabled` ne' `pressed`, coerentemente col kit: gli
+// oggetti della navbar non hanno uno stato disabilitato, e `:active` non cambia
+// nulla — lo stato `pressed` esisteva in Figma ed era VUOTO (le tre varianti
+// erano identiche campo per campo), quindi e' stato ritirato il 26/08. Uno
+// stato dichiarato che non rende niente e' peggio della sua assenza.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
-  pressed: '',
 })
 
 const icon = instance.getInstanceSwap('Icon Type')

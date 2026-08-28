@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9225-20778
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/text/on-concept
+// component=button/text/on-intro
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -19,11 +19,12 @@ const marginClass = instance.getEnum('Margin', {
   none: 'm-0',
 })
 
+// Il set non ha il valore `disabled`: nel kit questa famiglia (il .btn-default
+// dentro .concept-b / .panel-cards-trendy) non ha uno stato disabilitato.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
   pressed: '',
-  disabled: 'disabled',
 })
 
 const iconPosition = instance.getEnum('Icon Position', {

@@ -34,7 +34,8 @@
      "type": "VARIANT",
      "options": [
       "false",
-      "true"
+      "left",
+      "right"
      ]
     }
    }
@@ -85,7 +86,7 @@
    }
   },
   "9175:59572": {
-   "name": "button/default/on-light",
+   "name": "button/default",
    "type": "COMPONENT_SET",
    "props": {
     "Label Text#120:0": {
@@ -112,10 +113,6 @@
      "type": "BOOLEAN",
      "options": null
     },
-    "Full Width At Xs#13965:0": {
-     "type": "BOOLEAN",
-     "options": null
-    },
     "Size": {
      "type": "VARIANT",
      "options": [
@@ -137,6 +134,13 @@
       "hover",
       "pressed",
       "disabled"
+     ]
+    },
+    "Full Width At Xs": {
+     "type": "VARIANT",
+     "options": [
+      "false",
+      "true"
      ]
     }
    }
@@ -191,7 +195,7 @@
    }
   },
   "9175:59885": {
-   "name": "button/icon/on-light",
+   "name": "button/icon",
    "type": "COMPONENT_SET",
    "props": {
     "Icon Type#9141:18": {
@@ -256,14 +260,13 @@
      "type": "VARIANT",
      "options": [
       "enabled",
-      "hover",
-      "pressed"
+      "hover"
      ]
     }
    }
   },
   "9225:20778": {
-   "name": "button/text/on-concept",
+   "name": "button/text/on-intro",
    "type": "COMPONENT_SET",
    "props": {
     "Label Text#120:0": {
@@ -305,8 +308,7 @@
      "options": [
       "enabled",
       "hover",
-      "pressed",
-      "disabled"
+      "pressed"
      ]
     },
     "Icon Position": {
@@ -371,6 +373,13 @@
       "default",
       "trailing"
      ]
+    },
+    "Full Width At Xs": {
+     "type": "VARIANT",
+     "options": [
+      "false",
+      "true"
+     ]
     }
    }
   },
@@ -378,16 +387,8 @@
    "name": "link/default",
    "type": "COMPONENT_SET",
    "props": {
-    "Label Text#120:0": {
-     "type": "TEXT",
-     "options": null
-    },
     "Icon Type#10755:0": {
      "type": "INSTANCE_SWAP",
-     "options": null
-    },
-    "Is Link#11991:135": {
-     "type": "BOOLEAN",
      "options": null
     },
     "Focus Ring#12060:63": {
@@ -398,11 +399,20 @@
      "type": "BOOLEAN",
      "options": null
     },
+    "Label#16602:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Is Link#17149:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "State": {
      "type": "VARIANT",
      "options": [
       "enabled",
-      "hover"
+      "hover",
+      "pressed"
      ]
     },
     "Icon Position": {
@@ -455,7 +465,7 @@
    }
   },
   "10712:139": {
-   "name": "Accordion/Default",
+   "name": "accordion/default",
    "type": "COMPONENT_SET",
    "props": {
     "Items#10712:5": {
@@ -472,7 +482,7 @@
    }
   },
   "15564:5371": {
-   "name": "Accordion/posteid-credentials",
+   "name": "accordion/posteid-credentials",
    "type": "COMPONENT_SET",
    "props": {
     "breakpoint": {
@@ -649,11 +659,19 @@
     "mostra-riga-2#14447:4": {
      "type": "BOOLEAN",
      "options": null
+    },
+    "Hover Border#16506:42": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#16506:43": {
+     "type": "BOOLEAN",
+     "options": null
     }
    }
   },
   "11305:81027": {
-   "name": "Box summary/Default",
+   "name": "box-summary/default",
    "type": "COMPONENT_SET",
    "props": {
     "family": {
@@ -689,6 +707,10 @@
      "type": "SLOT",
      "options": null
     },
+    "Focus Ring#16319:47": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "presentation": {
      "type": "VARIANT",
      "options": [
@@ -713,7 +735,7 @@
    }
   },
   "647:17891": {
-   "name": ".building-blocks/card/details-content",
+   "name": ".building-blocks/details-content",
    "type": "COMPONENT_SET",
    "props": {
     "has-tags#647:139": {
@@ -753,7 +775,7 @@
    }
   },
   "8750:12957": {
-   "name": ".building-blocks/media/detailed/image/vertical",
+   "name": ".atom/media/detailed/image/vertical",
    "type": "COMPONENT_SET",
    "props": {
     "mostra-specifica#13053:5": {
@@ -778,7 +800,7 @@
    }
   },
   "8750:12966": {
-   "name": ".building-blocks/media/detailed/image/wide",
+   "name": ".atom/media/detailed/image/wide",
    "type": "COMPONENT",
    "props": {
     "mostra-specifica#13053:12": {
@@ -788,7 +810,7 @@
    }
   },
   "8820:26685": {
-   "name": ".building-blocks/media/picture/image",
+   "name": ".atom/media/picture/image",
    "type": "COMPONENT_SET",
    "props": {
     "mostra-specifica#13053:1": {
@@ -806,7 +828,7 @@
    }
   },
   "8847:24784": {
-   "name": ".building-blocks/media/trendy/background",
+   "name": ".atom/media/trendy/background",
    "type": "COMPONENT_SET",
    "props": {
     "mostra-specifica#13053:9": {
@@ -823,7 +845,7 @@
    }
   },
   "8847:24224": {
-   "name": ".building-blocks/media/trendy/subject",
+   "name": ".atom/media/trendy/subject",
    "type": "COMPONENT",
    "props": {}
   },
@@ -896,7 +918,7 @@
    }
   },
   "8910:13469": {
-   "name": "Card/bg/config-01-stretch",
+   "name": "bg/config-01-stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8775:29": {
@@ -905,6 +927,14 @@
     },
     "Image Type#9141:167": {
      "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "Hover Border#16506:6": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#16506:11": {
+     "type": "BOOLEAN",
      "options": null
     },
     "breakpoint": {
@@ -919,7 +949,7 @@
    }
   },
   "8775:192038": {
-   "name": "Card/bg/config-01",
+   "name": "bg/config-01",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8775:29": {
@@ -942,7 +972,7 @@
    }
   },
   "8775:191216": {
-   "name": "Card/bg/default",
+   "name": "bg/default",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8881:5": {
@@ -986,7 +1016,7 @@
    }
   },
   "9403:14532": {
-   "name": "Card/bg/stretch",
+   "name": "bg/stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#9403:0": {
@@ -1015,7 +1045,7 @@
    }
   },
   "633:9270": {
-   "name": "Card/call/default",
+   "name": "call/default",
    "type": "COMPONENT_SET",
    "props": {
     "title#635:1": {
@@ -1042,7 +1072,7 @@
    }
   },
   "389:2257": {
-   "name": "Card/comparison/default",
+   "name": "comparison/default",
    "type": "COMPONENT",
    "props": {
     "mostra-specifica#13053:0": {
@@ -1072,7 +1102,7 @@
    }
   },
   "8752:19308": {
-   "name": "Card/detailed/bg-stretch",
+   "name": "detailed/bg-stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8752:0": {
@@ -1084,6 +1114,10 @@
      "options": null
     },
     "mostra-immagine#13990:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "mostra-spazio#16245:0": {
      "type": "BOOLEAN",
      "options": null
     },
@@ -1104,7 +1138,7 @@
    }
   },
   "9187:19182": {
-   "name": "Card/detailed/bg",
+   "name": "detailed/bg",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8820:0": {
@@ -1162,7 +1196,7 @@
    }
   },
   "2:16846": {
-   "name": "Card/picture/default",
+   "name": "picture/default",
    "type": "COMPONENT_SET",
    "props": {
     "heading#4:0": {
@@ -1183,7 +1217,7 @@
    }
   },
   "417:4584": {
-   "name": "Card/picture/stretch",
+   "name": "picture/stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#4:0": {
@@ -1213,7 +1247,7 @@
    }
   },
   "15560:5337": {
-   "name": "Card/posteid-data",
+   "name": "posteid/data",
    "type": "COMPONENT_SET",
    "props": {
     "kind": {
@@ -1235,7 +1269,7 @@
    }
   },
   "184:2583": {
-   "name": "Card/reactive/default",
+   "name": "reactive/default",
    "type": "COMPONENT_SET",
    "props": {
     "heading#184:3": {
@@ -1267,7 +1301,7 @@
    }
   },
   "8773:190534": {
-   "name": "Card/reactive/icon",
+   "name": "reactive/icon",
    "type": "COMPONENT_SET",
    "props": {
     "has-CTAs#8773:4": {
@@ -1304,7 +1338,7 @@
    }
   },
   "15239:116013": {
-   "name": "Card/service",
+   "name": "service",
    "type": "COMPONENT_SET",
    "props": {
     "titolo#15239:1": {
@@ -1327,6 +1361,14 @@
      "type": "SLOT",
      "options": null
     },
+    "Hover Border#16506:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#16506:3": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "tone": {
      "type": "VARIANT",
      "options": [
@@ -1337,7 +1379,7 @@
    }
   },
   "8762:177038": {
-   "name": "Card/simple/default",
+   "name": "simple/default",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8762:0": {
@@ -1364,6 +1406,10 @@
      "type": "TEXT",
      "options": null
     },
+    "has icon CTA#16296:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "mode": {
      "type": "VARIANT",
      "options": [
@@ -1381,10 +1427,10 @@
    }
   },
   "250:3377": {
-   "name": "Card/simple/icon",
+   "name": "simple/icon",
    "type": "COMPONENT_SET",
    "props": {
-    "heading (solo CTA-on-title=false)#252:22": {
+    "heading#252:22": {
      "type": "TEXT",
      "options": null
     },
@@ -1394,6 +1440,14 @@
     },
     "Icon Type#9141:176": {
      "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "Hover Border#16506:16": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#16506:29": {
+     "type": "BOOLEAN",
      "options": null
     },
     "mode": {
@@ -1421,7 +1475,7 @@
    }
   },
   "454:4286": {
-   "name": "Card/trendy/single",
+   "name": "trendy/single",
    "type": "COMPONENT_SET",
    "props": {
     "heading#521:47": {
@@ -1459,7 +1513,7 @@
    }
   },
   "8752:19673": {
-   "name": "Card/trendy/stretch",
+   "name": "trendy/stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#8752:3": {
@@ -1484,7 +1538,7 @@
    }
   },
   "11302:10471": {
-   "name": "Embed/Video",
+   "name": "embed/video",
    "type": "COMPONENT",
    "props": {
     "show-play#15643:2": {
@@ -1498,17 +1552,17 @@
    }
   },
   "12135:10807": {
-   "name": ".icon/link/arrow-forward",
+   "name": ".atom/icon/link/arrow-forward",
    "type": "COMPONENT",
    "props": {}
   },
   "12135:10803": {
-   "name": ".icon/link/document",
+   "name": ".atom/icon/link/document",
    "type": "COMPONENT",
    "props": {}
   },
   "11301:80983": {
-   "name": "Media/Default",
+   "name": "media/default",
    "type": "COMPONENT_SET",
    "props": {
     "title#11301:0": {
@@ -1528,7 +1582,7 @@
    }
   },
   "11304:10483": {
-   "name": "Object related/Default",
+   "name": "object-related/default",
    "type": "COMPONENT_SET",
    "props": {
     "heading": {
@@ -1541,7 +1595,7 @@
    }
   },
   "9403:88381": {
-   "name": ".pattern/card/appointment/consultant",
+   "name": "appointment/consultant",
    "type": "COMPONENT",
    "props": {
     "Image Type#9403:5": {
@@ -1563,7 +1617,7 @@
    }
   },
   "8775:196883": {
-   "name": ".pattern/card/appointment/office",
+   "name": "appointment/office",
    "type": "COMPONENT",
    "props": {
     "Icon 3 Type#9141:216": {
@@ -1593,7 +1647,7 @@
    }
   },
   "8847:27602": {
-   "name": ".pattern/card/news",
+   "name": "news/default",
    "type": "COMPONENT",
    "props": {
     "data#15013:0": {
@@ -1615,7 +1669,7 @@
    }
   },
   "8820:28885": {
-   "name": ".pattern/card/picture/mosaic-stretch",
+   "name": "picture/mosaic-stretch",
    "type": "COMPONENT_SET",
    "props": {
     "heading#4:0": {
@@ -1638,7 +1692,7 @@
    }
   },
   "417:4370": {
-   "name": ".pattern/card/picture/mosaic",
+   "name": "picture/mosaic",
    "type": "COMPONENT_SET",
    "props": {
     "heading#4:0": {
@@ -1661,7 +1715,7 @@
    }
   },
   "6283:102526": {
-   "name": ".pattern/card/wizard",
+   "name": "wizard/default",
    "type": "COMPONENT_SET",
    "props": {
     "has-CTAs#850:3": {
@@ -1696,8 +1750,23 @@
     }
    }
   },
+  "15960:4452": {
+   "name": "posteid/logo-spid",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "15959:4455": {
+   "name": "posteid/user-link",
+   "type": "COMPONENT",
+   "props": {
+    "label#15959:1": {
+     "type": "TEXT",
+     "options": null
+    }
+   }
+  },
   "10718:165": {
-   "name": "Tile/Default",
+   "name": "tile/default",
    "type": "COMPONENT_SET",
    "props": {
     "Content#10718:6": {
@@ -1818,6 +1887,10 @@
     },
     "Icon Type#12027:0": {
      "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "Focus Ring#16319:53": {
+     "type": "BOOLEAN",
      "options": null
     },
     "family": {
@@ -2041,7 +2114,7 @@
    }
   },
   "10698:192": {
-   "name": "Figure/Table",
+   "name": "figure/table",
    "type": "COMPONENT_SET",
    "props": {
     "Figcaption#10698:4": {
@@ -2066,7 +2139,7 @@
    }
   },
   "10725:209": {
-   "name": "List/Default",
+   "name": "list/default",
    "type": "COMPONENT_SET",
    "props": {
     "Items#10725:46": {
@@ -2089,12 +2162,12 @@
    }
   },
   "11303:80965": {
-   "name": "Social bar/Default",
+   "name": "social-bar/default",
    "type": "COMPONENT",
    "props": {}
   },
   "10697:238": {
-   "name": "Table/Default",
+   "name": "table/default",
    "type": "COMPONENT_SET",
    "props": {
     "Caption#10697:8": {
@@ -2325,7 +2398,7 @@
    }
   },
   "2250:6299": {
-   "name": "list/file/item",
+   "name": ".building-blocks/list/file/item",
    "type": "COMPONENT_SET",
    "props": {
     "Text#2250:3": {
@@ -2649,6 +2722,13 @@
       "phone-choice",
       "phone",
       "monetary"
+     ]
+    },
+    "state": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "disabled"
      ]
     }
    }
@@ -3162,6 +3242,10 @@
      "type": "TEXT",
      "options": null
     },
+    "Focus Ring#16319:28": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "current": {
      "type": "VARIANT",
      "options": [
@@ -3180,7 +3264,8 @@
      "type": "VARIANT",
      "options": [
       "false",
-      "true"
+      "clamp",
+      "dots"
      ]
     }
    }
@@ -3197,6 +3282,10 @@
      "type": "TEXT",
      "options": null
     },
+    "Focus Ring#16319:24": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
@@ -3211,6 +3300,10 @@
    "name": ".atom/pagination/control",
    "type": "COMPONENT_SET",
    "props": {
+    "Focus Ring#16319:5": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "versus": {
      "type": "VARIANT",
      "options": [
@@ -3231,6 +3324,10 @@
    "name": ".atom/pagination/item",
    "type": "COMPONENT_SET",
    "props": {
+    "Focus Ring#16319:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
@@ -3259,11 +3356,16 @@
      "type": "INSTANCE_SWAP",
      "options": null
     },
+    "Focus Ring#16319:10": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "tab state": {
      "type": "VARIANT",
      "options": [
       "default",
-      "selected"
+      "selected",
+      "hover"
      ]
     }
    }
@@ -3274,6 +3376,10 @@
    "props": {
     "label#11314:0": {
      "type": "TEXT",
+     "options": null
+    },
+    "Focus Ring#16319:13": {
+     "type": "BOOLEAN",
      "options": null
     },
     "state": {
@@ -3302,11 +3408,22 @@
      "type": "INSTANCE_SWAP",
      "options": null
     },
+    "Focus Ring#16319:21": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "type": {
      "type": "VARIANT",
      "options": [
       "azione",
       "login"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "hover"
      ]
     }
    }
@@ -3327,6 +3444,10 @@
    "props": {
     "label#11316:0": {
      "type": "TEXT",
+     "options": null
+    },
+    "Focus Ring#16319:37": {
+     "type": "BOOLEAN",
      "options": null
     },
     "state": {
@@ -3410,17 +3531,28 @@
    "name": ".atom/menu-navigazione/item",
    "type": "COMPONENT_SET",
    "props": {
+    "Focus Ring#16319:44": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
       "default",
       "active"
      ]
+    },
+    "hover": {
+     "type": "VARIANT",
+     "options": [
+      "no",
+      "yes"
+     ]
     }
    }
   },
   "11315:81023": {
-   "name": "Offcanvas/Default",
+   "name": "offcanvas/default",
    "type": "COMPONENT_SET",
    "props": {
     "mostra-pannello-0#14819:0": {
@@ -3496,7 +3628,7 @@
    }
   },
   "2610:35267": {
-   "name": "Modal",
+   "name": "modal",
    "type": "COMPONENT_SET",
    "props": {
     "show-header#11964:0": {
@@ -3899,19 +4031,49 @@
    "name": ".atom/carousel-dot",
    "type": "COMPONENT_SET",
    "props": {
+    "Focus Ring#16319:78": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
       "current",
       "other"
      ]
+    },
+    "hover": {
+     "type": "VARIANT",
+     "options": [
+      "no",
+      "yes"
+     ]
     }
    }
   },
-  "3514:49867": {
-   "name": ".atom/carousel-servizio/sm-xs",
-   "type": "COMPONENT",
-   "props": {}
+  "16317:4312": {
+   "name": ".atom/carousel-servizio",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Focus Ring#16318:3": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "size": {
+     "type": "VARIANT",
+     "options": [
+      "large",
+      "default"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "hover"
+     ]
+    }
+   }
   },
   "14014:5341": {
    "name": ".atom/content-pattern/reverse",
@@ -3971,6 +4133,10 @@
      "type": "TEXT",
      "options": null
     },
+    "Focus Ring#16319:17": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "active": {
      "type": "VARIANT",
      "options": [
@@ -4005,9 +4171,13 @@
    }
   },
   "13465:5144": {
-   "name": ".atoms/carousel-arrow",
+   "name": ".atom/carousel-arrow",
    "type": "COMPONENT_SET",
    "props": {
+    "Focus Ring#16319:71": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "direction": {
      "type": "VARIANT",
      "options": [
@@ -4026,7 +4196,7 @@
    }
   },
   "6251:104558": {
-   "name": ".atoms/carousel-arrows",
+   "name": ".atom/carousel-arrows",
    "type": "COMPONENT_SET",
    "props": {
     "active": {
@@ -4040,7 +4210,7 @@
    }
   },
   "2885:36222": {
-   "name": ".atoms/carousel-b-item",
+   "name": ".atom/carousel-b-item",
    "type": "COMPONENT_SET",
    "props": {
     "state": {
@@ -4071,7 +4241,7 @@
    }
   },
   "2885:36225": {
-   "name": ".atoms/carousel-b",
+   "name": ".atom/carousel-b",
    "type": "COMPONENT_SET",
    "props": {
     "Dots#14378:1": {
@@ -4097,7 +4267,7 @@
    }
   },
   "14378:122150": {
-   "name": ".atoms/carousel-dots",
+   "name": ".atom/carousel-dots",
    "type": "COMPONENT",
    "props": {
     "Dots#14378:0": {
@@ -4107,7 +4277,7 @@
    }
   },
   "2993:2104": {
-   "name": ".atoms/social-icons",
+   "name": ".atom/social-icons",
    "type": "COMPONENT_SET",
    "props": {
     "Condividi#14023:0": {
@@ -4288,6 +4458,10 @@
      "type": "SLOT",
      "options": null
     },
+    "Focus Ring#16319:81": {
+     "type": "BOOLEAN",
+     "options": null
+    },
     "state": {
      "type": "VARIANT",
      "options": [
@@ -4364,7 +4538,7 @@
    }
   },
   "7153:133065": {
-   "name": "Footer-MiCo",
+   "name": "footer/milano-cortina",
    "type": "COMPONENT_SET",
    "props": {
     "area": {
@@ -4385,7 +4559,7 @@
    }
   },
   "2930:20443": {
-   "name": "Footer",
+   "name": "footer",
    "type": "COMPONENT_SET",
    "props": {
     "mostra-fascia-superiore#12637:0": {
