@@ -80,3 +80,90 @@ Difetti trovati e corretti (28/08):
 
 Restano da fare: il contenuto (cinque `obj`), la correzione dell'illustrazione di
 `wizard/default`, e l'istanziazione su una schermata di esempio.
+
+## 5. La X, gli slot e le immagini degli altri offcanvas (28/08)
+
+Rilievo dell'utente: *«dai un occhiata anche agli altri offcanvas… mettiamoci le immagini. Mi
+pare che ci sia la x di chiusura da sistemare»*, e poi *«forse andrebbero messi degli slot per
+i contenuti»*. Tutte e tre eseguite; **cancello identico alla cifra** su tutte e quattro le
+parti (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = 555 630,4052).
+
+### La X: un portatore per modo, perché `x`/`y` non si legano a una variabile
+
+Il kit mette la X a `top 20 / right 20` a xs e `top 36 / right 22` da sm — misurato dal DOM su
+tutti e quattro i drawer. In Figma la posizione di un nodo `ABSOLUTE` non è legabile: il
+carrier è un **`close-wrap`** largo quanto il guscio, `ABSOLUTE` con vincolo `STRETCH/MIN`, che
+porta il distacco come **padding legato** (`component/offcanvas/close-top` 20·36·36·36 e
+`close-right` 20·22·22·22) e allinea il figlio a destra. È la conversione già usata per le
+posizioni di `hero/intro`.
+
+Verifica su `bacheca`, che è l'unico con un disco `icon-round-white` da **32** invece della X
+nuda da 24: kit `x 362 · y 20` a 414 e `x rel 494 · y 36` a 768; Figma dà 362/20, e a sm
+`548 − 22 − 32 = 494`. **La stessa coppia di token serve un figlio di 24 e uno di 32**, perché
+il wrap allinea a destra invece di posare una coordinata.
+
+### Gli slot
+
+`Contenuto` su `default`, `profilo`, `bacheca`; `Pannello 0` e `Pannello 1` su `sites` (che ha
+due `offcanvas-panel`, il secondo chiuso). ⚠ Debito noto e accettato: `createSlot()` genera un
+**id di property nuovo a ogni chiamata**, quindi il set dichiara `Contenuto` tre volte e
+`Pannello N` una per pannello. Costo a runtime nessuno (un'istanza risolve una variante sola).
+
+### Le immagini: una sola delle due va in Figma
+
+| offcanvas | asset del kit | esito |
+|---|---|---|
+| `bacheca` | `ico-generic-document` ×2, **48×48**, misurate a 414 e 768 | da comporre col tile (v. sotto) |
+| `drilldown` | `ico-device` | ⛔ **non va**: il blocco che la contiene è dentro un commento HTML |
+
+> **La regola dell'ancora vale sui commenti HTML — terza volta, dopo `home` e
+> `scheda-default`.** Il markup di `drilldown-menu.html` ha la card «Area personale» con
+> l'illustrazione, e il DOM non la rende: `#layer-01` dichiara **5 `drilldown-section-obj` e ne
+> rende 4**, `.drilldown-menu img` risponde **zero a tutte e quattro le bande**. La causa non è
+> CSS né JS — il blocco è aperto da `<!--` e chiuso più sotto. Ci avevo speso sei sonde
+> cercando una media query o un handler, perché il file assemblato la contiene e **i due
+> controlli positivi passavano** (`.panel-cards-basic` dentro il drawer risponde 1, `img` sulla
+> pagina risponde 8): il selettore funzionava, l'elemento non c'era.
+
+Le due `ico-generic-document` di `bacheca` restano da posare: vivono dentro un `.panel-tile`
+con `tile-row`/`tile-wrap` che in Figma non è ancora composto (la variante ha due
+`side-offcanvas-obj` vuoti come punti di composizione). La misura è pronta: `.side-offcanvas-
+content-wrap` **342 (xs) / 428 (sm+)**, contenuto **609 / 599**, immagini **48×48**.
+
+## 6. `wizard/default`: la colonna immagine è proporzionale, e Figma non sa esprimere una proporzione
+
+Chiuso il difetto lasciato aperto al §2 («159 a xs → 121 da sm, dove il kit tiene ~128»). Era
+più largo di così, e la diagnosi vera l'ha data la misura su **due consumatori × tre bande**:
+
+```
+drawer (basic)  card 342 → riga 366 → box 152,50 → img 128,47   |   428 → 452 → 150,67 → 126,64
+demo  (default) card 390 → riga 382 → box 158,33 → img 134,31   |   472 → 448 → 148,66 → 124,63
+                card 558 → riga 534 → box 177,33 → img 153,30
+```
+
+La colonna è `col-xs-5 col-sm-4`, cioè **box = riga × 5/12 (xs) o × 4/12 (sm+)**, contenuto =
+box − 24 di gutter, e `riga = card − 2×padding del wrap + 24` (i margini negativi della `.row`).
+Non è un valore per banda: è una **frazione della card**, e la card cambia col consumatore.
+
+> **Figma divide lo spazio libero fra i figli `FILL` in parti UGUALI, quindi la proporzione non
+> è esprimibile.** Il carrier che resta è una larghezza fissa per variante e per modo,
+> calibrata sulla card modellata — con la **formula scritta nella descrizione del set**, perché
+> un 128,5 senza la regola che lo genera è un numero arbitrario che il prossimo resize rende
+> falso in silenzio. `basic` è calibrato sul drawer (128,5 · 126,67), che è il suo unico
+> consumatore; `default` sulla card modellata a 416 (146 · 106,67).
+
+> ⚠ **`primaryAxisAlignItems: 'SPACE_BETWEEN'` rende INERTE l'`itemSpacing`, e con un figlio
+> `FILL` si mangia il gutter senza dire niente.** La riga aveva già `itemSpacing 24` — il mio
+> log ha stampato `gap 24→24`, che si legge come «era già giusto» — e a 342 il contenuto usciva
+> **213,5 invece di 189,5**, cioè esattamente 24 di troppo. Portata a `MIN`, la prova
+> controllata dà `img 128,5 · content 189,5`, il kit alla cifra. *Un valore impostato e inerte
+> è peggio di un valore mancante: il censimento lo conferma.*
+
+E il modello di partenza era incoerente con sé stesso: `content 234 + image 159 = 393` dentro
+una riga da **382**, cioè sbordava di 11 — un difetto che nessuna altezza poteva vedere perché
+la riga hugga in verticale.
+
+⚠ **L'altezza dell'immagine la detta il RAPPORTO DELL'ASSET, non il breakpoint**: nel drawer le
+tre card danno **90,86 / 77,09 / 77,09** a xs con la stessa larghezza, perché `ico-cloud-chatbot`
+ha rapporto 1,414 e gli altri due 1,667. Il segnaposto tiene 1,667; sostituendo l'illustrazione
+va rifatta l'altezza.

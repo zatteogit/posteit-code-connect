@@ -10763,3 +10763,54 @@ errors»* e ogni lettura di `componentPropertyDefinitions` solleva. La variante 
 > mostrava le quattro varianti ancora al loro posto: `use_figma` è transazionale anche quando
 > l'errore arriva alla fine, dopo scritture riuscite. È il verso giusto in cui fallire — ma
 > vale la regola gemella già scritta: *dopo un errore si rilegge lo stato, non si ri-esegue.*
+
+## Un valore impostato e inerte è peggio di uno mancante (28/08, `wizard/default`)
+
+Chiusi gli offcanvas sul lato struttura — X, slot, immagini — e il difetto della colonna
+immagine di `wizard/default`. Cancello identico alla cifra su tutte e quattro le parti
+(**555 630,4052**). Dettaglio in
+[`scratchpad/drawer-assistenza.md`](scratchpad/drawer-assistenza.md) §5-6.
+
+> **`primaryAxisAlignItems: 'SPACE_BETWEEN'` rende INERTE l'`itemSpacing`, e con un figlio
+> `FILL` si mangia il gutter in silenzio.** La riga di `wizard/default` aveva **già**
+> `itemSpacing 24`: il mio log ha stampato `gap 24→24`, che si legge come «era già giusto»,
+> e a 342 il contenuto usciva **213,5 invece di 189,5** — esattamente 24 di troppo. Portata
+> a `MIN`, la prova controllata dà `img 128,5 · content 189,5`, il kit alla cifra. *Un
+> censimento che legge il valore di un campo non sa se quel campo governa qualcosa*: è la
+> stessa firma di `has CTA`, di `.atom/user` e dell'allineamento del `button-group`, vista
+> su una proprietà di layout invece che su una property.
+
+> **Una frazione non è un valore per banda, e Figma non sa esprimerla.** La colonna immagine
+> è `col-xs-5 col-sm-4`, cioè `riga × 5/12` o `× 4/12` meno il gutter, con
+> `riga = card − 2×padding + 24`: misurata su **due consumatori × tre bande** torna al
+> centesimo, e cambia col consumatore (128,47 nel drawer, 153,30 nella demo a lg). Figma
+> divide lo spazio libero fra i `FILL` in parti **uguali**, quindi il carrier che resta è una
+> larghezza fissa per variante e per modo — e allora **la formula va nella descrizione**, non
+> solo il numero: un 128,5 senza la regola che lo genera è arbitrario, e il prossimo resize
+> lo rende falso senza che niente fallisca.
+
+> **La regola dell'ancora vale sui commenti HTML — terza volta, dopo `home` e
+> `scheda-default`.** `ico-device` è nel markup del drilldown e **non va in Figma**: il DOM
+> rende `#layer-01` con **4 `drilldown-section-obj` su 5** e `.drilldown-menu img` risponde
+> zero a tutte e quattro le bande, perché il blocco che la contiene è aperto da `<!--`. Ci
+> ho speso sei sonde cercando una media query o un handler proprio perché **i due controlli
+> positivi passavano**: dentro il drawer `.panel-cards-basic` risponde 1 e sulla pagina `img`
+> risponde 8 — il selettore funzionava, l'elemento non c'era.
+
+> **La stessa coppia di token posiziona un figlio da 24 e uno da 32, perché il carrier
+> allinea invece di posare una coordinata.** La X degli offcanvas sta a `top 20 / right 20` a
+> xs e `top 36 / right 22` da sm; `x`/`y` non si legano a una variabile, quindi il portatore
+> è un `close-wrap` largo quanto il guscio, `ABSOLUTE` `STRETCH/MIN`, col distacco come
+> **padding legato** e il figlio allineato a destra. Su `bacheca`, che ha un disco
+> `icon-round-white` da 32 invece della X nuda, `548 − 22 − 32 = 494` esce da sé — il valore
+> del kit, senza un secondo token.
+
+> ⚠ **Arrotondare alla fine invece che per riga cambia il totale di due decimillesimi**, e su
+> un cancello che si legge alla cifra è indistinguibile da un movimento: la mia prima corsa
+> ha dato 167 922,642**6** contro i 167 922,642**4** del baseline. Il protocollo è quello
+> dello script — si arrotonda **la riga** a 4 decimali e poi si somma.
+
+> ⚠ **Quarto tetto di profondità che costa un giro.** Cercando `wizard/default` con `d > 5`
+> la page `Card` ha risposto **zero component set**: stanno a profondità **8-9**. Non
+> fallisce, risponde «non c'è» — e la conclusione ovvia («l'ho rinominato male ieri») manda a
+> cercare tutt'altro.
