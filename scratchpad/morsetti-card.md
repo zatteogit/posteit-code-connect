@@ -102,3 +102,43 @@ Gli altri tredici gruppi si dividono in tre mucchi, e vanno misurati prima di to
 > **Un valore con due decimali su una scala di 4 non è una misura del kit: è un render
 > congelato.** È lo stesso riconoscimento già pagato sul `paddingBottom: 16,84` di `carte`,
 > dove il decimale era il debito di un atomo parcheggiato un tier più su.
+
+## I dodici da misurare, misurati (28/08)
+
+**Esito su tutto il file: 675 morsetti, 646 legati, 29 letterali.** Cancello a delta zero.
+
+E l'ipotesi con cui avevo chiuso il giro precedente — «un valore con due decimali è un render
+congelato» — **era sbagliata per metà**, e la misura lo dice in due casi su due:
+
+| valore | verdetto | ancora |
+|---|---|---|
+| `text-area` **151,06** ×15 | **vero** | è l'altezza INTRINSECA di `<textarea rows="6">`. Il CSS non dichiara nessun `min-height` (calcolato: `0px`) e il DOM rende `151.062px`, **identico a 414 e a 1334**, perché dipende dalle righe e non dalla larghezza |
+| `box-messages-small` **53,6** ×4 | **vero** | `min-height: 3.35rem` (`core.css:11411`); `getComputedStyle().minHeight` risponde letteralmente `53.6px` |
+| `pill-showcase` **270** ×6 | **vero** | `min-height: 270px !important` sui due wrap (`:9573-9578`) e `min-height: 270px` sul `.picture-wrap` (`:9599-9604`) |
+| `campaign-slide button-container` **448** ×8 | **falso** | `maxWidth: none` sul `.btn-container` della campagna a **tutte e quattro** le bande: è un residuo d'autorazione. Tolti |
+
+> **In un kit scritto in `rem`, un decimale è tanto la firma di un render congelato quanto la
+> conversione fedele di una misura.** `3.35rem` fa 53,6 e `2.05rem` fa 32,8: sono valori del
+> kit, scritti in decimali perché la base è 16. Il discriminante non è la forma del numero —
+> è la ricerca nel CSS, e costa un `grep`. Avevo messo i decimali in cima alla lista dei
+> sospetti e tre su quattro erano innocenti.
+
+Tre token nuovi, uno per valore vero: `component/text-area/min-height`,
+`component/message/small/min-height`, `component/pill-showcase/column-min-height`. Venticinque
+nodi legati, **zero mossi**.
+
+## I quattro che restano nominati
+
+- **`hero-homepage breakpoint=sm maxWidth=818`** e **`abstract/registrazione-prelogin
+  breakpoint=md maxWidth=1199`**: 818 e 1199 **non sono larghezze, sono confini di media
+  query** — `@media (min-width:768px) and (max-width:818px)` (`core.css:7475`) e il tetto della
+  banda md (`:536`). È la stessa classe di `slider-width`, che a xs portava 743. Qui però il
+  valore è **portante sulla tela**: tiene la variante alla larghezza massima della sua banda,
+  che è l'informazione giusta espressa con la proprietà sbagliata. Da convertire in una
+  larghezza dichiarata, non da togliere.
+- **`accordion/posteid-credentials panel minHeight=100`** ×2: il numero è giusto — il kit rende
+  **100 a xs·sm e 84 da md** — ma il meccanismo no. Nel kit `min-height` è `0` e i 100 li fa un
+  **`padding-bottom: 48`** (`16/16/48/16` a xs, `16/32/48/32` a sm, `24/32/24/32` da md), con
+  la riga dello stato delle credenziali dentro quello spazio. Con un titolo più lungo il kit
+  cresce mantenendo i 48, Figma smette solo di clampare: **la differenza si vede solo col
+  contenuto che oggi non c'è**. È un rifacimento del nodo, non uno scambio di clamp.
