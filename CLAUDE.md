@@ -11502,3 +11502,50 @@ col bordo destro sul contenuto della colonna e l'ultima icona **5** dentro.
 E ne esce una voce per il team HTML (`CENSIMENTO.md` **27**): `.icon svg` (`core.css:7806`)
 non dichiara nessun `fill`, quindi **un'icona senza modificatore di colore rende `#000000`** —
 misurato sui quattro `button.close` dei drawer, presenti su quasi tutte le 50 pagine.
+
+## `appuntamenti-home` chiusa (28/08) — la ricetta del multiwrap sbagliato
+
+Trentacinquesima schermata col cancello visivo eseguito: blocchi 8×8
+**11,94 / 8,01 / 8,95 / 6,80 % → 11,56 / — / — / 6,37 %**, Σ **1,81** (il residuo intero di
+`doEqualize`, già argomentato), e le **200 altezze identiche alla cifra** dopo ognuno dei tre
+interventi — 167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 = **555 590,4052**, con
+p0 confrontata riga per riga col baseline. Dettaglio in
+[`scratchpad/schermata-appuntamenti-home.md`](scratchpad/schermata-appuntamenti-home.md).
+
+**Fatti del kit da non ri-derivare.** `ico-consulente.png` è **51×51** e il kit lo rende a
+51×51 a tutte e quattro le bande: 102×102 è la scatola del file **@2x**, e un `<img>` senza
+`width` prende la dimensione naturale del **1x**. `.content-wrap.content-bg { padding-top: 32 }`
+(`core.css:8010`); `.content-multiwrap .content-wrap:first-of-type .content-heading
+{ margin-top: 0 }` (`:8131`) — cioè il multiwrap **azzera** il margine che `h1,h2,.h1,.h2`
+porterebbero; e le due rampe convivono perché
+`.content-multiwrap.content-multiwrap-pattern .content-wrap:first-of-type` (0,3,0) **batte**
+`.content-wrap.content-bg` (0,2,0), quindi sulle pagine col pattern il `padding-top` è 16.
+
+> **Un blocco può essere modellato con la ricetta della classe VICINA, e la somma lo
+> nasconde.** Il titolo stava 8px più in basso con l'altezza del blocco esatta: Figma dava
+> `16 (first-padding-top del PATTERN) + 24 (heading margin-top)`, il kit dà `32 (content-bg) + 8
+> (heading margin-bottom)`. `16+24 = 32+8`. È la stessa firma di `form-01` — *due errori che si
+> annullano* — con in più che i due numeri sbagliati sono **token veri, con l'ancora giusta
+> nella descrizione**: appartengono all'altra classe. *Un token con l'ancora corretta applicato
+> al selettore sbagliato non lo trova nessun censimento sui valori né sui letterali.*
+
+> **Il censimento dice dove la stessa ricetta è giusta, e la risposta non sta nel nome del
+> nodo.** `component/main/multiwrap/first-padding-top` è legato su **12 nodi per banda, 11
+> pagine**; misurato dal DOM quale multiwrap porti davvero `-pattern`, **otto pagine su undici
+> sono corrette** e le tre non-pattern sono `appuntamenti-home`, `landing` e `premium`. Corrette
+> tutte e tre nello stesso giro (12 nodi) **a pagina invariata** — un difetto di distribuzione
+> non muove il totale, ed è per questo che due schermate chiuse potevano portarlo.
+
+> **La cascata degli asset si percorre per CONSUMATORE, e il gradino può essere cambiato.** La
+> voce §10 di `SEGNALAZIONE-LIBRARY.md` era del 21/08, quando la regola vigente era
+> «equivalente di libreria alla stessa dimensione»; la cascata del 19/08 dice che se l'asset
+> non è in library **né** nella page `Asset`, lo si aggiunge lì. Fatto — e la richiesta alla
+> library resta aperta, perché *una copia nella page `Asset` rende la pagina leggibile, non fa
+> entrare l'asset nel design system*. ⚠ Ri-misurando è caduto anche il numero che quella voce
+> dichiarava: «reso a 56×56» era la scatola dell'@2x, non la resa.
+
+> ⚠ **`upload_assets` non dipinge sempre il nodo che gli passi.** Con `nodeId` sul COMPONENT ha
+> risposto `placedOnNodeId` di un frame **400×300 creato su un'altra page** («Cover»). Si
+> rimedia leggendo l'`imageHash` dalla risposta, scrivendolo a mano nei `fills` del componente
+> e rimuovendo il nodo posato — ma va **verificato**, perché la risposta dice «success» in
+> entrambi i casi.

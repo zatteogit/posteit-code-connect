@@ -237,7 +237,7 @@ CHIUSE -= RIAPERTE_NUMERI
 RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
-    'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
+    'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio',
     'hub-scheda',
 }
@@ -276,6 +276,24 @@ RIAPERTE_VISIVO = {
 # chiamava `Ellipse 6` e il censimento per nome non la vedeva: l'ha trovata il confronto
 # struttura-contro-struttura fra le sei varianti del set.
 # 200 altezze identiche alla cifra (555.590,4052).
+# `appuntamenti-home` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle
+# quattro bande (blocchi 8x8 11,94 / 8,01 / 8,95 / 6,80 % -> 11,56 / — / — / 6,37 %). Tre
+# difetti, tutti e tre a ZERO pixel di altezza. (1) Le tre icone della card ufficio: glifo
+# `#5D5E61` legato a `color/text/hint` — un token di TESTO su un VECTOR, come dichiara il
+# suo stesso scope — dove il kit da' `#1A1C1E` (`.icon.icon-black svg`, core.css:7886), e
+# passo 28 dove il kit da' 38,5. (2) L'avatar del consulente era l'equivalente di libreria
+# `Badge-80x80/Info/Consulente BG=Default` (cerchio lilla) a 56x56: il kit rende
+# `ico-consulente.png` a **51x51**, cerchio giallo. Chiuso col terzo gradino della cascata
+# — asset aggiunto alla page `Asset`, richiesta alla library aperta (SEGNALAZIONE §10).
+# (3) Il titolo «Hai bisogno di assistenza?» stava 8px piu' in basso: il blocco era
+# modellato con la ricetta di `.content-multiwrap-PATTERN` (`first-padding-top` 16 +
+# `heading margin-top` 24) su un multiwrap che il pattern non ce l'ha e ha invece
+# `.content-bg` (padding-top 32 + margin-bottom 8). Somma identica, distribuzione sbagliata:
+# stessa classe di `form-01`. Corretto anche su `landing` e `premium`, che hanno lo stesso
+# blocco — 12 nodi, tutte e tre le pagine ferme alla cifra.
+# Residui dichiarati: il badge «Crescere sostenibili», grigio DELIBERATO; l'antialiasing
+# sub-pixel del kit contro quello in scala di grigi di Figma; e il -0,45 per riga di card
+# icona, che e' l'arrotondamento intero di `doEqualize` (Sigma 1,81).
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`
