@@ -100,3 +100,5 @@ scratchpad/st-*.json
 scratchpad/stati-*.json
 !scratchpad/stati-figma-join.md
 scratchpad/_*
+scratchpad/extra/scatti/
+kit_posteit_current/__extra/
