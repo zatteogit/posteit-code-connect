@@ -10179,3 +10179,56 @@ kit, quindi dal nome del componente il file non si trova.
 orfani**, e le quattro parti del dump identiche alla cifra al baseline
 (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**), zero
 stantie e zero sbordi.
+
+## Gli stati pressed, misurati (28/08) — e il difetto sta dove non lo cercavi
+
+Commento dell'utente del 27/08: *«misuriamo bene gli stati pressed sul kit... sia per
+label che icone, sfondi ecc.»*, pinnato sull'`icon-wrap` di `link/default`. Misurato
+dal DOM con `forcePseudoState` **sull'elemento ancorato**, per etichetta · icona ·
+fondo, sulle cinque famiglie che hanno un `State=pressed`.
+
+| famiglia | ancora | che cosa cambia col pressed |
+|---|---|---|
+| `button/default` | `.btn-primary` · `.btn-secondary` | **solo il fondo** — `#0047BB → #4270E4` (hover, focus) → `#00297A`; etichetta e icona **bianche in ogni stato** |
+| `button/text/default` | `.btn.btn-xs.btn-default` | hover **non cambia colore**, aggiunge la **sottolineatura**; pressed `#00297A` senza; icona mai |
+| `link/default` | `.btn.btn-link` | hover `#4270E4` + sottolineatura; pressed `#00297A` senza; icona mai |
+| `button/icon` | `.btn-icon` | solo il fondo |
+| **`button/text/on-intro`** | `.concept-b .btn-default` | **bordo 1px `#1A1C1E` sul box**, e **pressed è identico a hover** |
+
+Le prime quattro **combaciavano già**. Il difetto era nella quinta, ed era doppio: il
+**segno** (Figma metteva una sottolineatura del testo dove il kit mette un bordo del
+box — su un bottone con padding i due non coincidono) e uno **stato dichiarato che non
+rendeva niente**, perché `pressed` era identico a `enabled`.
+
+> **Due blocchi CSS che dichiarano le stesse identiche righe rendono lo stesso stato, e
+> lo dice il sorgente prima della sonda.** `.concept-b:not(.mode-dark) .btn-default:hover`
+> (`core.css:10238`) e il gemello `:active` (`:10248`) portano tutti e due
+> `border-color: #1a1c1e; color: #1a1c1e` e nient'altro: nel kit **pressed *è* hover**.
+> Non è una semplificazione del modello, è un fatto — e va scritto, altrimenti il primo
+> che vede due varianti uguali ne cancella una.
+
+> **Accendere un bordo che c'è già a `opacity: 0` non sposta un pixel** — è il
+> `border-color: transparent` del kit, che occupa scatola da sempre. Le quattro parti del
+> dump sono identiche alla cifra prima e dopo: è la verifica che rende sicuro correggere
+> uno stato su una famiglia con consumatori vivi.
+
+> **E la conferma più forte è arrivata da ciò che NON si è mosso.** `a:hover { color:
+> #4270e4 }` (`core.css:153`) esiste ed è la ragione per cui `link/default` va a `#4270E4`;
+> su `.btn-xs.btn-default` **non vince**, e l'etichetta resta `#0047BB`. Figma modellava
+> già la differenza — `label/hover` sull'uno, `label` sull'altro — e a verificarla è stato
+> il paragone fra le due misure, non la lettura del CSS: nessuna delle due regole *dice*
+> chi vince.
+
+⚠ **Difetto del kit trovato di passaggio** (`SEGNALAZIONE-LIBRARY.md` §14): dentro
+`.box-messages`, la regola `.box-messages-large.box-messages a:hover` (specificità
+**0,3,1**) batte `.btn-primary:hover` (0,2,0) e porta l'etichetta a **`#0047BB` sul fondo
+`#4270E4`** — blu su blu, contrasto ≈ 1,7:1 — mentre l'icona resta **bianca**, perché la
+regola sull'svg non viene toccata. Nello stesso bottone convivono due colori per lo stesso
+ruolo. **Non si modella in Figma**: è un effetto del contesto, e una variante che lo
+riproducesse renderebbe permanente un difetto.
+
+> **Il grep non dice chi vince, e qui la differenza era l'intera diagnosi.** Cercando
+> `#0047bb` fra le regole di hover non si trova niente di pertinente: la regola che vince
+> non nomina né `btn` né `primary`. L'ha nominata `CSS.getMatchedStylesForNode` con lo stato
+> forzato, che elenca le regole **nell'ordine in cui la cascata le applica** — l'ultima è
+> la risposta.
