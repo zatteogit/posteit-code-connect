@@ -238,7 +238,6 @@ RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
-    'bacheca-messaggio',
     'hub-scheda',
 }
 # `carte` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
@@ -294,6 +293,17 @@ RIAPERTE_VISIVO = {
 # Residui dichiarati: il badge «Crescere sostenibili», grigio DELIBERATO; l'antialiasing
 # sub-pixel del kit contro quello in scala di grigi di Figma; e il -0,45 per riga di card
 # icona, che e' l'arrotondamento intero di `doEqualize` (Sigma 1,81).
+# `bacheca-messaggio` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle
+# quattro bande (blocchi 8x8 21,33 / 17,60 / 12,37 / 9,24 % -> 20,53 / 16,96 / 11,63 /
+# 8,58 %). Era gia' a Sigma 0,05 sui numeri. Un difetto solo: il `.btn-container` del DEM
+# era allineato a SINISTRA su tutte e quattro le bande dove il kit lo centra
+# (`btn-container-center`, bacheca-messaggio.shtml:156) — e il nome del nodo dichiarava
+# gia' quella classe. Bottone da 29/49/67/122 a 144/321/439/594, il kit al pixel, altezze
+# invariate. Censimento su tutti i 200 frame: zero altri `btn-container-center` non
+# centrati. I residui restano e sono spiegati: l'antialiasing sub-pixel del kit contro
+# quello in scala di grigi di Figma (che sul blocco legale in CORSIVO vale molto, perche'
+# e' tutto diagonali), il badge «Crescere sostenibili» grigio DELIBERATO, e l'avanzamento
+# sub-pixel del breadcrumb.
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`

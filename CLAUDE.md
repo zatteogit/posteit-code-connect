@@ -11549,3 +11549,45 @@ porterebbero; e le due rampe convivono perché
 > rimedia leggendo l'`imageHash` dalla risposta, scrivendolo a mano nei `fills` del componente
 > e rimuovendo il nodo posato — ma va **verificato**, perché la risposta dice «success» in
 > entrambi i casi.
+
+## `bacheca-messaggio` chiusa (28/08) — l'occhio ha detto il contrario della misura
+
+Trentaseiesima schermata col cancello visivo eseguito. Σ era già **0,05** (float) dal giro sui
+numeri; mancava il gate. Blocchi 8×8 **21,33 / 17,60 / 12,37 / 9,24 % → 20,53 / 16,96 / 11,63 /
+8,58 %**, **200 altezze identiche alla cifra** (555 590,4052 su tutte e quattro le parti).
+Dettaglio in
+[`scratchpad/schermata-bacheca-messaggio.md`](scratchpad/schermata-bacheca-messaggio.md).
+
+Un difetto solo: il `.btn-container` del DEM era allineato a **sinistra** su tutte e quattro le
+bande dove il kit lo centra — `btn-container-center` (`bacheca-messaggio.shtml:156`), bottone a
+144,02 · 321,02 · 439,02 · 594,02 misurato dal DOM. Corretto a `CENTER`: 144 · 321 · 439 · 594,
+altezze invariate. Censimento su tutti i 200 frame: **zero altri** `btn-container-center` o
+`mode-center` non centrati.
+
+> **L'occhio ha detto il contrario della misura, e la misura aveva ragione.** Nell'affiancamento
+> a xs il bottone *sembrava* centrato in tutti e due; campionando l'inchiostro blu, il kit lo dà
+> a **144..269** e Figma a **29..154**. In una striscia stretta un bottone largo un terzo si
+> legge come «più o meno al centro». *Il confronto visivo sceglie dove misurare, mai il
+> verdetto* — e qui il rischio non era archiviare un residuo, era **chiudere una banda che il
+> difetto ce l'aveva.*
+
+> **Il nome del nodo dichiarava l'ancora e il nodo non la seguiva — seconda volta in due
+> giorni.** Il frame si chiama `p.btn-container.btn-container-center.my-3 · padding 16 = 8 di
+> my-3 + 8 di margine del .btn`: qualcuno aveva letto la classe, scritto la ragione del padding
+> e non applicato l'allineamento che quella stessa classe porta. Nessun censimento sui valori lo
+> vede, perché il nodo è internamente coerente.
+
+> **Il diff a blocchi resta al 20 % su una schermata senza difetti, e la causa è il CORSIVO.**
+> Il blocco legale del DEM è ~500px di testo in corsivo a xs: il kit lo rasterizza con
+> antialiasing **sub-pixel** (frange colorate) e Figma in **scala di grigi**, e su glifi tutti
+> diagonali quella differenza è massima. A 4× le due rese sono identiche per forma e posizione,
+> e le righe di base coincidono (1484 · 1508 · 1532 · 1556 …). *La percentuale dice dove
+> guardare, non quanto sei lontano* — e su una pagina che è per due terzi prosa in corsivo
+> parte alta per costruzione.
+
+> **Il segnaposto `fakeimg.pl` combacia perché il `#DDDDDD` è NOSTRO.** La banda 455..553 a xs
+> è identica nei due lati: quella tinta la produce `tools/gate/eager.mjs`, che intercetta la
+> richiesta perché in container la rete non c'è. È una coincidenza documentata, non una prova
+> che l'asset sia giusto.
+
+**Passo 0**: 55 radici aperte sul file, proiettate tutte — nessuna cade su questa schermata.
