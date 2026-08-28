@@ -10359,3 +10359,51 @@ presenza: il nodo `border` spento con un `maxWidth: 1` residuo del morsetto, il 
 legato a `component/card/detailed/advantage-has-border-left` — un token di un'**altra
 famiglia** — e la property orfana `has border`, che ha default `true` e accenderebbe un bordo
 su ogni istanza (il kit ne ha 21 su 36 senza).
+
+## I morsetti si ordinano per «morde», non per «letterale» (28/08) — `scratchpad/morsetti-card.md`
+
+Page Card: **208 morsetti, 64 letterali → 5**, cancello a delta zero su tutte e quattro le
+parti. I 5 rimasti sono i `maxHeight` dei `line-clamp`, che portano la ragione nel nome.
+
+> **Il predicato che ordina il lavoro non è «è un letterale»: è «morde».** 166 dei 208 sono
+> legati a una variabile, cioè hanno già una ragione. Dei restanti, quello che discrimina è
+> *il nodo è `FILL` e il genitore avrebbe più spazio?* — se sì il morsetto decide qualcosa
+> (difetto o regola del kit), se no è inerte e si toglie senza guardare nessuno. Su 43
+> `maxWidth`: **29 mordevano, 14 no.** Senza quella colonna il censimento è una lista di 64
+> lavori indistinti.
+
+> **Su un nodo `FIXED` un morsetto è ridondante per costruzione**, e ne sono usciti 17 in una
+> passata sola: la larghezza è già fissa, il tetto non decide niente. Zero pixel, zero
+> domande da porre al kit.
+
+> **Nel kit non esiste NESSUNA `max-width` su card, pannelli o intestazioni**, e il numero
+> ricorrente — 508 su cinque famiglie diverse — non compare mai in `core.css`: è la larghezza
+> della tela di autorazione. Tolti 27 `maxWidth` da altrettanti TEXT: **17 si sono allargati e
+> nessuno ha cambiato altezza**, perché un testo `FILL` prende la larghezza dal genitore e il
+> tetto serviva solo a fermarlo prima. *Un `maxWidth` su un TEXT `FILL` è quasi sempre un
+> residuo d'autorazione, e il modo di riconoscerlo è che lo stesso numero ricorre in famiglie
+> che non hanno niente in comune.*
+
+> **Un `maxHeight` su un nodo `FILL` in verticale è una contraddizione, e il tetto vince.** Il
+> `label` di `call/default` a lg era clampato a 30 dentro una riga alta 36. Tolto, la scatola
+> torna 36 — e le 200 altezze non si muovono, perché un testo `FILL` non guida la riga. Era
+> l'unico dei 64 che mordesse davvero.
+
+**Due token nuovi, dove il morsetto aveva un'ancora vera.**
+`component/card/trendy/min-height` = **360 costante** (`.panel-cards-trendy`,
+`core.css:9464-9466`, nessuna media query) e `component/advantage-detail-spec/row/min-height`
+= **46 costante** (`core.css:8822`) — ⚠ quest'ultima con la regola **scopata** a
+`#content-abstract .abstract-advantage.abstract-advantage-list`, non a ogni
+`.advantage-detail-spec` del kit.
+
+> **L'incoerenza fra fratelli si è vista legando, non censendo.** Sei varianti di
+> `trendy/single` avevano `minHeight: 360` e **due — le `xs` — avevano `null`**, dove il kit
+> lo dichiara costante. È inerte (le xs rendono 526 sulla main e 518,62 su `home`), quindi
+> legarla non muove un pixel; ma finché manca, il modello afferma che a xs quel minimo non
+> esiste.
+
+> **Un letterale può essere il valore giusto di UNA banda.** `trendy/stretch` portava
+> `maxWidth: 558`, che è `tech/grid/width/content/col-6` **a lg**: la card sta in
+> `col-xs-12 col-sm-6` (`home.shtml:365`), quindi la rampa è `743 · 348 · 458 · 558` e il file
+> la porta già come `tech/grid/width/content/recipe/xs-12-sm-6`. Legata: **nessun numero
+> nuovo**, e il morsetto smette di essere giusto per coincidenza a una banda sola.
