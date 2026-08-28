@@ -167,3 +167,48 @@ la riga hugga in verticale.
 tre card danno **90,86 / 77,09 / 77,09** a xs con la stessa larghezza, perché `ico-cloud-chatbot`
 ha rapporto 1,414 e gli altri due 1,667. Il segnaposto tiene 1,667; sostituendo l'illustrazione
 va rifatta l'altezza.
+
+## 7. La sezione «Drawer (stati nascosti)» (28/08)
+
+Richiesta dell'utente: *«crea una section apposta in pagine di esempio per tutti i drawer»*.
+Sezione **a x 60488** (gutter 200 dall'ultima, che è `STATO`), 3926 × 4760, con la convenzione
+delle altre — `SECTION > Container VERTICAL gap 200 @80,80 > gruppo HORIZONTAL gap 120 > quattro
+bande`. Quattro gruppi: `assistenza` (53 pagine) · `bacheca` (8) · `profilo` (14) · `sites` (31).
+
+Ogni banda è **il viewport** (414 · 768 · 1024 · 1200 × 1000) col pin `Responsive`, il fondo su
+`color/display/surface/page`, un'istanza di `scrim tipo=offcanvas` a coprirlo e il drawer
+ancorato a destra — **a sinistra `sites`, che nel kit è `left-side-offcanvas`**. Il frame è alto
+quanto il viewport perché `.side-offcanvas` è `height: 100vh` con `overflow: hidden` e a
+scorrere è `.side-offcanvas-content` (`overflow-y: auto`): a xs il contenuto chiede 1228 in 916,
+quindi il ritaglio è quello del kit, non una scelta di comodo.
+
+> **I frame NON si chiamano `<slug> — <banda>`, e la ragione non è estetica: un drawer è uno
+> STATO, non una pagina del kit.** Il cancello delle 200 altezze misura pagine contro il kit e
+> la sua base è condivisa con la sessione che porta avanti il ciclo per schermata; farci entrare
+> quattro schermate senza una controparte nel kit renderebbe `Σ` privo di senso e
+> `monta_altezze.py` cercherebbe uno slug che in `pagine.tsv` non c'è. Col separatore `·` il
+> conteggio resta **200** e la base non si muove — verificato: `frameTotali: 200`, parte 0
+> identica alla cifra.
+
+### Il contenuto era 48 troppo largo, su tutti e quattro
+
+Il difetto è emerso solo istanziando: Figma dava **390 / 476** dove il kit dà **342 / 428**.
+Nel kit l'inset viene da due regole diverse che si sommano — `.side-offcanvas-content` ha
+`padding-right: 24` e `.side-offcanvas-content-wrap` `margin: 0 24`, col margine sinistro
+annullato dal `margin-left: -24` del content — quindi il wrap è inset **48 a destra e 0 a
+sinistra** rispetto al padding box, **costante alle quattro bande** (verificato su tutti e
+quattro i drawer: assistenza, bacheca e sites su `cerca`, profilo su `myposte-index`).
+
+Corretto con `paddingRight: 48` sul nodo che avvolge lo slot; su `profilo`, che aveva un
+`side-offcanvas-body` con padding `0/24/0/48` — cioè il padding della radice **ripetuto** —
+portandolo a `0/24/0/24`. Dopo: **342 · 428 · 428 · 428 su tutti e sedici i frame.**
+
+> ⚠ **Un nodo può dichiarare `layoutAlign: STRETCH` ed essere più largo del genitore, e non è
+> geometria stantia.** Il secondo pannello di `sites` era 476 dentro un contenitore da 390:
+> `layoutSizingHorizontal = 'FILL'` **non attecchiva** (niente errore, il campo tornava
+> `FIXED`), non c'erano morsetti né legami, e la perturbazione dell'`itemSpacing` sul genitore
+> non lo scioglieva. L'ha sbloccato un **`resize()` diretto** — legittimo perché è un FRAME
+> dentro un COMPONENT, non dentro un'istanza. Dopo il resize il box è coerente; `FILL` continua
+> a non prendere, quindi resta `FIXED 390` con la ragione scritta. *Quando `layoutAlign` e
+> `layoutSizingHorizontal` si contraddicono sullo stesso nodo, il nodo è incoerente e va
+> riscritto, non ricalcolato.*
