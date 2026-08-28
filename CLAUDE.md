@@ -10668,3 +10668,56 @@ estetica; estenderla ai 19 set che non ce l'hanno e funzionano, di più.
 > così che sono usciti i 200px di `carousel-servizi` e le tre finestre di `hero-homepage`.
 > *Un censimento può valere per le domande che sa porre anche quando la risposta è «non fare
 > niente».*
+
+## Il collasso di un asse si giustifica con la partizione, non col conteggio (28/08)
+
+Ripreso il §6 del piano — *variant oppure variabile*. Il censimento degli assi lasciava tre set
+col `breakpoint` sospetto invariante; il primo chiuso è **`.atom/carousel-b-item`: 15 varianti →
+5**, asse `breakpoint` eliminato, quattro variabili per modo al suo posto. Le 200 altezze non si
+sono mosse di un centesimo.
+
+**Il kit, misurato dal DOM su `home` a 414 · 768 · 1024 · 1334**
+(`#content-abstract-hero .slick-dots li button`):
+
+| banda | attivo | non attivo | altezza |
+|---|---:|---:|---:|
+| xs | **28** | **16** | 13,19 |
+| sm | 46 | 46 | **8** |
+| md | 46 | 46 | **6** |
+| lg | 46 | 46 | **8** |
+
+Raggio 13,2 costante. Il riempimento di avanzamento è **1px** in `empty` a tutte le bande, il
+**42 %** in `partial` (11,76 · 19,32 · 19,32 · 19,32) e il **100 %** in `full`.
+
+> **La ragione del collasso non è che le varianti fossero tante: è che la partizione del kit è
+> NON CONTIGUA.** `xs | sm+lg | md` — il puntino è dichiarato in tre blocchi chiusi
+> (`core.css` 7356 · 7394 · 7456) e md sta **in mezzo** a due bande uguali. Come asse variante
+> costringe al nome `sm-lg`, che mente sull'ordine dei breakpoint e che nessun lettore può
+> verificare; come variabile per modo è esatta, e i quattro valori si leggono in fila. *Un asse
+> variante sa esprimere solo partizioni contigue: quando il kit non lo è, il carrier è la
+> variabile — e questo vale anche se le varianti fossero due.*
+
+> **Due dei tre valori non hanno avuto bisogno di niente**, ed è il conto che ha reso l'affare
+> buono: `empty` è 1px costante, `full` è il 100 % e quindi **`FILL`**. Quattro variabili per
+> togliere dieci varianti. *Prima di contare quante variabili serviranno, guarda quali valori
+> sono costanti e quali sono una frazione dell'intero: le une non chiedono un carrier, le altre
+> chiedono `FILL`.*
+
+**La sequenza sicura, e la prova che l'ha autorizzata.** Prima le variabili legate alle cinque
+varianti `xs`; poi la rilettura, che ha restituito **gli stessi numeri di prima** (il modo di
+default della collection è `xs`) — cioè la verifica che il legame è giusto senza muovere nulla.
+Poi una **prova controllata su una sola istanza**: scambiata su `home — md`, ha reso 46×6 con
+progress 19,32, identica ai quattro fratelli non ancora scambiati. Solo dopo lo swap di tutte,
+la cancellazione delle dieci e la rinomina delle cinque.
+
+> **Le istanze di pagina erano quasi tutte EREDITATE, e questo ha ridotto il lavoro di
+> cinque volte.** Scambiati 35 nodi sulla page `Section` — dentro `.atoms/carousel-b`,
+> `hero/intro` e `hero-homepage` — le cinque pagine consumatrici si sono aggiornate da sole:
+> sui venti frame è rimasto **un solo gruppo autorato** (`home — sm`). *Prima di programmare
+> una passata su N istanze, chiedi quante vengono dal main: il censimento per page lo dice, e
+> qui il numero vero era 40 invece di 145.*
+
+⚠ **`swapComponent` dentro un'istanza annidata invalida i fratelli**, quindi la passata va
+scritta **idempotente** — cammina, scambia quel che riesce, ripeti finché un giro non ne fa
+più. Ha chiuso in **2 giri** ogni volta, con zero falliti; e la stessa forma è servita come
+verifica finale, perché una passata idempotente che riporta zero *è* il censimento dei residui.
