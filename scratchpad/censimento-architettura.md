@@ -134,17 +134,40 @@ non dice niente a nessuno.
 Nota di forma: `List/Default`, `Table/Default`, `Offcanvas/Default`, `Social bar/Default`
 usano la **maiuscola** dove tutto il resto del file usa la minuscola.
 
-## 7. Descrizioni — 13 set senza ancora
+## 7. Descrizioni — **chiuso il 28/08: 199 set su 199 hanno l'ancora**
 
-`d` sotto i 200 caratteri, cioè troppo corta per contenere classe + `core.css:riga`:
-`.atom/animation-objgroup/01` e `/02` (**0**), `PosteID/logo-spid` (50),
-`PosteID/user-link` (84), `.atom/input/state` (115), `accordion/rich-body` (146),
-`summary/field` (153), `drilldown/separator` (156), `popover` (158),
-`Accordion/posteid-credentials` (164), `trendy/single` (166), `hero/content-double` (181),
-`.atom/input/OTP` (181). Sotto i 300: altri sei.
+⚠ Il criterio con cui questo paragrafo era stato scritto — «`d` sotto i 200 caratteri, cioè
+troppo corta per contenere classe + `core.css:riga`» — è un **proxy**, e sbagliava in tutte e
+due le direzioni: fra i 13 accusati ce n'erano sei che l'ancora ce l'avevano eccome
+(`posteid/logo-spid` la porta in 50 caratteri), e fuori dalla lista ne restavano
+**ventuno** con descrizioni lunghe fino a 2546 caratteri e nessun riferimento a un file.
 
-> *La descrizione con l'ancora è il prerequisito di ogni censimento, non igiene.* Finché
-> mancano, la rampa di quei 13 set **non è falsificabile** contro il kit.
+Rifatto il censimento sul **predicato vero** — la descrizione contiene un `@ancora`, oppure
+un `file:riga` (`.css`, `.scss`, `.shtml`, `.html`, `.js`) —: **178 su 199** lo passavano,
+**21 no**, e di questi **4 non citavano nemmeno un selettore** (`breadcrumbs`,
+`.atom/top-menu-item`, `.building-blocks/offcanvas/sites-panel-0`, `layout/page-shell`).
+
+Scritte le 21 mancanti più le 7 che il vecchio criterio aveva individuato bene: **199 su 199**.
+Cancello identico alla cifra sulle quattro parti (555 630,4052) — una descrizione non muove un
+pixel, ed è ciò che rende questa la classe col miglior rapporto valore/rischio della fase.
+
+> **Un proxy che misura la lunghezza al posto del contenuto sbaglia in entrambe le direzioni,
+> e la direzione che costa è quella che assolve.** I 13 accusati erano un lavoro da mezz'ora;
+> i 21 taciuti erano il lavoro vero, e stavano tutti sopra la soglia — fra loro le descrizioni
+> più lunghe del file. *Prima di ordinare un lavoro su una soglia, chiedi che cosa la soglia
+> sta approssimando e se sai misurarlo direttamente.*
+
+### Due fatti del kit trovati scrivendo le ancore
+
+- ⚠ **`.panel-cards-picture-stretch` è CSS MORTO**, e la descrizione di `Card/picture/stretch`
+  lo dichiarava come propria ancora. La regola esiste (`core.css:9101` e `:9109`) e **zero
+  markup la porta**: né in `includes-da/` né in `pages/`. L'ancora viva è `.panel-cards-picture`
+  più uno dei quattro `mode-{xs,sm,md,lg}-stretch` (5 `lg`, 3 `md`, 2 `xs`, 1 `sm` fra gli
+  include). *Un'ancora falsa è peggio di un'ancora mancante: manda chi verifica su una regola
+  che non rende, e quello che trova — o non trova — lo attribuisce al modello.*
+- **`panel-cards-default-up` non ha nessuna regola CSS**: è una classe di solo markup, e la
+  resa delle due card appuntamento è quella di `.panel-cards-default`. Chi la cerca in
+  `core.css` non la trova e conclude che l'ancora sia sbagliata — ora è scritto che non lo è.
 
 ## 8. Il registro delle divergenze esiste già — ed è stale
 

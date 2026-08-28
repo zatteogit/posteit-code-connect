@@ -10906,3 +10906,42 @@ alla cifra su tutte e quattro le parti.
 > Lo stato di partenza — variante *e* larghezza, catturate prima di scrivere — è ciò che ha
 > permesso di tornare a `538,33×184` e `655×160` esatti. *«Stampa lo stato di partenza» non è
 > igiene, è l'undo*, e questa volta era stato fatto.
+
+## L'ancora su tutte le famiglie: 199 su 199 (28/08)
+
+Chiusa la voce §7 del censimento architetturale. *La descrizione con l'ancora (classe +
+`core.css:riga`) è il prerequisito di ogni censimento* — è scritto qui dal 01/08, e senza di
+essa una correzione al tier giusto resta **non falsificabile**. Cancello identico alla cifra
+sulle quattro parti (555 630,4052): una descrizione non muove un pixel, ed è ciò che rende
+questa la classe col miglior rapporto valore/rischio della fase.
+
+> **Un proxy che misura la LUNGHEZZA al posto del contenuto sbaglia in entrambe le direzioni,
+> e la direzione che costa è quella che assolve.** Il censimento diceva «13 set senza ancora»
+> usando come predicato `descrizione < 200 caratteri`: sei dei tredici l'ancora ce l'avevano
+> (`posteid/logo-spid` la porta in **50** caratteri), e fuori dalla lista ne restavano
+> **ventuno**, con descrizioni fino a 2546 caratteri e nessun riferimento a un file. I 13
+> accusati erano mezz'ora di lavoro; i 21 taciuti erano il lavoro vero, e stavano tutti
+> **sopra** la soglia. *Prima di ordinare un lavoro su una soglia, chiedi che cosa la soglia
+> sta approssimando e se sai misurarlo direttamente* — qui bastava cercare un `file:riga`.
+
+> **E il predicato giusto va scritto tollerante alle notazioni che il file usa davvero.** La
+> mia prima rete cercava `core.css:NNN` e accusava **36** set: il file scrive anche
+> `core.css 12200-12223` con lo spazio. Allargata a `\.css[: ]\d` più `.shtml`, `.scss`,
+> `.html`, `.js` e `@ancora`, i mancanti sono 21. *Un censimento sulle descrizioni misura la
+> convenzione di chi le ha scritte, non il file: la seconda rete (cita almeno un selettore?)
+> serve a separare «manca la riga» da «manca tutto», ed erano 17 contro 4.*
+
+**Due fatti del kit trovati scrivendo le ancore, e uno è un difetto di dichiarazione.**
+
+- ⚠ **`.panel-cards-picture-stretch` è CSS MORTO — e `Card/picture/stretch` lo dichiarava
+  come propria ancora.** La regola esiste (`core.css:9101` e `:9109`) e **nessun markup la
+  porta**: zero occorrenze in `includes-da/` e in `pages/`. L'ancora viva è
+  `.panel-cards-picture` più uno dei quattro `mode-{xs,sm,md,lg}-stretch` (5 `lg`, 3 `md`,
+  2 `xs`, 1 `sm`), che è poi la ragione per cui il 21/08 quella famiglia ha preso un asse
+  `layout = stretch | stacked` **ortogonale** a `breakpoint`. *Un'ancora falsa è peggio di
+  un'ancora mancante: manda chi verifica su una regola che non rende, e ciò che trova — o non
+  trova — lo attribuisce al modello.*
+- **`panel-cards-default-up` non ha nessuna regola CSS in tutto il kit**: è una classe di
+  solo markup, e la resa delle due card appuntamento è quella di `.panel-cards-default`. Chi
+  la cerca in `core.css` non la trova e conclude che l'ancora sia sbagliata; ora è scritto
+  che non lo è.
