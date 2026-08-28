@@ -10407,3 +10407,60 @@ parti. I 5 rimasti sono i `maxHeight` dei `line-clamp`, che portano la ragione n
 > `col-xs-12 col-sm-6` (`home.shtml:365`), quindi la rampa è `743 · 348 · 458 · 558` e il file
 > la porta già come `tech/grid/width/content/recipe/xs-12-sm-6`. Legata: **nessun numero
 > nuovo**, e il morsetto smette di essere giusto per coincidenza a una banda sola.
+
+## Il carrier di uno sfondo è l'ASSET, non la scatola che deve coprire (28/08, trendy)
+
+Rilievo dell'utente: *«ho portato il bg da 1138 a 1140 px perché non arrivava a coprire il
+fondo, ma non so se ho fatto bene»*. Misurato: **1138 è giusto, 1140 no** — e nello stesso
+giro è uscito il difetto vero, che non era la misura ma **l'ancoraggio**.
+
+**Fatti del kit da non ri-derivare** (`.panel-cards-trendy`, DOM di `home` a 414·768·992·1334,
+identici a tutte e quattro): `background-size: **auto**` → l'asset non si scala **mai**;
+`background-position: **100% 100%**` → ancorato in **basso a destra**; `background-repeat:
+no-repeat`; `background-origin: **padding-box**`, `background-clip: border-box`,
+`box-sizing: border-box`, bordo **1px trasparente** sui quattro lati; `min-height: 360`
+(`core.css:9464-9466`, nessuna media query); fondo `#00297A` (dark) / `#E2E2E6` (light).
+L'asset è **1138×1138** — misurato sui tre file e dichiarato da `ASSET-GRAFICI.md` p.53.
+
+Ne discende l'inchiostro, in coordinate della card: `x ∈ [W−1−1138, W−1]`, `y ∈ [H−1−1138, H−1]`.
+
+| banda | card W | inchiostro x | |
+|---|---:|---|---|
+| xs | 390 (fluido) | −749 … 389 | taglia **749** a sinistra |
+| sm | 720 | −419 … 719 | taglia **419** |
+| md | 940 | −199 … 939 | taglia **199** |
+| lg | **1140** | **1 … 1139** | intero, **1px per lato** |
+
+> **La scatola da coprire e la misura dell'asset sono due quantità diverse, e il numero che
+> si somigliano rende lo scambio invisibile.** 1140 è la larghezza della **card a lg**, 1138
+> quella dell'**asset**: a lg differiscono di 2px, cioè esattamente il bordo, e portare il
+> carrier a 1140 sembra «far quadrare» qualcosa. Fa invece due cose che il kit non fa —
+> scala l'immagine dello 0,18 % e le fa coprire il bordo, che nel kit resta al
+> `background-color` (`background-clip: border-box` con `border-color: transparent`).
+
+> **Il difetto vero non era quello su cui cadeva la domanda.** Sei varianti su dieci
+> (xs · sm · md × light/dark e le due `stretch`) avevano il vincolo **`MIN/MAX`**, cioè
+> ancorate in basso a **SINISTRA**, dove il kit ancora a destra: sotto lg la card è più
+> stretta dell'asset, quindi Figma mostrava **la porzione opposta** della fotografia — fino a
+> 749px di scarto a xs. Le due `lg`, le uniche che l'utente aveva guardato, erano già `MAX`,
+> ed è per questo che lì il sintomo era solo un filo di 2px. *Quando un rilievo nomina un
+> numero piccolo su un caso, misura la stessa proprietà su tutti gli altri: il caso guardato
+> è quasi sempre quello in cui il difetto si vede meno.*
+
+> **E il 1px di inset non è tolleranza: è `background-origin: padding-box`.** L'immagine si
+> posiziona nel padding box, non nel border box, quindi a lg entra **esatta** (1138 = 1140−2)
+> e resta un filo di fondo su destra, sinistra e basso. In Figma: `bg-wrap` 1138×1138
+> `ABSOLUTE`, vincolo `MAX/MAX`, `x = W−1−1138`, `y = H−1−1138`. La card ha già la ricetta
+> della superficie (stroke 1px `INSIDE`, `strokesIncludedInLayout: true`) con lo stroke a
+> **opacità 0**, che è il `rgba(0,0,0,0)` del kit: il modello combacia senza aggiungere nulla.
+
+Corrette tutte e dieci le varianti; **cancello a delta zero alla cifra** sulle quattro parti
+(167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**) — uno strato
+decorativo `ABSOLUTE` non può muovere un'altezza, ed è esattamente la classe di difetti che il
+cancello numerico non vede. La misura, la ragione e l'avvertimento sul 1140 stanno ora nella
+descrizione dei due set e di `.atom/media/trendy/background`, e nel nome dei nodi.
+
+⚠ **Tensione fra documento e CSS, da segnalare e non da modellare**: `ASSET-GRAFICI.md` p.53
+dà alla focus area del background trendy la posizione **basso-sinistra** (334×360), e il CSS
+ancora a **destra** — quindi sotto lg il taglio mangia proprio la focus (a md ne restano 135
+su 334). Il kit rende così: la fedeltà non è in discussione, il difetto è del kit.
