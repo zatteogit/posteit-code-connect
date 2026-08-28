@@ -11750,3 +11750,45 @@ divergere era la posizione del testo dentro la scatola, 4-5px più in basso. Cor
 (469 pixel blu campionati nel kit, zero in Figma). L'asse `color = default | accent` esiste su
 `advantage-detail-spec/**contenitore**`, non su `…/riga type=price`, che è il nodo che porta
 questo prezzo. Vale per `a03`–`a06`.
+
+## Un asse si giustifica perché DISCRIMINA, non perché ci sono molti consumatori (28/08, `a03`)
+
+Aperta `a03` (Concept A tabella), Σ **0** sui numeri e blocchi 8×8 a lg **5,07 % → 4,64 %**,
+con le **200 altezze identiche alla cifra** (555 590,4052) dopo ognuno degli interventi.
+Dettaglio in [`scratchpad/schermata-a03.md`](scratchpad/schermata-a03.md).
+
+**Fatti del kit da non ri-derivare** (`#content-abstract .abstract-advantage.abstract-advantage-list`):
+`.advantage-detail-spec` è **46 · 59 · 50 identica alle quattro bande** (`min-height: 46`,
+`core.css:8822`); `.abstract-advantage-list-item` è **16/24 a xs e 20/24 da sm**
+(`core.css:8826`, e `:13004` sotto 768); `.previous-offer` è **16/24 costante**;
+`.btn.btn-responsive` è **36 (14/30) a xs·sm e 52 (16/46) da md**, largo 169,6 e 258,9.
+
+> **Un asse su due consumatori si giustifica proprio perché li DISCRIMINA.**
+> `.text-emphasis` sul prezzo è una utility **opzionale** — 6 `.price-detail` su 13 la
+> portano — e fra i due consumatori di `advantage-detail-spec/riga type=price` il kit dà
+> accent a `a03` e default a `b03`. Con un override sarebbe stato invisibile a ogni
+> censimento; con l'asse, la differenza è *dichiarata*. Realizzata **solo la combinazione che
+> il codice usa** (`type=price, color=accent`), che è la pratica del file.
+
+> **Due stili con nomi vicini e ancore diverse non si riusano l'uno per l'altro.**
+> `component/abstract/advantage/list-item` esisteva già e sembrava il portatore: modella
+> `.list-check` — **un altro elemento** — con un'altra rampa (16 fino a md, pop a lg). La
+> cella della tabella chiede 16 → 20 con interlinea **24 costante**, quindi nemmeno
+> `body/large` (che è 20/**28**) va bene: creato
+> `component/abstract/advantage/spec-item` con la sua variabile per modo. *Quando il corpo
+> cambia e l'interlinea no, la rampa `body/*` è esclusa per costruzione.*
+
+> **Un `<br>` si porta con `U+2028`, non con `\n`** — un a capo vero fa scattare il
+> `paragraphSpacing` dello stile. Applicato su 8 nodi: altezze identiche prima e dopo, cambia
+> solo **dove** la riga va a capo, che è esattamente ciò che il gate visivo vede e i numeri no.
+
+> **Il gate visivo di una schermata trova difetti che appartengono a un'altra.** Dei cinque
+> interventi, quattro toccano anche `b03` (le due concept «tabella» sono le uniche pagine con
+> `.abstract-advantage-list`) e due — l'onda e il titolo — valgono per dieci pagine, otto
+> delle quali **dichiarate chiuse**. *Aprire una schermata è il modo in cui questo progetto
+> scopre i difetti di famiglia: il perimetro del giro non è il perimetro del difetto.*
+
+⚠ `a03` **resta aperta** (`🔄`): dopo il giro l'inchiostro coincide in orizzontale — prima
+riga della tabella `102..255` su entrambi i lati (era 102..224), sottotitolo `99..395` — e
+resta uno scarto **verticale di 2-3px** dentro la riga (kit 398..411, Figma 400..414), da
+misurare contro il centraggio verticale di `.advantage-detail-spec`.
