@@ -11082,3 +11082,58 @@ istanze di pagina quel nodo è `FILL`.
 **`.panel-cards-picture-stretch`** — la stessa classe **CSS morta** già trovata il 27/08 su
 `Card/picture/stretch` (la regola esiste, `core.css:9101` e `:9109`, e nessun markup la porta).
 L'ancora viva è `.panel-cards-picture` + `mode-{md,lg}-stretch`.
+
+## I commenti letti col token, e i tre predicati che hanno dovuto stringersi (28/08)
+
+Passo 0 eseguito: **514 commenti · 379 radici (56 aperte)**. Le azionabili recenti erano
+**quattro**, lavorate tutte; dettaglio in
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md).
+
+**Materiale sciolto sulla page `Asset`** (i due «sistemare»): su **38 COMPONENT**, **34 stanno
+nella propria scheda e 4 hanno `parent: PAGE`** — due a **(0,0)**, cioè sovrapposti all'origine
+del catalogo. Sono i quattro che i pin indicavano. Depositati; e le due schede `payments-*`
+contenevano un'**anteprima duplicata** (FRAME 352×196 con lo stesso `imageHash` del main), che
+il main ha sostituito.
+
+> **La convenzione di un catalogo non si sceglie, si conta.** 34 schede su 38 hanno la stessa
+> forma — FRAME `VERTICAL`, padding 12, gap 12, larghezza 376, il COMPONENT alla **misura
+> naturale**, didascalia clonata da una sorella così porta stile e sizing senza sceglierli. Il
+> rapporto 34:4 *è* la regola, e i 4 sono la lista dei lavori.
+
+> **I conteggi dichiarati nelle didascalie erano stale su cinque sezioni su sei** (`Card e
+> pill` 25→34, `Illustrazioni` 12→48, `Pattern` 22→15, `Background` 14→12, intestazione «116
+> asset unici»→«152 schede»). Rigenerati dai nodi, e la frase dice ora **che cosa** conta:
+> *schede*, che è derivabile, invece di «asset unici», che non lo è. ⚠ E la guardia
+> `if (focus !== 6) throw` ha fermato la mia prima scrittura, che ne contava 4: *una didascalia
+> rigenerata da un conteggio sbagliato è peggio di una stale, perché sembra fresca.*
+
+**«colore icona»**: il `Vector` di un `button/default Type=primary` legato a
+**`🎨 Illu_Cross/Nero`** — nero su fondo blu — dove il main lega `interaction/icon-on-fill`.
+
+> **Il predicato ovvio accusa la popolazione legittima.** «Nodo legato a una variabile REMOTA»
+> illumina centinaia di nodi sani: icone e illustrazioni della library portano i propri colori
+> per contratto. Quello che discrimina aggiunge il **contesto** — un `VECTOR` legato a un colore
+> di libreria **dentro un'istanza di `button/*` o `link/*`**, dove i nostri main legano sempre
+> un token di ruolo locale. Con quello: **497 vettori censiti, 2 sbagliati**, tutti e due su
+> `cerca-risultati` (xs e sm; md e lg erano già giuste).
+
+**«check posizionamento dots (vale per tutti)»**: sul nodo pinnato non c'era niente da
+correggere — il contenitore *è* auto-layout e la posa combacia col kit (primo puntino a x 33
+contro 33, contenitore a y 8043 contro 8043, residuo 0,59 di centratura). Ma il censimento
+delle **50 istanze** dà **tre forme**: `ABSOLUTE` 36, `AUTO` con gap 15 **6**, `AUTO` con gap 0
+**8**. E il kit dà `ul.slick-dots` **`position: absolute`** ovunque, `home` compresa e a tutte
+e quattro le bande.
+
+> ⚠ **Misurato e non corretto, di proposito.** Le 14 in flusso occupano 24px (più 15 in sei
+> casi) che nel kit non esistono, e stanno su `home`, `brand` e `index · MyPoste` — **tutte a
+> Σ ≈ 0**. Se quei pixel non si vedono nel totale, **esiste un compensatore**: è la firma dei
+> due difetti che si annullano, e correggere la posa senza trovarlo prima sposterebbe tre
+> schermate chiuse. *Un censimento che apre un giro con la misura già fatta vale più di una
+> correzione affrettata.*
+
+> **L'incoerenza fra bande della stessa pagina è il rilevatore che non chiede il kit**: su
+> `home` i puntini stanno a gap 15 a xs e a gap 0 da sm. Una delle due è sbagliata per
+> costruzione — il kit dice tutte e due.
+
+⚠ **Il token si passa in ambiente alla singola chiamata, mai su file tracciato.** E `commenti.py`
+**legge soltanto**: le risposte ai thread vanno scritte a mano nell'interfaccia.

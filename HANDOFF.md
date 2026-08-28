@@ -1,5 +1,42 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (terzo giro) — i quattro commenti aperti, letti e lavorati
+
+Passo 0 finalmente eseguibile (token in ambiente): **514 commenti · 379 radici, 56 aperte**;
+le azionabili recenti erano quattro. Diario:
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md).
+
+| commento | esito |
+|---|---|
+| **«sistemare»** ×2 (28/08) | page `Asset`: su 38 COMPONENT, **34 nella propria scheda e 4 con `parent: PAGE`** — due a (0,0), sovrapposti all'origine del catalogo. Depositati; le schede `payments-*` contenevano un'**anteprima duplicata** (stesso `imageHash`), sostituita dal main. Rigenerati anche i conteggi delle didascalie, **stale su 5 sezioni su 6** |
+| **«colore icona»** (27/08) | `Vector` di un `button/default Type=primary` legato a `🎨 Illu_Cross/Nero` (nero su fondo blu) dove il main lega `interaction/icon-on-fill`. Censiti **497 vettori dentro bottoni/link: 2 sbagliati**, `cerca-risultati` xs e sm |
+| **«check posizionamento dots»** (27/08) | sul nodo pinnato **niente da correggere** (auto-layout, posa al pixel del kit, 0,59 di residuo). Ma le **50 istanze** hanno **tre forme** — `ABSOLUTE` 36, `AUTO` gap 15 **6**, `AUTO` gap 0 **8** — e il kit le dà **assolute ovunque**. ⚠ Misurato e **non corretto** |
+| **«stati pressed»** (27/08) | già risposto in giornata nel thread |
+
+⚠ **Perché i dots non sono stati corretti.** Le 14 istanze in flusso occupano 24px (più 15 in
+sei casi) che nel kit non esistono, e stanno su `home`, `brand` e `index · MyPoste`, **tutte a
+Σ ≈ 0**: se quei pixel non si vedono nel totale, esiste un **compensatore**. Correggere la posa
+prima di trovarlo sposterebbe tre schermate chiuse. È il prossimo giro, con la misura già fatta.
+
+**Cancelli**: 200/200 frame, `ok: true` sulle quattro parti, zero stantie e zero sbordi, e le
+quattro somme **identiche alla cifra** (167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**) prima e dopo ogni passo. Sulla page `Asset`: zero COMPONENT
+fuori dalla propria scheda, zero nodi sciolti, zero sovrapposizioni.
+
+### Il prossimo lavoro
+
+1. **I puntini dei caroselli**: portare le 14 istanze in flusso ad `ABSOLUTE`, dopo aver
+   trovato il compensatore sulle tre schermate chiuse.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
+   `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations; i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (secondo giro) — `home` chiusa, e il mosaic aveva un meccanismo, non un numero
 
 `home` a **Σ 0,06** (6702,84 · 5236,54 · 5569,69 · **5138**, il kit alla cifra). Cancello delle
