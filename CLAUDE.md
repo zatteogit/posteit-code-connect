@@ -10105,3 +10105,77 @@ span sono 52 (btn 36 + margini 8/8) e sono impilati; a sm il container è **52**
 16/0/**0**/0, e gli span tornano inline. La larghezza è quella del box: 390 su `gamma`
 (colonna piena), **183 a x=219** su `b01` e `menu` (colonna destra). ⚠ `.btn-responsive` è una
 classe del **`.btn`**, non del contenitore.
+
+## Un gate che legge un dump stale non è silenzioso: è verde (28/08)
+
+Rigenerati `component-props*.json` col token (**303 → 325 bersagli, 0 non
+risolti**), i due gate Code Connect hanno smesso di tacere: **sei derive e quattro
+`// component=` stale**, tutte con la stessa causa — modifiche di design arrivate
+in Figma e mai arrivate ai template, quasi tutte mie, delle ultime due settimane.
+Dettaglio in [`scratchpad/famiglia-header.md`](scratchpad/famiglia-header.md).
+
+| deriva | quando l'ho introdotta |
+|---|---|
+| `link/default` legge `Label Text`, la property si chiama **`Label`** | rifacimento della property di testo, 27/08 |
+| `link/default` non mappava `pressed` · legge `Is Link`, non più dichiarata | idem |
+| `button/default`: `getBoolean` su **`Full Width At Xs`, che è un asse VARIANT** | 27/08 |
+| `navbar/object`: `State` mappava `pressed`, **morto** | ritiro dello stato vuoto, 26/08 |
+| `button/text/on-intro`: `State` mappava `disabled`, che il set non ha | — |
+| `.atom/tab/tab-item`: `tab state` non mappava `hover` | costruito il 27/08 |
+
+> **Il costo non è teorico: `getBoolean` su un asse variante restituisce
+> `undefined`, cioè la classe `btn-xs-expand` non veniva emessa MAI.** È lo stesso
+> difetto che il 14/08 era già costato un giro — allora la property era *sparita*,
+> ora ha *cambiato tipo* — e la firma è identica: il markup resta valido, il
+> browser non protesta, e nessuno dei gate di allora lo vedeva perché `tsc` tratta
+> i nomi di property come stringhe.
+
+**`Is Link` ripristinata su `link/default`** (BOOLEAN non visiva, default `true`):
+è l'idioma delle altre sette famiglie che emettono `.btn`, misurato il 05/08 — il
+tag non è fisso (50 `<a>` e 22 `<button>` di produzione) e la resa è identica in
+22 combinazioni su 23. Corretta anche l'apertura della descrizione del set, che
+diceva **`a.btn.btn-xs…`**: quell'`a` è proprio l'affermazione che quella misura
+smentisce, e mandava chi verifica dalla parte sbagliata.
+
+> **Un `// url=` che punta a una VARIANTE mappa una variante sola.**
+> `atom-carousel-servizio` puntava a `size=large, State=enabled` invece che al set:
+> la mappatura non valeva per `size=default` né per `hover`. Il censimento rifatto
+> dice che era **l'unico** dei 325 in quella condizione — i 152 «punta a un
+> COMPONENT» sono componenti senza varianti, che un set non ce l'hanno.
+
+### La copertura, chiusa a 232 su 232
+
+`copertura_cc.mjs` — il censimento fatto dall'**altro lato**, che cammina le page e
+sottrae i citati — riportava **22 scoperti produttivi**: venti asset aggiunti alla
+page `Asset` in due settimane (cascata degli asset, terzo gradino) e due componenti
+costruiti in questa stessa sessione (`scrim`, `.atom/carousel-indicator`).
+
+> **Un censimento che parte dal codice non può vedere un componente NUOVO — ed è la
+> forma più comune del buco.** `dump_component_props_rest.mjs` prende i bersagli dai
+> `// url=`, quindi la sua copertura è «tutto quello che ho già mappato»: è verde per
+> costruzione.
+
+Fatti del kit emersi scrivendo i 22 template, da non ri-derivare: **quattro asset su
+venti non sono `<img>`** — `ico-generic-{sim,ppay,chiamaci,vieniinposte}` sono
+`background-image` **inline** (sullo `.keybtn-wrap` i primi due, sul
+`.cards-wrap.panel-wrap` gli altri), serviti **solo in @2x**, senza `srcset` e senza
+testo alternativo; `qr-login` sta nel kit in **due versioni divergenti**, e quella con
+due attributi `class` vive in `pills-light-login.html`, che **nessuna pagina include**;
+i due launcher si chiamano `login-bp`/`login-pp` in Figma e `bp@1x.png`/`pp@1x.png` nel
+kit, quindi dal nome del componente il file non si trova.
+
+> **Gli stili calcolati di un elemento RITAGLIATO sono giusti come valori e non sono
+> un rendering.** `.atom/carousel-indicator` modella un elemento che il kit **non
+> dipinge**: l'`<ol class="carousel-indicators sr-only">` è `position:absolute` con
+> `clip: rect(0,0,0,0)`, `height: 1px`, `overflow: hidden`, `margin-left: −400,19`. Il
+> 27/08 avevo misurato 12×12 pieno bianco e 10×10 contornato e li avevo scritti come
+> resa: erano `getComputedStyle` su nodi che il clip cancella. **E la prova era nella
+> riga che avevo scritto io** — «la `ul` è alta 1 (i `li` sono inline-block e
+> sbordano)»: l'altezza 1 non erano i figli che sbordano, era il clip. Il set resta
+> (zero istanze, non va composto in `hero/content-double`), la descrizione è corretta,
+> e va nel blocco «Dichiarato e non reso» di Foundations.
+
+**Cancello**: `tsc` pulito, i due gate senza drift, copertura **232/232 e zero
+orfani**, e le quattro parti del dump identiche alla cifra al baseline
+(167 922,6424 · 130 124,0096 · 129 016,3335 · 128 567,4197 = **555 630,4052**), zero
+stantie e zero sbordi.
