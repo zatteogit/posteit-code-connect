@@ -11428,3 +11428,35 @@ md·lg**.
 
 ⚠ I conteggi della page `Asset` si rigenerano dai nodi e sono stati aggiornati:
 «Illustrazioni, mappe e UI» **49 schede**, intestazione **153**.
+
+## Un difetto scritto nel diario non è un difetto archiviato (28/08)
+
+Domanda dell'utente: *«ma tutte le segnalazioni da fare ai ragazzi dell'html le stiamo
+archiviando per bene vero?»*. **No, non del tutto**, ed è il controllo che l'ha detto:
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team» ne aveva **14**, e **dodici** voci
+misurate nei giri di agosto vivevano **solo in prosa qui dentro** — le quattro funzioni del
+drilldown commentate (`utilita.js:496-559`) con CSS e markup vivi su 31 pagine; 37 pagine con
+`aria-controls="drilldown-menu"` dove l'elemento esiste su una; `#content-cart`; il refuso
+`bordeer-sm-bottom-not`; `.gap-5` = 1rem contro `.mt-5` = 2rem; la famiglia `spacer-xs-*` che
+nessun CSS definisce; `.text-evidence`/`.text-error` dichiarate e mai usate; le due
+`transition` di `.panel-cards` senza `:hover`; `.panel-cards-picture-stretch` e
+`.keybtn-extralarge` morte; `pills-light-login.html` con due `class` e nessun consumatore.
+Recuperate come **15-26**, ognuna ri-verificata sul kit prima di scriverla.
+
+> **Il diario tramanda il metodo; l'archivio produce la lista.** Sono due destinatari
+> diversi, e una voce che sta solo nel primo è invisibile a chiunque cerchi «cosa dobbiamo
+> segnalare» — compreso me stesso, che l'avevo scritta. Il passo mancante costa una riga:
+> **quando un giro trova un difetto del kit, la voce si scrive in `CENSIMENTO.md` nello
+> stesso giro**, e il diario ci rimanda.
+
+> **E lo smistamento fra i due archivi è una regola, non un'abitudine: difetto del KIT in
+> `CENSIMENTO.md`, buco della LIBRARY in `SEGNALAZIONE-LIBRARY.md`.** Due voci stavano nel
+> file sbagliato — il contrasto di `.box-messages` in hover e il claim divergente del badge
+> «Crescere sostenibili» — e in un file indirizzato a chi possiede le icone nessuno le
+> avrebbe mai lette. I due file portano ora il rimando incrociato.
+
+> **Ri-misurare prima di archiviare ha corretto un numero mio.** Avevo scritto «37 pagine»
+> per l'`aria-controls`: il conto vero è 35 (`navbar-content-default`) + 2
+> (`navbar-content-landing`) = **37 pagine**, ma il grep ingenuo ne trova **3 file** — sono
+> include. *Il numero che serve a chi riceve la segnalazione è quello delle pagine rese, e non
+> è quello che il grep restituisce.*

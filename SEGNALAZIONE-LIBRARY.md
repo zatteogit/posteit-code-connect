@@ -112,7 +112,8 @@ ora scritta nel **nome dei sei nodi** e nella **descrizione del set `Footer`**.
 > mancava «deprecato».
 
 ⚠ **Difetto del kit trovato di passaggio, da segnalare a chi possiede il kit e NON da
-modellare.** I due file dell'`srcset` portano **due claim diversi**:
+modellare** — archiviato dal 28/08 come voce **25** di `CENSIMENTO.md` §«Difetti del kit da
+segnalare al team», che è il posto da cui la lista si estrae. I due file dell'`srcset` portano **due claim diversi**:
 `crescere-sostenibili.png` (1x, 152×49) dice **«Per un 2030 a zero emissioni»**,
 `crescere-sostenibili@2x.png` (303×97) dice **«Per un 2030 carbon neutral»**. A densità 2
 il kit serve una versione **vecchia** del marchio. Trovato caricando l'@2x — la versione
@@ -430,6 +431,11 @@ l'asset nel design system.
 ## §14 — `.box-messages` inverte l'etichetta di `.btn-primary` in hover (28/08)
 
 **Difetto del kit, contestuale, da correggere lato HTML — non modellato in Figma.**
+
+⚠ **Sta nel file sbagliato, e resta qui solo perché le misure sono queste.** Questo file
+raccoglie i buchi della **library** di icone e illustrazioni; un difetto del **kit** va in
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team», dove dal 28/08 è archiviato come
+voce **26**.
 
 Dentro un `.box-messages` (`-large` o `-medium`) la regola
 
