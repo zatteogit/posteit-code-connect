@@ -221,3 +221,50 @@ E una quarta, cablata su contenuto di pagina: **`component/cerca/filter/button-w
 **200 frame su 200**, zero monche, zero stantie, zero sbordi, e le quattro parti **identiche
 alla cifra**: 167.922,6424 · 130.124,0096 · 129.016,3335 · 128.567,4197 = **555.630,4052**.
 23 padding, 9 stroke, 2 padding di gruppo, 4 larghezze e 27 cancellazioni: **zero pixel.**
+
+## Il `boxed`: la ricetta della superficie, e il +1 sommato a mano (28/08)
+
+Chiusa la voce lasciata aperta dal terzo giro. **24 istanze su 8 schermate**, cancello alla
+cifra su tutte e quattro le parti, e la resa identica al kit: box **54 a xs, 78 da sm**.
+
+Il difetto: il nodo portava `padding 17/5` con `strokesIncludedInLayout: false`, cioè i
+**16/4 del kit più il pixel di bordo sommato a mano**. Da sm i due modelli danno la stessa
+scatola — `17 + 44 + 17` = `1 + 16 + 44 + 16 + 1` = 78 — e a xs no: il kit dà `padding: 0.25rem`
+(4 su quattro lati, `core.css:13118`), quindi 54, e il +1 lì vale un **padding intero**. La
+main renderebbe 24px di troppo a xs.
+
+Fatto: ricetta della superficie sulle due varianti (`strokesIncludedInLayout: true`), padding
+verticale legato a `component/advantage-detail-spec/boxed/padding-y` (4·16·16·16) e
+orizzontale al gemello nuovo **`…/boxed/padding-x`** (4 costante). Poi le 24 istanze.
+
+> **Due token `-x` e `-y` si giustificano solo se DIVERGONO a qualche modo** (domanda
+> dell'utente, 28/08). Qui coincidono a xs (4 e 4) e divergono da sm (16 contro 4): due token.
+> Se avessero coinciso a tutti e quattro i modi il carrier giusto sarebbe stato **uno solo,
+> `padding`, legato a tutti e quattro i lati** — in Figma il lato non sta nel valore, lo
+> sceglie il binding, ed è la regola già scritta per `utility/spacing/*`. Un `-x` e un `-y`
+> con gli stessi identici valori sono la stessa decisione scritta due volte, cioè la firma
+> con cui in questo stesso giro è stata condannata `form/row/gap`.
+
+### Tre trappole, e una è la stessa di sempre
+
+> ⚠ **Il selettore per nome, quinta volta — e stavolta il suffisso era nel nome del FRAME.**
+> Il censimento dei consumatori usava `^(a05|b04|gamma|milano-cortina|…) — `, e i frame si
+> chiamano `gamma · Gamma prodotto — xs`, `a05 · Concept A (Boxed) — xs`: ha combaciato solo
+> con `milano-cortina — xs`, che il suffisso non ce l'ha. Ne è uscito **«un consumatore»**
+> dove ce ne sono **otto**, e la correzione è partita su quella base. L'ha nominato il
+> cancello, non il censimento: `gamma` +2 a xs e a sm.
+
+> **`instance.overrides` NON riporta gli override di padding**, e `overriddenFields` non
+> esiste affatto sull'INSTANCE in questo runtime (*«no such property»*): sta dentro
+> `instance.overrides[].overriddenFields`. Le istanze di `milano-cortina` leggevano
+> `padding 5/5` con la main a `17/17` e `overrides` **vuoto**. Si aggiunge a `minWidth`/
+> `maxWidth` e ai legami sovrascritti: *l'elenco degli override è incompleto per più di una
+> classe di proprietà, e non lo dichiara.*
+
+> **Il discriminante fra scrivibile e no non è il tipo di nodo né il percorso `I…;…`: è se il
+> nodo è AUTORATO o EREDITATO.** Le 12 di `milano-cortina` hanno un percorso a sette livelli
+> d'istanza e `setBoundVariable` risponde *«Node not found»* anche dopo `getNodeByIdAsync` —
+> perché ereditano da `.building-blocks/abstract-advantage`, dove vanno scritte (id semplici,
+> `12415:*`). Le 12 di `gamma` hanno un percorso **ancora più lungo** e si scrivono benissimo:
+> stanno nello SLOT `Corpo` di `Card/detailed/bg`, cioè sono contenuto autorato. *Il percorso
+> non dice chi possiede il nodo.*
