@@ -1194,3 +1194,78 @@ prossima passata non li riconta.
 > ed è esattamente quello che la passata ha toccato: quando un censimento precedente dà un
 > numero, ri-eseguirlo è la verifica più economica che esista — se la passata ne avesse
 > toccati 158 o 163, il residuo sarebbe stato la domanda da porre.
+
+---
+
+## Il cancello visivo di `conti`, eseguito (28/08) — due difetti, zero pixel
+
+`conti` era l'ultima delle tre pagine di questo diario a non aver mai avuto il proprio
+cancello visivo: aveva ricevuto i tre fix di `carte` (condivide i blocchi) ed era rimasta
+fra le riaperte, perché *ereditare un gate non è eseguirlo*. Eseguito alle quattro bande.
+
+**Blocchi 8×8: 14,46 / 10,53 / 9,50 / 7,56 % → 14,45 / 10,44 / 9,49 / 7,50 %.** Cancello
+delle 200 altezze **identico alla cifra** dopo tutti e due gli interventi — 167 922,6424 ·
+130 124,0096 · 129 016,3335 · 128 527,4197 = **555 590,4052**, `ok: true`, zero stantie,
+zero sbordi, e le righe di `conti` e `carte` uguali al baseline committato.
+
+### 1. Gli importi positivi erano neri
+
+Il kit dà `.text-success` — `color: #006d36 !important` (`core.css:428`) — al `<p>`
+dell'importo delle sole righe **in accredito**: `+1.680,35€` e `+24,03€` su `conti`,
+altrettante su `carte`. In Figma tutti e 40 gli importi delle due pagine erano
+`#1A1C1E`, **legati** a `color/text/default`.
+
+Creata **`utility/text/success`** (`Semantic`, alias di `color/green/40`) e legati i **16**
+nodi positivi (2 per banda × 8 bande). Dopo: positivi `#006D36` ×16, negativi `#1A1C1E` ×24,
+tutti legati, zero anomali; e il campionamento del PNG dà `(0,109,54)` su entrambi i lati.
+
+> **Non riusa `color/feedback/label/success`**, che ha lo stesso identico valore (alias dello
+> stesso `color/green/40`) ma un'altra ancora: quel token descrive «un messaggio o campo in
+> stato di feedback», e `.text-success` è una **utility di testo**. Due ancore diverse che
+> convergono sullo stesso numero restano due token — la ragione già scritta per
+> `utility/border/color` e per `component/header/slim/label`.
+
+> **E il difetto era anche su `carte`, che avevo dichiarato chiusa col cancello visivo poche
+> ore prima.** Gli importi sono allineati a destra, in colonna stretta, e a scala ridotta il
+> verde e il nero si distinguono male: l'ho visto solo affiancando `conti` a **scala 1** e
+> campionando i pixel. *Un cancello visivo eseguito non è un cancello visivo che ha guardato
+> tutto* — e la prova che discrimina non è l'occhio, è `Counter` sui pixel della regione.
+
+### 2. L'etichetta «Preventivo luce e gas» non aveva il ritorno a capo del kit
+
+Il kit scrive `Preventivo<br>luce e gas` — un a capo **autorato**, unico fra le dieci
+etichette del carosello «Operazioni veloci», e presente su **tre pagine** (`conti`, `carte`,
+`myposte-index`). In Figma `carte` e `myposte-index` lo avevano già (`"Preventivo\nluce e
+gas"`); **`conti` no**, su tutte e quattro le bande, e rendeva «Preventivo luce / e gas».
+
+Corretto sui quattro nodi: **altezza 40 e larghezza invariate su tutti e quattro** — la
+scatola è la stessa perché in entrambi i casi il testo sta su due righe, ed è la ragione per
+cui nessuna misura poteva vederlo.
+
+> **L'incoerenza fra le tre consumatrici lo nomina senza il kit**: otto etichette su dodici
+> portavano l'a capo e quattro no, ed erano tutte e quattro della stessa pagina.
+
+### Le due guardie di forma
+
+Lato kit `conti` rende **2 `<img>` e 6 blocchi `main > .content` costanti** alle quattro
+bande: la guardia passa. Lato Figma i blocchi sono **13 costanti**, e le immagini
+**8 · 10 · 12 · 12** — varianza **attesa**, e scomposta: quattro riempimenti costanti
+(`bg-pattern-boxrack-01`, `bg-conti`, `payments-bp`, `payments-mastercard`) più le icone
+delle operazioni veloci, **4 · 6 · 8 · 8**, cioè esattamente quante ne mostra il carosello
+per banda. Nel kit quelle icone sono `background-image` inline sullo `.keybtn-wrap`, quindi
+non entrano nel conteggio degli `<img>` — è il limite già dichiarato della guardia (b),
+lo stesso caso di `profilo`.
+
+### Il residuo
+
+**−0,5156 identico alle quattro bande** (kit 3587,4063 · 2680,7656 · 2289,7656 · 2259,7656
+contro 3586,8901 · 2680,25 · 2289,25 · 2259,25): è il residuo **già dichiarato** del
+`pagination-wrap` — `22,857 + 12 = 34,857` che il kit rende 34,84 e Figma 35, perché la
+scatola di un TEXT si arrotonda a intero. Stessa famiglia del residuo di `carte` (Σ 2,00),
+e la scelta di tenerlo nel componente invece che nel wrap è argomentata sopra.
+
+### Passo 0
+
+56 radici aperte sul file, tutte del 2024-2025 tranne le due del 27/08 già lavorate in
+questa sessione (`check posizionamento dots` — chiusa, 78 nodi su 78 in regola — e
+`colore icona`, i cui due difetti veri erano su `cerca-risultati`). Nessuna nuova su `conti`.

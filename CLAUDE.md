@@ -11310,7 +11310,55 @@ identiche alla cifra dopo ognuna delle tre correzioni** (555 590,4052). Dettagli
 > *La cascata degli asset si percorre per consumatore, non per asset* — e il conto atteso
 > (177 − 17 = 160) è stato anche la guardia: un residuo diverso sarebbe stato la domanda.
 
-> **`carte` esce dalle `✅⚠` e `conti` no, benché abbia ricevuto le stesse tre correzioni**:
+> **`carte` si chiude e `conti` no, benché abbia ricevuto le stesse tre correzioni**:
 > condivide i blocchi, quindi ha preso i fix, ma il suo cancello visivo non è stato eseguito.
 > *Ereditare un gate non è eseguirlo* — è la ragione per cui esiste la marca, e vale anche
-> quando le due pagine sono lo stesso markup a meno di tre blocchi.
+> quando le due pagine sono lo stesso markup a meno di tre blocchi. ⚠ E la marca non è la
+> stessa: `RIAPERTE_VISIVO` esce da `CHIUSE`, quindi rende **⬜ nella fascia «da fare»**,
+> mentre `✅⚠` è l'altro insieme (`SENZA_GATE`, che sono `landing`, `premium` e
+> `scheda-default`). Due trattamenti per due stati diversi, e vanno chiamati col loro nome.
+
+## Il verde che non si vede a scala ridotta (28/08, `conti` chiusa)
+
+`conti` era l'ultima riaperta per il solo cancello visivo. Eseguito: blocchi 8×8
+**14,46 / 10,53 / 9,50 / 7,56 % → 14,45 / 10,44 / 9,49 / 7,50 %**, e le **200 altezze
+identiche alla cifra** (555 590,4052, quattro parti confrontate col baseline committato).
+Trentesima schermata chiusa col gate eseguito. Dettaglio in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+**Fatto del kit da non ri-derivare**: `.text-success` è `color: #006d36 !important`
+(`core.css:428`) e sta sull'importo delle sole righe **in accredito** — 5 occorrenze in tutto
+il kit (`conti` ×2, `carte` ×2, più una nella vetrina). Le due sorelle nel CSS,
+`.text-evidence` (`:432`) e `.text-error` (`:436`), sono **CSS morto**: zero occorrenze nel
+markup delle 50 pagine.
+
+> **Un colore sbagliato su un testo allineato a destra in colonna stretta non si vede a scala
+> ridotta, e infatti l'avevo mancato il giorno prima su `carte`, che avevo dichiarato chiusa
+> col cancello visivo.** I 40 importi delle due pagine erano tutti `#1A1C1E`, **legati** —
+> quindi invisibili a ogni censimento sui letterali e a ogni censimento sui legami, perché il
+> legame c'era ed era ben formato. Lo trova solo il confronto a **scala 1** più il
+> campionamento dei pixel della regione: `(0,109,54)` contro `(26,28,30)`. *Un cancello
+> visivo eseguito non è un cancello visivo che ha guardato tutto* — e la prova che discrimina
+> non è l'occhio, è il `Counter` sui pixel.
+
+> **Creata `utility/text/success` invece di riusare `color/feedback/label/success`**, che ha
+> lo stesso identico valore (alias dello stesso `color/green/40`) e un'altra ancora: quello
+> descrive «un messaggio o campo in stato di feedback», `.text-success` è una **utility di
+> testo**. Quarta applicazione della regola — dopo `utility/border/color`,
+> `component/header/slim/label` e `typography/heading/weight/h4`: *due ancore diverse che
+> convergono sullo stesso numero restano due token.*
+
+> **Un `<br>` autorato nel markup è contenuto, e l'incoerenza fra le consumatrici lo nomina
+> senza il kit.** `Preventivo<br>luce e gas` è l'unica delle dieci etichette del carosello
+> «Operazioni veloci» a portare un a capo, su tre pagine; in Figma otto nodi su dodici lo
+> avevano e quattro no — **tutti e quattro della stessa pagina**. Corretto: altezza 40 e
+> larghezza invariate su tutte e quattro le bande, perché il testo sta su due righe in
+> entrambi i casi. È esattamente la classe che nessuna misura può vedere.
+
+> **La guardia (b) sul numero di immagini varia in Figma e non nel kit, ed è ATTESO qui.**
+> Kit: **2 `<img>` e 6 blocchi `main > .content` costanti** alle quattro bande (e il
+> censimento su tutte e 50 le pagine dice «0 in cui il kit stesso varia»). Figma: blocchi 13
+> costanti, immagini **8 · 10 · 12 · 12** — scomposte, sono quattro riempimenti costanti più
+> le icone delle operazioni veloci, **4 · 6 · 8 · 8**, cioè quante ne mostra il carosello per
+> banda. Nel kit quelle icone sono `background-image` inline sullo `.keybtn-wrap`: è il
+> limite già dichiarato della guardia, lo stesso caso di `profilo`.

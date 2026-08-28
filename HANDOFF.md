@@ -1,5 +1,48 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (sesto giro) — `conti` chiusa, e il verde che il gate del giorno prima non aveva visto
+
+`conti` era l'ultima riaperta per il **solo** cancello visivo: aveva i tre fix di `carte`
+(condivide i blocchi) e non il gate. Eseguito alle quattro bande, ha trovato due difetti —
+e uno era anche su `carte`, che avevo dichiarato chiusa poche ore prima. Diario in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+| difetto | dove | n |
+|---|---|---|
+| gli **importi in accredito neri**: il kit dà `.text-success` = `#006d36` (`core.css:428`) al `<p>` delle sole righe positive, in Figma tutti e 40 gli importi erano `#1A1C1E` **legati** a `color/text/default` | `conti` **e `carte`**, 8 bande | **16** |
+| l'etichetta «Preventivo luce e gas» senza il **`<br>` autorato** del kit: `carte` e `myposte-index` lo avevano, `conti` no | `conti` × 4 bande | 4 |
+
+Creata **`utility/text/success`** (`Semantic`, alias di `color/green/40`). Blocchi 8×8
+**14,46 / 10,53 / 9,50 / 7,56 % → 14,45 / 10,44 / 9,49 / 7,50 %**; **200 altezze identiche
+alla cifra** — 167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = **555.590,4052**,
+`ok: true`, zero stantie, zero sbordi, righe di `conti`/`carte` uguali al baseline committato.
+
+Guardie di forma: il kit passa **50 su 50** (`0 pagine in cui il kit stesso varia`), e su
+`conti` dà **2 `<img>` e 6 blocchi costanti**. Lato Figma i blocchi sono 13 costanti e le
+immagini **8 · 10 · 12 · 12** — varianza attesa e scomposta (le icone del carosello, che nel
+kit sono `background-image`).
+
+Residuo dichiarato: **−0,5156 uguale alle quattro bande**, cioè il debito del
+`pagination-wrap` già argomentato (la scatola di un TEXT si arrotonda a intero). Stessa
+famiglia di `carte`.
+
+**Tavola STATO rigenerata**: **28 chiuse verificate · 3 gate da rivalidare · 18 da fare · 1
+tagliata**, quattro colonne a 1484, margini `[80, 80, 80, 80]`, verificata con lo screenshot.
+
+### Il prossimo lavoro
+
+1. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con
+   la ragione (v. quarto giro, più sotto).
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 18 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `form-01`, `vol-01`,
+   poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (quinto giro) — `carte` chiusa col cancello visivo, e tre difetti a zero pixel
 
 `carte` stava fra le **`✅⚠`**: chiusa sui numeri (Σ 2,00) col cancello visivo **ereditato** da
@@ -20,8 +63,9 @@ alla cifra** dopo ognuna delle tre correzioni (167.922,6424 · 130.124,0096 · 1
 **Chiude il censimento aperto il 27/08**: 177 nodi con un'equivalente dichiarata nel nome, 17
 chiusi su `brand` e 160 qui — e il conto atteso è stato anche la guardia.
 
-⚠ **`conti` resta `✅⚠`**, benché abbia ricevuto le stesse tre correzioni (condivide i blocchi):
-il suo cancello visivo non è stato eseguito, e *ereditare un gate non è eseguirlo*.
+⚠ **`conti` resta aperta**, benché abbia ricevuto le stesse tre correzioni (condivide i blocchi):
+il suo cancello visivo non è stato eseguito, e *ereditare un gate non è eseguirlo*. (Rende **⬜**,
+non `✅⚠`: `RIAPERTE_VISIVO` esce da `CHIUSE`, mentre `✅⚠` è l'insieme `SENZA_GATE`.)
 
 **Tavola STATO rigenerata** da `tools/gate/tavola_stato.py`: **27 chiuse verificate · 3 gate da
 rivalidare · 19 da fare · 1 tagliata**. Le quattro colonne sono alte **1484** tutte e quattro —
