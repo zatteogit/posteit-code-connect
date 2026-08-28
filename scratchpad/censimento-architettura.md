@@ -90,12 +90,36 @@ Nessuna variante differisce per struttura: `link/lever`, `wizard/default`,
 > l'unico portatore possibile. È una misura di **coerenza** — e come tale dice che quei
 > 23 set sono modellati bene.
 
-## 5. Due domande enumerate come esiti — `Card/bg/default`
+## 5. Due domande enumerate come esiti — `Card/bg/default` · **misurato e NON da fare (28/08)**
 
-L'asse `breakpoint` ha **sei** valori: `xs · sm · md · md-col-8 · lg · lg-col-8`. Non è un
-asse di breakpoint: sono **due domande indipendenti** (banda × larghezza di colonna)
-enumerate come esiti. La forma canonica è `breakpoint` (4) × un secondo asse o booleano.
-12 varianti oggi, 8 dopo la fattorizzazione.
+L'asse `breakpoint` ha **sei** valori: `xs · sm · md · md-col-8 · lg · lg-col-8`. La lettura
+di forma è giusta — sono **due domande indipendenti**, banda × larghezza di colonna — ma la
+conclusione «12 varianti oggi, 8 dopo la fattorizzazione» è **sbagliata**, e provarla è
+costato 24 pixel su una schermata chiusa.
+
+**Che cosa dice la misura.** I due valori in più sembrano differire dalle sorelle per il solo
+morsetto di radice: `maxWidth` legato a `tech/grid/width/content/col-8` (487·472·619·752)
+invece che a `tech/container/inner-max-width` (743·720·940·1140) — e su tutti e quattro i
+consumatori vivi quel morsetto **non morde**. Il censimento dei consumatori lo confermava:
+quattro istanze in tutto il file, tutte su `home`, tutte `FIXED` e page-authored, nessuna
+istanza dei `-col-8` su nessuna page di libreria. Le cinque famiglie sorelle `bg/*` portano
+tutte il morsetto standard a quattro bande: `bg/default` era l'unica con due valori in più,
+cioè un'incoerenza fra fratelli che non chiede il kit.
+
+**Eppure il collasso perde 24px.** Scambiate le due istanze di `home` da `-col-8` alle
+sorelle piane, a md la card è passata da **184 a 160** — e il kit dà 184 (DOM su `home` a
+1024: card 538,33×184, `.panel-body` **96**; a 1334: 655×160, `.panel-body` **72**). La
+causa: a divergere non è solo il morsetto, è la **larghezza interna** — `card-content` modella
+la `col-sm-9` della riga (`(riga+24)·0,75−24`), quindi la larghezza della variante decide dove
+la lista va a capo. Ripristinato; cancello identico alla cifra su tutte e quattro le parti.
+
+**Che cosa i due valori significano.** Nel kit `.panel-cards-bg` **non ha larghezza propria**
+(`core.css:9299-9303`: solo background e `min-height: 166`): gliela dà la colonna Bootstrap del
+contesto. `-col-8` nomina il caso della vetrina (`ui-elements-cards.shtml:1003`,
+`col-sm-12 col-md-8`); ⚠ `home` sta invece in `col-xs-12 col-md-7` (`home.shtml:99`) e usa il
+valore `-col-8` come geometria di partenza, ridimensionando poi a 538,33 / 655. Il nome dice
+**una** delle colonne che il kit usa, non l'unica — ed è questa, non la ridondanza, la voce che
+resta aperta. La misura e l'avvertimento stanno ora nella descrizione del set.
 
 ## 6. Naming — `default` è insieme famiglia e valore
 

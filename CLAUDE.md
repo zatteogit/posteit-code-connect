@@ -10851,3 +10851,58 @@ quella opposta — già eseguita il giorno prima.
 > coerente con la spiegazione sbagliata, ed è questo che l'ha tenuta in piedi: *una lista di
 > lavori scritta su un conteggio va ri-misurata prima di eseguirla*, quinta volta in questo
 > file.
+
+## Il diff che esclude la larghezza assolve due varianti che differiscono solo per quella (28/08)
+
+Provata e **revocata** la voce §5 del censimento architetturale: collassare i due valori in
+più dell'asse `breakpoint` di `Card/bg/default` (`md-col-8`, `lg-col-8`) da 12 a 8 varianti.
+Dettaglio in [`scratchpad/censimento-architettura.md`](scratchpad/censimento-architettura.md) §5.
+
+Tutto puntava al collasso, e cinque misure indipendenti dicevano di sì: le cinque famiglie
+sorelle `bg/*` portano **tutte** il morsetto standard a quattro bande e `bg/default` era
+l'unica con due valori in più (incoerenza fra fratelli, che non chiede il kit); i due valori
+differiscono per il solo `maxWidth` legato — `tech/grid/width/content/col-8` invece di
+`tech/container/inner-max-width`; quel morsetto **non morde** su nessuno dei quattro
+consumatori vivi; l'asse è **incompleto** (esiste a md e lg, non a xs e sm, mentre la
+variabile porta tutte e quattro le bande); e le quattro varianti `-col-8` hanno **zero
+istanze** su tutte le page di libreria.
+
+**Ed era sbagliato.** Scambiate le due istanze di `home`, a md la card è passata da 184 a
+**160**, e il kit dà 184. A divergere non era solo il morsetto: era la **larghezza interna** —
+`card-content` modella la `col-sm-9` della riga (`(riga+24)·0,75−24`), quindi la larghezza
+della variante decide **dove la lista va a capo**. Ripristinato al pixel, cancello identico
+alla cifra su tutte e quattro le parti.
+
+> **Escludere una proprietà dal confronto è cieco solo in un regime — e qui il regime era
+> l'unico che contava.** Il diff strutturale girava su 31 campi, scendeva fino alle foglie e
+> rispondeva «identiche, escluse la sola larghezza»: la larghezza era l'unica differenza, e
+> non nel senso innocuo di «quanto è grande la tela della variante» ma in quello di «quanto è
+> larga la colonna interna». La regola era già scritta il 06/08 sui pallini di carosello — *la
+> firma teneva fuori la scatola con una ragione giusta per una card e falsa per un pallino,
+> dove la scatola È il rendering* — e l'ho ripetuta tale e quale.
+
+> **Un morsetto che non morde non prova che la variante che lo porta sia ridondante.** Il
+> predicato «morde?» ordina bene il lavoro sui morsetti (28/08, page Card) e **non risponde
+> alla domanda se la variante serva**: qui il morsetto era davvero inerte e la variante no.
+> Due predicati diversi, e il primo somiglia abbastanza al secondo da sostituirlo per sbaglio.
+
+> **La prova che nessuna lettura del file poteva dare l'ha data il kit.** `.panel-cards-bg` non
+> dichiara nessuna larghezza (`core.css:9299-9303`: solo background e `min-height: 166`),
+> quindi gliela dà la colonna Bootstrap del **contesto**: `-col-8` nomina il caso della
+> vetrina (`ui-elements-cards.shtml:1003`, `col-sm-12 col-md-8`), mentre `home` sta in
+> `col-md-7` e riusa quel valore ridimensionando. *Quando un componente non ha una larghezza
+> propria nel kit, ogni variante che ne porta una sta modellando il consumatore — e non è per
+> questo eliminabile: è l'unica forma esprimibile, perché Figma non sa fare proporzioni.* È la
+> stessa conclusione già raggiunta per le righe di tabella.
+
+> ⚠ **`setProperties` che cambia il valore di un asse VARIANT resetta la larghezza
+> dell'istanza a quella della variante d'arrivo** — anche su un'istanza `FIXED` autorata di
+> pagina, dove `resize` funziona benissimo. Si aggiunge alle trappole già note su
+> `setProperties` (azzera le property di testo se scritte nella stessa chiamata, svuota lo
+> SLOT se la variante d'arrivo ne ha uno diverso). Dopo ogni scambio la larghezza va riscritta
+> e riletta in **chiamata pulita**.
+
+> **E un round-trip completo è la sola cosa che rende reversibile un esperimento distruttivo.**
+> Lo stato di partenza — variante *e* larghezza, catturate prima di scrivere — è ciò che ha
+> permesso di tornare a `538,33×184` e `655×160` esatti. *«Stampa lo stato di partenza» non è
+> igiene, è l'undo*, e questa volta era stato fatto.
