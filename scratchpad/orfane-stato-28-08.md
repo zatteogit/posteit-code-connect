@@ -268,3 +268,46 @@ orizzontale al gemello nuovo **`…/boxed/padding-x`** (4 costante). Poi le 24 i
 > `12415:*`). Le 12 di `gamma` hanno un percorso **ancora più lungo** e si scrivono benissimo:
 > stanno nello SLOT `Corpo` di `Card/detailed/bg`, cioè sono contenuto autorato. *Il percorso
 > non dice chi possiede il nodo.*
+
+## Le altre due aperte, chiuse (28/08)
+
+**`has border` cancellata.** La property era orfana su tutte e nove le varianti di
+`.building-blocks/advantage-detail-spec/contenitore` (46 riferimenti letti, nessuno suo) con
+`defaultValue: true`: cablarla avrebbe acceso un filetto su ogni istanza. E non serviva —
+la presenza è **già portata bene**, con un override di `visible` per istanza sopra il token
+`component/card/detailed/advantage-has-border-left`.
+
+> **Il modello era già corretto per consumatore, e a dirlo è stata l'incoerenza APPARENTE.**
+> Su `gamma — sm` tre filetti sono accesi e tre spenti: sembra un difetto, ed è invece
+> esattamente il kit — le sei occorrenze si dividono in tre `border-sm-left` (da 768) e tre
+> `border-md-left` (da 992). A md sono sei su sei. `cerca-risultati` è `false·false·true·true`
+> (`border-md-left`), e `a01`, `b01`, `vol-01` sono spente ovunque, perché il loro markup non
+> ha nessuna utility di bordo.
+
+Censimento kit delle 18 occorrenze di `.advantage-detail-spec` (escluse le 18 `-boxed`, che
+sono un altro set): **11 hanno un filetto SINISTRO** — 8 `border-md-left`, 3 `border-sm-left` —
+**4 hanno un filetto INFERIORE** (`border-xs-bottom border-sm-bottom`) e **3 non ne hanno
+nessuno**. Quindi il token, che dice `false·true·true·true`, descrive **una sola** delle tre
+bande in uso; a salvare il modello è l'override per istanza, che è il carrier giusto perché il
+bordo è una **utility del consumatore**, non una proprietà del componente.
+
+> **Un secondo riferimento alla STESSA property non è un doppio portatore.** Otto varianti su
+> nove referenziano `has regular price` sia sul wrapper `discount-info` sia sul TEXT `Discount`;
+> la nona solo sul wrapper. Sembra la firma già pagata su `Icon Type`, e non lo è: un genitore
+> spento nasconde già il figlio, quindi il secondo riferimento è ridondante e concorde, non in
+> conflitto. Lasciato — e scritto qui, perché il rilevatore lo riproporrà.
+
+**`content-filter-slider`: il legame mancava a xs perché il valore era falso.** Il token
+`component/cerca/filter/slider-width` diceva **743** a xs — il tetto della banda, non una
+larghezza — e il nodo era `FIXED 277`. Il kit lì dà `width: calc(100% − 8.5625rem) !important`
+(`cerca.css:110-112`), cioè **fluido**: 277 è il valore *a 414* e a nessun'altra larghezza.
+Portato a `FILL` col `paddingRight: 7` sul contenitore (i 137 della formula meno i 130 del
+bordo sinistro della pista), e il valore xs del token messo a **0** con la ragione scritta,
+così nessuno lo lega per sbaglio. Resa: 277 · 515 · 680 · 850, il kit al pixel.
+
+> **È la stessa classe del `FIXED` che coincide col kit già chiusa il 27/08**: un numero
+> giusto ottenuto congelando una quantità che il kit calcola. Il rilevatore non è la misura —
+> che torna — ma la domanda «che cosa direbbe questa proprietà se la larghezza cambiasse?».
+
+**Cancello: 200 su 200, quattro parti identiche alla cifra** (167.922,6424 · 130.124,0096 ·
+129.016,3335 · 128.567,4197 = 555.630,4052), zero stantie e zero sbordi.
