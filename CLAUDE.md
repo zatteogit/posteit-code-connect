@@ -11399,3 +11399,32 @@ alla cifra** dopo ognuno dei tre interventi. Dettaglio in
 il campo in errore portava `has-trailing-icon: true` con `Icon Type` al **default del set**
 (`062a-my-location-m`), dove il kit l'icona ce l'ha **dentro la label** e in coda non ha
 niente.
+
+## Il segnaposto che aveva una sorgente (28/08, `vol-01` chiusa)
+
+Trentesima schermata col gate eseguito. Blocchi 8×8 **12,50 / 8,85 / 7,13 / 5,71 % → 12,37 /
+8,74 / 6,93 / 5,58 %**, **200 altezze identiche alla cifra**. Un difetto solo, e di colore.
+Dettaglio in [`scratchpad/schermata-vol-01.md`](scratchpad/schermata-vol-01.md).
+
+**Fatto del kit da non ri-derivare**: `img.cart-promoimg` (`vol-01.shtml:97`) punta a
+`cart-promo@2x.png`, un PNG **320×320** che contiene un **disco pieno `#D8D8D8`** su fondo
+trasparente — il segnaposto **del kit**, senza artwork. Reso **100×100 a xs·sm e 160×160 a
+md·lg**.
+
+> **Il nome del nodo dichiarava un buco che si poteva chiudere.** Le sei ellissi di
+> `abstract/vol` si chiamavano «segnaposto — cart-promo.png (asset di pagina, **non in
+> library**)» e dipingevano `#E2E2E6`, cioè il grigio di *Figma*: geometria giusta al pixel,
+> colore sbagliato di dieci livelli. «Non in library» era vero e incompleto — l'asset esiste
+> nel kit, e la **cascata** dice che quando non è in library né in catalogo lo si mette in
+> catalogo. *Il vocabolario del segnaposto va usato per ciò che non ha una sorgente, non per
+> ciò che nessuno è ancora andato a prendere.*
+
+> **La sesta ellisse si chiamava `Ellipse 6`.** Cinque nodi su sei portavano «segnaposto —
+> cart-promo»; il sesto — variante `breakpoint=sm, accordion=open` — aveva il **nome di
+> default di Figma**, stessa misura e stesso `#E2E2E6`. L'ha trovato il confronto **struttura
+> contro struttura fra le sei varianti del set**, non un altro `grep`. *Un censimento per
+> nome non trova gli stessi oggetti neppure dentro un solo component set* — quarta volta, e
+> la prima dentro un perimetro così piccolo.
+
+⚠ I conteggi della page `Asset` si rigenerano dai nodi e sono stati aggiornati:
+«Illustrazioni, mappe e UI» **49 schede**, intestazione **153**.

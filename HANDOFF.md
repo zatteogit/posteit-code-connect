@@ -1,5 +1,50 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (ottavo giro) — `vol-01` chiusa, e il segnaposto che aveva una sorgente
+
+Trentesima schermata col cancello visivo **eseguito**. Blocchi 8×8
+**12,50 / 8,85 / 7,13 / 5,71 % → 12,37 / 8,74 / 6,93 / 5,58 %**, **200 altezze identiche alla
+cifra** (555.590,4052). Un difetto solo, e di colore. Diario in
+[`scratchpad/schermata-vol-01.md`](scratchpad/schermata-vol-01.md).
+
+Il disco promo del carrello era **`#E2E2E6`** — il grigio di *Figma* — dove il kit rende
+**`#D8D8D8`**: `cart-promo@2x.png` è un PNG 320×320 che contiene un disco pieno senza
+artwork, cioè il segnaposto **del kit**. Geometria giusta al pixel (100×100 a xs·sm,
+160×160 a md·lg), colore sbagliato di dieci livelli.
+
+Chiuso col **terzo gradino della cascata degli asset**: `cart-promo` aggiunto alla page
+`Asset` (scheda nella convenzione, COMPONENT 160×160 con fill IMAGE `FIT`) e le **sei**
+ellissi di `abstract/vol` sostituite con l'istanza.
+
+> **Il nome del nodo dichiarava un buco che si poteva chiudere**: «non in library» era vero e
+> incompleto. *Il vocabolario del segnaposto va usato per ciò che non ha una sorgente, non
+> per ciò che nessuno è ancora andato a prendere.*
+
+> **La sesta ellisse si chiamava `Ellipse 6`** — il nome di default di Figma — e il
+> censimento per nome non la vedeva: cinque su sei portavano «segnaposto — cart-promo».
+> L'ha trovata il confronto **struttura contro struttura fra le sei varianti del set**.
+
+⚠ Conteggi della page `Asset` rigenerati dai nodi: «Illustrazioni, mappe e UI» **49 schede**,
+intestazione **153**.
+
+**Tavola STATO**: **30 chiuse verificate · 3 gate da rivalidare · 16 da fare · 1 tagliata**,
+quattro colonne a 1484, margini `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+2. **Le 16 `⬜`**, per grappolo: in testa `appuntamenti-home` e `bacheca-messaggio`, poi la
+   fascia concept (`a01`–`a06`, `b01`–`b05`), `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (settimo giro) — `form-01` chiusa, e i due padding scambiati che non muovono un pixel
 
 `form-01` era a **Σ 0** dai numeri e riaperta per il solo cancello visivo. Eseguito alle

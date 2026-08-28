@@ -239,7 +239,7 @@ RIAPERTE_VISIVO = {
     'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
     'bacheca-messaggio',
-    'hub-scheda', 'vol-01',
+    'hub-scheda',
 }
 # `carte` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
 # bande (blocchi 8x8 10,76 / 8,94 / 8,42 / 6,94 %, affiancamento a scala 1 su xs e lg).
@@ -267,6 +267,15 @@ RIAPERTE_VISIVO = {
 # lasciavano il blocco 8px piu' in basso col totale esatto. L'ha nominato lo scostamento:
 # `dy=+8` su tre regioni, col raggio della ricerca da allargare a 14 per vederlo.
 # 200 altezze identiche alla cifra.
+# `vol-01` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
+# bande (blocchi 8x8 12,50 / 8,85 / 7,13 / 5,71 % -> 12,37 / 8,74 / 6,93 / 5,58 %). Un
+# difetto solo, e di colore: il disco promo del carrello era `#E2E2E6` (il grigio di
+# Figma) dove il kit rende `#D8D8D8` — il PNG `cart-promo@2x` e' un disco pieno senza
+# artwork, cioe' il segnaposto DEL KIT. Chiuso col terzo gradino della cascata: asset
+# aggiunto alla page `Asset` e sei ellissi sostituite con l'istanza. ⚠ La sesta si
+# chiamava `Ellipse 6` e il censimento per nome non la vedeva: l'ha trovata il confronto
+# struttura-contro-struttura fra le sei varianti del set.
+# 200 altezze identiche alla cifra (555.590,4052).
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`

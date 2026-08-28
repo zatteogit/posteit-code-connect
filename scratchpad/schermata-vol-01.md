@@ -893,3 +893,55 @@ key `5cfeb218…`) e verificata `remote: true` prima di scriverla; il chiuso res
   alza la label senza mostrare un valore è `content=placeholder`, con placeholder vuoto.
 
 **Gate finale: `12,61 / 8,80 / 7,49 / 6,00 %`**, altezze 2295 · 1671 · 1713 · 1713.
+
+---
+
+## Il cancello visivo di `vol-01`, eseguito (28/08) — un asset, sei varianti, zero pixel
+
+`vol-01` era chiusa sui numeri dal 13/08 (Σ 3,63, residuo argomentato) e riaperta per il solo
+cancello visivo. Eseguito alle quattro bande: blocchi 8×8
+**12,50 / 8,85 / 7,13 / 5,71 % → 12,37 / 8,74 / 6,93 / 5,58 %**, con le **200 altezze identiche
+alla cifra** (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 = **555 590,4052**).
+
+**Passo 0**: nessun commento aperto su questa schermata (le sole due radici ancorate a «Pagine
+di esempio» sono quelle del 27/08, già lavorate).
+
+### Il difetto: il disco promo era il grigio SBAGLIATO
+
+L'hero del carrello ha `<img class="cart-promoimg" src=".../cart-promo.png" srcset=".../cart-promo@2x.png 2x">`
+(`vol-01.shtml:97`). L'asset è un PNG **320×320** che contiene un disco pieno **`#D8D8D8`** su
+fondo trasparente — cioè il segnaposto **del kit**, senza artwork. Reso: **100×100 a xs·sm e
+160×160 a md·lg**, misurato dal DOM.
+
+In Figma erano sei ELLISSI/VECTOR `#E2E2E6`, cioè il grigio di **Figma**, col nome
+«segnaposto — cart-promo.png (asset di pagina, non in library)». Geometria giusta al pixel
+(posizione e misura combaciano), **colore sbagliato di dieci livelli**.
+
+Chiuso col **terzo gradino della cascata degli asset**: `cart-promo` non è in library e non
+era nella page `Asset` → **aggiunto alla page `Asset`** (scheda clonata dalla convenzione,
+COMPONENT 160×160 con fill IMAGE `FIT`, didascalia col reso e la misura nativa), e le sei
+ellissi sostituite da istanze. Dopo: `(216,216,216)` su tutti e due i lati.
+
+> **Il nome del nodo dichiarava un buco che si poteva chiudere.** «non in library» era vero e
+> incompleto: l'asset **esiste nel kit**, e la cascata dice che quando non è in library e non
+> è in catalogo lo si mette in catalogo. Il vocabolario del segnaposto va usato per ciò che
+> non ha una sorgente, non per ciò che nessuno è ancora andato a prendere.
+
+> **La sesta ellisse si chiamava `Ellipse 6`, e il censimento per nome non la vedeva.** Cinque
+> nodi su sei portavano «segnaposto — cart-promo»; il sesto — nella variante
+> `breakpoint=sm, accordion=open` — aveva il **nome di default di Figma**, stessa misura e
+> stesso `#E2E2E6`. L'ha trovato il confronto **struttura contro struttura** fra le sei
+> varianti del set, non un altro giro di `grep`. *Un censimento per nome non trova gli stessi
+> oggetti neppure dentro un solo component set.*
+
+⚠ Aggiornati i conteggi della page `Asset`, che si rigenerano dai nodi: la sezione
+«Illustrazioni, mappe e UI» passa a **49 schede** e l'intestazione a **153**.
+
+### Che cosa resta acceso, e perché non è un difetto
+
+Le regioni in testa al diff minimizzano tutte a `dx`/`dy` fra −1 e +1 con diff 1÷17 — cioè
+antialiasing sub-pixel su una pagina stretta — tranne quella del marchio «Crescere
+sostenibili» del piede, dove nessuno scostamento aiuta: è il grigio **deliberato**.
+
+Guardie di forma: kit **2 `<img>` e 3 blocchi costanti** alle quattro bande, Figma **1 immagine
+e 6 blocchi costanti**. Nessuno dei due varia.
