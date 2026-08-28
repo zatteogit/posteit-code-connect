@@ -59,3 +59,46 @@ nuovo, e il morsetto smette di essere giusto per coincidenza a una banda sola.
 dentro una riga alta 36. Un `FILL` verticale prende l'altezza dal genitore, quindi dichiarare
 anche un tetto è contraddittorio — e il tetto vinceva. Tolto: la scatola passa a 36, cioè
 all'altezza della riga, e le 200 altezze non si muovono (un testo `FILL` non guida la riga).
+
+## Il giro esteso alle altre nove page (28/08)
+
+Le due classi meccaniche generalizzano, e la ragione sta nel kit: in tutto `core.css` ci sono
+**64 `max-width`** e **quasi tutte sono su immagini** (`picture img`, `.cart-promoimg`,
+`.picture-offset img`). Sui TEXT ce ne sono **due sole** — lo `span[data-trim]` del breadcrumb
+e `.ctrl-form-group label` — quindi «un `maxWidth` su un TEXT è un residuo d'autorazione» vale
+per l'intero file, non per la sola page Card.
+
+Applicato a tutte le page di libreria: **24 `maxWidth` da TEXT** (tutti su Section) e **12
+morsetti ridondanti su nodi `FIXED`** (Foundations 8, Section 4). Cancello a delta zero.
+
+> **Quattro TEXT hanno cambiato altezza e il cancello non si è mosso, ed è la stessa cosa.**
+> Le `breakpoint=xs` di `.building-blocks/campaign-slide` avevano `maxWidth: 590` dentro un
+> genitore da 709: tolto il tetto, `p` passa da 56 a 28 e `p-small` da 40 a 20, cioè da due
+> righe a una. Sulle pagine però l'istanza è larga **390**, quindi il tetto era inerte lì e le
+> altezze non si muovono. *La main di una banda rende alla larghezza di riferimento della
+> banda, non a quella dei suoi consumatori: un morsetto può essere visibile sulla main e
+> inerte ovunque.*
+
+## Che cosa resta, e perché
+
+**72 morsetti letterali**, in quindici gruppi. Due sono stati chiusi legandoli:
+
+- **`component/pagination/item/min-width` = 32,8** (`min-width: 2.05rem`, `core.css:11476`,
+  col commento del kit «fix multiple number»: una voce a due cifre non dev'essere più larga di
+  una a una cifra). Legato alle 8 varianti di `.atom/pagination/{item,control}`.
+- **`component/box-frame/min-height` = 66** (`4.125rem`, `core.css:11198-11202`) — la stessa
+  misura della barra colorata `::before`, che rende il box quadrato quando il contenuto è
+  corto. ⚠ **Solo 2 varianti su 8 ce l'avevano**: l'incoerenza fra fratelli, di nuovo, e di
+  nuovo trovata legando. È inerte su tutte e otto (le altezze vanno da 66 a 154).
+
+Gli altri tredici gruppi si dividono in tre mucchi, e vanno misurati prima di toccarli:
+
+| mucchio | esempi | perché non ora |
+|---|---|---|
+| arredo della documentazione | Foundations `Description maxWidth=320` ×11, `minHeight=200` ×2 | non ha un'ancora nel kit **per costruzione**: è la colonna della tavola |
+| ragione già nel nome | i 5 `maxHeight` dei `line-clamp`, il `maxWidth 743` del segnaposto Card Picture | dichiarati |
+| **da misurare** | `text-area/text-area input minHeight=151.06` ×15, `box-message/default/small minHeight=53.6` ×4, `pill-showcase minHeight=270` ×6, `campaign-slide button-container maxWidth=448` ×8, `accordion/posteid-credentials panel minHeight=100` ×2, `hero-homepage maxWidth=818`, `abstract/registrazione-prelogin maxWidth=1199` | i **decimali** (151,06 · 53,6) sono la firma di una misura resa congelata, e i due **tetti di banda** (818, 1199) quella di un numero che non è una larghezza |
+
+> **Un valore con due decimali su una scala di 4 non è una misura del kit: è un render
+> congelato.** È lo stesso riconoscimento già pagato sul `paddingBottom: 16,84` di `carte`,
+> dove il decimale era il debito di un atomo parcheggiato un tier più su.
