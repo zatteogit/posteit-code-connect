@@ -22,6 +22,27 @@ ogni puntino **+8 esatti**, e la `y` risultante **combacia col kit su tutti e 14
 sbordi; somme **167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = 555.590,4052**,
 identiche alla cifra al baseline, con la p0 confrontata **riga per riga**.
 
+### E poi il rilievo dell'utente: i dots non erano finiti
+
+*«A me pare che qualche problemino coi dots ancora ci sia»* (screenshot con una selezione
+**1317 × 24**) e *«ma poi è ancorata in alto»*. Aveva ragione su tutti e due i punti, e nessuno
+dei due era fra le 14 istanze appena sistemate: **22 nodi in più**.
+
+| difetto | dove | n |
+|---|---|---|
+| `w 1317` in un genitore da 940, `x −188,5` | le due varianti `breakpoint=md` di `banner-campagna` (sulla MAIN) | 14 |
+| `w 1317` in un genitore da 940 | `scheda-default — md` | 1 |
+| vincolo `MIN` dove la regola è `MAX` | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
+
+> **Il mio censimento non li vedeva per il NOME**: cercava `^slick-dots`, e questi si chiamano
+> `.atoms/carousel-dots (11 pagine: …)`. Non ha fallito — ha risposto «35 nodi, tutti a posto».
+> Col predicato `/dots/i` sono **78**.
+
+Ora la classe si chiude con un invariante solo, lo **sbordo sotto il genitore**: **8** per i
+caroselli `slick-h-scroll`, **39** per la campagna (15 + 24). **78 nodi su 78** in regola,
+tutti `ABSOLUTE`, `x 0`, larghezza uguale al genitore, `STRETCH/MAX`. Cancello identico alla
+cifra.
+
 ### E, nello stesso giro, il clamp che c'era su una variante su quattro
 
 `.pattern/card/picture/mosaic` porta `.line-clamp-3` = `max-height` **72 · 72 · 72 · 81** — un

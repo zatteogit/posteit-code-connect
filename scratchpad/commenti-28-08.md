@@ -184,3 +184,46 @@ schermo sbordano dove non c'è. La correzione è a geometria invariata — paddi
 pista, `paddingTop −8` e `paddingBottom −15` alla riga — ma **cambia il render** (il ritaglio
 nasconde contenuto che oggi si vede), quindi va misurata prima la larghezza, che nelle sei è
 modellata in un terzo modo ancora (`0/12/0/12` su brand contro `8/18/15/18` su myposte).
+
+## 4-ter. «A me pare che qualche problemino coi dots ancora ci sia» (rilievo dell'utente, 28/08)
+
+Aveva ragione su tutti e due i punti che ha nominato — **«1317 × 24»** e **«è ancorata in
+alto»** — e nessuno dei due era fra le 14 istanze del §4-bis. Sono **22 nodi in più**, in due
+famiglie distinte, e il mio censimento non li aveva visti **per il nome**.
+
+| difetto | dove | n |
+|---|---|---|
+| `w 1317` in un genitore da **940**, `x −188,5` | le due varianti **`breakpoint=md`** di `banner-campagna` (main) | 14 istanze |
+| `w 1317` in un genitore da **940** | `scheda-default — md`, contenuto di pagina | 1 |
+| vincolo verticale **`MIN`** dove la regola è `MAX` | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
+| vincolo orizzontale `MIN` dove la larghezza è quella del genitore | gli stessi 8 | 8 |
+
+> **Il selettore per nome ha trovato oggetti diversi — quinta volta in questo file, e stavolta
+> l'ho commesso io mentre chiudevo un giro sullo stesso oggetto.** Il mio censimento cercava
+> `^slick-dots`; questi otto si chiamano **`.atoms/carousel-dots (11 pagine: 11 card…)`**, cioè
+> portano il nome del componente invece di quello dell'elemento del kit. Il predicato non ha
+> fallito: ha risposto «35 nodi, tutti a posto». Rifatto con `/dots/i` sono **78**, e i 43 in
+> più contengono tutti e otto i difetti.
+
+> **E l'incoerenza fra fratelli li nominava tutti senza il kit.** Sei varianti su otto di
+> `banner-campagna` hanno `x 0` e la larghezza del pannello, due no; `a02 — md` ha 940 e la
+> sua gemella `scheda-default — md` 1317. *Due gemelli che divergono su un numero sono il
+> rilevatore più economico che ci sia, e non chiede nessuna misura del kit.*
+
+> **Un difetto di sola larghezza e uno di solo vincolo sono invisibili ai tre cancelli
+> numerici insieme.** Le altezze non li vedono (i puntini sono `ABSOLUTE`), le fasce non li
+> vedono (non toccano i due bordi), e il diff a blocchi li annega. A nominarli è stato
+> qualcuno che **guardava il file**, con il numero della scatola sotto gli occhi.
+
+**Fatto**: le due varianti `md` della main portate a `x 0, w 940` (14 istanze seguono), gli
+otto di `a02`/`scheda-default` a `STRETCH/MAX` e quello di `scheda-default — md` a 940.
+
+**Verifica finale, con il predicato largo**: **78 nodi `dots` sulle 200 bande, zero fuori
+regola** — tutti `ABSOLUTE`, `x 0`, larghezza uguale al genitore, `STRETCH/MAX`. E i due
+invarianti di posa convivono puliti, misurati come sbordo sotto il genitore: **8** per i
+caroselli `slick-h-scroll` (la regola del §4-bis) e **39** per la campagna (15 sotto il
+pannello + 24 di altezza). Nessun terzo valore.
+
+**Cancello**: 200/200 frame, `ok: true` sulle quattro parti, zero monche, stantie e sbordi;
+somme **167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 = 555 590,4052**, identiche
+alla cifra.

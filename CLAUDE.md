@@ -11243,3 +11243,42 @@ punto: cambia solo il margine di ritaglio.
 slide == card. Non è margine (`margin: 0` sulle `.panel`), non è padding, non è discesa di riga
 (`float: left`): è un'altezza che **slick scrive inline** sulla slide e sulla colonna. Su
 `content-main`, dove la slide è 389 come la card, non c'è.
+
+## Il predicato per nome che perde una famiglia intera (28/08) — i dots, secondo rilievo
+
+Rilievo dell'utente subito dopo il giro sui puntini: *«a me pare che qualche problemino coi
+dots ancora ci sia»*, con lo screenshot che mostrava una selezione **1317 × 24**, e poi *«ma
+poi è ancorata in alto»*. Aveva ragione su tutti e due i punti, e **nessuno dei due era fra le
+14 istanze che avevo appena sistemato**: erano 22 nodi in più.
+
+| difetto | dove | n |
+|---|---|---|
+| `w 1317` in un genitore da 940, `x −188,5` | le due varianti **`breakpoint=md`** di `banner-campagna` (sulla MAIN) | 14 istanze |
+| `w 1317` in un genitore da 940 | `scheda-default — md`, contenuto di pagina | 1 |
+| vincolo **`MIN`** dove la regola è `MAX` (l'«ancorata in alto») | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
+
+> **Il selettore per nome trova oggetti diversi — e stavolta l'ho commesso io, chiudendo un
+> giro sullo stesso oggetto.** Il mio censimento cercava `^slick-dots`; questi otto si chiamano
+> **`.atoms/carousel-dots (11 pagine: …)`**, cioè portano il nome del COMPONENTE invece di
+> quello dell'elemento del kit. Il predicato non ha fallito: ha risposto «35 nodi, tutti a
+> posto». Rifatto con `/dots/i` sono **78**, e i 43 in più contengono tutti e otto i difetti.
+> *Un censimento appena eseguito con esito «zero» è il momento in cui il predicato va allargato,
+> non quello in cui si chiude la voce.*
+
+> **L'incoerenza fra fratelli li nominava tutti, senza il kit.** Sei varianti su otto di
+> `banner-campagna` hanno `x 0` e la larghezza del pannello, due no; `a02 — md` ha 940 e la
+> gemella `scheda-default — md` 1317. *Due gemelli che divergono su un numero sono il rilevatore
+> più economico che esista.*
+
+> **Larghezza sbagliata e vincolo sbagliato sono invisibili ai tre cancelli numerici INSIEME**:
+> le altezze non li vedono (i puntini sono `ABSOLUTE`), le fasce non li vedono (non toccano i
+> due bordi), il diff a blocchi li annega. A nominarli è stato qualcuno che **guardava il
+> file**, col numero della scatola sotto gli occhi — ed è la direttiva del 19/08 in forma di
+> contro-esempio: il cancello visivo l'avevo eseguito sulle altezze e sui blocchi, non sugli
+> **attributi geometrici dei nodi**.
+
+**La verifica che ora chiude la classe** è un invariante solo, misurato come **sbordo sotto il
+genitore**: **8** per i caroselli `slick-h-scroll` e **39** per la campagna (15 sotto il
+pannello + 24 di altezza). Due famiglie, due numeri, nessun terzo valore — su **78 nodi su 78**,
+tutti `ABSOLUTE`, `x 0`, larghezza uguale al genitore, `STRETCH/MAX`. Cancello identico alla
+cifra (**555 590,4052**).
