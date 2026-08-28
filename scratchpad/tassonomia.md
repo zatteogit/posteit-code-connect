@@ -102,3 +102,91 @@ stessa proprietà già sfruttata il 21/08 su `Card/picture/stretch` e il 27/08 s
 block usato 579 volte dai consumatori debba essere pubblico (comodità di chi compone) o
 restare interno (superficie di libreria più stretta). È esattamente il tipo di scelta che
 il piano assegna a chi possiede il sistema.
+
+---
+
+# La decisione, e il primo giro eseguito (28/08)
+
+> **Decisione dell'utente: il punto vuol dire INTERNO.**
+
+Da qui il lavoro non è più una scelta di gusto: è un join fra ciò che il punto *dichiara*
+e ciò che le pagine *fanno*. E il primo dato lo chiude quasi subito.
+
+## Nessun componente col punto sta sciolto sulla tela
+
+Camminando le 50 schermate e distinguendo, per ogni istanza autorata di pagina, se sta
+**dentro uno SLOT** o **sciolta sul canvas**:
+
+| | n |
+|---|---:|
+| set col punto istanziati da una pagina | **36** |
+| … di questi, sciolti sulla tela | **0** |
+| … di questi, dentro lo slot di qualcosa | **36** |
+
+Quindi la domanda «serve al consumatore?» diventa: **il consumatore deve METTERCELO lui, o
+lo trova già dentro?** Un contenuto ereditato dello slot arriva col main; uno autorato no.
+
+## La misura che discrimina: il numero di riempimenti VARIA
+
+Non serve un giudizio. Se lo stesso slot contiene **due voci su una pagina e dieci su
+un'altra**, quel contenuto non può venire dal main — nessun contenuto ereditato varia. È
+autorato, quindi al consumatore serve.
+
+| set | slot ospiti | riempimenti distinti | |
+|---|---:|---|---|
+| `.building-blocks/list/item` | 83 | **2 · 3 · 4 · 5 · 10** | autorato |
+| `.atom/breadcrumbs-item` | 34 | **2 · 3 · 4** | autorato |
+| `.atom/carousel-dot` | 12 | **2 · 3 · 4** | autorato |
+| `.building-blocks/tile/field` | 12 | **2 · 4** | autorato |
+| `.building-blocks/accordion/item` | 8 | **2 · 3 · 7** | autorato |
+| `.atom/tab/tab-item` | 4 | **3 · 26** | autorato |
+| `.atom/button-group/chip/single` | 3 | **3 · 9** | autorato |
+| gli altri 29 | 1–17 | un valore solo | **non deciso** |
+
+> **Un conteggio costante non prova il contrario.** Ventinove set hanno sempre lo stesso
+> numero di riempimenti, e questo è compatibile sia con «lo mette il main» sia con «lo
+> mette la pagina, sempre uguale». Per quindici di loro il campione è per giunta **un solo
+> slot in tutto il file**, quindi la costanza è banale. La misura risponde per sette e tace
+> per ventinove: dirlo è il risultato, non un lavoro lasciato a metà.
+
+## Nove scoperti — i sette provati, più due ospiti obbligati
+
+`atom/carousel-dots` e `building-blocks/tile/content` non hanno una varianza propria ma
+sono l'**unico modo di raggiungere** un componente provato: senza di loro il consumatore
+vede i puntini e i campi nel pannello e non ha dove metterli.
+
+```
+.building-blocks/list/item        → building-blocks/list/item
+.building-blocks/accordion/item   → building-blocks/accordion/item
+.building-blocks/tile/field       → building-blocks/tile/field
+.building-blocks/tile/content     → building-blocks/tile/content
+.atom/breadcrumbs-item            → atom/breadcrumbs-item
+.atom/tab/tab-item                → atom/tab/tab-item
+.atom/carousel-dot                → atom/carousel-dot
+.atom/carousel-dots               → atom/carousel-dots
+.atom/button-group/chip/single    → atom/button-group/chip/single
+```
+
+**Si toglie solo il punto.** La granularità (`atom` / `building-blocks`) resta nel percorso
+del nome, dove non si confonde col public/private — che è esattamente il difetto che questa
+decisione chiude. Il plurale di `building-blocks` contro il singolare di `atom` resta com'è:
+normalizzarlo è una seconda decisione, e va presa a parte.
+
+**Cancello**: `tsc` pulito, i tre gate Code Connect senza drift (nomi, property, enum), i
+nove `// component=` riallineati, e le quattro parti del dump identiche alla cifra
+(555 630,4052).
+
+> **Rinominare un set non cambia gli id**, quindi istanze e template — che legano per `url=`
+> — non se ne accorgono: è la stessa proprietà già sfruttata il 21/08 su
+> `Card/picture/stretch` e il 27/08 su `.atom/carousel-servizio`, ogni volta a cancello
+> fermo. Il costo vero della rinomina non è il rischio: è la **cascata sui nomi dichiarati**,
+> e quella la verifica un gate in una riga.
+
+## Che cosa resta
+
+- **29 set col punto istanziati dalle pagine** con conteggio costante: serve il confronto
+  fra il contenuto dello slot sull'ISTANZA e quello sul MAIN. È la misura che discrimina
+  ereditato da autorato quando la varianza tace.
+- **~29 set col punto che nessuna pagina istanzia**: interni per davvero, niente da fare.
+- **`.pattern/page-background`**, categoria con un membro solo, e i **37 asset senza
+  prefisso** che falsano di un quarto il conteggio dei «pubblici»: due scelte ancora aperte.

@@ -41,7 +41,7 @@
    }
   },
   "9187:14833": {
-   "name": ".atom/button-group/chip/single",
+   "name": "atom/button-group/chip/single",
    "type": "COMPONENT_SET",
    "props": {
     "Has icon#2250:7": {
@@ -696,7 +696,7 @@
    }
   },
   "10711:86": {
-   "name": ".building-blocks/accordion/item",
+   "name": "building-blocks/accordion/item",
    "type": "COMPONENT_SET",
    "props": {
     "label#10711:10": {
@@ -864,7 +864,7 @@
    }
   },
   "10717:154": {
-   "name": ".building-blocks/tile/content",
+   "name": "building-blocks/tile/content",
    "type": "COMPONENT_SET",
    "props": {
     "Leading#10717:9": {
@@ -897,7 +897,7 @@
    }
   },
   "10612:12945": {
-   "name": ".building-blocks/tile/field",
+   "name": "building-blocks/tile/field",
    "type": "COMPONENT_SET",
    "props": {
     "Label#10612:8": {
@@ -1870,7 +1870,7 @@
    }
   },
   "10725:95": {
-   "name": ".building-blocks/list/item",
+   "name": "building-blocks/list/item",
    "type": "COMPONENT_SET",
    "props": {
     "label#10725:36": {
@@ -3327,7 +3327,7 @@
    }
   },
   "11805:1531": {
-   "name": ".atom/breadcrumbs-item",
+   "name": "atom/breadcrumbs-item",
    "type": "COMPONENT_SET",
    "props": {
     "label#11805:0": {
@@ -3445,7 +3445,7 @@
    "props": {}
   },
   "2442:24153": {
-   "name": ".atom/tab/tab-item",
+   "name": "atom/tab/tab-item",
    "type": "COMPONENT_SET",
    "props": {
     "Has Icon#14492:0": {
@@ -4141,7 +4141,7 @@
    "props": {}
   },
   "14378:122149": {
-   "name": ".atom/carousel-dot",
+   "name": "atom/carousel-dot",
    "type": "COMPONENT_SET",
    "props": {
     "Focus Ring#16319:78": {
@@ -4397,7 +4397,7 @@
    }
   },
   "14378:122150": {
-   "name": ".atom/carousel-dots",
+   "name": "atom/carousel-dots",
    "type": "COMPONENT",
    "props": {
     "Dots#14378:0": {

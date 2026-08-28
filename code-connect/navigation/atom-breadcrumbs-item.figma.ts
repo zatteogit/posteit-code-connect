@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11805-1531
 // source=kit_posteit_current/pages/ui-elements-components.shtml
-// component=.atom/breadcrumbs-item
+// component=atom/breadcrumbs-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
