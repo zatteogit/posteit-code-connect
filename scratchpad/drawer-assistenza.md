@@ -212,3 +212,77 @@ portandolo a `0/24/0/24`. Dopo: **342 · 428 · 428 · 428 su tutti e sedici i f
 > a non prendere, quindi resta `FIXED 390` con la ragione scritta. *Quando `layoutAlign` e
 > `layoutSizingHorizontal` si contraddicono sullo stesso nodo, il nodo è incoerente e va
 > riscritto, non ricalcolato.*
+
+## 8. Il drawer Assistenza composto, al kit alla cifra (28/08)
+
+`.building-blocks/offcanvas/assistenza-content` (**17323:1630**, page Navigation), **fluido, senza
+assi**, nello SLOT `Contenuto` delle quattro bande. Esito, voce per voce:
+
+| | larghezza | totale | titolo · pill · pill · card · card · card |
+|---|---:|---:|---|
+| xs | 342 | **1228** | 42 · 314 · 134 · 182 · 182 · 230 |
+| sm · md · lg | 428 | **1108** | 42 · 266 · 134 · 150 · 150 · 174 |
+
+Identico al kit su tutte e quattro. Cancello: **200/200 frame, quattro parti identiche alla cifra**.
+
+> **Un componente fluido con un asse in meno vale un asse in più.** Il contenuto non ha varianti:
+> prende 342 o 428 dallo slot, e il gap (24/32) da `component/offcanvas/obj-gap`. L'unico pezzo
+> che risponde davvero alla banda sono le tre card, che si portano a `breakpoint=sm` come
+> override d'istanza. Le due pillole restano a `tone=basic, breakpoint=xs` ovunque, perché per
+> quel tono l'asse è **inerte** — `.main-pills-basic` azzera il padding a tutte le bande e tiene
+> il raggio 8 — e cambiarlo **svuoterebbe lo slot**, dato che `main-pills` ha una property SLOT
+> per variante. *Quando un asse è inerte e cambiarlo costa il contenuto, non si cambia: si
+> scrive perché.*
+
+> **Ottava occorrenza della property che esiste, è impostata giusta e non pilota niente.**
+> `wizard/default` dichiarava `heading`, `p` e `has-CTAs` e **nessun nodo le referenziava**:
+> `componentProperties` sull'istanza mostrava i valori giusti e la card rendeva «Card wizard» e
+> «Lorem ipsum». Si vede solo confrontando le property dichiarate coi
+> `componentPropertyReferences` dei nodi, mai dal valore. Cablati 12 riferimenti (3 × 4
+> varianti) con la guardia sul numero atteso.
+
+> **Il punto di andata a capo è la verifica che nessun numero può sostituire.** Cablate le
+> property, i tre paragrafi sono usciti su **4 · 4 · 6 righe a xs e 3 · 3 · 4 da sm**, cioè
+> esattamente il kit, senza che avessi scritto una sola altezza. Restavano −16 per card, e
+> l'aritmetica li nominava: il `margin-top: 8` del `.btn` (`core.css:9118`) e il
+> `margin-bottom: 8` che `.btn-container` ha **solo a xs** (`:12744`) — il primo come
+> `paddingTop` del `link`, il secondo legato a `component/button/group/margin`, che porta già
+> 8/0/0/0. Dopo: **182 · 182 · 230**, il kit alla cifra.
+
+**Fatti del kit da non ri-derivare** (`.side-offcanvas-obj`, dal DOM col drawer aperto):
+la pillola accordion è `h3` **30** + gap **8** + gruppo **276/228**; il pannello **aperto** è
+`heading 40 + collapse 144/96` con `.panel-body` a `padding 8/0/16/0`, il **chiuso** 45
+(`p1,008/0/2/0`); la pillola lista è `h3 30 + 8 + ul 96` con voci da 32; le card wizard hanno
+`.cards-content` = `p` (96/144 a xs, 72/96 da sm) + **8** + `.btn-container` **32** (= `.btn` 24
++ `margin-top` 8).
+
+> ⚠ **Il pannello aperto porta il bordo inferiore come STROKE, non come padding.** Avevo messo
+> `paddingBottom: 1` per arrivare ai 186 del kit e ne sono usciti **187**: il main ha già uno
+> stroke incluso nel layout, quindi `1 + 40 + 144 + stroke = 186`. *Prima di aggiungere un
+> pixel di padding per un bordo, guarda se il bordo c'è già.*
+
+> ⚠ **Il `Content` dell'accordion ha `paddingBottom 32` calibrato su un altro consumatore**
+> (`scheda-default`, dove il `.panel-body` ha un `<p>` col margine di coda). Qui il kit dà 16, e
+> la correzione è un **override d'istanza**: il main ha 198 consumatori e la differenza è del
+> contenuto, non della famiglia.
+
+### Lo shell dietro il drawer, con l'header giusto
+
+Rilievo dell'utente: *«mi aspettavo di vederle inserite nello shell della pagina»* e poi *«nello
+shell mettiamo l'header corretto»*. Ogni banda ha ora un'istanza di `layout/page-shell` sotto lo
+scrim, con l'header della **maggioranza delle pagine ospiti**, censita sul markup:
+
+| drawer | pagine | navbar più frequente | header Figma | reso |
+|---|---:|---|---|---:|
+| assistenza | 54 | `navbar-content-default` 35 | `area=public, logged-user=no`, top-bar **on** | 96 / 108 |
+| sites | 31 | `navbar-content-default` 29 | idem | 96 / 108 |
+| profilo | 14 | `navbar-content-default-logged` 6 | `area=my, logged-user=yes`, top-bar **off** | 52 / 64 |
+| bacheca | 8 | `navbar-content-default-logged` 6 | idem | 52 / 64 |
+
+96 = fedbar 44 + navbar 52; 108 = 44 + 64 — il kit.
+
+> **La regola «il primo append deve stare da solo nella sua chiamata» vale DENTRO uno slot, non
+> fra istanze diverse.** Sedici header sono entrati in sedici `page-shell` in **una** chiamata;
+> ma appendere in uno slot e poi rileggerne i fratelli nella stessa call fallisce, perché
+> l'append materializza lo slot e rigenera gli id. Due chiamate per banda: una che aggiunge, una
+> che toglie l'ereditato.
