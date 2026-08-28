@@ -1,5 +1,77 @@
 # Passaggio di consegne
 
+## Stato al 28/08 — la fase architetturale, e tre liste di lavori che erano sbagliate
+
+Il ciclo per schermata **non e' stato toccato**: cancello delle 200 altezze
+**555.630,4052** (167.922,6424 · 130.124,0096 · 129.016,3335 · 128.567,4197), identico alla
+cifra all'apertura e alla chiusura di ogni giro della giornata, zero stantie e zero sbordi.
+La giornata e' tutta in `PIANO-ARCHITETTURA.md`.
+
+### Che cosa e' stato chiuso
+
+| voce | esito |
+|---|---|
+| **Tassonomia** (`scratchpad/tassonomia.md`) | il punto vuol dire INTERNO. 34 set scoperti in due giri, sulla misura «chi mette il contenuto nello slot, il consumatore o il main»; cinque doppioni vivi su `.backup` scambiati e cancellati; `.pattern/page-background` confermato interno (E200, A0) |
+| **Orfane** (`scratchpad/orfane-stato-28-08.md`) | 27 variabili deprecate e **cancellate** (direttiva «deprecata vuol dire cancellata»), dopo il censimento sui quattro carrier su 146.008 nodi; tre difetti di tier cablati |
+| **Morsetti** (`scratchpad/morsetti-card.md`, `censimento-morsetti.md`) | page Card 64 letterali → 5, poi il giro esteso alle altre nove; i morsetti di **radice** censiti (51 set con asse `breakpoint`, 32 col morsetto, 10 morsi su 603 istanze) e chiusi: tolto il pin di modo da `carousel-servizi` (200px di sbordo su cinque pagine), sentinella `9999` via, `hero-homepage` riallineata alle sue tre finestre |
+| **Assi** (`censimento-architettura.md` §1) | collassati i due invarianti veri: `.atoms/carousel-b-item` 15 varianti → 5 (partizione **non contigua** `xs \| sm+lg \| md`, che un asse variante non sa esprimere) e `abstract/search` 4 → 1 (le quattro differivano **solo per il pin del modo**) |
+| **Ancore** (§7) | **199 set su 199** hanno ora un'ancora leggibile a macchina |
+| **Trendy** | lo sfondo alla misura e all'ancoraggio del kit (asset 1138, basso-DESTRA al padding box) e le dieci varianti che non avevano nessun `fill`: il kit dipinge 1px di bordo col `background-color` |
+| **Drawer** | i quattro offcanvas composti al kit alla cifra e **uniti in un componente solo** (`offcanvas/default`, 5 booleani + 2 slot), con la sezione «Drawer» sulle pagine d'esempio |
+
+### Le tre liste di lavori che erano sbagliate — ed e' il fatto della giornata
+
+Tutte e tre erano scritte su un **conteggio** o su una **soglia**, e ri-misurarle prima di
+eseguirle ha cambiato l'azione; in un caso l'ha invertita.
+
+1. **I morsetti delle tabelle** (piano letterali §5, «non correggerli, scriverli nella
+   descrizione»). Non erano `minWidth`/`maxWidth` che portavano le proporzioni di
+   `table-layout: auto`: erano **`minHeight: 51`** inerti — il kit da' alla cella
+   `padding: 24px` + `line-height: 1.5rem`, cioe' 72 — e **erano gia' stati rimossi il
+   27/08**. Le larghezze proporzionali le porta una variabile per modo legata alla `width`
+   sulla main, con l'ultima cella `FILL`: verificato sui consumatori vivi (`approfondimento`
+   46,27 % costante, `cerca-risultati-luoghi` 27,42/33,52/19,05/20,00 %).
+2. **Il collasso di `Card/bg/default`** (architettura §5, «12 varianti → 8»). Cinque misure
+   indipendenti dicevano di si': incoerenza con le cinque famiglie sorelle, morsetto che non
+   morde su nessuno dei quattro consumatori, asse incompleto, zero istanze in libreria. Ed
+   era **sbagliato**: a divergere non era solo il morsetto ma la larghezza INTERNA —
+   `card-content` modella la `col-sm-9` della riga — e collassando, `home — md` passava da
+   184 a 160 dove il kit da' 184. Ripristinato al pixel.
+3. **Le descrizioni senza ancora** (architettura §7, «13 set»). Il criterio era la
+   LUNGHEZZA: sei dei tredici l'ancora ce l'avevano (`posteid/logo-spid` la porta in 50
+   caratteri) e fuori dalla lista ne restavano **ventuno**, con descrizioni fino a 2546
+   caratteri e nessun riferimento a un file.
+
+### Due difetti di dichiarazione trovati scrivendo le ancore
+
+- ⚠ **`.panel-cards-picture-stretch` e' CSS MORTO** — la regola c'e' (`core.css:9101` e
+  `:9109`) e **nessun markup la porta** — ed era l'ancora dichiarata di
+  `Card/picture/stretch`. Quella viva e' `.panel-cards-picture` + `mode-{xs,sm,md,lg}-stretch`.
+  *Un'ancora falsa e' peggio di un'ancora mancante: manda chi verifica su una regola che non
+  rende, e cio' che trova lo attribuisce al modello.*
+- **`panel-cards-default-up` non ha nessuna regola CSS**: e' una classe di solo markup, e la
+  resa delle due card appuntamento e' quella di `.panel-cards-default`.
+
+### Il prossimo lavoro
+
+1. **Architettura §6 — il naming.** 23 famiglie portano `default` nel nome mentre `default`
+   e' anche un valore di almeno sette assi vivi; e quattro famiglie usano la **maiuscola**
+   (`List/Default`, `Table/Default`, `Offcanvas/Default`, `Social bar/Default`) dove tutto il
+   resto del file usa la minuscola. ⚠ **Chiede una decisione dell'utente**: e' vocabolario di
+   design system, non una misura.
+2. **Architettura §2 e §3** — gli 8 assi a valore unico e le 3 matrici non confrontabili: da
+   leggere **contro i template Code Connect**, che meta' di quei casi li documentano gia' come
+   decisioni scritte.
+3. **Piano letterali §4** — le **2646 spaziature**: non una passata, il lavoro di fondo di
+   ogni giro di famiglia (`itemSpacing = 16` ha quattro candidati e la scelta e' di ruolo).
+4. **Ciclo per schermata, in coda**: `home` lg +40 (blocco mosaic, giro sul set
+   `picture/mosaic`); le tre `✅⚠` col gate ereditato (`scheda-default`, `landing`, `premium`);
+   i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste (`sim` 20,
+   `ppay` 30, `document` 100, `risparmio` 27, su sei pagine).
+5. **Dai rilievi dell'utente, ancora aperti**: alcune card rendono lo stato **hover**; le
+   animazioni **Motion** di Foundations da riportare tali e quali al kit su main e istanze.
+
+
 ## Stato al 27/08 (quarto giro) — `brand` chiusa, e la classe che muove le schermate chiuse
 
 **`brand` Sigma 0,06** (6489,24 · 5401,25 · 5617,25 · 5087,25, il kit ±0,02) con cancello
