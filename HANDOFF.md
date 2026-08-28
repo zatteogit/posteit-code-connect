@@ -22,16 +22,31 @@ ogni puntino **+8 esatti**, e la `y` risultante **combacia col kit su tutti e 14
 sbordi; somme **167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = 555.590,4052**,
 identiche alla cifra al baseline, con la p0 confrontata **riga per riga**.
 
+### E, nello stesso giro, il clamp che c'era su una variante su quattro
+
+`.pattern/card/picture/mosaic` porta `.line-clamp-3` = `max-height` **72 · 72 · 72 · 81** — un
+fatto già misurato il 26/08 e scritto in una tabella di questo repo. In Figma il `maxHeight`
+stava su **`sm` e basta**: a xs il `<p>` di `home` rendeva 96 (quattro righe invece di tre) e la
+card usciva **413 dove il kit dà 389**, sbordando da una pista `FIXED 389` — cioè senza muovere
+un pixel di pagina. Messo sulle tre mancanti; le altre bande ferme (inerte sui consumatori di
+oggi). Cancello rieseguito: **identico alla cifra**.
+
+> A nominarlo non è stato il confronto col kit ma **l'incoerenza fra le tre card della stessa
+> pista**: due a 389 e una a 413.
+
 ### Il prossimo lavoro
 
-1. ⚠ **La pista `slick-list` è modellata in DUE modi** — nominata da questa stessa misura. Otto
-   righe come la scatola CSS (`padding 8/·/15/·`, `clipsContent: true`); sei — `home xs` ×2 e
-   tutte e quattro le bande di `brand` — **senza il padding del vendor**, quindi 23px più corte,
-   e **tre non ritagliano affatto** (`home xs` ×2, `brand xs`) dove nel kit `.slick-list` è uno
-   dei due soli elementi che ritagliano. Correzione a geometria invariata (padding 8/15 alla
-   pista, `−8`/`−15` alla riga) ma **cambia il render**: prima va misurata la larghezza, che in
-   quelle sei è modellata in un terzo modo ancora (`0/12/0/12` su brand contro `8/18/15/18` su
-   myposte).
+1. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con la
+   ragione. Il kit dà `pista = card + 36` in larghezza (18 per lato), `+8` sopra, `+15` sotto,
+   `x = −18`, ritaglia (`core.css:12694`); `index · MyPoste` la modella già così, `home` sm·md·lg
+   ha solo il verticale, `brand` ×4 ha `0/12/0/12`, `home` xs ×2 ha `0/0/0/0` e **non ritaglia**.
+   Tutte e quattro mettono la prima card nello stesso punto. **Perché non l'ho fatto**: su queste
+   14 righe non c'è nessuna ombra da proteggere (`.panel-cards-basic` non dipinge, e
+   `:not(.slick-active)` toglie l'ombra alle altre — censito: zero effetti, l'unico `DROP_SHADOW`
+   ha spread 0 e raggio 0), quindi l'unica differenza di resa è quanti px della card successiva
+   si vedono al margine. ⚠ E resta **un 8 senza causa** a xs (slide = card + 8, costante a
+   360·375·600·767, scritto inline da slick) da chiudere prima di eseguire. Misure in
+   [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
 2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
 3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
    `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.

@@ -11189,3 +11189,57 @@ che ritagliano. La correzione è a geometria invariata (padding 8/15 alla pista,
 riga) ma **cambia il render**, perché il ritaglio nasconde contenuto che oggi si vede: va
 misurata prima la larghezza, che in quelle sei è modellata in un terzo modo ancora
 (`0/12/0/12` su brand contro `8/18/15/18` su myposte).
+
+## Un clamp mancante su una `FIXED` giusta non muove un pixel (28/08)
+
+Trovato aprendo il giro sui puntini. `.pattern/card/picture/mosaic` porta `.line-clamp-3`, cioè
+`max-height` **72 · 72 · 72 · 81** — un fatto già misurato il 26/08 e scritto in una tabella di
+questo repo. In Figma il `maxHeight` stava su **una variante su quattro**: a xs il `<p>` di
+`home` rendeva **96** (quattro righe invece di tre) e la card usciva **413 dove il kit dà 389**.
+Messo sulle tre mancanti: `home xs` a 389, le altre tre bande ferme (il clamp è **inerte** sui
+consumatori di oggi, testo 72 e 52), cancello identico alla cifra.
+
+> **La pista era `FIXED 389` — il numero del kit — con dentro 413.** L'alibi perfetto,
+> l'ennesima volta: nessuna altezza di pagina poteva vederlo, e la card semplicemente sbordava.
+> A nominarlo non è stato il confronto col kit ma **l'incoerenza fra le tre card della stessa
+> pista**: due a 389 e una a 413. *Un difetto contenuto in una scatola giusta si trova
+> confrontando i fratelli, non il totale.*
+
+> **Una misura scritta in prosa e non messa in un campo è una misura che il file non usa** —
+> gemello di `hero-homepage`, dove le tre finestre strette erano misurate, scritte in
+> descrizione e mai riportate nei morsetti. Ora i quattro numeri stanno nella nota `[clamp]`
+> del set, che prima descriveva il meccanismo e taceva la rampa.
+
+> **E l'incoerenza fra fratelli aveva la maggioranza dalla parte del torto**: tre varianti senza
+> clamp contro una con. Il rilevatore apre il caso senza il kit; a dire chi ha ragione è il kit,
+> e stavolta era la minoranza.
+
+⚠ **Il modello del clamp è `HUG` + `maxHeight`, non `FIXED`**: col `maxHeight` il taglio morde
+solo se il testo lo supera, che è ciò che fa `max-height` in CSS. *Un clamp che manca è un
+difetto che aspetta il primo contenuto più lungo*, ed è la ragione per cui va messo anche dove
+oggi è inerte.
+
+### La pista `slick-list`: tre convenzioni, misurate e non unificate
+
+**Il kit** (`core.css:12694`, senza media query): `margin: -8px -6px`, `padding: 8px 6px 15px 6px`,
+`overflow: hidden`. Quindi la **scatola** della pista è `container box + 12` e la sua area di
+contenuto è **esattamente il container box** — cioè, in Figma dove le card stanno nella pista con
+`gap 24`: **pista = card + 36 in larghezza (18 per lato = 6 del vendor + 12 di mezzo gutter),
++8 sopra, +15 sotto, `x = −18`, ritaglia.** `index · MyPoste` la modella già così su tutte e
+quattro le bande; `home` sm·md·lg ha il verticale e non l'orizzontale; `brand` ×4 ha `0/12/0/12`;
+`home` xs ×2 ha `0/0/0/0` **e non ritaglia**. Tutte e quattro mettono la prima card nello stesso
+punto: cambia solo il margine di ritaglio.
+
+> **Prima di unificare un modello, chiedi che cosa il modello sbagliato sta PERDENDO — e qui la
+> risposta ha cambiato la priorità.** Su queste 14 righe **non c'è nessuna ombra da proteggere**:
+> le card sono `.panel-cards-basic`, che il kit esclude dalla regola dell'ombra e che non
+> dipinge, e `:not(.slick-active) .panel-cards { box-shadow: none }` la toglie anche alle altre.
+> Censito: zero effetti su `news/default` e `picture/default`, e l'unico `DROP_SHADOW` trovato ha
+> **spread 0 e raggio 0**. L'unica differenza di resa che resta è quanti pixel della card
+> successiva si vedono al margine destro — 18 nel kit, 12 o 0 in Figma.
+
+⚠ **E resta un 8 senza causa, che va chiuso prima di eseguire.** A xs la slide del kit è
+`card + 8` (422 contro 414 su Notizie, **costante** a 360 · 375 · 600 · 767), mentre da sm
+slide == card. Non è margine (`margin: 0` sulle `.panel`), non è padding, non è discesa di riga
+(`float: left`): è un'altezza che **slick scrive inline** sulla slide e sulla colonna. Su
+`content-main`, dove la slide è 389 come la card, non c'è.
