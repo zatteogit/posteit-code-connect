@@ -1,5 +1,51 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (settimo giro) — `form-01` chiusa, e i due padding scambiati che non muovono un pixel
+
+`form-01` era a **Σ 0** dai numeri e riaperta per il solo cancello visivo. Eseguito alle
+quattro bande: **tre difetti, tutti invisibili ai cancelli numerici**. Diario in
+[`scratchpad/schermata-form-01.md`](scratchpad/schermata-form-01.md).
+
+| difetto | dove | n |
+|---|---|---|
+| il campo **in errore** aveva un'icona in coda (`062a-my-location-m`, cioè il default della property): il kit l'icona ce l'ha **dentro la label** e niente in coda | 4 bande | 4 |
+| il campo **Telefono** era `content=none` — label flottante dentro il campo — dove il kit dà `label.control-label.**stable**`, cioè la label **sopra**, e nel campo il solo addon `+39` | 4 bande | 4 |
+| i due padding del wrapper della **lista consigli** erano **SCAMBIATI**: `16/8` dove il kit dà `margin: 8 0 16` | 4 bande | 4 |
+
+Blocchi 8×8 **15,87 / 12,05 / 8,56 / 6,95 % → 12,37 / 9,25 / 6,13 / 5,42 %**; **200 altezze
+identiche alla cifra** dopo ognuno dei tre — 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**, `ok: true`, zero stantie, zero sbordi.
+
+> **Il terzo è la firma dei due errori che si annullano**: `16+8` e `8+16` fanno 24 in
+> entrambi i casi, quindi l'altezza della pagina era esatta al pixel e il wrapper aveva
+> l'altezza giusta — e **il blocco intero stava 8px più in basso**.
+
+> **Lo strumento che l'ha nominato è `scostamento.py`, e la prima corsa mentiva**: le tre
+> regioni più calde minimizzavano a `dy=+4` **col raggio esaurito**; allargando la ricerca a
+> 14 il minimo è **`dy=+8` esatto su tutte e tre**, col diff che crolla da 25÷31 a 6,7÷8,9.
+> *Uno scostamento che cade sul bordo del raggio non è una misura: è il raggio.*
+
+**Passo 0**: dei 56 thread aperti, **solo due sono ancorati a «Pagine di esempio»** — i due
+del 27/08 già lavorati. Gli altri 54 stanno sulle page di libreria o su nodi che non
+risolvono più.
+
+**Tavola STATO**: **29 chiuse verificate · 3 gate da rivalidare · 17 da fare · 1 tagliata**,
+quattro colonne a 1484, margini `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+2. **Le 17 `⬜`**, per grappolo: in testa `vol-01`, poi `appuntamenti-home` e
+   `bacheca-messaggio`.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
 ## Stato al 28/08 (sesto giro) — `conti` chiusa, e il verde che il gate del giorno prima non aveva visto
 
 `conti` era l'ultima riaperta per il **solo** cancello visivo: aveva i tre fix di `carte`

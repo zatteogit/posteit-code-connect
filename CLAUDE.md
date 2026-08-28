@@ -11362,3 +11362,40 @@ markup delle 50 pagine.
 > le icone delle operazioni veloci, **4 · 6 · 8 · 8**, cioè quante ne mostra il carosello per
 > banda. Nel kit quelle icone sono `background-image` inline sullo `.keybtn-wrap`: è il
 > limite già dichiarato della guardia, lo stesso caso di `profilo`.
+
+## Uno scostamento che cade sul bordo del raggio non è una misura: è il raggio (28/08, `form-01`)
+
+`form-01` era a Σ 0 sui numeri e riaperta per il solo cancello visivo. Eseguito: blocchi 8×8
+**15,87 / 12,05 / 8,56 / 6,95 % → 12,37 / 9,25 / 6,13 / 5,42 %**, **200 altezze identiche
+alla cifra** dopo ognuno dei tre interventi. Dettaglio in
+[`scratchpad/schermata-form-01.md`](scratchpad/schermata-form-01.md).
+
+> **Il difetto grosso erano DUE PADDING SCAMBIATI, e la loro somma è ciò che li nascondeva.**
+> La `ul.list-icon` ha `margin: 8px 0 16px`; il wrapper che in Figma li porta (non dipinge,
+> quindi è il portatore convenzionale) aveva **`paddingTop: 16` e `paddingBottom: 8`**.
+> `16+8 = 8+16`: altezza di pagina esatta, altezza del wrapper esatta, e **il blocco intero
+> 8px più in basso**. È la firma già scritta dei due errori che si annullano, vista su una
+> coppia di padding dello stesso nodo.
+
+> **La prima corsa di `scostamento.py` mentiva, e lo diceva.** Le tre regioni più calde
+> minimizzavano a `dy=+4` con **il raggio della ricerca esaurito** (default 4) e diff ancora
+> alto (25÷31): allargando a 14 il minimo è **`dy=+8` esatto su tutte e tre** e il diff crolla
+> a 6,7÷8,9. *Un minimo sul bordo del dominio non è un minimo* — e il controllo costa un
+> parametro. Poi una scansione della `y` lungo la pagina dà il **perimetro** della banda
+> spostata (allineata fino a 1670, spostata da 1680, riallineata da 2080), cioè il nodo.
+
+> **Il kit ha due pattern di campo e questa pagina li usa tutti e due**, a due righe di
+> distanza: `form-group form-group-abs` + `label.control-label` = label flottante **dentro**
+> (`content=none`), e lo stesso più **`.stable`** = label **sopra** (`content=placeholder`,
+> col `placeholder` vuoto). Il Telefono è il secondo e in più ha un `.input-group-addon`
+> `+39`: modellato `content=none` rendeva «+39  Telefono» sulla stessa riga. E `label-container`
+> è `FIXED 28`, quindi lo scambio **non muove un pixel** — la ragione per cui era sopravvissuto.
+
+> **`setProperties` va scritto una property per chiamata**: prima la variante, poi il testo.
+> Nella stessa chiamata il cambio di variante azzera le property di testo — regola già nota,
+> e qui il campo aveva undici property da conservare.
+
+⚠ **Il default di una property è indistinguibile da una scelta** — terza volta in due giorni:
+il campo in errore portava `has-trailing-icon: true` con `Icon Type` al **default del set**
+(`062a-my-location-m`), dove il kit l'icona ce l'ha **dentro la label** e in coda non ha
+niente.

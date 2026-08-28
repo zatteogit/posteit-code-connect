@@ -238,7 +238,7 @@ RIAPERTE_VISIVO = {
     'a01', 'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'appuntamenti-home', 'b01', 'b02', 'b03', 'b04', 'b05',
-    'bacheca-messaggio', 'form-01',
+    'bacheca-messaggio',
     'hub-scheda', 'vol-01',
 }
 # `carte` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
@@ -258,6 +258,15 @@ RIAPERTE_VISIVO = {
 # 16 nodi, su `conti` E su `carte`, che era stata dichiarata chiusa il giorno prima), e
 # l'etichetta «Preventivo luce e gas» senza il `<br>` autorato del kit.
 # 200 altezze identiche alla cifra (555.590,4052) dopo tutti e due.
+# `form-01` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro
+# bande (blocchi 8x8 15,87 / 12,05 / 8,56 / 6,95 % -> 12,37 / 9,25 / 6,13 / 5,42 %). Era
+# a Sigma 0 sui numeri, e il gate ha trovato tre difetti che nessun numero vedeva:
+# l'icona in coda sul campo in errore (il kit ce l'ha DENTRO la label), il campo Telefono
+# a `content=none` dove il kit da' `label.control-label.stable` — cioe' la label SOPRA —,
+# e i due padding del wrapper della lista consigli SCAMBIATI (16/8 invece di 8/16), che
+# lasciavano il blocco 8px piu' in basso col totale esatto. L'ha nominato lo scostamento:
+# `dy=+8` su tre regioni, col raggio della ricerca da allargare a 14 per vederlo.
+# 200 altezze identiche alla cifra.
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`
