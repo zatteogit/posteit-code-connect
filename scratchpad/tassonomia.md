@@ -244,3 +244,33 @@ identiche alla cifra (555 630,4052).
 > a due dei tre.** L'unico che la vede è quello sui nomi dichiarati, ed è per questo che la
 > cascata sui `// component=` va fatta nello stesso commit: un template che dichiara un nome
 > che non esiste più non rompe niente **e non lo dice nessuno**.
+
+## Gli asset: la decisione era già presa, e cinque doppioni vivevano su `.backup`
+
+I **37 asset** della page `Asset` sono **tutti senza prefisso** (`ico-cloud-lettera`,
+`logo-postepay-brand`, `postepay/cards-picture-01`, …): la convenzione esiste già ed è
+coerente. Non c'era nessuna decisione da prendere sul prefisso — c'era da spiegare i cinque
+`.assets/*` che il censimento aveva trovato **autorati dalle pagine**.
+
+**Stavano su `.backup`, ed erano doppioni.** Tutti e cinque —
+`ico-generic-{placeholder,chiamaci,chatta,scrivici,vieniinposte}` — hanno un gemello nel
+catalogo con lo **stesso `imageHash`**: è lo stesso asset, a due misure diverse. **80×80 su
+`.backup`, 64×64 in catalogo.**
+
+> **E le 24 istanze rendevano già 64.** Ogni consumatore sovrascriveva la main da 80: è la
+> firma già usata due volte questa settimana — *quando ogni consumatore corretto sovrascrive
+> la stessa cosa, l'override non è una scelta editoriale, è la firma di una main sbagliata.*
+> Lo scambio sul gemello del catalogo è quindi a **zero pixel**, e toglie 24 override.
+
+Fatto: 24 `swapComponent` su `assistenza-home` (quattro bande), poi i cinque componenti su
+`.backup` cancellati — camminata su **tutte** le page a confermare zero istanze residue.
+
+> **Un componente vivo su una page che si chiama `.backup` è la stessa classe del token
+> orfano: il nome dichiara una cosa e l'uso ne dice un'altra.** Non l'ha trovato un censimento
+> degli asset — l'ha trovato il censimento della **tassonomia**, che chiedeva «chi lo mette,
+> il consumatore o il main?» e ha risposto «il consumatore» per cinque componenti che nessuno
+> si aspettava di trovare fra i pubblici.
+
+**`.pattern/page-background`** era l'altra voce aperta, e la stessa misura la chiude:
+**E200, A0** — solo ereditato, mai messo da una pagina. Il punto è corretto, e una categoria
+con un membro solo non è un difetto se quel membro è interno per misura.
