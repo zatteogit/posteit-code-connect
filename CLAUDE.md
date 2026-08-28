@@ -10472,3 +10472,48 @@ descrizione dei due set e di `.atom/media/trendy/background`, e nel nome dei nod
 > didascalia. *Quando una specifica ha una didascalia e un disegno, sono due sorgenti: se
 > divergono vince quella che il codice conferma, e la sintesi deve dire quale delle due ha
 > letto.* Refuso registrato in `CENSIMENTO.md` §14 (difetto della linea guida, non del kit).
+
+### La verifica visiva dello sfondo trendy: 1138 non taglia niente (28/08)
+
+Rilievo dell'utente dopo la correzione — *«riportati a 1138 ora sembrano tagliati»*. Verificato
+a scala 1 su **tutti** i livelli, e lo sfondo combacia col kit ovunque.
+
+| confronto | diff medio del canale | scostamento |
+|---|---:|---|
+| variante `trendy/stretch` 743×554 ⇄ kit a **767** | **0,001 – 0,003** | dx 0, dy 0 |
+| `home` xs · 3 card, strisce sx e dx | 0,03 – 0,59 | dx 0 |
+| `home` sm · 3 card | 0,02 – 0,73 | dx 0 |
+| `home` md · 3 card | 0,01 – 0,74 | dx 0 |
+| `home` lg · 2 card stretch, 200×200 di sfondo puro | **0,00 – 0,01** | dx 0 |
+
+E la prova che il modello è quello giusto non viene dal confronto con Figma ma dal **kit contro
+l'asset**: cercando su tutta l'immagine 1138×1138 la finestra che minimizza la differenza con un
+riquadro di sfondo del kit, il minimo cade a **colonna 582, riga 938** su tutte e due le card di
+`home` a lg — che è *esattamente* ciò che predice l'ancoraggio in basso a destra al padding box
+(`582 = 653−1137+1138−32…`, cioè `x − (W−2) + 1137`). Con l'ancoraggio a sinistra il minimo
+sarebbe a colonna 0, e la ricerca lo scarta.
+
+> **La decorazione dell'asset sta nel quarto in basso a destra; il resto è gradiente liscio.**
+> Guardando `cards-trendy-bg-02` per intero: strisce diagonali e retini nel quadrante
+> basso-destro, e in alto a sinistra nient'altro che la sfumatura. Quindi l'ancoraggio corretto
+> mostra **più** pattern, non meno — ed è anche la conferma indipendente che la focus area è a
+> destra. *Quando un ancoraggio sembra «tagliare», guarda dove sta l'inchiostro dell'asset: se
+> la parte disegnata è quella che resta, non stai tagliando, stai inquadrando.*
+
+> ⚠ **L'indice del file non segue l'ordine delle card.** `cards-trendy-bg-01` è **blu**, `-02`
+> **giallo**, `-03` il gradiente verde-blu; su `home` la card gialla usa il **02** e la blu il
+> **03** — il 01 non compare. Il mio primo confronto metteva la card gialla contro il 01 e dava
+> un diff di 172: sembrava che il modello fosse sbagliato di brutto, e stavo per disfare la
+> correzione. *Un diff enorme fra due immagini che dovrebbero coincidere non è sempre un
+> disallineamento: prima controlla di stare confrontando le cose giuste.*
+
+> **Il residuo del 24 % di blocchi accesi era mio: avevo ritagliato una riga più in alto.**
+> Allineato correttamente scende a **9 %**, che è antialiasing su foto e testo, e la scatola del
+> soggetto esce **identica alla cifra** in entrambi (x 256..499, y 277..618). *Un confronto a
+> scala 1 fatto su un ritaglio disallineato di un pixel produce un numero plausibile e una
+> diagnosi falsa* — è la stessa lezione dei ritagli ridotti, in versione aritmetica.
+
+⚠ **Nota d'igiene**: `scatta_pagine.mjs --larghezze=767` scrive comunque in
+`scratchpad/ciclo-schermate/kit-altezze.tsv`, che è base derivata del ciclo per schermata e in
+questa sessione è **in sola lettura**. La riga aggiunta (`home 767`) è stata ripristinata con
+`git checkout`. L'opzione `--out` sposta i PNG, **non** il TSV.
