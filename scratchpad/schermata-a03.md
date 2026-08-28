@@ -132,13 +132,107 @@ SEPARATOR, non `\n`, che farebbe scattare il `paragraphSpacing` dello stile) su 
 `b03` × 4 bande: altezze **60 · 40 · 40 · 40** su a03 e 36 su b03, identiche prima e dopo —
 cambia solo *dove* la riga va a capo.
 
-## Che cosa resta
+## 6. Il residuo verticale: la fetta di `min-height` sta SOTTO, non intorno
 
-Dopo il giro, le regioni in testa hanno **inchiostro coincidente in orizzontale**: la prima
-riga della tabella dà `102..255` su entrambi i lati (era 102..224), il sottotitolo `99..395`,
-la cella destra `580..649` contro `580..648`. Resta uno **scarto verticale di 2-3px** dentro
-la riga della tabella (kit 398..411, Figma 400..414), da misurare contro il centraggio
-verticale del `.advantage-detail-spec` (`min-height: 46`, `align-items: center`, padding 8/4).
+Misurato il kit dal DOM (`.advantage-detail-spec` e il suo primo figlio, quattro larghezze):
 
-⚠ Il giro non è chiuso: `a03` resta `🔄` finché quel residuo non è nominato e le quattro
-bande non sono lette regione per regione.
+| banda | riga 1 | riga 2 | riga prezzo |
+|---|---|---|---|
+| xs 414 | y 502 h 46 · flex y **510** h 24 | y 548 h 59 · flex y **556** h 42 | y 607 h 50 · flex y **615** h 34 |
+| sm 768 | 250 / **258** | 296 / **304** | 355 / **363** |
+| md 1024 | 310,19 / **318,19** | 356,19 / **364,19** | 415,19 / **423,19** |
+| lg 1334 | 385 / **393** | 431 / **439** | 490 / **498** |
+
+Il flex interno parte **sempre** a `riga.y + 8`, cioè subito dopo il `padding-top`, e dentro
+di lui `align-items: center` centra il testo. Quindi il testo del kit sta a `+8` sulla riga a
+una riga sola, a `+17` su quella a due (24 centrato in 42) e a `+13` sulla riga prezzo (24 in
+34). La riga misura 46 **compreso** il `border-bottom` di 1px, perché è border-box.
+
+In Figma la riga era `counterAxisAlignItems: CENTER` con padding **8/8**: il `minHeight: 46`
+spingeva la scatola a 46 e Figma **spartiva** i 5px di slack fra sopra e sotto, portando il
+testo a `+10,5`. La correzione non tocca l'allineamento — che per le altre due righe è giusto,
+perché lì il centraggio è quello del flex interno — ma il **padding**: `paddingBottom: 13` sulla
+sola `type=1-row`, così il totale resta `8 + 24 + 13 + 1(stroke) = 46` e lo slack cade tutto
+sotto, come nel `display: block` del kit.
+
+⚠ Il primo tentativo, `paddingBottom: 14`, ha dato **47**: con `strokesIncludedInLayout: true`
+lo stroke di 1px **si somma** alla scatola. Il conto da fare è `pt + contenuto + pb + stroke`.
+
+**Dopo**, righe e testi su `a03` **e** `b03`, quattro bande, in call pulita:
+
+    a03 xs  1-row 502/510 · 2-row 548/565 · price 607/620
+    a03 sm  1-row 250/258 · 2-row 296/313 · price 355/368
+    a03 md  1-row 310,19/318,19 · 2-row 356,19/373,19 · price 415,19/428,19
+    a03 lg  1-row 385/393  · 2-row 431/448  · price 490/503
+
+cioè il kit alla cifra a tutte e quattro le bande, su tutti e due i consumatori.
+
+> ⚠ **La prima verifica diceva `+2,5` su b03 a xs·sm·md, e non era vero.** Era stata letta
+> nella chiamata subito dopo quella che aveva riparato: `absoluteBoundingBox` non era ancora
+> stato ricalcolato. Riletta una chiamata più tardi, senza scrivere niente in mezzo, dà `+8`
+> su tutte e quattro. *Dopo una correzione la verifica va fatta in una chiamata SUCCESSIVA a
+> quella che ripara* — la stessa regola già pagata su `vol-01`, qui dal lato di un falso
+> positivo invece che di un falso negativo.
+
+## 7. Il filetto della tabella: un token col valore giusto e il ruolo sbagliato
+
+Campionando il pixel del filetto fra riga 2 e riga prezzo (x 200, y 430 a lg):
+
+| | kit | Figma |
+|---|---|---|
+| a03 | `rgb(198,198,201)` = **#C6C6C9** | `rgb(26,28,30)` ✗ |
+
+Lo stroke era legato a **`color/interaction/default/border/neutral`** (#1A1C1E), cioè un token
+con il ruolo di *bordo interattivo*. L'ancora vera è l'utility `border-xs-bottom
+border-sm-bottom` (`scheda-concept-a03-tabella.shtml:104` e `:116`) → `1px solid #c6c6c9`
+(`core.css:2575`), e il token giusto **esisteva già**:
+`component/advantage-detail-spec/border-color`, alias di `color/gray/80`.
+
+**Ma i due consumatori vogliono due colori diversi**, e non è un difetto: `core.css:2599-2604`
+dà `.mode-light .border-xs-bottom { border-color: #1a1c1e !important }`, e `b03` è
+`concept-b … mode-light` (`scheda-concept-b03-tabella.shtml:66`) mentre `a03` non ha nessuna
+classe di modo. Misurato dal DOM a 1334: a03 `rgb(198,198,201)`, b03 `rgb(26,28,30)`, **stesso
+markup riga per riga**.
+
+Fatto: la main torna al caso base (`border-color`, #C6C6C9) e le **8 righe bordate di b03**
+(2 righe × 4 bande) portano l'override sul gemello nuovo
+**`component/advantage-detail-spec/border-color-mode-light`** (alias di `color/black/10`),
+con l'ancora e la ragione in descrizione. Censimento sui 200 frame: **24 istanze del set, 12 su
+a03 e 12 su b03, zero altrove**, tutte col legame giusto.
+
+> **Non si porta con la collection `Theme`, e il conto lo dice in una riga.** Nel kit gli stati
+> sono **tre** — nessuna classe (#C6C6C9), `.mode-light` (#1A1C1E), `.mode-dark` (#C6C6C9, la
+> regola non lo tocca) — e `Theme` ne ha **due**. Il modo `light` di Figma copre sia «nessuna
+> classe» sia `.mode-light`: per il TESTO i due coincidono (#1A1C1E in entrambi) e per il
+> BORDO no. *Una collection di tema non è un carrier universale del tema: lo è finché i suoi
+> modi partizionano gli stati che il kit distingue davvero.*
+
+> **Il carrier è l'ISTANZA perché a discriminare è una classe sull'ANTENATO.** È la forma già
+> usata per `content-pattern`: main per il meccanismo (il filetto c'è, il caso base è quello
+> del kit), istanza per la scelta. E la main porta il **caso base**, non la maggioranza: qui i
+> consumatori sono uno e uno, e a rompere la parità è la cascata — `#C6C6C9` è la regola,
+> `.mode-light` è la sovrascrittura.
+
+## 8. Esito
+
+Altezze **2368 · 1850 · 2048,1875 · 2151** — il kit alla cifra, **Σ 0**.
+Cancello delle 200 altezze: quattro parti identiche al baseline
+(167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 = **555 590,4052**), zero sbordi.
+*Nessuna delle correzioni di questo giro ha mosso un pixel*: la prima era una
+**distribuzione** dentro una scatola già giusta, la seconda un colore.
+
+Diff a blocchi 8×8: **12,69 / 8,96 / 9,48 / 8,37 % → 12,05 / 8,50 / 9,07 / 8,06 %**.
+
+Regioni lette una per una, a tutte e quattro le bande. Le tre righe della tabella minimizzano
+ora a `dx=0, dy=0` (diff medio 6,9 / 10,5 / 9,6); le quattro regioni più calde di lg
+minimizzano a `dy=+1` con la differenza che crolla da 16÷22 a 4÷6, cioè rasterizzazione.
+
+**Residui dichiarati, nessuno di questa schermata:**
+
+- il marchio **«Crescere sostenibili»** è il grigio **deliberato** (deprecato, 26/08) — 114
+  blocchi su 1819 a xs, cioè il 6 % da solo;
+- il **marchio del piede a xs** rende inchiostro **117 contro i 124 del kit** (misurato:
+  148..264 contro 145..268) — voce aperta dal 21/08 **su tutte e 50 le pagine**;
+- il resto è antialiasing: il kit rasterizza in **sub-pixel** (frange colorate), Figma in
+  **scala di grigi**, e su una banda stretta e densa di testo la percentuale parte alta per
+  costruzione.

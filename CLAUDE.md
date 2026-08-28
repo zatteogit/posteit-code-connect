@@ -11792,3 +11792,65 @@ Dettaglio in [`scratchpad/schermata-a03.md`](scratchpad/schermata-a03.md).
 riga della tabella `102..255` su entrambi i lati (era 102..224), sottotitolo `99..395` — e
 resta uno scarto **verticale di 2-3px** dentro la riga (kit 398..411, Figma 400..414), da
 misurare contro il centraggio verticale di `.advantage-detail-spec`.
+
+## `a03` chiusa a Σ 0 (28/08) — lo slack di un `min-height` sta SOTTO, non intorno
+
+Altezze **2368 · 1850 · 2048,1875 · 2151**, il kit alla cifra; blocchi 8×8 **12,69 / 8,96 /
+9,48 / 8,37 % → 12,05 / 8,50 / 9,07 / 8,06 %**, e le **200 altezze identiche alla cifra**
+(555 590,4052 su tutte e quattro le parti) dopo entrambe le correzioni. Dettaglio in
+[`scratchpad/schermata-a03.md`](scratchpad/schermata-a03.md).
+
+**Fatti del kit da non ri-derivare** (`.advantage-detail-spec`, DOM su a03 e b03, quattro
+larghezze, **identici**): `display: block`, `padding: 8/4`, `min-height: 46`, border-box;
+il flex interno parte **sempre** a `riga.y + 8` e dentro di lui `align-items: center` centra
+il contenuto. Righe **46 · 59 · 50**, testo a **+8 / +17 / +13**. Il `border-bottom` di 1px
+sta sulle prime due righe e **non** sulla riga prezzo.
+
+> **Un `min-height` che eccede il contenuto in un blocco CSS lascia lo slack SOTTO; in
+> auto-layout centrato Figma lo spartisce.** La riga a una riga sola chiede 40 e ne rende 46:
+> nel kit i 5px avanzano tutti sotto il testo, in Figma diventavano 2,5 sopra e 2,5 sotto. La
+> correzione non è l'allineamento — che sulle altre due righe è giusto, perché lì a centrare è
+> il flex **interno** — è il **padding**: tutto lo slack come `paddingBottom`. *Prima di
+> cambiare un allineamento, chiedi quale nodo del kit stai modellando: la riga Figma è il
+> `.flex` interno, non il blocco che lo contiene.*
+
+> ⚠ **Con `strokesIncludedInLayout: true` lo stroke SI SOMMA alla scatola**, quindi il conto è
+> `pt + contenuto + pb + stroke`. Il primo tentativo (`paddingBottom: 14`) ha dato 47 invece
+> di 46, e il pixel di troppo era il filetto.
+
+> ⚠ **Una verifica letta nella chiamata subito dopo quella che ripara è stantia — e qui ha
+> prodotto un FALSO POSITIVO.** `b03` risultava a `+2,5` su tre bande su quattro; riletta una
+> chiamata più tardi, senza scrivere niente in mezzo, dà `+8` su tutte e quattro.
+> `absoluteBoundingBox` non era ancora stato ricalcolato. *La regola vale in entrambi i versi:
+> non solo «una correzione che sembra non arrivare», anche «un difetto che sembra comparire».*
+
+### Il filetto: stesso markup, due colori, e a discriminare è una classe sull'antenato
+
+Lo stroke delle righe era legato a **`color/interaction/default/border/neutral`** (#1A1C1E),
+cioè un token con il **valore giusto per un consumatore e il ruolo sbagliato per tutti e due**.
+L'ancora è l'utility `border-xs-bottom border-sm-bottom` → `1px solid #c6c6c9`
+(`core.css:2575`), e il token esisteva già: `component/advantage-detail-spec/border-color`.
+
+Ma `core.css:2599-2604` dà `.mode-light .border-xs-bottom { border-color: #1a1c1e !important }`,
+e **`b03` è `mode-light` mentre `a03` non ha nessuna classe di modo**: misurato dal DOM,
+`rgb(198,198,201)` contro `rgb(26,28,30)` con **markup identico riga per riga**. Creato il
+gemello `component/advantage-detail-spec/border-color-mode-light` (alias di `color/black/10`);
+la main porta il caso base, le 8 righe bordate di `b03` portano l'override. Censimento sui 200
+frame: **24 istanze, 12 su a03 e 12 su b03, zero altrove**.
+
+> **Una collection di tema non è un carrier universale del tema: lo è finché i suoi modi
+> partizionano gli stati che il kit distingue davvero.** Qui gli stati sono **tre** — nessuna
+> classe (#C6C6C9), `.mode-light` (#1A1C1E), `.mode-dark` (#C6C6C9: la regola non lo tocca) —
+> e `Theme` ne ha **due**. Il modo `light` di Figma copre sia «nessuna classe» sia
+> `.mode-light`: per il TESTO i due coincidono, per il BORDO no.
+
+> **Quando i consumatori sono uno e uno, a rompere la parità è la cascata.** La main porta il
+> **caso base** del kit e l'istanza porta la sovrascrittura — non «la maggioranza», che qui non
+> esiste. È la forma di `content-pattern` (*main per il meccanismo, istanza per la scelta*)
+> applicata a un colore.
+
+> **Il difetto non muoveva un pixel, e a nominarlo è stato il campionamento di UN pixel.** Un
+> filetto di 1px al posto giusto con il colore sbagliato è invisibile alle 200 altezze, alle
+> fasce (non tocca i due bordi) e, dentro un diff a blocchi su testo antialiasato, quasi
+> invisibile anche lì: la regione minimizzava già a `dx=0, dy=0`. Si vede confrontando
+> `im.getpixel((x, y))` sui due lati alla riga che il DOM dichiara.

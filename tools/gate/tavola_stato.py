@@ -235,11 +235,26 @@ CHIUSE -= RIAPERTE_NUMERI
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'a03', 'a05', 'assistenza-recupero-credenziali',
+    'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `a03` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 12,05 / 8,50 / 9,07 / 8,06 %), Sigma 0, 200 altezze identiche alla cifra dopo
+# ognuna delle due correzioni. Due difetti, tutti e due a ZERO pixel.
+# (1) Lo slack del `min-height: 46` della riga tabella: nel kit `.advantage-detail-spec` e'
+# `display: block`, quindi i 5px che avanzano cadono SOTTO il testo e il flex interno parte
+# sempre a `riga.y + 8`; in Figma `counterAxisAlignItems: CENTER` li spartiva (2,5 + 2,5).
+# Non si corregge l'allineamento — sulle altre due righe e' giusto, perche' li' a centrare e'
+# il flex interno — ma il padding: tutto lo slack come `paddingBottom` sulla sola `type=1-row`.
+# (2) Il filetto era legato a `color/interaction/default/border/neutral` (#1A1C1E, ruolo di
+# bordo interattivo) dove l'ancora e' `border-xs-bottom` -> #C6C6C9 (core.css:2575). E i due
+# consumatori vogliono due colori: `b03` e' `mode-light` (core.css:2599) e rende #1A1C1E,
+# `a03` non ha classe di modo e rende #C6C6C9 — stesso markup riga per riga. Main sul caso
+# base, override sulle 8 righe di b03 col gemello `-mode-light`. Non e' esprimibile con la
+# collection `Theme`: gli stati del kit sono TRE e i modi sono DUE.
+# Diario: `scratchpad/schermata-a03.md`.
 # `a02` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 3,12 / 1,84 / 2,70 / 2,44 % — la schermata piu' pulita del ciclo). Era a
 # Sigma 0 sui numeri. Tre difetti, tutti a ZERO pixel di altezza.
@@ -353,10 +368,7 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    'a03',
-    # `a03` aperta il 28/08: onde e titolo del blocco offerta corretti (v. sotto),
-    # resta la TABELLA — etichette 16/24 dove il kit da' 20/24 da sm, e il prezzo
-    # nero dove `.price-detail.text-emphasis` lo vuole blu. Vale per a03..a06.
+    # (vuoto: `a03` chiusa il 28/08, v. la nota sopra)
     # (`profilo` chiusa il 26/08)
     # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
     # live del 25/08. Chiusa `assistenza-home` (Sigma 300,87 -> 1,57, cancello visivo

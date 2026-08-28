@@ -1,5 +1,47 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (quattordicesimo giro) — `a03` chiusa
+
+**Tavola STATO: 35 chiuse verificate · 3 gate da rivalidare · 11 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), zero sbordi — **identica alla cifra** dopo ognuna delle due correzioni.
+
+`a03` era a Σ 0 sui numeri e riaperta per il solo cancello visivo. Blocchi 8×8
+**12,69 / 8,96 / 9,48 / 8,37 % → 12,05 / 8,50 / 9,07 / 8,06 %**. Due difetti, tutti e due a
+zero pixel di altezza:
+
+| difetto | raggio d'azione |
+|---|---|
+| lo **slack del `min-height: 46`** della riga tabella spartito fra sopra e sotto, dove nel kit (`display: block`) cade tutto sotto | main `type=1-row` → `a03` e `b03`, 8 righe |
+| il filetto legato a **`color/interaction/default/border/neutral`** (#1A1C1E, ruolo di bordo interattivo) dove l'ancora dà **#C6C6C9** | main + 8 override su `b03` |
+
+E il filetto ha due valori per un fatto del kit: `b03` è `mode-light` (`core.css:2599`) e
+rende #1A1C1E, `a03` non ha classe di modo e rende #C6C6C9, **con markup identico riga per
+riga**. Creato `component/advantage-detail-spec/border-color-mode-light`; la main porta il
+caso base, l'istanza la sovrascrittura. **Non** è esprimibile con la collection `Theme`: gli
+stati del kit sono **tre** e i modi sono **due**.
+
+Residui dichiarati, nessuno di questa schermata: il grigio **deliberato** di «Crescere
+sostenibili» (114 blocchi su 1819 a xs, il 6 % da solo), il **marchio del piede a xs** a 117
+contro i 124 del kit (voce aperta dal 21/08 su tutte e 50 le pagine), e l'antialiasing
+sub-pixel del kit contro quello in scala di grigi di Figma.
+
+Diario: [`scratchpad/schermata-a03.md`](scratchpad/schermata-a03.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione, quindi i
+commenti aperti non si leggono.
+
+### Il prossimo lavoro
+
+1. **Le 11 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a04`, poi `a05`, `a06`,
+   `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — hanno il cancello visivo
+   **ereditato**, non eseguito.
+
+---
+
 ## Stato al 28/08 (tredicesimo giro) — `a02` chiusa
 
 **Tavola STATO: 34 chiuse verificate · 3 gate da rivalidare · 12 da fare · 1 tagliata.**
