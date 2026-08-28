@@ -353,7 +353,11 @@ CHIUSE -= RIAPERTE_VISIVO
 # con questo valore — PIANO-SCHERMATE dice che in caso di divergenza ha ragione la
 # tavola, quindi il modo di non divergere e' non farle dire cose diverse.
 IN_CORSO = {
-    # (nessuna: `profilo` chiusa il 26/08)
+    'a03',
+    # `a03` aperta il 28/08: onde e titolo del blocco offerta corretti (v. sotto),
+    # resta la TABELLA — etichette 16/24 dove il kit da' 20/24 da sm, e il prezzo
+    # nero dove `.price-detail.text-emphasis` lo vuole blu. Vale per a03..a06.
+    # (`profilo` chiusa il 26/08)
     # il giro aperto e' il CICLO PER SCHERMATA sulla fascia riaperta dalla fotografia
     # live del 25/08. Chiusa `assistenza-home` (Sigma 300,87 -> 1,57, cancello visivo
     # compreso); la correzione della card `simple/default` ha mosso verso il kit anche

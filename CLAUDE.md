@@ -11699,3 +11699,54 @@ interventi** (555 590,4052). Dettaglio in
 ritagliate** con la stessa firma di a02, ma la causa a monte è una **larghezza**: il TEXT è
 331 dove il kit dà 356,83, quindi va a capo dove il kit non lo manda, il ritaglio nasconde
 la conseguenza e la pagina torna — su una schermata **chiusa**.
+
+## Ottanta onde che non dipingevano niente (28/08) — `scratchpad/onde-multiwrap-pattern.md`
+
+Trovata aprendo il cancello visivo di `a03`: il bordo fra il bianco e il blocco cyan è
+**curvo nel kit e dritto in Figma**. Il difetto è su **10 pagine × 4 bande × 2 onde = 80
+nodi**, otto delle quali **dichiarate chiuse**. Cancello: **200 altezze identiche alla
+cifra** (555 590,4052), zero sbordi.
+
+Fatto del kit da non ri-derivare (`core.css:8157-8176`):
+`.content-multiwrap.content-multiwrap-pattern` disegna **due** onde — `::before` sul primo
+`.content-wrap` a `top: -28`, `::after` sull'ultimo a `bottom: -28` — alte **28**, larghe
+100 %, con l'asset `bg-pattern-content-0N-cyan.png` **3300×100** a grandezza naturale,
+`background-position: center`.
+
+> **`absoluteRenderBounds` non nullo non prova che il nodo dipinga qualcosa.** Le istanze
+> erano larghe **9374** (fino a 10982) dentro genitori da 1334: con `STRETCH` la scatola
+> conserva gli scostamenti dai bordi, e il rettangolo interno — vincolato `CENTER` — scala
+> con lei fino a `x = −33450`. L'onda «renderizzava» 1334×28 alla `y` giusta (è il *frame di
+> pagina* a ritagliarla) e nel raster non arrivava **nessun inchiostro**. Ciò che rende è la
+> **scatola**, non il contenuto: il predicato che discrimina è la larghezza contro quella del
+> genitore.
+
+> **Il diff a blocchi non lo vede, e non è questione di soglia.** Fra un bordo curvo e uno
+> dritto la differenza è una falce di 20px su 1334: `a03` lg dava **2256 blocchi prima e 2256
+> dopo**. La prova è il **profilo del bordo campionato ogni 95px**, che passa da «piatto a
+> 765 su tutti e 15 i punti» a identico al kit su tutti e 15.
+
+> **La `y` dell'`::after` non è l'altezza del genitore.** Il `Wrap` include il
+> `margin-bottom: 32` dell'ultimo `.content-wrap` nel proprio padding, quindi `p.height`
+> sbaglia di 32. Il kit dice `bottom: -28` **rispetto all'ultimo wrap**: la posizione si
+> **deriva dai fratelli in flusso** (`primo.y − 28`, `ultimo.y + ultimo.height`), non si
+> scrive.
+
+**E il titolo che portava il margine dentro l'interlinea.** Su `a03`–`a06` × 4 bande il TEXT
+`content-heading` era **`24/44` senza stile** (28/50 a lg) dove il kit dà 24/36 (28/42) più
+`margin-bottom: 8`: il margine era stato sommato all'**interlinea**. Il totale tornava —
+container 44 e 50 su entrambi i lati — quindi nessuna misura di altezza poteva vederlo; a
+divergere era la posizione del testo dentro la scatola, 4-5px più in basso. Corretti con
+`component/section/heading` + `paddingBottom: 8` sul container: **16 nodi, zero pixel**.
+
+> *Un margine ripiegato nell'interlinea è la firma di chi ha copiato il numero invece del
+> meccanismo* — terza volta in tre giorni, dopo i padding scambiati di `form-01` e la ricetta
+> del multiwrap sbagliata di `appuntamenti-home`. La somma è giusta, la distribuzione no, e il
+> cancello numerico approva.
+
+⚠ **`a03` resta aperta**, con la misura: nella tabella le etichette sono 16/24 dove il kit dà
+**20/24 da sm** (`core.css:8826`, e `:13004` sotto 768 — e 20/24 non è `body/large`, che è
+20/28), e il prezzo è nero dove `.price-detail.text-emphasis` lo vuole **`rgb(0,71,187)`**
+(469 pixel blu campionati nel kit, zero in Figma). L'asse `color = default | accent` esiste su
+`advantage-detail-spec/**contenitore**`, non su `…/riga type=price`, che è il nodo che porta
+questo prezzo. Vale per `a03`–`a06`.
