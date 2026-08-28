@@ -286,3 +286,17 @@ scrim, con l'header della **maggioranza delle pagine ospiti**, censita sul marku
 > ma appendere in uno slot e poi rileggerne i fratelli nella stessa call fallisce, perché
 > l'append materializza lo slot e rigenera gli id. Due chiamate per banda: una che aggiunge, una
 > che toglie l'ereditato.
+
+### Le CTA: il bottone hugga, e la scatola era congelata a 142
+
+Le tre etichette del kit — «Chatta ora» · «Richiedi contatto» · «Chiama» — non sono una property
+di `wizard/default`: sono un TEXT annidato, e l'override sopravvive per nome. Scritte una per
+chiamata (scrivere `characters` dentro un'istanza annidata rigenera gli id dei fratelli).
+
+Il frame `link` era **`FIXED 142`** su tutte e quattro le varianti, dove nel kit `.btn-link`
+hugga il proprio contenuto: le tre CTA rendevano la stessa larghezza. Portato a `HUG`:
+**110 · 160 · 87** contro i **109,33 · 159,3 · 86,63** del kit — entro 0,7, cioè
+l'arrotondamento della scatola di un TEXT che hugga, il pavimento già dichiarato per la
+paginazione. **Zero altezze mosse**, perché il link è alto 24 comunque: è un difetto che nessun
+cancello numerico poteva vedere, e si vede solo guardando tre bottoni della stessa larghezza
+con tre etichette diverse.
