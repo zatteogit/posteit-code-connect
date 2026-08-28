@@ -10050,3 +10050,58 @@ ritirata invece che cablata.
 
 ⚠ **Aperta**: `header` — la famiglia che sta su tutte e 50 le pagine — **non ha un template
 Code Connect**. La mappa include ⇄ variante qui sopra è ciò che serve per scriverlo.
+
+## Un censimento che legge tre carrier su quattro (27/08) — e la famiglia `button-group`
+
+Seconda famiglia del ciclo. Dettaglio in
+[`scratchpad/orfane-variabili.md`](scratchpad/orfane-variabili.md) §correzione. Cancello:
+quattro somme di parte identiche alla cifra (**555 630,4052**).
+
+> **Il rapporto sulle orfane contava alias fra variabili, legami da stile e
+> `node.boundVariables` — e mancava il quarto carrier, gli ALIAS SU PROPERTY**
+> (`instance.componentProperties[k].boundVariables.value`, che compare anche aggregato sotto
+> `node.boundVariables.componentProperties`). È la trappola già scritta qui il 06/08 —
+> *«un censimento che guarda un carrier solo accusa chi usa quello migliore»* — e il rapporto
+> ci è caduto dentro nello stesso modo del predecessore che quella nota descriveva. Misurato
+> su tutte le page di libreria (31.307 nodi) e sui 200 frame (85.446): **quattro** variabili
+> vivono solo di quel carrier, e **due erano nell'elenco delle 104**. Conto rivisto: **102**.
+
+> **Il rapporto trovava sorprendente proprio il caso esemplare, ed era il predicato.**
+> `component/button/group/responsive-size` — «citata più volte come *la* forma raccomandata …
+> che sia a zero consumatori è il segnale più interessante dei 54» — è consumata dalle due
+> varianti `responsive=true` **e da ~68 istanze di pagina**. *Quando un censimento accusa
+> l'esempio che il tuo stesso file addita come modello, sospetta di te.*
+
+> ⚠ **E una deprecazione era stata scritta su quel dato.** `component/header/top/show-bar-from-sm`
+> l'avevo ritirata come «portatore sbagliato: è una scelta per pagina, non per modo». La scelta
+> *è* per pagina — `banner` è l'unica delle 37 che dà `hidden-xs` al `#content-fedbar` — ma il
+> modo in cui la pagina la esprime è **l'alias del token per modo sulla property d'istanza
+> `show-top-bar`**, cioè esattamente la composizione «BOOLEAN di componente × BOOLEAN
+> responsive» che questo file documenta. Revocata.
+
+**La famiglia `button-group/default`**, chiusa con tre incoerenze fra le quattro varianti:
+
+- le due `layout=stacked` **non portavano `component/button/group/margin`**, e tutti e sette i
+  loro consumatori scrivevano lo stesso 8 a mano, banda per banda — la firma già nota di una
+  main sbagliata. Legato sulla main e sulle sette istanze: zero pixel mossi.
+- `responsive=false, layout=stacked` era **`HUG` in larghezza** dove le altre tre sono `FILL`.
+  Il kit dà al `.btn-container` la larghezza del suo box (misurato: 390 su `gamma`, **183** su
+  `b01` e `menu`, che lo hanno in una colonna): con `FILL` quelle due bande escono **183**, il
+  valore del kit, dove prima erano 164 e 209.
+- il template Code Connect leggeva ancora **due istanze figlie fisse** e non lo SLOT `Bottoni`,
+  che c'è dal 19/08 — la property risultava «non letta» al gate.
+
+> ⚠ **Legare un padding sulla main non fa ereditare il LEGAME alle istanze che avevano un
+> override numerico uguale al vecchio valore: fa ereditare il NUMERO risolto nel contesto
+> della main.** Le due istanze `sm` avevano `paddingBottom: 0` come la main; legata la main,
+> hanno letto **8** — il valore del token al modo di *default* della collection — mentre
+> `resolveForConsumer` sul nodo dava correttamente 0. Si ripara legando anche l'istanza, e la
+> firma è che i due numeri non coincidono: *quando `n.paddingBottom` e `variabile.resolveForConsumer(n)`
+> divergono, il nodo porta un letterale, non il legame.*
+
+**Fatti del kit da non ri-derivare** (`.btn-container` con `block-xs`, misurato su `b03`,
+`b01`, `gamma`, `menu` a 414 e 768): a xs il container è **104** con `margin` 16/0/**8**/0, gli
+span sono 52 (btn 36 + margini 8/8) e sono impilati; a sm il container è **52**, margine
+16/0/**0**/0, e gli span tornano inline. La larghezza è quella del box: 390 su `gamma`
+(colonna piena), **183 a x=219** su `b01` e `menu` (colonna destra). ⚠ `.btn-responsive` è una
+classe del **`.btn`**, non del contenitore.
