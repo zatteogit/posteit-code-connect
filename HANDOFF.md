@@ -1,5 +1,58 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (tredicesimo giro) — `a02` chiusa
+
+**Tavola STATO: 34 chiuse verificate · 3 gate da rivalidare · 12 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi — **identica alla cifra** dopo ognuno
+dei quattro interventi.
+
+`a02` è la schermata più pulita del ciclo: blocchi 8×8 **3,12 / 1,84 / 2,70 / 2,44 %**. Tre
+difetti, tutti a zero pixel:
+
+| difetto | raggio d'azione |
+|---|---|
+| la prima voce di `.list-check` rendeva **una riga dove il kit ne fa due** (`Content` `FIXED 24` che ritaglia un TEXT da 48, più un a capo forzato nella stringa) | `a02` lg + 4 override inerti a sm |
+| il morsetto del breadcrumb stava sulla **radice** invece che sullo **span** | main → **17 istanze md** corrette da sé |
+| `trim=clamp` a lg, dove `-md-trim-b` è in **banda chiusa 992–1199** | **16 frame lg** |
+
+Tolti anche i quattro `__backup content-main · offerta errata` (spenti, su a02), che avevano
+già fatto rispondere il falso a un censimento.
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione, quindi i
+commenti aperti non si leggono.
+
+### Il prossimo lavoro
+
+1. **Le 12 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a03`, poi `a04`–`a06`,
+   `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **`brand` (chiusa) ha sei voci di lista ritagliate**, xs ×2 · sm ×2 · md ×2, con la
+   firma di a02 — ma la causa a monte è una **larghezza**: il TEXT è 331 dove il kit dà
+   **356,83**, quindi va a capo dove il kit non lo manda; il ritaglio nasconde la
+   conseguenza e la pagina torna. Kit: `li` **32 su tutte e sei a sm**, 56 su due a xs, 56
+   su quattro a md, 34 a lg.
+4. ⚠ **Il separatore del breadcrumb, su 34 schermate**: kit `/` **12,78** e `→` ~18,9 con
+   **4,5** di whitespace fra i `li`; Figma `wrap` **16** e **23** con `itemSpacing` **0**. A
+   lg la terza voce parte a 294 dove il kit la mette a 297,95. Correzione di famiglia, solo
+   orizzontale — chiede la misura del `→`.
+5. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e non eseguita. Per decisione
+   dell'utente: prima si misura il **+8 a xs** che non ha ancora una causa, poi si decide.
+6. **Architettura §2 e §3** contro i template Code Connect, e le 2646 spaziature del piano
+   letterali.
+7. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+8. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint`
+   (`CENSIMENTO.md` 27).
+9. `copertura_cc.mjs`: **10 componenti produttivi scoperti** e 1 template orfano.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
 ## Stato al 28/08 (dodicesimo giro) — `a01` chiusa
 
 **Tavola STATO: 33 chiuse verificate · 3 gate da rivalidare · 13 da fare · 1 tagliata.**

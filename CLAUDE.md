@@ -9516,7 +9516,7 @@ sono scopate a `li + li:not(:last-child)` — mai la prima voce, mai la corrente
 | | che cosa fa | chiede `data-trim`? |
 |---|---|---|
 | **trim-A** (`-xs-trim-a`, `-sm-trim-a`, `core.css:8946 · 13049 · 13910`) | `a::after { content: "..." }` **appende** tre punti dopo l'etichetta, che resta intera | **no** |
-| **trim-B** (`-md-trim-b`, `core.css:8963 · 13063 · 13924`) | lo `<span>` diventa `inline-block; vertical-align: middle; max-width: 60px; text-overflow: ellipsis` | **sì** |
+| **trim-B** (`-md-trim-b`, `core.css:8963 · 13063 · 13924`, e `:14224` in **banda chiusa 992–1199**) | lo `<span>` diventa `inline-block; vertical-align: middle; max-width: 60px; text-overflow: ellipsis` | **sì** |
 
 Asse ora **`false | dots | clamp`**. Chi usa cosa, censito su markup e DOM: `data-trim="trim"`
 sta su **16 pagine**, dove il breadcrumb rende **0×0 sotto 992** e da md vale il B (su `a01` a
@@ -11646,3 +11646,56 @@ Due difetti, tutti e due di **contenuto** e tutti e due a zero pixel.
 nessuno dei tre include**. I due TEXT hanno `absoluteRenderBounds === null` — un antenato è
 spento — quindi non rendono e il suo Σ 0 resta intatto: è materiale morto dentro un
 `main-pills` invisibile. Va tolto nel giro di `a02`, che è la prossima del grappolo.
+
+## Un valore inerte è un difetto che aspetta il meccanismo (28/08, `a02` chiusa)
+
+Trentottesima schermata col cancello visivo eseguito, e la più pulita del ciclo: blocchi
+8×8 **3,12 / 1,84 / 2,70 / 2,44 %**. Σ era **0** dai numeri (2475 · 2125 · 2451,1875 ·
+2412, il kit alla cifra); le **200 altezze sono rimaste identiche dopo ognuno dei quattro
+interventi** (555 590,4052). Dettaglio in
+[`scratchpad/schermata-a02.md`](scratchpad/schermata-a02.md).
+
+> **Una scatola che contraddice i propri figli è sempre un ritaglio che aspetta.** La prima
+> voce di `.list-check` rendeva una riga dove il kit ne fa due: il TEXT dichiarava 48 e
+> `absoluteRenderBounds` ne dava **19,7**, perché il frame `Content` dentro `list/item` era
+> `FIXED 24` con `clipsContent`. L'item era `FIXED 56` — **il valore giusto** — quindi
+> nessuna misura di altezza poteva vederlo, ed è il quarto alibi di questo tipo in un mese.
+> La main è corretta (`Content` `HUG` su tutte e 17 le varianti): a divergere era un
+> override d'istanza su `primaryAxisSizingMode`, che su un auto-layout **verticale** *è*
+> l'altezza.
+
+> **Il morsetto stava sull'elemento invece che sullo SPAN, e il kit lo dice in una riga.**
+> `-md-trim-b` mette `max-width: 60px` sul `<span>`; in Figma stava sulla **radice**
+> dell'item, che usciva 60 in tutto contro i 72,78 del kit, con `label-clamp` a sbordarci
+> dentro a 94. Spostato sul `label-clamp` della main: **17 istanze su 17** corrette da sé —
+> label a 60 dove il testo è lungo, naturale (46, 39) dove è corto. *Quando un morsetto
+> produce un overflow invece di un troncamento, non è il valore a essere sbagliato: è il
+> nodo.*
+
+> **⚠ `-md-trim-b` sta in una BANDA CHIUSA** — `@media (min-width: 992px) and
+> (max-width: 1199px)` (`core.css:14029` → `:14224`): vale **solo a md**, mai a lg. Corregge
+> la nota del 27/08, che diceva «md+». È la non-contiguità di `core.css` già documentata, e
+> qui decide 16 frame.
+
+> **Un valore sbagliato e INERTE non è un valore innocuo: è un difetto che aspetta la
+> correzione del meccanismo che lo esercita.** A lg sedici frame portavano `trim=clamp` —
+> senza effetto, perché nessuno clampava — e il morsetto nuovo li ha fatti troncare tutti
+> insieme, in un punto in cui il kit non tronca. Il sintomo compare **nello stesso giro**
+> della correzione e si legge come una sua regressione. Portati a `trim=false`, con le
+> etichette verificate contro md su 34 schermate (**zero divergenze**).
+
+> **Un backup spento non è materiale neutro: è un censimento che risponde il falso.** Il
+> primo censimento dei link inline aveva accusato `a02` di portare tre frasi che nel kit non
+> ha — vero, ma i due TEXT stavano dentro `__backup content-main · offerta errata`,
+> `visible: false`, con `absoluteRenderBounds === null`. *Un predicato che non filtra su ciò
+> che RENDE conta il materiale morto insieme a quello vivo* — e lo stesso predicato, su
+> `gamma`, ha prodotto sette accuse di cui **sette dentro sottoalberi spenti** (TEXT larghi
+> **1**). Cancellati i quattro backup, a pagina invariata.
+
+⚠ **Aperte, con la misura.** Il **separatore del breadcrumb** è 3–4px più largo del kit su
+34 schermate (kit `/` **12,78** e `→` ~18,9 con **4,5** di whitespace fra i `li`; Figma
+`wrap` 16 e 23 con `itemSpacing` 0): a lg la terza voce parte a 294 dove il kit la mette a
+297,95 — correzione di famiglia, solo orizzontale. E **`brand` ha sei voci di lista
+ritagliate** con la stessa firma di a02, ma la causa a monte è una **larghezza**: il TEXT è
+331 dove il kit dà 356,83, quindi va a capo dove il kit non lo manda, il ritaglio nasconde
+la conseguenza e la pagina torna — su una schermata **chiusa**.

@@ -235,11 +235,31 @@ CHIUSE -= RIAPERTE_NUMERI
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'a02', 'a03', 'a05', 'assistenza-recupero-credenziali',
+    'a03', 'a05', 'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `a02` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 3,12 / 1,84 / 2,70 / 2,44 % — la schermata piu' pulita del ciclo). Era a
+# Sigma 0 sui numeri. Tre difetti, tutti a ZERO pixel di altezza.
+# (1) La prima voce di `.list-check` rendeva UNA riga dove il kit ne fa due: la stringa
+# portava un a capo FORZATO (solo a lg) e il frame `Content` dentro `list/item` era
+# `FIXED 24` con `clipsContent`, cioe' ritagliava un TEXT da 48. Il main e' corretto
+# (`Content` HUG su tutte e 17 le varianti): a divergere era un override d'istanza su
+# `primaryAxisSizingMode`, che su un auto-layout verticale E' l'altezza. E siccome l'item
+# era `FIXED 56` — il valore giusto — nessuna misura di altezza poteva vederlo.
+# (2) Il breadcrumb a md: il kit clampa la voce di mezzo a 60 e Figma rendeva il testo
+# intero sovrapposto alla voce dopo. Il morsetto stava sulla RADICE dell'item invece che
+# sullo SPAN (`label-clamp`), quindi l'item usciva 60 in tutto contro i 72,78 del kit.
+# Spostato sulla main: tutte e 17 le istanze md si sono corrette da se'.
+# (3) E la correzione della main ha reso visibile un valore latente sbagliato su SEDICI
+# frame lg, che portavano `trim=clamp` dove `-md-trim-b` sta in una BANDA CHIUSA
+# (992-1199, core.css:14029) e a lg non si applica. Portati a `trim=false`, etichette
+# verificate contro md su 34 schermate: zero divergenze.
+# Tolti anche i quattro nodi `__backup content-main · offerta errata`, spenti, che avevano
+# gia' fatto rispondere il falso a un censimento (i due TEXT dentro non rendono).
+# 200 altezze identiche alla cifra (555.590,4052) dopo ognuno dei quattro interventi.
 # `a01` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 12,02 / 9,28 / 9,00 / 8,73 %, affiancamento a scala 1 su xs e lg). Era a
 # Sigma 0 sui numeri. Due difetti di CONTENUTO, tutti e due a ZERO pixel di altezza.
