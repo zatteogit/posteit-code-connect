@@ -81,3 +81,56 @@ un'ancora**.
 > **La firma di una generazione automatica è la descrizione, non il valore** — la stessa
 > regola trovata sulla famiglia accordion, e qui separa le 21 in due mucchi con lavori
 > diversi. Un `grep` sulla descrizione fa la partizione in un secondo.
+
+## Secondo giro, con due agenti sulla misura kit-side (28/08)
+
+Le due misure sono di **sola lettura** e non toccano Figma, quindi si possono fare in
+parallelo mentre le scritture restano serializzate. Rapporti in
+[`scratchpad/misura-figure-tile.md`](misura-figure-tile.md) e
+[`scratchpad/misura-breadcrumb-liste.md`](misura-breadcrumb-liste.md).
+
+**Cancello: le quattro parti del dump identiche alla cifra** (555 630,4052), zero sbordi.
+
+### Sei deprecate, tutte con la misura che le condanna
+
+| token | che cosa dice la misura |
+|---|---|
+| `table/figure/padding-{x,y}` | `<figure>` nel kit è solo **`.figure-table`** (le classi `.figure` e `.table-figure` non esistono), su una pagina di produzione, e in `core.css` 11748-11860 **non ha mai un padding**: `0/0/0/0` alle quattro larghezze. Il padding sta sul FIGLIO `.figcaption`, che è un altro elemento |
+| `tile/gap` | in tutto `core.css` **nessuna** proprietà `gap` è collegata a `.panel-tile`: `gap: normal` su 21 istanze rese |
+| `tile/margin` | **0 su quattro pagine su cinque**; su `posteid` il margine c'è ma viene da `.panel-group-pills .panel + .panel`, che il tile eredita solo perché lì porta anche la classe base `.panel` |
+| `list-item/font-size` | **nessuna classe `.list-item` esiste nel kit**, e nessuna famiglia di lista dichiara un `font-size`: è sempre ereditato. La rampa 16→18 è quella di `display-pop`, e la porta `component/section/body/font-size` |
+| `breadcrumbs/responsive-show` | doppione di `hero/breadcrumb/show` **col valore sbagliato**: dice `false·true·true·true`, ma le pagine nascondono con `hidden-xs hidden-sm`, cioè sotto 992 |
+
+> **Un token di una famiglia che porta il valore di un'ALTRA famiglia è un'ancora falsa, e
+> si smaschera solo chiedendo alla cascata chi vince.** `tile/margin` aveva un valore che
+> il DOM conferma (16·24·32 su `posteid`) e un'attribuzione sbagliata: quel margine è di
+> `.panel-group-pills .panel`, e il tile lo prende in prestito in un contenitore solo. Su
+> quattro pagine su cinque vale 0. `CSS.getMatchedStylesForNode` lo dice in una riga; il
+> valore, da solo, avrebbe confermato il token.
+
+> **E un'assenza misurata è un risultato, non un buco nel lavoro.** «`.list-item` non esiste
+> in tutto il kit» e «`.figure-table` non ha mai un padding» sono le due frasi che chiudono
+> tre token: costano una ricerca ciascuna e valgono quanto un numero.
+
+### Due cablate, e una era uno stato che non rendeva niente
+
+- **`breadcrumb/item/max-width`** = `9999 · 9999 · **60** · 9999`, cioè esattamente la
+  rampa misurata (`.breadcrumb-md-trim-b span[data-trim]{max-width:60px}`, `core.css:14224`,
+  **banda chiusa 992-1199**; misurato su `approfondimento`: 60 a 1024, `none` a 1334, e
+  0×0 sotto 992 perché la colonna è nascosta). Il token era giusto e non lo consumava
+  nessuno.
+  > ⚠ **E la variante che avrebbe dovuto consumarlo non troncava.** Le quattro `trim=clamp`
+  > — rinominate ieri da `trim=true` quando l'asse è diventato `false | dots | clamp` —
+  > avevano `textTruncation: DISABLED` e nessun `maxWidth`: rendevano **identiche a
+  > `trim=false`**. Uno stato dichiarato che non rende niente, introdotto ieri da me
+  > insieme all'asse. Ora `maxWidth` è legato sulla VARIANTE (su un TEXT non è legabile —
+  > *«invalid field for text node: maxWidth»*) e il TEXT ha `ENDING` + `maxLines: 1`.
+- **`list/file/item/margin-bottom`** = 17,6 costante (`.list-file li{margin-bottom:1.1rem}`,
+  `core.css:11069`, con `:last-child` a 0). Legato al `gap` dello SLOT `Items` di
+  `list/file`, che stava a **16 letterale**. Il componente ha **zero istanze vive** —
+  legittimo per una libreria — e infatti il cancello non si muove.
+
+⚠ **Aperta, e trovata di passaggio**: `component/list-file/item-min-height` (`0·98·98·78`)
+**ha un consumatore** ma, misurato, **nessuna regola `.list-file` dichiara un `min-height`**:
+l'unico `min-height: 1px` osservato è quello che Bootstrap dà a `col-*`. È un caso diverso
+dalle orfane — un nodo che porta un valore inventato — e va chiuso guardando il nodo.
