@@ -235,11 +235,24 @@ CHIUSE -= RIAPERTE_NUMERI
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'a05', 'assistenza-recupero-credenziali',
+    'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `a05` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 12,39 / 8,59 / 9,57 / 8,13 % -> 11,62 / 7,67 / 9,05 / 7,64 %), Sigma 0, 200
+# altezze identiche alla cifra dopo ognuna delle tre correzioni.
+# (1) L'asse `valore-in-evidenza` del set boxed esisteva, rendeva il blu giusto, e aveva
+# ZERO consumatori su 84 istanze: il kit lo vuole solo su a05 (`.text-emphasis` sui valori
+# dei box), quindi 12 istanze su 84 sono passate a True.
+# (2) Contenuto dei box e nota (il `<br>` come U+2028: con uno spazio la nota starebbe su una
+# riga a lg dove il kit ne fa due).
+# (3) La nota era 8px piu' in basso con l'altezza del blocco esatta — due errori che si
+# compensano: `Box.paddingBottom` 8 + `nota-wrap.paddingTop` 16 dove il kit da' 8 + 8, e il
+# `btn-container` con 8 in meno. Corretto sulla main (varianti sm/md/lg), altezze invariate.
+# A xs era gia' giusto perche' lo stesso totale era portato da un nodo diverso.
+# Diario: `scratchpad/schermata-a05.md`.
 # `a04` entra in CHIUSE il 28/08: era a Sigma 0 sui numeri e mancava il cancello VISIVO,
 # eseguito alle quattro bande (blocchi 8x8 12,13 / 8,80 / 8,64 / 8,59 % -> 11,58 / 8,03 /
 # 8,64 / 8,43 %), 200 altezze identiche alla cifra dopo ognuna delle tre correzioni.

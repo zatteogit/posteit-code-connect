@@ -1,5 +1,40 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (sedicesimo giro) — `a05` chiusa
+
+**Tavola STATO: 37 chiuse verificate · 3 gate da rivalidare · 9 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero sbordi — identica alla cifra dopo ognuna delle
+tre correzioni.
+
+`a05` era a Σ 0 sui numeri. Blocchi 8×8 **12,39 / 8,59 / 9,57 / 8,13 % → 11,62 / 7,67 /
+9,05 / 7,64 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| l'asse **`valore-in-evidenza`** del set boxed esisteva, rendeva il blu giusto e aveva **0 consumatori su 84 istanze** | 12 istanze (a05 è l'unica pagina con `.text-emphasis` sui valori) |
+| contenuto dei box e nota (il `<br>` come **U+2028**) | a05 |
+| la nota **8px più in basso** con l'altezza del blocco esatta — due errori che si compensano | main `template=boxed`, **7 pagine** |
+
+Sulla nota: `Box.paddingBottom` 8 + `nota-wrap.paddingTop` 16 dove il kit dà 8 + 8, con il
+`btn-container` che ne aveva 8 in meno — quindi il **bottone era al posto giusto** e il totale
+pure. A xs era già corretto perché lo stesso totale era portato da un nodo diverso.
+
+Diario: [`scratchpad/schermata-a05.md`](scratchpad/schermata-a05.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 9 `⬜`**, per grappolo: `a06`, `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali` — tutte a Σ 0 sui numeri, manca il cancello visivo.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md`: da guardare nel giro
+   di `b04`.
+4. ⚠ Restano **12 sottolineature di nodo intero** con offset `AUTO`: sono di componente e
+   vanno calibrate al loro tier.
+
+---
+
 ## Stato al 28/08 (quindicesimo giro) — `a04` chiusa, e due difetti di sistema
 
 **Tavola STATO: 36 chiuse verificate · 3 gate da rivalidare · 10 da fare · 1 tagliata.**

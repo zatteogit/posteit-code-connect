@@ -11907,3 +11907,48 @@ AUTO` disegna ≈ 0,21 em sotto la baseline, Chromium ≈ 0,07 em; a **`1 PIXELS
 > riga intera è più bassa di 1 per rasterizzazione e la **distanza filo − glifi è 2 in
 > entrambi**. *Prima di ritarare, chiedi se a essere spostata è la sottolineatura o tutta la
 > riga.*
+
+## `a05` chiusa (28/08) — un asse costruito bene e senza consumatori
+
+Altezze **2179 · 1761 · 1959,1875 · 2006**, Σ 0; blocchi 8×8 **12,39 / 8,59 / 9,57 / 8,13 %
+→ 11,62 / 7,67 / 9,05 / 7,64 %**, e le **200 altezze identiche alla cifra** dopo ognuna delle
+tre correzioni. Dettaglio in [`scratchpad/schermata-a05.md`](scratchpad/schermata-a05.md).
+
+**Fatto del kit da non ri-derivare**: `.text-emphasis` sui valori dei box
+(`.advantage-detail-spec-boxed`) compare **solo su `a05`** — `b04` e `content-hero-00` (che
+serve `home`, `banner`, `milano-cortina`, `landing`, `premium`) danno `fs-medium fw-bold mb-0`
+nudo. E la nota è `mt-1 mt-sm-2` su **tutti e sette** i consumatori, cioè 4 a xs e 8 da sm.
+
+> **Un asse costruito bene e mai usato non è una property orfana.** `valore-in-evidenza =
+> True | False` esisteva, la variante `True` rendeva `#0047BB`, e **84 istanze su 84 erano
+> `False`**: ogni censimento strutturale lo trova sano, perché a mancare non era il carrier ma
+> il **consumatore**. Lo nomina solo il kit, e sono 12 istanze su 84.
+
+> ⚠ **`setProperties` che cambia una variante invalida i FRATELLI, e ricamminare da una radice
+> ri-fetchata NELLA STESSA CHIAMATA non basta.** I tre box sono fratelli dentro lo stesso
+> SLOT: la prima passata ne ha scritti 4 su 12 e gli altri 8 hanno risposto «Node not found»
+> anche ri-risolvendo per id. La forma che regge è la **passata idempotente** — raccogli gli
+> id, prova a scrivere tutti, ripeti finché non ne resta nessuno: qui due giri, 4 + 8.
+
+### Due errori che si compensano dentro lo stesso blocco
+
+La nota era **8px più in basso**, con l'altezza del blocco esatta: `Box.paddingBottom = 8`
+**più** `nota-wrap.paddingTop = 16` faceva 24 dove il kit dà 8 + 8, e il `btn-container` ne
+aveva 8 in meno (24 invece di 32) — quindi il **bottone era al posto giusto** e il totale pure.
+Corretto sulla main, altezze delle varianti invariate (206 · 222 · 222).
+
+> **A xs era già giusto, e la somma lo dice: `Box.paddingBottom = 0` + `nota-wrap.paddingTop =
+> 20` è lo stesso totale del kit (`mb-3` 16 + `mt-1` 4) portato da un nodo diverso.** Il difetto
+> esisteva solo dove i due addendi non si sommavano allo stesso numero — cioè la firma di
+> «distribuzione sbagliata, totale giusto» vista dentro un contenitore invece che fra due.
+
+> **Il censimento delle utility PER CONSUMATORE è ciò che autorizza la correzione sulla main.**
+> Sette pagine usano `template=boxed` e tutte danno alla nota `mt-1 mt-sm-2`: nessuna
+> differenza da lasciare come override. *Quando i consumatori chiedono la stessa cosa il tier è
+> la main; quando chiedono cose diverse, la main porta il comune.*
+
+> ⚠ **Dopo la correzione la geometria è rimasta stantia su tre bande su quattro, e la firma è
+> un nodo che si contraddice**: `nota-wrap` dichiarava `paddingTop: 8` e `h: 52` (che sarebbe
+> 44). Né la camminata di ricalcolo né `absoluteBoundingBox` la sciolgono — serve la
+> **scrittura di perturbazione** (`itemSpacing ± 0,01` e ritorno, ripristinando dopo il legame
+> a variabile, perché scriverlo dentro un'istanza lo cancella).
