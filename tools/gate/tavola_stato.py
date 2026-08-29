@@ -252,9 +252,21 @@ CHIUSE -= RIAPERTE_NUMERI
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
     'cerca-risultati-luoghi',
-    'b02', 'b03', 'b04', 'b05',
+    'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `b02` esce dalle RIAPERTE_VISIVO il 29/08, il giro dopo `b01`: cancello visivo ESEGUITO alle
+# quattro bande (blocchi 8x8 13,36 / 9,07 / 9,21 / 8,83 %), Sigma 0 (2209 / 1757 / 1979,1875 /
+# 2034), 200 altezze a 555.590,4052. CHIUSA SENZA CORREZIONI, ed e' il risultato: i suoi due
+# difetti li aveva gia' chiusi il giro di `b01`, perche' erano di FAMIGLIA (la partizione
+# `xs | sm-md | lg` della <picture> sulle main sm e md di concept=b, e la mezzaluna a xs sulla
+# variante xs). Il gate qui e' servito a verificarlo su un SECONDO consumatore, che e' la sola
+# prova che una correzione di famiglia sia arrivata: mezzaluna identica al kit su 9 colonne
+# su 9, e tutte le regioni in testa al diff minimizzano a (0,0) o (0,+1).
+# ⚠ Guardia di forma: le immagini variano 2/3/3/3 ed e' ATTESO — la terza e' l'onda
+# (`concept-b::after`), che il kit spegne a xs (core.css:12948). E' l'eccezione gia'
+# dichiarata: <picture> scambia il file, un BACKGROUND il breakpoint lo accende e lo spegne.
+# Diario: `scratchpad/schermata-b02.md`.
 # `b01` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 13,93 / 14,28 / 16,28 / 8,49 % -> 13,41 / 8,14 / 8,87 / 8,49 %), Sigma 0
 # (2261 / 1809 / 1979,1875 / 2034, il kit alla cifra), 200 altezze identiche alla cifra
