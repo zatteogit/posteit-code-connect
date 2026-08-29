@@ -1,5 +1,40 @@
 # Passaggio di consegne
 
+## Stato al 29/08 (diciannovesimo giro) — `b01` chiusa, e due difetti di FAMIGLIA
+
+**Tavola STATO: 40 chiuse verificate · 3 gate da rivalidare · 6 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie e zero sbordi — identica alla cifra
+dopo entrambe le correzioni.
+
+Σ era **0** dai numeri (2261 · 1809 · 1979,1875 · 2034, il kit alla cifra); mancava il gate.
+Blocchi 8×8 **13,93 / 14,28 / 16,28 / 8,49 % → 13,41 / 8,14 / 8,87 / 8,49 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| la `<picture>` di Concept B cambia **file** col breakpoint e la partizione è **`xs \| sm-md \| lg`**; Figma ne portava due (`xs \| sm-md-lg`) e a sm e md dipingeva la fotografia di lg | **2 main**, propagate a 24 frame su 24 (b01 b02 b03 b04 b05 menu) |
+| la **mezzaluna a xs**: `concept-b` porta gli stessi due pseudo di `concept-a.mode-promo` (`core.css:13012-13039`, blocco condiviso; l'unica differenza è `bottom: 0` contro 24). Figma aveva un'approssimazione 375×120 piatta | **1 variante** della main, 5 pagine b + menu |
+
+I due `content-abstract-limitless{,-sm}-02` hanno la **stessa scatola 580×470** e sono due
+fotografie diverse: si distinguono solo campionando il reso, e nessun censimento sulle
+scatole poteva vederlo. La sagoma è stata ricostruita **dalla formula** (il `d` ha 1410
+vertici e 19.937 caratteri, oltre il limite di `use_figma`): profilo identico al kit
+**13 colonne su 13 con |Δ| ≤ 1**, e **9 su 9** su ciascuna delle altre quattro pagine b.
+
+Diario: [`scratchpad/schermata-b01.md`](scratchpad/schermata-b01.md).
+
+⚠ **Aperta per il giro di `b05`.** Quella pagina **non è della famiglia limitless**: il kit le
+dà `content-abstract-promo-01` (**940×471**) da sm e `-promo-xs-01` (767×271) a xs, con la
+scatola della foto a **938×470 / 738,42×370 / 764,16×270** contro i 580×470 di Figma. Le due
+schede sono già nella page `Asset` (cascata al 2º gradino) e il **fill** si può correggere per
+istanza; la **scatola no** — prova controllata su `b05 — md`:
+`resizeWithoutConstraints(938, 470)` → `err=nessuno`, rilettura **580**, il no-op silenzioso
+della struttura interna di un'istanza. Il carrier naturale è un valore **`concept = b-promo`**
+sul set `hero/intro` (4 varianti), perché il kit marca `b05` `concept-b mode-promo`.
+
+**La prossima è `b02`**, che condivide tutto con `b01` e ha già ricevuto entrambe le
+correzioni: le resta il solo cancello visivo.
+
+
 ## Stato al 29/08 (diciottesimo giro) — `assistenza-recupero-credenziali` chiusa
 
 **Tavola STATO: 39 chiuse verificate · 3 gate da rivalidare · 7 da fare · 1 tagliata.**

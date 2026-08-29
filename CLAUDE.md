@@ -12140,3 +12140,71 @@ blocchi accesi.
 > di `b01`/`b02` sono l'altra metà della stessa storia — un valore **giusto** messo a mano
 > invece che preso dallo stile, quindi invisibile a ogni censimento sui valori e a ogni
 > censimento sui letterali *di colore*, perché un gradiente non è un colore.
+
+## Due fotografie nella stessa scatola (29/08, `b01` chiusa)
+
+Quarantunesima schermata col cancello visivo eseguito. Σ era **0** dai numeri
+(2261 · 1809 · 1979,1875 · 2034, il kit alla cifra); blocchi 8×8 **13,93 / 14,28 / 16,28 /
+8,49 % → 13,41 / 8,14 / 8,87 / 8,49 %**, con le **200 altezze identiche alla cifra**
+(555 590,4052, zero stantie e zero sbordi) dopo entrambe le correzioni. Nessuno dei due
+difetti era di questa schermata: valgono per **tutte e cinque le Concept B** più `menu`.
+Dettaglio in [`scratchpad/schermata-b01.md`](scratchpad/schermata-b01.md).
+
+**Fatti del kit da non ri-derivare.** La `<picture>` dell'hero di `b01 b02 b03 b04 menu` ha
+partizione **`xs | sm-md | lg`**: `limitless-xs-02` (767×270), **`limitless-sm-02`
+(580×470)**, `limitless-02` (580×470). `b05` non è di quella famiglia: `promo-xs-01.jpg`
+(767×271) a xs e `content-abstract-promo-01` (**940×471**) da sm. E `a01`–`a05` hanno un file
+solo (`content-abstract-01`, nessun `<source>`), `a06` la partizione `xs | sm-md-lg`.
+
+> **Due file con la STESSA scatola possono essere due fotografie diverse, e allora nessuna
+> misura di geometria può vederlo.** `content-abstract-limitless-02` e `-sm-02` sono entrambi
+> 580×470 e differiscono su `(10, 0, 457, 470)`. Figma dipingeva il primo a sm e md, dove il
+> kit serve il secondo. Il controllo che discrimina è **campionare il reso** e confrontarlo
+> coi due candidati: a sm il kit sta a 72,95 da `-sm-02` e 118,32 da `-02`, Figma
+> esattamente al contrario. *Il valore assoluto del diff non dice niente (le PNG hanno alpha
+> e il fondo compositato lo domina): dice tutto il suo ORDINE fra i due candidati.*
+
+> **Il carrier di una banda è la main quando il set ha la variante di quella banda.**
+> `hero/intro` ha `breakpoint = xs | sm | md | lg` distinti, quindi la partizione ci sta
+> tutta: due scritture sulle main `sm` e `md` di `concept=b` sono arrivate a **24 frame su
+> 24** senza un solo override e senza muovere un pixel.
+
+> **La mezzaluna di `concept-b` a xs è LO STESSO blocco CSS di `concept-a.mode-promo`.**
+> `core.css:13012-13039` elenca i due selettori insieme — `width:110%`, `height:100`,
+> `border-radius:0 0 50% 50%`, ombre `−90px 56px` e `+180px 56px` — e **l'unica differenza è
+> `bottom: 0` invece di `bottom: 24`**, che la regola successiva dà al solo `concept-a`.
+> Quindi la sagoma calcolata per `a06` il 28/08 valeva già, non ricalcolata ma **traslata**:
+> dipende solo da `W`, `Ws`, `RX`, `RY`, `ALT`, `DY`, e `YB` la sposta soltanto. *Quando due
+> selettori condividono un blocco di dichiarazioni, condividono la forma: la domanda non è
+> «come si modella» ma «quale delle due l'ha già modellata».*
+
+> **Il difetto lo ha nominato il PROFILO, non l'estensione.** Figma una sagoma ce l'aveva —
+> un'approssimazione 375×120 — e a occhio la fascia finiva curva in tutti e due i lati.
+> Campionando il bordo inferiore a 13 colonne: arco profondo **28** contro i **34** del kit,
+> e 3÷8px più in alto. Il modello ricalcolato riproduce il kit entro **1,13px su 13 colonne**,
+> e dopo la scrittura il reso combacia **13 su 13 con |Δ| ≤ 1** — più **9 colonne su 9** su
+> ciascuna delle altre quattro pagine b, che è la verifica gratuita di una correzione di
+> famiglia.
+
+> ⚠ **`x` e `y` di un figlio sono relativi al GENITORE, e sbagliarlo si legge come «il
+> vettore non renderizza».** Ho scritto le coordinate assolute due volte di fila — sul frame
+> e sul vettore dentro di lui — e il sintomo è stato che il bordo della fascia è diventato
+> **piatto**: la sagoma esisteva, era bianca, era visibile, e stava 500px più giù. La
+> diagnosi ovvia («il path non si applica», «il fill è sbagliato») manda a guardare i posti
+> giusti per un difetto che non c'è. Il controllo costa una riga: rileggere `absoluteBoundingBox`
+> del nodo scritto e confrontarlo col valore che si intendeva.
+
+> ⚠ **Sesta volta che un predicato di selezione risponde «niente» senza fallire**: i
+> marcatori di stato dei 50 gruppi stanno su nodi **FRAME**, non `GROUP`, e la passata di
+> riallineamento ha riportato `cambi: []` con un'aria di «era già tutto a posto». La guardia
+> che l'ha smascherata è il **conteggio per marcatore** confrontato con la tavola (40 ✅ ·
+> 3 ✅⚠ · 6 ⬜ · 1 ✂): un elenco vuoto e un conteggio vuoto non sono la stessa cosa.
+
+⚠ **Aperta per il giro di `b05`, con la misura**: quella pagina dipinge gli hash limitless su
+tutte e quattro le bande e ha la scatola della foto a 580×470 dove il kit dà **938×470** (e
+738,42×370 a sm, 764,16×270 a xs — altezza vincolata, larghezza in proporzione all'asset). Le
+due schede promo sono già nella page `Asset`, quindi il *fill* si chiude al secondo gradino
+della cascata; la **scatola no**: prova controllata su `b05 — md`,
+`resizeWithoutConstraints(938, 470)` dà `err=nessuno` e rilettura **580** — il no-op
+silenzioso della struttura interna di un'istanza. Il carrier naturale è un valore
+`concept = b-promo` sul set, perché il kit marca `b05` **`concept-b mode-promo`**.

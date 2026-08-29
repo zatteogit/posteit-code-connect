@@ -252,9 +252,28 @@ CHIUSE -= RIAPERTE_NUMERI
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
     'cerca-risultati-luoghi',
-    'b01', 'b02', 'b03', 'b04', 'b05',
+    'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `b01` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 13,93 / 14,28 / 16,28 / 8,49 % -> 13,41 / 8,14 / 8,87 / 8,49 %), Sigma 0
+# (2261 / 1809 / 1979,1875 / 2034, il kit alla cifra), 200 altezze identiche alla cifra
+# dopo entrambe le correzioni. Nessuno dei due difetti era di questa schermata:
+# (1) La <picture> di Concept B cambia FILE col breakpoint e la partizione e' xs | sm-md | lg;
+# Figma ne portava due (xs | sm-md-lg) e a sm e md dipingeva la fotografia di lg. I due
+# `content-abstract-limitless{,-sm}-02` hanno la STESSA scatola 580x470 e sono immagini
+# diverse: si distinguono solo campionando il reso. Corretto sulle MAIN sm e md di
+# concept=b (il set ha varianti md e lg distinte) -> 24 frame su 24, zero pixel mossi.
+# (2) La mezzaluna a xs: `concept-b` porta gli STESSI due pseudo di `concept-a.mode-promo`
+# (core.css:13012-13039, condivisi; l'unica differenza e' bottom 0 contro 24). Figma aveva
+# un'approssimazione 375x120 piatta. Ricostruita dalla FORMULA (il d ha 1410 vertici e non
+# entra in use_figma): profilo identico al kit 13 colonne su 13 con |D| <= 1, e 9 su 9 su
+# ciascuna delle altre quattro pagine b.
+# ⚠ Resta aperta per il giro di `b05`: quella pagina non e' della famiglia limitless — il kit
+# le da' content-abstract-promo-01 (940x471) e -promo-xs-01 (767x271), e la scatola della foto
+# e' 938x470 contro i 580x470 di Figma. La scatola NON si scrive dall'istanza (resize e' il
+# no-op silenzioso: err=nessuno, rilettura 580), quindi chiede un carrier sulla main.
+# Diario: `scratchpad/schermata-b01.md`.
 # `a05` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 12,39 / 8,59 / 9,57 / 8,13 % -> 11,62 / 7,67 / 9,05 / 7,64 %), Sigma 0, 200
 # altezze identiche alla cifra dopo ognuna delle tre correzioni.
