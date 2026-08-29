@@ -1,5 +1,46 @@
 # Passaggio di consegne
 
+## Stato al 29/08 (ventesimo giro) — `b02`, `b03`, `b04` chiuse, e la property cablata su una variante su venti
+
+**Tavola STATO: 43 chiuse verificate · 3 gate da rivalidare · 3 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, quattro parti identiche alla cifra dopo ogni passo.
+
+| schermata | Σ | blocchi 8×8 | correzioni |
+|---|---|---|---|
+| `b02` | 0 | 13,36 / 9,07 / 9,21 / 8,83 % | **nessuna** — i suoi difetti li aveva chiusi `b01` |
+| `b03` | 0 | 12,66 / 7,98 / 9,20 / 7,55 % | **nessuna** |
+| `b04` | 0 | 15,21 / 9,32 / 11,31 / 10,60 % | la banda della variante, e la riga `col-md-8` di `elenco-np` |
+
+**Il difetto di `b04`, che è di famiglia.** Il frame `b04 — md` montava
+`template=boxed, breakpoint=**lg**` mentre l'hero accanto montava `md`. Censito sui 48 frame
+concept: **sei** casi, tutti a md e tutti sulle Concept B. Era **inerte** — il pin del modo sta
+sulla main e l'istanza risolve al modo del proprio contesto (`Box.maxWidth` legge 444,6 e non
+541,8) — ma correggerlo ha scoperto che su **`elenco-np` le due varianti non erano
+equivalenti**: `lg` aveva un `FRAME row` con dentro lo slot `Voci` e un `col-md-4 (vuota)`
+(1px, `width` legata a `price-width`, `visible` cablato sulla BOOLEAN **`list-col-md-8`**),
+`md` no. Portando `b02 — md` a `md` la pagina è **scesa di 24**.
+
+Il kit dice che servono tutte e due: `a02` ha la lista `col-xs-12` (piena), `b02`
+`col-xs-12 **col-md-8**`. Due consumatori dello stesso template che divergono da md, che è
+esattamente il caso per cui la BOOLEAN esiste — ed era cablata su **una variante su venti**.
+`b02` rendeva giusto **montando la variante sbagliata**. Costruita la riga su `elenco-np, md`
+(il `col` nasce spento e la property ha default `false`, quindi `a02` non si muove di un
+pixel): `b02 — md` torna a 1979,1875 con `Voci` a 350,60 contro i 350,88 del kit.
+
+⚠ **Il censimento della banda accusava altri dodici casi che sono CORRETTI**: il `footer` a lg
+monta `breakpoint=md` e il suo asse ha **tre soli valori**, quindi `md` copre md *e* lg. È
+l'errore contro cui la regola del 06/08 mette in guardia — *confronta i tagli, non le
+etichette* — e il predicato «la banda del frame deve comparire nel nome della variante» non
+conosce la partizione dell'asse.
+
+Diari: [`b02`](scratchpad/schermata-b02.md) · [`b03`](scratchpad/schermata-b03.md) ·
+[`b04`](scratchpad/schermata-b04.md).
+
+**La prossima è `b05`**, l'ultima delle Concept B, e ha un lavoro suo: non è della famiglia
+limitless (v. il giro di `b01`) — le serve `content-abstract-promo-01` (940×471) e la scatola
+della foto a 938×470, che **non si scrive dall'istanza**.
+
+
 ## Stato al 29/08 (diciannovesimo giro) — `b01` chiusa, e due difetti di FAMIGLIA
 
 **Tavola STATO: 40 chiuse verificate · 3 gate da rivalidare · 6 da fare · 1 tagliata.**

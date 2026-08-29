@@ -252,9 +252,35 @@ CHIUSE -= RIAPERTE_NUMERI
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
     'cerca-risultati-luoghi',
-    'b03', 'b04', 'b05',
+    'b05',
     'hub-scheda',
 }
+# `b03` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 12,66 / 7,98 / 9,20 / 7,55 %), Sigma 0 (2252 / 1784 / 1982,1875 / 2085).
+# Chiusa senza correzioni proprie — i due difetti di famiglia li aveva chiusi il giro di `b01`
+# e qui il gate li ha verificati sul TERZO consumatore. E' anche l'unica delle cinque con
+# l'asse `colonne`: monta 6+6 a lg e 5+7 alle altre tre, cioe' il col-sm-5 col-lg-6 del kit.
+# Censito di passaggio il `.picture-pattern` sulle cinque pagine b: b01/b02/menu portano
+# bg-pattern-abstract-dark-02 (mode-dark + pattern-02), b03 il -03 (pattern-03 non ha una
+# variante scura), b04 il -02, b05 ha il nodo SPENTO perche' nel kit e' commentato via.
+# Diario: `scratchpad/schermata-b03.md`.
+#
+# `b04` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo ESEGUITO alle quattro bande
+# (blocchi 8x8 15,21 / 9,32 / 11,31 / 10,60 %, tutte le regioni in testa a (0,0) con diff
+# 6,5-8,1: hero fotografico), Sigma 0 (2135 / 1743 / 1919,1875 / 1960), 200 altezze identiche
+# alla cifra. Il difetto: `b04 — md` montava `template=boxed, breakpoint=lg` mentre l'hero
+# accanto montava md — l'incoerenza fra due istanze dello stesso frame, cioe' la classe del
+# 14/08 vista su un asse VARIANTE. Censita sui 48 frame concept: sei casi, tutti a md e tutti
+# sulle Concept B. ⚠ Il censimento ne accusava altri dodici che sono CORRETTI: il footer a lg
+# monta breakpoint=md e il suo asse ha tre soli valori, quindi md copre md e lg — «confronta i
+# tagli, non le etichette».
+# Era inerte (il pin del modo sta sulla main, l'istanza risolve al modo del proprio contesto:
+# Box.maxWidth legge 444,6 e non 541,8), ma correggerlo ha scoperto che su `elenco-np` le due
+# varianti NON erano equivalenti: `lg` aveva la riga col-md-8 con la BOOLEAN `list-col-md-8`
+# cablata e `md` no — una property cablata su UNA variante su venti, e `b02` rendeva giusto
+# montando la variante sbagliata. Costruita la riga su `elenco-np, md` (col vuota 1px con la
+# width legata a price-width, visible cablato, default false: `a02` non si muove).
+# Diario: `scratchpad/schermata-b04.md`.
 # `b02` esce dalle RIAPERTE_VISIVO il 29/08, il giro dopo `b01`: cancello visivo ESEGUITO alle
 # quattro bande (blocchi 8x8 13,36 / 9,07 / 9,21 / 8,83 %), Sigma 0 (2209 / 1757 / 1979,1875 /
 # 2034), 200 altezze a 555.590,4052. CHIUSA SENZA CORREZIONI, ed e' il risultato: i suoi due
