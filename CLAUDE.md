@@ -12036,3 +12036,54 @@ sul CSS morto*, terza volta dopo `home` e `scheda-default`.
 > nessun insieme. La guardia che l'ha nominato è il **conteggio per marcatore**, che è uscito
 > `41 ✅` dove la tavola dice `38 ✅ + 3 ✅⚠`: *quando si deriva una vista da un insieme, si
 > conta la vista e la si confronta con l'insieme, non si guarda l'elenco.*
+
+## `assistenza-recupero-credenziali` chiusa (29/08) — due coppie di errori che si annullano
+
+Quarantesima schermata col cancello visivo eseguito. Σ era **0** dai numeri
+(1441 · 979 · 1022 · 1050); blocchi 8×8 **18,53 / 14,05 / 10,94 / 9,94 % → 9,11 / 7,96 /
+7,09 / 6,54 %**, con le **200 altezze identiche alla cifra** (555 590,4052, zero stantie)
+dopo ognuno dei sei interventi. Dettaglio in
+[`scratchpad/schermata-assistenza-recupero-credenziali.md`](scratchpad/schermata-assistenza-recupero-credenziali.md).
+
+> **Dieci frame `lg` su cinquanta sono larghi 1200, non 1334 — ed è la convenzione, non un
+> difetto.** `kit-altezze.tsv` ha **210 righe** perché per quelle dieci pagine il kit è
+> misurato a **entrambe** le larghezze. Il gate va eseguito contro il PNG a 1200, che la
+> corsa di default di `scatta_pagine.mjs` **non produce**: va chiesto con `--larghezze=1200`.
+> *Confrontare un frame da 1200 con uno scatto da 1334 non fallisce — `blocchi.py` avverte e
+> confronta l'area comune — e il numero che ne esce è plausibile.*
+
+**Due volte nella stessa schermata il totale era giusto e la distribuzione no.** Nella card:
+`wrap.paddingTop` 16 dove il kit dà **24** (il `margin-top` della `.picture-wrap`, costante)
+contro un `button-group` con `paddingTop` 8 e un bottone `Size=default` da 52 dove il kit dà
+`8 + 8` e un `.btn-xs` da **36** — −8 e +8, card 252 · 284 · 260 · 260 esatta in entrambi i
+modelli. Nella pillola: il contenitore dei due testi con `gap 16` e `paddingBottom 0` dove il
+kit dà `margin-bottom: 8` sull'`h2` **e** 8 sul `<p>` — stesso 76, paragrafo 8px più in
+basso. *La verifica che la correzione è una correzione è che le altezze non si muovono.*
+
+> **A xs la pillola era già giusta, e l'incoerenza fra bande della stessa pagina l'ha
+> nominata senza il kit** (`gap 8 / pb 8` a xs contro `gap 16 / pb 0` da sm).
+
+> ⚠ **Risalendo dall'inchiostro al contenitore, `TEXT.parent` è il wrapper del TITOLO, non il
+> contenitore dei due testi**: la prima scrittura ha aggiunto 8px a tutte e quattro le bande.
+> Il nodo giusto è quello che contiene **entrambi** i figli fra cui vuoi la spaziatura, e si
+> riconosce perché la sua altezza è quella che stai confrontando col kit.
+
+**Il segnaposto era del KIT, e riprodurlo è fedeltà.** `cards-reactive-03.html` carica
+`ico-generic-placeholder.png` — un disco giallo su cerchio azzurro, 64×64 a tutte le bande —
+e Figma montava `Badge-80x80/Prodotti Type=Luce`, una lampadina. La cascata si è chiusa al
+**secondo** gradino: l'asset era già nella page `Asset`, già 64×64. *Un segnaposto dichiarato
+dal kit non è un buco da colmare con altro: è il contenuto.*
+
+**L'hero a sinistra, e il discriminante è una classe dell'antenato.**
+`#content-abstract .abstract-heading { text-align: center }` (`core.css:12886`, sotto 768) e
+`#content-abstract.concept-app .abstract-heading { text-align: left }` (`:12898`), che vince.
+Censiti i **dieci consumatori** di `abstract/default-12col`: **due** hanno `concept-app`
+(questa pagina e `profilo`, che l'override ce l'aveva già) e **sette** no. Quindi la main
+resta `CENTER` — è giusta per sette su nove — e la correzione è un override d'istanza su una
+pagina sola. *Il censimento dice il tier prima di scrivere, e qui ha impedito di muovere
+sette schermate per correggerne una.*
+
+**Terza firma del contenuto di default dello slot** (dopo `Card/picture` che lo *sovrascrive*
+e `simple/default` che lo *subisce*): otto CTA con **due bottoni mai autorati** dove il kit ne
+ha uno. Il secondo si spegne, non si rimuove — un figlio di slot dentro un'istanza non si
+toglie.

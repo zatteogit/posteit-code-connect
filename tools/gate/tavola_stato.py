@@ -251,7 +251,6 @@ CHIUSE -= RIAPERTE_NUMERI
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
-    'assistenza-recupero-credenziali',
     'cerca-risultati-luoghi',
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
@@ -405,6 +404,24 @@ RIAPERTE_VISIVO = {
 # quello in scala di grigi di Figma (che sul blocco legale in CORSIVO vale molto, perche'
 # e' tutto diagonali), il badge «Crescere sostenibili» grigio DELIBERATO, e l'avanzamento
 # sub-pixel del breadcrumb.
+# `assistenza-recupero-credenziali` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo
+# ESEGUITO alle quattro bande (blocchi 8x8 18,53 / 14,05 / 10,94 / 9,94 % -> 9,11 / 7,96 /
+# 7,09 / 6,54 %), Sigma 0, 200 altezze identiche alla cifra dopo ognuno dei sei interventi.
+# ⚠ Il suo frame lg e' largo 1200 (come altri nove): il gate va eseguito contro lo scatto del
+# kit a 1200, che la corsa di default di scatta_pagine.mjs non produce.
+# (1) Due coppie di errori che si compensano — nella card `wrap.paddingTop` 16 invece di 24
+# contro un bottone Size=default (52) invece di .btn-xs (36) col gruppo a paddingTop 8 invece
+# di 16; nella pillola il contenitore dei testi con gap 16 / pb 0 invece di 8 / 8. In entrambi
+# i casi il totale tornava e la distribuzione no.
+# (2) Il contenuto di default dello SLOT: due bottoni mai autorati dove il kit ne ha uno
+# («Prosegui», .btn-primary.btn-xs).
+# (3) L'icona: il kit carica ico-generic-placeholder (il SUO segnaposto), Figma montava
+# Badge-80x80/Prodotti Type=Luce. Cascata chiusa al secondo gradino (page Asset).
+# (4) L'hero a sinistra a xs: `concept-app` batte il center di #content-abstract. Censiti i
+# dieci consumatori di abstract/default-12col — due `concept-app` (questa e profilo, gia'
+# corretta) e sette no: la main resta CENTER, correzione per istanza.
+# (5) «Poste Business» come link inline (range blu + underline a 1 PIXELS).
+# Diario: `scratchpad/schermata-assistenza-recupero-credenziali.md`.
 CHIUSE -= RIAPERTE_VISIVO
 # 🔄 vuol dire «ci si sta lavorando adesso», non «e' stata toccata»: una schermata
 # aperta ma non attiva non va marcata, altrimenti il simbolo diventa muto. `b03`

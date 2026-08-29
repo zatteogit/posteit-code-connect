@@ -1,5 +1,48 @@
 # Passaggio di consegne
 
+## Stato al 29/08 (diciottesimo giro) — `assistenza-recupero-credenziali` chiusa
+
+**Tavola STATO: 39 chiuse verificate · 3 gate da rivalidare · 7 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie — identica alla cifra dopo ognuno dei
+sei interventi.
+
+Σ era **0** dai numeri (1441 · 979 · 1022 · 1050). Blocchi 8×8 **18,53 / 14,05 / 10,94 /
+9,94 % → 9,11 / 7,96 / 7,09 / 6,54 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| **due coppie di errori che si compensano** — nella card `wrap.paddingTop` 16 invece di 24 contro un bottone `Size=default` (52) invece di `.btn-xs` (36); nella pillola il contenitore dei testi con `gap 16 / pb 0` invece di `8 / 8` | 8 card + 4 pillole, tutte di pagina |
+| il **contenuto di default dello SLOT**: due bottoni mai autorati dove il kit ne ha uno («Prosegui») | 8 CTA |
+| l'**icona**: il kit carica `ico-generic-placeholder` — il SUO segnaposto — e Figma montava `Badge-80x80/Prodotti Type=Luce` | 8 nodi, cascata chiusa al 2º gradino |
+| l'**hero a sinistra a xs**: `concept-app` batte il `center` di `#content-abstract` | override d'istanza, 1 pagina su 10 consumatori |
+| «Poste Business» come **link inline** | 4 nodi |
+
+⚠ **Il frame `lg` di questa pagina è largo 1200, non 1334** — come altri nove
+(`assistenza-*`, `cerca*`, `login`). `kit-altezze.tsv` ha **210 righe** perché per quelle il
+kit è misurato a entrambe le larghezze: il gate va eseguito contro lo scatto a **1200**, che
+la corsa di default di `scatta_pagine.mjs` non produce.
+
+Diario:
+[`scratchpad/schermata-assistenza-recupero-credenziali.md`](scratchpad/schermata-assistenza-recupero-credenziali.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 7 `⬜`**, per grappolo: `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda` — tutte a
+   Σ 0 sui numeri, manca il cancello visivo. ⚠ **Nei Concept B manca il pattern dietro al
+   soggetto** (rilievo dell'utente, 29/08): misura di partenza e i tre controlli che restano
+   in [`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md) — si chiude in
+   questa fascia.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+   50 le pagine (aperta dal 21/08).
+4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
+   appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
+5. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md`: da guardare nel
+   giro di `b04`.
+
+
 ## Stato al 28/08 (diciassettesimo giro) — `a06` chiusa
 
 **Tavola STATO: 38 chiuse verificate · 3 gate da rivalidare · 8 da fare · 1 tagliata.**
@@ -39,6 +82,13 @@ Diari: [`scratchpad/schermata-a06.md`](scratchpad/schermata-a06.md) e il §5 di
    appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
 5. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md` (rilievo del giro su
    `a05`): da guardare nel giro di `b04`.
+6. ⚠ **Nei Concept B manca il pattern dietro al soggetto** (rilievo dell'utente, 29/08).
+   Tutte e cinque le pagine hanno nel markup **tre** cose distinte — il fondo
+   `bg-color-custom-0N`, il `picture-pattern pattern-0N` **dietro al soggetto** e
+   l'`animation-0N-objgroup` (le bolle). Misura di partenza, censimento del markup e i tre
+   controlli che restano in
+   [`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md); si chiude nel giro
+   della fascia `b01`–`b05`, che sono le prossime ⬜.
 
 
 ## Stato al 28/08 (sedicesimo giro) — `a05` chiusa
