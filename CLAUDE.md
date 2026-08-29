@@ -12087,3 +12087,56 @@ sette schermate per correggerne una.*
 e `simple/default` che lo *subisce*): otto CTA con **due bottoni mai autorati** dove il kit ne
 ha uno. Il secondo si spegne, non si rimuove — un figlio di slot dentro un'istanza non si
 toglie.
+
+## Il pattern dietro al soggetto dei Concept B (29/08) — e i due sfondi che il gate ha trovato
+
+Rilievo dell'utente: *«nei concept b, in parecchie manca il pattern dietro al soggetto»*.
+Mancava in **tutte e venti le bande**: `.picture-pattern` non esisteva in Figma su nessuna
+delle cinque pagine. Costruito, e le **200 altezze sono identiche alla cifra**
+(555 590,4052) — un decoratore assoluto dentro un frame `layoutMode: NONE` non può muovere
+una scatola, ed è la ragione per cui l'assenza era sopravvissuta a ogni cancello numerico.
+Dettaglio, geometria e censimento in
+[`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md).
+
+> **Il grep sul markup dice che `b05` ha pattern e bolle; il DOM dice di no, e ha ragione il
+> DOM: i due blocchi sono dentro un commento HTML.** Quarta volta che la regola dell'ancora
+> vale sui commenti come sul CSS morto (dopo `home`, `scheda-default`, `a06`) — e stavolta il
+> commento mi ha fatto scrivere una nota che contraddiceva una mia misura giusta di due
+> settimane prima. *Quando un censimento sul markup e uno sul reso divergono, non è una
+> contraddizione da arbitrare: il markup dice cosa è scritto, il DOM cosa esiste.*
+
+**Fatti del kit da non ri-derivare** (`core.css:8771-8810`, più `:12984` per xs e `:13779` per
+sm). Il blocco contenitore **non è `.picture-wrap`** — che da sm è alto **0** — ma la colonna
+`.abstract-wrap`, cioè in Figma la scatola che `animation-objgroup` già occupa (`col-picture`
+allargata di 12 per lato). `bottom: -40px` a tutte le bande, `left: 0` da sm, `left: 50%` +
+`translateX(-50%)` a xs. Box **880×270** a xs (`background-size: auto 270px` → inchiostro
+**540×270**), **940×405** a sm, **940×470** da md; i sei asset sono tutti **940×470 nativi**.
+
+> **A sm `FILL` non basta: centra dove il kit ancora in basso.** Il box è 940×405 e l'immagine
+> 470: il kit taglia i 65px in **cima**, Figma con `FILL` ne taglia 32,5 per parte. Si esprime
+> solo con **`CROP`** e la trasformazione `[[1,0,0],[0,405/470,65/470]]` — e il precedente
+> dell'hero (`hero-slide`, `bg-pattern-abstract-04`) quella scelta non l'aveva fatta.
+
+> **`-dark-` non dipende dalla pagina, dipende dal FONDO.** `pattern-02` rende
+> `bg-pattern-abstract-02` o `-dark-02` a seconda di `.mode-dark` sulla sezione
+> (`core.css:8797`): chi mappa classe → asset senza guardare il modo sbaglia su tre pagine su
+> quattro.
+
+Modellato come RECTANGLE **primo figlio** di `col-picture` (= dipinge sotto a tutto, il
+`z-index: -1` del kit) nelle cinque varianti `concept=b` di `hero/intro`, **spento di
+default** — la stessa forma che `animation-objgroup` usa già lì: *main per il meccanismo,
+istanza per la scelta*. `b05` resta spento e non si muove di un pixel. Gli asset erano **già
+tutti e tre nella page `Asset`**: cascata chiusa al secondo gradino, senza caricare niente.
+
+### E verificando il pattern sono usciti due sfondi sbagliati
+
+`b03` e `b04` portavano tutt'e due lo stile **`bg-05`**, che è quello di `b05`; `b01` e `b02`
+avevano il gradiente **letterale** invece dello stile `bg-01`. Corretti a `bg-04`, `bg-02` e
+`bg-01`: campioni identici al kit a ≤1 livello, e `b03` a lg passa da **31,33 % a 7,55 %** di
+blocchi accesi.
+
+> **Tre pagine su cinque con lo stesso stile sbagliato è una firma, non tre casi**: `bg-05` è
+> il default di chi ha duplicato una banda da `b05` senza cambiare il fondo. I due letterali
+> di `b01`/`b02` sono l'altra metà della stessa storia — un valore **giusto** messo a mano
+> invece che preso dallo stile, quindi invisibile a ogni censimento sui valori e a ogni
+> censimento sui letterali *di colore*, perché un gradiente non è un colore.
