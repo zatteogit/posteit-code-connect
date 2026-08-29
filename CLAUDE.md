@@ -11854,3 +11854,56 @@ frame: **24 istanze, 12 su a03 e 12 su b03, zero altrove**.
 > fasce (non tocca i due bordi) e, dentro un diff a blocchi su testo antialiasato, quasi
 > invisibile anche lì: la regione minimizzava già a `dx=0, dy=0`. Si vede confrontando
 > `im.getpixel((x, y))` sui due lati alla riga che il DOM dichiara.
+
+## `a04` chiusa (28/08) — un vincolo `CENTER` centra bene sul numero sbagliato
+
+Altezze **2117 · 1663 · 1833,1875 · 1888**, Σ 0; blocchi 8×8 **12,13 / 8,80 / 8,64 / 8,59 %
+→ 11,58 / 8,03 / 8,64 / 8,43 %**, e le **200 altezze identiche alla cifra** dopo ognuna delle
+tre correzioni. Due delle tre erano difetti di **sistema**. Dettaglio in
+[`scratchpad/schermata-a04.md`](scratchpad/schermata-a04.md).
+
+**Fatto del kit da non ri-derivare**: `h2.content-heading.text-left.text-sm-center` è **left
+a xs** e center da sm (misurato: x 12/24/42/97, w 390/720/940/1140); l'`h1` dell'hero è il
+contrario — center a xs, left da sm — ed è la regola delle undici pagine concept.
+
+### Le onde: 38 nodi su 80 larghi male, e a nasconderlo era la diagnosi ovvia
+
+L'affiancamento mostrava la **foto dell'hero sopra il blocco successivo**, cioè la firma
+dell'ordine di disegno già pagata il 13/08. **Non era quello**: in Figma `hero/intro` è
+l'indice 0 e `content-main` l'indice 1, quindi l'onda dipinge sopra **per costruzione** — se
+la foto si vedeva, l'onda non arrivava fin lì. Era larga **336 su un frame da 768**.
+
+> **Un vincolo `CENTER` ricentra il contenuto e non corregge la scatola: se la scatola è
+> sbagliata, il contenuto è centrato con precisione sul numero sbagliato.** Il rettangolo
+> 3300×100 si ricentra da sé a ogni resize — il componente è giusto, e infatti tre istanze su
+> quaranta erano esatte. A sbagliare era la **larghezza scritta sull'istanza**, presa dal
+> genitore in un momento in cui portava ancora la misura di un'altra banda.
+
+> **La FASE di un motivo ripetuto è un rilevatore migliore della sua ESTENSIONE.** «Manca metà
+> onda» si vede solo dove qualcosa dietro la tradisce; il punto in cui la curva sale o scende è
+> invece sbagliato lungo tutta la parte che c'è, e si legge campionando il bordo superiore a
+> undici x fissi — senza sapere quanto sia larga, e senza il kit per aprire il caso.
+
+> ⚠ **`absoluteBoundingBox` resta stantio anche dopo una camminata di ricalcolo, e la lettura
+> sbagliata cambia la DIAGNOSI, non solo il numero.** Dava `x = −1024` su sei nodi, cioè
+> un'intera larghezza di frame a sinistra: si legge come «il nodo è fuori dal frame», che è un
+> difetto diverso e manda a cercare un'altra cosa. `n.x` — il valore di layout relativo al
+> genitore — diceva `0` o `−176`, e su quello il conto torna.
+
+### La sottolineatura dei link inline: 132 segmenti su 92 nodi
+
+Il paragrafo coi link minimizzava a `dx = 0, dy = 0` con diff 16,5 — allineato e diverso — e
+campionando la riga di sottolineatura: kit **1026**, Figma **1028**. `textDecorationOffset:
+AUTO` disegna ≈ 0,21 em sotto la baseline, Chromium ≈ 0,07 em; a **`1 PIXELS`** la riga esce
+1026 con 143 pixel in entrambi.
+
+> **Il predicato che isola la classe è «TEXT con più di un segmento».** Le sottolineature di un
+> nodo intero appartengono a un componente (`link/default` e sorelle) e vanno calibrate al loro
+> tier, con la loro taglia: sono 12 sulle 200 bande e restano fuori di proposito. Gli inline
+> sono 132 in due sole taglie — 16/24 (90) e 18/26 (42, tutte a lg, il corpo `display-pop`).
+
+> **La stessa calibrazione vale per tutte e due le taglie, e la verifica lo dimostra invece di
+> assumerlo.** A 18/26: kit `glifi 802..814, filo 816`, Figma `glifi 803..815, filo 817` — la
+> riga intera è più bassa di 1 per rasterizzazione e la **distanza filo − glifi è 2 in
+> entrambi**. *Prima di ritarare, chiedi se a essere spostata è la sottolineatura o tutta la
+> riga.*

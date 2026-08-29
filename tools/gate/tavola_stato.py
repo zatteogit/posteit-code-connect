@@ -39,7 +39,7 @@ CHIUSE = {
     'landing', 'premium', 'carte', 'conti', 'brand', 'scheda-default', 'home',
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
     'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
-    'a02', 'a03', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
+    'a02', 'a03', 'a04', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
     'milano-cortina',
 }
 # La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
@@ -240,6 +240,22 @@ RIAPERTE_VISIVO = {
     'b01', 'b02', 'b03', 'b04', 'b05',
     'hub-scheda',
 }
+# `a04` entra in CHIUSE il 28/08: era a Sigma 0 sui numeri e mancava il cancello VISIVO,
+# eseguito alle quattro bande (blocchi 8x8 12,13 / 8,80 / 8,64 / 8,59 % -> 11,58 / 8,03 /
+# 8,64 / 8,43 %), 200 altezze identiche alla cifra dopo ognuna delle tre correzioni.
+# (1) `h2.content-heading.text-left.text-sm-center` era CENTER a xs dove il kit da' LEFT
+# (le tre bande da sm erano gia' giuste).
+# (2) DIFETTO DI SISTEMA: 38 nodi `onda` su 80, su nove pagine, avevano la larghezza di
+# un'altra banda (da 96 a 1602 su frame 768/1334). Il componente e' corretto — il rettangolo
+# 3300x100 ha vincolo CENTER e si ricentra da se' — quindi il contenuto era centrato con
+# precisione sul numero sbagliato, e la FASE dell'onda usciva diversa lungo tutta la parte
+# che c'era. Il sintomo visibile («la foto dell'hero sborda sul blocco dopo») NON era
+# l'ordine di disegno: l'onda semplicemente non arrivava fin li'.
+# (3) DIFETTO DI SISTEMA: 132 segmenti UNDERLINE inline su 92 nodi avevano
+# `textDecorationOffset: AUTO`, che disegna ~0,21em sotto la baseline contro gli ~0,07em di
+# Chromium — il filo usciva 2px piu' in basso. Calibrato a `1 PIXELS` (misurato sul render,
+# non derivato): stesso valore per le due sole taglie in gioco, 16/24 e 18/26.
+# Diario: `scratchpad/schermata-a04.md`.
 # `a03` esce dalle RIAPERTE_VISIVO il 28/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 12,05 / 8,50 / 9,07 / 8,06 %), Sigma 0, 200 altezze identiche alla cifra dopo
 # ognuna delle due correzioni. Due difetti, tutti e due a ZERO pixel.

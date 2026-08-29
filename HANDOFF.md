@@ -1,5 +1,47 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (quindicesimo giro) — `a04` chiusa, e due difetti di sistema
+
+**Tavola STATO: 36 chiuse verificate · 3 gate da rivalidare · 10 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero sbordi — **identica alla cifra** dopo ognuna
+delle tre correzioni.
+
+`a04` era a Σ 0 sui numeri e mancava il cancello visivo. Blocchi 8×8
+**12,13 / 8,80 / 8,64 / 8,59 % → 11,58 / 8,03 / 8,64 / 8,43 %**. Tre difetti, e **due sono di
+sistema**:
+
+| difetto | raggio d'azione |
+|---|---|
+| `h2.content-heading.text-left.text-sm-center` centrata a xs dove il kit dà **left** | 1 nodo |
+| **38 nodi `onda` su 80** con la larghezza di un'altra banda (da 96 a 1602 su frame 768/1334) | **9 pagine** |
+| **132 segmenti `UNDERLINE` inline su 92 nodi** con `textDecorationOffset: AUTO`, che disegna il filo **2px più in basso** di Chromium | **17 pagine** |
+
+Sull'onda, il sintomo visibile — «la foto dell'hero sborda sul blocco successivo» — **non era
+l'ordine di disegno**: in Figma `hero/intro` è l'indice 0 e `content-main` l'indice 1, quindi
+l'onda dipinge sopra per costruzione, e se la foto si vedeva è perché l'onda non arrivava fin
+lì. Il componente è corretto (rettangolo 3300×100 con vincolo `CENTER`, che si ricentra da
+sé): a sbagliare era la **larghezza scritta sull'istanza**, e il contenuto veniva centrato con
+precisione sul numero sbagliato.
+
+Sulla sottolineatura, la calibrazione **si misura sul render**: `1 PIXELS` porta il filo a
+1026 con 143 pixel in entrambi, e vale per tutte e due le taglie in gioco (16/24 e 18/26).
+
+Diario: [`scratchpad/schermata-a04.md`](scratchpad/schermata-a04.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 10 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a05`, poi `a06`, `b01`–`b05`,
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — hanno il cancello visivo
+   **ereditato**, non eseguito.
+3. ⚠ Restano **12 sottolineature di nodo intero** con offset `AUTO` sulle 200 bande: sono di
+   componente (`link/default` e sorelle) e vanno calibrate al loro tier, con la loro taglia.
+
+---
+
 ## Stato al 28/08 (quattordicesimo giro) — `a03` chiusa
 
 **Tavola STATO: 35 chiuse verificate · 3 gate da rivalidare · 11 da fare · 1 tagliata.**
