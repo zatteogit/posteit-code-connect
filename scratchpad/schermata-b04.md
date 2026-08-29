@@ -71,3 +71,57 @@ slot `Bottoni` mostra un `button/text/default` con l'etichetta di default «Butt
 e b05 — le tre pagine che nel kit hanno **un** bottone. È `visible: false` e non rende: il
 discriminante è `visible`, e leggerlo come contenuto è lo specchio del difetto «contenuto di
 default dello slot».
+
+---
+
+## Il pattern era di un'altra cartella (29/08, rilievo dell'utente)
+
+Rilievo: *«su b04 il pattern non è quello»*. Vero, e la causa stava **nel catalogo**, non nella
+pagina. Cancello: 200 altezze **identiche alla cifra** (555 590,4052) — un `imageHash` non
+impagina, ed è per questo che il gate visivo del giro precedente l'aveva mancato: il diff a lg
+è passato da 8,39 % a 8,39 %, e la differenza è tutta dentro una regione che già leggevo come
+antialiasing.
+
+**Fatto del kit da non ri-derivare** (`core.css:8792-8800`): `.picture-pattern.pattern-02` è
+`bg-pattern-abstract-02.png`, e **solo** con `.mode-dark` diventa `bg-pattern-abstract-dark-02`.
+Misurato dal DOM il `background-image` reso sulle cinque pagine b:
+
+| pagina | classi del blocco | file reso |
+|---|---|---|
+| b01, b02, menu | `concept-b … mode-dark` + `pattern-02` | `bg-pattern-abstract-dark-02.png` |
+| **b03** | `concept-b … mode-light` + `pattern-03` | `bg-pattern-abstract-03.png` |
+| **b04** | `concept-b … **mode-light**` + `pattern-02` | **`bg-pattern-abstract-02.png`** |
+| b05 | il nodo è commentato via | — |
+
+> **Due file con lo stesso nome in due cartelle, e le due immagini non si somigliano
+> nemmeno.** `bg-pattern-abstract-02.png` esiste in `assets-da/core/img/bg/` (940×470,
+> **macchie organiche**) e in `assets-da/publisher/img/prodotto/generic/` (1880×940,
+> **frecce e trattini blu-grigi**). Il CSS usa la prima; la scheda del catalogo aveva
+> caricato la seconda. È la regola del 20/08 — *il nome di un file non identifica un asset:
+> la CARTELLA fa parte dell'identità* — vista dal lato del **catalogo** invece che del
+> consumatore: qui non era un consumatore a sbagliare asset, era la scheda a non poter
+> distinguere, perché il suo nome la cartella non la diceva.
+
+> **E la scheda dichiarava da sé di essere quella sbagliata.** La sua didascalia diceva
+> **1880×940**, cioè la misura del file `publisher`; in `core/img/bg/` **non esiste nessun
+> @2x** e l'asset è 940×470. *Un censimento delle schede fatto sulla sola MISURA dichiarata
+> trova questa classe senza aprire un pixel* — e sulle altre cinque `bg-pattern-abstract-*`
+> le misure tornano (`-00` 824×470 è il core, non il publisher da 940; `-03`, `-04`,
+> `dark-02` esistono solo in core). L'unica ambigua per misura era `-01`, 940×470 in
+> entrambe le cartelle: risolta al pixel (diff medio **1,56** contro il core e **10,83**
+> contro il publisher).
+
+Fatto: caricato il file giusto, ridipinta la scheda, rinominata **`core/img/bg/bg-pattern-abstract-02`**
+e corretta la didascalia. I consumatori sono **nove varianti di `hero/intro`** (`concept=b`
+×5 e `concept=b-promo` ×4) che lo portavano come **default della main**: corretta la main,
+`b04` ha seguito su tutte e quattro le bande e `b01`, `b02`, `b03` non si sono mosse, perché
+il loro pattern è un **override d'istanza** (dark-02 e -03). `b05` resta col nodo spento.
+
+> ⚠ **Il residuo che si vede ancora a lg non è il pattern: sono le BOLLE.** `b04` porta
+> `.animation-objgroup.animation-01-objgroup` vivo, e in Figma sta al **fotogramma dichiarato
+> t = 12,5 s** (decisione dell'utente), mentre lo scatto del kit è preso con `--fermo`, che
+> le lascia a riposo a `bottom: -180px`, fuori dalla banda. Divergenza dichiarata, non difetto.
+
+> ⚠ `upload_assets` ha posato l'immagine su un frame **400×300 di una page «Cover»** invece
+> che sul nodo chiesto: si legge l'`imageHash` dalla risposta, lo si scrive a mano nei `fills`
+> e **si rimuove il nodo posato** — la risposta dice `success` in entrambi i casi.

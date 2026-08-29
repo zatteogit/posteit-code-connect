@@ -12208,3 +12208,110 @@ della cascata; la **scatola no**: prova controllata su `b05 — md`,
 `resizeWithoutConstraints(938, 470)` dà `err=nessuno` e rilettura **580** — il no-op
 silenzioso della struttura interna di un'istanza. Il carrier naturale è un valore
 `concept = b-promo` sul set, perché il kit marca `b05` **`concept-b mode-promo`**.
+
+## `mode-promo` su concept-b non ha nessuna regola CSS (29/08, `b05` chiusa)
+
+Ultima delle cinque Concept B, e quarantaquattresima schermata col cancello visivo eseguito:
+**2039 · 1697 · 1919,1875 · 1946**, il kit alla cifra; blocchi 8×8
+**12,87 / 7,98 / 9,00 / 8,18 %**; 200 altezze **555 590,4052**, zero stantie e zero sbordi.
+Dettaglio in [`scratchpad/schermata-b05.md`](scratchpad/schermata-b05.md).
+
+**Fatto del kit da non ri-derivare**: su `concept-b` la classe `mode-promo` **non ha nessuna
+regola CSS** — le undici occorrenze in `core.css` sono tutte scopate a `concept-a`. La
+differenza di scatola viene solo dal **rapporto d'aspetto dell'asset**
+(`content-abstract-promo-01` 940×471 contro i 580×470 del limitless) dentro il modello di B:
+altezza vincolata per banda (270 · 370 · 470), larghezza in proporzione. Foto misurate:
+**764,16×270 @ −175,08** a xs, **738,42×370** a sm, **938×470** a md e lg. E il kit **centra**
+l'`<img>` nel `.picture-wrap`: `(390 − 764,16)/2 = −187,08`.
+
+> **Un vincolo `CENTER` conserva lo scostamento dal centro, non ricentra — quindi la
+> correzione si calcola sulla main e si VERIFICA sull'istanza.** La main teneva `pic-holder`
+> a −208 su una colonna da 351, cioè 1,42 fuori centro, e l'istanza rendeva −177 contro i
+> −175,08 del kit. Messa al centro esatto (−206,58), l'istanza è uscita a **−175,58**: fra
+> main e istanza c'è un arrotondamento che nessuna aritmetica prevede, e con −206,08 la foto
+> esce esatta. *Il valore che si scrive non è quello che si vuole leggere.*
+
+> **La variante che serviva era già esatta: non c'era niente da costruire, solo da montare.**
+> I 14px di xs erano **due difetti in uno** — l'istanza di `.building-blocks/abstract-advantage`
+> montava `breakpoint=lg` invece di `xs` (bottone 52 dove `.btn-responsive` a xs dà 36) *e*
+> aveva `nota=false` mentre il kit la nota la rende a tutte e quattro le bande. La variante
+> `template=base, breakpoint=xs` porta `nota` con `p=4/0` e `btn-container` con `p=24/16`:
+> **22 + 76 = 98**, il kit alla cifra. *Prima di progettare un pezzo mancante, apri la
+> variante: la differenza fra «modello incompleto» e «istanza montata sulla banda sbagliata»
+> è tutto il lavoro.*
+
+> ⚠ **Il modello di Figma DISTRIBUISCE i margini diversamente dal kit e i totali tornano lo
+> stesso.** A sm il kit fa `8 + 18 + 24 + 52 + 0 = 102`, Figma `nota 34 (8+18+8) + btn-container
+> 68 (24+36+8) = 102`. Confrontare i *pezzi* invece del totale accusa un modello sano — è la
+> regola dei margini ripiegati nei padding, vista dal lato di chi verifica.
+
+> **Residuo dichiarato, e costa zero pixel**: a lg — e solo a lg, dove il corpo passa a 24/36
+> per il `pop` — il sottotitolo va a capo altrove. Scatola **558** in entrambi, Inter Regular
+> 24/36 ls 0 in entrambi, stringa identica, **altezza identica (72, due righe)**: Chromium non
+> spezza dentro `18cent/min/SMS.` e Figma spezza dopo la prima `/`. È la classe già dichiarata
+> su `vol-01` — *a scatola identica il line-breaking non si riproduce.*
+
+## `node.description` si ri-scappa a OGNI scrittura (29/08)
+
+Scrivendo una descrizione, Figma **HTML-escapa** `&`, `<`, `>`, `'` e `"`; leggendola, li
+restituisce escapati. Quindi ogni giro **leggi → modifica → riscrivi** aggiunge un livello, e
+il testo degrada da solo: su `hero/intro` `<picture>` era diventato
+**`&amp;amp;amp;amp;amp;lt;picture&amp;amp;amp;amp;amp;gt;`** — sei livelli, cioè sei
+manutenzioni.
+
+- **Censito: 98 descrizioni su 105** portano entità accumulate, fino a **4 livelli**.
+- La forma **stabile** è un testo che non contiene nessuno dei cinque caratteri: si scioglie
+  ripetendo `&amp;` → `&` finché non cambia più, si decodificano le entità, e si sostituisce
+  ciò che resta con caratteri tipografici (`«picture»`, `’`, `”`) e con i simboli veri
+  (`&euro;` → `€`), che è anche documentazione migliore.
+
+> **È il gemello del difetto che nasce dal costruttore**: nello script non c'è nessuna riga
+> che scrive `&amp;`, quindi rileggendo il proprio codice non si trova niente — si trova solo
+> interrogando il nodo. E la firma è il **numero di livelli**: se sono più di uno, quella
+> descrizione è stata riscritta da qualcuno che l'aveva letta.
+
+## Due file omonimi in due cartelle, e la scheda lo dichiarava nella misura (29/08)
+
+Rilievo dell'utente: *«su b04 il pattern non è quello»*. Vero — e la causa stava **nel
+catalogo**, non nella pagina. Dettaglio in
+[`scratchpad/schermata-b04.md`](scratchpad/schermata-b04.md).
+
+`bg-pattern-abstract-02.png` esiste in **due** cartelle del kit e le due immagini non si
+somigliano nemmeno: `assets-da/core/img/bg/` è 940×470 di **macchie organiche**,
+`assets-da/publisher/img/prodotto/generic/` è 1880×940 di **frecce e trattini blu-grigi**.
+Il CSS di `.picture-pattern` usa la prima; la scheda della page `Asset` aveva caricato la
+seconda, e con lei le **nove varianti di `hero/intro`** che la portano come default.
+
+> **È la regola del 20/08 — *il nome di un file non identifica un asset: la CARTELLA fa parte
+> dell'identità* — vista dal lato del CATALOGO invece che del consumatore.** Lì un consumatore
+> sbagliava asset; qui era la **scheda a non poter distinguere**, perché il suo nome la
+> cartella non la diceva. Rinominata `core/img/bg/bg-pattern-abstract-02`: il percorso nel
+> nome non è pedanteria, è ciò che rende la scheda falsificabile.
+
+> **E la scheda dichiarava da sé di essere quella sbagliata: la didascalia diceva 1880×940**,
+> cioè la misura del file `publisher`, mentre in `core/img/bg/` non esiste **nessun @2x**.
+> *Un censimento delle schede fatto sulla sola MISURA dichiarata trova questa classe senza
+> aprire un pixel* — sulle altre cinque `bg-pattern-abstract-*` le misure tornano, e l'unica
+> ambigua per misura (`-01`, 940×470 in tutte e due le cartelle) si risolve al pixel:
+> diff medio **1,56** contro il core e **10,83** contro il publisher.
+
+> **Nessun cancello numerico poteva vederlo, e nemmeno il diff a blocchi**: 200 altezze
+> identiche alla cifra prima e dopo, e a lg il diff è passato da **8,39 % a 8,39 %** perché
+> la differenza cade dentro una regione che si legge già come antialiasing. L'ha nominata
+> qualcuno che **guardava**, e la conferma è stata il `background-image` misurato dal DOM.
+
+**Fatto del kit da non ri-derivare** (`core.css:8792-8800`): `.picture-pattern.pattern-02` è
+`bg-pattern-abstract-02` e **solo** sotto `.mode-dark` diventa `-dark-02`. Le cinque pagine b:
+`b01`/`b02`/`menu` sono `mode-dark` → dark-02; **`b04` è `mode-light`** → `-02`; `b03` porta
+`pattern-03` (che non ha una variante scura); `b05` ha il nodo commentato via.
+
+> ⚠ La correzione va sulla **main**: le nove varianti lo portavano come default e `b04` non lo
+> sovrascriveva, quindi ha seguito da sé su tutte e quattro le bande, mentre `b01`, `b02` e
+> `b03` non si sono mosse — il loro pattern è un **override d'istanza**. *Prima di ridipingere
+> N istanze, guarda quante lo prendono dal main: qui erano tutte e quattro con una scrittura
+> sola.*
+
+> ⚠ `upload_assets` ha posato l'immagine su un frame **400×300 di una page «Cover»** invece
+> che sul nodo chiesto: si legge l'`imageHash` dalla risposta, lo si scrive a mano nei `fills`
+> e **si rimuove il nodo posato**, perché la risposta dice `success` in entrambi i casi.
+

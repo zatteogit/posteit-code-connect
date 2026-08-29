@@ -1,3 +1,50 @@
+# Stato al 29/08 (ventunesimo giro) — `b05` chiusa, e il pattern di `b04`
+
+**Il ciclo per schermata è a 44 chiuse su 50** (`53 righe · chiuse verificate 44 · gate da
+rivalidare 3 · in corso 0 · da fare 2 · tagliate 1`). Restano **`cerca-risultati-luoghi`** e
+**`hub-scheda`**, più le tre `✅⚠` col cancello visivo ereditato e non eseguito
+(`landing`, `premium`, `scheda-default`).
+
+Cancello: **555 590,4052** su tutte e quattro le parti, identico alla cifra prima e dopo ogni
+scrittura di questo giro; zero stantie e zero sbordi.
+
+## `b05` chiusa — l'ultima delle cinque Concept B
+
+Σ **0** (2039 · 1697 · 1919,1875 · 1946), blocchi 8×8 **12,87 / 7,98 / 9,00 / 8,18 %**.
+Diario: [`scratchpad/schermata-b05.md`](scratchpad/schermata-b05.md).
+
+- **`mode-promo` su concept-b non ha nessuna regola CSS** (le 11 occorrenze sono scopate a
+  concept-a): la differenza viene solo dal rapporto d'aspetto dell'asset. Costruito
+  `concept=b-promo`, quattro varianti clonate da `b`.
+- I **14 px** di xs erano due difetti in uno: l'istanza dell'advantage montava
+  `breakpoint=lg` invece di `xs` **e** aveva `nota=false`. La variante giusta esisteva già ed
+  era esatta (22 + 76 = 98).
+- Foto di xs centrata al pixel: il vincolo `CENTER` **conserva** lo scostamento invece di
+  ricentrare, quindi la x si calcola sulla main e si **verifica sull'istanza**.
+- Residuo dichiarato: a lg il sottotitolo va a capo altrove (Chromium non spezza dentro
+  `18cent/min/SMS.`, Figma sì). Scatola, font, stringa e **altezza** identici: costa zero.
+
+## Il pattern di `b04` — rilievo dell'utente, e la causa era nel catalogo
+
+`bg-pattern-abstract-02.png` esiste in **due cartelle** con **due immagini diverse**; la
+scheda della page `Asset` aveva la `publisher` (frecce) invece della `core` (macchie), e con
+lei le nove varianti di `hero/intro` che la portano come default. Corretta la main → `b04`
+ha seguito su quattro bande, `b01`/`b02`/`b03` non si sono mosse (override d'istanza).
+La scheda si chiama ora **`core/img/bg/bg-pattern-abstract-02`**, col percorso nel nome.
+
+⚠ **200 altezze identiche e diff a blocchi da 8,39 % a 8,39 %**: nessun cancello poteva
+vederlo.
+
+## Aperte, con la misura
+
+- **`node.description` si ri-scappa a ogni scrittura**: censite **98 descrizioni su 105** con
+  entità accumulate, fino a **4 livelli**. Sciolta e stabilizzata quella di `hero/intro`
+  (era a 6 livelli: `&amp;amp;amp;amp;amp;amp;lt;picture...`); le altre 97 restano.
+- Il marchio del piede a xs rende 117 di inchiostro contro i 124 del kit, su tutte e 50 le
+  pagine (aperta dal 21/08).
+- 12 sottolineature di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
+  al loro tier di componente.
+
 # Passaggio di consegne
 
 ## Stato al 29/08 (ventesimo giro) — `b02`, `b03`, `b04` chiuse, e la property cablata su una variante su venti

@@ -252,9 +252,29 @@ CHIUSE -= RIAPERTE_NUMERI
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
 RIAPERTE_VISIVO = {
     'cerca-risultati-luoghi',
-    'b05',
     'hub-scheda',
 }
+# `b05` esce dalle RIAPERTE_VISIVO il 29/08, ultima delle cinque Concept B: cancello visivo
+# ESEGUITO alle quattro bande (blocchi 8x8 12,87 / 7,98 / 9,00 / 8,18 %), Sigma 0
+# (2039 / 1697 / 1919,1875 / 1946), 200 altezze identiche alla cifra a 555.590,4052.
+# E' l'unica `concept=b` con `mode-promo`, e su concept-b quella classe NON HA NESSUNA REGOLA
+# CSS (le 11 occorrenze in core.css sono scopate a concept-a): la differenza di scatola viene
+# solo dal rapporto d'aspetto dell'asset (content-abstract-promo-01 940x471 contro i 580x470
+# del limitless). Costruito percio' il valore `concept=b-promo` (4 varianti clonate da `b`),
+# non un asse nuovo.
+# Il difetto che teneva aperta xs valeva 14px e ne conteneva due: l'istanza di
+# `.building-blocks/abstract-advantage` montava `breakpoint=lg` invece di `xs` (bottone 52
+# invece di 36) E aveva `nota=false` mentre il kit la nota la rende a tutte e quattro le bande.
+# La variante `template=base, breakpoint=xs` era gia' esatta — nota p=4/0 e btnc p=24/16, cioe'
+# 22 + 76 = 98, il kit alla cifra: non c'era niente da costruire, solo da montare.
+# Corretto anche il centraggio della foto a xs: il kit centra l'<img> nel .picture-wrap
+# ((390-764,16)/2 = -187,08) e la main la teneva a -208 su una colonna da 351, cioe' 1,42 fuori
+# centro; col vincolo CENTER l'istanza rendeva -177 contro i -175,08 del kit.
+# ⚠ Residuo dichiarato, a lg: il sottotitolo va a capo in un punto diverso. Stessa scatola
+# (558), stesso font (24/36 Inter Regular, ls 0), stessa stringa, STESSA ALTEZZA (72, due righe
+# in entrambi) — Chromium non spezza dentro `18cent/min/SMS.` e Figma spezza dopo la prima `/`.
+# E' la classe gia' dichiarata su `vol-01`: a scatola identica il line-breaking non si riproduce.
+# Diario: `scratchpad/schermata-b05.md`.
 # `b03` esce dalle RIAPERTE_VISIVO il 29/08: cancello visivo ESEGUITO alle quattro bande
 # (blocchi 8x8 12,66 / 7,98 / 9,20 / 7,55 %), Sigma 0 (2252 / 1784 / 1982,1875 / 2085).
 # Chiusa senza correzioni proprie — i due difetti di famiglia li aveva chiusi il giro di `b01`
