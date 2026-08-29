@@ -39,7 +39,7 @@ CHIUSE = {
     'landing', 'premium', 'carte', 'conti', 'brand', 'scheda-default', 'home',
     'serv-online-pagamenti', 'serv-online-spedizioni', 'appuntamenti-home', 'profilo', 'bacheca-messaggio',
     'myposte-index', 'gamma', 'assistenza-chiamaci', 'assistenza-recupero-credenziali',
-    'a02', 'a03', 'a04', 'a05', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
+    'a02', 'a03', 'a04', 'a05', 'a06', 'b01', 'b02', 'b03', 'hub-scheda', 'hub-indice', 'posteid',
     'milano-cortina',
 }
 # La fotografia live del 25/08 ha invalidato anche il cancello NUMERICO di
@@ -161,6 +161,22 @@ RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo
 # `Asset` con l'@2x del kit), tre centrature a xs, e la regressione «Saldo»/«Linea»
 # introdotta da una MIA nota del 21/08 che dichiarava un fatto del kit che il kit non
 # dice (il markup ha `>Saldo\n totale</span>`).
+# `a06` entra in CHIUSE il 28/08: era a Sigma 0 sui numeri (2335 · 1889 · 2025,1875 · 2080,
+# il kit alla cifra) e mancava il cancello VISIVO, eseguito alle quattro bande (blocchi 8x8
+# 14,40 / 8,39 / 9,03 / 8,83 % -> 13,11 / 8,32 / 8,92 / 8,75 %), con le 200 altezze identiche
+# alla cifra dopo ognuno dei quattro interventi.
+# (1) A xs l'`h1` non dipingeva: il frame `row` aveva `itemReverseZIndex: true`, quindi
+# `col-picture` dipingeva per ultima e la sagoma bianca copriva il titolo. Era l'unica delle
+# 14 varianti di `hero/intro` fuori riga rispetto al proprio concept; il kit mette la colonna
+# di testo sopra (`core.css:12966`, z-index 3 contro il 2 della sagoma).
+# (2) La sagoma di `mode-promo` ricalcolata dalla formula (l'ombra traslata MENO la figura,
+# `core.css:13008-13032`): scatola 704x100 a (-100, 312) in coordinate di pagina, 11 colonne
+# su 13 esatte contro il kit. Prima il fondo era piatto a 433 e l'arco 8px piu' basso.
+# (3) Il prezzo su `color=accent` (`.price-detail.text-emphasis`), e il contenuto di md e lg
+# che portava ancora i default della main.
+# (4) `h2.content-heading.text-left.text-sm-center` LEFT a xs; il censimento delle 20
+# occorrenze del kit su 13 pagine ha trovato UNA sola altra sbagliata, `a05`, corretta qui.
+# Diario: `scratchpad/schermata-a06.md`.
 CHIUSE -= RIAPERTE_NUMERI
 # Il nuovo cancello VISIVO del 25/08 (kit invariato sopra, fotografia live Figma
 # sotto, quattro bande) ha riaperto queste 22 pagine. Non sono residui ammessi:

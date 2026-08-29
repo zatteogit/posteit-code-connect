@@ -11952,3 +11952,87 @@ Corretto sulla main, altezze delle varianti invariate (206 · 222 · 222).
 > 44). Né la camminata di ricalcolo né `absoluteBoundingBox` la sciolgono — serve la
 > **scrittura di perturbazione** (`itemSpacing ± 0,01` e ritorno, ripristinando dopo il legame
 > a variabile, perché scriverlo dentro un'istanza lo cancella).
+
+## `a06` chiusa (28/08) — quello che si vede non è l'elemento, è chi gli sta sopra
+
+Trentanovesima schermata col cancello visivo eseguito. Σ era **0** dai numeri
+(2335 · 1889 · 2025,1875 · 2080, il kit alla cifra); blocchi 8×8
+**14,40 / 8,39 / 9,03 / 8,83 % → 13,11 / 8,32 / 8,92 / 8,75 %**, con le **200 altezze
+identiche alla cifra dopo ognuno dei quattro interventi** (555 590,4052, zero stantie).
+Dettaglio in [`scratchpad/schermata-a06.md`](scratchpad/schermata-a06.md).
+
+> **`itemReverseZIndex` è un ordine di disegno, e nessuna misura di geometria lo vede.** A
+> xs l'`h1` non compariva: non era spento, non era fuori posto, non era del colore del
+> fondo — a coprirlo era la sagoma bianca, perché il frame `row` aveva
+> `itemReverseZIndex: true` e faceva dipingere `col-picture` per ultima. Il rilevatore che
+> l'ha nominato è l'**incoerenza fra fratelli dentro il set**: tutte le `concept-a` a
+> `false`, tutte le `concept-b` a `true` con le colonne in ordine opposto, e una sola
+> variante fuori riga. Il kit è servito solo a dire quale dei due ordini fosse giusto
+> (`#content-abstract.concept-a .abstract-wrap:not(:has(.picture-wrap)) { z-index: 3 }`,
+> `core.css:12966`, contro il `z-index: 2` della sagoma).
+
+**Fatti del kit da non ri-derivare** (`concept-a.mode-promo` a xs, `core.css:13008-13032`,
+tutto dentro `@media (max-width:767px)`): `.picture-wrap` ha `padding-top: 260px !important`,
+`picture` è assoluta a `top:-24 left:50%` con `translateX(-50%)`, e `picture::before` —
+il cerchio di Concept A — è **spento** (`background-image: none`). I due pseudo della sagoma
+stanno su `.picture-wrap`, ma **il loro blocco contenitore è `.abstract-wrap`**, l'unico
+antenato posizionato: a 414 x 0..414 e y 120..380, quindi larghezza `1,1 × 414 = 455,4` e
+fondo a **y 356** (`bottom: 24`). Formula e controllo in
+`scratchpad/calcola-mode-promo.py`; scatola risultante **704 × 100 a (−100, 312)**, 11
+colonne su 13 esatte contro il kit e 2 a 1px.
+
+> **Uno script che porta la FORMULA invece dei vertici non è solo documentazione che non
+> marcisce: a volte è l'unica forma che entra in una chiamata.** La polilinea ha 1410
+> vertici e il suo `d` è **19 kB** — oltre il limite di `use_figma`. Le sei righe di
+> geometria ci stanno, e con loro ci sta anche la ragione.
+
+> **La sagoma non è invariante di scala, e il vincolo `SCALE` è un'approssimazione da
+> dichiarare.** Larghezza e raggi sono percentuali del blocco, ma gli offset delle due ombre
+> sono **assoluti** (−90 e +180): a 375 e a 414 la falce ha forma diversa, non solo taglia
+> diversa. I valori scritti sulla **main** sono quelli di pagina divisi per `390/351`, così
+> lo `SCALE` li riporta esatti alla banda che il cancello confronta — e la main resta una
+> anteprima proporzionale, non una seconda verità.
+
+**Il prezzo era nero dove `.text-emphasis` lo vuole blu** — l'asse `color = default | accent`
+di `advantage-detail-spec/contenitore` esisteva già, quattro istanze da spostare, e i sei
+testi sopravvivono al cambio di variante. **E md e lg portavano il contenuto di default**
+(`Advantage · 7 · ,00 · Lorem ipsum dolet` invece di `A partire da · 250 · mila · fino al
+31/12/2016`): otto TEXT scritti con la passata idempotente, una scrittura per sottoalbero
+per giro.
+
+> **Il censimento della famiglia è ciò che rende la correzione una correzione.** Chi porta
+> un prezzo sulle 200 bande e con quale colore: `a06`, `scheda-default`, `vol-01` →
+> `accent`; `a01`, `b01`, `menu`, `cerca-risultati`, `assistenza-chiamaci` → `default`. È
+> il kit voce per voce — `text-emphasis` sta su sei include e su nessun altro.
+
+### L'intestazione a sinistra a xs: 20 occorrenze, 13 pagine, un difetto
+
+`content-heading text-left text-sm-center` è **left a xs e center da sm** (l'utility batte
+il `text-align: center` di `core.css:12874`). Censite le 20 occorrenze del kit su 13 pagine
+e joinate **per testo** sui frame xs: **25 corrette, una sola sbagliata — `a05`**, chiusa il
+giorno prima col suo cancello visivo eseguito. Corretta nello stesso giro (xs 11,62 →
+11,35 %).
+
+> **Il join per testo trova oggetti che non sono quello che cerchi, e va letto guardando il
+> NOME del nodo trovato.** Le due «divergenze» su `scheda-default` erano un `h3` e una
+> `label` che contengono la stessa stringa: non intestazioni di blocco. Il join per nome e
+> quello per testo sbagliano in direzioni opposte — qui serviva il secondo per trovare i
+> nodi, e il primo per scartarne due.
+
+⚠ Il secondo `content-heading` di `a06` («Lorem ipsum title») è **dentro un commento HTML**,
+quindi non va in Figma — e infatti non c'è. *La regola dell'ancora vale sui commenti come
+sul CSS morto*, terza volta dopo `home` e `scheda-default`.
+
+> **E i due portatori dello stato divergevano di nuovo, su 11 schermate su 50** — nove marcate
+> ⬜ mentre erano chiuse (`a01`, `a02`, `appuntamenti-home`, `bacheca-messaggio`, `carte`,
+> `conti`, `form-01`, `posteid`, `vol-01`) e due marcate ✅⚠ mentre il gate era stato eseguito
+> (`brand`, `form-privacy`). Riallineati **derivando il marcatore dagli stessi insiemi della
+> tavola**, non a mano. *Una cache scritta a mano diverge ogni volta che qualcuno chiude una
+> schermata e aggiorna solo il file*, e il costo è che aprendo il file si legge lo stato
+> sbagliato — la stessa voce del 26/08, ripagata a un mese di distanza.
+>
+> ⚠ Nel riallineare, la mia prima passata ha portato a `✅` anche le tre `✅⚠`: lo `slug`
+> spogliava `⬜✅🔄✂` e **non `⚠`**, quindi `'✅⚠ landing'` dava slug `⚠` e non combaciava con
+> nessun insieme. La guardia che l'ha nominato è il **conteggio per marcatore**, che è uscito
+> `41 ✅` dove la tavola dice `38 ✅ + 3 ✅⚠`: *quando si deriva una vista da un insieme, si
+> conta la vista e la si confronta con l'insieme, non si guarda l'elenco.*

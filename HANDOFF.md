@@ -1,5 +1,46 @@
 # Passaggio di consegne
 
+## Stato al 28/08 (diciassettesimo giro) — `a06` chiusa
+
+**Tavola STATO: 38 chiuse verificate · 3 gate da rivalidare · 8 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie e zero sbordi — identica alla cifra
+dopo ognuno dei quattro interventi. I due portatori dello stato (tavola e marcatore del
+gruppo) sono stati **riallineati dagli stessi insiemi**: divergevano su 11 schermate.
+
+`a06` era a Σ 0 sui numeri (2335 · 1889 · 2025,1875 · 2080, il kit alla cifra). Blocchi 8×8
+**14,40 / 8,39 / 9,03 / 8,83 % → 13,11 / 8,32 / 8,92 / 8,75 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| a xs l'**`h1` non dipingeva**: `itemReverseZIndex: true` sul `row` faceva dipingere `col-picture` per ultima | 1 variante di `hero/intro` (l'unica delle 14 fuori riga), consumatore `a06 xs` |
+| la **sagoma di `mode-promo`** aveva il fondo piatto a 433 e l'arco 8px più basso — ricalcolata dalla formula del kit | `a06 xs` |
+| il **prezzo nero** dove `.text-emphasis` lo vuole blu (`color=accent`, asse già esistente) | 4 istanze |
+| **md e lg portavano il contenuto di default** dell'advantage (`Advantage · 7 · ,00`) | 8 TEXT |
+| `h2.content-heading.text-left.text-sm-center` **CENTER a xs** dove il kit dà LEFT | `a06` + **`a05`**, trovata dal censimento delle 20 occorrenze su 13 pagine |
+
+La sagoma: il bianco visibile è **l'ombra traslata meno la figura**, e il blocco contenitore
+non è `.picture-wrap` (`static`) ma `.abstract-wrap`. Formula e controllo in
+`scratchpad/calcola-mode-promo.py` — 11 colonne su 13 esatte contro il kit. La forma **non è
+invariante di scala** (gli offset delle ombre sono assoluti, larghezza e raggi percentuali):
+i valori sulla main sono quelli di pagina divisi per `390/351`, così lo `SCALE` li riporta
+esatti alla banda che il cancello confronta.
+
+Diari: [`scratchpad/schermata-a06.md`](scratchpad/schermata-a06.md) e il §5 di
+[`scratchpad/schermata-a05.md`](scratchpad/schermata-a05.md).
+
+### Il prossimo lavoro
+
+1. **Le 8 `⬜`**, per grappolo: `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali` — tutte a Σ 0 sui numeri, manca il cancello visivo.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+   50 le pagine (aperta dal 21/08).
+4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
+   appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
+5. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md` (rilievo del giro su
+   `a05`): da guardare nel giro di `b04`.
+
+
 ## Stato al 28/08 (sedicesimo giro) — `a05` chiusa
 
 **Tavola STATO: 37 chiuse verificate · 3 gate da rivalidare · 9 da fare · 1 tagliata.**

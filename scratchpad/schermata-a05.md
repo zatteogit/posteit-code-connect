@@ -98,3 +98,17 @@ scala di grigi di Figma.
 
 ⚠ **Aperta, nominata dal censimento**: l'istanza **`b04 — md` monta `breakpoint=lg`** invece
 di `md`. Va guardata nel giro di `b04`.
+
+## 5. Seguito (28/08, dal giro su `a06`): l'intestazione era centrata
+
+`a05:…` dà `<h2 class="content-heading text-left text-sm-center">L'offerta</h2>`, cioè
+**left a xs**; in Figma era `CENTER` su tutte e quattro le bande. Trovata dal censimento
+kit ⇄ Figma aperto su `a06`: 20 occorrenze della combinazione su 13 pagine, join per testo
+sui frame xs, **25 corrette e una sola sbagliata — questa**. Corretta: diff a blocchi a xs
+**11,62 → 11,35 %**, 200 altezze identiche alla cifra (un allineamento su un TEXT `FILL`
+non muove nulla).
+
+> **Il gate di una schermata trova difetti di un'altra, e il censimento è ciò che lo rende
+> economico.** Il difetto era su `a05`, chiusa il giorno prima col suo cancello visivo
+> eseguito: un'intestazione centrata invece che a sinistra in una colonna larga quanto la
+> banda si vede solo se la si cerca.
