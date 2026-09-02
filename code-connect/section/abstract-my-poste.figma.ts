@@ -33,11 +33,11 @@ const hasSubtitle = instance.getBoolean('has subtitle')
 // una cosa da sapere prima di giudicarlo da un conteggio di property:
 //   xs      -> un VECTOR bianco 704×100, perché la forma di xs è fatta di
 //              `box-shadow` e non di immagine;
-//   sm·md·lg -> un'istanza di `.atom/content-pattern/reverse`, il filetto alto 28.
+//   sm·md·lg -> un'istanza di `.content-pattern/reverse`, il filetto alto 28.
 // Una property, due disegni: contare le istanze accese non dice cosa rendono.
 const hasContentPattern = instance.getBoolean('content-pattern')
 // IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
-// ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`
+// ogni variante da sm in su c'è un'istanza di `.content-pattern`
 // (`content-pattern ::after`), che porta l'asse `pattern = 01 | 02` — e il
 // booleano qui sopra ne governa la visibilità. La leggo per id Code Connect
 // invece di emettere `pattern-01` per maggioranza: il carrier esisteva già, e

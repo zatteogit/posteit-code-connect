@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=16612-4602
 // source=kit_posteit_current/includes-da/object/content-hero-double-01.html
-// component=.atom/carousel-indicator
+// component=.carousel-indicator
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // Un pallino della paginazione del carosello BOOTSTRAP (`bootstrap.css:6393)` —
-// non slick, che ha la sua famiglia (`.atom/carousel-dot`). Nel kit e' un `<li>`
+// non slick, che ha la sua famiglia (`.carousel-dot`). Nel kit e' un `<li>`
 // con gli attributi che Bootstrap legge: `data-target` sull'id del carosello e
 // `data-slide-to` sull'indice.
 //

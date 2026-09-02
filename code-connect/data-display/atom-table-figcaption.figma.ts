@@ -9,7 +9,7 @@ const title = instance.getString('Title')
 const description = instance.getString('Description')
 const showDescription = instance.getBoolean('Show description')
 
-// Differenza rispetto a .atom/table/caption: qui il titolo è dentro <strong>
+// Differenza rispetto a .table/caption: qui il titolo è dentro <strong>
 // e la descrizione in uno <span> fratello, non separati da <br>.
 // Vive dentro <figure class="figure-table"> (_base-element.scss riga 4514).
 

@@ -8,7 +8,7 @@ const instance = figma.selectedInstance
 // I due contenuti sono property SLOT: li risolvo con getSlot e li interpolo
 // dentro figma.code. Sono ResultSection[], quindi vanno SOLO interpolati e mai
 // concatenati con `+` o `.join()`.
-//   Figcaption -> l'istanza di `.atom/table/figcaption`, che emette già il suo
+//   Figcaption -> l'istanza di `.table/figcaption`, che emette già il suo
 //                 <figcaption class="figcaption"> completo: qui non va riavvolto.
 //   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
 //                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
@@ -53,12 +53,12 @@ const example =
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `placement=bottom` È INCOMPLETO E LO RESTERÀ finché non si tocca l'atomo.
 //    L'ordine nel DOM lo controllo da qui, ma la classe `caption-bottom` va
-//    sull'elemento <figcaption>, che è emesso da `.atom/table/figcaption` — il
+//    sull'elemento <figcaption>, che è emesso da `.table/figcaption` — il
 //    quale non ha nessuna property per dichiararla e scrive sempre e solo
 //    `class="figcaption"`. Da dentro uno slot non posso riscrivere il markup del
 //    figlio. Risultato: con `placement=bottom` il figcaption finisce nel posto
 //    giusto ma senza sfondo, senza filetto e senza padding. Serve una property
-//    (BOOLEAN `bottom` o VARIANT `placement`) su `.atom/table/figcaption`, tenuta
+//    (BOOLEAN `bottom` o VARIANT `placement`) su `.table/figcaption`, tenuta
 //    allineata a questa — oppure, meglio, spostare qui la resa del figcaption.
 // 2) `figure-table-bordered` non ha property in Figma, ed è la forma PIÙ COMUNE
 //    nel kit (3 occorrenze su 5: righe 236, 355, 590). Serve a rimettere il bordo

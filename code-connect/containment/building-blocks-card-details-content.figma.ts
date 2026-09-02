@@ -41,7 +41,7 @@ if (tag && tag.type === 'INSTANCE') {
   tagCode = tag.executeTemplate().example
 }
 
-// La lista puntata (list/container > .atom/list/item-container) non ha
+// La lista puntata (list/container > .list/item-container) non ha
 // ancora un Code Connect proprio: è fuori dallo scope di questo task. Viene
 // comunque risolta dinamicamente (mai hardcoded) via findInstance; finché
 // non verrà mappata, il runtime userà il suo fallback di default al posto

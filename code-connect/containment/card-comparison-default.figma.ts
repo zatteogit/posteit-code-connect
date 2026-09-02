@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 // né booleane. Tutto il contenuto arriva da istanze figlie o è cablato.
 // Vedi DIVERGENZE punto 1.
 
-// I due prezzi (barrato e corrente) sono due istanze di `.atom/offer-box`, già
+// I due prezzi (barrato e corrente) sono due istanze di `.offer-box`, già
 // mappato: le risolvo per id Code Connect — condividono il nome del layer,
 // quindi `findConnectedInstance` restituirebbe sempre la prima — e le tengo in
 // due variabili separate. `executeTemplate()` restituisce `ResultSection[]`:
@@ -68,7 +68,7 @@ const ctaBlock = buttonGroupCode ? figma.code`<div class="col-sm-12">${buttonGro
 //    servirebbe una variante `align` su `button-group/base`.
 // 5) `previous-offer` e `offer-value` sono due USI diversi dello stesso atomo, e
 //    il primo nel kit è `aria-hidden="true"` con il prezzo dentro un `<del>`
-//    (righe 32-34): se `.atom/offer-box` non modella la variante barrata, il
+//    (righe 32-34): se `.offer-box` non modella la variante barrata, il
 //    prezzo vecchio esce leggibile dagli screen reader e senza barratura.
 //    Da verificare sul componente atomo.
 export default {

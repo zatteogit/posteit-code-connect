@@ -28,7 +28,7 @@ const styleClass = instance.getEnum('style', {
 // dentro figma.code. Sono ResultSection[], quindi vanno SOLO interpolate e mai
 // concatenate con `+` o `.join()` (darebbero `[object Object]`).
 //
-// Lo slot Caption rende l'istanza di `.atom/table/caption`, che emette già il
+// Lo slot Caption rende l'istanza di `.table/caption`, che emette già il
 // suo <caption class="caption caption-light"> completo: qui non va riavvolto.
 const caption = instance.getSlot('Caption')
 

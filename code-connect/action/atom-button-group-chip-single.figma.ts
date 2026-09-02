@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14833
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=.atom/button-group/chip/single
+// component=.button-group/chip/single
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -95,7 +95,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //    dà il render giusto in larghezza (20 + testo + 20 + 1 + 1, come il
 //    border-box del kit) ma un box interno più stretto di 2. La convenzione del
 //    file per il border-box è invece «padding = padding CSS + bordo, stroke
-//    INSIDE» (la usa `.atom/table/caption`, che scrive padding 17 = 16 + 1).
+//    INSIDE» (la usa `.table/caption`, che scrive padding 17 = 16 + 1).
 //    Uniformare è lavoro di famiglia, non di questa variante.
 export default {
   example: figma.code`<label class="relative switch${

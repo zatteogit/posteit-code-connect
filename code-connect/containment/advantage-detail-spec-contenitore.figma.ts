@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=631-4648
 // source=kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
-// component=.atom/advantage-detail-spec/contenitore
+// component=.advantage-detail-spec/contenitore
 import figma from 'figma'
 
 // Il componente `building-block/advantage-detail-spec/contenitore` modella
@@ -94,7 +94,7 @@ const wordBlock = figma.code`<p class="fs-small fw-regular mb-0">${label}</p><p 
 
 // type=level: blocco level-range (cards-detailed-levelrange-01.html righe
 // 26-42). L'elenco dei valori non è hardcoded: risolvo l'istanza figlia
-// "list/level/4/3" (un raggruppamento fisso di .atom/level-range/value, non
+// "list/level/4/3" (un raggruppamento fisso di .level-range/value, non
 // esposto come property) ed eseguo il suo template dinamicamente. Questo
 // sotto-componente non ha ancora un Code Connect proprio (fuori scope in
 // questo task): finché non viene mappato, il runtime userà il suo fallback

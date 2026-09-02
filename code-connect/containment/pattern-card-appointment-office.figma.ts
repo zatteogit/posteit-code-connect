@@ -17,7 +17,7 @@ const icon1Name = swapName('Icon 1 Type')
 const icon2Name = swapName('Icon 2 Type')
 const icon3Name = swapName('Icon 3 Type')
 
-// Il tag della distanza è l'istanza di `.atom/tag`, già mappata: la riuso invece
+// Il tag della distanza è l'istanza di `.tag`, già mappata: la riuso invece
 // di riscrivere `<span class="tag tag-info fs-extrasmall distance">`.
 const tag = instance.findConnectedInstance('atom-tag')
 let tagCode
@@ -82,7 +82,7 @@ const footer = buttonGroupCode
 //    `title` di ciascun link (nel kit sono tutti "Lorem Ipusm", refuso incluso).
 //    Servirebbe uno slot ripetibile.
 // 5) `.distance` sul tag non ha regole nel DLS: è un hook di markup. Arriva
-//    dall'atomo `.atom/tag` solo se quello lo emette; qui non lo aggiungo.
+//    dall'atomo `.tag` solo se quello lo emette; qui non lo aggiungo.
 export default {
   example: figma.code`
     <div class="panel panel-cards panel-cards-default panel-cards-default-up">

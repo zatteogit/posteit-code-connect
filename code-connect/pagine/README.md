@@ -113,7 +113,7 @@ componenti che nella libreria non ci sono.** È il motivo per cui ricostruire le
 pagine con i componenti interni non è cosmesi — è ciò che le rende esempi.
 
 Un caso limite che dà la misura del problema: `template-Form - VOL` dichiara
-**sei** componenti per lo stesso accordion (`.atom/accordion-header/VOL/open/true`,
+**sei** componenti per lo stesso accordion (`.accordion-header/VOL/open/true`,
 `atoms/accordion-header/closed/lg`, `accordion/sm/open`, `accordion/sm/close`,
 `accordion/xs/open`, `accordion/xs/closed`), quando `Accordion/Default` più il
 suo item li coprono tutti con due property. E

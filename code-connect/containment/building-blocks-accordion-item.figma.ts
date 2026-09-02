@@ -62,7 +62,7 @@ const collapseClasses = ['panel-collapse', 'collapse', isOpen ? 'in' : '', 'nojs
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) L'INDICATORE +/- NON ESISTE NEL MARKUP. In Figma l'item contiene
-//    un'istanza di `.atom/accordion/indicator`, ma nel kit entrambe le
+//    un'istanza di `.accordion/indicator`, ma nel kit entrambe le
 //    presentation disegnano il segno con uno pseudo-elemento sul toggle:
 //        .panel-group-accordion .accordion-toggle:after          { content: "-" }
 //        .panel-group-accordion .accordion-toggle.collapsed:after { content: "+" }

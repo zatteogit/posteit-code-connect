@@ -67,7 +67,7 @@ if (image && image.type === 'INSTANCE') {
 // 1) LA NOTA IN PICCOLO NON HA PROPERTY. Nel kit sotto il paragrafo c'è un
 //    `<p class="fs-extrasmall">` con le condizioni (riga 15): emetto un
 //    segnaposto. Serve una property TEXT.
-// 2) `.atom/button-href-group` è dichiarato fra le dipendenze ma è di una
+// 2) `.button-href-group` è dichiarato fra le dipendenze ma è di una
 //    LIBRERIA ESTERNA, senza Code Connect. Nel kit la CTA è
 //    `<a class="btn btn-xs btn-primary">` dentro `.btn-container.mt-2.clearfix`,
 //    cioè `button-group/base` di questo file. Va sostituito; nel frattempo

@@ -39,7 +39,7 @@ if (searchField && searchField.type === 'INSTANCE') {
   searchFieldCode = searchField.executeTemplate().example
 }
 
-// I filtri sono istanze di `.atom/button-group/chip/single`, già mappato.
+// I filtri sono istanze di `.button-group/chip/single`, già mappato.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
 const chips = instance.findConnectedInstances(

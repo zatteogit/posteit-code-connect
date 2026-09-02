@@ -11,7 +11,7 @@ const instance = figma.selectedInstance
 // (pills-campaign-alfa-00.html per il caso singolo, -01.html per il carosello).
 //
 // Il componente espone uno SLOT `Slide` riempito da
-// `building-block/campaign-slide`, consentendo alla pagina di decidere quanti
+// `building-block/banner-campagna/slide`, consentendo alla pagina di decidere quanti
 // pannelli inserire (come nel kit). `getSlot` torna `ResultSection[]`: si
 // interpola e basta, mai concatenato.
 //
@@ -78,7 +78,7 @@ const controls = hasCarousel
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Il numero di pannelli è modellato: `Slide` è uno SLOT e il pannello è
-//    `building-block/campaign-slide`.
+//    `building-block/banner-campagna/slide`.
 // 2) IL CAROSELLO NON SI SCRIVE, e resta vero anche ora che Figma disegna
 //    puntini e frecce. Con `campaign-scroll` il kit emette due contenitori VUOTI
 //    (`campaign-slick-dots`, `campaign-arrows`) e slick ci mette dentro l'`<ul>`
@@ -91,7 +91,7 @@ const controls = hasCarousel
 //    `main-pills main-pills-basic` in un `.container` (home.shtml righe 295-298):
 //    non occupa il viewport. Il nome "banner" e il disegno suggeriscono il
 //    contrario. Per questo lo snippet emette anche il guscio della pillola.
-// 4) `.atom/button-href-group` è dichiarato fra le dipendenze ma è di una
+// 4) `.button-href-group` è dichiarato fra le dipendenze ma è di una
 //    LIBRERIA ESTERNA, senza Code Connect. Nel kit la CTA è
 //    `<a class="btn btn-xs btn-primary">` dentro `.btn-container.my-3.clearfix`,
 //    cioè `button-group/base` di questo file — ed è quello che il pannello

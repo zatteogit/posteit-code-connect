@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=6251-104558
 // source=kit_posteit_current/includes-da/object/content-hero-double-01.html
-// component=.atom/carousel-arrows
+// component=.carousel-arrows
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -66,7 +66,7 @@ const nextArrow =
 //    in pagina. Emetto la forma BOOTSTRAP, l'unica scritta a mano nel kit, ma va
 //    chiarito quale delle due il componente Figma rappresenta. Se rappresenta
 //    quelle di slick, il template corretto sarebbe stringa vuota — come per
-//    `.atom/tab/line` e `progress-bar/divider`.
+//    `.tab/line` e `progress-bar/divider`.
 // 2) LO STATO DISABILITATO NON È MODELLATO. `active` dice quale freccia è
 //    attiva, ma nel kit la freccia inattiva non sparisce: slick le mette
 //    `.slick-disabled`, che le sbiadisce (`opacity: 0.33`,
@@ -78,7 +78,7 @@ const nextArrow =
 //    `/assets-da/core/img/iconset/001a-arrow-back-m-primary33.svg` come
 //    background — con tre varianti di colore per default, hover e disabled. È lo
 //    stesso disallineamento fra sprite e file singoli già visto su
-//    `.atom/input/state`.
+//    `.input/state`.
 // 4) L'`href` DEL CAROSELLO È PER-ISTANZA. Nella forma Bootstrap le frecce
 //    puntano all'id del carosello (`#carousel-hero-double`): senza quello non
 //    controllano nulla. Non c'è property in Figma: emetto un segnaposto.

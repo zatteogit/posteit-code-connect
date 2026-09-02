@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12135-10803
 // source=kit_posteit_current/pages/posteit-area/form-generic/form-privacy.shtml
-// component=.atom/icon/link/document
+// component=.icon/link/document
 import figma from 'figma'
 
 // Il glifo documento del link di file, **blu**.
@@ -28,7 +28,7 @@ import figma from 'figma'
 //    disegnare il glifo e a tenerne il colore legato — ma chi lo trascina in
 //    una composizione ottiene un nodo che nel codice non esiste. Va scritto
 //    sul componente che è un ATOMO DI DISEGNO e non di markup, come
-//    `.pattern/page-background` e `.atom/content-pattern`.
+//    `.pattern/page-background` e `.content-pattern`.
 // 2) I TRE TIPI CONDIVIDONO IL GLIFO. `list-file-pdf`, `-doc` e `-excel`
 //    puntano tutti allo stesso `076a-description-m`: il kit non distingue
 //    visivamente pdf da excel. Non è un difetto di Figma, ma spiega perché il

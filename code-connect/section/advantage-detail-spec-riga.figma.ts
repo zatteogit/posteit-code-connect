@@ -55,7 +55,7 @@ if (type === '2-row') {
 // 1) IL NOME È TROPPO GENERICO. `list` convive nella stessa libreria con
 //    `List/Default` (Display) e `list/content` (Navigation), che sono tutt'altro:
 //    questa è UNA RIGA di una tabella di caratteristiche, non una lista. Da
-//    rinominare, per esempio `.atom/hero/spec-row`.
+//    rinominare, per esempio `.hero/spec-row`.
 // 2) IL FILETTO DIPENDE DALLA POSIZIONE. Nel kit tutte le righe portano
 //    `border-xs-bottom border-sm-bottom` tranne l'ultima. La riga da sola non sa
 //    di essere l'ultima: emetto sempre il filetto, e va rimosso a mano

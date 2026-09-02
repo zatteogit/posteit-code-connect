@@ -605,3 +605,62 @@ falsificabile: se dice `default`, il kit ha quella classe.
 
 Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, 11 template sul
 campo `component=` e 24 riferimenti nei commenti di 25 file.
+
+## §17 — Gli spostamenti, e il punto che rende ridondante il segmento (02/09)
+
+Chiusi i due cartigli misti, i tre spostamenti fra page e il segmento `.atom/`.
+
+### I due misti, e il predicato che si e' corretto da se'
+
+`Action · button/text` conteneva i due bottoni **e `navbar/object`**, finito li per associazione
+visiva — nel kit `.navbar-object` e la barra slim dell'header e non e un `.btn`. Spostato in
+`Navigation › Headers`, dove la sua famiglia gia' vive. `Card · advantage-detail-spec` mescolava
+l'atomo `contenitore` coi due building block `riga`/`boxed`: **spezzato in due cartigli** e
+spostato in `Section › Abstract`, come deciso.
+
+> ⚠ **Un cartiglio non si clona per spezzarlo: `clone()` duplica i COMPONENT_SET che contiene.**
+> Si clona la sola **testata** — dopo aver verificato con una guardia che non contenga
+> componenti — e si ricostruisce il corpo con tre frame vuoti. Il set vero ci si **sposta**
+> dentro, non ci si copia.
+
+> **Il secondo segmento nomina la FAMIGLIA di appartenenza, non l'ospite — e il censimento ha
+> corretto il predicato che l'aveva aperto.** Confrontando il secondo segmento col nome del
+> componente ospite risultavano 11 disallineati: **otto erano falsi positivi**.
+> `building-block/table/row-cap` ha per ospite `main-pills` ed e giusto cosi' — e una riga di
+> tabella anche quando vive dentro una pillola. I casi veri erano i tre col nome **piatto**, la
+> cui madre e una famiglia che esiste: `campaign-slide` → `banner-campagna/slide`, `hero-slide`
+> → `hero-homepage/slide`, `carousel-servizio` → `carousel-servizi/item`.
+
+### Il punto basta: `.atom/` era ridondante
+
+Rilievo dell'utente: *«siccome figma comunque mi aggrega sotto "hidden" i componenti che
+iniziano per ".", togliamo `.atom/` dal percorso»*. Giusto, e con una conseguenza in piu' di
+quella cercata: **senza quel segmento l'atomo sta sotto la propria famiglia**, che e la stessa
+regola appena stabilita per i building block.
+
+`.atom/media/picture/image` → **`.media/picture/image`**. Quarantasette famiglie, zero
+collisioni; e sette dei 35 rami risultanti hanno una **famiglia pubblica omonima**
+(`.button-group`, `.media`, `.accordion`, `.steps`, `.pagination`, `.tab`, `.pill-showcase`),
+cioe l'atomo compare ora accanto a cio' di cui e un pezzo.
+
+> **Il predicato del tier cambia con esso, e migliora: non piu' un prefisso da riconoscere ma
+> il PRIMO CARATTERE.** `n.charAt(0) === '.'` e la stessa condizione che Figma applica per
+> escludere dalla pubblicazione — quindi il censimento smette di approssimare la regola del
+> motore e la usa. E' anche il rimedio strutturale al difetto del §15, dove un predicato col
+> punto **opzionale** (`^\.?building-blocks/`) non poteva vedere quattro famiglie non
+> pubblicate.
+
+⚠ **`.layout/` resta**, e la ragione e' che li' il segmento non e un tier: `body`,
+`content`, `content-wrap`, `content-multiwrap`, `grid-row`, `grid-column` sono una **famiglia**
+— i sei pezzi del guscio di pagina — e togliere `layout` perderebbe informazione invece di
+toglierne di ridondante.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052) dopo l'intero giro, `tsc` pulito,
+**96 cartigli e zero misti**, 47+3 template sul campo `component=` e 64 riferimenti in prosa.
+
+⚠ Debito d'igiene **preesistente**, nominato e non corretto (sarebbe un giro suo): `Navigation`
+ha **7 nodi sciolti al primo livello** e due file di sezioni; `Drilldown menu` sborda di 1832px;
+`Section` ha gutter da 225 a 1301 e tre `y` diverse; `Action` ha tre sezioni che sbordano di
+16-20px. Quello che questo giro ha introdotto e' stato corretto: il buco di 1596px lasciato in
+`Card › Detailed` dal blocco spostato (ricompattato al gutter 24 che il gruppo gia' usava) e la
+`Social bar`, arrivata con la convenzione di Data display e portata a filo come le sorelle.

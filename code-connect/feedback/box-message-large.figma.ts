@@ -29,7 +29,7 @@ const stateClass = instance.getEnum('state', {
 
 // L'icona tonda: `.icon.icon-round.icon-round-*`, colorata dalle regole
 // `.box-messages.box-* .icon-round-*` (_base-element.scss 4048-4078).
-// L'atomo `.atom/message/state` NON serve qui: emette la versione quadrata
+// L'atomo `.message/state` NON serve qui: emette la versione quadrata
 // piccola — vedi il suo punto 1.
 const roundClass = instance.getEnum('state', {
   danger: 'icon-round-danger',

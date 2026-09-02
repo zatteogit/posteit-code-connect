@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2276-10896
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=.atom/slider-item/label-container
+// component=.slider-item/label-container
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -27,7 +27,7 @@ const valore = instance.getString('valore')
 //    range, altrimenti il browser lo ignora. In Figma è una property TEXT senza
 //    vincoli. Da documentare almeno nella descrizione del componente.
 // 3) Il nome del componente è al plurale (`slider-items`) ma descrive UNA sola
-//    etichetta. Da uniformare con `.atom/slider-item`, che è al singolare.
+//    etichetta. Da uniformare con `.slider-item`, che è al singolare.
 export default {
   example: figma.code`<option value="${valore}"></option>`,
   id: 'atom-slider-items-label-container',

@@ -13,7 +13,7 @@ const instance = figma.selectedInstance
 // pallini e descrizioni; l'altro è `stepper` (etichetta "Creazione account:
 // 1 di 5" + progress-bar) usato nei wizard. Vedi stepper.figma.ts.
 //
-// Le voci sono istanze figlie ripetute di `.atom/steps/item`, già mappato: le
+// Le voci sono istanze figlie ripetute di `.steps/item`, già mappato: le
 // risolvo per id Code Connect, non per nome — condividono il nome del layer,
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo

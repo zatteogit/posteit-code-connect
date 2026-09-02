@@ -24,7 +24,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// L'immagine in Figma è un'istanza di `.atom/card-picture/image`, che appartiene
+// L'immagine in Figma è un'istanza di `.card-picture/image`, che appartiene
 // a una LIBRERIA ESTERNA a questo file e quindi non ha (e non può avere qui) un
 // Code Connect — vedi DIVERGENZE punto 1. Provo comunque a risolvere l'atomo
 // interno equivalente, così il template funziona già oggi sulle istanze
@@ -58,7 +58,7 @@ const footer = buttonGroupCode
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) L'IMMAGINE USA UN COMPONENTE ESTERNO. Qui è `.atom/card-picture/image`
+// 1) L'IMMAGINE USA UN COMPONENTE ESTERNO. Qui è `.card-picture/image`
 //    (libreria esterna, senza Code Connect), mentre la card mosaico gemella
 //    usa `building-block/media/picture/image` di questo file, che un template
 //    ce l'ha. Due componenti diversi per lo stesso `<picture>`: vanno unificati

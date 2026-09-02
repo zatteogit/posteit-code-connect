@@ -34,7 +34,7 @@ if (feedbackClass && stateAtom && stateAtom.type === 'INSTANCE') {
   stateIconCode = stateAtom.executeTemplate().example
 }
 
-// Le caselle sono istanze figlie ripetute di `.atom/input/OTP`, già mappato: le
+// Le caselle sono istanze figlie ripetute di `.input/OTP`, già mappato: le
 // risolvo per id Code Connect — condividono il nome del layer, quindi
 // `findConnectedInstance` restituirebbe sempre la prima. `executeTemplate()`
 // torna `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate

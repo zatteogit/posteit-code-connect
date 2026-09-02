@@ -25,7 +25,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il tag accanto al titolo di una voce è un figlio già mappato (`.atom/tag`,
+// Il tag accanto al titolo di una voce è un figlio già mappato (`.tag`,
 // page Display): lo riuso invece di riscrivere lo <span>.
 // `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
 // `null`: per questo il controllo è su `type === 'INSTANCE'`.

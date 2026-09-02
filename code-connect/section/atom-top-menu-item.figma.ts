@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2904-6468
 // source=kit_posteit_current/includes-da/header/header-content-fedbar.html
-// component=.atom/top-menu-item
+// component=.top-menu-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance

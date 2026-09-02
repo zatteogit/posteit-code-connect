@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 // interpolo dentro figma.code: sono ResultSection[], quindi vanno SOLO
 // interpolati e mai concatenati con `+` o `.join()` (produrrebbe
 // [object Object]). Passando dagli slot i figli si risolvono da soli, senza
-// hardcodarne nessuno: `building-block/tile/field`, `.atom/tag` e
+// hardcodarne nessuno: `building-block/tile/field`, `.tag` e
 // `button/icon/on-light` hanno già un Code Connect e vengono resi dai loro
 // template. Vedi DIVERGENZE punto 3 per quelli che non ce l'hanno.
 const leading = instance.getSlot('Leading')

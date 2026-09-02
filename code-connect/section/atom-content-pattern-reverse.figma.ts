@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14014-5341
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=.atom/content-pattern/reverse
+// component=.content-pattern/reverse
 import figma from 'figma'
 
 // IL GEMELLO REVERSE DELLA SAGOMA — `#content-abstract.concept-app.mode-reverse
 // .content-pattern::after` (core.css 8695-8703).
 //
-// ⚠ NON È UNA VARIANTE DI `.atom/content-pattern`, ed è la ragione per cui è un
+// ⚠ NON È UNA VARIANTE DI `.content-pattern`, ed è la ragione per cui è un
 // componente a parte. Le due forme condividono la classe e nient'altro:
 //   onda     -> azzurra, alta 120, `bottom: -120px`: SBORDA sotto la fascia e la
 //               card ci si appoggia sopra;

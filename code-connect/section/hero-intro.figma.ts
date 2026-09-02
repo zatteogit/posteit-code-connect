@@ -59,7 +59,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Le bolle sono `.atom/animation-objgroup`, un'animazione infinita: il booleano
+// Le bolle sono `.animation-objgroup`, un'animazione infinita: il booleano
 // dice solo se il gruppo c'è. Nel markup sono `<span>` vuoti dentro
 // `.animation-objgroup`.
 const mostraBolle = instance.getBoolean('mostra-bolle')

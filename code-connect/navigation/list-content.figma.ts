@@ -14,7 +14,7 @@ const instance = figma.selectedInstance
 // Gli item sono una property SLOT: la risolvo con getSlot e la interpolo dentro
 // figma.code. È un ResultSection[], quindi va SOLO interpolato e mai concatenato
 // con `+` o `.join()` (produrrebbe [object Object]). Lo slot rende le istanze di
-// `.atom/list/content-item`, che ha già un template: non lo riscrivo.
+// `.list/content-item`, che ha già un template: non lo riscrivo.
 const items = instance.getSlot('items')
 
 // `breakpoint` ha UN SOLO valore — vedi DIVERGENZE punto 1. È mappato a stringa

@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10593-23900
 // source=kit_posteit_current/includes-da/object/cards-detailed-levelrange-01.html
-// component=.atom/level-range
+// component=.level-range
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // L'unica property è la SLOT "numbers": contiene un numero variabile di
-// istanze `.atom/level-range/value` (già mappato come atom-level-range-value).
+// istanze `.level-range/value` (già mappato come atom-level-range-value).
 // Nel file di esempio la slot ospita solo due istanze di anteprima ("Active
 // State" e "Default State"), ma nel kit reale il range ha tipicamente 7 <li>
 // (cards-detailed-levelrange-01.html righe 32-38): risolvere i figli per nome

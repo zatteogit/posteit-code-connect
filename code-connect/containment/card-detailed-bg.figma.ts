@@ -57,7 +57,7 @@ const pictureBlock = mediaCode
   ? figma.code`<div class="picture-wrap cards-wrap picture-wrap-left">${mediaCode}</div>`
   : ''
 
-// Il tag "Consigliato da Poste" è l'istanza di `.atom/tag`, già mappata: la
+// Il tag "Consigliato da Poste" è l'istanza di `.tag`, già mappata: la
 // riuso invece di riscrivere `<span class="tag fs-extrasmall">`. Compare solo
 // quando `recommended=yes` (cards-detailed-recommended-01.html riga 6).
 const tag = instance.findConnectedInstance('atom-tag')

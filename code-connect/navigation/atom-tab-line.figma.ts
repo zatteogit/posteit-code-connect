@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2442-24159
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=.atom/tab/line
+// component=.tab/line
 import figma from 'figma'
 
 // LA LINEA NON ESISTE NEL DOM. In Figma è un componente a sé, ma nel DLS sono
@@ -29,7 +29,7 @@ import figma from 'figma'
 // 2) IL COMPONENTE CONFONDE DUE COSE DIVERSE: il filetto di base, che c'è
 //    sempre, e l'indicatore della tab attiva, che si sposta. Se proprio deve
 //    restare in Figma, vanno separati — ma la soluzione giusta è che entrambi
-//    siano una proprietà visiva di `tab/tab` e di `.atom/tab/tab-item`.
+//    siano una proprietà visiva di `tab/tab` e di `.tab/tab-item`.
 export default {
   example: figma.code``,
   id: 'atom-tab-line',

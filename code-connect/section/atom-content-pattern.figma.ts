@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=13803-5119
 // source=kit_posteit_current/pages/posteit-area/form-generic/form-02.shtml
-// component=.atom/content-pattern
+// component=.content-pattern
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -30,7 +30,7 @@ const pattern = instance.getEnum('pattern', {
 //    center`, e a xs due forme fatte solo di `box-shadow` bianca
 //    (core.css 8695-8703 e 12901-12920). Le due pagine dell'area clienti sono
 //    entrambe `mode-reverse`, per le quali è presente il componente gemello
-//    `.atom/content-pattern/reverse` (14014:5341), col filetto bianco alto 28
+//    `.content-pattern/reverse` (14014:5341), col filetto bianco alto 28
 //    per sm·md·lg. La forma di xs resta un VECTOR dentro `abstract/my-poste`,
 //    perché è fatta di box-shadow e non di immagine.
 // 3) `concept-app` È UN PREREQUISITO, non un contorno: il selettore è

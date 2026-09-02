@@ -57,7 +57,7 @@ const page4 = itemAt(3)
 const page5 = itemAt(4)
 
 // I controlli "Prima" e "Ultima" non sono un'istanza risolvibile —
-// `.atom/pagination/control` non ha i valori corrispondenti (vedi il suo punto
+// `.pagination/control` non ha i valori corrispondenti (vedi il suo punto
 // 2) — quindi li scrivo qui, con il markup del kit. Nel kit sono sempre presenti
 // nel DOM ma nascosti con `class="hide"` sul <li>: li emetto solo quando la
 // property è vera, che è la lettura più utile.
@@ -78,7 +78,7 @@ const lastControl = hasDopo
 //    fino a cinque numeri, quanti ne mostra il kit. Una paginazione reale ne ha
 //    un numero variabile e di solito un'ellissi per i salti, che qui non è
 //    modellata affatto. Serve una property SLOT.
-// 3) I CONTROLLI "PRIMA" E "ULTIMA" NON SONO ISTANZE. `.atom/pagination/control`
+// 3) I CONTROLLI "PRIMA" E "ULTIMA" NON SONO ISTANZE. `.pagination/control`
 //    copre solo precedente e successiva, quindi devo scrivere qui il loro markup
 //    invece di riusare il figlio mappato. Aggiungendo i due valori all'atomo si
 //    risolverebbe.
