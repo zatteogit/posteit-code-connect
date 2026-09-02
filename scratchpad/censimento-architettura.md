@@ -359,3 +359,65 @@ Text inputs, dentro la stessa page), `building-blocks/drilldown/item` (Drilldown
 > otto sezioni consumatrici, cioe' pezzi di vocabolario che appartengono a tutta la
 > libreria. Per loro «la sezione del consumatore» non ha una risposta, e la sezione giusta
 > e' quella del **tipo** (`Feedback › Tag`, `Data display › Lists`), che e' dove stanno gia'.
+
+## §12 — I tre tier, e il criterio che li decide (02/09)
+
+Direttiva dell'utente che chiude §10 e §11: *«sentiti libero anche di spostare i component da
+public a bb a atom se lo ritieni corretto. L'atom in pratica non viene usato dall'utente, ma
+e' un elemento ripetibile/variabile.»*
+
+> **Questa definizione fa collassare due domande in una.** «Va pubblicato?» e «di che tier
+> e'?» sembravano indipendenti — la prima tecnica, la seconda di vocabolario. Non lo sono:
+> **atom = non usato dall'utente = non pubblicato**, e il prefisso col punto e' esattamente
+> il meccanismo con cui Figma lo realizza. Il nome smette di essere una convenzione da
+> ricordare e diventa **derivabile dal ruolo**.
+
+| tier | l'utente lo usa? | pubblicato | prefisso | prima | dopo |
+|---|---|---|---|---:|---:|
+| componente | si, lo compone in pagina | si | nessuno | 126 | **128** |
+| building block | si, lo inserisce negli SLOT | si | `building-blocks/` | 16 | **30** |
+| atom | no, struttura interna | no | `.atom/` | 39 | **47** |
+| — | | | `atom/` (incoerente) | 18 | **0** |
+| — | | | `.building-blocks/` (incoerente) | 10 | **4** |
+
+**36 rinomine in due passate**, quattro parti del cancello identiche alla cifra a ognuna
+(559 878,4052), zero sbordi, zero stantie. E **30 template Code Connect** riallineati sul
+campo `// component=` — che dopo una rinomina e' stale, mentre `url=` no.
+
+### Le tre riclassificazioni, e perche'
+
+- **11 da `atom/` a `building-blocks/`** — riempiono lo slot di un componente pubblicato,
+  quindi l'utente li inserisce: `breadcrumbs-item`, `carousel-b-item`, `carousel-dot`,
+  `carousel-servizio`, `level-range/value`, `list/content-item`, `tab/tab-item`,
+  `tab/vertical-item`, `table/caption`, `table/figcaption`, `accordion-header/closed/lg`.
+- **3 da `.building-blocks/` a `.atom/`** — non pubblicati, quindi nessuno li inserisce, e un
+  building block che non si puo' inserire non e' un building block:
+  `advantage-detail-spec/contenitore`, `level-range`, `summary/field`.
+- **2 da `atom/` a componente** — `divider/separator` e `profile-completion-ring`, che nelle
+  pagine di esempio sono **composti direttamente** (catena `slot Contenuto → row → col`, senza
+  istanze in mezzo).
+
+⚠ **I quattro `.building-blocks/offcanvas/*-content` restano come sono, e non sono un
+residuo di nomenclatura**: hanno zero consumatori, e gli slot di `offcanvas/default`
+contengono nodi generici (`side-offcanvas-obj`). Accanto vivono `offcanvas/panel` e
+`offcanvas/item`, che sono la generazione nuova: quei quattro sono **materiale da
+riconciliare**, non da rinominare.
+
+### Due predicati corretti prima di eseguirli, e sarebbero passati entrambi
+
+> **Registravo lo slot ATTRAVERSATO invece del genitore diretto.** Tutto cio' che sta dentro
+> un'istanza messa in uno slot risultava «in uno slot», e la lista dei da-pubblicare era il
+> doppio. La camminata giusta non scende dentro le INSTANCE se non attraverso i loro SLOT —
+> ed e' la regola gia' scritta per i censimenti, applicata qui per la prima volta a una
+> classificazione.
+
+> **E «sta in uno slot» non copriva «e' composto direttamente in pagina».** Senza quel
+> secondo controllo avrei reso privati undici componenti, togliendo a chi consuma la libreria
+> la possibilita' di inserirli. Misurato distinguendo le istanze **autorate** dalle
+> **ereditate**: **0 contro 229**. Il criterio reggeva, ma la prova andava cercata — e sugli
+> altri due (`divider/separator`, `profile-completion-ring`) lo stesso controllo ha dato il
+> risultato opposto e li ha promossi a componenti.
+
+⚠ **Rinominare un main non rinomina le sue istanze.** Dopo la passata i figli degli slot si
+chiamano ancora `.building-blocks/drilldown/item`: un censimento fatto sui nomi delle
+**istanze** legge il passato, e va fatto su `mainComponent`.

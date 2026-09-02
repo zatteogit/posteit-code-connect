@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10593-23900
 // source=kit_posteit_current/includes-da/object/cards-detailed-levelrange-01.html
-// component=.building-blocks/level-range
+// component=.atom/level-range
 import figma from 'figma'
 
 const instance = figma.selectedInstance

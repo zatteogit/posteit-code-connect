@@ -62,6 +62,34 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
      scritta il buco diventa invisibile, che è esattamente ciò che la regola del segnaposto
      evitava.
 - **Niente pubblicazione in Figma**: decisione umana, sempre.
+- **I tre tier si leggono dal NOME, e il criterio e' «lo usa l'utente?»** (direttiva utente,
+  02/09: *«l'atom in pratica non viene usato dall'utente, ma e' un elemento
+  ripetibile/variabile»*). In Figma un nome che comincia con `.` o `_` **non entra nella
+  libreria pubblicata**, quindi il prefisso non e' una convenzione grafica: *e'* la
+  classificazione, e ha un effetto tecnico.
+
+  | tier | l'utente lo usa? | pubblicato | prefisso | n |
+  |---|---|---|---|---:|
+  | **componente** | si, lo compone in pagina | si | nessuno | 128 |
+  | **building block** | si, lo inserisce negli SLOT | si | `building-blocks/` | 30 |
+  | **atom** | no, vive nella struttura interna | **no** | `.atom/` | 47 |
+
+  Il predicato che decide si misura, non si giudica: **e' figlio diretto di uno SLOT, oppure
+  e' composto direttamente in pagina?** Se si, l'utente lo usa. ⚠ Due trappole nel misurarlo,
+  pagate tutte e due: si registra lo slot **genitore diretto** e non quello *attraversato*
+  (altrimenti tutto cio' che sta dentro un'istanza messa in uno slot risulta «in uno slot», e
+  la lista raddoppia); e si distingue l'istanza **autorata** da quella **ereditata** —
+  camminando, dentro un'INSTANCE si entra solo per raggiungere i suoi SLOT.
+
+  > **Non esiste un «usabile solo dentro i public component»**: o il componente e' pubblicato,
+  > o lo slot del componente pubblico resta col solo contenuto di default. La condizione posta
+  > dall'utente non si realizza, e la risposta e' quindi il primo ramo.
+
+  > **La discordanza di prefisso dentro una famiglia e' un difetto solo fra fratelli con lo
+  > STESSO ruolo.** `advantage-detail-spec` ha `contenitore` atom (struttura) e `riga`/`boxed`
+  > building block (slot); `atom/tab` ha `line` atom e `tab-item`/`vertical-item` building
+  > block. Avevo scritto il contrario — *«due fratelli della stessa famiglia non possono stare
+  > uno dentro e uno fuori dalla pubblicazione»* — ed e' falso.
 - Header distinti **per ambito** (pubblica / privata / VOL / …) — dove
   «distinti per ambito» vuol dire **un asse `area`, non un componente per
   ambito**: risolto dall'utente il 31/07 rifacendo l'header come famiglia unica.
