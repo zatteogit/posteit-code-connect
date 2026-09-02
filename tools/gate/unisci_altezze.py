@@ -16,7 +16,7 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parents[2]
 PARTI = RADICE / 'scratchpad/ciclo-schermate/grezzo/parti'
 USCITA = RADICE / 'scratchpad/ciclo-schermate/grezzo/figma.tsv'
-ATTESI, BANDE = 200, {'xs', 'sm', 'md', 'lg'}
+ATTESI, BANDE = 204, {'xs', 'sm', 'md', 'lg'}   # 204 da quando c'e' `menu-detail` (02/09)
 
 righe = []
 for i in range(4):

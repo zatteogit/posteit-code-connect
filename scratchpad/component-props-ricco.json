@@ -212,82 +212,6 @@
     }
    }
   },
-  "9223:641": {
-   "name": "navbar/object",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Icon Type#9141:18": {
-     "type": "INSTANCE_SWAP",
-     "options": null
-    },
-    "Label#9223:0": {
-     "type": "TEXT",
-     "options": null
-    },
-    "Has Label#9223:4": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "Focus Ring#12060:59": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "State": {
-     "type": "VARIANT",
-     "options": [
-      "enabled",
-      "hover"
-     ]
-    }
-   }
-  },
-  "9225:20778": {
-   "name": "button/text/on-intro",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Label Text#120:0": {
-     "type": "TEXT",
-     "options": null
-    },
-    "Has Icon#9214:34": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "Focus Ring#12060:42": {
-     "type": "BOOLEAN",
-     "options": null
-    },
-    "Size": {
-     "type": "VARIANT",
-     "options": [
-      "default",
-      "xs"
-     ]
-    },
-    "Margin": {
-     "type": "VARIANT",
-     "options": [
-      "default",
-      "none"
-     ]
-    },
-    "State": {
-     "type": "VARIANT",
-     "options": [
-      "enabled",
-      "hover",
-      "pressed"
-     ]
-    },
-    "Icon Position": {
-     "type": "VARIANT",
-     "options": [
-      "default",
-      "trailing"
-     ]
-    }
-   }
-  },
   "9175:60198": {
    "name": "button/text/default",
    "type": "COMPONENT_SET",
@@ -343,6 +267,53 @@
      "options": [
       "false",
       "true"
+     ]
+    }
+   }
+  },
+  "9225:20778": {
+   "name": "button/text/on-intro",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Label Text#120:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Has Icon#9214:34": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#12060:42": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Size": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "xs"
+     ]
+    },
+    "Margin": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "none"
+     ]
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "hover",
+      "pressed"
+     ]
+    },
+    "Icon Position": {
+     "type": "VARIANT",
+     "options": [
+      "default",
+      "trailing"
      ]
     }
    }
@@ -420,6 +391,35 @@
       "enabled",
       "hover",
       "active"
+     ]
+    }
+   }
+  },
+  "9223:641": {
+   "name": "navbar/object",
+   "type": "COMPONENT_SET",
+   "props": {
+    "Icon Type#9141:18": {
+     "type": "INSTANCE_SWAP",
+     "options": null
+    },
+    "Label#9223:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Has Label#9223:4": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#12060:59": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "State": {
+     "type": "VARIANT",
+     "options": [
+      "enabled",
+      "hover"
      ]
     }
    }
@@ -2486,8 +2486,38 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "15877:373": {
+   "name": "ico-cloud-risparmia-tempo",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "14865:46": {
    "name": "ico-cloud-scrivi",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37985": {
+   "name": "ico-cloud-tracking-consegnata",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37976": {
+   "name": "ico-cloud-tracking-in-consegna",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37979": {
+   "name": "ico-cloud-tracking-in-transito",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37982": {
+   "name": "ico-cloud-tracking-presa-in-carico",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37988": {
+   "name": "ico-cloud-tracking-riconsegna",
    "type": "COMPONENT",
    "props": {}
   },
@@ -2511,6 +2541,11 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "16571:37991": {
+   "name": "ico-generic-chiamaci",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "14935:117859": {
    "name": "ico-generic-document",
    "type": "COMPONENT",
@@ -2518,6 +2553,11 @@
   },
   "14772:116894": {
    "name": "ico-generic-placeholder",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16813:108781": {
+   "name": "ico-generic-ppay",
    "type": "COMPONENT",
    "props": {}
   },
@@ -2531,8 +2571,58 @@
    "type": "COMPONENT",
    "props": {}
   },
+  "16813:108778": {
+   "name": "ico-generic-sim",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16571:37994": {
+   "name": "ico-generic-vieniinposte",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16881:108419": {
+   "name": "ico-pin-locker",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16881:108413": {
+   "name": "ico-pin-pt",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16881:108416": {
+   "name": "ico-pin-puntoposte",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16879:108412": {
+   "name": "login-bp",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16879:108415": {
+   "name": "login-pp",
+   "type": "COMPONENT",
+   "props": {}
+  },
   "15112:116438": {
    "name": "logo-postepay-brand",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16683:46": {
+   "name": "myposte/cards-picture-02",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16683:49": {
+   "name": "myposte/cards-picture-03",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16683:52": {
+   "name": "myposte/cards-picture-04",
    "type": "COMPONENT",
    "props": {}
   },
@@ -2543,6 +2633,16 @@
   },
   "14480:38": {
    "name": "payments-mastercard",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16683:55": {
+   "name": "postepay/cards-picture-01",
+   "type": "COMPONENT",
+   "props": {}
+  },
+  "16876:108411": {
+   "name": "qr-login",
    "type": "COMPONENT",
    "props": {}
   },
@@ -4642,80 +4742,6 @@
       "sm-wide",
       "md",
       "md-wide",
-      "lg"
-     ]
-    }
-   }
-  },
-  "18205:132347": {
-   "name": "carousel/h-scroll/box-message",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Items#18205:4": {
-     "type": "SLOT",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "xs",
-      "sm",
-      "md",
-      "lg"
-     ]
-    }
-   }
-  },
-  "18205:133590": {
-   "name": "carousel/h-scroll/mosaic",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Items#18205:12": {
-     "type": "SLOT",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "xs",
-      "sm"
-     ]
-    }
-   }
-  },
-  "18205:135334": {
-   "name": "carousel/h-scroll/news",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Items#18205:17": {
-     "type": "SLOT",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "xs",
-      "sm",
-      "md",
-      "lg"
-     ]
-    }
-   }
-  },
-  "18205:133210": {
-   "name": "carousel/h-scroll/promotion",
-   "type": "COMPONENT_SET",
-   "props": {
-    "Items#18205:9": {
-     "type": "SLOT",
-     "options": null
-    },
-    "breakpoint": {
-     "type": "VARIANT",
-     "options": [
-      "xs",
-      "sm",
-      "md",
       "lg"
      ]
     }
