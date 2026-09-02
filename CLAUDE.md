@@ -12315,3 +12315,51 @@ seconda, e con lei le **nove varianti di `hero/intro`** che la portano come defa
 > che sul nodo chiesto: si legge l'`imageHash` dalla risposta, lo si scrive a mano nei `fills`
 > e **si rimuove il nodo posato**, perché la risposta dice `success` in entrambi i casi.
 
+
+## Due istanze della stessa main con `rb` diverso: il ritaglio si vede senza il kit (02/09)
+
+Chiuso il commento «ombra croppata». Il kit da' alla `.slick-list` un box di
+**contenuto + 36** — 18 di gioco per lato, costante alle quattro bande — perche' somma il
+`padding: 8px 6px 15px 6px` col `margin: -8px -6px` (`core.css:12694`) e il padding 12
+della `.col`. In Figma convivevano **quattro forme e una sola era quella**: `myposte` 18,
+`brand` 12, `home` 0, `a02`/`scheda-default` 0 a sinistra e 18 a destra. Dettaglio in
+[`scratchpad/piste-caroselli.md`](scratchpad/piste-caroselli.md).
+
+> **Il rilevatore e' `absoluteRenderBounds` della prima card contro quello della seconda.**
+> Due istanze della stessa main, nella stessa riga, box 298 tutte e due: la prima rendeva
+> **316** e la seconda **330**. L'ombra e' 16 per lato; la prima ne rendeva 9, cioe' 7
+> rasati dal bordo del ritaglio. La differenza *e'* il taglio, e si legge senza aprire il
+> kit — che e' servito solo a dire **quanto** gioco serve.
+
+> **Il predicato non discrimina a xs, e ha ragione lui.** Li' il `rb` della prima card
+> coincide con la sua larghezza: il kit a xs l'ombra la toglie
+> (`.panel-cards:not(.panel-cards-basic)` → `box-shadow: none` + bordo, `core.css:13160`),
+> e la seconda card e' tagliata **per contratto** — a xs si vede una card e uno spicchio.
+> Cinque «difetti» su diciotto che non lo sono: *un predicato che accusa dove il kit e'
+> d'accordo con se stesso va letto, non eseguito.*
+
+> **Il portatore di un margine negativo e' il CENTRAGGIO del genitore, non una
+> coordinata.** Genitore auto-layout verticale a `counterAxisAlignItems: 'CENTER'` piu' la
+> pista `FIXED` a `genW + 36`: la `x` esce **-18 da se'**, a ogni banda, senza un valore
+> per modo. Le card passano da `x=0` a `x=18` dentro la pista e restano **alla stessa
+> posizione assoluta**: cambia solo il rettangolo di ritaglio, e infatti le quattro parti
+> del cancello sono identiche alla cifra. Ricetta, nell'ordine: genitore a `CENTER` →
+> `minWidth`/`maxWidth` a `null` (su `brand` c'era il morsetto 964/964) → `FIXED` →
+> `resize(genW+36, h)` → ripristino di `layoutSizingVertical` (⚠ `resize` congela il modo)
+> → `padX 18/18` → `clipsContent = true`.
+
+> **Il nome dichiarava una misura falsa, ed e' per questo che nessuno l'ha piu' messa in
+> discussione.** Su `brand` i quattro nodi si chiamavano «pista = scatola del `.container`,
+> non il contenuto»: una derivazione **fermata a meta'** — la `.row` e' contenuto+24, ma la
+> `.slick-list` ci aggiunge il proprio `margin: 0 -6`. Il nome registrava il ragionamento
+> di chi l'aveva scritto, e chi verifica eredita l'errore. Trentotto nodi portano ora lo
+> stesso nome, con la scomposizione dei 18 e l'ancora.
+
+⚠ **Il verticale resta aperto, con la misura**: il netto del kit e' **0 sopra / 7 sotto**,
+e in Figma convivono `0/7` (giusto), `8/15` (+16, su `myposte` e `home`) e `0/0` (-7, su
+`brand`). **Non e' un difetto di totale ma di distribuzione** — ogni consumatore ha
+compensato nel proprio genitore e i totali tornano, sono tutte schermate a Σ 0 — quindi si
+fa per schermata con la scomposizione, non in blocco. E porta con se' una tensione da
+dichiarare: il **border box** della `.slick-list` e' `traccia + 23` (e' quello a
+ritagliare, 8 sopra e 15 sotto) mentre lo **spazio occupato nel flusso** e' `traccia + 7`,
+e in Figma un nodo solo non puo' essere tutti e due.
