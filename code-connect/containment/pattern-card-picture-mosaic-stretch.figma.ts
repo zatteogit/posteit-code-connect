@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8820-28885
 // source=kit_posteit_current/includes-da/object/cards-picture-stretch-mosaic-01.html
-// component=picture/mosaic-stretch
+// component=card-picture/mosaic-stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance

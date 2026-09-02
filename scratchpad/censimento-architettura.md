@@ -728,3 +728,31 @@ rinominando — senza quel segmento i nomi perdono unicita' (`bg/default` e `pic
 diventerebbero `default` e `base`, indistinguibili fuori dal loro contesto) — quindi la scelta
 e' fra un livello ridondante nel pannello e nomi non autoportanti. **Da decidere, non da
 eseguire.**
+
+## §19 — Il nome autoportante: `card-picture` (02/09)
+
+Il difetto lasciato aperto dal §18 — **44 famiglie col primo segmento uguale al nome della
+sezione** — non si toglie rinominando in negativo. La soluzione dell'utente e in positivo:
+*«lo risolvi chiamandoli Card/Card-Picture ecc.»* — cioe non TOGLIERE il segmento ma renderlo
+**autoportante**, cosi la sezione smette di ripeterlo.
+
+Applicato ai rami della page Card che modellano `.panel-cards-*` e il cui primo segmento e
+ambiguo fuori dal proprio contesto: **25 famiglie** prendono il prefisso `card-`.
+
+| prima | dopo |
+|---|---|
+| `picture/base` · `/stretch` · `/mosaic` · `/mosaic-stretch` | `card-picture/*` |
+| `bg/default` · `/config-01` · `/stretch` · `/config-01-stretch` | `card-bg/*` |
+| `default/base` · `/icon` · `/call` · `/news` | `card-default/*` |
+| `detailed/bg` · `/bg-stretch`, `building-block/detailed/content` | `card-detailed/*` |
+| `reactive/*` · `trendy/*` · `appointment/*` · `posteid/data` | `card-*` |
+| `comparison` · `service` · `wizard` | `card-comparison` · `card-service` · `card-wizard` |
+
+> **Il criterio non e la ridondanza ma l'AMBIGUITA: si prefissa dove il segmento non regge da
+> solo.** «picture», «bg», «detailed», «default» cercati nel pannello non dicono se sono la
+> card o l'immagine dell'hero; «abstract», «footer», «offcanvas», «pagination», «breadcrumbs»
+> si'. Per questo le 26 ridondanze rimaste — tutte su Section, Navigation e Containment — non
+> si chiudono cosi': il loro nome e gia autoportante, ed e la **sezione** a ripeterlo.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, 96 cartigli e zero
+misti, 25 template sul campo `component=`.

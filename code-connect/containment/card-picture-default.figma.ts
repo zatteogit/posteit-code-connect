@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2-16846
 // source=kit_posteit_current/includes-da/object/cards-picture-01.html
-// component=picture/base
+// component=card-picture/base
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -60,7 +60,7 @@ if (buttonGroup && buttonGroup.type === 'INSTANCE') {
 // 3) `picture-wrap-left` / `panel-wrap-right` NON VANNO QUI. Compaiono in
 //    cards-picture-center-01.html e in tutte le `cards-picture-stretch-*`, ma
 //    servono solo al layout affiancato (_base-element.scss 6136-6168 e
-//    7197-7222): nella card `picture/base` non stretch il kit usa i wrapper
+//    7197-7222): nella card `card-picture/base` non stretch il kit usa i wrapper
 //    semplici (cards-picture-00/01/02/03/04.html). Da notare che
 //    cards-picture-center-01.html combina `mode-center` CON i wrapper -left/
 //    -right: è un terzo layout ("center affiancato") che in Figma non esiste

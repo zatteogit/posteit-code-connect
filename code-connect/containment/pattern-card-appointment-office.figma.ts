@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8775-196883
 // source=kit_posteit_current/includes-da/object/cards-default-appuntamento-up.html
-// component=appointment/office
+// component=card-appointment/office
 import figma from 'figma'
 
 const instance = figma.selectedInstance

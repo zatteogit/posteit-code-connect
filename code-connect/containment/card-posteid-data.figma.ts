@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=15560-5337
 // source=kit_posteit_current/pages/posteit-area/iniziative/posteid/posteid.shtml
-// component=posteid/data
+// component=card-posteid/data
 import figma from 'figma'
 
 const instance = figma.selectedInstance
