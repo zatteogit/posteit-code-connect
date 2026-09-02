@@ -56,19 +56,9 @@ if (element && element.type === 'INSTANCE') {
 const classes = ['form-check', feedbackClass].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`state=warning` non esiste nel kit~~ CHIUSA il 05/08, e la voce diceva
-//    la cosa sbagliata: non era una variante inventata da togliere, era
-//    l'ERRORE chiamato con un altro nome. Istanziava già la variante rossa
-//    dell'atomo (#BA1B1B, `color/feedback/*/error`) e il kit ha
-//    `.form-check.has-error` (core.css:5417-5424, 5510-5517). Rinominata.
-// 2) ~~`state` con nomi diversi a ogni livello~~ CHIUSA il 05/08: `active` →
-//    `enabled` qui e sul singolo switch, `default` → `enabled` sull'atomo
-//    switch, `enabled error` → `error`, `on|off` → `true|false`. Un solo
-//    vocabolario su tutta la catena. ~~Resta aperto l'incrocio
-//    disabilitato+errore~~ **CHIUSO il 05/08**: misurate tutte e 8 le
-//    combinazioni, il segno segue il `disabled` (grigio, pixel-identico al
-//    disabled puro) e l'etichetta segue l'`error` (rossa). Sono due assi
-//    ortogonali, e le quattro varianti `disabled + error` sono state create.
+// 1) Lo stato di errore corrisponde a `.form-check.has-error` (core.css:5417-5424, 5510-5517).
+// 2) Gli assi `state = enabled|disabled` ed `error = false|true` sono ortogonali:
+//    il segno segue il `disabled` (grigio) e l'etichetta segue l'`error` (rossa).
 // 3) `type` esiste sia qui sia sull'atomo, ma NON è duplicazione di emissione:
 //    l'`<input type>` lo scrive solo l'atomo, e la property di questo
 //    componente serve a scegliere quale variante dell'atomo mostrare. È il

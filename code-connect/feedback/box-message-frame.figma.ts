@@ -13,7 +13,7 @@ const type = instance.getEnum('type', {
   V: 'V',
 })
 
-const hasCta = instance.getBoolean('has-CTA')
+const action = instance.getSlot('Action')
 
 // ATTENZIONE — varianti breakpoint.
 // Il responsive è tutto nelle utility già presenti nel markup (`flex-sm-row`,
@@ -43,13 +43,7 @@ if (type === 'H' && infoIcon && infoIcon.type === 'INSTANCE') {
   iconCode = calendarIcon.executeTemplate().example
 }
 
-// `executeTemplate()` sul Button annidato si risolve come placeholder nel runtime
-// remoto. Qui il componente rappresenta direttamente il markup del kit, perciò
-// le due label della demo restano fonte di verità insieme alla freccia sorgente.
-const ctaLabel = type === 'H' ? 'Vai alle comunicazioni' : 'Dettaglio'
-const ctaBlock = hasCta
-  ? figma.code`<div class="box-wrap flex${type === 'H' ? ' justify-content-sm-end' : ''}"><a href="#" title="${ctaLabel}" class="btn btn-xs btn-default m-0">${ctaLabel}<span class="icon ms-1"><svg focusable="false"><title></title><use xlink:href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m" href="/assets-da/core/img/iconset/sprite.svg#001b-arrow-forward-m"></use></svg></span></a></div>`
-  : ''
+const ctaBlock = figma.code`<div class="box-wrap flex${type === 'H' ? ' justify-content-sm-end' : ''}">${action}</div>`
 
 const horizontalExample = figma.code`
   <div class="box-frame box-yellow flex flex-sm-row mb-3" role="alert">
@@ -82,6 +76,6 @@ export default {
   id: 'box-message-frame',
   metadata: {
     nestable: true,
-    props: { type, breakpoint, hasCta },
+    props: { type, breakpoint },
   },
 }

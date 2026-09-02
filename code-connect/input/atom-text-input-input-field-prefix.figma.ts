@@ -22,36 +22,45 @@ const type = instance.getEnum('type', {
   monetary: 'monetary',
 })
 
+// Lo stato disabilitato aggiunge la classe dell'addon: testo grigio, bordo
+// inferiore tratteggiato e icona decorativa nascosta (core.css 5248-5257).
+const stateClass = instance.getEnum('state', {
+  enabled: '',
+  disabled: 'input-group-addon-disabled',
+})
+const isDisabled = stateClass === 'input-group-addon-disabled'
+const addonClasses = ['input-group-addon', stateClass].filter(Boolean).join(' ')
+const phoneChoiceClasses = ['input-group-addon', 'input-group-addon-prefix', stateClass]
+  .filter(Boolean)
+  .join(' ')
+
 // Nel kit la select dei prefissi ha cinque opzioni cablate: le riporto come sono
 // (righe 155-160). Non c'è nessuna property in Figma per l'elenco — vedi
 // DIVERGENZE punto 2.
-const phoneChoice = figma.code`<div class="input-group-addon input-group-addon-prefix"><select class="form-control" name="phone-prefix-01" id="phone-prefix-01" aria-label="Prefisso internazionale"><option value="+39">+39</option><option value="+00">+00</option><option value="+399">+399</option><option value="+3940">+3940</option><option value="+3900">+3900</option></select></div>`
+const phoneChoice = figma.code`<div class="${phoneChoiceClasses}"><select class="form-control" name="phone-prefix-01" id="phone-prefix-01" aria-label="Prefisso internazionale"${
+  isDisabled ? ' disabled' : ''
+}><option value="+39">+39</option><option value="+00">+00</option><option value="+399">+399</option><option value="+3940">+3940</option><option value="+3900">+3900</option></select></div>`
 
-let example = figma.code`<div class="input-group-addon">+39</div>`
+let example = figma.code`<div class="${addonClasses}">+39</div>`
 
 if (type === 'phone-choice') {
   example = phoneChoice
 } else if (type === 'monetary') {
-  example = figma.code`<div class="input-group-addon">&euro;</div>`
+  example = figma.code`<div class="${addonClasses}">&euro;</div>`
 }
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) MANCA LO STATO DISABILITATO. Quando il campo è disabilitato l'addon nel kit
-//    prende `input-group-addon-disabled` (righe 136, 148, 250, 273): è una classe
-//    a sé, non ereditata dal `.form-group.disabled`. Questo atomo non ha nessuna
-//    property `state`, quindi dentro un campo disabilitato emette un addon che
-//    resta acceso. Serve una VARIANT `state` allineata a quella del campo padre.
-// 2) IL CONTENUTO DEL PREFISSO È CABLATO. Non c'è property per il testo di
+// DIVERGENZE FIGMA/CODICE.
+// 1) IL CONTENUTO DEL PREFISSO È CABLATO. Non c'è property per il testo di
 //    `phone` ("+39"), per il simbolo di `monetary` ("€") né per l'elenco di
 //    opzioni di `phone-choice`. Emetto i valori del kit. Servono almeno una
 //    property TEXT per i primi due; per la select serve uno slot o un contratto
 //    documentato, perché l'elenco dei prefissi internazionali non può stare in
 //    un componente Figma.
-// 3) `phone` e `monetary` PRODUCONO LO STESSO MARKUP a meno del testo: sono lo
+// 2) `phone` e `monetary` PRODUCONO LO STESSO MARKUP a meno del testo: sono lo
 //    stesso `.input-group-addon`. Con una property TEXT per il contenuto le due
 //    varianti collasserebbero in una, lasciando solo `phone-choice` come forma
 //    davvero diversa.
-// 4) L'unica dipendenza dichiarata in Figma è l'icona `base/007a-expand-more-m`
+// 3) L'unica dipendenza dichiarata in Figma è l'icona `base/007a-expand-more-m`
 //    (la freccia della select). Nel kit quella freccia NON è nel markup: la
 //    disegna il CSS come background della `.select-wrapper`/`.form-control`.
 //    L'istanza in Figma è quindi decorativa e non va risolta: non la emetto.
@@ -60,6 +69,6 @@ export default {
   id: 'atom-text-input-input-field-prefix',
   metadata: {
     nestable: true,
-    props: { type },
+    props: { type, disabled: isDisabled },
   },
 }

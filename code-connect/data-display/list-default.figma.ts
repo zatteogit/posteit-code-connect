@@ -48,6 +48,18 @@ const familyClass = instance.getEnum('family', {
   applfunction: 'list-inline list-applfunction',
 })
 
+// Alcuni consumer del kit applicano utility direttamente all'<ul>. Il caso
+// ricorrente e strutturalmente verificato e' abstract-advantage: la lista resta
+// sempre list/default, mentre questo modificatore aggiunge solo la sua
+// spaziatura contestuale.
+const abstractSpacing = instance.getBoolean('abstract-spacing')
+const listClasses = [
+  familyClass,
+  abstractSpacing ? 'px-0 mt-0 mb-3 mb-md-0' : '',
+]
+  .filter(Boolean)
+  .join(' ')
+
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `bordered` NON è una famiglia: `.list-bordered` ha solo regole sul <li>
 //    (border-top + reset su :first-child, _base-element.scss 3367-3380) e nessuna
@@ -71,10 +83,10 @@ const familyClass = instance.getEnum('family', {
 //    di sfondo, il tipo di file): sono già gestiti nel template dell'item, con i
 //    limiti documentati lì ai punti 4 e 5.
 export default {
-  example: figma.code`<ul class="${familyClass}">${items}</ul>`,
+  example: figma.code`<ul class="${listClasses}">${items}</ul>`,
   id: 'list-default',
   metadata: {
     nestable: true,
-    props: { family: familyClass },
+    props: { family: familyClass, abstractSpacing },
   },
 }

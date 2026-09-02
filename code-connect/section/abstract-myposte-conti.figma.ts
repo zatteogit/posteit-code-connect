@@ -20,14 +20,8 @@ const hasButton = instance.getBoolean('has button')
 // stringa vuota — mappati TUTTI, così nessuno resta `undefined` — e la
 // property resta esposta in metadata.props.
 //
-// Erano cinque: `xs-1` e `xs-2` sono stati risolti il 01/08 (atto 25). Non erano
-// due stati del layout mobile ma **due rese alternative dello stesso selettore
-// di conto**: xs-1 le pillole, xs-2 una barra a tutta larghezza col chevron che
-// il kit non rende a nessuna larghezza (misurato a 360/375/768/1200, invariante).
-// xs-2 è stata eliminata e xs-1 rinominata `xs`.
-// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è ora `xs | sm | md` (giro del 06/08
-// sugli assi responsive). Con la cascata Bootstrap `md` vale md-lg, quindi tre
-// varianti coprono le quattro bande: `lg` era una chiave morta.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set espone `xs | sm | md`. Con la cascata Bootstrap
+// `md` vale md-lg, quindi tre varianti coprono le quattro bande.
 const breakpoint = instance.getEnum('breakpoint', {
   md: '',
   sm: '',
@@ -79,25 +73,15 @@ const buttons = hasButton
 //    è un sottotitolo né per posizione né per funzione. La property va rinominata
 //    (`has-meta`) e servono due property TEXT per i due valori, che sono dati
 //    applicativi.
-// 2) ~~`breakpoint` HA DUE VALORI `xs`.~~ CHIUSA il 01/08 (atto 25). Il markup
-//    non cambiava perché le due varianti non erano due breakpoint: erano due
-//    proposte di resa del selettore di conto. `xs-2` — barra piena col chevron,
-//    che il kit non rende mai — è stata eliminata insieme all'istanza di
-//    `.legacy/accordion-header/search/parent` che portava, e `xs-1` è tornata
-//    `xs`. Il set ha ora i 4 breakpoint del kit.
+// 2) Il markup reale del selettore di conto è a pillole.
 // 3) `has body text` E `has button` NON HANNO RISCONTRO su questa pagina.
 //    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
 //    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
 //    casi, ma la combinazione non è validata.
-// 4) Il selettore di conto e' ora coperto da `link/lever` (11696:282), con
+// 4) Il selettore di conto è coperto da `link/lever` (11696:282), con
 //    gli stessi stati e misure di `a.link-lever`. Questo template si ferma
-//    deliberatamente a `#content-abstract` (conti.shtml righe 40-80): la lista
-//    sorella `#content-filter` resta una composizione di pagina, non markup
-//    dell'header.
-// 5) DUE DIPENDENZE SU DUE SONO DI LIBRERIE ESTERNE: `breadcrumb/2` e
-//    `back-sm-xs`. Erano tre: `Link-switch` e' sostituito da `link/lever`.
-//    Erano quattro: la quarta era
-//    `.legacy/accordion-header/search/parent`, ritirata il 01/08 (atto 25).
+//    deliberatamente a `#content-abstract` (conti.shtml righe 40-80).
+// 5) Dipendenze esterne: `breadcrumb/2` e `back-sm-xs`.
 export default {
   example: figma.code`
     <div class="content display-pop" id="content-abstract">

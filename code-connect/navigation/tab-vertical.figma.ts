@@ -14,19 +14,9 @@ const instance = figma.selectedInstance
 // è corretto — ma chi implementa dal disegno mettendo un `gap: 8` ottiene 8, e
 // non gli stessi 8 (i padding del `<li>` fanno parte dell'area cliccabile).
 //
-// Le voci sono istanze figlie di `.atom/tab/vertical-item`, già mappato: le
-// risolvo per id Code Connect. Condividono il nome del layer, quindi
-// `findConnectedInstance` restituirebbe sempre la prima. `executeTemplate()`
-// torna `ResultSection[]`: si interpola, non si concatena con `+` o `.join()`.
-const voci = instance.findConnectedInstances((node) => node.codeConnectId() === 'atom-tab-vertical-item')
-
-function voceAt(index: number) {
-  const voce = voci[index]
-  if (voce && voce.type === 'INSTANCE') {
-    return voce.executeTemplate().example
-  }
-  return ''
-}
+// Il componente padre governa il wrapper semantico; lo slot contiene solo le
+// istanze `.atom/tab/vertical-item`, in numero libero.
+const items = instance.getSlot('Items')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) ⚠ A xs I TAB NON ESISTONO: IL KIT LI SOSTITUISCE CON UNA `<select>`.
@@ -42,13 +32,11 @@ function voceAt(index: number) {
 //    `aria-labelledby`, ma non il ruolo: senza, le voci non sono annunciate
 //    come tab e il legame col pannello non esiste per uno screen reader. Vedi
 //    anche il punto 1 dell'item. Riproduco il kit; va corretto lì.
-// 3) IL NUMERO DI VOCI NON È MODELLATO. Nel kit sono otto; il componente Figma
-//    non ha né uno slot né un asse. Emetto le istanze che trova, fino a otto.
 export default {
   example: figma.code`
     <nav aria-labelledby="vertical-nav-tabs-001" data-select-content="vertical-nav-tabs-001">
       <div class="col-sm-4 hidden-xs">
-        <ul aria-labelledby="vertical-nav-tabs-001" class="nav nav-tabs vertical-nav-tabs vertical-nav-tabs-left">${voceAt(0)}${voceAt(1)}${voceAt(2)}${voceAt(3)}${voceAt(4)}${voceAt(5)}${voceAt(6)}${voceAt(7)}</ul>
+        <ul role="tablist" aria-labelledby="vertical-nav-tabs-001" class="nav nav-tabs vertical-nav-tabs vertical-nav-tabs-left">${items}</ul>
       </div>
     </nav>
   `,

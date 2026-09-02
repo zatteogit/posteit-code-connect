@@ -90,7 +90,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //    (30), da cui ~1px di troppo. La cura non è un ritocco del numero: questa
 //    etichetta è una delle «17 Label che legano la tipografia PER NODO invece
 //    di indossare un text style» già in backlog, ed è lì che va chiusa.
-//    Registrato misurando, il 05/08, con sonda smontata subito dopo.
+//    Nel kit la struttura include il markup standard del controllo.
 // 6) Nota di modellazione sullo stroke: il wrap ha `strokeAlign: OUTSIDE`, che
 //    dà il render giusto in larghezza (20 + testo + 20 + 1 + 1, come il
 //    border-box del kit) ma un box interno più stretto di 2. La convenzione del

@@ -44,8 +44,7 @@ const socialName = instance.getEnum('social-media', {
 // identica — stesso cerchio blu, stesso glifo, stesse misure — mentre a cambiare
 // sono tre cose che stanno solo nel markup: il verbo del `title`, l'href e il
 // testo `sr-only`. È esattamente la forma di `Is Link` sui bottoni: una domanda
-// a cui il disegno non risponde e il codice sì. Aggiunta il 15/08; prima il
-// template la deduceva dal solo valore `mail`, che è l'unico rivelatore — ma
+// a cui il disegno non risponde e il codice sì:
 // facebook, twitter e linkedin stanno in ENTRAMBE le barre, e per loro la
 // deduzione non poteva funzionare.
 const condividi = instance.getBoolean('Condividi')

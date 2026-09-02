@@ -12,15 +12,15 @@ const subtitleText = instance.getString('subtitle')
 const hasSubtitle = instance.getBoolean('has subtitle')
 
 // LA SAGOMA AZZURRA SOTTO LA FASCIA. `content-pattern` accende lo `::after` di
-// `#content-abstract`: 120px a `bottom: -120px`, cioe' una banda che sborda
+// `#content-abstract`: 120px a `bottom: -120px`, cioè una banda che sborda
 // SOTTO la fascia e su cui la card si appoggia (core.css 8669-8688), disegnata
 // da `bg-pattern-cyan-0{1,2}.png`.
 //
-// ⚠ `concept-app` e' un PREREQUISITO del selettore
+// ⚠ `concept-app` è un PREREQUISITO del selettore
 // (`#content-abstract.concept-app.content-pattern::after`), non un contorno:
 // senza, la regola non aggancia. Nel kit le due classi compaiono sempre
 // insieme, quindi le emetto insieme. Il NUMERO del pattern invece ce l'ha
-// l'istanza annidata, e si legge da li'.
+// l'istanza annidata, e si legge da lì.
 const hasContentPattern = instance.getBoolean('content-pattern')
 // IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
 // ogni variante da sm in su c'è un'istanza di `.atom/content-pattern`

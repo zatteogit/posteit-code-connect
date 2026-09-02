@@ -149,19 +149,16 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 const focusRing = instance.getBoolean('Focus Ring')
 
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
-// false emette <button type="button">. Non e' un asse variante perche' non
-// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
-// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
-// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
-// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
-// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
-// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
-// latente, non uno stato reso.
-// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
-// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
-// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
-// gia' modellata dall'asse Margin.
-// Nel markup di PRODUZIONE del kit, per questa famiglia: 88 <a> / 22 <button>.
+// false emette <button type="button"> (88 <a> / 22 <button> nel markup del kit). Non è un asse variante perché
+// non cambia la resa: nel DOM, su 23 combinazioni di classe per 4 larghezze
+// (375/768/992/1200), ogni elemento da solo nel contenitore ha proprietà
+// calcolate identiche (22 su 23). L'unica differenza è `.btn-overlay`, che su
+// <button> lascia passare il fondo UA #EFEFEF perché la classe non dichiara
+// background: nel kit quella classe compare solo su <a> (1 occorrenza).
+// Due elementi affiancati non isolano il tag, perché
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
+// 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
+// modellata dall'asse Margin.
 const isLink = instance.getBoolean('Is Link')
 
 export default {

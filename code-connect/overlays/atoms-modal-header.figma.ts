@@ -19,15 +19,13 @@ const instance = figma.selectedInstance
 // ATTENZIONE — il bottone di chiusura PRECEDE il titolo nel DOM. È l'ordine del
 // kit, invertito rispetto a Bootstrap 4/5 — vedi DIVERGENZE punto 2.
 //
-// L'asse `breakpoint` è stato RIMOSSO il 05/08: misurato dal DOM a otto
-// larghezze, `.modal-header` è alto **70,14 a tutte** e non cambia di un pixel.
-// Le sue due varianti erano identiche fra loro, e la larghezza la decide
-// `.modal-dialog` (o `.modal-lg`), che sta più in alto.
+// L'header della modale non ha regole responsive nel CSS (la dimensione è uniforme
+// su tutte le larghezze).
 //
-// Al suo posto `kind`, che è la sola differenza vera fra le forme del kit:
-// `.modal-basic` (core.css:9800-9805) toglie il fondo giallo E il border-bottom
-// E porta il padding-bottom da 16 a 8, e il suo contenuto non è un
-// `.modal-title` ma uno `span.kind.text-note` — tre cose che viaggiano insieme.
+// La proprietà `kind` governa la differenza tra le forme del kit:
+// `.modal-basic` (core.css:9800-9805) toglie il fondo giallo e il border-bottom
+// e porta il padding-bottom da 16 a 8, e il suo contenuto è uno
+// `span.kind.text-note`.
 const kind = instance.getEnum('kind', {
   default: '',
   basic: 'modal-basic',
@@ -38,7 +36,7 @@ const title = instance.getString('title')
 // Il contenuto dell'intestazione cambia con la forma: `.modal-title` è un <h2>
 // 26/37,14/700, mentre in `.modal-basic` il kit rende uno
 // `<span class="kind text-note mt-2 block">` 16/24/400 #5D5E61
-// (cerca-spedizioni.shtml). Non è lo stesso elemento con un colore diverso.
+// (cerca-spedizioni.shtml).
 const heading =
   kind === 'modal-basic'
     ? figma.code`<span class="kind text-note mt-2 block">${title}</span>`
@@ -55,7 +53,7 @@ if (closeIcon && closeIcon.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 0) ~~L'asse `breakpoint`~~ RIMOSSO il 05/08: le due varianti erano identiche, e
+// 0) L'header della modale non varia col breakpoint.
 //    l'header non cambia di un pixel a nessuna delle otto larghezze misurate.
 //    Corretti nello stesso passaggio: la riga `border-bottom: 1px #E5E5E5` di
 //    Bootstrap, che il kit NON toglie e che fa parte dei 70,14 di altezza; il
@@ -63,10 +61,8 @@ if (closeIcon && closeIcon.type === 'INSTANCE') {
 //    l'1.42857143 di Bootstrap) e non 37; e la struttura, che non è un
 //    auto-layout a due colonne ma un titolo a piena larghezza sotto un
 //    `float: right`.
-// 1) ~~Manca il titolo~~ AGGIUNTA il 05/08 la property TEXT `title`, agganciata a
-//    entrambe le forme: su `kind=default` veste l'`<h2 class="modal-title">`, su
-//    `kind=basic` lo `span.kind.text-note`, che è il testo dell'intestazione in
-//    quella forma.
+// 1) La property TEXT `title` è agganciata a entrambe le forme: su `kind=default`
+//    veste l'`<h2 class="modal-title">`, su `kind=basic` lo `span.kind.text-note`.
 // 1b) LA CLASSE `.modal-basic` NON STA QUI. Sta sul `.modal` radice, che è emesso
 //    dal genitore: questo atomo può cambiare il proprio contenuto (h2 → span) ma
 //    non può dichiarare la classe che ne produce la resa. `kind` viene quindi

@@ -14,8 +14,7 @@ const instance = figma.selectedInstance
 // dentro un `<ul class="slick-dots">` appeso a `.slick-dots-hero-progressive`,
 // che nel markup è un `<div>` VUOTO (content-hero-00.html riga 467).
 //
-// LA RESA NON STA NEL CSS — misurato dal DOM il 07/08 su home.shtml a
-// 375/768/992/1200. `createHeroProg()` (poste-it.js 452-517) scrive stili INLINE
+// LA RESA NON STA NEL CSS — nel DOM (su home.shtml a 375/768/992/1200): `createHeroProg()` (poste-it.js 452-517) scrive stili INLINE
 // su ogni puntino a ogni giro dell'autoplay, e l'inline vince sul foglio:
 //   inattivo  background #909194            border 1px #909194   (stopHeroProg)
 //   attivo    background linear-gradient(90deg, #0047bb, N%, transparent N%)

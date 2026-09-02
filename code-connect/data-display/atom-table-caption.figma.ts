@@ -32,19 +32,11 @@ const tone = instance.getEnum('tone', {
 const classes = ['caption', tone, placement].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`caption-bottom` non ha una property corrispondente~~ CHIUSA il 05/08, e la
-//    nota era doppiamente sbagliata: non solo la property mancava, ma il dubbio
-//    sull'esistenza della classe era infondato. Misurato: 6 regole in
-//    `core.min.css` (zero in Bootstrap), 8 nodi nel DOM, e la prova col **toggle**
-//    della classe — togliendola e rimettendola le caption si scambiano posizione,
-//    padding (16/24 ↔ 8/0), bordi (1px #C6C6C9 ↔ nessuno) e altezza (57 ↔ 40).
+// 1) `caption-bottom` è modellata dalla property `placement = top | bottom`.
+//    Nel kit la classe altera posizione, padding (16/24 ↔ 8/0) e bordi.
 // 2) LA RIGA GRIGIA FRA TABELLA E DIDASCALIA BASSA NON È DELLA CAPTION. Il suo
-//    `border-top` misura **0**: la regola lo scrive due volte di fila e poi lo
-//    azzera una più specifica (`core.css:11856`). È il `border-bottom` dell'ultima
-//    cella, e **a xs sparisce**. Chi la modella come bordo alto della didascalia
-//    sbaglia proprietario, e a xs disegna una riga che il kit non disegna.
-// 3) ~~UNA SOLA REGOLA RESPONSIVE … in Figma non è modellata~~ CHIUSA il 05/08.
-//    A ≤767 `.table-bordered caption` guadagna un `border-top: 1px #C6C6C9`
+//    `border-top` misura **0**: è il `border-bottom` dell'ultima cella, e a xs sparisce.
+// 3) RESPONSIVE: a ≤767 `.table-bordered caption` guadagna un `border-top: 1px #C6C6C9`
 //    (`core.css:13562`, dentro `@media (max-width:767)`). La regola è scritta per
 //    OGNI caption, ma sulle `-bottom` perde per specificità contro
 //    `.table-bordered caption.caption-bottom { border-top: 0 }` (`core.css:11854`,

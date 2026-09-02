@@ -7,6 +7,10 @@ const instance = figma.selectedInstance
 
 const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
+// Corpo è lo slot editoriale opzionale condiviso dalle due varianti. Nel kit
+// serve soprattutto per ul.list-check; quando viene usato al posto del testo,
+// la property p dell'istanza va lasciata vuota.
+const body = instance.getSlot('Corpo')
 const hasCtas = instance.getBoolean('has-CTAs')
 
 // I due valori del set producono due strutture diverse nel kit, non solo una
@@ -72,8 +76,7 @@ const classes = isBasic
   : ['panel', 'panel-cards', 'panel-cards-reactive', 'mode-center', 'mode-icon']
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) "Image Type" (il nome è stato corretto in Figma, era "Image type" con la
-//    t minuscola — vedi sopra) punta al componente `Badge-80x80/Prodotti`
+// 1) "Image Type" punta al componente `Badge-80x80/Prodotti`
 //    (varianti Type= Gas/Luce/RTP/Telefonia/…): nel kit questa card usa invece
 //    sempre una semplice `<picture><img loading="lazy" src="…"
 //    class="img-responsive"></picture>` (icona statica, cards-reactive-07/08
@@ -114,6 +117,7 @@ export default {
             <div class="col-xs-12">
               <div class="cards-content">
                 <p>${paragraph}</p>
+                ${body}
               </div>
             </div>
           </div>

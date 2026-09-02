@@ -47,16 +47,10 @@ const labelMarkup = hasLabel
   : figma.code`<span class="obj-label"><span class="sr-only">${label}</span></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ✅ META' CHIUSA il 15/08 — RINOMINATO `navbar/object`. Non è un bottone:
+// 1) Componente `navbar/object`. Non è un bottone:
 //    non è un `.btn`, non ha `Size` né `Margin`, non ha `disabled`, e le sue
-//    regole CSS stanno nel blocco navbar e non in quello dei bottoni. Il vecchio
-//    nome `button/text/on-brand` lo metteva nella famiglia di
-//    `button/text/on-white|on-light`, con cui non condivide niente: chi lo
-//    sceglieva aspettandosi un bottone otteneva markup di navbar.
-//    ⚠ Resta la seconda metà: **sta ancora nella sezione Buttons** della page
-//    Action, nel frame `button-text`, accanto ai due bottoni veri. La
-//    collocazione dice «bottone» anche se il nome non lo dice più. Va spostato
-//    su Navigation accanto a `header`, e la fila delle sezioni rifilata dopo —
+//    regole CSS stanno nel blocco navbar e non in quello dei bottoni.
+//    Va collocato nella sezione Navigation accanto a `header`.
 //    non l'ho fatto perché è un movimento fra page che chiede di rieseguire il
 //    cancello d'ordine su entrambe.
 //    Nota (aggiornata il 28/08): il file e l'`id` Code Connect si chiamano ora

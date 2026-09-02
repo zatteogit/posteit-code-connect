@@ -25,10 +25,8 @@ const instance = figma.selectedInstance
 // (_base-element.scss, opacity 0 -> 1). Nessuna delle due porta una classe.
 //
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NESSUNA PROPERTY. Etichetta, illustrazione e destinazione del link sono
-//    tutte cablate nel disegno: emetto segnaposto. Per una voce di menu servizi
-//    l'etichetta e l'href sono l'intero contenuto — servono due property TEXT e
-//    una per l'immagine.
+// 1) Etichetta e illustrazione sono esposte. Destinazione e title del link non
+//    sono ancora property: restano segnaposto di integrazione.
 // 2) L'ILLUSTRAZIONE È UNO STILE INLINE, non una classe: il kit scrive
 //    `style="background-image: url('…')"` su ogni voce. Come per i colori delle
 //    progress bar, è un valore che il DLS dovrebbe assorbire — e finché non lo

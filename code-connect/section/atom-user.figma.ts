@@ -25,10 +25,7 @@ const positionClass = instance.getEnum('position', {
 
 // `state` NON ESISTE su questo componente — le property dichiarate sono `label`
 // e `position`. Il template lo leggeva lo stesso, e `getEnum` restituiva
-// `undefined`: qui era innocuo perché entrambi i valori mappavano a stringa
-// vuota (hover è una pseudo-classe e non ha classe nel kit), ma era una lettura
-// che descriveva un componente immaginario. Rimossa il 05/08, trovata dal
-// controllo `tools/check_template_props.mjs`.
+// `undefined`: hover è una pseudo-classe e non ha classe nel kit.
 const stateClass = ''
 
 // Il cerchio di avanzamento è un figlio già mappato (`progress-bar-circle`,

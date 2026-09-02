@@ -24,6 +24,7 @@ const concept = instance.getEnum('concept', {
   a: 'concept-a',
   'a-promo': 'concept-a mode-promo',
   b: 'concept-b',
+  'b-promo': 'concept-b mode-promo',
 })
 
 // LA RIPARTIZIONE DELLE COLONNE È UN ASSE, e morde SOLO a lg: a sm e md tutte

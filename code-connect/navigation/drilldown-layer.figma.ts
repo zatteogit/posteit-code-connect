@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11317-464
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18118-2971
 // source=kit_posteit_current/includes-da/navigation/drilldown-menu.html
 // component=drilldown/layer
 import figma from 'figma'
@@ -21,21 +21,19 @@ const instance = figma.selectedInstance
 // Le voci sono istanze figlie di `.building-blocks/drilldown/item`, già
 // mappato: le risolvo per id Code Connect. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena con `+` o `.join()`.
-const voci = instance.findConnectedInstances((node) => node.codeConnectId() === 'building-blocks-drilldown-item')
-
-function voceAt(index: number) {
-  const voce = voci[index]
-  if (voce && voce.type === 'INSTANCE') {
-    return voce.executeTemplate().example
-  }
-  return ''
-}
+const heading = instance.getString('Heading')
+const items = instance.getSlot('Items')
+const content = instance.getEnum('content', {
+  custom: 'custom',
+  root: 'root',
+  category: 'category',
+  detail: 'detail',
+})
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NESSUNA PROPERTY, e il layer ne avrebbe due evidenti: il titolo (`<h3>`,
-//    22/30) e l'`id` (`layer-01|02|03`), che è ciò che i `<button>` delle voci
-//    puntano con `aria-controls`. Senza l'id il menu non funziona. Emetto
-//    segnaposto.
+// 1) Titolo e voci sono ora configurabili. L'`id` (`layer-01|02|03`) resta un
+//    dato di integrazione: è ciò che i button delle voci puntano con
+//    `aria-controls`.
 // 2) I DIVISORI SONO DI CHI STA ACCANTO, non del layer. `layer-02` porta
 //    `border-left: 1px #DBE8F8`, `layer-03` `2px #fff`, e il pannello dashboard
 //    ha i suoi (#F2F8FF / #DBE8F8): sono tre regole per posizione, non una
@@ -60,8 +58,8 @@ export default {
         <div class="drilldown-section-wrap">
           <div class="drilldown-section">
             <div class="drilldown-section-obj">
-              <h3>Il mondo Poste</h3>
-              <ul>${voceAt(0)}${voceAt(1)}${voceAt(2)}${voceAt(3)}${voceAt(4)}${voceAt(5)}</ul>
+              <h3>${heading}</h3>
+              <ul>${items}</ul>
             </div>
           </div>
         </div>
@@ -71,5 +69,6 @@ export default {
   id: 'drilldown-layer',
   metadata: {
     nestable: true,
+    props: { content },
   },
 }

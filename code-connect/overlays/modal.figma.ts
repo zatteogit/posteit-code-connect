@@ -45,8 +45,8 @@ const header = showHeader ? child('atoms-modal-header') : ''
 //                (cerca-spedizioni.shtml riga 1110), da cui discendono
 //                `.modal-basic .modal-header` e `.modal-basic .modal-body`
 //                (core.css 9800-9808).
-// Fino al 14/08 erano i tre valori di un asse solo, `form`, che li rendeva
-// mutuamente esclusivi — vedi DIVERGENZE punto 10, ora chiuso.
+// Due assi indipendenti governano le varianti:
+// `size` (default | lg) e `basic` (boolean).
 const size = instance.getEnum('size', {
   default: 'default',
   lg: 'lg',
@@ -76,29 +76,16 @@ const footer = basic ? '' : figma.code`<div class="modal-footer">${actions}</div
 //    da solo non è utilizzabile (vedi il suo punto 5): questo componente è il
 //    contenitore che gli mancava. `.modal-body` e `.modal-footer` sono ora i due
 //    SLOT (v. punto 5), non più markup cablato.
-// 2b) ⚠ QUATTRO PROPERTY ERANO DESCRITTE QUI E MAI LETTE — riallineamento del
-//    14/08. I punti 3, 4, 4b e 5 raccontavano come `form`, `show-header`, `Body`
-//    e `Actions` fossero state costruite in Figma il 05/08, ma il template
-//    continuava a emettere una modale sola, sempre con intestazione e coi
-//    bottoni scritti a mano. Nessun gate poteva vederlo: leggere MENO di quanto
-//    il componente dichiara non produce nessun errore. È il difetto che ha fatto
-//    nascere `tools/check_template_props_unread.mjs`.
-//    La lezione oltre il caso: **una nota che dice «fatto» parla di Figma, non
-//    del codice.** Le due metà di una modifica bidirezionale vanno chiuse nello
-//    stesso passaggio, o la prima diventa la prova che la seconda esiste.
-// 3) ~~Manca la variante `modal-lg`~~ AGGIUNTA il 05/08 come valore dell'asse
-//    `form`, e la matrice è volutamente **sparsa**: `form=lg` esiste solo a `md`
+// 3) Variante `modal-lg` (matrice sparsa): `form=lg` esiste solo a `md`
 //    e `lg`, perché sotto 992 una `.modal-lg` è larga **quanto una normale**
 //    (600) e due varianti identiche alle sorelle sarebbero copertura inventata.
 //    È la banda 768-991, la divergenza più probabile e la meno visibile.
-// 4) ~~Manca la variante `modal-basic`~~ AGGIUNTA il 05/08 come terzo valore di
-//    `form`. Non è «l'header senza il giallo»: toglie il fondo E il
+// 4) Variante `modal-basic`: Non è «l'header senza il giallo»: toglie il fondo E il
 //    `border-bottom`, porta il `padding-bottom` dell'header da 16 a 8 e quello
 //    del body da 16 a 8 (core.css:9800-9808), e nel kit non ha footer. È l'unica
 //    forma che una pagina di **produzione** renda davvero.
 // 4b) La modale **senza header** (login.shtml) è il BOOLEAN `show-header`.
-// 5) ~~Nessun testo ha una property~~ RISOLTA il 05/08, e non con delle property
-//    TEXT ma con **due SLOT**: `Body` e `Actions`. Una modale può contenere
+// 5) Contenuto gestito tramite **due SLOT**: `Body` e `Actions`. Una modale può contenere
 //    qualunque cosa — nel kit `.modal-body` e `.modal-footer` non hanno nessun
 //    contratto sul contenuto — quindi la differenza è «cosa ci metti dentro»,
 //    che è la definizione di uno slot e non di una property. Il contenuto della
@@ -110,10 +97,7 @@ const footer = basic ? '' : figma.code`<div class="modal-footer">${actions}</div
 //    ESTERNA, senza Code Connect. Nel kit i bottoni del footer sono
 //    `btn btn-default` e `btn btn-primary`, cioè `button-group/default` di questo
 //    file.
-// 7) ~~Manca il backdrop~~ MODELLATO il 05/08 (#000000 all'opacità 0.5,
-//    z-index 1040 contro i 1050 della modale: è la cornice del componente).
-//    Restano fuori il focus trap e il ritorno del focus.
-//    Corretti nello stesso passaggio, tutti misurati: raggio del riquadro **6**
+// 7) Backdrop (#000000 all'opacità 0.5, z-index 1040): raggio del riquadro **6**
 //    (Bootstrap) contro **8** dell'header (kit), col riquadro che NON ritaglia →
 //    la falce bianca agli angoli alti, larga fino a 1,75px, è nel kit; bordo
 //    1px `rgba(0,0,0,0.2)`; ombra `0 3px 9px` a xs e **`0 5px 15px` da 768`,
@@ -128,17 +112,7 @@ const footer = basic ? '' : figma.code`<div class="modal-footer">${actions}</div
 //    50 e nel kit sono **52**; e nel kit i due bottoni sono **disallineati di
 //    4px** (Bootstrap azzera il `margin-bottom` solo sul secondo). Entrambe le
 //    cose stanno sulla famiglia bottoni — Ciclo Action — non qui.
-// 10) ✅ CHIUSO il 14/08 — `basic` E `lg` NON SI ESCLUDONO NEL KIT, e ora
-//    nemmeno in Figma. Erano due valori dell'asse `form`, quindi una modale
-//    non poteva essere entrambe; ma `cerca-spedizioni.shtml` righe 1110-1111
-//    rende `<div class="modal modal-basic fade"><div class="modal-dialog
-//    modal-lg">`, cioè tutte e due insieme, ed è l'unica modale di PRODUZIONE
-//    del kit. `form` è stato scisso in `size = default | lg` e `basic`.
-//    Il fatto che ha reso la correzione facile: le due varianti `form=basic` a
-//    md e lg avevano il dialogo a **900**, cioè la larghezza `lg`, mentre le
-//    `default` fanno 600. La coppia giusta era già disegnata — mancava il
-//    nome. Prima di costruire una variante, guarda se non sia già lì sotto
-//    un'altra etichetta.
+// 10) Nel kit `basic` e `lg` sono combinabili (es. in `cerca-spedizioni.shtml` `modal-basic modal-lg`).
 // 7b) MANCA LA GESTIONE DEL FOCUS. Una modale ha bisogno di
 //    `.modal-backdrop`, del focus trap e del ritorno del focus all'elemento che
 //    l'ha aperta: nel kit li gestisce Bootstrap, in Figma non sono modellati. Da

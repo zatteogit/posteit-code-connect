@@ -11,8 +11,8 @@ const instance = figma.selectedInstance
 //
 // Tutti e quattro i valori sono mappati: un valore non mappato diventerebbe
 // `undefined` a runtime. Nel kit la classe dell'errore è `box-danger`.
-// ATTENZIONE — l'asse breakpoint ha UN SOLO VALORE, `sm`, e non e' una svista:
-// e' il taglio, non l'etichetta. Con la cascata Bootstrap una variante `sm`
+// ATTENZIONE — l'asse breakpoint ha UN SOLO VALORE, `sm`, e non è una svista:
+// è il taglio, non l'etichetta. Con la cascata Bootstrap una variante `sm`
 // vale sm-md-lg, e questo componente a xs non esiste — la forma `large` del
 // box-message compare solo da 768 in su. Mappato comunque: un valore non
 // mappato diventerebbe `undefined`, e il markup non cambia con la banda.

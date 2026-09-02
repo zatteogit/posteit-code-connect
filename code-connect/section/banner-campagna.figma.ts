@@ -10,12 +10,9 @@ const instance = figma.selectedInstance
 // `.campaign-alfa` con dentro i `.campaign-alfa-element`
 // (pills-campaign-alfa-00.html per il caso singolo, -01.html per il carosello).
 //
-// ⚠ IL PANNELLO NON È PIÙ UNA PROPERTY DI QUESTO COMPONENTE — cambiato in Figma
-// il 19/08, e chiude il punto 3 delle vecchie divergenze. Prima il set portava
-// `title`, `lead`, `p` e `note`, e con quel modello si poteva descrivere UN
-// pannello solo; ora porta uno SLOT `Slide` riempito da
-// `.building-blocks/campaign-slide`, quindi quanti pannelli ci sono lo decide la
-// pagina — che è come funziona il kit. `getSlot` torna `ResultSection[]`: si
+// Il componente espone uno SLOT `Slide` riempito da
+// `.building-blocks/campaign-slide`, consentendo alla pagina di decidere quanti
+// pannelli inserire (come nel kit). `getSlot` torna `ResultSection[]`: si
 // interpola e basta, mai concatenato.
 //
 // ⚠ IL SET DICHIARA `Slide` OTTO VOLTE (una per variante). Non è disattenzione:
@@ -39,9 +36,8 @@ const positionClass = instance.getEnum('position', {
 })
 
 // `has carousel` aggiunge `campaign-scroll` sulla root e il blocco dei controlli
-// in fondo. Dal 19/08 in Figma accende **frecce e puntini insieme**, che è la
-// cosa giusta: nel kit li produce lo stesso `campaign-scroll`, e i due blocchi
-// vuoti stanno nello stesso `.controls-wrap` (pills-campaign-alfa-03.html).
+// in fondo (frecce e puntini insieme): nel kit li produce lo stesso `campaign-scroll`,
+// e i due blocchi vuoti risiedono nello stesso `.controls-wrap` (pills-campaign-alfa-03.html).
 const hasCarousel = instance.getBoolean('has carousel')
 
 // ATTENZIONE — varianti breakpoint.
@@ -81,8 +77,8 @@ const controls = hasCarousel
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ✅ CHIUSO il 19/08 — il numero di pannelli è modellato: `Slide` è uno SLOT e
-//    il pannello è `.building-blocks/campaign-slide`.
+// 1) Il numero di pannelli è modellato: `Slide` è uno SLOT e il pannello è
+//    `.building-blocks/campaign-slide`.
 // 2) IL CAROSELLO NON SI SCRIVE, e resta vero anche ora che Figma disegna
 //    puntini e frecce. Con `campaign-scroll` il kit emette due contenitori VUOTI
 //    (`campaign-slick-dots`, `campaign-arrows`) e slick ci mette dentro l'`<ul>`

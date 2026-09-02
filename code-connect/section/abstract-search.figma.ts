@@ -5,8 +5,8 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Il titolo della pagina. La property e' arrivata dopo la prima stesura di
-// questo template — vedi DIVERGENZE punto 1, che per meta' e' chiuso.
+// Il titolo della pagina. La property è arrivata dopo la prima stesura di
+// questo template — vedi DIVERGENZE punto 1, che per metà è chiuso.
 const titolo = instance.getString('Titolo')
 
 // L'intestazione della pagina di ricerca: titolo e barra di ricerca a tutta
@@ -18,10 +18,7 @@ const titolo = instance.getString('Titolo')
 // Tutti i valori mappano quindi a stringa vuota — mappati TUTTI, così nessuno
 // resta `undefined` — e la property resta esposta in metadata.props.
 const breakpoint = instance.getEnum('breakpoint', {
-  lg: '',
-  md: '',
-  sm: '',
-  xs: '',
+  responsive: '',
 })
 
 // Il campo di ricerca è un figlio già mappato (`text-field/search`, page Input):
@@ -35,8 +32,8 @@ if (searchField && searchField.type === 'INSTANCE') {
 }
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~IL COMPONENTE HA UNA SOLA PROPERTY~~ META' CHIUSA. La property TEXT
-//    `Titolo` esiste e questo template ora la legge: l'`<h1>` non e' piu' un
+// 1) ~~IL COMPONENTE HA UNA SOLA PROPERTY~~ metà CHIUSA. La property TEXT
+//    `Titolo` esiste e questo template ora la legge: l'`<h1>` non è più un
 //    segnaposto. Resta cablato il PLACEHOLDER del campo, che arriva
 //    dall'istanza figlia `text-field/search`.
 // 2) MANCA IL `<form>`. Nel kit la barra sta sempre dentro

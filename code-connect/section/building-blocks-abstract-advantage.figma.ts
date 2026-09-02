@@ -5,10 +5,9 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// I CINQUE TEMPLATE DI INTRO DEL CMS. Direttiva dell'utente: **su CMS le
-// casistiche di intro sono template, quindi si SCAMBIANO, non si compongono a
-// mano.** È la ragione per cui `template` è un asse e non una somma di
-// booleani: le cinque forme sono alternative, non ingredienti.
+// I cinque template di intro si SCAMBIANO, non si compongono a mano. È la
+// ragione per cui `template` è un asse e non una somma di booleani: le cinque
+// forme sono alternative, non ingredienti.
 const template = instance.getEnum('template', {
   base: 'base',
   elenco: 'elenco',
@@ -26,8 +25,10 @@ const utility =
   template === 'boxed' ? ' pt-2 pt-sm-3' : template === 'base' ? '' : ' pt-3'
 
 // TRE SLOT, e sono tre perché i cinque template ne riempiono di diversi:
-// `Voci` la lista, `Box` il riquadro, `Righe` le righe della tabella.
-const voci = instance.getSlot('Voci')
+// `Voci` contiene esattamente un list/default; `Box` il riquadro; `Righe` le
+// righe della tabella. Il padre limita tipo e cardinalità, mentre list/default
+// possiede semanticamente l'<ul> e il proprio slot Items.
+const listaSlot = instance.getSlot('Voci')
 const box = instance.getSlot('Box')
 const righe = instance.getSlot('Righe')
 
@@ -35,7 +36,7 @@ const hasCta = instance.getBoolean('has-cta')
 const nota = instance.getBoolean('nota')
 // `elenco-np` non implica da solo una larghezza: a02 usa `col-xs-12`, mentre
 // b02 conserva `col-xs-12 col-md-8` anche senza la cella prezzo. La property
-// descrive questa differenza di consumer senza sdoppiare il template CMS.
+// descrive questa differenza di consumer senza sdoppiare il template.
 const listColMd8 = instance.getBoolean('list-col-md-8')
 
 // Il markup non cambia con la banda: il riflusso è tutto nelle classi di
@@ -46,6 +47,15 @@ const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
   xs: '',
 })
+
+// Lo slot esegue il template del list/default annidato: non ricostruiamo qui
+// una seconda <ul>. Il modificatore `abstract-spacing` della lista conserva le
+// utility richieste dal kit senza trasferire al padre la responsabilità del
+// contenitore semantico.
+const lista =
+  template === 'elenco' || template === 'elenco-np'
+    ? listaSlot
+    : ''
 
 // ⚠ LA CTA È UNA CELLA DELLA STESSA `.row`, NON UN FRATELLO DEL CONTENITORE, ed
 // è l'errore che questo template esiste per non far ripetere. In `elenco` la
@@ -99,14 +109,10 @@ const notaLegale = nota
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL CONTENUTO DEGLI SLOT È UN ESEMPIO, NON UN COMPONENTE. Il riempimento di
-//    `elenco` mette insieme `List/Default` (family=check) e
-//    `.building-blocks/advantage-detail-spec/contenitore` (type=value,
-//    color=accent), che esistono già; gli altri quattro si compongono con
-//    `/riga` (tabella), `/boxed` (boxed), la sola lista (elenco-np), niente
-//    (base). La loro **impaginazione responsive** — a sm la lista sopra, prezzo
-//    e bottone a metà; da md la lista 8/12 e il prezzo 4/12 — non è modellata,
-//    ed è lavoro dichiarato in PIANO.md.
+// 1) La lista non è più ricostruita: `Voci` ammette una sola istanza di
+//    list/default e le singole voci vivono nel suo slot Items. Restano invece
+//    da consolidare come componenti di composizione le strutture responsive
+//    che dispongono lista, prezzo e CTA fra sm e md.
 // 2) LE UTILITY DI RIENTRO SONO DELLA PAGINA, non del componente (vedi sopra).
 //    Il template le deduce dal template scelto perché nel kit la corrispondenza
 //    è costante, ma è una convenzione osservata, non una regola dichiarata: se
@@ -123,7 +129,7 @@ export default {
   example: figma.code`
     <div class="abstract-advantage${utility}">
       <div class="row">
-        <div class="${template === 'elenco' || listColMd8 ? 'col-xs-12 col-md-8' : template === 'boxed' ? 'col-sm-12 col-md-10' : 'col-xs-12'}">${voci}${box}${righe}</div>
+        <div class="${template === 'elenco' || listColMd8 ? 'col-xs-12 col-md-8' : template === 'boxed' ? 'col-sm-12 col-md-10' : 'col-xs-12'}">${lista}${box}${righe}</div>
         ${template === 'elenco' || listColMd8 ? figma.code`<div class="col-xs-6 col-md-4"></div>` : ''}
         ${notaLegale}
         ${cta}

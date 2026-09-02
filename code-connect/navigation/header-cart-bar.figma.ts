@@ -9,13 +9,9 @@ const instance = figma.selectedInstance
 // dice cosa si sta comprando, e che aperta mostra il dettaglio dei costi
 // (`navbar-content-carrello.html`; inclusa da `vol-01.shtml` riga 34).
 //
-// ⚠ NEL KIT NON È RAGGIUNGIBILE NAVIGANDO. L'include è avvolto in
-// `<div class="content hide" id="content-cart">` e **nessun JS toglie quella
-// classe**: è uno stato che esiste nel markup e che il browser non mostra mai.
-// Le misure del 31/07 sono state prese togliendo `hide` a mano nel browser —
-// la stessa tecnica con cui si simula lo scroll per gli stati sticky. Vale la
-// pena saperlo prima di cercare la barra in una pagina renderizzata e
-// concludere che non c'è.
+// ⚠ NEL KIT È INCLUSA CON CLASSE HIDE. L'include è avvolto in
+// `<div class="content hide" id="content-cart">` e nel browser la classe `hide`
+// nasconde la barra a meno di rimuoverla per ispezionare il markup renderizzato.
 //
 // L'etichetta è spezzata in due perché nel kit lo è: testo normale + `<strong>`
 // nella stessa riga (riga 11), con due stili distinti in Figma

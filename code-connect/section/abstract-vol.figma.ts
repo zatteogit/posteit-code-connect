@@ -28,8 +28,7 @@ const isOpen = instance.getEnum('accordion', {
 // dalle media query, non da classi sul contenitore. La variante Figma non è
 // però ridondante — è ciò che fissa il modo della collection Breakpoint, cioè
 // il meccanismo con cui i token responsive entrano nel componente.
-// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è ora `xs | sm | md` (giro del 06/08
-// sugli assi responsive). Con la cascata Bootstrap `md` vale md-lg: `lg` era
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set espone `xs | sm | md`. Con la cascata Bootstrap `md` vale md-lg: `lg` era
 // una chiave morta, nessuna istanza la risolve.
 const breakpoint = instance.getEnum('breakpoint', {
   md: '',
@@ -67,11 +66,7 @@ const detailPanel = listCode
 //    `.price-value`, `.price-supvalue` e `.price-currency`, perché la parte
 //    decimale è composta più piccola e in alto. Servono tre property, o una
 //    property e una regola di formattazione.
-// 2) IL SET ERA IN STATO DI ERRORE. Conteneva due varianti identiche
-//    `breakpoint=xs, accordion=open`, di cui una nascosta e residua di una
-//    versione precedente. Finché un set è in errore Figma non riporta le sue
-//    property, ed è il motivo per cui una versione precedente di questo template
-//    dichiarava che il componente non ne avesse nessuna. Duplicato rimosso.
+// 2) Il set espone le varianti per `breakpoint = xs | sm | md` e `accordion = closed | open`.
 // 3) IL BREADCRUMB VIENE DA UNA LIBRERIA ESTERNA (`breadcrumb/2`), benché questo
 //    file abbia `breadcrumbs` e `.atom/breadcrumbs-item` mappati. Va sostituito.
 //    Nel kit il breadcrumb è `hidden-sm hidden-xs`, quindi sotto sm sparisce

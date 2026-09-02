@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12580-43
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=layout/content
+// component=.layout/content
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -18,7 +18,7 @@ const instance = figma.selectedInstance
 // ⚠ LE INTESTAZIONI NON USANO QUESTO COMPONENTE. `abstract/*` e `hero/*` sono
 // anch'esse dei `.content`, ma hanno padding proprio e `margin-bottom: 0`:
 // emettono da sé il proprio `<div class="content" id="content-abstract">`.
-const wrap = instance.getSlot('Wrap')
+const wrap = instance.getSlot('wrap')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) L'`id` NON HA PROPERTY, ed è l'unica cosa che distingue un `.content`
@@ -26,10 +26,10 @@ const wrap = instance.getSlot('Wrap')
 //    `content-sites-menu`. Il CSS li tratta diversamente — `#content-filter`
 //    ha regole proprie — quindi non è un dettaglio di implementazione. Emetto
 //    `content-main`, che è il corpo della pagina; serve una property TEXT.
-// 2) UNO SLOT SOLO PER n FASCE. Nel kit un `.content` può contenere più
-//    `.content-wrap` (è così che si ottengono due fasce di colore), ma lo slot
-//    è uno: chi compone ne mette dentro quanti ne servono, e va bene, però il
-//    modello non dice che è quello il punto in cui si moltiplica.
+// 2) Le composizioni con pattern non usano più questo guscio generico:
+//    `.layout/content-multiwrap` possiede i due pseudo-elementi e lascia nello
+//    slot soltanto le fasce `.content-wrap`. Questo slot resta volutamente
+//    permissivo per ricerca, hero e carrier storici ancora presenti nel kit.
 export default {
   example: figma.code`
     <div class="content" id="content-main">${wrap}</div>

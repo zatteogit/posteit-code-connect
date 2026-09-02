@@ -33,17 +33,13 @@ const state = instance.getEnum('state', {
   other: '',
 })
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
+// DIVERGENZE FIGMA/CODICE.
 // 1) L'ETICHETTA PER LO SCREEN READER PORTA IL NUMERO DELLA SLIDE
 //    («Go to slide N»), che questo componente non conosce: non è una property e
 //    non può esserlo finché il puntino non sa la propria posizione. Emetto `1`.
 //    ⚠ Ed è in INGLESE nel vendor, in un kit tutto italiano: è un difetto del
 //    kit, non del componente — il tema slick della hero traduce la pausa
 //    («Metti in pausa il carosello») e non i puntini.
-// 2) LO STATO `hover` NON C'È, e nel tema esiste: `.slick-dots li button:hover`
-//    dichiara `#4270e4` con `!important` (accessible-slick-theme.css 172-175),
-//    quindi vince anche sull'attivo. `.atoms/carousel-b-item`, il gemello della
-//    hero, l'asse `state=hover` ce l'ha.
 export default {
   example: figma.code`<li${state ? ` class="${state}"` : ''}><button type="button"><span class="slick-dot-icon" aria-hidden="true"></span><span class="slick-sr-only">Go to slide 1</span></button></li>`,
   id: 'atom-carousel-dot',

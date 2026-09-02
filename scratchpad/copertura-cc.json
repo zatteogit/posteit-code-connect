@@ -1,45 +1,135 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-08-28T21:36:36.132Z",
+ "quando": "2026-08-31T09:14:18.794Z",
  "pagine": 19,
- "vivi": 241,
- "citati": 232,
+ "vivi": 254,
+ "citati": 231,
  "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
-   "id": "11315:454",
-   "name": "offcanvas/default",
+   "id": "16813:108778",
+   "name": "ico-generic-sim",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17323:1630",
-   "name": ".building-blocks/offcanvas/assistenza-content",
+   "id": "16813:108781",
+   "name": "ico-generic-ppay",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17337:2631",
-   "name": ".building-blocks/offcanvas/bacheca-content",
+   "id": "16571:37976",
+   "name": "ico-cloud-tracking-in-consegna",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17341:2698",
-   "name": ".building-blocks/offcanvas/profilo-content",
+   "id": "16571:37979",
+   "name": "ico-cloud-tracking-in-transito",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17343:115630",
-   "name": ".building-blocks/offcanvas/sites-panel-0",
+   "id": "16571:37982",
+   "name": "ico-cloud-tracking-presa-in-carico",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37985",
+   "name": "ico-cloud-tracking-consegnata",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37988",
+   "name": "ico-cloud-tracking-riconsegna",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37991",
+   "name": "ico-generic-chiamaci",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37994",
+   "name": "ico-generic-vieniinposte",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:46",
+   "name": "myposte/cards-picture-02",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:49",
+   "name": "myposte/cards-picture-03",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:52",
+   "name": "myposte/cards-picture-04",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:55",
+   "name": "postepay/cards-picture-01",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16876:108411",
+   "name": "qr-login",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16879:108412",
+   "name": "login-bp",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16879:108415",
+   "name": "login-pp",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108413",
+   "name": "ico-pin-pt",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108416",
+   "name": "ico-pin-puntoposte",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108419",
+   "name": "ico-pin-locker",
+   "type": "COMPONENT",
+   "page": "Asset"
   },
   {
    "id": "17308:130094",
    "name": "logo-tg-poste",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "15877:373",
+   "name": "ico-cloud-risparmia-tempo",
    "type": "COMPONENT",
    "page": "Asset"
   },
@@ -54,54 +144,132 @@
    "name": "ico-consulente",
    "type": "COMPONENT",
    "page": "Asset"
-  },
-  {
-   "id": "17311:91",
-   "name": ".atom/floating-tgposte",
-   "type": "COMPONENT",
-   "page": "Extra"
-  },
-  {
-   "id": "17312:72",
-   "name": ".atom/cookie-banner",
-   "type": "COMPONENT_SET",
-   "page": "Extra"
   }
  ],
  "scopertiProduttivi": [
   {
-   "id": "11315:454",
-   "name": "offcanvas/default",
+   "id": "16813:108778",
+   "name": "ico-generic-sim",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17323:1630",
-   "name": ".building-blocks/offcanvas/assistenza-content",
+   "id": "16813:108781",
+   "name": "ico-generic-ppay",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17337:2631",
-   "name": ".building-blocks/offcanvas/bacheca-content",
+   "id": "16571:37976",
+   "name": "ico-cloud-tracking-in-consegna",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17341:2698",
-   "name": ".building-blocks/offcanvas/profilo-content",
+   "id": "16571:37979",
+   "name": "ico-cloud-tracking-in-transito",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
   },
   {
-   "id": "17343:115630",
-   "name": ".building-blocks/offcanvas/sites-panel-0",
+   "id": "16571:37982",
+   "name": "ico-cloud-tracking-presa-in-carico",
    "type": "COMPONENT",
-   "page": "Navigation"
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37985",
+   "name": "ico-cloud-tracking-consegnata",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37988",
+   "name": "ico-cloud-tracking-riconsegna",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37991",
+   "name": "ico-generic-chiamaci",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16571:37994",
+   "name": "ico-generic-vieniinposte",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:46",
+   "name": "myposte/cards-picture-02",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:49",
+   "name": "myposte/cards-picture-03",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:52",
+   "name": "myposte/cards-picture-04",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16683:55",
+   "name": "postepay/cards-picture-01",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16876:108411",
+   "name": "qr-login",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16879:108412",
+   "name": "login-bp",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16879:108415",
+   "name": "login-pp",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108413",
+   "name": "ico-pin-pt",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108416",
+   "name": "ico-pin-puntoposte",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "16881:108419",
+   "name": "ico-pin-locker",
+   "type": "COMPONENT",
+   "page": "Asset"
   },
   {
    "id": "17308:130094",
    "name": "logo-tg-poste",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "15877:373",
+   "name": "ico-cloud-risparmia-tempo",
    "type": "COMPONENT",
    "page": "Asset"
   },
@@ -116,25 +284,8 @@
    "name": "ico-consulente",
    "type": "COMPONENT",
    "page": "Asset"
-  },
-  {
-   "id": "17311:91",
-   "name": ".atom/floating-tgposte",
-   "type": "COMPONENT",
-   "page": "Extra"
-  },
-  {
-   "id": "17312:72",
-   "name": ".atom/cookie-banner",
-   "type": "COMPONENT_SET",
-   "page": "Extra"
   }
  ],
  "scopertiArchivio": [],
- "orfani": [
-  {
-   "id": "11315:81023",
-   "file": "code-connect/navigation/offcanvas-default.figma.ts"
-  }
- ]
+ "orfani": []
 }

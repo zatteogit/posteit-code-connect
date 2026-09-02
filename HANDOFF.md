@@ -1,5 +1,28 @@
 # Stato al 29/08 (ventunesimo giro) — `b05` chiusa, e il pattern di `b04`
 
+> ⚠ **PRIMA DI QUALUNQUE ALTRA COSA: i tre dump Code Connect sono STALE** (merge del
+> 02/09, `03f2305`). `scratchpad/component-props.json`, `-ricco.json` e `copertura-cc.json`
+> sono fotografie della REST prese contro un albero di template che dopo il merge non
+> esiste più — quello di `origin/main` non aveva le 31 famiglie nuove (offcanvas, footer,
+> carousel h-scroll, layout grid), quello locale non aveva gli asset arrivati con le PR
+> #52/#53/#54. Nel repo è rimasta la fotografia più recente (`quando`
+> `2026-08-31T09:14Z`) **per intero**: unire due risposte a mano è la cosa che questo
+> progetto non fa.
+>
+> **La prova che nessuna delle due vale**: gli stessi 329 template danno **43** problemi
+> contro il dump del 28 e **65** contro quello del 31. Il numero vero non lo sa nessuno.
+> Non è una lista di lavori — è un gate che non si può leggere. Primo comando del giro:
+>
+> ```
+> FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
+> FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
+> node tools/check_template_props.mjs scratchpad/component-props.json
+> ```
+>
+> Gli altri due gate invece sono verdi e si possono leggere: `npx tsc --noEmit` pulito e
+> `check_template_enums` su **193** template senza drift — quest'ultimo è anche la conferma
+> indipendente delle tre risoluzioni enum del merge (`Checked`, `trim`, `Full Width At Xs`).
+
 **Il ciclo per schermata è a 44 chiuse su 50** (`53 righe · chiuse verificate 44 · gate da
 rivalidare 3 · in corso 0 · da fare 2 · tagliate 1`). Restano **`cerca-risultati-luoghi`** e
 **`hub-scheda`**, più le tre `✅⚠` col cancello visivo ereditato e non eseguito

@@ -33,7 +33,8 @@ function walk(dir) {
 }
 
 // `instance.getString('Label Text')`, `.getEnum('Size', {…})`, `getBoolean`,
-// `getInstanceSwap`. Il nome è sempre il primo argomento, stringa letterale.
+// `getInstanceSwap`, `getSlot`. Il nome è sempre il primo argomento, stringa
+// letterale.
 //
 // ⚠ IL RICEVENTE CONTA. Un template legge le property del PROPRIO componente su
 // `figma.selectedInstance`, ma legge anche quelle dei figli sulle istanze
@@ -47,8 +48,8 @@ function walk(dir) {
 // verificarle servirebbe risolvere di quale componente sono istanza.
 const RE_SELF = /(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*figma\.selectedInstance\b/
 const reGet = (self) =>
-  new RegExp(`\\b${self}\\.get(String|Boolean|Enum|InstanceSwap)\\s*\\(\\s*['"]([^'"]+)['"]`, 'g')
-const RE_GET_ANY = /\b([A-Za-z_$][\w$]*)\.get(String|Boolean|Enum|InstanceSwap)\s*\(\s*['"]([^'"]+)['"]/g
+  new RegExp(`\\b${self}\\.get(String|Boolean|Enum|InstanceSwap|Slot)\\s*\\(\\s*['"]([^'"]+)['"]`, 'g')
+const RE_GET_ANY = /\b([A-Za-z_$][\w$]*)\.get(String|Boolean|Enum|InstanceSwap|Slot)\s*\(\s*['"]([^'"]+)['"]/g
 const RE_URL = /^\/\/\s*url=.*?[?&]node-id=([\w-]+)/m
 const RE_FILEKEY = /figma\.com\/design\/([A-Za-z0-9]+)\//
 

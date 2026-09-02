@@ -17,9 +17,7 @@ const instance = figma.selectedInstance
 const hasSecondaryButton = instance.getBoolean('has-secondary-button')
 
 // Il kit pubblicato usa un solo carrier orizzontale (`btn-container-center`).
-// La vecchia coppia indipendente `has-cta-h` / `has-cta-v` permetteva a Figma
-// di mostrare due gruppi CTA contemporaneamente, pur producendo lo stesso DOM.
-// La presenza della CTA è ora governata da un solo boolean.
+// La presenza della CTA è governata dal boolean `has-cta`.
 const hasCta = instance.getBoolean('has-cta')
 
 // ATTENZIONE — varianti breakpoint.

@@ -22,19 +22,13 @@ const groupName = instance.getString('group-name')
 // `aria-labelledby="<id-label> <id-legend>"`.
 //
 // Il numero di opzioni non è fisso — nel kit è una ripetizione — quindi le righe
-// stanno in una property SLOT e non sono figli fissi. Fino al 05/08 il
-// componente aveva cinque righe disegnate e questo template ne risolveva quattro
-// per id: la quinta non veniva emessa e nessuno se ne accorgeva.
+// sono gestite tramite la property SLOT `Items`.
 const items = instance.getSlot('Items')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~il gruppo non dichiara il proprio `name`~~ CHIUSA il 05/08: property TEXT
-//    `group-name`. Resta da farla scendere sugli input in integrazione — un
-//    genitore non può iniettare attributi nell'output di un figlio.
-// 2) ~~`type` duplicata su tre livelli~~ CHIUSA il 05/08: l'asse è stato tolto
-//    dal gruppo. Un gruppo misto radio+checkbox non esiste nel kit, e il tipo lo
-//    scrive solo l'atomo.
-// 3) ~~numero di opzioni fisso nel disegno~~ CHIUSA il 05/08: SLOT `Items`.
+// 1) Il `group-name` è esposto come property TEXT.
+// 2) L'asse `type` appartiene ai singoli atomi dei controlli.
+// 3) La composizione delle opzioni avviene tramite SLOT `Items`.
 // 4) L'`id` della legend è per-istanza: lo emetto come segnaposto
 //    `toggle-group-01-legend`. È il secondo id dell'`aria-labelledby` di ogni
 //    input, che però i figli non conoscono: quel legame va ricucito in

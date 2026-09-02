@@ -1,0 +1,9 @@
+{
+  "name": "Update Component Descriptions",
+  "id": "posteit-update-descriptions",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}

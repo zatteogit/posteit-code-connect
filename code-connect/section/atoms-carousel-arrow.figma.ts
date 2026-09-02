@@ -49,8 +49,7 @@ const classi = [isPrev ? 'slick-prev' : 'slick-next', 'slick-arrow', isDisabled 
   .join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ✅ IL RAGGIO 4 NON È UN RESIDUO NÉ UN ASSE MANCANTE: È UN'ALTRA FRECCIA.
-//    Misurato per selettore il 14/08 su `home`, quattro larghezze:
+// 1) IL RAGGIO 4 appartiene a una freccia distinta nel kit:
 //      `.campaign-alfa .slick-arrow`      → 2 esemplari a TUTTE le bande, raggio 36
 //      `#content-abstract-hero .slick-arrow` → 2 esemplari **solo a 375**, raggio 4
 //    L'hero **sovrascrive** la freccia generica
