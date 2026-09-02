@@ -68,7 +68,7 @@ file.**
 | **Logo «Crescere sostenibili»** | piede di tutte le pagine | 152×49 |
 | `business-account.svg` | `login.shtml` | `<img>` one-off fuori dallo sprite |
 | **Embed cartografico** | `cerca-mappa*` | il kit rende un `background-image` statico; nessun componente di mappa |
-| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | 🔄 **equivalenti di libreria in uso dal 16/08** — v. §7 e §9 |
+| **`ico-cloud-tracking-*`** (5 stati, 193×125) | `cerca-spedizioni` | ✅ **chiusa il 27/08 dalla page `Asset`** — v. §7 |
 | **`ico-cloud-online`** (200×120) | `cerca-spedizioni`, `myposte-index` | ✅ **nella page `Asset` dal 21/08** (200×120, «PNG del kit @2x 400×240»), insieme a `-consulente`, `-ufficio-postale`, `-scrivi`: la cascata degli asset è risolta al **secondo** gradino, non serve più l'equivalente. Resta aperta verso la library. — v. §7-bis e §9 |
 
 ---
@@ -96,21 +96,47 @@ e servono **solo** a verificare che il marchio nuovo renda la stessa figura.
 > rendevano la f, la X, l'in, la fotocamera e il play, coi tracciati dello sprite del
 > kit. La violazione era **di sola provenienza**, e vale da sola.
 
-## 2. Badge «Crescere sostenibili» — aperta
+## 2. Badge «Crescere sostenibili» — **CHIUSA il 26/08: non è un buco, è una censura voluta**
 
-Piede di ogni pagina. Ora è un frame grigio 152×49 dichiarato, in **sei** main del
-piede (`Section`). Il cancello visivo lo aveva elencato come difetto perché guarda il
-PNG e non il nome del nodo: non lo è, è un segnaposto.
+Piede di ogni pagina: un frame grigio 152×49 in **sei** main del piede (`Section`).
+**Il marchio è DEPRECATO e il grigio è deliberato** (decisione dell'utente, 26/08): non
+va chiesto alla library, non va aggiunto alla page `Asset`, non va colmato. La ragione è
+ora scritta nel **nome dei sei nodi** e nella **descrizione del set `Footer`**.
+
+> **Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
+> passa** — ed è successo esattamente questo. Il cancello visivo del 26/08 ha letto il
+> rettangolo grigio come un buco di libreria, ha percorso la cascata degli asset fino al
+> terzo gradino (non in library, non nella page `Asset` → aggiungilo), caricato l'`@2x`,
+> creato il componente e sostituito i sei segnaposto. Revocato appena l'utente lo ha
+> detto. Il nome del nodo diceva «SEGNAPOSTO», che è la parola che *invita* a colmarlo:
+> mancava «deprecato».
+
+⚠ **Difetto del kit trovato di passaggio, da segnalare a chi possiede il kit e NON da
+modellare** — archiviato dal 28/08 come voce **25** di `CENSIMENTO.md` §«Difetti del kit da
+segnalare al team», che è il posto da cui la lista si estrae. I due file dell'`srcset` portano **due claim diversi**:
+`crescere-sostenibili.png` (1x, 152×49) dice **«Per un 2030 a zero emissioni»**,
+`crescere-sostenibili@2x.png` (303×97) dice **«Per un 2030 carbon neutral»**. A densità 2
+il kit serve una versione **vecchia** del marchio. Trovato caricando l'@2x — la versione
+che questo progetto porta sempre in Figma — e vedendola rendere un claim che il render a
+densità 1 non ha.
 
 ## 3. `login` — chiusa in parte
 
 | asset | esito |
 |---|---|
 | `posteID@1x.png` 172×48 | ✅ **risolto**: è `Loghi · PosteID abilitato a SPID · Version=default`, identico. Scambiato su tutte e 4 le bande |
-| `pp@1x.png` 72×72 | ⏳ classe PUBBLICARE |
-| `qr-login.png` 240×240 | ⏳ classe PUBBLICARE |
-| `bp@1x.png` 72×72 | ⏳ classe CREARE |
+| `pp@1x.png` 72×72 | ✅ **colmato dalla page `Asset`** (27/08) — la richiesta alla library **resta aperta**: `.Launcher · Type=pp` esiste e non è pubblicato |
+| `qr-login.png` 240×240 | ✅ **colmato dalla page `Asset`** (27/08) — richiesta aperta: `.Asset/Web/QRcode` esiste e non è pubblicato |
+| `bp@1x.png` 72×72 | ✅ **colmato dalla page `Asset`** (27/08) — richiesta aperta: nessun launcher BancoPosta in library |
 | `business-account.svg` 20×20 | ⏳ classe CREARE |
+
+> **27/08 — terzo gradino della cascata, e non chiude la segnalazione.** I tre asset sono ora
+> COMPONENT nella page `Asset` (`qr-login` 240×240, `login-bp` e `login-pp` 72×72, tutti caricati
+> dall'@2x del kit) e le **nove** istanze delle tre bande di `login` non sono più frame grigi.
+> *Una copia nella page `Asset` rende la pagina leggibile, non fa entrare l'asset nel design
+> system*: finché la library non pubblica, le tre righe qui sopra restano richieste vive.
+> Geometria invariata su tutte e nove — `img.qr-login` 298·408·508 × 288 e i due `p.text-center`
+> 298·408·508 × 120 prima e dopo.
 
 ---
 
@@ -134,7 +160,27 @@ lì; altrimenti frame grigio.**
 
 ---
 
-## 7. `ico-cloud-tracking-*` — cinque stati di tracking, buco confermato (16/08)
+## 7. `ico-cloud-tracking-*` — **CHIUSA il 27/08 dalla page `Asset`** (aperta il 16/08)
+
+> **Chiusa dal terzo gradino della cascata degli asset** (direttiva utente del 19/08:
+> *se non è in library ma è nella page `Asset` → usa quella; se non è nemmeno lì →
+> aggiungila*). Le cinque illustrazioni sono state create nella page `Asset` come
+> COMPONENT alla misura naturale @1x — **193×125 · 194×125 · 183×124 · 183×129 ·
+> 199×130** (in-consegna · in-transito · presa-in-carico · consegnata · riconsegna) —
+> col PNG **@2x** del kit caricato come fill `FIT`, e le 20 istanze di
+> `cerca-spedizioni` ci puntano. Gli equivalenti di libreria (`ConsegnaPortalettere`,
+> `Tavola disegno 470`, `PreparaSpedizione`, `PPdaTeRiceviOggettoConsegnato`,
+> `Reclami`) **non sono più in uso**.
+>
+> ⚠ **La richiesta alla library resta aperta**: l'asset vero non c'è, e una copia nella
+> page `Asset` la rende consumabile senza renderla parte del design system. Quando le
+> cinque illustrazioni entreranno in library, le istanze vanno ripuntate lì.
+>
+> ⚠ Nello stesso giro, per la stessa ragione: **`ico-generic-chiamaci` (64×64)** e
+> **`ico-generic-vieniinposte` (64×65)**, le icone di due delle tre card assistenza —
+> la terza (`ico-generic-scrivici`) era già nella page `Asset` dal 21/08.
+
+### Storia della segnalazione (16/08)
 
 Il kit rende cinque illustrazioni di **stato della spedizione** dentro le `main-pills` di
 `cerca-spedizioni`, come `<img class="img-responsive m-auto">` da **193×125**:
@@ -264,8 +310,19 @@ COMPONENT sulla page `Asset`. Il numero resta per non rinumerare §10-§12.
 
 ## §10 — `ico-consulente`, il cerchio giallo che la library non ha (21/08)
 
+> **Aggiornata il 28/08 — la richiesta resta aperta, il segnaposto no.** L'asset è stato
+> aggiunto alla page `Asset` (terzo gradino della cascata) come COMPONENT **51×51** dipinto
+> con l'@2x del kit, e le quattro istanze di `appuntamenti-home` non montano più
+> l'equivalente di libreria. *Una copia nella page `Asset` rende la pagina leggibile, non fa
+> entrare l'asset nel design system*: il giorno in cui il `BG Color=Giallo` arriva, le
+> istanze tornano alla library.
+>
+> ⚠ E la misura scritta qui sotto era sbagliata: il kit rende **51×51**, non 56×56 — 102×102
+> è la scatola del file **@2x**, mentre l'`<img>` senza `width` prende la dimensione naturale
+> del file **1x**. Misurato dal DOM a 414 e 1334: identico alle due bande.
+
 `.pattern/card/appointment/consultant` (card «Con il tuo consulente» di `appuntamenti-home`)
-usa `ico-consulente.png` / `@2x`, **102×102**, reso a **56×56** dentro
+usa `ico-consulente.png` / `@2x`, **102×102**, reso a ~~56×56~~ **51×51** dentro
 `span.abs.abs-top.abs-right`.
 
 Il soggetto **c'è ed è esatto**: `Badge-80x80/Info/Consulente` sulla library illustrazioni è
@@ -357,3 +414,81 @@ fotografie diverse).
 > **Richiesta alla library**: il **pin della mappa** come icona pubblicata. Oggi non è né in
 > `Icone Web` né in `Icone App`, e le tre pagine che ne hanno bisogno sono proprio quelle
 > della ricerca luoghi.
+
+### ✅ Eseguito il 27/08 — e i pin erano **tre**, non uno
+
+Il segnaposto era **uno solo** e il kit ne rende **tre**, che è la parte che nessuno aveva
+misurato: `ico-pin-pt` 35×43 («Ufficio Postale»), `ico-pin-puntoposte` 35×43 («Punto Poste»)
+e `ico-pin-locker` **34×42** («Punto Poste Locker», che compare **tre volte** nella legenda).
+Il locker è l'unico a non essere 35×43 — un pixel in meno per lato, ed è del kit, non un
+arrotondamento.
+
+Creati i tre COMPONENT nella page `Asset` (sezione «Illustrazioni, mappe e UI»), caricati
+dall'@2x. Sostituiti **36** segnaposto: `cerca-mappa` 5 per banda (pt · puntoposte · locker ×3,
+`cerca-mappa.shtml:218-235`) e `cerca-risultati-luoghi` 4 per banda (tutti `ico-pin-pt`,
+`cerca-risultati-luoghi.shtml:141,179,217,255`). **Geometria invariata su tutti e 36** — i
+`li.text-note` restano 163 · 145 · 200 e i `tile-wrap` non si muovono — e le 200 altezze del
+cancello sono identiche alla cifra (555.630,4052 prima e dopo).
+
+> **Un segnaposto solo per tre asset diversi non è un'approssimazione: è una domanda mai
+> posta.** Il nome del nodo diceva «ico-pin» al singolare su tutti e cinque i posti della
+> legenda, e la legenda è proprio il punto in cui il kit **distingue** i tre pin — cioè il
+> segnaposto cancellava l'unica informazione che quel blocco esiste per dare.
+
+⚠ La richiesta alla library **resta viva**: i tre pin non sono né in `Icone Web` né in
+`Icone App`, e una copia nella page `Asset` rende la pagina leggibile, non fa entrare
+l'asset nel design system.
+
+## §14 — `.box-messages` inverte l'etichetta di `.btn-primary` in hover (28/08)
+
+**Difetto del kit, contestuale, da correggere lato HTML — non modellato in Figma.**
+
+⚠ **Sta nel file sbagliato, e resta qui solo perché le misure sono queste.** Questo file
+raccoglie i buchi della **library** di icone e illustrazioni; un difetto del **kit** va in
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team», dove dal 28/08 è archiviato come
+voce **26**.
+
+Dentro un `.box-messages` (`-large` o `-medium`) la regola
+
+```css
+.box-messages-large.box-messages a:hover,
+.box-messages-medium.box-messages a:hover { color: #0047bb; }
+```
+
+ha specificità **(0,3,1)** e batte `.btn-primary:hover { color: #fff }` (0,2,0). Il
+risultato, misurato sul DOM di `form-01`@1334 con `CSS.getMatchedStylesForNode`:
+
+| | fondo | etichetta | icona |
+|---|---|---|---|
+| `.btn-primary` a riposo | `#0047BB` | `#FFFFFF` | `#FFFFFF` |
+| **`.btn-primary:hover` dentro `.box-messages`** | **`#4270E4`** | **`#0047BB`** | **`#FFFFFF`** |
+| `.btn-primary:hover` altrove | `#4270E4` | `#FFFFFF` | `#FFFFFF` |
+
+Cioè **blu su blu** — contrasto ≈ 1,7:1, sotto ogni soglia — e per giunta con
+l'icona che resta bianca, perché la regola `.btn-primary:hover svg { fill: #fff }`
+non viene toccata: nello stesso bottone convivono due colori per lo stesso ruolo.
+
+La correzione appartiene al kit: la regola dei link di `.box-messages` deve
+escludere i `.btn` (`a:not(.btn):hover`), come già fa `.panel-cards .cards-content
+a:not(.btn)` a `core.css:160`. **In Figma non si modella**: è un effetto del
+contesto, non uno stato della famiglia, e una variante che lo riproducesse
+renderebbe permanente un difetto.
+## §15 — Il marchio TG Poste (28/08)
+
+Il kit rende `logo-tg-poste@2x.png` (226×82) in due punti — il marchio di fedbar
+(`includes-da/header/header-content-fedbar.html:29` e la gemella `-logged`) — e la
+produzione lo rende un terzo, dentro il bottone flottante «Guarda il TG Poste»
+(`assets-custom/img/logo-tg-poste-2x.png`, **byte-identico**: stesso md5).
+
+In library non c'è. Cercato sui 2932 componenti pubblicati: ci sono
+`app=TGPoste, mode=light` e `mode=dark`, che sono l'**icona applicazione** — il quadrato
+con gli angoli tondi e le due lettere — non il **marchio orizzontale** con «TG» in
+riquadro bianco e «Poste» accanto. Sono due asset diversi con lo stesso nome parlato, e
+la differenza si vede solo guardandoli: 48×48 quadrato contro 226×82.
+
+> **Richiesta alla library**: il marchio TG Poste orizzontale fra i `Loghi`.
+
+Terzo gradino della cascata eseguito: creato `logo-tg-poste` 226×82 nella page `Asset`
+(sezione «Illustrazioni, mappe e UI»), dal PNG del kit. ⚠ Come sempre, una copia nella
+page `Asset` rende la pagina leggibile e **non** fa entrare l'asset nel design system: la
+richiesta resta viva.

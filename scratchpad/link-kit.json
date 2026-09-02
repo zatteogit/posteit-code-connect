@@ -1,0 +1,2098 @@
+{
+ "home": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "banner": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "menu": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "gamma": {
+  "xs": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 12,
+    "y": 3165
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 24,
+    "y": 2163
+   }
+  ],
+  "md": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 42,
+    "y": 2194
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 97,
+    "y": 2194
+   }
+  ]
+ },
+ "brand": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "scheda-default": {
+  "xs": [
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 145,
+    "y": 3929
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 145,
+    "y": 14956
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 223,
+    "y": 2779
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 177,
+    "y": 10342
+   }
+  ],
+  "md": [
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 336,
+    "y": 2777
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 287,
+    "y": 9716
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 449,
+    "y": 2854
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 391,
+    "y": 9662
+   }
+  ]
+ },
+ "approfondimento": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "documentale": {
+  "xs": [
+   {
+    "txt": "Mostra altri risultati",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 13,
+    "y": 1115
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Mostra altri risultati",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 25,
+    "y": 933
+   }
+  ],
+  "md": [
+   {
+    "txt": "Mostra altri risultati",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 43,
+    "y": 996
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Mostra altri risultati",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 98,
+    "y": 984
+   }
+  ]
+ },
+ "glossario": {
+  "xs": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 12,
+    "y": 1466
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 24,
+    "y": 1208
+   }
+  ],
+  "md": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 42,
+    "y": 1120
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Mostra altri",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 97,
+    "y": 1099
+   }
+  ]
+ },
+ "a01": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "a02": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "a03": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "a04": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "a05": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "a06": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "b01": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "b02": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "b03": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "b04": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "b05": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "form-01": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "form-privacy": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "form-02": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "form-esito-01": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "vol-01": {
+  "xs": [
+   {
+    "txt": "Mostra dettaglio",
+    "tag": "button",
+    "lato": null,
+    "icona": null,
+    "x": 12,
+    "y": 240
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Mostra dettaglio",
+    "tag": "button",
+    "lato": null,
+    "icona": null,
+    "x": 24,
+    "y": 208
+   }
+  ],
+  "md": [
+   {
+    "txt": "Mostra dettaglio",
+    "tag": "button",
+    "lato": null,
+    "icona": null,
+    "x": 42,
+    "y": 253
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Mostra dettaglio",
+    "tag": "button",
+    "lato": null,
+    "icona": null,
+    "x": 97,
+    "y": 265
+   }
+  ]
+ },
+ "myposte-index": {
+  "xs": [
+   {
+    "txt": "Scopri i dati del bonifico",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 79,
+    "y": 829
+   },
+   {
+    "txt": "Dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 424,
+    "y": 829
+   },
+   {
+    "txt": "Riprendi",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 769,
+    "y": 829
+   },
+   {
+    "txt": "Consulta le offerte",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 1271
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 443,
+    "y": 1082
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 857,
+    "y": 1082
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 69,
+    "y": 1501
+   },
+   {
+    "txt": "Nascondi saldo",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "016b-visibility-on-m",
+    "x": 255,
+    "y": 1625
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 1850
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2080
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2334
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2564
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2794
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2924
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 3054
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 3184
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 3314
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 3444
+   },
+   {
+    "txt": "Vai alle comunicazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 79,
+    "y": 3678
+   },
+   {
+    "txt": "Vai al profilo finanziario",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 4898
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Scopri i dati del bonifico",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 115,
+    "y": 865
+   },
+   {
+    "txt": "Dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 487,
+    "y": 865
+   },
+   {
+    "txt": "Riprendi",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 859,
+    "y": 865
+   },
+   {
+    "txt": "Consulta le offerte",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 199,
+    "y": 1136
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 793,
+    "y": 1136
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1537,
+    "y": 1136
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 593,
+    "y": 1318
+   },
+   {
+    "txt": "Nascondi saldo",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "016b-visibility-on-m",
+    "x": 597,
+    "y": 1406
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 41,
+    "y": 1715
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 413,
+    "y": 1715
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 41,
+    "y": 2033
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 413,
+    "y": 2033
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 41,
+    "y": 2351
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 413,
+    "y": 2351
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 41,
+    "y": 2669
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 413,
+    "y": 2669
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 41,
+    "y": 2987
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 413,
+    "y": 2987
+   },
+   {
+    "txt": "Vai alle comunicazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 516,
+    "y": 3171
+   },
+   {
+    "txt": "Vai al profilo finanziario",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 49,
+    "y": 4309
+   }
+  ],
+  "md": [
+   {
+    "txt": "Scopri i dati del bonifico",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 133,
+    "y": 791
+   },
+   {
+    "txt": "Dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 615,
+    "y": 791
+   },
+   {
+    "txt": "Riprendi",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1097,
+    "y": 791
+   },
+   {
+    "txt": "Consulta le offerte",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 217,
+    "y": 1100
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 549,
+    "y": 1100
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1031,
+    "y": 1100
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 831,
+    "y": 1298
+   },
+   {
+    "txt": "Nascondi saldo",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "016b-visibility-on-m",
+    "x": 835,
+    "y": 1394
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 59,
+    "y": 1711
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 380,
+    "y": 1711
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 702,
+    "y": 1711
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 59,
+    "y": 2029
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 380,
+    "y": 2029
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 702,
+    "y": 2029
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 59,
+    "y": 2347
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 380,
+    "y": 2347
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 702,
+    "y": 2347
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 59,
+    "y": 2665
+   },
+   {
+    "txt": "Vai alle comunicazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 754,
+    "y": 2851
+   },
+   {
+    "txt": "Vai al profilo finanziario",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 67,
+    "y": 3983
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Scopri i dati del bonifico",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 188,
+    "y": 807
+   },
+   {
+    "txt": "Dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 770,
+    "y": 807
+   },
+   {
+    "txt": "Riprendi",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1352,
+    "y": 807
+   },
+   {
+    "txt": "Consulta le offerte",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 272,
+    "y": 1100
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 704,
+    "y": 1100
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1286,
+    "y": 1100
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1086,
+    "y": 1304
+   },
+   {
+    "txt": "Nascondi saldo",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "016b-visibility-on-m",
+    "x": 1090,
+    "y": 1400
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 114,
+    "y": 1723
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 502,
+    "y": 1723
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 890,
+    "y": 1723
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 114,
+    "y": 2041
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 502,
+    "y": 2041
+   },
+   {
+    "txt": "Vedi dettaglio",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 890,
+    "y": 2041
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 114,
+    "y": 2359
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 502,
+    "y": 2359
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 890,
+    "y": 2359
+   },
+   {
+    "txt": "Scopri di più",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 114,
+    "y": 2677
+   },
+   {
+    "txt": "Vai alle comunicazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1009,
+    "y": 2869
+   },
+   {
+    "txt": "Vai al profilo finanziario",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 122,
+    "y": 4007
+   }
+  ]
+ },
+ "profilo": {
+  "xs": [
+   {
+    "txt": "Gestorum nominem",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 12,
+    "y": 418
+   },
+   {
+    "txt": "Datus tuum gestorum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 953
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 1235
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 1501
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 1767
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2033
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 29,
+    "y": 2299
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Gestorum nominem",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 334,
+    "y": 452
+   },
+   {
+    "txt": "Datus tuum gestorum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 49,
+    "y": 795
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 49,
+    "y": 1115
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 421,
+    "y": 1115
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 49,
+    "y": 1427
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 421,
+    "y": 1427
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 49,
+    "y": 1739
+   }
+  ],
+  "md": [
+   {
+    "txt": "Gestorum nominem",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 444,
+    "y": 462
+   },
+   {
+    "txt": "Datus tuum gestorum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 67,
+    "y": 789
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 67,
+    "y": 1133
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 388,
+    "y": 1133
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 710,
+    "y": 1133
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 67,
+    "y": 1469
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 388,
+    "y": 1469
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Gestorum nominem",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 582,
+    "y": 501
+   },
+   {
+    "txt": "Datus tuum gestorum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 122,
+    "y": 828
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 122,
+    "y": 1148
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 510,
+    "y": 1148
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 898,
+    "y": 1148
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 122,
+    "y": 1460
+   },
+   {
+    "txt": "Lorem ipsum",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 510,
+    "y": 1460
+   }
+  ]
+ },
+ "bacheca": {
+  "xs": [
+   {
+    "txt": "Elimina",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 12,
+    "y": 393
+   },
+   {
+    "txt": "Dal più recente",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": null,
+    "x": 254,
+    "y": 393
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 361,
+    "y": 460
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 361,
+    "y": 668
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Elimina",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 24,
+    "y": 382
+   },
+   {
+    "txt": "Dal più recente",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": null,
+    "x": 596,
+    "y": 382
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 695,
+    "y": 456
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 695,
+    "y": 681
+   }
+  ],
+  "md": [
+   {
+    "txt": "Segna come letto",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 220,
+    "y": 432
+   },
+   {
+    "txt": "Elimina",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 407,
+    "y": 432
+   },
+   {
+    "txt": "Dal più recente",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": null,
+    "x": 834,
+    "y": 432
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 933,
+    "y": 522
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 933,
+    "y": 624
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Segna come letto",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 275,
+    "y": 444
+   },
+   {
+    "txt": "Elimina",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": null,
+    "x": 462,
+    "y": 444
+   },
+   {
+    "txt": "Dal più recente",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": null,
+    "x": 1089,
+    "y": 444
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1188,
+    "y": 534
+   },
+   {
+    "txt": "",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1188,
+    "y": 636
+   }
+  ]
+ },
+ "bacheca-messaggio": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "conti": {
+  "xs": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 358,
+    "y": 1023
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 358,
+    "y": 1119
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 72,
+    "y": 1708
+   },
+   {
+    "txt": "Filtra",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 319,
+    "y": 1774
+   }
+  ],
+  "sm": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 328,
+    "y": 759
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 700,
+    "y": 759
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 569,
+    "y": 1279
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 590,
+    "y": 1368
+   }
+  ],
+  "md": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 938,
+    "y": 519
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 938,
+    "y": 631
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 807,
+    "y": 1249
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 812,
+    "y": 1346
+   }
+  ],
+  "lg": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 1193,
+    "y": 507
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 1193,
+    "y": 619
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1062,
+    "y": 1243
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 1067,
+    "y": 1340
+   }
+  ]
+ },
+ "carte": {
+  "xs": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 358,
+    "y": 896
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 358,
+    "y": 992
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 72,
+    "y": 1580
+   },
+   {
+    "txt": "Filtra",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 319,
+    "y": 1646
+   }
+  ],
+  "sm": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 700,
+    "y": 852
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 700,
+    "y": 964
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 569,
+    "y": 1484
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 590,
+    "y": 1573
+   }
+  ],
+  "md": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 938,
+    "y": 681
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 938,
+    "y": 793
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 807,
+    "y": 1337
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 812,
+    "y": 1434
+   }
+  ],
+  "lg": [
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 1193,
+    "y": 587
+   },
+   {
+    "txt": "",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 1193,
+    "y": 699
+   },
+   {
+    "txt": "Cerca operazioni",
+    "tag": "a",
+    "lato": "trailing",
+    "icona": "001b-arrow-forward-m",
+    "x": 1062,
+    "y": 1249
+   },
+   {
+    "txt": "Filtri di ricerca",
+    "tag": "label",
+    "lato": null,
+    "icona": null,
+    "x": 1067,
+    "y": 1346
+   }
+  ]
+ },
+ "serv-online-pagamenti": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "serv-online-spedizioni": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "assistenza-home": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "assistenza-chiamaci": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "assistenza-recupero-credenziali": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca-mappa": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca-mappa-risultati": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca-risultati": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca-risultati-luoghi": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "cerca-spedizioni": {
+  "xs": [
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 29,
+    "y": 744
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 29,
+    "y": 1167
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 29,
+    "y": 1589
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 29,
+    "y": 2016
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 29,
+    "y": 2468
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 49,
+    "y": 627
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 49,
+    "y": 921
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 49,
+    "y": 1215
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 49,
+    "y": 1509
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 49,
+    "y": 1851
+   }
+  ],
+  "md": [
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 67,
+    "y": 645
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 67,
+    "y": 947
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 67,
+    "y": 1249
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 67,
+    "y": 1551
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 67,
+    "y": 1853
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 122,
+    "y": 665
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 122,
+    "y": 967
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 122,
+    "y": 1269
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 122,
+    "y": 1571
+   },
+   {
+    "txt": "Dettagli spedizione",
+    "tag": "button",
+    "lato": "trailing",
+    "icona": "019a-plus-m",
+    "x": 122,
+    "y": 1873
+   }
+  ]
+ },
+ "hub-indice": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "hub-scheda": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "appuntamenti-home": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "landing": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "premium": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "posteid": {
+  "xs": [
+   {
+    "txt": "Alfredo Cutolo",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "080a-person-m",
+    "x": 262,
+    "y": 70
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Alfredo Cutolo",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "080a-person-m",
+    "x": 604,
+    "y": 82
+   }
+  ],
+  "md": [
+   {
+    "txt": "Alfredo Cutolo",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "080a-person-m",
+    "x": 842,
+    "y": 82
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Alfredo Cutolo",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "080a-person-m",
+    "x": 1097,
+    "y": 82
+   }
+  ]
+ },
+ "milano-cortina": {
+  "xs": [],
+  "sm": [],
+  "md": [],
+  "lg": []
+ },
+ "login": {
+  "xs": [
+   {
+    "txt": "Ipsum Business? Lorem qui",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 88,
+    "y": 190
+   },
+   {
+    "txt": "Registrati",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 156,
+    "y": 415
+   },
+   {
+    "txt": "Hai dimenticato le tue credenziali?",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 60,
+    "y": 713
+   }
+  ],
+  "sm": [
+   {
+    "txt": "Ipsum Business? Lorem qui",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 265,
+    "y": 190
+   },
+   {
+    "txt": "Registrati",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 147,
+    "y": 439
+   },
+   {
+    "txt": "Hai dimenticato le tue credenziali?",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 51,
+    "y": 745
+   }
+  ],
+  "md": [
+   {
+    "txt": "Ipsum Business? Lorem qui",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 393,
+    "y": 216
+   },
+   {
+    "txt": "Registrati",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 220,
+    "y": 445
+   },
+   {
+    "txt": "Hai dimenticato le tue credenziali?",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 124,
+    "y": 759
+   }
+  ],
+  "lg": [
+   {
+    "txt": "Ipsum Business? Lorem qui",
+    "tag": "a",
+    "lato": "leading",
+    "icona": null,
+    "x": 548,
+    "y": 216
+   },
+   {
+    "txt": "Registrati",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 325,
+    "y": 445
+   },
+   {
+    "txt": "Hai dimenticato le tue credenziali?",
+    "tag": "a",
+    "lato": "leading",
+    "icona": "001b-arrow-forward-m",
+    "x": 229,
+    "y": 759
+   }
+  ]
+ }
+}

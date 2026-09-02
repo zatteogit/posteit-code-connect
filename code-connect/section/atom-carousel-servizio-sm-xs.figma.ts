@@ -4,9 +4,6 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const label = instance.getString('Label')
-const href = instance.getString('Href')
-const imageUrl = instance.getString('Image URL')
 
 // Una voce del carosello di servizi: nel kit è
 //   <p><a class="keybtn keybtn-large" href="#" title="…">
@@ -19,6 +16,14 @@ const imageUrl = instance.getString('Image URL')
 // `<span class="keybtn-wrap">`, con `padding-top: 92px` che le fa spazio sopra
 // il testo (_base-element.scss 5220-5236).
 //
+// Il componente non ha property di CONTENUTO — vedi DIVERGENZE punto 1 — ma ha
+// due assi, costruiti il 27/08 e misurati dal DOM su brand@1334:
+//   size=large   -> `keybtn keybtn-large`  (icona 80, anello di hover 88)
+//   size=default -> `keybtn`               (icona 64, anello 72)
+// `State` e' la pseudo-classe: `.keybtn` e' un <a>, quindi eredita `a:hover`
+// (colore #4270E4 + underline) e accende il cerchio `.keybtn-wrap::after`
+// (_base-element.scss, opacity 0 -> 1). Nessuna delle due porta una classe.
+//
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Etichetta e illustrazione sono esposte. Destinazione e title del link non
 //    sono ancora property: restano segnaposto di integrazione.
@@ -30,13 +35,30 @@ const imageUrl = instance.getString('Image URL')
 //    risolvibile. Nel kit l'illustrazione non è nemmeno un elemento del DOM ma
 //    un background: i due modelli non coincidono. Va deciso da che parte
 //    allineare.
-// 4) IL NOME CONTIENE I BREAKPOINT. `.atom/carousel-servizio/sm-xs` dice dove si
-//    usa, non com'è fatto — ed è per di più impreciso, perché nel kit la stessa
-//    voce è usata a tutti i breakpoint: cambia solo quante ne stanno in fila
-//    (`slidesToShow` 8 / 6 / 3.5 in poste-it.js righe 321-342). Il suffisso va
-//    tolto.
+// 4) ✅ CHIUSA (27/08). Il nome conteneva i breakpoint —
+//    `.atom/carousel-servizio/sm-xs` diceva dove si usa, non com'è fatto, ed era
+//    per di più impreciso: nel kit la stessa voce è usata a tutti i breakpoint e
+//    cambia solo quante ne stanno in fila (`slidesToShow` 8 / 6 / 3.5,
+//    poste-it.js righe 321-342). Il suffisso è stato tolto dal set.
+//
+// ⚠ E il `// url=` di questo template puntava a una VARIANTE (3514:49867,
+//    `size=large, State=enabled`) invece che al set: la mappatura valeva per
+//    quella sola variante. Ora punta al set 16317:4312.
+const sizeClass = instance.getEnum('size', {
+  large: 'keybtn-large',
+  default: '',
+})
+
+// hover non ha classe: il kit lo rende con `a:hover` e con lo pseudo-elemento.
+const stateClass = instance.getEnum('State', {
+  enabled: '',
+  hover: '',
+})
+
+const classes = ['keybtn', sizeClass, stateClass].filter(Boolean).join(' ')
+
 export default {
-  example: figma.code`<p><a class="keybtn keybtn-large" href="${href}" title="${label}"><span class="keybtn-wrap" style="background-image: url('${imageUrl}')">${label}</span></a></p>`,
-  id: 'atom-carousel-servizio',
+  example: figma.code`<p><a class="${classes}" href="#" title="Nome del servizio"><span class="keybtn-wrap" style="background-image: url('/assets-da/core/img/ico/ico-generic-sim@2x.png')">Nome del servizio</span></a></p>`,
+  id: 'atom-carousel-servizio-sm-xs',
   metadata: { nestable: true },
 }

@@ -95,7 +95,7 @@ export default {
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
       }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
-  id: 'button-text-on-white',
+  id: 'button-text-default',
   metadata: {
     nestable: true,
     props: { size: sizeClass, state: stateClass, iconPosition, element: isLink ? 'a' : 'button' },

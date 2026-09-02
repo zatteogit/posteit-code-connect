@@ -45,8 +45,25 @@ if (icon && icon.type === 'INSTANCE') {
 // board xs, e questa property serve a **emettere la classe**.
 // Nel kit: 14 occorrenze di produzione su 8 file, 13 delle quali su `button`.
 //
-// `Full Width At Xs` è una property per emettere
-// `btn-xs-expand` quando il bottone è a piena larghezza a xs:
+// ⚠ LA PROPERTY ERA SPARITA DAL SET, ed è stata rimessa il 14/08. Il set
+// dichiarava `Label Text`, `Has Icon`, `Icon Type`, `Is Link`, `Truncate
+// Label`, `Focus Ring`, `Size`, `Type`, `State`: il gemello `Truncate Label`
+// era sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un
+// valore falso — la classe `btn-xs-expand` non veniva emessa MAI, e il difetto
+// non si vedeva perché il markup restava valido, semplicemente senza il pieno
+// a xs. È lo stesso silenzio del `getEnum('state', …)` della testata (05/08),
+// con la differenza che qui il ramo perso non è mezzo componente ma un
+// modificatore, e che nessuno dei due gate di allora lo vedeva: `parse` guarda
+// la forma del file, `tsc` tratta i nomi di property come stringhe.
+// ⚠ E IL 27/08 HA CAMBIATO TIPO: da BOOLEAN a **asse VARIANTE**, perché una
+// BOOLEAN di componente pilota `visible`, `characters` e `mainComponent` — non
+// `layoutSizingHorizontal`. Per una differenza di SIZING l'unico portatore che
+// Figma offre è la variante, e le 16 varianti sono diventate 32 (il `wrap` è
+// `HUG` sulle `false` e `FILL` sulle `true`). Chi l'aveva dichiarata BOOLEAN
+// aveva individuato il fatto del kit e scelto il carrier che non poteva
+// portarlo: l'orfana era la diagnosi, non il difetto.
+// Per il template cambia solo il metodo — `getBoolean` su un asse variante
+// restituisce `undefined`, cioè di nuovo la classe mai emessa.
 const fullWidthAtXs = instance.getEnum('Full Width At Xs', {
   false: false,
   true: true,
@@ -152,7 +169,7 @@ export default {
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconCode ? figma.code`<span class="icon">${iconCode}</span>` : ''
       }${label}</button>`,
-  id: 'button-default-on-light',
+  id: 'button-default',
   metadata: {
     nestable: true,
     props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button', focus: focusRing },

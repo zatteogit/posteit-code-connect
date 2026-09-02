@@ -1,5 +1,5 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=15136-5866
-// source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
+// source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss:689
 // component=atom/content-multiwrap-pattern
 import figma from 'figma'
 

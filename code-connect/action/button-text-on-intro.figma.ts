@@ -19,6 +19,8 @@ const marginClass = instance.getEnum('Margin', {
   none: 'm-0',
 })
 
+// Il set non ha il valore `disabled`: nel kit questa famiglia (il .btn-default
+// dentro .concept-b / .panel-cards-trendy) non ha uno stato disabilitato.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
@@ -76,7 +78,7 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Le classi emesse per `on-light` e `on-white` coincidono, ma le classi
 //    emesse coincidono, il colore reso no, e a deciderlo è l'antenato.
-//    Fino ad allora questo template e button-text-on-white.figma.ts restano
+//    Fino ad allora questo template e button-text-default.figma.ts restano
 //    volutamente gemelli — non è una svista.
 // 2) Vale anche qui la nota di `button/default/on-dark`: la famiglia
 //    on-white / on-light / on-dark è una tassonomia di CONTESTO applicata al
@@ -104,7 +106,7 @@ export default {
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconPosition === 'leading' ? iconMarkup : ''
       }${label}${iconPosition === 'trailing' ? iconMarkup : ''}</button>`,
-  id: 'button-text-on-light',
+  id: 'button-text-on-intro',
   metadata: {
     nestable: true,
     props: { size: sizeClass, state: stateClass, iconPosition, mode: 'light', element: isLink ? 'a' : 'button' },

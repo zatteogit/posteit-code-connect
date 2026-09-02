@@ -51,14 +51,30 @@ const JSONOUT = arg('json', '')
 // protocollo che diverge in silenzio dal primo).
 //   es. --js="document.querySelectorAll('.side-offcanvas').forEach(e=>e.classList.remove('side-offcanvas-close'))"
 const JS = arg('js', '')
-if (!PAGINA || !SEL.length) { console.error("USO: --pagina=slug --sel='a|@|b' [--stili=...] [--figli=N]"); process.exit(2) }
+// `--percorso=/pages/...` misura una pagina che NON e' fra le 50 di produzione.
+// `scratchpad/pagine.tsv` elenca solo quelle, ed e' giusto — e' la base del ciclo
+// per schermata. Ma parecchi elementi del kit rendono SOLO su una pagina di
+// galleria (le chip `.switch/.lever`, `file-upload`, `Modal`, le `<textarea>`,
+// che stanno in `pills-light-genericform.html` e in nessuna pagina di produzione):
+// senza questa opzione chi li verifica ripiega sulla lettura del CSS, che dice
+// cosa e' POSSIBILE, non cosa il kit RENDE. La stessa opzione esiste gia' su
+// `sonda_stati.mjs`, ed e' da li' che sono venute le due prove piu' forti del
+// giro sugli stati.
+const PERCORSO = arg('percorso', '')
+if ((!PAGINA && !PERCORSO) || !SEL.length) { console.error("USO: --pagina=slug | --percorso=/pages/x.shtml --sel='a|@|b' [--stili=...] [--figli=N]"); process.exit(2) }
 
-
-const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n')
-  .map(r => r.split('\t')).find(([n]) => n === PAGINA)
-if (!riga) throw new Error(`pagina «${PAGINA}» assente da scratchpad/pagine.tsv`)
-const slug = `__sonda_${PAGINA.replace(/[^a-z0-9]/gi, '_')}.html`
-execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), riga[1], slug], { cwd: ROOT })
+let sorgente, nome
+if (PERCORSO) {
+  sorgente = PERCORSO
+  nome = PERCORSO.replace(/^.*\//, '').replace(/\.s?html?$/, '')
+} else {
+  const riga = readFileSync(join(ROOT, 'scratchpad', 'pagine.tsv'), 'utf8').trim().split('\n')
+    .map(r => r.split('\t')).find(([n]) => n === PAGINA)
+  if (!riga) throw new Error(`pagina «${PAGINA}» assente da scratchpad/pagine.tsv — se e' una pagina di galleria, usa --percorso=/pages/...`)
+  sorgente = riga[1]; nome = PAGINA
+}
+const slug = `__sonda_${nome.replace(/[^a-z0-9]/gi, '_')}.html`
+execFileSync('python3', [join(ROOT, 'tools', 'ssi_inline.py'), sorgente, slug], { cwd: ROOT })
 
 const { chromium } = await import('playwright-core')
 const srv = spawn('python3', ['-m', 'http.server', String(PORTA)], { cwd: KIT, stdio: 'ignore' })
@@ -71,7 +87,7 @@ for (const L of LARG) {
   await preparaPagina(pg)
   await pg.goto(`http://localhost:${PORTA}/${slug}`, { waitUntil: 'networkidle', timeout: 45000 })
   const zero = await attendiImmagini(pg)
-  if (zero.length) process.stderr.write(`⚠ ${PAGINA}@${L}: ${zero.length} immagini a 0x0 → ${zero.slice(0, 3).join(' ')}\n`)
+  if (zero.length) process.stderr.write(`⚠ ${nome}@${L}: ${zero.length} immagini a 0x0 → ${zero.slice(0, 3).join(' ')}\n`)
   const fermo = await pg.evaluate(async () => {
     const $ = window.jQuery || window.$
     if (!$) return 'jQuery assente'
@@ -89,7 +105,7 @@ for (const L of LARG) {
     }
     return 'NON FERMATO'
   })
-  if (fermo === 'NON FERMATO') throw new Error(`${PAGINA}@${L}: carosello non fissabile — la misura non sarebbe riproducibile`)
+  if (fermo === 'NON FERMATO') throw new Error(`${nome}@${L}: carosello non fissabile — la misura non sarebbe riproducibile`)
   await pg.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important}' })
   await pg.waitForTimeout(400)
   // lo stato dinamico si accende DOPO aver spento le transizioni, altrimenti si

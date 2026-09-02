@@ -1304,3 +1304,54 @@ un'istanza — sono passati in `ABSOLUTE` per non entrare nel flusso.
 32×32, alla stessa `x,y` del kit); glifo verificato sul render **del nodo**, perché il raster di
 pagina di `get_screenshot` è tornato con **lo stesso md5** su due URL diversi — la cache già
 documentata oggi.
+
+## Riapertura e richiusura del 26/08 — la card picture 10px corta, e il morsetto che non c'era
+
+Rimisurata dal file vivo, `scheda-default` non era piu' a Σ 0,06 ma a **Σ 79,95**, con
+delta **−40 / −20 / −10 / −10**. La scomposizione in 19 blocchi (kit contro Figma, `h + mb`
+contro `h`) ha risposto in un colpo: **diciotto blocchi su diciannove a delta zero**, e tutto
+il difetto nel blocco 15, `cards-picture`.
+
+Dentro il blocco, l'aritmetica nomina la taglia: −40 a xs con **4 righe** di card, −20 a sm
+con **2**, −10 a md e lg con **1**. Dieci pixel per riga, cioe' **dieci pixel per card**:
+Figma 373 · 381 · 405 · 405 contro il kit 383 · 391 · 415 · 415.
+
+La causa e' interna e non chiede il kit per essere vista: dentro le due varianti di
+`picture/default` (`2:16846`) l'istanza `.atom/media/picture/image` era alta **185** mentre
+il **proprio figlio** — il segnaposto `Card Picture estesa` — e' **195**, e il main
+dell'atomo (`formato=estesa`, `8820:26691`) dichiara **195**. Una scatola piu' corta del
+contenuto che ritaglia. Il kit conferma il numero da fuori: `.picture-wrap` misura **195**
+alle quattro bande su `scheda-default`, `landing` e `myposte-index`.
+
+> **Il conto dei consumatori si fa camminando i frame di pagina, e dice anche chi NON e'
+> coinvolto.** Le istanze di `picture/default` sono **26 su quattro pagine** — `landing` 9,
+> `premium` 9, `myposte-index` 4, `scheda-default` 4 — e **non** su `home` e `brand`, che
+> pure hanno istanze dell'atomo immagine dentro altre famiglie. Senza quel censimento la
+> correzione sembrava minacciare due schermate chiuse; con quello, la previsione era che non
+> si muovessero. Non si sono mosse.
+
+> **Il morsetto che non c'era.** `instance.overrides` elencava sulla card
+> `height, maxHeight, maxWidth, minHeight, minWidth, width`, cioe' la firma esatta del
+> morsetto gia' pagato tre volte. Interrogati per nome, `minHeight` e `maxHeight` erano
+> **`null`**: gli unici morsetti veri erano quelli di larghezza (360/743), che sono la
+> ricetta corretta della cella. *L'elenco degli override dice quali campi divergono dal main,
+> non che siano bloccati* — e leggerlo come una diagnosi porta a smontare una ricetta sana.
+
+⚠ **La correzione sul main non e' arrivata a nessuna delle 26 istanze**, e la rilettura in
+chiamata pulita lo confermava: card 373, immagine 185, zero override sull'immagine. Era
+geometria stantia. Quattro leve provate una alla volta su quattro card gemelle:
+
+| leva | esito |
+|---|---|
+| `layoutSizingVertical` FIXED→HUG sulla card | **no** (373 → 373) |
+| `visible` off/on sul figlio dell'immagine | **errore** «node does not exist» |
+| `resize()` sull'istanza dell'immagine | no-op noto (struttura interna d'istanza) |
+| **`visible` off/on sulla CARD di pagina** | **si'** (373 → **383**) |
+
+E un toggle solo sul **blocco** scioglie tutte le card che contiene: 16 frame, 16 scritture,
+26 card × 4 bande a posto. *La leva minima non e' sul nodo di cui leggi il numero sbagliato:
+e' sul nodo di pagina piu' alto che contiene cio' che e' cambiato.*
+
+Esito: **16253,98 · 11083,69 · 10611,78 · 10557,60**, il kit al pixel, **Σ 0,06**. E la
+stessa correzione ha mosso nella direzione giusta le altre tre consumatrici: `landing`
+148 → 48, `premium` 152 → 48, `myposte-index` 38 → 18.

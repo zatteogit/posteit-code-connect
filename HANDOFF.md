@@ -1,4 +1,1197 @@
+# Stato al 29/08 (ventunesimo giro) — `b05` chiusa, e il pattern di `b04`
+
+**Il ciclo per schermata è a 44 chiuse su 50** (`53 righe · chiuse verificate 44 · gate da
+rivalidare 3 · in corso 0 · da fare 2 · tagliate 1`). Restano **`cerca-risultati-luoghi`** e
+**`hub-scheda`**, più le tre `✅⚠` col cancello visivo ereditato e non eseguito
+(`landing`, `premium`, `scheda-default`).
+
+Cancello: **555 590,4052** su tutte e quattro le parti, identico alla cifra prima e dopo ogni
+scrittura di questo giro; zero stantie e zero sbordi.
+
+## `b05` chiusa — l'ultima delle cinque Concept B
+
+Σ **0** (2039 · 1697 · 1919,1875 · 1946), blocchi 8×8 **12,87 / 7,98 / 9,00 / 8,18 %**.
+Diario: [`scratchpad/schermata-b05.md`](scratchpad/schermata-b05.md).
+
+- **`mode-promo` su concept-b non ha nessuna regola CSS** (le 11 occorrenze sono scopate a
+  concept-a): la differenza viene solo dal rapporto d'aspetto dell'asset. Costruito
+  `concept=b-promo`, quattro varianti clonate da `b`.
+- I **14 px** di xs erano due difetti in uno: l'istanza dell'advantage montava
+  `breakpoint=lg` invece di `xs` **e** aveva `nota=false`. La variante giusta esisteva già ed
+  era esatta (22 + 76 = 98).
+- Foto di xs centrata al pixel: il vincolo `CENTER` **conserva** lo scostamento invece di
+  ricentrare, quindi la x si calcola sulla main e si **verifica sull'istanza**.
+- Residuo dichiarato: a lg il sottotitolo va a capo altrove (Chromium non spezza dentro
+  `18cent/min/SMS.`, Figma sì). Scatola, font, stringa e **altezza** identici: costa zero.
+
+## Il pattern di `b04` — rilievo dell'utente, e la causa era nel catalogo
+
+`bg-pattern-abstract-02.png` esiste in **due cartelle** con **due immagini diverse**; la
+scheda della page `Asset` aveva la `publisher` (frecce) invece della `core` (macchie), e con
+lei le nove varianti di `hero/intro` che la portano come default. Corretta la main → `b04`
+ha seguito su quattro bande, `b01`/`b02`/`b03` non si sono mosse (override d'istanza).
+La scheda si chiama ora **`core/img/bg/bg-pattern-abstract-02`**, col percorso nel nome.
+
+⚠ **200 altezze identiche e diff a blocchi da 8,39 % a 8,39 %**: nessun cancello poteva
+vederlo.
+
+## Aperte, con la misura
+
+- **`node.description` si ri-scappa a ogni scrittura**: censite **98 descrizioni su 105** con
+  entità accumulate, fino a **4 livelli**. Sciolta e stabilizzata quella di `hero/intro`
+  (era a 6 livelli: `&amp;amp;amp;amp;amp;amp;lt;picture...`); le altre 97 restano.
+- Il marchio del piede a xs rende 117 di inchiostro contro i 124 del kit, su tutte e 50 le
+  pagine (aperta dal 21/08).
+- 12 sottolineature di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
+  al loro tier di componente.
+
 # Passaggio di consegne
+
+## Stato al 29/08 (ventesimo giro) — `b02`, `b03`, `b04` chiuse, e la property cablata su una variante su venti
+
+**Tavola STATO: 43 chiuse verificate · 3 gate da rivalidare · 3 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, quattro parti identiche alla cifra dopo ogni passo.
+
+| schermata | Σ | blocchi 8×8 | correzioni |
+|---|---|---|---|
+| `b02` | 0 | 13,36 / 9,07 / 9,21 / 8,83 % | **nessuna** — i suoi difetti li aveva chiusi `b01` |
+| `b03` | 0 | 12,66 / 7,98 / 9,20 / 7,55 % | **nessuna** |
+| `b04` | 0 | 15,21 / 9,32 / 11,31 / 10,60 % | la banda della variante, e la riga `col-md-8` di `elenco-np` |
+
+**Il difetto di `b04`, che è di famiglia.** Il frame `b04 — md` montava
+`template=boxed, breakpoint=**lg**` mentre l'hero accanto montava `md`. Censito sui 48 frame
+concept: **sei** casi, tutti a md e tutti sulle Concept B. Era **inerte** — il pin del modo sta
+sulla main e l'istanza risolve al modo del proprio contesto (`Box.maxWidth` legge 444,6 e non
+541,8) — ma correggerlo ha scoperto che su **`elenco-np` le due varianti non erano
+equivalenti**: `lg` aveva un `FRAME row` con dentro lo slot `Voci` e un `col-md-4 (vuota)`
+(1px, `width` legata a `price-width`, `visible` cablato sulla BOOLEAN **`list-col-md-8`**),
+`md` no. Portando `b02 — md` a `md` la pagina è **scesa di 24**.
+
+Il kit dice che servono tutte e due: `a02` ha la lista `col-xs-12` (piena), `b02`
+`col-xs-12 **col-md-8**`. Due consumatori dello stesso template che divergono da md, che è
+esattamente il caso per cui la BOOLEAN esiste — ed era cablata su **una variante su venti**.
+`b02` rendeva giusto **montando la variante sbagliata**. Costruita la riga su `elenco-np, md`
+(il `col` nasce spento e la property ha default `false`, quindi `a02` non si muove di un
+pixel): `b02 — md` torna a 1979,1875 con `Voci` a 350,60 contro i 350,88 del kit.
+
+⚠ **Il censimento della banda accusava altri dodici casi che sono CORRETTI**: il `footer` a lg
+monta `breakpoint=md` e il suo asse ha **tre soli valori**, quindi `md` copre md *e* lg. È
+l'errore contro cui la regola del 06/08 mette in guardia — *confronta i tagli, non le
+etichette* — e il predicato «la banda del frame deve comparire nel nome della variante» non
+conosce la partizione dell'asse.
+
+Diari: [`b02`](scratchpad/schermata-b02.md) · [`b03`](scratchpad/schermata-b03.md) ·
+[`b04`](scratchpad/schermata-b04.md).
+
+**La prossima è `b05`**, l'ultima delle Concept B, e ha un lavoro suo: non è della famiglia
+limitless (v. il giro di `b01`) — le serve `content-abstract-promo-01` (940×471) e la scatola
+della foto a 938×470, che **non si scrive dall'istanza**.
+
+
+## Stato al 29/08 (diciannovesimo giro) — `b01` chiusa, e due difetti di FAMIGLIA
+
+**Tavola STATO: 40 chiuse verificate · 3 gate da rivalidare · 6 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie e zero sbordi — identica alla cifra
+dopo entrambe le correzioni.
+
+Σ era **0** dai numeri (2261 · 1809 · 1979,1875 · 2034, il kit alla cifra); mancava il gate.
+Blocchi 8×8 **13,93 / 14,28 / 16,28 / 8,49 % → 13,41 / 8,14 / 8,87 / 8,49 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| la `<picture>` di Concept B cambia **file** col breakpoint e la partizione è **`xs \| sm-md \| lg`**; Figma ne portava due (`xs \| sm-md-lg`) e a sm e md dipingeva la fotografia di lg | **2 main**, propagate a 24 frame su 24 (b01 b02 b03 b04 b05 menu) |
+| la **mezzaluna a xs**: `concept-b` porta gli stessi due pseudo di `concept-a.mode-promo` (`core.css:13012-13039`, blocco condiviso; l'unica differenza è `bottom: 0` contro 24). Figma aveva un'approssimazione 375×120 piatta | **1 variante** della main, 5 pagine b + menu |
+
+I due `content-abstract-limitless{,-sm}-02` hanno la **stessa scatola 580×470** e sono due
+fotografie diverse: si distinguono solo campionando il reso, e nessun censimento sulle
+scatole poteva vederlo. La sagoma è stata ricostruita **dalla formula** (il `d` ha 1410
+vertici e 19.937 caratteri, oltre il limite di `use_figma`): profilo identico al kit
+**13 colonne su 13 con |Δ| ≤ 1**, e **9 su 9** su ciascuna delle altre quattro pagine b.
+
+Diario: [`scratchpad/schermata-b01.md`](scratchpad/schermata-b01.md).
+
+⚠ **Aperta per il giro di `b05`.** Quella pagina **non è della famiglia limitless**: il kit le
+dà `content-abstract-promo-01` (**940×471**) da sm e `-promo-xs-01` (767×271) a xs, con la
+scatola della foto a **938×470 / 738,42×370 / 764,16×270** contro i 580×470 di Figma. Le due
+schede sono già nella page `Asset` (cascata al 2º gradino) e il **fill** si può correggere per
+istanza; la **scatola no** — prova controllata su `b05 — md`:
+`resizeWithoutConstraints(938, 470)` → `err=nessuno`, rilettura **580**, il no-op silenzioso
+della struttura interna di un'istanza. Il carrier naturale è un valore **`concept = b-promo`**
+sul set `hero/intro` (4 varianti), perché il kit marca `b05` `concept-b mode-promo`.
+
+**La prossima è `b02`**, che condivide tutto con `b01` e ha già ricevuto entrambe le
+correzioni: le resta il solo cancello visivo.
+
+
+## Stato al 29/08 (diciottesimo giro) — `assistenza-recupero-credenziali` chiusa
+
+**Tavola STATO: 39 chiuse verificate · 3 gate da rivalidare · 7 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie — identica alla cifra dopo ognuno dei
+sei interventi.
+
+Σ era **0** dai numeri (1441 · 979 · 1022 · 1050). Blocchi 8×8 **18,53 / 14,05 / 10,94 /
+9,94 % → 9,11 / 7,96 / 7,09 / 6,54 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| **due coppie di errori che si compensano** — nella card `wrap.paddingTop` 16 invece di 24 contro un bottone `Size=default` (52) invece di `.btn-xs` (36); nella pillola il contenitore dei testi con `gap 16 / pb 0` invece di `8 / 8` | 8 card + 4 pillole, tutte di pagina |
+| il **contenuto di default dello SLOT**: due bottoni mai autorati dove il kit ne ha uno («Prosegui») | 8 CTA |
+| l'**icona**: il kit carica `ico-generic-placeholder` — il SUO segnaposto — e Figma montava `Badge-80x80/Prodotti Type=Luce` | 8 nodi, cascata chiusa al 2º gradino |
+| l'**hero a sinistra a xs**: `concept-app` batte il `center` di `#content-abstract` | override d'istanza, 1 pagina su 10 consumatori |
+| «Poste Business» come **link inline** | 4 nodi |
+
+⚠ **Il frame `lg` di questa pagina è largo 1200, non 1334** — come altri nove
+(`assistenza-*`, `cerca*`, `login`). `kit-altezze.tsv` ha **210 righe** perché per quelle il
+kit è misurato a entrambe le larghezze: il gate va eseguito contro lo scatto a **1200**, che
+la corsa di default di `scatta_pagine.mjs` non produce.
+
+Diario:
+[`scratchpad/schermata-assistenza-recupero-credenziali.md`](scratchpad/schermata-assistenza-recupero-credenziali.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 7 `⬜`**, per grappolo: `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda` — tutte a
+   Σ 0 sui numeri, manca il cancello visivo. ⚠ **Nei Concept B manca il pattern dietro al
+   soggetto** (rilievo dell'utente, 29/08): misura di partenza e i tre controlli che restano
+   in [`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md) — si chiude in
+   questa fascia.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+   50 le pagine (aperta dal 21/08).
+4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
+   appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
+5. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md`: da guardare nel
+   giro di `b04`.
+
+
+## Stato al 28/08 (diciassettesimo giro) — `a06` chiusa
+
+**Tavola STATO: 38 chiuse verificate · 3 gate da rivalidare · 8 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero stantie e zero sbordi — identica alla cifra
+dopo ognuno dei quattro interventi. I due portatori dello stato (tavola e marcatore del
+gruppo) sono stati **riallineati dagli stessi insiemi**: divergevano su 11 schermate.
+
+`a06` era a Σ 0 sui numeri (2335 · 1889 · 2025,1875 · 2080, il kit alla cifra). Blocchi 8×8
+**14,40 / 8,39 / 9,03 / 8,83 % → 13,11 / 8,32 / 8,92 / 8,75 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| a xs l'**`h1` non dipingeva**: `itemReverseZIndex: true` sul `row` faceva dipingere `col-picture` per ultima | 1 variante di `hero/intro` (l'unica delle 14 fuori riga), consumatore `a06 xs` |
+| la **sagoma di `mode-promo`** aveva il fondo piatto a 433 e l'arco 8px più basso — ricalcolata dalla formula del kit | `a06 xs` |
+| il **prezzo nero** dove `.text-emphasis` lo vuole blu (`color=accent`, asse già esistente) | 4 istanze |
+| **md e lg portavano il contenuto di default** dell'advantage (`Advantage · 7 · ,00`) | 8 TEXT |
+| `h2.content-heading.text-left.text-sm-center` **CENTER a xs** dove il kit dà LEFT | `a06` + **`a05`**, trovata dal censimento delle 20 occorrenze su 13 pagine |
+
+La sagoma: il bianco visibile è **l'ombra traslata meno la figura**, e il blocco contenitore
+non è `.picture-wrap` (`static`) ma `.abstract-wrap`. Formula e controllo in
+`scratchpad/calcola-mode-promo.py` — 11 colonne su 13 esatte contro il kit. La forma **non è
+invariante di scala** (gli offset delle ombre sono assoluti, larghezza e raggi percentuali):
+i valori sulla main sono quelli di pagina divisi per `390/351`, così lo `SCALE` li riporta
+esatti alla banda che il cancello confronta.
+
+Diari: [`scratchpad/schermata-a06.md`](scratchpad/schermata-a06.md) e il §5 di
+[`scratchpad/schermata-a05.md`](scratchpad/schermata-a05.md).
+
+### Il prossimo lavoro
+
+1. **Le 8 `⬜`**, per grappolo: `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali` — tutte a Σ 0 sui numeri, manca il cancello visivo.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+   50 le pagine (aperta dal 21/08).
+4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
+   appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
+5. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md` (rilievo del giro su
+   `a05`): da guardare nel giro di `b04`.
+6. ⚠ **Nei Concept B manca il pattern dietro al soggetto** (rilievo dell'utente, 29/08).
+   Tutte e cinque le pagine hanno nel markup **tre** cose distinte — il fondo
+   `bg-color-custom-0N`, il `picture-pattern pattern-0N` **dietro al soggetto** e
+   l'`animation-0N-objgroup` (le bolle). Misura di partenza, censimento del markup e i tre
+   controlli che restano in
+   [`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md); si chiude nel giro
+   della fascia `b01`–`b05`, che sono le prossime ⬜.
+
+
+## Stato al 28/08 (sedicesimo giro) — `a05` chiusa
+
+**Tavola STATO: 37 chiuse verificate · 3 gate da rivalidare · 9 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero sbordi — identica alla cifra dopo ognuna delle
+tre correzioni.
+
+`a05` era a Σ 0 sui numeri. Blocchi 8×8 **12,39 / 8,59 / 9,57 / 8,13 % → 11,62 / 7,67 /
+9,05 / 7,64 %**.
+
+| difetto | raggio d'azione |
+|---|---|
+| l'asse **`valore-in-evidenza`** del set boxed esisteva, rendeva il blu giusto e aveva **0 consumatori su 84 istanze** | 12 istanze (a05 è l'unica pagina con `.text-emphasis` sui valori) |
+| contenuto dei box e nota (il `<br>` come **U+2028**) | a05 |
+| la nota **8px più in basso** con l'altezza del blocco esatta — due errori che si compensano | main `template=boxed`, **7 pagine** |
+
+Sulla nota: `Box.paddingBottom` 8 + `nota-wrap.paddingTop` 16 dove il kit dà 8 + 8, con il
+`btn-container` che ne aveva 8 in meno — quindi il **bottone era al posto giusto** e il totale
+pure. A xs era già corretto perché lo stesso totale era portato da un nodo diverso.
+
+Diario: [`scratchpad/schermata-a05.md`](scratchpad/schermata-a05.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 9 `⬜`**, per grappolo: `a06`, `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali` — tutte a Σ 0 sui numeri, manca il cancello visivo.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
+3. ⚠ **`b04 — md` monta `template=boxed, breakpoint=lg`** invece di `md`: da guardare nel giro
+   di `b04`.
+4. ⚠ Restano **12 sottolineature di nodo intero** con offset `AUTO`: sono di componente e
+   vanno calibrate al loro tier.
+
+---
+
+## Stato al 28/08 (quindicesimo giro) — `a04` chiusa, e due difetti di sistema
+
+**Tavola STATO: 36 chiuse verificate · 3 gate da rivalidare · 10 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052**, zero sbordi — **identica alla cifra** dopo ognuna
+delle tre correzioni.
+
+`a04` era a Σ 0 sui numeri e mancava il cancello visivo. Blocchi 8×8
+**12,13 / 8,80 / 8,64 / 8,59 % → 11,58 / 8,03 / 8,64 / 8,43 %**. Tre difetti, e **due sono di
+sistema**:
+
+| difetto | raggio d'azione |
+|---|---|
+| `h2.content-heading.text-left.text-sm-center` centrata a xs dove il kit dà **left** | 1 nodo |
+| **38 nodi `onda` su 80** con la larghezza di un'altra banda (da 96 a 1602 su frame 768/1334) | **9 pagine** |
+| **132 segmenti `UNDERLINE` inline su 92 nodi** con `textDecorationOffset: AUTO`, che disegna il filo **2px più in basso** di Chromium | **17 pagine** |
+
+Sull'onda, il sintomo visibile — «la foto dell'hero sborda sul blocco successivo» — **non era
+l'ordine di disegno**: in Figma `hero/intro` è l'indice 0 e `content-main` l'indice 1, quindi
+l'onda dipinge sopra per costruzione, e se la foto si vedeva è perché l'onda non arrivava fin
+lì. Il componente è corretto (rettangolo 3300×100 con vincolo `CENTER`, che si ricentra da
+sé): a sbagliare era la **larghezza scritta sull'istanza**, e il contenuto veniva centrato con
+precisione sul numero sbagliato.
+
+Sulla sottolineatura, la calibrazione **si misura sul render**: `1 PIXELS` porta il filo a
+1026 con 143 pixel in entrambi, e vale per tutte e due le taglie in gioco (16/24 e 18/26).
+
+Diario: [`scratchpad/schermata-a04.md`](scratchpad/schermata-a04.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione.
+
+### Il prossimo lavoro
+
+1. **Le 10 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a05`, poi `a06`, `b01`–`b05`,
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — hanno il cancello visivo
+   **ereditato**, non eseguito.
+3. ⚠ Restano **12 sottolineature di nodo intero** con offset `AUTO` sulle 200 bande: sono di
+   componente (`link/default` e sorelle) e vanno calibrate al loro tier, con la loro taglia.
+
+---
+
+## Stato al 28/08 (quattordicesimo giro) — `a03` chiusa
+
+**Tavola STATO: 35 chiuse verificate · 3 gate da rivalidare · 11 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), zero sbordi — **identica alla cifra** dopo ognuna delle due correzioni.
+
+`a03` era a Σ 0 sui numeri e riaperta per il solo cancello visivo. Blocchi 8×8
+**12,69 / 8,96 / 9,48 / 8,37 % → 12,05 / 8,50 / 9,07 / 8,06 %**. Due difetti, tutti e due a
+zero pixel di altezza:
+
+| difetto | raggio d'azione |
+|---|---|
+| lo **slack del `min-height: 46`** della riga tabella spartito fra sopra e sotto, dove nel kit (`display: block`) cade tutto sotto | main `type=1-row` → `a03` e `b03`, 8 righe |
+| il filetto legato a **`color/interaction/default/border/neutral`** (#1A1C1E, ruolo di bordo interattivo) dove l'ancora dà **#C6C6C9** | main + 8 override su `b03` |
+
+E il filetto ha due valori per un fatto del kit: `b03` è `mode-light` (`core.css:2599`) e
+rende #1A1C1E, `a03` non ha classe di modo e rende #C6C6C9, **con markup identico riga per
+riga**. Creato `component/advantage-detail-spec/border-color-mode-light`; la main porta il
+caso base, l'istanza la sovrascrittura. **Non** è esprimibile con la collection `Theme`: gli
+stati del kit sono **tre** e i modi sono **due**.
+
+Residui dichiarati, nessuno di questa schermata: il grigio **deliberato** di «Crescere
+sostenibili» (114 blocchi su 1819 a xs, il 6 % da solo), il **marchio del piede a xs** a 117
+contro i 124 del kit (voce aperta dal 21/08 su tutte e 50 le pagine), e l'antialiasing
+sub-pixel del kit contro quello in scala di grigi di Figma.
+
+Diario: [`scratchpad/schermata-a03.md`](scratchpad/schermata-a03.md).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione, quindi i
+commenti aperti non si leggono.
+
+### Il prossimo lavoro
+
+1. **Le 11 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a04`, poi `a05`, `a06`,
+   `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — hanno il cancello visivo
+   **ereditato**, non eseguito.
+
+---
+
+## Stato al 28/08 (tredicesimo giro) — `a02` chiusa
+
+**Tavola STATO: 34 chiuse verificate · 3 gate da rivalidare · 12 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi — **identica alla cifra** dopo ognuno
+dei quattro interventi.
+
+`a02` è la schermata più pulita del ciclo: blocchi 8×8 **3,12 / 1,84 / 2,70 / 2,44 %**. Tre
+difetti, tutti a zero pixel:
+
+| difetto | raggio d'azione |
+|---|---|
+| la prima voce di `.list-check` rendeva **una riga dove il kit ne fa due** (`Content` `FIXED 24` che ritaglia un TEXT da 48, più un a capo forzato nella stringa) | `a02` lg + 4 override inerti a sm |
+| il morsetto del breadcrumb stava sulla **radice** invece che sullo **span** | main → **17 istanze md** corrette da sé |
+| `trim=clamp` a lg, dove `-md-trim-b` è in **banda chiusa 992–1199** | **16 frame lg** |
+
+Tolti anche i quattro `__backup content-main · offerta errata` (spenti, su a02), che avevano
+già fatto rispondere il falso a un censimento.
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in ambiente in questa sessione, quindi i
+commenti aperti non si leggono.
+
+### Il prossimo lavoro
+
+1. **Le 12 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — manca il **cancello visivo**. In testa `a03`, poi `a04`–`a06`,
+   `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **`brand` (chiusa) ha sei voci di lista ritagliate**, xs ×2 · sm ×2 · md ×2, con la
+   firma di a02 — ma la causa a monte è una **larghezza**: il TEXT è 331 dove il kit dà
+   **356,83**, quindi va a capo dove il kit non lo manda; il ritaglio nasconde la
+   conseguenza e la pagina torna. Kit: `li` **32 su tutte e sei a sm**, 56 su due a xs, 56
+   su quattro a md, 34 a lg.
+4. ⚠ **Il separatore del breadcrumb, su 34 schermate**: kit `/` **12,78** e `→` ~18,9 con
+   **4,5** di whitespace fra i `li`; Figma `wrap` **16** e **23** con `itemSpacing` **0**. A
+   lg la terza voce parte a 294 dove il kit la mette a 297,95. Correzione di famiglia, solo
+   orizzontale — chiede la misura del `→`.
+5. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e non eseguita. Per decisione
+   dell'utente: prima si misura il **+8 a xs** che non ha ancora una causa, poi si decide.
+6. **Architettura §2 e §3** contro i template Code Connect, e le 2646 spaziature del piano
+   letterali.
+7. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+8. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint`
+   (`CENSIMENTO.md` 27).
+9. `copertura_cc.mjs`: **10 componenti produttivi scoperti** e 1 template orfano.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
+## Stato al 28/08 (dodicesimo giro) — `a01` chiusa
+
+**Tavola STATO: 33 chiuse verificate · 3 gate da rivalidare · 13 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi — **identica alla cifra** prima e dopo
+il giro.
+
+`a01` era a Σ 0 sui numeri e restava `⬜` perché il gate visivo non era stato eseguito.
+Eseguito alle quattro bande (blocchi 8×8 **12,02 / 9,28 / 9,00 / 8,73 %**), ha trovato due
+difetti di **contenuto**, tutti e due a zero pixel:
+
+| difetto | raggio d'azione |
+|---|---|
+| etichetta CTA dell'hero: «Acquista online» dove il kit dice **«Spedisci online»** | `a01`, `a02`, `a06` (12 bande); censite tutte e 11 le concept, verificate 44 frame su 44 |
+| i tre link inline di `pills-light-description-02.html` resi come testo corrente | **9 pagine su 11** × 4 bande = 36 frame, 3 tocchi ciascuno |
+
+Il modello non andava progettato: `a03`, `gamma` e `scheda-default` lo avevano già — e le
+ultime due consumano un include **diverso** (`description-01`) con le stesse frasi, quindi un
+grep sul solo `-02` ne perdeva due, entrambe schermate chiuse.
+
+### Il prossimo lavoro
+
+1. **Le 13 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — quello che manca è il **cancello visivo**, passi 4 e 5. In testa
+   `a02`, poi il resto della fascia concept (`a03`–`a06`, `b01`–`b05`),
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+   ⚠ Su `a02`, aperta e misurata: porta le tre frasi dei link in Figma e nel kit **non ha
+   nessuno dei tre include**. I due TEXT hanno `absoluteRenderBounds === null` (un antenato è
+   spento), quindi non rendono e il suo Σ 0 è intatto — è materiale morto dentro un
+   `main-pills` invisibile, da togliere in quel giro.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto). Per decisione dell'utente: prima si misura il **+8 a xs**
+   che non ha ancora una causa, poi si decide.
+4. **Architettura §2 e §3** contro i template Code Connect, e le 2646 spaziature del piano
+   letterali. (§6 naming: **fatto** — i cinque file di `code-connect/action/` rinominati e
+   allineati.)
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+6. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint` — altra
+   ancora, e nel kit quel glifo rende al **nero di default dell'UA** (`CENSIMENTO.md` 27).
+7. `copertura_cc.mjs` riporta **10 componenti produttivi scoperti** (le schede nuove della
+   page `Asset` e i componenti di `Extra`) e 1 template orfano — rilevato, non chiuso.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
+## Stato al 28/08 (undicesimo giro) — `bacheca-messaggio` chiusa
+
+**Tavola STATO: 32 chiuse verificate · 3 gate da rivalidare · 14 da fare · 1 tagliata.**
+Base delle 200 altezze: **555.590,4052** (parti 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197), `ok: true`, zero stantie e zero sbordi.
+
+I tre giri di oggi, tutti a **zero pixel di altezza**:
+
+| giro | schermata | che cosa ha trovato il gate |
+|---|---|---|
+| 9 | archivio | dodici difetti del kit che vivevano solo in prosa dentro `CLAUDE.md` → `CENSIMENTO.md` 15-26 |
+| 10 | `appuntamenti-home` | icone della card ufficio (token di TESTO su un VECTOR, passo 28 contro 38,5); avatar del consulente (equivalente di libreria 56×56 contro `ico-consulente` 51×51); titolo del blocco assistenza 8px più in basso — ricetta di `.content-multiwrap-PATTERN` su un multiwrap che non lo è, corretta anche su `landing` e `premium` |
+| 11 | `bacheca-messaggio` | il `.btn-container` del DEM allineato a sinistra dove `btn-container-center` centra |
+
+### Il prossimo lavoro
+
+1. **Le 14 `⬜`**, per grappolo (`python3 tools/gate/classifica.py --grappolo`): **tutte a
+   Σ 0 sui numeri** — quello che manca è il **cancello visivo**, passi 4 e 5. In testa
+   `a01`, poi il resto della fascia concept (`a02`–`a06`, `b01`–`b05`),
+   `cerca-risultati-luoghi`, `hub-scheda`, `assistenza-recupero-credenziali`.
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**,
+   non eseguito.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+6. Aperta e misurata: i **5 `Close button` dei modali** legati a `color/text/hint` — altra
+   ancora, e nel kit quel glifo rende al **nero di default dell'UA** (`CENSIMENTO.md` 27).
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+⚠ Il token Figma si passa in ambiente alla singola chiamata, mai su file tracciato.
+
+
+## Stato al 28/08 (ottavo giro) — `vol-01` chiusa, e il segnaposto che aveva una sorgente
+
+Trentesima schermata col cancello visivo **eseguito**. Blocchi 8×8
+**12,50 / 8,85 / 7,13 / 5,71 % → 12,37 / 8,74 / 6,93 / 5,58 %**, **200 altezze identiche alla
+cifra** (555.590,4052). Un difetto solo, e di colore. Diario in
+[`scratchpad/schermata-vol-01.md`](scratchpad/schermata-vol-01.md).
+
+Il disco promo del carrello era **`#E2E2E6`** — il grigio di *Figma* — dove il kit rende
+**`#D8D8D8`**: `cart-promo@2x.png` è un PNG 320×320 che contiene un disco pieno senza
+artwork, cioè il segnaposto **del kit**. Geometria giusta al pixel (100×100 a xs·sm,
+160×160 a md·lg), colore sbagliato di dieci livelli.
+
+Chiuso col **terzo gradino della cascata degli asset**: `cart-promo` aggiunto alla page
+`Asset` (scheda nella convenzione, COMPONENT 160×160 con fill IMAGE `FIT`) e le **sei**
+ellissi di `abstract/vol` sostituite con l'istanza.
+
+> **Il nome del nodo dichiarava un buco che si poteva chiudere**: «non in library» era vero e
+> incompleto. *Il vocabolario del segnaposto va usato per ciò che non ha una sorgente, non
+> per ciò che nessuno è ancora andato a prendere.*
+
+> **La sesta ellisse si chiamava `Ellipse 6`** — il nome di default di Figma — e il
+> censimento per nome non la vedeva: cinque su sei portavano «segnaposto — cart-promo».
+> L'ha trovata il confronto **struttura contro struttura fra le sei varianti del set**.
+
+⚠ Conteggi della page `Asset` rigenerati dai nodi: «Illustrazioni, mappe e UI» **49 schede**,
+intestazione **153**.
+
+**Tavola STATO**: **30 chiuse verificate · 3 gate da rivalidare · 16 da fare · 1 tagliata**,
+quattro colonne a 1484, margini `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+2. **Le 16 `⬜`**, per grappolo: in testa `appuntamenti-home` e `bacheca-messaggio`, poi la
+   fascia concept (`a01`–`a06`, `b01`–`b05`), `cerca-risultati-luoghi`, `hub-scheda`,
+   `assistenza-recupero-credenziali`.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (settimo giro) — `form-01` chiusa, e i due padding scambiati che non muovono un pixel
+
+`form-01` era a **Σ 0** dai numeri e riaperta per il solo cancello visivo. Eseguito alle
+quattro bande: **tre difetti, tutti invisibili ai cancelli numerici**. Diario in
+[`scratchpad/schermata-form-01.md`](scratchpad/schermata-form-01.md).
+
+| difetto | dove | n |
+|---|---|---|
+| il campo **in errore** aveva un'icona in coda (`062a-my-location-m`, cioè il default della property): il kit l'icona ce l'ha **dentro la label** e niente in coda | 4 bande | 4 |
+| il campo **Telefono** era `content=none` — label flottante dentro il campo — dove il kit dà `label.control-label.**stable**`, cioè la label **sopra**, e nel campo il solo addon `+39` | 4 bande | 4 |
+| i due padding del wrapper della **lista consigli** erano **SCAMBIATI**: `16/8` dove il kit dà `margin: 8 0 16` | 4 bande | 4 |
+
+Blocchi 8×8 **15,87 / 12,05 / 8,56 / 6,95 % → 12,37 / 9,25 / 6,13 / 5,42 %**; **200 altezze
+identiche alla cifra** dopo ognuno dei tre — 167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**, `ok: true`, zero stantie, zero sbordi.
+
+> **Il terzo è la firma dei due errori che si annullano**: `16+8` e `8+16` fanno 24 in
+> entrambi i casi, quindi l'altezza della pagina era esatta al pixel e il wrapper aveva
+> l'altezza giusta — e **il blocco intero stava 8px più in basso**.
+
+> **Lo strumento che l'ha nominato è `scostamento.py`, e la prima corsa mentiva**: le tre
+> regioni più calde minimizzavano a `dy=+4` **col raggio esaurito**; allargando la ricerca a
+> 14 il minimo è **`dy=+8` esatto su tutte e tre**, col diff che crolla da 25÷31 a 6,7÷8,9.
+> *Uno scostamento che cade sul bordo del raggio non è una misura: è il raggio.*
+
+**Passo 0**: dei 56 thread aperti, **solo due sono ancorati a «Pagine di esempio»** — i due
+del 27/08 già lavorati. Gli altri 54 stanno sulle page di libreria o su nodi che non
+risolvono più.
+
+**Tavola STATO**: **29 chiuse verificate · 3 gate da rivalidare · 17 da fare · 1 tagliata**,
+quattro colonne a 1484, margini `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+2. **Le 17 `⬜`**, per grappolo: in testa `vol-01`, poi `appuntamenti-home` e
+   `bacheca-messaggio`.
+3. ⚠ **La pista `slick-list`: tre convenzioni** — misurata e **non eseguita**, con la ragione
+   (v. quarto giro, più sotto).
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (sesto giro) — `conti` chiusa, e il verde che il gate del giorno prima non aveva visto
+
+`conti` era l'ultima riaperta per il **solo** cancello visivo: aveva i tre fix di `carte`
+(condivide i blocchi) e non il gate. Eseguito alle quattro bande, ha trovato due difetti —
+e uno era anche su `carte`, che avevo dichiarato chiusa poche ore prima. Diario in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+| difetto | dove | n |
+|---|---|---|
+| gli **importi in accredito neri**: il kit dà `.text-success` = `#006d36` (`core.css:428`) al `<p>` delle sole righe positive, in Figma tutti e 40 gli importi erano `#1A1C1E` **legati** a `color/text/default` | `conti` **e `carte`**, 8 bande | **16** |
+| l'etichetta «Preventivo luce e gas» senza il **`<br>` autorato** del kit: `carte` e `myposte-index` lo avevano, `conti` no | `conti` × 4 bande | 4 |
+
+Creata **`utility/text/success`** (`Semantic`, alias di `color/green/40`). Blocchi 8×8
+**14,46 / 10,53 / 9,50 / 7,56 % → 14,45 / 10,44 / 9,49 / 7,50 %**; **200 altezze identiche
+alla cifra** — 167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = **555.590,4052**,
+`ok: true`, zero stantie, zero sbordi, righe di `conti`/`carte` uguali al baseline committato.
+
+Guardie di forma: il kit passa **50 su 50** (`0 pagine in cui il kit stesso varia`), e su
+`conti` dà **2 `<img>` e 6 blocchi costanti**. Lato Figma i blocchi sono 13 costanti e le
+immagini **8 · 10 · 12 · 12** — varianza attesa e scomposta (le icone del carosello, che nel
+kit sono `background-image`).
+
+Residuo dichiarato: **−0,5156 uguale alle quattro bande**, cioè il debito del
+`pagination-wrap` già argomentato (la scatola di un TEXT si arrotonda a intero). Stessa
+famiglia di `carte`.
+
+**Tavola STATO rigenerata**: **28 chiuse verificate · 3 gate da rivalidare · 18 da fare · 1
+tagliata**, quattro colonne a 1484, margini `[80, 80, 80, 80]`, verificata con lo screenshot.
+
+### Il prossimo lavoro
+
+1. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con
+   la ragione (v. quarto giro, più sotto).
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 18 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `form-01`, `vol-01`,
+   poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni
+   **Motion** di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (quinto giro) — `carte` chiusa col cancello visivo, e tre difetti a zero pixel
+
+`carte` stava fra le **`✅⚠`**: chiusa sui numeri (Σ 2,00) col cancello visivo **ereditato** da
+`conti`, mai eseguito. Eseguito alle quattro bande — e ne sono usciti tre difetti, **nessuno
+visibile a un cancello numerico**. Diario in
+[`scratchpad/schermata-carte.md`](scratchpad/schermata-carte.md).
+
+| difetto | dove | n |
+|---|---|---|
+| property **`Label` orfana** su metà famiglia: le 4 varianti `shape=round` di `.atom/button-group/chip/single` non la referenziano, quindi le chip di «Risultati per pagina» rendono il default del set invece di 10 · 20 · 50 | main | 4 varianti |
+| `Icon Type = 019a-plus-m`, cioè il **default della property**, dove il kit dà `017a-file-download-m` («Scarica lista movimenti») | `carte`, `conti` × 4 bande | 16 |
+| **equivalenti di libreria** dove l'asset vero è ormai nella page `Asset` — `document` 93 · `risparmio` 27 · `ppay` 24 · `sim` 16 | 6 schermate | **160** |
+
+Blocchi 8×8 **10,99 / — / — / 7,23 % → 10,76 / 8,94 / 8,42 / 6,94 %**; **200 altezze identiche
+alla cifra** dopo ognuna delle tre correzioni (167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**, p0 confrontata riga per riga col baseline).
+
+**Chiude il censimento aperto il 27/08**: 177 nodi con un'equivalente dichiarata nel nome, 17
+chiusi su `brand` e 160 qui — e il conto atteso è stato anche la guardia.
+
+⚠ **`conti` resta aperta**, benché abbia ricevuto le stesse tre correzioni (condivide i blocchi):
+il suo cancello visivo non è stato eseguito, e *ereditare un gate non è eseguirlo*. (Rende **⬜**,
+non `✅⚠`: `RIAPERTE_VISIVO` esce da `CHIUSE`, mentre `✅⚠` è l'insieme `SENZA_GATE`.)
+
+**Tavola STATO rigenerata** da `tools/gate/tavola_stato.py`: **27 chiuse verificate · 3 gate da
+rivalidare · 19 da fare · 1 tagliata**. Le quattro colonne sono alte **1484** tutte e quattro —
+che è la verifica (un delta che va a capo allunga la sua colonna), non il conteggio delle righe,
+che il metodo conserva per costruzione — e i margini della sezione sono `[80, 80, 80, 80]`.
+
+### Il prossimo lavoro
+
+1. **`conti`, cancello visivo** — ha già i tre fix di `carte`, manca l'esecuzione. È anche il
+   modo più economico di chiudere una `✅⚠`.
+2. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con la
+   ragione (v. quarto giro, qui sotto).
+3. **Le 3 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+4. **Le 19 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `form-01`, `vol-01`,
+   `conti`, poi `appuntamenti-home` e `bacheca-messaggio`.
+5. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+6. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (quarto giro) — i puntini posati, e la compensazione era dentro la riga
+
+Chiusa la voce che il terzo giro aveva lasciato aperta di proposito. **Non c'era nessun
+compensatore altrove**: stava dentro la riga, e il difetto vero era 8px, non 39. Diario in
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md) §4-bis.
+
+| | misura |
+|---|---|
+| invariante del kit | `dots.y = slickList.y + slickList.h + **8**` — **14 su 14**, tutte le bande, tutte e tre le pagine |
+| flusso | `rowSpace.h = slickList.h + **16**` → il fondo dei puntini sta **16 sopra il fondo della riga**, e sbordano di 8 |
+| perché il totale tornava | i 24 dei puntini in flusso occupavano **esattamente** i 24 che il kit lascia sotto la lista (`.slick-slider.slick-dotted { margin-bottom: 32 }` meno il `-8` della lista) |
+
+Fatto: 14 istanze ad `ABSOLUTE`, vincolo **MAX**, `y = row.height − 16`, col `paddingBottom`
+della riga aumentato di `gap + 24`. **Ogni riga invariata** (guardia `hPrima === hDopo`, 14/14),
+ogni puntino **+8 esatti**, e la `y` risultante **combacia col kit su tutti e 14** (residui
+≤ 0,04 di float). La regola, con le due pose distinte (campagna a −15 dal pannello, carosello a
++8 dalla lista) e il perché non vanno in flusso, sta nella descrizione di `atom/carousel-dots`.
+
+**Cancello**: 200/200 frame, `ok: true` sulle quattro parti, zero monche, zero stantie, zero
+sbordi; somme **167.922,6424 · 130.124,0096 · 129.016,3335 · 128.527,4197 = 555.590,4052**,
+identiche alla cifra al baseline, con la p0 confrontata **riga per riga**.
+
+### E poi il rilievo dell'utente: i dots non erano finiti
+
+*«A me pare che qualche problemino coi dots ancora ci sia»* (screenshot con una selezione
+**1317 × 24**) e *«ma poi è ancorata in alto»*. Aveva ragione su tutti e due i punti, e nessuno
+dei due era fra le 14 istanze appena sistemate: **22 nodi in più**.
+
+| difetto | dove | n |
+|---|---|---|
+| `w 1317` in un genitore da 940, `x −188,5` | le due varianti `breakpoint=md` di `banner-campagna` (sulla MAIN) | 14 |
+| `w 1317` in un genitore da 940 | `scheda-default — md` | 1 |
+| vincolo `MIN` dove la regola è `MAX` | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
+
+> **Il mio censimento non li vedeva per il NOME**: cercava `^slick-dots`, e questi si chiamano
+> `.atoms/carousel-dots (11 pagine: …)`. Non ha fallito — ha risposto «35 nodi, tutti a posto».
+> Col predicato `/dots/i` sono **78**.
+
+Ora la classe si chiude con un invariante solo, lo **sbordo sotto il genitore**: **8** per i
+caroselli `slick-h-scroll`, **39** per la campagna (15 + 24). **78 nodi su 78** in regola,
+tutti `ABSOLUTE`, `x 0`, larghezza uguale al genitore, `STRETCH/MAX`. Cancello identico alla
+cifra.
+
+### E, nello stesso giro, il clamp che c'era su una variante su quattro
+
+`.pattern/card/picture/mosaic` porta `.line-clamp-3` = `max-height` **72 · 72 · 72 · 81** — un
+fatto già misurato il 26/08 e scritto in una tabella di questo repo. In Figma il `maxHeight`
+stava su **`sm` e basta**: a xs il `<p>` di `home` rendeva 96 (quattro righe invece di tre) e la
+card usciva **413 dove il kit dà 389**, sbordando da una pista `FIXED 389` — cioè senza muovere
+un pixel di pagina. Messo sulle tre mancanti; le altre bande ferme (inerte sui consumatori di
+oggi). Cancello rieseguito: **identico alla cifra**.
+
+> A nominarlo non è stato il confronto col kit ma **l'incoerenza fra le tre card della stessa
+> pista**: due a 389 e una a 413.
+
+### Il prossimo lavoro
+
+1. ⚠ **La pista `slick-list`: tre convenzioni** — misurata per intero e **non eseguita**, con la
+   ragione. Il kit dà `pista = card + 36` in larghezza (18 per lato), `+8` sopra, `+15` sotto,
+   `x = −18`, ritaglia (`core.css:12694`); `index · MyPoste` la modella già così, `home` sm·md·lg
+   ha solo il verticale, `brand` ×4 ha `0/12/0/12`, `home` xs ×2 ha `0/0/0/0` e **non ritaglia**.
+   Tutte e quattro mettono la prima card nello stesso punto. **Perché non l'ho fatto**: su queste
+   14 righe non c'è nessuna ombra da proteggere (`.panel-cards-basic` non dipinge, e
+   `:not(.slick-active)` toglie l'ombra alle altre — censito: zero effetti, l'unico `DROP_SHADOW`
+   ha spread 0 e raggio 0), quindi l'unica differenza di resa è quanti px della card successiva
+   si vedono al margine. ⚠ E resta **un 8 senza causa** a xs (slide = card + 8, costante a
+   360·375·600·767, scritto inline da slick) da chiudere prima di eseguire. Misure in
+   [`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
+   `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations; i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (terzo giro) — i quattro commenti aperti, letti e lavorati
+
+Passo 0 finalmente eseguibile (token in ambiente): **514 commenti · 379 radici, 56 aperte**;
+le azionabili recenti erano quattro. Diario:
+[`scratchpad/commenti-28-08.md`](scratchpad/commenti-28-08.md).
+
+| commento | esito |
+|---|---|
+| **«sistemare»** ×2 (28/08) | page `Asset`: su 38 COMPONENT, **34 nella propria scheda e 4 con `parent: PAGE`** — due a (0,0), sovrapposti all'origine del catalogo. Depositati; le schede `payments-*` contenevano un'**anteprima duplicata** (stesso `imageHash`), sostituita dal main. Rigenerati anche i conteggi delle didascalie, **stale su 5 sezioni su 6** |
+| **«colore icona»** (27/08) | `Vector` di un `button/default Type=primary` legato a `🎨 Illu_Cross/Nero` (nero su fondo blu) dove il main lega `interaction/icon-on-fill`. Censiti **497 vettori dentro bottoni/link: 2 sbagliati**, `cerca-risultati` xs e sm |
+| **«check posizionamento dots»** (27/08) | sul nodo pinnato **niente da correggere** (auto-layout, posa al pixel del kit, 0,59 di residuo). Ma le **50 istanze** hanno **tre forme** — `ABSOLUTE` 36, `AUTO` gap 15 **6**, `AUTO` gap 0 **8** — e il kit le dà **assolute ovunque**. ⚠ Misurato e **non corretto** |
+| **«stati pressed»** (27/08) | già risposto in giornata nel thread |
+
+⚠ **Perché i dots non sono stati corretti.** Le 14 istanze in flusso occupano 24px (più 15 in
+sei casi) che nel kit non esistono, e stanno su `home`, `brand` e `index · MyPoste`, **tutte a
+Σ ≈ 0**: se quei pixel non si vedono nel totale, esiste un **compensatore**. Correggere la posa
+prima di trovarlo sposterebbe tre schermate chiuse. È il prossimo giro, con la misura già fatta.
+
+**Cancelli**: 200/200 frame, `ok: true` sulle quattro parti, zero stantie e zero sbordi, e le
+quattro somme **identiche alla cifra** (167.922,6424 · 130.124,0096 · 129.016,3335 ·
+128.527,4197 = **555.590,4052**) prima e dopo ogni passo. Sulla page `Asset`: zero COMPONENT
+fuori dalla propria scheda, zero nodi sciolti, zero sovrapposizioni.
+
+### Il prossimo lavoro
+
+1. ~~I puntini dei caroselli~~ — **chiuso nel quarto giro** (v. in cima).
+2. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo ereditato.
+3. **Le 20 `⬜`**, per grappolo (`classifica.py --grappolo`): in testa `carte`, `conti`,
+   `form-01`, `vol-01`, poi `appuntamenti-home` e `bacheca-messaggio`.
+4. **Architettura §6 (naming)** — ⚠ chiede una decisione dell'utente; poi §2 e §3 contro i
+   template Code Connect, e le 2646 spaziature del piano letterali.
+5. **Dai rilievi dell'utente**: le card che rendono lo stato **hover**; le animazioni **Motion**
+   di Foundations; i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste.
+
+⚠ `commenti.py` **legge soltanto**: le risposte ai thread vanno scritte nell'interfaccia.
+
+## Stato al 28/08 (secondo giro) — `home` chiusa, e il mosaic aveva un meccanismo, non un numero
+
+`home` a **Σ 0,06** (6702,84 · 5236,54 · 5569,69 · **5138**, il kit alla cifra). Cancello delle
+200 altezze **555.590,4052**: parti 0·1·2 identiche al baseline, **solo la parte 3 mossa, di
+−40 esatti**, `ok: true` su tutte e quattro, zero stantie e zero sbordi. Diario:
+[`scratchpad/schermata-home.md`](scratchpad/schermata-home.md).
+
+### Che cosa era, e perché la voce di backlog diceva tre cause invece di una
+
+La scomposizione blocco per blocco contro il kit mette **tutto** il +40 in `content-main`
+(il mosaic) e **md è esatta su tutti e nove i blocchi**. Dentro il blocco, `padding-top` (45),
+intestazione (42), stacco intestazione⇄riga (32) e `padding-bottom` (41) sono esatti: a
+divergere è la **sola riga**, 472 contro 432.
+
+Il meccanismo del kit —
+`equalizeCycle('.equalize-mosaic-wrap', '.mosaic-wrap', mosaicPictureHeight)` — pareggia i
+**tre** pannelli a `P` = max dei naturali e poi scrive sulla picture della card grande
+`min-height = P + 26`. Da cui colonna 1 `2P+52` e colonna 2 `2(P+2)+48 = 2P+52`: **il 26 non è
+un'altezza, è il vincolo che rende uguali le due colonne**. `P` = 210 a md, 190 a lg.
+
+Il difetto: a lg **le due colonne erano tutte e due `FILL`** e a guidare restava il 210
+congelato nel `wrap` delle card affiancate — il valore di md. La card grande, che aveva già
+dentro i numeri giusti, si adeguava a 448. Corretto **senza scrivere nessun numero**: colonna 1
+`HUG`, colonna 2 `FILL`, le due affiancate `FILL` in verticale. A md la stessa forma è **zero
+pixel**.
+
+⚠ Delle tre cause che la voce elencava (card, `paddingTop` 32 contro 24, `paddingBottom` di
+troppo) **due non esistevano**: il 32 è `mb 8` della `h2` + `mt 24` della `.row-space`, e il 41
+di coda è `−24 (.row-fix) + 32 + 32 + 1`. *Quinta volta che una voce ri-misurata prima di
+eseguirla cambia il conto delle cause.*
+
+### Il prossimo lavoro
+
+1. **Le 3 `✅⚠`**: `scheda-default`, `landing`, `premium` — cancello visivo **ereditato**, non
+   eseguito. È la fascia più vicina a chiudere.
+2. **Le 20 `⬜`**, nell'ordine per grappolo (`classifica.py --grappolo`). In testa `carte`,
+   `conti`, `form-01`, `vol-01`, e le due post-login `appuntamenti-home` e `bacheca-messaggio`.
+3. **Architettura §6 — il naming.** 23 famiglie con `default` nel nome mentre `default` è anche
+   un valore di sette assi vivi; quattro con la maiuscola. ⚠ **Chiede una decisione
+   dell'utente**: è vocabolario di design system, non una misura.
+4. **Architettura §2 e §3** — 8 assi a valore unico e 3 matrici non confrontabili, da leggere
+   **contro i template Code Connect**, che metà di quei casi li documentano già.
+5. **Piano letterali §4** — le 2646 spaziature: lavoro di fondo di ogni giro di famiglia.
+6. **Dai rilievi dell'utente, ancora aperti**: alcune card rendono lo stato **hover**; le
+   animazioni **Motion** di Foundations da riportare tali e quali al kit su main e istanze;
+   i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste (`sim` 20,
+   `ppay` 30, `document` 100, `risparmio` 27, su sei pagine).
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non è in questo ambiente e i commenti stanno solo
+nella REST — i thread aperti su queste schermate non sono stati letti.
+
+## Stato al 28/08 — la fase architetturale, e tre liste di lavori che erano sbagliate
+
+Il ciclo per schermata **non e' stato toccato**: cancello delle 200 altezze
+**555.630,4052** (167.922,6424 · 130.124,0096 · 129.016,3335 · 128.567,4197), identico alla
+cifra all'apertura e alla chiusura di ogni giro della giornata, zero stantie e zero sbordi.
+La giornata e' tutta in `PIANO-ARCHITETTURA.md`.
+
+### Che cosa e' stato chiuso
+
+| voce | esito |
+|---|---|
+| **Tassonomia** (`scratchpad/tassonomia.md`) | il punto vuol dire INTERNO. 34 set scoperti in due giri, sulla misura «chi mette il contenuto nello slot, il consumatore o il main»; cinque doppioni vivi su `.backup` scambiati e cancellati; `.pattern/page-background` confermato interno (E200, A0) |
+| **Orfane** (`scratchpad/orfane-stato-28-08.md`) | 27 variabili deprecate e **cancellate** (direttiva «deprecata vuol dire cancellata»), dopo il censimento sui quattro carrier su 146.008 nodi; tre difetti di tier cablati |
+| **Morsetti** (`scratchpad/morsetti-card.md`, `censimento-morsetti.md`) | page Card 64 letterali → 5, poi il giro esteso alle altre nove; i morsetti di **radice** censiti (51 set con asse `breakpoint`, 32 col morsetto, 10 morsi su 603 istanze) e chiusi: tolto il pin di modo da `carousel-servizi` (200px di sbordo su cinque pagine), sentinella `9999` via, `hero-homepage` riallineata alle sue tre finestre |
+| **Assi** (`censimento-architettura.md` §1) | collassati i due invarianti veri: `.atoms/carousel-b-item` 15 varianti → 5 (partizione **non contigua** `xs \| sm+lg \| md`, che un asse variante non sa esprimere) e `abstract/search` 4 → 1 (le quattro differivano **solo per il pin del modo**) |
+| **Ancore** (§7) | **199 set su 199** hanno ora un'ancora leggibile a macchina |
+| **Trendy** | lo sfondo alla misura e all'ancoraggio del kit (asset 1138, basso-DESTRA al padding box) e le dieci varianti che non avevano nessun `fill`: il kit dipinge 1px di bordo col `background-color` |
+| **Drawer** | i quattro offcanvas composti al kit alla cifra e **uniti in un componente solo** (`offcanvas/default`, 5 booleani + 2 slot), con la sezione «Drawer» sulle pagine d'esempio |
+
+### Le tre liste di lavori che erano sbagliate — ed e' il fatto della giornata
+
+Tutte e tre erano scritte su un **conteggio** o su una **soglia**, e ri-misurarle prima di
+eseguirle ha cambiato l'azione; in un caso l'ha invertita.
+
+1. **I morsetti delle tabelle** (piano letterali §5, «non correggerli, scriverli nella
+   descrizione»). Non erano `minWidth`/`maxWidth` che portavano le proporzioni di
+   `table-layout: auto`: erano **`minHeight: 51`** inerti — il kit da' alla cella
+   `padding: 24px` + `line-height: 1.5rem`, cioe' 72 — e **erano gia' stati rimossi il
+   27/08**. Le larghezze proporzionali le porta una variabile per modo legata alla `width`
+   sulla main, con l'ultima cella `FILL`: verificato sui consumatori vivi (`approfondimento`
+   46,27 % costante, `cerca-risultati-luoghi` 27,42/33,52/19,05/20,00 %).
+2. **Il collasso di `Card/bg/default`** (architettura §5, «12 varianti → 8»). Cinque misure
+   indipendenti dicevano di si': incoerenza con le cinque famiglie sorelle, morsetto che non
+   morde su nessuno dei quattro consumatori, asse incompleto, zero istanze in libreria. Ed
+   era **sbagliato**: a divergere non era solo il morsetto ma la larghezza INTERNA —
+   `card-content` modella la `col-sm-9` della riga — e collassando, `home — md` passava da
+   184 a 160 dove il kit da' 184. Ripristinato al pixel.
+3. **Le descrizioni senza ancora** (architettura §7, «13 set»). Il criterio era la
+   LUNGHEZZA: sei dei tredici l'ancora ce l'avevano (`posteid/logo-spid` la porta in 50
+   caratteri) e fuori dalla lista ne restavano **ventuno**, con descrizioni fino a 2546
+   caratteri e nessun riferimento a un file.
+
+### Due difetti di dichiarazione trovati scrivendo le ancore
+
+- ⚠ **`.panel-cards-picture-stretch` e' CSS MORTO** — la regola c'e' (`core.css:9101` e
+  `:9109`) e **nessun markup la porta** — ed era l'ancora dichiarata di
+  `Card/picture/stretch`. Quella viva e' `.panel-cards-picture` + `mode-{xs,sm,md,lg}-stretch`.
+  *Un'ancora falsa e' peggio di un'ancora mancante: manda chi verifica su una regola che non
+  rende, e cio' che trova lo attribuisce al modello.*
+- **`panel-cards-default-up` non ha nessuna regola CSS**: e' una classe di solo markup, e la
+  resa delle due card appuntamento e' quella di `.panel-cards-default`.
+
+### Il prossimo lavoro
+
+1. **Architettura §6 — il naming.** 23 famiglie portano `default` nel nome mentre `default`
+   e' anche un valore di almeno sette assi vivi; e quattro famiglie usano la **maiuscola**
+   (`List/Default`, `Table/Default`, `Offcanvas/Default`, `Social bar/Default`) dove tutto il
+   resto del file usa la minuscola. ⚠ **Chiede una decisione dell'utente**: e' vocabolario di
+   design system, non una misura.
+2. **Architettura §2 e §3** — gli 8 assi a valore unico e le 3 matrici non confrontabili: da
+   leggere **contro i template Code Connect**, che meta' di quei casi li documentano gia' come
+   decisioni scritte.
+3. **Piano letterali §4** — le **2646 spaziature**: non una passata, il lavoro di fondo di
+   ogni giro di famiglia (`itemSpacing = 16` ha quattro candidati e la scelta e' di ruolo).
+4. **Ciclo per schermata, in coda**: `home` lg +40 (blocco mosaic, giro sul set
+   `picture/mosaic`); le tre `✅⚠` col gate ereditato (`scheda-default`, `landing`, `premium`);
+   i **177 nodi** con un'equivalente di libreria dove l'asset vero ora esiste (`sim` 20,
+   `ppay` 30, `document` 100, `risparmio` 27, su sei pagine).
+5. **Dai rilievi dell'utente, ancora aperti**: alcune card rendono lo stato **hover**; le
+   animazioni **Motion** di Foundations da riportare tali e quali al kit su main e istanze.
+
+
+## Stato al 27/08 (quarto giro) — `brand` chiusa, e la classe che muove le schermate chiuse
+
+**`brand` Sigma 0,06** (6489,24 · 5401,25 · 5617,25 · 5087,25, il kit ±0,02) con cancello
+visivo ESEGUITO (lg 11,97 % -> 10,98 %). **`serv-online-spedizioni` Sigma 0.** Base
+rigenerata: checksum **555.630,4052**, 196 righe su 200 identiche.
+
+### La classe (tre schermate chiuse mosse in un giorno, una causa sola)
+
+Celle di griglia con `layoutSizingHorizontal: FIXED` alla larghezza della **main** invece che
+`FILL`. **Un `FIXED` che coincide col kit e' indistinguibile da uno sbagliato finche' nessuno
+ricalcola**: al primo ricalcolo la cella torna al numero scritto e la riga va a capo dove il
+kit non lo fa. La correzione non e' rimettere il valore, e' **togliere il numero**.
+
+- `brand`: card di «Servizi online utili» a 232 -> `FILL` = 224 · 297,33 · 364; card del
+  carosello Notizie a 232 -> 364 a lg.
+- `serv-online-spedizioni`: card `col-xs-12 col-sm-6` a 360 -> `FILL` + i due token canonici
+  (`tech/grid/wrap/xs-1-sm-2` su `minWidth`, `…/recipe/xs-12-sm-6` su `maxWidth`).
+- `home`: difetto nel SET `picture/stretch` (4 varianti `stacked` con l'immagine `FIXED 185`
+  su un figlio da 195; 3 `stretch` su 4 col `wrap` esterno `FILL`). Corretto il set, xs/sm/md
+  tornano esatte e gli altri due consumatori non si muovono.
+
+⚠ **Il 26/08 avevo archiviato questi stessi numeri (+249 e +849) come artefatto della sonda.**
+Sono ricomparsi identici e il kit dice che erano veri.
+
+### Il prossimo lavoro
+
+1. **`home` lg, +40**: causa misurata nel blocco mosaic — card 448 contro 408, stretch 212
+   contro 204, `paddingTop` 32 contro 24, `paddingBottom` 24 che il `.row-fix` cancella. E' un
+   giro sul set `picture/mosaic`.
+2. **Le 3 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium` (gate ereditato).
+3. **In coda, dai rilievi dell'utente**:
+   - *alcune card rendono lo stato **hover*** (bordo blu, link sottolineato): censire su 200
+     frame le istanze con l'overlay `.stretched-link` acceso o la variante di stato != enabled;
+   - *le animazioni **Motion** di Foundations vanno riportate tali e quali al kit su tutti i
+     main e le istanze* — «attualmente c'e' qualcosa (es. i bottoni) ma non e' fatto bene».
+4. **177 nodi** con un'equivalente di libreria dove l'asset vero esiste (`sim` 20, `ppay` 30,
+   `document` 100, `risparmio` 27) su sei pagine: da fare nei rispettivi giri.
+
+⚠ **Passo 0 non eseguibile**: `FIGMA_TOKEN` non e' in questo ambiente, i commenti stanno solo
+nella REST (verificato anche dal plugin: nessuna chiave di commenti, nessun `fetch`). Il
+commento lasciato dall'utente su `brand` non e' stato letto.
+
+## Stato al 27/08 (terzo giro) — le varianti nuove erano invisibili, ed erano due ritagli
+
+Rilievo dell'utente: *«forse non le vedo le varianti perche' clippate dal contenitore?»*.
+Vero, e con **due** anelli, tutti e due introdotti dalla costruzione dell'asse
+`Full Width At Xs` del giro precedente.
+
+1. **La cella della griglia.** I due set sono `layoutMode: 'GRID'` 4x4, una variante per
+   cella; `clone()` copia `gridRowAnchorIndex`/`gridColumnAnchorIndex`, quindi i 16 cloni
+   sono finiti **nella stessa cella della sorgente**, sovrapposti al pixel. Estesa la
+   griglia a **8x4** (`gridRowCount = 8` dopo il `resize` in altezza, perche' le righe sono
+   `FLEX 1`) e riposizionati con `figlio.setGridChildPosition(riga + 4, colonna)`: le
+   `=false` nelle righe 0-3, le `=true` nelle 4-7. Scatola **363 -> 670** su entrambi.
+2. **Il contenitore che ritaglia.** `on-light` rendeva ancora **427** con 8 varianti a
+   `absoluteRenderBounds === null`. Il numero lo dice: il set sta a `y = 564` e
+   `564 + 427 = 991`, il fondo esatto dell'antenato **`corpo`** — `clipsContent: true`,
+   `HORIZONTAL`, altezza (counter) `FIXED` a **491** con contenuto a **774**. Portato ad
+   `AUTO` -> 798, e il set rende 670 con tutte e 32 le varianti visibili.
+
+**Gate d'igiene**, sporcato dalla crescita di 307px per set: sulla page `Action` `Buttons`
+sbordava di **-558** (307 di questo giro, 251 preesistenti) e `Links` di **-64**,
+preesistente. Portate all'altezza del contenuto: tre sezioni a `y = 0`, gutter **76**
+uniforme (la convenzione di `Action`), margini `[0,0,0,0]` su tutte e tre.
+
+**Cancello: 200/200 frame, quattro parti `ok: true`, zero stantie, zero sbordi, e le quattro
+parti del dump IDENTICHE riga per riga a quelle in repo** — checksum **555.590,4052** prima
+e dopo. Diario: `scratchpad/schermata-form-privacy.md` §6.
+
+⚠ **Le due righe anomale del giro precedente si sono smentite da sole**:
+`cerca-spedizioni — lg` (100) e `index · MyPoste — md` (630) sono rientrate a **4425,55** e
+**4280,64** senza che nessuno abbia toccato quei frame. Erano un fotogramma di un file che un
+altro autore stava scrivendo, e non scriverle nella base era la scelta giusta. **La domanda
+all'utente su quei due frame non serve piu'.**
+
+### Il prossimo lavoro (invariato)
+
+1. Le 4 `✅⚠` rimaste: `scheda-default`, `landing`, `premium`, `brand` — gate ereditato, non
+   eseguito.
+2. Le 20 `⬜`, nell'ordine per grappolo. ⚠ `form-01`, `form-02` e `vol-01` hanno gia' preso
+   la correzione dei bottoni ma devono comunque il **proprio** gate.
+3. Le due voci aperte e misurate su `profilo` e `assistenza-home`.
+
+## Stato al 27/08 (secondo giro) — `form-privacy` col cancello visivo ESEGUITO
+
+La prima delle cinque `✅⚠` e' chiusa davvero. Sigma era e resta **0**, e il gate ha trovato
+un difetto che **nessun numero poteva vedere**: a xs i tre bottoni del `.btn-container`
+rendono **390** (tutta la larghezza del contenuto) e Figma dava **202 / 110 / 247**.
+
+Ancora: **`.btn-xs-expand`** (`core.css:13477`, dentro `@media (max-width: 767px)`),
+`width: 100%` + `text-align: center`. Vale **solo a xs** — da sm in su il kit da'
+201,8 / 109,69 / 248,5. In Figma **l'istanza era gia' larga 390**: a essere `HUG` era il
+`wrap` interno, cioe' il nodo che **dipinge** la pillola.
+
+**Non era una schermata sola.** Censimento dei consumatori **sul reso** (non sul markup):
+`.btn-xs-expand` compare in 8 file del kit, ma su `carte` e `conti` quegli elementi misurano
+**0x0** a xs. I consumatori veri sono **nove bottoni su quattro schermate** — `form-01` 3,
+`form-02` 1, `form-privacy` 3, `vol-01` 2 — e sono stati corretti tutti e nove: lasciarne
+tre sbagliati sapendolo sarebbe stato peggio che uscire dal perimetro, e la correzione e'
+**provabilmente neutra sull'altezza**.
+
+Cancello: **200/200 frame**, e le quattro somme di parte **identiche alla cifra**
+(167922,6424 · 130124,0096 · 129016,3335 · 128527,4197) — zero pixel mossi mentre nove
+bottoni si correggevano. Diario: `scratchpad/schermata-form-privacy.md`.
+
+Tavola STATO rigenerata: **25 chiuse verificate · 4 col gate da rivalidare · 20 da fare ·
+1 tagliata**.
+
+### Il prossimo lavoro
+
+1. **Le 4 `✅⚠` rimaste**: `scheda-default`, `landing`, `premium`, `brand`. Stesso motivo di
+   `form-privacy` — gate ereditato, non eseguito.
+2. **Le 20 `⬜`**, nell'ordine per grappolo della tavola. ⚠ `form-01`, `form-02` e `vol-01`
+   hanno gia' ricevuto la correzione dei bottoni ma **devono comunque il proprio gate**: il
+   difetto trovato qui era su di loro e nessuno l'aveva visto.
+3. **Due voci aperte e misurate** su `profilo` e `assistenza-home` (v. sotto).
+
+### Aperte da questo giro
+
+- ✅ **`.btn-xs-expand` ha ora il suo carrier** (direttiva dell'utente: «per i button
+  andrebbe prevista la variante»). Asse **`Full Width At Xs = false | true`** su
+  `button/default/on-light` e `button/text/default`, 16 -> **32** varianti ciascuno, metà
+  `false` `HUG` e metà `true` `FILL`. E' ortogonale a `Size` perche' il kit combina `.btn-xs`
+  con `.btn-xs-expand` (`header-content-extra.html:13`). Le nove istanze sono passate dalla
+  variante, e l'override che avevano non sopravvive allo scambio (verificato).
+  ⚠ Scoperto costruendolo: `button/default/on-light` **dichiarava gia'** `Full Width At Xs`
+  come **BOOLEAN orfana** — zero riferimenti su 16 varianti. Non poteva funzionare: una
+  BOOLEAN pilota `visible`, non `layoutSizingHorizontal`. Sostituita dall'asse.
+- ⚠ **Quattro pagine non usano `button-group/default`**: il `.btn-container` e' un FRAME
+  grezzo e ogni bottone e' avvolto in un altro FRAME grezzo **che porta il nome del
+  componente**. Materiale da ricondurre al componente: e' un giro suo.
+
+## Stato al 27/08 — `posteid` chiusa, e il ciclo non ha piu' delta veri
+
+**Base rigenerata dal file vivo** (200/200 frame, zero monche, zero stantie, zero
+sbordamenti): checksum **555.590,4052**. Rigenerarla e' il primo passo del giro, e questa
+volta ha confermato che il file non si era mosso dall'ultima lettura del 27/08.
+
+**`posteid` era l'unica schermata con un delta numerico vero** — Sigma 6,11, tutto in un
++5,34 a sm — ed e' chiusa a **Sigma 0,09** (+0 alle quattro bande), **cancello visivo
+compreso**. Lo scarto era dichiarato *intenzionale* dal giro del 25/08 («Figma rappresenta
+l'intento del markup»), e la premessa era falsa: misurato a cache fredda, calda e calda-2,
+il kit rende **369 / 374,59** e il documento **1484,8594** in tutte e tre le corse, alla
+cifra. Dettaglio e lezioni in `CLAUDE.md` (sezione del 27/08) e
+`scratchpad/schermata-posteid.md`.
+
+### Dove sei
+
+`classifica.py --grappolo` non ha piu' nessuna schermata con un delta che chieda lavoro:
+
+| schermata | Sigma | causa, gia' scritta |
+|---|---|---|
+| `vol-01` | 3,63 | −0,91 x4, residuo dichiarato |
+| `conti` | 2,06 | debito dell'atomo `pagination` (+0,16/riga) |
+| `carte` | 2 | idem |
+| `appuntamenti-home` | 1,81 | |
+| `assistenza-home` | 1,57 | |
+| tutte le altre | ≤ 1 | float |
+
+Quindi **il lavoro che resta non e' numerico**. La tavola STATO (rigenerata, 53 righe,
+quattro colonne a 1484, margini `[80,80,80,80]`) dice: **24 chiuse verificate · 5 col
+cancello visivo da rivalidare · 20 da fare · 1 tagliata**.
+
+### Il prossimo lavoro, in ordine
+
+1. **Le 5 con il gate da rivalidare** (`✅⚠`): `scheda-default`, `landing`, `premium`,
+   `brand`, `form-privacy`. Sono chiuse sui numeri e il cancello visivo e' stato
+   **ereditato, non eseguito** — e questo giro ricorda perche' conta: su `posteid` il
+   numero era a posto in tre bande su quattro mentre il modello era sbagliato in tutte e
+   quattro.
+2. **Le 20 `⬜`**, nell'ordine per grappolo che la tavola gia' stampa (`carte`, `conti`,
+   `form-01`, `vol-01`, `appuntamenti-home`, `bacheca-messaggio`, poi i concept). Per
+   quasi tutte serve **solo** il cancello visivo: i numeri ci sono gia'.
+3. **Due voci aperte e misurate**, dal giro del 27/08 su `link/default`: su `profilo` le
+   voci centrali della griglia card stanno **30px piu' in alto** che nel kit a sm, md e lg
+   e l'ultima riga torna allineata (due difetti che si compensano dentro una schermata a
+   Sigma 0; a md e lg le due card della stessa riga non sono nemmeno allineate fra loro,
+   1439 e 1469 dove il kit da' 1469 a entrambe); e su `assistenza-home` cinque titoli di
+   card sono istanze di `link/default` dove il kit ha un `<a>` dentro
+   `<h3 class="cards-text-heading">`, che l'ancora del set non copre.
+
+### Due cose da sapere prima di ripartire
+
+- ⚠ **`FIGMA_TOKEN` non era nell'ambiente**, quindi il **passo 0 (commenti aperti) non e'
+  stato eseguito** in questa sessione. `tools/gate/commenti.py` li prende dalla REST e
+  nessun tool MCP li espone: se il token c'e', il passo 0 va rifatto prima di aprire la
+  prossima schermata. Restano noti come aperti almeno il thread «da rivedere tutta» su
+  `posteid` (coperto dal lavoro, da chiudere a mano) e i ~74 censiti il 26/08.
+- **Il container parte senza dipendenze**: `npm install` e `pip install -r
+  requirements.txt` prima di qualunque sonda, altrimenti `playwright-core`, `PIL` e
+  `numpy` mancano e la catena di misura muore prima di misurare.
+
+
+## Stato al 26/08 — base rigenerata, mozzo chiuso, e la classe dei gusci vuoti
+
+**La base era stale in entrambe le direzioni**: `grezzo/figma.tsv` e
+`figma-altezze.json` non coincidevano fra loro, e nessuno dei due col file vivo.
+Rigenerata (200/200 frame, 50 pagine, zero monche/stantie/sbordamenti).
+*Rigenerare la base non e' igiene: e' il primo passo del giro, e saltarlo manda a
+lavorare su numeri di ieri.*
+
+**Un difetto solo spiegava quattro regressioni.** Dentro le due varianti di
+`picture/default` l'istanza `.atom/media/picture/image` era **185** con il proprio
+figlio e il main dell'atomo a **195** — una scatola piu' corta del contenuto, che
+ritagliava; il kit da' `.picture-wrap` = 195 alle quattro bande. Le 26 istanze di
+pagina avevano geometria stantia: si sciolgono con un toggle `visible` **sul blocco
+che le contiene** (l'unica di quattro leve provate che attecchisce).
+
+| | prima | dopo |
+|---|---|---|
+| `scheda-default` (il mozzo) | Σ 79,95 | **Σ 0,06** |
+| `landing` | Σ 148 | **Σ 0** |
+| `premium` | Σ 152 | **Σ 0** |
+| `myposte-index` | Σ 38 | Σ 18 |
+| `home` | Σ 123 | Σ 98 |
+
+Su `landing`/`premium` restavano due residui: la card `reactive` **centrale** non porta
+`.btn-container mt-2` (piede 52/44, non 60/52 — e le sette di `scheda-default`, che
+`mt-2` ce l'hanno, non vanno toccate); e a xs l'ultima riga di card teneva il proprio
+margine dove a sm/md/lg e' gia' 0 (il `.row-fix`).
+
+**Il taglio di `menu` e' una scelta dell'utente, ora dichiarata.** I 4 frame sono
+`FIXED` all'altezza del viewport con `clipsContent` perche' il drilldown e'
+`position: fixed`: sotto, la pagina resterebbe scoperta. Li avevo riportati ad `AUTO`
+leggendoli come il difetto «frame di pagina FIXED» del 19/08. Ripristinati, e
+dichiarati in `classifica.py` (fuori classifica, con la ragione stampata) e in
+`dump_altezze.js` (fuori dalla guardia sullo sbordamento).
+*Un valore deliberato che non si dichiara viene ripristinato dal primo cancello che
+passa.*
+
+### La classe dei gusci vuoti — CHIUSA: 362 riempiti, 0 residui su 200 frame
+
+I due commenti Figma di stamattina («sparito il contenuto», «scomparsi...») puntavano
+allo stesso oggetto: **un FRAME col nome di un componente, la scatola giusta e zero
+figli**. Predicato che li trova senza il kit — frame visibile, senza figli, senza fill
+e senza stroke, > 8×8 — e ne trova **459 su 33 pagine**. Censimento e conto per pagina
+in `scratchpad/censimento-gusci-vuoti.md`.
+
+Chiusi **224** in giornata, su sette pagine: `assistenza-home` 28, `cerca-mappa` 36,
+`cerca-mappa-risultati` 12, `bpol/conti` 44, `bpol/carte` 44, `cerca-spedizioni` 28,
+`bacheca` 32. **Le 200 altezze sono identiche alla cifra prima e dopo** (557.250,8827):
+il guscio occupava la scatola giusta, ed e' per questo che la classe e' sopravvissuta a
+ogni cancello numerico.
+
+La larghezza del guscio e' la verifica gratuita, ma quella che DECIDE e' il kit:
+`show-more` 178 contro 177,39, «Richiedi» 112 contro 111,55, i cinque lever di `bacheca`
+74·91·86·75·83 contro 73,02·90,27·85,70·74,86·82,30, «Scarica Pdf» 115 contro 115,03.
+
+**Chiusi gli altri 138 nella seconda meta' del 26/08**, e il censimento finale — a taglio
+interlacciato su **200 frame su 200** — riporta **residui `{}`** in entrambe le meta'. Il
+checksum delle altezze e' rimasto **557.250,8827 a ogni singolo passo dei nove**.
+
+| passo | pagine | nodi |
+|---|---|---|
+| 1 | `trendy/single` + `trendy/stretch` (**mains**), `home` | 18 |
+| 2 | `login`, `form-privacy` | 28 |
+| 3 | `cerca-risultati-luoghi`, `bacheca-messaggio`, `vol-01` | 44 |
+| 4 | `bacheca`, `myposte-index` | 24 |
+| 5 | `profilo`, `landing`, `premium`, `form-02`, `gamma`, `glossario`, `documentale`, `cerca-risultati`, `a02` | 38 |
+
+**Falsi positivi dichiarati** (esclusi dal predicato, ognuno guardato prima): `Track` 32
+(la pista della progress bar, che dipinge dal genitore), `left` 18 (il gruppo di sinistra
+della testata, vuoto per centrare il marchio), `col` 3 (il distanziatore che da' meta'
+pannello al trendy), piu' i nodi il cui **nome dichiara** di essere uno spazio. `left` e
+`col` si sono qualificati con la stessa prova, che non chiede il kit: **mancano entrambi a
+xs**, cioe' esattamente dove il modello non li richiede.
+
+⚠ Il predicato ora risponde vuoto e **non vuol dire che non ci siano piu' segnaposto**:
+restano fuori per costruzione i nodi con un fill o uno stroke, quelli sotto 8x8, quelli
+**invisibili** e le classi dichiarate.
+
+Il nome dice **quale** componente ci va, mai **con che etichetta**: quella si rilegge dal
+kit, pagina per pagina. Trappole gia' pagate e scritte in
+`scratchpad/censimento-gusci-vuoti.md`: `setProperties({'Icon Type'})` non cambia il
+glifo (serve anche `swapComponent`); un'istanza appena inserita puo' nascere `FIXED` alla
+larghezza della main; un guscio **invisibile** sostituito torna **visibile**; e il secondo
+`.btn` di una riga prende 4px di padding per lato.
+
+### `home` chiusa a Σ 0,06 — il ritaglio del mosaic che mancava a md e lg
+
+Commento Figma **1900181395** («check altezze», pin su `home` a md): la pagina era a
+**+39 a md e +59 a lg**, Σ 98,06. Tutto il delta nel blocco 2 (`content-main`, il mosaic),
+e dentro il blocco una causa sola: `picture/mosaic` (`417:4370`) ha una variante per
+breakpoint, e `xs`/`sm` avevano `.atom/media/picture/image` in `FIXED` a **185** mentre
+`md`/`lg` erano rimaste in `HUG` sull'altezza **naturale dell'asset (275)**, dove il kit
+ritaglia a **236** e **216** (`core.css:13318`, `:13906`).
+
+Fissate le due: `home` md 5608,6924 → **5569,6924**, lg 5197 → **5138**, cioè il kit
+(5569,6875 / 5138). Nient'altro si è mosso — le 200 altezze passano da 557.250,8827 a
+**557.152,8827**, e la differenza è esattamente `39 + 59`. Diario in
+`scratchpad/schermata-home.md`.
+
+*Due varianti dello stesso set con due regimi di sizing sono un'incoerenza fra fratelli, e
+non chiede il kit per essere vista: il kit serve solo a dire quali due numeri mettere.*
+
+Rigenerata di conseguenza la tavola Figma **STATO** (53 righe · 7 chiuse verificate ·
+5 gate da rivalidare · 6 in corso · 31 da fare · 1 tagliata), con le quattro colonne alte
+**1484** — l'invariante che prova che nessuna è andata a capo — e il gate di igiene della
+sezione a `[80, 80, 80, 80]`.
+
+### Commenti Figma
+
+**74 thread aperti** su 351 radici. I 14 dal 23/08 in poi sono proiettati sui nodi;
+i due di stamattina sono chiusi e hanno la risposta nel thread. La lettura chiede
+`FIGMA_TOKEN` nell'ambiente (`GET /v1/files/:key/comments`): nessun tool MCP li espone.
+
 
 ## Stato al 23/08 — `hub-scheda` chiusa a Σ 0; audit visibilità completato
 

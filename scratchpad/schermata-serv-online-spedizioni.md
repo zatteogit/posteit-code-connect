@@ -119,3 +119,120 @@ non impagina.
   sinistra ovunque. 14,00 → **13,59 %**.
 
 **Cancello finale: 200 frame, checksum 542.823,3796 identico alla cifra, zero righe mosse.**
+
+---
+
+## Riapertura e richiusura (26/08) — Σ 192 → 0,02
+
+Delta `+64 / +64 / +32 / +32`. Confrontando le **y** dei cinque blocchi, tutto scivola a
+partire dal **terzo**: `content-abstract` e `content-main` cominciano dove devono, e
+`funzionalità`, `campagna` e `accordion` sono spostati in basso dello stesso numero. Quindi
+il difetto sta **dentro `content-main`**, ed è uno solo.
+
+### Le CTA delle card erano `Size=default` col contenuto di default
+
+Le quattro card della riga sono `.panel-cards-default-icon`, e il kit le misura
+**252 · 304 · 236 · 212** (con `margin-bottom` 16 · 24 · 24 · 24, che in Figma è il
+`counterAxisSpacing` della riga `WRAP` — già corretto). Figma le rendeva
+**268 · 336 · 252 · 228**: +16 · +32 · +16 · +16, cioè **+64 / +64 / +32 / +32** una volta
+moltiplicato per il numero di righe della griglia.
+
+La causa: gli 8 bottoni per banda erano `Size: default` (52) con `Label Text: "Button"` —
+il **contenuto di default dello slot**, mai autorato. Il kit dà due
+`<a class="btn btn-xs …">` di **36**:
+
+| | classe | etichetta | icona |
+|---|---|---|---|
+| primo | `btn-xs btn-primary` | «Button label» | **nessuna** |
+| secondo | `btn-xs btn-default` | «Lorem ipsum» | `001b-arrow-forward-m` in testa |
+
+Corretti `Size`, `Has Icon` e `Label Text` su 32 bottoni (8 × 4 bande). Le card escono a
+**252 · 304 · 236 · 212**, il kit al pixel, e il `minHeight` che portavano — 304 · 236 · 212,
+cioè esattamente i valori del kit — smette di essere inerte: era già giusto, era il
+contenuto a superarlo.
+
+> **Un `minHeight` giusto che non morde è la firma di un contenuto troppo alto.** Il modello
+> dell'equalizzazione era corretto (il `min-height` che `doEqualize` scrive davvero); a
+> sbagliare era ciò che ci stava dentro. *Prima di ritarare un clamp, guarda se è il
+> contenuto a scavalcarlo.*
+
+⚠ **Ordine delle scritture**: `setProperties` che cambia una VARIANTE azzera le property di
+testo, quindi `Size` va scritto in una passata e `Label Text`/`Has Icon` in un'altra — e
+ognuna va ripetuta finché il conteggio dei pendenti non va a zero, perché scrivere dentro
+un'istanza annidata rigenera gli id dei fratelli (8 bersagli → 9 giri).
+
+### Il cancello visivo: la campagna era specchiata
+
+Diff a blocchi 8×8 a lg **15,32 %**, con **una regione da 6047 blocchi** alta 367px e larga
+quanto la pagina: il banner campagna aveva **immagine a sinistra e testo a destra**, il kit
+il contrario.
+
+Il kit non lascia margine: `serv-online-spedizioni` include
+`pills-campaign-alfa-**02**`, che porta `class="campaign-alfa campaign-alfa-right"`, e
+`core.css:6826` dà a `.campaign-alfa-right .campaign-text-wrap` **`float: left`** — cioè
+testo a sinistra, **immagine a destra**. (La gemella `serv-online-pagamenti` include `-01`,
+`campaign-alfa-left`, `float: right`: immagine a sinistra. Il nome della classe indica dove
+sta **l'immagine**.)
+
+In Figma l'istanza era `position=left` su tutte e quattro le bande. Portata a `right`:
+lg **15,32 % → 6,33 %**, e le **200 altezze non si sono mosse di un centesimo**.
+
+> **La prova controllata è costata una chiamata e ha smentito il rischio che stavo per
+> pagare.** `banner-campagna` ha una property SLOT `Slide` **per variante** (otto), e la
+> regola già scritta dice che `setProperties` su una variante con una property SLOT diversa
+> **svuota lo slot**. Qui non è successo: lo slot è sopravvissuto col contenuto intatto, e
+> la `campaign-slide` dentro ha seguito il `position` da sola. *Un limite documentato va
+> verificato nel proprio caso prima di progettarci attorno.*
+
+## Esito
+
+**4220,0947 · 3062 · 3103 · 3021** contro il kit 4220,0781 · 3062 · 3103 · 3021:
+**+0,02 / 0 / 0 / 0**. Diff a blocchi **13,94 / 8,12 / 7,83 / 6,33 %**. Somma delle 200
+altezze 555.936,8827 → **555.744,8827**, cioè **−192 esatti** = il Σ di questa schermata.
+
+## Residui dichiarati
+
+- **+0,02 a xs**: float.
+- **Il marchio del piede** è il grigio dichiarato.
+- **La fotografia dell'hero a xs** accende 218 blocchi con picco 42: **non è un crop
+  diverso** — il cerchio combacia entro 1px su quattro righe e la maglietta gialla è alla
+  stessa `x` (213..243 su entrambi). È la ri-codifica del raster.
+
+## 27/08 — il «fotogramma» del 26/08 era un difetto vero, e valeva 849 px
+
+Rilievo dell'utente: *«serv-online-spedizioni si è mossa»*. **+849 / +136 / +184** su sm/md/lg
+contro una base che la dava a Σ 0. Richiusa a **4220,09 · 3062 · 3103 · 3021**, il kit alla
+cifra su tutte e quattro.
+
+> ⚠ **Il +849 a sm è ESATTAMENTE il numero che il 26/08 avevo archiviato come artefatto.**
+> La nota diceva: «dopo una scrittura su un `imageHash` il dump ha riportato sette bande mosse
+> su tre schermate chiuse — `brand` +249 a sm, `serv-online-spedizioni` +849 — rimisurate con
+> la camminata completa, tutte e sette erano ferme». Sono ricomparsi identici, con la
+> camminata completa, e questa volta la misura contro il **kit** dice che il difetto è reale.
+> *Due numeri che ricompaiono identici a giorni di distanza non sono rumore: quella diagnosi
+> ha chiuso un difetto vero chiamandolo artefatto della sonda.*
+
+Il delta si è ridotto a **due blocchi** e a **una causa sola**: le card `col-xs-12 col-sm-6`
+di `content-main` e di «funzionalità» erano `FIXED 360` a tutte e tre le bande (360 è la
+larghezza della main), quindi a sm ne entrava **una per riga** invece di due e a md/lg due
+invece che alla larghezza giusta.
+
+| | card Figma | card kit | blocco `content-main` | blocco «funzionalità» |
+|---|---:|---:|---|---|
+| sm | 360 | **348** | 1396 → 740 | 470 → 277 |
+| md | 360 | **458** | 756 → 620 | 269 ✅ |
+| lg | 360 | **558** | 762 → 578 | 275 ✅ |
+
+**I due token canonici esistevano già** — `tech/grid/wrap/xs-1-sm-2` su `minWidth` e
+`tech/grid/width/content/recipe/xs-12-sm-6` su `maxWidth`, che è la coppia dichiarata per
+`col-xs-12 col-sm-6`. Con `FILL` + i due legami le card escono **390 · 348 · 458 · 558**, cioè
+`(riga − gutter)/2`, e le altezze vengono da sé.
+
+> ⚠ **La chiamata è andata in timeout e aveva applicato TUTTO.** La regola già scritta —
+> *dopo un timeout si rilegge lo stato, non si ri-esegue* — ha evitato di scrivere due volte.
+
+⚠ Censimento di contorno: su 100 frame ci sono **44 righe `WRAP` con tutti i figli `FIXED` e
+nessun `minWidth` legato**. La maggior parte è legittima (celle di contenuto diverso: i
+`Fields` dei tile, le `row gx-3`), quindi il predicato da solo non discrimina — a distinguere
+è il confronto col kit, cioè il ciclo per schermata. Ma è la firma della classe che ha mosso
+due schermate chiuse in un giorno.

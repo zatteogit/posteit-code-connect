@@ -54,7 +54,7 @@ export default {
   example: isLink
     ? figma.code`<a class="${classes}" href="#"><span class="icon">${iconCode}</span></a>`
     : figma.code`<button type="button" class="${classes}"><span class="icon">${iconCode}</span></button>`,
-  id: 'button-icon-on-light',
+  id: 'button-icon',
   metadata: {
     nestable: true,
     props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button' },

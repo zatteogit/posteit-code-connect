@@ -1,0 +1,50 @@
+assistenza-home — lg	654	206636.45	80862.02	bec9edad
+assistenza-chiamaci — lg	470	195184.06	67545.67	1132b7b5
+assistenza-recupero-credenziali — lg	219	79336.71	16914.14	26eace7c
+cerca — lg	332	114825.23	38225.77	16104e77
+cerca-mappa — lg	285	87994.55	23761.7	4979db69
+cerca-mappa-risultati — lg	318	95535.42	30173.3	e8dce1a9
+cerca-risultati — lg	445	178774.74	51512.76	1de20baa
+cerca-risultati-luoghi — lg	331	134472.91	31580.04	ee5e7200
+cerca-spedizioni — lg	677	245690.63	80670.13	d685d211
+gamma · Gamma prodotto — lg	705	260894.29	85890.01	5fa61578
+appuntamenti-home — lg	264	87593.6	22313.88	4a5168cf
+home · Homepage — lg	844	301228.42	130274.86	18792da0
+banner · Homepage con banner — lg	148	56457.82	21097.43	82ff2ae7
+menu · Menu (drilldown aperto) — lg	410	142062.66	42746.66	bd3e0a46
+hub-indice — lg	274	94044.64	39787.57	ca58f2a1
+hub-scheda — lg	293	130373.15	57051.67	dd443311
+landing — lg	1284	333024.97	138677.44	6d7203fa
+premium — lg	1357	355217.4	146603.46	bd41b97f
+posteid — lg	226	79197.28	19567.64	4db847e0
+milano-cortina — lg	245	81062.76	30176.84	ddf6b3d0
+index · MyPoste (area clienti) — lg	795	288796.93	80898.07	de4499ea
+profilo · Il tuo profilo — lg	246	101209.15	27758.76	e9339bd8
+bacheca · Bacheca — lg	257	79172.15	15686.41	3078af3b
+bacheca-messaggio · Messaggio — lg	177	116028.5	29171.83	ddcd4f18
+bpol/conti · Conti — lg	632	179591.19	44313.07	bdb009a3
+bpol/carte · Carte — lg	657	169918.43	47223.07	f74b3ff5
+brand · Pagina Brand — lg	832	305316.48	117683.73	f4b962c1
+a01 · Concept A (Elenco) — lg	336	146680.62	34286.64	60eb5d8f
+a02 · Concept A (Elenco, no prezzo) — lg	603	186402.32	60225.53	4f1ca1bb
+a05 · Concept A (Boxed) — lg	303	143420.99	32397.4	345ab6f0
+a03 · Concept A (Tabella) — lg	317	144163.38	34484.78	96404d9d
+a04 · Concept A (Base) — lg	291	136230.76	30555.4	be7f64f5
+a06 · Concept A (Promo) — lg	338	146303.92	34470.64	b841db66
+b01 · Concept B (Elenco) — lg	351	130409.3	36844.02	ff41d307
+b02 · Concept B (Elenco, no prezzo) — lg	342	128730.62	37954.64	77a9aee7
+b04 · Concept B (Boxed) — lg	311	125333.05	33974.4	516e4094
+b03 · Concept B (Tabella) — lg	325	127609.44	36817.78	55ce8898
+b05 · Concept B (Base) — lg	288	121408.76	30202.4	4d1ead80
+scheda-default · Scheda prodotto — lg	2662	751829.62	280938.43	94ee01e6
+approfondimento · Approfondimento — lg	290	129648.4	48266.16	92598f3d
+documentale · Documentale — lg	307	127239.48	36996.1	93f038ae
+glossario · Glossario — lg	348	103890.78	39063.75	5b1f9bbc
+login — lg	229	75458.09	33356.89	f87da25f
+serv-online-pagamenti — lg	476	171618.8	65763.5	404246e2
+serv-online-spedizioni — lg	476	189891.8	66176.31	1a89487e
+form-01 · Form Funnel — lg	241	120302.38	29956.15	2dba7493
+form-privacy · Form Funnel (privacy) — lg	244	112961.54	36329.29	2cf4615f
+form-02 · Form Base — lg	126	68821.33	13608.69	c116ff27
+form-esito-01 · Form Esito — lg	139	52538.98	12601.9	1e5c5a6a
+vol-01 · Vol Accordion — lg	228	101455.88	27070.8	adcaa7b4

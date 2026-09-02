@@ -18,8 +18,11 @@ const hasLabel = instance.getBoolean('Has Label')
 // hover/pressed nel kit sono pseudo-classi CSS — l'underline in hover è
 // `#content-navbar .navbar .nav>li .navbar-object:hover span:nth-child(2)::after`
 // (_base-element.scss 1106-1114) — quindi non hanno classe dedicata.
-// Questo set NON ha il valore `disabled`, coerentemente col kit: gli oggetti
-// della navbar non hanno uno stato disabilitato.
+// Questo set NON ha `disabled` ne' `pressed`, coerentemente col kit: gli
+// oggetti della navbar non hanno uno stato disabilitato, e `:active` non cambia
+// nulla — lo stato `pressed` esisteva in Figma ed era VUOTO (le tre varianti
+// erano identiche campo per campo), quindi e' stato ritirato il 26/08. Uno
+// stato dichiarato che non rende niente e' peggio della sua assenza.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
@@ -50,10 +53,14 @@ const labelMarkup = hasLabel
 //    Va collocato nella sezione Navigation accanto a `header`.
 //    non l'ho fatto perché è un movimento fra page che chiede di rieseguire il
 //    cancello d'ordine su entrambe.
-//    Nota: il nome del FILE e l'`id` Code Connect restano
-//    `button-text-on-brand`. Rinominare l'`id` romperebbe i
-//    `findConnectedInstance` che lo cercano, e il file non è l'ancora: Code
-//    Connect si lega al **node-id**.
+//    Nota (aggiornata il 28/08): il file e l'`id` Code Connect si chiamano ora
+//    `navbar-object`, come il componente. Erano `button-text-on-brand`, e la
+//    ragione scritta per non rinominarli — «romperebbe i `findConnectedInstance`
+//    che lo cercano» — vale per una rinomina PARZIALE, non per una coordinata:
+//    id e chiamanti sono stati rinominati nella stessa passata, con la guardia
+//    «zero occorrenze del vecchio nome» e i tre gate verdi. Resta aperta l'altra
+//    metà, che è indipendente dal nome: il set sta ancora nella sezione Buttons
+//    della page Action e va spostato su Navigation accanto a `header`.
 // 2) IL MARKUP VALE SOLO DENTRO `#content-navbar`. Quasi tutte le regole che lo
 //    fanno funzionare sono nella forma
 //    `#content-navbar .navbar .nav>li .navbar-object …` (righe 1085-1114): fuori
@@ -73,7 +80,7 @@ const labelMarkup = hasLabel
 //    (18 occorrenze), ma non produce stile.
 export default {
   example: figma.code`<a class="navbar-object" href="#"><span class="icon icon-round icon-round-yellow">${iconCode}</span>${labelMarkup}</a>`,
-  id: 'button-text-on-brand',
+  id: 'navbar-object',
   metadata: {
     nestable: true,
     props: { state: stateClass, hasLabel },

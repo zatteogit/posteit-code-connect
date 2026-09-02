@@ -185,7 +185,7 @@ basso-sinistro, che nell'atto 134 avevo dovuto dedurre da un vincolo `MAX` che s
 | **Pills Showcase** (p.50) | estesa | `743*285` | alto cx `334*275` a `X 204 Y 0` | **non scala** |
 | | verticale | `310*650` (min) | `278*270` | **scoperta dal contenuto**; ⚠ valutare la posizione del blocco di testo |
 | **Card Trendy** (p.53) | soggetto | `520*360` | n/a | orizzontale: contenuti e soggetto **affiancati** |
-| | background | `1138*1138` | basso sx `334*360` | testo e CTA **sul background** |
+| | background | `1138*1138` | **basso DESTRA** `334*360`, a filo dell'angolo ⚠ | testo e CTA **sul background** |
 | **Banner Campaign Alfa** (p.56) | orizzontale | `520*360` | cx `350*360` a `X 85 Y 0` | **non** si ridimensiona al restringersi |
 | | estesa | `743*360` | n/a | **scala** intera; su smartphone sta **sopra** i contenuti |
 
@@ -200,6 +200,14 @@ sul singolo asset); ⚠ su Trendy preferire **soggetti scontornati** per evitare
 fra gli sfondi, ❌ mai soggetti tagliati lateralmente o in alto.
 
 Su Trendy vale lo stesso requisito **4,5:1** contro `#1A1C1E` / `#FFFFFF` del Concept B.
+
+> ⚠ **Su Trendy la didascalia del documento e il suo disegno si contraddicono, e ha ragione il
+> disegno.** p.53 scrive «Area focus: **basso sx** 334*360 px»; il diagramma accanto disegna il
+> rettangolo 334×360 **a filo dell'angolo in basso a DESTRA** del quadrato 1138×1138 (misurato
+> sul PDF: distanza dal bordo destro 0, dal bordo basso 0). A decidere è il disegno, e lo
+> conferma il CSS: `.panel-cards-trendy` ancora lo sfondo con `background-position: 100% 100%`,
+> cioè in basso a destra, quindi la focus sopravvive a ogni banda (la card più stretta è 390 >
+> 334). Con la lettura «sx» documento e codice sembrerebbero in conflitto — e non lo sono.
 
 ---
 

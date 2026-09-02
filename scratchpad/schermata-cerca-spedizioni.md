@@ -492,3 +492,130 @@ banda; a md e lg entra in una riga sola e non si vede. Aggiunto anche il `<stron
 > numero a una sola**: il peso `fw-semibold` del blocco 4, il `text-align` della riga
 > risultati, e ora questo. La banda dove si vede è quella dove la larghezza è al limite —
 > cioè sm, quasi sempre.
+
+---
+
+## Terzo giro (27/08) — il cancello VISIVO, e sette difetti a checksum invariato
+
+Σ era gia' 0 dal 16/08: la schermata stava fra le ⬜ perche' la fotografia live del
+25/08 aveva invalidato il cancello visivo, non i numeri. Questo giro e' quello.
+
+**Esito.** Blocchi 8x8 **13,30 / 10,90 / 8,79 / 7,00 % → 9,61 / 8,91 / 6,84 / 5,25 %**,
+altezze **6430,6499 · 4459,5498 · 4423,5498 · 4425,5498** (il kit al pixel, Σ 0), e il
+**checksum delle 200 altezze fermo a 555.600,8827 alla cifra prima e dopo ognuno dei
+sette interventi**. Nessuno era visibile a un cancello numerico.
+
+### Passo 0 — i commenti aperti
+
+`FIGMA_TOKEN=… python3 tools/gate/commenti.py --json`: 482 commenti, 366 radici, **68
+aperte**. Proiettate sui frame: **una sola** su questa schermata — **«posizione
+freccia?»** (21/08), pin sul blocco `content (link utili x3) — ultimo` di
+`cerca-spedizioni — sm`. Il commento aveva ragione, e la causa era di **famiglia**.
+
+### I sette difetti
+
+| | difetto | causa | raggio |
+|---|---|---|---|
+| 1 | freccia della lista **centrata** sulle voci a piu' righe | `counterAxisAlignItems: CENTER` su `.building-blocks/list/item family=arrow` | famiglia |
+| 2 | barra di avanzamento **8× troppo lunga** | modellata come percentuale; il kit rende **20px costanti** | 20 istanze |
+| 3 | «Dettagli spedizione» con la **freccia** | il kit da' `019a-plus-m` (stato `collapsed`) | 20 istanze |
+| 4 | **icona in coda** sui due campi del form | `has-trailing-icon: true`; il kit non ne ha nessuna | 8 istanze |
+| 5 | cinque illustrazioni **equivalenti di libreria** | terzo gradino della cascata degli asset | 20 istanze |
+| 6 | titolo delle card assistenza = **«Card simple icon»** | la property non era cablata sulle varianti `CTA-on-title=true` | **famiglia, 19 istanze su 5 pagine** |
+| 7 | colonna immagine delle card **centrata** in verticale | `counterAxisAlignItems: CENTER` sulla riga; il kit ha colonne che **galleggiano** | 15 righe |
+
+### Fatti del kit da non ri-derivare
+
+- **`.progress-bar` rende 20px, sempre.** Bootstrap gli da' `width: 0%` e la pagina
+  scrive solo `style="max-width: 85%"` — che su un elemento largo 0 e' **inerte**; a
+  reggerlo e' il `min-width: 1.25rem` di `core.css:6552`. Le cinque barre dichiarano
+  85/55/20/100/100 % e **rendono tutte 20 a tutte e quattro le bande**. E' un difetto
+  del kit (l'autore voleva `width`), ma il criterio e' la fedelta' di RESA.
+  Pista: `#EEF0FF`, alta 12, raggio 24, larga 356 · 545,5 · 685,5 · 811,5.
+- **`.list-arrow li::before` e' ASSOLUTO a `top: 8; left: 0`** (`core.css:10884-10895`),
+  box 24×24 con `background-size: 16px`: la freccia resta **in cima** anche quando la
+  voce va a capo. `.list-check` uguale (`:10833-10841`); `.list-arrow-large` a `top: 4`
+  (`:10931`).
+- Le cinque illustrazioni tracking rendono alla **misura naturale @1x**: 193×125 ·
+  194×125 · 183×124 · 183×129 · 199×130 (in-consegna · in-transito · presa-in-carico ·
+  consegnata · riconsegna). A sm scendono col `max-width: 100%` della `col-sm-3`.
+- `.panel-cards-default-icon .cards-wrap`: `background-size: 64px`,
+  `background-position: 50% 24px` (16 a xs), padding `104/24/24/24` (96/16/16 a xs).
+  Le tre card sono include **diversi** — `cards-default-icon-04/06/07`, cioe'
+  `ico-generic-chiamaci` / `-scrivici` / `-vieniinposte`, titoli «Lorem» / «Scrivi» /
+  «Vieni in Poste».
+- A **xs** il kit centra: `.main-pills h2` (`core.css:13375`, e sono 5 su 10 — le altre
+  cinque sono le `h2 text-left` delle card tracking) e il corpo del sondaggio
+  (`.box-editable-area text-center text-sm-left`).
+
+### La cascata degli asset, terzo gradino
+
+Nessuno dei cinque `ico-cloud-tracking-*` e' in library (cercati sui 2932 componenti
+della cache) ne' era nella page `Asset`. Creati li' come COMPONENT alla misura naturale
+@1x, con l'**@2x** caricato come fill `FIT`; stessa cosa per `ico-generic-chiamaci` e
+`-vieniinposte` (`-scrivici` c'era gia'). Sette schede nuove. `ico-cloud-online` del
+sondaggio si e' chiuso al **secondo** gradino: era gia' nella page `Asset` dal 26/08.
+
+### La property che non pilota niente, e il template che leggeva un'istanza inesistente
+
+Il difetto 6 e' il piu' istruttivo. `simple/icon` dichiarava
+`heading (solo CTA-on-title=false)`, e la condizione nel nome era **vera**: sulle sei
+varianti `CTA-on-title=true` il titolo stava dentro un **FRAME staccato chiamato
+«link/default»**, il cui TEXT non aveva nessun `componentPropertyReferences`. Quindi:
+
+- **19 istanze su 5 pagine** — `cerca-spedizioni`, `appuntamenti-home`, `brand`,
+  `serv-online-pagamenti`, `serv-online-spedizioni` — rendevano tutte il default
+  «Card simple icon», tre delle quali su schermate **chiuse**;
+- e `code-connect/containment/card-simple-icon.figma.ts`, che il titolo lo cercava con
+  `findConnectedInstance('link-default')`, non trovava nessuna ISTANZA ed emetteva
+  un'etichetta **vuota**.
+
+Due sintomi indipendenti, una causa. Cablato il TEXT alla property sulle sei varianti,
+la condizione e' caduta e la property e' stata rinominata **`heading`**; il template
+legge ora `instance.getString('heading')` in entrambi i rami. **16 istanze su 19 avevano
+gia' il valore giusto** nella property e sono diventate corrette da sole; le tre di
+`brand` portano ancora il default — aperta, con la misura.
+
+### Trappole pagate
+
+⚠ **Lo `swapComponent` si porta dietro il `fills` del nodo che sostituisce — e la mia
+guardia non lo vedeva.** Le tre icone assistenza, scambiate al posto di un
+`Badge-80x80`, hanno ereditato un `fills: [{SOLID, visible:false}]` che **copre** il
+fill IMAGE del main: le card sono uscite **vuote**. La verifica che avevo scritto
+subito dopo lo swap filtrava i soli fill `IMAGE` visibili e, non trovandone,
+ripiegava sui `mainFills` — cioe' rispondeva «24 su 24 giuste» proprio nel caso in cui
+erano sbagliate. *Una guardia che ignora la classe di override che stai cercando non e'
+una guardia.* Rimedio: `n.fills = JSON.parse(JSON.stringify(mainComponent.fills))` —
+`resetOverrides()` no, perche' **annulla anche lo swap**.
+
+⚠ **Camminare i 200 frame in una sola `use_figma` va in timeout.** Si raccolgono gli id
+in una chiamata e si scende solo in quelli, a lotti.
+
+> **Il conteggio dei blocchi puo' restare identico mentre la composizione cambia.** Dopo
+> la correzione 7 il diff a sm e' rimasto a **4766 blocchi su 4766** — ma la lista delle
+> regioni e' un'altra: le tre da 267/309/316 blocchi con picco 216/190/166 (le
+> illustrazioni disallineate di 24px) **sono sparite**, e il picco massimo e' sceso da
+> 216 a 170. Il totale e' una somma, non una firma: a decidere se una scrittura e'
+> arrivata e' la **posizione dell'inchiostro** (righe 518..597 → 494..574, cioe' quelle
+> del kit), non la percentuale.
+
+> **Tre volte in questo giro l'occhio ha visto un difetto che non c'era.** L'illustrazione
+> a sm «piu' grande» (colonne d'inchiostro 589 contro 590: 1px), la barra di avanzamento
+> a xs «piu' lunga» (29..48 in entrambi, cioe' 20 esatti), il bottone «Partecipa» «piu'
+> piccolo» (107×36 contro i 106,95×36 del kit). *Il confronto visivo sceglie dove
+> misurare, mai cosa correggere.*
+
+### Che cosa resta acceso, e perche' non e' un difetto
+
+Classificate con `tools/gate/scostamento.py` tutte le regioni di testa delle quattro
+bande: **tutte** hanno uno scostamento (dx,dy) fra −3 e +3 che porta la differenza fra
+0,75 e 14,9 — cioe' rasterizzazione. Le due eccezioni sono dichiarate: il marchio
+«Crescere sostenibili» del piede, **grigio di proposito** (direttiva utente del 26/08),
+e la larghezza dell'inchiostro del titolo dell'accordion, 246 contro 243 su 243px di
+stringa (metriche di riga, ~1 %).
+
+**Residuo dichiarato, misurato:** la freccia della lista e' **1px piu' a destra** in
+Figma (58 contro 57 a lg). Non e' la posizione dell'indicatore — la sua scatola sta a
+(0,8) esatti come il `::before` del kit — ma il **disegno del glifo remoto**: il vettore
+dentro il box 16 e' largo 9,75 con inset 3, il kit ne scala uno da 24 a 16 con inset
+2,67 e larghezza 10,25. E' l'icona di libreria, che per direttiva non si ridisegna.

@@ -1,0 +1,50 @@
+assistenza-home — xs	414	99376.57	68127.99	be70e02a
+assistenza-chiamaci — xs	380	90264.31	69964.84	d0c8162e
+assistenza-recupero-credenziali — xs	177	34208.01	19860.81	230ea1e9
+cerca — xs	261	55616.61	35947.76	ce149069
+cerca-mappa — xs	206	39088.17	16636.51	3329289
+cerca-mappa-risultati — xs	248	50243.8	28537.47	6c64e5ef
+cerca-risultati — xs	368	80051.97	57792.09	cac69dbc
+cerca-risultati-luoghi — xs	261	58002.15	32104.21	185072d6
+cerca-spedizioni — xs	607	134986.51	102304.3	c2aac5b6
+gamma · Gamma prodotto — xs	625	123434.75	99660.18	fe19b83f
+appuntamenti-home — xs	236	47475.9	28415.55	e7926953
+home · Homepage — xs	763	171699.39	140867.48	197b2785
+banner · Homepage con banner — xs	102	25840.81	20780.11	b34d2004
+menu · Menu (drilldown aperto) — xs	290	60606.63	34551.07	74317266
+hub-indice — xs	196	47875.01	44116.07	c6f36890
+hub-scheda — xs	214	51033.52	45226.08	ef222944
+landing — xs	1287	215866.06	199447.31	ceba6f02
+premium — xs	1318	224123.56	202214.83	d7cb102b
+posteid — xs	224	46717.51	27327.72	67d9cd68
+milano-cortina — xs	184	41302.43	28482.54	a09581b6
+index · MyPoste (area clienti) — xs	696	145972.86	87651.82	7ec2649b
+profilo · Il tuo profilo — xs	233	54948.8	36853.26	3237cab8
+bacheca · Bacheca — xs	214	38202.98	16703.83	f2e9ef4c
+bacheca-messaggio · Messaggio — xs	167	38432.46	39312.85	6abc710b
+bpol/conti · Conti — xs	533	92590.79	58192.35	a549d436
+bpol/carte · Carte — xs	672	106861.27	73030.52	8de39da0
+brand · Pagina Brand — xs	697	154887.45	128868.91	e2cba5b5
+a01 · Concept A (Elenco) — xs	253	61382.49	31572.81	b2252095
+a02 · Concept A (Elenco, no prezzo) — xs	512	102654.69	54336.08	6e0bf55d
+a05 · Concept A (Boxed) — xs	220	56876.16	28911.57	7e8aef2b
+a03 · Concept A (Tabella) — xs	234	59432.75	31774.95	d4a63730
+a04 · Concept A (Base) — xs	208	54644.13	27749.57	21c3f89
+a06 · Concept A (Promo) — xs	255	63044.83	31317.81	d3494847
+b01 · Concept B (Elenco) — xs	269	56689.51	33049.19	abee11d7
+b02 · Concept B (Elenco, no prezzo) — xs	258	54880.93	32722.81	add78327
+b04 · Concept B (Boxed) — xs	229	51706.56	30103.57	ed85f183
+b03 · Concept B (Tabella) — xs	243	54263.15	32134.95	63f2faa8
+b05 · Concept B (Base) — xs	206	49430.47	26363.57	7c24ee0d
+scheda-default · Scheda prodotto — xs	2543	442287.19	349841.6	f664d43c
+approfondimento · Approfondimento — xs	213	60118.09	48688.33	78529f8e
+documentale · Documentale — xs	227	51218.85	34821.07	ef30a7b2
+glossario · Glossario — xs	260	47384.15	38037.92	d883f25e
+login — xs	211	42545.91	32163	b91f1b37
+serv-online-pagamenti — xs	399	86596.17	71849.3	460fd727
+serv-online-spedizioni — xs	398	88346.17	76866.51	c74006c4
+form-01 · Form Funnel — xs	229	63940.48	41283.03	11a6baf1
+form-privacy · Form Funnel (privacy) — xs	233	51582.05	50978.17	99aec944
+form-02 · Form Base — xs	107	28734.6	15275.57	78ad7041
+form-esito-01 · Form Esito — xs	120	18420.92	10634.78	898833a2
+vol-01 · Vol Accordion — xs	218	53549.47	36304.68	5da784ea

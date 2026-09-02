@@ -166,3 +166,82 @@ proporzione. Le 6 istanze md/lg spostate sulla banda nuova.
   33 a tutte e due, ed è il numero dichiarato.
 - **A 414 lo scatto del kit è largo 420**: la pagina scorre di 6px in orizzontale. Da capire su
   quale elemento — probabilmente un difetto del kit.
+
+---
+
+## Il cancello visivo di `form-01`, eseguito (28/08) — tre difetti, zero pixel
+
+`form-01` era a **Σ 0** dai numeri e stava fra le riaperte perché il cancello visivo non era
+mai stato eseguito. Eseguito alle quattro bande: blocchi 8×8
+**15,87 / 12,05 / 8,56 / 6,95 % → 12,37 / 9,25 / 6,13 / 5,42 %**, con le **200 altezze
+identiche alla cifra** dopo ognuno dei tre interventi (167 922,6424 · 130 124,0096 ·
+129 016,3335 · 128 527,4197 = **555 590,4052**, `ok: true`, zero stantie, zero sbordi, e le
+quattro righe di `form-01` uguali al baseline: 2594,2 · 1828,2 · 1863,2 · 1875,2).
+
+**Passo 0**: dei 56 thread aperti sul file, **soltanto due sono ancorati a «Pagine di
+esempio»** — e sono i due del 27/08 già lavorati in questa sessione. Gli altri 54 puntano a
+nodi delle page di libreria o a nodi che non risolvono più.
+
+### 1. Il campo in errore aveva un'icona in coda che il kit non ha
+
+`forms-vol-example-01.html:18-25`: il `.form-group.form-group-abs.has-error` porta l'icona
+**dentro la label** (l'`<img> input-state-error.svg` prima del testo «Errore - Cognome») e
+**niente in coda all'input**. In Figma `has-trailing-icon` era `true` su tutte e quattro le
+bande, e disegnava `062a-my-location-m` — che è il **default della property `Icon Type`**.
+Spento: scatola **92 invariata** su tutte e quattro.
+
+### 2. Il campo Telefono aveva la label dentro invece che sopra
+
+Il kit ha **due** pattern di campo, e questo li usa tutti e due nella stessa pagina:
+
+| markup | resa | variante Figma |
+|---|---|---|
+| `form-group form-group-abs` + `label.control-label` | label flottante, a riposo **dentro** il campo | `content=none` |
+| `form-group form-group-abs` + `label.control-label.**stable**` | label **sopra**, il campo resta libero | `content=placeholder` |
+
+Il Telefono è il secondo (`forms-vol-example-01.html`, `<label for="1005" class="control-label
+stable">`) e in più ha un `.input-group-addon` con **+39**. In Figma era `content=none`, quindi
+rendeva **«+39  Telefono»** sulla stessa riga dentro il campo. Portato a `content=placeholder`
+col `placeholder` **vuoto** — che è ciò che il kit ha (`value=""`, `placeholder=""`): la label
+torna sopra e nel campo resta il solo addon. Scatola **112 invariata** su tutte e quattro.
+
+> **`label-container` è `FIXED 28`, quindi accendere o spegnere la label non muove niente** —
+> la nota del 19/08, ed è la ragione per cui il difetto è sopravvissuto a ogni cancello
+> numerico. E `setProperties` va scritto **una property per chiamata**: la variante prima, il
+> placeholder dopo, altrimenti il cambio di variante azzera le property di testo.
+
+### 3. I due padding del wrapper della lista consigli erano SCAMBIATI
+
+Il difetto che valeva il grosso del diff. La `ul.list-icon` del kit ha
+`margin: 8px 0 16px`; in Figma il wrapper `row > col-sm-12 (box-editable-area)` — che è il
+portatore convenzionale di quei margini, perché non dipinge — aveva **`paddingTop: 16` e
+`paddingBottom: 8`**.
+
+> **Due errori che si annullano, e la firma è che il totale torna.** `16 + 8` e `8 + 16`
+> fanno 24 in entrambi i casi: l'altezza della pagina era esatta al pixel e il wrapper aveva
+> l'altezza giusta — **il blocco intero stava 8px più in basso**. Nessuna misura di altezza
+> poteva vederlo.
+
+> **Lo strumento che l'ha nominato è lo scostamento, non l'occhio.** Le tre regioni più calde
+> a xs minimizzavano tutte a `dy=+4` **col raggio della ricerca esaurito**: allargando a 14 il
+> minimo è **`dy=+8` esatto su tutte e tre**, con diff che crolla da 25÷31 a 6,7÷8,9. Poi una
+> scansione della `y` lungo la pagina ha dato il perimetro della banda spostata — allineata
+> fino a 1670, spostata di 8 da 1680, riallineata da 2080 — cioè esattamente la lista, e il
+> `btn-container` sotto già al posto giusto (2093,2 su tutti e due i lati).
+
+Dopo: **`dy=0` su tutte e quattro le bande** in ogni sonda lungo la pagina, e xs da 15,87 a
+12,37 %.
+
+### Guardie di forma
+
+Kit: **1 `<img>` e 3 blocchi `main > .content` costanti** alle quattro bande. Figma: **0
+immagini e 5 blocchi costanti**. Le due popolazioni non sono confrontabili in assoluto (la
+sola immagine del kit è il marchio «Crescere sostenibili» del piede, che in Figma è il
+rettangolo grigio **deliberato**); a contare è che nessuno dei due varii, e nessuno dei due
+varia.
+
+### Residui dichiarati
+
+Il diff residuo è antialiasing su una pagina stretta e densa di testo: tutte le regioni in
+testa minimizzano a `dx/dy` fra −1 e +1 con diff 6÷13, tranne quella del marchio del piede,
+dove nessuno scostamento aiuta — ed è il grigio deliberato.
