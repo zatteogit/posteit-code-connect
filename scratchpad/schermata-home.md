@@ -608,3 +608,169 @@ kit. Nient'altro si è mosso: il totale delle 200 altezze passa da 557.250,8827 
 > clampata.** A xs e sm il ritaglio c'era; a md e lg no, e l'asset ci metteva la propria
 > altezza naturale. Un difetto che risparmia esattamente le bande dove un clamp morde non è
 > un valore sbagliato: è un clamp che manca.
+
+## `home` lg, +40: il meccanismo del mosaic è `panel + 26`, e nessuno l'aveva letto (28/08)
+
+Scomposizione blocco per blocco, kit contro Figma, alle due bande larghe: **a md tutti e nove
+i blocchi combaciano alla cifra**; a lg ne diverge **uno solo**, `content-main (In primo
+piano)`, di **+40**. Dentro il blocco, `padding-top` (45), intestazione (42), lo stacco
+intestazione⇄riga (32) e il `padding-bottom` (41) sono esatti: a divergere è la sola riga
+mosaic, **472 contro 432**.
+
+### Il meccanismo del kit, che è due funzioni e non un numero
+
+`start-script.js:32` → `equalizeCycle('.equalize-mosaic-wrap', '.mosaic-wrap', mosaicPictureHeight)`:
+
+1. **`doEqualize` pareggia i TRE `.mosaic-wrap`** — cioè il `panel-wrap` della card grande e i
+   due `panel-wrap-right` delle card affiancate — scrivendo `min-height` pari al massimo delle
+   altezze naturali;
+2. **`mosaicPictureHeight()`** (`utilita.js:371-379`) scrive poi sulla `.mosaic-picture-wrap`
+   un `min-height` = **`.mosaic-wrap` + 26**.
+
+Da cui l'aritmetica di tutta la riga, con `P` = il pannello equalizzato:
+
+| | formula | lg (P=190) | md (P=210) |
+|---|---|---|---|
+| `.mosaic-picture-wrap` | `P + 26` | 216 | 236 |
+| card grande | `2 + (P+26) + P` = `2P + 28` | 408 | 448 |
+| card affiancata | `2 + P` | 192 | 212 |
+| colonna 1 | card + 24 = `2P + 52` | 432 | 472 |
+| colonna 2 | `2(P+2) + 24 + 24` = `2P + 52` | 432 | 472 |
+
+> **Il 26 non è una misura: è il numero che rende le due colonne uguali.** `2P+28+24` e
+> `2(P+2)+48` coincidono per ogni `P` solo se lo scarto è `2·2 + 24 − 2 = 26`. Chi lo legge
+> come un'altezza cerca nel CSS un valore che non c'è; chi lo legge come un vincolo capisce
+> perché la riga chiude sempre.
+
+`P` è **il massimo dei tre naturali**, e i tre naturali non sono uguali: a **md** comanda la
+card grande (24+30+8+**80**+44+24 = 210, il suo `<p>` è `line-clamp-3` e in una colonna da 458
+va su tre righe), le due affiancate ne chiedono 186; a **lg** la colonna è 558, il testo sta su
+due righe in tutte e tre, e i tre naturali valgono **190** identici. Misurato dal DOM su
+`home` a 1024 e 1334.
+
+### Il difetto: a lg il driver è invertito
+
+A md il modello Figma è quello giusto — colonna 1 `HUG` sulla card grande, colonna 2 `FILL` —
+e infatti md è esatta. A lg le stesse due colonne sono **tutte e due `FILL`**, e a comandare
+resta il **210 congelato** nel `wrap` delle due card affiancate: `212 + 24 + 212 + 24 = 472`,
+cioè il numero di md. La colonna della card grande si adegua e la sua card passa da 408 a 448
+per `FILL`, pur avendo **già dentro i valori giusti** (picture 216, pannello 190 in `HUG`).
+
+> **Un `FIXED` copiato dalla banda accanto è l'alibi perfetto due volte**: a md porta il numero
+> giusto (è il valore equalizzato), a lg porta il numero di md — e siccome è lui a *guidare*,
+> la banda sbagliata trascina con sé anche i nodi che erano corretti. La firma è che il nodo
+> con i valori giusti (la card grande) è quello che si muove.
+
+### La correzione: nessun numero, solo i modi di sizing
+
+| | prima (lg) | dopo (lg) | kit |
+|---|---|---|---|
+| colonna 1 (mosaic) | `FILL` | **`HUG`** — guida | 432 |
+| istanza `picture/mosaic` + `wrap` interno | `FILL` | **`HUG`** | card 408 |
+| colonna 2 (stretch) | `FILL` | `FILL` | 432 |
+| le due `picture/mosaic-stretch` + il loro `wrap` | `HUG` / `FIXED 210` | **`FILL`** | card 192 |
+
+Esito: riga **464** (32 di `paddingTop` + 432), colonne **432 · 432**, card **408 · 192 · 192**
+— il kit alla cifra. La stessa forma applicata a **md** è **zero pixel** (504 · 472 · 472,
+card 448 · 212 · 212 identiche prima e dopo): lì il 210 congelato *era* il valore equalizzato,
+quindi il difetto era di meccanismo e non di numero, e si vede solo cambiando banda.
+
+**Cancello**: 200 frame su 200, `ok: true` sulle quattro parti, **zero stantie e zero
+sbordi**; le parti 0·1·2 identiche alla cifra al baseline (167.922,6424 · 130.124,0096 ·
+129.016,3335) e la sola parte 3 mossa, da 128.567,4197 a **128.527,4197** — **−40 esatti**.
+Totale **555.590,4052**. `home` chiude a **Σ 0,06**: 6702,84 · 5236,54 · 5569,69 · **5138**
+contro 6702,80 · 5236,53 · 5569,69 · 5138.
+
+**Cancello visivo** sul blocco, a scala 1: il profilo delle transizioni a `x = 400` è
+**identico** nei due render (1321 · 1376 · 1442 · 1456 · 1484 · 1513 · **1537**, cioè anche il
+confine picture⇄pannello della card grande), e l'affiancamento non mostra nessuna differenza
+di contenuto. Diff a blocchi 8×8 di tutta la pagina: **5,86 %**, con le due regioni della
+banda mosaic che minimizzano a `dy=+1` (7,70 e 8,31) — rasterizzazione, non spostamento.
+
+> **Correzione a una mia voce di backlog: delle tre cause che elencava, due non esistevano.**
+> Diceva «`paddingTop` 32 dove il kit dà 24» e «un `paddingBottom` di 24 che il `.row-fix`
+> cancella». Misurati: il 32 **è** giusto — è `margin-bottom: 8` della `h2` più
+> `margin-top: 24` della `.row-space`, due margini adiacenti su lati opposti di un confine di
+> `.content-wrap`, che non collassano perché il primo è dentro una colonna che galleggia — e
+> il `paddingBottom` di coda vale 41, cioè `−24 (.row-fix) + 32 + 32 + 1`, anch'esso esatto.
+> La causa era **una sola**, e le altre due erano numeri letti senza il loro meccanismo. *È la
+> quinta volta che una voce ri-misurata prima di eseguirla cambia il conto delle cause.*
+
+## Il clamp che c'era su una variante su quattro (28/08)
+
+Trovato aprendo il giro sui puntini, e non è di quel giro: è una `line-clamp` mancante.
+
+**Fatto del kit, già misurato il 26/08 e scritto in questo stesso diario**:
+`.pattern/card/picture/mosaic` porta `.line-clamp-3`, cioè `max-height` **72 · 72 · 72 · 81**.
+In Figma il `maxHeight` stava su **`breakpoint=sm` e basta**. Su `home — xs` il `<p>` rendeva
+**96** (quattro righe invece di tre), quindi la card usciva **413 dove il kit dà 389** — e le
+altre due card della stessa pista, che il clamp ce l'hanno, stavano a 389.
+
+Messo il clamp sulle tre varianti mancanti: `home xs` da 413 a **389**, `sm`/`md`/`lg` ferme
+(a md il testo è già 72 e a lg 52, quindi il clamp è **inerte** sui consumatori di oggi).
+Cancello: quattro parti identiche alla cifra (**555 590,4052**), zero sbordi.
+
+> **Un clamp mancante non muove un pixel di pagina quando il contenitore è `FIXED` al valore
+> giusto: la card sborda e basta.** La pista era `FIXED 389` — il numero del kit — con dentro
+> 413, cioè l'alibi perfetto per l'ennesima volta in questo file. E il difetto non si vede
+> nemmeno guardando la card da sola: si vede confrontandola **con le sue due sorelle nella
+> stessa pista**, che sono 389.
+
+> **La mia stessa tabella del 26/08 conteneva i quattro numeri e nessuno li aveva messi nei
+> campi.** È il gemello di `hero-homepage` (le tre finestre strette misurate, scritte in
+> descrizione, e mai riportate nei morsetti): *una misura scritta in prosa e non messa in un
+> campo è una misura che il file non usa*. Ora i valori sono nella nota `[clamp]` del set, che
+> prima descriveva il meccanismo e taceva la rampa.
+
+> **E l'incoerenza fra fratelli aveva la maggioranza dalla parte del torto** — tre varianti
+> senza clamp contro una con. Il rilevatore apre il caso senza il kit; a dire chi ha ragione è
+> stato il kit, e stavolta era la minoranza.
+
+## La pista `slick-list`: tre convenzioni, e quella giusta è già nel file (28/08, misurata e non eseguita)
+
+Aperta dal giro sui puntini, misurata per intero, **non corretta**: il conto costi/benefici
+dice che è coerenza, non resa. Qui la misura, così il prossimo giro non la rifà.
+
+**Il kit** (`core.css:12694`, senza media query): `.slick-h-scroll .slick-list { margin: -8px -6px;
+padding: 8px 6px 15px 6px }` e `overflow: hidden`. Misurato dal DOM su `home` alle quattro
+larghezze: la **scatola** della pista è `container box + 12` (6 per lato) e la sua **area di
+contenuto è esattamente il container box**, cioè `contenuto + 24` — la prima card comincia al
+bordo sinistro del contenuto, perché la slide è `card + 24` di gutter. Quindi in Figma, dove le
+card stanno nella pista con `gap 24`:
+
+> **pista = card + 36 in larghezza (padding 18 per lato: 6 del vendor + 12 di mezzo gutter),
+> `+8` sopra e `+15` sotto, `clipsContent: true`, `x = −18`.**
+
+**Le tre convenzioni sulle 14 righe:**
+
+| gruppo | n | larghezza | x | padding | ritaglia |
+|---|---|---|---|---|---|
+| `index · MyPoste` — **corretta** | 4 | riga+36 | −18 | `8/18/15/18` | ✓ |
+| `home` sm·md·lg | 4 | riga | 0 | `8/0/15/0` | ✓ |
+| `brand` ×4 | 4 | riga+24 | −12 | `0/12/0/12` | 3 sì, 1 no |
+| `home` xs ×2 | 2 | riga | 0 | `0/0/0/0` | ✗ |
+
+**Tutte e quattro mettono la prima card nello stesso punto**: la differenza è solo *quanto
+margine di ritaglio* c'è attorno. E la correzione sarebbe a geometria invariata, con
+un'aritmetica che chiude da sola — portando la pista a `HUG` con `8/15`, il `paddingTop` della
+riga scende al `margin-top` della `.row-space` (16·16·24·24) e il `paddingBottom` a **24** su
+tutte e quattordici: le tre convenzioni collassano in una ricetta sola.
+
+⚠ **Perché non è stato fatto: su queste 14 righe non c'è nessuna ombra da proteggere.** Le card
+sono `.panel-cards-basic`, che il kit **esclude** dalla regola dell'ombra e che non dipinge; e
+`.slick-h-scroll .slick-list .slick-slide:not(.slick-active) .panel-cards { box-shadow: none }`
+toglie l'ombra anche alle altre. Censite: `news/default` **nessun effetto**, `picture/default`
+nessuno, e l'unico `picture/mosaic-stretch` con un `DROP_SHADOW` ce l'ha a **spread 0 e raggio
+0**. L'unica differenza di resa che resta è **quanti pixel della card successiva si vedono al
+margine destro** — 18 nel kit, 12 o 0 in Figma.
+
+⚠ **E resta un 8 non spiegato, che va chiuso prima di eseguire.** A xs la slide del kit è
+`card + 8` (422 contro 414 su Notizie, misurato a 360 · 375 · 600 · 767: **costante**), mentre
+da sm slide == card. Non è margine (le `.panel` hanno `margin: 0`), non è padding, non è
+discesa di riga (`float: left`): è un'altezza che **slick scrive inline** sulla slide e sulla
+colonna. Finché non ha una causa, la ricetta a xs non chiude — e su `content-main`, dove la
+slide è 389 come la card, non c'è.
+
+> **Prima di unificare un modello, chiedi che cosa il modello sbagliato sta perdendo.** Qui la
+> risposta è «qualche pixel di una card che non ha ombra», e cambia la priorità del lavoro. La
+> misura resta buona: costava un'ora e vale finché nessuno tocca le piste.

@@ -172,7 +172,7 @@ export default {
     : figma.code`<button type="button" class="${classes}" title="${label}">${
         iconCode ? figma.code`<span class="icon">${iconCode}</span>` : ''
       }${label}</button>`,
-  id: 'button-default-on-light',
+  id: 'button-default',
   metadata: {
     nestable: true,
     props: { size: sizeClass, type: typeClass, state: stateClass, element: isLink ? 'a' : 'button', focus: focusRing },

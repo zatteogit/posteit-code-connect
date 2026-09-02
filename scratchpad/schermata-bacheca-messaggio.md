@@ -244,3 +244,57 @@ alle quattro varianti `trim=true` e riscritta la descrizione.
 > `skipInvisibleInstanceChildren = false` e la mia guardia guardava la visibilità del
 > **nodo**, non quella **effettiva** (nodo più ogni antenato). Con la guardia giusta:
 > 2 · 2 · 2 · 2.
+
+## Il cancello visivo eseguito (28/08) — un difetto, e una lista di residui che si spiegano
+
+Σ era **0,05** dal giro precedente (+0,014 / +0,012 / +0,009 / +0,013: float); la schermata
+stava fra le aperte perché mancava il cancello **visivo**. Eseguito alle quattro bande.
+
+**Passo 0**: 55 radici aperte sul file, proiettate tutte — **nessuna cade su questa
+schermata**. Le nove recenti sono su `Asset`, `Card`, `Overlay` e sulle anteprime dell'header;
+le altre 46 sono ancore del 2024-25 su page di componenti.
+
+### Il difetto: il bottone del DEM era allineato a sinistra
+
+`bacheca-messaggio.shtml:156` — `<p class="btn-container btn-container-center my-3 clearfix">`.
+Misurato dal DOM, il `.btn` sta a **144,02 · 321,02 · 439,02 · 594,02**, cioè centrato a tutte
+e quattro le bande. In Figma i quattro contenitori erano `primaryAxisAlignItems: MIN` e il
+bottone stava a **29 · 49 · 67 · 122**, a filo sinistro.
+
+Corretto: `CENTER` sui quattro nodi → **144 · 321 · 439 · 594**, altezze invariate
+(2727,17 · 2085,59 · 2022,15 · 1987,20). Diff a blocchi 8×8
+**21,33 / 17,60 / 12,37 / 9,24 % → 20,53 / 16,96 / 11,63 / 8,58 %**.
+
+> **Il nome del nodo dichiarava l'ancora e il nodo non la seguiva.** Il frame si chiama già
+> `p.btn-container.btn-container-center.my-3 · padding 16 = 8 di my-3 + 8 di margine del .btn`
+> — cioè qualcuno aveva letto la classe, scritto la ragione del padding e non applicato
+> l'allineamento che quella stessa classe porta. È la firma già vista su `myposte-index`
+> («la posizione di questo comando è corretta?»), e nessun censimento sui valori la vede:
+> il nodo è internamente coerente.
+
+> **E l'occhio mi ha detto il contrario della misura.** Nell'affiancamento a xs il bottone
+> *sembrava* centrato in tutti e due; campionando l'inchiostro blu, il kit lo dà a **144..269**
+> e Figma a **29..154**. In una striscia stretta un bottone a un terzo della larghezza si legge
+> come «più o meno al centro». *Il confronto visivo sceglie dove misurare, mai il verdetto.*
+
+**Censimento**: `btn-container-center` / `mode-center` con `layoutMode HORIZONTAL` e
+allineamento diverso da `CENTER`, su tutti i 200 frame → **zero residui**. I quattro erano
+tutta la classe.
+
+### I residui, e perché restano
+
+| | dove | causa |
+|---|---|---|
+| il blocco legale in corsivo | ~500px a xs, ~200 a lg | **antialiasing**: il kit è sub-pixel (frange colorate), Figma in scala di grigi. A 4× le due rese sono identiche per forma e posizione; il diff è alto perché il corsivo è tutto diagonali. Righe di base identiche (1484 · 1508 · 1532 · 1556 …) |
+| il badge «Crescere sostenibili» | piede, tutte le bande | grigio **deliberato** (decisione dell'utente, 26/08) |
+| il breadcrumb | testata | avanzamento sub-pixel: i token misurano uguale (My Poste 62, Bacheca 57, Messaggio 71) e i **gap** differiscono di 1px, cumulando 2. A xs c'è anche l'ellissi del `trim=dots`, più stretta in Figma (residuo già dichiarato: due build di Inter) |
+| il segnaposto `fakeimg.pl` | y 455..553 a xs | **identico**: `#DDDDDD` in tutti e due — è la tinta del nostro generatore locale, non di fakeimg |
+
+**Guardie di forma**: blocchi `main > .content` **2 costanti** su tutte e quattro le bande in
+entrambi i lati; immagini **9 costanti** nel kit e **2 costanti** in Figma — il conteggio
+assoluto non è confrontabile (le `ico-*.png` sono `<img>` di qua e istanze vettoriali di là),
+la **costanza** sì.
+
+**Cancello**: 200 frame, `ok: true` sulle quattro parti, zero sbordi e zero stantie, somme
+identiche alla cifra (167 922,6424 · 130 124,0096 · 129 016,3335 · 128 527,4197 =
+**555 590,4052**).

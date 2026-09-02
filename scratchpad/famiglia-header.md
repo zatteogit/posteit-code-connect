@@ -186,9 +186,9 @@ arrivate ai template**, quasi tutte mie, delle ultime due settimane.
 | `link-default` | legge `Label Text`, la property si chiama **`Label`** | rifacimento della property di testo, 27/08 (utente) |
 | `link-default` | `State` non mappava `pressed` | — |
 | `link-default` | legge `Is Link`, **non piu' dichiarata** | idem 27/08 |
-| `button-default-on-light` | `getBoolean('Full Width At Xs')` su un **asse VARIANT** | 27/08, quando la BOOLEAN e' diventata variante |
-| `button-text-on-brand` (= `navbar/object`) | `State` mappava `pressed`, **morto** | ritiro dello stato vuoto, 26/08 |
-| `button-text-on-light` (= `button/text/on-intro`) | `State` mappava `disabled`, **morto** | — |
+| `button-default` | `getBoolean('Full Width At Xs')` su un **asse VARIANT** | 27/08, quando la BOOLEAN e' diventata variante |
+| `navbar-object` (= `navbar/object`) | `State` mappava `pressed`, **morto** | ritiro dello stato vuoto, 26/08 |
+| `button-text-on-intro` (= `button/text/on-intro`) | `State` mappava `disabled`, **morto** | — |
 | `atom-tab-tab-item` | `tab state` non mappava `hover` | costruito il 27/08 |
 | tre `// component=` | `button/default/on-light`, `button/icon/on-light`, `button/text/on-concept` | rinomine dei set |
 | `atom-carousel-servizio-sm-xs` | `// url=` puntava a una **VARIANTE** | — |

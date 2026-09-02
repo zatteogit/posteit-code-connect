@@ -102,6 +102,21 @@ markup rimasto di un pezzo ancora usato altrove — ma sono **il posto dove guar
 
 ### Difetti del kit da segnalare al team
 
+> **Questo è l'archivio delle segnalazioni al team HTML, ed è l'unico.** La regola di
+> smistamento è una sola: **un difetto del KIT sta qui; un buco della LIBRARY di icone e
+> illustrazioni sta in `SEGNALAZIONE-LIBRARY.md`.** Le due liste hanno destinatari diversi.
+> Ogni voce porta l'ancora (`file:riga`), la misura che la prova e, dove serve, il conto dei
+> consumatori — perché una segnalazione senza il numero non è azionabile e chi la riceve non
+> può verificarla.
+>
+> ⚠ **E un difetto scritto nel diario non è un difetto archiviato.** Il 28/08 il controllo
+> ha trovato **dodici** voci misurate nei giri di agosto che vivevano solo in prosa dentro
+> `CLAUDE.md` — dove si tramanda il metodo, non dove si estrae una lista — più una archiviata
+> nel file sbagliato. Recuperate come 15-26. Il passo che mancava costa una riga: **quando un
+> giro trova un difetto del kit, la voce si scrive QUI nello stesso giro**, e il diario ci
+> rimanda.
+
+
 1. **`pages/posteit/milano-cortina.shtml:49`** include
    `/includes-da/navigation/left-side-offcanvas.html`, che **non esiste** (esiste solo
    `left-side-offcanvas-sites.html`). SSI lo ignora in silenzio: include rotto in una
@@ -211,6 +226,102 @@ renderizzato su 50 pagine, non letti dal CSS.
     parte che sopravvive a ogni banda (la card più stretta è 390 > 334). È un refuso di due
     lettere in una linea guida di consegna, ma manda l'agenzia a comporre l'asset dal lato
     sbagliato — e chi verifica il codice contro il documento apre un conflitto che non esiste.
+
+---
+
+**Recuperati dai diari il 28/08.** Erano stati misurati nei giri di agosto e scritti
+**solo in prosa** dentro `CLAUDE.md`, cioè nel posto dove si tramanda il metodo e non in
+quello da cui si estrae una segnalazione. È lo stesso difetto che questo file censisce
+altrove: *un fatto vero che non sta nel campo giusto è un fatto che il sistema non usa.*
+
+15. **Le quattro funzioni che aprono i pannelli del menu sono COMMENTATE, e il loro
+    markup è vivo su 31 pagine.** `assets-da/core/js/utilita.js:496-559` tiene dentro
+    `/* */` `navSideMenu`, `menuPanelOpn`, `menuBack` e `menuReset`. Il CSS che anima i
+    pannelli è vivo (`.offcanvas-panel`, `translateX(±488px)` + `height: 0`, 0,5s,
+    `core.css:12443`) e il markup pure — `left-side-offcanvas-sites.html` è incluso da
+    **31 pagine**, e i tre `right-side-offcanvas*` da altre. Risultato: il livello 1 del
+    drawer («Business» e sorelle) **non si apre**, e il pulsante `back-side-panel` non
+    torna indietro. CSS e markup di produzione senza il comportamento che li governa.
+16. **Trentasette pagine hanno un bottone `aria-controls="drilldown-menu"` e l'elemento
+    esiste su UNA.** `includes-da/header/navbar-content-default.html` (35 pagine) e
+    `-landing.html` (2) emettono il bottone; `includes-da/navigation/drilldown-menu.html`
+    è incluso **solo da `pages/posteit/menu.shtml`**. Su 36 pagine su 37 l'attributo punta
+    a un id che nel documento non c'è: per uno screen reader è un riferimento rotto, e per
+    chi legge il markup è un menu che sembra esistere ovunque.
+17. **`#content-cart` esiste su una pagina sola ed è nascosto.**
+    `pages/posteit-area/form-generic/vol-01.shtml:29` — `<div class="content hide"
+    id="content-cart">`. La barra carrello ha un include proprio
+    (`includes-da/header/navbar-content-carrello.html`) e nessuna pagina la rende: da
+    decidere se è materiale vivo mai attivato o un residuo.
+18. **Refuso in una classe: `bordeer-sm-bottom-not`.**
+    `pages/posteit-area/private/myposte/bacheca.shtml:241`, sul primo `.panel-tile`. La
+    classe giusta è `border-sm-bottom-not`; così com'è non corrisponde a nessuna regola.
+    Si **misura**: a xs, md e lg il primo tile è 1px più basso del secondo (208/209,
+    102/103) e a **sm sono identici** (225/225), perché è l'unica banda in cui quella
+    classe non doveva fare niente. *Una regolarità che salta esattamente una banda ha una
+    causa, e qui è un refuso.*
+19. **`.gap-*` condivide la scala di `.m*`/`.p*` fino al passo 4 e diverge al 5.**
+    `.gap-5` vale **1rem** (`core.css:1713`) dove `.mt-5` vale **2rem** (`:1906`), e
+    `.gap-6` non esiste mentre `.mt-6` sì. Oggi è **inerte** — nelle 50 pagine si usa solo
+    `gap-3`, 26 volte — ma la sintassi promette una scala unica e la mantiene su cinque
+    passi su sei. *Una regolarità che regge su cinque casi su sei non è una regola: è
+    cinque casi*, ed è il tipo di trappola che morde il primo che scrive `gap-5`.
+20. **`spacer-xs-*` è un'intera famiglia di utility che nessun CSS definisce.**
+    `spacer-xs-top-40`, `-bottom-40`, `-right-20`, `-bottom-10`, `-bottom-20` compaiono nel
+    markup (`bacheca-messaggio.shtml:116`, `pills-light-description.html:36`,
+    `pills-light-genericform-list.html:18`) e **zero** volte in tutti i CSS del kit. Sul
+    `.DEM_contenuto` di `bacheca-messaggio` il padding reso è `0` a ogni banda. O manca il
+    foglio che le definisce, o sono il residuo di un sistema di spaziatura precedente.
+21. **`.text-evidence` e `.text-error` sono dichiarate e non usate.** `core.css:432` e
+    `:436` (`#df7400` e `#ba1b1b`, entrambe `!important`), **zero occorrenze** in tutto il
+    markup. Da tenere o da togliere, ma vanno decise: sono due colori di stato senza
+    consumatori, e `#ba1b1b` non compare in nessun altro punto della palette.
+22. **Due `transition` senza stato d'arrivo, sulla stessa famiglia.**
+    `.panel-cards { transition: all 0.25s }` (`core.css:9019`) e
+    `.panel-cards .picture-wrap { transition: all 0.25s }` (`:9094`): **`.panel-cards:hover`
+    e `.picture-wrap:hover` non esistono in nessun foglio del kit**. Non animano niente, e
+    intanto dichiarano che la card ha un comportamento al passaggio del mouse — che è ciò
+    che ha portato a cercarlo in Figma. Gemelle del difetto 3 (*un handler senza bersaglio*)
+    e del difetto 11 (`prefers-reduced-motion` che non spegne niente): il kit accumula
+    dichiarazioni di movimento che nessuno esercita.
+23. **`.panel-cards-picture-stretch` e `.keybtn-extralarge` sono CSS morto** — 32 e 15
+    regole, su quattro bande ciascuna, e **zero occorrenze nel markup**. La resa dello
+    «stretch» la fanno `.panel-cards-picture` più uno dei quattro `mode-{xs,sm,md,lg}-stretch`;
+    la `.keybtn` grande la fa `.keybtn-large`. ⚠ Da segnalare anche perché la prima **era
+    l'ancora dichiarata** di due famiglie Figma: chi verifica il modello contro quella regola
+    misura qualcosa che nessuna pagina rende.
+24. **`includes-da/object/pills-light-login.html` ha un `<img>` con DUE attributi `class` e
+    non è incluso da nessuna pagina.** Riga 74: `class="img-responsive center" src="…"
+    class="mt-4 mb-4 center-block"`. Il parser tiene il primo e butta il secondo, quindi i
+    margini dichiarati non si applicano; e siccome l'include è morto, il difetto non si vede
+    mai. Due cose da decidere insieme: se l'include serve, e come deve rendere.
+25. **Il claim del badge «Crescere sostenibili» cambia con la densità.**
+    `crescere-sostenibili.png` (1x, 152×49) dice **«Per un 2030 a zero emissioni»**,
+    `crescere-sostenibili@2x.png` (303×97) dice **«Per un 2030 carbon neutral»**: a densità 2
+    il kit serve una versione **vecchia** del marchio. ⚠ Il badge è **deprecato per decisione
+    del design** e in Figma resta volutamente censurato — quindi la segnalazione è al kit,
+    non alla library. Dettaglio in `SEGNALAZIONE-LIBRARY.md §2`.
+26. **`.box-messages` inverte l'etichetta di `.btn-primary` in hover — blu su blu.**
+    `.box-messages-large.box-messages a:hover` ha specificità (0,3,1) e batte
+    `.btn-primary:hover { color: #fff }` (0,2,0): il bottone rende **`#0047BB` su `#4270E4`**,
+    contrasto ≈ 1,7:1, con l'icona che resta bianca perché la regola sull'svg non viene
+    toccata. La correzione appartiene al kit — `a:not(.btn):hover`, come già fa
+    `.panel-cards .cards-content a:not(.btn)` a `core.css:160`. Misure e tabella in
+    `SEGNALAZIONE-LIBRARY.md §14`, dove era stato archiviato per errore: è un difetto del
+    **kit**, non un buco della library.
+
+27. **Un'icona senza classe di colore rende al NERO DI DEFAULT del browser.** `.icon svg`
+    (`core.css:7806`) dichiara solo `height` e `width`; il colore lo danno i modificatori
+    (`.icon-black` → `#1a1c1e` a `:7886`, `.icon-blue`, e le regole dei bottoni). Dove non ce
+    n'è nessuno il glifo cade sul `fill` iniziale dell'UA, cioè **`#000000`** — un valore che
+    in tutto `core.css` compare **una volta sola**, e non come colore d'inchiostro. Misurato
+    dal DOM su `appuntamenti-home` a 414 e 1334: i **quattro `button.close`** dei drawer
+    (`left-side-offcanvas-sites`, `right-side-offcanvas`, `-profilo`, `-bacheca`, quindi su
+    quasi tutte le 50 pagine) rendono `rgb(0, 0, 0)` a entrambe le larghezze. Non è un difetto
+    di resa vistoso — il nero puro e il `#1A1C1E` si distinguono a fatica — ma è l'unico
+    inchiostro del kit che nessuno ha scelto, e chi lo porta in un design system ci mette un
+    colore fuori palette. ⚠ Il conto è dei soli `button.close`: il censimento di **tutte** le
+    `.icon` senza modificatore non è stato fatto.
 
 ## 3. Figma, in numeri
 

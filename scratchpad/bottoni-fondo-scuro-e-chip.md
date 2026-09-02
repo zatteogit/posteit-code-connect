@@ -113,7 +113,7 @@ JS, e nessuno le aveva scritte.
 Il rename `button/default/on-light` → `button/default` e `button/icon/on-light` →
 `button/icon`. Rinominare un set **non cambia gli id**, quindi istanze e template Code Connect
 (che legano per `url=`) non se ne accorgono — ma restano **~20 file in `code-connect/`** col
-vecchio nome nel **percorso** (`button-default-on-light.figma.ts` …), e lasciarli farebbe
+vecchio nome nel **percorso** (`button-default.figma.ts` …), e lasciarli farebbe
 divergere i due vocabolari, che è il difetto che si sta correggendo. È una decisione di
 vocabolario del design system: proposta nel thread, non eseguita.
 

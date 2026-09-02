@@ -447,3 +447,85 @@ Corretto a `body/medium/regular` su tutte e 44 le bande.
   difetti erano **identici sulle 44 bande**. `menu` e `scheda-default` salgono di 8 (il
   paddingBottom del `btn-container`, che condividono): correzione giusta su pagine ancora
   lontane, come già visto altrove.
+
+---
+
+## Il cancello visivo (28/08) — due difetti di contenuto, zero pixel
+
+Σ era **0** dal giro sui numeri; `a01` restava `⬜` perché il gate visivo non era stato
+eseguito. Eseguito alle quattro bande: blocchi 8×8 **12,02 / 9,28 / 9,00 / 8,73 %**, e le
+**200 altezze identiche alla cifra** prima e dopo (167 922,6424 · 130 124,0096 ·
+129 016,3335 · 128 527,4197 = **555 590,4052**, `ok: true`, zero stantie e zero sbordi).
+
+**Passo 0**: 56 radici aperte sul file, proiettate — nessuna cade sui quattro frame di `a01`.
+
+### 1. L'etichetta della CTA, e la partizione che nessuno aveva censito
+
+Il kit dà all'hero di `a01` **«Spedisci online»**; Figma diceva «Acquista online». Non è una
+scelta editoriale libera: censite le 11 concept, **`Spedisci online` sta su a01, a02, a06 e
+b02**, `Acquista online` sulle altre sette. Corretta su `a01`, `a02` e `a06` (12 bande), e
+verificata su **44 frame su 44** col valore atteso per pagina.
+
+### 2. I tre link inline, e la pagina che aveva già ragione
+
+`pills-light-description-02.html` porta tre `<a href="#">` dentro il corpo —
+**«Poste Delivery Web»**, **«servizi Instant»**, **«Cerca Spedizioni»** — resi
+`rgb(0,71,187)`, `underline`, peso 400, stesso corpo del paragrafo. In Figma erano testo
+corrente su **nove pagine su undici**.
+
+Scritti come **intervalli** (`setRangeFills` col paint ri-legato a
+`color/interaction/default/label/enabled` + `setRangeTextDecoration`), 3 tocchi per banda ×
+40 frame.
+
+> **La seconda occorrenza di «Poste Delivery Web» NON è un link**, e la forma del ciclo lo
+> garantisce: `indexOf(fr)` senza continuazione tocca solo la prima. Nel kit la frase è
+> «grazie a **Poste Delivery Web** . Inoltre con i **servizi Instant** di Poste Delivery Web
+> puoi inviare», e il secondo è testo corrente. Un ciclo `while (i >= 0) i = indexOf(fr, i+1)`
+> avrebbe sottolineato anche quello — su 40 frame, senza muovere un pixel e senza fallire.
+
+> **Il modello non andava progettato: tre pagine su tredici lo avevano già.** `a03`, `gamma` e
+> `scheda-default` portavano i tre link col token giusto e la sottolineatura — e `gamma` e
+> `scheda-default` consumano un include **diverso** (`description-01`), che ha le stesse tre
+> frasi. *Prima di decidere come si modella una cosa, cerca chi la modella già bene: qui la
+> minoranza corretta era il contratto, e l'ha nominata l'incoerenza fra consumatori dello
+> stesso include.*
+
+> **Il conteggio dei consumatori si fa sul kit, e il grep sul solo `-02` ne perde tre.** Le
+> frasi stanno in **tre include diversi** (`pills-light-description{,-01,-02}.html`): fermarsi
+> al primo che si trova lascia fuori `gamma` e `scheda-default`, che nel frattempo sono
+> schermate **chiuse** — e una correzione parziale su una famiglia condivisa è indistinguibile
+> da una correzione sbagliata.
+
+⚠ **Aperta, e nominata dal censimento**: `a02` porta le tre frasi in Figma e nel kit **non ha
+nessuno dei tre include**. I due TEXT hanno `absoluteRenderBounds === null` — un antenato è
+spento — quindi non rendono e Σ 0 resta intatto: è materiale morto dentro un `main-pills`
+invisibile, non un difetto di resa. Va tolto nel giro di `a02`.
+
+### 3. Che cosa resta acceso, e perché non è un difetto
+
+Delle sedici regioni in testa al diff, **nessuna è contenuto**. Il confronto a scorrimento
+(`scostamento.py`, raggio 12) le divide in due sole classi: l'intestazione e le fasce alte
+minimizzano a **`(0,0)`** con diff 6,09; il corpo minimizza a **`dy=+1`** con la differenza
+che si dimezza (14,80 → 7,02; 12,44 → 4,82; 13,52 → 4,18). I bordi d'inchiostro delle quattro
+regioni di testo coincidono entro 1–2 px su tutti e due i lati, e i punti di andata a capo
+sono gli stessi.
+
+> **`a01` è quasi tutta prosa, e il diff a blocchi parte alto per costruzione**: il kit
+> antialiasa in **sub-pixel** (frange colorate), Figma in **scala di grigi**, e su un
+> paragrafo denso quella differenza è massima. *La percentuale dice dove guardare, non quanto
+> sei lontano.*
+
+### Guardie di forma
+
+| | kit | Figma |
+|---|---|---|
+| blocchi `main > .content` | **3 · 3 · 3 · 3** | 2 nominati + l'hero (`hero/intro`), **invariante** |
+| immagini | 8 · 8 · 8 · 8 | 4 · 4 · 4 · 4, **invariante** |
+
+Le altezze dei blocchi tornano col margine ripiegato: `content-main` **828 + 16 = 844** a xs
+e **672 + 32 = 704** a lg, terzo blocco 98 e 114 su entrambi i lati.
+
+> **Il predicato `^content` prende anche lo SLOT `Content`**, e con quello md e lg uscivano
+> 18 contro i 17 di xs e sm: un falso allarme che sembrava una varianza di forma. Il
+> discriminante è il confine — ci si ferma sul nome del blocco del kit, non su qualunque nodo
+> che cominci per «content».

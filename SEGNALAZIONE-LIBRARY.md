@@ -112,7 +112,8 @@ ora scritta nel **nome dei sei nodi** e nella **descrizione del set `Footer`**.
 > mancava «deprecato».
 
 ⚠ **Difetto del kit trovato di passaggio, da segnalare a chi possiede il kit e NON da
-modellare.** I due file dell'`srcset` portano **due claim diversi**:
+modellare** — archiviato dal 28/08 come voce **25** di `CENSIMENTO.md` §«Difetti del kit da
+segnalare al team», che è il posto da cui la lista si estrae. I due file dell'`srcset` portano **due claim diversi**:
 `crescere-sostenibili.png` (1x, 152×49) dice **«Per un 2030 a zero emissioni»**,
 `crescere-sostenibili@2x.png` (303×97) dice **«Per un 2030 carbon neutral»**. A densità 2
 il kit serve una versione **vecchia** del marchio. Trovato caricando l'@2x — la versione
@@ -309,8 +310,19 @@ COMPONENT sulla page `Asset`. Il numero resta per non rinumerare §10-§12.
 
 ## §10 — `ico-consulente`, il cerchio giallo che la library non ha (21/08)
 
+> **Aggiornata il 28/08 — la richiesta resta aperta, il segnaposto no.** L'asset è stato
+> aggiunto alla page `Asset` (terzo gradino della cascata) come COMPONENT **51×51** dipinto
+> con l'@2x del kit, e le quattro istanze di `appuntamenti-home` non montano più
+> l'equivalente di libreria. *Una copia nella page `Asset` rende la pagina leggibile, non fa
+> entrare l'asset nel design system*: il giorno in cui il `BG Color=Giallo` arriva, le
+> istanze tornano alla library.
+>
+> ⚠ E la misura scritta qui sotto era sbagliata: il kit rende **51×51**, non 56×56 — 102×102
+> è la scatola del file **@2x**, mentre l'`<img>` senza `width` prende la dimensione naturale
+> del file **1x**. Misurato dal DOM a 414 e 1334: identico alle due bande.
+
 `.pattern/card/appointment/consultant` (card «Con il tuo consulente» di `appuntamenti-home`)
-usa `ico-consulente.png` / `@2x`, **102×102**, reso a **56×56** dentro
+usa `ico-consulente.png` / `@2x`, **102×102**, reso a ~~56×56~~ **51×51** dentro
 `span.abs.abs-top.abs-right`.
 
 Il soggetto **c'è ed è esatto**: `Badge-80x80/Info/Consulente` sulla library illustrazioni è
@@ -430,6 +442,11 @@ l'asset nel design system.
 ## §14 — `.box-messages` inverte l'etichetta di `.btn-primary` in hover (28/08)
 
 **Difetto del kit, contestuale, da correggere lato HTML — non modellato in Figma.**
+
+⚠ **Sta nel file sbagliato, e resta qui solo perché le misure sono queste.** Questo file
+raccoglie i buchi della **library** di icone e illustrazioni; un difetto del **kit** va in
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team», dove dal 28/08 è archiviato come
+voce **26**.
 
 Dentro un `.box-messages` (`-large` o `-medium`) la regola
 

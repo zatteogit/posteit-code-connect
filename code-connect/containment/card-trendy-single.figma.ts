@@ -62,7 +62,7 @@ if (subject && subject.type === 'INSTANCE') {
 
 // "panel-cards-clear" è una classe fissa dei tre esempi trendy del kit
 // (nessuna property Figma la pilota): la manteniamo come classe di base,
-// come già fatto per le classi fisse di link-default/button-text-on-white.
+// come già fatto per le classi fisse di link-default/button-text-default.
 const classes = ['panel', 'panel-cards', 'panel-cards-trendy', themeClass, 'panel-cards-clear']
   .filter(Boolean)
   .join(' ')

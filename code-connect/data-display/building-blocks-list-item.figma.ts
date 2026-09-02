@@ -130,7 +130,7 @@ if (iconSwap && iconSwap.type === 'INSTANCE') {
 // viene rinominato (in Figma si chiama "Scarica"). `findConnectedInstance`
 // torna un ErrorHandle truthy in caso di fallimento, non `null`: per questo il
 // controllo è su `type === 'INSTANCE'` e non sulla sola verità del valore.
-const button = instance.findConnectedInstance('button-default-on-light')
+const button = instance.findConnectedInstance('button-default')
 let buttonCode
 if (button && button.type === 'INSTANCE') {
   buttonCode = button.executeTemplate().example

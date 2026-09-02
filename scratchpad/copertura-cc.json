@@ -1,75 +1,140 @@
 {
  "_nota": "Copertura Code Connect prodotta da tools/copertura_cc.mjs. «scopertiProduttivi» = componenti vivi senza template fuori dalle pagine di archivio; «scopertiArchivio» = componenti non mappati conservati solo in pagine il cui nome inizia con punto, archive, archivio o backup; «orfani» = template che puntano a un nodo che non e' piu' un componente vivo sul fileKey. Fotografia: se qualcuno sta disegnando nel file, va riletta.",
  "fileKey": "h5vaYJomRGgEPKXR1LsfYu",
- "quando": "2026-08-28T05:50:50.736Z",
- "pagine": 18,
- "vivi": 237,
+ "quando": "2026-08-28T21:36:36.132Z",
+ "pagine": 19,
+ "vivi": 241,
  "citati": 232,
- "coperturaProduttivaCompleta": true,
+ "coperturaProduttivaCompleta": false,
  "scoperti": [
   {
-   "id": "13118:118748",
-   "name": ".assets/ico-generic-placeholder",
+   "id": "11315:454",
+   "name": "offcanvas/default",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118122",
-   "name": ".assets/ico-generic-chiamaci",
+   "id": "17323:1630",
+   "name": ".building-blocks/offcanvas/assistenza-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118123",
-   "name": ".assets/ico-generic-chatta",
+   "id": "17337:2631",
+   "name": ".building-blocks/offcanvas/bacheca-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118124",
-   "name": ".assets/ico-generic-scrivici",
+   "id": "17341:2698",
+   "name": ".building-blocks/offcanvas/profilo-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118125",
-   "name": ".assets/ico-generic-vieniinposte",
+   "id": "17343:115630",
+   "name": ".building-blocks/offcanvas/sites-panel-0",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
+  },
+  {
+   "id": "17308:130094",
+   "name": "logo-tg-poste",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17464:46",
+   "name": "cart-promo",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17501:46",
+   "name": "ico-consulente",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17311:91",
+   "name": ".atom/floating-tgposte",
+   "type": "COMPONENT",
+   "page": "Extra"
+  },
+  {
+   "id": "17312:72",
+   "name": ".atom/cookie-banner",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   }
  ],
- "scopertiProduttivi": [],
- "scopertiArchivio": [
+ "scopertiProduttivi": [
   {
-   "id": "13118:118748",
-   "name": ".assets/ico-generic-placeholder",
+   "id": "11315:454",
+   "name": "offcanvas/default",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118122",
-   "name": ".assets/ico-generic-chiamaci",
+   "id": "17323:1630",
+   "name": ".building-blocks/offcanvas/assistenza-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118123",
-   "name": ".assets/ico-generic-chatta",
+   "id": "17337:2631",
+   "name": ".building-blocks/offcanvas/bacheca-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118124",
-   "name": ".assets/ico-generic-scrivici",
+   "id": "17341:2698",
+   "name": ".building-blocks/offcanvas/profilo-content",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
   },
   {
-   "id": "13120:118125",
-   "name": ".assets/ico-generic-vieniinposte",
+   "id": "17343:115630",
+   "name": ".building-blocks/offcanvas/sites-panel-0",
    "type": "COMPONENT",
-   "page": ".backup"
+   "page": "Navigation"
+  },
+  {
+   "id": "17308:130094",
+   "name": "logo-tg-poste",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17464:46",
+   "name": "cart-promo",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17501:46",
+   "name": "ico-consulente",
+   "type": "COMPONENT",
+   "page": "Asset"
+  },
+  {
+   "id": "17311:91",
+   "name": ".atom/floating-tgposte",
+   "type": "COMPONENT",
+   "page": "Extra"
+  },
+  {
+   "id": "17312:72",
+   "name": ".atom/cookie-banner",
+   "type": "COMPONENT_SET",
+   "page": "Extra"
   }
  ],
- "orfani": []
+ "scopertiArchivio": [],
+ "orfani": [
+  {
+   "id": "11315:81023",
+   "file": "code-connect/navigation/offcanvas-default.figma.ts"
+  }
+ ]
 }
