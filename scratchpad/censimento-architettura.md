@@ -860,3 +860,110 @@ fila unica a y=0, zero sovrapposizioni.
 ⚠ **Le sezioni non si trovano piu' per nome**: chi le cerca in uno script usa il TEXT dentro
 `Title`. I cartigli invece hanno nomi propri (`blocco — …`) e i censimenti sul tier non sono
 toccati.
+
+## §22 — I nomi piatti su tutto, e i cartigli riallineati (02/09)
+
+Il §21 aveva chiuso la forma del contenitore; restava il **nome** di cio' che ci sta
+dentro. Applicata a tutte e dieci le page la convenzione che Card gia' portava: le
+slash diventano trattini, perche' il livello nell'albero lo danno **page e frame**, e
+il nome dev'essere autoportante.
+
+**149 famiglie rinominate.** Il punto resta il primo carattere degli atom (e' il
+predicato di pubblicazione, non una convenzione grafica) e `building-block-` resta il
+marcatore di tier — quindi la tabella dei tier in `CLAUDE.md` dice ora
+«`building-block-` in testa».
+
+Tre nomi ripetevano la propria famiglia e si sono accorciati — `text-field/text-field`
+→ `text-field`, `text-area/text-area` → `text-area`, `tab/tab` → `tab`. E **nove
+portavano `-base`**: con il livello dato dal frame, il caso base non ha bisogno di un
+marcatore (`card-picture-base` → `card-picture`, `offcanvas-base` → `offcanvas`).
+
+> **La verifica di una rinomina di massa non e' contare i rinominati: e' il join fra
+> i due lati.** 256 bersagli locali dei template Code Connect contro i nomi vivi in
+> Figma, id per id: **zero drift**. I quattro `!null` sono i template orfani
+> `carousel/h-scroll/*`, gia' noti da prima. Un conteggio che torna (149 rinomine,
+> 149 campi `// component=` aggiornati) e' un indizio, non una prova: due errori
+> simmetrici lo lasciano intatto.
+
+### I cartigli: da 97 a 108, e una firma sola
+
+L'aggregazione dei cartigli era per **tronco** (`card-bg`, `.media-trendy`), e col
+nome piatto il tronco non e' piu' il nome di niente. Criterio nuovo, e sta in una riga
+perche' dev'essere applicabile senza giudizio:
+
+> **Un cartiglio tiene insieme piu' famiglie solo quando il suo titolo e' il nome di
+> UNA di esse.** `card-default` + `card-default-icon` stanno insieme, perche' la
+> seconda e' un modificatore della prima; `card-bg-default` e `card-bg-config-01` no,
+> perche' `card-bg` non esiste.
+
+Otto cartigli divisi, **+12** (97 → 108, il nono — `.content-pattern` — resta unito
+perche' il suo nome fa da tronco a `.content-pattern-reverse`). Lo split e' stato
+meccanico perche' **il corpo aveva gia' un sotto-frame per famiglia**: si clona il
+blocco e si tiene un sotto-frame per copia.
+
+E i titoli: **zero titoli che non siano il nome di una famiglia contenuta**, verificato
+con un predicato che non chiede il kit — `f.includes(t.characters)`.
+
+> **Il titolo non si traduce.** La titolazione dei frame di Card diceva «Card
+> appuntamento», «Card con fondo», «Card in evidenza»: parole che nel file non esistono.
+> Ora e' `«page» «frame»` — **Card Appointment**, Card BG, Card Trendy — cioe' le stesse
+> parole che si leggono nel pannello Assets. La descrizione resta in italiano: e' prosa,
+> non un indirizzo.
+
+### L'uniformita', e le due differenze che c'erano davvero
+
+Firma grossolana su 108 cartigli: prima **9 gruppi**, ora **4**, e i quattro
+differiscono *solo per il tier della pill*. Le differenze erano due:
+
+1. **22 cartigli senza stili di testo** (Data display e Feedback): geometria identica,
+   `.documentation/block-title` e `.documentation/tag-bold` mai applicati.
+2. **15 cartigli di vecchia generazione su Section**: `testata/filo/corpo` diretti,
+   senza i due wrapper. Ricostruiti clonando la ricetta da un modello — e la
+   ricostruzione e' uscita **neutra**: 14 blocchi su 15 alla stessa identica misura di
+   prima.
+
+> ⚠ **`—` nel censimento voleva dire «non misurato», non «assente».** La prima firma
+> leggeva lo stile del titolo passando dal wrapper, che sui vecchi era `null`: quei 15
+> risultavano «senza stile» e lo stile ce l'avevano. Un valore mancante e un valore non
+> letto vanno scritti diversi, altrimenti il censimento ordina un lavoro che non esiste.
+
+> ⚠ **Il predicato per nome ha mancato 14 cartigli di Feedback perche' il loro wrapper
+> si chiama `" "` invece di `Frame 1`.** Non ha fallito: ha risposto «niente TEXT in
+> testata» su tutti e quattordici. Il finder che regge non cerca il wrapper per nome,
+> cerca **il figlio che contiene la testata**.
+
+### La colonna della descrizione, e il FILL che schiaccia
+
+I 15 vecchi e `button — on dark` non avevano proprio la colonna della descrizione: e'
+stata costruita con la ricetta del modello — `corpo` HORIZONTAL gap 24, `col` del
+contenuto, `col` FISSA a 380 con dentro `desc` e il TEXT su `.documentation/body`.
+
+> ⚠ **In un blocco che HUGGA, la colonna del contenuto va HUG, non FILL.** Messa a FILL,
+> `abstract-search` e' uscita con la colonna a 1119 e dentro 1258 di contenuto: 139px
+> ritagliati, con l'altezza invariata e nessun errore. La prova controllata su un solo
+> blocco e' costata una chiamata e ha evitato di ritagliare quindici cartigli.
+
+> ⚠ **E un figlio `FILL` in VERTICALE dentro un genitore che ora hugga collassa allo
+> stesso modo.** `button — on dark` e' passato da 880 a 258 di altezza: il contenuto
+> aveva `layoutSizingVertical: FILL` ereditato da quando il genitore aveva un'altezza
+> propria. Rimesso a HUG, il blocco e' tornato **alla misura esatta di prima**.
+
+**98 descrizioni scritte** (su 108: le altre dieci erano gia' scritte), in linguaggio di
+design invece che di codice — che cos'e' il componente e quando si usa, non la classe e
+la riga di `core.css`. L'ancora resta dov'e' verificabile: nella descrizione della
+famiglia.
+
+### Igiene
+
+Quattro sezioni sbordavano dopo l'allargamento (`Abstract` di 1247px) e sono state
+rifilate al margine della propria page. Poi **dieci page riportate a fila unica, y=0,
+gutter 76** — che era la convenzione di Action, Card e Containment e ora e' di tutte;
+prima Data display stava a 171, Feedback a 124, quattro page a 200 e Section aveva
+sovrapposizioni. `Navigation` resta fuori: ha quattro nodi sciolti e sezioni su due
+righe, ed e' un giro suo.
+
+Cancello: **204 altezze identiche alla cifra** — 168 658,6424 · 131 318,0096 ·
+130 040,3335 · 129 861,4197 = **559 878,4052**, zero stantie e zero sbordi. Le page di
+libreria non entrano nella base, ma la rinomina tocca i **main** che le 204 bande
+istanziano: che non si muova un pixel e' esattamente cio' che prova che una rinomina
+e' una rinomina.
