@@ -1012,3 +1012,88 @@ block, 52 atom**.
 
 Cancello: **204 altezze identiche alla cifra** (559 878,4052), zero stantie e zero sbordi,
 zero nodi sciolti su undici page, fila unica con gutter 76.
+
+## §24 — I 66 cartigli sepolti, e il main che prendeva la misura dal cartiglio (02/09)
+
+I commenti recenti dell'utente — `collocare` ×6, `riordinare` ×4, `fix`/`fixare` ×5,
+«è nella page giusta?», «questo va qui?», «sborda» — avevano **una causa sola**: la
+convenzione nuova mette i cartigli come figli diretti del frame di famiglia, e **66 su
+207 erano sepolti dentro wrapper di vecchia generazione**, fino a **sette livelli**
+(`Input > Toggles > toggles > Container > Main Container > Main Container > Form
+Controls Container > cartiglio`). Nel pannello assets un componente là sotto non si
+trova; sulla tela l'ordine è arbitrario.
+
+Fatto, in cinque passi verificabili: appiattimento dei wrapper **anonimi** (tenendo
+quelli che *nominano* un raggruppamento — `colonna — …`, `riga — …`), rimozione dei
+gusci ormai vuoti, riordino per tier (**componente → building block → atom**, stabile
+dentro il tier), uniformazione delle larghezze, rifilatura delle file. Esito: **190
+cartigli diretti su 207**, **36 famiglie conformi all'ordine, zero fuori ordine, zero
+sbordi, zero fuori fila**; i 17 che restano annidati stanno nella riga **dichiarata**
+di `Section/Abstract`.
+
+> **Un raggruppatore si tiene se il suo nome dice perché esiste, si scioglie se no.**
+> Il predicato non è la profondità né il tipo: è se il nome porta informazione.
+> `Container`, `Main Container`, `Frame 690721`, `frame ▸ frame` non ne portano;
+> `colonna — COMPONENTE · abstract/*` e `01 · Public components` sì. Sciogliendo i
+> primi si guadagna il pannello assets; sciogliendo i secondi si perde una scelta di
+> presentazione — ed è successo: appiattendo la riga di `Abstract` la famiglia è
+> passata da 19 370 a **31 634** di altezza, perché i cinque gruppi affiancati sono
+> finiti in colonna. Ripristinata la riga, e rinominata con la ragione dentro.
+
+> ⚠ **Le corsie di `Data display/Lists` erano CARTIGLI DI VECCHIA GENERAZIONE, non
+> raggruppatori.** `Tier — Public components` ha la struttura di un cartiglio
+> (`Frame 1` / testata / pill / `Frame 2` / corpo) con la descrizione segnaposto
+> «Descrizione componente.» e il nome vecchio (`List/default`): un doppione del
+> cartiglio nuovo che stava dentro. Rimosse. *Un nodo che ha la struttura di un
+> cartiglio e non il suo nome è un cartiglio, e va confrontato col nuovo prima di
+> essere trattato come contenitore.*
+
+### Il difetto di fondo: 60 main prendevano la larghezza dal cartiglio
+
+Uniformando le larghezze delle famiglie, **`form-privacy — sm` è calata di 24**. La
+catena, che vale oltre il caso: **60 componenti main erano `FILL` dentro la colonna del
+cartiglio**, quindi la loro larghezza *era* quella della famiglia; cambiandola è
+cambiata la misura del componente, e con lei l'andata a capo dei suoi testi.
+
+> **Il cartiglio documenta il componente, non lo dimensiona.** Un main FILL rende la
+> misura di un pezzo del design system dipendente da una scelta di impaginazione della
+> documentazione — e nessun censimento la vede, perché il main è internamente coerente
+> a ogni larghezza. Congelati tutti e 60 a `FIXED` sulla larghezza che avevano, l'intera
+> uniformazione è passata a **cancello invariato**: è la prova che il legame era il
+> difetto, non il valore.
+
+> **E il ripristino della larghezza non ha ripristinato la pagina.** Rimesse le famiglie
+> ai valori di partenza, `form-privacy` restava a 2275: perché il TEXT dell'istanza
+> aveva un **override di `layoutGrow` senza override di `width`** — segue il main, e il
+> main era tornato a 690 dando al TEXT 623 invece dei 603 che l'istanza avrebbe
+> calcolato da sé. *Un override parziale è peggio di un override intero: la proprietà
+> che manca continua a seguire il main, e il nodo diventa una miscela di due contesti.*
+
+> **La causa vera era un piano più su, e l'ha nominata il kit.** Il `box-body` di tre
+> istanze era `HUG` dove main e altre bande dicono `FILL`: il testo non andava mai a
+> capo. Corretto, `form-privacy` è tornata a **2299 con i box-rack a 86/62/62 — il kit
+> alla cifra** — e il modello è ora onesto. *Un difetto preesistente e mascherato si
+> scopre quando qualcosa lo perturba: il giro che lo fa emergere non l'ha introdotto.*
+
+### Due difetti veri trovati dai commenti
+
+- **`social-bar`: due icone su quattro capovolte** (`rotation = -180` su `linkedin` e
+  `mail`), non una come diceva il pin. Raddrizzate a posa assoluta invariata (4536,509
+  e 4574,509 prima e dopo), e le quattro tornano allineate a `y=10` con passo 38.
+  *Quando un rilievo nomina un difetto su un caso, misura la stessa proprietà su tutti
+  i fratelli: il caso segnalato è quasi sempre quello in cui si vede di più, non l'unico.*
+- **`social-bar` era su `Action`** mentre il suo atomo (`.social-icons`) e i fratelli
+  (`footer-social-*`) stanno su `Section`. Nel kit è `ul.social-bar` dentro
+  `pills-light-content-social.html`, cioè un blocco di contenuto: creata la famiglia
+  **`Section/Social`** con il componente e l'atomo. *Il secondo segmento nomina la
+  famiglia a cui il pezzo appartiene, non chi lo ospita — e vale anche per la page.*
+
+- **`building-block-table-row-bordered`: 18 varianti su 30 erano `layoutPositioning:
+  ABSOLUTE` dentro il set** — posate a coordinate invece che nella griglia. È il
+  «sborda» del commento. Con loro, quattro componenti di `Footer` erano ABSOLUTE a
+  x=2608, fuori dal proprio cartiglio: residuo del contenitore orizzontale appiattito.
+
+> ⚠ **Il mio primo predicato di sbordo aveva il segno sbagliato**: misurava
+> `(rb.x+rb.width) − (bb.x+bb.width)` e riportava `−144` come sbordo, che è il contrario
+> (contenuto più piccolo del contenitore). Un predicato di sbordo si scrive con due
+> `Math.max(0, …)`, uno per lato — altrimenti accusa i nodi sani e tace su quelli rotti.
