@@ -86,3 +86,68 @@ vede** un errore lì: la verifica dovrà essere il confronto visivo.
 
 **Conto del giro**: 59 grezzi → **14** (7 titoli-link + 7 header), 38 ricomposti in istanze,
 7 rimossi. Gate 204 altezze **559 874,4052** — identico alla cifra a ognuno dei sei passi.
+
+## Chiusura (02/09): 59 → 0
+
+Le due code aperte sono state chiuse in due giri distinti.
+
+**I sette dell'header erano undici**, e la famiglia era `navbar-object` — diario in
+[`famiglia-navbar-object.md`](famiglia-navbar-object.md). I quattro in più portavano il
+nome che il set aveva **prima della rinomina** (`navbar/object`), quindi il predicato per
+nome non li vedeva.
+
+**I sette titoli-link hanno avuto la loro famiglia**, `building-block-title-link`
+(`18625:592`), clone di `building-block-link` ritipizzato:
+
+| | `building-block-link` | `building-block-title-link` |
+|---|---|---|
+| ancora | `.btn.btn-link` (core.css:10322) | `a` dentro `h3.cards-text-heading` |
+| corpo | 16/24 | **20/30 Semi Bold** |
+| scatola | 24 | **30** |
+| stile | `body/medium/semibold` | `heading/small` · `heading/small-hover` |
+
+> **Il corpo non viene da una classe della card.** `.panel-cards .cards-text-heading`
+> (core.css:9073) dichiara solo `margin-top: 0` e `color: inherit`: il 20/30 è la regola
+> base di `h3`, il blu la regola generica `a`, l'hover `a:hover` (#4270E4 + underline). È
+> per questo che due ancore diverse danno due famiglie e non un asse `size`: il markup
+> emesso è un altro, e vale **solo dentro** l'`h3`.
+
+> ⚠ **La propagazione dello stile fra varianti sorelle NON avviene su questa famiglia.** Su
+> `link/default` una `setTextStyleIdAsync` su un'etichetta cambiava tutte e sei, e per
+> quello l'underline di hover era stata dichiarata non scrivibile. Qui, scrivendo
+> `heading/small` su tutte e sei e poi `heading/small-hover` sulle due hover, le sei tengono
+> ognuna il proprio stile. *La regola era già scritta — «va provata per famiglia» — ed è
+> l'unica ragione per cui questo stato è modellabile.*
+
+> **E `heading/small-hover` esisteva già, senza consumatori**: 20/30 Semi Bold con
+> `UNDERLINE`. Qualcuno aveva misurato lo stato del titolo-link e creato lo stile senza che
+> ci fosse una famiglia da vestirci. *Prima di modellare un ruolo, chiedi chi lo porta già* —
+> qui il pezzo mancante non era lo stile, era il componente.
+
+⚠ **Quattro delle sette istanze sono nate a 142 invece che a 190**: `createInstance()` nasce
+alla larghezza della variante e `layoutSizingHorizontal = 'FIXED'` copiato dal grezzo la
+congela lì. Rimessa la larghezza autorata. È la stessa trappola già pagata nel giro
+precedente, e la firma è identica: il sizing copiato è giusto, il valore no.
+
+**Code Connect**: `code-connect/action/title-link.figma.ts` (id `title-link`), e i due
+template delle card che cercavano il titolo — `card-simple-icon` e `card-reactive-default` —
+ora chiamano `findConnectedInstance('title-link')`. Il primo dichiarava esplicitamente il
+difetto: *«il nodo è un FRAME staccato, quindi `findConnectedInstance` non lo trova e
+`ctaLabel` restava vuota … se e quando tornerà a essere un'istanza»*. È tornato.
+`npx tsc --noEmit` pulito.
+
+**Censimento finale** su undici page di libreria: **zero** frame grezzi col nome di un
+componente nello schema vecchio, escluso ciò che non è un'istanza scollegata — tre blocchi di
+documentazione su Action (`button/*` 1152×212, figlio `varianti`, dentro il cartiglio «button
+— on dark») e cinque frame di artwork vettoriale su Feedback (`atom/message/state`,
+`atom/profile-completion-ring`).
+
+> ⚠ **Il predicato va tenuto stretto, e i due allargamenti provati lo dimostrano.** «Nome
+> uguale a un componente vivo» dà **33** falsi positivi, perché esistono componenti chiamati
+> `list`, `footer`, `steps`; «porta `focus-ring` o `motion · ripple`» ne dà **89**, perché
+> quella è l'anatomia delle varianti dei bottoni stessi. Il predicato che discrimina è il
+> **nome nello schema vecchio con lo slash**: un frame chiamato così è un'istanza scollegata
+> prima della rinomina, un frame chiamato `footer` è un frame chiamato footer.
+
+**Gate 204 altezze**: 168 658,6424 · 131 318,0096 · 130 040,3335 · 129 861,4197 =
+**559 878,4052**, identico riga per riga, zero stantie e zero sbordi.

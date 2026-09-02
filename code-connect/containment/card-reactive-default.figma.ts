@@ -26,10 +26,13 @@ const ctaOnHeading = instance.getEnum('cta-on-heading', {
   true: 'true',
 })
 
-// Il link dentro l'heading è l'istanza già collegata `building-block/link/base/base`
-// (id link-default): la risolviamo dinamicamente, mai hardcoded. Vedi
-// DIVERGENZE punto 1 per la discrepanza di markup che ne risulta.
-const headingLink = instance.findConnectedInstance('link-default')
+// Il link dentro l'heading è l'istanza già collegata: la risolviamo
+// dinamicamente, mai hardcoded. Vedi DIVERGENZE punto 1 per la discrepanza di
+// markup che ne risulta.
+// Aggiornato il 02/09: era `link-default` e il nodo era un FRAME STACCATO, quindi
+// non risolveva. Ora è un'istanza di `building-block-title-link` (id `title-link`):
+// un `<a>` dentro `h3.cards-text-heading` è 20/30, non il 16/24 di `.btn-link`.
+const headingLink = instance.findConnectedInstance('title-link')
 let headingLinkCode
 if (headingLink && headingLink.type === 'INSTANCE') {
   headingLinkCode = headingLink.executeTemplate().example

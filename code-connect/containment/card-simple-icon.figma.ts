@@ -78,11 +78,15 @@ const hasIconSwap = !!iconSwap && iconSwap.type === 'INSTANCE'
 // riuso label e icona, senza hardcodare nulla. NON eseguo però il suo template:
 // vedi DIVERGENZE 2 (nel kit il CTA sul titolo è `.stretched-link` dentro l'<h3>,
 // non un `.btn.btn-link`).
-// ⚠ L'etichetta NON si legge piu' da qui: il nodo «link/default» delle varianti
-// `CTA-on-title=true` e' un FRAME staccato, quindi `findConnectedInstance` non lo
-// trova e `ctaLabel` restava vuota. Il titolo e' `heading` (v. sopra); l'istanza
-// resta interrogata solo per l'ICONA, se e quando tornera' a essere un'istanza.
-const link = instance.findConnectedInstance('link-default')
+// ⚠ L'etichetta NON si legge da qui: il titolo e' `heading` (v. sopra), che dal
+// 02/09 e' una property cablata del set. L'istanza resta interrogata solo per
+// l'ICONA.
+// Aggiornato il 02/09: il nodo delle varianti `CTA-on-title=true` era un FRAME
+// STACCATO — `findConnectedInstance('link-default')` non lo trovava e l'icona non
+// veniva emessa. Ora e' un'istanza di `building-block-title-link` (id `title-link`),
+// che e' la famiglia giusta: un `<a>` dentro `h3.cards-text-heading` e' 20/30, non
+// il 16/24 di `.btn-link`. Ed e' proprio per la tipografia che era stato scollegato.
+const link = instance.findConnectedInstance('title-link')
 const ctaLabel = heading
 let ctaIconCode
 if (link && link.type === 'INSTANCE') {
@@ -91,7 +95,8 @@ if (link && link.type === 'INSTANCE') {
   // scritta a mano. Il wrapper `<span class="icon">` lo mette il genitore
   // (`.panel-cards .cards-text-heading .icon`, _base-element.scss 1656), come
   // negli altri template di code-connect/action/.
-  if (link.getBoolean('Has Trailing Icon')) {
+  // Nel set title-link la presenza e' `Has Icon` e la posizione un asse VARIANTE.
+  if (link.getBoolean('Has Icon') && link.getEnum('Icon Position', { leading: 'leading', trailing: 'trailing' }) === 'trailing') {
     const ctaIcon = link.getInstanceSwap('Icon Type')
     if (ctaIcon && ctaIcon.type === 'INSTANCE') {
       ctaIconCode = ctaIcon.executeTemplate().example

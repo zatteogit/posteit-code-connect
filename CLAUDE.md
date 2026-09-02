@@ -12667,3 +12667,53 @@ Action**, mentre **cinque template Code Connect la leggono**. Ripristinata su tu
 > del set**, che è l'unico posto dove il prossimo censimento la legge prima di cancellare.
 > Corollario per il predicato: «nessun nodo la referenzia» non è la definizione di orfana —
 > la definizione è «nessuno la legge», e un lettore può stare fuori da Figma.
+
+## Il titolo-link è un'altra famiglia, e lo dice il corpo del testo (02/09)
+
+Chiusa la seconda coda del giro sui componenti scollegati: **59 grezzi → 0**. I sette
+titoli-link di `card-default-icon` e `card-reactive` erano `link/default` **staccati per
+cambiare la tipografia**, ed è quello il sintomo del componente mancante. Costruito
+`building-block-title-link` (`18625:592`), clone di `building-block-link` ritipizzato.
+Dettaglio in [`scratchpad/componenti-scollegati.md`](scratchpad/componenti-scollegati.md).
+
+| | `building-block-link` | `building-block-title-link` |
+|---|---|---|
+| ancora | `.btn.btn-link` (`core.css:10322`) | `a` dentro `h3.cards-text-heading` |
+| corpo · scatola | 16/24 · 24 | **20/30 Semi Bold · 30** |
+
+> **Il corpo non viene da una classe della card.** `.panel-cards .cards-text-heading`
+> (`core.css:9073`) dichiara solo `margin-top: 0` e `color: inherit`: il 20/30 è la regola
+> base di `h3`, il blu la regola generica `a`, l'hover `a:hover`. Due ancore diverse danno
+> due famiglie e non un asse `size` sulla stessa: il markup emesso è un altro, e vale **solo
+> dentro** l'`h3` — che è la stessa forma della nota «il markup vale solo dentro
+> `#content-navbar`» del template di `navbar-object`.
+
+> ⚠ **La propagazione dello stile fra varianti sorelle NON è universale — e qui non
+> avviene.** Su `link/default` una `setTextStyleIdAsync` su un'etichetta cambiava tutte e
+> sei, e per quello l'underline di hover era stata dichiarata non scrivibile. Sul clone,
+> scrivendo `heading/small` su tutte e sei e poi `heading/small-hover` sulle due hover,
+> ognuna tiene il proprio stile. *La regola «va provata per famiglia» era già scritta, ed è
+> l'unica ragione per cui questo stato è modellabile.*
+
+> **`heading/small-hover` esisteva già, con zero consumatori** (20/30 Semi Bold, `UNDERLINE`):
+> qualcuno aveva misurato lo stato del titolo-link e creato lo stile senza che ci fosse una
+> famiglia da vestirci. *Prima di modellare un ruolo, chiedi chi lo porta già* — qui il pezzo
+> mancante non era lo stile, era il componente.
+
+> **Il predicato di un censimento di grezzi va tenuto stretto, e i due allargamenti provati
+> lo dimostrano.** «Nome uguale a un componente vivo» dà **33** falsi positivi (esistono
+> componenti chiamati `list`, `footer`, `steps`); «porta `focus-ring` o `motion · ripple`» ne
+> dà **89**, perché quella è l'anatomia delle varianti dei bottoni stessi. Quello che
+> discrimina è il **nome nello schema vecchio con lo slash**: un frame chiamato così è
+> un'istanza scollegata prima della rinomina, un frame chiamato `footer` è un frame chiamato
+> footer.
+
+Il template `code-connect/action/title-link.figma.ts` e i due delle card che cercavano il
+titolo (`card-simple-icon`, `card-reactive-default`) ora risolvono `title-link`. Il primo
+dichiarava il difetto per esteso — *«il nodo è un FRAME staccato, quindi
+`findConnectedInstance` non lo trova … se e quando tornerà a essere un'istanza»*: è tornato.
+Gate 204 altezze **559 878,4052**, identico riga per riga.
+
+⚠ **Aperta**: `component/header/main/show-{collapsed,extended}-menu` sono a zero consumatori
+sui tre carrier di Navigation dopo che il menu è diventato una istanza sola, ma la
+cancellazione chiede il censimento su **tutte** le page — non eseguito.
