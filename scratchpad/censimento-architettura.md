@@ -756,3 +756,48 @@ ambiguo fuori dal proprio contesto: **25 famiglie** prendono il prefisso `card-`
 
 Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, 96 cartigli e zero
 misti, 25 template sul campo `component=`.
+
+## §20 — Le sezioni non pagavano il loro costo: pilota su Card (02/09)
+
+Osservazione dell'utente: *«si possono addirittura convertire le sezioni in frame... non ho
+capito il vantaggio delle sezioni che non hanno manco l'autolayout per tenere le cose
+ordinate»*. Misurato: **67 sezioni, tutte con un fill bianco, ZERO collassate**, e il
+`devStatus` non e nemmeno leggibile dal Plugin API in questo runtime. Cioe erano usate come
+contenitori con un nome e un fondo — per cui un FRAME basta.
+
+| | SECTION | FRAME |
+|---|---|---|
+| **compare nel pannello Assets** | **si** — e' il livello di troppo | **no** |
+| auto-layout | **no** | si |
+| si collassa | si (0 in uso) | no |
+| ritaglia | mai | si di default: va spento |
+
+> **Il livello che l'utente vedeva nel pannello non veniva dal nome: veniva dal TIPO di nodo.**
+> Per due giri ho cercato la soluzione nel percorso — togliere il tier, prefissare le card —
+> e il portatore era un altro. Convertire la sezione in frame lo toglie e in cambio da'
+> l'auto-layout, che e la regola che questo file gia' dichiara («auto-layout finche' e'
+> possibile... vale per i componenti *e* per i contenitori di composizione») e che le sezioni
+> **non possono rispettare**.
+
+Pilota su `Card`: **13 sezioni → 13 frame auto-layout verticali**, GROUP intermedi appiattiti,
+`clipsContent = false` (una SECTION non ritaglia mai), gutter interno 24 e padding 70/40 —
+la convenzione che la page gia' usava. Fila unica a y=0, ordine alfabetico, gutter 76: **zero
+sbordi, zero sovrapposizioni**.
+
+> ⚠ **Un GROUP svuotato si cancella da se': `remove()` dopo aver spostato tutti i figli
+> solleva** («The node with id … does not exist»), e la chiamata e transazionale, quindi
+> annulla anche le dodici conversioni riuscite prima. Serve la guardia `if (!g.removed)`.
+
+> ⚠ **Appiattendo un GROUP i margini si sommano due volte.** Il group stava a `y=70` dentro la
+> sezione e i suoi figli a `y=70` dentro il group: portando i figli nella sezione con
+> `y = gy + fy` il primo blocco finisce a 140, e il padding calcolato dal minimo esce **140/0
+> invece di 70/40**. Il padding non si deriva dai figli appena spostati: si prende dalla
+> convenzione della page, misurata prima di toccare.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052) — le pagine d'esempio non
+dipendono da come sono contenuti i main.
+
+⚠ **Da verificare nell'UI, che l'API non puo' misurare**: il pannello Assets deve ora leggere
+`Card / card-picture ▸ base` invece di `Card / Picture / card-picture ▸ base`. Se conferma, si
+convertono le altre **54 sezioni**; se no, la conversione si annulla ricreando le sezioni dai
+frame.
