@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10698-192
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-table.html
-// component=figure/table
+// component=figure-table
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -16,7 +16,7 @@ const figcaption = instance.getSlot('Figcaption')
 const table = instance.getSlot('Table')
 
 // Questo è il `<figure class="figure-table">` che mancava a
-// `building-block/table/responsive-viewport` (suo punto 3) e a `Table/Default`
+// `building-block-table-responsive-viewport` (suo punto 3) e a `Table/Default`
 // (suo punto 5).
 //
 // `placement` nel kit è PRIMA DI TUTTO ordine nel DOM, e solo in seconda battuta
@@ -77,7 +77,7 @@ const example =
 // 5) Lo slot `Table` in Figma punta direttamente a `Table/Default`, ma nel kit il
 //    <table> dentro una figure è SEMPRE avvolto da
 //    `<div class="table-wrap table-responsive">` (righe 237, 477, 592) — cioè da
-//    `building-block/table/responsive-viewport`. Se in Figma si inserisce la
+//    `building-block-table-responsive-viewport`. Se in Figma si inserisce la
 //    tabella nuda, il markup emesso perde lo scroll orizzontale. Il viewport
 //    andrebbe reso obbligatorio nello slot (o assorbito qui).
 // 6) Il legame `aria-describedby` fra <table> e <figcaption> (e gli `id`

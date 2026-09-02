@@ -15,7 +15,7 @@ const heading = instance.getString('heading')
 // la property "orfana" lato Figma.
 const hasP = instance.getBoolean('has-p')
 
-// `has-cta` controlla la visibilità dell'istanza `button-group/base`.
+// `has-cta` controlla la visibilità dell'istanza `button-group`.
 const hasCta = instance.getBoolean('has-cta')
 
 // ATTENZIONE — varianti breakpoint.

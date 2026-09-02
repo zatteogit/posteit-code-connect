@@ -56,7 +56,7 @@ const footer = buttonGroupCode
 // 2) L'`aria-label` della CTA nel kit ripete il titolo della card ("Consulta
 //    l'offerta di Poste Delivery Standard", riga 34) per renderla distinguibile
 //    in una griglia di card identiche. Quel testo attraversa DUE componenti — il
-//    titolo sta qui, l'attributo dentro `button-group/base` — e nessuno dei
+//    titolo sta qui, l'attributo dentro `button-group` — e nessuno dei
 //    due lo modella: va aggiunto in integrazione.
 // 3) `building-block/media/picture/image` emette un `<picture>` con un solo
 //    `<img>`, mentre il mosaico nel kit usa DUE `<source media>` con ritagli

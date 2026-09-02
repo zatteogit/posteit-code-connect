@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=5111-88023
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=.input/OTP
+// component=.input-OTP
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -45,7 +45,7 @@ const hasValue = instance.getEnum('content', {
 //    campo OTP INTERO — `has-success` sul `.form-group` che contiene tutte e otto
 //    le caselle (pills-light-genericform.html riga 452) — non della singola
 //    casella. Qui non produce nulla. La property va tolta da questo atomo e
-//    lasciata solo su `text-field/OTP`, dove infatti esiste già.
+//    lasciata solo su `text-field-OTP`, dove infatti esiste già.
 // 2) MANCA IL CARATTERE. `content=value` dice che la casella è piena ma non COSA
 //    contiene: non c'è nessuna property TEXT. Emetto un segnaposto `0`. Serve una
 //    property TEXT `value`.

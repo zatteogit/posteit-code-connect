@@ -75,7 +75,7 @@ const footer = buttonGroupCode
 // 3) L'`aria-labelledby` della CTA "Prenota" punta all'id dell'<h3>
 //    (`cards-text-heading-up-01b`, righe 17 e 60): senza quel legame la CTA è
 //    indistinguibile fra più uffici in elenco. L'attributo vive dentro
-//    `button-group/base` e l'id qui: nessuno dei due lo modella, va aggiunto
+//    `button-group` e l'id qui: nessuno dei due lo modella, va aggiunto
 //    in integrazione.
 // 4) Le tre azioni rapide sono tre SLOT FISSI in Figma (`Icon 1/2/3 Type`), non
 //    una lista: non se ne possono avere due o quattro, e non c'è property per il

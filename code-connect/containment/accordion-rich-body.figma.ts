@@ -1,10 +1,10 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=15595-5262
 // source=kit_posteit_current/includes-da/object/pills-light-accordion-more.html
-// component=building-block/accordion/rich-body
+// component=building-block-accordion-rich-body
 import figma from 'figma'
 
 // Corpo riusabile inserito nello SLOT `Content` di
-// `building-block/accordion/item`: non è un secondo accordion. Il kit ripete
+// `building-block-accordion-item`: non è un secondo accordion. Il kit ripete
 // lo stesso corpo nei sette pannelli di `pills-light-accordion-more.html`.
 export default {
   example: figma.code`

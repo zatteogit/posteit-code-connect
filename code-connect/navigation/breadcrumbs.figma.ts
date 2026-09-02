@@ -30,8 +30,8 @@ const items = instance.getSlot('Items')
 //    è la forma corretta, e lo segnalo perché vada aggiunto anche al kit.
 // 3) IL SEPARATORE NON È UN ELEMENTO. Fra una voce e l'altra il DLS disegna il
 //    segno con uno pseudo-elemento, quindi non c'è nulla da emettere: se in Figma
-//    esistesse un componente "separatore" andrebbe rimosso, come `.tab/line`
-//    e `progress-bar/divider`.
+//    esistesse un componente "separatore" andrebbe rimosso, come `.tab-line`
+//    e `progress-bar-divider`.
 export default {
   example: figma.code`<nav aria-label="Percorso di navigazione"><ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">${items}</ol></nav>`,
   id: 'breadcrumbs',

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12377-10458
 // source=kit_posteit_current/pages/posteit-area/private/myposte/bacheca.shtml
-// component=box-message/rack/file
+// component=box-message-rack-file
 import figma from 'figma'
 
 // Il riquadro azzurro con dentro l'allegato scaricabile.
@@ -18,7 +18,7 @@ import figma from 'figma'
 // (`076a-description-m-primary33.svg`, core.css 11103-11140) e **nero** dentro
 // una `.list-file.list-black` (`076a-description-m`, core.css 11093-11140).
 // Qui la lista è `list-black`, quindi il glifo è nero: è il caso che
-// `.icon/link/document` — che modella quello blu — esplicitamente non copre.
+// `.icon-link-document` — che modella quello blu — esplicitamente non copre.
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) NESSUNA PROPERTY. Il nome del file e il suo `href` sono le uniche due

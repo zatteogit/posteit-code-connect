@@ -30,8 +30,8 @@ const pattern = instance.getEnum('pattern', {
 //    center`, e a xs due forme fatte solo di `box-shadow` bianca
 //    (core.css 8695-8703 e 12901-12920). Le due pagine dell'area clienti sono
 //    entrambe `mode-reverse`, per le quali è presente il componente gemello
-//    `.content-pattern/reverse` (14014:5341), col filetto bianco alto 28
-//    per sm·md·lg. La forma di xs resta un VECTOR dentro `abstract/my-poste`,
+//    `.content-pattern-reverse` (14014:5341), col filetto bianco alto 28
+//    per sm·md·lg. La forma di xs resta un VECTOR dentro `abstract-my-poste`,
 //    perché è fatta di box-shadow e non di immagine.
 // 3) `concept-app` È UN PREREQUISITO, non un contorno: il selettore è
 //    `#content-abstract.concept-app.content-pattern::after` e senza quella

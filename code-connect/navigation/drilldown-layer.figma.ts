@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18118-2971
 // source=kit_posteit_current/includes-da/navigation/drilldown-menu.html
-// component=drilldown/layer
+// component=drilldown-layer
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -18,7 +18,7 @@ const instance = figma.selectedInstance
 // è un pannello unico e non tre colonne. È il numero che sorprende, e la
 // ragione per cui vale la pena averlo scritto.
 //
-// Le voci sono istanze figlie di `building-block/drilldown/item`, già
+// Le voci sono istanze figlie di `building-block-drilldown-item`, già
 // mappato: le risolvo per id Code Connect. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena con `+` o `.join()`.
 const heading = instance.getString('Heading')

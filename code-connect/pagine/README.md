@@ -53,7 +53,7 @@ manca. Appena esiste, mapparlo in Code Connect è questione di minuti.
 - **Intestazione e filtri sono due `.content` distinti.** In bacheca e conti la
   ricerca e i filtri stanno in `#content-filter`, separato da
   `#content-abstract`, perché il CSS li tratta diversamente. In Figma sono
-  disegnati come un blocco unico — vedi `abstract/myposte-bacheca`.
+  disegnati come un blocco unico — vedi `abstract-myposte-bacheca`.
 
 ---
 
@@ -64,12 +64,12 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 | Famiglia | Header | Intestazione | Corpo |
 |---|---|---|---|
 | Homepage | `header` (area=public) | carosello hero (`hero-homepage` + `.atoms/carousel-b`) | servizi in evidenza, card, banner, notizie |
-| Area clienti | `header` (area=my) | `abstract/my-poste` | caroselli orizzontali di card |
+| Area clienti | `header` (area=my) | `abstract-my-poste` | caroselli orizzontali di card |
 | Profilo / bacheca / conti | `header` (area=my) | `abstract/profilo-PosteId` ⚠, `/myposte-bacheca`, `/myposte-conti` | + `#content-filter` su bacheca e conti |
 | Scheda prodotto | `header` (area=public) | ⚠ **non più modellata** — vedi sotto | sezioni prodotto, vantaggi, banner |
-| Ricerca | `header` (area=public) | `abstract/search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
-| Login | `header` (area=vol, navbar ridotta) | `abstract/login` | blocchi modalità di accesso |
-| Moduli e flussi | `header` (area=vol) | `abstract/vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
+| Ricerca | `header` (area=public) | `abstract-search` (nel kit sta dentro `#content-main`) | tab, accordion risultati |
+| Login | `header` (area=vol, navbar ridotta) | `abstract-login` | blocchi modalità di accesso |
+| Moduli e flussi | `header` (area=vol) | `abstract-vol` o `/registrazione-prelogin` | `stepper` + campi + CTA |
 | Esito | `header` (area=vol) | nessuna (solo `<h1 class="sr-only">`) | `outcome` |
 
 ⚠ **Due righe della tabella non hanno più il componente che citano** (misurato il
@@ -78,7 +78,7 @@ Ricavato dalle trenta pagine della libreria e dai file corrispondenti del kit.
 - **Scheda prodotto.** Le quattro `hero/scheda-prodotto/{base,elenco,boxed,tabella}`
   erano state messe nella sezione «Deprecati» il 06/08; oggi la sezione non
   esiste più e nessun componente porta quei nomi. L'intestazione delle schede
-  prodotto è ora `hero/intro` (`concept` = a · a-promo · b) con lo slot
+  prodotto è ora `hero-intro` (`concept` = a · a-promo · b) con lo slot
   `Advantage`, che è la famiglia costruita al posto loro.
 - **`abstract/profilo-PosteId`** è un **ghost**: risolve ancora per id, ma non
   sta su nessuna page. Insieme a `nav-posteID` è quel che resta della famiglia
@@ -113,7 +113,7 @@ componenti che nella libreria non ci sono.** È il motivo per cui ricostruire le
 pagine con i componenti interni non è cosmesi — è ciò che le rende esempi.
 
 Un caso limite che dà la misura del problema: `template-Form - VOL` dichiara
-**sei** componenti per lo stesso accordion (`.accordion-header/VOL/open/true`,
+**sei** componenti per lo stesso accordion (`.accordion-header-VOL-open-true`,
 `atoms/accordion-header/closed/lg`, `accordion/sm/open`, `accordion/sm/close`,
 `accordion/xs/open`, `accordion/xs/closed`), quando `Accordion/Default` più il
 suo item li coprono tutti con due property. E

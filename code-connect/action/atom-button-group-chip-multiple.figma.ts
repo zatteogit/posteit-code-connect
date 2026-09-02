@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9187-14846
 // source=kit_posteit_current/pages/posteit-area/cerca/cerca-mappa-risultati.shtml
-// component=.button-group/chip/multiple
+// component=.button-group-chip-multiple
 import figma from 'figma'
 
 const instance = figma.selectedInstance

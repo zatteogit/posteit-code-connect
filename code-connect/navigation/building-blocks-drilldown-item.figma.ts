@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11316-81026
 // source=kit_posteit_current/includes-da/navigation/drilldown-menu.html
-// component=building-block/drilldown/item
+// component=building-block-drilldown-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -48,7 +48,7 @@ const isActive = state === 'active'
 //    porta (`href`) è l'unica cosa che distingue una voce dall'altra, e in
 //    Figma non c'è. Emetto segnaposto.
 // 4) LA LARGHEZZA 364 È DELLA COLONNA, non della voce: è modellata qui perché
-//    a lg il layer misura così, ma appartiene a `drilldown/layer`. Chi
+//    a lg il layer misura così, ma appartiene a `drilldown-layer`. Chi
 //    istanzia la voce fuori da quella colonna eredita un numero che non è suo.
 export default {
   example: chevron

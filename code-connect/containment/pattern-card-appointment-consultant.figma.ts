@@ -45,7 +45,7 @@ const footer = buttonGroupCode
 // 3) L'`aria-labelledby` della CTA "Prenota" punta all'id dell'<h3>
 //    (`cards-text-heading-up-011`, righe 17 e 34): senza quel legame la CTA è
 //    indistinguibile fra più consulenti in elenco. L'attributo vive dentro
-//    `button-group/base` e l'id qui: nessuno dei due lo modella, va aggiunto
+//    `button-group` e l'id qui: nessuno dei due lo modella, va aggiunto
 //    in integrazione.
 // 4) `equalize-3` (riga 23) è l'hook JS che pareggia l'altezza di tre card
 //    affiancate: dipende da quante card ci sono nella riga, cioè da un contesto

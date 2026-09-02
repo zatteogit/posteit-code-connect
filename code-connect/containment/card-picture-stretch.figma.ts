@@ -84,8 +84,8 @@ const paragraphClasses = 'line-clamp line-clamp-2 line-clamp-xs-3'
 //    di pagina, non dalla card: non li emetto.
 // 5) TIPO DI BOTTONE. Nel kit le card stretch usano un solo CTA
 //    (`btn btn-xs btn-default` con freccia, o `btn-link` in stretch-00), mentre
-//    `button-group/base` emette sempre la coppia primario + testuale. La
-//    differenza va gestita a livello di `button-group/base`, non qui.
+//    `button-group` emette sempre la coppia primario + testuale. La
+//    differenza va gestita a livello di `button-group`, non qui.
 // 6) `src` / `alt` / `href` / `title` non hanno property in Figma: restano i
 //    segnaposto dei template figli.
 export default {

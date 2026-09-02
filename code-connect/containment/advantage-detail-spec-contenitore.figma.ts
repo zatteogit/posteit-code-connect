@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=631-4648
 // source=kit_posteit_current/includes-da/object/cards-detailed-recommended-01.html
-// component=.advantage-detail-spec/contenitore
+// component=.advantage-detail-spec-contenitore
 import figma from 'figma'
 
 // Il componente `building-block/advantage-detail-spec/contenitore` modella

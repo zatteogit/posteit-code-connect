@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12357-2958
 // source=kit_posteit_current/pages/posteit/scheda-concept-a01-elenco.shtml
-// component=hero/intro
+// component=hero-intro
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -66,7 +66,7 @@ const mostraBolle = instance.getBoolean('mostra-bolle')
 
 // Il contenuto sotto il titolo è uno SLOT, non un asse: come contenuto
 // costerebbe 30 varianti. Ci va un'istanza di
-// `building-block/abstract/advantage`, che porta i cinque template del CMS.
+// `building-block-abstract-advantage`, che porta i cinque template del CMS.
 const advantage = instance.getSlot('Advantage')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

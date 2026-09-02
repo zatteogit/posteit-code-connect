@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2276-11091
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=.slider-item/track
+// component=.slider-item-track
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -29,7 +29,7 @@ const isDisabled = instance.getEnum('state', {
 })
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) IL BINARIO NON È RIPETIBILE. In Figma `.slider-item/track` è un pezzo
+// 1) IL BINARIO NON È RIPETIBILE. In Figma `.slider-item-track` è un pezzo
 //    che si moltiplica per comporre la barra a segmenti, con `active` a dire se
 //    il segmento è prima o dopo il cursore. Nel kit il binario è un solo
 //    `<div class="form-range-track">` per slider, e il riempimento è un gradiente

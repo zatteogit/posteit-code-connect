@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9175-59572
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=building-block/button/solid
+// component=building-block-button-solid
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -124,7 +124,7 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 //
 // LA REGOLA VALE PIÙ LARGAMENTE DI QUANTO CREDESSI, e la correzione è
 // istruttiva. Avevo scritto qui che `button/text/*` a `Size=default` e
-// `building-block/button/icon` `Type=tertiary` avessero una «terza resa» a fuoco (bordo da
+// `building-block-button-icon` `Type=tertiary` avessero una «terza resa» a fuoco (bordo da
 // trasparente a #0047BB) diversa sia da `enabled` sia da `hover`. **Falso**:
 // avevo confrontato il fuoco con `enabled` e mai con `hover`. Rimisurato
 // confrontando i due stati sulle stesse classi, `fuoco == hover` anche lì —

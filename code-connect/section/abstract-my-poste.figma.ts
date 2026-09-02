@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3447-63563
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=abstract/my-poste
+// component=abstract-my-poste
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -33,7 +33,7 @@ const hasSubtitle = instance.getBoolean('has subtitle')
 // una cosa da sapere prima di giudicarlo da un conteggio di property:
 //   xs      -> un VECTOR bianco 704×100, perché la forma di xs è fatta di
 //              `box-shadow` e non di immagine;
-//   sm·md·lg -> un'istanza di `.content-pattern/reverse`, il filetto alto 28.
+//   sm·md·lg -> un'istanza di `.content-pattern-reverse`, il filetto alto 28.
 // Una property, due disegni: contare le istanze accese non dice cosa rendono.
 const hasContentPattern = instance.getBoolean('content-pattern')
 // IL NUMERO DEL PATTERN NON VA INDOVINATO: sta sull'istanza annidata. Dentro
@@ -73,7 +73,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il box del consulente è un figlio già mappato (`box-message/head-my-poste`,
+// Il box del consulente è un figlio già mappato (`box-message-head-my-poste`,
 // page Feedback): lo risolvo per id Code Connect invece di riscriverlo.
 // `findConnectedInstance` torna un ErrorHandle truthy in caso di fallimento, non
 // `null`: per questo il controllo è su `type === 'INSTANCE'`.

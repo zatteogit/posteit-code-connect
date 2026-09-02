@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=17985-1257
 // source=kit_posteit_current/includes-da/object/forms-vol-example-00.html
-// component=form/fieldset
+// component=form-fieldset
 import figma from 'figma'
 
 const instance = figma.selectedInstance

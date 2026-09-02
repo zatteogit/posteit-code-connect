@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3155-74312
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract/default-12col
+// component=abstract-default-12col
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -119,7 +119,7 @@ const buttons = hasButton
 // 4) NESSUN TESTO HA UNA PROPERTY: titolo (che è l'`<h1>` della pagina),
 //    sottotitolo, corpo, label dei due bottoni, voci del breadcrumb. Emetto
 //    segnaposto. Sono cinque property TEXT mancanti.
-// 5) `12col` E `6col` DIFFERISCONO SOLO PER LA COLONNA. `abstract/default-6col`
+// 5) `12col` E `6col` DIFFERISCONO SOLO PER LA COLONNA. `abstract-default-6col`
 //    ha esattamente le stesse property e lo stesso markup, a meno di
 //    `col-sm-12` contro `col-sm-6`. Con una VARIANT `width` sarebbero un
 //    componente solo — e la larghezza è comunque una responsabilità della

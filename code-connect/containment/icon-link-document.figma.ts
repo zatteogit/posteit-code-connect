@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12135-10803
 // source=kit_posteit_current/pages/posteit-area/form-generic/form-privacy.shtml
-// component=.icon/link/document
+// component=.icon-link-document
 import figma from 'figma'
 
 // Il glifo documento del link di file, **blu**.
@@ -15,7 +15,7 @@ import figma from 'figma'
 // rende questo glifo **blu** (`076a-description-m-primary33.svg`) dentro una
 // `.list-file` normale, e **nero** (`076a-description-m`, core.css 11093-11140)
 // dentro una `.list-file.list-black`. La stessa classe, due immagini. Il caso
-// nero è modellato da `box-message/rack/file`; questo componente è solo il blu.
+// nero è modellato da `box-message-rack-file`; questo componente è solo il blu.
 // Attenzione a `bacheca.shtml:285`, che è citato fra i markup di produzione ma
 // è `list-black`, cioè il caso NERO.
 //

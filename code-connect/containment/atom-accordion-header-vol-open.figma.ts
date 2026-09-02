@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2448-21959
 // source=kit_posteit_current/pages/posteit-area/form-generic/vol-01.shtml
-// component=.accordion-header/VOL/open/true
+// component=.accordion-header-VOL-open-true
 import figma from 'figma'
 
 const instance = figma.selectedInstance

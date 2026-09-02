@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2054-1249
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-otherelements.html
-// component=toggle/element/switch
+// component=toggle-element-switch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -33,7 +33,7 @@ const isDisabled = instance.getEnum('state', {
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) LO STATO DISABILITATO È A METÀ. `toggles-disabled` sta sul contenitore
-//    `.toggles`, che è emesso dal genitore `toggle/single/switch`: questo atomo
+//    `.toggles`, che è emesso dal genitore `toggle-single-switch`: questo atomo
 //    può solo mettere l'attributo `disabled` sull'input. Senza la classe, il
 //    binario resta colorato. Espongo il valore in metadata.props e lo faccio
 //    leggere al genitore, ma è un ulteriore caso di property sul componente

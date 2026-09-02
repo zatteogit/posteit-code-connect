@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14812-1547
 // source=kit_posteit_current/includes-da/navigation/drilldown-menu.html
-// component=drilldown/menu
+// component=drilldown-menu
 import figma from 'figma'
 
 const instance = figma.selectedInstance

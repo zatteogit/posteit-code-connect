@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2030-5760
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=toggle/element/checkbox-radio
+// component=toggle-element-checkbox-radio
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -46,12 +46,12 @@ const hasError = instance.getEnum('error', {
 //    sorgente sul checkbox. La matrice dell'atomo resta sparsa (`disabled + error`
 //    non esiste, perché renderebbe come `disabled`).
 // 2) L'ERRORE NON È ESPRIMIBILE QUI. `has-error` sta sul `.form-check`, che è
-//    emesso dal genitore `toggle/single/checkbox-radio`: un atomo che emette solo
+//    emesso dal genitore `toggle-single-checkbox-radio`: un atomo che emette solo
 //    l'<input> non può dichiararlo. Espongo il valore in metadata.props e lo
 //    faccio leggere al genitore, ma la property andrebbe spostata lì.
 // 3) `id` e `name` sono per-istanza e non hanno property in Figma: li emetto come
 //    segnaposto. Sui radio il `name` è ciò che rende le opzioni mutuamente
-//    esclusive e appartiene al GRUPPO (`toggle/group`), non al singolo controllo:
+//    esclusive e appartiene al GRUPPO (`toggle-group`), non al singolo controllo:
 //    finché non c'è una property sul gruppo, va corretto in integrazione.
 // 4) Nel kit l'input porta sempre `aria-labelledby` con DUE id — quello della
 //    propria label e quello della legend del gruppo (riga 851) — così lo screen

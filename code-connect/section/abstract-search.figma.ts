@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2960-29375
 // source=kit_posteit_current/pages/posteit-area/cerca/cerca.shtml
-// component=abstract/search
+// component=abstract-search
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -21,7 +21,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   responsive: '',
 })
 
-// Il campo di ricerca è un figlio già mappato (`text-field/search`, page Input):
+// Il campo di ricerca è un figlio già mappato (`text-field-search`, page Input):
 // lo risolvo per id Code Connect invece di riscriverlo. `findConnectedInstance`
 // torna un ErrorHandle truthy in caso di fallimento, non `null`: per questo il
 // controllo è su `type === 'INSTANCE'`.
@@ -35,12 +35,12 @@ if (searchField && searchField.type === 'INSTANCE') {
 // 1) ~~IL COMPONENTE HA UNA SOLA PROPERTY~~ metà CHIUSA. La property TEXT
 //    `Titolo` esiste e questo template ora la legge: l'`<h1>` non è più un
 //    segnaposto. Resta cablato il PLACEHOLDER del campo, che arriva
-//    dall'istanza figlia `text-field/search`.
+//    dall'istanza figlia `text-field-search`.
 // 2) MANCA IL `<form>`. Nel kit la barra sta sempre dentro
 //    `<form aria-label="…" action="…">`: senza, premere invio non fa nulla. Non è
 //    modellato in Figma, ma appartiene a questo componente e non alla pagina —
 //    lo emetto, con l'`action` come segnaposto.
-// 3) `text-field/search` EMETTE UN `<a>` AL POSTO DI UN `<button type="submit">`.
+// 3) `text-field-search` EMETTE UN `<a>` AL POSTO DI UN `<button type="submit">`.
 //    È il punto 2 di text-field-search.figma.ts: il bottone della ricerca nel kit
 //    è un submit, mentre `button/icon/on-light` produce un link. Dentro un form
 //    la differenza è sostanziale — cliccarlo non invia nulla. Va risolto sul

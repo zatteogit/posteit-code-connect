@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=5105-87947
 // source=kit_posteit_current/includes-da/object/pills-light-genericform.html
-// component=text-field/OTP
+// component=text-field-OTP
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -34,7 +34,7 @@ if (feedbackClass && stateAtom && stateAtom.type === 'INSTANCE') {
   stateIconCode = stateAtom.executeTemplate().example
 }
 
-// Le caselle sono istanze figlie ripetute di `.input/OTP`, già mappato: le
+// Le caselle sono istanze figlie ripetute di `.input-OTP`, già mappato: le
 // risolvo per id Code Connect — condividono il nome del layer, quindi
 // `findConnectedInstance` restituirebbe sempre la prima. `executeTemplate()`
 // torna `ResultSection[]`: le sezioni vanno solo interpolate, mai concatenate
@@ -80,7 +80,7 @@ const supporting = hasSupportingText
 // 2) `has-supporting-text` NON HA IL TESTO. La property è booleana e non c'è la
 //    TEXT che la accompagna: emetto il contatore del kit ("tentativo 1 di 3"),
 //    che però è un dato applicativo. Serve una property TEXT `supporting-text`,
-//    come su `text-field/text-field`.
+//    come su `text-field`.
 // 3) IL NUMERO DI CASELLE È FISSO NEL DISEGNO. Non essendoci uno slot, risolvo
 //    fino a otto istanze, quante ne ha il kit. Un OTP a 6 cifre — il caso più
 //    comune — funziona (le posizioni vuote non emettono nulla), ma oltre le otto

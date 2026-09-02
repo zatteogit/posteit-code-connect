@@ -70,7 +70,7 @@ if (image && image.type === 'INSTANCE') {
 // 2) `.button-href-group` è dichiarato fra le dipendenze ma è di una
 //    LIBRERIA ESTERNA, senza Code Connect. Nel kit la CTA è
 //    `<a class="btn btn-xs btn-primary">` dentro `.btn-container.mt-2.clearfix`,
-//    cioè `button-group/base` di questo file. Va sostituito; nel frattempo
+//    cioè `button-group` di questo file. Va sostituito; nel frattempo
 //    emetto il markup del kit.
 // 3) IL TITOLO È UN `<h2>`. Coerente con una sezione di pagina, ma non è
 //    modellato né configurabile: se lo showcase finisse dentro una gerarchia più

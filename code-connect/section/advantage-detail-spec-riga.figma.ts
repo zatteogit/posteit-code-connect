@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3132-45865
 // source=kit_posteit_current/pages/posteit/scheda-concept-a03-tabella.shtml
-// component=building-block/advantage-detail-spec/riga
+// component=building-block-advantage-detail-spec-riga
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -53,7 +53,7 @@ if (type === '2-row') {
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) IL NOME È TROPPO GENERICO. `list` convive nella stessa libreria con
-//    `List/Default` (Display) e `list/content` (Navigation), che sono tutt'altro:
+//    `List/Default` (Display) e `list-content` (Navigation), che sono tutt'altro:
 //    questa è UNA RIGA di una tabella di caratteristiche, non una lista. Da
 //    rinominare, per esempio `.hero/spec-row`.
 // 2) IL FILETTO DIPENDE DALLA POSIZIONE. Nel kit tutte le righe portano

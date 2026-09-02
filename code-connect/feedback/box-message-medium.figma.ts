@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2228-20499
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-message.html
-// component=box-message/default/medium
+// component=box-message-default-medium
 import figma from 'figma'
 
 const instance = figma.selectedInstance

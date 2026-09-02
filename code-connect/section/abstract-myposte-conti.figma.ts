@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=4028-131786
 // source=kit_posteit_current/pages/posteit-area/private/myposte/bpol/conti.shtml
-// component=abstract/myposte-conti
+// component=abstract-myposte-conti
 import figma from 'figma'
 
 const instance = figma.selectedInstance

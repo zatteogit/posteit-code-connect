@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9223-641
 // source=kit_posteit_current/includes-da/header/navbar-content-default.html
-// component=navbar/object
+// component=navbar-object
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -47,7 +47,7 @@ const labelMarkup = hasLabel
   : figma.code`<span class="obj-label"><span class="sr-only">${label}</span></span>`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) Componente `navbar/object`. Non è un bottone:
+// 1) Componente `navbar-object`. Non è un bottone:
 //    non è un `.btn`, non ha `Size` né `Margin`, non ha `disabled`, e le sue
 //    regole CSS stanno nel blocco navbar e non in quello dei bottoni.
 //    Va collocato nella sezione Navigation accanto a `header`.

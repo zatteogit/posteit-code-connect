@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2287-5937
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract/registrazione-prelogin
+// component=abstract-registrazione-prelogin
 import figma from 'figma'
 
 const instance = figma.selectedInstance

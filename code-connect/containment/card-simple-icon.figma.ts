@@ -44,7 +44,7 @@ const iconSizeClass = instance.getEnum('Icon size', {
 //   true  -> il titolo È il link (in Figma il layer TEXT "title" non esiste in
 //            queste varianti: al suo posto c'è l'istanza `building-block/link/base/base`) e la
 //            card non ha bottoni.
-//   false -> titolo di testo semplice + `button-group/base` dentro il
+//   false -> titolo di testo semplice + `button-group` dentro il
 //            `.panel-body` (cards-default-icon-02.html righe 12-21: nelle card
 //            con icona i bottoni stanno nel body, NON in un `.panel-footer`).
 const ctaOnTitle = instance.getEnum('CTA-on-title', {

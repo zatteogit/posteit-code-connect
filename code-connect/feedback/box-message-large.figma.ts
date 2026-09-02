@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2228-19467
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-message.html
-// component=box-message/default/large
+// component=box-message-default-large
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -29,7 +29,7 @@ const stateClass = instance.getEnum('state', {
 
 // L'icona tonda: `.icon.icon-round.icon-round-*`, colorata dalle regole
 // `.box-messages.box-* .icon-round-*` (_base-element.scss 4048-4078).
-// L'atomo `.message/state` NON serve qui: emette la versione quadrata
+// L'atomo `.message-state` NON serve qui: emette la versione quadrata
 // piccola — vedi il suo punto 1.
 const roundClass = instance.getEnum('state', {
   danger: 'icon-round-danger',

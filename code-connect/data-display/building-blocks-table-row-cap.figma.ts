@@ -1,12 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=13761-702
 // source=kit_posteit_current/pages/posteit-area/cerca/cerca-risultati-luoghi.shtml
-// component=building-block/table/row-cap
+// component=building-block-table-row-cap
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
 // La riga della tabella CAP di `cerca-risultati-luoghi`. **Nel markup è identica
-// a `building-block/table/row` con `columns=4`**: stesse celle, stessi tag,
+// a `building-block-table-row` con `columns=4`**: stesse celle, stessi tag,
 // nessuna classe propria. Esiste come componente a parte per una ragione che
 // vive solo in Figma — le larghezze di colonna.
 //

@@ -1,11 +1,11 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=4289-38891
 // source=kit_posteit_current/pages/posteit/approfondimento.shtml
-// component=abstract/default-6col
+// component=abstract-default-6col
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Gemello di `abstract/default-12col` su sei colonne: STESSE property, STESSO
+// Gemello di `abstract-default-12col` su sei colonne: STESSE property, STESSO
 // markup, a meno della classe di colonna (`col-sm-6` invece di `col-sm-12`).
 // Vedi DIVERGENZE punto 1 — e il punto 5 di abstract-default-12col.figma.ts,
 // che è la stessa osservazione dall'altro lato.
@@ -56,7 +56,7 @@ const buttons = hasButton
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) È LO STESSO COMPONENTE DI `abstract/default-12col`. L'unica differenza è la
+// 1) È LO STESSO COMPONENTE DI `abstract-default-12col`. L'unica differenza è la
 //    classe di colonna, che nel kit è comunque una responsabilità della PAGINA
 //    che ospita l'intestazione, non dell'intestazione stessa — come già
 //    documentato per le card in `card-bg-default.figma.ts`. I due vanno unificati
