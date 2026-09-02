@@ -12443,3 +12443,52 @@ piu' a fondo (su `Card` fino a 9). Il confine giusto non e' la profondita' ma il
 si ferma su `COMPONENT_SET`/`COMPONENT`, e allora il tetto non serve. Col predicato giusto la
 libreria conta **215 famiglie**: Section 46 · Card 36 · Navigation 33 · Containment 29 ·
 Input 21 · Feedback 14 · Action 12 · Data display 11 · Layout 7 · Overlay 4 · Extra 2.
+
+## L'involucro «puro» che era il portatore per-consumatore (02/09)
+
+Giro di raffinamento dei componenti (direttiva utente: *«no annidamenti inutili — ad es. ci
+sono spesso degli slot che hanno un padre inutile»*). Il censimento su 11 page di libreria
+ha trovato **un solo** caso vero: su `hero-intro`, 18 varianti, lo SLOT `Advantage` dentro un
+FRAME senza fill, senza stroke, senza padding, senza gap, senza legami, senza morsetti, senza
+`componentPropertyReferences` e con **un solo figlio**. Rimosso, le 18 varianti sono rimaste
+identiche al pixel — e il gate delle 204 altezze ha detto **+168 su 16 righe**. Diario, tabella
+delle cause e chiusura in
+[`scratchpad/involucro-slot-hero-intro.md`](scratchpad/involucro-slot-hero-intro.md).
+
+> **Un involucro puro sul MAIN può essere il portatore di un valore PER CONSUMATORE, e la
+> purezza del main non dice niente sull'uso.** `.abstract-advantage` **non ha padding proprio
+> nel kit** — è scritto qui da settimane — e lo spazio glielo dà l'utility di pagina (`pt-3`
+> su dieci pagine, `pt-2 pt-sm-3` su due, niente su quattro). Quindi quel nodo era a zero sul
+> main *giustamente*, e portava il padding come override su ogni istanza. Il predicato che
+> decide non è «questo nodo porta qualcosa?» ma «**questo nodo porta qualcosa su una qualunque
+> delle sue istanze?**» — cioè `instance.overrides` su ogni consumatore, che è il censimento
+> che questo progetto mette già prima di ogni scrittura su una main, e che qui ho saltato.
+
+> **Un controllo positivo prova ciò che contiene.** La prova l'avevo fatta — main finto,
+> istanza, contenuto autorato nello slot, spostamento, rilettura in chiamata pulita: verde. E
+> inutile, perché aveva **un consumatore solo e nessun override sul nodo da rimuovere**, cioè
+> non conteneva né il meccanismo che si è rotto né quello che ha rigenerato la property. Se il
+> caso reale ha N consumatori con override e M varianti sorelle, il controllo deve avere N>1 e
+> M>1.
+
+> **Spostare uno SLOT fra genitori dentro un COMPONENT_SET rigenera l'identità della
+> property.** Cinque varianti su diciotto hanno preso `Advantage2`…`Advantage6`: la prima
+> processata si ri-aggancia, le altre no. Ripristinando l'involucro le dodici che l'avevano
+> conservata si sono ri-agganciate.
+
+> ⚠ **E il ripristino non ripristina: su una main con consumatori, una rimozione di nodo non
+> ha un undo.** Il nodo nuovo ha un id nuovo e gli override d'istanza che vivevano sul vecchio
+> sono persi — il gate dopo il ripristino era **identico** a quello dopo la rimozione. Ciò che
+> resta è ricostruire i valori **dal kit**, che almeno li porta al tier giusto: qui il padding
+> è tornato **legato** a `utility/spacing/3` e `utility/spacing/2-sm-3`, col nome del nodo che
+> dichiara l'utility e il divieto di rimuoverlo — meglio dell'override muto di prima.
+
+**Il resto del censimento, che serve al prossimo giro.** Gli altri 509 SLOT della libreria non
+sono in questa classe, e il predicato lo dice: quando il genitore è un'**INSTANCE** lo slot è
+quello della sua main (niente da rimuovere), quando è un **COMPONENT** è già figlio diretto
+della variante. Restano **192 catene di FRAME monofiglio puri**, che si dividono in tre
+famiglie: **meccanismi dichiarati** (i `binario` delle bolle, i `pic-holder`/`circle-holder`/
+`shift` dell'hero, i portatori di vettore, il `::after flow anchor`) che stanno lì per una
+ragione scritta nel nome; **ridondanza vera** (~40 frame `Heading N`/`p`/`title`/`col`/`row`
+attorno a un solo TEXT); e **casi ambigui** dove l'involucro ha un sizing diverso dal figlio.
+Prima di toccarne uno, va misurato che cosa portano le sue **istanze**.
