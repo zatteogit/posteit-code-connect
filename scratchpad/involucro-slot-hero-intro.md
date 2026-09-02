@@ -71,11 +71,10 @@ property rigenerata (più `assistenza-chiamaci`, dove il contenuto ereditato del
 
 ## Chiusura
 
-**Gate 204 altezze**: p1 · p2 · p3 **identiche alla cifra** al baseline
-(131 318,0096 · 130 040,3335 · 129 861,4197), p0 a **168 654,6424** contro 168 658,6424 —
-cioè **−4**, il solo residuo dichiarato di `a06 — xs`. Zero sbordi, zero frame troppo grandi.
-La base **non è stata aggiornata**: quel −4 è un residuo mio, e scriverlo nella base lo
-cementerebbe.
+**Gate 204 altezze**: **tutte e quattro le parti identiche alla cifra** al baseline —
+168 658,6424 · 131 318,0096 · 130 040,3335 · 129 861,4197 = **559 878,4052**. Zero stantie,
+zero sbordi, zero frame troppo grandi. La base **non è stata toccata**: era già il valore del
+kit, ed è contro quella che il residuo si è chiuso.
 
 Come si sono chiuse le 15 righe:
 
@@ -89,11 +88,37 @@ Come si sono chiuse le 15 righe:
 | b01 sm | il **secondo bottone era spento** (il kit li impila: `.btn-container` 104) | riacceso |
 | serv-online-pagamenti sm | `paddingTop` di md | 24/8, i valori di sm |
 
-> **Il residuo di `a06 — xs` è di 4px e ha la causa scritta nel nodo**: il kit dà alla cella
-> `.advantage-detail-spec py-1` **134** a 414 (padding 4/4, contenuto 126) e Figma ne rende
-> 122, perché il suo `price-info` misura 24 dove il gemello di `a01` ne misura 28. Il padding
-> è quello **misurato**: preferisco un padding vero con un residuo nominato a un padding
-> falso che chiude il numero.
+### Il residuo di `a06 — xs`: era CONTENUTO, non padding
+
+Avevo chiuso i −4 come «residuo dichiarato», scrivendo che il padding era quello misurato e
+che il `price-info` di `a06` è più basso del gemello di `a01`. **Sbagliato in tutte e due le
+metà.** La sonda sul kit a 414 dà la cella `.advantage-detail-spec py-1` alta **134** con
+padding `4/0/4/0` e contenuto **126** — `price-info` 24 + `mb-1` 4, `price-detail` 34 + `mb-2`
+8, `previous-offer` 24, `price-subinfo` 24 + `mb-2` 8 — quindi `price-info` **è** 24, e il
+padding non c'entrava.
+
+A divergere erano i **testi**: i quattro nodi del prezzo portavano i **default del set**
+(`Advantage · 7 · ,00 · Lorem ipsum dolet`) invece delle stringhe del kit, e `Info` aveva
+interlinea **20** invece di 24. Copiati testo e stile di testo dalla banda **md**, che era
+sana, la cella esce **134** e la pagina **2335**, il kit alla cifra.
+
+| nodo | prima | dopo |
+|---|---|---|
+| `Info` | «Advantage» h20 | **«A partire da» h24** |
+| `Units` | «7» h34 | **«250»** h34 |
+| `Cents` | «,00» h26 | **«mila»** h26 |
+| `Subinfo` | «Lorem ipsum dolet» h24 | **«fino al 31/12/2016»** h24 |
+
+> **Una diagnosi che nomina un numero plausibile è più pericolosa di un residuo senza causa,
+> perché nessuno la riapre.** «Il padding è quello misurato, `price-info` è 24 dove il gemello
+> ne fa 28» è una frase con dentro tre numeri veri e una conclusione falsa: i 4px non stavano
+> nella scatola, stavano nell'**interlinea di un testo che nemmeno era quello del kit**. Il
+> controllo che l'ha smentita non è rileggere la nota, è **scomporre la cella contro il kit
+> voce per voce** — e le quattro voci tornano solo con le stringhe giuste.
+
+> **E il gemello sano stava nella stessa schermata.** Le bande `sm`, `md` e `lg` di `a06`
+> portavano i testi del kit; solo `xs` no. *L'incoerenza fra bande della stessa pagina è il
+> rilevatore che non chiede il kit* — l'avevo davanti e ho cercato la causa nella geometria.
 
 ## Tre trappole ripagate, e una nuova
 

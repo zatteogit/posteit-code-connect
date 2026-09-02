@@ -12493,6 +12493,28 @@ ragione scritta nel nome; **ridondanza vera** (~40 frame `Heading N`/`p`/`title`
 attorno a un solo TEXT); e **casi ambigui** dove l'involucro ha un sizing diverso dal figlio.
 Prima di toccarne uno, va misurato che cosa portano le sue **istanze**.
 
+### L'ultima riga si è chiusa contraddicendo la mia stessa diagnosi (02/09)
+
+Delle 16 righe rotte dall'errore, 15 erano tornate al kit e la sedicesima — `a06 — xs`, **−4** —
+l'avevo archiviata come «residuo dichiarato», scrivendo che il padding era quello *misurato* e
+che il `price-info` di `a06` misura 24 dove il gemello di `a01` ne fa 28. Rimisurata sul kit:
+la cella `.advantage-detail-spec py-1` è **134** a 414 con padding `4/0/4/0` e contenuto
+**126**, di cui `price-info` **24** — cioè il padding era giusto e il numero che citavo come
+anomalia era il valore del kit. A divergere erano i **testi**: i quattro nodi del prezzo
+portavano i **default del set** e `Info` aveva interlinea **20** invece di 24. Copiati testi e
+stili dalla banda `md`, la pagina esce **2335** e il gate torna a **559 878,4052** — quattro
+parti identiche alla cifra.
+
+> **Una diagnosi che nomina numeri veri e ne trae una conclusione falsa è più pericolosa di un
+> residuo senza causa, perché nessuno la riapre.** «Il padding è quello misurato» chiudeva la
+> voce; i 4px non stavano nella scatola ma nell'**interlinea di un testo che non era nemmeno
+> quello del kit**. Il controllo che la smentisce non è rileggere la nota: è **scomporre la
+> cella contro il kit voce per voce**, e le quattro voci tornano solo con le stringhe giuste.
+
+> **E il gemello sano stava nella stessa schermata**: `sm`, `md` e `lg` di `a06` avevano i testi
+> del kit, solo `xs` no. *L'incoerenza fra bande della stessa pagina è il rilevatore che non
+> chiede il kit* — l'avevo davanti e ho cercato la causa nella geometria.
+
 ### Quando un involucro è ridondante, e quando nomina un elemento del kit
 
 Chiusa la classe con **47 involucri sciolti e zero pixel mossi** (204 altezze identiche alla
