@@ -452,3 +452,80 @@ sovrapposizione invece di correggerla).
 Cancello: **204 altezze identiche alla cifra** (168 658,6424 · 131 318,0096 · 130 040,3335 ·
 129 861,4197 = **559 878,4052**), zero stantie, zero sbordi — i cartigli vivono sulle page di
 libreria e non possono muovere i frame delle pagine d'esempio.
+
+## §14 — I nomi: «default» che non e default, e i bottoni che non sono componenti (02/09)
+
+Due direttive dell'utente nello stesso giro, e la misura le ha unite: *«dubito che il button
+sia un public component per quello che ci siamo detti»* e *«ci sono un sacco di cose chiamate
+default che default non sono su kit»*.
+
+### Il tier: zero bottoni composti in pagina
+
+Censite le istanze sui 51 frame campionati, col predicato giusto — non «e composto in pagina?»,
+che qui non discrimina (tutto vive nello slot di `.layout/body`), ma **di CHI e lo slot che ti
+contiene**. Risultato per la famiglia bottoni: **24 «in pagina» e 57 dentro un componente**; e
+guardando il genitore diretto dei 24, **nessuno e composto davvero in pagina** — stanno tutti
+dentro un `.btn-container` (che *e* `button-group/default`) oppure dentro un FRAME grezzo che
+porta il nome del componente stesso, spesso col nome vecchio (`FRAME button/default/on-light`).
+
+> **Il predicato ovvio non discrimina, e quello che discrimina non e una profondita: e una
+> relazione.** «Composto direttamente in pagina» conta 51 nodi su ~2000 — il solo guscio — e
+> assolve tutti. La domanda che separa i tre tier e *di chi e lo slot*: se e di un `.layout/*`
+> la pagina ti compone, se e di un componente vero qualcuno ti INSERISCE. E la conferma finale
+> non viene dal conteggio ma dal **genitore diretto**: un wrapper grezzo che porta il nome del
+> componente e la firma di chi ha emulato a mano il contenitore.
+
+### Il nome: `.btn-default` esiste, e in Figma si chiamava altrimenti
+
+`.btn-default` e una classe vera del kit — **234 occorrenze nel markup** — e in Figma si
+chiamava `button/text/default`, mentre `button/default` modellava `.btn-primary`/`.btn-secondary`,
+che nel kit quel nome non ce l'hanno. Direttiva: *«seguiamo il kit il piu possibile»*.
+
+| oggi | ancora kit | prima |
+|---|---|---|
+| `building-blocks/button/default` | **`.btn-default`** | `button/text/default` |
+| `building-blocks/button/default/on-intro` | `.concept-b .btn-default` | `button/text/on-intro` |
+| `building-blocks/button/solid` | `.btn-primary` · `.btn-secondary` | `button/default` |
+| `building-blocks/button/icon` | `.btn-icon` | `button/icon` |
+| `building-blocks/link` | `.btn-link` | `link/default` |
+| `building-blocks/link/lever` | `.link-lever` | `link/lever` |
+| `building-blocks/link/icon` | — | `link/icon` |
+
+> **Il riciclo di un nome e pericoloso, e le due decisioni prese insieme lo tolgono.** Riportare
+> `default` sul `.btn-default` significherebbe usare `button/default` per una cosa diversa da
+> ieri: ogni commento e ogni template scritto prima diventerebbe ambiguo **senza che niente lo
+> segnali**. Ma il ri-tiering cambia il prefisso di tutti e sette, quindi
+> `building-blocks/button/default` e un nome che non e mai esistito e il vecchio sparisce del
+> tutto. *Due decisioni che prese da sole hanno un costo, prese insieme lo annullano.*
+
+> **`solid` non e nel kit, e la descrizione lo dichiara.** Cercata la vetrina dei bottoni: non
+> esiste come pagina, quindi il kit non ha nemmeno un «nome umano» per il ramo. `.btn-primary` e
+> `.btn-secondary` non hanno un cappello: «solid» nomina il tratto che li accomuna — gli unici
+> due `.btn` con un fondo dipinto. Dove il kit non ha una parola si sceglie un nome descrittivo
+> e **si scrive nella descrizione che non e un'ancora**, altrimenti chi verifica lo cerca nel
+> CSS e apre una voce che non esiste.
+
+### E nove «default» che non discriminavano niente
+
+Per ogni famiglia con `/default` in coda ho contato i **fratelli sotto lo stesso prefisso**:
+dove non ce ne sono, `default` non distingue nulla ed e un segmento vuoto.
+
+- `comparison` · `wizard` · `tile` · `media` · `object-related` · `table` · `social-bar` —
+  `/default` tolto, l'albero perde un livello e non perde informazione.
+- `simple/call` (era `call/default`) e `simple/news` (era `news/default`) — **non era un
+  suffisso vuoto, era un ramo sbagliato**: nel kit sono `.panel-cards-default-call` e
+  `.panel-cards-default-news`, cioe due modificatori di `.panel-cards-default`, che in Figma e
+  `simple/default`. Quattro membri della stessa famiglia del kit stavano in tre rami paralleli.
+
+Restano dodici `/default` **legittimi** — quelli che distinguono il caso base da varianti
+nominate (`bg/default` vs `bg/stretch`, `list/default` vs `list/file`, …) e quello di
+`simple/default`, che e letteralmente `.panel-cards-default`.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052) dopo entrambe le passate, `tsc`
+pulito, **16 template Code Connect** riallineati (9 + 7), zero rename senza template.
+
+⚠ Aperti, e nominati dalla rigenerazione dei cartigli: due blocchi **MISTI**. `Action · button/text`
+contiene i due bottoni text **e `navbar/object`**, che modella `.navbar-object` (la barra slim
+dell'header, zero istanze) ed e finito li per associazione visiva — nel kit non e un `.btn`, e
+il suo posto e Navigation. `Card · advantage-detail-spec` mescola l'atomo `contenitore` coi due
+building block `riga`/`boxed`. Tutti e due si chiudono col giro degli spostamenti.

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=389-2257
 // source=kit_posteit_current/includes-da/object/cards-comparison-01.html
-// component=comparison/default
+// component=comparison
 import figma from 'figma'
 
 const instance = figma.selectedInstance
