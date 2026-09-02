@@ -17,9 +17,8 @@ const paragraph = instance.getString('p')
 // (_utilities.scss riga 2933) — è lo stesso in tutti i breakpoint.
 // Tutti i valori mappano quindi alla stessa stringa vuota (mappati TUTTI:
 // nessuno resta `undefined`) e la property è esposta in metadata.props.
-// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è stato collassato a `xs | sm` (giro
-// del 06/08 sugli assi responsive). Con la cascata Bootstrap `sm` vale
-// sm-md-lg: `md` e `lg` erano chiavi morte, nessuna istanza le risolve.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set espone `xs | sm`. Con la cascata Bootstrap
+// `sm` copre sm-md-lg.
 const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
   xs: '',

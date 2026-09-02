@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14381-122266
 // source=kit_posteit_current/includes-da/object/pills-campaign-alfa-01.html
-// component=.building-blocks/campaign-slide
+// component=building-blocks/campaign-slide
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -8,14 +8,10 @@ const instance = figma.selectedInstance
 // UN pannello del banner di campagna: nel kit è `.campaign-alfa-element`
 // (pills-campaign-alfa-00.html righe 5-30, ripetuto due volte in -01.html),
 // cioè la coppia immagine + blocco di testo. Il contenitore che li mette in
-// sequenza è `banner-campagna`, che dal 19/08 lo ospita in uno SLOT `Slide`.
+// sequenza è `banner-campagna`, che lo ospita in uno SLOT `Slide`.
 //
-// PERCHÉ ESISTE COME COMPONENTE A SÉ. Fino al 19/08 il testo del pannello stava
-// come property sul contenitore (`title`, `lead`, `p`, `note` su
-// `banner-campagna`), e quel modello poteva descrivere UN pannello solo — il
-// punto 3 delle divergenze di banner-campagna.figma.ts diceva esattamente
-// questo. Con carosello attivo il kit ne ha due o più: quanti sono lo decide la
-// pagina, quindi il pannello è un componente e il contenitore uno slot.
+// Il testo appartiene al singolo pannello e il contenitore gestisce la sequenza:
+// ogni slide ha i propri testi (`title`, `lead`, `p`, `note`).
 const title = instance.getString('title')
 const lead = instance.getString('lead')
 const paragraph = instance.getString('p')

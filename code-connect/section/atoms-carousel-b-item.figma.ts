@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36222
 // source=kit_posteit_current/assets-da/core/js/poste-it.js
-// component=.atoms/carousel-b-item
+// component=atom/carousel-b-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -14,8 +14,7 @@ const instance = figma.selectedInstance
 // dentro un `<ul class="slick-dots">` appeso a `.slick-dots-hero-progressive`,
 // che nel markup è un `<div>` VUOTO (content-hero-00.html riga 467).
 //
-// LA RESA NON STA NEL CSS — misurato dal DOM il 07/08 su home.shtml a
-// 375/768/992/1200. `createHeroProg()` (poste-it.js 452-517) scrive stili INLINE
+// LA RESA NON STA NEL CSS — nel DOM (su home.shtml a 375/768/992/1200): `createHeroProg()` (poste-it.js 452-517) scrive stili INLINE
 // su ogni puntino a ogni giro dell'autoplay, e l'inline vince sul foglio:
 //   inattivo  background #909194            border 1px #909194   (stopHeroProg)
 //   attivo    background linear-gradient(90deg, #0047bb, N%, transparent N%)

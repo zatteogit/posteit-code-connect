@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2930-20443
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=Footer
+// component=footer
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -37,9 +37,9 @@ const area = instance.getEnum('area', {
 // Il set ha solo `xs`, `sm` e `md`: la variante `lg` NON esiste — vedi
 // DIVERGENZE punto 4.
 const breakpoint = instance.getEnum('breakpoint', {
-  md: '',
-  sm: '',
-  xs: '',
+  md: 'md',
+  sm: 'sm',
+  xs: 'xs',
 })
 
 // Le icone social sono istanze figlie ripetute di `.atoms/social-icons`, già
@@ -47,23 +47,26 @@ const breakpoint = instance.getEnum('breakpoint', {
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
-const socials = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atoms-social-icons',
-)
+const socialBar = instance.findConnectedInstance('footer-social-bar')
+const socialBarCode =
+  socialBar && socialBar.type === 'INSTANCE' ? socialBar.executeTemplate().example : ''
 
-function socialAt(index: number) {
-  const social = socials[index]
-  if (social && social.type === 'INSTANCE') {
-    return social.executeTemplate().example
-  }
-  return ''
-}
+const accordion = instance.findConnectedInstance('footer-accordion')
+const accordionCode =
+  accordion && accordion.type === 'INSTANCE' ? accordion.executeTemplate().example : ''
 
-const s1 = socialAt(0)
-const s2 = socialAt(1)
-const s3 = socialAt(2)
-const s4 = socialAt(3)
-const s5 = socialAt(4)
+const publicLinks =
+  breakpoint === 'md'
+    ? figma.code`
+                <div class="row hidden-sm hidden-xs mt-2">
+                  <div class="col-sm-4">
+                    <h3 class="h6 block">Titolo colonna</h3>
+                    <ul class="footer-column list-unstyled">
+                      <li><a title="Voce" href="#">Voce</a></li>
+                    </ul>
+                  </div>
+                </div>`
+    : accordionCode
 
 const LOGHI = '/assets-da/core/img/loghi'
 
@@ -80,20 +83,13 @@ const infoBlock = figma.code`
                       <img src="${LOGHI}/logo-poste-italiane-medium.png" srcset="${LOGHI}/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane" class="pull-sm-left pull-md-not img-responsive m-auto m-sm-0">
                     </div>
                     <div class="text-xs-center text-sm-left pull-sm-left pull-md-not social-bar-container">
-                      <ul class="social-bar pt-3 p-sm-0">${s1}${s2}${s3}${s4}${s5}</ul>
+                      ${socialBarCode}
                     </div>
                   </div>
                 </div>
               </div>
               <div class="col-md-10">
-                <div class="row hidden-sm hidden-xs mt-2">
-                  <div class="col-sm-4">
-                    <h3 class="h6 block">Titolo colonna</h3>
-                    <ul class="footer-column list-unstyled">
-                      <li><a title="Voce" href="#">Voce</a></li>
-                    </ul>
-                  </div>
-                </div>
+                ${publicLinks}
               </div>
             </div>
           </div>
@@ -145,7 +141,7 @@ const mainBlock = figma.code`
                           <img loading="eager" src="${LOGHI}/logo-poste-italiane-medium.png" srcset="${LOGHI}/logo-poste-italiane-medium@2x.png 2x" alt="Poste Italiane" class="pull-sm-left">
                         </div>
                         <div class="text-xs-center text-sm-left pull-sm-left social-bar-container">
-                          <ul class="social-bar p-0">${s1}${s2}${s3}${s4}${s5}</ul>
+                          ${socialBarCode}
                         </div>
                       </div>
                     </div>
@@ -173,34 +169,20 @@ const fasciaSuperiore = !mostraFasciaSuperiore ? '' : area === 'privata' ? mainB
 const body = figma.code`${fasciaSuperiore}${extraBlock}`
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `area` ERA MAPPATA SU VALORI CHE IN FIGMA NON ESISTONO — CORRETTO. Una
-//    versione precedente di questo template mappava `info`, `extra` e `main`,
-//    cioè i nomi dei tre include del kit, mentre in Figma i valori sono
-//    `pubblica` e `privata-dispositive-VOL-preventivatori`. Nessuno dei tre
-//    coincideva: `getEnum` restituiva `undefined` per QUALUNQUE variante, non
-//    solo per una.
-//    Verificato sul kit, la property Figma è più corretta di com'era la
-//    mappatura: `area` non sceglie una porzione del footer, sceglie l'area di
-//    sito, e le porzioni ne discendono. `footer-content-main.html` non compare in
-//    nessuna delle pagine sotto `pages/posteit/`, e compare in 15 pagine sotto
-//    `pages/posteit-area/`.
-//    Resta da rinominare il valore `privata-dispositive-VOL-preventivatori`, che
-//    è lungo e mescola tre cose; e `main` nel kit è un nome infelice per il
-//    footer ridotto dell'area privata.
+// 1) `area` sceglie l'area di sito (`pubblica` vs `privata-dispositive-VOL-preventivatori`),
+//    e le porzioni ne discendono: `footer-content-main.html` compare nell'area privata
+//    mentre `footer-content-info.html` nell'area pubblica.
 // 2) SOTTO sm LE COLONNE DIVENTANO UN ACCORDION. Il kit nasconde la riga di
 //    colonne con `hidden-sm hidden-xs` (footer-content-info.html riga 67) e ne
-//    mostra una seconda con un `.panel-group.panel-group-accordion` che contiene
-//    le stesse voci: è markup DUPLICATO, non una riorganizzazione CSS. Emetto la
-//    sola forma a colonne. La variante mobile andrebbe modellata — e nel kit
-//    andrebbe eliminata la duplicazione, che è già oggi una fonte di
-//    disallineamento fra le due liste.
+//    mostra una seconda con un `.panel-group.panel-group-accordion`. La forma
+//    mobile è ora modellata da `footer/accordion`; resta nel kit la duplicazione
+//    dei contenuti fra colonne desktop e item mobile.
 // 3) LE COLONNE DI LINK NON HANNO PROPERTY. Né i titoli, né le voci, né il numero
 //    di colonne: emetto una colonna segnaposto. È il contenuto principale del
 //    footer e serve uno slot.
-// 4) `dettaglio/019a-plus-m` è dichiarata fra le dipendenze: è l'indicatore
-//    dell'accordion mobile del punto 2. Non la risolvo perché quella forma non la
-//    emetto — e comunque nell'accordion del kit il segno è uno pseudo-elemento
-//    del toggle, non un'icona (vedi il punto 1 di
+// 4) `dettaglio/019a-plus-m` è dichiarata fra le dipendenze come indicatore
+//    dell'accordion mobile, ma nel kit il segno è uno pseudo-elemento del toggle,
+//    non un'icona nel markup (vedi il punto 1 di
 //    building-blocks-accordion-item.figma.ts).
 // 5) `Poste Italiane` (il logo) viene da una LIBRERIA ESTERNA e non è
 //    risolvibile: emetto l'`<img>` del kit.
@@ -208,10 +190,7 @@ const body = figma.code`${fasciaSuperiore}${extraBlock}`
 //    `<button class="btn btn-cta btn-primary back-to-top">`
 //    (footer-content-extra.html righe 23-27): non compare fra le dipendenze in
 //    Figma. Non lo emetto.
-// 7) IL BREAKPOINT `lg` NON ESISTE. Il set ha solo `xs`, `sm` e `md`: manca
-//    proprio la variante desktop, cioè quella in cui il footer si vede più
-//    spesso. Una versione precedente di questo template la mappava, ma era un
-//    valore fantasma. Da aggiungere in Figma.
+// 7) IL BREAKPOINT `lg` NON È MODELLATO: il set espone `xs`, `sm` e `md`.
 export default {
   example: figma.code`<footer id="footer">${body}</footer>`,
   id: 'footer',

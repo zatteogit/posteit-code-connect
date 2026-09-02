@@ -62,13 +62,8 @@ const uploadingArea = figma.code`
 const isUploading = state === 'uploading'
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`success` ed `error` non esistono nel kit~~ CHIUSA il 05/08: **rimosse da
-//    Figma**. La prova è per valore, non per nome: scansione di color/background/
-//    border-*/fill/stroke/outline su ogni nodo e pseudo dei sottoalberi upload
-//    cercando #BA1B1B, #006D36 e #DF7400 → **zero occorrenze**, mentre gli stessi
-//    tre colori compaiono su **213 elementi della stessa pagina**. Nel kit l'esito
-//    di un caricamento è mostrato ALTROVE, nella `ul.list-file` fratella: è un
-//    altro componente da comporre, non una variante.
+// 1) L'esito del caricamento (`success` / `error`) nel kit è mostrato nella
+//    `ul.list-file` separata: è un componente distinto da comporre, non una variante.
 // 2) LA PERCENTUALE È UNO STILE INLINE. Nel kit l'avanzamento è un
 //    `style="background: linear-gradient(90deg, #eef0ff 54%, #f6f6f6 54%)"`
 //    scritto a mano sul `.dragging-upload-percentage` (riga 631): due colori

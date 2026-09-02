@@ -43,7 +43,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// DUE SLOT, e il template li ignorava entrambi fino al 14/08.
+// Il componente espone due SLOT (`Slide` e `Pillole`).
 // `Slide` è il pannello vero e proprio — il contenuto che una pagina autora —
 // e `Pillole` la fascia delle pillole dentro di esso. Prima le pillole erano
 // risolte a **tre indici fissi** (`pillAt(0..2)`), che è la forma cablata che
@@ -67,9 +67,7 @@ const ctaBlock = hasCta
 const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg'
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~IL CAROSELLO CHE LO CONTIENE NON È MODELLATO~~ FALSA, e lo era da un
-//    pezzo. Letto l'albero della variante `lg`: questo componente **è** il
-//    carosello — porta lo slot `Slide` col pannello, l'istanza
+// 1) Questo componente **è** il carosello hero — porta lo slot `Slide` col pannello, l'istanza
 //    `.atoms/carousel-b` coi cinque puntini e la pausa, e le due frecce. Non è
 //    il singolo pannello. La riga diceva il contrario e nessuno l'ha
 //    ricontrollata: una divergenza scritta invecchia come qualunque altra

@@ -32,9 +32,8 @@ const picturePosition = instance.getEnum('picture-position', {
 // (_base-element.scss 6268-6312): è CSS sullo stesso markup. Tutti i valori
 // mappano quindi a stringa vuota — mappati TUTTI, così nessuno resta
 // `undefined` — e la property resta esposta in metadata.props.
-// ⚠ IL TAGLIO, NON L'ETICHETTA: il set è ora `xs | sm | lg` (giro del 06/08
-// sugli assi responsive). Con la cascata Bootstrap `sm` vale sm-md: `md` era
-// una chiave morta, nessuna istanza la risolve.
+// ⚠ IL TAGLIO, NON L'ETICHETTA: il set espone `xs | sm | lg`. Con la cascata Bootstrap
+// `sm` copre sm-md.
 const breakpoint = instance.getEnum('breakpoint', {
   lg: '',
   sm: '',

@@ -8,7 +8,7 @@ import figma from 'figma'
 // Emette il solo <svg>: il wrapper <span class="icon"> lo mette il genitore
 // (vedi i template in code-connect/action/), altrimenti si raddoppia.
 // Il componente era nominato 008b-navigate-next-m in Figma: rinominato in 008a
-// per allinearlo allo sprite (008b era gia' di navigate-before).
+// per allinearlo allo sprite (008b era già di navigate-before).
 const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
 const ID = '008a-navigate-next-m'
 

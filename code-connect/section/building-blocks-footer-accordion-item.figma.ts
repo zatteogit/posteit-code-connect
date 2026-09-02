@@ -14,6 +14,7 @@ const instance = figma.selectedInstance
 // `data-parent="#accordion-footer-info"` più `panel-group-unique` sono l'idioma
 // Bootstrap dell'accordion a voce singola: aprendone una si chiude l'altra.
 const label = instance.getString('label')
+const idSuffix = instance.getString('Id suffix')
 
 // IL CORPO È UNO SLOT, e la ragione è editoriale prima che tecnica: le cinque
 // colonne del piede hanno link diversi e in numero diverso l'una dall'altra.
@@ -36,31 +37,26 @@ const state = instance.getEnum('state', {
 })
 const aperto = state === 'open'
 
-// DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) GLI `id` SONO ACCOPPIATI A COPPIE E NON SONO UNA PROPERTY. Nel kit ogni
-//    voce ha `id="headingFooterNN"` sull'intestazione e `id="collapsefooterNN"`
-//    sul corpo, richiamati da `href`, `aria-controls` e `aria-labelledby`: sono
-//    quattro riferimenti che devono restare coerenti. Emetto `01`: chi incolla
-//    più di una voce deve rinumerarle, o l'accordion apre sempre la prima.
-// 2) IL SEGNO `+`/`-` NON È UN NODO. Nel kit è lo pseudo-elemento
+// DIVERGENZE FIGMA/CODICE residue.
+// 1) IL SEGNO `+`/`-` NON È UN NODO. Nel kit è lo pseudo-elemento
 //    `.panel-group-accordion .accordion-toggle::after` — `+` chiuso e `-`
 //    aperto — quindi non compare nel markup e non va emesso. In Figma è un
 //    layer, ed è giusto che lo sia: va solo saputo che non si copia.
-// 3) IL COMPONENTE NON DICE CHE VALE SOLO SOTTO 992. Non ha asse breakpoint, e
+// 2) IL COMPONENTE NON DICE CHE VALE SOLO SOTTO 992. Non ha asse breakpoint, e
 //    la riga che lo contiene nel kit è `visible-sm visible-xs`: da md questa
 //    forma non esiste. Chi guarda il set da solo non può saperlo.
-// 4) IL `title` DELL'ANCORA È DIVERSO DALL'ETICHETTA. Nel kit sono due testi
+// 3) IL `title` DELL'ANCORA È DIVERSO DALL'ETICHETTA. Nel kit sono due testi
 //    (`title="Lorem ipsum eiusdem sic"` sull'ancora che dice «Lorem ipsum»):
 //    il componente espone una property sola, quindi li emetto uguali.
 export default {
   example: figma.code`
     <div class="panel">
-      <div class="panel-heading" id="headingFooter01">
+      <div class="panel-heading" id="headingFooter${idSuffix}">
         <div class="panel-title">
-          <a class="accordion-toggle${aperto ? '' : ' collapsed'}" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter01" aria-expanded="${aperto ? 'true' : 'false'}" aria-controls="collapsefooter01" title="${label}">${label}</a>
+          <a class="accordion-toggle${aperto ? '' : ' collapsed'}" role="button" data-toggle="collapse" data-parent="#accordion-footer-info" href="#collapsefooter${idSuffix}" aria-expanded="${aperto ? 'true' : 'false'}" aria-controls="collapsefooter${idSuffix}" title="${label}">${label}</a>
         </div>
       </div>
-      <div id="collapsefooter01" class="panel-collapse collapse${aperto ? ' in' : ''} nojs-block" role="region" aria-labelledby="headingFooter01">
+      <div id="collapsefooter${idSuffix}" class="panel-collapse collapse${aperto ? ' in' : ''} nojs-block" role="region" aria-labelledby="headingFooter${idSuffix}">
         <div class="panel-body">
           <ul class="footer-column list-unstyled">${voci}</ul>
         </div>

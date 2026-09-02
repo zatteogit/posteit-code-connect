@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36225
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=.atoms/carousel-b
+// component=.atom/carousel-b
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -38,11 +38,8 @@ const breakpoint = instance.getEnum('breakpoint', {
   md: '',
 })
 
-// I puntini stanno in uno SLOT `Dots` dal 19/08, e prima erano risolti a
-// CINQUE INDICI FISSI (`dotAt(0..4)`): un carosello con sei pannelli ne perdeva
-// uno in silenzio, e uno con tre emetteva due `<li>` vuoti. Quanti puntini ci
-// sono lo decide quante slide ha il carosello, cioè la pagina — che è
-// esattamente ciò che uno slot esprime e un elenco di indici no.
+// I puntini sono ospitati nello SLOT `Dots`: quanti puntini ci sono lo decide
+// l'istanza di carosello che li ospita.
 // `getSlot` torna `ResultSection[]`: si interpola, mai concatenato con `+` o
 // `.join()`.
 //
@@ -61,23 +58,20 @@ const dots = instance.getSlot('Dots')
 //    accessible-slick-theme.scss riga 23 e 155-170). Non risolvo l'istanza
 //    dell'icona ed emetto la forma generata: va deciso se allineare il tema slick
 //    allo sprite — che sarebbe più coerente — o togliere la dipendenza da Figma.
-// 1-bis) IL GLIFO DI PAUSA È DIVERSO PER COSTRUZIONE, e la differenza è
-//    misurata: nel kit è il carattere del font `slick` (18px, #0047bb),
-//    inchiostro 15,5 x 15,5, due barre da 6,5 con 2,5 di stacco (campionamento
-//    pixel a scala 4 su home.shtml a 1200); in Figma è
-//    `dettaglio/057a-pause-m` della library esterna, inchiostro 15. Non è stata
-//    compensata: la regola di questo file è che le icone arrivino dalla library
-//    esterna così come sono. Il bottone del kit è 30x26 con padding 1px 6px.
+// 1-bis) IL GLIFO DI PAUSA È DIVERSO PER COSTRUZIONE:
+//    nel kit è il carattere del font `slick` (18px, #0047bb),
+//    inchiostro 15,5 x 15,5, due barre da 6,5 con 2,5 di stacco; in Figma è
+//    `dettaglio/057a-pause-m` della library esterna, inchiostro 15.
+//    Il bottone del kit è 30x26 con padding 1px 6px.
 // 2) NEL DOM IL BOTTONE PAUSA NON STA QUI. Slick lo mette in cima allo slider
 //    (`prependTo(_.$slider)`, slick.js riga 623), non dentro
 //    `.hero-h-scroll-controls`: è il CSS a portarlo visivamente accanto ai
 //    puntini (`position: absolute`, _campaign.scss 349-354). Lo emetto insieme ai
 //    puntini perché è così che il componente Figma lo disegna, ma la posizione
 //    reale nel DOM è un'altra.
-// 3) ✅ CHIUSO il 19/08 — il numero di puntini non è più cablato: `Dots` è uno
-//    SLOT e il puntino è `.atoms/carousel-b-item`. Resta vero il fondo della
-//    vecchia nota: nel kit i puntini non stanno nel markup, li conta e li
-//    disegna slick. Il componente li modella perché il disegno deve mostrarli.
+// 3) Il numero di puntini è modellato: `Dots` è uno SLOT e il puntino è
+//    `.atoms/carousel-b-item`. Nel kit i puntini non stanno nel markup, li conta e
+//    li genera slick. Il componente li modella perché il disegno deve mostrarli.
 // 4) IL NOME È OPACO. `.atoms/carousel-b` non dice che è la barra dei controlli
 //    dell'hero: "b" distingue questo carosello da un altro, ma solo per chi
 //    conosce la convenzione. Da rinominare, per esempio `hero/carousel-controls`.

@@ -1,14 +1,12 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12580-47
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=layout/page-shell
+// component=.layout/page-shell
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// LO SCHELETRO, ed è il componente che `code-connect/pagine/README.md` chiedeva
-// da luglio: «il modo giusto di risolverla è un componente `layout/page-shell`
-// in Figma, con tre slot, che se li porti dietro». Ora esiste, e questo è il
-// suo template.
+// LO SCHELETRO (`layout/page-shell`): ospita i tre slot principali della pagina
+// (skip link, header, main, footer).
 //
 // Cosa ci mette dentro il kit, uguale su tutte e 54 le pagine (home.shtml
 // righe 9-493):
@@ -23,9 +21,9 @@ const instance = figma.selectedInstance
 // `<main>` e gli `<aside>`. I primi due li porta questo componente; i terzi
 // no, ed è una scelta: sono sovrapposizioni, e si compongono con
 // `Offcanvas/Default` SOPRA la pagina invece che dentro il suo flusso.
-const intestazione = instance.getSlot('Intestazione')
-const contenuto = instance.getSlot('Contenuto')
-const footer = instance.getSlot('Footer')
+const intestazione = instance.getSlot('header')
+const contenuto = instance.getSlot('main')
+const footer = instance.getSlot('footer')
 
 // `tabindex="-1"` sul `<main>` NON È DECORATIVO: è ciò che rende efficace il
 // primo salto. Senza, il browser sposta la vista ma non il focus, e chi naviga
@@ -40,30 +38,20 @@ const mostraSkipLink = instance.getBoolean('mostra-skip-link')
 const mostraSfondo = instance.getBoolean('mostra-sfondo')
 const bodyClasses = ['no-js', mostraSfondo ? 'pattern-simple-01' : ''].filter(Boolean).join(' ')
 
-// Gli skip link sono istanze figlie di `.atom/skip-link`, gia' mappato: le
-// risolvo per id Code Connect invece di riscriverle. Condividono il nome del
-// layer, quindi `findConnectedInstance` restituirebbe sempre la prima.
-// `executeTemplate()` torna `ResultSection[]`: si interpola, non si concatena.
-const salti = instance.findConnectedInstances((node) => node.codeConnectId() === 'atom-skip-link')
-
-function saltoAt(index: number) {
-  const salto = salti[index]
-  if (salto && salto.type === 'INSTANCE') {
-    return salto.executeTemplate().example
-  }
-  return ''
-}
-
 const skipLinks = mostraSkipLink
   ? figma.code`
     <nav id="skiplink" aria-label="Navigazione di pagina">
-      <ul>${saltoAt(0)}${saltoAt(1)}${saltoAt(2)}</ul>
+      <ul>
+        <li><a class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto</a></li>
+        <li><button id="skipBtnHelp" class="skip-link sr-only-focusable-abs">Apri la barra di assistenza</button></li>
+        <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer</a></li>
+      </ul>
     </nav>`
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) GLI SKIP LINK SONO SOVRAPPOSTI, E IL DISEGNO NON PUÒ MOSTRARLO. Misurato
-//    dal DOM su tutte e 54 le pagine: le voci sono in `position: absolute` a
+// 1) GLI SKIP LINK SONO SOVRAPPOSTI, E IL DISEGNO NON PUÒ MOSTRARLO. Nel DOM
+//    le voci sono in `position: absolute` a
 //    `top: 10, left: 0` rispetto al `<nav>`, cioè **tutte nello stesso punto**.
 //    Se ne vede una per volta, quella che ha il focus. Una board che le
 //    disegna in fila descrive una cosa che non accade mai; se il componente le

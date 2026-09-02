@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12580-40
 // source=kit_posteit_current/pages/posteit/home.shtml
-// component=layout/content-wrap
+// component=.layout/content-wrap
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -11,8 +11,7 @@ const instance = figma.selectedInstance
 //
 //   .content  →  .content-wrap  →  .container
 //
-// il `.content` NON dipinge quasi mai (misurato su 54 pagine: dipinge solo
-// nelle intestazioni), e una pagina con due fasce di colore diverse è **un
+// il `.content` dipinge solo nelle intestazioni, e una pagina con due fasce di colore diverse è **un
 // `.content` con due `.content-wrap`**, non due `.content`.
 //
 // Il `.container` è Bootstrap puro (bootstrap.css 1584-1604): 744 · 964 · 1164
@@ -20,7 +19,7 @@ const instance = figma.selectedInstance
 // In Figma la larghezza è legata a `tech/container/{min,max}-width`, che è il
 // modo di dire la stessa cosa: il fluido a xs non è un valore, è l'assenza di
 // un valore.
-const contenuto = instance.getSlot('Contenuto')
+const contenuto = instance.getSlot('content')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) LO SFONDO NON HA PROPERTY. È la ragione per cui questo componente esiste

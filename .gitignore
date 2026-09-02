@@ -82,3 +82,12 @@ scratchpad/validazione-chiuse-*/**/*.png
 
 # Stato locale di Playwright CLI: sessioni, profili e cache della macchina.
 .playwright-cli/
+
+# Immagini sciolte nella RADICE: il repo non ha nessun asset di progetto al primo
+# livello — gli asset del kit stanno in `kit_posteit_current/`, gli scatti in
+# `scratchpad/`. Cinque PNG da 1,6 MB l'uno (meme, agosto) erano l'unica cosa in
+# `git status` che non fosse lavoro. E' la quinta volta che un binario usa e getta
+# si presenta al commit: la regola chiude la posizione, non i nomi.
+/*.png
+/*.jpg
+/*.jpeg

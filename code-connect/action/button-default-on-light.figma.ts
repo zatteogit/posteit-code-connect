@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9175-59572
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/default/on-light
+// component=button/default
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -45,20 +45,12 @@ if (icon && icon.type === 'INSTANCE') {
 // board xs, e questa property serve a **emettere la classe**.
 // Nel kit: 14 occorrenze di produzione su 8 file, 13 delle quali su `button`.
 //
-// ⚠ LA PROPERTY ERA SPARITA DAL SET, ed è stata rimessa il 14/08. Il set
-// dichiarava `Label Text`, `Has Icon`, `Icon Type`, `Is Link`, `Truncate
-// Label`, `Focus Ring`, `Size`, `Type`, `State`: il gemello `Truncate Label`
-// era sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un
-// valore falso — la classe `btn-xs-expand` non veniva emessa MAI, e il difetto
-// non si vedeva perché il markup restava valido, semplicemente senza il pieno
-// a xs. È lo stesso silenzio del `getEnum('state', …)` della testata (05/08),
-// con la differenza che qui il ramo perso non è mezzo componente ma un
-// modificatore, e che nessuno dei due gate di allora lo vedeva: `parse` guarda
-// la forma del file, `tsc` tratta i nomi di property come stringhe.
-// Rimessa come `Full Width At Xs#13965:0`, BOOLEAN non visiva con default
-// `false` — stessa forma di `Is Link` e `Truncate Label`, che è l'idioma di
-// questo file per «modificatore che agisce sul contenitore».
-const fullWidthAtXs = instance.getBoolean('Full Width At Xs')
+// `Full Width At Xs` è una property per emettere
+// `btn-xs-expand` quando il bottone è a piena larghezza a xs:
+const fullWidthAtXs = instance.getEnum('Full Width At Xs', {
+  false: false,
+  true: true,
+})
 
 // `btn-ellipsis` (`core.css:9990`) è `max-width: 100%` + `overflow: hidden` +
 // `text-overflow: ellipsis`. Misurato in un contenitore da 200px: senza la
@@ -140,19 +132,16 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 const focusRing = instance.getBoolean('Focus Ring')
 
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
-// false emette <button type="button">. Non e' un asse variante perche' non
-// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
-// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
-// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
-// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
-// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
-// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
-// latente, non uno stato reso.
-// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
-// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
-// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
-// gia' modellata dall'asse Margin.
-// Nel markup di PRODUZIONE del kit, per questa famiglia: 88 <a> / 22 <button>.
+// false emette <button type="button"> (88 <a> / 22 <button> nel markup del kit). Non è un asse variante perché
+// non cambia la resa: nel DOM, su 23 combinazioni di classe per 4 larghezze
+// (375/768/992/1200), ogni elemento da solo nel contenitore ha proprietà
+// calcolate identiche (22 su 23). L'unica differenza è `.btn-overlay`, che su
+// <button> lascia passare il fondo UA #EFEFEF perché la classe non dichiara
+// background: nel kit quella classe compare solo su <a> (1 occorrenza).
+// Due elementi affiancati non isolano il tag, perché
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
+// 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
+// modellata dall'asse Margin.
 const isLink = instance.getBoolean('Is Link')
 
 export default {

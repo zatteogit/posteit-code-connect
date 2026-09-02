@@ -5,8 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// L'ONDA AZZURRA sotto la fascia dell'intestazione — la sagoma segnalata
-// dall'utente il 13/08. **Non è un elemento: è lo pseudo-elemento**
+// L'ONDA AZZURRA sotto la fascia dell'intestazione. **Non è un elemento: è lo pseudo-elemento**
 // `#content-abstract.concept-app.content-pattern::after` (core.css 8669-8692),
 // e per questo il template non emette un `<div>` ma le due classi che lo
 // accendono, che vanno sul `.content` dell'intestazione.
@@ -30,8 +29,7 @@ const pattern = instance.getEnum('pattern', {
 //    una figura diversa — alta 28, a `bottom: 0`, `background-position: top
 //    center`, e a xs due forme fatte solo di `box-shadow` bianca
 //    (core.css 8695-8703 e 12901-12920). Le due pagine dell'area clienti sono
-//    entrambe `mode-reverse`, quindi per loro questo componente è quello
-//    sbagliato: serve il suo gemello — che dal 15/08 **esiste**,
+//    entrambe `mode-reverse`, per le quali è presente il componente gemello
 //    `.atom/content-pattern/reverse` (14014:5341), col filetto bianco alto 28
 //    per sm·md·lg. La forma di xs resta un VECTOR dentro `abstract/my-poste`,
 //    perché è fatta di box-shadow e non di immagine.

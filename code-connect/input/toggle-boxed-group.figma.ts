@@ -32,10 +32,10 @@ const isRecommended = instance.getEnum('type', {
 })
 
 // Il tag è un figlio già mappato: lo riuso invece di riscrivere lo <span>.
-// L'etichetta e' il `value` del controllo annidato: nel kit il testo sta DENTRO
-// la <label> del `.form-check`, che e' emessa dal figlio. Lo risolvo per id Code
+// L'etichetta è il `value` del controllo annidato: nel kit il testo sta DENTRO
+// la <label> del `.form-check`, che è emessa dal figlio. Lo risolvo per id Code
 // Connect. `findConnectedInstance` torna un ErrorHandle truthy in caso di
-// fallimento, non `null`: per questo il controllo e' su `type === 'INSTANCE'`.
+// fallimento, non `null`: per questo il controllo è su `type === 'INSTANCE'`.
 const control = instance.findConnectedInstance('toggle-single-checkbox-radio')
 const label =
   control && control.type === 'INSTANCE' ? control.getString('value') : 'Etichetta opzione'
@@ -67,7 +67,7 @@ const subtitleBlock = hasSubtitle ? figma.code`<div class="ms-5 ps-1">${subtitle
 //    Stesso refuso già corretto su `Card/detailed/bg` (property, non valore).
 // 2) ~~Manca l'etichetta~~ RISOLTA il 05/08 senza aggiungere una property: il
 //    testo principale vive nel controllo annidato `toggle/single/checkbox-radio`,
-//    che ha gia' la sua property TEXT `value`, e lo leggo da li'. Aggiungerne una
+//    che ha già la sua property TEXT `value`, e lo leggo da lì. Aggiungerne una
 //    seconda sul genitore avrebbe creato l'ennesima property duplicata fra
 //    genitore e figlio (`DIVERGENZE-FIGMA.md` A5), da tenere allineata a mano.
 // 2b) NOTA STORICA. Il componente ha una property TEXT per il SOTTOTITOLO ma

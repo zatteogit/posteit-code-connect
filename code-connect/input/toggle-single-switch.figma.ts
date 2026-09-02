@@ -59,8 +59,7 @@ const example =
 //    posizione dell'interruttore, i commenti del kit ("label DX" / "label SX")
 //    quella dell'etichetta. È la stessa cosa detta al contrario, e si presta a
 //    errori di lettura. Vale la pena allineare i nomi da una parte o dall'altra.
-// 2) ~~tre nomi diversi per lo stesso stato~~ CHIUSA il 05/08: tutta la catena
-//    toggle usa `state = enabled|disabled[|error]` e `selected = true|false`.
+// 2) Gli stati condividono la convenzione `state = enabled|disabled` e `selected = true|false`.
 // 3) Manca uno stato di errore, che invece esiste sul gemello checkbox-radio.
 //    Nel DLS non c'è `.toggles.has-error`, quindi la mancanza è coerente col
 //    codice — ma va confermato che un interruttore non debba mai segnalare un

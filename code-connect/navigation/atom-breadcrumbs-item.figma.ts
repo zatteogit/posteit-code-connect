@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=11805-1531
 // source=kit_posteit_current/pages/ui-elements-components.shtml
-// component=.atom/breadcrumbs-item
+// component=atom/breadcrumbs-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -30,7 +30,8 @@ const first = instance.getEnum('first', {
 
 const trim = instance.getEnum('trim', {
   false: false,
-  true: true,
+  clamp: true,
+  dots: true,
 })
 
 // Il CSS applica il trim soltanto a `li + li:not(:last-child) span[data-trim]`:

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3132-45865
 // source=kit_posteit_current/pages/posteit/scheda-concept-a03-tabella.shtml
-// component=.building-blocks/advantage-detail-spec/riga
+// component=building-blocks/advantage-detail-spec/riga
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -23,7 +23,7 @@ const instance = figma.selectedInstance
 // `py-1 ps-md-4 border-md-left`, … — e l'elemento base non ha nessun padding
 // suo: se lo mette ogni uso. Emetterne una sola darebbe a chi incolla lo snippet
 // la spaziatura di un contesto scelto a caso, e per giunta responsive
-// (`border-xs-bottom`, `border-sm-bottom`), cioe' variabile col breakpoint.
+// (`border-xs-bottom`, `border-sm-bottom`), cioè variabile col breakpoint.
 //
 // Il filetto è `border-xs-bottom border-sm-bottom`, che l'ULTIMA riga non porta
 // (riga 122 del kit): è una regola di posizione che la riga da sola non conosce

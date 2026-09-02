@@ -1,7 +1,12 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3514-49867
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=16317-4312
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=.atom/carousel-servizio/sm-xs
+// component=.atom/carousel-servizio
 import figma from 'figma'
+
+const instance = figma.selectedInstance
+const label = instance.getString('Label')
+const href = instance.getString('Href')
+const imageUrl = instance.getString('Image URL')
 
 // Una voce del carosello di servizi: nel kit è
 //   <p><a class="keybtn keybtn-large" href="#" title="…">
@@ -14,13 +19,9 @@ import figma from 'figma'
 // `<span class="keybtn-wrap">`, con `padding-top: 92px` che le fa spazio sopra
 // il testo (_base-element.scss 5220-5236).
 //
-// Il componente non ha NESSUNA property — vedi DIVERGENZE punto 1.
-//
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NESSUNA PROPERTY. Etichetta, illustrazione e destinazione del link sono
-//    tutte cablate nel disegno: emetto segnaposto. Per una voce di menu servizi
-//    l'etichetta e l'href sono l'intero contenuto — servono due property TEXT e
-//    una per l'immagine.
+// 1) Etichetta e illustrazione sono esposte. Destinazione e title del link non
+//    sono ancora property: restano segnaposto di integrazione.
 // 2) L'ILLUSTRAZIONE È UNO STILE INLINE, non una classe: il kit scrive
 //    `style="background-image: url('…')"` su ogni voce. Come per i colori delle
 //    progress bar, è un valore che il DLS dovrebbe assorbire — e finché non lo
@@ -35,7 +36,7 @@ import figma from 'figma'
 //    (`slidesToShow` 8 / 6 / 3.5 in poste-it.js righe 321-342). Il suffisso va
 //    tolto.
 export default {
-  example: figma.code`<p><a class="keybtn keybtn-large" href="#" title="Nome del servizio"><span class="keybtn-wrap" style="background-image: url('/assets-da/core/img/ico/ico-generic-sim@2x.png')">Nome del servizio</span></a></p>`,
-  id: 'atom-carousel-servizio-sm-xs',
+  example: figma.code`<p><a class="keybtn keybtn-large" href="${href}" title="${label}"><span class="keybtn-wrap" style="background-image: url('${imageUrl}')">${label}</span></a></p>`,
+  id: 'atom-carousel-servizio',
   metadata: { nestable: true },
 }

@@ -14,12 +14,8 @@ const instance = figma.selectedInstance
 // pseudo-elemento `.default-nav-tabs-container::after` (core.css:10490-10499),
 // quindi non va emesso — vedi atom-tab-line.figma.ts.
 //
-// ⚠ NIENTE ASSE `breakpoint`, e non è una dimenticanza.
-// Fino al 08/08 questo template leggeva `instance.getEnum('breakpoint', …)` su un
-// asse che il set non dichiara più: la lettura tornava `undefined` senza errore,
-// e nessun `tsc` né `figma connect parse` lo vede. Misurato dal DOM su
-// glossario.shtml e documentale.shtml a 13 larghezze fra 375 e 1440, la barra è
-// **73,84 a tutte**: non c'è nessuna regola responsive da mappare.
+// ⚠ NIENTE ASSE `breakpoint`: la barra non ha regole responsive da mappare
+// (la dimensione è uniforme su tutte le larghezze).
 
 // `distributed` è il contratto del glossario: `justify-content-between` è la
 // classe che cambia davvero la distribuzione; `mode-center` resta sul carrier

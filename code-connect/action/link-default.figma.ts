@@ -11,13 +11,13 @@ const label = instance.getString('Label Text')
 // specificità 0,2,0 e viene dopo `.btn-xs` (riga 2578, 0,1,0), quindi
 // sovrascrive font-size, line-height, height e padding — su un btn-link la
 // classe `btn-xs` è inerte.
-// La variante Figma `Size` (default 28px / lg 34px) non aveva controparte ed è
-// stata rimossa dalla libreria: il set ora ha il solo asse `State`.
+// Nel kit il link non varia per dimensione: il set espone il solo asse `State`.
 
 // hover nel kit è la pseudo-classe `.btn.btn-link:hover` (underline): nessuna classe.
 const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
+  pressed: '',
 })
 
 // Le due posizioni condividono un unico INSTANCE_SWAP `Icon Type`.
@@ -28,14 +28,8 @@ if (icon && icon.type === 'INSTANCE') {
 }
 const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` : ''
 
-// [Icon Position] Era una coppia di BOOLEAN — `Has Leading Icon` e `Has
-// Trailing Icon` — che si potevano accendere ENTRAMBE, producendo un link con
-// due icone che il kit non rende mai. In Figma due booleani non si escludono e
-// nessuna proprietà lo può imporre: l'esclusione si ottiene solo cambiando il
-// TIPO. Ora la presenza è un booleano (`Has Icon`) e la posizione è un asse
-// VARIANTE, che per costruzione ha un valore alla volta.
-// È la stessa forma già usata da button/text/on-{white,light} in questa
-// libreria: il modello non è stato inventato, è stato copiato dalle sorelle.
+// [Icon Position] La presenza è un booleano (`Has Icon`) e la posizione è un asse
+// VARIANTE (`Icon Position`), con un unico INSTANCE_SWAP `Icon Type` condiviso.
 const iconPosition = instance.getEnum('Icon Position', {
   leading: 'leading',
   trailing: 'trailing',
@@ -51,19 +45,16 @@ const classes = ['btn', 'btn-xs', 'btn-default', 'btn-link', stateClass]
   .join(' ')
 
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
-// false emette <button type="button">. Non e' un asse variante perche' non
-// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
-// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
-// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
-// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
-// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
-// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
-// latente, non uno stato reso.
-// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
-// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
-// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
-// gia' modellata dall'asse Margin.
-// Nel markup di PRODUZIONE del kit, per questa famiglia: 50 <a> / 22 <button>.
+// false emette <button type="button"> (50 <a> / 22 <button> nel markup del kit). Non è un asse variante perché
+// non cambia la resa: nel DOM, su 23 combinazioni di classe per 4 larghezze
+// (375/768/992/1200), ogni elemento da solo nel contenitore ha proprietà
+// calcolate identiche (22 su 23). L'unica differenza è `.btn-overlay`, che su
+// <button> lascia passare il fondo UA #EFEFEF perché la classe non dichiara
+// background: nel kit quella classe compare solo su <a> (1 occorrenza).
+// Due elementi affiancati non isolano il tag, perché
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
+// 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
+// modellata dall'asse Margin.
 const isLink = instance.getBoolean('Is Link')
 
 export default {

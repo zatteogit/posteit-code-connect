@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14384-5688
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=.building-blocks/hero-slide
+// component=building-blocks/hero-slide
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -8,8 +8,8 @@ const instance = figma.selectedInstance
 // UN pannello del carosello hero — nel kit il contenuto di
 // `.hero-h-scroll-element` (content-hero-00.html righe 25-124), cioè il
 // `.content-wrap` col gradiente, la colonna di testo e la colonna immagine.
-// Il contenitore che li mette in sequenza è `hero-homepage`, che dal 19/08 lo
-// ospita nello SLOT `Slide`: il wrapper `.hero-h-scroll-element` lo emette lui,
+// Il contenitore che li mette in sequenza è `hero-homepage`, che lo ospita
+// nello SLOT `Slide`: il wrapper `.hero-h-scroll-element` lo emette lui,
 // qui si parte dal `.content-wrap`.
 //
 // ⚠ LE BANDE SONO SEI E I BREAKPOINT QUATTRO. `sm-wide` e `md-wide` non sono

@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// LA TESTATA È UNA SOLA FAMIGLIA PER TUTTI GLI AMBITI (rifatta il 31/07).
+// LA TESTATA È UNA SOLA FAMIGLIA PER TUTTI GLI AMBITI.
 // Nel kit NON è un include unico: è un `<header class="sticky">` che contiene
 // blocchi `.content` distinti (home.shtml righe 16-41):
 //   #content-fedbar        -> header-content-fedbar.html   (barra federata)
@@ -15,17 +15,8 @@ const instance = figma.selectedInstance
 // come `#content-fedbar …` / `#content-navbar …` (_base-element.scss 877-931 e
 // 1085-1114), quindi senza di essi il markup non ha resa.
 //
-// ⚠ RISCRITTO IL 05/08. Questo template leggeva `getEnum('state', …)` coi valori
-// `not-logged-in | logged-in | scrolled`: una property che sul componente NON
-// ESISTE PIÙ da quando la famiglia è stata rifatta con assi ortogonali, quindi
-// `getEnum` restituiva `undefined` per ogni variante e l'oggetto profilo non
-// veniva mai emesso. Il file si chiamava `header-pubblica` e dichiarava
-// `component=header/pubblica`, nome di un set che non esiste più: la famiglia
-// viva si chiama `header` e copre i tre ambiti.
-// È il difetto che il censimento dei node-id ha reso visibile — il nodo
-// risolveva, quindi nessun controllo automatico se ne lamentava, ma il template
-// descriveva un altro componente. **Un template può puntare al nodo giusto e
-// leggere property che non ci sono: `parse` non lo vede, e nemmeno `tsc`.**
+// La famiglia `header` struttura la testata con assi ortogonali (`area`, `logged-user`, `sticky-cta`)
+// e property booleane (`show-top-bar`), coprendo i tre ambiti (`public`, `my`, `vol`).
 
 // area = quale navbar del kit. I tre include hanno id DIVERSI, e l'id è ciò su
 // cui poggia il CSS: `nav-def-pi` (pubblica), `nav-def-logged` (area clienti),
@@ -77,11 +68,8 @@ const area3 = topItemAt(2)
 const area4 = topItemAt(3)
 const area5 = topItemAt(4)
 
-// NOTA — `.atom/top-menu-action` e `.atom/main-menu-item` sono stati RITIRATI il
-// 01/08 (atto 26): non erano più consumati dalla famiglia rifatta e non avevano
-// istanze vive. Le classi del kit (`.fedbar-object`, `.navbar-object`) restano
-// vive e le modella la famiglia `header` stessa, quindi qui non c'è nessuna
-// istanza connessa da risolvere e il markup corrispondente è costante.
+// NOTA — Le classi del kit (`.fedbar-object`, `.navbar-object`) sono modellate
+// direttamente dalla famiglia `header`, con markup costante.
 const mainMenuCode = ''
 
 const user = instance.findConnectedInstance('atom-user')
@@ -172,10 +160,8 @@ const stickyCtaBar = hasStickyCta
   : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`state` governa troppe cose insieme~~ CHIUSA: la famiglia è stata rifatta
-//    con assi ortogonali (`area` × `logged-user` × `sticky-cta` + il booleano
-//    `show-top-bar`), che è esattamente la separazione che questa nota chiedeva.
-//    Il template è stato riallineato il 05/08.
+// 1) La famiglia è organizzata con assi ortogonali (`area`, `logged-user`, `sticky-cta`
+//    e `show-top-bar`).
 // 2) IL NUMERO DI VOCI È FISSO NEL DISEGNO. Non essendoci uno slot, risolvo fino
 //    a cinque voci di area, quante ne ha il kit. Serve una property SLOT — è la
 //    stessa mancanza già segnalata su `tab/tab`, `pagination` e `breadcrumbs`.
@@ -187,11 +173,9 @@ const stickyCtaBar = hasStickyCta
 //    pubblica ha anche l'oggetto ricerca (`025a-search-m`,
 //    navbar-content-default.html 32-40). Va aggiunto al componente; qui non lo
 //    invento.
-// 5) LE AZIONI DELLA FEDBAR non hanno più un atomo connesso (ritirato il 01/08),
-//    quindi il secondo `.fedbar-wrap` del kit — quello `hidden-md hidden-lg`, con
-//    menu e ricerca alle larghezze piccole — non viene emesso. È una lacuna di
-//    EMISSIONE, non di disegno: la famiglia le disegna. Da chiudere quando quelle
-//    azioni torneranno a essere un'istanza risolvibile.
+// 5) LE AZIONI DELLA FEDBAR: il secondo `.fedbar-wrap` del kit — quello
+//    `hidden-md hidden-lg`, con menu e ricerca alle larghezze piccole —
+//    non è emesso come istanza connessa separata.
 // 6) L'AMBITO `my` HA UN'ALTRA VOCE A SINISTRA: `navbar-content-default-logged`
 //    apre con un `button.btn.btn-xs.btn-default.btn-link` (riga 12), non col
 //    bottone menu della pubblica. Qui emetto la struttura comune; la differenza

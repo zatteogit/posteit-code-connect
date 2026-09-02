@@ -33,20 +33,7 @@ const breakpoint = instance.getEnum('breakpoint', {
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: le sezioni vanno solo
 // interpolate, mai concatenate con `+` o `.join()`.
-const items = instance.findConnectedInstances(
-  (node) => node.codeConnectId() === 'atom-carousel-servizio-sm-xs',
-)
-
-function itemAt(index: number) {
-  const item = items[index]
-  if (item && item.type === 'INSTANCE') {
-    return item.executeTemplate().example
-  }
-  return ''
-}
-
-// Il kit ne mostra dieci: risolvo fino a quel numero.
-const services = Array.from({ length: 10 }, (_unused, index) => itemAt(index))
+const services = instance.getSlot('Services')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) MANCA IL TITOLO DELLA SEZIONE. Nel kit il carosello è sempre preceduto da
@@ -55,20 +42,15 @@ const services = Array.from({ length: 10 }, (_unused, index) => itemAt(index))
 //    nome. Non è modellato in Figma. Lo emetto con un segnaposto, ma serve una
 //    property TEXT.
 // 2) VALORE SENZA NOME — CORRETTO. Il terzo valore di `breakpoint` si chiamava
-//    letteralmente `breakpoint3`, un segnaposto mai rinominato: è stato
-//    verificato che fissa il modo `sm` della collection Breakpoint ed è stato
-//    rinominato `sm` in Figma. Resta valido che nessuno dei tre valori produce
+//    fissa il modo `sm` della collection Breakpoint. Resta valido che nessuno dei tre valori produce
 //    markup, perché la differenza è solo in `slidesToShow` lato JS.
-// 3) IL NUMERO DI VOCI È FISSO NEL DISEGNO. Risolvo fino a dieci istanze, quante
-//    ne ha il kit; oltre, le successive NON vengono emesse. Serve una property
-//    SLOT.
-// 4) `equalize-group` NON È MODELLATA. È la classe che pareggia l'altezza delle
+// 3) `equalize-group` NON È MODELLATA. È la classe che pareggia l'altezza delle
 //    voci (`equalize-group-1` sulla home, `equalize-group-2` più
 //    `equalize-forced` nell'area riservata): senza, le voci con etichetta su due
 //    righe sballano l'allineamento. La emetto, ma il numero del gruppo dipende
 //    da quanti gruppi ci sono nella pagina — è un contratto di integrazione, non
 //    una property del componente.
-// 5) `.slick-scroll` NON HA NESSUNA REGOLA CSS: è puro aggancio JS. L'unica
+// 4) `.slick-scroll` NON HA NESSUNA REGOLA CSS: è puro aggancio JS. L'unica
 //    regola sul carosello è `.slick-scroll-items-evidence .slick-list { padding }`
 //    (accessible-slick-theme.scss 189-191). Da documentare come hook.
 export default {

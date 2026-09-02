@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10725-95
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-list.html
-// component=.building-blocks/list/item
+// component=building-blocks/list/item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -95,28 +95,18 @@ const isLink = instance.getEnum('link', {
 // set era in stato di errore. Mappa a stringa vuota, e il `background-image` non
 // viene emesso.
 // IL GLIFO ARRIVA DALLA PROPERTY, E IL NOME DEL FILE SI DERIVA DAL LEGAME.
-// Storia, perché la forma di questo blocco è la conclusione: fino al 05/08 qui
-// c'era un `getEnum('icon', …)` su una property che NON ESISTEVA — restituiva
-// `undefined` e l'emissione finiva con `background-image: url(…/undefined.svg)`,
-// markup rotto e non incompleto. Trovato dal controllo
-// `tools/check_template_props.mjs`.
+// La property è INSTANCE_SWAP `Icon Type`, presente sulla variante `family=icon`:
+// nelle altre famiglie il glifo non è contenuto ma semantica della famiglia
+// (`check` porta il segno di spunta, `arrow` la freccia, `file` il documento).
 //
-// La property è stata aggiunta come INSTANCE_SWAP `Icon Type`, e agganciata
-// alla SOLA variante `family=icon`: nelle altre famiglie il glifo non è
-// contenuto ma semantica della famiglia (`check` porta il segno di spunta,
-// `arrow` la freccia, `file` il documento), e lasciarlo scambiare sarebbe stato
-// un parametro che invita a sbagliare.
-//
-// Il kit qui NON usa lo sprite: mette un `<li style="background-image:
+// Il kit qui non usa lo sprite: impiega un `<li style="background-image:
 // url(/assets-da/core/img/iconset/<nome>.svg)">`, cioè un file separato il cui
-// nome coincide con l'id dell'icona. Misurato il 05/08: nel kit i glifi sono
-// TRE — `064a-sim-card-m`, `066a-credit-card-m`, `070a-local-shipping-2-m`,
-// quattro occorrenze ciascuno, in `right-side-offcanvas-profilo.html` e nelle
-// pagine `form-generic` — cioè esattamente i tre che il vecchio enum elencava:
-// i valori erano giusti, mancava la property.
+// nome coincide con l'id dell'icona (`064a-sim-card-m`, `066a-credit-card-m`,
+// `070a-local-shipping-2-m` in `right-side-offcanvas-profilo.html` e nelle pagine
+// `form-generic`).
 // Il nome si ricava dal `codeConnectId()` dell'istanza scambiata (`icon-<id>`)
-// invece di essere riscritto qui: così una rinomina dell'icona non lascia
-// dietro una stringa morta.
+// invece di essere cablato: in questo modo un cambio di icona mantiene
+// l'allineamento automatico.
 const ICONSET = '/assets-da/core/img/iconset'
 const iconSwap = instance.getInstanceSwap('Icon Type')
 let iconFile = ''

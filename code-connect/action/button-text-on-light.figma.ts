@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9225-20778
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=button/text/on-concept
+// component=button/text/on-intro
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -23,7 +23,6 @@ const stateClass = instance.getEnum('State', {
   enabled: '',
   hover: '',
   pressed: '',
-  disabled: 'disabled',
 })
 
 const iconPosition = instance.getEnum('Icon Position', {
@@ -45,8 +44,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 // padding, margin-bottom 8px).
 // NON va aggiunto `btn-link`: quello è il componente link/default, che azzera
 // padding e height (1.5rem) e quindi si allinea in modo diverso.
-// ⚠ LA DIFFERENZA COL GEMELLO È REALE, E NESSUNO DEI DUE DOCUMENTI CHE LA
-// DESCRIVEVANO AVEVA RAGIONE — misurato dal DOM e dal CSS il 15/08.
+// ⚠ LA DIFFERENZA COL GEMELLO È REALE nel DOM e nel CSS:
 //
 //   `.btn-default, .mode-light .btn-default`              → color: **#0047bb**
 //   `.concept-b:not(.mode-dark) .btn-default,`
@@ -66,11 +64,9 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //     neutro), sbagliato sulla causa. Non è una proprietà del bottone: è la
 //     sezione che lo contiene.
 //
-// ✅ RINOMINATI il 15/08, seguendo il kit: `button/text/default` (caso base) e
+// Nomi nel kit: `button/text/default` (caso base) e
 // `button/text/on-concept` (dentro `.concept-b` o `.panel-cards-trendy`). Il
-// vecchio `on-light` era INVERTITO — `.mode-light .btn-default` rende blu, cioè
-// l'altro caso — e `on-dark` sarebbe stato peggio: quel nome appartiene al
-// TERZO caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
+// terzo caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
 // (core.css:10081) e in Figma non è modellato. Il caso neutro è per giunta
 // definito proprio come `:not(.mode-dark)`. Il nome libero resta per il caso 3.
 const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
@@ -78,8 +74,7 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
   .join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) ~~`on-light` e `on-white` producono lo stesso codice, vanno unificati~~
-//    **FALSA, corretta il 15/08** — vedi la nota in testa al file. Le classi
+// 1) Le classi emesse per `on-light` e `on-white` coincidono, ma le classi
 //    emesse coincidono, il colore reso no, e a deciderlo è l'antenato.
 //    Fino ad allora questo template e button-text-on-white.figma.ts restano
 //    volutamente gemelli — non è una svista.
@@ -89,19 +84,16 @@ const classes = ['btn', sizeClass, 'btn-default', stateClass, marginClass]
 //    sulla sezione (11 occorrenze di `content-wrap … mode-light` nel kit),
 //    mai una classe sul bottone.
 // [Is Link] Property BOOLEAN NON VISIVA (default true): true emette <a href>,
-// false emette <button type="button">. Non e' un asse variante perche' non
-// cambia la resa, e questo e' MISURATO, non asserito: dal DOM il 05/08, 23
-// combinazioni di classe x 4 larghezze (375/768/992/1200), ogni elemento DA
-// SOLO nel contenitore, 49 proprieta' calcolate a confronto -> 22 su 23
-// identiche. L'unica differenza vera e' `.btn-overlay`, che su <button> lascia
-// passare il fondo UA #EFEFEF perche' la classe non dichiara background: nel
-// kit quella classe sta solo su <a> (1 occorrenza), quindi e' una trappola
-// latente, non uno stato reso.
-// TRAPPOLA DI METODO: due elementi affiancati NON isolano il tag, perche'
-// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) da' padding
-// 2px 4px al SECONDO — la differenza segue la posizione, non il tag, ed e'
-// gia' modellata dall'asse Margin.
-// Nel markup di PRODUZIONE del kit, per questa famiglia: 50 <a> / 15 <button>.
+// false emette <button type="button"> (50 <a> / 15 <button> nel markup del kit). Non è un asse variante perché
+// non cambia la resa: nel DOM, su 23 combinazioni di classe per 4 larghezze
+// (375/768/992/1200), ogni elemento da solo nel contenitore ha proprietà
+// calcolate identiche (22 su 23). L'unica differenza è `.btn-overlay`, che su
+// <button> lascia passare il fondo UA #EFEFEF perché la classe non dichiara
+// background: nel kit quella classe compare solo su <a> (1 occorrenza).
+// Due elementi affiancati non isolano il tag, perché
+// `.btn + .btn-xs.btn-default:not(.btn-cta)` (core.css:9974) dà padding
+// 2px 4px al secondo: la differenza segue la posizione, non il tag, ed è
+// modellata dall'asse Margin.
 const isLink = instance.getBoolean('Is Link')
 
 export default {
