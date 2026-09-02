@@ -268,3 +268,94 @@ con `border-xs-top border-sm-top mt-4`, cioe' e' **contenuto editoriale di una p
 > `Footer`, e con quel criterio (l'appartenenza al blocco che la ospita) andrebbe su
 > Containment, dove stanno le pillole. *Due criteri difendibili, due destinazioni: e' una
 > scelta di vocabolario, non una correzione.*
+
+## §10 — Il punto iniziale: eseguito, con il criterio che lo decide (02/09)
+
+Decisione dell'utente: *«se i building block non possono essere usati se non pubblicati, sì,
+vanno pubblicati. Se invece evita che vengano usati fuori da public component, possono
+rimanere non pubblicati.»*
+
+**Vale il primo ramo, e la condizione dell'utente non si realizza.** In Figma un nome che
+comincia con `.` o `_` non entra nella libreria pubblicata: da un altro file **non e'
+istanziabile affatto**. Non esiste un meccanismo «usabile solo dentro i public component» —
+o il componente e' pubblicato, o lo slot del componente pubblico resta col solo contenuto di
+default. Quindi:
+
+> **Va pubblicato (niente punto) cio' che riempie lo SLOT di un componente pubblicato, o che
+> viene composto direttamente in pagina. Resta privato (col punto) cio' che vive solo nella
+> struttura interna dei suoi consumatori, dove arriva gia' istanziato.**
+
+⚠ **Il primo predicato era gonfiato e l'avrei eseguito.** Registravo lo slot *attraversato*
+invece del genitore diretto, quindi tutto cio' che sta dentro un'istanza messa in uno slot
+risultava «in uno slot» — e la lista dei da-pubblicare era il doppio. La camminata giusta
+**non scende dentro le INSTANCE** se non attraverso i loro SLOT, ed e' la regola gia'
+scritta per i censimenti: *entrando in uno SLOT il contenuto e' di pagina, entrando in
+un'ISTANZA torna a essere del main.*
+
+⚠ **E il criterio aveva un buco: «sta in uno slot» non copre «viene composto direttamente in
+pagina».** Senza quel controllo avrei reso privati undici componenti togliendo a chi consuma
+la libreria la possibilita' di inserirli. Misurato sulle pagine di esempio distinguendo le
+istanze **autorate** da quelle **ereditate**: **0 autorate contro 229 ereditate** su tutti e
+undici. Il criterio regge, ma la prova andava cercata.
+
+**Eseguito: 20 rinomine**, quattro parti del cancello identiche alla cifra (559 878,4052).
+
+| | n | |
+|---|---:|---|
+| col punto → **pubblicati** | **9** | `atom/carousel-servizio` · `atom/list/content-item` · `atom/tab/vertical-item` · `atom/table/caption` · `building-blocks/drilldown/item` · `building-blocks/drilldown/separator` · `building-blocks/footer/accordion-item` · `building-blocks/list/file/item` · `building-blocks/table/row` |
+| senza punto → **privati** | **11** | `.atom/button-group/chip/{single,multiple}` · `.atom/carousel-arrow` · `.atom/carousel-arrows` · `.atom/carousel-dots` · `.atom/content-multiwrap-pattern` · `.atom/icon/link/document` · `.atom/offer-box` · `.atom/tag` · `.building-blocks/advantage-detail-spec/contenitore` · `.building-blocks/summary/field` |
+
+Conteggio dopo: `.atom/` 44 · `atom/` 12 · `.building-blocks/` 7 · `building-blocks/` 19.
+
+> **Le famiglie discordi scendono da 6 a 4, e le 4 rimaste sono GIUSTE.** Avevo scritto che
+> *«due fratelli della stessa famiglia non possono stare uno dentro e uno fuori dalla
+> pubblicazione»*: e' **falso**, e la misura lo dimostra. `advantage-detail-spec` ha
+> `contenitore` privato (struttura) e `riga`/`boxed` pubblici (slot); `atom/tab` ha `line`
+> privato e `tab-item`/`vertical-item` pubblici. *La discordanza dentro una famiglia e' un
+> difetto solo fra fratelli con lo STESSO ruolo.*
+
+⚠ **Rinominare un main non rinomina le sue istanze**: dopo la passata i figli degli slot si
+chiamano ancora `.building-blocks/drilldown/item`. Un censimento fatto sui nomi delle
+**istanze** legge quindi il passato — si guarda `mainComponent`.
+
+## §11 — La sezione di destinazione, e la regola di secondo livello (02/09)
+
+Decisione dell'utente: *«se sono atomi o building block, vanno nella section del componente
+che li consuma. Da decidere per quelli cross, se ce ne sono.»*
+
+Censimento su 83 privati: **44 gia' nella sezione giusta**, **5 da spostare**, **15 cross**,
+**19 senza consumatori** (restano dove sono).
+
+> ⚠ **Il criterio applicato al SINGOLO componente spezza le famiglie, e quattro dei cinque
+> «spostamenti puliti» hanno un fratello cross.** `advantage-detail-spec/boxed` e `/riga`
+> andrebbero in `Section › Abstract` mentre `contenitore` e' cross fra Card e Abstract;
+> `.atom/carousel-b` andrebbe in Abstract e `.atom/carousel-dots` in Banner campagna mentre
+> `carousel-b-item`, `carousel-dot`, `carousel-arrow` e `carousel-arrows` sono cross. Serve
+> una **regola di secondo livello: la famiglia si sposta intera, e il cross si decide sulla
+> famiglia, non sul singolo pezzo.**
+
+**I cinque «da spostare», raggruppati per famiglia:**
+
+| famiglia | dove sta | consumatori | esito |
+|---|---|---|---|
+| `content-multiwrap-pattern` | Section › Abstract | `.layout/content-multiwrap` | **isolato: spostabile in Layout** |
+| `advantage-detail-spec/*` (3) | Card › Detailed | Card › Detailed **+** Section › Abstract | famiglia **cross** |
+| `carousel-*` (8) | Section › Carousel servizi | Carousel servizi **+** Abstract **+** Banner campagna | famiglia **cross** |
+
+> **La famiglia `carousel-*` non e' «di Carousel servizi»: e' condivisa fra tre sezioni**, e
+> `.atom/carousel-b` e' il carosello dell'**hero**, non dei servizi. La soluzione piu'
+> economica non e' spostare otto componenti in tre posti: e' **rinominare la sezione in
+> «Caroselli»**, che e' cio' che gia' e'.
+
+**I quindici cross**, per numero di sezioni consumatrici: `.atom/tag` (7), `building-blocks/list/item`
+(8), `atom/breadcrumbs-item` (2: Breadcrumbs + Abstract), `.atom/social-icons` (2: Social bar +
+Footer), `.building-blocks/advantage-detail-spec/contenitore`, `.building-blocks/summary/field`
+(PosteID + Box summary), `building-blocks/accordion/item` e `.atom/accordion/indicator`
+(Accordions + Offcanvas), `building-blocks/tile/content` (Tiles + Offcanvas),
+`.atom/carousel-{arrow,arrows}`, `atom/carousel-{b-item,dot}`, `.atom/input/state` (Selects +
+Text inputs, dentro la stessa page), `building-blocks/drilldown/item` (Drilldown + sciolto).
+
+> **`.atom/tag` e `building-blocks/list/item` non sono cross: sono TRASVERSALI.** Sette e
+> otto sezioni consumatrici, cioe' pezzi di vocabolario che appartengono a tutta la
+> libreria. Per loro «la sezione del consumatore» non ha una risposta, e la sezione giusta
+> e' quella del **tipo** (`Feedback › Tag`, `Data display › Lists`), che e' dove stanno gia'.
