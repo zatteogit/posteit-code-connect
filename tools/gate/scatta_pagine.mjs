@@ -214,7 +214,15 @@ writeFileSync(join(OUT, esito.length ? 'misure-ultima-corsa.json' : 'misure-vuot
     if (righe.get(k) !== String(e.doc)) mosse++
     righe.set(k, String(e.doc))
   }
-  writeFileSync(TSV, [...righe].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}\t${v}`).join('\n') + '\n')
+  // ⚠ L'ordine e' per NOME e poi per larghezza NUMERICA. Con `localeCompare`
+  // sulla chiave intera le larghezze si ordinavano come stringhe (1024 · 1334 ·
+  // 414 · 768) e ogni corsa riscriveva 204 righe: un diff senza contenuto che
+  // nasconde quelli veri.
+  const chiave = (k) => { const [n, w] = k.split('\t'); return [n, Number(w)] }
+  writeFileSync(TSV, [...righe].sort(([a], [b]) => {
+    const [na, wa] = chiave(a), [nb, wb] = chiave(b)
+    return na.localeCompare(nb) || wa - wb
+  }).map(([k, v]) => `${k}\t${v}`).join('\n') + '\n')
   console.error(`kit-altezze.tsv: ${righe.size} righe, ${mosse} mosse in questa corsa`)
 }
 const err = esito.filter(e => e.errore)

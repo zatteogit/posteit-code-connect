@@ -250,10 +250,30 @@ CHIUSE -= RIAPERTE_NUMERI
 # `ok: true` sulle quattro parti, zero stantie e zero sbordi, e SOLO la parte 3 mossa, di
 # -40 esatti. Cancello visivo sul blocco: transizioni identiche alla riga a x=400 e
 # affiancamento a scala 1 senza differenze. Diario: `scratchpad/schermata-home.md`.
-RIAPERTE_VISIVO = {
-    'cerca-risultati-luoghi',
-    'hub-scheda',
-}
+RIAPERTE_VISIVO = set()
+# `cerca-risultati-luoghi` e `hub-scheda` escono dalle RIAPERTE_VISIVO il 02/09: erano le
+# ultime due schermate col cancello visivo non eseguito, e ora lo e'.
+#
+# `cerca-risultati-luoghi`: blocchi 8x8 7,92 / 5,20 / 5,89 / 4,81 %, Sigma 0. Il cancello ha
+# trovato DUE difetti che nessun numero poteva vedere. (1) Nel piede a xs il marchio e la
+# barra social si SOVRAPPONGONO: `footer-social-bar` e' `layoutPositioning: ABSOLUTE` nella
+# sola variante `area=pubblica, breakpoint=xs`, mentre le sorelle sm e md l'hanno nel flusso —
+# incoerenza fra fratelli, e qui la minoranza aveva torto. Rimessa nel flusso tenendo FISSA
+# l'altezza della colonna (90), cosi' la pagina non si muove: marchio a 0..16 e barra a
+# 16..74, come il kit (wrap-logo y1614, ul.social-bar y1630). Lo scostamento della regione
+# passa da 21,54 piatto a 7,58. (2) Il placeholder di `text-field-search` partiva a 36 dal
+# bordo dove il kit da' 33 (bordo 1 + padding 32): il padding sinistro della radice valeva 4,
+# cioe' lo scostamento che serve al BOTTONE, non al testo. Portato a 1 — che e' il bordo, che
+# con `strokesIncludedInLayout: false` non occupa — su tutte e tre le varianti, altezza 60
+# invariata. Era una voce aperta dal 28/08, e vale per 97 istanze.
+#
+# `hub-scheda`: blocchi 8x8 28,42 % a xs e 26,12 % a lg, e sono DICHIARATI. Le due regioni
+# che dominano il conto sono l'embed YouTube (1195 blocchi a xs) e il `video` (991 a xs, 6673
+# a lg): senza rete il kit non li disegna — il video prende il grigio di sistema del browser
+# (51,51,51), l'embed resta bianco — mentre Figma da' il nero di un player. La geometria
+# coincide al pixel (riquadro x 219..1114 sui due lati) e la ragione sta ora nella descrizione
+# di `embed-video`. Il resto e' antialiasing (le regioni di testo minimizzano a dy=+-1) piu' il
+# marchio «Crescere sostenibili», che e' censurato di proposito.
 # `b05` esce dalle RIAPERTE_VISIVO il 29/08, ultima delle cinque Concept B: cancello visivo
 # ESEGUITO alle quattro bande (blocchi 8x8 12,87 / 7,98 / 9,00 / 8,18 %), Sigma 0
 # (2039 / 1697 / 1919,1875 / 1946), 200 altezze identiche alla cifra a 555.590,4052.

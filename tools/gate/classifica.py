@@ -56,7 +56,16 @@ LG1200 = {'assistenza-home', 'assistenza-chiamaci', 'assistenza-recupero-credenz
 # 26/08 il taglio e' stato scambiato per il difetto «frame di pagina FIXED» gia'
 # censito il 19/08 e disfatto. Un valore deliberato che non si dichiara viene
 # ripristinato dal primo cancello che passa.
-TAGLIATE = {'menu': 'drilldown a tutto schermo: il frame e\' tagliato al viewport'}
+TAGLIATE = {
+    'menu': 'drilldown a tutto schermo: il frame e\' tagliato al viewport',
+    # `menu-detail` e' la STESSA pagina col drilldown aperto al livello 2, quindi vale la
+    # stessa decisione: il frame e' tagliato al viewport (736 / 1194 / 1024 / 1334) e le sue
+    # righe nel kit sono quelle di `menu`, cioe' di `b01`. Senza questa voce la classifica la
+    # riporta a Sigma 3795 come se fosse la schermata piu' lontana del ciclo, quando invece e'
+    # la differenza fra un frame tagliato e una pagina intera. `dump_altezze.js` lo sapeva gia'
+    # (`TAGLIATE = /^menu(-detail)? · /`); qui mancava, ed e' il posto dove si legge.
+    'menu-detail': 'drilldown al livello 2: il frame e\' tagliato al viewport, come `menu`',
+}
 
 PER_FORM = '--form' in sys.argv
 PER_GRAPPOLO = '--grappolo' in sys.argv
