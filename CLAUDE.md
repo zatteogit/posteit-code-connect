@@ -70,9 +70,9 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
 
   | tier | l'utente lo usa? | pubblicato | come si riconosce | n |
   |---|---|---|---|---:|
-  | **componente** | si, lo compone in pagina | si | nessun marcatore | 127 |
-  | **building block** | si, lo inserisce negli SLOT | si | `building-block-` in testa | 41 |
-  | **atom** | no, vive nella struttura interna | **no** | **il PUNTO come primo carattere** | 47 |
+  | **componente** | si, lo compone in pagina | si | nessun marcatore | 117 |
+  | **building block** | si, lo inserisce negli SLOT | si | `building-block-` in testa | 40 |
+  | **atom** | no, vive nella struttura interna | **no** | **il PUNTO come primo carattere** | 52 |
 
   ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
   `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,

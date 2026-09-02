@@ -967,3 +967,48 @@ Cancello: **204 altezze identiche alla cifra** — 168 658,6424 · 131 318,0096 
 libreria non entrano nella base, ma la rinomina tocca i **main** che le 204 bande
 istanziano: che non si muova un pixel e' esattamente cio' che prova che una rinomina
 e' una rinomina.
+
+## §23 — La forma nuova su tutte le page, e i 102 cartigli che mancavano (02/09)
+
+Card era l'unica page nella forma decisa: **frame auto-layout titolato**. Le altre dieci
+erano SECTION, e il censimento ha trovato tre famiglie di forma:
+
+| | n | che cosa c'era | che cosa serviva |
+|---|---:|---|---|
+| A | 16 | SECTION che avvolge un contenitore **gia' titolato** | sciogliere la sezione |
+| B | 13 | SECTION che avvolge un contenitore **senza titolazione** | sciogliere + costruire |
+| C | 8 | SECTION con piu' figli sciolti | contenitore + titolazione |
+
+> **La sezione e il frame dentro avevano lo stesso nome, e nel pannello facevano due
+> livelli.** `SECTION«Links»` conteneva `FRAME«Links»`: il percorso letto dal pannello era
+> `Action › Links › Links › building-block-link`. Non era una scelta, era un residuo — e
+> si vede solo dal pannello, che nessuna chiamata interroga. Sciolta la sezione, il livello
+> torna uno.
+
+**Esito: zero SECTION rimaste su undici page**, tutte a frame auto-layout `VERTICAL`,
+`gap 24`, `padding 70/40/40/40`, con `_Status` + `Divider` + `Title`. Le 13 titolazioni
+che avevano il solo titolo hanno ora anche la riga di descrizione.
+
+### I cartigli: da 108 a 210
+
+Il censimento delle famiglie **fuori da ogni cartiglio** ne contava **102** — Navigation 34,
+Section 30, Input 21, Layout 7, Overlay 4, e sei sciolte a livello di page (i «collocare»
+dei commenti). Costruiti tutti, con titolo, tier e descrizione.
+
+> **Un cartiglio non si clona: si clona la sua TESTATA.** Il modello di tier contiene la
+> famiglia che documenta, e clonarlo intero **duplicherebbe un COMPONENT_SET** — cioe'
+> creerebbe componenti nuovi nella libreria pubblicata. Si clona `Frame 1` (testata + filo,
+> che portano il colore del tier per legame a variabile) e si costruisce il resto.
+
+Verifica finale: **210 cartigli, 4 firme — una per tier**, zero famiglie scoperte, zero
+titoli che non siano il nome di una famiglia contenuta, zero descrizioni segnaposto. E i
+conteggi di tier in `CLAUDE.md` sono stati ripresi dal file: **117 componenti, 40 building
+block, 52 atom**.
+
+> ⚠ **Un cartiglio creato al posto di una famiglia sciolta nasce dove stava la famiglia.**
+> Le sei sciolte stavano a livello di page, quindi i loro cartigli sono diventati
+> contenitori di primo livello — Navigation e' passata da 7 a 11 «sezioni». «Collocare» non
+> era mettere il componente in un cartiglio: era mettere il cartiglio nella sua sezione.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052), zero stantie e zero sbordi,
+zero nodi sciolti su undici page, fila unica con gutter 76.
