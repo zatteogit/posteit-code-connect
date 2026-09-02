@@ -187,3 +187,84 @@ numerate. `MEDIAZIONE-FIGMA.md` rilegge la Parte A distinguendo chi dei due sbag
   duplicati per valore+ruolo, salti di tier;
 - **ricorrenze nelle 200 bande delle pagine esempio** (le ricette candidate a slot);
 - **grafo di dipendenza fra componenti** (tier, fan-in, annidamento verso l'alto).
+
+---
+
+## §8 — Il punto iniziale: 34 nomi che dichiarano la cosa sbagliata (02/09)
+
+Aperto dal commento «Riusciamo a classificare meglio? Table/default, Figure/table …», e
+il difetto e' piu' largo del commento.
+
+**In Figma il punto iniziale non e' cosmetico: un componente il cui nome comincia con `.`
+(o `_`) NON viene pubblicato nella libreria.** Quindi il prefisso decide se un componente
+e' consumabile da un altro file, ed e' una scelta di sistema con una conseguenza tecnica.
+
+Censimento su tutte e **215** le famiglie:
+
+| prefisso | n |
+|---|---:|
+| `.atom/` | **39** |
+| `atom/` | **18** |
+| `.building-blocks/` | **10** |
+| `building-blocks/` | **16** |
+| `.layout/` | 6 |
+| pubblico (nessun prefisso) | 126 |
+
+> **La convenzione non regge, e in modo ASIMMETRICO: sugli atomi il col-punto e'
+> maggioranza (39 contro 18), sui building block e' il contrario (10 contro 16).** Con
+> due maggioranze opposte non c'e' un «uso prevalente» da seguire: la regola va
+> dichiarata, non dedotta.
+
+⚠ E la convenzione **c'era**, scritta il 27/08 nel censimento della corsia doc: *«`.atom/*`
+→ ATOM, `.building-blocks/*` → BUILDING BLOCK, senza punto → COMPONENTE», e regge su 61
+cartigli su 61*. Reggeva sui **cartigli**, cioe' sulle didascalie: nessuno l'ha mai
+verificata sui **nomi dei set**, che e' dove ha un effetto.
+
+### Le sei famiglie discordi, che sono sbagliate qualunque politica si scelga
+
+Due fratelli della stessa famiglia non possono stare uno dentro e uno fuori dalla
+pubblicazione:
+
+| famiglia | col punto | senza punto |
+|---|---|---|
+| `atom/table` | `.atom/table/caption` | `atom/table/figcaption` |
+| `building-blocks/table` | `.building-blocks/table/row` | `row-bordered`, `row-cap`, `responsive-viewport` |
+| `building-blocks/list` | `.building-blocks/list/file/item` | `building-blocks/list/item` |
+| `atom/tab` | `.atom/tab/line`, `.atom/tab/vertical-item` | `atom/tab/tab-item` |
+| `atom/accordion-header` | `.atom/accordion-header/VOL/open/true` | `atom/accordion-header/closed/lg` |
+| `atom/icon` | `.atom/icon/link/arrow-forward` | `atom/icon/link/document` |
+
+> **Tre delle sei stanno su Data display**, cioe' proprio la page del commento. La domanda
+> dell'utente nominava due componenti e il difetto ne tocca sei famiglie su cinque page.
+
+> ⚠ **I tre `building-blocks/table/*` senza punto sono anche quelli con la descrizione in
+> INGLESE** («BUILDING BLOCK · Poste.it .table-bordered tr for the Table Rows slot…»),
+> mentre il resto del file e' in italiano. Stessa provenienza, stessa firma: sono le
+> famiglie scritte nell'ultimo giro dell'altra AI.
+
+**Non eseguito.** Rinominare cambia che cosa verra' pubblicato al prossimo publish della
+libreria, e la regola del progetto e' che la pubblicazione e' una decisione umana. La
+misura e' pronta; serve la politica: **il building block va pubblicato** (perche' i
+consumatori esterni devono poterlo mettere negli slot) **oppure no**?
+
+## §9 — `social-bar/default`: non e' un doppione, ma non e' un dato (02/09)
+
+Commento «e' nella page giusta?». Non e' un doppione di `footer/social-bar`: sono due
+oggetti diversi con lo stesso markup (`ul.social-bar`), e la descrizione di
+`.atom/social-icons` lo dichiara gia' — *«LO STESSO MARKUP SERVE DUE BARRE DIVERSE»*.
+
+| | che cos'e' | ancora | consumatori |
+|---|---|---|---|
+| `social-bar/default` (Data display) | barra di **condivisione** dell'articolo | `pills-light-content-social.html` | **`hub-scheda`**, 4 istanze |
+| `footer/social-bar` (Section) | blocco social del **piede** | include del footer | 9, dentro le varianti di `Footer` |
+
+Nel kit sta dentro `.main-pills-wrap › col-sm-12 › .social-bar-container.social-bar-container-right`
+con `border-xs-top border-sm-top mt-4`, cioe' e' **contenuto editoriale di una pillola**.
+
+> **La page e' sbagliata, e la page giusta dipende da un criterio che il file non ha
+> dichiarato.** `Data display` ospita Lists e Tables & figures — cose che *mostrano dati*;
+> una barra di condivisione e' **un gruppo di azioni con un'etichetta**, quindi starebbe con
+> `button-group` su **Action**. Ma `footer/social-bar` sta su Section perche' appartiene al
+> `Footer`, e con quel criterio (l'appartenenza al blocco che la ospita) andrebbe su
+> Containment, dove stanno le pillole. *Due criteri difendibili, due destinazioni: e' una
+> scelta di vocabolario, non una correzione.*
