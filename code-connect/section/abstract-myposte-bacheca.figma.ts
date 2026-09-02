@@ -78,7 +78,7 @@ const filterBlock =
 //    quindi è riusabile.
 // 2) NEL KIT I FILTRI NON SONO CHIP. Sono `<a class="link-lever">` dentro una
 //    `ul.list-inline-basic`, cioè link a pastiglia — non gli `switch`/`lever`
-//    con input nascosto dei chip. La famiglia corretta `building-block/link/lever` (11696:282)
+//    con input nascosto dei chip. La famiglia corretta `building-block/link/base/lever` (11696:282)
 //    ora esiste: resta da sostituire le istanze chip presenti in questa
 //    composizione, senza modellare i due costrutti come equivalenti.
 // 3) `option` HA UN SOLO VALORE (`close`), e per di più il nome non dice cosa

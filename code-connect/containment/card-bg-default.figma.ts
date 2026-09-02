@@ -68,13 +68,13 @@ const backgroundUrl =
     ? '/assets-da/core/img/ico/ico-flush-ufficio-postale@2x.png'
     : '/assets-da/core/img/ico/ico-cloud-ufficio-postale@2x.png'
 
-// Il corpo della card contiene due istanze `building-block/link` (le due voci della
+// Il corpo della card contiene due istanze `building-block/link/base/base` (le due voci della
 // `ul.list-arrow`). Le risolvo per id Code Connect invece che per nome layer
 // — condividono lo stesso nome, quindi `findConnectedInstance` restituirebbe
 // sempre la prima — e le tengo in due variabili separate: le sezioni
 // restituite da `executeTemplate()` sono `ResultSection[]` e non vanno mai
 // concatenate con `+` o `.join()`.
-// DIVERGENZA: in Figma queste voci sono istanze di `building-block/link`, il cui
+// DIVERGENZA: in Figma queste voci sono istanze di `building-block/link/base/base`, il cui
 // Code Connect emette `<a class="btn btn-xs btn-default btn-link ...">`;
 // nel kit le voci di `list-arrow` sono invece semplici
 // `<a class="text-decoration-none">` (cards-bg-00.html righe 10-11).

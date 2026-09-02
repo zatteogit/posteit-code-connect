@@ -141,7 +141,7 @@ const classes = ['btn', sizeClass, stateClass, typeClass, fullWidthAtXs ? 'btn-x
 //   · `Size=xs`      → **`State=enabled` + `Focus Ring`**
 //
 // E `link/*` (`.btn-link`) a fuoco aggiunge la sottolineatura, che in Figma ha
-// solo `building-block/link`.
+// solo `building-block/link/base/base`.
 //
 // L'anello è un BOOLEANO e non un valore di `State` perché il fuoco è ortogonale
 // a taglia, tipo e stato: un asse avrebbe moltiplicato

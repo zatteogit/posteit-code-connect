@@ -7,7 +7,7 @@ const instance = figma.selectedInstance
 
 // Le tre INSTANCE_SWAP (`Icon 1/2/3 Type`) scelgono le icone delle tre azioni
 // rapide. Non le leggo direttamente: le icone arrivano già risolte dentro le tre
-// istanze di `building-block/link/icon` che le contengono — vedi sotto. Ne leggo solo i nomi
+// istanze di `building-block/link/base/icon` che le contengono — vedi sotto. Ne leggo solo i nomi
 // per esporli in metadata.props, così la scelta fatta in Figma resta visibile.
 function swapName(propName: string): string {
   const handle = instance.getInstanceSwap(propName)
@@ -25,7 +25,7 @@ if (tag && tag.type === 'INSTANCE') {
   tagCode = tag.executeTemplate().example
 }
 
-// Le tre azioni rapide sono tre istanze di `building-block/link/icon`, già mappato: le risolvo
+// Le tre azioni rapide sono tre istanze di `building-block/link/base/icon`, già mappato: le risolvo
 // per id Code Connect — hanno nomi di layer diversi ("Action / Visit",
 // "Action / Schedule", "Action / Map") ma cercarle per nome legherebbe il
 // template a quei nomi — e le tengo in variabili separate.
@@ -65,13 +65,13 @@ const footer = buttonGroupCode
 //    selezionato"), nome dell'ufficio e indirizzo sono cablati nel disegno: le
 //    uniche property sono le tre icone. Servono tre property TEXT (`kind`,
 //    `heading`, `address`). Finché non ci sono, emetto testo segnaposto.
-// 2) `building-block/link/icon` emette `<a href="#"><span class="icon">…</span></a>`, mentre
+// 2) `building-block/link/base/icon` emette `<a href="#"><span class="icon">…</span></a>`, mentre
 //    nel kit le tre azioni usano `<span class="icon icon-black">` (righe 33, 41,
 //    49): `icon-black` forza il nero sull'icona, che altrimenti eredita il
-//    colore del link. Il componente `building-block/link/icon` non ha una property per il tono,
+//    colore del link. Il componente `building-block/link/base/icon` non ha una property per il tono,
 //    quindi le icone escono nel colore sbagliato. Riuso comunque il figlio
 //    mappato — mai markup hardcoded — e segnalo lo scarto: serve una variante
-//    `tone` su `building-block/link/icon`.
+//    `tone` su `building-block/link/base/icon`.
 // 3) L'`aria-labelledby` della CTA "Prenota" punta all'id dell'<h3>
 //    (`cards-text-heading-up-01b`, righe 17 e 60): senza quel legame la CTA è
 //    indistinguibile fra più uffici in elenco. L'attributo vive dentro

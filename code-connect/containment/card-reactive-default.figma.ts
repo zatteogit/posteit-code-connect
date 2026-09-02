@@ -26,7 +26,7 @@ const ctaOnHeading = instance.getEnum('cta-on-heading', {
   true: 'true',
 })
 
-// Il link dentro l'heading è l'istanza già collegata `building-block/link`
+// Il link dentro l'heading è l'istanza già collegata `building-block/link/base/base`
 // (id link-default): la risolviamo dinamicamente, mai hardcoded. Vedi
 // DIVERGENZE punto 1 per la discrepanza di markup che ne risulta.
 const headingLink = instance.findConnectedInstance('link-default')
@@ -73,12 +73,12 @@ const footer =
 const classes = ['panel', 'panel-cards', 'panel-cards-reactive', mode].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) Il CTA-on-heading usa l'istanza `building-block/link`, che nel kit produce un
+// 1) Il CTA-on-heading usa l'istanza `building-block/link/base/base`, che nel kit produce un
 //    link "pillola" (`btn btn-xs btn-default btn-link`, vedi
 //    link-default.figma.ts). Nella card reactive il CTA in heading è invece
 //    un `<a>` NUDO senza classi bottone, solo `<span class="icon">`
 //    (cards-reactive-02.html riga 12): due componenti Figma diversi puntano
-//    oggi allo stesso `building-block/link`, che qui produce quindi markup non
+//    oggi allo stesso `building-block/link/base/base`, che qui produce quindi markup non
 //    fedele al kit. Servirebbe una variante di link dedicata (senza le classi
 //    btn) o un componente Figma diverso per questo slot.
 // 2) L'allineamento del button-group nel footer non ha una property propria e

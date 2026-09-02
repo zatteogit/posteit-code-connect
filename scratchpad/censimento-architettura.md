@@ -664,3 +664,67 @@ ha **7 nodi sciolti al primo livello** e due file di sezioni; `Drilldown menu` s
 16-20px. Quello che questo giro ha introdotto e' stato corretto: il buco di 1596px lasciato in
 `Card › Detailed` dal blocco spostato (ricompattato al gutter 24 che il gruppo gia' usava) e la
 `Social bar`, arrivata con la convenzione di Data display e portata a filo come le sorelle.
+
+## §18 — L'albero del pannello non e' quello del nome (02/09)
+
+Rilievo dell'utente, con due screenshot del pannello Assets: *«uhm non mi pare ordinata come
+soluzione»*. Aveva ragione, e il difetto era **nella mia analisi di stamattina**: avevo scelto
+«il tier in testa» ragionando sul percorso del nome, **ignorando che Figma raggruppa gia' per
+page e per sezione**.
+
+L'albero vero e' `page › sezione › segmenti del nome`, e su `Card / Detailed` dava:
+
+```
+detailed ▸ bg, bg-stretch          ← il primo segmento ripete la sezione
+building-block ▸ details-content   ← il tier spezza la famiglia
+```
+
+Misurato: **36 famiglie** hanno il primo segmento uguale al nome della sezione, e **17 sezioni**
+hanno una cartella `building-block` in mezzo — in molte con **una sola voce**, cioe' un livello
+di cartella per un elemento.
+
+> **Un albero si progetta sull'albero che l'utente vede, non su quello che scrivi.** Il nome
+> non e' il percorso: e' la parte del percorso che aggiungi a un raggruppamento che esiste
+> gia'. Avevo contato «un quarto dei building block non ha famiglia madre» — vero — e ne avevo
+> dedotto che il tier dovesse stare in testa; ma il contesto della famiglia lo dava gia' la
+> **sezione**, e il prefisso ci aggiungeva un livello che spezzava proprio cio' che volevo
+> tenere insieme.
+
+**Decisione dell'utente**: *«creiamo un'unica famiglia building block, i cui figli replicano il
+percorso del component di riferimento se presente, altrimenti avranno sottofamiglie per
+tipologia di asset»*. Cioe': il ramo `building-block/` resta — il tier deve restare leggibile
+dal nome, o il censimento non puo' rifarsi da solo — e **quello che va sistemato e' la sua
+struttura interna**.
+
+Censiti i 41: **25 avevano gia' la madre**. Degli altri 16, **undici avevano gia' una
+sottofamiglia per tipologia** e il mio predicato non li vedeva — chiedeva una madre *pubblica*,
+e `button` non lo e' **perche' i bottoni sono tutti building block**. I casi veri erano cinque
+nomi piatti, piu' il caso base di `link`:
+
+| prima | dopo |
+|---|---|
+| `building-block/details-content` | `building-block/detailed/content` |
+| `building-block/breadcrumbs-item` | `building-block/breadcrumbs/item` |
+| `building-block/carousel-b-item` | `building-block/carousel/b-item` |
+| `building-block/carousel-dot` | `building-block/carousel/dot` |
+| `building-block/abstract-advantage` | `building-block/abstract/advantage` |
+| `building-block/link` | `building-block/link/base` |
+
+E per la stessa regola i cinque atom del carosello, che erano piatti e appartengono a una
+tipologia sola: `.carousel-arrows` · `-arrow` · `-dots` · `-b` · `-indicator` →
+**`.carousel/*`**.
+
+Esito: **venti rami di `building-block/`, tutti con una sottofamiglia, zero nomi piatti**. Gli
+undici atom rimasti piatti (`.tag`, `.user`, `.offer-box`, …) lo sono legittimamente: sono
+soli nella loro tipologia, e una sottofamiglia per un elemento e' il livello di troppo che
+questo giro sta togliendo.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, **96 cartigli e
+zero misti**, 11 template sul campo `component=` e 33 riferimenti in prosa.
+
+⚠ **Resta aperto il primo dei due difetti**: 36 famiglie hanno il primo segmento uguale al nome
+della sezione (`Card / BG → bg/default`, `Card / Picture → picture/base`). Non si toglie
+rinominando — senza quel segmento i nomi perdono unicita' (`bg/default` e `picture/base`
+diventerebbero `default` e `base`, indistinguibili fuori dal loro contesto) — quindi la scelta
+e' fra un livello ridondante nel pannello e nomi non autoportanti. **Da decidere, non da
+eseguire.**

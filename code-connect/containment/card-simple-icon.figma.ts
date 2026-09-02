@@ -42,7 +42,7 @@ const iconSizeClass = instance.getEnum('Icon size', {
 
 // `CTA-on-title` cambia la struttura della card, non una classe:
 //   true  -> il titolo È il link (in Figma il layer TEXT "title" non esiste in
-//            queste varianti: al suo posto c'è l'istanza `building-block/link`) e la
+//            queste varianti: al suo posto c'è l'istanza `building-block/link/base/base`) e la
 //            card non ha bottoni.
 //   false -> titolo di testo semplice + `button-group/base` dentro il
 //            `.panel-body` (cards-default-icon-02.html righe 12-21: nelle card
@@ -74,7 +74,7 @@ const iconSwap = instance.getInstanceSwap('Icon Type')
 const hasIconSwap = !!iconSwap && iconSwap.type === 'INSTANCE'
 
 // --- CTA sul titolo ----------------------------------------------------------
-// L'istanza `building-block/link` è già mappata: la risolvo per id Code Connect e ne
+// L'istanza `building-block/link/base/base` è già mappata: la risolvo per id Code Connect e ne
 // riuso label e icona, senza hardcodare nulla. NON eseguo però il suo template:
 // vedi DIVERGENZE 2 (nel kit il CTA sul titolo è `.stretched-link` dentro l'<h3>,
 // non un `.btn.btn-link`).
@@ -128,8 +128,8 @@ if (!ctaOnTitle && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    property TEXT `icon-src` (l'INSTANCE_SWAP, così com'è, non è mappabile).
 //    Il badge ha inoltre una variante `BG Color` (Default/Grigio/Rosso/Verde/
 //    Viola) che non ha nessuna classe nel DLS delle card.
-// 2) IL CTA SUL TITOLO NON È UN `building-block/link`. In Figma la variante
-//    CTA-on-title=true usa l'istanza `building-block/link`, il cui Code Connect emette
+// 2) IL CTA SUL TITOLO NON È UN `building-block/link/base/base`. In Figma la variante
+//    CTA-on-title=true usa l'istanza `building-block/link/base/base`, il cui Code Connect emette
 //    `<a class="btn btn-xs btn-default btn-link">`. Nel kit il titolo-CTA delle
 //    card con icona è invece `<a class="stretched-link">` dentro l'`<h3
 //    class="cards-text-heading">` (cards-default-icon-00a.html righe 4-13): due
@@ -138,7 +138,7 @@ if (!ctaOnTitle && buttonGroup && buttonGroup.type === 'INSTANCE') {
 //    markup che nel kit non esiste, quindi riuso l'istanza solo per label e
 //    icona e costruisco il guscio secondo il kit. Lato Figma servirebbe un
 //    componente dedicato (p.es. `link/stretched`) invece di riusare
-//    `building-block/link`.
+//    `building-block/link/base/base`.
 // 3) POSIZIONE DEI BOTTONI. Con CTA-on-title=false il kit mette il
 //    `.btn-container` dentro il `.panel-body`, subito dopo `.cards-content`
 //    (cards-default-icon-02.html righe 12-21): le card con icona non hanno

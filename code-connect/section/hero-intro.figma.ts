@@ -66,7 +66,7 @@ const mostraBolle = instance.getBoolean('mostra-bolle')
 
 // Il contenuto sotto il titolo è uno SLOT, non un asse: come contenuto
 // costerebbe 30 varianti. Ci va un'istanza di
-// `building-block/abstract-advantage`, che porta i cinque template del CMS.
+// `building-block/abstract/advantage`, che porta i cinque template del CMS.
 const advantage = instance.getSlot('Advantage')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.

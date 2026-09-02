@@ -30,7 +30,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il blocco vantaggi è un'istanza figlia di `building-block/abstract-advantage`,
+// Il blocco vantaggi è un'istanza figlia di `building-block/abstract/advantage`,
 // già mappata: la risolvo per id Code Connect invece che per nome layer, così il
 // template non si rompe se il layer viene rinominato. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena.

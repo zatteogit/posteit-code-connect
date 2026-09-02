@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14378-122149
 // source=kit_posteit_current/assets-da/vendor/accessible-slick/js/slick.js
-// component=building-block/carousel-dot
+// component=building-block/carousel/dot
 import figma from 'figma'
 
 const instance = figma.selectedInstance
