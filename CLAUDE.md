@@ -12520,3 +12520,40 @@ tutti e 108 i candidati — ma **se padre e figlio modellano lo STESSO elemento*
 
 > ⚠ E l'esecuzione va a **lotti con il gate in mezzo**, non in blocco: il primo lotto è la
 > prova che il predicato regge sul file vero, e costa una misura.
+
+## 38 componenti scollegati, ricomposti (02/09)
+
+Seconda metà della direttiva sul raffinamento (*«componentizzazione delle strutture ripetute
+in modo flessibile»*). Il censimento delle **firme strutturali** dei sottoalberi autorati
+dentro i componenti dà 499 firme, **25 condivise fra due o più famiglie** — e le prime due,
+con 8 famiglie e 95+81 occorrenze, sono `F:wrap(I:icona, T:label)` con e senza `E:motion`:
+**l'anatomia interna di un bottone**, autorata a mano dentro famiglie che dovrebbero
+istanziarlo. Diario in
+[`scratchpad/componenti-scollegati.md`](scratchpad/componenti-scollegati.md).
+
+> **Il predicato che isola la classe non è la firma, è il NOME: un FRAME grezzo che si chiama
+> come un componente.** Su 11 page: **59 nodi in 11 famiglie**. Che siano istanze **scollegate**
+> lo dicono due prove indipendenti — hanno l'anatomia completa (`wrap` raggio 999, `motion ·
+> ripple`, `focus-ring`) e portano i nomi che i set avevano **prima della rinomina**
+> (`button/default/on-light`, `link/default`, `button/download`), nomi che nel file non
+> esistono più; e gli id sono un blocco contiguo, cioè un evento unico.
+
+> **La variante si sceglie dalla VERNICE misurata, non dal nome.** `button/default/on-light`
+> nasconde due varianti: nel `modal` i «Close» hanno fill `#ffffff` + stroke `#0047bb` →
+> `secondary`, i «Save changes» fill `#0047bb` → `primary`; e la taglia la dà l'altezza (52 =
+> `default`, 36 = `xs`). **38 ricomposti, gate identico alla cifra a ogni lotto.**
+
+> **L'istanza rende la misura giusta solo se il grezzo modellava davvero quel componente — e
+> il discriminante è la scatola.** I sei `link/default` di `card-default-icon` sono 190×**30**
+> e l'istanza ne dà 142×**24**: non sono link, sono **titoli-link** (`<a>` dentro
+> `<h3 class="cards-text-heading">`, ancora che `building-block-link` non copre). 24 è la
+> scatola del link, 30 quella del titolo; chi li ha scollegati lo ha fatto per la tipografia.
+> Restano grezzi finché la voce aperta non si chiude con la variante che manca.
+
+⚠ Tre trappole: **`insertChild` dentro un COMPONENT rigenera gli id dei nodi vicini**, quindi
+una lista raccolta prima delle scritture si invalida a metà passata — si ri-censisce per
+nome; **`getNodeByIdAsync` su un nodo invalidato non solleva, solleva il primo accesso a un
+suo CAMPO**, e l'errore nomina un figlio invece della radice; **`createInstance()` nasce alla
+larghezza della variante e `layoutSizingHorizontal` copiato dal grezzo la congela lì** —
+portate a `HUG`, le quattro istanze escono a **238**, la larghezza del grezzo alla cifra, che
+è anche la prova che la ricomposizione è fedele.

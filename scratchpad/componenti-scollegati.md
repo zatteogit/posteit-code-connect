@@ -1,0 +1,70 @@
+# 38 componenti scollegati, ricomposti (02/09)
+
+Seconda metà della direttiva utente sul raffinamento: *«componentizzazione delle strutture
+ripetute in modo flessibile (con slot)»*. Il censimento delle **firme strutturali** dei
+sottoalberi autorati dentro i componenti — tipi e nomi in preordine fino a profondità 3,
+escludendo tutto ciò che sta dentro un'istanza — dà **499 firme, 25 condivise da due o più
+famiglie**. Le prime due, con 8 famiglie e 95 + 81 occorrenze, sono la stessa cosa:
+`F:wrap(I:icona, T:label)` e la sua versione con `E:motion`, cioè **l'anatomia interna di un
+bottone**, autorata a mano dentro famiglie che un bottone dovrebbero istanziarlo.
+
+## Il censimento che nomina la classe
+
+Il predicato che la isola non è la firma ma il **nome**: un FRAME grezzo che si chiama come
+un componente. Su 11 page di libreria: **59 nodi**, in 11 famiglie —
+`modal` 12 · `box-message-default-medium` 12 · `card-bg-stretch` 10 · `header` 8 ·
+`card-default-icon` 6 · `box-message-default-large` 4 · `box-message-rack-*` 3 ·
+`card-reactive` · `card-comparison` · `list-file-item` 1 ciascuno.
+
+Sono **istanze scollegate**, e due prove indipendenti lo dicono: hanno l'anatomia completa
+del componente (il `wrap` con raggio 999, il `motion · ripple`, il `focus-ring`) e portano i
+nomi che i set avevano **prima della rinomina** del 02/09 (`button/default/on-light`,
+`button/text/on-concept`, `link/default`, `button/download`) — nomi che nel file non
+esistono più. Gli id sono un blocco contiguo (`15818:*`): un evento unico.
+
+## Che cosa autorizza la ricomposizione
+
+Lo stesso predicato del giro sugli involucri, applicato al grezzo **e a tutti i suoi
+discendenti** (372 nodi): quali override portano le istanze? **Zero contenuto editoriale.**
+Ciò che si trova è il rumore della perturbazione (`itemSpacing`, `primaryAxisSizingMode`,
+`counterAxisSizingMode`, e `boundVariables` — che è la firma di un `itemSpacing` scritto
+dentro un'istanza, che cancella il legame) più `height`/`width` su nodi `ABSOLUTE`
+(`ripple`, `focus-ring`) e sei `annotations`.
+
+## La variante si sceglie dalla VERNICE misurata, non dal nome
+
+`button/default/on-light` è un nome solo e nasconde due varianti: nel `modal` i «Close» hanno
+fill `#ffffff` e stroke `#0047bb` → `Type=secondary`, i «Save changes» fill `#0047bb` →
+`Type=primary`. La taglia la dice l'altezza: **52 = `Size=default`, 36 = `Size=xs`**.
+
+Ricomposti **38 nodi**: `box-message-default-medium` 12, `modal` 12, `box-message-default-large`
+4, `header` 1 (la CTA «Invia ora»), `list-file-item` 1, `card-bg-stretch` 4 e
+`box-message-rack-custom` 2 (link). **Gate 204 altezze identico alla cifra a ogni lotto.**
+
+## Quello che NON si ricompone, e perché
+
+> **L'istanza rende la misura giusta solo se il grezzo modellava davvero quel componente.**
+> I sei `link/default` di `card-default-icon` sono **190×30**, l'istanza ne dà **142×24**:
+> non sono link, sono **titoli-link** — un `<a>` dentro `<h3 class="cards-text-heading">`,
+> che l'ancora di `building-block-link` non copre. È la voce già aperta nel diario, e chi li
+> ha scollegati lo ha fatto per cambiare la tipografia. Il discriminante è **l'altezza della
+> scatola**: 24 è la scatola del link, 30 è quella del titolo. Restano grezzi (con `card-reactive`,
+> 163×30) finché la voce non si chiude costruendo la variante che manca.
+
+Restano fuori anche i 7 `button/text/on-concept` di `header` (bottoni della testata, alcuni
+solo-icona: chiedono `building-block-button-icon`, da misurare), i 6 frame **vuoti** 69×28 di
+`card-bg-stretch` e l'unico `button/text/default` vuoto di `card-comparison`.
+
+## Tre trappole del giro
+
+- ⚠ **`insertChild` dentro un COMPONENT rigenera gli id dei nodi vicini.** Una lista di id
+  raccolta da un censimento **prima** delle scritture diventa inservibile a metà passata: la
+  seconda corsa ha risposto «assente» su sette nodi che invece esistevano, con un id nuovo. Si
+  ri-censisce per **nome**, non si riusa la lista.
+- ⚠ **`getNodeByIdAsync` su un nodo appena invalidato non solleva: solleva il primo accesso a
+  un suo CAMPO** (`in get_characters: The node … does not exist`). L'errore nomina un figlio,
+  non la radice, e manda a cercare il difetto un livello sotto.
+- ⚠ **`createInstance()` nasce alla larghezza della variante, e `layoutSizingHorizontal`
+  copiato dal grezzo la CONGELA lì.** Quattro link sono rimasti `FIXED 142` con 242 di
+  contenuto. Portati a `HUG` escono **238**, cioè la larghezza del grezzo alla cifra — che è
+  anche la prova che la ricomposizione è fedele.
