@@ -12363,3 +12363,35 @@ fa per schermata con la scomposizione, non in blocco. E porta con se' una tensio
 dichiarare: il **border box** della `.slick-list` e' `traccia + 23` (e' quello a
 ritagliare, 8 sopra e 15 sotto) mentre lo **spazio occupato nel flusso** e' `traccia + 7`,
 e in Figma un nodo solo non puo' essere tutti e due.
+
+## Le entita' nelle descrizioni sono tornate, e il rimedio non era la passata (02/09)
+
+`node.description` **ri-scappa** `&`, `<`, `>`, `'` e `"` a ogni scrittura, e li restituisce
+scappati in lettura: ogni giro leggi → modifica → riscrivi aggiunge un livello. Il 29/08 ne
+avevo sciolte 98 su 105; oggi sono **222 su 254**, fino a **sette livelli** — cioe' la classe
+non e' solo tornata, e' peggiorata. Sciolte in forma stabile: **222 → 2**.
+
+> **Una passata non chiude una classe che si rigenera a ogni scrittura: chiude solo le
+> occorrenze di quel giorno.** Il 29/08 avevo scritto che «la forma stabile e' un testo che non
+> contiene nessuno dei cinque caratteri» — la regola c'era, e ogni descrizione scritta dopo
+> l'ha ignorata, perche' una regola in un diario non ferma nessuno. La forma stabile va usata
+> **mentre si scrive**: `«picture»` invece di `<picture>`, `’` invece di `'`, `”` invece di
+> `"`, `€` invece di `&euro;`. Sono anche piu' leggibili, il che e' la ragione per cui la
+> convenzione regge senza doverla ricordare.
+
+> **Il censimento e' di due righe e va rifatto dopo ogni giro che tocca le descrizioni**:
+> `/&(amp|lt|gt|quot|#\d+|apos);/` su `description`, e il **numero di livelli** (quante volte
+> si scioglie `&amp;` prima che smetta di cambiare) dice quante volte quella descrizione e'
+> stata riscritta da chi l'aveva letta.
+
+> ⚠ **La `&` si lascia stare, ed e' una scelta.** Le uniche tre occorrenze non-entita' sono in
+> una query string (`&c=teconsent&language=it` su `.atom/cookie-banner`) e in «drag&drop»:
+> sostituirla con `e` falsificherebbe una URL. Quelle due degradano di **un** livello alla
+> prossima riscrittura, non accumulano, e valgono meno di un dato falso.
+
+⚠ **Settimo tetto di profondita' che risponde «niente» senza fallire.** Un censimento delle
+famiglie per page con `d > 6` ha riportato **zero** su Action, Card e Feedback: i set stanno
+piu' a fondo (su `Card` fino a 9). Il confine giusto non e' la profondita' ma il **TIPO** — ci
+si ferma su `COMPONENT_SET`/`COMPONENT`, e allora il tetto non serve. Col predicato giusto la
+libreria conta **215 famiglie**: Section 46 · Card 36 · Navigation 33 · Containment 29 ·
+Input 21 · Feedback 14 · Action 12 · Data display 11 · Layout 7 · Overlay 4 · Extra 2.
