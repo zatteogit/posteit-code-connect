@@ -801,3 +801,62 @@ dipendono da come sono contenuti i main.
 `Card / card-picture ▸ base` invece di `Card / Picture / card-picture ▸ base`. Se conferma, si
 convertono le altre **54 sezioni**; se no, la conversione si annulla ricreando le sezioni dai
 frame.
+
+## §21 — ⚠ CORREZIONE al §20: il livello non veniva dalla sezione (02/09)
+
+Il §20 dichiarava, con tanto di tabella: *«SECTION → compare nel pannello Assets; FRAME → no»*.
+**E' l'opposto.** L'utente ha convertito, guardato, e riportato i due fatti che l'API non puo'
+misurare — il pannello Assets e' UI, e nessuna chiamata lo interroga:
+
+1. **un FRAME chiamato `" "` appare come cartella VUOTA**; una SECTION no;
+2. **una SECTION appare solo se ha un nome.**
+
+Da cui la ricetta vera, e il perche' del breadcrumb `Card / Detailed / detailed / bg` da cui
+tutto e' partito: `Detailed` non era la sezione, era il **`GROUP Detailed` che ci stava
+dentro**. Il livello lo creava il contenitore intermedio, non il tipo di nodo.
+
+| | appare nel pannello? |
+|---|---|
+| SECTION con nome | **si** |
+| SECTION con nome `""` | **no** |
+| FRAME (anche con nome `" "`) | **si**, e vuoto |
+| GROUP intermedio | **si** — era lui |
+
+> **Avevo costruito una tabella di comportamenti che non avevo misurato, e l'avevo scritta come
+> se lo fossi.** Il §20 dice «misurato» e nella riga che conta non lo era: le proprieta' delle
+> sezioni le avevo lette (fill, collassate, devStatus), il **comportamento del pannello** l'ho
+> dedotto da uno screenshot e da un'inferenza sul percorso. Costo: una conversione avanti e una
+> indietro su 13 sezioni. *Quando una conclusione riguarda l'interfaccia e non il documento,
+> l'unica misura possibile e' qualcuno che guarda — e va chiesta prima di eseguire, non dopo.*
+
+**Ricetta finale, applicata a `Card`:**
+- **SECTION** (non FRAME), perche' e' l'unico contenitore che il pannello ignora;
+- **nome `""`** — la stringa vuota, che una SECTION accetta e un FRAME no (li' Figma
+  la rimpiazza con «Frame»);
+- **nessun contenitore intermedio**: i GROUP sono stati appiattiti, ed erano loro il livello;
+- **titolazione interna** con la ricetta di Action — `_Status` («UI LIBRARY - POSTE.IT»),
+  `Divider`, `Title` (titolo + una riga di descrizione) — che restituisce sul canvas il nome
+  che la sezione non ha piu'.
+
+Mappa dei nomi tolti, che ora vivono solo nella titolazione: Default → «Card base» · BG → «Card
+con fondo» · Picture → «Card con immagine» · Reactive → «Card reattiva» · Detailed → «Card
+dettagliata» · Trendy → «Card in evidenza» · Call → «Card contatto» · Comparison → «Card
+comparativa» · Service → «Card servizio» · PosteID → «Card PosteID» · Wizard → «Card wizard» ·
+News → «Card notizia» · Appointment → «Card appuntamento».
+
+> ⚠ **Un figlio `FILL` dentro un genitore che HUGGA collassa il genitore.** Aggiungendo la
+> titolazione con `layoutSizingHorizontal = 'FILL'` dentro i frame auto-layout, le larghezze
+> sono scese da 1320-2150 a **708** e le altezze sono esplose (`Detailed` a 32 272 px, quattro
+> volte il vero). La larghezza va fissata **prima** di mettere i figli a FILL.
+
+> ⚠ **Un GROUP svuotato si cancella da se'**: `remove()` dopo aver spostato i figli solleva, e
+> `use_figma` e' transazionale — annulla anche le conversioni riuscite prima. Guardia
+> `if (!g.removed)`.
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052). Igiene di `Card`: 13 sezioni,
+**13 nomi vuoti**, zero materiale sciolto, margine **70/40/40/40 uniforme**, gutter **76**,
+fila unica a y=0, zero sovrapposizioni.
+
+⚠ **Le sezioni non si trovano piu' per nome**: chi le cerca in uno script usa il TEXT dentro
+`Title`. I cartigli invece hanno nomi propri (`blocco — …`) e i censimenti sul tier non sono
+toccati.
