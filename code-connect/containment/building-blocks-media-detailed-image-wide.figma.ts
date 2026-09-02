@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8750-12966
 // source=kit_posteit_current/includes-da/object/cards-detailed-bg-02.html
-// component=.media/detailed/image/wide
+// component=.media-detailed-image-wide
 import figma from 'figma'
 
 // Componente senza property in Figma.

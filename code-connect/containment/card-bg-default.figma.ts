@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8775-191216
 // source=kit_posteit_current/includes-da/object/cards-bg-00.html
-// component=card-bg/default
+// component=card-bg-default
 import figma from 'figma'
 
 const instance = figma.selectedInstance

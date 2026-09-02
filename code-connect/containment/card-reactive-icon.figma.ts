@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=8773-190534
 // source=kit_posteit_current/includes-da/object/cards-reactive-07.html
-// component=card-reactive/icon
+// component=card-reactive-icon
 import figma from 'figma'
 
 const instance = figma.selectedInstance

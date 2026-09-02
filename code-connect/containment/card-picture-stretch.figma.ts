@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=417-4584
 // source=kit_posteit_current/includes-da/object/cards-picture-stretch-01.html
-// component=card-picture/stretch
+// component=card-picture-stretch
 import figma from 'figma'
 
 const instance = figma.selectedInstance
