@@ -28,6 +28,24 @@ const stateClass = instance.getEnum('State', {
   hover: '',
 })
 
+// [icona] ASSE AGGIUNTO IL 02/09. Nel kit il padding della radice dipende da
+// che cosa c'è dentro, perché `.navbar-object:not(:has(.icon-round))`
+// (core.css:8533) porta 6/10 solo a chi NON ha il cerchio. Tre forme, tre
+// combinazioni di classe sullo <span> dell'icona — e la terza aggiunge anche un
+// modificatore alla RADICE, perché a xs il cerchio del menu si stringe sul
+// glifo (`#content-navbar .navbar .nav > li .navbar-object-mainmenu span.icon`,
+// core.css:12721, dentro max-width:767).
+const iconaSpan = instance.getEnum('icona', {
+  plain: 'icon',
+  round: 'icon icon-round icon-round-yellow',
+  'round-menu': 'icon icon-round icon-round-yellow icon-round-xs-trasparent',
+})
+const iconaRoot = instance.getEnum('icona', {
+  plain: '',
+  round: '',
+  'round-menu': ' navbar-object-mainmenu',
+})
+
 const icon = instance.getInstanceSwap('Icon Type')
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
@@ -46,6 +64,12 @@ const labelMarkup = hasLabel
   ? figma.code`<span class="obj-label">${label}</span>`
   : figma.code`<span class="obj-label"><span class="sr-only">${label}</span></span>`
 
+// AGGIORNAMENTO 02/09: il set aveva ZERO istanze e gli undici bottoni della
+// testata erano frame grezzi. Ricomposti: ora ne ha 480 (le quattro bande di
+// ogni pagina d'esempio). Il menu e' UNA istanza per tutte e quattro le bande —
+// `Has Label` e' legato per alias a component/header/main/show-label-menu, il
+// cerchio a component/header/menu-icon/{bg,padding-x}.
+//
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Componente `navbar-object`. Non è un bottone:
 //    non è un `.btn`, non ha `Size` né `Margin`, non ha `disabled`, e le sue
@@ -79,10 +103,10 @@ const labelMarkup = hasLabel
 //    agganciato solo via `:nth-child`. Lo mantengo perché è l'idioma del kit
 //    (18 occorrenze), ma non produce stile.
 export default {
-  example: figma.code`<a class="navbar-object" href="#"><span class="icon icon-round icon-round-yellow">${iconCode}</span>${labelMarkup}</a>`,
+  example: figma.code`<a class="navbar-object${iconaRoot}" href="#"><span class="${iconaSpan}">${iconCode}</span>${labelMarkup}</a>`,
   id: 'navbar-object',
   metadata: {
     nestable: true,
-    props: { state: stateClass, hasLabel },
+    props: { state: stateClass, hasLabel, icona: iconaSpan },
   },
 }

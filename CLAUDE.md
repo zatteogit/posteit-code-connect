@@ -12643,3 +12643,27 @@ e 0×0 a xs — ed è `a.btn.btn-xs.btn-default.btn-link.m-0`, non un `.navbar-o
 dava ripristinata) — da riverificare col gate Code Connect, che quella property la legge; e
 `component/header/main/show-{collapsed,extended}-menu` non pilotano più il menu, da censire
 prima di ritirarle.
+
+## Una property non visiva sopravvive solo se la sua ragione è scritta (02/09)
+
+`Is Link` — la BOOLEAN che decide `<a href>` contro `<button type="button">`, costruita il
+05/08 su otto set con la misura che la giustifica (22 combinazioni di classe su 23 rendono
+identiche sui due tag) — **non era dichiarata da nessuna delle dieci famiglie della page
+Action**, mentre **cinque template Code Connect la leggono**. Ripristinata su tutti e cinque
+(`building-block-link`, `-button-default`, `-button-default-on-intro`, `-button-icon`,
+`-button-solid`), gate a **559 878,4052**, invariato.
+
+> **Il difetto è silenzioso perché il markup resta valido.** `getBoolean` su una property non
+> dichiarata torna `undefined`, che è falsy: i cinque template emettevano **sempre
+> `<button>`** dove il default è `<a>` e il kit ha 50 `<a>` contro 22 `<button>`. Nessun
+> errore, nessuna differenza di resa in Figma, e nessun gate se ne accorge finché il dump
+> delle property è vecchio. È la firma già pagata il 28/08 con `Full Width At Xs`.
+
+> **La causa più probabile è un censimento delle property orfane, cioè uno strumento di
+> questo stesso file.** `Is Link` è non visiva *per disegno* — nessun nodo la referenzia,
+> perché a leggerla è solo Code Connect — quindi ogni predicato «dichiarata e mai
+> referenziata» la trova e la propone per la cancellazione, con la stessa forma delle sette
+> orfane vere già chiuse qui. La difesa non è ricordarsene: è **la ragione nella descrizione
+> del set**, che è l'unico posto dove il prossimo censimento la legge prima di cancellare.
+> Corollario per il predicato: «nessun nodo la referenzia» non è la definizione di orfana —
+> la definizione è «nessuno la legge», e un lettore può stare fuori da Figma.

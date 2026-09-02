@@ -126,3 +126,41 @@ contro 137,38, «Vai a Poste.it» 129 contro 128,22.
   ripristinata. Da riverificare col gate Code Connect, che quella property la legge.
 - `component/header/main/show-collapsed-menu` e `show-extended-menu` non pilotano più il
   menu: da censire prima di ritirarle, perché possono avere altri consumatori.
+
+## Coda: `Is Link` era sparita da tutti e cinque i set (02/09)
+
+Aperta verificando il template del link ricomposto. `building-block-link` non dichiarava
+`Is Link`; il censimento esteso alle dieci famiglie della page Action dice che **non la
+dichiarava nessuna**, mentre **cinque template la leggono** — `link-default`,
+`button-text-default`, `button-text-on-intro`, `button-icon`, `button-default`.
+
+| set | template |
+|---|---|
+| `building-block-link` `9187:15713` | `link-default.figma.ts` |
+| `building-block-button-default` `9175:60198` | `button-text-default.figma.ts` |
+| `building-block-button-default-on-intro` `9225:20778` | `button-text-on-intro.figma.ts` |
+| `building-block-button-icon` `9175:59885` | `button-icon.figma.ts` |
+| `building-block-button-solid` `9175:59572` | `button-default.figma.ts` |
+
+> **Il difetto e’ silenzioso perche’ il markup resta valido.** `getBoolean` su una property
+> non dichiarata torna `undefined`, che e’ falsy: i cinque template emettevano **sempre
+> `<button type="button">`**, dove il default della property e’ `<a href>` e il kit ha
+> 50 `<a>` contro 22 `<button>`. Nessun errore, nessuna resa diversa in Figma, e nessun gate
+> lo vede finche’ il dump delle property e’ vecchio. E’ la stessa firma gia’ pagata il 28/08
+> con `Full Width At Xs` (`getBoolean` su un asse VARIANTE).
+
+> **La causa piu’ probabile e’ un censimento delle property orfane.** `Is Link` e’ non
+> visiva *per disegno* — nessun nodo la referenzia, perche’ a leggerla e’ solo Code Connect —
+> quindi ogni predicato «property dichiarata che nessun nodo referenzia» la trova, e la
+> propone per la cancellazione con la stessa forma delle sette orfane vere gia’ chiuse in
+> questo file. Ripristinata su tutti e cinque, con la ragione **nella descrizione del set**:
+> e’ l’unico posto dove il prossimo censimento la legge prima di cancellarla.
+
+Il template di `navbar-object` e’ stato aggiornato all’asse nuovo: due mappe di stringhe
+(`iconaSpan` per le classi dell’icona, `iconaRoot` per il modificatore `navbar-object-mainmenu`
+della radice). `npx tsc --noEmit` pulito. ⚠ Su `navbar-object` `Is Link` **non** si aggiunge:
+li’ il tag cambia davvero la resa (difetto 28), quindi non sarebbe una property non visiva ma
+un asse — resta la divergenza 4 gia’ scritta nel template.
+
+**Gate dopo il ripristino**: 204 altezze a 168 658,6424 · 131 318,0096 · 130 040,3335 ·
+129 861,4197 = **559 878,4052**, zero stantie e zero sbordi.
