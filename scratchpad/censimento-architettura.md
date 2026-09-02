@@ -567,3 +567,41 @@ Quindi **63 su 68 sono singolari**, e il file aveva gia' deciso: `button/`, `car
 Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, **42 template**
 riallineati sul campo `component=` e **76 riferimenti nei commenti** di 39 file — perche' un
 nome vecchio citato in prosa fa divergere i due vocabolari esattamente come uno nel campo.
+
+## §16 — «default» e' l'ancora, «base» e' il caso base (02/09)
+
+Rilievo dell'utente: *«dobbiamo anche risolvere la card "default" del kit, che su figma si
+chiama simple»*. Vero, ed era **l'unica eccezione su nove rami**: ogni altra famiglia di `Card`
+prende il nome dal suffisso dopo `.panel-cards-` (`bg`, `picture`, `reactive`, `comparison`,
+`wizard`, `trendy`, `detailed`, `service`) — solo `.panel-cards-default` si chiamava `simple`.
+
+Ma rinominare il ramo apriva la domanda del caso base, perche' i fratelli usano tutti
+`<ramo>/default`. La regola scelta dall'utente e' piu' forte del rename che l'ha suggerita:
+
+> **«default» e RISERVATO all'ancora: lo porta solo chi nel kit ha davvero una classe che
+> finisce in `-default`. Il caso base di un ramo si chiama «base».**
+
+Prima la stessa parola diceva due cose — «la classe `.btn-default` del kit» e «la variante
+senza modificatori» — e chi legge un nome non poteva sapere quale delle due. Ora il nome e'
+falsificabile: se dice `default`, il kit ha quella classe.
+
+| resta `default` | perche' |
+|---|---|
+| `building-block/button/default` | `.btn-default`, 234 occorrenze nel markup |
+| `bg/default` | `.bg-config-default`, `core.css` 9306 · 13322 |
+
+| diventa `base` | |
+|---|---|
+| `default/base` (era `simple/default`) · `default/icon` · `default/call` · `default/news` | il ramo prende il nome del kit |
+| `picture/base` · `reactive/base` · `button-group/base` · `accordion/base` · `box-summary/base` · `list/base` · `offcanvas/base` | |
+
+> **Il censimento ha impedito una rinomina sbagliata, con la firma che aveva gia' salvato il
+> bottone: la classe del kit citata nella descrizione.** `bg/default` sembrava un caso base
+> come gli altri sei; `.bg-config-default` invece esiste davvero — sta su `.panel-cards-bg`
+> nudo, con `mode-flush` e con `mode-stretch`, e ha per fratello `.bg-config-01`, che in Figma
+> e' gia' `bg/config-01`. Il ramo `bg` ha un asse `bg-config-{default|01}` × `mode-stretch`, ed
+> era **gia' fedele**. *Prima di applicare una regola di forma a una lista, chiedi a ogni voce
+> se il kit ha la parola che stai togliendo.*
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, 11 template sul
+campo `component=` e 24 riferimenti nei commenti di 25 file.

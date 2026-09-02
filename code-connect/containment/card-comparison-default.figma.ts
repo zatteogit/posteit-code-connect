@@ -63,9 +63,9 @@ const ctaBlock = buttonGroupCode ? figma.code`<div class="col-sm-12">${buttonGro
 //    (riga 39), cioè esattamente `List/Default` con `family=check` di questo
 //    file: va sostituita con quella.
 // 4) Il gruppo bottoni di questa card è CENTRATO (`btn-container-center`,
-//    riga 47), mentre `button-group/default` emette solo `btn-container
+//    riga 47), mentre `button-group/base` emette solo `btn-container
 //    clearfix`. L'allineamento non ha property in Figma né sul gruppo né qui:
-//    servirebbe una variante `align` su `button-group/default`.
+//    servirebbe una variante `align` su `button-group/base`.
 // 5) `previous-offer` e `offer-value` sono due USI diversi dello stesso atomo, e
 //    il primo nel kit è `aria-hidden="true"` con il prezzo dentro un `<del>`
 //    (righe 32-34): se `.atom/offer-box` non modella la variante barrata, il

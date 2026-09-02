@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=250-3377
 // source=kit_posteit_current/includes-da/object/cards-default-icon-00a.html
-// component=simple/icon
+// component=default/icon
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -44,7 +44,7 @@ const iconSizeClass = instance.getEnum('Icon size', {
 //   true  -> il titolo È il link (in Figma il layer TEXT "title" non esiste in
 //            queste varianti: al suo posto c'è l'istanza `building-block/link`) e la
 //            card non ha bottoni.
-//   false -> titolo di testo semplice + `button-group/default` dentro il
+//   false -> titolo di testo semplice + `button-group/base` dentro il
 //            `.panel-body` (cards-default-icon-02.html righe 12-21: nelle card
 //            con icona i bottoni stanno nel body, NON in un `.panel-footer`).
 const ctaOnTitle = instance.getEnum('CTA-on-title', {

@@ -50,7 +50,7 @@ const breakpoint = instance.getEnum('breakpoint', {
 
 const PUBLISHER = '/assets-da/publisher/img/prodotto/generic'
 
-// La CTA è un'istanza figlia di `button-group/default`, già mappata: la risolvo
+// La CTA è un'istanza figlia di `button-group/base`, già mappata: la risolvo
 // per id Code Connect invece che per nome layer. `executeTemplate()` torna
 // `ResultSection[]` — si interpola, non si concatena.
 const cta = instance.findConnectedInstance('button-group-default')
@@ -67,7 +67,7 @@ if (cta && cta.type === 'INSTANCE') {
 //    che è il payoff, e `p` sul `<p class="fs-small">`. Se in Figma `lead` è
 //    disegnato SOPRA il titolo, quel testo non ha controparte.
 // 2) IL `my-3` DELLA CTA SI PERDE, e non è un difetto di questo template: nel kit
-//    il contenitore è `btn-container my-3 clearfix`, mentre `button-group/default`
+//    il contenitore è `btn-container my-3 clearfix`, mentre `button-group/base`
 //    emette `btn-container clearfix`. Un template genitore non può iniettare
 //    classi nell'output di un figlio (è la stessa ragione scritta nel punto 2 di
 //    button-group-default.figma.ts per `btn-responsive`). L'utility `my-3`

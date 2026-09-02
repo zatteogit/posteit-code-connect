@@ -94,7 +94,7 @@ const controls = hasCarousel
 // 4) `.atom/button-href-group` è dichiarato fra le dipendenze ma è di una
 //    LIBRERIA ESTERNA, senza Code Connect. Nel kit la CTA è
 //    `<a class="btn btn-xs btn-primary">` dentro `.btn-container.my-3.clearfix`,
-//    cioè `button-group/default` di questo file — ed è quello che il pannello
+//    cioè `button-group/base` di questo file — ed è quello che il pannello
 //    risolve. Va sostituito.
 // 5) IL MARKUP DEL KIT HA I `</div>` DISALLINEATI: l'ultima riga di
 //    pills-campaign-alfa-00.html accorpa due `</div>` e ne manca uno di

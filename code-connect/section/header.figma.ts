@@ -290,7 +290,7 @@ const stickyCtaBar = hasStickyCta
 // 7) I PANNELLI LATERALI NON SONO NEL COMPONENTE. Ogni bottone apre un
 //    `.side-offcanvas` (`aria-controls` lo nomina: `assistenza-side`,
 //    `bacheca-side`, `menu-profilo`, `siti-navigazione`, `drilldown-menu`), e
-//    quei pannelli sono componenti a sé (`offcanvas/default`, `drilldown-menu`).
+//    quei pannelli sono componenti a sé (`offcanvas/base`, `drilldown-menu`).
 //    Chi istanzia la testata deve montarli accanto, o i bottoni non aprono nulla.
 // 8) IL BERSAGLIO DI OGNI AZIONE NON HA PROPERTY: `aria-controls` e
 //    `data-menu-pnl` sono l'unica cosa che distingue un'azione dall'altra, e in
