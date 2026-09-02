@@ -12579,3 +12579,67 @@ suo CAMPO**, e l'errore nomina un figlio invece della radice; **`createInstance(
 larghezza della variante e `layoutSizingHorizontal` copiato dal grezzo la congela lì** —
 portate a `HUG`, le quattro istanze escono a **238**, la larghezza del grezzo alla cifra, che
 è anche la prova che la ricomposizione è fedele.
+
+## `navbar-object`: da 0 a 480 consumatori, e il padding che dipende dal figlio (02/09)
+
+Ciclo per famiglia dentro il giro di raffinamento. La famiglia era stata costruita il 26/08
+misurandone gli stati e da allora aveva **zero istanze**: gli undici bottoni della testata
+erano frame grezzi. Cancello: **204 altezze identiche riga per riga al baseline**
+(559 878,4052), zero stantie e zero sbordi — le righe della testata hanno altezza fissa,
+quindi il gate qui è cieco e la verifica vera è il confronto delle **x** col DOM. Dettaglio
+in [`scratchpad/famiglia-navbar-object.md`](scratchpad/famiglia-navbar-object.md).
+
+> **Un censimento «per nome di componente» misura i nomi di OGGI.** Il giro del 02/09 ne
+> aveva trovati 7; ne mancavano **4**, battezzati `navbar/object`, cioè col nome che il set
+> aveva **prima della rinomina**. Il predicato smette di vederli senza fallire. Ogni rinomina
+> di famiglia lascia dietro i grezzi col nome vecchio: si cercano anche i nomi storici — che
+> il diario conserva — oppure la **firma strutturale**, che una rinomina non tocca.
+
+> **Le posizioni rese combaciavano già col kit prima del giro**: era un difetto di **modello**,
+> non di resa. Il valore non è un pixel spostato, è che una correzione alla famiglia adesso
+> arriva a tutti e undici — e che i bottoni della testata hanno finalmente gli stati e
+> l'anello di fuoco che la famiglia porta.
+
+**Fatti del kit da non ri-derivare** (DOM, `home` · `form-01` · `myposte-index` · `vol-01` a
+414·768·1024·1334). `.navbar-object` ha `padding: 6px` (`core.css:8523`) e `6px 10px`
+**solo se non contiene `.icon-round`** (`:8533`, `:not(:has())`) — cioè la radice non ha un
+padding proprio, ce l'ha in funzione del figlio. Da qui l'asse `icona`:
+`plain` (radice 6/10, icona 24×32 con `margin: 4px 0` da `:8537`) · `round`
+(6/6, cerchio 32 giallo, `:7811` e `:7850`) · `round-menu` (come round più
+`.icon-round-xs-trasparent` `:12734` e `.navbar-object-mainmenu span.icon` `:12721`, che a xs
+dà `width:auto; padding:.25rem 0`). Misure: menu **36×44** a xs e **95,48×44** da sm; lente
+**47,98×47**; assistenza slim 44×44 a xs·sm e **137,38×44** da md; assistenza loggata 44×44
+fino a md e **137,38×44** a lg; bacheca **44×44** sempre; «Vai a Poste.it» **128,22×24** da sm
+e 0×0 a xs — ed è `a.btn.btn-xs.btn-default.btn-link.m-0`, non un `.navbar-object`.
+
+> **`round-menu` non chiede una variante per banda: due variabili per modo bastano.**
+> `component/header/menu-icon/bg` (trasparente xs / giallo sm+, esisteva) sul fill e
+> `component/header/menu-icon/padding-x` (0 xs / 4 sm+, creata qui) sul padding orizzontale —
+> col cerchio in `HUG` la larghezza esce 24 a xs e 32 da sm da sé. Così il menu passa da
+> **due nodi** (`collapsed` + `extended` accesi da due booleani) a **una istanza**, con
+> `Has Label` legato per alias a `component/header/main/show-label-menu`.
+
+> **Prima di sciogliere un involucro si guardano TUTTE E TRE le cose che può portare**: valori
+> propri, override delle sue istanze, e `componentPropertyReferences`. `hamburger` era puro nei
+> primi due e portava il terzo (`{visible: 'show-menu'}`) — sciolto spostando il riferimento
+> sull'istanza. È il complemento dell'involucro di `hero-intro`, dove il portatore era invece
+> un valore per consumatore.
+
+> **La firma che distingue un override da una scatola stantia è che il ricalcolo non lo
+> scioglie.** Il `right` della barra loggata restava a gap 16 (il kit dà **8**, più i 4 di
+> `.ms-1` sul profilo) dopo una camminata completa su 12 227 nodi: erano **24 override di
+> `itemSpacing`**, il residuo della perturbazione del 02/09. Si tolgono scrivendo *il valore
+> della main* sull'istanza — azzerare non toglie l'override, lo crea. *Se il ricalcolo non
+> basta, non era stantia.*
+
+> **Modellare la resa di un difetto lo rende permanente; ignorarla rompe la fedeltà.** La
+> stessa classe rende diversa su `<a>` e su `<button>` (`CENSIMENTO.md` §28: display block
+> contro flex, altezza 47 contro 44, e lo spazio bianco del markup che diventa ~4px veri). Le
+> varianti modellano la resa del `<button>`, che è quella voluta, e le due deviazioni — lente
+> `paddingRight 9,98`, chiudi `padding 6/6` — stanno come **override dichiarati nel nome del
+> nodo**, col difetto nell'archivio delle segnalazioni.
+
+⚠ **Aperte**: `Is Link` non è fra le property di `building-block-link` (la nota del 28/08 la
+dava ripristinata) — da riverificare col gate Code Connect, che quella property la legge; e
+`component/header/main/show-{collapsed,extended}-menu` non pilotano più il menu, da censire
+prima di ritirarle.
