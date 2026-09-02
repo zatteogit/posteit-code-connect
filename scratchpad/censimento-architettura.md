@@ -421,3 +421,34 @@ riconciliare**, non da rinominare.
 ⚠ **Rinominare un main non rinomina le sue istanze.** Dopo la passata i figli degli slot si
 chiamano ancora `.building-blocks/drilldown/item`: un censimento fatto sui nomi delle
 **istanze** legge il passato, e va fatto su `mainComponent`.
+
+## §13 — Il quarto tier ha un colore suo (02/09)
+
+Direttiva utente: *«individua un nuovo colore (grigio?) per gli atom»*. Fino a oggi ATOM e
+BUILDING BLOCK condividevano `tier/internal` (viola): **il colore codificava due livelli e la
+pill tre**, quindi il cartiglio smentiva la propria etichetta.
+
+Creati `tier/atom/{surface,border,pill,label}` nella collection `.Documentation`, con la stessa
+struttura delle tre sorelle e valori presi dalla scala grigi del sistema — surface `#f5f5f7`
+(`color/gray/97`), border `#c6c6c9` (`gray/80`), pill `#5d5e61` (`gray/40`), label `#ffffff`.
+
+| tier | surface | pill | contrasto pill ⇄ label |
+|---|---|---|---|
+| public | `#f0f9f2` | `#1a8a42` | 4,95 |
+| internal (building block) | `#f7f5ff` | `#7a5af8` | 4,53 |
+| **atom** | **`#f5f5f7`** | **`#5d5e61`** | **6,49** |
+| example | `#fef7ee` | `#e47701` | 3,03 ⚠ |
+
+Ri-vestiti **16 cartigli ATOM su 16**; la descrizione di `tier/internal/surface` è stata
+ristretta ai soli building block (diceva «building block o atomo», cioè descriveva la
+sovrapposizione invece di correggerla).
+
+> **Il grigio non è una scelta estetica: è l'unico colore che dice «materiale del sistema».**
+> Verde, viola e arancio nominano tre ruoli *verso l'utente*; l'atomo l'utente non lo usa mai —
+> il prefisso `.` lo esclude dalla libreria pubblicata — quindi il suo cartiglio non deve
+> promettere niente. Un colore saturo su un componente non instanziabile è un invito che il
+> file non può mantenere.
+
+Cancello: **204 altezze identiche alla cifra** (168 658,6424 · 131 318,0096 · 130 040,3335 ·
+129 861,4197 = **559 878,4052**), zero stantie, zero sbordi — i cartigli vivono sulle page di
+libreria e non possono muovere i frame delle pagine d'esempio.
