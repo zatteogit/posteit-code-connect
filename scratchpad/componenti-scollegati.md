@@ -68,3 +68,21 @@ solo-icona: chiedono `building-block-button-icon`, da misurare), i 6 frame **vuo
   copiato dal grezzo la CONGELA lì.** Quattro link sono rimasti `FIXED 142` con 242 di
   contenuto. Portati a `HUG` escono **238**, cioè la larghezza del grezzo alla cifra — che è
   anche la prova che la ricomposizione è fedele.
+
+## Coda del giro
+
+**Rimossi 7 gusci vuoti e spenti** — sei `link/default` 69×28 in `card-bg-stretch` e un
+`button/text/default` 84×36 in `card-comparison`: frame senza figli, `visible: false`,
+`absoluteRenderBounds === null`. Sono il residuo che lo scollegamento lascia quando l'istanza
+svuotata era già nascosta; non possono mostrare niente nemmeno accesi.
+
+**I sette dell'header restano, annotati nel nome** con misura, icona ed etichetta:
+`26×30` menu ×2 · `129×28` «Vai a Poste.it» · `26×30` assistenza · `26×30` notifiche/Bacheca ·
+`44×30` assistenza · `36×30` chiudi. Sono bottoni **solo-icona** (l'etichetta c'è ed è spenta),
+e la famiglia va scelta misurando: `building-block-button-icon` non ha etichetta,
+`building-block-button-default-on-intro` ce l'ha ma non ha un interruttore per spegnerla.
+⚠ L'header sta su tutte e 50 le pagine e la sua altezza è fissa, quindi il gate numerico **non
+vede** un errore lì: la verifica dovrà essere il confronto visivo.
+
+**Conto del giro**: 59 grezzi → **14** (7 titoli-link + 7 header), 38 ricomposti in istanze,
+7 rimossi. Gate 204 altezze **559 874,4052** — identico alla cifra a ognuno dei sei passi.
