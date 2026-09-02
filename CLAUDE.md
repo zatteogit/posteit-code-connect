@@ -12492,3 +12492,31 @@ famiglie: **meccanismi dichiarati** (i `binario` delle bolle, i `pic-holder`/`ci
 ragione scritta nel nome; **ridondanza vera** (~40 frame `Heading N`/`p`/`title`/`col`/`row`
 attorno a un solo TEXT); e **casi ambigui** dove l'involucro ha un sizing diverso dal figlio.
 Prima di toccarne uno, va misurato che cosa portano le sue **istanze**.
+
+### Quando un involucro è ridondante, e quando nomina un elemento del kit
+
+Chiusa la classe con **47 involucri sciolti e zero pixel mossi** (204 altezze identiche alla
+cifra su tutte e quattro le parti). Il criterio non è la purezza del nodo — quella l'hanno
+tutti e 108 i candidati — ma **se padre e figlio modellano lo STESSO elemento**:
+
+- **si scioglie** un FRAME `Heading N` / `p` / `title` / `Container` attorno a un solo TEXT:
+  in Figma il TEXT *è* quell'elemento, e il frame è il suo doppione. Il TEXT eredita il nome,
+  che è ciò che porta l'ancora (`card-default-call` ×16, `card-picture-mosaic` e `-stretch`
+  ×8, `card-wizard` ×4, `cosa-ti-serve` ×4, `media-wizard` ×4, `hero-homepage-slide` ×5,
+  `.advantage-detail-spec-contenitore` ×2, e altri quattro singoli);
+- **non si scioglie** un involucro che nomina un **altro** elemento del kit — `row` che
+  contiene una `col`, `panel-collapse` che contiene un `panel-body`, la cella che contiene
+  l'istanza del suo contenuto: lì il livello in più *è* la griglia Bootstrap o la struttura
+  del componente, e toglierlo perde informazione anche se in Figma non porta valori;
+- **non si scioglie** dove il sizing di padre e figlio diverge (`HUG/FILL` su `FIXED/FIXED`,
+  `FILL/FILL` su `FILL/HUG`): il figlio erediterebbe uno stiramento che prima non aveva.
+
+> **Il predicato che autorizza la rimozione è sulle ISTANZE, e va scritto per campi.** Sui 108
+> candidati, 90 hanno override — ma **88 sono solo `itemSpacing` + `primaryAxisSizingMode`**,
+> cioè il rumore della perturbazione del 02/09 (*«la leva puntata sull'albero»*), che su un
+> frame monofiglio puro non porta niente. Gli override **veri** sono **due**, tutti e due
+> `visible` su `card-detailed-bg`. Un censimento che conta gli override senza guardarne i
+> campi vieta 90 rimozioni su 90; uno che li guarda ne vieta 2.
+
+> ⚠ E l'esecuzione va a **lotti con il gate in mezzo**, non in blocco: il primo lotto è la
+> prova che il predicato regge sul file vero, e costa una misura.
