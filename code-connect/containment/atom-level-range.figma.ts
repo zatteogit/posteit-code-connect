@@ -23,6 +23,6 @@ const numbers = instance.getSlot('numbers')
 // atom-level-range-value.
 export default {
   example: figma.code`<ul class="level-range list-inline">${numbers}</ul>`,
-  id: 'building-blocks-level-range',
+  id: 'atom-level-range',
   metadata: { nestable: true },
 }

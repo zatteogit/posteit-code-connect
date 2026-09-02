@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=609-5107
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=building-block-level-range-value
+// component=.level-range-value
 import figma from 'figma'
 
 const instance = figma.selectedInstance

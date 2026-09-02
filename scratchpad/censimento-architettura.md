@@ -1097,3 +1097,76 @@ cambiata la misura del componente, e con lei l'andata a capo dei suoi testi.
 > `(rb.x+rb.width) − (bb.x+bb.width)` e riportava `−144` come sbordo, che è il contrario
 > (contenuto più piccolo del contenitore). Un predicato di sbordo si scrive con due
 > `Math.max(0, …)`, uno per lato — altrimenti accusa i nodi sani e tace su quelli rotti.
+
+## §25 — Le ancore, i tier e la perturbazione che ha creato 408 override (02/09)
+
+Chiusi cinque commenti recenti con la misura; il conto onesto è che **due sono stati
+chiusi bene, due hanno prodotto una risposta scritta invece di una correzione, e uno mi
+è costato un giro intero per un errore mio.**
+
+### `.level-range` e il suo valore: il tier lo decide la RAGGIUNGIBILITÀ
+
+Il commento chiedeva «bb o atom» sul contenitore e «questo dovrebbe essere un atom» sul
+valore. Misurato: `.level-range` sta **sempre** dentro `.advantage-detail-spec-contenitore`
+(5 istanze su 5, mai composto in pagina) → **atom, com'era**; il valore ha **42 istanze,
+tutte nello slot `numbers` di quell'atom** → e lo slot di un componente **non pubblicato**
+non lo raggiunge nessuno.
+
+> **La forma dice «building block», la raggiungibilità dice «atom», e vince la seconda.**
+> La regola era già scritta — *«non esiste un usabile solo dentro i public component: o il
+> componente è pubblicato, o lo slot resta col solo contenuto di default»* — e qui il
+> componente che ospita lo slot è un atom. `building-block-level-range-value` →
+> **`.level-range-value`**, col cartiglio riportato al tier atom e il template Code Connect
+> allineato (che si chiamava già `atom-level-range-value`: il nome del file sapeva la cosa
+> giusta e il `// component=` no).
+
+### Le ancore: 172 su 191, e le 19 mancanti erano tutte recenti
+
+Il predicato `[kit]` ne accusava 19; **quattro le avevano in un'altra forma** (inglese, con
+`@ancora` o la sola classe). Le altre 15 no, ed erano **tutte famiglie costruite di recente**
+— offcanvas, drilldown, `footer-*`, `tab-panel`/`tab-content`, `form-fieldset`,
+`content-editable-area`, `.layout-grid-*`. Scritte tutte e 18 misurando dal kit: ora
+**190 su 190**.
+
+> **La lacuna non era distribuita: era una coorte.** Le famiglie vecchie hanno l'ancora
+> perché ci sono passati sopra i cicli di misura; quelle nate dopo no, perché nessuno le ha
+> ancora dovute verificare. *Il censimento delle ancore è anche una fotografia di quali
+> parti del file sono state messe alla prova.*
+
+### `has summary`: la richiesta è ragionevole, il default non è neutro
+
+«Di default queste card dovrebbero essere espanse». Portato a `true`, `myposte-index — xs`
+sale di **500** (le cinque card senza riepilogo crescono di 100 ciascuna, contro il kit che
+le dà a **114** mentre le altre cinque stanno a 214/238). E **non tornano indietro**:
+l'override esplicito `false` si scrive, la property risolve `false`, il nodo del riepilogo è
+spento — e la scatola dell'istanza resta 214.
+
+Provate e fallite, una per una: perturbazione dell'`itemSpacing`, round-trip di
+`layoutSizingVertical` e di `primaryAxisSizingMode`, `visible` off/on sul figlio e
+sull'istanza, `swapComponent` sulla stessa main, `resize` del `panel-body`. **Sul MAIN lo
+stesso round-trip funziona** (era stantio da prima: 214 → **114**, cioè il valore del kit).
+
+> **`resize` sull'istanza funziona, `HUG` la riporta indietro — e il colpevole è il figlio.**
+> La card in `HUG` ricalcola 214 perché il suo `panel-body` è congelato a 116 con dentro 16,
+> e quello è struttura interna dell'istanza: `resize` lì è il no-op silenzioso già
+> documentato. Non c'è API che lo scriva.
+
+Default riportato a **`false`**, richiesta **scritta nella descrizione del set** con la
+misura e l'elenco delle leve provate. Le cinque card di xs portano ora `FIXED 114` — il
+valore del kit — con la ragione nel nome del nodo.
+
+> ⚠ **E l'override `height` che ha reso irreversibile la faccenda l'ho creato io.** La
+> perturbazione dell'`itemSpacing`, applicata «a ogni nodo auto-layout dell'istanza» per
+> sciogliere la geometria, ha scritto **408 override** su quaranta istanze — fra cui
+> `height`, `primaryAxisSizingMode` e `counterAxisSizingMode`. È la leva giusta *sul nodo
+> giusto*: applicarla a tappeto su un sottoalbero d'istanza non scioglie niente e lascia
+> dietro di sé override che nessuna lettura successiva distingue da scelte d'autore.
+> *Una leva di perturbazione si punta sul nodo la cui altezza è cambiata, non sull'albero.*
+
+### E il commento «bianco o trasparente?» chiedeva una misura, non una preferenza
+
+`.steps > li:last-child::before` è **bianco** (`core.css:11974`), e non è intercambiabile
+con trasparente: il kit disegna un tratto **blu continuo** per tutta l'altezza della lista
+(`.steps::before`) e poi lo copre a pezzi. Il bianco è vernice coprente. In Figma il tratto
+continuo non è modellato — è coperto al pixel dai singoli passi — quindi su fondo bianco
+trasparente renderebbe uguale; ma su un fondo colorato no. Scritto nel componente.
