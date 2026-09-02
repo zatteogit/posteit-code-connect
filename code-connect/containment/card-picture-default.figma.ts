@@ -27,7 +27,7 @@ const panelClasses = ['panel', 'panel-cards', 'panel-cards-picture', modeClass]
   .filter(Boolean)
   .join(' ')
 
-// L'immagine è l'istanza `.building-blocks/media/picture/image`, già mappata:
+// L'immagine è l'istanza `building-block/media/picture/image`, già mappata:
 // la risolvo per id Code Connect ed eseguo il suo template, che emette
 // `<picture><img ...></picture>`. Il wrapper `.cards-wrap.picture-wrap`
 // (_base-element.scss 1921-1938) appartiene alla card, non al building block.

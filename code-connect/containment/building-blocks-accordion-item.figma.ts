@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10711-86
 // source=kit_posteit_current/includes-da/object/pills-light-accordion-more.html
-// component=building-blocks/accordion/item
+// component=building-block/accordion/item
 import figma from 'figma'
 
 const instance = figma.selectedInstance

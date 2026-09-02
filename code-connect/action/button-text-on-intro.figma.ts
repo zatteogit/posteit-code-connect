@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9225-20778
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=building-blocks/button/default/on-intro
+// component=building-block/button/default/on-intro
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -66,7 +66,7 @@ const iconMarkup = iconCode ? figma.code`<span class="icon">${iconCode}</span>` 
 //     neutro), sbagliato sulla causa. Non è una proprietà del bottone: è la
 //     sezione che lo contiene.
 //
-// Nomi nel kit: `button/text/default` (caso base) e
+// Nomi nel kit: `building-block/button/default` (caso base) e
 // `button/text/on-concept` (dentro `.concept-b` o `.panel-cards-trendy`). Il
 // terzo caso, `.mode-dark .btn-default` → **#ffffff**, che nel kit esiste
 // (core.css:10081) e in Figma non è modellato. Il caso neutro è per giunta

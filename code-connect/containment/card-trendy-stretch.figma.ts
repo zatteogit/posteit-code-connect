@@ -9,7 +9,7 @@ const heading = instance.getString('heading')
 const paragraph = instance.getString('p')
 
 // Il tema è già calcolato dal building-block figlio
-// (.building-blocks/media/trendy/background, id
+// (building-block/media/trendy/background, id
 // building-blocks-media-trendy-background), che condivide lo stesso nome di
 // property ("theme") e la stessa mappa (_base-element.scss 2084-2086). Lo
 // leggiamo dai suoi metadata.props per non duplicare la logica (pattern

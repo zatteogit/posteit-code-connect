@@ -33,8 +33,8 @@ const recommendedClass = instance.getEnum('recommended', {
 
 // L'immagine è un figlio già mappato: mai markup hardcoded.
 // Come su bg-stretch, il component set usa DUE componenti diversi —
-// `.building-blocks/media/detailed/image/vertical` sulle varianti larghe e
-// `.building-blocks/media/detailed/image/wide` su xs — mentre nel kit c'è un
+// `building-block/media/detailed/image/vertical` sulle varianti larghe e
+// `building-block/media/detailed/image/wide` su xs — mentre nel kit c'è un
 // solo `<picture>` con due `<source>` responsive (cards-detailed-bg-01.html
 // righe 3-7). Provo prima il verticale e ricado sul wide, così ogni variante
 // produce lo stesso `<picture>` corretto.
@@ -69,7 +69,7 @@ const headingTag = tagCode ? figma.code`&nbsp;${tagCode}` : ''
 
 // Il blocco vantaggi (`.advantage-detail` con la `ul.list-check`) e il blocco
 // prezzo (`.advantage-detail-spec`) sono ENTRAMBI istanze di
-// `.building-blocks/advantage`, che ha già un template: le risolvo per id e le
+// `building-block/advantage`, che ha già un template: le risolvo per id e le
 // tengo separate. `executeTemplate()` restituisce `ResultSection[]`, quindi le
 // sezioni vanno solo interpolate e mai concatenate con `+` o `.join()`.
 const advantages = instance.findConnectedInstances(
@@ -137,7 +137,7 @@ const rootClasses = [
 // 3) `list/container` compare fra i figli in Figma ma è un componente di una
 //    LIBRERIA ESTERNA a questo file: non ha (e non può avere qui) un Code
 //    Connect, quindi non è risolvibile. Nel kit la lista dei vantaggi è la
-//    `ul.list-check.list-spaced` già emessa da `.building-blocks/advantage`:
+//    `ul.list-check.list-spaced` già emessa da `building-block/advantage`:
 //    l'istanza esterna è quindi ridondante e andrebbe rimossa da Figma, oppure
 //    sostituita con `List/Default` di questo file.
 // 4) Le classi di griglia `col-sm-push-*` / `col-md-push-*` non hanno nessuna

@@ -3,7 +3,7 @@
 // component=.atom/advantage-detail-spec/contenitore
 import figma from 'figma'
 
-// Il componente `.building-blocks/advantage-detail-spec/contenitore` modella
+// Il componente `building-block/advantage-detail-spec/contenitore` modella
 // il contenitore `div.advantage-detail-spec` (`col-xs-6 col-sm-4`, con
 // `pt-3 py-md-1 my-md-2 ps-sm-4 ps-md-5 border-sm-left`) che ospita o la forma
 // prezzo — `p.price-info` + `p.price-detail` con `.price-value`/`.price-supvalue`/`.price-currency` —
@@ -45,7 +45,7 @@ const hasRegularPrice = instance.getBoolean('has regular price')
 // "has border" non ha una classe nel building block stesso: nel kit il
 // bordo (`border-sm-left` / `border-md-left`) sta sul contenitore
 // `.advantage-detail-spec` che è ESTERNO a questo componente (vive nel
-// genitore `.building-blocks/card/details-content`). Qui viene solo esposta
+// genitore `building-block/card/details-content`). Qui viene solo esposta
 // via metadata.props perché il genitore la applichi al proprio wrapper.
 const hasBorder = instance.getBoolean('has border')
 

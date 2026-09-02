@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10612-12945
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-tile.html
-// component=building-blocks/tile/field
+// component=building-block/tile/field
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -46,7 +46,7 @@ const valueClasses = ['form-control-static', emphasisClass].filter(Boolean).join
 //    (`col-xs-12 col-md-3`, `col-xs-6 col-md-2`, …) che decide la larghezza del
 //    campo. In Figma la larghezza è data dall'auto-layout e non c'è una property
 //    corrispondente: la colonna la deve mettere il contenitore
-//    (.building-blocks/tile/content), non il campo.
+//    (building-block/tile/content), non il campo.
 // 3) Il kit usa varianti aggiuntive del valore che Figma non modella
 //    (`text-uppercase` riga 461, `text-success` riga 62, `pt-0` riga 111):
 //    sono utility applicate dal contesto, non property del campo.

@@ -53,7 +53,7 @@ const ctaBlock = buttonGroupCode ? figma.code`<div class="col-sm-12">${buttonGro
 //    finale (TEXT) e uno slot per la lista. Finché non ci sono, emetto testo
 //    segnaposto: è l'unica cosa che un template può fare senza inventare dati.
 // 2) L'IMMAGINE NON È UN COMPONENTE. In Figma è un fill sul frame, non
-//    un'istanza di `.building-blocks/media/picture/image` come sulle altre
+//    un'istanza di `building-block/media/picture/image` come sulle altre
 //    `panel-cards-picture`. Non è quindi risolvibile e la emetto come
 //    `<picture><img>` segnaposto. Va sostituita in Figma con l'istanza del
 //    componente media, che ha già un Code Connect.

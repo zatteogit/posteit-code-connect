@@ -60,7 +60,7 @@ const footer = buttonGroupCode
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) L'IMMAGINE USA UN COMPONENTE ESTERNO. Qui è `.atom/card-picture/image`
 //    (libreria esterna, senza Code Connect), mentre la card mosaico gemella
-//    usa `.building-blocks/media/picture/image` di questo file, che un template
+//    usa `building-block/media/picture/image` di questo file, che un template
 //    ce l'ha. Due componenti diversi per lo stesso `<picture>`: vanno unificati
 //    sul componente interno, altrimenti questo template deve continuare a
 //    cablare il markup di riserva.

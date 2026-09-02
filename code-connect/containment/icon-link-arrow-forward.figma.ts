@@ -15,7 +15,7 @@ import figma from 'figma'
 //
 // In Figma è un'**istanza di main remoto** della library
 // `wh4cIS4loTocyflgpCl1ce` col fill del Vector legato — stessa tecnica di
-// `link/default`, che costruisce l'icona inline allo stesso modo.
+// `building-block/link`, che costruisce l'icona inline allo stesso modo.
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) UN COMPONENTE PER UNA COSA CHE NON HA MARKUP: vale la stessa nota del

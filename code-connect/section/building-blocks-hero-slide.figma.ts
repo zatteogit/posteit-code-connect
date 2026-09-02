@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=14384-5688
 // source=kit_posteit_current/includes-da/object/content-hero-00.html
-// component=building-blocks/hero-slide
+// component=building-block/hero-slide
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -30,7 +30,7 @@ const breakpoint = instance.getEnum('breakpoint', {
   xs: '',
 })
 
-// Il blocco vantaggi è un'istanza figlia di `.building-blocks/abstract-advantage`,
+// Il blocco vantaggi è un'istanza figlia di `building-block/abstract-advantage`,
 // già mappata: la risolvo per id Code Connect invece che per nome layer, così il
 // template non si rompe se il layer viene rinominato. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena.

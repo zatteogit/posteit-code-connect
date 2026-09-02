@@ -8,14 +8,14 @@ const instance = figma.selectedInstance
 // I due gruppi sono property SLOT: li risolvo con getSlot e li interpolo dentro
 // figma.code. Sono ResultSection[], quindi vanno SOLO interpolati e mai
 // concatenati con `+` o `.join()`.
-//   Content -> l'istanza di `.building-blocks/tile/content`, che emette già il
+//   Content -> l'istanza di `building-block/tile/content`, che emette già il
 //              suo `.tile-row` completo: qui non va riavvolta.
 //   Details -> il contenuto del pannello espandibile (nel kit un `.box-summary`
 //              con dentro i `.form-group`, riga 158 e seguenti).
 const content = instance.getSlot('Content')
 const details = instance.getSlot('Details')
 
-// Questo è il `panel-tile` che mancava a `.building-blocks/tile/content` (vedi
+// Questo è il `panel-tile` che mancava a `building-block/tile/content` (vedi
 // DIVERGENZE punto 5 di building-blocks-tile-content.figma.ts): quasi tutto il
 // CSS delle tile è scritto come `.panel-tile .tile-row …` (_forms.scss 1009-1037),
 // quindi senza questo contenitore il `.tile-row` non ha resa.
@@ -69,7 +69,7 @@ const collapse = isExpandable
 //    (`.in`), ma il controllo che lo apre — `<button class="… collapsed show-more">`
 //    con `data-toggle`, `data-target`, `aria-expanded` e `aria-controls`
 //    (riga 132) — sta dentro lo slot `Content`, cioè dentro
-//    `.building-blocks/tile/content`, che non modella `expanded` (vedi il suo
+//    `building-block/tile/content`, che non modella `expanded` (vedi il suo
 //    punto 2). Il risultato è che `expanded=true` apre il pannello ma lascia il
 //    bottone in stato chiuso: i due stati possono divergere e nulla lo impedisce.
 //    Servirebbe un solo componente proprietario di entrambi i lati.
@@ -85,7 +85,7 @@ const collapse = isExpandable
 //    un altro componente, con il proprio slot `Items`. Va deciso in Figma se la
 //    tile espandibile è un caso d'uso di `Accordion/Default` o se serve un
 //    `tile/group` dedicato.
-// 5) `layout` è duplicata: sta qui E su `.building-blocks/tile/content`, dove
+// 5) `layout` è duplicata: sta qui E su `building-block/tile/content`, dove
 //    decide la struttura delle colonne. Le due vanno tenute allineate a mano.
 //    Andrebbe lasciata solo sul contenuto, con qui una BOOLEAN `expandable`.
 // 6) Il modificatore `panel-tile-spid` (usato nel kit per le tile di login SPID)

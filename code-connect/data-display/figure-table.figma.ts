@@ -10,13 +10,13 @@ const instance = figma.selectedInstance
 // concatenati con `+` o `.join()`.
 //   Figcaption -> l'istanza di `.atom/table/figcaption`, che emette già il suo
 //                 <figcaption class="figcaption"> completo: qui non va riavvolto.
-//   Table      -> l'istanza di `Table/Default` (o del `.building-blocks/table/
+//   Table      -> l'istanza di `Table/Default` (o del `building-block/table/
 //                 responsive-viewport` che la contiene) — vedi DIVERGENZE punto 5.
 const figcaption = instance.getSlot('Figcaption')
 const table = instance.getSlot('Table')
 
 // Questo è il `<figure class="figure-table">` che mancava a
-// `.building-blocks/table/responsive-viewport` (suo punto 3) e a `Table/Default`
+// `building-block/table/responsive-viewport` (suo punto 3) e a `Table/Default`
 // (suo punto 5).
 //
 // `placement` nel kit è PRIMA DI TUTTO ordine nel DOM, e solo in seconda battuta
@@ -77,7 +77,7 @@ const example =
 // 5) Lo slot `Table` in Figma punta direttamente a `Table/Default`, ma nel kit il
 //    <table> dentro una figure è SEMPRE avvolto da
 //    `<div class="table-wrap table-responsive">` (righe 237, 477, 592) — cioè da
-//    `.building-blocks/table/responsive-viewport`. Se in Figma si inserisce la
+//    `building-block/table/responsive-viewport`. Se in Figma si inserisce la
 //    tabella nuda, il markup emesso perde lo scroll orizzontale. Il viewport
 //    andrebbe reso obbligatorio nello slot (o assorbito qui).
 // 6) Il legame `aria-describedby` fra <table> e <figcaption> (e gli `id`

@@ -24,7 +24,7 @@ const family = instance.getEnum('family', {
   receipt: 'box-summary box-receipt',
 })
 
-// Le coppie sono istanze figlie di `.building-blocks/summary/field`, già
+// Le coppie sono istanze figlie di `building-block/summary/field`, già
 // mappato: le risolvo per id Code Connect. Condividono il nome del layer,
 // quindi `findConnectedInstance` restituirebbe sempre la prima.
 // `executeTemplate()` torna `ResultSection[]`: si interpola, non si concatena.

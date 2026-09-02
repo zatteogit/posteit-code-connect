@@ -7,11 +7,11 @@ const instance = figma.selectedInstance
 
 // Gli item sono una property SLOT: la risolvo con getSlot e la interpolo dentro
 // figma.code. È un ResultSection[], quindi va SOLO interpolato e mai concatenato
-// con `+` o `.join()`. Lo slot rende le istanze di `.building-blocks/list/item`,
+// con `+` o `.join()`. Lo slot rende le istanze di `building-block/list/item`,
 // che ha già un template: non lo riscrivo qui.
 const items = instance.getSlot('Items')
 
-// Questo è il contenitore che mancava a `.building-blocks/list/item` (vedi
+// Questo è il contenitore che mancava a `building-block/list/item` (vedi
 // DIVERGENZE punto 1 di building-blocks-list-item.figma.ts): nel DLS TUTTI i
 // selettori di famiglia sono nella forma `.list-X li`, quindi la classe vive
 // sull'<ul> e l'item da solo non può dichiarare la propria famiglia.
@@ -68,7 +68,7 @@ const listClasses = [
 //    famiglia, non un'alternativa alle altre sei. Emetto `list-arrow list-bordered`
 //    per non produrre una lista senza famiglia, ma in Figma andrebbe tolto
 //    dall'enum `family` e trasformato in una property BOOLEAN `bordered`.
-// 2) `tone` sta sull'item (`.building-blocks/list/item`) ma la classe è
+// 2) `tone` sta sull'item (`building-block/list/item`) ma la classe è
 //    `list-black` sull'<ul> (`.list-file.list-black li a`, _base-element.scss
 //    3755), quindi appartiene a QUESTO componente. Va spostata qui: oggi l'item
 //    espone un valore che non può rendere e la lista non ha modo di dichiararlo.

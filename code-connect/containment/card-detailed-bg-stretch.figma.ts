@@ -26,8 +26,8 @@ const breakpoint = instance.getEnum('breakpoint', {
 
 // L'immagine è un figlio già mappato: mai markup hardcoded.
 // DIVERGENZA Figma/codice: il component set usa DUE componenti diversi —
-// `.building-blocks/media/detailed/image/vertical` sulle varianti lg/md/sm e
-// `.building-blocks/media/detailed/image/wide` sulla sola variante xs —
+// `building-block/media/detailed/image/vertical` sulle varianti lg/md/sm e
+// `building-block/media/detailed/image/wide` sulla sola variante xs —
 // mentre nel kit c'è un solo `<picture>` con due `<source>` responsive
 // (`(max-width: 767px)` e `(min-width: 768px)`, cards-detailed-bg-stretched-01.html
 // righe 3-7): l'art direction è fatta dal browser, non da due componenti.

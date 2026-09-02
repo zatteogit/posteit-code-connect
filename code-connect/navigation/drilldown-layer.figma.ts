@@ -18,7 +18,7 @@ const instance = figma.selectedInstance
 // è un pannello unico e non tre colonne. È il numero che sorprende, e la
 // ragione per cui vale la pena averlo scritto.
 //
-// Le voci sono istanze figlie di `.building-blocks/drilldown/item`, già
+// Le voci sono istanze figlie di `building-block/drilldown/item`, già
 // mappato: le risolvo per id Code Connect. `executeTemplate()` torna
 // `ResultSection[]`: si interpola, non si concatena con `+` o `.join()`.
 const heading = instance.getString('Heading')

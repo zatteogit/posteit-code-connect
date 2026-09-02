@@ -529,3 +529,41 @@ contiene i due bottoni text **e `navbar/object`**, che modella `.navbar-object` 
 dell'header, zero istanze) ed e finito li per associazione visiva — nel kit non e un `.btn`, e
 il suo posto e Navigation. `Card · advantage-detail-spec` mescola l'atomo `contenitore` coi due
 building block `riga`/`boxed`. Tutti e due si chiudono col giro degli spostamenti.
+
+## §15 — Singolare o plurale: la risposta e' 63 su 68 (02/09)
+
+Domanda dell'utente: *«dobbiamo decidere i plurali/singolari: `.atom/` e `building-blocks/`
+secondo te e' corretto?»* Non e' una questione di gusto: si conta.
+
+Censiti i **68 segmenti contenitore** dei nomi delle 215 famiglie — cioe' ogni segmento che
+non e' l'ultimo. Al plurale sono **cinque**, e tre non sono nemmeno una scelta:
+
+| segmento | n | e' una scelta? |
+|---|---:|---|
+| `building-blocks` | 41 | **si** — l'unico plurale deliberato |
+| `offcanvas` | 7 | no, e' invariabile |
+| `steps` | 1 | no, e' l'**ancora**: la classe del kit e' `.steps` |
+| `slider-items` | 1 | **no, e' un difetto** — il fratello si chiama `slider-item` |
+
+Quindi **63 su 68 sono singolari**, e il file aveva gia' deciso: `button/`, `card/`, `list/`,
+`table/`, `simple/`, `picture/` sono tutti singolari *anche quando contengono piu' cose*.
+`building-blocks/` → **`building-block/`**, 41 famiglie e 42 template.
+
+> **Il segmento qualifica il nodo, non lo contiene — ed e' questo che decide il numero.**
+> `.atom/tag` si legge «tag: e' un atomo»; `building-block/campaign-slide` «campaign-slide: e'
+> un building block». Al plurale la stessa riga suona come un percorso di cartelle, che e'
+> un'altra promessa: una cartella la apri e ci trovi dentro delle cose, un qualificatore lo
+> leggi e sai cosa hai in mano. La convenzione esterna (l'atomic design dice «atoms») perde
+> contro la coerenza interna, perche' e' l'albero che chi lavora vede tutti i giorni.
+
+> **E il censimento del NUMERO ha trovato un difetto di PUBBLICAZIONE.** Quattro famiglie si
+> chiamavano `.building-blocks/offcanvas/*` — **col punto**, quindi escluse dalla libreria
+> pubblicata — mentre le altre 37 no. Dopo la decisione dell'utente («se i building block non
+> possono essere usati se non pubblicati, vanno pubblicati») erano un residuo, e nessuno dei
+> censimenti sul tier le aveva viste: il predicato cercava `^\.?building-blocks/`, cioe' il
+> punto **opzionale**, quindi le contava fra le sane. *Una tolleranza in un predicato e' anche
+> un difetto che quel predicato non potra' mai trovare.*
+
+Cancello: **204 altezze identiche alla cifra** (559 878,4052), `tsc` pulito, **42 template**
+riallineati sul campo `component=` e **76 riferimenti nei commenti** di 39 file — perche' un
+nome vecchio citato in prosa fa divergere i due vocabolari esattamente come uno nel campo.

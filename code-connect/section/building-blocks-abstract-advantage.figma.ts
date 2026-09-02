@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=12415-18271
 // source=kit_posteit_current/pages/posteit/scheda-concept-a01-elenco.shtml
-// component=building-blocks/abstract-advantage
+// component=building-block/abstract-advantage
 import figma from 'figma'
 
 const instance = figma.selectedInstance

@@ -32,8 +32,8 @@ const styleClass = instance.getEnum('style', {
 // suo <caption class="caption caption-light"> completo: qui non va riavvolto.
 const caption = instance.getSlot('Caption')
 
-// Lo slot Rows rende le istanze di `.building-blocks/table/row` (varianti
-// default/striped/hover) o `.building-blocks/table/row-bordered` (variante
+// Lo slot Rows rende le istanze di `building-block/table/row` (varianti
+// default/striped/hover) o `building-block/table/row-bordered` (variante
 // bordered) usando i template già esistenti — non li riscrivo qui.
 const rows = instance.getSlot('Rows')
 
@@ -48,11 +48,11 @@ const classes = ['table', styleClass].filter(Boolean).join(' ')
 //    servirebbero tre property BOOLEAN (`bordered`, `striped`, `hover`) al posto
 //    dell'unica variante `style`.
 // 2) Conseguenza della 1: esistono due componenti riga distinti
-//    (`.building-blocks/table/row` e `.building-blocks/table/row-bordered`) solo
+//    (`building-block/table/row` e `building-block/table/row-bordered`) solo
 //    perché `bordered` è modellato come variante della tabella E come componente
 //    riga separato. In codice le due righe producono markup identico: vanno
 //    unificate in un solo componente riga.
-// 3) Sempre conseguenza della 1: su `.building-blocks/table/row` restano
+// 3) Sempre conseguenza della 1: su `building-block/table/row` restano
 //    `type=striped` e `state=hover`, che ora sono coperti da questo componente e
 //    sulla riga producono markup inerte. Vanno rimossi dal componente riga.
 // 4) Lo slot Rows è PIATTO: non modella <thead>/<tbody>/<tfoot>, che nel kit sono
@@ -65,7 +65,7 @@ const classes = ['table', styleClass].filter(Boolean).join(' ')
 //    Lato Figma servirebbero tre slot separati (`Head`, `Body`, `Foot`).
 // 5) Questo componente NON include il wrapper scrollabile
 //    `<div class="table-wrap table-responsive">` (che è
-//    `.building-blocks/table/responsive-viewport`) né il
+//    `building-block/table/responsive-viewport`) né il
 //    `<figure class="figure-table">` con figcaption (che è `Figure/Table`).
 //    Entrambi hanno un template, ma in Figma lo slot `Table` di `Figure/Table`
 //    punta a QUESTO componente saltando il viewport: la catena

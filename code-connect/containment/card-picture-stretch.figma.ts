@@ -36,7 +36,7 @@ const panelClasses = ['panel', 'panel-cards', 'panel-cards-picture', breakpointC
 // .picture-wrap-left { float: left; width: 150px }`, riga 6145-6151): senza di
 // essi il layout affiancato non si attiva. cards-picture-stretch-01.html righe 2 e 13.
 
-// Immagine: istanza `.building-blocks/media/picture/image` già mappata, risolta
+// Immagine: istanza `building-block/media/picture/image` già mappata, risolta
 // per id Code Connect. `executeTemplate().example` è un ResultSection[]: solo
 // interpolato, mai concatenato con `+` o `.join()`.
 const picture = instance.findConnectedInstance('building-blocks-media-picture-image')

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=10717-154
 // source=kit_posteit_current/includes-da/object/pills-light-genericform-tile.html
-// component=building-blocks/tile/content
+// component=building-block/tile/content
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 // interpolo dentro figma.code: sono ResultSection[], quindi vanno SOLO
 // interpolati e mai concatenati con `+` o `.join()` (produrrebbe
 // [object Object]). Passando dagli slot i figli si risolvono da soli, senza
-// hardcodarne nessuno: `.building-blocks/tile/field`, `.atom/tag` e
+// hardcodarne nessuno: `building-block/tile/field`, `.atom/tag` e
 // `button/icon/on-light` hanno già un Code Connect e vengono resi dai loro
 // template. Vedi DIVERGENZE punto 3 per quelli che non ce l'hanno.
 const leading = instance.getSlot('Leading')
@@ -65,7 +65,7 @@ if (layout === 'fixed') {
 //    In Figma la larghezza è auto-layout e non esiste nessuna property per la
 //    colonna, quindi NON la emetto: inventare un `col-*` fisso sarebbe peggio
 //    che ometterlo. Servirebbe una property per campo (es. `span`) sul
-//    componente `.building-blocks/tile/field`, oppure un contratto documentato.
+//    componente `building-block/tile/field`, oppure un contratto documentato.
 // 2) `expanded` non ha controparte dentro `.tile-row`. Nel kit l'espansione è
 //    l'idioma Bootstrap collapse e vive su DUE elementi che stanno FUORI da
 //    questo componente:

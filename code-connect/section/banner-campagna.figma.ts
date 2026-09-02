@@ -11,7 +11,7 @@ const instance = figma.selectedInstance
 // (pills-campaign-alfa-00.html per il caso singolo, -01.html per il carosello).
 //
 // Il componente espone uno SLOT `Slide` riempito da
-// `.building-blocks/campaign-slide`, consentendo alla pagina di decidere quanti
+// `building-block/campaign-slide`, consentendo alla pagina di decidere quanti
 // pannelli inserire (come nel kit). `getSlot` torna `ResultSection[]`: si
 // interpola e basta, mai concatenato.
 //
@@ -78,7 +78,7 @@ const controls = hasCarousel
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Il numero di pannelli è modellato: `Slide` è uno SLOT e il pannello è
-//    `.building-blocks/campaign-slide`.
+//    `building-block/campaign-slide`.
 // 2) IL CAROSELLO NON SI SCRIVE, e resta vero anche ora che Figma disegna
 //    puntini e frecce. Con `campaign-scroll` il kit emette due contenitori VUOTI
 //    (`campaign-slick-dots`, `campaign-arrows`) e slick ci mette dentro l'`<ul>`
