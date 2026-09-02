@@ -68,11 +68,31 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   libreria pubblicata**, quindi il prefisso non e' una convenzione grafica: *e'* la
   classificazione, e ha un effetto tecnico.
 
-  | tier | l'utente lo usa? | pubblicato | prefisso | n |
+  | tier | l'utente lo usa? | pubblicato | come si riconosce | n |
   |---|---|---|---|---:|
-  | **componente** | si, lo compone in pagina | si | nessuno | 128 |
-  | **building block** | si, lo inserisce negli SLOT | si | `building-blocks/` | 30 |
-  | **atom** | no, vive nella struttura interna | **no** | `.atom/` | 47 |
+  | **componente** | si, lo compone in pagina | si | nessun marcatore | 127 |
+  | **building block** | si, lo inserisce negli SLOT | si | `building-block/` in testa | 41 |
+  | **atom** | no, vive nella struttura interna | **no** | **il PUNTO come primo carattere** | 47 |
+
+  ⚠ **Il predicato legge il primo CARATTERE, non un prefisso** (02/09). L'atomo si chiamava
+  `.atom/media/picture/image` e ora e `.media/picture/image`: il segmento era ridondante,
+  perche' a escludere dalla pubblicazione basta il punto — e senza, l'atomo sta **sotto la
+  propria famiglia**, come i building block. Il predicato `n.charAt(0) === '.'` e' la stessa
+  condizione che il motore applica davvero; uno che riconosceva un prefisso col punto
+  **opzionale** (`^\.?building-blocks/`) non poteva vedere quattro building block non
+  pubblicati, ed e' esattamente il difetto che ha lasciato passare. `.layout/` fa eccezione:
+  li' il segmento e' una **famiglia** (i sei pezzi del guscio di pagina), non un tier.
+
+  **Il secondo segmento nomina la FAMIGLIA a cui il pezzo appartiene, non chi lo ospita in
+  pagina.** `building-block/table/row-cap` vive dentro `main-pills` ed e' giusto cosi': e' una
+  riga di tabella anche li'. Un censimento che confronta il segmento con l'ospite da' **otto
+  falsi positivi su undici**; i casi veri sono i nomi **piatti** la cui madre e' una famiglia
+  che esiste.
+
+  **E «default» e' RISERVATO all'ancora**: lo porta solo chi nel kit ha davvero una classe che
+  finisce in `-default` (`building-block/button/default` ← `.btn-default`, `bg/default` ←
+  `.bg-config-default`). Il caso base di un ramo si chiama **`base`**. Prima la stessa parola
+  diceva due cose e chi leggeva un nome non poteva sapere quale.
 
   Il predicato che decide si misura, non si giudica: **e' figlio diretto di uno SLOT, oppure
   e' composto direttamente in pagina?** Se si, l'utente lo usa. ⚠ Due trappole nel misurarlo,
