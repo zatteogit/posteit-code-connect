@@ -104,3 +104,67 @@ e il tratteggio ne dà il perimetro.
 (l'arredo di libreria non le tocca). Il rischio è di vocabolario visivo, non di
 fedeltà: per questo la prova sta su una sezione sola e la passata completa
 aspetta il via libera.
+
+## Applicato (03/09) — e tre correzioni al mio stesso predicato
+
+**210 vassoi su 11 page**, bianco (`sample/surface`) + tratteggio 1px
+(`sample/border`), raggio 4, `clipsContent: false`. Cancello delle 204 altezze
+**identico alla cifra su tutte e quattro le parti** (168 658,6424 · 131 318,0096 ·
+130 040,3335 · 129 861,4197 = **559 878,4052**), zero stantie, zero sbordi.
+
+### 1. La scacchiera era su 44 campioni e ne servivano 10
+
+Il primo predicato guardava `dipinge(camp)` e i suoi figli **diretti**. Su un
+campione fatto di frame di raggruppamento — `bg` › `stretch` › le card — nessuno
+dei due livelli dipinge, e la scacchiera finiva sotto card bianche visibilissime.
+
+> **Il predicato onesto e' la RESA, non la vernice dichiarata.**
+> `absoluteRenderBounds === null` vuol dire che nel raster non arriva un solo
+> pixel: e' la definizione operativa di «componente invisibile». Con quello, le 44
+> scacchiere sono **zero**.
+
+Poi la classe che la scacchiera serve davvero: il campione **rende, e rende solo
+chiaro** — invisibile su un vassoio bianco. Sono **10**: `divider-separator`,
+`content-editable-area`, `tab-panel`, `tab-content`, `offcanvas-item`,
+`offcanvas-panel`, `.carousel-indicator`, `.layout-body`, `.layout-content-wrap`,
+`.layout-content`.
+
+> ⚠ **Un paint IMAGE o GRADIENT e' inchiostro.** La prima passata contava solo i
+> SOLID e chiamava «bianco su bianco» quattro campioni che dipingono una
+> fotografia (`Trendy media`, `.content-pattern`, `.content-multiwrap-pattern`,
+> `.pill-showcase-image`).
+
+### 2. Il padding orizzontale del vassoio non e' additivo
+
+Il vassoio e' `FILL` in una riga la cui larghezza la decide un contenitore
+**FIXED** due livelli piu' su (`BG` 1763, `Buttons` 1320…): i 16+16 non allargano
+la riga, li paga il **campione**. La firma e' aritmetica — **24 sbordi su 33
+valevano esattamente 32**.
+
+Padding orizzontale a **0**, verticale 16. Il tratteggio traccia ora la scatola
+vera del campione, che e' anche documentazione migliore di uno spazio di respiro
+arbitrario. Sbordi **33 → 12**.
+
+### 3. I 12 rimasti c'erano da prima, e li nascondeva il ritaglio
+
+Non li ha creati il vassoio: li ha **resi visibili** `clipsContent: false`.
+Il nodo che decide la larghezza e' il contenitore di gruppo (FIXED) sopra il
+blocco; allargato esattamente dello sbordo, i blocchi (FILL) seguono.
+
+| page | gruppo | prima → dopo | campione |
+|---|---|---:|---|
+| Action | Buttons | 1320 → 1364 | `button-default` Δ44 |
+| Card | BG | 1763 → 1845 | `bg` Δ82 |
+| Card | Call | 1768 → 1850 | `call` Δ82 |
+| Card | Detailed | 1848 → 1850 | `detailed` Δ2 |
+| Card | Trendy | 1928 → 1930 | `trendy` Δ2 |
+| Card | PosteID | 2148 → 2150 | `card-posteid-data` Δ2 |
+| Extra | Cookie banner | 1494 → 1962 | `.cookie-banner` Δ468 |
+
+Dopo: **sbordi 0 su 210**, margini di sezione non negativi su tutte e 11 le page.
+
+> **Il vassoio ha ripagato il proprio costo prima di essere finito.** Dodici
+> sbordi vivevano da mesi dentro un `clipsContent: true` — cioe' la classe dei
+> dodici commenti «tagliato» — e nessuna delle tre misure del ciclo poteva
+> vederli: le altezze tornano, le fasce non li toccano, il diff a blocchi vede una
+> card mancante come una regione di antialiasing in meno.
