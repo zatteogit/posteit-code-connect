@@ -13243,3 +13243,62 @@ soprattutto nodi con **più di un figlio** (`main-pills-wrap`,
 perimetro di questo giro erano i nodi *di pagina*, e un `clipsContent` su una
 main propaga a ogni sua istanza senza che nessuna camminata che si fermi agli
 slot lo veda.
+
+## Voce E: il ritaglio dentro una main è quasi sempre il meccanismo (03/09)
+
+La voce A aveva per perimetro i nodi **di pagina**; restava la domanda gemella — *un
+`clipsContent` su una main propaga a ogni sua istanza e nessuna camminata che si fermi
+agli slot lo vede*. Censita: **1614 ritagli dentro le main di 13 page, 193 sbordi, 20 di
+contenuto, 4 reperti.** Dettaglio in
+[`scratchpad/audit-semplificazione/voce-E.md`](scratchpad/audit-semplificazione/voce-E.md).
+Cancello identico alla cifra dopo ognuno dei tre interventi (**556 345,4052**).
+
+> **Non è una classe di difetti, e le tre forme hanno tutte la loro ancora.**
+> `.btn { overflow: hidden }` (`core.css:724`) ritaglia il ripple — 86 `wrap` su Action,
+> zero sbordi; gli **angoli tondi + l'ombra propria** sono la decisione dell'08/08 (*un
+> frame che non ritaglia rende la propria ombra come se lo spread fosse 0*) — 210 nodi
+> con raggio su Card; e la **finestra di crop di un fondo sovradimensionato** spiega il
+> grosso dei 193 sbordi, perché in CSS è `background-size: auto` + `background-position`
+> e in Figma è un rettangolo più grande dentro chi ritaglia: **lì lo sbordo è il
+> modello**. Legittimi anche `.slick-list`, `.table-responsive` (dx=440 = lo
+> scorrimento) e la 22ª lettera della striscia tab, residuo già dichiarato.
+
+> **Un nodo che il ritaglio nasconde è materiale che nessuna delle tre misure può
+> vedere.** `progress-bar-circle state=100%` aveva **due** TEXT: quello reso, «100%», e
+> una copia a `y = −96` con dentro «75%», residuo del clone da `state=75%`. Le altezze
+> non lo vedono (non impagina), le fasce non lo vedono (non tocca i bordi), il diff a
+> blocchi non lo vede (non arriva inchiostro). E tutti e quattro i TEXT del set si
+> chiamavano «Progress bar blu stimato **25%**»: sullo stesso nodo convivevano **tre
+> numeri diversi** — nome, contenuto e variante.
+
+> **Il difetto che taglia il prezzo non era l'altezza: era la larghezza, due passi
+> prima.** `advantage-detail-spec-boxed` era `122 × 55 FIXED` con 72 di contenuto, e del
+> prezzo restavano **4px di glifo**. Il kit dà **124,67 × 54 a xs** e **175,28 × 78 a
+> lg** con **contenuto 44 a tutte e due** (servizio 20 + prezzo 24): a cambiare è solo il
+> padding verticale, che in Figma **era già legato** a
+> `component/advantage-detail-spec/boxed/padding-y` (4·16·16·16). A 122 il contenuto è
+> 112 contro i **114,67** del kit, e in 112 «Chiamate e SMS» va a capo → `servizio` 40
+> invece di 20 → 64 di contenuto in una finestra da 55. *Quando un contenuto sfonda la
+> sua finestra, il primo sospettato non è l'altezza: è la larghezza che ha mandato a capo
+> il testo.*
+
+> ⚠ **`primaryAxisSizingMode = 'AUTO'` che non attecchisce su una variante non è il
+> morsetto.** `minHeight`/`maxHeight` interrogati per nome erano `null`; a vincere era
+> **`layoutSizingVertical: 'FILL'`** — la variante riempie la cella della griglia del
+> proprio set, e nessun `AUTO` può scavalcarlo. Ed è il modello giusto: nel kit il boxed
+> è `flex: 1 1 0`. *L'altezza di una variante dentro un set auto-layout è la cella
+> d'autorazione, non un contratto: ciò che si verifica è che il CONTENUTO ci stia.*
+
+> **E il quarto reperto era l'opposto di ciò che la voce cercava: main sana, istanza
+> congelata.** `table-caption` è `AUTO`/`HUG` a 64 e non ritaglia — l'aritmetica del
+> `<caption>` di Bootstrap (8 + 24 + 24 + 8); a essere `FIXED 52` erano le **10 istanze**
+> dentro lo slot `Caption`, con 12px tagliati e i discendenti della seconda riga rasati.
+> *Un censimento che parte dalla main non lo trova: lo trova quello che parte dalla
+> finestra di ritaglio e guarda che cosa ci sta dentro.*
+
+⚠ **Aperta, con la misura**: `outcome breakpoint=xs` ha `T:Description` **390 × 144 a
+x = −27** dentro una variante da **336** — l'inchiostro non esce (il ritaglio lo riporta
+a 336) ma il punto di andata a capo è quello di 390. Il kit su `form-esito-01` a 414 dà
+`#content-outcome` **largo 414** e il `<p>` a **x=12 w=390 h=48**: **390 è giusto**, a
+essere stretta è la variante, e l'altezza (48 contro 144) dice che è anche contenuto
+diverso. Quattro istanze vive: è il giro di `form-esito-01`.
