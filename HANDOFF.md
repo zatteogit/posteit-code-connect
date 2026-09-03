@@ -1,72 +1,72 @@
-# Stato al 29/08 (ventunesimo giro) — `b05` chiusa, e il pattern di `b04`
+# Stato al 02/09 (ventiduesimo giro) — il ciclo per schermata è finito, e si lavora sui componenti
 
-> ⚠ **PRIMA DI QUALUNQUE ALTRA COSA: i tre dump Code Connect sono STALE** (merge del
-> 02/09, `03f2305`). `scratchpad/component-props.json`, `-ricco.json` e `copertura-cc.json`
-> sono fotografie della REST prese contro un albero di template che dopo il merge non
-> esiste più — quello di `origin/main` non aveva le 31 famiglie nuove (offcanvas, footer,
-> carousel h-scroll, layout grid), quello locale non aveva gli asset arrivati con le PR
-> #52/#53/#54. Nel repo è rimasta la fotografia più recente (`quando`
-> `2026-08-31T09:14Z`) **per intero**: unire due risposte a mano è la cosa che questo
-> progetto non fa.
->
-> **La prova che nessuna delle due vale**: gli stessi 329 template danno **43** problemi
-> contro il dump del 28 e **65** contro quello del 31. Il numero vero non lo sa nessuno.
-> Non è una lista di lavori — è un gate che non si può leggere. Primo comando del giro:
->
-> ```
-> FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
-> FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
-> node tools/check_template_props.mjs scratchpad/component-props.json
-> ```
->
-> Gli altri due gate invece sono verdi e si possono leggere: `npx tsc --noEmit` pulito e
-> `check_template_enums` su **193** template senza drift — quest'ultimo è anche la conferma
-> indipendente delle tre risoluzioni enum del merge (`Checked`, `trim`, `Full Width At Xs`).
+**Il ciclo per schermata è chiuso su 49 schermate su 50.** `classifica.py --form` dà Σ 0 o un
+residuo dichiarato su tutte: la peggiore è `vol-01` a **3,63** (−0,91 alle quattro bande, causa
+scritta), poi `conti` 2,06 e `carte` 2,00 (il debito dell'atomo `pagination`, dichiarato nel
+componente), `appuntamenti-home` 1,81 (l'equalizzazione di `doEqualize`), `assistenza-home`
+1,57. Restano `menu` e `menu-detail`, tagliate al viewport di proposito e fuori classifica.
 
-**Il ciclo per schermata è a 44 chiuse su 50** (`53 righe · chiuse verificate 44 · gate da
-rivalidare 3 · in corso 0 · da fare 2 · tagliate 1`). Restano **`cerca-risultati-luoghi`** e
-**`hub-scheda`**, più le tre `✅⚠` col cancello visivo ereditato e non eseguito
-(`landing`, `premium`, `scheda-default`).
+⚠ **Tre schermate portano il cancello visivo EREDITATO e non eseguito**: `landing`, `premium`,
+`scheda-default` (`✅⚠`). Ereditare un gate non è eseguirlo, ed è il gate che trova le cose che
+i numeri non vedono.
 
-Cancello: **555 590,4052** su tutte e quattro le parti, identico alla cifra prima e dopo ogni
-scrittura di questo giro; zero stantie e zero sbordi.
+**Cancello delle 204 altezze: `559 878,4052`** — 168 658,6424 · 131 318,0096 · 130 040,3335 ·
+129 861,4197, verificato riga per riga contro
+`scratchpad/ciclo-schermate/grezzo/parti/p{0..3}.txt` dopo ogni scrittura di questo giro; zero
+stantie e zero sbordi.
 
-## `b05` chiusa — l'ultima delle cinque Concept B
+> ⚠ **L'FNV per parte è sensibile all'ORDINE di camminata, la somma no.** Il 02/09 le quattro
+> somme combaciavano e due impronte no: il diff ordinato dice che righe e valori sono
+> identici e a divergere è solo la posizione di `a05` e `b04` nella camminata. Confrontare
+> l'impronta è più forte della somma, ma va letto sapendo che un riordino del canvas la muove.
 
-Σ **0** (2039 · 1697 · 1919,1875 · 1946), blocchi 8×8 **12,87 / 7,98 / 9,00 / 8,18 %**.
-Diario: [`scratchpad/schermata-b05.md`](scratchpad/schermata-b05.md).
+## Il giro in corso: raffinamento dei componenti
 
-- **`mode-promo` su concept-b non ha nessuna regola CSS** (le 11 occorrenze sono scopate a
-  concept-a): la differenza viene solo dal rapporto d'aspetto dell'asset. Costruito
-  `concept=b-promo`, quattro varianti clonate da `b`.
-- I **14 px** di xs erano due difetti in uno: l'istanza dell'advantage montava
-  `breakpoint=lg` invece di `xs` **e** aveva `nota=false`. La variante giusta esisteva già ed
-  era esatta (22 + 76 = 98).
-- Foto di xs centrata al pixel: il vincolo `CENTER` **conserva** lo scostamento invece di
-  ricentrare, quindi la x si calcola sulla main e si **verifica sull'istanza**.
-- Residuo dichiarato: a lg il sottotitolo va a capo altrove (Chromium non spezza dentro
-  `18cent/min/SMS.`, Figma sì). Scatola, font, stringa e **altezza** identici: costa zero.
+Direttiva dell'utente: *«no annidamenti inutili — ad es. ci sono spesso degli slot che hanno un
+padre inutile — componentizzazione delle strutture ripetute in modo flessibile (con slot)»*,
+confrontando sempre col kit per la resa.
 
-## Il pattern di `b04` — rilievo dell'utente, e la causa era nel catalogo
+**Chiuso in questo giro** (diari in `scratchpad/`):
 
-`bg-pattern-abstract-02.png` esiste in **due cartelle** con **due immagini diverse**; la
-scheda della page `Asset` aveva la `publisher` (frecce) invece della `core` (macchie), e con
-lei le nove varianti di `hero/intro` che la portano come default. Corretta la main → `b04`
-ha seguito su quattro bande, `b01`/`b02`/`b03` non si sono mosse (override d'istanza).
-La scheda si chiama ora **`core/img/bg/bg-pattern-abstract-02`**, col percorso nel nome.
-
-⚠ **200 altezze identiche e diff a blocchi da 8,39 % a 8,39 %**: nessun cancello poteva
-vederlo.
+| | |
+|---|---|
+| involucri monofiglio | **47 sciolti**, a resa invariata — `involucro-slot-hero-intro.md` |
+| componenti scollegati | **59 → 0** — `componenti-scollegati.md`, `famiglia-navbar-object.md` |
+| `navbar-object` | da **0 a 480** istanze, asse `icona`, verifica per **x** contro il DOM |
+| `building-block-title-link` | famiglia nuova per l'`a` dentro `h3.cards-text-heading` |
+| `Is Link` | ripristinata sui **cinque** set che i template leggono |
 
 ## Aperte, con la misura
 
-- **`node.description` si ri-scappa a ogni scrittura**: censite **98 descrizioni su 105** con
-  entità accumulate, fino a **4 livelli**. Sciolta e stabilizzata quella di `hero/intro`
-  (era a 6 livelli: `&amp;amp;amp;amp;amp;amp;lt;picture...`); le altre 97 restano.
-- Il marchio del piede a xs rende 117 di inchiostro contro i 124 del kit, su tutte e 50 le
-  pagine (aperta dal 21/08).
-- 12 sottolineature di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
+- ⚠ **I tre dump Code Connect sono STALE** e il gate delle property non si può leggere finché
+  non si rigenerano — serve il token, che si passa in ambiente alla singola chiamata:
+  ```
+  FIGMA_TOKEN=figd_… node tools/dump_component_props_rest.mjs
+  FIGMA_TOKEN=figd_… node tools/copertura_cc.mjs
+  node tools/check_template_props.mjs scratchpad/component-props.json
+  ```
+  Gli altri due gate sono verdi e leggibili: `npx tsc --noEmit` pulito, `check_template_enums`
+  senza drift.
+- **`component/header/main/show-{collapsed,extended}-menu`** sono a zero consumatori sui tre
+  carrier di Navigation da quando il menu è una istanza sola. La cancellazione chiede il
+  censimento su **tutte** le page: non eseguito.
+- **`node.description` si ri-scappa a ogni scrittura.** Sciolte tutte il 02/09 (222 → 2); la
+  classe si rigenera, quindi il censimento va rifatto dopo ogni giro che tocca le descrizioni,
+  e mentre si scrive si usano i caratteri tipografici (`«picture»`, `’`, `”`, `€`).
+- Il marchio del piede a xs rende **117** di inchiostro contro i **124** del kit, su tutte e 50
+  le pagine (aperta dal 21/08).
+- **12 sottolineature** di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
   al loro tier di componente.
+- Firme condivise ancora da componentizzare: il `label-container` delle tre famiglie di input,
+  `Copyright`/`List` fra `footer` e `footer-milano-cortina`, il corpo di
+  `card-trendy-single`/`-stretch`, `title + subtitlexx` fra `abstract-default-12col` e `-6col`.
+
+## Difetti del kit trovati e archiviati
+
+`CENSIMENTO.md` §«Difetti del kit da segnalare al team» è a **28 voci**. L'ultima: la stessa
+classe `.navbar-object` rende **44** su `<button>` e **47** su `<a>`, perché sull'anchor vincono
+`.nav > li > a` di Bootstrap e `#content-navbar .navbar-nav > li > a:not(.btn-link)`
+(`core.css:8508`) — e lo spazio bianco fra i due `<span>` del markup diventa ~4px veri.
 
 # Passaggio di consegne
 
