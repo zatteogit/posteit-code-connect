@@ -29,7 +29,12 @@ const footer = instance.getSlot('footer')
 // primo salto. Senza, il browser sposta la vista ma non il focus, e chi naviga
 // da tastiera riparte dall'inizio della pagina — il link sembra funzionare e
 // non fa nulla. Per questo è cablato qui e non è un parametro.
-const mostraSkipLink = instance.getBoolean('mostra-skip-link')
+// ⚠ NON e' un parametro, e il gate lo ha detto: il template leggeva
+// `mostra-skip-link`, che il componente NON dichiara — `getBoolean` su una
+// property inesistente torna `undefined`, cioe' falsy, quindi i tre skip link
+// non venivano emessi MAI. Il markup restava valido e nessuno se ne accorgeva.
+// Nel kit `nav#skiplink` sta su 55 pagine su 55: e' incondizionato, e per
+// questo qui e' cablato invece di essere letto.
 
 // Lo sfondo di pagina è una CLASSE SUL `<body>` (`pattern-simple-01` &c.), non
 // un elemento: è `.pattern/page-background` a modellarlo. Qui il booleano dice
@@ -38,8 +43,7 @@ const mostraSkipLink = instance.getBoolean('mostra-skip-link')
 const mostraSfondo = instance.getBoolean('mostra-sfondo')
 const bodyClasses = ['no-js', mostraSfondo ? 'pattern-simple-01' : ''].filter(Boolean).join(' ')
 
-const skipLinks = mostraSkipLink
-  ? figma.code`
+const skipLinks = figma.code`
     <nav id="skiplink" aria-label="Navigazione di pagina">
       <ul>
         <li><a class="skip-link sr-only-focusable-abs" href="#accessibility-anchor">Passa al contenuto</a></li>
@@ -47,7 +51,6 @@ const skipLinks = mostraSkipLink
         <li><a class="skip-link sr-only-focusable-abs" href="#footer">Passa al footer</a></li>
       </ul>
     </nav>`
-  : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) GLI SKIP LINK SONO SOVRAPPOSTI, E IL DISEGNO NON PUÒ MOSTRARLO. Nel DOM
@@ -86,6 +89,6 @@ export default {
   id: 'layout-page-shell',
   metadata: {
     nestable: false,
-    props: { mostraSkipLink, mostraSfondo },
+    props: { mostraSfondo },
   },
 }

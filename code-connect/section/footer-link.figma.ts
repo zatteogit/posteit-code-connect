@@ -4,12 +4,17 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
+// ⚠ IL SET DICHIARA LA SOLA «Label»: il template leggeva anche «Href» e
+// «Title», che non esistono, e `getString` su una property inesistente torna
+// `undefined` — il markup emesso era `«a href="undefined" title="undefined"»`.
+// Valido, plausibile a colpo d'occhio, e sbagliato.
+// Nel kit quei due valori non sono modellati nemmeno li': l'href e' `#` su
+// tutti i link del piede (footer-content-info.html) e il title ripete
+// l'etichetta. Si emette quello, e la divergenza sta scritta qui.
 const label = instance.getString('Label')
-const href = instance.getString('Href')
-const title = instance.getString('Title')
 
 export default {
-  example: figma.code`<li><a href="${href}" title="${title}">${label}</a></li>`,
+  example: figma.code`<li><a href="#" title="${label}">${label}</a></li>`,
   id: 'footer-link',
   metadata: { nestable: true },
 }

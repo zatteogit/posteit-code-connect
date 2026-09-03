@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=17337-2631
 // source=kit_posteit_current/includes-da/navigation/right-side-offcanvas-bacheca.html
-// component=building-block-offcanvas-bacheca-content
+// component=offcanvas-bacheca-content
 import figma from 'figma'
 
 export default {

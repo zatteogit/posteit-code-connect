@@ -108,6 +108,14 @@
     "Items#10712:5",
     "presentation"
    ],
+   "10711:86": [
+    "label#10711:10",
+    "Content#10711:11",
+    "Focus Ring#16319:47",
+    "presentation",
+    "state",
+    "disabled"
+   ],
    "15564:5371": [
     "breakpoint"
    ],
@@ -160,53 +168,6 @@
    "14449:124501": [
     "Campi#14449:0"
    ],
-   "10711:86": [
-    "label#10711:10",
-    "Content#10711:11",
-    "Focus Ring#16319:47",
-    "presentation",
-    "state",
-    "disabled"
-   ],
-   "647:17891": [
-    "has-tags#647:139",
-    "heading#8820:0",
-    "breakpoint",
-    "recommended"
-   ],
-   "8750:12957": [
-    "mostra-specifica#13053:5",
-    "focus",
-    "scala"
-   ],
-   "8750:12966": [
-    "mostra-specifica#13053:12"
-   ],
-   "8820:26685": [
-    "mostra-specifica#13053:1",
-    "formato"
-   ],
-   "8847:24784": [
-    "mostra-specifica#13053:9",
-    "theme"
-   ],
-   "8847:24224": [],
-   "11305:10474": [
-    "label#11305:0",
-    "value#11305:1"
-   ],
-   "10717:154": [
-    "Leading#10717:9",
-    "Fields#10717:10",
-    "Actions#10717:11",
-    "layout",
-    "expanded"
-   ],
-   "10612:12945": [
-    "Label#10612:8",
-    "Value#10612:12",
-    "emphasis"
-   ],
    "8775:191216": [
     "heading#8881:5",
     "has-p#8891:13",
@@ -247,6 +208,12 @@
     "Corpo MD#15508:45",
     "Corpo MD Recommended#15508:54",
     "Corpo LG Recommended#15508:63",
+    "breakpoint",
+    "recommended"
+   ],
+   "647:17891": [
+    "has-tags#647:139",
+    "heading#8820:0",
     "breakpoint",
     "recommended"
    ],
@@ -333,6 +300,23 @@
     "body#11301:4",
     "family"
    ],
+   "8750:12957": [
+    "mostra-specifica#13053:5",
+    "focus",
+    "scala"
+   ],
+   "8750:12966": [
+    "mostra-specifica#13053:12"
+   ],
+   "8820:26685": [
+    "mostra-specifica#13053:1",
+    "formato"
+   ],
+   "8847:24784": [
+    "mostra-specifica#13053:9",
+    "theme"
+   ],
+   "8847:24224": [],
    "11304:10483": [
     "heading"
    ],
@@ -369,11 +353,27 @@
    "15959:4455": [
     "label#15959:1"
    ],
+   "11305:10474": [
+    "label#11305:0",
+    "value#11305:1"
+   ],
+   "10717:154": [
+    "Leading#10717:9",
+    "Fields#10717:10",
+    "Actions#10717:11",
+    "layout",
+    "expanded"
+   ],
    "10718:165": [
     "Content#10718:6",
     "Details#10718:7",
     "layout",
     "expanded"
+   ],
+   "10612:12945": [
+    "Label#10612:8",
+    "Value#10612:12",
+    "emphasis"
    ],
    "11983:659": [
     "Title#11983:0",
@@ -391,6 +391,15 @@
     "bordered",
     "surface"
    ],
+   "10698:192": [
+    "Figcaption#10698:4",
+    "Table#10698:5",
+    "placement"
+   ],
+   "10725:209": [
+    "Items#10725:46",
+    "family"
+   ],
    "10725:95": [
     "label#10725:36",
     "meta#10725:37",
@@ -401,6 +410,12 @@
     "state",
     "tone",
     "link"
+   ],
+   "11303:80965": [],
+   "10697:238": [
+    "Caption#10697:8",
+    "Rows#10697:9",
+    "style"
    ],
    "10695:83531": [
     "Table#10695:5",
@@ -438,21 +453,6 @@
     "columns",
     "type",
     "state"
-   ],
-   "10698:192": [
-    "Figcaption#10698:4",
-    "Table#10698:5",
-    "placement"
-   ],
-   "10725:209": [
-    "Items#10725:46",
-    "family"
-   ],
-   "11303:80965": [],
-   "10697:238": [
-    "Caption#10697:8",
-    "Rows#10697:9",
-    "style"
    ],
    "17312:72": [
     "breakpoint"
@@ -747,7 +747,6 @@
     "state",
     "chevron"
    ],
-   "11317:460": [],
    "18118:2971": [
     "Heading#18118:0",
     "Items#18118:1",
@@ -758,6 +757,7 @@
     "breakpoint",
     "state"
    ],
+   "11317:460": [],
    "11465:333": [
     "state"
    ],
@@ -845,6 +845,16 @@
    ],
    "16361:111170": [
     "tipo"
+   ],
+   "12415:18271": [
+    "Voci#12500:0",
+    "Box#12500:168",
+    "Righe#12500:252",
+    "has-cta#13055:21",
+    "nota#13911:0",
+    "list-col-md-8#15908:0",
+    "template",
+    "breakpoint"
    ],
    "3155:74312": [
     "has breadcrumb#2918:0",
@@ -986,16 +996,6 @@
     "position",
     "breakpoint"
    ],
-   "12415:18271": [
-    "Voci#12500:0",
-    "Box#12500:168",
-    "Righe#12500:252",
-    "has-cta#13055:21",
-    "nota#13911:0",
-    "list-col-md-8#15908:0",
-    "template",
-    "breakpoint"
-   ],
    "14381:122266": [
     "title#14381:45",
     "lead#14381:54",
@@ -1003,15 +1003,6 @@
     "note#14381:72",
     "mostra-specifica#14381:81",
     "position",
-    "breakpoint"
-   ],
-   "14246:119148": [
-    "label#14246:0",
-    "Voci#14250:0",
-    "Focus Ring#16319:81",
-    "state"
-   ],
-   "14384:5688": [
     "breakpoint"
    ],
    "3514:50248": [
@@ -1024,6 +1015,12 @@
    ],
    "2724:29160": [
     "breakpoint"
+   ],
+   "14246:119148": [
+    "label#14246:0",
+    "Voci#14250:0",
+    "Focus Ring#16319:81",
+    "state"
    ],
    "18174:432": [
     "Items#18174:0"
@@ -1081,6 +1078,9 @@
     "breakpoint",
     "concept",
     "colonne"
+   ],
+   "14384:5688": [
+    "breakpoint"
    ],
    "14344:1971": [],
    "14344:2127": [],

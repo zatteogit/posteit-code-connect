@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=15595-5262
 // source=kit_posteit_current/includes-da/object/pills-light-accordion-more.html
-// component=building-block-accordion-rich-body
+// component=accordion-rich-body
 import figma from 'figma'
 
 // Corpo riusabile inserito nello SLOT `Content` di

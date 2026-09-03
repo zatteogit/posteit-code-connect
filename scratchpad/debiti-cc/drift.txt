@@ -1,0 +1,174 @@
+template confrontati: 341 — letture su istanze figlie, non confrontate: 8
+
+PROBLEMI: 45
+
+  code-connect/action/atom-button-group-chip-multiple.figma.ts  (node 9187:14846)
+    PROPERTY LETTA MA NON DICHIARATA: "Leading Icon Type"
+    dichiarate: Checked, Has icon, Label, Selected, State
+
+  code-connect/action/atom-button-group-chip-single.figma.ts  (node 9187:14833)
+    PROPERTY LETTA MA NON DICHIARATA: "Leading Icon Type"
+    dichiarate: Checked, Has icon, Label, Selected, State, shape
+
+  code-connect/action/button-default.figma.ts  (node 9175:59572)
+    PROPERTY LETTA MA NON DICHIARATA: "Truncate Label"
+    dichiarate: Focus Ring, Full Width At Xs, Has Icon, Icon Type, Is Link, Label Text, Size, State, Type
+
+  code-connect/action/button-group-default.figma.ts  (node 9187:14807)
+    PROPERTY LETTA MA NON DICHIARATA: "Bottoni"
+    dichiarate: Bottoni Inline, Bottoni Inline Responsive, Bottoni Stacked, Bottoni Stacked Responsive, layout, responsive
+
+  code-connect/action/button-icon.figma.ts  (node 9175:59885)
+    PROPERTY LETTA MA NON DICHIARATA: "Icon Type"
+    dichiarate: Focus Ring, Is Link, Size, State, Type
+
+  code-connect/action/button-text-on-intro.figma.ts  (node 9225:20778)
+    PROPERTY LETTA MA NON DICHIARATA: "Icon Type"
+    dichiarate: Focus Ring, Has Icon, Icon Position, Is Link, Label Text, Margin, Size, State
+
+  code-connect/containment/advantage-detail-spec-contenitore.figma.ts  (node 631:4648)
+    PROPERTY LETTA MA NON DICHIARATA: "has border"
+    dichiarate: color, has info, has regular price, has subinfo, type
+
+  code-connect/containment/card-bg-config-01-stretch.figma.ts  (node 8910:13469)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/containment/card-bg-config-01.figma.ts  (node 8775:192038)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/containment/card-bg-default.figma.ts  (node 8775:191216)
+    PROPERTY LETTA MA NON DICHIARATA: "has-cta"
+    dichiarate: Flush Image Type, Image Type, breakpoint, has-p, heading, img-position
+
+  code-connect/containment/card-bg-stretch.figma.ts  (node 9403:14532)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/containment/card-trendy-stretch.figma.ts  (node 8752:19673)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/containment/pattern-card-appointment-consultant.figma.ts  (node 9403:88381)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/containment/pattern-card-news.figma.ts  (node 8847:27602)
+    PROPERTY LETTA MA NON DICHIARATA: "Card ID"
+    dichiarate: Corpo, data, heading, p
+
+  code-connect/data-display/figure-table.figma.ts  (node 10698:192)
+    PROPERTY LETTA MA NON DICHIARATA: "bordered"
+    dichiarate: Figcaption, Table, placement
+
+  code-connect/data-display/list-default.figma.ts  (node 10725:209)
+    PROPERTY LETTA MA NON DICHIARATA: "abstract-spacing"
+    dichiarate: Items, family
+
+  code-connect/feedback/box-message-head-my-poste.figma.ts  (node 3447:67134)
+    PROPERTY LETTA MA NON DICHIARATA: "has price info"
+    dichiarate: breakpoint, has-CTA
+
+  code-connect/feedback/box-message-rack-custom.figma.ts  (node 2242:7701)
+    PROPERTY LETTA MA NON DICHIARATA: "has-CTA"
+    dichiarate: Icon Type, breakpoint
+
+  code-connect/feedback/progress-bar-item.figma.ts  (node 11820:284)
+    PROPERTY LETTA MA NON DICHIARATA: "value"
+    dichiarate: kind, tone
+
+  code-connect/feedback/progress-bar-item.figma.ts  (node 11820:284)
+    PROPERTY LETTA MA NON DICHIARATA: "label"
+    dichiarate: kind, tone
+
+  code-connect/input/toggle-group.figma.ts  (node 11951:1027)
+    PROPERTY LETTA MA NON DICHIARATA: "group-name"
+    dichiarate: Items, label
+
+  code-connect/navigation/atom-breadcrumbs-item.figma.ts  (node 11805:1531)
+    PROPERTY LETTA MA NON DICHIARATA: "href"
+    dichiarate: Focus Ring, current, first, label, trim
+
+  code-connect/navigation/atom-breadcrumbs-item.figma.ts  (node 11805:1531)
+    PROPERTY LETTA MA NON DICHIARATA: "title"
+    dichiarate: Focus Ring, current, first, label, trim
+
+  code-connect/navigation/header-cart-bar.figma.ts  (node 11465:333)
+    PROPERTY LETTA MA NON DICHIARATA: "label"
+    dichiarate: state
+
+  code-connect/navigation/header-cart-bar.figma.ts  (node 11465:333)
+    PROPERTY LETTA MA NON DICHIARATA: "product"
+    dichiarate: state
+
+  code-connect/navigation/offcanvas-default.figma.ts  (node 11315:454)
+    PROPERTY LETTA MA NON DICHIARATA: "Panel ID"
+    dichiarate: Primary items, Profile level, Profile name, Secondary items, chiusura-disco, chiusura-icona, mostra-back, mostra-intro, mostra-pannello-1
+
+  code-connect/navigation/offcanvas-default.figma.ts  (node 11315:454)
+    PROPERTY LETTA MA NON DICHIARATA: "Accessible name"
+    dichiarate: Primary items, Profile level, Profile name, Secondary items, chiusura-disco, chiusura-icona, mostra-back, mostra-intro, mostra-pannello-1
+
+  code-connect/navigation/offcanvas-default.figma.ts  (node 11315:454)
+    PROPERTY LETTA MA NON DICHIARATA: "Title"
+    dichiarate: Primary items, Profile level, Profile name, Secondary items, chiusura-disco, chiusura-icona, mostra-back, mostra-intro, mostra-pannello-1
+
+  code-connect/overlays/popover.figma.ts  (node 11830:83)
+    PROPERTY LETTA MA NON DICHIARATA: "title"
+    dichiarate: content, placement
+
+  code-connect/overlays/popover.figma.ts  (node 11830:83)
+    PROPERTY LETTA MA NON DICHIARATA: "trigger-label"
+    dichiarate: content, placement
+
+  code-connect/overlays/popover.figma.ts  (node 11830:83)
+    PROPERTY LETTA MA NON DICHIARATA: "dismissible"
+    dichiarate: content, placement
+
+  code-connect/section/abstract-my-poste.figma.ts  (node 3447:63563)
+    PROPERTY LETTA MA NON DICHIARATA: "has breadcrumb"
+    dichiarate: breakpoint, content-pattern, has subtitle
+
+  code-connect/section/abstract-myposte-conti.figma.ts  (node 4028:131786)
+    PROPERTY LETTA MA NON DICHIARATA: "has subtitle"
+    dichiarate: breakpoint, has breadcrumb
+
+  code-connect/section/abstract-myposte-conti.figma.ts  (node 4028:131786)
+    PROPERTY LETTA MA NON DICHIARATA: "has body text"
+    dichiarate: breakpoint, has breadcrumb
+
+  code-connect/section/abstract-myposte-conti.figma.ts  (node 4028:131786)
+    PROPERTY LETTA MA NON DICHIARATA: "has button"
+    dichiarate: breakpoint, has breadcrumb
+
+  code-connect/section/advantage-detail-spec-boxed.figma.ts  (node 3159:56454)
+    PROPERTY LETTA MA NON DICHIARATA: "has-small-text"
+    dichiarate: type, valore-in-evidenza
+
+  code-connect/section/advantage-detail-spec-boxed.figma.ts  (node 3159:56454)
+    PROPERTY LETTA MA NON DICHIARATA: "has icon"
+    dichiarate: type, valore-in-evidenza
+
+  code-connect/section/atoms-carousel-b-item.figma.ts  (node 2885:36222)
+    PROPERTY LETTA MA NON DICHIARATA: "breakpoint"
+    dichiarate: completion, state
+
+  code-connect/section/atoms-social-icons.figma.ts  (node 2993:2104)
+    PROPERTY LETTA MA NON DICHIARATA: "Condividi"
+    dichiarate: social-media
+
+  code-connect/section/banner-campagna.figma.ts  (node 3416:10480)
+    PROPERTY LETTA MA NON DICHIARATA: "Slide"
+    dichiarate: Slide Left LG, Slide Left MD, Slide Left SM, Slide Left XS, Slide Right LG, Slide Right MD, Slide Right SM, Slide Right XS, breakpoint, has carousel, position
+
+  code-connect/section/carousel-h-scroll-box-message.figma.ts  (node 18205:132347)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-mosaic.figma.ts  (node 18205:133590)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-news.figma.ts  (node 18205:135334)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-promotion.figma.ts  (node 18205:133210)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/footer-accordion-item.figma.ts  (node 14246:119148)
+    PROPERTY LETTA MA NON DICHIARATA: "Id suffix"
+    dichiarate: Focus Ring, Voci, label, state

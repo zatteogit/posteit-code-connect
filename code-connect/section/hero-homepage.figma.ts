@@ -16,8 +16,12 @@ const instance = figma.selectedInstance
 // Ogni pannello porta il proprio sfondo come `background-image` inline sul
 // `.content-wrap`, insieme a `concept-b` e `mode-dark` (riga 25): è il gradiente
 // del prodotto in evidenza, quindi cambia a ogni pannello.
-const hasCta = instance.getBoolean('has-cta')
-const hasHeadPill = instance.getBoolean('has-head-pill')
+// ⚠ `has-cta`, `has-head-pill` e lo slot `Pillole` NON ESISTONO PIU', e il
+// template ha continuato a leggerli per due settimane senza che niente
+// fallisse: `getBoolean` e `getSlot` su una property inesistente tornano
+// `undefined`, quindi la CTA e la fascia delle pillole non venivano emesse mai.
+// Il 19/08 il pannello e' passato dentro `hero-homepage-slide`, e con lui le
+// pillole e la CTA: adesso arrivano DENTRO lo slot della slide, non accanto.
 
 // ATTENZIONE — varianti breakpoint.
 // Il responsive è tutto nelle utility già presenti nel markup
@@ -53,16 +57,20 @@ const breakpoint = instance.getEnum('breakpoint', {
 // Il markup del kit resta come RIPIEGO: `getSlot` torna `undefined` quando lo
 // slot è vuoto, e in quel caso emettere il pannello del kit è meglio che
 // emettere un contenitore vuoto — nessun altro componente porta quel markup.
-const slide = instance.getSlot('Slide')
-const pillole = instance.getSlot('Pillole')
-
-const pillsBlock = hasHeadPill
-  ? figma.code`<div class="col-sm-12 col-md-10 advantage-specs">${pillole}</div>`
-  : ''
-
-const ctaBlock = hasCta
-  ? figma.code`<div class="col-sm-12"><div class="btn-container text-xs-center text-sm-left mt-3"><a href="#" title="Acquista online" class="btn btn-responsive btn-primary">Acquista online</a></div></div>`
-  : ''
+// ⚠ E LO SLOT DELLA SLIDE E' PER VARIANTE. `createSlot()` genera un id nuovo a
+// ogni chiamata: il set ne dichiara TRE — `Slide Default`, `Slide MD`, `Slide MD
+// Wide` — perche' `md` e `md-wide` sono state costruite dopo. Il template ne
+// leggeva uno chiamato `Slide`, che non esiste. Misurato variante per variante:
+// md -> `Slide MD`, md-wide -> `Slide MD Wide`, le altre quattro -> `Slide Default`.
+const slideBanda = instance.getEnum('breakpoint', {
+  lg: 'Slide Default',
+  'md-wide': 'Slide MD Wide',
+  md: 'Slide MD',
+  'sm-wide': 'Slide Default',
+  sm: 'Slide Default',
+  xs: 'Slide Default',
+})
+const slide = instance.getSlot(slideBanda ?? 'Slide Default')
 
 const BG = '/assets-da/publisher/img/prodotto/postemobile/bg-gradient-7f00d9-580097.svg'
 
@@ -120,11 +128,11 @@ const pannelloDelKit = figma.code`
                       </div>
                       <div class="abstract-advantage pt-2 pt-sm-3">
                         <div class="row">
-                          ${pillsBlock}
+                          
                           <div class="col-sm-12">
                             <p class="fs-extrasmall text-sm-left text-xs-center mt-1 mt-sm-2">Nota informativa sulle condizioni di servizio.</p>
                           </div>
-                          ${ctaBlock}
+                          
                         </div>
                       </div>
                     </div>
@@ -152,6 +160,6 @@ export default {
   id: 'hero-homepage',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasCta, hasHeadPill },
+    props: { breakpoint },
   },
 }

@@ -6,7 +6,16 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 
 const title = instance.getString('Title')
-const corpo = instance.getSlot('Corpo')
+// ⚠ LO SLOT E' PER VARIANTE, non uno solo. `createSlot()` genera un id di
+// property nuovo a ogni chiamata, quindi il set ne dichiara SEI — `Corpo XS
+// Left`, `Corpo XS Right`, `Corpo SM Left`, … — uno per combinazione di
+// `breakpoint` x `picture-position`. Il template ne leggeva uno chiamato
+// `Corpo`, che non esiste: `getSlot` tornava `undefined` e il corpo della
+// vetrina spariva dal markup emesso, senza errore.
+// Il nome si compone dalle due varianti, che il template gia' legge.
+const corpoBanda = instance.getEnum('breakpoint', { lg: 'LG', sm: 'SM', xs: 'XS' })
+const corpoLato = instance.getEnum('picture-position', { left: 'Left', right: 'Right' })
+const corpo = instance.getSlot(`Corpo ${corpoBanda ?? 'LG'} ${corpoLato ?? 'Left'}`)
 
 // La vetrina: immagine a tutta altezza da un lato, testo dall'altro. Nel kit i
 // due blocchi sono FRATELLI, non annidati (pills-light-showcase-left.html):
