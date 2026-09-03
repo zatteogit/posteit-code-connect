@@ -13851,3 +13851,60 @@ era il float del logo cdp, non modellato a sm.
 default dello slot mai autorato — la firma è `Label Text === "Button"` **e** `Has Icon ===
 true` insieme. È un giro di famiglia, non di schermata. E resta il marchio del piede a xs (117
 contro 124), aperto dal 21/08 su tutte e 50 le pagine.
+
+## Il kit ha TRE padding per lo stesso bottone, e a sceglierli è il FRATELLO (03/09)
+
+Misurato aprendo la voce che il gate di `scheda-default` aveva lasciato in coda. Diario,
+numeri e perimetro in
+[`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md);
+sonda nuova `tools/gate/sonda_btn_default.mjs` (50 pagine × 4 larghezze, **502 `.btn-default`
+resi**, base in `scratchpad/btn-default-padding.json`).
+
+**Fatti del kit da non ri-derivare.** `.btn-xs.btn-default:not(.btn-cta)` ha
+`padding: 2px **0**` (`core.css:9967`); **`.btn + .btn-xs.btn-default:not(.btn-cta)`** ha
+`2px **4px**` (`:9974`) — una regola sul **fratello adiacente**; `.btn-responsive.btn-default`
+ha `2px **8px**` e raggio 10 nelle **due bande chiuse** xs e sm (`:13494` e `:13705`), e da md
+cade sul `2px 24px` del `.btn-default` base. Resi: **164 · 64 · 10 · 22**.
+
+> **Un grep sul markup non sa leggere una regola sul fratello adiacente, e la sua
+> approssimazione è plausibile.** Il mio primo conteggio (tag `.btn` precedente entro 400
+> caratteri nel file) dava 142/10/17; il DOM dà **164/64/10**. Il fratello adiacente nel DOM
+> non è il tag precedente nel sorgente — fra i due c'è lo `<span class="block-xs">` che il kit
+> mette attorno a ogni bottone. *La trappola dei fratelli era già scritta qui il 05/08, dal
+> lato di chi misura; questa è la stessa vista dal lato di chi censisce.*
+
+> **Prima di progettare un carrier, guarda se l'asse c'è già con un altro nome.** `button-default`
+> ha `Margin = default | none`, e a `Size=xs` valgono **4** e **0**, cioè esattamente i due casi
+> `.btn-xs` del kit. Il nome non suona come un asse di padding e per mezz'ora ho cercato dove
+> aggiungere una taglia: a mancare non era il modello ma **chi lo usa**. Manca solo il terzo
+> caso, il responsive (padX 8, 10 nodi su 5 pagine).
+
+> ⚠ **Il padding orizzontale di questo bottone è la SOMMA di due wrap annidati, e leggerne uno
+> solo dà un numero sbagliato.** `Size=default` è `wrap 16 + wrap 8 = 24` e combacia col kit al
+> centesimo; leggendo solo il primo avevo concluso «padding 16 contro 24, distribuzione
+> sbagliata» e stavo per aprire una voce che non esiste.
+
+**Il difetto vero è che la ripartizione è INVERTITA.** Sulle 200 bande ci sono **183** istanze
+rese di `button-default`: le 18 a `Size=default` combaciano col kit al centesimo, e le **165** a
+`Size=xs` si dividono **133 `Margin=default` (padX 4) contro 32 `Margin=none` (padX 0)**, dove il
+kit dà **64 contro 164**. Su `home` il kit dà `17/0/0` e Figma `0/10`: **ogni bottone è 8 troppo
+largo**; su `bpol/conti` e `bpol/carte` il verso è opposto.
+
+> **Un padding sbagliato qui non muove nessuna altezza: cambia solo la LARGHEZZA, e si vede solo
+> se il testo va a capo.** Invisibile alle 200 altezze, alle fasce e quasi al diff a blocchi su un
+> bottone corto — per questo sopravvive su tredici schermate chiuse a Σ 0.
+
+### E la voce che l'ha aperto era falsa di quaranta volte
+
+Il diario di `scheda-default` chiudeva con «69 bottoni su 9 pagine portano il contenuto di default
+dello slot, firma `Label Text === "Button"` **e** `Has Icon === true`». Con
+`skipInvisibleInstanceChildren = false` quei nodi sono 160 sulla **sola parte 0** — e
+`absoluteRenderBounds` è `null` su **159 su 160**: sono i secondi bottoni dello slot `Bottoni`,
+spenti **per contratto**. Filtrando su ciò che rende, la popolazione è **4 nodi su 3 pagine**
+(`a03` sm, `b01` xs·sm, `b03` sm), corretti in una passata con le etichette del kit
+(«Acquista con operatore», «Scopri di più») e **200 altezze identiche alla cifra**.
+
+> *Una voce di backlog con un numero dentro va ri-censita prima di eseguirla* — sesta volta, e
+> stavolta il numero era gonfio di quaranta volte. La firma giusta per questa classe non è
+> `Label Text === "Button"`: è quella congiunzione **più** `absoluteRenderBounds !== null`. Senza
+> il secondo termine il censimento descrive lo SLOT, non la pagina.

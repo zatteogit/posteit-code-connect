@@ -45,6 +45,17 @@ confrontando sempre col kit per la resa.
 
 ## Aperte, con la misura
 
+- 🔴 **`button-default`: il kit ha TRE padding orizzontali e Figma ne applica uno.**
+  `.btn-xs.btn-default` da solo = **0**, dopo un `.btn` = **4**, `.btn-responsive` a xs·sm =
+  **8** (resi: 164 · 64 · 10, misurati su 50 pagine × 4 larghezze con
+  `tools/gate/sonda_btn_default.mjs`). L'asse c'è già — `Margin = default | none` dà 4 e 0 —
+  e a mancare è **chi lo usa**: delle **165** istanze rese a `Size=xs`, **133 sono
+  `Margin=default`** dove il kit ne vuole 64. Su `home` il kit dà 17 «da solo» e Figma zero:
+  ogni bottone è 8 troppo largo. È un **difetto di sola larghezza**, quindi invisibile alle 200
+  altezze — e infatti sopravvive su tredici schermate chiuse a Σ 0. Misura, perimetro e le tre
+  cose che servono per eseguirla in
+  [`scratchpad/famiglia-button-default-padding.md`](scratchpad/famiglia-button-default-padding.md).
+
 - ⚠ **I tre dump Code Connect sono STALE** e il gate delle property non si può leggere finché
   non si rigenerano — serve il token, che si passa in ambiente alla singola chiamata:
   ```
