@@ -12917,3 +12917,189 @@ contraddetto. Misure su **un quarto delle pagine di esempio** (51 frame su 204).
 > **26 su 51 frame** (~104 stimati), e portano tutti il nome nello **schema vecchio con
 > lo slash** — `button/default/on-light` ×14, `link/default` ×8 — cioe' nomi che nel
 > file non esistono piu' e che un predicato scritto sui nomi di oggi non puo' trovare.
+
+## Il cartiglio non era povero, era completo (03/09) — `scratchpad/tassonomia/RAPPORTO.md`
+
+Domanda dell'utente su un rendering di esempio (un explainer a otto pannelli su
+«Atom vs Building Block vs Component»): *«riusciremmo a fare anche noi una roba
+carina?»*. Misurato prima di rispondere, e la risposta e' contro-intuitiva.
+
+**210 cartigli su 11 page, una forma sola** (`pill` + `titolo` + `filo`, piu' una
+colonna `desc` accanto al campione): descrizione sul canvas **210 su 210** (mediana
+98 caratteri), set con l'ancora scritta **157 su 157**, colore per tier su
+`surface`/`pill`/`border`/`label` **210/210**. Tier: 117 COMPONENTE · 53 ATOM ·
+39 BUILDING BLOCK.
+
+> **Quello che manca a un cartiglio rispetto a una tavola che insegna non e' un dato:
+> e' l'impaginazione — e sono due oggetti con lavori diversi.** L'explainer si legge
+> una volta e li' il respiro paga; il cartiglio si legge **210 volte**, e ogni pixel di
+> decorazione si moltiplica per 210 e compete con lo spazio del campione, che e' la
+> cosa per cui uno apre quella page. Fonderli fa del file una rivista e del campione
+> un'illustrazione.
+
+Costruita la sezione **Tassonomia** (`18786:38`, Foundations x 12600, 1320×1908,
+margini `[0,0,0,0]`), clonando da `Accessibility` `_Status`, `Content` e `Divider` e
+vestendo tutto con la corsia `.documentation/*`. Quattro blocchi: il **predicato**
+(tabella livello · l'utente lo usa? · pubblicato · come si riconosce · N), i **tre
+livelli** in colonne col colore vero del tier e un campione **istanziato**, la
+**grammatica del nome**, le **eccezioni dichiarate**.
+
+> **La scelta dei campioni e' meta' dell'insegnamento, e il criterio e' che
+> SORPRENDANO.** Il primo trio aveva `navbar-object` come componente: rendeva un
+> generico «+ Button», cioe' non insegnava nulla e per giunta si confondeva con un
+> bottone vero. Il trio che tiene mette il **bottone fra i building block** — in pagina
+> non ci va da solo, ci va dentro il gruppo che lo ospita — e un **campo di ricerca**
+> fra i componenti. *Un esempio che conferma l'intuizione non insegna; uno che la
+> corregge si'.*
+
+> **E i tre campioni non sono una catena, di proposito**: il criterio della tassonomia
+> e' l'USO, non l'annidamento. Una finta catena atom → bb → componente suggerirebbe un
+> contenimento che il predicato non guarda.
+
+> **Il colore della tavola non e' stato inventato per la tavola**: e' lo stesso
+> `tier/<livello>/{surface,border,pill,label}` dei 210 cartigli. Chi legge impara un
+> codice che poi ritrova ovunque, e se cambia, cambia nei due posti insieme.
+
+**Le 19 label letterali, chiuse strada facendo.** Erano l'unica riga della tabella che
+non tornava (191 su 210), tutte su `Data display` e `Feedback`. Legate deducendo il
+livello dal **testo della pill**, con la guardia che confronta il colore **risolto**
+col letterale prima di scrivere: 19 mossi, 0 saltati, **zero pixel** — il valore era
+gia' giusto, a essere sbagliato era il portatore.
+
+> ⚠ **Il diff grezzo del cancello accusava due movimenti che non esistono: erano due
+> righe RIORDINATE NELL'ALBERO.** `a05` e `b03` comparivano in posizione diversa con
+> valori identici — il dump segue l'ordine dei figli, quindi un riordino sulla page
+> produce un diff che si legge come una misura mossa. Il controllo che discrimina e' il
+> confronto **come insieme** (`diff <(sort a) <(sort b)`), e va fatto prima di aprire
+> un'indagine su una schermata chiusa.
+
+⚠ **La corsia si chiama `.documentation/*`, non `.doc/*`** — le note precedenti di
+questo file usavano il secondo, che non esiste: `getLocalTextStylesAsync()` filtrato
+su `.doc/` risponde **zero senza fallire**.
+
+⚠ **Il gate d'igiene delle SECTION non vale su tutte le page.** Overlay e Card usano
+FRAME di primo livello (`Popovers`/`Modals`/`Scrim`; `Default`/`BG`/`Picture`…), quindi
+il controllo dei margini `[minY, w−maxX, h−maxY, minX]` sulle SECTION risponde `[]`,
+cioe' «tutto a posto», **senza aver guardato niente**. Il predicato che regge su tutte e
+undici e' lo **sbordo figlio-contro-genitore**, che non chiede di sapere come e'
+costruita la page.
+
+## Il `maxWidth` di Figma comprende il padding, il `left` del CSS no (03/09)
+
+Voce 2 del piano di semplificazione — il building block di layout `content › row › col`
+con slot, data per **−3 livelli**. Misurata, non si fa: il guadagno vero sarebbe **−1**, e
+non è gratuito. Diario in
+[`scratchpad/audit-semplificazione/voce-2.md`](scratchpad/audit-semplificazione/voce-2.md).
+
+**Il censimento sulle cinque schermate form/VOL** (96 nodi `row` su 20 bande): **40 già
+fuse** (`row > col-sm-12` e `row > col-sm-12 (box-editable-area)`), **24 righe vere** con
+2-3 campi affiancati, **0 righe nude**, e **32 catene** in cui il figlio unico è una
+`col-*-10 col-*-push-1`. Cioè: *il caso a colonna piena — quello che il piano dava per la
+maggioranza — è già stato fatto tutto*, e quel che resta è il caso opposto.
+
+> **La fusione riga+colonna è esatta solo quando la colonna è PIENA e senza push.** Su una
+> `col-N-10 col-N-push-1` i due nodi portano due quantità che in Figma non stanno insieme:
+> il **`maxWidth` di un frame COMPRENDE il suo padding**, mentre il `left` del CSS sposta
+> la colonna *senza toglierle larghezza*. Un nodo solo chiederebbe
+> `maxWidth = push + contenuto`. Le 40 già fuse lo sono perché lì il push è 0 e la colonna
+> è piena — cioè l'unico caso in cui la somma coincide con l'addendo.
+
+> **E il numero esiste, il che rende la decisione una scelta e non un impedimento.**
+> `push-1 + col-10 = col-11` alla cifra a ogni banda (sm 62+596 = 658, md 80,33+779,33 =
+> 859,67, lg 97+946 = 1043), e `tech/grid/width/content/col-11` è già nel file. Non si usa
+> per due ragioni: **`col-11` non compare nel markup** (chi verifica cerca la classe e non
+> la trova), e **il modello a due nodi è la convenzione dichiarata da questo file** — le
+> descrizioni di `container/col-lg-push-1` e `col-md-push-1` dicono testualmente *«da usare
+> come paddingLeft della riga»*. Fondere contraddirebbe due variabili nel punto in cui si
+> spiegano. *Prima di rifare un modello, leggi che cosa dichiara di sé il carrier che stai
+> per sostituire: qui la ragione per non farlo era scritta dentro la cosa da cambiare.*
+
+> **E il push sulla riga non è l'errore di tier che sembra**: `x` non è legabile a una
+> variabile, e un `paddingLeft` sulla colonna si mangerebbe la sua stessa larghezza — lo
+> stesso meccanismo del `maxWidth`. Il push **non ha altro posto dove stare**.
+
+**Consegnato invece il difetto che il censimento ha trovato: una classe Bootstrap, OTTO
+firme.** Per la stessa `col-lg-10 col-lg-push-1` convivevano quattro carrier — push
+letterale, `container/col-1`, o `container/col-lg-push-1`; larghezza assente, `width`
+legata a `content/col-10` con `sizH: FIXED` (l'anti-pattern che congela invece di
+limitare, già condannato due volte qui), o `maxWidth` legata a `content/col-lg-10`. **4
+catene su 32 erano già nella forma giusta**: il precedente c'era e nessuno l'aveva esteso.
+Unificate tutte e 32 → **firme 8 → 2**, una per classe, che è il numero giusto perché le
+classi sono due. Creati i due gemelli **sm** che mancavano alla famiglia (md e lg c'erano):
+`content/col-sm-10` = 743 · 596 · 779 · 946 e `container/col-sm-push-1` = 0 · 62 · 80 · 97,
+per alias, così seguono da soli le ribasature. ⚠ Lo zero a xs è **letterale**, perché
+`container/col-1` a xs vale **64** e non 0 — come nei gemelli md e lg.
+
+**Cancello**: 200 righe, quattro parti identiche alla cifra al baseline (167 650,6424 ·
+130 525,0096 · 129 174,3335 · 128 995,4197 = **556 345,4052**), zero stantie e zero
+sbordi; **32 catene su 32** alla x e alla larghezza del kit, rilette in chiamata pulita.
+L'unificazione è render-preserving **per costruzione** — nel log della passata ogni
+`pad prima→dopo` e ogni `w prima→dopo` sono identici.
+
+> ⚠ **La regex con l'EM DASH non sopravvive al trasporto verso `use_figma`.** I frame di
+> pagina si chiamano `slug — banda` (U+2014) e un `/^(.*) — (xs|sm|md|lg)$/` scritto
+> letterale ha risposto **`frames: 0`** tre volte di fila, senza fallire: si legge come «la
+> page è cambiata» e manda a cercare tutt'altro. Si costruisce da `String.fromCharCode(8212)`.
+> E lo **slug del ciclo non è il nome del frame**: sono `form-01 · Form Funnel`,
+> `bpol/carte · Carte`, `index · MyPoste (area clienti)` — un confronto per uguaglianza
+> risponde di nuovo zero, serve il prefisso.
+
+## Un difetto di sola larghezza non muove un'altezza (03/09) — 124px a sm su 19 pagine
+
+Cercando il corpo della voce 2 su tutto il file è saltata fuori la voce **6**, che il piano
+metteva sesta con la nota «nessun guadagno per il team, ma paga sulla fedeltà». È l'unica
+delle prime sei a contenere un difetto di **resa**, ed è il più grosso di questa fase.
+Diario in [`scratchpad/audit-semplificazione/voce-6.md`](scratchpad/audit-semplificazione/voce-6.md).
+
+**Il difetto**: `col-md-10 col-md-push-1` a **sm** rendeva **596 con 62 di push** dove il
+kit dà **720 senza push** (misurato: `x 12, w 744` di box → contenuto 24 · 720). La causa è
+il **carrier senza infisso** — `content/col-10` (615·**596**·779·946) invece di
+`content/col-md-10` (743·**720**·779·946), e `component/main/col-push-1/offset`
+(0·**62**·80·97) invece di `container/col-md-push-1` (0·**0**·80·97). I due coincidono a md
+e lg e sono inerti a xs: **divergono solo a sm**, ed è esattamente la firma trovata.
+
+> **Su 17 delle 19 pagine il delta contro il kit a sm era ZERO, e restava zero col difetto
+> dentro.** La colonna contiene una `main-pills` alta 74 il cui contenuto non va a capo né a
+> 596 né a 720: *un difetto di sola larghezza non muove un'altezza finché il testo non cambia
+> riga.* Le 200 altezze, le fasce e il diff a blocchi erano ciechi **per costruzione** — e
+> infatti dopo la correzione il cancello resta a **delta 0 su tutte e quattro le parti**, che
+> è insieme la prova che è arrivata e che era quella giusta.
+
+> ⚠ **Le prime due corse del predicato erano rotte, e le due firme lo dicevano.** `dw +24 /
+> dx −12` **uniformi su 136 catene su 140** — avevo usato il box CSS della riga dove il nodo
+> Figma porta il **contenuto**; poi due sole catene a `dw −161` — la regex prendeva la
+> **prima** classe di larghezza (`col-xs-12`) invece dell'**ultima attiva** (`col-md-10`).
+> *Un censimento che accusa il 97 % della popolazione descrive il proprio predicato*, e la
+> seconda firma è più insidiosa perché plausibile.
+
+> **E per un momento la diagnosi giusta è stata quella sbagliata.** Misurando il kit su `a01`
+> a 768 ho trovato una `main-pills main-pills-basic` a **x 86, w 596** — cioè quello che Figma
+> rendeva — e ho concluso «il nome del nodo è sbagliato». Falso: su quelle pagine ci sono
+> **due** pillole, in due colonne diverse — `tone=basic` in `col-sm-10 col-sm-push-1` (86·596,
+> **già giusta**) e `tone=default` in `col-md-10 col-md-push-1 col-structure` (kit 24·720,
+> Figma 86·596). Il controllo che le separa non è guardare meglio il nome: è **leggere gli
+> antenati nel DOM**. Con la diagnosi sbagliata avrei rinominato 14 nodi corretti lasciando
+> il difetto dov'era.
+
+**Fatto**: 131 catene ricablate sui gemelli con l'infisso, derivando il carrier **dal nome
+della classe** con una **guardia sul markup**: la classe di push dichiarata dal nodo deve
+esistere in quella pagina (mappa slug → classi, estratta dai 50 sorgenti). 62 erano il
+difetto vero, 48+4+5 zero pixel, **12 esclusi e dichiarati** (8 `p-0`, dove il padding della
+colonna *è* il carrier, e 4 righe annidate). Creati i quattro gemelli mancanti, per alias:
+`content/col-sm-10` 743·596·779·946, `container/col-sm-push-1` 0·62·80·97,
+`content/col-sm-8` 743·472·619·752, `container/col-sm-push-2` 0·124·161·194 — ⚠ con lo zero
+a xs **letterale**, perché `container/col-1` a xs vale 64.
+
+> **Il doppione aperto dal 27/08 si è chiuso da sé, e il pezzo che mancava era una mappa.**
+> `component/main/col-push-1/offset` stava su 118 nodi in 16 schermate e la nota diceva «non
+> ricablabile in blocco: alcuni consumatori possono essere `col-sm-push-*`, dove il 62 a sm è
+> giusto». Vero — e la domanda «quali?» ha una risposta meccanica: **quali classi di push
+> compaiono nel markup di quella pagina**. Costruita la mappa, i consumatori si separano da
+> soli. Ora è a zero sui quattro carrier ed è **cancellata** (925 → 924 variabili locali).
+> *Un debito lasciato aperto perché «non si può distinguere» va riletto ogni tanto: a volte a
+> mancare non è la possibilità, è un censimento di dieci righe.*
+
+⚠ **Sesta volta che un `use_figma` andato in timeout aveva applicato TUTTO.** La passata di
+ricablaggio è morta a 60 s; la rilettura in chiamata pulita ha trovato **disallineate 0** e
+le 31 colonne già a 720. *Dopo un errore si rilegge lo stato, non si ri-esegue* — ed è la
+ragione per cui ogni passata va scritta idempotente.

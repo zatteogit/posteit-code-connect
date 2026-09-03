@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9225-20778
 // source=kit_posteit_current/assets-da/core/css/dls/_base-element.scss
-// component=building-block-button-default-on-intro
+// component=button-default-on-intro
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -33,7 +33,20 @@ const iconPosition = instance.getEnum('Icon Position', {
 })
 
 const hasIcon = instance.getBoolean('Has Icon')
-const icon = hasIcon ? instance.getInstanceSwap('Icon Type') : null
+// `Icon Type` NON C'È PIÙ come property dichiarata (dichiarate: Label Text,
+// Has Icon, Focus Ring, Is Link, Size, Margin, State, Icon Position).
+// Verificato con get_context_for_code_connect (nodo 9225:20778): il nodo
+// icona è sempre "dettaglio/019a-plus-m" — il glifo di default della
+// library — con `properties: {}`, e la sua visibilità resta legata a
+// `Has Icon`. Nessun'altra icona compare in questo componente, quindi la
+// cerco per id Code Connect generico (`icon-*`) invece che per un id
+// fisso: riflette anche un eventuale override manuale sull'istanza.
+const icon = hasIcon
+  ? instance.findConnectedInstances((node) => {
+      const id = node.codeConnectId()
+      return typeof id === 'string' && id.indexOf('icon-') === 0
+    })[0]
+  : null
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example

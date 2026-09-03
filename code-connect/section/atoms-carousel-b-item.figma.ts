@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=2885-36222
 // source=kit_posteit_current/assets-da/core/js/poste-it.js
-// component=building-block-carousel-b-item
+// component=carousel-b-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -45,14 +45,18 @@ const completion = instance.getEnum('completion', {
   full: 100,
 })
 
-// Le tre bande del kit per la geometria del puntino (regole in core.css:
-// 7356 per sm, 7394 per md, 7456 per lg; sotto 768 vale la base del tema slick).
-// Tutti i valori dell'asse sono mappati.
-const breakpoint = instance.getEnum('breakpoint', {
-  xs: 'xs',
-  'sm-lg': 'sm-lg',
-  md: 'md',
-})
+// ⚠ `breakpoint` NON C'È PIÙ come asse variante (dichiarate oggi: state,
+// completion): leggerla darebbe sempre `undefined`. Non è una svista — è
+// la chiusura del lavoro del 28/08: la partizione del kit per questo
+// puntino è `xs | sm+lg | md` (core.css 7356/7394/7456), cioè NON
+// contigua, e un asse variante sa esprimere solo partizioni contigue.
+// L'asse è stato smontato in FAVORE di quattro variabili per modo — che
+// risolvono la geometria in Figma, ma non hanno una controparte da
+// leggere qui: Code Connect legge property di componente, non la
+// risoluzione di una variabile per modo. Tolgo la lettura di conseguenza;
+// non c'è nessun bersaglio da rimpiazzare, perché la property qui sotto
+// non veniva comunque usata per costruire il markup, solo esposta in
+// metadata.props.
 
 // Lo stile inline che il JS scrive sul bottone. Lo emetto perché è l'unica cosa
 // che produce la resa: senza, il puntino renderebbe la regola del foglio
@@ -92,6 +96,6 @@ export default {
   id: 'atoms-carousel-b-item',
   metadata: {
     nestable: true,
-    props: { stato, completion, breakpoint },
+    props: { stato, completion },
   },
 }

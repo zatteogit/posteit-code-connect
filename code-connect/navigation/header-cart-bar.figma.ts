@@ -16,8 +16,15 @@ const instance = figma.selectedInstance
 // L'etichetta è spezzata in due perché nel kit lo è: testo normale + `<strong>`
 // nella stessa riga (riga 11), con due stili distinti in Figma
 // (`component/cart/title` 400 e `component/cart/title-strong` 700).
-const label = instance.getString('label')
-const product = instance.getString('product')
+// ⚠ `label` e `product` NON CI SONO PIÙ come property (dichiarate oggi: la
+// sola `state`): leggerli darebbe `undefined`. A differenza di altri
+// contenuti variabili nel file, questa barra ha un SOLO consumatore in
+// tutto il kit — `vol-01.shtml`, unico include di
+// `navbar-content-carrello.html` — quindi il testo letterale non è un
+// segnaposto qualunque: è l'unico contenuto reale che esista
+// (navbar-content-carrello.html riga 10-11).
+const label = 'Stai acquistando:'
+const product = 'Postepay Digital &euro; 10,00'
 
 // Accordion Bootstrap 3 nativo, **chiuso di default** (`collapsed` sul toggle,
 // `collapse` senza `in` sul pannello). Il `+` che diventa `−` non è markup: è

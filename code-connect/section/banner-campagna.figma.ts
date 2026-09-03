@@ -22,7 +22,11 @@ const instance = figma.selectedInstance
 // costruite a mano. A runtime non costa niente (un'istanza risolve una variante
 // sola, quindi `getSlot('Slide')` non è ambiguo); costa in lettura del pannello.
 // Stesso debito su `main-pills` (`Content` ×4) e `hero-homepage`.
-const slides = instance.getSlot('Slide')
+// ⚠ LO SLOT E' PER VARIANTE, e ce ne sono OTTO — `Slide {Left|Right} {XS|SM|MD|LG}`.
+// E' il debito di `createSlot()`: ogni variante costruita per clone ha preso un
+// id di property nuovo. Il template ne leggeva uno chiamato `Slide`, che non
+// esiste, e il pannello usciva VUOTO. Il nome si compone dai due assi, letti
+// piu' sotto — per questo la lettura sta dopo di loro.
 
 // `position` decide da che parte sta l'immagine, e cambia le classi di ENTRAMBI
 // i blocchi in modo speculare (_campaign.scss 20-32 e 60-63):
@@ -51,6 +55,10 @@ const breakpoint = instance.getEnum('breakpoint', {
   sm: '',
   xs: '',
 })
+
+const latoSlide = instance.getEnum('position', { left: 'Left', right: 'Right' })
+const bandaSlide = instance.getEnum('breakpoint', { lg: 'LG', md: 'MD', sm: 'SM', xs: 'XS' })
+const slides = instance.getSlot(`Slide ${latoSlide ?? 'Left'} ${bandaSlide ?? 'LG'}`)
 
 const rootClasses = ['campaign-alfa', positionClass, hasCarousel ? 'campaign-scroll' : '']
   .filter(Boolean)

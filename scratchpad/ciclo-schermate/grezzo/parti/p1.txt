@@ -10,7 +10,6 @@ cerca-spedizioni	sm	768	4459.5498
 gamma · Gamma prodotto	sm	768	3604
 appuntamenti-home	sm	768	1710.1
 home · Homepage	sm	768	5236.5386
-banner · Homepage con banner	sm	768	793
 menu · Menu (drilldown aperto)	sm	768	1194
 menu-detail · Menu (drilldown, livello 2)	sm	768	1194
 hub-indice	sm	768	1907.25

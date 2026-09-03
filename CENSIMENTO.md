@@ -790,3 +790,21 @@ stati — e senza quello un riflusso di testo si travestiva da regola di modo.
 29. **`cards-trendy-03.html` scrive `Pu&egrave;` dove serve `Pu&ograve;`** — la card
     «Nuova Postepay Digital» della home rende «**Puè** essere tua in pochi click».
     Unica occorrenza in tutto il kit; riprodotta in Figma per fedeltà.
+
+30. **Il trigger del modale di produzione è rotto: il click sottomette il form invece di
+    aprirlo.** Su `pages/posteit/login.shtml` il bottone che punta a `#loginModal` è un
+    `<button type="submit">` dentro il form, non un `<a>`: Bootstrap 3 chiama
+    `preventDefault()` solo sugli `<a>` (`vendor/bootstrap/js/bootstrap.js`, handler
+    `data-toggle="modal"`), quindi il form parte e il modale non si apre mai — misurato dal
+    DOM: la `url` cambia e `#loginModal` sparisce. Su `pages/posteit/cerca-spedizioni.shtml`
+    il markup del modale c'è e **nessun trigger lo apre**. Conseguenza: il modale rende
+    soltanto sulla pagina di galleria `pages/ui-elements-form.shtml`, che non è di
+    produzione — cioè **su nessuna delle 50 pagine il modale è raggiungibile**.
+
+31. **Tre veli per lo stesso ruolo, con tre valori diversi.** `#overlay` è `#1a1c1e` @ .5
+    (`core.css:12121`, 49 pagine su 50, iniettato da `overlayCreate()`); `.modal-backdrop`
+    è `#000000` @ .5 (`vendor/bootstrap/css/bootstrap.css:5901`, stesso z-index 1040);
+    `#content-menu` — il velo del drilldown — è `rgba(0,0,0,.5)` (`core.css:12135`), cioè
+    il valore di Bootstrap e non quello del kit. Due sono già registrati insieme al §
+    «stati nascosti»; il terzo è nuovo. In Figma sono modellati come sono, perché
+    unificarli sarebbe una decisione del kit e non del design system.

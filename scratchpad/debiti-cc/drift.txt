@@ -1,0 +1,23 @@
+template confrontati: 346 — letture su istanze figlie, non confrontate: 9
+
+PROBLEMI: 6
+
+  code-connect/action/button-group-default.figma.ts  (node 9187:14807)
+    PROPERTY LETTA MA NON DICHIARATA: "Bottoni"
+    dichiarate: Bottoni Inline, Bottoni Inline Responsive, Bottoni Stacked, Bottoni Stacked Responsive, layout, responsive
+
+  code-connect/section/banner-campagna.figma.ts  (node 3416:10480)
+    PROPERTY LETTA MA NON DICHIARATA: "Slide"
+    dichiarate: Slide Left LG, Slide Left MD, Slide Left SM, Slide Left XS, Slide Right LG, Slide Right MD, Slide Right SM, Slide Right XS, breakpoint, has carousel, position
+
+  code-connect/section/carousel-h-scroll-box-message.figma.ts  (node 18205:132347)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-mosaic.figma.ts  (node 18205:133590)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-news.figma.ts  (node 18205:135334)
+    NODO ASSENTE DAL DUMP
+
+  code-connect/section/carousel-h-scroll-promotion.figma.ts  (node 18205:133210)
+    NODO ASSENTE DAL DUMP

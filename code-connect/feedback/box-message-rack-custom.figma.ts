@@ -11,16 +11,26 @@ const breakpoint = instance.getEnum('breakpoint', {
   'sm-md-lg': '',
   xs: '',
 })
-const hasCta = instance.getBoolean('has-CTA')
 const detailsLayer = instance.findText('Details')
 const details = detailsLayer && detailsLayer.type === 'TEXT'
   ? detailsLayer.textContent
   : ''
 
-const SPRITE = '/assets-da/core/img/iconset/sprite.svg'
-const ctaBlock = hasCta
-  ? figma.code`<div class="box-footer"><a class="btn btn-xs btn-default btn-link m-0" href="#" title="Vai alla pagina di dettaglio del tuo patrimonio">Vedi dettaglio<span class="icon"><svg focusable="false"><title>Lorem ipsum</title><use xlink:href="${SPRITE}#001b-arrow-forward-m" href="${SPRITE}#001b-arrow-forward-m"></use></svg></span></a></div>`
-  : ''
+// ⚠ `has-CTA` NON C'È PIÙ (dichiarate oggi: Icon Type, breakpoint), e non è
+// stata tolta senza motivo: verificato con get_context_for_code_connect
+// (nodo 2242:7701), la CTA è ora un'istanza REALE — `building-block-link`
+// (mainComponent "link", già mappato come `link-default`) — presente su
+// ENTRAMBE le varianti `breakpoint`, cioè sempre. Nel kit
+// (pills-light-genericform-otherelements.html righe 108-115) il link
+// "Vedi dettaglio" è infatti sempre presente, mai condizionale. Risolvo
+// l'istanza per id Code Connect (non hardcoded), come per gli altri
+// bottoni riusati in questo file.
+const link = instance.findConnectedInstance('link-default')
+let linkCode
+if (link && link.type === 'INSTANCE') {
+  linkCode = link.executeTemplate().example
+}
+const ctaBlock = linkCode ? figma.code`<div class="box-footer">${linkCode}</div>` : ''
 
 export default {
   example: figma.code`
@@ -37,6 +47,6 @@ export default {
   id: 'box-message-rack-custom',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasCta },
+    props: { breakpoint },
   },
 }

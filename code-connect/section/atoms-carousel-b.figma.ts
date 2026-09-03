@@ -43,11 +43,16 @@ const breakpoint = instance.getEnum('breakpoint', {
 // `getSlot` torna `ResultSection[]`: si interpola, mai concatenato con `+` o
 // `.join()`.
 //
-// ⚠ Il set dichiara `Dots` TRE volte, una per variante di breakpoint: è il
-// debito noto di `createSlot()` (un `clone()` degrada lo SLOT a FRAME, quindi
-// ogni variante ha il suo slot e il suo id di property). A runtime non è
-// ambiguo, perché un'istanza risolve una variante sola.
-const dots = instance.getSlot('Dots')
+// ⚠ LO SLOT È PER VARIANTE — una per banda. È il debito noto di `createSlot()`
+// (un `clone()` degrada lo SLOT a FRAME, quindi ogni variante ha il suo slot e
+// il suo id di property). A runtime non è ambiguo, perché un'istanza risolve
+// una variante sola.
+// Fino al 03/09 le tre si chiamavano TUTTE `Dots`, e Figma le contava come nomi
+// in conflitto — il pannello «Invalid assets» non lo mostrava solo perché
+// questo è un atom, quindi non pubblicato. Rinominate per banda: il template
+// non deve più leggere una property a caso fra tre omonime.
+const bandaDots = instance.getEnum('breakpoint', { xs: 'Dots XS', 'sm-lg': 'Dots SM-LG', md: 'Dots MD' })
+const dots = instance.getSlot(bandaDots ?? 'Dots SM-LG')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) IL BOTTONE DI PAUSA NON USA L'ICONA DELLO SPRITE. Il componente dichiara

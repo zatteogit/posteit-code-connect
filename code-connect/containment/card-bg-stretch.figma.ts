@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9403-14532
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-10920
 // source=kit_posteit_current/includes-da/object/cards-bg-01.html
 // component=card-bg-stretch
 import figma from 'figma'
@@ -23,12 +23,12 @@ const breakpoint = instance.getEnum('breakpoint', {
 })
 
 // L'illustrazione: nel kit NON è un elemento del DOM ma una `background-image`
-// inline su `.cards-wrap.panel-wrap` (cards-bg-01.html riga 2), quindi non è
-// interpolabile come markup. Ne leggo solo il nome per esporlo in metadata.props
-// come indicazione dell'asset, ed emetto l'URL segnaposto del kit — stessa
-// scelta fatta in card-bg-default.figma.ts.
-const heroImage = instance.getInstanceSwap('Image Type')
-const heroImageName = heroImage && heroImage.type === 'INSTANCE' ? heroImage.name : ''
+// inline su `.cards-wrap.panel-wrap` (cards-bg-01.html riga 2), quindi non era
+// comunque interpolabile come markup — serviva solo a esporne il nome in
+// metadata.props, come in card-bg-default.figma.ts.
+// ⚠ `Image Type` NON C'È PIÙ come property dichiarata (dichiarate oggi:
+// heading, Corpo, breakpoint): leggerla darebbe sempre `undefined`. Tolta
+// la lettura; l'URL segnaposto del kit resta cablato come prima.
 
 // `mode-stretch` è la classe che distingue questa card da `Card/bg/default`:
 // _base-element.scss 1888-1922 (e 6196 per xs) le dà altezza piena nella riga.
@@ -83,7 +83,6 @@ export default {
     nestable: true,
     props: {
       breakpoint,
-      imageType: heroImageName,
     },
   },
 }

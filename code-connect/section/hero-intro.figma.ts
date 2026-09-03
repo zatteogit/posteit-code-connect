@@ -67,7 +67,33 @@ const mostraBolle = instance.getBoolean('mostra-bolle')
 // Il contenuto sotto il titolo è uno SLOT, non un asse: come contenuto
 // costerebbe 30 varianti. Ci va un'istanza di
 // `building-block-abstract-advantage`, che porta i cinque template del CMS.
-const advantage = instance.getSlot('Advantage')
+// ⚠ LO SLOT E' PER VARIANTE, e fino al 03/09 le sei property si chiamavano
+// TUTTE «Advantage»: Figma segnalava l'asset come non valido per «Conflicting
+// property names», e il template ne leggeva una a caso. E' il debito di
+// `createSlot()`, che genera un id di property nuovo a ogni chiamata — le
+// varianti clonate ne hanno preso una propria.
+//
+// Misurato variante per variante: cinque combinazioni hanno uno slot proprio
+// (xs con a-promo e b, sm con a, a-promo e b) e le altre tredici condividono
+// quello originale. I nomi seguono ora la convenzione gia' usata su
+// `pill-showcase` («Corpo XS Left») e `banner-campagna» («Slide Left XS»).
+// ⚠ E SERVONO I VALORI GREZZI DELLE VARIANTI, non quelli gia' mappati: sopra
+// `breakpoint` mappa TUTTE le bande a stringa vuota (nel markup non cambia
+// nulla) e `concept` mappa a una classe CSS. Confrontare quelli darebbe sempre
+// il ramo di default, cioe' lo slot sbagliato su cinque varianti su diciotto —
+// e senza nessun errore.
+const bandaGrezza = instance.getEnum('breakpoint', { lg: 'lg', md: 'md', sm: 'sm', xs: 'xs' })
+const conceptGrezzo = instance.getEnum('concept', {
+  a: 'a', 'a-promo': 'a-promo', b: 'b', 'b-promo': 'b-promo',
+})
+const slotAdvantage =
+  bandaGrezza === 'xs' && conceptGrezzo === 'a-promo' ? 'Advantage XS A-Promo' :
+  bandaGrezza === 'xs' && conceptGrezzo === 'b'       ? 'Advantage XS B' :
+  bandaGrezza === 'sm' && conceptGrezzo === 'a'       ? 'Advantage SM A' :
+  bandaGrezza === 'sm' && conceptGrezzo === 'a-promo' ? 'Advantage SM A-Promo' :
+  bandaGrezza === 'sm' && conceptGrezzo === 'b'       ? 'Advantage SM B' :
+                                                        'Advantage Default'
+const advantage = instance.getSlot(slotAdvantage)
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) L'IMMAGINE NON OCCUPA SPAZIO, ed è la parte che si sbaglia. Nel kit

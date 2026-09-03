@@ -48,17 +48,14 @@ const familyClass = instance.getEnum('family', {
   applfunction: 'list-inline list-applfunction',
 })
 
-// Alcuni consumer del kit applicano utility direttamente all'<ul>. Il caso
-// ricorrente e strutturalmente verificato e' abstract-advantage: la lista resta
-// sempre list/default, mentre questo modificatore aggiunge solo la sua
-// spaziatura contestuale.
-const abstractSpacing = instance.getBoolean('abstract-spacing')
-const listClasses = [
-  familyClass,
-  abstractSpacing ? 'px-0 mt-0 mb-3 mb-md-0' : '',
-]
-  .filter(Boolean)
-  .join(' ')
+// ⚠ `abstract-spacing` NON C'È PIÙ come property dichiarata (dichiarate
+// oggi: Items, family): leggerla darebbe sempre `undefined`, cioè la
+// classe non verrebbe mai emessa — che è comunque il caso più frequente:
+// su 124 liste di famiglia nel kit, solo 7 (dentro `abstract-advantage`)
+// portano `px-0 mt-0 mb-3 mb-md-0` sull'<ul>. Tolta la lettura ed emesso
+// solo `family`; la property va ripristinata in Figma perché il caso di
+// minoranza torni rappresentabile.
+const listClasses = [familyClass].filter(Boolean).join(' ')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) `bordered` NON è una famiglia: `.list-bordered` ha solo regole sul <li>
@@ -87,6 +84,6 @@ export default {
   id: 'list-default',
   metadata: {
     nestable: true,
-    props: { family: familyClass, abstractSpacing },
+    props: { family: familyClass },
   },
 }

@@ -10,9 +10,15 @@ const instance = figma.selectedInstance
 // (conti.shtml righe 40-80). Le due colonne sono `col-xs-12 col-sm-7` e
 // `col-xs-12 col-sm-5`, con il meta allineato a destra e in `fs-small`.
 const hasBreadcrumb = instance.getBoolean('has breadcrumb')
-const hasSubtitle = instance.getBoolean('has subtitle')
-const hasBodyText = instance.getBoolean('has body text')
-const hasButton = instance.getBoolean('has button')
+
+// ⚠ `has subtitle`, `has body text` e `has button` NON CI SONO PIÙ
+// (dichiarate oggi: has breadcrumb, breakpoint): leggerle darebbe sempre
+// `undefined`. Verificate su ENTRAMBI i consumatori reali di questa
+// intestazione — conti.shtml e carte.shtml, righe 40-75 identiche a meno
+// del titolo — il blocco meta (canale + ultimo accesso, mal chiamato
+// "subtitle" — v. DIVERGENZE 1) c'è SEMPRE, mentre corpo e bottone non ci
+// sono MAI (v. DIVERGENZE 3, già lo diceva prima che la property sparisse).
+// Emetto quindi sempre il meta e mai corpo/bottone, senza più un booleano.
 
 // ATTENZIONE — varianti breakpoint.
 // Il markup non cambia: le differenze sono nelle colonne già presenti e in
@@ -43,9 +49,8 @@ const breadcrumbBlock = hasBreadcrumb
   : ''
 
 // Nel kit il blocco a destra non è un sottotitolo ma due righe di metadati
-// (canale e ultimo accesso) — vedi DIVERGENZE punto 1.
-const metaBlock = hasSubtitle
-  ? figma.code`
+// (canale e ultimo accesso) — vedi DIVERGENZE punto 1 — e c'è sempre.
+const metaBlock = figma.code`
             <div class="col-xs-12 col-sm-5">
               <div class="abstract-wrap mt-0 mt-md-4">
                 <div class="text-sm-right fs-small">
@@ -56,28 +61,19 @@ const metaBlock = hasSubtitle
                 </div>
               </div>
             </div>`
-  : ''
-
-const bodyText = hasBodyText
-  ? figma.code`<div class="box-editable-area mt-3"><p>Testo di corpo dell'intestazione.</p></div>`
-  : ''
-
-const buttons = hasButton
-  ? figma.code`<div class="btn-container clearfix mt-3"><a href="#" title="Azione" class="btn btn-responsive btn-primary">Azione</a></div>`
-  : ''
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) `has subtitle` NON GOVERNA UN SOTTOTITOLO. Nel kit il blocco a destra è
-//    fatto di due metadati — il canale ("BancoPosta online - Internet Banking")
-//    e la data dell'ultimo accesso — allineati a destra e in corpo piccolo: non
-//    è un sottotitolo né per posizione né per funzione. La property va rinominata
-//    (`has-meta`) e servono due property TEXT per i due valori, che sono dati
-//    applicativi.
+// 1) `has subtitle` NON GOVERNAVA UN SOTTOTITOLO, ed è sparita insieme alle
+//    altre due — v. sopra. Nel kit il blocco a destra è fatto di due
+//    metadati — il canale ("BancoPosta online - Internet Banking") e la
+//    data dell'ultimo accesso — allineati a destra e in corpo piccolo: non
+//    è un sottotitolo né per posizione né per funzione, ed essendo SEMPRE
+//    presente ora lo emetto incondizionatamente. Servirebbero comunque due
+//    property TEXT per i due valori, che sono dati applicativi.
 // 2) Il markup reale del selettore di conto è a pillole.
-// 3) `has body text` E `has button` NON HANNO RISCONTRO su questa pagina.
-//    L'intestazione dei conti nel kit ha solo breadcrumb, titolo e meta: niente
-//    corpo, niente CTA. Emetto il markup dell'abstract generico per quei due
-//    casi, ma la combinazione non è validata.
+// 3) ✅ CHIUSA: `has body text` e `has button` sono state tolte dal set —
+//    non avevano mai avuto riscontro su questa intestazione (né su conti
+//    né su carte), che nel kit ha solo breadcrumb, titolo e meta.
 // 4) Il selettore di conto è coperto da `building-block/link/base/lever` (11696:282), con
 //    gli stessi stati e misure di `a.link-lever`. Questo template si ferma
 //    deliberatamente a `#content-abstract` (conti.shtml righe 40-80).
@@ -92,8 +88,6 @@ export default {
               <div class="abstract-wrap">
                 <div class="abstract">
                   <div class="abstract-heading"><h1>Conti</h1></div>
-                  ${bodyText}
-                  ${buttons}
                 </div>
               </div>
             </div>
@@ -106,6 +100,6 @@ export default {
   id: 'abstract-myposte-conti',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasBreadcrumb, hasSubtitle, hasBodyText, hasButton },
+    props: { breakpoint, hasBreadcrumb },
   },
 }

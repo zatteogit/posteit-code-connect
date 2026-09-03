@@ -17,8 +17,18 @@ const isExtra = instance.getEnum('kind', {
   extra: true,
 })
 
-const value = instance.getString('value')
-const label = instance.getString('label')
+// ⚠ `value` e `label` NON CI SONO PIÙ come property (dichiarate oggi: tone,
+// kind — verificato anche con get_context_for_code_connect, nessun layer
+// di testo residuo). Erano l'unico modo di parametrizzare la percentuale
+// (`aria-valuenow`, `width`) e il nome accessibile per istanza: senza,
+// leggerli darebbe `undefined`, cioè `width: undefined%` — markup non
+// valido. Nel kit ogni segmento ha un valore diverso (pills-light-
+// genericform-bar.html: 20, 25, 50, 75, 94, 100…), quindi non esiste UN
+// valore di contenuto da riportare come nel caso di un id o un href fissi:
+// non lo invento. Emetto un segnaposto dichiarato — `value=0` (barra vuota,
+// non un riempimento a caso) e `label=''` — finché la property non torna.
+const value = '0'
+const label = ''
 
 // `value` is semantic. Standard segments use it as a percentage; the extra
 // segment is structurally fixed at 55px by the DLS and reserves 60px with its

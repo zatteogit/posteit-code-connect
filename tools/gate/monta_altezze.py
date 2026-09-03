@@ -28,6 +28,23 @@ BANDE = ['xs', 'sm', 'md', 'lg']
 # viene e' peggio di un numero mancante.
 FUORI_PAGE = set()   # `menu` e' rientrata il 20/08: nessuna schermata fuori dalla page
 
+# RITIRATE dal ciclo per scelta editoriale — diverse da FUORI_PAGE, che sono
+# schermate ancora del ciclo che tengono i valori dell'ultima base. Queste il kit
+# ce le ha (quindi restano in `kit-altezze.tsv`, che misura il KIT e non il ciclo)
+# ma non sono piu' rappresentate in Figma, e il join col kit deve saperlo: senza
+# questa riga `monta_altezze.py` si rifiuta per sempre, e chi lo rilegge fra un
+# mese non sa se sia un ritiro voluto o una schermata persa.
+#
+# `banner` (03/09, decisione dell'utente): non dava valore aggiunto come esempio
+# perche' e' un SOTTOINSIEME PROPRIO di `home`. Misurato su tutti e due i lati —
+# nel kit 8 include, tutti gia' in `home` (che ne ha 33), zero esclusivi; in Figma
+# 33 main contro i 65 di `home`, con l'insieme «solo in banner» VUOTO.
+# ⚠ Le sue misure NON si buttano: `scratchpad/schermata-banner.md` porta i fatti
+# dell'hero (`.content-wrap` 628·405·470·470, la costante 37, il carosello in
+# autoplay da fissare) che servono a `home`, `landing`, `premium` e
+# `milano-cortina`, che quell'hero lo condividono.
+RITIRATE = {'banner'}
+
 
 def chiave(nome):
     k = nome.split(' · ')[0].strip()
@@ -69,7 +86,7 @@ def main():
     for riga in open(os.path.join(D, 'kit-altezze.tsv')):
         if riga.strip():
             attese.add(riga.split('\t')[0])
-    mancanti, in_piu = attese - set(alt), set(alt) - attese
+    mancanti, in_piu = attese - set(alt) - RITIRATE, set(alt) - attese
     if mancanti or in_piu:
         sys.exit('chiavi non allineate col kit — mancanti: %s · in piu: %s'
                  % (sorted(mancanti), sorted(in_piu)))

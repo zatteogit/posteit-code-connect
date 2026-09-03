@@ -13,7 +13,14 @@ const instance = figma.selectedInstance
 //   <span class="title-small hidden-xs hidden-sm">Ciao</span>
 //   <span class="h1 block my-1 my-md-2"><span class="visible-xs-inline visible-sm-inline">Ciao </span>Nome</span>
 //   <span class="fs-small">Ultimo accesso il …</span>
-const hasBreadcrumb = instance.getBoolean('has breadcrumb')
+//
+// ⚠ `has breadcrumb` NON C'È PIÙ (dichiarate oggi: has subtitle,
+// content-pattern, breakpoint): leggerla darebbe sempre `undefined`. E il
+// caso reale è comunque "mai": il saluto "Benvenuto nella tua area
+// clienti" — testo di accessibilità fisso, non contenuto per pagina —
+// compare in TUTTO il kit una sola volta, in myposte/index.shtml, che non
+// ha nessun breadcrumb. Tolti la lettura e il blocco; se un altro
+// consumatore dovesse averne bisogno, va rimessa come property.
 const hasSubtitle = instance.getBoolean('has subtitle')
 
 // LA SAGOMA AZZURRA, e qui è un'altra sagoma. `content-pattern` accende lo
@@ -83,20 +90,6 @@ if (headBox && headBox.type === 'INSTANCE') {
   headBoxCode = headBox.executeTemplate().example
 }
 
-const breadcrumbBlock = hasBreadcrumb
-  ? figma.code`
-          <div class="row">
-            <div class="col-sm-7 hidden-sm hidden-xs">
-              <nav aria-label="Percorso di navigazione">
-                <ol class="breadcrumb breadcrumb-xs-trim-a breadcrumb-sm-trim-a breadcrumb-md-trim-b">
-                  <li><a href="#" title="Home privati"><span>Home privati</span></a></li>
-                  <li class="active" aria-current="page"><span>Area clienti</span></li>
-                </ol>
-              </nav>
-            </div>
-          </div>`
-  : ''
-
 const subtitle = hasSubtitle
   ? figma.code`<span class="fs-small">Ultimo accesso il mercoled&igrave; 22 agosto 2023 alle 15:39.</span>`
   : ''
@@ -131,7 +124,7 @@ export default {
   example: figma.code`
     <div class="${abstractClasses}" id="content-abstract">
       <div class="content-wrap">
-        <div class="container">${breadcrumbBlock}
+        <div class="container">
           <div class="row">
             <div class="col-xs-12 col-md-7">
               <div class="abstract-wrap mt-4 mt-sm-6">
@@ -152,6 +145,6 @@ export default {
   id: 'abstract-my-poste',
   metadata: {
     nestable: true,
-    props: { breakpoint, hasBreadcrumb, hasSubtitle, contentPattern: hasContentPattern },
+    props: { breakpoint, hasSubtitle, contentPattern: hasContentPattern },
   },
 }

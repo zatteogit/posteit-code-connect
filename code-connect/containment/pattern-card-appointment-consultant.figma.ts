@@ -1,18 +1,30 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9403-88381
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11732
 // source=kit_posteit_current/includes-da/object/cards-default-appuntamento-consulente.html
 // component=card-appointment-consultant
 import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Unica property del componente: il badge rotondo in alto a destra. In Figma è
-// un'istanza di `Badge-80x80/Info/Consulente`, che appartiene a una LIBRERIA
-// ESTERNA a questo file e quindi non ha (e non può avere qui) un Code Connect —
-// vedi DIVERGENZE punto 2. Nel kit non è nemmeno un componente ma una semplice
-// `<img>` (cards-default-appuntamento-consulente.html riga 9). Ne leggo il nome
-// per esporlo in metadata.props ed emetto l'asset segnaposto del kit.
-const badge = instance.getInstanceSwap('Image Type')
-const badgeName = badge && badge.type === 'INSTANCE' ? badge.name : ''
+// Il badge rotondo in alto a destra: in Figma è un'istanza di
+// `Badge-80x80/Info/Consulente`, di una LIBRERIA ESTERNA a questo file e
+// quindi senza (e non può avere qui) un Code Connect — vedi DIVERGENZE
+// punto 2. Nel kit non è nemmeno un componente ma una semplice `<img>`
+// (cards-default-appuntamento-consulente.html riga 9), quindi il nome non
+// era comunque interpolabile come markup — serviva solo a esporlo in
+// metadata.props.
+// ⚠ `Image Type` NON C'È PIÙ come property dichiarata sul set (dichiarate
+// oggi: address, heading, label — nessuna `Image Type`): leggerla darebbe
+// sempre `undefined`. Tolta la lettura e l'asset segnaposto del kit resta
+// cablato come prima.
+//
+// LE TRE PROPERTY TEXT DI DIVERGENZE PUNTO 1 CI SONO GIÀ (label, heading,
+// address): la DIVERGENZA È RISOLTA in Figma da quando questo template è
+// stato scritto — la leggo qui invece di lasciare il segnaposto, con i
+// valori del kit (cards-default-appuntamento-consulente.html righe 6, 16,
+// 23) come fallback se una property risultasse vuota.
+const kind = instance.getString('label') || 'Con il tuo consulente'
+const consultantName = instance.getString('heading') || 'Mario Francesco Rossini'
+const address = instance.getString('address') || 'Via Regina Margherita 10, 00055 Ladispoli (RM)'
 
 // Gruppo bottoni riusato via id Code Connect. `button-group-default` emette già
 // il proprio `<div class="btn-container clearfix">`; nel kit quel contenitore
@@ -33,10 +45,8 @@ const footer = buttonGroupCode
 // e nell'assenza delle tre azioni rapide.
 //
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
-// 1) NESSUN TESTO HA UNA PROPERTY. Occhiello ("Con il tuo consulente"), nome del
-//    consulente e indirizzo sono cablati nel disegno: l'unica property è il
-//    badge. Servono tre property TEXT (`kind`, `heading`, `address`). Finché non
-//    ci sono, emetto testo segnaposto.
+// 1) ✅ CHIUSA: le tre property TEXT (`label`, `heading`, `address`) ora
+//    esistono sul set e sono lette sopra, coi valori del kit come fallback.
 // 2) IL BADGE USA UN COMPONENTE ESTERNO senza Code Connect, e nel kit non è
 //    affatto un componente ma un `<img>` con `srcset` (righe 8-10). Non è quindi
 //    risolvibile e lo emetto cablato. Se il badge deve restare un componente,
@@ -58,7 +68,7 @@ export default {
         <div class="panel-heading">
           <div class="panel-heading-subinfo mb-4">
             <div class="row">
-              <div class="col-xs-7 col-md-8"><span class="kind text-note">Con il tuo consulente</span></div>
+              <div class="col-xs-7 col-md-8"><span class="kind text-note">${kind}</span></div>
               <div class="col-xs-5 col-md-4">
                 <div class="relative">
                   <span class="abs abs-top abs-right">
@@ -69,7 +79,7 @@ export default {
             </div>
           </div>
           <div class="border-xs-bottom border-sm-bottom pb-2">
-            <h3 id="cards-text-heading-up-01" class="h2 cards-text-heading inline me-3">Nome consulente</h3>
+            <h3 id="cards-text-heading-up-01" class="h2 cards-text-heading inline me-3">${consultantName}</h3>
           </div>
         </div>
         <div class="panel-body">
@@ -77,7 +87,7 @@ export default {
             <div class="mt-4">
               <div class="row">
                 <div class="col-xs-12">
-                  <p>Via Regina Margherita 10, 00055 Ladispoli (RM)</p>
+                  <p>${address}</p>
                 </div>
               </div>
             </div>
@@ -90,6 +100,6 @@ export default {
   id: 'pattern-card-appointment-consultant',
   metadata: {
     nestable: true,
-    props: { imageType: badgeName },
+    props: { kind, consultantName, address },
   },
 }

@@ -11,7 +11,18 @@ const network = instance.getEnum('network', {
   youtube: 'youtube',
   instagram: 'instagram',
 })
-const href = instance.getString('Href')
+// ⚠ «Href» NON E' DICHIARATA dal set: `getString` tornava `undefined` e il
+// markup usciva `href="undefined"`. Nel kit l'href e' `#` su tutti e cinque
+// (footer-content-main.html): non c'e' niente da leggere.
+//
+// ⚠ E L'ANNIDAMENTO ERA INVERTITO. Il kit mette l'«a» DENTRO lo «span.icon», non
+// il contrario, e aggiunge uno «span.sr-only» col nome del canale — che e'
+// l'unico testo che un lettore di schermo annuncia. Il title dell'«a» e'
+// «Visita il nostro canale «Nome», in una nuova finestra del browser»; il
+// «title» dentro l'svg e' un'altra stringa ancora.
+// ⚠ Il kit non mette `rel="noopener noreferrer"` accanto a `target="_blank"`:
+// e' un difetto del kit (v. CENSIMENTO.md), non una scelta da riprodurre —
+// qui il rel si emette.
 
 const icons: Record<string, string> = {
   facebook: '503a-facebook-c',
@@ -22,8 +33,16 @@ const icons: Record<string, string> = {
 }
 const icon = network ? icons[network] ?? '' : ''
 
+// Il kit scrive il nome del canale con le maiuscole sue: «FaceBook» nel title
+// dell'«a» e «Facebook» nello «span.sr-only». Qui si usa una forma sola.
+const nomiCanale: Record<string, string> = {
+  facebook: 'Facebook', twitter: 'Twitter', linkedin: 'Linkedin',
+  youtube: 'Youtube', instagram: 'Instagram',
+}
+const nomeCanale = network ? nomiCanale[network] ?? network : ''
+
 export default {
-  example: figma.code`<li><a href="${href}" target="_blank" rel="noopener noreferrer" title="Poste Italiane su ${network}"><span class="icon icon-round icon-round-blue"><svg focusable="false"><title>Poste Italiane su ${network}</title><use xlink:href="/assets-da/core/img/iconset/sprite.svg#${icon}"></use></svg></span></a></li>`,
+  example: figma.code`<li><span class="icon icon-round icon-round-blue"><a title="Visita il nostro canale ${nomeCanale}, in una nuova finestra del browser" href="#" target="_blank" rel="noopener noreferrer"><svg focusable="false"><title>${nomeCanale}, link esterno si apre in una nuova finestra del browser</title><use xlink:href="/assets-da/core/img/iconset/sprite.svg#${icon}"></use></svg><span class="sr-only">${nomeCanale}</span></a></span></li>`,
   id: 'footer-social-link',
   metadata: { nestable: true, props: { network } },
 }

@@ -46,7 +46,19 @@ const stateClass = instance.getEnum('State', {
 })
 
 const hasIcon = instance.getBoolean('Has icon')
-const icon = hasIcon ? instance.getInstanceSwap('Leading Icon Type') : null
+// `Leading Icon Type` NON C'È PIÙ come property: verificato con
+// get_context_for_code_connect sul nodo 9187:14846, il layer si chiama
+// "icon", ha un mainComponent FISSO (dettaglio/062a-my-location-m — il
+// glifo di default della library, non uno scelto per questo chip) e
+// `properties: {}`, cioè nessuno scambio esposto. Lo risolvo per NOME DI
+// LAYER, non per id fisso: così, se qualcuno sostituisce il glifo a mano
+// su una singola istanza, l'override resta visibile. Nelle varianti
+// `Checked=left|right` quel layer sparisce (sostituito dal nodo del segno
+// di spunta, che nel kit è un `:after` CSS e non va mai emesso come
+// icona): `findInstance` lì non trova nulla e non emette icona, come già
+// oggi — la trappola del check-mark scambiato per icona guida (26/08) non
+// va ripetuta cercando "una qualunque icona connessa".
+const icon = hasIcon ? instance.findInstance('icon') : null
 let iconCode
 if (icon && icon.type === 'INSTANCE') {
   iconCode = icon.executeTemplate().example

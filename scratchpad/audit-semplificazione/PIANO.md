@@ -278,12 +278,12 @@ non per taglia della classe.
 
 | | classe | guadagno per il team | rischio | cancello |
 |---|---|---|---|---|
-| 1 | grezzi col nome vecchio (voce 1) | −1 livello dove ci sono, ~104 nodi | basso | 204 altezze ferme |
-| 2 | building block di layout `content › row › col` con slot (voce 9) | **−3 livelli su ogni composizione** | medio | altezze ferme + prova su 1 pagina |
+| ~~1~~ **fatta** | grezzi col nome vecchio (voce 1) | −1 livello dove ci sono, **102 nodi** | basso | ✅ 200 altezze ferme |
+| ~~2~~ **revocata** | building block di layout `content › row › col` con slot (voce 9) | ~~−3 livelli~~ → **−1, e non gratuito** (v. sotto) | — | ✅ 200 ferme, firme 8 → 2 |
 | 3 | `ul.list-icon` e sorelle componentizzate (voce 9) | **−3 livelli** | medio | firme di contenuto prima |
 | 4 | `row` nude: colonna piena fusa + figlio non-colonna (voce 6) | ~76 nodi, ~2 livelli | basso | 204 altezze ferme |
 | 5 | pin di modo ridondanti (voce 7) | nessuno per il team, igiene | basso | 204 altezze ferme |
-| 6 | larghezze di colonna letterali (voce 2) | nessuno per il team, **paga sulla fedelta'** | **medio** | altezze ferme + resa per banda |
+| ~~6~~ **fatta** | larghezze di colonna letterali (voce 2) | **124px a sm su 19 pagine** — l'unico difetto di RESA delle prime sei | medio | ✅ 200 ferme, disallineate 131 → 0 |
 | 7 | `fieldset` / `box-editable-area` → componente (voce 4, 4-bis) | dipende dalle firme | medio | dipende dal censimento |
 | 8 | `container` + `content` (voce 5) | −1 livello | **alto** | prova controllata prima |
 
@@ -291,3 +291,112 @@ Le voci 2 e 3 sono quelle che il team chiede davvero e **non tolgono una sola
 ancora**; la 1 e la 4 sono meccaniche e si verificano dal fatto che non muovono
 niente; la 6 non si vede nell'uso quotidiano ma e' la piu' grossa sulla fedelta';
 la 8 si tocca solo dopo una prova controllata che conservi l'identita' dello slot.
+
+---
+
+## Voce 1, rimisurata (03/09): sono DUE classi, non una
+
+Censimento sulla parte 0 del taglio interlacciato (**51 frame su 204**), col
+predicato «FRAME **non dentro un'istanza** il cui nome e' nello schema vecchio
+con lo slash». Regola di camminata: entrando in uno SLOT il contenuto torna di
+pagina, entrando in un'ISTANZA no.
+
+**26 su 51 frame → ~104 sul file**, la stima regge. Ma si dividono in due:
+
+| classe | n (parte 0) | che cos'e' | che cosa si fa |
+|---|---:|---|---|
+| **guscio monofiglio puro** | **18** | un FRAME `HORIZONTAL`, padding 0, gap 0, `CENTER`, con dentro **una sola INSTANCE** — quella vera. `button/default/on-light` ×14, `link/lever` ×2, `button/text/default` ×2 | **si scioglie**: l'istanza prende il posto del guscio |
+| **anatomia scollegata** | **8** | un FRAME con **quattro figli** (`icon-wrap` · `label` · `icon-wrap` · …), cioe' l'interno di un link autorato a mano. Tutti `link/default`, tutti su `assistenza-home` | **si ricompone in istanza**, scegliendo la variante dalla vernice e dalla geometria |
+
+> **Lo stesso predicato pesca due popolazioni con due lavori opposti, e il
+> discriminante costa una riga**: `figli.length === 1 && figli[0].type === 'INSTANCE'`.
+> Senza quella riga, «sciogliere i gusci» avrebbe **cancellato** otto link
+> lasciando i loro pezzi sciolti in pagina — il contrario di quel che serviva. La
+> voce 1 del piano, scritta prima del censimento, diceva «si sciolgono: l'istanza
+> prende il posto del guscio», e per otto casi su ventisei quell'istanza **non
+> c'e'**.
+
+⚠ **E la seconda classe e' il giro del 02/09 che ricompare fuori dal suo
+perimetro.** Quel giro aveva chiuso i «componenti scollegati» 59 → 0 guardando le
+page di **libreria**; questi otto stanno sulle **pagine di esempio**, che non
+erano nel censimento. *Un censimento chiuso e' la fine di quella domanda dentro
+il perimetro che aveva, non nel file.*
+
+⚠ **Il censimento completo non e' stato finito**: tre parti in una sola
+`use_figma` vanno in **timeout**. Va rifatto una parte per volta — oppure, meglio,
+come **passata idempotente** al momento dell'esecuzione: cammina, sciogli quel che
+riesci, ripeti finche' un giro non ne fa piu'. E' la forma che questo file usa gia'
+per le scritture dentro le istanze annidate, e ha il vantaggio di essere anche il
+censimento dei residui.
+
+## Voce 2, rimisurata (03/09): la fusione non si fa, e il numero era un altro
+
+Diario completo in [`voce-2.md`](voce-2.md). In sintesi, e in ordine di quanto
+correggono il piano scritto sopra:
+
+1. **Il guadagno non è −3 livelli, è −1.** La catena è `row > col`, cioè **due**
+   nodi, non quattro. Il conto dei tre livelli veniva dal cammino peggiore
+   (`… row › col-… › main-pills › main-pills-wrap › row > col-sm-12 › ul.list-icon
+   › li › testo › p`), dove i livelli in più appartengono alla **voce 3**, non a
+   questa.
+2. **Il caso a colonna piena è già tutto fatto.** 40 nodi su 96 portano già la
+   convenzione `row > col-sm-12`; le righe rimaste con un figlio solo sono **32**,
+   e il figlio è sempre una `col-*-10 col-*-push-1`. Zero righe nude.
+3. **E quelle 32 non si possono fondere senza rompere il modello.** In Figma il
+   `maxWidth` di un frame comprende il suo padding, mentre il `left` del CSS
+   sposta la colonna senza toglierle larghezza: un nodo solo chiederebbe
+   `maxWidth = push + contenuto`. Quel numero esiste (`= content/col-11`,
+   verificato alla cifra) ma **`col-11` non è nel markup**, e soprattutto le
+   descrizioni di `container/col-{lg,md}-push-1` dichiarano il modello a due nodi
+   — *«da usare come paddingLeft della riga»*.
+
+**Consegnato al suo posto** l'unico difetto vero che il censimento ha trovato:
+otto firme per una classe Bootstrap, unificate sui due carrier per modo già
+documentati, più i due gemelli `sm` che mancavano alla famiglia
+(`content/col-sm-10`, `container/col-sm-push-1`). Firme **8 → 2**, 32 catene su 32
+alla resa del kit, 200 altezze identiche alla cifra.
+
+> **La voce 6 del piano (le larghezze di colonna letterali) è ora più vicina**: su
+> queste cinque schermate il cablaggio è completo, e la forma canonica —
+> `sizH: FILL` + `maxWidth` legato al gemello per modo, mai `width` legata con
+> `FIXED` — ha ora 32 precedenti invece di 4.
+
+## Voce 3, misurata (03/09): non c'è niente da fare
+
+Il piano chiedeva `ul.list-icon` e sorelle componentizzate, per **−3 livelli**. Censito su
+tutte e 200 le bande:
+
+- **223 istanze** di famiglie di lista (183 del set `list`, 28 `box-message-rack-file`, 12
+  icone): **la componentizzazione è già fatta**, e i −3 livelli sono già pagati ovunque il
+  componente sia usato.
+- **109 contenitori `ul` grezzi**, e la maggioranza legittimamente: un `<ul>` è un
+  contenitore, e i suoi figli sono già istanze (`list`, `list-item`, `link-lever`,
+  `box-message-rack-file`, `chip`).
+- Le liste **davvero grezze** (contenitore grezzo *e* figli grezzi) sono **24**, in **sei
+  forme**, e **ogni forma ha esattamente un consumatore**: `ul.list-inline` (cerca-mappa),
+  `ul.list-file.list-black` (bacheca-messaggio), `ul.list-inline-basic` (conti/carte),
+  `ul list-file list-black list-tailback` (documentale), `ul.list-icon` (form-01).
+- **`ul.list-icon` sono 4 nodi su una pagina sola** — nel kit la classe compare **2 volte in
+  tutto**, una delle quali in un offcanvas.
+
+> Il piano l'aveva nominata perché stava sul **cammino peggiore**, non perché fosse
+> frequente. Costruire la famiglia sarebbe costruirla per un consumatore — il precedente di
+> `cerca-risultati-luoghi` (13/08) dice di no.
+
+**Correzione all'ordine.** Delle prime tre voci, misurate: la 1 era reale ed è fatta; la 2
+non si fa e ha consegnato altro; la 3 è già fatta da tempo. **Il piano era ordinato su un
+solo cammino peggiore invece che su un censimento**, ed è per questo che la voce con il
+difetto di resa — la 6 — stava sesta.
+
+## Che cosa resta, ri-ordinato sulla misura
+
+| | classe | misura | rischio |
+|---|---|---|---|
+| **A** | `row` con un figlio NON-colonna (voce 6 del documento) | **~220 nodi** file-wide, da classificare | basso |
+| **B** | pin di modo ridondanti (voce 7) | 1162 pin, 21 discordanti | basso |
+| **C** | `fieldset` / `box-editable-area` → componente (voce 4) | dipende dalle firme, da censire | medio |
+| **D** | `container` + `content` (voce 5) | −1 livello, serve prova controllata | **alto** |
+
+E due code dichiarate dalla voce 6: le **8 catene `p-0`** (dove il carrier è il padding
+della colonna, non il clamp) e le **4 righe annidate**, che chiedono la misura kit-side del
+proprio contenitore prima di essere toccate.
