@@ -5,7 +5,7 @@ Scelta con la misura: Σ|Δ| = 144, la più vicina fra quelle aperte.
 
 ## Passo 1-2 — tutto il difetto sta in un blocco solo, e cambia segno
 
-Testata e piede **combaciano al pixel** alle quattro bande (52·64·64·64 e 265·177·177·177),
+Header e footer **combaciano al pixel** alle quattro bande (52·64·64·64 e 265·177·177·177),
 e a md e lg combacia al pixel anche il primo blocco (`content-abstract`, 189 e 201). Il
 kit ha **due** blocchi `main > .content`, ma a xs e sm il primo è `hidden-sm hidden-xs` e
 rende 0×0.
@@ -95,7 +95,7 @@ e `−31 / −7 / −31` alle altre tre, dominate dalla `Description` a larghezz
 | blocchi 8×8 diversi | **9,69 %** | **5,87 %** | **4,83 %** | **3,68 %** |
 
 Da Σ144 a **Σ0** in una passata. Le regioni superstiti, lette una per una alle quattro
-bande: antialiasing del testo (titolo, descrizione, piede), il marchio «Poste italiane»
+bande: antialiasing del testo (titolo, descrizione, footer), il marchio «Poste italiane»
 (vettore remoto) e **l'illustrazione, che è un buco di library dichiarato** (sotto).
 
 ### Che cosa ha portato i 144

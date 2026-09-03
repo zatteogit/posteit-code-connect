@@ -17,7 +17,7 @@ for nome, path in righe:
         out.append({'nome': nome, 'errore': str(e)}); continue
     finally:
         pass
-    # il piede e la testata hanno una form di ricerca su OGNI pagina: si contano
+    # il footer e la header hanno una form di ricerca su OGNI pagina: si contano
     # solo i controlli dentro <main>, che e' cio' che la schermata mostra come suo
     m = re.search(r'<main\b.*?</main>', html, re.S | re.I)
     corpo = m.group(0) if m else ''
@@ -33,10 +33,10 @@ for nome, path in righe:
         'fieldset': c(r'<fieldset\b'),
         'btnSubmit': c(r'type="submit"'),
         # POST LOGIN: non e' il percorso del file ne' un elenco a memoria, e' la
-        # TESTATA. Il kit ha include distinti per lo stato loggato
+        # HEADER. Il kit ha include distinti per lo stato loggato
         # (`navbar-content-default-logged`, `header-content-fedbar-logged`), e
         # sono quelli a dire che la pagina e' un'attivita' dopo l'accesso.
-        # Si cercano nel documento intero, non nel `main`: la testata sta fuori.
+        # Si cercano nel documento intero, non nel `main`: la header sta fuori.
         'postLogin': 1 if re.search(r'includes-da/header/[a-z0-9_-]*-logged', sorgente, re.I) else 0,
     }
     v['controlli'] = v['input'] + v['select'] + v['textarea']

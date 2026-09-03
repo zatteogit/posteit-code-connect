@@ -7,7 +7,7 @@ const instance = figma.selectedInstance
 
 // Il titolo della pagina. La property è arrivata dopo la prima stesura di
 // questo template — vedi DIVERGENZE punto 1, che per metà è chiuso.
-const titolo = instance.getString('Titolo')
+const titolo = instance.getString('Title')
 
 // L'intestazione della pagina di ricerca: titolo e barra di ricerca a tutta
 // larghezza (cerca.shtml righe 60-92). La barra è dentro un `<form>` con la sua

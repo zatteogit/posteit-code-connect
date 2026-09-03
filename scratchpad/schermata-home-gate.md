@@ -204,7 +204,7 @@ ritaglio. sm da 12,05 a **10,97 %**.
   «Poste Delivery Web». Lo scostamento minimo è a **dx0 dy0 con diff 8,92** — allineata al
   pixel: è rumore di rasterizzazione su una foto grande. Al netto di quella regione, xs sta al
   **7,4 %**.
-- **il marchio «Crescere sostenibili» del piede** (114 + 60 blocchi): rettangolo grigio
+- **il marchio «Crescere sostenibili» del footer** (114 + 60 blocchi): rettangolo grigio
   **deliberato** (decisione utente del 26/08), non un buco.
 - **sm, il paragrafo delle card `picture/stretch`** (608 + 398 blocchi): il kit manda «esigenze?»
   a capo e lo taglia col `...` di `.line-clamp:before`, Figma lo tiene su due righe. Misurato:

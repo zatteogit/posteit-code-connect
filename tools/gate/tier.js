@@ -45,13 +45,13 @@ for (const nome of PAGES) {
   const p = figma.root.children.find(x => x.name === nome);
   if (!p) continue;
   await p.loadAsync();
-  const testate = [];
+  const header = [];
   const cerca = (n, d) => { if (d > 6) return;
-    if (n.name === 'testata') { testate.push(n); return; }
+    if (n.name === 'header') { header.push(n); return; }
     for (const c of (n.children || [])) cerca(c, d + 1); };
   for (const c of p.children) cerca(c, 0);
 
-  for (const t of testate) {
+  for (const t of header) {
     tot++;
     const blocco = t.parent.parent;
     const m = /^blocco — ([A-Z\/ ]+) · (.+)$/.exec(blocco.name);

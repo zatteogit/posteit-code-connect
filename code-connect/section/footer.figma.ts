@@ -160,7 +160,7 @@ const mainBlock = figma.code`
 // `posteit/banner.shtml` e `posteit-area/login/login.shtml`. Sono una pagina
 // pubblica e una di accesso, cioè il taglio NON segue l'area: per questo in
 // Figma è un booleano accanto ad `area` e non un suo terzo valore.
-const mostraFasciaSuperiore = instance.getBoolean('mostra-fascia-superiore')
+const mostraFasciaSuperiore = instance.getBoolean('show-top-band')
 
 // Pubblica: colonne di link (info) + coda. Privata: solo logo e social (main) +
 // la stessa coda, che è l'unico pezzo comune alle due aree — ed è anche l'unico

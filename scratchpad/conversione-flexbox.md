@@ -17,7 +17,7 @@ sono gia' convertiti**.
 ## La fotografia, e perche' le 200 altezze non bastano
 
 E' la lezione piu' ripetuta di questo repo — *un contenitore congelato al totale
-giusto e' l'alibi perfetto* (blocco 2 di `landing`, riga di `card-picture`, piede
+giusto e' l'alibi perfetto* (blocco 2 di `landing`, riga di `card-picture`, footer
 di `milano-cortina`). Un cambio di motore rompe **dentro, a totale invariato**.
 
 - `tools/gate/dump_geometria_nodi.js` — per ogni frame di pagina, camminata
@@ -204,8 +204,8 @@ Costo sulle pagine: `form-01 — xs` e `vol-01 — xs` erano scese di 2; riconci
 > `OUTSIDE` rimasti dentro ciascuno:
 > · `vol-01 — sm` e `vol-01 — md` ne hanno ancora due ciascuno, e vengono **tutti
 >   da `header` (page Navigation)**: si chiudono quando converti quella.
-> · `scheda-default — lg` ne ha **zero**, e resta comunque a −2. Testata (108) e
->   piede (597) coincidono con tre altre pagine lg che sono al baseline, quindi il
+> · `scheda-default — lg` ne ha **zero**, e resta comunque a −2. Header (108) e
+>   footer (597) coincidono con tre altre pagine lg che sono al baseline, quindi il
 >   difetto e' dentro `main` (9850,6). Riconciliato anche sui 186 nodi col gap
 >   legato, ripristinando il legame: **non si muove, quindi non e' stantio.**
 >   Voce aperta a se', non piu' «aspetta Navigation».
@@ -241,8 +241,8 @@ previsione diceva. Somma **555.628,4053, Δ −2,00**.
 
 ### Il terzo residuo NON e' della conversione
 
-`scheda-default — lg` resta a **−2** e ha **zero** tratti `OUTSIDE`; testata (108)
-e piede (597) coincidono con tre altre pagine `lg` al baseline; riconciliata anche
+`scheda-default — lg` resta a **−2** e ha **zero** tratti `OUTSIDE`; header (108)
+e footer (597) coincidono con tre altre pagine `lg` al baseline; riconciliata anche
 sui nodi col gap legato, non si muove. La firma di geometria contro la fotografia
 «prima» dice un'altra cosa:
 

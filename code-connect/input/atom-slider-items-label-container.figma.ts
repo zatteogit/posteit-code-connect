@@ -10,7 +10,7 @@ const instance = figma.selectedInstance
 // (pills-light-genericform-otherelements.html righe 726-732): il browser le
 // disegna come marcatori sul binario. Il testo dell'etichetta È l'attributo
 // `value` dell'option — vedi DIVERGENZE punto 1.
-const valore = instance.getString('valore')
+const valore = instance.getString('value')
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) NEL KIT LE TACCHE NON HANNO ETICHETTA VISIBILE. Le `<option>` della datalist

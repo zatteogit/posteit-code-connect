@@ -28,7 +28,7 @@ su una famiglia con 685 istanze.
 **1. Lo SLOT e' per VARIANTE — il debito di `createSlot()`.** Ogni chiamata
 genera un id di property nuovo, quindi una variante nata per clone ha il suo
 slot. Sei famiglie: `hero-homepage` (3), `pill-showcase` (6),
-`button-group-default` (4), `banner-campagna` (8), `hero-intro` (6),
+`button-group-default` (4), `banner-campaign` (8), `hero-intro` (6),
 `.carousel-b` (3). Il template ne leggeva **uno**, col nome generico, che non
 esiste. Il rimedio e' comporre il nome dagli assi che il template gia' legge.
 

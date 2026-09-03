@@ -32,7 +32,7 @@ sezioni difformi, componenti fuori categoria — si può fare di meglio.»
    striscia federata su PdE erano **sovrapposte al pixel** alla row fedbar
    del composito adiacente (y0/h44, entrambe visibili): rimosse senza
    cambiare un pixel di rendering. Sopravvissuti: **`header/pubblica`**
-   (LA testata: fedbar+navbar per stato, dagli atomi) e
+   (LA header: fedbar+navbar per stato, dagli atomi) e
    `header/VOL-dispositive-preventivi` (+xs) per i flussi
    (navbar-content-app-flusso.html). Tutti traslocati con gli atomi
    .atom/top-menu-*/user nella sezione Headers di Navigation. Su Backup
@@ -133,8 +133,8 @@ Figma (eliminazioni del 30/07, sera).
 | card/codice-sicurezza | 2760:5000 | 4 breakpoint | 0 istanze | Nessun CVV/codice sicurezza nel kit (la carta SVG mostra solo la scadenza) |
 | nav-posteID | 3666:89640 | 2 (md-lg / sm-xs, rapp-legale) | 0 istanze | Le pagine PosteID usano la navbar standard: nessuna nav dedicata |
 | header/PosteID | 3740:94828 | pubblica-PosteID / privata / funnel | 0 istanze | Come sopra: nessun header brandizzato PosteID nel kit |
-| abstract/profilo-PosteId | 3000:36060 | 4 breakpoint | 8 istanze, solo Backup | Nessuna testata profilo PosteID nel kit; Backup è dichiarata da rifare (le istanze restano orfane lì) |
-| abstract/logo-PosteID-Prelogin | 4503:3934 | 4 breakpoint | 0 istanze | Solo il logo Postepay ha ancora (`.h-brand-standard`, brand.shtml:62); nessun logo PosteID in testata |
+| abstract/profilo-PosteId | 3000:36060 | 4 breakpoint | 8 istanze, solo Backup | Nessuna header profilo PosteID nel kit; Backup è dichiarata da rifare (le istanze restano orfane lì) |
+| abstract/logo-PosteID-Prelogin | 4503:3934 | 4 breakpoint | 0 istanze | Solo il logo Postepay ha ancora (`.h-brand-standard`, brand.shtml:62); nessun logo PosteID in header |
 
 **Rettifica `tab/alfabeto` — 03/08/2026.** La motivazione «nessun indice A-Z
 nel kit» è falsa: `glossario.shtml` usa realmente `.default-nav-tabs` per un
@@ -178,7 +178,7 @@ cinque sezioni hanno gutter 200, zero overlap e nessun top-level loose.
 
 | Set | Verdetto corretto | Prova |
 |---|---|---|
-| main-header-DTO (59 varianti) | ANCORATO | È la testata gialla del kit (fedbar/navbar) sotto nome-progetto: ambiti pubblica/prodotto/privata/VOL/XOL/dispositive = i navbar-content-*.html. Da **consolidare** con header/pubblica, header/privata, header/VOL (v. registro sotto) |
+| main-header-DTO (59 varianti) | ANCORATO | È l'header gialla del kit (fedbar/navbar) sotto nome-progetto: ambiti pubblica/prodotto/privata/VOL/XOL/dispositive = i navbar-content-*.html. Da **consolidare** con header/pubblica, header/privata, header/VOL (v. registro sotto) |
 | box-message/head-my-poste | ANCORATO | «Il tuo consulente finanziario» + «Contatta» verbatim in `pages/posteit-area/private/myposte/index.shtml:70-77` |
 | .atoms/carousel-b (+item) | ANCORATO-VENDOR | Non è un carosello: è la barra indicatori slick (trattini + pillola attiva, stati completion) di hero/campaign. Nome infelice, da rinominare |
 
@@ -215,7 +215,7 @@ cinque sezioni hanno gutter 200, zero overlap e nessun top-level loose.
    `header/pubblica` (Section), `header/privata`, `header/VOL-dispositive-
    preventivi` e agli xs singoli. Una sola famiglia header, poi sciogliere.
 3. ~~Progress circolare doppio~~ **RISOLTA il 31/07 senza interventi**: non è
-   un doppione ma atomo/molecola — `progress-livello-profilo` istanzia già
+   un doppione ma atomo/molecola — `progress-profile-level` istanzia già
    `progress-bar-circle` al suo interno; stessa ancora kit
    (`.circle-progress`, navbar-content-default-logged.html:57). Relazione
    documentata nelle descrizioni.
@@ -233,7 +233,7 @@ cinque sezioni hanno gutter 200, zero overlap e nessun top-level loose.
    la consolidazione bottoni già approvata in direzione (Parcheggio n. 10).
    `button/text/on-white` ha 79 istanze vive su Containment: ripuntare, non
    cancellare.
-7. **Naming**: `.atoms/carousel-b` → è la dot-bar slick; `head-pill` = testata
+7. **Naming**: `.atoms/carousel-b` → è la dot-bar slick; `head-pill` = header
    `.main-pills`; da rinominare in coordinamento coi template Code Connect.
 
 ## Quinto atto (31/07): header identici al kit, provati col renderer
@@ -259,7 +259,7 @@ Correzioni per renderlo identico alle foto:
 **Verifica: sonde istanziate ai 4 modi (414/768/1024/1334) fotografate e
 confrontate con le foto kit — identiche.**
 
-Scoperta dal renderer: la testata dell'area privata del kit (myposte) è una
+Scoperta dal renderer: l'header dell'area privata del kit (myposte) è una
 **barra gialla singola** (← Vai a Poste.it · logo · Assistenza · campanella
 con badge · avatar+nome) — non fedbar+navbar: `header/privata` va rifatta
 così (riusando .atom/user, .atom/top-menu-action, badge). In corso.
@@ -277,7 +277,7 @@ header/VOL già conforme (variabili slim corrette in questo giro).
 
 Secondo passaggio header (confronto a scala 1, su segnalazione «vedo ancora
 parecchie differenze»): kit ri-renderizzato alle larghezze esatte delle
-sonde e ritagliato alla testata. Differenze vere trovate e chiuse:
+sonde e ritagliato all'header. Differenze vere trovate e chiuse:
 - campanella: il kit ha 082a-notifications + badge rosso #BA1B1B bordato
   del giallo di fondo (.icon-alert) — creato
   `.building-blocks/header/notifications-alert` (il notifications_unread
@@ -797,7 +797,7 @@ non è un legame, è un **pin**.
 **lg**), `/parent` (`state=close|open` pinnate a **sm** — e i due discordavano),
 `.atom/accordion-header/VOL/open/true` (pinnata a **xs**, nome senza
 breakpoint, **non era nella lista dei quattro**) e
-`.atom/carousel-servizio/sm-xs` (pinnata a **lg** mentre il nome dice `sm-xs`).
+`.atom/carousel-serviceso/sm-xs` (pinnata a **lg** mentre il nome dice `sm-xs`).
 
 Il backlog diceva «336 istanze vive: verificare prima di spinnare». Verificato,
 e la risposta è netta: **enumerati tutti i legami dei sei sottoalberi — 7·7·7·7·6·9 —
@@ -812,7 +812,7 @@ riletta **in una call separata** dopo la scrittura.
 
 - Containment, 7 nodi (4 varianti legacy + l'atomo VOL + i 2 set contenitori):
   **0 differenze** su larghezza, altezza, bounding box e box di ogni figlio.
-- Section, `.atom/carousel-servizio/sm-xs`: main **identico** e **18 istanze su
+- Section, `.atom/carousel-serviceso/sm-xs`: main **identico** e **18 istanze su
   18** identiche.
 
 `.atom/accordion-header/closed/lg` resta pinnata a `lg` **di proposito**: il nome
@@ -823,7 +823,7 @@ istanze su Section. Le istanze dei due `.legacy/` sulle altre page non sono stat
 misurate una per una — l'argomento che le copre è quello dell'enumerazione dei
 legami, non una misura diretta.
 
-**Nota, non difetto**: `progress-livello-profilo / breakpoint=lg-md-sm` (Feedback)
+**Nota, non difetto**: `progress-profile-level / breakpoint=lg-md-sm` (Feedback)
 è pinnata a `lg`. Il nome contiene `lg`, quindi il pin non contraddice il nome —
 ma quella variante dichiara di valere anche per md e sm, e a quei due modi rende
 comunque i valori di lg. Diverso dai quattro difetti, e da guardare al ciclo.
@@ -961,7 +961,7 @@ il token non mente mentre aspetta una decisione; il ritiro richiede il
 censimento sulle 17 page, non fatto.
 
 Su `show-label-notify` la misura dice qualcosa di più utile del sì/no: **nella
-testata di flusso non esistono né la campanella né la label**, e dove la
+header di flusso non esistono né la campanella né la label**, e dove la
 campanella esiste (privata e fedbar privata) la label «Bacheca» è `sr-only`,
 cioè invisibile a **tutti e quattro** i breakpoint. Il token è vero, ma appeso
 al componente sbagliato. *Nota di vocabolario:* «slim» nel kit **non compare
@@ -1118,7 +1118,7 @@ tutti i **36** nodi legati, Containment e Section: **zero differenze** su `width
 appoggiato al limite, e nessuno è più stretto di 336.
 
 Ancora del kit per i due componenti che li consumano, trovata dall'agente e non
-presupposta: `banner-campagna` è **`.campaign-alfa`** (`core.css:6777` e `:7191`,
+presupposta: `banner-campaign` è **`.campaign-alfa`** (`core.css:6777` e `:7191`,
 commento «Banner Campagna Alfa»), incluso da `pages/posteit/home.shtml:298` e altre 5
 pagine; `media-wizard` è **`.media.media-wizard`** di `pills-light-wizard-05.html`,
 incluso da `assistenza-recupero-credenziali.shtml:127`. Entrambi rendono il
@@ -1200,7 +1200,7 @@ corretta. **Il meccanismo delle due famiglie non è una deriva: è la soluzione.
   `tech/container/default-width` a xs vale 390 perché su 390 si prototipa, non perché
   il kit dichiari 390.
 
-**Cosa resta in piedi, e cosa no.**
+**Cosa resta in footer, e cosa no.**
 
 | verdetto di stamattina | dopo la rettifica |
 |---|---|
@@ -1321,7 +1321,7 @@ Residuo 719 su Containment: **zero**.
 
 Cancello della tavola a **due livelli** dopo ogni scrittura: zero sovrapposizioni fra
 sezioni, zero fra fratelli, zero margini negativi, zero materiale sciolto. Nessuna
-sezione da rifilare: le altezze che si sono mosse (`banner-campagna` 619,4 → 631,
+sezione da rifilare: le altezze che si sono mosse (`banner-campaign` 619,4 → 631,
 `Card/detailed/bg-stretch` 579 → 555) sono **riflussi di contenuto** dentro board che
 non hanno cambiato posizione.
 
@@ -1779,7 +1779,7 @@ dev'essere *uno dei* dichiarati.
 
 ### Il falso positivo era del censimento, non del file
 
-`carousel-servizi / breakpoint=md-lg` risultava «dichiara md, rende lg». Ma il nome
+`carousel-services / breakpoint=md-lg` risultava «dichiara md, rende lg». Ma il nome
 copre **entrambi**, ed è pinnata a `lg`: corretta. La prima versione del controllo
 prendeva il primo token del nome, e con `md-lg` sbagliava. **Un censimento che legge un
 nome deve leggerlo tutto**: il criterio giusto è l'appartenenza a un insieme, non
@@ -2080,7 +2080,7 @@ padding `0.125px 20px`, attiva `#0047bb` su bianco / non attiva bianco con bordo
 
 ---
 
-## Ventiseiesimo atto (01/08): Backup dichiarata inesistente, e cosa resta in piedi lo stesso
+## Ventiseiesimo atto (01/08): Backup dichiarata inesistente, e cosa resta in footer lo stesso
 
 L'utente ha deciso di cancellare la page **Backup** e ha chiesto di trattarla come se non
 ci fosse. Prima di approfittarne, una lettura sola — **non per salvare Backup, per sapere se
@@ -2092,7 +2092,7 @@ tocca niente di vivo.
 
 Censiti i main che, sparita Backup, resterebbero senza nessun consumatore: **35**. Ed è
 proprio qui che il numero inganna, perché in quell'elenco ci sono `pagination`, `select`,
-`Card/picture/default`, `tab/tab`, tutti gli `abstract/*`, `banner-campagna`, `outcome`.
+`Card/picture/default`, `tab/tab`, tutti gli `abstract/*`, `banner-campaign`, `outcome`.
 
 > **Un componente di libreria è *fatto* per avere zero istanze**: sono i consumatori a
 > piazzarlo, e in un file che documenta un design system i consumatori stanno nelle pagine di
@@ -3178,7 +3178,7 @@ gutter 200, margini 80/80/80/80, zero sovrapposizioni.
 
 `HANDOFF.md` §8 prescrive `npx tsc --noEmit` + `npx figma connect parse` con «nessun errore».
 `parse` era pulito; **`tsc` dava 10 errori**, tutti della stessa forma, su 4 template di
-testata. La causa: dopo il ritiro degli atomi `.atom/top-menu-action` e `.atom/main-menu-item`
+header. La causa: dopo il ritiro degli atomi `.atom/top-menu-action` e `.atom/main-menu-item`
 (atto 26) qualcuno aveva lasciato i segnaposto `const actions: never[] = []` e `const action =
 null`, e leggere `.type` da un `never` non compila. Riscritti come funzioni che restituiscono
 sempre stringa vuota, con la ragione accanto: **0 errori**, 261 template, zero `node-id`
@@ -3190,12 +3190,12 @@ veniva **mai assegnata** e finiva interpolata nel markup come `undefined`. Ora �
 ### E un censimento che non era mai stato fatto: i template puntano ancora a qualcosa?
 
 Risolti tutti i `node-id` dei 261 template. **149 dei 168 di questo file sono sani; 19 puntano
-a component set fantasma** (`parent: null`): le 4 testate vecchie (`header/privata`,
+a component set fantasma** (`parent: null`): le 4 header vecchie (`header/privata`,
 `header/VOL-dispositive-preventivi`, `header/PosteID`, `nav-posteID`), le **9 pagine-template**
 (`Homepage`, `Login Template`, `template-myposte*`, `template-form*`, `template-cerca*`),
 più `card/codice-sicurezza`, `abstract/profilo-PosteId`, `abstract/logo-PosteID-Prelogin`,
 `.atom/carousel-scroll` e `link/icon`. Non sono stati toccati: alcuni chiedono una decisione di
-modellazione (il kit rende ancora una testata PosteID? allora manca la famiglia, non il
+modellazione (il kit rende ancora un header PosteID? allora manca la famiglia, non il
 template), e la voce «rename Code Connect» del piano ora ha una **lista misurata** invece di
 un'intenzione.
 
@@ -5708,7 +5708,7 @@ presa dal markup le avrebbe chiamate produzione.
 
 Il piano era scrivere le 51 ancore vagliate il 05/08. Guardando l'elenco un'ultima volta
 prima di scrivere, tre righe stonavano: `stepper` → `.mb-2`, `header` → `.sticky`,
-`banner-campagna` → `.main-pills.main-pills-basic`. L'estrattore non aveva sbagliato:
+`banner-campaign` → `.main-pills.main-pills-basic`. L'estrattore non aveva sbagliato:
 la radice del template di `stepper` **è davvero** `<div class="mb-2">`. Aveva sbagliato
 il criterio.
 
@@ -5819,7 +5819,7 @@ Stessa correzione sul test dei sottoinsiemi: `.content.display-pop` è sottoinsi
 ### Il vicino travestito da variante
 
 Con la disambiguazione, `abstract/login` passava con `.content` — e su `login.shtml`
-`.content` prende tre scatole più il **piede della pagina**. Il criterio lo lasciava
+`.content` prende tre scatole più il **footer della pagina**. Il criterio lo lasciava
 passare perché `content-footer` *sembra* un modificatore di `content` secondo la
 convenzione BEM-ish del kit. Non lo è: è un'altra famiglia, e sta scritta a chiare
 lettere nell'elenco stesso — `Footer-MiCo` → `.content.content-footer.content-footer-info`.
@@ -6198,7 +6198,7 @@ ragione è la regola con cui il confronto sceglie la scatola.
 Provata la sola **larghezza** — che sembrava il criterio migliore, perché la decorazione è
 stretta (l'icona di `link/default` è larga 14 dentro 142) — le differenze sono salite da
 **17 a 20**: una fascia interna larga quanto la radice (l'intestazione di un accordion, il
-piede di una card) veniva presa per la scatola. Ripristinato il vincolo su entrambe le
+footer di una card) veniva presa per la scatola. Ripristinato il vincolo su entrambe le
 dimensioni, col suo prezzo scritto: dove la radice porta del **padding verticale** la
 scatola vera viene scartata. `.atom/divider/separator` ha radice 800×16 (regola + spazio
 sotto) e regola dipinta 800×8; su `.pattern/card/news` l'8 sta su `wrap`.
@@ -6254,7 +6254,7 @@ kit **è fluido** — è scritto qui dal 01/08, e da lì discende la regola «qu
 che congeli `col-*` in un numero a xs è sbagliato per costruzione». Una variante xs
 `FIXED` è la stessa cosa un piano più su: congela in un numero ciò che il kit lascia
 seguire il viewport. Ci sono dentro tutte le `abstract/*`, tutte le
-`hero/scheda-prodotto/*`, `pill-showcase`, `banner-campagna`, `hero-homepage`,
+`hero/scheda-prodotto/*`, `pill-showcase`, `banner-campaign`, `hero-homepage`,
 `media-wizard`.
 
 Da lg la faccenda è diversa e va detta: fra 1200 e 1334 il container del kit **è** fisso a
@@ -6406,7 +6406,7 @@ copre tre.
 **36 famiglie su 64 non cambiano MAI** fra 375 e 1200. Solo **due** hanno bisogno di
 quattro varianti (`abstract/my-poste`, `abstract/logo-Postepay+text`). Le partizioni vere
 sono dieci `xs | sm-md-lg`, sette `xs | sm | md-lg`, e una manciata di casi singoli —
-`banner-campagna` è `xs-sm-md | lg`, `button-group/default` è `xs-sm | md-lg`,
+`banner-campaign` è `xs-sm-md | lg`, `button-group/default` è `xs-sm | md-lg`,
 `breadcrumbs` compare solo da `md`.
 
 Il join con quel che Figma ha davvero dà **32 famiglie disallineate**, in tre classi che
@@ -6607,7 +6607,7 @@ xs**. A smascherarlo è la larghezza, 194 contro 767.
 > misurare l'elemento sbagliato per sempre e non si vede più.
 
 Dei 16, **4 superano tutti e tre i setacci**: `.atom/slider-items/label-container` (42×28
-contro 42×28, esatto), `carousel-servizi`, `progress-bar`, `Embed/Video` (896×504 contro
+contro 42×28, esatto), `carousel-services`, `progress-bar`, `Embed/Video` (896×504 contro
 640×360 — misure diverse, stesso rapporto 16:9). Scritte, con la fonte e il setaccio in più
 dichiarati nella descrizione.
 
@@ -6780,7 +6780,7 @@ mai quattro varianti**: 41 famiglie non rifluiscono affatto, e delle 42 che rifl
 | `tab/tab` | 8 | 2 | h 73,84 costante; l'unica differenza è il `margin-bottom` 8→16, che sta **fuori** dal componente |
 | `list/file/item` | 6 | 3 | fluido con rientro costante, nessun riflusso |
 | `Card/bg/stretch` · `Card/detailed/bg-stretch` · `media-wizard` | 4 | 2 | kit `xs \| sm-md-lg` |
-| `pill-showcase` · `banner-campagna` | 8 | 6 | kit `xs \| sm-md \| lg` |
+| `pill-showcase` · `banner-campaign` | 8 | 6 | kit `xs \| sm-md \| lg` |
 | `abstract/vol` | 8 | 6 | kit `xs \| sm \| md-lg` |
 | `abstract/myposte-conti` · i 4 `hero/scheda-prodotto/*` | 4 | 3 | kit `xs \| sm \| md-lg` |
 
@@ -6874,7 +6874,7 @@ numero che le parti stesse dichiarano, o se due parti portano la stessa famiglia
 > ricucire non è la fatica: è che **un taglio dichiarato si può ricontrollare e un
 > copia-incolla no**. Un fonditore che accetta un insieme incompleto sarebbe peggio di
 > niente — produrrebbe esattamente l'artefatto che ha causato il guasto, un file plausibile
-> con dentro meno di quel che dichiara. Le guardie sono state mutation-testate mentre le
+> con dentro meno di quel che dichiara. Le guardie sono state mutation-header mentre le
 > scrivevo: parte mancante → errore, totale che non torna → errore, insieme completo →
 > fusione.
 
@@ -8413,10 +8413,10 @@ forme interne della pillola nel markup del kit — e ne sono uscite **due**, che
 | `fs-small fw-regular` + `fs-medium fw-bold` **`text-emphasis`** | **3** | `scheda-concept-a05-boxed` (Concept A) → valore **blu** |
 | le stesse due classi **senza** `text-emphasis` | **15** | `cards-detailed-bg-03`, `content-hero-00` (le 5 slide del carousel), `scheda-concept-b04-boxed` (Concept B) → valore **nero** |
 
-Diciotto esemplari, due forme, zero eccezioni. `valore-in-evidenza` è quindi **la firma del
+Diciotto esemplari, due forme, zero eccezioni. `value-emphasis` è quindi **la firma del
 concept dell'intro che contiene la pillola**.
 
-Fatto: asse `valore-in-evidenza = True | False` sul set, clone di `stroke` col prezzo legato a
+Fatto: asse `value-emphasis = True | False` sul set, clone di `stroke` col prezzo legato a
 `text`, **45 istanze ripuntate** con `swapComponent` (0 errori), `fill 1` e `fill 2` rimosse a
 zero istanze, e con loro la property rimasta orfana `has-small-text`. Il set passa da 5 varianti
 disomogenee a **4**, di cui due sono la stessa pillola nei due concept.
@@ -8918,7 +8918,7 @@ riproduzione dentro.
   in `a01-elenco` il `.price-detail` **non** ha `text-emphasis`. Passato a `color=default`.
 - **Le anteprime avevano il fondo grigio** — un vezzo mio, non del kit: ora bianche, e
   **ritagliate**, così il pallone di Concept A non esce dalla tavola.
-- **I 12 `boxed` dentro `hero-homepage` erano rimasti a `valore-in-evidenza=True`**. Il
+- **I 12 `boxed` dentro `hero-homepage` erano rimasti a `value-emphasis=True`**. Il
   carosello è Concept B: nel kit i 9 valori di `content-hero-00.html` sono
   `fs-medium fw-bold mb-0`, **senza** `text-emphasis`. Portati a `False`.
 - **«i gradienti negli stili possono attingere a colori variabili»**: ha ragione, la mia
@@ -9067,7 +9067,7 @@ Non è una vernice: è un **legame**. `setRangeFills` scriveva un colore che il 
 ri-risolveva subito — per questo ogni verifica in call separata mostrava il valore di
 prima. Provate e scartate tre strade: `setRangeBoundVariable` non accetta il campo `fills`
 (solo font/spaziature); `setBoundVariable('textRangeFills', …)` risponde *Unknown field*;
-e passare `t.fills` (un proxy in sola lettura) lascia in piedi il vecchio record.
+e passare `t.fills` (un proxy in sola lettura) lascia in footer il vecchio record.
 Costruendo la vernice a mano e ri-legandola con `setBoundVariableForPaint`, la scrittura
 **tiene sulle istanze e viene annullata sulle main dentro un COMPONENT_SET** — verificato
 due volte in call separate, con le stesse sette varianti che tornano. Le 7 main restano
@@ -9218,7 +9218,7 @@ ha 2».
 Le pillole del giro prima etichettavano ma non separavano, e c'era già un commento del
 06/08 che chiedeva la stessa cosa in generale: «sistemare le section in modo che i
 componenti **pubblici** stiano in evidenza rispetto a building blocks / atomi (vale per
-tutto)». Ogni blocco entra ora in un contenitore con la sua categoria: testata con pillola,
+tutto)». Ogni blocco entra ora in un contenitore con la sua categoria: header con pillola,
 filetto, corpo, e **fondo per categoria** — bianco ed elevato (ombra) per il **pubblico**,
 tinta piatta per bb (viola), atomi (verde), anteprime (grigio), esempi (arancio).
 
@@ -10642,7 +10642,7 @@ Trovato per strada un secondo difetto, e vale come regola:
 > dell'auto-layout. Dopo la correzione le misure coincidono col DOM al centesimo —
 > 111,67×74 / 131,33×78 / 142,87×78 / 175,27×78.
 
-**«testo tagliato»** (12:21, `banner-campagna` a sm): non era la stringa, era il clip. Il
+**«testo tagliato»** (12:21, `banner-campaign` a sm): non era la stringa, era il clip. Il
 blocco di testo aveva 166px per 196 di contenuto, e il colpevole erano le **frecce del
 carosello, in flusso** dove nel kit sono assolute (`.slick-prev`/`.slick-next`, 36×36,
 `bottom 2`, `right 24` e `68`). Portate fuori flusso, tolto il clip (nel kit

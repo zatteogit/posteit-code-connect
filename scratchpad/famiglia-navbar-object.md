@@ -3,11 +3,11 @@
 Ciclo per famiglia, dentro il giro di raffinamento dei componenti (direttiva utente:
 *«no annidamenti inutili … componentizzazione delle strutture ripetute in modo
 flessibile»*). La famiglia era stata costruita il 26/08 misurando gli stati, e da allora
-aveva **0 istanze**: tutti i bottoni della testata erano frame grezzi.
+aveva **0 istanze**: tutti i bottoni dell'header erano frame grezzi.
 
 **Cancello: 204 altezze identiche riga per riga al baseline** — 168 658,6424 ·
 131 318,0096 · 130 040,3335 · 129 861,4197 = **559 878,4052**, zero stantie, zero sbordi.
-Le righe dei bottoni della testata hanno altezza fissa (52 xs / 64 sm+), quindi il gate
+Le righe dei bottoni dell'header hanno altezza fissa (52 xs / 64 sm+), quindi il gate
 numerico è cieco qui: la verifica vera è il confronto delle **x** contro il DOM.
 
 ## Il censimento: 11 grezzi, in due generazioni di nomi

@@ -99,7 +99,7 @@ for (const f of miei) {
 }
 
 // SCHERMATE TAGLIATE DI PROPOSITO (decisione dell'utente, 26/08). `menu` rende il
-// drilldown, che nel kit copre dal fondo della testata al fondo del VIEWPORT: sotto,
+// drilldown, che nel kit copre dal fondo dell'header al fondo del VIEWPORT: sotto,
 // la pagina resta scoperta. La scelta e' stata tagliare il frame al viewport
 // (`primaryAxisSizingMode: FIXED` + `clipsContent`). La guardia sullo sbordamento
 // deve saperlo, altrimenti riporta `ok: false` per sempre — e il 26/08 il taglio e'

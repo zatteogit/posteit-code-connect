@@ -17,7 +17,7 @@ main: da lì si risale al `COMPONENT_SET`.
 | famiglia | copertura | riempimenti PROPRI nel main | verdetto |
 |---|---|---|---|
 | `.building-blocks/media/picture/image` | **164/164** | 3 | ✅ convertibile |
-| `banner-campagna` | **56/56** | 6 | ✅ |
+| `banner-campaign` | **56/56** | 6 | ✅ |
 | `Card/reactive/default` | **48/48** | 3 | ✅ |
 | `Card/comparison/default` | **44/44** | 1 | ✅ |
 | `hero-homepage` | **35/35** | 4 | ✅ **già fatta** |
@@ -92,7 +92,7 @@ quindi la trappola dell'alias-su-variante non è la spiegazione.
 
 1. **Convertire le 13 famiglie verdi** (9 coperte + 4 senza consumatori), **24 + 6 = 30
    riempimenti**. Segnaposto con **un grigio per ruolo** e la **focus area disegnata dentro**,
-   accesa da un booleano di componente `mostra-specifica` (default `true`) che le istanze di
+   accesa da un booleano di componente `show-spec` (default `true`) che le istanze di
    pagina spengono. Misure e focus area da `ASSET-GRAFICI.md`, non dal DOM.
 2. **Dopo ogni famiglia**, rileggere la copertura di quella famiglia e uno screenshot di una
    pagina che la usa: la conversione è irreversibile senza il baseline degli hash, quindi

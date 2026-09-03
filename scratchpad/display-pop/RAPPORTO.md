@@ -11,7 +11,7 @@ solo e già nominato).
 `display-pop` è una classe del **blocco** `main > .content`, mai del `<body>`.
 Censimento sulle 50 pagine (`tools/gate/`… no: `scratchpad/display-pop-per-blocco.json`,
 prodotto leggendo i soli `<div class="content …">` **dentro `<main>`** — fuori da `main` la
-stessa classe veste testata e piede, ed è per questo che il primo conteggio dava 457 blocchi
+stessa classe veste header e footer, ed è per questo che il primo conteggio dava 457 blocchi
 invece di 213):
 
 | | |
@@ -136,7 +136,7 @@ Con il conteggio giusto, **`landing` e `premium` combaciano con Figma voce per v
 `content (Servizi in evidenza)`, che nel kit è dentro `<!-- ... -->` (`content display-pop mb-0`).
 
 Il censimento è ora uno strumento, `tools/gate/censimento_display_pop.py`, con le due trappole
-scritte in testa: `.content` veste anche testata e piede (fuori da `<main>`), e i commenti vanno
+scritte in testa: `.content` veste anche header e footer (fuori da `<main>`), e i commenti vanno
 tolti **risparmiando la direttiva SSI**, che è a sua volta un commento (`<!--#include ... -->`).
 
 > **La firma di un censimento sbagliato è che accusa il file di un difetto che il file non ha.**

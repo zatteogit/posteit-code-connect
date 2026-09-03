@@ -1,7 +1,7 @@
 // Confronta le property LETTE dai template Code Connect con quelle DICHIARATE
 // dai componenti Figma.
 //
-// Perché esiste: il 05/08 il template della testata leggeva `getEnum('state', …)`,
+// Perché esiste: il 05/08 il template dell'header leggeva `getEnum('state', …)`,
 // una property che sul componente non esiste più dal 31/07. `getEnum` restituiva
 // `undefined` per ogni variante e mezzo markup non veniva emesso. Né
 // `npx figma connect parse` né `npx tsc --noEmit` lo vedono — il primo controlla

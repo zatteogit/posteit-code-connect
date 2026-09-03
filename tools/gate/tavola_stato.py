@@ -103,7 +103,7 @@ RIAPERTE_NUMERI = set()
 # in Figma — la scatola di un TEXT si arrotonda a intero (22,844 -> 23), il pavimento gia'
 # dichiarato per la paginazione e per `glossario`.
 # `cerca-mappa-risultati` RICHIUSA il 26/08: Sigma 79,94 -> 0 (1948 · 1470 · 1650 · 1670,
-# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel piede delle 16
+# il kit al pixel). Tutto il delta era il `paddingTop` del button-group nel footer delle 16
 # card: 16 dove il kit da' 8 — `.panel-footer > .btn-container.clearfix` non porta nessuna
 # utility `mt-*`, quindi l'unico contributo e' il `margin-top: 8` del `.btn`.
 # Cancello visivo ESEGUITO alle quattro bande: 13,99 / 9,36 / 9,68 / 8,55 %
@@ -223,7 +223,7 @@ CHIUSE -= RIAPERTE_NUMERI
 # dx0/dy0): al netto di quella la schermata sta al 7,4 %.
 # `milano-cortina` chiusa il 27/08: Sigma 52 -> 0 (1765 · 1167 · 1366 · 1366, il kit al
 # pixel) e cancello visivo ESEGUITO alle quattro bande, 16,53/11,34/14,14/11,21 % ->
-# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel piede — `Footer-MiCo`, che ha un
+# 6,92/5,14/6,00/5,25 %. Il delta stava tutto nel footer — `Footer-MiCo`, che ha un
 # consumatore solo — e valeva +26 a xs e sm con pezzi DIVERSI: l'intestazione di colonna
 # vestiva `component/button/label/xs` (14/30) invece di `component/footer/column-heading`
 # (14/20, che esisteva e non usava nessuno), la `social-bar` non azzerava il padding a sm
@@ -286,7 +286,7 @@ RIAPERTE_VISIVO = set()
 # ultime due schermate col cancello visivo non eseguito, e ora lo e'.
 #
 # `cerca-risultati-luoghi`: blocchi 8x8 7,92 / 5,20 / 5,89 / 4,81 %, Sigma 0. Il cancello ha
-# trovato DUE difetti che nessun numero poteva vedere. (1) Nel piede a xs il marchio e la
+# trovato DUE difetti che nessun numero poteva vedere. (1) Nel footer a xs il marchio e la
 # barra social si SOVRAPPONGONO: `footer-social-bar` e' `layoutPositioning: ABSOLUTE` nella
 # sola variante `area=pubblica, breakpoint=xs`, mentre le sorelle sm e md l'hanno nel flusso —
 # incoerenza fra fratelli, e qui la minoranza aveva torto. Rimessa nel flusso tenendo FISSA
@@ -608,10 +608,10 @@ IN_CORSO = {
 # (556.345,4052) dopo ognuna delle sette correzioni — nessuna muoveva un pixel. Quattro
 # erano distribuzioni sbagliate a totale giusto (il `button-group` di `card-reactive-icon`
 # a 8/8 invece di 16/0; il gap di `card-bg-stretch` che contava due volte il margin-bottom
-# dell'heading; il suo `Corpo` a gap 8 e piede 52 invece di 16 e 44), due erano contenuto di
+# dell'heading; il suo `Corpo` a gap 8 e footer 52 invece di 16 e 44), due erano contenuto di
 # default mai autorato (le 30 CTA comparison con icona ed etichetta «Button», le 12
 # illustrazioni `Badge-80x80` dove il kit carica il PROPRIO segnaposto) e una era il float
-# del logo cdp non modellato a sm. Restano accesi il marchio del piede a xs (117 contro
+# del logo cdp non modellato a sm. Restano accesi il marchio del footer a xs (117 contro
 # 124, voce di sistema aperta dal 21/08, vale su tutte e 50 le pagine) e la
 # rasterizzazione: sulle regioni piu' accese i bordi d'inchiostro coincidono entro 1-3 px.
 # Il ciclo per schermata non ha piu' nessuna schermata con il gate da rivalidare.

@@ -16,7 +16,7 @@ I tre valori dei box (`18cent`, `50Gb in 4G+`, `€6,99`) sono **blu** nel kit: 
 `.text-emphasis` è `color: #0047bb !important` (`core.css:444`). In Figma erano neri.
 
 Il set `.building-blocks/advantage-detail-spec/boxed` ha **già** l'asse
-`valore-in-evidenza = True | False`, e la variante `True` rende `prezzo` a `rgb(0,71,187)`.
+`value-emphasis = True | False`, e la variante `True` rende `prezzo` a `rgb(0,71,187)`.
 Censite le **84 istanze** sulle 200 bande: **tutte `False`**, cioè l'asse non aveva un solo
 consumatore.
 

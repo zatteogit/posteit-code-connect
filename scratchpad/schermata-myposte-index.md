@@ -419,7 +419,7 @@ Diff a blocchi 8×8 a lg **21,24 % → 16,50 %**, e le 200 altezze **identiche a
 dopo ognuna**.
 
 - **Il rettangolo dashed della «SPECIFICA FOCUS» era acceso** su tutte e 8 le varianti di
-  `Card/picture/stretch` (`mostra-specifica = true`), quindi si vedeva anche su `home` e
+  `Card/picture/stretch` (`show-spec = true`), quindi si vedeva anche su `home` e
   `brand`. `mosaic-stretch` lo tiene spento: *incoerenza fra fratelli*, e non serviva il kit
   per vederla.
 - **Mancava il secondo fondo della carta.** `.panel-cards.cards-pattern.cards-pattern-02`
@@ -438,7 +438,7 @@ dopo ognuna**.
   che in Figma **ingloba il `margin-top` come padding**: la `y` giusta è
   `paddingTop + (top − 18)`, non `top − 18`. Prima versione 24px troppo in alto.
 - **La CTA stava 12px troppo in alto**: nel kit `.panel-body` è `display:flex; flex:1 1 0%` e
-  **assorbe lo spazio**, spingendo il piede in basso. Riprodotto stirando la colonna di testo
+  **assorbe lo spazio**, spingendo il footer in basso. Riprodotto stirando la colonna di testo
   (`FILL`) e facendo crescere il frame `p`. ⚠ `maxLines` sul TEXT **non attecchisce** (scritto
   2, rilegge `null`), quindi il clamp è passato dall'`maxHeight` del frame all'**altezza fissa
   del TEXT**: così il frame può crescere e il testo resta a due righe. Dopo: CTA a **25 dal
@@ -474,7 +474,7 @@ checksum del TSV). Σ **378 → 368**.
 `Card/bg/config-01`, e il censimento sui 200 frame dice **4 istanze vive, tutte qui**: come nel
 kit, dove `cards-bg-04` compare su `myposte-index` e sulla sola demo `ui-elements-cards`.
 
-### Quattro difetti, e il quarto teneva in piedi il conto degli altri
+### Quattro difetti, e il quarto teneva in footer il conto degli altri
 
 1. **A sm la carta era impilata** (immagine sotto, 160 di banda) dove il kit la vuole
    **affiancata**: `padding-right: 240` da sm. Da sola valeva ~+136.
@@ -657,7 +657,7 @@ Uno scarto quasi costante, e infatti **tre cause da 8** che si sommano solo a xs
 | | causa | portatore |
 |---|---|---|
 | tutte le bande | `h2.content-heading` `margin-bottom: 8` (qui l'`h2` ha **`mt-0`**, quindi niente sopra) | `component/main/heading/margin-bottom` |
-| tutte le bande | `.slick-slider { margin-bottom: 8px }` — `accessible-slick-theme.css:36` | `paddingBottom` del main `carousel-servizi`: 16 → **24** |
+| tutte le bande | `.slick-slider { margin-bottom: 8px }` — `accessible-slick-theme.css:36` | `paddingBottom` del main `carousel-services`: 16 → **24** |
 | solo xs | `.btn-container { margin-bottom: 8 }` (`core.css:12744`), e il `.btn` ha `m-0` | `component/button/group/margin` (8·0·0·0) |
 
 > **Un gap di slot si applica fra OGNI coppia di figli, e questo slot ne ha tre.** Messo il
@@ -710,14 +710,14 @@ Cinque cause, e la scomposizione le separa tutte:
 > `paddingBottom: 4` col nome del nodo che lo dice — la stessa costante già pagata su
 > `.form-group`, `.pagination-wrap` e `.tile-wrap`.
 
-### La regressione che ha nominato il difetto vero: `carousel-servizi` ha VENTI istanze, non quattro
+### La regressione che ha nominato il difetto vero: `carousel-services` ha VENTI istanze, non quattro
 
 Portato il `margin-bottom: 8` della `.slick-slider` sul main, il cancello ha riportato **+8 su
 sette bande di altre pagine** — `home md`, `conti` e `carte` a sm·md·lg. Il conto tornava alla
 cifra (56 = 7 × 8), quindi la causa era una sola.
 
 > **`getInstancesAsync()` non conta le istanze che stanno su una page non caricata, e non lo
-> dice.** Il censimento dei consumatori di `carousel-servizi` aveva risposto «1 su Pagine di
+> dice.** Il censimento dei consumatori di `carousel-services` aveva risposto «1 su Pagine di
 > esempio, il resto GHOST», e su quel numero avevo deciso che correggere il main era sicuro.
 > Camminando i 200 frame le istanze vive sono **venti, su cinque pagine** — `home`,
 > `myposte-index`, `conti`, `carte`, `brand`. È la stessa trappola già scritta («sbaglia in
@@ -772,7 +772,7 @@ sei era visibile a un cancello numerico. È la direttiva del 19/08 in forma di m
 
 ### 1. «perché queste frecce hanno allineamento diverso dalle altre più in basso?»
 
-**+12 esatti su tutte e quattro le bande.** Le frecce di `carousel-servizi` sono ancorate a 24
+**+12 esatti su tutte e quattro le bande.** Le frecce di `carousel-services` sono ancorate a 24
 dal bordo destro del **componente**, che è largo quanto il `.container` — cioè 12 più in là del
 contenuto. Misura assoluta sul frame di pagina: kit **310 · 652 · 890 · 1145**, le tre piste
 costruite a mano identiche, quelle del componente **322 · 664 · 902 · 1157**.

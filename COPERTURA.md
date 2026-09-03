@@ -65,7 +65,7 @@ regola della skill: mai condannare un widget senza aver letto markup e JS.
 | pills-light-media-object-01 | Media object (icona + testo) | `media` (L9845), `list-arrow-large` (L10931) | 🏗️ | il `.media` manca; la lista è coperta da List family=arrow-large (creata 30/07) |
 | pills-light-wizard-01..05 | Blocchi CTA promo (icona + testo + bottone) | `media-wizard` (L9866), `box-editable-area` (L9641) | 🏗️ | -04/-05 sono il componente `media-wizard` vero; -01/-03 sono griglie icona+testo (🧩) |
 | pills-light-genericform-summary | Box riepilogo dati (4 varianti) | `box-summary` (L5659), `box-receipt` (L5722), `box-rack`, `label-like` (L4821) | 🏗️ | famiglia summary: base, receipt, rack/grey, rack/cyan |
-| pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | ✅ | **esiste già**: set `banner-campagna` su Section, 8 varianti (left/right × xs/sm/md/lg); geometria lg verificata conforme (1140×362, picture 500/520, pad 24, #F2F8FF, radius 8, frecce carosello). Da sanare nel giro di recupero delle 53 variabili cancellate (`banner/campaign/*`) |
+| pills-campaign-alfa-00..04 | Banner promozionale, statico o carosello | `campaign-alfa*` (L6777+) | ✅ | **esiste già**: set `banner-campaign` su Section, 8 varianti (left/right × xs/sm/md/lg); geometria lg verificata conforme (1140×362, picture 500/520, pad 24, #F2F8FF, radius 8, frecce carosello). Da sanare nel giro di recupero delle 53 variabili cancellate (`banner/campaign/*`) |
 | object-related-01..03 | Teaser «contenuto correlato» | `object-related-wrap` (L10995) | 🏗️ | -03 aggiunge heading link |
 | pills-light-infotabs | Tab verticali + select equivalente mobile | `vertical-nav-tabs` (L10562) | 📐 | estensione del set Tab (asse orientamento); la select mobile è già coperta |
 | content-hero-double-01 | Carosello hero doppia colonna | `carousel-double` (L8868) | 📐 | variante della famiglia hero (carousel Bootstrap, 50/50, indicatori) |
@@ -131,7 +131,7 @@ Prima i primitivi riusati da altri, poi i composti che li consumano.
    receipt (bordo e hr tratteggiati neutral/60, righe prezzo, TOTALE, nota
    12/18). Non modellati (in descrizione): icona visibility, griglia
    col-sm-*.
-8. ~~**Campaign alfa**~~ ✅ **già esistente** — set `banner-campagna` su
+8. ~~**Campaign alfa**~~ ✅ **già esistente** — set `banner-campaign` su
    Section (8 varianti responsive), geometria lg conforme al kit; resta il
    recupero delle variabili cancellate (progetto registrato in PIANO).
 9. ~~**Button CTA**~~ ✅ **già coperto** — `button/href has-label=false`

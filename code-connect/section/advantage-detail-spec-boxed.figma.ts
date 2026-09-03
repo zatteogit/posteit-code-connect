@@ -26,7 +26,7 @@ const boxClass = instance.getEnum('type', {
 })
 
 // ⚠ `has-small-text` e `has icon` NON CI SONO PIÙ (dichiarate oggi: type,
-// valore-in-evidenza): leggerle darebbe sempre `undefined`. Censiti tutti
+// value-emphasis): leggerle darebbe sempre `undefined`. Censiti tutti
 // e quattro i file del kit che usano `advantage-detail-spec-boxed` — le
 // due pagine sorgente più gli include `cards-detailed-bg-03.html` e
 // `content-hero-00.html`, che da soli portano altri 12 esemplari — nessuno
@@ -34,7 +34,7 @@ const boxClass = instance.getEnum('type', {
 // due casi "sempre" e "mai" senza eccezioni, non due a-volte da indovinare.
 // Tolti entrambi i booleani: l'etichetta si emette sempre, l'icona mai.
 
-// `valore-in-evidenza` è la classe `text-emphasis`, cioè `color: #0047bb
+// `value-emphasis` è la classe `text-emphasis`, cioè `color: #0047bb
 // !important` (core.css:444) sulla riga del valore. **Nel kit esistono
 // entrambe le forme, e tre volte ciascuna dentro `advantage-detail-spec`**:
 // `class="fs-medium fw-bold mb-0 text-emphasis"` (blu) e la stessa senza
@@ -42,7 +42,7 @@ const boxClass = instance.getEnum('type', {
 // e l'asse serve.
 // ⚠ I valori sono `True`/`False` con la maiuscola — sono stringhe di variante,
 // non booleani, e mapparli in minuscolo lascerebbe `undefined`.
-const inEvidenza = instance.getEnum('valore-in-evidenza', {
+const inEvidenza = instance.getEnum('value-emphasis', {
   True: true,
   False: false,
 })

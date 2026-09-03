@@ -44,17 +44,17 @@ altezze**. E non e' un colore sbagliato ma un elemento **assente**, quindi nemme
 censimento sui fill lo vede. Il diff a blocchi lo registrerebbe appena: sono cerchi `#F4F8FF`
 su bianco.
 
-## La correzione — ed era gia' quasi tutta in piedi
+## La correzione — ed era gia' quasi tutta in footer
 
 `layout/page-shell` **ha gia**' il nodo `sfondo` (indice 0, `ABSOLUTE`, `STRETCH`/`MIN`, 6000
-alto) legato a un BOOLEAN **`mostra-sfondo`** con default `false`. Non c'era niente da
+alto) legato a un BOOLEAN **`show-bg`** con default `false`. Non c'era niente da
 costruire salvo una variante:
 
 - creata **`pattern=bottom-02`** in `.pattern/page-background` dai 4 cerchi di
   `bg-poste-bottom-02.svg`, con la convenzione gia' in uso: `x = 600 + (cx − 1150) − r`,
   vincoli `CENTER`/`MIN` (il file e' centrato sul viewport, quindi ogni bolla sta a `cx − 1150`
   dal centro e il vincolo la tiene giusta a ogni banda);
-- acceso `mostra-sfondo` su **56 frame** e scelta la variante per pagina.
+- acceso `show-bg` su **56 frame** e scelta la variante per pagina.
 
 ## Cancelli
 

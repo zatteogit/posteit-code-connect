@@ -61,7 +61,7 @@ I 53 tolti erano tutti `maxWidth` **frazionari senza ancora** — 305,66 · 314,
 429,33 — su TEXT che rendono 76, 180, 243 o 271: residuo di geometrie precedenti, inerti di
 oltre cento pixel, invisibili a ogni misura e pronti a mordere al primo cambio di larghezza.
 Il kit non dichiara `max-width` né su `.price-*` / `.level-*` (`core.css:11624-11700`,
-`:10954-10989`) né sulle voci del piede.
+`:10954-10989`) né sulle voci del footer.
 
 > **La guardia che ripristina è più utile della diagnosi che la precede.** Su
 > `campaign-slide` avevo la spiegazione giusta — le larghezze del kit sono **derivate**,
@@ -158,7 +158,7 @@ occupa tutta la colonna (709), e il cap a 590 lo tiene stretto. Togliendolo il t
 va a capo meno, e **24 nodi si muovono**.
 
 Quindi non è una pulizia di morsetti: è una correzione di **fedeltà a xs**, e
-`banner-campagna` è consumata da **otto pagine**, diverse delle quali chiuse. Va fatta dentro
+`banner-campaign` è consumata da **otto pagine**, diverse delle quali chiuse. Va fatta dentro
 il ciclo per schermata, dove il delta si verifica contro il kit banda per banda — non qui.
 
 ## Quarto giro: 253 → 166, e la differenza fra «residuo» e «modello» (27/08)
@@ -291,7 +291,7 @@ di testo, card **194**. Con due contatti: + `8` + `116` = 268, card **318**.
 > quindi `cards-default-call-02` era esatta e nessun confronto su di lei poteva vedere
 > niente. Il difetto compare **solo** sulla card a un contatto, dove i due 16 diventano
 > uno solo: `36+16+84 = 136` contro i 144 del kit. È la ragione per cui il `minHeight`
-> 144 sulla radice sembrava un valore corretto: teneva in piedi il caso in cui il modello
+> 144 sulla radice sembrava un valore corretto: teneva in footer il caso in cui il modello
 > sbagliava.
 
 ⚠ **E il gap 16 era un override d'istanza, non solo un valore della main.** Corretta la
@@ -321,7 +321,7 @@ varianti.
 | | che cosa dichiara | valori tipici | chi la usa |
 |---|---|---|---|
 | **A · banda del viewport** | la larghezza di schermo che la variante copre | `360..767 · 768..991 · 992..1199 · 1200..9999` | `abstract/*`, `hero-homepage`, `hero/intro`, `modal`, `footer*` |
-| **B · larghezza di colonna** | la cella di griglia in cui la variante sta | `336..743 · 348..720 · 458..940 · 558..1140` | `bg/*`, `picture/*`, `detailed/*`, `trendy/single`, `call/default`, `banner-campagna` |
+| **B · larghezza di colonna** | la cella di griglia in cui la variante sta | `336..743 · 348..720 · 458..940 · 558..1140` | `bg/*`, `picture/*`, `detailed/*`, `trendy/single`, `call/default`, `banner-campaign` |
 
 Il primo censimento confrontava ogni `minWidth` coi confini di banda del viewport e riportava
 «`sm`: minW 348 sotto la banda (768)» su **sette set**: falsi positivi per costruzione — stava
@@ -332,7 +332,7 @@ accusa un terzo della popolazione sta descrivendo il suo predicato, non il file.
 
 Camminati i 200 frame di pagina in quattro parti: **603 istanze vive** dei 32 set. Un morsetto
 morde quando la larghezza resa coincide col morsetto **e** il contenitore offrirebbe altro
-spazio (o meno, per il `min`). Risultato: **10 morsi, tutti di `carousel-servizi`**, e tutti
+spazio (o meno, per il `min`). Risultato: **10 morsi, tutti di `carousel-services`**, e tutti
 nel verso `min` — la pista è più larga del suo contenitore.
 
 Nove dei dieci sono **il modello giusto**: nel kit `.slick-list` è larga quanto la **scatola**
@@ -361,7 +361,7 @@ ragione per cui il difetto era sopravvissuto a tutti i cancelli.
   entrambe 992..1199): il morsetto non discrimina le due, quindi non è lui a decidere quale si
   usa. Da capire se le due varianti hanno ancora una ragione.
 - **Convenzione parziale**: `abstract/default-6col` (3 varianti su 4), `pill-showcase` (2 su
-  6), `banner-campagna` (6 su 8), `accordion/posteid-credentials` (2 su 4).
+  6), `banner-campaign` (6 su 8), `accordion/posteid-credentials` (2 su 4).
 - **`sizH` misto fra sorelle** su 6 set — `FILL` su alcune varianti e `FIXED` su altre dello
   stesso set. È l'incoerenza fra fratelli, il rilevatore che non chiede il kit.
 - **Nessuno dei quattro morde**, quindi sono voci di coerenza, non di resa.
@@ -407,14 +407,14 @@ Corretti i due casi in cui una sola variante divergeva dalla maggioranza delle s
 | set | variante | prima | dopo |
 |---|---|---|---|
 | `footer` | `pubblica, md` | `FIXED`, `992..null`, 1033 | `FILL`, `992..1199`, **1027** |
-| `carousel-servizi` | `xs` | `FIXED` | `FILL` (min=max già congelava) |
+| `carousel-services` | `xs` | `FIXED` | `FILL` (min=max già congelava) |
 
 Il footer `pubblica, md` era anche l'unico senza tetto mentre la gemella `privata, md` ha
 `992..1199`: allineato. Dopo, le due gemelle misurano 1027 entrambe.
 
 **Non toccati, e la ragione è il verso dell'errore.** `abstract/registrazione-prelogin`
 (2 FILL / 2 FIXED), `abstract/logo-Postepay+text` (xs `HUG`, tre `FIXED`) e
-`progress-livello-profilo` (1 / 1) non hanno una maggioranza, e la famiglia `abstract/*` è
+`progress-profile-level` (1 / 1) non hanno una maggioranza, e la famiglia `abstract/*` è
 `FIXED` quasi ovunque: uniformarli vorrebbe dire portare `FILL` → `FIXED`, cioè **congelare**,
 che è il verso che in questo file produce gli alibi. Restano dichiarati.
 
@@ -425,7 +425,7 @@ che è il verso che in questo file produce gli alibi. Restano dichiarati.
 ## La convenzione NON viene completata, e questa è la conclusione
 
 Quattro set hanno la convenzione a metà (`abstract/default-6col` 3/4, `pill-showcase` 2/6,
-`banner-campagna` 6/8, `accordion/posteid-credentials` 2/4). **Non sono stati completati.**
+`banner-campaign` 6/8, `accordion/posteid-credentials` 2/4). **Non sono stati completati.**
 
 La misura dice perché: su **603 istanze vive** il morsetto di radice ha morso **10 volte**, e
 nove erano un fatto del kit da portare (lo sbordo della pista del carosello). Altrove è
@@ -435,4 +435,4 @@ che non ce l'hanno e funzionano, di più.
 
 Resta invece **utile il rilevatore**: due sorelle che dichiarano lo stesso intervallo, o una
 sola che diverge nel sizing, sono incoerenze che si leggono senza il kit — ed è così che sono
-usciti i 200px di `carousel-servizi` e le tre finestre di `hero-homepage`.
+usciti i 200px di `carousel-services` e le tre finestre di `hero-homepage`.

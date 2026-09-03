@@ -124,7 +124,7 @@ Su tutte le regioni in testa al diff delle quattro bande lo scostamento minimizz
 **scala di grigi** di Figma. Le due sole regioni con un contenuto diverso sono voci aperte
 note e non di questa schermata:
 
-- **il marchio del piede a xs** (117 di inchiostro contro i 124 del kit, su tutte e 50 le
+- **il marchio del footer a xs** (117 di inchiostro contro i 124 del kit, su tutte e 50 le
   pagine, aperta dal 21/08);
 - il badge **«Crescere sostenibili»**, grigio **deliberato** (decisione dell'utente, 26/08).
 

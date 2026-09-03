@@ -41,7 +41,7 @@ Stato di partenza (l'undo): [`stato-partenza.tsv`](stato-partenza.tsv).
   `home` 390×518,62 · 348×525,54 · 458×545,69 · 558×620 contro i
   518,61 · 525,53 · 545,69 · 620 del kit. È l'**alibi perfetto** già pagato tre
   volte in questo progetto (blocco 2 di `landing`, la riga di `card-picture`, il
-  piede di `milano-cortina`), stavolta in forma pura: il contenitore non è
+  footer di `milano-cortina`), stavolta in forma pura: il contenitore non è
   congelato al totale giusto, *è* il totale giusto e basta.
 - **Il censimento dei gusci vuoti del 26/08** (che aveva chiuso la classe a zero)
   ha come predicato «FRAME visibile, 0 figli, **senza fill**, senza stroke,

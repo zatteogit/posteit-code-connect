@@ -320,7 +320,7 @@ classe non ce l'ha, sfuma davvero (`::after` 40×35, gradiente 90°, spento a xs
 
 ### Il numero: 16 volte lo stesso `paddingTop`
 
-Tutto il delta stava nel piede delle card. Il `button-group` aveva `paddingTop: 16` dove il
+Tutto il delta stava nel footer delle card. Il `button-group` aveva `paddingTop: 16` dove il
 kit dà **8**: `.panel-footer > .btn-container.clearfix` **non porta nessuna utility `mt-*`**,
 quindi l'unico contributo è il `margin-top: 8` del `.btn` (`core.css:9118`). Applicato ai 16
 gruppi (4 card × 4 bande): −80 sulla base, e nessun'altra pagina si è mossa.
@@ -407,7 +407,7 @@ padding `2/55,5/2/20` e `::after` 24 a `right: 20` identici.
 
 ### Residui dichiarati
 
-Il **logo «Crescere sostenibili» del piede** è il rettangolo grigio **voluto** (censura del
+Il **logo «Crescere sostenibili» del footer** è il rettangolo grigio **voluto** (censura del
 marchio deprecato, decisione dell'utente del 26/08): è la regione più grossa del diff a tutte
 e quattro le bande e non va colmata. Tutto il resto è antialiasing di testo e il pavimento
 noto dell'arrotondamento delle scatole dei TEXT (chip 174 contro 173,42, 234,5 contro 233,75).

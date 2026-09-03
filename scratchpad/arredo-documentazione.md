@@ -26,10 +26,10 @@ non solo la somma, ma l'FNV di ogni parte (`ccec9be` · `a7a84647` · `1fca469c`
 `bbd1dd61`), totale **555 630,4052**. `ok: true`, zero stantie, zero sbordi.
 
 > **Il tetto di profondità di una camminata è un filtro che non si dichiara — terza volta.**
-> Il primo tentativo cercava `testata` con `d <= 3` e ha risposto `testateTrovate: 0` su
+> Il primo tentativo cercava `header` con `d <= 3` e ha risposto `testateTrovate: 0` su
 > tutte e quattro le page: non un errore, un **no-op** che si legge come «non c'è niente da
-> fare». Le testate stanno a profondità **5** (page > SECTION > container > `blocco` >
-> `Frame 1` > `testata`) e **6** su un cartiglio di Section. Si cammina senza tetto e ci si
+> fare». Le header stanno a profondità **5** (page > SECTION > container > `blocco` >
+> `Frame 1` > `header`) e **6** su un cartiglio di Section. Si cammina senza tetto e ci si
 > ferma sul **tipo** (`INSTANCE`), che è il confine vero.
 
 ## Unificato (27/08, direttiva «uniformiamo come possibile»)
@@ -104,7 +104,7 @@ preso il proprio, e i due cartigli di Section col padding a zero sono andati a 0
 ### 4. I 13 blocchi della generazione vecchia di Section, ricostruiti
 
 Avevano il titolo come TEXT nudo Semi Bold 24 `#000000` e nessun cartiglio. Ricostruiti
-con la ricetta letta da un cartiglio esistente (`testata` pad 16/24 gap 12 → `pill` pad
+con la ricetta letta da un cartiglio esistente (`header` pad 16/24 gap 12 → `pill` pad
 5/12 r999 + titolo; `filo` h1 STRETCH; `corpo` pad 24).
 
 L'etichetta non è stata indovinata: **l'invariante «l'etichetta della pill è derivabile dal

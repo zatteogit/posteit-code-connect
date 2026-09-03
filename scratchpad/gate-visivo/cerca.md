@@ -4,7 +4,7 @@ Confronto kit ⇄ Figma sulle pagine `cerca`, `cerca-mappa`, `cerca-mappa-risult
 `cerca-risultati`, `cerca-risultati-luoghi`, `cerca-spedizioni` (bande xs/sm/md/lg).
 62 riquadri esaminati, tutti quelli elencati in `cerca.lista`.
 
-## Testata e piede
+## Header e footer
 
 Header (menu, ricerca, area personale, TG Poste, breadcrumb ambiti) e footer
 (colonne di link, accordion mobile, social) coincidono su tutte le bande e su
@@ -82,7 +82,7 @@ corretta su tutte le bande.
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
-| ASSET | xs/sm/md/lg | illustrazione di stato spedizione (5 stati) | illustrazione dedicata per stato (corriere a piedi, furgone, persona al calendario, telefono con spunta, persona con fumetto) | stessa icona segnaposto ⊗ generica per tutti e 5 gli stati |
+| ASSET | xs/sm/md/lg | illustrazione di stato spedizione (5 stati) | illustrazione dedicata per stato (corriere a footer, furgone, persona al calendario, telefono con spunta, persona con fumetto) | stessa icona segnaposto ⊗ generica per tutti e 5 gli stati |
 | STILE/STRUTTURA | xs/sm/md/lg | barra di avanzamento stato | blu, riempimento proporzionale allo stato (poco per "Presa in carico", pieno per "Consegnata"/"Restituita al mittente") | gialla, riempimento uguale e parziale (~15-20%) su tutti gli stati, nessuna proporzionalità visibile |
 | ASSET/CONTENUTO | xs/sm/md/lg | card "Hai bisogno di assistenza?" (3 card) | icona diversa per card (telefono viola, matita arancio, pin azzurro) e titolo reale ("Lorem", "Scrivi", "Vieni in Poste") | stessa icona (telefono viola) su tutte e tre, titolo "Card simple icon" su tutte (vedi tabella comune) |
 | STRUTTURA | xs/sm/md/lg | "Aiutaci a migliorare" | variante sondaggio | variante login "Risparmia tempo!" (vedi tabella comune) |

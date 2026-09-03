@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=16317-4312
 // source=kit_posteit_current/pages/posteit-area/private/myposte/index.shtml
-// component=carousel-servizi-item
+// component=carousel-services-item
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -36,7 +36,7 @@ const instance = figma.selectedInstance
 //    un background: i due modelli non coincidono. Va deciso da che parte
 //    allineare.
 // 4) ✅ CHIUSA (27/08). Il nome conteneva i breakpoint —
-//    `.carousel-servizio/sm-xs` diceva dove si usa, non com'è fatto, ed era
+//    `.carousel-serviceso/sm-xs` diceva dove si usa, non com'è fatto, ed era
 //    per di più impreciso: nel kit la stessa voce è usata a tutti i breakpoint e
 //    cambia solo quante ne stanno in fila (`slidesToShow` 8 / 6 / 3.5,
 //    poste-it.js righe 321-342). Il suffisso è stato tolto dal set.
@@ -59,6 +59,6 @@ const classes = ['keybtn', sizeClass, stateClass].filter(Boolean).join(' ')
 
 export default {
   example: figma.code`<p><a class="${classes}" href="#" title="Nome del servizio"><span class="keybtn-wrap" style="background-image: url('/assets-da/core/img/ico/ico-generic-sim@2x.png')">Nome del servizio</span></a></p>`,
-  id: 'atom-carousel-servizio-sm-xs',
+  id: 'atom-carousel-serviceso-sm-xs',
   metadata: { nestable: true },
 }

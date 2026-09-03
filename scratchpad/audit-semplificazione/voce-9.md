@@ -37,7 +37,7 @@ Esito:
 
 Eseguito sul caso vero: padding e morsetti **ri-legati** alle stesse variabili, la
 griglia portata coi propri `boundVariables` dentro, il container cancellato. Verificato
-in chiamata pulita su un campione di consumatori: righe, `banner-campagna`,
+in chiamata pulita su un campione di consumatori: righe, `banner-campaign`,
 `col-structure`, `content-heading` — tutto al suo posto, con le larghezze giuste per
 banda (414 · 964 · 1164) e padding 12/12.
 

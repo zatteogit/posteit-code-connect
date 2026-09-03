@@ -7,13 +7,13 @@ contro Figma 7992–11324px a seconda della banda), quindi oltre il primo riquad
 contenuti non sono più alla stessa quota — i confronti sotto sono fatti "a blocco",
 non "a pixel".
 
-## Testata e piede
+## Header e footer
 
 Corretti su tutte le pagine e bande esaminate. Header (Privati/Business/Premium/Chi
 siamo, logo TG Poste, Assistenza, Area personale, menu hamburger, ricerca) e footer
 (colonne L'azienda/Area personale/Canali/Accessibilità/Altri siti a md-lg, accordion
 a xs-sm, riga copyright/Preferenze Cookie) combaciano in struttura, ordine e testo fra
-kit e Figma a ogni banda. Nessun difetto di testata/piede da segnalare.
+kit e Figma a ogni banda. Nessun difetto di header/footer da segnalare.
 
 ## Pagina Brand
 

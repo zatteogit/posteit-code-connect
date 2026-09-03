@@ -27,7 +27,7 @@ Le sezioni di libreria hanno la forma:
 FRAME «<Sezione>»              padding 70/40/40/40
   _Status · Divider · Title
   FRAME «blocco — <TIER> · <nome>»   fill = colore del tier
-    Frame 1 → testata: pill (COMPONENTE / BUILDING BLOCK / ATOM) + titolo + filo
+    Frame 1 → header: pill (COMPONENTE / BUILDING BLOCK / ATOM) + titolo + filo
     Frame 2 → corpo (H, gap 24)
       col  ← IL CAMPIONE          nessun fondo, clipsContent: true
       col  ← la descrizione       FIXED 380
@@ -182,7 +182,7 @@ sezione Drilldown alle 07:37.
 > due popolazioni con due destini diversi.** Quelli di prima si **verificano**
 > contro lo stato attuale; solo quello di dopo e' un giudizio sul lavoro. Qui la
 > verifica ha chiuso 35 voci in una riga — **210 blocchi su 210 hanno il
-> vassoio** — e ha lasciato in piedi una domanda sola. Senza la partizione
+> vassoio** — e ha lasciato in footer una domanda sola. Senza la partizione
 > temporale sarebbero stati 73 lavori.
 
 ### Il fondo: il vassoio non e' bianco, e' la pagina

@@ -94,11 +94,11 @@ bisogno del giro `FIXED → resize → FILL`, e ora misurano 465 · 685 · 691.
 > poi si sblocca. *Quando una scrittura non attecchisce, cerca il vincolo prima di cercare
 > il bug.*
 
-**2 · Il piede era largo 1199 in un frame da 1334.** Un `maxWidth: 1199` (più un `minWidth`
+**2 · Il footer era largo 1199 in un frame da 1334.** Un `maxWidth: 1199` (più un `minWidth`
 992) sull'istanza del `Footer`, che i fratelli non hanno. Censito su tutti e 200 i frame.
 
 > **Falso positivo evitato di nuovo, e per la stessa ragione di prima.** Il censimento
-> diceva «49 frame `lg` usano la variante `breakpoint=md`». Il set del piede ha **tre bande**
+> diceva «49 frame `lg` usano la variante `breakpoint=md`». Il set del footer ha **tre bande**
 > — `xs · sm · md` — quindi `md` *è* «md e oltre»: è la cascata, non un difetto. Il difetto
 > vero era **uno solo**, ed era un tetto d'istanza.
 
@@ -236,12 +236,12 @@ Dopo: **`dy=0` su tutte e quattro le bande** in ogni sonda lungo la pagina, e xs
 
 Kit: **1 `<img>` e 3 blocchi `main > .content` costanti** alle quattro bande. Figma: **0
 immagini e 5 blocchi costanti**. Le due popolazioni non sono confrontabili in assoluto (la
-sola immagine del kit è il marchio «Crescere sostenibili» del piede, che in Figma è il
+sola immagine del kit è il marchio «Crescere sostenibili» del footer, che in Figma è il
 rettangolo grigio **deliberato**); a contare è che nessuno dei due varii, e nessuno dei due
 varia.
 
 ### Residui dichiarati
 
 Il diff residuo è antialiasing su una pagina stretta e densa di testo: tutte le regioni in
-testa minimizzano a `dx/dy` fra −1 e +1 con diff 6÷13, tranne quella del marchio del piede,
+testa minimizzano a `dx/dy` fra −1 e +1 con diff 6÷13, tranne quella del marchio del footer,
 dove nessuno scostamento aiuta — ed è il grigio deliberato.

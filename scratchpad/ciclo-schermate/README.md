@@ -80,9 +80,9 @@ e sembrava bastasse. **Non basta**: a decidere se rimandare il caricamento è il
 leggendo l'**attributo** `loading` del markup, non la proprietà JS. Ridefinire la proprietà
 fa solo mentire chi la interroga — compresa la sonda che «verifica» che sia eager.
 
-La prova è una coppia di pagine con lo **stesso identico include di piede**: su `form-02`
+La prova è una coppia di pagine con lo **stesso identico include di footer**: su `form-02`
 (alta 1161) il logo «Crescere sostenibili» rientra nella soglia di Chromium e carica, e il
-piede misura **265**; su `form-01` (alta 2598) non carica, rende **0×0**, e il piede misura
+footer misura **265**; su `form-01` (alta 2598) non carica, rende **0×0**, e il footer misura
 **240**. Le altezze del kit erano corte di 25px **su tutte le pagine alte**, e gli scatti
 avevano un buco al posto del logo.
 

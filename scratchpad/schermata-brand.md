@@ -63,7 +63,7 @@ Modellata come contenuto di pagina — riga `HORIZONTAL` con `paddingTop 20` (16
 `.row-space` + 4 di margine della voce), `paddingBottom 4`, gap 24, tre celle
 113,98 × 144, icona 64×64 `ABSOLUTE` in alto al centro dentro il wrap.
 
-> **Non si è riusato `.atom/carousel-servizio/sm-xs`, e la ragione è la scatola.** Quella
+> **Non si è riusato `.atom/carousel-serviceso/sm-xs`, e la ragione è la scatola.** Quella
 > famiglia ha per ancora `.keybtn.keybtn-large`: pallino 80, padding 8, gap 12 — con
 > un'etichetta a una riga renderebbe 128, non 144, e l'icona sarebbe più grande di 16.
 > **Voce aperta**: alla famiglia manca l'asse `size` (il kit ha `default` 64, `large` 80,
@@ -219,7 +219,7 @@ E le larghezze: i tre blocchi `col-md-10 col-md-push-1` avevano lo scostamento a
    `Card/picture/stretch` non le ha toccate: rendono il numero giusto con dentro il
    contenuto sbagliato. Da sbloccare misurando, in un giro suo — `home` è chiusa a Σ 0 e
    non si tocca al buio.
-3. **`.atom/carousel-servizio/sm-xs`**: manca l'asse `size` (64 · 80 · 108) e l'etichetta
+3. **`.atom/carousel-serviceso/sm-xs`**: manca l'asse `size` (64 · 80 · 108) e l'etichetta
    indossa lo stile dei bottoni (14/30 invece di 14/20). 35 istanze, su schermate chiuse.
 4. **Debito di property**: `pill-showcase` ha ora **sei** property `Corpo`, una per
    variante — è il costo noto di `createSlot()`, che genera un id nuovo a ogni chiamata.

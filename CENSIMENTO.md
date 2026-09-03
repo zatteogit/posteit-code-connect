@@ -24,7 +24,7 @@ Due inventari indipendenti, entrambi in sola lettura, poi un join meccanico
 
 1. **classe del kit citata nella `description` Figma** — è la convenzione che il
    progetto segue da giorni ed è il legame più affidabile: `campaign-alfa` ↔
-   `banner-campagna` non si aggancerebbe mai per somiglianza di nome. **70 abbinamenti**
+   `banner-campaign` non si aggancerebbe mai per somiglianza di nome. **70 abbinamenti**
 2. nome Figma normalizzato **uguale** a una classe — 14
 3. **contenimento** fra nome e classe — 29 (i più fragili, da rileggere a mano)
 
@@ -46,7 +46,7 @@ sono nominati esplicitamente nello showcase.
 | «Cosa ti serve per richiedere Postepay Digital» | `cosa-ti-serve` | candidata da togliere |
 
 Piu' «Pills Showcase - Vetrina (Left/Right)» per `pill-showcase` e «Banner di campagna
-(Left, Carousel)» per `banner-campagna`.
+(Left, Carousel)» per `banner-campaign`.
 
 > **Un componente nominato nello showcase e' ancorato, anche senza una classe CSS
 > dedicata.** Lo showcase e' la dichiarazione che il kit fa di se': cercarvi il nome
@@ -338,7 +338,7 @@ altrove: *un fatto vero che non sta nel campo giusto è un fatto che il sistema 
     | padding senza `.icon-round` | 6/10 | **6/6** |
     | spazio bianco fra i due `<span>` | assorbito dal flex | **~4px veri** |
 
-    Quindi la lente della testata pubblica esce **47,98 × 47** invece di 44×44 (il markup ha un
+    Quindi la lente dell'header pubblica esce **47,98 × 47** invece di 44×44 (il markup ha un
     a capo fra `</span>` e `<span class="obj-label">`), e il «Chiudi» della barra app esce
     **36 × 47** invece di 44×44 — 36 e non 40 perché lì i due span sono scritti attaccati. Due
     bottoni della stessa barra, con le stesse classi, larghi 44 e 36. In Figma è modellata la
@@ -378,7 +378,7 @@ documentazione**. Le 88 «senza riscontro» si spiegano quasi tutte così:
 | con descrizione, zero istanze | 14 |
 
 **54 su 88 non hanno proprio una descrizione.** Il join non le trova perché non c'è
-niente da leggere, non perché il kit non le contenga: `banner-campagna` **è**
+niente da leggere, non perché il kit non le contenga: `banner-campaign` **è**
 `campaign-alfa`, `hero-homepage` **è** `#content-abstract-hero`, `Table/Default` **è**
 `.table`, `Embed/Video` **è** `embed-responsive`. Tutte e quattro risultano «senza
 riscontro» solo perché nessuno l'ha scritto.
@@ -583,7 +583,7 @@ citavano correttamente (`.toggles/.lever` core.css:5953-6055, `.breadcrumb` :889
 > (la prima: il confronto nome-variante prendeva il *primo token* di `breakpoint=md-lg`).
 > Entrambe le volte l'artefatto somigliava a un risultato. Il segnale affidabile per una
 > classe non è la sua **forma** ma il suo **contesto** — il punto iniziale o
-> `class="…"` — e una regola che filtra i candidati per forma va mutation-testata prima
+> `class="…"` — e una regola che filtra i candidati per forma va mutation-header prima
 > di crederle. Regex corretta e documentata in `join.py` e `riconta.py`.
 
 

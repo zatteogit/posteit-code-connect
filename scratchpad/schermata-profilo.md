@@ -10,7 +10,7 @@ fascia decide la distanza dal kit (`classifica.py --form`).
 
 ## 1. La scomposizione ha nominato il difetto in due misure
 
-Il delta di pagina (−33 / −97 / −56 / −56) è **tutto in `main`**: testata e piede
+Il delta di pagina (−33 / −97 / −56 / −56) è **tutto in `main`**: header e footer
 combaciano al pixel (footer 265 · 177 · 177 · 177 su entrambi i lati). Dentro `main`,
 dei quattro blocchi **tre sono a delta zero** e uno li porta tutti:
 
@@ -182,7 +182,7 @@ decorativi»: era in un'altra. *Una ricerca in catalogo va fatta su tutta la pag
 ### 6.3 L'anello: la famiglia giusta non era quella che c'era
 
 Il nodo portava un'istanza di **`progress-bar-circle`**, la cui descrizione dichiara l'ancora:
-`.icon-circle-progress` della **testata** (`core.css:8352-8388`, disco bianco 32, anello
+`.icon-circle-progress` della **header** (`core.css:8352-8388`, disco bianco 32, anello
 `#0047BB` da 0 a 270°). Qui il kit ha un **SVG inline 50×50** (`profilo.shtml:96-124`) con due
 `<path>` a gradiente su `currentColor #3f51b5` che coprono il cerchio **intero**, e la cifra in
 **nero bold 14**. Due ancore diverse, due oggetti.

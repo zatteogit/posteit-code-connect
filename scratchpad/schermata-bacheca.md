@@ -331,7 +331,7 @@ sulle 8 istanze**, e le 196 altezze identiche alla cifra (**545.120,5101** prima
 
 ### L'iniziale del bollino utente: `A` dove il kit dice `P` (19/08)
 
-Trovata affiancando la testata a scala 1, e vale per **tutte** le pagine con header loggato. Il
+Trovata affiancando l'header a scala 1, e vale per **tutte** le pagine con header loggato. Il
 kit scrive la lettera a mano in due include — `header-content-fedbar-logged.html:81` e
 `navbar-content-default-logged.html:61`, `<span class="fw-semibold" aria-hidden="true">P</span>`
 — perché l'utente di prova è «Pierferdinando». In Figma era `A`, autorata in **un punto solo**

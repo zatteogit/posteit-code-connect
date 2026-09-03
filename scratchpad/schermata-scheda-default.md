@@ -189,7 +189,7 @@ quindi niente frecce e niente puntini. Corretto: `false` sui due, `true` sul ter
 33 come `paddingBottom` della colonna.
 
 ⚠ **Aperta, misurata**: i tre blocchi campagna restano a **+4,01 a xs**. Il portatore è il
-`paddingBottom: 4` del nodo `panel` sulla main di `banner-campagna` — il
+`paddingBottom: 4` del nodo `panel` sulla main di `banner-campaign` — il
 `margin-bottom: 4` di `.slick-list`, che nel kit esiste **solo dove slick è
 inizializzato** e da sm se lo mangia il `max-height: 362`. Il carrier giusto è un nodo
 gated da `has carousel` sulla variante xs della main, ma la main è condivisa da 8 pagine
@@ -311,8 +311,8 @@ mangia esattamente quello dell'ultima riga di celle. Soglia di wrap per banda �
 sm e 4 a md è vuoto.
 
 > **Il totale giusto va scomposto anche quando torna.** A xs la card è uscita 383 come il
-> kit *senza* che io toccassi il piede, e la tentazione era fermarsi lì. Scomposta:
-> 38 · 56 · 60 contro 30+8 · 56 · 60 del kit — combacia parte per parte, e i 60 del piede a
+> kit *senza* che io toccassi il footer, e la tentazione era fermarsi lì. Scomposta:
+> 38 · 56 · 60 contro 30+8 · 56 · 60 del kit — combacia parte per parte, e i 60 del footer a
 > xs vengono da `component/button/group/margin` (8 a xs, 0 da sm) che il componente porta
 > già. Se non avessi guardato, avrei archiviato come «giusto» un numero che poteva essere
 > giusto per compensazione.
@@ -512,7 +512,7 @@ bottone spento.
 **Residuo dichiarato**: **−2 a sm · md · lg** e **+6 a xs** sulla card (`content` 638/622/710/638
 contro 632/624/712/640), più i **+4,01 ×2** dei due blocchi campagna a xs — che sono il
 `margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
-`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+`banner-campaign`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
 quelle.
 
 ⚠ **`a02` non si è mossa di un pixel** pur condividendo `cards-comparison-01`: le sue card sono
@@ -524,7 +524,7 @@ cosa è già condiviso.
 
 **Σ 20 → 12** (`+6 / −2 / −2 / −2`). I `+4,01 ×2` che il §16 lasciava aperti — «il
 `margin-bottom: 4` della `.slick-list` di ogni carosello, portato dal nodo `panel` della main
-`banner-campagna`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
+`banner-campaign`, condivisa con `landing` e `premium` (chiuse): va corretto misurando anche
 quelle» — sono chiusi, e le due gemelle sono andate a **Σ 0** invece di muoversi in male.
 Misura e correzione in [`schermata-landing.md`](schermata-landing.md), sezione del 20/08.
 
@@ -698,7 +698,7 @@ mentire erano le **16 istanze**, che portavano un `fills` sovrascritto e **legat
 |---|---|---|---|
 | lg | `y 3672..4143` | 2360 | il `<p>` della seconda showcase: picco sceso da 239 a **100,8** dopo link e grassetto — resta da capire se è andata a capo diversa o solo antialiasing |
 | lg | `y 5720..5783` · `7736..7783` · `9600..9751` | 599 · 497 · 467 | i `.btn-container` (picco 167-169): scostamento piccolo e costante, da misurare per colonne d'inchiostro |
-| lg | `y 368..503` | 454 | la testata dell'abstract |
+| lg | `y 368..503` | 454 | l'header dell'abstract |
 | xs | `y 5192..5471` · `4576..4839` | 575 · 418 | le due `pill-showcase` a xs |
 
 ## §20 — l'allineamento dei bottoni, e il bordo che nessuno aveva cablato (20/08)
@@ -1188,7 +1188,7 @@ giudice: l'inchiostro dell'illustrazione sulla pagina è ora `x 131..275, y 1003
 
 ## Il marchio del footer, più piccolo del kit su tutte e 50 le pagine
 
-Il diff a regioni a **sm** ha messo in cima una regione con `picco 150` sul piede: il marchio
+Il diff a regioni a **sm** ha messo in cima una regione con `picco 150` sul footer: il marchio
 `Posteitaliane`. Misurato l'inchiostro sui due PNG, `x 26..149` nel kit (**124 × 16**) e
 `x 24..140` in Figma (**117 × 15**) — il 5,4 % più piccolo, e 2px più a sinistra.
 
@@ -1218,7 +1218,7 @@ due strade e fallite entrambe:
   `pubblica xs` e il cui `wrap-logo` sull'istanza resta `HUG` mentre sulla main è `FIXED`).
 
 Ripristinate a `118,4 × 16`, Σ torna alla cifra. **Voce aperta con la misura**: a xs il marchio del
-piede è 117 dove il kit dà 124, su tutte le 50 pagine.
+footer è 117 dove il kit dà 124, su tutte le 50 pagine.
 
 > **Il fattore di scala giusto non è quello che fa combaciare le scatole.** Il kit misura
 > l'inchiostro (il PNG ha un margine trasparente), la library misura la scatola (il vettore ha
@@ -1264,7 +1264,7 @@ Residui dichiarati, tutti misurati:
    contenuto.
 2. **±2px sui paragrafi centrati** della pillola showcase: a scatola identica, Figma e Chromium
    centrano una riga in punti che distano fino a 2px, e lo scostamento **cambia riga per riga**.
-3. **Il marchio del piede a xs**, 117 contro 124 (v. sopra: la correzione non propaga, ed è una
+3. **Il marchio del footer a xs**, 117 contro 124 (v. sopra: la correzione non propaga, ed è una
    voce di sistema, non di questa schermata).
 4. **La foto della pillola showcase a md**, che differisce di ~2px nel crop interno a scatola
    uguale (regione larga e tenue, `picco 44`).
@@ -1293,7 +1293,7 @@ tutte sul quadratino `.icon.icon-small-square` di `box-message/default/small`.
 > a 20 e chiude il difetto senza toccare l'icona. Il rapporto giusto è la prova che la libreria
 > ha il glifo giusto: a sbagliare era solo la misura in cui era stato messo.
 
-⚠ **E il glifo ha richiesto la stessa leva del marchio del piede**: un `resize()` sull'istanza
+⚠ **E il glifo ha richiesto la stessa leva del marchio del footer**: un `resize()` sull'istanza
 dell'icona ha spostato la **scatola** e non la **vernice** — l'inchiostro è rimasto 16, in alto a
 sinistra invece che centrato. Ha funzionato dare l'**auto-layout** al quadratino (`HORIZONTAL`,
 `CENTER`/`CENTER`, padding 4, 32×32 fisso) con l'icona a `FILL`, cioè far calcolare la misura al
@@ -1389,7 +1389,7 @@ pin**, ed è il thread `ul` chiuso poche ore prima.
    che `core.css:12744` dà al `.btn-container` solo lì) e `16/0` da sm.
 3. **`card-bg-stretch`**: il `gap` del wrap contava **due volte** il `margin-bottom: 8`
    dell'heading — 16 e 32 dove il kit dà il solo `mt-2`/`mt-sm-4` (8 e 24).
-4. **Il `Corpo` della stessa card**: gap **8 → 16** e piede **52 → 44** (a xs 44 + gli 8 del
+4. **Il `Corpo` della stessa card**: gap **8 → 16** e footer **52 → 44** (a xs 44 + gli 8 del
    margin-bottom).
 5. **Le 30 CTA delle card comparison** (11 su `scheda-default`, 4 su `a02`, × md e lg):
    portavano il **contenuto di default dello slot** — icona `019a-plus-m` ed etichetta
@@ -1429,7 +1429,7 @@ stanno accanto (larghezza 522 a sm), mentre la quarta scorre **sotto**, a tutta 
 > **Un difetto con il totale giusto e la distribuzione sbagliata sopravvive a ogni cancello
 > numerico, e qui se ne sono trovati QUATTRO in fila.** `8/8` invece di `16/0` (il bottone 8px
 > più in alto, gruppo 52 in entrambi); il gap che conta due volte gli 8 (distacco 40 invece di
-> 32, card `FILL` quindi invariata); il `Corpo` con gap 8 e piede 52 invece di 16 e 44 (146 in
+> 32, card `FILL` quindi invariata); il `Corpo` con gap 8 e footer 52 invece di 16 e 44 (146 in
 > entrambi); il `paddingBottom` di coda che compensava. La misura che li nomina non è
 > l'altezza del contenitore: è la **scomposizione contro il kit voce per voce**.
 
@@ -1476,7 +1476,7 @@ stanno accanto (larghezza 522 a sm), mentre la quarta scorre **sotto**, a tutta 
 
 ### Che cosa resta acceso, e perché
 
-**Il marchio del piede a xs è 117 contro i 124 del kit** — misurato sull'inchiostro blu
+**Il marchio del footer a xs è 117 contro i 124 del kit** — misurato sull'inchiostro blu
 (kit 145..268, Figma 148..264), mentre le icone social coincidono alla cifra (106..307 in
 entrambi). È la voce già aperta e argomentata il 21/08: le due varianti col wrap fluido non
 si lasciano correggere (`resize()` propaga la scatola e non la vernice; un box fisso

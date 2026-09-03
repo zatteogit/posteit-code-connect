@@ -218,7 +218,7 @@ l'immagine editoriale è contenuto di pagina**. Censimento delle 29 famiglie in
 > **13 famiglie verdi (30 riempimenti)**, **4 bloccate (37)**, `hero-homepage` già chiusa.
 
 **Convertibili ora**, con la copertura al 100 %: `.building-blocks/media/picture/image` (3
-riempimenti), `banner-campagna` (6), `Card/reactive/default` (3), `Card/comparison/default` (1),
+riempimenti), `banner-campaign` (6), `Card/reactive/default` (3), `Card/comparison/default` (1),
 `.building-blocks/media/detailed/image/vertical` (3), `.../trendy/background` (3),
 `.../trendy/subject` (1), `.../detailed/image/wide` (1), `Footer-MiCo` (3). E senza alcun
 fissaggio, perché nessuna pagina le consuma: `Card/call/default` (2, **è già** un segnaposto),
@@ -324,7 +324,7 @@ Non sono aneddoti: ciascuno ha prodotto una diagnosi sbagliata già scritta e po
    pagina, quindi non ne nomina nessuno. Serve a decidere **dove** misurare. Il verdetto lo dà
    lo screenshot affiancato a scala 1.
 2. **Due misure che concordano non si validano a vicenda se condividono la sonda** — né se
-   condividono il **protocollo**. Il piede di ogni pagina è stato misurato 25px corto per giorni,
+   condividono il **protocollo**. Il footer di ogni pagina è stato misurato 25px corto per giorni,
    e su quel numero erano state costruite due diagnosi «indipendenti».
 3. **Una verifica che confronta la quantità che il metodo conserva non può fallire, quindi non è
    una verifica.** Controllare `n[prop] === atteso` dopo un legame a un token che vale lo stesso

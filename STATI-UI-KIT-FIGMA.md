@@ -143,7 +143,7 @@ Non è stato trovato un componente tooltip mappato nel kit Figma/Code Connect.
 
 | Componente Figma | Varianti/stati presenti | Prototype presente | Valutazione |
 |---|---|---|---|
-| `.atom/carousel-servizio/sm-xs` | `enabled`, `hover`; `Focus Ring` | Hover | ✅ Per lo stato puntatore |
+| `.atom/carousel-serviceso/sm-xs` | `enabled`, `hover`; `Focus Ring` | Hover | ✅ Per lo stato puntatore |
 | `.atoms/carousel-b-item` | `default`, `hover`, `active` | Hover | ◐ Il cambio slide/current resta esterno |
 | `.atoms/carousel-arrows` | `next`, `both`, `previous` | Nessuno | ◐ Disponibilità direzionale presente, ma non collegata al carousel |
 | `.atoms/carousel-arrow` | `enabled`, `hover`, `disabled`; `Focus Ring` | Hover | ◐ Manca click/cambio slide |

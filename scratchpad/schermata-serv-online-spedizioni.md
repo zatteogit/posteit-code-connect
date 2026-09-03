@@ -178,7 +178,7 @@ In Figma l'istanza era `position=left` su tutte e quattro le bande. Portata a `r
 lg **15,32 % → 6,33 %**, e le **200 altezze non si sono mosse di un centesimo**.
 
 > **La prova controllata è costata una chiamata e ha smentito il rischio che stavo per
-> pagare.** `banner-campagna` ha una property SLOT `Slide` **per variante** (otto), e la
+> pagare.** `banner-campaign` ha una property SLOT `Slide` **per variante** (otto), e la
 > regola già scritta dice che `setProperties` su una variante con una property SLOT diversa
 > **svuota lo slot**. Qui non è successo: lo slot è sopravvissuto col contenuto intatto, e
 > la `campaign-slide` dentro ha seguito il `position` da sola. *Un limite documentato va
@@ -193,7 +193,7 @@ altezze 555.936,8827 → **555.744,8827**, cioè **−192 esatti** = il Σ di qu
 ## Residui dichiarati
 
 - **+0,02 a xs**: float.
-- **Il marchio del piede** è il grigio dichiarato.
+- **Il marchio del footer** è il grigio dichiarato.
 - **La fotografia dell'hero a xs** accende 218 blocchi con picco 42: **non è un crop
   diverso** — il cerchio combacia entro 1px su quattro righe e la maglietta gialla è alla
   stessa `x` (213..243 su entrambi). È la ri-codifica del raster.

@@ -99,7 +99,7 @@ settimo livello (2 a lg, 2 a md, 2 a sm, 3 a xs).
 
 E su tutti e nove **`absoluteRenderBounds` coincide con `absoluteBoundingBox`**,
 zero eccesso in larghezza e in altezza: il discendente e' trattenuto da un
-ritaglio **interno** che la guardia ha correttamente lasciato in piedi
+ritaglio **interno** che la guardia ha correttamente lasciato in footer
 (`box-editable-area` di `approfondimento`, `ul list-file` di `documentale`). Il
 decimo caso — `cards-payment-03 · kit SVG` su `carte — xs` — ha
 `absoluteRenderBounds === null`: non renderizza affatto.

@@ -1,6 +1,6 @@
 // url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=3416-10480
 // source=kit_posteit_current/includes-da/object/pills-campaign-alfa-01.html
-// component=banner-campagna
+// component=banner-campaign
 import figma from 'figma'
 
 const instance = figma.selectedInstance
@@ -11,7 +11,7 @@ const instance = figma.selectedInstance
 // (pills-campaign-alfa-00.html per il caso singolo, -01.html per il carosello).
 //
 // Il componente espone uno SLOT `Slide` riempito da
-// `building-block-banner-campagna-slide`, consentendo alla pagina di decidere quanti
+// `building-block-banner-campaign-slide`, consentendo alla pagina di decidere quanti
 // pannelli inserire (come nel kit). `getSlot` torna `ResultSection[]`: si
 // interpola e basta, mai concatenato.
 //
@@ -86,7 +86,7 @@ const controls = hasCarousel
 
 // DIVERGENZE FIGMA/CODICE — da sistemare in Figma.
 // 1) Il numero di pannelli è modellato: `Slide` è uno SLOT e il pannello è
-//    `building-block-banner-campagna-slide`.
+//    `building-block-banner-campaign-slide`.
 // 2) IL CAROSELLO NON SI SCRIVE, e resta vero anche ora che Figma disegna
 //    puntini e frecce. Con `campaign-scroll` il kit emette due contenitori VUOTI
 //    (`campaign-slick-dots`, `campaign-arrows`) e slick ci mette dentro l'`<ul>`
@@ -122,7 +122,7 @@ export default {
       </div>
     </div>
   `,
-  id: 'banner-campagna',
+  id: 'banner-campaign',
   metadata: {
     nestable: true,
     props: { position: positionClass, breakpoint, hasCarousel },

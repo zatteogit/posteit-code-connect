@@ -1,4 +1,4 @@
-# Misure kit — CTA abstract, banner-campagna, media-wizard, griglia container
+# Misure kit — CTA abstract, banner-campaign, media-wizard, griglia container
 
 Metodo: SSI risolte con `tools/ssi_inline.py`, servite da `python3 -m http.server 8085`
 nella root del kit, misurate con Playwright (`playwright-core` da
@@ -109,10 +109,10 @@ dentro questi due blocchi che lo confermi: la base di misura reale è 24px ovunq
 
 ---
 
-## D2 — `banner-campagna`: larghezza del contenitore interno
+## D2 — `banner-campaign`: larghezza del contenitore interno
 
 **Ancora trovata**: `.campaign-alfa` / `.campaign-alfa-left` / `.campaign-alfa-right`
-(non "banner-campagna" nè "campaign" come classe letterale, ma la stessa famiglia —
+(non "banner-campaign" nè "campaign" come classe letterale, ma la stessa famiglia —
 commento CSS esplicito `/* Banner Campagna Alfa */`, `core.css:6776` e
 `core.css:7191`). Markup: `includes-da/object/pills-campaign-alfa-0{0..4}.html`.
 Incluso in pagine di produzione: `pages/posteit/home.shtml:298` (variante `left`,

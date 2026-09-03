@@ -123,7 +123,7 @@ File `h5vaYJomRGgEPKXR1LsfYu`. Sola lettura. 17 page totali, 201 famiglie di com
 | progress-bar/blu-reale-extra | COMPONENT | pubblico | 1 | — | 0 | 0 | no | no | 1025 |
 | stepper | COMPONENT | pubblico | 1 | — | 12 | 0 | no | no | 627 |
 | progress-bar-circle | SET | pubblico | 4 | state | 3 | 5 | no | si | 64 |
-| progress-livello-profilo | SET | pubblico | 2 | breakpoint | 0 | 4 | no | si | 388 |
+| progress-profile-level | SET | pubblico | 2 | breakpoint | 0 | 4 | no | si | 388 |
 | progress-bar/divider | COMPONENT | pubblico | 1 | — | 1 | 0 | no | si | 1 |
 | progress-bar/item | SET | pubblico | 8 | color | 10 | 13 | no | si | 40 |
 | .atom/tag | SET | atom | 7 | tone | 26 | 78 | no | si | 78 |
@@ -201,8 +201,8 @@ File `h5vaYJomRGgEPKXR1LsfYu`. Sola lettura. 17 page totali, 201 famiglie di com
 
 | Nome | Tipo | Tier | Varianti | Assi | Ist.diretta | Ist.annidate | Ghost | Descr. | Larghezze |
 |---|---|---|---:|---|---:|---:|---|---|---|
-| .atom/carousel-servizio/sm-xs | COMPONENT | atom | 1 | — | 18 | 58 | no | no | 96 |
-| carousel-servizi | SET | pubblico | 3 | breakpoint | 1 | 6 | no | no | 1164 744 736 |
+| .atom/carousel-serviceso/sm-xs | COMPONENT | atom | 1 | — | 18 | 58 | no | no | 96 |
+| carousel-services | SET | pubblico | 3 | breakpoint | 1 | 6 | no | no | 1164 744 736 |
 | .atoms/carousel-b | SET | pubblico | 2 | breakpoint | 0 | 0 | no | si | 323 163 |
 | .atoms/carousel-b-item | SET | pubblico | 8 | state completion breakpoint | 9 | 53 | no | si | 14 20 46 |
 | .atoms/carousel-arrows | SET | pubblico | 3 | active | 8 | 4 | no | si | 66 |
@@ -232,7 +232,7 @@ File `h5vaYJomRGgEPKXR1LsfYu`. Sola lettura. 17 page totali, 201 famiglie di com
 | pill-showcase | SET | pubblico | 8 | breakpoint picture-position | 0 | 0 | no | no | 1140 940 720 743 |
 | .atom/pill-showcase/image/verticale | SET | atom | 3 | focus | 5 | 0 | no | no | 278 |
 | .atom/pills-showcase/image/estesa | COMPONENT | atom | 1 | — | 1 | 0 | no | no | 659 |
-| banner-campagna | SET | pubblico | 8 | position breakpoint | 1 | 0 | no | no | 1140 940 720 743 |
+| banner-campaign | SET | pubblico | 8 | position breakpoint | 1 | 0 | no | no | 1140 940 720 743 |
 | banner md (ghost ri-ancorato) | SET | pubblico | 5 | position breakpoint | 37 | 0 | no | no | 1138 964 744 336 |
 | cosa-ti-serve | SET | pubblico | 4 | breakpoint | 0 | 0 | no | no | 1164 940 720 336 |
 | media-wizard | SET | pubblico | 8 | bg color breakpoint | 0 | 0 | no | no | 1140 940 720 336 |
@@ -340,8 +340,8 @@ File `h5vaYJomRGgEPKXR1LsfYu`. Sola lettura. 17 page totali, 201 famiglie di com
 | Overlays | popover | SET | pubblico | si |
 | Overlays | popover-link | SET | pubblico | si |
 | Overlays | Modal | SET | pubblico | si |
-| Section | .atom/carousel-servizio/sm-xs | COMPONENT | atom | no |
-| Section | carousel-servizi | SET | pubblico | no |
+| Section | .atom/carousel-serviceso/sm-xs | COMPONENT | atom | no |
+| Section | carousel-services | SET | pubblico | no |
 | Section | .atoms/carousel-b | SET | pubblico | si |
 | Section | abstract/my-poste | SET | pubblico | no |
 | Section | abstract/default-12col | SET | pubblico | no |
@@ -365,7 +365,7 @@ File `h5vaYJomRGgEPKXR1LsfYu`. Sola lettura. 17 page totali, 201 famiglie di com
 | Section | pill-showcase | SET | pubblico | no |
 | Section | .atom/pill-showcase/image/verticale | SET | atom | no |
 | Section | .atom/pills-showcase/image/estesa | COMPONENT | atom | no |
-| Section | banner-campagna | SET | pubblico | no |
+| Section | banner-campaign | SET | pubblico | no |
 | Section | banner md (ghost ri-ancorato) | SET | pubblico | no |
 | Section | cosa-ti-serve | SET | pubblico | no |
 | Section | media-wizard | SET | pubblico | no |

@@ -41,7 +41,7 @@ riproducibili con variabili per modo:
 Parzialmente invarianti, da guardare voce per voce: `main-pills` (3/5), `Modal` (2/4),
 `Box-message/frame` (1/2), `.building-blocks/abstract-advantage` (1/5).
 
-Tutti gli altri — `hero/intro` 0/3, `banner-campagna` 0/2, `Footer` 0/2, le venti
+Tutti gli altri — `hero/intro` 0/3, `banner-campaign` 0/2, `Footer` 0/2, le venti
 `abstract/*` 0/1, `box-message/default/medium` 0/7 — **cambiano davvero struttura**.
 
 > Il Ciclo Assi responsive del 06/08 aveva fatto il suo lavoro: la direttiva «non creare
@@ -66,7 +66,7 @@ classi opposte, e il censimento da solo non le distingue:
   («due property che non possono essere…»).
 
 > *Prima di cancellare un asse a valore unico, leggi il suo template: metà di questi sono
-> decisioni scritte.* È la regola del grigio deliberato del piede, applicata agli assi.
+> decisioni scritte.* È la regola del grigio deliberato del footer, applicata agli assi.
 
 ## 3. Matrici non confrontabili — 3 assi su 2 set
 
@@ -256,7 +256,7 @@ oggetti diversi con lo stesso markup (`ul.social-bar`), e la descrizione di
 | | che cos'e' | ancora | consumatori |
 |---|---|---|---|
 | `social-bar/default` (Data display) | barra di **condivisione** dell'articolo | `pills-light-content-social.html` | **`hub-scheda`**, 4 istanze |
-| `footer/social-bar` (Section) | blocco social del **piede** | include del footer | 9, dentro le varianti di `Footer` |
+| `footer/social-bar` (Section) | blocco social del **footer** | include del footer | 9, dentro le varianti di `Footer` |
 
 Nel kit sta dentro `.main-pills-wrap › col-sm-12 › .social-bar-container.social-bar-container-right`
 con `border-xs-top border-sm-top mt-4`, cioe' e' **contenuto editoriale di una pillola**.
@@ -302,7 +302,7 @@ undici. Il criterio regge, ma la prova andava cercata.
 
 | | n | |
 |---|---:|---|
-| col punto → **pubblicati** | **9** | `atom/carousel-servizio` · `atom/list/content-item` · `atom/tab/vertical-item` · `atom/table/caption` · `building-blocks/drilldown/item` · `building-blocks/drilldown/separator` · `building-blocks/footer/accordion-item` · `building-blocks/list/file/item` · `building-blocks/table/row` |
+| col punto → **pubblicati** | **9** | `atom/carousel-serviceso` · `atom/list/content-item` · `atom/tab/vertical-item` · `atom/table/caption` · `building-blocks/drilldown/item` · `building-blocks/drilldown/separator` · `building-blocks/footer/accordion-item` · `building-blocks/list/file/item` · `building-blocks/table/row` |
 | senza punto → **privati** | **11** | `.atom/button-group/chip/{single,multiple}` · `.atom/carousel-arrow` · `.atom/carousel-arrows` · `.atom/carousel-dots` · `.atom/content-multiwrap-pattern` · `.atom/icon/link/document` · `.atom/offer-box` · `.atom/tag` · `.building-blocks/advantage-detail-spec/contenitore` · `.building-blocks/summary/field` |
 
 Conteggio dopo: `.atom/` 44 · `atom/` 12 · `.building-blocks/` 7 · `building-blocks/` 19.
@@ -388,7 +388,7 @@ campo `// component=` — che dopo una rinomina e' stale, mentre `url=` no.
 
 - **11 da `atom/` a `building-blocks/`** — riempiono lo slot di un componente pubblicato,
   quindi l'utente li inserisce: `breadcrumbs-item`, `carousel-b-item`, `carousel-dot`,
-  `carousel-servizio`, `level-range/value`, `list/content-item`, `tab/tab-item`,
+  `carousel-serviceso`, `level-range/value`, `list/content-item`, `tab/tab-item`,
   `tab/vertical-item`, `table/caption`, `table/figcaption`, `accordion-header/closed/lg`.
 - **3 da `.building-blocks/` a `.atom/`** — non pubblicati, quindi nessuno li inserisce, e un
   building block che non si puo' inserire non e' un building block:
@@ -619,7 +619,7 @@ l'atomo `contenitore` coi due building block `riga`/`boxed`: **spezzato in due c
 spostato in `Section › Abstract`, come deciso.
 
 > ⚠ **Un cartiglio non si clona per spezzarlo: `clone()` duplica i COMPONENT_SET che contiene.**
-> Si clona la sola **testata** — dopo aver verificato con una guardia che non contenga
+> Si clona la sola **header** — dopo aver verificato con una guardia che non contenga
 > componenti — e si ricostruisce il corpo con tre frame vuoti. Il set vero ci si **sposta**
 > dentro, non ci si copia.
 
@@ -628,8 +628,8 @@ spostato in `Section › Abstract`, come deciso.
 > componente ospite risultavano 11 disallineati: **otto erano falsi positivi**.
 > `building-block/table/row-cap` ha per ospite `main-pills` ed e giusto cosi' — e una riga di
 > tabella anche quando vive dentro una pillola. I casi veri erano i tre col nome **piatto**, la
-> cui madre e una famiglia che esiste: `campaign-slide` → `banner-campagna/slide`, `hero-slide`
-> → `hero-homepage/slide`, `carousel-servizio` → `carousel-servizi/item`.
+> cui madre e una famiglia che esiste: `campaign-slide` → `banner-campaign/slide`, `hero-slide`
+> → `hero-homepage/slide`, `carousel-serviceso` → `carousel-services/item`.
 
 ### Il punto basta: `.atom/` era ridondante
 
@@ -917,7 +917,7 @@ differiscono *solo per il tier della pill*. Le differenze erano due:
 
 1. **22 cartigli senza stili di testo** (Data display e Feedback): geometria identica,
    `.documentation/block-title` e `.documentation/tag-bold` mai applicati.
-2. **15 cartigli di vecchia generazione su Section**: `testata/filo/corpo` diretti,
+2. **15 cartigli di vecchia generazione su Section**: `header/filo/corpo` diretti,
    senza i due wrapper. Ricostruiti clonando la ricetta da un modello — e la
    ricostruzione e' uscita **neutra**: 14 blocchi su 15 alla stessa identica misura di
    prima.
@@ -929,8 +929,8 @@ differiscono *solo per il tier della pill*. Le differenze erano due:
 
 > ⚠ **Il predicato per nome ha mancato 14 cartigli di Feedback perche' il loro wrapper
 > si chiama `" "` invece di `Frame 1`.** Non ha fallito: ha risposto «niente TEXT in
-> testata» su tutti e quattordici. Il finder che regge non cerca il wrapper per nome,
-> cerca **il figlio che contiene la testata**.
+> header» su tutti e quattordici. Il finder che regge non cerca il wrapper per nome,
+> cerca **il figlio che contiene l'header**.
 
 ### La colonna della descrizione, e il FILL che schiaccia
 
@@ -995,9 +995,9 @@ Il censimento delle famiglie **fuori da ogni cartiglio** ne contava **102** — 
 Section 30, Input 21, Layout 7, Overlay 4, e sei sciolte a livello di page (i «collocare»
 dei commenti). Costruiti tutti, con titolo, tier e descrizione.
 
-> **Un cartiglio non si clona: si clona la sua TESTATA.** Il modello di tier contiene la
+> **Un cartiglio non si clona: si clona la sua HEADER.** Il modello di tier contiene la
 > famiglia che documenta, e clonarlo intero **duplicherebbe un COMPONENT_SET** — cioe'
-> creerebbe componenti nuovi nella libreria pubblicata. Si clona `Frame 1` (testata + filo,
+> creerebbe componenti nuovi nella libreria pubblicata. Si clona `Frame 1` (header + filo,
 > che portano il colore del tier per legame a variabile) e si costruisce il resto.
 
 Verifica finale: **210 cartigli, 4 firme — una per tier**, zero famiglie scoperte, zero
@@ -1042,7 +1042,7 @@ di `Section/Abstract`.
 
 > ⚠ **Le corsie di `Data display/Lists` erano CARTIGLI DI VECCHIA GENERAZIONE, non
 > raggruppatori.** `Tier — Public components` ha la struttura di un cartiglio
-> (`Frame 1` / testata / pill / `Frame 2` / corpo) con la descrizione segnaposto
+> (`Frame 1` / header / pill / `Frame 2` / corpo) con la descrizione segnaposto
 > «Descrizione componente.» e il nome vecchio (`List/default`): un doppione del
 > cartiglio nuovo che stava dentro. Rimosse. *Un nodo che ha la struttura di un
 > cartiglio e non il suo nome è un cartiglio, e va confrontato col nuovo prima di
@@ -1107,7 +1107,7 @@ chiusi bene, due hanno prodotto una risposta scritta invece di una correzione, e
 ### `.level-range` e il suo valore: il tier lo decide la RAGGIUNGIBILITÀ
 
 Il commento chiedeva «bb o atom» sul contenitore e «questo dovrebbe essere un atom» sul
-valore. Misurato: `.level-range` sta **sempre** dentro `.advantage-detail-spec-contenitore`
+valore. Misurato: `.level-range` sta **sempre** dentro `.advantage-detail-spec-container`
 (5 istanze su 5, mai composto in pagina) → **atom, com'era**; il valore ha **42 istanze,
 tutte nello slot `numbers` di quell'atom** → e lo slot di un componente **non pubblicato**
 non lo raggiunge nessuno.

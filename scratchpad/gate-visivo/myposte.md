@@ -2,14 +2,14 @@
 
 62 riquadri esaminati, tutti i file dell'elenco `myposte.lista`.
 
-## Testata e piede
+## Header e footer
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
-| ALTA | tutte, tutte le pagine | piede — badge "Crescere sostenibili" | fascia azzurra col logo bicolore + testo "Crescere sostenibili / Per un 2030 a zero emissioni" a sinistra | badge assente, sostituito da un'icona di immagine rotta (⊗) — su **tutti i 62 riquadri**, nessuna eccezione |
+| ALTA | tutte, tutte le pagine | footer — badge "Crescere sostenibili" | fascia azzurra col logo bicolore + testo "Crescere sostenibili / Per un 2030 a zero emissioni" a sinistra | badge assente, sostituito da un'icona di immagine rotta (⊗) — su **tutti i 62 riquadri**, nessuna eccezione |
 | MEDIA | tutte, tutte le pagine | breadcrumb | prima voce senza barra iniziale ("My Poste →" o "MyPoste →") | ogni breadcrumb Figma inizia con un carattere "/" spurio prima di "My Poste" (es. "/ My Poste → Bacheca") |
 
-Testata (fedbar/navbar, campanella, bollino utente "P"/"A") corretta ovunque; il nome utente cambia fra kit e Figma (Pierferdinando vs Anna Rita) ma è solo dato demo, non un difetto di resa.
+Header (fedbar/navbar, campanella, bollino utente "P"/"A") corretta ovunque; il nome utente cambia fra kit e Figma (Pierferdinando vs Anna Rita) ma è solo dato demo, non un difetto di resa.
 
 ## Difetti che valgono su più pagine
 
@@ -51,7 +51,7 @@ Testata (fedbar/navbar, campanella, bollino utente "P"/"A") corretta ovunque; il
 
 | gravità | banda/e | blocco | kit | figma |
 |---|---|---|---|---|
-| ALTA | lg, md, sm, xs | intero corpo messaggio | card con titolo "Accedi ai nuovi servizi online riservati a te!", data, 3 icone azione, testo lungo, bottone "Scopri di più", disclaimer, sezione "Download" con 3 PDF | **intero blocco assente**: la pagina Figma mostra solo il banner "Risparmia tempo!" e poi va diretta al piede |
+| ALTA | lg, md, sm, xs | intero corpo messaggio | card con titolo "Accedi ai nuovi servizi online riservati a te!", data, 3 icone azione, testo lungo, bottone "Scopri di più", disclaimer, sezione "Download" con 3 PDF | **intero blocco assente**: la pagina Figma mostra solo il banner "Risparmia tempo!" e poi va diretta al footer |
 
 ## conti
 
@@ -63,11 +63,11 @@ Vedi "Difetti che valgono su più pagine". I pulsanti selettore carta (4 pillole
 
 ## Corretti
 
-- Testata (fedbar, navbar, ricerca, campanella, bollino utente) su tutte le pagine e bande.
+- Header (fedbar, navbar, ricerca, campanella, bollino utente) su tutte le pagine e bande.
 - Selettori a pillola (filtri bacheca, carte, conti) — testo e stato attivo coerenti col kit.
 - Alert rosso in "Conti" (testo, bottone, icona).
 - Struttura generale a due colonne di "Il tuo profilo" (intestazione + illustrazione) a lg/md.
-- Icone social e copyright del piede (a parte il badge "Crescere sostenibili", vedi sopra).
+- Icone social e copyright del footer (a parte il badge "Crescere sostenibili", vedi sopra).
 
 ## Da verificare misurando
 

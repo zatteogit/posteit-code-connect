@@ -48,12 +48,12 @@ quattro sono **valori di prototipazione** (`tech/viewport/default-height`,
 
 | token | superato da |
 |---|---|
-| `component/banner/campaign/elevation-blur` | lo stile **`elevation/responsive`**, che `banner-campagna` indossa su tutte e otto le varianti |
+| `component/banner/campaign/elevation-blur` | lo stile **`elevation/responsive`**, che `banner-campaign` indossa su tutte e otto le varianti |
 | `component/banner/campaign/elevation-spread` | idem |
 | `component/abstract/concept-a/min-height` | **`component/hero/a/min-height`** — doppione esatto: stessi valori alle quattro bande (310 · 240 · 310 · 310) e stessa ancora (`core.css:8709`) |
 
 Le prime due **chiudono le ultime voci sulle ombre letterali aperte l'08/08**: `outcome`,
-`pill-showcase` e `banner-campagna` portano ora tutte e tre lo stile condiviso.
+`pill-showcase` e `banner-campaign` portano ora tutte e tre lo stile condiviso.
 
 > **Due token per lo stesso clamp lo rendono correggibile solo a metà.** `concept-a` e
 > `hero/a` dichiaravano la stessa riga di `core.css` con gli stessi quattro valori; il

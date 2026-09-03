@@ -91,7 +91,7 @@ Nessun difetto strutturale. Verificato per misura, non a occhio:
   contro 21..316 × 1780..2145): la differenza che si vede è il ricampionamento del JPEG
   contro l'`@2x` di Figma;
 - lo spec boxed a xs è 29..384 contro 29..379 — 5px sul totale delle tre scatole;
-- il marchio «Crescere sostenibili» del piede è il rettangolo grigio **voluto**;
+- il marchio «Crescere sostenibili» del footer è il rettangolo grigio **voluto**;
 - le due regioni da ~400 blocchi a xs sono le due foto, picco 32.
 
 ## 5. Fatti del kit da non ri-derivare

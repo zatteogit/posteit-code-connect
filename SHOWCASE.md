@@ -104,7 +104,7 @@ Sonda su **tutte e 54 le pagine** (`scratchpad/sonda-scheletro.mjs` →
 
 ### Quale header e quale footer, per ogni pagina — censito, non indovinato
 
-`tools/estrai_pagina.py --tutte` legge gli include di testata e piede delle 54
+`tools/estrai_pagina.py --tutte` legge gli include di header e footer delle 54
 pagine (`scratchpad/pagine-contenuti.json`). Questa tabella evita di ri-derivare
 l'`area` pagina per pagina, ed è dove si sbaglia più spesso:
 
@@ -119,7 +119,7 @@ l'`area` pagina per pagina, ed è dove si sbaglia più spesso:
 
 `footer-content-extra` c'è **sempre**: è la barra in fondo, non un'alternativa. La
 parte variabile è `info` / `main` / `info-milano-cortina` / niente — e «niente»
-capita su due pagine sole, `login` e `banner`, che hanno il solo piede minimo.
+capita su due pagine sole, `login` e `banner`, che hanno il solo footer minimo.
 
 > **La fedbar può essere nel markup e non essere resa.** `landing.shtml` e
 > `premium.shtml` la portano su `class="content hide"`: un censimento che cerca la
@@ -453,11 +453,11 @@ ha trovati. Qui la lista con la prova; le correzioni già fatte sono marcate ✅
 - 🔴 `hero-homepage` a lg è alto **485 contro i 507 del kit**, e la barra del carosello
   sta **dentro** il pannello colorato invece che sotto (kit: pannello 1200×470 che
   finisce a y=578, puntini a y=584, pausa a x=24).
-- ✅ `Footer` non sa rendere il **piede minimo** — solo `footer-content-extra`, che è il
+- ✅ `Footer` non sa rendere il **footer minimo** — solo `footer-content-extra`, che è il
   caso di `banner.shtml` e `login.shtml`. Chiuso l'08/08 con un BOOLEAN, ma **non col nome
   che avevo proposto**: `mostra-blocco-link` sarebbe falso su metà delle varianti, perché a
   `area=privata` la fascia superiore non è un blocco di link ma logo + social bar. Il nome
-  giusto è **`mostra-fascia-superiore`** (default `true`), che regge su entrambe le aree.
+  giusto è **`show-top-band`** (default `true`), che regge su entrambe le aree.
   E le «169 istanze esistenti» erano un numero sbagliato: sono **169 ghost**, le vive sono
   **84**.
 - 📐 `button-group/default` fissa «primario + text button», ma su `menu` e `gamma` il
@@ -580,8 +580,8 @@ tutte e tre le varianti `privata-…`, e il segnaposto «Crescere sostenibili» 
 rispetto al file — la stessa classe di difetto già annotata su `HANDOFF.md` il 05/08.
 
 > **Un'immagine `loading="lazy"` sotto la piega si misura come se non ci fosse.** Il logo
-> «Crescere sostenibili» sta nel piede, il piede sta sotto la piega, e senza portarlo in
-> viewport la sonda misura un'immagine mai caricata: il piede esce **25px corto a xs, 1px a
+> «Crescere sostenibili» sta nel footer, il footer sta sotto la piega, e senza portarlo in
+> viewport la sonda misura un'immagine mai caricata: il footer esce **25px corto a xs, 1px a
 > sm**. È da lì che venivano i «96/97» e i «240 · 176 · 176» che questa sezione dava per
 > misurati. Non erano una lettura sbagliata del CSS né una deduzione: erano una misura dal
 > DOM, cioè la forma di prova su cui questo progetto si fida di più — e falsa lo stesso.
@@ -603,7 +603,7 @@ col riferimento indipendente di §4-quinquies — conferma incrociata della sond
 **Fatto**: token `component/footer/info/padding-y` (24·24·16·16), con scopes copiati dal
 gemello `main/padding-y` invece che inventati; fascia extra a sm da **104 a 97** (il
 `Container` era `HUG/FIXED` a 56 dove il kit hugga a 49 → `FILL/HUG` come a md); il **pin di
-modo mancante** su `pubblica/xs`, unica delle sei senza; il BOOLEAN `mostra-fascia-superiore`;
+modo mancante** su `pubblica/xs`, unica delle sei senza; il BOOLEAN `show-top-band`;
 copyright verbatim (`2026`→`2025`, e lo spazio prima dei due punti). Esito: **`area=privata-…`
 a delta 0 su tutte e tre le bande**, fascia `extra` esatta su entrambe le aree ai quattro modi.
 
@@ -620,7 +620,7 @@ seconda del modo dell'antenato. È il pin mancante che se ne va.
 
 ### La fascia `info`, chiusa — e due delle tre diagnosi erano mie e sbagliate (08/08)
 
-**`pubblica` a delta 0 su tutte e tre le bande**: `info` 380 · 346 · 500, piede intero
+**`pubblica` a delta 0 su tutte e tre le bande**: `info` 380 · 346 · 500, footer intero
 **541 · 443 · 597**, cioè il kit esatto. Verificato con firma stashata e riletta in call
 separate, con `currentPage` sulla page che ospita i consumatori: **84 istanze vive prima,
 84 dopo, 0 rotte**; le 67 che si sono mosse sono tutte e sole le `pubblica`, coi delta
@@ -703,7 +703,7 @@ sei Cerca), −121 (recupero-credenziali e le cinque Form).
 > nodo scompare dalla vista e l'indice successivo punta a un nodo morto
 > (`get_name: does not exist`). Serve uno snapshot `.slice()` prima di mutare. È il
 > gemello della riga già nota — lì il flag ti nasconde nodi in lettura, qui te li toglie
-> **sotto i piedi mentre scrivi**.
+> **sotto i footer mentre scrivi**.
 
 > **L'id restituito da `createInstance()` non è quello finale**: dopo l'append dentro uno
 > slot il nodo diventa `I<shell>;<slot>;<id>`. Ogni riferimento preso prima dell'append
@@ -1044,7 +1044,7 @@ Cancello d'igiene misurato in call di sola lettura: page da `(0,0)`, sezioni a `
 gutter **200** unico, margine **[80,80,80,80]** sulle quattro sezioni nuove, zero
 materiale sciolto, zero frame grezzi che dipingono.
 
-Testata esatta su tutte e nove: **108** dove la fedbar è resa, **64** su landing ·
+Header esatta su tutte e nove: **108** dove la fedbar è resa, **64** su landing ·
 premium · posteid — conferma indipendente che `show-top-bar=false` è la modellazione
 giusta per le due landing.
 
@@ -1059,11 +1059,11 @@ Due fatti sul kit che vanno segnalati a monte: **`milano-cortina.shtml:48` inclu
 `/includes-da/navigation/left-side-offcanvas.html`, che non esiste** (esiste solo
 `-sites.html`) — verificato su tutte e nove, è l'unico include mancante, ed è un
 offcanvas, quindi non toglie nulla al flusso; e **`posteid` non ha nessun include di
-navbar**: la testata è scritta inline nel markup (righe 21-64), caso unico nel kit.
+navbar**: l'header è scritta inline nel markup (righe 21-64), caso unico nel kit.
 
 Difetti di libreria nuovi, con la prova: `main-pills` porta nel suo slot `Content` un
 figlio di default `media-wizard` che ogni composizione deve togliere a mano (13 istanze
-su 6 pagine); `banner-campagna` è **−33 rispetto alla sua stessa ancora** (`.main-pills.main-pills-basic`
+su 6 pagine); `banner-campaign` è **−33 rispetto alla sua stessa ancora** (`.main-pills.main-pills-basic`
 rende 395 = campaign 362 + 33 di controlli del carosello, la variante lg misura 362);
 `Footer-MiCo` è **+131** (728 contro 597); mancano i toni `main-pills-lead` e
 `main-pills-clear` (−204 su due pagine) e una famiglia per `content-hero-double-01`;
@@ -1146,7 +1146,7 @@ il container del kit è fluido, `N<12` → FIXED legato a `tech/grid/width/conte
 > riga. Riparata, la stessa routine su `lg` è un no-op misurato al decimo.
 
 **Difetti nuovi, con la prova:**
-- **`progress-livello-profilo` a xs: la riga interna non rifluisce.** Il blocco misura
+- **`progress-profile-level` a xs: la riga interna non rifluisce.** Il blocco misura
   **1008** contro i **202** del kit; dentro, `col-5 > flex flex-row` è 390×888 dove a lg è
   461×264 — un contenitore orizzontale a 390 che non si impila e manda il testo a capo
   all'infinito. È da sola la voce più grossa del +495 di `profilo · xs`.
@@ -1181,7 +1181,7 @@ sulla stessa page: va scelto quale, e uniformato.
 
 **27 frame.** Header e footer **esatti al pixel a tutte e quattro le bande su tutte e nove
 le pagine** (96·108·108·108 e 541·443·597·597, identici al DOM). Terzo cantiere su tre a
-dire la stessa cosa: **la testata e il piede sono chiusi, il residuo è tutto in `main`**.
+dire la stessa cosa: **l'header e il footer sono chiusi, il residuo è tutto in `main`**.
 
 > **Il disavanzo di `lg` è quello che si è trovato, non quello che si è prodotto — e senza
 > separarlo la tabella non si legge.** Il numero che giudica una banda nuova è lo scarto
@@ -1198,7 +1198,7 @@ dire la stessa cosa: **la testata e il piede sono chiusi, il residuo è tutto in
   `show-top-bar` è un BOOLEAN, quindi non poteva valere `false` a xs e `true` da sm. Risolto
   creando `component/header/top/show-bar-from-sm` (`Responsive`: false·true·true·true) e
   **legandola alla property**: è la forma «presenza → booleano, quasi sempre per modo» del
-  §Metodo, applicata per la prima volta alla testata.
+  §Metodo, applicata per la prima volta all'header.
 - **I 4 frame `lg` di «Scheda prodotto e supporto» non seguivano la ricetta** (larghezza
   **1200 letterale**, nessun legame, `clipsContent: true`): corretti *prima* di clonare, a
   resa invariata. Stessa anomalia segnalata dall'altro cantiere su Cerca/Assistenza/Login,
@@ -1222,7 +1222,7 @@ dire la stessa cosa: **la testata e il piede sono chiusi, il residuo è tutto in
 > È la stessa meccanica del collasso delle chiavi (§4-undecies) vista dall'altro lato: lo
 > slot ricorda per chiave, e cambiare variante è un'altra strada per perdere la memoria.
 
-**Bande mancanti nei componenti, ripiego dichiarato**: `banner-campagna` e `pill-showcase`
+**Bande mancanti nei componenti, ripiego dichiarato**: `banner-campaign` e `pill-showcase`
 non hanno `md` (usata `sm`: −25 e −110); `.pattern/card/wizard` ha solo xs·sm; `Footer` non
 ha `lg` (usata `md`, che è la cascata giusta). Regola applicata: match esatto → intervallo
 che contiene la banda → cascata verso il basso **mantenendo il suffisso** (`lg-col-8` →
@@ -1230,7 +1230,7 @@ che contiene la banda → cascata verso il basso **mantenendo il suffisso** (`lg
 
 ## 4-quindecies. Cerca · Assistenza · Login: 30 bande, e le celle congelate a un numero di lg (08/08)
 
-**30 frame**, 40 su 40 conformi alla ricetta. **Δ testata 0 su 40 confronti, Δ footer 0 su
+**30 frame**, 40 su 40 conformi alla ricetta. **Δ header 0 su 40 confronti, Δ footer 0 su
 40**: di nuovo tutto il residuo sta in `main`. Cablaggio delle bande: **171 pin
 `Responsive`** interni e **132 property `breakpoint`** rimappati, con la regola validata
 all'indietro (riprodotta su `lg` restituisce i valori già in tela su tutte e 12 le famiglie)
@@ -1255,7 +1255,7 @@ e 0 residui in call separata.
 **Chiusi durante il giro:**
 - **`login` usava il footer sbagliato a tutte e quattro le bande** (+104/+80/+80/+80). Nel
   kit login è `content-footer-extra`, una riga sola. La property esisteva già e nessuno la
-  usava: `mostra-fascia-superiore = false` → 161·97·97·97, **Δ 0 esatto**. È il BOOLEAN
+  usava: `show-top-band = false` → 161·97·97·97, **Δ 0 esatto**. È il BOOLEAN
   costruito la mattina stessa sul Footer che ripaga il giorno dopo.
 - **`login — xs` era +2615, ora −139.** Tre cause: la pillola QR è `col-sm-6 hidden-xs` e
   sotto 768 il kit **non la rende**; e le tre celle di `extra-service-content` erano FISSE a
@@ -1283,7 +1283,7 @@ blocchi dove il kit ne rende 5** (il secondo è alto 0 nel kit).
 ## 4-quaterdecies. Le prime 27 bande, e il difetto che spiega quasi tutti i delta (08/08)
 
 Servizi online · Hub content · Appuntamenti · Landing e Iniziative: **27 frame** (9 pagine
-× 3 bande). **Δ testata = 0 e Δ footer = 0 su 9 pagine × 4 bande**, unica eccezione il
+× 3 bande). **Δ header = 0 e Δ footer = 0 su 9 pagine × 4 bande**, unica eccezione il
 footer di milano-cortina: tutto il residuo sta in `main`.
 
 > **Clonare non basta, ed è la parte non ovvia della ricetta.** I frame `lg` pinnano
@@ -1325,7 +1325,7 @@ agenti che scrivevano sullo stesso file):
 > Falso positivo: un frame di pagina *deve* dipingere il proprio fondo. La regola vale per i
 > frame grezzi che rendono contenuto da componente, e la guardia non sa distinguerli.
 
-> **La testata non si misura su `<header>`.** La `sticky-wrap` è `position: fixed`, quindi
+> **L'header non si misura su `<header>`.** La `sticky-wrap` è `position: fixed`, quindi
 > il box di `<header>` vale **0 su 7 pagine su 9**: la misura giusta è `main.y` a scroll
 > azzerato.
 
@@ -1700,7 +1700,7 @@ margine `[80,80,80,80]` su tutte e quattordici, sfondo unico `#ffffff`.
 
 ### 1. ✅ Le tre bande — fatte
 
-117 frame costruiti l'08/08 in quattro cantieri paralleli. Δ **testata e footer a zero**
+117 frame costruiti l'08/08 in quattro cantieri paralleli. Δ **header e footer a zero**
 su tutte le pagine misurate: il residuo è **tutto in `main`**, e le cause sono nella
 lista 3.
 
@@ -1732,7 +1732,7 @@ Misurati, non stimati:
 | `advantage-detail-spec`: padding del consumatore, `price-info`/`subinfo` 20 contro 24, una riga `discount-info` di troppo | +12 su `elenco` a xs·sm |
 | `abstract/default-12col`: nessuna property TEXT, container 1152 contro 1140, frame `title + subtitlexx` | 8 istanze |
 | `Footer-MiCo`: 962,4 · 962,4 · 728, numeri che nel kit non esistono | 1 pagina |
-| `banner-campagna` −33 contro la sua stessa ancora | 1 famiglia |
+| `banner-campaign` −33 contro la sua stessa ancora | 1 famiglia |
 | `hero-homepage` 485 contro 507 a lg, barra del carosello dentro il pannello | 1 pagina |
 | `tab/tab`: manca l'asse **icona** (−1,8 su bpol), la property TEXT dell'etichetta, lo stato `disabled` | 2 pagine |
 | `Card/simple/default`: i chip `.box-rack.box-cyan` non sono esposti, 300 contro 737 | posteid |

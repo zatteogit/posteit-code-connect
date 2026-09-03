@@ -610,7 +610,7 @@ in una chiamata e si scende solo in quelli, a lotti.
 Classificate con `tools/gate/scostamento.py` tutte le regioni di testa delle quattro
 bande: **tutte** hanno uno scostamento (dx,dy) fra −3 e +3 che porta la differenza fra
 0,75 e 14,9 — cioe' rasterizzazione. Le due eccezioni sono dichiarate: il marchio
-«Crescere sostenibili» del piede, **grigio di proposito** (direttiva utente del 26/08),
+«Crescere sostenibili» del footer, **grigio di proposito** (direttiva utente del 26/08),
 e la larghezza dell'inchiostro del titolo dell'accordion, 246 contro 243 su 243px di
 stringa (metriche di riga, ~1 %).
 

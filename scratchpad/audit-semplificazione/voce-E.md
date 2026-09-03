@@ -43,7 +43,7 @@ meccanismo, e ognuna delle tre forme ha la sua ancora nel kit:
   Concept B. In CSS è `background-size: auto` + `background-position`, in Figma è un
   rettangolo più grande dentro un genitore che ritaglia: **lo sbordo è il modello**.
 
-Legittimi per contratto anche `.slick-list` (`carousel-servizi`), `.table-responsive`
+Legittimi per contratto anche `.slick-list` (`carousel-services`), `.table-responsive`
 (`table-responsive-viewport`, dx=440 = lo scorrimento) e la 22ª lettera della striscia
 tab, che è il **residuo già dichiarato** del 26/08 (Figma arrotonda in su la scatola di
 ogni TEXT che hugga, e su 22 voci l'arrotondamento accumula ~7px).

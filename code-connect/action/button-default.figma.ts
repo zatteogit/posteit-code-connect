@@ -51,7 +51,7 @@ if (icon && icon.type === 'INSTANCE') {
 // era sopravvissuto, questa no. Leggerla restituiva `undefined`, cioè un
 // valore falso — la classe `btn-xs-expand` non veniva emessa MAI, e il difetto
 // non si vedeva perché il markup restava valido, semplicemente senza il pieno
-// a xs. È lo stesso silenzio del `getEnum('state', …)` della testata (05/08),
+// a xs. È lo stesso silenzio del `getEnum('state', …)` dell'header (05/08),
 // con la differenza che qui il ramo perso non è mezzo componente ma un
 // modificatore, e che nessuno dei due gate di allora lo vedeva: `parse` guarda
 // la forma del file, `tsc` tratta i nomi di property come stringhe.

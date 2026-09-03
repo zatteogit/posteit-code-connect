@@ -109,7 +109,7 @@ con `minChildren: 1` e `displayEmptyByDefault: false`.
 > ⚠ **Debito accettato, non nascosto**: `createSlot()` genera un id di property nuovo a ogni
 > chiamata, quindi il set dichiara **quattro** property `Bottoni`. Dal Plugin API non c'è
 > modo di condividerne una fra varianti costruite a mano — stesso debito già pagato su
-> `main-pills` e `banner-campagna`. A runtime non costa niente; costa in lettura.
+> `main-pills` e `banner-campaign`. A runtime non costa niente; costa in lettura.
 
 > ⚠ **E una fragilità da sapere**: `setProperties` su figli di slot **ereditati** è mutuamente
 > esclusivo fra fratelli (ogni chiamata scarta gli override degli altri). Finché una pagina

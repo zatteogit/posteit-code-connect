@@ -47,7 +47,7 @@ non è una prova.
 | **accordion chiuso** | `.collapse:not(.in)` (`.panel-collapse`) | `bootstrap.css` + `core.css:10660` · `:10712` · `:12605` | **50** — **325 pannelli chiusi**, 58 aperti | `classList.add('in')` | ✅ |
 | **tab non attiva** | `.tab-pane:not(.active)` | `bootstrap.css:4140` | **6** — **45 su 51** | `classList.add('active')` | ✅ |
 | **barra CTA sticky** | `.sticky-wrap.hide` + `#content-header-extra` | `core.css:8391-8414` · `:12728-12735` | **14** | `removeClass('scrollDown sticky-mid hide')` | ✅ |
-| **testata scrolled** | `.sticky-wrap.sticky-mid` / `.scrollDown` | `core.css:8400-8414` | 44 (`header.sticky`) | idem (JS su `scroll`) | ✅ |
+| **header scrolled** | `.sticky-wrap.sticky-mid` / `.scrollDown` | `core.css:8400-8414` | 44 (`header.sticky`) | idem (JS su `scroll`) | ✅ |
 | **pannello drilldown lv1** | `.offcanvas-panel-hide` | `core.css:12449` · `:12457` | **31** — 1 per pagina | ⛔ **irraggiungibile** (§4) | ✅ (forzato a mano) |
 | **back button drawer** | `button.back-side-panel.hide` | `core.css` (`.hide` = `bootstrap.css:6506`) | **31** | ⛔ **irraggiungibile** (§4) | ✅ (forzato a mano) |
 | **filetto di scorrimento** | `.table-overflow-start` / `-end` | `core.css:11796` · `:11800` | **2** (`approfondimento`, `cerca-risultati-luoghi`) | `classList.add('table-overflow-start','table-overflow-end')` | ✅ |
@@ -171,7 +171,7 @@ tolta, quindi i 309 sono `display: none`; **senza JS il kit renderebbe tutto ape
 | `footer … .panel-body a` | 14 / 22 — 25 link | idem | — | — |
 | `.side-offcanvas .panel-collapse` | **144** ×3 | **96** ×3 | 96 | 96 |
 
-L'accordion del piede **non renderizza da md in su** (il piede lì è a colonne): quindi il
+L'accordion del footer **non renderizza da md in su** (il footer lì è a colonne): quindi il
 contenuto sepolto è **5 × 132 = 660 px per pagina a xs e sm**, su tutte e 50.
 `.panel-body` `8/0/16/0` conferma il numero già scritto in `CLAUDE.md` per `scheda-default`.
 
@@ -455,7 +455,7 @@ L'unico fatto da tenere: 309 accordion su 50 pagine sono `collapse nojs-block`, 
 | # | famiglia | pagine | istanze | costo in Figma | perché |
 |---|---|---|---|---|---|
 | 1 | **ring di focus `#E47701` 3px** | **50** | ~tutte | **uno stile d'effetto** | un valore solo copre ogni famiglia interattiva del kit; è la voce col rapporto copertura/costo più alto |
-| 2 | **accordion aperto** (`.collapse.in`) | **50** | **325 chiusi** | asse `open` su famiglie esistenti | 660 px per pagina solo nel piede; `.panel-body 8/0/16/0` già noto |
+| 2 | **accordion aperto** (`.collapse.in`) | **50** | **325 chiusi** | asse `open` su famiglie esistenti | 660 px per pagina solo nel footer; `.panel-body 8/0/16/0` già noto |
 | 3 | **drawer aperto** | **50** | **103** | famiglia + asse `area` (4 id) | 548 fisso da sm, fluido a xs; padding `60/0/24/24` → `84/24/24/48` |
 | 4 | **`#overlay`** | **49** | 1 per pagina | un rettangolo + un token | `#1A1C1E @ .5`, z 1040 — **e va deciso il conflitto col `.modal-backdrop` nero** |
 | 5 | **skip link** | **50** | **151** | 1 componente, 2 stati | non muove un pixel: solo il cancello visivo può vederlo |

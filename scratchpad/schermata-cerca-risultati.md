@@ -67,10 +67,10 @@ figlio il testo si piazza in testa e i 200px avanzano **a destra**. Figma teneva
 
 Non è esprimibile con un booleano solo — Figma non lega un nodo alla **negazione** di un
 BOOLEAN — quindi la forma è quella già usata per i pannelli del drawer: `col-picture.visible`
-legato a `mostra-immagine`, e un `col-spazio` di 200 dopo il `Panel` legato a un
-**`mostra-spazio`** nuovo (default `false`, così nessun consumatore con immagine si muove).
+legato a `show-image`, e un `col-spazio` di 200 dopo il `Panel` legato a un
+**`show-spacer`** nuovo (default `false`, così nessun consumatore con immagine si muove).
 
-Sul consumatore: `mostra-spazio = true` sulle tre bande sm·md·lg della card senza foto.
+Sul consumatore: `show-spacer = true` sulle tre bande sm·md·lg della card senza foto.
 Titolo a **dx 25** dal bordo della card, come il kit.
 
 ## 4. Il testo era centrato nella riga invece che ancorato in alto
@@ -118,5 +118,5 @@ righe d'inchiostro combaciano (kit 1339·1381·1405·1450, Figma 1343→1339 ecc
   giro di famiglia, non di schermata.
 - **Le tre foto a xs** accendono 1201 blocchi con picco ~33: stesso asset, stessa scatola
   (dx −178 contro i −177,5 del kit), diverso ricampionamento. È il pavimento di questa banda.
-- **Il marchio «Crescere sostenibili» del piede** è il rettangolo grigio **voluto**
+- **Il marchio «Crescere sostenibili» del footer** è il rettangolo grigio **voluto**
   (censura dichiarata, direttiva del 26/08), non un buco.

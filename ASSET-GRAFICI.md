@@ -365,7 +365,7 @@ uno SLOT.
 **Come disegnare l'area focus nel segnaposto** (progettato, non ancora costruito): il
 segnaposto diventa un FRAME col fondo grigio e, dentro, un rettangolo **contornato** alle
 misure della focus area, posizionato all'origine `X/Y` dichiarata, con l'etichetta delle
-misure. Il nodo di specifica va acceso da un **booleano di componente** (`mostra-specifica`,
+misure. Il nodo di specifica va acceso da un **booleano di componente** (`show-spec`,
 default `true`) che le istanze di pagina spengono: senza, il contorno resterebbe sopra la
 foto vera. È l'idioma già in uso nel file — presenza → booleano.
 
@@ -377,7 +377,7 @@ foto vera. È l'idioma già in uso nel file — presenza → booleano.
 | page | riempimenti | famiglie |
 |---|---|---|
 | **Containment** | 100 | `Card/bg/default` ×24 · `Card/trendy/single` ×16 · `Card/detailed/bg` ×14 · `.building-blocks/media/detailed/image/vertical` ×6 · `Card/picture/stretch` ×5 · `.pattern/card/picture/mosaic{,-stretch}` ×4+4 · `Card/trendy/stretch` ×4 · `Card/reactive/default` ×3 · `Card/detailed/bg-stretch` ×3 · `.building-blocks/media/picture/image` ×3 · e 9 famiglie con 1-2 |
-| **Section** | 55 | `hero/intro` ×22 · `.atom/pill-showcase/image` ×12 · `banner-campagna` ×6 · `pill-showcase` ×6 · `hero-homepage` ×4 (**fatto**) · `Footer-MiCo` ×3 · `OTP-item`, `codice_OTP` ×1 |
+| **Section** | 55 | `hero/intro` ×22 · `.atom/pill-showcase/image` ×12 · `banner-campaign` ×6 · `pill-showcase` ×6 · `hero-homepage` ×4 (**fatto**) · `Footer-MiCo` ×3 · `OTP-item`, `codice_OTP` ×1 |
 | **Input** | 2 | `file-upload` |
 
 Le misure e le focus area di ciascuna famiglia stanno nelle tabelle qui sopra (§ le tre INTRO,
@@ -402,7 +402,7 @@ Containment 100 (`Card/bg/default` ×24, `Card/trendy/single` ×16, `Card/detail
 `.building-blocks/media/detailed/image/vertical` ×6, `Card/picture/stretch` ×5,
 `.pattern/card/picture/mosaic{,-stretch}` ×4+4, `Card/trendy/stretch` ×4, `Card/reactive/default`
 ×3, `Card/detailed/bg-stretch` ×3, `.building-blocks/media/picture/image` ×3, e 9 famiglie con
-1-2), Section 55 (`hero/intro` ×22, `.atom/pill-showcase/image` ×12, `banner-campagna` ×6,
+1-2), Section 55 (`hero/intro` ×22, `.atom/pill-showcase/image` ×12, `banner-campaign` ×6,
 `pill-showcase` ×6, `Footer-MiCo` ×3, `hero-homepage` ×4 già fatto, `OTP-item` e `codice_OTP`),
 Input 2 (`file-upload`). Alcuni sono **già** segnaposto (`placeholder-flush`,
 `illu128-placeholder@2x`, `.map`): la convenzione esiste in parte.
@@ -483,7 +483,7 @@ riportate qui perché correggono questo stesso capitolo:
   li distingue e la resa no.
 - **La focus area disegnata dentro**, dove il documento la dichiara: un rettangolo contornato
   alle misure della focus area, all'origine `X/Y`. Va acceso da un **booleano di componente**
-  (`mostra-specifica`, default `true`) che le istanze di pagina spengono — le istanze
+  (`show-spec`, default `true`) che le istanze di pagina spengono — le istanze
   sovrascrivono il *fill*, non la struttura, quindi senza booleano il contorno resterebbe sopra
   la foto vera.
 - **Senza contorno** dove non c'è focus area: Reactive, Campaign Alfa estesa, Trendy soggetto.

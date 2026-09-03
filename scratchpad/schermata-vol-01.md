@@ -5,7 +5,7 @@
 > / 6,76 all'inizio del giro.
 >
 > **Passo 5 completo alle quattro bande.** Ogni regione superstite è: i **due marchi Poste**
-> (vettori remoti), il **testo del piede**, le **intestazioni di pannello** (≤1px, verificate
+> (vettori remoti), il **testo del footer**, le **intestazioni di pannello** (≤1px, verificate
 > colonna per colonna) e antialiasing. Nessuna differenza di layout, colore o contenuto.
 >
 > **Resta un solo lavoro, di tier**: il blocco prezzo del carrello è modellato con **frame
@@ -185,7 +185,7 @@ Delta di partenza: **−92,91 / −92,91 / −57,91 / −57,91** (xs · sm · md
 > La firma è già un'informazione: il deficit è **identico dentro le due coppie di bande** e
 > cambia di **35** fra loro. Non è rumore distribuito, sono poche cause con una soglia a md.
 
-## Testata e piede combaciano: tutto il difetto sta in `main`
+## Header e footer combaciano: tutto il difetto sta in `main`
 
 | | xs | sm | md | lg |
 |---|---|---|---|---|
@@ -571,7 +571,7 @@ Delta di partenza: **−92,91 / −92,91 / −57,91 / −57,91** (xs · sm · md
 > La firma è già un'informazione: il deficit è **identico dentro le due coppie di bande** e
 > cambia di **35** fra loro. Non è rumore distribuito, sono poche cause con una soglia a md.
 
-## Testata e piede combaciano: tutto il difetto sta in `main`
+## Header e footer combaciano: tutto il difetto sta in `main`
 
 | | xs | sm | md | lg |
 |---|---|---|---|---|
@@ -941,7 +941,7 @@ ellissi sostituite da istanze. Dopo: `(216,216,216)` su tutti e due i lati.
 
 Le regioni in testa al diff minimizzano tutte a `dx`/`dy` fra −1 e +1 con diff 1÷17 — cioè
 antialiasing sub-pixel su una pagina stretta — tranne quella del marchio «Crescere
-sostenibili» del piede, dove nessuno scostamento aiuta: è il grigio **deliberato**.
+sostenibili» del footer, dove nessuno scostamento aiuta: è il grigio **deliberato**.
 
 Guardie di forma: kit **2 `<img>` e 3 blocchi costanti** alle quattro bande, Figma **1 immagine
 e 6 blocchi costanti**. Nessuno dei due varia.

@@ -51,7 +51,7 @@ Ricomposti **38 nodi**: `box-message-default-medium` 12, `modal` 12, `box-messag
 > scatola**: 24 è la scatola del link, 30 è quella del titolo. Restano grezzi (con `card-reactive`,
 > 163×30) finché la voce non si chiude costruendo la variante che manca.
 
-Restano fuori anche i 7 `button/text/on-concept` di `header` (bottoni della testata, alcuni
+Restano fuori anche i 7 `button/text/on-concept` di `header` (bottoni dell'header, alcuni
 solo-icona: chiedono `building-block-button-icon`, da misurare), i 6 frame **vuoti** 69×28 di
 `card-bg-stretch` e l'unico `button/text/default` vuoto di `card-comparison`.
 

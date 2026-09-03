@@ -18,17 +18,17 @@ const instance = figma.selectedInstance
 //
 const primaryItems = instance.getSlot('Primary items')
 const secondaryItems = instance.getSlot('Secondary items')
-const hasIntro = instance.getBoolean('mostra-intro')
-const hasSecondary = instance.getBoolean('mostra-pannello-1')
-const showBack = instance.getBoolean('mostra-back')
-const iconClose = instance.getBoolean('chiusura-icona')
-const diskClose = instance.getBoolean('chiusura-disco')
+const hasIntro = instance.getBoolean('show-intro')
+const hasSecondary = instance.getBoolean('show-panel-1')
+const showBack = instance.getBoolean('show-back')
+const iconClose = instance.getBoolean('close-icon')
+const diskClose = instance.getBoolean('close-disc')
 const profileName = instance.getString('Profile name')
 const profileLevel = instance.getString('Profile level')
 
 // ⚠ `Panel ID`, `Accessible name` e `Title` NON CI SONO PIÙ come property
-// (dichiarate oggi: Primary items, Secondary items, mostra-intro,
-// mostra-pannello-1, mostra-back, chiusura-icona, chiusura-disco, Profile
+// (dichiarate oggi: Primary items, Secondary items, show-intro,
+// show-panel-1, show-back, close-icon, close-disc, Profile
 // name, Profile level): leggerle darebbe `undefined`, cioè id e aria-label
 // letteralmente "undefined". Questo guscio ne serve QUATTRO diversi nel
 // kit (assistenza-side / bacheca-side / menu-profilo / siti-navigazione,

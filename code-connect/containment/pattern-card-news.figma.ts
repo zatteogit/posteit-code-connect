@@ -8,7 +8,7 @@ const instance = figma.selectedInstance
 const date = instance.getString('data')
 const heading = instance.getString('heading')
 const summary = instance.getString('p')
-const body = instance.getSlot('Corpo')
+const body = instance.getSlot('Body')
 // ⚠ `Card ID` NON C'È come property dichiarata (dichiarate: Corpo, data,
 // heading, p): leggerla darebbe `undefined`, cioè letteralmente
 // "…-news-undefined" nell'id emesso sotto. Nel kit il valore non è nemmeno

@@ -13,7 +13,7 @@ struttura.
 
 `.atom/` (una trentina di set su sei page) conviveva con **`.atoms/`** (6 set, tutti su
 Section) — e per giunta **dentro la stessa famiglia**: `.atom/carousel-dot`,
-`.atom/carousel-indicator`, `.atom/carousel-servizio` accanto a `.atoms/carousel-arrow`,
+`.atom/carousel-indicator`, `.atom/carousel-serviceso` accanto a `.atoms/carousel-arrow`,
 `.atoms/carousel-b`, `.atoms/carousel-dots`. Un prefisso di tier che esiste in due grafie
 non è un dettaglio estetico: è ciò su cui ogni censimento filtra.
 
@@ -54,7 +54,7 @@ unifica col `posteid/data` già minuscolo) · `Embed/video` · `List/file` · `M
 `Modal` → `modal` · `Footer` → `footer` · `Footer-MiCo` → **`footer/milano-cortina`**.
 
 L'ultimo è l'unico che cambia forma e non solo grafia: `Footer-MiCo` era un nome di famiglia
-a sé per quella che è la **variante Milano Cortina del piede**, e `footer/milano-cortina`
+a sé per quella che è la **variante Milano Cortina del footer**, e `footer/milano-cortina`
 la mette dove il file mette le sorelle (`header/cart-bar`) — con la sigla sciolta, che nel
 nome di un componente vale più della brevità.
 

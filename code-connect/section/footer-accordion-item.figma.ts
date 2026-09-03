@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// Una colonna del piede quando, sotto 992, diventa una voce di accordion.
+// Una colonna del footer quando, sotto 992, diventa una voce di accordion.
 // Nel kit è un `.panel` dentro
 // `.panel-group.panel-group-unique.panel-group-accordion#accordion-footer-info`
 // (footer-content-info.html righe 118-136), e l'intera riga che lo contiene è
@@ -18,7 +18,7 @@ const label = instance.getString('label')
 // ⚠ `Id suffix` NON C'È PIÙ (dichiarate oggi: label, Voci, Focus Ring,
 // state): leggerla darebbe `undefined`, cioè id tipo "headingFooterundefined"
 // su TUTTE le istanze — peggio del difetto che risolveva. Nel kit
-// (footer-content-info.html) le cinque colonne del piede portano i suffissi
+// (footer-content-info.html) le cinque colonne del footer portano i suffissi
 // "01".."05", uno diverso per istanza, perché sono cinque voci di
 // accordion sulla stessa pagina e gli id devono restare unici. Non c'è un
 // unico valore corretto: emetto "01" — la prima colonna, quella del
@@ -28,10 +28,10 @@ const label = instance.getString('label')
 const idSuffix = '01'
 
 // IL CORPO È UNO SLOT, e la ragione è editoriale prima che tecnica: le cinque
-// colonne del piede hanno link diversi e in numero diverso l'una dall'altra.
+// colonne del footer hanno link diversi e in numero diverso l'una dall'altra.
 // Cablare tre voci nel componente le farebbe comparire in ogni colonna.
 // `getSlot` torna `ResultSection[]`: si interpola, mai concatenato.
-const voci = instance.getSlot('Voci')
+const voci = instance.getSlot('Items')
 
 // closed/open è l'idioma Bootstrap `collapse`, e tocca DUE elementi con due
 // coppie di classi che devono restare coerenti (footer-content-info.html 124-128

@@ -71,7 +71,7 @@ confrontando sempre col kit per la resa.
 - **`node.description` si ri-scappa a ogni scrittura.** Sciolte tutte il 02/09 (222 → 2); la
   classe si rigenera, quindi il censimento va rifatto dopo ogni giro che tocca le descrizioni,
   e mentre si scrive si usano i caratteri tipografici (`«picture»`, `’`, `”`, `€`).
-- Il marchio del piede a xs rende **117** di inchiostro contro i **124** del kit, su tutte e 50
+- Il marchio del footer a xs rende **117** di inchiostro contro i **124** del kit, su tutte e 50
   le pagine (aperta dal 21/08).
 - **12 sottolineature** di nodo intero sono ancora a `textDecorationOffset: AUTO`, da calibrare
   al loro tier di componente.
@@ -199,7 +199,7 @@ Diario:
    in [`scratchpad/concept-b-pattern.md`](scratchpad/concept-b-pattern.md) — si chiude in
    questa fascia.
 2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
-3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+3. ⚠ **Il marchio del footer a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
    50 le pagine (aperta dal 21/08).
 4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
    appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
@@ -240,7 +240,7 @@ Diari: [`scratchpad/schermata-a06.md`](scratchpad/schermata-a06.md) e il §5 di
 1. **Le 8 `⬜`**, per grappolo: `b01`–`b05`, `cerca-risultati-luoghi`, `hub-scheda`,
    `assistenza-recupero-credenziali` — tutte a Σ 0 sui numeri, manca il cancello visivo.
 2. **Le 3 `✅⚠`** — `scheda-default`, `landing`, `premium` — gate ereditato, non eseguito.
-3. ⚠ **Il marchio del piede a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
+3. ⚠ **Il marchio del footer a xs** rende 117 di inchiostro contro i 124 del kit, su tutte e
    50 le pagine (aperta dal 21/08).
 4. ⚠ **12 sottolineature di nodo intero** sono ancora a `textDecorationOffset: AUTO`:
    appartengono a componenti (`link/default` e sorelle) e vanno calibrate al loro tier.
@@ -266,7 +266,7 @@ tre correzioni.
 
 | difetto | raggio d'azione |
 |---|---|
-| l'asse **`valore-in-evidenza`** del set boxed esisteva, rendeva il blu giusto e aveva **0 consumatori su 84 istanze** | 12 istanze (a05 è l'unica pagina con `.text-emphasis` sui valori) |
+| l'asse **`value-emphasis`** del set boxed esisteva, rendeva il blu giusto e aveva **0 consumatori su 84 istanze** | 12 istanze (a05 è l'unica pagina con `.text-emphasis` sui valori) |
 | contenuto dei box e nota (il `<br>` come **U+2028**) | a05 |
 | la nota **8px più in basso** con l'altezza del blocco esatta — due errori che si compensano | main `template=boxed`, **7 pagine** |
 
@@ -354,7 +354,7 @@ caso base, l'istanza la sovrascrittura. **Non** è esprimibile con la collection
 stati del kit sono **tre** e i modi sono **due**.
 
 Residui dichiarati, nessuno di questa schermata: il grigio **deliberato** di «Crescere
-sostenibili» (114 blocchi su 1819 a xs, il 6 % da solo), il **marchio del piede a xs** a 117
+sostenibili» (114 blocchi su 1819 a xs, il 6 % da solo), il **marchio del footer a xs** a 117
 contro i 124 del kit (voce aperta dal 21/08 su tutte e 50 le pagine), e l'antialiasing
 sub-pixel del kit contro quello in scala di grigi di Figma.
 
@@ -720,7 +720,7 @@ dei due era fra le 14 istanze appena sistemate: **22 nodi in più**.
 
 | difetto | dove | n |
 |---|---|---|
-| `w 1317` in un genitore da 940, `x −188,5` | le due varianti `breakpoint=md` di `banner-campagna` (sulla MAIN) | 14 |
+| `w 1317` in un genitore da 940, `x −188,5` | le due varianti `breakpoint=md` di `banner-campaign` (sulla MAIN) | 14 |
 | `w 1317` in un genitore da 940 | `scheda-default — md` | 1 |
 | vincolo `MIN` dove la regola è `MAX` | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
 
@@ -868,7 +868,7 @@ La giornata e' tutta in `PIANO-ARCHITETTURA.md`.
 |---|---|
 | **Tassonomia** (`scratchpad/tassonomia.md`) | il punto vuol dire INTERNO. 34 set scoperti in due giri, sulla misura «chi mette il contenuto nello slot, il consumatore o il main»; cinque doppioni vivi su `.backup` scambiati e cancellati; `.pattern/page-background` confermato interno (E200, A0) |
 | **Orfane** (`scratchpad/orfane-stato-28-08.md`) | 27 variabili deprecate e **cancellate** (direttiva «deprecata vuol dire cancellata»), dopo il censimento sui quattro carrier su 146.008 nodi; tre difetti di tier cablati |
-| **Morsetti** (`scratchpad/morsetti-card.md`, `censimento-morsetti.md`) | page Card 64 letterali → 5, poi il giro esteso alle altre nove; i morsetti di **radice** censiti (51 set con asse `breakpoint`, 32 col morsetto, 10 morsi su 603 istanze) e chiusi: tolto il pin di modo da `carousel-servizi` (200px di sbordo su cinque pagine), sentinella `9999` via, `hero-homepage` riallineata alle sue tre finestre |
+| **Morsetti** (`scratchpad/morsetti-card.md`, `censimento-morsetti.md`) | page Card 64 letterali → 5, poi il giro esteso alle altre nove; i morsetti di **radice** censiti (51 set con asse `breakpoint`, 32 col morsetto, 10 morsi su 603 istanze) e chiusi: tolto il pin di modo da `carousel-services` (200px di sbordo su cinque pagine), sentinella `9999` via, `hero-homepage` riallineata alle sue tre finestre |
 | **Assi** (`censimento-architettura.md` §1) | collassati i due invarianti veri: `.atoms/carousel-b-item` 15 varianti → 5 (partizione **non contigua** `xs \| sm+lg \| md`, che un asse variante non sa esprimere) e `abstract/search` 4 → 1 (le quattro differivano **solo per il pin del modo**) |
 | **Ancore** (§7) | **199 set su 199** hanno ora un'ancora leggibile a macchina |
 | **Trendy** | lo sfondo alla misura e all'ancoraggio del kit (asset 1138, basso-DESTRA al padding box) e le dieci varianti che non avevano nessun `fill`: il kit dipinge 1px di bordo col `background-color` |
@@ -1144,7 +1144,7 @@ che le contiene** (l'unica di quattro leve provate che attecchisce).
 | `home` | Σ 123 | Σ 98 |
 
 Su `landing`/`premium` restavano due residui: la card `reactive` **centrale** non porta
-`.btn-container mt-2` (piede 52/44, non 60/52 — e le sette di `scheda-default`, che
+`.btn-container mt-2` (footer 52/44, non 60/52 — e le sette di `scheda-default`, che
 `mt-2` ce l'hanno, non vanno toccate); e a xs l'ultima riga di card teneva il proprio
 margine dove a sm/md/lg e' gia' 0 (il `.row-fix`).
 
@@ -1189,7 +1189,7 @@ checksum delle altezze e' rimasto **557.250,8827 a ogni singolo passo dei nove**
 
 **Falsi positivi dichiarati** (esclusi dal predicato, ognuno guardato prima): `Track` 32
 (la pista della progress bar, che dipinge dal genitore), `left` 18 (il gruppo di sinistra
-della testata, vuoto per centrare il marchio), `col` 3 (il distanziatore che da' meta'
+dell'header, vuoto per centrare il marchio), `col` 3 (il distanziatore che da' meta'
 pannello al trendy), piu' i nodi il cui **nome dichiara** di essere uno spazio. `left` e
 `col` si sono qualificati con la stessa prova, che non chiede il kit: **mancano entrambi a
 xs**, cioe' esattamente dove il modello non li richiede.
@@ -1617,7 +1617,7 @@ Sui numeri, due difetti in un blocco solo (`abstract/default-12col`, −33/−97
 
 Col cancello visivo, **sei difetti a delta di altezza zero**: l'illustrazione dell'hero
 mancante (un `background-image` di `myp.css`, non un `<img>`), il pattern `::after` di
-`mode-reverse`, l'anello di completamento (era la famiglia della TESTATA), il grassetto di
+`mode-reverse`, l'anello di completamento (era la famiglia della HEADER), il grassetto di
 `<strong>`, un punto di troppo, e il titolo centrato a xs dove il kit lo vuole a sinistra.
 
 ### Aperte, di sistema (misurate, NON eseguite)
@@ -1746,7 +1746,7 @@ di default e stati d'interazione, misurati).
 1. **`Card/bg/stretch` ha un morsetto sulla main**: `minWidth 471` / `maxWidth 472`, che
    `overriddenFields` non elenca.
 2. Le tre voci di `scratchpad/schermata-brand.md` §9: le 16 card di `home` ad altezza
-   congelata, l'asse `size` mancante su `.atom/carousel-servizio/sm-xs`, `hub-indice` a +2.
+   congelata, l'asse `size` mancante su `.atom/carousel-serviceso/sm-xs`, `hub-indice` a +2.
 3. **Difetti del kit da segnalare, non da modellare**: le funzioni che aprono il livello 1 del
    menu a pannelli sono **commentate** in `utilita.js` (496-559) — CSS e markup vivi su 31
    pagine; **37 pagine** hanno un bottone `aria-controls="drilldown-menu"` e l'elemento esiste
@@ -2024,7 +2024,7 @@ sceglierne una, **rigenera la base**.
 Aperte e nominate su `home`, tutte senza effetto sull'altezza:
 - il **+1** del `.main-pills-wrap` della campagna, misurato e non attribuito;
 - la **pista dei servizi parte 12 px piu' a destra** del kit (proprieta' di
-  `carousel-servizi`, condivisa con `myposte-index`, `conti` e `carte`);
+  `carousel-services`, condivisa con `myposte-index`, `conti` e `carte`);
 - le **`content-heading` centrate a xs** su altre pagine (`appuntamenti-home`, `landing`,
   `premium`, `brand` in un censimento parziale). ⚠ La regola **non e' universale**: il kit usa
   sei combinazioni di classe diverse e a xs la base e' `center`. Va misurato per intestazione.
@@ -2057,7 +2057,7 @@ float** già argomentato, uguale su tutte le bande. Blocchi 8x8 di `carte`:
 ### Che cosa è stato fatto
 
 1. **Frecce del carosello.** slick le inietta a runtime, quindi ci sono a tutte le bande;
-   `.atoms/carousel-arrows` esisteva già e non era mai stata messa. Aggiunte a `carousel-servizi`
+   `.atoms/carousel-arrows` esisteva già e non era mai stata messa. Aggiunte a `carousel-services`
    (3 varianti, con `slick-list` come nodo che ritaglia e la coppia `ABSOLUTE` fuori dal box) e al
    carosello `carte payment` di xs: x resa **310 · 652 · 890 · 1145**, il kit al pixel.
 2. **Asse icona su `.atom/tab/tab-item`** — `Has Icon` (default `false`) + `Icon Type`, gap 4, col
@@ -2084,7 +2084,7 @@ float** già argomentato, uguale su tutte le bande. Blocchi 8x8 di `carte`:
 
 Property `Has Icon` + `Icon Type` su `.atom/tab/tab-item`, `Icon Type` su
 `box-message/rack/custom`; variabile `component/carousel/servizi/arrows-offset-top` (0·0·10·0);
-`carousel-servizi` ristrutturato con un figlio `slick-list` che ritaglia. Descrizioni riscritte
+`carousel-services` ristrutturato con un figlio `slick-list` che ritaglia. Descrizioni riscritte
 sui tre set toccati.
 
 ### Sette cose che il giro ha insegnato
@@ -2169,7 +2169,7 @@ diario è cresciuto, ed è il gate di igiene ad averlo trovato.
 Componenti `box-message/rack/payment-card`, `box-summary/riepilogo`, `payments-bp` (page
 `Asset`). Variabili `utility/display/hidden-xs`, `utility/spacing/n3-sm-n4`,
 `component/tile/row/actions-padding-top`, `component/summary/bg/{width,height,offset-right,offset-bottom}`,
-`component/summary/riepilogo/{wrap,col-1,col-2}-width`,
+`component/summary/account/{wrap,col-1,col-2}-width`,
 `component/summary/riepilogo-conti/{wrap-width,col-1-width,col-2-width,iban-buttons-gap}`.
 Asset caricati: `payments-bp`, `bg-conti`.
 
@@ -2201,7 +2201,7 @@ Asset caricati: `payments-bp`, `bg-conti`.
    Va cercato negli altri blocchi di `conti` a sm.
 2. **I blocchi per-pagina residui di `carte`** (−79,68 / −34,25 / −23,43 / −60,68). Misure
    kit-side già fatte in `scratchpad/kit-misure-carte-blocchi-2-3-4.md`; resta da confrontare la
-   riga meta della testata («BancoPosta online — Internet Banking / Ultimo accesso»), che in
+   riga meta dell'header («BancoPosta online — Internet Banking / Ultimo accesso»), che in
    Figma sta sopra l'h1 e nel kit accanto.
 3. **Il residuo di 1,64 della nav-tabs**: `ul` con padding `4/0/24/0` e `li` a margine −1 fanno
    75,64 nel kit contro i 74 del componente condiviso. Vale su tutte le pagine con le tab.
@@ -2332,7 +2332,7 @@ una conversione strutturale e il difetto dominante era un'altra cosa. È la quar
    (`SEGNALAZIONE-LIBRARY.md`), come `ico-generic-document` (§8).
 4. **Due debiti sullo SLOT di `button-group/default`**, scritti nella descrizione del set:
    `createSlot()` genera un id di property nuovo a ogni chiamata, quindi il set dichiara
-   **quattro** property `Bottoni` (stesso debito di `main-pills` e `banner-campagna`); e
+   **quattro** property `Bottoni` (stesso debito di `main-pills` e `banner-campaign`); e
    `setProperties` su figli di slot **ereditati** è mutuamente esclusivo fra fratelli, quindi
    chi scriverà sulle 685 istanze deve **materializzare** il contenuto prima, oppure scrivere
    `characters` direttamente.
@@ -2379,7 +2379,7 @@ segnaposto (771 · 537 · 529 · 535); **sei blocchi su dieci** che non portavan
 2. **`campaign-alfa-00` e `-02` rendono le frecce del carosello in flusso a xs**: +4,01
    ciascuno, ed è l'unico residuo di altezza di `landing`. `has carousel` accende
    `.atoms/carousel-arrows` dentro `content-wrap`; nel kit le frecce sono fuori flusso e la
-   card senza carosello non le ha affatto. La famiglia `banner-campagna` è condivisa da otto
+   card senza carosello non le ha affatto. La famiglia `banner-campaign` è condivisa da otto
    pagine: va misurata prima di toccarla.
 3. **La `row-group` del blocco 8 di `landing` non è auto-layout**: 9 celle in assoluto dove il
    kit ha **tre** `.row.equalize-group`. Il margine dell'ultima riga di card è portato a mano
@@ -2718,7 +2718,7 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    **fasce a tutta banda** (`tools/gate/fasce_kit.mjs`, 50 pagine × 4 larghezze dal DOM). Ha
    trovato che **14 pagine su 50 non avevano lo sfondo di pagina** che il kit disegna
    (`body.pattern-*` → SVG 2300×6000, `core.css:7564-7610`): 56 frame. Corretto — creata la
-   variante `pattern=bottom-02` mancante e acceso `mostra-sfondo` su 56 frame; ora 16 pagine su
+   variante `pattern=bottom-02` mancante e acceso `show-bg` su 56 frame; ora 16 pagine su
    16, **0 difetti**, 200 altezze ferme.
    Diario: [`scratchpad/censimento-sfondi.md`](scratchpad/censimento-sfondi.md).
    **La pila**, seconda metà della voce, chiusa lo stesso giorno: censite le 200 bande col
@@ -2735,7 +2735,7 @@ sono scheletri, Σ 1014 / 3116 / 3673.
 5. ~~**Le bolle `.animation-objgroup`**~~ — **chiuse il 13/08**. Decisione dell'utente: un
    **fotogramma dichiarato**, t = 12,5 s. Costruito `.atom/animation-objgroup` (asse
    `gruppo = 01|02`) e messo nelle 5 varianti `concept=b` di `hero/intro`, acceso da un BOOLEAN
-   `mostra-bolle`. La forma che rende tutto possibile e' il **binario**: `relative-transform`
+   `show-bubbles`. La forma che rende tutto possibile e' il **binario**: `relative-transform`
    non e' sovrascrivibile su un'istanza, quindi le posizioni devono essere indipendenti dalla
    larghezza — un frame largo 0,01 con vincolo `SCALE` porta la percentuale, la forma dentro
    porta l'offset costante. Il tema segue la collection `Theme`, non un asse.
@@ -2746,7 +2746,7 @@ sono scheletri, Σ 1014 / 3116 / 3673.
    `.slick-slider .slick-list { margin-bottom }` (accessible-slick-theme.css:129, che mordono
    solo a xs perche' da sm il `max-height: 362px` li clampa) e ce n'erano 8 di troppo per un
    doppio conteggio del margine del bottone (`my-3` sostituisce il `margin-bottom: 8` di
-   `.btn-container`). Correggendo sono emersi **tre difetti della main `banner-campagna`** che
+   `.btn-container`). Correggendo sono emersi **tre difetti della main `banner-campaign`** che
    `cerca` mascherava con override — bottone `Size=default` con icona dove il kit da'
    `.btn-xs` senza, un **secondo bottone acceso** che il kit non ha, `p-small` senza il
    margine 8 — e un difetto dello strumento: `dump_altezze.js` leggeva `n.height`, stantio
@@ -2941,8 +2941,8 @@ frame di blocco in Figma non pinnano `default` — e' lo stesso invariante che h
 
 ## Aperti nominati, senza schermata assegnata
 
-- **L'include del piede** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
-  pagine, va misurato al turno di una schermata dove il piede e' il soggetto.
+- **L'include del footer** si sposta di ~20px al suo interno a sm: vale per tutte e 50 le
+  pagine, va misurato al turno di una schermata dove il footer e' il soggetto.
 - **`pills-light-usefull-link-01` su `gamma` e `scheda-default`.** Il kit lo include anche li'.
   In Figma su `gamma` il blocco usa `col-sm-10 col-sm-push-1` dove il kit dice `col-md-*` e il
   `main-pills` rende **1164 dentro una colonna di 946**; su `scheda-default` c'e' **solo il
@@ -3187,13 +3187,13 @@ passo del giro.
 
 #### Il riallineamento del 19/08 — quattro giorni di lavoro grafico, due gate rossi
 
-Il giro sulla struttura (`landing`, `premium`, piede, caroselli) ha spostato
+Il giro sulla struttura (`landing`, `premium`, footer, caroselli) ha spostato
 componenti sotto ai template, e i controlli di accordo l'hanno detto **prima**
 di qualunque lettura a mano:
 
 | gate | difetto |
 |---|---|
-| `check_template_props` | `banner-campagna` leggeva `title`, `lead`, `p`, `note`: quattro property **non più dichiarate**, i testi sono passati nel pannello |
+| `check_template_props` | `banner-campaign` leggeva `title`, `lead`, `p`, `note`: quattro property **non più dichiarate**, i testi sono passati nel pannello |
 | `check_template_enums` | `main-pills` non mappava `tone=lead`, nato col blocco `landing`/`premium`: **rendeva `undefined`** |
 
 Chiusi tutti e due, più la copertura: **otto template nuovi** — i cinque
@@ -3201,7 +3201,7 @@ componenti nati in questi giorni (`.building-blocks/campaign-slide`,
 `.building-blocks/hero-slide`, `.building-blocks/footer/accordion-item`,
 `.atom/carousel-dot`, `.atoms/carousel-dots`), i due SVG di card reattiva
 (`ico-cloud-lettera`, `ico-cloud-raccomandata`) — e **tre aggiornati**
-(`banner-campagna` e `.atoms/carousel-b` passati agli SLOT, `main-pills` col
+(`banner-campaign` e `.atoms/carousel-b` passati agli SLOT, `main-pills` col
 quarto tono).
 
 > **Il conteggio dei puntini era cablato e nessun gate poteva vederlo.**
@@ -3312,15 +3312,15 @@ suo elenco — l'elenco lo rifà `tools/check_template_props_unread.mjs`.
 | Quante | Property | Verdetto |
 |---|---|---|
 | 14 | `Focus Ring` (bottoni, link, tutti gli input) | **legittima** — `:focus` è una pseudo-classe, non c'è nessuna classe da emettere. Solo `button/default/on-light` la legge, e lo fa per documentarla: incoerenza di stile, non difetto |
-| 5 | `mostra-specifica` (media/*, comparison, banner-campagna) | **legittima** — governa i rettangoli `SPECIFICA FOCUS — …`, cioè la sovrapposizione di documentazione di `ASSET-GRAFICI.md`. È una didascalia del disegno, non markup |
+| 5 | `show-spec` (media/*, comparison, banner-campaign) | **legittima** — governa i rettangoli `SPECIFICA FOCUS — …`, cioè la sovrapposizione di documentazione di `ASSET-GRAFICI.md`. È una didascalia del disegno, non markup |
 | 1 | `theme` su `Card/trendy/stretch` | **legittima** — il template lo legge dai `metadata.props` dell'istanza **figlia**, che è la fonte unica. Il controllo guarda solo il ricevente e non lo distingue |
 | 1 | `In bordered table` su `.atom/table/caption` | **legittima, e già scritta nel template**: la condizione del kit sta sull'ANTENATO (`table.table-bordered`), le classi della caption non cambiano |
 
 **I quattordici chiusi**: `content-pattern` sui tre abstract, i quattro di
 `Modal`, `Titolo` di `abstract/search`, `state` di `.atom/pagination/control`,
 `breakpoint` di `box-message/default/large`, `layout` di `button-group/default`,
-`has CTA` e `content` di `Card/simple/default`, `valore-in-evidenza` dello spec
-prezzo, `mostra-fascia-superiore` del `Footer`, e i due slot di `hero-homepage`.
+`has CTA` e `content` di `Card/simple/default`, `value-emphasis` dello spec
+prezzo, `show-top-band` del `Footer`, e i due slot di `hero-homepage`.
 
 Quattro chiusure hanno richiesto una misura kit-side, e ognuna ha prodotto un
 fatto che vale oltre il caso:
@@ -3333,12 +3333,12 @@ fatto che vale oltre il caso:
 - **`content=related-links` aggiunge una lista `hidden-xs`**: sotto 768 quei
   link **spariscono**. Non è riflusso, è contenuto che a xs non c'è, e un asse
   senza breakpoint non sa dirlo.
-- **`valore-in-evidenza` ha una controparte vera e simmetrica**: nel kit
+- **`value-emphasis` ha una controparte vera e simmetrica**: nel kit
   `fs-medium fw-bold mb-0 text-emphasis` (blu) e la stessa senza (nera)
   compaiono **tre volte ciascuna** dentro `advantage-detail-spec`. Non è un
   default con un'eccezione: sono due rese pari. ⚠ I valori di variante sono
   `True`/`False` **con la maiuscola** — in minuscolo la lettura resta `undefined`.
-- **`mostra-fascia-superiore` non segue l'area.** Dei 54 file del kit **due
+- **`show-top-band` non segue l'area.** Dei 54 file del kit **due
   rendono solo la coda** del footer — `banner` e `login` — cioè una pagina
   pubblica e una di accesso. Per questo in Figma è un booleano accanto ad `area`
   e non un suo terzo valore.

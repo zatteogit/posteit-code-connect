@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 
-// LA TESTATA È UNA SOLA FAMIGLIA PER TUTTI GLI AMBITI (rifatta il 31/07), ed è
+// LA HEADER È UNA SOLA FAMIGLIA PER TUTTI GLI AMBITI (rifatta il 31/07), ed è
 // l'unico componente di questo file che sta su tutte e 50 le pagine.
 //
 // Nel kit NON è un include unico: è un `<header>` che contiene blocchi
@@ -31,7 +31,7 @@ const instance = figma.selectedInstance
 //  - `myposte/*` NON HA LA FEDBAR: il gruppo di sinistra della navbar («Vai a
 //    Poste.it») è ciò che ne prende il posto, e sotto sm sparisce anche quello;
 //  - `<header class="sticky">` ovunque TRANNE il flusso (`vol-01`, `login`),
-//    dove è `<header>` nudo — la testata di flusso non si aggancia allo scroll.
+//    dove è `<header>` nudo — l'header di flusso non si aggancia allo scroll.
 //
 // ⚠ RISCRITTO IL 05/08. Questo template leggeva `getEnum('state', …)` coi valori
 // `not-logged-in | logged-in | scrolled`: una property che sul componente NON
@@ -68,7 +68,7 @@ const hasStickyCta = instance.getEnum('sticky-cta', {
 
 // I QUATTRO BOOLEANI SONO INTERRUTTORI D'ISTANZA, e si compongono con le
 // variabili responsive: i primi dicono «questa pagina ha la barra / il menu /
-// la lente / l'assistenza», le seconde a quali bande si vedono. Per una testata
+// la lente / l'assistenza», le seconde a quali bande si vedono. Per un header
 // senza azioni, come PosteID, si spengono i CONTENUTI e si lasciano vivi i
 // frame laterali — nasconderli romperebbe la simmetria che centra il marchio.
 const showTopBar = instance.getBoolean('show-top-bar')
@@ -291,7 +291,7 @@ const stickyCtaBar = hasStickyCta
 //    `.side-offcanvas` (`aria-controls` lo nomina: `assistenza-side`,
 //    `bacheca-side`, `menu-profilo`, `siti-navigazione`, `drilldown-menu`), e
 //    quei pannelli sono componenti a sé (`offcanvas`, `drilldown-menu`).
-//    Chi istanzia la testata deve montarli accanto, o i bottoni non aprono nulla.
+//    Chi istanzia l'header deve montarli accanto, o i bottoni non aprono nulla.
 // 8) IL BERSAGLIO DI OGNI AZIONE NON HA PROPERTY: `aria-controls` e
 //    `data-menu-pnl` sono l'unica cosa che distingue un'azione dall'altra, e in
 //    Figma non ci sono. Emetto quelli del kit.

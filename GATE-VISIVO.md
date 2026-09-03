@@ -92,8 +92,8 @@ sistema decine di frame.
 
 | # | difetto | dove | raggio |
 |---|---|---|---|
-| 1 | ~~**Badge «Crescere sostenibili» del piede**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
-| 2 | ~~**Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file**~~ — **CHIUSA l'08/08.** La violazione di provenienza era vera; l'accusa di «rese male» **no** (v. §8). I cinque marchi non esistono nella library esterna — provato per **enumerazione completa**, 3.713 componenti su 17 pagine — quindi al loro posto ci sono ora istanze del segnaposto remoto `dettaglio/000a-placeholder-c`, con il nodo che dichiara quale marchio manca. Segnalazione in [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md); tracciati salvati in `scratchpad/social-glifi-rimossi.md`. **Resta aperto** l'ordine invertito su `milano-cortina` | `.atoms/social-icons` 2993:2104, piede di tutte le pagine | **50 pagine** |
+| 1 | ~~**Badge «Crescere sostenibili» del footer**~~ — **NON è un difetto di questo file.** Il nodo si chiama `sostenibili (SEGNAPOSTO — asset assente in library)`: è un segnaposto **dichiarato**, cioè la forma corretta prevista dalle regole quando la library esterna non ha l'asset. Da **segnalare** a chi possiede la library, non da correggere qui | tutte le pagine | (buco di library) |
+| 2 | ~~**Icone social: cinque glifi di marca su sei sono VECTOR disegnati in questo file**~~ — **CHIUSA l'08/08.** La violazione di provenienza era vera; l'accusa di «rese male» **no** (v. §8). I cinque marchi non esistono nella library esterna — provato per **enumerazione completa**, 3.713 componenti su 17 pagine — quindi al loro posto ci sono ora istanze del segnaposto remoto `dettaglio/000a-placeholder-c`, con il nodo che dichiara quale marchio manca. Segnalazione in [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md); tracciati salvati in `scratchpad/social-glifi-rimossi.md`. **Resta aperto** l'ordine invertito su `milano-cortina` | `.atoms/social-icons` 2993:2104, footer di tutte le pagine | **50 pagine** |
 | 3 | **Il nome del componente usato come etichetta utente** — «Card simple icon», «Card Reactive», «Card Picture mosaic», «Card Bg config default» sono resi *in chiaro* al posto del testo del kit. **Misurata l'08/08 (§9): non è un difetto di pagina.** 1.564 rese da **80 sorgenti**, di cui **74 sono il testo di default dei main** — si corregge un tier più giù, e le 11 sezioni si sistemano insieme | 11 sezioni su 14; sorgenti elencate in §9 | **≥ 9 pagine, 80 nodi** |
 | 4 | **CTA «Acquista online» ovunque**, anche dove il kit dice altro: «Spedisci online» (a01, b02), «Accedi» (servizi online), «Chatta con l'assistente digitale» (assistenza-home) | 5 sezioni | **≥ 8 pagine** |
 | 5 | **Blocco prezzo segnaposto** «Advantage / 7,00 € / 8,99 € / Lorem ipsum dolet» al posto del prezzo del kit | a01, a06, `cerca-risultati`, `serv-online-spedizioni` | **≥ 6 pagine** |
@@ -258,7 +258,7 @@ la somma di tutti i difetti di una pagina e quindi non ne nominano nessuno. Ades
 difetti hanno un nome, e l'ordine cambia:
 
 1. **§3 per intero** — dieci difetti, decine di pagine ciascuno. Le voci 1 e 2 sono
-   **chiuse** (§8): il badge del piede non era un difetto, le icone social sì ma di
+   **chiuse** (§8): il badge del footer non era un difetto, le icone social sì ma di
    sola provenienza, e sono ora segnaposto dichiarati. Entrambe vivono adesso in
    [`SEGNALAZIONE-LIBRARY.md`](SEGNALAZIONE-LIBRARY.md), perché la palla è di chi
    possiede la library esterna: **non si importano asset in questo file**. Restano
@@ -386,7 +386,7 @@ componenti su tutte e 17 le pagine**, contati per pagina.
 
 Il segnaposto **peggiora la resa** rispetto al kit su tutte e 50 le pagine, e questo
 non si nasconde: è il prezzo scelto dall'utente perché la lacuna resti visibile. Resta
-aperto anche **l'ordine invertito su `milano-cortina`**, che è un difetto del piede di
+aperto anche **l'ordine invertito su `milano-cortina`**, che è un difetto del footer di
 quella pagina e non del set. E i tracciati rimossi stanno in
 `scratchpad/social-glifi-rimossi.md`, così la decisione è reversibile **dal repo** e
 non solo dalla cronologia Figma.
@@ -519,7 +519,7 @@ stretta ne era solo il sintomo.
 
 Cercare «griglie strette» non funziona — il primo tentativo (`figlio < 120px che
 contiene testo`) ha restituito **505 righe**, e le peggiori erano le righe `Copyright`
-del piede, dove figli stretti sono **corretti**. *Un conteggio sorprendente è
+del footer, dove figli stretti sono **corretti**. *Un conteggio sorprendente è
 un'ipotesi sul selettore, non un carico di lavoro*, e quel selettore è stato buttato.
 
 La firma che discrimina è **il testo, non la colonna**: una `TEXT` larga meno di 60px e
@@ -552,13 +552,13 @@ L'anello è **66px costante** a 414 · 768 · 1024 · 1334 (50 di SVG + 16 di `p
 testo prende tutto il resto.
 
 In Figma la riga portava invece **due** testi: `box-body`, che è quello del kit,
-schiacciato a **1px**; e una seconda copia dentro `progress-livello-profilo`, un'istanza
+schiacciato a **1px**; e una seconda copia dentro `progress-profile-level`, un'istanza
 **FIXED a 388** che contiene anello 64 *più* un'etichetta da 300. Sommati, 388 su una
 riga di 390: al testo del kit restava 1px, e da lì l'a-capo per carattere.
 
 > **Il componente si è smascherato da solo, con la propria descrizione.**
-> `progress-livello-profilo` è ancorato a `navbar-content-default-logged.html:57-63`,
-> cioè al **blocco livello utente della testata loggata**. Non c'entra niente con la
+> `progress-profile-level` è ancorato a `navbar-content-default-logged.html:57-63`,
+> cioè al **blocco livello utente dell'header loggata**. Non c'entra niente con la
 > pagina profilo: è un blocco di navbar usato come blocco di pagina. *Prima di misurare
 > perché un componente rende male, leggi a che cosa dice di essere ancorato* — qui
 > l'ancora ha dato la diagnosi in una riga, e nessuna geometria l'avrebbe suggerita.
@@ -620,7 +620,7 @@ Voce 10 del §3, e quarta tabella del §4. **Cinque righe chiuse a 390 esatti** 
 
 | tentativo | criterio | esito |
 |---|---|---|
-| 1 | figlio < 120px che contiene testo | **505 righe** — le peggiori erano i `Copyright` del piede, dove figli stretti sono corretti |
+| 1 | figlio < 120px che contiene testo | **505 righe** — le peggiori erano i `Copyright` del footer, dove figli stretti sono corretti |
 | 2 | `TEXT` larga < 60 e alta > 90 (a-capo per carattere) | **48 casi**, nessun falso positivo, ma vede solo i più estremi |
 | 3 | riga `row*`, `NO_WRAP`, gutter 24, figli card `FILL`, su banda **414** | **le griglie vere**, comprese quelle che non arrivano all'a-capo per carattere |
 

@@ -37,7 +37,7 @@ dove NON lavorare.
 |---|---|---|---|---|
 | 1 | `.btn.btn-link:active` (core.css:10322 + bootstrap) | `link/default` | **`State=pressed`** — il kit da' `#00297A`, l'asse si fermava a `enabled\|hover` | +2 varianti |
 | 2 | `.btn.btn-link:hover` | `link/default` | la variante `hover` portava la **underline giusta e il colore sbagliato**: `label` era legata a `.../label/enabled` | rilegata a `.../label/hover` |
-| 3 | `.keybtn:hover` / `:focus` (core.css:12538, :12547) | `.atom/carousel-servizio/sm-xs` | **nessun asse di stato**: era un COMPONENT nudo, zero property | set `State = enabled\|hover` + anello + `Focus Ring` |
+| 3 | `.keybtn:hover` / `:focus` (core.css:12538, :12547) | `.atom/carousel-serviceso/sm-xs` | **nessun asse di stato**: era un COMPONENT nudo, zero property | set `State = enabled\|hover` + anello + `Focus Ring` |
 | 4 | `.navbar-object:hover span::after` (core.css:8556) | `navbar/object` | l'asse `State` c'era e **le tre varianti erano identiche alla cifra**: hover non rendeva niente e `pressed` era inventato | underline costruita, `pressed` ritirato |
 | 5 | `*:focus:not(.focus-mouse)` (core.css:1367-1400) | 15 famiglie focalizzabili | il **`Focus Ring`** — un valore solo che copre 50 pagine | +69 anelli |
 
@@ -183,7 +183,7 @@ baseline: il drilldown aperto e' piu' alto del suo frame per costruzione.
 - ✅ **`#overlay`** — chiuso al §5-bis: modellati tutti e due i veli.
 - ⚠ **La underline di `hover` su `link/default`**, persa nel giro del `focus` e non
   ripristinabile via script (§5-bis). Un gesto nell'interfaccia.
-- **`.atom/carousel-servizio/sm-xs`**: manca l'asse `size` (64 · 80 · 108) — gia' in
+- **`.atom/carousel-serviceso/sm-xs`**: manca l'asse `size` (64 · 80 · 108) — gia' in
   backlog — e ora anche l'anello di hover dovra' seguirlo (72 per `.keybtn`, 88 per
   `-large`). E l'etichetta indossa `component/button/label/xs` (14/**30**) dove il kit da'
   14/20, mentre `component/carousel/servizio/label` esiste e non la consuma nessuno: stessa

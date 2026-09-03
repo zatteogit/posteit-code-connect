@@ -10,7 +10,7 @@ const paragraph = instance.getString('p')
 // Corpo è lo slot editoriale opzionale condiviso dalle due varianti. Nel kit
 // serve soprattutto per ul.list-check; quando viene usato al posto del testo,
 // la property p dell'istanza va lasciata vuota.
-const body = instance.getSlot('Corpo')
+const body = instance.getSlot('Body')
 const hasCtas = instance.getBoolean('has-CTAs')
 
 // I due valori del set producono due strutture diverse nel kit, non solo una

@@ -92,7 +92,7 @@ sulle 200 bande, sono posate in **tre modi**:
 
 | forma | n | dove |
 |---|---|---|
-| `ABSOLUTE` (fuori flusso) | **36** | `banner-campagna`, `scheda-default`, `a02` … |
+| `ABSOLUTE` (fuori flusso) | **36** | `banner-campaign`, `scheda-default`, `a02` … |
 | `AUTO`, gap 15 sul genitore | **6** | `home xs` ×2, `brand` ×4 |
 | `AUTO`, gap 0 | **8** | `home` sm·md·lg, `index · MyPoste` ×4 |
 
@@ -193,7 +193,7 @@ famiglie distinte, e il mio censimento non li aveva visti **per il nome**.
 
 | difetto | dove | n |
 |---|---|---|
-| `w 1317` in un genitore da **940**, `x −188,5` | le due varianti **`breakpoint=md`** di `banner-campagna` (main) | 14 istanze |
+| `w 1317` in un genitore da **940**, `x −188,5` | le due varianti **`breakpoint=md`** di `banner-campaign` (main) | 14 istanze |
 | `w 1317` in un genitore da **940** | `scheda-default — md`, contenuto di pagina | 1 |
 | vincolo verticale **`MIN`** dove la regola è `MAX` | gli 8 caroselli comparison di `a02` e `scheda-default` | 8 |
 | vincolo orizzontale `MIN` dove la larghezza è quella del genitore | gli stessi 8 | 8 |
@@ -206,7 +206,7 @@ famiglie distinte, e il mio censimento non li aveva visti **per il nome**.
 > più contengono tutti e otto i difetti.
 
 > **E l'incoerenza fra fratelli li nominava tutti senza il kit.** Sei varianti su otto di
-> `banner-campagna` hanno `x 0` e la larghezza del pannello, due no; `a02 — md` ha 940 e la
+> `banner-campaign` hanno `x 0` e la larghezza del pannello, due no; `a02 — md` ha 940 e la
 > sua gemella `scheda-default — md` 1317. *Due gemelli che divergono su un numero sono il
 > rilevatore più economico che ci sia, e non chiede nessuna misura del kit.*
 

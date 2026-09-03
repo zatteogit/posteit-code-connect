@@ -3,7 +3,7 @@
 
 Non produce un'immagine da guardare: produce **numeri e riquadri**, per chiudere
 il cancello visivo senza affidarsi all'occhio — che in una sola sessione ha
-prodotto due falsi positivi (il piede «bianco», i social «resi male»).
+prodotto due falsi positivi (il footer «bianco», i social «resi male»).
 
 PERCHE' A BLOCCHI E NON PER PIXEL. Chromium e il rasterizzatore di Figma non
 antialiasano il testo allo stesso modo: un diff per pixel segna **ogni glifo**

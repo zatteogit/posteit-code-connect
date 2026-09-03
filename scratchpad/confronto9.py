@@ -5,7 +5,7 @@ F=json.load(open('scratchpad/figma9.json'))
 NAME={'pag':'serv-online-pagamenti','spe':'serv-online-spedizioni','hubi':'hub-indice','hubs':'hub-scheda',
       'app':'appuntamenti-home','land':'landing','prem':'premium','pid':'posteid','mico':'milano-cortina'}
 SKIP={'land':1,'prem':1,'mico':1}   # il blocco sr-only del kit (h=1) non e' modellato
-print(f"{'pagina':<22}{'banda':<5}{'testata':>16}{'main':>18}{'footer':>16}{'TOTALE':>18}")
+print(f"{'pagina':<22}{'banda':<5}{'header':>16}{'main':>18}{'footer':>16}{'TOTALE':>18}")
 tot={}
 for nick,fname in NAME.items():
     for w,b in zip(W,B):

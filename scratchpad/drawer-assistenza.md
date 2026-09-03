@@ -318,14 +318,14 @@ cifra. Mancava la coda: `itemSpacing` e `paddingBottom` dei due slot legati a
 > genitore. *Quando due proprietà dello stesso nodo si contraddicono e nessuna leva le riconcilia,
 > il nodo va rifatto, non convinto.*
 
-### Lo shell: header a FILL, piede e segnaposto
+### Lo shell: header a FILL, footer e segnaposto
 
 Rilievi dell'utente: *«gli header dovrebbero essere in fill»*, *«mettiamo anche il footer nello
 shell, nel main un placeholder»*, *«alziamo il viewport per far vedere tutto il contenuto»*.
 
 - Gli header erano **767 a xs** — la larghezza al modo di default della collection — perché
   nati `HUG` dentro uno slot che non li vincolava. A `FILL` prendono 414 · 768 · 1024 · 1200.
-- Piede: `footer area=pubblica` per assistenza e sites, `area=privata-…` per profilo e bacheca,
+- Footer: `footer area=pubblica` per assistenza e sites, `area=privata-…` per profilo e bacheca,
   con `breakpoint` xs · sm · md · **md a lg** (il set non ha la banda lg).
 - Nel `Contenuto` un segnaposto dichiarato: la pagina dietro il drawer è un **fondale**, non è
   sotto misura, e il nome del nodo lo dice.
@@ -394,7 +394,7 @@ tutto ciò che distingueva le quattro varianti:
 > composizioni**. E il lato non è nemmeno del componente — lo decide chi lo posa.
 
 Esito: **4 varianti → 1 componente**, `offcanvas/default` (11315:454), con
-`mostra-intro · mostra-pannello-1 · mostra-back · chiusura-icona · chiusura-disco` e due SLOT
+`show-intro · show-panel-1 · show-back · close-icon · close-disc` e due SLOT
 (`Contenuto`, `Pannello 1`). Il contenuto del pannello 0 di sites è diventato
 `.building-blocks/offcanvas/sites-panel-0`, come gli altri tre.
 
@@ -402,8 +402,8 @@ Esito: **4 varianti → 1 componente**, `offcanvas/default` (11315:454), con
 `Contenuto` e due `Pannello`, perché `createSlot()` conia un id nuovo a ogni chiamata e ogni
 variante ne voleva uno. Il componente unico ne ha **7, di cui 2 slot**, ciascuno una volta sola.
 
-**Due booleani per la X, e la ragione è del motore**: `chiusura-icona` (default `true`) e
-`chiusura-disco` (default `false`) sono due perché **Figma non sa legare un nodo alla NEGAZIONE
+**Due booleani per la X, e la ragione è del motore**: `close-icon` (default `true`) e
+`close-disc` (default `false`) sono due perché **Figma non sa legare un nodo alla NEGAZIONE
 di un booleano** — la stessa ragione per cui i due pannelli del drilldown stanno tutti e due
 nell'albero.
 

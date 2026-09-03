@@ -12,7 +12,7 @@ la tabella con la stringa `P`/`.` da confrontare con il dump dei pin lato Figma.
 
 ⚠ DUE TRAPPOLE, pagate tutte e due.
 
-1. **`.content` sta anche FUORI da `<main>`**: veste la testata e il piede. Contando
+1. **`.content` sta anche FUORI da `<main>`**: veste l'header e il footer. Contando
    tutto il documento, `banner` dava 7 blocchi invece di 2. Si conta solo dentro
    `<main>`.
 2. **Il kit COMMENTA VIA interi blocchi, e un blocco commentato non e' un blocco.**

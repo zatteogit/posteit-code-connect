@@ -194,7 +194,7 @@ e a discriminare è il breakpoint, non la famiglia.
 - **Scarto orizzontale costante di 0,75–2px** su tutta la card: la riga Figma è 663
   dove il kit dà 661,5 (md) e 813 contro 811,5 (lg). È la modellazione del gutter della
   griglia, non di questa famiglia.
-- **Il marchio «Crescere sostenibili» del piede è un grigio dichiarato**, non un buco:
+- **Il marchio «Crescere sostenibili» del footer è un grigio dichiarato**, non un buco:
   il logo è deprecato e la censura è voluta (direttiva utente, 26/08).
 - **xs resta all'11,75 %** con la schermata chiusa al pixel: su una banda da 414 ogni
   blocco di testo pesa molto, e tutte le regioni in cima al diff hanno il minimo a

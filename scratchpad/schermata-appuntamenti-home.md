@@ -235,7 +235,7 @@ con l'ancora in descrizione. Titolo a **683** a lg e **919** a xs — il kit all
 ### Residui dichiarati
 
 - Il badge **«Crescere sostenibili»** — grigio **deliberato** (decisione dell'utente, 26/08),
-  ed è la regione più accesa del piede a tutte e quattro le bande.
+  ed è la regione più accesa del footer a tutte e quattro le bande.
 - L'**antialiasing sub-pixel** del kit contro quello in scala di grigi di Figma: le colonne
   d'inchiostro coincidono entro 1px su ogni sonda (label 30/30, indirizzo 30..376 in
   entrambi), e lo scorrimento trova il minimo a `dy=0` ovunque tranne la banda del titolo,

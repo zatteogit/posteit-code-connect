@@ -54,7 +54,7 @@ sono frammentazione per variante/breakpoint.
 | `.atom/carousel-b` | 3 | 1 `Dots` | 2 |
 | `hero-homepage` | 3 | 1 `Slides` | 2 |
 | `pill-showcase` | 6 | 1 `Body` | 5 |
-| `banner-campagna` | 8 | 1 `Slides` | 7 |
+| `banner-campaign` | 8 | 1 `Slides` | 7 |
 | `main-pills` | 5 | 1 `Content` | 4 |
 
 ## 2. Regola di classificazione
@@ -183,7 +183,7 @@ come quattro copie responsive dello stesso esempio non e' ancora una famiglia.
 | `offcanvas/default` | nella baseline: due slot non descritti e Code Connect su un nodo obsoleto | **eseguito**: `Primary items 1..n` e `Secondary items 0..n`, preferred `offcanvas/item`; aggiunti `offcanvas/item` e `offcanvas/panel` per le nuove composizioni |
 | `.atom/carousel-b` e `carousel-dots` | quattro property Dots complessive senza contratto | un solo `Dots 1..n`, solo dot; valutare se i dots runtime debbano restare illustrativi e non authoring-time |
 | `hero-homepage` | tre `Slide`; Code Connect legge anche `Pillole`, non presente nelle definition live | un solo `Slides 1..n`, solo hero-slide; spostare Pillole dentro hero-slide/advantage se e' contenuto del pannello |
-| `banner-campagna` | otto property Slide senza settings | un solo `Slides 1..n`, solo campaign-slide; il kit osservato ne usa 1-2 ma il massimo non va congelato senza vincolo |
+| `banner-campaign` | otto property Slide senza settings | un solo `Slides 1..n`, solo campaign-slide; il kit osservato ne usa 1-2 ma il massimo non va congelato senza vincolo |
 | `pill-showcase` | sei `Corpo` | un solo `Body 1..n` o `1..1` se il figlio e' un content pattern compositivo |
 | `detailed/bg`, `reactive/icon`, `bg/stretch`, `news/default` | body slot assenti o frammentati, senza contratto | un `Body` per famiglia; cardinalita derivata dal shell scelto |
 | `service` | due `Campi` per tono | un solo `Fields 1..n`, preferred input/form group; esclusivo solo dopo copertura dei compound field |
@@ -383,7 +383,7 @@ property. Le strutture introdotte o completate sono:
 | struttura | nodo | decisione Figma | corrispondenza nel kit HTML |
 |---|---|---|---|
 | `tab/vertical` | `11314:461` | `Items 1..n`, solo item verticali | il padre possiede il `role=tablist`; gli item possiedono i singoli tab |
-| `carousel-servizi` | `3514:50248` | `Services 1..n`, solo `.atom/carousel-servizio` | il carousel possiede track e controlli; ogni servizio possiede label, link e immagine |
+| `carousel-services` | `3514:50248` | `Services 1..n`, solo `.atom/carousel-serviceso` | il carousel possiede track e controlli; ogni servizio possiede label, link e immagine |
 | `footer/link` | `18086:4848` | componente atomico con Label, Href e Title | corrisponde al singolo link della lista footer |
 | `footer/accordion-item` | `14246:119148` | `Voci 1..n`, solo `footer/link` | l'accordion possiede heading e `<ul>`; il figlio possiede `<li><a>` |
 | `footer/accordion` | `18174:432` | `Items 1..n`, solo `footer/accordion-item` | il padre possiede `panel-group`, comportamento accordion e ID condiviso; gli item restano ripetibili |

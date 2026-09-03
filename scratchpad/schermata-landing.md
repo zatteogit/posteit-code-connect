@@ -154,7 +154,7 @@ guardare, non a dare un voto. L'affiancamento a scala 1 ha nominato:
 Le altezze erano a delta 0 e il difetto era **dentro le fasce**. Trovato contando i pixel
 quasi-bianchi per riga dentro il blocco `content-multiwrap mode-dark`: le tre righe di card
 erano **40px più in alto**, con 40 di avanzo in fondo. Il kit distribuisce così: 32 sopra la
-`h2`, 8 sotto, 24 di `.row-space` sopra le righe — e il piede resta 0 · 0 · 8 · 8, cioè a xs e
+`h2`, 8 sotto, 24 di `.row-space` sopra le righe — e il footer resta 0 · 0 · 8 · 8, cioè a xs e
 sm il blocco finisce dove comincia il successivo. Dopo: **delta 0 su tutte le transizioni**.
 
 Chiusi nello stesso giro, tutti a **196 altezze ferme alla cifra**:
@@ -305,7 +305,7 @@ la campagna, e la già esistente `.atoms/carousel-b-item` dentro `.atoms/carouse
 `wrap` è diventato lo SLOT `Dots`, per la hero. La ragione per cui non sono una sola sta in
 `CLAUDE.md`: nascono da due fogli di stile diversi, e coincidono a xs per caso.
 
-Le otto varianti di `banner-campagna` montano ora un'istanza di `.atoms/carousel-dots` al posto
+Le otto varianti di `banner-campaign` montano ora un'istanza di `.atoms/carousel-dots` al posto
 del gruppo disegnato a mano. 196 altezze ferme, campagna e hero identiche al kit
 nell'affiancamento a scala 1.
 
@@ -313,11 +313,11 @@ nell'affiancamento a scala 1.
 
 Ultimo passo del giro: lo SLOT non contiene più i pezzi di una slide ma **una slide**.
 `.building-blocks/campaign-slide` (`position` × `breakpoint`, 8 varianti, con le property di
-testo) dentro `banner-campagna`, e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti)
+testo) dentro `banner-campaign`, e `.building-blocks/hero-slide` (`breakpoint`, 6 varianti)
 dentro `hero-homepage`. Le frecce sono uscite dalla slide e sono andate nel pannello in assoluto,
 com'è nel kit (fratelli di `.slick-list`, non figli di una slide).
 
-Per strada: le due varianti `md` di `banner-campagna` erano pinnate a `Responsive = sm`, e sono
+Per strada: le due varianti `md` di `banner-campaign` erano pinnate a `Responsive = sm`, e sono
 le stesse che avevano perso i riferimenti di testo e il legame delle frecce — tre difetti sullo
 stesso paio. E l'immagine della campagna, che le pagine tenevano come override di `fills`, è
 tornata **sulla main della slide** col file giusto per banda (`campaign-alfa-01a` a xs, `-01b`
@@ -438,7 +438,7 @@ quattro bande**. `premium` idem, senza un intervento suo. Cancello: **196 bande 
 Il residuo che questo diario dichiarava — «`campaign-alfa-00` e `-02` a xs, `+4,01` ciascuno:
 la card di Figma è modellata sull'altezza del **carosello** (501,97), che nel kit è solo di
 `-01`» — aveva **il locus giusto e nessun nodo attribuito**. Il nodo è il `paddingBottom: 4`
-del `panel` sulle due varianti `xs` di `banner-campagna`.
+del `panel` sulle due varianti `xs` di `banner-campaign`.
 
 Misura kit (`sonda_dom.mjs --pagina=landing`, `.campaign-alfa` e `.campaign-alfa .slick-list`
 alle quattro bande):
@@ -467,7 +467,7 @@ in due cause indipendenti: **+8 al blocco 2** a tutte e quattro le bande e **+16
 a xs sola. Otto blocchi su dieci a delta zero.
 
 **Il blocco 2, e la card che non porta l'utility.** Le tre `Card/reactive/icon` hanno lo stesso
-piede in Figma — `pT8/pB16` a xs, `pT8/pB8` da sm — ma il kit gliene da' due diversi: la prima
+footer in Figma — `pT8/pB16` a xs, `pT8/pB8` da sm — ma il kit gliene da' due diversi: la prima
 e la terza hanno `.btn-container ... mt-2` e misurano **60 · 52**, la **centrale non ce l'ha** e
 misura **52 · 44** (8 del `margin-top` del `.btn` + 36 + 8 del `.btn-container` che solo a xs
 porta il `margin-bottom`, `core.css:12744`). Corretto il `paddingBottom` sulla sola card
@@ -564,7 +564,7 @@ Il colpevole è il **`footer-accordion` `FIXED 743`** dentro un `col-md-10` che 
 sulla **main** del `footer`, dove la tela di autorazione della variante xs è larga **767**:
 lì colonna e accordion valgono 743 tutti e due e la coincidenza rende il difetto invisibile;
 sull'istanza da 414 la colonna scende a 390 (giusto) e l'accordion resta 743. Il kit dà al
-`.panel-group` del piede **390 a 414 e 720 a 768**, cioè la larghezza della colonna: `FILL`.
+`.panel-group` del footer **390 a 414 e 720 a 768**, cioè la larghezza della colonna: `FILL`.
 Corretto su 2 nodi (le varianti `pubblica` xs e sm), **sbordi 19 → 0**.
 
 > **La main di un COMPONENT_SET a xs può essere larga 743 — il tetto della banda: i suoi numeri

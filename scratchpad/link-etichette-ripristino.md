@@ -13,7 +13,7 @@ l'icona rendeva **nera**.
 > ripristino di 129 etichette e il riallineamento di 258 vettori. Un'etichetta più lunga
 > cambia la larghezza di un link che hugga dentro una cella che non è guidata da lui, e un
 > colore non impagina: è la stessa classe già chiusa in blocco per il nero puro dei
-> paragrafi e per il marchio del piede.
+> paragrafi e per il marchio del footer.
 
 ## La prova controllata: la property NON andava rifatta
 
