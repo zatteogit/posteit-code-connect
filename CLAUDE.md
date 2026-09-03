@@ -13555,3 +13555,60 @@ md). Corretta a costo zero — il prezzo sta dentro l'accordion, che non e' guid
 > (`absoluteRenderBounds === null`), e il kit di quella pagina non ha ne' `price-info` ne'
 > `advantage-detail-spec`. Materiale spento dentro un sottoalbero invisibile — la stessa
 > classe dei backup di `a02`.
+
+## Settantaquattro risposte, e la misura fatta per scriverle (03/09)
+
+Direttiva dell'utente: **rispondere a tutti i thread aperti del 03/09**, e per i
+chiusi aggiungere la risposta. Fatto: **74 risposte pubblicate**, i thread aperti
+di quel giorno passano da 74 senza risposta a **zero**. ⚠ La REST **sa rispondere
+ma non risolvere** — nessun endpoint (`POST /comments/:id/resolve`, `PUT` e
+`PATCH` rispondono tutti e tre 404, `resolved_at` è in sola lettura): la spunta
+la mette una persona nell'interfaccia.
+
+> **Quando la spunta non è tua, la risposta È il verbale.** Un thread che qualcuno
+> risolve senza risposta perde la ragione della chiusura, che è l'unica cosa utile
+> a chi lo rilegge fra un mese. Per questo ogni risposta porta **la misura, la
+> correzione e dove sta la prova** — e quelle che non chiudono niente lo dicono,
+> invece di ringraziare.
+
+**Il raggruppamento per testo ha ridotto 74 thread a cinque famiglie più sei
+casi.** SFONDO 42 · TAGLIATO 12 · SPAZIO 7 · TIER 6 · LAYOUT 1, e sei specifici.
+*Il valore del raggruppamento non è l'ordinamento: è che quaranta commenti che
+dicono la stessa parola sono una decisione presa una volta* — e infatti uno dei
+pin lo scrive («sfondo (vale ovunque)»).
+
+**Il censimento rifatto per poter rispondere onestamente**: **213 vassoi, 10
+scacchiere, 0 sbordi, 2 ritagli deliberati** — questi ultimi ora dichiarati nel
+nome del nodo, perché un ritaglio voluto che non si dichiara viene tolto dal
+primo censimento che passa (la regola già pagata sul grigio «Crescere
+sostenibili»).
+
+> **Una risposta a un rilievo va misurata come una correzione, e due volte la
+> misura ha cambiato la risposta.** Su `abstract-default-6col` («sicuri che serva
+> un componente a parte?») il conto dei consumatori — camminando **tutte** le
+> page, non solo le 204 bande — dà **zero istanze**, e la descrizione del set
+> dichiarava già che nel kit a distinguerlo non è un componente ma la **colonna**
+> che lo ospita (`col-sm-6` contro `col-sm-12`, stessa ancora `#content-abstract`,
+> stessa pagina di markup). Il rilievo aveva ragione, e la risposta al secondo
+> pezzo della domanda («sarebbe un bb o un atomo») è che la domanda non si pone:
+> la conclusione non è riclassificare, è ritirare.
+
+> ⚠ **La camminata su tutte le page in una `use_figma` sola va in timeout**, e la
+> lettura era in sola lettura quindi non ha lasciato niente a metà. Si spezza per
+> page, dichiarando quanti nodi si sono visitati e se la coda è stata troncata:
+> *un censimento che non dice di essersi fermato risponde «zero» con l'aria di
+> aver guardato.*
+
+> **E dove la misura non basta, la risposta chiede un dato invece di indovinare.**
+> Tre thread restano aperti di proposito con una domanda dentro: il segnaposto di
+> `.media-detailed-image-vertical` (l'asset esiste in tre cartelle con fotografie
+> diverse — *la cartella fa parte dell'identità* — quindi quale mostri il campione
+> è una scelta, non una misura), il set a cui si riferisce «mettiamo un "icon" nel
+> nome» (il pin cade sulla descrizione del blocco, non su un componente), e se
+> «cambiare quella del componente» su `figure-table` significhi il set o la
+> variante. *Una risposta che indovina il bersaglio costa più di una che chiede.*
+
+Stato dopo il giro: **155 radici aperte, 96 con risposta e 59 senza** — 15 recenti
+(31/08–02/09) e 44 storiche del 2024-2025, che sono la popolazione già nominata
+qui: *aperto non vuol dire azionabile*, e su quelle il pin in metà dei casi non
+risolve più a nessun nodo.
