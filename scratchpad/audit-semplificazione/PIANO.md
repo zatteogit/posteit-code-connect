@@ -278,8 +278,8 @@ non per taglia della classe.
 
 | | classe | guadagno per il team | rischio | cancello |
 |---|---|---|---|---|
-| 1 | grezzi col nome vecchio (voce 1) | −1 livello dove ci sono, ~104 nodi | basso | 204 altezze ferme |
-| 2 | building block di layout `content › row › col` con slot (voce 9) | **−3 livelli su ogni composizione** | medio | altezze ferme + prova su 1 pagina |
+| ~~1~~ **fatta** | grezzi col nome vecchio (voce 1) | −1 livello dove ci sono, **102 nodi** | basso | ✅ 200 altezze ferme |
+| ~~2~~ **revocata** | building block di layout `content › row › col` con slot (voce 9) | ~~−3 livelli~~ → **−1, e non gratuito** (v. sotto) | — | ✅ 200 ferme, firme 8 → 2 |
 | 3 | `ul.list-icon` e sorelle componentizzate (voce 9) | **−3 livelli** | medio | firme di contenuto prima |
 | 4 | `row` nude: colonna piena fusa + figlio non-colonna (voce 6) | ~76 nodi, ~2 livelli | basso | 204 altezze ferme |
 | 5 | pin di modo ridondanti (voce 7) | nessuno per il team, igiene | basso | 204 altezze ferme |
@@ -328,3 +328,35 @@ come **passata idempotente** al momento dell'esecuzione: cammina, sciogli quel c
 riesci, ripeti finche' un giro non ne fa piu'. E' la forma che questo file usa gia'
 per le scritture dentro le istanze annidate, e ha il vantaggio di essere anche il
 censimento dei residui.
+
+## Voce 2, rimisurata (03/09): la fusione non si fa, e il numero era un altro
+
+Diario completo in [`voce-2.md`](voce-2.md). In sintesi, e in ordine di quanto
+correggono il piano scritto sopra:
+
+1. **Il guadagno non è −3 livelli, è −1.** La catena è `row > col`, cioè **due**
+   nodi, non quattro. Il conto dei tre livelli veniva dal cammino peggiore
+   (`… row › col-… › main-pills › main-pills-wrap › row > col-sm-12 › ul.list-icon
+   › li › testo › p`), dove i livelli in più appartengono alla **voce 3**, non a
+   questa.
+2. **Il caso a colonna piena è già tutto fatto.** 40 nodi su 96 portano già la
+   convenzione `row > col-sm-12`; le righe rimaste con un figlio solo sono **32**,
+   e il figlio è sempre una `col-*-10 col-*-push-1`. Zero righe nude.
+3. **E quelle 32 non si possono fondere senza rompere il modello.** In Figma il
+   `maxWidth` di un frame comprende il suo padding, mentre il `left` del CSS
+   sposta la colonna senza toglierle larghezza: un nodo solo chiederebbe
+   `maxWidth = push + contenuto`. Quel numero esiste (`= content/col-11`,
+   verificato alla cifra) ma **`col-11` non è nel markup**, e soprattutto le
+   descrizioni di `container/col-{lg,md}-push-1` dichiarano il modello a due nodi
+   — *«da usare come paddingLeft della riga»*.
+
+**Consegnato al suo posto** l'unico difetto vero che il censimento ha trovato:
+otto firme per una classe Bootstrap, unificate sui due carrier per modo già
+documentati, più i due gemelli `sm` che mancavano alla famiglia
+(`content/col-sm-10`, `container/col-sm-push-1`). Firme **8 → 2**, 32 catene su 32
+alla resa del kit, 200 altezze identiche alla cifra.
+
+> **La voce 6 del piano (le larghezze di colonna letterali) è ora più vicina**: su
+> queste cinque schermate il cablaggio è completo, e la forma canonica —
+> `sizH: FILL` + `maxWidth` legato al gemello per modo, mai `width` legata con
+> `FIXED` — ha ora 32 precedenti invece di 4.

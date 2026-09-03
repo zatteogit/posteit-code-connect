@@ -12983,3 +12983,63 @@ il controllo dei margini `[minY, w−maxX, h−maxY, minX]` sulle SECTION rispon
 cioe' «tutto a posto», **senza aver guardato niente**. Il predicato che regge su tutte e
 undici e' lo **sbordo figlio-contro-genitore**, che non chiede di sapere come e'
 costruita la page.
+
+## Il `maxWidth` di Figma comprende il padding, il `left` del CSS no (03/09)
+
+Voce 2 del piano di semplificazione — il building block di layout `content › row › col`
+con slot, data per **−3 livelli**. Misurata, non si fa: il guadagno vero sarebbe **−1**, e
+non è gratuito. Diario in
+[`scratchpad/audit-semplificazione/voce-2.md`](scratchpad/audit-semplificazione/voce-2.md).
+
+**Il censimento sulle cinque schermate form/VOL** (96 nodi `row` su 20 bande): **40 già
+fuse** (`row > col-sm-12` e `row > col-sm-12 (box-editable-area)`), **24 righe vere** con
+2-3 campi affiancati, **0 righe nude**, e **32 catene** in cui il figlio unico è una
+`col-*-10 col-*-push-1`. Cioè: *il caso a colonna piena — quello che il piano dava per la
+maggioranza — è già stato fatto tutto*, e quel che resta è il caso opposto.
+
+> **La fusione riga+colonna è esatta solo quando la colonna è PIENA e senza push.** Su una
+> `col-N-10 col-N-push-1` i due nodi portano due quantità che in Figma non stanno insieme:
+> il **`maxWidth` di un frame COMPRENDE il suo padding**, mentre il `left` del CSS sposta
+> la colonna *senza toglierle larghezza*. Un nodo solo chiederebbe
+> `maxWidth = push + contenuto`. Le 40 già fuse lo sono perché lì il push è 0 e la colonna
+> è piena — cioè l'unico caso in cui la somma coincide con l'addendo.
+
+> **E il numero esiste, il che rende la decisione una scelta e non un impedimento.**
+> `push-1 + col-10 = col-11` alla cifra a ogni banda (sm 62+596 = 658, md 80,33+779,33 =
+> 859,67, lg 97+946 = 1043), e `tech/grid/width/content/col-11` è già nel file. Non si usa
+> per due ragioni: **`col-11` non compare nel markup** (chi verifica cerca la classe e non
+> la trova), e **il modello a due nodi è la convenzione dichiarata da questo file** — le
+> descrizioni di `container/col-lg-push-1` e `col-md-push-1` dicono testualmente *«da usare
+> come paddingLeft della riga»*. Fondere contraddirebbe due variabili nel punto in cui si
+> spiegano. *Prima di rifare un modello, leggi che cosa dichiara di sé il carrier che stai
+> per sostituire: qui la ragione per non farlo era scritta dentro la cosa da cambiare.*
+
+> **E il push sulla riga non è l'errore di tier che sembra**: `x` non è legabile a una
+> variabile, e un `paddingLeft` sulla colonna si mangerebbe la sua stessa larghezza — lo
+> stesso meccanismo del `maxWidth`. Il push **non ha altro posto dove stare**.
+
+**Consegnato invece il difetto che il censimento ha trovato: una classe Bootstrap, OTTO
+firme.** Per la stessa `col-lg-10 col-lg-push-1` convivevano quattro carrier — push
+letterale, `container/col-1`, o `container/col-lg-push-1`; larghezza assente, `width`
+legata a `content/col-10` con `sizH: FIXED` (l'anti-pattern che congela invece di
+limitare, già condannato due volte qui), o `maxWidth` legata a `content/col-lg-10`. **4
+catene su 32 erano già nella forma giusta**: il precedente c'era e nessuno l'aveva esteso.
+Unificate tutte e 32 → **firme 8 → 2**, una per classe, che è il numero giusto perché le
+classi sono due. Creati i due gemelli **sm** che mancavano alla famiglia (md e lg c'erano):
+`content/col-sm-10` = 743 · 596 · 779 · 946 e `container/col-sm-push-1` = 0 · 62 · 80 · 97,
+per alias, così seguono da soli le ribasature. ⚠ Lo zero a xs è **letterale**, perché
+`container/col-1` a xs vale **64** e non 0 — come nei gemelli md e lg.
+
+**Cancello**: 200 righe, quattro parti identiche alla cifra al baseline (167 650,6424 ·
+130 525,0096 · 129 174,3335 · 128 995,4197 = **556 345,4052**), zero stantie e zero
+sbordi; **32 catene su 32** alla x e alla larghezza del kit, rilette in chiamata pulita.
+L'unificazione è render-preserving **per costruzione** — nel log della passata ogni
+`pad prima→dopo` e ogni `w prima→dopo` sono identici.
+
+> ⚠ **La regex con l'EM DASH non sopravvive al trasporto verso `use_figma`.** I frame di
+> pagina si chiamano `slug — banda` (U+2014) e un `/^(.*) — (xs|sm|md|lg)$/` scritto
+> letterale ha risposto **`frames: 0`** tre volte di fila, senza fallire: si legge come «la
+> page è cambiata» e manda a cercare tutt'altro. Si costruisce da `String.fromCharCode(8212)`.
+> E lo **slug del ciclo non è il nome del frame**: sono `form-01 · Form Funnel`,
+> `bpol/carte · Carte`, `index · MyPoste (area clienti)` — un confronto per uguaglianza
+> risponde di nuovo zero, serve il prefisso.
