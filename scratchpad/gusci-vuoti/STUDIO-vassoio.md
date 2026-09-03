@@ -309,3 +309,32 @@ page risponde **`[]`**, cioe' «tutto a posto», senza aver guardato niente. *Un
 che filtra per TIPO di nodo tace sulle page che quel tipo non usano*: il predicato
 che regge su tutte e undici e' lo sbordo figlio-contro-genitore, che non chiede di
 sapere come e' costruita la page.
+
+## Che cosa dice davvero un cartiglio, misurato (03/09)
+
+Prima di rispondere a «riusciremmo a fare una roba carina?» serviva sapere che cosa
+il cartiglio contiene oggi. **210 cartigli su 11 page, e una forma sola** (209 + 1
+con una nota in piu'): `pill` + `titolo` + `filo`, e accanto al campione una colonna
+`desc`.
+
+| | |
+|---|---|
+| cartigli | **210** — Section 49 · Navigation 34 · Card 29 · Containment 29 · Input 21 · Feedback 14 · Action 11 · Data display 10 · Layout 7 · Overlay 4 · Extra 2 |
+| tier | 117 COMPONENTE · 53 ATOM · 39 BUILDING BLOCK · 1 ESEMPIO/DOC |
+| descrizione sul canvas | **210 su 210**, nessuna vuota, mediana **98** caratteri |
+| campione con COMPONENT_SET | 157, e **157 su 157** hanno la descrizione del set scritta (l'ancora, chiusa il 28/08) |
+| colore per tier | `surface` 210/210 · `pill` 210/210 · `border` (il filo) 210/210 · `label` **191/210** |
+
+> **La domanda «e' povero?» aveva una risposta contro-intuitiva: no, e' completo.**
+> Tier, nome, descrizione, ancora, campione su vassoio — e il colore che codifica il
+> livello percorre gia' fondo, pill, filo ed etichetta. Il vocabolario
+> `tier/<livello>/{surface,border,pill,label}` non e' un'intenzione scritta a meta':
+> e' applicato su 210 blocchi su 210. *Quello che manca a un cartiglio rispetto a una
+> tavola che insegna non e' un dato: e' l'impaginazione.*
+
+**Le 19 label letterali, chiuse nello stesso giro.** Erano l'unica riga della tabella
+che non tornava (191 su 210), tutte su `Data display` e `Feedback`. Legate a
+`tier/<livello>/label` deducendo il livello dal testo della pill, con la guardia che
+confronta il **colore risolto** col letterale prima di scrivere: **19 mossi, 0
+saltati, zero pixel**. Il valore era gia' giusto — a essere sbagliato era il
+portatore, cioe' la classe di difetti che nessun censimento sui valori trova.
