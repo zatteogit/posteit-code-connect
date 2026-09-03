@@ -283,7 +283,7 @@ non per taglia della classe.
 | 3 | `ul.list-icon` e sorelle componentizzate (voce 9) | **−3 livelli** | medio | firme di contenuto prima |
 | 4 | `row` nude: colonna piena fusa + figlio non-colonna (voce 6) | ~76 nodi, ~2 livelli | basso | 204 altezze ferme |
 | 5 | pin di modo ridondanti (voce 7) | nessuno per il team, igiene | basso | 204 altezze ferme |
-| 6 | larghezze di colonna letterali (voce 2) | nessuno per il team, **paga sulla fedelta'** | **medio** | altezze ferme + resa per banda |
+| ~~6~~ **fatta** | larghezze di colonna letterali (voce 2) | **124px a sm su 19 pagine** — l'unico difetto di RESA delle prime sei | medio | ✅ 200 ferme, disallineate 131 → 0 |
 | 7 | `fieldset` / `box-editable-area` → componente (voce 4, 4-bis) | dipende dalle firme | medio | dipende dal censimento |
 | 8 | `container` + `content` (voce 5) | −1 livello | **alto** | prova controllata prima |
 
@@ -360,3 +360,43 @@ alla resa del kit, 200 altezze identiche alla cifra.
 > queste cinque schermate il cablaggio è completo, e la forma canonica —
 > `sizH: FILL` + `maxWidth` legato al gemello per modo, mai `width` legata con
 > `FIXED` — ha ora 32 precedenti invece di 4.
+
+## Voce 3, misurata (03/09): non c'è niente da fare
+
+Il piano chiedeva `ul.list-icon` e sorelle componentizzate, per **−3 livelli**. Censito su
+tutte e 200 le bande:
+
+- **223 istanze** di famiglie di lista (183 del set `list`, 28 `box-message-rack-file`, 12
+  icone): **la componentizzazione è già fatta**, e i −3 livelli sono già pagati ovunque il
+  componente sia usato.
+- **109 contenitori `ul` grezzi**, e la maggioranza legittimamente: un `<ul>` è un
+  contenitore, e i suoi figli sono già istanze (`list`, `list-item`, `link-lever`,
+  `box-message-rack-file`, `chip`).
+- Le liste **davvero grezze** (contenitore grezzo *e* figli grezzi) sono **24**, in **sei
+  forme**, e **ogni forma ha esattamente un consumatore**: `ul.list-inline` (cerca-mappa),
+  `ul.list-file.list-black` (bacheca-messaggio), `ul.list-inline-basic` (conti/carte),
+  `ul list-file list-black list-tailback` (documentale), `ul.list-icon` (form-01).
+- **`ul.list-icon` sono 4 nodi su una pagina sola** — nel kit la classe compare **2 volte in
+  tutto**, una delle quali in un offcanvas.
+
+> Il piano l'aveva nominata perché stava sul **cammino peggiore**, non perché fosse
+> frequente. Costruire la famiglia sarebbe costruirla per un consumatore — il precedente di
+> `cerca-risultati-luoghi` (13/08) dice di no.
+
+**Correzione all'ordine.** Delle prime tre voci, misurate: la 1 era reale ed è fatta; la 2
+non si fa e ha consegnato altro; la 3 è già fatta da tempo. **Il piano era ordinato su un
+solo cammino peggiore invece che su un censimento**, ed è per questo che la voce con il
+difetto di resa — la 6 — stava sesta.
+
+## Che cosa resta, ri-ordinato sulla misura
+
+| | classe | misura | rischio |
+|---|---|---|---|
+| **A** | `row` con un figlio NON-colonna (voce 6 del documento) | **~220 nodi** file-wide, da classificare | basso |
+| **B** | pin di modo ridondanti (voce 7) | 1162 pin, 21 discordanti | basso |
+| **C** | `fieldset` / `box-editable-area` → componente (voce 4) | dipende dalle firme, da censire | medio |
+| **D** | `container` + `content` (voce 5) | −1 livello, serve prova controllata | **alto** |
+
+E due code dichiarate dalla voce 6: le **8 catene `p-0`** (dove il carrier è il padding
+della colonna, non il clamp) e le **4 righe annidate**, che chiedono la misura kit-side del
+proprio contenitore prima di essere toccate.

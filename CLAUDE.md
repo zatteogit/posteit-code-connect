@@ -13043,3 +13043,63 @@ L'unificazione è render-preserving **per costruzione** — nel log della passat
 > E lo **slug del ciclo non è il nome del frame**: sono `form-01 · Form Funnel`,
 > `bpol/carte · Carte`, `index · MyPoste (area clienti)` — un confronto per uguaglianza
 > risponde di nuovo zero, serve il prefisso.
+
+## Un difetto di sola larghezza non muove un'altezza (03/09) — 124px a sm su 19 pagine
+
+Cercando il corpo della voce 2 su tutto il file è saltata fuori la voce **6**, che il piano
+metteva sesta con la nota «nessun guadagno per il team, ma paga sulla fedeltà». È l'unica
+delle prime sei a contenere un difetto di **resa**, ed è il più grosso di questa fase.
+Diario in [`scratchpad/audit-semplificazione/voce-6.md`](scratchpad/audit-semplificazione/voce-6.md).
+
+**Il difetto**: `col-md-10 col-md-push-1` a **sm** rendeva **596 con 62 di push** dove il
+kit dà **720 senza push** (misurato: `x 12, w 744` di box → contenuto 24 · 720). La causa è
+il **carrier senza infisso** — `content/col-10` (615·**596**·779·946) invece di
+`content/col-md-10` (743·**720**·779·946), e `component/main/col-push-1/offset`
+(0·**62**·80·97) invece di `container/col-md-push-1` (0·**0**·80·97). I due coincidono a md
+e lg e sono inerti a xs: **divergono solo a sm**, ed è esattamente la firma trovata.
+
+> **Su 17 delle 19 pagine il delta contro il kit a sm era ZERO, e restava zero col difetto
+> dentro.** La colonna contiene una `main-pills` alta 74 il cui contenuto non va a capo né a
+> 596 né a 720: *un difetto di sola larghezza non muove un'altezza finché il testo non cambia
+> riga.* Le 200 altezze, le fasce e il diff a blocchi erano ciechi **per costruzione** — e
+> infatti dopo la correzione il cancello resta a **delta 0 su tutte e quattro le parti**, che
+> è insieme la prova che è arrivata e che era quella giusta.
+
+> ⚠ **Le prime due corse del predicato erano rotte, e le due firme lo dicevano.** `dw +24 /
+> dx −12` **uniformi su 136 catene su 140** — avevo usato il box CSS della riga dove il nodo
+> Figma porta il **contenuto**; poi due sole catene a `dw −161` — la regex prendeva la
+> **prima** classe di larghezza (`col-xs-12`) invece dell'**ultima attiva** (`col-md-10`).
+> *Un censimento che accusa il 97 % della popolazione descrive il proprio predicato*, e la
+> seconda firma è più insidiosa perché plausibile.
+
+> **E per un momento la diagnosi giusta è stata quella sbagliata.** Misurando il kit su `a01`
+> a 768 ho trovato una `main-pills main-pills-basic` a **x 86, w 596** — cioè quello che Figma
+> rendeva — e ho concluso «il nome del nodo è sbagliato». Falso: su quelle pagine ci sono
+> **due** pillole, in due colonne diverse — `tone=basic` in `col-sm-10 col-sm-push-1` (86·596,
+> **già giusta**) e `tone=default` in `col-md-10 col-md-push-1 col-structure` (kit 24·720,
+> Figma 86·596). Il controllo che le separa non è guardare meglio il nome: è **leggere gli
+> antenati nel DOM**. Con la diagnosi sbagliata avrei rinominato 14 nodi corretti lasciando
+> il difetto dov'era.
+
+**Fatto**: 131 catene ricablate sui gemelli con l'infisso, derivando il carrier **dal nome
+della classe** con una **guardia sul markup**: la classe di push dichiarata dal nodo deve
+esistere in quella pagina (mappa slug → classi, estratta dai 50 sorgenti). 62 erano il
+difetto vero, 48+4+5 zero pixel, **12 esclusi e dichiarati** (8 `p-0`, dove il padding della
+colonna *è* il carrier, e 4 righe annidate). Creati i quattro gemelli mancanti, per alias:
+`content/col-sm-10` 743·596·779·946, `container/col-sm-push-1` 0·62·80·97,
+`content/col-sm-8` 743·472·619·752, `container/col-sm-push-2` 0·124·161·194 — ⚠ con lo zero
+a xs **letterale**, perché `container/col-1` a xs vale 64.
+
+> **Il doppione aperto dal 27/08 si è chiuso da sé, e il pezzo che mancava era una mappa.**
+> `component/main/col-push-1/offset` stava su 118 nodi in 16 schermate e la nota diceva «non
+> ricablabile in blocco: alcuni consumatori possono essere `col-sm-push-*`, dove il 62 a sm è
+> giusto». Vero — e la domanda «quali?» ha una risposta meccanica: **quali classi di push
+> compaiono nel markup di quella pagina**. Costruita la mappa, i consumatori si separano da
+> soli. Ora è a zero sui quattro carrier ed è **cancellata** (925 → 924 variabili locali).
+> *Un debito lasciato aperto perché «non si può distinguere» va riletto ogni tanto: a volte a
+> mancare non è la possibilità, è un censimento di dieci righe.*
+
+⚠ **Sesta volta che un `use_figma` andato in timeout aveva applicato TUTTO.** La passata di
+ricablaggio è morta a 60 s; la rilettura in chiamata pulita ha trovato **disallineate 0** e
+le 31 colonne già a 720. *Dopo un errore si rilegge lo stato, non si ri-esegue* — ed è la
+ragione per cui ogni passata va scritta idempotente.
