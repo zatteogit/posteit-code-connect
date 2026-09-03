@@ -288,3 +288,24 @@ saltati** perche' ancora `FILL` — sono Overlay e Card, il lotto che aspetta.
 > scritta con la ragione per cui prima non si poteva: non c'e' stato niente da
 > ri-derivare. *Quando si rinuncia a qualcosa per un vincolo, si scrive il vincolo
 > — cosi' quando cade lo si sa.*
+
+### Lotto 2: Overlay e Card (03/09)
+
+I 31 saltati del giro precedente — «ancora `FILL`, il lotto che aspetta» — chiusi:
+**25 portati a HUG + padding 16**, 6 lasciati `FILL` perche' hanno un figlio `FILL`
+(li' l'HUG non ha significato), 1 gia' HUG, 1 `FIXED` dichiarato. Lo spreco cala
+dove serve — `Overlay` 772 → 265 e 1232 → 630 — e su `Card` un vassoio *cresce*
+(1295 → 1329), che e' il comportamento giusto: li' il campione era piu' largo del
+contenitore e il tratteggio lo tagliava.
+
+**Cancello: zero sbordi su Overlay e Card** (confronto dei bordi di ogni blocco col
+box del suo container), e le 200 altezze delle Pagine di esempio non sono in gioco —
+il vassoio vive sulle page di libreria.
+
+⚠ **Overlay e Card non hanno SECTION di primo livello ma FRAME** (`Popovers`,
+`Modals`, `Scrim`; `Default`, `BG`, `Picture`, …). Il gate d'igiene scritto per
+Foundations — margini `[minY, w−maxX, h−maxY, minX]` sulle SECTION — su queste due
+page risponde **`[]`**, cioe' «tutto a posto», senza aver guardato niente. *Un gate
+che filtra per TIPO di nodo tace sulle page che quel tipo non usano*: il predicato
+che regge su tutte e undici e' lo sbordo figlio-contro-genitore, che non chiede di
+sapere come e' costruita la page.
