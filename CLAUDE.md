@@ -12831,3 +12831,89 @@ vassoio a **scacchiera** 16×16 in `TILE` + bordo 1px tratteggiato + padding 16 
 `clipsContent: false`. La scacchiera risponde da sé a «è bianco o trasparente?»
 — la domanda scritta due volte nei commenti — e togliere il ritaglio chiude i
 «tagliato» senza toccare una misura.
+
+## Il vassoio del campione, e tre correzioni al predicato che l'ha applicato (03/09)
+
+**210 vassoi su 11 page di libreria** — bianco `sample/surface` + tratteggio 1px
+`sample/border`, `clipsContent: false` — e il cancello delle 204 altezze
+**identico alla cifra su tutte e quattro le parti** (559 878,4052). Dettaglio in
+[`scratchpad/gusci-vuoti/STUDIO-vassoio.md`](scratchpad/gusci-vuoti/STUDIO-vassoio.md).
+
+> **Il predicato onesto di «componente invisibile» e' la RESA, non la vernice
+> dichiarata.** Il primo guardava `dipinge(camp)` e i suoi figli **diretti**: su un
+> campione fatto di frame di raggruppamento (`bg` › `stretch` › le card) nessuno dei
+> due livelli dipinge, e la scacchiera finiva sotto card bianche visibilissime. Con
+> `absoluteRenderBounds === null` — nel raster non arriva un solo pixel — le 44
+> scacchiere diventano **zero**. La classe che la scacchiera serve davvero e' l'altra:
+> il campione **rende, e rende solo chiaro**, quindi su un vassoio bianco sparisce —
+> **10 casi**. ⚠ E un paint **IMAGE o GRADIENT e' inchiostro**: contando i soli SOLID,
+> quattro campioni che dipingono una fotografia risultavano bianco su bianco.
+
+> **Il padding di un contenitore `FILL` non e' additivo: lo paga il figlio.** Il
+> vassoio e' `FILL` in una riga la cui larghezza la decide un contenitore **FIXED**
+> due livelli piu' su, quindi i 16+16 non allargano la riga — li perde il campione.
+> La firma e' aritmetica e non chiede il kit: **24 sbordi su 33 valevano esattamente
+> 32**. Padding orizzontale a 0, e il tratteggio traccia la scatola vera del
+> campione — che e' anche documentazione migliore di uno spazio di respiro
+> arbitrario.
+
+> **Togliere un ritaglio non crea sbordi: li rende visibili.** I 12 rimasti dopo la
+> correzione c'erano da mesi dentro `clipsContent: true` (Card `bg` Δ82, Action
+> `button-default` Δ44, Extra `.cookie-banner` Δ468) — cioe' la classe dei dodici
+> commenti «tagliato», e nessuna delle tre misure del ciclo poteva vederli. Il nodo
+> che decide la larghezza e' il **contenitore di gruppo** FIXED sopra il blocco:
+> allargato dello sbordo esatto, i blocchi (FILL) seguono. Sbordi **33 → 0**, margini
+> di sezione non negativi su tutte e 11 le page.
+
+## Sei domande sull'albero dei componenti, misurate (03/09) — `scratchpad/audit-semplificazione/PIANO.md`
+
+Rilievo dell'utente sul raffinamento dei componenti, con l'invito a essere
+contraddetto. Misure su **un quarto delle pagine di esempio** (51 frame su 204).
+
+> **«Questo livello ha un figlio solo, quindi e' inutile» e' il predicato che il
+> 02/09 ha rotto sedici righe su `hero-intro`**, dove l'involucro era puro sulla main
+> e portava il padding come override su ogni istanza. Il test che regge ha tre
+> domande: il nodo porta un valore su **una qualunque** delle sue istanze (guardando
+> i CAMPI di `overrides`, non il conteggio)? nomina un elemento che il **kit** ha?
+> e' il portatore di una **property** o di un riferimento? Tre no, e si scioglie.
+
+- **Gli slot `wrap` e `content` sono giustificati, e a dirlo sono le FIRME.** `wrap`:
+  158 istanze, 140 con un figlio solo — ma **18 firme distinte** e 18 consumatori con
+  piu' di un figlio, che e' `.content-multiwrap`, una cardinalita' del kit. `content`:
+  185 istanze, **55 firme**. *Il predicato che autorizza uno slot non e' «ha piu' di
+  un figlio»: e' quanti contenuti DIVERSI ci mettono i consumatori.*
+- **Il livello di troppo e' la coppia `container` [FRAME] + `content` [SLOT]** — lo
+  slot non porta niente in 176 casi su 185, e un SLOT sa portare auto-layout e legami.
+  ⚠ Ma ricrearlo sul container **rigenera l'id della property e svuota il contenuto
+  autorato di 185 consumatori**: il disastro di `hero-intro` a dieci volte la scala, e
+  senza undo. L'unica strada e' spostare **il nodo slot** conservandone l'identita', e
+  va provata su materiale usa-e-getta con N>1 consumatori e M>1 varianti.
+- **`col-*` non si componentizza, e il numero lo dice: 117 combinazioni di classi
+  distinte** su un quarto del file (`col-md-10 col-md-push-1`, `col-xs-12 col-sm-6
+  col-md-3`, …), cioe' ~200 varianti per un componente il cui unico lavoro e' una
+  larghezza — e `width`/`minWidth`/`maxWidth` **non si scrivono dentro un'istanza**.
+  *La griglia e' gia' componentizzata: come VARIABILI.* Stessa risposta per
+  `panel-group`, che ricorre **9 volte** su 51 frame.
+- ⚠ **Ma solo 128 `col-*` su 457 hanno la larghezza LEGATA: 329 portano un numero
+  scritto a mano** (~1300 sul file). E' la forma piu' consequenziale dello spacing
+  hardcoded — una larghezza sbagliata non muove l'altezza finche' il testo non cambia
+  riga, quindi sopravvive a tutti e tre i cancelli. Il carrier esiste
+  (`tech/grid/width/*` e i gemelli con l'infisso): manca il cablaggio, e si fa **per
+  combinazione di classi**, perche' li' il nome del nodo *e'* la lista delle classi e
+  la rampa attesa si deriva.
+- **`row` non e' un livello inutile — nomina `.row` — ma 189 su 514 non portano
+  niente** (ne' gap, ne' padding, ne' wrap) e 284 hanno un figlio solo. In Bootstrap
+  una `.row` porta **sempre** `margin: 0 -12`: un `row` nudo e' il segnale che quel
+  gutter e' modellato altrove (nel padding della `col`) **oppure che non lo e'
+  affatto**. Sono una lista da verificare, non da cancellare.
+- **1162 pin di modo `Responsive` sulle ISTANZE, 21 discordi dall'antenato.** La
+  stragrande maggioranza ripete la banda che il frame di pagina gia' dichiara — vale
+  la regola del 14/08. ⚠ Sulle page di **libreria** il pin non e' ridondante: li' non
+  c'e' nessun frame che dichiara la banda.
+
+> ⚠ **Un censimento per nome non vede i nomi STORICI, e il perimetro puo' essere piu'
+> largo di quello che hai censito.** I «componenti scollegati» erano stati chiusi il
+> 02/09 (59 → 0) guardando le page di **libreria**: sulle pagine di esempio ce ne sono
+> **26 su 51 frame** (~104 stimati), e portano tutti il nome nello **schema vecchio con
+> lo slash** — `button/default/on-light` ×14, `link/default` ×8 — cioe' nomi che nel
+> file non esistono piu' e che un predicato scritto sui nomi di oggi non puo' trovare.
