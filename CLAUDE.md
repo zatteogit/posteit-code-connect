@@ -13745,3 +13745,50 @@ portano `mt-2` sul `.btn-container` e la 2 no** (`cards-reactive-03/07/08` contr
 del contenuto (x 29 · 49 · 67 · 219). Il piede di `landing` include `footer-content-main.html`
 (senza accordion) e quello di `premium` `footer-content-info.html` (con): Figma modella
 correttamente tutti e due.
+
+## La `ul` è un componente, e lo slot ne contiene UNO (03/09)
+
+Rilievo dell'utente sul thread 1905371651: *«perché qui usati direttamente li senza ul?»*, e
+alla mia prima risposta — «il padre possiede e genera la `ul`, lo slot contiene gli item» —
+la replica **«io ancora non lo vedo risolto. Devi usare il componente apposito per le ul»**.
+Aveva ragione: lo slot `Voci` di `abstract-advantage` conteneva **quattro `list-item` nudi**,
+e l'unico posto in cui la `ul` esisteva era il nome del nodo.
+
+Struttura ora: `Voci [SLOT] → ul.list-check [INSTANCE di list family=check] → Items [SLOT] →
+4 × list-item`. **8 varianti main + 36 slot autorati in pagina su 9 schermate**, verificati in
+chiamata pulita (36 su 36 nella forma attesa, zero anomali), e le **quattro parti del cancello
+identiche alla cifra** (556.345,4052).
+
+> **Un componente che non compare nell'albero non è un componente: è un nome.** La mia prima
+> risposta descriveva un modello coerente — il padre genera il tag, lo slot i figli — e il
+> difetto è che quel modello non è verificabile da nessuna parte: chi apre il file vede quattro
+> voci in un contenitore, e per sapere che c'è una `ul` deve credere alla nota. Con l'istanza,
+> `padding 0` e `gap 0` sono **misure del componente**, non una convenzione tramandata.
+
+> **Il costo zero è la verifica, non un effetto collaterale.** `list family=check` ha la `ul` a
+> padding 0 e gap 0: sostituirla ai `li` nudi non può muovere un pixel, e se ne avesse mossi
+> uno il portatore non sarebbe stato equivalente. *Un cambio di carrier si verifica dal fatto
+> che NON muove niente* — quarta volta, dopo le utility di spaziatura, lo split `utility/` e la
+> scala primitiva.
+
+⚠ **Tre trappole, e due le ho pagate.**
+
+> **Materializzare uno slot rigenera gli id di TUTTI i suoi figli, quelli di default compresi.**
+> Avevo raccolto i quattro id da conservare e rimosso tutto il resto: dopo il primo
+> `appendChild` gli id erano diventati `I…;…`, il `Set` non combaciava con nessuno, e ho
+> cancellato **4 figli su 7** — una voce vera insieme ai tre default. Ricostruita clonando la
+> gemella dalla banda accanto. La forma che regge non indicizza per id: si rimuovono i tre
+> default **per posizione** (`items.children[0].remove()` tre volte) subito dopo il primo
+> append, e poi si appendono gli altri.
+
+> **Un figlio di slot che si può rimuovere è AUTORATO; uno ereditato no — e la prova è
+> distruttiva.** Per sapere se lo slot di `scheda-default — sm` fosse autorato ho tolto il
+> primo figlio: era rimovibile, quindi autorato, e quindi l'ho perso. La prova va fatta su
+> materiale usa-e-getta, oppure si legge `overrides` dell'istanza invece di provare.
+
+> **Rinominare un layer lo rinomina in TUTTE le varianti del set.** Il nome dello slot `Items`
+> di `list` dichiarava «gap 17,6 = il `margin-bottom: 1.1rem` delle `.list-icon`» su uno slot
+> il cui gap è **0** per `family=check`: un'ancora falsa. La correzione mirata alla sola
+> variante non esiste — il nome è condiviso — quindi il nome deve essere vero per **tutto il
+> set**, e ora elenca il gap per famiglia: 0 su check/arrow/arrow-large, 8 su
+> inline/applfunction, 17,6 su file/icon (`core.css:10757`), 18,4 su bordered.
