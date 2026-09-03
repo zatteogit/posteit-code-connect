@@ -149,3 +149,49 @@ scrivere: solo da istanziare e spegnere il secondo bottone di default.
   degli asset, da percorrere
 - l'etichetta di default della CTA usa l'apostrofo tipografico `’` dove il kit
   ne ha uno dritto
+
+## Le icone nere (terza segnalazione dell'utente)
+
+Censimento dei `VECTOR` sui 204 frame, in due popolazioni: **nero puro senza
+legame** e **legato a `🎨 Illu_Cross/Nero`** — la variabile della library
+illustrazioni, `#1a1a1a`, remota.
+
+> **Filtrando su ciò che RENDE davvero (nodo e antenati visibili) i neri puri
+> scendono da 28 a UNO.** Gli altri 27 stanno tutti dentro
+> `dettaglio/000a-placeholder-c` — l'icona segnaposto — dentro `link-lever`,
+> dove `icon-wrap` è **spento** e cablato alla property `Has icon` (default
+> `false`): il main è corretto e nel kit `.link-lever` in produzione non ha
+> nessuna icona (l'icona esiste solo nella galleria). *Un predicato che non
+> filtra sulla resa conta il materiale morto insieme a quello vivo.*
+
+**Il difetto vero era nei MAIN, non nelle istanze**: ~85 vettori su 20 famiglie
+legavano il colore che l'icona remota si porta, invece del token di ruolo.
+Correggendo il main, ogni istanza che non lo sovrascrive segue.
+
+**La ricetta viene dal kit**: `a svg { fill: #0047bb; color: #0047bb }`
+(`core.css:149`), più `.icon.icon-black svg` → `#1a1c1e` e `.icon.icon-blue svg`
+→ `#0047bb`. Cioè **l'svg segue `currentColor`**, e in Figma l'icona prende il
+token **gemello** di quello del testo che le sta accanto:
+
+| token del testo | token dell'icona |
+|---|---|
+| `color/interaction/default/label/enabled` | `color/interaction/default/icon/enabled` |
+| `interaction/label-on-fill` | `interaction/icon-on-fill` |
+| `interaction/label` · `text` | `interaction/icon` |
+| `color/text/accent` | `color/interaction/default/icon/enabled` |
+| `color/neutral/10` | `color/interaction/default/icon/neutral` |
+
+**55 vettori rilegati** su Card, Containment, Feedback, Overlay, Navigation e
+Section; gate parte 0 identica alla cifra (un colore non impagina). Saltati e
+dichiarati: `card-wizard` ×4 (è `.Asset/Cross/Matita`, un'illustrazione, che il
+colore se lo porta per contratto) e `box-message-rack-file` ×1 (il testo accanto
+non ha token).
+
+⚠ **Residuo dichiarato: le icone SCAMBIATE dal consumatore.** Dove la pagina
+cambia l'icona con `INSTANCE_SWAP`, il componente remoto nuovo arriva col
+proprio `Illu_Cross/Nero` e il legame del main non lo raggiunge — il nodo è un
+altro. Su `index` sono 20, tutte dentro `card-service`. E lì **il kit rende
+davvero nero**: `.icon.icon-round` non è né `.icon-black` né dentro un `<a>`,
+quindi cade sul nero dell'user agent (difetto del kit n. 27, già registrato).
+La differenza fra `#000000`, `#1a1a1a` e il `#1A1C1E` del token è invisibile;
+il modello onesto è il token di ruolo.
