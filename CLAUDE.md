@@ -80,8 +80,13 @@ in `COPERTURA.md`; storia di eliminazioni/ricostruzioni con le prove in
   propria famiglia**, come i building block. Il predicato `n.charAt(0) === '.'` e' la stessa
   condizione che il motore applica davvero; uno che riconosceva un prefisso col punto
   **opzionale** (`^\.?building-blocks/`) non poteva vedere quattro building block non
-  pubblicati, ed e' esattamente il difetto che ha lasciato passare. `.layout/` fa eccezione:
-  li' il segmento e' una **famiglia** (i sei pezzi del guscio di pagina), non un tier.
+  pubblicati, ed e' esattamente il difetto che ha lasciato passare. ⚠ **L'eccezione
+  `.layout/` non esiste piu'** (03/09): i sei pezzi del guscio di pagina si chiamano ora come
+  la classe del kit che modellano — `.body`, `.content`, `.content-wrap`, `.content-multiwrap`,
+  `.grid-row`, `.grid-column` — quindi il punto e' di nuovo il tier e nient'altro. Il segmento
+  `layout` era un raggruppamento **inventato in Figma**, e il costo lo pagava chi parte dal
+  markup: cercando `.content-wrap` non lo trovava. Con la rinomina il nome del componente **e'**
+  il selettore, e nessuna traduzione sta in mezzo.
 
   **Il secondo segmento nomina la FAMIGLIA a cui il pezzo appartiene, non chi lo ospita in
   pagina.** `building-block/table/row-cap` vive dentro `main-pills` ed e' giusto cosi': e' una
@@ -13406,11 +13411,75 @@ cioè il punto della tavola.
 paragrafo sotto si fermava a 271. Messo a `FILL` su 4 varianti su 12 — le altre due lo erano
 già, cioè l'incoerenza fra fratelli lo diceva senza il kit. **200 altezze a delta 0.**
 
-⚠ **La famiglia `.layout-*` è etichettata ATOM su tutti e sette i cartigli, e nessuno lo è.**
-Misurato sulle Pagine di esempio: `.layout-body` ha **216** istanze composte **direttamente
-in pagina** (= componente), `.layout-content` **628**, `.layout-content-multiwrap` 40 e
-`.layout-content-wrap` centinaia, tutte dentro uno **SLOT** (= building block). Il punto
-iniziale qui non è un marcatore di tier ma una **famiglia** — l'eccezione `.layout/` già
-dichiarata in questo file — e il cartiglio l'ha letta come tier. Le due strade (correggere le
-pill, oppure togliere il punto e pubblicare il guscio) sono scritte nel thread; è una
-decisione di sistema e aspetta l'utente.
+**La famiglia `.layout-*` era etichettata ATOM su tutti e sette i cartigli, e nessuno lo
+era** — chiusa il 03/09, decisione dell'utente: *correggi le pill e togli `layout` dal nome*.
+Misurato sulle Pagine di esempio: `.body` ha **216** istanze composte **direttamente in
+pagina** (= componente), `.content` **628**, `.content-multiwrap` 40 e `.content-wrap`
+centinaia, tutte dentro uno **SLOT** (= building block). Fatto: sei rinomine, sette cartigli
+riportati a COMPONENTE (`.body`, `.page-background`) e BUILDING BLOCK (gli altri cinque), coi
+cinque legami di colore per tier al posto dei `tier/atom/*`, e i sei `// component=` dei
+template Code Connect allineati. **204 altezze identiche alla cifra**, riga per riga.
+
+> **La pill non e' un TEXT: e' un FRAME con dentro un TEXT** — la passata che cercava un nodo
+> `TEXT` chiamato `pill` ha risposto `[PILL NON TROVATA]` su tutti e sette **senza fallire**, e
+> il cartiglio e' rimasto in uno stato mezzo corretto (nome del blocco COMPONENTE, pill ATOM)
+> che si legge come una svista invece che come un predicato sbagliato. *Un censimento sulla
+> struttura di un cartiglio va scritto sull'albero vero, non su come te lo ricordi.*
+
+> **E il nome del componente adesso E' il selettore.** Il valore della rinomina non e'
+> estetico: chi parte dal markup cerca `.content-wrap` e lo trova, mentre `layout` era un
+> segmento che esisteva solo in Figma. Un raggruppamento inventato costa una traduzione a ogni
+> lettura, e quella traduzione nessuno la scrive.
+
+## Le tre riaperte, richiuse: l'alibi tolto e la larghezza che nessuno guardava (03/09)
+
+`bacheca-messaggio` da Σ 232 a **0,05**, `landing` e `premium` da Σ 47 a **0,05** ciascuna —
+il kit al pixel su undici bande su dodici, e la dodicesima a 0,047 di float. Il ciclo per
+schermata ha ora **zero pagine nella fascia «da fare»**. Cancello: le quattro parti confrontate
+**riga per riga** col baseline, otto righe mosse e nessun'altra.
+
+> **Il totale del cancello era INVARIATO, e le righe mosse erano tre.** `landing −24`,
+> `premium −24`, `bacheca-messaggio +48`: si annullano dentro la stessa somma di parte, e p0 e'
+> uscita identica alla cifra (167 650,6424). E' la seconda volta in due giorni che la somma di
+> parte mente in questo modo — *il cancello non e' il totale, e' l'insieme delle righe che non
+> devono muoversi*, e il confronto che tiene e' `diff` su TSV ordinati.
+
+**`bacheca-messaggio`: lo SLOT rendeva l'altezza del FIGLIO.** La scomposizione mette tutto il
+delta in `content-main` e, dentro, nel solo `container`: Figma dava **2227,17 · 1621,59 ·
+1542,15 · 1507,20**, e 2227,17 e' **esattamente il contenuto del `.container` del kit**. Cioe'
+il modello era sfasato di un livello — mancavano il `pt-5` (32) del `.container` e il
+`margin-bottom` del `.main-pills` (16·24·32·32), che fanno 48/56/64/64, il delta alla cifra.
+Legati a `utility/spacing/5` e `component/main-pills/margin-bottom`, che esistevano tutti e
+due. ⚠ Il `paddingTop: 32` del `.content-wrap` **non** era il difetto: e' `16 propri + 16 di
+`mt-3` del container`, ed era gia' dichiarato nel nome del nodo a lg.
+
+**`landing` e `premium`: la `.row` era larga il CONTENUTO invece del BOX.** Il kit da' alla
+riga `margin: 0 -12`, quindi e' larga `container + 24` — **414 · 744 · 964 · 1164** — e ogni
+colonna restituisce il gutter col proprio `padding: 0 12`. Figma la faceva **390 · 720 · 940 ·
+1140** e teneva il gutter nel padding delle celle, con `minWidth 248` (che e' la cella **col**
+gutter). A sm tre celle da 248 non stanno in 720: wrap, e la terza collassava a **1px**.
+
+> **A md e lg l'altezza tornava per caso, e a xs il difetto si vedeva al contrario.** Con le
+> celle `FILL`, md e lg si adattano alla riga stretta e chiudono a delta 0; a xs le celle sono
+> `HUG` e la card usciva 366 invece di 390, quindi il testo andava a capo di piu' e la pagina
+> **cresceva**. Un difetto di sola larghezza produce +24 a una banda, −23 a un'altra e 0 alle
+> altre due: nessuna delle tre misure del ciclo puo' leggerlo come un difetto solo.
+
+> **La convenzione giusta era gia' viva nel file, sullo stesso `col-sm-4`.** Il censimento delle
+> firme su tutti i frame `sm` da' sette forme, e quella di `bacheca` — cella a larghezza di
+> **contenuto**, padding 0, gutter come `itemSpacing` legato — e' l'unica ancorata; le sei celle
+> `12/12 · FILL · minW=248` erano **solo** landing e premium, cioe' il difetto. *Prima di
+> progettare un modello, censisci le firme di chi risolve lo stesso problema: la maggioranza
+> non decide, ma l'unica firma con un legame si'.*
+
+Creato **`tech/grid/wrap/min-width/sm-4`** (xs→`content/col-6`, sm·md·lg→`content/col-4`): la
+famiglia aveva `md-4` (che a sm impila ancora) e `sm-6-md-4` (due per linea a sm), e mancava
+proprio «tre da sm». ⚠ La **soglia di wrap** si lega a `minWidth` e dice *quando* la riga va a
+capo; la **ricetta di larghezza** si lega a `maxWidth` e dice *quanto* una cella puo' essere
+larga. Coincidono da sm e divergono a xs, ed e' la ragione per cui sono due famiglie di token.
+
+> **Nessun numero di altezza e' stato scritto, ed e' la verifica.** Corretta la larghezza, le
+> celle escono **390 / 224 / 297,33 / 364** (il contenuto del kit alla cifra) e le altezze
+> naturali seguono da se': riga **1166 / 482 / 466 / 442** e celle **370 / 426 / 370** a xs,
+> dove `doEqualize` e' spenta e restano diverse. *Un totale si azzecca col valore sbagliato; tre
+> altezze naturali diverse per banda no.*

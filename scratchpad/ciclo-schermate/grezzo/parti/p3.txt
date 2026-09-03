@@ -21,20 +21,20 @@ milano-cortina	lg	1334	1366
 index · MyPoste (area clienti)	lg	1334	4304.6396
 profilo · Il tuo profilo	lg	1334	1726
 bacheca · Bacheca	lg	1334	997
-bacheca-messaggio · Messaggio	lg	1334	1923.2
+bacheca-messaggio · Messaggio	lg	1334	1987.2
 bpol/conti · Conti	lg	1334	2259.25
 bpol/carte · Carte	lg	1334	2265.25
 brand · Pagina Brand	lg	1334	5087.25
 a01 · Concept A (Elenco)	lg	1334	2080
 a02 · Concept A (Elenco, no prezzo)	lg	1334	2412
-a05 · Concept A (Boxed)	lg	1334	2006
 a03 · Concept A (Tabella)	lg	1334	2151
 a04 · Concept A (Base)	lg	1334	1888
+a05 · Concept A (Boxed)	lg	1334	2006
 a06 · Concept A (Promo)	lg	1334	2080
 b01 · Concept B (Elenco)	lg	1334	2034
 b02 · Concept B (Elenco, no prezzo)	lg	1334	2034
-b04 · Concept B (Boxed)	lg	1334	1960
 b03 · Concept B (Tabella)	lg	1334	2085
+b04 · Concept B (Boxed)	lg	1334	1960
 b05 · Concept B (Base)	lg	1334	1946
 scheda-default · Scheda prodotto	lg	1334	10557.5996
 approfondimento · Approfondimento	lg	1334	2338

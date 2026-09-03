@@ -14,27 +14,27 @@ menu · Menu (drilldown aperto)	xs	414	736
 menu-detail · Menu (drilldown, livello 2)	xs	414	736
 hub-indice	xs	414	2611.2813
 hub-scheda	xs	414	2984.5
-landing	xs	414	11552.9844
-premium	xs	414	11828.9844
+landing	xs	414	11528.9844
+premium	xs	414	11804.9844
 posteid	xs	414	1811.4807
 milano-cortina	xs	414	1765
 index · MyPoste (area clienti)	xs	414	5411.6401
 profilo · Il tuo profilo	xs	414	2653
 bacheca · Bacheca	xs	414	1163.89
-bacheca-messaggio · Messaggio	xs	414	2679.1699
+bacheca-messaggio · Messaggio	xs	414	2727.1699
 bpol/conti · Conti	xs	414	3586.8901
 bpol/carte · Carte	xs	414	3459.6682
 brand · Pagina Brand	xs	414	6489.2446
 a01 · Concept A (Elenco)	xs	414	2323
 a02 · Concept A (Elenco, no prezzo)	xs	414	2475
-a05 · Concept A (Boxed)	xs	414	2179
 a03 · Concept A (Tabella)	xs	414	2368
 a04 · Concept A (Base)	xs	414	2117
+a05 · Concept A (Boxed)	xs	414	2179
 a06 · Concept A (Promo)	xs	414	2335
 b01 · Concept B (Elenco)	xs	414	2261
 b02 · Concept B (Elenco, no prezzo)	xs	414	2209
-b04 · Concept B (Boxed)	xs	414	2135
 b03 · Concept B (Tabella)	xs	414	2252
+b04 · Concept B (Boxed)	xs	414	2135
 b05 · Concept B (Base)	xs	414	2039
 scheda-default · Scheda prodotto	xs	414	16253.9844
 approfondimento · Approfondimento	xs	414	2451

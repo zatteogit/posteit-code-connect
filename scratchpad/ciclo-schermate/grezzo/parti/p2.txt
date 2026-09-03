@@ -21,20 +21,20 @@ milano-cortina	md	1024	1366
 index · MyPoste (area clienti)	md	1024	4280.6396
 profilo · Il tuo profilo	md	1024	1735
 bacheca · Bacheca	md	1024	985
-bacheca-messaggio · Messaggio	md	1024	1958.1499
+bacheca-messaggio · Messaggio	md	1024	2022.1499
 bpol/conti · Conti	md	1024	2289.25
 bpol/carte · Carte	md	1024	2377.25
 brand · Pagina Brand	md	1024	5617.25
 a01 · Concept A (Elenco)	md	1024	2025.1875
 a02 · Concept A (Elenco, no prezzo)	md	1024	2451.1875
-a05 · Concept A (Boxed)	md	1024	1959.1875
 a03 · Concept A (Tabella)	md	1024	2048.1875
 a04 · Concept A (Base)	md	1024	1833.1875
+a05 · Concept A (Boxed)	md	1024	1959.1875
 a06 · Concept A (Promo)	md	1024	2025.1875
 b01 · Concept B (Elenco)	md	1024	1979.1875
 b02 · Concept B (Elenco, no prezzo)	md	1024	1979.1875
-b04 · Concept B (Boxed)	md	1024	1919.1875
 b03 · Concept B (Tabella)	md	1024	1982.1875
+b04 · Concept B (Boxed)	md	1024	1919.1875
 b05 · Concept B (Base)	md	1024	1919.1875
 scheda-default · Scheda prodotto	md	1024	10611.7773
 approfondimento · Approfondimento	md	1024	2297.1875

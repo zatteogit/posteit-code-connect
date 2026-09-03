@@ -47,21 +47,37 @@ CHIUSE = {
 # possono restare nella banda «chiuse» in attesa del solo controllo visivo.
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
-RIAPERTE_NUMERI = {'landing', 'premium', 'bacheca-messaggio'}
-# Riaperte il 03/09 dalla voce 9 (lo SLOT al primo livello su `.layout-content-wrap`).
-# Non sono una regressione della scrittura: togliendo il FRAME `container` sono caduti
-# gli override che i consumatori ci avevano messo sopra, e fra quelli c'erano dei
-# `primaryAxisSizingMode: FIXED`, cioe' container CONGELATI. Dove il congelamento
-# reggeva un contenuto sbagliato, toglierlo fa dire alla pagina la verita':
-#   landing  +24 / -23 / 0 / 0   — fasce kit contro Figma a xs: 238->222, 1150->1190, 2048->2032
-#   premium  +24 / -23 / 0 / 0   — le stesse otto fasce condivise con `landing`
-#   bacheca-messaggio -48/-56/-64/-64 — la fascia bg-cyan: kit 2275,16 (padding 16/0/32/0),
-#     Figma 2227,17 con padding di radice 64 e contenuto 64 corto. E 2227,17 e' ESATTAMENTE
-#     il contenuto del kit: il modello e' sfasato di un livello.
-# Le altre dieci pagine mosse dallo stesso giro (le concept) sono state RIPARATE contro il
-# kit lo stesso giorno — mancava il `margin-bottom: 8` dell'h2.content-heading — e restano
-# chiuse. Ripristinare il congelamento su queste tre avrebbe restituito l'alibi, e non era
-# comunque disponibile: l'override viveva su un nodo che non esiste piu'.
+RIAPERTE_NUMERI = set()
+# VUOTO dal 03/09: le tre riaperte dalla voce 9 sono state richiuse contro il kit.
+# Non erano una regressione della scrittura ma un ALIBI che quella aveva tolto —
+# togliendo il FRAME `container` sono caduti gli override dei consumatori, e fra
+# quelli c'erano dei `primaryAxisSizingMode: FIXED`, cioe' container CONGELATI.
+# Dove il congelamento reggeva un contenuto sbagliato, toglierlo fa dire alla
+# pagina la verita', e la verita' era questa:
+#
+#   bacheca-messaggio  -48/-56/-64/-64, tutto in un blocco solo (`content-main`).
+#     Lo SLOT `container` rendeva l'altezza del `.main-pills` invece che quella del
+#     `.container`: mancavano il `pt-5` (32) del container e il `margin-bottom`
+#     del `.main-pills` (16·24·32·32) — 48/56/64/64 esatti. Legati a
+#     `utility/spacing/5` e `component/main-pills/margin-bottom`. Sigma 232 -> 0,05.
+#
+#   landing e premium  +24 / -23 / 0 / 0, tutto nel blocco 2 (le tre card reactive).
+#     La `.row` era larga il CONTENUTO (390·720·940·1140) mentre nel kit e' larga il
+#     BOX (414·744·964·1164, il margine negativo `margin: 0 -12`), e le celle
+#     portavano il gutter nel proprio padding 12/12 con `minWidth 248` — che e' la
+#     cella COL gutter. A sm tre celle da 248 non stanno in 720: wrap, la terza
+#     collassava a 1px. A md e lg le celle sono FILL e l'altezza tornava per caso;
+#     a xs il testo andava a capo di piu' in una card larga 366 invece di 390.
+#     Portate alla convenzione del file (quella che `bacheca` usa gia' sullo stesso
+#     `col-sm-4`): celle a larghezza di CONTENUTO, padding 0, gutter come
+#     `itemSpacing` legato a `tech/grid/gutter-width`, e la soglia di wrap su
+#     `tech/grid/wrap/min-width/sm-4` (creata: xs->content/col-6, sm+->content/col-4).
+#     Le celle escono 390 / 224 / 297,33 / 364 — il contenuto del kit alla cifra — e
+#     le altezze naturali seguono da se': riga 1166/482/466/442, celle 370/426/370 a
+#     xs. Nessun numero di altezza scritto. Sigma 47 -> 0,05 su tutte e due.
+#
+# Le altre dieci pagine mosse dallo stesso giro (le concept) erano gia' state
+# riparate contro il kit — mancava il `margin-bottom: 8` dell'h2.content-heading.
 # `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
 # `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
 # Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
