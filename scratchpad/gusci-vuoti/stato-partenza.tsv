@@ -26,3 +26,13 @@ index — lg	I12602:25332;12580:49;12602:28256;12580:44;12602:29352;12580:41;184
 scheda-default — xs	I12704:65871;12580:49;12704:65893;12580:44;12704:66056;12580:41;18431:117554	card-bg-stretch	390	330	0	col-sm-5		FILL/HUG	VERTICAL	0
 scheda-default — sm	I12704:82623;12580:49;12704:82645;12580:44;12704:82808;12580:41;18431:117543	card-bg-stretch	286	478	0	col-sm-5		FILL/FILL	VERTICAL	0
 scheda-default — md	I12704:92316;12580:49;12704:92338;12580:44;12704:92501;12580:41;18431:117542	card-bg-stretch	310.41	454	0	col-sm-5		FILL/FILL	VERTICAL	0
+home · Homepage — xs	I12704:65515;...;15818:290991	button-group/default	209	128	2	card-content		-	-	0
+home · Homepage — sm	I12704:82267;...;15818:290970	button-group/default	497	52	2	card-content		-	-	0
+home · Homepage — md	I12704:91960;...;15818:291151	button-group/default	421	42	2	card-content		-	-	0
+home · Homepage — lg	I12603:56133;...;15818:291206	button-group/default	521	42	1	card-content		-	-	0
+a02 — sm	I12627:27323;...;18542:116219	button/text/default	130	52	1	Bottoni Inline		-	-	0
+a02 — md	I12627:27267;...;15818:292301	button/text/default	130	52	1	Bottoni Inline		-	-	0
+a02 — lg	I12598:504;...;15818:292320	button/text/default	130	52	1	Bottoni Inline		-	-	0
+scheda-default — md	I12704:92316;...;15818:292276	button/text/default	130	52	0	Bottoni Inline		-	-	0
+scheda-default — lg	I12602:24389;...;15818:292332	button/text/default	130	52	0	Bottoni Inline		-	-	0
+scheda-default — lg	(bg/stretch, nome vecchio)	card-bg-stretch	380	454	0	col-sm-5		FILL/FILL	VERTICAL	0
