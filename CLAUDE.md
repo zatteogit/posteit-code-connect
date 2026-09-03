@@ -13483,3 +13483,75 @@ larga. Coincidono da sm e divergono a xs, ed e' la ragione per cui sono due fami
 > naturali seguono da se': riga **1166 / 482 / 466 / 442** e celle **370 / 426 / 370** a xs,
 > dove `doEqualize` e' spenta e restano diverse. *Un totale si azzecca col valore sbagliato; tre
 > altezze naturali diverse per banda no.*
+
+## I due «fixare», misurati contro il kit (03/09)
+
+Due commenti dell'utente col solo testo «fixare», sul chip `box-rack.bg-cyan` del tile e
+sul `price-detail` dell'anteprima advantage. Decisione: *misuro contro il kit e correggo*.
+Tutte e quattro le parti del cancello **identiche alla cifra** (556 345,4052).
+
+> **Un commento che dice solo «fixare» non e' una diagnosi: e' un indirizzo.** Su tutti e
+> due il pin cadeva su un TEXT, e su tutti e due il difetto era **fuori** dal TEXT — nel
+> contenitore che lo misura e nello stile che indossa. La procedura che regge e' sempre la
+> stessa: proietta il pin, prendi il nodo piu' piccolo che lo contiene, e da li' **misura
+> ogni proprieta' che il kit dichiara** invece di cercare quella che sembra sbagliata.
+
+**Il chip del tile** (`box-rack bg-cyan inline-block m-0 mt-1 py-2 pe-5`, 11 occorrenze,
+tutte su `bacheca`): il kit rende **162,23×46 identico alle quattro bande**, padding
+8/32/8/16, fondo `#F2F8FF`, raggio 8, `margin-top: 4`; dentro, `ul.list-file` e' 114,23×30 e
+la voce e' un `<a>` con `padding: 3px 0 3px 35px` e un `background-image` **24px a left 2px**
+(`core.css:11076` e `:11131`). In Figma la `ul` era **`FIXED` a 10** col TEXT che ci sbordava
+dentro: il chip usciva **58**, cioe' 104 di larghezza in meno.
+
+> **L'icona del kit non occupa spazio nel flusso, ma il suo posto si': il `padding-left: 35`
+> E' l'icona.** Modellata nel flusso — istanza remota 24 + gap 11 — l'aritmetica torna
+> identica e il modello dice **perche'** quel rientro esiste. ⚠ Il kit la posa a `left 2px`
+> e in auto-layout cade a 3: un pixel, dichiarato nel nome del nodo.
+
+**Il `price-info` ha DUE forme nel kit, e la mia prima passata le ha fuse.**
+
+| markup | resa | dove |
+|---|---|---|
+| `price-info fs-small` | **14/20** | `cards-detailed-01`, `-bg-01`, `-recommended-01` |
+| `price-info` **nudo** | **14/24** | l'advantage: a01 · a06 · b01 · menu · scheda-default · vol-01 |
+
+L'anteprima su Section vestiva `body/small/regular` — cioe' l'utility `.fs-small`
+**condivisa** — dove il kit da' lo stile dedicato `.component/pricing/info`, che **esiste,
+porta l'ancora in descrizione ed e' quello che le pagine usavano gia'**. Corretti i 24
+consumatori «nudi», ripristinati i 25 che il kit vuole `fs-small`.
+
+> **Il building block `.advantage-detail-spec/contenitore` serve tutti e due i consumatori,
+> quindi il main deve portare la forma della MAGGIORANZA e l'altro la sovrascrive.** La mia
+> prima passata ha corretto il main: il gate ha risposto `gamma +12` (tre card detailed) e
+> `cerca-risultati +4`. *Quando un building block ha due consumatori che il kit rende
+> diversi, la domanda non e' quale valore sia giusto: e' quale dei due non sovrascrive.*
+
+> ⚠ **E il primo gate dopo la scrittura era un FOTOGRAMMA.** Riportava `+4` e `+12`; riletto
+> in una chiamata pulita, gli stessi frame davano il valore del kit. Il ricalcolo era ancora
+> in volo. *Una verifica letta nella chiamata subito dopo quella che scrive non e' una
+> verifica* — vale anche quando accusa invece di assolvere.
+
+**E la correzione ha scoperto due difetti che si annullavano**, su `scheda-default — sm` e
+`a06 — sm`: il `content` con padding **16/0** dove `.advantage-detail-spec py-1` da' 4/4, e
+il `discount-info` senza il **`mt-sm-2`** del kit (`<span class="inline-block my-1 mt-sm-2
+relative">`: margine 4/4 a xs e **8**/4 da sm). 16 + 126 = 142 contro i 138 del kit; con
+4 + 130 + 4 torna. Il price-info corto di 4 li teneva in equilibrio.
+
+> ⚠ **Il `content 16/0` a xs NON e' un difetto sugli altri consumatori**, ed e' il censimento
+> a dirlo: `gamma`, `brand`, `cerca-risultati`, `menu`, `assistenza-chiamaci` hanno
+> `pt-3 py-md-1 …`, cioe' padding 16/0 a xs **per contratto**. Una passata che avesse
+> uniformato a 4/4 avrebbe rotto undici bande. *Il valore giusto di un padding non e' una
+> proprieta' del componente: e' una proprieta' del markup di chi lo usa.*
+
+> ⚠ **Due scritture consecutive sulla stessa famiglia di proprieta' dentro un'istanza non
+> sono garantite**: `paddingTop` e `paddingBottom` nella stessa chiamata hanno lasciato il
+> primo a 16 e il log diceva `16/4`. La seconda va in una chiamata sua.
+
+Chiusa nello stesso giro l'incoerenza fra bande di `vol-01`, che aveva `SMALL` a xs e
+`P/info` alle altre tre: il kit da' 14/24 a tutte e quattro (margine **2** a xs·sm e 4 da
+md). Corretta a costo zero — il prezzo sta dentro l'accordion, che non e' guidato da lui.
+
+> **I quattro `price-info` di `assistenza-chiamaci` non sono un difetto: non RENDONO**
+> (`absoluteRenderBounds === null`), e il kit di quella pagina non ha ne' `price-info` ne'
+> `advantage-detail-spec`. Materiale spento dentro un sottoalbero invisibile — la stessa
+> classe dei backup di `a02`.
