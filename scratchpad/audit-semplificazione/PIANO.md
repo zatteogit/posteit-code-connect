@@ -214,19 +214,80 @@ dipende dal **ruolo**. Si fa per famiglia, leggendo il markup — che pero' e'
 esattamente cio' che rende la voce 2 (le larghezze di colonna) piu' conveniente:
 li' il nome del nodo *e'* la classe, quindi la rampa attesa si deriva.
 
+## 9. Il criterio che ordina tutto: l'uso quotidiano
+
+Direttiva dell'utente (03/09): **la prima cosa in mente e' l'uso di tutti i giorni
+che il team fa del file, e quell'uso e' comporre form, VOL e simili.** Il team
+lamenta un raggruppamento eccessivo. *Non vanno esauditi su tutto: solo dove si
+puo'.*
+
+Questo ridefinisce la metrica. Non «quanti nodi ci sono» ma **quanti livelli
+NAVIGABILI un designer deve aprire per arrivare a un nodo che puo' toccare** —
+dentro un'ISTANZA il contenuto e' del main e non si naviga, si rientra in
+territorio di pagina solo attraverso uno SLOT.
+
+**Misurato sulle 5 schermate form/VOL a lg** (`form-01`, `form-02`,
+`form-privacy`, `form-esito-01`, `vol-01`): 27 foglie navigabili, **profondita'
+media 11,3 e massima 13**. Il cammino peggiore, su `form-01`:
+
+```
+wrap › content › row › col-xs-12 col-lg-10 col-lg-push-1 col-structure
+  › Content › main-pills-wrap › row > col-sm-12 (box-editable-area)
+  › ul.list-icon › li › testo › p
+```
+
+Il team ha ragione. Ma **il conto di quanto si puo' togliere e' modesto**, e va
+detto prima di promettere:
+
+| classe | su un quarto | togliibile? |
+|---|---:|---|
+| grezzi col nome vecchio (`button/default/on-light`…) | 5 nudi monofiglio sul solo `form-01` lg | **si', netto** |
+| `row` + colonna **piena** (`col-*-12`) | 16, di cui **6 nude** | **si', si fondono** — il file ha gia' la convenzione (11 nodi `row > col-…`) |
+| `row` il cui unico figlio **non e' una colonna** (heading, btn-container, pill) | 56, di cui **13 nude** | **si'** |
+| `row` + colonna **stretta** (`col-md-10`, `col-sm-10`…) | 65, di cui **1 nuda** | **no**: 64 su 65 portano qualcosa |
+
+Totale togliibile meccanicamente: **~19 righe su 137** per banda, cioe' ~76 sul
+file — che sul cammino peggiore vale **circa 2 livelli su 13**, non sei.
+
+### I due rimedi, e il secondo e' quello che il team chiede davvero
+
+> **Quando il kit impone il livello, non si toglie l'albero: si accorcia il
+> CAMMINO.** Un livello che porta un'ancora deve restare, ma non e' obbligatorio
+> che il designer ci passi attraverso: se il contenuto e' esposto come property o
+> come slot al **primo** livello, la profondita' dell'albero smette di essere
+> attrito.
+
+Sul cammino peggiore i 13 livelli si dividono in due meta' con due rimedi diversi:
+
+- **I 4 di sopra** (`wrap › content › row › col-…`) sono la griglia. Si
+  accorciano con un building block di layout che porti `content › row › col` in
+  un nodo solo esponendo **uno slot** — il caso a colonna piena copre la
+  maggioranza dei form. Guadagno: **−3 livelli, a colpo, su ogni composizione**.
+- **I 6 di sotto** (`main-pills-wrap › row>col › ul.list-icon › li › testo › p`)
+  sono contenuto di pagina: si accorciano **componentizzando la lista**
+  (`ul.list-icon` con uno slot per le voci), non togliendo frame. Guadagno:
+  **−3 livelli**.
+
+Insieme valgono piu' del doppio di tutto lo scioglimento meccanico, e **non
+tolgono una sola ancora**. E' qui che «si puo'».
+
 ## Ordine proposto
 
-| | classe | stima | rischio | cancello |
-|---|---|---:|---|---|
-| 1 | grezzi col nome di componente (voce 1) | ~104 | basso | 204 altezze ferme |
-| 2 | pin di modo ridondanti (voce 7) | ~4600 | basso | 204 altezze ferme |
-| 3 | larghezze di colonna letterali (voce 2) | ~1300 | **medio** | altezze ferme + resa per banda |
-| 4 | firme di contenuto delle 6 strutture (voce 4) | — | nullo | e' un censimento |
-| 5 | `fieldset` / `box-editable-area` → componente (voce 4) | — | medio | dipende dal 4 |
-| 6 | `container` + `content` (voce 5) | 185 | **alto** | prova controllata prima |
-| 7 | i 189 `row` senza valori (voce 6) | ~750 | basso | verifica, non passata |
+Ordinato per **attrito quotidiano sulla composizione di form e VOL** (voce 9),
+non per taglia della classe.
 
-I primi due sono meccanici e si verificano dal fatto che **non muovono niente**;
-il terzo e' quello che paga di piu' e va fatto per combinazione di classi; il
-sesto va toccato solo dopo una prova controllata che conservi l'identita' dello
-slot.
+| | classe | guadagno per il team | rischio | cancello |
+|---|---|---|---|---|
+| 1 | grezzi col nome vecchio (voce 1) | −1 livello dove ci sono, ~104 nodi | basso | 204 altezze ferme |
+| 2 | building block di layout `content › row › col` con slot (voce 9) | **−3 livelli su ogni composizione** | medio | altezze ferme + prova su 1 pagina |
+| 3 | `ul.list-icon` e sorelle componentizzate (voce 9) | **−3 livelli** | medio | firme di contenuto prima |
+| 4 | `row` nude: colonna piena fusa + figlio non-colonna (voce 6) | ~76 nodi, ~2 livelli | basso | 204 altezze ferme |
+| 5 | pin di modo ridondanti (voce 7) | nessuno per il team, igiene | basso | 204 altezze ferme |
+| 6 | larghezze di colonna letterali (voce 2) | nessuno per il team, **paga sulla fedelta'** | **medio** | altezze ferme + resa per banda |
+| 7 | `fieldset` / `box-editable-area` → componente (voce 4, 4-bis) | dipende dalle firme | medio | dipende dal censimento |
+| 8 | `container` + `content` (voce 5) | −1 livello | **alto** | prova controllata prima |
+
+Le voci 2 e 3 sono quelle che il team chiede davvero e **non tolgono una sola
+ancora**; la 1 e la 4 sono meccaniche e si verificano dal fatto che non muovono
+niente; la 6 non si vede nell'uso quotidiano ma e' la piu' grossa sulla fedelta';
+la 8 si tocca solo dopo una prova controllata che conservi l'identita' dello slot.
