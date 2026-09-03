@@ -22,6 +22,7 @@
     "Has Icon#9214:0",
     "Icon Type#9214:17",
     "Focus Ring#12059:0",
+    "Is Link#18621:78",
     "Size",
     "Type",
     "State",
@@ -40,6 +41,7 @@
    ],
    "9175:59885": [
     "Focus Ring#12060:0",
+    "Is Link#18621:53",
     "Type",
     "Size",
     "State"
@@ -49,6 +51,7 @@
     "Icon Type#9141:18",
     "Has Icon#9214:34",
     "Focus Ring#12060:25",
+    "Is Link#18621:7",
     "Size",
     "Margin",
     "State",
@@ -59,6 +62,7 @@
     "Label Text#120:0",
     "Has Icon#9214:34",
     "Focus Ring#12060:42",
+    "Is Link#18621:40",
     "Size",
     "Margin",
     "State",
@@ -69,6 +73,7 @@
     "Focus Ring#12060:63",
     "Has Icon#12525:12",
     "Label#16602:0",
+    "Is Link#18621:0",
     "State",
     "Icon Position"
    ],
@@ -87,7 +92,17 @@
     "Label#9223:0",
     "Has Label#9223:4",
     "Focus Ring#12060:59",
-    "State"
+    "State",
+    "icona"
+   ],
+   "18625:592": [
+    "Icon Type#10755:0",
+    "Focus Ring#12060:63",
+    "Has Icon#12525:12",
+    "Label#16602:0",
+    "Is Link#18621:0",
+    "State",
+    "Icon Position"
    ],
    "10712:139": [
     "Items#10712:5",
@@ -119,6 +134,9 @@
    "609:5107": [
     "value#10779:0",
     "state"
+   ],
+   "10593:23900": [
+    "numbers#10593:2"
    ],
    "8827:10724": [
     "offer-detail#403:45",
@@ -156,9 +174,6 @@
     "breakpoint",
     "recommended"
    ],
-   "10593:23900": [
-    "numbers#10593:2"
-   ],
    "8750:12957": [
     "mostra-specifica#13053:5",
     "focus",
@@ -192,16 +207,6 @@
     "Value#10612:12",
     "emphasis"
    ],
-   "8910:13469": [
-    "heading#8775:29",
-    "Hover Border#16506:6",
-    "Focus Ring#16506:11",
-    "breakpoint"
-   ],
-   "8775:192038": [
-    "heading#8775:29",
-    "breakpoint"
-   ],
    "8775:191216": [
     "heading#8881:5",
     "has-p#8891:13",
@@ -209,11 +214,6 @@
     "Flush Image Type#9141:148",
     "breakpoint",
     "img-position"
-   ],
-   "9403:14532": [
-    "heading#9403:0",
-    "Corpo#14752:3",
-    "breakpoint"
    ],
    "633:9270": [
     "title#635:1",
@@ -319,12 +319,6 @@
     "breakpoint",
     "background-color"
    ],
-   "8752:19673": [
-    "heading#8752:3",
-    "p#8752:4",
-    "mostra-note#14933:0",
-    "theme"
-   ],
    "17985:401": [
     "Content#17985:0"
    ],
@@ -342,11 +336,6 @@
    "11304:10483": [
     "heading"
    ],
-   "9403:88381": [
-    "label#15018:3",
-    "heading#15018:4",
-    "address#15018:5"
-   ],
    "8775:196883": [
     "label#15018:0",
     "heading#15018:1",
@@ -356,8 +345,7 @@
     "data#15013:0",
     "heading#15013:1",
     "p#15013:2",
-    "Corpo#15014:0",
-    "Card ID#18133:21"
+    "Corpo#15014:0"
    ],
    "8820:28885": [
     "heading#4:0",
@@ -798,10 +786,7 @@
     "chiusura-icona#17343:8",
     "chiusura-disco#17343:9",
     "Profile name#18090:5",
-    "Profile level#18090:6",
-    "Panel ID#18133:22",
-    "Accessible name#18133:23",
-    "Title#18133:24"
+    "Profile level#18090:6"
    ],
    "17996:2650": [
     "Content#17996:0"
@@ -941,8 +926,6 @@
     "Focus Ring#16318:3",
     "Icon#18085:16",
     "Label#18085:21",
-    "Href#18133:11",
-    "Image URL#18133:16",
     "size",
     "State"
    ],
@@ -1026,7 +1009,6 @@
     "label#14246:0",
     "Voci#14250:0",
     "Focus Ring#16319:81",
-    "Id suffix#18133:0",
     "state"
    ],
    "14384:5688": [
@@ -1047,9 +1029,7 @@
     "Items#18174:0"
    ],
    "18086:4848": [
-    "Label#18086:0",
-    "Href#18133:3",
-    "Title#18133:4"
+    "Label#18086:0"
    ],
    "7153:133065": [
     "area",
@@ -1060,7 +1040,6 @@
     "layout"
    ],
    "18087:4869": [
-    "Href#18133:5",
     "network"
    ],
    "2930:20443": [
@@ -1094,6 +1073,11 @@
     "Sottotitolo#12420:10",
     "Advantage#12461:26",
     "mostra-bolle#13835:0",
+    "Advantage#18523:2",
+    "Advantage#18523:21",
+    "Advantage#18523:40",
+    "Advantage#18523:59",
+    "Advantage#18523:78",
     "breakpoint",
     "concept",
     "colonne"
@@ -1150,7 +1134,6 @@
     "header#12580:2",
     "main#12580:3",
     "footer#12580:4",
-    "mostra-skip-link#12580:5",
     "mostra-sfondo#12890:0"
    ],
    "12890:116781": [
