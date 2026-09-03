@@ -133,17 +133,69 @@ scrivere: solo da istanziare e spegnere il secondo bottone di default.
 **267 · 275 · 275 · 275**, il kit alla cifra — e il padding responsive (16 a xs,
 24 da sm) arriva da una **variabile per modo**, senza varianti di breakpoint.
 
+## La chiusura: nove falsi positivi e quattro difetti veri
+
+Applicando il filtro sulla **resa effettiva** — nodo e antenati visibili — i
+gusci rimasti si dividono in due:
+
+| | n | esito |
+|---|---:|---|
+| `button-group/default` (home) · `button/text/default` (a02, scheda-default) | **9** | **spenti** (`visible: false`, `absoluteRenderBounds: null`) — sono contenuto **opzionale del main** che il consumatore non usa, e nel kit `cards-bg-00.html` non ha né paragrafo né CTA. Falsi positivi. |
+| `card-bg-stretch` / `bg/stretch` (scheda-default) | **4** | **rendono**: sono l'ultimo difetto vero |
+
+> **Terza volta oggi che il predicato deve filtrare sulla resa.** I neri puri
+> erano 28 e sono uno; i gusci col nome di un componente erano 37 e i difetti
+> veri 28. *Un predicato che non filtra su ciò che rende conta il materiale
+> morto insieme a quello vivo* — e qui il materiale morto era il modello giusto
+> (main per il meccanismo, istanza per la scelta).
+
+### `scheda-default`: la card «Aiutaci a migliorare»
+
+Il set `card-bg-stretch` ha due varianti (`xs`, `sm`) e modella `cards-bg-02`
+(lista di link); il contenuto di questa pagina è `cards-bg-01.html` — heading +
+`h3.mt-2.mt-sm-4` + `p` + CTA `.btn-xs.btn-primary` — e va nello **SLOT
+`Corpo`**, aggiunto alla famiglia il 21/08 proprio per questo.
+
+Quattro difetti trovati costruendo, e **tre erano nel main**:
+
+- lo **slot stava prima dell'heading** nell'ordine dei figli: nel kit il corpo
+  viene dopo. L'ordine dei figli non è sovrascrivibile in un'istanza, quindi la
+  correzione è nel main.
+- la variante `sm` aveva `padding 24/**0**/24/24` dove il kit dà **24/24/160/24**
+  (il 160 è la banda dell'immagine) e `gap 0` dove il kit dà **32** (il `mt-sm-4`
+  di 24 più il margine dell'`h2`).
+- l'heading vestiva **`heading/small` (20/30)** dove `h2.cards-text-heading` è
+  l'`h2` base, **24/36**: valeva 6px per card.
+- il morsetto `minWidth 471 / maxWidth 472` sull'istanza, ereditato dalla
+  variante — la classe già nota: si azzera, e la card passa da 471 a 380,17.
+
+Il quarto era di composizione: il `.btn` porta `margin: 8px 0`, quindi il footer
+ha **8 sopra e 8 sotto**, e il secondo mancava.
+
+**Esito: 390×330 · 286×478 · 310,41×454 · 380,17×454** contro il kit
+390×330 · 286×478 · 310,72×454 · 380,16×454 — e il gate resta identico alla
+cifra su tutte e quattro le parti, perché la card sta in una colonna equalizzata
+`FILL`.
+
+> **La scomposizione contro il kit ha nominato le due cause a colpo sicuro.** A
+> xs la card usciva 316 contro 330: heading 38 invece di 36 (+2 dal lato
+> sbagliato) e 8 mancanti in fondo. `316 + 6 (heading a 24/36) + 8 (margine del
+> btn) = 330`, alla cifra. *Un residuo di 14 che si scompone in 6 + 8 con due
+> ancore nel CSS non è un residuo: sono due difetti.*
+
 ## Aperte
 
-- `scheda-default`: 4 `card-bg-stretch` (`cards-bg-01.html`) — il set ha due sole
+- `scheda-default`: ~~4 `card-bg-stretch`~~ **chiuse** (`cards-bg-01.html`) — il set ha due sole
   varianti (`xs`, `sm`) e modella `cards-bg-02` (lista di link), quindi il
   contenuto di questa pagina va nello **SLOT `Corpo`**: titolo, sottotitolo
   `h3.mt-2.mt-sm-4`, paragrafo, CTA `.btn-xs.btn-primary` «Partecipo».
   Kit: 390×330 · 286×478 · 310,72×454 · 380,16×454
-- `home`: 4 gusci `button-group/default` (209×128 · 497×52 · 421×42 · 521×42),
-  dentro `card-content` accanto a `list` e `p`
-- `a02` ×3 e `scheda-default` ×2: gusci `button/text/default` 130×52, dentro lo
-  slot `Bottoni Inline` di `btn-container`
+- ~~`home` e `a02`: 9 gusci di bottone~~ **falsi positivi, sono spenti**
+- ⚠ a **md** la variante `sm` porta `padding-bottom: 160` dove il kit dà **150**:
+  il set non ha una variante `md`. Dichiarato, non corretto.
+- ⚠ il `wrap` della card non sottrae il bordo di 1px per lato (`panel` 380,16 e
+  `panel-wrap` 378,16 nel kit): vale ~2px in larghezza, e chiede la ricetta della
+  superficie sul nodo che porta il padding.
 - il soggetto delle trendy è lo **stesso segnaposto** sui due temi
   (`654dbe96`), mentre il kit dà `cards-trendy-02.png` e `-03.png`: cascata
   degli asset, da percorrere
