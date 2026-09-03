@@ -268,3 +268,23 @@ ha **0 righe** mentre `grezzo/figma.tsv` ne ha 204. E' la stessa classe gia'
 pagata il 13/08 — `classifica.py` ordina le schermate su quel file, e un file
 vuoto non fallisce, risponde «niente». Il baseline di questo giro e' stato preso
 da `grezzo/figma.tsv`.
+
+### Il padding che stacca il bordo dal campione (rilievo dell'utente, 03/09)
+
+> *«prevederei un padding per staccare il sample border»*
+
+Il tratteggio viola che si vede attorno al campione **non e' il vassoio**: e' il
+bordo nativo che Figma disegna attorno a ogni COMPONENT_SET. Il vassoio ci stava a
+filo perche' il suo padding orizzontale era stato azzerato il 03/09 mattina, quando
+era `FILL` e «il padding non e' additivo: lo paga il figlio».
+
+Con `HUG` quel vincolo cade — ed era gia' scritto in questo stesso file come *«una
+scelta disponibile e non piu' un difetto»*. Rimesso: **padding orizzontale 16 su
+177 vassoi**, i due dei gusci restano a 24 (ci sta lo scrim), e **31 sono stati
+saltati** perche' ancora `FILL` — sono Overlay e Card, il lotto che aspetta.
+
+> **Una nota che dichiara una scelta come «ora disponibile» e' meta' del lavoro
+> gia' fatto.** Il rilievo e' arrivato poche ore dopo, e la risposta era gia'
+> scritta con la ragione per cui prima non si poteva: non c'e' stato niente da
+> ri-derivare. *Quando si rinuncia a qualcosa per un vincolo, si scrive il vincolo
+> — cosi' quando cade lo si sa.*

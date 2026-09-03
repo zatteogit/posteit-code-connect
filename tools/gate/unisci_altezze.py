@@ -16,7 +16,10 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parents[2]
 PARTI = RADICE / 'scratchpad/ciclo-schermate/grezzo/parti'
 USCITA = RADICE / 'scratchpad/ciclo-schermate/grezzo/figma.tsv'
-ATTESI, BANDE = 204, {'xs', 'sm', 'md', 'lg'}   # 204 da quando c'e' `menu-detail` (02/09)
+ATTESI, BANDE = 200, {'xs', 'sm', 'md', 'lg'}   # 200 da quando `banner` e' uscita (03/09):
+# era un SOTTOINSIEME PROPRIO di `home` — 8 include tutti gia' in home, e in Figma 33 main
+# contro 65, con l'insieme «solo in banner» vuoto — quindi come esempio non aggiungeva nulla.
+# Prima 204 (da `menu-detail`, 02/09), 200 (da `menu`, 20/08), 196 mentre `menu` stava fuori.
 
 righe = []
 for i in range(4):

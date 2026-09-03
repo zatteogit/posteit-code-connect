@@ -32,7 +32,7 @@ RADICE = Path(__file__).resolve().parents[2]
 
 # ── l'unica cosa che si scrive a mano: lo stato, che e' un giudizio, non una misura ──
 CHIUSE = {
-    'a01', 'approfondimento', 'b04', 'b05', 'banner', 'cerca-risultati-luoghi',
+    'a01', 'approfondimento', 'b04', 'b05', 'cerca-risultati-luoghi',
     'form-02', 'form-esito-01', 'form-privacy', 'form-01', 'cerca-mappa',
     'glossario', 'documentale', 'login', 'vol-01', 'cerca', 'assistenza-home',
     'cerca-risultati', 'cerca-mappa-risultati', 'bacheca', 'cerca-spedizioni',

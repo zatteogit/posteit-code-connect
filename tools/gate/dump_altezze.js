@@ -128,6 +128,12 @@ for (const f of miei) {
 // mentre stava fuori — e la deroga aveva gia' pagato il suo prezzo, perche' una
 // schermata che sparisce per intero non e' «monca», e' assente, e senza questo
 // totale il dump la perde in silenzio.
+// 200 da quando `banner` e' stata TOLTA dalle pagine di esempio (decisione
+// dell'utente, 03/09): non dava valore aggiunto come esempio, perche' e' un
+// SOTTOINSIEME PROPRIO di `home` — misurato su tutti e due i lati: nel kit 8
+// include, tutti gia' in `home` (che ne ha 33), zero esclusivi; in Figma 33 main
+// contro i 65 di `home`, con l'insieme «solo in banner» VUOTO. Il ciclo passa da
+// 50 schermate a 49, e il totale cala di 3533 = 1008+793+866+866.
 // 204 da quando `menu-detail` (il drilldown al LIVELLO 2) e' entrata nella page,
 // il 02/09. Prima erano 200; e prima ancora 196, mentre `menu` stava fuori. Il
 // numero cambia con la page, e questa riga e' l'unico posto che se ne accorge:
@@ -137,7 +143,7 @@ for (const f of miei) {
 // la chiave del ciclo: `unisci_altezze.py` si rifiutava sui duplicati e
 // `classifica.py` avrebbe visto due righe `menu` indistinguibili. Rinominati con
 // lo slug proprio (decisione dell'utente, 02/09).
-const ATTESI = 204;
+const ATTESI = 200;
 const somma = righe.reduce((s, r) => s + Number(r.split('\t')[3]), 0);
 
 // ⚠ `monche` non vale sulla PARTE: il taglio interlacciato spezza le bande di una
