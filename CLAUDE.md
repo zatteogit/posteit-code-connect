@@ -13103,3 +13103,143 @@ a xs **letterale**, perché `container/col-1` a xs vale 64.
 ricablaggio è morta a 60 s; la rilettura in chiamata pulita ha trovato **disallineate 0** e
 le 31 colonne già a 720. *Dopo un errore si rilegge lo stato, non si ri-esegue* — ed è la
 ragione per cui ogni passata va scritta idempotente.
+
+## Il ritaglio fuori dal suo perimetro, e la voce A misurata kit-side (03/09)
+
+Ripresa della semplificazione. Diario in
+[`scratchpad/audit-semplificazione/voce-A.md`](scratchpad/audit-semplificazione/voce-A.md).
+**966 ritagli di pagina tolti e 14 gusci sciolti, con le quattro parti del
+cancello identiche alla cifra** (167 650,6424 · 130 525,0096 · 129 174,3335 ·
+128 995,4197 = **556 345,4052**) — eseguito due volte, dopo ognuna delle due
+passate.
+
+> ⚠ **Il taglio `i % 4` su frame ORDINATI PER NOME non dà quattro quarti: dà le
+> quattro BANDE.** I frame si chiamano `slug — banda` e l'ordinamento raggruppa
+> i quattro breakpoint di ogni slug, quindi ogni parte prende una banda di tutti
+> e 50 gli slug. È un buon taglio (lo usa già `dump_altezze`), ma spiega perché
+> quattro parti «disgiunte» riportavano 992 · 992 · 991 · 1008 frame e
+> `col-md-10` = 47 in tutte e quattro: non era un errore d'interlacciamento, era
+> la struttura che si ripete per banda. *Prima di stupirsi che quattro campioni
+> coincidano, guarda che cosa il tuo ordinamento ha messo in ogni campione.*
+
+**La taglia della semplificazione, misurata su tutte e 200 le bande**: **3983
+frame strutturali di pagina** (fuori dalle istanze, dentro gli slot), 136
+famiglie di nome, **1004 `row`**, e **178 monofiglio e nudi** — meno del 5 %.
+Dei 65 `row` con un figlio non-colonna, **61 portano qualcosa**. *Il numero che
+sposta la stima non è 178: è 3983.*
+
+> **Due portatori inerti in più, che il predicato del §0 non elencava.** Con un
+> figlio solo il **gap** e il **wrap** non fanno niente (già scritto per la voce
+> 1); e l'**allineamento** è inerte solo se il figlio è `FILL` su quell'asse —
+> con un figlio `HUG` un `CENTER` lo centra, quindi è un portatore vero.
+> Aggiungere quest'ultima riga porta i `row` candidati da 13 a 10 per banda.
+
+### Il ritaglio: la stessa classe fuori dal perimetro che l'aveva chiusa
+
+`clip` era l'**unico** portatore su `main-pills-wrap` (9/banda), `fieldset` (7),
+`tile-row` (4), `tile-col` (4), `col-sm-12` (3), `testo` (3): nodi non
+dissolvibili solo perché ritagliavano, e il ritaglio è il **default di
+`figma.createFrame()`**. Misurato il kit dal DOM su `vol-01` e `bacheca` a 414 e
+1334: `fieldset` · `.main-pills-wrap` · `.box-editable-area` · `.form-group` ·
+`.panel-group` · `.row` · `.container` · `.content-wrap` · `.btn-container` ·
+`p` · `.tile-wrap` · `.tile-row` · `.tile-col` · `.panel-tile` · `.list-arrow`
+= **visible su 100 elementi su 100**; ritagliano `main`, `.slick-list` e
+l'`<img>` (`clip`, elemento sostituito), più un `h2` che è un `.sr-only`.
+
+Il giro dell'08/08 aveva già chiuso questa classe su **1384 frame** — ma il suo
+perimetro erano `.row` e `col-*`: `fieldset`, `main-pills-wrap`,
+`box-editable-area`, `form-group` e i `tile-*` non c'erano. *Un censimento
+chiuso è la fine di quella domanda dentro il perimetro che aveva*, sesta volta.
+
+> **Un discendente conta solo se DIPINGE, e `visible !== false` non basta.** Alla
+> prima corsa 37 nodi su 270 «sbordavano», e nel 90 % dei casi il figlio
+> colpevole era `motion · ripple`: l'anello del bottone, `opacity: 0` a riposo.
+> È visibile e non disegna. Col filtro giusto — opacità non nulla più almeno un
+> fill/stroke/effect visibile, oppure un TEXT — gli sbordi veri scendono da 37 a
+> **4** su quella banda.
+
+Conto: **1104 ritagli · 75 legittimi (per nome) · 24 con raggio · 39 che
+sbordano davvero · 966 tolti, 0 pendenti.** Il giro a secco e quello di
+scrittura sono **lo stesso script con un flag**, e hanno dato la stessa
+classificazione alla cifra.
+
+> **Un ritaglio su un nodo con `cornerRadius > 0` va escluso a prescindere.** Non
+> perché sborda, ma perché arrotonda: toglierlo squadra gli angoli di un figlio
+> che il fill del genitore arrotonda, e la guardia dello sbordo non lo vede
+> (niente esce dalla scatola).
+
+> **La scatola dice che qualcosa sporge, il render dice se si vede — e la mia
+> guardia scendeva solo 7 livelli.** Rimisurato senza tetto: **9 casi su 317** in
+> cui il discendente che sborda sta più a fondo. E su tutti e nove
+> `absoluteRenderBounds` **coincide** con `absoluteBoundingBox` — il discendente
+> è trattenuto da un ritaglio *interno* che la guardia ha lasciato in piedi — e
+> il decimo ha `absoluteRenderBounds === null`, cioè non renderizza. *Un tetto di
+> profondità è un filtro che non si dichiara: la sua zona cieca si misura
+> rifacendo la misura senza tetto, non si argomenta.*
+
+⚠ **Sei voci di contenuto nascosto** dai 39 sbordi veri, che sono un elenco di
+lavori e non un residuo: `hub-scheda` `box-editable-area`/`Trascrizione del
+video` (il figlio `Label` esce di **370 · 537 · 596 · 910** sulle quattro
+bande), `approfondimento — xs` `box-editable-area` → `Rows` **248,94** (su una
+schermata chiusa), `carte` → `Vector` **18,59** ×4 bande, `login — xs` →
+`Vector` **16,33**, `documentale` → **2**, `assistenza-home — xs` → **151,5**.
+Gli altri 33 sono emulazione di `hidden-*` (dove il ritaglio *è* il meccanismo
+con cui Figma nasconde) e scorrimento per contratto (pista chip,
+`.table-responsive`, drilldown, `img-estesa`): restano.
+
+### La voce A: il piano non aveva fatto il passo 2 del proprio predicato
+
+Diceva «`row` il cui unico figlio non è una colonna: si scioglie». Ma un `row`
+nomina `.row`, e il passo 2 chiede se il kit ha quell'elemento. Misurato (202
+file, token `row` **esatto** — `\brow\b` prende anche `flex-row`):
+
+> **674 aperture di `.row`; il primo figlio è una `col-*` in 667 casi e non lo è
+> in 7**, in tre forme sole (`right-side-offcanvas-bacheca`, `posteid` con
+> `.container-spid`, `documentale` con `ul.list-file`). Fuori da quelle tre, un
+> `row` con figlio non-colonna è un'**ancora falsa** — un `.row` che il kit non
+> ha in quel punto — e allora si scioglie. Il predicato del piano era giusto e la
+> sua conclusione no, e a separarle è bastata una misura di dieci righe.
+
+**14 nodi sciolti**, `dx = dy = dw = dh = 0` su tutti.
+
+> ⚠ **CORREZIONE alla regola di eredità della voce 1.** Quel giro aveva scritto
+> «l'istanza eredita dal guscio il sizing, letto prima di muovere»: vale solo se
+> il figlio era `FILL`. **Un guscio `FILL` con un figlio `HUG` non trasmette il
+> FILL: lo consuma** — applicare la regola ha allargato un `link` di **1023 px**.
+> La regola corretta è che **il figlio conserva il proprio sizing**, e lo
+> scioglimento è geometry-preserving solo se (a) il figlio non è `FILL` su un
+> asse su cui il guscio non è `FILL`, e (b) dove il figlio non riempie l'asse
+> counter del nonno, il nonno allinea a `MIN`.
+
+> **E il difetto non muoveva un'altezza — `dh` era 0.** Il cancello delle 200
+> altezze non poteva vederlo: è la classe «difetto di sola larghezza», e a
+> nominarlo è stata la misura `dx/dy/dw/dh` messa **dentro** la passata, prima e
+> dopo ogni singolo scioglimento. *Su una passata strutturale la verifica non è il
+> totale a fine giro: è il delta per nodo, calcolato dallo script che scrive.*
+
+> **Lo stesso nodo può essere un guscio nudo a due bande e un portatore alle
+> altre due.** `row (mostra altri)` di `glossario` porta `paddingTop: 8` a sm e
+> xs e niente a lg e md: sciolto dove non porta, tenuto dove porta.
+> L'«incoerenza fra bande» che ne risulta non è un difetto introdotto: è la
+> conseguenza fedele di due bande che davvero differiscono, e il predicato va
+> applicato **per banda** — che è ciò che un taglio interlacciato per banda fa da
+> sé. ⚠ Resta aperta l'asimmetria di autorazione (8 contro 0) da verificare
+> contro il kit nel prossimo giro di `glossario`.
+
+⚠ **Un nodo Figma rifiuta una proprietà arbitraria**: `n.__fatto = true` solleva
+*«no such property»*. Per marcare i nodi già visti in una passata idempotente si
+usa un `Set` di id. La chiamata che ha sollevato non aveva applicato niente —
+`use_figma` è transazionale.
+
+**Che cosa resta della semplificazione meccanica: niente.** I 164 monofiglio
+nudi che avanzano **nominano tutti un elemento del kit** (`col-sm-12 > TEXT`,
+`col-xs-12 > FRAME`, `col-md-4 > INSTANCE`, `list-check`, `row > col`), e per il
+passo 2 restano. L'unica famiglia con un nome che il kit non ha è `colonna`, **8
+nodi**. E togliere i 966 ritagli non ha allargato l'insieme: ha reso nudi
+soprattutto nodi con **più di un figlio** (`main-pills-wrap`,
+`box-editable-area`, `fieldset`), che non sono dissolvibili.
+
+⚠ **Voce nuova (E): i ritagli sui MAIN di libreria non sono censiti.** Il
+perimetro di questo giro erano i nodi *di pagina*, e un `clipsContent` su una
+main propaga a ogni sua istanza senza che nessuna camminata che si fermi agli
+slot lo veda.

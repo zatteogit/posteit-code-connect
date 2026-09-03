@@ -388,14 +388,46 @@ non si fa e ha consegnato altro; la 3 è già fatta da tempo. **Il piano era ord
 solo cammino peggiore invece che su un censimento**, ed è per questo che la voce con il
 difetto di resa — la 6 — stava sesta.
 
+## Voce A, eseguita (03/09): 14 nodi, e il prerequisito che ha trovato
+
+Diario completo in [`voce-A.md`](voce-A.md). In ordine di quanto correggono il
+piano scritto sopra:
+
+1. **La taglia era sbagliata di un ordine di grandezza.** Non «~220 nodi da
+   classificare»: su tutte e 200 le bande ci sono **3983 frame strutturali di
+   pagina**, di cui **178 monofiglio e nudi** — meno del 5 %. E dei 65 `row` con
+   un figlio non-colonna, **61 portano qualcosa** (`pad+bv` 83, `pad` 33, e 12
+   il solo allineamento). Il modello e' sano.
+2. **Il piano non aveva fatto il passo 2 del suo stesso predicato.** Un `row`
+   nomina `.row`: toglierlo perde l'ancora. Misurato kit-side (202 file, token
+   `row` esatto): **667 aperture di `.row` su 674 hanno una `col-*` come primo
+   figlio, 7 no**, in tre forme sole (`posteid`, `documentale`, il drawer di
+   bacheca). Fuori da quelle tre, un `row` con figlio non-colonna e' un'**ancora
+   falsa** — e allora si scioglie. **14 nodi**, `dx=dy=dw=dh=0` su tutti.
+3. **La regola di eredita' della voce 1 e' giusta a meta'.** Un guscio `FILL`
+   con figlio `HUG` non trasmette il FILL: lo consuma. Applicarla ha allargato un
+   `link` di **1023 px** — con `dh = 0`, cioe' invisibile al cancello delle 200
+   altezze. La regola corretta: **il figlio conserva il proprio sizing**, e si
+   scioglie solo se non e' `FILL` su un asse su cui il guscio non lo e' e se il
+   nonno allinea a `MIN` dove il figlio non riempie.
+
+**E il giro ha trovato prima una classe piu' grossa, che andava chiusa prima:**
+`clip` era l'unico portatore su `main-pills-wrap`, `fieldset`, `tile-row`,
+`tile-col`, `col-sm-12`, `testo` — e il kit, misurato dal DOM, da' **visible su
+100 elementi su 100**. **1104 ritagli di pagina, 966 tolti** (75 legittimi, 24
+con raggio, 39 che sbordano davvero e restano). Fra i 39 ci sono **sei voci di
+contenuto nascosto** da misurare, la piu' grossa su `hub-scheda` (`Label` fuori
+di 370÷910 px sulle quattro bande).
+
 ## Che cosa resta, ri-ordinato sulla misura
 
 | | classe | misura | rischio |
 |---|---|---|---|
-| **A** | `row` con un figlio NON-colonna (voce 6 del documento) | **~220 nodi** file-wide, da classificare | basso |
+| ~~**A**~~ **fatta** | `row` con un figlio NON-colonna | **14 nodi**; i 164 rimasti nominano tutti un elemento del kit | ✅ 200 altezze ferme |
 | **B** | pin di modo ridondanti (voce 7) | 1162 pin, 21 discordanti | basso |
-| **C** | `fieldset` / `box-editable-area` → componente (voce 4) | dipende dalle firme, da censire | medio |
+| **C** | `fieldset` / `box-editable-area` → componente (voce 4) | `fieldset` 12/banda, **0 monofiglio**, 3 firme | medio |
 | **D** | `container` + `content` (voce 5) | −1 livello, serve prova controllata | **alto** |
+| **E** | i ritagli sui **MAIN di libreria** | non censiti: il perimetro del 03/09 erano i nodi di pagina | medio |
 
 E due code dichiarate dalla voce 6: le **8 catene `p-0`** (dove il carrier è il padding
 della colonna, non il clamp) e le **4 righe annidate**, che chiedono la misura kit-side del
