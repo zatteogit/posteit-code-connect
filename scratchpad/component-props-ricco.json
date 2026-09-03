@@ -769,6 +769,52 @@
     }
    }
   },
+  "18462:10554": {
+   "name": "card-bg-config-01-stretch",
+   "type": "COMPONENT_SET",
+   "props": {
+    "heading#8775:29": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Hover Border#16506:6": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "Focus Ring#16506:11": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "lg",
+      "sm",
+      "md",
+      "xs"
+     ]
+    }
+   }
+  },
+  "18462:11274": {
+   "name": "card-bg-config-01",
+   "type": "COMPONENT_SET",
+   "props": {
+    "heading#8775:29": {
+     "type": "TEXT",
+     "options": null
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "md",
+      "sm",
+      "xs",
+      "lg"
+     ]
+    }
+   }
+  },
   "8775:191216": {
    "name": "card-bg-default",
    "type": "COMPONENT_SET",
@@ -805,6 +851,27 @@
      "options": [
       "default",
       "flush"
+     ]
+    }
+   }
+  },
+  "18462:10920": {
+   "name": "card-bg-stretch",
+   "type": "COMPONENT_SET",
+   "props": {
+    "heading#9403:0": {
+     "type": "TEXT",
+     "options": null
+    },
+    "Corpo#14752:3": {
+     "type": "SLOT",
+     "options": null
+    },
+    "breakpoint": {
+     "type": "VARIANT",
+     "options": [
+      "xs",
+      "sm"
      ]
     }
    }
@@ -1303,6 +1370,31 @@
     }
    }
   },
+  "18462:11633": {
+   "name": "card-trendy-stretch",
+   "type": "COMPONENT_SET",
+   "props": {
+    "heading#8752:3": {
+     "type": "TEXT",
+     "options": null
+    },
+    "p#8752:4": {
+     "type": "TEXT",
+     "options": null
+    },
+    "mostra-note#14933:0": {
+     "type": "BOOLEAN",
+     "options": null
+    },
+    "theme": {
+     "type": "VARIANT",
+     "options": [
+      "light",
+      "dark"
+     ]
+    }
+   }
+  },
   "17985:401": {
    "name": "content-editable-area",
    "type": "COMPONENT",
@@ -1442,6 +1534,24 @@
       "no",
       "yes"
      ]
+    }
+   }
+  },
+  "18462:11732": {
+   "name": "card-appointment-consultant",
+   "type": "COMPONENT",
+   "props": {
+    "label#15018:3": {
+     "type": "TEXT",
+     "options": null
+    },
+    "heading#15018:4": {
+     "type": "TEXT",
+     "options": null
+    },
+    "address#15018:5": {
+     "type": "TEXT",
+     "options": null
     }
    }
   },

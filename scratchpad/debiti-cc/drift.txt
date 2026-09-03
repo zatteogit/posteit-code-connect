@@ -1,6 +1,6 @@
-template confrontati: 341 — letture su istanze figlie, non confrontate: 8
+template confrontati: 346 — letture su istanze figlie, non confrontate: 8
 
-PROBLEMI: 45
+PROBLEMI: 44
 
   code-connect/action/atom-button-group-chip-multiple.figma.ts  (node 9187:14846)
     PROPERTY LETTA MA NON DICHIARATA: "Leading Icon Type"
@@ -30,24 +30,25 @@ PROBLEMI: 45
     PROPERTY LETTA MA NON DICHIARATA: "has border"
     dichiarate: color, has info, has regular price, has subinfo, type
 
-  code-connect/containment/card-bg-config-01-stretch.figma.ts  (node 8910:13469)
-    NODO ASSENTE DAL DUMP
+  code-connect/containment/card-bg-config-01-stretch.figma.ts  (node 18462:10554)
+    PROPERTY LETTA MA NON DICHIARATA: "Image Type"
+    dichiarate: Focus Ring, Hover Border, breakpoint, heading
 
-  code-connect/containment/card-bg-config-01.figma.ts  (node 8775:192038)
-    NODO ASSENTE DAL DUMP
+  code-connect/containment/card-bg-config-01.figma.ts  (node 18462:11274)
+    PROPERTY LETTA MA NON DICHIARATA: "Image Type"
+    dichiarate: breakpoint, heading
 
   code-connect/containment/card-bg-default.figma.ts  (node 8775:191216)
     PROPERTY LETTA MA NON DICHIARATA: "has-cta"
     dichiarate: Flush Image Type, Image Type, breakpoint, has-p, heading, img-position
 
-  code-connect/containment/card-bg-stretch.figma.ts  (node 9403:14532)
-    NODO ASSENTE DAL DUMP
+  code-connect/containment/card-bg-stretch.figma.ts  (node 18462:10920)
+    PROPERTY LETTA MA NON DICHIARATA: "Image Type"
+    dichiarate: Corpo, breakpoint, heading
 
-  code-connect/containment/card-trendy-stretch.figma.ts  (node 8752:19673)
-    NODO ASSENTE DAL DUMP
-
-  code-connect/containment/pattern-card-appointment-consultant.figma.ts  (node 9403:88381)
-    NODO ASSENTE DAL DUMP
+  code-connect/containment/pattern-card-appointment-consultant.figma.ts  (node 18462:11732)
+    PROPERTY LETTA MA NON DICHIARATA: "Image Type"
+    dichiarate: address, heading, label
 
   code-connect/containment/pattern-card-news.figma.ts  (node 8847:27602)
     PROPERTY LETTA MA NON DICHIARATA: "Card ID"

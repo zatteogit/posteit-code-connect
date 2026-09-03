@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=9403-88381
+// url=https://www.figma.com/design/h5vaYJomRGgEPKXR1LsfYu/UI-Library---Poste.it?node-id=18462-11732
 // source=kit_posteit_current/includes-da/object/cards-default-appuntamento-consulente.html
 // component=card-appointment-consultant
 import figma from 'figma'
