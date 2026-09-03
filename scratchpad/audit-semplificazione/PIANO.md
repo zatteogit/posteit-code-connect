@@ -291,3 +291,40 @@ Le voci 2 e 3 sono quelle che il team chiede davvero e **non tolgono una sola
 ancora**; la 1 e la 4 sono meccaniche e si verificano dal fatto che non muovono
 niente; la 6 non si vede nell'uso quotidiano ma e' la piu' grossa sulla fedelta';
 la 8 si tocca solo dopo una prova controllata che conservi l'identita' dello slot.
+
+---
+
+## Voce 1, rimisurata (03/09): sono DUE classi, non una
+
+Censimento sulla parte 0 del taglio interlacciato (**51 frame su 204**), col
+predicato «FRAME **non dentro un'istanza** il cui nome e' nello schema vecchio
+con lo slash». Regola di camminata: entrando in uno SLOT il contenuto torna di
+pagina, entrando in un'ISTANZA no.
+
+**26 su 51 frame → ~104 sul file**, la stima regge. Ma si dividono in due:
+
+| classe | n (parte 0) | che cos'e' | che cosa si fa |
+|---|---:|---|---|
+| **guscio monofiglio puro** | **18** | un FRAME `HORIZONTAL`, padding 0, gap 0, `CENTER`, con dentro **una sola INSTANCE** — quella vera. `button/default/on-light` ×14, `link/lever` ×2, `button/text/default` ×2 | **si scioglie**: l'istanza prende il posto del guscio |
+| **anatomia scollegata** | **8** | un FRAME con **quattro figli** (`icon-wrap` · `label` · `icon-wrap` · …), cioe' l'interno di un link autorato a mano. Tutti `link/default`, tutti su `assistenza-home` | **si ricompone in istanza**, scegliendo la variante dalla vernice e dalla geometria |
+
+> **Lo stesso predicato pesca due popolazioni con due lavori opposti, e il
+> discriminante costa una riga**: `figli.length === 1 && figli[0].type === 'INSTANCE'`.
+> Senza quella riga, «sciogliere i gusci» avrebbe **cancellato** otto link
+> lasciando i loro pezzi sciolti in pagina — il contrario di quel che serviva. La
+> voce 1 del piano, scritta prima del censimento, diceva «si sciolgono: l'istanza
+> prende il posto del guscio», e per otto casi su ventisei quell'istanza **non
+> c'e'**.
+
+⚠ **E la seconda classe e' il giro del 02/09 che ricompare fuori dal suo
+perimetro.** Quel giro aveva chiuso i «componenti scollegati» 59 → 0 guardando le
+page di **libreria**; questi otto stanno sulle **pagine di esempio**, che non
+erano nel censimento. *Un censimento chiuso e' la fine di quella domanda dentro
+il perimetro che aveva, non nel file.*
+
+⚠ **Il censimento completo non e' stato finito**: tre parti in una sola
+`use_figma` vanno in **timeout**. Va rifatto una parte per volta — oppure, meglio,
+come **passata idempotente** al momento dell'esecuzione: cammina, sciogli quel che
+riesci, ripeti finche' un giro non ne fa piu'. E' la forma che questo file usa gia'
+per le scritture dentro le istanze annidate, e ha il vantaggio di essere anche il
+censimento dei residui.
