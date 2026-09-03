@@ -12917,3 +12917,69 @@ contraddetto. Misure su **un quarto delle pagine di esempio** (51 frame su 204).
 > **26 su 51 frame** (~104 stimati), e portano tutti il nome nello **schema vecchio con
 > lo slash** — `button/default/on-light` ×14, `link/default` ×8 — cioe' nomi che nel
 > file non esistono piu' e che un predicato scritto sui nomi di oggi non puo' trovare.
+
+## Il cartiglio non era povero, era completo (03/09) — `scratchpad/tassonomia/RAPPORTO.md`
+
+Domanda dell'utente su un rendering di esempio (un explainer a otto pannelli su
+«Atom vs Building Block vs Component»): *«riusciremmo a fare anche noi una roba
+carina?»*. Misurato prima di rispondere, e la risposta e' contro-intuitiva.
+
+**210 cartigli su 11 page, una forma sola** (`pill` + `titolo` + `filo`, piu' una
+colonna `desc` accanto al campione): descrizione sul canvas **210 su 210** (mediana
+98 caratteri), set con l'ancora scritta **157 su 157**, colore per tier su
+`surface`/`pill`/`border`/`label` **210/210**. Tier: 117 COMPONENTE · 53 ATOM ·
+39 BUILDING BLOCK.
+
+> **Quello che manca a un cartiglio rispetto a una tavola che insegna non e' un dato:
+> e' l'impaginazione — e sono due oggetti con lavori diversi.** L'explainer si legge
+> una volta e li' il respiro paga; il cartiglio si legge **210 volte**, e ogni pixel di
+> decorazione si moltiplica per 210 e compete con lo spazio del campione, che e' la
+> cosa per cui uno apre quella page. Fonderli fa del file una rivista e del campione
+> un'illustrazione.
+
+Costruita la sezione **Tassonomia** (`18786:38`, Foundations x 12600, 1320×1908,
+margini `[0,0,0,0]`), clonando da `Accessibility` `_Status`, `Content` e `Divider` e
+vestendo tutto con la corsia `.documentation/*`. Quattro blocchi: il **predicato**
+(tabella livello · l'utente lo usa? · pubblicato · come si riconosce · N), i **tre
+livelli** in colonne col colore vero del tier e un campione **istanziato**, la
+**grammatica del nome**, le **eccezioni dichiarate**.
+
+> **La scelta dei campioni e' meta' dell'insegnamento, e il criterio e' che
+> SORPRENDANO.** Il primo trio aveva `navbar-object` come componente: rendeva un
+> generico «+ Button», cioe' non insegnava nulla e per giunta si confondeva con un
+> bottone vero. Il trio che tiene mette il **bottone fra i building block** — in pagina
+> non ci va da solo, ci va dentro il gruppo che lo ospita — e un **campo di ricerca**
+> fra i componenti. *Un esempio che conferma l'intuizione non insegna; uno che la
+> corregge si'.*
+
+> **E i tre campioni non sono una catena, di proposito**: il criterio della tassonomia
+> e' l'USO, non l'annidamento. Una finta catena atom → bb → componente suggerirebbe un
+> contenimento che il predicato non guarda.
+
+> **Il colore della tavola non e' stato inventato per la tavola**: e' lo stesso
+> `tier/<livello>/{surface,border,pill,label}` dei 210 cartigli. Chi legge impara un
+> codice che poi ritrova ovunque, e se cambia, cambia nei due posti insieme.
+
+**Le 19 label letterali, chiuse strada facendo.** Erano l'unica riga della tabella che
+non tornava (191 su 210), tutte su `Data display` e `Feedback`. Legate deducendo il
+livello dal **testo della pill**, con la guardia che confronta il colore **risolto**
+col letterale prima di scrivere: 19 mossi, 0 saltati, **zero pixel** — il valore era
+gia' giusto, a essere sbagliato era il portatore.
+
+> ⚠ **Il diff grezzo del cancello accusava due movimenti che non esistono: erano due
+> righe RIORDINATE NELL'ALBERO.** `a05` e `b03` comparivano in posizione diversa con
+> valori identici — il dump segue l'ordine dei figli, quindi un riordino sulla page
+> produce un diff che si legge come una misura mossa. Il controllo che discrimina e' il
+> confronto **come insieme** (`diff <(sort a) <(sort b)`), e va fatto prima di aprire
+> un'indagine su una schermata chiusa.
+
+⚠ **La corsia si chiama `.documentation/*`, non `.doc/*`** — le note precedenti di
+questo file usavano il secondo, che non esiste: `getLocalTextStylesAsync()` filtrato
+su `.doc/` risponde **zero senza fallire**.
+
+⚠ **Il gate d'igiene delle SECTION non vale su tutte le page.** Overlay e Card usano
+FRAME di primo livello (`Popovers`/`Modals`/`Scrim`; `Default`/`BG`/`Picture`…), quindi
+il controllo dei margini `[minY, w−maxX, h−maxY, minX]` sulle SECTION risponde `[]`,
+cioe' «tutto a posto», **senza aver guardato niente**. Il predicato che regge su tutte e
+undici e' lo **sbordo figlio-contro-genitore**, che non chiede di sapere come e'
+costruita la page.
