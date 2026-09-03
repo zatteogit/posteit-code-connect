@@ -13687,3 +13687,61 @@ scrittura, ed è la ragione per cui questo stato era modellabile.
 > le card stanno a `x = 18, 340, 662` dentro una `.slick-list` da 976, e in Figma
 > **agli stessi identici numeri** — `absoluteRenderBounds` 330 · 330 · **328**.
 > Allargare il gioco o togliere il ritaglio ci allontanerebbe dal kit.
+
+## Il render bounds è un rilevatore che il ciclo non usava (03/09, `landing` e `premium`)
+
+Cancello visivo eseguito sulle due schermate che erano `✅⚠` — chiuse sui numeri col gate
+**ereditato** dalla gemella. `landing` **25,75 / 20,32 / 17,10 / 14,74 % → 7,96 / 6,46 / 5,96 /
+4,58 %**, `premium` **→ 7,91 / 6,46 / 6,05 / 5,04 %**, con le **quattro parti del gate identiche
+alla cifra al baseline** (556 345,4052) dopo ognuna delle sei correzioni: nessuna muoveva un
+pixel. Dettaglio in [`scratchpad/schermata-landing.md`](scratchpad/schermata-landing.md).
+Il ciclo per schermata è ora **47 chiuse verificate, 1 gate da rivalidare** (`scheda-default`),
+0 in corso, 0 da fare.
+
+> **`get_screenshot` che torna 755 su un frame da 414 è una misura, non un incidente.** Il
+> render bounds di un frame include ciò che sborda, e il confronto con la scatola è un
+> rilevatore di **sbordo orizzontale** che costa una riga e che il ciclo non aveva mai usato —
+> le tre misure guardano tutte l'altezza. Censito sui 200 frame: **19 sbordano, tutti a xs,
+> tutti di 341 px esatti**, cioè un evento unico.
+
+> **La main di un COMPONENT_SET a xs è larga 743 (il tetto della banda), quindi un `FIXED` che
+> coincide con la sua tela è invisibile sulla main e sbaglia su ogni istanza.** Il
+> `footer-accordion` era `FIXED 743` in un `col-md-10` che è `FILL`: sulla variante (tela 767)
+> i due valori coincidono, sull'istanza da 414 la colonna scende a 390 e l'accordion resta 743.
+> Il kit dà al `.panel-group` del piede **la larghezza della colonna** (390 a 414, 720 a 768),
+> cioè `FILL`. Due nodi corretti, **sbordi 19 → 0**.
+
+> **Il modello giusto era già nel file su quattro consumatori su sei, e il suo NOME lo
+> dichiarava.** I due margini del kit dell'accordion — `h2 { margin-bottom: 8 }` e
+> `.panel-group { margin-bottom: 20 }` — erano ripiegati dentro la **prima voce**, con una
+> distribuzione diversa a ogni banda (32/20 · 40/12 · 48/4) ma **somma sempre 52**. Su
+> `serv-online-*` e `scheda-default` il nodo si chiama già `main-pills-wrap (gap 8 = h2 mb ·
+> pb 20 = panel-group mb)`. *Il precedente c'era e nessuno l'aveva esteso*, e trovarlo è
+> costato un censimento dei sette consumatori del set, non una decisione di modello.
+
+> **Una distribuzione che varia per banda a somma costante è la firma di chi ha aggiustato a
+> occhio.** Vale per l'accordion (52 in quattro modi diversi) come per i `mt-2` delle card
+> reactive (8/16 a xs, 8/8 da sm dove il kit dà 16/8 e 16/0). Un valore sbagliato ma
+> **costante** può essere una lettura del kit fatta male; uno che cambia per banda a totale
+> invariato no.
+
+> ⚠ **Un minimo sul bordo del raggio di `scostamento.py` non è un minimo.** Col raggio di
+> default (4) le regioni davano `dy=±4` con diff ancora alto e si leggono come antialiasing; a
+> raggio 14 il minimo vero è `dy=−8` con diff 5,12 contro 16,52 al vicino. Il controllo costa un
+> parametro.
+
+> ⚠ **E il predicato «il nome contiene un em dash» perde 16 pagine su 50 senza fallire.** I
+> frame di pagina si trovano con la regex **completa** (`^(.*) — (xs|sm|md|lg)$`), non fermandosi
+> al primo nodo che contiene il trattino: sedici pagine stanno dentro contenitori che l'em dash
+> ce l'hanno nel proprio nome (`gamma — Gamma prodotto`, `home — Homepage`, `brand — Pagina
+> Brand`, …), e una camminata che si ferma lì risponde **34** invece di 50 con l'aria di aver
+> guardato.
+
+**Fatti del kit da non ri-derivare.** `ul.list-check` ha **due** margini a seconda del
+contenitore: `-4 0 4 0` dentro `.panel-cards-basic` (a tutte e quattro le bande) e `8 0 8 0`
+dentro `.box-editable-area`. Delle tre card reactive di `landing`/`premium`, **la 1 e la 3
+portano `mt-2` sul `.btn-container` e la 2 no** (`cards-reactive-03/07/08` contro `-05`). Il
+`.btn-container` del form è `btn-container-left my-2 clearfix`, coi bottoni al bordo sinistro
+del contenuto (x 29 · 49 · 67 · 219). Il piede di `landing` include `footer-content-main.html`
+(senza accordion) e quello di `premium` `footer-content-info.html` (con): Figma modella
+correttamente tutti e due.

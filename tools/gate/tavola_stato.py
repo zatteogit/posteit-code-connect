@@ -589,8 +589,21 @@ IN_CORSO = {
 # le card del carosello Notizie a 232 invece di 364 a lg, i titoli delle tre `simple/icon`
 # al DEFAULT della property, e 17 icone che portavano un'equivalente di libreria dove
 # l'asset vero ora esiste. Diario: `scratchpad/schermata-brand.md`.
+# `landing` e `premium` escono dalle SENZA_GATE il 03/09: cancello visivo ESEGUITO alle
+# quattro bande. landing 25,75 / 20,32 / 17,10 / 14,74 % -> 7,96 / 6,46 / 5,96 / 4,58 %,
+# premium -> 7,91 / 6,46 / 6,05 / 5,04 %, con le QUATTRO PARTI del gate identiche alla
+# cifra al baseline (556.345,4052) dopo ognuna delle sei correzioni. Nessuna muoveva un
+# pixel: erano tutte distribuzioni sbagliate a totale giusto — i due margini del kit
+# (h2 mb 8, .panel-group mb 20) ripiegati dentro la prima voce dell'accordion, gli 8 di
+# `mt-2` sul btn-container delle card reactive spostati dal fondo alla testa, il
+# margin -4/+4 di `ul.list-check`, il `btn-container-left` allineato a CENTER mentre il
+# NOME del nodo dichiarava `-left`, la `h2` di `main-pills` non centrata a xs. Piu' due
+# difetti di LARGHEZZA che nessuna delle tre misure poteva vedere: il `footer-accordion`
+# FIXED 743 sulla MAIN (la larghezza della tela di autorazione a xs, che sull'istanza da
+# 414 sbordava di 341px su 19 frame su 200) e sei `Heading 2` di `campaign-slide`
+# congelati a 44, due dei quali tagliavano il titolo `pop` da 42.
 SENZA_GATE = {
-    'scheda-default', 'landing', 'premium',
+    'scheda-default',
 }
 # schermate temporaneamente fuori dalla page: la riga resta (altrimenti salta la guardia
 # di classifica.py sulle 50 chiavi) ma va detto, altrimenti il numero sembra vivo

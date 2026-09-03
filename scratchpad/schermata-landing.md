@@ -489,3 +489,107 @@ e' la terza volta che chiude un residuo in questo file.
 
 Esito: `landing` **11528,98 · 7520 · 6341 · 6245** e `premium` **11804,98 · 7786 · 6761 · 6659**,
 il kit al pixel alle quattro bande (0,04 di float a xs). **Σ 0** su entrambe.
+
+---
+
+## Il cancello visivo eseguito (03/09) — sei correzioni, zero pixel
+
+`landing` **25,75 / 20,32 / 17,10 / 14,74 % → 7,96 / 6,46 / 5,96 / 4,58 %** e `premium`
+**→ 7,91 / 6,46 / 6,05 / 5,04 %**, con le **quattro parti del gate identiche alla cifra al
+baseline** (167 650,6424 · 130 525,0096 · 129 174,3335 · 128 995,4197 = **556 345,4052**)
+dopo ognuna delle sei correzioni. Le due schermate escono da `SENZA_GATE`: erano chiuse sui
+numeri col gate **ereditato**, e *ereditare un gate non è eseguirlo*.
+
+### I due margini del kit, ripiegati dentro la prima voce dell'accordion
+
+Il blocco `pills-light-accordion-more` era **8px più in alto da y 10300 in giù** con
+l'altezza di pagina esatta. Il kit dà `h2 { margin-bottom: 8 }` e
+`.panel-group { margin-bottom: 20 }` (Bootstrap); Figma li aveva ripiegati **dentro il primo
+pannello**, con una distribuzione diversa a ogni banda:
+
+| banda | gap del Content | padB del Content | padB dello slot voce | padB di box-editable-area |
+|---|---:|---:|---:|---:|
+| kit (tutte) | 8 | 20 | 24 | 0 |
+| Figma xs | 0 | 0 | 32 | 20 |
+| Figma sm | 0 | 0 | 40 | 12 |
+| Figma md · lg | 0 | 0 | 48 | 4 |
+
+La somma è **52 in tutti e cinque i casi** — per questo nessuna misura di altezza poteva
+vederlo, e per questo la distribuzione che varia per banda è la firma di chi ha aggiustato a
+occhio.
+
+> **Il modello giusto era già nel file, su quattro consumatori su sei, e il suo NOME lo
+> dichiara.** `serv-online-pagamenti` e `serv-online-spedizioni` portano un nodo che si chiama
+> `main-pills-wrap (gap 8 = h2 mb · pb 20 = panel-group mb)`, `scheda-default` la stessa cosa
+> sullo SLOT. *Il precedente c'era e nessuno l'aveva esteso* — e trovarlo è costato un
+> censimento di una chiamata sui sette consumatori del set `accordion` (10712:139), non una
+> decisione di modello.
+
+Dopo: accordion **832 · 616 · 616 · 568** e h2 **36 · 36 · 36 · 42**, il kit alla cifra —
+cioè ogni pezzo, non solo il totale.
+
+### Gli altri cinque, tutti a totale giusto e distribuzione sbagliata
+
+- **`mt-2` sul `.btn-container` delle card reactive.** Il kit lo dà alle card **1 e 3** e non
+  alla 2 (`cards-reactive-03/07/08` contro `-05`): `paddingTop` **16** = `.btn margin-top 8` +
+  `mt-2`, e `paddingBottom` = `component/button/group/margin` (8 a xs, 0 da sm). Figma aveva
+  8/16 a xs e 8/8 da sm — stessa altezza, bottone 8px più in alto. ⚠ Il discriminante fra le
+  tre card non è la posizione ma **l'altezza del contenitore** (60/52 a xs, 52/44 da sm): la
+  card senza `mt-2` è la più bassa, e l'ordine per `y` non serve perché da sm due card stanno
+  sulla stessa linea.
+- **`ul.list-check` ha `margin: -4 0 4 0`** a tutte e quattro le bande (misurato). In Figma i
+  −4 e i +4 mancavano tutti e due e si annullavano: la lista stava 4px più in basso. Il
+  portatore è il `paddingBottom` del `Heading 3` (**8 → 4**, cioè `h3 mb 8 − 4`) e quello dello
+  slot `Corpo` (**0 → 4**). ⚠ Nel `box-editable-area` dell'accordion la stessa classe ha invece
+  `margin: 8 0 8 0` — **due regole diverse per la stessa classe**, e Figma le modellava già
+  bene lì.
+- **Il `btn-container-left` del form era `CENTER`, e il nome del nodo diceva `-left`.** Il kit
+  dà `btn-container btn-container-left my-2 clearfix` con i bottoni al bordo sinistro del
+  contenuto (x 29 · 49 · 67 · 219, uguale in Figma). *Il nome del nodo dichiarava l'ancora e il
+  nodo non la seguiva* — seconda volta in una settimana, e nessun censimento sui valori la
+  vede, perché il nodo è internamente coerente.
+- **La `h2` di `main-pills-lead` non era centrata a xs** (`core.css:13375`). Censite tutte le
+  intestazioni di landing/premium a 414 e joinate con Figma: **una divergenza su ventotto**, e
+  le altre ventisette già giuste — compresi i tre `h2` che il kit lascia a sinistra perché
+  stanno in `.campaign-alfa` e non in una `.main-pills`.
+
+### E due difetti di sola LARGHEZZA, che nessuna delle tre misure può vedere
+
+> **`get_screenshot` di `premium — xs` è tornato largo 755 su un frame da 414.** Il render
+> bounds di un frame include ciò che sborda: è un rilevatore gratuito che il ciclo non usava.
+> Censito su tutti i 200 frame: **19 sbordano, tutti a xs, tutti di 341 px esatti** — un evento
+> unico, non un accumulo.
+
+Il colpevole è il **`footer-accordion` `FIXED 743`** dentro un `col-md-10` che è `FILL`. E sta
+sulla **main** del `footer`, dove la tela di autorazione della variante xs è larga **767**:
+lì colonna e accordion valgono 743 tutti e due e la coincidenza rende il difetto invisibile;
+sull'istanza da 414 la colonna scende a 390 (giusto) e l'accordion resta 743. Il kit dà al
+`.panel-group` del piede **390 a 414 e 720 a 768**, cioè la larghezza della colonna: `FILL`.
+Corretto su 2 nodi (le varianti `pubblica` xs e sm), **sbordi 19 → 0**.
+
+> **La main di un COMPONENT_SET a xs può essere larga 743 — il tetto della banda: i suoi numeri
+> sono autorazione, non un contratto.** È la stessa nota già scritta per la misura dell'hero,
+> qui in forma di difetto: un `FIXED` che coincide col valore della propria tela non è un
+> valore, è una coincidenza che aspetta la prima istanza più stretta.
+
+Il secondo: **sei `Heading 2` di `campaign-slide` congelati a 44** su `premium` (la main è
+`HUG` su tutte e otto le varianti). A lg due di quei blocchi sono `display-pop`, il titolo è
+**42** e non 36, quindi `42 + 8 = 50` non ci stava in 44: **il titolo era tagliato di 6px**, e
+tutto il testo sotto saliva di altrettanto. Sciolti a `HUG` — e la pagina **non si muove**,
+perché il `.campaign-text-wrap` è `max-height: 362` nel kit e `FIXED 360` in Figma. Trovati e
+sciolti anche gli altri **cinque** (su `cerca`, `scheda-default`, `serv-online-pagamenti`),
+inerti oggi perché il titolo lì è 36: *un `FIXED` che coincide col valore del kit è un difetto
+che aspetta il ricalcolo*.
+
+### Che cosa resta acceso, e perché non è un difetto
+
+Le regioni in testa al diff finale, classificate una per una con `scostamento.py` a raggio 8-14:
+il **grigio deliberato** di «Crescere sostenibili» (decisione dell'utente del 26/08), la
+**fotografia dell'hero** (`dx=dy=0`, diff 4,84) e il testo, dove le colonne d'inchiostro
+coincidono entro 1 px e il minimo cade a `dy=0` o `dy=+1` — cioè l'antialiasing **sub-pixel**
+del kit contro quello in **scala di grigi** dell'export di Figma, già dichiarato.
+
+> ⚠ **Un minimo sul bordo del raggio di ricerca non è un minimo.** Le prime corse di
+> `scostamento.py` col raggio di default (4) davano `dy=±4` con diff ancora alto; a raggio 14
+> il minimo vero è `dy=−8` con diff 5,12 contro 16,52 al vicino. Il controllo costa un
+> parametro, e senza si archivia un difetto come antialiasing.
