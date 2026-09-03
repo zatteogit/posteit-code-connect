@@ -168,3 +168,103 @@ Dopo: **sbordi 0 su 210**, margini di sezione non negativi su tutte e 11 le page
 > dodici commenti «tagliato» — e nessuna delle tre misure del ciclo poteva
 > vederli: le altezze tornano, le fasce non li toccano, il diff a blocchi vede una
 > card mancante come una regione di antialiasing in meno.
+
+---
+
+## Secondo giro (03/09, pomeriggio): il fondo e la larghezza
+
+Il vassoio era stato applicato alle **07:23**. Dei 73 commenti aperti scritti
+dall'utente quel giorno, **72 sono di prima e uno solo di dopo** — ed e' l'unico
+che giudica l'intervento: *«mancano sfondi "di pagina"»*, pinnato in cima alla
+sezione Drilldown alle 07:37.
+
+> **In una coda di commenti, il momento in cui sono stati scritti li divide in
+> due popolazioni con due destini diversi.** Quelli di prima si **verificano**
+> contro lo stato attuale; solo quello di dopo e' un giudizio sul lavoro. Qui la
+> verifica ha chiuso 35 voci in una riga — **210 blocchi su 210 hanno il
+> vassoio** — e ha lasciato in piedi una domanda sola. Senza la partizione
+> temporale sarebbero stati 73 lavori.
+
+### Il fondo: il vassoio non e' bianco, e' la pagina
+
+Misure che decidono, tutte kit-side:
+
+- **`.drilldown-menu` non ha NESSUNA regola CSS in tutto il kit**: e' un `<nav>`
+  nudo, e cio' che si vede sotto e' il fondo di pagina.
+- **`.side-offcanvas` invece dichiara `background-color: #fff`** (`core.css:11997`),
+  e in Figma `offcanvas` lo dipinge — mentre `drilldown-menu` non dipinge niente:
+  un'incoerenza fra fratelli che il kit spiega solo a meta'.
+- Il fondo del `<body>` e' **`#FDFDFD`** (`core.css:7544`), e
+  `color/display/surface/page` esiste dal 12/08.
+
+`sample/surface` era **`#ffffff` letterale** in `.Documentation`. Ora **aliasa
+`color/display/surface/page`**. Il render lo conferma: la stessa sezione passa da
+`(255,255,255)` a `(252,252,252)` — il livello di scarto gia' dichiarato fra il
+token e il rasterizzatore di Figma.
+
+> **Un vassoio bianco puro non e' un piano neutro: e' un'affermazione falsa.**
+> Dice «qui sotto c'e' il bianco», e la meta' dei componenti del kit un fondo
+> bianco ce l'ha davvero — per questo la domanda *«e' bianco o trasparente?»*
+> compare piu' volte nei commenti. Col vassoio a `#FDFDFD` la scala si legge da
+> se': **page 245 → vassoio 252 → componente bianco 255**, e un componente che
+> dipinge si distingue dal piano su cui sta.
+
+⚠ **E la trappola del 27/08 non ha morso, ma andava verificata.** Quella nota dice
+che *il colore grezzo di un paint legato e' quello che rende*: se valesse qui,
+cambiare la variabile non avrebbe mosso un pixel e i 210 grezzi andrebbero
+riscritti a mano. Il raster dice che ha mosso. La regola vera e' piu' stretta di
+come l'avevo scritta: il grezzo vince solo dove il **legame e' malformato**, non
+su ogni paint legato. *Una nota che generalizza da una popolazione difettosa
+descrive il difetto, non il meccanismo* — e il modo di saperlo e' campionare il
+render, non rileggere la nota.
+
+### La larghezza: 120 vassoi su 210 erano quasi tutti vuoti
+
+Censimento sull'inchiostro reso contro la scatola del vassoio: **120 su 210 hanno
+piu' di 300px di vuoto**, e i peggiori sono grotteschi — **12768x76 per un
+puntino di carosello da 72x44** (`.carousel-indicator`, Section), 3780x64 per
+un'icona social da 32x32, 2763x63 per una voce da 80x31.
+
+La causa e' una sola e non e' il padding: **il vassoio e' `FILL` dentro una riga
+larga quanto la sezione**, e una sezione e' larga quanto il campione piu' largo
+che contiene. Su `Section`, dove `Abstract` misura 13316, ogni vassoio eredita
+12768.
+
+| vassoio | figli | n | esito |
+|---|---|---:|---|
+| `FILL` | `FIXED` | 128 | → **HUG** |
+| `FILL` | `HUG` | 47 | → **HUG** |
+| `FILL` | `FILL` | 6 | **lasciati**: il campione vuole la larghezza |
+| `HUG` | qualunque | 24 | gia' fatti |
+| `FIXED` | qualunque | 4 | lasciati, dichiarati |
+
+Fatto sul primo lotto (9 page; **Overlay e Card restano al secondo**, perche' un
+altro giro ci stava scrivendo dentro e due scritture concorrenti sullo stesso
+nodo non si compongono): **151 mossi**, 1 saltato perche' `FILL`, 23 gia' `HUG`,
+2 `FIXED`. Esempi: `link-icon` 770 → 74, `link-lever` 770 → 211,
+`posteid-logo-spid` 1172 → 772.
+
+**Cancello: 204 altezze identiche ALLA CIFRA su tutte e quattro le parti**
+(168 658,6424 · 131 318,0096 · 130 040,3335 · 129 861,4197 = **559 878,4052**),
+`ok: true`, zero stantie, zero sbordi. Ed e' una verifica per costruzione: il
+vassoio e' il **contenitore dell'arredo**, la main sta dentro — stringere il
+primo non puo' toccare la seconda, e il cancello e' cio' che lo dimostra invece
+di assumerlo.
+
+> **Il predicato che decide non e' «quanto e' vuoto» ma «chi detta la
+> larghezza».** Un vassoio vuoto al 99% e uno pieno hanno lo stesso difetto se
+> tutti e due prendono la misura dalla sezione; e i 6 che restano `FILL` sono
+> vuoti quanto gli altri, ma li' il vuoto e' del **campione**, che quella
+> larghezza la vuole per mostrarsi responsive. Un censimento ordinato sullo
+> spreco avrebbe messo in cima i casi giusti e in mezzo quelli da non toccare.
+
+⚠ **Nota di ripristino**: il 03/09 il padding orizzontale del vassoio era stato
+azzerato perche' «un contenitore `FILL` non lo somma, lo paga il figlio». Con
+`HUG` quel vincolo cade e il padding tornerebbe additivo — non e' stato rimesso
+in questo giro, ma ora e' una scelta disponibile e non piu' un difetto.
+
+⚠ **E una base derivata e' vuota**: `scratchpad/ciclo-schermate/figma-altezze.tsv`
+ha **0 righe** mentre `grezzo/figma.tsv` ne ha 204. E' la stessa classe gia'
+pagata il 13/08 — `classifica.py` ordina le schermate su quel file, e un file
+vuoto non fallisce, risponde «niente». Il baseline di questo giro e' stato preso
+da `grezzo/figma.tsv`.
