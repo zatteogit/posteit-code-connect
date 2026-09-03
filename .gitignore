@@ -111,3 +111,13 @@ scratchpad/stati-*.json
 scratchpad/_*
 scratchpad/extra/scatti/
 kit_posteit_current/__extra/
+
+# I dump grezzi dei commenti Figma (`scratchpad/commenti-*.json`): 16.531 righe e
+# 473 kB per una corsa, e si rigenerano in un secondo con
+# `FIGMA_TOKEN=... python3 tools/gate/commenti.py --json <file>`. E' la QUINTA volta
+# che un artefatto di misura entra nel repo (dopo `__render_*`, `__k1_/__k2_`,
+# `__probe_*` e `scratchpad/affiancate/`), e vale la stessa regola: nel repo restano
+# i RAPPORTI .md, che sono il verdetto, non il materiale su cui si e' giudicato.
+# ⚠ In piu' questo dump contiene i testi di TUTTI i commentatori del file: e' dato
+# di terzi, e non ha ragione di stare in un repo di codice.
+scratchpad/commenti-*.json
