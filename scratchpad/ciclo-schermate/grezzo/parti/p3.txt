@@ -21,7 +21,7 @@ milano-cortina	lg	1334	1366
 index · MyPoste (area clienti)	lg	1334	4304.6396
 profilo · Il tuo profilo	lg	1334	1726
 bacheca · Bacheca	lg	1334	997
-bacheca-messaggio · Messaggio	lg	1334	1987.2
+bacheca-messaggio · Messaggio	lg	1334	1923.2
 bpol/conti · Conti	lg	1334	2259.25
 bpol/carte · Carte	lg	1334	2265.25
 brand · Pagina Brand	lg	1334	5087.25

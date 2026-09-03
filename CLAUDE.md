@@ -13361,3 +13361,56 @@ l'override viveva su un nodo che non esiste più.
 > il totale, è l'insieme delle pagine che non devono muoversi* — la firma dei due errori che
 > si annullano, stavolta sulla somma di parte invece che dentro un blocco. Il confronto che
 > tiene è **riga per riga**.
+
+## I commenti: la REST sa rispondere ma non risolvere (03/09)
+
+Misurato: **non esiste nessun endpoint di risoluzione**. `POST /comments/:id/resolve`, `PUT` e
+`PATCH` sullo stesso id rispondono tutti e tre **404**, e `resolved_at` è in sola lettura. La
+spunta la mette una persona nell'interfaccia — e quindi **la risposta è il verbale**: chi
+riapre il thread deve trovarci scritto che cosa è stato misurato, che cosa è stato fatto e
+dove sta la prova. `tools/gate/commenti.py --rispondi risposte.json` pubblica un lotto, con
+la guardia che il bersaglio sia una **radice** esistente e non due volte nella stessa corsa —
+una risposta pubblicata non si ritira.
+
+> **Un thread chiuso senza risposta perde la ragione della chiusura**, che è l'unica cosa che
+> serve a chi lo rilegge. Il file di lotto sta fuori dal repo: è materiale di lavoro, e
+> permette di rileggere le risposte prima di pubblicarle.
+
+## La convenzione della page risponde da sola (03/09, i due «spagina»)
+
+Censiti gli sbordi di **arredo** sulle 13 page di libreria — un figlio che esce dal proprio
+genitore, fuori dalle istanze, contando solo ciò che **dipinge** — erano **12**, e adesso
+undici page su tredici sono a **zero**. Restano quelli di `Extra` (la riproduzione della DEM,
+dove i testi escono da celle a larghezza fissa) e due su Foundations, di cui uno — la freccia
+del popover — è per disegno, e uno è la dimostrazione dell'**area minima 24** di SC 2.5.8,
+cioè il punto della tavola.
+
+> **I due difetti che l'utente ha nominato erano i due nodi che rompono la convenzione della
+> propria page, e il conto lo dice senza aprire il kit**: su Action **10 vassoi su 11 sono
+> `HUG`** e l'unico `FIXED` è quello che sborda; c'è **una sola** `col` dentro un vassoio, ed
+> è l'altra. *Quando una page ha una convenzione, l'eccezione è il difetto* — e la
+> maggioranza va contata, non ricordata.
+
+> **Il vassoio era rimasto indietro rispetto al set che contiene.** `button-default` è
+> cresciuto il 27/08 con l'asse `Full Width At Xs` (16 → 32 varianti) e il contenitore
+> `FIXED` no: 766 + 48 di padding in un vassoio da 759. È la firma di ogni contenitore fisso
+> attorno a materiale che cresce, e il rimedio non è un numero nuovo — è `HUG`.
+
+> **Una fascia dimostrativa `FIXED 1200` in una colonna da 1050 non dimostra niente di più di
+> una `FILL`**: i suoi figli erano già `FILL`, quindi portarla a riempire la colonna non
+> cambia che cosa mostra e toglie 150px di sbordo. *Prima di allargare la page per far stare
+> un campione, chiedi se il campione ha bisogno di quella misura.*
+
+**E la freccia appiccicata al bordo** (`card-default-icon`): il `titolo-link` era `HUG` a
+**190 dentro una colonna da 167**, quindi arrivava a 294 su un pannello largo 295 mentre il
+paragrafo sotto si fermava a 271. Messo a `FILL` su 4 varianti su 12 — le altre due lo erano
+già, cioè l'incoerenza fra fratelli lo diceva senza il kit. **200 altezze a delta 0.**
+
+⚠ **La famiglia `.layout-*` è etichettata ATOM su tutti e sette i cartigli, e nessuno lo è.**
+Misurato sulle Pagine di esempio: `.layout-body` ha **216** istanze composte **direttamente
+in pagina** (= componente), `.layout-content` **628**, `.layout-content-multiwrap` 40 e
+`.layout-content-wrap` centinaia, tutte dentro uno **SLOT** (= building block). Il punto
+iniziale qui non è un marcatore di tier ma una **famiglia** — l'eccezione `.layout/` già
+dichiarata in questo file — e il cartiglio l'ha letta come tier. Le due strade (correggere le
+pill, oppure togliere il punto e pubblicare il guscio) sono scritte nel thread; è una
+decisione di sistema e aspetta l'utente.

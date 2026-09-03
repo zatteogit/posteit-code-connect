@@ -14,14 +14,14 @@ menu · Menu (drilldown aperto)	sm	768	1194
 menu-detail · Menu (drilldown, livello 2)	sm	768	1194
 hub-indice	sm	768	1907.25
 hub-scheda	sm	768	3314.5
-landing	sm	768	7520
-premium	sm	768	7786
+landing	sm	768	7497
+premium	sm	768	7763
 posteid	sm	768	1484.8806
 milano-cortina	sm	768	1167
 index · MyPoste (area clienti)	sm	768	4598.6401
 profilo · Il tuo profilo	sm	768	2005
 bacheca · Bacheca	sm	768	1177.64
-bacheca-messaggio · Messaggio	sm	768	2085.5901
+bacheca-messaggio · Messaggio	sm	768	2029.5901
 bpol/conti · Conti	sm	768	2680.25
 bpol/carte · Carte	sm	768	2885.0801
 brand · Pagina Brand	sm	768	5401.25

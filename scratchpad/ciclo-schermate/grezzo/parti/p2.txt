@@ -21,7 +21,7 @@ milano-cortina	md	1024	1366
 index · MyPoste (area clienti)	md	1024	4280.6396
 profilo · Il tuo profilo	md	1024	1735
 bacheca · Bacheca	md	1024	985
-bacheca-messaggio · Messaggio	md	1024	2022.1499
+bacheca-messaggio · Messaggio	md	1024	1958.1499
 bpol/conti · Conti	md	1024	2289.25
 bpol/carte · Carte	md	1024	2377.25
 brand · Pagina Brand	md	1024	5617.25

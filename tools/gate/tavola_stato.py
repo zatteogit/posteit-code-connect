@@ -47,7 +47,22 @@ CHIUSE = {
 # possono restare nella banda «chiuse» in attesa del solo controllo visivo.
 # Restano qui come elenco esplicito della riapertura; CHIUSE deve descrivere
 # lo stato corrente che alimenta classifica e tavola, non la storia.
-RIAPERTE_NUMERI = set()   # `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
+RIAPERTE_NUMERI = {'landing', 'premium', 'bacheca-messaggio'}
+# Riaperte il 03/09 dalla voce 9 (lo SLOT al primo livello su `.layout-content-wrap`).
+# Non sono una regressione della scrittura: togliendo il FRAME `container` sono caduti
+# gli override che i consumatori ci avevano messo sopra, e fra quelli c'erano dei
+# `primaryAxisSizingMode: FIXED`, cioe' container CONGELATI. Dove il congelamento
+# reggeva un contenuto sbagliato, toglierlo fa dire alla pagina la verita':
+#   landing  +24 / -23 / 0 / 0   — fasce kit contro Figma a xs: 238->222, 1150->1190, 2048->2032
+#   premium  +24 / -23 / 0 / 0   — le stesse otto fasce condivise con `landing`
+#   bacheca-messaggio -48/-56/-64/-64 — la fascia bg-cyan: kit 2275,16 (padding 16/0/32/0),
+#     Figma 2227,17 con padding di radice 64 e contenuto 64 corto. E 2227,17 e' ESATTAMENTE
+#     il contenuto del kit: il modello e' sfasato di un livello.
+# Le altre dieci pagine mosse dallo stesso giro (le concept) sono state RIPARATE contro il
+# kit lo stesso giorno — mancava il `margin-bottom: 8` dell'h2.content-heading — e restano
+# chiuse. Ripristinare il congelamento su queste tre avrebbe restituito l'alibi, e non era
+# comunque disponibile: l'override viveva su un nodo che non esiste piu'.
+# `myposte-index` chiusa il 27/08: v. la nota in fondo al blocco
 # `profilo` RICHIUSA il 26/08: Sigma 60 -> 0 (2653 · 2005 · 1735 · 1726, il kit al pixel).
 # Una causa sola, tutta a xs: le cinque card di `content-main` erano 262 dove il kit da' 250,
 # perche' la CTA era un `button/default/on-light Size=xs` (36) mentre il kit da'
